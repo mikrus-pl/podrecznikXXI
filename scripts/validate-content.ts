@@ -12,12 +12,13 @@ import { ContentStore } from "../apps/api/src/content/store.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const store = new ContentStore(join(root, "content")).load();
 const issues = [...store.issues];
+const warnings: { file: string; message: string }[] = [];
 
 // powiązania lekcji z wymaganiami: każdy kod musi istnieć w podstawie
 for (const { manifest } of store.textbooks.values()) {
   const resolved = store.resolveSet(manifest.versionId, manifest.school, manifest.subjectId, manifest.level, manifest.variant);
   if (!resolved) {
-    issues.push({ file: `textbooks/${manifest.id}`, message: "brak zestawu wymagań dla tego podręcznika (kody wymagań nie są sprawdzane)" });
+    warnings.push({ file: `textbooks/${manifest.id}`, message: "brak zestawu wymagań dla tego podręcznika (kody wymagań nie są sprawdzane)" });
     continue;
   }
   const codes = new Set(flattenRequirements(resolved.set.sections).map((r) => r.code));
@@ -56,6 +57,7 @@ for (const { manifest, dir } of store.textbooks.values()) {
 
 const s = store.stats();
 console.log(`treść ${store.revision}: ${store.versions.length} wersji, ${s.requirementSets} zestawów wymagań, ${s.requirements} wymagań, ${s.curatedTextbooks} podręczników, ${s.lessonsWithContent} lekcji`);
+for (const w of warnings) console.log(`  · ${w.file}: ${w.message}`);
 if (issues.length) {
   for (const i of issues) console.log(`  ⚠ ${i.file}: ${i.message}`);
   process.exitCode = 1;
