@@ -174,13 +174,16 @@ export function Scene({ spec }: { spec: SceneSpec }) {
 
   useEffect(() => markVisited(focus), [focus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 })
+  // Krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 }) — ale tylko w chwili wejścia w krok.
+  // Zależność od treści stanu, a nie od obiektu kroku: opis sceny bywa parsowany na nowo przy każdym renderze
+  // (np. podczas przewijania strony) i wtedy to, co uczeń sam przestawił, wracałoby do ustawień kroku.
+  const stepStateKey = stepInfo?.state ? JSON.stringify(stepInfo.state) : "";
   useEffect(() => {
     const st = stepInfo?.state;
     if (!st) return;
     const patch = Object.fromEntries(Object.entries(st).filter(([k]) => controls.some((c) => c.id === k)));
     if (Object.keys(patch).length) setValues((v) => ({ ...v, ...patch }));
-  }, [stepInfo]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [mode, step, stepStateKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setActive = (id: string | null) => {
     setActiveRaw(id);

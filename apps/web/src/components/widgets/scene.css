@@ -619,7 +619,7 @@
   white-space: nowrap;
 }
 .scene-slider {
-  flex: 1 1 240px;
+  flex: 1 1 300px;
   min-width: 0;
   display: grid;
   /* etykieta | suwak | wartość — wartość ma zawsze tyle miejsca, ile potrzebuje */
