@@ -6,6 +6,14 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] — 2026-11-27
+
+### Zmieniono
+- Suwaki pod modelem zgadzają się z modelem także wtedy, gdy model zmienia się sam (nowe `setValue` w zestawie scen):
+  - *Klocki dziesiątkowe* — przy „Dokładaj po jednej kostce” i kaskadzie 999 → 1000 suwaki tysięcy, setek, dziesiątek i jedności przesuwają się razem z klockami (w trakcie wymiany czekają na jej koniec),
+  - *Liczydło* — lekcja *Duże liczby* ma suwaki siedmiu prętów: suwak ustawia pręt, a kliknięcie koralika, dodawanie po 1 i kroki przewodnika przesuwają suwaki.
+- Sceny korzystają z `useFitScale` z zestawu scen zamiast lokalnej kopii. W scenie wież zbędne jawne id elementów zastąpiono wspólną tablicą rzędów (walidator sprawdza teraz także pliki pomocnicze).
+
 ## [0.2.0] — 2026-11-27
 
 ### Dodano

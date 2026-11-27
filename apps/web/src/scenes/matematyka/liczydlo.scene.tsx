@@ -7,14 +7,15 @@
  * Elementy (id → YAML `parts`): jednosci, dziesiatki, setki, tysiace, dziesiatki-tysiecy, setki-tysiecy, miliony
  *   (pręty) oraz klasa-jednosci, klasa-tysiecy, klasa-milionow (podstawy klas).
  * Stan: liczba (liczba ułożona na starcie i w każdym kroku przewodnika), klasy (podpisy klas),
- *   slownie (zapis słowny), licz (co chwilę dodawaj 1).
+ *   slownie (zapis słowny), licz (co chwilę dodawaj 1) oraz opcjonalne suwaki prętów o id takich jak elementy
+ *   (jednosci … miliony) — ustawiają pręty, a po kliknięciu koralików same się przesuwają (setValue).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import { LatheGeometry, Vector2, type Group } from "three";
-import { Part, PartMaterial, SceneCanvas, partLook, useScene, useSceneValue, type Vec3 } from "../kit";
-import { KOLOR, Label, fmt, noRaycast, slownie, useFitScale } from "./wspolne";
+import { Part, PartMaterial, SceneCanvas, partLook, useFitScale, useScene, useSceneValue, type Vec3 } from "../kit";
+import { KOLOR, Label, fmt, noRaycast, slownie } from "./wspolne";
 
 const PLACES = [
   { id: "jednosci", skrot: "J" },
@@ -190,11 +191,42 @@ function Abacus() {
     return new LatheGeometry(pts, 48);
   }, []);
 
-  // nowa liczba z przewodnika albo z parametrów → układamy liczydło od nowa
+  // Suwaki prętów (id jak elementy: jednosci … miliony) i model muszą się zgadzać:
+  // – nowa liczba z przewodnika → układamy liczydło od nowa i przesuwamy suwaki,
+  // – uczeń przesuwa suwak → zmieniamy jeden pręt,
+  // – uczeń klika koraliki albo liczydło samo dodaje 1 → suwaki podążają za modelem (setValue).
+  const countsRef = useRef(counts);
+  countsRef.current = counts;
+  const push = (c: number[]) => PLACES.forEach((pl, i) => scene.setValue(pl.id, c[i]));
+  const sliders = PLACES.map((pl) => scene.state[pl.id]);
+  const sliderKey = sliders.join(",");
+  const prevSliders = useRef(sliderKey);
+
   useEffect(() => {
     anim.current.carry = null;
-    setCounts(toCounts(liczba));
+    const c = toCounts(liczba);
+    countsRef.current = c;
+    setCounts(c);
+    push(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liczba, scene.step]);
+
+  useEffect(() => {
+    if (prevSliders.current === sliderKey) return;
+    prevSliders.current = sliderKey;
+    if (sliders.some((v) => typeof v !== "number")) return;
+    const c = sliders.map((v) => Math.min(9, Math.max(0, Math.round(v as number))));
+    if (c.every((d, i) => d === countsRef.current[i])) return; // echo naszej synchronizacji
+    anim.current.carry = null;
+    setCounts(c);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sliderKey]);
+
+  useEffect(() => {
+    if (counts.some((c) => c > 9) || anim.current.carry) return;
+    push(counts);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [counts]);
 
   useEffect(() => {
     anim.current.lastTick = anim.current.time;

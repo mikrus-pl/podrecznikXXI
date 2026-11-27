@@ -8,7 +8,6 @@
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Html } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
 import { BoxGeometry, CanvasTexture, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
 import type { Vec3 } from "../kit";
 
@@ -94,19 +93,6 @@ export function gridBox(w: number, h: number, d: number, cell: number) {
 
 export function useGridBox(w: number, h: number, d: number, cell: number) {
   return useMemo(() => gridBox(w, h, d, cell), [w, h, d, cell]);
-}
-
-/* ───────────────────────── kadr ───────────────────────── */
-
-/**
- * Skala modelu dopasowana do proporcji płótna: szeroki model zmniejsza się na wąskim ekranie
- * (np. gdy obok sceny jest panel z opisem albo na telefonie), żeby od razu był widoczny w całości.
- * `width` — szerokość modelu, `distance` — odległość kamery od celu w kadrze początkowym.
- */
-export function useFitScale(width: number, distance: number, fov = 40, margin = 0.9) {
-  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
-  const visible = 2 * distance * Math.tan((fov * Math.PI) / 360) * aspect;
-  return Math.min(1, (visible * margin) / width);
 }
 
 /* ───────────────────────── podpisy ───────────────────────── */

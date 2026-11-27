@@ -39,10 +39,17 @@ Liczydło ma pręty z koralikami. Każdy pręt to jeden **rząd**. Pręt na lewo
 ```scene
 model: matematyka/liczydlo
 title: Liczydło z siedmioma prętami
-caption: Kliknij pręt, żeby dołożyć koralik. Kliknij koralik, żeby go zdjąć. Dziesiąty koralik zamienia się w jeden na pręcie po lewej.
+caption: Kliknij pręt, żeby dołożyć koralik, albo koralik, żeby go zdjąć — suwaki przesuną się same. Możesz też ustawiać pręty suwakami. Dziesiąty koralik zamienia się w jeden na pręcie po lewej.
 height: 470
 params: { liczba: 7 }
 controls:
+  - { id: miliony, label: Miliony, type: slider, min: 0, max: 9, value: 0 }
+  - { id: setki-tysiecy, label: Setki tysięcy, type: slider, min: 0, max: 9, value: 0 }
+  - { id: dziesiatki-tysiecy, label: Dziesiątki tysięcy, type: slider, min: 0, max: 9, value: 0 }
+  - { id: tysiace, label: Tysiące, type: slider, min: 0, max: 9, value: 0 }
+  - { id: setki, label: Setki, type: slider, min: 0, max: 9, value: 0 }
+  - { id: dziesiatki, label: Dziesiątki, type: slider, min: 0, max: 9, value: 0 }
+  - { id: jednosci, label: Jedności, type: slider, min: 0, max: 9, value: 7 }
   - { id: klasy, label: Pokaż klasy, type: toggle }
   - { id: slownie, label: Zapis słowny, type: toggle }
   - { id: licz, label: Dodawaj po 1, type: toggle }

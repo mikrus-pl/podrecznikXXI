@@ -12,8 +12,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import { ExtrudeGeometry, InstancedMesh, Object3D, Shape, type Group } from "three";
-import { Part, PartMaterial, SceneCanvas, useScene, useSceneValue } from "../kit";
-import { KOLOR, Label, fmt, noRaycast, useFitScale } from "./wspolne";
+import { Part, PartMaterial, SceneCanvas, useFitScale, useScene, useSceneValue } from "../kit";
+import { KOLOR, Label, fmt, noRaycast } from "./wspolne";
 
 const P = 3.2; // długość jednego „okresu” toru (od doliny do doliny) w jednostkach sceny
 const A = 1.15; // wysokość górki

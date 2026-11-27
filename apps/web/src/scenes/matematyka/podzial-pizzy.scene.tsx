@@ -11,8 +11,8 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { type Group } from "three";
-import { Part, PartMaterial, SceneCanvas, useScene, useSceneValue, type Vec3 } from "../kit";
-import { KOLOR, Label, easeInOut, useFitScale } from "./wspolne";
+import { Part, PartMaterial, SceneCanvas, useFitScale, useScene, useSceneValue, type Vec3 } from "../kit";
+import { KOLOR, Label, easeInOut } from "./wspolne";
 import { PizzaSlice, makeToppings, ulamekSlownie, type Topping } from "./pizza-wspolne";
 
 const R = 0.85;

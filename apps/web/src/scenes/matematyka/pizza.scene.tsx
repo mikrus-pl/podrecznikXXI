@@ -10,8 +10,8 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { MathUtils, type Group } from "three";
-import { Part, PartMaterial, SceneCanvas, useScene, useSceneValue, type Vec3 } from "../kit";
-import { KOLOR, Label, useFitScale } from "./wspolne";
+import { Part, PartMaterial, SceneCanvas, useFitScale, useScene, useSceneValue, type Vec3 } from "../kit";
+import { KOLOR, Label } from "./wspolne";
 import { PizzaSlice, makeToppings, ulamekSlownie, type Topping } from "./pizza-wspolne";
 
 const R = 1.5;

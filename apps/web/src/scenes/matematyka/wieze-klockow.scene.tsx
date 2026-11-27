@@ -12,8 +12,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { QuadraticBezierLine, RoundedBox } from "@react-three/drei";
 import { MathUtils, type Group, type Mesh, type MeshBasicMaterial } from "three";
-import { Part, PartMaterial, SceneCanvas, useScene, useSceneValue, type Vec3 } from "../kit";
-import { KOLOR, Label, RZEDY, bounceOut, gridTexture, noRaycast, useFitScale, useGridBox } from "./wspolne";
+import { Part, PartMaterial, SceneCanvas, useFitScale, useScene, useSceneValue, type Vec3 } from "../kit";
+import { KOLOR, Label, RZEDY, bounceOut, gridTexture, noRaycast, useGridBox } from "./wspolne";
 
 const U = 0.22;
 type Place = 0 | 1 | 2; // jedności, dziesiątki, setki
@@ -21,8 +21,6 @@ const DIMS: Record<Place, Vec3> = { 0: [U, U, U], 1: [U, U, 10 * U], 2: [10 * U,
 /** środek wieży danego rzędu względem środka grupy liczby */
 const OFF: Record<Place, number> = { 2: -1.05, 1: 0.55, 0: 1.15 };
 const GROUP_X = { a: -2.3, b: 3.2 } as const;
-/** id elementów (wieże obu liczb danego rzędu) — zapisane wprost, żeby walidator treści je widział */
-const PART_ID: Record<Place, string> = { 0: "jednosci", 1: "dziesiatki", 2: "setki" };
 const SIGN_X = (GROUP_X.a + 1.26 + GROUP_X.b - 2.15) / 2;
 const PH = 1.25; // czas porównania jednego rzędu (s)
 
@@ -206,7 +204,7 @@ function Towers() {
         <meshPhysicalMaterial color="#17123a" roughness={0.35} metalness={0.15} clearcoat={0.6} />
       </RoundedBox>
       {([2, 1, 0] as Place[]).map((p) => (
-        <Part key={p} id={PART_ID[p]} anchor={[(towerX("a", p) + towerX("b", p)) / 2, 2.3, 0.6]}>
+        <Part key={p} id={RZEDY[p].id} anchor={[(towerX("a", p) + towerX("b", p)) / 2, 2.3, 0.6]}>
           {(["a", "b"] as const).map((who) => {
             const n = (who === "a" ? da : db)[p];
             const x = towerX(who, p);
