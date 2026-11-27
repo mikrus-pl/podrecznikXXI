@@ -134,11 +134,25 @@ export function VersionsPage() {
                     {(["sp", "lo"] as const).flatMap((s) =>
                       (s === "sp" ? [1, 2, 3, 4, 5, 6, 7, 8] : [1, 2, 3, 4]).map((g) => {
                         const v = impl?.matrix?.[y]?.[s]?.[String(g)];
+                        const label = v ? v.replace("pp", "’").replace("’20", "’") : "—";
+                        const gradeText = s === "sp" ? `SP kl. ${toRoman(g)}` : `LO kl. ${g}`;
                         return (
                           <td key={`${s}${g}`}>
-                            <span className="cell" style={{ "--v": colorFor(v) } as CSSProperties} title={v}>
-                              {v ? v.replace("pp", "’").replace("’20", "’") : "—"}
-                            </span>
+                            {v ? (
+                              <Link
+                                to={`/nauka?v=${v}&s=${s}&g=${g}`}
+                                className="cell cell-link"
+                                style={{ "--v": colorFor(v) } as CSSProperties}
+                                title={`${y}, ${gradeText}: ${v.replace("pp", "PP ")} — kliknij, aby otworzyć przedmioty`}
+                                aria-label={`${y}, ${gradeText}, ${v.replace("pp", "PP ")}`}
+                              >
+                                {label}
+                              </Link>
+                            ) : (
+                              <span className="cell" style={{ "--v": "transparent" } as CSSProperties}>
+                                —
+                              </span>
+                            )}
                           </td>
                         );
                       }),
@@ -148,7 +162,10 @@ export function VersionsPage() {
               </tbody>
             </table>
           </div>
-          {impl?.notes && <p className="dim" style={{ marginTop: 14, fontSize: 13.5 }}>{impl.notes}</p>}
+          <p className="dim" style={{ marginTop: 14, fontSize: 13.5 }}>
+            Kliknij wybraną komórkę tabeli, aby od razu otworzyć przedmioty dla danej klasy i podstawy. Nowa podstawa szkoły
+            podstawowej (PP 2026) wchodzi stopniowo od klas I i IV, a podstawa liceum (PP 2027) ma na razie status projektu.
+          </p>
         </section>
       )}
 

@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Biologia",
   "subtitle": "Klasa VII — od komórki do zdrowia człowieka, podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik biologii dla klasy VII według podstawy programowej 2026 (Dz.U. 2026 poz. 378). Biologia ma w klasie VII 2 godziny tygodniowo (ok. 62 jednostki), a w klasie VIII — 1 godzinę, dlatego klasa VII realizuje większość podstawy: biologię człowieka od komórki przez tkanki i narządy po układy, homeostazę, rozmnażanie i zdrowie (działy 2–7). Metodę naukową (dział 1) uczeń poznaje na początku roku i ćwiczy przekrojowo w każdym laboratorium, zgodnie z warunkami realizacji. Do klasy VII trafia też porównanie komórek bakterii, grzybów, roślin i zwierząt (9.1, 9.p1.1) oraz wprowadzenie czynności życiowych (część 9.2), bo naturalnie zamykają rozdział o komórce. Klasa VIII: dziedziczność i ewolucja, różnorodność biologiczna, ekologia, ochrona przyrody i biologia jutra (działy 8–12) oraz moduł klimatyczny 1.3.",
+  "description": "Od mikroskopu i pojedynczej komórki przez tkanki, narządy i współpracujące układy aż po równowagę organizmu i zdrowie — z modelami 3D, wirtualnym mikroskopem i doświadczeniami.",
   "chapters": [
     {
       "id": "komorka",

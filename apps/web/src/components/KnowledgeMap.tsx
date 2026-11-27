@@ -1,5 +1,5 @@
 import { useMemo, useState, type CSSProperties } from "react";
-import type { TextbookChapter, TextbookLesson } from "@podrecznik/shared";
+import { plural, type TextbookChapter, type TextbookLesson } from "@podrecznik/shared";
 import "./KnowledgeMap.css";
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -33,13 +33,16 @@ export function KnowledgeMap(props: {
     const n = Math.max(1, chapters.length);
     // promień orbity tak, by klastry się nie nakładały
     const needed = (n * (maxCluster * 2 + 16)) / (2 * Math.PI);
-    const R = Math.max(160, needed, n === 1 ? 0 : 0);
-    const size = 2 * (R + maxCluster + 40);
-    const c = size / 2;
+    const R = Math.max(160, needed);
+    const width = 2 * (R + maxCluster + 44);
+    const topPad = 96;
+    const height = width + topPad;
+    const cx = width / 2;
+    const cy = width / 2 + topPad;
     const nodes = chapters.map((ch, i) => {
       const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      const x = n === 1 ? c : c + R * Math.cos(a);
-      const y = n === 1 ? c : c + R * Math.sin(a);
+      const x = n === 1 ? cx : cx + R * Math.cos(a);
+      const y = n === 1 ? cy : cy + R * Math.sin(a);
       const dots: Placed[] = ch.lessons.map((lesson, j) => {
         const rr = DOT_SPACING * Math.sqrt(j + 1) + 22;
         const t = j * GOLDEN + a;
@@ -47,7 +50,7 @@ export function KnowledgeMap(props: {
       });
       return { x, y, a, dots };
     });
-    return { size, c, R, nodes };
+    return { width, height, cx, cy, R, nodes };
   }, [chapters]);
 
   const hoveredChapter = hover ? chapters[hover.chapter] : undefined;
@@ -63,19 +66,34 @@ export function KnowledgeMap(props: {
             {hoveredLesson ? (
               <span className="kmap-lesson">
                 {hover!.chapter + 1}.{hover!.lesson! + 1} {hoveredLesson.title}
+                {hoveredLesson.hasContent ? "" : " (w przygotowaniu)"}
               </span>
             ) : (
-              <span className="muted">{hoveredChapter.lessons.length} tematów</span>
+              <span className="muted">
+                {hoveredChapter.lessons.length}{" "}
+                {plural(hoveredChapter.lessons.length, "temat", "tematy", "tematów")}
+              </span>
             )}
           </>
         ) : (
           <>
             <span className="eyebrow">mapa wiedzy</span>
-            <span className="muted">Najedź na gwiazdę rozdziału albo planetę tematu. Kliknij, żeby otworzyć.</span>
+            <span className="muted">Najedź na gwiazdę rozdziału albo planetę tematu. Kliknij kropkę, żeby otworzyć temat.</span>
           </>
         )}
       </div>
-      <svg viewBox={`0 0 ${layout.size} ${layout.size}`} className="kmap-svg" role="group" aria-label="Mapa wiedzy podręcznika">
+      <div className="kmap-legend" aria-hidden="true">
+        <span>
+          <i className="kmap-swatch content" /> gotowa lekcja
+        </span>
+        <span>
+          <i className="kmap-swatch done" /> ukończona
+        </span>
+        <span>
+          <i className="kmap-swatch" /> w planie
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${layout.width} ${layout.height}`} className="kmap-svg" role="group" aria-label="Mapa wiedzy podręcznika">
         <defs>
           <radialGradient id="kmap-core" cx="40%" cy="35%" r="70%">
             <stop offset="0" stopColor="#fff" />
@@ -91,14 +109,14 @@ export function KnowledgeMap(props: {
           </filter>
         </defs>
 
-        <circle cx={layout.c} cy={layout.c} r={layout.R} className="kmap-orbit" />
-        <circle cx={layout.c} cy={layout.c} r={layout.R * 0.55} className="kmap-orbit faint" />
+        <circle cx={layout.cx} cy={layout.cy} r={layout.R} className="kmap-orbit" />
+        <circle cx={layout.cx} cy={layout.cy} r={layout.R * 0.55} className="kmap-orbit faint" />
 
         {layout.nodes.map((n, i) => (
           <line
             key={`l${i}`}
-            x1={layout.c}
-            y1={layout.c}
+            x1={layout.cx}
+            y1={layout.cy}
             x2={n.x}
             y2={n.y}
             className={`kmap-spoke${hover?.chapter === i ? " on" : ""}`}
@@ -106,8 +124,8 @@ export function KnowledgeMap(props: {
         ))}
 
         <g className="kmap-center">
-          <circle cx={layout.c} cy={layout.c} r={58} fill="url(#kmap-core)" filter="url(#kmap-glow)" />
-          <text x={layout.c} y={layout.c} dominantBaseline="central" textAnchor="middle" className="kmap-symbol">
+          <circle cx={layout.cx} cy={layout.cy} r={58} fill="url(#kmap-core)" filter="url(#kmap-glow)" />
+          <text x={layout.cx} y={layout.cy} dominantBaseline="central" textAnchor="middle" className="kmap-symbol">
             {symbol}
           </text>
         </g>
@@ -146,7 +164,15 @@ export function KnowledgeMap(props: {
                   />
                 );
               })}
-              <g onMouseEnter={() => setHover({ chapter: i })} className="kmap-node">
+              <g
+                onMouseEnter={() => setHover({ chapter: i })}
+                onFocus={() => setHover({ chapter: i })}
+                onClick={() => setHover({ chapter: i })}
+                tabIndex={0}
+                role="button"
+                aria-label={`Rozdział ${i + 1}: ${ch.title}`}
+                className="kmap-node"
+              >
                 <circle cx={n.x} cy={n.y} r={19} className="kmap-node-bg" />
                 <circle
                   cx={n.x}

@@ -16,7 +16,7 @@ keywords: [pomiar, wielkość fizyczna, jednostka, przyrząd pomiarowy, układ S
 — Daleko masz do szkoły?
 — Niedaleko.
 
-Dla jednej osoby „niedaleko” to pięć minut spacerem, dla innej — pół godziny rowerem. Fizyk zapyta inaczej: **ile** metrów? **ile** minut? Odpowiedź „850 metrów” każdy zrozumie tak samo.
+Dla jednej osoby „niedaleko” to pięć minut spacerem, dla innej — pół godziny rowerem. Fizyk zapyta inaczej: **ile** metrów? **Ile** minut? Odpowiedź „850 metrów” każdy zrozumie tak samo.
 
 Na poprzedniej lekcji mierzyliśmy okres wahadła. Dziś przyjrzymy się bliżej samemu mierzeniu.
 
@@ -28,7 +28,7 @@ steps:
   - icon: 📏
     text: 'Mierzysz długość ławki linijką o długości 1 metra. Przykładasz ją raz za razem i liczysz: mieści się **2 razy**, a zostaje jeszcze kawałek.'
   - text: 'Zmierzyć to znaczy **porównać** z umówioną wielkością, czyli z **jednostką**. Tu jednostką jest **metr**.'
-  - text: 'Wynik pomiaru to zawsze **liczba i jednostka**: ławka ma 2,3 m długości. Sama liczba 2,3 nic nie mówi — 2,3 czego? metra? kroku? łokcia?'
+  - text: 'Wynik pomiaru to zawsze **liczba i jednostka**: ławka ma 2,3 m długości. Sama liczba 2,3 nic nie mówi — 2,3 czego: metra, kroku, łokcia?'
   - text: 'To, co mierzymy — długość, czas, masę, temperaturę — nazywamy **wielkością fizyczną**.'
   - title: Przyrząd
     text: 'Do pomiaru służy **przyrząd pomiarowy**: linijka, stoper, waga, termometr… Każdy przyrząd mierzy swoją wielkość.'

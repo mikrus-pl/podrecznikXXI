@@ -1,5 +1,6 @@
 import type React from "react";
 import { Link } from "react-router";
+import { plural } from "@podrecznik/shared";
 import { useCatalog } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import "./Learn.css";
@@ -15,27 +16,27 @@ export function AboutPage() {
           Podręcznik <span className="gradient-text">XXI</span>
         </h1>
         <p className="muted">
-          Otwarty projekt interaktywnych podręczników dla szkoły podstawowej (klasy I–VIII) i liceum ogólnokształcącego (klasy
-          1–4), budowanych ściśle na podstawach programowych MEN i wersjonowanych w Git — jak oprogramowanie.
+          Otwarte, interaktywne podręczniki dla szkoły podstawowej (klasy I–VIII) i liceum ogólnokształcącego (klasy 1–4) —
+          zbudowane na polskich podstawach programowych, z modelami 3D, doświadczeniami i zadaniami do samodzielnego odkrywania.
         </p>
       </header>
       <div className="stack" style={{ "--gap": "18px" } as React.CSSProperties}>
         {[
           {
-            t: "Podstawa programowa jako kod źródłowy",
-            d: "Rozporządzenia MEN rozbieramy na cele kształcenia i wymagania szczegółowe z oficjalną numeracją. Każda lekcja wskazuje wymagania, które realizuje — dzięki temu widać pokrycie podstawy i luki.",
+            t: "Najpierw obraz i działanie, potem definicja",
+            d: "Każda lekcja prowadzi od prostego przykładu z życia przez sceny interaktywne i małe kroki aż do podsumowania. Zamiast ściany tekstu uczeń obraca model, przesuwa suwaki i od razu widzi, co się zmienia.",
           },
           {
-            t: "Wersje podstawy 2024–2027",
-            d: "Reformy wchodzą rocznikami. Każda wersja podstawy (pp2024…pp2027) jest osobnym zestawem danych, a przedmioty bez zmian dziedziczą treść z poprzedniej wersji.",
+            t: "W pełnej zgodzie z podstawą programową",
+            d: "Rozporządzenia MEN rozkładamy na konkretne cele i wymagania szczegółowe z oficjalną numeracją. Przy każdej lekcji widać dokładnie, które wymagania realizuje — to pomoc dla nauczycieli i rodziców.",
           },
           {
-            t: "Podręcznik = repozytorium",
-            d: "Spis treści to plik textbook.json z wersją semantyczną, lekcje to pliki Markdown z interaktywnymi widżetami (quizy, laboratoria, fiszki, oś liczbowa). Każda zmiana ma autora, datę i historię.",
+            t: "Cztery wersje podstawy na jednej osi czasu",
+            d: "Reformy wchodzą rocznikami, więc w tej samej szkole różne klasy uczą się według różnych podstaw (2024–2027). Portal pilnuje tych różnic i pomaga od razu trafić do właściwego programu.",
           },
           {
-            t: "Zespoły agentów przedmiotowych",
-            d: "Szkice spisów treści powstają automatycznie z podstawy. Zespoły przedmiotowe (ludzie i agenci AI) zamieniają je w docelowy rozkład materiału i piszą lekcje według przewodnika treści.",
+            t: "Otwarte i stale rozwijane",
+            d: "Podręczniki powstają w otwartym repozytorium z pełną historią zmian i wersjonowaniem. Każdy rozdział może być recenzowany przez nauczycieli i ulepszany bez czekania na nowy druk.",
           },
         ].map((x) => (
           <section key={x.t} className="glass" style={{ padding: 26 }}>
@@ -45,8 +46,12 @@ export function AboutPage() {
         ))}
         {data && (
           <p className="dim mono" style={{ fontSize: 12.5 }}>
-            rewizja treści {data.contentRevision} · {data.stats.requirementSets} zestawów wymagań · {data.stats.requirements} wymagań ·{" "}
-            {data.stats.curatedTextbooks} podręczników · {data.stats.lessonsWithContent} lekcji
+            {data.stats.curatedTextbooks}{" "}
+            {plural(data.stats.curatedTextbooks, "opracowany podręcznik", "opracowane podręczniki", "opracowanych podręczników")} ·{" "}
+            {data.stats.lessonsWithContent}{" "}
+            {plural(data.stats.lessonsWithContent, "interaktywna lekcja", "interaktywne lekcje", "interaktywnych lekcji")} ·{" "}
+            {data.stats.requirements.toLocaleString("pl-PL")}{" "}
+            {plural(data.stats.requirements, "wymaganie podstawy", "wymagania podstawy", "wymagań podstawy")}
           </p>
         )}
         <p className="row wrap" style={{ gap: 10 }}>

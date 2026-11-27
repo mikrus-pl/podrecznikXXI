@@ -6,6 +6,13 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.1.1] — 2026-11-27
+
+### Zmieniono
+- Naprawiono formatowanie przykładowej notatki z doświadczenia (wcześniej w ramce wyświetlały się dosłowne znaki `\n` przez pojedyncze cudzysłowy w YAML).
+- Skrócono i uproszczono opis podręcznika w spisie treści dla ucznia i rodzica (pełne uzasadnienie rozkładu zostaje w tym dzienniku zmian).
+- Drobne poprawki językowe i ujednolicenie zapisu jednostek w lekcjach rozdziału „Jak fizyk bada świat”.
+
 ## [0.1.0] — 2026-11-27
 
 ### Dodano

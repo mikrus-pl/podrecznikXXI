@@ -49,10 +49,30 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
 
   app.get("/api/catalog", async (): Promise<CatalogResponse> => {
     const store = getStore();
+    const textbooks = [...store.textbooks.values()]
+      .map(({ manifest: m }) => {
+        const lessons = m.chapters.flatMap((c) => c.lessons);
+        return {
+          id: m.id,
+          versionId: m.versionId,
+          school: m.school,
+          grade: m.grade,
+          subjectId: m.subjectId,
+          level: m.level,
+          title: m.title,
+          subtitle: m.subtitle ?? null,
+          description: m.description,
+          chapters: m.chapters.length,
+          totalLessons: lessons.length,
+          lessonsWithContent: lessons.filter((l) => l.hasContent).length,
+        };
+      })
+      .sort((a, b) => a.grade - b.grade || a.title.localeCompare(b.title, "pl"));
     return {
       versions: store.versions,
       schools: store.schools,
       subjects: store.subjects,
+      textbooks,
       stats: store.stats(),
       contentRevision: store.revision,
     };
@@ -127,7 +147,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       subjects,
       notice: store.index(versionId, school)
         ? null
-        : "Dla tej wersji podstawy i typu szkoły baza wiedzy nie ma jeszcze danych — agenci właśnie je zbierają.",
+        : "Dla tej wersji podstawy i typu szkoły dane są jeszcze w przygotowaniu.",
     };
   });
 
@@ -261,7 +281,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     const i = flat.findIndex((l) => l.id === p.data.lessonId);
     const neighbour = (j: number) => {
       const l = flat[j];
-      return l ? { id: l.id, title: l.title } : null;
+      return l ? { id: l.id, title: l.title, hasContent: l.hasContent } : null;
     };
     return {
       textbookId: m.id,
@@ -298,16 +318,18 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       const m = t.manifest;
       for (const c of m.chapters)
         for (const l of c.lessons)
-          if (matchText(l.title))
+          if (matchText(l.title) || (l.summary && matchText(l.summary)))
             hits.push({
               kind: "lesson",
               title: l.title,
-              snippet: `${m.title} · ${c.title}`,
+              snippet: l.summary ? `${m.title} · ${l.summary}` : `${m.title} · ${c.title}`,
               versionId: m.versionId,
               school: m.school,
               subjectId: m.subjectId,
               level: m.level,
-              href: `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
+              href: l.hasContent
+                ? `/lekcja/${m.id}/${l.id}`
+                : `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
             });
     }
     for (const set of store.sets.values()) {

@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Matematyka",
-  "subtitle": "Podręcznik wzorcowy — klasa IV, nowa podstawa programowa 2026",
-  "version": "0.2.1",
+  "subtitle": "Klasa IV szkoły podstawowej — nowa podstawa programowa 2026",
+  "version": "0.2.2",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik do matematyki dla klasy IV szkoły podstawowej według podstawy programowej 2026 (Dz.U. 2026 poz. 378, wymagania dla klas IV–VI, kody kl4-6.*). Rozkład: 12 rozdziałów, 106 tematów, 115 jednostek po 45 minut — przy 4 godzinach tygodniowo zostaje ok. 25–30 godzin rezerwy nauczyciela (wycieczki, dni szkolne bez lekcji, dodatkowe ćwiczenia). Podstawa nie przypisuje wymagań do pojedynczych klas IV–VI i każe uczyć spiralnie, dlatego klasa IV buduje fundament: system dziesiątkowy i rzymski, cztery działania w pamięci i z zapisem obliczeń pośrednich (dzielenie i mnożenie przez liczby jedno- i dwucyfrowe), kolejność działań, szacowanie, kwadraty i sześciany, pierwsze ułamki zwykłe i dziesiętne (część całości, iloraz, oś liczbowa, liczby mieszane, porównywanie, dodawanie i odejmowanie przy jednakowych mianownikach, proste rachunki na ułamkach dziesiętnych), czas, pieniądze, długość, masę i skalę, figury płaskie (proste, kąty, wielokąty, prostokąt, kwadrat, koło), pole prostokąta, prostopadłościan i sześcian oraz czytanie danych. Do klas V–VI wracają lub dopiero tam się pojawiają: podzielność, liczby pierwsze, NWD i NWW (1.3–1.7), liczby całkowite (1.16), pełne skracanie i rozszerzanie ułamków ze wspólnym mianownikiem (1.19), działania na ułamkach o różnych mianownikach, mnożenie i dzielenie ułamków (1.27–1.30), rozwinięcia nieskończone i zaokrąglanie ułamków dziesiętnych (1.24–1.25), procenty (1.33–1.34), liczby wymierne (1.32), mierzenie kątów kątomierzem (2.3), objętość i przeliczanie jednostek pola i objętości (2.5–2.6), prędkość (2.12), wyrażenia algebraiczne i równania (3.1–3.4; w kl. IV tylko „ukryta liczba”), trójkąty i pozostałe czworokąty, symetria, wysokości, układ współrzędnych, pole powierzchni i objętość brył (4.4, 4.7–4.13, 4.16–4.17, 4.21–4.22) oraz średnia arytmetyczna (5.3–5.4). Rozumowanie (dział 6) jest obecne w każdym rozdziale, a moduł ekonomiczno-finansowy — w rozdziałach o działaniach, pieniądzach i ułamkach dziesiętnych oraz w projektach.",
+  "description": "Liczby naturalne, cztery działania, czas i pieniądze, figury na płaszczyźnie, pierwsze ułamki zwykłe i dziesiętne oraz bryły — z interaktywnymi modelami klocków, liczydłem, osią liczbową i laboratorium ułamków.",
   "chapters": [
     {
       "id": "liczby-naturalne",
@@ -91,7 +91,7 @@
         {
           "id": "powtorka-liczby-naturalne",
           "title": "Powtórka: liczby naturalne",
-          "summary": "Wszystkie sceny rozdziału w jednym miejscu i zadania na koniec.",
+          "summary": "Klocki dziesiątkowe, fiszki i zadania mieszane z całego rozdziału.",
           "kind": "powtorka",
           "status": "szkic",
           "minutes": 45,

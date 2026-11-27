@@ -92,10 +92,9 @@ function LessonDrawer(props: {
           </Link>
         ) : (
           <div className="drawer-plan">
-            <strong>Ten temat czeka na opracowanie.</strong>
+            <strong>Ten temat jest w przygotowaniu.</strong>
             <span className="muted">
-              Lekcja powstanie jako plik <code className="mono">lessons/{lesson.id}.md</code> w katalogu podręcznika — zob.
-              docs/CONTENT_GUIDE.md.
+              Interaktywna lekcja wkrótce się tu pojawi. Powyżej widzisz zagadnienia z podstawy programowej, które obejmie.
             </span>
           </div>
         )}
@@ -213,7 +212,7 @@ export function TocPage() {
 
   return (
     <div className="page toc" style={{ "--el": color } as CSSProperties}>
-      <nav className="crumbs" aria-label="Okruszki">
+      <nav className="crumbs" aria-label="Ścieżka nawigacji">
         <Link to="/nauka">Nauka</Link>
         <span>/</span>
         <Link to={learnBack}>

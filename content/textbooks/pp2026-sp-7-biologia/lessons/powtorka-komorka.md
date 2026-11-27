@@ -109,7 +109,7 @@ items:
 ```quiz
 title: Test powtórkowy — osiem pytań
 questions:
-  - question: 'Zosia sprawdza, czy temperatura wpływa na pracę drożdży. Co powinno być RÓŻNE w jej dwóch próbach?'
+  - question: 'Zosia sprawdza, czy temperatura wpływa na pracę drożdży. Co powinno być **różne** w jej dwóch próbach?'
     options:
       - { text: temperatura, correct: true }
       - { text: ilość drożdży, feedback: To warunek, który musi być stały. }
@@ -136,13 +136,12 @@ questions:
       - { text: jądro komórkowe, correct: true }
       - { text: wakuola }
       - { text: ściana komórkowa }
-  - question: Zaznacz organizmy, których komórki NIE mają jądra.
-    multiple: true
+  - question: Komórki których organizmów **nie** mają jądra?
     options:
-      - { text: bakterie, correct: true }
-      - { text: drożdże, feedback: Drożdże to grzyby — ich komórki mają jądro. }
-      - { text: rośliny }
-      - { text: zwierzęta }
+      - { text: bakterii, correct: true }
+      - { text: drożdży, feedback: Drożdże to grzyby — ich komórki mają jądro. }
+      - { text: roślin }
+      - { text: zwierząt }
   - question: Które założenie teorii komórkowej sformułował Rudolf Virchow?
     options:
       - { text: Każda komórka pochodzi z komórki., correct: true }
@@ -174,8 +173,19 @@ answer: 'Tak. Ściana komórkowa i ułożenie „jak cegły” wskazują na kom�
 
 ```callout
 kind: wskazowka
-title: Sprawdź się przed sprawdzianem
-text: "Umiesz bez zaglądania do podręcznika: **1)** opisać doświadczenie z próbą badawczą i kontrolną, **2)** wskazać części mikroskopu i obliczyć powiększenie, **3)** opisać przygotowanie preparatu, **4)** podać zadania błony, cytozolu, jądra i mitochondriów, **5)** wymienić założenia teorii komórkowej, **6)** porównać komórki czterech grup organizmów, **7)** ułożyć poziomy budowy organizmu? Jeśli coś sprawia kłopot — wróć do tej lekcji."
+title: Lista kontrolna przed sprawdzianem
+text: |
+  Sprawdź, czy umiesz bez zaglądania do podręcznika:
+
+  1. opisać doświadczenie z próbą badawczą i kontrolną,
+  2. wskazać części mikroskopu i obliczyć powiększenie,
+  3. opisać przygotowanie preparatu krok po kroku,
+  4. podać zadania błony, cytozolu, jądra i mitochondriów,
+  5. wymienić założenia teorii komórkowej,
+  6. porównać komórki czterech grup organizmów,
+  7. ułożyć poziomy budowy organizmu.
+
+  Jeśli któryś punkt sprawia kłopot — wróć na chwilę do tamtej lekcji.
 ```
 
 ## Podsumowanie

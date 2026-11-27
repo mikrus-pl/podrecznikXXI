@@ -11,7 +11,7 @@ goals:
 keywords: [teoria komórkowa, komórka, Hooke, Leeuwenhoek, Brown, Schleiden, Schwann, Virchow, podział komórki, chromosom, komórki potomne]
 ---
 
-## Korek pod lupą
+## Korek pod mikroskopem
 
 W 1665 roku angielski uczony **Robert Hooke** pokroił korek na cieniutkie plasterki i obejrzał je przez mikroskop. Zobaczył mnóstwo maleńkich, pustych „pokoików”, ułożonych jak plaster miodu. Nazwał je po angielsku *cells* — od łacińskiego słowa *cellula*, czyli „komóreczka”, „mały pokoik”. Po polsku mówimy **komórki**.
 

@@ -236,11 +236,89 @@
   }
 }
 
+/* ───── gotowe podręczniki ───── */
+
+.ready-books {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 900px) {
+  .ready-books {
+    grid-template-columns: 1fr;
+  }
+}
+.book-card {
+  --el: var(--lime);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-color: color-mix(in srgb, var(--el) 30%, transparent);
+  background:
+    radial-gradient(420px 200px at 100% 0%, color-mix(in srgb, var(--el) 16%, transparent), transparent 65%),
+    rgba(255, 255, 255, 0.035);
+  transition: transform 0.3s var(--ease-spring), border-color 0.2s, box-shadow 0.3s;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--el) 75%, transparent);
+  box-shadow: 0 22px 60px -20px color-mix(in srgb, var(--el) 55%, transparent);
+}
+.book-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.book-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  color: #0b0b12;
+  background: var(--el);
+  box-shadow: 0 0 26px -4px color-mix(in srgb, var(--el) 70%, transparent);
+}
+.book-card h3 {
+  font-size: 24px;
+}
+.book-desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.book-go {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--el);
+}
+.book-card:hover .arrow {
+  display: inline-block;
+  transform: translateX(4px);
+}
+
 /* ───── kroki ───── */
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 @media (max-width: 860px) {
@@ -251,14 +329,15 @@
 .step-card {
   padding: 30px;
   min-height: 280px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
   transition: transform 0.2s ease-out;
-  transform-style: preserve-3d;
 }
 .step-card h3 {
-  font-size: 24px;
+  font-size: 22px;
+  line-height: 1.2;
   margin-top: auto;
 }
 .step-n {

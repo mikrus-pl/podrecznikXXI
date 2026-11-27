@@ -79,7 +79,7 @@ parts:
     text: 'Koniec odcinka jednostkowego. Ułamki z licznikiem równym mianownikowi leżą właśnie tutaj.'
   - id: dzialka
     name: Działka
-    text: 'Jedna równa część odcinka od 0 do 1. Ma długość $\frac{1}{d}$, gdzie $d$ to mianownik.'
+    text: 'Jedna równa część odcinka od 0 do 1. Gdy dzielimy na 4 części, działka ma długość $\frac{1}{4}$; gdy na 3 — $\frac{1}{3}$.'
   - id: punkt
     name: Ułamek na osi
     text: 'Punkt, do którego dochodzimy po tylu skokach, ile wynosi **licznik**.'

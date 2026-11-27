@@ -51,6 +51,7 @@ export function LessonPage() {
   const { data: catalog } = useCatalog();
   const { isDone, toggle } = useProgress();
   const [progress, setProgress] = useState(0);
+  const [activeHeading, setActiveHeading] = useState<string | null>(null);
   const parts = textbookId ? parseTextbookId(textbookId) : null;
   const subject = catalog?.subjects.find((s) => s.id === parts?.subjectId);
   const color = subject?.color ?? "#c6ff3d";
@@ -66,11 +67,17 @@ export function LessonPage() {
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
       setProgress(max > 0 ? h.scrollTop / max : 0);
+      let current: string | null = headings[0]?.id ?? null;
+      for (const item of headings) {
+        const el = document.getElementById(item.id);
+        if (el && el.getBoundingClientRect().top <= 140) current = item.id;
+      }
+      setActiveHeading(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [data]);
+  }, [data, headings]);
 
   const tocHref = parts
     ? `/podrecznik/${parts.versionId}/${parts.school}/${parts.grade}/${parts.subjectId}${parts.level ? `?level=${parts.level}` : ""}`
@@ -109,7 +116,7 @@ export function LessonPage() {
       <div className="reading-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="page lesson-grid">
         <article className="lesson-article" ref={articleRef}>
-          <nav className="crumbs" aria-label="Okruszki">
+          <nav className="crumbs" aria-label="Ścieżka nawigacji">
             <Link to={tocHref}>← {subject?.name ?? "Spis treści"}</Link>
           </nav>
           <header className="lesson-hero">
@@ -140,39 +147,60 @@ export function LessonPage() {
           <LessonMarkdown markdown={data.markdown} />
 
           <footer className="lesson-footer">
-            <button
-              className={`btn ${done ? "" : "btn-primary"}`}
-              onClick={() => textbookId && lessonId && toggle(textbookId, lessonId)}
-              aria-pressed={done}
-            >
-              {done ? "✓ Ukończona — cofnij" : "Oznacz jako ukończoną"}
-            </button>
-            <div className="lesson-nav">
-              {data.prev && (
-                <Link to={`/lekcja/${textbookId}/${data.prev.id}`} className="lesson-nav-card">
-                  <span className="dim">← poprzedni temat</span>
-                  <strong>{data.prev.title}</strong>
-                </Link>
-              )}
-              {data.next && (
-                <Link to={`/lekcja/${textbookId}/${data.next.id}`} className="lesson-nav-card next">
-                  <span className="dim">następny temat →</span>
-                  <strong>{data.next.title}</strong>
-                </Link>
-              )}
+            <div className="row wrap" style={{ gap: 10 }}>
+              <button
+                className={`btn ${done ? "" : "btn-primary"}`}
+                onClick={() => textbookId && lessonId && toggle(textbookId, lessonId)}
+                aria-pressed={done}
+              >
+                {done ? "✓ Ukończona — cofnij" : "Oznacz jako ukończoną"}
+              </button>
+              <Link to={tocHref} className="btn btn-ghost">
+                ← Spis treści
+              </Link>
             </div>
+            {(data.prev || data.next) && (
+              <div className="lesson-nav">
+                {data.prev &&
+                  (data.prev.hasContent !== false ? (
+                    <Link to={`/lekcja/${textbookId}/${data.prev.id}`} className="lesson-nav-card">
+                      <span className="dim">← poprzedni temat</span>
+                      <strong>{data.prev.title}</strong>
+                    </Link>
+                  ) : (
+                    <div className="lesson-nav-card is-upcoming" aria-disabled="true">
+                      <span className="dim">← poprzedni temat · w przygotowaniu</span>
+                      <strong>{data.prev.title}</strong>
+                    </div>
+                  ))}
+                {data.next &&
+                  (data.next.hasContent !== false ? (
+                    <Link to={`/lekcja/${textbookId}/${data.next.id}`} className="lesson-nav-card next">
+                      <span className="dim">następny temat →</span>
+                      <strong>{data.next.title}</strong>
+                    </Link>
+                  ) : (
+                    <div className="lesson-nav-card next is-upcoming" aria-disabled="true">
+                      <span className="dim">następny temat · w przygotowaniu</span>
+                      <strong>{data.next.title}</strong>
+                    </div>
+                  ))}
+              </div>
+            )}
           </footer>
         </article>
 
         <aside className="lesson-side">
           <div className="lesson-side-inner">
             {headings.length > 0 && (
-              <div className="side-box">
+              <div className="side-box side-box-toc">
                 <p className="eyebrow">w tej lekcji</p>
                 <ol className="side-toc">
                   {headings.map((h) => (
                     <li key={h.id}>
-                      <a href={`#${h.id}`}>{h.text}</a>
+                      <a href={`#${h.id}`} className={activeHeading === h.id ? "is-active" : undefined}>
+                        {h.text}
+                      </a>
                     </li>
                   ))}
                 </ol>

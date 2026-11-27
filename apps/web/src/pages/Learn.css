@@ -10,6 +10,24 @@
   font-size: clamp(40px, 6.4vw, 84px);
   margin: 14px 0 18px;
 }
+.learn-preselected {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: var(--text);
+  background: rgba(198, 255, 61, 0.1);
+  border: 1px solid rgba(198, 255, 61, 0.35);
+}
+.step-link {
+  color: var(--lime);
+  font-weight: 600;
+}
+.step-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* ───── kroki ───── */
 
@@ -150,10 +168,18 @@
 }
 .version-detail {
   margin-top: 14px;
-  padding: 20px 24px;
+  padding: 14px 20px;
   border-radius: var(--radius);
   font-size: 14.5px;
   color: var(--muted);
+}
+.version-detail summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+.version-detail[open] summary {
+  margin-bottom: 10px;
 }
 .version-detail ul {
   margin: 12px 0 0;

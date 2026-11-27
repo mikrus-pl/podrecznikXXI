@@ -101,7 +101,7 @@ text: "**Cytozol** to sama półpłynna substancja wypełniająca komórkę. **C
 | mitochondria | ledwo — jako drobne ziarenka, po specjalnym barwieniu | ✓ z fałdami w środku |
 | rybosomy, siateczka, aparat Golgiego | ✗ | ✓ |
 
-Dlatego w podstawie programowej na lekcji z mikroskopem rozpoznajesz błonę, cytozol i jądro. O pozostałych organellach wiemy dzięki mikroskopom elektronowym.
+Dlatego na lekcji przy szkolnym mikroskopie rozpoznajesz błonę, cytozol i jądro. O pozostałych organellach wiemy dzięki mikroskopom elektronowym.
 
 ## Komórka jak miasto
 

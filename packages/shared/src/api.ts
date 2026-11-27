@@ -14,10 +14,26 @@ import type {
   VersionId,
 } from "./schemas.js";
 
+export interface CuratedTextbookSummary {
+  id: string;
+  versionId: VersionId;
+  school: SchoolId;
+  grade: number;
+  subjectId: string;
+  level: Level | null;
+  title: string;
+  subtitle?: string | null;
+  description: string;
+  chapters: number;
+  totalLessons: number;
+  lessonsWithContent: number;
+}
+
 export interface CatalogResponse {
   versions: CurriculumVersion[];
   schools: School[];
   subjects: Subject[];
+  textbooks?: CuratedTextbookSummary[];
   stats: {
     requirementSets: number;
     requirements: number;
@@ -99,8 +115,8 @@ export interface LessonResponse {
   frontmatter: LessonFrontmatter;
   markdown: string;
   requirements: { code: string; text: string }[];
-  prev?: { id: string; title: string } | null;
-  next?: { id: string; title: string } | null;
+  prev?: { id: string; title: string; hasContent?: boolean } | null;
+  next?: { id: string; title: string; hasContent?: boolean } | null;
 }
 
 export interface ImplementationResponse extends ImplementationMatrix {

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { MiniMarkdown } from "../MiniMarkdown";
 
 export interface NumberLineSpec {
   title?: string;
@@ -47,7 +48,11 @@ export function NumberLine({ spec }: { spec: NumberLineSpec }) {
       <div className="widget-label">
         <span>⟷</span> {spec.title ?? "Oś liczbowa"}
       </div>
-      {spec.task && <p>{spec.task}</p>}
+      {spec.task && (
+        <p className="fraction-task">
+          <MiniMarkdown text={spec.task} inline />
+        </p>
+      )}
       <svg
         ref={ref}
         viewBox={`0 0 ${W} 90`}
@@ -65,8 +70,14 @@ export function NumberLine({ spec }: { spec: NumberLineSpec }) {
         tabIndex={0}
         onKeyDown={(e) => {
           const v = value ?? min;
-          if (e.key === "ArrowRight") setValue(Math.min(max, v + 1 / sub));
-          if (e.key === "ArrowLeft") setValue(Math.max(min, v - 1 / sub));
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            setValue(Math.min(max, v + 1 / sub));
+          }
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            setValue(Math.max(min, v - 1 / sub));
+          }
         }}
       >
         <line x1={pad - 10} x2={W - pad + 10} y1={45} y2={45} className="nl-axis" />
@@ -94,7 +105,13 @@ export function NumberLine({ spec }: { spec: NumberLineSpec }) {
       </svg>
       {spec.target !== undefined && (
         <p className={`fraction-goal${hit ? " ok" : ""}`} role="status">
-          {hit ? "✓ Dokładnie tutaj!" : value === null ? "Kliknij na osi." : "Jeszcze nie — spróbuj policzyć kreski."}
+          {hit
+            ? "✓ Dokładnie tutaj!"
+            : value === null
+              ? "Kliknij albo przeciągnij punkt na osi."
+              : value < spec.target
+                ? "Jeszcze nie — szukaj trochę bardziej w prawo."
+                : "Jeszcze nie — szukaj trochę bardziej w lewo."}
         </p>
       )}
     </div>

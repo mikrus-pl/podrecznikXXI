@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { MiniMarkdown } from "../MiniMarkdown";
 
 export interface FractionSpec {
   title?: string;
@@ -55,7 +56,11 @@ export function FractionLab({ spec }: { spec: FractionSpec }) {
       <div className="widget-label">
         <span>◔</span> {spec.title ?? "Laboratorium ułamków"}
       </div>
-      {spec.task && <p className="fraction-task">{spec.task}</p>}
+      {spec.task && (
+        <p className="fraction-task">
+          <MiniMarkdown text={spec.task} inline />
+        </p>
+      )}
       <div className="fraction-body">
         <div className="fraction-visual">
           {shape === "circle" ? (
@@ -104,13 +109,20 @@ export function FractionLab({ spec }: { spec: FractionSpec }) {
               <span className="mono">{den}</span>
             </label>
           )}
-          <div className="segmented" role="group" aria-label="Kształt">
-            <button aria-pressed={shape === "circle"} onClick={() => setShape("circle")}>
-              koło
-            </button>
-            <button aria-pressed={shape === "bar"} onClick={() => setShape("bar")}>
-              pasek
-            </button>
+          <div className="row wrap" style={{ gap: 8 }}>
+            <div className="segmented" role="group" aria-label="Kształt">
+              <button aria-pressed={shape === "circle"} onClick={() => setShape("circle")}>
+                koło
+              </button>
+              <button aria-pressed={shape === "bar"} onClick={() => setShape("bar")}>
+                pasek
+              </button>
+            </div>
+            {num > 0 && (
+              <button className="btn btn-sm btn-ghost" onClick={() => setFilled(new Set())}>
+                Wyczyść
+              </button>
+            )}
           </div>
           {target && (
             <p className={`fraction-goal${hit ? " ok" : ""}`} role="status">

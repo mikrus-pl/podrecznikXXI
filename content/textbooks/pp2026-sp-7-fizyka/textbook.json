@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VII szkoły podstawowej — podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Fizyka w klasie VII ma 1 godzinę tygodniowo (ramowy plan nauczania, Dz.U. 2026 poz. 1028), czyli ok. 30 lekcji w roku. Pierwsze półrocze to dział 1 „Dociekanie naukowe – jak badamy świat?”, bo tak każą warunki realizacji podstawy: uczeń poznaje drogę badacza (obserwacja, pytanie, hipoteza, doświadczenie, pomiar, dane, wniosek) na prostych zjawiskach z codzienności — spadaniu, wahadle, stygnięciu herbaty. Drugie półrocze to dział 2 „Fale, dźwięk i światło”: najbardziej obrazowy dział, w którym wystarczają rachunki z klasy VII (f = 1/T, v = λ·f) i wiele da się zobaczyć i zbudować samodzielnie. Z wymagań do wyboru wybraliśmy 2.p1.2 (długość i prędkość fali) i 2.p1.4 (załamanie światła). Działy 3 (siły, ruch, energia), 4 (prąd) i 5 (Ziemia i Wszechświat) zostają na klasę VIII z 2 godzinami tygodniowo — wymagają więcej obliczeń, a dział 5 korzysta z pojęć energii i grawitacji.",
+  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło — z interaktywnymi laboratoriami 3D i doświadczeniami do domu.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",

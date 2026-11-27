@@ -154,7 +154,7 @@ pairs:
 ```reveal
 title: Zadanie — obserwacja czy wyjaśnienie?
 prompt: 'Które zdania to obserwacje, a które to próby wyjaśnienia? (a) Lód na parapecie topi się szybciej w słońcu niż w cieniu. (b) Słońce grzeje lód. (c) Kartka spada wolniej niż gumka. (d) Kartkę hamuje powietrze.'
-hint: Obserwacja mówi, CO się dzieje. Wyjaśnienie mówi, DLACZEGO.
+hint: Obserwacja mówi, **co** się dzieje. Wyjaśnienie mówi, **dlaczego**.
 answer: 'Obserwacje: **(a)** i **(c)** — opisują to, co widać. Wyjaśnienia: **(b)** i **(d)** — podają przyczynę. Są rozsądne, ale trzeba je sprawdzić doświadczeniem.'
 ```
 

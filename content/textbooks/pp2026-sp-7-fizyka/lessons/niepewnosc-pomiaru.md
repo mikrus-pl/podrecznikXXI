@@ -124,9 +124,9 @@ Wróćmy do pięciu stoperów:
 ```steps
 title: Średnia z pięciu pomiarów
 steps:
-  - text: 'Dodaj wszystkie wyniki: $1{,}93 + 2{,}08 + 2{,}01 + 1{,}97 + 2{,}11 = 10{,}10$ (s)'
+  - text: 'Dodaj wszystkie wyniki: $1{,}93 + 2{,}08 + 2{,}01 + 1{,}97 + 2{,}11 = 10{,}10\ \text{s}$'
   - text: 'Podziel przez liczbę pomiarów: $10{,}10\ \text{s} : 5 = 2{,}02\ \text{s}$'
-  - text: 'Najmniejszy wynik to 1,93 s, a największy 2,11 s. Różnica: $2{,}11 - 1{,}93 = 0{,}18$ (s)'
+  - text: 'Najmniejszy wynik to 1,93 s, a największy 2,11 s. Różnica: $2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}$'
   - text: 'Połowa tej różnicy to $0{,}09\ \text{s}$. Tyle mniej więcej może się mylić nasz wynik — to **niepewność pomiaru**.'
   - title: Zapis wyniku
     text: 'Fizyk zapisze: $T = (2{,}02 \pm 0{,}09)\ \text{s}$. Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między 1,93 s a 2,11 s.'

@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.2] — 2026-11-27
+
+### Zmieniono
+- Skrócono i uproszczono opis podręcznika widoczny dla ucznia i rodzica w spisie treści (szczegółowe uzasadnienie podziału wymagań zostaje w tym dzienniku zmian).
+- Poprawki językowe i redakcyjne w lekcjach rozdziału o liczbach naturalnych i o ułamkach (m.in. usunięcie błędów odmiany i pleonazmów, naturalniejsze sformułowania, prostszy opis działki bez litery algebraicznej $d$, zastąpienie obcego słowa „pizzaiolo” oraz skrótów T/DT/ST pełnymi nazwami).
+
 ## [0.2.1] — 2026-11-27
 
 ### Zmieniono

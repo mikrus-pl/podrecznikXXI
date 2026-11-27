@@ -25,7 +25,7 @@ steps:
     text: 'Gdy uzbiera się **10 torebek**, wkładamy je do pudełka. W pudełku jest 10 razy po 10, czyli **100** cukierków — **setka**.'
   - text: 'Na stole zostały 2 pudełka, 4 torebki i 7 luźnych cukierków. Teraz liczenie jest łatwe: to **247** cukierków.'
   - title: Wniosek
-    text: 'Dziesięć rzeczy jednego rodzaju zamieniamy na jedną rzecz „większą”. Na tym pomyśle opiera się nasz sposób zapisywania liczb.'
+    text: 'Dziesięć mniejszych sztuk pakujemy w jedną większą paczkę. Na tym pomyśle opiera się nasz sposób zapisywania liczb.'
 done: Rozumiem!
 ```
 
@@ -170,7 +170,7 @@ answer: 'Ola zbuduje **7 słupków** (to 70 kostek) i zostaną jej **4 kostki**.
 title: Zadanie 2 — wyzwanie
 prompt: Z cyfr 4, 0 i 7 (każdej użyj raz) ułóż największą i najmniejszą liczbę trzycyfrową.
 hint: Największa cyfra powinna stać w rzędzie, który jest wart najwięcej. A czy liczba może zaczynać się od zera?
-answer: 'Największa to **740** — siódemka na miejscu setek. Najmniejsza to **407**. Zapis 047 to tak naprawdę 47, czyli liczba dwucyfrowa — zapis liczby nie zaczyna się od zera.'
+answer: 'Największa to **740** — siódemka na miejscu setek. Najmniejsza to **407**. Zapis 047 to tak naprawdę 47, czyli liczba dwucyfrowa — liczby trzycyfrowej nie zaczynamy od zera.'
 ```
 
 ## Sprawdź się

@@ -23,7 +23,7 @@ Każdy przyrząd ma swoje granice. Zanim zaczniesz mierzyć, sprawdź dwie rzecz
 title: Dwie liczby, które musisz znać
 steps:
   - icon: 🔝
-    text: '**Zakres** to największa wartość, jaką przyrząd może zmierzyć. Linijka szkolna ma zakres 30 cm, a menzurka na zdjęciu — 100 ml.'
+    text: '**Zakres** to największa wartość, jaką przyrząd może zmierzyć. Linijka szkolna ma zakres 30 cm, a menzurka poniżej — 100 ml.'
   - icon: 📐
     text: '**Działka elementarna** to wartość odpowiadająca odstępowi między dwiema **sąsiednimi** kreskami podziałki. Mówi, jak dokładny jest przyrząd.'
   - text: 'Jak ją obliczyć? Weź dwie kreski z liczbami, np. **10 ml** i **20 ml**. Policz odstępy między nimi — jest ich **5**.'

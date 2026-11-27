@@ -69,7 +69,7 @@ cards:
   - front: rząd
     back: Miejsce cyfry w liczbie, np. jedności, dziesiątki, setki, tysiące.
   - front: klasa
-    back: Trzy kolejne rzędy, np. klasa tysięcy (T, DT, ST). Między klasami robimy odstęp.
+    back: Trzy kolejne rzędy, np. klasa tysięcy (tysiące, dziesiątki tysięcy, setki tysięcy). Między klasami robimy odstęp.
   - front: oś liczbowa
     back: Prosta z zaznaczonym zerem, zwrotem i jednostką. Każda liczba ma na niej swój punkt.
   - front: 'znak ≈'

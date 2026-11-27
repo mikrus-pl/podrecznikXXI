@@ -261,7 +261,11 @@ export function Scene({ spec }: { spec: SceneSpec }) {
           </button>
         </div>
       </div>
-      {spec.caption && <p className="scene-caption">{spec.caption}</p>}
+      {spec.caption && (
+        <p className="scene-caption">
+          <MiniMarkdown text={spec.caption} inline />
+        </p>
+      )}
 
       <div className="scene-layout">
         <div className="scene-main">

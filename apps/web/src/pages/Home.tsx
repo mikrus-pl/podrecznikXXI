@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
-import type { Subject } from "@podrecznik/shared";
+import { gradeLabel, plural, type Subject } from "@podrecznik/shared";
 import { ElementTile } from "../components/ElementTile";
 import { VersionStatusPill } from "../components/VersionStatusPill";
 import { useCatalog } from "../lib/api";
@@ -78,8 +78,8 @@ export function HomePage() {
             </span>
           </h1>
           <p className="hero-lead">
-            Cała podstawa programowa zamieniona w <strong>żywe, interaktywne lekcje</strong>. Wybierz rok podstawy, klasę i
-            przedmiot — dostaniesz spis treści, który da się dotknąć, i lekcje, które odpowiadają.
+            Polskie podręczniki szkolne na nowo — z <strong>modelami 3D, doświadczeniami i zadaniami</strong>, które od razu
+            odpowiadają. Wybierz klasę i przedmiot, a dostaniesz przejrzysty spis treści i żywe lekcje zgodne z podstawą programową.
           </p>
           <div className="row wrap" style={{ gap: 12 }}>
             <Link to="/nauka" className="btn btn-primary">
@@ -91,11 +91,11 @@ export function HomePage() {
           </div>
           <dl className="hero-stats">
             <div>
-              <dt>wersje podstawy</dt>
+              <dt>{plural(data?.versions.length ?? 4, "wersja podstawy", "wersje podstawy", "wersji podstawy")}</dt>
               <dd>{data?.versions.length ?? "–"}</dd>
             </div>
             <div>
-              <dt>przedmioty</dt>
+              <dt>{plural(subjects.length || 52, "przedmiot", "przedmioty", "przedmiotów")}</dt>
               <dd>{subjects.length || "–"}</dd>
             </div>
             <div>
@@ -121,14 +121,60 @@ export function HomePage() {
         </div>
       </div>
 
+      {data?.textbooks && data.textbooks.length > 0 && (
+        <section className="section page">
+          <div className="section-head">
+            <h2 className="section-title">
+              Zacznij <span className="gradient-text">od razu</span>
+            </h2>
+            <p className="muted" style={{ maxWidth: 440 }}>
+              Te podręczniki mają już interaktywne lekcje ze scenami 3D, przewodnikami krok po kroku i zadaniami. Kliknij i
+              wypróbuj bez szukania.
+            </p>
+          </div>
+          <div className="ready-books">
+            {data.textbooks.map((tb) => {
+              const subj = subjects.find((s) => s.id === tb.subjectId);
+              const href = `/podrecznik/${tb.versionId}/${tb.school}/${tb.grade}/${tb.subjectId}${tb.level ? `?level=${tb.level}` : ""}`;
+              return (
+                <Link
+                  key={tb.id}
+                  to={href}
+                  className="book-card glass spotlight"
+                  style={{ "--el": subj?.color ?? "var(--lime)" } as CSSProperties}
+                >
+                  <div className="book-card-top">
+                    <span className="book-symbol">{subj?.symbol ?? tb.title.slice(0, 2)}</span>
+                    <span className="pill">
+                      {tb.school === "sp" ? "Szkoła podstawowa" : "Liceum"} · {gradeLabel(tb.school, tb.grade)}
+                    </span>
+                  </div>
+                  <h3>{tb.title}</h3>
+                  <p className="muted book-desc">{tb.description}</p>
+                  <div className="book-meta">
+                    <span className="pill lime">
+                      {tb.lessonsWithContent}{" "}
+                      {plural(tb.lessonsWithContent, "gotowa lekcja", "gotowe lekcje", "gotowych lekcji")}
+                    </span>
+                    <span className="book-go">
+                      Otwórz <span className="arrow">→</span>
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
       <section className="section page">
         <div className="section-head">
           <h2 className="section-title">
             Od paragrafu do <span className="gradient-text">przygody</span>
           </h2>
           <p className="muted" style={{ maxWidth: 420 }}>
-            Każdy temat wyrasta z konkretnego wymagania podstawy programowej. Wiemy, co realizuje każda lekcja — i co jeszcze
-            zostało do opracowania.
+            Każdy temat wyrasta z konkretnego wymagania podstawy programowej — ale w środku czekają proste wyjaśnienia, modele
+            i zadania zamiast szkolnego żargonu.
           </p>
         </div>
         <div className="steps">
@@ -136,19 +182,19 @@ export function HomePage() {
             n="01"
             accent="var(--lime)"
             title="Podstawa programowa"
-            text="Rozporządzenia MEN 2024–2027 rozebrane na cele i wymagania szczegółowe, z oficjalną numeracją i źródłem w Dzienniku Ustaw."
+            text="Rozporządzenia MEN 2024–2027 rozpisane na czytelne cele i wymagania szczegółowe — zawsze wiadomo, czego dotyczy dana lekcja."
           />
           <StepCard
             n="02"
             accent="var(--cyan)"
             title="Interaktywny spis treści"
-            text="Rozdziały i tematy dla każdej klasy, mapa wiedzy, postęp i podgląd wymagań realizowanych w każdej lekcji."
+            text="Rozdziały i tematy dla każdej klasy, mapa wiedzy, Twój postęp oraz szybki podgląd wymagań bez szukania w dokumentach."
           />
           <StepCard
             n="03"
             accent="var(--pink)"
             title="Lekcje, które odpowiadają"
-            text="Laboratoria, quizy z natychmiastową informacją zwrotną, fiszki i symulacje — wersjonowane jak kod, z historią zmian."
+            text="Sceny 3D, przewodniki krok po kroku, laboratoria, quizy z natychmiastowym wyjaśnieniem i fiszki do powtórki."
           />
         </div>
       </section>

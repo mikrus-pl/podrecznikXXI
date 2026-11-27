@@ -15,8 +15,13 @@
 }
 .calc-form {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(118px, 1fr) minmax(175px, 1.45fr) minmax(82px, 0.7fr);
   gap: 12px;
+}
+@media (max-width: 560px) {
+  .calc-form {
+    grid-template-columns: 1fr;
+  }
 }
 .calc-form label {
   display: flex;
@@ -25,6 +30,7 @@
 }
 .calc-form .input {
   border-radius: 14px;
+  padding-right: 14px;
 }
 .calc-result {
   --v: var(--lime);
@@ -136,6 +142,12 @@
   color: var(--v);
   background: color-mix(in srgb, var(--v) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--v) 40%, transparent);
+  transition: transform 0.2s var(--ease-spring), background 0.2s, border-color 0.2s;
+}
+.cell-link:hover {
+  transform: scale(1.1);
+  background: color-mix(in srgb, var(--v) 26%, transparent);
+  border-color: var(--v);
 }
 
 .vcards {

@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { levelLabel, plural, type Level, type RequirementItem, type SchoolId } from "@podrecznik/shared";
 import { ApiError, useCatalog, useRequirements } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
+import { stageLabel } from "../lib/labels";
 import "./Curriculum.css";
 import "./Toc.css";
 
@@ -91,7 +92,7 @@ export function CurriculumPage() {
         </h1>
         <div className="row wrap" style={{ gap: 8 }}>
           <span className="pill">{d.school === "sp" ? "szkoła podstawowa" : "liceum"}</span>
-          <span className="pill">etap {d.stage}</span>
+          <span className="pill">{stageLabel(d.stage)}</span>
           {d.grades.length > 0 && <span className="pill">klasy {d.grades.join(", ")}</span>}
           {d.variant && <span className="pill mono">{d.variant}</span>}
           {d.resolvedFrom !== d.versionId && <span className="pill cyan">bez zmian od {d.resolvedFrom.replace("pp", "PP ")}</span>}
@@ -106,11 +107,10 @@ export function CurriculumPage() {
               <>
                 {" · "}
                 <a href={d.source.url} target="_blank" rel="noreferrer">
-                  dokument
+                  dokument urzędowy ↗
                 </a>
               </>
             )}
-            {d.extraction?.confidence && <> · pewność ekstrakcji: {d.extraction.confidence}</>}
           </p>
         )}
       </header>

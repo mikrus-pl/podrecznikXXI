@@ -97,10 +97,13 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         <div className="search-results" role="listbox">
           {q.trim().length < 2 && (
             <div className="search-hint">
-              Przeszukujesz wszystkie wymagania podstaw programowych i tematy lekcji. Wpisz co najmniej 2 znaki.
+              Szukaj tematów lekcji, przedmiotów i wymagań podstawy programowej. Wpisz co najmniej 2 znaki.
             </div>
           )}
-          {q.trim().length >= 2 && !loading && hits.length === 0 && <div className="search-hint">Nic nie znaleziono.</div>}
+          {q.trim().length >= 2 && loading && hits.length === 0 && <div className="search-hint">Szukam…</div>}
+          {q.trim().length >= 2 && !loading && hits.length === 0 && (
+            <div className="search-hint">Nic nie znaleziono dla „{q.trim()}”. Spróbuj innego słowa.</div>
+          )}
           {hits.map((h, i) => (
             <button
               key={`${h.href}-${i}`}

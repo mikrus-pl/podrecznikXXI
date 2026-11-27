@@ -12,7 +12,7 @@ keywords: [dzielenie, iloraz, kreska ułamkowa]
 
 ## Trzy pizze, cztery osoby
 
-Na urodzinach Zosi zostały **3 pizze**, a chętnych jest **4 osoby**. Jak podzielić je sprawiedliwie?
+Na urodzinach Zosi zostały **3 pizze**, a przy stole siedzą **4 osoby**. Jak podzielić je sprawiedliwie?
 
 ```steps
 title: Sprawiedliwy podział
@@ -111,7 +111,7 @@ questions:
       - text: '$\frac{2}{5}$ tabliczki'
         correct: true
       - text: '$\frac{5}{2}$ tabliczki'
-        feedback: Wtedy każdy dostałby więcej niż dwie tabliczki — a jest ich tylko dwie!
+        feedback: Wtedy każda osoba dostałaby więcej niż dwie tabliczki — a są tylko dwie!
       - text: '$\frac{1}{5}$ tabliczki'
         feedback: Tyle przypada na osobę z jednej tabliczki, a tabliczki są dwie.
       - text: '$\frac{3}{5}$ tabliczki'

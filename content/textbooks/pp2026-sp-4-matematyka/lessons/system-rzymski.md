@@ -12,7 +12,7 @@ keywords: [cyfry rzymskie, system rzymski, I, V, X, L, C, D, M, reguła odejmowa
 
 ## Gdzie spotkasz cyfry rzymskie?
 
-Ten podręcznik nazywa się **Podręcznik XXI**. Chodzi o XXI wiek, czyli dwudziesty pierwszy. A Ty chodzisz do klasy **IV**. To zapis, którego używali starożytni Rzymianie ponad dwa tysiące lat temu.
+Ten podręcznik nazywa się **Podręcznik XXI**. Chodzi o XXI wiek, czyli dwudziesty pierwszy. W szkole klasy też mają rzymskie numery — na przykład klasa **IV**. To zapis, którego używali starożytni Rzymianie ponad dwa tysiące lat temu.
 
 ```steps
 title: Cyfry rzymskie wokół nas

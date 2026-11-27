@@ -59,12 +59,17 @@ export function LearnPage() {
   const schoolYear = currentSchoolYear();
 
   const update = (patch: Record<string, string | number | null | undefined>, scrollTo?: string) => {
-    const next = new URLSearchParams(params);
-    for (const [k, val] of Object.entries(patch)) {
-      if (val === null || val === undefined || val === "") next.delete(k);
-      else next.set(k, String(val));
-    }
-    setParams(next, { replace: true });
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        for (const [k, val] of Object.entries(patch)) {
+          if (val === null || val === undefined || val === "") next.delete(k);
+          else next.set(k, String(val));
+        }
+        return next;
+      },
+      { replace: true },
+    );
     if (scrollTo) {
       setTimeout(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
     }
@@ -81,6 +86,7 @@ export function LearnPage() {
 
   const school = catalog?.schools.find((x) => x.id === s);
   const version = catalog?.versions.find((x) => x.versionId === v);
+  const preselectedSubject = subjectParam ? catalog?.subjects.find((x) => x.id === subjectParam) : undefined;
 
   const tocHref = useMemo(() => {
     if (!ready) return null;
@@ -112,12 +118,29 @@ export function LearnPage() {
           Sekwencja <span className="gradient-text">startowa</span>
         </h1>
         <p className="muted">
-          Pięć kroków od podstawy programowej do interaktywnego spisu treści. Każdy wybór zapisuje się w adresie strony —
-          możesz go wysłać uczniom.
+          Wybierz podstawę programową, szkołę, klasę i przedmiot, aby otworzyć interaktywny spis treści. Każdy wybór zapisuje
+          się w adresie strony — możesz go wysłać uczniom albo rodzicom.
         </p>
+        {preselectedSubject && !g && (
+          <p className="learn-preselected">
+            Wybrany przedmiot: <strong>{preselectedSubject.name}</strong> — wskaż poniżej podstawę, szkołę i klasę.
+          </p>
+        )}
       </header>
 
-      <Step id="krok-wersja" n="01" title="Podstawa programowa" hint={`Rok wejścia w życie. Bieżący rok szkolny: ${schoolYear}.`}>
+      <Step
+        id="krok-wersja"
+        n="01"
+        title="Podstawa programowa"
+        hint={
+          <>
+            Rok wejścia w życie (bieżący rok szkolny: {schoolYear}). Nie wiesz, która obowiązuje?{" "}
+            <Link to="/wersje" className="step-link">
+              Sprawdź w kalkulatorze →
+            </Link>
+          </>
+        }
+      >
         <div className="versions">
           {(catalog?.versions ?? []).map((ver) => {
             const rollout = ver.rollout.filter((r) => r.schoolYear === schoolYear);
@@ -144,7 +167,8 @@ export function LearnPage() {
           })}
         </div>
         {version && (version.summary || version.highlights.length > 0) && (
-          <div className="version-detail glass">
+          <details className="version-detail glass">
+            <summary>Co zmienia {version.shortName}?</summary>
             <p>{version.summary}</p>
             {version.highlights.length > 0 && (
               <ul>
@@ -153,7 +177,7 @@ export function LearnPage() {
                 ))}
               </ul>
             )}
-          </div>
+          </details>
         )}
       </Step>
 
@@ -221,7 +245,7 @@ export function LearnPage() {
         locked={!g}
         hint={
           offerings.data && !offerings.data.notice
-            ? `${offerings.data.subjects.length} ${plural(offerings.data.subjects.length, "przedmiot", "przedmioty", "przedmiotów")} w tej konfiguracji`
+            ? `${offerings.data.subjects.length} ${plural(offerings.data.subjects.length, "przedmiot", "przedmioty", "przedmiotów")} w tej klasie · ★ opracowany podręcznik z lekcjami`
             : undefined
         }
       >
@@ -257,11 +281,15 @@ export function LearnPage() {
                     <>
                       {o.isNew && <span className="mini new">NOWY</span>}
                       {!o.isNew && o.changed && <span className="mini" title={o.changeNote ?? "zmiany względem poprzedniej podstawy"}>Δ</span>}
-                      {o.levels.includes("rozszerzony") && <span className="mini">R</span>}
-                      {o.hasCuratedTextbook && <span className="mini">★</span>}
+                      {o.levels.includes("rozszerzony") && <span className="mini" title="dostępny zakres rozszerzony">R</span>}
+                      {o.hasCuratedTextbook && <span className="mini" title="opracowany podręcznik z interaktywnymi lekcjami">★</span>}
                     </>
                   }
-                  onClick={() => update({ subject: o.subjectId, level: null, variant: null }, "krok-zakres")}
+                  onClick={() => {
+                    const hasExtra =
+                      o.levels.filter((l) => l !== null).length > 1 || o.variants.filter((x) => x !== null).length > 1;
+                    update({ subject: o.subjectId, level: null, variant: null }, hasExtra ? "krok-zakres" : undefined);
+                  }}
                 />
               );
             })}

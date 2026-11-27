@@ -248,6 +248,19 @@
 .quiz-q.wrong .quiz-result strong {
   color: var(--sun);
 }
+.quiz-score {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+.quiz-score.ok {
+  background: rgba(46, 229, 157, 0.16);
+  color: var(--mint);
+}
 
 /* ───── laboratorium ułamków ───── */
 
@@ -387,6 +400,16 @@
   background: linear-gradient(160deg, color-mix(in srgb, var(--w) 22%, transparent), rgba(255, 255, 255, 0.04));
   border: 1px solid color-mix(in srgb, var(--w) 40%, transparent);
 }
+.flashcard-tag {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
 .flashcard-face.back {
   background: var(--bg-3);
   border: 1px solid var(--border-strong);
@@ -453,6 +476,17 @@
 }
 .callout p {
   margin: 0;
+}
+.callout p + p {
+  margin-top: 0.6em;
+}
+.callout ul,
+.callout ol {
+  margin: 8px 0;
+  padding-left: 1.3em;
+}
+.callout li + li {
+  margin-top: 4px;
 }
 
 /* ───── oś liczbowa ───── */
@@ -531,6 +565,7 @@
 }
 .tl-dot:hover,
 .tl-dot.on {
+  z-index: 2;
   transform: scale(1.35);
   background: var(--w);
   box-shadow: 0 0 14px var(--w);

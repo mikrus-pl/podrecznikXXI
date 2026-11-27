@@ -63,7 +63,7 @@ W każdym doświadczeniu są trzy rodzaje wielkości:
 
 ## Laboratorium wahadła
 
-Za Twoim wahadłem wisi **wahadło wzorcowe**: 100 cm, 100 g, 10°. Oba zaczynają ruch w tej samej chwili. Jeśli po zmianie wahadła dalej kołyszą się razem, to zmiana nie wpłynęła na okres.
+Za Twoim wahadłem wisi **wahadło wzorcowe**: 100 cm, 100 g, 10°. Oba zaczynają ruch w tej samej chwili. Jeśli po Twojej zmianie oba wahadła dalej kołyszą się w jednym rytmie, to ta zmiana nie wpłynęła na okres.
 
 ```scene
 model: fizyka/wahadlo

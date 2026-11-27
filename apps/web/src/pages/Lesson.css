@@ -21,11 +21,9 @@
 @media (max-width: 1020px) {
   .lesson-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
-  .lesson-side {
-    order: -1;
-  }
-  .lesson-side .side-toc {
+  .lesson-side .side-box-toc {
     display: none;
   }
 }
@@ -108,9 +106,27 @@
   border-color: var(--el);
   transform: translateY(-2px);
 }
+.lesson-nav-card.is-upcoming {
+  opacity: 0.58;
+  border-style: dashed;
+  cursor: default;
+}
+.lesson-nav-card.is-upcoming:hover {
+  border-color: var(--border);
+  transform: none;
+}
 .lesson-nav-card.next {
   grid-column: 2;
   text-align: right;
+}
+@media (max-width: 600px) {
+  .lesson-nav {
+    grid-template-columns: 1fr;
+  }
+  .lesson-nav-card.next {
+    grid-column: auto;
+    text-align: left;
+  }
 }
 .lesson-side-inner {
   position: sticky;
@@ -138,9 +154,14 @@
 }
 .side-toc a {
   color: var(--muted);
+  transition: color 0.2s;
 }
-.side-toc a:hover {
+.side-toc a:hover,
+.side-toc a.is-active {
   color: var(--el);
+}
+.side-toc a.is-active {
+  font-weight: 600;
 }
 .side-reqs {
   list-style: none;

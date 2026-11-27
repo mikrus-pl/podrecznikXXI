@@ -180,7 +180,7 @@ pairs:
 ```quiz
 title: Pięć pytań
 questions:
-  - question: Zaznacz elementy, które mają WSZYSTKIE komórki.
+  - question: Zaznacz elementy, które mają **wszystkie** komórki.
     multiple: true
     options:
       - { text: błona komórkowa, correct: true }

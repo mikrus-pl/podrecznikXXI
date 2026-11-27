@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.1.1] — 2026-11-27
+
+### Zmieniono
+- Skrócono i uproszczono opis podręcznika w spisie treści, aby był przyjazny dla ucznia i rodzica (szczegółowy podział godzin i wymagań pozostaje poniżej w tym pliku).
+- Poprawki redakcyjne w rozdziale „Komórka”: usunięto żargon podstawy programowej z tekstu dla ucznia, poprawiono tytuł sekcji o Hooke’u („Korek pod mikroskopem”), zastąpiono wersaliki pogrubieniem, zamieniono mylące pytanie wielokrotnego wyboru z jedną odpowiedzią w powtórce na jednokrotny wybór i rozpisano listę kontrolną przed sprawdzianem punkt po punkcie.
+
 ## [0.1.0] — 2026-11-27
 
 ### Dodano

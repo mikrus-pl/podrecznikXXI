@@ -19,7 +19,7 @@ title: Skąd się bierze ułamek?
 steps:
   - icon: 🍕
     text: 'Na stole leży **jedna** cała pizza. To nasza **całość**.'
-  - text: 'Pizzaiolo kroi ją na **4 równe** kawałki — tak, żeby żaden nie był większy od innych.'
+  - text: 'Kroją ją na **4 równe** kawałki — tak, żeby żaden nie był większy od innych.'
   - text: 'Ola bierze **1** kawałek z **4**. To **jedna czwarta** pizzy. Zapisujemy: $\frac{1}{4}$.'
   - text: 'Tymek oddaje Oli swój kawałek. Ola ma już **2** kawałki z 4, czyli **dwie czwarte**: $\frac{2}{4}$.'
   - text: 'Gdy wszyscy zjedzą swoje kawałki, znikną **cztery czwarte** pizzy — cała pizza: $\frac{4}{4} = 1$.'
@@ -30,7 +30,7 @@ done: Rozumiem!
 
 ## Kroimy pizzę
 
-Teraz Ty jesteś pizzaiolo. Przejdź przewodnik, a potem krój pizzę suwakiem „Mianownik” i wybieraj kawałki suwakiem „Licznik”.
+Teraz Twoja kolej przy desce do krojenia. Przejdź przewodnik, a potem krój pizzę suwakiem „Mianownik” i wybieraj kawałki suwakiem „Licznik”.
 
 ```scene
 model: matematyka/pizza
@@ -150,7 +150,7 @@ A teraz eksperyment. Suwakiem zmień mianownik — podzielisz całość na inną
 
 ```fraction
 title: Laboratorium — zadanie 2
-task: Ustaw mianownik 8 i zamaluj tyle części, żeby było ich tyle samo co trzech czwartych. Co zauważasz?
+task: 'Zamaluj tyle z 8 części paska, żeby razem dawały tyle samo co $\frac{3}{4}$. Co zauważasz?'
 denominator: 8
 shape: bar
 maxDenominator: 12
@@ -229,7 +229,7 @@ questions:
 
 ```reveal
 title: Zadanie 1
-prompt: Ola przeczytała 3 rozdziały z książki, która ma 8 rozdziałów. Jaką część książki przeczytała? Jaka część zostało jej do przeczytania?
+prompt: Ola przeczytała 3 rozdziały z książki, która ma 8 rozdziałów. Jaką część książki przeczytała? Jaka część została jej do przeczytania?
 hint: Całością jest 8 rozdziałów — to będzie mianownik.
 answer: 'Ola przeczytała $\frac{3}{8}$ książki. Do przeczytania zostało jej $\frac{5}{8}$, bo $3 + 5 = 8$ rozdziałów.'
 ```
@@ -255,7 +255,7 @@ cards:
   - front: '$\frac{1}{4}$'
     back: jedna czwarta, czyli ćwierć
   - front: '$\frac{4}{4}$'
-    back: cztery czwarte, czyli cała całość — 1
+    back: cztery czwarte, czyli jedna całość — 1
 ```
 
 ## Podsumowanie

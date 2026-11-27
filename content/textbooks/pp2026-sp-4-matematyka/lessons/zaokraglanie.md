@@ -129,7 +129,7 @@ text: 'Czasem zaokrąglenie „przeskakuje” przez kilka rzędów: 995 zaokrąg
 
 ## Zaokrąglanie w sklepie
 
-Zaokrąglanie pomaga **szacować** — szybko sprawdzić, mniej więcej ile coś wyniesie.
+Zaokrąglanie pomaga **szacować** — szybko sprawdzić, ile mniej więcej coś wyniesie.
 
 ```reveal
 title: Czy wystarczy pieniędzy?
@@ -187,7 +187,7 @@ questions:
 
 ```reveal
 title: Zadanie — wyzwanie
-prompt: Zosia pomyślała liczbę dwucyfrową. Po zaokrągleniu do dziesiątek wyszło jej 70. Jakie liczby mogła pomyśleć Zosia? Ile ich jest?
+prompt: Zosia pomyślała o pewnej liczbie dwucyfrowej. Po zaokrągleniu do dziesiątek wyszło jej 70. Jakie to mogły być liczby? Ile ich jest?
 hint: Wyobraź sobie dolinkę 70 i dwie górki obok niej — przy 65 i przy 75. Które liczby stoczą się do 70?
 answer: 'Do 70 stoczą się liczby od 65 do 74: **65, 66, 67, 68, 69, 70, 71, 72, 73, 74** — razem 10 liczb. Liczba 75 leży na szczycie i według umowy toczy się w górę, do 80.'
 ```

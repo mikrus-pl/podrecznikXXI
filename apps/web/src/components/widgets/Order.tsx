@@ -38,7 +38,11 @@ export function Order({ spec }: { spec: OrderSpec }) {
       <div className="widget-label">
         <span>⇅</span> {spec.title ?? "Ułóż w kolejności"}
       </div>
-      {spec.task && <p>{spec.task}</p>}
+      {spec.task && (
+        <p className="fraction-task">
+          <MiniMarkdown text={spec.task} inline />
+        </p>
+      )}
       <ol className="order-list">
         {order.map((v, pos) => (
           <li key={v} className={`order-item${checked ? (v === pos ? " ok" : " bad") : ""}`}>
@@ -46,19 +50,35 @@ export function Order({ spec }: { spec: OrderSpec }) {
             <span className="grow">
               <MiniMarkdown text={items[v]!} inline />
             </span>
-            <button className="btn btn-sm btn-ghost" onClick={() => move(pos, -1)} disabled={pos === 0} aria-label="W górę">
+            <button className="btn btn-sm btn-ghost" onClick={() => move(pos, -1)} disabled={pos === 0} aria-label="Przesuń w górę">
               ↑
             </button>
-            <button className="btn btn-sm btn-ghost" onClick={() => move(pos, 1)} disabled={pos === order.length - 1} aria-label="W dół">
+            <button
+              className="btn btn-sm btn-ghost"
+              onClick={() => move(pos, 1)}
+              disabled={pos === order.length - 1}
+              aria-label="Przesuń w dół"
+            >
               ↓
             </button>
           </li>
         ))}
       </ol>
-      <div className="row">
+      <div className="row wrap">
         <button className="btn btn-sm btn-primary" onClick={() => setChecked(true)}>
           Sprawdź
         </button>
+        {checked && correct && (
+          <button
+            className="btn btn-sm"
+            onClick={() => {
+              setOrder(initial);
+              setChecked(false);
+            }}
+          >
+            ↺ Od nowa
+          </button>
+        )}
         {checked && <strong className={correct ? "ok-text" : "warn-text"}>{correct ? "✓ Idealnie!" : "Jeszcze nie — popraw czerwone pozycje."}</strong>}
       </div>
     </div>

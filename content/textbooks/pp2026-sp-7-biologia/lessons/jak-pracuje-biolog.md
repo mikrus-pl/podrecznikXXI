@@ -70,7 +70,7 @@ steps:
     text: Do kolby **A** dosypujemy łyżeczkę cukru. To jest **próba badawcza** — tu działa czynnik, którego wpływ badamy.
     focus: proba-badawcza
   - title: Próba kontrolna
-    text: Kolba **B** jest taka sama, tylko **bez cukru**. To **próba kontrolna**. Służy do porównania — bez niej nie wiadomo by było, czy gaz nie powstałby i tak.
+    text: Kolba **B** jest taka sama, tylko **bez cukru**. To **próba kontrolna**. Służy do porównania — bez niej nie byłoby wiadomo, czy gaz nie powstałby i tak.
     focus: proba-kontrolna
   - title: Te same warunki
     text: Obie kolby stoją w tej samej **kąpieli wodnej**. Termometr pokazuje około 30 °C. Wszystko, czego nie badamy, musi być w obu próbach **takie samo**.

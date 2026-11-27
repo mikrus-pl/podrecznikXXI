@@ -117,7 +117,14 @@ Tak może wyglądać notatka z tego badania.
 ```callout
 kind: zapamietaj
 title: 'Notatka: Czy przykryta herbata stygnie wolniej?'
-text: '**Pytanie badawcze:** Czy przykryta herbata stygnie wolniej niż nieprzykryta?  \n**Hipoteza:** Przykryta herbata stygnie wolniej.  \n**Przyrządy i materiały:** 2 jednakowe kubki, pokrywka, czajnik, 2 termometry kuchenne, stoper, miarka kuchenna.  \n**Przebieg:** Do obu kubków nalano po 250 ml gorącej wody o temperaturze 90 °C. Kubek B przykryto pokrywką. Co 4 minuty odczytywano temperaturę w obu kubkach. Bez zmian: ilość wody, kubki, miejsce na stole, temperatura w pokoju (20 °C).  \n**Wyniki:** w tabeli poniżej.  \n**Wniosek:** Po 20 minutach woda w przykrytym kubku miała o 12 °C wyższą temperaturę niż w otwartym. Hipoteza się potwierdziła: przykryta herbata stygnie wolniej.  \n**Źródła niedokładności:** termometry odczytywane co 1 °C, odczyt w obu kubkach nie w tej samej chwili, przeciąg z okna.'
+text: |
+  - **Pytanie badawcze:** Czy przykryta herbata stygnie wolniej niż nieprzykryta?
+  - **Hipoteza:** Przykryta herbata stygnie wolniej.
+  - **Przyrządy i materiały:** 2 jednakowe kubki, pokrywka, czajnik, 2 termometry kuchenne, stoper, miarka kuchenna.
+  - **Przebieg:** Do obu kubków nalano po 250 ml gorącej wody o temperaturze 90 °C. Kubek B przykryto pokrywką. Co 4 minuty odczytywano temperaturę w obu kubkach. Bez zmian: ilość wody, kubki, miejsce na stole, temperatura w pokoju (20 °C).
+  - **Wyniki:** w tabeli poniżej.
+  - **Wniosek:** Po 20 minutach woda w przykrytym kubku miała o 12 °C wyższą temperaturę niż w otwartym. Hipoteza się potwierdziła: przykryta herbata stygnie wolniej.
+  - **Źródła niedokładności:** termometry odczytywane co 1 °C, odczyt w obu kubkach nie w tej samej chwili, przeciąg z okna.
 ```
 
 Tabela wyników do tej notatki:

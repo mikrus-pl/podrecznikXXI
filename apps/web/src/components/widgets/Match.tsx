@@ -46,14 +46,18 @@ export function Match({ spec }: { spec: MatchSpec }) {
           {matched.size}/{pairs.length}
         </span>
       </div>
-      {spec.task && <p>{spec.task}</p>}
+      {spec.task && (
+        <p className="fraction-task">
+          <MiniMarkdown text={spec.task} inline />
+        </p>
+      )}
       <div className="match-cols">
         <div className="match-col">
           {pairs.map((p, i) => (
             <button
               key={i}
               className={`match-item${picked === i ? " picked" : ""}${matched.has(i) ? " ok" : ""}`}
-              onClick={() => !matched.has(i) && setPicked(i)}
+              onClick={() => !matched.has(i) && setPicked((prev) => (prev === i ? null : i))}
               disabled={matched.has(i)}
             >
               <MiniMarkdown text={p.left} inline />
@@ -74,7 +78,18 @@ export function Match({ spec }: { spec: MatchSpec }) {
         </div>
       </div>
       {done ? (
-        <p className="fraction-goal ok">✓ Wszystkie pary dopasowane!</p>
+        <div className="row wrap" style={{ gap: 10 }}>
+          <p className="fraction-goal ok">✓ Wszystkie pary dopasowane!</p>
+          <button
+            className="btn btn-sm"
+            onClick={() => {
+              setMatched(new Set());
+              setPicked(null);
+            }}
+          >
+            ↺ Od nowa
+          </button>
+        </div>
       ) : (
         <p className="dim" style={{ fontSize: 13 }}>
           {picked === null ? "Wybierz element z lewej kolumny." : "Teraz wybierz pasujący element z prawej."}

@@ -37,6 +37,45 @@
   color: var(--el);
   font-weight: 500;
 }
+.kmap-legend {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(12, 11, 24, 0.78);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
+.kmap-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kmap-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--el) 70%, white);
+}
+.kmap-swatch.content {
+  background: color-mix(in srgb, var(--el) 40%, transparent);
+  border-color: var(--el);
+}
+.kmap-swatch.done {
+  background: var(--el);
+  border-color: var(--el);
+}
+@media (max-width: 720px) {
+  .kmap-legend {
+    display: none;
+  }
+}
 .kmap-orbit {
   fill: none;
   stroke: rgba(255, 255, 255, 0.12);
@@ -101,7 +140,11 @@
   }
 }
 .kmap-node {
-  cursor: default;
+  cursor: pointer;
+}
+.kmap-node:focus-visible .kmap-node-bg {
+  stroke: var(--el);
+  stroke-width: 2.5;
 }
 .kmap-node-bg {
   fill: #0d0b1c;
