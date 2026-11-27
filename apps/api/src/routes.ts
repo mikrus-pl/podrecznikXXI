@@ -278,18 +278,27 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     const q = String((req.query as Record<string, unknown>).q ?? "").trim();
     const store = getStore();
     if (q.length < 2) return { q, hits: [] };
-    const needle = normalize(q);
+    // Polska fleksja: dla dłuższych słów porównujemy rdzeń (fotosynteza ≈ fotosyntezy ≈ fotosyntezę),
+    // a wszystkie słowa zapytania muszą wystąpić (AND).
+    const stems = normalize(q)
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((w) => (w.length >= 6 ? w.slice(0, w.length - 2) : w));
+    const matchText = (text: string) => {
+      const t = normalize(text);
+      return stems.every((st) => t.includes(st));
+    };
     const hits: SearchHit[] = [];
 
     for (const s of store.subjects) {
-      if (normalize(s.name).includes(needle))
+      if (matchText(s.name))
         hits.push({ kind: "subject", title: s.name, snippet: s.tagline, subjectId: s.id, href: `/nauka?subject=${s.id}` });
     }
     for (const t of store.textbooks.values()) {
       const m = t.manifest;
       for (const c of m.chapters)
         for (const l of c.lessons)
-          if (normalize(l.title).includes(needle))
+          if (matchText(l.title))
             hits.push({
               kind: "lesson",
               title: l.title,
@@ -304,7 +313,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     for (const set of store.sets.values()) {
       for (const r of flattenRequirements(set.sections)) {
         if (hits.length > 120) break;
-        if (normalize(r.text).includes(needle))
+        if (matchText(r.text))
           hits.push({
             kind: "requirement",
             title: `${set.subjectName}${set.level ? ` (${set.level === "rozszerzony" ? "R" : "P"})` : ""} — ${r.code}`,

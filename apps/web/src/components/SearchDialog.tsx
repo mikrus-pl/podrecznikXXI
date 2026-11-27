@@ -74,6 +74,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
           </svg>
           <input
             ref={inputRef}
+            autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="np. ułamki, fotosynteza, Mickiewicz, prawo Ohma…"
