@@ -4,7 +4,7 @@
  */
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { flattenRequirements } from "@podrecznik/shared";
 import { parse as parseYaml } from "yaml";
 import { ContentStore } from "../apps/api/src/content/store.js";
@@ -47,7 +47,12 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
     if (typeof model !== "string" || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(model)) return ["pole model: oczekiwano <przedmiot>/<nazwa>"];
     const file = join(SCENES_DIR, `${model}.scene.tsx`);
     if (!existsSync(file)) return [`brak pliku sceny apps/web/src/scenes/${model}.scene.tsx`];
-    const code = readFileSync(file, "utf8");
+    // id mogą być w pliku sceny albo w plikach pomocniczych tego przedmiotu (np. tablice elementów)
+    const dir = join(SCENES_DIR, model.split("/")[0]!);
+    const code = readdirSync(dir)
+      .filter((f) => /\.tsx?$/.test(f))
+      .map((f) => readFileSync(join(dir, f), "utf8"))
+      .join("\n");
     const ids = new Set<string>();
     const parts = (spec.parts ?? []) as { id?: unknown; name?: unknown }[];
     if (!Array.isArray(parts)) errs.push("parts: oczekiwano listy");

@@ -43,8 +43,13 @@ export interface SceneState {
   step: number;
   /** aktualny krok przewodnika (gdy step ≥ 0) */
   stepInfo: SceneStepInfo | null;
-  /** `params` widżetu nadpisane przez `state` bieżącego kroku */
+  /** `params` widżetu nadpisane przez `state` bieżącego kroku i wartości `controls` */
   state: Record<string, unknown>;
+  /**
+   * Scena może sama zmienić wartość w stanie — np. gdy klocki „policzyły się” same albo uczeń kliknął koralik.
+   * Jeśli to `id` suwaka/przełącznika z `controls`, kontrolka pod modelem przesunie się razem z modelem.
+   */
+  setValue(key: string, value: unknown): void;
   /** element, na którym skupia się bieżący krok przewodnika */
   focus: string | null;
   /** 1 = pełna animacja, 0 = użytkownik prosi o ograniczenie ruchu (prefers-reduced-motion) */
@@ -67,6 +72,7 @@ export const SceneContext = createContext<SceneState>({
   step: -1,
   stepInfo: null,
   state: {},
+  setValue: noop,
   focus: null,
   motion: 1,
   showMarkers: true,

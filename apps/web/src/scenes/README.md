@@ -67,7 +67,9 @@ export default function MojaScena() {
 | `<Part id anchor shell layer>` | element do klikania. `anchor` = miejsce numerowanego znacznika i cel kamery. `shell` = skorupa (błona, ściana) wybierana tylko, gdy pod kursorem nie ma nic innego; `layer` = priorytet (domyślnie 10, shell 0). |
 | `<PartMaterial color glow baseGlow opacity glass …>` | materiał, który świeci po wybraniu, przygasa, gdy wybrano inny. `glass` = półprzezroczysta, opalizująca powłoka. Przyjmuje wszystkie propsy `meshPhysicalMaterial`. |
 | `useScene()` | stan: `active`, `hovered`, `focus`, `step`, `state`, `motion`… |
-| `useSceneValue(key, domyślna)` | wartość z `params`/`state` kroku — tak scena reaguje na przewodnik (np. `state: { swim: true }`). |
+| `useSceneValue(key, domyślna)` | wartość z `params`/`state` kroku/`controls` — tak scena reaguje na przewodnik i suwaki. |
+| `useScene().setValue(key, v)` | scena sama zmienia wartość (np. klocki policzyły się same, uczeń kliknął koralik) — suwak o tym `id` przesunie się razem z modelem. |
+| `useFitScale(width, distance, { height })`, `<Fit width distance>` | zmniejsza szeroki model, gdy płótno jest wąskie (panel obok, telefon). |
 | `useSceneClock(speed)` | zegar animacji (ref, sekundy). Wywołaj przed własnym `useFrame`. |
 | `damp(x, cel, dt, λ)`, `smooth(t)` | płynne przejścia. |
 | `blobGeometry(deform)` / `useBlob` | bryły organiczne z deformowanej kuli (komórki, narządy, organelle). |

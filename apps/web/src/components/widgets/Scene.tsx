@@ -195,6 +195,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     step: mode === "steps" ? step : -1,
     stepInfo,
     state: { ...(spec.params ?? {}), ...(stepInfo?.state ?? {}), ...values },
+    setValue: (key, value) => setValues((o) => (o[key] === value ? o : { ...o, [key]: value })),
     focus,
     motion: reduced ? 0 : 1,
     showMarkers: spec.markers !== false && mode === "explore",

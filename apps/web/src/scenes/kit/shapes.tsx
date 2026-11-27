@@ -1,4 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
+import { useThree } from "@react-three/fiber";
 import { BufferGeometry, Mesh, Quaternion, SphereGeometry, Vector3 } from "three";
 import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
 import type { Vec3 } from "./context";
@@ -104,4 +105,22 @@ export function Arrow({ from, to, color = "#c6ff3d", width = 0.05, head = 0.28, 
       </mesh>
     </group>
   );
+}
+
+/**
+ * Skala, przy której model o zadanej szerokości (i opcjonalnie wysokości) mieści się w kadrze kamery
+ * oddalonej o `distance`. Płótno bywa wąskie (panel obok sceny, telefon) — szerokie modele trzeba wtedy zmniejszyć.
+ */
+export function useFitScale(width: number, distance: number, { height, fov = 40, margin = 0.9 }: { height?: number; fov?: number; margin?: number } = {}) {
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  const visibleH = 2 * distance * Math.tan((fov * Math.PI) / 360);
+  const byWidth = (visibleH * aspect * margin) / width;
+  const byHeight = height ? (visibleH * margin) / height : Infinity;
+  return Math.min(1, byWidth, byHeight);
+}
+
+/** Grupa, która zmniejsza zawartość tak, żeby zmieściła się w kadrze (zob. useFitScale). */
+export function Fit({ width, height, distance, fov, margin, children }: { width: number; height?: number; distance: number; fov?: number; margin?: number; children: ReactNode }) {
+  const k = useFitScale(width, distance, { height, fov, margin });
+  return <group scale={k}>{children}</group>;
 }

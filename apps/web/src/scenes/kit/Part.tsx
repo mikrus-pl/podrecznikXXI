@@ -34,11 +34,15 @@ export function Part({ id, anchor, shell, layer, children, ...group }: PartProps
   useEffect(() => {
     const a = anchorRef.current;
     if (!a) return;
+    // kilka <Part> z tym samym id (np. dwie wodniczki): kamera leci do pierwszego z jawnym `anchor`
+    const current = scene.anchors.get(id);
+    if (current && (current.userData.explicitAnchor || !anchor)) return;
+    a.userData.explicitAnchor = !!anchor;
     scene.anchors.set(id, a);
     return () => {
       if (scene.anchors.get(id) === a) scene.anchors.delete(id);
     };
-  }, [id, scene.anchors]);
+  }, [id, anchor, scene.anchors]);
 
   return (
     <PartIdContext.Provider value={id}>
