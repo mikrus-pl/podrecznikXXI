@@ -1,4 +1,10 @@
-import type { Level, RequirementItem, RequirementSection, SchoolId } from "./schemas.js";
+import type { Level, RequirementItem, RequirementSection, SchoolId, StageId } from "./schemas.js";
+
+/** Etap edukacyjny wynikający z klasy. */
+export function stageOf(school: SchoolId, grade: number): StageId {
+  if (school === "lo") return "lo";
+  return grade <= 3 ? "sp-1-3" : "sp-4-8";
+}
 
 const ROMAN: [number, string][] = [
   [1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"],

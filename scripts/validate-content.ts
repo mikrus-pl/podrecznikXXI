@@ -16,7 +16,14 @@ const warnings: { file: string; message: string }[] = [];
 
 // powiązania lekcji z wymaganiami: każdy kod musi istnieć w podstawie
 for (const { manifest } of store.textbooks.values()) {
-  const resolved = store.resolveSet(manifest.versionId, manifest.school, manifest.subjectId, manifest.level, manifest.variant);
+  const resolved = store.resolveSet(
+    manifest.versionId,
+    manifest.school,
+    manifest.subjectId,
+    manifest.level,
+    manifest.variant,
+    store.stageId(manifest.school, manifest.grade),
+  );
   if (!resolved) {
     warnings.push({ file: `textbooks/${manifest.id}`, message: "brak zestawu wymagań dla tego podręcznika (kody wymagań nie są sprawdzane)" });
     continue;

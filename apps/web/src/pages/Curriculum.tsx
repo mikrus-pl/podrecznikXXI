@@ -41,6 +41,7 @@ export function CurriculumPage() {
   const level = (search.get("level") as Level | null) ?? null;
   const variant = search.get("variant");
   const focus = search.get("code");
+  const stage = search.get("stage");
   const { data: catalog } = useCatalog();
   const req = useRequirements({
     versionId: params.versionId,
@@ -48,6 +49,7 @@ export function CurriculumPage() {
     subjectId: params.subjectId,
     level,
     variant,
+    stage,
   });
   const [filter, setFilter] = useState("");
   const subject = catalog?.subjects.find((s) => s.id === params.subjectId);
@@ -111,6 +113,13 @@ export function CurriculumPage() {
           </p>
         )}
       </header>
+
+      {d.description && !f && (
+        <details className="cur-description">
+          <summary>O przedmiocie — wstęp z podstawy programowej</summary>
+          <p className="muted">{d.description}</p>
+        </details>
+      )}
 
       <input className="input cur-filter" placeholder="Szukaj w wymaganiach…" value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Szukaj w wymaganiach" />
 

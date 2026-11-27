@@ -1,6 +1,6 @@
 ---
 title: Ułamek — część całości
-requirements: ["1.17"]
+requirements: ["kl4-6.1.17"]
 minutes: 45
 status: szkic
 goals:

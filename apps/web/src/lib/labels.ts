@@ -14,6 +14,15 @@ const VARIANTS: Record<string, string> = {
   "III.1.DJ": "oddziały dwujęzyczne",
   "III.2": "drugi język — kontynuacja",
   "III.2.0": "drugi język — od podstaw",
+  "II.1.DJ": "oddziały dwujęzyczne",
+  "II.2.DJ": "oddziały dwujęzyczne",
+  "III.DJ": "oddziały dwujęzyczne",
+  A1: "poziom A1 (oczekiwany)",
+  "A1+": "poziom A1+ (wyższy)",
+  A2: "poziom A2 (oczekiwany)",
+  B1: "poziom B1 (wyższy)",
+  kontynuacja: "kontynuacja",
+  "od-podstaw": "od podstaw",
 };
 
 export function variantLabel(v: string): string {

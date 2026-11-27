@@ -36,6 +36,8 @@ export interface SubjectOffer {
   variants: (string | null)[];
   grades: number[];
   changed: boolean;
+  /** przedmiot nie występował w poprzedniej wersji podstawy (dla tej szkoły) */
+  isNew: boolean;
   changeNote?: string | null;
   inheritsFrom?: VersionId | null;
   /** czy mamy dane wymagań (z podstawy) dla tej oferty */
@@ -66,6 +68,7 @@ export interface RequirementSetResponse {
   level: Level | null;
   variant: string | null;
   grades: number[];
+  description?: string | null;
   source: Record<string, string | null | undefined>;
   generalGoals: GeneralGoal[];
   sections: RequirementSection[];

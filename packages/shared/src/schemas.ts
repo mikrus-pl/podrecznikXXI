@@ -149,6 +149,8 @@ export const RequirementSetSchema = z.object({
   level: LevelSchema.nullable(),
   variant: z.string().nullable(),
   grades: z.array(z.number().int()),
+  /** wstęp do przedmiotu z rozporządzenia (jeśli jest) */
+  description: z.string().nullish(),
   source: z
     .object({
       sourceId: z.string().nullish(),

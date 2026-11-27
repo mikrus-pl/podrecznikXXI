@@ -255,7 +255,8 @@ export function LearnPage() {
                   mass={available ? `${o.requirementCount} ${plural(o.requirementCount, "wymaganie", "wymagania", "wymagań")}` : "w przygotowaniu"}
                   badges={
                     <>
-                      {o.changed && <span className="mini new">NOWE</span>}
+                      {o.isNew && <span className="mini new">NOWY</span>}
+                      {!o.isNew && o.changed && <span className="mini" title={o.changeNote ?? "zmiany względem poprzedniej podstawy"}>Δ</span>}
                       {o.levels.includes("rozszerzony") && <span className="mini">R</span>}
                       {o.hasCuratedTextbook && <span className="mini">★</span>}
                     </>

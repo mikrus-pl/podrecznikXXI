@@ -77,11 +77,14 @@ export const useRequirements = (p: {
   subjectId?: string;
   level?: Level | null;
   variant?: string | null;
+  stage?: string | null;
 }) =>
   useQuery({
     queryKey: ["requirements", p],
     queryFn: () =>
-      get<RequirementSetResponse>(`/api/curricula/${p.versionId}/${p.school}/${p.subjectId}${qs({ level: p.level, variant: p.variant })}`),
+      get<RequirementSetResponse>(
+        `/api/curricula/${p.versionId}/${p.school}/${p.subjectId}${qs({ level: p.level, variant: p.variant, stage: p.stage })}`,
+      ),
     enabled: Boolean(p.versionId && p.school && p.subjectId),
     retry: (count, err) => !(err instanceof ApiError && err.status === 404) && count < 2,
   });

@@ -26,7 +26,7 @@ const variant = variantArg ?? null;
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const store = new ContentStore(join(root, "content")).load();
-const resolved = store.resolveSet(versionId, school, subjectId, level, variant);
+const resolved = store.resolveSet(versionId, school, subjectId, level, variant, store.stageId(school, grade));
 if (!resolved) {
   console.error(`Brak wymagań podstawy dla ${versionId}/${school}/${subjectId}${level ? `/${level}` : ""} — najpierw npm run content:import.`);
   process.exit(1);

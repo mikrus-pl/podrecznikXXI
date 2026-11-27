@@ -1,6 +1,6 @@
 ---
 title: Ułamek jako wynik dzielenia
-requirements: ["1.18"]
+requirements: ["kl4-6.1.18"]
 minutes: 45
 status: szkic
 goals:

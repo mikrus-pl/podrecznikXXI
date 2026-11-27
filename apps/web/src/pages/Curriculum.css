@@ -134,3 +134,20 @@ li.is-focus > .req-line {
   white-space: pre-line;
   font-size: 14.5px;
 }
+
+.cur-description {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 14.5px;
+}
+.cur-description summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.cur-description p {
+  margin-top: 10px;
+  white-space: pre-line;
+}

@@ -4,6 +4,7 @@ import {
   gradeLabel,
   levelLabel,
   plural,
+  stageOf,
   type Level,
   type LessonStatus,
   type SchoolId,
@@ -197,7 +198,11 @@ export function TocPage() {
     subject: tb.subjectId,
     ...(level ? { level } : {}),
   }).toString()}`;
-  const curriculumHref = `/podstawa/${tb.versionId}/${tb.school}/${tb.subjectId}${level || variant ? `?${new URLSearchParams({ ...(level ? { level } : {}), ...(variant ? { variant } : {}) })}` : ""}`;
+  const curriculumHref = `/podstawa/${tb.versionId}/${tb.school}/${tb.subjectId}?${new URLSearchParams({
+    ...(level ? { level } : {}),
+    ...(variant ? { variant } : {}),
+    stage: stageOf(tb.school, tb.grade),
+  })}`;
 
   const openLesson = (lesson: TextbookLesson, chapter: TextbookChapter) => {
     if (lesson.hasContent) navigate(`/lekcja/${tb.id}/${lesson.id}`);

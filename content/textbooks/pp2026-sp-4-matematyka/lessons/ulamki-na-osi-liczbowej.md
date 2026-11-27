@@ -1,6 +1,6 @@
 ---
 title: Ułamki na osi liczbowej
-requirements: ["1.21"]
+requirements: ["kl4-6.1.21"]
 minutes: 45
 status: szkic
 goals:

@@ -4,6 +4,7 @@ import {
   flattenRequirements,
   LevelSchema,
   SchoolIdSchema,
+  StageIdSchema,
   textbookId,
   type CatalogResponse,
   type ImplementationResponse,
@@ -82,12 +83,14 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     const { versionId, school, grade } = q.data;
     const store = getStore();
     const { stage, items } = store.offerings(versionId, school, grade);
+    const prevVersion = store.versions.filter((v) => v.versionId < versionId).at(-1)?.versionId;
+    const prevIndex = prevVersion ? store.index(prevVersion, school) : null;
     const subjects: SubjectOffer[] = items.map((group) => {
       const first = group[0]!;
       let requirementCount = 0;
       let hasRequirements = false;
       for (const o of group) {
-        const r = store.resolveSet(versionId, school, o.subjectId, o.level ?? null, o.variant ?? null);
+        const r = store.resolveSet(versionId, school, o.subjectId, o.level ?? null, o.variant ?? null, o.stage);
         if (r) {
           hasRequirements = true;
           requirementCount = Math.max(requirementCount, countRequirements(r.set.sections));
@@ -106,6 +109,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
         variants: [...new Set(group.map((o) => o.variant ?? null))],
         grades: first.grades,
         changed: group.some((o) => o.changed),
+        isNew: prevIndex ? !prevIndex.subjects.some((o) => o.subjectId === first.subjectId) : false,
         changeNote: group.map((o) => o.changeNote).filter(Boolean).join(" ") || null,
         inheritsFrom: first.inheritsFrom ?? null,
         hasRequirements,
@@ -131,13 +135,15 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     const p = z
       .object({ versionId: z.string(), school: SchoolIdSchema, subjectId: z.string() })
       .safeParse(req.params);
-    const q = z.object({ level: LevelParam, variant: z.string().optional() }).safeParse(req.query);
+    const q = z
+      .object({ level: LevelParam, variant: z.string().optional(), stage: StageIdSchema.optional() })
+      .safeParse(req.query);
     if (!p.success || !q.success) {
       reply.code(400).send({ error: "Nieprawidłowe parametry" });
       return;
     }
     const store = getStore();
-    const r = store.resolveSet(p.data.versionId, p.data.school, p.data.subjectId, q.data.level, q.data.variant ?? null);
+    const r = store.resolveSet(p.data.versionId, p.data.school, p.data.subjectId, q.data.level, q.data.variant ?? null, q.data.stage);
     if (!r) {
       reply.code(404).send({ error: "Brak danych podstawy programowej dla tej konfiguracji" });
       return;
@@ -153,6 +159,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       level: set.level,
       variant: set.variant,
       grades: set.grades,
+      description: set.description ?? null,
       source: set.source as Record<string, string | null | undefined>,
       generalGoals: set.generalGoals,
       sections: set.sections,
@@ -182,7 +189,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     const store = getStore();
     const subject = store.subject(subjectId);
     const version = store.version(versionId);
-    const resolved = store.resolveSet(versionId, school, subjectId, level, variant);
+    const resolved = store.resolveSet(versionId, school, subjectId, level, variant, store.stageId(school, grade));
     const id = textbookId({ versionId, school, grade, subjectId, level, variant });
     const curated = store.curatedTextbook(id);
 
@@ -248,7 +255,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       return;
     }
     const m = found.entry.manifest;
-    const resolved = store.resolveSet(m.versionId, m.school, m.subjectId, m.level, m.variant);
+    const resolved = store.resolveSet(m.versionId, m.school, m.subjectId, m.level, m.variant, store.stageId(m.school, m.grade));
     const idx = resolved ? store.requirementIndex(resolved.set) : {};
     const flat = m.chapters.flatMap((c) => c.lessons);
     const i = flat.findIndex((l) => l.id === p.data.lessonId);
@@ -310,6 +317,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
             href: `/podstawa/${set.versionId}/${set.school}/${set.subjectId}?${new URLSearchParams({
               ...(set.level ? { level: set.level } : {}),
               ...(set.variant ? { variant: set.variant } : {}),
+              stage: set.stage,
               code: r.code,
             }).toString()}`,
           });

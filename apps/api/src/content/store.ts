@@ -27,6 +27,7 @@ import {
   type School,
   type SchoolId,
   type SchoolIndex,
+  type StageId,
   type Subject,
   type Textbook,
 } from "@podrecznik/shared";
@@ -127,7 +128,7 @@ export class ContentStore {
         for (const f of readdirSync(dir)) {
           if (!f.endsWith(".json") || f.startsWith("_")) continue;
           const set = parse(RequirementSetSchema, join(dir, f));
-          if (set) this.sets.set(key(set.versionId, set.school, set.subjectId, set.level, set.variant), set);
+          if (set) this.sets.set(key(set.versionId, set.school, set.stage, set.subjectId, set.level, set.variant), set);
         }
       }
     }
@@ -180,23 +181,43 @@ export class ContentStore {
     return this.indexes.get(key(versionId, school)) ?? null;
   }
 
-  /** Znajduje zestaw wymagań, idąc po łańcuchu `inheritsFrom` (np. pp2025 → pp2024). */
+  /**
+   * Znajduje zestaw wymagań, idąc po łańcuchu `inheritsFrom` (np. pp2025 → pp2024).
+   * `stage` rozróżnia ten sam przedmiot na różnych etapach (np. etyka w kl. I–III i IV–VIII);
+   * bez niego bierzemy pierwszy pasujący zestaw.
+   */
   resolveSet(
     versionId: string,
     school: SchoolId,
     subjectId: string,
     level: Level | null,
     variant: string | null,
+    stage?: StageId | null,
     depth = 0,
   ): ResolvedSet | null {
     if (depth > 8) return null;
-    const direct = this.sets.get(key(versionId, school, subjectId, level, variant));
+    const direct = stage
+      ? this.sets.get(key(versionId, school, stage, subjectId, level, variant))
+      : [...this.sets.values()].find(
+          (x) =>
+            x.versionId === versionId && x.school === school && x.subjectId === subjectId && x.level === level && x.variant === variant,
+        );
     if (direct) return { set: direct, resolvedFrom: versionId };
     const offering = this.index(versionId, school)?.subjects.find(
-      (s) => s.subjectId === subjectId && (s.level ?? null) === level && (s.variant ?? null) === variant,
+      (s) =>
+        s.subjectId === subjectId &&
+        (s.level ?? null) === level &&
+        (s.variant ?? null) === variant &&
+        (!stage || s.stage === stage),
     );
-    if (offering?.inheritsFrom) return this.resolveSet(offering.inheritsFrom, school, subjectId, level, variant, depth + 1);
+    if (offering?.inheritsFrom)
+      return this.resolveSet(offering.inheritsFrom, school, subjectId, level, variant, stage ?? offering.stage, depth + 1);
     return null;
+  }
+
+  /** Etap wynikający z klasy — do rozstrzygania zestawów wymagań podręcznika. */
+  stageId(school: SchoolId, grade: number): StageId | null {
+    return this.stageFor(school, grade)?.id ?? null;
   }
 
   /** Przedmioty dostępne dla wersja × szkoła × klasa, pogrupowane po subjectId. */

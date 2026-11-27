@@ -11,7 +11,9 @@ Każdy podręcznik jest przypięty do **jednej wersji podstawy programowej** (`p
 - Podgląd wymagań w portalu: `/podstawa/<wersja>/<szkoła>/<przedmiot>?level=…`.
 - Pełne teksty rozporządzeń: `knowledge/text/…`, notatki prawne: `knowledge/notes/`.
 
-Kod wymagania (`code`) to oficjalna numeracja z rozporządzenia połączona kropkami, np. `1.17` = dział 1, punkt 17), a `I.1.3.a` = dział I, punkt 1, podpunkt 3), litera a). **Tych kodów używasz w lekcjach.**
+Kod wymagania (`code`) to oficjalna numeracja z rozporządzenia połączona kropkami, np. `I.1.3.a` = dział I, punkt 1, podpunkt 3), litera a).
+Gdy rozporządzenie dzieli treści na grupy klas, kod ma prefiks grupy: `kl4-6.1.17` = klasy IV–VI, dział 1, punkt 17), `kl7-8.II.3` = klasy VII–VIII.
+**Tych kodów używasz w lekcjach** — najprościej skopiować je z przeglądarki podstawy w portalu.
 
 ## 2. Zakładanie podręcznika
 
