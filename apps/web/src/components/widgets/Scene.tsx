@@ -1,4 +1,4 @@
-import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { MiniMarkdown } from "../MiniMarkdown";
 import { getScene } from "../../scenes/registry";
 import { SceneContext, type SceneState, type SceneStepInfo, type ScenePartInfo, type Vec3 } from "../../scenes/kit/context";
@@ -21,6 +21,80 @@ export interface SceneSpec {
   markers?: boolean;
   /** od czego zacząć, gdy są i kroki, i elementy */
   start?: "steps" | "explore";
+  /** suwaki, przełączniki i wybory — ich wartości trafiają do stanu sceny (`useSceneValue(id)`) */
+  controls?: SceneControl[];
+}
+
+export interface SceneControl {
+  id: string;
+  label: string;
+  type?: "slider" | "toggle" | "choice";
+  min?: number;
+  max?: number;
+  step?: number;
+  value?: number | boolean | string;
+  unit?: string;
+  options?: { value: string | number; label: string }[];
+}
+
+function initialValue(c: SceneControl): unknown {
+  if (c.value !== undefined) return c.value;
+  if (c.type === "toggle") return false;
+  if (c.type === "choice") return c.options?.[0]?.value ?? null;
+  return c.min ?? 0;
+}
+
+const fmt = (v: number) => v.toLocaleString("pl-PL", { maximumFractionDigits: 2 });
+
+function Controls({
+  controls,
+  values,
+  set,
+}: {
+  controls: SceneControl[];
+  values: Record<string, unknown>;
+  set(id: string, v: unknown): void;
+}) {
+  return (
+    <div className="scene-controls">
+      {controls.map((c) => {
+        const v = values[c.id];
+        if (c.type === "toggle")
+          return (
+            <button key={c.id} className={`scene-toggle${v ? " is-on" : ""}`} onClick={() => set(c.id, !v)} aria-pressed={!!v}>
+              <span className="scene-toggle-knob" aria-hidden="true" />
+              {c.label}
+            </button>
+          );
+        if (c.type === "choice")
+          return (
+            <div key={c.id} className="scene-choice" role="group" aria-label={c.label}>
+              <span className="scene-control-label">{c.label}</span>
+              <div className="segmented">
+                {(c.options ?? []).map((o) => (
+                  <button key={String(o.value)} aria-pressed={v === o.value} onClick={() => set(c.id, o.value)}>
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          );
+        const num = typeof v === "number" ? v : Number(v ?? 0);
+        const min = c.min ?? 0;
+        const max = c.max ?? 100;
+        return (
+          <label key={c.id} className="scene-slider" style={{ "--p": `${((num - min) / (max - min || 1)) * 100}%` } as CSSProperties}>
+            <span className="scene-control-label">{c.label}</span>
+            <input type="range" min={min} max={max} step={c.step ?? 1} value={num} onChange={(e) => set(c.id, Number(e.target.value))} />
+            <output>
+              {fmt(num)}
+              {c.unit ? ` ${c.unit}` : ""}
+            </output>
+          </label>
+        );
+      })}
+    </div>
+  );
 }
 
 class SceneBoundary extends Component<{ children: ReactNode }, { error: string | null }> {
@@ -42,7 +116,9 @@ class SceneBoundary extends Component<{ children: ReactNode }, { error: string |
 }
 
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  const [reduced, setReduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  );
   useEffect(() => {
     const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     if (!mq) return;
@@ -70,6 +146,8 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const anchors = useRef(new Map()).current;
   const reduced = useReducedMotion();
+  const controls = spec.controls ?? [];
+  const [values, setValues] = useState<Record<string, unknown>>(() => Object.fromEntries(controls.map((c) => [c.id, initialValue(c)])));
 
   const parts = useMemo(() => {
     const m = new Map<string, ScenePartInfo>();
@@ -86,6 +164,14 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   };
 
   useEffect(() => markVisited(focus), [focus]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 })
+  useEffect(() => {
+    const st = stepInfo?.state;
+    if (!st) return;
+    const patch = Object.fromEntries(Object.entries(st).filter(([k]) => controls.some((c) => c.id === k)));
+    if (Object.keys(patch).length) setValues((v) => ({ ...v, ...patch }));
+  }, [stepInfo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setActive = (id: string | null) => {
     setActiveRaw(id);
@@ -108,7 +194,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     visited,
     step: mode === "steps" ? step : -1,
     stepInfo,
-    state: { ...(spec.params ?? {}), ...(stepInfo?.state ?? {}) },
+    state: { ...(spec.params ?? {}), ...(stepInfo?.state ?? {}), ...values },
     focus,
     motion: reduced ? 0 : 1,
     showMarkers: spec.markers !== false && mode === "explore",
@@ -167,15 +253,18 @@ export function Scene({ spec }: { spec: SceneSpec }) {
       {spec.caption && <p className="scene-caption">{spec.caption}</p>}
 
       <div className="scene-layout">
-        <div className="scene-stage" style={{ height: fullscreen ? undefined : (spec.height ?? 440) }}>
-          <SceneContext.Provider value={ctx}>
-            <SceneBoundary>
-              <Suspense fallback={<div className="scene-loading">wczytuję model…</div>}>
-                <SceneComponent />
-              </Suspense>
-            </SceneBoundary>
-          </SceneContext.Provider>
-          {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
+        <div className="scene-main">
+          <div className="scene-stage" style={{ height: fullscreen ? undefined : (spec.height ?? 440) }}>
+            <SceneContext.Provider value={ctx}>
+              <SceneBoundary>
+                <Suspense fallback={<div className="scene-loading">wczytuję model…</div>}>
+                  <SceneComponent />
+                </Suspense>
+              </SceneBoundary>
+            </SceneContext.Provider>
+            {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
+          </div>
+          {controls.length > 0 && <Controls controls={controls} values={values} set={(id, v) => setValues((o) => ({ ...o, [id]: v }))} />}
         </div>
 
         <div className="scene-panel">
@@ -218,9 +307,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
             <div className="scene-explore">
               {hasParts && (
                 <div className="scene-progress">
-                  <span>
-                    {doneAll ? "✓ Wszystko odkryte!" : `Odkryto ${visited.size} z ${parts.size}`}
-                  </span>
+                  <span>{doneAll ? "✓ Wszystko odkryte!" : `Odkryto ${visited.size} z ${parts.size}`}</span>
                   <span className="scene-progress-bar">
                     <span style={{ width: `${(visited.size / Math.max(1, parts.size)) * 100}%` }} />
                   </span>
@@ -236,9 +323,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
                   </>
                 ) : (
                   <p className="muted">
-                    {hasParts
-                      ? "Kliknij element modelu, numerowany znacznik albo nazwę z listy."
-                      : "Obracaj i przybliżaj model."}
+                    {hasParts ? "Kliknij element modelu, numerowany znacznik albo nazwę z listy." : "Obracaj i przybliżaj model."}
                   </p>
                 )}
               </div>

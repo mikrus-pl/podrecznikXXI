@@ -68,7 +68,16 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
         if (typeof st?.focus === "string" && !code.includes(`"${st.focus}"`))
           errs.push(`steps[${i}].focus: scena ${model} nie ma elementu "${st.focus}"`);
       });
-    if (parts.length === 0 && steps.length === 0) errs.push("scena bez parts i bez steps — dodaj elementy do odkrycia albo przewodnik");
+    const controls = (spec.controls ?? []) as { id?: unknown; label?: unknown; type?: unknown }[];
+    if (!Array.isArray(controls)) errs.push("controls: oczekiwano listy");
+    else
+      for (const c of controls) {
+        if (typeof c?.id !== "string" || typeof c?.label !== "string") errs.push("controls: każdy element potrzebuje id i label");
+        if (c?.type !== undefined && !["slider", "toggle", "choice"].includes(c.type as string))
+          errs.push(`controls: nieznany typ ${String(c.type)} (slider | toggle | choice)`);
+      }
+    if (parts.length === 0 && steps.length === 0 && controls.length === 0)
+      errs.push("scena bez parts, steps i controls — dodaj elementy do odkrycia, przewodnik albo suwaki");
   }
   if (name === "steps") {
     if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");

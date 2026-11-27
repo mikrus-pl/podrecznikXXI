@@ -147,7 +147,17 @@ parts:                         # elementy do odkrycia — kolejność = numeracj
   - id: rzeski
     name: Rzęski
     text: Opis w **Markdownie**, krótko (2–3 zdania).
+controls:                      # suwaki i przełączniki pod modelem — uczeń sam zmienia warunki
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 120, step: 1, value: 20, unit: "°C" }
+  - { id: wektory, label: Pokaż siły, type: toggle, value: true }
+  - id: stan
+    label: Stan skupienia
+    type: choice
+    options: [{ value: stały, label: ciało stałe }, { value: ciecz, label: ciecz }, { value: gaz, label: gaz }]
 ```
+
+Wartości `controls` scena czyta tak samo jak `state` (`useSceneValue("temperatura", 20)`). Krok przewodnika może je
+ustawić (`state: { temperatura: 100 }`) — suwak przesunie się sam.
 
 Walidator sprawdza, czy plik sceny istnieje i czy każde `id` z `parts` i `focus` występuje w kodzie sceny.
 Jak napisać nową scenę — [apps/web/src/scenes/README.md](../apps/web/src/scenes/README.md).

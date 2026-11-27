@@ -9,8 +9,12 @@ model: biologia/pantofelek
 title: Pantofelek — jedna komórka, która wszystko potrafi
 caption: Przejdź przewodnik albo przełącz się na „Odkrywaj” i klikaj elementy modelu.
 height: 470
+controls:
+  - { id: swim, label: Pantofelek płynie, type: toggle }
+  - { id: feeding, label: Pobieranie pokarmu, type: toggle }
 steps:
   - title: Kropla wody ze stawu
+    state: { swim: false, feeding: false }
     text: W kropli wody ze stawu żyją istoty tak małe, że zobaczysz je dopiero pod mikroskopem. Jedną z nich jest **pantofelek**. Ma około 0,2 mm długości — mniej więcej tyle, ile grubość dwóch kartek papieru.
   - title: Całe ciało to jedna komórka
     text: Pantofelek to **jedna komórka**. Ta jedna komórka sama się porusza, odżywia, oddycha, pozbywa się zbędnych substancji i rozmnaża. Z zewnątrz okrywa ją **błona komórkowa**.
@@ -18,11 +22,11 @@ steps:
   - title: Tysiące rzęsek
     text: Ciało pokrywają **rzęski** — krótkie, cienkie wypustki. Biją po kolei, falami, jak łan zboża na wietrze. Odpychają wodę, a pantofelek płynie, obracając się wokół własnej osi.
     focus: rzeski
-    state: { swim: true }
+    state: { swim: true, feeding: false }
   - title: Bruzda gębowa
     text: Po jednej stronie ciała jest zagłębienie — **bruzda gębowa**. Rzęski w bruździe wytwarzają wir wody, który zagarnia bakterie i drobiny pokarmu.
     focus: bruzda
-    state: { feeding: true }
+    state: { swim: false, feeding: true }
   - title: Otwór gębowy
     text: Na końcu bruzdy pokarm wpada przez **otwór gębowy** do krótkiej gardzieli i dostaje się do wnętrza komórki.
     focus: cytostom
@@ -30,6 +34,7 @@ steps:
   - title: Wodniczki pokarmowe
     text: Pokarm zamyka się w pęcherzykach — **wodniczkach pokarmowych**. Cytoplazma krąży i niesie je przez całą komórkę, a pokarm w środku się trawi. Wodniczki są coraz mniejsze.
     focus: wodniczka-pokarmowa
+    state: { feeding: false }
   - title: Otwór odbytowy
     text: Tego, czego nie da się strawić, komórka pozbywa się przez **otwór odbytowy** w tylnej części ciała.
     focus: otwor-odbytowy
@@ -72,11 +77,15 @@ parts:
     text: Dwa pęcherzyki z promienistymi kanalikami. Rytmicznie **usuwają nadmiar wody**, który stale wnika do komórki.
 ```
 
+Pod modelem są przełączniki (`controls`) — uczeń sam włącza pływanie i pobieranie pokarmu. Kroki przewodnika ustawiają je automatycznie.
+
 Zapis tej sceny w lekcji (fragment):
 
 ```yaml
 model: biologia/pantofelek          # plik apps/web/src/scenes/biologia/pantofelek.scene.tsx
 title: Pantofelek — jedna komórka, która wszystko potrafi
+controls:                           # suwaki (slider), przełączniki (toggle), wybór (choice)
+  - { id: swim, label: Pantofelek płynie, type: toggle }
 steps:                              # przewodnik: małe kroki, kamera leci do `focus`
   - title: Tysiące rzęsek
     text: Ciało pokrywają **rzęski**…
