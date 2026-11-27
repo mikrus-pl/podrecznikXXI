@@ -104,5 +104,9 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
 - **Ruch:** licz czas z `useSceneClock()` — wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów — zgodne z wiedzą.
   Umowność warto nazwać w lekcji („model nie zachowuje proporcji”).
+- **Wspólny język w obrębie przedmiotu.** Gdy kilka scen pokazuje to samo pojęcie, te same rzeczy muszą wyglądać
+  tak samo. Fizyka: `fizyka/em.tsx` (ładunek dodatni różowy, ujemny niebieski, pole elektryczne żółte, magnetyczne
+  fioletowe, energia limonkowa; `ArrowField`, `useFatSegments`, `useDrag`, `writeWavePacket`). Spokojnie:
+  2–3 kolory znaczeniowe na scenę.
 - **Sprawdzanie:** `npm run content:validate` (czy `id` z YAML są w scenie), `npm run typecheck`, a potem podgląd
   lekcji w portalu. Po zmianach w scenie czasem trzeba odświeżyć stronę (HMR potrafi zostawić stary stan płótna).

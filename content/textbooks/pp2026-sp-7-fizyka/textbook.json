@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VII szkoły podstawowej — podstawa programowa 2026",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "w-budowie",
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło — z interaktywnymi laboratoriami 3D i doświadczeniami do domu.",
+  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło — z interaktywnymi laboratoriami 3D i doświadczeniami do domu. Dla dociekliwych: rozdział o tym, czym naprawdę jest światło — pole, fala i foton.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",
@@ -426,6 +426,99 @@
             "2.7",
             "2.p1.2",
             "2.p1.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pole-fala-foton",
+      "title": "Pole, fala, foton: czym naprawdę jest światło",
+      "summary": "Rozdział dla dociekliwych. Od naelektryzowanego balonu do fotonu: ładunek i jego pole, magnes i prąd, jedno pole elektromagnetyczne, fala, cała rodzina fal — widzialnych i niewidzialnych — oraz światło w porcjach. Wymagania do wyboru 2.p1.1 i 2.p1.3.",
+      "sections": [
+        "2",
+        "3"
+      ],
+      "lessons": [
+        {
+          "id": "ladunek-i-pole",
+          "title": "Siła bez dotyku: ładunek i jego pole",
+          "summary": "Dwa rodzaje ładunku i pole elektryczne — mapa pchnięć w pustej przestrzeni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "magnes-kompas-prad",
+          "title": "Magnes, kompas i prąd: pole magnetyczne",
+          "summary": "Kompas jako próbnik pola magnesu. Prąd, czyli ładunki w ruchu, też wytwarza pole magnetyczne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "pole-elektromagnetyczne",
+          "title": "Dwa pola czy jedno? Pole elektromagnetyczne",
+          "summary": "Zmienne pole magnetyczne wytwarza elektryczne i odwrotnie — to dwie strony jednego pola.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "2.p1.3"
+          ]
+        },
+        {
+          "id": "skad-sie-bierze-swiatlo",
+          "title": "Potrząśnij ładunkiem: skąd się bierze światło",
+          "summary": "Drgający ładunek wysyła w pole zmarszczkę, która biegnie z prędkością światła. To jest fala elektromagnetyczna.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.p1.3"
+          ]
+        },
+        {
+          "id": "swiatlo-ktorego-nie-widac",
+          "title": "Światło, którego nie widać: rodzina fal elektromagnetycznych",
+          "summary": "Fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie i gamma różnią się tylko częstotliwością.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.p1.1",
+            "2.p1.3"
+          ]
+        },
+        {
+          "id": "foton",
+          "title": "Foton: światło w porcjach",
+          "summary": "Energia fali elektromagnetycznej przychodzi w porcjach — fotonach. Im większa częstotliwość, tym większa porcja.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.p1.1",
+            "2.p1.3"
+          ]
+        },
+        {
+          "id": "powtorka-pole-fala-foton",
+          "title": "Powtórka: pole, fala i foton w jednym obrazie",
+          "summary": "Czy światło i pole to to samo? Czy każde pole składa się z fotonów? Porządkujemy cały rozdział.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.p1.1",
+            "2.p1.3",
+            "3.1"
           ]
         }
       ]

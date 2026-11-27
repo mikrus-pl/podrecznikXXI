@@ -6,6 +6,70 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] — 2026-11-28
+
+### Dodano
+
+- **Rozdział 5 „Pole, fala, foton: czym naprawdę jest światło”** — 7 jednostek (6 lekcji i powtórka), status `szkic`.
+  Jedna opowieść prowadzona małymi krokami: ładunek → pole elektryczne → pole magnetyczne → jedno pole
+  elektromagnetyczne → fala → rodzina fal → foton.
+  1. *Siła bez dotyku: ładunek i jego pole* (3.1),
+  2. *Magnes, kompas i prąd: pole magnetyczne* (3.1),
+  3. *Dwa pola czy jedno? Pole elektromagnetyczne* (3.1, 2.p1.3),
+  4. *Potrząśnij ładunkiem: skąd się bierze światło* (2.p1.3),
+  5. *Światło, którego nie widać: rodzina fal elektromagnetycznych* (2.p1.1, 2.p1.3),
+  6. *Foton: światło w porcjach* (2.p1.1, 2.p1.3),
+  7. *Powtórka: pole, fala i foton w jednym obrazie* — z odpowiedziami na pytania „czy światło i pole to to samo?”
+     i „czy każde pole składa się z fotonów?”.
+- **9 scen three.js** w `apps/web/src/scenes/fizyka/`: `pole-ladunku`, `pole-magnesu`, `prad-i-kompasy`,
+  `magnes-i-cewka`, `drgajacy-ladunek`, `fala-elektromagnetyczna`, `widmo`, `fotony`, `foton-i-elektron`.
+  Wspólny język wizualny w `em.tsx` (pomocniczo `em-statyczne.tsx`): ładunek dodatni różowy, ujemny niebieski,
+  pole elektryczne żółte, pole magnetyczne fioletowe, energia limonkowa — tak samo we wszystkich scenach,
+  także w rozdziale o prądzie w klasie VIII.
+- Sceny liczą zjawiska z modeli: pole jako suma pól ładunków, igły kompasów w sumie pola magnesu i pola Ziemi,
+  napięcie indukowane z rzeczywistej zmiany strumienia przy ruchu magnesu, linie pola poruszającego się ładunku
+  z jego historii ruchu (opóźnienie r/c), fotony jako proces losowy o energii E = h·c/λ, próg wybicia elektronu 2,1 eV.
+
+### Uzasadnienie
+
+- Rozdział realizuje wymagania **do wyboru** 2.p1.1 (barwa a częstotliwość) i 2.p1.3 (światło jako fala
+  elektromagnetyczna, zastosowania fal), dotąd bez przydziału. Sięga też po fragment wymagania 3.1 (siły elektryczne
+  i magnetyczne) z działu 3 — jest potrzebny jako fundament pojęcia pola.
+- To rozdział **dodatkowy**: plan roku (30 jednostek, 1 h tygodniowo) jest już wypełniony rozdziałami 1–4.
+  Nauczyciel może go zrealizować w całości na zajęciach dodatkowych, wybrać z niego lekcje 4–5 zamiast części
+  powtórek albo polecić uczniom do samodzielnej pracy.
+- **Foton i zjawisko fotoelektryczne wykraczają poza podstawę szkoły podstawowej** (to materiał liceum). Zostały
+  wprowadzone świadomie i wyłącznie jakościowo, bo bez nich nie da się uczciwie odpowiedzieć, czym różnią się
+  rodzaje fal elektromagnetycznych.
+
+### Wątpliwości merytoryczne (do recenzji nauczyciela)
+
+- **Pole jako „prawdziwy składnik świata”** i energia w polu — sformułowania jakościowe; do oceny, czy nie za mocne
+  dla klasy VII.
+- **Magnes od środka**: „elektron zachowuje się jak maleńki magnes” (spin) podany bez wyjaśnienia; ferromagnetyzm
+  jako zgodne ustawienie „magnesików” to duże uproszczenie (pominięte domeny).
+- **Pole elektryczne wytwarzane przez zmienne pole magnetyczne** i prawo Maxwella o zmiennym polu elektrycznym —
+  tylko słownie, bez pojęcia strumienia.
+- **Scena `drgajacy-ladunek`**: przybliżenie małych prędkości; linie w jednej płaszczyźnie; załamania linii rosną
+  z odległością (linia pokazuje kierunek, nie wartość pola) — lekcja mówi o tym w ramce; amplituda drgań jest
+  dobierana do częstotliwości, żeby fala była czytelna.
+- **Scena `fala-elektromagnetyczna`**: fala biegnie po jednej prostej i nie słabnie, pominięte pole bliskie anteny.
+- **Scena `widmo`**: ostre granice pasm (naprawdę zachodzą na siebie), umowna długość „żywej” fali na ekranie.
+  Granice przyjęte w lekcji: radio > 1 m; mikrofale 1 mm–1 m; podczerwień 750 nm–1 mm; widzialne 380–750 nm;
+  nadfiolet 10–380 nm; rentgenowskie 0,01–10 nm; gamma < 0,01 nm.
+- **Sceny `fotony` i `foton-i-elektron`**: foton rysowany jako „pakiecik fali” — to rysunek, co lekcja zaznacza;
+  liczby fotonów na sekundę zaniżone o kilkanaście rzędów wielkości; próg 2,1 eV (cez); elektron po wybiciu leci
+  prosto do zbieracza. Energie fotonów podawane względem fotonu czerwonego (650 nm).
+- **Tabela energii fotonów** w lekcji o fotonie — wartości przybliżone, liczone z E = h·c/λ dla granic pasm.
+- **„Wirtualne fotony”** w ramce dla dociekliwych (powtórka) — jedno zdanie o elektrodynamice kwantowej; do decyzji,
+  czy zostawić.
+- **Dlaczego strużka wody wygina się przy balonie** — wyjaśnienie przez przesunięcie ładunków w wodzie
+  (bez rozstrzygania między polaryzacją cząsteczek a jonami).
+- **Daty i nazwiska**: Oersted 1820, Faraday 1831, Maxwell ok. 1865, Hertz 1887, Herschel 1800, Ritter 1801,
+  Röntgen 1895, Villard 1900, Einstein 1905.
+- Doświadczenia domowe (trzask w radiu AM, pilot w aparacie telefonu, latarka na potrząsanie, ziarno na zdjęciu)
+  nie były sprawdzane przez autorów w praktyce.
+
 ## [0.1.1] — 2026-11-27
 
 ### Zmieniono
