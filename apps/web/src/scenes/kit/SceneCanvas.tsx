@@ -46,6 +46,15 @@ function resolvePart(hits: Intersection[]): string | null {
   return best;
 }
 
+/**
+ * Zawartość sceny montujemy dopiero, gdy płótno podłączy obsługę zdarzeń. Wcześniej <Html> z drei dopina się
+ * do innego elementu DOM, a po podłączeniu przepina się (odmontowanie + nowy root) i bywa pusty.
+ */
+function WhenConnected({ children }: { children: ReactNode }) {
+  const connected = useThree((s) => s.events.connected);
+  return connected ? <>{children}</> : null;
+}
+
 function PickRoot({ children }: { children: ReactNode }) {
   const scene = useScene();
   const gl = useThree((s) => s.gl);
@@ -74,6 +83,37 @@ function PickRoot({ children }: { children: ReactNode }) {
 
 const tmpA = new Vector3();
 const tmpB = new Vector3();
+const tmpC = new Vector3();
+
+/** Co klatkę przesuwa przyciski-znaczniki (DOM, nakładka widżetu) nad kotwice elementów modelu. */
+function MarkerProjector() {
+  const scene = useScene();
+  useFrame(({ camera, size, controls }) => {
+    if (!scene.showMarkers) return;
+    const target = (controls as unknown as { getTarget?(v: Vector3): Vector3 } | null)?.getTarget?.(tmpB) ?? tmpB.set(0, 0, 0);
+    const targetDist = target.distanceTo(camera.position);
+    for (const [id, el] of scene.markerEls) {
+      const a = scene.anchors.get(id);
+      if (!a || !a.userData.explicitAnchor) {
+        el.hidden = true;
+        continue;
+      }
+      a.getWorldPosition(tmpA);
+      const behind = tmpA.distanceTo(camera.position) > targetDist + 0.15;
+      tmpC.copy(tmpA).project(camera);
+      if (tmpC.z > 1 || Math.abs(tmpC.x) > 1.2 || Math.abs(tmpC.y) > 1.2) {
+        el.hidden = true;
+        continue;
+      }
+      el.hidden = false;
+      const x = ((tmpC.x + 1) / 2) * size.width;
+      const y = ((1 - tmpC.y) / 2) * size.height;
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      el.dataset.behind = behind && scene.active !== id ? "1" : "0";
+    }
+  });
+  return null;
+}
 
 /** Kamera: lot do elementu z kroku przewodnika, powrót, leniwy obrót w spoczynku. */
 function CameraRig({
@@ -92,6 +132,7 @@ function CameraRig({
   target: Vec3;
 }) {
   const controls = useThree((s) => s.controls) as unknown as CameraControls | null;
+  const gl = useThree((s) => s.gl);
   const scene = useScene();
   const idle = useRef(0);
   const sway = useRef<{ base: number; t: number } | null>(null);
@@ -100,12 +141,22 @@ function CameraRig({
     if (!controls) return;
     void controls.setLookAt(...camera, ...target, false);
     controls.saveState();
+    // Kółko myszy przybliża dopiero po kliknięciu/przeciągnięciu modelu — wcześniej przewija stronę.
+    // Po wyjechaniu kursorem poza scenę znowu przewija. Gest dwoma palcami działa zawsze.
+    const el = gl.domElement;
+    controls.mouseButtons.wheel = 0; // ACTION.NONE
     const wake = () => {
       idle.current = -4;
       sway.current = null;
+      controls.mouseButtons.wheel = 16; // ACTION.DOLLY
     };
+    const sleep = () => (controls.mouseButtons.wheel = 0);
     controls.addEventListener("controlstart", wake);
-    return () => controls.removeEventListener("controlstart", wake);
+    el?.addEventListener("pointerleave", sleep);
+    return () => {
+      controls.removeEventListener("controlstart", wake);
+      el?.removeEventListener("pointerleave", sleep);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [controls]);
 
@@ -122,7 +173,7 @@ function CameraRig({
     if (anchor) {
       const p = anchor.getWorldPosition(tmpA);
       const dir = controls.camera.position.clone().sub(controls.getTarget(tmpB)).normalize();
-      const pos = p.clone().add(dir.multiplyScalar(focusDistance));
+      const pos = p.clone().add(dir.multiplyScalar(info?.distance ?? focusDistance));
       void controls.setLookAt(pos.x, pos.y, pos.z, p.x, p.y, p.z, true);
     } else {
       // krok bez `focus` albo przejście do swobodnego odkrywania → kadr początkowy
@@ -243,11 +294,14 @@ export function SceneCanvas({
             smoothTime={0.45}
           />
           <CameraRig autoRotate={speed} spin={spin} swing={swing} focusDistance={focusDistance} camera={camera} target={target} />
-          <PickRoot>{children}</PickRoot>
+          <MarkerProjector />
+          <WhenConnected>
+            <PickRoot>{children}</PickRoot>
+          </WhenConnected>
         </Canvas>
       )}
       <div className="scene-gesture-hint" aria-hidden="true">
-        {lockRotation ? "kółko lub dwa palce — przybliż" : "przeciągnij — obróć · kółko lub dwa palce — przybliż"}
+        {lockRotation ? "kliknij i kręć kółkiem — przybliż" : "przeciągnij — obróć · kliknij i kręć kółkiem — przybliż"}
       </div>
     </div>
   );

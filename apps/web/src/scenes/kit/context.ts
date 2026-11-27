@@ -27,6 +27,8 @@ export interface SceneStepInfo {
   state?: Record<string, unknown>;
   camera?: Vec3;
   target?: Vec3;
+  /** odległość kamery od elementu `focus` w tym kroku (nadpisuje `focusDistance` sceny) */
+  distance?: number;
 }
 
 export interface SceneState {
@@ -58,6 +60,8 @@ export interface SceneState {
   showMarkers: boolean;
   /** kotwice elementów (do ustawiania kamery) — wypełnia <Part> */
   anchors: Map<string, Object3D>;
+  /** przyciski-znaczniki w nakładce widżetu; płótno co klatkę ustawia ich położenie nad kotwicami */
+  markerEls: Map<string, HTMLElement>;
 }
 
 const noop = () => {};
@@ -77,6 +81,7 @@ export const SceneContext = createContext<SceneState>({
   motion: 1,
   showMarkers: true,
   anchors: new Map(),
+  markerEls: new Map(),
 });
 
 /** Stan sceny: aktywny element, krok przewodnika, parametry z YAML-u. */

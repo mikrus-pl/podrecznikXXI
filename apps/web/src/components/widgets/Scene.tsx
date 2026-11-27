@@ -14,7 +14,15 @@ export interface SceneSpec {
   /** elementy do odkrycia (klikalne) */
   parts?: { id: string; name: string; text?: string }[];
   /** przewodnik krok po kroku */
-  steps?: { title?: string; text: string; focus?: string | null; state?: Record<string, unknown>; camera?: Vec3; target?: Vec3 }[];
+  steps?: {
+    title?: string;
+    text: string;
+    focus?: string | null;
+    state?: Record<string, unknown>;
+    camera?: Vec3;
+    target?: Vec3;
+    distance?: number;
+  }[];
   /** parametry przekazywane scenie */
   params?: Record<string, unknown>;
   /** czy pokazywać numerowane znaczniki (domyślnie tak) */
@@ -145,6 +153,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
   const [fullscreen, setFullscreen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const anchors = useRef(new Map()).current;
+  const markerEls = useRef(new Map<string, HTMLElement>()).current;
   const reduced = useReducedMotion();
   const controls = spec.controls ?? [];
   const [values, setValues] = useState<Record<string, unknown>>(() => Object.fromEntries(controls.map((c) => [c.id, initialValue(c)])));
@@ -200,6 +209,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
     motion: reduced ? 0 : 1,
     showMarkers: spec.markers !== false && mode === "explore",
     anchors,
+    markerEls,
   };
 
   if (!SceneComponent) {
@@ -263,6 +273,33 @@ export function Scene({ spec }: { spec: SceneSpec }) {
                 </Suspense>
               </SceneBoundary>
             </SceneContext.Provider>
+            {ctx.showMarkers && hasParts && (
+              <div className="scene-markers">
+                {partList.map((p, i) => {
+                  const on = ctx.active === p.id;
+                  return (
+                    <button
+                      key={p.id}
+                      ref={(el) => {
+                        if (el) markerEls.set(p.id, el);
+                        else markerEls.delete(p.id);
+                      }}
+                      hidden
+                      type="button"
+                      className={`scene-marker${on ? " is-active" : ""}${hovered === p.id ? " is-hover" : ""}${visited.has(p.id) ? " is-visited" : ""}`}
+                      onClick={() => setActive(on ? null : p.id)}
+                      onPointerEnter={() => setHovered(p.id)}
+                      onPointerLeave={() => setHovered(null)}
+                      aria-label={`${i + 1}. ${p.name}`}
+                      aria-pressed={on}
+                    >
+                      <span className="scene-marker-dot">{visited.has(p.id) && !on ? "✓" : i + 1}</span>
+                      <span className="scene-marker-name">{p.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
           </div>
           {controls.length > 0 && <Controls controls={controls} values={values} set={(id, v) => setValues((o) => ({ ...o, [id]: v }))} />}

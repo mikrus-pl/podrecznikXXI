@@ -123,10 +123,25 @@
   letter-spacing: 0.06em;
   color: var(--dim);
   pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 12px;
 }
 
-/* znaczniki przypięte do modelu */
+/* znaczniki przypięte do modelu (nakładka DOM; położenie ustawia płótno co klatkę) */
+.scene-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
 .scene-marker {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  will-change: transform;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -137,6 +152,9 @@
   cursor: pointer;
   transition: opacity 0.3s;
   white-space: nowrap;
+}
+.scene-marker[hidden] {
+  display: none;
 }
 .scene-marker[data-behind="1"] {
   opacity: 0.28;
@@ -647,6 +665,11 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+.scene-choice .segmented {
+  flex-wrap: wrap;
+  border-radius: 18px;
+  max-width: 100%;
 }
 .scene-choice .segmented button {
   height: 30px;

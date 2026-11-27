@@ -5,6 +5,6 @@
 export { SceneCanvas, type SceneCanvasProps } from "./SceneCanvas";
 export { Part, PartMaterial, damp, type PartProps, type PartMaterialProps } from "./Part";
 export { SvgStage, SvgPart, type SvgStageProps, type SvgPartProps } from "./Svg";
-export { useScene, useSceneValue, partLook, type SceneState, type Vec3 } from "./context";
+export { useScene, useSceneValue, partLook, PartIdContext, type SceneState, type Vec3 } from "./context";
 export * from "./shapes";
 export { useSceneClock, smooth } from "./anim";

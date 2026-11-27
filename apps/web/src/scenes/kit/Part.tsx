@@ -1,7 +1,6 @@
-import { useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useMemo, useRef, type ReactNode, type Ref } from "react";
 import { useFrame, type ThreeElements } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
-import { Color, DoubleSide, FrontSide, MathUtils, Vector3, type MeshPhysicalMaterial, type Object3D } from "three";
+import { Color, DoubleSide, FrontSide, MathUtils, type MeshPhysicalMaterial, type Object3D } from "three";
 import { PartIdContext, partLook, useScene, type Vec3 } from "./context";
 
 type GroupProps = ThreeElements["group"];
@@ -28,8 +27,7 @@ export interface PartProps extends Omit<GroupProps, "id"> {
 export function Part({ id, anchor, shell, layer, children, ...group }: PartProps) {
   const scene = useScene();
   const anchorRef = useRef<Object3D>(null);
-  const info = scene.parts.get(id);
-  const look = partLook(scene, id);
+  const key = anchor ? anchor.join(",") : "";
 
   useEffect(() => {
     const a = anchorRef.current;
@@ -42,84 +40,23 @@ export function Part({ id, anchor, shell, layer, children, ...group }: PartProps
     return () => {
       if (scene.anchors.get(id) === a) scene.anchors.delete(id);
     };
-  }, [id, anchor, scene.anchors]);
+  }, [id, key, scene.anchors]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <PartIdContext.Provider value={id}>
       <group {...group} userData={{ partId: id, layer: layer ?? (shell ? 0 : 10) }}>
         {children}
         <object3D ref={anchorRef} position={anchor ?? [0, 0, 0]} />
-        {info && anchor && scene.showMarkers && (
-          <Marker
-            position={anchor}
-            n={info.n}
-            name={info.name}
-            active={look.active}
-            hovered={look.hovered}
-            visited={scene.visited.has(id)}
-            onSelect={() => scene.setActive(scene.active === id ? null : id)}
-            onHover={(h) => scene.setHovered(h ? id : null)}
-          />
-        )}
       </group>
     </PartIdContext.Provider>
   );
 }
 
-const v1 = new Vector3();
-const v2 = new Vector3();
-
-interface MarkerProps {
-  position: Vec3;
-  n: number;
-  name: string;
-  active: boolean;
-  hovered: boolean;
-  visited: boolean;
-  onSelect(): void;
-  onHover(h: boolean): void;
-}
-
-/** Numerowany, pulsujący znacznik przypięty do elementu modelu. Przygasa, gdy jest „za” modelem. */
-function Marker({ position, n, name, active, hovered, visited, onSelect, onHover }: MarkerProps) {
-  const holder = useRef<Object3D>(null);
-  const btn = useRef<HTMLButtonElement>(null);
-  useFrame(({ camera, controls }) => {
-    const h = holder.current;
-    const b = btn.current;
-    if (!h || !b) return;
-    // za modelem = dalej od kamery niż punkt, wokół którego kamera krąży
-    const target = (controls as unknown as { getTarget?(v: Vector3): Vector3 } | null)?.getTarget?.(v2) ?? v2.set(0, 0, 0);
-    const behind = h.getWorldPosition(v1).distanceTo(camera.position) > target.distanceTo(camera.position) + 0.15;
-    b.dataset.behind = behind && !active ? "1" : "0";
-  });
-  return (
-    <object3D ref={holder} position={position}>
-      <Html center zIndexRange={[30, 0]} style={{ pointerEvents: "none" }}>
-        <button
-          ref={btn}
-          type="button"
-          className={`scene-marker${active ? " is-active" : ""}${hovered ? " is-hover" : ""}${visited ? " is-visited" : ""}`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelect();
-          }}
-          onPointerEnter={() => onHover(true)}
-          onPointerLeave={() => onHover(false)}
-          aria-label={`${n}. ${name}`}
-          aria-pressed={active}
-        >
-          <span className="scene-marker-dot">{visited && !active ? "✓" : n}</span>
-          <span className="scene-marker-name">{name}</span>
-        </button>
-      </Html>
-    </object3D>
-  );
-}
-
 type PhysicalProps = ThreeElements["meshPhysicalMaterial"];
 
-export interface PartMaterialProps extends Omit<PhysicalProps, "color" | "emissive"> {
+export interface PartMaterialProps extends Omit<PhysicalProps, "color" | "emissive" | "ref"> {
+  /** dostęp do materiału (np. zmiana koloru w useFrame) */
+  ref?: Ref<MeshPhysicalMaterial>;
   color: string;
   /** kolor świecenia (domyślnie = color) */
   glow?: string;
@@ -134,10 +71,18 @@ export interface PartMaterialProps extends Omit<PhysicalProps, "color" | "emissi
  * Materiał elementu: świeci, gdy element jest wybrany lub pod kursorem, przygasa, gdy wybrano inny.
  * Działa wewnątrz <Part>; poza nim zachowuje się jak zwykły materiał.
  */
-export function PartMaterial({ color, glow, baseGlow = 0.06, opacity = 1, glass = false, ...rest }: PartMaterialProps) {
+export function PartMaterial({ color, glow, baseGlow = 0.06, opacity = 1, glass = false, ref, ...rest }: PartMaterialProps) {
   const id = useContext(PartIdContext);
   const scene = useScene();
-  const mat = useRef<MeshPhysicalMaterial>(null);
+  const mat = useRef<MeshPhysicalMaterial | null>(null);
+  const setMat = useCallback(
+    (m: MeshPhysicalMaterial | null) => {
+      mat.current = m;
+      if (typeof ref === "function") ref(m);
+      else if (ref) (ref as { current: MeshPhysicalMaterial | null }).current = m;
+    },
+    [ref],
+  );
   const look = partLook(scene, id);
   const glowColor = useMemo(() => new Color(glow ?? color), [glow, color]);
 
@@ -158,7 +103,7 @@ export function PartMaterial({ color, glow, baseGlow = 0.06, opacity = 1, glass 
 
   return (
     <meshPhysicalMaterial
-      ref={mat}
+      ref={setMat}
       color={color}
       emissive={glowColor}
       emissiveIntensity={baseGlow}

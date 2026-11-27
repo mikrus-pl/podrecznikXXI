@@ -141,6 +141,7 @@ steps:                         # przewodnik — małe kroki, od najprostszego
     text: Ciało pokrywają **rzęski**…
     focus: rzeski              # element, do którego leci kamera (id z sceny)
     state: { swim: true }      # stan, na który reaguje scena (animacje procesu)
+    # distance: 2.5            # odległość kamery od elementu w tym kroku (gdy element jest mały/duży)
     # camera: [x, y, z]        # zamiast focus: dokładne ustawienie kamery
     # target: [x, y, z]
 parts:                         # elementy do odkrycia — kolejność = numeracja znaczników

@@ -79,6 +79,9 @@ export default function MojaScena() {
 | `<Arrow from to color width head>` | strzałka 3D: siła, prędkość, kierunek przepływu, promień światła. |
 | `<SvgStage viewBox>`, `<SvgPart id anchor>` | to samo dla rysunków 2D (SVG). |
 
+Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) — wystarczy `anchor` w `<Part>`.
+Krok przewodnika może ustawić własną odległość kamery od elementu: `distance` w YAML-u kroku.
+
 Z `@react-three/drei` można używać m.in. `Html`, `Line`, `QuadraticBezierLine`, `RoundedBox`, `Float`, `Instances`.
 **Nie używaj** `Text`/`Text3D` (pobierają fonty z internetu) ani presetów `Environment` (pobierają pliki HDR) —
 podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrznych modeli i tekstur z internetu
