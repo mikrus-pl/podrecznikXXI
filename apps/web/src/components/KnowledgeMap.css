@@ -75,6 +75,12 @@
   .kmap-legend {
     display: none;
   }
+  /* telefon: opis nad mapą, nie na niej — inaczej zasłania górne rozdziały */
+  .kmap-info {
+    position: static;
+    max-width: none;
+    margin: 10px 10px 0;
+  }
 }
 .kmap-orbit {
   fill: none;
@@ -131,7 +137,6 @@
 }
 .kmap-dot.done {
   fill: var(--el);
-  filter: drop-shadow(0 0 6px var(--el));
 }
 @keyframes dotIn {
   from {

@@ -10,11 +10,11 @@ import "./Versions.css";
 
 const VERSION_COLORS: Record<string, string> = {
   pp2024: "#8f8cb3",
-  pp2025: "#38e8ff",
-  pp2026: "#c6ff3d",
-  pp2027: "#ff4f8b",
+  pp2025: "var(--cyan)",
+  pp2026: "var(--lime)",
+  pp2027: "var(--pink)",
 };
-const colorFor = (v?: string) => (v ? (VERSION_COLORS[v] ?? "#8b6cff") : "transparent");
+const colorFor = (v?: string) => (v ? (VERSION_COLORS[v] ?? "var(--violet)") : "transparent");
 
 export function VersionsPage() {
   useDocumentTitle("Podstawy programowe");
@@ -173,7 +173,7 @@ export function VersionsPage() {
         <div className="vcards">
           {(catalog?.versions ?? []).map((v) => (
             <article key={v.versionId} className="vcard glass" style={{ "--v": colorFor(v.versionId) } as CSSProperties}>
-              <div className="row" style={{ justifyContent: "space-between" }}>
+              <div className="row wrap" style={{ justifyContent: "space-between" }}>
                 <span className="vcard-year">{versionYear(v.versionId)}</span>
                 <VersionStatusPill status={v.status} />
               </div>

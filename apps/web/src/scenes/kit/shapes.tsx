@@ -113,10 +113,21 @@ export function Arrow({ from, to, color = "#c6ff3d", width = 0.05, head = 0.28, 
  */
 export function useFitScale(width: number, distance: number, { height, fov = 40, margin = 0.9 }: { height?: number; fov?: number; margin?: number } = {}) {
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
-  const visibleH = 2 * distance * Math.tan((fov * Math.PI) / 360);
+  // na wąskim płótnie SceneCanvas sam odsuwa kamerę (portraitDolly) — widać wtedy więcej
+  const visibleH = 2 * distance * portraitDolly(aspect) * Math.tan((fov * Math.PI) / 360);
   const byWidth = (visibleH * aspect * margin) / width;
   const byHeight = height ? (visibleH * margin) / height : Infinity;
   return Math.min(1, byWidth, byHeight);
+}
+
+/**
+ * Kadr sceny autor ustawia na komputerze — płótno obok panelu kroków ma proporcje ok. FRAME_ASPECT : 1.
+ * Na węższym płótnie (telefon w pionie) kamera odsuwa się o ten współczynnik, żeby w poziomie mieściło się
+ * tyle samo modelu — inaczej szerokie sceny (kilka komórek obok siebie, pokój) uciekają za brzegi.
+ */
+export const FRAME_ASPECT = 1.1;
+export function portraitDolly(aspect: number): number {
+  return Math.min(2.2, Math.max(1, FRAME_ASPECT / Math.max(0.3, aspect)));
 }
 
 /** Grupa, która zmniejsza zawartość tak, żeby zmieściła się w kadrze (zob. useFitScale). */

@@ -8,15 +8,19 @@
   right: 0;
   height: 3px;
   z-index: 49;
-  background: linear-gradient(90deg, var(--el), var(--cyan));
+  background: var(--el);
   transform-origin: 0 50%;
-  box-shadow: 0 0 12px var(--el);
+}
+@media (max-width: 760px) {
+  .reading-progress {
+    top: 60px;
+  }
 }
 .lesson-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 56px;
-  padding-top: 28px;
+  padding-top: clamp(16px, 3vw, 28px);
 }
 @media (max-width: 1020px) {
   .lesson-grid {
@@ -44,7 +48,7 @@
   margin-bottom: 26px;
 }
 .lesson-hero h1 {
-  font-size: clamp(36px, 5.4vw, 64px);
+  font-size: clamp(30px, 5.4vw, 64px);
   letter-spacing: -0.04em;
   line-height: 1.02;
 }
@@ -61,10 +65,10 @@
   font-size: 13px;
 }
 .lesson-goals {
-  padding: 18px 22px;
+  padding: clamp(14px, 3vw, 18px) clamp(16px, 3.5vw, 22px);
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--el) 30%, transparent);
-  background: color-mix(in srgb, var(--el) 6%, transparent);
+  border: 1px solid var(--border);
+  background: var(--surface);
 }
 .lesson-goals ul {
   margin: 8px 0 0;
@@ -103,7 +107,7 @@
   font-size: 15px;
 }
 .lesson-nav-card:hover {
-  border-color: var(--el);
+  border-color: color-mix(in srgb, var(--el) 50%, transparent);
   transform: translateY(-2px);
 }
 .lesson-nav-card.is-upcoming {
@@ -191,8 +195,7 @@
 }
 .prose > [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(3px);
+  transform: translateY(14px);
 }
 @media print {
   .prose > [data-reveal="pending"] {

@@ -84,3 +84,23 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.search-hit-meta {
+  flex: none;
+  font-size: 11px;
+}
+/* telefon: wyniki bez kolumny z wersją podstawy — tytuł potrzebuje miejsca */
+@media (max-width: 560px) {
+  .search-overlay {
+    padding: 12px 10px;
+  }
+  .search-panel {
+    max-height: calc(100vh - 24px);
+  }
+  .search-hit {
+    gap: 10px;
+    padding: 10px 8px;
+  }
+  .search-hit-meta {
+    display: none;
+  }
+}

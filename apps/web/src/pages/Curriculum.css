@@ -1,5 +1,5 @@
 .curriculum {
-  padding: 40px 0 60px;
+  padding: clamp(24px, 5vw, 40px) 0 60px;
   max-width: 1000px;
 }
 .cur-hero {
@@ -33,7 +33,7 @@
   margin-bottom: 16px;
 }
 .cur-goals {
-  padding: 24px;
+  padding: clamp(16px, 4vw, 24px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -89,6 +89,25 @@
   font-weight: 800;
   color: var(--el);
 }
+.cur-section summary .grow {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+/* telefon: kod i tytuł w pierwszym wierszu, klasy pod spodem */
+@media (max-width: 560px) {
+  .cur-section summary {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+  .cur-section summary .grow {
+    flex: 1 1 60%;
+  }
+  .cur-intro {
+    padding: 0 16px;
+  }
+}
 .cur-intro {
   padding: 0 20px;
   font-size: 14px;
@@ -121,6 +140,22 @@
 }
 .req-text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .req-tree {
+    padding: 4px 8px 12px;
+  }
+  .req-tree .req-tree {
+    padding-left: 12px;
+    margin-left: 6px;
+  }
+  .req-line {
+    gap: 8px;
+    padding: 6px 6px;
+    font-size: 14.5px;
+  }
 }
 li.is-focus > .req-line {
   background: color-mix(in srgb, var(--el) 16%, transparent);
@@ -128,7 +163,7 @@ li.is-focus > .req-line {
 }
 .cur-conditions {
   margin-top: 36px;
-  padding: 24px;
+  padding: clamp(16px, 4vw, 24px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   white-space: pre-line;

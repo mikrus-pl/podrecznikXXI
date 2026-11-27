@@ -269,7 +269,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
 
       <div className="scene-layout">
         <div className="scene-main">
-          <div className="scene-stage" style={{ height: fullscreen ? undefined : (spec.height ?? 440) }}>
+          <div className="scene-stage" style={{ "--stage-h": `${spec.height ?? 440}px` } as CSSProperties}>
             <SceneContext.Provider value={ctx}>
               <SceneBoundary>
                 <Suspense fallback={<div className="scene-loading">wczytuję model…</div>}>

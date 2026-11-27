@@ -70,6 +70,7 @@ export default function MojaScena() {
 | `useSceneValue(key, domyślna)` | wartość z `params`/`state` kroku/`controls` — tak scena reaguje na przewodnik i suwaki. |
 | `useScene().setValue(key, v)` | scena sama zmienia wartość (np. klocki policzyły się same, uczeń kliknął koralik) — suwak o tym `id` przesunie się razem z modelem. |
 | `useFitScale(width, distance, { height })`, `<Fit width distance>` | zmniejsza szeroki model, gdy płótno jest wąskie (panel obok, telefon). |
+| `portraitDolly(aspect)`, `FRAME_ASPECT` | ile razy dalej staje kamera na wąskim płótnie — `SceneCanvas` robi to sam, `useFitScale` to uwzględnia. |
 | `useSceneClock(speed)` | zegar animacji (ref, sekundy). Wywołaj przed własnym `useFrame`. |
 | `damp(x, cel, dt, λ)`, `smooth(t)` | płynne przejścia. |
 | `blobGeometry(deform)` / `useBlob` | bryły organiczne z deformowanej kuli (komórki, narządy, organelle). |
@@ -80,6 +81,9 @@ export default function MojaScena() {
 | `<SvgStage viewBox>`, `<SvgPart id anchor>` | to samo dla rysunków 2D (SVG). |
 
 Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) — wystarczy `anchor` w `<Part>`.
+**Telefon:** kadr (`camera`, `target`, `distance` w krokach) ustawiaj na komputerze — płótno obok panelu kroków ma
+proporcje ok. 1,1 : 1. Na węższym płótnie `SceneCanvas` sam odsuwa kamerę tak, żeby w poziomie mieściło się tyle samo
+modelu, a wysokość płótna jest ograniczona do jego szerokości. Sprawdź scenę w podglądzie telefonu (375 px).
 Krok przewodnika może ustawić własną odległość kamery od elementu: `distance` w YAML-u kroku.
 
 Z `@react-three/drei` można używać m.in. `Html`, `Line`, `QuadraticBezierLine`, `RoundedBox`, `Float`, `Instances`.

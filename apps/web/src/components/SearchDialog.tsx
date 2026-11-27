@@ -118,7 +118,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                 <span className="search-hit-title">{h.title}</span>
                 <span className="search-hit-snippet">{h.snippet}</span>
               </span>
-              <span className="dim mono" style={{ fontSize: 11 }}>
+              <span className="dim mono search-hit-meta">
                 {VERSION_LABEL(h.versionId)} {h.school?.toUpperCase()}
               </span>
             </button>

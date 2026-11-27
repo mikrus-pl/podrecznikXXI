@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-/** Pole gwiazd z paralaksą za kursorem + plamy zorzy. Lekkie: jeden canvas, ~220 punktów. */
+/** Spokojne pole gwiazd z lekką paralaksą za kursorem. Lekkie: jeden canvas, do ~140 białych punktów. */
 export function CosmicBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -11,7 +11,6 @@ export function CosmicBackground() {
     if (!ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const colors = ["#ffffff", "#c6ff3d", "#38e8ff", "#8b6cff", "#ff4f8b"];
     let w = 0;
     let h = 0;
     let raf = 0;
@@ -20,7 +19,7 @@ export function CosmicBackground() {
     let tx = 0;
     let ty = 0;
 
-    type Star = { x: number; y: number; z: number; r: number; c: string; tw: number };
+    type Star = { x: number; y: number; z: number; r: number; tw: number };
     let stars: Star[] = [];
 
     const resize = () => {
@@ -29,15 +28,14 @@ export function CosmicBackground() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(260, (w * h) / 6500));
+      const count = Math.round(Math.min(140, (w * h) / 11000));
       stars = Array.from({ length: count }, () => {
         const z = Math.random();
         return {
           x: Math.random() * w,
           y: Math.random() * h,
           z,
-          r: 0.3 + z * 1.4,
-          c: Math.random() < 0.82 ? colors[0]! : colors[1 + Math.floor(Math.random() * 4)]!,
+          r: 0.3 + z * 1.1,
           tw: Math.random() * Math.PI * 2,
         };
       });
@@ -51,9 +49,9 @@ export function CosmicBackground() {
       for (const s of stars) {
         const px = (s.x + tx * s.z * 24 + w) % w;
         const py = (s.y + ty * s.z * 24 - scrollY * s.z * 0.15 + h * 10) % h;
-        const twinkle = reduced ? 1 : 0.55 + 0.45 * Math.sin(t * 0.0012 + s.tw);
-        ctx.globalAlpha = (0.25 + s.z * 0.75) * twinkle;
-        ctx.fillStyle = s.c;
+        const twinkle = reduced ? 1 : 0.75 + 0.25 * Math.sin(t * 0.0008 + s.tw);
+        ctx.globalAlpha = (0.12 + s.z * 0.45) * twinkle;
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
         ctx.fill();
@@ -83,9 +81,6 @@ export function CosmicBackground() {
 
   return (
     <div className="cosmos" aria-hidden="true">
-      <div className="aurora a1" />
-      <div className="aurora a2" />
-      <div className="aurora a3" />
       <canvas ref={canvasRef} />
     </div>
   );

@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties } from "react";
 import { plural, type TextbookChapter, type TextbookLesson } from "@podrecznik/shared";
 import "./KnowledgeMap.css";
+import { subjectTint } from "../lib/color";
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const DOT_SPACING = 12;
@@ -57,7 +58,7 @@ export function KnowledgeMap(props: {
   const hoveredLesson = hover?.lesson !== undefined ? hoveredChapter?.lessons[hover.lesson] : undefined;
 
   return (
-    <div className="kmap" style={{ "--el": color } as CSSProperties}>
+    <div className="kmap" style={{ "--el": subjectTint(color) } as CSSProperties}>
       <div className="kmap-info glass" aria-live="polite">
         {hoveredChapter ? (
           <>

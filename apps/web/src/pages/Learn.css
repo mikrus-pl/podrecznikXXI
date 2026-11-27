@@ -3,11 +3,11 @@
 }
 
 .learn-hero {
-  padding: 64px 0 28px;
+  padding: clamp(36px, 7vw, 64px) 0 28px;
   max-width: 760px;
 }
 .learn-hero h1 {
-  font-size: clamp(40px, 6.4vw, 84px);
+  font-size: clamp(36px, 6.4vw, 84px);
   margin: 14px 0 18px;
 }
 .learn-preselected {
@@ -17,8 +17,8 @@
   border-radius: 999px;
   font-size: 13.5px;
   color: var(--text);
-  background: rgba(198, 255, 61, 0.1);
-  border: 1px solid rgba(198, 255, 61, 0.35);
+  background: color-mix(in srgb, var(--lime) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--lime) 25%, transparent);
 }
 .step-link {
   color: var(--lime);
@@ -45,8 +45,8 @@
   top: 0;
   width: 1px;
   height: 100%;
-  background: linear-gradient(180deg, var(--lime), transparent);
-  opacity: 0.6;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lime) 60%, transparent), transparent);
+  opacity: 0.5;
 }
 .step.is-locked {
   opacity: 0.28;
@@ -55,8 +55,8 @@
 }
 @media (max-width: 700px) {
   .step {
-    padding-left: 34px;
-    margin-left: 12px;
+    padding: 32px 0 32px 32px;
+    margin-left: 14px;
   }
 }
 
@@ -83,21 +83,22 @@
   box-shadow: 0 0 0 6px var(--bg);
 }
 .step:not(.is-locked) .step-num {
-  border-color: var(--lime);
+  border-color: color-mix(in srgb, var(--lime) 70%, transparent);
   color: var(--lime);
-  box-shadow: 0 0 0 6px var(--bg), 0 0 30px -4px rgba(198, 255, 61, 0.5);
 }
 @media (max-width: 700px) {
   .step-num {
-    left: -20px;
-    width: 40px;
-    height: 40px;
-    border-radius: 13px;
-    font-size: 13px;
+    left: -15px;
+    top: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 11px;
+    box-shadow: 0 0 0 4px var(--bg);
   }
 }
 .step-head h2 {
-  font-size: clamp(24px, 3vw, 36px);
+  font-size: clamp(22px, 3vw, 36px);
 }
 .step-hint {
   margin-top: 8px;
@@ -114,15 +115,24 @@
 @media (max-width: 900px) {
   .versions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+/* bardzo wąski telefon: karty jedna pod drugą, rok obok opisu */
+@media (max-width: 380px) {
+  .versions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .version-card {
   position: relative;
+  container-type: inline-size;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  padding: 20px;
+  padding: clamp(14px, 3vw, 20px);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -134,14 +144,15 @@
   border-color: var(--border-strong);
 }
 .version-card.is-selected {
-  border-color: var(--lime);
-  background: linear-gradient(160deg, rgba(198, 255, 61, 0.14), rgba(198, 255, 61, 0.02));
-  box-shadow: 0 0 0 3px rgba(198, 255, 61, 0.15), 0 20px 50px -20px rgba(198, 255, 61, 0.5);
+  border-color: color-mix(in srgb, var(--lime) 70%, transparent);
+  background: color-mix(in srgb, var(--lime) 6%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 12%, transparent);
 }
 .version-year {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(34px, 4vw, 52px);
+  /* rok zawsze mieści się w karcie — rozmiar liczony od jej szerokości */
+  font-size: clamp(24px, 26cqi, 52px);
   letter-spacing: -0.05em;
   line-height: 1;
 }
@@ -155,7 +166,8 @@
 .version-rollout {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--cyan);
+  color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .version-unverified {
   position: absolute;
@@ -184,6 +196,7 @@
 .version-detail ul {
   margin: 12px 0 0;
   padding-left: 18px;
+  overflow-wrap: anywhere;
 }
 .version-detail li + li {
   margin-top: 4px;
@@ -204,44 +217,47 @@
 .school-card {
   --accent: var(--lime);
   position: relative;
+  container-type: inline-size;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  min-height: 230px;
-  padding: 28px;
+  min-height: clamp(180px, 26vw, 230px);
+  padding: clamp(20px, 4vw, 28px);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background:
-    radial-gradient(500px 260px at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
-    var(--surface);
+  background: var(--surface);
   text-align: left;
   overflow: hidden;
   transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.3s;
 }
 .school-card.is-selected {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 30px 70px -30px var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .school-range {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(56px, 8vw, 104px);
+  font-size: clamp(48px, 20cqi, 104px);
   line-height: 0.9;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--accent);
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.3);
   margin-bottom: auto;
 }
 .school-card.is-selected .school-range {
   color: var(--accent);
   -webkit-text-stroke: 0;
-  text-shadow: 0 0 40px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 .school-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 22px;
+  font-size: clamp(18px, 6.5cqi, 22px);
+  overflow-wrap: break-word;
+  hyphens: auto;
+  max-width: 100%;
 }
 
 /* ───── klasy ───── */
@@ -261,9 +277,9 @@
 }
 .grade-btn {
   position: relative;
-  width: 92px;
-  height: 104px;
-  border-radius: 22px;
+  width: clamp(68px, 19vw, 92px);
+  height: clamp(80px, 22vw, 104px);
+  border-radius: 18px;
   border: 1px solid var(--border);
   background: var(--surface);
   display: flex;
@@ -274,20 +290,19 @@
   transition: transform 0.3s var(--ease-spring), border-color 0.2s, background 0.2s, box-shadow 0.3s;
 }
 .grade-btn:hover {
-  transform: translateY(-4px) rotate(-2deg);
+  transform: translateY(-3px);
   border-color: var(--border-strong);
 }
 .grade-btn.is-selected {
   background: var(--lime);
   border-color: var(--lime);
   color: #0b0b12;
-  transform: translateY(-4px) rotate(-3deg) scale(1.04);
-  box-shadow: 0 20px 40px -14px rgba(198, 255, 61, 0.7);
+  transform: translateY(-3px);
 }
 .grade-num {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 34px;
+  font-size: clamp(26px, 7vw, 34px);
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -310,6 +325,12 @@
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 12px;
 }
+@media (max-width: 480px) {
+  .subjects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
 
 /* ───── zakres ───── */
 
@@ -327,8 +348,9 @@
 .level-card {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 20px;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(14px, 3vw, 20px);
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -349,9 +371,9 @@
 }
 .level-letter {
   flex: none;
-  width: 62px;
-  height: 62px;
-  border-radius: 18px;
+  width: clamp(48px, 13vw, 62px);
+  height: clamp(48px, 13vw, 62px);
+  border-radius: 16px;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
@@ -360,13 +382,12 @@
   background: var(--surface-2);
 }
 .level-card.is-selected {
-  border-color: var(--violet);
-  background: linear-gradient(160deg, rgba(139, 108, 255, 0.2), rgba(139, 108, 255, 0.03));
+  border-color: color-mix(in srgb, var(--lime) 70%, transparent);
+  background: color-mix(in srgb, var(--lime) 6%, transparent);
 }
 .level-card.is-selected .level-letter {
-  background: var(--violet);
-  color: #fff;
-  box-shadow: 0 0 30px -4px var(--violet);
+  background: var(--lime);
+  color: #0b0b12;
 }
 .variants {
   display: flex;
@@ -393,7 +414,7 @@
   transition: box-shadow 0.4s;
 }
 .launch-dock.is-ready {
-  box-shadow: 0 0 0 1px rgba(198, 255, 61, 0.35), 0 20px 60px -10px rgba(198, 255, 61, 0.35);
+  border-color: color-mix(in srgb, var(--lime) 45%, transparent);
 }
 .dock-chips {
   flex: 1;
@@ -416,12 +437,19 @@
   border-style: solid;
   background: var(--surface-2);
 }
+/* telefon: nad dolnym paskiem nawigacji, w jednym wierszu; wybór widać w samych krokach,
+   więc chipy chowamy, a przycisk zajmuje całą szerokość */
 @media (max-width: 760px) {
   .launch-dock {
-    bottom: 78px;
-    border-radius: 24px;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px;
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    width: calc(100% - 16px);
+    border-radius: 18px;
+    padding: 8px;
+  }
+  .dock-chips {
+    display: none;
+  }
+  .launch-dock .btn {
+    flex: 1;
   }
 }

@@ -6,6 +6,7 @@ import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
 import { useProgress } from "../lib/progress";
 import "./Lesson.css";
+import { subjectTint } from "../lib/color";
 
 /** textbookId: pp2026-sp-4-matematyka[-poziom] → części do linku spisu treści */
 function parseTextbookId(id: string) {
@@ -112,7 +113,7 @@ export function LessonPage() {
   const st = LESSON_STATUS[fm.status];
 
   return (
-    <div className="lesson-page" style={{ "--el": color } as CSSProperties}>
+    <div className="lesson-page" style={{ "--el": subjectTint(color) } as CSSProperties}>
       <div className="reading-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="page lesson-grid">
         <article className="lesson-article" ref={articleRef}>

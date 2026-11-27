@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import { CameraControls, Environment, Lightformer } from "@react-three/drei";
 import { Vector3, type Intersection, type Object3D } from "three";
 import { useScene, type Vec3 } from "./context";
+import { portraitDolly } from "./shapes";
 
 export interface SceneCanvasProps {
   children: ReactNode;
@@ -116,11 +117,17 @@ function MarkerProjector() {
 }
 
 /** Kamera: lot do elementu z kroku przewodnika, powrót, leniwy obrót w spoczynku. */
+/** punkt `target + (from − target)·k` — ta sama linia widzenia, k razy dalej */
+function pullBack(from: Vec3, target: Vec3, k: number): Vec3 {
+  return [target[0] + (from[0] - target[0]) * k, target[1] + (from[1] - target[1]) * k, target[2] + (from[2] - target[2]) * k];
+}
+
 function CameraRig({
   autoRotate,
   spin,
   swing,
   focusDistance,
+  maxDistance,
   camera,
   target,
 }: {
@@ -128,19 +135,29 @@ function CameraRig({
   spin: boolean;
   swing: number;
   focusDistance: number;
+  maxDistance: number;
   camera: Vec3;
   target: Vec3;
 }) {
   const controls = useThree((s) => s.controls) as unknown as CameraControls | null;
   const gl = useThree((s) => s.gl);
+  const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
+  // telefon w pionie: kamera dalej, żeby kadr autora mieścił się w poziomie (zaokrąglone — bez drgań przy resize)
+  const k = Math.round(portraitDolly(aspect) * 20) / 20;
   const scene = useScene();
   const idle = useRef(0);
   const sway = useRef<{ base: number; t: number } | null>(null);
 
   useEffect(() => {
     if (!controls) return;
-    void controls.setLookAt(...camera, ...target, false);
+    controls.maxDistance = maxDistance * k;
+    void controls.setLookAt(...pullBack(camera, target, k), ...target, false);
     controls.saveState();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controls, k]);
+
+  useEffect(() => {
+    if (!controls) return;
     // Kółko myszy przybliża dopiero po kliknięciu/przeciągnięciu modelu — wcześniej przewija stronę.
     // Po wyjechaniu kursorem poza scenę znowu przewija. Gest dwoma palcami działa zawsze.
     const el = gl.domElement;
@@ -165,7 +182,7 @@ function CameraRig({
     if (!controls) return;
     if (info?.camera) {
       const t = info.target ?? [0, 0, 0];
-      void controls.setLookAt(...info.camera, ...t, true);
+      void controls.setLookAt(...pullBack(info.camera, t, k), ...t, true);
       return;
     }
     const focusId = scene.focus;
@@ -173,14 +190,14 @@ function CameraRig({
     if (anchor) {
       const p = anchor.getWorldPosition(tmpA);
       const dir = controls.camera.position.clone().sub(controls.getTarget(tmpB)).normalize();
-      const pos = p.clone().add(dir.multiplyScalar(info?.distance ?? focusDistance));
+      const pos = p.clone().add(dir.multiplyScalar((info?.distance ?? focusDistance) * k));
       void controls.setLookAt(pos.x, pos.y, pos.z, p.x, p.y, p.z, true);
     } else {
       // krok bez `focus` albo przejście do swobodnego odkrywania → kadr początkowy
       void controls.reset(true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [controls, scene.step, scene.focus, info]);
+  }, [controls, scene.step, scene.focus, info, k]);
 
   useFrame((_, dt) => {
     idle.current += dt;
@@ -293,7 +310,15 @@ export function SceneCanvas({
             polarRotateSpeed={lockRotation ? 0 : 1}
             smoothTime={0.45}
           />
-          <CameraRig autoRotate={speed} spin={spin} swing={swing} focusDistance={focusDistance} camera={camera} target={target} />
+          <CameraRig
+            autoRotate={speed}
+            spin={spin}
+            swing={swing}
+            focusDistance={focusDistance}
+            maxDistance={maxDistance}
+            camera={camera}
+            target={target}
+          />
           <MarkerProjector />
           <WhenConnected>
             <PickRoot>{children}</PickRoot>
@@ -301,7 +326,10 @@ export function SceneCanvas({
         </Canvas>
       )}
       <div className="scene-gesture-hint" aria-hidden="true">
-        {lockRotation ? "kliknij i kręć kółkiem — przybliż" : "przeciągnij — obróć · kliknij i kręć kółkiem — przybliż"}
+        <span className="hint-mouse">
+          {lockRotation ? "kliknij i kręć kółkiem — przybliż" : "przeciągnij — obróć · kliknij i kręć kółkiem — przybliż"}
+        </span>
+        <span className="hint-touch">{lockRotation ? "dwa palce — przybliż" : "przesuń palcem — obróć · dwa palce — przybliż"}</span>
       </div>
     </div>
   );

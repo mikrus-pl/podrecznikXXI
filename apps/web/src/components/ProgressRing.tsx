@@ -28,7 +28,7 @@ export function ProgressRing({
         strokeDasharray={c}
         strokeDashoffset={c * (1 - v)}
         transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        style={{ transition: "stroke-dashoffset .8s var(--ease-out)", filter: `drop-shadow(0 0 6px ${color})` }}
+        style={{ transition: "stroke-dashoffset .8s var(--ease-out)" }}
       />
       <text
         x="50%"

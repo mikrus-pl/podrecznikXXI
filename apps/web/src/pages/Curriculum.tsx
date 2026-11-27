@@ -6,6 +6,7 @@ import { useDocumentTitle } from "../lib/hooks";
 import { stageLabel } from "../lib/labels";
 import "./Curriculum.css";
 import "./Toc.css";
+import { subjectTint } from "../lib/color";
 
 const norm = (s: string) =>
   s
@@ -83,7 +84,7 @@ export function CurriculumPage() {
   const d = req.data;
 
   return (
-    <div className="page curriculum" style={{ "--chip": color, "--el": color } as CSSProperties}>
+    <div className="page curriculum" style={{ "--chip": subjectTint(color), "--el": subjectTint(color) } as CSSProperties}>
       <header className="cur-hero">
         <span className="eyebrow">podstawa programowa · {version?.name ?? d.versionId}</span>
         <h1>

@@ -3,34 +3,41 @@
 }
 .calc {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
-  padding: 28px;
+  padding: clamp(18px, 4vw, 28px);
   align-items: center;
 }
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .calc {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 }
 .calc-form {
   display: grid;
-  grid-template-columns: minmax(118px, 1fr) minmax(175px, 1.45fr) minmax(82px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 0.7fr);
   gap: 12px;
 }
+/* telefon: rok i klasa obok siebie, szkoła pod nimi na całą szerokość */
 @media (max-width: 560px) {
   .calc-form {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .calc-form label:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 }
 .calc-form label {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
 }
 .calc-form .input {
+  width: 100%;
   border-radius: 14px;
-  padding-right: 14px;
 }
 .calc-result {
   --v: var(--lime);
@@ -39,23 +46,33 @@
   gap: 22px;
   padding: 20px 24px;
   border-radius: var(--radius);
-  background: color-mix(in srgb, var(--v) 9%, transparent);
-  border: 1px solid color-mix(in srgb, var(--v) 35%, transparent);
+  background: color-mix(in srgb, var(--v) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v) 28%, transparent);
   min-height: 120px;
+  min-width: 0;
 }
 .calc-result > span:last-child {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 .calc-big {
+  flex: none;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 64px;
+  font-size: clamp(44px, 6vw, 64px);
   letter-spacing: -0.05em;
   color: var(--v);
-  text-shadow: 0 0 40px color-mix(in srgb, var(--v) 50%, transparent);
   line-height: 1;
+}
+@media (max-width: 560px) {
+  .calc-result {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
 }
 .timeline-link {
   font-size: 14px;
@@ -118,7 +135,7 @@
   font-size: 12.5px;
 }
 .matrix tr.is-now {
-  background: rgba(198, 255, 61, 0.05);
+  background: color-mix(in srgb, var(--lime) 4%, transparent);
 }
 .now-tag {
   margin-left: 8px;
@@ -139,9 +156,9 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 12px;
-  color: var(--v);
-  background: color-mix(in srgb, var(--v) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--v) 40%, transparent);
+  color: color-mix(in srgb, var(--v) 85%, var(--text));
+  background: color-mix(in srgb, var(--v) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v) 28%, transparent);
   transition: transform 0.2s var(--ease-spring), background 0.2s, border-color 0.2s;
 }
 .cell-link:hover {
@@ -162,7 +179,9 @@
 }
 .vcard {
   --v: var(--lime);
-  padding: 28px;
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: clamp(20px, 4vw, 28px);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -171,7 +190,7 @@
 .vcard-year {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 56px;
+  font-size: clamp(42px, 7vw, 56px);
   letter-spacing: -0.05em;
   line-height: 1;
   color: var(--v);

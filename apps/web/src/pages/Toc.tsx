@@ -19,6 +19,7 @@ import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS, versionYear } from "../lib/labels";
 import { useProgress } from "../lib/progress";
 import "./Toc.css";
+import { subjectTint } from "../lib/color";
 
 const norm = (s: string) =>
   s
@@ -59,7 +60,7 @@ function LessonDrawer(props: {
   }, [props]);
   return (
     <div className="drawer-overlay" onMouseDown={props.onClose}>
-      <aside className="drawer glass" style={{ "--el": color } as CSSProperties} onMouseDown={(e) => e.stopPropagation()} aria-label="Szczegóły tematu">
+      <aside className="drawer glass" style={{ "--el": subjectTint(color) } as CSSProperties} onMouseDown={(e) => e.stopPropagation()} aria-label="Szczegóły tematu">
         <button className="drawer-close" onClick={props.onClose} aria-label="Zamknij">
           ✕
         </button>
@@ -211,7 +212,7 @@ export function TocPage() {
   const allOpen = open.size >= tb.chapters.length;
 
   return (
-    <div className="page toc" style={{ "--el": color } as CSSProperties}>
+    <div className="page toc" style={{ "--el": subjectTint(color) } as CSSProperties}>
       <nav className="crumbs" aria-label="Ścieżka nawigacji">
         <Link to="/nauka">Nauka</Link>
         <span>/</span>
@@ -256,7 +257,7 @@ export function TocPage() {
         </div>
         <div className="toc-stats">
           <div className="toc-stat">
-            <ProgressRing value={totalLessons ? doneLessons / totalLessons : 0} size={84} color={color} label="Twój postęp" />
+            <ProgressRing value={totalLessons ? doneLessons / totalLessons : 0} size={84} color={subjectTint(color)} label="Twój postęp" />
             <span>
               <strong>Twój postęp</strong>
               <span className="muted">
@@ -265,7 +266,7 @@ export function TocPage() {
             </span>
           </div>
           <div className="toc-stat">
-            <ProgressRing value={coverage} size={84} color="var(--cyan)" label="Pokrycie podstawy" />
+            <ProgressRing value={coverage} size={84} color="var(--muted)" label="Pokrycie podstawy" />
             <span>
               <strong>Pokrycie podstawy</strong>
               <span className="muted">

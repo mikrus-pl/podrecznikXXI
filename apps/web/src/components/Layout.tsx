@@ -37,7 +37,6 @@ export function Layout() {
         Przejdź do treści
       </a>
       <CosmicBackground />
-      <div className="grain" aria-hidden="true" />
       <header className="topbar">
         <div className="page topbar-inner">
           <Logo />
