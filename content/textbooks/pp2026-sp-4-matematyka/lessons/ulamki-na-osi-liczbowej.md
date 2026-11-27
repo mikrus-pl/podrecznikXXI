@@ -91,6 +91,17 @@ questions:
         feedback: Zero siódmych to zero.
 ```
 
+```order
+title: Od najmniejszej do największej
+task: Wyobraź sobie te liczby na osi liczbowej i ułóż je od najbliższej zera do najdalszej.
+items:
+  - '$\frac{1}{4}$'
+  - '$\frac{1}{2}$'
+  - '$\frac{3}{4}$'
+  - '$1$'
+  - '$\frac{5}{4}$'
+```
+
 ```reveal
 title: Zadanie z rozumowaniem
 prompt: 'Na osi zaznaczono liczby $\frac{1}{2}$ i $\frac{1}{4}$. Która z nich leży bliżej zera? Uzasadnij.'

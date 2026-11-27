@@ -28,7 +28,7 @@ for (const { manifest } of store.textbooks.values()) {
 }
 
 // widżety w lekcjach: każdy blok ```quiz|fraction|… musi być poprawnym YAML-em
-const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline"];
+const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline", "timeline", "match", "order"];
 for (const { manifest, dir } of store.textbooks.values()) {
   for (const ch of manifest.chapters)
     for (const l of ch.lessons) {

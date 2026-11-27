@@ -84,6 +84,15 @@ hint: 'Zapisz dzielenie $5 : 6$ w postaci ułamka.'
 answer: 'Każdy kawałek będzie miał $\frac{5}{6}$ metra. To mniej niż metr, bo licznik jest mniejszy od mianownika.'
 ```
 
+```match
+title: Połącz dzielenie z ułamkiem
+pairs:
+  - { left: '$2 : 5$', right: '$\frac{2}{5}$' }
+  - { left: '$5 : 2$', right: '$\frac{5}{2}$' }
+  - { left: '$1 : 8$', right: '$\frac{1}{8}$' }
+  - { left: '$6 : 6$', right: '$1$' }
+```
+
 ```flashcards
 title: Dzielenie ↔ ułamek
 cards:

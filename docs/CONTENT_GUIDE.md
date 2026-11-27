@@ -180,6 +180,32 @@ title: Tytuł (opcjonalnie)
 text: Treść w **Markdownie**.
 ```
 
+### `timeline` — oś czasu (historia, biologia, literatura…)
+
+```yaml
+title: Polska Piastów
+events:
+  - { year: 966, label: Chrzest Polski, text: Opis w **Markdownie**. }
+  - { year: 1025, label: Koronacja Bolesława Chrobrego }
+  - { year: -753, label: Legendarne założenie Rzymu }   # lata p.n.e. jako liczby ujemne
+```
+
+### `match` — dopasuj pary
+
+```yaml
+title: Połącz pojęcie z definicją
+pairs:
+  - { left: fotosynteza, right: wytwarzanie glukozy z udziałem światła }
+  - { left: oddychanie komórkowe, right: uwalnianie energii z glukozy }
+```
+
+### `order` — ułóż w kolejności
+
+```yaml
+task: Ułóż etapy mitozy.
+items: [profaza, metafaza, anafaza, telofaza]   # w POPRAWNEJ kolejności — widżet sam miesza
+```
+
 Nowe widżety dodajemy w `apps/web/src/components/widgets/` i rejestrujemy w `LessonMarkdown.tsx` (`WIDGETS`) oraz w `scripts/validate-content.ts`.
 
 ## 6. Wersjonowanie podręczników

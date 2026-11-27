@@ -220,7 +220,7 @@ export function LearnPage() {
         title="Przedmiot"
         locked={!g}
         hint={
-          offerings.data
+          offerings.data && !offerings.data.notice
             ? `${offerings.data.subjects.length} ${plural(offerings.data.subjects.length, "przedmiot", "przedmioty", "przedmiotów")} w tej konfiguracji`
             : undefined
         }

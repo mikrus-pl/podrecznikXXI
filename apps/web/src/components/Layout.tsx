@@ -5,9 +5,9 @@ import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 
 const NAV = [
-  { to: "/nauka", label: "Nauka" },
-  { to: "/wersje", label: "Podstawy programowe" },
-  { to: "/o-projekcie", label: "O projekcie" },
+  { to: "/nauka", label: "Nauka", short: "Nauka" },
+  { to: "/wersje", label: "Podstawy programowe", short: "Podstawy" },
+  { to: "/o-projekcie", label: "O projekcie", short: "Info" },
 ];
 
 export function Layout() {
@@ -64,7 +64,7 @@ export function Layout() {
         </NavLink>
         {NAV.map((n) => (
           <NavLink key={n.to} to={n.to}>
-            {n.label.split(" ")[0]}
+            {n.short}
           </NavLink>
         ))}
       </nav>

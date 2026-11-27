@@ -500,3 +500,141 @@
 .reveal .katex {
   font-size: 1.3em;
 }
+
+/* ───── oś czasu ───── */
+
+.tl-track {
+  position: relative;
+  height: 110px;
+  margin: 6px 8px;
+}
+.tl-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--w), transparent);
+  opacity: 0.6;
+}
+.tl-dot {
+  position: absolute;
+  top: 46px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 2px solid var(--w);
+  transition: transform 0.25s var(--ease-spring), background 0.2s;
+}
+.tl-dot:hover,
+.tl-dot.on {
+  transform: scale(1.35);
+  background: var(--w);
+  box-shadow: 0 0 14px var(--w);
+}
+.tl-year {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--muted);
+}
+.tl-dot.below .tl-year {
+  bottom: auto;
+  top: 24px;
+}
+.tl-dot.on .tl-year {
+  color: var(--w);
+}
+.tl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+/* ───── dopasuj pary ───── */
+
+.match-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.match-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.match-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.match-item:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+.match-item.picked {
+  border-color: var(--w);
+  background: color-mix(in srgb, var(--w) 14%, transparent);
+}
+.match-item.ok {
+  border-color: var(--mint);
+  background: rgba(46, 229, 157, 0.1);
+  opacity: 0.75;
+}
+.match-item.miss {
+  border-color: var(--danger);
+  animation: shake 0.4s;
+}
+
+/* ───── ułóż w kolejności ───── */
+
+.order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.order-item.ok {
+  border-color: var(--mint);
+}
+.order-item.bad {
+  border-color: var(--danger);
+}
+.order-n {
+  color: var(--dim);
+  font-size: 12px;
+}
+.ok-text {
+  color: var(--mint);
+}
+.warn-text {
+  color: var(--sun);
+}
+.match-item .katex,
+.order-item .katex {
+  font-size: 1.3em;
+}
