@@ -1,0 +1,2511 @@
+PRZYRODA
+Podstawa programowa
+do szkoły podstawowej
+w Reformie26. Kompas Jutra
+
+Poradnik
+
+
+
+
+                             Ministerstwo
+                             Edukacji Narodowej
+Autorki
+Magdalena Jarzębowska, Monika Satoła
+
+
+Redakcja merytoryczna
+Wydział Kształcenia Ogólnego i Kompetencji Cyfrowych
+Beata Kotarba
+
+
+Redakcja i korekta językowa
+Aleksandra Kowalczyk­‑Pryczkowska
+
+
+Projekt okładki i layout
+Agnieszka Orłowska
+
+
+Redakcja techniczna i skład
+Kapitałka Krystyna Szych
+
+
+
+
+Warszawa 2026
+Wydanie 1
+978-83-68584-59-2
+
+
+Publikacja jest rozpowszechniana na zasadach licencji Creative Commons
+Uznanie Autorstwa – Użycie Niekomercyjne (CC BY-NC 4.0).
+
+
+
+
+Ośrodek Rozwoju Edukacji
+Aleje Ujazdowskie 28
+00-478 Warszawa
+tel. 22 345 37 00
+Spis treści
+1. Wstęp . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2. Charakterystyka podstawy programowej przedmiotu przyroda . . . . . . . . . . . . . . . . . . 4
+   2.1. A to wszystko ma swoje podłoże w tym, co już wiemy o uczeniu się… . . . . . . . . 7
+   2.2. Dlaczego warto pracować z uczniami wg podejścia STEAM? . . . . . . . . . . . . . . . 7
+   2.3. Dlaczego warto pracować z uczniami na podstawie IBL? . . . . . . . . . . . . . . . . . . . 8
+   2.4. Dlaczego warto pracować z uczniami w terenie? . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3. Dobre praktyki projektowania i realizacji doświadczeń edukacyjnych . . . . . . . . . . . . . 10
+   3.1. Odwrócenie procesu dydaktycznego (stawianie pytań, a nie „wkuwanie”
+        kolejnych definicji) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+   3.2. Wykorzystanie metodyki małej skali . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+   3.3. Prawo do błędu i „ślepych uliczek” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+   3.4. Eksploracja lokalnego środowiska (od bliskiego otoczenia po daleki świat) . . . . 11
+   3.5. Cyfrowe wzmocnienie, a nie cyfrowe zastępstwo . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+   3.6. Uspołecznienie procesu badawczego . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+4. Scenariusz szkolenia „Podstawa programowa w Reformie26. Kompas Jutra –
+   przyroda” . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+   4.1. Szkolenie – część laboratoryjna . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+   4.2. Szkolenie – część terenowa . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+5. Bibliografia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+Reforma26. Kompas Jutra. Podstawa programowa kształcenia ogólnego.
+II etap edukacyjny (klasy IV–VIII) – przyroda . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+1. Wstęp
+Szanowni Państwo, oddajemy do Państwa dyspozycji publikację metodologiczną
+poświęconą przedmiotowi przyroda, stanowiącemu jeden z filarów Reformy26.
+Kompas Jutra. Aktualne przekształcenia w polskim systemie oświaty stawiają przed
+doradcami metodycznymi oraz konsultantami kluczowe zadanie o charakterze stra‑
+tegicznym. Polega ono na merytorycznym i organizacyjnym przygotowaniu środo‑
+wiska pedagogicznego do implementacji założeń szkoły nowoczesnej, sprawczej
+oraz zorientowanej na systematyczny rozwój kompetencji kluczowych.
+Nowa podstawa programowa przyrody zrywa z tradycyjnym podziałem na izolowane
+od siebie dyscypliny. To przedmiot integrujący wszystkie nauki w spójną całość.
+Celem tej integracji jest pokazanie uczniom autentycznych, wzajemnych powiązań
+w świecie przyrody i nauczenie uczniów holistycznego patrzenia na zagadnienia.
+W centrum proponowanych zmian leżą metody aktywizujące, które pozwalają ucz‑
+niom przejść z roli odbiorców faktów do roli badaczy. Nauczanie przez dociekanie
+(Inquiry­‑Based Learning – IBL) jest sercem przyrody. Poprzez stawianie pytań badaw‑
+czych, konstruowanie hipotez i samodzielne dociekanie do prawdy uczniowie budują
+trwałą wiedzę i rozwijają krytyczne myślenie. Natomiast podejście STEM (Science,
+Technology, Engineering, Mathematics) łączy w jednym działaniu nauki ścisłe, tech‑
+nologię, inżynierię i matematykę. Takie podejście promuje kreatywne, samodzielne
+rozwiązywanie problemów i pokazuje praktyczne zastosowanie wiedzy w realnych
+sytuacjach.
+Niniejszy materiał ma służyć Państwu jako kompas podczas pomocy nauczycielom
+we wdrażaniu zmian. Zapraszamy do wspólnego odkrywania nowej przyrody!
+
+
+
+
+2. Charakterystyka podstawy programowej
+    przedmiotu przyroda
+Nowa podstawa programowa przedmiotu przyroda, planowana do wdrożenia w kla‑
+sach IV–VI szkoły podstawowej1, stanowi odpowiedź na współczesne wyzwania
+
+
+1
+ Na podstawie Rozporządzenia Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania
+przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepeł‑
+nosprawnością intelektualną w stopniu umiarkowanym lub znacznym (Dz. U. 2026 poz. 378).
+
+
+
+
+                                                                                                               4
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+edukacyjne oraz światowe trendy w nauczaniu przedmiotów typu science. Zmiany
+te podyktowane są koniecznością przeciwdziałania marginalizacji edukacji przy‑
+rodniczej oraz dostosowania systemu nauczania do wyzwań społecznych, techno‑
+logicznych i klimatycznych.
+Głównym założeniem nowej koncepcji jest silna interdyscyplinarność. Przedmiot
+przyroda integruje w sposób holistyczny treści z zakresu biologii, geografii, fizyki
+oraz chemii. Znaczące zwiększenie wymiaru godzin (do 3 godzin tygodniowo przez
+3 lata, ok. 270 godzin łącznie) pozwala na realną realizację zapisów podstawy
+programowej, rezygnację z pośpiechu oraz stworzenie przestrzeni na tzw. głębokie
+uczenie się (deep learning).
+Wśród kluczowych wyróżników metodycznych przedmiotu należy wskazać:
+    ●   prowadzenie obserwacji i eksperymentów przyrodniczych (praktyka i doświad‑
+        czenie),
+    ●   empiryczne poznawanie środowiska podczas zajęć terenowych,
+    ●   integrację edukacji w duchu STEAM,
+    ●   zastosowanie strategii nauczania opartego na dociekaniu naukowym (IBL).
+Podstawa programowa przyrody jest ściśle powiązana z Profilem absolwenta
+i absolwentki szkoły podstawowej2, stąd priorytetem jest holistyczny rozwój ucznia,
+uwzględniający:
+    ●   kompetencje fundamentalne – kształcenie przyrodnicze sprzyja rozwijaniu
+        kompetencji językowych (np. analiza tekstów przyrodniczych, formułowanie wnio‑
+        sków), matematycznych (obliczanie stężeń, szacowanie skali, analiza wykresów),
+        cyfrowych (korzystanie z aplikacji pomiarowych, map cyfrowych, wirtualnych
+        modeli) oraz ruchowych (precyzja w eksperymentach, orientacja w terenie);
+    ●   kompetencje przekrojowe – przedmiot stwarza unikalne środowisko do rozwija‑
+        nia kompetencji poznawczych (rozwiązywanie problemów, krytyczne i kreatyw‑
+        ne myślenie), kompetencji społecznych (współpraca w grupach badawczych,
+        dbanie o innych i otoczenie) oraz kompetencji osobistych (kreowanie i dbanie
+        o siebie). Niezwykle istotne jest np. krytyczne myślenie – weryfikacja źródeł,
+        odróżnianie faktów od opinii, w tym zjawisk pseudonaukowych;
+
+
+
+2
+   Profil absolwenta i absolwentki. Droga do zmian w edukacji. Wersja zaktualizowana i uzupełniona. Etap I: przedszkola
+i szkoły podstawowe, red. A. Szymczak, A. Strzemieczna, Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy,
+Warszawa 2025.
+
+
+
+
+                                                                                                                     5
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ ●   sprawczość – budowanie poczucia wpływu na otoczenie, wiary we własne
+     możliwości (poczucie własnej skuteczności) oraz samoregulacji. Kształtowa‑
+     nie sprawczości obywatelskiej i środowiskowej ma odbywać się m.in. poprzez
+     podejmowanie inicjatyw związanych z ochroną najbliższej okolicy czy ochroną
+     klimatu.
+Podstawa programowa (ok. 108 efektów uczenia się po znaczącej redukcji) została
+skomponowana wokół rdzeni przyrodniczych, a jej struktura jest oparta na 6 zinte‑
+growanych działach. Co ważne – pierwszy z nich, czyli Spotkania z przyrodą, to dział
+o charakterze ogólnym i warsztatowym, realizowany przekrojowo przez całe trzy lata.
+Obejmuje on m.in. zasady uczenia się, dociekanie naukowe, zasady pracy w terenie
+oraz analizę informacji.
+Nowość stanowią wyróżnione moduły, które mają przewijać się przez całą edukację
+przyrodniczą jako ważne i wymagające wieloaspektowego spojrzenia:
+ ●   moduł klimatyczny – nowość na etapie szkoły podstawowej. Obejmuje efekty
+     ukierunkowane na edukację klimatyczno-środowiskową (m.in. smog, ślad wę‑
+     glowy, OZE, susze i powodzie) wpisane w kontekst ochrony planety,
+ ●   elementy edukacji zdrowotnej (wynikające z braku obowiązkowej edukacji
+     zdrowotnej w momencie publikacji podstawy programowej).
+Kolejny nowy element to obowiązkowe doświadczenia edukacyjne, czyli celowo
+zaplanowane, nierutynowe sytuacje dydaktyczne. Wśród nich obligatoryjne stają
+się zajęcia ukierunkowane na aktywność:
+ ●   obserwacje i eksperymenty – uczniowie samodzielnie lub w grupie przepro‑
+     wadzają eksperymenty, badają właściwości powietrza, wody, rozszerzalność
+     cieplną oraz rozdzielają mieszaniny. Zalecane są techniki eksperymentu w małej
+     skali, które są bezpieczne, tanie i możliwe do wykonania w zwykłej sali lekcyjnej;
+ ●   zajęcia terenowe – rekomenduje się częste opuszczanie murów szkoły, pro‑
+     wadzenie obserwacji makro- i mikroskopowych w okolicy. Zalecane jest blo‑
+     kowanie godzin przyrody (np. po dwie), co organizacyjnie umożliwi realizację
+     projektów terenowych.
+Dopełnieniem metodycznym jest ocenianie kształtujące (nauczanie kształtujące),
+polegające na ciągłym przekazywaniu uczniowi merytorycznej informacji zwrotnej
+w toku rozwiązywania problemu i eksperymentowania. Przyroda ma stać się przed‑
+miotem budzącym radość z odkrywania otaczającego nas świata i dającym silne,
+
+
+
+                                                                                     6
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+wspierające podłoże (tzw. miękki start) do późniejszego, abstrakcyjnego kształcenia
+w obszarze chemii, fizyki, geografii i biologii.
+
+
+
+2.1. A to wszystko ma swoje podłoże w tym, co już wiemy
+     o uczeniu się…
+Współczesna edukacja odchodzi od modelu encyklopedycznego. Badania OECD
+i World Economic Forum (w tym raport Future of Jobs3) wskazują, że w dynamicznym
+świecie kluczowe stają się kompetencje pozwalające uczyć się przez całe życie,
+krytycznie myśleć i współpracować. Skala dostępnej wiedzy jest ogromna, a zawo‑
+dy szybko się zmieniają. Dlatego szkoła musi rozwijać umiejętność rozwiązywania
+problemów, kreatywność i odporność na zmiany. Dodatkowo, w obliczu kryzysu
+klimatycznego, powinna wzmocnić szacunek do przyrody poprzez częsty kontakt
+z naturą. Z biologicznego punktu widzenia uczenie się to tworzenie i wzmacnianie
+połączeń synaptycznych między neuronami. Proces ten napędzają: doświadczanie,
+emocje, ruch oraz interakcje społeczne. Im bardziej angażujące są bodźce, tym
+trwalsza staje się wiedza. To zmienia rolę szkoły. Nauczanie to nie przekazywanie
+faktów, lecz wspieranie ucznia w samodzielnym budowaniu wiedzy. Nauczyciel staje
+się przewodnikiem, który inspirując i ukierunkowując, tworzy z edukacji przestrzeń
+do aktywnego odkrywania świata.
+
+
+
+2.2. Dlaczego warto pracować z uczniami wg podejścia
+      STEAM?
+Tradycyjna praca z podręcznikiem sprawia, że uwaga ucznia często „prześlizguje
+się” po wiadomościach. A mózg uczy się skutecznie tylko poprzez aktywność, emo‑
+cje i zaangażowanie wielozmysłowe. Podejście STEAM łączy te elementy: uczeń
+staje się twórcą i konstruktorem własnej wiedzy, a nauczyciel – jego przewodnikiem
+i towarzyszem w dociekaniu.
+
+
+
+
+3
+  Zob. World Economic Forum, The Future of Jobs Report 2025, https://www.weforum.org/publications/the-future-of-jobs‑
+-report-2025/ (dostęp: 29.06.2026).
+
+
+
+
+                                                                                                                   7
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Główne korzyści z wdrożenia STEAM:
+    ●   trwała wiedza oparta na emocjach – ekscytacja sukcesem lub wyciąganie
+        wniosków z błędów przenoszą informacje do pamięci długotrwałej,
+    ●   rozwój kompetencji przyszłości – rozwiązywanie problemów uczy krytycz‑
+        nego myślenia, kreatywności i komunikacji,
+    ●   wielozmysłowość – zaangażowanie wzroku, dotyku, słuchu i ruchu ułatwia
+        mózgowi przyswajanie danych.
+
+
+
+2.3. Dlaczego warto pracować z uczniami na podstawie IBL?
+Podejście IBL opiera się na naturalnej ciekawości i naśladuje proces badawczy.
+Wiedza nie jest tu gotowym produktem, lecz narzędziem zdobywanym samodziel‑
+nie poprzez stawianie pytań, hipotez, eksperymentowanie i wyciąganie wniosków.
+Rola nauczyciela ulega transformacji: przestaje być on źródłem wiedzy, a staje się
+mentorem i przewodnikiem organizującym przestrzeń do działania.
+Główne korzyści z wdrożenia IBL:
+    ●   trwałość wiedzy – nauka opiera się na osobistym doświadczeniu, wycią‑
+        ganiu wniosków i uczeniu się na błędach. Emocje – jak euforia z sukcesu czy
+        zaskoczenie – przenoszą informacje bezpośrednio do pamięci długotrwałej;
+    ●   zdobywanie kompetencji przyszłości – uczniowie trenują krytyczne myślenie,
+        weryfikację źródeł i argumentację opartą na faktach, co jest kluczowe w dobie
+        fake newsów;
+    ●   uzyskanie motywacji wewnętrznej – wyjście od intrygującego pytania natural‑
+        nie budzi chęć samodzielnego szukania odpowiedzi i zwiększa zaangażowanie.
+Skuteczność IBL znajduje silne potwierdzenie w literaturze naukowej. Badania
+dowodzą, że najlepsze rezultaty osiąga się poprzez tzw. kierowane dociekanie
+(guided inquiry), gdzie nauczyciel wyznacza ramy problemu, ale pozostawia ucz‑
+niom swobodę w szukaniu rozwiązań. Potwierdza to obszerna metaanaliza z 2025
+roku4, która wykazała niezwykle wysoki wskaźnik wielkości efektu, kształtujący się
+na poziomie g = 0,913. W naukach o edukacji taki wynik interpretuje się jako potężny
+
+
+4
+ N.L. Mediana Jr., A.A. Funa, R. Dio, Effectiveness of Inquiry-based Learning (IbL) on Improving Students’ Conceptual Un-
+derstanding in Science and Mathematics: A Meta­‑Analysis, „International Journal of Education in Mathematics Science
+and Technology” 2025, nr 13(2), s. 532–552.
+
+
+
+
+                                                                                                                      8
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+i bezprecedensowy wpływ na jakość uczenia się. Badacze jednoznacznie konklu‑
+dują, że IBL buduje głębokie rozumienie pojęć naukowych znacznie skuteczniej
+niż tradycyjne metody podawcze. Należy jednak pamiętać o kluczowym wniosku
+z metaanalizy autorstwa Arda W. Lazondera i Ruth Harmsen z 2016 roku5. Wykazali
+oni, że samo pozostawienie uczniów z zadaniem „odkrywania” bez odpowiedniego
+wsparcia bywa nieskuteczne. Metoda IBL osiąga swoją fenomenalną efektywność
+tylko wtedy, gdy nauczyciel zapewnia uczniom odpowiednie „rusztowanie” eduka‑
+cyjne. Rolą pedagoga jest dyskretne nakierowywanie i wspieranie ucznia na każdym
+etapie, co łączy poczucie sprawstwa z naukową rygorystycznością.
+
+
+
+2.4. Dlaczego warto pracować z uczniami w terenie?
+Współczesne dzieci coraz więcej czasu spędzają przed ekranami, a coraz mniej
+w bezpośrednim kontakcie z naturą. Tymczasem badania pokazują, że regularne
+przebywanie na świeżym powietrzu wspiera koncentrację, redukuje stres i pomaga
+regulować emocje – zwłaszcza u dzieci z objawami ADHD. Kontakt z przyrodą
+daje również odpoczynek przeciążonym bodźcami zmysłom, które na co dzień
+funkcjonują w świecie ekranów, hałasu i ciągłych powiadomień. Nauka w terenie
+działa wielozmysłowo – uczeń nie tylko słyszy lub czyta informacje, ale także wi‑
+dzi, dotyka, słyszy oraz doświadcza zjawisk w naturalnym środowisku. Dzięki temu
+wiedza jest przez niego lepiej rozumiana i trwałej zapamiętywana. Jak już wiemy,
+mózg dużo skuteczniej buduje skojarzenia, gdy nauce towarzyszą ruch, emocje
+i realne doświadczenia. Ogromne znaczenie ma również możliwość obserwowania
+przyrody „na żywo”, w jej naturalnych zależnościach i w kontekście. Uczeń łatwiej
+zrozumie relacje między gatunkami, wpływ gleby, wody czy światła na rozwój or‑
+ganizmów, jeśli zobaczy je w rzeczywistym środowisku, a nie jedynie na ilustracji
+w podręczniku. Co jednak najważniejsze – dzieci, które poznają przyrodę z bliska,
+budują z nią więź. A tylko to, co stanie się bliskie i ważne, będzie w przyszłości
+kochane i chronione.
+
+
+
+
+5
+ A.W. Lazonder, R. Harmsen, Meta­‑Analysis of Inquiry­‑Based Learning: Effects of Guidance, „Review of Educational Re‑
+search” 2016, nr 86(3).
+
+
+
+
+                                                                                                                    9
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+3. Dobre praktyki projektowania i realizacji
+   doświadczeń edukacyjnych
+Przejście od teorii (zapisy w podstawie programowej) do praktyki (codzienna praca
+w klasie) wymaga zastosowania odpowiednich strategii dydaktycznych, te z kolei
+dostosowujemy do zespołu klasowego, z którym pracujemy. Doświadczenie eduka‑
+cyjne nie jest bowiem synonimem jednorazowego, widowiskowego pokazu nauczy‑
+cielskiego. To starannie zaplanowana sytuacja, w której uczeń aktywnie przechodzi
+przez proces poznawczy. W procesie zaplanowanego nauczania kluczowe powinno
+być wdrożenie omówionych poniżej dobrych praktyk.
+
+
+
+3.1. Odwrócenie procesu dydaktycznego (stawianie pytań,
+      a nie „wkuwanie” kolejnych definicji)
+Tradycyjny model nauczania zakładał podanie definicji, a następnie zilustrowanie
+jej doświadczeniem. Dobra praktyka w modelu IBL nakazuje odwrócenie tego wek‑
+tora. Zaczynamy od zjawiska, doświadczenia, intrygującego pytania lub problemu
+o otwartej strukturze. Definicje i terminy naukowe pojawiają się na samym końcu
+procesu, jako ukoronowanie uczniowskich poszukiwań i nazwanie tego, co właśnie
+wspólnie odkryto. Idealna sytuacja to taka, w której uczniowie na podstawie zdo‑
+bytych przez siebie informacji są w stanie dokonać generalizacji, czyli samodzielnie
+sformułować definicję.
+Jak wygląda realizacja podejścia IBL na przykładzie konkretnego doświadczenia
+edukacyjnego? Rozważmy wymaganie z podstawy programowej: „wykrywanie CO2
+w powietrzu wydychanym oraz powstałym w wyniku rozkładu cukru przez drożdże”.
+Lekcję zaczynamy od eksperymentu, zanim wprowadzimy teorię. Uczeń przygotowuje
+roztwór drożdży z ciepłą wodą i cukrem, umieszcza go w strzykawce, maksymal‑
+nie dociska tłoczek i zabezpiecza otwór plasteliną. Z upływem czasu tłoczek się
+przesuwa, a wewnątrz powstaje piana. Uczeń samodzielnie wnioskuje: „miesza‑
+nina drożdży i cukru wytwarza gaz”. Aby zbadać naturę gazu, uczeń wprowadza
+do strzykawki rozżarzone łuczywko i obserwuje, że ono gaśnie (gaz nie podtrzymuje
+spalania). Przed podaniem gotowej odpowiedzi kierujemy uwagę ucznia na sytu‑
+acje z życia codziennego: pokazujemy gaśnicę śniegową (lub jej zdjęcie) i prosimy
+o sprawdzenie, co jest czynnikiem gaszącym. Opcjonalnie: uczniowie zbierają gaz
+
+
+                                                                                  10
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ze świeżo otwartej wody gazowanej i gaszą nim świecę. Na podstawie zebranych
+dowodów (drożdże produkują gaz → gaz gasi płomień → gaśnice i woda gazowana
+zawierają CO2), uczniowie samodzielnie wyciągają ostateczny wniosek, że drożdże
+produkują dwutlenek węgla.
+
+
+
+3.2. Wykorzystanie metodyki małej skali
+Brak profesjonalnych laboratoriów w szkołach można rozwiązać, zastępując poka‑
+zy nauczyciela eksperymentami uczniowskimi z użyciem materiałów codziennego
+użytku. Badanie zjawisk za pomocą strzykawek, sody czy octu jest tanie, bezpieczne
+i umożliwia każdemu uczniowi bezpośrednie, manualne doświadczanie. Wcześniej
+omówione doświadczenie z drożdżami doskonale ilustruje tę ideę. Wykorzystuje ono
+wyłącznie tanie i łatwo dostępne przedmioty, które można wielokrotnie stosować
+w innych badaniach (mała strzykawka, suszone drożdże spożywcze, cukier, mocno
+gazowana woda, balon, patyczek do szaszłyków oraz zapałki).
+
+
+
+3.3. Prawo do błędu i „ślepych uliczek”
+W prawdziwej nauce rzadko coś udaje się za pierwszym razem. Błąd ucznia (np. zły
+pomiar) nie powinien być powodem do kary, lecz wartościowym momentem edu-
+kacyjnym. Zamiast natychmiastowej korekty nauczyciel powinien stosować pytania
+facylitujące, np.: „Jak myślisz, dlaczego ten wynik różni się od pozostałych?”, „Co
+możemy zmienić, aby model zadziałał?”. We wspomnianym wyżej doświadczeniu
+z drożdżami uczniowie często używają zbyt gorącej lub zimnej wody, przez co gaz
+nie powstaje. Zamiast wskazywać błąd, warto zachęcić ich do samodzielnego
+zbadania przyczyny poprzez modyfikację temperatury wody w kolejnej próbie. Taka
+nauka na błędach buduje trwałe zrozumienie biologicznych uwarunkowań procesu.
+
+
+
+3.4. Eksploracja lokalnego środowiska (od bliskiego
+      otoczenia po daleki świat)
+Zajęcia terenowe nie powinny stanowić rzadkiej, odświętnej formy wycieczki autoka‑
+rowej, lecz stały element edukacji. Dobrą praktyką jest wykorzystywanie najbliższego
+
+
+                                                                                  11
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+otoczenia szkoły – trawnika, boiska, lokalnego strumienia czy skweru – jako głów‑
+nego laboratorium badawczego.
+
+
+
+3.5. Cyfrowe wzmocnienie, a nie cyfrowe zastępstwo
+Technologia informacyjno-komunikacyjna (TIK) w doświadczeniach edukacyjnych
+powinna pełnić funkcję narzędzia badawczego, wzmacniającego kompetencje
+fundamentalne. Zamiast oglądać na ekranie symulację sadzenia i wzrostu fasoli,
+uczeń powinien sam zasadzić tę roślinę, a potem za pomocą smartfona, nagraniem
+poklatkowym (timelapse), dokumentować jej wzrost. Podobnie można udokumento‑
+wać cyfrowo różnice w tempie napełniania się balonu w czasie fermentacji drożdży
+z różną ilością cukru i zaznaczenie uzyskanych wyników na skonstruowanym w ar‑
+kuszu kalkulacyjnym wykresie.
+
+
+
+3.6. Uspołecznienie procesu badawczego
+Doświadczenie edukacyjne powinno stwarzać przestrzeń do rozwoju kompetencji
+społecznych. Dobrą praktyką jest podział ról w zespołach badawczych (np. kierow‑
+nik projektu, analityk danych, dokumentalista, prezenter) i rotowanie tymi funkcjami
+w ciągu roku szkolnego. Dzięki temu uczniowie uczą się współzależności, a sam
+proces eksperymentowania staje się poligonem do nauki konstruktywnego rozwią‑
+zywania konfliktów i brania odpowiedzialności za pracę całego zespołu.
+
+
+
+
+4. Scenariusz szkolenia „Podstawa programowa
+    w Reformie26. Kompas Jutra – przyroda”
+Reforma26. Kompas Jutra to zmiana filozofii edukacji przyrodniczej: odejście od teorii
+na rzecz samodzielnego badania, obserwacji i wyciągania wniosków przez ucznia.
+Rolą nauczyciela staje się projektowanie doświadczeń (metody aktywizujące, eks‑
+perymenty, edukacja terenowa), które rozwijają ciekawość, sprawczość i motywację
+młodzieży.
+
+
+
+
+                                                                                   12
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Prezentowane w poradniku scenariusze to jedynie punkt wyjścia do tworzenia włas‑
+nych działań, dopasowanych do lokalnych warunków. Zarówno teren, jak i labora‑
+torium szkolne spełnią swoją funkcję, jeśli damy uczniom przestrzeń na działanie,
+pytania i błędy. Choć nowa podstawa programowa wymaga odwagi metodycznej,
+pozwala budować szkołę angażującą i nowoczesną. W tym procesie nauczycieli
+wspierają doradcy metodyczni, oferujący przestrzeń do współpracy i refleksji za‑
+miast gotowych schematów.
+
+
+
+4.1. Szkolenie – część laboratoryjna
+Czas: 90 min
+
+
+Cel ogólny: Wyposażenie doradców metodycznych w gotowe, praktyczne narzędzia
+do pracy z nauczycielami w zakresie wdrażania modelu uczenia się przez dociekanie (IBL)
+i rozwijania sprawczości uczniów poprzez niskobudżetowe doświadczenia edukacyjne.
+
+Cele szczegółowe:
+Uczestnik:
+ ●   wyjaśnia założenia IBL, planując proces konstruowania wiedzy oraz dochodzenia
+     do wiedzy przyrodniczej oparty na dociekaniu naukowym i zadawaniu pytań,
+ ●   facylituje proces badawczy, odchodząc od roli podającego wiedzę na rzecz
+     moderatora procesu,
+ ●   projektuje doświadczenia z użyciem przedmiotów codziennego użytku, aby po‑
+     kazać nauczycielom, jak zminimalizować zużycie odczynników laboratoryjnych,
+ ●   przeprowadza badanie napięcia powierzchniowego i ocenia wpływ deter‑
+     gentów na to napięcie,
+ ●   demonstruje zjawisko sedymentacji, badając uziarnienie i obecność próchnicy
+     w próbce gleby,
+ ●   wykrywa obecność CO2 za pomocą naturalnych wskaźników kwasowo-zasa‑
+     dowych,
+ ●   analizuje zależność oporu powietrza od kształtu ciała, budując papierowe
+     modele spadochronów,
+ ●   konstruuje filtr wodny oraz stosuje sączenie i sedymentację do rozdzielenia
+     mieszaniny (zanieczyszczonej próbki wody).
+
+
+                                                                                     13
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Materiały: Woda, płyn do naczyń – różne rodzaje, cukier – różne rodzaje, glicery‑
+na, drut miedziany, pięć przezroczystych słoików bez etykiety (zlewek, pojemników
+na mocz), próbka lokalnej gleby, suche drożdże piekarskie, balony, wywar z czer‑
+wonej kapusty (napar z herbaty klitoria, napar z hibiskusa), wskaźniki kwasowo‑
+-zasadowe (m.in. oranż metylowy, błękit metylenowy), słomki do napojów, papier,
+małe spinacze biurowe, lejek z obciętej butelki PET, gaza lub waciki kosmetyczne,
+piasek, żwir, stoper, niebieskie, czerwone, żółte i zielone karteczki samoprzylepne,
+flipcharty i flamastry, świece podgrzewacze (telight), plastelina, maseczki. Przed‑
+mioty domowego użytku należy przed zajęciami umieścić pod przykryciem.
+
+
+Szczegółowy przebieg zajęć:
+1. Wprowadzenie do dociekania naukowego IBL i STEAM
+Na samym początku należy podzielić uczestników na grupy (najlepiej, aby było ich
+pięć). Prowadzący: „Drodzy Państwo, przypomnijcie sobie moment z lekcji, kiedy
+uczeń zadał Wam pytanie: A dlaczego tak się dzieje?, a Wy… nie znaliście odpowie‑
+dzi. Jak się z tym czuliście?”.
+Krótka wymiana myśli przy stolikach, po czym uczestnicy szkolenia zapisują swoje
+odpowiedzi na samoprzylepnych karteczkach koloru niebieskiego i przyklejają je
+na głównej tablicy. Następuje odczytanie odpowiedzi. Podsumowanie i wniosek:
+w nowej podstawie programowej nauczyciel przyrody nie jest już „chodzącą ency‑
+klopedią”, ale „przewodnikiem po niewiedzy”, uczeń sam ma konstruować wiedzę
+na podstawie stawianych pytań i rozwiązywania problemów.
+
+
+2. Demistyfikacja podejścia STEAM i IBL
+W tej części szkolenia prowadzący pokaże, że przedmioty domowego użytku mogą
+zastąpić sprzęt badawczy z certyfikatem.
+Prowadzący: „Szanowni Państwo, kiedy nauczyciele słyszą o podejściach STEAM
+i IBL, najczęściej wyobrażają sobie drogie mikroskopy i drukarki 3D, na które nie
+mają budżetu. Dziś udowodnimy, że inżynierią (E) jest konstrukcja sita z butelki PET,
+technologią (T) stoper w telefonie ucznia, a matematyką (M) proporcje roztworu
+mydlanego. Zrobimy to w stu procentach na podstawie nowej podstawy progra‑
+mowej”. Prowadzący pokazuje kolejne przedmioty codziennego użytku i przypisuje
+im funkcje sprzętu laboratoryjnego.
+
+
+
+
+                                                                                  14
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Prowadzący dzieli uczestników szkolenia na pięcioosobowe grupy. Każdy członek
+grupy otrzymuje karteczki samoprzylepne w trzech kolorach, do bieżącego noto‑
+wania w trakcie zajęć:
+ ●   czerwone karteczki oznaczają ZAGROŻENIA, MARUDZENIE TYPU „Tak, ale…” –
+     na nich należy zanotować, jakie wymówki najczęściej będą zgłaszać nauczy‑
+     ciele w regionach objętych doradztwem (np. „za duży hałas”, „rodzice będą
+     źli za brudne ubrania”);
+ ●   żółte karteczki oznaczają JAK TO ROZWIĄZAĆ, „Spróbujmy tak” – na nich
+     należy notować konkretne porady, pomysły, rozwiązania, tipy na „marudy”
+     (np. jak zaadaptować te konkretne doświadczenia do przepełnionych klas lub
+     dla uczniów ze specjalnymi potrzebami);
+ ●   zielone karteczki oznaczają CO PRZYSZŁO MI DO GŁOWY PODCZAS DO‑
+     ŚWIADCZENIA – na nich uczestnicy notują modyfikacje, pomysły na to, gdzie
+     wykorzystać dane doświadczenie i ciekawe tipy, którymi mogą się podzielić
+     (np. czy można to skorelować z czymś innym).
+Prowadzący: „Za chwilę wejdziecie w dwie role. Fizycznie jesteście dziesięcioletnimi
+uczniami z klasy czwartej, wyposażonymi w szczątkową wiedzę, bez dostępu do In‑
+ternetu. Ale mentalnie jesteście nauczycielami, metodykami, konsultantami, którzy
+posiadają już jakiś zasób wiedzy. Obserwujcie proces. Każda grupa ma dokładnie
+dziesięć minut na stację. Dzwonek oznacza, że przerywamy pracę, zostawiamy
+porządek dla następnej grupy i przechodzimy o jedno stanowisko w prawo. Ja jako
+facylitator tego procesu będę krążyć między wami, ale nie udzielę Wam żadnej
+prostej odpowiedzi”.
+
+
+3. Laboratorium dociekania naukowego – rotacja 5 × około 10 min
+Prowadzący krąży między stolikami, obserwuje proces i ingeruje tylko, zadając py‑
+tania facylitujące.
+
+
+STACJA 1: BAŃKI KONSTRUKCYJNE
+Uczestnicy szkolenia prowadzą eksperymenty związane z wodą, napięciem po‑
+wierzchniowym i tworzeniem baniek mydlanych. Sporządzają roztwory wodne
+z dodatkiem gliceryny i różnych rodzajów cukru, a także badają zjawisko napięcia
+powierzchniowego, wykorzystując do tego różnego rodzaju detergenty. Wykonywane
+
+
+
+
+                                                                                  15
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+doświadczenia odnoszą do sytuacji z życia codziennego, własnych obserwacji oraz
+analizy wpływu detergentów na środowisko.
+Przykładowe pytania facylitujące prowadzącego:
+„A co się stało, gdy dodaliście dwa razy więcej płynu?”, „Jak myślicie, dlaczego
+bańka w drucianym sześcianie nie jest kwadratowa, tylko dąży do kształtu kuli?”.
+Na co należy zwracać uwagę:
+Uczestnicy szkolenia mogą prosić o podanie dokładnego przepisu na bańki, wraz
+z gramaturą. Nie należy go podawać – niech testują i zapisują własne proporcje.
+
+
+STACJA 2: TAJEMNICE POD NASZYMI NOGAMI
+Uczestnicy szkolenia prowadzą doświadczenia badające właściwości lokalnej gleby,
+zapoznając się w praktyce ze zjawiskiem sedymentacji. Tworzą zawiesiny – wsypu‑
+ją ziemię do słoików z wodą, intensywnie nimi wstrząsają, a następnie obserwują
+proces opadania poszczególnych frakcji. To doświadczenie pozwala na wizualną
+analizę uziarnienia podłoża oraz identyfikację i wyodrębnienie warstwy próchnicy,
+co sprzyja rozpoznawaniu składników przyrody ożywionej i nieożywionej w najbliższej
+okolicy. Gdy będą je wykonywać z uczniami, powinni odnieść się do najbliższego
+otoczenia (okolicy szkoły i miejsca zamieszkania). Umożliwi to dzieciom poznanie
+składników krajobrazu oraz zrozumienie prostych zależności zachodzących w śro‑
+dowisku przyrodniczym.
+Przykładowe pytania facylitujące prowadzącego:
+„Skoro piasek spadł najszybciej, co to mówi nam o jego wadze?”, „Z czego zbudo‑
+wana jest ta czarna warstwa unosząca się na górze i skąd się tam wzięła?”.
+Na co należy zwracać uwagę:
+Proces sedymentacji wymaga cierpliwości, ponieważ opadanie cząsteczek trwa kilka
+minut. Uczestnicy mogą oczekiwać natychmiastowego efektu „wow” – warto w tej
+sytuacji nakierować ich uwagę na to, że jest to doskonały moment na trenowanie
+z dziećmi uważnej obserwacji powolnych zmian zachodzących w słoiku.
+
+
+STACJA 3: NIEWIDZIALNY GAZ
+Uczestnicy badają właściwości dwutlenku węgla i rozwijają umiejętność obserwacji
+zjawisk przyrodniczych. Wdmuchują powietrze do wskaźników kwasowo-zasadowych
+(np. wywaru z czerwonej kapusty) oraz obserwują roztwór drożdży. Porównują,
+czy gaz z płuc jest taki sam, jak ten produkowany przez drożdże. Sprawdzają też
+
+
+                                                                                 16
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+jego wpływ na płomień świecy, analizując zastosowanie CO2 w życiu codziennym.
+Praktyczne eksperymenty uczą myślenia przyczynowo-skutkowego, nawiązują
+do funkcji układu oddechowego oraz wyjaśniają znaczenie drożdży w przyrodzie
+i gospodarce człowieka.
+Przykładowe pytania facylitujące prowadzącego:
+„Skąd pewność, że to ten sam gaz pompuje balon i zmienia kolor kapusty?”, „Jak
+moglibyśmy udowodnić, że kolor zmienia się od naszego wydechu, a nie od samego
+bąbelkowania wody?”.
+Na co należy zwracać uwagę:
+Zmiana barwy wywaru z kapusty pod wpływem CO2 zachodzi dość powoli. Uczest‑
+nicy szkolenia mogą zniechęcić się i chcieć zrezygnować już po pierwszym wydechu.
+Warto w tej sytuacji motywować ich do wytrwałości i dłuższego wdmuchiwania
+powietrza, pokazując, że niektóre procesy badawcze wymagają czasu, aby zaob‑
+serwować wyraźny efekt.
+
+
+STACJA 4: NO TO LECIMY!
+Grupy prowadzą doświadczenia badające zjawisko oporu powietrza, doskonaląc
+przy tym umiejętność dokładnego i skrupulatnego wykonywania eksperymentów.
+Modyfikują zwykłe kartki papieru, plasteliny czy maseczki – poprzez ich zgniatanie,
+zaginanie i dowolne formowanie – w celu skonstruowania modelu, który jak najwolniej
+opadnie na ziemię z doczepionym ciężarkiem. Przeprowadzane działania pozwalają
+badać w praktyce wpływ kształtu ciała na prędkość spadania i wyjaśniać istotę
+obserwowanych zjawisk według procesu przyczynowo-skutkowego. Wyniki ekspe‑
+rymentów mają swoje odzwierciedlenie w sytuacjach z życia codziennego, które
+można zauważyć dzięki obserwacji zjawisk przyrodniczych (np. spadających liści
+drzew). Pozwalają też dostrzec zależności między prawami natury a działalnością
+człowieka, taką jak projektowanie spadochronów.
+Przykładowe pytania facylitujące prowadzącego:
+„Masa Waszego modelu się nie zmieniła, wciąż używacie tej samej kartki. Co więc
+sprawiło, że tym razem opadał wolniej?”, „O co ociera się ten papier w trakcie
+spadania?”
+Na co należy zwracać uwagę:
+Wykonywanie tego zadania często prowadzi do zbyt szybkiego przechodzenia
+do składania znanych z dzieciństwa modeli papierowych samolocików. Warto w tej
+
+
+                                                                                 17
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+sytuacji zachęcać uczestników do wyjścia poza utarte schematy i wymyślania
+zupełnie nowych, nawet najbardziej absurdalnych kształtów, aby sprawdzić, jak
+nietypowe konstrukcje radzą sobie z oporem powietrza.
+
+
+STACJA 5: CZYSTA WODA
+Uczestnicy szkolenia prowadzą doświadczenia związane z procesem oczyszczania
+wody, badając metody rozdzielania mieszanin i doskonaląc przy tym umiejętność
+skrupulatnego wykonywania eksperymentów. Wykorzystują takie materiały, jak pia‑
+sek, żwir i waciki, z których układają naprzemienne warstwy, aby zbudować własny
+mechaniczny filtr do uzdatniania zabrudzonej wody. Takie działania pozwolą uczniom
+w praktyce poznać zjawisko sączenia (filtracji) oraz wyjaśniać istotę obserwowanych
+zjawisk według procesu przyczynowo-skutkowego. Wykonywane eksperymenty
+odnoszą się do funkcjonowania naturalnych warstw wodonośnych i pozwalają
+dostrzec zależności występujące między składnikami środowiska przyrodniczego
+a działalnością człowieka (np. w domowych i miejskich systemach uzdatniania wody).
+Przykładowe pytania facylitujące prowadzącego:
+„Dlaczego ułożyliście watę na samej górze? Co się z nią właśnie stało?”, „Czy ta
+woda, mimo że wydaje się przejrzysta, jest już bezpieczna do picia? Dlaczego nie?”.
+Na co należy zwracać uwagę:
+Ułożenie wacików na samej górze konstrukcji sprawia, że filtr zatyka się w zale‑
+dwie kilka sekund. Warto w tej sytuacji powstrzymać się od podpowiedzi i pozwolić
+uczestnikom na popełnienie błędu. Próbowanie i poprawianie własnych projektów
+to kluczowe doświadczenie inżynieryjne w modelu STEAM, które uczy wyciągania
+wniosków z nieudanych prób i samodzielnego optymalizowania rozwiązań.
+
+
+4. Ewaluacja
+Prowadzący mapuje działania ze stacji do pełnej struktury 5E, aby uczestnicy zo‑
+baczyli kompletny model w praktyce:
+ ●   ENGAGE (zaangażowanie): „Czy czuli Państwo ciekawość przy wyzwaniu
+     o dotyczącym spowolnienia kartki”?, „Brak gotowej instrukcji zadziałał moty‑
+     wująco czy paraliżująco?”.
+ ●   EXPLORE (eksploracja): „Czy pozwolili Państwo sobie na błąd, na przykład
+     na zatkanie filtra wodnego? Jeżeli tak, to był to właśnie ten moment kontrolo-
+     wanego chaosu, z którym będą musieli oswoić się nauczyciele”.
+
+
+                                                                                 18
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ ●   EXPLAIN (wyjaśnianie): „Zauważcie, że encyklopedyczne terminy, takie jak
+     sedymentacja czy opór powietrza, padły dopiero w fazie debriefingu, gdy
+     Wasze ręce już sprawdziły, o czym mowa”.
+ ●   ELABORATE (rozszerzanie): „To jest dokładnie to, co robiliśmy przed chwilą
+     podczas analizy zielonych i żółtych karteczek – zastosowaliśmy świeżo zdobytą
+     wiedzę w nowym kontekście, szukając korelacji czy sposobów na rozwiązanie
+     problemów logistycznych w klasie”.
+ ●   EVALUATE (ewaluacja): „Oceniamy nie tylko to, czy eksperymenty się udały, ale
+     poddajemy refleksji cały nasz proces uczenia się i gotowość do przeniesienia
+     tych metod na pracę z nauczycielami”.
+Podsumowanie:
+Każdy uczestnik zabiera ze sobą „kartki rozwiązań” – pomysły spisane na żółtej
+karteczce – i „kartki modyfikacji” – pomysły spisane na zielonej karteczce – jako
+gotowe „tipy” metodyczne do wykorzystania w swojej pracy z nauczycielami.
+
+
+
+4.2. Szkolenie – część terenowa
+Czas: 90 min
+
+
+Cel ogólny: Zapoznanie uczestników z metodami pracy w terenie, ułatwiającymi
+właściwą realizację nowej podstawy programowej przedmiotu przyroda.
+Cele szczegółowe:
+Uczestnik:
+ ●   wymienia przykłady metod pracy terenowej rozwijających uważność i spo‑
+     strzegawczość uczniów,
+ ●   wykorzystuje klucz do rozpoznawania drzew po korze jako narzędzie dydak‑
+     tyczne w edukacji terenowej,
+ ●   omawia metody angażowania uczniów w obserwację i poznawanie drzew
+     z wykorzystaniem aktywności sensorycznych,
+ ●   przedstawia sposoby wprowadzania uczniów w podstawy klasyfikacji stawo‑
+     nogów na podstawie cech budowy,
+ ●   demonstruje sposób wykorzystania podstawowego sprzętu entomologicznego
+     podczas zajęć terenowych,
+
+
+
+                                                                                19
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ ●    organizuje obserwacje i połów stawonogów w warunkach terenowych z za‑
+      chowaniem zasad bezpieczeństwa,
+Materiały: karty „Zielony detektyw” lub jakiekolwiek inne karty zawierające przy‑
+miotniki typu: zielony, mały, szorstki, pachnący itp., „listy uważności przyrodniczej”,
+ramkowy klucz do oznaczania drzew po korze, siatka entomologiczna, sito entomo‑
+logiczne, prześcieradło, fiolki, lub inne małe pojemniczki, kartki, długopisy, rysunkowe
+klucze do oznaczania najpopularniejszych rzędów owadów, klucz do oceny kondycji
+drzew, małe miseczki, żetony.
+
+
+Szczegółowy przebieg zajęć:
+ 1.   Wzmocnienie uważności i spostrzegawczości uczniów w terenie
+      a) Listy uważności przyrodniczej. Prowadzący wręcza każdemu uczestni‑
+         kowi taką samą „listę uważności przyrodniczej”. Każdy uczestnik otrzymu‑
+         je również po cichu numer odpowiadający jednemu z punktów na liście.
+         Lista zawiera opisy cech naturalnych obiektów, np. „szorstki”, „czerwony”,
+         „duży” itp. Zadaniem uczestników jest w ciągu 2 min znaleźć w terenie natu‑
+         ralny przedmiot spełniający cechę przypisaną do ich numeru. Po powrocie
+         uczestnicy układają znalezione obiekty w widocznym miejscu. Następnie
+         grupa wspólnie próbuje dopasować przedmioty do odpowiednich numerów
+         z listy, odgadując, które osoby szukały obiektów opisanych poszczególnymi
+         cechami. Na koniec prowadzący przedstawia inne sposoby wykorzystania
+         „list uważności przyrodniczej”.
+      b) Karty „Zielony detektyw”. Prowadzący dzieli uczestników na trzy grupy.
+         Przedstawiciel każdej z nich losuje jedną kartę z zestawu „Zielony detektyw”.
+         Na sygnał prowadzącego pokazuje kartę członkom swojej drużyny. Zada‑
+         niem grupy jest odnalezienie i przyniesienie do wspólnego kręgu natural‑
+         nych obiektów odpowiadających opisowi lub wskazówkom znajdującym się
+         na karcie. Po zakończeniu poszukiwań grupy prezentują zebrane materiały,
+         a pozostali uczestnicy próbują odgadnąć, jaka karta została wylosowana
+         przez daną drużynę. Przydatne materiały: https://zzm.krakow.pl/images/
+         pliki/aktualnosci/miniatury/zielony_detektyw/zielonydetektyw1.pdf
+      c) Inne metody wzmocnienie uważności u uczniów, teoretyczny przegląd
+         (m.in. karty z kolorami).
+
+
+
+
+                                                                                     20
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 2. Rozpoznawanie drzew w najbliższej okolicy
+    Prowadzący dzieli uczestników szkolenia na trzyosobowe grupy i przekazuje
+    każdej z nich ramkowy klucz do rozpoznawania drzew na podstawie kory. Za‑
+    daniem uczestników jest odnalezienie i oznaczenie gatunków drzew rosnących
+    w najbliższej okolicy za pomocą otrzymanego klucza. Po zakończeniu obser‑
+    wacji grupy wspólnie podsumowują wyniki: określają, ile różnych gatunków
+    drzew udało im się rozpoznać, wskazują cechy odróżniające poszczególne
+    drzewa oraz dzielą się refleksjami dotyczącymi trudności zadania. Ćwiczenie
+    może również stanowić punkt wyjścia do rozmowy o podziale drzew na nago‑
+    nasienne i okrytonasienne.
+ 3. Jak skłonić uczniów, żeby chcieli patrzeć na drzewa
+     a) Maska drzewa. Teoretyczny opis przeprowadzenia: Uczniowie pojedynczo
+        lub w grupach wybierają sobie drzewo będące w zasięgu wzroku nauczy‑
+        ciela. Przyglądają się drzewu uważnie, badają jego kondycję, a następnie
+        z gliny i innych naturalnych surowców wykonują jego „maskę”. Maska ozna‑
+        cza twarz, która wyraża, czy drzewo jest młode, stare, w dobrej, czy też
+        w złej kondycji.
+     b) Znajdź swoje drzewo. Prowadzący prosi uczestników szkolenia o dobranie
+        się w pary. W każdej parze jedna osoba zamyka oczy, a druga odgrywa rolę
+        przewodnika. Zadaniem przewodnika jest bezpieczne doprowadzenie part‑
+        nera do wybranego drzewa oraz umożliwienie mu poznania go za pomocą
+        wszystkich zmysłów oprócz wzroku. Następnie przewodnik odprowadza
+        uczestnika do miejsca startu. Po otwarciu oczu uczestnik próbuje odnaleźć
+        drzewo, które wcześniej poznawał.
+ 4. Rozpoznawanie owadów najbliższej okolicy (do rzędów)
+    Przegląd najprostszych metod poławiania stawonogów lądowych. Prowadzący
+    przypomina kryteria podziału stawonogów na owady, pajęczaki i skorupiaki.
+    Następnie przeprowadza krótki instruktaż najszybszego rozpoznawania owa‑
+    dów do rzędów po budowie skrzydeł oraz instruktaż używania podstawowych
+    sprzętów entomologicznych: siatki entomologicznej, sita entomologicznego,
+    parasola entomologicznego. Następnie dzieli uczestników na trzy grupy. Każ‑
+    da grupa pracuje z innym sprzętem i łapie stawonogi wg instrukcji. Na końcu
+    wszystkie grupy dzielą wspólnie złapane okazy na trzy grupy stawonogów
+
+
+
+                                                                               21
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+     i próbują oznaczać je do rzędów. Przydatne materiały: https://www.youtube.
+     com/watch?v=U75yh5CEL5k.
+ 5. Podsumowanie zastosowanych metod
+     Prowadzący omawia z uczestnikami zalety zastosowanych metod, trudności
+     w ich zastosowaniu oraz sposoby ich pokonywania.
+
+
+
+
+5. Bibliografia
+
+Mediana Jr. N.L., Funa A.A., Dio R., Effectiveness of Inquiry-based Learning (IbL)
+on Improving Students’ Conceptual Understanding in Science and Mathematics:
+A Meta­‑Analysis, „International Journal of Education in Mathematics Science and
+Technology” 2025, nr 13(2), s. 532–552.
+
+Lazonder A.W., Harmsen R., Meta­‑Analysis of Inquiry­‑Based Learning: Effects of
+Guidance, „Review of Educational Research” 2016, nr 86(3).
+
+Profil absolwenta i absolwentki. Droga do zmian w edukacji. Wersja zaktualizo-
+wana i uzupełniona. Etap I: przedszkola i szkoły podstawowe, red. A. Szymczak,
+A. Strzemieczna, Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy,
+Warszawa 2025.
+
+Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy
+programowej wychowania przedszkolnego oraz podstawy programowej kształce‑
+nia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością
+intelektualną w stopniu umiarkowanym lub znacznym (Dz. U. 2026 poz. 378).
+
+World Economic Forum, The Future of Jobs Report 2025, https://www.weforum.org/
+publications/the-future-of-jobs-report-2025/ (dostęp: 29.06.2026).
+
+
+
+Autorki poradnika:
+
+Magdalena Jarzębowska – doktor biologii, nauczycielka biologii, przyrody, chemii,
+tutor szkolny w szkole podstawowej i liceum ogólnokształcącym, certyfikowany na‑
+uczyciel Montessori. Prowadzi autorskie zajęcia oparte na wiedzy z neurobiologii,
+
+
+                                                                                22
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+tworzeniu modeli i metodzie projektu. Autorka kilkudziesięciu scenariuszy lekcji oraz
+autorskich materiałów dydaktycznych, w tym publikacji dla nauczycieli dotyczących
+m.in. podejścia STEM i podejścia IBL. Autorka strony Biologica – jak uczyć biologii
+łatwo i przyjemnie. Od lat współpracuje z uniwersytetami dziecięcymi w całej Pol‑
+sce oraz z innymi organizacjami – prowadzi zajęcia dla dzieci oraz szkolenia dla
+nauczycieli (ponad 50 warsztatów, webinarów i konferencji). Laureatka wielu nagród,
+odznaczona Medalem Komisji Edukacji Narodowej (2024), wyróżniona tytułem „Polka
+XXI wieku” w kategorii edukacja. Powołana przez Instytut Badań Edukacyjnych –
+Państwowy Instytut Badawczy do tworzenia nowych podstaw programowych
+z przyrody i biologii.
+
+
+Monika Satoła – nauczycielka biologii, chemii, fizyki, przyrody i edukacji zdrowot‑
+nej, doradca metodyczny ds. biologii i przyrody w Powiatowym Centrum Edukacji
+w Brzesku, ekspert w dziedzinie nauczania przez dociekanie i eksperymenty. W co‑
+dziennej pracy stosuje nowoczesne metody (IBL, STEAM, design thinking). Organizuje
+szkolenia i warsztaty dla nauczycieli. Jest autorką i współautorką publikacji i sce‑
+nariuszy zajęć o tematyce przyrodniczej. Autorka strony Spiżarnia Kreatywności –
+Pani od Science oraz współzałożycielka Fundacji Pracownia Odkryć. Ambasadorka
+Edukacji Kosmicznej ESERO-Polska i współorganizatorka ogólnopolskiego konkursu
+doświadczalnego „Magia żywiołów na Ziemi i w kosmosie”, promującego nauki
+ścisłe i wiedzę o kosmosie. Laureatka wielu nagród, m.in. Małopolskiego Kuratora
+Oświaty, Prezydenta Miasta Krakowa oraz Mistrza KMO. Uczestniczka szkolenia
+CERN-Atomy Wiedzy. Powołana przez Instytut Badań Edukacyjnych – Państwowy
+Instytut Badawczy do tworzenia nowej podstawy programowej z przyrody.
+
+
+
+
+                                                                                   23
+Reforma26. Kompas Jutra
+Podstawa programowa kształcenia ogólnego
+II etap edukacyjny (klasy IV–VIII) – przyroda
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ROZPORZĄDZENIE MINISTRA EDUKACJI1)
+z dnia 11 marca 2026 r.
+w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy
+programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów
+z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym
+
+
+Na podstawie art. 47 ust. 1 pkt 1 lit. a i b ustawy z dnia 14 grudnia 2016 r. – Prawo
+oświatowe (Dz. U. z 2025 r. poz. 1043, 1160 i 1837 oraz z 2026 r. poz. 187 i 203) za‑
+rządza się, co następuje:
+§ 1. Określa się podstawę programową:
+     1)   wychowania przedszkolnego dla przedszkoli, oddziałów przedszkolnych w szko‑
+          łach podstawowych oraz innych form wychowania przedszkolnego, stanowiącą
+          załącznik nr 1 do rozporządzenia;
+     2) kształcenia ogólnego dla:
+          a) szkoły podstawowej, stanowiącą załącznik nr 2 do rozporządzenia,
+          b) szkoły podstawowej – dla uczniów z niepełnosprawnością intelektualną
+             w stopniu umiarkowanym lub znacznym, stanowiącą załącznik nr 3 do
+             rozporządzenia.
+§ 2. Podstawę programową wychowania przedszkolnego dla przedszkoli, oddziałów
+przedszkolnych w szkołach podstawowych oraz innych form wychowania przed‑
+szkolnego, określoną w załączniku nr 1 do rozporządzenia, stosuje się, począwszy
+od roku szkolnego 2026/2027.
+§ 3. Podstawę programową wychowania przedszkolnego dla przedszkoli, oddziałów
+przedszkolnych w szkołach podstawowych oraz innych form wychowania przedszkol‑
+nego, określoną w załączniku nr 1 do rozporządzenia, stosuje się także do prowadzenia
+wychowania przedszkolnego w ośrodkach umożliwiających dzieciom z niepełnospraw‑
+nościami sprzężonymi, z których jedną z niepełnosprawności jest niepełnosprawność
+intelektualna, realizację obowiązku rocznego przygotowania przedszkolnego.
+§ 4. 1. Podstawę programową kształcenia ogólnego dla szkoły podstawowej, okre‑
+śloną w załączniku nr 2 do rozporządzenia, stosuje się, począwszy od:
+     1)   roku szkolnego 2026/2027 w klasach I i IV szkoły podstawowej, a w latach
+          następnych również w kolejnych klasach szkoły podstawowej;
+
+ Minister Edukacji kieruje działem administracji rządowej – oświata i wychowanie, na podstawie § 1 ust. 2 rozporządzenia Pre‑
+1)
+
+zesa Rady Ministrów z dnia 18 grudnia 2023 r. w sprawie szczegółowego zakresu działania Ministra Edukacji (Dz. U. poz. 2717).
+
+
+
+
+                                                                                                                          25
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+     2) roku szkolnego 2027/2028 w klasie VIII szkoły podstawowej w zakresie przed‑
+          miotu edukacja dla bezpieczeństwa;
+     3) roku szkolnego 2029/2030 w semestrze I klasy VII szkoły podstawowej dla
+          dorosłych, w którym kształcenie rozpoczyna się z dniem 1 września 2029 r.
+          lub z dniem 1 lutego 2030 r., a w latach następnych także w kolejnej klasie
+          i semestrach szkoły podstawowej dla dorosłych.
+2. Dotychczasową podstawę programową kształcenia ogólnego dla szkół podsta‑
+wowych, określoną w załączniku nr 2 do rozporządzenia Ministra Edukacji Narodowej
+z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkol‑
+nego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej,
+w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym
+lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia
+ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólne‑
+go dla szkoły policealnej (Dz. U. poz. 356, z późn. zm.2)), stosuje się w roku szkolnym:
+     1)   2026/2027 w klasach II, III i V–VIII szkoły podstawowej,
+     2) 2027/2028 w klasach III i VI–VIII szkoły podstawowej,
+     3) 2028/2029 w klasach VII i VIII szkoły podstawowej,
+     4) 2029/2030 w:
+          a) semestrze II klasy VII szkoły podstawowej dla dorosłych, w którym kształ‑
+             cenie rozpoczyna się z dniem 1 lutego 2029 r.,
+          b) klasie VIII szkoły podstawowej, w tym szkoły podstawowej dla dorosłych,
+     5) 2030/2031 w semestrze II klasy VIII szkoły podstawowej dla dorosłych, w któ‑
+          rym kształcenie rozpoczyna się z dniem 1 lutego 2030 r.
+– z tym że w latach szkolnych 2027/2028–2029/2030 w klasie VIII szkoły podstawowej
+realizuje się podstawę programową kształcenia ogólnego dla szkoły podstawowej
+w zakresie przedmiotu edukacja dla bezpieczeństwa, o której mowa w ust. 1 pkt 2.
+§ 5. Podstawę programową kształcenia ogólnego dla uczniów z niepełnospraw‑
+nością intelektualną w stopniu umiarkowanym lub znacznym w szkole podstawowej,
+określoną w załączniku nr 3 do rozporządzenia, stosuje się, począwszy od roku
+szkolnego 2026/2027.
+
+
+
+
+2)
+   Zmiany wymienionego rozporządzenia zostały ogłoszone w Dz. U. z 2018 r. poz. 1679, z 2021 r. poz. 1533, z 2022 r. poz. 609
+i 1717, z 2023 r. poz. 312 i 1759, z 2024 r. poz. 996 oraz z 2025 r. poz. 378 i 1052.
+
+
+
+
+                                                                                                                          26
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+§ 6. Traci moc rozporządzenie Ministra Edukacji Narodowej z dnia 14 lutego 2017 r.
+w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy
+programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów
+z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształ‑
+cenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły
+specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły police‑
+alnej (Dz. U. poz. 356, z późn. zm.3)) w zakresie dotyczącym podstawy programowej
+wychowania przedszkolnego dla przedszkoli, oddziałów przedszkolnych w szkołach
+podstawowych oraz innych form wychowania przedszkolnego, podstawy progra‑
+mowej kształcenia ogólnego dla szkoły podstawowej i podstawy programowej
+kształcenia ogólnego dla uczniów z niepełnosprawnością intelektualną w stopniu
+umiarkowanym lub znacznym w szkołach podstawowych.
+§ 7. Rozporządzenie wchodzi w życie z dniem 1 września 2026.
+                                                     Minister Edukacji: B. Nowacka
+
+
+Załącznik nr 2
+PODSTAWA PROGRAMOWA KSZTAŁCENIA OGÓLNEGO
+DLA SZKOŁY PODSTAWOWEJ
+
+
+Ogólne cele kształcenia i wychowania
+Szkoła podstawowa wspiera wszechstronny rozwój uczniów w sferze poznawczej,
+społecznej, emocjonalnej, etycznej i fizycznej oraz wspomaga ich w pełnej realizacji
+potencjału – zarówno jako jednostek, jak i członków społecznej i demokratycznej
+wspólnoty. Kształcenie w szkole podstawowej sprzyja kształtowaniu postawy dba‑
+łości o dobro wspólne, pielęgnowania tradycji i kultury narodowej z poszanowaniem
+innych kultur oraz rozwija postawy patriotyczne.
+
+
+Celem kształcenia ogólnego w szkole podstawowej jest:
+     1)   rozwijanie kompetencji fundamentalnych: językowych, matematycznych, cy‑
+          frowych i ruchowych, niezbędnych do funkcjonowania w różnych sytuacjach
+          życiowych oraz w procesie uczenia się;
+
+
+
+
+3)
+     Zmiany wymienione w odnośniku 2.
+
+
+
+
+                                                                                  27
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 2) budowanie przez uczniów wiedzy pozwalającej rozumieć otaczający ich świat
+      i poznawać go w procesie uczenia się na kolejnych etapach edukacyjnych;
+ 3) rozwijanie kompetencji przekrojowych: poznawczych, społecznych i osobistych,
+      pozwalających uczniom aktywnie działać w szkole i poza nią, z korzyścią dla
+      siebie i dla wspólnego dobra;
+ 4) budowanie sprawczości uczniów w procesie uczenia się i realizacji zamierzo‑
+      nych celów, w tym branie odpowiedzialności za własne działania i ich wpływ
+      na siebie, innych ludzi i świat;
+ 5) wprowadzanie uczniów, we współpracy z rodzicami, w świat wartości i przygo‑
+      towywanie ich do dokonywania odpowiedzialnych wyborów etycznych w trosce
+      o siebie, innych ludzi, ojczyznę i inne wspólnoty;
+ 6) rozwijanie aspiracji, ciekawości i uzdolnień uczniów oraz wzmacnianie moty‑
+      wacji wewnętrznej w procesie uczenia się.
+
+Działalność dydaktyczna i wychowawcza szkoły opiera się na następujących war‑
+tościach: wolność, odpowiedzialność, wspólnota, szacunek, godność, prawda, dobro,
+piękno, sprawiedliwość i solidarność.
+W procesie uczenia się uczeń buduje i rozwija kompetencje fundamentalne, wiedzę,
+kompetencje przekrojowe oraz sprawczość. Tworzenie warunków do rozwijania
+kompetencji fundamentalnych, wiedzy, kompetencji przekrojowych i sprawczości
+uczniów jest wspólnym zadaniem wszystkich nauczycieli. To proces ciągły, re‑
+alizowany na wszystkich etapach edukacyjnych, wszystkich przedmiotach oraz
+międzyprzedmiotowo.
+
+I. Kompetencje fundamentalne
+Kompetencje fundamentalne stanowią podstawę procesu edukacji. Ich opanowanie
+i doskonalenie stanowi warunek konieczny funkcjonowania w różnych sytuacjach
+życiowych oraz dalszego uczenia się.
+
+Do kompetencji fundamentalnych należą:
+ 1)   kompetencje językowe, tj. zdolność skutecznego komunikowania się w mowie
+      i piśmie; kompetencje te obejmują umiejętność rozumienia wypowiedzi ustnej
+      oraz czytanego tekstu literackiego i nieliterackiego, analizowania oraz prze‑
+      twarzania informacji, formułowania własnej wypowiedzi ustnej i pisemnej
+      w sposób zrozumiały dla odbiorcy oraz dostosowany do sytuacji;
+
+
+                                                                                 28
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 2) kompetencje matematyczne, tj. zdolność do rozumowania matematycznego
+     oraz wykorzystywania pojęć i narzędzi matematyki w różnych obszarach
+     działalności, w tym także w praktyce; kompetencje te obejmują znajomość
+     i rozumienie pojęć, procedur oraz idei matematycznych i dokonywanie obliczeń
+     oraz szacunków, rozumienie i przetwarzanie informacji podawanych w formie
+     danych, procentów czy wykresów oraz umiejętność stosowania matematyki
+     w różnych sytuacjach życiowych;
+ 3) kompetencje cyfrowe, tj. zdolność celowego, skutecznego, krytycznego i od‑
+     powiedzialnego korzystania z technologii cyfrowych w uczeniu się i sprawnym
+     funkcjonowaniu w społeczeństwie; kompetencje te obejmują stosowanie myśle‑
+     nia komputacyjnego (w szczególności metod informatycznych) w rozwiązywaniu
+     problemów z różnych dziedzin oraz umiejętność pozyskiwania i analizowania
+     informacji w środowisku cyfrowym;
+ 4) kompetencje ruchowe, tj. zdolność do świadomego wykorzystywania i rozwijania
+     własnego potencjału ruchowego jako podstawy aktywnego oraz zdrowego
+     stylu życia; kompetencje te obejmują umiejętność planowania, podejmowania,
+     monitorowania i oceniania aktywności fizycznej oraz kształtowania zdrowych
+     nawyków w codziennym funkcjonowaniu.
+Rozwijanie kompetencji językowych i matematycznych powinno być prowadzone
+zgodnie ze strategią stopniowego osiągania biegłości (ang. mastery learning).
+Kluczowym elementem tej koncepcji jest indywidualizacja procesów uczenia się
+i nauczania przez dostosowanie tempa i metod do potrzeb uczniów oraz bieżą‑
+ce monitorowanie postępów. Decyzja o przejściu do kolejnego kroku w rozwijaniu
+kompetencji językowych i matematycznych powinna opierać się na pewności, że
+uczeń opanował prostsze umiejętności na wystarczającym poziomie i jest gotowy
+do ich pogłębiania.
+
+
+Minimalnym poziomem osiągnięć w zakresie kompetencji matematycznych i języ‑
+kowych dla wszystkich uczniów jest poziom wstępny. Nieosiągnięcie tego poziomu
+znacząco utrudnia dalszą naukę na kolejnych etapach edukacyjnych oraz skuteczne
+funkcjonowanie w różnych sytuacjach życia codziennego. Za docelowy poziom roz‑
+woju kompetencji fundamentalnych dla większości uczniów w szkole podstawowej
+uznaje się poziom oczekiwany. Uczniowie, którzy szybko nabywają kompetencje
+językowe i matematyczne na poziomie wstępnym, powinni otrzymywać dodatkowe
+
+
+                                                                               29
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+zadania wymagające głębszej i bardziej złożonej analizy. Natomiast uczniom, któ‑
+rzy nie rozwinęli kompetencji językowych i matematycznych na poziomie wstęp‑
+nym, należy zapewnić takie wsparcie, które umożliwi im osiągnięcie tego poziomu.
+Opisane poniżej w tabelach poziom wstępny i oczekiwany kompetencji językowych
+oraz kompetencji matematycznych należy czytać łącznie z wymaganiami szcze‑
+gółowymi dotyczącymi wiedzy i umiejętności w zakresie edukacji wczesnoszkolnej
+oraz poszczególnych zajęć edukacyjnych nauczanych w klasach IV–VIII.
+
+Tabela nr 1. Poziom wstępny i oczekiwany kompetencji językowych na zakoń-
+czenie klasy VIII
+Kompetencje językowe
+kompetencje        poziom wstępny                      poziom oczekiwany
+1. Odbiór         1) samodzielnie czyta dostoso‑      1) samodzielnie czyta różnorodne
+   wypowiedzi         wane do swojego wieku teksty        teksty o urozmaiconej składni
+   (czytanie          (użytkowe, informacyjne, fa‑        i z poszerzonym zasobem lek‑
+   i słuchanie).      bularne, popularnonaukowe),         sykalnym, również te wykra‑
+   Uczeń:             o umiarkowanej złożoności           czające poza dotychczasowe
+                      językowej i tematycznej, udo‑       doświadczenia odbiorcze;
+                      stępniane za pomocą różnych      2) analizuje tekst, znajduje w tek‑
+                      środków przekazu;                   ście informacje ukryte, porów‑
+                   2) znajduje w tekście różne in‑        nuje treści zawarte w tekstach
+                      formacje (ogólne i szczegóło‑       powiązanych ze sobą tema‑
+                      we), odróżnia fakty od opinii,      tycznie, odróżnia w tekście
+                      porównuje opinie z różnych          informacje ważne od mniej
+                      źródeł na ten sam temat,            istotnych, rozpoznaje wypo‑
+                      dostrzega związki przyczy‑          wiedzi o charakterze niejed‑
+                      nowo-skutkowe i czasowe,            noznacznym (np. ironia, aluzja,
+                      rozpoznaje wieloznaczność           gra słowna);
+                      wyrazów z podstawowego           3) rozpoznaje i porównuje sta‑
+                      zasobu leksykalnego;                nowiska i postawy nadawców
+                   3) rozpoznaje, że celem tekstu         różnych komunikatów;
+                      jest przekonanie do czegoś lub   4) odczytuje sens tekstu, wyko‑
+                      przekazanie informacji;             rzystując wiedzę pozateksto‑
+                   4) odczytuje sens tekstu, odno‑        wą i odnosząc go do kontekstu
+                      sząc go do sytuacji wykracza‑       kulturowego i społecznego
+                      jących poza swoje bezpośred‑        poznanego w szkole.
+                      nie doświadczenie.
+
+
+
+
+                                                                                        30
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Kompetencje językowe
+kompetencje        poziom wstępny                      poziom oczekiwany
+2. Tworzenie      1) samodzielnie tworzy komuni‑      1) samodzielnie tworzy rozbu‑
+    wypowiedzi        katywne wypowiedzi (ustne           dowane, spójne wypowiedzi
+    (pisanie          i pisemne) pozwalające na           (ustne i pisemne), z jasnym
+    i mówienie).      realizację zamierzonego celu        przekazem, zgodne z wyma‑
+    Uczeń:            wypowiedzi, prezentuje swoje        ganiami gatunku, podejmuje
+                      stanowisko i uzasadnia je, po‑      polemikę lub wzmacnia sta‑
+                      dając proste argumenty;             nowisko innych osób, podaje
+                   2) rozmawia na tematy związane         argumenty, w logiczny sposób
+                      z zagadnieniami omawianymi          uzasadnia swoje stanowisko;
+                      w szkole, także wykraczające     2) swobodnie prowadzi dialog
+                      poza bezpośrednie doświad‑          na różnorodne tematy (rów‑
+                      czenie, odnosi się do wypo‑         nież abstrakcyjne), umiejętnie
+                      wiedzi rozmówców;                   inicjuje, podtrzymuje i kończy
+                   3) świadomie stosuje proste            rozmowę;
+                      środki językowe.                 3) świadomie stosuje środki re‑
+                                                          toryczne dla wzmocnienia siły
+                                                          perswazji lub ekspresji wypo‑
+                                                          wiedzi.
+3. Sprawność      1) stosuje w swoich wypowie‑        1) stosuje w swoich wypowie‑
+   językowa.          dziach ustnych i pisemnych          dziach ustnych i pisemnych
+   Uczeń:             podstawowe zasady popraw‑           zasady poprawności języko‑
+                      ności językowej, a popełniane       wej, posługuje się różnorodny‑
+                      przez niego błędy nie wpły‑         mi strukturami gramatycznymi,
+                      wają na rozumienie wypowie‑         pisze poprawnie pod wzglę‑
+                      dzi, na ogół stosuje zasady         dem ortograficznym (również
+                      ortograficzne i interpunkcyjne      w zakresie pisowni ustalonej
+                      w zakresie reguł poznanych          i wyjątków) i interpunkcyjnym;
+                      na zajęciach w szkole;           2) posługuje się bogatym słow‑
+                   2) posługuje się słownictwem           nictwem (w tym frazeologią
+                      umożliwiającym swobodną             i terminologią przedmiotową
+                      komunikację w różnorodnych          poznaną w szkole);
+                      sytuacjach;                      3) rozpoznaje różnorodne kon‑
+                   3) rozpoznaje najważniejsze kon‑       teksty komunikacyjne (np. oko‑
+                      teksty komunikacyjne (np. re‑       liczności, kontekst społeczno­
+                      lacje między rozmówcami, cel        ‑kulturowy poznany w szkole)
+                      komunikacji) i dostosowuje do       i dostosowuje do nich sposób
+                      nich sposób wypowiadania się        wypowiadania się w mowie
+                      w mowie i piśmie.                   i piśmie.
+
+
+
+
+                                                                                       31
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Tabela nr 2. Poziom wstępny i oczekiwany kompetencji matematycznych na za-
+kończenie klasy VIII
+Kompetencje matematyczne
+kompetencje           poziom wstępny                         poziom oczekiwany
+1. Używanie          1) wykonuje proste obliczenia          1) wykonuje złożone obliczenia
+   narzędzi              i rozwiązuje typowe zadania;           i potrafi je uprościć, korzysta‑
+   matematycznych.    2) wykazuje podstawowe rozu‑              jąc z własności działań;
+   Uczeń:                mienie własności działań na         2) stosuje własności figur geo‑
+                         liczbach;                              metrycznych do obliczania pól
+                      3) oblicza pola podstawowych              i objętości;
+                         figur płaskich i objętości pod‑     3) rozumie i interpretuje zależno‑
+                         stawowych brył;                        ści między wielkościami opisy‑
+                      4) korzysta z prostych wzorów             wanymi za pomocą reguły lub
+                         i procedur.                            wzoru, potrafi modyfikować
+                                                                wzór.
+2. Korzystanie       1) zbiera i interpretuje istotne in‑   zestawia informacje podane
+    z informacji.        formacje liczbowe z jednego         w kilku źródłach i w różnej for‑
+    Uczeń:               źródła lub dwóch źródeł;            mie oraz wyciąga wnioski z tego
+                      2) wykorzystuje dane, które są         zestawienia.
+                         podane w tekście, tabelach
+                         lub w formie graficznej, wy‑
+                         biera odpowiednie informacje,
+                         wyciąga z nich proste wnioski.
+3. Rozwiązywanie     1) za pomocą narzędzi mate‑            1) buduje dobrze zaplanowane
+   zadań. Uczeń:         matycznych tworzy strategię           strategie prowadzące do roz‑
+                         rozwiązania prostego zada‑             wiązania także kilkuetapowe‑
+                         nia, także osadzonego w kon‑           go problemu;
+                         tekstach życia codziennego;         2) wykorzystuje narzędzia i mo‑
+                      2) wykazuje podstawowe rozu‑              dele matematyczne do opisu
+                         mienie związków między kil‑            i interpretacji zagadnień z róż‑
+                         koma informacjami i korzysta           nych dziedzin oraz rozumie,
+                         z nich podczas rozwiązywania           jakie są ograniczenia używa‑
+                         zadania.                               nych modeli.
+4. Rozumowanie       opisuje sposób swojego rozu‑           prowadzi kilkuetapowe rozumo‑
+    i argumentacja.   mowania i podaje przynajmniej          wania i przedstawia argumenty
+    Uczeń:            jeden matematyczny argument            uzasadniające ich poprawność,
+                      uzasadniający jego poprawność.         odwołując się do wiedzy mate‑
+                                                             matycznej.
+
+
+
+
+                                                                                              32
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+II. Kompetencje przekrojowe
+Kompetencje przekrojowe to zdolności do działania w różnych sytuacjach w szkole
+i poza nią z wykorzystaniem wiedzy, umiejętności i postaw rozwijanych w szkole.
+Kompetencje przekrojowe są rozwijane w ramach edukacji wczesnoszkolnej, poszcze‑
+gólnych przedmiotów nauczanych na II etapie edukacyjnym, międzyprzedmiotowo,
+a także w ramach realizacji zadań wychowawczo­‑profilaktycznych szkoły. Etap edu‑
+kacyjny oraz specyfika poszczególnych przedmiotów wyznaczają sposób rozwijania
+kompetencji przekrojowych, dlatego opisane poniżej kompetencje są uwzględnione
+bezpośrednio w treściach nauczania – wymaganiach szczegółowych dotyczących
+wiedzy i umiejętności, doświadczeniach edukacyjnych oraz warunkach i sposobie
+realizacji edukacji wczesnoszkolnej i poszczególnych przedmiotów nauczanych na
+II etapie edukacyjnym.
+
+
+Do kompetencji przekrojowych należą:
+ 1)   kompetencje poznawcze, w tym:
+      a) rozwiązywanie problemów, tj. zdolność poszukiwania i realizacji pomysłów,
+        które umożliwią osiągnięcie zamierzonego celu; kompetencja ta obejmuje
+        analizę problemu, identyfikowanie rozwiązań i ich ocenę oraz zastosowanie
+        wybranego rozwiązania,
+      b) krytyczne myślenie, tj. zdolność oceny informacji w celu wyciągania racjo‑
+        nalnych wniosków, unikania uproszczeń, stereotypów, błędów poznawczych,
+        manipulacji i uprzedzeń; kompetencja ta obejmuje gromadzenie, analizę
+        i syntezę informacji, wnioskowanie i wykorzystywanie informacji oraz roz‑
+        poznawanie manipulacji,
+      c) kreatywne myślenie, tj. zdolność tworzenia nieszablonowych i wartościo‑
+        wych pomysłów; kompetencja ta obejmuje rozwijanie własnej ciekawości,
+        myślenie abstrakcyjne, kreowanie pomysłów i ich udoskonalanie oraz wy‑
+        trwałość twórczą;
+ 2) kompetencje społeczne, w tym:
+      a) współpraca, tj. zdolność do działania w grupie, która opiera się na wza‑
+        jemnym szacunku, konstruktywnym podziale ról i wspólnym osiąganiu celów;
+        kompetencja ta obejmuje budowanie relacji wokół celów, efektywną komu‑
+        nikację, przyjmowanie roli dostosowanej do sytuacji, wspólne podejmowanie
+        decyzji oraz harmonizowanie współpracy,
+
+
+                                                                                 33
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      b) dbanie o innych, tj. zdolność do empatycznego dostrzegania, nazywania
+           i wspierania realizacji potrzeb innych osób i zbiorowości; kompetencja ta
+           obejmuje rozpoznawanie i nazywanie potrzeb innych osób, reagowanie na
+           nie w sposób otwarty i życzliwy, budowanie relacji i dbanie o nie, podejmo‑
+           wanie działań na rzecz dobra wspólnego oraz dbanie o otoczenie;
+ 3) kompetencje osobiste, w tym:
+      a) kierowanie sobą, tj. zdolność świadomego podejmowania działań mających
+           na celu samodoskonalenie, realizację aspiracji, systematyczne poszerzanie
+           wiedzy i umiejętności; kompetencja ta obejmuje rozwój i uczenie się, rozwi‑
+           janie samodzielności i wytrwałości, podejmowanie autorefleksji i wyciąganie
+           wniosków oraz wzmacnianie własnej motywacji,
+      b) dbanie o siebie, tj. zdolność rozpoznawania i zaspokajania własnych po‑
+           trzeb fizycznych, emocjonalnych i psychicznych, z poszanowaniem innych;
+           kompetencja ta obejmuje troskę o zdrowie i dobre samopoczucie, rozpo‑
+           znawanie, nazywanie i wyrażanie emocji, radzenie sobie ze stresem oraz
+           wyznaczanie bezpiecznych granic w relacjach z innymi.
+
+
+Nauczyciele przez planowanie działań dydaktycznych oraz szkoła przez tworzenie
+i realizację programu wychowawczo­‑profilaktycznego organizują sytuacje eduka‑
+cyjne umożliwiające uczniom realizację do zakończenia procesu uczenia się w szkole
+podstawowej następujących wymagań w zakresie kompetencji przekrojowych.
+ 1.   Rozwiązywanie problemów:
+      1)   w zakresie analizy problemu uczeń:
+           a) rozpoznaje i definiuje problem,
+           b) analizuje problem z wielu perspektyw i wykorzystuje wiedzę z różnych
+              dziedzin,
+           c) stosuje narzędzia wspomagające proces myślenia, m.in. schematy
+              przyczynowo­‑skutkowe, diagramy relacji;
+      2) w zakresie identyfikowania rozwiązań i ich oceny uczeń:
+           a) identyfikuje różne możliwe rozwiązania problemu,
+           b) dokonuje analizy możliwych rozwiązań ze względu na: zgodność z zakła‑
+              danym celem, dostępność zasobów potrzebnych do ich zastosowania,
+              potencjalne długoterminowe skutki dla różnych osób,
+
+
+
+
+                                                                                    34
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+           c) decyduje o wyborze rozwiązania, uwzględniając wnioski z analizy i wy‑
+             brane wcześniej kryteria;
+      3) w zakresie zastosowania wybranego rozwiązania uczeń:
+           a) planuje i organizuje działania prowadzące do realizacji wybranego
+             rozwiązania,
+           b) wdraża wybrane rozwiązanie, monitoruje postępy i w razie potrzeby
+             koryguje działania,
+           c) dokonuje ewaluacji wybranego rozwiązania.
+ 2.   Krytyczne myślenie:
+      1)   w zakresie gromadzenia, analizy i syntezy informacji uczeń:
+           a) w różnych źródłach wyszukuje informacje wyrażone wprost i pośrednio,
+           b) analizuje informacje (w tym odróżnia dane istotne od mniej ważnych)
+             i syntetyzuje je (łącząc elementy w uporządkowaną całość), rozpoznaje
+             powiązania między informacjami,
+           c) dostrzega braki informacji oraz sprzeczności i wady w zbiorach danych;
+      2) w zakresie wnioskowania i wykorzystywania informacji uczeń:
+           a) formułuje pytania i hipotezy,
+           b) na podstawie zgromadzonych informacji formułuje i porządkuje wnioski
+             w odpowiedzi na pytania i hipotezy,
+           c) buduje różnorodną argumentację wspierającą przyjęte stanowisko
+             i weryfikuje ją pod wpływem krytyki,
+           d) rozwija krytycyzm wobec dotychczasowych przekonań i poglądów,
+             w tym dostrzega ograniczenia własnej wiedzy;
+      3) w zakresie rozpoznawania manipulacji uczeń:
+           a) krytycznie analizuje źródła informacji, odnosząc się do różnych kryteriów,
+           b) rozpoznaje perswazyjny charakter komunikatu, identyfikuje poglądy,
+             stanowisko, rolę i interes jego nadawcy,
+           c) ocenia wiarygodność źródeł informacji, weryfikuje argumenty wspie‑
+             rające prezentowane poglądy,
+           d) rozpoznaje przykłady manipulacji i reaguje na nie w sposób krytyczny
+             i konstruktywny.
+
+
+
+
+                                                                                      35
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 3.   Kreatywne myślenie:
+      1)   w zakresie rozwijania własnej ciekawości uczeń:
+           a) uważnie obserwuje rzeczywistość, formułuje nieoczywiste pytania i do‑
+             ciekliwie szuka na nie odpowiedzi,
+           b) rozwija zainteresowania przez pracę nad konkretnymi zagadnieniami
+             i projektami;
+      2) w zakresie myślenia abstrakcyjnego uczeń:
+           a) posługuje się pojęciami abstrakcyjnymi, przykładowo w wypowiedziach
+             pisemnych, dyskusjach,
+           b) analizuje złożone problemy i formułuje abstrakcyjne rozwiązania,
+           c) tworzy modele wyjaśniające skomplikowane zjawiska;
+      3) w zakresie kreowania pomysłów uczeń:
+           a) tworzy różnorodne pomysły,
+           b) testuje swoje pomysły, tworzy prototypy;
+      4) w zakresie udoskonalania pomysłów uczeń:
+           a) w procesie twórczym korzysta z istniejących pomysłów, proponując
+             nowe i rozwijając istniejące,
+           b) modyfikuje pomysły, korzystając z informacji zwrotnej;
+      5) w zakresie wytrwałości twórczej uczeń:
+           a) utrzymuje zaangażowanie w realizację założonego celu, także w nie‑
+             sprzyjających okolicznościach,
+           b) radzi sobie z porażkami, które traktuje jako etapy w procesie samorozwoju.
+ 4.   Współpraca:
+      1)   w zakresie budowania relacji wokół celów uczeń:
+           a) angażuje się w definiowanie i realizację celu,
+           b) bierze odpowiedzialność za własny wkład i wynik pracy grupy,
+           c) wspiera działania członków grupy i pozwala innym wesprzeć swoje
+             działania;
+      2) w zakresie efektywnej komunikacji uczeń:
+           a) dostosowuje swoje komunikaty do potrzeb odbiorców, precyzyjnie wy‑
+             raża swoje myśli w mowie i piśmie,
+           b) stosuje techniki aktywnego słuchania,
+           c) buduje atmosferę sprzyjającą komunikacji w grupie;
+
+
+
+                                                                                     36
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      3) w zakresie przyjmowania roli dostosowanej do sytuacji uczeń:
+           a) dopasowuje swój sposób działania do grupy i wspólnego celu,
+           b) proponuje zmiany ról, gdy sytuacja tego wymaga;
+      4) w zakresie wspólnego podejmowania decyzji uczeń:
+           a) proponuje adekwatne do sytuacji kryteria i metody podejmowania de‑
+             cyzji w grupie,
+           b) stosuje wybrane metody podejmowania decyzji w grupie;
+      5) w zakresie harmonizowania współpracy uczeń:
+           a) stosuje wybrane metody rozwiązywania konfliktów w grupie (np. mediacje),
+           b) podejmuje działania, które poprawiają współpracę (np. sprzyjają włą‑
+             czeniu wszystkich, eliminują źródła konfliktów).
+ 5.   Dbanie o innych:
+      1)   w zakresie rozpoznawania i nazywania potrzeb innych uczeń:
+           a) rozpoznaje i nazywa emocje oraz stojące za nimi potrzeby innych osób,
+           b) zauważa odmienne perspektywy innych osób, rozumie, z czego wynikają
+             i jak wpływają na relacje;
+      2) w zakresie reagowania na potrzeby innych uczeń:
+           a) w sposób otwarty i życzliwy odnosi się do potrzeb innych osób i grup,
+           b) dostosowuje sposób pomagania do typu relacji (przyjacielskich, kla‑
+             sowych, rodzinnych i w szerszych kręgach społecznych) i własnych
+             możliwości;
+      3) w zakresie budowania relacji i dbania o nie uczeń:
+           a) buduje trwałe relacje i przyjaźnie, podejmuje działania, które sprzyjają
+             rozwojowi relacji koleżeńskich, przyjacielskich i rodzinnych,
+           b) zachowuje się z szacunkiem w stosunku do innych osób w różnych
+             sytuacjach społecznych;
+      4) w zakresie podejmowania działań na rzecz dobra wspólnego uczeń:
+           a) rozumie swój wpływ na sytuację innych osób i współodpowiedzialność
+             za dobro wspólne,
+           b) identyfikuje, czym jest dobro wspólne w różnych sytuacjach i jakie dzia‑
+             łania można podjąć na jego rzecz,
+           c) angażuje się w działania na rzecz dobra wspólnego i zaprasza innych,
+             aby się zaangażowali;
+
+
+
+                                                                                    37
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      5) w zakresie dbania o otoczenie uczeń:
+           a) rozumie przyczyny i skutki wzajemnego oddziaływania na siebie ludzi
+             i środowiska,
+           b) identyfikuje i podejmuje działania, które ograniczają negatywny wpływ
+             człowieka na środowisko.
+ 6.   Kierowanie sobą:
+      1)   w zakresie rozwoju i uczenia się uczeń:
+           a) definiuje własne cele w zakresie rozwoju i uczenia się, dobiera skuteczne
+             metody ich realizacji,
+           b) planuje swój rozwój i uczenie się, uwzględniając własne preferencje,
+             modyfikuje plan, jeżeli okaże się to konieczne,
+           c) wykorzystuje wskazówki innych osób w planowaniu rozwoju i uczenia się;
+      2) w zakresie rozwijania samodzielności i wytrwałości uczeń:
+           a) samodzielnie rozwija zainteresowania i szuka do tego okazji,
+           b) wytrwale realizuje długoterminowe przedsięwzięcia, przezwyciężając
+             pojawiające się trudności;
+      3) w zakresie autorefleksji i wyciągania wniosków uczeń:
+           a) rozważa możliwe skutki własnych decyzji,
+           b) dokonuje samooceny (np. ocenia efektywność własnej pracy, postępy
+             w procesie uczenia się),
+           c) wykorzystuje wnioski z analizy własnych postępów i zasobów w pla‑
+             nowaniu przyszłości;
+      4) w zakresie wzmacniania motywacji uczeń:
+           a) przyjmuje informację zwrotną od innych osób, zajmuje wobec niej
+             stanowisko,
+           b) korzysta z informacji zwrotnej otrzymywanej od innych,
+           c) samodzielnie poszukuje informacji zwrotnej.
+ 7.   Dbanie o siebie:
+      1)   w zakresie troski o zdrowie i dobre samopoczucie uczeń:
+           a) identyfikuje czynniki, które pozytywnie lub negatywnie wpływają na
+             jego zdrowie i dobre samopoczucie,
+           b) podejmuje świadome wybory zmniejszające ryzyko zdrowotne,
+           c) rozwija nawyki dbania o siebie w codziennym życiu;
+
+
+
+                                                                                    38
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) w zakresie rozpoznawania, nazywania i wyrażania emocji uczeń:
+         a) rozpoznaje i nazywa różnorodne emocje i stojące za nimi potrzeby,
+         b) dostosowuje ekspresję emocji do kontekstu społecznego i norm
+            kulturowych,
+         c) reguluje własne emocje i zachowania w sytuacjach życia codziennego,
+         d) poszukuje pomocy instrumentalnej i emocjonalnej;
+      3) w zakresie radzenia sobie ze stresem uczeń stosuje różnorodne strategie
+         radzenia sobie ze stresem, w tym poszukuje wsparcia innych osób;
+      4) w zakresie wyznaczania bezpiecznych granic w relacjach z innymi uczeń:
+         a) definiuje własne potrzeby i granice w relacjach z innymi osobami,
+         b) broni swoich praw oraz granic w relacjach z innymi osobami w sposób
+            dostosowany do kontekstu społecznego i norm kulturowych,
+         c) identyfikuje sytuacje, w których jest poddawany wpływom i naciskom
+            innych osób, i potrafi im się oprzeć.
+
+
+III. Sprawczość
+Sprawczość to podejmowanie autonomicznych działań mających pozytywny wpływ
+na osobę, która je podejmuje, i inne osoby (otoczenie) oraz branie za te działania
+odpowiedzialności. Sprawczość jest warunkiem przejścia od zdolności do faktycz‑
+nej aktywności przez autonomiczne formułowanie celów i podejmowanie działań
+konstruktywnie wpływających na jednostkę i jej otoczenie. Sprawczość obejmuje
+także aktywność ucznia w procesie uczenia się.
+
+
+Ze sprawczością silnie powiązane jest:
+ 1)   poczucie przynależności do wspólnoty, czyli przekonanie jednostki, że jest
+      częścią grupy, która ją akceptuje, potrzebuje jej i docenia ją oraz do której ta
+      osoba może wnieść twórczy wkład;
+ 2) nastawienie na rozwój, czyli przekonanie, że zdolności podlegają zmianom
+      i mogą się rozwijać dzięki zaangażowaniu, wysiłkowi i wytrwałości;
+ 3) przekonanie o własnej skuteczności, czyli przekonanie o swojej zdolności do
+      wykonywania określonych zadań i osiągania celów, także w niekorzystnych
+      okolicznościach;
+ 4) samoregulacja, czyli zdolność przekładania myśli na działania zmierzające
+      do realizacji określonych celów i świadomego kierowania swoją aktywnością.
+
+
+                                                                                    39
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Uczniowie rozwijają swoją sprawczość w procesie uczenia się przez:
+ 1)   przejmowanie odpowiedzialności za proces uczenia się i podejmowanie decyzji
+      w sprawach związanych z uczeniem się;
+ 2) wykorzystywanie wiedzy i umiejętności zdobywanych w szkole do rozwiązy‑
+      wania problemów życia codziennego w szkole i poza szkołą;
+ 3) samodzielne lub zespołowe prowadzenie obserwacji i eksperymentów;
+ 4) prezentowanie własnej wiedzy i umiejętności oraz efektów swojej pracy;
+ 5) dzielenie się wiedzą i umiejętnościami, w tym wzajemne uczenie się;
+ 6) zaangażowanie w realizację indywidualnych lub grupowych projektów
+      edukacyjnych;
+ 7)   samoocenę oraz przyjmowanie i udzielanie informacji zwrotnej;
+ 8) samodzielne pogłębianie wiedzy i umiejętności;
+ 9) rozwijanie zainteresowań w różnych obszarach.
+
+
+Rozwijanie sprawczości uczniów w obszarze działalności wychowawczej odbywa się
+w szczególności przez umożliwianie uczniom:
+ 1)   pracy z indywidualnymi celami rozwojowymi;
+ 2) aktywności w samorządzie uczniowskim (w klasie i szkole) lub radzie szkoły;
+ 3) udziału w wolontariacie i innych formach zaangażowania na rzecz dobra
+      wspólnego;
+ 4) rozwijania własnych pasji i zainteresowań pozaszkolnych;
+ 5) dostrzegania i (samodzielnego lub wspólnego z innymi) rozwiązywania prob‑
+      lemów w szkole i poza szkołą;
+ 6) uczestnictwa w procesach konsultacyjnych lub podejmowaniu decyzji doty‑
+      czących klasy lub szkoły.
+
+
+Działalność dydaktyczna i wychowawcza szkoły jest określona przez:
+ 1)   szkolny zestaw programów nauczania;
+ 2) program wychowawczo­‑profilaktyczny szkoły.
+
+
+IV. Zadania wychowawczo­‑profilaktyczne szkoły
+Działania wychowawcze szkoły wprowadzają uczniów w świat wartości. Wychowa‑
+nie do wartości odbywa się przez codzienne szkolne doświadczenia: na zajęciach,
+przerwach, zajęciach pozalekcyjnych, wycieczkach, wydarzeniach i uroczystościach
+
+
+                                                                               40
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+szkolnych oraz w kontakcie nauczyciela z uczniem. Uczniowie rozpoznają wartości
+w życiu szkolnym i pozaszkolnym, dokonują wyborów i przejawiają zachowania z nimi
+zgodne. Wychowanie do wartości wymaga:
+ 1)   odwoływania się do nich w treściach nauczania na różnych przedmiotach oraz
+      w doświadczeniach uczniów;
+ 2) stosowania metod nauczania i oceniania, które są z nimi spójne;
+ 3) tworzenia doświadczeń, które zakładają: podmiotowość i autonomię, równość
+      i włączenie, działanie i współdziałanie;
+ 4) umożliwienia uczniom wyrażania swojego zdania, opinii, współtworzenia rze‑
+      czywistości szkolnej;
+ 5) budowania kultury refleksji i dialogu, w atmosferze poszanowania dla tradycji.
+Ważnym elementem wychowania do wartości jest kształtowanie postaw patrio‑
+tycznych – troski o dobro ojczyzny, poszanowanie jej historii, tradycji i kultury oraz
+gotowość do działania na rzecz wspólnoty narodowej. Szkoła inspiruje uczniów do
+poznawania swojego dziedzictwa, budowania więzi z lokalną, narodową i ogólno‑
+ludzką wspólnotą, odczuwania dumy z bycia Polakiem i Europejczykiem oraz sza‑
+cunku do innych.
+
+
+Kluczowe jest wspieranie uczniów w podejmowaniu decyzji, wyrażaniu własnych
+potrzeb i opinii oraz w dokonywaniu wyborów dostosowanych do ich możliwości.
+Wychowanie szkolne uwzględnia w równym stopniu podmiotowość ucznia, jego po‑
+trzeby i dobrostan oraz odpowiedzialność za wspólnotę, której uczeń jest częścią,
+i troskę o jej dobro.
+
+
+Działania wychowawcze szkoły wzmacniają sprawczość uczniów, o ile kształtują
+postawy proaktywne oraz pokazują, że indywidualny i zbiorowy głos ma znaczenie.
+Najważniejsze sposoby rozwijania sprawczości to:
+ 1)   rozwijanie samoregulacji, czemu sprzyja: indywidualizacja podejścia do uczniów,
+      nauczanie oparte na doświadczeniu i działaniu, wiązanie nauki z potrzebami
+      uczniów oraz wyzwaniami świata;
+ 2) rozwijanie przekonania o własnej skuteczności, co odbywa się przez: wspieranie
+      uczniów w wyznaczaniu celów edukacyjnych i ich osiąganiu, wzmacnianie ich
+      odpowiedzialności i decyzyjności w nauce i codziennym życiu klasy i szkoły;
+
+
+
+                                                                                    41
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 3) rozwijanie nastawienia na rozwój, co wymaga: kształtowania przekonania
+     „jeszcze nie umiem, ale dalej się uczę”, kultury prób i błędów, kultury wsparcia
+     i współpracy, a nie rywalizacji;
+ 4) rozwijanie poczucia przynależności do wspólnoty, co odbywa się w szczegól‑
+     ności przez: wzmacnianie i celebrowanie więzi, tradycji i szkolnych rytuałów,
+     docenianie różnorodności, budowanie relacji opartych na zaufaniu, a nie kontroli.
+
+
+Działania wychowawcze mają szczególne znaczenie dla rozwoju kompetencji
+społecznych. Służą temu takie formy, jak wspólna praca na zajęciach, projekty
+edukacyjne i akcje społeczne, wolontariat, a także działania samorządu uczniow‑
+skiego, w tym udział w podejmowaniu decyzji dotyczących życia klasy i szkoły oraz
+współorganizowanie aktywności i wydarzeń szkolnych i lokalnych.
+
+
+Proces wychowania wspiera także rozwój kompetencji osobistych, w tym kierowa‑
+nia sobą i dbania o siebie. Szczególnie istotne w tym kontekście jest podmiotowe
+traktowanie ucznia, wzmacnianie poczucia, że jego dobrostan i potrzeby są brane
+pod uwagę oraz że może liczyć na wsparcie, gdy przejmuje odpowiedzialność za
+własną naukę i aktywność społeczną. Nauczyciele tworzą warunki do pracy i re‑
+fleksji nad postępami, trudnościami i sposobami ich przezwyciężenia.
+Działalność wychowawcza szkoły obejmuje także szeroki zakres działań na rzecz
+wsparcia uczniów w wymiarze zarówno indywidualnym, jak i grupowym, prowadzo‑
+nych zawsze z poszanowaniem praw ucznia. W wymiarze indywidualnym uczniowie
+są wspierani przez nauczycieli i wychowawców w rozwijaniu swoich kompetencji
+i wprowadzaniu w życie osobistych celów. W wymiarze grupowym nauczyciele
+podejmują działania, które budują więź i wspólnotę klasową i szkolną. Nauczyciele
+i wychowawcy dostosowują zakres wsparcia do indywidualnych potrzeb uczniów,
+uwzględniając ich wiek i etap rozwoju, a stopień zaangażowania dorosłych oraz
+sposób realizacji działań jest dostosowany do możliwości rozwojowych uczniów.
+
+
+Istotnym elementem procesu wychowawczego jest także monitorowanie postę‑
+pów uczniów przez wszystkich nauczycieli. Regularne informowanie o postępach
+oraz docenianie wysiłku uczniów sprzyja ich dalszemu rozwojowi. Monitorowanie
+postępów uczniów obejmuje także autorefleksję oraz informację zwrotną ze strony
+nauczycieli i rówieśników.
+
+
+                                                                                   42
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Zadaniem szkoły jest przygotowanie uczniów do stopniowego przejmowania odpo‑
+wiedzialności za swój własny rozwój. W toku pracy z nauczycielem – wychowawcą
+zarówno w formie zorganizowanych zajęć, jak i w ramach bieżącego kontaktu uczeń
+uzyskuje wsparcie w zakresie rozpoznawania swoich mocnych stron, nazywania
+własnych aspiracji i definiowania swoich celów rozwojowych, w tym w zakresie
+kompetencji osobistych, społecznych oraz sprawczości. Nauczyciel – wychowawca
+pomaga uczniowi w ich określeniu i zaplanowaniu ich realizacji w czasie zajęć oraz
+poza nimi.
+
+
+W szkole podstawowej uczniowie potrzebują wsparcia ze strony nauczyciela w pla‑
+nowaniu własnego rozwoju, wskazywaniu celów oraz ich realizacji. Proces ten
+wymaga współpracy ze środowiskiem domowym. Szkoła stopniowo przygotowuje
+uczniów do samodzielnego kierowania własnym rozwojem, tak aby na kolejnych
+etapach edukacyjnych przejmowali coraz większą odpowiedzialność za swój rozwój,
+ucząc się planowania, podejmowania decyzji i działań oraz refleksji.
+W trakcie zajęć z wychowawcą nauczyciel uwzględnia m.in. poniższe zagadnienia:
+ 1)   tworzenie dobrych relacji w różnych społecznościach i przygotowanie do
+      pełnienia różnych ról, w tym w rodzinie;
+ 2) budowanie własnego światopoglądu, wewnętrznego systemu wartości i są‑
+      dów etycznych;
+ 3) rozwiązywanie konfliktów i zapobieganie sytuacjom konfliktowym;
+ 4) rozpoznawanie zachowań ryzykownych i wykorzystywanie strategii ich unikania;
+ 5) podejmowanie refleksji na temat własnej roli w różnych wspólnotach;
+ 6) kształtowanie kompetencji społecznych i rozwijanie uważności na potrzeby
+      różnych osób i grup;
+ 7)   kształtowanie kompetencji osobistych i rozwijanie własnej sprawczości;
+ 8) bezpieczne zachowanie się w sytuacjach zagrożeń występujących w czasie
+      pokoju i w czasie wojny;
+ 9) udzielanie pierwszej pomocy;
+ 10) kształtowanie odpowiedzialności za swoje działania, grupę, klasę, szkołę,
+      wspólnotę lokalną i ojczyznę;
+ 11) podejmowanie refleksji o sobie jako człowieku uczącym się;
+ 12) planowanie własnego rozwoju rozumianego jako proces trwający przez całe życie.
+
+
+
+                                                                                 43
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+V. Warunki i sposób realizacji
+Realizacja ogólnych celów kształcenia i wychowania oraz treści nauczania – wyma‑
+gań szczegółowych dotyczących wiedzy i umiejętności wymaga uwzględnienia
+w procesie kształcenia i wychowania poniższych warunków i priorytetów.
+ 1.   Wszechstronny rozwój – doświadczenie szkolne powinno wspierać wszech‑
+      stronny rozwój każdego ucznia w sferze poznawczej, społecznej, emocjonalnej,
+      etycznej i fizycznej, a szkoła i nauczyciele pomagają w odkrywaniu i rozwijaniu
+      uzdolnień uczniów.
+ 2.   Aktywność poznawcza – uczniowie są podmiotami procesu uczenia się, a ich
+      udział w jego planowaniu, aktywność poznawcza i zaangażowanie, w tym
+      uczenie się w działaniu i aktywność w interakcjach społecznych, są kluczowymi
+      czynnikami sprzyjającymi uczeniu się.
+ 3.   Wychowanie – jest obok kształcenia równoprawnym elementem funkcjono‑
+      wania szkoły i zadaniem wszystkich nauczycieli, szczególnie w zakresie wpro‑
+      wadzania w świat wartości, rozwijania kompetencji społecznych i osobistych
+      oraz sprawczości.
+ 4.   Dobrostan – szkoła dąży do zapewnienia dobrostanu wszystkich uczniów
+      i traktuje go jako warunek skutecznego uczenia się i harmonijnego rozwoju.
+ 5.   Przestrzeń edukacyjna – nauczyciele w przemyślany sposób kształtują prze‑
+      strzeń klasy i szkoły, tak aby sprzyjała uczeniu się oraz dobrostanowi uczniów;
+      wykorzystują także otoczenie szkoły jako miejsce działań edukacyjnych.
+ 6.   Edukacja włączająca – szkoła uwzględnia zróżnicowane potrzeby rozwojowe
+      i edukacyjne uczniów, zapewnia indywidualizację procesu kształcenia oraz
+      umożliwia monitorowanie i systematyczne wsparcie ich rozwoju, z uwzględ‑
+      nieniem zasad projektowania uniwersalnego w edukacji oraz racjonalnych
+      usprawnień.
+ 7.   Metody nauczania – proces uczenia się i nauczania wymaga stosowania
+      zróżnicowanych metod nauczania, form i środków o uznanych podstawach
+      naukowych, dostosowanych do celów edukacyjnych oraz potrzeb uczniów;
+      dobór metod, w zgodzie z aktualną wiedzą, to obszar autonomii nauczycieli.
+ 8.   Wykorzystywanie wiedzy – szkoła stwarza uczniom warunki pozwalające na
+      praktyczne wykorzystanie zdobywanej wiedzy i umiejętności oraz zastosowa‑
+      nie ich poza szkołą.
+
+
+
+                                                                                   44
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 9.   Wspólnota – szkoła wykorzystuje społeczny charakter uczenia się; proces
+      edukacyjny zakłada budowanie wspólnoty uczącej się i wspólnoty społecznej
+      przez równoważenie celów indywidualnych i dobra wspólnego.
+ 10. Rodzina – w procesie uczenia się istotna jest spójność oddziaływań szkoły
+      i środowiska rodzinnego osiągana dzięki partnerskiej współpracy; rodzina
+      współuczestniczy w procesie uczenia się dzieci, a szkoła kształtuje ten pro‑
+      ces profesjonalnie i zapewnia niezbędną pomoc rodzinie w jej działaniach
+      wychowawczych oraz opiekuńczych.
+ 11. Interdyscyplinarność i relacje ze światem zewnętrznym – proces uczenia się
+      ma charakter interdyscyplinarny i zachowuje ścisły związek ze środowiskiem
+      zewnętrznym jako naturalnym kontekstem budowania wiedzy, kompetencji
+      i sprawczości uczniów oraz ich wykorzystania.
+
+
+Kształcenie w szkole podstawowej jest podzielone na dwa etapy edukacyjne.
+Na I etapie edukacyjnym (klasy I–III szkoły podstawowej) edukacja jest prowadzona
+w postaci kształcenia zintegrowanego. Na II etapie edukacyjnym (klasy IV–VIII szkoły
+podstawowej) są realizowane następujące przedmioty:
+ 1)   język polski;
+ 2) język obcy nowożytny;
+ 3) drugi język obcy nowożytny;
+ 4) język łaciński;
+ 5) muzyka;
+ 6) plastyka;
+ 7)   historia;
+ 8) edukacja obywatelska;
+ 9) przyroda;
+ 10) geografia;
+ 11) biologia;
+ 12) chemia;
+ 13) fizyka;
+ 14) matematyka;
+ 15) informatyka;
+ 16) zajęcia praktyczno­‑techniczne;
+ 17) wychowanie fizyczne;
+
+
+                                                                                  45
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+     18) edukacja dla bezpieczeństwa;
+     19) edukacja zdrowotna1);
+     20) etyka;
+     21) język mniejszości narodowej lub etnicznej2);
+     22) język regionalny – język kaszubski2).
+
+Opis wymagań szczegółowych odnoszących się do wiedzy i umiejętności zdoby‑
+tych przez ucznia szkoły podstawowej jest przedstawiony w języku efektów uczenia
+się zgodnie z Polską Ramą Kwalifikacji, o której mowa w ustawie z dnia 22 grudnia
+2015 r. o Zintegrowanym Systemie Kwalifikacji (Dz. U. z 2024 r. poz. 1606).
+W przypadku wybranych przedmiotów niektóre treści nauczania – wymagania
+szczegółowe dotyczące wiedzy i umiejętności zostały oznaczone jako moduły
+tematyczne, tj.:
+     1)   moduł bezpieczeństwo i obrona – w przypadku edukacji wczesnoszkolnej,
+          zajęć praktyczno­‑technicznych oraz zajęć z wychowania fizycznego;
+     2) moduł medialny – w przypadku zajęć z języka polskiego, informatyki, geografii
+          i edukacji obywatelskiej oraz zajęć praktyczno­‑technicznych;
+     3) moduł filozoficzny – w przypadku zajęć z języka polskiego i historii;
+     4)   moduł ekonomiczno­‑finansowy – w przypadku edukacji wczesnoszkolnej, zajęć
+          praktyczno­‑technicznych oraz zajęć z matematyki, geografii i edukacji obywatelskiej;
+     5) moduł klimatyczny – w przypadku zajęć z przyrody, geografii, biologii, chemii,
+          fizyki i edukacji zdrowotnej oraz zajęć praktyczno­‑technicznych;
+     6) moduł kultura – w przypadku edukacji wczesnoszkolnej oraz zajęć z języka
+          polskiego, historii, plastyki i muzyki.
+Moduły tematyczne dotyczą konkretnych zjawisk o charakterze interdyscyplinarnym
+i mają na celu integrowanie wiedzy i umiejętności z różnych przedmiotów wokół
+istotnych zagadnień i problemów.
+
+
+W przypadku części przedmiotów uwzględniono także wymagania do wyboru
+nauczyciela.
+
+1)
+   Sposób nauczania przedmiotu edukacja zdrowotna określają przepisy wydane na podstawie art. 4 ust. 3 ustawy z dnia
+7 stycznia 1993 r. o planowaniu rodziny, ochronie płodu ludzkiego i warunkach dopuszczalności przerywania ciąży (Dz. U.
+z 2022 r. poz. 1575).
+2)
+   Zajęcia język mniejszości narodowej lub etnicznej oraz zajęcia język regionalny – język kaszubski są realizowane w szkołach
+(oddziałach) z nauczaniem języka mniejszości narodowych lub etnicznych oraz języka regionalnego – języka kaszubskiego
+zgodnie z przepisami wydanymi na podstawie art. 13 ust. 3 ustawy z dnia 7 września 1991 r. o systemie oświaty (Dz. U.
+z 2025 r. poz. 881 i 1019 oraz z 2026 r. poz. 203 i 319).
+
+
+
+
+                                                                                                                           46
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+PRZYRODA
+
+
+Cele kształcenia – wymagania ogólne
+ 1.   Operowanie podstawową wiedzą przyrodniczą, w tym wyszukiwanie, prze‑
+      twarzanie, tworzenie i prezentowanie informacji przyrodniczych.
+ 2.   Konstruowanie wiedzy przyrodniczej na podstawie procesu dociekania nauko‑
+      wego, zadawania pytań, rozwiązywania problemów i wnioskowania.
+ 3.   Świadome i odpowiedzialne kształtowanie własnego wpływu na środowisko
+      przyrodnicze, w tym klimat.
+ 4.   Rozumienie podstaw funkcjonowania ciała człowieka i dbania o zdrowie.
+ 5.   Rozbudzanie ciekawości poznawczej i budowanie emocjonalnej więzi z przy‑
+      rodą w bezpośrednim kontakcie ze środowiskiem.
+ 6.   Poznawanie i rozumienie zależności między nieożywionymi i ożywionymi składni‑
+      kami przyrody, w tym między składnikami środowiska a działalnością człowieka.
+
+
+Przyroda w klasach IV–VI jest przedmiotem o charakterze interdyscyplinarnym, łą‑
+czącym w całość elementy: biologii, geografii, chemii i fizyki.
+Zajęcia przyrody są okazją do rozwijania szeregu kompetencji przekrojowych,
+w szczególności krytycznego myślenia, rozwiązywania problemów oraz dbania
+o siebie i innych.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy i umiejętności
+Proces uczenia się i nauczania przyrody w każdym z poniższych działów obejmuje
+zdobywanie wiedzy i umiejętności opisanych w wymaganiach szczegółowych oraz
+realizację doświadczeń edukacyjnych. Dział dotyczący „Spotkania z przyrodą” jest
+realizowany przekrojowo przez trzy lata.
+Dodatkowo wybrane wymagania szczegółowe zostały oznaczone jako należące
+do modułu klimatycznego.
+ 1.   Spotkania z przyrodą. Uczeń:
+      1)   organizuje miejsce pracy sprzyjające koncentracji i samodzielnemu ucze‑
+           niu się, rozpoznaje czynniki wspierające lub zakłócające efektywną naukę
+           (np. sen, stres, hałas, wielozadaniowość) oraz stosuje strategie poprawy
+           koncentracji;
+
+
+
+
+                                                                                 47
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) stosuje strategie skutecznego uczenia się (np. powtórki, mnemotechniki,
+           testowanie, fiszki, notowanie), sporządza notatki, wykorzystując różne formy
+           (np. linearną, graficzną, mapę myśli), oraz czyta ze zrozumieniem i inter‑
+           pretuje teksty przyrodnicze;
+      3) wykorzystuje narzędzia cyfrowe i analogowe do obserwacji i badań przy‑
+           rodniczych (np. lornetkę, lupę, kompas, taśmę mierniczą, mikroskop, termo‑
+           metr, wagę, naczynia do odmierzania określonej objętości), korzysta z map
+           i planów (w formie cyfrowej i analogowej);
+      4) zdobywa wiedzę przyrodniczą, opierając się na dociekaniach naukowych:
+           formułuje pytania badawcze, stawia hipotezy, planuje i przeprowadza ba‑
+           dania, prowadzi obserwacje, dokumentuje i prezentuje wyniki, wnioskuje
+           i rozwija zagadnienia, podkreśla ważność badań naukowych oraz stosuje
+           argumentację z nich wynikającą;
+      5) bada działanie zmysłów człowieka, uwzględniając ich ograniczenia, oma‑
+           wia ich znaczenie w poznawaniu przyrody oraz wyjaśnia rolę mózgu w prze‑
+           twarzaniu i interpretacji bodźców, uczeniu się i podejmowaniu decyzji;
+      6) stosuje zasady bezpieczeństwa podczas pracy badawczej (w tym z sub‑
+           stancjami i mieszaninami, sprzętem i urządzeniami cyfrowymi), wyszukuje
+           informacje w kartach charakterystyk substancji i mieszanin oraz innych
+           źródłach informacji przyrodniczych;
+      7)   zdobywa wiedzę przyrodniczą przez udział w zajęciach terenowych – ko‑
+           rzysta z odpowiednich narzędzi oraz instrukcji, prowadzi dokumentację te‑
+           renową, określa swoje położenie w terenie, stosuje zasady bezpieczeństwa;
+      8) analizuje informacje przyrodnicze – odróżnia fakty od opinii, ocenia wiary‑
+           godność źródeł, rodzaj przedstawionych dowodów oraz charakter prze‑
+           kazu – moduł klimatyczny.
+ 2.   W terenie i najbliższym otoczeniu. Uczeń:
+      1)   opisuje krajobraz najbliższej okolicy, rozpoznaje składniki przyrody ożywionej
+           i nieożywionej oraz elementy antropogeniczne i omawia zależności między nimi;
+      2) rozpoznaje rośliny w najbliższej okolicy na podstawie cech budowy ze‑
+           wnętrznej, przyporządkowuje je do roślin zarodnikowych lub nasiennych;
+      3) rozpoznaje zwierzęta lądowe najbliższej okolicy zgodnie z ich cechami
+           zewnętrznymi oraz po śladach ich bytowania, przyporządkowuje je do
+           bezkręgowców lub kręgowców;
+
+
+                                                                                      48
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      4) rozpoznaje w terenie grzyby kapeluszowe, opisuje prawidłowy sposób
+           zbierania grzybów, analizuje ich budowę, uwzględniając rolę grzybni, po‑
+           równuje je z innymi formami grzybów oraz omawia znaczenie grzybów
+           w przyrodzie;
+      5) rozpoznaje przykłady roślin trujących, grzybów trujących i jadowitych zwierząt
+           występujących w Polsce, wyjaśnia, dlaczego należy zachować ostrożność
+           w kontakcie z nieznanymi roślinami i grzybami oraz unikać ich spożywania;
+      6) rozpoznaje skały w najbliższej okolicy, bada ich właściwości (barwę, spój‑
+           ność, twardość, odporność na działanie wody) i opisuje ich cechy oraz
+           porównuje je z innymi skałami występującymi w Polsce;
+      7)   charakteryzuje glebę w najbliższej okolicy, porównuje jej właściwości z zie‑
+           mią ogrodową oraz bada i ocenia jej przydatność do uprawy roślin;
+      8) rozpoznaje formy ochrony przyrody w swoim otoczeniu oraz analizuje i pre‑
+           zentuje walory przyrodnicze, które podlegają ochronie;
+      9) bada i porównuje właściwości (stan skupienia, barwę, rozpuszczalność
+           w wodzie, zapach, palność) powietrza i jego wybranych składników: tlenu
+           i dwutlenku węgla oraz wyszukuje, przetwarza, tworzy i prezentuje infor‑
+           macje o składzie powietrza;
+      10) bada i ocenia jakość powietrza w najbliższej okolicy, wyjaśnia jego wpływ
+           na zdrowie człowieka oraz omawia zależność między zanieczyszczeniem
+           powietrza a zmianą klimatu, korzystając z różnych źródeł informacji – mo‑
+           duł klimatyczny;
+      11) rozpoznaje organizmy żyjące w wodzie na podstawie obserwacji makro‑
+           skopowej i mikroskopowej próbek wody z najbliższej okolicy;
+      12) wyjaśnia, do czego rośliny wykorzystują światło, dyskutuje o znaczeniu
+           fotosyntezy dla życia na Ziemi, analizuje, w jakim celu w organizmach za‑
+           chodzi proces oddychania komórkowego;
+      13) rozpoznaje w najbliższej okolicy elementy środowiska odczytane z mapy
+           lub planu, omawia zmiany w krajobrazie powstałe w wyniku działalności
+           człowieka.
+ 3.   Materia i jej przemiany w przyrodzie. Uczeń:
+      1)   odczytuje z układu okresowego pierwiastków chemicznych symbole i nazwy,
+           określa rodzaj pierwiastka (metal lub niemetal), odróżnia pierwiastek che‑
+           miczny (substancję prostą) od związku chemicznego (substancji złożonej);
+
+
+                                                                                     49
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+    2) bada i opisuje właściwości stanów skupienia materii (kształt i ściśliwość)
+         i łączy je z drobinowym modelem budowy materii;
+    3) wymienia stany skupienia wody, przemiany między nimi, przeprowadza oraz
+         omawia obserwacje i eksperymenty dotyczące tych przemian;
+    4) bada i określa właściwości wody (stan skupienia, barwę, mętność, zapach)
+         oraz porównuje stan skupienia opadów i osadów atmosferycznych;
+    5) wyjaśnia wpływ zmian temperatury i stanu skupienia wody na organizmy
+         i zwięzłość skał oraz omawia rolę pokrywy śnieżnej w ochronie gleby i or‑
+         ganizmów przed mrozem;
+    6)   bada rozpuszczanie się w wodzie substancji i produktów stosowanych na co
+         dzień, dzieli je na rozpuszczalne i nierozpuszczalne oraz analizuje wpływ róż‑
+         nych czynników na szybkość rozpuszczania się substancji stałych w wodzie;
+    7)   porównuje właściwości (stan skupienia, barwę, połysk, przewodnictwo
+         elektryczne i cieplne) wybranych metali i niemetali na podstawie obserwacji,
+         badań i innych źródeł informacji;
+    8) omawia różnice między metalem a stopem metalu, bada wpływ różnych
+         czynników na korozję stali, proponuje sposoby zabezpieczenia metali i ich
+         stopów przed korozją;
+    9) sporządza mieszaniny z substancji i produktów stosowanych na co dzień,
+         odróżnia mieszaniny jednorodne od niejednorodnych, przeprowadza roz‑
+         dzielanie mieszanin na składniki, stosując odpowiednie metody;
+    10) wyjaśnia pojęcie gęstości substancji na podstawie modelu, omawia zależ‑
+         ność gęstości substancji od temperatury i stanu skupienia na podstawie
+         drobinowego modelu budowy materii, ze szczególnym uwzględnieniem
+         wody i jej znaczenia w przyrodzie;
+    11) bada i omawia przepływ ciepła między stykającymi się obiektami o różnej
+         temperaturze, bada i klasyfikuje materiały pod kątem ich przewodnictwa
+         cieplnego oraz omawia znaczenie izolacji cieplnej w przyrodzie i życiu
+         codziennym;
+    12) bada rozszerzalność cieplną ciał stałych, cieczy i gazów oraz opisuje jej
+         praktyczne zastosowania w życiu codziennym;
+    13) bada i porównuje zjawisko napięcia powierzchniowego różnych cieczy,
+         wyjaśnia rolę detergentów w życiu codziennym i ich wpływ na środowi‑
+         sko – moduł klimatyczny.
+
+
+                                                                                    50
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 4.   Organizmy i ekosystemy. Uczeń:
+      1)   określa cechy żywego organizmu, porządkuje poziomy organizacji życia
+           od komórki do zespołów organizmów oraz odróżnia organizmy samożyw‑
+           ne od cudzożywnych i przyporządkowuje je do odpowiednich poziomów
+           w sieciach troficznych;
+      2) analizuje cechy budowy organizmów umożliwiające im życie na lądzie
+           oraz porównuje sposoby poruszania się zwierząt lądowych na podstawie
+           obserwacji i innych źródeł informacji;
+      3) analizuje wspólne cechy organizmów zdolnych do lotu, bada i opisuje
+           zależność oporu powietrza od różnych czynników, wymienia przykłady
+           zwiększania i zmniejszania oporu powietrza w przyrodzie;
+      4) wyszukuje, przetwarza, tworzy i prezentuje informacje na temat przyczyn
+           powstawania alergii wziewnych u człowieka oraz omawia sposoby prze‑
+           mieszczania się alergenów;
+      5) analizuje budowę zewnętrzną rośliny na podstawie obserwacji, wyróżnia
+           liście, łodygę, korzenie, kwiat w podziale na okwiat, słupek, pręciki oraz
+           nasiona i owoce, omawiając ich funkcje i znaczenie w życiu rośliny;
+      6) dzieli wody powierzchniowe na płynące i stojące, omawia cechy środowi‑
+           ska wodnego oraz walory przyrodnicze wybranej rzeki, wskazuje na mapie
+           elementy systemu rzecznego (rzeka główna, dopływ, źródło, ujście);
+      7)   bada tonięcie i pływanie ciał w wodzie, łącząc je z pojęciem gęstości,
+           wiąże je z codziennymi zastosowaniami oraz przystosowaniem organi‑
+           zmów do życia w wodzie, demonstruje wpływ zmiany kształtu ciała na
+           jego zdolność do pływania;
+      8) porównuje funkcjonowanie organizmów stałocieplnych i zmiennocieplnych
+           w różnych temperaturach, rozpoznaje objawy udaru cieplnego i odwod‑
+           nienia u człowieka, omawia sposoby przeciwdziałania tym stanom;
+      9) charakteryzuje strategie przetrwania zwierząt zimą (np. hibernację, migra‑
+           cję, gromadzenie zapasów) i zasady ich odpowiedzialnego dokarmiania,
+           korzystając z różnych źródeł informacji;
+      10) analizuje cykle życiowe zwierząt, wymienia przykłady organizmów z prze‑
+           obrażeniem i bez przeobrażenia, porównuje budowę jaj u wybranych zwie‑
+           rząt oraz wyjaśnia, czym różnią się jaja w zależności od środowisk, w któ‑
+           rych się rozwijają;
+
+
+                                                                                   51
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+    11) opisuje dobowy rytm życia organizmów, w tym człowieka, rozróżnia zwie‑
+        rzęta aktywne w dzień od aktywnych w nocy oraz wyjaśnia znaczenie
+        regularnego snu dla zdrowia i dobrego samopoczucia człowieka;
+    12) rozpoznaje ekosystemy w swoim otoczeniu, dzieląc je na naturalne i sztuczne,
+        analizuje miejsce człowieka w ekosystemie oraz omawia wpływ wybranych
+        organizmów inwazyjnych na rodzime gatunki i równowagę w ekosystemie;
+    13) rozpoznaje gatunki roślin i zwierząt charakterystyczne dla ekosystemu
+        łąki, omawia znaczenie łąk dla przyrody oraz wpływ człowieka na ich
+        funkcjonowanie, porównuje kwiaty traw z kwiatami z okwiatem i wyjaśnia,
+        dlaczego kwiaty traw nie wabią owadów – moduł klimatyczny;
+    14) rozpoznaje w lesie charakterystyczne gatunki roślin i zwierząt, określa typ
+        lasu oraz omawia jego funkcje i wpływ działalności człowieka na jego
+        funkcjonowanie na podstawie obserwacji, badań i innych źródeł informa‑
+        cji – moduł klimatyczny;
+    15) wyjaśnia, na podstawie badań, jak wybrane czynniki środowiska i zanie‑
+        czyszczenia wpływają na wzrost i rozwój roślin – moduł klimatyczny;
+    16) charakteryzuje krajobraz górski (np. Sudety, Tatry), rozpoznaje rośliny i zwie‑
+        rzęta charakterystyczne dla polskich gór, omawia ich przystosowania do
+        życia na dużych wysokościach oraz wymienia działania podejmowane na
+        rzecz ich ochrony;
+    17) omawia funkcję rzeki i jej doliny, rozróżnia składniki krajobrazu stworzone
+        przez rzekę;
+    18) charakteryzuje Morze Bałtyckie, rozpoznaje typowe dla niego organizmy,
+        wyjaśnia przyczyny niskiego zasolenia i omawia źródła zanieczyszczeń,
+        korzystając z różnych źródeł informacji – moduł klimatyczny;
+    19) rozróżnia spotykane w przyrodzie roztwory właściwe, koloidy i zawiesiny
+        na podstawie przeprowadzonych eksperymentów oraz sporządza koloidy
+        i zawiesiny;
+    20) sporządza roztwór wodny o określonym stężeniu procentowym (1 %, 10 %,
+        25 % lub 50 %) z użyciem substancji stałej;
+    21) analizuje pozytywne i negatywne znaczenie bakterii dla przyrody i orga‑
+        nizmu człowieka oraz wyszukuje i prezentuje informacje na temat wyko‑
+        rzystania bakterii w przemyśle spożywczym.
+
+
+
+                                                                                    52
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 5.   Planeta Ziemia. Uczeń:
+      1)   wyszukuje, przetwarza, tworzy i prezentuje informacje na temat planet oraz
+           innych ciał niebieskich w Układzie Słonecznym, omawia budowę Układu
+           Słonecznego na podstawie modelu;
+      2) rozpoznaje fazy Księżyca oraz demonstruje na modelu zjawisko zaćmienia
+           Słońca i zaćmienia Księżyca;
+      3) demonstruje ruch obrotowy i obiegowy Ziemi oraz omawia ich konsekwen‑
+           cje, korzystając z różnych źródeł informacji;
+      4)   bada i rozróżnia materiały magnetyczne, demonstruje oddziaływania magne‑
+           tyczne, omawia zasadę działania kompasu i zjawisko ziemskiego magnetyzmu;
+      5) dokonuje pomiaru masy obiektów, demonstruje działanie siły grawitacji
+           ziemskiej;
+      6) wskazuje kontynenty i oceany, bieguny, równik, południk zerowy i południk
+           180°, zwrotniki i koła podbiegunowe na globusie i mapie oraz określa po‑
+           łożenie Polski względem nich za pomocą kierunków geograficznych;
+      7)   wyszukuje i prezentuje informację o atmosferze ziemskiej, omawia rolę
+           efektu cieplarnianego w utrzymaniu temperatury odpowiedniej dla rozwoju
+           życia na Ziemi oraz proponuje zmiany stylu życia i codziennych nawyków,
+           które pozwalają ograniczyć wielkość śladu węglowego – moduł klimatyczny;
+      8) bada i opisuje konwekcję w cieczach i gazach, wyjaśniając jej rolę w zja‑
+           wiskach atmosferycznych oraz systemach grzewczych;
+      9) bada skutki działania siły nacisku wywieranej przez obiekty oraz opisuje
+           pojęcie ciśnienia i jego wpływ na odkształcanie przedmiotów oraz wy‑
+           trzymałość konstrukcji, omawia zmiany ciśnienia atmosferycznego wraz
+           ze wzrostem wysokości nad poziomem morza oraz wpływ ciśnienia na
+           temperaturę wrzenia wody;
+      10) dokonuje pomiaru wybranych składników pogody, wykorzystując odpo‑
+           wiednie przyrządy i stosując odpowiednie jednostki;
+      11) odczytuje z mapy aktualne dane pogodowe (temperaturę, ciśnienie, opady,
+           prędkość i kierunek wiatru) i na ich podstawie omawia panujące warunki
+           atmosferyczne;
+      12) demonstruje zjawisko elektryzowania obiektów, wyjaśnia je na podstawie
+           wzajemnych oddziaływań ładunków elektrycznych, omawia powstawanie
+           chmury burzowej i wyładowania atmosferycznego;
+
+
+                                                                                   53
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+    13) przewiduje możliwość wystąpienia burzy na podstawie obserwacji oraz
+        omawia, korzystając z różnych źródeł informacji, zasady bezpiecznego
+        zachowania się podczas jej trwania;
+    14) omawia przyczyny i czynniki sprzyjające powstawaniu smogu oraz propo‑
+        nuje działania ograniczające ryzyko jego wystąpienia – moduł klimatyczny;
+    15) lokalizuje na mapie granice płyt litosfery i kierunki ich przemieszczania się
+        dla wybranych miejsc (Islandia, Wielkie Rowy Afrykańskie, Japonia, Himalaje),
+        wyszukuje i prezentuje informacje o sposobach monitorowania aktywności
+        wulkanicznej i sejsmicznej oraz omawia sposoby przystosowania miesz‑
+        kańców do życia w takich warunkach;
+    16) wskazuje na mapie strefy krajobrazowe świata, charakteryzuje ich śro‑
+        dowisko przyrodnicze, opisuje cechy przystosowawcze występujących
+        w nich roślin i zwierząt oraz omawia zmiany spowodowane działalnością
+        człowieka, korzystając z różnych źródeł informacji;
+    17) rozróżnia główne formy ukształtowania terenu i wskazuje na mapie wy‑
+        brane przykłady nizin, wyżyn i gór w Polsce;
+    18) odczytuje wysokość bezwzględną różnych punktów na mapie, oblicza
+        wysokość względną oraz odczytuje ze skali, ile razy rzeczywiste wymiary
+        obiektów i odległości w terenie zostały zmniejszone na mapie lub planie;
+    19) odczytuje z mapy krainy geograficzne Polski, określa ich położenie i opisuje
+        krajobraz, korzystając z różnych źródeł informacji;
+    20) wyjaśnia, dlaczego lądolód, który znajdował się na terenie Polski, jest nazy‑
+        wany skandynawskim, wskazuje na mapie jego zasięg maksymalny i zasięg
+        ostatniego zlodowacenia oraz wnioskuje o jego wpływie na współczesną
+        rzeźbę terenu;
+    21) bada i opisuje zależność siły tarcia od różnych czynników, wymienia przy‑
+        kłady zmniejszania i zwiększania siły tarcia w przyrodzie;
+    22) rozróżnia wybrane formy krasu powierzchniowego i podziemnego oraz
+        wyjaśnia sposób ich powstawania, korzystając z różnych źródeł informacji;
+    23) omawia genezę powstania jeziora w okolicy lub regionie oraz ocenia rolę
+        rzek i jezior w życiu lokalnej społeczności;
+    24) analizuje dane dotyczące zasobów wodnych, identyfikuje obszary nad‑
+        wyżki i niedoboru wody w Polsce oraz dyskutuje o możliwych sposobach
+
+
+
+                                                                                  54
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+           przeciwdziałania powodziom i suszom oraz działaniach ograniczających
+           ich negatywne skutki – moduł klimatyczny;
+      25) opisuje główne formy rzeźby dna oceanicznego oraz omawia przystosowania
+           organizmów do życia w głębinach, korzystając z różnych źródeł informacji;
+      26) omawia, w jaki sposób fale morskie kształtują wybrzeże niskie i wysokie,
+           oraz rozpoznaje przykłady konstrukcji chroniących linię brzegową;
+      27) analizuje schemat obiegu wody w przyrodzie i wyjaśnia, jak zmiana klimatu
+           oraz działalność człowieka wpływają na bilans wodny tego obiegu – mo‑
+           duł klimatyczny;
+      28) analizuje dane z wykresów klimatycznych różnych stref krajobrazowych
+           świata, porównuje dane z klimatogramów strefy śródziemnomorskiej i pasa
+           pobrzeży w Polsce oraz dyskutuje o wpływie klimatu na turystykę.
+ 6.   Człowiek w środowisku. Uczeń:
+      1)   analizuje organizm człowieka jako system współpracujących układów, opi‑
+           suje fazy rozwoju człowieka w porządku chronologicznym oraz identyfikuje
+           u siebie oznaki dojrzewania;
+      2) wymienia podstawowe składniki pokarmowe i omawia ich rolę w organi‑
+           zmie człowieka oraz analizuje informacje zawarte na etykietach żywności
+           (wartość energetyczna, zawartość cukrów, tłuszczu, białka, soli), wykazując
+           związek między składem produktów, nawykami żywieniowymi a zdrowiem
+           człowieka;
+      3) porównuje i omawia różne diety pod kątem ich składu i wpływu na zdrowie,
+           uwzględniając potrzebę dostosowania ich do indywidualnych uwarunkowań
+           (nietolerancje pokarmowe, diety eliminacyjne);
+      4) analizuje czynniki wpływające na jakość żywności (stopień przetworzenia,
+           sposób produkcji, zawartość substancji szkodliwych i innych dodatków)
+           oraz związek między stanem środowiska a jakością żywności i zdrowiem
+           człowieka;
+      5) analizuje uproszczoną budowę oka, omawia funkcje źrenicy, soczewki
+           i siatkówki, wyjaśnia rolę okularów, w tym z filtrem UV, oraz soczewek kon‑
+           taktowych, stosuje zasady dbania o wzrok;
+      6) demonstruje i omawia cechy obrazów powstających przy użyciu zwierciadeł
+           płaskich, wklęsłych i wypukłych oraz soczewek skupiających i rozprasza‑
+           jących, omawia zastosowania zwierciadeł i soczewek w życiu codziennym;
+
+
+                                                                                    55
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+    7)   omawia zagrożenia dla zdrowia człowieka wynikające z obecności w śro‑
+         dowisku drobnoustrojów chorobotwórczych i pasożytów, wyjaśnia sposoby
+         ich rozprzestrzeniania się oraz prezentuje zasady profilaktyki chorób wy‑
+         woływanych przez drobnoustroje i pasożyty;
+    8) omawia działanie szczepionek i ich znaczenie w zapobieganiu chorobom
+         zakaźnym;
+    9) omawia, czym jest uzależnienie, wymienia zachowania i substancje, od
+         których można się uzależnić, oraz dyskutuje o ich skutkach zdrowotnych
+         i wpływie na relacje z innymi ludźmi;
+    10) omawia sposoby wykorzystania ziemi pod uprawy roślin i chów zwierząt
+         oraz rozpoznaje główne rośliny uprawiane w Polsce;
+    11) wskazuje i opisuje na mapie położenie kraju pochodzenia wybranych pro‑
+         duktów spożywczych, wykorzystując informacje zawarte na opakowaniach;
+    12) opisuje krajobraz miasta i porównuje go z krajobrazem wsi, omawia wa‑
+         runki życia w mieście oraz działania sprzyjające polepszeniu jakości życia
+         mieszkańców, z uwzględnieniem błękitno-zielonej infrastruktury – moduł
+         klimatyczny;
+    13) rozpoznaje zmiany w krajobrazie, porównując zdjęcia satelitarne z różnych
+         okresów, oraz dyskutuje o wpływie działalności człowieka na krajobraz
+         i środowisko przyrodnicze – moduł klimatyczny;
+    14) omawia wpływ zmiany klimatu i działalności gospodarczej człowieka na
+         funkcjonowanie ekosystemów oraz utratę różnorodności biologicznej –
+         moduł klimatyczny;
+    15) porównuje cechy wybranych opakowań (celulozowych, szklanych, metalo‑
+         wych) i tworzyw sztucznych stosowanych w życiu codziennym oraz omawia
+         ich wpływ na środowisko, korzystając z różnych źródeł informacji – moduł
+         klimatyczny;
+    16) porównuje strukturę produkcji energii elektrycznej w Polsce i innych krajach
+         europejskich, proponuje sposoby ograniczenia jej zużycia oraz dyskutuje
+         o roli odnawialnych źródeł energii w realizacji zasad zrównoważonego
+         rozwoju – moduł klimatyczny;
+    17) analizuje i prezentuje dane na temat głównych kierunków podróży wakacyj‑
+         nych, omawia na ich podstawie wybrane przyrodnicze i pozaprzyrodnicze
+         walory turystyczne.
+
+
+                                                                                 56
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Na zajęciach przyrody uczniowie zdobywają doświadczenia edukacyjne, które wspie‑
+rają ich rozwój osobisty, psychiczny i społeczny oraz budują poczucie sprawczości.
+Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje
+fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współ‑
+pracę. Uczeń w cyklu kształcenia przyrody, indywidualnie lub w grupie, prowadzi
+obserwacje:
+ 1)   elementów przyrody ożywionej i nieożywionej w każdym roku nauki, podsumo‑
+      wuje je i prezentuje wnioski;
+ 2) wykonanych samodzielnie preparatów z wykorzystaniem mikroskopu optycz‑
+      nego w każdym roku nauki;
+ 3) jednokomórkowego organizmu (np. pantofelka, eugleny, ameby, wirczyka, trą‑
+      bika), formułuje wnioski na podstawie analizy zebranych obserwacji.
+
+Uczeń w cyklu kształcenia przyrody, indywidualnie lub w grupie, uczestniczy w za‑
+jęciach terenowych lub wykonuje działania w terenie, tj.:
+ 1)   uczestniczy w wyprawie terenowej do wybranego obszaru przyrodnicze‑
+      go w swojej okolicy, podczas której dokonuje obserwacji i dokumentuje stan
+      środowiska;
+ 2) posługuje się planem, mapą (w tym cyfrową) i kompasem w celu zaplanowania
+      trasy i przejścia wyznaczonej drogi;
+ 3) korzysta z kluczy lub atlasów do rozpoznawania: chmur, skał, wybranych ga‑
+      tunków roślin, zwierząt i grzybów;
+ 4) pobiera próbkę gleby, określa jej barwę i zawartość próchnicy, bada uziarnienie,
+      obecność organizmów żywych, podsumowuje badanie i prezentuje jego wyniki;
+ 5) uczestniczy w sadzeniu lub sianiu roślin.
+
+Uczeń w cyklu kształcenia przyrody, indywidualnie lub w grupie, przeprowadza
+eksperymenty lub badania, tj.:
+ 1)   demonstruje powstawanie wybranych zjawisk atmosferycznych (np. wiatru lub
+      chmury);
+ 2) bada wpływ mieszania, stopnia rozdrobnienia i temperatury na szybkość roz‑
+      puszczania substancji stałych w wodzie;
+ 3) sporządza mieszaniny jednorodne i niejednorodne oraz rozdziela je na skład‑
+      niki przez: sączenie, odparowanie, krystalizację, dekantację i sedymentację,
+      sposoby mechaniczne;
+
+
+                                                                                  57
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 4) bada zachowanie się wiązki światła skierowanej na roztwór właściwy, koloid
+      i zawiesinę;
+ 5) przygotowuje roztwór do wykonania baniek mydlanych i porównuje cechy ba‑
+      niek otrzymanych z różnych roztworów;
+ 6) bada zależność oporu powietrza działającego na ciało (np. kartkę, balon)
+      w zależności od rozmiaru i kształtu ciała;
+ 7)   określa odczyn wybranych roztworów, w tym stosowanych na co dzień, z zasto‑
+      sowaniem wskaźników kwasowo-zasadowych (np. pochodzenia naturalnego);
+ 8) mierzy i porównuje temperaturę swojego ciała przed wysiłkiem fizycznym i po
+      wysiłku fizycznym;
+ 9) bada wpływ światła na przebieg procesu fotosyntezy;
+ 10) wykrywa obecność dwutlenku węgla w powietrzu wydychanym przez czło‑
+      wieka i dwutlenku węgla powstałego w wyniku rozkładu cukru przez drożdże.
+
+Uczeń w cyklu kształcenia przyrody, indywidualnie lub w grupie, wykonuje inne
+działania, tj.:
+ 1)   wyszukuje, analizuje i prezentuje informacje o źródle i parametrach wody
+      z kranu w miejscu zamieszkania, ocenia, czy woda z kranu jest zdatna do picia,
+      i uzasadnia swoją ocenę;
+ 2) korzysta ze źródeł internetowych w celu pozyskania aktualnych danych środo‑
+      wiskowych (np. meteorologicznych, stanu wody w rzece, stanu zanieczyszcze‑
+      nia powietrza, informacji o największych wybuchach wulkanów w przeszłości
+      i współcześnie).
+
+Warunki i sposób realizacji
+Zajęcia przyrody należy realizować z wykorzystaniem metod, które angażują ucznia
+w proces konstruowania wiedzy i stwarzają sytuacje dydaktyczne umożliwiające
+działania praktyczne opierające się na eksperymentowaniu, obserwacjach w terenie
+lub pracowni przyrodniczej, prowadzeniu badań na podstawie dociekań naukowych
+(stawianie pytań badawczych i hipotez, planowanie i przeprowadzanie ekspery‑
+mentów oraz obserwacji, zapisywanie i analiza notatek, wyciąganie wniosków i ich
+prezentacja).
+
+
+Niezbędne jest zachowanie bezpośredniego kontaktu z przyrodą przez zapewnienie
+uczniom możliwości odbywania zajęć w terenie, ze szczególnym uwzględnieniem
+
+
+                                                                                  58
+Przyroda | Podstawa programowa do szkoły podstawowej
+
+
+
+
+najbliższej okolicy. Prowadzenie badań powinno odbywać się zarówno w sali lek‑
+cyjnej, jak i poza budynkiem szkoły.
+
+
+Rolą szkoły jest zapewnienie uczniom dostępu na zajęciach przyrody do materia‑
+łów i narzędzi cyfrowych, które umożliwiają wyszukiwanie, przetwarzanie, tworzenie
+i prezentowanie informacji przyrodniczych w formie tradycyjnej i cyfrowej.
+
+
+Obowiązkiem szkoły jest zapewnienie niezbędnych narzędzi cyfrowych i analogo‑
+wych, które umożliwiają realizację wymagań szczegółowych dotyczących wiedzy
+i umiejętności z zakresu przedmiotu przyroda, w szczególności: lornetek, lup, kom‑
+pasów, taśm mierniczych, mikroskopów, termometrów, wag, naczyń do odmierzania
+określonej objętości, globusów, planów i map, oraz innych pomocy dydaktycznych,
+wynikających z przyjętych w szkole programów nauczania. Warto umożliwić uczniom
+korzystanie ze sprzętu i szkła laboratoryjnego. Jeśli nie będzie to możliwe, należy tak
+projektować eksperymenty, żeby ich przebieg opierał się na wykorzystaniu sprzętu
+i szkła znanych z powszechnego użycia.
+
+
+Przy każdej z wykorzystywanych metod i form pracy należy zachować zasady bez‑
+pieczeństwa i higieny. Podczas przeprowadzania eksperymentów niezbędne jest
+podjęcie wszelkich starań, aby doprowadzić do zminimalizowania ilości używanych
+odczynników. Nauczyciel powinien podejmować współpracę z instytucjami pub‑
+licznymi i prywatnymi oraz organizacjami społecznymi zajmującymi się przyrodą,
+ochroną środowiska i zdrowiem człowieka.
+
+
+Proces nauczania i uczenia się musi opierać się na ważności badań naukowych
+oraz sile argumentacji i wiedzy naukowej. Przyroda ma charakter interdyscyplinarny,
+wymaga wykorzystania wiedzy i umiejętności zdobytych przez uczniów już na eta‑
+pie edukacji wczesnoszkolnej. Jednocześnie stanowi ona fundament dla rozpoczy‑
+nających się od klasy VII poszczególnych przedmiotów przyrodniczych, tj. biologii,
+chemii, geografii i fizyki.
+
+
+
+
+                                                                                     59
+Ośrodek Rozwoju Edukacji
+Aleje Ujazdowskie 28
+00-478 Warszawa
+tel. 22 345 37 00, fax 22 345 37 70
+e-mail: sekretariat@ore.edu.pl
+www.ore.edu.pl
+

@@ -1,0 +1,311 @@
+-
+
+-
+-
+
+Strona główna - MEN
+-
+
+-
+-
+-
+-
+
+-
+-
+-
+-
+
+- - -
+
+-
+-
+-
+-
+
+Skip to content
+
+- O reformie
+
+- Korzyści
+
+- Aktualności
+
+- Nauczyciel / Dyrektor
+
+- Uczeń / Uczennica
+
+- Rodzic / Opiekun
+
+||
+▶
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+REFORMA26
+
+KOMPAS JUTRA
+
+-
+
+-
+
+Harmonogram
+
+2024
+Kwiecień
+
+Początek prac nad Profilem absolwenta
+
+i absolwentki przedszkola i szkoły podstawowej.
+
+2024
+Grudzień
+
+Zakończenie prac nad Profilem absolwenta
+
+i absolwentki przedszkola i szkoły podstawowej.
+
+2025
+Styczeń
+
+Początek konsultacji i spotkań
+
+z nauczycielami w sprawie zmian
+
+w podstawach programowych dla przedszkola i szkoły podstawowej
+
+w całej Polsce. Powołanie Rady ds. monitorowania wdrażania reformy oświaty im. Komisji Edukacji Narodowej.
+
+2025
+Marzec
+
+200 ekspertów rozpoczyna pracę nad nowymi podstawami programowymi dla przedszkoli
+
+i szkół podstawowych.
+
+2025
+Czerwiec
+
+Kończą się prace nad Profilem absolwenta
+
+i absolwentki szkoły ponadpodstawowej.
+
+2025
+Wrzesień
+
+Nowe przedmioty: edukacja zdrowotna w szkołach podstawowych, w szkołach ponadpodstawowych – edukacja zdrowotna i edukacja obywatelska.
+
+2025
+Listopad
+
+Projekt podstaw programowych wychowania przedszkolnego i kształcenia ogólnego
+
+w szkole podstawowej skierowany do konsultacji publicznych i uzgodnień.
+
+2025
+Listopad
+
+Rekrutacja ekspertów do zespołów podstaw programowych dla szkół ponadpodstawowych.
+
+2026
+Styczeń
+
+Początek konsultacji i rozmowy z nauczycielami o zmianach w podstawach programowych dla szkół ponadpodstawowych. Konsultacje publiczne projektu podstawy programowej wychowania przedszkolnego i szkoły podstawowej oraz ramowych planów nauczania.
+
+2026
+Wrzesień
+
+Obowiązywanie w przedszkolach i szkołach podstawowych (klasa 1 i 4) nowych podstaw programowych.
+
+2027
+Wrzesień
+
+Obowiązywanie nowych podstaw programowych dla uczniów klas 1. szkół ponadpodstawowych (liceów, techników i branżowych szkół I stopnia).
+
+2029
+Wrzesień
+
+Publikacja informatorów o egzaminie ósmoklasisty i egzaminie maturalnym.
+
+2031
+
+Nowe egzaminy: ósmoklasisty i maturalny (dla absolwentów liceów ogólnokształcących).
+
+2032
+
+Nowy egzamin maturalny dla absolwentów techników.
+
+Dowiedz się więcej
+
+-
+
+Nauczyciel
+Nauczycielka
+
+Nauczyciel
+Nauczycielka
+
+-
+
+Uczeń
+Uczennica
+
+Uczeń
+Uczennica
+
+-
+
+Rodzic
+Opiekun
+
+Rodzic
+Opiekun
+
+Kierunek: Kompas Jutra
+
+Spotykamy się z nauczycielami w całej Polsce, zobacz gdzie będziemy!
+
+spotkania, które się odbyły
+
+planowane spotkania
+
+Szczegóły organizacyjne spotkań znajdują się na stronach kuratoriów oświaty.
+
+Newsletter
+
+Zapisz się i bądź na bieżąco!
+
+Po otrzymaniu od nas wiadomości potwierdź chęć subskrybcji, klikając w przesłany link.
+
+Imię
+
+Adres e-mail
+
+Pola oznaczone gwiazdką (*) są wymagane.
+
+Zapoznałam/em się z informacją o administratorze i przetwarzaniu danych.*
+
+Skontaktuj się z nami
+
+Imię i nazwisko*
+
+Adres e-mail*
+
+Numer telefonu
+
+Treść wiadomości*
+
+Pola oznaczone gwiazdką (*) są wymagane.
+
+Zapoznałam/em się z informacją o administratorze i przetwarzaniu danych.*
+
+-
+
+Polityka prywatności
+
+-
+
+Deklaracja dostępności
+
+-
+
+Najczęściej zadawane pytania
+
+-
+
+-
+
+-
+
+-
+
+-
+
+-
+
+✕
+
+$img_desktop_id = get_field('session_popup_image_desktop', 'options');
+$img_mobile_id = get_field('session_popup_image_mobile', 'options');
+
+$img_desktop_url = $img_desktop_id ? wp_get_attachment_image_url($img_desktop_id, 'full') : '';
+$img_mobile_url = $img_mobile_id ? wp_get_attachment_image_url($img_mobile_id, 'full') : $img_desktop_url;
+
+$popup_link = get_field('session_popup_link', 'options');
+$link_url = $popup_link['url'] ?? '';
+$link_title = $popup_link['title'] ?? '';
+$link_target = $popup_link['target'] ?? '';
+?>
+
+if ($img_desktop_url) : ?>
+
+if ($link_url) : ?>
+"
+class="session-popup__link"
+if ($link_target) : ?>
+target=" echo esc_attr($link_target); ?>"
+if ($link_target === '_blank') : ?>
+rel="noopener noreferrer"
+endif; ?>
+endif; ?>
+if ($link_title) : ?>
+title=" echo esc_attr($link_title); ?>"
+endif; ?>
+>
+endif; ?>
+
+if ($img_mobile_url) : ?>
+" media="(max-width: 767px)">
+endif; ?>
+"
+alt=""
+class="session-popup__image"
+loading="lazy"
+>
+
+if ($link_url) : ?>
+
+endif; ?>
+
+endif; ?>
+
+-->

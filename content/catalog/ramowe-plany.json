@@ -33,7 +33,12 @@
           "date": "2024-05-20",
           "annex": "zał. nr 1",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
-          "sourceId": "ctx-rp-dzu-2024-781"
+          "sourceId": "ctx-rp-dzu-2024-781",
+          "sourceIds": [
+            "ctx-rp-dzu-2024-781",
+            "lo-pp2024-ramowe-dzu-2024-781",
+            "sp-dzu-2024-781"
+          ]
         }
       ],
       "subjects": [
@@ -339,7 +344,12 @@
           "date": "2025-03-12",
           "annex": "zał. nr 1 (nowe brzmienie zał. nr 1 do Dz.U. 2024 poz. 781)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
-          "sourceId": "ctx-rp-dzu-2025-363"
+          "sourceId": "ctx-rp-dzu-2025-363",
+          "sourceIds": [
+            "ctx-rp-dzu-2025-363",
+            "lo-pp2025-ramowe-dzu-2025-363",
+            "sp-dzu-2025-363"
+          ]
         }
       ],
       "subjects": [
@@ -650,7 +660,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 15 (§ 9 pkt 1, § 10 ust. 2)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         }
       ],
       "subjects": [
@@ -982,7 +997,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 16 (§ 9 pkt 2, § 10 ust. 3)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         }
       ],
       "subjects": [
@@ -1326,7 +1346,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 1 (§ 10 ust. 1)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         },
         {
           "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2026 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania (pierwsza wersja planu Reformy26; zastąpiona przed wejściem w życie)",
@@ -1334,7 +1359,11 @@
           "date": "2026-03-12",
           "annex": "zał. nr 1",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/380/text/O/D20260380.pdf",
-          "sourceId": "ctx-rp-dzu-2026-380"
+          "sourceId": "ctx-rp-dzu-2026-380",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-380",
+            "sp-dzu-2026-380"
+          ]
         }
       ],
       "subjects": [
@@ -1670,7 +1699,10 @@
           "date": "2019-04-03",
           "annex": "zał. nr 4 (brzmienia historyczne)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/80/text/O/D20240080.pdf",
-          "sourceId": "ctx-rp-dzu-2024-80-tj-2019"
+          "sourceId": "ctx-rp-dzu-2024-80-tj-2019",
+          "sourceIds": [
+            "ctx-rp-dzu-2024-80-tj-2019"
+          ]
         }
       ],
       "subjects": [],
@@ -1760,7 +1792,10 @@
           "date": "2023-12-27",
           "annex": "zał. nr 4",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/80/text/O/D20240080.pdf",
-          "sourceId": "ctx-rp-dzu-2024-80-tj-2019"
+          "sourceId": "ctx-rp-dzu-2024-80-tj-2019",
+          "sourceIds": [
+            "ctx-rp-dzu-2024-80-tj-2019"
+          ]
         }
       ],
       "subjects": [
@@ -2062,7 +2097,12 @@
           "date": "2024-05-20",
           "annex": "zał. nr 4 (§ 8 ust. 1)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
-          "sourceId": "ctx-rp-dzu-2024-781"
+          "sourceId": "ctx-rp-dzu-2024-781",
+          "sourceIds": [
+            "ctx-rp-dzu-2024-781",
+            "lo-pp2024-ramowe-dzu-2024-781",
+            "sp-dzu-2024-781"
+          ]
         },
         {
           "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania (§ 4 ust. 2 – EO i EZ dla rocznika 2024)",
@@ -2070,7 +2110,12 @@
           "date": "2025-03-12",
           "annex": "§ 4 ust. 2",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
-          "sourceId": "ctx-rp-dzu-2025-363"
+          "sourceId": "ctx-rp-dzu-2025-363",
+          "sourceIds": [
+            "ctx-rp-dzu-2025-363",
+            "lo-pp2025-ramowe-dzu-2025-363",
+            "sp-dzu-2025-363"
+          ]
         }
       ],
       "subjects": [
@@ -2366,7 +2411,12 @@
           "date": "2025-03-12",
           "annex": "zał. nr 3 (nowe brzmienie zał. nr 4 do Dz.U. 2024 poz. 781), § 4 ust. 1",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
-          "sourceId": "ctx-rp-dzu-2025-363"
+          "sourceId": "ctx-rp-dzu-2025-363",
+          "sourceIds": [
+            "ctx-rp-dzu-2025-363",
+            "lo-pp2025-ramowe-dzu-2025-363",
+            "sp-dzu-2025-363"
+          ]
         }
       ],
       "subjects": [
@@ -2683,7 +2733,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 4 (§ 15 ust. 1)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         }
       ],
       "subjects": [
@@ -3001,7 +3056,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 19 (§ 15 ust. 2)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         }
       ],
       "subjects": [
@@ -3248,7 +3308,12 @@
           "date": "2026-07-22",
           "annex": "zał. nr 20 (§ 15 ust. 3)",
           "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
-          "sourceId": "ctx-rp-dzu-2026-1028"
+          "sourceId": "ctx-rp-dzu-2026-1028",
+          "sourceIds": [
+            "ctx-rp-dzu-2026-1028",
+            "lo-pp2026-ramowe-dzu-2026-1028",
+            "sp-dzu-2026-1028"
+          ]
         }
       ],
       "subjects": [

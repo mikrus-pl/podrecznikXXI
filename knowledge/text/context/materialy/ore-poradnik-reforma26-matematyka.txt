@@ -1,0 +1,2821 @@
+MATEMATYKA
+Podstawa programowa
+do szkoły podstawowej
+w Reformie26. Kompas Jutra
+
+Poradnik
+
+
+
+
+                             Ministerstwo
+                             Edukacji Narodowej
+Autorzy
+Katarzyna Rylska, Agata Markowicz, Marcin Karpiński
+
+
+Redakcja merytoryczna
+Wydział Kształcenia Ogólnego i Kompetencji Cyfrowych
+Beata Kotarba
+
+
+Redakcja i korekta językowa
+Aleksandra Kowalczyk­‑Pryczkowska
+
+
+Projekt okładki i layout
+Agnieszka Orłowska
+
+
+Redakcja techniczna i skład
+Kapitałka Krystyna Szych
+
+
+
+
+Warszawa 2026
+Wydanie 1
+978-83-68584-61-5
+
+
+Publikacja jest rozpowszechniana na zasadach licencji Creative Commons
+Uznanie Autorstwa – Użycie Niekomercyjne (CC BY-NC 4.0).
+
+
+
+
+Ośrodek Rozwoju Edukacji
+Aleje Ujazdowskie 28
+00-478 Warszawa
+tel. 22 345 37 00
+Spis treści
+1. Wstęp . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2. Struktura szkolenia . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+   2.1. Informacje o podstawie programowej z matematyki (wykład) . . . . . . . . . . . . . . . 5
+   2.2. Projektowanie doświadczeń edukacyjnych w świetle nowej podstawy
+        programowej i ich rola w procesie uczenia się matematyki (warsztaty) . . . . . . 6
+   2.3. Sprawność rachunkowa w procesie uczenia się matematyki (warsztaty) . . . . . 15
+   2.4. Myślenie matematyczne – dobre praktyki wspierające rozumowanie,
+        argumentowanie i samodzielne dochodzenie do wniosków (warsztaty) . . . . . . 18
+3. Sposoby realizacji efektów uczenia się wspierające kompetencje fundamentalne,
+   przekrojowe i sprawczość . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+4. Podsumowanie . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+Reforma26. Kompas Jutra. Podstawa programowa kształcenia ogólnego.
+II etap edukacyjny (klasy IV–VIII) – matematyka . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+1. Wstęp
+Wdrażanie nowej podstawy programowej z matematyki1 jest wyzwaniem dla całe‑
+go środowiska edukacyjnego. Zmiany obejmują bowiem nie tylko treści nauczania,
+lecz również, a nawet – przede wszystkim – sposób pracy z uczniem — przesuwają
+akcent z odtwarzania wiedzy na jej rozumienie, uzasadnianie oraz praktyczne za‑
+stosowanie. W tej sytuacji szczególna rola przypada metodykom, których zadaniem
+jest wspieranie nauczycieli w procesie interpretacji zapisów podstawy programowej
+oraz przekładania ich na codzienną praktykę szkolną.
+Niniejszy poradnik powstał jako odpowiedź na potrzebę kompleksowego przygo‑
+towania metodyków do prowadzenia szkoleń warsztatowych dla nauczycieli mate‑
+matyki. Jego celem jest dostarczenie wiedzy o zmianach w podstawie programowej
+z matematyki oraz wyposażenie metodyków w konkretne narzędzia, strategie oraz
+gotowe rozwiązania metodyczne, które można bezpośrednio wykorzystać podczas
+pracy szkoleniowej.
+Centralnym elementem publikacji jest szczegółowy scenariusz szkolenia warszta‑
+towego, zaprojektowany w myśl aktywnego uczenia się dorosłych. Zakłada on
+zaangażowanie uczestników, pracę na przykładach, analizę rzeczywistych sytuacji
+dydaktycznych oraz refleksję nad własną praktyką. Scenariusz można realizować
+w całości lub modyfikować jego elementy w zależności od potrzeb grupy szkole‑
+niowej, czasu oraz kontekstu pracy.
+Intencją autorów jest, aby poradnik stał się realnym wsparciem w budowaniu spój‑
+nego rozumienia nowej podstawy programowej oraz inspirował do refleksyjnego
+i świadomego prowadzenia zajęć dydaktycznych. W poradniku zostały przedsta‑
+wione przykłady dobrych praktyk, a zaprezentowane rozwiązania mają inspirować
+nauczycieli do tworzenia angażujących i rozwijających zajęć, zgodnych z założeniami
+nowej podstawy programowej. Materiały te pełnią funkcję swoistego drogowska‑
+zu – wskazują możliwe kierunki pracy, pomagają odnaleźć się w zmieniających się
+wymaganiach oraz ułatwiają rozpoczęcie pracy w nowym modelu nauczania. Dzięki
+praktycznym przykładom nauczyciele będą mogli łatwiej wdrażać metody wspie‑
+rające aktywność uczniów, rozwijanie kompetencji matematycznych oraz uczenie
+oparte na rozumowaniu i samodzielnym odkrywaniu.
+
+1
+ Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania przedszkolnego
+oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością
+intelektualną w stopniu umiarkowanym lub znacznym (Dz. U. 2026 poz. 378).
+
+
+
+
+                                                                                                                4
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Mamy nadzieję, że ta publikacja pomoże w tworzeniu przestrzeni do dialogu, wy‑
+miany doświadczeń i wspólnego poszukiwania skutecznych rozwiązań w nauczaniu
+matematyki – tak, aby zmiany programowe przełożyły się na rzeczywisty rozwój
+uczniów.
+
+
+
+2. Struktura szkolenia
+Szkolenie zostało zaprojektowane jako połączenie krótkiego wprowadzenia teo‑
+retycznego z trzema modułami warsztatowymi, w których uczestnicy w praktyce
+doświadczają proponowanych zmian.
+Pierwsza część ma charakter wprowadzający i porządkujący – w zwięzły sposób
+przedstawia najważniejsze kierunki zmian w nowej podstawie programowej z ma‑
+tematyki. Jej celem jest zbudowanie wspólnego rozumienia sensu wprowadzanych
+modyfikacji oraz osadzenie dalszych działań w kontekście zapisów dokumentu.
+Kolejne trzy części mają charakter warsztatowy i opierają się na aktywnej pracy
+uczestników. Uczestnicy szkolenia, pracując nad zadaniami matematycznymi, do‑
+świadczają sposobów pracy rekomendowanych w nowej podstawie programowej.
+Każda aktywność jest następnie omawiana w odniesieniu do konkretnych zapisów
+podstawy programowej, co pozwala uczestnikom świadomie łączyć praktykę dy‑
+daktyczną z wymaganiami dokumentu.
+Taka struktura szkolenia umożliwi łagodniejsze przejście od zrozumienia założeń
+zmian do ich praktycznego zastosowania oraz przygotowuje metodyków do wspie‑
+rania nauczycieli we wdrażaniu nowej podstawy programowej w codziennej pracy.
+
+
+
+2.1. Informacje o podstawie programowej z matematyki
+     (wykład)
+Czas realizacji: 20–30 min
+Potrzebne materiały: prezentacja multimedialna i sprzęt do jej pokazania
+Konspekt: Ta część szkolenia ma formę wykładu wprowadzającego podstawowe
+informacje o budowie podstawy programowej z matematyki, głównych ideach,
+na których opiera się ta podstawa, oraz elementach, których we wcześniejszej
+podstawie programowej nie było.
+
+
+                                                                              5
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Jest to też wprowadzenie do części warsztatowej w tym sensie, że w czasie szkole‑
+nia pokazywana jest rola trzech zagadnień wynikających z podstawy programowej,
+o których będzie mowa na warsztatach: doświadczeń edukacyjnych, sprawności
+rachunkowej i myślenia matematycznego.
+
+
+
+2.2. Projektowanie doświadczeń edukacyjnych w świetle
+      nowej podstawy programowej i ich rola w procesie
+      uczenia się matematyki (warsztaty)
+Czas realizacji: 60 min
+Potrzebne materiały: prezentacja multimedialna i sprzęt do jej pokazania, flipchart
+i flamastry, karteczki samoprzylepne
+Konspekt: Ta część szkolenia ma charakter warsztatów przebiegających w czterech
+etapach. Charakterystykę tych etapów przedstawiono w tabeli 1.
+
+Tabela 1. Przebieg warsztatów poświęconych doświadczeniom edukacyjnym
+Etapy                                           Metody
+warsztatów         Treści i działania           i formy pracy   Czas    Uwagi
+1. Doświadczenie   Warsztaty rozpoczynają       metoda          20 min Ważne, aby
+edukacyjne jako    się od krótkiej aktywności   problemowa,            uczestnicy sami
+punkt wyjścia do   praktycznej – przykładu      dyskusja,              doświadczyli
+rozumowania        doświadczenia                praca                  sytuacji
+                   edukacyjnego.                w grupach              edukacyjnej.
+                   Uczestnicy warsztatów                               Warsztaty nie
+                   w kilkuosobowych                                    rozpoczynają
+                   grupach rozwiązują                                  się od definicji,
+                   problem osadzony                                    lecz od
+                   w rzeczywistości,                                   działania.
+                   np. planują budżet
+                   klasowej wycieczki,
+                   analizują dane
+                   statystyczne dotyczące
+                   codziennego życia
+                   uczniów lub projektują
+                   plan przestrzeni
+                   w skali. Zadanie nie ma
+                   jednej gotowej ścieżki
+                   rozwiązania.
+
+
+
+                                                                                       6
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Etapy                                        Metody
+warsztatów      Treści i działania           i formy pracy   Czas   Uwagi
+                Uczestnicy samodzielnie
+                planują działania,
+                podejmują decyzje,
+                wybierają strategie
+                i uzasadniają
+                swoje rozwiązania.
+                Po wykonaniu
+                doświadczenia następuje
+                wspólna refleksja:
+                uczestnicy zastanawiają
+                się, co sprawiło, że takie
+                doświadczenie może
+                rozwijać kompetencje
+                ucznia, a nie jest
+                wyłącznie zadaniem
+                matematycznym.
+                Rozmowa dotyczy
+                znaczenia działania,
+                samodzielności,
+                umiejętności
+                argumentowania,
+                współpracy oraz
+                poczucia wpływu ucznia
+                na własny proces
+                uczenia się.
+
+
+
+
+                                                                            7
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Etapy                                          Metody
+warsztatów         Treści i działania          i formy pracy    Czas     Uwagi
+2. Wprowadzenie:   Omówienie miejsca           prezentacja      10 min   Warto
+Czym są            doświadczeń                 multimedialna,            podkreślić, że
+doświadczenia      edukacyjnych w nowej        rozmowa                   wiele działań
+edukacyjne?        podstawie programowej       kierowana,                zgodnych z ideą
+                   matematyki. Wyjaśnienie,    dyskusja                  doświadczeń
+                   że doświadczenia                                      edukacyjnych
+                   edukacyjne nie są                                     nauczyciele
+                   metodą pracy ani                                      matematyki
+                   pojedynczym projektem,                                realizują już dziś
+                   lecz zaplanowaną                                      intuicyjnie.
+                   sytuacją dydaktyczną
+                   wspierającą
+                   rozwój kompetencji
+                   fundamentalnych
+                   i przekrojowych,
+                   a także sprawczości
+                   ucznia. Omówienie
+                   różnicy pomiędzy
+                   doświadczeniem
+                   edukacyjnym
+                   a tradycyjnym
+                   ćwiczeniem
+                   matematycznym.
+                   Przywołanie zapisów
+                   podstawy programowej
+                   oraz materiałów IBE PIB.
+                   Zwrócenie szczególnej
+                   uwagi na zmianę roli
+                   nauczyciela – od osoby
+                   przekazującej wiedzę
+                   do organizatora procesu
+                   uczenia się i przewodnika
+                   wspierającego
+                   samodzielne
+                   odkrywanie zależności
+                   matematycznych.
+
+
+
+
+                                                                                          8
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Etapy                                           Metody
+warsztatów          Treści i działania          i formy pracy    Czas     Uwagi
+3. Dobre praktyki   Analiza przykładów          prezentacja      10 min   Warto
+wspierające         doświadczeń                 multimedialna,            odwoływać się
+projektowanie       edukacyjnych                analiza                   do codziennej
+doświadczeń         z matematyki. Rozmowa       przykładów,               praktyki
+edukacyjnych        o tym, jakie elementy       dyskusja                  nauczycieli
+                    wspierają głębokie                                    i pokazywać, że
+                    uczenie się matematyki:                               doświadczenia
+                    problemowość,                                         edukacyjne
+                    działanie, modelowanie,                               nie wymagają
+                    analiza danych, praca                                 rewolucji
+                    z błędem, współpraca,                                 organizacyjnej.
+                    argumentowanie,
+                    refleksja i wykorzystanie
+                    matematyki w praktyce.
+                    Omówienie przykładów
+                    działań, takich
+                    jak: wykonywanie
+                    pomiarów i planów
+                    przestrzeni, analiza
+                    danych i wykresów,
+                    projektowanie budżetu,
+                    badanie manipulacji
+                    wizualnej danych,
+                    gry strategiczne czy
+                    działania terenowe.
+                    Zwrócenie szczególnej
+                    uwagi na rolę
+                    pytań zadawanych
+                    przez nauczyciela,
+                    znaczenie atmosfery
+                    bezpieczeństwa
+                    poznawczego oraz
+                    procesu dochodzenia
+                    do rozwiązania zadań,
+                    a nie jedynie uzyskania
+                    poprawnego wyniku
+                    końcowego.
+
+
+
+
+                                                                                        9
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Etapy                                           Metody
+warsztatów         Treści i działania           i formy pracy   Czas    Uwagi
+4. Projektowanie   Uczestnicy w grupach         gallery walk,   20 min Warto zwrócić
+doświadczeń        projektują własne            dyskusja,              nauczycielom
+edukacyjnych       doświadczenie                praca                  uwagę na to,
+                   edukacyjne, zgodne           z tekstem              aby projektując
+                   z zapisami nowej             podstawy               doświadczenie,
+                   podstawy programowej         programowej,           pamiętali
+                   z matematyki. Każda          praca                  zwłaszcza
+                   grupa wybiera dział          w grupach              o trzech
+                   matematyki i opracowuje                             elementach:
+                   sytuację dydaktyczną,                               refleksji ucznia,
+                   w której uczeń aktywnie                             samodzielności
+                   działa, analizuje problem,                          działania oraz
+                   podejmuje decyzje                                   wykorzystania
+                   oraz wykorzystuje                                   matematyki
+                   matematykę                                          w realnym
+                   w praktyce. Uczestnicy                              kontekście.
+                   szkolenia określają:
+                   cel doświadczenia,
+                   rolę ucznia, rozwijane
+                   kompetencje, plan
+                   działań, wykorzystane
+                   narzędzia oraz sposób
+                   podsumowania i refleksji.
+                   Następnie prezentują
+                   swoje propozycje
+                   podczas gallery walk.
+                   Wspólna analiza
+                   pozwala zwrócić uwagę
+                   na różnicę pomiędzy
+                   doświadczeniem
+                   edukacyjnym
+                   a rozbudowanym
+                   ćwiczeniem lub
+                   projektem.
+
+
+
+
+                                                                                       10
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Przykład doświadczenia edukacyjnego dla klasy IV: „Od pomiaru do modelu –
+matematyka w skali”
+Uczniowie pracują w kilkuosobowych zespołach, w których wspólnie wybierają
+fragment przestrzeni szkolnej, np. salę lekcyjną, bibliotekę, boisko lub korytarz. Ich
+zadaniem jest wykonanie rzeczywistych pomiarów wybranego miejsca i zapisanie
+uzyskanych wyników. Następnie na tej podstawie przygotowują prosty model prze‑
+strzenny wybranego miejsca lub plan w odpowiednio dobranej skali.
+Uczniowie samodzielnie planują sposób działania, decydują o podziale ról w grupie,
+wybierają narzędzia pomiarowe, wykonują pomiary i zapisują wyniki. Następnie
+analizując zgromadzone dane, dokonują niezbędnych obliczeń związanych ze skalą
+i podejmują decyzje dotyczące sposobu przedstawienia rzeczywistości na planie.
+Efektem ich pracy jest przygotowany model matematyczny wybranego fragmentu
+przestrzeni oraz prezentacja sposobu jego wykonania.
+Szczególnie ważnym etapem pracy jest refleksja nad przebiegiem działania i uzy‑
+skanymi rezultatami. Uczniowie porównują wyniki swojej pracy, analizują dokładność
+pomiarów, zastanawiają się nad wpływem błędów pomiarowych na końcowy efekt
+oraz wyjaśniają, w jaki sposób matematyka pozwala opisywać i porządkować ota‑
+czającą nas rzeczywistość.
+W trakcie doświadczenia uczniowie rozwijają:
+ ●   umiejętność wykonywania i interpretowania pomiarów,
+ ●   rozumienie pojęcia skali jako sposobu modelowania rzeczywistości,
+ ●   dostrzeganie zależności między obiektem rzeczywistym a jego reprezentacją
+     matematyczną,
+ ●   planowanie i organizowanie własnej pracy,
+ ●   współpracę w grupie,
+ ●   argumentowanie i uzasadnianie przyjętych rozwiązań,
+ ●   sprawczość i odpowiedzialność za przebieg własnego procesu uczenia się.
+Podczas realizacji doświadczenia edukacyjnego nauczyciel może wykorzystać kartę
+obserwacji doświadczenia jako narzędzie wspierające monitorowanie procesu ucze‑
+nia się. Taka karta pozwala gromadzić dowody uczenia się uczniów, obserwować
+ich aktywność oraz dostrzegać postępy w zakresie nie tylko wiedzy matematycznej,
+ale również rozwijanych kompetencji i sprawczości. Należy też podkreślić, że karta
+obserwacji nie służy kontroli ani ocenianiu uczniów, lecz wspiera nauczyciela w roli
+organizatora i przewodnika procesu uczenia się.
+
+
+                                                                                    11
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+W zaproponowanym doświadczeniu „Od pomiaru do modelu – matematyka w skali”
+nauczyciel obserwuje kilka obszarów aktywności ucznia. Są to:
+ ●   planowanie i sprawczość – uczniowie samodzielnie wybierają obiekt do po‑
+     miaru, ustalają sposób działania oraz dzielą się rolami w zespole. Dzięki temu
+     rozwijają umiejętność organizowania pracy, podejmowania decyzji i brania
+     odpowiedzialności za realizację wspólnego zadania;
+ ●   rzetelność badawcza – nauczyciel zwraca uwagę na dokładność wykony‑
+     wanych pomiarów, sposób dokumentowania wyników oraz staranność gro‑
+     madzenia danych. Uczniowie uczą się, że jakość wniosków zależy od jakości
+     zgromadzonych informacji;
+ ●   modelowanie matematyczne – uczniowie uczą się rozumienia zależności
+     między rzeczywistym obiektem a jego reprezentacją matematyczną. Dobie‑
+     rają skalę, wykonują obliczenia oraz przenoszą rzeczywiste wymiary na plan
+     lub model;
+ ●   wykorzystanie narzędzi – uczniowie mogą korzystać zarówno z tradycyjnych
+     przyrządów pomiarowych, jak i z technologii cyfrowych. Nauczyciel obserwuje,
+     czy wykorzystywane narzędzia wspierają analizę problemu i pomagają osiąg‑
+     nąć cel doświadczenia;
+ ●   współpraca i komunikacja matematyczna – uczniowie uzgadniają sposób
+     działania, omawiają wyniki, negocjują rozwiązania i posługują się językiem
+     matematycznym do opisywania swoich działań;
+ ●   refleksja – najważniejszy element doświadczenia. To właśnie wtedy uczniowie
+     wyjaśniają zależności, analizują popełnione błędy, formułują wnioski i zasta‑
+     nawiają się, czego nauczyli się podczas wykonywania zadania. W tej części
+     doświadczenia nauczyciel może najpełniej zaobserwować rozwój rozumowania
+     matematycznego.
+Przed rozpoczęciem doświadczenia edukacyjnego uczniowie powinni wiedzieć, jaki
+jest jego cel oraz jakie działania i efekty będą świadczyły o jego osiągnięciu. Dzięki
+temu będą mogli świadomie uczestniczyć w procesie uczenia się i brać odpowie‑
+dzialność za własną pracę. Dlaczego jest to ważne? Otóż zapoznanie uczniów
+ze wskaźnikami osiągnięcia celu doświadczenia edukacyjnego:
+ ●   wspiera samodzielność i odpowiedzialność za własne uczenie się,
+ ●   wzmacnia poczucie sprawczości,
+ ●   pomaga planować i monitorować własne działania,
+
+
+                                                                                   12
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+  ●      ukierunkowuje uwagę na proces uczenia się,
+  ●      sprzyja refleksji nad własną pracą i jej efektami.
+Warto również zwrócić uwagę na tworzenie bezpiecznego środowiska uczenia
+się, w którym błąd jest traktowany jako naturalny i wartościowy element procesu
+poznawczego. Jeżeli wykonany przez uczniów plan nie mieści się na kartce lub
+uczniowie popełnią błąd w obliczeniach, to jest to okazja do analizy, refleksji i po‑
+nownego poszukiwania rozwiązania. Dzięki temu uczniowie rozwijają sprawczość,
+wytrwałość oraz odporność poznawczą. W doświadczeniach edukacyjnych błąd
+dostarcza informacji o sposobie myślenia ucznia i wspiera proces dochodzenia
+do zrozumienia zależności oraz pojęć matematycznych.
+
+
+Przykład karty obserwacji doświadczenia edukacyjnego (dla nauczyciela)
+
+
+Tytuł doświadczenia: Od pomiaru do modelu – matematyka w skali
+Klasa: �������������������������������������������������������������������������������������������������������������������������������������������������
+Grupa/uczeń: ���������������������������������������������������������������������������������������������������������������������������������
+
+ Obszar
+ obserwacji                    Wskaźniki (Co robi uczeń?)                                                                Uwagi
+ Planowanie                    Samodzielnie wybiera obiekt do pomiaru
+ i sprawczość                  (np. sala, fragment boiska). Ustala role w zespole
+                               (mierzący, notujący, projektant).
+ Rzetelność                    Dba o dokładność pomiarów. Dokumentuje wyniki
+ badawcza                      w sposób czytelny (tabela, szkic sytuacyjny).
+ Modelowanie                   Świadomie dobiera skalę. Potrafi przeliczyć
+ matematyczne                  wymiary rzeczywiste na wymiary w modelu lub
+                               planie.
+ Wykorzystanie                 Celowo używa przyrządów pomiarowych lub
+ narzędzi                      aplikacji cyfrowych (np. GeoGebra, kalkulator)
+                               jako narzędzi analizy.
+ Współpraca                    Komunikuje się z grupą, negocjuje rozwiązania
+ i język                       i używa poprawnej terminologii matematycznej
+                               (np. skala, proporcja).
+ Faza refleksji                Potrafi wyjaśnić zależność między rzeczywistym
+                               obiektem a jego modelem. Wyciąga wnioski
+                               z błędów pomiarowych.
+
+
+
+
+                                                                                                                                                      13
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Przykład wskaźników osiągnięcia celu doświadczenia edukacyjnego (do prze‑
+kazania uczniom przed rozpoczęciem doświadczenia, aby budować ich autonomię
+i poczucie celu)
+
+
+Temat: Tworzymy plan naszej klasy/boiska w skali
+
+
+Wskaźniki osiągnięcia celu doświadczenia edukacyjnego:
+ 1.   Współpracuję w grupie – znam swoją rolę w zespole i aktywnie uczestniczę
+      w planowaniu oraz realizacji działań związanych z pomiarem i opracowaniem
+      wyników.
+ 2.   Wykonuję i dokumentuję pomiary – dokonuję pomiarów wybranych obiektów
+      z odpowiednią dokładnością oraz zapisuję wyniki w czytelny i uporządkowany
+      sposób.
+ 3.   Wykorzystuję skalę do tworzenia modelu – dobieram odpowiednią skalę i po‑
+      prawnie przeliczam wymiary rzeczywiste na wymiary planu lub modelu.
+ 4.   Wykorzystuję odpowiednie narzędzia – dobieram i wykorzystuję przyrządy
+      pomiarowe oraz narzędzia cyfrowe, które pomagają mi wykonać pomiary,
+      sprawdzać obliczenia i prezentować wyniki.
+ 5.   Analizuję i wyciągam wnioski – wyjaśniam zależność między rzeczywistym
+      obiektem a jego modelem oraz potrafię wskazać trudności napotkane podczas
+      pracy i sposoby ich rozwiązania.
+
+
+Przykład doświadczenia edukacyjnego dla klasy VII
+Uczniowie indywidualnie lub w zespołach analizują wpływ sposobu prezentowania
+danych na ich interpretację. Korzystając z danych pochodzących z mediów, Internetu
+lub samodzielnie zgromadzonych informacji, przygotowują kilka różnych wykresów
+przedstawiających ten sam zestaw danych. Modyfikują skalę osi, dobierają różne
+typy wykresów oraz zmieniają sposób prezentacji informacji.
+Następnie uczniowie porównują przygotowane wizualizacje i analizują, w jaki sposób
+pozornie niewielkie zmiany wpływają na odbiór danych przez odbiorcę. Poszukują
+odpowiedzi na pytania: „Czy wszystkie wykresy przedstawiają tę samą informację?”,
+„Dlaczego niektóre wykresy wydają się bardziej przekonujące od innych?”, „W jaki
+sposób można świadomie lub nieświadomie manipulować interpretacją danych?”.
+
+
+
+
+                                                                                14
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+W końcowej części doświadczenia uczniowie przygotowują prezentację swoich
+obserwacji, formułują wnioski oraz oceniają wiarygodność różnych sposobów pre‑
+zentowania informacji.
+W trakcie doświadczenia uczniowie rozwijają:
+ ●   umiejętność analizowania i interpretowania danych,
+ ●   krytyczne myślenie oraz ocenę wiarygodności informacji,
+ ●   umiejętność dostrzegania manipulacji wizualnej i błędów interpretacyjnych,
+ ●   umiejętność argumentowania i formułowania wniosków opartych na danych,
+ ●   kompetencje cyfrowe związane z tworzeniem i analizowaniem wykresów,
+ ●   odpowiedzialność za sposób prezentowania informacji,
+ ●   świadome korzystanie z danych i mediów.
+Powyższe przykłady opisują sytuacje, w których uczeń nie jest biernym odbiorcą
+wiedzy ani wykonawcą poleceń nauczyciela, lecz staje się aktywnym uczestnikiem
+procesu uczenia się. Obserwuje, bada, planuje, współpracuje, podejmuje decyzje,
+analizuje dane, formułuje wnioski oraz uzasadnia własne rozwiązania, wykorzystując
+matematykę do rozumienia rzeczywistości.
+
+
+
+2.3. Sprawność rachunkowa w procesie uczenia się
+      matematyki (warsztaty)
+Czas realizacji: 60 min
+Potrzebne materiały: pionowe tablice suchościeralne, prezentacja multimedialna
+i sprzęt do jej pokazania, kartki papieru lub notatniki oraz długopisy dla uczestników
+Konspekt: Ta część szkolenia ma formę warsztatów przebiegających w czterech
+etapach, scharakteryzowanych w tabeli 2.
+
+
+
+
+                                                                                    15
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Tabela 2. Charakterystyka warsztatów poświęconych sprawności rachunkowej
+Etapy                                    Metody
+warsztatów       Treści i działania      i formy pracy     Czas     Uwagi
+1. Elementy      Prezentacja metody      „rozmowy          15 min   Warto zwrócić
+myślenia         „rozmowy o liczeniu”.   o liczeniu” –              uwagę na
+matematycznego   Uczestnicy warsztatów   metoda                     wszystkie
+podczas          najpierw występują      budująca                   elementy
+budowania        w roli uczniów. Potem   umiejętności               metody i ich
+sprawności       dyskutują o kolejnych   komunikacji                rolę w osiąganiu
+rachunkowej      krokach stosowania      i tworzenia                zamierzonego
+                 tej metody, a na        własnych                   celu.
+                 koniec niektórzy        strategii
+                 z nich próbują          rozwiązania
+                 przeprowadzić           problemu
+                 ją z pozostałymi
+                 uczestnikami.
+                 Omówienie tych
+                 wymagań podstawy
+                 programowej, które
+                 mogą być realizowane
+                 za pomocą tej metody.
+2. Sprawność     Dyskusja o celach       „rozmowy          20 min   Podczas
+rachunkowa       uczenia algorytmów      o liczeniu” do             pokazywania
+a algorytmy      działań pisemnych       poszukiwania               innych niż
+działań          i pokazanie ich         innych niż                 tradycyjne
+pisemnych        miejsca w podstawie     algorytmy                  algorytmów
+                 programowej.            sposobów                   działań należy
+                 Przykłady innych        liczenia, praca            zadbać o to,
+                 niż tradycyjne          w mniejszych               by uczestnicy
+                 algorytmów              grupach                    przećwiczyli
+                 mnożenia (metoda                                   nowe sposoby.
+                 indyjska) i dzielenia                              Jeśli w grupie
+                 (metoda przystanku                                 są nauczyciele,
+                 autobusowego).                                     którzy znają
+                 Rachunki bez                                       niestandardowe
+                 algorytmów, ale                                    algorytmy, warto
+                 z zapisem obliczeń                                 ich zachęcić
+                 pośrednich –                                       do podzielenia
+                 poszukiwanie różnych                               się swoimi
+                 strategii.                                         doświadczeniami.
+
+
+
+
+                                                                                       16
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Etapy                                       Metody
+warsztatów         Treści i działania       i formy pracy    Czas     Uwagi
+3. Stopień         Przykłady zapisów        dyskusja         10 min   Warto odnieść
+złożoności         podstawy                 w mniejszych              prezentowane
+obliczeń opisany   programowej              grupach                   przykłady
+w podstawie        wprowadzających          i zebranie                zapisów
+programowej        ograniczenia             wspólnych                 podstawy
+                   na wymaganą              wniosków                  programowej
+                   złożoność ćwiczeń                                  do praktyki
+                   rachunkowych.                                      aktualnego
+                                                                      egzaminu
+                                                                      ósmoklasisty.
+4. Rozumienie      Na przykładzie zadania   praca            15 min   Ważna jest dobra
+instrumentalne     o odgadywaniu liczby     w mniejszych              organizacja
+i rozumienie       na podstawie reszt       grupach,                  pracy grup nad
+relacyjne          z jej dzielenia przez    dobrze jest               zadaniami.
+a sprawność        wybrane liczby oraz      wykorzystać
+rachunkowa         zadań z okienkami        pionowe
+                   uczestnicy szkolenia     tablice
+                   doświadczają             suchościeralne
+                   relacyjnego rozumienia
+                   pojęcia dzielenia
+                   z resztą i własności
+                   działań.
+                   Dyskusja nad
+                   interpretacją
+                   zapisów podstawy
+                   programowej
+                   w związku z wymogiem
+                   nauczania także
+                   relacyjnego rozumienia
+                   zagadnień.
+
+
+Zasady pracy metodą rozmów o liczeniu
+ 1.   Uczniowie siedzą swobodnie przed tablicą – ławki należy ustawić za nimi,
+      by nie przeszkadzały w komunikacji.
+ 2.   Nauczyciel informuje uczniów o podstawowych zasadach ich pracy:
+      – „Waszym zadaniem będzie znalezienie wyniku podanego działania oraz
+         wymyślenie co najmniej jednego sposobu rozwiązania tego działania”,
+
+
+                                                                                      17
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      – „Liczbę znalezionych sposobów obliczeń zasygnalizujcie, pokazując odpo‑
+         wiednią liczbę palców”,
+      – „Gdy o to poproszę, opowiecie, jak rozwiązaliście zadanie”.
+ 3.   Nauczyciel zapisuje przykład działania w lewym górnym rogu tablicy tak,
+      by każdy uczeń dobrze go widział – reszta tablicy potrzebna będzie do za‑
+      pisywania rozwiązań uczniów. Następnie prosi uczniów o wymyślenie kilku
+      sposobów obliczeń.
+ 4.   Uczniowie zastanawiają się nad sposobami wykonania zadania (co najmniej
+      1–3 min, w zależności od trudności przykładu).
+ 5.   Nauczyciel zbiera od uczniów otrzymane wyniki i wszystkie, także błędne, za‑
+      pisuje na tablicy, na razie bez komentarza.
+ 6.   Wybrani uczniowie pokazują swój sposób obliczeń. Nauczyciel zaczyna od tych,
+      którzy znaleźli tylko jeden sposób rozwiązania zadania (liczbę znalezionych
+      sposobów wskazuje liczba pokazanych przez uczniów palców).
+ 7.   Rozwiązania uczniów nauczyciel zapisuje na tablicy, niczego nie podpowiada‑
+      jąc. Uczeń dyktuje, jak liczył, a nauczyciel prosi go o wyjaśnienia tylko wtedy,
+      gdy nie wie, jak zapisać jego sposób liczenia.
+ 8.   Wszystkie sposoby cały czas są widoczne dla uczniów – żaden nie jest usu‑
+      wany przed końcem pracy. Uczniowie w trakcie pracy sami ustalają, który
+      sposób jest błędny.
+
+
+
+2.4. Myślenie matematyczne – dobre praktyki wspierające
+     rozumowanie, argumentowanie i samodzielne
+     dochodzenie do wniosków (warsztaty)
+Czas realizacji: 60 min
+Potrzebne materiały: prezentacja multimedialna i sprzęt do jej pokazania, tablica
+do ścierania i flamastry, kartki A4 z wydrukowanymi zdaniami do zadania proble‑
+mowego (zestaw dla każdej grupy)
+Konspekt: Ta część szkolenia ma formę warsztatów przebiegających w czterech
+etapach, scharakteryzowanych w tabeli 3.
+
+
+
+
+                                                                                   18
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Tabela 3. Charakterystyka warsztatów poświęconych dobrym praktykom wspie-
+rającym myślenie matematyczne
+                                                          Metody i formy
+ Etapy warsztatów       Treści i działania                pracy                 Czas
+ 1. Zadanie             Prowadzący rozpoczyna             metoda myślącej       20 min
+ problemowe jako        tę część od zaproszenia           klasy, burza
+ punkt wyjścia do       uczestników do tablicy –          mózgów,
+ rozumowania            metoda myślącej klasy.            praca grupowa
+                        Symulacja fragmentu lekcji
+                        matematyki w klasie 4 i 7.
+ 2. Wprowadzenie:       Rozmowa o tym, czym jest          praca prezentacją     10 min
+ Czym jest myślenie     myślenie matematyczne oraz        multimedialną,
+ matematyczne?          jakie działania nauczyciela       dyskusja
+                        wspierają rozumowanie
+                        i samodzielność uczniów. Błąd
+                        jako punkt wyjścia do myślenia.
+ 3. Dobre praktyki      Przykłady pomysłów                praca z prezentacją   10 min
+ wspierające myślenie   na rozwijanie myślenia            multimedialną
+ matematyczne           matematycznego, zwłaszcza
+                        wspierające rozumowanie,
+                        argumentowanie i samodzielne
+                        dochodzenie do wniosków.
+                        Odwołanie do kompetencji
+                        fundamentalnych,
+                        przekrojowych oraz
+                        sprawczości – nieodłącznych
+                        w pracy z zadaniami
+                        problemowymi.
+ 4. Projektowanie       Zaproszenie uczestników do        gallery walk,         20 min
+ zadań                  przygotowania propozycji          praca w grupach
+                        zadania wspierającego             z tekstem podstawy
+                        rozumowanie i argumentację        programowej
+                        oraz własny sposób
+                        rozwiązania.
+
+
+Zadania na początek – klasa IV
+Temat: Dzielniki, wielokrotności, liczby pierwsze i złożone
+Zadanie na początek: W naszej klasie jest 24 uczniów. Nauczyciel chce podzielić
+ich na równe grupy. Na ile sposobów może to zrobić?
+
+
+
+                                                                                       19
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Uczniowie podają propozycje – nauczyciel zapisuje przykład.
+Pytania nauczyciela do burzy mózgów: „Co znaczy sformułowane równe grupy?”,
+„Czy zawsze da się to zrobić?”.
+Nauczyciel dzieli uczniów losowo na grupy 2- lub 3-osobowe (np. za pomocą kart
+z talii kart) i prosi, aby uczniowie spróbowali wypisać wszystkie możliwości podziału
+24-osobowej na równe grupy.
+
+
+Rozszerzenia zadania na początek:
+Nauczyciel prosi, aby uczniowie w zespołach sprawdzili, na ile sposobów można
+podzielić na równe grupy klasę złożoną z:
+ ●    42 uczniów,
+ ●    25 uczniów,
+ ●    23 uczniów.
+Nauczyciel monitoruje przebieg pracy, podaje kolejne rozszerzenia, pyta uczniów:
+„Skąd wiesz?”, „Czy jesteś pewien/pewna, że to już wszystkie możliwości?”, „A co
+z liczbą 23?”.
+Podsumowanie: Nauczyciel zaprasza uczniów do dyskusji i zadaje pytania: „Która
+liczba ma więcej sposobów podziałów – 24 czy 23?”, „Dlaczego?”, „Czy są liczby,
+które mają tylko jeden sposób podziału?”.
+Komentarz: Nauczyciel informuje uczniów, że takie wprowadzenie potrzebne było
+do zrozumienia nowych pojęć, którymi są dzielniki, wielokrotności, liczby pierwsze
+i złożone. W dalszej części lekcji uczniowie pracują indywidualnie.
+
+
+Zadania na początek – klasa VII
+Temat: Pola i obwody figur płaskich
+Zadanie na początek: Pogrupuj poniższe zdania w kategorie: ZAWSZE, CZASEM,
+NIGDY i uzasadnij swój wybór.
+Przykładowe zdania do pogrupowania:
+ 1.   Figura o większym obwodzie zawsze ma większe pole.
+ 2.   Dwa prostokąty mogą mieć taki sam obwód i różne pola.
+ 3.   Zwiększenie obwodu zawsze zwiększa pole.
+ 4.   Dwa różne trójkąty mogą mieć takie samo pole.
+ 5.   Wszystkie figury o tym samym polu mają taki sam obwód.
+ 6.   Dwie różne figury o tym samym obwodzie mają różne pola.
+
+
+                                                                                  20
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Komentarz: Nauczyciel wyjaśnia uczniom, że takie zadania rozwijają myślenie ma‑
+tematyczne, ponieważ wymagają analizowania zależności, formułowania hipotez
+oraz szukania przykładów i kontrprzykładów, a nie tylko wykonywania obliczeń.
+Uczniowie uczą się uzasadniać swoje zdanie, dostrzegać wyjątki i rozumieć, że je‑
+den kontrprzykład może obalić błędne twierdzenie. Takie zadania wspierają także
+dyskusję i argumentowanie matematyczne.
+
+
+Zadania na początek – przykłady dobrych praktyk
+Klasa IV
+Temat: Pole prostokąta i kwadratu
+Zadanie na początek: Chcemy w naszej klasie ułożyć dywan w kształcie prosto‑
+kąta złożonego z 36 kwadratów o boku 1 x 1. Na ile sposobów możemy to zrobić?
+
+
+Klasa V
+Temat: Ułamki dziesiętne, porównywanie liczb
+Zadanie na początek: W sklepie są dwie promocje:
+ 1.     jeden sok kosztuje 6 zł, ale drugi jest za pół ceny,
+ 2.     trzy soki kosztują razem 15 zł.
+Która oferta bardziej się opłaca?
+
+
+Klasa VI
+Temat: Prędkość, droga, czas
+Zadanie na początek: Pan Tomek przejechał samochodem trasę długości 225 km
+w czasie 3 godzin, zachowując stałe tempo jazdy. Pani Maria jechała 1 godzinę
+30 minut ze stałą prędkością i przebyła drogę 112,5 km. Czy średnia prędkość jazdy
+pana Tomka była większa od średniej prędkości jazdy pani Marii? Wybierz odpo‑
+wiedź „Tak” lub „Nie” i jej uzasadnienie spośród A–C.
+
+
+                    A.   pan Tomek pokonał 2 razy dłuższą drogę.
+ Tak,
+         ponieważ   B.   czas jazdy pani Marii był 2 razy krótszy.
+ Nie,
+                    C.   każde z nich pokonało średnio taką samą drogę w czasie 1 godziny.
+
+
+
+
+                                                                                         21
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Klasa VII
+Temat: Liczby wymierne
+Zadanie na początek: Pewna liczba spełnia warunki:
+ ●    jest większa od (–2),
+                       3
+ ●    jest mniejsza od 2 ,
+                           1
+ ●    po dodaniu do niej 2 otrzymujemy liczbę dodatnią,
+ ●    po pomnożeniu jej przez (–1) otrzymujemy liczbę mniejszą od 1.
+Polecenia:
+ 1.   Znajdź przykład liczby spełniającej każdy z podanych warunków.
+                 3
+ 2.   Czy liczba 4 spełnia powyższe warunki? Uzasadnij odpowiedź.
+ 3.   Znajdź inne trzy liczby spełniające wszystkie warunki jednocześnie.
+
+
+Klasa VIII
+Temat: Prawdopodobieństwo zdarzenia losowego
+Zadanie na początek: W czasie przerwy uczniowie grają w dwie różne gry:
+ ●    gra A: rzucasz jedną kostką sześcienną. Wygrywasz, jeśli wypadnie liczba
+      większa niż 4;
+ ●    gra B: rzucasz dwiema kostkami sześciennymi. Wygrywasz, jeśli suma oczek
+      wynosi co najmniej 10.
+W której grze masz większą szansę na wygraną? Uzasadnij swoją odpowiedź.
+
+
+Błąd jako punkt wyjścia do myślenia matematycznego
+Błąd w matematyce pełni ważną funkcję diagnostyczną – ujawnia trudności ucznia
+i jego błędne schematy myślenia. Sprzyja głębszemu rozumieniu, uczy krytycznego
+myślenia oraz rozwija umiejętność uzasadniania. Wzmacnia samodzielność ucznia
+(sprawczość), pokazuje różnorodne strategie rozwiązania zadania oraz buduje bez‑
+pieczne środowisko uczenia się, co zmniejsza lęk przed matematyką.
+Kluczowe jest tworzenie sytuacji edukacyjnych, które dają uczniom przestrzeń do po‑
+pełniania błędów i stopniowego pozbywania się strachu przed nimi. Błąd jest bowiem
+nieodłącznym etapem procesu uczenia się i rozwoju myślenia matematycznego.
+
+
+
+
+                                                                                 22
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+3. Sposoby realizacji efektów uczenia się
+   wspierające kompetencje fundamentalne,
+   przekrojowe i sprawczość
+Kompetencje fundamentalne stanowią podstawę uczenia się i funkcjonowania ucznia
+w różnych sytuacjach edukacyjnych i życiowych. W nauczaniu matematyki obejmują
+przede wszystkim rozumowanie matematyczne, rozwiązywanie problemów, spraw‑
+ność rachunkową, logiczne myślenie oraz umiejętność wykorzystywania wiedzy
+w praktyce. Aby pomóc uczniom w rozwijaniu tych kompetencji, należy stwarzać
+okazje do samodzielnego poszukiwania różnych sposobów rozwiązania zadania,
+możliwości porównywania różnych strategii rozwiązań i uzasadniania swojego
+rozumowania. Takie działania rozwijają logiczne myślenie, krytyczne analizowanie
+informacji oraz poczucie sprawczości. Równie ważnym zadaniem nauczyciela jest
+planowanie takich działań, aby ukazywać matematykę w sytuacjach praktycznych.
+Poprzez analizowanie danych, interpretowanie wykresów, planowanie wydatków czy
+obliczenia związane z codziennymi sytuacjami możemy pomóc uczniom dostrze‑
+gać praktyczne znaczenie matematyki i rozwijać umiejętność stosowania wiedzy
+w życiu codziennym.
+Kompetencje przekrojowe odnoszą się natomiast do umiejętności uniwersalnych,
+rozwijanych we wszystkich obszarach edukacji, takich jak współpraca, komunika‑
+cja, krytyczne myślenie, kreatywność czy samodzielne uczenie się. Należy podczas
+zajęć uwzględniać dyskusję oraz pracę w grupach nad zadaniami otwartymi, wy‑
+magającymi wspólnego planowania rozwiązania problemu, podziału ról oraz po‑
+dejmowania decyzji dotyczących sposobu pracy. Sprzyja to rozwijaniu współpracy,
+odpowiedzialności i umiejętności organizacji pracy, a także prezentowania własnych
+rozwiązań, zadawania pytań i argumentowania swojego stanowiska. Dzięki temu
+uczniowie rozwijają kompetencje komunikacyjne, uczą się współpracy i świadomego
+formułowania wniosków.
+Istotnym elementem w edukacji jest również sprawczość ucznia, rozumiana jako
+poczucie wpływu na własny proces uczenia się, umiejętność podejmowania decyzji,
+wyboru strategii działania oraz odpowiedzialność za własny rozwój. W tym obszarze
+szczególnie ważną rolę odgrywa praca z błędem, ponieważ staje się ona źród‑
+łem informacji o sposobie myślenia ucznia i etapach dochodzenia do rozwiązania.
+
+
+
+                                                                                23
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Analizowanie błędów pomaga uczniom lepiej rozumieć własne trudności, rozwija
+umiejętność wyciągania wniosków oraz buduje odpowiedzialność za własny proces
+uczenia się. Tworzenie atmosfery, w której błąd jest traktowany jako naturalny ele‑
+ment nauki, wzmacnia poczucie sprawczości uczniów, zachęca do podejmowania
+prób, samodzielnego poszukiwania rozwiązań i rozwijania wytrwałości w pokony‑
+waniu trudności.
+Lekcje matematyki stwarzają wiele możliwości rozwijania tych kompetencji poprzez
+stosowanie metod aktywizujących, pracy problemowej, dyskusji matematycznych
+oraz zadań wymagających samodzielnego poszukiwania rozwiązań. Ważne jest
+tworzenie sytuacji edukacyjnych, w których uczniowie mogą współpracować, argu‑
+mentować swoje rozwiązania, analizować błędy i podejmować decyzje dotyczące
+sposobu pracy. Wspieraniu sprawczości sprzyja także dawanie uczniom możliwości
+wyboru metod działania, zachęcanie do formułowania własnych pytań oraz budo‑
+wanie atmosfery sprzyjającej aktywności i odpowiedzialności za proces uczenia się.
+
+
+
+
+4. Podsumowanie
+Zmiany w podstawie programowej matematyki nie sprowadzają się jedynie do mo‑
+dyfikacji treści nauczania. Ich istotą jest zmiana sposobu postrzegania procesu
+nauczania i uczenia się matematyki oraz roli, jaką odgrywają w nim uczeń i na‑
+uczyciel. Uczeń staje się aktywnym uczestnikiem procesu uczenia się – zdobywa
+wiedzę poprzez działanie, rozwiązywanie problemów, współpracę, analizowanie
+informacji i wykorzystywanie matematyki do rozumienia otaczającej rzeczywisto‑
+ści. Rolą nauczyciela jest natomiast projektowanie sytuacji edukacyjnych, które
+wspierają rozwój wiedzy, kompetencji i sprawczości uczniów, a także tworzą
+warunki do samodzielnego myślenia, argumentowania i odkrywania zależności
+matematycznych.
+Przedstawione w niniejszym poradniku zagadnienia – doświadczenia edukacyjne,
+sprawność rachunkowa, myślenie matematyczne oraz sposoby rozwijania kompeten‑
+cji fundamentalnych, przekrojowych i sprawczości – tworzą spójną wizję nauczania
+matematyki zgodną z założeniami nowej podstawy programowej. Poszczególne
+elementy nie funkcjonują niezależnie od siebie. Sprawność rachunkowa stanowi
+narzędzie wspierające rozwiązywanie problemów, myślenie matematyczne pozwala
+
+
+                                                                                 24
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+rozumieć zależności i uzasadniać rozwiązania, a doświadczenia edukacyjne tworzą
+warunki do wykorzystywania matematyki jako narzędzia poznawania i rozumienia
+świata. Wszystkie te działania wspólnie wspierają rozwój ucznia jako osoby samo‑
+dzielnej, odpowiedzialnej i świadomie uczestniczącej w procesie uczenia się.
+Warto podkreślić, że nowa podstawa programowa nie wymaga od nauczycieli
+porzucenia dotychczasowych doświadczeń i wypracowanych metod pracy. Prze‑
+ciwnie – wiele działań rekomendowanych w nowych zapisach od lat funkcjonuje
+w praktyce szkolnej. Nowa podstawa programowa pozwala spojrzeć na nie z szer‑
+szej perspektywy, uporządkować je oraz świadomie powiązać z rozwijaniem wiedzy,
+kompetencji i sprawczości uczniów. Dzięki temu proponowane zmiany nie powinny
+być postrzegane jako dodatkowy obowiązek, lecz jako naturalny kierunek rozwoju
+edukacji matematycznej.
+Mamy nadzieję, że przygotowane materiały staną się wsparciem w prowadzeniu
+szkoleń dla nauczycieli matematyki oraz pomogą budować wspólne rozumienie
+założeń nowej podstawy programowej. Najważniejszym celem wszystkich podejmo‑
+wanych działań pozostaje bowiem tworzenie takich sytuacji edukacyjnych, w których
+uczniowie nie tylko zdobywają wiedzę matematyczną, ale też uczą się myśleć, ro‑
+zumować, współpracować, podejmować decyzje i odpowiedzialnie wykorzystywać
+matematykę do opisywania oraz interpretowania świata.
+
+
+
+Autorzy poradnika:
+
+Katarzyna Rylska – nauczycielka matematyki z ponad 14-letnim doświadczeniem
+w pracy w Szkole Podstawowej nr 314 im. Przyjaciół Ziemi w Warszawie. Od 10 lat
+współpracuje ze Szkołą Edukacji, gdzie pełni funkcję mentorki studentów i wspie‑
+ra absolwentów na początku ich drogi zawodowej. Obecnie uczestniczy również
+w kształceniu nauczycieli w ramach studiów podyplomowych Szkoły Mistrzów Edu‑
+kacji. Jest współautorką nowej podstawy programowej z matematyki. W swojej pracy
+wykorzystuje innowacyjną metodę „myślącej klasy” według Petera Liljedahla, którą
+popularyzuje, prowadząc szkolenia dla nauczycieli. Szczególną wagę przywiązuje
+do tworzenia środowiska sprzyjającego uczeniu się na błędach oraz rozwijaniu
+u uczniów umiejętności samodzielnego pokonywania trudności.
+
+
+
+
+                                                                               25
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Agata Markowicz – dyplomowana nauczycielka matematyki w szkole podstawowej
+i ponadpodstawowej, egzaminatorka egzaminu ósmoklasisty, współautorka nowej
+podstawy programowej z matematyki dla klas IV–VIII oraz materiałów metodycz‑
+nych. Współpracuje z uczelniami i szkołami wyższymi oraz ośrodkami doskona‑
+lenia zawodowego nauczycieli w zakresie zajęć dla studentów i nauczycieli. Jest
+autorką i współautorką wielu publikacji oświatowych oraz medycznych. Dzieli się
+swoim doświadczeniem z innymi nauczycielami na profilu internetowym: Matema‑
+tyka u Sienkiewicza oraz podczas szkoleń i warsztatów dla nauczycieli matematyki.
+Szczególną uwagę poświęca sposobom budowania rozumienia matematyki, pracy
+opartej na doświadczeniach edukacyjnych oraz rozwijaniu myślenia matematycz‑
+nego uczniów.
+
+
+Marcin Karpiński – ukończył matematykę na Uniwersytecie Gdańskim i pracował
+na tej uczelni w Zakładzie Dydaktyki Matematyki. Był nauczycielem matematyki,
+w Instytucie Badań Edukacyjnych prowadził badania dotyczące nauczania ma‑
+tematyki w Polsce. Był członkiem polskich zespołów międzynarodowych badań,
+takich jak PISA, TIMSS i PIAAC, w których badane są umiejętności matematyczne.
+Był redaktorem naczelnym czasopisma „Matematyka w Szkole”. Jest współauto‑
+rem podręczników do nauczania matematyki. Pracuje w Szkole Edukacji Polsko­
+‑Amerykańskiej Fundacji Wolności i Uniwersytetu Warszawskiego. Jest współautorem
+nowej podstawy programowej z matematyki.
+
+
+
+
+                                                                               26
+Reforma26. Kompas Jutra
+Podstawa programowa kształcenia ogólnego
+II etap edukacyjny (klasy IV–VIII) – matematyka
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ROZPORZĄDZENIE MINISTRA EDUKACJI1)
+z dnia 11 marca 2026 r.
+w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy
+programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów
+z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym
+
+
+Na podstawie art. 47 ust. 1 pkt 1 lit. a i b ustawy z dnia 14 grudnia 2016 r. – Prawo
+oświatowe (Dz. U. z 2025 r. poz. 1043, 1160 i 1837 oraz z 2026 r. poz. 187 i 203) za‑
+rządza się, co następuje:
+§ 1. Określa się podstawę programową:
+     1)   wychowania przedszkolnego dla przedszkoli, oddziałów przedszkolnych w szko‑
+          łach podstawowych oraz innych form wychowania przedszkolnego, stanowiącą
+          załącznik nr 1 do rozporządzenia;
+     2) kształcenia ogólnego dla:
+          a) szkoły podstawowej, stanowiącą załącznik nr 2 do rozporządzenia,
+          b) szkoły podstawowej – dla uczniów z niepełnosprawnością intelektualną
+             w stopniu umiarkowanym lub znacznym, stanowiącą załącznik nr 3 do
+             rozporządzenia.
+§ 2. Podstawę programową wychowania przedszkolnego dla przedszkoli, oddziałów
+przedszkolnych w szkołach podstawowych oraz innych form wychowania przed‑
+szkolnego, określoną w załączniku nr 1 do rozporządzenia, stosuje się, począwszy
+od roku szkolnego 2026/2027.
+§ 3. Podstawę programową wychowania przedszkolnego dla przedszkoli, oddziałów
+przedszkolnych w szkołach podstawowych oraz innych form wychowania przedszkol‑
+nego, określoną w załączniku nr 1 do rozporządzenia, stosuje się także do prowadzenia
+wychowania przedszkolnego w ośrodkach umożliwiających dzieciom z niepełnospraw‑
+nościami sprzężonymi, z których jedną z niepełnosprawności jest niepełnosprawność
+intelektualna, realizację obowiązku rocznego przygotowania przedszkolnego.
+§ 4. 1. Podstawę programową kształcenia ogólnego dla szkoły podstawowej, okre‑
+śloną w załączniku nr 2 do rozporządzenia, stosuje się, począwszy od:
+     1)   roku szkolnego 2026/2027 w klasach I i IV szkoły podstawowej, a w latach
+          następnych również w kolejnych klasach szkoły podstawowej;
+
+ Minister Edukacji kieruje działem administracji rządowej – oświata i wychowanie, na podstawie § 1 ust. 2 rozporządzenia Pre‑
+1)
+
+zesa Rady Ministrów z dnia 18 grudnia 2023 r. w sprawie szczegółowego zakresu działania Ministra Edukacji (Dz. U. poz. 2717).
+
+
+
+
+                                                                                                                          28
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+     2) roku szkolnego 2027/2028 w klasie VIII szkoły podstawowej w zakresie przed‑
+          miotu edukacja dla bezpieczeństwa;
+     3) roku szkolnego 2029/2030 w semestrze I klasy VII szkoły podstawowej dla
+          dorosłych, w którym kształcenie rozpoczyna się z dniem 1 września 2029 r.
+          lub z dniem 1 lutego 2030 r., a w latach następnych także w kolejnej klasie
+          i semestrach szkoły podstawowej dla dorosłych.
+2. Dotychczasową podstawę programową kształcenia ogólnego dla szkół podsta‑
+wowych, określoną w załączniku nr 2 do rozporządzenia Ministra Edukacji Narodowej
+z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkol‑
+nego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej,
+w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym
+lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia
+ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólne‑
+go dla szkoły policealnej (Dz. U. poz. 356, z późn. zm.2)), stosuje się w roku szkolnym:
+     1)   2026/2027 w klasach II, III i V–VIII szkoły podstawowej,
+     2) 2027/2028 w klasach III i VI–VIII szkoły podstawowej,
+     3) 2028/2029 w klasach VII i VIII szkoły podstawowej,
+     4) 2029/2030 w:
+          a) semestrze II klasy VII szkoły podstawowej dla dorosłych, w którym kształ‑
+             cenie rozpoczyna się z dniem 1 lutego 2029 r.,
+          b) klasie VIII szkoły podstawowej, w tym szkoły podstawowej dla dorosłych,
+     5) 2030/2031 w semestrze II klasy VIII szkoły podstawowej dla dorosłych, w któ‑
+          rym kształcenie rozpoczyna się z dniem 1 lutego 2030 r.
+– z tym że w latach szkolnych 2027/2028–2029/2030 w klasie VIII szkoły podstawowej
+realizuje się podstawę programową kształcenia ogólnego dla szkoły podstawowej
+w zakresie przedmiotu edukacja dla bezpieczeństwa, o której mowa w ust. 1 pkt 2.
+§ 5. Podstawę programową kształcenia ogólnego dla uczniów z niepełnospraw‑
+nością intelektualną w stopniu umiarkowanym lub znacznym w szkole podstawowej,
+określoną w załączniku nr 3 do rozporządzenia, stosuje się, począwszy od roku
+szkolnego 2026/2027.
+
+
+
+
+2)
+   Zmiany wymienionego rozporządzenia zostały ogłoszone w Dz. U. z 2018 r. poz. 1679, z 2021 r. poz. 1533, z 2022 r. poz. 609
+i 1717, z 2023 r. poz. 312 i 1759, z 2024 r. poz. 996 oraz z 2025 r. poz. 378 i 1052.
+
+
+
+
+                                                                                                                          29
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+§ 6. Traci moc rozporządzenie Ministra Edukacji Narodowej z dnia 14 lutego 2017 r.
+w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy
+programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów
+z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształ‑
+cenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły
+specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły police‑
+alnej (Dz. U. poz. 356, z późn. zm.3)) w zakresie dotyczącym podstawy programowej
+wychowania przedszkolnego dla przedszkoli, oddziałów przedszkolnych w szkołach
+podstawowych oraz innych form wychowania przedszkolnego, podstawy progra‑
+mowej kształcenia ogólnego dla szkoły podstawowej i podstawy programowej
+kształcenia ogólnego dla uczniów z niepełnosprawnością intelektualną w stopniu
+umiarkowanym lub znacznym w szkołach podstawowych.
+§ 7. Rozporządzenie wchodzi w życie z dniem 1 września 2026.
+                                                     Minister Edukacji: B. Nowacka
+
+
+Załącznik nr 2
+PODSTAWA PROGRAMOWA KSZTAŁCENIA OGÓLNEGO
+DLA SZKOŁY PODSTAWOWEJ
+
+
+Ogólne cele kształcenia i wychowania
+Szkoła podstawowa wspiera wszechstronny rozwój uczniów w sferze poznawczej,
+społecznej, emocjonalnej, etycznej i fizycznej oraz wspomaga ich w pełnej realizacji
+potencjału – zarówno jako jednostek, jak i członków społecznej i demokratycznej
+wspólnoty. Kształcenie w szkole podstawowej sprzyja kształtowaniu postawy dba‑
+łości o dobro wspólne, pielęgnowania tradycji i kultury narodowej z poszanowaniem
+innych kultur oraz rozwija postawy patriotyczne.
+
+
+Celem kształcenia ogólnego w szkole podstawowej jest:
+     1)   rozwijanie kompetencji fundamentalnych: językowych, matematycznych, cy‑
+          frowych i ruchowych, niezbędnych do funkcjonowania w różnych sytuacjach
+          życiowych oraz w procesie uczenia się;
+
+
+
+
+3)
+     Zmiany wymienione w odnośniku 2.
+
+
+
+
+                                                                                 30
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 2) budowanie przez uczniów wiedzy pozwalającej rozumieć otaczający ich świat
+      i poznawać go w procesie uczenia się na kolejnych etapach edukacyjnych;
+ 3) rozwijanie kompetencji przekrojowych: poznawczych, społecznych i osobistych,
+      pozwalających uczniom aktywnie działać w szkole i poza nią, z korzyścią dla
+      siebie i dla wspólnego dobra;
+ 4) budowanie sprawczości uczniów w procesie uczenia się i realizacji zamierzo‑
+      nych celów, w tym branie odpowiedzialności za własne działania i ich wpływ
+      na siebie, innych ludzi i świat;
+ 5) wprowadzanie uczniów, we współpracy z rodzicami, w świat wartości i przygo‑
+      towywanie ich do dokonywania odpowiedzialnych wyborów etycznych w trosce
+      o siebie, innych ludzi, ojczyznę i inne wspólnoty;
+ 6) rozwijanie aspiracji, ciekawości i uzdolnień uczniów oraz wzmacnianie moty‑
+      wacji wewnętrznej w procesie uczenia się.
+
+Działalność dydaktyczna i wychowawcza szkoły opiera się na następujących war‑
+tościach: wolność, odpowiedzialność, wspólnota, szacunek, godność, prawda, dobro,
+piękno, sprawiedliwość i solidarność.
+W procesie uczenia się uczeń buduje i rozwija kompetencje fundamentalne, wiedzę,
+kompetencje przekrojowe oraz sprawczość. Tworzenie warunków do rozwijania
+kompetencji fundamentalnych, wiedzy, kompetencji przekrojowych i sprawczości
+uczniów jest wspólnym zadaniem wszystkich nauczycieli. To proces ciągły, re‑
+alizowany na wszystkich etapach edukacyjnych, wszystkich przedmiotach oraz
+międzyprzedmiotowo.
+
+I. Kompetencje fundamentalne
+Kompetencje fundamentalne stanowią podstawę procesu edukacji. Ich opanowanie
+i doskonalenie stanowi warunek konieczny funkcjonowania w różnych sytuacjach
+życiowych oraz dalszego uczenia się.
+
+Do kompetencji fundamentalnych należą:
+ 1)   kompetencje językowe, tj. zdolność skutecznego komunikowania się w mowie
+      i piśmie; kompetencje te obejmują umiejętność rozumienia wypowiedzi ustnej
+      oraz czytanego tekstu literackiego i nieliterackiego, analizowania oraz prze‑
+      twarzania informacji, formułowania własnej wypowiedzi ustnej i pisemnej
+      w sposób zrozumiały dla odbiorcy oraz dostosowany do sytuacji;
+
+
+                                                                                 31
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 2) kompetencje matematyczne, tj. zdolność do rozumowania matematycznego
+     oraz wykorzystywania pojęć i narzędzi matematyki w różnych obszarach
+     działalności, w tym także w praktyce; kompetencje te obejmują znajomość
+     i rozumienie pojęć, procedur oraz idei matematycznych i dokonywanie obliczeń
+     oraz szacunków, rozumienie i przetwarzanie informacji podawanych w formie
+     danych, procentów czy wykresów oraz umiejętność stosowania matematyki
+     w różnych sytuacjach życiowych;
+ 3) kompetencje cyfrowe, tj. zdolność celowego, skutecznego, krytycznego i od‑
+     powiedzialnego korzystania z technologii cyfrowych w uczeniu się i sprawnym
+     funkcjonowaniu w społeczeństwie; kompetencje te obejmują stosowanie myśle‑
+     nia komputacyjnego (w szczególności metod informatycznych) w rozwiązywaniu
+     problemów z różnych dziedzin oraz umiejętność pozyskiwania i analizowania
+     informacji w środowisku cyfrowym;
+ 4) kompetencje ruchowe, tj. zdolność do świadomego wykorzystywania i rozwijania
+     własnego potencjału ruchowego jako podstawy aktywnego oraz zdrowego
+     stylu życia; kompetencje te obejmują umiejętność planowania, podejmowania,
+     monitorowania i oceniania aktywności fizycznej oraz kształtowania zdrowych
+     nawyków w codziennym funkcjonowaniu.
+Rozwijanie kompetencji językowych i matematycznych powinno być prowadzone
+zgodnie ze strategią stopniowego osiągania biegłości (ang. mastery learning).
+Kluczowym elementem tej koncepcji jest indywidualizacja procesów uczenia się
+i nauczania przez dostosowanie tempa i metod do potrzeb uczniów oraz bieżą‑
+ce monitorowanie postępów. Decyzja o przejściu do kolejnego kroku w rozwijaniu
+kompetencji językowych i matematycznych powinna opierać się na pewności, że
+uczeń opanował prostsze umiejętności na wystarczającym poziomie i jest gotowy
+do ich pogłębiania.
+
+
+Minimalnym poziomem osiągnięć w zakresie kompetencji matematycznych i języ‑
+kowych dla wszystkich uczniów jest poziom wstępny. Nieosiągnięcie tego poziomu
+znacząco utrudnia dalszą naukę na kolejnych etapach edukacyjnych oraz skuteczne
+funkcjonowanie w różnych sytuacjach życia codziennego. Za docelowy poziom roz‑
+woju kompetencji fundamentalnych dla większości uczniów w szkole podstawowej
+uznaje się poziom oczekiwany. Uczniowie, którzy szybko nabywają kompetencje
+językowe i matematyczne na poziomie wstępnym, powinni otrzymywać dodatkowe
+
+
+                                                                               32
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+zadania wymagające głębszej i bardziej złożonej analizy. Natomiast uczniom, któ‑
+rzy nie rozwinęli kompetencji językowych i matematycznych na poziomie wstęp‑
+nym, należy zapewnić takie wsparcie, które umożliwi im osiągnięcie tego poziomu.
+Opisane poniżej w tabelach poziom wstępny i oczekiwany kompetencji językowych
+oraz kompetencji matematycznych należy czytać łącznie z wymaganiami szcze‑
+gółowymi dotyczącymi wiedzy i umiejętności w zakresie edukacji wczesnoszkolnej
+oraz poszczególnych zajęć edukacyjnych nauczanych w klasach IV–VIII.
+
+Tabela nr 1. Poziom wstępny i oczekiwany kompetencji językowych na zakoń-
+czenie klasy VIII
+Kompetencje językowe
+kompetencje        poziom wstępny                      poziom oczekiwany
+1. Odbiór         1) samodzielnie czyta dostoso‑      1) samodzielnie czyta różnorodne
+   wypowiedzi         wane do swojego wieku teksty        teksty o urozmaiconej składni
+   (czytanie          (użytkowe, informacyjne, fa‑        i z poszerzonym zasobem lek‑
+   i słuchanie).      bularne, popularnonaukowe),         sykalnym, również te wykra‑
+   Uczeń:             o umiarkowanej złożoności           czające poza dotychczasowe
+                      językowej i tematycznej, udo‑       doświadczenia odbiorcze;
+                      stępniane za pomocą różnych      2) analizuje tekst, znajduje w tek‑
+                      środków przekazu;                   ście informacje ukryte, porów‑
+                   2) znajduje w tekście różne in‑        nuje treści zawarte w tekstach
+                      formacje (ogólne i szczegóło‑       powiązanych ze sobą tema‑
+                      we), odróżnia fakty od opinii,      tycznie, odróżnia w tekście
+                      porównuje opinie z różnych          informacje ważne od mniej
+                      źródeł na ten sam temat,            istotnych, rozpoznaje wypo‑
+                      dostrzega związki przyczy‑          wiedzi o charakterze niejed‑
+                      nowo-skutkowe i czasowe,            noznacznym (np. ironia, aluzja,
+                      rozpoznaje wieloznaczność           gra słowna);
+                      wyrazów z podstawowego           3) rozpoznaje i porównuje sta‑
+                      zasobu leksykalnego;                nowiska i postawy nadawców
+                   3) rozpoznaje, że celem tekstu         różnych komunikatów;
+                      jest przekonanie do czegoś lub   4) odczytuje sens tekstu, wyko‑
+                      przekazanie informacji;             rzystując wiedzę pozateksto‑
+                   4) odczytuje sens tekstu, odno‑        wą i odnosząc go do kontekstu
+                      sząc go do sytuacji wykracza‑       kulturowego i społecznego
+                      jących poza swoje bezpośred‑        poznanego w szkole.
+                      nie doświadczenie.
+
+
+
+
+                                                                                        33
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Kompetencje językowe
+kompetencje        poziom wstępny                      poziom oczekiwany
+2. Tworzenie      1) samodzielnie tworzy komuni‑      1) samodzielnie tworzy rozbu‑
+    wypowiedzi        katywne wypowiedzi (ustne           dowane, spójne wypowiedzi
+    (pisanie          i pisemne) pozwalające na           (ustne i pisemne), z jasnym
+    i mówienie).      realizację zamierzonego celu        przekazem, zgodne z wyma‑
+    Uczeń:            wypowiedzi, prezentuje swoje        ganiami gatunku, podejmuje
+                      stanowisko i uzasadnia je, po‑      polemikę lub wzmacnia sta‑
+                      dając proste argumenty;             nowisko innych osób, podaje
+                   2) rozmawia na tematy związane         argumenty, w logiczny sposób
+                      z zagadnieniami omawianymi          uzasadnia swoje stanowisko;
+                      w szkole, także wykraczające     2) swobodnie prowadzi dialog
+                      poza bezpośrednie doświad‑          na różnorodne tematy (rów‑
+                      czenie, odnosi się do wypo‑         nież abstrakcyjne), umiejętnie
+                      wiedzi rozmówców;                   inicjuje, podtrzymuje i kończy
+                   3) świadomie stosuje proste            rozmowę;
+                      środki językowe.                 3) świadomie stosuje środki re‑
+                                                          toryczne dla wzmocnienia siły
+                                                          perswazji lub ekspresji wypo‑
+                                                          wiedzi.
+3. Sprawność      1) stosuje w swoich wypowie‑        1) stosuje w swoich wypowie‑
+   językowa.          dziach ustnych i pisemnych          dziach ustnych i pisemnych
+   Uczeń:             podstawowe zasady popraw‑           zasady poprawności języko‑
+                      ności językowej, a popełniane       wej, posługuje się różnorodny‑
+                      przez niego błędy nie wpły‑         mi strukturami gramatycznymi,
+                      wają na rozumienie wypowie‑         pisze poprawnie pod wzglę‑
+                      dzi, na ogół stosuje zasady         dem ortograficznym (również
+                      ortograficzne i interpunkcyjne      w zakresie pisowni ustalonej
+                      w zakresie reguł poznanych          i wyjątków) i interpunkcyjnym;
+                      na zajęciach w szkole;           2) posługuje się bogatym słow‑
+                   2) posługuje się słownictwem           nictwem (w tym frazeologią
+                      umożliwiającym swobodną             i terminologią przedmiotową
+                      komunikację w różnorodnych          poznaną w szkole);
+                      sytuacjach;                      3) rozpoznaje różnorodne kon‑
+                   3) rozpoznaje najważniejsze kon‑       teksty komunikacyjne (np. oko‑
+                      teksty komunikacyjne (np. re‑       liczności, kontekst społeczno­
+                      lacje między rozmówcami, cel        ‑kulturowy poznany w szkole)
+                      komunikacji) i dostosowuje do       i dostosowuje do nich sposób
+                      nich sposób wypowiadania się        wypowiadania się w mowie
+                      w mowie i piśmie.                   i piśmie.
+
+
+
+
+                                                                                      34
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Tabela nr 2. Poziom wstępny i oczekiwany kompetencji matematycznych na za-
+kończenie klasy VIII
+Kompetencje matematyczne
+kompetencje           poziom wstępny                         poziom oczekiwany
+1. Używanie          1) wykonuje proste obliczenia          1) wykonuje złożone obliczenia
+   narzędzi              i rozwiązuje typowe zadania;           i potrafi je uprościć, korzysta‑
+   matematycznych.    2) wykazuje podstawowe rozu‑              jąc z własności działań;
+   Uczeń:                mienie własności działań na         2) stosuje własności figur geo‑
+                         liczbach;                              metrycznych do obliczania pól
+                      3) oblicza pola podstawowych              i objętości;
+                         figur płaskich i objętości pod‑     3) rozumie i interpretuje zależno‑
+                         stawowych brył;                        ści między wielkościami opisy‑
+                      4) korzysta z prostych wzorów             wanymi za pomocą reguły lub
+                         i procedur.                            wzoru, potrafi modyfikować
+                                                                wzór.
+2. Korzystanie       1) zbiera i interpretuje istotne in‑   zestawia informacje podane
+    z informacji.        formacje liczbowe z jednego         w kilku źródłach i w różnej for‑
+    Uczeń:               źródła lub dwóch źródeł;            mie oraz wyciąga wnioski z tego
+                      2) wykorzystuje dane, które są         zestawienia.
+                         podane w tekście, tabelach
+                         lub w formie graficznej, wy‑
+                         biera odpowiednie informacje,
+                         wyciąga z nich proste wnioski.
+3. Rozwiązywanie     1) za pomocą narzędzi mate‑            1) buduje dobrze zaplanowane
+   zadań. Uczeń:         matycznych tworzy strategię           strategie prowadzące do roz‑
+                         rozwiązania prostego zada‑             wiązania także kilkuetapowe‑
+                         nia, także osadzonego w kon‑           go problemu;
+                         tekstach życia codziennego;         2) wykorzystuje narzędzia i mo‑
+                      2) wykazuje podstawowe rozu‑              dele matematyczne do opisu
+                         mienie związków między kil‑            i interpretacji zagadnień z róż‑
+                         koma informacjami i korzysta           nych dziedzin oraz rozumie,
+                         z nich podczas rozwiązywania           jakie są ograniczenia używa‑
+                         zadania.                               nych modeli.
+4. Rozumowanie       opisuje sposób swojego rozu‑           prowadzi kilkuetapowe rozumo‑
+    i argumentacja.   mowania i podaje przynajmniej          wania i przedstawia argumenty
+    Uczeń:            jeden matematyczny argument            uzasadniające ich poprawność,
+                      uzasadniający jego poprawność.         odwołując się do wiedzy mate‑
+                                                             matycznej.
+
+
+
+
+                                                                                              35
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+II. Kompetencje przekrojowe
+Kompetencje przekrojowe to zdolności do działania w różnych sytuacjach w szkole
+i poza nią z wykorzystaniem wiedzy, umiejętności i postaw rozwijanych w szkole.
+Kompetencje przekrojowe są rozwijane w ramach edukacji wczesnoszkolnej, poszcze‑
+gólnych przedmiotów nauczanych na II etapie edukacyjnym, międzyprzedmiotowo,
+a także w ramach realizacji zadań wychowawczo­‑profilaktycznych szkoły. Etap edu‑
+kacyjny oraz specyfika poszczególnych przedmiotów wyznaczają sposób rozwijania
+kompetencji przekrojowych, dlatego opisane poniżej kompetencje są uwzględnione
+bezpośrednio w treściach nauczania – wymaganiach szczegółowych dotyczących
+wiedzy i umiejętności, doświadczeniach edukacyjnych oraz warunkach i sposobie
+realizacji edukacji wczesnoszkolnej i poszczególnych przedmiotów nauczanych na
+II etapie edukacyjnym.
+
+
+Do kompetencji przekrojowych należą:
+ 1)   kompetencje poznawcze, w tym:
+      a) rozwiązywanie problemów, tj. zdolność poszukiwania i realizacji pomysłów,
+        które umożliwią osiągnięcie zamierzonego celu; kompetencja ta obejmuje
+        analizę problemu, identyfikowanie rozwiązań i ich ocenę oraz zastosowanie
+        wybranego rozwiązania,
+      b) krytyczne myślenie, tj. zdolność oceny informacji w celu wyciągania racjo‑
+        nalnych wniosków, unikania uproszczeń, stereotypów, błędów poznawczych,
+        manipulacji i uprzedzeń; kompetencja ta obejmuje gromadzenie, analizę
+        i syntezę informacji, wnioskowanie i wykorzystywanie informacji oraz roz‑
+        poznawanie manipulacji,
+      c) kreatywne myślenie, tj. zdolność tworzenia nieszablonowych i wartościo‑
+        wych pomysłów; kompetencja ta obejmuje rozwijanie własnej ciekawości,
+        myślenie abstrakcyjne, kreowanie pomysłów i ich udoskonalanie oraz wy‑
+        trwałość twórczą;
+ 2) kompetencje społeczne, w tym:
+      a) współpraca, tj. zdolność do działania w grupie, która opiera się na wza‑
+        jemnym szacunku, konstruktywnym podziale ról i wspólnym osiąganiu celów;
+        kompetencja ta obejmuje budowanie relacji wokół celów, efektywną komu‑
+        nikację, przyjmowanie roli dostosowanej do sytuacji, wspólne podejmowanie
+        decyzji oraz harmonizowanie współpracy,
+
+
+                                                                                 36
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      b) dbanie o innych, tj. zdolność do empatycznego dostrzegania, nazywania
+           i wspierania realizacji potrzeb innych osób i zbiorowości; kompetencja ta
+           obejmuje rozpoznawanie i nazywanie potrzeb innych osób, reagowanie na
+           nie w sposób otwarty i życzliwy, budowanie relacji i dbanie o nie, podejmo‑
+           wanie działań na rzecz dobra wspólnego oraz dbanie o otoczenie;
+ 3) kompetencje osobiste, w tym:
+      a) kierowanie sobą, tj. zdolność świadomego podejmowania działań mających
+           na celu samodoskonalenie, realizację aspiracji, systematyczne poszerzanie
+           wiedzy i umiejętności; kompetencja ta obejmuje rozwój i uczenie się, rozwi‑
+           janie samodzielności i wytrwałości, podejmowanie autorefleksji i wyciąganie
+           wniosków oraz wzmacnianie własnej motywacji,
+      b) dbanie o siebie, tj. zdolność rozpoznawania i zaspokajania własnych po‑
+           trzeb fizycznych, emocjonalnych i psychicznych, z poszanowaniem innych;
+           kompetencja ta obejmuje troskę o zdrowie i dobre samopoczucie, rozpo‑
+           znawanie, nazywanie i wyrażanie emocji, radzenie sobie ze stresem oraz
+           wyznaczanie bezpiecznych granic w relacjach z innymi.
+
+
+Nauczyciele przez planowanie działań dydaktycznych oraz szkoła przez tworzenie
+i realizację programu wychowawczo­‑profilaktycznego organizują sytuacje eduka‑
+cyjne umożliwiające uczniom realizację do zakończenia procesu uczenia się w szkole
+podstawowej następujących wymagań w zakresie kompetencji przekrojowych.
+ 1.   Rozwiązywanie problemów:
+      1)   w zakresie analizy problemu uczeń:
+           a) rozpoznaje i definiuje problem,
+           b) analizuje problem z wielu perspektyw i wykorzystuje wiedzę z różnych
+              dziedzin,
+           c) stosuje narzędzia wspomagające proces myślenia, m.in. schematy
+              przyczynowo­‑skutkowe, diagramy relacji;
+      2) w zakresie identyfikowania rozwiązań i ich oceny uczeń:
+           a) identyfikuje różne możliwe rozwiązania problemu,
+           b) dokonuje analizy możliwych rozwiązań ze względu na: zgodność z zakła‑
+              danym celem, dostępność zasobów potrzebnych do ich zastosowania,
+              potencjalne długoterminowe skutki dla różnych osób,
+
+
+
+
+                                                                                    37
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+           c) decyduje o wyborze rozwiązania, uwzględniając wnioski z analizy i wy‑
+             brane wcześniej kryteria;
+      3) w zakresie zastosowania wybranego rozwiązania uczeń:
+           a) planuje i organizuje działania prowadzące do realizacji wybranego
+             rozwiązania,
+           b) wdraża wybrane rozwiązanie, monitoruje postępy i w razie potrzeby
+             koryguje działania,
+           c) dokonuje ewaluacji wybranego rozwiązania.
+ 2.   Krytyczne myślenie:
+      1)   w zakresie gromadzenia, analizy i syntezy informacji uczeń:
+           a) w różnych źródłach wyszukuje informacje wyrażone wprost i pośrednio,
+           b) analizuje informacje (w tym odróżnia dane istotne od mniej ważnych)
+             i syntetyzuje je (łącząc elementy w uporządkowaną całość), rozpoznaje
+             powiązania między informacjami,
+           c) dostrzega braki informacji oraz sprzeczności i wady w zbiorach danych;
+      2) w zakresie wnioskowania i wykorzystywania informacji uczeń:
+           a) formułuje pytania i hipotezy,
+           b) na podstawie zgromadzonych informacji formułuje i porządkuje wnioski
+             w odpowiedzi na pytania i hipotezy,
+           c) buduje różnorodną argumentację wspierającą przyjęte stanowisko
+             i weryfikuje ją pod wpływem krytyki,
+           d) rozwija krytycyzm wobec dotychczasowych przekonań i poglądów,
+             w tym dostrzega ograniczenia własnej wiedzy;
+      3) w zakresie rozpoznawania manipulacji uczeń:
+           a) krytycznie analizuje źródła informacji, odnosząc się do różnych kryteriów,
+           b) rozpoznaje perswazyjny charakter komunikatu, identyfikuje poglądy,
+             stanowisko, rolę i interes jego nadawcy,
+           c) ocenia wiarygodność źródeł informacji, weryfikuje argumenty wspie‑
+             rające prezentowane poglądy,
+           d) rozpoznaje przykłady manipulacji i reaguje na nie w sposób krytyczny
+             i konstruktywny.
+
+
+
+
+                                                                                     38
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 3.   Kreatywne myślenie:
+      1)   w zakresie rozwijania własnej ciekawości uczeń:
+           a) uważnie obserwuje rzeczywistość, formułuje nieoczywiste pytania i do‑
+             ciekliwie szuka na nie odpowiedzi,
+           b) rozwija zainteresowania przez pracę nad konkretnymi zagadnieniami
+             i projektami;
+      2) w zakresie myślenia abstrakcyjnego uczeń:
+           a) posługuje się pojęciami abstrakcyjnymi, przykładowo w wypowiedziach
+             pisemnych, dyskusjach,
+           b) analizuje złożone problemy i formułuje abstrakcyjne rozwiązania,
+           c) tworzy modele wyjaśniające skomplikowane zjawiska;
+      3) w zakresie kreowania pomysłów uczeń:
+           a) tworzy różnorodne pomysły,
+           b) testuje swoje pomysły, tworzy prototypy;
+      4) w zakresie udoskonalania pomysłów uczeń:
+           a) w procesie twórczym korzysta z istniejących pomysłów, proponując
+             nowe i rozwijając istniejące,
+           b) modyfikuje pomysły, korzystając z informacji zwrotnej;
+      5) w zakresie wytrwałości twórczej uczeń:
+           a) utrzymuje zaangażowanie w realizację założonego celu, także w nie‑
+             sprzyjających okolicznościach,
+           b) radzi sobie z porażkami, które traktuje jako etapy w procesie samorozwoju.
+ 4.   Współpraca:
+      1)   w zakresie budowania relacji wokół celów uczeń:
+           a) angażuje się w definiowanie i realizację celu,
+           b) bierze odpowiedzialność za własny wkład i wynik pracy grupy,
+           c) wspiera działania członków grupy i pozwala innym wesprzeć swoje
+             działania;
+      2) w zakresie efektywnej komunikacji uczeń:
+           a) dostosowuje swoje komunikaty do potrzeb odbiorców, precyzyjnie wy‑
+             raża swoje myśli w mowie i piśmie,
+           b) stosuje techniki aktywnego słuchania,
+           c) buduje atmosferę sprzyjającą komunikacji w grupie;
+
+
+
+                                                                                      39
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      3) w zakresie przyjmowania roli dostosowanej do sytuacji uczeń:
+           a) dopasowuje swój sposób działania do grupy i wspólnego celu,
+           b) proponuje zmiany ról, gdy sytuacja tego wymaga;
+      4) w zakresie wspólnego podejmowania decyzji uczeń:
+           a) proponuje adekwatne do sytuacji kryteria i metody podejmowania de‑
+             cyzji w grupie,
+           b) stosuje wybrane metody podejmowania decyzji w grupie;
+      5) w zakresie harmonizowania współpracy uczeń:
+           a) stosuje wybrane metody rozwiązywania konfliktów w grupie (np. mediacje),
+           b) podejmuje działania, które poprawiają współpracę (np. sprzyjają włą‑
+             czeniu wszystkich, eliminują źródła konfliktów).
+ 5.   Dbanie o innych:
+      1)   w zakresie rozpoznawania i nazywania potrzeb innych uczeń:
+           a) rozpoznaje i nazywa emocje oraz stojące za nimi potrzeby innych osób,
+           b) zauważa odmienne perspektywy innych osób, rozumie, z czego wynikają
+             i jak wpływają na relacje;
+      2) w zakresie reagowania na potrzeby innych uczeń:
+           a) w sposób otwarty i życzliwy odnosi się do potrzeb innych osób i grup,
+           b) dostosowuje sposób pomagania do typu relacji (przyjacielskich, kla‑
+             sowych, rodzinnych i w szerszych kręgach społecznych) i własnych
+             możliwości;
+      3) w zakresie budowania relacji i dbania o nie uczeń:
+           a) buduje trwałe relacje i przyjaźnie, podejmuje działania, które sprzyjają
+             rozwojowi relacji koleżeńskich, przyjacielskich i rodzinnych,
+           b) zachowuje się z szacunkiem w stosunku do innych osób w różnych
+             sytuacjach społecznych;
+      4) w zakresie podejmowania działań na rzecz dobra wspólnego uczeń:
+           a) rozumie swój wpływ na sytuację innych osób i współodpowiedzialność
+             za dobro wspólne,
+           b) identyfikuje, czym jest dobro wspólne w różnych sytuacjach i jakie dzia‑
+             łania można podjąć na jego rzecz,
+           c) angażuje się w działania na rzecz dobra wspólnego i zaprasza innych,
+             aby się zaangażowali;
+
+
+
+                                                                                    40
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      5) w zakresie dbania o otoczenie uczeń:
+           a) rozumie przyczyny i skutki wzajemnego oddziaływania na siebie ludzi
+             i środowiska,
+           b) identyfikuje i podejmuje działania, które ograniczają negatywny wpływ
+             człowieka na środowisko.
+ 6.   Kierowanie sobą:
+      1)   w zakresie rozwoju i uczenia się uczeń:
+           a) definiuje własne cele w zakresie rozwoju i uczenia się, dobiera skuteczne
+             metody ich realizacji,
+           b) planuje swój rozwój i uczenie się, uwzględniając własne preferencje,
+             modyfikuje plan, jeżeli okaże się to konieczne,
+           c) wykorzystuje wskazówki innych osób w planowaniu rozwoju i uczenia się;
+      2) w zakresie rozwijania samodzielności i wytrwałości uczeń:
+           a) samodzielnie rozwija zainteresowania i szuka do tego okazji,
+           b) wytrwale realizuje długoterminowe przedsięwzięcia, przezwyciężając
+             pojawiające się trudności;
+      3) w zakresie autorefleksji i wyciągania wniosków uczeń:
+           a) rozważa możliwe skutki własnych decyzji,
+           b) dokonuje samooceny (np. ocenia efektywność własnej pracy, postępy
+             w procesie uczenia się),
+           c) wykorzystuje wnioski z analizy własnych postępów i zasobów w pla‑
+             nowaniu przyszłości;
+      4) w zakresie wzmacniania motywacji uczeń:
+           a) przyjmuje informację zwrotną od innych osób, zajmuje wobec niej
+             stanowisko,
+           b) korzysta z informacji zwrotnej otrzymywanej od innych,
+           c) samodzielnie poszukuje informacji zwrotnej.
+ 7.   Dbanie o siebie:
+      1)   w zakresie troski o zdrowie i dobre samopoczucie uczeń:
+           a) identyfikuje czynniki, które pozytywnie lub negatywnie wpływają na
+             jego zdrowie i dobre samopoczucie,
+           b) podejmuje świadome wybory zmniejszające ryzyko zdrowotne,
+           c) rozwija nawyki dbania o siebie w codziennym życiu;
+
+
+
+                                                                                     41
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) w zakresie rozpoznawania, nazywania i wyrażania emocji uczeń:
+         a) rozpoznaje i nazywa różnorodne emocje i stojące za nimi potrzeby,
+         b) dostosowuje ekspresję emocji do kontekstu społecznego i norm
+            kulturowych,
+         c) reguluje własne emocje i zachowania w sytuacjach życia codziennego,
+         d) poszukuje pomocy instrumentalnej i emocjonalnej;
+      3) w zakresie radzenia sobie ze stresem uczeń stosuje różnorodne strategie
+         radzenia sobie ze stresem, w tym poszukuje wsparcia innych osób;
+      4) w zakresie wyznaczania bezpiecznych granic w relacjach z innymi uczeń:
+         a) definiuje własne potrzeby i granice w relacjach z innymi osobami,
+         b) broni swoich praw oraz granic w relacjach z innymi osobami w sposób
+            dostosowany do kontekstu społecznego i norm kulturowych,
+         c) identyfikuje sytuacje, w których jest poddawany wpływom i naciskom
+            innych osób, i potrafi im się oprzeć.
+
+
+III. Sprawczość
+Sprawczość to podejmowanie autonomicznych działań mających pozytywny wpływ
+na osobę, która je podejmuje, i inne osoby (otoczenie) oraz branie za te działania
+odpowiedzialności. Sprawczość jest warunkiem przejścia od zdolności do faktycz‑
+nej aktywności przez autonomiczne formułowanie celów i podejmowanie działań
+konstruktywnie wpływających na jednostkę i jej otoczenie. Sprawczość obejmuje
+także aktywność ucznia w procesie uczenia się.
+
+
+Ze sprawczością silnie powiązane jest:
+ 1)   poczucie przynależności do wspólnoty, czyli przekonanie jednostki, że jest
+      częścią grupy, która ją akceptuje, potrzebuje jej i docenia ją oraz do której ta
+      osoba może wnieść twórczy wkład;
+ 2) nastawienie na rozwój, czyli przekonanie, że zdolności podlegają zmianom
+      i mogą się rozwijać dzięki zaangażowaniu, wysiłkowi i wytrwałości;
+ 3) przekonanie o własnej skuteczności, czyli przekonanie o swojej zdolności do
+      wykonywania określonych zadań i osiągania celów, także w niekorzystnych
+      okolicznościach;
+ 4) samoregulacja, czyli zdolność przekładania myśli na działania zmierzające
+      do realizacji określonych celów i świadomego kierowania swoją aktywnością.
+
+
+                                                                                   42
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Uczniowie rozwijają swoją sprawczość w procesie uczenia się przez:
+ 1)   przejmowanie odpowiedzialności za proces uczenia się i podejmowanie decyzji
+      w sprawach związanych z uczeniem się;
+ 2) wykorzystywanie wiedzy i umiejętności zdobywanych w szkole do rozwiązy‑
+      wania problemów życia codziennego w szkole i poza szkołą;
+ 3) samodzielne lub zespołowe prowadzenie obserwacji i eksperymentów;
+ 4) prezentowanie własnej wiedzy i umiejętności oraz efektów swojej pracy;
+ 5) dzielenie się wiedzą i umiejętnościami, w tym wzajemne uczenie się;
+ 6) zaangażowanie w realizację indywidualnych lub grupowych projektów
+      edukacyjnych;
+ 7)   samoocenę oraz przyjmowanie i udzielanie informacji zwrotnej;
+ 8) samodzielne pogłębianie wiedzy i umiejętności;
+ 9) rozwijanie zainteresowań w różnych obszarach.
+
+
+Rozwijanie sprawczości uczniów w obszarze działalności wychowawczej odbywa się
+w szczególności przez umożliwianie uczniom:
+ 1)   pracy z indywidualnymi celami rozwojowymi;
+ 2) aktywności w samorządzie uczniowskim (w klasie i szkole) lub radzie szkoły;
+ 3) udziału w wolontariacie i innych formach zaangażowania na rzecz dobra
+      wspólnego;
+ 4) rozwijania własnych pasji i zainteresowań pozaszkolnych;
+ 5) dostrzegania i (samodzielnego lub wspólnego z innymi) rozwiązywania prob‑
+      lemów w szkole i poza szkołą;
+ 6) uczestnictwa w procesach konsultacyjnych lub podejmowaniu decyzji doty‑
+      czących klasy lub szkoły.
+
+
+Działalność dydaktyczna i wychowawcza szkoły jest określona przez:
+ 1)   szkolny zestaw programów nauczania;
+ 2) program wychowawczo­‑profilaktyczny szkoły.
+
+
+IV. Zadania wychowawczo­‑profilaktyczne szkoły
+Działania wychowawcze szkoły wprowadzają uczniów w świat wartości. Wychowa‑
+nie do wartości odbywa się przez codzienne szkolne doświadczenia: na zajęciach,
+przerwach, zajęciach pozalekcyjnych, wycieczkach, wydarzeniach i uroczystościach
+
+
+                                                                               43
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+szkolnych oraz w kontakcie nauczyciela z uczniem. Uczniowie rozpoznają wartości
+w życiu szkolnym i pozaszkolnym, dokonują wyborów i przejawiają zachowania z nimi
+zgodne. Wychowanie do wartości wymaga:
+ 1)   odwoływania się do nich w treściach nauczania na różnych przedmiotach oraz
+      w doświadczeniach uczniów;
+ 2) stosowania metod nauczania i oceniania, które są z nimi spójne;
+ 3) tworzenia doświadczeń, które zakładają: podmiotowość i autonomię, równość
+      i włączenie, działanie i współdziałanie;
+ 4) umożliwienia uczniom wyrażania swojego zdania, opinii, współtworzenia rze‑
+      czywistości szkolnej;
+ 5) budowania kultury refleksji i dialogu, w atmosferze poszanowania dla tradycji.
+Ważnym elementem wychowania do wartości jest kształtowanie postaw patrio‑
+tycznych – troski o dobro ojczyzny, poszanowanie jej historii, tradycji i kultury oraz
+gotowość do działania na rzecz wspólnoty narodowej. Szkoła inspiruje uczniów do
+poznawania swojego dziedzictwa, budowania więzi z lokalną, narodową i ogólno‑
+ludzką wspólnotą, odczuwania dumy z bycia Polakiem i Europejczykiem oraz sza‑
+cunku do innych.
+
+
+Kluczowe jest wspieranie uczniów w podejmowaniu decyzji, wyrażaniu własnych
+potrzeb i opinii oraz w dokonywaniu wyborów dostosowanych do ich możliwości.
+Wychowanie szkolne uwzględnia w równym stopniu podmiotowość ucznia, jego po‑
+trzeby i dobrostan oraz odpowiedzialność za wspólnotę, której uczeń jest częścią,
+i troskę o jej dobro.
+
+
+Działania wychowawcze szkoły wzmacniają sprawczość uczniów, o ile kształtują
+postawy proaktywne oraz pokazują, że indywidualny i zbiorowy głos ma znaczenie.
+Najważniejsze sposoby rozwijania sprawczości to:
+ 1)   rozwijanie samoregulacji, czemu sprzyja: indywidualizacja podejścia do uczniów,
+      nauczanie oparte na doświadczeniu i działaniu, wiązanie nauki z potrzebami
+      uczniów oraz wyzwaniami świata;
+ 2) rozwijanie przekonania o własnej skuteczności, co odbywa się przez: wspieranie
+      uczniów w wyznaczaniu celów edukacyjnych i ich osiąganiu, wzmacnianie ich
+      odpowiedzialności i decyzyjności w nauce i codziennym życiu klasy i szkoły;
+
+
+
+                                                                                   44
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 3) rozwijanie nastawienia na rozwój, co wymaga: kształtowania przekonania
+     „jeszcze nie umiem, ale dalej się uczę”, kultury prób i błędów, kultury wsparcia
+     i współpracy, a nie rywalizacji;
+ 4) rozwijanie poczucia przynależności do wspólnoty, co odbywa się w szczegól‑
+     ności przez: wzmacnianie i celebrowanie więzi, tradycji i szkolnych rytuałów,
+     docenianie różnorodności, budowanie relacji opartych na zaufaniu, a nie kontroli.
+
+
+Działania wychowawcze mają szczególne znaczenie dla rozwoju kompetencji
+społecznych. Służą temu takie formy, jak wspólna praca na zajęciach, projekty
+edukacyjne i akcje społeczne, wolontariat, a także działania samorządu uczniow‑
+skiego, w tym udział w podejmowaniu decyzji dotyczących życia klasy i szkoły oraz
+współorganizowanie aktywności i wydarzeń szkolnych i lokalnych.
+
+
+Proces wychowania wspiera także rozwój kompetencji osobistych, w tym kierowa‑
+nia sobą i dbania o siebie. Szczególnie istotne w tym kontekście jest podmiotowe
+traktowanie ucznia, wzmacnianie poczucia, że jego dobrostan i potrzeby są brane
+pod uwagę oraz że może liczyć na wsparcie, gdy przejmuje odpowiedzialność za
+własną naukę i aktywność społeczną. Nauczyciele tworzą warunki do pracy i re‑
+fleksji nad postępami, trudnościami i sposobami ich przezwyciężenia.
+Działalność wychowawcza szkoły obejmuje także szeroki zakres działań na rzecz
+wsparcia uczniów w wymiarze zarówno indywidualnym, jak i grupowym, prowadzo‑
+nych zawsze z poszanowaniem praw ucznia. W wymiarze indywidualnym uczniowie
+są wspierani przez nauczycieli i wychowawców w rozwijaniu swoich kompetencji
+i wprowadzaniu w życie osobistych celów. W wymiarze grupowym nauczyciele
+podejmują działania, które budują więź i wspólnotę klasową i szkolną. Nauczyciele
+i wychowawcy dostosowują zakres wsparcia do indywidualnych potrzeb uczniów,
+uwzględniając ich wiek i etap rozwoju, a stopień zaangażowania dorosłych oraz
+sposób realizacji działań jest dostosowany do możliwości rozwojowych uczniów.
+
+
+Istotnym elementem procesu wychowawczego jest także monitorowanie postę‑
+pów uczniów przez wszystkich nauczycieli. Regularne informowanie o postępach
+oraz docenianie wysiłku uczniów sprzyja ich dalszemu rozwojowi. Monitorowanie
+postępów uczniów obejmuje także autorefleksję oraz informację zwrotną ze strony
+nauczycieli i rówieśników.
+
+
+                                                                                    45
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Zadaniem szkoły jest przygotowanie uczniów do stopniowego przejmowania odpo‑
+wiedzialności za swój własny rozwój. W toku pracy z nauczycielem – wychowawcą
+zarówno w formie zorganizowanych zajęć, jak i w ramach bieżącego kontaktu uczeń
+uzyskuje wsparcie w zakresie rozpoznawania swoich mocnych stron, nazywania
+własnych aspiracji i definiowania swoich celów rozwojowych, w tym w zakresie
+kompetencji osobistych, społecznych oraz sprawczości. Nauczyciel – wychowawca
+pomaga uczniowi w ich określeniu i zaplanowaniu ich realizacji w czasie zajęć oraz
+poza nimi.
+
+
+W szkole podstawowej uczniowie potrzebują wsparcia ze strony nauczyciela w pla‑
+nowaniu własnego rozwoju, wskazywaniu celów oraz ich realizacji. Proces ten
+wymaga współpracy ze środowiskiem domowym. Szkoła stopniowo przygotowuje
+uczniów do samodzielnego kierowania własnym rozwojem, tak aby na kolejnych
+etapach edukacyjnych przejmowali coraz większą odpowiedzialność za swój rozwój,
+ucząc się planowania, podejmowania decyzji i działań oraz refleksji.
+W trakcie zajęć z wychowawcą nauczyciel uwzględnia m.in. poniższe zagadnienia:
+ 1)   tworzenie dobrych relacji w różnych społecznościach i przygotowanie do
+      pełnienia różnych ról, w tym w rodzinie;
+ 2) budowanie własnego światopoglądu, wewnętrznego systemu wartości i są‑
+      dów etycznych;
+ 3) rozwiązywanie konfliktów i zapobieganie sytuacjom konfliktowym;
+ 4) rozpoznawanie zachowań ryzykownych i wykorzystywanie strategii ich unikania;
+ 5) podejmowanie refleksji na temat własnej roli w różnych wspólnotach;
+ 6) kształtowanie kompetencji społecznych i rozwijanie uważności na potrzeby
+      różnych osób i grup;
+ 7)   kształtowanie kompetencji osobistych i rozwijanie własnej sprawczości;
+ 8) bezpieczne zachowanie się w sytuacjach zagrożeń występujących w czasie
+      pokoju i w czasie wojny;
+ 9) udzielanie pierwszej pomocy;
+ 10) kształtowanie odpowiedzialności za swoje działania, grupę, klasę, szkołę,
+      wspólnotę lokalną i ojczyznę;
+ 11) podejmowanie refleksji o sobie jako człowieku uczącym się;
+ 12) planowanie własnego rozwoju rozumianego jako proces trwający przez całe życie.
+
+
+
+                                                                                 46
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+V. Warunki i sposób realizacji
+Realizacja ogólnych celów kształcenia i wychowania oraz treści nauczania – wyma‑
+gań szczegółowych dotyczących wiedzy i umiejętności wymaga uwzględnienia
+w procesie kształcenia i wychowania poniższych warunków i priorytetów.
+ 1.   Wszechstronny rozwój – doświadczenie szkolne powinno wspierać wszech‑
+      stronny rozwój każdego ucznia w sferze poznawczej, społecznej, emocjonalnej,
+      etycznej i fizycznej, a szkoła i nauczyciele pomagają w odkrywaniu i rozwijaniu
+      uzdolnień uczniów.
+ 2.   Aktywność poznawcza – uczniowie są podmiotami procesu uczenia się, a ich
+      udział w jego planowaniu, aktywność poznawcza i zaangażowanie, w tym
+      uczenie się w działaniu i aktywność w interakcjach społecznych, są kluczowymi
+      czynnikami sprzyjającymi uczeniu się.
+ 3.   Wychowanie – jest obok kształcenia równoprawnym elementem funkcjono‑
+      wania szkoły i zadaniem wszystkich nauczycieli, szczególnie w zakresie wpro‑
+      wadzania w świat wartości, rozwijania kompetencji społecznych i osobistych
+      oraz sprawczości.
+ 4.   Dobrostan – szkoła dąży do zapewnienia dobrostanu wszystkich uczniów
+      i traktuje go jako warunek skutecznego uczenia się i harmonijnego rozwoju.
+ 5.   Przestrzeń edukacyjna – nauczyciele w przemyślany sposób kształtują prze‑
+      strzeń klasy i szkoły, tak aby sprzyjała uczeniu się oraz dobrostanowi uczniów;
+      wykorzystują także otoczenie szkoły jako miejsce działań edukacyjnych.
+ 6.   Edukacja włączająca – szkoła uwzględnia zróżnicowane potrzeby rozwojowe
+      i edukacyjne uczniów, zapewnia indywidualizację procesu kształcenia oraz
+      umożliwia monitorowanie i systematyczne wsparcie ich rozwoju, z uwzględ‑
+      nieniem zasad projektowania uniwersalnego w edukacji oraz racjonalnych
+      usprawnień.
+ 7.   Metody nauczania – proces uczenia się i nauczania wymaga stosowania
+      zróżnicowanych metod nauczania, form i środków o uznanych podstawach
+      naukowych, dostosowanych do celów edukacyjnych oraz potrzeb uczniów;
+      dobór metod, w zgodzie z aktualną wiedzą, to obszar autonomii nauczycieli.
+ 8.   Wykorzystywanie wiedzy – szkoła stwarza uczniom warunki pozwalające na
+      praktyczne wykorzystanie zdobywanej wiedzy i umiejętności oraz zastosowa‑
+      nie ich poza szkołą.
+
+
+
+                                                                                   47
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 9.   Wspólnota – szkoła wykorzystuje społeczny charakter uczenia się; proces
+      edukacyjny zakłada budowanie wspólnoty uczącej się i wspólnoty społecznej
+      przez równoważenie celów indywidualnych i dobra wspólnego.
+ 10. Rodzina – w procesie uczenia się istotna jest spójność oddziaływań szkoły
+      i środowiska rodzinnego osiągana dzięki partnerskiej współpracy; rodzina
+      współuczestniczy w procesie uczenia się dzieci, a szkoła kształtuje ten pro‑
+      ces profesjonalnie i zapewnia niezbędną pomoc rodzinie w jej działaniach
+      wychowawczych oraz opiekuńczych.
+ 11. Interdyscyplinarność i relacje ze światem zewnętrznym – proces uczenia się
+      ma charakter interdyscyplinarny i zachowuje ścisły związek ze środowiskiem
+      zewnętrznym jako naturalnym kontekstem budowania wiedzy, kompetencji
+      i sprawczości uczniów oraz ich wykorzystania.
+
+
+Kształcenie w szkole podstawowej jest podzielone na dwa etapy edukacyjne.
+Na I etapie edukacyjnym (klasy I–III szkoły podstawowej) edukacja jest prowadzona
+w postaci kształcenia zintegrowanego. Na II etapie edukacyjnym (klasy IV–VIII szkoły
+podstawowej) są realizowane następujące przedmioty:
+ 1)   język polski;
+ 2) język obcy nowożytny;
+ 3) drugi język obcy nowożytny;
+ 4) język łaciński;
+ 5) muzyka;
+ 6) plastyka;
+ 7)   historia;
+ 8) edukacja obywatelska;
+ 9) przyroda;
+ 10) geografia;
+ 11) biologia;
+ 12) chemia;
+ 13) fizyka;
+ 14) matematyka;
+ 15) informatyka;
+ 16) zajęcia praktyczno­‑techniczne;
+ 17) wychowanie fizyczne;
+
+
+                                                                                 48
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+     18) edukacja dla bezpieczeństwa;
+     19) edukacja zdrowotna1);
+     20) etyka;
+     21) język mniejszości narodowej lub etnicznej2);
+     22) język regionalny – język kaszubski2).
+
+Opis wymagań szczegółowych odnoszących się do wiedzy i umiejętności zdoby‑
+tych przez ucznia szkoły podstawowej jest przedstawiony w języku efektów uczenia
+się zgodnie z Polską Ramą Kwalifikacji, o której mowa w ustawie z dnia 22 grudnia
+2015 r. o Zintegrowanym Systemie Kwalifikacji (Dz. U. z 2024 r. poz. 1606).
+W przypadku wybranych przedmiotów niektóre treści nauczania – wymagania
+szczegółowe dotyczące wiedzy i umiejętności zostały oznaczone jako moduły
+tematyczne, tj.:
+     1)   moduł bezpieczeństwo i obrona – w przypadku edukacji wczesnoszkolnej,
+          zajęć praktyczno­‑technicznych oraz zajęć z wychowania fizycznego;
+     2) moduł medialny – w przypadku zajęć z języka polskiego, informatyki, geografii
+          i edukacji obywatelskiej oraz zajęć praktyczno­‑technicznych;
+     3) moduł filozoficzny – w przypadku zajęć z języka polskiego i historii;
+     4)   moduł ekonomiczno­‑finansowy – w przypadku edukacji wczesnoszkolnej, zajęć
+          praktyczno­‑technicznych oraz zajęć z matematyki, geografii i edukacji obywatelskiej;
+     5) moduł klimatyczny – w przypadku zajęć z przyrody, geografii, biologii, chemii,
+          fizyki i edukacji zdrowotnej oraz zajęć praktyczno­‑technicznych;
+     6) moduł kultura – w przypadku edukacji wczesnoszkolnej oraz zajęć z języka
+          polskiego, historii, plastyki i muzyki.
+Moduły tematyczne dotyczą konkretnych zjawisk o charakterze interdyscyplinarnym
+i mają na celu integrowanie wiedzy i umiejętności z różnych przedmiotów wokół
+istotnych zagadnień i problemów.
+
+
+W przypadku części przedmiotów uwzględniono także wymagania do wyboru
+nauczyciela.
+
+1)
+   Sposób nauczania przedmiotu edukacja zdrowotna określają przepisy wydane na podstawie art. 4 ust. 3 ustawy z dnia
+7 stycznia 1993 r. o planowaniu rodziny, ochronie płodu ludzkiego i warunkach dopuszczalności przerywania ciąży (Dz. U.
+z 2022 r. poz. 1575).
+2)
+   Zajęcia język mniejszości narodowej lub etnicznej oraz zajęcia język regionalny – język kaszubski są realizowane w szkołach
+(oddziałach) z nauczaniem języka mniejszości narodowych lub etnicznych oraz języka regionalnego – języka kaszubskiego
+zgodnie z przepisami wydanymi na podstawie art. 13 ust. 3 ustawy z dnia 7 września 1991 r. o systemie oświaty (Dz. U.
+z 2025 r. poz. 881 i 1019 oraz z 2026 r. poz. 203 i 319).
+
+
+
+
+                                                                                                                           49
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+MATEMATYKA
+
+Cele kształcenia – wymagania ogólne
+
+                                    Klasy IV–VI
+ 1.   Korzystanie z narzędzi matematycznych – rozumienie i używanie pojęć oraz
+      własności matematycznych także w nowej sytuacji, dostrzeganie związków mię‑
+      dzy własnościami oraz różnic i podobieństw między obiektami matematycznymi.
+ 2.   Wykonywanie obliczeń w pamięci lub z zastosowaniem różnych form zapisu;
+      stosowanie w obliczeniach nie tylko wyuczonych procedur, ale także własnych
+      strategii obliczeń; analizowanie błędów i rozumienie przyczyn ich powstania.
+ 3.   Odczytywanie i krytyczne interpretowanie podanych informacji oraz przetwa‑
+      rzanie formy ich prezentacji w celu ułatwienia interpretacji danych.
+ 4.   Dostrzeganie matematyki w zagadnieniach z różnych dziedzin i budowanie
+      przekonania o własnej skuteczności w stosowaniu metod matematycznych,
+      formułowanie opisu matematycznego prostych sytuacji, w szczególności w ży‑
+      ciu codziennym.
+ 5.   Rozwiązywanie problemów matematycznych samodzielnie i we współpracy
+      z innymi, poszukiwanie rozwiązań wykraczających poza zwykłe zastosowania
+      znanych schematów.
+ 6.   Kształtowanie potrzeby uzasadniania faktów matematycznych, formułowanie
+      zrozumiałych argumentów uzasadniających poprawność prostych rozumowań,
+      weryfikowanie argumentów podawanych przez innych.
+
+                                   Klasy VII i VIII
+ 1.   Korzystanie z narzędzi matematycznych – rozumienie i używanie pojęć oraz
+      własności matematycznych także w nowej sytuacji, dostrzeganie związków mię‑
+      dzy własnościami oraz różnic i podobieństw między obiektami matematycznymi.
+ 2.   Wykonywanie obliczeń arytmetycznych i algebraicznych, dążenie do optymal‑
+      nego sposobu rachowania, używanie kalkulatora lub aplikacji obliczeniowych,
+      gdy jest to uzasadnione złożonością rachunku lub celem zadania.
+ 3.   Wyciąganie wniosków z informacji podanych za pomocą tekstu, tabel, diagra‑
+      mów, wykresów itp., używanie pojęć, narzędzi i argumentów matematycznych
+      do krytycznego interpretowania danych, w tym do rozpoznawania nieupraw‑
+      nionych wniosków.
+
+
+                                                                                50
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+ 4.   Stosowanie adekwatnych narzędzi matematycznych do opisu, analizy i roz‑
+      wiązywania problemów z różnych dziedzin, w tym z życia codziennego.
+ 5.   Budowanie kilkuetapowych strategii rozwiązania problemu matematycznego,
+      dostrzeganie poprawnych rozwiązań problemu, analizowanie rozwiązania
+      w celu sprawdzenia jego poprawności lub uproszczenia sposobu rozumowania.
+ 6.   Prowadzenie rozumowań i uzasadnianie ich poprawności, formułowanie wnio‑
+      sków wynikających z przesłanek, dobieranie argumentów przez podawanie przy‑
+      kładów i kontrprzykładów, weryfikowanie rozumowań podanych przez innych.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy i umiejętności
+Dział „Myślenie matematyczne” ma inny charakter niż pozostałe działy, łączy bo‑
+wiem je ze sobą przez ujęte w nim wymagania, których osiągnięcie jest niezbędne
+do samodzielnego posługiwania się matematyką. Wymagania szczegółowe w dziale
+„Myślenie matematyczne” są osiągane przy uczeniu się każdego działu, ale też po‑
+głębiają rozumienie każdego tematu. Wymagania te obejmują umiejętności kogni‑
+tywistyczne rozwiązywania zadań, umiejętności komunikowania swojego sposobu
+myślenia oraz umiejętności argumentacji i uzasadniania własności matematycznych.
+Dodatkowo wybrane wymagania szczegółowe zostały oznaczone jako należące
+do modułu ekonomiczno-finansowego.
+
+
+                                       Klasy IV–VI
+ 1.   Liczby. Uczeń:
+      1)   stosuje dziesiątkowy system zapisu liczb naturalnych, w tym porównuje
+           i zaokrągla liczby naturalne oraz interpretuje je na osi liczbowej;
+      2) odczytuje i zapisuje liczby naturalne w systemie rzymskim w zakresie od
+           1 do 3000;
+      3) rozpoznaje liczby podzielne przez 2, 3, 4, 5, 9, 10;
+      4) zna pojęcie liczby pierwszej i rozpoznaje liczbę złożoną, gdy jest ona jed‑
+           nocyfrowa lub dwucyfrowa, a także gdy na istnienie dzielnika wskazuje
+           cecha podzielności;
+      5) rozkłada liczby jedno- lub dwucyfrowe na czynniki pierwsze;
+      6) znajduje wspólne dzielniki i wspólne wielokrotności dwóch liczb jedno- lub
+           dwucyfrowych, w tym największy wspólny dzielnik i najmniejszą wspólną
+           wielokrotność;
+
+
+                                                                                  51
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+    7)   posługuje się dzielnikami i wielokrotnościami liczb w obliczeniach
+         i rozumowaniach;
+    8) określa liczebność zbioru liczb z pewnego niewielkiego zakresu, opisanego
+         za pomocą pewnych warunków;
+    9) dodaje i odejmuje liczby naturalne w pamięci lub z zapisem obliczeń
+         pośrednich;
+    10) mnoży i dzieli liczbę naturalną przez liczbę jednocyfrową, dwucyfrową lub
+         trzycyfrową w pamięci lub z zapisem obliczeń pośrednich;
+    11) interpretuje dzielenie liczb naturalnych jako podział oraz jako mieszczenie;
+    12) wykonuje działania na liczbach naturalnych, stosując wygodne dla siebie
+         strategie ułatwiające obliczenia, w tym własności przemienności i łączno‑
+         ści dodawania i mnożenia oraz rozdzielność mnożenia i dzielenia względem
+         dodawania i odejmowania;
+    13) wykonuje dzielenie z resztą liczb naturalnych i korzysta z własności reszt;
+    14) porównuje różnicowo i ilorazowo liczby naturalne;
+    15) oblicza potęgi liczb naturalnych o wykładnikach całkowitych dodatnich,
+         wśród liczb dwucyfrowych rozpoznaje liczby będące kwadratami i sześ‑
+         cianami liczb całkowitych;
+    16) posługuje się liczbami całkowitymi także w sytuacjach wynikających z ży‑
+         cia codziennego, porównuje liczby całkowite i wykonuje na nich proste
+         rachunki pamięciowe, interpretuje liczby całkowite na osi liczbowej oraz
+         oblicza odległość dwóch liczb całkowitych na osi liczbowej;
+    17) przedstawia część danej całości za pomocą ułamka oraz interpretuje
+         ułamek właściwy jako część danej całości;
+    18) interpretuje ułamek jako iloraz liczb naturalnych;
+    19) skraca i rozszerza ułamki zwykłe, sprowadza ułamki do wspólnego
+         mianownika;
+    20) przedstawia ułamek niewłaściwy w postaci liczby mieszanej, a liczbę
+         mieszaną w postaci ułamka niewłaściwego;
+    21) zaznacza ułamki zwykłe i dziesiętne na osi liczbowej oraz odczytuje ułamki
+         zwykłe i dziesiętne zaznaczone na osi liczbowej;
+    22) zapisuje ułamki dziesiętne skończone w postaci ułamków zwykłych;
+    23) zamienia ułamki zwykłe o mianownikach będących dzielnikami liczb 10,
+         100, 1000 itd. na ułamki dziesiętne;
+
+
+                                                                                 52
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      24) zapisuje ułamki zwykłe, których mianowniki nie są dzielnikami liczb 10, 100,
+           1000 itd., w postaci rozwinięcia dziesiętnego nieskończonego w przypad‑
+           kach niewymagających skomplikowanych rachunków;
+      25) zaokrągla ułamki dziesiętne;
+      26) porównuje ułamki (zwykłe i dziesiętne);
+      27) dodaje, odejmuje, mnoży i dzieli ułamki zwykłe o mianownikach
+           jedno- i dwucyfrowych;
+      28) wykonuje obliczenia na ułamkach dziesiętnych w pamięci lub z zapisem
+           obliczeń pośrednich w zakresie:
+           a) dodaje, odejmuje i mnoży ułamki dziesiętne w przypadkach, gdy ułamki
+             mają co najwyżej trzy cyfry po przecinku,
+           b) dzieli ułamki dziesiętne w przypadkach dających się sprowadzić do
+             dzielenia przez liczbę naturalną co najwyżej trzycyfrową;
+      29) oblicza potęgi o wykładnikach całkowitych dodatnich ułamków zwykłych
+           i dziesiętnych, także za pomocą kalkulatora;
+      30) porównuje różnicowo ułamki;
+      31) oblicza ułamek danej wielkości;
+      32) wykonuje nieskomplikowane rachunki, w których występują liczby wymierne;
+      33) interpretuje 100 % danej wielkości jako całość, 50 % – jako połowę, 25
+           % – jako jedną czwartą, 10 % – jako jedną dziesiątą, 1 % – jako jedną
+           setną część tej wielkości;
+      34) oblicza procent danej wielkości w przypadkach osadzonych w kontekście
+           praktycznym;
+      35) oblicza cenę jednostkową i koszt zakupu kilku sztuk towaru, porównuje
+           opłacalność różnych opcji zakupu (np. rabat, promocja, zakup w pakie‑
+           cie) – moduł ekonomiczno--finansowy;
+      36) stosuje reguły dotyczące kolejności wykonywania działań;
+      37) szacuje wyniki działań;
+      38) używa kalkulatora w zadaniach, w których obliczenia są złożone, a ich
+           wykonywanie nie jest głównym celem zadania, na przykład w problemach
+           opartych na rzeczywistych danych.
+ 2.   Miary. Uczeń:
+      1)   mierzy odcinki z dokładnością do 1 mm i szacuje ich długości w sytuacjach
+           praktycznych;
+
+
+                                                                                    53
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) posługuje się jednostkami długości: milimetr, centymetr, decymetr, metr i ki‑
+           lometr, w sytuacjach praktycznych przelicza te jednostki z jednej na drugą;
+      3) mierzy kąty mniejsze niż 180° z dokładnością do jednego stopnia oraz
+           rysuje dowolne kąty, gdy ich miara jest podana w pełnych stopniach;
+      4) stosuje jednostki pola: mm2, cm2, dm2, m2, km2, ar, hektar;
+      5) stosuje jednostki objętości i pojemności: cm3, dm3, m3, mililitr, litr;
+      6) przelicza jednostki pola i jednostki objętości w kontekstach praktycznych;
+      7)   stosuje, w tym przelicza, jednostki masy w kontekstach praktycznych: gram,
+           dekagram, kilogram, tona;
+      8) wykonuje proste obliczenia kalendarzowe w dniach, tygodniach, miesią‑
+           cach i latach;
+      9) wykonuje proste obliczenia zegarowe w godzinach, minutach i sekundach;
+      10) zamienia wyrażenia dwumianowane na ułamki dziesiętne, a ułamki dzie‑
+           siętne na wyrażenia dwumianowane;
+      11) oblicza rzeczywistą długość odcinka, gdy dana jest jego długość w ska‑
+           li, oraz oblicza długość odcinka w skali, gdy dana jest jego rzeczywista
+           długość;
+      12) w kontekście praktycznym oblicza: drogę przy danej prędkości i czasie,
+           prędkość przy danej drodze i czasie, czas przy danej drodze i prędkości
+           oraz stosuje jednostki prędkości km/h oraz m/s;
+      13) wykonuje obliczenia pieniężne związane z codziennymi wydatkami, budże‑
+           tem, oszczędzaniem, wymianą walut i porównywaniem cen, interpretuje
+           dokumenty z jednostkami miar i cenami – moduł ekonomiczno-finansowy;
+      14) stosuje proste aplikacje i narzędzia cyfrowe do rozwiązywania problemów
+           związanych z pomiarami i przeliczaniem jednostek.
+ 3.   Algebra. Uczeń:
+      1)   opisuje wielkości oraz zależności między wielkościami za pomocą wy‑
+           rażeń algebraicznych na podstawie informacji osadzonych w kontekście
+           praktycznym;
+      2) oblicza wartości prostych wyrażeń algebraicznych w sytuacjach niewy‑
+           magających skomplikowanych rachunków oraz porównuje, analizuje i in‑
+           terpretuje otrzymane wyniki;
+      3) korzysta z nieskomplikowanych wzorów, w których występują oznaczenia
+           literowe;
+
+
+                                                                                   54
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      4) układa równania na podstawie informacji podanych w zadaniu;
+      5) rozwiązuje proste równania pierwszego stopnia z jedną niewiadomą wy‑
+           stępującą po jednej stronie równania.
+ 4.   Figury. Uczeń:
+      1)   rozpoznaje i nazywa figury: punkt, prosta, półprosta, odcinek;
+      2) rozpoznaje, nazywa i rysuje kąty, rozróżnia kąt ostry, prosty, rozwarty,
+           półpełny, pełny, wklęsły i wypukły, wskazuje wierzchołek i ramiona kąta;
+      3) rozpoznaje oraz rysuje proste i odcinki prostopadłe i równoległe, także na
+           kartce w kratkę;
+      4) rozpoznaje kąty przyległe, wierzchołkowe, odpowiadające i naprzemian‑
+           ległe oraz stosuje ich własności;
+      5) rozpoznaje, nazywa i rysuje wielokąty, wskazuje ich wierzchołki i kąty we‑
+           wnętrzne, boki, przekątne;
+      6) rozpoznaje, nazywa i rysuje koło i okrąg, wskazuje ich środek, promień,
+           średnicę, cięciwę, rysuje cięciwę koła i okręgu, a także (przy danym środku)
+           promień i średnicę;
+      7)   rozpoznaje, nazywa, rysuje trójkąt ostrokątny, prostokątny i rozwartokątny
+           oraz różnoboczny, równoramienny i równoboczny;
+      8) stosuje twierdzenia o sumie miar kątów w trójkącie i sumie miar kątów
+           w czworokącie;
+      9) wskazuje ramiona trójkąta równoramiennego, korzysta z równości kątów
+           przy podstawie trójkąta równoramiennego oraz z równości jego ramion;
+      10) konstruuje trójkąt o podanych bokach, ustala możliwość zbudowania trój‑
+           kąta o danych długościach boków;
+      11) rozpoznaje, nazywa, rysuje kwadrat, prostokąt, romb, równoległobok, tra‑
+           pez, w tym trapez równoramienny i prostokątny, oraz stosuje ich własności;
+      12) rozpoznaje i rysuje figury osiowosymetryczne, wskazuje i rysuje ich osie
+           symetrii;
+      13) rozpoznaje i rysuje wysokości w trójkącie, równoległoboku, trapezie;
+      14) oblicza pole trójkąta, kwadratu, prostokąta, rombu, równoległoboku, trapezu
+           oraz pola figur, które można z nich zbudować;
+      15) oblicza obwód wielokąta o podanych długościach boków;
+      16) zaznacza w układzie współrzędnych punkty o podanych współrzędnych
+           całkowitych oraz odczytuje współrzędne zaznaczonych punktów kratowych;
+
+
+                                                                                     55
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      17) oblicza odległość między punktami w układzie współrzędnych, których
+           pierwsze lub drugie współrzędne są takie same;
+      18) rozpoznaje ostrosłup, graniastosłup, w tym prostopadłościan i sześcian,
+           rozpoznaje walec, stożek i kulę;
+      19) wskazuje wierzchołki, krawędzie, ściany boczne i podstawy graniastosłu‑
+           pów i ostrosłupów;
+      20) rozpoznaje i rysuje siatkę graniastosłupa prostego, w tym sześcianu, os‑
+           trosłupa prawidłowego czworokątnego lub trójkątnego, wykonuje model
+           graniastosłupa prostego i ostrosłupa z podanej lub samodzielnie stwo‑
+           rzonej siatki;
+      21) oblicza pole powierzchni prostopadłościanu;
+      22) oblicza objętość prostopadłościanu o podanych długościach jego krawędzi
+           i objętość bryły zbudowanej z kilku prostopadłościanów.
+ 5.   Dane. Uczeń:
+      1)   interpretuje dane przedstawione w tekście oraz za pomocą tabel, diagra‑
+           mów i wykresów, w tym wykresów wykonanych za pomocą linii ciągłej,
+           w szczególności porównuje ceny, koszty i wydatki przedstawione w ta‑
+           belach, na wykresach lub paragonach – moduł ekonomiczno-finansowy;
+      2) przeprowadza proste badania statystyczne: zbiera dane, zapisuje je w upo‑
+           rządkowanej formie i przedstawia wnioski wynikające z zebranych informacji;
+      3) oblicza średnią arytmetyczną przy opisie zjawisk z życia codziennego;
+      4) interpretuje dane dotyczące wydatków, oblicza ich średnią wartość oraz
+           formułuje wnioski dotyczące opłacalności różnych rozwiązań – moduł
+           ekonomiczno-finansowy.
+ 6.   Myślenie matematyczne. Uczeń:
+      1)   stosuje ogólne metody rozwiązywania problemów matematycznych, w tym:
+           a) zapisuje związki między danymi w zadaniu (np. za pomocą rysunku,
+              diagramu lub innego skrótowego sposobu przedstawiania danych),
+           b) tworzy strategię rozwiązania problemu przez dzielenie rozwiązania na
+              etapy,
+           c) ocenia sensowność rozwiązania (np. przez szacowanie, sprawdzanie
+              wszystkich warunków zadania, ocenianie rzędu wielkości otrzymanego
+              wyniku);
+
+
+
+                                                                                    56
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) wyjaśnia swój sposób myślenia przy rozwiązywaniu problemu matema‑
+           tycznego, w tym:
+           a) opowiada o swoim sposobie rozwiązania zadania,
+           b) podaje argumenty uzasadniające kolejne kroki rozwiązania;
+      3) prowadzi rozumowania matematyczne, w tym:
+           a) podaje przykłady obiektów matematycznych spełniających dane wa‑
+             runki oraz obiektów ich niespełniających,
+           b) stosuje metodę prób i poprawek,
+           c) rozważa wszystkie przypadki,
+           d) używa rozumowania proporcjonalnego, także jako metody ułatwiającej
+             mnożenie i dzielenie.
+
+
+                                     Klasy VII i VIII
+ 1.   Liczby. Uczeń:
+      1)   prowadzi obliczenia i rozumowania, w których korzysta z zapisu procen‑
+           towego, w tym oblicza:
+           a) jakim procentem jednej liczby jest druga liczba,
+           b) podany procent danej liczby,
+           c) liczbę na podstawie danego jej procentu;
+      2) stosuje obliczenia procentowe do rozwiązywania problemów w kontekście
+           praktycznym, w tym finansowym, takie jak obliczanie: cen po podwyżce
+           lub przed jej podwyżką albo obniżką, odsetek dla rocznej lokaty, kosztów
+           kredytu, wysokości podatków – moduł ekonomiczno-finansowy;
+      3) oblicza potęgi liczb wymiernych o wykładnikach naturalnych;
+      4) zamienia potęgi o wykładniku całkowitym ujemnym na odpowiednie potęgi
+           o wykładnikach naturalnych;
+      5) stosuje własności działań na potęgach o podstawach naturalnych i wy‑
+           kładnikach całkowitych, w tym:
+           a) mnoży i dzieli potęgi o takich samych podstawach,
+           b) mnoży i dzieli potęgi o takich samych wykładnikach,
+           c) podnosi potęgę do potęgi;
+      6) zapisuje liczby w notacji wykładniczej i porównuje liczby zapisane w ten
+           sposób;
+
+
+
+
+                                                                                 57
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      7)   oblicza wartości pierwiastków kwadratowych i sześciennych z liczb, które
+           są odpowiednio kwadratami lub sześcianami liczb wymiernych, a przybli‑
+           żone wartości pierwiastków z innych liczb oblicza za pomocą kalkulatora;
+      8) szacuje wartość prostego wyrażenia arytmetycznego zawierającego
+           pierwiastki;
+      9) stosuje własności działań na pierwiastkach dla pierwiastków kwadrato‑
+           wych i sześciennych, w tym:
+           a) oblicza pierwiastki z iloczynu i ilorazu dwóch liczb,
+           b) mnoży i dzieli pierwiastki tego samego stopnia,
+           c) wyłącza liczbę przed znak pierwiastka i włącza liczbę pod znak
+              pierwiastka;
+      10) rozpoznaje zależności wprost proporcjonalne, stosuje je do wyznaczania
+           wartości jednej wielkości na podstawie drugiej oraz wykorzystuje podział
+           proporcjonalny na dwie lub trzy części w kontekście praktycznym;
+      11) stosuje regułę mnożenia do zliczania par elementów w sytuacjach wyma‑
+           gających dwukrotnego wyboru;
+      12) używa kalkulatora i aplikacji komputerowych do wykonywania obliczeń przy
+           rozwiązywaniu problemów osadzonych w kontekście praktycznym.
+ 2.   Algebra. Uczeń:
+      1)   tworzy wyrażenia algebraiczne, także wyrażenia dwóch zmiennych, opisu‑
+           jące związki między wielkościami przedstawionymi w zadaniu oraz używa
+           ich do rozwiązywania zadań, w tym osadzonych w kontekście praktycznym;
+      2) oblicza wartość liczbową wyrażenia algebraicznego będącego sumą
+           co najwyżej trzech jednomianów dla podanych całkowitych wartości
+           zmiennych;
+      3) porządkuje jednomiany i redukuje wyrazy podobne w sumach algebraicznych;
+      4) dodaje i odejmuje sumy algebraiczne składające się z kilku jednomianów
+           o współczynnikach całkowitych;
+      5) mnoży jednomian przez sumę algebraiczną co najwyżej trzech jednomia‑
+           nów o współczynnikach całkowitych;
+      6) wyłącza poza nawias jednomian z sumy algebraicznej złożonej z dwóch
+           jednomianów o współczynnikach całkowitych;
+      7)   mnoży przez siebie dwa dwumiany o współczynnikach całkowitych;
+
+
+
+                                                                                 58
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      8) przekształca proste wzory, aby wyznaczyć zadaną wielkość, w tym we wzo‑
+           rach geometrycznych i fizycznych;
+      9) sprawdza, czy dana liczba całkowita jest rozwiązaniem równania (stopnia
+           pierwszego, drugiego lub trzeciego) z jedną niewiadomą;
+      10) sprawdza, czy dana liczba wymierna jest rozwiązaniem równania stopnia
+           pierwszego;
+      11) rozwiązuje równania pierwszego stopnia, a także równania, które dają się
+           w prosty sposób sprowadzić do równania pierwszego stopnia;
+      12) rozwiązuje zadania tekstowe za pomocą równań pierwszego stopnia
+           z jedną niewiadomą lub dwóch równań pierwszego stopnia z dwiema
+           niewiadomymi, które dają się w prosty sposób sprowadzić do jednego
+           równania pierwszego stopnia.
+ 3.   Figury. Uczeń:
+      1)   rozpoznaje na rysunku i rysuje symetralną odcinka oraz dwusieczną kąta,
+           posługuje się ich własnościami;
+      2) rozpoznaje i rysuje figury osiowosymetryczne i środkowosymetryczne,
+           wskazuje ich osie symetrii i środek symetrii;
+      3) oblicza miarę kąta wewnętrznego wielokąta foremnego;
+      4) dostrzega trójkąty prostokątne w różnych sytuacjach geometrycznych,
+           stosuje twierdzenie Pitagorasa;
+      5) korzysta z własności trójkątów prostokątnych szczególnych, to jest trójką‑
+           tów prostokątnych o kątach ostrych 30° i 60° oraz trójkątów prostokątnych
+           równoramiennych;
+      6) stosuje cechy przystawania trójkątów;
+      7)   oblicza długość okręgu i pole koła;
+      8) dzieli wielokąty na części lub dostrzega figury jako części innej figury
+           w celu obliczania, porównywania lub szacowania pól oraz dostrzegania
+           innych zależności;
+      9) rozwiązuje problemy dotyczące rzeczywistych obiektów, które dają się
+           przedstawić za pomocą modelu geometrycznego, również w sytuacji wy‑
+           magającej koniecznych uproszczeń;
+      10) rysuje w układzie współrzędnych wielokąty o wierzchołkach w punktach
+           kratowych;
+
+
+
+                                                                                  59
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      11) oblicza pola i obwody trójkątów i czworokątów o wierzchołkach w punk‑
+           tach kratowych;
+      12) rozpoznaje graniastosłupy proste i prawidłowe oraz ostrosłupy prawidłowe;
+      13) wskazuje wysokość ścian bocznych i wysokość ostrosłupa;
+      14) oblicza pola powierzchni i objętości graniastosłupów prostych oraz ostro‑
+           słupów prawidłowych.
+ 4.   Dane i zdarzenia losowe. Uczeń:
+      1)   pozyskuje i selekcjonuje dane z różnych źródeł, porządkuje je i ocenia ich
+           wiarygodność;
+      2) dobiera sposób przedstawienia danych ułatwiający ich analizę, posługując
+           się odpowiednimi aplikacjami komputerowymi;
+      3) interpretuje zależność między dwiema wielkościami opisaną za pomo‑
+           cą wykresu, przykładowo zmianę pewnej wielkości w czasie, w tym:
+           przebyta droga, wysokość wynagrodzeń, koszty życia, inflacja – moduł
+           ekonomiczno-finansowy;
+      4) stosuje średnią arytmetyczną i medianę w kontekście praktycznym do
+           porównania zestawów danych, w tym danych finansowych – moduł
+           ekonomiczno-finansowy;
+      5) krytycznie interpretuje dane, w tym dane finansowe, wyciąga z nich wnioski
+           i uzasadnia je, odwołując się do własności zestawu danych;
+      6) przeprowadza proste doświadczenia losowe polegające przykładowo na
+           jednokrotnym lub dwukrotnym rzucie monetą lub kostką do gry oraz na lo‑
+           sowaniu kuli spośród zestawu kul, analizuje doświadczenia losowe i określa,
+           jakie jest prawdopodobieństwo rozważanych zdarzeń.
+ 5.   Myślenie matematyczne. Uczeń:
+      1)   stosuje ogólne metody rozwiązywania problemów matematycznych, w tym:
+           a) zapisuje związki między danymi występującymi w zadaniu w sposób
+             ułatwiający analizę problemu,
+           b) analizuje swoje rozwiązanie problemu i – jeśli to możliwe – upraszcza
+             rozwiązanie,
+           c) stawia dodatkowe pytania wynikające z otrzymanego rozwiązania,
+           d) dostrzega podobieństwa między metodami rozwiązywania różnych
+             problemów matematycznych;
+
+
+
+                                                                                   60
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+      2) wyjaśnia swój sposób myślenia przy rozwiązywaniu problemu matema‑
+         tycznego przez:
+         a) podawanie argumentów matematycznych uzasadniających kolejne kroki
+            rozumowania,
+         b) budowanie uzasadnienia odwołującego się tylko do niezbędnych
+            argumentów,
+         c) formułowanie wniosków wynikających z rozumowania;
+      3) prowadzi rozumowania matematyczne, wykazując przy tym umiejętność:
+         a) odróżniania twierdzenia od twierdzenia odwrotnego,
+         b) stosowania nieskomplikowanych, jednokrokowych rozumowań nie wprost,
+         c) uogólniania zaobserwowanych przypadków szczególnych,
+         d) uzasadniania, np. przez podanie kontrprzykładu, że dana własność nie
+            zachodzi.
+
+
+W ramach zajęć z matematyki uczniowie zdobywają doświadczenia edukacyjne, które
+rozwija ich myślenie krytyczne i analityczne, a także buduje poczucie sprawczości.
+Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje
+fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę.
+W przypadku klas IV–VI uczeń:
+ 1)   indywidualnie lub w grupie opracowuje zestaw danych liczbowych związanych
+      z aktualnym zagadnieniem społecznym lub środowiskowym, oblicza średnie
+      arytmetyczne, interpretuje dane i przedstawia wnioski;
+ 2) w grupie przygotowuje symulację kosztów wybranego przedsięwzięcia (np. re‑
+      montu, wycieczki klasowej), zbiera oferty cenowe, tworzy budżet, analizuje
+      opłacalność różnych wariantów, przedstawia i uzasadnia propozycję najlep‑
+      szego rozwiązania;
+ 3) w grupie na podstawie własnych pomiarów wybranych przez siebie pomiesz‑
+      czeń lub fragmentów terenu sporządza ich plan w wybranej skali albo jego
+      model przestrzenny – rzeczywisty lub w aplikacji cyfrowej;
+ 4) w toku realizacji wymagań szczegółowych każdego z działów, indywidualnie
+      lub w grupie, rozwiązuje interdyscyplinarny problem z życia codziennego, który
+      wymaga zastosowania wiedzy i umiejętności matematycznych z tego działu
+      oraz z dotychczasowego toku nauki, problem definiuje sam lub z pomocą na‑
+      uczyciela, prezentuje wyniki swojej pracy.
+
+
+                                                                                  61
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+W przypadku klas VII i VIII uczeń:
+ 1)   podejmuje próbę opisu i analizy wybranego elementu architektury lub innego
+      dzieła sztuki, wykorzystując język matematyki, dokonując obliczeń pozwalają‑
+      cych na opis obiektu i analizę jego właściwości, prezentuje wyniki swojej pracy;
+ 2) pracując w grupie, zbiera informacje na temat wybranego typu produktu lub
+      wybranej usługi finansowej oferowanej przez różne podmioty, wykorzystuje
+      obliczenia matematyczne oraz narzędzia cyfrowe do porównania tych pro‑
+      duktów lub usług, wyciąga wnioski i prezentuje je;
+ 3) pracując w grupie, analizuje nieskomplikowaną grę strategiczną, opisuje moż‑
+      liwe strategie, sprawdza, czy gra ma strategię wygrywającą, opisuje w języku
+      matematycznym, która decyzja ruchu w grze daje większe szanse wygranej;
+ 4) indywidualnie lub w grupie bada wpływ sposobu przedstawiania danych na
+      ich interpretację, wyszukując lub samodzielnie przygotowując kilka różnych
+      wykresów lub diagramów ilustrujących ten sam zestaw danych, oraz formułuje
+      wnioski na temat możliwej manipulacji wizualnej i jej konsekwencji;
+ 5) w toku realizacji wymagań szczegółowych każdego z działów, indywidualnie
+      lub w grupie, rozwiązuje interdyscyplinarny problem z życia codziennego, który
+      wymaga zastosowania wiedzy i umiejętności matematycznych z tego działu
+      oraz dotychczasowego toku nauki, problem definiuje sam lub z pomocą na‑
+      uczyciela, prezentuje wyniki swojej pracy.
+
+
+Warunki i sposób realizacji
+Nauczanie matematyki opiera się na zasadzie spiralności, co oznacza, że nowe
+treści są wprowadzane w sposób stopniowy, z wykorzystaniem wcześniej opa‑
+nowanych pojęć, własności i umiejętności. Uczniowie wielokrotnie powracają do
+znanych zagadnień, za każdym razem poszerzając kontekst, osiągając wyższy
+poziom ogólności, większą precyzję językową oraz głębsze rozumienie, wzboga‑
+cone o nowe powiązania między treściami matematycznymi. Oznacza to, że treści
+nauczania – wymagania szczegółowe dotyczące wiedzy i umiejętności zwykle nie
+zamykają się w ciągu kilku kolejnych lekcji, a czasem nawet w ramach jednego roku
+nauczania. Uczeń powraca do nich wielokrotnie nie tylko po to, aby je sobie przy‑
+pomnieć i utrwalić, ale także po to, aby szerzej poznać dany temat, pogłębić jego
+rozumienie i powiązać z innymi poznawanymi zagadnieniami.
+
+
+
+
+                                                                                   62
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Proces poznawania matematyki opiera się na dwóch rodzajach rozumienia: instru‑
+mentalnym i relacyjnym. Rozumienie instrumentalne skupia się na poprawnym uży‑
+waniu poznawanych narzędzi matematycznych, procedur i algorytmów. Podejście
+relacyjne nastawione jest na rozumienie związków między pojęciami i własnościami
+oraz na umiejętność uzasadnienia poprawności i skuteczności podejmowanych
+działań. Takie podejście jest podstawą głębszego rozumienia pojęć i metod oraz
+trwałości nabytych umiejętności. W uczeniu się matematyki oba te aspekty są
+niezbędne i o oba należy dbać w ramach każdego tematu. Oznacza to, że z umie‑
+jętnościami związanymi z rozumieniem pojęć, własności i sposobu działania narzę‑
+dzi matematycznych nie należy czekać do czasu, aż uczniowie opanują używanie
+podstawowych narzędzi matematycznych. Wymagania szczegółowe dotyczące
+wiedzy i umiejętności należy czytać, mając na uwadze te dwa rodzaje rozumienia.
+Na przykład wymaganie „Uczeń (…) oblicza długość okręgu i pole koła” oznacza,
+że uczeń nie tylko potrafi mechanicznie stosować odpowiedni wzór, ale też rozumie
+związki, które ten wzór opisuje. Uczeń potrafi więc nie tylko obliczyć pole koła przy
+jego danym promieniu lub danej średnicy, ale też odwrotnie – potrafi obliczyć pro‑
+mień koła, gdy zna jego pole. Tak samo należy rozumieć inne podobne wymagania
+szczegółowe. Matematyka jest przedmiotem, którego ważną cechą jest możliwość
+samodzielnego przekonania się o prawdziwości przedstawianych tez i skuteczno‑
+ści poznawanych metod. Każdy uczeń może sprawdzić swoje hipotezy i przekonać
+innych o słuszności swoich wniosków za pomocą własnych argumentów. Kształto‑
+wanie umiejętności rozumowania i argumentacji jest celem, o którego osiągnięcie
+trzeba dbać od samego początku edukacji szkolnej. Oznacza to, że rozumowanie
+i argumentacja powinny pojawiać się równolegle z nabywaniem przez uczniów
+umiejętności narzędziowych. Umiejętność argumentowania wymaga od ucznia
+umiejętności opisywania swojego sposobu myślenia. Także tę umiejętność należy
+stopniowo rozwijać od najmłodszych klas przez dobieranie odpowiednich do tego
+metod i technik nauczania.
+Matematyka dostarcza języka i metod, które pozwalają lepiej zrozumieć nie tylko
+sytuacje ze świata otaczającego ucznia, ale też wiele zagadnień, z którymi uczeń
+spotka się w innych dziedzinach wiedzy jeszcze w trakcie nauki szkolnej. W nauczaniu
+matematyki należy więc możliwie często odwoływać się do takich przykładów oraz
+do stosowania metod i argumentacji matematycznej, które dotyczą rzeczywistych
+obiektów i znanych uczniowi zjawisk, a nie tylko abstrakcyjnych pojęć.
+
+
+                                                                                   63
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+Niemal wszystkie pojęcia i własności matematyczne powinny być wprowadzone
+zgodnie z zasadą: od konkretu (modelu fizycznego), przez zapis ikoniczny do abstrak‑
+cji. Pojęcia te zwykle nie są definiowane tak precyzyjnie jak w matematyce wyższej.
+Najczęściej zostają one ukształtowane w wyniku dłuższego procesu. Celem takie‑
+go nauczania jest zbudowanie abstrakcyjnych pojęć i własności matematycznych
+w sposób, który umożliwia uczniowi posługiwanie się nimi oraz ich głębsze rozu‑
+mienie, a nie jedynie zapamiętanie. Nauka matematyki opiera się zatem głównie na
+pracy z konkretem, budowaniu intuicji liczbowej i geometrycznej oraz kształtowaniu
+umiejętności praktycznego stosowania pojęć matematycznych. Istotne jest sto‑
+sowanie licznych przykładów, modeli i sytuacji problemowych bez wprowadzania
+nadmiernego formalizmu oraz bez przedwczesnego wprowadzania abstrakcyjnych
+ujęć, zanim uczniowie będą na nie gotowi.
+Poważną przeszkodą w rozwijaniu umiejętności matematycznych jest u ucznia lęk
+przed matematyką – stan, którego zarówno przyczyną, jak i skutkiem bywa brak
+poczucia sukcesu. Pokonaniu tego lęku służą m.in. rozmaite metody pracy z błędem
+pozwalające zmienić destrukcyjne przekonanie „błąd to porażka” na zasadę „błąd
+to okazja do zrozumienia i rozwoju”. Przełamaniu lęku przed matematyką służą też:
+modelowanie pojęć na konkretnych obiektach i przykładach ze świata otaczającego
+ucznia, budowanie umiejętności opisywania przez ucznia jego sposobu myślenia
+oraz zachęcanie do przedstawiania własnego sposobu rozwiązania problemu.
+
+
+Stosowane metody nauczania powinny także pobudzać kreatywność uczniów w roz‑
+wiązywaniu problemów matematycznych i uczyć ich umiejętności stawiania pytań
+(także sobie) zmierzających do rozumienia omawianych zagadnień.
+Matematyka szkolna daje możliwość kształtowania umiejętności odczytywania,
+analizowania i interpretowania danych, w szczególności danych statystycznych.
+Umiejętności te pozwalają weryfikować informacje i wykrywać manipulacje oparte
+na nierzetelnym posługiwaniu się danymi. Pomagają również zapobiegać podej‑
+mowaniu niekorzystnych decyzji, w tym finansowych.
+
+
+Umiejętność wykonywania obliczeń w pamięci lub ze wsparciem zapisu obliczeń
+pośrednich jest ważnym elementem wykształcenia matematycznego. W wymaga‑
+niach szczegółowych dotyczących wiedzy i umiejętności nie pojawiło się sformuło‑
+wanie „algorytmy działań pisemnych”. W klasach IV–VI, żeby osiągnąć umiejętność
+
+
+                                                                                  64
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+wymaganą w dziale pierwszym w pkt 9, „Uczeń (…) dodaje i odejmuje liczby naturalne
+w pamięci lub z zapisem obliczeń pośrednich”, uczeń może znać tradycyjny algorytm
+pisemnego dodawania lub odejmowania, ale nie musi. Powyższą umiejętność można
+osiągnąć, używając algorytmu innego niż algorytm tradycyjny, albo można nawet
+w ogóle nie posługiwać się algorytmem. Podobnie jest z algorytmami pisemnego
+mnożenia i dzielenia.
+Obliczenia pamięciowe, w tym szacowanie wyników, bardzo przydają się w życiu
+codziennym. Samodzielne wykonywanie takich obliczeń kształtuje intuicję liczbową
+oraz umiejętność rozumienia wielkości liczbowych i ich wzajemnych zależności.
+
+
+Nadmierne eksponowanie skomplikowanych rachunków prowadzi jednak do przecią‑
+żenia uczniów rachunkami, w tym do zaniedbania kształtowania wyobraźni ucznia
+i jego umiejętności rozumowania. Z tego powodu w wymaganiach wprowadzono
+liczne ograniczenia stopnia złożoności ćwiczeń w rachunkach arytmetycznych
+i algebraicznych. Ćwiczenia takie mają dać uczniowi okazję do zrozumienia zasad
+obowiązujących przy danym typie rachunków i do nabycia biegłości w obliczeniach
+na niezbyt skomplikowanych przykładach. Te umiejętności wystarczą, aby rozwiązać
+dowolny problem wymagający obliczeń z ewentualnym wsparciem kalkulatora lub
+aplikacji komputerowej.
+Kalkulatora należy jednak używać oszczędnie, zwłaszcza w klasach IV–VI, i tylko
+w sytuacjach, gdy kształtowanie umiejętności prowadzenia obliczeń nie jest głównym
+celem zadania. W klasach VII i VIII kalkulatory i aplikacje komputerowe są używane
+w szerszym zakresie, zwłaszcza w przypadku problemów związanych z kontekstem
+praktycznym i analizą danych.
+
+
+W klasach IV–VI wyobraźnia geometryczna rozwija się bardzo szybko. Wskazane
+jest wspieranie w tym ucznia przez dobieranie odpowiednich modeli i rekwizytów
+oraz skłanianie go do manipulowania tymi przedmiotami. Dotyczy to zarówno geo‑
+metrii płaskiej, jak i przestrzennej. Obliczanie objętości bryły powstałej po sklejeniu
+lub wycięciu prostopadłościanów albo objętości bryły, którą trzeba podzielić lub
+dopełnić do prostopadłościanu, w znakomity sposób rozwija wyobraźnię. Warto
+też poświęcić czas na to, aby uczeń umiał rysować czytelne dla siebie szkice brył.
+Wskazane jest, aby znaczna część zadań dotyczyła danych rzeczywistych, a gdy
+uczeń wyszukuje informacje samodzielnie, powinien zadbać o weryfikowalne źródło.
+
+
+                                                                                     65
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+W szczególności zbieranie danych należy łączyć z intuicyjną analizą ich popraw‑
+ności: uczeń powinien zauważyć, jeśli dane prowadzą do jawnie nieprawdziwych
+wniosków, i nie bać się zwrócić na to uwagi.
+W klasach VII i VIII pojawia się pojęcie prawdopodobieństwa. Nauczyciel powinien
+wprowadzić przede wszystkim intuicje związane ze zjawiskami losowymi, a obli‑
+czanie prawdopodobieństwa jest ograniczone do nieskomplikowanych rachunkowo
+przykładów, w których wystarczą metody zliczania znane uczniowi z innych działów.
+
+
+Moduł ekonomiczno-finansowy stanowi integralną część nauczania matematyki
+w klasach IV–VIII. Jego celem jest rozwijanie nie tylko umiejętności rachunkowych,
+ale także świadomości finansowej uczniów przez wprowadzanie konkretnych za‑
+gadnień ekonomicznych.
+W klasach IV–VI uczniowie powinni poznawać podstawowe pojęcia finansowe:
+wartość pieniądza, cenę, koszt, budżet, oszczędzanie, rabat, opłacalność. Nauka
+powinna opierać się na przykładach bliskich uczniowi – takich jak zakupy, planowa‑
+nie wycieczki czy zarządzanie kieszonkowym – z wykorzystaniem tabel, wykresów,
+symulacji oraz materiałów codziennego użytku (np. paragonów, ulotek). Działania
+matematyczne powinny być powiązane z analizą sytuacji finansowych.
+W klasach VII i VIII uczniowie powinni analizować bardziej złożone zagadnienia,
+m.in. kredyty, raty, oprocentowanie, inflację, budżet domowy, średnie i mediany za‑
+robków. Należy wykorzystywać dane rzeczywiste oraz narzędzia wspierające analizę
+(np. wykresy, kalkulatory, arkusze kalkulacyjne). Istotne jest rozwijanie umiejętności
+porównywania ofert, planowania wydatków i oceny opłacalności.
+Moduł ekonomiczno-finansowy powinien obejmować nie tylko wykonywanie obli‑
+czeń w kontekście finansowym, ale także systematyczne wprowadzanie treści eko‑
+nomicznych, z którymi uczeń ma się zapoznać oraz które ma zrozumieć i stosować
+w praktyce.
+
+
+Treści matematyczne powinny być w miarę możliwości osadzane w kontekstach
+realnych i aktualnych – także tych związanych ze środowiskiem i klimatem. Zale‑
+ca się wykorzystywanie danych liczbowych i statystycznych odnoszących się do
+zagadnień takich, jak: zmiana klimatu, zużycie energii, emisja CO2, ślad węglowy,
+zasoby wodne, ochrona różnorodności biologicznej czy gospodarowanie przestrze‑
+nią miejską. Wskazane jest stosowanie zadań opartych na danych rzeczywistych
+
+
+                                                                                   66
+Matematyka | Podstawa programowa do szkoły podstawowej
+
+
+
+
+(np. liczba parków narodowych, powierzchnia wysychających jezior, porównanie emisji
+dla różnych środków transportu) oraz kształtowanie umiejętności ich interpretacji,
+przeliczania i przedstawiania graficznego. Matematyka powinna wspierać rozwój
+postawy odpowiedzialności za środowisko, uczyć rozumienia danych środowisko‑
+wych oraz krytycznej analizy informacji dotyczących klimatu.
+
+
+
+
+                                                                                 67
+Ośrodek Rozwoju Edukacji
+Aleje Ujazdowskie 28
+00-478 Warszawa
+tel. 22 345 37 00, fax 22 345 37 70
+e-mail: sekretariat@ore.edu.pl
+www.ore.edu.pl
+

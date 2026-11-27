@@ -1,0 +1,1823 @@
+[
+  {
+    "id": "ctx-dop-dostepnosc-cyfrowa-ujednolicony",
+    "title": "Ustawa z dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych — tekst ujednolicony ISAP (t.j. Dz.U. 2023 poz. 1440)",
+    "publisher": "ISAP / Kancelaria Sejmu",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/848/text/U/D20190848Lj.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8f6d263ff6e45442c318e5ce4964734ff5584c746a83575e5066e93d720e7ef5",
+    "bytes": 506704,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dostepnosc-cyfrowa-ustawa-2019-848-tekst-ujednolicony.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dostepnosc-cyfrowa-ustawa-2019-848-tekst-ujednolicony.txt",
+    "kind": "tekst-ujednolicony",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Załącznik do ustawy (wymagania WCAG 2.1 / EN 301 549) — przywołany wprost w § 3 ust. 3 rozporządzenia o dopuszczaniu podręczników: e-podręcznik musi je uwzględniać",
+    "pages": 17
+  },
+  {
+    "id": "ctx-dop-dostepnosc-produktow-uslug-2024-731",
+    "title": "Ustawa z dnia 26 kwietnia 2024 r. o zapewnianiu spełniania wymagań dostępności niektórych produktów i usług przez podmioty gospodarcze (Dz.U. 2024 poz. 731) — wdrożenie Europejskiego aktu o dostępności (dyrektywa 2019/882)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/731/text/O/D20240731.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8ff1001185f2b2bbb90f014b9ab41623d6cf438d27601fa42c0c3bced55f5eff",
+    "bytes": 735020,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dostepnosc-produktow-uslug-ustawa-2024-731.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dostepnosc-produktow-uslug-ustawa-2024-731.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Obowiązuje od 28.06.2025; obejmuje m.in. książki elektroniczne i specjalne oprogramowanie oraz usługi handlu elektronicznego; wyłączenie mikroprzedsiębiorców świadczących usługi",
+    "pages": 29,
+    "kindDetail": "ustawa"
+  },
+  {
+    "id": "ctx-dop-dzu-2019-2013",
+    "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 3 października 2019 r. w sprawie dopuszczania do użytku szkolnego podręczników (Dz.U. 2019 poz. 2013)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2019/2013/text/O/D20192013.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "aa9e49320177407aea1e92a5fd7c8aea12c1884302255ae0729719290aa7295c",
+    "bytes": 301683,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dzu-2019-2013-rozp-dopuszczanie-podrecznikow.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dzu-2019-2013-rozp-dopuszczanie-podrecznikow.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Akt wykonawczy do art. 22aw USO: szczegółowe warunki, jakie musi spełniać podręcznik (merytoryczne, dydaktyczne, wychowawcze, językowe, edytorskie, e-podręcznik), tryb dopuszczania, opinie rzeczoznawców, opłaty, lista rzeczoznawców; tekst pierwotny",
+    "pages": 7
+  },
+  {
+    "id": "ctx-dop-dzu-2026-319",
+    "title": "Ustawa z dnia 13 lutego 2026 r. o zmianie ustawy o systemie oświaty oraz ustawy o finansowaniu zadań oświatowych (Dz.U. 2026 poz. 319)",
+    "publisher": "Dziennik Ustaw / RCL",
+    "url": "https://dziennikustaw.gov.pl/D2026000031901.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "e064b22281ca1e70be37b07c778a88fcc9a729d40ae2f20a9957a86f4ed26b12",
+    "bytes": 151446,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dzu-2026-319-ustawa-zmiana-uso.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dzu-2026-319-ustawa-zmiana-uso.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Reforma26 — zmiany w przepisach o podręcznikach (USO, od 1.06.2026) i finansowaniu podręczników (UFZO, od 13.03.2026); projekt UD353",
+    "pages": 1,
+    "kindDetail": "ustawa"
+  },
+  {
+    "id": "ctx-dop-dzu-2026-385",
+    "title": "Rozporządzenie Rady Ministrów z dnia 16 marca 2026 r. w sprawie maksymalnych kwot dotacji celowej udzielanej na wyposażenie szkół w podręczniki, materiały edukacyjne i materiały ćwiczeniowe (Dz.U. 2026 poz. 385)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/385/text/O/D20260385.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "6873aebe8b3fd9cc162bf818b7b5eaa72fe9fe7d10d20e13c0f1539d5b14459c",
+    "bytes": 156318,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dzu-2026-385-rozp-rm-maksymalne-kwoty-dotacji.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dzu-2026-385-rozp-rm-maksymalne-kwoty-dotacji.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Maksymalne kwoty dotacji na ucznia (= de facto limity cen podręczników kupowanych z dotacji) od 1.04.2026; wydane na podstawie art. 55 ust. 10 UFZO i art. 3 ustawy Dz.U. 2026 poz. 319",
+    "pages": 2
+  },
+  {
+    "id": "ctx-dop-dzu-2026-434",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 25 marca 2026 r. w sprawie dotacji celowej na wyposażenie szkół w podręczniki, materiały edukacyjne i materiały ćwiczeniowe w 2026 r. (Dz.U. 2026 poz. 434)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/434/text/O/D20260434.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "bcccae2950c11e62c91b534c8a59a9caa386e05faf8c019d05f82e2203f8fc97",
+    "bytes": 1340464,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dzu-2026-434-rozp-dotacja-celowa-2026.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dzu-2026-434-rozp-dotacja-celowa-2026.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Tryb i terminy udzielania dotacji celowej w 2026 r. (kl. 1 i 4 nowej podstawy)",
+    "pages": 64
+  },
+  {
+    "id": "ctx-dop-dzu-2026-690",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 25 maja 2026 r. zmieniające rozporządzenie w sprawie dopuszczania do użytku szkolnego podręczników (Dz.U. 2026 poz. 690)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/690/text/O/D20260690.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "9112f75c941039a24f904d0429bbcb728f6bce1e9bbee69631b4ebc86a2cfa15",
+    "bytes": 153358,
+    "rawPath": "knowledge/raw/context/dopuszczanie/dzu-2026-690-rozp-zmiana-dopuszczanie-podrecznikow.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/dzu-2026-690-rozp-zmiana-dopuszczanie-podrecznikow.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Nowelizacja rozporządzenia z 2019 r. (wejście w życie 1.06.2026) — w związku z Reformą26 i nową wysokością opłat z art. 22an ust. 4 USO",
+    "pages": 1
+  },
+  {
+    "id": "ctx-dop-ibe-standard-dostepnosci-e-materialow",
+    "title": "Standard dostępności projektowania e-materiałów (IBE, projekt „Wspieranie dostępności edukacji dla dzieci i młodzieży”)",
+    "publisher": "Instytut Badań Edukacyjnych",
+    "url": "https://www.ibe.edu.pl/images/publikacje/Wspieranie%20Dostepnosci%20Edukacji/Standard-dostepnosci-projektowania-e-materialow.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "14831f0a766f4b4e6eeb5e464b10ad0607fdbd90d7de0ae121ed972f1e2a33f0",
+    "bytes": 1587631,
+    "rawPath": "knowledge/raw/context/dopuszczanie/ibe-standard-dostepnosci-projektowania-e-materialow.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/ibe-standard-dostepnosci-projektowania-e-materialow.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Standard wymagany w konkursach FERS na e-materiały dla ZPE (kryterium dostępu nr 11); rekomendacje dla e-materiałów i platform, technologie wspomagające, AAC, tekst łatwy do czytania (ETR), lista kontrolna",
+    "pages": 257,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-fers-standard-wcag-2026",
+    "title": "Standard dostępności treści internetowych WCAG dla e-materiałów do kształcenia zawodowego — załącznik nr 15 do regulaminu naboru FERS (projekt ORE „Opracowanie koncepcji i odbiór e-materiałów edukacyjnych…”, Warszawa 2026)",
+    "publisher": "Ministerstwo Edukacji Narodowej / ORE (efs.men.gov.pl)",
+    "url": "https://efs.men.gov.pl/wp-content/uploads/2026/06/Zalacznik-nr-15-Standard-dostepnosci-tresci-internetowych-WCAG-1.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "247fe401e7ac2d374830522136ea0223e3703e9d23230745ee72f4d262d093d9",
+    "bytes": 437841,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-fers-zal15-standard-dostepnosci-tresci-wcag-2026.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/men-fers-zal15-standard-dostepnosci-tresci-wcag-2026.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Standard WCAG 2.1 stosowany przy odbiorze e-materiałów do ZPE (wersja dla kształcenia zawodowego, 2026) — praktyczna lista kryteriów sukcesu z komentarzem; analogiczny standard dotyczy e-materiałów do kształcenia ogólnego",
+    "pages": 14,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-przewodnik-rzeczoznawcy-jezykowego",
+    "title": "Instrukcja / przewodnik dla rzeczoznawcy językowego (MEN, 2017)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/e334ae9c-2577-4a0d-805c-800fc05d9743",
+    "retrieved": "2026-11-27",
+    "sha256": "233ba008a0835bd094c97a8aaf028da336b72d66c4c30fa96d511934b7116a0e",
+    "bytes": 163840,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-przewodnik-dla-rzeczoznawcy-jezykowego-2017.doc",
+    "textPath": "knowledge/text/context/dopuszczanie/men-przewodnik-dla-rzeczoznawcy-jezykowego-2017.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Kryteria oceny podręcznika w aspekcie językowym — przewodnik dla rzeczoznawców (2017)",
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-wytyczne-edytorskie-jezykowe",
+    "title": "Wytyczne edytorskie i językowe do opracowania podręczników (MEN; PDF z XII 2019, nadal publikowany w 2026)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/155e194e-f711-441d-a8db-a256d0a73654",
+    "retrieved": "2026-11-27",
+    "sha256": "aba0a7d61df04ecb04177eeef57bb1ba530552bcf3008804affaf27882680aa7",
+    "bytes": 480175,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-wytyczne-edytorskie-i-jezykowe-podrecznikow.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/men-wytyczne-edytorskie-i-jezykowe-podrecznikow.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Rozwinięcie kryteriów opinii językowej: segmentacja tekstu, komponent informacyjny, zadaniowy, ikoniczno-edytorski, komunikatywność, poprawność językowa i stylowa; opracowane z wydawcami; podstawa: 'Kryteria oceny podręcznika szkolnego w aspekcie językowym'",
+    "pages": 3,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-wytyczne-projektowanie-graficzne",
+    "title": "Wytyczne do uniwersalnego projektowania graficznego podręczników (MEN; PDF z XII 2019, nadal publikowany w 2026)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/9b3269bf-d19c-4597-a697-5c46d3377058",
+    "retrieved": "2026-11-27",
+    "sha256": "51104ac3badc26b6d1224595233b01e39966c099d3c5ee787d0a6a2f5859b5cb",
+    "bytes": 494251,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-wytyczne-uniwersalne-projektowanie-graficzne-podrecznikow.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/men-wytyczne-uniwersalne-projektowanie-graficzne-podrecznikow.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Rozwinięcie kryterium szaty graficznej z opinii merytoryczno-dydaktycznej: struktura podręcznika, tekst, kolor, grafika; projektowanie uniwersalne (dostępność)",
+    "pages": 6,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-wzor-opinii-jezykowej",
+    "title": "Wzór opinii językowej podręcznika (MEN)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/5ce15b97-ac58-4c67-b5a7-0ac32230f6c3",
+    "retrieved": "2026-11-27",
+    "sha256": "052350831e0bdbe43f4cf8ce87887dbe8df4e88a391ec9ea1ce2f80fc6e3006a",
+    "bytes": 19944,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-wzor-opinii-jezykowej.docx",
+    "textPath": "knowledge/text/context/dopuszczanie/men-wzor-opinii-jezykowej.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Formularz opinii językowej — kryteria oceny poprawności językowej i komunikatywności",
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-wzor-opinii-merytoryczno-dydaktycznej",
+    "title": "Wzór opinii merytoryczno-dydaktycznej podręcznika (MEN, wersja 2026-10-21)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/a25eb153-af80-42f6-bd41-7a1f78d621a2",
+    "retrieved": "2026-11-27",
+    "sha256": "580cfd50074fb871994b1ab5a107b66107918ff2124188af4842b79afdffb8ea",
+    "bytes": 34238,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-wzor-opinii-merytoryczno-dydaktycznej-2026-10-21.docx",
+    "textPath": "knowledge/text/context/dopuszczanie/men-wzor-opinii-merytoryczno-dydaktycznej-2026-10-21.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Formularz, który wypełnia rzeczoznawca — de facto lista kryteriów oceny merytoryczno-dydaktycznej (w tym e-podręcznika)",
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-men-wzor-wniosku-pp2026",
+    "title": "Wzór wniosku o dopuszczenie do użytku szkolnego podręcznika do kształcenia ogólnego uwzględniającego podstawę programową z 11 marca 2026 r. (MEN, wersja 2026-10-21)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/140c090f-99d1-42e2-8bb2-2e60de1ee141",
+    "retrieved": "2026-11-27",
+    "sha256": "a43a78267c2b47c1c0c1b9da905228079141d4d5100e70b173b0302b8d99b057",
+    "bytes": 24778,
+    "rawPath": "knowledge/raw/context/dopuszczanie/men-wzor-wniosku-dopuszczenie-pp2026.docx",
+    "textPath": "knowledge/text/context/dopuszczanie/men-wzor-wniosku-dopuszczenie-pp2026.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "topic": "dopuszczanie",
+    "notes": "Formularz wniosku wydawcy (wnioskodawcy) dla podręczników do nowej podstawy SP 2026",
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-ore-standard-wcag-2026",
+    "title": "Standardy przygotowywania treści zgodnie z wytycznymi WCAG 2.1 na poziomie AA — standard zgodności publikowanych treści z wytycznymi WCAG (ORE, praca zbiorowa, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/uploads/2026/09/praca-zbiorowa-standard-zgodnosci-publikowanych-tresci-z-wytycznymi-wcag-2026.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8ca62beb7b29702f6827c76a3ba64feb57d2f634239b56dc41de86dd2b773053",
+    "bytes": 1136095,
+    "rawPath": "knowledge/raw/context/dopuszczanie/ore-standard-zgodnosci-tresci-z-wcag-2026.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/ore-standard-zgodnosci-tresci-z-wcag-2026.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Praktyczny standard ORE przygotowania dostępnych treści (dokumenty, multimedia, strony) wg WCAG 2.1 AA — punkt odniesienia dla dostępności e-podręcznika",
+    "pages": 30,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-dop-projekt-rozp-2026-04-osr",
+    "title": "Projekt rozporządzenia Ministra Edukacji zmieniającego rozporządzenie w sprawie dopuszczania do użytku szkolnego podręczników — Ocena Skutków Regulacji (23.04.2026)",
+    "publisher": "MEN (dokument przekazany KWRiST; kopia ze strony Związku Powiatów Polskich)",
+    "url": "https://zpp.pl/storage/library/2026-04/20c54797339e5e1f40a4bb71bd84a6b3.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d7c9c6d95b8e6a14bac88c29c91390df901532f4da8bbdbd3320051227bf99b4",
+    "bytes": 157716,
+    "rawPath": "knowledge/raw/context/dopuszczanie/projekt-rozp-zmiana-dopuszczanie-2026-04-osr.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/projekt-rozp-zmiana-dopuszczanie-2026-04-osr.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "OSR: 39 wydawców, 716 rzeczoznawców (dane MEN); nr w wykazie prac legislacyjnych Ministra Edukacji – 108; porównanie z krajami OECD/UE",
+    "pages": 6
+  },
+  {
+    "id": "ctx-dop-projekt-rozp-2026-04-uzasadnienie",
+    "title": "Projekt rozporządzenia Ministra Edukacji zmieniającego rozporządzenie w sprawie dopuszczania do użytku szkolnego podręczników (kwiecień 2026) — uzasadnienie",
+    "publisher": "MEN (dokument przekazany KWRiST; kopia ze strony Związku Powiatów Polskich)",
+    "url": "https://zpp.pl/storage/library/2026-04/adae9be8f01997d3e820ccaca607354e.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "0c8ae328f07cbd04b0e7b5fba8f9f0848da448537bc868a40d69ee3243d5dcc7",
+    "bytes": 104383,
+    "rawPath": "knowledge/raw/context/dopuszczanie/projekt-rozp-zmiana-dopuszczanie-2026-04-uzasadnienie.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/projekt-rozp-zmiana-dopuszczanie-2026-04-uzasadnienie.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Uzasadnienie zmian opłat (wynagrodzenie rzeczoznawców 1600→2800 zł) i zapowiedź ODRĘBNEGO projektu (jeszcze w 2026 r.) zwiększającego liczbę opinii: 4 dla podręcznika papierowego, 5 dla elektronicznego",
+    "pages": 7
+  },
+  {
+    "id": "ctx-dop-sejm-druk-2178",
+    "title": "Rządowy projekt ustawy o zmianie ustawy o systemie oświaty oraz ustawy o finansowaniu zadań oświatowych — druk sejmowy nr 2178 (X kadencja, 19.01.2026; UD353) z uzasadnieniem i OSR",
+    "publisher": "Sejm RP (api.sejm.gov.pl)",
+    "url": "https://api.sejm.gov.pl/sejm/term10/prints/2178/2178.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d5db27f599ba292a68b778af3cb2f6e764e17aeb4e85d2608237178a551917b0",
+    "bytes": 1680913,
+    "rawPath": "knowledge/raw/context/dopuszczanie/sejm-druk-2178-projekt-ustawy-uso-ufzo.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/sejm-druk-2178-projekt-ustawy-uso-ufzo.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Uzasadnienie podwyżki opłat za dopuszczenie (więcej opinii rzeczoznawców) i nowych limitów wydatków na podręczniki 2026–2035; uchwalony jako Dz.U. 2026 poz. 319",
+    "pages": 32
+  },
+  {
+    "id": "ctx-dop-ufzo-tekst-ujednolicony",
+    "title": "Ustawa z dnia 27 października 2017 r. o finansowaniu zadań oświatowych — tekst ujednolicony ISAP (po zmianach, w tym Dz.U. 2026 poz. 319)",
+    "publisher": "ISAP / Kancelaria Sejmu",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2017/2203/text/U/D20172203Lj.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "a52678ad40518fd7444e9bbdc940e131f08bdda9d4851763377c0879836c1a16",
+    "bytes": 1053751,
+    "rawPath": "knowledge/raw/context/dopuszczanie/ufzo-tekst-ujednolicony-isap.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/ufzo-tekst-ujednolicony-isap.txt",
+    "kind": "tekst-ujednolicony",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Rozdział o dotacji celowej na wyposażenie szkół w podręczniki, materiały edukacyjne i ćwiczeniowe (art. 55–60) oraz limity wydatków budżetu państwa (art. 120) na lata 2026–2035",
+    "pages": 141
+  },
+  {
+    "id": "ctx-dop-uso-dzu-2025-881",
+    "title": "Obwieszczenie Marszałka Sejmu RP z dnia 11 czerwca 2025 r. w sprawie ogłoszenia jednolitego tekstu ustawy o systemie oświaty (Dz.U. 2025 poz. 881)",
+    "publisher": "Dziennik Ustaw / ISAP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/881/text/O/D20250881.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "3e587f0432d6950f7d8f4924787b09ecba5f9e41b575d2403b8b4ccf4b51d7e6",
+    "bytes": 1485078,
+    "rawPath": "knowledge/raw/context/dopuszczanie/uso-dzu-2025-881-tekst-jednolity.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/uso-dzu-2025-881-tekst-jednolity.txt",
+    "kind": "tekst-ujednolicony",
+    "versionIds": [
+      "pp2025",
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Urzędowy tekst jednolity USO (stan sprzed zmian z Dz.U. 2025 poz. 1019, 2026 poz. 203 i 2026 poz. 319)",
+    "pages": 121
+  },
+  {
+    "id": "ctx-dop-uso-tekst-ujednolicony",
+    "title": "Ustawa z dnia 7 września 1991 r. o systemie oświaty — tekst ujednolicony ISAP (stan po zmianach, w tym Dz.U. 2026 poz. 319)",
+    "publisher": "ISAP / Kancelaria Sejmu",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/1991/425/text/U/D19910425Lj.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "83b68cd1d56b4666d4e00e962388ddc90897a25941299f36d7bd22b6563a3fee",
+    "bytes": 1403507,
+    "rawPath": "knowledge/raw/context/dopuszczanie/uso-tekst-ujednolicony-isap.pdf",
+    "textPath": "knowledge/text/context/dopuszczanie/uso-tekst-ujednolicony-isap.txt",
+    "kind": "tekst-ujednolicony",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "dopuszczanie",
+    "notes": "Tekst ujednolicony (opracowanie Kancelarii Sejmu, niewiążący) ustawy o systemie oświaty; rozdział 2a (art. 22a–22aw) — podręczniki, materiały edukacyjne i ćwiczeniowe, dopuszczanie, rzeczoznawcy, wykaz; art. 4 definicje",
+    "pages": 228
+  },
+  {
+    "id": "ctx-egz-dzu-2022-1116",
+    "title": "Ustawa z dnia 12 maja 2022 r. o zmianie ustawy o systemie oświaty oraz niektórych innych ustaw (Dz.U. 2022 poz. 1116)",
+    "publisher": "Dziennik Ustaw / Sejm RP (ELI API)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/1116/text/O/D20221116.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "0848e5ea070df558b00f2823a3f8fc15e7071f7c5ba88fbc55d2b8f145b31e2c",
+    "bytes": 567608,
+    "rawPath": "knowledge/raw/context/egzaminy/dzu-2022-1116-ustawa-zmiana-uso-egzaminy.pdf",
+    "textPath": "knowledge/text/context/egzaminy/dzu-2022-1116-ustawa-zmiana-uso-egzaminy.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Art. 1 pkt 3: uchylenie art. 44zu ust. 3 pkt 4 USO – rezygnacja z przedmiotu do wyboru na E8. Art. 9–12: wymagania egzaminacyjne (zredukowane) dla E8 i matury w latach szk. 2022/23 i 2023/24; od 2024/25 egzaminy wg podstawy programowej.",
+    "pages": 20
+  },
+  {
+    "id": "ctx-egz-dzu-2024-1933",
+    "title": "Ustawa z dnia 21 listopada 2024 r. o zmianie ustawy o systemie oświaty oraz niektórych innych ustaw (Dz.U. 2024 poz. 1933)",
+    "publisher": "Dziennik Ustaw / Sejm RP (ELI API)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1933/text/O/D20241933.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "e0c7238eef565f12a091dda8f4c75d917fe08fb81d265c79e198fb0fecd8ce98",
+    "bytes": 844348,
+    "rawPath": "knowledge/raw/context/egzaminy/dzu-2024-1933-ustawa-zmiana-uso-matura-2025-2027.pdf",
+    "textPath": "knowledge/text/context/egzaminy/dzu-2024-1933-ustawa-zmiana-uso-matura-2025-2027.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Art. 8–10: matura wg podstawy programowej od 2024/25; w latach szk. 2024/25–2026/27 do zdania matury wystarczy przystąpić do przedmiotu dodatkowego (brak progu 30%); od 2027/28 stosuje się art. 44zzl ust. 1 USO (30% z co najmniej jednego przedmiotu dodatkowego).",
+    "pages": 37
+  },
+  {
+    "id": "ctx-egz-dzu-2025-121",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 27 stycznia 2025 r. zmieniające rozporządzenie w sprawie szczegółowych warunków i sposobu przeprowadzania egzaminu ósmoklasisty (Dz.U. 2025 poz. 121)",
+    "publisher": "Dziennik Ustaw / Sejm RP (ELI API)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/121/text/O/D20250121.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "0e3d38b9863c19a2a3d7cb9f35180c0bf8e08a8b602b28e4382af182a058b8cb",
+    "bytes": 158401,
+    "rawPath": "knowledge/raw/context/egzaminy/dzu-2025-121-rozp-e8-zmiana.pdf",
+    "textPath": "knowledge/text/context/egzaminy/dzu-2025-121-rozp-e8-zmiana.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": "sp",
+    "topic": "egzaminy",
+    "notes": "Wydłużenie E8 od 2025 r.: polski 150 min, matematyka 125 min, język obcy 110 min; CKE miała do 31.01.2025 ogłosić nowe informatory E8 od 2024/2025 (stąd 'Warszawa 2025' w informatorach).",
+    "pages": 2
+  },
+  {
+    "id": "ctx-egz-dzu-2025-881-uso-tj",
+    "title": "Obwieszczenie Marszałka Sejmu z dnia 11 czerwca 2025 r. w sprawie ogłoszenia jednolitego tekstu ustawy o systemie oświaty (Dz.U. 2025 poz. 881)",
+    "publisher": "Dziennik Ustaw / Sejm RP (ELI API)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/881/text/O/D20250881.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "3e587f0432d6950f7d8f4924787b09ecba5f9e41b575d2403b8b4ccf4b51d7e6",
+    "bytes": 1485078,
+    "rawPath": "knowledge/raw/context/egzaminy/dzu-2025-881-ustawa-o-systemie-oswiaty-tj.pdf",
+    "textPath": "knowledge/text/context/egzaminy/dzu-2025-881-ustawa-o-systemie-oswiaty-tj.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2025",
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Tekst jednolity USO: rozdział 3b – egzamin ósmoklasisty (art. 44zs–44zzaa; art. 44zu ust. 3: tylko polski, matematyka, język obcy) i maturalny (art. 44zzb–; art. 44zzl warunki zdania). Późniejsze nowelizacje (Dz.U. 2025 poz. 1019; 2026 poz. 203, 319) nie zmieniają przepisów o przedmiotach egzaminacyjnych (sprawdzone 27.11.2026).",
+    "pages": 121
+  },
+  {
+    "id": "ctx-egz-e8-informator-czesc-ogolna-od-2026",
+    "title": "CKE: Informator o egzaminie ósmoklasisty od roku szkolnego 2024/2025 – część ogólna (wersja obowiązująca od 2026 r., plik z 13.10.2025)",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informatory/2026/20251013%20Informator%20Cz%C4%99%C5%9B%C4%87%20og%C3%B3lna%20E8%20od%202026.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "56173aa8b6b7aa496c15b604386da3ce2906de5d67ee5bb8c07b5565c25eb5f0",
+    "bytes": 974006,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-informator-czesc-ogolna-od-2026.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-informator-czesc-ogolna-od-2026.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "topic": "egzaminy",
+    "notes": "Część ogólna informatora E8: przedmioty egzaminacyjne (polski, matematyka, język obcy), podstawa prawna, przebieg i zasady egzaminu. Link ze strony cke.gov.pl/egzamin-osmoklasisty/informatory/ (stan 27.11.2026).",
+    "pages": 21
+  },
+  {
+    "id": "ctx-egz-e8-informator-jezyk-angielski-od-2025",
+    "title": "CKE: Informator o egzaminie ósmoklasisty z języka angielskiego od roku szkolnego 2024/2025",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informatory/2025/standard/Informator_P1_2025_angielski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "dbbdae469ab8d47dc4ca799bde9f547266da3dd2bcf8b20e5d08f47c8d94e1cf",
+    "bytes": 1681455,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-informator-jezyk-angielski-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-informator-jezyk-angielski-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy E8 – język angielski (wariant II.1 podstawy); opis egzaminu, wymagania, przykładowe zadania.",
+    "pages": 60
+  },
+  {
+    "id": "ctx-egz-e8-informator-jezyk-polski-od-2025",
+    "title": "CKE: Informator o egzaminie ósmoklasisty z języka polskiego od roku szkolnego 2024/2025",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informatory/2025/standard/Informator_E8_polski_2025_P1.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "bbd05c9d24fe0c366d6c234889e286add3890065709c048e29507943c5deed1f",
+    "bytes": 1230033,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-informator-jezyk-polski-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-informator-jezyk-polski-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy E8 – język polski; opis egzaminu, wymagania z podstawy programowej (uszczuplonej 2024) sprawdzane na egzaminie, przykładowe zadania z rozwiązaniami.",
+    "pages": 96
+  },
+  {
+    "id": "ctx-egz-e8-informator-matematyka-od-2025",
+    "title": "CKE: Informator o egzaminie ósmoklasisty z matematyki od roku szkolnego 2024/2025",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/Informatory/2025/standard/Informator_E8_matematyka_2025_P1.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "73ebe2b2850bb4ec3496e9e55a41c7e498fcfc420181ecd1419d038e2e954d84",
+    "bytes": 879149,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-informator-matematyka-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-informator-matematyka-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy E8 – matematyka; opis egzaminu, wymagania podstawy programowej 2024, przykładowe zadania.",
+    "pages": 68
+  },
+  {
+    "id": "ctx-egz-em-informator-czesc-ogolna-wer-2027",
+    "title": "CKE: Informator o egzaminie maturalnym od roku szkolnego 2024/2025 – część ogólna (Formuła 2023), wersja na 2027 r. (plik z 20.08.2026)",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2026/20260820_Informator_Cz%C4%99%C5%9B%C4%87_og%C3%B3lna_EM23_wer_2027.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "f97c066afc5354c4e8d38295903c0cd2db7354c31be171b8170ca5e73d4eea4f",
+    "bytes": 1661411,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-czesc-ogolna-wer-2027.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-czesc-ogolna-wer-2027.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Część ogólna informatora maturalnego Formuła 2023: przedmioty obowiązkowe i dodatkowe, poziomy, warunki zdania, ograniczenia wyboru (sekcje D i E), podstawa prawna (Dz.U. 2024 poz. 1019). Link ze strony cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/informatory/.",
+    "pages": 47
+  },
+  {
+    "id": "ctx-egz-em-informator-historia-od-2025-2026",
+    "title": "CKE: Informator o egzaminie maturalnym z historii od roku szkolnego 2025/2026 (dla LO) oraz od 2026/2027 (dla technikum)",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2025_historia_2025_2026.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "62f4087a85359c31d34ee8cb3cfa8bd12f71a87feb169eb511e408533342d455",
+    "bytes": 5246028,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-historia-od-2025-2026.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-historia-od-2025-2026.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Historia PR dla roczników od 2022 r. (z HiT/edukacją obywatelską); egzamin obejmuje wymagania zakresu rozszerzonego historii z zał. nr 1 podstawy 2024.",
+    "pages": 122
+  },
+  {
+    "id": "ctx-egz-em-informator-jezyk-angielski",
+    "title": "CKE: Informator o egzaminie maturalnym z języka angielskiego od roku szkolnego 2024/2025 (Formuła 2023) – poziomy podstawowy, rozszerzony, dwujęzyczny i część ustna",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM_2024_angielski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8940a79e24aa315c6a1590de53e29e0db1ea0842d4364453f3407c1c6131b992",
+    "bytes": 8089404,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-jezyk-angielski-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-jezyk-angielski-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy matury – język angielski (PP, PR, DJ, ustny); wymagania podstawy 2024 (warianty III.1.P/III.1.R/III.DJ), przykładowe zadania.",
+    "pages": 212
+  },
+  {
+    "id": "ctx-egz-em-informator-jezyk-polski-pp",
+    "title": "CKE: Informator o egzaminie maturalnym z języka polskiego na poziomie podstawowym od roku szkolnego 2024/2025 (Formuła 2023)",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2024_jezyk_polski_pp.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "29cdc3580bf7a08152f8a531fa80ee2d9302365c7a7783d0f03d542102bc9ace",
+    "bytes": 3821546,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-jezyk-polski-pp-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-jezyk-polski-pp-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy matury – język polski PP (część pisemna i ustna), wymagania podstawy 2024, lektury, przykładowe zadania.",
+    "pages": 272
+  },
+  {
+    "id": "ctx-egz-em-informator-jezyk-polski-pr",
+    "title": "CKE: Informator o egzaminie maturalnym z języka polskiego na poziomie rozszerzonym od roku szkolnego 2024/2025 (Formuła 2023)",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2024_jezyk_polski_pr.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "2ecbd43e9542ee97325a7c21fd979933597028fb058ba120c430eeb81ff378ad",
+    "bytes": 1264654,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-jezyk-polski-pr-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-jezyk-polski-pr-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy matury – język polski PR; wymagania podstawy 2024 (zakres podstawowy i rozszerzony), przykładowe zadania.",
+    "pages": 96
+  },
+  {
+    "id": "ctx-egz-em-informator-matematyka-pp",
+    "title": "CKE: Informator o egzaminie maturalnym z matematyki na poziomie podstawowym od roku szkolnego 2024/2025 (Formuła 2023)",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2024_matematyka_pp.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "88a0ea8e2ee444506cca5e89c860178e33b04f181650a36d9c9b4dc9bbe625b2",
+    "bytes": 4408022,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-matematyka-pp-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-matematyka-pp-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy matury – matematyka PP; wymagania podstawy 2024, przykładowe zadania. Do egzaminu: Wybrane wzory matematyczne (osobny plik, niepobrany).",
+    "pages": 158
+  },
+  {
+    "id": "ctx-egz-em-informator-matematyka-pr",
+    "title": "CKE: Informator o egzaminie maturalnym z matematyki na poziomie rozszerzonym od roku szkolnego 2024/2025 (Formuła 2023)",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EM2024_matematyka_pr.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "bd408cdc8877e04ec79aac3177fab304e6f66c6b5fa152d8d3436d4acfb2bc6f",
+    "bytes": 5771172,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-matematyka-pr-od-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-matematyka-pr-od-2025.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Informator przedmiotowy matury – matematyka PR; wymagania podstawy 2024 (zakres podstawowy i rozszerzony), przykładowe zadania.",
+    "pages": 142
+  },
+  {
+    "id": "ctx-egz-em-informator-wos-od-2025-2026",
+    "title": "CKE: Informator o egzaminie maturalnym z wiedzy o społeczeństwie od roku szkolnego 2025/2026 (dla LO) oraz od 2026/2027 (dla technikum) – WOS (22)",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/Informatory/2024/Informator_EMod2025_Wos.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "e35a03ffac7cb3b4eb54c2e4b183047fad001d713abba039e89b5d06eb69cf72",
+    "bytes": 1035368,
+    "rawPath": "knowledge/raw/context/egzaminy/em-informator-wos-od-2025-2026.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-informator-wos-od-2025-2026.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "WOS (22) – dla rozpoczynających szkołę ponadpodstawową od 2022 r. (roczniki z HiT, potem z edukacją obywatelską); egzamin obejmuje wymagania zakresu rozszerzonego WOS z zał. nr 1 podstawy 2024. Istotne dla pytania o HiT/edukację obywatelską na maturze.",
+    "pages": 82
+  },
+  {
+    "id": "ctx-egz-em-podstawa-programowa-2024-cke",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla LO, technikum oraz branżowej szkoły II stopnia (Dz.U. 2024 poz. 1019) – kopia publikowana przez CKE jako podstawa wymagań matury od 2025 r.",
+    "publisher": "CKE (kopia aktu z Dziennika Ustaw)",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/podstawa_programowa/DU_programowej_2024.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ce1ee4c57971f61aaef50f991e79d1dffcf6fd584d8fb1737565905e40d05ca4",
+    "bytes": 3463804,
+    "rawPath": "knowledge/raw/context/egzaminy/em-podstawa-programowa-2024-dzu-2024-1019-cke.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-podstawa-programowa-2024-dzu-2024-1019-cke.txt",
+    "kind": "informator",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "CKE: od 2025 r. matura w Formule 2023 sprawdza wymagania ogólne i szczegółowe podstawy programowej z 2024 r. (ten akt). Zał. 1 – podstawa LO/technikum; zał. 4 – historia i WOS dla rozpoczynających przed 1.09.2022; zał. 5 – HiT dla rozpoczynających przed 1.09.2024. 524 s., ta sama treść co Dz.U. 2024 poz. 1019 (plik ISAP ok. 45 MB – ten jest mniejszy). Nie obejmuje zmian z Dz.U. 2025 poz. 382 (edukacja obywatelska, edukacja zdrowotna) – nie są to przedmioty maturalne.",
+    "pages": 524,
+    "kindDetail": "wymagania"
+  },
+  {
+    "id": "ctx-egz-em-polski-ustny-zadania-jawne-2026-2028",
+    "title": "Komunikat dyrektora CKE w sprawie listy jawnych zadań w części ustnej egzaminu maturalnego z języka polskiego w latach 2026, 2027 i 2028",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/komunikaty/2026_2027/J%C4%98ZYK%20POLSKI_Zadania%20jawne%20na%202026%20r._2027%20r.%20i%202028%20r.%20_KOMUNIKAT.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "259d2551975b355a84805876d883df20f9be9f2e3e215227833701149533779e",
+    "bytes": 255402,
+    "rawPath": "knowledge/raw/context/egzaminy/em-komunikat-polski-ustny-zadania-jawne-2026-2028.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-komunikat-polski-ustny-zadania-jawne-2026-2028.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Lista jawnych zadań (pytań) na ustną maturę z polskiego 2026–2028 (Formuła 2023), odwołania do lektur obowiązkowych z podstawy 2024. Przydatne do oznaczania treści LO 'na egzamin ustny'.",
+    "pages": 8,
+    "kindDetail": "komunikat"
+  },
+  {
+    "id": "ctx-egz-em-polski-ustny-zadania-jawne-2029-2031",
+    "title": "Komunikat dyrektora CKE w sprawie listy jawnych zadań w części ustnej egzaminu maturalnego z języka polskiego w latach 2029–2031",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/komunikaty/2029-2031/J%C4%98ZYK%20POLSKI_Zadania%20jawne%20w%20latach%202029-2031_KOMUNIKAT.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "162b0b87ba4cbe8f20c9ddd44eb48d928825cf7325a5e52a7156309211d58730",
+    "bytes": 250382,
+    "rawPath": "knowledge/raw/context/egzaminy/em-komunikat-polski-ustny-zadania-jawne-2029-2031.pdf",
+    "textPath": "knowledge/text/context/egzaminy/em-komunikat-polski-ustny-zadania-jawne-2029-2031.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "egzaminy",
+    "notes": "Lista jawnych zadań na ustną maturę z polskiego 2029–2031 (Formuła 2023). Dowód, że CKE planuje Formułę 2023 co najmniej do 2031 r. (absolwenci technikum, poprawki); dla absolwentów LO w 2031 r. MEN zapowiada nową formułę – do wyjaśnienia.",
+    "pages": 8,
+    "kindDetail": "komunikat"
+  },
+  {
+    "id": "ctx-egz-ibe-zalozenia-egzaminow-2025",
+    "title": "IBE PIB: Egzaminy oraz system monitoringu i ewaluacji nauczycieli i szkół – kluczowe założenia (prezentacja, dr Tomasz Gajderowicz, lipiec 2025)",
+    "publisher": "IBE PIB",
+    "url": "https://www.ibe.edu.pl/images/Zmiany_w_szkolach/PREZENTACJA_VI_Egzaminy_oraz_system_monitoringu_i_ewaluacji.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "b5160cfbf8f08897b23184100061393fc078bea5fd5fa98a458609ba3c24c9a6",
+    "bytes": 903636,
+    "rawPath": "knowledge/raw/context/egzaminy/ibe-egzaminy-kluczowe-zalozenia-2025.pdf",
+    "textPath": "knowledge/text/context/egzaminy/ibe-egzaminy-kluczowe-zalozenia-2025.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Jedyny znaleziony dokument z merytorycznymi założeniami nowych egzaminów w Reformie26: perspektywa egzaminów 2031–2035, cyfryzacja, testy adaptacyjne, skalowanie IRT, zgodność z formatem nowej podstawy (PPKO) i profilem absolwenta, rozważane wielokrotne podejście. Kierunki, nie przepisy. Plik utworzony 4.07.2025.",
+    "pages": 18
+  },
+  {
+    "id": "ctx-egz-komunikat-harmonogram-2026",
+    "title": "Komunikat dyrektora CKE z 20 sierpnia 2025 r. w sprawie harmonogramu przeprowadzania egzaminu ósmoklasisty i egzaminu maturalnego w 2026 r.",
+    "publisher": "CKE",
+    "url": "https://cke.gov.pl/images/_EGZAMIN_MATURALNY_OD_2023/komunikaty/2026/komunikaty/20250820%20E8%20EM%20Komunikat%20o%20harmonogramie%202026.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "b4dbc3474e0dc52507bd21ab5a2fc18c390a976fefc9f1349aa9d0f0104e5c85",
+    "bytes": 366009,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-em-komunikat-harmonogram-2026.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-em-komunikat-harmonogram-2026.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Wspólny komunikat E8 + matura 2026: terminy główne, dodatkowe, poprawkowe, godziny. Dotyczy obu szkół (sp i lo), stąd school=null. URL odnaleziony w katalogu komunikatów 2026 na cke.gov.pl.",
+    "pages": 8,
+    "kindDetail": "komunikat"
+  },
+  {
+    "id": "ctx-egz-komunikat-harmonogram-2027",
+    "title": "Komunikat dyrektora CKE z 20 sierpnia 2026 r. w sprawie harmonogramu przeprowadzania egzaminu ósmoklasisty i egzaminu maturalnego w 2027 r.",
+    "publisher": "CKE",
+    "url": "http://cke.gov.pl/images/_EGZAMIN_OSMOKLASISTY/2026_2027/komunikaty/20260820_E8_EM_Komunikat_o_harmonogramie_2027_fin.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "786f83fc94121865c3292cf3f15fa292b27087a2c484e60fe9afa21c210614ad",
+    "bytes": 403207,
+    "rawPath": "knowledge/raw/context/egzaminy/e8-em-komunikat-harmonogram-2027.pdf",
+    "textPath": "knowledge/text/context/egzaminy/e8-em-komunikat-harmonogram-2027.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Wspólny komunikat E8 + matura 2027: terminy główne, dodatkowe, poprawkowe, godziny. Dotyczy obu szkół (sp i lo), stąd school=null. Link ze stron Harmonogram, komunikaty i informacje (E8 i EM).",
+    "pages": 10,
+    "kindDetail": "komunikat"
+  },
+  {
+    "id": "ctx-egz-men-reforma26-faq",
+    "title": "MEN: Reforma26. Kompas Jutra – najczęściej zadawane pytania (m.in. 'Czy zmieni się egzamin ósmoklasisty lub matura?')",
+    "publisher": "MEN",
+    "url": "https://reforma26.men.gov.pl/najczesciej-zadawane-pytania/",
+    "retrieved": "2026-11-27",
+    "sha256": "d4f01ac0784c80190605714141496ab24edd2e0937419179a1b95f1b4288b30b",
+    "bytes": 75587,
+    "rawPath": "knowledge/raw/context/egzaminy/men-reforma26-faq.html",
+    "textPath": "knowledge/text/context/egzaminy/men-reforma26-faq.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Zrzut HTML FAQ z 27.11.2026: zmienione egzaminy E8 i maturalny od 2031 r.; założenia mają być przedmiotem konsultacji publicznych."
+  },
+  {
+    "id": "ctx-egz-men-reforma26-harmonogram",
+    "title": "MEN: Reforma26. Kompas Jutra – strona główna z harmonogramem wdrażania (m.in. wrzesień 2029: informatory o E8 i maturze; 2031: nowy E8 i matura LO; 2032: matura technikum)",
+    "publisher": "MEN",
+    "url": "https://reforma26.men.gov.pl/",
+    "retrieved": "2026-11-27",
+    "sha256": "e49817866fbd71fb0ad8a704a9aee061f1022be91dbac0cc33580c95249c4c92",
+    "bytes": 454025,
+    "rawPath": "knowledge/raw/context/egzaminy/men-reforma26-harmonogram.html",
+    "textPath": "knowledge/text/context/egzaminy/men-reforma26-harmonogram.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "egzaminy",
+    "notes": "Zrzut HTML strony reforma26.men.gov.pl z 27.11.2026; oficjalna zapowiedź terminów nowych egzaminów. Brak szczegółów formuły."
+  },
+  {
+    "id": "ctx-mat-ibe-r26-komentarz-ewczesnoszkolna",
+    "title": "Komentarz dydaktyczny do podstawy programowej: edukacja wczesnoszkolna (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Komentarze_dydaktyczne/Edukacja%20wczesnoszkolna_komentarz_do_podstawy.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "6a7c845f072926ed20f588a584a4b29e95469e943cd4de83176a8002e16bc564",
+    "bytes": 2344185,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-komentarz-dydaktyczny-edukacja-wczesnoszkolna.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-komentarz-dydaktyczny-edukacja-wczesnoszkolna.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Komentarz dydaktyczny autorów podstawy (przewodnik metodyczny) — kl. 1–3",
+    "pages": 158
+  },
+  {
+    "id": "ctx-mat-ibe-r26-komentarz-jezyk-polski",
+    "title": "Komentarz dydaktyczny do podstawy programowej: język polski (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Komentarze_dydaktyczne/Jzyk%20polski_komentarz_do_podstawy.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "78b732c1f0faca5b886b4d6c5505bc449d7c73d4cf341f18b92e698b0e34be60",
+    "bytes": 1267020,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-komentarz-dydaktyczny-jezyk-polski.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-komentarz-dydaktyczny-jezyk-polski.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Komentarz dydaktyczny autorów podstawy (przewodnik metodyczny) — język polski kl. 4–8",
+    "pages": 79
+  },
+  {
+    "id": "ctx-mat-ibe-r26-komentarz-matematyka",
+    "title": "Komentarz dydaktyczny do podstawy programowej: matematyka (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Komentarze_dydaktyczne/Matematyka_komentarz_do_podstawy.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "f34e64fb6f9ffc1b7d27c67200bdf8503087c462138a011ae604e29dfa37ad6a",
+    "bytes": 1490470,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-komentarz-dydaktyczny-matematyka.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-komentarz-dydaktyczny-matematyka.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Komentarz dydaktyczny autorów podstawy (przewodnik metodyczny) — matematyka kl. 4–8",
+    "pages": 91
+  },
+  {
+    "id": "ctx-mat-ibe-r26-komentarz-przyroda",
+    "title": "Komentarz dydaktyczny do podstawy programowej: przyroda (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Komentarze_dydaktyczne/Przyroda_komentarz_do_podstawy.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "92cf4b67375771fb95dee2a79d9ea5afdcae551c0407c3b7c189df6e318c4ddd",
+    "bytes": 900932,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-komentarz-dydaktyczny-przyroda.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-komentarz-dydaktyczny-przyroda.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Komentarz dydaktyczny autorów podstawy (przewodnik metodyczny) — przyroda kl. 4",
+    "pages": 78
+  },
+  {
+    "id": "ctx-mat-ibe-r26-szkol-ewczesnoszkolna",
+    "title": "Nowa podstawa programowa SP — materiały szkoleniowe: edukacja wczesnoszkolna (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Materialy_szkoleniowe/_nowa%20pp_%20materialy%20szkoleniowe_edukacja-wczesnoszkolna.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d365499f1e830db58efa6c2a3245a47db0d359bb09f0ac8f9ab0512d80ddef84",
+    "bytes": 270845,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-materialy-szkoleniowe-edukacja-wczesnoszkolna.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-materialy-szkoleniowe-edukacja-wczesnoszkolna.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Materiały szkoleniowe do I etapu (kl. 1–3)",
+    "pages": 20
+  },
+  {
+    "id": "ctx-mat-ibe-r26-szkol-jezyk-polski",
+    "title": "Nowa podstawa programowa SP — materiały szkoleniowe: język polski (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Materialy_szkoleniowe/_nowa%20pp_%20materialy%20szkoleniowe_j-polski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "bfa2fc2563d2e2fce9c818573ec142441ca55f7bee056931af32e55890cf83b2",
+    "bytes": 283032,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-materialy-szkoleniowe-jezyk-polski.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-materialy-szkoleniowe-jezyk-polski.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Materiały szkoleniowe do języka polskiego kl. 4–8",
+    "pages": 12
+  },
+  {
+    "id": "ctx-mat-ibe-r26-szkol-matematyka",
+    "title": "Nowa podstawa programowa SP — materiały szkoleniowe: matematyka (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Materialy_szkoleniowe/_nowa%20pp_%20materialy%20szkoleniowe_matematyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "04591da5a4a26e985c32f4c7987740fddc9ab3be3c6287aa30630b5e64fe95d3",
+    "bytes": 277701,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-materialy-szkoleniowe-matematyka.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-materialy-szkoleniowe-matematyka.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Materiały szkoleniowe do matematyki kl. 4–8",
+    "pages": 13
+  },
+  {
+    "id": "ctx-mat-ibe-r26-szkol-ogolna",
+    "title": "Nowa podstawa programowa SP — materiały szkoleniowe: część ogólna (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Materialy_szkoleniowe/_nowa%20pp_%20materialy%20szkoleniowe_czesc%20ogolna.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "7508c6c44f862e3e91a611d5d6837ad977ef2d269f0167d37461d6ad42ab2b24",
+    "bytes": 291341,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-materialy-szkoleniowe-czesc-ogolna.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-materialy-szkoleniowe-czesc-ogolna.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Materiały szkoleniowe autorów nowych podstaw (część przekrojowa); MEN nazywa materiały IBE 'przewodnikami metodycznymi' — wskazówka dla wydawców i recenzentów",
+    "pages": 23
+  },
+  {
+    "id": "ctx-mat-ibe-r26-szkol-przyroda",
+    "title": "Nowa podstawa programowa SP — materiały szkoleniowe: przyroda (IBE PIB, Reforma26)",
+    "publisher": "Instytut Badań Edukacyjnych PIB",
+    "url": "https://ibe.edu.pl/files/Reforma26/Materialy_szkoleniowe/_nowa%20pp_%20materialy%20szkoleniowe_przyroda.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "2a65ce0602f30ae68158b0a9b5b9338b620464b897bc8743c632eb4840396276",
+    "bytes": 454932,
+    "rawPath": "knowledge/raw/context/materialy/ibe-reforma26-materialy-szkoleniowe-przyroda.pdf",
+    "textPath": "knowledge/text/context/materialy/ibe-reforma26-materialy-szkoleniowe-przyroda.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Materiały szkoleniowe do przyrody kl. 4",
+    "pages": 17
+  },
+  {
+    "id": "ctx-mat-men-standard-techniczno-graficzny-2020",
+    "title": "Standard techniczno-graficzny e-materiałów (załącznik nr 17 do dokumentacji konkursowej MEN/EFS, 31.07.2020)",
+    "publisher": "Ministerstwo Edukacji Narodowej (archiwum EFS)",
+    "url": "https://efs-archiwum.men.gov.pl/wp-content/uploads/2020/07/Zalacznik_nr_17_Standard_techniczno-graficzny_31.07.20-1.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c7d4b1f2576ffc4fd048c8c9e32d80e8469916cabc196fc4638506a1faf8b791",
+    "bytes": 835264,
+    "rawPath": "knowledge/raw/context/materialy/men-efs-standard-techniczno-graficzny-e-materialow-2020.pdf",
+    "textPath": "knowledge/text/context/materialy/men-efs-standard-techniczno-graficzny-e-materialow-2020.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": null,
+    "topic": "materialy",
+    "notes": "Standard tworzenia e-materiałów dla ZPE (projekty POWER 2019–2023): struktura, metadane, licencje, formaty, interaktywne ćwiczenia, WCAG 2.1 — punkt odniesienia dla architektury naszego e-podręcznika",
+    "pages": 6,
+    "kindDetail": "wytyczne"
+  },
+  {
+    "id": "ctx-mat-ore-poradnik-r26-ewczesnoszkolna",
+    "title": "Podstawa programowa w Reformie26. Kompas Jutra — Edukacja wczesnoszkolna. Poradnik (ORE, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/plugins/download-attachments/includes/download.php?id=99205",
+    "retrieved": "2026-11-27",
+    "sha256": "71e1f04b5f4a919402ad7f90f1a841e86a0fc46b8adcdc161a3537e0fcade9c8",
+    "bytes": 1451251,
+    "rawPath": "knowledge/raw/context/materialy/ore-poradnik-reforma26-edukacja-wczesnoszkolna.pdf",
+    "textPath": "knowledge/text/context/materialy/ore-poradnik-reforma26-edukacja-wczesnoszkolna.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Poradnik ORE z serii 10 poradników do Reformy26 (sierpień 2026); kl. 1–3",
+    "pages": 86
+  },
+  {
+    "id": "ctx-mat-ore-poradnik-r26-jezyk-polski",
+    "title": "Podstawa programowa w Reformie26. Kompas Jutra — Język polski. Poradnik (ORE, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/plugins/download-attachments/includes/download.php?id=99209",
+    "retrieved": "2026-11-27",
+    "sha256": "2ce45f4bf6f313628c3a1bdb123ac6c2eeb42889af9106126a7e1096b5a7f702",
+    "bytes": 1582326,
+    "rawPath": "knowledge/raw/context/materialy/ore-poradnik-reforma26-jezyk-polski.pdf",
+    "textPath": "knowledge/text/context/materialy/ore-poradnik-reforma26-jezyk-polski.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Poradnik ORE z serii 10 poradników do Reformy26 (sierpień 2026); język polski kl. 4–8",
+    "pages": 60
+  },
+  {
+    "id": "ctx-mat-ore-poradnik-r26-matematyka",
+    "title": "Podstawa programowa w Reformie26. Kompas Jutra — Matematyka. Poradnik (ORE, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/plugins/download-attachments/includes/download.php?id=99213",
+    "retrieved": "2026-11-27",
+    "sha256": "d19a7961ca277fdc3605f2a1361dc0d7c78dc3cafc1289aad189fe2ffc70f417",
+    "bytes": 1056659,
+    "rawPath": "knowledge/raw/context/materialy/ore-poradnik-reforma26-matematyka.pdf",
+    "textPath": "knowledge/text/context/materialy/ore-poradnik-reforma26-matematyka.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Poradnik ORE z serii 10 poradników do Reformy26 (sierpień 2026); matematyka kl. 4–8",
+    "pages": 68
+  },
+  {
+    "id": "ctx-mat-ore-poradnik-r26-przyroda",
+    "title": "Podstawa programowa w Reformie26. Kompas Jutra — Przyroda. Poradnik (ORE, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/plugins/download-attachments/includes/download.php?id=99210",
+    "retrieved": "2026-11-27",
+    "sha256": "43175b7418620718716fec1a4a9a26ad0f6bbc44d99a778a262f194b6e7f9ce1",
+    "bytes": 998680,
+    "rawPath": "knowledge/raw/context/materialy/ore-poradnik-reforma26-przyroda.pdf",
+    "textPath": "knowledge/text/context/materialy/ore-poradnik-reforma26-przyroda.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "Poradnik ORE z serii 10 poradników do Reformy26 (sierpień 2026); przyroda kl. 4",
+    "pages": 60
+  },
+  {
+    "id": "ctx-mat-ore-ulotka-zpe-2026",
+    "title": "Ulotka informacyjna Zintegrowanej Platformy Edukacyjnej (ORE, 2026)",
+    "publisher": "Ośrodek Rozwoju Edukacji",
+    "url": "https://ore.edu.pl/wp-content/uploads/2026/04/ulotka-informacyjna-zpe.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "a2b45a69179de58f16dffa6caa1224bc6fd2cc3191a24a8b1fc84997245c021e",
+    "bytes": 1944454,
+    "rawPath": "knowledge/raw/context/materialy/ore-ulotka-informacyjna-zpe-2026.pdf",
+    "textPath": "knowledge/text/context/materialy/ore-ulotka-informacyjna-zpe-2026.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "materialy",
+    "notes": "Krótka informacja o ZPE (zpe.gov.pl) — zasoby, funkcje",
+    "pages": 2
+  },
+  {
+    "id": "ctx-mat-wnioski-men-pp2026",
+    "title": "Lista wniosków o dopuszczenie podręczników uwzględniających podstawę programową 2026 (zestawienie z podreczniki.men.gov.pl/wnioski, stan na 2026-11-27)",
+    "publisher": "MEN — podreczniki.men.gov.pl (zestawienie własne)",
+    "url": "https://podreczniki.men.gov.pl/wnioski",
+    "retrieved": "2026-11-27",
+    "sha256": "7d0b28e7305aa6fd5e5ba836142e57997227e96676e02307788a16ed8616f720",
+    "bytes": 10027,
+    "rawPath": "knowledge/raw/context/materialy/wnioski-o-dopuszczenie-men-pp2026-2026-11-27.csv",
+    "textPath": null,
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "68 unikalnych wniosków (portal podaje licznik 73): 58 'podręcznik dopuszczony', 8 'wskazano rzeczoznawców', 2 'w trakcie wyznaczania rzeczoznawców'; pola: data złożenia, wnioskodawca, tytuł, status, sygnatura DKO-WP.4080.*; zebrane ad hoc skryptem"
+  },
+  {
+    "id": "ctx-mat-wykaz-men-pp2026-sp",
+    "title": "Wykaz podręczników dopuszczonych do użytku szkolnego — podstawa programowa 2026, szkoła podstawowa (zestawienie z podreczniki.men.gov.pl, stan na 2026-11-27)",
+    "publisher": "MEN — podreczniki.men.gov.pl (zestawienie własne)",
+    "url": "https://podreczniki.men.gov.pl/podreczniki/1",
+    "retrieved": "2026-11-27",
+    "sha256": "b8d3c7b8e208f098e8a0a2aad2635e04f9dff606966a53f43b57df733946df1e",
+    "bytes": 20284,
+    "rawPath": "knowledge/raw/context/materialy/wykaz-podrecznikow-men-pp2026-sp-2026-11-27.csv",
+    "textPath": null,
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "materialy",
+    "notes": "62 pozycje (kl. 1–3: 18, kl. 4–8: 44), wszystkie w postaci papierowej (3 bez podanej postaci), decyzje 15.05–21.10.2026; zebrane ad hoc skryptem z formularza wyszukiwania i stron szczegółów (portal nie udostępnia CSV/API); pominięto nazwiska rzeczoznawców (tylko liczba); dla LO i BS I (podstawa 2026) brak pozycji"
+  },
+  {
+    "id": "ctx-mat-zpe-regulamin",
+    "title": "Regulamin korzystania ze Zintegrowanej Platformy Edukacyjnej (zpe.gov.pl)",
+    "publisher": "Ministerstwo Edukacji Narodowej / ZPE",
+    "url": "https://zpe.gov.pl/a/regulamin/D165C4tTy",
+    "retrieved": "2026-11-27",
+    "sha256": "32a0035613428bcc585237aba88216759a05333dbf3aba1cad03190abb40e43b",
+    "bytes": 45731,
+    "rawPath": "knowledge/raw/context/materialy/zpe-regulamin.html",
+    "textPath": "knowledge/text/context/materialy/zpe-regulamin.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "materialy",
+    "notes": "Zasady korzystania z ZPE, licencje na materiały użytkowników i zasoby platformy; stan na 2026-11-27"
+  },
+  {
+    "id": "ctx-rp-dzu-2024-781",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 20 maja 2024 r. w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2024 poz. 781)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1a8776fb73202f34d4950fb01a64574c6e212d8ac3906c06671aac051f0225ed",
+    "bytes": 2212717,
+    "rawPath": "knowledge/raw/context/ramowe-plany/D20240781.pdf",
+    "textPath": "knowledge/text/context/ramowe-plany/D20240781.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Ramowe plany nauczania obowiązujące od 1.09.2024 (SP: kl. I–VIII od 2024/25; LO: kl. I od 2024/25, kolejne klasy stopniowo; kl. II–IV LO wg planów z 2019 r.). Zmieniane Dz.U. 2025 poz. 363 i 2026 poz. 380; uchylone z dniem 1.09.2026 przez Dz.U. 2026 poz. 1028. Kopia także w raw/sp/pp2024 (agent SP).",
+    "pages": 35
+  },
+  {
+    "id": "ctx-rp-dzu-2024-80-tj-2019",
+    "title": "Obwieszczenie Ministra Edukacji w sprawie ogłoszenia jednolitego tekstu rozporządzenia MEN z dnia 3 kwietnia 2019 r. w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2024 poz. 80)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/80/text/O/D20240080.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "7a84f20802292a1cdf15b42664b740aed21c725bf203eca5d5da35d1c5f9ac7d",
+    "bytes": 2289275,
+    "rawPath": "knowledge/raw/context/ramowe-plany/D20240080.pdf",
+    "textPath": "knowledge/text/context/ramowe-plany/D20240080.txt",
+    "kind": "tekst-ujednolicony",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Tekst jednolity ramowych planów z 2019 r. (pierwotnie Dz.U. 2019 poz. 639). Stosowany przejściowo w LO dla roczników rozpoczynających naukę przed 1.09.2024 (rocznik 2023: kl. II 2024/25, III 2025/26; w 2026/27 kl. IV wg zał. 20 do Dz.U. 2026 poz. 1028).",
+    "pages": 41
+  },
+  {
+    "id": "ctx-rp-dzu-2025-363",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2025 poz. 363)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ca80052a0372832c3422a37b8e7dcb3ed9580b75b37ed6496bffb4e7dfb791ae",
+    "bytes": 1109096,
+    "rawPath": "knowledge/raw/context/ramowe-plany/D20250363.pdf",
+    "textPath": "knowledge/text/context/ramowe-plany/D20250363.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Od 1.09.2025: edukacja zdrowotna zamiast WDŻ (SP IV–VIII, LO/technikum/BS I), edukacja obywatelska w LO (kl. II – 2 h, kl. III – 1 h) dla roczników od 2024; nowe brzmienie zał. 1 (SP) i 4 (LO).",
+    "pages": 25
+  },
+  {
+    "id": "ctx-rp-dzu-2026-1028",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 22 lipca 2026 r. w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2026 poz. 1028)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "01895d905494bbafceda3247d37b0fb60682088f92224033383894c7383a3566",
+    "bytes": 1400164,
+    "rawPath": "knowledge/raw/context/ramowe-plany/D20261028.pdf",
+    "textPath": "knowledge/text/context/ramowe-plany/D20261028.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "AKTUALNY akt (od 1.09.2026). Zał. 1 – nowy plan SP (Reforma26, kl. I i IV od 2026/27 i dalej rocznikowo), zał. 4 – LO (kl. I–II od 2026/27 i dalej), zał. 15/16 – przejściowe plany SP dla klas uczących się wg starej podstawy, zał. 19/20 – przejściowe plany LO kl. III/IV. Edukacja zdrowotna obowiązkowa; EDB w SP → kształcenie obronne (kl. VIII od 2027/28); tydzień projektowy (§ 8, § 12). Uchyla Dz.U. 2024 poz. 781.",
+    "pages": 86
+  },
+  {
+    "id": "ctx-rp-dzu-2026-380",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2026 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2026 poz. 380)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/380/text/O/D20260380.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "450297a3dce4408305a72bcf7fda5b2e8e01084ea5fde7f1b66e9f7a5ec7fbd7",
+    "bytes": 492380,
+    "rawPath": "knowledge/raw/context/ramowe-plany/D20260380.pdf",
+    "textPath": "knowledge/text/context/ramowe-plany/D20260380.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Pierwszy ramowy plan Reformy26 dla SP (kl. I i IV od 2026/27): 21 h w kl. I–III, przyroda IV–VI po 3 h, zajęcia praktyczno-techniczne IV–VI po 2 h, edukacja obywatelska VI–VII, 6 h dyrektorskich, tydzień projektowy. Zastąpione w całości przez Dz.U. 2026 poz. 1028 (ta sama data wejścia w życie 1.09.2026).",
+    "pages": 13
+  },
+  {
+    "id": "ctx-rp-rcl-12406304-osr",
+    "title": "OSR do rozporządzenia zmieniającego rozporządzenie w sprawie ramowych planów nauczania (do podpisu, marzec 2026; RCL 12406304)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12406304/13181078/dokument767107.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "621dba3cab73ebdba099328f07cbfd0cff9d4f496b6ae0a8071337192156eb80",
+    "bytes": 68972,
+    "rawPath": "knowledge/raw/context/ramowe-plany/rcl-12406304-osr-ramowe-plany-2026-03.docx",
+    "textPath": "knowledge/text/context/ramowe-plany/rcl-12406304-osr-ramowe-plany-2026-03.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Ocena skutków regulacji ramowego planu SP 2026."
+  },
+  {
+    "id": "ctx-rp-rcl-12406304-uzasadnienie",
+    "title": "Uzasadnienie do rozporządzenia Ministra Edukacji zmieniającego rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół (do podpisu, marzec 2026; RCL 12406304 → Dz.U. 2026 poz. 380)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12406304/13181078/dokument767106.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "fb9b5adee90103a166cfb969c62a4cb0dfa2bab1034c48a245535bbe897a6fe3",
+    "bytes": 66076,
+    "rawPath": "knowledge/raw/context/ramowe-plany/rcl-12406304-uzasadnienie-ramowe-plany-2026-03.docx",
+    "textPath": "knowledge/text/context/ramowe-plany/rcl-12406304-uzasadnienie-ramowe-plany-2026-03.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Uzasadnienie pierwszego ramowego planu Reformy26 dla SP (21 h w kl. I–III, przyroda, zajęcia praktyczno-techniczne, edukacja obywatelska VI–VII, 6 h dyrektorskich, tydzień projektowy)."
+  },
+  {
+    "id": "ctx-rp-rcl-12410552-osr",
+    "title": "OSR do rozporządzenia Ministra Edukacji w sprawie ramowych planów nauczania dla publicznych szkół (wersja do podpisu, lipiec 2026; RCL 12410552)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12410552/13205443/dokument788814.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "5ec66015ccf2e07d742a6947eecc8c5e6e4ee127c75cd605179f208ac8646054",
+    "bytes": 52707,
+    "rawPath": "knowledge/raw/context/ramowe-plany/rcl-12410552-osr-ramowe-plany-2026-07.docx",
+    "textPath": "knowledge/text/context/ramowe-plany/rcl-12410552-osr-ramowe-plany-2026-07.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Ocena skutków regulacji — koszty, liczby uczniów/oddziałów, harmonogram."
+  },
+  {
+    "id": "ctx-rp-rcl-12410552-uzasadnienie",
+    "title": "Uzasadnienie do rozporządzenia Ministra Edukacji w sprawie ramowych planów nauczania dla publicznych szkół (wersja skierowana do podpisu, lipiec 2026; projekt RCL 12410552 → Dz.U. 2026 poz. 1028)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12410552/13205443/dokument788813.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "8817dd142f873118ac3fce6c5f030b178a9cb74c3ab01721fef2285c583348ea",
+    "bytes": 36194,
+    "rawPath": "knowledge/raw/context/ramowe-plany/rcl-12410552-uzasadnienie-ramowe-plany-2026-07.docx",
+    "textPath": "knowledge/text/context/ramowe-plany/rcl-12410552-uzasadnienie-ramowe-plany-2026-07.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "ramowe-plany",
+    "notes": "Wyjaśnia zmiany w ramowych planach od 2026/27 (edukacja zdrowotna obowiązkowa, zdrowie seksualne jako zajęcia nieobowiązkowe, kształcenie obronne, bloki godzinowe, przepisy przejściowe)."
+  },
+  {
+    "id": "ctx-ref-dzu-2026-1122-ocenianie",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 20 sierpnia 2026 r. zmieniające rozporządzenie w sprawie oceniania, klasyfikowania i promowania uczniów i słuchaczy w szkołach publicznych (Dz.U. 2026 poz. 1122)",
+    "publisher": "Dziennik Ustaw / API Sejmu (ELI)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1122/text/O/D20261122.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "4dbf12fa2198d1b6f8b81afea68c93d1c5a09e3bbb090e6d952c716a969e7e5d",
+    "bytes": 180626,
+    "rawPath": "knowledge/raw/context/reforma/D20261122-ocenianie.pdf",
+    "textPath": "knowledge/text/context/reforma/D20261122-ocenianie.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Ocenianie w Reformie26: ocena zachowania (nowe obszary), pisemne prace domowe w kl. IV–VIII (sprawdzane, bez prac praktyczno-technicznych), od 1.09.2027 egzaminy klasyfikacyjne/poprawkowe wyłącznie stacjonarnie.",
+    "pages": 3
+  },
+  {
+    "id": "ctx-ref-gov-priorytety-p47",
+    "title": "Portal Gov.pl — Priorytet P47 „Reforma26. Kompas Jutra” — nowa szkoła dla nowego pokolenia (harmonogram, status na 30.06.2026, weto) — zrzut strony",
+    "publisher": "KPRM / Portal Gov.pl",
+    "url": "https://www.gov.pl/web/priorytety/p47",
+    "retrieved": "2026-11-27",
+    "sha256": "987459d9df52c05679c1c32f1ac8a30b001bb79a88e90c343247888f4790f53e",
+    "bytes": 26127,
+    "rawPath": "knowledge/raw/context/reforma/gov-priorytety-p47-reforma26-2026-11-27.html",
+    "textPath": "knowledge/text/context/reforma/gov-priorytety-p47-reforma26-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Rządowy monitoring priorytetu: etapy 2025/2026/2027/2031/2032, informacja o wecie i ustawie Dz.U. 2026 poz. 319, status na 30.06.2026."
+  },
+  {
+    "id": "ctx-ref-ibe-plan-prac",
+    "title": "IBE PIB — Reforma26: Plan prac (harmonogram prac nad profilem absolwenta, podstawami, wdrożeniem 2026/2027/2031/2032) — zrzut strony",
+    "publisher": "Instytut Badań Edukacyjnych – PIB",
+    "url": "https://ibe.edu.pl/pl/plan-prac",
+    "retrieved": "2026-11-27",
+    "sha256": "55042d438680668c7aae7ff5ade8427172c5c09194702649cdac108fa79afa19",
+    "bytes": 34382,
+    "rawPath": "knowledge/raw/context/reforma/ibe-reforma26-plan-prac-2026-11-27.html",
+    "textPath": "knowledge/text/context/reforma/ibe-reforma26-plan-prac-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Stan strony na 2026-11-27."
+  },
+  {
+    "id": "ctx-ref-ibe-profil-absolwenta-ponadpodstawowe",
+    "title": "Profil absolwenta i absolwentki. Etap II: szkoły ponadpodstawowe (IBE PIB / MEN)",
+    "publisher": "Instytut Badań Edukacyjnych – PIB",
+    "url": "https://www.ibe.edu.pl/files/BIBLIOTEKA/IBE-PIB/profil-absolwenta-szkoly-ponadpodstawowe.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "7612bc4fea888ebc25bbef9c8b132739a552e5f4fe8fbf2c257243a450a5e8f3",
+    "bytes": 1909824,
+    "rawPath": "knowledge/raw/context/reforma/ibe-profil-absolwenta-etap-II-ponadpodstawowe.pdf",
+    "textPath": "knowledge/text/context/reforma/ibe-profil-absolwenta-etap-II-ponadpodstawowe.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "topic": "reforma",
+    "notes": "Profil absolwenta szkoły ponadpodstawowej (prace zakończone VI 2025) — podstawa dla projektów podstaw LO/technikum/BS (propozycje IBE z 22.10.2026).",
+    "pages": 115
+  },
+  {
+    "id": "ctx-ref-ibe-profil-absolwenta-sp",
+    "title": "Profil absolwenta i absolwentki. Droga do zmian w edukacji. Etap I: przedszkola i szkoły podstawowe (IBE PIB / MEN)",
+    "publisher": "Instytut Badań Edukacyjnych – PIB",
+    "url": "https://ibe.edu.pl/files/BIBLIOTEKA/IBE-PIB/profil_absolwenta_i_absolwentki_droga_do_zmian_w_edukacji_etap_I_przedszkola_i_szkoly_podstawowe.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "9005d3aa834926859d765679525c79c1830550bd01ce98f3ade542b7e4aba18c",
+    "bytes": 1676158,
+    "rawPath": "knowledge/raw/context/reforma/ibe-profil-absolwenta-etap-I-przedszkole-sp.pdf",
+    "textPath": "knowledge/text/context/reforma/ibe-profil-absolwenta-etap-I-przedszkole-sp.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Dokument wyjściowy Reformy26 (prace IV–XII 2024): wartości, kompetencje fundamentalne i przekrojowe, sprawczość — kompas dla podstaw programowych SP 2026.",
+    "pages": 90
+  },
+  {
+    "id": "ctx-ref-men-komunikat-2025-11-19",
+    "title": "MEN, 19.11.2025: Reforma26. Kompas Jutra — ruszają konsultacje publiczne nowych podstaw programowych (przedszkole, SP, ramowy plan SP)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/web/edukacja/reforma26-kompas-jutra-ruszaja-konsultacje-publiczne-nowych-podstaw-programowych",
+    "retrieved": "2026-11-27",
+    "sha256": "89142669969d12a0107b8c622369ffaa96faaaea2587e526485d30c10be3512a",
+    "bytes": 36502,
+    "rawPath": "knowledge/raw/context/reforma/men-komunikat-2025-11-19-konsultacje-podstaw-sp.html",
+    "textPath": "knowledge/text/context/reforma/men-komunikat-2025-11-19-konsultacje-podstaw-sp.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Założenia projektu podstawy SP (efekty uczenia się = wymagania egzaminacyjne, doświadczenia edukacyjne, moduły, fakultatywne efekty)."
+  },
+  {
+    "id": "ctx-ref-men-komunikat-2026-01-21",
+    "title": "MEN, 21.01.2026: Kompas Jutra — konsultacje publiczne podstawy programowej i ramowych planów nauczania (nowe projekty po wecie)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/web/edukacja/kompas-jutra-konsultacje-publiczne-podstawy-programowej-i-ramowych-planow-nauczania",
+    "retrieved": "2026-11-27",
+    "sha256": "2b9ec68a06f00a8ccba4a00f0bef1e316157465b59e972e6592691ae16497418",
+    "bytes": 28231,
+    "rawPath": "knowledge/raw/context/reforma/men-komunikat-2026-01-21-ponowne-konsultacje-po-wecie.html",
+    "textPath": "knowledge/text/context/reforma/men-komunikat-2026-01-21-ponowne-konsultacje-po-wecie.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Po wecie ustawy z 21.11.2025 MEN przygotował nowe projekty rozporządzeń (RCL 12406306, 12406304), konsultacje 7 dni do 28.01.2026."
+  },
+  {
+    "id": "ctx-ref-men-komunikat-2026-03-12",
+    "title": "MEN, 12.03.2026: Nowe podstawy programowe wychowania przedszkolnego i kształcenia ogólnego dla SP wraz ze zmianami w ramowych planach — rozporządzenia podpisane",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/web/edukacja/nowe-podstawy-programowe-wychowania-przedszkolnego-i-ksztalcenia-ogolnego-dla-szkoly-podstawowej-wraz-ze-zmianami-w-ramowych-planach-nauczania-dla-publicznych-szkol-podstawowych--rozporzadzenia-podpisane",
+    "retrieved": "2026-11-27",
+    "sha256": "09cfe5b001e82b784ad72911733cd9bed2fab3ec61108f7edb9261afc967b28e",
+    "bytes": 38731,
+    "rawPath": "knowledge/raw/context/reforma/men-komunikat-2026-03-12-podstawa-sp-ramowe-plany-podpisane.html",
+    "textPath": "knowledge/text/context/reforma/men-komunikat-2026-03-12-podstawa-sp-ramowe-plany-podpisane.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Oficjalne streszczenie zmian: harmonogram, moduły, wymagania do wyboru (nie obowiązują na E8), ramowy plan SP 2026."
+  },
+  {
+    "id": "ctx-ref-men-komunikat-2026-07-23",
+    "title": "MEN, 23.07.2026: Edukacja zdrowotna i edukacja zdrowotna – zdrowie seksualne — rozporządzenia Ministra Edukacji podpisane (Dz.U. 2026 poz. 947, 958, 966, 1012, 1028)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/web/edukacja/edukacja-zdrowotna-i-edukacja-zdrowotna---zdrowie-seksualne---rozporzadzenia-ministra-edukacji-podpisane",
+    "retrieved": "2026-11-27",
+    "sha256": "82781444ce961e13ae909b4cb6c12bc2ac18dade417c1c90ff89e86039b70f56",
+    "bytes": 45658,
+    "rawPath": "knowledge/raw/context/reforma/men-komunikat-2026-07-23-edukacja-zdrowotna-rozporzadzenia.html",
+    "textPath": "knowledge/text/context/reforma/men-komunikat-2026-07-23-edukacja-zdrowotna-rozporzadzenia.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Edukacja zdrowotna obowiązkowa od 2026/27, zdrowie seksualne nieobowiązkowe, przepisy przejściowe, nowy ramowy plan, kształcenie obronne od 2027/28."
+  },
+  {
+    "id": "ctx-ref-men-komunikat-2026-08-20-ocenianie",
+    "title": "MEN, 20.08.2026: Rozporządzenie zmieniające rozporządzenie w sprawie oceniania, klasyfikowania i promowania uczniów i słuchaczy w szkołach publicznych — podpisane (Dz.U. 2026 poz. 1122)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/web/edukacja/rozporzadzenie-zmieniajace-rozporzadzenie-w-sprawie-oceniania-klasyfikowania-i-promowania-uczniow-i-sluchaczy-w-szkolach-publicznych--podpisane",
+    "retrieved": "2026-11-27",
+    "sha256": "fa3c59a1e5c5e295387de06cf4eac1da81fc7cc927dcd03d5c55146d5a946066",
+    "bytes": 31052,
+    "rawPath": "knowledge/raw/context/reforma/men-komunikat-2026-08-20-ocenianie.html",
+    "textPath": "knowledge/text/context/reforma/men-komunikat-2026-08-20-ocenianie.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Zmiany w ocenianiu od 1.09.2026 (ocena zachowania, prace domowe w kl. IV–VIII) i od 1.09.2027 (egzaminy klasyfikacyjne/poprawkowe stacjonarnie)."
+  },
+  {
+    "id": "ctx-ref-men-reforma26-nauczyciel",
+    "title": "MEN: Reforma26. Kompas Jutra — Nauczyciel/Dyrektor (nowe podstawy, ocenianie, egzaminy od 2030/31, ramowe plany, kierunki polityki oświatowej 2026/27) — zrzut strony",
+    "publisher": "Ministerstwo Edukacji Narodowej (reforma26.men.gov.pl)",
+    "url": "https://reforma26.men.gov.pl/nauczyciel-nauczycielka/",
+    "retrieved": "2026-11-27",
+    "sha256": "2de721d92f152ffb530582ead0a154970cf32edad23e4205662d04186c65eba4",
+    "bytes": 99305,
+    "rawPath": "knowledge/raw/context/reforma/men-reforma26-nauczyciel-2026-11-27.html",
+    "textPath": "knowledge/text/context/reforma/men-reforma26-nauczyciel-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Stan strony na 2026-11-27."
+  },
+  {
+    "id": "ctx-ref-men-reforma26-o-reformie",
+    "title": "MEN: Reforma26. Kompas Jutra — O reformie (harmonogram, profil absolwenta, moduły tematyczne, tydzień projektowy, przyroda, zajęcia praktyczno-techniczne) — zrzut strony",
+    "publisher": "Ministerstwo Edukacji Narodowej (reforma26.men.gov.pl)",
+    "url": "https://reforma26.men.gov.pl/o-reformie/",
+    "retrieved": "2026-11-27",
+    "sha256": "e6ebdc754e06674c90249f64fef0c86ffedc0f5cd37b03f15eb06e55e2125347",
+    "bytes": 112659,
+    "rawPath": "knowledge/raw/context/reforma/men-reforma26-o-reformie-2026-11-27.html",
+    "textPath": "knowledge/text/context/reforma/men-reforma26-o-reformie-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Oficjalny opis reformy; stan strony na 2026-11-27."
+  },
+  {
+    "id": "ctx-ref-men-uzasadnienie-ocenianie-2026",
+    "title": "Uzasadnienie do rozporządzenia ME z 20.08.2026 zmieniającego rozporządzenie w sprawie oceniania, klasyfikowania i promowania (MEN, gov.pl)",
+    "publisher": "Ministerstwo Edukacji Narodowej (gov.pl)",
+    "url": "https://www.gov.pl/attachment/a7817069-7590-49e1-8e53-59b39dddab77",
+    "retrieved": "2026-11-27",
+    "sha256": "0e1ae608b8007f8e67144def750abe3fb8a02a33a85c6383d4bf4f354d75c120",
+    "bytes": 125500,
+    "rawPath": "knowledge/raw/context/reforma/men-uzasadnienie-ocenianie-2026-08.pdf",
+    "textPath": "knowledge/text/context/reforma/men-uzasadnienie-ocenianie-2026-08.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Uzasadnienie zmian w ocenianiu 2026/2027.",
+    "pages": 9
+  },
+  {
+    "id": "ctx-ref-rcl-12406306-osr",
+    "title": "OSR do rozporządzenia Ministra Edukacji w sprawie podstawy programowej dla przedszkola i szkoły podstawowej (do podpisu, marzec 2026; RCL 12406306)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12406306/13181164/dokument767014.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "0903870b09b4a542cfaf765bafd8c4c0f2f333a81bf129fce8d4a19bf8bafc77",
+    "bytes": 47008,
+    "rawPath": "knowledge/raw/context/reforma/rcl-12406306-osr-podstawa-sp-2026.docx",
+    "textPath": "knowledge/text/context/reforma/rcl-12406306-osr-podstawa-sp-2026.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Ocena skutków regulacji nowej podstawy SP."
+  },
+  {
+    "id": "ctx-ref-rcl-12406306-uzasadnienie",
+    "title": "Uzasadnienie do rozporządzenia Ministra Edukacji w sprawie podstawy programowej wychowania przedszkolnego oraz kształcenia ogólnego dla szkoły podstawowej (do podpisu, marzec 2026; RCL 12406306 → Dz.U. 2026 poz. 378)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12406306/13181164/dokument767013.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "962945e392295b2fde36d9de393b8ca6cae88731fec365c5c01fd238f434d6dd",
+    "bytes": 35872,
+    "rawPath": "knowledge/raw/context/reforma/rcl-12406306-uzasadnienie-podstawa-sp-2026.docx",
+    "textPath": "knowledge/text/context/reforma/rcl-12406306-uzasadnienie-podstawa-sp-2026.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Założenia nowej podstawy SP (Reforma26): konstrukcja (cele, efekty, doświadczenia edukacyjne, moduły, wymagania do wyboru), harmonogram stosowania, relacja do egzaminu ósmoklasisty. Sam akt pobiera agent SP."
+  },
+  {
+    "id": "ctx-ref-rcl-12410502-uzasadnienie",
+    "title": "Uzasadnienie do rozporządzenia ME zmieniającego rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego i kształcenia ogólnego dla SP (edukacja zdrowotna, kształcenie obronne; RCL 12410502 → Dz.U. 2026 poz. 958)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12410502/13205227/dokument786602.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "89b92880f57579102c9c32a8c2da0adcd4a72fe7cca0b500c0887eda3b22c3b0",
+    "bytes": 59432,
+    "rawPath": "knowledge/raw/context/reforma/rcl-12410502-uzasadnienie-ez-sp-2026.docx",
+    "textPath": "knowledge/text/context/reforma/rcl-12410502-uzasadnienie-ez-sp-2026.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "topic": "reforma",
+    "notes": "Uzasadnienie zmian 2026 w nowej podstawie SP: edukacja zdrowotna obowiązkowa (także dla klas na starej podstawie), zdrowie seksualne jako zajęcia nieobowiązkowe, EDB → kształcenie obronne."
+  },
+  {
+    "id": "ctx-ref-rcl-12410503-uzasadnienie",
+    "title": "Uzasadnienie do rozporządzenia ME zmieniającego rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla LO, technikum i BS II st. (edukacja zdrowotna obowiązkowa; RCL 12410503 → Dz.U. 2026 poz. 947)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.rcl.gov.pl)",
+    "url": "https://legislacja.rcl.gov.pl/docs//579/12410503/13205270/dokument786549.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "b45bde8e2ca7afb7c0e786e798e55f5930c4bd10d9876f9dc7771ead76e18254",
+    "bytes": 46211,
+    "rawPath": "knowledge/raw/context/reforma/rcl-12410503-uzasadnienie-ez-lo-2026.docx",
+    "textPath": "knowledge/text/context/reforma/rcl-12410503-uzasadnienie-ez-lo-2026.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "lo",
+    "topic": "reforma",
+    "notes": "Uzasadnienie zmian 2026 w podstawie LO: edukacja zdrowotna obowiązkowa, wydzielenie przedmiotu edukacja zdrowotna – zdrowie seksualne."
+  },
+  {
+    "id": "ctx-ref-sejm-druk-1857",
+    "title": "Rządowy projekt ustawy o zmianie ustawy – Prawo oświatowe oraz niektórych innych ustaw (druk sejmowy nr 1857, 17.10.2025) — projekt wdrażający Reformę26, zawetowany",
+    "publisher": "Sejm RP (API Sejmu)",
+    "url": "https://api.sejm.gov.pl/sejm/term10/prints/1857/1857.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "e9442665f9c54ce82e9a538b2db63a490b921ca3ba5890bb5bf73fd58aa4f444",
+    "bytes": 10623673,
+    "rawPath": "knowledge/raw/context/reforma/sejm-druk-1857-projekt-ustawy-prawo-oswiatowe-2025.pdf",
+    "textPath": "knowledge/text/context/reforma/sejm-druk-1857-projekt-ustawy-prawo-oswiatowe-2025.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Projekt z uzasadnieniem (definicje podstawy programowej: efekty uczenia się + doświadczenia edukacyjne; harmonogram wdrażania SP od 2026/27 i ponadpodstawowych od 2027/28; egzaminy na nowej podstawie od 2030/31). Uchwalony 21.11.2025, zawetowany 18.12.2025 (druk 2125) — NIE obowiązuje.",
+    "pages": 904
+  },
+  {
+    "id": "ctx-ref-sejm-druk-2125-weto",
+    "title": "Wniosek Prezydenta RP z 18.12.2025 o ponowne rozpatrzenie ustawy z dnia 21 listopada 2025 r. o zmianie ustawy – Prawo oświatowe oraz niektórych innych ustaw (weto; druk sejmowy nr 2125)",
+    "publisher": "Sejm RP (API Sejmu)",
+    "url": "https://api.sejm.gov.pl/sejm/term10/prints/2125/2125.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "3fc303348c8044b6377630a3a3d2139c99f5f16c76ca0bed317b60abd575de4f",
+    "bytes": 991070,
+    "rawPath": "knowledge/raw/context/reforma/sejm-druk-2125-weto-prezydenta-2025-12-18.pdf",
+    "textPath": "knowledge/text/context/reforma/sejm-druk-2125-weto-prezydenta-2025-12-18.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": null,
+    "topic": "reforma",
+    "notes": "Uzasadnienie weta wobec ustawy wdrażającej Reformę26 (definicje podstawy programowej i ramowego planu, ustawowy harmonogram wdrażania, wygaszanie dopuszczeń podręczników). Ustawa nie weszła w życie; MEN wdrożył reformę rozporządzeniami (nowe projekty z 21.01.2026).",
+    "pages": 13
+  }
+]

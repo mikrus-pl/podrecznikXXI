@@ -1,0 +1,874 @@
+  STANDARD DOSTĘPNOŚCI
+TREŚCI INTERNETOWYCH WCAG
+      DLA E-MATERIAŁÓW
+DO KSZTAŁCENIA ZAWODOWEGO
+
+
+
+        PRZYGOTOWANY W RAMACH PROJEKTU
+         „OPRACOWANIE KONCEPCJI I ODBIÓR
+           E-MATERIAŁÓW EDUKACYJNYCH
+   UKIERUNKOWANYCH NA WSPIERANIE KSZTAŁCENIA
+            KOMPETENCJI ZAWODOWYCH”
+
+
+
+
+               WARSZAWA 2026
+Każdy e-materiał do kształcenia zawodowego, który powstanie w ramach projektu “Opracowanie koncepcji i
+odbiór e-materiałów edukacyjnych ukierunkowanych na wspieranie kształcenia kompetencji zawodowych”
+będzie spełniał wymóg dostępności określany mianem WCAG1 zgodnie z obowiązującym stanem prawnym.
+
+Wytyczne standardu dostępności treści internetowych WCAG 2.1 regulują przepisy Ustawy z dnia 4 kwietnia
+2019 roku o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych (Dz. U. z
+2023 r. poz. 1440). Ustawa wdraża dyrektywę Parlamentu Europejskiego i Rady (UE) 2016/2102 z dnia 26
+października 2016 r. w sprawie dostępności stron internetowych i mobilnych aplikacji organów sektora
+publicznego (Dz. Urz. UE L 327 z 02.12.2016). Ustawa zmienia ustawę z dnia 17 lutego 2005 r. o
+informatyzacji działalności podmiotów realizujących zadania publiczne oraz ustawę z dnia 6 grudnia 2018 r.
+o zmianie ustawy o dowodach osobistych i niektórych innych ustaw. Art. 5. 1. Ustawy z dnia 4 kwietnia 2019
+roku o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych głosi: „Podmiot
+publiczny zapewnia dostępność cyfrową przez spełnienie przez ich stronę internetową, zarządzane elementy
+strony internetowej, jego aplikację mobilną lub zarządzane elementy aplikacji mobilnej wymagań
+określonych w załączniku do ustawy.” I dalej: „Dostępność cyfrowa strony internetowej i aplikacji mobilnej
+polega na zapewnieniu ich funkcjonalności, kompatybilności, postrzegalności i zrozumiałości. Wymagania
+określone w załączniku do ustawy uznaje się za spełnione, gdy podmiot publiczny zapewnia dostępność
+cyfrową z uwzględnieniem wymagań określonych w pkt 9, 10 i 11 Polskiej Normy wprowadzającej normę
+ETSI EN 301 549 V3.2.1:2021.” (Dz. U. z 2023 r. poz. 1440, s. 4).
+
+„Funkcjonalność to właściwość strony internetowej lub aplikacji mobilnej umożliwiającą użytkownikowi
+skorzystanie ze wszystkich oferowanych przez nie funkcji.
+
+Kompatybilność oznacza właściwość strony internetowej lub aplikacji mobilnej umożliwiającą tej stronie lub
+aplikacji współpracę z możliwie największą liczbą programów, w tym z narzędziami i programami
+wspomagającymi osoby niepełnosprawne.
+
+Postrzegalność to właściwość strony internetowej lub aplikacji mobilnej umożliwiającą jej odbiór przez
+użytkownika za pomocą zmysłu słuchu, wzroku lub dotyku.
+
+Zrozumiałość oznacza właściwość strony internetowej lub aplikacji mobilnej umożliwiającą użytkownikowi
+tych stron i aplikacji zrozumienie treści i sposobu ich prezentacji.” (Dz. U. z 2023 r. poz. 1440, s. 3, 4)
+
+Do Ustawy o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów publicznych odwołuje
+się Ustawa z dnia 19 lipca 2019 o zapewnianiu dostępności osobom ze szczególnymi potrzebami w Art. 1. p.
+2 „Do dostępności cyfrowej w zakresie nieuregulowanym w niniejszej ustawie stosuje się przepisy ustawy z
+
+
+
+
+1
+ WCAG zgodnie z aktualnym stanem prawnym WCAG 2.1 oraz zaleceniami WCAG 2.2
+https://www.w3.org/TR/WCAG22/ dostęp 19.05.2026 r.
+
+
+
+
+                                                                                                              1
+dnia 4 kwietnia 2019 r. o dostępności cyfrowej stron internetowych i aplikacji mobilnych podmiotów
+publicznych (Dz. U. z 2023 r. poz. 1440)”. (Dz. U. z 2024 r. poz. 1411, s. 1)
+
+Aktualne wytyczne dla dostępności treści internetowych oznaczone symbolem 2.1 stosowane dla stron
+internetowych i aplikacji mobilnych w zakresie dostępności dla osób niepełnosprawnych określają 4 zasady,
+13 wytycznych, 49 kryteria sukcesu oraz poziomy A, AA.
+
+Tabela 1. Wytyczne dla dostępności treści internetowych 2.1 stosowane do stron internetowych i aplikacji
+mobilnych w zakresie dostępności dla osób niepełnosprawnych (załącznik do ustawy z dnia 4 kwietnia 2019
+r. (Dz. U. z 2023 r. poz.1440)
+
+* szczegółowe opisy na podstawie https://www.w3.org/Translations/WCAG21-pl/ dostęp 19.05.2026 r.
+
+ Zasada           Wytyczna            Kryterium sukcesu     Opis *                                                      Poziom
+ 1–               1.1 – Alternatywa   1.1.1 – Treść         Wszelkie treści nietekstowe przedstawione                   A
+ Postrzegalność   tekstowa            nietekstowa           użytkownikowi mają swoją tekstową alternatywę , która
+                                                            służy tym samym celom, z wyjątkiem sytuacji opisanych
+                                                            poniżej:
+
+                                                            Kontrolki i wprowadzanie danych przez użytkownika
+                                                            Jeśli treść nietekstowa jest kontrolką użytkownika lub
+                                                            polem wprowadzania danych, posiada wtedy nazwę
+                                                            opisującą jej przeznaczenie. ( Kryterium sukcesu 4.1.2
+                                                            podaje dodatkowe wymagania dotyczące kontrolek oraz
+                                                            wprowadzania danych przez użytkownika.)
+
+                                                            Multimedia
+                                                            Jeśli treścią nietekstową są media oparte na czasie,
+                                                            wtedy alternatywa tekstowa zawiera przynajmniej
+                                                            opisowe określenie treści nietekstowej. ( Wytyczna 1.2
+                                                            podaje dodatkowe wymagania, jeśli chodzi o media.)
+
+                                                            Test
+                                                            Jeśli treść nietekstowa jest testem lub ćwiczeniem, które
+                                                            utraciłoby swój sens ze względu na przedstawienie tej
+                                                            samej treści w postaci tekstu , wtedy alternatywa w
+                                                            postaci tekstu podawać powinna przynajmniej opis
+                                                            pozwalający zrozumieć przeznaczenie treści
+                                                            nietekstowej.
+
+                                                            Odczucie zmysłowe
+                                                            Jeśli treść nietekstowa ma za zadanie przede wszystkim
+                                                            tworzyć konkretne odczucie zmysłowe , wtedy
+                                                            alternatywa w postaci tekstu jest opisem pozwalającym
+                                                            zrozumieć przeznaczenie treści nietekstowej.
+
+                                                            CAPTCHA
+                                                            Jeśli celem treści nietekstowej jest potwierdzenie, że do
+                                                            treści ma dostęp człowiek, a nie komputer, wtedy
+                                                            dostarcza się alternatywę w postaci tekstu, która
+                                                            identyfikuje oraz opisuje cel treści nietekstowej.
+                                                            Dostarcza się również alternatywnych zabezpieczeń
+                                                            typu CAPTCHA, dostosowanych do różnych możliwości
+                                                            percepcji użytkowników, uwzględniając różne rodzaje
+                                                            niepełnosprawności.
+
+                                                            Cele dekoracyjne, formatowanie, treść niewidoczna
+                                                            Jeśli treść nietekstowa pełni funkcję czysto dekoracyjną
+                                                            , używana jest do formatowania wizualnego lub też nie
+                                                            jest przedstawiana użytkownikowi, powinna być
+                                                            wdrożona w sposób umożliwiający technologiom
+                                                            wspomagającym jej zignorowanie.
+                  1.2 – Multimedia    1.2.1 – Tylko audio   Dla mediów nagranych w systemie tylko audio lub tylko       A
+                                      lub tylko wideo       wideo stosuje się następujące zasady, z wyjątkiem
+                                      (nagranie)
+
+
+
+
+                                                                                                                                 2
+Zasada   Wytyczna          Kryterium sukcesu      Opis *                                                      Poziom
+                                                  sytuacji, kiedy nagranie audio lub wideo jest alternatywą
+                                                  dla tekstu i w taki sposób jest oznaczone:
+
+                                                  Alternatywa dla audio
+                                                  Zapewniona jest alternatywa tekstowa dla nagrań
+                                                  dźwiękowych przedstawiająca tę samą treść, co
+                                                  nagranie audio.
+
+                                                  Alternatywa dla wideo
+                                                  Zapewniona jest alternatywa tekstowa albo
+                                                  audiodeskrypcja dla nagrań zawierających tylko wideo
+                                                  przedstawiająca tę samą treść, co nagranie wideo.
+                           1.2.2 – Napisy         Do wszystkich nagrań audio w multimediach                   A
+                           rozszerzone            zsynchronizowanych (dźwięk i obraz), z wyjątkiem
+                           (nagranie)             sytuacji, kiedy są one alternatywami dla tekstu i w taki
+                                                  sposób są oznaczone, zapewnione są napisy
+                                                  rozszerzone .
+                           1.2.3 –                Zapewniona jest alternatywa dla multimediów lub             A
+                           Audiodeskrypcja lub    audiodeskrypcja dla nagrań wideo w multimediach
+                           alternatywa            zsynchronizowanych (dźwięk i obraz), z wyjątkiem
+                           tekstowa dla           sytuacji, kiedy są one alternatywami dla tekstu i w taki
+                           mediów (nagranie)      sposób są oznaczone.
+                           1.2.5 –                Zapewniona jest audiodeskrypcja dla wszystkich nagrań       AA
+                           Audiodeskrypcja        wideo w multimediach zsynchronizowanych .
+                           (nagranie)
+         1.3 – Możliwość   1.3.1 – Informacje i   Informacje, struktura oraz relacje między treściami         A
+         adaptacji         relacje                przekazywane poprzez prezentację mogą być odczytane
+                                                  przez program komputerowy lub istnieją w postaci
+                                                  tekstu.
+                           1.3.2 – Zrozumiała     Jeśli kolejność, w jakiej przedstawiona jest treść, ma      A
+                           kolejność              znaczenie dla zrozumienia treści — prawidłowa
+                                                  kolejność odczytu musi być określona programowo .
+                           1.3.3 – Właściwości    Instrukcje co do zrozumienia i operowania treścią nie       A
+                           zmysłowe               opierają się wyłącznie na właściwościach zmysłowych,
+                                                  takich jak: kształt, rozmiar, wzrokowa lokalizacja,
+                                                  orientacja w przestrzeni lub dźwięk.
+                           1.3.4 – Orientacja     Treść nie ogranicza swojego widoku i działania do jednej    AA
+                                                  orientacji wyświetlania, takiej jak pionowa lub pozioma,
+                                                  chyba że określona orientacja wyświetlania jest istotna .
+                           1.3.5 – Określenie     Cel każdego pola zbierającego informacje o użytkowniku      AA
+                           pożądanej wartości     może być programowo określony , gdy:
+
+                                                  Pole zbierające dane służy celowi określonemu w sekcji
+                                                  Przeznaczenie pól danych w komponentach interfejsu
+                                                  użytkownika ; oraz
+                                                  Treść jest implementowana za pomocą technologii
+                                                  obsługującej określanie w polach formularza typu
+                                                  oczekiwanych danych.
+         1.4 –             1.4.1 – Użycie         Kolor nie jest wykorzystywany jako jedyny wizualny          A
+         Rozróżnialność    koloru                 sposób przekazywania informacji, wskazywania
+                                                  czynności do wykonania lub oczekiwania na odpowiedź,
+                                                  czy też wyróżniania elementów wizualnych.
+                           1.4.2 – Kontrola       Jeśli jakieś nagranie audio włącza się automatycznie na     A
+                           odtwarzania            danej stronie i jest odtwarzane przez okres dłuższy niż 3
+                           dźwięku                sekundy, istnieje mechanizm umożliwiający przerwanie
+                                                  lub wyłączenie nagrania albo mechanizm kontrolujący
+                                                  poziom głośności niezależnie od poziomu głośności
+                                                  całego systemu.
+                           1.4.3 – Kontrast       Wizualna prezentacja tekstu lub obrazu tekstu posiada       AA
+                           (minimum)              współczynnik kontrastu wynoszący przynajmniej 4.5:1,
+                                                  poza następującymi wyjątkami:
+
+                                                  Duży tekst
+                                                  Duży tekst oraz grafiki takiego tekstu posiadają kontrast
+                                                  przynajmniej 3:1;
+
+                                                  Incydentalne
+                                                  Tekst lub obrazy tekstu, które są częścią nieaktywnego
+                                                  komponentu interfejsu użytkownika , które są czystą
+                                                  dekoracją , które nie są widoczne lub które są częścią
+                                                  obrazu zawierającego inne istotne treści wizualne, nie
+                                                  wymagają minimalnego kontrastu;
+
+
+
+
+                                                                                                                       3
+Zasada   Wytyczna   Kryterium sukcesu     Opis *                                                      Poziom
+
+                                          Logotyp
+                                          Tekst, który jest częścią logo lub nazwy własnej
+                                          produktu (marki), nie wymaga minimalnego kontrastu.
+                    1.4.4 – Zmiana        Oprócz napisów rozszerzonych oraz obrazów tekstu ,          AA
+                    rozmiaru tekstu       rozmiar tekstu może zostać powiększony do 200% bez
+                                          użycia technologii wspomagających oraz bez utraty
+                                          treści lub funkcjonalności.
+                    1.4.5 – Obrazy        Jeśli wykorzystywane technologie mogą przedstawiać          AA
+                    tekstu                treść wizualnie, do przekazywania informacji
+                                          wykorzystuje się tekst , a nie obraz tekstu , z wyjątkiem
+                                          następujących sytuacji:
+
+                                          Możliwy do dostosowania
+                                          Obraz tekstu może być dostosowany wizualnie do
+                                          wymagań użytkownika;
+
+                                          Istotny
+                                          Prezentacja tekstu w postaci graficznej jest istotna dla
+                                          zrozumienia przekazywanej informacji.
+                    1.4.10 –              Treść może być prezentowana bez utraty informacji lub       AA
+                    Dopasowanie do        funkcjonalności, bez konieczności przewijania w dwóch
+                    ekranu                wymiarach dla:
+
+                                          Pionowego przewijania treści o szerokości
+                                          odpowiadającej 320 pikselom CSS ;
+                                          Poziomego przewijania treści na wysokości
+                                          odpowiadającej 256 pikselom CSS .
+                                          Wyjątkiem są te części treści, które wymagają
+                                          dwuwymiarowego układu ze względu na sposób
+                                          używania lub znaczenie.
+                    1.4.11 – Kontrast     Wizualna prezentacja następujących elementów ma             AA
+                    elementów             współczynnik kontrastu co najmniej 3:1 względem
+                    nietekstowych         sąsiednich kolorów:
+
+                                          Komponenty interfejsu użytkownika
+                                          Informacje wizualne wymagane do identyfikacji
+                                          komponentów interfejsu użytkownika i ich stanów , z
+                                          wyjątkiem nieaktywnych składników lub gdy wygląd
+                                          komponentu jest określony przez agenta użytkownika i
+                                          nie jest modyfikowany przez autora;
+                                          Obiekty graficzne
+                                          Części grafiki wymagane do zrozumienia treści, z
+                                          wyjątkiem sytuacji, gdy konkretna prezentacja grafiki ma
+                                          istotne znaczenie dla przekazywanych informacji.
+                    1.4.12 – Odstępy w    W treściach tworzonych za pomocą języków                    AA
+                    tekście               znaczników, umożliwiających ustawienie poniższych
+                                          właściwości stylu , nie następuje utrata żadnych treści
+                                          lub funkcjonalności, gdy tekst ustawiony zostanie tak,
+                                          aby uwzględniał wszystkie poniższe parametry oraz gdy
+                                          wprowadzone zostaną zmiany w jakiejkolwiek innej
+                                          właściwości stylu:
+
+                                          Wysokość linii (odstęp między wierszami) do co najmniej
+                                          1,5-krotności rozmiaru czcionki;
+                                          Odstęp między akapitami co najmniej 2 razy większy od
+                                          rozmiaru czcionki;
+                                          Odstępy między literami (tracking) do co najmniej 0,12-
+                                          krotności rozmiaru czcionki;
+                                          Odstępy między wyrazami do co najmniej 0,16 wielkości
+                                          czcionki.
+                                          Wyjątek: Języki naturalne i skrypty, które nie
+                                          wykorzystują jednej lub więcej z tych właściwości stylu
+                                          tekstowego w tekście pisanym, mogą być zgodne przy
+                                          użyciu tylko tych właściwości, które istnieją dla tej
+                                          kombinacji języka i skryptu.
+                    1.4.13 – Treść spod   Gdy jakaś treść staje się widoczna po otrzymaniu            AA
+                    kursora lub fokusu    kursora lub fokusu klawiatury, a po ich usunięciu znika,
+                                          spełnione są poniższe warunki:
+
+                                          Odrzucone
+
+
+
+
+                                                                                                               4
+Zasada           Wytyczna           Kryterium sukcesu     Opis *                                                      Poziom
+                                                          Istnieje mechanizm umożliwiający odrzucenie
+                                                          dodatkowej treści bez przesuwania wskaźnika myszy lub
+                                                          fokusu klawiatury, chyba że dodatkowa treść przekazuje
+                                                          błąd wprowadzanych danych lub nie przesłania ani nie
+                                                          zastępuje innej treści;
+                                                          Wskazywane
+                                                          Jeśli wskaźnik myszy (hover) może wyzwolić dodatkową
+                                                          treść, wówczas wskaźnik może zostać przeniesiony na
+                                                          dodatkową treść bez znikania dodatkowej treści;
+                                                          Trwałe
+                                                          Dodatkowa treść pozostaje widoczna do momentu
+                                                          usunięcia wyzwalacza aktywacji lub fokusu, użytkownik
+                                                          odrzuca go lub jego informacje nie są już ważne.
+                                                          Wyjątek: Wizualna prezentacja dodatkowej treści jest
+                                                          kontrolowana przez program użytkownika i nie jest
+                                                          modyfikowana przez autora.
+2–               2.1 – Dostępność   2.1.1 – Klawiatura    Wszystkie funkcjonalności w treści są obsługiwane za        A
+Funkcjonalność   z klawiatury                             pomocą interfejsu klawiatury, bez wymogu określonego
+                                                          czasu użycia poszczególnych klawiszy, z wyjątkiem
+                                                          sytuacji, kiedy dana funkcja wymaga wprowadzenia
+                                                          informacji przez użytkownika w oparciu o ścieżkę
+                                                          ruchów, a nie w oparciu o punkty końcowe wejścia.
+                                    2.1.2 – Bez pułapki   Jeśli fokus klawiatury można przemieścić do danego          A
+                                    na klawiaturę         komponentu treści za pomocą interfejsu klawiatury , to
+                                                          może on być z niego usunięty również za pomocą
+                                                          interfejsu klawiatury, a jeśli wymagane jest użycie
+                                                          czegoś więcej niż tylko strzałek, tabulatora lub innych
+                                                          standardowych metod wyjścia, użytkownik musi
+                                                          otrzymać odpowiednią podpowiedź, w jaki sposób
+                                                          usunąć fokus z danego komponentu.
+                                    2.1.4 –               Jeśli skrót klawiaturowy jest zaimplementowany w treści     A
+                                    Jednoznakowe          tylko przy użyciu jednego znaku (litery, w tym wielkiej i
+                                    skróty klawiaturowe   małej, cyfry lub symbolu), to przynajmniej jedno z
+                                                          poniższych jest prawdziwe:
+
+                                                          Wyłączanie
+                                                          Istnieje mechanizm wyłączania skrótu;
+                                                          Mapowanie
+                                                          Istnieje mechanizm zmiany mapowania skrótu w celu
+                                                          użycia jednego lub więcej niedrukowalnych znaków
+                                                          klawiatury (np. Ctrl, Alt, itp.);
+                                                          Aktywny tylko po otrzymaniu fokusu
+                                                          Skrót klawiaturowy dla komponentu interfejsu
+                                                          użytkownika jest aktywny tylko wtedy, gdy ten
+                                                          komponent ma fokus.
+                 2.2 –              2.2.1 –               Gdy czas korzystania z treści jest ograniczany,             A
+                 Wystarczający      Dostosowanie czasu    spełniony jest przynajmniej jeden z poniższych
+                 czas                                     warunków:
+
+                                                          Wyłączenie
+                                                          Użytkownik może wyłączyć limit czasowy, zanim czas
+                                                          upłynie; lub
+
+                                                          Dostosowanie
+                                                          Użytkownik może swobodnie dostosować limit czasowy
+                                                          (przynajmniej o wartość 10 razy większą od wartości
+                                                          domyślnej), zanim czas upłynie; lub
+
+                                                          Wydłużenie
+                                                          Użytkownik jest ostrzegany przed upłynięciem limitu
+                                                          czasowego i ma przynajmniej 20 sekund na wydłużenie
+                                                          limitu za pomocą prostej czynności (np. „wciśnij klawisz
+                                                          spacji”) oraz może wydłużyć limit przynajmniej
+                                                          dziesięciokrotnie; lub
+
+                                                          Wyjątek dotyczący czasu rzeczywistego
+                                                          Limit czasowy jest wymaganym komponentem jakiejś
+                                                          czynności w czasie rzeczywistym (np. aukcji) i nie ma
+                                                          możliwości zmiany limitu; lub
+
+                                                          Wyjątek dotyczący istoty czynności
+
+
+
+
+                                                                                                                               5
+Zasada   Wytyczna          Kryterium sukcesu      Opis *                                                       Poziom
+                                                  Limit czasowy jest istotny i wydłużenie go anulowałoby
+                                                  lub zaburzałoby daną czynność; lub
+
+                                                  Wyjątek 20 godzin
+                                                  Limit czasowy przekracza 20 godzin.
+                           2.2.2 – Pauza,         Gdy treść się porusza, migocze , przesuwa lub jest           A
+                           zatrzymanie, ukrycie   automatycznie aktualizowana, spełnione są wszystkie
+                                                  poniższe warunki:
+
+                                                  Poruszanie się, przesuwanie, migotanie
+                                                  Każdą informację, która porusza się, przesuwa lub miga,
+                                                  a takie działanie (1) włącza się automatycznie, (2) jest
+                                                  widoczne dłużej niż 5 sekund, (3) jest przedstawiane
+                                                  równolegle z inną treścią — użytkownik może
+                                                  wstrzymać , zatrzymać lub ukryć za pomocą dostępnego
+                                                  mechanizmu, chyba że poruszanie się, przesuwanie lub
+                                                  migotanie jest częścią czynności, w której takie działanie
+                                                  jest istotne , oraz:
+
+                                                  Automatyczna aktualizacja
+                                                  Każdą automatycznie aktualizującą się informację, która
+                                                  (1) włącza się automatycznie oraz (2) jest przedstawiana
+                                                  równolegle z inną treścią — użytkownik może
+                                                  wstrzymać, zatrzymać lub kontrolować częstotliwość
+                                                  aktualizacji za pomocą dostępnego mechanizmu, chyba,
+                                                  że automatyczna aktualizacja jest częścią takiej
+                                                  czynności, w której takie działanie jest niezbędne.
+         2.3 – Ataki       2.3.1 – Trzy błyski    Strony internetowe nie zawierają w swojej treści             A
+         padaczki          lub wartości poniżej   niczego, co błyska częściej niż trzy razy w ciągu jednej
+                           progu                  sekundy, lub też błysk nie przekracza wartości
+                                                  granicznych dla błysków ogólnych i czerwonych .
+         2.4 – Możliwość   2.4.1 – Możliwość      Istnieje mechanizm , który umożliwia pominięcie bloków       A
+         nawigacji         pominięcia bloków      treści powtarzanych na wielu stronach internetowych .
+                           (nie stosuje się do
+                           aplikacji mobilnych)
+                           2.4.2 – Tytuł          Strony internetowe mają tytuły, które opisują ich cel lub    A
+                           strony(nie stosuje     przedstawiają ich temat.
+                           się do aplikacji
+                           mobilnych)
+                           2.4.3 – Kolejność      Jeśli strona internetowa może być nawigowana                 A
+                           fokusu                 sekwencyjnie , a kolejność nawigacji wpływa na
+                                                  zrozumienie lub funkcjonalność strony, komponenty
+                                                  przyjmują fokus w kolejności, dzięki której zachowany
+                                                  jest sens i funkcjonalność treści.
+                           2.4.4 – Cel linku (w   Cel każdego łącza może wynikać z samej treści łącza          A
+                           kontekście)            lub z treści tekstu powiązanego z kontekstem łącza
+                                                  określonym programowo , poza tymi przypadkami, kiedy
+                                                  cel łącza i tak byłby niejasny dla użytkowników .
+                           2.4.5 – Wiele          Istnieje więcej niż jeden sposób umożliwiający               AA
+                           dróg(nie stosuje się   zlokalizowanie strony internetowej w zestawie stron
+                           do aplikacji           internetowych , z wyjątkiem sytuacji, kiedy dana strona
+                           mobilnych)             jest wynikiem jakiejś procedury lub jednym z jej etapów.
+                           2.4.6 – Nagłówki i     Nagłówki i etykiety opisują temat lub cel treści.            AA
+                           etykiety
+                           2.4.7 – Widoczny       Każdy interfejs posiadający możliwość obsługi przy           AA
+                           fokus                  pomocy klawiatury ma tryb obsługi, w którym fokus
+                                                  klawiatury jest stale widoczny.
+           2.5 – Metody    2.5.1 – Gesty          Wszystkie funkcjonalności wykorzystujące do obsługi          A
+              obsługi      dotykowe               gesty wielopunktowe lub oparte na ścieżkach mogą być
+                                                  obsługiwane za pomocą dotyku jednopunktowego bez
+                                                  gestu opartego na ścieżce, chyba że istotny jest gest
+                                                  wielopunktowy lub oparty na ścieżce.
+                           2.5.2 – Rezygnacja     W przypadku funkcjonalności , które są wywoływane za         A
+                           ze wskazania           pomocą dotyku jednopunktowego , co najmniej jedno z
+                                                  poniższych twierdzeń jest prawdziwe:
+
+                                                  Brak zdarzenia
+                                                  Naciskanie nie wywołuje jakiejkolwiek części zdarzenia;
+                                                  Przerwanie lub cofnięcie
+                                                  Zdarzenie jest zależne od zwolnienia nacisku i istnieje
+                                                  mechanizm , którym można je przerwać lub cofnąć po
+                                                  zwolnieniu nacisku;
+
+
+
+
+                                                                                                                        6
+Zasada         Wytyczna           Kryterium sukcesu       Opis *                                                      Poziom
+                                                          Odwrócenie zdarzenia
+                                                          Zwolnienie nacisku cofa wywołane zdarzenie i
+                                                          przywraca stan sprzed zdarzenia;
+                                                          Istotne
+                                                          Wciśnięcie jest niezbędne do wywołania zdarzenia.
+                                  2.5.3 – Etykieta w      W przypadku komponentów interfejsu użytkownika z            A
+                                  nazwie                  etykietami zawierającymi tekst lub obrazy tekstu , nazwa
+                                                          zawiera tekst, który jest prezentowany wizualnie.
+                                  2.5.4 – Aktywowanie     Funkcjonalność , którą można obsługiwać za pomocą           A
+                                  ruchem                  ruchu urządzenia lub ruchu użytkownika, można również
+                                                          obsługiwać za pomocą komponentów interfejsu
+                                                          użytkownika , a reagowanie na ruch można wyłączyć,
+                                                          aby zapobiec przypadkowemu uruchomieniu, z
+                                                          wyjątkiem sytuacji, gdy:
+
+                                                          Obsługiwany interfejs
+                                                          Ruch służy do obsługi funkcjonalności poprzez interfejs
+                                                          obsługiwany przez dostępność ;
+                                                          Istotny
+                                                          Ruch jest niezbędny dla funkcji, a to spowodowałoby
+                                                          unieważnienie działania.
+3–             3.1 – Możliwość    3.1.1 – Język strony    Domyślny język naturalny każdej strony internetowej         A
+Zrozumiałość   odczytania                                 może zostać odczytany przez program komputerowy .
+                                  3.1.2 – Język części    Język naturalny każdej części lub frazy zawartej w treści   AA
+                                  (nie stosuje się do     może zostać odczytany przez program komputerowy , z
+                                  aplikacji mobilnych)    wyjątkiem nazw własnych, wyrażeń technicznych, słów
+                                                          w nieokreślonym języku oraz słów i fraz, które stanowią
+                                                          część żargonu w bezpośrednio otaczającym je tekście.
+                    3.2 –         3.2.1 – Po              Przyjęcie fokusu przez dowolny komponent interfejsu         A
+               Przewidywalność    otrzymaniu fokusu       użytkownika nie powoduje nieoczekiwanej zmiany
+                                                          kontekstu .
+                                  3.2.2 – Podczas         Zmiana ustawień jakiegokolwiek komponentu interfejsu        A
+                                  wprowadzania            użytkownika nie powoduje automatycznej zmiany
+                                  danych                  kontekstu , chyba, że użytkownik został poinformowany
+                                                          o takim działaniu, zanim zaczął korzystać z komponentu.
+                                  3.2.3 – Spójna          Mechanizmy nawigacji, które powtarzają się na wielu         AA
+                                  nawigacja (nie          stronach internetowych w ramach jednego zestawu
+                                  stosuje się do          stron internetowych , występują w tej samej względnej
+                                  aplikacji mobilnych)    kolejności za każdym razem, gdy są powtarzane, chyba
+                                                          że zmiana jest inicjowana przez użytkownika.
+                                  3.2.4 – Spójna          Komponenty, które mają tę samą funkcjonalność w             AA
+                                  identyfikacja (nie      ramach jednego zestawu stron internetowych , są w taki
+                                  stosuje się do          sam sposób zidentyfikowane.
+                                  aplikacji mobilnych)
+               3.3 – Pomoc przy   3.3.1 – Identyfikacja   Jeśli automatycznie zostanie wykryty błąd                   A
+               wprowadzaniu       błędu                   wprowadzania danych , system wskazuje błędny
+               informacji                                 element, a użytkownik otrzymuje opis błędu w postaci
+                                                          tekstu.
+                                  3.3.2 – Etykiety lub    Gdy w treści wymagane jest wprowadzenie danych              A
+                                  instrukcje              przez użytkownika, zapewnione są etykiety lub
+                                                          instrukcje.
+                                  3.3.3 – Sugestie        Jeśli automatycznie zostanie wykryty błąd                   AA
+                                  korekty błędów          wprowadzania danych i znane są sugestie korekty,
+                                                          wtedy użytkownik otrzymuje takie sugestie, chyba, że
+                                                          zagrażałoby to bezpieczeństwu treści lub zmieniło jej
+                                                          cel.
+                                  3.3.4 –                 W przypadku stron internetowych, które powodują             AA
+                                  Zapobieganie            zobowiązania prawne, albo na których użytkownik
+                                  błędom (prawnym,        przeprowadza transakcje finansowe, modyfikuje lub
+                                  finansowym, w           usuwa dane w systemach przechowywania danych, nad
+                                  danych)                 którymi ma kontrolę, albo udziela odpowiedzi na testy,
+                                                          co najmniej jedna z poniższych informacji jest
+                                                          prawdziwa:
+
+                                                          Odwracalność
+                                                          Wprowadzenie danych jest odwracalne.
+                                                          Sprawdzanie
+                                                          Dane wprowadzone przez użytkownika są sprawdzane
+                                                          pod kątem błędów, a użytkownik ma możliwość
+                                                          wprowadzenia poprawek.
+                                                          Potwierdzenie
+
+
+
+
+                                                                                                                               7
+ Zasada            Wytyczna           Kryterium sukcesu       Opis *                                                    Poziom
+                                                              Istnieje mechanizm sprawdzania, potwierdzania oraz
+                                                              korekty informacji przed jej ostatecznym wysłaniem.
+ 4–                4.1 –              4.1.1 – Poprawność      W treści wprowadzonej przy użyciu języka znaczników,      A
+ Kompatybilnoś     Kompatybilność     kodu                    elementy posiadają kompletne znaczniki początkowe i
+ ć                                                            końcowe, elementy są zagnieżdżane według swoich
+                                                              specyfikacji, nie posiadają zduplikowanych atrybutów, a
+                                                              wszystkie ID są unikalne, z wyjątkiem przypadków, kiedy
+                                                              specyfikacja zezwala na wyżej wymienione cechy.
+                                      4.1.2 – Nazwa, rola,    Dla wszystkich komponentów interfejsu użytkownika (w      A
+                                      wartość                 tym, ale nie tylko, elementów formularzy, łączy oraz
+                                                              komponentów wygenerowanych przez skrypty) nazwa
+                                                              oraz rola mogą być określone programowo ; stan,
+                                                              właściwości oraz wartości, które mogą być ustawione
+                                                              przez użytkownika, mogą również być ustawione
+                                                              programowo ; powiadomienie o zmianach w tych
+                                                              elementach dostępne jest dla programów użytkownika ,
+                                                              w tym technologii wspomagających.
+                                      4.1.3 – Komunikaty      W treści wprowadzonej przy użyciu języka znaczników       AA
+                                      o stanie (nie stosuje   komunikaty o stanie mogą być programowo określane
+                                      się do aplikacji        poprzez role lub właściwości, dzięki czemu mogą być
+                                      mobilnych)              prezentowane użytkownikowi za pomocą technologii
+                                                              wspomagających bez uzyskiwania fokusu.
+
+
+
+
+Poniżej przedstawiono zalecenia, które nie stanowią wyczerpującej wiedzy o wytycznych WCAG 2.1, są to
+wskazówki dla twórców e-materiałów. Szczegóły zaleceń zawarte są w dokumencie pod adresem
+https://www.w3.org/Translations/WCAG21-pl/ dostęp 19.05.2026 r. (autoryzowane tłumaczenie na język
+polski) oraz w Ustawie z dnia 4 kwietnia 2019 roku o dostępności cyfrowej stron internetowych i aplikacji
+mobilnych podmiotów publicznych (Dz. U. z 2023 r. poz. 1440).
+
+W przypadku opracowania multimediów, które nie będą mogły być w pełni dostępne cyfrowo, producenci e-
+materiałów w uzgodnieniu z ekspertem projektu do spraw dostępności treści internetowych WCAG, uzgodnią
+alternatywę dla tych multimediów.
+
+Dostępność e-materiałów do kształcenia zawodowego dotyczy następujących typów materiałów:
+
+    ●     film edukacyjny,
+    ●     film instruktażowy,
+    ●     sekwencje filmowe,
+    ●     wizualizacja,
+    ●     animacja,
+    ●     atlas interaktywny,
+    ●     galeria zdjęć lub grafik,
+    ●     plansza interaktywna,
+    ●     dokumentacja interaktywna,
+    ●     edukacyjna gra decyzyjna,
+    ●     gra na dobieranie,
+    ●     rzeczywistość wirtualna VR,
+    ●     symulator edukacyjny,
+    ●     wycieczka wirtualna,
+
+
+
+
+                                                                                                                                 8
+   ●   e-book,
+   ●   interaktywne materiały sprawdzające,
+   ●   słownik pojęć dla e-materiału,
+   ●   przewodnik dla nauczyciela,
+   ●   przewodnik dla uczącego się,
+   ●   bibliografia lub netografia,
+   ●   instrukcja użytkowania.
+
+Tabela 1. Wytyczne WCAG e-materiałów do kształcenia zawodowego
+
+ typ materiału                                   wytyczne WCAG
+ film edukacyjny                                 Zapewniona jest audiodeskrypcja przedstawiająca
+                                                 tę samą treść, co nagranie wideo, czyli narracja
+                                                 dodana do ścieżki dźwiękowej w celu opisania
+                                                 istotnych szczegółów obrazu, które nie mogą być
+                                                 zrozumiane z samej głównej ścieżki dźwiękowej.
+
+                                                 Zapewnione są napisy rozszerzone, czyli
+                                                 zsynchronizowana z obrazem alternatywa tekstowa
+                                                 dla treści dźwiękowych, zarówno mowy, jak i innych
+                                                 odgłosów, niezbędnych do zrozumienia przekazu
+                                                 multimedialnego.
+
+                                                 Film nie zawiera w swojej treści niczego, co błyska
+                                                 częściej niż trzy razy w ciągu jednej sekundy, lub
+                                                 też błysk nie przekracza wartości granicznych dla
+                                                 błysków ogólnych i czerwonych (błysk to para
+                                                 przeciwstawnych względnych luminancji , która
+                                                 może u niektórych osób wywołać atak padaczki,
+                                                 jeżeli efekt ten ma odpowiednie natężenie i zmienia
+                                                 się z pewną określoną częstotliwością).
+
+ film instruktażowy                              Zapewniona jest audiodeskrypcja przedstawiająca
+                                                 tę samą treść, co nagranie wideo, czyli narracja
+                                                 dodana do ścieżki dźwiękowej w celu opisania
+                                                 istotnych szczegółów obrazu, które nie mogą być
+                                                 zrozumiane z samej głównej ścieżki dźwiękowej.
+
+                                                 Zapewnione są napisy rozszerzone, czyli
+                                                 zsynchronizowana z obrazem alternatywa tekstowa
+                                                 dla treści dźwiękowych, zarówno mowy, jak i innych
+                                                 odgłosów, niezbędnych do zrozumienia przekazu
+                                                 multimedialnego.
+
+                                                 Film nie zawiera w swojej treści niczego, co błyska
+                                                 częściej niż trzy razy w ciągu jednej sekundy, lub
+                                                 też błysk nie przekracza wartości granicznych dla
+                                                 błysków ogólnych i czerwonych (błysk to para
+                                                 przeciwstawnych względnych luminancji , która
+                                                 może u niektórych osób wywołać atak padaczki,
+                                                 jeżeli efekt ten ma odpowiednie natężenie i zmienia
+                                                 się z pewną określoną częstotliwością).
+
+
+
+
+                                                                                                       9
+typ materiału              wytyczne WCAG
+
+sekwencje filmowe          Zapewniona jest audiodeskrypcja przedstawiająca
+                           tę samą treść, co nagranie wideo, czyli narracja
+                           dodana do ścieżki dźwiękowej w celu opisania
+                           istotnych szczegółów obrazu, które nie mogą być
+                           zrozumiane z samej głównej ścieżki dźwiękowej.
+
+                           Zapewnione są napisy rozszerzone, czyli
+                           zsynchronizowana z obrazem alternatywa tekstowa
+                           dla treści dźwiękowych, zarówno mowy, jak i innych
+                           odgłosów, niezbędnych do zrozumienia przekazu
+                           multimedialnego.
+
+                           Film nie zawiera w swojej treści niczego, co błyska
+                           częściej niż trzy razy w ciągu jednej sekundy, lub
+                           też błysk nie przekracza wartości granicznych dla
+                           błysków ogólnych i czerwonych (błysk to para
+                           przeciwstawnych względnych luminancji , która
+                           może u niektórych osób wywołać atak padaczki,
+                           jeżeli efekt ten ma odpowiednie natężenie i zmienia
+                           się z pewną określoną częstotliwością).
+wizualizacja               Wszelkie treści nietekstowe przedstawione
+                           użytkownikowi mają swoją tekstową alternatywę.
+
+                           Jeżeli występują nagrania to zapewniona jest
+                           alternatywa tekstowa dla nagrań dźwiękowych
+                           przedstawiająca tę samą treść, co nagranie audio.
+
+animacja                   Zapewniona jest audiodeskrypcja przedstawiająca
+                           tę samą treść, co nagranie wideo, czyli narracja
+                           dodana do ścieżki dźwiękowej w celu opisania
+                           istotnych szczegółów obrazu, które nie mogą być
+                           zrozumiane z samej głównej ścieżki dźwiękowej.
+
+                           Jeżeli występuje dźwięk, zapewnione są napisy
+                           rozszerzone, czyli zsynchronizowana z obrazem
+                           alternatywa tekstowa dla treści dźwiękowych,
+                           zarówno mowy, jak i innych odgłosów, niezbędnych
+                           do zrozumienia przekazu multimedialnego.
+
+                           Animacja nie zawiera w swojej treści niczego, co
+                           błyska częściej niż trzy razy w ciągu jednej
+                           sekundy, lub też błysk nie przekracza wartości
+                           granicznych dla błysków ogólnych i czerwonych
+                           (błysk to para przeciwstawnych względnych
+                           luminancji , która może u niektórych osób wywołać
+                           atak padaczki, jeżeli efekt ten ma odpowiednie
+                           natężenie i zmienia się z pewną określoną
+                           częstotliwością).
+
+atlas interaktywny         Wszelkie treści nietekstowe przedstawione
+                           użytkownikowi mają swoją tekstową alternatywę.
+
+                           Jeżeli występują nagrania to zapewniona jest
+                           alternatywa tekstowa dla nagrań dźwiękowych
+                           przedstawiająca tę samą treść, co nagranie audio.
+
+galeria zdjęć lub grafik   Wszelkie treści nietekstowe przedstawione
+                           użytkownikowi mają swoją tekstową alternatywę.
+
+
+
+
+                                                                               10
+typ materiału               wytyczne WCAG
+
+
+                            Jeżeli występują nagrania to zapewniona jest
+                            alternatywa tekstowa dla nagrań dźwiękowych
+                            przedstawiająca tę samą treść, co nagranie audio.
+plansza interaktywna        Wszelkie treści nietekstowe przedstawione
+                            użytkownikowi mają swoją tekstową alternatywę.
+
+                            Jeżeli występują nagrania to zapewniona jest
+                            alternatywa tekstowa dla nagrań dźwiękowych
+                            przedstawiająca tę samą treść, co nagranie audio.
+dokumentacja interaktywna   Jeśli kolejność, w jakiej przedstawiona jest treść,
+                            ma znaczenie dla zrozumienia treści — prawidłowa
+                            kolejność odczytu musi być określona programowo.
+
+                            Gdy w treści wymagane jest wprowadzenie danych
+                            przez użytkownika, zapewnione są etykiety lub
+                            instrukcje.
+
+                            Jeśli występują grafiki, zdjęcia, rysunki, wszelkie
+                            treści nietekstowe przedstawione użytkownikowi
+                            mają swoją tekstową alternatywę.
+edukacyjna gra decyzyjna    Jeśli kolejność, w jakiej przedstawiona jest treść,
+                            ma znaczenie dla zrozumienia treści — prawidłowa
+                            kolejność odczytu musi być określona programowo.
+
+                            Gdy w treści wymagane jest wprowadzenie danych
+                            przez użytkownika, zapewnione są etykiety lub
+                            instrukcje.
+
+                            Jeśli są grafiki, zdjęcia, rysunki, wszelkie treści
+                            nietekstowe przedstawione użytkownikowi mają
+                            swoją tekstową alternatywę.
+
+                            Jeśli występują nagrania, zapewniona jest
+                            alternatywa tekstowa dla nagrań dźwiękowych
+                            przedstawiająca tę samą treść, co nagranie audio.
+
+                            Jeśli jakieś nagranie audio włącza się
+                            automatycznie na danej stronie i jest odtwarzane
+                            przez okres dłuższy niż 3 sekundy, istnieje
+                            mechanizm umożliwiający przerwanie lub
+                            wyłączenie nagrania albo mechanizm kontrolujący
+                            poziom głośności niezależnie od poziomu głośności
+                            całego systemu.
+
+                            Jeśli jest wideo, zapewniona jest audiodeskrypcja
+                            przedstawiająca tę samą treść, co nagranie wideo,
+                            czyli narracja dodana do ścieżki dźwiękowej w celu
+                            opisania istotnych szczegółów obrazu, które nie
+                            mogą być zrozumiane z samej głównej ścieżki
+                            dźwiękowej.
+
+                            Jeśli jest wideo to nie zawiera w swojej treści
+                            niczego, co błyska częściej niż trzy razy w ciągu
+                            jednej sekundy, lub też błysk nie przekracza
+
+
+
+
+                                                                                  11
+typ materiału                wytyczne WCAG
+
+                             wartości granicznych dla błysków ogólnych i
+                             czerwonych (błysk to para przeciwstawnych
+                             względnych luminancji , która może u niektórych
+                             osób wywołać atak padaczki, jeżeli efekt ten ma
+                             odpowiednie natężenie i zmienia się z pewną
+                             określoną częstotliwością).
+
+                             Instrukcje co do zrozumienia i operowania treścią
+                             nie opierają się wyłącznie na właściwościach
+                             zmysłowych, takich jak: kształt, rozmiar, wzrokowa
+                             lokalizacja, orientacja w przestrzeni lub dźwięk.
+
+                             Kolor nie jest wykorzystywany jako jedyny wizualny
+                             sposób przekazywania informacji, wskazywania
+                             czynności do wykonania lub oczekiwania na
+                             odpowiedź, czy też wyróżniania elementów
+                             wizualnych.
+gra na dobieranie            Jeśli kolejność, w jakiej przedstawiona jest treść,
+                             ma znaczenie dla zrozumienia treści — prawidłowa
+                             kolejność odczytu musi być określona programowo.
+
+                             Gdy w treści wymagane jest wprowadzenie danych
+                             przez użytkownika, zapewnione są etykiety lub
+                             instrukcje.
+
+                             Wszelkie treści nietekstowe przedstawione
+                             użytkownikowi mają swoją tekstową alternatywę.
+                             Jeżeli występują nagrania to zapewniona jest
+                             alternatywa tekstowa dla nagrań dźwiękowych
+                             przedstawiająca tę samą treść, co nagranie audio.
+
+rzeczywistość wirtualna VR   Jeśli kolejność, w jakiej przedstawiona jest treść,
+                             ma znaczenie dla zrozumienia treści — prawidłowa
+                             kolejność odczytu musi być określona programowo.
+
+                             Wszelkie treści nietekstowe przedstawione
+                             użytkownikowi mają swoją tekstową alternatywę.
+                             Jeżeli występują nagrania to zapewniona jest
+                             alternatywa tekstowa dla nagrań dźwiękowych
+                             przedstawiająca tę samą treść, co nagranie audio.
+
+symulator edukacyjny         Jeśli kolejność, w jakiej przedstawiona jest treść,
+                             ma znaczenie dla zrozumienia treści — prawidłowa
+                             kolejność odczytu musi być określona programowo.
+
+                             Wszelkie treści nietekstowe przedstawione
+                             użytkownikowi mają swoją tekstową alternatywę.
+                             Jeżeli występują nagrania to zapewniona jest
+                             alternatywa tekstowa dla nagrań dźwiękowych
+                             przedstawiająca tę samą treść, co nagranie audio.
+
+wycieczka wirtualna          Jeśli kolejność, w jakiej przedstawiona jest treść,
+                             ma znaczenie dla zrozumienia treści — prawidłowa
+                             kolejność odczytu musi być określona programowo.
+
+
+
+
+                                                                                  12
+typ materiału                         wytyczne WCAG
+
+                                      Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+
+e-book                                Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+interaktywne materiały sprawdzające   Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Gdy w treści wymagane jest wprowadzenie danych
+                                      przez użytkownika, zapewnione są etykiety lub
+                                      instrukcje
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+słownik pojęć dla e-materiału         Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+
+przewodnik dla nauczyciela            Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+
+przewodnik dla ucznia                 Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+                                      Jeżeli występują nagrania to zapewniona jest
+                                      alternatywa tekstowa dla nagrań dźwiękowych
+                                      przedstawiająca tę samą treść, co nagranie audio.
+bibliografia lub netografia           Przed każdym linkiem należy napisać czego
+                                      dotyczy.
+
+instrukcja użytkowania                Wszelkie treści nietekstowe przedstawione
+                                      użytkownikowi mają swoją tekstową alternatywę.
+
+
+
+
+                                                                                          13
+

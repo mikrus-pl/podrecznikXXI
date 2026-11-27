@@ -1,0 +1,501 @@
+{
+  "asOf": "2026-11-27",
+  "schoolYears": [
+    "2024/2025",
+    "2025/2026",
+    "2026/2027",
+    "2027/2028",
+    "2028/2029",
+    "2029/2030",
+    "2030/2031"
+  ],
+  "matrix": {
+    "2024/2025": {
+      "sp": {
+        "1": "pp2024",
+        "2": "pp2024",
+        "3": "pp2024",
+        "4": "pp2024",
+        "5": "pp2024",
+        "6": "pp2024",
+        "7": "pp2024",
+        "8": "pp2024"
+      },
+      "lo": {
+        "1": "pp2024",
+        "2": "pp2024",
+        "3": "pp2024",
+        "4": "pp2024"
+      }
+    },
+    "2025/2026": {
+      "sp": {
+        "1": "pp2025",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2025",
+        "5": "pp2025",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2025",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2025"
+      }
+    },
+    "2026/2027": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2026",
+        "5": "pp2025",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2027/2028": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2025",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2028/2029": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2029/2030": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2026",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2027",
+        "4": "pp2026"
+      }
+    },
+    "2030/2031": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2026",
+        "8": "pp2026"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2027",
+        "4": "pp2027"
+      }
+    }
+  },
+  "overrides": {
+    "2024/2025": {
+      "sp": {
+        "6": [
+          {
+            "subjectId": "technika",
+            "versionId": "pp2024",
+            "note": "Technika w kl. VI w 2024/25 wg brzmienia podstawy sprzed 1.09.2023 (§ 2 Dz.U. 2024 poz. 996)."
+          }
+        ]
+      },
+      "lo": {
+        "2": [
+          {
+            "subjectId": "historia-i-terazniejszosc",
+            "versionId": "pp2024",
+            "note": "HiT tylko dla rozpoczynających naukę przed 1.09.2024 – zał. nr 5 (§ 6 Dz.U. 2024 poz. 1019)."
+          }
+        ],
+        "3": [
+          {
+            "subjectId": "podstawy-przedsiebiorczosci",
+            "versionId": null,
+            "note": "W kl. III 2024/25 podstawy przedsiębiorczości wg brzmienia sprzed 1.09.2023 (§ 3 Dz.U. 2024 poz. 1019) – dotyczy rocznika 2022, który realizował przedmiot w kl. III."
+          }
+        ],
+        "4": [
+          {
+            "subjectId": "historia",
+            "versionId": "pp2024",
+            "note": "Rocznik rozpoczynający przed 1.09.2022: historia i WOS wg zał. nr 4 (§ 5 Dz.U. 2024 poz. 1019)."
+          },
+          {
+            "subjectId": "wiedza-o-spoleczenstwie",
+            "versionId": "pp2024",
+            "note": "Rocznik rozpoczynający przed 1.09.2022: historia i WOS wg zał. nr 4 (§ 5 Dz.U. 2024 poz. 1019)."
+          }
+        ]
+      }
+    },
+    "2026/2027": {
+      "sp": {
+        "5": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "6": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "7": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "8": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ]
+      }
+    },
+    "2027/2028": {
+      "sp": {
+        "6": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "7": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "8": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          },
+          {
+            "subjectId": "ksztalcenie-obronne",
+            "versionId": "pp2026",
+            "replaces": "edukacja-dla-bezpieczenstwa",
+            "note": "Od 2027/28 w kl. VIII kształcenie obronne wg nowej podstawy zamiast EDB (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          }
+        ]
+      }
+    },
+    "2028/2029": {
+      "sp": {
+        "7": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          }
+        ],
+        "8": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          },
+          {
+            "subjectId": "ksztalcenie-obronne",
+            "versionId": "pp2026",
+            "replaces": "edukacja-dla-bezpieczenstwa",
+            "note": "Od 2027/28 w kl. VIII kształcenie obronne wg nowej podstawy zamiast EDB (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          }
+        ]
+      }
+    },
+    "2029/2030": {
+      "sp": {
+        "8": [
+          {
+            "subjectId": "edukacja-zdrowotna",
+            "versionId": "pp2026",
+            "note": "Edukacja zdrowotna wg nowej podstawy także w klasach starej podstawy (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          },
+          {
+            "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+            "versionId": "pp2026",
+            "note": "Przedmiot nieobowiązkowy (rezygnacja pisemna) – Dz.U. 2026 poz. 966."
+          },
+          {
+            "subjectId": "ksztalcenie-obronne",
+            "versionId": "pp2026",
+            "replaces": "edukacja-dla-bezpieczenstwa",
+            "note": "Od 2027/28 w kl. VIII kształcenie obronne wg nowej podstawy zamiast EDB (§ 4 ust. 2 Dz.U. 2026 poz. 378 w brzmieniu Dz.U. 2026 poz. 958)."
+          }
+        ]
+      }
+    }
+  },
+  "ramowePlany": {
+    "2024/2025": {
+      "sp": {
+        "1": "sp-2024",
+        "2": "sp-2024",
+        "3": "sp-2024",
+        "4": "sp-2024",
+        "5": "sp-2024",
+        "6": "sp-2024",
+        "7": "sp-2024",
+        "8": "sp-2024"
+      },
+      "lo": {
+        "1": "lo-2024",
+        "2": "lo-2019-rocznik-2023",
+        "3": "lo-2019-wczesniejsze-roczniki",
+        "4": "lo-2019-wczesniejsze-roczniki"
+      }
+    },
+    "2025/2026": {
+      "sp": {
+        "1": "sp-2025",
+        "2": "sp-2025",
+        "3": "sp-2025",
+        "4": "sp-2025",
+        "5": "sp-2025",
+        "6": "sp-2025",
+        "7": "sp-2025",
+        "8": "sp-2025"
+      },
+      "lo": {
+        "1": "lo-2025",
+        "2": "lo-2024",
+        "3": "lo-2019-rocznik-2023",
+        "4": "lo-2019-wczesniejsze-roczniki"
+      }
+    },
+    "2026/2027": {
+      "sp": {
+        "1": "sp-2026",
+        "2": "sp-2026-przejsciowy-2026-27",
+        "3": "sp-2026-przejsciowy-2026-27",
+        "4": "sp-2026",
+        "5": "sp-2026-przejsciowy-2026-27",
+        "6": "sp-2026-przejsciowy-2026-27",
+        "7": "sp-2026-przejsciowy-2026-27",
+        "8": "sp-2026-przejsciowy-2026-27"
+      },
+      "lo": {
+        "1": "lo-2026",
+        "2": "lo-2026",
+        "3": "lo-2026-przejsciowy-kl3-kl4",
+        "4": "lo-2026-przejsciowy-kl4-2026-27"
+      }
+    },
+    "2027/2028": {
+      "sp": {
+        "1": "sp-2026",
+        "2": "sp-2026",
+        "3": "sp-2026-przejsciowy-2027-30",
+        "4": "sp-2026",
+        "5": "sp-2026",
+        "6": "sp-2026-przejsciowy-2027-30",
+        "7": "sp-2026-przejsciowy-2027-30",
+        "8": "sp-2026-przejsciowy-2027-30"
+      },
+      "lo": {
+        "1": "lo-2027-projekt",
+        "2": "lo-2026",
+        "3": "lo-2026",
+        "4": "lo-2026-przejsciowy-kl3-kl4"
+      }
+    },
+    "2028/2029": {
+      "sp": {
+        "1": "sp-2026",
+        "2": "sp-2026",
+        "3": "sp-2026",
+        "4": "sp-2026",
+        "5": "sp-2026",
+        "6": "sp-2026",
+        "7": "sp-2026-przejsciowy-2027-30",
+        "8": "sp-2026-przejsciowy-2027-30"
+      },
+      "lo": {
+        "1": "lo-2027-projekt",
+        "2": "lo-2027-projekt",
+        "3": "lo-2026",
+        "4": "lo-2026"
+      }
+    },
+    "2029/2030": {
+      "sp": {
+        "1": "sp-2026",
+        "2": "sp-2026",
+        "3": "sp-2026",
+        "4": "sp-2026",
+        "5": "sp-2026",
+        "6": "sp-2026",
+        "7": "sp-2026",
+        "8": "sp-2026-przejsciowy-2027-30"
+      },
+      "lo": {
+        "1": "lo-2027-projekt",
+        "2": "lo-2027-projekt",
+        "3": "lo-2027-projekt",
+        "4": "lo-2026"
+      }
+    },
+    "2030/2031": {
+      "sp": {
+        "1": "sp-2026",
+        "2": "sp-2026",
+        "3": "sp-2026",
+        "4": "sp-2026",
+        "5": "sp-2026",
+        "6": "sp-2026",
+        "7": "sp-2026",
+        "8": "sp-2026"
+      },
+      "lo": {
+        "1": "lo-2027-projekt",
+        "2": "lo-2027-projekt",
+        "3": "lo-2027-projekt",
+        "4": "lo-2027-projekt"
+      }
+    }
+  },
+  "certainty": {
+    "2024/2025": "prawo",
+    "2025/2026": "prawo",
+    "2026/2027": "prawo",
+    "2027/2028": "sp: prawo; lo kl. I: plan (pp2027 = projekt)",
+    "2028/2029": "sp: prawo; lo kl. I–II: plan",
+    "2029/2030": "sp: prawo; lo kl. I–III: plan",
+    "2030/2031": "sp: prawo; lo: plan"
+  },
+  "exams": {
+    "e8": {
+      "2025": "pp2024",
+      "2026": "pp2024",
+      "2027": "pp2024",
+      "2028": "pp2024",
+      "2029": "pp2024",
+      "2030": "pp2024",
+      "2031": "pp2026"
+    },
+    "maturaLO": {
+      "2025": "pp2024",
+      "2026": "pp2024",
+      "2027": "pp2024",
+      "2028": "pp2024",
+      "2029": "pp2024",
+      "2030": "pp2024",
+      "2031": "pp2027"
+    },
+    "note": "Wersja, której treść sprawdza egzamin (przedmioty egzaminacyjne starej podstawy są identyczne w pp2024–pp2026). Szczegóły i niepewności: notes/egzaminy.md."
+  },
+  "notes": "Wartość w matrix = versionId snapshotu, którego TEKST podstawy obowiązuje uczniów danej klasy w danym roku szkolnym (dla nowej podstawy SP zawsze pp2026 – kolejne roczniki przechodzą na ten sam tekst; snapshot pp2027 dla SP nie wprowadza zmian). Stara podstawa SP (rozp. 2017 z późn. zm.) jest stosowana przejściowo jako pp2025 (§ 4 ust. 2 Dz.U. 2026 poz. 378): 2026/27 kl. II, III, V–VIII; 2027/28 kl. III, VI–VIII; 2028/29 kl. VII–VIII; 2029/30 kl. VIII. Wyjątki przedmiotowe (edukacja zdrowotna, zdrowie seksualne, kształcenie obronne wg pp2026 w klasach starej podstawy; przejściowe HiT/historia/WOS w LO 2024/25) są w 'overrides'. LO: snapshoty pp2024→pp2025→pp2026 obejmują od razu wszystkie klasy (zmiany 2024 r. objęły wszystkie klasy; nowe przedmioty – edukacja obywatelska rocznikowo od rocznika 2024, edukacja zdrowotna w kl. I–III – są częścią tych snapshotów). Od 2027/28 kl. I LO → pp2027 (PROJEKT, brak rozporządzenia na 2026-11-27), kl. II–IV → pp2026; pełne wdrożenie 2030/31. 'ramowePlany' wskazuje planId z ramowe-plany.json. Technikum, BS i szkoły dla dorosłych pominięto.",
+  "sources": [
+    "Dz.U. 2024 poz. 996, 1019, 781",
+    "Dz.U. 2025 poz. 363, 378, 382",
+    "Dz.U. 2026 poz. 378, 958, 947, 1028",
+    "IBE PIB 22.10.2026 (propozycje podstaw ponadpodstawowych)",
+    "reforma26.men.gov.pl (harmonogram)"
+  ]
+}

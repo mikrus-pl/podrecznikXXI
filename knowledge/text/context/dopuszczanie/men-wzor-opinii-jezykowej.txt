@@ -1,0 +1,103 @@
+OPINIA JĘZYKOWA
+
+pozytywna
+
+negatywna
+
+warunkowa
+
+
+Dane rzeczoznawcy
+Imię i nazwisko rzeczoznawcy
+
+Adres do korespondencji
+
+Telefon, e-mail
+
+Data otrzymania podręcznika do opinii
+
+Dane dotyczące opiniowanego podręcznika
+Tytuł podręcznika
+
+Autor/autorzy
+
+Wydawca
+
+Tytuł serii
+
+Numer części podręcznika/Liczba wszystkich części podręcznika
+/
+Liczba stron
+
+Postać podręcznika
+papierowa
+
+elektroniczna
+
+Przeznaczenie podręcznika:
+Rodzaj zajęć edukacyjnych/przedmiot
+(należy wskazać)
+
+Etap edukacyjny
+I
+
+II
+
+III
+
+Typ szkoły
+(należy wskazać)
+
+Szczegółowa ocena poprawności podręcznika pod względem językowym, w tym ocena tekstów zamieszczonych w materiale ilustracyjnym oraz ocena komunikatywności tekstu podręcznika
+Ocena poprawności językowej i stosowności stylu
+
+
+
+
+Ocena segmentacji tekstu 
+
+
+
+
+Ocena komponentu informacyjnego
+
+
+
+
+Ocena komponentu zadaniowego
+
+
+
+
+Ocena komunikatywności tekstu
+
+
+
+
+Ocena komponentu ikoniczno-edytorskiego
+
+
+
+
+Konkluzja kwalifikacyjna
+Podręcznik może być dopuszczony do użytku szkolnego przez ministra właściwego do spraw oświaty i wychowania do kształcenia ogólnego
+pozytywna
+
+Podręcznik nie może być dopuszczony do użytku szkolnego przez ministra właściwego do spraw oświaty i wychowania do kształcenia ogólnego
+negatywna
+
+Uzasadnienie:
+
+
+
+
+Podręcznik może być dopuszczony do użytku szkolnego przez ministra właściwego do spraw oświaty i wychowania do kształcenia ogólnego, pod warunkiem dokonania wskazanych w opinii poprawek
+warunkowa
+
+
+Wykaz błędów znajdujących się w podręczniku oraz koniecznych do wprowadzenia poprawek 
+(należy wymienić wszystkie błędy z numerami stron, na których się znajdują)
+
+
+………………………………………….
+Data i podpis

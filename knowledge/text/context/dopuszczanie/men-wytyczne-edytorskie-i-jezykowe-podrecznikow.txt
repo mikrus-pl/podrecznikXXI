@@ -1,0 +1,113 @@
+         Wytyczne edytorskie i językowe do opracowania podręczników
+
+
+
+                  I. Segmentacja podręcznika (podział na komponenty)
+
+I.1. Podręcznik zawiera wszystkie komponenty (segmenty) obligatoryjne.
+    Komponenty obligatoryjne to: karta tytułowa, spis treści, opis nawigacji po podręczniku,
+    w tym objaśnienia użytych piktogramów, tekst główny zawierający treści obowiązkowe
+    uwzględnione przez podstawę programową oraz zadania.
+I.2. Komponenty obligatoryjne mogą być uzupełnione komponentami fakultatywnymi.
+    Komponenty fakultatywne to: teksty uzupełniające i objaśniające treści podstawowe
+    (np. teksty źródłowe, ciekawostki, noty biograficzne, słowniki, dodatkowe zadania),
+    podsumowania, indeksy, bibliografia. Są one podrzędne w stosunku do komponentów
+    obligatoryjnych.
+I.3. Na komponenty obligatoryjne i fakultatywne składają się komponenty
+    informacyjne i zadaniowe.
+    Komponent informacyjny zawiera treści o funkcji poznawczej, np.: tekst główny, teksty
+    uzupełniające i objaśniające tekst główny, materiał ilustracyjny (komponent ikoniczno-
+    edytorski), tabele. Komponent zadaniowy obejmuje polecenia, zadania
+    i ćwiczenia, których celem jest pomoc w opanowaniu wiedzy zawartej w komponencie
+    informacyjnym, a także sprawdzenie zdobytych umiejętności. Proporcje między
+    zawartością komponentu informacyjnego a zadaniowego są dostosowane do etapu
+    edukacyjnego, specyfiki przedmiotu i zapisów podstawy programowej.
+I.4. Układ wszystkich komponentów jest przejrzysty, konsekwentny i funkcjonalny.
+    Wzajemne uporządkowanie komponentów obligatoryjnych i fakultatywnych ułatwia
+    korzystanie z podręcznika i odbiór jego treści.
+
+                                II. Komponent informacyjny
+
+II.1. Poszczególne elementy komponentu informacyjnego (np. rozdziały, podrozdziały,
+    tabele) są opatrzone tytułami adekwatnymi do treści lub nagłówkami.
+
+
+II.2. Struktura tematyczna komponentu informacyjnego jest uwidoczniona za pomocą
+    różnego typu funkcjonalnych wyróżnień i oznaczeń.
+
+
+
+
+                                               1
+                                III. Komponent zadaniowy
+
+III.1. Komponent zadaniowy jest skorelowany z komponentem informacyjnym,
+     co oznacza, że zadania odnoszą się do istotnych problemów zawartych
+     w komponencie informacyjnym.
+     Układ zadań w komponencie zadaniowym jest spójny i logiczny.
+III.2. W zadaniach są stosowane zróżnicowane czasowniki operacyjne określające
+     czynność, którą należy wykonać, rozwiązując zadanie.
+III.3. Polecenia w zadaniach są formułowane w drugiej osobie liczby pojedynczej
+     lub liczby mnogiej.
+III.4. Stosownie do potrzeb dydaktycznych w danym przedmiocie na określonym etapie
+     edukacji polecenia w zadaniach z przykładowymi rozwiązaniami
+     są podzielone na etapy, co ułatwia wykształcenie określonych umiejętności
+     przedmiotowych.
+
+                           IV. Komponent ikoniczno-edytorski
+
+IV.1. Wszystkie ilustracje, które pełnią funkcję informacyjną, są podpisane.
+     Wyjątek stanowią ilustracje pełniące wyłącznie funkcję estetyczną, np. wspomagające
+     odbiór treści literackich, zwłaszcza poetyckich.
+IV.2. Podpisy pod ilustracjami są jednoznaczne merytorycznie i poprawne językowo.
+
+                                V. Komunikatywność tekstu
+
+V.1. Tekst podręcznika jest dostosowany do kompetencji językowych wymaganych przez
+    podstawę programową na danym etapie edukacyjnym.
+V.2. Zdania mają przejrzystą strukturę, a stopień ich rozbudowy składniowej jest
+    dostosowany do poziomu kompetencji językowych wymaganych przez podstawę
+    programową na danym etapie edukacyjnym. W edukacji wczesnoszkolnej
+    (klasy I–III szkoły podstawowej) należy z rozwagą stosować:
+          a) konstrukcje z imiesłowami,
+          b) konstrukcje z bezosobowymi formami czasowników,
+          c) szyk przestawny,
+          d) elipsę
+    oraz w miarę możliwości unikać:
+          a) długich, skomplikowanych zdań,
+
+
+                                              2
+          b) zdań z rozbudowanymi członami wtrąconymi i z dygresjami,
+          c) konstrukcji z wielokrotną negacją.
+V.3. Stopień nasycenia tekstu słownictwem abstrakcyjnym, rzeczownikowymi nazwami
+      czynności lub zapożyczeniami jest dostosowany do kompetencji językowych
+      wymaganych przez podstawę programową dla danego etapu edukacyjnego.
+      W edukacji wczesnoszkolnej (klasy I–III szkoły podstawowej) poziom trudności
+      stosowanych metafor i związków frazeologicznych jest zgodny z wymaganiami
+      podstawy programowej dla tego etapu edukacyjnego, omawianymi tekstami literackimi
+      i codziennymi doświadczeniami komunikacyjnymi, a stosowanie wyrazów rzadko
+      używanych jest podyktowane względami dydaktycznymi.
+V.4. Terminy użyte w podręczniku wynikają z wymagań podstawy programowej
+     z danego przedmiotu dla określonego etapu edukacyjnego. Są wyróżnione
+     w tekście konsekwentnie i przejrzyście.
+V.5. Definicje terminów są wyjaśnione w sposób przystępny i zrozumiały, dostosowany
+     do danego etapu edukacyjnego.
+V.6. Przy wyrazach obcojęzycznych jest podawana ich wymowa.
+
+                    VI. Poprawność językowa i poprawność stylowa
+
+VI.1. Tekst podręcznika jest napisany poprawną polszczyzną, zgodną z wymaganiami
+      językowej normy wzorcowej.
+     Wykładnikiem normy wzorcowej są przede wszystkim aktualne słowniki wydawnictwa
+      PWN: ortograficzny, języka polskiego, frazeologiczny, poprawnej polszczyzny,
+      wyrazów obcych oraz zalecenia Rady Języka Polskiego
+     przy Prezydium PAN.
+VI.2. W podręczniku dominuje styl neutralny.
+VI.3. Przekaz treści podręcznika jest przejrzysty i logiczny.
+
+
+
+
+                                             3
+

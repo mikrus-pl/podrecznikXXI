@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pl" data-wcag-font-size="100">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes, maximum-scale=5">
+    <link rel="shortcut icon" type="image/x-icon" href="https://static.zpe.gov.pl/portal/assets/3441/img/favicon.ico"/>
+    <title>
+        
+                            
+        Regulamin - zpe.gov.pl    </title>
+    <meta name="description"
+          content="Zintegrowana Platforma Edukacyjna (ZPE) to oficjalna, darmowa platforma edukacyjna Ministerstwa Edukacji Narodowej dostępna dla wszystkich.">
+    <link rel="shortcut icon" href="/static/img/favicon.ico">
+    <link rel="icon" href="/static/img/favicon.ico">
+
+    
+    <script type="text/javascript" src="/config.js"></script>
+
+            <link rel="stylesheet" href="https://static.zpe.gov.pl/lms-kursy/asset/3857/appNotifications.css">
+    
+            <script src="https://static.zpe.gov.pl/lms-kursy/asset/3857/appNotifications.js"></script>
+    
+        <script type="text/javascript" src="https://static.zpe.gov.pl/portal/assets/3441/c/mathjax/es5/tex-mml-chtml.js"></script><script type="text/javascript" src="https://static.zpe.gov.pl/portal/assets/3441/c/header.js"></script><link rel="stylesheet" href="https://static.zpe.gov.pl/portal/assets/3441/c/header.css"><link rel="stylesheet" href="https://static.zpe.gov.pl/portal/assets/3441/c/main.css"><link rel="stylesheet" href="https://static.zpe.gov.pl/portal/assets/3441/c/style.css">
+    
+    
+    <script>
+    window.APP_VERSION = 3441;
+</script>
+<script>
+    CpDocumentApp.domain = (function stripHost(domain) {
+        var pos = domain.split('.');
+        var p2 = pos.pop();
+        var p1 = pos.pop();
+
+        if (-1 !== ['gov'].indexOf(p1)) {
+            var p3 = pos.pop();
+            p1 = p3 ? (p3 + '.' + p1) : p1;
+        }
+
+        return p1 ? (p1 + '.' + p2) : p2;
+    })(document.domain);
+    try {
+        document.domain = CpDocumentApp.domain;
+    } catch (e) {
+        console.error(e);
+    }
+
+    requirejs.onError = function (err) {
+        console.error(err);
+    };
+    define('messageApi.ready', ['modules/api/apilistener', 'reader.api'], function (apilistener, ReaderApi) {
+        var ra = new ReaderApi(require, true, null);
+        apilistener({}, window, null, ra, {}, {});
+    });
+
+    var volatileStorage = new CpStorage();
+    volatileStorage.addWrapper(new CpStorageLocalstorageWrapper());
+    var persistentStorage = new CpStorage();
+        if (localStorage.getItem('AUTH_IS_LOGGED')) {
+        window.define('reader.internal.auth', {
+            'authenticated': true,
+            'username': 'użytkownik'
+        });
+        let domain = window.CP_CONFIGURATION.host.lms + 'api/v1';
+        persistentStorage.addWrapper(
+            new CpStorageCacheWrapper(
+                new CpStorageLoggedUser({
+                    fetch: domain + ((function(a) { a=Cp.extend({},a); var r = "\/storage\/fetch"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    save: domain + ((function(a) { a=Cp.extend({},a); var r = "\/storage\/save"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    fetchFile: domain + ((function(a) { a=Cp.extend({},a); var r = "\/file-storage\/fetch"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    saveFile: domain + ((function(a) { a=Cp.extend({},a); var r = "\/file-storage\/save"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                })
+            )
+        );
+    } else {
+        window.define('reader.internal.auth', {
+            'authenticated': false,
+            'username': 'niezalogowany'
+        });
+        persistentStorage.addWrapper(new CpStorageLocalstorageWrapper());
+    }
+    
+    define('reader.internal.storage.volatile', volatileStorage);
+    define('reader.internal.storage.persistent', persistentStorage);
+
+    define('reader.app', ['underscore', 'jquery', 'jquery.ba-throttle-debounce', 'backbone', 'device_detection', 'common_base', 'libs/jquery.tooltipsy', 'reader.api', 'modules/cp/womi', 'messageApi.ready'], Cp.noop);
+</script>
+
+    <script>
+
+    </script>
+</head>
+<body class="no-transition  ">
+
+    <div id="header"></div>
+
+
+<div class="sidebar-visible-overlay"></div>
+
+    <div
+        class="document-navigation wrapper wrapper--wide2  ">
+        <div class="wrapper_content">
+            <div class="document-navigation_breadcrumb hidden-xs" style="flex-wrap: wrap">
+                                    <div class="d-flex f-align-center">
+                        
+                                                    <a class="document-navigation_breadcrumb-item"
+                               href="/">
+                                                                    <span class="document-navigation_breadcrumb-icon">
+                                        <span class="mdi mdi-home-outline d-flex"></span>                                    </span>
+                                
+                                Strona główna                            </a>
+                                            </div>
+                                    <div class="d-flex f-align-center">
+                                                    <span
+                                class="document-navigation_breadcrumb-divider d-flex mdi mdi-chevron-right mdi-18px"></span>
+                        
+                                                    <span class="document-navigation_breadcrumb-item">
+                                
+                                Regulamin                            </span>
+                                            </div>
+                            </div>
+            <a class="document-navigation_back" href="javascript:history.go(-1)">
+                <span class="d-flex mdi mdi-chevron-left mdi-18px mr-1"></span>
+                <span>Powrót</span>
+            </a>
+        </div>
+    </div>
+
+<div role="main" class="page-wrapper" id="content">
+    
+<script>
+    window.PAGE_DATA = {"project":{"id":"P9eq3CvZO","isEmaterial":false,"manifestUrl":null}}</script>
+<script>
+    window.DOCUMENT_DATA = {"project":{"id":"P9eq3CvZO"},"document":{"id":"D165C4tTy"}}</script>
+
+
+
+<div
+    class="main-section-content   main-section-content--article__no-left-padding"
+    data-project-info="{&quot;project&quot;:&quot;P9eq3CvZO&quot;,&quot;document&quot;:&quot;D165C4tTy&quot;,&quot;projectType&quot;:&quot;cms_page&quot;,&quot;teacherEditEnabled&quot;:false,&quot;materialBuilderEnabled&quot;:false}">
+    <div class="animation-reload_header" style="display: none;">
+        <div class="wrapper">
+            <div class="wrapper_content">
+                <div class="page-header page-header--previous">
+                                    </div>
+
+                <div class="page-header page-header--next">
+                                    </div>
+
+                <div class="animation-reload_icon">
+                    <i class="mdi mdi-refresh" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="animation-reload_page">
+        <div class="page-content document-body" role="article" id="main-content">
+            <div class="page-container" lang="pl"><div class="wrapper"><span data-specifier-type="section1-weak"><span data-alternative=""></span><span data-value=""></span></span> <span data-editor-params=""></span><div class="wrapper_content"><h1 data-id="D165C4tTy_pl_main__3T" id="D165C4tTy_pl_main__3T">Regulamin korzystania ze Zintegrowanej Platformy Edukacyjnej  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h1><h2 data-id="D165C4tTy_pl_main__3U" id="D165C4tTy_pl_main__3U">§ 1 <strong>Postanowienia wstępne</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h2><p id="D165C4tTy_pl_main__4" data-id="D165C4tTy_pl_main__4">1. Regulamin określa warunki korzystania ze Zintegrowanej Platformy Edukacyjnej uruchomionej pod adresem www.zpe.gov.pl.</p><p id="D165C4tTy_pl_main__5" data-id="D165C4tTy_pl_main__5">2. Warunkiem koniecznym do korzystania ze Zintegrowanej Platformy Edukacyjnej, w tym do założenia Konta, jest akceptacja postanowień niniejszego Regulaminu.</p><h2 data-id="D165C4tTy_pl_main__3W" id="D165C4tTy_pl_main__3W">§ 2 <strong>Definicje</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h2><p id="D165C4tTy_pl_main__7" data-id="D165C4tTy_pl_main__7">1. Pojęcia użyte w niniejszym Regulaminie korzystania ze Zintegrowanej Platformy Edukacyjnej mają następujące znaczenia:</p><p id="D165C4tTy_pl_main__8" data-id="D165C4tTy_pl_main__8">a) Administrator danych osobowych – Minister Edukacji Narodowej;</p><p id="D165C4tTy_pl_main__9" data-id="D165C4tTy_pl_main__9">b) Administrator merytoryczny – Ośrodek Rozwoju Edukacji – jednostka podległa Ministrowi Edukacji Narodowej – podmiot zarządzający Platformą od strony merytorycznej.</p><p id="D165C4tTy_pl_main__A" data-id="D165C4tTy_pl_main__A">c) Administrator techniczny – Centrum Informatyczne Edukacji – jednostka podległa Ministrowi Edukacji Narodowej – podmiot zarządzający Platformą od strony technicznej.</p><p id="D165C4tTy_pl_main__B" data-id="D165C4tTy_pl_main__B">d) Hasło – ustalony przez Użytkownika Zarejestrowanego ciąg znaków znany wyłącznie Użytkownikowi Zarejestrowanemu, wymagany w procesie uwierzytelnienia w celu korzystania z Konta;</p><p id="D165C4tTy_pl_main__C" data-id="D165C4tTy_pl_main__C">e) Konto – indywidualne elektroniczne konto utworzone na Platformie przez Administratora merytorycznego dla Użytkownika Zarejestrowanego w celu korzystania z innych niż Portal modułów Platformy;</p><p id="D165C4tTy_pl_main__D" data-id="D165C4tTy_pl_main__D">f) Login – nazwa jednoznacznie identyfikująca Użytkownika Zarejestrowanego;</p><p id="D165C4tTy_pl_main__E" data-id="D165C4tTy_pl_main__E">g) Materiały –materiały edukacyjne, umożliwiające uczenie się i nauczanie, udostępnione na Platformie, mogące zawierać interaktywną treść merytoryczną i zasoby multimedialne (np. film, nagranie audio, wywiad, prezentacja multimedialna, galeria zdjęć itp.);</p><p id="D165C4tTy_pl_main__F" data-id="D165C4tTy_pl_main__F">h) Platforma – Zintegrowana Platforma Edukacyjna dostępna pod adresem www.zpe.gov.pl, składająca się z modułów opisanych w §3 pkt 1 poniżej;</p><p id="D165C4tTy_pl_main__G" data-id="D165C4tTy_pl_main__G">i) Podmiot prowadzący Platformę – Minister Edukacji Narodowej;</p><p id="D165C4tTy_pl_main__H" data-id="D165C4tTy_pl_main__H">j) Regulamin – oznacza niniejszy Regulamin korzystania ze Zintegrowanej Platformy Edukacyjnej;</p><p id="D165C4tTy_pl_main__I" data-id="D165C4tTy_pl_main__I">k) Użytkownik – osoba fizyczna korzystająca z funkcjonalności Platformy niewymagających rejestracji;</p><p id="D165C4tTy_pl_main__J" data-id="D165C4tTy_pl_main__J">l) Użytkownik Zarejestrowany – Użytkownik, który przez założenie Konta uzyskał uprawnienia do korzystania z dodatkowych funkcjonalności Platformy, o  których mowa w §3 pkt 1 lit b‑c Regulaminu;</p><p id="D165C4tTy_pl_main__K" data-id="D165C4tTy_pl_main__K">2. Wszelkie postanowienia Regulaminu dotyczące Użytkownika odnoszą się również do Użytkownika Zarejestrowanego.</p><h2 data-id="D165C4tTy_pl_main__3Y" id="D165C4tTy_pl_main__3Y">§ 3 <strong>Ogólne zasady korzystania z Platformy</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h2><p id="D165C4tTy_pl_main__M" data-id="D165C4tTy_pl_main__M">1. Platforma składa się z następujących modułów:</p><p id="D165C4tTy_pl_main__N" data-id="D165C4tTy_pl_main__N">a) Portal – portal informacyjny udostępniony za pośrednictwem przeglądarki internetowej i aplikacji mobilnej, umożliwiający dostęp do Materiałów zamieszczonych na Platformie przez Podmiot prowadzący Platformę;</p><p id="D165C4tTy_pl_main__O" data-id="D165C4tTy_pl_main__O">b) Platforma LCMS – platforma e‑learningowa typu LCMS pozwalająca na kompleksowe zarządzanie procesem kształcenia Użytkowników Zarejestrowanych, administrowanie, raportowanie i udostępnianie Materiałów;</p><p id="D165C4tTy_pl_main__P" data-id="D165C4tTy_pl_main__P">c) Edytor treści dla nauczycieli (Edytor standardowy) – edytor zawierający podstawowe narzędzia pozwalające na tworzenie nowych Materiałów, ich edytowanie oraz dostosowywanie Materiałów dostępnych na Portalu do potrzeb procesu kształcenia;</p><p id="D165C4tTy_pl_main__Q" data-id="D165C4tTy_pl_main__Q">d) System Zarządzania Nauczaniem LMS – komponent, który pomaga tworzyć, zarządzać, organizować oraz dostarczać materiały szkoleniowe online do odbiorców.</p><p id="D165C4tTy_pl_main__R" data-id="D165C4tTy_pl_main__R">2. Moduł Portal jest dostępny dla Użytkowników.</p><p id="D165C4tTy_pl_main__S" data-id="D165C4tTy_pl_main__S">3. Dostęp do modułów: Platforma LCMS, Edytor treści na nauczycieli, wymaga założenia Konta i dostęp do tych modułów ma Użytkownik Zarejestrowany.</p><p id="D165C4tTy_pl_main__T" data-id="D165C4tTy_pl_main__T">4. Materiały udostępniane na Platformie mają służyć wyłącznie do celów edukacyjnych i informacyjnych.</p><p id="D165C4tTy_pl_main__U" data-id="D165C4tTy_pl_main__U">5. Materiały w module, o którym mowa w §3 pkt 1 lit a Regulaminu udostępnia Podmiot prowadzący Platformę.</p><p id="D165C4tTy_pl_main__V" data-id="D165C4tTy_pl_main__V">6. Korzystając z Platformy Użytkownik wyraża zgodę na postanowienia Regulaminu.</p><p id="D165C4tTy_pl_main__W" data-id="D165C4tTy_pl_main__W">7. Użytkownik zobowiązuje się do korzystania z Platformy zgodnie z prawem obowiązującym na terenie Rzeczpospolitej Polskiej oraz niniejszym regulaminem, w szczególności zobowiązuje się do niepodejmowania jakichkolwiek działań na szkodę Podmiotu prowadzącego Platformę oraz innych Użytkowników, w tym prób przejęcia Konta Użytkownika Zarejestrowanego.</p><p id="D165C4tTy_pl_main__X" data-id="D165C4tTy_pl_main__X">8. Użytkownik nie ma prawa korzystania z Konta innej osoby.</p><p id="D165C4tTy_pl_main__Y" data-id="D165C4tTy_pl_main__Y">9. Prawa i obowiązki Użytkownika nie mogą być przeniesione na osobę trzecią.</p><p id="D165C4tTy_pl_main__Z" data-id="D165C4tTy_pl_main__Z">10. Podmiot prowadzący Platformę zastrzega sobie prawo do jednostronnego decydowania o zawartości Platformy, w tym blokowania lub usuwania zamieszczanych na Platformie Materiałów w przypadku naruszenia Regulaminu lub przepisów prawa powszechnie obowiązującego.</p><p id="D165C4tTy_pl_main__10" data-id="D165C4tTy_pl_main__10">11. Podmiot prowadzący Platformę i Administrator techniczny zastrzega sobie prawo wstrzymania lub zaprzestania świadczenia usług dostępnych na Platformie bez wcześniejszego powiadomienia o tym fakcie. Użytkownikowi nie przysługują z tego tytułu żadne roszczenia.</p><h3 data-id="D165C4tTy_pl_main__40" id="D165C4tTy_pl_main__40">§ 4 <strong>Rejestracja</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h3><p id="D165C4tTy_pl_main__12" data-id="D165C4tTy_pl_main__12">1. Utworzenie Konta Użytkownika Zarejestrowanego odbywa się automatycznie na podstawie danych przekazanych na Platformę z Systemu Informacji Oświatowej.</p><p id="D165C4tTy_pl_main__13" data-id="D165C4tTy_pl_main__13">2. Dyrektor szkoły lub placówki oświatowej udostępnia Użytkownikowi Zarejestrowanemu identyfikator (login) i hasło dostępu umożliwiające zalogowanie się na konto.</p><p id="D165C4tTy_pl_main__14" data-id="D165C4tTy_pl_main__14">3. Jeżeli utworzenie Konta Użytkownika Zarejestrowanego nie jest możliwe na podstawie danych przekazanych na Platformę z Systemu Informacji Oświatowej, dokonywane jest ono poprzez wypełnienie formularza rejestracyjnego dostępnego na stronie internetowej www.zpe.gov.pl</p><p id="D165C4tTy_pl_main__15" data-id="D165C4tTy_pl_main__15">4. Utworzenie Konta, o którym mowa w ust. 2 wymaga, by Użytkownik:</p><p id="D165C4tTy_pl_main__16" data-id="D165C4tTy_pl_main__16">a) Dokonał rejestracji, w tym podał następujące dane służące do identyfikacji Użytkownika Zarejestrowanego:</p><ul data-id="D165C4tTy_pl_main__17">
+  <li data-id="D165C4tTy_pl_main__18"><p id="D165C4tTy_pl_main__19" data-id="D165C4tTy_pl_main__19">login,</p></li>
+  <li data-id="D165C4tTy_pl_main__1A"><p id="D165C4tTy_pl_main__1B" data-id="D165C4tTy_pl_main__1B">imię,</p></li>
+  <li data-id="D165C4tTy_pl_main__1C"><p id="D165C4tTy_pl_main__1D" data-id="D165C4tTy_pl_main__1D">nazwisko,</p></li>
+  <li data-id="D165C4tTy_pl_main__1E"><p id="D165C4tTy_pl_main__1F" data-id="D165C4tTy_pl_main__1F">adres <span class="foreign" lang="en">e‑mail</span>,</p></li>
+  <li data-id="D165C4tTy_pl_main__1H"><p id="D165C4tTy_pl_main__1I" data-id="D165C4tTy_pl_main__1I">numer RSPO szkoły lub szkół nauczyciela (opcjonalnie);</p></li>
+</ul><p id="D165C4tTy_pl_main__1J" data-id="D165C4tTy_pl_main__1J">b) Zapoznał się z Regulaminem i potwierdził akceptację postanowień Regulaminu;</p><p id="D165C4tTy_pl_main__1K" data-id="D165C4tTy_pl_main__1K">c) Aktywował Konto i nadał Hasło przy pierwszym logowaniu (Platforma, po uzyskaniu danych, o których mowa w pkt 2 lit. a powyżej, w sposób automatyczny przesyła na podany w toku rejestracji adres poczty elektronicznej wiadomość, która zawiera potwierdzenie rozpoczęcia procedury rejestracji. Do wiadomości załączony jest link do aktywacji Konta);</p><p id="D165C4tTy_pl_main__1L" data-id="D165C4tTy_pl_main__1L">5. Aktywacja za pomocą linku kończy proces rejestracji. Zmiana Hasła następuje nie rzadziej niż co 90 (dziewięćdziesiąt) dni.</p><p id="D165C4tTy_pl_main__1M" data-id="D165C4tTy_pl_main__1M">6. Użytkownik zobowiązany jest do podania w trakcie rejestracji prawdziwych danych osobowych, w tym kontaktowych oraz zobowiązuje się do niezakładania Kont, w których nazwa będzie zawierać treści wulgarne, słowa i wyrażenia powszechnie uznane za obraźliwe lub naruszające dobra chronione innych osób.</p><h3 data-id="D165C4tTy_pl_main__42" id="D165C4tTy_pl_main__42">§ 5 <strong>Zasady korzystania z Platformy</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h3><p id="D165C4tTy_pl_main__1O" data-id="D165C4tTy_pl_main__1O"><strong>przez Użytkownika Zarejestrowanego</strong></p><p id="D165C4tTy_pl_main__1Q" data-id="D165C4tTy_pl_main__1Q">1. Utworzenie i korzystanie z Konta jest dobrowolne i bezpłatne.</p><p id="D165C4tTy_pl_main__1R" data-id="D165C4tTy_pl_main__1R">2. Użytkownik Zarejestrowany nie ma prawa udostępniania swojego Konta innej osobie.</p><p id="D165C4tTy_pl_main__1S" data-id="D165C4tTy_pl_main__1S">3. Użytkownik Zarejestrowany zobowiązuje się do korzystania z Konta w celach niekomercyjnych.</p><p id="D165C4tTy_pl_main__1T" data-id="D165C4tTy_pl_main__1T">4. Użytkownik Zarejestrowany zobowiązuje się do nie zamieszczania na Platformie materiałów zawierających:</p><p id="D165C4tTy_pl_main__1U" data-id="D165C4tTy_pl_main__1U">a) odwołania i polecenia wymagające korzystania z płatnych dodatkowych materiałów;</p><p id="D165C4tTy_pl_main__1V" data-id="D165C4tTy_pl_main__1V">b) treści o charakterze reklamowym i promocyjnym odwołujących się do płatnych materiałów;</p><p id="D165C4tTy_pl_main__1W" data-id="D165C4tTy_pl_main__1W">5. Użytkownik Zarejestrowany zobowiązany jest do korzystania z Konta zgodnie z jego przeznaczeniem oraz funkcjonalnością.</p><p id="D165C4tTy_pl_main__1X" data-id="D165C4tTy_pl_main__1X">6. Użytkownik Zarejestrowany ponosi pełną odpowiedzialność za Materiały zamieszczane przez niego na Platformie.</p><p id="D165C4tTy_pl_main__1Y" data-id="D165C4tTy_pl_main__1Y">7. Zachowania sprzeczne z prawem, postanowieniami Regulaminu, dobrymi obyczajami lub zasadami współżycia społecznego są zabronione. W szczególności niedozwolone jest:</p><p id="D165C4tTy_pl_main__1Z" data-id="D165C4tTy_pl_main__1Z">a) używanie wulgaryzmów, słów i zwrotów powszechnie uznanych za obraźliwe, a także mogących w jakikolwiek sposób naruszyć godność osób trzecich;</p><p id="D165C4tTy_pl_main__20" data-id="D165C4tTy_pl_main__20">b) zamieszczanie treści naruszających prawa lub dobra osób trzecich;</p><p id="D165C4tTy_pl_main__21" data-id="D165C4tTy_pl_main__21">c) umieszczanie treści obscenicznych, w tym materiałów pornograficznych;</p><p id="D165C4tTy_pl_main__22" data-id="D165C4tTy_pl_main__22">d) zamieszczanie treści obrazujących lub propagujących przemoc, faszyzm, rasizm, nienawiść, dyskryminację (rasową, kulturową, etniczną, religijną lub filozoficzną itp.);</p><p id="D165C4tTy_pl_main__23" data-id="D165C4tTy_pl_main__23">e) zamieszczanie treści upowszechniających techniki łamania danych, wirusy oraz wszelkich innych, podobnych w treści i działaniu, materiałów;</p><p id="D165C4tTy_pl_main__24" data-id="D165C4tTy_pl_main__24">f) zamierzone wpływanie na innych Użytkowników w celu ich ośmieszenia lub obrażenia poprzez wysyłanie napastliwych lub kontrowersyjnych lub nieprawdziwych przekazów;</p><p id="D165C4tTy_pl_main__25" data-id="D165C4tTy_pl_main__25">g) promowanie innych stron internetowych, niezwiązanych z edukacją, w szczególności poprzez działania, o których mowa w pkt 4 powyżej;</p><p id="D165C4tTy_pl_main__26" data-id="D165C4tTy_pl_main__26">h) umieszczanie treści stanowiących bezpośrednią lub ukrytą formę reklamy lub promocji produktów bądź usług;</p><p id="D165C4tTy_pl_main__27" data-id="D165C4tTy_pl_main__27">i) publikowanie treści, które nie przekazują informacji, treści zgodnych z tematem, niebędących wartościowymi z punktu widzenia zadań Platformy, np. sztucznie generujące ruch, służące pozycjonowaniu w wyszukiwarkach itp.;</p><p id="D165C4tTy_pl_main__28" data-id="D165C4tTy_pl_main__28">j) rozsyłanie spamu.</p><p id="D165C4tTy_pl_main__29" data-id="D165C4tTy_pl_main__29">8. Nieprzestrzeganie zasad wskazanych w pkt 7 powyżej będzie skutkowało blokadą Konta.</p><p id="D165C4tTy_pl_main__2A" data-id="D165C4tTy_pl_main__2A">9. Wszelkie działania mające na celu utrudnienie lub destabilizowanie działania Platformy są zabronione i będą skutkować blokadą Konta.</p><p id="D165C4tTy_pl_main__2B" data-id="D165C4tTy_pl_main__2B">10. Użytkownik Zarejestrowany, zamieszczając Materiały na Platformie, oświadcza, że:</p><p id="D165C4tTy_pl_main__2C" data-id="D165C4tTy_pl_main__2C">a) Materiały zostały wytworzone przez niego, są wolne od wad fizycznych i prawnych, nie naruszają praw ani dóbr osób trzecich,</p><p id="D165C4tTy_pl_main__2D" data-id="D165C4tTy_pl_main__2D">b) przysługują mu autorskie prawa osobiste i majątkowe nieobciążone prawami osób trzecich, uprawniające go do korzystania i rozporządzania Materiałami w sposób określony Regulaminem, w tym do ich zamieszczenia na Platformie oraz udzielenia licencji w sposób określony w pkt 12 poniżej oraz,</p><p id="D165C4tTy_pl_main__2E" data-id="D165C4tTy_pl_main__2E">c) posiada wszelkie wymagane prawem zgody osób trzecich na zamieszczenie Materiałów na Platformie, w szczególności posiada zgodę osób, których wizerunki widnieją w Materiałach i upoważnia niniejszym Podmiot prowadzący Platformę do ich wykorzystywania w zakresie związanym z  funkcjonowaniem Platformy,</p><p id="D165C4tTy_pl_main__2F" data-id="D165C4tTy_pl_main__2F">d) w przypadku pojawienia się jakichkolwiek wątpliwości lub roszczeń osób trzecich w stosunku do Materiałów Użytkownik zobowiązuje się do przedstawienia Podmiotowi prowadzącemu Platformę odpowiednich dokumentów wykazujących posiadanie odpowiedniego zakresu praw do Materiałów, w terminie 7 dni od dnia otrzymania od Podmiotu prowadzącego Platformę wezwania w tym zakresie.</p><p id="D165C4tTy_pl_main__2G" data-id="D165C4tTy_pl_main__2G">11. Za publikację Materiałów na Platformie nie przysługuje jakiekolwiek wynagrodzenie, czy świadczenie pieniężne.</p><p id="D165C4tTy_pl_main__2H" data-id="D165C4tTy_pl_main__2H">12. Użytkownik Zarejestrowany, zamieszczając na Platformie Materiał będący utworem w rozumieniu ustawy o prawie autorskim i prawach pokrewnych, udziela Podmiotowi prowadzącemu Platformę nieodpłatnej, bezterminowej, nieograniczonej ilościowo ani terytorialnie, niewyłącznej licencji (zezwolenia) na korzystanie z Materiału, w szczególności:</p><p id="D165C4tTy_pl_main__2I" data-id="D165C4tTy_pl_main__2I">a) w zakresie utrwalania i zwielokrotniania Materiałów w całości lub w części oraz ich egzemplarzy, w tym techniką drukarską, reprograficzną, zapisu magnetycznego oraz techniką cyfrową;</p><p id="D165C4tTy_pl_main__2J" data-id="D165C4tTy_pl_main__2J">b) w zakresie obrotu Materiałami lub ich egzemplarzami – wprowadzanie do obrotu, użyczenie lub najem oryginału lub egzemplarzy Materiałów;</p><p id="D165C4tTy_pl_main__2K" data-id="D165C4tTy_pl_main__2K">c) w zakresie rozpowszechniania Materiałów w inny sposób niż określony w  lit. b powyżej, w tym w sieciach informatycznych, publicznego wystawiania, wyświetlania, odtwarzania, nadawania i reemitowania, a także publicznego udostępniania Materiałów w taki sposób, aby każdy mógł mieć do niego dostęp w miejscu i w czasie przez siebie wybranym;</p><p id="D165C4tTy_pl_main__2L" data-id="D165C4tTy_pl_main__2L">13. Korzystanie z Materiału odbywać się może tylko i wyłącznie w zakresie dozwolonym przepisami ustawy o prawie autorskim i prawach pokrewnych.</p><p id="D165C4tTy_pl_main__2M" data-id="D165C4tTy_pl_main__2M">14. Wyłączną i całkowitą odpowiedzialność za treść, formę oraz błędne lub nieaktualne informacje zawarte w Materiałach dostępnych w modułach, o których mowa w §3 pkt 1 lit b‑c Regulaminu ponosi Użytkownik Zarejestrowany zamieszczający te Materiały na Platformie.</p><p id="D165C4tTy_pl_main__2N" data-id="D165C4tTy_pl_main__2N">15. Podmiot prowadzący Platformę zastrzega sobie prawo do zablokowania Konta jeżeli Użytkownik Zarejestrowany naruszy postanowienia Regulaminu lub przepisy prawa powszechnie obowiązującego. Działanie niezgodne z regulacjami, o których mowa w zdaniu poprzednim rodzi odpowiedzialność po stronie Użytkownika i obowiązek naprawienia szkody na zasadach ogólnych.</p><p id="D165C4tTy_pl_main__2O" data-id="D165C4tTy_pl_main__2O">16. Konto Użytkownika Zarejestrowanego zostanie usunięte wraz z zakończeniem przechowywania danych, zgodnie z terminami wskazanymi w § 7 ust. 5 lit. a) – e) niniejszego Regulaminu.</p><h3 data-id="D165C4tTy_pl_main__44" id="D165C4tTy_pl_main__44">§ 6 <strong>Odpowiedzialność Podmiotu prowadzącego Platformę, Administratora technicznego oraz Administratora merytorycznego</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h3><p id="D165C4tTy_pl_main__2Q" data-id="D165C4tTy_pl_main__2Q">1. Podmiot prowadzący Platformę nie ponosi odpowiedzialności za jakiekolwiek działania Użytkownika, ani szkody z nich wynikające.</p><p id="D165C4tTy_pl_main__2R" data-id="D165C4tTy_pl_main__2R">2. Podmiot prowadzący Platformę i Administrator merytoryczny nie ponosi odpowiedzialności za treść, formę oraz błędne lub nieaktualne informacje zawarte w Materiałach dostępnych w modułach, o których mowa w § 3 pkt 1 lit b‑c Regulaminu.</p><p id="D165C4tTy_pl_main__2S" data-id="D165C4tTy_pl_main__2S">3. Podmiot prowadzący Platformę i Administrator merytoryczny nie ponoszą odpowiedzialności za wykorzystanie Materiałów przez Użytkownika, sposób korzystania z Konta przez Użytkownika Zarejestrowanego, ani za jakiekolwiek ewentualne szkody związane z korzystaniem przez Użytkownika z Platformy, w tym z Materiałów, ani za skutki wynikłe z ujawnienia Hasła osobom trzecim, niezależnie od przyczyny tego ujawnienia.</p><p id="D165C4tTy_pl_main__2T" data-id="D165C4tTy_pl_main__2T">4. Podmiot prowadzący Platformę, Administrator techniczny oraz Administrator merytoryczny nie ponoszą odpowiedzialności za zakłócenia w funkcjonowaniu Platformy, w szczególności wywołane siłą wyższą, awarią sprzętu lub wadliwym oprogramowaniem.</p><p id="D165C4tTy_pl_main__2U" data-id="D165C4tTy_pl_main__2U">5. Podmiot prowadzący Platformę, Administrator techniczny oraz Administrator merytoryczny nie ponoszą odpowiedzialności za czasową niedostępność Platformy, w szczególności wynikającą z dokonywania zmian i ulepszeń Platformy. O przerwach technicznych i czasie ich trwania Użytkownicy zostaną powiadomieni na głównej stronie Platformy.</p><p id="D165C4tTy_pl_main__2V" data-id="D165C4tTy_pl_main__2V">6. Podmiot prowadzący Platformę, Administrator techniczny oraz Administrator merytoryczny zobowiązują się zastosować środki techniczne i organizacyjne, zapewniające ochronę przetwarzanych danych osobowych, odpowiednią do zagrożeń oraz kategorii danych objętych ochroną.</p><p id="D165C4tTy_pl_main__2W" data-id="D165C4tTy_pl_main__2W">7. Podmiot prowadzący Platformę, Administrator techniczny oraz Administrator merytoryczny zobowiązują się zabezpieczyć dane osobowe przed ich przypadkowym lub niezgodnym z prawem zniszczeniem, utratą, modyfikacją, udostępnieniem osobom nieupoważnionym, zabraniem przez osobę nieuprawnioną, przetwarzaniem z naruszeniem przepisów rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO).</p><h3 data-id="D165C4tTy_pl_main__46" id="D165C4tTy_pl_main__46">§ 7 <strong>Dane osobowe</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h3><p id="D165C4tTy_pl_main__2Y" data-id="D165C4tTy_pl_main__2Y">1. Administratorem danych osobowych jest Minister Edukacji Narodowej, z siedzibą w Warszawie, przy al. J.Ch. Szucha 25.</p><p id="D165C4tTy_pl_main__2Z" data-id="D165C4tTy_pl_main__2Z">2. Administrator powołał Inspektora Ochrony Danych, z którym można skontaktować się przesyłając zapytania na adres administratora lub poprzez <span class="foreign" lang="en">e‑mail</span> inspektor@men.gov.pl.</p><p id="D165C4tTy_pl_main__31" data-id="D165C4tTy_pl_main__31">3. Administrator danych osobowych dokonuje przetwarzania danych osobowych Użytkownika Zarejestrowanego na podstawie:</p><p id="D165C4tTy_pl_main__32" data-id="D165C4tTy_pl_main__32">a) art. 6 ust. 1 lit. e (przetwarzanie jest niezbędne do wykonania zadania realizowanego w interesie publicznym lub w ramach sprawowania władzy publicznej powierzonej administratorowi) rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO) – w  przypadku Konta Użytkownika Zarejestrowanego utworzonego na podstawie danych przekazanych na Platformę z Systemu Informacji Oświatowej;</p><p id="D165C4tTy_pl_main__33" data-id="D165C4tTy_pl_main__33">b) art. 6 ust. 1 lit. a (zgoda osoby) rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO) – w przypadku, gdy utworzenie Konta Użytkownika Zarejestrowanego nie jest możliwe na podstawie danych przekazanych na Platformę z Systemu Informacji Oświatowej – w celu wspierania rozwijania kompetencji cyfrowych uczniów i nauczycieli.</p><p id="D165C4tTy_pl_main__34" data-id="D165C4tTy_pl_main__34">4. Zebrane dane osobowe będą przetwarzane przez:</p><p id="D165C4tTy_pl_main__35" data-id="D165C4tTy_pl_main__35">a) Centrum Informatyczne Edukacji – jednostkę podległą Ministrowi Edukacji Narodowej – w zakresie obsługi informatycznej,</p><p id="D165C4tTy_pl_main__36" data-id="D165C4tTy_pl_main__36">b) Ośrodek Rozwoju Edukacji – jednostkę podległą Ministrowi Edukacji Narodowej – w zakresie obsługi merytorycznej.</p><p id="D165C4tTy_pl_main__37" data-id="D165C4tTy_pl_main__37">5. Podane dane osobowe będą przetwarzane przez okres:</p><p id="D165C4tTy_pl_main__38" data-id="D165C4tTy_pl_main__38">a) Dane ucznia są przechowywane w bazie danych narzędzia informatycznego przez okres 3 miesięcy od dnia zakończenia:</p><p id="D165C4tTy_pl_main__39" data-id="D165C4tTy_pl_main__39">1) korzystania przez dziecko z wychowania przedszkolnego w danym przedszkolu lub oddziale przedszkolnym w szkole podstawowej;</p><p id="D165C4tTy_pl_main__3A" data-id="D165C4tTy_pl_main__3A">2) uczęszczania do danej szkoły lub placówki albo na kształcenie ustawiczne w formach pozaszkolnych.</p><p id="D165C4tTy_pl_main__3B" data-id="D165C4tTy_pl_main__3B">b) Dane nauczyciela są przechowywane w bazie danych narzędzia informatycznego przez okres 3 miesięcy od dnia zakończenia roku szkolnego, w którym rozwiązano stosunek pracy z tym nauczycielem.</p><p id="D165C4tTy_pl_main__3C" data-id="D165C4tTy_pl_main__3C">c) Dane ucznia na wniosek ucznia, a w przypadku ucznia niepełnoletniego – jego rodzica, są przechowywane w bazie danych narzędzia informatycznego przez okres 12 miesięcy od dnia zakończenia:</p><p id="D165C4tTy_pl_main__3D" data-id="D165C4tTy_pl_main__3D">1) korzystania przez dziecko z wychowania przedszkolnego w danym przedszkolu lub oddziale przedszkolnym w szkole podstawowej;</p><p id="D165C4tTy_pl_main__3E" data-id="D165C4tTy_pl_main__3E">2) uczęszczania do danej szkoły lub placówki albo na kształcenie ustawiczne w formach pozaszkolnych.</p><p id="D165C4tTy_pl_main__3F" data-id="D165C4tTy_pl_main__3F">d) Dane nauczyciela na jego wniosek są przechowywane w bazie danych narzędzia informatycznego przez okres 6 miesięcy od dnia rozwiązania stosunku pracy z tym nauczycielem.</p><p id="D165C4tTy_pl_main__3G" data-id="D165C4tTy_pl_main__3G">e) Dane osoby, która korzysta z narzędzia informatycznego niezależnie od struktury organizacyjnej szkoły lub placówki są przechowywane w bazie danych narzędzia informatycznego do czasu usunięcia ich przez tę osobę lub po upływie 6 miesięcy od dnia ostatniej aktywności tej osoby w narzędziu informatycznym.</p><p id="D165C4tTy_pl_main__3H" data-id="D165C4tTy_pl_main__3H">6. Użytkownik Zarejestrowany, o którym mowa w § 7 ust. 3 lit. a i b, ma prawo dostępu do przetwarzanych jego danych osobowych, otrzymania ich kopii, żądania ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia do innego administratora, a także wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych na niezgodne z prawem ich przetwarzanie.</p><p id="D165C4tTy_pl_main__3I" data-id="D165C4tTy_pl_main__3I">7. Podane dane osobowe nie będą przekazywane do państwa trzeciego lub organizacji międzynarodowej, nie są podstawą do zautomatyzowanego podejmowania decyzji, w tym opartego na  profilowaniu.</p><p id="D165C4tTy_pl_main__3J" data-id="D165C4tTy_pl_main__3J">8. W przypadku Użytkownika Zarejestrowanego, o którym mowa w § 7 ust. 3 lit. a i b, podanie danych osobowych nie stanowi obowiązku prawnego ale bez ich podania nie ma możliwości skorzystania z funkcjonalności Platformy, o których mowa w  §3 pkt 1 lit b‑c Regulaminu.</p><p id="D165C4tTy_pl_main__3K" data-id="D165C4tTy_pl_main__3K">9. Użytkownik Zarejestrowany, o którym mowa w § 7 ust. 3 lit. a i b, może wycofać zgodę na przetwarzanie danych osobowych poprzez odznaczenie odpowiedniej opcji znajdującej się w ustawieniach Konta. Po wycofaniu zgody Użytkownik traci dostęp do modułów Platformy wymagających uwierzytelnienia i Konto zostaje usunięte. Nie wpływa to jednak na zgodność z prawem przetwarzania, dokonanego przed jej wycofaniem.</p><h3 data-id="D165C4tTy_pl_main__48" id="D165C4tTy_pl_main__48">§ 8 <strong>Postanowienia końcowe</strong>  <span data-editor-params=""><span data-specifier-resolvedby="" data-specifier-type="" data-specifier-type-main=""><span data-alternative=""></span><span data-value=""></span></span></span></h3><p id="D165C4tTy_pl_main__3M" data-id="D165C4tTy_pl_main__3M">1. Regulamin dostępny jest pod adresem strony internetowej https://platforma.zpe.gov.pl/registration/list.</p><p id="D165C4tTy_pl_main__3N" data-id="D165C4tTy_pl_main__3N">2. Podmiot prowadzący Platformę zastrzega sobie prawo do jednostronnej zmiany postanowień Regulaminu w każdym czasie. Wszelkie zmiany Regulaminu obowiązują z chwilą opublikowania ich na stronie: https://platforma.zpe.gov.pl/registration/list.</p><p id="D165C4tTy_pl_main__3O" data-id="D165C4tTy_pl_main__3O">3. Administrator techniczny nie ponosi odpowiedzialności za blokowanie przez administratorów serwerów pocztowych przesyłania wiadomości na adres <span class="foreign" lang="en">e‑mail</span> wskazany przez Użytkownika oraz za usuwanie i blokowanie <span class="foreign" lang="en">e‑mail</span>i przez oprogramowanie zainstalowane na komputerze używanym przez Użytkownika.</p><p id="D165C4tTy_pl_main__3R" data-id="D165C4tTy_pl_main__3R">4. Podmiot prowadzący Portal dołoży wszelkich starań, aby usuwać lub blokować Materiały niezgodne z Regulaminem.</p><p id="D165C4tTy_pl_main__3S" data-id="D165C4tTy_pl_main__3S">5. Wszelkie spory powstałe w związku z funkcjonowaniem Platformy rozstrzygać będzie Sąd Powszechny właściwy dla siedziby Podmiotu prowadzącego Platformę.</p></div><div class="wrapper_comments-container" data-editor-no-parse=""></div></div></div>            <script>
+                (function () {
+                    for (var o of $('[data-object-src]')) {
+                        var src = o.getAttribute('data-object-src');
+                        if (src.startsWith('https://static.')) {
+                            var url = new URL(src);
+                            url.host = url.host.replace(/^static\./, '')
+                            url.pathname = '/static-data' + url.pathname
+                            o.setAttribute('data-object-src', url.toString());
+                        }
+                    }
+                })();
+            </script>
+        </div>
+
+        
+            </div>
+</div>
+
+<script type="text/javascript">
+    
+    (function () {
+        $('.print-button').show();
+
+        $('body').addClass('preload');
+        $('#main-content').find('.elearning_exercise__title').filter(function () {
+            return $(this).siblings().length == 0;
+        }).parent().remove()
+
+        if (768 > $(window).width()) {
+            $('body').addClass('no-sidebar');
+        }
+
+        $(document).on('click', '.nav li > i, .nav li .nav-item', function () {
+            var el = $(this).closest('li');
+
+            if (el.find('.nav_dropdown').hasClass('active')) {
+                el.find('.nav_dropdown').removeClass('active');
+            } else {
+                el.parent().find('.nav_dropdown').removeClass('active');
+                el.find('.nav_dropdown').addClass('active');
+            }
+        });
+
+        var exerciseResultCollector = null;
+
+        let storage = new LocalStorageExerciseStorage();
+
+        if (localStorage.getItem('AUTH_IS_LOGGED')) {
+            let domain = window.CP_CONFIGURATION.host.lms + 'api/v1';
+            storage = new ZPEApiExerciseStorage(
+                httpReader,
+                {
+                    fetch: domain + ((function(a) { a=Cp.extend({},a); var r = "\/storage\/fetch"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    save: domain + ((function(a) { a=Cp.extend({},a); var r = "\/storage\/save"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    fetchFile: domain + ((function(a) { a=Cp.extend({},a); var r = "\/file-storage\/fetch"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                    saveFile: domain + ((function(a) { a=Cp.extend({},a); var r = "\/file-storage\/save"+(a["document"]?("\/"+a["document"]):"\/D165C4tTy")+(a["language"]?("\/"+a["language"]):"\/pl"); delete a["language"];delete a["document"]; return r + '?' + CpWebUtils.arrayToURI(a); }))(),
+                }
+            );
+        }
+
+        let app = new CpCourseApp($('body'), storage, exerciseResultCollector, null, Object.assign({"layoutEngine":null},
+                {
+                    httpClient: httpReader,
+                    wsApiGenerator: 'document/D165C4tTy/pl/websocket-url',
+                },
+            )
+        );
+
+        app.setLanguage("pl");
+        app.setContrast(Number(localStorage.getItem('contrast') || 0));
+        app.setVersion(3441);
+        app.setLocale("pl");
+        app.setI18N(window.CP_CONFIGURATION.i18n);
+        app.enableNoContentPlaceholder(true);
+
+        let docCode = 'D165C4tTy';
+
+        app._documentApp.setInteractiveTestsCallbacks(null, null, function (testKey, result, level) {
+            // save in game mode
+            console.log("[article] SAVE GAME CALLBACK", testKey, result, level);
+
+            $.post('/result-storage/save-game/' + testKey + '/' + docCode + '/pl', {
+                data: {
+                    "result": result,
+                    "level": level
+                }
+            }, function (data) {
+                console.log("Game saved!", data);
+            })
+        });
+
+        app.init();
+
+        $('.test-interactive').each(function (k, interactiveTest) {
+            var testId = $(interactiveTest).attr('id');
+            $.post('/result-storage/fetch-game/' + testId + '/' + docCode + '/pl', {}, function (data) {
+                if (data && data.length !== 0) {
+                    app._documentApp.setInteractiveTestLastScore(data.result, data.currentLevel);
+                }
+            })
+        });
+
+        $('.figure:not([galleryid]) .figure_img').attr('tabindex', 0).before('<span class="sr-only">Kliknij, aby uruchomić podgląd</span>').keyup(function (event) {
+            if (CpKeyboard.checkCode(event, 'enter')) {
+                $(this).click();
+            }
+        });
+
+        // X
+        // $('h1[id], h2[id], h3[id], h4[id], h5[id], h6[id], .page-header h1, .elearning_exercise__title, .note__title').attr('tabindex', 0);
+
+        $(document).ready(function () {
+            // resources should have ID, not only data-id
+            $('[data-id]').each(function (k, v) {
+                if ($(v).attr('id')) {
+                    return;
+                }
+
+                if ($(v).attr('data-id')) {
+                    $(v).attr('id', $(v).attr('data-id'));
+                }
+            });
+
+            let currentUrl = new URL(window.location.href);
+            if (currentUrl.searchParams.get('goToResource')) {
+                let resourceCode = currentUrl.searchParams.get('goToResource');
+
+                let resourceElem = $('[data-resource-id="' + resourceCode + '"]');
+                if (!resourceElem) {
+                    console.warn("Resource from goToResource param not found: " + resourceCode);
+                } else {
+                    window.location.href = '#' + (resourceElem.attr('id'));
+                }
+            }
+        });
+
+        $('body').removeClass('preload');
+    })();
+</script>
+
+<div id="document-app"></div>
+</div>
+
+<div id="bottom-buttons" aria-label="Przyciski zgłoś problem i filmy instruktażowe" role="complementary">
+</div>
+
+    <div id="footer_app"></div>
+
+</body>
+
+</html>
