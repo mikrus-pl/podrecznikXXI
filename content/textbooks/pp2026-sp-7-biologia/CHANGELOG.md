@@ -1,0 +1,62 @@
+# Biologia, klasa VII (PP 2026) — `pp2026-sp-7-biologia`
+
+Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
+
+- **MAJOR** — zmiana układu rozdziałów lub zmiana wersji podstawy programowej,
+- **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
+- **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
+
+## [0.1.0] — 2026-11-27
+
+### Dodano
+- **Plan całego roku szkolnego klasy VII**: 6 rozdziałów, **62 jednostki po 45 minut** (w tym 6 sprawdzianów, 5 powtórek, 5 laboratoriów i 1 projekt). Biologia ma w klasie VII 2 godziny tygodniowo (Dz.U. 2026 poz. 1028), czyli ok. 60–64 godziny w roku.
+
+  | rozdział | działy podstawy | jednostki | tygodnie (2 h) |
+  |---|---|---|---|
+  | Komórka — cegiełka życia | 1, 2, 9 (9.1, 9.2, 9.p1.1) | 9 | ok. 4,5 |
+  | Tkanki, narządy, układy | 2 | 11 | ok. 5,5 |
+  | Pokarm, tlen i ruch | 3 | 12 | 6 |
+  | Sterowanie i zmysły | 4 | 9 | ok. 4,5 |
+  | Homeostaza — sztuka równowagi | 5 | 8 | 4 |
+  | Rozmnażanie, dojrzewanie i zdrowie | 6, 7 | 13 | ok. 6,5 |
+
+- **Podział wymagań klas VII–VIII** (podstawa 2026 nie dzieli biologii na klasy). Uzasadnienie także w `description`:
+  - *w klasie VII (2 h)*: biologia człowieka — działy **2–7** w całości (z wybranymi wymaganiami do wyboru: 2.p1.1–2, 3.p1.1–5, 4.p1.1–2, 5.p1.1–3, 6.p1.1–4, 7.p1.1–7), metoda naukowa **1.1, 1.2** (na początku roku i przekrojowo w każdym laboratorium — zgodnie z warunkami realizacji), **1.p1.1** (epidemie), **1.p1.2** (Leeuwenhoek, Hooke — reszta naukowców w kl. VIII), **1.p1.3** (informacje o odżywianiu w mediach), **9.1** i **9.p1.1** (porównanie komórek — naturalnie zamyka rozdział o komórce), **9.2** w części „czynności życiowe” (samożywność, cudzożywność i fotosynteza — w kl. VIII), doświadczenia **p1.1.b** (projekt o zdrowiu) i **p1.5** (tygodniowa obserwacja czasu ekranowego — przy lekcji o śnie);
+  - *w klasie VIII (1 h)*: dziedziczność i ewolucja (dział 8), różnorodność biologiczna (9.2 — fotosynteza, 9.3–9.5, 9.p1.2–5), ochrona przyrody (dział 10), ekologia (dział 11), biologia jutra (dział 12), moduł klimatyczny **1.3**, pozostała część **1.p1.2** (Linneusz, Pasteur, Mendel, Darwin, Wallace) oraz doświadczenia **p1.1.a/c, p1.2, p1.3, p1.4**.
+  - Logika: klasa VII prowadzi od komórki przez tkanki i narządy do pracy całego organizmu człowieka i zdrowia. Ten materiał jest obszerny i wymaga wielu obserwacji mikroskopowych i badań (tętno, zmysły, receptory dotyku), więc dostaje więcej godzin. Klasa VIII buduje na pojęciach komórki i DNA z klasy VII.
+- **Siedem lekcji i powtórka rozdziału „Komórka — cegiełka życia”** (status: szkic). Każda lekcja zaczyna od tego, co uczeń zna lub widzi, ma scenę i przewodnik krok po kroku, „Sprawdź się” i „Podsumowanie”:
+  - *Jak pracuje biolog? Pytanie, hipoteza, eksperyment* — scena `biologia/eksperyment-drozdze`,
+  - *Mikroskop — okno do niewidzialnego świata* — scena `biologia/mikroskop`, oś czasu odkryć,
+  - *Pierwszy preparat: komórki z Twojego policzka* (laboratorium) — sceny `biologia/preparat` i `biologia/pole-widzenia`,
+  - *Zajrzyj do wnętrza komórki* — scena `biologia/komorka-zwierzeca`,
+  - *Wszystko, co żyje, składa się z komórek* — scena `biologia/podzial-komorki`, oś czasu teorii komórkowej,
+  - *Komórki roślin, grzybów i bakterii* — scena `biologia/cztery-komorki`,
+  - *Jedna komórka czy miliardy? Od komórki do organizmu* — sceny `biologia/pantofelek` (bez zmian w scenie) i `biologia/poziomy-organizacji`,
+  - *Powtórka: komórka pod lupą* — mapa rozdziału, odkrywanie komórek, fiszki, ćwiczenia, quiz i zadania.
+- **Osiem nowych scen** w `apps/web/src/scenes/biologia/` (+ pliki pomocnicze `cell-parts.tsx` z organellami i `body-shape.ts` z sylwetką człowieka liczoną algorytmem marching cubes):
+  - `eksperyment-drozdze` — dwie kolby w kąpieli wodnej, baloniki, pęcherzyki CO₂; suwaki czasu i temperatury, „cukier także w kolbie B”,
+  - `mikroskop` — 12 klikalnych części, droga światła, obracany rewolwer (4×/10×/40×), stolik przesuwany śrubami, etykieta powiększenia,
+  - `preparat` — animacja przygotowania preparatu w 6 etapach (narzędzia same podjeżdżają i wracają),
+  - `pole-widzenia` (SVG) — widok w okularze: realistyczne pole widzenia (4,5 / 1,8 / 0,45 mm), ostrość, barwienie, pęcherzyk powietrza jako „pułapka”,
+  - `komorka-zwierzeca` — błona z białkami, cytozol w ruchu, jądro z porami i jąderkiem, mitochondria z grzebieniami, rybosomy, siateczka, aparat Golgiego; animacje uwalniania energii i transportu pęcherzyków,
+  - `podzial-komorki` — mitoza i podział cytoplazmy (4 chromosomy w kolorach, wrzeciono, dwa nowe jądra, przewężenie), suwak przebiegu i odtwarzanie w pętli,
+  - `cztery-komorki` — komórka zwierzęca, roślinna, drożdży i bakterii obok siebie; elementy wspólne dla wszystkich komórek (klik w „jądro” podświetla jądra wszędzie), krążące chloroplasty, pączkujące drożdże, obracająca się rzęska,
+  - `poziomy-organizacji` — animowany zoom: organizm → układ krwionośny → serce → tkanka mięśniowa serca → komórka mięśnia sercowego (bijące serce, płynąca krew).
+
+### Wątpliwości merytoryczne (do recenzji)
+- **Podział VII/VIII** to propozycja zespołu. Klasa VIII ma tylko 1 h tygodniowo, a zostaje w niej ok. 19 wymagań obowiązkowych (działy 8–12) — do sprawdzenia, czy nie przenieść np. 9.2 w całości albo części ekologii do klasy VII.
+- **Mitochondria, rybosomy, siateczka śródplazmatyczna i aparat Golgiego** nie są wymienione w 2.1 (tylko błona, jądro, cytozol). Pokazujemy je, bo 3.2 wymaga „miejsca uwolnienia energii w procesie oddychania komórkowego”, a 9.1 — porównania komórek. Do decyzji, czy siateczkę i aparat Golgiego zostawić w lekcji podstawowej.
+- **Terminologia**: używamy „cytozol” (jak w podstawie) i wyjaśniamy różnicę z „cytoplazmą”. W lekcji o podziale komórki unikamy określenia „komórka macierzysta” (mówimy „komórka, która się dzieli” i „komórki potomne”), bo w rozdziale 2 „komórki macierzyste” oznaczają komórki macierzyste w sensie 2.p1.1.
+- **Ściana komórkowa grzybów** — piszemy „zawiera chitynę” (u drożdży chityny jest niewiele, główny składnik ściany to inne wielocukry). Bakterie — „mureina”; do decyzji, czy w kl. VII w ogóle podawać tę nazwę.
+- **Wodniczki tętniące pantofelka** — opisane jako usuwające nadmiar wody „i część zbędnych substancji”. Główną rolą jest osmoregulacja; amoniak w dużej części dyfunduje przez błonę.
+- **Doświadczenie z drożdżami** — tempo w modelu jest umowne (pełne nadmuchanie po ok. 20 min w 30–40 °C, brak gazu powyżej ok. 55 °C). Tabela wyników w lekcji jest oznaczona jako przykładowa.
+- **Pole widzenia** liczone dla okularu 10× o numerze pola 18 mm (4,5 / 1,8 / 0,45 mm). Przy innych okularach liczby będą inne.
+- **Pobieranie nabłonka z policzka** — w lekcji są zasady higieny (każdy pobiera materiał od siebie, jednorazowy patyczek). Do potwierdzenia ze szkolnym regulaminem pracowni; alternatywą są preparaty trwałe.
+- **Daty historyczne** do sprawdzenia przy recenzji: pierwsze mikroskopy złożone ok. 1590 (przypisanie Janssenom niepewne — tak zaznaczono w tekście), Hooke 1665, Leeuwenhoek 1674/1676, Brown 1831, Schleiden 1838, Schwann 1839, Virchow 1855, mikroskop elektronowy 1931.
+- **Liczby przybliżone**: ok. 30 bilionów komórek w ciele człowieka, komórki 10–30 µm, mikroskop Leeuwenhoeka do ok. 270×.
+- **Model serca** w scenie `poziomy-organizacji` jest uproszczony (bez zastawek i ścian wewnętrznych); kolory naczyń umowne — w lekcji zaznaczono, że krew w żyłach nie jest niebieska.
+
+### Do zrobienia
+- Lekcje rozdziałów 2–6 (status: plan) i sprawdzian `sprawdzian-komorka`.
+- Recenzja nauczycielska lekcji rozdziału 1 (status: szkic).
+- Sceny do kolejnych rozdziałów: tkanki człowieka (z podglądem mikroskopowym), układ pokarmowy, oddechowy, serce z zastawkami, oko, ucho, skóra.

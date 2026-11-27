@@ -1,0 +1,781 @@
+{
+  "id": "pp2026-sp-7-biologia",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 7,
+  "subjectId": "biologia",
+  "level": null,
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa VII — od komórki do zdrowia człowieka, podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-27",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Podręcznik biologii dla klasy VII według podstawy programowej 2026 (Dz.U. 2026 poz. 378). Biologia ma w klasie VII 2 godziny tygodniowo (ok. 62 jednostki), a w klasie VIII — 1 godzinę, dlatego klasa VII realizuje większość podstawy: biologię człowieka od komórki przez tkanki i narządy po układy, homeostazę, rozmnażanie i zdrowie (działy 2–7). Metodę naukową (dział 1) uczeń poznaje na początku roku i ćwiczy przekrojowo w każdym laboratorium, zgodnie z warunkami realizacji. Do klasy VII trafia też porównanie komórek bakterii, grzybów, roślin i zwierząt (9.1, 9.p1.1) oraz wprowadzenie czynności życiowych (część 9.2), bo naturalnie zamykają rozdział o komórce. Klasa VIII: dziedziczność i ewolucja, różnorodność biologiczna, ekologia, ochrona przyrody i biologia jutra (działy 8–12) oraz moduł klimatyczny 1.3.",
+  "chapters": [
+    {
+      "id": "komorka",
+      "title": "Komórka — cegiełka życia",
+      "summary": "Jak pracuje biolog, mikroskop i pierwszy preparat, budowa komórki człowieka, teoria komórkowa, komórki różnych organizmów i droga od komórki do organizmu.",
+      "sections": [
+        "1",
+        "2",
+        "9"
+      ],
+      "lessons": [
+        {
+          "id": "jak-pracuje-biolog",
+          "title": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment",
+          "summary": "Metoda naukowa na przykładzie doświadczenia z drożdżami: próba badawcza i kontrolna, zmienna, wniosek.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.2"
+          ]
+        },
+        {
+          "id": "mikroskop",
+          "title": "Mikroskop — okno do niewidzialnego świata",
+          "summary": "Budowa mikroskopu optycznego, droga światła, powiększenie; od Leeuwenhoeka do dziś.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.p1.2",
+            "2.1"
+          ]
+        },
+        {
+          "id": "pierwszy-preparat",
+          "title": "Pierwszy preparat: komórki z Twojego policzka",
+          "summary": "Jak przygotować preparat świeży, wybarwić go i ustawić ostrość; obserwacja komórek nabłonka.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.1",
+            "1.2"
+          ]
+        },
+        {
+          "id": "komorka-czlowieka",
+          "title": "Zajrzyj do wnętrza komórki",
+          "summary": "Błona komórkowa, cytozol, jądro i inne organelle komórki człowieka oraz ich zadania.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.1"
+          ]
+        },
+        {
+          "id": "teoria-komorkowa",
+          "title": "Wszystko, co żyje, składa się z komórek",
+          "summary": "Założenia teorii komórkowej, historia odkryć, podział komórki.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "2.1",
+            "1.1",
+            "1.p1.2"
+          ]
+        },
+        {
+          "id": "komorki-roznych-organizmow",
+          "title": "Komórki roślin, grzybów i bakterii",
+          "summary": "Porównanie czterech typów komórek: co je łączy, a co różni.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.1",
+            "9.p1.1"
+          ]
+        },
+        {
+          "id": "od-komorki-do-organizmu",
+          "title": "Jedna komórka czy miliardy? Od komórki do organizmu",
+          "summary": "Czynności życiowe jednokomórkowca i poziomy organizacji organizmu wielokomórkowego.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "9.2",
+            "2.4"
+          ]
+        },
+        {
+          "id": "powtorka-komorka",
+          "title": "Powtórka: komórka pod lupą",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "9.1"
+          ]
+        },
+        {
+          "id": "sprawdzian-komorka",
+          "title": "Sprawdzian: komórka",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "1.1",
+            "1.2",
+            "2.1",
+            "9.1",
+            "2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tkanki-i-narzady",
+      "title": "Tkanki, narządy, układy",
+      "summary": "Tkanki człowieka pod mikroskopem, ich budowa i zadania, narządy i układy narządów, komórki macierzyste i rozrodcze.",
+      "sections": [
+        "2"
+      ],
+      "lessons": [
+        {
+          "id": "tkanka-nablonkowa",
+          "title": "Nabłonek — żywa powłoka ciała",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "tkanki-miesniowe",
+          "title": "Tkanki mięśniowe — komórki, które się kurczą",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "kosc-chrzastka-tluszcz",
+          "title": "Kość, chrząstka i tłuszcz — tkanki łączne",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "krew",
+          "title": "Krew — tkanka, która płynie",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "tkanka-nerwowa",
+          "title": "Tkanka nerwowa — przewody sygnałów",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2"
+          ]
+        },
+        {
+          "id": "tkanki-pod-mikroskopem",
+          "title": "Laboratorium: rozpoznaj tkankę pod mikroskopem",
+          "kind": "laboratorium",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2",
+            "1.2"
+          ]
+        },
+        {
+          "id": "narzady-czlowieka",
+          "title": "Mapa narządów człowieka",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.3"
+          ]
+        },
+        {
+          "id": "komorki-macierzyste-i-rozrodcze",
+          "title": "Komórki macierzyste i komórki rozrodcze",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.p1.1",
+            "2.p1.2"
+          ]
+        },
+        {
+          "id": "organizm-jako-calosc",
+          "title": "Organizm — współpraca wszystkich układów",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.4",
+            "2.3"
+          ]
+        },
+        {
+          "id": "powtorka-tkanki",
+          "title": "Powtórka: od tkanki do układu narządów",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2",
+            "2.3",
+            "2.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-tkanki",
+          "title": "Sprawdzian: tkanki i narządy",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "2.2",
+            "2.3",
+            "2.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pokarm-tlen-ruch",
+      "title": "Pokarm, tlen i ruch",
+      "summary": "Skąd organizm bierze materię i energię: odżywianie i trawienie, oddychanie, krążenie, oddychanie komórkowe oraz układ ruchu.",
+      "sections": [
+        "3"
+      ],
+      "lessons": [
+        {
+          "id": "skladniki-pokarmu",
+          "title": "Co jest w jedzeniu? Składniki pokarmu",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.p1.1",
+            "7.p1.1"
+          ]
+        },
+        {
+          "id": "droga-pokarmu",
+          "title": "Podróż kanapki przez przewód pokarmowy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.1"
+          ]
+        },
+        {
+          "id": "trawienie-i-wchlanianie",
+          "title": "Trawienie, wchłanianie i bakterie jelitowe",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.p1.2"
+          ]
+        },
+        {
+          "id": "uklad-oddechowy",
+          "title": "Wdech i wydech — układ oddechowy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.2"
+          ]
+        },
+        {
+          "id": "serce-i-naczynia",
+          "title": "Serce i naczynia krwionośne",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.2"
+          ]
+        },
+        {
+          "id": "droga-tlenu",
+          "title": "Droga tlenu i energia z pokarmu",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.2"
+          ]
+        },
+        {
+          "id": "wysilek-tetno-oddech",
+          "title": "Laboratorium: wysiłek, tętno i oddechy",
+          "kind": "laboratorium",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.3",
+            "5.p1.3",
+            "1.2"
+          ]
+        },
+        {
+          "id": "szkielet",
+          "title": "Szkielet — rusztowanie ciała",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.4",
+            "3.p1.3"
+          ]
+        },
+        {
+          "id": "miesnie-i-stawy",
+          "title": "Mięśnie, ścięgna i stawy — jak się poruszamy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.4",
+            "3.p1.4"
+          ]
+        },
+        {
+          "id": "mity-o-jedzeniu",
+          "title": "Mity o jedzeniu i ruchu: jak sprawdzać informacje",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.p1.5",
+            "1.p1.3",
+            "3.4"
+          ]
+        },
+        {
+          "id": "powtorka-pokarm-tlen-ruch",
+          "title": "Powtórka: materia i energia w organizmie",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-pokarm-tlen-ruch",
+          "title": "Sprawdzian: pokarm, tlen i ruch",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "3.1",
+            "3.2",
+            "3.3",
+            "3.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nerwy-i-zmysly",
+      "title": "Sterowanie i zmysły",
+      "summary": "Układ nerwowy, odruchy, wzrok i słuch, współpraca zmysłów, światło a sen.",
+      "sections": [
+        "4"
+      ],
+      "lessons": [
+        {
+          "id": "uklad-nerwowy",
+          "title": "Układ nerwowy — sieć sterowania",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "mozg-i-rdzen",
+          "title": "Mózg, móżdżek, pień mózgu i rdzeń kręgowy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.1"
+          ]
+        },
+        {
+          "id": "odruchy",
+          "title": "Odruchy — szybciej niż myśl",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.2"
+          ]
+        },
+        {
+          "id": "oko",
+          "title": "Jak powstaje obraz? Oko",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "ucho",
+          "title": "Jak słyszymy? Ucho",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.3"
+          ]
+        },
+        {
+          "id": "zmysly-pracuja-razem",
+          "title": "Laboratorium: zmysły pracują razem",
+          "kind": "laboratorium",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.4",
+            "1.2"
+          ]
+        },
+        {
+          "id": "swiatlo-ekrany-sen",
+          "title": "Światło, ekrany i sen",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.p1.1",
+            "p1.5"
+          ]
+        },
+        {
+          "id": "powtorka-nerwy-i-zmysly",
+          "title": "Powtórka: sterowanie i zmysły",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        },
+        {
+          "id": "sprawdzian-nerwy-i-zmysly",
+          "title": "Sprawdzian: sterowanie i zmysły",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "4.1",
+            "4.2",
+            "4.3",
+            "4.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "homeostaza",
+      "title": "Homeostaza — sztuka równowagi",
+      "summary": "Jak organizm utrzymuje stałe warunki: skóra, wydalanie, hormony, poziom cukru, temperatura i woda.",
+      "sections": [
+        "5"
+      ],
+      "lessons": [
+        {
+          "id": "homeostaza-i-skora",
+          "title": "Homeostaza i skóra",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.1"
+          ]
+        },
+        {
+          "id": "receptory-dotyku",
+          "title": "Laboratorium: gdzie dotyk jest najczulszy?",
+          "kind": "laboratorium",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.2",
+            "1.2"
+          ]
+        },
+        {
+          "id": "nerki-i-wydalanie",
+          "title": "Nerki i wydalanie",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.3"
+          ]
+        },
+        {
+          "id": "hormony",
+          "title": "Hormony — chemiczni posłańcy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.4"
+          ]
+        },
+        {
+          "id": "insulina-i-glukagon",
+          "title": "Insulina i glukagon pilnują cukru we krwi",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.5",
+            "5.p1.2"
+          ]
+        },
+        {
+          "id": "temperatura-i-woda",
+          "title": "Stała temperatura i woda w organizmie",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.6",
+            "5.p1.1"
+          ]
+        },
+        {
+          "id": "powtorka-homeostaza",
+          "title": "Powtórka: homeostaza",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.1",
+            "5.3",
+            "5.4",
+            "5.5",
+            "5.6"
+          ]
+        },
+        {
+          "id": "sprawdzian-homeostaza",
+          "title": "Sprawdzian: homeostaza",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "5.1",
+            "5.3",
+            "5.4",
+            "5.5",
+            "5.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rozwoj-i-zdrowie",
+      "title": "Rozmnażanie, dojrzewanie i zdrowie",
+      "summary": "Narządy rozrodcze, dojrzewanie, cykl miesiączkowy, ciąża; zdrowie, choroby zakaźne, profilaktyka i dbanie o siebie.",
+      "sections": [
+        "6",
+        "7"
+      ],
+      "lessons": [
+        {
+          "id": "narzady-rozrodcze",
+          "title": "Narządy rozrodcze i hormony płciowe",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "6.1"
+          ]
+        },
+        {
+          "id": "dojrzewanie",
+          "title": "Dojrzewanie — czas zmian",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "6.p1.1",
+            "6.p1.4"
+          ]
+        },
+        {
+          "id": "cykl-miesiaczkowy",
+          "title": "Cykl miesiączkowy",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "6.2"
+          ]
+        },
+        {
+          "id": "zaplodnienie-i-ciaza",
+          "title": "Od zapłodnienia do narodzin",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "6.3",
+            "6.p1.2"
+          ]
+        },
+        {
+          "id": "czym-jest-zdrowie",
+          "title": "Czym jest zdrowie?",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.1",
+            "7.p1.2"
+          ]
+        },
+        {
+          "id": "drogi-zakazenia",
+          "title": "Jak szerzą się choroby zakaźne",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.2",
+            "6.p1.3"
+          ]
+        },
+        {
+          "id": "epidemie-i-szczepienia",
+          "title": "Epidemie i szczepienia",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.5",
+            "1.p1.1"
+          ]
+        },
+        {
+          "id": "profilaktyka",
+          "title": "Profilaktyka — zdrowie na lata",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.3",
+            "7.p1.4",
+            "7.p1.5"
+          ]
+        },
+        {
+          "id": "zaburzenia-odzywiania",
+          "title": "Zaburzenia odżywiania — jak rozpoznać i jak pomóc",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.4"
+          ]
+        },
+        {
+          "id": "substancje-psychoaktywne",
+          "title": "Alkohol, nikotyna, narkotyki — co robią z organizmem",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.p1.6"
+          ]
+        },
+        {
+          "id": "stres-i-przyroda",
+          "title": "Stres, odpoczynek i kontakt z przyrodą",
+          "kind": "lekcja",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "7.p1.3",
+            "4.p1.2",
+            "7.p1.7"
+          ]
+        },
+        {
+          "id": "projekt-zdrowie",
+          "title": "Projekt: zdrowie moje i innych",
+          "kind": "projekt",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "p1.1",
+            "p1.1.b"
+          ]
+        },
+        {
+          "id": "sprawdzian-rozwoj-i-zdrowie",
+          "title": "Sprawdzian: rozmnażanie i zdrowie",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "6.1",
+            "6.2",
+            "6.3",
+            "7.1",
+            "7.2",
+            "7.3",
+            "7.5"
+          ]
+        }
+      ]
+    }
+  ]
+}
