@@ -4,7 +4,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import type { LessonResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
 import { buildApp } from "../src/app.js";
 import { ContentStore } from "../src/content/store.js";
-import { generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
+import { cleanTitle, generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
 
 const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures/content");
 let store: ContentStore;
@@ -53,6 +53,26 @@ describe("generator spisu treści", () => {
     const subject = store.subject("jezyk-polski");
     expect(sectionsForGrade(set, 5, subject).map((s) => s.code)).toEqual(["I"]);
     expect(sectionsForGrade(set, 8, subject).map((s) => s.code)).toEqual(["II"]);
+  });
+
+  it("dzieli działy w obrębie pasm klas (klasa IV + klasy V–VIII)", () => {
+    const set = {
+      ...store.resolveSet("pp2024", "sp", "historia", null, null)!.set,
+      sections: [
+        { code: "A", title: "Historia rodzinna", grades: [4], items: [{ code: "A.1", text: "a" }] },
+        { code: "B", title: "Starożytność", grades: [5, 6, 7, 8], items: [{ code: "B.1", text: "b" }] },
+        { code: "C", title: "Średniowiecze", grades: [5, 6, 7, 8], items: [{ code: "C.1", text: "c" }] },
+        { code: "D", title: "Nowożytność", grades: [5, 6, 7, 8], items: [{ code: "D.1", text: "d" }] },
+        { code: "E", title: "XX wiek", grades: [5, 6, 7, 8], items: [{ code: "E.1", text: "e" }] },
+      ],
+    };
+    const subject = store.subject("historia");
+    expect([4, 5, 6, 7, 8].map((g) => sectionsForGrade(set, g, subject).map((s) => s.code))).toEqual([["A"], ["B"], ["C"], ["D"], ["E"]]);
+  });
+
+  it("porządkuje tytuły działów", () => {
+    expect(cleanTitle("liczby –")).toBe("Liczby");
+    expect(cleanTitle("  ")).toBe("Wprowadzenie");
   });
 
   it("rozwija nagłówki grup w tematy", () => {

@@ -59,39 +59,55 @@ function filterByGrade(items: RequirementItem[], grade: number): RequirementItem
 }
 
 /**
- * Wybiera działy podstawy dla klasy:
- * 1) działy z jawnym `grades` — według rozporządzenia,
- * 2) pozostałe — spiralnie (wszystkie w każdej klasie) albo sekwencyjnie (proporcjonalnie do liczby wymagań).
+ * Wybiera działy podstawy dla klasy. Działy grupujemy w „pasma” klas (np. klasa IV oraz klasy V–VIII
+ * w historii; brak oznaczenia = cały zakres przedmiotu). W paśmie, które obejmuje daną klasę:
+ * - przedmiot spiralny (i edukacja wczesnoszkolna) — wszystkie działy pasma w każdej klasie,
+ * - przedmiot sekwencyjny — działy po kolei, proporcjonalnie do liczby wymagań.
  */
 export function sectionsForGrade(set: RequirementSet, grade: number, subject: Subject | null): RequirementSection[] {
-  const explicit = set.sections.filter((s) => s.grades && s.grades.length > 0);
-  const implicit = set.sections.filter((s) => !s.grades || s.grades.length === 0);
-  const chosen = new Set<RequirementSection>(explicit.filter((s) => s.grades!.includes(grade)));
+  const allGrades = [...set.grades].sort((a, b) => a - b);
+  const bandOf = (s: RequirementSection) => (s.grades && s.grades.length > 0 ? [...s.grades].sort((a, b) => a - b) : allGrades);
+  const spiral = subject?.distribution !== "sequential" || set.stage === "sp-1-3";
 
-  const grades = [...set.grades].sort((a, b) => a - b);
-  const spiral =
-    subject?.distribution !== "sequential" || set.stage === "sp-1-3" || grades.length <= 1 || !grades.includes(grade);
+  const bands = new Map<string, { grades: number[]; sections: RequirementSection[] }>();
+  for (const s of set.sections) {
+    const g = bandOf(s);
+    const k = g.join(",");
+    const band = bands.get(k) ?? { grades: g, sections: [] };
+    band.sections.push(s);
+    bands.set(k, band);
+  }
 
-  if (spiral) {
-    for (const s of implicit) chosen.add(s);
-  } else {
-    // podział sekwencyjny: dzielimy listę działów na len(grades) kawałków o zbliżonej „wadze”
-    const total = implicit.reduce((acc, s) => acc + weight(s), 0);
-    const per = total / grades.length;
-    const gi = grades.indexOf(grade);
+  const chosen = new Set<RequirementSection>();
+  for (const band of bands.values()) {
+    if (band.grades.length > 0 && !band.grades.includes(grade)) continue;
+    if (spiral || band.grades.length <= 1) {
+      band.sections.forEach((s) => chosen.add(s));
+      continue;
+    }
+    // podział sekwencyjny w paśmie: kawałki o zbliżonej „wadze”
+    const total = band.sections.reduce((acc, s) => acc + weight(s), 0);
+    const per = total / band.grades.length;
+    const gi = band.grades.indexOf(grade);
     let acc = 0;
-    implicit.forEach((s) => {
+    for (const s of band.sections) {
       const mid = acc + weight(s) / 2;
-      const bucket = Math.min(grades.length - 1, Math.floor(mid / per));
-      if (bucket === gi) chosen.add(s);
+      if (Math.min(band.grades.length - 1, Math.floor(mid / per)) === gi) chosen.add(s);
       acc += weight(s);
-    });
+    }
   }
   // zachowujemy kolejność z rozporządzenia
   return set.sections
     .filter((s) => chosen.has(s))
     .map((s) => ({ ...s, items: filterByGrade(s.items, grade) }))
     .filter((s) => s.items.length > 0 || Boolean(s.intro));
+}
+
+/** Tytuł działu z PDF bywa zakończony myślnikiem lub kropką — porządkujemy. */
+export function cleanTitle(title: string, fallback = "Wprowadzenie"): string {
+  const t = title.replace(/\s+/g, " ").replace(/[\s–—\-.:;,]+$/u, "").trim();
+  if (!t) return fallback;
+  return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
 export function generateTextbook(p: {
@@ -142,7 +158,7 @@ export function generateTextbook(p: {
     }
     return {
       id: uniq(slugify(`r-${s.code}-${s.title}`).slice(0, 60)),
-      title: s.title,
+      title: cleanTitle(s.title),
       summary: s.intro ?? null,
       sections: [s.code],
       lessons,
@@ -165,7 +181,7 @@ export function generateTextbook(p: {
     updated: new Date().toISOString().slice(0, 10),
     authors: [],
     description:
-      subject?.distribution === "sequential" && !set.sections.some((s) => s.grades?.length)
+      subject?.distribution === "sequential" && sections.length < set.sections.length
         ? "Działy podstawy rozłożono na klasy proporcjonalnie do liczby wymagań — to propozycja do weryfikacji przez zespół przedmiotowy."
         : "Rozdziały odpowiadają działom podstawy programowej, tematy — wymaganiom szczegółowym. Do weryfikacji przez zespół przedmiotowy.",
     chapters,
