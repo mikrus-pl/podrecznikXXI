@@ -13,7 +13,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CatmullRomCurve3, DoubleSide, Line, LineBasicMaterial, Shape, Vector3, type Group, type Mesh, type PointLight } from "three";
+import { AdditiveBlending, BufferAttribute, BufferGeometry, CatmullRomCurve3, DoubleSide, Line, LineBasicMaterial, LineSegments, Shape, Vector3, type Group, type Mesh, type PointLight } from "three";
 import { Part, PartMaterial, SceneCanvas, damp, seeded, useSceneClock, useSceneValue } from "../kit";
 import { C, G, Steam, bool, noRaycast, useCanvasTexture, Settled } from "./lab";
 
@@ -216,21 +216,33 @@ function PendulumClock() {
 
 /* ───────────────────────── gitara ───────────────────────── */
 
+const SZ = 0.135; // struny tuż nad płytą gitary
+
 function Guitar() {
   const clock = useSceneClock();
   const N = 60;
-  const LEN = 1.25;
+  const LEN = 1.45;
   const geo = useMemo(() => {
     const g = new BufferGeometry();
     g.setAttribute("position", new BufferAttribute(new Float32Array(N * 3), 3));
     return g;
   }, []);
   const string = useMemo(() => {
-    const l = new Line(geo, new LineBasicMaterial({ color: "#fff2b0" }));
+    const l = new Line(geo, new LineBasicMaterial({ color: "#fff6c8" }));
     l.raycast = () => {};
     l.frustumCulled = false;
     return l;
   }, [geo]);
+  // pozostałe struny — nieruchome
+  const others = useMemo(() => {
+    const pts: number[] = [];
+    for (const dx of [-0.025, -0.015, -0.005, 0.015, 0.025]) pts.push(dx, -0.36, SZ, dx * 0.75, -0.36 + LEN, SZ);
+    const g = new BufferGeometry();
+    g.setAttribute("position", new BufferAttribute(new Float32Array(pts), 3));
+    const l = new LineSegments(g, new LineBasicMaterial({ color: "#c9b98a", transparent: true, opacity: 0.6 }));
+    l.raycast = () => {};
+    return l;
+  }, []);
   const body = useMemo(() => {
     const s = new Shape();
     // zarys pudła: dwa „brzuszki” i talia
@@ -249,7 +261,7 @@ function Guitar() {
     const attr = geo.getAttribute("position") as BufferAttribute;
     for (let i = 0; i < N; i++) {
       const x = i / (N - 1);
-      attr.setXYZ(i, amp * Math.sin(Math.PI * x) * Math.cos(2 * Math.PI * 3 * t), -0.36 + x * LEN, 0.07);
+      attr.setXYZ(i, 0.005 + amp * Math.sin(Math.PI * x) * Math.cos(2 * Math.PI * 3 * t), -0.36 + x * LEN, SZ);
     }
     attr.needsUpdate = true;
   });
@@ -271,7 +283,17 @@ function Guitar() {
         <boxGeometry args={[0.11, 0.16, 0.04]} />
         <PartMaterial color="#3d2a18" roughness={0.5} />
       </mesh>
+      {/* mostek i siodełko — tu struna jest zamocowana i nie drga */}
+      <mesh position={[0, -0.36, 0.125]}>
+        <boxGeometry args={[0.1, 0.02, 0.012]} />
+        <PartMaterial color="#2a1a10" />
+      </mesh>
+      <mesh position={[0, 1.09, 0.105]}>
+        <boxGeometry args={[0.075, 0.014, 0.05]} />
+        <PartMaterial color="#f4f2ff" />
+      </mesh>
       <primitive object={string} />
+      <primitive object={others} />
     </group>
   );
 }

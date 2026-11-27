@@ -51,7 +51,7 @@ Przejdź przewodnik, a potem sprawdzaj własne pary ciał.
 ```scene
 model: fizyka/spadanie
 title: Czy cięższe spada szybciej?
-caption: Wybierz ciała w obu rurach. Ruch jest zwolniony 4 razy, ale stopery pokazują prawdziwy czas spadania.
+caption: Wybierz ciała w obu rurach („zgnieciona” i „płaska” to ta sama kartka papieru, 5 g). Ruch jest zwolniony 4 razy, ale stopery pokazują prawdziwy czas spadania.
 height: 520
 controls:
   - id: lewe
@@ -59,22 +59,22 @@ controls:
     type: choice
     value: stal
     options:
-      - { value: stal, label: stalowa kulka }
+      - { value: stal, label: stal }
       - { value: jablko, label: jabłko }
       - { value: pingpong, label: pingpong }
-      - { value: papier, label: zgnieciona kartka }
-      - { value: kartka, label: płaska kartka }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
       - { value: piorko, label: piórko }
   - id: prawe
     label: Prawa rura
     type: choice
     value: jablko
     options:
-      - { value: stal, label: stalowa kulka }
+      - { value: stal, label: stal }
       - { value: jablko, label: jabłko }
       - { value: pingpong, label: pingpong }
-      - { value: papier, label: zgnieciona kartka }
-      - { value: kartka, label: płaska kartka }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
       - { value: piorko, label: piórko }
   - { id: powietrze, label: Powietrze w rurach, type: toggle, value: true }
   - { id: slady, label: "Ślady co 0,1 s", type: toggle, value: false }

@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import { useFrame } from "@react-three/fiber";
 import { Html, RoundedBox } from "@react-three/drei";
 import { CanvasTexture, ClampToEdgeWrapping, Object3D, RepeatWrapping, SRGBColorSpace, type InstancedMesh } from "three";
-import { seeded, useSceneClock, type Vec3 } from "../kit";
+import { seeded, useScene, useSceneClock, type Vec3 } from "../kit";
 
 /** Dekoracje nie przechwytują kliknięć. */
 export const noRaycast = () => null;
@@ -78,9 +78,16 @@ function useSettled() {
   return ok;
 }
 
-/** Rysuje dzieci dopiero po dwóch klatkach (to samo obejście co wyżej — dla znaczników <Part> w scenach z `start: explore`). */
+/**
+ * Gdy scena startuje w trybie odkrywania (znaczniki <Part> widoczne od razu), rysuje model dopiero po dwóch klatkach —
+ * to samo obejście co wyżej, tylko dla znaczników z zestawu. W trybie przewodnika rysuje od razu, żeby kamera
+ * mogła od pierwszego kroku polecieć do elementu (`focus`).
+ */
 export function Settled({ children }: { children: ReactNode }) {
-  return useSettled() ? <>{children}</> : null;
+  const scene = useScene();
+  const [immediate] = useState(() => !scene.showMarkers);
+  const settled = useSettled();
+  return immediate || settled ? <>{children}</> : null;
 }
 
 /** Odczyt przyrządu przypięty do punktu sceny (HTML nad płótnem). */

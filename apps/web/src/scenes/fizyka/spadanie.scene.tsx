@@ -473,9 +473,9 @@ function Model() {
 
       <Readout position={[-TUBE_X, TOP + 0.3, 0]} label={BODIES[left].name} value={massText(BODIES[left].m)} color={C.cyan} small />
       <Readout position={[TUBE_X, TOP + 0.3, 0]} label={BODIES[right].name} value={massText(BODIES[right].m)} color={C.pink} small />
-      <LiveReadout position={[-TUBE_X - 0.5, 0.55, 0]} label="czas spadania" get={timeOf(simL)} color={C.cyan} />
-      <LiveReadout position={[TUBE_X + 0.55, 0.75, 0]} label="czas spadania" get={timeOf(simR)} color={C.pink} />
-      <Readout position={[0, -0.12, 0.4]} value={air ? "w rurach jest powietrze" : "próżnia — brak powietrza"} color={air ? C.cyan : C.sun} small />
+      <LiveReadout position={[-TUBE_X, -0.2, 0.35]} label="czas spadania" get={timeOf(simL)} color={C.cyan} />
+      <LiveReadout position={[TUBE_X, -0.2, 0.35]} label="czas spadania" get={timeOf(simR)} color={C.pink} />
+      <Readout position={[0, TOP + 0.62, 0]} value={air ? "w rurach jest powietrze" : "próżnia — brak powietrza"} color={air ? C.cyan : C.sun} small />
     </>
   );
 }
@@ -487,7 +487,7 @@ function massText(m: number) {
 
 export default function SpadanieScene() {
   return (
-    <SceneCanvas camera={[0.4, 1.5, 4.6]} target={[0.1, 1.15, 0]} fov={42} minDistance={1.2} maxDistance={9} autoRotate={0.2} swing={0.3} focusDistance={3.4}>
+    <SceneCanvas camera={[0.4, 1.45, 4.9]} target={[0.1, 1.2, 0]} fov={42} minDistance={1.2} maxDistance={9} autoRotate={0.2} swing={0.3} focusDistance={3.4}>
       <Settled>
         <Model />
       </Settled>
