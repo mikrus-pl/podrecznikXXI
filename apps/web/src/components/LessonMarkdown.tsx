@@ -14,6 +14,8 @@ import { FractionLab, type FractionSpec } from "./widgets/FractionLab";
 import { NumberLine, type NumberLineSpec } from "./widgets/NumberLine";
 import { Quiz, type QuizSpec } from "./widgets/Quiz";
 import { Reveal, type RevealSpec } from "./widgets/Reveal";
+import { Scene, type SceneSpec } from "./widgets/Scene";
+import { Steps, type StepsSpec } from "./widgets/Steps";
 import "katex/dist/katex.min.css";
 import "./widgets/widgets.css";
 
@@ -38,6 +40,8 @@ const WIDGETS: Record<string, (spec: never) => ReactNode> = {
   timeline: (s: TimelineSpec) => <Timeline spec={s} />,
   match: (s: MatchSpec) => <Match spec={s} />,
   order: (s: OrderSpec) => <Order spec={s} />,
+  scene: (s: SceneSpec) => <Scene spec={s} />,
+  steps: (s: StepsSpec) => <Steps spec={s} />,
 };
 
 export const WIDGET_NAMES = Object.keys(WIDGETS);

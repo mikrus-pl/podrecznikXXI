@@ -13,6 +13,7 @@ export default defineConfig({
   build: {
     target: "es2022",
     sourcemap: true,
-    chunkSizeWarningLimit: 900,
+    // three.js (sceny) to osobny chunk ~1 MB, ładowany tylko w lekcjach ze scenami
+    chunkSizeWarningLimit: 1200,
   },
 });

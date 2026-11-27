@@ -36,7 +36,45 @@ for (const { manifest } of store.textbooks.values()) {
 }
 
 // widżety w lekcjach: każdy blok ```quiz|fraction|… musi być poprawnym YAML-em
-const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline", "timeline", "match", "order"];
+const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline", "timeline", "match", "order", "scene", "steps"];
+const SCENES_DIR = join(root, "apps/web/src/scenes");
+
+/** Dodatkowe sprawdzenia widżetów, które odwołują się do kodu (sceny) lub mają wymagane pola. */
+function checkWidget(name: string, spec: Record<string, unknown>): string[] {
+  const errs: string[] = [];
+  if (name === "scene") {
+    const model = spec.model;
+    if (typeof model !== "string" || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(model)) return ["pole model: oczekiwano <przedmiot>/<nazwa>"];
+    const file = join(SCENES_DIR, `${model}.scene.tsx`);
+    if (!existsSync(file)) return [`brak pliku sceny apps/web/src/scenes/${model}.scene.tsx`];
+    const code = readFileSync(file, "utf8");
+    const ids = new Set<string>();
+    const parts = (spec.parts ?? []) as { id?: unknown; name?: unknown }[];
+    if (!Array.isArray(parts)) errs.push("parts: oczekiwano listy");
+    else
+      for (const p of parts) {
+        if (typeof p?.id !== "string" || typeof p?.name !== "string") {
+          errs.push("parts: każdy element potrzebuje id i name");
+          continue;
+        }
+        ids.add(p.id);
+        if (!code.includes(`"${p.id}"`)) errs.push(`parts: scena ${model} nie ma elementu "${p.id}"`);
+      }
+    const steps = (spec.steps ?? []) as { text?: unknown; focus?: unknown }[];
+    if (!Array.isArray(steps)) errs.push("steps: oczekiwano listy");
+    else
+      steps.forEach((st, i) => {
+        if (typeof st?.text !== "string") errs.push(`steps[${i}]: brak text`);
+        if (typeof st?.focus === "string" && !code.includes(`"${st.focus}"`))
+          errs.push(`steps[${i}].focus: scena ${model} nie ma elementu "${st.focus}"`);
+      });
+    if (parts.length === 0 && steps.length === 0) errs.push("scena bez parts i bez steps — dodaj elementy do odkrycia albo przewodnik");
+  }
+  if (name === "steps") {
+    if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");
+  }
+  return errs;
+}
 for (const { manifest, dir } of store.textbooks.values()) {
   for (const ch of manifest.chapters)
     for (const l of ch.lessons) {
@@ -49,6 +87,8 @@ for (const { manifest, dir } of store.textbooks.values()) {
         try {
           const spec = parseYaml(m[2]!);
           if (!spec || typeof spec !== "object") throw new Error("pusty widżet");
+          const extra = checkWidget(m[1]!, spec as Record<string, unknown>);
+          if (extra.length) throw new Error(extra.join("; "));
         } catch (err) {
           const line = src.slice(0, m.index).split("\n").length;
           issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md:${line}`, message: `widżet ${m[1]}: ${(err as Error).message.split("\n")[0]}` });

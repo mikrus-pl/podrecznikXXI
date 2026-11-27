@@ -13,6 +13,8 @@ Język projektu, treści, komentarzy w kodzie i commitów: **polski**.
 - Architektura i API: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - Nie kopiuj materiałów objętych prawem autorskim (podręczniki wydawnictw). Akty prawne (podstawy programowe) można cytować dosłownie.
 - Pisz do ucznia neutralnie płciowo („Twoja kolej”, nie „zrobiłeś”).
+- **Dydaktyka:** od najprostszego pojęcia, małymi kawałkami, najpierw obraz, potem słowo. Budowę i procesy pokazuj
+  scenami interaktywnymi (widżet `scene`, three.js/SVG) i przewodnikami `steps` — CONTENT_GUIDE §4a i §5.
 
 ## Polecenia
 
@@ -29,10 +31,13 @@ npm run typecheck && npm test && npm run build
 - `packages/shared/src/schemas.ts` — schematy zod: jedno źródło prawdy dla formatu treści.
 - `apps/api/src/content/store.ts` — ładowanie treści; `toc.ts` — szkice spisów treści z podstawy; `routes.ts` — API.
 - `apps/web/src/components/widgets/` — widżety lekcji; rejestr w `LessonMarkdown.tsx`.
+- `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,
+  instrukcja w `apps/web/src/scenes/README.md`, przykłady na stronie `/pracownia`.
 - Wzorcowy podręcznik: `content/textbooks/pp2026-sp-4-matematyka/` (lekcje o ułamkach pokazują docelowy styl).
 
 ## Praca równoległa (zespoły przedmiotowe)
 
-Jeden agent = jeden podręcznik (`content/textbooks/<id>/`) — nie edytuj cudzych katalogów. Zmiany we wspólnych plikach
+Jeden agent = jeden podręcznik (`content/textbooks/<id>/`) i katalog scen swojego przedmiotu
+(`apps/web/src/scenes/<przedmiot>/`) — nie edytuj cudzych katalogów. Zmiany we wspólnych plikach
 (`content/catalog/`, `packages/shared`, widżety) rób osobno i ostrożnie. Po pracy: `content:validate`, wpis w `CHANGELOG.md`
 podręcznika i podbicie `version` w `textbook.json`.

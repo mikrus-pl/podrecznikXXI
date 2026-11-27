@@ -1,0 +1,269 @@
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { MiniMarkdown } from "../MiniMarkdown";
+import { getScene } from "../../scenes/registry";
+import { SceneContext, type SceneState, type SceneStepInfo, type ScenePartInfo, type Vec3 } from "../../scenes/kit/context";
+import "./scene.css";
+
+export interface SceneSpec {
+  /** <przedmiot>/<nazwa> → apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx */
+  model: string;
+  title?: string;
+  /** krótka instrukcja pod tytułem */
+  caption?: string;
+  height?: number;
+  /** elementy do odkrycia (klikalne) */
+  parts?: { id: string; name: string; text?: string }[];
+  /** przewodnik krok po kroku */
+  steps?: { title?: string; text: string; focus?: string | null; state?: Record<string, unknown>; camera?: Vec3; target?: Vec3 }[];
+  /** parametry przekazywane scenie */
+  params?: Record<string, unknown>;
+  /** czy pokazywać numerowane znaczniki (domyślnie tak) */
+  markers?: boolean;
+  /** od czego zacząć, gdy są i kroki, i elementy */
+  start?: "steps" | "explore";
+}
+
+class SceneBoundary extends Component<{ children: ReactNode }, { error: string | null }> {
+  override state = { error: null as string | null };
+  static getDerivedStateFromError(err: Error) {
+    return { error: err.message };
+  }
+  override render() {
+    if (this.state.error)
+      return (
+        <div className="scene-fallback">
+          Nie udało się wyświetlić modelu.
+          <br />
+          <span className="mono dim">{this.state.error}</span>
+        </div>
+      );
+    return this.props.children;
+  }
+}
+
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!mq) return;
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return reduced;
+}
+
+/** Scena interaktywna: model 3D (three.js) lub rysunek SVG z klikalnymi elementami i przewodnikiem krok po kroku. */
+export function Scene({ spec }: { spec: SceneSpec }) {
+  const SceneComponent = getScene(spec.model);
+  const steps = spec.steps ?? [];
+  const partList = spec.parts ?? [];
+  const hasSteps = steps.length > 0;
+  const hasParts = partList.length > 0;
+
+  const [mode, setMode] = useState<"steps" | "explore">(hasSteps && spec.start !== "explore" ? "steps" : "explore");
+  const [step, setStep] = useState(0);
+  const [active, setActiveRaw] = useState<string | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [visited, setVisited] = useState<Set<string>>(() => new Set());
+  const [fullscreen, setFullscreen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const anchors = useRef(new Map()).current;
+  const reduced = useReducedMotion();
+
+  const parts = useMemo(() => {
+    const m = new Map<string, ScenePartInfo>();
+    partList.forEach((p, i) => m.set(p.id, { ...p, n: i + 1 }));
+    return m;
+  }, [partList]);
+
+  const stepInfo: SceneStepInfo | null = mode === "steps" && hasSteps ? (steps[Math.min(step, steps.length - 1)] ?? null) : null;
+  const focus = stepInfo?.focus ?? null;
+
+  const markVisited = (id: string | null) => {
+    if (!id || !parts.has(id)) return;
+    setVisited((v) => (v.has(id) ? v : new Set(v).add(id)));
+  };
+
+  useEffect(() => markVisited(focus), [focus]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const setActive = (id: string | null) => {
+    setActiveRaw(id);
+    markVisited(id);
+    if (id && mode === "steps" && hasParts) setMode("explore");
+  };
+
+  useEffect(() => {
+    const on = () => setFullscreen(document.fullscreenElement === rootRef.current);
+    document.addEventListener("fullscreenchange", on);
+    return () => document.removeEventListener("fullscreenchange", on);
+  }, []);
+
+  const ctx: SceneState = {
+    active: mode === "explore" ? active : null,
+    hovered,
+    setActive,
+    setHovered,
+    parts,
+    visited,
+    step: mode === "steps" ? step : -1,
+    stepInfo,
+    state: { ...(spec.params ?? {}), ...(stepInfo?.state ?? {}) },
+    focus,
+    motion: reduced ? 0 : 1,
+    showMarkers: spec.markers !== false && mode === "explore",
+    anchors,
+  };
+
+  if (!SceneComponent) {
+    return (
+      <div className="widget widget-error">
+        <div className="widget-label">⚠ Nie ma sceny „{spec.model}”</div>
+        <p className="muted">
+          Brakuje pliku <code>apps/web/src/scenes/{spec.model}.scene.tsx</code>.
+        </p>
+      </div>
+    );
+  }
+
+  const activeInfo = ctx.active ? parts.get(ctx.active) : undefined;
+  const hoverInfo = hovered && hovered !== ctx.active ? parts.get(hovered) : undefined;
+  const doneAll = hasParts && visited.size >= parts.size;
+
+  return (
+    <div ref={rootRef} className={`widget scene-widget${fullscreen ? " is-fullscreen" : ""}`}>
+      <div className="scene-head">
+        <div className="widget-label">
+          <span>◈</span> {spec.title ?? "Model"}
+        </div>
+        <div className="row" style={{ gap: 6 }}>
+          {hasSteps && hasParts && (
+            <div className="segmented scene-tabs" role="tablist" aria-label="Tryb pracy z modelem">
+              <button role="tab" aria-selected={mode === "steps"} onClick={() => setMode("steps")}>
+                Krok po kroku
+              </button>
+              <button
+                role="tab"
+                aria-selected={mode === "explore"}
+                onClick={() => {
+                  setActiveRaw(null);
+                  setMode("explore");
+                }}
+              >
+                Odkrywaj
+              </button>
+            </div>
+          )}
+          <button
+            className="btn btn-sm scene-fs"
+            onClick={() => (fullscreen ? document.exitFullscreen() : rootRef.current?.requestFullscreen?.())}
+            aria-label={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"}
+            title={fullscreen ? "Zamknij pełny ekran" : "Pełny ekran"}
+          >
+            {fullscreen ? "✕" : "⛶"}
+          </button>
+        </div>
+      </div>
+      {spec.caption && <p className="scene-caption">{spec.caption}</p>}
+
+      <div className="scene-layout">
+        <div className="scene-stage" style={{ height: fullscreen ? undefined : (spec.height ?? 440) }}>
+          <SceneContext.Provider value={ctx}>
+            <SceneBoundary>
+              <Suspense fallback={<div className="scene-loading">wczytuję model…</div>}>
+                <SceneComponent />
+              </Suspense>
+            </SceneBoundary>
+          </SceneContext.Provider>
+          {hoverInfo && <div className="scene-hover-pill">{hoverInfo.name}</div>}
+        </div>
+
+        <div className="scene-panel">
+          {mode === "steps" && stepInfo ? (
+            <div className="scene-step" key={step}>
+              <div className="scene-step-top">
+                <span className="scene-step-count">
+                  krok {step + 1} / {steps.length}
+                </span>
+                <div className="scene-dots" aria-hidden="true">
+                  {steps.map((_, i) => (
+                    <span key={i} className={i === step ? "is-on" : i < step ? "is-past" : ""} />
+                  ))}
+                </div>
+              </div>
+              {stepInfo.title && <h4 className="scene-step-title">{stepInfo.title}</h4>}
+              <div className="scene-step-text" aria-live="polite">
+                <MiniMarkdown text={stepInfo.text} />
+              </div>
+              <div className="scene-step-nav">
+                <button className="btn btn-sm" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
+                  ← Wstecz
+                </button>
+                {step < steps.length - 1 ? (
+                  <button className="btn btn-sm btn-primary" onClick={() => setStep((s) => s + 1)}>
+                    Dalej →
+                  </button>
+                ) : hasParts ? (
+                  <button className="btn btn-sm btn-primary" onClick={() => setMode("explore")}>
+                    Teraz Ty: odkrywaj →
+                  </button>
+                ) : (
+                  <button className="btn btn-sm" onClick={() => setStep(0)}>
+                    ↺ Od początku
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : (
+            <div className="scene-explore">
+              {hasParts && (
+                <div className="scene-progress">
+                  <span>
+                    {doneAll ? "✓ Wszystko odkryte!" : `Odkryto ${visited.size} z ${parts.size}`}
+                  </span>
+                  <span className="scene-progress-bar">
+                    <span style={{ width: `${(visited.size / Math.max(1, parts.size)) * 100}%` }} />
+                  </span>
+                </div>
+              )}
+              <div className="scene-info" key={activeInfo?.id ?? "none"}>
+                {activeInfo ? (
+                  <>
+                    <h4>
+                      <span className="scene-info-n">{activeInfo.n}</span> {activeInfo.name}
+                    </h4>
+                    {activeInfo.text && <MiniMarkdown text={activeInfo.text} />}
+                  </>
+                ) : (
+                  <p className="muted">
+                    {hasParts
+                      ? "Kliknij element modelu, numerowany znacznik albo nazwę z listy."
+                      : "Obracaj i przybliżaj model."}
+                  </p>
+                )}
+              </div>
+              {hasParts && (
+                <ul className="scene-parts">
+                  {partList.map((p, i) => (
+                    <li key={p.id}>
+                      <button
+                        className={`${ctx.active === p.id ? "is-active" : ""}${visited.has(p.id) ? " is-visited" : ""}`}
+                        onClick={() => setActive(ctx.active === p.id ? null : p.id)}
+                        onPointerEnter={() => setHovered(p.id)}
+                        onPointerLeave={() => setHovered(null)}
+                        aria-pressed={ctx.active === p.id}
+                      >
+                        <span className="scene-part-n">{visited.has(p.id) && ctx.active !== p.id ? "✓" : i + 1}</span>
+                        {p.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

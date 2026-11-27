@@ -10,6 +10,7 @@ import { TocPage } from "./pages/Toc";
 // Ciężkie widoki (Markdown, KaTeX) ładujemy dopiero, gdy są potrzebne.
 const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m.LessonPage })));
 const CurriculumPage = lazy(() => import("./pages/Curriculum").then((m) => ({ default: m.CurriculumPage })));
+const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
 const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
 
 const Fallback = () => (
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
       { path: "/podstawa/:versionId/:school/:subjectId", element: withSuspense(CurriculumPage) },
       { path: "/wersje", element: withSuspense(VersionsPage) },
       { path: "/o-projekcie", element: <AboutPage /> },
+      { path: "/pracownia", element: withSuspense(WorkshopPage) },
       { path: "*", element: <NotFoundPage /> },
     ],
   },

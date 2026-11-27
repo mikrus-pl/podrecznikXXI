@@ -49,9 +49,12 @@ export function AboutPage() {
             {data.stats.curatedTextbooks} podręczników · {data.stats.lessonsWithContent} lekcji
           </p>
         )}
-        <p>
+        <p className="row wrap" style={{ gap: 10 }}>
           <Link to="/nauka" className="btn btn-primary">
             Do nauki <span className="arrow">→</span>
+          </Link>
+          <Link to="/pracownia" className="btn">
+            Pracownia widżetów
           </Link>
         </p>
       </div>

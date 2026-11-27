@@ -105,9 +105,67 @@ Zasady redakcyjne:
 - Fakty muszą być zgodne ze źródłami. Liczby, daty i definicje sprawdzaj; w razie wątpliwości oznacz lekcję `status: szkic` i opisz wątpliwość w `CHANGELOG.md`.
 - Nie kopiuj treści z podręczników wydawnictw ani z innych materiałów objętych prawem autorskim.
 
+## 4a. Jak uczymy: od najprostszego, małymi kawałkami
+
+To najważniejsza zasada projektu — ważniejsza niż liczba widżetów.
+
+1. **Zaczynaj od najprostszego pojęcia.** Najpierw to, co uczeń zna albo widzi (kropla wody, pizza, piłka), potem jedno nowe słowo, dopiero potem następne. Nigdy dwóch nowych pojęć w jednym akapicie.
+2. **Małe kawałki.** Jedna myśl = jeden krótki akapit (2–4 zdania) albo jeden krok widżetu `steps`. Długie wyjaśnienia dziel na kroki, które uczeń sam odsłania.
+3. **Najpierw obraz, potem słowo.** Gdy da się coś pokazać — pokaż: scena 3D, rysunek z klikalnymi elementami, animacja. Definicja przychodzi *po* obejrzeniu, jako nazwa dla tego, co uczeń już zobaczył.
+4. **Interakcja to odkrywanie, nie tylko zadanie.** Uczeń obraca model, klika elementy budowy i czyta, do czego służą; przesuwa suwak i patrzy, co się zmienia; przechodzi przewodnik krok po kroku. Quizy i zadania są na końcu, jako „Sprawdź się”.
+5. **Każda lekcja ma co najmniej jedną scenę albo przewodnik** (`scene` lub `steps`), jeśli temat na to pozwala. Budowa czegokolwiek (komórka, oko, obwód, bryła) → scena z klikalnymi elementami. Proces (fotosynteza, ruch, dzielenie) → scena z krokami (`steps` + `state`).
+6. **Ładnie i spokojnie.** Animacja ma tłumaczyć, a nie rozpraszać. Scena pokazuje jedną rzecz naraz — reszta przygasa (robi to sam widżet).
+
+Typowy rytm lekcji: **zaciekawienie** (obraz, pytanie) → **krok po kroku** (`steps`) → **odkrywanie** (`scene`) → **nazwy i definicje** (`callout`) → **ćwiczenie** → **Sprawdź się** (`quiz`) → **Podsumowanie**.
+
 ## 5. Widżety interaktywne
 
 Widżet to blok kodu z nazwą widżetu i konfiguracją w YAML. **Tekst ze wzorami (`\frac` itp.) zawsze w pojedynczych cudzysłowach** (`'…'`), bo w podwójnych YAML traktuje `\f` jako znak specjalny. Tekst zawierający dwukropek ze spacją (`: `) też musi być w cudzysłowie.
+
+Żywe przykłady wszystkich widżetów są w portalu na stronie **`/pracownia`** (Pracownia widżetów).
+
+### `scene` — scena interaktywna (three.js albo SVG)
+
+Model 3D lub rysunek, który uczeń obraca, przybliża i klika. Dwa tryby: **przewodnik krok po kroku** (kamera sama
+podlatuje do elementu, model pokazuje proces) i **odkrywanie** (numerowane znaczniki, licznik „odkryto 4 z 10”).
+
+```yaml
+model: biologia/pantofelek     # plik apps/web/src/scenes/biologia/pantofelek.scene.tsx
+title: Budowa pantofelka
+caption: Krótka instrukcja pod tytułem (opcjonalnie).
+height: 460                    # wysokość sceny w px (opcjonalnie)
+start: steps                   # steps | explore — od czego zacząć, gdy są oba
+params: { n: 3, d: 4 }         # parametry dla sceny (opcjonalnie)
+steps:                         # przewodnik — małe kroki, od najprostszego
+  - title: Tysiące rzęsek
+    text: Ciało pokrywają **rzęski**…
+    focus: rzeski              # element, do którego leci kamera (id z sceny)
+    state: { swim: true }      # stan, na który reaguje scena (animacje procesu)
+    # camera: [x, y, z]        # zamiast focus: dokładne ustawienie kamery
+    # target: [x, y, z]
+parts:                         # elementy do odkrycia — kolejność = numeracja znaczników
+  - id: rzeski
+    name: Rzęski
+    text: Opis w **Markdownie**, krótko (2–3 zdania).
+```
+
+Walidator sprawdza, czy plik sceny istnieje i czy każde `id` z `parts` i `focus` występuje w kodzie sceny.
+Jak napisać nową scenę — [apps/web/src/scenes/README.md](../apps/web/src/scenes/README.md).
+
+### `steps` — krok po kroku
+
+Wyjaśnienie w małych porcjach. Uczeń klika „Dalej”, kolejny kawałek wpływa na ekran, poprzednie zostają.
+
+```yaml
+title: Skąd się bierze ułamek?
+steps:
+  - icon: 🍫                 # opcjonalnie zamiast numeru
+    text: Masz **jedną** tabliczkę czekolady.
+  - text: Dzielisz ją na **4 równe** kawałki.
+  - title: Wniosek           # opcjonalny pogrubiony nagłówek kroku
+    text: 'Mianownik mówi, na ile części dzielisz całość: $\frac{1}{4}$.'
+done: Rozumiem!              # napis po ostatnim kroku (opcjonalnie)
+```
 
 ### `quiz` — pytania z natychmiastową informacją zwrotną
 
@@ -209,6 +267,7 @@ items: [profaza, metafaza, anafaza, telofaza]   # w POPRAWNEJ kolejności — wi
 ```
 
 Nowe widżety dodajemy w `apps/web/src/components/widgets/` i rejestrujemy w `LessonMarkdown.tsx` (`WIDGETS`) oraz w `scripts/validate-content.ts`.
+Nowa **scena** nie wymaga rejestracji — wystarczy plik `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx`.
 
 ## 6. Wersjonowanie podręczników
 

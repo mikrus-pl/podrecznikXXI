@@ -30,8 +30,13 @@
   }
 }
 .lesson-article {
-  max-width: 760px;
+  /* tekst ma wygodną szerokość 760 px, a sceny interaktywne zajmują całą kolumnę */
+  max-width: 884px;
   min-width: 0;
+}
+.lesson-article > :not(.prose),
+.lesson-article .prose > :not(.scene-widget) {
+  max-width: 760px;
 }
 .lesson-hero {
   display: flex;
@@ -154,4 +159,24 @@
 }
 .side-reqs .code-chip {
   flex: none;
+}
+
+/* fragmenty lekcji wpływają przy przewijaniu */
+.prose > [data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    filter 0.7s var(--ease-out);
+}
+.prose > [data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(3px);
+}
+@media print {
+  .prose > [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }

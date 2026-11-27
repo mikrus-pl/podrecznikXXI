@@ -1,0 +1,254 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { CameraControls, Environment, Lightformer } from "@react-three/drei";
+import { Vector3, type Intersection, type Object3D } from "three";
+import { useScene, type Vec3 } from "./context";
+
+export interface SceneCanvasProps {
+  children: ReactNode;
+  /** początkowa pozycja kamery */
+  camera?: Vec3;
+  /** punkt, na który patrzy kamera */
+  target?: Vec3;
+  fov?: number;
+  minDistance?: number;
+  maxDistance?: number;
+  /** leniwy ruch kamery, gdy nikt nie dotyka modelu (prędkość; true = 0.25, false = bez ruchu) */
+  autoRotate?: boolean | number;
+  /** true = pełny obrót dookoła; domyślnie kamera tylko kołysze się ±`swing` radianów wokół kadru */
+  spin?: boolean;
+  /** amplituda kołysania kamery (rad) */
+  swing?: number;
+  /** odległość kamery od elementu, na którym skupia się krok przewodnika */
+  focusDistance?: number;
+  /** blokada obracania (np. scena „płaska” 2.5D) — zostaje przybliżanie */
+  lockRotation?: boolean;
+  /** ograniczenie kąta biegunowego (w radianach), np. żeby nie zaglądać pod „podłogę” */
+  maxPolarAngle?: number;
+  /** domyślne światła i odbicia — wyłącz, jeśli scena ustawia własne */
+  lights?: boolean;
+}
+
+/** Element modelu trafiony promieniem: najwyższy `layer`, a przy remisie — najbliższy kamery. */
+function resolvePart(hits: Intersection[]): string | null {
+  let best: string | null = null;
+  let bestLayer = -Infinity;
+  for (const hit of hits) {
+    let o: Object3D | null = hit.object;
+    while (o && o.userData.partId === undefined) o = o.parent;
+    if (!o) continue;
+    const layer = (o.userData.layer as number | undefined) ?? 10;
+    if (layer > bestLayer) {
+      best = o.userData.partId as string;
+      bestLayer = layer;
+    }
+  }
+  return best;
+}
+
+function PickRoot({ children }: { children: ReactNode }) {
+  const scene = useScene();
+  const gl = useThree((s) => s.gl);
+  useEffect(() => {
+    gl.domElement.style.cursor = scene.hovered ? "pointer" : "grab";
+  }, [gl, scene.hovered]);
+  return (
+    <group
+      onPointerMove={(e: ThreeEvent<PointerEvent>) => {
+        e.stopPropagation();
+        const id = resolvePart(e.intersections);
+        if (id !== scene.hovered) scene.setHovered(id);
+      }}
+      onPointerOut={() => scene.setHovered(null)}
+      onClick={(e: ThreeEvent<MouseEvent>) => {
+        e.stopPropagation();
+        if (e.delta > 6) return; // to było przeciągnięcie, nie klik
+        const id = resolvePart(e.intersections);
+        if (id) scene.setActive(id === scene.active ? null : id);
+      }}
+    >
+      {children}
+    </group>
+  );
+}
+
+const tmpA = new Vector3();
+const tmpB = new Vector3();
+
+/** Kamera: lot do elementu z kroku przewodnika, powrót, leniwy obrót w spoczynku. */
+function CameraRig({
+  autoRotate,
+  spin,
+  swing,
+  focusDistance,
+  camera,
+  target,
+}: {
+  autoRotate: number;
+  spin: boolean;
+  swing: number;
+  focusDistance: number;
+  camera: Vec3;
+  target: Vec3;
+}) {
+  const controls = useThree((s) => s.controls) as unknown as CameraControls | null;
+  const scene = useScene();
+  const idle = useRef(0);
+  const sway = useRef<{ base: number; t: number } | null>(null);
+
+  useEffect(() => {
+    if (!controls) return;
+    void controls.setLookAt(...camera, ...target, false);
+    controls.saveState();
+    const wake = () => {
+      idle.current = -4;
+      sway.current = null;
+    };
+    controls.addEventListener("controlstart", wake);
+    return () => controls.removeEventListener("controlstart", wake);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controls]);
+
+  const info = scene.stepInfo;
+  useEffect(() => {
+    if (!controls) return;
+    if (info?.camera) {
+      const t = info.target ?? [0, 0, 0];
+      void controls.setLookAt(...info.camera, ...t, true);
+      return;
+    }
+    const focusId = scene.focus;
+    const anchor = focusId ? scene.anchors.get(focusId) : undefined;
+    if (anchor) {
+      const p = anchor.getWorldPosition(tmpA);
+      const dir = controls.camera.position.clone().sub(controls.getTarget(tmpB)).normalize();
+      const pos = p.clone().add(dir.multiplyScalar(focusDistance));
+      void controls.setLookAt(pos.x, pos.y, pos.z, p.x, p.y, p.z, true);
+    } else {
+      // krok bez `focus` albo przejście do swobodnego odkrywania → kadr początkowy
+      void controls.reset(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [controls, scene.step, scene.focus, info]);
+
+  useFrame((_, dt) => {
+    idle.current += dt;
+    if (!controls || !autoRotate || !scene.motion) return;
+    // ruszamy kamerą tylko przy swobodnym odkrywaniu — w przewodniku kadr ustawia autor
+    const calm = scene.step < 0 && idle.current > 1.5 && !scene.active && !scene.hovered;
+    if (!calm) {
+      sway.current = null;
+      return;
+    }
+    if (spin) {
+      controls.azimuthAngle += dt * autoRotate;
+      return;
+    }
+    sway.current ??= { base: controls.azimuthAngle, t: 0 };
+    sway.current.t += dt * autoRotate;
+    controls.azimuthAngle = sway.current.base + swing * Math.sin(sway.current.t);
+  });
+  return null;
+}
+
+function DefaultLights() {
+  return (
+    <>
+      <ambientLight intensity={0.35} />
+      <hemisphereLight args={["#cfe9ff", "#24123d", 0.7]} />
+      <directionalLight position={[5, 7, 5]} intensity={1.6} />
+      <pointLight position={[-7, -2, -5]} color="#ff4f8b" intensity={45} />
+      <pointLight position={[7, -3, 6]} color="#38e8ff" intensity={45} />
+      {/* odbicia na szklistych powierzchniach — generowane lokalnie, bez pobierania plików HDR */}
+      <Environment resolution={128} frames={1}>
+        <Lightformer form="rect" intensity={2.2} position={[0, 5, -6]} scale={[12, 4, 1]} color="#ffffff" />
+        <Lightformer form="rect" intensity={1.4} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#38e8ff" />
+        <Lightformer form="rect" intensity={1.4} position={[6, -1, 2]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} color="#ff4f8b" />
+        <Lightformer form="ring" intensity={1.2} position={[0, -6, 0]} rotation-x={Math.PI / 2} scale={5} color="#8b6cff" />
+      </Environment>
+    </>
+  );
+}
+
+/** Rysuje <Canvas> dopiero, gdy scena zbliża się do ekranu, i zatrzymuje animację poza ekranem. */
+function useNearViewport<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [mounted, setMounted] = useState(false);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setMounted(true);
+      setVisible(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const v = entry?.isIntersecting ?? false;
+        setVisible(v);
+        if (v) setMounted(true);
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return { ref, mounted, visible };
+}
+
+/**
+ * Płótno three.js dla scen podręcznika: kamera z obracaniem i przybliżaniem, światła w stylu portalu,
+ * wybieranie elementów (<Part>), przeloty kamery w krokach przewodnika.
+ */
+export function SceneCanvas({
+  children,
+  camera = [0, 1.2, 7],
+  target = [0, 0, 0],
+  fov = 40,
+  minDistance = 2,
+  maxDistance = 18,
+  autoRotate = true,
+  spin = false,
+  swing = 0.45,
+  focusDistance = 3.2,
+  lockRotation = false,
+  maxPolarAngle = Math.PI,
+  lights = true,
+}: SceneCanvasProps) {
+  const { ref, mounted, visible } = useNearViewport<HTMLDivElement>();
+  const scene = useScene();
+  const speed = autoRotate === true ? 0.3 : autoRotate || 0;
+  return (
+    <div ref={ref} className="scene-canvas">
+      {mounted && (
+        <Canvas
+          dpr={[1, 2]}
+          frameloop={visible ? "always" : "never"}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          camera={{ position: camera, fov, near: 0.05, far: 200 }}
+          onPointerMissed={(e) => {
+            if (e.type === "click") scene.setActive(null);
+          }}
+          fallback={<div className="scene-fallback">Ta przeglądarka nie wyświetla grafiki 3D (WebGL).</div>}
+        >
+          {lights && <DefaultLights />}
+          <CameraControls
+            makeDefault
+            minDistance={minDistance}
+            maxDistance={maxDistance}
+            maxPolarAngle={maxPolarAngle}
+            azimuthRotateSpeed={lockRotation ? 0 : 1}
+            polarRotateSpeed={lockRotation ? 0 : 1}
+            smoothTime={0.45}
+          />
+          <CameraRig autoRotate={speed} spin={spin} swing={swing} focusDistance={focusDistance} camera={camera} target={target} />
+          <PickRoot>{children}</PickRoot>
+        </Canvas>
+      )}
+      <div className="scene-gesture-hint" aria-hidden="true">
+        {lockRotation ? "kółko lub dwa palce — przybliż" : "przeciągnij — obróć · kółko lub dwa palce — przybliż"}
+      </div>
+    </div>
+  );
+}

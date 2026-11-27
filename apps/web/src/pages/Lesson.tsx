@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Link, useParams } from "react-router";
 import { extractHeadings, LessonMarkdown } from "../components/LessonMarkdown";
 import { ApiError, useCatalog, useLesson } from "../lib/api";
@@ -14,6 +14,37 @@ function parseTextbookId(id: string) {
   return { versionId: m[1]!, school: m[2]!, grade: m[3]!, subjectId: m[4]!, level: m[5] ?? null };
 }
 
+/** Kolejne fragmenty lekcji wpływają na ekran przy przewijaniu (bez animacji przy prefers-reduced-motion). */
+function useRevealOnScroll(container: RefObject<HTMLElement | null>, key: unknown) {
+  useEffect(() => {
+    const root = container.current?.querySelector(".prose");
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const els = Array.from(root.children) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          el.dataset.reveal = "in";
+          io.unobserve(el);
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
+    );
+    for (const el of els) {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) continue; // już widoczne — bez animacji
+      el.dataset.reveal = "pending";
+      io.observe(el);
+    }
+    return () => {
+      io.disconnect();
+      for (const el of els) delete el.dataset.reveal;
+    };
+  }, [container, key]);
+}
+
 export function LessonPage() {
   const { textbookId, lessonId } = useParams();
   const lesson = useLesson(textbookId, lessonId);
@@ -27,6 +58,8 @@ export function LessonPage() {
   useDocumentTitle(data?.frontmatter.title);
 
   const headings = useMemo(() => (data ? extractHeadings(data.markdown) : []), [data]);
+  const articleRef = useRef<HTMLElement>(null);
+  useRevealOnScroll(articleRef, data?.markdown);
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,7 +108,7 @@ export function LessonPage() {
     <div className="lesson-page" style={{ "--el": color } as CSSProperties}>
       <div className="reading-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
       <div className="page lesson-grid">
-        <article className="lesson-article">
+        <article className="lesson-article" ref={articleRef}>
           <nav className="crumbs" aria-label="Okruszki">
             <Link to={tocHref}>← {subject?.name ?? "Spis treści"}</Link>
           </nav>
