@@ -83,7 +83,7 @@ cards:
   - { front: narząd, back: Część ciała zbudowana z kilku tkanek, pełniąca określone zadanie (np. serce). }
 ```
 
-## Ćwiczenia
+## Sprawdź się
 
 ```match
 title: Połącz organellum z zadaniem

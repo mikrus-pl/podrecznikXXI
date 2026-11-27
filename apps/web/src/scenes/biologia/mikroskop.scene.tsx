@@ -408,7 +408,7 @@ export default function MikroskopScene() {
       maxDistance={14}
       autoRotate={0.2}
       swing={0.6}
-      focusDistance={2.6}
+      focusDistance={3.4}
       maxPolarAngle={1.85}
     >
       <Microscope />

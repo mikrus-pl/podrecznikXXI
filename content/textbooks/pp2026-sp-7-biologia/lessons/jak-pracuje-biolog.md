@@ -15,7 +15,7 @@ keywords: [metoda naukowa, obserwacja, eksperyment, problem badawczy, hipoteza, 
 
 Ktoś w domu piecze ciasto drożdżowe. Zagniata je, przykrywa ściereczką i odstawia w ciepłe miejsce. Po godzinie ciasto jest **dwa razy większe**, a w środku ma pełno dziurek.
 
-Skąd się wzięły te dziurki? Każdy powie: „to przez drożdże”. Ale co właściwie robią drożdże? I czego do tego potrzebują?
+Skąd się wzięły te dziurki? Wiele osób powie: „to przez drożdże”. Ale co właściwie robią drożdże? I czego do tego potrzebują?
 
 Tak zaczyna się praca biologa — od tego, że **coś zauważysz** i **zadasz pytanie**.
 
