@@ -1,0 +1,368 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-1-3",
+  "subjectId": "edukacja-przyrodnicza",
+  "subjectName": "Edukacja przyrodnicza",
+  "level": null,
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "60–62"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "Zdobywanie wiedzy i umiejętności umożliwiających aktywne poznawanie i budowanie podstaw rozumienia świata."
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "Rozwijanie krytycznego myślenia i refleksji nad własnym działaniem."
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "Rozwijanie samodzielności, kreatywności i wytrwałości w myśleniu, ekspresji i działaniu."
+    },
+    {
+      "code": "4",
+      "title": null,
+      "text": "Rozwijanie kompetencji komunikacyjnych i kompetencji społecznych na bazie szacunku i zaufania do innych."
+    },
+    {
+      "code": "5",
+      "title": null,
+      "text": "Rozwijanie poczucia własnej wartości i motywacji do osiągania sukcesów edukacyjnych zgodnie z indywidualnymi predyspozycjami i uzdolnieniami."
+    },
+    {
+      "code": "6",
+      "title": null,
+      "text": "Rozwijanie poczucia przynależności do rodziny, grupy rówieśniczej, wspólnoty lokalnej i narodowej oraz dumy z ich tradycji, kultury i historii."
+    },
+    {
+      "code": "7",
+      "title": null,
+      "text": "Rozwijanie empatii i szacunku dla istot żywych oraz odpowiedzialności za środowisko przyrodnicze."
+    },
+    {
+      "code": "8",
+      "title": null,
+      "text": "Rozwijanie kompetencji dbania o siebie, w tym o aktywność fizyczną, zdrowie fizyczne i psychiczne oraz bezpieczeństwo własne i innych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "6.1",
+      "title": "procesy życiowe i różnorodność biologiczna –",
+      "intro": "uczeń:",
+      "items": [
+        {
+          "code": "6.1.a",
+          "label": "a)",
+          "text": "bada znaczenie kluczowych procesów życiowych, w tym oddychania, odżywiania i rozmnażania się, dla prawidłowego funkcjonowania organizmów żywych, w tym człowieka,"
+        },
+        {
+          "code": "6.1.b",
+          "label": "b)",
+          "text": "rozróżnia, na schemacie lub modelu, główne narządy wewnętrzne i zewnętrzne organizmu człowieka, w tym mózg, serce, płuca, żołądek, jelita, skórę, oczy, uszy, nos, i projektuje na podstawie obserwacji i doświadczeń sposoby wspierania ich działania przez ruch, zdrową dietę, higienę oraz regularny kontakt z przyrodą,"
+        },
+        {
+          "code": "6.1.c",
+          "label": "c)",
+          "text": "rozróżnia podstawowe potrzeby organizmów żywych, w tym potrzebę wody do przebiegu reakcji chemicznych, transportu substancji oraz termoregulacji, potrzebę pokarmu do zapewnienia energii i materiałów budulcowych do rozwoju oraz rozmnażania się, potrzebę tlenu do oddychania komórkowego, potrzebę odpowiedniej temperatury do zachowania funkcji życiowych, opisuje zależności między nimi i formułuje wnioski na podstawie własnych analiz,"
+        },
+        {
+          "code": "6.1.d",
+          "label": "d)",
+          "text": "obserwuje i dokumentuje zmiany zachodzące w ciele człowieka w cyklu życia,"
+        },
+        {
+          "code": "6.1.e",
+          "label": "e)",
+          "text": "obserwuje w terenie i rozpoznaje podstawowe gatunki zwierząt i roślin żyjących w najbliższym środowisku oraz wyjaśnia ich znaczenie dla różnorodności biologicznej i konieczność ich ochrony,"
+        },
+        {
+          "code": "6.1.f",
+          "label": "f)",
+          "text": "na podstawie własnych obserwacji terenowych podaje przykłady sposobów, w jakie rośliny i zwierzęta przystosowują się do różnych warunków środowiskowych (np. długość i głębokość korzeni, kształt, struktura i barwa liści, ubarwienie zwierząt, narządy służące do życia na lądzie, w wodzie, powietrzu, pod ziemią),"
+        },
+        {
+          "code": "6.1.g",
+          "label": "g)",
+          "text": "wyjaśnia na podstawie badań, że życie i rozwój roślin zależy od czynników takich, jak: energia słoneczna, gleba, woda, powietrze,"
+        },
+        {
+          "code": "6.1.h",
+          "label": "h)",
+          "text": "wykazuje w działaniu poczucie odpowiedzialności za przyrodę, szacunek dla wszystkich form życia, m.in. przez segregację odpadów, opiekę nad roślinami i zwierzętami, oszczędzanie wody i energii, niemarnowanie żywności;"
+        }
+      ]
+    },
+    {
+      "code": "6.2",
+      "title": "procesy fizyczne w codzienności ucznia –",
+      "intro": "uczeń:",
+      "items": [
+        {
+          "code": "6.2.a",
+          "label": "a)",
+          "text": "obserwuje w terenie i bada działanie różnych sił, w tym grawitacji, tarcia, sprężystości i nacisku, oraz ich wpływ na ruch i zachowanie przedmiotów,"
+        },
+        {
+          "code": "6.2.b",
+          "label": "b)",
+          "text": "bada właściwości światła (np. tworzy cienie, bada odbicie światła od lśniących powierzchni i rozszczepienie światła, rozpoznaje naturalne i sztuczne źródła światła) i prezentuje wyniki swoich badań,"
+        },
+        {
+          "code": "6.2.c",
+          "label": "c)",
+          "text": "obserwuje źródła ciepła (np. Słońce, ogień, grzejnik, kuchenka, czajnik), analizuje różne sposoby wykorzystania ciepła w codziennym życiu i prezentuje wyniki swoich badań,"
+        },
+        {
+          "code": "6.2.d",
+          "label": "d)",
+          "text": "wyjaśnia rolę Słońca jako głównego źródła energii na Ziemi i Układu Słonecznego, korzystając z różnych źródeł informacji i własnych obserwacji,"
+        },
+        {
+          "code": "6.2.e",
+          "label": "e)",
+          "text": "rozróżnia dźwięki w otoczeniu, eksperymentuje z wytwarzaniem dźwięku i bada jego przemieszczanie się w różnych mediach (np. powietrze, woda, ciała stałe); podaje przykłady pozytywnego i negatywnego wpływu dźwięków na ludzi i zwierzęta,"
+        },
+        {
+          "code": "6.2.f",
+          "label": "f)",
+          "text": "zachowuje zasady bezpieczeństwa własnego i innych osób podczas działań badawczych;"
+        }
+      ]
+    },
+    {
+      "code": "6.3",
+      "title": "materiały i ich właściwości –",
+      "intro": "uczeń:",
+      "items": [
+        {
+          "code": "6.3.a",
+          "label": "a)",
+          "text": "bada materiały, takie jak papier, metal, drewno, plastik, skórę, wełnę, wodę, tkaniny, kamienie, testując ich właściwości, w tym wytrzymałość, higroskopijność, fakturę, twardość, plastyczność, klasyfikuje materiały na naturalne i sztuczne, surowce i przetworzone oraz podaje sposoby ich wykorzystania w codziennym życiu,"
+        },
+        {
+          "code": "6.3.b",
+          "label": "b)",
+          "text": "rozpoznaje na podstawie wyników własnych badań materiały występujące w trzech stanach skupienia – stałe, ciekłe, gazowe,"
+        },
+        {
+          "code": "6.3.c",
+          "label": "c)",
+          "text": "bada wpływ wybranych czynników (np. temperatury, siły, zanieczyszczenia) na zmiany zachodzące w materiałach,"
+        },
+        {
+          "code": "6.3.d",
+          "label": "d)",
+          "text": "przejawia zachowania ukazujące racjonalne korzystanie z materiałów i minimalizujące negatywny wpływ na przyrodę, w tym ograniczające zachowania konsumpcyjne – moduł ekonomiczno-finansowy;"
+        }
+      ]
+    },
+    {
+      "code": "6.4",
+      "title": "edukacja klimatyczno-środowiskowa –",
+      "intro": "uczeń:",
+      "items": [
+        {
+          "code": "6.4.a",
+          "label": "a)",
+          "text": "na podstawie własnych badań terenowych identyfikuje zależności między elementami przyrody ożywionej i nieożywionej, w tym wpływ światła i wody na wzrost oraz budowę rośliny, zależności pokarmowe, wpływ pogody i warunków atmosferycznych na rośliny oraz zwierzęta, rolę gleby i skał w rozwoju roślin, cykle natury: cykl wody lub cykl życia roślin i zwierząt,"
+        },
+        {
+          "code": "6.4.b",
+          "label": "b)",
+          "text": "opisuje podstawowe zjawiska związane ze zmianą klimatu, w tym wzrost średnich temperatur w zimie i lecie, przesunięcia sezonów, wcześniejsze kwitnienie roślin, pojawienie się nowych gatunków zwierząt w okolicy lub wymarcie niektórych gatunków, czas migracji ptaków, nowe formy zanieczyszczeń środowiska, nowe formy aktywności ludzi związane z ochroną przyrody, topnienie lodowców, korzystając z wyników własnych działań badawczych (np. prowadzenie dziennika pogody, fotoalbumów zmian w otoczeniu, analiz prognoz pogody i pomiarów ilości opadów, poziomu rzek czy zanieczyszczeń powietrza i wody),"
+        },
+        {
+          "code": "6.4.c",
+          "label": "c)",
+          "text": "prezentuje wyniki badań własnych, wskazując przykłady pozytywnego i negatywnego wpływu działalności człowieka na środowisko,"
+        },
+        {
+          "code": "6.4.d",
+          "label": "d)",
+          "text": "wyjaśnia konieczność oszczędzania zasobów Ziemi w codziennym życiu i proponuje własne pomysły takich działań poparte eksperymentami lub obserwacjami – moduł ekonomiczno-finansowy,"
+        },
+        {
+          "code": "6.4.e",
+          "label": "e)",
+          "text": "analizuje przykłady działań na rzecz klimatu i lokalnego środowiska przyrodniczego i w miarę możliwości włącza się w nie;"
+        }
+      ]
+    },
+    {
+      "code": "6.5",
+      "title": "warsztat przyrodnika –",
+      "intro": "uczeń:",
+      "items": [
+        {
+          "code": "6.5.a",
+          "label": "a)",
+          "text": "rozwija ciekawość poznawczą,"
+        },
+        {
+          "code": "6.5.b",
+          "label": "b)",
+          "text": "formułuje pytania badawcze, planuje i przeprowadza działania badawcze, w tym zbiera oraz dokumentuje dane, analizuje je i wyciąga wnioski,"
+        },
+        {
+          "code": "6.5.c",
+          "label": "c)",
+          "text": "przedstawia wyniki w wybranej formie graficznej,"
+        },
+        {
+          "code": "6.5.d",
+          "label": "d)",
+          "text": "posługuje się narzędziami badawczymi, w tym kluczami do oznaczania roślin i zwierząt, lupą, mikroskopem, lornetką, prostym szkłem laboratoryjnym, kompasem, globusem, mapą fizyczną, wagą szalkową, termometrem,"
+        },
+        {
+          "code": "6.5.e",
+          "label": "e)",
+          "text": "prowadzi badania przyrodnicze w taki sposób, aby nie szkodzić obserwowanym obiektom i uwzględniać ich dobro i potrzeby,"
+        },
+        {
+          "code": "6.5.f",
+          "label": "f)",
+          "text": "rozpoznaje sytuacje niebezpieczne dla zdrowia i życia oraz stosuje zasady bezpiecznego postępowania wobec zagrożeń ze strony niebezpiecznych zwierząt, trujących roślin i substancji, ruchu drogowego, chorób zakaźnych oraz groźnych zjawisk pogodowych,"
+        },
+        {
+          "code": "6.5.g",
+          "label": "g)",
+          "text": "wyjaśnia istotę pracy naukowców i nauki."
+        }
+      ]
+    },
+    {
+      "code": "DE",
+      "title": "Doświadczenia edukacyjne",
+      "intro": "W ramach edukacji wczesnoszkolnej uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój osobisty, psychiczny, społeczny i fizyczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę.",
+      "items": [
+        {
+          "code": "DE.1",
+          "label": "1.",
+          "text": "Uczeń przynajmniej cztery razy w roku szkolnym uczestniczy w rozgrywkach klasowych lub szkolnych z wykorzystaniem gier planszowych, kościanych lub karcianych, które są dobrane pod kątem rozwijania logicznego i strategicznego myślenia, a także bierze udział w wyborze gier, przygotowuje i notuje wyniki rozgrywek w zaplanowany przez siebie sposób, a po zakończeniu gry analizuje zastosowane strategie."
+        },
+        {
+          "code": "DE.2",
+          "label": "2.",
+          "text": "Uczeń przynajmniej raz w roku szkolnym:",
+          "items": [
+            {
+              "code": "DE.2.1",
+              "label": "1)",
+              "text": "wybiera książkę do indywidualnej lektury i prezentuje ją;"
+            },
+            {
+              "code": "DE.2.2",
+              "label": "2)",
+              "text": "w grupie wybiera lekturę do pracy podczas zajęć;"
+            },
+            {
+              "code": "DE.2.3",
+              "label": "3)",
+              "text": "w grupie realizuje zadanie, używając nauczanego języka obcego nowożytnego (np. wymiana listów, kartek z równoległą klasą ze szkoły za granicą, spotkanie z native speaker);"
+            },
+            {
+              "code": "DE.2.4",
+              "label": "4)",
+              "text": "tworzy własny instrument, lalkę, maskę lub scenografię, wykorzystując je w działaniach artystycznych;"
+            },
+            {
+              "code": "DE.2.5",
+              "label": "5)",
+              "text": "bierze udział w wydarzeniu kulturalnym (w zwiedzaniu muzeum, koncercie, spektaklu) na żywo lub on-line."
+            }
+          ]
+        },
+        {
+          "code": "DE.3",
+          "label": "3.",
+          "text": "Uczeń przynajmniej raz w trakcie etapu edukacyjnego:",
+          "items": [
+            {
+              "code": "DE.3.1",
+              "label": "1)",
+              "text": "w grupie zakłada i prowadzi uprawę roślin (np. kwietnej łąki z roślinami nektaro- i pyłkodajnymi, ogródka ziołowego, ogródka warzywnego);"
+            },
+            {
+              "code": "DE.3.2",
+              "label": "2)",
+              "text": "uczestniczy w przygotowaniu i realizacji wydarzenia artystycznego prezentowanego poza klasą (np. w spektaklu teatralnym);"
+            },
+            {
+              "code": "DE.3.3",
+              "label": "3)",
+              "text": "pracując w grupie, realizuje pod opieką nauczyciela przynajmniej po jednym projekcie edukacyjnym z każdego z obszarów, które dotyczą:",
+              "items": [
+                {
+                  "code": "DE.3.3.a",
+                  "label": "a)",
+                  "text": "przedsiębiorczości (np. sklepik, kiermasz charytatywny),"
+                },
+                {
+                  "code": "DE.3.3.b",
+                  "label": "b)",
+                  "text": "tożsamości i społeczności lokalnej lub regionalnej (np. dziedzictwo lokalne, tradycje i zwyczaje, gwary, atrakcyjność regionu),"
+                },
+                {
+                  "code": "DE.3.3.c",
+                  "label": "c)",
+                  "text": "ochrony środowiska, ekologii, klimatu (np. różnorodność biologiczna, oszczędzanie zasobów, recykling, odpowiedzialne zakupy),"
+                },
+                {
+                  "code": "DE.3.3.d",
+                  "label": "d)",
+                  "text": "zagospodarowania przestrzeni (np. projektowanie przestrzeni osiedla, parku, placu zabaw, z uwzględnieniem uwarunkowań estetycznych, przyrodniczych, w tym ochrony przyrody, i potrzeb społecznych),"
+                },
+                {
+                  "code": "DE.3.3.e",
+                  "label": "e)",
+                  "text": "konstrukcji prostych maszyn technicznych (np. proste maszyny z przekładniami zębatymi i dźwigniami, maszyny przepływowe, pochylnie),"
+                },
+                {
+                  "code": "DE.3.3.f",
+                  "label": "f)",
+                  "text": "modelowania (np. tworzenie modelu urządzenia lub układu elementów, który umożliwia obserwację siły grawitacji, oporu, tarcia, siły napędowej, naprężającej, rozciągającej, elektromotorycznej lub innych sił),"
+                },
+                {
+                  "code": "DE.3.3.g",
+                  "label": "g)",
+                  "text": "programowania (np. sekwencja ruchów robota po trasie, programowanie urządzenia, przesuwanie przedmiotów po macie, budowanie wieży z kubków, algorytm opisujący kroki działania),"
+                },
+                {
+                  "code": "DE.3.3.h",
+                  "label": "h)",
+                  "text": "problemów społecznych (np. rozwiązanie problemu, który uczniowie zaobserwowali w klasie, szkole lub okolicy, w tym opieka nad zwierzętami, aktywność na rzecz lokalnej społeczności),"
+                },
+                {
+                  "code": "DE.3.3.i",
+                  "label": "i)",
+                  "text": "zdrowia (np. odżywianie, ruch, zdrowe nawyki, monitorowanie zdrowia)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Edukacja wczesnoszkolna to ważny etap zdobywania przez uczniów doświadczeń związanych z rolą ucznia, rozwijania samodzielności w procesie zdobywania wiedzy o świecie i rozumienia celu tego procesu, nawiązywania relacji w zróżnicowanym społecznie i kulturowo środowisku szkolnym. Wiedza i umiejętności dzieci są różnorodne, co jest naturalną cechą rozwojową, zatem realizacja podstawy programowej wiąże się z koniecznością dostosowania procesu uczenia się do indywidualnych potrzeb i tempa rozwoju każdego dziecka.\nPodstawowym założeniem edukacji językowej we wszystkich nauczanych językach jest położenie nacisku na kompetencje komunikacyjne stanowiące fundament funkcjonowania w społeczeństwie oraz podstawę procesu uczenia się. W szczególności oznacza to rozszerzenie kształcenia umiejętności związanych z mówieniem i słuchaniem oraz uczestnictwem w rozmowie na obszary wszystkich edukacji oraz takie kształtowanie doświadczeń edukacyjnych, które umożliwią rozwijanie wskazanych wyżej kompetencji w naturalnych sytuacjach komunikacyjnych, przykładowo przez uczenie się kooperacyjne czy tworzenie tekstów kierowanych do rzeczywistych adresatów.\nIstotnym warunkiem realizacji celów nauczania w zakresie edukacji polonistycznej jest nauczanie czytania oparte przede wszystkim na rozumieniu czytanego tekstu (oprócz podejścia lingwistycznego, które koncentruje się na technicznym aspekcie czytania, czyli prawidłowym rozpoznawaniu znaków graficznych i ich przekładzie na elementy brzmieniowe). Jego podstawą jest rozwijanie motywacji wewnętrznej do czytania oraz doskonalenie umiejętności analizy i interpretacji tekstu, a efektem – korzystanie przez uczniów z umiejętności czytania w celu samodzielnego zdobywania informacji oraz dla przyjemności wynikającej z przeżycia literackiego. Decyzja doboru lektur należy do nauczycieli i jest uwarunkowana specyfiką danej szkoły, danego oddziału, uczniów i lokalnego środowiska. Nauczyciel, znając potrzeby i możliwości swoich uczniów oraz ich zainteresowania, umiejętności językowe i sprawność czytelniczą, wybiera utwory oraz stwarza uczniom możliwość rozszerzenia zestawu lektur o ich własne propozycje. W ciągu roku szkolnego uczniowie powinni przeczytać w całości niemniej niż 4 pozycje książkowe. W wyborze lektur nauczyciel i uczniowie współpracują z nauczycielem bibliotekarzem, który stanowi wsparcie w tym wyborze, wskazując wartościowe pozycje z zakresu literatury dziecięcej klasycznej i współczesnej.\nW nauczaniu pisania od początku edukacji szkolnej powinno dominować podejście rozwojowe, w którym nauczyciel zachęca uczniów do kreślenia znaków i tworzenia wypowiedzi pisemnych bez obawy o poprawność i charakter pisma, wykorzystując naturalne zainteresowanie dzieci językiem pisanym oraz jego funkcją w przekazywaniu i utrwalaniu informacji, a także kreowaniu własnych wypowiedzi. Uczniowie, pisząc swoje teksty do adresatów innych niż nauczyciel, mogą używać – zwłaszcza w początkowym okresie nauki – rysunków, piktogramów i pojedynczych wyrazów. Podejście rozwojowe do nauczania pisania opiera się na zrozumieniu przez dziecko funkcji różnych elementów pisma. Nauczyciel, obserwując uczniów, zdobywa informacje, w jaki sposób dzieci nabywają umiejętność pisania, co umożliwia mu podejmowanie decyzji o tym, kiedy i jak należy interweniować, aby rozwinąć kreatywność i umiejętność konstruowania poprawnych wypowiedzi u każdego ucznia.\nW zakresie języka obcego nowożytnego na zakończenie klasy III uczeń powinien osiągnąć poziom biegłości językowej A1 według Europejskiego Systemu Opisu Kształcenia Językowego. Nauczanie języka obcego nowożytnego na I etapie edukacyjnym opiera się na podejściu holistycznym, integrującym proces nabywania kompetencji językowych z pozostałymi obszarami edukacji wczesnoszkolnej.\nW trakcie edukacji matematycznej uczniowie powinni mieć stałą możliwość korzystania z liczmanów, klocków, patyczków, palców oraz innych konkretnych przedmiotów umożliwiających budowanie modeli sytuacji matematycznych, wspomagających obliczenia, rozumienie pojęć, rozumowania matematyczne oraz intuicje geometryczne. Umiejętności rachunkowe i rozumowanie należy rozwijać u uczniów od samego początku edukacji, nie czekając, aż będą oni umieli czytać i pisać, bez ograniczania zakresu używanych przez nich liczb. Nauczyciel może przedstawiać zadania ustnie, a o ich rozwiązaniach uczniowie mogą dyskutować z kolegami i nauczycielem bez konieczności przedstawienia rozwiązania za pomocą zapisu. Rozmawianie o liczeniu i rozumowaniach powinno być jedną z podstawowych metod pracy na I etapie edukacyjnym. Ważne jest budowanie u uczniów przekonania, że mają prawo popełniać błędy. Warto, aby błąd popełniony przez ucznia był powodem do rozwijającej rozmowy o sposobach rozumowania. Nauczyciel powinien analizować i odczytywać tok myślenia ucznia także wtedy, gdy ostateczna odpowiedź nie jest poprawna.\nNależy uwzględnić zróżnicowane potrzeby edukacyjne uczniów – także tych, którzy wymagają więcej czasu i wsparcia w przechodzeniu od manipulacji do myślenia abstrakcyjnego. Uczniowie powinni być zachęcani do przedstawiania danych i rozwiązań zadań za pomocą rysunków, schematów i diagramów. Wspólna praca nad zadaniami (w grupach, parach) sprzyja rozwojowi myślenia i argumentowania. Ważne jest zachowanie równowagi między ćwiczeniem podstawowych umiejętności rachunkowych (np. sprawnego dodawania, odejmowania, porównywania) czy typowych zadań tekstowych a stwarzaniem okazji do rozwiązywania zadań nietypowych, wymagających poszukiwania sposobu rozwiązania i tworzenia własnych strategii. Zaleca się integrowanie treści edukacji matematycznej z grami, zabawami oraz zadaniami związanymi z edukacją finansową (w tym zabawy w sklep, planowanie zakupów, tworzenie planu finansowania wycieczki) i architektoniczną (w tym konstruowanie budowli z klocków, projektowanie układów przestrzennych). Takie działania nie tylko rozwijają kompetencje matematyczne, ale także wzmacniają motywację do uczenia się matematyki i jej stosowania w codziennym życiu.\nEdukacja przyrodnicza obejmuje nie tylko poznawanie przyrody, ale także rozwijanie postaw proekologicznych. Kluczowe znaczenie ma tu uczenie się przez bezpośredni kontakt z otoczeniem (w środowisku przyrodniczym). W związku z tym ważne jest, aby dzieci jak najwięcej czasu spędzały poza salą lekcyjną, w bezpośrednim otoczeniu szkoły, wykorzystując jego edukacyjny potencjał. Specyfika edukacji przyrodniczej wyraża się także w tym, że wprowadza ona dziecko w podstawy myślenia i działania naukowego. Dzieci powinny mieć zatem jak najwięcej okazji do dociekania, prowadzenia obserwacji, eksperymentów, eksploracji, które pozwalają im budować rozumienie zależności, jakie występują w ekosystemach i między nimi oraz między ludźmi, przyrodą i miejscem, w którym żyją. Ponadto należy wspierać uczniów i angażować ich w promowanie odpowiedzialnego stylu życia oraz zachęcać do udziału w decyzjach i działaniach na rzecz środowiska, co pozwoli im rozwinąć postawę troski o nie. Edukacja przyrodnicza wymaga dostępu uczniów do różnorodnych środków dydaktycznych umożliwiających prowadzenie działalności badawczej, jak lupy, mikroskopy, podstawowe szkło laboratoryjne, mapy, globusy, kompasy, termometry, wagi i inne.\nW przypadku edukacji społecznej istotne jest stworzenie przestrzeni edukacyjnej, która pozwala uczniom na doświadczanie, współdziałanie, refleksję, dialog oraz rozwijanie samoświadomości i odpowiedzialności za siebie i innych, a także umożliwienie uczniom partycypacji w działaniach społecznych i obywatelskich podejmowanych na terenie szkoły oraz poza nią. Nauczyciel stwarza sytuacje dydaktyczne sprzyjające rozwojowi emocjonalnemu i społecznemu uczniów z wykorzystaniem metod aktywizujących, w tym dramy, storytelling, debaty, kręgów komunikacyjnych, projektów edukacyjnych. Uczniowie możliwie często powinni pracować w parach i większych zespołach. Kluczowe jest wdrażanie dzieci do wyrażania opinii, stawiania pytań, dokonywania wyborów oraz podejmowania decyzji w bezpiecznym i wspierającym środowisku. Ważnym elementem jest włączanie strategii edukacyjnych służących rozpoznawaniu i nazywaniu emocji, trenowaniu uważności, regulowaniu napięcia oraz wspieraniu uczniów w sytuacjach społecznych, w tym konfliktowych. Nauczyciel modeluje postawy oparte na empatii, otwartości i szacunku, również przez dawanie własnego przykładu.\nSzkoła zapewnia:\n1) przestrzeń sprzyjającą pracy zespołowej, rozmowie i wspólnym działaniom (np. strefy do pracy w grupach, miejsce do pracy w kręgu, do odpoczynku i wyciszenia);\n2) możliwość korzystania z materiałów dydaktycznych wspomagających rozwój kompetencji osobistych, społecznych i obywatelskich (np. plansz do komunikacji, scenariuszy sytuacyjnych, mapy, globusu);\n3) czas w planie dnia umożliwiający realizację zajęć w formie cyklicznych spotkań klasowych, rozmów, projektów społecznych oraz aktywności integracyjnych;\n4) współpracę z rodzicami, pedagogiem szkolnym, psychologiem i wychowawcami świetlicy tak, aby działania na rzecz rozwoju osobistego i społecznego uczniów były spójne i systemowe.\nEdukacja artystyczna odgrywa istotną rolę w całościowym rozwoju dziecka, wspierając jego wrażliwość estetyczną, ekspresję emocji i kreatywność, dlatego powinna odbywać się w atmosferze radości tworzenia, poczucia bezpieczeństwa oraz wzajemnego szacunku. Nauczyciel stosuje zróżnicowane metody pracy, angażujące zmysły, emocje i ruch dziecka, oparte na naturalnej ciekawości, zabawie, eksperymentowaniu i współdziałaniu. Szczególnie ważne jest wspieranie samodzielności dzieci w podejmowaniu decyzji twórczych i refleksji nad efektami własnej aktywności. Proces jest w tym wypadku równie ważny jak ostateczne efekty pracy. Edukacja artystyczna powinna być elastyczna, uwzględniać indywidualne potrzeby dzieci i wspierać ich rozwój społeczny, kulturowy i emocjonalny, także przez kontakt ze sztuką i kulturą w różnorodnych formach.\nSzkoła zapewnia odpowiednią przestrzeń i wyposażenie (np. materiały plastyczne, instrumenty muzyczne, rekwizyty teatralne) umożliwiające swobodną ekspresję indywidualną i zespołową.\nZajęcia z edukacji technicznej i informatycznej powinny być prowadzone w sposób praktyczny, funkcjonalny i dostosowany do możliwości percepcyjnych i motorycznych uczniów. Istotne jest, aby uczniowie mieli możliwość działania (indywidualnego lub grupowego) w ramach konkretnych zadań i problemów do rozwiązania. Nauczyciel organizuje pracę uczniów tak, aby umożliwić im wykonywanie prostych czynności technicznych, w tym składanie, łączenie, planowanie, konstruowanie przedmiotów użytkowych, a także korzystanie z urządzeń cyfrowych w sposób bezpieczny i świadomy. Ważne jest wykorzystywanie prostych narzędzi, materiałów oraz sprzętu komputerowego i oprogramowania edukacyjnego. W procesie nauczania ważne jest stopniowe wprowadzanie uczniów w świat technologii i informatyki, z uwzględnieniem podstawowych pojęć, zasad działania urządzeń oraz możliwości ich zastosowania w życiu codziennym. Zadania powinny wspierać rozwój logicznego myślenia, orientacji przestrzennej, planowania działań oraz rozumienia relacji przyczynowo-skutkowych. Organizacja zajęć technicznych i informatycznych ma sprzyjać nie tylko pracy indywidualnej, ale także rozwijaniu współpracy w parach i grupach.\nWychowanie fizyczne jest oparte na koncepcji alfabetu ruchowego, która zakłada rozwijanie czterech powiązanych obszarów: kompetencji fizycznych, motywacji i pewności siebie, wiedzy oraz zrozumienia w zakresie aktywności fizycznej i zdrowia oraz nawyków codziennego uczestnictwa w aktywności fizycznej. W ramach kompetencji fizycznych kluczowe jest rozwijanie podstawowych umiejętności ruchowych, które stanowią fundament dla opanowywania bardziej złożonych form aktywności fizycznej, podnoszenia sprawności fizycznej oraz przygotowania do regularnego podejmowania aktywności fizycznej przez całe życie. Wychowanie fizyczne opiera się na zaspokojeniu jednej z podstawowych potrzeb dzieci, jaką jest ruch. Dla zapewnienia zdrowego rozwoju zajęcia ruchowe odbywają się każdego dnia jako element edukacji zintegrowanej. Ważną funkcję pełnią w niej zabawy ruchowe i gry zespołowe oraz ćwiczenia kształtujące nawyki utrzymania prawidłowej postawy ciała w różnych pozycjach.\nTak często, jak to możliwe, zajęcia ruchowe są realizowane w plenerze (np. w ogrodzie lub na boisku szkolnym). Wskazane jest również, aby co najmniej jedna godzina zajęć wychowania fizycznego w tygodniu odbywała się w sali gimnastycznej z dostępem do sprzętu sportowego. Ze względu na potrzeby psychomotoryczne uczniów klas I–III elementy krótkich rozgrzewek czy zabaw ruchowych wplatane są również między pozostałe zajęcia, bez ograniczenia się tylko do zajęć wychowania fizycznego.\nW ramach zajęć wychowania fizycznego realizuje się treści nauczania związane z diagnozowaniem i interpretowaniem rozwoju fizycznego i sprawności fizycznej uczniów. W każdym roku szkolnym w okresie od lutego do kwietnia nauczyciel przeprowadza odpowiednie testy sprawnościowe, które obejmują:\n1) bieg wahadłowy 10 razy po 5 metrów – służący pomiarowi zdolności szybkościowo-siłowo-koordynacyjnych;\n2) 20-metrowy wytrzymałościowy bieg wahadłowy wykonywany według Europejskiego Testu Sprawności Fizycznej – Eurofit opracowanego przez Radę Europy – służący pomiarowi zdolności wytrzymałościowych w biegu;\n3) podpór leżąc przodem na przedramionach (deska) – służący pomiarowi zdolności siłowo-wytrzymałościowych całego ciała;\n4) skok w dal z miejsca – służący pomiarowi skoczności i siły.\nZwraca się uwagę na rozróżnienie pojęć diagnozowania i oceniania. Pomiary sprawności fizycznej powinny być wykorzystywane wyłącznie do wskazania mocnych i słabych stron sprawności fizycznej ucznia w celu planowania dalszego jej rozwoju.\nPodczas zajęć z etyki uczniowie uczestniczą w rozmowach lub wykonują ćwiczenia, w tym interaktywne oraz oparte na przekładzie intersemiotycznym, służące ocenie i analizie intencji, działań i postaw zarówno postaci realnych, jak i bohaterów tekstów kultury.\nSzkoła i nauczyciele edukacji wczesnoszkolnej podejmują działania wspierające zaangażowanie rodziców i społeczności lokalnej w proces edukacyjny, co sprzyja wzmacnianiu poczucia przynależności uczniów do wspólnoty, ich partycypacji w działaniach społecznych oraz tworzeniu spójnego, bezpiecznego i wspierającego środowiska rozwojowego. W szczególności zaleca się:\n1) systematyczne budowanie partnerskich relacji z rodzicami, opartych na wzajemnym zaufaniu, szacunku i otwartości;\n2) tworzenie przestrzeni do regularnej i merytorycznej komunikacji z rodzicami na temat rozwoju, potrzeb i sukcesów dziecka, a także na temat programu pracy szkoły, form i metod kształcenia i wychowania;\n3) uwzględnianie perspektywy i wiedzy rodziców o dziecku przy planowaniu i dostosowywaniu procesu dydaktyczno-wychowawczego, szczególnie w przypadku dzieci o zróżnicowanych potrzebach edukacyjnych.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "50 wymagań szczegółowych (łącznie z podpunktami), 8 celów ogólnych. Cele ogólne (1–8) i „Warunki i sposób realizacji” są wspólne dla edukacji wczesnoszkolnej i powtórzone w każdym obszarze; wspólna część o doświadczeniach edukacyjnych dołączona jako sekcja „DE”. Kody zachowują numer obszaru z rozporządzenia (6)."
+  }
+}

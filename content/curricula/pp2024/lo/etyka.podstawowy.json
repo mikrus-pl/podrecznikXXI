@@ -1,0 +1,495 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "etyka",
+  "subjectName": "Etyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "372–378"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Tożsamość, podmiotowość i rozwój moralny",
+      "text": "1. Rozwijanie wrażliwości moralnej. 2. Identyfikowanie i rozumienie wartości, norm oraz postaw moralnych związanych z różnymi dziedzinami życia indywidualnego i społecznego. 3. Rozwijanie postawy szacunku wobec każdego człowieka. 4. Rozwijanie postawy odpowiedzialności za siebie oraz swoje społeczne i przyrodnicze otoczenie. 5. Rozwijanie umiejętności krytycznego myślenia. 6. Identyfikowanie i analizowanie problemów oraz dylematów moralnych. 7. Tworzenie aksjologiczno-moralnego komponentu własnego światopoglądu. 8. Rozwijanie postaw społecznych, obywatelskich i patriotycznych."
+    },
+    {
+      "code": "II",
+      "title": "Wiedza o etyce",
+      "text": "1. Rozumienie specyfiki refleksji etycznej. 2. Znajomość głównych pojęć, problemów, sporów, stanowisk i wybranych koncepcji w etyce."
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi",
+      "text": "1. Formułowanie pytań dotyczących sfery aksjologiczno-moralnej. 2. Formułowanie sądów wartościujących oraz ich uzasadnianie. 3. Doskonalenie umiejętności uczestniczenia w dialogu i umiejętności dyskutowania o zagadnieniach moralnych."
+    },
+    {
+      "code": "IV",
+      "title": "Samokształcenie",
+      "text": "1. Rozwijanie umiejętności samodzielnego poszukiwania i wartościowania informacji oraz odpowiedzialnego korzystania z wiedzy. 2. Kształcenie umiejętności uczenia się. 3. Rozwijanie samoświadomości moralnej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Elementy etyki ogólnej",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Podstawy etyki. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "wie i wyjaśnia, czym jest etyka;"
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "charakteryzuje główne typy refleksji etycznej: etyka opisowa, etyka normatywna, etyka ogólna, etyka szczegółowa (etyka praktyczna), metaetyka;"
+            },
+            {
+              "code": "I.1.3",
+              "label": "3)",
+              "text": "analizuje i wyjaśnia relacje między etyką, moralnością, obyczajami, prawem i religią;"
+            },
+            {
+              "code": "I.1.4",
+              "label": "4)",
+              "text": "objaśnia pojęcia: dobro i zło, wartość, godność, prawda, wolność, odpowiedzialność oraz rozważa rolę tych pojęć w etyce;"
+            },
+            {
+              "code": "I.1.5",
+              "label": "5)",
+              "text": "wyjaśnia pojęcie normy moralnej oraz przedstawia genezę norm moralnych;"
+            },
+            {
+              "code": "I.1.6",
+              "label": "6)",
+              "text": "zna i objaśnia klasyczną koncepcję osoby;"
+            },
+            {
+              "code": "I.1.7",
+              "label": "7)",
+              "text": "charakteryzuje wybrane filozoficzne koncepcje człowieka oraz wyjaśnia zależności między rozstrzygnięciami antropologicznymi a etycznymi;"
+            },
+            {
+              "code": "I.1.8",
+              "label": "8)",
+              "text": "definiuje odpowiednie terminy, rekonstruuje argumenty i zajmuje określone stanowisko w sporze absolutyzmu z relatywizmem etycznym;"
+            },
+            {
+              "code": "I.1.9",
+              "label": "9)",
+              "text": "charakteryzuje główne typy refleksji etycznej i stosuje wybrane teorie etyczne do analizy szczegółowych zagadnień moralnych:",
+              "items": [
+                {
+                  "code": "I.1.9.a",
+                  "label": "a)",
+                  "text": "etyka aretologiczna (np. etyka Arystotelesa, współczesna etyka cnót),"
+                },
+                {
+                  "code": "I.1.9.b",
+                  "label": "b)",
+                  "text": "etyka deontologiczna (np. etyka prawa naturalnego, etyka Immanuela Kanta),"
+                },
+                {
+                  "code": "I.1.9.c",
+                  "label": "c)",
+                  "text": "etyka konsekwencjalistyczna (np. utylitaryzm)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Analiza ludzkiego działania w aspekcie moralnym. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "identyfikuje główne elementy struktury ludzkiego działania: podmiot (sprawca), adresat, przedmiot (wewnętrzna treść), motyw, intencja, skutki, okoliczności;"
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "rozpoznaje i nazywa podstawowe emocje oraz uczucia; posługuje się nazwami emocji i uczuć do charakteryzowania przeżyć własnych oraz przeżyć innych osób – rzeczywistych i fikcyjnych;"
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "zna i wyjaśnia pojęcia sprawstwa i zaniechania, opisuje i wyjaśnia zjawisko trafu moralnego;"
+            },
+            {
+              "code": "I.2.4",
+              "label": "4)",
+              "text": "zna różne kryteria moralnego wartościowania i posługuje się nimi przy wyznaczaniu moralnej wartości czynów;"
+            },
+            {
+              "code": "I.2.5",
+              "label": "5)",
+              "text": "zna, objaśnia i stosuje główne kategorie deontyczne: działania nakazane, zakazane, dozwolone, chwalebne (supererogacyjne);"
+            },
+            {
+              "code": "I.2.6",
+              "label": "6)",
+              "text": "zna, objaśnia i stosuje główne kategorie aretyczne: cnota, wada, charakter, wzór osobowy;"
+            },
+            {
+              "code": "I.2.7",
+              "label": "7)",
+              "text": "charakteryzuje roztropność jako zdolność usprawniającą podmiot do podejmowania trafnych decyzji; rozwija cnotę roztropności;"
+            },
+            {
+              "code": "I.2.8",
+              "label": "8)",
+              "text": "zna i wyjaśnia klasyczną koncepcję sumienia, kształtuje sumienie;"
+            },
+            {
+              "code": "I.2.9",
+              "label": "9)",
+              "text": "wykorzystuje pojęcia dyskursu etycznego do analizowania przeżyć, działań i postaw bohaterów powieści, opowiadań, filmów, spektakli teatralnych, gier komputerowych."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Wybrane zagadnienia etyki szczegółowej (praktycznej, stosowanej, zawodowej)",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Etyka życia osobistego (indywidualnego). Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "identyfikuje i analizuje problem sensu życia w kontekście klasycznego pytania etycznego „jak należy żyć?”;"
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "identyfikuje i analizuje problem szczęścia, rozważa relację szczęścia do moralności;"
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "identyfikuje i analizuje moralne aspekty przyjaźni, charakteryzuje przyjaźń jako relację międzyosobową, ocenia wartość przyjaźni;"
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "identyfikuje i analizuje moralne aspekty miłości, charakteryzuje miłość jako relację międzyosobową, rozważa relację miłości do moralności;"
+            },
+            {
+              "code": "II.1.5",
+              "label": "5)",
+              "text": "identyfikuje i analizuje moralne aspekty ludzkiej seksualności, rozpoznaje biologiczne, psychiczne, społeczne i kulturowe uwarunkowania ludzkiej seksualności, formułuje ocenę moralną różnych zachowań seksualnych;"
+            },
+            {
+              "code": "II.1.6",
+              "label": "6)",
+              "text": "podaje przykłady działań, które są wyrazem troski o własne zdrowie i życie; wyjaśnia, dlaczego należy odnosić się z szacunkiem do własnego ciała;"
+            },
+            {
+              "code": "II.1.7",
+              "label": "7)",
+              "text": "analizuje problem stosowania środków psychoaktywnych i formułuje ocenę moralną dotyczącą tego typu działań (m.in. na przykładzie skutków ich stosowania przez uczestników ruchu drogowego);"
+            },
+            {
+              "code": "II.1.8",
+              "label": "8)",
+              "text": "identyfikuje i analizuje moralne aspekty życia rodzinnego, zna i porównuje różne historyczne i kulturowe modele rodziny, wyjaśnia znaczenie relacji rodzinnych w kontekście rozwoju moralnego człowieka, ocenia wartość rodziny;"
+            },
+            {
+              "code": "II.1.9",
+              "label": "9)",
+              "text": "wyjaśnia, dlaczego człowiekowi należy okazywać szacunek; kształtuje postawę szacunku wobec każdego człowieka;"
+            },
+            {
+              "code": "II.1.10",
+              "label": "10)",
+              "text": "wyjaśnia, na czym polega autonomia człowieka, podaje przykłady postaw autonomicznych i nieautonomicznych;"
+            },
+            {
+              "code": "II.1.11",
+              "label": "11)",
+              "text": "analizuje fenomen śmierci, rozpoznaje biologiczne, psychiczne, społeczno-kulturowe aspekty śmierci i umierania."
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Bioetyka. Uczeń identyfikuje i rozważa problemy moralne związane z:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "początkiem ludzkiego życia (np. sztuczne zapłodnienie, aborcja);"
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "trwaniem i rozwojem ludzkiego życia (np. transplantacje, inżynieria genetyczna – klonowanie);"
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "końcem ludzkiego życia (np. uporczywa terapia, opieka paliatywna, eutanazja, samobójstwo)."
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Etyka społeczna i polityczna. Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "charakteryzuje relację polityka – moralność;"
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "rozważa zagadnienie relacji jednostka – społeczeństwo w kontekście sporu między indywidualizmem a kolektywizmem;"
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "rozważa zagadnienie naczelnych wartości w życiu społecznym w kontekście sporu między liberalizmem kulturowym a konserwatyzmem;"
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "rozważa relację między prawem a moralnością w kontekście sporu między teorią prawa naturalnego a pozytywizmem prawniczym;"
+            },
+            {
+              "code": "II.3.5",
+              "label": "5)",
+              "text": "wyjaśnia pojęcie dobra wspólnego oraz podaje jego przykłady; angażuje się w realizację dobra wspólnego;"
+            },
+            {
+              "code": "II.3.6",
+              "label": "6)",
+              "text": "wyjaśnia znaczenie zasady solidaryzmu i kształtuje postawę solidarności;"
+            },
+            {
+              "code": "II.3.7",
+              "label": "7)",
+              "text": "wyjaśnia pojęcie sprawiedliwości; kształtuje cnotę sprawiedliwości;"
+            },
+            {
+              "code": "II.3.8",
+              "label": "8)",
+              "text": "zna i analizuje pojęcie tolerancji, rozważa zagadnienie granic tolerancji, kształtuje postawę otwartości i tolerancji;"
+            },
+            {
+              "code": "II.3.9",
+              "label": "9)",
+              "text": "wyjaśnia pojęcie praw człowieka, analizuje wybrane artykuły Powszechnej Deklaracji Praw Człowieka, wskazuje przykłady łamania praw człowieka oraz rozważa różne sposoby ich ochrony;"
+            },
+            {
+              "code": "II.3.10",
+              "label": "10)",
+              "text": "identyfikuje źródła totalitaryzmu i rozważa jego moralne aspekty;"
+            },
+            {
+              "code": "II.3.11",
+              "label": "11)",
+              "text": "rozważa zalety i ograniczenia demokracji;"
+            },
+            {
+              "code": "II.3.12",
+              "label": "12)",
+              "text": "rozważa znaczenie prawdy w życiu społecznym i politycznym; kształtuje postawę uczciwości;"
+            },
+            {
+              "code": "II.3.13",
+              "label": "13)",
+              "text": "rozpoznaje różne przejawy kłamstwa, zna społeczne skutki kłamstwa i dokonuje moralnej oceny kłamstwa;"
+            },
+            {
+              "code": "II.3.14",
+              "label": "14)",
+              "text": "identyfikuje i analizuje problemy moralne dotyczące kwestii wolności słowa i jej granic;"
+            },
+            {
+              "code": "II.3.15",
+              "label": "15)",
+              "text": "analizuje problem relacji między sztuką a moralnością, rozważa zagadnienie wolności artystycznej i jej granic;"
+            },
+            {
+              "code": "II.3.16",
+              "label": "16)",
+              "text": "rozważa kwestię różnorodności kulturowej Europy i świata, wartościowania kultur i dialogu międzykulturowego, identyfikuje i analizuje problemy moralne dotyczące kwestii imigrantów i uchodźców;"
+            },
+            {
+              "code": "II.3.17",
+              "label": "17)",
+              "text": "rozważa moralne aspekty wojny i pokoju, przedstawia koncepcję wojny sprawiedliwej, rekonstruuje stanowisko pacyfizmu, rozważa zjawisko terroryzmu i formułuje jego ocenę moralną;"
+            },
+            {
+              "code": "II.3.18",
+              "label": "18)",
+              "text": "wyjaśnia pojęcie kary kryminalnej, zna główne koncepcje kary kryminalnej, rozważa kwestię uzasadnienia stosowania kary kryminalnej; rozważa argumenty za karą śmierci i przeciw niej, formułuje ocenę moralną kary śmierci."
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Etyka a nauka i technika. Uczeń:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "podaje przykłady właściwego i niewłaściwego wykorzystywania nowych technologii, w szczególności technologii informatycznych;"
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "jest świadomy, że postęp cywilizacyjny dokonuje się dzięki wiedzy; wyjaśnia, dlaczego wiedza jest dobrem (wartością);"
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "identyfikuje i analizuje wybrane problemy moralne związane z postępem naukowotechnicznym (np. problem ochrony prywatności, ochrony praw autorskich i cyberprzemocy, rozwój sztucznej inteligencji, transhumanizm)."
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Etyka środowiskowa. Uczeń:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "określa, czym jest bioróżnorodność, uzasadnia potrzebę ochrony bioróżnorodności;"
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "rozważa zagadnienie moralnego statusu zwierząt;"
+            },
+            {
+              "code": "II.5.3",
+              "label": "3)",
+              "text": "formułuje argumenty na rzecz ochrony przyrody, angażuje się w działania na rzecz ochrony środowiska."
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Etyki zawodowe. Uczeń:",
+          "items": [
+            {
+              "code": "II.6.1",
+              "label": "1)",
+              "text": "wyjaśnia związek między uczeniem się a wykonywaną pracą; wyjaśnia znaczenie pracy zarobkowej;"
+            },
+            {
+              "code": "II.6.2",
+              "label": "2)",
+              "text": "zna główne zasady etyk zawodowych i stosuje je do analizy szczegółowych zagadnień z zakresu wybranych etyk zawodowych (np. etyki dziennikarskiej, etyki lekarskiej, etyki menedżerskiej, etyki nauczycielskiej, etyki pracownika PR, etyki prawniczej);"
+            },
+            {
+              "code": "II.6.3",
+              "label": "3)",
+              "text": "w analizie wybranych zagadnień z zakresu etyk zawodowych wykorzystuje zapisy stosownych kodeksów etycznych;"
+            },
+            {
+              "code": "II.6.4",
+              "label": "4)",
+              "text": "rozważa zalety i wady kodeksów etycznych;"
+            },
+            {
+              "code": "II.6.5",
+              "label": "5)",
+              "text": "tworzy kodeks etyczny klasy (szkoły);"
+            },
+            {
+              "code": "II.6.6",
+              "label": "6)",
+              "text": "objaśnia, czym jest społeczna odpowiedzialność biznesu."
+            },
+            {
+              "code": "II.6.G1",
+              "label": null,
+              "text": "Lista lektur zalecanych do wykorzystania przy omawianiu wybranych zagadnień etycznych:",
+              "items": [
+                {
+                  "code": "II.6.G1.1",
+                  "label": "1)",
+                  "text": "Arystoteles, Etyka nikomachejska (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.2",
+                  "label": "2)",
+                  "text": "Epikur, List do Menoikeusa (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.3",
+                  "label": "3)",
+                  "text": "Roman Ingarden, Książeczka o człowieku (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.4",
+                  "label": "4)",
+                  "text": "Immanuel Kant, Uzasadnienie metafizyki moralności (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.5",
+                  "label": "5)",
+                  "text": "Tadeusz Kotarbiński, Medytacje o życiu godziwym (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.6",
+                  "label": "6)",
+                  "text": "John Stuart Mill, Utylitaryzm (fragmenty), O wolności (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.7",
+                  "label": "7)",
+                  "text": "Karol Wojtyła, Miłość i odpowiedzialność (fragmenty);"
+                },
+                {
+                  "code": "II.6.G1.8",
+                  "label": "8)",
+                  "text": "św. Tomasz z Akwinu, Suma teologiczna (fragmenty)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa w zakresie przedmiotu etyka opiera się na określonych założeniach dotyczących warunków (podmiotowych, przedmiotowych i organizacyjnych) oraz sposobu jej realizacji.\nZakłada się, że uczestnicy zajęć z etyki będą zmagali się z typowymi zadaniami rozwojowymi okresu dorastania, takimi jak: psychiczne usamodzielnianie się wobec rodziców i innych dorosłych, interioryzowanie określonych wartości, zasad, wzorców, wypracowywanie satysfakcjonujących relacji z innymi (przede wszystkim z rówieśnikami), przygotowanie się do wyboru i pełnienia doniosłych ról społecznych (partnerskich, małżeńskich, rodzicielskich, zawodowych, obywatelskich). Warto mieć na uwadze, że zazwyczaj z tego typu zadaniami idą w parze takie postawy, przeżycia i zachowania, jak: niepewność, kontestacja, zmienność emocjonalna i poznawcza, krytycyzm, ciekawość, skłonność do poszukiwań i eksperymentowania. Mając na uwadze podmiotowe warunki realizacji podstawy programowej w zakresie przedmiotu etyka, można uznać, iż lekcje etyki mają dopomóc uczniowi w jego samoidentyfikacji jako podmiotu moralnego i stymulować jego rozwój moralny na poziomie kognitywno-afektywnym i behawioralnym. Ważnym zadaniem nauczyciela jest stworzenie takich warunków na lekcjach etyki, aby uczniowie mogli uświadomić sobie różne aspekty podmiotowości, aby mogli swobodnie wyrażać swoje przekonania, konfrontować je z przekonaniami innych i uczestniczyć we wspólnym, krytycznym i odpowiedzialnym analizowaniu zachowań, postaw i poglądów własnych oraz innych osób – rzeczywistych i fikcyjnych.\nPodstawa programowa w zakresie przedmiotu etyka obejmuje wybrane zagadnienia szczegółowe z zakresu szeroko rozumianej etyki praktycznej. Koncentruje się ona na zarysowaniu spektrum problematyki moralnej podejmowanej w różnych typach refleksji etycznej – bardziej rozbudowana lista zagadnień szczegółowych dotyczy problematyki społeczno-politycznej, ze względu na potrzebę rozwijania kompetencji społecznych i obywatelskich jako tzw. kompetencji kluczowych oraz z zakresu etyki życia osobistego, ze względu na opisane już warunki podmiotowe podstawy programowej w zakresie przedmiotu etyka.\nWażne jest ponadto, aby w ramach edukacji etycznej uczniowie wykorzystywali nowoczesne technologie informatyczno-komunikacyjne, respektując prawo autorskie i zasady bezpieczeństwa w sieci. W szczególności stałym komponentem metodycznym edukacji etycznej powinna być racjonalna, respektująca wymogi logiki i etyki dyskusja. Stałą praktyką dydaktyczną powinno być również odwoływanie się do różnorodnych codziennych doświadczeń uczestników zajęć oraz do różnych tekstów kultury.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Wymiar godzin religii/etyki wg odrębnych przepisów (rozp. w sprawie organizacji nauki religii)."
+  }
+}

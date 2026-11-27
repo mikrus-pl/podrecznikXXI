@@ -1,0 +1,1373 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "fizyka",
+  "subjectName": "Fizyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "311–325"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Wykorzystanie pojęć i wielkości fizycznych do opisu zjawisk oraz wskazywanie ich przykładów w otaczającej rzeczywistości",
+      "text": "Wykorzystanie pojęć i wielkości fizycznych do opisu zjawisk oraz wskazywanie ich przykładów w otaczającej rzeczywistości."
+    },
+    {
+      "code": "II",
+      "title": "Rozwiązywanie problemów z wykorzystaniem praw i zależności fizycznych",
+      "text": "Rozwiązywanie problemów z wykorzystaniem praw i zależności fizycznych."
+    },
+    {
+      "code": "III",
+      "title": "Planowanie i przeprowadzanie obserwacji oraz doświadczeń i wnioskowanie na podstawie ich wyników",
+      "text": "Planowanie i przeprowadzanie obserwacji oraz doświadczeń i wnioskowanie na podstawie ich wyników."
+    },
+    {
+      "code": "IV",
+      "title": "Posługiwanie się informacjami pochodzącymi z analizy materiałów źródłowych, w tym tekstów popularnonaukowych i źródeł internetowych, oraz ocenianie wiarygodności źródeł",
+      "text": "Posługiwanie się informacjami pochodzącymi z analizy materiałów źródłowych, w tym tekstów popularnonaukowych i źródeł internetowych, oraz ocenianie wiarygodności źródeł."
+    },
+    {
+      "code": "V",
+      "title": "Budowanie modeli fizycznych i matematycznych do opisu zjawisk oraz ilustracji praw i zależności fizycznych",
+      "text": "Budowanie modeli fizycznych i matematycznych do opisu zjawisk oraz ilustracji praw i zależności fizycznych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Wymagania przekrojowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "przedstawia jednostki wielkości fizycznych, wyraża je poprzez jednostki podstawowe; przelicza wielokrotności i podwielokrotności;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "posługuje się materiałami pomocniczymi, w tym tablicami fizycznymi i chemicznymi oraz kartą wybranych wzorów i stałych fizykochemicznych;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "prowadzi obliczenia szacunkowe i poddaje analizie otrzymany wynik;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "przeprowadza obliczenia liczbowe, posługując się kalkulatorem;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozróżnia wielkości wektorowe i skalarne, wykonuje graficznie działania na wektorach (dodawanie, odejmowanie, mnożenie przez liczbę, rozkładanie na składowe);",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "tworzy teksty, tabele, diagramy lub wykresy, rysunki schematyczne lub blokowe dla zilustrowania zjawisk bądź problemu; właściwie skaluje, oznacza i dobiera zakresy osi;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wyodrębnia z tekstów, tabel, diagramów lub wykresów, rysunków schematycznych lub blokowych informacje kluczowe dla opisywanego zjawiska bądź problemu; przedstawia te informacje w różnych postaciach;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "rozpoznaje zależność rosnącą bądź malejącą na podstawie danych z tabeli lub na podstawie wykresu; rozpoznaje proporcjonalność prostą na podstawie wykresu;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "dopasowuje prostą do danych przedstawionych w postaci wykresu; interpretuje nachylenie tej prostej i punkty przecięcia z osiami;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "przeprowadza wybrane obserwacje, pomiary i doświadczenia na podstawie ich opisów; planuje i modyfikuje ich przebieg; formułuje hipotezę i prezentuje kroki niezbędne do jej weryfikacji;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "opisuje przebieg doświadczenia lub pokazu; wyróżnia kluczowe kroki i sposób postępowania oraz wskazuje rolę użytych przyrządów i uwzględnia ich rozdzielczość;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "przestrzega zasad bezpieczeństwa podczas wykonywania obserwacji, pomiarów i doświadczeń;",
+          "items": []
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "wyznacza średnią z kilku pomiarów jako końcowy wynik pomiaru powtarzanego;",
+          "items": []
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "posługuje się pojęciem niepewności pomiaru wielkości prostych; zapisuje wynik pomiaru wraz z jego jednostką oraz z uwzględnieniem informacji o niepewności; uwzględnia niepewności przy sporządzaniu wykresów;",
+          "items": []
+        },
+        {
+          "code": "I.15",
+          "label": "15)",
+          "text": "przeprowadza obliczenia i zapisuje wynik zaokrąglony do zadanej liczby cyfr znaczących;",
+          "items": []
+        },
+        {
+          "code": "I.16",
+          "label": "16)",
+          "text": "⁶⁾ przedstawia wybrane informacje z historii odkryć kluczowych dla rozwoju fizyki;",
+          "items": []
+        },
+        {
+          "code": "I.17",
+          "label": "17)",
+          "text": "przedstawia własnymi słowami główne tezy tekstu popularnonaukowego z dziedziny fizyki lub astronomii;",
+          "items": []
+        },
+        {
+          "code": "I.18",
+          "label": "18)",
+          "text": "wyodrębnia zjawisko z kontekstu, nazywa je oraz wskazuje czynniki istotne i nieistotne dla jego przebiegu;",
+          "items": []
+        },
+        {
+          "code": "I.19",
+          "label": "19)",
+          "text": "tworzy modele fizyczne lub matematyczne wybranych zjawisk i opisuje ich założenia; ilustruje prawa i zależności fizyczne z wykorzystaniem tych założeń.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Mechanika",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "opisuje ruch względem różnych układów odniesienia;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozróżnia pojęcia położenie, tor i droga;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "opisuje ruchy postępowe, posługując się wielkościami wektorowymi: przemieszczeniem, prędkością i przyspieszeniem wraz z ich jednostkami;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "opisuje ruchy prostoliniowe jednostajne i jednostajnie zmienne, posługując się zależnościami położenia, wartości prędkości i przyspieszenia oraz drogi od czasu;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "sporządza i interpretuje wykresy zależności parametrów ruchu od czasu;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "wyznacza położenie, wartość prędkości, wartość przyspieszenia i drogę w ruchu jednostajnym i jednostajnie zmiennym na podstawie danych zawartych w postaci tabel i wykresów;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "opisuje ruchy złożone jako sumę ruchów prostych; analizuje rzut poziomy jako przykład ruchu dwuwymiarowego;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "opisuje ruch jednostajny po okręgu, posługując się pojęciami: okresu, częstotliwości, prędkości liniowej oraz przemieszczenia kątowego, prędkości kątowej i przyspieszenia dośrodkowego wraz z ich jednostkami;",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "stosuje do obliczeń związki między promieniem okręgu, prędkością kątową, prędkością liniową oraz przyspieszeniem dośrodkowym;",
+          "items": []
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "⁶⁾ Wymaganie fakultatywne, w przypadku którego decyzję o jego zrealizowaniu oraz zakresie, w jakim będzie ono zrealizowane, podejmuje nauczyciel na podstawie oceny dostępnego czasu, umiejętności uczniów i ich zainteresowania danym zagadnieniem. Z takiego wymagania nie jest przeprowadzany egzamin maturalny.",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "identyfikuje siłę wypadkową działającą na ciało w ruchu jednostajnym po okręgu jako siłę dośrodkową;",
+          "items": []
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "opisuje ruch niejednostajny po okręgu;",
+          "items": []
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "wyznacza graficznie siłę wypadkową dla sił działających w dowolnych kierunkach na płaszczyźnie;",
+          "items": []
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "stosuje zasady dynamiki do opisu zachowania się ciał;",
+          "items": []
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "posługuje się pojęciem pędu i jego jednostką; interpretuje II zasadę dynamiki jako związek między zmianą pędu, siłą wypadkową i czasem działania tej siły wypadkowej;",
+          "items": []
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "wykorzystuje zasadę zachowania pędu do opisu zachowania się izolowanego układu ciał;",
+          "items": []
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "rozróżnia i analizuje zderzenia sprężyste i niesprężyste;",
+          "items": []
+        },
+        {
+          "code": "II.17",
+          "label": "17)",
+          "text": "opisuje opory ruchu (opory ośrodka, tarcie statyczne, tarcie kinetyczne); rozróżnia współczynniki tarcia kinetycznego oraz tarcia statycznego; omawia rolę tarcia na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "II.18",
+          "label": "18)",
+          "text": "rozróżnia układy inercjalne i nieinercjalne; omawia różnice między opisem ruchu ciał w układach inercjalnych i nieinercjalnych; posługuje się pojęciem siły bezwładności;",
+          "items": []
+        },
+        {
+          "code": "II.19",
+          "label": "19)",
+          "text": "stosuje zasadę równoważności układów inercjalnych (zasadę względności Galileusza);",
+          "items": []
+        },
+        {
+          "code": "II.20",
+          "label": "20)",
+          "text": "posługuje się pojęciami pracy mechanicznej, mocy, energii kinetycznej, energii potencjalnej wraz z ich jednostkami; wykorzystuje równość między pracą siły wypadkowej i zmianą energii kinetycznej oraz zasadę zachowania energii mechanicznej do obliczeń;",
+          "items": []
+        },
+        {
+          "code": "II.21",
+          "label": "21)",
+          "text": "posługuje się pojęciem sprawności urządzeń mechanicznych;",
+          "items": []
+        },
+        {
+          "code": "II.22",
+          "label": "22)",
+          "text": "interpretuje pole pod wykresem zależności siły od drogi i pole pod wykresem zależności mocy od czasu jako wykonaną pracę;",
+          "items": []
+        },
+        {
+          "code": "II.23",
+          "label": "23)",
+          "text": "opisuje ruch ciał na równi pochyłej;",
+          "items": []
+        },
+        {
+          "code": "II.24",
+          "label": "24)",
+          "text": "posługuje się pojęciem ciśnienia hydrostatycznego i stosuje je do obliczeń; analizuje równowagę cieczy w naczyniach połączonych;",
+          "items": []
+        },
+        {
+          "code": "II.25",
+          "label": "25)",
+          "text": "stosuje do obliczeń prawo Archimedesa i objaśnia warunki pływania ciał;",
+          "items": []
+        },
+        {
+          "code": "II.26",
+          "label": "26)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "II.26.a",
+              "label": "a)",
+              "text": "demonstruje zachowanie ciał w układach poruszających się z przyspieszeniem,",
+              "items": []
+            },
+            {
+              "code": "II.26.b",
+              "label": "b)",
+              "text": "bada zderzenia ciał oraz wyznacza masę lub prędkość jednego z ciał, korzystając z zasady zachowania pędu,",
+              "items": []
+            },
+            {
+              "code": "II.26.c",
+              "label": "c)",
+              "text": "jakościowo bada związek między siłą dośrodkową a masą, prędkością liniową i promieniem w ruchu jednostajnym po okręgu,",
+              "items": []
+            },
+            {
+              "code": "II.26.d",
+              "label": "d)",
+              "text": "wyznacza współczynnik tarcia statycznego na podstawie analizy zachowania się ciała na równi.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Mechanika bryły sztywnej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wyznacza położenie środka masy układu ciał;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "stosuje pojęcie bryły sztywnej; opisuje ruch obrotowy bryły sztywnej wokół osi;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "stosuje warunki statyki bryły sztywnej; posługuje się pojęciem momentu sił wraz z jednostką;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "stosuje zasady dynamiki dla ruchu obrotowego; posługuje się pojęciami przyspieszenia kątowego oraz momentu bezwładności jako wielkości zależnej od rozkładu mas, wraz z ich jednostkami;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "oblicza energię kinetyczną ruchu obrotowego bryły sztywnej dookoła nieruchomej osi przy zadanym momencie bezwładności względem tej osi; oblicza energię ruchu bryły sztywnej jako sumę energii kinetycznej ruchu postępowego środka masy i ruchu obrotowego wokół osi przechodzącej przez środek masy;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "posługuje się pojęciem momentu pędu punktu materialnego i bryły; stosuje do obliczeń związek między momentem pędu i prędkością kątową;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "stosuje zasadę zachowania momentu pędu;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "III.8.a",
+              "label": "a)",
+              "text": "demonstruje zasadę zachowania momentu pędu,",
+              "items": []
+            },
+            {
+              "code": "III.8.b",
+              "label": "b)",
+              "text": "bada ruch ciał o różnych momentach bezwładności.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Grawitacja i elementy astronomii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "posługuje się prawem powszechnego ciążenia do opisu oddziaływania grawitacyjnego; wskazuje siłę grawitacji jako przyczynę spadania ciał;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "stosuje do obliczeń związek między przyspieszeniem grawitacyjnym na powierzchni planety a jej masą i promieniem;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje jakościowo wpływ siły grawitacji Słońca na niejednostajny ruch planet po orbitach eliptycznych i siły grawitacji planet na ruch ich księżyców;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wskazuje siłę grawitacji jako siłę dośrodkową w ruchu po orbicie kołowej, oblicza wartość prędkości na orbicie kołowej o dowolnym promieniu; omawia ruch satelitów wokół Ziemi;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "interpretuje III prawo Keplera jako konsekwencję prawa powszechnego ciążenia; stosuje do obliczeń III prawo Keplera dla orbit kołowych i eliptycznych;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "interpretuje II prawo Keplera jako konsekwencję zasady zachowania momentu pędu;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "oblicza zmiany energii potencjalnej grawitacji i stosuje zasadę zachowania energii do ruchu pod wpływem siły grawitacji; posługuje się pojęciem drugiej prędkości kosmicznej (prędkości ucieczki);",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "opisuje stan nieważkości i stan przeciążenia oraz podaje warunki i przykłady jego występowania;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "opisuje budowę Układu Słonecznego; wskazuje Słońce jako jedną z wielu gwiazd w Galaktyce oraz Galaktykę jako jedną z wielu galaktyk we Wszechświecie; posługuje się pojęciami jednostki astronomicznej, roku świetlnego;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "opisuje Wielki Wybuch jako początek znanego nam Wszechświata; zna przybliżony wiek Wszechświata, opisuje rozszerzanie się Wszechświata (ucieczkę galaktyk); stosuje do obliczeń prawo Hubble’a jako proporcjonalność prostą między odległością względną dalekich galaktyk a ich prędkością względną.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Drgania",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "opisuje proporcjonalność siły sprężystości do wydłużenia; posługuje się pojęciem współczynnika sprężystości i jego jednostką;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "analizuje ruch pod wpływem siły sprężystości; posługuje się pojęciem ruchu harmonicznego; podaje przykłady takich ruchów;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "opisuje ruch harmoniczny, posługując się pojęciami wychylenia, amplitudy, częstości kołowej i przesunięcia fazowego; rozróżnia drgania o fazach zgodnych lub przeciwnych;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "analizuje zależności położenia, prędkości i przyspieszenia od czasu dla ciała w ruchu drgającym harmonicznym oraz interpretuje wykresy tych zależności;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "stosuje do obliczeń zależność okresu małych drgań wahadła matematycznego i ciężarka na sprężynie od ich parametrów;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "oblicza energię potencjalną sprężystości i uwzględnia ją w analizie przemian energii;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "omawia zjawisko rezonansu mechanicznego na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "V.8.a",
+              "label": "a)",
+              "text": "demonstruje niezależność okresu małych drgań wahadła od amplitudy,",
+              "items": []
+            },
+            {
+              "code": "V.8.b",
+              "label": "b)",
+              "text": "bada zależność okresu drgań od długości wahadła,",
+              "items": []
+            },
+            {
+              "code": "V.8.c",
+              "label": "c)",
+              "text": "bada zależność okresu drgań ciężarka od jego masy i od współczynnika sprężystości sprężyny,",
+              "items": []
+            },
+            {
+              "code": "V.8.d",
+              "label": "d)",
+              "text": "demonstruje zjawisko rezonansu mechanicznego,",
+              "items": []
+            },
+            {
+              "code": "V.8.e",
+              "label": "e)",
+              "text": "wyznacza wartość przyspieszenia ziemskiego za pomocą wahadła matematycznego.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Termodynamika",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "opisuje zjawisko rozszerzalności cieplnej: liniowej ciał stałych oraz objętościowej gazów i cieczy;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "rozróżnia przekaz energii w postaci ciepła między układami o różnych temperaturach i przekaz energii w formie pracy;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "posługuje się pojęciem energii wewnętrznej; analizuje pierwszą zasadę termodynamiki jako zasadę zachowania energii;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "opisuje przykłady współistnienia substancji w różnych fazach w stanie równowagi termodynamicznej;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "wykorzystuje pojęcie ciepła właściwego oraz ciepła przemiany fazowej w analizie bilansu cieplnego;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "opisuje skokową zmianę energii wewnętrznej w przemianach fazowych;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "wymienia szczególne własności wody i ich konsekwencje dla życia na Ziemi;",
+          "items": []
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "stosuje pierwszą zasadę termodynamiki do analizy przemian gazowych; rozróżnia przemiany: izotermiczną, izobaryczną, izochoryczną i adiabatyczną gazów;",
+          "items": []
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "posługuje się założeniami teorii kinetyczno-molekularnej gazu doskonałego;",
+          "items": []
+        },
+        {
+          "code": "VI.10",
+          "label": "10)",
+          "text": "opisuje związek między temperaturą w skali Kelvina a średnią energią ruchu cząsteczek i energią wewnętrzną gazu doskonałego;",
+          "items": []
+        },
+        {
+          "code": "VI.11",
+          "label": "11)",
+          "text": "analizuje wykresy przemian gazu doskonałego;",
+          "items": []
+        },
+        {
+          "code": "VI.12",
+          "label": "12)",
+          "text": "stosuje równanie gazu doskonałego (równanie Clapeyrona) do wyznaczenia parametrów gazu;",
+          "items": []
+        },
+        {
+          "code": "VI.13",
+          "label": "13)",
+          "text": "posługuje się pojęciem ciepła molowego gazu; interpretuje związek między ciepłem molowym przy stałym ciśnieniu a ciepłem molowym w stałej objętości dla gazu doskonałego;",
+          "items": []
+        },
+        {
+          "code": "VI.14",
+          "label": "14)",
+          "text": "analizuje przepływ energii w postaci ciepła i pracy mechanicznej w silnikach i pompach cieplnych;",
+          "items": []
+        },
+        {
+          "code": "VI.15",
+          "label": "15)",
+          "text": "analizuje przedstawione cykle termodynamiczne, oblicza sprawność silników cieplnych;",
+          "items": []
+        },
+        {
+          "code": "VI.16",
+          "label": "16)",
+          "text": "interpretuje drugą zasadę termodynamiki, podaje przykłady zjawisk odwracalnych i nieodwracalnych;",
+          "items": []
+        },
+        {
+          "code": "VI.17",
+          "label": "17)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "VI.17.a",
+              "label": "a)",
+              "text": "demonstruje rozszerzalność cieplną wybranych ciał stałych,",
+              "items": []
+            },
+            {
+              "code": "VI.17.b",
+              "label": "b)",
+              "text": "bada proces wyrównywania temperatury ciał i posługuje się bilansem cieplnym,",
+              "items": []
+            },
+            {
+              "code": "VI.17.c",
+              "label": "c)",
+              "text": "demonstruje stałość temperatury podczas przemiany fazowej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Elektrostatyka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "posługuje się zasadą zachowania ładunku;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "oblicza wartość siły wzajemnego oddziaływania ładunków, stosując prawo Coulomba;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "posługuje się wektorem natężenia pola elektrycznego wraz z jego jednostką; ilustruje graficznie pole elektryczne za pomocą linii pola; interpretuje zagęszczenie linii pola jako miarę natężenia pola; rozróżnia pole centralne i pole jednorodne;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "analizuje natężenie pola wytwarzanego przez układ ładunków punktowych i oblicza jego wartość;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "opisuje pole na zewnątrz sferycznie symetrycznego układu ładunków;",
+          "items": []
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "opisuje jakościowo rozkład ładunków w przewodnikach, zerowe natężenie pola elektrycznego wewnątrz przewodnika (klatka Faradaya), duże natężenie pola wokół ostrzy na powierzchni przewodnika;",
+          "items": []
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "analizuje ruch cząstek naładowanych w polu elektrycznym;",
+          "items": []
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "analizuje zmianę energii potencjalnej podczas ruchu ładunku w polu elektrycznym; posługuje się pojęciem napięcia między punktami w polu elektrycznym; posługuje się pojęciem potencjału pola i jego jednostką;",
+          "items": []
+        },
+        {
+          "code": "VII.9",
+          "label": "9)",
+          "text": "oblicza zmianę energii ładunku w polu centralnym i jednorodnym; stosuje związek między napięciem i natężeniem pola w jednorodnym polu elektrycznym;",
+          "items": []
+        },
+        {
+          "code": "VII.10",
+          "label": "10)",
+          "text": "opisuje kondensator jako układ dwóch przeciwnie naładowanych przewodników, między którymi istnieje napięcie elektryczne, oraz jako urządzenie magazynujące energię; opisuje ilościowo pole elektryczne wewnątrz kondensatora płaskiego;",
+          "items": []
+        },
+        {
+          "code": "VII.11",
+          "label": "11)",
+          "text": "⁶⁾ opisuje polaryzację dielektryków w polu elektrycznym zewnętrznym;",
+          "items": []
+        },
+        {
+          "code": "VII.12",
+          "label": "12)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "VII.12.a",
+              "label": "a)",
+              "text": "ilustruje pole elektryczne oraz układ linii pola wokół przewodnika,",
+              "items": []
+            },
+            {
+              "code": "VII.12.b",
+              "label": "b)",
+              "text": "demonstruje przekaz energii podczas rozładowania kondensatora (np. lampa błyskowa, przeskok iskry).",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Prąd elektryczny",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "opisuje przewodnictwo w metalach, elektrolitach i gazach;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "posługuje się pojęciami natężenia prądu elektrycznego, napięcia elektrycznego; oporu elektrycznego oraz mocy wraz z ich jednostkami;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "analizuje zależność oporu od wymiarów przewodnika, posługuje się pojęciem oporu właściwego materiału i jego jednostką;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "rozróżnia metale i półprzewodniki; omawia zależność oporu od temperatury dla metali i półprzewodników;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "stosuje do obliczeń proporcjonalność natężenia prądu stałego do napięcia dla przewodników (prawo Ohma);",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "analizuje charakterystykę prądowo-napięciową elementów obwodu (zgodną lub niezgodną z prawem Ohma);",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "posługuje się pojęciami oporu wewnętrznego i siły elektromotorycznej jako cechami źródła napięcia;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "stosuje do obliczeń związek mocy wydzielonej na oporniku (ciepła Joule’a-Lenza) z natężeniem prądu i oporem oraz napięciem i oporem;",
+          "items": []
+        },
+        {
+          "code": "VIII.9",
+          "label": "9)",
+          "text": "wykorzystuje dane znamionowe urządzeń elektrycznych do obliczeń;",
+          "items": []
+        },
+        {
+          "code": "VIII.10",
+          "label": "10)",
+          "text": "interpretuje I prawo Kirchhoffa jako przykład zasady zachowania ładunku;",
+          "items": []
+        },
+        {
+          "code": "VIII.11",
+          "label": "11)",
+          "text": "⁶⁾ opisuje sieć domową jako przykład obwodu rozgałęzionego; wyjaśnia funkcję bezpieczników różnicowych i przewodu uziemiającego;",
+          "items": []
+        },
+        {
+          "code": "VIII.12",
+          "label": "12)",
+          "text": "analizuje dodawanie i odejmowanie napięć w obwodzie, z uwzględnieniem źródeł i odbiorników energii (II prawo Kirchhoffa);",
+          "items": []
+        },
+        {
+          "code": "VIII.13",
+          "label": "13)",
+          "text": "posługuje się pojęciem oporu zastępczego; oblicza opór zastępczy układu oporników połączonych szeregowo lub równolegle;",
+          "items": []
+        },
+        {
+          "code": "VIII.14",
+          "label": "14)",
+          "text": "opisuje funkcję diody półprzewodnikowej jako elementu przewodzącego w jednym kierunku; przedstawia jej zastosowanie w prostownikach oraz jako źródła światła;",
+          "items": []
+        },
+        {
+          "code": "VIII.15",
+          "label": "15)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "VIII.15.a",
+              "label": "a)",
+              "text": "demonstruje I prawo Kirchhoffa,",
+              "items": []
+            },
+            {
+              "code": "VIII.15.b",
+              "label": "b)",
+              "text": "bada dodawanie napięć w układzie ogniw połączonych szeregowo,",
+              "items": []
+            },
+            {
+              "code": "VIII.15.c",
+              "label": "c)",
+              "text": "demonstruje rolę diody jako elementu składowego prostowników i źródła światła,",
+              "items": []
+            },
+            {
+              "code": "VIII.15.d",
+              "label": "d)",
+              "text": "bada charakterystykę prądowo-napięciową elementu, który nie spełnia prawa Ohma.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Magnetyzm",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "posługuje się pojęciem pola magnetycznego; rysuje linie pola magnetycznego w pobliżu magnesów stałych i przewodników z prądem (przewodnik prostoliniowy, zwojnica);",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "posługuje się pojęciem wektora indukcji magnetycznej wraz z jego jednostką, analizuje oddziaływanie pola magnetycznego na przewodnik z prądem oraz na poruszającą się cząstkę naładowaną (siła elektrodynamiczna, siła Lorentza);",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "⁶⁾ opisuje rolę pola magnetycznego Ziemi jako osłony przed wiatrem słonecznym;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "analizuje tor cząstki naładowanej w jednorodnym polu magnetycznym;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "rysuje siły działające na pętlę z przewodnika w jednorodnym polu magnetycznym; na podstawie tego rysunku omawia zasadę działania silnika elektrycznego;",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "stosuje do obliczeń związek wartości indukcji pola magnetycznego i natężenia prądu dla prostoliniowego przewodnika i długiej zwojnicy;",
+          "items": []
+        },
+        {
+          "code": "IX.7",
+          "label": "7)",
+          "text": "analizuje siłę oddziaływania dwóch długich przewodników prostoliniowych;",
+          "items": []
+        },
+        {
+          "code": "IX.8",
+          "label": "8)",
+          "text": "opisuje jakościowo podstawowe właściwości oraz zastosowania ferromagnetyków;",
+          "items": []
+        },
+        {
+          "code": "IX.9",
+          "label": "9)",
+          "text": "oblicza strumień pola magnetycznego przez powierzchnię, stosuje jednostkę strumienia;",
+          "items": []
+        },
+        {
+          "code": "IX.10",
+          "label": "10)",
+          "text": "opisuje zjawisko indukcji elektromagnetycznej; stosuje regułę Lenza; opisuje przemiany energii podczas działania prądnicy;",
+          "items": []
+        },
+        {
+          "code": "IX.11",
+          "label": "11)",
+          "text": "oblicza siłę elektromotoryczną indukcji jako szybkość zmiany strumienia;",
+          "items": []
+        },
+        {
+          "code": "IX.12",
+          "label": "12)",
+          "text": "opisuje cechy prądu przemiennego; posługuje się pojęciem napięcia i natężenia skutecznego; oblicza napięcie i natężenie skuteczne dla przebiegu sinusoidalnego;",
+          "items": []
+        },
+        {
+          "code": "IX.13",
+          "label": "13)",
+          "text": "opisuje zasadę działania transformatora; przedstawia uproszczony model transformatora, w którym przekładnia napięciowa i przekładnia prądowa zależą tylko od liczb zwojów; opisuje zastosowania transformatorów;",
+          "items": []
+        },
+        {
+          "code": "IX.14",
+          "label": "14)",
+          "text": "opisuje jakościowo współzależność zmian pola magnetycznego i elektrycznego oraz rozchodzenie się fal elektromagnetycznych;",
+          "items": []
+        },
+        {
+          "code": "IX.15",
+          "label": "15)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "IX.15.a",
+              "label": "a)",
+              "text": "ilustruje układ linii pola magnetycznego,",
+              "items": []
+            },
+            {
+              "code": "IX.15.b",
+              "label": "b)",
+              "text": "demonstruje zjawisko indukcji elektromagnetycznej i jego związek ze względnym ruchem magnesu i zwojnicy oraz ze zmianą natężenia prądu w elektromagnesie.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Fale i optyka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "analizuje rozchodzenie się fal na powierzchni wody i dźwięku w powietrzu na podstawie obrazu powierzchni falowych;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "posługuje się pojęciem natężenia fali wraz z jej jednostką (W/m²) oraz proporcjonalnością do kwadratu amplitudy;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "opisuje zależność natężenia i amplitudy fali kulistej od odległości od punktowego źródła;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "opisuje widmo światła białego jako mieszaniny fal elektromagnetycznych o różnych częstotliwościach;",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "opisuje światło laserowe jako skolimowaną wiązkę światła monochromatycznego o zgodnej fazie;",
+          "items": []
+        },
+        {
+          "code": "X.6",
+          "label": "6)",
+          "text": "stosuje prawo odbicia i prawo załamania fal na granicy dwóch ośrodków; posługuje się pojęciem współczynnika załamania ośrodka; oblicza kąt graniczny;",
+          "items": []
+        },
+        {
+          "code": "X.7",
+          "label": "7)",
+          "text": "opisuje działanie światłowodu jako przykład wykorzystania zjawiska całkowitego wewnętrznego odbicia;",
+          "items": []
+        },
+        {
+          "code": "X.8",
+          "label": "8)",
+          "text": "opisuje jakościowo związek między dyfrakcją na szczelinie a szerokością szczeliny i długością fali;",
+          "items": []
+        },
+        {
+          "code": "X.9",
+          "label": "9)",
+          "text": "stosuje zasadę superpozycji fal; wyjaśnia zjawisko interferencji fal; podaje warunki wzmocnienia oraz wygaszenia się fal;",
+          "items": []
+        },
+        {
+          "code": "X.10",
+          "label": "10)",
+          "text": "⁶⁾ analizuje jakościowo zjawisko interferencji wiązek światła odbitych od dwóch powierzchni cienkiej warstwy;",
+          "items": []
+        },
+        {
+          "code": "X.11",
+          "label": "11)",
+          "text": "opisuje zależność przestrzennego obrazu interferencji od długości fali i odległości między źródłami;",
+          "items": []
+        },
+        {
+          "code": "X.12",
+          "label": "12)",
+          "text": "analizuje efekt Dopplera dla fal w przypadku, gdy źródło lub obserwator poruszają się znacznie wolniej niż fala; podaje przykłady występowania tego efektu dla fal dźwiękowych i elektromagnetycznych;",
+          "items": []
+        },
+        {
+          "code": "X.13",
+          "label": "13)",
+          "text": "rozróżnia fale poprzeczne i podłużne; opisuje światło jako falę elektromagnetyczną poprzeczną; rozróżnia światło spolaryzowane i niespolaryzowane; analizuje polaryzację światła po przejściu przez polaryzator, wynikającą z poprzecznego charakteru fali elektromagnetycznej;",
+          "items": []
+        },
+        {
+          "code": "X.14",
+          "label": "14)",
+          "text": "opisuje obraz powstający po przejściu światła przez siatkę dyfrakcyjną; stosuje do obliczeń związek między kątem dyfrakcji, stałą siatki i długością fali;",
+          "items": []
+        },
+        {
+          "code": "X.15",
+          "label": "15)",
+          "text": "opisuje jakościowo zależność ogniskowej soczewki od jej krzywizny oraz współczynnika załamania; stosuje do obliczeń pojęcie zdolności skupiającej wraz z jej jednostką;",
+          "items": []
+        },
+        {
+          "code": "X.16",
+          "label": "16)",
+          "text": "rysuje konstrukcyjnie obrazy wytworzone przez soczewki; stosuje do obliczeń równanie soczewki;",
+          "items": []
+        },
+        {
+          "code": "X.17",
+          "label": "17)",
+          "text": "⁶⁾ opisuje przykłady zjawisk optycznych w przyrodzie;",
+          "items": []
+        },
+        {
+          "code": "X.18",
+          "label": "18)",
+          "text": "doświadczalnie:",
+          "items": [
+            {
+              "code": "X.18.a",
+              "label": "a)",
+              "text": "obserwuje zmiany natężenia światła po przejściu przez dwa polaryzatory, których osie polaryzacji tworzą różne kąty,",
+              "items": []
+            },
+            {
+              "code": "X.18.b",
+              "label": "b)",
+              "text": "obserwuje zjawisko dyfrakcji fali na szczelinie,",
+              "items": []
+            },
+            {
+              "code": "X.18.c",
+              "label": "c)",
+              "text": "obserwuje zjawisko interferencji fal,",
+              "items": []
+            },
+            {
+              "code": "X.18.d",
+              "label": "d)",
+              "text": "demonstruje rozpraszanie światła w ośrodku,",
+              "items": []
+            },
+            {
+              "code": "X.18.e",
+              "label": "e)",
+              "text": "wyznacza wartość współczynnika załamania światła z pomiaru kąta granicznego,",
+              "items": []
+            },
+            {
+              "code": "X.18.f",
+              "label": "f)",
+              "text": "bada związek między ogniskową soczewki a położeniami przedmiotu i obrazu.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Fizyka atomowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "⁶⁾ analizuje na wybranych przykładach promieniowanie termiczne ciał i jego zależność od temperatury;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "opisuje dualizm korpuskularno-falowy światła; posługuje się pojęciem fotonu oraz oblicza jego energię;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "rozróżnia widma emisyjne i absorpcyjne gazów; interpretuje linie widmowe jako skutek przejść między poziomami energetycznymi w atomach z emisją lub absorpcją kwantu światła; rozróżnia stan podstawowy i stany wzbudzone atomu;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "analizuje seryjny układ linii widmowych na przykładzie widma atomu wodoru; oblicza różnice energii między poziomami energetycznymi w atomie wodoru;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "posługuje się pojęciem pędu fotonu; stosuje zasadę zachowania energii i zasadę zachowania pędu do opisu emisji i absorpcji przez swobodne atomy; opisuje odrzut atomu emitującego kwant światła;",
+          "items": []
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "opisuje zjawiska jonizacji i fotoelektryczne jako wywołane tylko przez promieniowanie o częstotliwości większej od granicznej;",
+          "items": []
+        },
+        {
+          "code": "XI.7",
+          "label": "7)",
+          "text": "opisuje zjawiska dyfrakcji oraz interferencji elektronów i innych cząstek; oblicza długość fali de Broglie’a poruszających się cząstek;",
+          "items": []
+        },
+        {
+          "code": "XI.8",
+          "label": "8)",
+          "text": "doświadczalnie: obserwuje widma atomowe za pomocą siatki dyfrakcyjnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Elementy fizyki relatywistycznej i fizyka jądrowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "wskazuje niezależność prędkości światła w próżni od prędkości źródła i prędkości obserwatora;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "posługuje się związkiem między energią całkowitą, masą cząstki i jej prędkością; posługuje się pojęciem energii spoczynkowej;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "opisuje równoważność masy i energii spoczynkowej;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "wskazuje prędkość światła w próżni jako maksymalną prędkość przekazu energii i informacji;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "posługuje się pojęciami pierwiastek, jądro atomowe, izotop, proton, neutron, elektron; opisuje skład jądra atomowego na podstawie liczb masowej i atomowej;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "zapisuje reakcje jądrowe, stosując zasadę zachowania liczby nukleonów i zasadę zachowania ładunku;",
+          "items": []
+        },
+        {
+          "code": "XII.7",
+          "label": "7)",
+          "text": "stosuje zasadę zachowania energii do opisu reakcji jądrowych; posługuje się pojęciem energii wiązania;",
+          "items": []
+        },
+        {
+          "code": "XII.8",
+          "label": "8)",
+          "text": "oblicza dla dowolnego izotopu energię spoczynkową, deficyt masy i energię wiązania;",
+          "items": []
+        },
+        {
+          "code": "XII.9",
+          "label": "9)",
+          "text": "wymienia właściwości promieniowania jądrowego; opisuje rozpady alfa, beta (β⁺, β⁻);",
+          "items": []
+        },
+        {
+          "code": "XII.10",
+          "label": "10)",
+          "text": "posługuje się pojęciem jądra stabilnego i niestabilnego; opisuje powstawanie promieniowania gamma;",
+          "items": []
+        },
+        {
+          "code": "XII.11",
+          "label": "11)",
+          "text": "opisuje przypadkowy charakter rozpadu jąder atomowych;",
+          "items": []
+        },
+        {
+          "code": "XII.12",
+          "label": "12)",
+          "text": "opisuje rozpad izotopu promieniotwórczego; posługuje się pojęciem czasu połowicznego rozpadu; oblicza liczbę jąder izotopu promieniotwórczego, które pozostają w próbce po dowolnym czasie; opisuje zasadę datowania substancji na podstawie węgla ¹⁴C;",
+          "items": []
+        },
+        {
+          "code": "XII.13",
+          "label": "13)",
+          "text": "wskazuje wpływ promieniowania jonizującego na organizmy żywe;",
+          "items": []
+        },
+        {
+          "code": "XII.14",
+          "label": "14)",
+          "text": "⁶⁾ wymienia przykłady zastosowania zjawiska promieniotwórczości w technice i medycynie;",
+          "items": []
+        },
+        {
+          "code": "XII.15",
+          "label": "15)",
+          "text": "opisuje reakcję rozszczepienia jądra uranu ²³⁵U zachodzącą w wyniku pochłonięcia neutronu; podaje warunki zajścia reakcji łańcuchowej;",
+          "items": []
+        },
+        {
+          "code": "XII.16",
+          "label": "16)",
+          "text": "⁶⁾ opisuje zasadę działania elektrowni jądrowej oraz wymienia korzyści i niebezpieczeństwa płynące z energetyki jądrowej;",
+          "items": []
+        },
+        {
+          "code": "XII.17",
+          "label": "17)",
+          "text": "wskazuje reakcję termojądrową przemiany wodoru w hel jako źródło energii gwiazd; analizuje reakcję termojądrową na podstawie podanego schematu reakcji;",
+          "items": []
+        },
+        {
+          "code": "XII.18",
+          "label": "18)",
+          "text": "⁶⁾ opisuje elementy ewolucji gwiazd; omawia supernowe i czarne dziury;",
+          "items": []
+        },
+        {
+          "code": "XII.19",
+          "label": "19)",
+          "text": "⁶⁾ opisuje kreację lub anihilację par cząstka-antycząstka; stosuje zasady zachowania energii i pędu oraz zasadę zachowania ładunku do analizy kreacji lub anihilacji pary elektronpozyton.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Do podstawy programowej w zakresie przedmiotu fizyka dla liceum ogólnokształcącego i technikum (zakres rozszerzony) zostały wprowadzono nowe wymagania szczegółowe przy założeniu kumulatywności wiedzy i umiejętności zdobytych w szkole podstawowej oraz spiralnego charakteru kształcenia. W ten sposób powiększony został zasób wiedzy i kompetencji przedmiotowych zdobytych w szkole podstawowej, a uczeń przybliży się do rozwiązywania problemów w szerszej perspektywie poznawczej. Treści nauczania zostały poszerzone oraz uzupełnione tak, aby stanowiły pełniejszy obraz fizyki i przyrody. Uczenie fizyki powinno odwoływać się do przykładów z życia codziennego, czynnego badania zjawisk i procesów fizycznych. Należy kłaść nacisk przede wszystkim na umiejętność identyfikacji zjawisk, znajomość warunków ich występowania i przebiegu, a także na umiejętność wyodrębniania zjawisk podstawowych w zjawisku złożonym oraz ścisłego zapisu praw i zasad nimi rządzących. Ważnym elementem jest kształtowanie umiejętności twórczego rozwiązywania problemów poprzez budowanie prawidłowych związków przyczynowo-skutkowych.\nPodczas zajęć fizyki w zakresie rozszerzonym analiza ilościowa procesów i zjawisk fizycznych powinna być traktowana na równi z analizą jakościową tak, aby obie wzajemnie się uzupełniały.\nNiezbędnym elementem procesu poznawczego jest wykonywanie zaproponowanych doświadczeń i pokazów. Pozwalają one lepiej zrozumieć zasady i prawa fizyki oraz kształtować umiejętność interpretacji i oceny realności otrzymywanych wyników. Istotnym elementem kształcenia jest umiejętność wykorzystywania dostępnych źródeł informacji, w tym Internetu. W procesie pozyskiwania i weryfikowania informacji przez ucznia kluczową rolę odgrywa nauczyciel i szkoła.\nUczniowie kończący edukację w zakresie rozszerzonym powinni być przygotowani do funkcjonowania we współczesnym świecie. Powinni postrzegać i doceniać rolę fizyki jako fundamentu techniki i różnych gałęzi wiedzy przyrodniczej. Należy podtrzymywać w nich ciekawość świata i kształtować umiejętność poszerzania wiedzy oraz krytycznego podejścia do informacji.\nDobór treści podstawy programowej w zakresie przedmiotu fizyka w zakresie rozszerzonym ma dać solidną podstawę do kontynuowania nauki na studiach.\nPodczas realizacji wymagań podstawy programowej w zakresie przedmiotu fizyka w zakresie rozszerzonym jest istotne zwrócenie uwagi na stopień opanowania następujących umiejętności:\n1) rozwiązywania typowych i nietypowych, różnorodnych zadań zarówno takich, w których końcowym wynikiem jest wartość liczbowa z jednostką pewnej wielkości fizycznej, takich, które kończą się uzyskaniem algebraicznej zależności między wielkościami, oraz zadań problemowych, w których należy podać wyjaśnienie jakiegoś zjawiska lub jego aspektu w oparciu o prawa/zasady fizyki;\n2) argumentacji opartej na poprawnym wykorzystaniu praw/zasad i pojęć fizycznych;\n3) dyskusji rozwiązania – rozpatrywania szczególnych przypadków, zwłaszcza takich, w których łatwo o porównanie uzyskanego wyniku z doświadczeniem;\n4) rachunku jednostek;\n5) planowania i wykonywania doświadczeń pokazowych i pomiarów, opisu poszczególnych etapów doświadczenia, doboru odpowiednich przyrządów, przewidywania wyniku, wskazywania czynników wpływających na przebieg doświadczenia;\n6) posługiwania się pojęciem niepewności pomiarowej.\nW nauczaniu fizyki w dużym stopniu można wykorzystywać zasoby cyfrowe – encyklopedie, strony popularnonaukowe, strony instytucji naukowych, filmy edukacyjne i programy komputerowe. Należy je wykorzystywać w taki sposób, aby przyczyniło się to nie tylko do nauczania fizyki, ale także pozwoliło w przyszłości wykorzystywać te lub podobne źródła w kształceniu się przez całe życie. Zadbać trzeba także o kształcenie umiejętności krytycznej oceny źródeł internetowych.\nSzczególnie cennym zasobem edukacyjnym są filmy przedstawiające doświadczenia niemożliwe do przeprowadzenia w szkole, które mogą inspirować do stawiania hipotez lub rozważań o tym, co ma wpływ na wynik, a także do samodzielnego eksperymentowania. Wiele zjawisk można przybliżyć za pomocą symulacji komputerowych pozwalających na samodzielne zmiany parametrów układu fizycznego i obserwację wpływu tej zmiany na symulowany układ.\nW trakcie obserwacji i doświadczeń uczniowie mogą używać cyfrowych czujników pomiarowych lub dostępnych na urządzeniach mobilnych aplikacji takich, jak: stoper, metronom, program do oglądania filmów w zwolnionym tempie, aplikacji do generowania i analizy dźwięku, do pomiaru przyśpieszenia, pola magnetycznego, ciśnienia i natężenia oświetlenia, a także użyć smartfona jako lampy stroboskopowej.\nDobór pomocy dydaktycznych przez nauczyciela powinien być uwarunkowany ich ścisłą korelacją z wymaganiami podstawy programowej w zakresie przedmiotu fizyka. Nauczyciel może realizować doświadczenia, które nie są wymienione wprost w wymaganiach doświadczalnych, o ile te doświadczenia są bezpośrednio związane z treściami podstawy programowej w zakresie przedmiotu fizyka i ułatwiają ich zrozumienie. Nie rekomenduje się realizacji treści wykraczających ponad wymagania określone w podstawie programowej w zakresie przedmiotu fizyka, gdyby realizacja już określonych wymagań była niemożliwa do zrealizowania w założonym czasie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony jest w akcie samodzielną, pełną listą wymagań (nie odsyła do zakresu podstawowego) – plik zawiera komplet wymagań R w brzmieniu aktu.",
+    "includesBasicScope": false
+  }
+}

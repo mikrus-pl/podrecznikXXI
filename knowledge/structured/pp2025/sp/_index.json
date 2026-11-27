@@ -1,0 +1,656 @@
+{
+  "versionId": "pp2025",
+  "school": "sp",
+  "effectiveFrom": "2025-09-01",
+  "legalBasis": [
+    {
+      "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej",
+      "dzU": "Dz.U. 2017 poz. 356",
+      "date": "2017-02-14",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20170000356",
+      "sourceId": "sp-dzu-2017-356"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej (…)",
+      "dzU": "Dz.U. 2024 poz. 996",
+      "date": "2024-06-28",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240000996",
+      "sourceId": "sp-dzu-2024-996"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej (…)",
+      "dzU": "Dz.U. 2025 poz. 378",
+      "date": "2025-03-06",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000378",
+      "sourceId": "sp-dzu-2025-378"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej (…)",
+      "dzU": "Dz.U. 2025 poz. 1052",
+      "date": "2025-07-21",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001052",
+      "sourceId": "sp-dzu-2025-1052"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 7 kwietnia 2025 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka (…) zawartych w podstawie programowej kształcenia ogólnego",
+      "dzU": "Dz.U. 2025 poz. 467",
+      "date": "2025-04-07",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000467",
+      "sourceId": "sp-dzu-2025-467"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół",
+      "dzU": "Dz.U. 2025 poz. 363",
+      "date": "2025-03-12",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000363",
+      "sourceId": "sp-dzu-2025-363"
+    }
+  ],
+  "summary": "Stan od 1.09.2025: pp2024 zmieniona rozp. ME z 6.03.2025 (Dz.U. 2025 poz. 378) i z 21.07.2025 (Dz.U. 2025 poz. 1052). Dodano nowy przedmiot edukacja zdrowotna (kl. IV–VIII), uchylono w podstawie „Wychowanie do życia w rodzinie”; edukacja zdrowotna w 2025/26 była zajęciami, z których rodzice mogli wypisać dziecko (Dz.U. 2025 poz. 467). Nowe brzmienie wychowania fizycznego w kl. IV–VIII (działy, wymagania per klasa) oraz wychowania fizycznego i celów (obszar fizyczny) w edukacji wczesnoszkolnej. Poprawka redakcyjna w warunkach realizacji techniki. Pozostałe przedmioty bez zmian (dziedziczone z pp2024). Od 1.09.2026 ta wersja obowiązuje już tylko w klasach wygaszanych (zob. pp2026.rollout).",
+  "subjects": [
+    {
+      "subjectId": "edukacja-informatyczna",
+      "name": "Edukacja informatyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-informatyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-matematyczna",
+      "name": "Edukacja matematyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-matematyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-muzyczna",
+      "name": "Edukacja muzyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-muzyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-plastyczna",
+      "name": "Edukacja plastyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-plastyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-polonistyczna",
+      "name": "Edukacja polonistyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-polonistyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-przyrodnicza",
+      "name": "Edukacja przyrodnicza",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-przyrodnicza.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-spoleczna",
+      "name": "Edukacja społeczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-spoleczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "edukacja-techniczna",
+      "name": "Edukacja techniczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-techniczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "etyka.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Edukacja językowa. Język mniejszości narodowej lub etnicznej",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Edukacja językowa. Język obcy nowożytny",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-obcy-nowozytny.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Edukacja językowa. Język regionalny – język kaszubski",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-regionalny-kaszubski.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Zmienione wspólne cele edukacji wczesnoszkolnej (obszar fizyczny) i zdanie w warunkach realizacji (Dz.U. 2025 poz. 1052); wymagania szczegółowe bez zmian."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "wychowanie-fizyczne.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowe brzmienie „IX. Wychowanie fizyczne” oraz celu I (obszar fizyczny) i zdania w warunkach realizacji (Dz.U. 2025 poz. 1052)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny (oddziały dwujęzyczne)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "II.2.DJ",
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "II.2",
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "edukacja-dla-bezpieczenstwa",
+      "name": "Edukacja dla bezpieczeństwa",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny (nauczany jako pierwszy, oddziały dwujęzyczne)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "II.1.DJ",
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny (nauczany jako pierwszy)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "II.1",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "plastyka",
+      "name": "Plastyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "przyroda",
+      "name": "Przyroda",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "technika",
+      "name": "Technika",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "file": "technika.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Tylko poprawka redakcyjna w „Warunkach i sposobie realizacji” (Dz.U. 2025 poz. 378: „informatyka” → „technika”)."
+    },
+    {
+      "subjectId": "wiedza-o-spoleczenstwie",
+      "name": "Wiedza o społeczeństwie",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian względem pp2024."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "wychowanie-fizyczne.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowe brzmienie całej części (Dz.U. 2025 poz. 1052): działy z pytaniami wiodącymi, wymagania per klasa (IV, V, VI, VII, VIII), cele C1–C7 i umiejętności U1–U8."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna",
+      "name": "Edukacja zdrowotna",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "edukacja-zdrowotna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (Dz.U. 2025 poz. 378) w kl. IV–VIII, zastąpił w podstawie „Wychowanie do życia w rodzinie”. W r. szk. 2025/2026 udział nieobowiązkowy – rezygnacja na wniosek rodziców (Dz.U. 2025 poz. 467, § 6)."
+    }
+  ]
+}

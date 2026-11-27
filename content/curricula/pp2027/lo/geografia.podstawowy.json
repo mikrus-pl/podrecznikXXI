@@ -1,0 +1,380 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "geografia",
+  "subjectName": "Geografia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-geografia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Geografia.txt",
+    "pages": "2–8"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Posługiwanie się podstawowymi terminami geograficznymi do opisywania, wyjaśniania i interpretowania zjawisk oraz procesów zachodzących w środowisku geograficznym",
+      "text": "Posługiwanie się podstawowymi terminami geograficznymi do opisywania, wyjaśniania i interpretowania zjawisk oraz procesów zachodzących w środowisku geograficznym."
+    },
+    {
+      "code": "2",
+      "title": "Pozyskiwanie, przetwarzanie oraz krytyczne analizowanie informacji pochodzących z różnych źródeł, w tym wykorzystywanie narzędzi cyfrowych i geograficznych systemów informacyjnych (GIS)",
+      "text": "Pozyskiwanie, przetwarzanie oraz krytyczne analizowanie informacji pochodzących z różnych źródeł, w tym wykorzystywanie narzędzi cyfrowych i geograficznych systemów informacyjnych (GIS)."
+    },
+    {
+      "code": "3",
+      "title": "Identyfikowanie i wyjaśnianie współzależności w systemie przyroda – człowiek – gospodarka w ujęciu lokalnym, regionalnym i globalnym",
+      "text": "Identyfikowanie i wyjaśnianie współzależności w systemie przyroda – człowiek – gospodarka w ujęciu lokalnym, regionalnym i globalnym."
+    },
+    {
+      "code": "4",
+      "title": "Dokonywanie świadomych i odpowiedzialnych wyborów dotyczących środowiska geograficznego",
+      "text": "Dokonywanie świadomych i odpowiedzialnych wyborów dotyczących środowiska geograficznego."
+    },
+    {
+      "code": "5",
+      "title": "Podejmowanie działań zgodnych z ideą zrównoważonego rozwoju, dotyczących kształtowania środowiska geograficznego we własnym regionie",
+      "text": "Podejmowanie działań zgodnych z ideą zrównoważonego rozwoju, dotyczących kształtowania środowiska geograficznego we własnym regionie."
+    },
+    {
+      "code": "6",
+      "title": "Korzystanie z wiedzy i umiejętności geograficznych w rozwoju osobistym, w tym aktywności społecznej i zawodowej",
+      "text": "Korzystanie z wiedzy i umiejętności geograficznych w rozwoju osobistym, w tym aktywności społecznej i zawodowej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Źródła danych i metody badań geograficznych – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "ocenia wiarygodność i rzetelność informacji geograficznych, w szczególności pochodzących ze źródeł internetowych, identyfikuje przykłady manipulacji i dezinformacji;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "interpretuje dane przedstawione na mapach, w tabelach, na wykresach, fotografiach, rysunkach, zdjęciach satelitarnych i w tekstach źródłowych, identyfikuje na ich podstawie zależności przestrzenne i czasowe w środowisku geograficznym;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wykorzystuje geograficzne systemy informacyjne do analizy danych przestrzennych, formułuje wnioski dotyczące rozmieszczenia zjawisk i ich zróżnicowania;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "rozróżnia podstawowe rodzaje map, interpretuje treść map wykonanych różnymi metodami kartograficznymi, omawia wpływ skali, przeznaczenia, zniekształceń i generalizacji na ich treść;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "oblicza na podstawie skali mapy topograficznej rzeczywiste odległości między punktami i powierzchnię obiektów;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "odczytuje współrzędne geograficzne z map analogowych i cyfrowych oraz wykorzystuje je do lokalizacji obiektów, w tym z użyciem globalnych systemów nawigacji satelitarnej (GNSS)."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Planeta Ziemia i jej systemy środowiskowe – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "analizuje, korzystając z różnych źródeł informacji, położenie Ziemi w Układzie Słonecznym z uwzględnieniem jego wpływu na rozwój życia, omawia dowody na kulistość Ziemi;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "analizuje na przykładach wpływ ruchów i nachylenia osi Ziemi na zróżnicowanie środowiska przyrodniczego, warunki życia człowieka i funkcjonowanie gospodarki;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "przedstawia przykłady relacji zachodzących między geosferami, omawia wpływ człowieka na geosfery;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia strefowość i astrefowość zjawisk przyrodniczych w geosferach na podstawie różnych danych źródłowych;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "omawia obieg wody i węgla w przyrodzie, dyskutuje o konsekwencjach ich zaburzeń dla funkcjonowania ekosystemów, społeczeństw i gospodarki."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Zależności człowiek – środowisko – gospodarka – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "omawia sposoby wykorzystania odnawialnych i nieodnawialnych zasobów przyrody, uzasadnia znaczenie różnorodności biologicznej i jakości gleb dla środowiska i człowieka, dyskutuje o potrzebie racjonalnego gospodarowania zasobami przyrody i ich ochrony;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "omawia rozmieszczenie wybranych złóż kopalin na świecie, wyjaśnia znaczenie kopalin dla rozwoju społeczno-gospodarczego i bezpieczeństwa państw;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wyjaśnia zróżnicowanie produkcji energii elektrycznej w wybranych państwach i w Polsce, dyskutuje o zaletach i wadach produkcji energii ze źródeł odnawialnych i nieodnawialnych;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "analizuje na przykładach ze świata i Polski wpływ czynników przyrodniczych, społeczno-ekonomicznych i politycznych na dostęp do zasobów wodnych, ocenia konsekwencje deficytu wody;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "analizuje wybrane problemy wyżywienia ludności świata, proponuje sposoby przeciwdziałania zjawisku niedożywienia;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "analizuje dysproporcje w poziomie rozwoju społeczno-gospodarczego państw z wykorzystaniem wybranych wskaźników oraz proponuje działania zmierzające do ich zmniejszenia, dyskutuje o przyczynach i skutkach nierównomiernego rozwoju."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Zróżnicowanie regionalne Polski – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "analizuje odrębność przyrodniczą, kulturową i gospodarczą wybranych regionów Polski na podstawie map i innych źródeł informacji;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "analizuje związki między elementami środowiska geograficznego w wybranym regionie Polski, korzystając z różnych źródeł informacji."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Klimat i jego zmiany",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wyjaśnia mechanizm i rolę globalnej cyrkulacji atmosfery w dystrybucji energii cieplnej na Ziemi;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "analizuje na przykładach wpływ czynników strefowych i astrefowych na rozkład temperatury powietrza, ciśnienia i opadów atmosferycznych na Ziemi;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "analizuje bilans energetyczny Ziemi, wyjaśnia znaczenie w bilansie aerozoli i gazów cieplarnianych (pary wodnej, CO₂ i CH₄), uzasadnia wpływ antropogenicznej emisji CO₂ i CH₄ na wzmocnienie efektu cieplarnianego;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "opisuje dynamikę zmian klimatu na podstawie dostępnych rekonstrukcji paleoklimatycznych, danych archiwalnych i projekcji;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "identyfikuje na przykładach ze świata i Polski konsekwencje zmiany klimatu oraz ocenia ich wpływ na ekosystemy, społeczeństwo i gospodarkę;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "proponuje i uzasadnia działania mitygacyjne i adaptacyjne do zmiany klimatu, możliwe do podjęcia w skali lokalnej lub regionalnej."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Współczesne wyzwania gospodarowania zasobami wodnymi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "analizuje przyczyny występowania susz i ich skutki, wyjaśnia znaczenie ochrony zasobów wodnych;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "ocenia wybrane rozwiązania w zakresie retencji i oszczędzania wody, przedstawia własne propozycje takich działań;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wyjaśnia mechanizm eutrofizacji wód na przykładzie Morza Bałtyckiego i rzek w Polsce, przedstawia jego skutki, ocenia strategie przeciwdziałania eutrofizacji;"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "analizuje uwarunkowania występowania i wykorzystania zasobów wodnych w systemach zaopatrzenia ludności w wodę, ocenia znaczenie gospodarki ściekowej dla ochrony zasobów wodnych;"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "analizuje przyrodnicze i antropogeniczne przyczyny i skutki powodzi, porównuje zgodność stosowanych w Polsce rozwiązań w zakresie ochrony przeciwpowodziowej z zasadami zrównoważonego rozwoju."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Współczesne przemiany demograficzne i osadnicze",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "analizuje wpływ czynników przyrodniczych i pozaprzyrodniczych na rozmieszczenie ludności świata i Polski, ocenia znaczenie współczesnych przekształceń środowiska geograficznego w zmianach gęstości zaludnienia wybranych regionów;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "na podstawie piramidy wieku i płci omawia typy demograficzne społeczeństw, analizuje wpływ struktury demograficznej na rozwój społeczno-gospodarczy, dyskutuje o przyczynach zróżnicowania przyrostu naturalnego na świecie i w Polsce;"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny i kierunki migracji na świecie i w Polsce, ocenia skutki migracji dla społeczeństwa i gospodarki, dyskutuje o znaczeniu wielokulturowości we współczesnych społeczeństwach;"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "wyjaśnia procesy urbanizacji i współczesne zmiany struktury przestrzennofunkcjonalnej miast i stref podmiejskich, na podstawie różnych źródeł informacji analizuje ich skutki społeczno-gospodarcze;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "analizuje przyczyny i skutki problemów środowiskowych w miastach i na obszarach wiejskich, ocenia sposoby racjonalnego gospodarowania zasobami środowiska, proponuje działania służące poprawie jakości życia w miejscu zamieszkania;"
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "analizuje rolę metropolii jako biegunów wzrostu gospodarczego Polski, ocenia na przykładach potencjał oraz bariery rozwojowe małych miast i obszarów peryferyjnych, projektuje działania służące niwelowaniu tych barier."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Gospodarka oparta na wiedzy i nowoczesnych technologiach",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wyjaśnia istotę gospodarki opartej na wiedzy, ocenia rolę kapitału ludzkiego, technologii i edukacji w kreowaniu innowacyjnej gospodarki;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "analizuje kierunki przemian współczesnej gospodarki wynikające z rozwoju technologii, w tym automatyzacji i sztucznej inteligencji, oraz ocenia ich wpływ na środowisko przyrodnicze i rynek pracy;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "ocenia rolę wybranych korporacji transnarodowych i międzynarodowych organizacji gospodarczych w kształtowaniu globalnych przepływów kapitału, towarów i usług oraz dyskutuje o ich znaczeniu dla rozwoju gospodarczego Polski;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "ocenia wpływ globalizacji, technologii rolniczych oraz praktyk proekologicznych na bezpieczeństwo żywnościowe wybranych krajów świata i Polski."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z geografii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej dwa doświadczenia edukacyjne. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie dobiera metody i techniki badawcze adekwatne do problemu geograficznego, uzasadnia ich wybór oraz planuje procedurę badawczą – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie lub w grupie opracowuje mapę lub plan otoczenia szkoły, wykorzystując różne źródła informacji geograficznej oraz prowadząc obserwacje terenowe – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie projektuje działania na rzecz racjonalnego gospodarowania surowcami lub poprawy bezpieczeństwa energetycznego w wybranej skali, ocenia ich zasadność na podstawie dostępnych informacji – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie ocenia rolę człowieka w generowaniu śladu wodnego oraz proponuje rozwiązania mające na celu zminimalizowanie tego śladu, możliwe do wdrożenia we własnym otoczeniu;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "indywidualnie lub w grupie przygotowuje i prezentuje koncepcję „miasta przyszłości” opartą na zasadach zrównoważonego rozwoju;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "indywidualnie lub w grupie przygotowuje i uczestniczy w debacie lub panelu dyskusyjnym dotyczącym szans i zagrożeń związanych z rozwojem nowoczesnych technologii oraz ich wpływem na lokalny i globalny rynek pracy."
+        }
+      ]
+    }
+  ],
+  "conditions": "Współczesne kształcenie geograficzne w liceum ogólnokształcącym i technikum oparte jest na aktywnym procesie uczenia się. Ważne jest rozwijanie na zajęciach z geografii umiejętności analizowania zjawisk przestrzennych, krytycznego myślenia oraz wykorzystywania wiedzy w praktyce, a metody stosowane na zajęciach powinny włączać ucznia w proces kształcenia. Sprzyja temu wykorzystanie rozwiązań zorientowanych na proces poznawczy, w którym samodzielne dochodzenie do wiedzy stanowi fundament jej poszerzania. Na zajęciach uczeń aktywnie buduje wiedzę przez działanie, rozwiązywanie problemów oraz odwoływanie się do wcześniejszych doświadczeń, a nauczyciel pełni rolę doradcy, moderatora i organizatora środowiska uczenia się. Ważna jest również interakcja społeczna: praca w grupie oraz wymiana poglądów ułatwiają konfrontowanie różnych punktów widzenia i głębsze zrozumienie badanych zagadnień.\nNa zajęciach z geografii wykorzystywane są dyskusje, debaty i projekty edukacyjne oraz analizowanie różnego typu map, informacji źródłowych i danych statystycznych zapisanych w formie tabel, diagramów, wykresów. Należy uwzględnić konieczność korzystania z aktualnych i zweryfikowanych źródeł informacji; jest to istotne w obliczu tempa zmian zachodzących na Ziemi oraz rosnącego problemu dezinformacji. W realizacji wymagań ważną rolę pełni studium przypadku, umożliwiając uczniom doskonalenie umiejętności analizy informacji oraz stosowania wiedzy w praktyce.\nDla efektywnego zrealizowania wymagań zawartych w podstawie programowej należy w jak największym zakresie korzystać z narzędzi cyfrowych: geograficznych systemów informacyjnych (GIS), map interaktywnych, zdjęć satelitarnych oraz aplikacji mobilnych. Konieczne jest zatem zapewnienie uczniom dostępu do internetu oraz urządzeń, danych i oprogramowania, które umożliwiają im systematyczne korzystanie na zajęciach z tych zasobów. Rozwojowi kompetencji przekrojowych i sprawczości sprzyja realizacja doświadczeń edukacyjnych, które uważa się za integralną część kształcenia geograficznego. W każdym roku szkolnym realizuje się co najmniej dwa doświadczenia edukacyjne, a w ostatnim roku nauki w zakresie rozszerzonym – co najmniej jedno. Nauczyciele wraz z uczniami dokonują wyboru spośród przedstawionych propozycji doświadczeń, przy czym w zakresie rozszerzonym mogą korzystać także z puli przewidzianej dla zakresu podstawowego.\nZagadnienia realizowane na zajęciach z geografii powinny odnosić się do zjawisk zachodzących w najbliższym otoczeniu oraz aktualnych problemów społecznych i środowiskowych. Zaleca się, aby uczniowie mieli zapewnione warunki do samodzielnego prowadzenia obserwacji i badań z wykorzystaniem sprzętu badawczego, kwestionariuszy ankiet i scenariuszy wywiadów. Dotyczy to zwłaszcza uczniów realizujących zakres rozszerzony.\nPodstawa programowa nie narzuca określonej kolejności realizacji poszczególnych wymagań szczegółowych. Wyjątek stanowią wymagania przypisane do roku bazowego, które zaleca się realizować w zaproponowanej kolejności. Dodatkowo wymagania zawarte w dziale Źródła danych i metody badań geograficznych należy uwzględniać również przy realizacji treści z pozostałych obszarów tematycznych, zarówno z zakresu podstawowego, jak i rozszerzonego. Stanowią one fundament dla dalszego kształcenia i mają charakter przekrojowy.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Nadrzędnym celem kształcenia geograficznego w liceum ogólnokształcącym i technikum jest przygotowanie uczniów do odpowiedzialnego funkcjonowania w świecie dynamicznych zmian środowiskowych, technologicznych i społeczno-gospodarczych; wymaga to analizowania złożonych zależności i świadomego korzystania z informacji.\nPrzedmiot wspiera rozwój kompetencji niezbędnych do rozumienia świata, kształtując zdolność krytycznej analizy zjawisk i procesów zachodzących w różnych skalach przestrzennych, od lokalnej po globalną. Kluczowe jest rozwijanie sprawczości uczniów, obecne w diagnozowaniu problemów środowiskowych i społeczno-gospodarczych, proponowaniu możliwych rozwiązań oraz świadomym uczestnictwie w życiu społecznym i obywatelskim.\nTreści nauczania integrują wiedzę z zakresu nauk o Ziemi i nauk społecznych, rozwijając holistyczne rozumienie relacji między środowiskiem przyrodniczym a działalnością człowieka. Uczeń poznaje mechanizmy funkcjonowania środowiska geograficznego, analizuje procesy demograficzne, gospodarcze i społeczne oraz ich wpływ na jakość życia i zrównoważony rozwój, kształtując przy tym kompetencje poznawcze (krytyczne i kreatywne myślenie, rozwiązywanie problemów) i społeczne (współpraca, dbanie o innych). Ważne miejsce zajmuje praca z mapami, danymi statystycznymi i narzędziami geoinformacyjnymi, rozwijająca kompetencje matematyczne i cyfrowe.\nPodstawa programowa skupia się na kluczowych wyzwaniach XXI w., takich jak zmiana klimatu, gospodarowanie zasobami wodnymi, ochrona środowiska, bezpieczeństwo żywnościowe, transformacja energetyczna, wykorzystanie kopalin czy rozwój nowych technologii, w tym sztucznej inteligencji. Przygotowuje to uczniów do odpowiedzialnego podejmowania decyzji i aktywnego uczestnictwa w rozwiązywaniu wyzwań lokalnych i globalnych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

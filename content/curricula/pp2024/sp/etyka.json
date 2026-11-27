@@ -1,0 +1,627 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "etyka",
+  "subjectName": "Etyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Zasadniczym i najogólniej sformułowanym celem etyki w szkole podstawowej jest budzenie i rozwijanie refleksyjności i wrażliwości aksjologicznej ucznia oraz kształtowanie postawy szacunku, otwartości, współdziałania i odpowiedzialności.\nZadaniem nauczyciela jest takie organizowanie sytuacji edukacyjnych, aby uczniowie mogli wyrażać swoją naturalną ciekawość i angażować się w namysł nad moralnością oraz aby angażowali się w działania na rzecz innych i wspólnie z innymi.\nJednym z najbardziej elementarnych i powszechnych przejawów moralności są oceny moralne. Ważne jest, aby uczniowie byli świadomi, że formułowanie ocen moralnych dotyczących faktycznych zdarzeń i osób wymaga taktu, wrażliwości aksjologicznej, wnikliwości i wiedzy. Należy równocześnie podkreślić, że uczenie się odpowiedzialnego formułowania i wyrażania ocen jest bardzo ważną umiejętnością stanowiącą istotny aspekt kształcenia (samokształcenia) i wychowywania (samowychowania). Umiejętność ta jest również ważnym aspektem odpowiedzialnego uczestniczenia w życiu społecznym.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "232–240"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Kształtowanie wrażliwości aksjologicznej i refleksyjności 1. Rozwijanie percepcji i wyobraźni moralnej.",
+      "text": "2. Rozwijanie empatii. 3. Klaryfikacja wartości. 4. Analizowanie doświadczeń moralnych. 5. Rozwijanie kultury logicznej i umiejętności kreatywnego myślenia."
+    },
+    {
+      "code": "II",
+      "title": "Tworzenie wypowiedzi 1. Objaśnianie głównych pojęć dyskursu etycznego.",
+      "text": "2. Ćwiczenie umiejętności kulturalnego i precyzyjnego wypowiadania się. 3. Formułowanie pytań dotyczących sfery aksjologiczno-moralnej. 4. Formułowanie sądów wartościujących oraz ich uzasadnianie. Rozwijanie umiejętności dyskutowania."
+    },
+    {
+      "code": "III",
+      "title": "Kształtowanie postaw 1. Wspomaganie ucznia w interioryzowaniu wartości i norm moralnych.",
+      "text": "2. Charakteryzowanie i kształtowanie postaw moralnych – w szczególności postawy szacunku wobec każdego człowieka. 3. Rozwijanie umiejętności współdziałania."
+    },
+    {
+      "code": "IV",
+      "title": "Samokształcenie",
+      "text": "Samokształcenie"
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Elementy etyki ogólnej.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "zna, rozumie i stosuje pojęcia niezbędne do opisu przeżyć i działań moralnych:",
+          "items": [
+            {
+              "code": "I.1.a",
+              "label": "a)",
+              "text": "posługuje się pojęciami niezbędnymi do charakterystyki działania w aspekcie jego moralnej oceny: decyzja, czyn, sprawczość, konflikt, problem, podmiot działania (autor, sprawca), adresat działania, intencja działania, motyw działania, treść działania, skutek (konsekwencja), okoliczności działania,"
+            },
+            {
+              "code": "I.1.b",
+              "label": "b)",
+              "text": "rozpoznaje i nazywa wybrane emocje oraz uczucia: radość, smutek, strach, wstręt, zdziwienie, gniew, akceptacja, duma, miłość, nienawiść, przyjemność, przykrość, poczucie szczęścia, poczucie wstydu, poczucie winy, zazdrość,"
+            },
+            {
+              "code": "I.1.c",
+              "label": "c)",
+              "text": "posługuje się nazwami emocji i uczuć do opisywania przeżyć własnych oraz przeżyć innych osób w kontekście różnych doświadczeń moralnych; wykorzystuje te pojęcia do charakteryzowania przeżyć, działań i postaw bohaterów powieści, opowiadań, filmów, spektakli teatralnych, gier komputerowych,"
+            },
+            {
+              "code": "I.1.d",
+              "label": "d)",
+              "text": "zna i objaśnia podstawowe pojęcia związane z oceną moralną: dobro, zło, wartość, kryterium, zasada (norma, reguła), postawa, cnota, wada, obowiązek, sankcja, sumienie, wzór, autorytet, odpowiedzialność, prawo naturalne, prawo stanowione, godność, prawa człowieka, natura ludzka, prawda, szczęście,"
+            },
+            {
+              "code": "I.1.e",
+              "label": "e)",
+              "text": "zna i posługuje się głównymi kategoriami deontycznymi: działania nakazane, zakazane, dozwolone, nadobowiązkowe (supererogacyjne),"
+            },
+            {
+              "code": "I.1.f",
+              "label": "f)",
+              "text": "wykorzystuje pojęcia dyskursu etycznego do analizowania przeżyć, działań i postaw bohaterów powieści, opowiadań, filmów, spektakli teatralnych, gier komputerowych;"
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wyjaśnia różnicę między dobrem (złem) moralnym a dobrem (złem) pozamoralnym;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "odróżnia wypowiedzi o faktach od wypowiedzi o wartościach i powinnościach;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "analizuje klasyczne pytanie etyczne: „Jak należy (dobrze) żyć?”;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wyjaśnia różnice między dobrem godziwym, użytecznym i subiektywnie zadowalającym (przyjemnością) i podaje przykłady dóbr tego rodzaju;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wyjaśnia różnice między wartością autoteliczną a instrumentalną oraz podaje przykłady wartości tego rodzaju;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wyjaśnia różnice między etyką a moralnością oraz moralnością a obyczajowością, prawem i religią;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "wymienia główne czynniki ograniczające świadomość i dobrowolność ludzkich działań;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wie, że racjonalna ocena moralna wymaga uświadomienia sobie kryterium, w świetle którego dokonuje się oceny moralnej; stosuje wybrane kryteria moralne do formułowania ocen moralnych;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "wyjaśnia, czym jest zasada (norma, reguła) moralna i podaje przykłady zasad (norm, reguł) moralnych;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "wyjaśnia genezę norm moralnych;"
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "wyjaśnia, na czym polega uniwersalny charakter norm moralnych (roszczenie do uniwersalności);"
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "wyjaśnia związek między dobrem (wartością), jakim jest życie a normą moralną „Nie należy zabijać”; wyjaśnia, co to znaczy, że życie jest dobrem fundamentalnym;"
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "wyjaśnia czym jest bioetyka; podaje przykłady problemów bioetycznych oraz przedstawia własne stanowisko w wybranych kwestiach bioetycznych (aborcja, eutanazja, inne)."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Człowiek wobec innych ludzi.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "podaje przykłady okazywania szacunku wobec rodziców, nauczycieli, koleżanek i kolegów oraz innych ludzi – dorosłych i dzieci;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "uzasadnia, dlaczego należy okazywać szacunek innym osobom;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "okazuje szacunek innym osobom;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wie, że w szczególny sposób należy okazywać szacunek i wyrozumiałość osobom starszym (seniorom), słabszym, potrzebującym pomocy;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyjaśnia, czym jest miłość; charakteryzuje różne rodzaje miłości;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "wyjaśnia, co to znaczy, że rodzina jest dobrem wspólnym:",
+          "items": [
+            {
+              "code": "II.6.a",
+              "label": "a)",
+              "text": "podaje przykłady działań będących realizacją dobra wspólnego rodziny,"
+            },
+            {
+              "code": "II.6.b",
+              "label": "b)",
+              "text": "wie, że współcześnie funkcjonują różne modele małżeństwa i rodziny;"
+            }
+          ]
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wyjaśnia, co to znaczy, że klasa jest dobrem wspólnym:",
+          "items": [
+            {
+              "code": "II.7.a",
+              "label": "a)",
+              "text": "podaje przykłady działań będących realizacją dobra wspólnego klasy,"
+            },
+            {
+              "code": "II.7.b",
+              "label": "b)",
+              "text": "angażuje się we wspólne działania realizowane przez koleżanki i kolegów z klasy,"
+            },
+            {
+              "code": "II.7.c",
+              "label": "c)",
+              "text": "analizuje i formułuje ocenę moralną „ściągania”;"
+            }
+          ]
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wyjaśnia, co to znaczy, że ojczyzna jest dobrem wspólnym:",
+          "items": [
+            {
+              "code": "II.8.a",
+              "label": "a)",
+              "text": "podaje przykłady działań będących realizacją dobra wspólnego ojczyzny;"
+            },
+            {
+              "code": "II.8.b",
+              "label": "b)",
+              "text": "wyjaśnia różnicę między patriotyzmem a szowinizmem;"
+            },
+            {
+              "code": "II.8.c",
+              "label": "c)",
+              "text": "zna i omawia faktyczne (historyczne) przykłady postaw patriotycznych;"
+            },
+            {
+              "code": "II.8.d",
+              "label": "d)",
+              "text": "podaje przykłady instytucji demokratycznych; wyjaśnia, dlaczego demokracja jest modelowym ustrojem politycznym;"
+            },
+            {
+              "code": "II.8.e",
+              "label": "e)",
+              "text": "wyjaśnia, czym jest społeczeństwo obywatelskie i podaje przykłady postaw obywatelskich;"
+            }
+          ]
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "wie, że ludzie reprezentujący różne kultury mogą wyznawać różne wartości i przekonania moralne; wyjaśnia, czym jest wielokulturowość;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "wyjaśnia, czym jest „Powszechna Deklaracja Praw Człowieka”; rozważa wybrane zapisy tego dokumentu;"
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "identyfikuje podstawowe prawa człowieka; ma świadomość, że są miejsca na świecie, gdzie podstawowe prawa człowieka nie są respektowane;"
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "wie, że konflikty są jednym z elementów życia społecznego, potrafi rozwiązywać konflikty (np. w szkole, w domu) nie uciekając się do przemocy;"
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "rozpoznaje i charakteryzuje różne przejawy przemocy; wyjaśnia pojęcie cyberprzemocy;"
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "zna i wyjaśnia formułę zasady niekrzywdzenia oraz posługuje się tą zasadą do rozważania wybranych problemów moralnych;"
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "zna i wyjaśnia formułę zasady miłości osoby (bliźniego) oraz posługuje się tą zasadą do rozstrzygania wybranych problemów moralnych;"
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "zna i wyjaśnia formułę zasady sprawiedliwości oraz posługuje się tą zasadą do rozstrzygania wybranych problemów moralnych;"
+        },
+        {
+          "code": "II.17",
+          "label": "17)",
+          "text": "wyjaśnia, na czym polega zasada fair play;"
+        },
+        {
+          "code": "II.18",
+          "label": "18)",
+          "text": "zna i wyjaśnia formułę zasady solidarności oraz podaje przykłady działań solidarnych;"
+        },
+        {
+          "code": "II.19",
+          "label": "19)",
+          "text": "wie, że kłamstwo – tak w wymiarze indywidualnym, jak i społecznym – jest jednym z najbardziej rozpowszechnionych przejawów zła moralnego; analizuje problem kłamstwa i formułuje ocenę moralną dotyczącą kłamstwa;"
+        },
+        {
+          "code": "II.20",
+          "label": "20)",
+          "text": "objaśnia, czym jest szacunek, przyjaźń, życzliwość, altruizm, troska, bezinteresowność, wolontariat, koleżeństwo, wdzięczność, współczucie, empatia, zaufanie, nietykalność osobista, tolerancja, dobro wspólne, naród, pluralizm, współdziałanie, sprawiedliwość, praworządność, solidarność, patriotyzm, bohaterstwo, wolność polityczna."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Człowiek wobec siebie.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wyjaśnia, co to znaczy być osobą; objaśnia pojęcie godności człowieka;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wie, że ze względu na swoją wartość – osobową godność – jest równie wartościowym człowiekiem jak inni ludzie;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "zna i rozwija swoje zalety, rozpoznaje i eliminuje swoje wady;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "zna swoje podstawowe prawa i obowiązki (ucznia, dziecka) oraz wypełnia własne obowiązki;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyjaśnia, dlaczego należy odnosić się z szacunkiem do własnego ciała;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wyjaśnia, dlaczego seksualność jest wartością; wie, że akty seksualne podlegają moralnej ocenie;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "podaje przykłady działań, które są wyrazem troski o własne zdrowie i życie;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "analizuje problem stosowania środków psychoaktywnych i formułuje ocenę moralną dotyczącą tego typu działań;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "wyjaśnia czym jest sumienie i jaką pełni rolę w życiu człowieka;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "wyjaśnia ideę rozwoju moralnego i podaje przykłady działań egoistycznych, konformistycznych, altruistycznych."
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wyjaśnia, na czym polega autonomia człowieka, podaje przykłady działań i postaw autonomicznych i nieautonomicznych;"
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "wyjaśnia, na czym polega interioryzacja wartości i norm moralnych;"
+        },
+        {
+          "code": "III.13",
+          "label": "13)",
+          "text": "objaśnia, czym jest sens życia, uczciwość, roztropność, umiarkowanie, męstwo, honor; prywatność, asertywność, prawdomówność."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Człowiek a świat ludzkich wytworów.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "podaje przykłady ludzkich wytworów materialnych i niematerialnych oraz rozważa ich znaczenie w kontekście pytania o dobre życie;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "dba o przedmioty będące jego prywatną własnością, własnością innych oraz będące własnością publiczną;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "potrafi podzielić się z innymi tym, co jest jego własnością;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "dostrzega i wyjaśnia związek między uczeniem się a wykonywaną pracą; wyjaśnia znaczenie pracy zarobkowej;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "podejmuje namysł nad problemem własności intelektualnej; wyjaśnia czym jest plagiat oraz formułuje ocenę moralną dotyczącą plagiatu;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "podaje przykłady właściwego i niewłaściwego wykorzystywania nowoczesnych technologii informacyjnych;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "jest świadomy, że postęp cywilizacyjny dokonuje się dzięki wiedzy; wyjaśnia, dlaczego wiedza jest dobrem (wartością);"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "objaśnia, czym jest społeczna odpowiedzialność biznesu."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Człowiek wobec przyrody.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wyjaśnia, co to znaczy, że przyroda jest dobrem (wartością);"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "dostrzega wartość miejsc, w których żyje;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "jest świadomy, że przyroda jest dobrem, które należy chronić i uzasadnia potrzebę ochrony przyrody;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "podaje przykłady właściwego korzystania z dobrodziejstw przyrody;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "wie, jak można chronić przyrodę i angażuje się w działania na rzecz ochrony przyrody;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wyjaśnia ideę odpowiedzialności za przyszłe pokolenia oraz rekonstruuje argumentację z odpowiedzialności za przyszłe pokolenia;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "wyjaśnia, dlaczego nie należy traktować zwierząt w okrutny sposób;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "podaje przykłady właściwego traktowania zwierząt."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Człowiek wobec Boga (sacrum).",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wie, że są ludzie wierzący w istnienie Boga i ludzie niewierzący w istnienie Boga;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wie, że dla ludzi wierzących Bóg jest najwyższym dobrem (wartością) i źródłem prawa moralnego;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wyjaśnia, czym są wartości chrześcijańskie, objaśnia ich uniwersalne znaczenie (roszczenie do uniwersalności);"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wie, czym jest moralność świecka (laicka);"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "uzasadnia, dlaczego należy okazywać szacunek zarówno ludziom wierzącym, jak i niewierzącym;"
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "charakteryzuje komponenty moralne wielkich religii: judaizmu, hinduizmu, buddyzmu, chrześcijaństwa, islamu;"
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "nie dyskryminuje innych ludzi, ze względu na ich przekonania dotyczące sfery sacrum."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Wybrane problemy moralne (do wyboru).",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "identyfikuje i klasyfikuje wybrane problemy moralne ze względu na wyróżniony typ relacji: człowiek wobec innych ludzi, człowiek wobec siebie samego, człowiek wobec ludzkich wytworów, człowiek wobec przyrody, człowiek wobec Boga;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "odwołując się do własnych doświadczeń lub doświadczeń innych osób (w tym także postaci literackich, filmowych, przedstawionych w sztuce) charakteryzuje przeżycia wybranych osób (postaci) uwikłanych w omawiany problem moralny;"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "precyzyjnie formułuje problem moralny i wyraża go w stosownym pytaniu;"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "analizuje wybrane problemy moralne wykorzystując kluczowe pojęcia dyskursu etycznego;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "angażuje się w dyskusję na temat wybranych problemów moralnych."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Elementy historii etyki (do wyboru).",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wyjaśnia, dlaczego Sokrates jest uznawany za ojca etyki;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "przedstawia Arystotelesowskie rozumienie szczęścia (eudajmonii) i cnoty etycznej; rekonstruuje Arystotelesowskie rozumienie przyjaźni;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "wyjaśnia pogląd etyczny nazywany hedonizmem; zna argumentację zwolenników i przeciwników hedonizmu;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "charakteryzuje stoicki ideał mędrca; wyjaśnia, na czym polega idea życia zgodnego z naturą;"
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "zna i rozumie pojęcie prawa naturalnego, wyjaśnia pojęcie sumienia; charakteryzuje cnoty kardynalne: roztropność, sprawiedliwość, umiarkowanie, męstwo;"
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "odwołując się do poglądów I. Kanta, wyjaśnia pojęcie obowiązku; zna przynajmniej jedną formułę imperatywu kategorycznego oraz stosuje tę formułę do rozstrzygania wybranych problemów moralnych;"
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "zna treść zasady użyteczności sformułowanej przez J. S. Milla i stosuje tę zasadę do rozstrzygania wybranych problemów moralnych;"
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "zna zalety i wady konsekwencjalizmu oraz posługuje się tą metodą do rozstrzygania wybranych problemów moralnych;"
+        },
+        {
+          "code": "VIII.9",
+          "label": "9)",
+          "text": "przedstawia hierarchię wartości w ujęciu M. Schelera i wyjaśnia jego rozumienie działania moralnie dobrego;"
+        },
+        {
+          "code": "VIII.10",
+          "label": "10)",
+          "text": "odwołując się do poglądów etycznych T. Kotarbińskiego, wyjaśnia ideę etyki niezależnej; objaśnia pojęcia: spolegliwy opiekun, oczywistość serca;"
+        },
+        {
+          "code": "VIII.11",
+          "label": "11)",
+          "text": "odwołując się do poglądów etycznych K. Wojtyły, rekonstruuje personalistyczne rozumienie miłości; zna treść normy personalistycznej i stosuje tę normę do rozstrzygania wybranych problemów moralnych."
+        }
+      ]
+    }
+  ],
+  "conditions": "Zadaniem szkoły jest umożliwienie uczniom uczestniczenie w zajęciach z etyki i dostosowanie tematyki tych zajęć do wieku uczniów i ich dotychczas zdobytej wiedzy.\nEtyka jako przedmiot nauczany w szkole podstawowej realizować ma przede wszystkim cele praktyczno–wychowawcze. Praca nauczyciela ma koncentrować się na wspieraniu ucznia w jego aktywnościach zorientowanych na integralnie pojętym rozwoju, którego osią jest rozwój moralny, pojmowany jako proces przechodzenia od heteronomii do autonomii moralnej. Wyrazem poszerzania się sfery autonomii moralnej ucznia jest stopniowe interioryzowanie przez niego wartości i norm moralnych oraz pogłębiające się zrozumienie siebie jako podmiotu moralnego, który spełnia się jako człowiek na wielu polach moralnie pojętej odpowiedzialności. Należy podkreślić, że zajęcia z etyki mogą jedynie wspomagać ucznia w faktycznym realizowaniu tego kluczowego zadania; jego efektywna realizacja wymaga jednak decyzji samego ucznia, komplementarności oddziaływań edukacyjnych i wielu lat pracy ucznia nad sobą samym.\nW zajęciach z etyki uczestniczyć mogą uczniowie o zróżnicowanej wiedzy z zakresu tego przedmiotu, dlatego ważnym zadaniem nauczyciela jest umiejętne dobieranie i ewentualne pogłębianie realizowanych treści nauczania.\nTreści nauczania wymienione w podstawie programowej w zakresie przedmiotu etyka podzielono na osiem części. W dziale I wyróżniono kluczowe zagadnienia z zakresu etyki ogólnej, które pozwalają scharakteryzować poznawcze, emocjonalne i behawioralne aspekty moralności. Akcent w tej części jest położony na kształcenie „myślenia językowego” (werbalnego). Umieszczenie tych treści na początku nie oznacza jednak, że nauczyciel etyki musi realizować je na wstępie edukacji etycznej. Sposób realizacji podstawy programowej w zakresie przedmiotu etyka leży w gestii nauczyciela etyki.\nDziały II–VI zostały wyróżnione ze względu na możliwe relacje, w ramach których człowiek doświadcza świata i w nim działa. Wymienione w poszczególnych częściach treści nauczania mają służyć temu, aby uczeń porządkował różne doświadczenia moralne i tym samym pogłębiał rozumienie siebie jako podmiotu działającego w świecie.\nW podstawie programowej w zakresie przedmiotu etyka mowa jest o uniwersalnych zasadach postępowania, kluczowych wartościach i postawach, które uczeń wstępnie rozumie i praktykuje od najmłodszych lat. Zadaniem nauczyciela etyki jest takie prowadzenie zajęć, aby uczniowie dostrzegali zależności między postępowaniem własnym (i innych osób) a uniwersalnymi zasadami i wartościami.\nZasadniczymi zadaniami edukacji etycznej na tym etapie edukacyjnym jest rozwijanie refleksyjności i wrażliwości aksjologicznej ucznia oraz kształtowanie postawy szacunku, otwartości, współdziałania i odpowiedzialności.\nZadaniem nauczyciela jest takie organizowanie sytuacji edukacyjnych, aby uczniowie mogli wyrażać swoją naturalną ciekawość i angażować się w namysł nad moralnością oraz angażowali się w działania na rzecz innych i wspólnie z innymi.\nNajistotniejszym zadaniem nauczyciela jest wspieranie ucznia w dostrzeganiu godności każdego człowieka, ponieważ w kontekście przeżywania (doświadczania) i rozumienia tej wartości kształtują się postawy moralne oraz formułowane się fundamentalne prawa i obowiązki moralne.\nW podstawie programowej w zakresie przedmiotu etyka znajdują się wybrane elementy historii etyki. Dobór autorów i zasugerowane zagadnienia, które warto omówić z uczniami, uzasadnia się następująco:\n1) zagadnienia te są dobrą ilustracją dla wielu ważnych zagadnień etycznych, które znajdują swój wyraz w podstawie programowej;\n2) zapoznając się z wybranymi poglądami wielkich myślicieli, uczeń uświadamia sobie, że wiele doniosłych problemów moralnych było już przedmiotem gruntownego namysłu i można z tego niezwykle cennego dorobku kulturowego korzystać także obecnie;\n3) znajomość historycznie ważnych idei etycznych stanowi istotny składnik wszechstronnego wykształcenia.\nTreści nauczania opisane w dziale VII i VIII są fakultatywne. Nauczyciel powinien w każdym roku realizowania podstawy programowej w zakresu przedmiotu etyka z grupą uczniów kontynuującą edukację etyczną zrealizować przynajmniej trzy wybrane problemy moralne oraz przynajmniej trzy elementy historii etyki (wprowadzając te treści od VI klasy szkoły podstawowej). Ważne jest również to, żeby nauczyciel wprowadzający wybrane elementy historii etyki, wykorzystywał krótkie fragmenty klasycznych tekstów etycznych.\nZarówno ze względu na specyfikę zajęć z etyki jako zajęć nieobowiązkowych, od nauczyciela etyki wymagana jest daleko idąca autonomia, wyrażająca się w umiejętnym zaplanowaniu pracy dydaktycznej z powierzoną mu grupą uczniów oraz we właściwym doborze tematyki zajęć dostosowanej do wieku i możliwości intelektualnych, emocjonalnych i społecznych uczniów.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "102 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych."
+  }
+}

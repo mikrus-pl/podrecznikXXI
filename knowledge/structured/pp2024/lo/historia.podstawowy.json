@@ -1,0 +1,1864 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia",
+  "subjectName": "Historia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "147–171"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Chronologia historyczna",
+      "text": "Uczeń:\n1) porządkuje i synchronizuje wydarzenia z historii powszechnej oraz dziejów ojczystych;\n2) dostrzega zmienność i dynamikę wydarzeń w dziejach, a także ciągłość procesów historycznych i cywilizacyjnych.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "porządkuje i synchronizuje wydarzenia z historii powszechnej oraz dziejów ojczystych;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dostrzega zmienność i dynamikę wydarzeń w dziejach, a także ciągłość procesów historycznych i cywilizacyjnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Analiza i interpretacja historyczna",
+      "text": "Uczeń:\n1) analizuje wydarzenia, zjawiska i procesy historyczne w kontekście epok i dostrzega zależności między różnymi dziedzinami życia społecznego;\n2) rozpoznaje rodzaje źródeł i zna instytucje przechowujące źródła historyczne, ocenia przydatność źródła do wyjaśnienia problemu historycznego;\n3) dostrzega mnogość perspektyw badawczych zmierzających do poznania prawdy o przeszłości oraz różnorakie interpretacje historii i ich przyczyny;\n4) ugruntowuje potrzebę poznawania przeszłości dla rozumienia współczesnych mechanizmów społecznych i kulturowych.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "analizuje wydarzenia, zjawiska i procesy historyczne w kontekście epok i dostrzega zależności między różnymi dziedzinami życia społecznego;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozpoznaje rodzaje źródeł i zna instytucje przechowujące źródła historyczne, ocenia przydatność źródła do wyjaśnienia problemu historycznego;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "dostrzega mnogość perspektyw badawczych zmierzających do poznania prawdy o przeszłości oraz różnorakie interpretacje historii i ich przyczyny;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "ugruntowuje potrzebę poznawania przeszłości dla rozumienia współczesnych mechanizmów społecznych i kulturowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie narracji historycznej",
+      "text": "Uczeń:\n1) tworzy narrację historyczną w ujęciu zarówno przekrojowym, jak i problemowym;\n2) dostrzega problem i buduje argumentację, uwzględniając różne aspekty procesu historycznego;\n3) dokonuje selekcji i hierarchizacji oraz integruje informacje pozyskane z różnych źródeł wiedzy.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "tworzy narrację historyczną w ujęciu zarówno przekrojowym, jak i problemowym;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "dostrzega problem i buduje argumentację, uwzględniając różne aspekty procesu historycznego;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dokonuje selekcji i hierarchizacji oraz integruje informacje pozyskane z różnych źródeł wiedzy.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Historia jako nauka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "definiuje podstawowe pojęcia (prehistoria, historia, historiografia, źródło historyczne);",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "przedstawia periodyzację dziejów powszechnych i ojczystych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Pradzieje i historia starożytnego Wschodu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wymienia najważniejsze cywilizacje starożytnego Bliskiego Wschodu (Sumerowie, Babilon, Egipt, Persja) oraz przedstawia ich wkład w kulturowe dziedzictwo ludzkości;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "omawia najważniejsze etapy w starożytnych dziejach narodu żydowskiego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świat starożytnych Greków",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "porównuje organizację społeczeństw Aten i Sparty oraz formy ustrojowe greckich poleis;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "charakteryzuje kulturowe i polityczne konsekwencje wojen grecko-perskich oraz podbojów Aleksandra Macedońskiego;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozpoznaje osiągnięcia kulturowe starożytnych Greków w dziedzinie filozofii, teorii społecznych, literatury i sztuki, ze szczególnym uwzględnieniem ich wkładu w kulturę europejską.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Społeczeństwo, życie polityczne i kultura starożytnego Rzymu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje przemiany ustrojowe i społeczne (w tym problem niewolnictwa) w państwie rzymskim doby republiki oraz cesarstwa, z uwzględnieniem roli Juliusza Cezara i Oktawiana Augusta;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "omawia kierunki i charakter ekspansji rzymskiej; wyjaśnia pojęcie imperium;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wyjaśnia genezę chrześcijaństwa i zmiany sytuacji chrześcijan w państwie rzymskim;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "charakteryzuje kulturowe znaczenie chrześcijaństwa;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "wyjaśnia wewnętrzne i zewnętrzne przyczyny upadku imperium rzymskiego i cesarstwa zachodniorzymskiego;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "rozpoznaje osiągnięcia kulturowe starożytnych Rzymian i ich wkład w kulturę europejską.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Bizancjum i świat islamu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "lokalizuje w czasie i przestrzeni cesarstwo bizantyjskie i charakteryzuje jego osiągnięcia w zakresie kultury;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę islamu i charakteryzuje główne zasady tej religii;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "przedstawia charakter i główne kierunki ekspansji arabskiej;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "opisuje charakterystyczne cechy kultury arabskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Europa wczesnego średniowiecza",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "opisuje zasięg terytorialny, organizację władzy, gospodarkę i kulturę państwa Franków, ze szczególnym uwzględnieniem polityki Karola Wielkiego;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "charakteryzuje ideę odnowienia cesarstwa rzymskiego na przykładzie jej realizacji przez państwo Karolingów oraz Ottonów;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "opisuje proces tworzenia się państw w Europie, z uwzględnieniem ich chrystianizacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Europa w okresie krucjat",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny rywalizacji papiestwa z cesarstwem o przewodnictwo w christianitas;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "charakteryzuje uwarunkowania wypraw krzyżowych do Ziemi Świętej oraz przedstawia ich skutki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Gospodarcze i społeczne realia średniowiecznej Europy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "charakteryzuje funkcjonowanie władzy, struktur społecznych i gospodarki w systemie feudalnym;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "opisuje charakterystyczne przejawy ożywienia społeczno-gospodarczego w Europie XI–XIII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Polska w okresie wczesnopiastowskim",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "wyjaśnia uwarunkowania powstania państwa polskiego i jego chrystianizacji, z uwzględnieniem roli Mieszka I i Bolesława Chrobrego;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie organizacji kościelnej dla funkcjonowania państwa wczesnopiastowskiego;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "opisuje zmiany terytorialne państwa polskiego w X–XII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Polska w okresie rozbicia dzielnicowego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny polityczne i społeczno-gospodarcze oraz następstwa rozbicia dzielnicowego;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "opisuje przemiany społecznogospodarcze na ziemiach polskich oraz ocenia społeczno-kulturowe skutki kolonizacji na prawie niemieckim;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "charakteryzuje proces przezwyciężenia rozbicia politycznego ziem polskich ze wskazaniem na rolę władców i Kościoła.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Europa późnego średniowiecza",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "charakteryzuje przemiany społeczne i gospodarcze w Europie w późnym średniowieczu;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "charakteryzuje następstwa upadku cesarstwa bizantyjskiego i ekspansji tureckiej dla Europy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Polska w XIV i XV w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "opisuje proces zjednoczeniowy i zmiany terytorialne państwa polskiego w XIV i XV w.;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "charakteryzuje rozwój monarchii stanowej w Polsce, uwzględniając strukturę społeczeństwa polskiego w późnym średniowieczu i rozwój przywilejów szlacheckich;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "wyjaśnia międzynarodowe i wewnętrzne uwarunkowania związków Polski z Węgrami i Litwą w XIV i XV w.;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "charakteryzuje i ocenia stosunki polsko-krzyżackie na płaszczyźnie politycznej, gospodarczej i kulturowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Kultura średniowiecza",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "wyjaśnia uniwersalny charakter kultury zachodniego średniowiecza, wskazując na wyjątkową rolę chrześcijaństwa (christianitas, łacina, etos rycerski i sztuka);",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "rozpoznaje dokonania okresu średniowiecza w dziedzinie kultury, z uwzględnieniem dorobku polskiego średniowiecza;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "określa znaczenie chrześcijaństwa w obrządku łacińskim dla rozwoju kultury polskiej;",
+          "items": []
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "charakteryzuje sztukę romańską i gotycką w odniesieniu do swojego regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Odkrycia geograficzne i europejski kolonializm doby nowożytnej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "charakteryzuje przyczyny, przebieg i skutki wypraw odkrywczych;",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "wyjaśnia wpływ wielkich odkryć geograficznych na społeczeństwo, gospodarkę i kulturę Europy oraz obszarów pozaeuropejskich.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Czasy renesansu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "charakteryzuje główne prądy ideowe epoki;",
+          "items": []
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "rozpoznaje dokonania twórców renesansowych w dziedzinie kultury;",
+          "items": []
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "charakteryzuje sztukę renesansową w odniesieniu do swojego regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "title": "Reformacja i jej skutki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "wyjaśnia religijne, polityczne, gospodarcze, społeczne, kulturowe uwarunkowania i następstwa reformacji, opisując jej główne nurty i postaci;",
+          "items": []
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "wyjaśnia rolę soboru trydenckiego i opisuje różne aspekty reformy Kościoła katolickiego;",
+          "items": []
+        },
+        {
+          "code": "XVI.3",
+          "label": "3)",
+          "text": "opisuje mapę wyznaniową Europy w XVI w. i miejsce Rzeczypospolitej na niej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "Europa w XVI i XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "wyjaśnia znaczenie wojny trzydziestoletniej;",
+          "items": []
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "porównuje ewolucję ustroju Francji i Anglii w XVII w.;",
+          "items": []
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "opisuje przemiany w kulturze europejskiej w XVII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Państwo polsko-litewskie w czasach ostatnich Jagiellonów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "opisuje zmiany terytorialne państwa polsko-litewskiego i charakteryzuje jego stosunki z sąsiadami w XVI w.;",
+          "items": []
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "ocenia funkcjonowanie najważniejszych instytucji życia politycznego w XVI-wiecznej Polsce;",
+          "items": []
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "omawia polską specyfikę w zakresie rozwiązań ustrojowych, struktury społecznej i modelu życia gospodarczego (gospodarka folwarczno-pańszczyźniana) na tle europejskim;",
+          "items": []
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "przedstawia sytuację wyznaniową na ziemiach państwa polsko-litewskiego w XVI w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Powstanie Rzeczypospolitej Obojga Narodów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIX.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny, okoliczności i następstwa zawarcia unii realnej między Koroną a Litwą;",
+          "items": []
+        },
+        {
+          "code": "XIX.2",
+          "label": "2)",
+          "text": "charakteryzuje ustrój Rzeczypospolitej Obojga Narodów w świetle postanowień unii lubelskiej;",
+          "items": []
+        },
+        {
+          "code": "XIX.3",
+          "label": "3)",
+          "text": "opisuje strukturę terytorialną i ludnościową Rzeczypospolitej Obojga Narodów;",
+          "items": []
+        },
+        {
+          "code": "XIX.4",
+          "label": "4)",
+          "text": "wyjaśnia prawne i kulturowe podstawy tolerancji religijnej na ziemiach Rzeczypospolitej Obojga Narodów w XVI w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XX",
+      "title": "Pierwsze wolne elekcje i ich następstwa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XX.1",
+          "label": "1)",
+          "text": "opisuje okoliczności, zasady, przebieg i następstwa pierwszych wolnych elekcji, uwzględniając artykuły henrykowskie i pacta conventa;",
+          "items": []
+        },
+        {
+          "code": "XX.2",
+          "label": "2)",
+          "text": "charakteryzuje działania Stefana Batorego w zakresie polityki wewnętrznej i zagranicznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXI",
+      "title": "Renesans w Polsce",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXI.1",
+          "label": "1)",
+          "text": "charakteryzuje i ocenia dorobek polskiej myśli politycznej doby renesansu;",
+          "items": []
+        },
+        {
+          "code": "XXI.2",
+          "label": "2)",
+          "text": "rozpoznaje dokonania twórców polskiego odrodzenia w dziedzinie kultury w odniesieniu do swojego regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXII",
+      "title": "Polityka wewnętrzna i zagraniczna Rzeczypospolitej Obojga Narodów w XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "omawia konflikty wewnętrzne i zewnętrzne Rzeczypospolitej Obojga Narodów w XVII w.;",
+          "items": []
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "ocenia znaczenie bitwy pod Wiedniem dla losów Rzeczypospolitej Obojga Narodów i Europy;",
+          "items": []
+        },
+        {
+          "code": "XXII.3",
+          "label": "3)",
+          "text": "charakteryzuje zmiany granic Rzeczypospolitej Obojga Narodów w XVII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIII",
+      "title": "Ustrój, społeczeństwo i kultura Rzeczypospolitej Obojga Narodów w XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIII.1",
+          "label": "1)",
+          "text": "opisuje proces oligarchizacji życia politycznego Rzeczypospolitej Obojga Narodów, uwzględniając wpływy obce, liberum veto i rokosze;",
+          "items": []
+        },
+        {
+          "code": "XXIII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny kryzysów wewnętrznych oraz załamania gospodarczego Rzeczypospolitej Obojga Narodów w XVII w.;",
+          "items": []
+        },
+        {
+          "code": "XXIII.3",
+          "label": "3)",
+          "text": "rozpoznaje dokonania twórców epoki baroku powstałe na terytorium Rzeczypospolitej Obojga Narodów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIV",
+      "title": "Europa w dobie oświecenia",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIV.1",
+          "label": "1)",
+          "text": "charakteryzuje postęp techniczny i przemiany kapitalistyczne w Europie Zachodniej;",
+          "items": []
+        },
+        {
+          "code": "XXIV.2",
+          "label": "2)",
+          "text": "wyjaśnia główne idee oświecenia i rozpoznaje dokonania epoki w dziedzinie kultury;",
+          "items": []
+        },
+        {
+          "code": "XXIV.3",
+          "label": "3)",
+          "text": "charakteryzuje procesy modernizacyjne w państwach sąsiadujących z Rzecząpospolitą Obojga Narodów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXV",
+      "title": "Rewolucje XVIII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXV.1",
+          "label": "1)",
+          "text": "wyjaśnia genezę i skutki rewolucji amerykańskiej;",
+          "items": []
+        },
+        {
+          "code": "XXV.2",
+          "label": "2)",
+          "text": "charakteryzuje ustrój Stanów Zjednoczonych Ameryki w świetle założeń konstytucji amerykańskiej;",
+          "items": []
+        },
+        {
+          "code": "XXV.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny i opisuje skutki rewolucji francuskiej;",
+          "items": []
+        },
+        {
+          "code": "XXV.4",
+          "label": "4)",
+          "text": "przedstawia wkład Polaków w walkę o niepodległość Stanów Zjednoczonych Ameryki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVI",
+      "title": "Rzeczpospolita w XVIII w. (od czasów saskich do Konstytucji 3 maja)",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVI.1",
+          "label": "1)",
+          "text": "opisuje i ocenia sytuację wewnętrzną oraz międzynarodową Rzeczypospolitej w czasach saskich;",
+          "items": []
+        },
+        {
+          "code": "XXVI.2",
+          "label": "2)",
+          "text": "charakteryzuje politykę Rosji, Prus i Austrii wobec Rzeczypospolitej ze wskazaniem przejawów osłabienia suwerenności państwa polskiego;",
+          "items": []
+        },
+        {
+          "code": "XXVI.3",
+          "label": "3)",
+          "text": "przedstawia reformy z pierwszych lat panowania Stanisława Augusta;",
+          "items": []
+        },
+        {
+          "code": "XXVI.4",
+          "label": "4)",
+          "text": "wyjaśnia przyczyny i przedstawia zasięg terytorialny pierwszego rozbioru Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XXVI.5",
+          "label": "5)",
+          "text": "wyjaśnia okoliczności zwołania Sejmu Wielkiego i przedstawia jego reformy, ze szczególnym uwzględnieniem postanowień Konstytucji 3 maja.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVII",
+      "title": "Upadek Rzeczypospolitej (wojna z Rosją i powstanie kościuszkowskie)",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVII.1",
+          "label": "1)",
+          "text": "wyjaśnia wpływ konfederacji targowickiej na wybuch wojny z Rosją;",
+          "items": []
+        },
+        {
+          "code": "XXVII.2",
+          "label": "2)",
+          "text": "charakteryzuje przebieg powstania kościuszkowskiego, z uwzględnieniem roli jego przywódców;",
+          "items": []
+        },
+        {
+          "code": "XXVII.3",
+          "label": "3)",
+          "text": "opisuje zasięg terytorialny drugiego i trzeciego rozbioru Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XXVII.4",
+          "label": "4)",
+          "text": "przedstawia przyczyny upadku Rzeczypospolitej w XVIII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVIII",
+      "title": "Kultura doby oświecenia w Rzeczypospolitej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVIII.1",
+          "label": "1)",
+          "text": "rozpoznaje dokonania polskiego oświecenia w dziedzinie kultury w odniesieniu do swojego regionu;",
+          "items": []
+        },
+        {
+          "code": "XXVIII.2",
+          "label": "2)",
+          "text": "omawia rolę instytucji oświeceniowych (Komisja Edukacji Narodowej, Biblioteka Załuskich).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIX",
+      "title": "Epoka napoleońska",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIX.1",
+          "label": "1)",
+          "text": "charakteryzuje walkę Francji o dominację w Europie;",
+          "items": []
+        },
+        {
+          "code": "XXIX.2",
+          "label": "2)",
+          "text": "przedstawia przykłady zaangażowania się Polaków po stronie Napoleona, z uwzględnieniem Legionów Polskich we Włoszech;",
+          "items": []
+        },
+        {
+          "code": "XXIX.3",
+          "label": "3)",
+          "text": "charakteryzuje genezę, ustrój i dzieje Księstwa Warszawskiego;",
+          "items": []
+        },
+        {
+          "code": "XXIX.4",
+          "label": "4)",
+          "text": "ocenia znaczenie epoki napoleońskiej dla losów Francji i Europy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXX",
+      "title": "Europa i świat po kongresie wiedeńskim",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXX.1",
+          "label": "1)",
+          "text": "przedstawia decyzje kongresu wiedeńskiego w odniesieniu do Europy i świata, z uwzględnieniem podziału ziem polskich;",
+          "items": []
+        },
+        {
+          "code": "XXX.2",
+          "label": "2)",
+          "text": "przedstawia przebieg rewolucji przemysłowej oraz wskazuje jej najważniejsze konsekwencje społeczno-gospodarcze;",
+          "items": []
+        },
+        {
+          "code": "XXX.3",
+          "label": "3)",
+          "text": "omawia najważniejsze prądy kulturowe oraz nurty ideowe w I połowie XIX w.;",
+          "items": []
+        },
+        {
+          "code": "XXX.4",
+          "label": "4)",
+          "text": "wyjaśnia genezę i skutki Wiosny Ludów;",
+          "items": []
+        },
+        {
+          "code": "XXX.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie wojny krymskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXI",
+      "title": "Ziemie polskie i ich mieszkańcy w latach 1815–1848",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXI.1",
+          "label": "1)",
+          "text": "charakteryzuje sytuację polityczną, społeczno-gospodarczą i kulturową Królestwa Polskiego, ziem zabranych, zaboru pruskiego i austriackiego;",
+          "items": []
+        },
+        {
+          "code": "XXXI.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę powstania listopadowego i opisuje jego następstwa;",
+          "items": []
+        },
+        {
+          "code": "XXXI.3",
+          "label": "3)",
+          "text": "opisuje działania władz powstańczych, charakter toczonych walk oraz międzynarodową reakcję na powstanie listopadowe;",
+          "items": []
+        },
+        {
+          "code": "XXXI.4",
+          "label": "4)",
+          "text": "wyjaśnia okoliczności, w jakich doszło do rabacji galicyjskiej;",
+          "items": []
+        },
+        {
+          "code": "XXXI.5",
+          "label": "5)",
+          "text": "rozpoznaje i charakteryzuje dorobek kultury polskiej w I połowie XIX w., z uwzględnieniem romantycznego mesjanizmu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXII",
+      "title": "Powstanie styczniowe i jego następstwa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXII.1",
+          "label": "1)",
+          "text": "wyjaśnia genezę powstania styczniowego i opisuje jego następstwa;",
+          "items": []
+        },
+        {
+          "code": "XXXII.2",
+          "label": "2)",
+          "text": "opisuje działania władz powstańczych, charakter toczonych walk oraz międzynarodową reakcję na powstanie (postawa Francji i Prus);",
+          "items": []
+        },
+        {
+          "code": "XXXII.3",
+          "label": "3)",
+          "text": "charakteryzuje organizację polskiego państwa podziemnego w okresie powstania styczniowego oraz rolę jego przywódców;",
+          "items": []
+        },
+        {
+          "code": "XXXII.4",
+          "label": "4)",
+          "text": "przedstawia problem uwłaszczenia chłopów w zaborze rosyjskim oraz porównuje go z procesem uwłaszczeniowym w pozostałych zaborach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIII",
+      "title": "Europa i świat w II połowie XIX i na początku XX w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXIII.1",
+          "label": "1)",
+          "text": "porównuje procesy zjednoczeniowe Włoch i Niemiec w XIX w.;",
+          "items": []
+        },
+        {
+          "code": "XXXIII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny i skutki wojny secesyjnej w Stanach Zjednoczonych Ameryki;",
+          "items": []
+        },
+        {
+          "code": "XXXIII.3",
+          "label": "3)",
+          "text": "omawia przyczyny, zasięg i następstwa ekspansji kolonialnej państw europejskich, Stanów Zjednoczonych Ameryki i Japonii.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIV",
+      "title": "Przemiany gospodarcze i społeczne. Nowe prądy ideowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXIV.1",
+          "label": "1)",
+          "text": "przedstawia przemiany gospodarcze w Europie i na świecie, wymienia najważniejsze odkrycia naukowe i dokonania techniczne; charakteryzuje procesy migracyjne;",
+          "items": []
+        },
+        {
+          "code": "XXXIV.2",
+          "label": "2)",
+          "text": "charakteryzuje nowe prądy ideowe (nacjonalizm, socjalizm, ruch chrześcijańsko-społeczny) i kulturowe, emancypację kobiet, przemiany obyczajowe i początki kultury masowej;",
+          "items": []
+        },
+        {
+          "code": "XXXIV.3",
+          "label": "3)",
+          "text": "wyjaśnia procesy demokratyzacji ustrojów państw Europy Zachodniej;",
+          "items": []
+        },
+        {
+          "code": "XXXIV.4",
+          "label": "4)",
+          "text": "charakteryzuje różne formy zorganizowanej działalności robotników.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXV",
+      "title": "Ziemie polskie pod zaborami w II połowie XIX i na początku XX w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXV.1",
+          "label": "1)",
+          "text": "wyjaśnia cele i porównuje metody polityki zaborców wobec mieszkańców ziem dawnej Rzeczypospolitej (w tym ziem zabranych) – rusyfikacja, germanizacja, autonomia galicyjska;",
+          "items": []
+        },
+        {
+          "code": "XXXV.2",
+          "label": "2)",
+          "text": "porównuje zmiany zachodzące w sytuacji społeczno-gospodarczej w trzech zaborach;",
+          "items": []
+        },
+        {
+          "code": "XXXV.3",
+          "label": "3)",
+          "text": "charakteryzuje postawy społeczeństwa polskiego w stosunku do zaborców;",
+          "items": []
+        },
+        {
+          "code": "XXXV.4",
+          "label": "4)",
+          "text": "charakteryzuje proces formowania się nowoczesnej świadomości narodowej Polaków i innych grup narodowych zamieszkujących tereny dawnej Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XXXV.5",
+          "label": "5)",
+          "text": "przedstawia genezę nowoczesnych ruchów politycznych (socjalizm, ruch ludowy, ruch narodowy), z uwzględnieniem ich przedstawicieli, w tym: Wincentego Witosa, Ignacego Daszyńskiego, Romana Dmowskiego, Józefa Piłsudskiego i Wojciecha Korfantego;",
+          "items": []
+        },
+        {
+          "code": "XXXV.6",
+          "label": "6)",
+          "text": "wyjaśnia genezę, charakter i skutki rewolucji w latach 1905–1907 w Królestwie Polskim.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVI",
+      "title": "Kultura i nauka polska w II połowie XIX i na początku XX w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXVI.1",
+          "label": "1)",
+          "text": "wyjaśnia specyfikę polskiego pozytywizmu;",
+          "items": []
+        },
+        {
+          "code": "XXXVI.2",
+          "label": "2)",
+          "text": "rozpoznaje dorobek kultury polskiej doby pozytywizmu i Młodej Polski;",
+          "items": []
+        },
+        {
+          "code": "XXXVI.3",
+          "label": "3)",
+          "text": "rozpoznaje najważniejszych ludzi nauki oraz omawia ich dokonania.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVII",
+      "title": "I wojna światowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXVII.1",
+          "label": "1)",
+          "text": "wyjaśnia pośrednie i bezpośrednie przyczyny wybuchu wojny;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.2",
+          "label": "2)",
+          "text": "opisuje charakter działań wojennych na różnych frontach;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.3",
+          "label": "3)",
+          "text": "wyjaśnia okoliczności przystąpienia Stanów Zjednoczonych Ameryki do wojny i ich rolę w konflikcie;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.4",
+          "label": "4)",
+          "text": "przedstawia przyczyny i skutki rewolucji lutowej i październikowej w Rosji;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.5",
+          "label": "5)",
+          "text": "wyjaśnia przyczyny klęski państw centralnych i Rosji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVIII",
+      "title": "Sprawa polska w przededniu i podczas I wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXVIII.1",
+          "label": "1)",
+          "text": "omawia stosunek państw zaborczych do sprawy polskiej w przededniu i po wybuchu wojny, z uwzględnieniem poboru polskich rekrutów do walczących ze sobą armii;",
+          "items": []
+        },
+        {
+          "code": "XXXVIII.2",
+          "label": "2)",
+          "text": "przedstawia koncepcje polskich ugrupowań politycznych wobec nadciągającego konfliktu światowego;",
+          "items": []
+        },
+        {
+          "code": "XXXVIII.3",
+          "label": "3)",
+          "text": "analizuje umiędzynarodowienie sprawy polskiej;",
+          "items": []
+        },
+        {
+          "code": "XXXVIII.4",
+          "label": "4)",
+          "text": "charakteryzuje przykłady zaangażowania militarnego Polaków podczas wojny, ze szczególnym uwzględnieniem losów Legionów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIX",
+      "title": "Europa i świat po I wojnie światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXXIX.1",
+          "label": "1)",
+          "text": "charakteryzuje polityczne, społeczne, gospodarcze i kulturowe następstwa I wojny światowej; ocenia straty wojenne;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.2",
+          "label": "2)",
+          "text": "przedstawia postanowienia traktatu wersalskiego; wskazuje słabe strony ładu wersalskiego;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.3",
+          "label": "3)",
+          "text": "wyjaśnia znaczenie układów z Rapallo i Locarno dla ładu międzynarodowego;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.4",
+          "label": "4)",
+          "text": "charakteryzuje wielki kryzys gospodarczy;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.5",
+          "label": "5)",
+          "text": "rozpoznaje dorobek okresu międzywojennego w dziedzinie kultury i nauki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XL",
+      "title": "Narodziny i rozwój totalitaryzmów w okresie międzywojennym",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XL.1",
+          "label": "1)",
+          "text": "wyjaśnia genezę państwa sowieckiego i charakteryzuje jego politykę wewnętrzną i zagraniczną w okresie międzywojennym;",
+          "items": []
+        },
+        {
+          "code": "XL.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę faszyzmu i charakteryzuje faszystowskie Włochy;",
+          "items": []
+        },
+        {
+          "code": "XL.3",
+          "label": "3)",
+          "text": "charakteryzuje genezę i główne idee niemieckiego narodowego socjalizmu oraz drogę Hitlera do władzy w Niemczech;",
+          "items": []
+        },
+        {
+          "code": "XL.4",
+          "label": "4)",
+          "text": "charakteryzuje politykę wewnętrzną i zagraniczną III Rzeszy Niemieckiej w latach 30.;",
+          "items": []
+        },
+        {
+          "code": "XL.5",
+          "label": "5)",
+          "text": "porównuje funkcjonowanie aparatu terroru w ZSRS i III Rzeszy Niemieckiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLI",
+      "title": "Walka o odrodzenie państwa polskiego po I wojnie światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLI.1",
+          "label": "1)",
+          "text": "analizuje proces formowania się centralnego ośrodka władzy państwowej;",
+          "items": []
+        },
+        {
+          "code": "XLI.2",
+          "label": "2)",
+          "text": "przedstawia postanowienia konferencji pokojowej w Paryżu dotyczące Polski;",
+          "items": []
+        },
+        {
+          "code": "XLI.3",
+          "label": "3)",
+          "text": "charakteryzuje proces kształtowania się polskiej granicy z Niemcami, z uwzględnieniem powstania wielkopolskiego, powstań śląskich i plebiscytów;",
+          "items": []
+        },
+        {
+          "code": "XLI.4",
+          "label": "4)",
+          "text": "charakteryzuje proces kształtowania się polskiej granicy wschodniej, ze szczególnym uwzględnieniem wojny polsko-bolszewickiej;",
+          "items": []
+        },
+        {
+          "code": "XLI.5",
+          "label": "5)",
+          "text": "porównuje kształt terytorialny I i II Rzeczypospolitej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLII",
+      "title": "Dzieje polityczne II Rzeczypospolitej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLII.1",
+          "label": "1)",
+          "text": "charakteryzuje ustrój polityczny II Rzeczypospolitej na podstawie konstytucji marcowej z 1921 r.;",
+          "items": []
+        },
+        {
+          "code": "XLII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny przewrotu majowego, charakteryzuje jego przebieg oraz ocenia skutki ustrojowe (nowela sierpniowa, konstytucja kwietniowa z 1935 r.);",
+          "items": []
+        },
+        {
+          "code": "XLII.3",
+          "label": "3)",
+          "text": "charakteryzuje życie polityczne w Polsce w czasie rządów sanacyjnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLIII",
+      "title": "Społeczeństwo i gospodarka II Rzeczypospolitej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLIII.1",
+          "label": "1)",
+          "text": "charakteryzuje skalę i skutki wojennych zniszczeń oraz „dziedzictwo” pozaborowe;",
+          "items": []
+        },
+        {
+          "code": "XLIII.2",
+          "label": "2)",
+          "text": "charakteryzuje strukturę społeczeństwa II Rzeczypospolitej, uwzględniając jego wielonarodowy, wielokulturowy i wieloreligijny charakter;",
+          "items": []
+        },
+        {
+          "code": "XLIII.3",
+          "label": "3)",
+          "text": "omawia skutki światowego kryzysu gospodarczego na ziemiach polskich;",
+          "items": []
+        },
+        {
+          "code": "XLIII.4",
+          "label": "4)",
+          "text": "charakteryzuje i ocenia osiągnięcia gospodarcze II Rzeczypospolitej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLIV",
+      "title": "Kultura i nauka w okresie II Rzeczypospolitej",
+      "intro": "Uczeń: rozpoznaje osiągnięcia w dziedzinie kultury i nauki z okresu II Rzeczypospolitej oraz ich twórców.",
+      "items": []
+    },
+    {
+      "code": "XLV",
+      "title": "Świat na drodze do II wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLV.1",
+          "label": "1)",
+          "text": "przedstawia ideologiczne, polityczne i gospodarcze przyczyny wybuchu II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "XLV.2",
+          "label": "2)",
+          "text": "wyjaśnia wpływ polityki hitlerowskich Niemiec oraz Związku Sowieckiego na rozbijanie systemu wersalskiego;",
+          "items": []
+        },
+        {
+          "code": "XLV.3",
+          "label": "3)",
+          "text": "charakteryzuje politykę appeasementu;",
+          "items": []
+        },
+        {
+          "code": "XLV.4",
+          "label": "4)",
+          "text": "wyjaśnia genezę paktu Ribbentrop-Mołotow i przedstawia jego postanowienia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVI",
+      "title": "Wojna obronna Polski w 1939 r. Agresja Niemiec (1 września) i Związku Sowieckiego (17 września)",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLVI.1",
+          "label": "1)",
+          "text": "charakteryzuje położenie międzynarodowe Polski w przededniu wybuchu II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "XLVI.2",
+          "label": "2)",
+          "text": "wyjaśnia cele wojenne hitlerowskich Niemiec i ZSRS; charakteryzuje niemieckie i sowieckie uzasadnienia agresji na Polskę;",
+          "items": []
+        },
+        {
+          "code": "XLVI.3",
+          "label": "3)",
+          "text": "charakteryzuje etapy wojny obronnej, podaje przykłady bohaterstwa obrońców, uwzględniając żołnierzy i ludność cywilną oraz zbrodni wojennych dokonanych przez agresorów, z uwzględnieniem własnego regionu;",
+          "items": []
+        },
+        {
+          "code": "XLVI.4",
+          "label": "4)",
+          "text": "przedstawia podział ziem polskich między okupantów;",
+          "items": []
+        },
+        {
+          "code": "XLVI.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie powołania polskich władz państwowych i sił zbrojnych na uchodźstwie;",
+          "items": []
+        },
+        {
+          "code": "XLVI.6",
+          "label": "6)",
+          "text": "wyjaśnia przyczyny przegrania przez Polskę wojny obronnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVII",
+      "title": "II wojna światowa i jej etapy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLVII.1",
+          "label": "1)",
+          "text": "charakteryzuje etapy agresji i aneksji obu totalitarnych mocarstw;",
+          "items": []
+        },
+        {
+          "code": "XLVII.2",
+          "label": "2)",
+          "text": "sytuuje w czasie i przestrzeni przełomowe wydarzenia II wojny światowej (polityczne i militarne);",
+          "items": []
+        },
+        {
+          "code": "XLVII.3",
+          "label": "3)",
+          "text": "charakteryzuje politykę hitlerowskich Niemiec na terenach okupowanej Europy, z uwzględnieniem różnic w modelach polityki okupacyjnej realizowanej przez Niemcy na wschodzie i zachodzie;",
+          "items": []
+        },
+        {
+          "code": "XLVII.4",
+          "label": "4)",
+          "text": "wyjaśnia przyczyny klęski państw Osi;",
+          "items": []
+        },
+        {
+          "code": "XLVII.5",
+          "label": "5)",
+          "text": "opisuje uwarunkowania militarne i polityczne konferencji Wielkiej Trójki (Teheran, Jałta, Poczdam) oraz przedstawia ich ustalenia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVIII",
+      "title": "Polska pod okupacją niemiecką i sowiecką",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLVIII.1",
+          "label": "1)",
+          "text": "przedstawia realia życia codziennego w okupowanej Polsce;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.2",
+          "label": "2)",
+          "text": "wymienia i charakteryzuje przykłady zbrodni niemieckich i sowieckich – zarówno tych o wymiarze ogólnokrajowym (np. zbrodnia katyńska, Auschwitz-Birkenau), jak i regionalnym (np. Palmiry, Piaśnica, Ponary);",
+          "items": []
+        },
+        {
+          "code": "XLVIII.3",
+          "label": "3)",
+          "text": "porównuje system sowieckich i niemieckich obozów pracy, obozów koncentracyjnych oraz obozów zagłady; omawia kwestie deportacji i wysiedleń ludności polskiej;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.4",
+          "label": "4)",
+          "text": "wyjaśnia przyczyny i znaczenie konfliktu polsko-ukraińskiego, w tym ludobójstwa ludności polskiej na Wołyniu i w Małopolsce Wschodniej;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.5",
+          "label": "5)",
+          "text": "charakteryzuje różne postawy polskiego społeczeństwa wobec polityki okupantów, wymienia przykłady heroizmu Polaków;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.6",
+          "label": "6)",
+          "text": "charakteryzuje sytuację i postawy dzieci i młodzieży pod okupacją niemiecką i sowiecką;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.7",
+          "label": "7)",
+          "text": "omawia sposoby upamiętnienia zbrodni obu okupantów oraz heroizmu Polaków na przykładzie:",
+          "items": [
+            {
+              "code": "XLVIII.7.a",
+              "label": "a)",
+              "text": "Muzeum Powstania Warszawskiego,",
+              "items": []
+            },
+            {
+              "code": "XLVIII.7.b",
+              "label": "b)",
+              "text": "Państwowego Muzeum Auschwitz-Birkenau w Oświęcimiu,",
+              "items": []
+            },
+            {
+              "code": "XLVIII.7.c",
+              "label": "c)",
+              "text": "Polskiego Cmentarza Wojennego w Katyniu.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "XLIX",
+      "title": "Niemiecka polityka eksterminacji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XLIX.1",
+          "label": "1)",
+          "text": "przedstawia ideologiczne podstawy eksterminacji Żydów oraz innych grup etnicznych i społecznych przez Niemcy hitlerowskie;",
+          "items": []
+        },
+        {
+          "code": "XLIX.2",
+          "label": "2)",
+          "text": "charakteryzuje etapy eksterminacji Żydów (dyskryminacja, stygmatyzacja, izolacja, zagłada);",
+          "items": []
+        },
+        {
+          "code": "XLIX.3",
+          "label": "3)",
+          "text": "opisuje położenie ludności żydowskiej oraz formy oporu, na przykładzie powstania w getcie warszawskim;",
+          "items": []
+        },
+        {
+          "code": "XLIX.4",
+          "label": "4)",
+          "text": "charakteryzuje postawy społeczeństwa polskiego i społeczności międzynarodowej wobec Holokaustu, z uwzględnieniem Sprawiedliwych, na przykładzie Ireny Sendlerowej, Antoniny i Jana Żabińskich oraz rodziny Ulmów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "title": "Działalność władz Rzeczypospolitej Polskiej na uchodźstwie i w okupowanym kraju",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "L.1",
+          "label": "1)",
+          "text": "omawia działalność rządu Rzeczypospolitej Polskiej na uchodźstwie;",
+          "items": []
+        },
+        {
+          "code": "L.2",
+          "label": "2)",
+          "text": "ocenia znaczenie układu Sikorski-Majski dla obywateli polskich znajdujących się pod okupacją sowiecką;",
+          "items": []
+        },
+        {
+          "code": "L.3",
+          "label": "3)",
+          "text": "przedstawia przykłady bohaterstwa żołnierzy polskich na frontach II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "L.4",
+          "label": "4)",
+          "text": "analizuje politykę mocarstw wobec sprawy polskiej w czasie II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "L.5",
+          "label": "5)",
+          "text": "charakteryzuje organizację i cele Polskiego Państwa Podziemnego;",
+          "items": []
+        },
+        {
+          "code": "L.6",
+          "label": "6)",
+          "text": "charakteryzuje polityczną i militarną działalność Armii Krajowej oraz Narodowych Sił Zbrojnych i Batalionów Chłopskich; wskazuje różne formy oporu wobec okupantów;",
+          "items": []
+        },
+        {
+          "code": "L.7",
+          "label": "7)",
+          "text": "omawia uwarunkowania i cele akcji „Burza”;",
+          "items": []
+        },
+        {
+          "code": "L.8",
+          "label": "8)",
+          "text": "charakteryzuje powstanie warszawskie (uwarunkowania polityczne, charakter przebiegu walk, położenie ludności cywilnej, ludobójstwo na Woli, następstwa powstania, postawę aliantów zachodnich i Związku Sowieckiego).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LI",
+      "title": "Świat po II wojnie światowej. Początek zimnej wojny",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LI.1",
+          "label": "1)",
+          "text": "charakteryzuje polityczne, społeczne, gospodarcze i kulturowe skutki II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "LI.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę zimnej wojny i wskazuje najpoważniejsze punkty zapalne w pierwszej jej fazie (wojna w Korei, problem niemiecki);",
+          "items": []
+        },
+        {
+          "code": "LI.3",
+          "label": "3)",
+          "text": "wyjaśnia genezę NATO i Układu Warszawskiego;",
+          "items": []
+        },
+        {
+          "code": "LI.4",
+          "label": "4)",
+          "text": "omawia proces sowietyzacji państw Europy Środkowo-Wschodniej i opór wobec komunizmu (Berlin – 1953 r., Węgry – 1956 r., Czechosłowacja – 1968 r.);",
+          "items": []
+        },
+        {
+          "code": "LI.5",
+          "label": "5)",
+          "text": "charakteryzuje skutki przejęcia władzy w Chinach przez komunistów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LII",
+      "title": "Dekolonizacja, integracja i nowe konflikty",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LII.1",
+          "label": "1)",
+          "text": "wyjaśnia genezę i skutki procesów dekolonizacyjnych w Azji i Afryce;",
+          "items": []
+        },
+        {
+          "code": "LII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny i przedstawia skutki konfliktów zimnowojennych, w tym: wojny w Wietnamie, kryzysu kubańskiego oraz wojny w Afganistanie;",
+          "items": []
+        },
+        {
+          "code": "LII.3",
+          "label": "3)",
+          "text": "wyjaśnia charakter konfliktów na Bliskim Wschodzie, ze szczególnym uwzględnieniem konfliktu arabsko-izraelskiego;",
+          "items": []
+        },
+        {
+          "code": "LII.4",
+          "label": "4)",
+          "text": "charakteryzuje genezę i etapy integracji europejskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIII",
+      "title": "Przemiany cywilizacyjne na świecie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LIII.1",
+          "label": "1)",
+          "text": "analizuje najważniejsze przemiany kulturowe i społeczne po II wojnie światowej;",
+          "items": []
+        },
+        {
+          "code": "LIII.2",
+          "label": "2)",
+          "text": "charakteryzuje tło kulturowe oraz konsekwencje rewolty studenckiej i rewolucji seksualnej przełomu lat 60. i 70.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIV",
+      "title": "Świat na przełomie tysiącleci",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LIV.1",
+          "label": "1)",
+          "text": "charakteryzuje przemiany społeczno-polityczne w Europie Środkowej i Wschodniej w latach 1989–1991;",
+          "items": []
+        },
+        {
+          "code": "LIV.2",
+          "label": "2)",
+          "text": "charakteryzuje procesy integracyjne oraz dezintegracyjne w Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LV",
+      "title": "Proces przejmowania władzy przez komunistów w Polsce (1944–1948)",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LV.1",
+          "label": "1)",
+          "text": "opisuje straty demograficzne, terytorialne, gospodarcze i kulturowe po II wojnie światowej;",
+          "items": []
+        },
+        {
+          "code": "LV.2",
+          "label": "2)",
+          "text": "charakteryzuje okoliczności i etapy przejmowania władzy w Polsce przez komunistów;",
+          "items": []
+        },
+        {
+          "code": "LV.3",
+          "label": "3)",
+          "text": "omawia przejawy oporu społecznego wobec komunizmu, w tym działalność opozycji legalnej oraz podziemia antykomunistycznego;",
+          "items": []
+        },
+        {
+          "code": "LV.4",
+          "label": "4)",
+          "text": "charakteryzuje okres odbudowy oraz ocenia projekt i realizację reformy rolnej i nacjonalizacji przemysłu oraz handlu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVI",
+      "title": "Stalinizm w Polsce i jego erozja",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LVI.1",
+          "label": "1)",
+          "text": "charakteryzuje proces sowietyzacji na płaszczyźnie ustrojowej, gospodarczo-społecznej i kulturowej;",
+          "items": []
+        },
+        {
+          "code": "LVI.2",
+          "label": "2)",
+          "text": "charakteryzuje terror stalinowski;",
+          "items": []
+        },
+        {
+          "code": "LVI.3",
+          "label": "3)",
+          "text": "opisuje relacje państwo – Kościół w okresie stalinizmu;",
+          "items": []
+        },
+        {
+          "code": "LVI.4",
+          "label": "4)",
+          "text": "wyjaśnia przyczyny, postulaty i następstwa poznańskiego czerwca oraz znaczenie wydarzeń październikowych 1956 r.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVII",
+      "title": "Polska w latach 1957–1981",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LVII.1",
+          "label": "1)",
+          "text": "charakteryzuje system władzy w latach 60. i 70. w PRL i stopień uzależnienia od ZSRS;",
+          "items": []
+        },
+        {
+          "code": "LVII.2",
+          "label": "2)",
+          "text": "opisuje proces industrializacji i funkcjonowanie gospodarki planowej;",
+          "items": []
+        },
+        {
+          "code": "LVII.3",
+          "label": "3)",
+          "text": "wyjaśnia genezę i następstwa kryzysów społecznych w latach 1968, 1970 i 1976;",
+          "items": []
+        },
+        {
+          "code": "LVII.4",
+          "label": "4)",
+          "text": "wyjaśnia społeczno-polityczną rolę Kościoła katolickiego, z uwzględnieniem roli prymasa Stefana Wyszyńskiego oraz papieża Jana Pawła II i jego wpływu na przemiany w Polsce;",
+          "items": []
+        },
+        {
+          "code": "LVII.5",
+          "label": "5)",
+          "text": "charakteryzuje i ocenia działalność opozycji politycznej w latach 1976– 1980;",
+          "items": []
+        },
+        {
+          "code": "LVII.6",
+          "label": "6)",
+          "text": "wyjaśnia przyczyny i następstwa strajków w 1980 r.;",
+          "items": []
+        },
+        {
+          "code": "LVII.7",
+          "label": "7)",
+          "text": "charakteryzuje ruch społeczny „Solidarność” i ocenia jego wpływ na przemiany społeczno-polityczne w Polsce i w Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVIII",
+      "title": "Dekada 1981–1989",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LVIII.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny i skutki wprowadzenia stanu wojennego oraz formy oporu społecznego;",
+          "items": []
+        },
+        {
+          "code": "LVIII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny zawarcia porozumienia okrągłego stołu, opisuje i ocenia jego skutki;",
+          "items": []
+        },
+        {
+          "code": "LVIII.3",
+          "label": "3)",
+          "text": "rozpoznaje największe powojenne polskie osiągnięcia w dziedzinie kultury i nauki, z uwzględnieniem twórczości emigracyjnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIX",
+      "title": "Narodziny III Rzeczypospolitej i jej miejsce w świecie na przełomie XX i XXI w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "LIX.1",
+          "label": "1)",
+          "text": "opisuje kluczowe przemiany ustrojowe w latach 1989–1997, wyjaśnia ich międzynarodowe uwarunkowania;",
+          "items": []
+        },
+        {
+          "code": "LIX.2",
+          "label": "2)",
+          "text": "ocenia proces transformacji ustrojowej i gospodarczej;",
+          "items": []
+        },
+        {
+          "code": "LIX.3",
+          "label": "3)",
+          "text": "charakteryzuje i ocenia polską politykę zagraniczną, w tym przystąpienie Polski do NATO i do Unii Europejskiej;",
+          "items": []
+        },
+        {
+          "code": "LIX.4",
+          "label": "4)",
+          "text": "charakteryzuje główne przemiany kulturowe, polityczne, społeczne i gospodarcze w Polsce w XXI w.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Zaproponowany układ treści nauczania stwarza możliwość pogłębionej względem szkoły podstawowej refleksji nad dziejami ojczystymi, z uwzględnieniem szerokiego kontekstu uwarunkowań wewnętrznych i międzynarodowych.\nTreści z zakresu rozszerzonego są zintegrowane z wymaganiami dla zakresu podstawowego – ich realizacja w oddziałach z rozszerzonym zakresem nauczania historii powinna być zatem prowadzona w sposób spójny. Nauczyciel może swobodnie (w ramach przewidzianej liczby godzin) rozkładać akcenty na różne zagadnienia tematyczne, uwzględniając możliwości i zainteresowania swoich uczniów. Wymagania określone w podstawie programowej w zakresie przedmiotu historia nie są gotowym programem nauczania i nie mogą być traktowane jako zestaw tematów lekcji. Stanowią rejestr zakładanych umiejętności, które ma opanować uczeń liceum ogólnokształcącego i technikum.\nW procesie nauczania i uczenia się nauczyciele i uczniowie powinni wykorzystywać wszelkie dostępne zasoby źródeł i opracowań historycznych, czemu sprzyja postęp technologiczny, który stwarza coraz szersze możliwości docierania do świadectw minionej rzeczywistości. Dobór metod nauczania i środków dydaktycznych stosowanych w procesie kształcenia powinien być zależny od możliwości i potrzeb uczniów. Repertuar tych metod i środków wyznaczają jedynie wiedza i wyobraźnia nauczycieli oraz entuzjazm uczniów. Swoboda w doborze metod nauczania, a także w zakresie wykorzystania środków dydaktycznych będzie stanowić o jakości nauczania historii i wynikających z niego efektów. Nieocenioną pomoc w misji historycznego edukowania młodych Polaków stanowią niezliczone instytucje publiczne i niepubliczne, których zasoby (w większości dostępne w formie cyfrowej) mogą stanowić źródło inspiracji i wsparcia dla uczniów i nauczycieli.\nDodatkowo ważne jest, aby w procesie nauczania wykorzystywać, w miarę możliwości, takie formy upamiętniania kluczowych wydarzeń historycznych, jak wycieczki do miejsc pamięci i muzeów, w tym znajdujących się w danym regionie.\nZaleca się także możliwie częste uwzględnianie lokalnych kontekstów czy przykładów podczas omawiania zagadnień o ponadlokalnym charakterze, nie tylko w związku z historią sztuki. Treści nauczania obejmują 59 działów tematycznych, w których znajdują się wymagania z zakresu podstawowego i z zakresu rozszerzonego. Przyjęty przez nauczyciela podział w realizacji poszczególnych działów tematycznych w danych klasach powinienem zapewnić, odpowiednią do zakresu wymagań, ich realizację w cyklu kształcenia.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "W kl. IV realizowana nie dłużej niż do końca stycznia.",
+    "includesBasicScope": null
+  }
+}

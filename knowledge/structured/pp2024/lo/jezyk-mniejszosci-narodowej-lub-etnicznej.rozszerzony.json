@@ -1,0 +1,299 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+  "subjectName": "Język mniejszości narodowej lub etnicznej",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "378–386"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa narodowego lub etnicznego",
+      "text": "1. Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości narodowej lub etnicznej.\n2. Pogłębianie znajomości historii narodowej lub etnicznej.\n3. Pogłębianie wiedzy z zakresu kultury narodowej lub etnicznej.\n4. Kształtowanie świadomego uczestnictwa w życiu społeczności lokalnej.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Pogłębianie znajomości historii narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Pogłębianie wiedzy z zakresu kultury narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Kształtowanie świadomego uczestnictwa w życiu społeczności lokalnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "text": "1. Rozumienie wartości języka ojczystego oraz jego funkcji w budowaniu wspólnoty rodzinnej, narodowej i kulturowej.\n2. Kształtowanie odpowiedzialności za świadome posługiwanie się językiem ojczystym.\n3. Poznawanie pojęć służących do opisywania języka jako narzędzia komunikacji.\n4. Zdobycie funkcjonalnej wiedzy na temat wybranych zagadnień z zakresu gramatyki.\n5. Pogłębianie umiejętności porozumiewania się (słuchania, mówienia, czytania i pisania) w sytuacjach prywatnych i publicznych, w tym z osobami z trudnościami w komunikowaniu się.\n6. Pogłębianie umiejętności poprawnego mówienia i pisania zgodnego z zasadami poprawności językowej.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Rozumienie wartości języka ojczystego oraz jego funkcji w budowaniu wspólnoty rodzinnej, narodowej i kulturowej.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Kształtowanie odpowiedzialności za świadome posługiwanie się językiem ojczystym.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Poznawanie pojęć służących do opisywania języka jako narzędzia komunikacji.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Zdobycie funkcjonalnej wiedzy na temat wybranych zagadnień z zakresu gramatyki.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Pogłębianie umiejętności porozumiewania się (słuchania, mówienia, czytania i pisania) w sytuacjach prywatnych i publicznych, w tym z osobami z trudnościami w komunikowaniu się.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Pogłębianie umiejętności poprawnego mówienia i pisania zgodnego z zasadami poprawności językowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "text": "1. Pogłębianie umiejętności analizy i interpretacji utworów literackich i innych tekstów kultury z wykorzystaniem właściwej terminologii.\n2. Rozumienie zależności między wydarzeniami historycznymi a literaturą i kulturą.\n3. Pogłębianie zdolności rozumienia wartości o charakterze narodowym, etnicznym i uniwersalnym.\n4. Kształtowanie świadomego uczestnictwa w kulturze.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Pogłębianie umiejętności analizy i interpretacji utworów literackich i innych tekstów kultury z wykorzystaniem właściwej terminologii.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Rozumienie zależności między wydarzeniami historycznymi a literaturą i kulturą.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Pogłębianie zdolności rozumienia wartości o charakterze narodowym, etnicznym i uniwersalnym.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Kształtowanie świadomego uczestnictwa w kulturze.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "text": "1. Rozwijanie i pogłębianie umiejętności wypowiadania się w różnych formach.\n2. Doskonalenie umiejętności wygłaszania, recytacji i interpretacji głosowej tekstów.\n3. Doskonalenie posługiwania się zasadami retoryki, w szczególności argumentowania.\n4. Doskonalenie umiejętności tworzenia wypowiedzi pisemnych.\n5. Wyrażanie własnych poglądów i opinii.\n6. Tworzenie wypowiedzi pisemnych, z uwzględnieniem estetyki tekstu i zasad jego organizacji, również z wykorzystaniem nowoczesnych technologii.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Rozwijanie i pogłębianie umiejętności wypowiadania się w różnych formach.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Doskonalenie umiejętności wygłaszania, recytacji i interpretacji głosowej tekstów.",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Doskonalenie posługiwania się zasadami retoryki, w szczególności argumentowania.",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4.",
+          "text": "Doskonalenie umiejętności tworzenia wypowiedzi pisemnych.",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5.",
+          "text": "Wyrażanie własnych poglądów i opinii.",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6.",
+          "text": "Tworzenie wypowiedzi pisemnych, z uwzględnieniem estetyki tekstu i zasad jego organizacji, również z wykorzystaniem nowoczesnych technologii.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa narodowego lub etnicznego",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozpoznaje w tekstach kultury problemy religijne, społeczne, polityczne związane z życiem mniejszości narodowej lub etnicznej;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie relacje międzykulturowe w Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Gramatyka. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto rozpoznaje i wskazuje wybrane cechy języka ojczystego/etnicznego; sytuuje język ojczysty/etniczny na tle innych języków używanych w Europie.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto rozróżnia i omawia na wybranych przykładach funkcje języka – poznawczą (kategoryzowanie świata), komunikacyjną (tworzenie wypowiedzi i stosowanie języka w aktach komunikacji) oraz społeczną (jednoczenie grupy i budowanie tożsamości zbiorowej – regionalnej, środowiskowej, narodowej).",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Odbiór przekazu językowego. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Ortografia i interpunkcja. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Analiza i interpretacja utworów literackich. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "dostrzega przemiany konwencji i praktykę ich łączenia (synkretyzm konwencji i gatunków);",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "dostrzega i potrafi komentować estetyczne wartości utworu literackiego;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "przeprowadza interpretację porównawczą utworów literackich;",
+              "items": []
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "w interpretacji eseju i felietonu wykorzystuje wiedzę o ich cechach gatunkowych.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Mówienie. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto rozróżnia normę językową wzorcową i użytkową.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Pisanie. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto adjustuje na poziomie elementarnym tekst pisany i dokonuje jego korekty.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Liceum ogólnokształcącym i technikum to czas wchodzenia młodego człowieka w dorosłe życie, pogłębiania poczucia własnej świadomości narodowej lub etnicznej, poznawania kultury, doskonalenia umiejętności komunikacyjnych, myślenia konkretnego i abstrakcyjnego. To również okres intensywnego rozwoju osobowości ucznia zarówno pod względem intelektualnym, jak i emocjonalnym, jego zainteresowań, wyznaczania sobie celów, do których dąży. Uczeń tworzy fundamenty swojego światopoglądu, kształtuje hierarchię wartości, samodzielnie analizuje i porządkuje rzeczywistość. Staje się świadomym odbiorcą kultury, potrafi systematyzować swoją wiedzę o języku, tradycji i współczesności, dostrzegać i rozumieć wartości narodowe oraz uniwersalne.\nZadaniem nauczyciela języka mniejszości narodowej lub etnicznej na III etapie edukacyjnym jest przede wszystkim:\n1) pogłębianie poczucia tożsamości narodowej lub etnicznej, szacunku do kultury i tradycji;\n2) rozwijanie motywacji do poznawania języka, kultury, tradycji;\n3) zapoznanie z najważniejszymi tendencjami w kulturze współczesnej mniejszości narodowej lub etnicznej;\n4) kształtowanie postawy otwartości wobec innych kultur i szacunku dla ich dorobku;\n5) pogłębianie umiejętności sprawnego posługiwania się językiem mniejszości narodowej lub etnicznej w różnych sytuacjach komunikacyjnych z zachowaniem norm kultury, etyki i etykiety językowej;\n6) pogłębianie umiejętności posługiwania się różnymi gatunkami wypowiedzi ustnych i pisemnych, które są niezbędne w edukacji szkolnej oraz w różnych sytuacjach życiowych;\n7) inspirowanie ucznia do samodzielnego poszukiwania źródeł wiedzy, również z wykorzystaniem środowiska wirtualnego z zachowaniem zasad bezpieczeństwa w sieci.\nNauczyciel odwołuje się do wiedzy i umiejętności, które uczeń nabył na wcześniejszych etapach edukacyjnych. Wprowadza go w świat kultury wysokiej, uczy świadomego, krytycznego odbioru tekstów kultury. Zwraca uwagę na specyfikę życia mniejszości narodowej lub etnicznej. Stwarza warunki do samodzielnego rozwoju intelektualnego oraz inspiruje do pogłębiania wiedzy. W tym celu stosuje wybrane metody wspierające rozwój ucznia, w tym metodę projektu polegającą na szerokiej współpracy między uczniami. W procesie nauczania są wykorzystywane cyfrowe narzędzia oraz zasoby edukacyjne dostępne w Internecie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik. Wymiar godzin wg odrębnych przepisów.",
+    "includesBasicScope": true
+  }
+}

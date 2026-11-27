@@ -1,0 +1,1828 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-polski",
+  "subjectName": "Język polski",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "30–48"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Kształcenie literackie i kulturowe",
+      "text": "1. Kształtowanie dojrzałości intelektualnej, emocjonalnej i moralnej uczniów.\n2. Rozumienie historii literatury i dziejów kultury jako procesu, a także dostrzeganie roli czynników wewnętrznych i zewnętrznych wpływających na ten proces.\n3. Rozumienie konieczności zachowania i rozwoju literatury i kultury w życiu jednostki oraz społeczeństwa.\n4. Rozróżnianie kultury wysokiej i popularnej oraz dostrzeganie związków między nimi.\n5. Znajomość wybranych utworów z literatury polskiej i światowej oraz umiejętność mówienia o nich z wykorzystaniem potrzebnej terminologii.\n6. Kształtowanie różnorodnych postaw czytelniczych: od spontanicznego czytania do odbioru opartego na podstawach naukowych.\n7. Kształcenie umiejętności czytania, analizowania i interpretowania literatury oraz innych tekstów kultury, a także ich wzajemnej korespondencji.\n8. Kształcenie umiejętności świadomego odbioru utworów literackich i tekstów kultury na różnych poziomach: dosłownym, metaforycznym, symbolicznym, aksjologicznym.\n9. Kształcenie umiejętności rozumienia roli mediów oraz ich wpływu na zachowania i postawy ludzi, a także krytycznego odbioru przekazów medialnych oraz świadomego korzystania z nich.\n10. Budowanie systemu wartości na fundamencie prawdy, dobra i piękna oraz szacunku dla człowieka.\n11. Kształcenie umiejętności rozpoznawania i wartościowania postaw budujących szacunek dla człowieka (np. wierność, odpowiedzialność, umiar) oraz służących budowaniu wspólnot: państwowej, narodowej, społecznej (np. patriotyzm, sprawiedliwość, obowiązkowość, szlachetność, walka, praca, odwaga, roztropność).",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Kształtowanie dojrzałości intelektualnej, emocjonalnej i moralnej uczniów.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Rozumienie historii literatury i dziejów kultury jako procesu, a także dostrzeganie roli czynników wewnętrznych i zewnętrznych wpływających na ten proces.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Rozumienie konieczności zachowania i rozwoju literatury i kultury w życiu jednostki oraz społeczeństwa.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Rozróżnianie kultury wysokiej i popularnej oraz dostrzeganie związków między nimi.",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5.",
+          "text": "Znajomość wybranych utworów z literatury polskiej i światowej oraz umiejętność mówienia o nich z wykorzystaniem potrzebnej terminologii.",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6.",
+          "text": "Kształtowanie różnorodnych postaw czytelniczych: od spontanicznego czytania do odbioru opartego na podstawach naukowych.",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7.",
+          "text": "Kształcenie umiejętności czytania, analizowania i interpretowania literatury oraz innych tekstów kultury, a także ich wzajemnej korespondencji.",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8.",
+          "text": "Kształcenie umiejętności świadomego odbioru utworów literackich i tekstów kultury na różnych poziomach: dosłownym, metaforycznym, symbolicznym, aksjologicznym.",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9.",
+          "text": "Kształcenie umiejętności rozumienia roli mediów oraz ich wpływu na zachowania i postawy ludzi, a także krytycznego odbioru przekazów medialnych oraz świadomego korzystania z nich.",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10.",
+          "text": "Budowanie systemu wartości na fundamencie prawdy, dobra i piękna oraz szacunku dla człowieka.",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11.",
+          "text": "Kształcenie umiejętności rozpoznawania i wartościowania postaw budujących szacunek dla człowieka (np. wierność, odpowiedzialność, umiar) oraz służących budowaniu wspólnot: państwowej, narodowej, społecznej (np. patriotyzm, sprawiedliwość, obowiązkowość, szlachetność, walka, praca, odwaga, roztropność).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "text": "1. Pogłębianie funkcjonalnej wiedzy z zakresu nauki o języku.\n2. Wzbogacanie umiejętności komunikacyjnych, stosowne wykorzystanie języka w różnych sytuacjach komunikacyjnych.\n3. Funkcjonalne wykorzystywanie wiedzy o języku w odczytaniu sensów zawartych w strukturze głębokiej tekstów literackich i nieliterackich.\n4. Świadome wykorzystanie działań językowych w formowaniu odpowiedzialności za własne zachowania językowe.\n5. Uwrażliwianie na piękno mowy ojczystej, wspomaganie rozwoju kultury językowej, doskonalenie umiejętności posługiwania się poprawną polszczyzną.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Pogłębianie funkcjonalnej wiedzy z zakresu nauki o języku.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Wzbogacanie umiejętności komunikacyjnych, stosowne wykorzystanie języka w różnych sytuacjach komunikacyjnych.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Funkcjonalne wykorzystywanie wiedzy o języku w odczytaniu sensów zawartych w strukturze głębokiej tekstów literackich i nieliterackich.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Świadome wykorzystanie działań językowych w formowaniu odpowiedzialności za własne zachowania językowe.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Uwrażliwianie na piękno mowy ojczystej, wspomaganie rozwoju kultury językowej, doskonalenie umiejętności posługiwania się poprawną polszczyzną.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi",
+      "text": "1. Doskonalenie umiejętności wyrażania własnych sądów, argumentacji i udziału w dyskusji.\n2. Wykorzystanie kompetencji językowych i komunikacyjnych w wypowiedziach ustnych i pisemnych.\n3. Kształcenie umiejętności formułowania i uzasadniania sądów na temat dzieł literackich oraz innych tekstów kultury.\n4. Doskonalenie umiejętności retorycznych, w szczególności zasad tworzenia spójnych i logicznych wypowiedzi oraz stosowania kompozycji odpowiedniej dla danej formy gatunkowej.\n5. Rozwijanie umiejętności tworzenia tekstów o wyższym stopniu złożoności.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Doskonalenie umiejętności wyrażania własnych sądów, argumentacji i udziału w dyskusji.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Wykorzystanie kompetencji językowych i komunikacyjnych w wypowiedziach ustnych i pisemnych.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Kształcenie umiejętności formułowania i uzasadniania sądów na temat dzieł literackich oraz innych tekstów kultury.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Doskonalenie umiejętności retorycznych, w szczególności zasad tworzenia spójnych i logicznych wypowiedzi oraz stosowania kompozycji odpowiedniej dla danej formy gatunkowej.",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Rozwijanie umiejętności tworzenia tekstów o wyższym stopniu złożoności.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Samokształcenie",
+      "text": "1. Rozwijanie zainteresowań humanistycznych.\n2. Doskonalenie umiejętności korzystania z różnych źródeł informacji, w tym zasobów cyfrowych, oceny ich rzetelności, wiarygodności i poprawności merytorycznej.\n3. Kształcenie nawyków systematycznego uczenia się, porządkowania zdobytej wiedzy i jej pogłębiania oraz syntezy poznanego materiału.\n4. Wyrabianie nawyku samodzielnej, systematycznej lektury.\n5. Rozwijanie uzdolnień i zainteresowań poprzez udział w różnych formach aktywności intelektualnej i twórczej.\n6. Umacnianie postawy poszanowania dla cudzej własności intelektualnej.\n7. Rozwijanie umiejętności efektywnego posługiwania się nowymi technologiami.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Rozwijanie zainteresowań humanistycznych.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Doskonalenie umiejętności korzystania z różnych źródeł informacji, w tym zasobów cyfrowych, oceny ich rzetelności, wiarygodności i poprawności merytorycznej.",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Kształcenie nawyków systematycznego uczenia się, porządkowania zdobytej wiedzy i jej pogłębiania oraz syntezy poznanego materiału.",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4.",
+          "text": "Wyrabianie nawyku samodzielnej, systematycznej lektury.",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5.",
+          "text": "Rozwijanie uzdolnień i zainteresowań poprzez udział w różnych formach aktywności intelektualnej i twórczej.",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6.",
+          "text": "Umacnianie postawy poszanowania dla cudzej własności intelektualnej.",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7.",
+          "text": "Rozwijanie umiejętności efektywnego posługiwania się nowymi technologiami.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Na III etapie edukacyjnym obowiązuje utrwalanie, poszerzanie i doskonalenie wiadomości i umiejętności nabytych w szkole podstawowej.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Kształcenie literackie i kulturowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Czytanie utworów literackich. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "rozumie podstawy periodyzacji literatury, sytuuje utwory literackie w poszczególnych okresach: starożytność, średniowiecze, renesans, barok, oświecenie, romantyzm, pozytywizm, Młoda Polska, dwudziestolecie międzywojenne, literatura wojny i okupacji, literatura lat 1945–1989 krajowa i emigracyjna, literatura po 1989 r.;",
+              "items": []
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "rozpoznaje w utworze literackim elementy fantastyki, symbolizmu, realizmu;",
+              "items": []
+            },
+            {
+              "code": "I.1.3",
+              "label": "3)",
+              "text": "rozróżnia gatunki epickie, liryczne, dramatyczne i synkretyczne, w tym: gatunki poznane w szkole podstawowej oraz epos, odę, tragedię antyczną, psalm, sonet, satyrę, balladę, dramat romantyczny, a także odmiany powieści i dramatu; wymienia ich podstawowe cechy gatunkowe;",
+              "items": []
+            },
+            {
+              "code": "I.1.4",
+              "label": "4)",
+              "text": "rozpoznaje w tekście literackim środki wyrazu artystycznego poznane w szkole podstawowej oraz środki znaczeniowe: oksymoron, peryfrazę, hiperbolę; leksykalne, w tym frazeologizmy; składniowe: antytezę, paralelizm, wyliczenie; wersyfikacyjne, w tym przerzutnię; określa ich funkcje;",
+              "items": []
+            },
+            {
+              "code": "I.1.5",
+              "label": "5)",
+              "text": "interpretuje treści alegoryczne i symboliczne utworu literackiego;",
+              "items": []
+            },
+            {
+              "code": "I.1.6",
+              "label": "6)",
+              "text": "rozpoznaje w tekstach literackich: ironię i autoironię, komizm, tragizm, humor, patos, groteskę; określa ich funkcje w tekście oraz rozumie wartościujący charakter;",
+              "items": []
+            },
+            {
+              "code": "I.1.7",
+              "label": "7)",
+              "text": "wykazuje się znajomością i zrozumieniem treści utworów wskazanych w podstawie programowej jako lektury obowiązkowe;",
+              "items": []
+            },
+            {
+              "code": "I.1.8",
+              "label": "8)",
+              "text": "rozpoznaje tematykę i problematykę poznanych tekstów oraz ich związek z programami epoki literackiej, zjawiskami społecznymi, historycznymi, egzystencjalnymi i estetycznymi;",
+              "items": []
+            },
+            {
+              "code": "I.1.9",
+              "label": "9)",
+              "text": "rozpoznaje w utworze i interpretuje sposoby kreowania: świata przedstawionego (fabuły, bohaterów, akcji, wątków, motywów), narracji, sytuacji lirycznej;",
+              "items": []
+            },
+            {
+              "code": "I.1.10",
+              "label": "10)",
+              "text": "rozumie pojęcia motywu literackiego i toposu; rozpoznaje podstawowe motywy i toposy oraz dostrzega żywotność motywów biblijnych i antycznych w utworach literackich; określa rolę motywów i toposów w tworzeniu znaczeń uniwersalnych;",
+              "items": []
+            },
+            {
+              "code": "I.1.11",
+              "label": "11)",
+              "text": "w interpretacji utworów literackich odwołuje się do tekstów poznanych w szkole podstawowej, w tym: trenów i pieśni Jana Kochanowskiego, bajek Ignacego Krasickiego, Dziadów cz. II oraz Pana Tadeusza (księgi: I, II, IV, X, XI, XII) Adama Mickiewicza, Zemsty Aleksandra Fredry, Balladyny Juliusza Słowackiego;",
+              "items": []
+            },
+            {
+              "code": "I.1.12",
+              "label": "12)",
+              "text": "porównuje utwory literackie lub ich fragmenty, dostrzega kontynuacje i nawiązania w porównywanych utworach, określa cechy wspólne i różne;",
+              "items": []
+            },
+            {
+              "code": "I.1.13",
+              "label": "13)",
+              "text": "przedstawia propozycję interpretacji utworu, wskazuje w tekście miejsca, które mogą stanowić argumenty na poparcie propozycji interpretacyjnej;",
+              "items": []
+            },
+            {
+              "code": "I.1.14",
+              "label": "14)",
+              "text": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, szczególnie kontekst historycznoliteracki, historyczny, polityczny, kulturowy, filozoficzny, biograficzny, mitologiczny, biblijny, egzystencjalny;",
+              "items": []
+            },
+            {
+              "code": "I.1.15",
+              "label": "15)",
+              "text": "rozpoznaje obecne w utworach literackich wartości uniwersalne i narodowe; określa ich rolę i związek z problematyką utworu oraz znaczenie dla budowania własnego systemu wartości.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "przetwarza i hierarchizuje informacje z tekstów, np. publicystycznych, popularnonaukowych, naukowych;",
+              "items": []
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "analizuje strukturę tekstu: odczytuje jego sens, główną myśl, sposób prowadzenia wywodu oraz argumentację;",
+              "items": []
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "rozpoznaje specyfikę tekstów publicystycznych (artykuł, felieton, reportaż), retorycznych (przemówienie), popularnonaukowych i naukowych (rozprawa); wśród tekstów prasowych rozróżnia wiadomość i komentarz; rozpoznaje środki językowe i ich funkcje zastosowane w tekstach; odczytuje informacje i przekazy jawne i ukryte; rozróżnia odpowiedzi właściwe i unikowe;",
+              "items": []
+            },
+            {
+              "code": "I.2.4",
+              "label": "4)",
+              "text": "charakteryzuje główne prądy filozoficzne oraz określa ich wpływ na kulturę epoki;",
+              "items": []
+            },
+            {
+              "code": "I.2.5",
+              "label": "5)",
+              "text": "odczytuje pozaliterackie teksty kultury, stosując kod właściwy w danej dziedzinie sztuki;",
+              "items": []
+            },
+            {
+              "code": "I.2.6",
+              "label": "6)",
+              "text": "odróżnia dzieła kultury wysokiej od tekstów kultury popularnej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Gramatyka języka polskiego. Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "wykorzystuje wiedzę z dziedziny fleksji, słowotwórstwa, frazeologii i składni w analizie i interpretacji tekstów oraz tworzeniu własnych wypowiedzi;",
+              "items": []
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "rozumie zróżnicowanie składniowe zdań wielokrotnie złożonych, rozpoznaje ich funkcje w tekście i wykorzystuje je w budowie wypowiedzi o różnym charakterze;",
+              "items": []
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "rozpoznaje argumentacyjny charakter różnych konstrukcji składniowych i ich funkcje w tekście; wykorzystuje je w budowie własnych wypowiedzi;",
+              "items": []
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "rozumie rolę szyku wyrazów w zdaniu oraz określa rolę jego przekształceń w budowaniu znaczenia wypowiedzi.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "rozróżnia pojęcia stylu i stylizacji, rozumie ich znaczenie w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "rozróżnia style funkcjonalne polszczyzny oraz rozumie zasady ich stosowania;",
+              "items": []
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "rozpoznaje rodzaje stylizacji (archaizacja, dialektyzacja, kolokwializacja, stylizacja środowiskowa, biblijna itp.) i określa ich funkcje w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "rozpoznaje i ocenia modę językową we współczesnym języku;",
+              "items": []
+            },
+            {
+              "code": "II.2.5",
+              "label": "5)",
+              "text": "rozpoznaje zapożyczenia w polszczyźnie i rozumie ich funkcje;",
+              "items": []
+            },
+            {
+              "code": "II.2.6",
+              "label": "6)",
+              "text": "zna, rozumie i funkcjonalnie wykorzystuje biblizmy, mitologizmy, sentencje, przysłowia i aforyzmy obecne w polskim dziedzictwie kulturowym;",
+              "items": []
+            },
+            {
+              "code": "II.2.7",
+              "label": "7)",
+              "text": "rozpoznaje słownictwo o charakterze wartościującym; odróżnia słownictwo neutralne od słownictwa o zabarwieniu emocjonalnym, oficjalne od potocznego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "rozumie pojęcie znaku językowego oraz język jako system znaków;",
+              "items": []
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "zna pojęcie aktu komunikacji językowej oraz jego składowe (komunikat, nadawca, odbiorca, kod, kontekst, kontakt);",
+              "items": []
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "rozpoznaje i określa funkcje tekstu (informatywną, poetycką, ekspresywną, impresywną, w tym perswazyjną);",
+              "items": []
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "rozpoznaje zjawiska powodujące niejednoznaczność wypowiedzi (homonimie, anakoluty, paradoksy), dba o jasność i precyzję komunikatu;",
+              "items": []
+            },
+            {
+              "code": "II.3.5",
+              "label": "5)",
+              "text": "posługuje się różnymi odmianami polszczyzny w zależności od sytuacji komunikacyjnej;",
+              "items": []
+            },
+            {
+              "code": "II.3.6",
+              "label": "6)",
+              "text": "odróżnia zamierzoną innowację językową od błędu językowego; określa funkcje innowacji językowej w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.3.7",
+              "label": "7)",
+              "text": "stosuje zasady etyki wypowiedzi; wartościuje wypowiedzi językowe, stosując kryteria, np. prawda – fałsz, poprawność – niepoprawność;",
+              "items": []
+            },
+            {
+              "code": "II.3.8",
+              "label": "8)",
+              "text": "rozpoznaje w tekstach manipulację, dezinformację, stereotyp językowy;",
+              "items": []
+            },
+            {
+              "code": "II.3.9",
+              "label": "9)",
+              "text": "stosuje zasady etykiety językowej w wypowiedziach ustnych i pisemnych odpowiednie do sytuacji.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Ortografia i interpunkcja. Uczeń:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "stosuje zasady ortografii i interpunkcji, w tym szczególnie: pisowni wielką i małą literą, pisowni łącznej i rozłącznej partykuły nie oraz partykuły -bym, -byś, -by z różnymi częściami mowy; pisowni zakończeń -ji, -ii, -i; zapisu przedrostków roz-, bez-, wes-, wz-, ws-; pisowni przyimków złożonych; pisowni nosówek (ą, ę) oraz połączeń om, on, em, en; pisowni skrótów i skrótowców;",
+              "items": []
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "wykorzystuje składniowo-znaczeniowy charakter interpunkcji do uwypuklenia sensów redagowanego przez siebie tekstu;",
+              "items": []
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "rozumie stylistyczną funkcję zamierzonego błędu ortograficznego w tekście artystycznym.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Elementy retoryki. Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "formułuje tezy i argumenty w wypowiedzi ustnej i pisemnej przy użyciu odpowiednich konstrukcji składniowych;",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "wskazuje i rozróżnia cele perswazyjne w wypowiedzi literackiej i nieliterackiej;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "rozumie i stosuje w tekstach retorycznych zasadę kompozycyjną (np. teza, argumenty, apel, pointa);",
+              "items": []
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "wyjaśnia, w jaki sposób użyte środki retoryczne (np. pytania retoryczne, wyliczenia, wykrzyknienia, paralelizmy, powtórzenia, apostrofy, przerzutnie, inwersje) oddziałują na odbiorcę;",
+              "items": []
+            },
+            {
+              "code": "III.1.5",
+              "label": "5)",
+              "text": "rozróżnia typy argumentów, w tym argumenty pozamerytoryczne (np. odwołujące się do litości, niewiedzy, groźby, autorytetu, argumenty ad personam);",
+              "items": []
+            },
+            {
+              "code": "III.1.6",
+              "label": "6)",
+              "text": "rozumie, na czym polega logika i konsekwencja toku rozumowania w wypowiedziach argumentacyjnych i stosuje je we własnych tekstach;",
+              "items": []
+            },
+            {
+              "code": "III.1.7",
+              "label": "7)",
+              "text": "odróżnia dyskusję od sporu i kłótni;",
+              "items": []
+            },
+            {
+              "code": "III.1.8",
+              "label": "8)",
+              "text": "rozróżnia pragmatyczny i etyczny wymiar obietnic składanych w tekstach reklamy;",
+              "items": []
+            },
+            {
+              "code": "III.1.9",
+              "label": "9)",
+              "text": "rozpoznaje elementy erystyki w dyskusji oraz ocenia je pod względem etycznym;",
+              "items": []
+            },
+            {
+              "code": "III.1.10",
+              "label": "10)",
+              "text": "rozumie zjawisko nowomowy; określa jego cechy i funkcje w tekście.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Mówienie i pisanie. Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;",
+              "items": []
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "buduje wypowiedź w sposób świadomy, ze znajomością jej funkcji językowej, z uwzględnieniem celu i adresata, z zachowaniem zasad retoryki;",
+              "items": []
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "reaguje na przejawy agresji językowej, np. zadając pytania, prosząc o rozwinięcie lub uzasadnienie stanowiska, wykazując sprzeczność wypowiedzi;",
+              "items": []
+            },
+            {
+              "code": "III.2.4",
+              "label": "4)",
+              "text": "zgodnie z normami formułuje pytania, odpowiedzi, oceny, redaguje informacje, uzasadnienia, komentarze, głos w dyskusji;",
+              "items": []
+            },
+            {
+              "code": "III.2.5",
+              "label": "5)",
+              "text": "tworzy spójne wypowiedzi w następujących formach gatunkowych: wypowiedź o charakterze argumentacyjnym, referat, definicja, notatka syntetyzująca;",
+              "items": []
+            },
+            {
+              "code": "III.2.6",
+              "label": "6)",
+              "text": "odróżnia streszczenie od parafrazy; funkcjonalnie stosuje je w zależności od celu wypowiedzi;",
+              "items": []
+            },
+            {
+              "code": "III.2.7",
+              "label": "7)",
+              "text": "tworzy plan kompozycyjny i dekompozycyjny tekstów o charakterze argumentacyjnym;",
+              "items": []
+            },
+            {
+              "code": "III.2.8",
+              "label": "8)",
+              "text": "stosuje retoryczne zasady kompozycyjne w tworzeniu własnego tekstu; wygłasza mowę z uwzględnieniem środków pozajęzykowych;",
+              "items": []
+            },
+            {
+              "code": "III.2.9",
+              "label": "9)",
+              "text": "w interpretacji przedstawia propozycję odczytania tekstu, formułuje argumenty na podstawie tekstu oraz znanych kontekstów, w tym własnego doświadczenia, przeprowadza logiczny wywód służący uprawomocnieniu formułowanych sądów;",
+              "items": []
+            },
+            {
+              "code": "III.2.10",
+              "label": "10)",
+              "text": "wykorzystuje wiedzę o języku w pracy redakcyjnej nad tekstem własnym, dokonuje korekty tekstu własnego, stosuje kryteria poprawności językowej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Samokształcenie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "rozwija umiejętność pracy samodzielnej m.in. przez przygotowanie różnorodnych form prezentacji własnego stanowiska;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "porządkuje informacje w problemowe całości poprzez ich wartościowanie; syntetyzuje poznawane treści wokół problemu, tematu, zagadnienia oraz wykorzystuje je w swoich wypowiedziach;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "korzysta z literatury naukowej lub popularnonaukowej;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "sporządza bibliografię i przypis bibliograficzny, także źródeł elektronicznych;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "dokonuje krytycznej selekcji źródeł;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "wybiera z tekstu odpowiednie cytaty i stosuje je w wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "posługuje się słownikami ogólnymi języka polskiego oraz słownikami specjalistycznymi (np. etymologicznymi, frazeologicznymi, skrótów, gwarowymi), także w wersji on-line;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "wykorzystuje multimedialne źródła informacji oraz dokonuje ich krytycznej oceny;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "gromadzi i przetwarza informacje;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "korzysta z zasobów multimedialnych, np. z: bibliotek, słowników on-line, wydawnictw e-book, autorskich stron internetowych; dokonuje wyboru źródeł internetowych z uwzględnieniem kryterium poprawności rzeczowej oraz krytycznie ocenia ich zawartość;",
+          "items": []
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "wykorzystuje formę projektu w przygotowaniu i prezentowaniu oraz popularyzowaniu swoich zainteresowań i osiągnięć.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Lektura obowiązkowa",
+      "intro": null,
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "Utwory literackie poznawane w całości",
+          "items": [
+            {
+              "code": "S1.1.1",
+              "label": "1)",
+              "text": "Jan Parandowski, Mitologia, część I: Grecja;",
+              "items": []
+            },
+            {
+              "code": "S1.1.2",
+              "label": "2)",
+              "text": "Sofokles, Antygona;",
+              "items": []
+            },
+            {
+              "code": "S1.1.3",
+              "label": "3)",
+              "text": "William Szekspir, Makbet;",
+              "items": []
+            },
+            {
+              "code": "S1.1.4",
+              "label": "4)",
+              "text": "Molier, Skąpiec;",
+              "items": []
+            },
+            {
+              "code": "S1.1.5",
+              "label": "5)",
+              "text": "Adam Mickiewicz, Dziady cz. III;",
+              "items": []
+            },
+            {
+              "code": "S1.1.6",
+              "label": "6)",
+              "text": "Bolesław Prus, Lalka;",
+              "items": []
+            },
+            {
+              "code": "S1.1.7",
+              "label": "7)",
+              "text": "Fiodor Dostojewski, Zbrodnia i kara;",
+              "items": []
+            },
+            {
+              "code": "S1.1.8",
+              "label": "8)",
+              "text": "Stanisław Wyspiański, Wesele;",
+              "items": []
+            },
+            {
+              "code": "S1.1.9",
+              "label": "9)",
+              "text": "Stefan Żeromski, Przedwiośnie;",
+              "items": []
+            },
+            {
+              "code": "S1.1.10",
+              "label": "10)",
+              "text": "Hanna Krall, Zdążyć przed Panem Bogiem;",
+              "items": []
+            },
+            {
+              "code": "S1.1.11",
+              "label": "11)",
+              "text": "Albert Camus, Dżuma;",
+              "items": []
+            },
+            {
+              "code": "S1.1.12",
+              "label": "12)",
+              "text": "George Orwell, Rok 1984;",
+              "items": []
+            },
+            {
+              "code": "S1.1.13",
+              "label": "13)",
+              "text": "Sławomir Mrożek, Tango.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "Krótkie utwory literackie poznawane w całości i utwory literackie poznawane we fragmentach",
+          "items": [
+            {
+              "code": "S1.2.1",
+              "label": "1)",
+              "text": "Biblia, w tym fragmenty Księgi Rodzaju, Księgi Hioba, Księgi Koheleta, Księgi Psalmów, Apokalipsy św. Jana;",
+              "items": []
+            },
+            {
+              "code": "S1.2.2",
+              "label": "2)",
+              "text": "Homer, Iliada (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.3",
+              "label": "3)",
+              "text": "wybrane utwory polskiego średniowiecza, w tym: Lament świętokrzyski (fragmenty), Rozmowa Mistrza Polikarpa ze Śmiercią (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.4",
+              "label": "4)",
+              "text": "Pieśń o Rolandzie (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.5",
+              "label": "5)",
+              "text": "Ignacy Krasicki, wybrana satyra;",
+              "items": []
+            },
+            {
+              "code": "S1.2.6",
+              "label": "6)",
+              "text": "Adam Mickiewicz, wybrane ballady, w tym Romantyczność;",
+              "items": []
+            },
+            {
+              "code": "S1.2.7",
+              "label": "7)",
+              "text": "Henryk Sienkiewicz, Potop (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.8",
+              "label": "8)",
+              "text": "Władysław Stanisław Reymont, Chłopi (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.9",
+              "label": "9)",
+              "text": "Witold Gombrowicz, Ferdydurke (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.10",
+              "label": "10)",
+              "text": "Tadeusz Borowski, Proszę państwa do gazu;",
+              "items": []
+            },
+            {
+              "code": "S1.2.11",
+              "label": "11)",
+              "text": "Gustaw Herling-Grudziński, Inny świat (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.2.12",
+              "label": "12)",
+              "text": "Marek Nowakowski, Górą „Edek” (z tomu Prawo prerii);",
+              "items": []
+            },
+            {
+              "code": "S1.2.13",
+              "label": "13)",
+              "text": "Andrzej Stasiuk, Miejsce (z tomu Opowieści galicyjskie);",
+              "items": []
+            },
+            {
+              "code": "S1.2.14",
+              "label": "14)",
+              "text": "Olga Tokarczuk, Profesor Andrews w Warszawie (z tomu Gra na wielu bębenkach);",
+              "items": []
+            },
+            {
+              "code": "S1.2.15",
+              "label": "15)",
+              "text": "Ryszard Kapuściński, Podróże z Herodotem (fragmenty).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "Utwory poetyckie",
+          "items": [
+            {
+              "code": "S1.3.1",
+              "label": "1)",
+              "text": "Horacy, wybrane utwory;",
+              "items": []
+            },
+            {
+              "code": "S1.3.2",
+              "label": "2)",
+              "text": "Bogurodzica;",
+              "items": []
+            },
+            {
+              "code": "S1.3.3",
+              "label": "3)",
+              "text": "Jan Kochanowski, wybrane pieśni, w tym: Pieśń IX ks. I, Pieśń V ks. II; tren IX, X, XI;",
+              "items": []
+            },
+            {
+              "code": "S1.3.4",
+              "label": "4)",
+              "text": "wybrane wiersze poetów epoki baroku;",
+              "items": []
+            },
+            {
+              "code": "S1.3.5",
+              "label": "5)",
+              "text": "Ignacy Krasicki, Hymn do miłości ojczyzny;",
+              "items": []
+            },
+            {
+              "code": "S1.3.6",
+              "label": "6)",
+              "text": "Adam Mickiewicz, Oda do młodości; wybrane sonety z cyklu Sonety krymskie oraz inne wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.3.7",
+              "label": "7)",
+              "text": "wybrane wiersze: Krzysztofa Kamila Baczyńskiego, Mirona Białoszewskiego, Józefa Czechowicza, Zbigniewa Herberta, Bolesława Leśmiana, Czesława Miłosza, Cypriana Kamila Norwida, Marii Pawlikowskiej-Jasnorzewskiej, Haliny Poświatowskiej, Kazimierza Przerwy-Tetmajera, Tadeusza Różewicza, Juliusza Słowackiego, w tym Testament mój, Leopolda Staffa, Wisławy Szymborskiej, Juliana Tuwima.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": null,
+      "title": null,
+      "intro": "Lektury uzupełniające\nW każdej klasie obowiązkowo jest poznawana co najmniej jedna pozycja książkowa z listy przykładowych lektur uzupełniających lub spoza tej listy, wybrana przez nauczyciela lub zaproponowana przez uczniów.",
+      "items": []
+    },
+    {
+      "code": "S2",
+      "title": "Przykładowe lektury uzupełniające",
+      "intro": null,
+      "items": [
+        {
+          "code": "S2.G1",
+          "label": null,
+          "text": "Utwory do XIX w. (w układzie chronologicznym)",
+          "items": [
+            {
+              "code": "S2.G1.1",
+              "label": "1)",
+              "text": "Sofokles, Król Edyp;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.2",
+              "label": "2)",
+              "text": "Arystoteles, Poetyka (fragmenty), Retoryka (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.3",
+              "label": "3)",
+              "text": "Platon, Państwo (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.4",
+              "label": "4)",
+              "text": "Dzieje Tristana i Izoldy (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.5",
+              "label": "5)",
+              "text": "Giovanni Boccaccio, Sokół;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.6",
+              "label": "6)",
+              "text": "Erazm z Rotterdamu, Pochwała głupoty (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.7",
+              "label": "7)",
+              "text": "Tomasz Morus, Utopia (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.8",
+              "label": "8)",
+              "text": "Mikołaj Rej, Żywot człowieka poczciwego (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.9",
+              "label": "9)",
+              "text": "Jan Kochanowski, Odprawa posłów greckich;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.10",
+              "label": "10)",
+              "text": "Andrzej Frycz Modrzewski, O poprawie Rzeczypospolitej (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.11",
+              "label": "11)",
+              "text": "Miguel de Cervantes y Saavedra, Przemyślny szlachcic Don Kichote z Manczy (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.12",
+              "label": "12)",
+              "text": "Pedro Calderon de la Barca, Życie snem;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.13",
+              "label": "13)",
+              "text": "Piotr Skarga, wybrane kazanie;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.14",
+              "label": "14)",
+              "text": "Wacław Potocki, Transakcja wojny chocimskiej (fragmenty z części I);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.15",
+              "label": "15)",
+              "text": "William Szekspir, Romeo i Julia;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.16",
+              "label": "16)",
+              "text": "Wolter, Kandyd, czyli optymizm (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.17",
+              "label": "17)",
+              "text": "Ignacy Krasicki, Monachomachia (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.18",
+              "label": "18)",
+              "text": "Jędrzej Kitowicz, Opis obyczajów za czasów panowania Augusta III (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.19",
+              "label": "19)",
+              "text": "Julian Ursyn Niemcewicz, Powrót posła;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.20",
+              "label": "20)",
+              "text": "Stanisław Staszic, Przestrogi dla Polski (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.21",
+              "label": "21)",
+              "text": "Juliusz Słowacki, Beniowski (fragmenty); Listy do Matki (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.22",
+              "label": "22)",
+              "text": "Zygmunt Krasiński, Nie-Boska komedia;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.23",
+              "label": "23)",
+              "text": "Aleksander Fredro, Śluby panieńskie;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.24",
+              "label": "24)",
+              "text": "Johann Wolfgang Goethe, Cierpienia młodego Wertera (fragmenty), Faust (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.25",
+              "label": "25)",
+              "text": "George Byron, Giaur (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.26",
+              "label": "26)",
+              "text": "Adam Mickiewicz, Dziady cz. IV;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.27",
+              "label": "27)",
+              "text": "wybrane utwory epickie okresu romantyzmu: Józef Ignacy Kraszewski, Stara baśń, Victor Hugo, Nędznicy, Edgar Allan Poe, wybrane opowiadanie, Henryk Rzewuski, Pamiątki Soplicy (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G1.28",
+              "label": "28)",
+              "text": "Eliza Orzeszkowa, Nad Niemnem;",
+              "items": []
+            },
+            {
+              "code": "S2.G1.29",
+              "label": "29)",
+              "text": "Henryk Sienkiewicz, Listy z podróży do Ameryki (fragmenty).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S2.G2",
+          "label": null,
+          "text": "Utwory z XX w. (w układzie chronologicznym)",
+          "items": [
+            {
+              "code": "S2.G2.1",
+              "label": "1)",
+              "text": "Stefan Żeromski, Echa leśne, Ludzie bezdomni;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.2",
+              "label": "2)",
+              "text": "Eliza Orzeszkowa, Gloria victis;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.3",
+              "label": "3)",
+              "text": "Gabriela Zapolska, Moralność pani Dulskiej;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.4",
+              "label": "4)",
+              "text": "Aldous Huxley, Nowy wspaniały świat;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.5",
+              "label": "5)",
+              "text": "Zofia Nałkowska, Granica;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.6",
+              "label": "6)",
+              "text": "Joseph Conrad, Lord Jim;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.7",
+              "label": "7)",
+              "text": "Zofia Kossak-Szczucka, Pożoga. Wspomnienia z Wołynia 1917–1919;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.8",
+              "label": "8)",
+              "text": "Florian Czarnyszewicz, Nadberezyńcy;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.9",
+              "label": "9)",
+              "text": "Witold Pilecki, Raport Witolda;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.10",
+              "label": "10)",
+              "text": "Zofia Nałkowska, Przy torze kolejowym (z tomu Medaliony);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.11",
+              "label": "11)",
+              "text": "Kazimierz Moczarski, Rozmowy z katem (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.12",
+              "label": "12)",
+              "text": "Józef Mackiewicz, Droga donikąd (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.13",
+              "label": "13)",
+              "text": "Tadeusz Różewicz, Kartoteka;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.14",
+              "label": "14)",
+              "text": "Józef Czapski, Na nieludzkiej ziemi (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.15",
+              "label": "15)",
+              "text": "Leopold Tyrmand, Dziennik 1954 (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.16",
+              "label": "16)",
+              "text": "Jarosław Iwaszkiewicz, wybrane opowiadanie;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.17",
+              "label": "17)",
+              "text": "Stanisław Lem, Wizja lokalna, Solaris;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.18",
+              "label": "18)",
+              "text": "John Ronald Reuel Tolkien, Władca pierścieni. Drużyna pierścienia;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.19",
+              "label": "19)",
+              "text": "William Golding, Władca much;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.20",
+              "label": "20)",
+              "text": "Bohumil Hrabal, wybrane opowiadania;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.21",
+              "label": "21)",
+              "text": "Eugène Ionesco, Lekcja;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.22",
+              "label": "22)",
+              "text": "Samuel Beckett, Czekając na Godota;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.23",
+              "label": "23)",
+              "text": "Friedrich Dürrenmatt, Wizyta starszej pani;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.24",
+              "label": "24)",
+              "text": "Marek Nowakowski, Raport o stanie wojennym (wybrane opowiadanie);",
+              "items": []
+            },
+            {
+              "code": "S2.G2.25",
+              "label": "25)",
+              "text": "Gustaw Herling-Grudziński, Wieża;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.26",
+              "label": "26)",
+              "text": "Wiesław Myśliwski, Widnokrąg;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.27",
+              "label": "27)",
+              "text": "Umberto Eco, Imię róży;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.28",
+              "label": "28)",
+              "text": "Olga Tokarczuk, Prawiek i inne czasy;",
+              "items": []
+            },
+            {
+              "code": "S2.G2.29",
+              "label": "29)",
+              "text": "Antoni Libera, Madame.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S2.G3",
+          "label": null,
+          "text": "Utwory z XXI w. (w układzie alfabetycznym)",
+          "items": [
+            {
+              "code": "S2.G3.1",
+              "label": "1)",
+              "text": "Petra Dvořáková, Wrony;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.2",
+              "label": "2)",
+              "text": "Sigríður Hagalín Björnsdóttír, Wyspa;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.3",
+              "label": "3)",
+              "text": "Paweł Huelle, Castorp, Śpiewaj ogrody;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.4",
+              "label": "4)",
+              "text": "Cixin Liu, Wspomnienie o przeszłości Ziemi (tom I – Problem trzech ciał);",
+              "items": []
+            },
+            {
+              "code": "S2.G3.5",
+              "label": "5)",
+              "text": "Wiesław Myśliwski, Traktat o łuskaniu fasoli;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.6",
+              "label": "6)",
+              "text": "Tomasz Różycki, Dwanaście stacji;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.7",
+              "label": "7)",
+              "text": "Andrzej Stasiuk, Jadąc do Babadag;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.8",
+              "label": "8)",
+              "text": "Mariusz Szczygieł, Nie ma;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.9",
+              "label": "9)",
+              "text": "Monika Sznajderman, Pusty las;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.10",
+              "label": "10)",
+              "text": "Dorota Terakowska, Poczwarka;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.11",
+              "label": "11)",
+              "text": "Olga Tokarczuk, Bieguni, Opowiadania bizarne;",
+              "items": []
+            },
+            {
+              "code": "S2.G3.12",
+              "label": "12)",
+              "text": "Marcin Wicha, Rzeczy, których nie wyrzuciłem.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S2.G4",
+          "label": null,
+          "text": "Proponowane dzieła teatralne i filmowe:",
+          "items": [
+            {
+              "code": "S2.G4.1",
+              "label": "1)",
+              "text": "Amadeusz, reż. Miloš Forman;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.2",
+              "label": "2)",
+              "text": "Dekalog, reż. Krzysztof Kieślowski, wybrane filmy z cyklu;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.3",
+              "label": "3)",
+              "text": "Dziady, reż. Konrad Swinarski;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.4",
+              "label": "4)",
+              "text": "Elektra, reż. Piotr Chołodziński;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.5",
+              "label": "5)",
+              "text": "Emigranci, reż. Kazimierz Kutz;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.6",
+              "label": "6)",
+              "text": "Kartoteka, reż. Krzysztof Kieślowski;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.7",
+              "label": "7)",
+              "text": "Kordian, reż. Jerzy Englert;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.8",
+              "label": "8)",
+              "text": "Lawa. Opowieść o „Dziadach” Adama Mickiewicza, reż. Tadeusz Konwicki;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.9",
+              "label": "9)",
+              "text": "Moralność pani Dulskiej, reż. Tomasz Zygadło;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.10",
+              "label": "10)",
+              "text": "Nad Niemnem, reż. Zbigniew Kuźmiński;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.11",
+              "label": "11)",
+              "text": "Noc listopadowa, reż. Andrzej Wajda;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.12",
+              "label": "12)",
+              "text": "Noce i dnie, reż. Jerzy Antczak;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.13",
+              "label": "13)",
+              "text": "Rewizor, reż. Jerzy Gruza;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.14",
+              "label": "14)",
+              "text": "Rękopis znaleziony w Saragossie, reż. Wojciech Jerzy Has;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.15",
+              "label": "15)",
+              "text": "Iwona, księżniczka Burgunda, reż. Zygmunt Hübner;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.16",
+              "label": "16)",
+              "text": "Sanatorium pod Klepsydrą, reż. Wojciech Jerzy Has;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.17",
+              "label": "17)",
+              "text": "Śluby panieńskie, reż. Andrzej Łapicki;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.18",
+              "label": "18)",
+              "text": "Wizyta starszej pani, reż. Jerzy Gruza;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.19",
+              "label": "19)",
+              "text": "Ziemia obiecana, reż. Andrzej Wajda;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.20",
+              "label": "20)",
+              "text": "Przerwanie działań wojennych, reż. Juliusz Machulski;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.21",
+              "label": "21)",
+              "text": "W ciemności, reż. Agnieszka Holland;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.22",
+              "label": "22)",
+              "text": "Pora umierać, reż. Dorota Kędzierzawska;",
+              "items": []
+            },
+            {
+              "code": "S2.G4.23",
+              "label": "23)",
+              "text": "Twarz, Body/Ciało, reż. Małgorzata Szumowska.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S2.G5",
+          "label": null,
+          "text": "Teksty proponowane do samokształcenia:",
+          "items": [
+            {
+              "code": "S2.G5.1",
+              "label": "1)",
+              "text": "Słownik 100 tysięcy potrzebnych słów, red. Jerzy Bralczyk;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.2",
+              "label": "2)",
+              "text": "Jan Białostocki, Sztuka cenniejsza niż złoto. Opowieść o sztuce europejskiej naszej ery;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.3",
+              "label": "3)",
+              "text": "Jan Błoński, Język właściwie użyty. Szkice o poezji polskiej drugiej połowy XX wieku;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.4",
+              "label": "4)",
+              "text": "Grażyna Borkowska, Pozytywiści i inni;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.5",
+              "label": "5)",
+              "text": "Człowiek Grecji, red. Jean-Pierre Vernant;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.6",
+              "label": "6)",
+              "text": "Człowiek renesansu, red. Eugenio Garin;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.7",
+              "label": "7)",
+              "text": "Włodzimierz Dłubacz, O kulturę filozofii;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.8",
+              "label": "8)",
+              "text": "Umberto Eco, Sztuka i piękno w średniowieczu;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.9",
+              "label": "9)",
+              "text": "Karol Estreicher, Historia sztuki w zarysie;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.10",
+              "label": "10)",
+              "text": "Formy i normy, czyli poprawna polszczyzna w praktyce, red. Katarzyna Kłosińska;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.11",
+              "label": "11)",
+              "text": "Keith Houston, Książka. Najpotężniejszy przedmiot naszych czasów zbadany od deski do deski;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.12",
+              "label": "12)",
+              "text": "Johan Huizinga, Jesień średniowiecza;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.13",
+              "label": "13)",
+              "text": "Jacques Le Goff, Człowiek średniowiecza;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.14",
+              "label": "14)",
+              "text": "Czesław Jaroszyński, Piotr Jaroszyński, Kultura słowa. Podstawy retoryki klasycznej;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.15",
+              "label": "15)",
+              "text": "Piotr Jaroszyński, Człowiek i nauka. Studium z filozofii kultury;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.16",
+              "label": "16)",
+              "text": "Karl Jaspers, Idea uniwersytetu;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.17",
+              "label": "17)",
+              "text": "Władysław Kopaliński, Słownik mitów i tradycji kultury;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.18",
+              "label": "18)",
+              "text": "Teresa Kowalik, Przemysław Słowiński, Królewski dar. Co Polska i Polacy dali światu;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.19",
+              "label": "19)",
+              "text": "Jacek Kowalski, Niezbędnik Sarmaty;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.20",
+              "label": "20)",
+              "text": "Jakub Zdzisław Lichański, Retoryka. Historia – Teoria – Praktyka, t. I i II;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.21",
+              "label": "21)",
+              "text": "Tadeusz Lubelski, Historia kina polskiego. Twórcy, filmy, konteksty;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.22",
+              "label": "22)",
+              "text": "Jan Miodek, Słownik ojczyzny polszczyzny;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.23",
+              "label": "23)",
+              "text": "Anna Nasiłowska, Literatura okresu przejściowego 1975–1996;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.24",
+              "label": "24)",
+              "text": "O polską kulturę humanistyczną. Z Mieczysławem Albertem Krąpcem OP rozmawia Piotr Stanisław Mazur;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.25",
+              "label": "25)",
+              "text": "Maria Ossowska, Ethos rycerski i jego odmiany;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.26",
+              "label": "26)",
+              "text": "Popularna encyklopedia mass mediów, red. Józef Skrzypczak;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.27",
+              "label": "27)",
+              "text": "Praktyczna stylistyka nie tylko dla polonistów, red. Edyta Bańkowska, Agnieszka Mikołajczuk;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.28",
+              "label": "28)",
+              "text": "Ryszard Przybylski, Klasycyzm, czyli prawdziwy koniec Królestwa Polskiego;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.29",
+              "label": "29)",
+              "text": "Zbigniew Raszewski, Krótka historia teatru polskiego;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.30",
+              "label": "30)",
+              "text": "Teresa Skubalanka, Historyczna stylistyka języka polskiego. Przekroje;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.31",
+              "label": "31)",
+              "text": "Stanisław Stabryła, Starożytna Grecja;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.32",
+              "label": "32)",
+              "text": "Anna Świderkówna, Hellenika. Wizerunek epoki od Aleksandra do Augusta, Rozmowy o Biblii;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.33",
+              "label": "33)",
+              "text": "Wielka encyklopedia Polski, t. 1 i 2;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.34",
+              "label": "34)",
+              "text": "Władysław Tatarkiewicz, Historia filozofii, Dzieje sześciu pojęć, Droga przez estetykę;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.35",
+              "label": "35)",
+              "text": "Mieczysław Tomaszewski, Muzyka w dialogu ze słowem. Próby, szkice, interpretacje;",
+              "items": []
+            },
+            {
+              "code": "S2.G5.36",
+              "label": "36)",
+              "text": "Lidia Winniczuk, Ludzie, zwyczaje i obyczaje starożytnej Grecji i Rzymu.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa w zakresie przedmiotu język polski wprowadza chronologiczny układ treści, który pozwala na poznawanie utworów literackich w naturalnym porządku, tak jak one powstawały, z uwzględnieniem różnorodnych kontekstów, w tym kulturowych, historycznych, filozoficznych. Jednocześnie należy podkreślić, że nauczanie języka polskiego na tym etapie edukacyjnym nie może sprowadzać się jedynie do uczenia historii literatury, może to bowiem prowadzić do encyklopedyzmu czy mnożenia faktów. Chronologia ma stanowić punkt odniesienia, umożliwić rozwijanie świadomości historycznoliterackiej uczniów, co powinno dokonywać się poprzez porównywanie zjawisk literackich w czasie. Należy przyjąć perspektywę współczesną jako punkt wyjścia do wprowadzania do tradycji. Kształcenie literackie i kulturowe w liceum ogólnokształcącym i technikum powinno akcentować egzystencjalne aspekty doświadczenia siebie, innych, świata, otwierać ciekawą przestrzeń myślenia i wartościowania poprzez kontakty z wartościową literaturą i innymi tekstami kultury. Powinno równocześnie wprowadzać w tradycję jako strażnika pamięci zbiorowej, łącznika między dawnymi i współczesnymi latami – przekaźnika treści wyróżnionych z dziedzictwa kulturowego jako społecznie ważnych i doniosłych, zarówno w czasie przeszłym, jak i współczesnym, w tradycję, która stanowi istotny czynnik procesów światopoglądowych, wpływających na kształtowanie się tożsamości człowieka. Czytanie tekstów literatury i kultury powinno nauczyć nie tylko dialogu z tradycją, ale inspirować do zadawania pytań dziełu warunkowanych osobistym i kulturowym kontekstem, rozumienia roli symbolu i metafory mających związek z wartościami kulturowymi (duchowymi), moralnymi i wartościami sacrum. Zadaniem liceum ogólnokształcącego i technikum jest zatem kształtowanie kompetencji kulturowej: wiedzy i umiejętności oraz samodzielności w dostrzeganiu i interpretowaniu złożonych treści. Ma to szczególne znaczenie dla refleksji młodych ludzi zarówno nad kulturą współczesną, jak i nad kondycją człowieka we współczesnym świecie, nad istotnymi wyzwaniami świata, kultury, cywilizacji, jakim powinna stawiać czoła ludzkość.\nPodstawa programowa w zakresie przedmiotu język polski kładzie duży nacisk na zapoznawanie uczniów z literaturą współczesną, dlatego też materiał literacki, poczynając od dzieł literatury starożytnej aż do literatury wojny i okupacji oraz utworów tematycznie z nią związanych, jest realizowany w klasach I–III liceum ogólnokształcącego i klasach I–IV technikum. Klasa IV liceum ogólnokształcącego oraz klasa V technikum są w całości przeznaczone na czytanie utworów literatury po 1945 r. oraz kształcenie i rozwijanie refleksji o ich związkach z tradycją literacką i kulturową.\nJednym z ważnych zadań edukacji polonistycznej na w liceum ogólnokształcącym i technikum jest kontynuowanie kształcenia umiejętności świadomego posługiwania się językiem polskim. Kluczowe w tym zakresie jest rozwijanie kompetencji językowej jako podstawy rozumienia tekstów, wypowiadania się ustnie i pisemnie w różnych formach, umiejętnego argumentowania swoich sądów i przekonań. Kompetencje językowe warunkowane znajomością gramatyki języka, jego zasobu leksykalnego i stylistyki stanowią podstawę do rozwijania kompetencji komunikacyjnych. Świadomość sytuacji, w której odbywa się komunikacja, świadomość reguł, których wymaga komunikowanie się z otaczającym światem, nie tylko reguł gramatycznych, także zasad kultury języka, to podstawowa dla człowieka umiejętność we współczesnym świecie. Dopełnieniem kompetencji komunikacyjnej jest znajomość i stosowanie zasad ortografii i interpunkcji. Rozwijanie kompetencji językowych i komunikacyjnych ucznia warunkuje zatem kształcenie odbioru tekstów oraz ich tworzenie.\nIntegracja kształcenia językowego i literackiego jest warunkiem koniecznym w realizacji podstawy programowej w zakresie przedmiotu język polski i stanowi w dydaktyce istotny element procesu edukacyjnego ucznia. Pozwala ona nie tylko na bogacenie słownictwa ucznia, rozwój umiejętności komunikacyjnych, ale także umożliwia mu rozwijanie umiejętności interpretowania tekstów literackich i nieliterackich, skutecznie rozwija świadomość wartości, które opisuje język, oraz wartości samego języka, a także pozwala na przeciwdziałanie próbom manipulacji językowej oraz związanej z nią przemocy, której źródłem może być język. Kształcenie językowe stanowi zatem istotny element budowania własnego systemu wartości, którego podstawą są prawda, dobro i piękno oraz szacunek dla drugiego człowieka. Kompetencje językowe i komunikacyjne wiążą się ściśle z rozwijaniem umiejętności tworzenia własnych wypowiedzi. Sprzyja temu kształcenie umiejętności retorycznych oraz świadome wykorzystanie elementów retoryki w tworzeniu wypowiedzi ustnych i pisemnych, w których uczeń, podejmujący różnorodne problemy i dokonujący interpretacji różnorodnych tekstów i zagadnień, w sposób świadomy potrafi argumentować własne zdanie. Łączenie różnych obszarów kształcenia pozwala na integralne rozwijanie umiejętności uczniów i kształtowanie ich postaw. Ważną rolę w edukacji polonistycznej powinno odegrać samokształcenie rozumiane jako przygotowanie do edukacji ustawicznej, czyli wychowania człowieka charakteryzującego się twórczym i dynamicznym stosunkiem do życia i kultury. Zadaniem szkoły staje się przygotowanie uczniów nie tylko do samodzielnego opanowania wiedzy, porządkowania, problematyzowania jej, lecz również do odejścia od encyklopedyzmu na rzecz uczenia się rozumiejącego, oceniania użyteczności i prawdziwości przekazywanych informacji, do przekonania, że człowiek powinien się uczyć planowania i urzeczywistniania własnej przyszłości. Ważną rolę w procesie samokształcenia pełni praca w bibliotece szkolnej i jej pomocnicza funkcja, a współpraca nauczyciela języka polskiego i nauczyciela bibliotekarza powinna służyć rozwijaniu kompetencji uczniów. Edukacja polonistyczna w liceum ogólnokształcącym i technikum przygotowuje także młodych ludzi do świadomego odbioru, krytycznej analizy i przetwarzania przekazów i komunikatów medialnych. Uczniowie powinni rozumieć znaczenie i rolę mediów we współczesnym świecie, a także świadomie z nich korzystać.\nWychowanie młodzieży na lekcjach języka polskiego odbywa się poprzez refleksję, w wymiarze aksjologicznym, egzystencjalnym, nad językiem i literaturą oraz kulturą. Obowiązkiem nauczyciela jest organizowanie integracji wewnątrzprzedmiotowej, czyli łączenie kształcenia literackiego i kulturowego, językowego, tworzenia wypowiedzi oraz samokształcenia.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "",
+    "includesBasicScope": null
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "biznes-i-zarzadzanie",
+  "subjectName": "Biznes i zarządzanie",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-biznes-i-zarzadzanie",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Biznes_i_zarzadzanie.txt",
+    "pages": "2–7"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie mechanizmów gospodarki rynkowej, zjawisk ekonomicznych i globalnych współzależności oraz ocenianie wiarygodności źródeł informacji gospodarczych",
+      "text": "Rozumienie mechanizmów gospodarki rynkowej, zjawisk ekonomicznych i globalnych współzależności oraz ocenianie wiarygodności źródeł informacji gospodarczych."
+    },
+    {
+      "code": "2",
+      "title": "Zarządzanie finansami osobistymi, w tym podejmowanie odpowiedzialnych decyzji konsumenckich na podstawie porównania kosztów, korzyści i ryzyka oraz znajomości praw konsumenta",
+      "text": "Zarządzanie finansami osobistymi, w tym podejmowanie odpowiedzialnych decyzji konsumenckich na podstawie porównania kosztów, korzyści i ryzyka oraz znajomości praw konsumenta."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie kompetencji w zakresie przedsiębiorczości, opartych na kreatywności, odpowiedzialności oraz gotowości do podejmowania ryzyka na akceptowalnym, rozpoznanym wcześniej poziomie",
+      "text": "Rozwijanie kompetencji w zakresie przedsiębiorczości, opartych na kreatywności, odpowiedzialności oraz gotowości do podejmowania ryzyka na akceptowalnym, rozpoznanym wcześniej poziomie."
+    },
+    {
+      "code": "4",
+      "title": "Rozwijanie umiejętności współpracy w grupie, z wykorzystaniem podstawowych technik podejmowania decyzji i zarządzania projektami",
+      "text": "Rozwijanie umiejętności współpracy w grupie, z wykorzystaniem podstawowych technik podejmowania decyzji i zarządzania projektami."
+    },
+    {
+      "code": "5",
+      "title": "Rozwijanie i stosowanie skutecznej komunikacji w zakresie aktywności ekonomicznej",
+      "text": "Rozwijanie i stosowanie skutecznej komunikacji w zakresie aktywności ekonomicznej."
+    },
+    {
+      "code": "6",
+      "title": "Krytyczne wykorzystywanie technologii cyfrowych (w tym sztucznej inteligencji) w zarządzaniu i podejmowaniu decyzji ekonomicznych",
+      "text": "Krytyczne wykorzystywanie technologii cyfrowych (w tym sztucznej inteligencji) w zarządzaniu i podejmowaniu decyzji ekonomicznych."
+    },
+    {
+      "code": "7",
+      "title": "Kształtowanie umiejętności planowania działań związanych z założeniem oraz prowadzeniem przedsiębiorstwa z uwzględnieniem przepisów prawnych, standardów etycznych oraz zasad zrównoważonego rozwoju",
+      "text": "Kształtowanie umiejętności planowania działań związanych z założeniem oraz prowadzeniem przedsiębiorstwa z uwzględnieniem przepisów prawnych, standardów etycznych oraz zasad zrównoważonego rozwoju."
+    },
+    {
+      "code": "8",
+      "title": "Rozpoznawanie potrzeb, praw i obowiązków interesariuszy na rynku pracy oraz planowanie dalszego rozwoju edukacyjno-zawodowego",
+      "text": "Rozpoznawanie potrzeb, praw i obowiązków interesariuszy na rynku pracy oraz planowanie dalszego rozwoju edukacyjno-zawodowego."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Osoba przedsiębiorcza we współczesnym świecie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "identyfikuje główne cechy człowieka przedsiębiorczego, analizuje własne kompetencje w zakresie przedsiębiorczości oraz planuje metody ich doskonalenia;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "posługuje się metodami wspierającymi kreatywność oraz wyjaśnia znaczenie innowacyjności w życiu osobistym, społecznym i gospodarczym;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "organizuje pracę własną i uczestniczy w pracy zespołu w różnych rolach, korzystając z różnych sposobów komunikacji werbalnej i niewerbalnej, technik zarządzania czasem oraz sztucznej inteligencji jako cyfrowego narzędzia wsparcia;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "rozpoznaje i stosuje techniki wywierania wpływu na ludzi, negocjacji i sposoby obrony przed manipulacją;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "charakteryzuje etapy podejmowania decyzji oraz stosuje metody wspomagające ten proces;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "analizuje wiarygodność informacji gospodarczych pochodzących z różnych źródeł oraz ocenia ich przydatność do rozwiązania problemu lub podjęcia decyzji.",
+          "items": []
+        },
+        {
+          "code": "I.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "I.G1.1",
+              "label": "1)",
+              "text": "analizuje znaczenie komunikacji cyfrowej, w tym mediów społecznościowych, w kreowaniu marki osobistej i wizerunku organizacji.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Zarządzanie projektami",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia, czym jest projekt, identyfikuje jego kluczowe etapy oraz charakteryzuje je na wybranym przykładzie;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "formułuje główne i szczegółowe cele projektu, wykorzystując między innymi metodę formułowania celów SMART;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "opracowuje harmonogram i uproszczony budżet projektu, wykorzystując odpowiednie narzędzia cyfrowe oraz modyfikuje planowane działania w odpowiedzi na bieżące potrzeby pojawiające się w trakcie realizacji projektu;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "podsumowuje wykonane prace, wyciąga i przedstawia wnioski z realizacji projektu, uwzględniając napotkane trudności oraz dokonuje oceny jego podstawowych skutków dla społeczeństwa i środowiska przyrodniczego.",
+          "items": []
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "stosuje narzędzia myślenia projektowego (design thinking).",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Gospodarka rynkowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wyjaśnia podstawowe prawa i mechanizmy gospodarki rynkowej;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "analizuje zależności między podmiotami gospodarki rynkowej, w tym państwem, gospodarstwem domowym i przedsiębiorstwem;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje rolę państwa w gospodarce, w tym w zakresie funkcjonowania mechanizmów ochrony praw konsumenta i przedsiębiorcy;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "identyfikuje i analizuje podstawowe parametry charakteryzujące gospodarkę.",
+          "items": []
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "wyjaśnia zależności między gospodarkami i wpływ międzynarodowych uwarunkowań na działalność gospodarczą w Polsce.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Rynek finansowy i finanse osobiste",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje funkcje i formy pieniądza, analizuje jego obieg w gospodarce oraz wpływ inflacji na jego siłę nabywczą, a także rozróżnia postawy wobec pieniądza;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "charakteryzuje rynek finansowy i jego podstawowe segmenty (bankowy, kapitałowy, ubezpieczeniowy) oraz rolę i zasady funkcjonowania głównych instytucji systemu finansowego;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "planuje budżet gospodarstwa domowego oraz proponuje działania zwiększające dochody, racjonalizujące wydatki z uwzględnieniem zasad odpowiedzialnej konsumpcji oraz ograniczające ryzyko nadmiernego zadłużenia;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "charakteryzuje funkcje podatków, ich podstawowe rodzaje w Polsce oraz obowiązki podatkowe członków gospodarstwa domowego;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "analizuje i porównuje oferty usług finansowych, w tym z uwzględnieniem ich kosztów i ryzyka, oraz wybiera rozwiązania adekwatne do potrzeb gospodarstwa domowego.",
+          "items": []
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "ocenia praktyki i zachowania na rynku finansowym z uwzględnieniem standardów etycznych.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rynek pracy i zatrudnienie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "analizuje role, potrzeby, prawa i obowiązki interesariuszy rynku pracy oraz etyczne i nieetyczne ich zachowania;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyjaśnia różnice między umową o pracę, umowami cywilnoprawnymi i samozatrudnieniem;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "analizuje rynek pracy i oferty zatrudnienia, uwzględniając aktualne trendy, potrzeby i wymagania stawiane kandydatom oraz ich oczekiwania wobec pracodawców;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "określa swoje predyspozycje w odniesieniu do planowanych ścieżek kariery oraz analizuje metody poszukiwania zatrudnienia;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "przygotowuje dokumenty aplikacyjne w odpowiedzi na ofertę pracy oraz planuje przebieg rozmowy kwalifikacyjnej, uwzględniając możliwe warianty jej przebiegu.",
+          "items": []
+        },
+        {
+          "code": "V.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "V.G1.1",
+              "label": "1)",
+              "text": "formułuje własne cele zawodowe zgodnie z metodą SMART, z zachowaniem równowagi z planami w życiu prywatnym, i opisuje możliwości ich realizacji.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Przedsiębiorstwo",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "charakteryzuje proces zarządzania przedsiębiorstwem oraz wyjaśnia jego znaczenie w osiąganiu celów biznesowych;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "inspirując się doświadczeniem przedsiębiorców oraz bazując na analizie rynku, formułuje pomysły na własną działalność gospodarczą i ocenia je pod względem innowacyjności;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "opracowuje w grupie koncepcję biznesu, analizując otoczenie przedsiębiorstwa oraz uwzględniając prawa własności intelektualnej;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "identyfikuje źródła finansowania i szacuje wyniki finansowe przedsiębiorstwa na podstawie zestawienia planowanych przychodów i kosztów;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "rozpoznaje zasady etyki w biznesie i uwzględnia społeczną odpowiedzialność w planowanej działalności.",
+          "items": []
+        },
+        {
+          "code": "VI.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "VI.G1.1",
+              "label": "1)",
+              "text": "prezentuje koncepcję biznesową i doskonali ją na podstawie informacji zwrotnej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z biznesu i zarządzania uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczeń realizuje co najmniej dwa doświadczenia, przy czym pierwsze obowiązkowo, a z pozostałych propozycji nauczyciel wybiera co najmniej jedno. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "w grupie planuje i realizuje prosty projekt społeczny lub biznesowy (dla klasy, szkoły lub najbliższego otoczenia);",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "uczestniczy w procesie negocjacji symulowanych – przygotowuje się do negocjacji w grupie, stosuje odpowiednie argumenty i techniki negocjacyjne, ocenia przebieg i rezultat negocjacji;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "bierze udział w symulowanej rozmowie kwalifikacyjnej między pracodawcą a kandydatem do pracy w różnych rolach;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w grze symulacyjnej (planszowej lub cyfrowej) odwzorowującej realia zarządzania finansami w przykładowych sytuacjach gospodarstwa domowego lub przedsiębiorstwa podejmuje przemyślane decyzje finansowe;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "w grupie odwiedza lokalne przedsiębiorstwo lub uczestniczy w spotkaniu z przedsiębiorcą, zadając pytania o problemy w zarządzaniu, ryzyko biznesowe, podejmowane decyzje oraz wyzwania związane z prowadzeniem i rozwojem działalności.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczanie przedmiotu biznes i zarządzanie zapewnia uczniom możliwość praktycznego i stopniowego rozwijania kompetencji w zakresie przedsiębiorczości, rozumianych jako synteza wiedzy, umiejętności i postaw niezbędnych do świadomego funkcjonowania w dynamicznie zmieniającej się gospodarce rynkowej. Proces dydaktyczny powinien łączyć przekazywanie wiedzy z rozwijaniem umiejętności analizy, z działaniem i refleksją nad własnym rozwojem oraz sprzyjać kształtowaniu sprawczości, współpracy, krytycznego i kreatywnego myślenia. Szczególne znaczenie ma takie organizowanie zajęć, aby uczeń mógł rozpoznawać mechanizmy życia gospodarczego, oceniać ich wpływ na własne decyzje oraz podejmować działania z uwzględnieniem odpowiedzialności za ich skutki. Treści nauczania są uporządkowane w sześciu komplementarnych działach: osoba przedsiębiorcza we współczesnym świecie (tylko w zakresie podstawowym), zarządzanie projektami, gospodarka rynkowa, rynek finansowy i finanse osobiste, rynek pracy i zatrudnienie oraz przedsiębiorstwo. Taki układ sprzyja przechodzeniu od autorefleksji nad kompetencjami w zakresie przedsiębiorczości, przez rozumienie mechanizmów gospodarczych i umiejętność zarządzania finansami, aż po planowanie własnej kariery na rynku pracy oraz działalności gospodarczej.\nW procesie kształcenia zaleca się stosować metody aktywizujące, w szczególności metodę projektów, studia przypadków, symulacje biznesowe i inwestycyjne, dyskusje w różnych formach, wizyty studyjne oraz elementy grywalizacji. Niezbędne jest wykorzystywanie technologii cyfrowych, w tym arkuszy kalkulacyjnych, narzędzi sztucznej inteligencji i oprogramowania wspierającego proces zarządzania projektami, a także wspomagającego analizę danych i komunikację w pracy zespołowej. Istotne jest także kształtowanie umiejętności wyszukiwania, przetwarzania i analizy danych gospodarczych z różnych źródeł. Uczniowie powinni prowadzić proste badania rynkowe, interpretować ich wyniki, formułować wnioski oraz wykorzystywać je do planowania przedsięwzięć biznesowych lub społecznych. Treści poszczególnych działów powinny być realizowane w układzie problemowym, z naciskiem na interpretację zjawisk gospodarczych z perspektywy podstawowych podmiotów gospodarki rynkowej.\nSzczególnie ważne jest kształtowanie kompetencji przywódczych i społecznych związanych ze współpracą z innymi. W tym celu należy stosować pracę zespołową z jasno określonymi rolami, wymagającą wspólnego podejmowania decyzji, rozwiązywania konfliktów, planowania czasu i wykorzystania innych zasobów. W zakresie rozszerzonym szczególne znaczenie ma przygotowanie i realizacja zespołowego przedsięwzięcia biznesowego lub społecznego, obejmującego analizę potrzeb, planowanie działań, opracowanie budżetu, wykonywanie zadań projektowych, prezentację wyników oraz ich ewaluację. Realizację projektów w technikum należy, w miarę możliwości, powiązać z zawodem, w którym kształcą się uczniowie, tak aby wykorzystywali oni nabywane kompetencje do projektowania, oceny i wdrażania innowacji, w tym innowacji środowiskowych.\nRealizacja przedmiotu sprzyja kształtowaniu postaw etycznych, odpowiedzialności społecznej, poszanowania prawa oraz świadomości wpływu decyzji gospodarczych na otoczenie lokalne, społeczeństwo i środowisko przyrodnicze. Należy tworzyć sytuacje dydaktyczne, w których uczniowie podejmują decyzje ekonomiczne, analizują ich skutki, dyskutują nad dylematami etycznymi, a także bronią własnych stanowisk z wykorzystaniem odpowiednio dobranych danych i argumentów. Przedmiot realizowany w takich warunkach służy rozwijaniu kompetencji w zakresie przedsiębiorczości, a także kompetencji fundamentalnych i przekrojowych, przygotowując uczniów do aktywnego, świadomego i odpowiedzialnego uczestnictwa w życiu gospodarczym i społecznym oraz do dalszego kształcenia w zmieniającym się świecie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Przedmiot biznes i zarządzanie odpowiada na wyzwania współczesnego świata, w którym zmienność, złożoność i nieprzewidywalność procesów społeczno-gospodarczych wymagają od młodego człowieka nie tylko określonej wiedzy i umiejętności, lecz także sprawczości, elastyczności oraz zdolności do podejmowania odpowiedzialnych decyzji. Jego nadrzędnym celem jest przygotowanie uczniów do świadomego funkcjonowania w dynamicznie zmieniającej się gospodarce i na rynku pracy, w którym rośnie znaczenie technologii, kompetencji przekrojowych oraz zdolności do samodzielnego uczenia się przez całe życie. Przedmiot wspiera rozwój kompetencji w zakresie przedsiębiorczości uczniów obejmujących wiedzę, umiejętności i postawy potrzebne do działania w różnych rolach społecznych i zawodowych, planowania, współpracy, zarządzania sobą i zasobami. Treści nauczania przedmiotu stanowią syntezę wybranych zagadnień z zakresu zarządzania, ekonomii, finansów, z elementami prawa, psychologii i socjologii, z wykorzystaniem technologii cyfrowych, w odniesieniu do podejmowania racjonalnych decyzji ekonomicznych z uwzględnieniem alternatyw i ich konsekwencji. Uczniowie poznają podstawowe mechanizmy gospodarki rynkowej, zasady odpowiedzialnego gospodarowania finansami, funkcjonowania rynku pracy, reguły działania przedsiębiorstw w gospodarce oraz znaczenie etycznego i społecznie odpowiedzialnego wymiaru aktywności gospodarczej. Szczególne miejsce zajmuje kształtowanie kreatywności, umiejętności krytycznego myślenia, współpracy i komunikacji, a także odpowiedzialności, gotowości do podejmowania inicjatywy oraz sprawczości w kontekście zachowań przedsiębiorczych. Przedmiot rozwija te kompetencje głównie przez realizację projektów (w zakresie podstawowym) oraz przedsięwzięć biznesowych lub społecznych, a także pogłębianie umiejętności przywódczych i zarządzania przedsiębiorstwem (w zakresie rozszerzonym). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

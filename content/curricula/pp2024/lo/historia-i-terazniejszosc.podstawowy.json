@@ -1,0 +1,630 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia-i-terazniejszosc",
+  "subjectName": "Historia i teraźniejszość",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 5 dodany przez Dz.U. 2024 poz. 1019 (HiT dla uczniów, którzy rozpoczęli kształcenie przed 1.09.2024)",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "515–524"
+  },
+  "generalGoals": [
+    {
+      "code": "",
+      "title": "Cele kształcenia przedmiotu historia i teraźniejszość w liceum ogólnokształcącym i technikum odpowiadają aspektom ludzkiej dojrzałości, do której prowadzi edukacja szkolna",
+      "text": "Cele kształcenia przedmiotu historia i teraźniejszość w liceum ogólnokształcącym i technikum odpowiadają aspektom ludzkiej dojrzałości, do której prowadzi edukacja szkolna."
+    },
+    {
+      "code": "I",
+      "title": "W aspekcie stosunku do prawdy, stałego zmierzania do jej poznania i odróżniania od fałszu oraz ćwiczenia w rozpoznawaniu stopnia pewności i prawdopodobieństwa",
+      "text": "Uczeń: 1) rozumie główne zagadnienia życia społecznego, polityki i prawa, potrzebne do uzyskania orientacji w przemianach w życiu narodów i państw oraz genezie i naturze wielkich problemów współczesnego świata; 2) ma rzetelną wiedzę o najważniejszych przemianach kulturowych, politycznych, społecznych oraz gospodarczych w Polsce i na świecie po 1945 r. aż do współczesności; 3) odróżnia w życiu społecznym oraz w pojęciach i doktrynach politycznych i prawnych to, co trwałe, od tego, co zmienne, a także to, co uniwersalne, od tego, co partykularne i związane z tradycjami lokalnymi."
+    },
+    {
+      "code": "II",
+      "title": "W aspekcie stosunku do dobra, przyjęcia go jako głównego kryterium wartościowania moralnego, odróżniania go od zła oraz ćwiczenia w ocenie intencji i skutków według słuszności, pożytku i szkody",
+      "text": "Uczeń: 1) samodzielnie i sprawiedliwie ocenia przemiany zachodzące w Polsce i na świecie od zakończenia II wojny światowej; 2) rozumie przemiany współczesności m.in. w kategoriach ciągłości i zmiany względem różnych tradycji ideowych, w tym dziedzictwa klasycznej cywilizacji grecko-rzymskiej i chrześcijaństwa."
+    },
+    {
+      "code": "III",
+      "title": "W aspekcie stosunku do życia, czyli osobistego zaangażowania, kształtowania zamierzeń według własnych pasji, zdolności oraz poczucia wspólnoty i służby",
+      "text": "Uczeń: 1) interesuje się życiem zbiorowym oraz wyraża gotowość do osobistego podejmowania zadań społecznych i zaangażowania obywatelskiego w duchu patriotyzmu jako mądrej miłości ojczyzny ukształtowanej w tradycji Rzeczypospolitej; 2) rozumie znaczenie cnót indywidualnych i społecznych, praw i obowiązków, wolności i odpowiedzialności, szczęścia osobistego i rozwoju ludzkich wspólnot oraz sprawiedliwych praw i roztropnej polityki; 3) interpretuje źródła odnoszące się do życia społecznego wczoraj i dzisiaj, buduje własne wypowiedzi na temat zagadnień życia społecznego, formułuje oceny i je uzasadnia, uczestniczy w debacie z myślą o własnym, rzetelnym i twórczym udziale w życiu publicznym."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Wiedza o podstawach życia społecznego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wyjaśnia, dlaczego człowieka rozumie się w tradycji jako „istotę społeczną” (animal sociale), charakteryzuje odgrywane przez ludzi role społeczne oraz znaczenie życia społecznego dla rozwoju i spełnienia człowieka;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "analizuje nowożytną koncepcję „umowy społecznej”;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "przedstawia klasyczne określenie dobra wspólnego (bonum commune) i charakteryzuje jego obecność we współczesnych doktrynach politycznych;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "charakteryzuje rodzinę jako sposób realizacji społecznego bytu człowieka;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie wspólnoty samorządowej; zna treść zasady pomocniczości jako fundamentu współczesnych państw i formułuje płynące z niej wnioski dla codziennego funkcjonowania;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wyróżnia wspólnoty i grupy tworzące się na podstawie postrzeganego przez ich członków podobieństwa pochodzenia, wspólnej kultury, zbliżonego sposobu życia, interesów i sytuacji ekonomicznej (np. klasy i warstwy społeczne, grupy zawodowe, wyznaniowe, narodowościowe);"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wyjaśnia proces tworzenia się narodu oraz różnorodność kontekstów znaczeniowych tego pojęcia; wyjaśnia, na czym polega patriotyzm oraz czym różni się od szowinizmu; wyjaśnia, na czym polega kosmopolityzm; wskazuje przykłady postaw patriotycznych we współczesnym świecie;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "wyjaśnia znaczenie organizacji celowych (np. organizacje polityczne, związki zawodowe, stowarzyszenia) tworzonych przez ludzi dla realizacji ich wspólnych interesów i zadań;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wyjaśnia charakter wspólnot religijnych, ich odmienności związane z treścią wiary, kultem, nauczaniem moralnym i organizacją;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "charakteryzuje państwo jako zorganizowane społeczeństwo (res publica) i wyjaśnia, jakie są granice działań władzy państwowej i podstawowe zadania państwa wobec obywateli, oraz obowiązki obywateli względem ich państwa;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "wymienia i charakteryzuje podstawowe atrybuty państwa oraz analizuje, na czym polega racja stanu;"
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "wymienia i charakteryzuje podstawowe atrybuty jednostek samorządu terytorialnego jako wspólnot lokalnych;"
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "objaśnia różne modele relacji kościołów i innych związków wyznaniowych z państwem;"
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "przedstawia zarówno klasyczną typologię ustrojów politycznych jak i współczesne przeciwstawienie demokracji i totalitaryzmu;"
+        },
+        {
+          "code": "I.15",
+          "label": "15)",
+          "text": "rozważa, na czym polega demokracja;"
+        },
+        {
+          "code": "I.16",
+          "label": "16)",
+          "text": "rozumie istotę prawa; wyjaśnia, czym jest prawo stanowione (lex) i jego związek z uprawnieniami (ius) obecnymi w niepisanych standardach, niezależnych od władzy prawodawczej; wie, na czym polega różnica między pozytywistyczną a prawnonaturalną koncepcją prawa;"
+        },
+        {
+          "code": "I.17",
+          "label": "17)",
+          "text": "rozpoznaje sprawy regulowane przez prawo cywilne, rodzinne, administracyjne i karne;"
+        },
+        {
+          "code": "I.18",
+          "label": "18)",
+          "text": "wyjaśnia podstawy i treść praw człowieka oraz ich związek z dziedzictwem cywilizacji zachodniej;"
+        },
+        {
+          "code": "I.19",
+          "label": "19)",
+          "text": "przedstawia zasady ogólne i katalog praw człowieka wynikające z Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r., sądowe środki ochrony praw i wolności w Rzeczypospolitej Polskiej oraz sposób działania Rzecznika Praw Obywatelskich;"
+        },
+        {
+          "code": "I.20",
+          "label": "20)",
+          "text": "charakteryzuje sprawiedliwość jako moralny fundament ładu społecznego, uwzględniając różne sposoby jej rozumienia;"
+        },
+        {
+          "code": "I.21",
+          "label": "21)",
+          "text": "rozumie znaczenie roztropności, społecznej komunikacji, sporu, dialogu, kompromisu, solidarności i pokoju społecznego;"
+        },
+        {
+          "code": "I.22",
+          "label": "22)",
+          "text": "przedstawia powody tworzenia związków międzypaństwowych."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Świat i Polska w latach 1945–1956",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "charakteryzuje konsekwencje polityczne, społeczne, ekonomiczne i kulturowe II wojny światowej;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "charakteryzuje – z wykorzystaniem swojej wiedzy o relacjach i związkach państw – cele i zasady Organizacji Narodów Zjednoczonych, opisuje jej strukturę (główne organy i wybrane organizacje wyspecjalizowane), przedstawia mocne i słabe strony jej funkcjonowania;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "charakteryzuje odmienności ustrojów państw zachodnich i państw bloku sowieckiego – z wykorzystaniem swojej wiedzy o różnicach między demokracją i totalitaryzmem;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia genezę i znaczenie pojęcia zimnej wojny oraz żelaznej kurtyny;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie powstania NATO i Układu Warszawskiego;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "na przykładzie państw zachodnich charakteryzuje różnice programowe rządów socjaldemokratycznych, chadeckich, konserwatywnych i liberalnych w dziedzinie polityki społecznej, gospodarczej i wartości;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wyjaśnia, jakie znaczenie miał plan Marshalla oraz czym był „cud gospodarczy” w RFN;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "stosuje swoją wiedzę o związkach państw do charakterystyki początków integracji europejskiej na polu gospodarczym i politycznym (do 1957 r.) ze wskazaniem jej głównych powodów o charakterze ideowym (chrześcijański światopogląd „Ojców Założycieli”), kulturowym oraz politycznym;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "wykorzystuje swoją wiedzę o doktrynie praw człowieka do scharakteryzowania praw i wolności podanych w Powszechnej Deklaracji Praw Człowieka ONZ z 1948 r. i europejskiej Konwencji o Ochronie Praw Człowieka i Podstawowych Wolności z 1950 r. oraz ograniczeń w ich wykonywaniu i związanych z nimi obowiązków państw;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "charakteryzuje znaczenie przejęcia władzy w Chinach przez komunistów w 1949 r. oraz system rządów Mao Zedonga;"
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "wyjaśnia znaczenie powstania państwa Izrael dla sytuacji na Bliskim Wschodzie i dla polityki międzynarodowej;"
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "charakteryzuje główne odłamy islamu, z uwzględnieniem ruchów o charakterze fundamentalistycznym;"
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "charakteryzuje skutki II wojny światowej dla Polski w wymiarze politycznym, społecznym, ekonomicznym i kulturowym;"
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "charakteryzuje najważniejsze mechanizmy sowietyzacji Polski w latach 1945–1956;"
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "przedstawia powojenną odbudowę kraju, zagospodarowanie i integrację Ziem Zachodnich i Północnych, procesy industrializacji, charakteryzuje zmiany polskiej wsi w wyniku reformy rolnej i kwestię jej kolektywizacji na wzór sowiecki;"
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "charakteryzuje rozmaite reakcje społeczeństwa polskiego na rządy komunistów w Polsce, w tym główne formy sprzeciwu i oporu wobec komunizmu (do 1956 r.), w formie walki zbrojnej, opozycji politycznej, pracy kulturowej, zaangażowania na bezspornych polach pracy dla kraju oraz oporu wobec państwowej ateizacji;"
+        },
+        {
+          "code": "II.17",
+          "label": "17)",
+          "text": "charakteryzuje zmiany zachodzące w okresie powojennym w strukturze społeczeństwa polskiego i składzie narodowościowym państwa."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świat i Polska w latach 1956–1970",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "przedstawia okoliczności podpisania i zasady traktatów rzymskich z 1957 r. oraz charakteryzuje funkcjonowanie Europejskiej Wspólnoty Gospodarczej;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wyjaśnia pojęcie dekolonizacji oraz wskazuje jej konsekwencje;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje opór społeczeństw Europy Środkowej wobec komunizmu na przykładzie powstania antykomunistycznego na Węgrzech (1956 r.);"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyjaśnia, na czym polegał przełom 1956 r. w Polsce;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "charakteryzuje proces „destalinizacji” i wskazuje jego ograniczenia;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "charakteryzuje zmiany w sposobie życia w krajach zachodnich wynikające z rozwoju technologii i mediów (telewizja), wzrostu zamożności społeczeństw oraz dorastania pokolenia powojennego; przedstawia ich odpowiedniki w krajach bloku sowieckiego;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "wyjaśnia zjawisko „kultury masowej” i powstawanie w niej osobnego nurtu kultury młodzieżowej;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "charakteryzuje zasady społecznej gospodarki rynkowej oraz funkcjonowanie „państwa dobrobytu”;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "charakteryzuje przemiany społeczno-obyczajowe określane jako „rewolucja 1968 r.”;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "charakteryzuje idee i ruchy pacyfistyczne oraz ekologiczne;"
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wyjaśnia, na czym polegały przemiany w Kościele zainicjowane na Soborze Watykańskim II;"
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "opisuje główne pola zimnowojennej konfrontacji mocarstw w latach 1956–1970 (Niemcy/Berlin, Kuba, Wietnam); wyjaśnia pojęcie wojen zastępczych;"
+        },
+        {
+          "code": "III.13",
+          "label": "13)",
+          "text": "zna najważniejsze etapy konfliktu bliskowschodniego;"
+        },
+        {
+          "code": "III.14",
+          "label": "14)",
+          "text": "wyjaśnia znaczenie duszpasterskiego programu prymasa Stefana Wyszyńskiego;"
+        },
+        {
+          "code": "III.15",
+          "label": "15)",
+          "text": "charakteryzuje sposoby walki reżimu PRL z Kościołem w latach 60. i 70.;"
+        },
+        {
+          "code": "III.16",
+          "label": "16)",
+          "text": "charakteryzuje przebieg tzw. wydarzeń 1968 r. w Polsce i ich konteksty społeczne i polityczne;"
+        },
+        {
+          "code": "III.17",
+          "label": "17)",
+          "text": "wyjaśnia, czym była Praska Wiosna 1968 r. i interwencja wojsk Układu Warszawskiego w Czechosłowacji oraz wyjaśnia znaczenie terminu „doktryna Breżniewa”."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Świat i Polska w latach 1970–1980",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia przełomowe znaczenie zbliżenia Stanów Zjednoczonych Ameryki oraz Chin na początku lat 70.;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wyjaśnia, na czym polegała „polityka odprężenia” (détente) w relacjach międzynarodowych w połowie lat 70.; wskazuje najważniejsze etapy porozumień rozbrojeniowych między Stanami Zjednoczonymi Ameryki a ZSRS;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wyjaśnia znaczenie postanowień Konferencji BWE w Helsinkach;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia, na czym polegało przełomowe znaczenie „Ostpolitik” kanclerza Willy’ego Brandta;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "charakteryzuje sposób rozliczenia się Niemiec z dziedzictwem rządów nazistowskich;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "charakteryzuje znaczenie Grudnia 1970 r.;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "charakteryzuje rządy Edwarda Gierka;"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "charakteryzuje główne przejawy opozycji w Polsce w latach 70.;"
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "wyjaśnia znaczenie dla Polski wyboru kardynała Karola Wojtyły na papieża."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Świat i Polska w latach 1980–1989 oraz 1989–1991",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "charakteryzuje zmiany w programach zachodnich partii lewicowych i prawicowych widoczne w latach 70. i 80. oraz wzrost popularności programów wolnorynkowych i konserwatywno-liberalnych („nowa prawica”, neoliberalizm);"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "charakteryzuje główne przyczyny erozji systemu komunistycznego w latach 80. w Polsce i na świecie;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "charakteryzuje zmiany zachodzące w Chinach po śmierci Mao Zedonga;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "przedstawia proces powstawania ruchu społecznego „Solidarność”, jego przywódców, charakter, cele i tradycje, do których się odwoływał, a także jego znaczenie dla Polski i świata;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "przedstawia okoliczności i skutki wprowadzenia przez władze stanu wojennego 13 grudnia 1981 r.;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "charakteryzuje rolę Kościoła katolickiego w Polsce w okresie po wprowadzeniu stanu wojennego;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "charakteryzuje genezę i znaczenie programu „pierestrojki” Michaiła Gorbaczowa;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "wyjaśnia pojęcie uwłaszczenia nomenklatury;"
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "charakteryzuje przebieg Jesieni Narodów w Europie Środkowej i Wschodniej;"
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "przedstawia główne wydarzenia związane z przełomem lat 1989–1990 w Polsce;"
+        },
+        {
+          "code": "V.11",
+          "label": "11)",
+          "text": "dokonuje bilansu rządów komunistycznych w Polsce, wskazując na ich skutki w kulturze, życiu społecznym i gospodarczym;"
+        },
+        {
+          "code": "V.12",
+          "label": "12)",
+          "text": "charakteryzuje najważniejsze zmiany geopolityczne w otoczeniu Polski w latach 1989– 1991;"
+        },
+        {
+          "code": "V.13",
+          "label": "13)",
+          "text": "wyjaśnia pojęcia dekomunizacji i lustracji ujmując te pojęcia na tle porównawczym;"
+        },
+        {
+          "code": "V.14",
+          "label": "14)",
+          "text": "wskazuje, na czym polegała transformacja gospodarczo-ustrojowa realizowana w Polsce po 1989 r.;"
+        },
+        {
+          "code": "V.15",
+          "label": "15)",
+          "text": "wyjaśnia różnice między prywatyzacją a reprywatyzacją;"
+        },
+        {
+          "code": "V.16",
+          "label": "16)",
+          "text": "wyjaśnia znaczenie walki z korupcją dla kultury politycznej i efektywności gospodarczej państwa;"
+        },
+        {
+          "code": "V.17",
+          "label": "17)",
+          "text": "wyjaśnia pojęcie społeczeństwa obywatelskiego i wskazuje przykłady jego funkcjonowania w Polsce po 1989 r.;"
+        },
+        {
+          "code": "V.18",
+          "label": "18)",
+          "text": "wyjaśnia pojęcie demokratycznego państwa prawa;"
+        },
+        {
+          "code": "V.19",
+          "label": "19)",
+          "text": "wyjaśnia znaczenie istnienia samorządu terytorialnego; charakteryzuje główne etapy jego odbudowy w Polsce po 1989 r."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Świat i Polska w latach 1991–2015",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "charakteryzuje funkcjonowanie ładu światowego po 1990 r.;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "charakteryzuje kluczowe etapy integracji europejskiej po 1992 r., z uwzględnieniem wyzwań, przed którymi stanęła Unia Europejska w pierwszych dekadach XXI w.;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "charakteryzuje kluczowe wydarzenia w historii społecznej i politycznej Polski w latach 1991–2015;"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "charakteryzuje reformy w czasach rządów AWS i UW (1997–2001);"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "charakteryzuje znaczenie wstąpienia Polski do NATO w 1999 r. i do Unii Europejskiej w 2004 r.;"
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "ocenia skutki katastrofy smoleńskiej 10 kwietnia 2010 r. dla państwa polskiego;"
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "wyjaśnia pojęcie i różne konteksty globalizacji (ekonomiczny, polityczny, kulturowy i ekologiczny);"
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "na wybranych przykładach omawia zmiany polityczne w Afryce po 1990 r.;"
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "charakteryzuje przejawy wzrostu globalnego znaczenia Chin w XXI w.;"
+        },
+        {
+          "code": "VI.10",
+          "label": "10)",
+          "text": "podaje przykłady wzrostu agresywności polityki Rosji od czasu objęcia rządów przez Władimira Putina (Czeczenia, Gruzja, Ukraina); przedstawia nowe formy rosyjskiego imperializmu;"
+        },
+        {
+          "code": "VI.11",
+          "label": "11)",
+          "text": "wyjaśnia pojęcie terroryzmu oraz przedstawia genezę i najważniejsze etapy „wojny z terroryzmem”;"
+        },
+        {
+          "code": "VI.12",
+          "label": "12)",
+          "text": "charakteryzuje główne postanowienia Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r. (preambuła, relacje między najważniejszymi organami władzy, niezawisłość sądów i trójpodział władzy, prawa i obowiązki obywatela Rzeczypospolitej Polskiej, przepisy dotyczące małżeństwa i rodziny);"
+        },
+        {
+          "code": "VI.13",
+          "label": "13)",
+          "text": "przedstawia zakres działania poszczególnych jednostek samorządu terytorialnego (gmina, powiat, województwo) w Rzeczypospolitej Polskiej, z uwzględnieniem struktury głównych kierunków wydatków budżetowych na te działania oraz źródeł ich finansowania;"
+        },
+        {
+          "code": "VI.14",
+          "label": "14)",
+          "text": "charakteryzuje sposób unormowania relacji między Rzecząpospolitą Polską i Kościołem katolickim w konkordacie z 1993 r. oraz między Rzecząpospolitą Polską i innymi związkami wyznaniowymi na mocy tzw. ustaw kościelnych;"
+        },
+        {
+          "code": "VI.15",
+          "label": "15)",
+          "text": "wyjaśnia pojęcie organizacji pozarządowej, omawia rolę i wskazuje przykłady organizacji pozarządowych we współczesnej Polsce;"
+        },
+        {
+          "code": "VI.16",
+          "label": "16)",
+          "text": "charakteryzuje zjawisko prześladowań religijnych;"
+        },
+        {
+          "code": "VI.17",
+          "label": "17)",
+          "text": "charakteryzuje główne zmiany kulturowe zachodzące współcześnie w świecie zachodnim;"
+        },
+        {
+          "code": "VI.18",
+          "label": "18)",
+          "text": "wskazuje na różnice między tolerowaniem a akceptacją zjawisk kulturowych i społecznych;"
+        },
+        {
+          "code": "VI.19",
+          "label": "19)",
+          "text": "przedstawia kulturowe, społeczne i ekonomiczne konsekwencje rozwoju Internetu i technologii cyfrowych;"
+        },
+        {
+          "code": "VI.20",
+          "label": "20)",
+          "text": "wyjaśnia pojęcia komunikacji społecznej oraz „czwartej władzy”;"
+        },
+        {
+          "code": "VI.21",
+          "label": "21)",
+          "text": "wskazuje, na czym polega wartość swobodnej wymiany opinii oraz przedstawia formy ograniczenia wolności słowa w epoce cyfrowej;"
+        },
+        {
+          "code": "VI.22",
+          "label": "22)",
+          "text": "wymienia największe skupiska Polaków na świecie, zna różnicę między pojęciem Polonii a pojęciem Polaków poza granicami kraju;"
+        },
+        {
+          "code": "VI.23",
+          "label": "23)",
+          "text": "wymienia osiągnięcia Polski po 1989 r. w zakresie polityki wewnętrznej i zagranicznej;"
+        },
+        {
+          "code": "VI.24",
+          "label": "24)",
+          "text": "wskazuje i charakteryzuje najpoważniejsze wyzwania stojące przed Polską u progu trzeciej dekady XXI w."
+        }
+      ]
+    }
+  ],
+  "conditions": "Historia i teraźniejszość jest przedmiotem, którego istotą ma być edukacja obywatelska. Należy zatem interpretować treści podstawy programowej w sposób, który wydobędzie ich aktualność i znaczenie dla współczesnych dylematów. Należy unikać przy tym nadmiernej szczegółowości, skoncentrować się raczej na długoterminowej zmianie i rozumieniu procesów, niż na pojedynczych postaciach czy wydarzeniach. Historia i teraźniejszość nie powinna dublować zwykłych kursów historii najnowszej umieszczonych w podstawie programowej kształcenia ogólnego dla szkoły podstawowej i szkół ponadpodstawowych – poznanie historii po 1945 r. nie jest tu bowiem celem samym w sobie, ale okazją do głębszego zrozumienia naszej teraźniejszości.\nKluczowe znaczenie dla powodzenia realizacji przedmiotu historia i teraźniejszość, w szczególności wymagań ogólnych, mają ostatecznie metody pracy dobrze znane nauczycielom edukacji obywatelskiej: dyskusje i deliberacje, projekty obywatelskie, ćwiczenia w zakresie podejmowania decyzji czy analizy specyficznych źródeł takich jak artykuły prasowe, zdjęcia czy dane statystyczne.\nKontrowersje wokół niektórych zagadnień ujętych w wymaganiach szczegółowych dają okazję do badania argumentów i ich tworzenia, a także do analizy specyficznych cech debaty prowadzonej współcześnie w mediach społecznościowych, w tym m.in. rozpoznawania naruszeń dobrych obyczajów czy różnych form dezinformacji.\nW związku z tym, że w ramach przedmiotu uczniowie będą nabywać wiedzę o najważniejszych przemianach kulturowych, politycznych, społecznych i gospodarczych w Polsce i na świecie po 1945 r., warto zapewnić im spotkania z uczestnikami i świadkami omawianych wydarzeń (np. z działaczami ruchu społecznego „Solidarność”). Warto również odwiedzić lokalne miejsca pamięci związane z omawianymi wydarzeniami, np. mogiły żołnierskie, miejsca martyrologii (np. budynki dawnych aresztów Urzędu Bezpieczeństwa), mogiły ofiar aparatu komunistycznego (np. grób bł. ks. Jerzego Popiełuszki), miejsca strajków i protestów społecznych, oraz korzystać z oferty muzeów. Przy planowaniu wycieczek szkolnych warto zadbać o to, aby w ich programie uwzględniać miejsca związane z najnowszą historią Polski. Odwiedzanie takich miejsc, jak: siedziba władz państwowych w Warszawie (Sejm i Senat Rzeczypospolitej Polskiej), plac Marszałka Józefa Piłsudskiego z Grobem Nieznanego Żołnierza, brama Stoczni Gdańskiej, Kopalnia Węgla Kamiennego „Wujek” lub Poznańskie Krzyże pozwoli uczniom na poznanie historii w miejscach wydarzeń.\nNależy zachęcać uczniów, aby dbali o miejsca pamięci we własnej szkole (np. izby pamięci, gabloty, gazetki, murale, strony internetowe), znali historię własnej rodziny, miejscowości czy lokalnej społeczności, w której dorastają, oraz poszukiwali źródeł historycznych we własnym otoczeniu. Należy wspierać młodzież w inicjatywach zabezpieczenia pamiątek rodzinnych i lokalnych, rejestrowania relacji świadków historii, tworzenia amatorskich filmów i audycji dotyczących historii najnowszej. Na kanwie omawianych tematów lub podczas obchodów rocznic narodowych można zorganizować w szkole prezentację niektórych artefaktów. Omawiając wybrane zagadnienia, warto nawiązywać do lokalnych bohaterów, wydobywając różnorodność postaw obywatelskich i form ofiarności dla Rzeczypospolitej. Cenną inicjatywą może być także nawiązywanie kontaktów z polskimi szkołami poza granicami kraju. W ten sposób polska młodzież z kraju i zagranicy nawiązuje wzajemne relacje i odnosi się do wspólnego dziedzictwa narodowego.\nZważywszy na to, że w ramach przedmiotu są omawiane dzieje najnowsze, podczas lekcji warto korzystać z bogatych źródeł tekstowych, audiowizualnych oraz materiałów dydaktycznych dostępnych w Internecie, które odpowiednio wkomponowane w lekcje wzbogacą przekaz historyczny. Warto również zachęcać uczniów do korzystania z różnych form pozalekcyjnej edukacji historycznej i obywatelskiej (projekty, konkursy, multimedialne wystawy muzealne, gry o walorach edukacyjnych, np. planszowe, wideo itp.).",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Podstawa przejściowa (zał. nr 5) – tylko dla uczniów, którzy rozpoczęli naukę przed 1.09.2024; w LO w r. szk. 2024/2025 tylko w kl. II (przedmiot w kl. I–II wg ramowego planu z 2022 r.). Od 2025/26 nie występuje w LO dla młodzieży."
+  }
+}

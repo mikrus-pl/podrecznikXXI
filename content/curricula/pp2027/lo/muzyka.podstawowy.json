@@ -1,0 +1,193 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "muzyka",
+  "subjectName": "Muzyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-muzyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Muzyka.txt",
+    "pages": "2–5"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozwijanie wrażliwości artystycznej przez podejmowanie indywidualnych i zespołowych działań muzycznych o charakterze twórczym i wykonawczym",
+      "text": "Rozwijanie wrażliwości artystycznej przez podejmowanie indywidualnych i zespołowych działań muzycznych o charakterze twórczym i wykonawczym."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie postawy kulturotwórczej na podstawie własnych zainteresowań muzycznych i świadomych wyborów estetycznych",
+      "text": "Rozwijanie postawy kulturotwórczej na podstawie własnych zainteresowań muzycznych i świadomych wyborów estetycznych."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie umiejętności wykorzystywania muzyki i zjawisk dźwiękowych jako narzędzi budowania dobrostanu psychofizycznego ucznia",
+      "text": "Rozwijanie umiejętności wykorzystywania muzyki i zjawisk dźwiękowych jako narzędzi budowania dobrostanu psychofizycznego ucznia."
+    },
+    {
+      "code": "4",
+      "title": "Rozpoznawanie, analizowanie i interpretowanie wybranych utworów muzycznych z uwzględnieniem kontekstu kulturowego, historycznego i społecznego",
+      "text": "Rozpoznawanie, analizowanie i interpretowanie wybranych utworów muzycznych z uwzględnieniem kontekstu kulturowego, historycznego i społecznego."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W dziale III przewidziano wymagania do wyboru, które nauczyciel wybiera do realizacji z klasą, tj. przynajmniej jedno wymaganie w ramach działu.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "",
+      "intro": "Uczeń jako twórca i wykonawca\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "tworzy improwizacje, aranżacje lub krótkie formy muzyczne inspirowane wybranymi stylami muzycznymi;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wykonuje indywidualnie i zespołowo utwory reprezentujące różne style muzyczne (np. muzyka klasyczna, pop, folk, blues, rock, hip-hop);"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "prezentuje efekty własnej pracy twórczej oraz dokonuje samooceny i oceny działań muzycznych innych osób, zgodnie z zasadami kultury wypowiedzi."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "",
+      "intro": "Uczeń jako odbiorca i interpretator muzyki\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "identyfikuje, analizuje i interpretuje wybrane utwory z różnych epok z wykorzystaniem różnorodnych środków wyrazu (np. ruchu, słowa, działań plastycznych, literackich oraz narzędzi cyfrowych) oraz formułuje i uzasadnia opinie na temat znaczenia wybranych utworów dla kultury polskiej lub światowej;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "omawia powiązania muzyki z innymi obszarami sztuki i wiedzy w wybranych utworach oraz wykorzystuje je w realizacji własnych działań indywidualnych lub grupowych;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "wyjaśnia funkcje dźwięku i rodzaj jego oddziaływania na odbiorcę na podstawie przykładów z otoczenia lub kultury masowej."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "",
+      "intro": "Uczeń jako uczestnik i współtwórca kultury muzycznej\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "opisuje sposoby uczestnictwa w kulturze muzycznej oraz możliwości jej współtworzenia w szkole, środowisku lokalnym i przestrzeni cyfrowej oraz wskazuje formy aktywności odpowiadające jego zainteresowaniom (np. koncert, festiwal, lokalna inicjatywa artystyczna, transmisja online, działania muzyczne w mediach cyfrowych);"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "prezentuje własne zainteresowania muzyczne w kontekście szerszych zjawisk kultury muzycznej oraz wypowiada się z szacunkiem o preferencjach i wyborach estetycznych innych osób."
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "analizuje własny udział w wybranym wydarzeniu muzycznym, określając charakter tego wydarzenia, jego kontekst historyczny i kulturowy, funkcję społeczną oraz znaczenie dla odbiorców i uczestników;"
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "opisuje związki wybranych utworów muzycznych z tradycją lokalną, narodową oraz tradycjami różnych kręgów kulturowych, wskazuje charakterystyczne cechy tych tradycji oraz rozpoznaje wzajemne wpływy i inspiracje między nimi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "",
+      "intro": "Uczeń wobec technologii i środowiska akustycznego\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "identyfikuje wpływ środowiska akustycznego na dobrostan oraz wyjaśnia znaczenie dźwięku i ciszy w życiu codziennym i kulturze muzycznej;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wykorzystuje wybrane technologie do rejestrowania, edytowania i dokumentowania działań muzycznych własnych oraz zespołowych, z poszanowaniem prawa autorskiego oraz zasad etyki odbioru i udostępniania muzyki;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "identyfikuje, wyjaśnia i ocenia wpływ nowych mediów i technologii na tworzenie, udostępnianie i odbiór muzyki."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z muzyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. W każdym roku szkolnym nauczyciel wybiera z uczniami do realizacji co najmniej dwa doświadczenia edukacyjne.\nUczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "w grupie tworzy działanie artystyczne związane z muzyką dla społeczności szkolnej lub lokalnej (np. koncert, oprawę muzyczną wydarzenia, projekt interdyscyplinarny), współpracując przy planowaniu, organizacji i prezentacji przedsięwzięcia;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie lub w grupie realizuje projekt łączący muzykę z innymi obszarami wiedzy lub sztuki, planuje jego przebieg, opracowuje kolejne etapy i prezentuje efekty pracy;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie opracowuje i prezentuje w formie ustalonej z nauczycielem projekt muzyczny (np. podcast, lista odtwarzania, materiał audiowizualny), uzasadniając przyjęte wybory i podejmując dyskusję o własnej pracy oraz projektach innych osób;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie realizuje badanie dotyczące zainteresowań muzycznych innych osób oraz wpływu muzyki na życie społeczne i dobrostan, a wyniki prezentuje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "indywidualnie lub w grupie prowadzi obserwację środowiska akustycznego (np. w działaniu terenowym opartym na uważnym słuchaniu otoczenia, analizie dźwięków przestrzeni publicznej, porównywaniu różnych środowisk dźwiękowych), interpretuje jej wyniki, formułuje wnioski i przedstawia je w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "uczestniczy w wydarzeniu muzycznym na żywo lub w przestrzeni cyfrowej oraz prezentuje własne doświadczenia związane z odbiorem muzyki w formie ustalonej z nauczycielem."
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja celów kształcenia w ramach przedmiotu muzyka wymaga zapewnienia odpowiednich warunków organizacyjnych, dydaktycznych i infrastrukturalnych oraz stosowania metod opartych na aktywności ucznia. Nauczyciel projektuje sytuacje edukacyjne integrujące działania wykonawcze, twórcze i analityczne, wspierające autonomię, refleksyjność i współpracę uczniów.\nProces nauczania opiera się na działaniach praktycznych: śpiewie, grze na instrumentach (w tym cyfrowych), tworzeniu i aranżacji muzyki oraz świadomym słuchaniu i analizie. Wiedza teoretyczna ma charakter funkcjonalny i wspiera działania muzyczne oraz interpretację zjawisk w kontekstach kulturowych i medialnych. Zaleca się stosowanie metod projektowych i pracy zespołowej, sprzyjających współdecydowaniu uczniów i rozwijaniu ich sprawczości.\nWarunkiem realizacji treści jest odpowiednio przygotowana przestrzeń dydaktyczna. Pracownia muzyczna powinna być wyposażona w instrumenty do działań indywidualnych i zespołowych, sprzęt do odtwarzania, nagrywania i przetwarzania dźwięku, ekran multimedialny. Należy także zapewnić odpowiednie warunki akustyczne oraz przestrzegać zasad bezpieczeństwa i higieny słuchu. W miarę możliwości zajęcia dotyczące nagrywania, edytowania i przetwarzania dźwięku powinny odbywać się z wykorzystaniem stanowisk komputerowych wyposażonych w oprogramowanie muzyczne. Wskazane jest wspieranie inicjatyw uczniowskich (np. chórów, zespołów, projektów muzycznych), które rozwijają uzdolnienia artystyczne oraz kompetencje osobiste i społeczne. Zajęcia mogą być realizowane także poza szkołą, we współpracy z instytucjami kultury i artystami oraz w różnych przestrzeniach sprzyjających działaniom twórczym i prezentacji efektów pracy uczniów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Przedmiot muzyka skupia się na działaniach praktycznych służących nabywaniu umiejętności i wiedzy oraz przygotowaniu ucznia do świadomego, aktywnego uczestnictwa w kulturze muzycznej. Proces dydaktyczny opiera się na działaniach wykonawczych (śpiew, gra na instrumentach tradycyjnych i cyfrowych) oraz aktywności twórczej z wykorzystaniem różnych form i środków wyrazu. Istotnym założeniem jest rozwój zdolności percepcyjnych, w szczególności świadomego i analitycznego słuchania oraz kształtowanie wrażliwości estetycznej w obszarze tworzenia, wykonywania i interpretowania muzyki.\nAnaliza muzyki osadzona jest w różnorodnych kontekstach – historycznym, literackim, społecznym, nowych mediów – i uwzględnia także codzienne doświadczenie ucznia; sprzyja samodzielnej interpretacji, umiejętności krytycznego myślenia i oceny informacji. Ważnym elementem zajęć muzyki jest włączenie treści związanych z prawem autorskim i funkcjonowaniem kultury cyfrowej. Uczeń nabywa umiejętność odpowiedzialnego i bezpiecznego korzystania z zasobów technologicznych, rozumiejąc aspekty prawne i etyczne tworzenia oraz dystrybucji treści muzycznych.\nPrzedmiot uwzględnia rozwijanie wrażliwości na środowisko akustyczne przez analizę dźwiękową otoczenia oraz refleksję nad ekologią akustyczną i higieną słuchu, wspierając świadomą postawę wobec dźwięku i muzyki. Integralnym elementem zajęć muzycznych są doświadczenia edukacyjne, w tym te realizowane we współpracy z instytucjami kultury oraz współtworzenie wydarzeń artystycznych, co pogłębia rozumienie funkcji muzyki i wzmacnia uczestnictwo w kulturze. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

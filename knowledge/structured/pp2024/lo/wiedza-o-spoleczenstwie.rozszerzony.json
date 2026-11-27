@@ -1,0 +1,973 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "wiedza-o-spoleczenstwie",
+  "subjectName": "Wiedza o społeczeństwie",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "171–181"
+  },
+  "generalGoals": [
+    {
+      "code": null,
+      "title": "Cele kształcenia przedmiotu wiedza o społeczeństwie w zakresie rozszerzonym w liceum ogólnokształcącym i technikum odpowiadają aspektom ludzkiej dojrzałości, do której prowadzi edukacja szkolna",
+      "text": "Cele kształcenia przedmiotu wiedza o społeczeństwie w zakresie rozszerzonym w liceum ogólnokształcącym i technikum odpowiadają aspektom ludzkiej dojrzałości, do której prowadzi edukacja szkolna."
+    },
+    {
+      "code": "I",
+      "title": "W aspekcie stosunku do prawdy, stałego zmierzania do jej poznania i odróżniania od fałszu oraz ćwiczenia w rozpoznawaniu stopnia pewności i prawdopodobieństwa",
+      "text": "Uczeń:\n1) ma rzetelną wiedzę o kulturowych, politycznych i gospodarczych aspektach życia społecznego, ze szczególnym odniesieniem do współczesności (przede wszystkim w odniesieniu do Polski, z uwzględnieniem aspektów międzynarodowych);\n2) odróżnia to, co trwałe, od tego, co zmienne, a także to, co uniwersalne, od tego, co partykularne i związane z tradycjami lokalnymi – w życiu narodów i państw, w pojęciach i doktrynach politycznych i prawnych, w kulturze życia codziennego, komunikacji społecznej i kulturze politycznej, w instytucjach międzynarodowych.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "ma rzetelną wiedzę o kulturowych, politycznych i gospodarczych aspektach życia społecznego, ze szczególnym odniesieniem do współczesności (przede wszystkim w odniesieniu do Polski, z uwzględnieniem aspektów międzynarodowych);",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "odróżnia to, co trwałe, od tego, co zmienne, a także to, co uniwersalne, od tego, co partykularne i związane z tradycjami lokalnymi – w życiu narodów i państw, w pojęciach i doktrynach politycznych i prawnych, w kulturze życia codziennego, komunikacji społecznej i kulturze politycznej, w instytucjach międzynarodowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "W aspekcie stosunku do dobra, przyjęcia go jako głównego kryterium wartościowania moralnego, odróżniania go od zła oraz ćwiczenia w ocenie intencji i skutków według słuszności, pożytku i szkody",
+      "text": "Uczeń:\n1) rozpoznaje to, co w życiu społecznym sprzyja rozwojowi człowieka, oraz przyczynia się do zachowania i pomnożenia dobra wspólnego w różnych społecznościach;\n2) ocenia zjawiska życia społecznego.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozpoznaje to, co w życiu społecznym sprzyja rozwojowi człowieka, oraz przyczynia się do zachowania i pomnożenia dobra wspólnego w różnych społecznościach;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "ocenia zjawiska życia społecznego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "W aspekcie stosunku do życia, czyli osobistego zaangażowania, kształtowania zamierzeń według własnych pasji, zdolności oraz poczucia wspólnoty i służby",
+      "text": "Uczeń:\n1) interesuje się życiem zbiorowym, wyraża gotowość do osobistego podejmowania zadań społecznych i zaangażowania obywatelskiego w duchu patriotyzmu jako mądrej miłości ojczyzny ukształtowanej w tradycji Rzeczypospolitej;\n2) rozumie znaczenie cnót indywidualnych i społecznych, praw i obowiązków, wolności i odpowiedzialności, szczęścia osobistego i rozwoju ludzkich wspólnot oraz sprawiedliwych praw i roztropnej polityki;\n3) buduje własne wypowiedzi na temat zagadnień życia społecznego, formułuje oceny i je uzasadnia, uczestniczy w debacie – z myślą o własnym rzetelnym i twórczym udziale w życiu publicznym.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "interesuje się życiem zbiorowym, wyraża gotowość do osobistego podejmowania zadań społecznych i zaangażowania obywatelskiego w duchu patriotyzmu jako mądrej miłości ojczyzny ukształtowanej w tradycji Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozumie znaczenie cnót indywidualnych i społecznych, praw i obowiązków, wolności i odpowiedzialności, szczęścia osobistego i rozwoju ludzkich wspólnot oraz sprawiedliwych praw i roztropnej polityki;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "buduje własne wypowiedzi na temat zagadnień życia społecznego, formułuje oceny i je uzasadnia, uczestniczy w debacie – z myślą o własnym rzetelnym i twórczym udziale w życiu publicznym.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Człowiek – koncepcje i aspekty",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "przedstawia główne filozoficzne koncepcje człowieka;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "odróżnia podstawowe obszary filozoficznej refleksji o człowieku;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje, na czym polega pojęcie społecznej natury człowieka obecne w kulturze europejskiej od grecko-rzymskiej starożytności;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "definiuje pojęcie osoby i wskazuje na jego kulturowe, filozoficzne, psychologiczne i religijne tło (wpływ chrześcijaństwa).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Dobro wspólne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "przedstawia ogólne określenie dobra wspólnego (bonum commune) jako podstawy życia wspólnego oraz przykłady dobra wspólnego właściwego różnym wspólnotom ludzkim;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "charakteryzuje wynikający z zasady dobra wspólnego aspekt obowiązków jednostki względem wspólnoty;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "przedstawia sprawiedliwość społeczną jako zasadę udziału członków wspólnoty w dobru wspólnym;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "analizuje cechy indywidualizmu i kolektywizmu w aspekcie psychospołecznym i instytucjonalnym; wykazuje zróżnicowanie kulturowe świata w tych aspektach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Społeczności i wspólnoty",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wyjaśnia kluczową rolę rodziny jako miejsca budowania najważniejszych relacji społecznych;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "charakteryzuje religię w jej wymiarze społecznym; analizuje religijność we współczesnym społeczeństwie polskim i porównuje ją z religijnością w innym społeczeństwie;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje władzę jako fenomen społeczny i rozróżnia rodzaje władzy; wskazuje specyficzne cechy władzy politycznej; charakteryzuje zjawisko legitymizacji władzy państwowej;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "charakteryzuje atrybuty państwa jako organizacji politycznej (terytorialność, przymusowość, suwerenność zewnętrzna i wewnętrzna); przedstawia cechy władzy państwowej;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "przedstawia najważniejsze teorie genezy państwa (Arystotelesa, teistyczna, umowy społecznej, podboju, marksistowska);",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "charakteryzuje przepisy prawa będące podstawą nadawania obywatelstwa polskiego;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "przedstawia różne koncepcje narodu (polityczną i etniczno-kulturową); charakteryzuje czynniki narodotwórcze i sprzyjające zachowaniu tożsamości narodowej;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "charakteryzuje zmiany w strukturze narodowościowej Polski po 1939 r. oraz ich kulturowe, polityczne i społeczne konsekwencje;",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "wymienia największe mniejszości narodowe w Rzeczypospolitej Polskiej w rozumieniu ustawy z dnia 6 stycznia 2005 r. o mniejszościach narodowych i etnicznych oraz o języku regionalnym (Dz. U. z 2017 r. poz. 823);",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "charakteryzuje obecną politykę państwa polskiego wobec mniejszości narodowych i etnicznych oraz społeczności posługującej się językiem regionalnym, wychodząc od postanowień Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wymienia najważniejsze postaci z kręgu mniejszości narodowych, etnicznych oraz społeczności posługującej się językiem regionalnym o wybitnym zaangażowaniu we wzbogacanie kultury;",
+          "items": []
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "wyjaśnia kwestię akulturacji i asymilacji grup mniejszościowych, w tym migranckich; wykazuje, że rodzaj stosowanej polityki państwa w różnym stopniu i kierunku wpływa na te zjawiska.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Społeczeństwa i socjalizacja",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje społeczeństwa zbieracko-łowieckie, nomadyczne i rolnicze; charakteryzuje wybraną współczesną społeczność tego typu;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "charakteryzuje wiejską społeczność tradycyjną; wskazuje na różnice między społeczeństwem przemysłowym i poprzemysłowym;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "porównuje modele socjalizacji charakterystyczne dla własnej grupy wiekowej i pokolenia rodziców; wyjaśnia zjawisko socjalizacji odwróconej;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia pojęcie kapitału społecznego i charakteryzuje jego znaczenie dla rozwoju państwa i społeczeństwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Różnice społeczne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "podaje przykłady i wyjaśnia uwarunkowania pionowej i poziomej ruchliwości społecznej;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "analizuje sposoby adaptacji klas społecznych do zmian społeczno-gospodarczych w Rzeczypospolitej Polskiej; wskazuje na przyczyny degradacji i awansu społecznego przedstawicieli klas społecznych;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "przedstawia strukturę warstwową współczesnego społeczeństwa polskiego;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "porównuje skalę nierówności społecznych w Rzeczypospolitej Polskiej i wybranym państwie, wyjaśniając związek między nierównościami społecznymi a nierównością szans życiowych;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "charakteryzuje wybrany problem życia społecznego w Rzeczypospolitej Polskiej; rozważa różne możliwości jego rozwiązania;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "charakteryzuje zjawisko nierówności społecznych jako problem globalny oraz potrafi wskazać na jego przyczyny i skutki;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "przedstawia przyczyny i skutki konfliktu społeczno-ekonomicznego w wybranym państwie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Społeczeństwo obywatelskie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wyjaśnia, czym jest społeczeństwo obywatelskie; charakteryzuje polskie tradycje w tym zakresie (dziedzictwo I Rzeczypospolitej i ruchu organicznikowskiego w XIX w.);",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "podaje współczesne przykłady funkcjonowania społeczeństwa obywatelskiego w Polsce;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "charakteryzuje główne kierunki i formy aktywności organizacji pozarządowych w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "porównuje status prawny stowarzyszeń, fundacji i organizacji pożytku publicznego w Rzeczypospolitej Polskiej; przedstawia tryb rejestracji tych organizacji;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "opracowuje projekt działań społecznych na rzecz wspólnoty lokalnej;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "charakteryzuje specyfikę spółdzielczości i rodzaje spółdzielni funkcjonujących współcześnie w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "charakteryzuje cele i działania związków zawodowych oraz innych organizacji reprezentujących interesy różnych kategorii społeczno-zawodowych; przedstawia związki zawodowe funkcjonujące współcześnie w Rzeczypospolitej Polskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Migracje i kwestia demograficzna w Polsce i we współczesnym świecie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wyjaśnia, czym są: migracja, imigracja, emigracja, repatriacja;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "charakteryzuje zasięg i skalę przemieszczeń ludnościowych na ziemiach polskich w XX i XXI w.;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "przedstawia proces repatriacji Polaków w XX i XXI w.; wskazuje różnice między „repatriacją” a „wysiedleniem”;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "wskazuje największe skupiska Polaków na świecie w XXI w.;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "charakteryzuje wkład emigracji polskiej w polskie życie narodowe w XX i XXI w.;",
+          "items": []
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "wyjaśnia, czym jest „Karta Polaka” i wskazuje przykłady jej praktycznego zastosowania;",
+          "items": []
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "opisuje przyczyny i kierunki ruchów migracyjnych we współczesnym świecie, ze szczególnym uwzględnieniem zmieniającej się sytuacji w Europie (od migracji z Europy do migracji do Europy), także w obliczu kryzysu klimatycznego;",
+          "items": []
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "wyjaśnia pojęcia niżu i wyżu demograficznego;",
+          "items": []
+        },
+        {
+          "code": "VII.9",
+          "label": "9)",
+          "text": "charakteryzuje rolę wzrostu demograficznego dla perspektyw rozwojowych kraju, zestawia to z obecną sytuacją Polski w tym zakresie;",
+          "items": []
+        },
+        {
+          "code": "VII.10",
+          "label": "10)",
+          "text": "charakteryzuje w ogólnym zarysie globalne tendencje demograficzne, wskazując, które kontynenty odnotowują w ciągu ostatnich 30 lat wzrost, a które – stagnację demograficzną.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Polityka i kultura polityczna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wyjaśnia, czym jest kultura polityczna;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "wyjaśnia, czym jest polityka i myśl polityczna;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "charakteryzuje główne współczesne kierunki myśli politycznej (konserwatyzm, liberalizm, nacjonalizm, socjalizm, chrześcijańską demokrację); wskazuje ich polski kontekst (najważniejsi twórcy, programy, oddziaływanie);",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "wyjaśnia, na czym polega totalitaryzm i jakie są jego historyczne źródła; wskazuje różnice między totalitaryzmem a autorytaryzmem;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "charakteryzuje system rządów totalitarnych, porównując najważniejsze cechy ustrojowe Związku Sowieckiego oraz III Rzeszy Niemieckiej;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "wyjaśnia pojęcie faszyzmu i charakteryzuje jego różne konteksty znaczeniowe;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "analizuje zjawisko populizmu obecne we współczesnej polityce i jego konsekwencje;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "przedstawia cechy charakterystyczne państwa demokratycznego na przykładzie III Rzeczypospolitej Polskiej i umieszcza je na tle polskiego dziedzictwa kultury politycznej;",
+          "items": []
+        },
+        {
+          "code": "VIII.9",
+          "label": "9)",
+          "text": "charakteryzuje rolę kultury jako spoiwa wspólnoty politycznej; wymienia i charakteryzuje wybranych polskich autorów teorii dotyczących zależności kultury, życia społecznego i polityki (np. Ludwika Krzywickiego, Feliksa Konecznego, Floriana Znanieckiego, Stanisława i Marię Ossowskich, Józefa Chałasińskiego);",
+          "items": []
+        },
+        {
+          "code": "VIII.10",
+          "label": "10)",
+          "text": "analizuje – z wykorzystaniem wyników badań opinii publicznej – postawy społeczeństwa polskiego wobec instytucji publicznych i polityków.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Komunikowanie społeczne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "wyjaśnia, na czym polega komunikacja społeczna;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "charakteryzuje rolę mediów i zmiany zachodzące we współczesnym krajobrazie medialnym (rola Internetu oraz cyfryzacji);",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wyjaśnia pojęcia socjotechniki, propagandy i marketingu politycznego; wskazuje różnice między tymi pojęciami;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wyjaśnia pojęcie dyfamacji; podaje przykład oddziaływania propagandowego o charakterze zniesławiającym; charakteryzuje sposoby walki z dyfamacją;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "wyjaśnia pojęcie soft power i charakteryzuje znaczenie wizerunku państwa w polityce międzynarodowej;",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "wymienia przykłady zaangażowania różnych państw na rzecz upowszechniania za granicą korzystnego wizerunku własnej kultury;",
+          "items": []
+        },
+        {
+          "code": "IX.7",
+          "label": "7)",
+          "text": "podaje współczesne przykłady ograniczania swobody wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "IX.8",
+          "label": "8)",
+          "text": "wyjaśnia związek między wolnością słowa a odpowiedzialnością za słowo.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Prawo",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "rozróżnia źródła, z których wywodzą się normy w różnych systemach prawnych (prawo: zwyczajowe, precedensowe, religijne, pozytywne) oraz ich inspiracje pochodzące z kulturowego dziedzictwa Europy (prawo rzymskie, prawo kanoniczne);",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "wyjaśnia zasady hierarchiczności, spójności i zupełności w systemie prawnym oraz pojęcie luki prawnej; rozpoznaje rodzaje prawa (międzynarodowe, krajowe, miejscowe, prywatne, publiczne, materialne, formalne, cywilne, karne, administracyjne, pisane, niepisane);",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "wyjaśnia pojęcie praw człowieka oraz ich związek z dziedzictwem cywilizacji zachodniej;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "rozróżnia generacje praw człowieka, stosując pojęcia praw negatywnych i pozytywnych oraz wskazując na inny stopień ich ochrony; wymienia główne dokumenty dotyczące praw człowieka (z uwzględnieniem prawa krajowego i międzynarodowego, w tym tworzonego w ramach ONZ);",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "przedstawia kwestie urzeczywistnienia wybranej wolności człowieka i stopnia jej ograniczenia związanego z prawami innych osób lub porządkiem publicznym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Ustrój i system polityczny III Rzeczypospolitej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "wyjaśnia, na czym polega demokratyczne państwo prawne;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "charakteryzuje polskie tradycje konstytucyjne;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "charakteryzuje tło polityczne towarzyszące uchwaleniu Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "charakteryzuje treść preambuły do Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "wymienia najważniejsze organy władzy w Rzeczypospolitej Polskiej, charakteryzuje relacje między nimi w świetle Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "przedstawia proces legislacyjny opisany w Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "XI.7",
+          "label": "7)",
+          "text": "omawia najważniejsze organy kontroli państwowej oraz sądownictwa konstytucyjnego;",
+          "items": []
+        },
+        {
+          "code": "XI.8",
+          "label": "8)",
+          "text": "charakteryzuje zakres praw człowieka i praw obywatelskich w Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r., zaczynając od gwarancji prawnej ochrony życia każdego człowieka;",
+          "items": []
+        },
+        {
+          "code": "XI.9",
+          "label": "9)",
+          "text": "charakteryzuje główne zasady obowiązującego w Rzeczypospolitej Polskiej prawa wyborczego (wybory pięcioprzymiotnikowe, próg wyborczy);",
+          "items": []
+        },
+        {
+          "code": "XI.10",
+          "label": "10)",
+          "text": "wymienia główne organy Sejmu i Senatu Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "XI.11",
+          "label": "11)",
+          "text": "wymienia aktualnych marszałków obu izb polskiego parlamentu;",
+          "items": []
+        },
+        {
+          "code": "XI.12",
+          "label": "12)",
+          "text": "podaje znaczenie pojęciowe pierwszego, drugiego i trzeciego czytania ustaw w Sejmie;",
+          "items": []
+        },
+        {
+          "code": "XI.13",
+          "label": "13)",
+          "text": "charakteryzuje rolę komisji sejmowych (senackich) w procesie legislacyjnym;",
+          "items": []
+        },
+        {
+          "code": "XI.14",
+          "label": "14)",
+          "text": "wyjaśnia pojęcie kworum w parlamencie;",
+          "items": []
+        },
+        {
+          "code": "XI.15",
+          "label": "15)",
+          "text": "charakteryzuje pozaustawodawcze znaczenie parlamentu (np. umacnianie więzi z Polonią, rola obu izb w polskiej dyplomacji publicznej);",
+          "items": []
+        },
+        {
+          "code": "XI.16",
+          "label": "16)",
+          "text": "wskazuje na elementy demokracji bezpośredniej obecne w Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r.;",
+          "items": []
+        },
+        {
+          "code": "XI.17",
+          "label": "17)",
+          "text": "omawia postanowienia Konstytucji Rzeczypospolitej Polskiej z dnia 2 kwietnia 1997 r. dotyczące rodziny i małżeństwa;",
+          "items": []
+        },
+        {
+          "code": "XI.18",
+          "label": "18)",
+          "text": "wyjaśnia pojęcie samorządu terytorialnego; charakteryzuje polskie tradycje w tym zakresie;",
+          "items": []
+        },
+        {
+          "code": "XI.19",
+          "label": "19)",
+          "text": "charakteryzuje funkcjonowanie organów gminy, powiatu i województwa;",
+          "items": []
+        },
+        {
+          "code": "XI.20",
+          "label": "20)",
+          "text": "wyjaśnia pojęcie finansów publicznych; przedstawia modele polityki gospodarczej państwa; wyjaśnia pojęcie i przedstawia rodzaje polityk publicznych;",
+          "items": []
+        },
+        {
+          "code": "XI.21",
+          "label": "21)",
+          "text": "przedstawia źródła dochodów budżetu państwa i kierunki wydatków budżetowych w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "XI.22",
+          "label": "22)",
+          "text": "wyjaśnia, jakie są w Rzeczypospolitej Polskiej źródła dochodów samorządu terytorialnego (dochody własne, dotacje, subwencje) i kierunki ich wydatków;",
+          "items": []
+        },
+        {
+          "code": "XI.23",
+          "label": "23)",
+          "text": "znajduje i analizuje informacje na temat dochodów i wydatków własnych gminy oraz powiatu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Formy ustroju współczesnych państw",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "analizuje sposób wyboru i charakteryzuje formę (jednoosobowa lub kolegialna) głowy państwa we współczesnych republikach; odróżnia prerogatywy Prezydenta Rzeczypospolitej Polskiej od innych jego uprawnień;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "przedstawia, odwołując się do współczesnych przykładów, typologie współczesnych monarchii ze względu na pozycję głowy państwa (absolutna, konstytucyjna, parlamentarna);",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "charakteryzuje systemy polityczne oparte na współpracy legislatywy i egzekutywy – parlamentarno-gabinetowy (na przykładzie Zjednoczonego Królestwa Wielkiej Brytanii i Irlandii Północnej) i kanclerski (na przykładzie Republiki Federalnej Niemiec); wykazuje, że elementy tych systemów obowiązują w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "charakteryzuje systemy ze szczególną rolą prezydenta – klasyczny prezydencki (na przykładzie Stanów Zjednoczonych Ameryki) i parlamentarno-prezydencki (na przykładzie Republiki Francuskiej); wykazuje, że elementy drugiego z tych systemów obowiązują w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "charakteryzuje systemy polityczne z zachwianym podziałem władzy – parlamentarno-komitetowy (na przykładzie Konfederacji Szwajcarii) i superprezydencki (na przykładzie Federacji Rosyjskiej); przedstawia instytucjonalne warunki funkcjonowania demokracji w takich systemach;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "charakteryzuje funkcje legislatywy: ustrojodawczą, ustawodawczą, kontrolną i kreacyjną; wskazuje kompetencje parlamentu w Rzeczypospolitej Polskiej w ramach poszczególnych funkcji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Rzeczpospolita i problem wychodzenia z komunizmu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "charakteryzuje kulturowy, polityczny, społeczny i gospodarczy bilans rządów komunistycznych w Polsce;",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "wymienia najważniejsze wydarzenia związane z przełomem 1989 r. w Polsce oraz w Europie Środkowej;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "charakteryzuje spór polityczny w Polsce po 1989 r. w odniesieniu do sposobów radzenia sobie z dziedzictwem komunizmu;",
+          "items": []
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "wyjaśnia pojęcie partii politycznej; charakteryzuje główne etapy odbudowy wielopartyjnego życia politycznego w Polsce po 1989 r. (ze szczególnym uwzględnieniem zmian w systemie finansowania partii politycznych);",
+          "items": []
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "wymienia reprezentowane w parlamencie Rzeczypospolitej Polskiej partie polityczne oraz osoby stojące na ich czele;",
+          "items": []
+        },
+        {
+          "code": "XIII.6",
+          "label": "6)",
+          "text": "charakteryzuje transformację gospodarczą w Polsce po 1989 r.;",
+          "items": []
+        },
+        {
+          "code": "XIII.7",
+          "label": "7)",
+          "text": "wyjaśnia pojęcia prywatyzacji, reprywatyzacji, powszechnego uwłaszczenia;",
+          "items": []
+        },
+        {
+          "code": "XIII.8",
+          "label": "8)",
+          "text": "charakteryzuje postkomunizm jako zjawisko polityczne i gospodarcze;",
+          "items": []
+        },
+        {
+          "code": "XIII.9",
+          "label": "9)",
+          "text": "wyjaśnia pojęcia uwłaszczenia nomenklatury i kapitalizmu politycznego; podaje przykłady tych zjawisk w Polsce po 1989 r.;",
+          "items": []
+        },
+        {
+          "code": "XIII.10",
+          "label": "10)",
+          "text": "wyjaśnia pojęcie sejmowej komisji śledczej;",
+          "items": []
+        },
+        {
+          "code": "XIII.11",
+          "label": "11)",
+          "text": "wskazuje główne linie debaty i sporu politycznego w Polsce do 2015 r.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Polityka zagraniczna Polski po 1989 r",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "charakteryzuje zmiany geopolityczne w otoczeniu Polski po 1989 r. (zjednoczenie Niemiec, rozpad Czechosłowacji i ZSRS) oraz ich znaczenie dla naszego kraju;",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "przedstawia główne etapy i konsekwencje wejścia Polski w struktury euroatlantyckie (NATO w 1999 r.) oraz do Unii Europejskiej w 2004 r.;",
+          "items": []
+        },
+        {
+          "code": "XIV.3",
+          "label": "3)",
+          "text": "charakteryzuje najważniejsze formy regionalnej współpracy w Europie Środkowej, w których uczestniczy Polska: Grupa Wyszehradzka (V4), Trójmorze, relacje z Ukrainą i Białorusią;",
+          "items": []
+        },
+        {
+          "code": "XIV.4",
+          "label": "4)",
+          "text": "charakteryzuje zaangażowanie Polski w działalność organizacji międzynarodowych (np. misje pokojowe Wojska Polskiego w ramach Organizacji Narodów Zjednoczonych);",
+          "items": []
+        },
+        {
+          "code": "XIV.5",
+          "label": "5)",
+          "text": "przedstawia zaangażowanie Polski (rządu i organizacji pozarządowych, np. „Pomoc Kościołowi w Potrzebie”, Polska Akcja Humanitarna) na rzecz osób prześladowanych na całym świecie z powodu swojego wyznania (w tym pomoc dla chrześcijan) oraz dla ofiar wojen domowych (Syria, Afganistan);",
+          "items": []
+        },
+        {
+          "code": "XIV.6",
+          "label": "6)",
+          "text": "charakteryzuje pozycję Polski w debatach nad planowaniem sprawiedliwej transformacji energetycznej i zeroemisyjności Unii Europejskiej oraz realizację wynikających z nich postulatów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Kulturowe, polityczne i gospodarcze zmiany na świecie po 1989 r",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "wskazuje, kto i dlaczego wygrał „zimną wojnę”;",
+          "items": []
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "charakteryzuje nadzieje i obawy towarzyszące pierwszym latom po upadku komunizmu w Europie Środkowo-Wschodniej (w tym kontekście wyjaśnia pojęcia końca historii Francisa Fukuyamy oraz demokracji bez wartości Jana Pawła II);",
+          "items": []
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "wyjaśnia pojęcie ludobójstwa i podaje przykłady we współczesnym świecie: Rwanda (1994 r.), Srebrenica (1995 r.);",
+          "items": []
+        },
+        {
+          "code": "XV.4",
+          "label": "4)",
+          "text": "charakteryzuje przyczyny i przejawy globalnego (politycznego i gospodarczego) wzrostu znaczenia Chin;",
+          "items": []
+        },
+        {
+          "code": "XV.5",
+          "label": "5)",
+          "text": "wyjaśnia pojęcie wojny hybrydowej i podaje przykłady takich konfliktów;",
+          "items": []
+        },
+        {
+          "code": "XV.6",
+          "label": "6)",
+          "text": "wyjaśnia pojęcie cyberwojny i podaje przykłady takich konfliktów;",
+          "items": []
+        },
+        {
+          "code": "XV.7",
+          "label": "7)",
+          "text": "charakteryzuje kolejne etapy integracji europejskiej po 1989 r. (traktat z Maastricht, traktat lizboński);",
+          "items": []
+        },
+        {
+          "code": "XV.8",
+          "label": "8)",
+          "text": "wskazuje główne organy Unii Europejskiej;",
+          "items": []
+        },
+        {
+          "code": "XV.9",
+          "label": "9)",
+          "text": "przedstawia dochody i wydatki budżetowe Unii Europejskiej oraz fundusze Unii Europejskiej i podaje przykłady ich wykorzystania na poziomie regionalnym i centralnym w Rzeczypospolitej Polskiej;",
+          "items": []
+        },
+        {
+          "code": "XV.10",
+          "label": "10)",
+          "text": "wymienia największe siły polityczne reprezentowane aktualnie w Parlamencie Europejskim i charakteryzuje znaczenie polskich eurodeputowanych;",
+          "items": []
+        },
+        {
+          "code": "XV.11",
+          "label": "11)",
+          "text": "wyjaśnia pojęcie europejskiej polityki klimatycznej i charakteryzuje jej konsekwencje gospodarcze i społeczne dla życia Europejczyków w pierwszej połowie XXI w.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Podczas realizacji celów kształcenia dla przedmiotu wiedza o społeczeństwie w zakresie rozszerzonym należy odwołać się do różnorodnych metod dydaktycznych, które mają wspomagać uczniów w szeroko pojętej edukacji obywatelskiej. Wiedza o społeczeństwie w zakresie rozszerzonym ma utrwalić w umysłach uczniów spojrzenie na „rzeczpospolitą” jako na dobro wspólne wszystkich obywateli, które jest „dane i zadane”, niesie za sobą nie tylko prawa, lecz także obowiązki, wymaga zarówno wiedzy o naszym dziedzictwie kultury politycznej i obywatelskiej, jak i brania odpowiedzialności za jego trwanie i pomnażanie. Zaleca się, aby uczniowie rozwijali swoje umiejętności prowadzenia dyskusji, analizowania zjawisk kulturowych, społecznych i politycznych oraz formułowania ich syntetycznych ocen. W tym kontekście należy w toku nauczania przedmiotu zachęcać uczniów do prowadzenia debat oraz pracy nad projektami grupowymi. W tym ostatnim zakresie pozostawia się duże pole do własnej inwencji nauczycieli.\nPraca z podręcznikiem powinna być uzupełniona o inne narzędzia dydaktyczne, takie jak: materiały źródłowe, słowniki, leksykony, mapy, wykresy, diagramy, opracowania statystyczne. Zaleca się organizowanie wycieczek edukacyjnych, np. do instytucji, organizacji i stowarzyszeń związanych z funkcjonowaniem państwa polskiego (m.in. Sejm i Senat Rzeczypospolitej Polskiej) oraz społeczeństwa obywatelskiego (np. wizyta w wybranej organizacji pozarządowej). Nauczyciel może również organizować spotkania uczniów z osobami zaangażowanymi w działalność wspomnianych instytucji, organizacji i stowarzyszeń. Zalecane jest korzystanie z nowych technologii. W tym kontekście warto zwrócić uwagę na możliwość sięgania do zasobów ogólnie dostępnych w Internecie (np. wykorzystania wartościowych filmów edukacyjnych czy innych materiałów treściowo związanych z materiałem nauczanym w ramach przedmiotu wiedza o społeczeństwie).",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony jest w akcie samodzielną, pełną listą wymagań (nie odsyła do zakresu podstawowego) – plik zawiera komplet wymagań R w brzmieniu aktu. Od 2022 r. WOS w LO tylko w zakresie rozszerzonym. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania).",
+    "includesBasicScope": false
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "technologie-przelomowe",
+  "subjectName": "Technologie przełomowe",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-technologie-przelomowe",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Technologie_przelomowe_WCAG.txt",
+    "pages": "1–4"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozwijanie myślenia komputacyjnego w kontekście sztucznej inteligencji, automatyki i robotyki",
+      "text": "Rozwijanie myślenia komputacyjnego w kontekście sztucznej inteligencji, automatyki i robotyki."
+    },
+    {
+      "code": "2",
+      "title": "Świadome korzystanie z rozwiązań sztucznej inteligencji, automatyki i robotyki",
+      "text": "Świadome korzystanie z rozwiązań sztucznej inteligencji, automatyki i robotyki."
+    },
+    {
+      "code": "3",
+      "title": "Przewidywanie możliwych konsekwencji społecznych i gospodarczych rozwoju nowoczesnych technologii",
+      "text": "Przewidywanie możliwych konsekwencji społecznych i gospodarczych rozwoju nowoczesnych technologii."
+    },
+    {
+      "code": "4",
+      "title": "Rozumienie szans i zagrożeń społecznych, środowiskowych i politycznych związanych z rozwojem i wykorzystywaniem nowoczesnych technologii",
+      "text": "Rozumienie szans i zagrożeń społecznych, środowiskowych i politycznych związanych z rozwojem i wykorzystywaniem nowoczesnych technologii."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Roboty i ich funkcje",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykorzystuje myślenie komputacyjne jako metodę dekompozycji i rozwiązywania problemów, eksperymentując z algorytmami sterowania;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "projektuje algorytmy sterowania robotem, wykorzystując instrukcje warunkowe, pętle oraz podstawowe elementy sterowania serwomechanizmami, robotami mobilnymi lub manipulatorami;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "analizuje zagrożenia związane z działaniem systemów autonomicznych i proponuje zasady bezpiecznej współpracy człowieka z robotem;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "ocenia, na podstawie współczesnych tendencji, kierunki rozwoju automatyzacji w różnych sektorach (np. medycyna, transport, przemysł).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Odpowiedzialne korzystanie ze sztucznej inteligencji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "ocenia wpływ jakości danych wejściowych na wynik działania modelu predykcyjnego lub generatywnego, klasyfikując dane z wykorzystaniem narzędzi sztucznej inteligencji;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyjaśnia, na podstawie analizy materiałów generowanych przez sztuczną inteligencję, że modele jedynie przetwarzają wzorce, a nie „rozumieją” treści;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozpoznaje w algorytmach rekomendacyjnych techniki manipulacji wykorzystujące zjawiska takie jak bańki informacyjne, błąd konfirmacji lub mechanizmy dopaminowe.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Szanse i zagrożenia związane z wykorzystaniem technologii przełomowych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "identyfikuje problemy etyczne, prawne i społeczne związane z wykorzystaniem technologii przełomowych, w szczególności dotyczące ochrony prywatności, praw autorskich, wiarygodności informacji, odpowiedzialności za szkody, dezinformacji oraz polaryzacji opinii;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "analizuje, na podstawie danych, ślad węglowy oraz koszty energetyczne technologii cyfrowych;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "ocenia szanse i zagrożenia związane z wykorzystaniem sztucznej inteligencji w kontekście bezpieczeństwa państwa, biorąc pod uwagę przewagę strategiczną i wyścig zbrojeń, autonomię i kontrolę człowieka, cyberbezpieczeństwo, wojnę informacyjną, nadzór i prawa obywatelskie;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyjaśnia pojęcie suwerenności technologicznej oraz znaczenie rozwoju lokalnych technologii dla bezpieczeństwa i niezależności państwa;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "analizuje wpływ kluczowych wynalazków na zmiany społeczne, również w kontekście historycznym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z technologii przełomowych uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nNauczyciel wybiera co najmniej dwa doświadczenia z poniższej listy. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "projektuje, indywidualnie lub w grupie, prosty system zbierania danych do konkretnego zadania (np. monitorowanie temperatury w klasie, wykrywanie przekroczenia progu światła). Wybiera odpowiedni czujnik, określa częstotliwość próbkowania i przewiduje możliwe źródła błędów. Prezentuje schemat blokowy działania systemu;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "projektuje, indywidualnie lub w grupie, funkcje robota wspomagającego człowieka w codziennych czynnościach lub w wybranym procesie technicznym i prezentuje działanie tego robota z wykorzystaniem prostych modeli lub odgrywania scen. Analizuje wymagania interfejsów człowiek–robot pod względem efektywności systemu;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "porównuje, indywidualnie lub w grupie, granice poprawnego rozpoznania obrazu przez model sztucznej inteligencji i przez człowieka oraz ocenia różnice w sposobie interpretacji obrazów;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w grupie bada, czy odpowiedzi wybranego modelu generatywnego zmieniają się w zależności od cech osoby opisanej w poleceniu, dokumentuje wyniki, a następnie przygotowuje argumenty na potrzeby debaty na temat odpowiedzialności twórców technologii za powielanie szkodliwych wzorców;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "konfrontuje dane na temat efektywności systemów sztucznej inteligencji z ich realnym zużyciem energii, tworząc mapę zależności między postępem technologicznym a obciążeniem zasobów naturalnych;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "indywidualnie lub w grupie tworzy interaktywną oś czasu rozwoju robotyki i sztucznej inteligencji. Dla każdego punktu na osi określa jego znaczenie dla rozwoju idei inteligentnych maszyn. Formułuje i uzasadnia stanowisko w kwestii, w którym momencie automaty stały się robotami.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Przedmiot warto prowadzić w formule „praktyka – refleksja”, wykorzystując uczenie przez działanie i dyskusję, bez narzucania gotowych odpowiedzi.\nDo realizacji działu I uczniowie powinni mieć dostęp do mikrokontrolerów, czujników lub do danych pomiarowych. Dzięki temu mogą badać niedokładności pomiarów oraz wpływ jakości danych na decyzje algorytmów, odróżniając rzeczywistość fizyczną od jej cyfrowych reprezentacji. W kolejnej części działu I projektują lub analizują algorytmy sterowania systemami autonomicznymi. Po ćwiczeniach praktycznych należy podjąć dyskusję na temat odpowiedzialności za błędy systemów autonomicznych oraz bezpieczeństwa człowieka w kontakcie z robotem.\nDo realizacji działu II uczniowie powinni mieć dostęp do komputerów i modeli sztucznej inteligencji. Dzięki temu mogą wykorzystać modele do analizy danych i obrazów, porównać jakość wyników oraz ich ograniczenia. Mogą zastanowić się nad różnicą między ludzkim rozumieniem a maszynowym rozpoznawaniem wzorców, a także nad antropomorfizacją sztucznej inteligencji i związanym z nią ryzykiem uzależnienia. Następnie badają stronniczość danych i modeli. Po ćwiczeniu praktycznym warto omówić z uczniami skutki wykorzystania sztucznej inteligencji w pracy zawodowej, ochronie zdrowia, edukacji, pomocy społecznej, wojsku i policji.\nW dziale III należy zapewnić uczniom dostęp do komputerów z dostępem do internetu. Dzięki temu, na podstawie materiałów znalezionych w sieci, analizują ślad środowiskowy technologii, tworzą oś czasu jej rozwoju oraz rozważają etyczne koszty postępu, m.in. zależność państw od surowców i degradację środowiska. Następnie korzystają z narzędzi generatywnej sztucznej inteligencji, testując różne instrukcje i agentów oraz weryfikując wiarygodność ich odpowiedzi.\nZajęcia realizuje się z wykorzystaniem środowisk programistycznych lub symulacyjnych. Pomocne w prowadzeniu zajęć mogą być: prototypowanie, debaty, studia przypadków. Wskazane jest wykorzystanie współpracy z uczelniami i przedsiębiorstwami.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Technologie przełomowe to interdyscyplinarny przedmiot łączący elementy informatyki, automatyki, matematyki oraz refleksji społeczno-etycznej nad technologią. Jego celem jest budowanie rozumienia zasad działania systemów inteligentnych i robotycznych oraz rozwijanie sprawczości ucznia jako świadomego użytkownika i twórcy technologii. Przedmiot opiera się na modelu „praktyka – refleksja”: każdemu działaniu technicznemu (np. prezentacja działania zaprogramowanego robota, wykorzystanie narzędzi sztucznej inteligencji) towarzyszy analiza jego ograniczeń oraz konsekwencji społecznych, etycznych i środowiskowych. Przedmiot jest elastyczny – może być realizowany zarówno z wykorzystaniem robotów i mikrokontrolerów, jak i w środowiskach symulacyjnych. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

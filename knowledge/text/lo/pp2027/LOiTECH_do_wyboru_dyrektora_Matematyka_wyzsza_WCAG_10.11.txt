@@ -1,0 +1,238 @@
+                                                                                       listopad 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+MATEMATYKA WYŻSZA
+
+Matematyka wyższa przybliża uczniom podstawowe pojęcia analizy matematycznej –
+granicę, ciągłość, pochodną i całkę – w ujęciu zbliżonym do stosowanego w szkołach
+wyższych i stanowi propedeutykę studiowania nauk ścisłych, technicznych
+i przyrodniczych oraz ich zastosowań. Treści przedmiotu rozwijają pojęcia wprowadzone
+w zakresie rozszerzonym matematyki – granicę ciągu, granicę funkcji i pochodną – oraz
+uzupełniają je o twierdzenia o zbieżności ciągów, liczbę 𝑒, funkcje odwrotne, ciągłość
+funkcji, pochodne funkcji wykładniczej, trygonometrycznych i cyklometrycznych oraz
+rachunek całkowy.
+
+Przedmiot pokazuje fragmenty analizy matematycznej jako teorii, w której wybrane
+twierdzenia są wyprowadzane z wcześniej ustalonych faktów, a fakty przyjmowane bez
+dowodu są wyraźnie wskazywane. Ograniczenie zakresu do funkcji elementarnych
+pozwala zachować precyzję rozumowania bez wprowadzania pełnego aparatu
+teoretycznego. Uczeń przeprowadza nieskomplikowane dowody, odróżnia obserwację
+i hipotezę od twierdzenia oraz wykorzystuje narzędzia cyfrowe do eksperymentów
+numerycznych i oceny dokładności przybliżeń.
+
+Wymagania do wyboru pozwalają poszerzyć zajęcia o równania różniczkowe jako
+narzędzie modelowania zjawisk oraz o elementy algebry liniowej – macierze
+i przekształcenia liniowe płaszczyzny – które nie zależą od treści rachunku różniczkowego.
+
+
+Cele kształcenia – wymagania ogólne
+
+1.    Posługiwanie się pojęciami granicy, ciągłości, pochodnej i całki w ujęciu zbliżonym
+      do stosowanego w szkołach wyższych.
+
+2.    Przeprowadzanie nieskomplikowanych dowodów z wykorzystaniem pojęć analizy
+      matematycznej oraz odróżnianie hipotezy od twierdzenia.
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                              1/6
+3.    Interpretowanie pojęć i wyników matematycznych w kontekstach geometrycznych,
+      fizycznych i praktycznych.
+
+4.    Wykorzystywanie narzędzi cyfrowych do eksperymentowania numerycznego,
+      wizualizacji i oceny dokładności przybliżeń.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności
+
+
+I. Ciągi i liczba e
+
+Uczeń:
+
+1)    stosuje twierdzenie o trzech ciągach oraz twierdzenie o zbieżności ciągu
+      monotonicznego i ograniczonego do wyznaczania granic i uzasadniania zbieżności
+      ciągów (np. określonych rekurencyjnie);
+
+                                                                                       1 𝑛
+2)    uzasadnia, korzystając z nierówności Bernoulliego, że ciąg 𝑎𝑛 = (1 + 𝑛) jest
+
+      rosnący i ograniczony, określa liczbę 𝑒 jako jego granicę oraz posługuje się wzorami
+      i wykresami funkcji 𝑒 𝑥 i 𝑙𝑛 𝑥.
+
+
+II. Funkcje odwrotne, granice i ciągłość funkcji
+
+Uczeń:
+
+1)    rozpoznaje funkcje różnowartościowe, wyznacza funkcje odwrotne do danych funkcji
+      różnowartościowych, w tym funkcje 𝑎𝑟𝑐𝑠𝑖𝑛 𝑥 i 𝑎𝑟𝑐𝑡𝑔 𝑥 jako odwrotne do funkcji 𝑠𝑖𝑛 𝑥
+                                                               𝜋 𝜋       𝜋 𝜋
+      i 𝑡𝑔 𝑥 zawężonych odpowiednio do przedziałów [− 2 , 2 ] i (− 2 , 2 ), i szkicuje ich
+
+      wykresy;
+
+2)    podaje definicję ciągłości funkcji w punkcie, bada ciągłość funkcji w punkcie, w tym
+      funkcji określonych różnymi wzorami na różnych przedziałach, oraz uzasadnia
+      ciągłość wielomianów, funkcji wymiernych oraz funkcji 𝑠𝑖𝑛 𝑥, 𝑐𝑜𝑠 𝑥 i 𝑒 𝑥 ;
+
+3)    stosuje twierdzenie o własności Darboux funkcji ciągłej na przedziale do
+      uzasadniania istnienia rozwiązań równań oraz do przybliżonego wyznaczania miejsc
+      zerowych funkcji metodą bisekcji.
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/6
+III. Pochodne funkcji
+
+Uczeń:
+
+1)    wyprowadza wzory na pochodne funkcji 𝑒 𝑥 , 𝑠𝑖𝑛 𝑥 i 𝑐𝑜𝑠 𝑥, korzystając z granic
+            𝑠𝑖𝑛 𝑥                  𝑒𝑥 − 1
+      𝑙𝑖𝑚           = 1 oraz 𝑙𝑖𝑚            = 1, a także wzory na pochodne funkcji 𝑙𝑛 𝑥, 𝑎𝑟𝑐𝑠𝑖𝑛 𝑥
+      𝑥→0    𝑥              𝑥→0      𝑥
+
+      i 𝑎𝑟𝑐𝑡𝑔 𝑥 ze wzoru na pochodną funkcji odwrotnej, i stosuje je do obliczania
+      pochodnych funkcji złożonych;
+
+2)    dowodzi prostych nierówności między funkcjami, korzystając ze związku znaku
+                                                                                          𝑥2
+      pochodnej z monotonicznością funkcji (np. 𝑒 𝑥 ≥ 1 + 𝑥 oraz cos 𝑥 ≥ 1 − 2 dla
+
+      każdego 𝑥).
+
+
+IV. Całki
+
+Uczeń:
+
+1)    wyznacza funkcje pierwotne funkcji elementarnych, odwracając wzory na pochodne
+      oraz stosując całkowanie przez podstawienie, i wyjaśnia, że dwie funkcje pierwotne
+      jednej funkcji na przedziale różnią się o stałą;
+
+2)    podaje określenie całki oznaczonej funkcji ciągłej na przedziale domkniętym jako
+      granicy sum pól prostokątów (sum Riemanna) dla podziałów przedziału na 𝑛 równych
+      części, interpretuje całkę jako pole figury pod wykresem funkcji nieujemnej oraz
+                                     𝑎             𝑎
+      oblicza z definicji całki ∫0 𝑥 𝑑𝑥 i ∫0 𝑥 2 𝑑𝑥, korzystając ze wzoru na sumę kwadratów
+      kolejnych liczb naturalnych;
+
+3)    oblicza całki oznaczone za pomocą funkcji pierwotnej (wzór Newtona–Leibniza),
+      stosuje je do obliczania pól figur ograniczonych wykresami funkcji oraz drogi na
+      podstawie prędkości, a także szacuje wartości całek, korzystając z własności: jeżeli
+                                               𝑏             𝑏
+      𝑓 ≤ 𝑔 na przedziale [𝑎, 𝑏], to ∫𝑎 𝑓(𝑥) 𝑑𝑥 ≤ ∫𝑎 𝑔(𝑥) 𝑑𝑥.
+
+V. Wymagania do wyboru
+Uczeń:
+1)    oblicza pochodne wyższych rzędów, wyznacza wielomiany Taylora funkcji 𝑒 𝑥 , 𝑠𝑖𝑛 𝑥,
+      𝑐𝑜𝑠 𝑥 i 𝑙𝑛(1 + 𝑥) w punkcie 0 oraz bada, także numerycznie, dokładność
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                                  3/6
+      przybliżenia funkcji wielomianem Taylora w zależności od stopnia wielomianu
+      i odległości od punktu rozwinięcia;
+
+2)    rozwiązuje równania różniczkowe postaci 𝑦′ = 𝑘𝑦 oraz proste równania
+      o rozdzielonych zmiennych postaci 𝑦′ = 𝑓(𝑥) · 𝑔(𝑦), sprawdza, czy dana funkcja jest
+      rozwiązaniem równania, i interpretuje rozwiązania w kontekście fizycznym (np.
+      rozpad promieniotwórczy, stygnięcie ciała, wzrost populacji);
+
+3)    wyznacza funkcje pierwotne, stosując całkowanie przez części (np. funkcji 𝑥 · 𝑒 𝑥 , 𝑥 ·
+      𝑠𝑖𝑛 𝑥, 𝑙𝑛 𝑥);
+
+4)    opisuje za pomocą macierzy 2 × 2 przekształcenia liniowe płaszczyzny: symetrię
+      osiową względem prostej przechodzącej przez początek układu współrzędnych,
+      symetrię środkową względem początku układu, obrót wokół początku układu,
+      jednokładność o środku w początku układu i powinowactwo prostokątne o osi
+      przechodzącej przez początek układu, a translację opisuje jako dodanie wektora;
+
+5)    mnoży macierze 2 × 2 oraz macierz 2 × 2 przez wektor kolumnowy, odnosi mnożenie
+      macierzy do składania przekształceń liniowych, wyjaśnia na przykładzie
+      nieprzemienność mnożenia macierzy oraz interpretuje wartość bezwzględną
+      wyznacznika macierzy 2 × 2 jako stosunek pola obrazu figury do pola figury;
+
+6)    wykonuje działania na liczbach zespolonych w postaci algebraicznej
+      i trygonometrycznej, przedstawia liczbę 𝑎 + 𝑏𝑖 jako macierz przekształcenia
+      liniowego płaszczyzny oraz interpretuje mnożenie przez liczbę zespoloną jako
+      złożenie obrotu i jednokładności.
+
+
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych
+
+W ramach zajęć z matematyki wyższej uczeń zdobywa doświadczenia edukacyjne, które
+przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej.
+Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz
+rozwijają sprawczość ucznia. Każdy uczeń realizuje w roku szkolnym co najmniej jedno
+z poniższych doświadczeń edukacyjnych.
+
+1.    Uczeń indywidualnie lub w grupie stosuje oprogramowanie matematyczne do
+      badania problemów z zakresu rachunku różniczkowego i całkowego,
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/6
+      w szczególności wymagających obliczeń przybliżonych lub wizualizacji,
+      przeprowadza eksperymenty numeryczne, analizuje otrzymane wyniki i interpretuje je
+      w kontekście badanego problemu.
+
+2.    Uczeń indywidualnie lub w grupie, na podstawie obserwacji wykresów oraz analizy
+      wyników obliczeń i eksperymentów numerycznych, formułuje hipotezy dotyczące
+      wartości granicy, sumy lub nierówności między funkcjami, a następnie podejmuje
+      próby ich uzasadnienia lub obalenia, odróżnia wnioski wynikające z obserwacji od
+      twierdzeń wymagających dowodu matematycznego.
+
+3.    Uczeń indywidualnie lub w grupie stosuje całkę oznaczoną do modelowania
+      i rozwiązywania problemów z innych dziedzin nauki, w szczególności do analizy
+      wielkości fizycznych zmieniających się w czasie, oraz interpretuje otrzymane wyniki
+      w kontekście badanego zjawiska.
+
+
+Warunki i sposób realizacji
+
+Działy III i IV realizuje się po opanowaniu przez uczniów reguł obliczania pochodnych,
+a dział I – po poznaniu granic ciągów; kolejność działów odpowiada kolejności
+wprowadzania granic ciągów, granic funkcji i pochodnej w zakresie rozszerzonym, co
+umożliwia realizację skorelowaną. Z wymagań do wyboru w dziale V nauczyciel wybiera
+co najmniej dwa.
+
+Granice funkcji i ciągłość określa się w języku ciągów, co pozwala stosować twierdzenia
+o granicach ciągów, w tym twierdzenie o trzech ciągach. Nierówność Bernoulliego
+wyprowadza się ze wzoru na sumę ciągu geometrycznego, a wzór na sumę kwadratów
+kolejnych liczb naturalnych – przez sumowanie tożsamości (𝑘 + 1)3 − 𝑘 3 = 3𝑘 2 +
+                          𝑠𝑖𝑛 𝑥
+3𝑘 + 1. Granicę 𝑙𝑖𝑚               = 1 uzasadnia się przez porównanie pól trójkąta, wycinka koła
+                    𝑥→0    𝑥
+
+i trójkąta. Bez dowodu przyjmuje się: twierdzenie o zbieżności ciągu monotonicznego
+                                        𝑒𝑥 − 1
+i ograniczonego, granicę 𝑙𝑖𝑚                     = 1, związek znaku pochodnej z monotonicznością
+                                  𝑥→0     𝑥
+
+funkcji, ciągłość funkcji odwrotnej do funkcji ciągłej i monotonicznej, istnienie granicy sum
+Riemanna funkcji ciągłej oraz wzór Newtona–Leibniza, motywowany obliczeniem
+z definicji całek z funkcji 𝑦 = 𝑥 i 𝑦 = 𝑥 2 .
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                                 5/6
+Doświadczenia edukacyjne realizuje się w powiązaniu z wymaganiami działów II i IV.
+Szkoła zapewnia dostęp do arkusza kalkulacyjnego i programu do rysowania wykresów
+funkcji, także na urządzeniach uczniów.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            6/6
+

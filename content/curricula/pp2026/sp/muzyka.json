@@ -1,0 +1,404 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "muzyka",
+  "subjectName": "Muzyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "130–138"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "Rozwijanie indywidualnej i zespołowej ekspresji muzycznej przez różnorodne formy aktywności."
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "Rozumienie funkcji muzyki i jej języka oraz wykorzystanie tej wiedzy przy odbiorze, wykonywaniu i tworzeniu muzyki."
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "Świadomy odbiór muzyki uwzględniający znajomość kontekstu kulturowego, historycznego i społecznego."
+    },
+    {
+      "code": "4",
+      "title": null,
+      "text": "Inicjowanie i realizowanie indywidualnych oraz zespołowych działań muzycznych w szkole i środowisku lokalnym."
+    },
+    {
+      "code": "5",
+      "title": null,
+      "text": "Wykorzystywanie nowych technologii do zapisu, tworzenia, przetwarzania i odbioru muzyki."
+    },
+    {
+      "code": "6",
+      "title": null,
+      "text": "Rozumienie powiązań muzyki z innymi obszarami wiedzy i działaniami artystycznymi."
+    },
+    {
+      "code": "7",
+      "title": null,
+      "text": "Rozwijanie własnych zainteresowań muzycznych i kształtowanie tożsamości kulturowej, w tym lokalnej i regionalnej."
+    },
+    {
+      "code": "8",
+      "title": null,
+      "text": "Rozwijanie wrażliwości muzycznej oraz doświadczanie oddziaływania muzyki na dobrostan i pewność siebie."
+    }
+  ],
+  "sections": [
+    {
+      "code": "1",
+      "title": "Uczeń jako twórca i wykonawca:",
+      "intro": null,
+      "items": [
+        {
+          "code": "1.1",
+          "label": "1)",
+          "text": "interpretuje muzykę i wyraża emocje przez śpiew, grę na instrumentach, ruch i taniec, słuchanie oraz tworzenie;"
+        },
+        {
+          "code": "1.2",
+          "label": "2)",
+          "text": "wykonuje zróżnicowane utwory, m.in. z repertuaru tradycyjnego, ludowego, patriotycznego, popularnego, klasycznego, a także realizuje własne propozycje repertuarowe – moduł kultura;"
+        },
+        {
+          "code": "1.3",
+          "label": "3)",
+          "text": "śpiewa i recytuje, solo lub w zespole, unisono lub wielogłosowo, z zachowaniem naturalnej postawy ciała i emisji głosu;"
+        },
+        {
+          "code": "1.4",
+          "label": "4)",
+          "text": "indywidualnie lub zespołowo wykonuje utwory, ćwiczenia i akompaniamenty na instrumentach melodycznych i niemelodycznych, dbając o jak najlepszy sposób gry, brzmienie i wyraz artystyczny;"
+        },
+        {
+          "code": "1.5",
+          "label": "5)",
+          "text": "porusza się do muzyki w sposób zgodny z jej charakterem i reaguje na sygnały muzyczne podczas zabaw i innych działań muzyczno-ruchowych;"
+        },
+        {
+          "code": "1.6",
+          "label": "6)",
+          "text": "tańczy indywidualnie lub zespołowo, stosuje podstawowe kroki i figury minimum trzech tańców narodowych (krakowiaka, kujawiaka i poloneza) i minimum dwóch spośród tańców ludowych, towarzyskich lub współczesnych;"
+        },
+        {
+          "code": "1.7",
+          "label": "7)",
+          "text": "identyfikuje w otoczeniu różnorodne brzmienia oraz źródła dźwięku, wykorzystuje je do realizacji zadań muzycznych, w tym zadań z użyciem nowych technologii;"
+        },
+        {
+          "code": "1.8",
+          "label": "8)",
+          "text": "odgrywa wybrane role w zespole muzycznym (np. dyrygenta, chórzysty, członka zespołu, solisty i inne), planuje i uzgadnia z innymi przebieg, interpretację i prezentację zadania muzycznego;"
+        },
+        {
+          "code": "1.9",
+          "label": "9)",
+          "text": "wyjaśnia pojęcia związane z podstawowymi elementami muzyki (np. rytm, melodia, metrum, tempo, dynamika), wykorzystuje tę wiedzę w działaniu, tworząc własne interpretacje;"
+        },
+        {
+          "code": "1.10",
+          "label": "10)",
+          "text": "koduje i dekoduje muzykę, wykorzystując notację muzyczną lub dowolne inne symbole, podczas działań korzysta z narzędzi analogowych lub cyfrowych;"
+        },
+        {
+          "code": "1.11",
+          "label": "11)",
+          "text": "rejestruje i przetwarza dźwięki oraz udostępnia nagrania, szanując prawa autorskie i wykonawcze;"
+        },
+        {
+          "code": "1.12",
+          "label": "12)",
+          "text": "wykorzystuje narzędzia cyfrowe do działań twórczych i współpracy w zespole."
+        },
+        {
+          "code": "1.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "1.p1.1",
+              "label": "1)",
+              "text": "indywidualnie lub zespołowo realizuje układy ruchowe, uzgadnia ich przebieg z innymi; inspiruje się dostępnymi przykładami, twórczo je przekształca i wykorzystuje własne pomysły;"
+            },
+            {
+              "code": "1.p1.2",
+              "label": "2)",
+              "text": "improwizuje i tworzy krótkie formy muzyczne głosem, ruchem i na instrumentach, swobodnie lub według określonych zasad, testuje własne pomysły i modyfikuje je na podstawie informacji zwrotnej;"
+            },
+            {
+              "code": "1.p1.3",
+              "label": "3)",
+              "text": "tworzy ilustracje dźwiękowe, inscenizacje i akompaniamenty, wykorzystując ruch, gestodźwięki, głos, przedmioty codziennego użytku, instrumenty lub aplikacje i programy komputerowe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "title": "Uczeń jako słuchacz:",
+      "intro": null,
+      "items": [
+        {
+          "code": "2.1",
+          "label": "1)",
+          "text": "zachowuje się zgodnie z zasadami obowiązującymi w danym kontekście kulturowym podczas uczestnictwa w różnorodnych wydarzeniach muzycznych – moduł kultura;"
+        },
+        {
+          "code": "2.2",
+          "label": "2)",
+          "text": "interpretuje słuchaną muzykę za pomocą wybranych środków wyrazu i narzędzi, m.in. ruchu, słowa, gestodźwięków, instrumentów, rekwizytów, narzędzi cyfrowych, działań plastycznych lub literackich;"
+        },
+        {
+          "code": "2.3",
+          "label": "3)",
+          "text": "rozpoznaje instrumenty muzyczne, grupuje je ze względu na sposób wydobycia dźwięku i identyfikuje ich brzmienie w słuchanych utworach;"
+        },
+        {
+          "code": "2.4",
+          "label": "4)",
+          "text": "dzieli się swoimi doświadczeniami, wypowiada się na ich temat, używając wybranych pojęć związanych z głosami ludzkimi i technikami wokalnymi, formami (np. piosenka, pieśń, kanon, koncert, symfonia), gatunkami i stylami muzycznymi (np. opera, balet, musical, muzyka filmowa, tradycyjna, pop, rock, jazz, hip-hop), rodzajami zespołów wykonawczych (muzyka wokalna, instrumentalna, wokalno-instrumentalna, solo, w zespole, w chórze, w orkiestrze i inne) – moduł kultura;"
+        },
+        {
+          "code": "2.5",
+          "label": "5)",
+          "text": "określa funkcje słuchanej muzyki (np. rozrywkowa, religijna, obrzędowa, sygnalizacyjna) zgodne z jej charakterem i kontekstem – moduł kultura;"
+        },
+        {
+          "code": "2.6",
+          "label": "6)",
+          "text": "analizuje charakter i przebieg zróżnicowanych stylistycznie utworów, odnajduje cechy charakterystyczne i wypowiada się na ich temat, stosuje przy tym podstawowe pojęcia dotyczące elementów muzyki – moduł kultura;"
+        },
+        {
+          "code": "2.7",
+          "label": "7)",
+          "text": "wyjaśnia, jaką rolę odgrywa muzyka w mediach, reklamie, filmie, grach komputerowych, podaje lub tworzy przykłady jej zastosowania i oddziaływania na odbiorcę – moduł kultura."
+        },
+        {
+          "code": "2.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "2.p1.1",
+              "label": "1)",
+              "text": "wykorzystuje pojęcia dotyczące teatru muzycznego: scenografia, choreografia, libretto, akt, scena, uwertura, aria, podaje przykłady utworów scenicznych i określa ich gatunek – moduł kultura;"
+            },
+            {
+              "code": "2.p1.2",
+              "label": "2)",
+              "text": "opisuje w słuchanych utworach treści niezwiązane z muzyką (np. fabuła, ilustracyjność, emocjonalność, wartości i powiązania z innymi obszarami wiedzy oraz działaniami artystycznymi), formułuje nieoczywiste pytania i dociekliwie szuka na nie odpowiedzi – moduł kultura."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": "Uczeń jako uczestnik kultury:",
+      "intro": null,
+      "items": [
+        {
+          "code": "3.1",
+          "label": "1)",
+          "text": "określa i uzasadnia swoje preferencje muzyczne, poszukuje informacji o wybranych przez siebie twórcach i wykonawcach oraz prezentuje je innym – moduł kultura;"
+        },
+        {
+          "code": "3.2",
+          "label": "2)",
+          "text": "rozpoznaje melodię i słowa hymnu państwowego i wykonuje go z zachowaniem należytej postawy, wyjaśnia okoliczności jego powstania i wykonywania – moduł kultura;"
+        },
+        {
+          "code": "3.3",
+          "label": "3)",
+          "text": "wykonuje wybrane pieśni patriotyczne i na podstawie samodzielnie wyszukanych informacji wyjaśnia ich kontekst historyczny, formułuje opinię na temat ich roli dawniej i obecnie oraz wskazuje utwory współczesne o podobnej funkcji – moduł kultura;"
+        },
+        {
+          "code": "3.4",
+          "label": "4)",
+          "text": "omawia cechy polskiej muzyki tradycyjnej i wskazuje je w utworach z różnych okresów historycznych, w tym ze współczesności, stosuje wybrane pojęcia związane z folklorem, wyszukuje samodzielnie informacje na temat tradycji własnego regionu – moduł kultura;"
+        },
+        {
+          "code": "3.5",
+          "label": "5)",
+          "text": "rozpoznaje w słuchanych lub oglądanych utworach polskie tańce narodowe; wskazuje ich charakterystyczne cechy i kontekst kulturowy – moduł kultura;"
+        },
+        {
+          "code": "3.6",
+          "label": "6)",
+          "text": "rozpoznaje wybrane utwory Fryderyka Chopina i innych kompozytorów polskich, formułuje opinię na temat znaczenia ich twórczości dla polskiej i światowej kultury dawniej i współcześnie – moduł kultura;"
+        },
+        {
+          "code": "3.7",
+          "label": "7)",
+          "text": "formułuje opinię na temat działalności artystycznej Ignacego Jana Paderewskiego, wyjaśnia jej znaczenie dla odzyskania przez Polskę niepodległości i porównuje z przykładami działalności współczesnych artystów zaangażowanych społecznie – moduł kultura;"
+        },
+        {
+          "code": "3.8",
+          "label": "8)",
+          "text": "rozpoznaje i wykonuje hymn Unii Europejskiej, wyjaśnia historyczny i literacki kontekst jego powstania i wykonywania;"
+        },
+        {
+          "code": "3.9",
+          "label": "9)",
+          "text": "samodzielnie wyszukuje informacje na temat tradycji muzycznych przynajmniej dwóch innych kultur, w tym jednej pozaeuropejskiej, porównuje je z polskimi tradycjami muzycznymi i formułuje na ich temat opinię, szanując różnorodność tych tradycji – moduł kultura."
+        },
+        {
+          "code": "3.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "3.p1.1",
+              "label": "1)",
+              "text": "dokumentuje i prezentuje elementy dziedzictwa muzycznego swojej rodziny, szkoły lub społeczności, wykorzystuje dowolne formy ekspresji i dowolną technologię – moduł kultura;"
+            },
+            {
+              "code": "3.p1.2",
+              "label": "2)",
+              "text": "wskazuje przykłady wykorzystywania muzyki w działaniach społecznych i sam lub we współpracy z innymi wykorzystuje muzykę w sprawie istotnej dla niego lub społeczności – moduł kultura;"
+            },
+            {
+              "code": "3.p1.3",
+              "label": "3)",
+              "text": "rozpoznaje po jednym utworze muzycznym z sześciu różnych okresów historycznych: średniowiecza, renesansu, baroku, klasycyzmu, romantyzmu i muzyki XX–XXI w., identyfikuje kompozytora, określa zespół wykonawczy i inne cechy charakterystyczne utworu – moduł kultura."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "title": "Uczeń w relacji ze sobą i innymi:",
+      "intro": null,
+      "items": [
+        {
+          "code": "4.1",
+          "label": "1)",
+          "text": "ocenia wpływ muzyki na własne samopoczucie i emocje, stosuje muzykę jako narzędzie wspierające jego dobrostan;"
+        },
+        {
+          "code": "4.2",
+          "label": "2)",
+          "text": "wyjaśnia i stosuje zasady higieny głosu podczas recytacji i śpiewu;"
+        },
+        {
+          "code": "4.3",
+          "label": "3)",
+          "text": "wyjaśnia i stosuje zasady higieny słuchu w codziennym życiu podczas słuchania i wykonywania muzyki;"
+        },
+        {
+          "code": "4.4",
+          "label": "4)",
+          "text": "porusza się ze świadomością własnego ciała oraz jego położenia i ruchu w przestrzeni;"
+        },
+        {
+          "code": "4.5",
+          "label": "5)",
+          "text": "dokonuje samooceny wykonania zadania muzycznego, wyciąga wnioski, planuje i w miarę możliwości wdraża zmiany;"
+        },
+        {
+          "code": "4.6",
+          "label": "6)",
+          "text": "przyjmuje informację zwrotną na temat wykonania zadania muzycznego i udziela jej z poszanowaniem uczuć i potrzeb innych;"
+        },
+        {
+          "code": "4.7",
+          "label": "7)",
+          "text": "określa bezpieczne dla siebie granice w relacjach z innymi i zachowuje je podczas zabaw ruchowych, tańca i gry na instrumentach."
+        },
+        {
+          "code": "4.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "4.p1.1",
+              "label": "1)",
+              "text": "proponuje utwory do słuchania i wspólnego wykonywania, porównuje własne upodobania z gustami innych osób i, z poszanowaniem odmienności, formułuje opinię na ich temat lub rozmawia o nich;"
+            },
+            {
+              "code": "4.p1.2",
+              "label": "2)",
+              "text": "proponuje zabawy i działania integracyjne z wykorzystaniem muzyki, współpracuje z innymi podczas ich przebiegu i dba o dobrą atmosferę w grupie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "p1",
+      "title": "Doświadczenia edukacyjne",
+      "intro": "W ramach zajęć muzyki uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój osobisty, kulturalny, psychiczny i społeczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. Nauczyciel wybiera z uczniami do realizacji co najmniej jedno doświadczenie edukacyjne w każdym roku szkolnym:",
+      "items": [
+        {
+          "code": "p1.1",
+          "label": "1)",
+          "text": "uczestniczy w wydarzeniu z muzyką na żywo (np. koncercie, spektaklu muzycznym, audycji muzycznej lub innym wydarzeniu);"
+        },
+        {
+          "code": "p1.2",
+          "label": "2)",
+          "text": "w grupie współtworzy wydarzenie artystyczne (np. koncert, spektakl, występ – dla społeczności klasowej, szkolnej lub lokalnej), analizuje potrzeby odbiorców, planuje działania, uczestniczy w procesie twórczym, dzieli role, angażuje się w działania wykonawcze i organizacyjne, prezentuje efekty publiczności;"
+        },
+        {
+          "code": "p1.3",
+          "label": "3)",
+          "text": "pracując w grupie, realizuje projekt łączący muzykę z innymi obszarami wiedzy i działaniami artystycznymi (np. festiwal nauki, film, teledysk, podcast, grę terenową, prezentację multimedialną);"
+        },
+        {
+          "code": "p1.4",
+          "label": "4)",
+          "text": "indywidualnie lub w grupie tworzy utwór z wykorzystaniem: głosów, instrumentów lub narzędzi cyfrowych, także przy wsparciu sztucznej inteligencji;"
+        },
+        {
+          "code": "p1.5",
+          "label": "5)",
+          "text": "bierze udział (na żywo lub on-line) w zwiedzaniu instytucji kultury albo spotkaniu z muzykiem, wykonawcą lub kompozytorem, artystą ludowym lub przedstawicielem innego zawodu muzycznego;"
+        },
+        {
+          "code": "p1.6",
+          "label": "6)",
+          "text": "indywidualnie lub w grupie realizuje badanie dotyczące zainteresowań muzycznych innych osób lub wpływu muzyki na życie społeczne (rodziny, szkoły, społeczności), prezentuje jego wyniki;"
+        },
+        {
+          "code": "p1.7",
+          "label": "7)",
+          "text": "projektuje własną playlistę utworów muzycznych, prezentuje ją, opisując kryteria doboru, i poddaje pod dyskusję, formułuje także opinię o playlistach innych uczniów;"
+        },
+        {
+          "code": "p1.8",
+          "label": "8)",
+          "text": "projektuje własną mapę wydarzeń muzycznych, prezentuje ją, opisuje kryteria doboru i poddaje pod dyskusję, formułuje także opinię o mapach innych uczniów;"
+        },
+        {
+          "code": "p1.9",
+          "label": "9)",
+          "text": "bada właściwości materiałów, buduje z nich prosty instrument i wykorzystuje go w ćwiczeniach twórczych."
+        }
+      ]
+    }
+  ],
+  "conditions": "Skuteczna realizacja treści nauczania przewidzianych dla przedmiotu muzyka zależy od nauczyciela, jego kompetencji dydaktycznych, kreatywności, a także umiejętności takich jak śpiew i gra na instrumencie. Stanowią one warunek budowania pozytywnej relacji z uczniami, w której nauczyciel odgrywa rolę przewodnika, inspiratora i organizatora doświadczeń muzycznych uczniów. Jego zadaniem jest uwrażliwienie uczniów na piękno muzyki, jej obecność w życiu codziennym, kulturze i historii, rozwijanie umiejętności muzycznych, ale przede wszystkim kształtowanie postawy aktywnego i świadomego odbiorcy oraz twórcy kultury. Nauczyciel muzyki wspiera indywidualne potrzeby uczniów, ich ekspresję twórczą, samodzielność i refleksyjność. Dąży do aktywnego włączania wszystkich uczniów w działania muzyczne, które rozwijają ich kompetencje poznawcze, społeczne (współpraca, dbanie o innych), osobiste (dbanie o siebie, w tym wyrażanie emocji) i poczucie sprawczości (nastawienie na rozwój i samorealizacja). Pomaga to w budowaniu przekonania, że zdolności podlegają zmianom i mogą się rozwijać dzięki zaangażowaniu, wysiłkowi i wytrwałości. Kultura pracy na zajęciach koncentruje się na procesie uczenia się, w tym na aktywności samego ucznia i jego emocjonalnym zaangażowaniu w działania muzyczne. W nauczaniu muzyki sam proces jest ważniejszy niż efekt końcowy i precyzja wykonania. Dzięki temu muzyka jest dostępna dla wszystkich uczniów, niezależnie od ich poziomu zdolności, umiejętności i wcześniejszych doświadczeń muzycznych.\nFundamentem zajęć muzycznych są działania praktyczne: śpiew, gra na instrumentach, ruch przy muzyce, słuchanie i tworzenie. Nauczyciel stwarza warunki do uczestnictwa w aktywnościach indywidualnych i zespołowych. Wiedza o muzyce i rozumienie jej funkcji są rozwijane podczas działań muzycznych i tym działaniom są podporządkowane.\nEfektywność nauczania muzyki zależy od zapewnienia optymalnych warunków organizacyjnych, w tym odpowiedniej liczby uczniów uczestniczących w aktywnościach muzycznych, dostosowanych do warunków lokalowych, akustycznych i dostępnego instrumentarium. Umożliwia to indywidualne podejście do ucznia, monitorowanie jego postępów, zapewnienie bezpieczeństwa podczas zadań muzyczno-ruchowych oraz troskę o higienę głosu i słuchu. Zapewnia również warunki do pracy z uczniami ze specjalnymi potrzebami edukacyjnymi.\nW realizacji celów edukacji muzycznej pomocne mogą być inicjatywy takie jak chór, zespoły wokalne, wokalno-instrumentalne czy taneczne, a także inne formy aktywności muzycznej (np. klub melomana, warsztaty muzyczne, szkolne radio czy studio nagrań), które mogą tworzyć przestrzeń sprzyjającą twórczej ekspresji uczniów. Ich obecność w środowisku szkolnym wspiera rozwój pasji, budowanie relacji i pogłębianie kompetencji muzycznych. Zajęcia muzyki wymagają świadomie zaplanowanych różnorodnych doświadczeń edukacyjnych. Doświadczenia edukacyjne mogą być organizowane przez szkołę we współpracy z instytucjami kultury, artystami, rodzicami, a także uczniami, dzięki czemu tworzy się wspólne środowisko kulturalne.\nRealizacja treści nauczania wymaga odpowiednio przygotowanej przestrzeni, sprzyjającej praktycznemu i twórczemu działaniu uczniów. Wyposażenie pracowni muzycznej powinno obejmować:\n1) różnorodne instrumenty do dyspozycji nauczyciela i uczniów, w liczbie pozwalającej na udział całej grupy w działaniach zespołowych;\n2) sprzęt do odtwarzania, nagrywania i przetwarzania dźwięku (np. komputer z dostępem do Internetu i oprogramowaniem muzycznym);\n3) ekran multimedialny z tablicą z pięciolinią;\n4) zasoby biblioteczne (np. nuty, śpiewniki, fonotekę, filmotekę, dostęp do platform streamingowych audio i audio-wideo).\nDo prowadzenia zajęć muzyki oprócz pracowni muzycznej wykorzystywane są także inne przestrzenie szkolne i pozaszkolne, w szczególności plener i miejsca publiczne, sprzyjające improwizacji, ruchowi przy muzyce i prezentacji twórczości uczniów.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "58 wymagań szczegółowych (łącznie z podpunktami), 8 celów ogólnych."
+  }
+}

@@ -1,0 +1,909 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "biznes-i-zarzadzanie",
+  "subjectName": "Biznes i zarządzanie",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "221–235"
+  },
+  "generalGoals": [
+    {
+      "code": null,
+      "title": "Cele kształcenia – wymagania ogólne dla zakresu rozszerzonego obejmują również wymienione wyżej cele dla zakresu podstawowego",
+      "text": "Cele kształcenia – wymagania ogólne dla zakresu rozszerzonego obejmują również wymienione wyżej cele dla zakresu podstawowego."
+    },
+    {
+      "code": "I",
+      "title": "Wiedza",
+      "text": "1. Identyfikowanie etapów zarządzania projektami oraz ryzyk związanych z realizacją każdego z nich.\n2. Pogłębione rozumienie mechanizmu rynkowego, w tym zależności przyczynowo-skutkowych między popytem, podażą i ceną, stanu równowagi rynkowej.\n3. Rozróżnianie struktur rynkowych i wskazywanie ich zalet i wad z punktu widzenia przedsiębiorcy i konsumenta.\n4. Charakteryzowanie instrumentów inwestycyjnych pod kątem rentowności, płynności i ryzyka.\n5. Rozpoznawanie ryzyka inwestycyjnego i znajomość sposobów jego ograniczania.\n6. Rozumienie mechanizmu rynku pracy.\n7. Rozróżnianie form zatrudnienia, systemów płac i form wynagrodzeń.\n8. Charakteryzowanie praw i obowiązków pracownika i pracodawcy.\n9. Pogłębione rozumienie zasad prowadzenia działalności gospodarczej, w tym zależności między ryzykiem, innowacyjnością, konkurencyjnością i zyskownością.\n10. Rozumienie celów i funkcji zarządzania oraz roli skutecznego przywódcy w rozwoju przedsiębiorstwa.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Identyfikowanie etapów zarządzania projektami oraz ryzyk związanych z realizacją każdego z nich.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Pogłębione rozumienie mechanizmu rynkowego, w tym zależności przyczynowo-skutkowych między popytem, podażą i ceną, stanu równowagi rynkowej.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Rozróżnianie struktur rynkowych i wskazywanie ich zalet i wad z punktu widzenia przedsiębiorcy i konsumenta.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Charakteryzowanie instrumentów inwestycyjnych pod kątem rentowności, płynności i ryzyka.",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5.",
+          "text": "Rozpoznawanie ryzyka inwestycyjnego i znajomość sposobów jego ograniczania.",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6.",
+          "text": "Rozumienie mechanizmu rynku pracy.",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7.",
+          "text": "Rozróżnianie form zatrudnienia, systemów płac i form wynagrodzeń.",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8.",
+          "text": "Charakteryzowanie praw i obowiązków pracownika i pracodawcy.",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9.",
+          "text": "Pogłębione rozumienie zasad prowadzenia działalności gospodarczej, w tym zależności między ryzykiem, innowacyjnością, konkurencyjnością i zyskownością.",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10.",
+          "text": "Rozumienie celów i funkcji zarządzania oraz roli skutecznego przywódcy w rozwoju przedsiębiorstwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Umiejętności i stosowanie wiedzy w praktyce",
+      "text": "1. Planowanie i wykonywanie zadań w realizowanych projektach.\n2. Stosowanie technik zarządzania projektami oraz narzędzi informatycznych wspierających ich realizację.\n3. Kierowanie zespołem projektowym.\n4. Przygotowanie do prowadzenia własnego biznesu i przedsięwzięć społecznych.\n5. Pozyskiwanie i analizowanie danych (mierników i wskaźników), prognoz ekonomicznych dotyczących funkcjonowania gospodarki Polski, Unii Europejskiej i świata oraz podejmowanie na ich podstawie przemyślanych decyzji.\n6. Analizowanie biznesowych studiów przypadków (case study), interpretowanie zawartych w nich opisów procesów i zjawisk gospodarczych oraz biznesowych, a także identyfikowanie problemów i proponowanie rozwiązań.\n7. Wykorzystanie wiedzy o mechanizmie rynkowym i procesach gospodarczych w opracowaniu i realizacji projektu przedsięwzięcia biznesowego lub społecznego.\n8. Dobieranie instrumentów inwestycyjnych adekwatnie do akceptowanego przez inwestora poziomu ryzyka.\n9. Dobieranie usług ubezpieczeniowych do potrzeb gospodarstwa domowego.\n10. Analizowanie sytuacji na rynku pracy na podstawie danych i ofert pracy.\n11. Znajomość i stosowanie sposobów podnoszenia kompetencji przywódczych oraz kompetencji osobistych i społecznych wymaganych na rynku pracy.\n12. Pozyskiwanie i analizowanie danych charakteryzujących wybrany rynek dóbr i usług oraz ocena jego potencjału dla planowanego przedsięwzięcia biznesowego lub społecznego.\n13. Opracowanie biznesplanu dla planowanego przedsięwzięcia biznesowego lub społecznego, który uwzględnia aktualne trendy rynkowe, potrzeby potencjalnych klientów lub beneficjentów oraz istniejącą konkurencję.\n14. Stosowanie instrumentów marketingowych w planowanym przedsięwzięciu biznesowym lub społecznym.\n15. Przygotowanie do zarządzania różnymi zasobami przedsiębiorstwa, w tym przedmiotami własności intelektualnej.\n16. Prezentowanie własnego projektu, z uwzględnieniem specyfiki odbiorców, przyjmowanie uwag krytycznych i odpowiadanie na pytania.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Planowanie i wykonywanie zadań w realizowanych projektach.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Stosowanie technik zarządzania projektami oraz narzędzi informatycznych wspierających ich realizację.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Kierowanie zespołem projektowym.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Przygotowanie do prowadzenia własnego biznesu i przedsięwzięć społecznych.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Pozyskiwanie i analizowanie danych (mierników i wskaźników), prognoz ekonomicznych dotyczących funkcjonowania gospodarki Polski, Unii Europejskiej i świata oraz podejmowanie na ich podstawie przemyślanych decyzji.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Analizowanie biznesowych studiów przypadków (case study), interpretowanie zawartych w nich opisów procesów i zjawisk gospodarczych oraz biznesowych, a także identyfikowanie problemów i proponowanie rozwiązań.",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Wykorzystanie wiedzy o mechanizmie rynkowym i procesach gospodarczych w opracowaniu i realizacji projektu przedsięwzięcia biznesowego lub społecznego.",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "Dobieranie instrumentów inwestycyjnych adekwatnie do akceptowanego przez inwestora poziomu ryzyka.",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Dobieranie usług ubezpieczeniowych do potrzeb gospodarstwa domowego.",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10.",
+          "text": "Analizowanie sytuacji na rynku pracy na podstawie danych i ofert pracy.",
+          "items": []
+        },
+        {
+          "code": "II.11",
+          "label": "11.",
+          "text": "Znajomość i stosowanie sposobów podnoszenia kompetencji przywódczych oraz kompetencji osobistych i społecznych wymaganych na rynku pracy.",
+          "items": []
+        },
+        {
+          "code": "II.12",
+          "label": "12.",
+          "text": "Pozyskiwanie i analizowanie danych charakteryzujących wybrany rynek dóbr i usług oraz ocena jego potencjału dla planowanego przedsięwzięcia biznesowego lub społecznego.",
+          "items": []
+        },
+        {
+          "code": "II.13",
+          "label": "13.",
+          "text": "Opracowanie biznesplanu dla planowanego przedsięwzięcia biznesowego lub społecznego, który uwzględnia aktualne trendy rynkowe, potrzeby potencjalnych klientów lub beneficjentów oraz istniejącą konkurencję.",
+          "items": []
+        },
+        {
+          "code": "II.14",
+          "label": "14.",
+          "text": "Stosowanie instrumentów marketingowych w planowanym przedsięwzięciu biznesowym lub społecznym.",
+          "items": []
+        },
+        {
+          "code": "II.15",
+          "label": "15.",
+          "text": "Przygotowanie do zarządzania różnymi zasobami przedsiębiorstwa, w tym przedmiotami własności intelektualnej.",
+          "items": []
+        },
+        {
+          "code": "II.16",
+          "label": "16.",
+          "text": "Prezentowanie własnego projektu, z uwzględnieniem specyfiki odbiorców, przyjmowanie uwag krytycznych i odpowiadanie na pytania.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształtowanie postaw",
+      "text": "1. Gotowość do dyskusji, w tym przedstawiania swoich argumentów w ramach pracy zespołowej w czasie realizacji wybranego projektu.\n2. Dostrzeganie roli informacji i badań ekonomicznych w podejmowaniu decyzji osobistych i w ramach zarządzania przedsiębiorstwem, państwem i jednostkami samorządu terytorialnego.\n3. Dostrzeganie znaczenia etyki życia społeczno-gospodarczego i społecznej odpowiedzialności biznesu w procesie rozwoju gospodarczego.\n4. Świadomość zależności między zyskiem i ryzykiem na rynku finansowym.\n5. Docenianie roli odpowiedzialnego pracodawcy.\n6. Dostrzeganie korzyści stosowania zasad społecznej odpowiedzialności biznesu dla różnych grup interesariuszy.\n7. Odwaga w przeciwdziałaniu nieetycznemu zachowaniu w zespole w trakcie realizacji projektu.\n8. Dostrzeganie znaczenia prac przygotowawczych w osiągnięciu sukcesu przedsięwzięcia biznesowego lub społecznego.\n9. Docenianie znaczenia zasobów niematerialnych, w tym własności intelektualnej, w tworzeniu i rozwoju przedsięwzięcia biznesowego lub społecznego.\n10. Motywacja do założenia i prowadzenia własnego biznesu.\n11. Determinacja w osiąganiu założonych celów – projektowych, osobistych i zawodowych.\n12. Otwartość na modyfikację własnych planów w odpowiedzi na zmiany w otoczeniu.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Gotowość do dyskusji, w tym przedstawiania swoich argumentów w ramach pracy zespołowej w czasie realizacji wybranego projektu.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Dostrzeganie roli informacji i badań ekonomicznych w podejmowaniu decyzji osobistych i w ramach zarządzania przedsiębiorstwem, państwem i jednostkami samorządu terytorialnego.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Dostrzeganie znaczenia etyki życia społeczno-gospodarczego i społecznej odpowiedzialności biznesu w procesie rozwoju gospodarczego.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Świadomość zależności między zyskiem i ryzykiem na rynku finansowym.",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Docenianie roli odpowiedzialnego pracodawcy.",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Dostrzeganie korzyści stosowania zasad społecznej odpowiedzialności biznesu dla różnych grup interesariuszy.",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Odwaga w przeciwdziałaniu nieetycznemu zachowaniu w zespole w trakcie realizacji projektu.",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Dostrzeganie znaczenia prac przygotowawczych w osiągnięciu sukcesu przedsięwzięcia biznesowego lub społecznego.",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9.",
+          "text": "Docenianie znaczenia zasobów niematerialnych, w tym własności intelektualnej, w tworzeniu i rozwoju przedsięwzięcia biznesowego lub społecznego.",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10.",
+          "text": "Motywacja do założenia i prowadzenia własnego biznesu.",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11.",
+          "text": "Determinacja w osiąganiu założonych celów – projektowych, osobistych i zawodowych.",
+          "items": []
+        },
+        {
+          "code": "III.12",
+          "label": "12.",
+          "text": "Otwartość na modyfikację własnych planów w odpowiedzi na zmiany w otoczeniu.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Treści nauczania – wymagania szczegółowe obejmują wymagania określone dla zakresu podstawowego oraz poniższe wymagania.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Zarządzanie projektami: projekt a proces, podejścia do zarządzania projektami, techniki zarządzania projektami, typy projektów, zespół projektowy, kierownik projektu, interesariusze projektu, inicjowanie i definiowanie projektu, planowanie projektu, realizacja projektu, komunikacja w projekcie, zakończenie projektu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "odróżnia projekt od procesu i rozumie rolę projektów w zarządzaniu;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozróżnia podejścia do zarządzania projektami i dopasowuje je do specyfiki projektu i jego celów;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wykorzystując techniki kreatywnego myślenia, definiuje i prezentuje problem oraz formułuje i uzasadnia cele przygotowywanego projektu;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "określa role w projekcie (wewnętrzne i zewnętrzne);",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "dobiera członków zespołu projektowego;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "identyfikuje cechy kierownika projektu pod kątem specyfiki danego projektu;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "analizuje otoczenie projektu, w tym poszczególne grupy interesariuszy, i na tej podstawie doprecyzowuje cele projektu oraz określa wskaźniki realizacji zadań projektowych (kamienie milowe);",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "tworzy strukturę podziału prac dla zadań realizowanego projektu;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "określa budżet projektu i identyfikuje źródła jego finansowania;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "zarządza czasem w projekcie i organizuje prace zespołu projektowego;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "wykorzystuje wybrane techniki zarządzania projektami na różnych etapach cyklu życia projektu oraz narzędzia informatyczne wspomagające pracę projektową;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "stosuje proste techniki motywowania członków zespołu w czasie realizacji zadań;",
+          "items": []
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "dostrzega ryzyka związane z zakresem, czasem i budżetem projektu i na ich podstawie wprowadza zmiany do wcześniejszego planu;",
+          "items": []
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "krytycznie analizuje przebieg projektu, sporządza sprawozdania z przeprowadzonych prac projektowych, prezentuje ich wyniki i wyciąga wnioski co do modyfikacji obecnego projektu i realizacji przyszłych projektów;",
+          "items": []
+        },
+        {
+          "code": "I.15",
+          "label": "15)",
+          "text": "skutecznie komunikuje się w ramach pracy projektowej;",
+          "items": []
+        },
+        {
+          "code": "I.16",
+          "label": "16)",
+          "text": "stosuje narzędzia myślenia projektowego (design thinking) w tworzeniu innowacyjnych rozwiązań;",
+          "items": []
+        },
+        {
+          "code": "I.17",
+          "label": "17)",
+          "text": "określa kluczowe czynniki sukcesu realizacji projektu na podstawie doświadczeń ze zrealizowanego projektu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Gospodarka rynkowa: rzadkość, czynniki produkcji, struktury rynkowe, krzywe popytu i podaży, równowaga rynkowa, wzrost a rozwój gospodarczy, fazy cyklu koniunkturalnego, rola państwa w gospodarce, narzędzia polityki gospodarczej, polityka fiskalna, polityka monetarna, wspólny rynek Unii Europejskiej, procesy globalizacji, współpraca międzynarodowa przedsiębiorstw, znaczenie konsumenta w gospodarce",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia pojęcie rzadkości i jej roli w rozważaniach ekonomicznych;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "charakteryzuje czynniki produkcji, wyjaśniając szczególne znaczenie przedsiębiorczości i przedsiębiorcy w procesie produkcji;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozróżnia struktury rynkowe: monopol, oligopol, konkurencję monopolistyczną, konkurencję doskonałą oraz dyskutuje na temat ich wad i zalet z punktu widzenia przedsiębiorcy i konsumenta;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "dostrzega negatywne skutki ograniczonej konkurencji na rynku;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wskazuje rodzaje niedozwolonych praktyk, które prowadzą do ograniczenia konkurencji między przedsiębiorcami, i potrafi wyjaśnić ich negatywny wpływ na gospodarkę rynkową;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "analizuje wykresy z krzywymi popytu i podaży, uwzględniające zmiany jednego z parametrów i przesunięcie punktu równowagi cenowej, oraz wyjaśnia pojęcia nadwyżki i niedoboru na rynku;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "analizuje wpływ ceny minimalnej i maksymalnej na sytuację rynkową;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wyjaśnia mechanizmy wpływu konsumentów na ceny;",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "samodzielnie wyszukuje dane i dokonuje analizy podstawowych mierników i wskaźników ekonomicznych, w tym odnoszących się do funkcjonowania biznesu;",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "rozróżnia wzrost i rozwój gospodarczy oraz wyjaśnia na przykładach zachowania gospodarki w kolejnych fazach cyklu koniunkturalnego;",
+          "items": []
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "wyszukuje i analizuje prognozy gospodarcze oraz dyskutuje nad ich trafnością;",
+          "items": []
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "charakteryzuje narzędzia oddziaływania państwa na gospodarkę oraz dyskutuje na temat metod przeciwdziałania zjawiskom kryzysowym w gospodarce krajowej i światowej;",
+          "items": []
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "rozróżnia podejście etatystyczne i liberalne w rozpatrywaniu roli państwa w gospodarce i ich wpływ na funkcjonowanie biznesu;",
+          "items": []
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "na przykładach wyjaśnia, na czym polega interwencjonizm i protekcjonizm państwowy, oraz analizuje skutki społeczno-gospodarcze stosowania tych narzędzi polityki gospodarczej, w tym skutki dla biznesu i handlu międzynarodowego;",
+          "items": []
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "charakteryzuje różne formy opodatkowania działalności gospodarczej w Polsce;",
+          "items": []
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "rozróżnia progresję i liniowość opodatkowania oraz wyjaśnia wpływ różnych podejść w polityce fiskalnej państwa na aktywność gospodarczą;",
+          "items": []
+        },
+        {
+          "code": "II.17",
+          "label": "17)",
+          "text": "charakteryzuje narzędzia polityki monetarnej (pieniężnej) banków centralnych i ich wpływ na funkcjonowanie gospodarki jako całości, przedsiębiorstwa oraz gospodarstwa domowe (na przykładzie Narodowego Banku Polskiego i Rady Polityki Pieniężnej);",
+          "items": []
+        },
+        {
+          "code": "II.18",
+          "label": "18)",
+          "text": "wyjaśnia wpływ kursu walut na handel międzynarodowy i funkcjonowanie przedsiębiorstw eksportujących oraz importujących dobra i usługi (na przykładzie złotego, euro lub dolara);",
+          "items": []
+        },
+        {
+          "code": "II.19",
+          "label": "19)",
+          "text": "wyjaśnia, na czym polega europejska swoboda działalności gospodarczej, i charakteryzuje gospodarcze konsekwencje funkcjonowania wspólnego rynku Unii Europejskiej, w tym integracji walutowej w ramach strefy euro;",
+          "items": []
+        },
+        {
+          "code": "II.20",
+          "label": "20)",
+          "text": "charakteryzuje formy współpracy międzynarodowej przedsiębiorstw i wyjaśnia, na czym polega proces ich internacjonalizacji;",
+          "items": []
+        },
+        {
+          "code": "II.21",
+          "label": "21)",
+          "text": "rozumie konsekwencje procesów globalizacyjnych dla funkcjonowania biznesu;",
+          "items": []
+        },
+        {
+          "code": "II.22",
+          "label": "22)",
+          "text": "wyjaśnia znaczenie konsumenta w funkcjonowaniu gospodarki rynkowej, charakteryzuje zadania rzecznika konsumentów i Urzędu Ochrony Konkurencji i Konsumentów oraz ich rolę w gospodarce;",
+          "items": []
+        },
+        {
+          "code": "II.23",
+          "label": "23)",
+          "text": "poprawnie posługuje się terminami ekonomicznymi oraz korzysta z tradycyjnych i elektronicznych źródeł informacji gospodarczych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Finanse osobiste i rynek finansowy: ryzyko inwestycyjne, skłonność do ryzyka, strategie inwestycyjne, fundusze inwestycyjne, instrumenty rynku pieniężnego, instrumenty rynku kapitałowego, instrumenty alternatywne, wybór instrumentu inwestycyjnego, pułapki w decyzjach finansowych, ubezpieczenia, funkcje i formy pieniądza, instytucje rynku finansowego, podatki, ochrona konsumenta na rynku finansowym",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "ma świadomość różnego podejścia do ryzyka przez poszczególne grupy inwestorów i jest w stanie ocenić własny poziom skłonności do ryzyka inwestycyjnego;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "dobiera sposoby ograniczania ryzyka do konkretnej sytuacji inwestora;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wymienia podstawowe zasady optymalnej strategii inwestycyjnej na rynku kapitałowym i przygotowuje plan oszczędzania lub inwestowania na podstawie zasady dywersyfikacji ryzyka;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "dyskutuje nad wyborem rodzaju funduszu inwestycyjnego, uwzględniając potencjalne zyski i ryzyko wystąpienia strat;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "rozróżnia formy inwestowania w instrumenty na rynku pieniężnym, kapitałowym i instrumenty alternatywne oraz ocenia możliwą rentowność, ryzyko i płynność każdego instrumentu inwestycyjnego;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "dyskutuje na temat wad i zalet samodzielnego inwestowania na giełdzie oraz inwestowania w fundusz inwestycyjny;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "wyjaśnia zasady nabycia wybranych instrumentów inwestycyjnych (zakup akcji spółek notowanych na Giełdzie Papierów Wartościowych, obligacji skarbowych i korporacyjnych, jednostek uczestnictwa funduszy inwestycyjnych);",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "wyjaśnia metody wyboru akcji przez inwestorów giełdowych, wskazując wady i zalety każdej z nich, oraz przeprowadza symulowaną alokację środków finansowych w wybrane instrumenty notowane na Giełdzie Papierów Wartościowych;",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "charakteryzuje błędy i pułapki w podejmowaniu decyzji finansowych, w tym związane z ograniczeniami psychologicznymi inwestorów;",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "dobiera rodzaje ubezpieczenia do swoich potrzeb, analizuje kartę produktu i informacje zawarte w ogólnych warunkach ubezpieczenia (OWU) na przykładzie ubezpieczenia na życie, ubezpieczenia od następstw nieszczęśliwych wypadków lub ubezpieczenia turystycznego, identyfikuje wyłączenia odpowiedzialności zakładu ubezpieczeń w umowach ubezpieczenia i przedstawia ograniczenia odpowiedzialności zakładu ubezpieczeń;",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "omawia funkcje i formy pieniądza oraz jego obieg w gospodarce;",
+          "items": []
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "identyfikuje najważniejsze funkcje i zadania Narodowego Banku Polskiego;",
+          "items": []
+        },
+        {
+          "code": "III.13",
+          "label": "13)",
+          "text": "wyjaśnia wpływ podatków na gospodarkę kraju, przedsiębiorstwa i gospodarstwa domowego;",
+          "items": []
+        },
+        {
+          "code": "III.14",
+          "label": "14)",
+          "text": "wskazuje przykłady stosowania zasad zrównoważonych finansów i rozumie ich znaczenie;",
+          "items": []
+        },
+        {
+          "code": "III.15",
+          "label": "15)",
+          "text": "wyjaśnia sposoby ochrony konsumenta na rynku finansowym i potrafi dobrać działanie adekwatne do sytuacji, w której doszło do naruszenia interesu konsumenta.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Rynek pracy i zatrudnienie: mierniki i wskaźniki rynku pracy, popyt i podaż na rynku pracy, aktywizacja zasobów pracy, przeciwdziałanie bezrobociu, planowanie kariery zawodowej, dobór pracowników, rozmowa kwalifikacyjna, formy zatrudnienia, systemy płac, prawa i obowiązki pracownika i pracodawcy, kodeks etyki, mobbing",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "analizuje podstawowe mierniki i wskaźniki rynku pracy, w tym współczynnik aktywności zawodowej, wskaźnik zatrudnienia i stopę bezrobocia;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wyjaśnia mechanizm popytu i podaży na rynku pracy oraz identyfikuje czynniki wpływające na równowagę na rynku pracy;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje rolę państwa w zakresie aktywizacji zasobów pracy (w tym osób z niepełnosprawnościami) i przeciwdziałania bezrobociu;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "rozpoznaje motywy aktywności zawodowej człowieka;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "analizuje swoje mocne i słabe strony oraz szanse i możliwości rozwoju swojej kariery zawodowej, dostrzegając rolę procesu uczenia się przez całe życie;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "analizuje swoje kompetencje pod kątem możliwości zdobycia doświadczenia zawodowego w formie wolontariatu, praktyki lub stażu oraz znalezienia pracy na rynku lokalnym, regionalnym, krajowym i międzynarodowym;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "rozróżnia metody poszukiwania pracy oraz ocenia ich przydatność i efektywność z punktu widzenia własnej ścieżki rozwoju zawodowego;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "doskonali dokumenty aplikacyjne pod kątem konkretnej oferty pracy i oczekiwań pracodawcy;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "rozpoznaje różne metody doboru pracowników i wskazuje możliwości zastosowania tych metod;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "po analizie ofert pracy wybiera potencjalną ofertę dla siebie, bierze udział (jako pracodawca i jako pracownik) w rozmowie kwalifikacyjnej w warunkach symulowanych i dostrzega podstawowe błędy popełniane podczas rozmowy;",
+          "items": []
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "znajduje pracę w formie wolontariatu zgodną ze swoimi zainteresowaniami i kompetencjami lub odbywa wizytę u potencjalnego pracodawcy w celu uzyskania informacji na temat oczekiwań pracodawców wobec pracowników i na temat potrzeb rynku pracy;",
+          "items": []
+        },
+        {
+          "code": "IV.12",
+          "label": "12)",
+          "text": "przygotowuje sprawozdanie z pracy w formie wolontariatu lub raport na temat oczekiwań pracodawcy wobec pracowników – po wizycie u pracodawcy;",
+          "items": []
+        },
+        {
+          "code": "IV.13",
+          "label": "13)",
+          "text": "rozróżnia formy zatrudnienia (stosunek pracy, umowy cywilnoprawne) oraz określa korzyści z wyboru konkretnej formy i rodzaju umowy i konsekwencje tego wyboru;",
+          "items": []
+        },
+        {
+          "code": "IV.14",
+          "label": "14)",
+          "text": "omawia podstawowe prawa i obowiązki pracownika i pracodawcy oraz wymienia sposoby rozwiązania stosunku pracy;",
+          "items": []
+        },
+        {
+          "code": "IV.15",
+          "label": "15)",
+          "text": "wykazuje różnice w systemach płac, rodzajach i formach wynagradzania oraz identyfikuje składowe kosztów pracy i oblicza wynagrodzenie netto;",
+          "items": []
+        },
+        {
+          "code": "IV.16",
+          "label": "16)",
+          "text": "analizuje kodeks etyki wybranego przedsiębiorstwa;",
+          "items": []
+        },
+        {
+          "code": "IV.17",
+          "label": "17)",
+          "text": "identyfikuje przejawy mobbingu oraz sposoby przeciwdziałania mobbingowi i zgłaszania nadużyć.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Przedsiębiorstwo: typy przedsiębiorstw, modele biznesu, startupy, biznesplan, makrootoczenie, badania rynkowe, profil klienta, koncepcja produktu, zasoby przedsiębiorstwa, analiza SWOT, przewagi konkurencyjne, funkcje zarządzania, struktura organizacyjna, rekrutacja, motywowanie, ocena pracowników, wynagrodzenie, przywództwo, zarządzanie operacyjne, instrumenty marketingowe, rentowność przedsięwzięcia biznesowego, źródła finansowania, czynniki ryzyka w biznesie, społeczna odpowiedzialność biznesu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "klasyfikuje przedsiębiorstwa według kryteriów rodzaju prowadzonej działalności, celów działalności, wielkości i formy własności oraz charakteryzuje innowacyjne modele biznesu, w tym startupy, oraz przedsiębiorstwa społeczne, w tym spółdzielnie;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "znajduje pomysł na własne przedsięwzięcie biznesowe lub społeczne, wykorzystując zebrane dane rynkowe (w tym: wielkość rynku, strukturę konkurencji i klientów lub beneficjentów) i wskazując sposoby wyróżnienia się na rynku;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "udoskonala pomysł na przedsięwzięcie biznesowe lub społeczne na podstawie konstruktywnych informacji zwrotnych (uzyskiwanych od potencjalnych klientów, beneficjentów lub interesariuszy projektu) i opracowuje model biznesowy planowanego przedsięwzięcia;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "opracowuje w zespole biznesplan przedsięwzięcia, zachowując jego właściwą strukturę;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "zbiera, analizuje i prezentuje informacje o makrootoczeniu (w tym czynniki polityczno-prawne, ekonomiczne, społeczne, technologiczne, środowiskowe) planowanego przedsięwzięcia biznesowego lub społecznego, a następnie formułuje plany działań mających na celu wykorzystanie przyszłych szans i osłabienie nadchodzących zagrożeń;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "przeprowadza proste badania rynkowe w celu poznania potrzeb klientów lub beneficjentów (w tym z wykorzystaniem ankiet i wywiadów), a także słabych i mocnych stron potencjalnych konkurentów (z wykorzystaniem benchmarkingu i metody tajemniczego klienta), analizuje zgromadzone informacje oraz wykorzystuje je w dalszych decyzjach biznesowych;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "na podstawie zgromadzonych informacji opracowuje profil klienta lub beneficjenta docelowego i podaje ich podstawowe charakterystyki;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "wykorzystując zebrane informacje o potrzebach klientów lub beneficjentów, formułuje dla planowanego przedsięwzięcia biznesowego lub społecznego propozycję wartości (zestaw korzyści zaspokajający potrzeby klientów lub beneficjentów) oraz tworzy wstępną koncepcję produktu np. zgodnie z podejściem minimalnej wersji produktu – Minimum Viable Product (MVP);",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "na podstawie analizy otoczenia i specyfiki działalności określa zasoby (materialne i niematerialne) niezbędne do osiągnięcia celów planowanego przedsięwzięcia biznesowego lub społecznego;",
+          "items": []
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "przygotowuje analizę SWOT dla planowanego przedsięwzięcia biznesowego lub społecznego, formułuje wnioski na temat sposobów realizacji szans z wykorzystaniem mocnych stron, minimalizacji zagrożeń i wzmocnienia słabych stron;",
+          "items": []
+        },
+        {
+          "code": "V.11",
+          "label": "11)",
+          "text": "określa źródła przewagi konkurencyjnej planowanego przedsięwzięcia biznesowego lub społecznego, z uwzględnieniem potencjału w zakresie ochrony własności intelektualnej;",
+          "items": []
+        },
+        {
+          "code": "V.12",
+          "label": "12)",
+          "text": "przedstawia koncepcję planowanego przedsięwzięcia biznesowego lub społecznego w postaci modelu biznesu (Business Model Canvas);",
+          "items": []
+        },
+        {
+          "code": "V.13",
+          "label": "13)",
+          "text": "wyjaśnia cele i funkcje zarządzania, opracowuje projekt struktury organizacyjnej (w tym schemat organizacyjny) planowanego przedsięwzięcia biznesowego lub społecznego, określa podział zadań i przepływ informacji między pracownikami;",
+          "items": []
+        },
+        {
+          "code": "V.14",
+          "label": "14)",
+          "text": "tworzy opis stanowisk pracy w ramach planowanego przedsięwzięcia biznesowego lub społecznego, określa wymagane kwalifikacje i kompetencje pracowników, planuje proces rekrutacji, analizuje dokumenty aplikacyjne oraz przeprowadza selekcję;",
+          "items": []
+        },
+        {
+          "code": "V.15",
+          "label": "15)",
+          "text": "rozumie rolę zarządzania zasobami ludzkimi i określa zasady wynagradzania, sposoby motywowania oraz oceny pracowników;",
+          "items": []
+        },
+        {
+          "code": "V.16",
+          "label": "16)",
+          "text": "dla przykładowego wynagrodzenia wylicza wysokość składek na poszczególne rodzaje obowiązkowych ubezpieczeń społecznych i ubezpieczenie zdrowotne oraz wyjaśnia ich przeznaczenie;",
+          "items": []
+        },
+        {
+          "code": "V.17",
+          "label": "17)",
+          "text": "wyjaśnia cechy i funkcje skutecznego przywódcy (lidera);",
+          "items": []
+        },
+        {
+          "code": "V.18",
+          "label": "18)",
+          "text": "omawia zasady zarządzania operacyjnego i projektuje procesy wytwórcze lub usługowe, uwzględniając zasady dobrej organizacji oraz bezpieczeństwa i higieny pracy;",
+          "items": []
+        },
+        {
+          "code": "V.19",
+          "label": "19)",
+          "text": "charakteryzuje główne instrumenty marketingowe, wyjaśnia ich rolę i projektuje działania marketingowe w planowanym przedsięwzięciu biznesowym lub społecznym;",
+          "items": []
+        },
+        {
+          "code": "V.20",
+          "label": "20)",
+          "text": "szacując planowane przychody i ponoszone koszty, oblicza rentowność produktu i próg rentowności oraz interpretuje te wskaźniki;",
+          "items": []
+        },
+        {
+          "code": "V.21",
+          "label": "21)",
+          "text": "charakteryzuje źródła finansowania przedsięwzięcia biznesowego lub społecznego, w tym ze środków instytucji finansowych, urzędów pracy, funduszy unijnych, kapitału podwyższonego ryzyka (venture capital), „aniołów biznesu”, i określa funkcje inkubatorów przedsiębiorczości w powstawaniu oraz rozwoju małych firm;",
+          "items": []
+        },
+        {
+          "code": "V.22",
+          "label": "22)",
+          "text": "dostrzega możliwości rozwoju przedsiębiorstwa i osiągnięcia sukcesu rynkowego przy pełnym poszanowaniu zasad etycznych w biznesie, w tym społecznej odpowiedzialności biznesu;",
+          "items": []
+        },
+        {
+          "code": "V.23",
+          "label": "23)",
+          "text": "charakteryzuje czynniki ryzyka dla planowanego przedsięwzięcia biznesowego lub społecznego, wskazując prawdopodobieństwo ich wystąpienia i siłę wpływu;",
+          "items": []
+        },
+        {
+          "code": "V.24",
+          "label": "24)",
+          "text": "prezentuje biznesplan planowanego przedsięwzięcia, uwypuklając jego walory i używając rzeczowych oraz logicznych argumentów;",
+          "items": []
+        },
+        {
+          "code": "V.25",
+          "label": "25)",
+          "text": "wykorzystuje konstruktywną informację zwrotną uzyskaną podczas prezentacji biznesplanu i broni swojej koncepcji lub odpowiednio modyfikuje elementy biznesplanu.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Wymagania w zakresie podstawowym podzielono na sześć części:\n1) osoba przedsiębiorcza we współczesnym świecie;\n2) zarządzanie projektami;\n3) gospodarka rynkowa;\n4) finanse osobiste;\n5) osoba przedsiębiorcza na rynku pracy;\n6) przedsiębiorstwo.\nKażda z sześciu części koncentruje się na innych aspektach przedsiębiorczości i ma na celu kształtowanie i wzmacnianie kompetencji przedsiębiorczych w różnych sferach życia. Kształcenie w zakresie podstawowym powinno rozpocząć się od identyfikacji cech osoby przedsiębiorczej i rozpoznania tych cech, które mają szczególne znaczenie w gospodarce rynkowej. Z tego powodu w części pierwszej (osoba przedsiębiorcza we współczesnym świecie) silny akcent położono na identyfikację składowych kompetencji osoby przedsiębiorczej (nie tylko w zakresie wiedzy, lecz przede wszystkim umiejętności i postaw), w tym na kreatywność, komunikację, kooperację i krytyczne myślenie. Istotne jest, aby uczeń potrafił dokonać autodiagnozy swoich kompetencji oraz znaleźć sposoby ich wzmocnienia. W tej części uczniowie m.in. dowiadują się, w jaki sposób skutecznie komunikować się we współdziałaniu z innymi, poznają techniki wpływu i dowiadują się, jak bronić się przed manipulacją, jak skutecznie zarządzać czasem, jakie stosować metody przy podejmowaniu decyzji, jak zbudować zespół i zorganizować jego prace oraz jak wzmacniać kreatywność i pobudzać innowacyjność.\nDruga część (zarządzanie projektami) pozwala uczniom poznać specyfikę projektów i opanować podstawowe kompetencje związane z ich skutecznym wdrażaniem. Uczniowie, realizując przykładowe projekty, dowiadują się, jakie są etapy projektu i jakie działania muszą podjąć na każdym z etapów, żeby zwiększyć prawdopodobieństwo finalnego sukcesu we własnych przedsięwzięciach biznesowych lub społecznych. Na etapie inicjowania i planowania projektu uczniowie poznają, jak poprawnie zdefiniować cele projektu, jak wyróżnić zadania i określić role w projekcie, a także jak stworzyć prosty harmonogram i budżet projektowy. Na etapie realizowania projektu uwaga uczniów zostaje skupiona na konieczności wprowadzania zmian do wcześniej zaplanowanych prac, natomiast etap zamknięcia ma umożliwić zdobycie kompetencji umiejętnego raportowania, analizowania powstałych problemów i definiowania ryzyk. Wprowadzenie takich zagadnień oraz zdobywanie przez uczniów takich kompetencji w trakcie realizacji przedmiotu biznes i zarządzanie na początkowym etapie nauczania jest istotne, ponieważ stanowi podstawę do realizowania kolejnych treści w formie projektów, które uczniowie realizują w zespołach.\nIstotą trzeciej części (gospodarka rynkowa) jest przybliżenie uczniom mechanizmów funkcjonowania gospodarki rynkowej i powiązań między jej podmiotami, a także poznanie przez uczniów roli państwa w procesach gospodarczych. Ma to na celu nabycie przez ucznia umiejętności samodzielnego obserwowania zjawisk zachodzących w gospodarce i wyciągania na tej podstawie wniosków dotyczących własnej przyszłości. W ramach tego obszaru uczniowie wzmacniają swoje kompetencje pozwalające oceniać wpływ podstawowych zjawisk ekonomicznych i dokonywanych wyborów na ich osobistą sytuację (jako konsumentów) oraz sytuację innych podmiotów gospodarczych. Uczniowie zostają również zaznajomieni z prawami konsumenta i instytucjami chroniącymi konsumenta.\nCelem czwartej części (finanse osobiste) jest przygotowanie uczniów do podejmowania odpowiedzialnych decyzji finansowych ze świadomością przyszłych konsekwencji, w tym związanych z nieodpowiedzialnym zadłużaniem się i niezabezpieczeniem środków finansowych na okres mniejszej aktywności zawodowej. Ten cel jest realizowany przez uświadomienie istnienia różnych postaw ludzi wobec pieniędzy, przyswojenie zasad racjonalnego prowadzenia budżetu gospodarstwa domowego, uświadomienie konieczności oszczędzania, w tym działania związanego z zabezpieczeniem finansowym w przyszłości, uwrażliwienie na ryzyko różnych form inwestowania oraz przez konkretne zalecenia związane z korzystaniem z określonych produktów finansowych i bardziej świadomym egzekwowaniem praw klienta usług finansowych.\nW piątej części (osoba przedsiębiorcza na rynku pracy) uwaga uczniów koncentruje się na kształtowaniu i wzmacnianiu ich przyszłej pozycji na rynku pracy. W tym celu uczniowie analizują swoje kompetencje i porównują je z oczekiwaniami pracodawców oraz podejmują działania związane ze świadomym planowaniem swojej przyszłości (zarówno zawodowej, jak i edukacyjnej). W ramach realizacji tej części uczniowie rozwijają również kompetencje związane z aktywnym poszukiwaniem pracy.\nW szóstej części (przedsiębiorstwo) uczniowie samodzielnie analizują zjawiska zachodzące w najbliższym otoczeniu, formułują na ich podstawie pomysły na własny biznes i przygotowują się do planowania własnej działalności gospodarczej, z uwzględnieniem aspektów finansowych, etyki i społecznej odpowiedzialności biznesu.\nZakres rozszerzony przedmiotu biznes i zarządzanie został zaplanowany jako pogłębienie i rozszerzenie zagadnień z zakresu podstawowego oraz umożliwienie uczniom utrwalenia zdobytych kompetencji przez praktyczne działanie. Dodatkowym celem jest umożliwienie przygotowania uczniów do egzaminu maturalnego z tego przedmiotu. Wymagania w zakresie rozszerzonym podzielono na pięć części:\n1) zarządzanie projektami;\n2) gospodarka rynkowa;\n3) finanse osobiste i rynek finansowy;\n4) rynek pracy i zatrudnienie;\n5) przedsiębiorstwo.\nCelem pierwszej części (zarządzanie projektami) jest przygotowanie uczniów do sprawnego kierowania zespołem projektowym, niezależnie od tego, czy w przyszłości w projektach będą występowali w roli menedżera zarządzającego czy członka zespołu. Położono przede wszystkim nacisk na stosowanie wybranych technik zarządzania projektami (z wykorzystaniem narzędzi informatycznych wspomagających ich realizację) oraz na umiejętności identyfikacji ryzyk występujących w różnych etapach realizacji projektów. Pogłębione kompetencje związane z zarządzaniem projektami są niezbędne do praktycznego przygotowania w ramach pracy zespołowej projektu przedsięwzięcia biznesowego lub społecznego. W ramach drugiej części (gospodarka rynkowa) uczniowie rozwijają aparat pojęciowy i kompetencje niezbędne do prowadzenia własnego biznesu i przedsięwzięć społecznych oraz doskonalą umiejętność właściwej i pogłębionej oceny zachodzących zjawisk gospodarczych i wpływu na nie polityki państwa zarówno z perspektywy przedsiębiorcy, jak i z perspektywy konsumenta. Celem tej części jest wykorzystanie zdobytej wiedzy i zdobytych umiejętności w identyfikacji szans i zagrożeń w opracowywanym projekcie przedsięwzięcia biznesowego lub społecznego.\nCzęść trzecia (finanse osobiste i rynek finansowy) stanowi pogłębienie problematyki finansów osobistych i jej rozszerzenie o wybrane elementy rynku finansowego. W ramach tego obszaru uczniowie wzmacniają kompetencje związane z oceną poszczególnych instrumentów inwestycyjnych pod kątem ryzyka, rentowności i płynności oraz opanowują podstawowe strategie inwestycyjne. Celem takiego ujęcia jest przygotowanie uczniów do dokonywania wyborów na rynku finansowym adekwatnie do akceptowanego przez siebie poziomu ryzyka. Rekomendowaną metodą wzmacniania tych kompetencji jest przeprowadzanie symulowanych inwestycji wirtualnych środków w wybrane instrumenty (po uprzednim uwrażliwieniu na różnice między inwestowaniem w warunkach symulowanych a inwestowaniem rzeczywistych środków finansowych). Ważnym dopełnieniem powyższych kompetencji finansowych są umiejętności związane z doborem usług ubezpieczeniowych i uwzględnianiem obciążeń podatkowych w podejmowanej działalności.\nW czwartej części (rynek pracy i zatrudnienie) uczniowie wzmacniają i pogłębiają umiejętności analizy sytuacji na rynku pracy pod kątem charakteryzujących ją mierników i kluczowych kompetencji cenionych przez pracodawców oraz poznają sposoby ich zwiększania. Kształtują także umiejętności doboru pracowników w warunkach symulowanych. Ma to na celu przygotowanie uczniów do pracy w ramach wolontariatu i zawierania w przyszłości umów o pracę z określeniem najkorzystniejszej formy wynagradzania (z perspektywy pracodawcy i pracownika).\nW piątej części (przedsiębiorstwo) ujęto kluczowe aspekty związane z zarządzaniem przedsiębiorstwem. Uczniowie doprecyzowują pomysł biznesowy, ujmując go w kolejne elementy biznesplanu. W tej części uczniowie rozwijają również kompetencje związane z analizą otoczenia biznesu, zarządzaniem zasobami ludzkimi, zarządzaniem operacyjnym i marketingiem. Ma to na celu zespołowe przygotowanie i prezentację projektu przedsięwzięcia biznesowego lub społecznego. Ze względu na pracochłonność i złożoność przygotowania projektu należy na jego realizację przeznaczyć minimum 20 % czasu określonego na realizowanie przedmiotu biznes i zarządzanie w zakresie rozszerzonym. W ramach realizacji projektu powinno się wykorzystać całą wcześniej zdobytą wiedzę i zdobyte umiejętności uczniów. Dla realizacji poszczególnych części ważne jest kształtowanie umiejętności wyszukiwania, pozyskiwania, przetwarzania i analizy danych gospodarczych z różnych źródeł i prowadzenia prostych badań rynkowych w celu weryfikacji atrakcyjności pomysłów na przedsięwzięcie biznesowe lub społeczne.\nW przedmiocie biznes i zarządzanie (zarówno w zakresie podstawowym, jak i rozszerzonym) przeważają wymagania szczegółowe związane z kształtowaniem konkretnych umiejętności i wykorzystywaniem wiedzy w sposób praktyczny. Z tego powodu realizacja powyższych celów i treści wymaga korzystania w procesie kształcenia z nowoczesnych metod nauczania i materiałów edukacyjnych wykorzystujących nowe technologie i narzędzia cyfrowe. Zalecane formy pracy, metody i techniki kształcenia to:\n1) praca zespołowa;\n2) realizacja zadań metodą projektów;\n3) wykorzystanie studiów przypadków biznesowych (case studies);\n4) analiza rzeczywistych doświadczeń firm polskich i zagranicznych;\n5) symulacje biznesowe;\n6) dyskusje;\n7) symulacje inwestycyjne;\n8) prezentacje pomysłów na przedsięwzięcie biznesowe lub społeczne oraz obrona proponowanych rozwiązań;\n9) wizyty studyjne i wywiady z potencjalnymi odbiorcami, przedsiębiorcami, klientami;\n10) elementy grywalizacji.\nKażda z powyższych form, metod i technik powinna służyć odzwierciedlaniu rzeczywistości społeczno-gospodarczej w sposób odpowiadający możliwościom poznawczym uczniów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania).",
+    "includesBasicScope": true
+  }
+}

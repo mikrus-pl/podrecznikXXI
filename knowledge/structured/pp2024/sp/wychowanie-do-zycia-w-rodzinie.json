@@ -1,0 +1,507 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "wychowanie-do-zycia-w-rodzinie",
+  "subjectName": "Wychowanie do życia w rodzinie",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "226–232"
+  },
+  "description": "Indywidualna i społeczna wartość rodziny, zarówno w swej strukturze, jak i podejmowanych funkcjach, czyni przygotowanie do jej założenia zadaniem o wyjątkowym znaczeniu. W jego realizacji uczestniczy również szkoła mająca istotny udział w przekazywaniu wiedzy, kształtowaniu umiejętności i postaw.\nNauczyciele, realizując zajęcia z wychowania do życia w rodzinie, wspierając w tym zakresie obowiązki rodziców, powinni zmierzać do tego, aby uczniowie:\n1) znajdowali w szkole środowisko wszechstronnego rozwoju;\n2) mieli świadomość procesu rozwoju psychoseksualnego;\n3) doceniali wartość rodziny i znali zadania, jakie ona pełni;\n4) uznawali godność człowieka;\n5) poszukiwali, odkrywali i dążyli do osiągnięcia celów życiowych i wartości ważnych dla odnalezienia własnego miejsca w rodzinie i w świecie;\n6) uczyli się szacunku dla dobra wspólnego jako podstawy życia społecznego;\n7) kształtowali w sobie postawę dialogu, umiejętność słuchania innych i rozumienia ich poglądów, umieli współdziałać i współtworzyć dojrzałe więzi osobowe.",
+  "generalGoals": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": null,
+      "text": "Ukazywanie wartości rodziny w życiu osobistym człowieka. Wnoszenie pozytywnego wkładu w życie swojej rodziny."
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": null,
+      "text": "Okazywanie szacunku innym ludziom, docenianie ich wysiłku i pracy, przyjęcie postawy szacunku wobec siebie."
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": null,
+      "text": "Pomoc w przygotowaniu się do zrozumienia i akceptacji przemian okresu dojrzewania. Pokonywanie trudności okresu dorastania."
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": null,
+      "text": "Kształcenie umiejętności przyjęcia integralnej wizji osoby. Wybór i urzeczywistnianie wartości służących osobowemu rozwojowi. Kierowanie własnym rozwojem, podejmowanie wysiłku samowychowawczego zgodnie z uznawanymi normami i wartościami. Poznawanie, analizowanie i wyrażanie uczuć. Rozwiązywanie problemów."
+    },
+    {
+      "code": "V",
+      "label": "V.",
+      "title": "Pozyskanie wiedzy na temat organizmu ludzkiego i zachodzących w nim zmian rozwojowych w okresie prenatalnym i postnatalnym oraz akceptacja własnej płciowości.",
+      "text": "Przyjęcie integralnej wizji ludzkiej seksualności. Umiejętność obrony własnej intymności i nietykalności seksualnej oraz szacunek dla ciała innej osoby."
+    },
+    {
+      "code": "VI",
+      "label": "VI.",
+      "title": null,
+      "text": "Uświadomienie i uzasadnienie potrzeby przygotowania do zawarcia małżeństwa i założenia rodziny. Zorientowanie w zakresie i komponentach składowych postawy odpowiedzialnego rodzicielstwa."
+    },
+    {
+      "code": "VII",
+      "label": "VII.",
+      "title": null,
+      "text": "Korzystanie ze środków przekazu, w tym z Internetu, w sposób selektywny, umożliwiający obronę przed ich destrukcyjnym oddziaływaniem."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Rodzina.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wie, co składa się na dojrzałość do małżeństwa i założenia rodziny; zna kryteria wyboru współmałżonka, motywy zawierania małżeństwa i czynniki warunkujące trwałość i powodzenie relacji małżeńskiej i rodzinnej;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie, jakie miejsce zajmuje rodzina w społeczeństwie;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozpoznaje typy struktury rodziny: rodzina wielopokoleniowa, rodzina pełna, rodzina niepełna, rodzina zrekonstruowana;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wyjaśnia miejsce dziecka w rodzinie i jej rolę dla niego: w fazie prenatalnej, podczas narodzin, w fazie niemowlęcej, wczesnodziecięcej, przedpokwitaniowej, dojrzewania, młodości, wieku średniego, wieku późnego;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "potrafi komunikować swoje uczucia i budować prawidłowe relacje rodzinne;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wie, jak okazać szacunek rodzeństwu, rodzicom i dziadkom oraz docenić ich wkład w życie rodzinne; potrafi wymienić za co i w jaki sposób można wyrazić im wdzięczność;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "rozumie na czym polega odpowiedzialność wszystkich członków za atmosferę panującą w rodzinie; wie jak komunikować uczucia, wyrażać pamięć, składać życzenia z okazji ważnych rocznic rodzinnych, imienin, urodzin, Dni Matki, Ojca, Babci i Dziadka, być uprzejmym i uczynnym każdego dnia;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "zna i rozumie funkcje rodziny, np. prokreacyjną, opiekuńczą, wychowawczą oraz ich znaczenie na poszczególnych etapach rozwoju człowieka;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wyjaśnia czego dotyczy i w czym przejawia się rodzinne wychowanie do miłości, prawdy, uczciwości, wychowanie patriotyczne, religijne, moralne;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "przyswaja wartości i tradycje ważne w rodzinie, w tym wspólne świętowanie, organizacja i przeżywanie wolnego czasu;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "zauważa i docenia formacyjną rolę rodziny: w zakresie przekazywania wiedzy (o życiu, człowieku, świecie, relacjach międzyludzkich), kształtowania postaw, ćwiczenia umiejętności, tworzenia hierarchii wartości, uczenia norm i zgodnych z nimi zachowań;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "zna i stosuje zasady savoir vivre’u zarówno wobec gości, jak i najbliższych członków rodziny;",
+          "items": []
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "wie, na czym polega instytucjonalna pomoc rodzinie w sytuacji: choroby, uzależnienia, ubóstwa, bezrobocia, zachowań ryzykownych, problemów pedagogicznych, psychologicznych, prawnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Dojrzewanie.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozpoznaje zmiany fizyczne i psychiczne, zauważa i akceptuje zróżnicowane, indywidualne tempo rozwoju;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "zna kryteria dojrzałości biologicznej, psychicznej i społecznej;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozumie, czym jest cielesność, płciowość, seksualność;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wskazuje różnice w rozwoju psychoseksualnym dziewcząt i chłopców;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyjaśnia, na czym polega identyfikacja z własną płcią;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "zna zagrożenia okresu dojrzewania, takie jak: uzależnienia chemiczne i behawioralne, presję seksualną, pornografię, cyberseks, prostytucję nieletnich; potrafi wymienić sposoby profilaktyki i przeciwdziałania;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "omawia problemy wieku młodzieńczego i sposoby radzenia sobie z nimi;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "rozumie, jak budowane są relacje międzyosobowe, wyjaśnia ich znaczenie w rozwoju społeczno-emocjonalnym; potrafi przedstawić istotę koleżeństwa i przyjaźni, sympatii młodzieńczych, pierwszych fascynacji, zakochania, miłości; zwraca uwagę na potrzebę i wartość wzajemnego szacunku, udzielania pomocy, empatii i współpracy;",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "uczestniczy w podziale obowiązków; korzysta z pomocy innych i sam jej udziela; potrafi dzielić czas między pracę i rekreację; wie jak tworzyć atmosferę świętowania;",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "przedstawia rolę autorytetów w życiu człowieka, wymienia osoby uznane za autorytety przez innych i siebie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Seksualność człowieka.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "określa pojęcia związane z seksualnością: męskość, kobiecość, komplementarność, miłość, wartość, małżeństwo, rodzicielstwo, odpowiedzialność; wyjaśnia na czym polega i czego dotyczy integracja seksualna;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozumie znaczenie odpowiedzialności w przeżywaniu własnej płciowości oraz budowaniu trwałych i szczęśliwych więzi;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "określa główne funkcje płciowości, takie jak: wyrażanie miłości, budowanie więzi i rodzicielstwo, a także wzajemna pomoc i uzupełnianie, integralna i komplementarna współpraca płci;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "rozumie, na czym polega prawo człowieka do intymności i ochrona tego prawa;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyjaśnia, na czym polega odpowiedzialność mężczyzny i kobiety za sferę seksualną i prokreację;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "charakteryzuje związek istniejący między aktywnością seksualną a miłością i odpowiedzialnością; omawia problemy związane z przedmiotowym traktowaniem człowieka w dziedzinie seksualnej;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "potrafi wymienić argumenty biomedyczne, psychologiczne, społeczne i moralne za inicjacją seksualną w małżeństwie;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "przedstawia przyczyny, skutki i profilaktykę przedwczesnej inicjacji seksualnej;",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "zna choroby przenoszone drogą płciową; rozumie ich specyfikę, rozwój i objawy; wie, jakie są drogi przenoszenia zakażenia; zna zasady profilaktyki;",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "potrafi wymienić różnice między edukacją a wychowaniem seksualnym;",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "potrafi scharakteryzować i ocenić różne odniesienia do seksualności: permisywne, relatywne i normatywne;",
+          "items": []
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "rozumie wartość trwałości małżeństwa dla dobra rodziny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": "Życie jako fundamentalna wartość.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia, co to znaczy, że życie jest wartością;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "rozumie, na czym polega planowanie dzietności rodziny; wie, jakie aspekty należy uwzględnić przy podejmowaniem decyzji prokreacyjnych;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "zna zasady przygotowania kobiet i mężczyzn na poczęcie dziecka oraz rozumie, czym jest odpowiedzialne rodzicielstwo;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyraża postawę szacunku i troski wobec życia i zdrowia człowieka od poczęcia do naturalnej śmierci;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "zna fazy psychofizycznego rozwoju człowieka w okresie prenatalnym i postnatalnym; orientuje się w czynnikach wspomagających i zaburzających jego psychiczny, fizyczny, duchowy i społeczny rozwój;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "rozumie, czym jest opieka prekoncepcyjna i prenatalna uwzględniająca zdrowie ojca, matki i dziecka, formy prewencji, profilaktyki i terapii;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "ma szacunek dla ludzkiego ciała; zna podstawy higieny; troszczy się o zdrowie: właściwe odżywianie, odpowiedni strój, sen i aktywność fizyczną;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "pozytywnie odnosi się do osób z niepełnosprawnością, widząc w nich wartościowych partnerów w koleżeństwie, przyjaźni, miłości i rodzinie;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "wyraża troskę o osoby chore i umierające; zachowuje pamięć o zmarłych, współtowarzyszy bliskim w przeżywaniu żałoby.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "label": "V.",
+      "title": "Płodność.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wie, że płodność jest wspólną sprawą kobiety i mężczyzny;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "potrafi przedstawić fizjologię płodności i wymienić hormony warunkujące płodność kobiet i mężczyzn;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "zna metody rozpoznawania płodności, ich przydatność w planowaniu rodziny i diagnostyce zaburzeń;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "przedstawia problem niepłodności; określa jej rodzaje, przyczyny, skutki; wyjaśnia na czym polega profilaktyka i leczenie;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "definiuje pojęcie antykoncepcji i wymienia jej rodzaje, dokonuje oceny stosowania poszczególnych środków antykoncepcyjnych w aspekcie medycznym, psychologicznym, ekologicznym, ekonomicznym, społecznym i moralnym;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "zna różnice między antykoncepcją a naturalnym planowaniem rodziny, zapłodnieniem in vitro a naprotechnologią;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "rozumie, czym jest ciąża i poród oraz jak powinno wyglądać przyjęcie dziecka jako nowego członka rodziny;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "potrafi wyjaśnić rolę i zadania szkół rodzenia oraz wartość naturalnego karmienia;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "wie, jak istotne znaczenie, zarówno w aspekcie medycznym, psychologicznym, jak i społecznym ma gotowość członków rodziny na przyjęcie dziecka z niepełnosprawnością;",
+          "items": []
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "rozumie sytuację rodzin mających trudności z poczęciem dziecka i doświadczających śmierci dziecka przed narodzeniem;",
+          "items": []
+        },
+        {
+          "code": "V.11",
+          "label": "11)",
+          "text": "wie czym jest adopcja i rodzina zastępcza oraz jakie jest ich znaczenie dla dzieci, rodziców i społeczeństwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "label": "VI.",
+      "title": "Postawy.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "potrafi wymienić i uzasadnić normy chroniące życie małżeńskie i rodzinne oraz sprzeciwić się naciskom skłaniającym do ich łamania;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wie, że aktywność seksualna, jak każde zachowanie człowieka podlega odpowiedzialności moralnej;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "radzi sobie w sytuacji konfliktu, presji grupy, stresu;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "zna i stosuje zasady savoir-vivre`u w różnych sytuacjach społecznych;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "rozumie zasady komunikacji werbalnej i niewerbalnej oraz jej znaczenie w relacjach interpersonalnych; przyjmuje odpowiedzialność za manifestowane reakcje, wypowiadane i pisane słowa;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "kształtuje i wyraża postawy asertywne, gdy nie może lub nie powinien czegoś wykonać stara się odmawiać tak, aby nie ranić drugiego;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "bierze udział w życiu społecznym przez: wolontariat, stowarzyszenia, grupy nieformalne i aktywność indywidualną; wykazuje wrażliwość na osoby potrzebujące pomocy i zna konkretne sposoby jej udzielania;",
+          "items": []
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "świadomie i odpowiedzialnie korzysta ze środków społecznego przekazu, w tym z Internetu dokonując wyboru określonych treści i limitując czas im poświęcany;",
+          "items": []
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "jest odpowiedzialny za własny rozwój i samowychowanie.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Do zadań szkoły w zakresie realizacji wychowania do życia w rodzinie należy w szczególności:\n1) wspieranie wychowawczej roli rodziny;\n2) współpraca z rodzicami w zakresie prawidłowych relacji między nimi a dzieckiem;\n3) wskazanie norm życia społecznego, pomoc w interioryzacji i ich wspólne przestrzeganie;\n4 pomoc we właściwym przeżywaniu okresu dojrzewania; 5) wzmacnianie procesu identyfikacji z własną płcią; docenianie komplementarności płciowej i współdziałania; 6) wspieranie rozwoju moralnego i kształtowania hierarchii wartości; 7) promowanie integralnej wizji seksualności człowieka; ukazanie jedności między aktywnością seksualną, miłością i odpowiedzialnością; 8) wskazywanie na prawo do życia od poczęcia do naturalnej śmierci, potrzebę przygotowania do macierzyństwa i ojcostwa oraz towarzyszenia w chorobie i umieraniu; 9) tworzenie klimatu dla koleżeństwa, przyjaźni oraz szacunku dla człowieka; 10) pomoc w poszukiwaniu odpowiedzi na podstawowe pytania egzystencjalne; 11) informowanie o możliwościach pomocy – system poradnictwa dla dzieci i młodzieży; 12) ukazywanie potrzeby odpowiedzialności w korzystaniu ze środków społecznego przekazu (w tym Internetu) w zakresie doboru treści, krytycznej oceny formy przekazu oraz poświęconego czasu; 13) pomoc w rozpoznawaniu i rozwijaniu zdolności, w odkrywaniu możliwych dróg realizacji osobowej i zawodowej wychowanka, przygotowywanie do odpowiedzialnego pełnienia zadań na każdej z nich.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "64 wymagań szczegółowych (łącznie z podpunktami), 7 celów ogólnych."
+  }
+}

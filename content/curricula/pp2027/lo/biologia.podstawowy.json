@@ -1,0 +1,510 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "biologia",
+  "subjectName": "Biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-biologia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Biologia.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Opisywanie organizmów oraz wyjaśnianie podstawowych procesów, zjawisk i zależności biologicznych z użyciem właściwej terminologii i różnorodnych form przekazu",
+      "text": "Opisywanie organizmów oraz wyjaśnianie podstawowych procesów, zjawisk i zależności biologicznych z użyciem właściwej terminologii i różnorodnych form przekazu."
+    },
+    {
+      "code": "2",
+      "title": "Wykorzystanie metody badawczej oraz modelowania obiektów i procesów biologicznych w uczeniu się",
+      "text": "Wykorzystanie metody badawczej oraz modelowania obiektów i procesów biologicznych w uczeniu się."
+    },
+    {
+      "code": "3",
+      "title": "Identyfikowanie problemów dotyczących środowiska przyrodniczego i zdrowia człowieka oraz podejmowanie świadomych działań na rzecz środowiska, zdrowia własnego i innych",
+      "text": "Identyfikowanie problemów dotyczących środowiska przyrodniczego i zdrowia człowieka oraz podejmowanie świadomych działań na rzecz środowiska, zdrowia własnego i innych."
+    },
+    {
+      "code": "4",
+      "title": "Pozyskiwanie, przetwarzanie i krytyczne ocenianie informacji i wiarygodności źródeł informacji oraz odróżnianie wiedzy naukowej od opinii, od przekonań i od stwierdzeń nienaukowych",
+      "text": "Pozyskiwanie, przetwarzanie i krytyczne ocenianie informacji i wiarygodności źródeł informacji oraz odróżnianie wiedzy naukowej od opinii, od przekonań i od stwierdzeń nienaukowych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Ewolucja",
+      "intro": "Pytanie wiodące: W jaki sposób różnorodność organizmów jest kształtowana przez dobór naturalny?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wyjaśnia biologiczną koncepcję gatunku jako izolowanej puli genowej oraz przedstawia izolację geograficzną jako jeden z mechanizmów powstawania gatunków i podaje przykłady gatunków powstałych na skutek izolacji geograficznej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "odróżnia dobór naturalny od doboru sztucznego oraz wyjaśnia, na czym polegają rodzaje doboru naturalnego: kierunkowy, stabilizujący i rozrywający, oraz dobór płciowy; podaje przykłady adaptacji powstałych w wyniku działania wymienionych rodzajów doboru – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "modeluje mechanizm doboru: kierunkowego, stabilizującego lub rozrywającego, oraz formułuje wnioski dotyczące wpływu modelowanego doboru na rozkład cechy w populacji;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "ilustruje mechanizm działania doboru naturalnego na przykładzie powstawania lekooporności u bakterii – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykazuje związek między antropogenicznym kryzysem klimatycznym a wysokim tempem wymierania gatunków – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "rozróżnia ewolucję: zbieżną, rozbieżną i równoległą, oraz podaje przykłady struktur analogicznych i homologicznych."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Ekologia",
+      "intro": "Pytanie wiodące: W jaki sposób czynniki biotyczne i abiotyczne kształtują ekosystem?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "przedstawia model wzrostu wykładniczego liczebności populacji bez oporu środowiska i bez oddziaływań międzygatunkowych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "analizuje strukturę troficzną ekosystemu oraz ocenia znaczenie poszczególnych gatunków dla stabilności ekosystemu, uwzględniając informacje zaczerpnięte z różnych źródeł – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozróżnia pozytywne i negatywne skutki działalności człowieka dla funkcjonowania ekosystemów: naturalnych, półnaturalnych i antropogenicznych, oraz rozpoznaje procesy prowadzące do utraty różnorodności biologicznej i do zmiany klimatu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "na podstawie danych źródłowych projektuje działania na rzecz zrównoważonego rozwoju w lokalnym środowisku oraz przewiduje wpływ zaprojektowanych działań na różnorodność biologiczną i na ograniczenie skutków antropogenicznego kryzysu klimatycznego – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "ocenia warunki siedliskowe, wykorzystując wskaźnikowe właściwości organizmów – rok bazowy.",
+          "grades": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Komórka – miejsce przemian materii i energii",
+      "intro": "Pytanie wiodące: Dzięki czemu komórka jest zdolna do wzrostu, do podziałów, do przepływu materii i energii oraz do reagowania na zmiany środowiska?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "porównuje cechy budowy oraz funkcjonowanie komórek: bakteryjnych, roślinnych, grzybowych i zwierzęcych; identyfikuje na obrazie mikroskopowym komórki bakteryjne, roślinne, grzybowe i zwierzęce;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "analizuje właściwości błony biologicznej jako bariery dynamicznej w zmieniających się warunkach środowiska zewnętrznego i środowiska wewnętrznego komórki;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "planuje i przeprowadza obserwacje mikroskopowe zjawiska plazmolizy i deplazmolizy, dokumentuje i interpretuje uzyskane wyniki oraz wyjaśnia wykorzystanie zjawiska osmozy w przetwarzaniu żywności;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "identyfikuje na obrazie mikroskopowym plastydy oraz klasyfikuje plastydy i bada wpływ światła na ich przekształcenia: zieleniejąca bulwa ziemniaka, czerwieniejący owoc pomidora, pędy etiolowanych siewek;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "przedstawia rodzaje, budowę i funkcje retikulum endoplazmatycznego, analizuje współpracę retikulum endoplazmatycznego i aparatu Golgiego w transporcie i w modyfikacji białek;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wykazuje związek między budową a funkcjami ściany komórkowej komórki roślinnej, komórki grzybowej i bakteryjnej;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "wymienia zawarte w wakuoli komórek roślinnych: związki chemiczne o charakterze obronnym, barwniki i substancje zapasowe, oraz wyjaśnia znaczenie tych związków dla roślin;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "identyfikuje na obrazie mikroskopowym cytozol i poszczególne organella komórkowe, obserwuje ruch cytoplazmy i interpretuje go jako dowód aktywności metabolicznej komórki."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Komunikacja i regulacja w organizmie człowieka",
+      "intro": "Pytanie wiodące: W jaki sposób komunikacja między komórkami i procesy regulacyjne wpływają na funkcjonowanie organizmu?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "opisuje sposób przekazywania informacji między komórkami nerwowymi i rolę tego procesu w uczeniu się – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "przedstawia działanie układu nagrody w procesach: uczenia się, motywacji, kształtowania nawyków i rozwoju uzależnień – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "przedstawia przepływ impulsu nerwowego w łuku odruchowym, obserwuje działanie odruchów podczas wykonywania codziennych czynności – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia mechanizm sprzężenia zwrotnego ujemnego na przykładzie regulacji wydzielania hormonów tarczycy i kory nadnerczy – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "przedstawia rolę ruchów oddechowych, pracy serca, przepływu krwi i limfy w transporcie: gazów oddechowych, substancji odżywczych, substancji regulacyjnych i zbędnych produktów przemiany materii – rok bazowy.",
+          "grades": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Odporność człowieka",
+      "intro": "Pytanie wiodące: W jaki sposób organizm rozpoznaje zagrożenia, zapamiętuje je i broni się przed nimi, oraz dlaczego czasami działanie tych mechanizmów – zamiast chronić – szkodzi?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "porównuje budowę i sposób namnażania się wirusów i bakterii, analizuje zakres stosowania antybiotyków w przebiegu infekcji bakteryjnych i wirusowych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "charakteryzuje mikrobiotę jelitową i określa jej rolę w organizmie człowieka oraz przedstawia zasady przyjmowania prebiotyków i probiotyków;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wymienia naturalne, nieswoiste bariery organizmu i określa ich rolę w zapobieganiu infekcji oraz wyszukuje i weryfikuje informacje na temat sposobów wzmacniania odporności organizmu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wyjaśnia, na czym polega stan zapalny i rozpoznaje objawy stanu zapalnego;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "rozróżnia odporność czynną i bierną, wyjaśnia, na czym polega nabywanie odporności w wyniku kontaktu z patogenem, oraz wyjaśnia rolę komórek pamięci w szybkiej reakcji na ponowne zakażenie – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "przedstawia cel stosowania szczepionek, wyjaśnia, w jaki sposób szczepionki działają na układ odpornościowy oraz wyjaśnia mechanizm odporności populacyjnej jako formę ochrony osób nieuodpornionych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "odróżnia fakty naukowe o szczepionkach – lekach, o składzie szczepionek i o niepożądanych odczynach poszczepiennych (NOP) od dezinformacji na temat szczepień oraz wykorzystuje fakty naukowe do formułowania argumentów w debacie dotyczącej zdrowia publicznego – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "posługuje się pojęciami: alergia, alergen; przedstawia reakcję alergiczną jako nadwrażliwość układu odpornościowego, wykorzystuje źródła informacji o alergenach: aplikacje, etykiety produktów, ulotki i broszury, wykaz alergenów, do planowania działań ograniczających kontakt osób uczulonych z alergenami – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "przedstawia łuszczycę, chorobę Hashimoto, cukrzycę typu 1A oraz reumatoidalne zapalenie stawów jako choroby autoimmunologiczne, identyfikuje potrzeby fizyczne, psychiczne i społeczne osób dotkniętych wymienionymi chorobami i proponuje działania wspierające te osoby w codziennym funkcjonowaniu – rok bazowy.",
+          "grades": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Rozmnażanie człowieka",
+      "intro": "Pytanie wiodące: W jaki sposób dbać o zdrowie reprodukcyjne i podejmować świadome decyzje dotyczące prokreacji?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "analizuje schemat przebiegu cyklu menstruacyjnego, uwzględnia hormonalne podłoże zmian zachodzących w narządach rozrodczych kobiety oraz wyjaśnia znaczenie tych zmian dla zdrowia reprodukcyjnego, codziennego funkcjonowania i samopoczucia – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "opisuje proces zapłodnienia oraz przebieg ciąży, w tym główne fazy rozwoju płodu i zmiany zachodzące w organizmie kobiety, przedstawia znaczenie badań prenatalnych dla zdrowia matki i płodu, charakteryzuje fazy porodu i połóg, przedstawia sposoby udzielania wsparcia kobiecie w okresie połogu, a także znaczenie tego wsparcia dla zdrowia matki i dziecka oraz dla funkcjonowania rodziny",
+          "items": [
+            {
+              "code": "VI.2.t1",
+              "label": "–",
+              "text": "rok bazowy;"
+            }
+          ]
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wymienia metody regulacji urodzeń, ocenia skuteczność poszczególnych metod na podstawie analizy mechanizmów ich działania oraz możliwych błędów podczas ich stosowania, wymienia działania niepożądane poszczególnych metod regulacji urodzeń – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wyjaśnia zasady profilaktyki chorób przenoszonych drogą płciową, uwzględniając drogi zakażenia i zachowania ryzykowne, oraz przedstawia rolę badań profilaktycznych i szczepień ochronnych w zapobieganiu chorobom przenoszonym drogą płciową i chorobom układu rozrodczego – rok bazowy.",
+          "grades": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Materia i energia w organizmie człowieka",
+      "intro": "Pytanie wiodące: W jaki sposób organizm człowieka pozyskuje i wykorzystuje materię i energię?\nUczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wymienia sposoby pozyskiwania materii i energii, określa funkcje składników pokarmowych i tlenu w organizmie człowieka;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "porównuje źródła energii wykorzystywane przez organizm człowieka w zależności od stanu fizjologicznego i od aktywności organizmu;"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "opisuje przemiany: ATP → ADP i ADP → ATP; porównuje oddychanie tlenowe i fermentację mleczanową pod względem: substratów i produktów reakcji oraz wydajności energetycznej;"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "charakteryzuje rolę wątroby w przemianie materii i energii, przedstawia wpływ diety i używek na funkcjonowanie wątroby oraz formułuje podstawowe zalecenia dotyczące profilaktyki chorób wątroby: stłuszczenia wątroby i wirusowego zapalenia wątroby;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "interpretuje dane fizjologiczne u dorosłych: tętno, częstość oddechów, ciśnienie krwi oraz wyjaśnia zależność między wartościami wymienionych parametrów a zapotrzebowaniem energetycznym organizmu."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Homeostaza organizmu człowieka",
+      "intro": "Pytanie wiodące: W jaki sposób organizm człowieka monitoruje i reguluje temperaturę ciała i skład płynów ustrojowych?\nUczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "podaje lokalizacje struktur uczestniczących w regulacji temperatury ciała człowieka oraz przedstawia ich współdziałanie;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "analizuje mechanizmy adaptacji termicznej organizmu, przedstawia rytm dobowy temperatury wewnętrznej ciała oraz czynniki wpływające na ten rytm;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "przedstawia znaczenie ciśnienia osmotycznego płynów ustrojowych dla równowagi wewnętrznej organizmu;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "określa drogę pozyskiwania i drogi utraty wody w organizmie człowieka, podaje sposoby zapobiegania odwodnieniu organizmu w warunkach wysokiej temperatury i nasłonecznienia oraz podczas intensywnego wysiłku fizycznego;"
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "opisuje przebieg filtracji i resorpcji w nerce oraz przedstawia wpływ nadmiaru soli kuchennej i niewystarczającej podaży wody w diecie na funkcjonowanie nerki;"
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "analizuje wpływ wazopresyny i aldosteronu na ciśnienie osmotyczne krwi, na objętość wydalanego moczu i na częstość mikcji."
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Elementy biotechnologii",
+      "intro": "Pytanie wiodące: W jaki sposób człowiek wykorzystuje procesy biologiczne, aby poprawiać jakość życia, chronić zdrowie i środowisko?\nUczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "przedstawia rolę mikroorganizmów w procesach fermentacyjnych, podaje przykłady zastosowania fermentacji w przemyśle spożywczym i w przetwórstwie domowym;"
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "przeprowadza eksperyment dotyczący fermentacji prowadzonej przez drożdże w różnych warunkach termicznych lub osmotycznych oraz dokumentuje przebieg eksperymentu i interpretuje uzyskane wyniki;"
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wyjaśnia, na czym polega proces psucia się żywności, przedstawia sposoby utrwalania żywności oraz ocenia skuteczność różnych metod jej utrwalania;"
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "przedstawia obszary zastosowania sztucznej inteligencji w biotechnologii medycznej, rozpoznaje rozwiązania techniczne inspirowane procesami biologicznymi oraz opisuje procesy biologiczne będące podstawą rozwiązań stosowanych w biomimetyce;"
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "analizuje rolę mikroorganizmów w obiegu materii w ekosystemach, przedstawia wykorzystanie bioreaktorów jako sposobu zagospodarowania odpadów organicznych, w tym kompostowanie i wytwarzanie biopaliw;"
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "przedstawia zastosowanie mikroorganizmów w bioremediacji, w diagnostyce i w biologicznych metodach oczyszczania wód, osadów i gleby;"
+        },
+        {
+          "code": "IX.7",
+          "label": "7)",
+          "text": "porównuje sposób powstawania biopaliw i paliw kopalnych oraz przedstawia wpływ spalania biopaliw i paliw kopalnych na środowisko i na klimat;"
+        },
+        {
+          "code": "IX.8",
+          "label": "8)",
+          "text": "analizuje nowoczesne metody zwiększania produkcji żywności – uprawy wertykalne: hydroponiczne i aeroponiczne oraz naświetlanie lampami LED, pod kątem wydajności, zużycia wody i wykorzystania energii, stosowania pestycydów oraz przedstawia wpływ upraw wertykalnych na środowisko."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z biologii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "w pierwszym roku nauki, indywidualnie lub w grupie, obserwuje wybrane elementy środowiska biologicznego w otoczeniu szkoły, identyfikuje skutki antropopresji, inwentaryzuje miejsca o zwiększonej intensywności oddziaływań antropogenicznych i proponuje działania służące ograniczeniu skutków antropopresji;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "w pierwszym roku nauki, indywidualnie lub w grupie, realizuje projekt edukacyjny ukierunkowany na wyszukiwanie informacji z zakresu biologii człowieka, weryfikuje uzyskane informacje na podstawie źródeł naukowych i z zastosowaniem metody naukowej, prezentuje wyniki analizy w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "w kolejnych latach nauki uczestniczy w przygotowaniu debaty dotyczącej jednego z następujących obszarów tematycznych: ewolucja, ekologia, procesy regulacyjne w organizmie człowieka, odporność, ruch, oraz bierze w niej udział;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w kolejnych latach nauki bierze udział w spacerze badawczym w najbliższej okolicy ukierunkowanym na identyfikowanie przystosowań organizmów do warunków środowiska, analizuje znaczenie przystosowań dla przeżycia i rozmnażania obserwowanych organizmów oraz ocenia wpływ działalności człowieka na warunki życia i przeżywalność organizmów w lokalnym środowisku;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "w kolejnych latach nauki uczestniczy w przygotowaniu i realizacji kampanii informacyjnej lub społecznej dotyczącej odporności organizmu, profilaktyki chorób zakaźnych lub szczepień ochronnych, dostosowuje przekaz do wybranej grupy odbiorców."
+        }
+      ]
+    }
+  ],
+  "conditions": "Spiralna struktura podstawy programowej i kompleksowe ujęcie zagadnień skłaniają do częstego przywoływania wiedzy, nauczania przeplatanego i uczenia się przez dociekanie naukowe.\nW całym cyklu kształcenia biologicznego istotne jest budowanie bezpiecznej przestrzeni do dzielenia się wiedzą oraz traktowanie błędu jako naturalnego elementu procesu uczenia się.\nGłówne założenia dydaktyczne kształcenia biologicznego to:\n1) integrowanie wiedzy z różnych dziedzin nauki;\n2) stosowanie metody naukowej w indywidualnej i zespołowej pracy badawczej;\n3) wykorzystanie różnych form nauczania rówieśniczego, dzielenia się wiedzą i doświadczeniem;\n4) świadome uczenie się i wykorzystanie strategii metapoznawczych;\n5) głębokie uczenie się, rozwijanie myślenia analitycznego i przyczynowo-skutkowego;\n6) praca z tekstem naukowym lub popularnonaukowym;\n7) zaangażowanie uczniów w debaty, w dyskusje i w realizację projektów związanych z bieżącymi wyzwaniami.\nW trakcie realizacji podstawy programowej uczeń zdobywa wiedzę opartą na nauce. Towarzyszy temu rozwijanie sprawczości oraz kompetencji, wśród których silnie zaakcentowane są: rozwiązywanie problemów, krytyczne myślenie, kierowanie sobą i współpraca.\nNauczyciel zapewnia uczniom możliwość aktywnego wykorzystywania wiedzy do wyjaśniania zjawisk, do analizowania problemów oraz do kierowania się dowodami naukowymi w podejmowaniu decyzji dotyczących dbania o siebie oraz o środowisko przyrodnicze. Stąd bierze się konieczność tworzenia sytuacji edukacyjnych wymagających od ucznia argumentowania, uzasadniania, wnioskowania, interpretowania danych oraz refleksji nad przebiegiem własnego myślenia i uczenia się.\nKluczowe są dobór i powtarzalność metod badawczych, aby uczeń osiągnął biegłość w planowaniu i prowadzeniu obserwacji oraz eksperymentów, analizowaniu danych, formułowaniu i weryfikowaniu hipotez, interpretowaniu wyników oraz samodzielnym wyciąganiu wniosków. W realizacji naukowego podejścia niezbędne jest porównywanie cech, procesów i wyników, pomiary i ich dokumentowanie, interpretowanie wyników badań własnych i cudzych oraz ocena wiarygodności źródeł informacji.\nOrganizowanie indywidualnej i zespołowej pracy uczniów, uczenia się od siebie nawzajem i pracy nad osiąganiem synergii w działaniach zespołowych wspiera uzyskanie gotowości ucznia do podejmowania samodzielnych lub zespołowych prac badawczych.\nZróżnicowane potrzeby edukacyjne uczniów uwzględnia się przez wykorzystanie zadań o zróżnicowanym poziomie trudności, wybór formy pracy i prezentacji efektów oraz łączenie pracy indywidualnej i zespołowej, w tym wykorzystanie zajęć terenowych i edukacji w terenie.\nPrzeprowadzeniu obowiązkowych eksperymentów i doświadczeń edukacyjnych sprzyja łączenie zajęć w bloki, co ułatwia wykonanie przez uczniów zadań wymagających ciągłości i dłuższego czasu realizacji, szczególnie w zakresie rozszerzonym.\nDo osiągnięcia wymagań edukacyjnych rekomendowane są komputery z dostępem do internetu oraz zasoby cyfrowe do analizy danych i pracy ze źródłami.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Koncepcja kształcenia biologicznego opiera się na spiralnym i integrującym układzie treści. Zagadnienia nie są ujmowane jako odrębne, następujące po sobie bloki tematyczne, lecz przenikają się. Te same procesy i mechanizmy biologiczne są rozpatrywane z różnych perspektyw i na różnych poziomach organizacji życia, co pozwala uczniowi łączyć wiedzę dotyczącą m.in. fizjologii, metabolizmu, genetyki, ewolucji, ekologii i różnorodności biologicznej.\nW roku bazowym uczeń porządkuje wiedzę zdobytą w szkole podstawowej i rozwija rozumienie procesów ewolucyjnych, zależności ekologicznych oraz fizjologii człowieka. Jednocześnie kształtuje naukowy sposób myślenia, sprawczość oraz odpowiedzialność za zdrowie i za środowisko.\nW zakresie podstawowym te zagadnienia są rozwijane przez ich łączenie z treściami dotyczącymi fizjologii człowieka oraz przemian materii i energii. Uczeń dostrzega zależności między procesami biologicznymi, interpretuje zjawiska biologiczne, analizuje wyniki badań, wnioskuje i poszukuje praktycznych zastosowań wiedzy.\nDo zakresu rozszerzonego włączono treści z następujących obszarów: budowa komórki, biochemiczne podstawy życia, genetyka klasyczna, molekularna i populacyjna, interdyscyplinarne dziedziny nauki związane z biologią. Zagadnienia dotyczące różnorodności biologicznej, ewolucji, ekologii i edukacji klimatyczno-środowiskowej pogłębiono i osadzono w nowych kontekstach.\nUczeń realizujący zakres rozszerzony łączy wiedzę z różnych nauk przyrodniczych, odwołuje się do wyników badań i do dowodów naukowych w rozwiązywaniu problemów, przeprowadza własne badania i poddaje je ewaluacji oraz przygotowuje się do studiów wyższych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

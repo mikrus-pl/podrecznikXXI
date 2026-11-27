@@ -5,6 +5,7 @@ import { ElementTile } from "../components/ElementTile";
 import { VersionStatusPill } from "../components/VersionStatusPill";
 import { useCatalog } from "../lib/api";
 import { useDocumentTitle, useSpotlight, useTilt } from "../lib/hooks";
+import { versionYear } from "../lib/labels";
 import "./Home.css";
 
 const DEMO_LESSON = "/lekcja/pp2026-sp-4-matematyka/ulamek-jako-czesc-calosci";
@@ -182,7 +183,7 @@ export function HomePage() {
         <ol className="timeline">
           {(data?.versions ?? []).map((v) => (
             <li key={v.versionId} className="timeline-node glass">
-              <span className="timeline-year">{v.shortName}</span>
+              <span className="timeline-year">{versionYear(v.versionId)}</span>
               <VersionStatusPill status={v.status} />
               <h3>{v.name}</h3>
               <p className="muted">{v.highlights[0] ?? v.summary}</p>

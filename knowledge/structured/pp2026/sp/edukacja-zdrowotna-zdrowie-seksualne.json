@@ -1,0 +1,172 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+  "subjectName": "Edukacja zdrowotna – zdrowie seksualne",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-958",
+    "act": "Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260958.txt",
+    "pages": "13–14"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "label": "1.",
+      "title": null,
+      "text": "Rozumienie roli szeroko rozumianej seksualności dla całości zdrowia i funkcjonowania człowieka."
+    },
+    {
+      "code": "2",
+      "label": "2.",
+      "title": null,
+      "text": "Odpowiedzialne pełnienie ról społecznych i budowanie relacji opartych na wartości zdrowia, bezpieczeństwa, szacunku, odpowiedzialności i miłości na wszystkich etapach życia."
+    },
+    {
+      "code": "3",
+      "label": "3.",
+      "title": null,
+      "text": "Rozumienie zagrożeń związanych z obszarem seksualności i umiejętność przeciwdziałania im, reakcji na nie, pomocy innym i szukania wsparcia."
+    },
+    {
+      "code": "4",
+      "label": "4.",
+      "title": null,
+      "text": "Rozumienie znaczenia wiedzy opartej na dowodach naukowych oraz podejmowanie świadomych i odpowiedzialnych decyzji, także w środowisku cyfrowym."
+    }
+  ],
+  "generalGoalsNotes": "Zdrowie seksualne stanowi integralną część holistycznie rozumianego zdrowia człowieka i jest ściśle powiązane z jego wymiarem: fizycznym, psychicznym, społecznym i środowiskowym. Rzetelna wiedza w obszarze zdrowia seksualnego wspiera młode osoby w pozytywnym przeżywaniu dojrzewania, rozumieniu zmian zachodzących w ciele oraz w budowaniu poczucia własnej wartości, sprawczości i odpowiedzialności za własne wybory. Sprzyja także rozwijaniu zdrowych, opartych na szacunku relacji, oraz przygotowuje do pełnienia ról społecznych: przyjaciela, partnera, małżonka i rodzica. Edukacja w zakresie zdrowia seksualnego kształtuje postawy oparte na szacunku, odpowiedzialności i trosce o dobrostan własny i innych, wzmacnia kompetencje do świadomego podejmowania decyzji oraz promuje pozytywne zachowania zdrowotne.\n\nCelem edukacji zdrowotnej – zdrowia seksualnego jest umożliwienie uczniom pozyskania uporządkowanej, rzetelnej i opartej na źródłach naukowych wiedzy dotyczącej sfery seksualności człowieka, w zakresie niezbędnym do prawidłowego rozwoju uczniów oraz zaprezentowanej w sposób odpowiedni dla ich wieku. Edukacja zdrowotna – zdrowie seksualne obejmuje podstawowe zagadnienia związane ze zdrowiem seksualnym, ukazując je jako istotny i pozytywny wymiar życia człowieka, przy jednoczesnym uwzględnieniu problematyki ochrony przed zagrożeniami. Zajęcia powinny kłaść nacisk na rozwijanie umiejętności komunikacyjnych dotyczących zdrowia seksualnego, jak również na ochronę dzieci przed wykorzystaniem seksualnym.",
+  "sections": [
+    {
+      "code": "kl4",
+      "label": "Klasa IV",
+      "title": "Klasa IV",
+      "grades": [
+        4
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.1",
+          "label": "1)",
+          "text": "omawia pojęcie zdrowia seksualnego i jego wpływ na harmonijny rozwój człowieka przez całe życie;",
+          "items": []
+        },
+        {
+          "code": "kl4.2",
+          "label": "2)",
+          "text": "wyjaśnia pojęcie tzw. „złego dotyku”; wie, jak reagować i gdzie szukać pomocy w sytuacji przekroczenia granic intymnych przez inną osobę.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5",
+      "label": "Klasa V",
+      "title": "Klasa V",
+      "grades": [
+        5
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5.0",
+          "label": null,
+          "text": "Uczeń wymienia stereotypy płciowe, które są najczęstsze w jego otoczeniu, oraz wyjaśnia ich możliwy wpływ na funkcjonowanie człowieka.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl6",
+      "label": "Klasa VI",
+      "title": "Klasa VI",
+      "grades": [
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl6.1",
+          "label": "1)",
+          "text": "wyjaśnia proces zapłodnienia; wymienia najważniejsze fakty dotyczące przebiegu ciąży, porodu, opieki nad niemowlęciem;",
+          "items": []
+        },
+        {
+          "code": "kl6.2",
+          "label": "2)",
+          "text": "omawia wartość rodziny i rodzicielstwa w życiu człowieka i społeczeństwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7",
+      "label": "Klasa VII",
+      "title": "Klasa VII",
+      "grades": [
+        7
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7.1",
+          "label": "1)",
+          "text": "omawia pojęcie seksualności oraz znaczenie wiedzy na jej temat na różnych etapach życia, ze szczególnym uwzględnieniem okresu dorastania;",
+          "items": []
+        },
+        {
+          "code": "kl7.2",
+          "label": "2)",
+          "text": "rozumie rolę szacunku, odpowiedzialności, miłości i komunikacji dla budowania i utrzymania zdrowych oraz bezpiecznych relacji oraz zna możliwe konsekwencje i zagrożenia związane z tą sferą życia;",
+          "items": []
+        },
+        {
+          "code": "kl7.3",
+          "label": "3)",
+          "text": "rozróżnia formy przemocy seksualnej, w tym molestowania seksualnego i cyberprzemocy, a także omawia sposoby reagowania, gdy sam jej doświadcza lub gdy doświadczają jej inni; identyfikuje miejsca, w których można uzyskać pomoc, i osoby, do których można się zwrócić o pomoc, w szczególności: rodzice, bliscy i specjaliści.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl8",
+      "label": "Klasa VIII",
+      "title": "Klasa VIII",
+      "grades": [
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl8.1",
+          "label": "1)",
+          "text": "zna kryteria świadomej zgody oraz zasady asertywnej odpowiedzi; zauważa przejawy szkodliwych zjawisk (m.in. seksualizacji i presji związanej z podjęciem aktywności seksualnej) obecnych w mediach społecznościowych, środkach masowego przekazu, kulturze młodzieżowej oraz we własnym otoczeniu, a także wymienia sposoby przeciwdziałania im i radzenia sobie z tymi szkodliwymi zjawiskami; rozumie rolę dojrzałego, świadomego i odpowiedzialnego przygotowania się do inicjacji seksualnej, wymienia konsekwencje przedwczesnej inicjacji seksualnej;",
+          "items": []
+        },
+        {
+          "code": "kl8.2",
+          "label": "2)",
+          "text": "rozumie pojęcie orientacji psychoseksualnej i tożsamości płciowej.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Ze względu na cele przedmiotu edukacja zdrowotna – zdrowie seksualne nauczyciel prowadzący te zajęcia powinien wykorzystywać nowoczesne, aktywizujące metody nauczania, które pozwolą na pogłębienie tematu, pracę warsztatową czy dzielenie się własnymi przemyśleniami. Z tego powodu najlepiej sprawdzą się następujące metody i techniki pracy: praca w grupach, burza mózgów, metaplan, dyskusja, różne formy debat, metoda studiów przypadku i drama.\nSzczególnie ważne jest także to, aby zadbać o atmosferę na tych zajęciach, tj. poczucie bezpieczeństwa, otwartość i szacunek dla każdego człowieka. Poruszając tematy związane z tą wrażliwą sferą ludzkiego funkcjonowania, nauczyciel powinien pamiętać o wadze odpowiedniego słownictwa, ustalenia zasad pracy z grupą, dobrego samopoczucia każdego ucznia. Nauczyciel powinien być także świadomy tego, że swoim zachowaniem modeluje postawy i reakcje uczniów, przez co wpływa na ich funkcjonowanie w relacjach oraz na podejście do zdrowia swojego i innych osób. Pomocne może być też przygotowanie listy osób, miejsc i instytucji, w których potrzebujący uczeń może uzyskać odpowiednią pomoc (np. w rodzinie, u bliskich i specjalistów pracujących w szkole).",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "10 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych. Nowe zajęcia (Dz.U. 2026 poz. 958); udział nieobowiązkowy (rezygnacja rodziców), wymiar wg Dz.U. 2026 poz. 966. Tekst składany w DzU (dzielenie wyrazów usunięte; kolumny „X” tabel usunięte, jeśli były)."
+  }
+}

@@ -1,0 +1,220 @@
+                                                                                  październik 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+ANALIZA I MODELOWANIE DANYCH
+
+Przedmiot analiza i modelowanie danych polega na praktycznym rozwijaniu umiejętności
+poszukiwania, porządkowania, analizowania, interpretowania i prezentowania danych
+w celu opisywania zjawisk oraz rozwiązywania problemów osadzonych w realnych
+kontekstach. Przedmiot ma charakter interdyscyplinarny, ponieważ łączy elementy
+matematyki, statystyki, informatyki oraz edukacji obywatelskiej. Jego istotą nie jest nauka
+obsługi konkretnych narzędzi cyfrowych, lecz kształtowanie myślenia analitycznego,
+statystycznego, krytycznego i modelowego.
+
+Uczeń uczy się formułować pytania badawcze, dobierać adekwatne dane, oceniać ich
+wiarygodność i ograniczenia, rozpoznawać możliwe błędy oraz manipulacje, a następnie
+wyciągać wnioski na podstawie wyników analizy. Szczególne znaczenie ma
+wykorzystywanie danych do uzasadniania opinii, podejmowania decyzji oraz krytycznej
+oceny informacji przedstawianych w tabelach, wykresach, zestawieniach i innych formach
+prezentacji. Przedmiot uwrażliwia ucznia na manipulacje danymi, które mają celowo
+wprowadzić odbiorcę w błąd.
+
+Podstawa przedmiotu jest zbudowana wokół kolejnych etapów pracy z danymi: od
+określenia problemu i pozyskania danych, przez ich przygotowanie i analizę, po proste
+modelowanie, interpretację wyników oraz komunikowanie wniosków. W przedmiocie
+nacisk należy położyć na rozumienie danych, podstawowe miary statystyczne,
+interpretację wykresów i praktyczne wnioskowanie. Szczególnie ważne jest pokazanie na
+konkretnych przykładach problemu korelacji pozornych, czyli sytuacji, w których korelacja
+dwóch wielkości nie dowodzi istnienia między nimi związku przyczynowo-skutkowego.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             1/5
+ZAKRES PODSTAWOWY
+
+
+Cele kształcenia – wymagania ogólne
+
+1.    Pozyskiwanie, selekcjonowanie i przekształcanie danych z różnych źródeł,
+      połączone z krytyczną oceną ich wiarygodności.
+
+2.    Analizowanie i interpretowanie danych z wykorzystaniem podstawowych metod
+      statystycznych.
+
+3.    Rozpoznawanie prostych zależności ilościowych w zbiorach danych oraz
+      wykorzystywanie ich do wyjaśniania i przewidywania zjawisk.
+
+4.    Formułowanie wniosków na podstawie wyników analiz oraz precyzyjne ich
+      komunikowanie i wizualizowanie.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności
+
+
+I. Pozyskiwanie, selekcja i przygotowanie danych
+
+Pytanie wiodące: Jak dobrać, ocenić i przygotować dane, aby mogły stanowić rzetelną
+podstawę analizy?
+
+Uczeń:
+
+1)    rozróżnia dane, informacje i wiedzę oraz klasyfikuje dane według typu i źródła,
+      z uwzględnieniem danych ilościowych i jakościowych;
+
+2)    formułuje pytanie badawcze lub problem praktyczny oraz dobiera dane odpowiednie
+      do celu analizy, uwzględniając ich zakres, aktualność, kompletność, pochodzenie
+      i wiarygodność źródła;
+
+3)    ocenia jakość danych i przygotowuje je do analizy, identyfikując braki, duplikaty,
+      błędy zapisu, niespójności oraz możliwe źródła obciążenia danych.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/5
+II. Opis, analiza i wizualizacja danych
+
+Pytanie wiodące: Jak opisać, uporządkować i przedstawić dane, aby można było
+zrozumieć ich strukturę, tendencje i najważniejsze informacje?
+
+Uczeń:
+
+1)    porządkuje dane w tabelach i zestawieniach oraz opisuje je za pomocą
+      podstawowych miar statystycznych dobranych do rodzaju danych i celu analizy;
+
+2)    odczytuje i interpretuje dane przedstawione w tabelach, diagramach, wykresach
+      i infografikach, wskazując najważniejsze wartości, różnice, tendencje, zmiany
+      i prawidłowości oraz identyfikuje potencjalne manipulacje w prezentacji danych (np.
+      błędnie dobraną skalę wykresu, wybiórcze dobieranie faktów);
+
+3)    dobiera i tworzy formy prezentacji danych odpowiednie do ich rodzaju, celu analizy
+      oraz potrzeb i możliwości odbiorcy, wykorzystując m.in. tabele, histogramy oraz
+      wykresy słupkowe, kolumnowe, kołowe, liniowe, punktowe i pudełkowe, a także
+      tabelę krzyżową.
+
+
+III. Zależności między zmiennymi i proste modelowanie
+
+Pytanie wiodące: Jak rozpoznać zależności między zmiennymi i wykorzystać je do prób
+wyjaśniania, przewidywania lub klasyfikowania zjawisk?
+
+Uczeń:
+
+1)    rozpoznaje i opisuje zależności między zmiennymi na podstawie tabel, wykresów
+      i współczynnika korelacji lub tabeli krzyżowej oraz odróżnia współwystępowanie
+      zjawisk od związku przyczynowo-skutkowego;
+
+2)    analizuje proste zależności ilościowe, w szczególności trend, zmianę w czasie,
+      sezonowość oraz korelację rozumianą intuicyjnie, i wyjaśnia ich znaczenie
+      w odniesieniu do badanego problemu;
+
+3)    wykorzystuje rozpoznane zależności do prostego przewidywania, klasyfikowania lub
+      opisywania zjawisk oraz wskazuje założenia, ograniczenia i możliwe źródła błędów
+      takiego wnioskowania.
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            3/5
+IV. Wnioskowanie, ocena wiarygodności i prezentacja wyników
+
+Pytanie wiodące: Jak formułować, oceniać i przedstawiać wnioski z analizy danych, aby
+były rzetelne, uzasadnione i odporne na manipulację?
+
+Uczeń:
+
+1)    formułuje i uzasadnia wnioski na podstawie analizy danych, odnosząc je do pytania
+      badawczego, problemu praktycznego, hipotezy lub podejmowanej decyzji;
+
+2)    ocenia wiarygodność wyników analizy, uwzględniając jakość danych, liczebność
+      i dobór próby, braki danych, wartości odstające, sposób prezentacji wyników oraz
+      ryzyko nadinterpretacji;
+
+3)    przedstawia wyniki analizy w sposób dostosowany do celu i odbiorcy, wskazując
+      najważniejsze ustalenia, ograniczenia, możliwe zastosowania oraz dane potrzebne
+      do rzetelniejszego wnioskowania.
+
+
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych
+
+W ramach zajęć z analizy i modelowania danych uczeń zdobywa doświadczenia
+edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy
+przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne
+i przekrojowe oraz rozwijają sprawczość ucznia.
+
+W ramach przedmiotu uczeń:
+
+1.    indywidualnie lub w grupie planuje i przeprowadza krótkie badanie danych dotyczące
+      wybranego problemu praktycznego lub szkolnego:
+
+      a)    w porozumieniu z nauczycielem wybiera temat,
+
+      b)    formułuje pytanie badawcze,
+
+      c)    określa potrzebne dane i możliwe źródła ich pozyskania,
+
+      d)    przeprowadza krótką obserwację, ankietę lub pomiar,
+
+      e)    zebrane dane porządkuje w tabeli lub arkuszu,
+
+      f)    sprawdza ich kompletność, poprawność i przydatność do dalszej analizy;
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/5
+2.    opracowuje wyniki badania na podstawie danych pozyskanych samodzielnie,
+      w grupie uczniowskiej lub z otwartych zasobów publicznych:
+
+      a)    dobiera odpowiednie miary statystyczne i formy prezentacji danych,
+
+      b)    interpretuje najważniejsze wartości, różnice, tendencje i prawidłowości,
+
+      c)    przygotowuje krótką prezentację, plakat, raport lub infografikę, w której
+            przedstawia wyniki analizy,
+
+      d)    formułuje i uzasadnia wnioski,
+
+      e)    wskazuje ewentualne ograniczenia badania.
+
+
+Warunki i sposób realizacji
+
+Realizacja przedmiotu analiza i modelowanie danych powinna mieć charakter praktyczny,
+problemowy i projektowy. Uczniowie powinni pracować z rzeczywistymi lub realistycznymi
+zestawami danych pochodzącymi z otwartych źródeł, badań uczniowskich, obserwacji,
+pomiarów, ankiet, danych lokalnych oraz materiałów publikowanych w przestrzeni
+publicznej.
+
+Zajęcia umożliwiają uczniom samodzielne formułowanie pytań badawczych, pozyskiwanie
+i porządkowanie danych, wykonywanie prostych analiz, tworzenie wizualizacji,
+formułowanie wniosków oraz ocenę wiarygodności wyników. Szczególne znaczenie ma
+praca metodą projektu, analiza przypadków, dyskusja, rozwiązywanie problemów oraz
+prezentowanie wyników na forum klasy.
+
+Szkoła powinna zapewnić dostęp do urządzeń cyfrowych oraz narzędzi umożliwiających
+gromadzenie, analizę i prezentację danych, w szczególności arkuszy kalkulacyjnych,
+aplikacji do tworzenia ankiet, prostych programów statystycznych, środowisk
+programistycznych (w tym wspomaganych przez sztuczną inteligencję) lub otwartych baz
+danych. Narzędzia cyfrowe pełnią funkcję pomocniczą w rozwijaniu myślenia
+analitycznego, dlatego część zajęć może być realizowana bez komputera, zwłaszcza
+w zakresie planowania badań, interpretacji danych i krytycznej oceny informacji.
+
+W realizacji przedmiotu należy rozwijać krytyczne myślenie, współpracę, odpowiedzialne
+korzystanie z danych, odporność na manipulację informacją oraz umiejętność
+argumentowania na podstawie dowodów.
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            5/5
+

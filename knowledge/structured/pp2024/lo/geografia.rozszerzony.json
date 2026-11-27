@@ -1,0 +1,1125 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "geografia",
+  "subjectName": "Geografia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "192–214"
+  },
+  "generalGoals": [
+    {
+      "code": null,
+      "title": "Cele kształcenia – wymagania ogólne dla zakresu rozszerzonego obejmują również wymienione wyżej cele dla zakresu podstawowego",
+      "text": "Cele kształcenia – wymagania ogólne dla zakresu rozszerzonego obejmują również wymienione wyżej cele dla zakresu podstawowego."
+    },
+    {
+      "code": "I",
+      "title": "Wiedza geograficzna",
+      "text": "1. Rozumienie specjalistycznych pojęć i posługiwanie się terminami geograficznymi.\n2. Rozszerzenie wiedzy niezbędnej do zrozumienia istoty zjawisk oraz charakteru i dynamiki procesów zachodzących w środowisku geograficznym w skali lokalnej, regionalnej, krajowej i globalnej.\n3. Identyfikowanie sieci powiązań przyrodniczych, społecznych, kulturowych, gospodarczych i politycznych w przestrzeni geograficznej.\n4. Zaznajomienie z geoinformacyjnymi narzędziami analizy danych geograficznych.\n5. Rozumienie możliwości wykorzystania technologii geoinformacyjnych w poznawaniu świata i identyfikowaniu złożonych problemów środowiska geograficznego.\n6. Integrowanie wiedzy przyrodniczej, społecznej, ekonomicznej i humanistycznej.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Rozumienie specjalistycznych pojęć i posługiwanie się terminami geograficznymi.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Rozszerzenie wiedzy niezbędnej do zrozumienia istoty zjawisk oraz charakteru i dynamiki procesów zachodzących w środowisku geograficznym w skali lokalnej, regionalnej, krajowej i globalnej.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Identyfikowanie sieci powiązań przyrodniczych, społecznych, kulturowych, gospodarczych i politycznych w przestrzeni geograficznej.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Zaznajomienie z geoinformacyjnymi narzędziami analizy danych geograficznych.",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5.",
+          "text": "Rozumienie możliwości wykorzystania technologii geoinformacyjnych w poznawaniu świata i identyfikowaniu złożonych problemów środowiska geograficznego.",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6.",
+          "text": "Integrowanie wiedzy przyrodniczej, społecznej, ekonomicznej i humanistycznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Umiejętności i stosowanie wiedzy w praktyce",
+      "text": "1. Prowadzenie obserwacji i pomiarów w terenie, opracowanie i prezentacja wyników, analizowanie pozyskanych danych oraz formułowanie wniosków na ich podstawie.\n2. Analizowanie i wyjaśnianie zjawisk i procesów geograficznych oraz zróżnicowania przyrodniczego, społeczno-gospodarczego i kulturowego świata.\n3. Wykonywanie podstawowych map z wykorzystaniem narzędzi GIS.\n4. Formułowanie twierdzeń o prawidłowościach dotyczących funkcjonowania środowiska przyrodniczego i społeczno-gospodarczego oraz wzajemnych zależności w systemie przyroda – człowiek – gospodarka.\n5. Stawianie pytań, formułowanie i weryfikacja hipotez oraz proponowanie rozwiązań problemów dotyczących środowiska geograficznego.\n6. Kształtowanie umiejętności wieloaspektowego postrzegania przestrzeni i wyobraźni przestrzennej.\n7. Waloryzowanie zjawisk i procesów przyrodniczych oraz wartościowanie zachowań i działalności człowieka w środowisku geograficznym.\n8. Wykorzystywanie zdobytej wiedzy i umiejętności geograficznych w analizie i ocenie przemian przestrzeni geograficznej.\n9. Prognozowanie przemian zachodzących w środowisku przyrodniczym i społeczno-gospodarczym.\n10. Wykorzystanie narzędzi GIS w analizie i prezentacji danych przestrzennych.\n11. Analizowanie zjawisk i współzależności zachodzących w środowisku geograficznym z wykorzystaniem różnych map ogólnogeograficznych i tematycznych.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Prowadzenie obserwacji i pomiarów w terenie, opracowanie i prezentacja wyników, analizowanie pozyskanych danych oraz formułowanie wniosków na ich podstawie.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Analizowanie i wyjaśnianie zjawisk i procesów geograficznych oraz zróżnicowania przyrodniczego, społeczno-gospodarczego i kulturowego świata.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Wykonywanie podstawowych map z wykorzystaniem narzędzi GIS.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Formułowanie twierdzeń o prawidłowościach dotyczących funkcjonowania środowiska przyrodniczego i społeczno-gospodarczego oraz wzajemnych zależności w systemie przyroda – człowiek – gospodarka.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Stawianie pytań, formułowanie i weryfikacja hipotez oraz proponowanie rozwiązań problemów dotyczących środowiska geograficznego.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Kształtowanie umiejętności wieloaspektowego postrzegania przestrzeni i wyobraźni przestrzennej.",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Waloryzowanie zjawisk i procesów przyrodniczych oraz wartościowanie zachowań i działalności człowieka w środowisku geograficznym.",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "Wykorzystywanie zdobytej wiedzy i umiejętności geograficznych w analizie i ocenie przemian przestrzeni geograficznej.",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Prognozowanie przemian zachodzących w środowisku przyrodniczym i społeczno-gospodarczym.",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10.",
+          "text": "Wykorzystanie narzędzi GIS w analizie i prezentacji danych przestrzennych.",
+          "items": []
+        },
+        {
+          "code": "II.11",
+          "label": "11.",
+          "text": "Analizowanie zjawisk i współzależności zachodzących w środowisku geograficznym z wykorzystaniem różnych map ogólnogeograficznych i tematycznych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształtowanie postaw",
+      "text": "1. Rozwijanie dociekliwości poznawczej, ukierunkowanej na poszukiwanie prawdy, dobra i piękna.\n2. Kształtowanie przekonania o użyteczności edukacji geograficznej dla osobistego rozwoju człowieka oraz aktywności społecznej.\n3. Rozumienie pozautylitarnych wartości elementów środowiska geograficznego i krajobrazów.\n4. Docenianie znaczenia dóbr kultury i zasobów przyrody w życiu człowieka, rozumienie konieczności racjonalnego ich użytkowania i ochrony.\n5. Rozwijanie poczucia odpowiedzialności za stan i jakość środowiska geograficznego, kształtowanie ładu przestrzennego oraz przyszły rozwój społeczno-kulturowy i gospodarczy własnego regionu, Polski i świata.\n6. Uwrażliwianie na wartość i znaczenie cennych obiektów przyrodniczych i kulturowych, należących do dziedzictwa lokalnego, regionalnego, narodowego i ponadnarodowego.\n7. Przekonanie o potrzebie odpowiedzialnego uczestnictwa w życiu społecznym i obywatelskim na rzecz rozwoju lokalnego, regionalnego oraz Polski.\n8. Rozumienie potrzeby tworzenia równych szans w rozwoju społecznym i gospodarczym dla różnych obszarów w Polsce i na świecie oraz konieczności stosowania zasady pomocniczości.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Rozwijanie dociekliwości poznawczej, ukierunkowanej na poszukiwanie prawdy, dobra i piękna.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Kształtowanie przekonania o użyteczności edukacji geograficznej dla osobistego rozwoju człowieka oraz aktywności społecznej.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Rozumienie pozautylitarnych wartości elementów środowiska geograficznego i krajobrazów.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Docenianie znaczenia dóbr kultury i zasobów przyrody w życiu człowieka, rozumienie konieczności racjonalnego ich użytkowania i ochrony.",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Rozwijanie poczucia odpowiedzialności za stan i jakość środowiska geograficznego, kształtowanie ładu przestrzennego oraz przyszły rozwój społeczno-kulturowy i gospodarczy własnego regionu, Polski i świata.",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Uwrażliwianie na wartość i znaczenie cennych obiektów przyrodniczych i kulturowych, należących do dziedzictwa lokalnego, regionalnego, narodowego i ponadnarodowego.",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Przekonanie o potrzebie odpowiedzialnego uczestnictwa w życiu społecznym i obywatelskim na rzecz rozwoju lokalnego, regionalnego oraz Polski.",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Rozumienie potrzeby tworzenia równych szans w rozwoju społecznym i gospodarczym dla różnych obszarów w Polsce i na świecie oraz konieczności stosowania zasady pomocniczości.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Treści nauczania – wymagania szczegółowe obejmują wymagania określone dla zakresu podstawowego oraz poniższe wymagania.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Metody badań geograficznych i technologie geoinformacyjne: wywiady, badania ankietowe, analiza źródeł kartograficznych, wykorzystanie technologii informacyjno-komunikacyjnych i geoinformacyjnych do pozyskania, tworzenia zbiorów, analizy i prezentacji danych przestrzennych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "przedstawia podstawowe ilościowe i jakościowe metody badań geograficznych oraz możliwości ich wykorzystania na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie zasady tworzenia kwestionariusza ankiety oraz przeprowadzania wywiadu i opracowania wyników;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "stosuje wybrane metody kartograficzne do prezentacji cech ilościowych i jakościowych środowiska geograficznego i ich analizy z użyciem narzędzi GIS;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wykorzystuje odbiornik GPS do dokumentacji prowadzonych obserwacji;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykorzystuje technologie informacyjno-komunikacyjne i geoinformacyjne do pozyskiwania, przechowywania, przetwarzania i prezentacji informacji geograficznych;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "posługuje się mapą topograficzną w terenie;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "identyfikuje zależności przyczynowo-skutkowe, funkcjonalne i czasowe między elementami przestrzeni geograficznej, argumentuje, wnioskuje i formułuje twierdzenia o prawidłowościach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Obserwacje astronomiczne i współczesne badania Wszechświata: wysokość górowania Słońca, wyznaczanie współrzędnych geograficznych, fazy Księżyca, zaćmienia Słońca i Księżyca, osiągnięcia badawcze w eksploracji Wszechświata",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "oblicza wysokość górowania Słońca na dowolnej szerokości geograficznej w dniach równonocy i przesileń w celu wykazania zależności między nachyleniem osi Ziemi w ruchu obiegowym a dopływem energii słonecznej do jej powierzchni;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyznacza współrzędne geograficzne dowolnego punktu na powierzchni Ziemi na podstawie wysokości górowania Słońca w dniach równonocy i przesileń oraz obliczeń różnicy czasu słonecznego;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "wyjaśnia występowanie faz Księżyca, zaćmień Słońca i Księżyca oraz oddziaływanie Księżyca i Słońca na powstawanie pływów;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "prezentuje teorię heliocentryczną Mikołaja Kopernika, znaczenie współczesnych metod badań kosmicznych oraz osiągnięcia naukowców, w tym Polaków, w poznawaniu Wszechświata.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Dynamika procesów atmosferycznych: pionowa budowa atmosfery, zjawiska i procesy w atmosferze, przestrzenne zróżnicowanie elementów klimatu, strefy klimatyczne i typy klimatów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wykazuje związek między budową atmosfery a zjawiskami i procesami meteorologicznymi;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "przedstawia charakterystyczne zmiany pogody w czasie przemieszczania się frontów atmosferycznych, potrafi je interpretować oraz identyfikować zjawiska z nimi związane;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wyjaśnia na przykładach genezę wiatrów stałych, okresowych oraz lokalnych i określa ich znaczenie dla przebiegu pogody;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "przedstawia uwarunkowania cech klimatów strefowych i astrefowych;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "opisuje przebieg roczny temperatur powietrza i opadów atmosferycznych we własnym regionie oraz podaje cechy klimatu lokalnego miejsca zamieszkania;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "rozpoznaje strefę klimatyczną i typ klimatu na podstawie rocznego przebiegu temperatury powietrza i sum opadów atmosferycznych;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "dostrzega prawidłowości w rozmieszczeniu zjawisk i procesów atmosferycznych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Dynamika procesów hydrologicznych: ruchy wody morskiej, wody podziemne i źródła, ustroje rzeczne, typy jezior",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia mechanizm falowania wód morskich i upwellingu oraz wpływ mechanizmu ENSO na środowisko geograficzne;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wyróżnia rodzaje wód podziemnych oraz wyjaśnia powstawanie źródeł;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "przedstawia uwarunkowania występowania wód podziemnych oraz ich znaczenie gospodarcze;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "rozpoznaje i opisuje cechy ustrojów rzecznych na świecie, w tym ustroju rzeki płynącej najbliżej jego szkoły;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "wyjaśnia powstawanie różnych typów jezior na Ziemi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Dynamika procesów geologicznych i geomorfologicznych: najważniejsze wydarzenia w dziejach Ziemi, minerały, geneza i wykorzystanie skał, procesy rzeźbotwórcze i ich efekty (wietrzenie, erozja, transport, akumulacja, ruchy masowe), odkrywka geologiczna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozumie zasady ustalania wieku względnego i bezwzględnego skał oraz wydarzeń geologicznych;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "charakteryzuje najważniejsze wydarzenia geologiczne i przyrodnicze w dziejach Ziemi (fałdowania, transgresje i regresje morskie, zlodowacenia, rozwój świata organicznego i jego wymieranie) oraz odtwarza je na podstawie analizy przekroju geologicznego;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wyróżnia główne minerały skałotwórcze, klasyfikuje skały, przedstawia genezę skał magmowych, osadowych i przeobrażonych;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "podczas lekcji w terenie rozpoznaje rodzaje skał;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "charakteryzuje zjawiska wietrzenia fizycznego i chemicznego, krasowienia oraz opisuje produkty i formy powstałe w wyniku tych procesów;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wykazuje wpływ czynników przyrodniczych i działalności człowieka na grawitacyjne ruchy masowe i podaje sposoby zapobiegania im;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "przedstawia przykłady ograniczeń w zakresie zagospodarowania terenu wynikające z budowy geologicznej podłoża, rzeźby i grawitacyjnych ruchów masowych;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "dostrzega prawidłowości w rozmieszczeniu zjawisk i procesów geologicznych na Ziemi;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "wyjaśnia wpływ procesów geologicznych na powstanie głównych struktur tektonicznych i ukształtowanie powierzchni Ziemi na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "analizuje odkrywkę geologiczną i wnioskuje na jej podstawie o przeszłości geologicznej obszaru.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Gleby: profil glebowy, przydatność rolnicza",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "rozpoznaje typ gleby i wnioskuje o przebiegu procesu glebotwórczego na podstawie obserwacji profilu glebowego;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "ocenia przydatność rolniczą wybranych typów gleb na świecie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Współpraca i konflikty: sieć powiązań postkolonialnych, organizacje współpracy politycznej, społecznej i gospodarczej, przyczyny i skutki konfliktów zbrojnych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wykazuje wpływ dawnych systemów kolonialnych na współczesną sieć powiązań politycznych, gospodarczych i kulturowych państw;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "wyjaśnia rolę ważniejszych międzynarodowych organizacji w życiu politycznym, społecznym i gospodarczym różnych regionów świata, w tym znaczenie Unii Europejskiej w przemianach społeczno-gospodarczych państw zintegrowanych;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny współczesnych konfliktów zbrojnych w wybranych regionach świata oraz ich wpływ na zmiany granic państw, migracje ludności, struktury społeczne, gospodarkę i środowisko przyrodnicze.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Zróżnicowanie struktur społecznych i procesów urbanizacyjnych: zróżnicowanie narodowościowe, etniczne, językowe i struktura wykształcenia, zwartość socjoetniczna, fazy urbanizacji, procesy metropolizacji, typy fizjonomiczne i funkcje miast, formy zespołów miejskich",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "charakteryzuje strukturę narodowościową ludności świata i Polski oraz zróżnicowanie etniczne w wybranych regionach świata;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "analizuje zróżnicowanie językowe ludności świata oraz wyjaśnia proces upowszechniania się wybranych języków na świecie i podaje jego konsekwencje;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "analizuje zróżnicowanie struktury wykształcenia ludności na świecie i wykazuje jej związek z poziomem rozwoju społeczno-gospodarczego;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "dyskutuje na temat problemów państw o różnej strukturze etnicznej (zwartości socjoetnicznej);",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "wyróżnia fazy urbanizacji oraz charakteryzuje procesy metropolizacji;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "identyfikuje funkcje, typy fizjonomiczne miast i formy zespołów miejskich na świecie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Struktura gospodarki i tendencje rozwoju gospodarczego: klasyfikacja gospodarki, związki usług i działalności przemysłowej, zmiany w strukturze i sektorach gospodarki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "stosuje w analizach gospodarczych Polską Klasyfikację Działalności (PKD);",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "dostrzega współzależność sektorów przemysłowego i usługowego;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wykazuje wpływ procesu globalizacji i rozwoju nowych technologii na zmiany w zatrudnieniu według sektorów gospodarki oraz przemiany wewnątrzsektorowe na wybranych przykładach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Zróżnicowanie gospodarki rolnej: typy rolnictwa i główne regiony rolnicze na świecie, rolnictwo uprzemysłowione a rolnictwo ekologiczne, uprawy roślin modyfikowanych genetycznie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "charakteryzuje różne typy rolnictwa, przedstawia ich uwarunkowania oraz wyróżnia główne cechy regionów rolniczych na świecie;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "przedstawia zasady rolnictwa ekologicznego, wykazuje różnice między rolnictwem uprzemysłowionym i rolnictwem ekologicznym oraz przedstawia ich wady i zalety;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "przedstawia korzyści oraz identyfikuje problemy związane z upowszechnianiem się roślin uprawnych modyfikowanych genetycznie i wyjaśnia rozmieszczenie obszarów ich upraw.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Przemiany sektora przemysłowego i budownictwa: czynniki lokalizacji przemysłu tradycyjnego i zaawansowanych technologii, obszary koncentracji przemysłu, rola budownictwa w gospodarce",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "na wybranych przykładach wykazuje różnice między czynnikami lokalizacji przemysłu tradycyjnego i zaawansowanych technologii oraz wyjaśnia zmiany znaczenia tych czynników w procesie rozwoju cywilizacyjnego;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "wskazuje obszary koncentracji przemysłu (ważniejsze ośrodki przemysłowe, technopolie, okręgi) na świecie i w Polsce oraz wyjaśnia istotę i rolę klastrów w budowie gospodarki opartej na wiedzy;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wyjaśnia zmiany struktury przestrzennej przemysłu tradycyjnego i zaawansowanych technologii na świecie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "przedstawia rolę budownictwa w gospodarce na przykładzie wybranych państw świata i Polski;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "podaje argumenty przemawiające za potrzebą zharmonizowania stylu budownictwa z istniejącym krajobrazem przyrodniczym i kulturowym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Rola tradycyjnych i nowoczesnych usług w rozwoju społeczno-gospodarczym: transport, łączność, usługi edukacyjne, badawczo-rozwojowe, finansowe i turystyczne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "wykazuje na podstawie danych statystycznych i map tematycznych zróżnicowanie udziału poszczególnych rodzajów transportu w przewozach na świecie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "wykazuje rolę telekomunikacji w kształtowaniu społeczeństwa informacyjnego;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "identyfikuje prawidłowości dotyczące przestrzennego zróżnicowania dostępności do usług edukacyjnych oraz nakładów na prace badawczo-rozwojowe na świecie;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "wykazuje znaczenie usług finansowych w rozwoju innych sektorów gospodarki oraz wskazuje główne centra finansowe na świecie;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "wyjaśnia przyczyny i skutki społeczno-kulturowe i gospodarcze szybkiego rozwoju usług turystycznych na świecie;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "na podstawie danych statystycznych analizuje rolę usług turystycznych w rozwoju regionów świata;",
+          "items": []
+        },
+        {
+          "code": "XII.7",
+          "label": "7)",
+          "text": "analizuje mapę głównych miejsc pielgrzymkowych różnych religii na świecie i w Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Związki między elementami środowiska przyrodniczego na wybranych obszarach Polski: gór, wyżyn, nizin, pojezierzy i pobrzeży",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "przedstawia cechy rzeźby i wyjaśnia wpływ procesów wewnętrznych i zewnętrznych na ukształtowanie powierzchni głównych jednostek fizycznogeograficznych Polski;",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "porównuje środowisko przyrodnicze Tatr Zachodnich i Wysokich oraz wykazuje związki między jego elementami;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "przedstawia specyficzne cechy środowiska przyrodniczego Sudetów, Gór Świętokrzyskich i Bieszczad oraz identyfikuje przyczyny istniejących różnic;",
+          "items": []
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "przedstawia wpływ skał węglanowych i lessowych wyżyn Polski na elementy środowiska przyrodniczego;",
+          "items": []
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "wyjaśnia wpływ lądolodu na środowisko przyrodnicze pojezierzy i nizin oraz porównuje rzeźbę młodoglacjalną i staroglacjalną;",
+          "items": []
+        },
+        {
+          "code": "XIII.6",
+          "label": "6)",
+          "text": "wykazuje związki między elementami środowiska przyrodniczego Żuław Wiślanych;",
+          "items": []
+        },
+        {
+          "code": "XIII.7",
+          "label": "7)",
+          "text": "charakteryzuje zróżnicowanie rzeźby pobrzeża Bałtyku oraz porównuje cechy i wyjaśnia genezę wybrzeża niskiego i wysokiego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Zróżnicowanie krajobrazowe Polski: krajobraz wód powierzchniowych, bagienno-łąkowy, leśny, górski ponad granicą lasu, rolniczy – wiejski, podmiejski i rezydencjalny, małomiasteczkowy, wielkich miast, przemysłowy, górniczy, komunikacyjny",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "rozpoznaje na podstawie materiałów źródłowych (map, fotografii naziemnych i lotniczych, obrazów satelitarnych) rodzaj pokrycia terenu i wyróżnia główne cechy wybranych krajobrazów w Polsce: krajobraz wód powierzchniowych (np. Wielkie Jeziora Mazurskie), leśny (np. Puszcza Białowieska), bagienno-łąkowy (np. Biebrzański Park Narodowy), górski ponad granicą lasu (np. Karkonosze), rolniczy – wiejski (np. Roztocze), podmiejski i rezydencjalny (np. miejscowości podwarszawskie), małomiasteczkowy (np. Tykocin), wielkich miast (np. Poznań), przemysłowy (np. Dąbrowa Górnicza – obszar kombinatu metalurgicznego), górniczy (np. obszar kopalni Bełchatów), komunikacyjny (np. węzeł transportowy komunikacyjny Kraków – Balice);",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "podaje ważniejsze czynniki kształtujące wybrane krajobrazy;",
+          "items": []
+        },
+        {
+          "code": "XIV.3",
+          "label": "3)",
+          "text": "dokonuje oceny wartości przyrodniczych i kulturowych oraz stanu zachowania krajobrazu (harmonijny, przekształcony, zdegradowany);",
+          "items": []
+        },
+        {
+          "code": "XIV.4",
+          "label": "4)",
+          "text": "podaje przykłady działań służących zachowaniu walorów krajobrazów przyrodniczych i kulturowych oraz zapobieganiu ich degradacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Zróżnicowanie społeczno-kulturowe Polski: regiony etnograficzne, poziom życia, zachowania prokreacyjne Polaków, zalety i wady życia na wsi i w mieście, cechy miast, preferencje wyborcze, partycypacja społeczna, ubóstwo, wykluczenie i solidarność społeczna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "przedstawia zróżnicowanie etnograficzne Polski na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "porównuje poziom życia ludności (w zakresie stanu środowiska, warunków mieszkaniowych, infrastruktury komunalnej, dostępu do kultury, oświaty i ochrony zdrowia) w wybranych regionach Polski;",
+          "items": []
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "analizuje zróżnicowanie przestrzenne zachowań prokreacyjnych Polaków i wykazuje ich związek z uwarunkowaniami społeczno-kulturowymi;",
+          "items": []
+        },
+        {
+          "code": "XV.4",
+          "label": "4)",
+          "text": "dyskutuje na temat przyczyn depopulacji niektórych wsi w Polsce, zalet i wad życia na wsi i w miastach różnej wielkości oraz w wybranych regionach;",
+          "items": []
+        },
+        {
+          "code": "XV.5",
+          "label": "5)",
+          "text": "dostrzega problem gettoizacji przestrzeni miasta, jego przyczyny i konsekwencje;",
+          "items": []
+        },
+        {
+          "code": "XV.6",
+          "label": "6)",
+          "text": "identyfikuje cechy indywidualne wybranych miast w Polsce, określa, na czym polega ich genius loci;",
+          "items": []
+        },
+        {
+          "code": "XV.7",
+          "label": "7)",
+          "text": "analizuje przestrzenne zróżnicowanie preferencji wyborczych Polaków z wykorzystaniem technologii geoinformacyjnych;",
+          "items": []
+        },
+        {
+          "code": "XV.8",
+          "label": "8)",
+          "text": "dostrzega wartość partycypacji społecznej w działaniach na rzecz rozwoju lokalnego i regionalnego, w tym poprawy jakości życia;",
+          "items": []
+        },
+        {
+          "code": "XV.9",
+          "label": "9)",
+          "text": "analizuje dane dotyczące regionalnego zróżnicowania ubóstwa, formułuje i weryfikuje hipotezy dotyczące jego przyczyn, proponuje działania na rzecz ograniczania biedy i wykluczenia społecznego w Polsce oraz wykazuje znaczenie solidarności społecznej w rozwiązywaniu tego problemu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "title": "Elementy przestrzeni geograficznej i relacje między nimi we własnym regionie – analiza materiałów źródłowych, badania i obserwacje terenowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "analizuje wpływ przedsiębiorstwa przemysłowego lub usługowego na środowisko przyrodnicze, rynek pracy, jakość życia ludności i rozwój gospodarczy najbliższego otoczenia;",
+          "items": []
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "analizuje dostępność i ocenia jakość wybranych usług (np. edukacyjnych, zdrowotnych, rekreacyjnych, handlowych) w najbliższej okolicy (ulicy, dzielnicy miasta, wsi) na podstawie ankiety;",
+          "items": []
+        },
+        {
+          "code": "XVI.3",
+          "label": "3)",
+          "text": "na podstawie obserwacji oraz dostępnych materiałów źródłowych (np. miejscowego planu zagospodarowania przestrzennego, geoportalu, zdjęć satelitarnych) wyróżnia główne funkcje i dokonuje oceny zagospodarowania wybranego terenu;",
+          "items": []
+        },
+        {
+          "code": "XVI.4",
+          "label": "4)",
+          "text": "na podstawie obserwacji terenowych, współczesnych i archiwalnych map oraz fotografii prezentuje i wyjaśnia zmiany układu przestrzennego i wyglądu zabudowy wybranego terenu we własnej miejscowości;",
+          "items": []
+        },
+        {
+          "code": "XVI.5",
+          "label": "5)",
+          "text": "wyszukuje informacje na temat rewitalizacji zdegradowanych obszarów zurbanizowanych i poprzemysłowych, przedstawia jej cele oraz proponuje działania rewitalizacyjne w wybranej miejscowości własnego regionu;",
+          "items": []
+        },
+        {
+          "code": "XVI.6",
+          "label": "6)",
+          "text": "dokonuje analizy mocnych i słabych stron miejscowości zamieszkania lub dzielnicy dużego miasta oraz zagrożeń i szans jej rozwoju.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "Strefowość środowiska przyrodniczego na Ziemi: strefowość zjawisk przyrodniczych, specyfika środowiska przyrodniczego w strefach równikowej, zwrotnikowych, podzwrotnikowych, umiarkowanych i polarnych, współzależność elementów środowiska przyrodniczego, astrefowe czynniki przyrodnicze modyfikujące zjawiska strefowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "identyfikuje prawidłowości dotyczące zróżnicowania środowiska przyrodniczego na Ziemi;",
+          "items": []
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "wyjaśnia strefowe występowanie zjawisk przyrodniczych;",
+          "items": []
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "przedstawia główne cechy środowiska przyrodniczego stref od równikowej do polarnych;",
+          "items": []
+        },
+        {
+          "code": "XVII.4",
+          "label": "4)",
+          "text": "identyfikuje na przykładach współzależności elementów środowiska przyrodniczego w strefach od równikowej do polarnych;",
+          "items": []
+        },
+        {
+          "code": "XVII.5",
+          "label": "5)",
+          "text": "wyjaśnia wpływ astrefowych czynników przyrodniczych na modyfikowanie zjawisk strefowych na Ziemi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Problemy środowiskowe współczesnego świata: tropikalne cyklony, trąby powietrzne, powodzie, tsunami, erozja gleb, wulkanizm, wstrząsy sejsmiczne, powstawanie lejów krasowych, zmiany klimatu, pustynnienie, zmiany zasięgu lodowców, ograniczone zasoby wody na Ziemi, zagrożenia georóżnorodności i bioróżnorodności",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "wyjaśnia powstawanie geozagrożeń meteorologicznych i klimatycznych (tropikalne cyklony, trąby powietrzne, pustynnienie, zmiany klimatu);",
+          "items": []
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "wyjaśnia powstawanie powodzi i tsunami;",
+          "items": []
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "przedstawia genezę i skutki geologicznych zagrożeń (wulkanizm, trzęsienia ziemi, powstawanie lejów krasowych);",
+          "items": []
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "wskazuje na mapie regiony występowania geozagrożeń i podaje przykłady działań ograniczających ich skutki;",
+          "items": []
+        },
+        {
+          "code": "XVIII.5",
+          "label": "5)",
+          "text": "podaje przyrodnicze i antropogeniczne przyczyny intensywnej erozji gleb oraz prezentuje sposoby jej zapobiegania na wybranych przykładach;",
+          "items": []
+        },
+        {
+          "code": "XVIII.6",
+          "label": "6)",
+          "text": "wykorzystuje zdjęcia satelitarne i lotnicze oraz technologie geoinformacyjne do lokalizowania i określania zasięgu katastrof przyrodniczych;",
+          "items": []
+        },
+        {
+          "code": "XVIII.7",
+          "label": "7)",
+          "text": "dyskutuje na temat wpływu deforestacji i innych czynników na zmiany klimatu na Ziemi oraz proponuje działania służące ograniczaniu tych zmian;",
+          "items": []
+        },
+        {
+          "code": "XVIII.8",
+          "label": "8)",
+          "text": "wskazuje na mapach obszary współcześnie zlodzone i ocenia wpływ zmian klimatycznych na zasięg pokrywy lodowej;",
+          "items": []
+        },
+        {
+          "code": "XVIII.9",
+          "label": "9)",
+          "text": "identyfikuje przyczyny przyrodnicze i antropogeniczne ograniczonych zasobów wodnych w wybranych regionach świata i proponuje działania wspomagające racjonalne gospodarowanie wodą;",
+          "items": []
+        },
+        {
+          "code": "XVIII.10",
+          "label": "10)",
+          "text": "uzasadnia znaczenie georóżnorodności oraz bioróżnorodności i podaje przykłady działań na rzecz ich ochrony.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Uwarunkowania przyrodnicze gospodarczej działalności człowieka na przykładzie wybranych obszarów: związki rolnictwa z klimatem, ukształtowaniem powierzchni, żyznością gleb i zasobami wodnymi, związek przemysłu i struktury towarowej handlu zagranicznego z zasobami surowców mineralnych, sposoby pokonywania przez człowieka przyrodniczych ograniczeń działalności gospodarczej, zmiany znaczenia środowiska przyrodniczego w rozwoju społeczno-gospodarczym regionów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIX.1",
+          "label": "1)",
+          "text": "wykazuje związki kierunków produkcji rolnej, w tym struktury upraw i chowu zwierząt, z klimatem, ukształtowaniem powierzchni, żyznością gleb i zasobami wodnymi;",
+          "items": []
+        },
+        {
+          "code": "XIX.2",
+          "label": "2)",
+          "text": "wyjaśnia związki między występowaniem surowców mineralnych a kierunkami rozwoju przemysłu i strukturą towarową handlu zagranicznego;",
+          "items": []
+        },
+        {
+          "code": "XIX.3",
+          "label": "3)",
+          "text": "prezentuje przykłady sposobów pokonywania przyrodniczych ograniczeń działalności gospodarczej człowieka i ocenia ich zgodność z zasadami zrównoważonego rozwoju;",
+          "items": []
+        },
+        {
+          "code": "XIX.4",
+          "label": "4)",
+          "text": "przedstawia zmiany znaczenia czynników przyrodniczych w rozwoju społeczno-gospodarczym regionów w przeszłości i współcześnie oraz dyskutuje na temat ich roli w przyszłości.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XX",
+      "title": "Problemy polityczne współczesnego świata: współczesne zmiany na mapie politycznej świata, przemiany systemowe w Europie, funkcjonowanie Unii Europejskiej, przyczyny i skutki terroryzmu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XX.1",
+          "label": "1)",
+          "text": "przedstawia najnowsze zmiany na mapie politycznej świata;",
+          "items": []
+        },
+        {
+          "code": "XX.2",
+          "label": "2)",
+          "text": "przedstawia i ocenia skutki (polityczne, społeczne i gospodarcze) przemian ustrojowych i gospodarczych w Europie po 1989 r.;",
+          "items": []
+        },
+        {
+          "code": "XX.3",
+          "label": "3)",
+          "text": "dyskutuje na temat funkcjonowania Unii Europejskiej w sferach społeczno-gospodarczej oraz środowiskowej;",
+          "items": []
+        },
+        {
+          "code": "XX.4",
+          "label": "4)",
+          "text": "charakteryzuje wyzwanie dla świata, jakim jest terroryzm.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXI",
+      "title": "Wybrane problemy społeczne współczesnego świata: problemy demograficzne, skutki migracji, problemy uchodźstwa, wykorzystywanie pracy dzieci i pracowników w krajach o niskich kosztach pracy, bezrobocie, nietolerancja",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXI.1",
+          "label": "1)",
+          "text": "charakteryzuje problemy demograficzne w skali globalnej i krajowej (starzenie demograficzne, eksplozja ludnościowa, migracje, uchodźstwo), podając ich przyczyny oraz skutki;",
+          "items": []
+        },
+        {
+          "code": "XXI.2",
+          "label": "2)",
+          "text": "formułuje hipotezy dotyczące wpływu procesów starzenia się ludności na życie społeczne i gospodarkę, ze szczególnym uwzględnieniem Europy;",
+          "items": []
+        },
+        {
+          "code": "XXI.3",
+          "label": "3)",
+          "text": "wyróżnia problemy związane z migracjami (dobrowolnymi i przymusowymi) i uchodźstwem ludności w skali globalnej i krajowej oraz formułuje hipotezy odnoszące się do migracji ludności spowodowanych zmianami klimatycznymi;",
+          "items": []
+        },
+        {
+          "code": "XXI.4",
+          "label": "4)",
+          "text": "klasyfikuje migracje oraz charakteryzuje przebieg ważniejszych fal migracyjnych historycznych i współczesnych na świecie;",
+          "items": []
+        },
+        {
+          "code": "XXI.5",
+          "label": "5)",
+          "text": "przedstawia problem wykorzystywania pracy dzieci na świecie i pracowników w krajach o niskich kosztach pracy;",
+          "items": []
+        },
+        {
+          "code": "XXI.6",
+          "label": "6)",
+          "text": "analizuje przyczyny i skutki bezrobocia w regionach wysoko i słabo rozwiniętych ze szczególnym uwzględnieniem problemu bezrobocia wśród ludzi młodych;",
+          "items": []
+        },
+        {
+          "code": "XXI.7",
+          "label": "7)",
+          "text": "uzasadnia potrzebę przeciwdziałania dyskryminacji rasowej, ksenofobii i innym formom nietolerancji na świecie oraz przedstawia przykłady wpływu wykluczania grup ludności na życie społeczne i gospodarcze państw.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXII",
+      "title": "Zróżnicowanie jakości życia człowieka w wybranych regionach i krajach świata: potrzeby żywieniowe, zagrożenie życia, rozmieszczenie chorób, poczucie bezpieczeństwa, potrzeby edukacyjne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "rozumie pojęcie jakości życia człowieka, formułuje hipotezy dotyczące przyczyn jego zróżnicowania na świecie oraz przedstawia konsekwencje zróżnicowania jakości życia człowieka w różnych regionach i krajach świata;",
+          "items": []
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "na podstawie materiałów źródłowych analizuje i wyjaśnia zróżnicowanie poziomu zaspokojenia potrzeb żywieniowych, poczucia bezpieczeństwa i potrzeb edukacyjnych oraz przyczyn zagrożenia życia, w tym związanych z rozprzestrzenianiem się chorób, niskim poziomem ochrony zdrowia i degradacją środowiska na świecie;",
+          "items": []
+        },
+        {
+          "code": "XXII.3",
+          "label": "3)",
+          "text": "dokonuje oceny poczucia bezpieczeństwa mieszkańców w wybranych regionach świata na podstawie samodzielnie opracowanych kryteriów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIII",
+      "title": "Problemy gospodarcze współczesnego świata: dysproporcje w rozwoju krajów i ich skutki, wpływ korporacji transnarodowych na społeczeństwo i gospodarkę w skali lokalnej i regionalnej, problem zadłużenia krajów świata",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIII.1",
+          "label": "1)",
+          "text": "wskazuje na mapie świata najbiedniejsze i najbogatsze państwa oraz charakteryzuje ich główne problemy społeczno-gospodarcze, w tym problem zadłużenia;",
+          "items": []
+        },
+        {
+          "code": "XXIII.2",
+          "label": "2)",
+          "text": "identyfikuje przyczyny przyrodnicze, historyczne, społeczne, gospodarcze i polityczne dysproporcji rozwoju regionów świata i państw oraz przedstawia skutki tych nierówności;",
+          "items": []
+        },
+        {
+          "code": "XXIII.3",
+          "label": "3)",
+          "text": "podaje przykłady działań dążących do zmniejszania dysproporcji w rozwoju gospodarczym państw i regionów świata oraz dokonuje ich oceny;",
+          "items": []
+        },
+        {
+          "code": "XXIII.4",
+          "label": "4)",
+          "text": "ocenia wpływ korporacji transnarodowych na społeczeństwa, gospodarki i środowisko przyrodnicze państw i regionów świata.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Przedstawione treści kształcenia (wymagania szczegółowe) podzielone na 16 działów tematycznych w zakresie podstawowym oraz 23 działy w zakresie rozszerzonym, oznaczonych cyframi rzymskimi, zakładają ich realizację w klasach od pierwszej do czwartej. Proponuje się następujące założenia realizacji poszczególnych działów tematycznych w danej klasie (w nawiasie podano orientacyjną liczbę godzin, jaką należy przeznaczyć na realizację danego działu kształcenia): Klasa Zakres podstawowy Zakres rozszerzony I Działy I–VI (łącznie 26 godz.), Działy I–VI (łącznie 26 godz.), w tym: dział I w tym: dział I – 4 godz., II – 3 – 4 godz., II – 4 godz., III – 4 godz., IV – 4 godz., III – 6 godz., IV – 4 godz., godz., V – 8 godz., VI – 2 godz. V – 6 godz., VI – 3 godz. II Działy VII–XIII (łącznie 52 Działy VII–XII (łącznie 26 godz.), w tym: godz.), w tym: dział VII – 7 dział VII – 3 godz., VIII – 6 godz., IX – 3 godz., VIII – 13 godz., IX – 5 godz., X – 3 godz., XI – 5 godz., XII – 6 godz. godz., X – 5 godz., XI – 7 godz., XII – 5 godz., XIII – 10 godz. III Działy XIV–XVI (łącznie 26 Działy XIII–XVI (łącznie 52 godz.), w tym: godz.), w tym: dział XIV – 12 dział XIII – 8 godz., XIV – 14 godz., XV – 10 godz., XV – 12 godz., XVI – 2 godz., XVI – 20 godz. godz. IV Liceum ogólnokształcące: działy XVII– XXIII (łącznie 40 godz.), w tym: dział XVII\n– 4 godz., XVIII – 9 godz., XIX – 4 godz., XX\n– 5 godz., XXI – 7 godz., XXII – 6 godz.,\n– XXIII – 5 godz.\nTechnikum: działy XVII–XX (łącznie 22 godz.), w tym: dział XVII – 4 godz., XVIII – 9 godz., XIX – 4 godz., XX – 5 godz. V (tylko Technikum: działy XXI–XXIII (łącznie 18 technikum) – godz.), w tym: dział XXI – 7 godz., XXII – 6 godz., XXIII – 5 godz.\nPrzypisana liczba godzin stanowi 80 % ogólnej liczby godzin w danej klasie – przeznaczenie pozostałych 20 % godzin pozostawiono do decyzji nauczyciela.\nZasadnicza część podstawy programowej w zakresie przedmiotu geografia zawiera zarówno treści nauczania, jak i związane z nimi wymagania szczegółowe. Bardzo istotne jest ich właściwe odczytywanie. Wyartykułowane treści wskazują dość szeroko na zagadnienia, których dotyczyć może materiał realizowany podczas lekcji. Takie rozwiązanie daje nauczycielowi pewną swobodę w doborze szczegółowych treści lekcji. Natomiast wymienione pod treściami, powiązane z nimi wymaganie szczegółowe należy traktować jako efekt, do osiągnięcia którego powinien czuć się zobowiązany uczeń, a do jego realizacji – nauczyciel. Należy podkreślić, że dobór treści wymagań szczegółowych sprzyja kształtowaniu postaw opisanych w wymaganiach ogólnych, które wskazują konieczność systematycznych działań nauczyciela, np. jeśli treść wymagania ogólnego brzmi „rozwijanie poczucia odpowiedzialności za stan i jakość środowiska geograficznego, kształtowanie ładu przestrzennego oraz przyszły rozwój społeczno-kulturowy i gospodarczy własnego regionu, Polski i świata”, to podczas realizacji odpowiednich wymagań szczegółowych należy eksponować znaczenie nie tylko działań organizacji międzynarodowych i rządów państw w celu ograniczenia zmian klimatycznych czy zachowania georóżnorodności i bioróżnorodności, ale również odpowiedzialność poszczególnych osób za przyszły stan środowiska geograficznego naszej planety. Celem działań nauczyciela w zakresie kształtowania postaw powinno być wdrożenie odpowiednich zasad postępowania w życiu codziennym, a następnie podejmowanie przez uczniów samodzielnych działań w tym zakresie. Należy zwrócić uwagę, że wymagania dotyczące zakresu rozszerzonego są realizowane łącznie z wymaganiami zakresu podstawowego, dlatego zasadne jest uzupełnianie treści i wymagań danego działu z zakresu podstawowego (z lewej strony tabeli) treściami i wymaganiami odpowiednich działów zakresu rozszerzonego, szczególnie w I i II klasie. Na dobór treści i wymagań w podstawie programowej w zakresie przedmiotu geografia wpłynęły przyjęte założenia edukacji geograficznej. Podstawowym założeniem formy jej zapisu są treści stanowiące elementy poznania oraz przyporządkowane im najważniejsze umiejętności w takim ujęciu, aby tworzyły spójną strukturę wiedzy geograficznej. Przyjęto podział treści w zależności od ich zakresu i szczegółowości na zakres podstawowy i rozszerzony.\nW zakresie podstawowym ważną rolę przypisuje się źródłom informacji geograficznej, które odpowiednio wykorzystywane pozwalają uczniom na kształtowanie umiejętności poszukiwania wiadomości o zjawiskach, procesach i obiektach geograficznych w różnych skalach: globalnej, regionalnej, krajowej i lokalnej. Natomiast wiele zapisów wymagań w połączeniu ze stosowaniem technologii geoinformacyjnych umożliwia przetwarzanie pozyskanych z różnych źródeł informacji danych statystycznych i przestrzennych. Umiejętności znajdowania informacji oraz jej przetwarzania są podstawą rozwoju osobistego ucznia. Należy podkreślić, że wszystkie przewidziane w tym dziale wymagania dotyczące źródeł i metod pozyskiwania oraz prezentowania danych będą poznawane w toku całego procesu kształcenia. W zakresie rozszerzonym przedstawiono zagadnienia geografii fizycznej w ujęciu problemowym. Analizując zjawiska i procesy przyrodnicze, należy podkreślać ich dynamiczny przebieg w środowisku oraz zachodzące następstwa zarówno wewnątrz, jak i na powierzchni Ziemi. Szczególnie ważne są czynniki rzeźbotwórcze, których obecność i przebieg nadal wpływa na kształtowanie się różnorodnych form oraz krajobrazów. W zakresie podstawowym szczególną rolę odgrywa dział obejmujący wymagania związane z konfliktami interesów w relacjach dwustronnych człowiek – środowisko geograficzne, gdzie integruje się wiedzę zdobytą w trakcie realizacji wcześniejszych działów w klasie I i II. W zakresie rozszerzonym treści kształcenia i wymagania odnoszą się do fundamentalnych przemian w gospodarce światowej i poszczególnych sektorach, określanych jako „megatrendy” w gospodarce światowej. Warto w tym miejscu podkreślić istotę stosowania Polskiej Klasyfikacji Działalności, gdyż dostępne dane, nie tylko dla przemysłu, ale także rolnictwa i usług, są prezentowane głównie w tej klasyfikacji (najczęściej na poziomie sekcji i działów). Na podkreślenie zasługuje fakt, że dział odnoszący się do przemysłu obejmuje także budownictwo, gdyż sektor ten ma duże znaczenie w przyspieszaniu rozwoju innych działów gospodarki, a realizacja inwestycji budowlanych często stanowi konflikt w odniesieniu do środowiska geograficznego. W klasie drugiej wprowadza się nowe treści, wynikające z dynamicznie zmieniającej się sytuacji społeczno-gospodarczej, np. związane z kształtowaniem społeczeństwa informacyjnego, budową gospodarki opartej na wiedzy, procesami reindustrializacji, starzeniem się społeczeństw, rozszerzającymi się procesami migracji, w tym problematyką uchodźstwa związanego z narastającymi konfliktami w wielu regionach świata. W ten sposób zmierza się do lepszego zrozumienia przez uczniów współczesnego świata i własnej oceny oraz interpretacji tych zjawisk i zdarzeń podawanych przez środki masowego przekazu.\nW zakresie rozszerzonym w tej klasie, oprócz wymagań dotyczących związków między elementami środowiska przyrodniczego na wybranych obszarach Polski, dobranych według kryterium morfologicznego, przewidziano wymagania, które odnoszą się do zróżnicowania krajobrazowego Polski, zróżnicowania społeczno-kulturowego Polski, oraz dział XVI dotyczący relacji między elementami środowiska geograficznego we własnym regionie. Do decyzji nauczyciela pozostawia się zakres wymagań szczegółowych z tego działu przewidziany do realizacji w terenie, a także dobór odpowiednich obszarów (własny region lub jego fragment, analiza porównawcza przykładów z własnego regionu i z innego regionu, „mała ojczyzna”). Identyfikacji cech różnych typów i form krajobrazu geograficznego powinno towarzyszyć wartościowanie krajobrazu dokonywane przy poznawaniu zarówno krajobrazów reprezentujących harmonię i ład przestrzenny, jak i różnych form jego degradacji (dewastacji), nieładu, chaosu. W tworzeniu adekwatnych do rzeczywistości wyobrażeń krajobrazów bardzo pomocne mogą być nie tylko aktualnie powszechnie dostępne zdjęcia lotnicze i satelitarne, ale również skłaniające do refleksji fotografie naziemne tych krajobrazów, oddające ich piękno, harmonię (np. wyżynno-lessowy krajobraz rolniczy), także poetyckie i literackie ich opisy. Dział dotyczący zróżnicowania społeczno-kulturowego Polski powinien służyć m.in. uwrażliwieniu ucznia na problemy społeczne, związane z istnieniem różnic w poziomie życia, regionalnym i lokalnym zróżnicowaniem dostępu do różnego rodzaju dóbr, powstawaniem obszarów biedy, wykluczeniem społecznym. Niezwykle ważne jest przy tym wykorzystanie treści z zakresu geografii społecznej do kształtowania postaw i realizacji celów wychowawczych takich jak: ukazanie znaczenia solidarności społecznej, potrzeby zaangażowania, partycypacji społecznej oraz przyjmowania postaw obywatelskich. Obszerny dział poświęcony poznawaniu relacji między elementami środowiska geograficznego we własnym regionie pozwala, poprzez stosowanie metody projektu, na propedeutykę wybranych metod badań geograficznych, bardziej zaawansowany zakres obserwacji terenowych, kształtowanie umiejętności samodzielnego gromadzenia, przetwarzania, prezentacji oraz analizy wyników badań, a także dokonywania wartościowania stanu środowiska oraz prognozowania zmian.\nDziały realizowane w ostatnim okresie kształcenia zajmują miejsce szczególne w kształceniu geograficznym ze względu na większą dojrzałość młodzieży w percepcji otaczającego świata i konieczność przygotowywania się do egzaminu maturalnego z geografii. Na tym etapie kształcenia uczniowie wykorzystują wiadomości i umiejętności zdobyte na niższych etapach edukacji, dlatego głównymi metodami kształcenia powinny być metody aktywizujące, praca samodzielna i grupowa ze szczególnym uwzględnieniem dyskusji uczniów. W dziale XVII uczeń powinien wykazać się umiejętnością kompleksowego patrzenia na system przyrodniczy Ziemi i jego elementy, które w młodszych klasach poznawał podczas analizy poszczególnych stref przyrodniczych Ziemi. Główne znaczenie mają tu umiejętności dotyczące identyfikowania współzależności między elementami środowiska przyrodniczego, prawidłowości w jego zróżnicowaniu w poszczególnych strefach szerokościowych oraz wyjaśnianie zachodzących w nich zjawisk i procesów. Treści działu XVIII, odwołując się do geozagrożeń, wskazują na potęgę zjawisk przyrody, ich mechanizmy oraz problemy związane z oddziaływaniem tych zjawisk na życie i gospodarkę człowieka. Uczniowie rozpatrują tu także znaczenie georóżnorodności dla zachowania równowagi, walorów i dziedzictwa środowiska przyrodniczego Ziemi oraz proponują sposoby jej zachowania. Działy XX, XXI i XXIII dotyczące wybranych zagadnień politycznych, społecznych i gospodarczych współczesnego świata zapisano w ujęciu problemowym. Takie ujęcie treści wymaga dostrzegania powiązań w środowisku geograficznym, przeprowadzania analiz porównawczych, tworzenia propozycji działań i zajmowania stanowiska wobec trudnych problemów istniejących we współczesnym świecie oraz proponowania własnych rozwiązań tych problemów. Konieczne jest zwrócenie uwagi na kształcenie umiejętności argumentacji i wieloaspektowego spojrzenia na realizowane zagadnienia przygotowujące do uczestnictwa w życiu społecznym i dokonywania krytycznej oraz odpowiedzialnej oceny rzeczywistości. W realizacji treści tych działów konieczne jest odwoływanie się do przykładów aktualnych problemów świata dowodzących kierunków przemian i współczesnych trendów w rozwoju świata. W szerokim zakresie ujęto zagadnienia odnoszące się do zróżnicowania jakości życia i poziomu zaspokojenia potrzeb człowieka na świecie z punktu widzenia potrzeb biologicznych, zdrowotnych, społecznych i politycznych (dział XXII). Ważne, aby w realizacji treści programowych uwzględnić samodzielną pracę ucznia, a na lekcjach koncentrować się na kształtowaniu umiejętności złożonych, w tym umiejętności operacyjnego posługiwania się wiedzą, dostrzegania współzależności i prawidłowości, wyjaśniania zjawisk i procesów oraz argumentowania. Umiejętności te świadczą o osiągnięciu dojrzałości w postrzeganiu świata, umiejętności dostrzegania jego problemów i potrzeb, a takie sprawdzane są w zadaniach maturalnych z geografii. W związku z tym, że geografia jest nauką wieloobszarową: przyrodniczą, społeczno-ekonomiczną oraz humanistyczną, uwzględniono różne podejścia oraz sposoby opisywania i wyjaśniania środowiska geograficznego. Z jednej strony szereg zagadnień ujęto w powszechnie uznany, tradycyjny sposób, który uwzględnia charakterystyczne dla przyrodoznawstwa wnioskowanie przyczynowo-skutkowe i wyjaśnienie zjawisk oraz procesów przyrodniczych na drodze hipotetyczno-dedukcyjnej. Z drugiej strony natomiast do wyjaśnienia części zjawisk i procesów społeczno-ekonomicznych i kulturowych niezbędne są ujęcia jakościowe oraz rozumienie w znaczeniu przyjętym w metodologii humanistycznej z odwoływaniem się do samego człowieka – jego istoty i podmiotowości. Podmiotowość ta warunkuje różnorodne motywy podejmowanych decyzji i działań oraz wpływa na zachowania społeczne. W rozumieniu motywów postępowania człowieka nie wystarczają często racjonalne, czysto logiczne przesłanki, ale czasem konieczny jest oparty na empatii wgląd w świat wyznawanych przez człowieka wartości, doświadczeń kulturowych, emocji. Do takich wymagań programowych, które odwołują się w swoim wyjaśnieniu do podmiotowości człowieka i humanistycznych ujęć w jego relacji ze środowiskiem geograficznym należy m.in.: kulturowa interpretacja postrzegania przestrzeni, diagnozowanie etycznego wymiaru życia człowieka, wartościująca, wieloaspektowa ocena miejsca życia, próba rozpoznania indywidualności cech miast i wyjaśnienia zróżnicowania więzi mieszkańców z nimi, ocena poziomu zaspokojenia potrzeb ludzi w wybranych regionach świata, dostrzeganie różnorakich wartości krajobrazu, pozautylitarne postrzeganie środowiska geograficznego. Tak np. zrozumienie, dlaczego w niektórych miastach, przy ujemnym przyroście naturalnym, wzrasta liczba mieszkańców, wymaga sięgnięcia nie tylko po „twarde”, ekonomiczne powody, ale również zauważenia tzw. genius loci (ducha miejsca), czyli szczególnej atmosfery, aury, prestiżu i istnienia miejsc w mieście, które prowadzą do zakorzenienia mieszkańców i wzmocnienia ich więzi z miastem. Ważną rolę w procesie kształcenia geograficznego odgrywają mapy, które są zarówno podstawową pomocą naukową, jak i dydaktyczną. Uczeń musi mieć możliwość wykorzystania różnych typów map ogólnogeograficznych i tematycznych. Zakłada się, że mapa powinna być stosowana na każdej lekcji i wykorzystywana nie tylko do lokalizowania obiektów czy zjawisk, ale przede wszystkim do prowadzenia analiz środowiska geograficznego. Mapa w kształceniu geograficznym jest najważniejszym narzędziem służącym na lekcji geografii zarówno do prezentacji informacji przestrzennych o rzeczywistości, jak i do pozyskiwania oraz interpretacji różnorodnych informacji. Mapa z punktu widzenia danego celu kształcenia geograficznego powinna być wykorzystywana wieloaspektowo – w pracy na lekcji i na zajęciach terenowych, do prezentacji rozmieszczenia zjawisk geograficznych a także, poprzez mapy tematyczne, do prezentacji właściwości zjawisk i procesów, identyfikowania współzależności i zmian w czasie. Doskonalenie umiejętności czytania, analizowania i interpretowania treści mapy powinno odbywać się w całym cyklu kształcenia, a praca z mapą powinna być obowiązującą metodą realizacji celów kształcenia. Uczeń powinien mieć możliwość wykonywania ćwiczeń z wykorzystaniem mapy topograficznej. Realizację celów poznawczych umożliwiają także stosowane fotografie, zdjęcia satelitarne, dane liczbowe, wykresy oraz inne, różnorodne formy graficznej i kartograficznej prezentacji danych.\nPodstawowymi metodami badawczymi umożliwiającymi uczniowi poznawanie środowiska geograficznego są obserwacje bezpośrednie i pomiary. Szczególną rolę odgrywają zajęcia w terenie, które zostały zaproponowane zarówno w ramach wymagań zakresu podstawowego, jak i w znacznie większym wymiarze – zakresu rozszerzonego. Zakres tych zajęć nie powinien być ograniczony do wymagań szczegółowych, w których zamieszczono informację o konieczności ich przeprowadzenia w terenie. Ich obecność służy konstruowaniu wiedzy ucznia w procesie bezpośredniego poznawania rzeczywistości. Dlatego też szkoła powinna zapewnić warunki do bezpiecznego prowadzenia przez uczniów prac badawczych oraz obserwacji terenowych. Główną ideą prowadzenia obserwacji i badań terenowych jest kształtowanie u uczniów nawyku obserwowania środowiska geograficznego, ukazywanie ogromnych możliwości wykorzystania wyników tych obserwacji w rozumieniu zjawisk i procesów zachodzących w środowisku, w którym uczeń żyje. Prowadzić to powinno również do zmiany myślenia o geografii – traktowania jej nie jako wiedzy teoretyczno-abstrakcyjnej, ale dotyczącej bezpośrednio obserwowanych zjawisk, jako wiedzy przydatnej w życiu codziennym. Zarówno z dydaktycznego punktu widzenia, jak i użyteczności wiedzy geograficznej jest zatem bardzo wskazane jak najczęstsze odwoływanie się do doświadczeń i obserwacji bezpośrednich uczniów. To porównywanie i odwoływanie się do wiedzy geograficznej o miejscu zamieszkania ma szczególne znaczenie przy poznawaniu zagadnień dotyczących całego świata lub odległych regionów i jest możliwe przy poznawaniu takich zagadnień, jak: klimat (lokalny, mikroklimat), zasoby wodne, ustrój rzeki, użytkowanie zasobów przyrody, procesy erozji, denudacji, akumulacji, proces glebotwórczy, procesy osadnicze, demograficzne, zmiany społeczne, kulturowe. Podczas zajęć terenowych w zakresie rozszerzonym przygotowuje się ucznia do stosowania takich metod badawczych, jak: wywiady, badania ankietowe, analiza kartograficzna oraz wykorzystania technologii informacyjno-komunikacyjnych i geoinformacyjnych do pozyskiwania, a także tworzenia zbiorów danych przestrzennych, ich analizy i prezentacji. Dotyczy to szczególnie badań terenowych prowadzonych przez uczniów w klasie trzeciej. Obejmują one prowadzenie obserwacji, dokumentowanie ich wyników, prowadzenie wywiadów i badań z wykorzystaniem kwestionariusza ankiety, gromadzenie materiałów źródłowych. Zajęcia te mają na celu odkrywanie przez uczniów relacji zachodzących między elementami najbliższej przestrzeni geograficznej, a następnie określanie znaczenia i wpływu tych relacji na najbliższe otoczenie. Zadaniem nauczyciela jest przygotowanie uczniów do posługiwania się prostymi metodami i narzędziami badań w terenie oraz wspomaganie ich w samodzielnej lub grupowej pracy. Aktywność ta pozwoli uczniom dostrzec na przykładzie najbliższego otoczenia nie tylko powiązania zachodzące w środowisku geograficznym, ale również rozpoznać problemy związane z racjonalnym jego zagospodarowaniem i użytkowaniem oraz przygotować się do świadomego udziału w ich rozwiązywaniu. W zajęciach tych bardzo istotna jest końcowa faza badań polegająca na graficznej, opisowej lub werbalnej prezentacji wyników dokonanych obserwacji, ich interpretacji, rzetelnej ocenie ich jakości i możliwości wykorzystania. Szczególną rolę przypisuje się w zakresie ponadpodstawowym wykorzystaniu w poznawaniu świata i wykrywaniu złożonych problemów środowiska geograficznego technologii geoinformacyjnych (w tym GIS). Zakres tych zajęć nie powinien być ograniczony do wymagań szczegółowych, w których zamieszczono informację o konieczności zastosowania technologii geoinformacyjnych. Stosowanie technologii geoinformacyjnych i aplikacji GIS czyni z geografii nowoczesną dyscyplinę oraz zdecydowanie rozszerza możliwości sfery poznawczej ucznia. Umiejętnościami rozwijanymi przez stosowanie technologii geoinformacyjnych są:\n1) wyszukiwanie wybranych lokalizacji na mapie;\n2) wyszukiwanie danych i informacji w geoportalach;\n3) pobieranie informacji i dokumentów z różnych źródeł;\n4) obsługa narzędzi mapy (nawigacja po mapie);\n5) analiza zdjęć lotniczych i satelitarnych i wnioskowanie na ich podstawie;\n6) ocena aktualności i wiarygodności danych;\n7) wykorzystywanie aplikacji z zasobów Internetu;\n8) określanie prawidłowości lub przypadkowości w rozmieszczeniu zjawisk w przestrzeni geograficznej – określanie powiązań i współwystępowania w przestrzeni;\n9) wykorzystanie uzyskanych informacji oraz danych do prezentacji multimedialnej.\nWykorzystanie walorów edukacyjno-wychowawczych geografii i realizacja zakładanych osiągnięć ucznia może zachodzić tylko w warunkach aktywnego i świadomego konstruowania wiedzy przez ucznia, a nie wyłącznej transmisji wiedzy od nauczyciela do ucznia. Realizacja celów kształcenia geograficznego powinna odbywać się poprzez:\n1) stosowanie metod umożliwiających kształtowanie umiejętności obserwacji zjawisk, procesów przyrodniczych i antropogenicznych podczas zajęć w terenie;\n2) traktowanie mapy jako podstawowego źródła informacji oraz pomocy służącej kształtowaniu umiejętności myślenia geograficznego;\n3) wykorzystanie technologii informacyjno-komunikacyjnych i geoinformacyjnych do pozyskiwania, gromadzenia, analizy i prezentacji informacji o środowisku geograficznym i działalności człowieka;\n4) stosowanie metody projektu w celu stworzenia warunków do podejmowania przez uczniów badań terenowych oraz konfrontowania informacji pozyskanych z różnych źródeł wiedzy geograficznej z samodzielnie zgromadzonymi danymi;\n5) organizowanie debat, seminariów, konkursów, wystaw fotograficznych, opracowywanie przewodników, posterów, folderów, portfolio, w tym z wykorzystaniem środków informatycznych i nowoczesnych technik multimedialnych;\n6) stosowanie w większym zakresie strategii kształcenia wyprzedzającego polegającej na wcześniejszym przygotowywaniu się uczniów do lekcji, poprzez zbieranie informacji z różnych źródeł, wykonywanie zadań oraz samodzielne uczenie się przed lekcją z wykorzystaniem m.in. odpowiednich aplikacji komputerowych, zasobów Internetu;\n7) wprowadzenie takich metod i środków oraz wykorzystanie ośrodków i centrów edukacji, które stwarzają warunki do dostrzegania piękna otaczającego świata w różnych jego aspektach, sprzyjających kontemplacji wartości przyrody i obiektów dziedzictwa kulturowego;\n8) stosowanie w jak największym zakresie pracy w grupach stwarzającej warunki do kształtowania umiejętności komunikacji, współpracy, odpowiedzialności.\nIstotne jest odejście od metod podających i przejście do kształcenia poszukującego. Najbardziej kształcącymi metodami nauczania są te, które aktywizują ucznia, umożliwiając mu konstruowanie wiedzy poprzez samodzielne obserwowanie, analizowanie, porównywanie, wnioskowanie, ocenianie, projektowanie i podejmowanie działań sprzyjających rozwiązywaniu problemów. Ważne jest stosowanie różnego rodzaju form ćwiczeniowych (praca z mapą, ilustracjami, tekstem źródłowym), metod aktywizujących (m.in. graficznego zapisu, drzew decyzyjnych, metody problemowej, dyskusji, JIGSAW, analizy SWOT) oraz metod waloryzacyjnych, w tym eksponujących.\nPodstawową zasadą doboru środków dydaktycznych i metod powinno być systematyczne korzystanie z atlasu, ściennych map geograficznych oraz zasobów kartograficznych Internetu. W nauczaniu i uczeniu się geografii ważne jest stosowanie metody studiów przykładowych stanowiących szczegółową analizę właściwie dobranego przykładu regionu, jednostki administracyjnej, miasta, wsi lub innych obiektów geograficznych, dobrze reprezentującego typowe cechy, zjawiska, procesy i relacje przyroda – człowiek. Ważne miejsce w kształceniu geograficznym zajmuje zaznajomienie uczniów z edukacyjnymi programami komputerowymi oraz ich zastosowaniem.\nW realizacji treści geograficznych istotna jest korelacja z innymi przedmiotami, w tym z przedmiotami przyrodniczymi:\n1) fizyką, np. w zakresie astronomicznych podstaw geografii, następstw ruchów Ziemi, oddziaływania grawitacyjnego Słońca i Księżyca, procesów i zjawisk zachodzących w atmosferze, mechanizmów ruchu wody morskiej, procesów wewnętrznych Ziemi czy ruchów masowych;\n2) matematyką w zakresie obliczeń matematyczno-geograficznych;\n3) chemią, m.in. w zakresie procesów wietrzenia, składu chemicznego skał, procesów glebotwórczych i procesów zachodzących w atmosferze, takich jak: tworzenie się ozonu, powstawanie smogu fotochemicznego;\n4) biologią w zakresie biosfery, m.in.: zrównoważonego funkcjonowania ekosystemów lądowych i morskich, różnorodności biologicznej.\nTreści realizowane z zakresu geografii społeczno-gospodarczej i politycznej powinny być skorelowane z wiedzą z zakresu historii i społeczeństwa, a z zakresu geografii gospodarczej – z przedmiotem biznes i zarządzanie, zwłaszcza w odniesieniu do zagadnień makroekonomicznych i funkcjonowania gospodarki Polski.\nW celu realizacji niektórych wymagań konieczna jest współpraca z nauczycielem informatyki, dostęp do pracowni informatycznej oraz nowoczesnych narzędzi, zasobów i rozwiązań wspierających. Dotyczy to zwłaszcza wykorzystania narzędzi GIS i narzędzi graficznych do przetwarzania informacji statystycznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik.",
+    "includesBasicScope": true
+  }
+}

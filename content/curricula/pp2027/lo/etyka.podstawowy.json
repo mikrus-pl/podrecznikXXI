@@ -1,0 +1,536 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "etyka",
+  "subjectName": "Etyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-etyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Etyka.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Kształtowanie refleksyjności przez namysł nad problemami moralnymi z wykorzystaniem aparatu pojęciowego etyki",
+      "text": "Kształtowanie refleksyjności przez namysł nad problemami moralnymi z wykorzystaniem aparatu pojęciowego etyki."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie zdolności rozpoznawania, rozumienia i internalizacji wartości",
+      "text": "Rozwijanie zdolności rozpoznawania, rozumienia i internalizacji wartości."
+    },
+    {
+      "code": "3",
+      "title": "Kształtowanie postawy dialogiczności",
+      "text": "Kształtowanie postawy dialogiczności."
+    },
+    {
+      "code": "4",
+      "title": "Pogłębianie namysłu nad sprawiedliwością oraz wzmacnianie wrażliwości na przejawy dyskryminacji i wykluczenia",
+      "text": "Pogłębianie namysłu nad sprawiedliwością oraz wzmacnianie wrażliwości na przejawy dyskryminacji i wykluczenia."
+    },
+    {
+      "code": "5",
+      "title": "Rozwijanie sprawczości i odpowiedzialności moralnej",
+      "text": "Rozwijanie sprawczości i odpowiedzialności moralnej."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie postaw szacunku i troski o siebie, inne osoby, żywe istoty oraz środowisko przyrodnicze",
+      "text": "Rozwijanie postaw szacunku i troski o siebie, inne osoby, żywe istoty oraz środowisko przyrodnicze."
+    },
+    {
+      "code": "7",
+      "title": "Rozwijanie kompetencji poznawczych i językowych istotnych w refleksji moralnej",
+      "text": "Rozwijanie kompetencji poznawczych i językowych istotnych w refleksji moralnej."
+    },
+    {
+      "code": "8",
+      "title": "Wspieranie kształtowania własnej tożsamości i rozwoju moralnego",
+      "text": "Wspieranie kształtowania własnej tożsamości i rozwoju moralnego."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W poszczególnych działach przewidziano wymagania do wyboru, które nauczyciel wybiera do realizacji z klasą. Wybiera przynajmniej jedno wymaganie w ramach danego działu.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Przybornik etyki",
+      "intro": "Pytanie wiodące: Po co oraz jak myśleć i rozmawiać o dobru i złu?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "charakteryzuje, czym jest etyka, oraz analizuje i wyjaśnia relacje między etyką, filozofią, moralnością, obyczajami, prawem i religią;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dyskutuje o roli etyki w życiu człowieka oraz relacjach między moralnością, szczęściem i sensem życia;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje i stosuje pojęcia dotyczące wartości i postaw etycznych;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "analizuje i ocenia działania lub postawy pod względem moralnym, stosując następujące terminy: podmiot działania, adresat działania, działanie nakazane, działanie zakazane, działanie dozwolone, działanie chwalebne, prawo moralne, obowiązek moralny, intencja, cnota moralna, wada moralna, charakter moralny, konsekwencje, dylemat moralny, konflikt moralny, wina moralna, empatia, współczucie, godność osoby;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozważa zagadnienie kryteriów oceny moralnej oraz stosuje następujące z nich do oceny działań: „złotą regułę”, zasadę użyteczności, imperatyw kategoryczny, zasadę naśladowania wzoru etycznego, Dekalog, zasadę miłości bliźniego, zasadę niekrzywdzenia;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "w wypowiedziach dotyczących refleksji moralnej korzysta z podstawowych modeli refleksji etycznej opartych na pojęciach obowiązku, konsekwencji i cnoty;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "rozpoznaje i analizuje problemy moralne, w tym konflikty i dylematy moralne, oraz proponuje sposoby ich rozwiązania;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "charakteryzuje postawę dialogiczności i podczas dyskusji tworzy warunki sprzyjające prowadzeniu dialogu;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "rozważa problematykę odpowiedzialności i winy moralnej w kontekście życia osobistego, życia społecznego, etyki środowiskowej oraz globalnych problemów społecznych;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "stosuje reguły efektywnej komunikacji: regułę akceptacji rozmówcy, regułę aktywnego i życzliwego słuchania, regułę odpowiedzialności za wypowiadane słowa;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "podczas tworzenia wypowiedzi wykorzystuje umiejętności logiczno-językowe: wyjaśnianie terminów, formułowanie pytań, formułowanie stanowiska i jego uzasadnianie;"
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "w wypowiedzi argumentacyjnej wskazuje tezę i odróżnia ją od argumentów i kontrargumentów, ocenia argumenty pod kątem poprawności i mocy perswazyjnej;"
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "rozpoznaje wybrane błędy poznawcze i logiczno-językowe w wypowiedziach dotyczących zagadnień etycznych."
+        },
+        {
+          "code": "I.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "I.G1.1",
+              "label": "1)",
+              "text": "rozważa spór między relatywizmem a obiektywizmem etycznym i zajmuje w tym sporze stanowisko;"
+            },
+            {
+              "code": "I.G1.2",
+              "label": "2)",
+              "text": "w wypowiedziach dotyczących refleksji moralnej wykorzystuje pojęcia i twierdzenia charakterystyczne dla wybranych koncepcji etycznych, w szczególności: intelektualizmu etycznego, klasycznej etyki cnoty, tomizmu, deontologii kantowskiej, utylitaryzmu, koncepcji opiekuna spolegliwego;"
+            },
+            {
+              "code": "I.G1.3",
+              "label": "3)",
+              "text": "charakteryzuje wybrane filozoficzne koncepcje człowieka oraz wyjaśnia zależności między rozstrzygnięciami antropologicznymi a etycznymi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Etyka życia osobistego",
+      "intro": "Pytanie wiodące: Jak żyć dobrze i szczęśliwie?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozważa wybrane problemy życia osobistego dotyczące: sensu życia, hierarchii wartości, postępowania zgodnego z sumieniem oraz wyboru celów życiowych;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozważa zagadnienia związane z rozwojem osobistym: kształtowaniem tożsamości, rozwojem charakteru oraz rozwijaniem umiejętności i zainteresowań;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozważa rolę komunikacji, asertywności, wzajemnej troski, zaufania i szacunku w budowaniu relacji interpersonalnych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "rozważa rolę przyjaźni, miłości i bliskości w życiu osobistym;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "rozważa moralne aspekty ludzkiej seksualności, uwzględniając odpowiedzialność, znaczenie świadomej i dobrowolnej zgody oraz poszanowanie własnych i cudzych granic;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "dyskutuje nad znaczeniem wolności, odpowiedzialności moralnej i autonomii w podejmowaniu decyzji dotyczących własnego życia oraz nad zagrożeniami związanymi z konformizmem i presją społeczną;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "dyskutuje nad znaczeniem cierpienia, przemijania, śmierci i innych doświadczeń granicznych w życiu człowieka;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "rozważa znaczenie empatii i współczucia w relacjach interpersonalnych;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "analizuje wpływ mediów społecznościowych, przekazów internetowych i kultury popularnej na postrzeganie siebie, własnego ciała, relacji interpersonalnych, wartościowania różnych osób oraz podejmowane wybory."
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "dyskutuje na temat związku między rozwojem moralnym człowieka a dojrzałością intelektualną i emocjonalną oraz wykorzystuje modele rozwoju moralnego Lawrence’a Kohlberga i Carol Gilligan w analizie przekonań i działań człowieka;"
+            },
+            {
+              "code": "II.G1.2",
+              "label": "2)",
+              "text": "rozważa wybrane filozoficzne i psychologiczne koncepcje szczęścia, uwzględniając znaczenie cnót, przyjemności i samodoskonalenia;"
+            },
+            {
+              "code": "II.G1.3",
+              "label": "3)",
+              "text": "rozważa skutki postaw egoizmu, egotyzmu i egocentryzmu dla życia osobistego i społecznego;"
+            },
+            {
+              "code": "II.G1.4",
+              "label": "4)",
+              "text": "dyskutuje o ocenie moralnej dotyczącej popełniania błędów oraz roli wybaczania w życiu osobistym i społecznym;"
+            },
+            {
+              "code": "II.G1.5",
+              "label": "5)",
+              "text": "rozważa koncepcję radykalnej wolności i złej wiary Jeana-Paula Sartre’a."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Etyka życia społecznego",
+      "intro": "Pytanie wiodące: Jak powinna funkcjonować dobra i sprawiedliwa wspólnota?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozważa znaczenie dobra wspólnego, solidarności i altruizmu w życiu społecznym, odnosząc je do wybranych przykładów z życia szkoły, społeczności lokalnej, życia publicznego, środowiska cyfrowego lub zawodowego, oraz wskazuje możliwe działania służące dobru wspólnemu;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozważa wybrane problemy społeczno-gospodarcze z perspektywy sprawiedliwości dystrybutywnej i wyrównawczej, wykorzystując wybrane koncepcje sprawiedliwości, w tym Arystotelesa i Johna Rawlsa;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozważa możliwe napięcia między wolnością osobistą a normami życia społecznego;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "rozpoznaje mechanizmy dyskryminacji, uprzedzeń i stereotypizacji w kontekście koncepcji piramidy nienawiści Gordona Allporta oraz analizuje, w jaki sposób im przeciwdziałać;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "odróżnia tolerancję pozytywną i negatywną, wyjaśnia znaczenie tolerancji we współczesnym społeczeństwie oraz analizuje problem jej granic na przykładzie wybranych konfliktów społeczno-kulturowych;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "rozważa wzajemne powiązanie ochrony praw człowieka i zaufania społecznego;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "rozważa związek między moralnością a polityką;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "rozpoznaje problemy moralne związane z funkcjonowaniem w przestrzeni cyfrowej, w szczególności dotyczące prywatności, dezinformacji, cyberprzemocy i wpływu technologii na relacje społeczne, oraz wskazuje sposoby odpowiedzialnego reagowania na wybrane z nich;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "rozważa moralne aspekty relacji zawodowych, analizuje zjawiska naruszające zasady etyki w środowisku pracy (np. mobbing, molestowanie, dyskryminacja, nepotyzm) oraz wskazuje sposoby zapobiegania im;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "rozważa znaczenie rodziny i innych wspólnot w kontekście pytania o dobre życie oraz współczesne przemiany więzi rodzinnych i wspólnotowych."
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "analizuje wybrany konflikt między prawem a moralnością oraz formułuje uzasadnione stanowisko w tej sprawie;"
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "analizuje wybrany problem moralny związany z mediami, reklamą, algorytmami lub profilowaniem użytkowników;"
+            },
+            {
+              "code": "III.G1.3",
+              "label": "3)",
+              "text": "rozważa zalety i ograniczenia kodeksów etycznych w życiu zawodowym, społecznym lub szkolnym;"
+            },
+            {
+              "code": "III.G1.4",
+              "label": "4)",
+              "text": "rozważa zagadnienie naczelnych wartości w życiu społecznym w kontekście sporu między liberalizmem kulturowym a konserwatyzmem;"
+            },
+            {
+              "code": "III.G1.5",
+              "label": "5)",
+              "text": "rozważa moralne granice wolności słowa, ekspresji artystycznej, protestu i debaty publicznej."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Bioetyka i etyka środowiskowa",
+      "intro": "Pytanie wiodące: Jaka jest granica moralnie dopuszczalnej ingerencji w życie, zdrowie oraz środowisko przyrodnicze?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "stosuje w dyskusjach podstawowe pojęcia z obszaru bioetyki i etyki środowiskowej, takie jak godność człowieka, autonomia pacjenta, jakość życia, prawa reprodukcyjne, zasada nieszkodzenia, sprawiedliwość klimatyczna, bioróżnorodność, szowinizm gatunkowy;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "rozważa problemy moralne związane z początkiem i końcem ludzkiego życia, rekonstruując argumentację różnych stron w sporach o dopuszczalność aborcji, zapłodnienia in vitro, eutanazji, kary śmierci;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozważa moralne aspekty ochrony, podtrzymywania i jakości ludzkiego życia, uwzględniając rozwój medycyny, transplantologii i nowych technologii;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wskazuje i rozważa działania moralnie zakazane, nakazane i dozwolone wobec istot żywych i ekosystemów, uwzględniając perspektywę etyki antropocentrycznej i biocentrycznej;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "rozważa problematykę praw zwierząt, uwzględniając moralny status zwierząt, warunki ich hodowli, wykorzystywanie zwierząt w badaniach naukowych oraz moralne i środowiskowe konsekwencje spożywania mięsa i korzystania z produktów pochodzenia zwierzęcego;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "rozpoznaje wybrane błędy logiczne i chwyty erystyczne w debacie publicznej na temat zagadnień z zakresu bioetyki i etyki środowiskowej."
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "rozważa moralne i społeczne przyczyny i skutki aktywizmu środowiskowego;"
+            },
+            {
+              "code": "IV.G1.2",
+              "label": "2)",
+              "text": "rozważa moralne granice przekraczania biologicznych uwarunkowań człowieka w odniesieniu do postulatów transhumanizmu i posthumanizmu;"
+            },
+            {
+              "code": "IV.G1.3",
+              "label": "3)",
+              "text": "analizuje spory związane z wybranymi prawami reprodukcyjnymi, rozpoznając i porównując przyjmowane w nich założenia ontologiczne, antropologiczne i aksjologiczne."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Etyka wobec globalnych wyzwań społecznych",
+      "intro": "Pytanie wiodące: Jak troszczyć się o naszą teraźniejszość, by zadbać o wspólną przyszłość?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "w kontekście pojęcia patriotyzmu rozważa, co to znaczy być dobrym obywatelem w obliczu wyzwań współczesnego społeczeństwa;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "rozważa działania moralnie nakazane i zakazane wobec osób migrujących i uchodźców, uwzględniając globalne przyczyny przemieszczania się ludności;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "rozważa moralne aspekty rozwoju sztucznej inteligencji, wskazuje społecznośrodowiskowe koszty jej tworzenia oraz obecne i potencjalne psychologicznospołeczne konsekwencje używania sztucznej inteligencji;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "rozważa moralną odpowiedzialność wielkich przedsiębiorstw technologicznych i moralne aspekty algorytmizacji;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "analizuje przyczyny i konsekwencje konsumpcjonizmu w wymiarze systemowym i indywidualnym oraz dokonuje jego moralnej oceny;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "rozważa kwestie sprawiedliwości klimatycznej oraz winy moralnej związanej z kryzysem klimatycznym i zanikiem bioróżnorodności, uwzględniając kontekst globalnych i społecznych nierówności;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "dyskutuje na temat granic moralnej odpowiedzialności za przyszłe pokolenia i przyszłość planety;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "rozważa koncepcję wojny sprawiedliwej w kontekście współczesnych międzynarodowych i wewnętrznych konfliktów zbrojnych."
+        },
+        {
+          "code": "V.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "V.G1.1",
+              "label": "1)",
+              "text": "dyskutuje o moralnych aspektach pomocy humanitarnej w kontekście jej bezstronności i neutralności;"
+            },
+            {
+              "code": "V.G1.2",
+              "label": "2)",
+              "text": "analizuje wybraną krytykę późnego kapitalizmu (np. koncepcję dewzrostu lub technofeudalizmu)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z etyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. W trakcie cyklu kształcenia uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "przynajmniej dwa razy w roku szkolnym uczestniczy w dociekaniach filozoficznych inspirowanych fragmentem literackim, krótkim filmem, opisem sytuacji problemowej lub eksperymentem myślowym; celem dialogu jest wspólne poszukiwanie odpowiedzi na samodzielnie sformułowane przez grupę pytanie dotyczące zagadnień etycznych;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie przygotowuje i przedstawia w formie ustnej lub pisemnej mowę argumentacyjną, prezentuje w niej swoje stanowisko i formułuje argumenty na rzecz bronionej przez siebie tezy w odniesieniu do wybranego zagadnienia etycznego;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie zbiera informacje na temat wybranego problemu bioetycznego, zdobyte informacje wykorzystuje do analizy tego problemu, a wyniki prezentuje w ustalonej z nauczycielem formie;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w grupie przygotowuje debatę dotyczącą wybranego problemu etycznego i w niej uczestniczy;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "w grupie opracowuje propozycję zasad etycznych dla zespołu klasowego, zespołu zadaniowego, społeczności cyfrowej lub środowiska pracy."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "W trakcie cyklu kształcenia uczeń realizuje też co najmniej jedno wybrane doświadczenie edukacyjne spośród poniższych:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "angażuje się w działanie wolontariackie, a po zakończeniu wolontariatu uczestniczy w dyskusji o moralnych aspektach wolontariatu oraz swoich doświadczeniach i wnioskach;"
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "indywidualnie lub w grupie angażuje się w wybraną formę ekspresji artystycznej, będącą wizualizacją refleksji etycznej (np. przedstawienie teatralne, opowiadanie twórcze, scenariusz filmowy, reportaż fotograficzny, film, praca plastyczna wykonana w dowolnej technice);"
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "indywidualnie lub w grupie prowadzi dla klas programowo niższych w swojej szkole zajęcia dotyczące wybranego problemu etycznego;"
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4.",
+              "text": "indywidualnie lub w grupie przygotowuje i przedstawia prezentację o tematyce moralnej na podstawie wybranego dzieła kultury;"
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5.",
+              "text": "w grupie wybiera święto związane z zagadnieniem moralnym i przygotowuje sposób jego upamiętnienia lub celebracji;"
+            },
+            {
+              "code": "S1.G1.6",
+              "label": "6.",
+              "text": "w grupie przygotowuje i prezentuje inscenizację „dnia otwartego w szkołach etycznych”, dokonuje wyboru szkoły etycznej (starożytnej, nowożytnej lub współczesnej), zbiera na jej temat informacje i projektuje „dzień otwarty”, prezentując w wybrany przez siebie sposób specyfikę i zalety danego podejścia teoretycznego."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Punktem wyjścia pracy nauczyciela jest rozpoznanie zróżnicowanego doświadczenia uczniów oraz ich sposobu rozumienia wartości, norm, ocen moralnych i zasad dialogu. Realizacja przedmiotu wymaga stworzenia warunków do bezpiecznej, rzeczowej i otwartej rozmowy o problemach moralnych. Nauczyciel powinien zachować szczególną ostrożność przy omawianiu tematów wrażliwych. Uczeń ma prawo zachować dla siebie swoje przekonania, co nie może wpływać na ocenę.\nPodstawą pracy na zajęciach są metody sprzyjające refleksji moralnej, argumentacji i współpracy: dyskusja, debata, dociekania filozoficzne, analiza dylematów moralnych, studium przypadku, praca z tekstami kultury, materiałami medialnymi i źródłami cyfrowymi. Należy ograniczać przekaz wykładowy i zapamiętywanie definicji na rzecz wspólnego wypracowywania rozumienia pojęć, analizy problemów oraz stosowania narzędzi etycznych w odniesieniu do sytuacji bliskich doświadczeniom uczniów.\nKolejność realizacji działów i wymagań szczegółowych jest dowolna i powinna być dostosowana do potrzeb, dojrzałości i zainteresowań uczniów oraz do warunków organizacyjnych, związanych zwłaszcza ze zmienną liczebnością grup, niekiedy międzyoddziałowych i międzyklasowych.\nSzkoła zapewnia warunki do pracy w dialogu i współpracy, w tym możliwość aranżacji sali, sprzyjającą rozmowie w grupie. Niezbędny jest dostęp do materiałów edukacyjnych, tekstów kultury, aktualnych źródeł informacji oraz technologii informacyjnokomunikacyjnych. Nie należy oceniać osobistych przekonań uczniów, lecz argumentację, analizę problemów, korzystanie ze źródeł i uczestniczenie w dialogu.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Etyka jest przedmiotem rozwijającym kompetencje niezbędne do świadomego kształtowania własnego życia, budowania relacji z innymi ludźmi oraz aktywnego uczestnictwa w życiu społecznym i obywatelskim. Kształtuje zdolność rozpoznawania i internalizacji wartości, podejmowania uzasadnionych decyzji moralnych oraz odpowiedzialnego działania wobec siebie, innych ludzi, wspólnot, środowiska przyrodniczego i przyszłych pokoleń. Wspiera rozwój refleksyjności, sprawczości, odpowiedzialności, krytycznego myślenia i dialogiczności oraz pogłębia wrażliwość na przejawy niesprawiedliwości, dyskryminacji i wykluczenia.\nIstotnym elementem kształcenia etycznego jest refleksja nad własnymi przekonaniami, doświadczeniami i wyborami, prowadzona w dialogu z innymi oraz przez analizę problemów moralnych, pojawiających się w życiu osobistym i społecznym. Szczególną rolę odgrywają dialog, argumentacja i krytyczny namysł, umożliwiające rozumienie różnych stanowisk oraz formułowanie własnych sądów.\nStruktura przedmiotu obejmuje pięć działów, spośród których pierwszy pełni funkcję narzędziową wobec pozostałych. „Przybornik etyki” wyposaża ucznia w narzędzia interpretacyjne, komunikacyjne i argumentacyjne niezbędne do prowadzenia refleksji moralnej, dlatego realizacja zawartych w nim wymagań szczegółowych ma następować podczas realizacji pozostałych treści. Pozostałe działy porządkują treści nauczania wokół kolejnych obszarów doświadczenia moralnego – od życia osobistego, przez relacje społeczne, po odpowiedzialność za środowisko przyrodnicze i współczesne wyzwania globalne. Taki układ umożliwia stopniowe poszerzanie perspektywy moralnej uczniów. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

@@ -1,0 +1,501 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+  "subjectName": "Język łaciński i kultura antyczna",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "101–108"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "W zakresie kompetencji językowych",
+      "text": "Znajomość podstaw języka łacińskiego pozwalająca czytać pod kierunkiem nauczyciela nieskomplikowane, różnorodne formalnie i pochodzące z różnych epok oryginalne teksty łacińskie."
+    },
+    {
+      "code": "II",
+      "title": "W zakresie kompetencji kulturowych",
+      "text": "1. Znajomość podstawowych faktów dotyczących twórczości wybranych, ważnych autorów piszących po łacinie od starożytności do czasów nowożytnych. 2. Świadomość relacji między językami używanymi w Europie i wykorzystywanymi przez nie alfabetami (łaciński, grecki, cyrylica). 3. Podstawowa znajomość wybranych, ważnych zjawisk z zakresu antycznej historii, filozofii, prawa, mitologii, religii, literatury, sztuki i architektury oraz tradycji antyku w kulturze europejskiej i polskiej. 4. Znajomość wybranych pojęć i terminów z zakresu humanistyki oraz ich grecko-rzymskiego rodowodu."
+    },
+    {
+      "code": "III",
+      "title": "W zakresie kompetencji społecznych",
+      "text": "1. Rozumienie dziedzictwa antyku grecko-rzymskiego jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej. 2. Świadomość długiego trwania wartości zrodzonych na podłożu kultur greckiej i rzymskiej, wzbogaconych przez pierwiastek judeochrześcijański."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "W zakresie kompetencji językowych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozpoznaje (z pomocą tabelek gramatycznych lub bez tej pomocy) formy morfologiczne z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.1.a",
+              "label": "a)",
+              "text": "formy fleksyjne rzeczowników regularnych deklinacji I–V,"
+            },
+            {
+              "code": "I.1.b",
+              "label": "b)",
+              "text": "formy fleksyjne przymiotników deklinacji I–III (w stopniu równym),"
+            },
+            {
+              "code": "I.1.c",
+              "label": "c)",
+              "text": "formy stopnia wyższego (comparativus) i najwyższego (superlativus) przymiotników: bonus, malus, magnus, parvus,"
+            },
+            {
+              "code": "I.1.d",
+              "label": "d)",
+              "text": "formy fleksyjne zaimków osobowych i dzierżawczych,"
+            },
+            {
+              "code": "I.1.e",
+              "label": "e)",
+              "text": "formy fleksyjne liczebników głównych i porządkowych 1–3,"
+            },
+            {
+              "code": "I.1.f",
+              "label": "f)",
+              "text": "formy strony czynnej i biernej czasowników regularnych koniugacji I–IV w trybie orzekającym w czasie teraźniejszym (indicativus praesentis activi et passivi), formy strony czynnej w trybie orzekającym w czasie przeszłym dokonanym (indicativus perfecti activi) oraz formy strony czynnej w trybie rozkazującym w czasie teraźniejszym (imperativus praesentis activi),"
+            },
+            {
+              "code": "I.1.g",
+              "label": "g)",
+              "text": "formy bezokolicznika łacińskiego infinitivus praesentis activi,"
+            },
+            {
+              "code": "I.1.h",
+              "label": "h)",
+              "text": "formy czasowników nieregularnych esse i posse w trybie orzekającym w czasie teraźniejszym (indicativus praesentis),"
+            },
+            {
+              "code": "I.1.i",
+              "label": "i)",
+              "text": "podstawowe przyimki;"
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozpoznaje zjawiska składniowe z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.2.a",
+              "label": "a)",
+              "text": "zdania z orzeczeniem imiennym,"
+            },
+            {
+              "code": "I.2.b",
+              "label": "b)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej (twierdzącego i przeczącego);"
+            }
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "potrafi czytać ze zrozumieniem bardzo prosty oryginalny tekst łaciński prozatorski oraz poetycki, posługując się dołączonym do tekstu słowniczkiem lub słownikiem oraz tabelkami gramatycznymi."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "W zakresie kompetencji kulturowych",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Język łaciński w rodzinie języków indoeuropejskich. Alfabet grecko-łaciński jako alfabet Europy. Vox audita latet, littera scripta manet. Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "ma świadomość istnienia indoeuropejskiej rodziny języków oraz faktu, że należy do niej większość współczesnych języków europejskich, w tym język polski;"
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "ma świadomość szczególnej, wynikłej z historii politycznej, pozycji łaciny w grupie języków italskich oraz istnienia na Półwyspie Apenińskim nieindoeuropejskiego języka ludu Etrusków;"
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "zna i rozumie termin „romańska grupa językowa”;"
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "potrafi wymienić i wskazać na mapie obszary, na których współcześnie są używane ważniejsze języki z grupy romańskiej (portugalski, hiszpański, kataloński, francuski, włoski, rumuński);"
+            },
+            {
+              "code": "II.1.5",
+              "label": "5)",
+              "text": "potrafi wskazać na mapie obszary, na których współcześnie jest używany „wspólny alfabet Europy” w postaci zarówno łacińskiej, jak i greckiej oraz cyrylickiej."
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Po co nam dziś antyk? Antiquitatis et historiae notitia virtutis parens et vitae magistra est (Jan Długosz). Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "posiada podstawową wiedzę na temat procesu transmisji tekstów antycznych z czasów starożytnych do nowożytnych;"
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "ma świadomość, że badania nad antykiem i jego tradycją to otwarta i ewoluująca dziedzina wiedzy;"
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "wie, czym zajmują się badacze antyku i jego recepcji o następujących specjalizacjach: filolog klasyczny, archeolog, papirolog, epigrafik, numizmatyk;"
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "rozumie znaczenie pojęć: klasyczny (według Władysława Tatarkiewicza), kultura antyczna, tradycja i recepcja antyku, humanizm."
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Roma antiqua, nova, aeterna. Miasto, dzięki któremu trwa antyk. Roma quanta fuit, ipsa ruina docet (maksyma renesansowa). Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "zna mit o założeniu Rzymu oraz jego, przekazaną przez tradycję, datę;"
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "dostrzega znaczenie Rzymu w różnych epokach jako politycznej, kulturalnej i duchowej stolicy świata zachodniego;"
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "rozumie Rzym z jego substancją zabytkową jako swoisty przetrwalnik antyku i jego tradycji w sztukach wizualnych i architekturze; rozumie określenie Wieczne Miasto;"
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "referuje, z wykorzystaniem narzędzi i zasobów cyfrowych, podstawowe informacje na temat wybranych zabytków Rzymu:",
+              "items": [
+                {
+                  "code": "II.3.4.a",
+                  "label": "a)",
+                  "text": "starożytnego: np. kompleks budowli na Forum Romanum, Kapitol i jego muzea, piramida Cestiusza, Ara Pacis, Circus Maximus, Domus Aurea, Koloseum, termy Karakalli, Dioklecjana, łuki triumfalne: Tytusa, Septymiusza Sewera i Konstantyna Wielkiego, kolumna Trajana, Panteon, mauzoleum Hadriana, nekropolia watykańska, katakumby św. Kaliksta,"
+                },
+                {
+                  "code": "II.3.4.b",
+                  "label": "b)",
+                  "text": "nowożytnego: np. kościoły (San Clemente, Santa Maria in Trastevere, Santa Maria Maggiore, Santa Maria del Popolo, San Carlo alle Quattro Fontane, Il Gesù), Piazza del Campidoglio, Piazza Navona, fontanna di Trevi, Palazzo Farnese, Stanze Rafaela, Kaplica Sykstyńska, Bazylika i Plac św. Piotra,"
+                },
+                {
+                  "code": "II.3.4.c",
+                  "label": "c)",
+                  "text": "arcydzieł sztuki: np. Apollo Belwederski, Grupa Laokoona, torso belwederskie, Wilczyca Kapitolińska, Umierający Gal, tzw. togatus Barberini, August z Prima Porta, malowidła z willi Liwii w Prima Porta, posąg konny Marka Aureliusza, św. Piotr tronujący Arnolfa di Cambio, Mojżesz Michała Anioła, Apollo i Dafne Gian Lorenza Berniniego, obrazy Caravaggia w kaplicy św. Mateusza w kościele św. Ludwika Króla Francji, Herkules i Lichas Antonia Canovy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Mitologia grecka jako medium znaczeń od starożytności po współczesną kulturę popularną. Arma virumque cano (Wergiliusz). In nova fert animus mutatas dicere formas (Owidiusz). Uczeń:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "wykorzystując odpowiednie źródła, potrafi streścić wybrany przez siebie rozbudowany mit (np. cykle: trojański, heraklejski, mit: dionizyjski, apolliński, wybrane metamorfozy Owidiańskie);"
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "potrafi, korzystając m.in. z zasobów cyfrowych, właściwie zilustrować wybrany przez siebie mit;"
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "rozumie zjawisko reinterpretacji mitów jako nieodłączną tradycję kultury europejskiej."
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Demokracja ateńska: ideał i praktyka. Per terrarum orbem Atheniensium facta pro maximis celebrantur (Salustiusz). Uczeń:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "zna mowę pogrzebową Peryklesa z drugiej księgi „Wojny Peloponeskiej” Tukidydesa oraz fragmenty „Obrony Sokratesa” Platona (17a – 24b), potrafi dyskutować krytycznie o wartościach w nich przekazywanych: równości wobec praw, równym dostępie do urzędów, tolerancji, dostępie do dóbr materialnych i dóbr kultury;"
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "dyskutuje o ideałach demokracji i różnicach między demokracją ateńską i współczesną;"
+            },
+            {
+              "code": "II.5.3",
+              "label": "3)",
+              "text": "rozumie znaczenie pojęć: polis, demokracja, demagog, demagogia, retoryka: sądowa, polityczna, popisowa."
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Ciało w kulturze grecko-rzymskiej. Balnea vina Venus corrumpunt corpora nostra. Sed vitam faciunt balnea vina Venus (inskrypcja). Uczeń:",
+          "items": [
+            {
+              "code": "II.6.1",
+              "label": "1)",
+              "text": "zna podstawowe fakty dotyczące uprawiania sportu w Grecji, dyscypliny sportowe;"
+            },
+            {
+              "code": "II.6.2",
+              "label": "2)",
+              "text": "rozumie rolę igrzysk, w szczególności igrzysk olimpijskich;"
+            },
+            {
+              "code": "II.6.3",
+              "label": "3)",
+              "text": "rozumie znaczenie pojęć: kalokagathia, termy, gymnasion, palestra, stadion, cyrk, sympozjon."
+            }
+          ]
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Klasyczny system wartości estetycznych w sztuce i architekturze. Ad rationem pulchri sive decori concurrit et claritas et debita proportio (św. Tomasz z Akwinu). Uczeń:",
+          "items": [
+            {
+              "code": "II.7.1",
+              "label": "1)",
+              "text": "dyskutuje na temat ideału piękna i kanonu w rzeźbie greckiej;"
+            },
+            {
+              "code": "II.7.2",
+              "label": "2)",
+              "text": "dostrzega antyczny rodowód zjawisk artystycznych, takich jak: pomnik komemoratywny i realistyczny portret, łuk triumfalny, kolumna honoryfikacyjna, statua, pomnik konny, popiersie;"
+            },
+            {
+              "code": "II.7.3",
+              "label": "3)",
+              "text": "zna zasadnicze dla sztuki i architektury starożytnej Grecji i starożytnego Rzymu i jej recepcji pojęcia, takie jak: mimesis, symmetria, kanon, klasyczne porządki architektoniczne, złota proporcja, harmonia."
+            }
+          ]
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "Rzymskie wzorce osobowe (exempla), pamięć historyczna i kult przodków jako budulec tożsamości, wspólnoty i narzędzie propagandy. Fuit, fuit quondam in hac re publica virtus (Cyceron). Verba docent, exempla trahunt. Uczeń:",
+          "items": [
+            {
+              "code": "II.8.1",
+              "label": "1)",
+              "text": "posiada podstawową wiedzę o charakterystycznych dla kultury starożytnego Rzymu zjawiskach, takich jak:",
+              "items": [
+                {
+                  "code": "II.8.1.a",
+                  "label": "a)",
+                  "text": "kult przodków,"
+                },
+                {
+                  "code": "II.8.1.b",
+                  "label": "b)",
+                  "text": "kult sławnych postaci,"
+                },
+                {
+                  "code": "II.8.1.c",
+                  "label": "c)",
+                  "text": "wzorce cnót obywatelskich;"
+                }
+              ]
+            },
+            {
+              "code": "II.8.2",
+              "label": "2)",
+              "text": "potrafi, korzystając m.in. z zasobów cyfrowych, zinterpretować rzymskie wzorce osobowe (np. Marek Kurcjusz, Mucjusz Scewola, Koriolan, Cyncynat, Kornelia), ilustrując swoją wypowiedź źródłami ikonograficznymi;"
+            },
+            {
+              "code": "II.8.3",
+              "label": "3)",
+              "text": "potrafi, wykorzystując przykłady znanych mu wydarzeń i postaci z historii Polski lub historii lokalnej, wskazać bliskie jego wrażliwości wzorce osobowe;"
+            },
+            {
+              "code": "II.8.4",
+              "label": "4)",
+              "text": "rozumie znaczenie pojęć: virtus, gloria maiorum, mores maiorum, homo novus."
+            }
+          ]
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Od Kościoła pierwszych chrześcijan do rzymskiego Kościoła papieży. Et unam sanctam catholicam et apostolicam Ecclesiam (Credo). Uczeń:",
+          "items": [
+            {
+              "code": "II.9.1",
+              "label": "1)",
+              "text": "ma świadomość doktrynalnej różnorodności świata chrześcijańskiego pierwszych wieków;"
+            },
+            {
+              "code": "II.9.2",
+              "label": "2)",
+              "text": "dostrzega wpływ filozofii greckiej na rozwój doktryny chrześcijańskiej;"
+            },
+            {
+              "code": "II.9.3",
+              "label": "3)",
+              "text": "zna zarys wydarzeń politycznych związanych z początkami i rozwojem chrześcijaństwa;"
+            },
+            {
+              "code": "II.9.4",
+              "label": "4)",
+              "text": "rozumie znaczenie pojęć: herezja, polemika, sobór, a także pojęcia logos."
+            }
+          ]
+        },
+        {
+          "code": "II.10",
+          "label": "10.",
+          "text": "Cywilizacja imperium rzymskiego i jej znaczenie dla kształtu i rozwoju świata zachodniego. Nos quasi nani super humeros gigantum sumus (Bernard z Chartres). Uczeń:",
+          "items": [
+            {
+              "code": "II.10.1",
+              "label": "1)",
+              "text": "posiada podstawową wiedzę o cywilizacyjnych osiągnięciach starożytnych Rzymian w zakresie:",
+              "items": [
+                {
+                  "code": "II.10.1.a",
+                  "label": "a)",
+                  "text": "tworzenia zrębów myśli prawnej, uniwersalizacji tworzonych norm prawnych oraz kodyfikacji prawa,"
+                },
+                {
+                  "code": "II.10.1.b",
+                  "label": "b)",
+                  "text": "budownictwa (prywatnego, publicznego, drogowego, wodociągowego) także w wymiarze technologicznym (produkcja oraz wykorzystanie betonu i szkła);"
+                }
+              ]
+            },
+            {
+              "code": "II.10.2",
+              "label": "2)",
+              "text": "zna zasięg imperium rzymskiego za panowania Trajana i potrafi podać przykłady współczesnych europejskich miast będących pierwotnie rzymskimi koloniami i obozami wojskowymi;"
+            },
+            {
+              "code": "II.10.3",
+              "label": "3)",
+              "text": "ma świadomość, że podstawą rozwoju cywilizacyjnego krajów Europy zachodniej jest fundament cywilizacji rzymskiej;"
+            },
+            {
+              "code": "II.10.4",
+              "label": "4)",
+              "text": "rozumie rolę prawa rzymskiego, zwłaszcza prawa cywilnego, w średniowiecznej i nowożytnej Europie;"
+            },
+            {
+              "code": "II.10.5",
+              "label": "5)",
+              "text": "rozumie znaczenie pojęć: domus, insula, hypocaustum, kamień milowy, limes, bazylika (rzymska i chrześcijańska), ius, lex, kodyfikacja justyniańska."
+            }
+          ]
+        },
+        {
+          "code": "II.11",
+          "label": "11.",
+          "text": "Rzymska forma Rzeczypospolitej Obojga Narodów. Est igitur res publica res populi (Cyceron). Uczeń:",
+          "items": [
+            {
+              "code": "II.11.1",
+              "label": "1)",
+              "text": "ma świadomość, że wielu autorów polskiej literatury pisało (wyłącznie lub w części) po łacinie: Gall Anonim, Wincenty Kadłubek, Jan Długosz, Mikołaj Kopernik, Jan Kochanowski, Andrzej Frycz Modrzewski, Jan Łaski młodszy, Maciej Sarbiewski;"
+            },
+            {
+              "code": "II.11.2",
+              "label": "2)",
+              "text": "ma świadomość, że polskie piśmiennictwo XVI i XVII w. (m.in. pamiętniki, korespondencja, uchwały sejmików) powstawało często w języku mieszanym, polsko-łacińskim (makaronizmy);"
+            },
+            {
+              "code": "II.11.3",
+              "label": "3)",
+              "text": "rozumie znaczenie opartego na tradycji antycznej wykształcenia elit Rzeczypospolitej Obojga Narodów;"
+            },
+            {
+              "code": "II.11.4",
+              "label": "4)",
+              "text": "zna termin „sarmatyzm” i rozumie go jako próbę zakorzenienia narodu i kultury polskiej w tradycji antycznej;"
+            },
+            {
+              "code": "II.11.5",
+              "label": "5)",
+              "text": "rozumie znaczenie pojęcia ustrój mieszany i wskazuje na analogie ustrojowe między państwem rzymskim a Rzecząpospolitą Obojga Narodów."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "W zakresie kompetencji społecznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "dostrzega potrzebę aktywnego zdobywania i poszerzania wiedzy i umiejętności, koniecznych w nauce rozumienia tekstów łacińskich;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wykształca w sobie postawę otwartości na wyzwania intelektualne i uczy się pokonywać trudności w mierzeniu się z nimi;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dostrzega i docenia rolę języka łacińskiego oraz kultury starożytnej Grecji i starożytnego Rzymu w kształtowaniu języków i kultur czerpiących z dziedzictwa antyku;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "nabiera intelektualnej ciekawości i umiejętności dyskusji nad problemami kulturowej historii Europy;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wykształca w sobie kompetencje potrzebne do świadomego uczestnictwa w kulturze."
+        }
+      ]
+    }
+  ],
+  "conditions": "Kształcenie klasyczne ze względu na swoją specyfikę oraz wielowymiarowość nie poddaje się precyzyjnym podziałom i kwantyfikacji. Głównym założeniem kształcenia klasycznego realizowanego w ramach przedmiotu język łaciński i kultura antyczna (zakres podstawowy i rozszerzony) jest pogłębienie humanistycznej formacji ucznia i przygotowanie go do podjęcia studiów na kierunkach językowych, kulturowych i społecznych. W realizacji procesu dydaktycznego niezbędne jest więc wyodrębnienie treści z zakresu języka oraz treści kulturowych, przy czym podział ten nie może przebiegać linearnie, a treści językowe i kulturowe powinny wzajemnie się przenikać, dając uczniowi możliwość zapoznania się z najważniejszymi osiągnięciami grecko-rzymskiego antyku i ich recepcją w kulturze późniejszej. Ponadto zaleca się korelację treści nauczania z zakresu języka łacińskiego i kultury antycznej z innymi przedmiotami humanistycznymi (w szczególności z językiem polskim, historią, filozofią). Dla osiągnięcia zakładanych celów w podstawie programowej w zakresie przedmiotu język łaciński i kultura antyczna niezbędne jest stosowanie przez nauczycieli zróżnicowanych metod nauczania, technik i środków dydaktycznych, w tym szerokie zastosowanie technik multimedialnych, nowych technologii i narzędzi technologii informacyjno-komuniakcyjnych, co wymaga zapewnienia przez szkołę odpowiednich warunków realizacji procesu dydaktycznego (sali wyposażonej w rzutnik multimedialny i komputer ze stałym łączem internetowym, dostępu do słowników łacińsko-polskich i innych materiałów pomocniczych itp.). Wszystkie te działania powinny służyć rozwijaniu u uczniów świadomości znaczenia języka łacińskiego i kultury antycznej w różnych dziedzinach współczesnej kultury i nauki.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "„Warunki i sposób realizacji” są w akcie wspólne dla wszystkich wariantów/poziomów przedmiotu – skopiowano je do każdego pliku. Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "analiza-i-modelowanie-danych",
+  "subjectName": "Analiza i modelowanie danych",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-analiza-i-modelowanie-danych",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Analiza_i_modelowanie_danych.txt",
+    "pages": "2–5"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Pozyskiwanie, selekcjonowanie i przekształcanie danych z różnych źródeł, połączone z krytyczną oceną ich wiarygodności",
+      "text": "Pozyskiwanie, selekcjonowanie i przekształcanie danych z różnych źródeł, połączone z krytyczną oceną ich wiarygodności."
+    },
+    {
+      "code": "2",
+      "title": "Analizowanie i interpretowanie danych z wykorzystaniem podstawowych metod statystycznych",
+      "text": "Analizowanie i interpretowanie danych z wykorzystaniem podstawowych metod statystycznych."
+    },
+    {
+      "code": "3",
+      "title": "Rozpoznawanie prostych zależności ilościowych w zbiorach danych oraz wykorzystywanie ich do wyjaśniania i przewidywania zjawisk",
+      "text": "Rozpoznawanie prostych zależności ilościowych w zbiorach danych oraz wykorzystywanie ich do wyjaśniania i przewidywania zjawisk."
+    },
+    {
+      "code": "4",
+      "title": "Formułowanie wniosków na podstawie wyników analiz oraz precyzyjne ich komunikowanie i wizualizowanie",
+      "text": "Formułowanie wniosków na podstawie wyników analiz oraz precyzyjne ich komunikowanie i wizualizowanie."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Pozyskiwanie, selekcja i przygotowanie danych",
+      "intro": "Pytanie wiodące: Jak dobrać, ocenić i przygotować dane, aby mogły stanowić rzetelną podstawę analizy?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozróżnia dane, informacje i wiedzę oraz klasyfikuje dane według typu i źródła, z uwzględnieniem danych ilościowych i jakościowych;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "formułuje pytanie badawcze lub problem praktyczny oraz dobiera dane odpowiednie do celu analizy, uwzględniając ich zakres, aktualność, kompletność, pochodzenie i wiarygodność źródła;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "ocenia jakość danych i przygotowuje je do analizy, identyfikując braki, duplikaty, błędy zapisu, niespójności oraz możliwe źródła obciążenia danych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Opis, analiza i wizualizacja danych",
+      "intro": "Pytanie wiodące: Jak opisać, uporządkować i przedstawić dane, aby można było zrozumieć ich strukturę, tendencje i najważniejsze informacje?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "porządkuje dane w tabelach i zestawieniach oraz opisuje je za pomocą podstawowych miar statystycznych dobranych do rodzaju danych i celu analizy;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "odczytuje i interpretuje dane przedstawione w tabelach, diagramach, wykresach i infografikach, wskazując najważniejsze wartości, różnice, tendencje, zmiany i prawidłowości oraz identyfikuje potencjalne manipulacje w prezentacji danych (np. błędnie dobraną skalę wykresu, wybiórcze dobieranie faktów);",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "dobiera i tworzy formy prezentacji danych odpowiednie do ich rodzaju, celu analizy oraz potrzeb i możliwości odbiorcy, wykorzystując m.in. tabele, histogramy oraz wykresy słupkowe, kolumnowe, kołowe, liniowe, punktowe i pudełkowe, a także tabelę krzyżową.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Zależności między zmiennymi i proste modelowanie",
+      "intro": "Pytanie wiodące: Jak rozpoznać zależności między zmiennymi i wykorzystać je do prób wyjaśniania, przewidywania lub klasyfikowania zjawisk?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozpoznaje i opisuje zależności między zmiennymi na podstawie tabel, wykresów i współczynnika korelacji lub tabeli krzyżowej oraz odróżnia współwystępowanie zjawisk od związku przyczynowo-skutkowego;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "analizuje proste zależności ilościowe, w szczególności trend, zmianę w czasie, sezonowość oraz korelację rozumianą intuicyjnie, i wyjaśnia ich znaczenie w odniesieniu do badanego problemu;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wykorzystuje rozpoznane zależności do prostego przewidywania, klasyfikowania lub opisywania zjawisk oraz wskazuje założenia, ograniczenia i możliwe źródła błędów takiego wnioskowania.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Wnioskowanie, ocena wiarygodności i prezentacja wyników",
+      "intro": "Pytanie wiodące: Jak formułować, oceniać i przedstawiać wnioski z analizy danych, aby były rzetelne, uzasadnione i odporne na manipulację?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "formułuje i uzasadnia wnioski na podstawie analizy danych, odnosząc je do pytania badawczego, problemu praktycznego, hipotezy lub podejmowanej decyzji;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "ocenia wiarygodność wyników analizy, uwzględniając jakość danych, liczebność i dobór próby, braki danych, wartości odstające, sposób prezentacji wyników oraz ryzyko nadinterpretacji;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "przedstawia wyniki analizy w sposób dostosowany do celu i odbiorcy, wskazując najważniejsze ustalenia, ograniczenia, możliwe zastosowania oraz dane potrzebne do rzetelniejszego wnioskowania.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z analizy i modelowania danych uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW ramach przedmiotu uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie planuje i przeprowadza krótkie badanie danych dotyczące wybranego problemu praktycznego lub szkolnego:",
+          "items": [
+            {
+              "code": "S1.1.a",
+              "label": "a)",
+              "text": "w porozumieniu z nauczycielem wybiera temat,",
+              "items": []
+            },
+            {
+              "code": "S1.1.b",
+              "label": "b)",
+              "text": "formułuje pytanie badawcze,",
+              "items": []
+            },
+            {
+              "code": "S1.1.c",
+              "label": "c)",
+              "text": "określa potrzebne dane i możliwe źródła ich pozyskania,",
+              "items": []
+            },
+            {
+              "code": "S1.1.d",
+              "label": "d)",
+              "text": "przeprowadza krótką obserwację, ankietę lub pomiar,",
+              "items": []
+            },
+            {
+              "code": "S1.1.e",
+              "label": "e)",
+              "text": "zebrane dane porządkuje w tabeli lub arkuszu,",
+              "items": []
+            },
+            {
+              "code": "S1.1.f",
+              "label": "f)",
+              "text": "sprawdza ich kompletność, poprawność i przydatność do dalszej analizy;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "opracowuje wyniki badania na podstawie danych pozyskanych samodzielnie, w grupie uczniowskiej lub z otwartych zasobów publicznych:",
+          "items": [
+            {
+              "code": "S1.2.a",
+              "label": "a)",
+              "text": "dobiera odpowiednie miary statystyczne i formy prezentacji danych,",
+              "items": []
+            },
+            {
+              "code": "S1.2.b",
+              "label": "b)",
+              "text": "interpretuje najważniejsze wartości, różnice, tendencje i prawidłowości,",
+              "items": []
+            },
+            {
+              "code": "S1.2.c",
+              "label": "c)",
+              "text": "przygotowuje krótką prezentację, plakat, raport lub infografikę, w której przedstawia wyniki analizy,",
+              "items": []
+            },
+            {
+              "code": "S1.2.d",
+              "label": "d)",
+              "text": "formułuje i uzasadnia wnioski,",
+              "items": []
+            },
+            {
+              "code": "S1.2.e",
+              "label": "e)",
+              "text": "wskazuje ewentualne ograniczenia badania.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu analiza i modelowanie danych powinna mieć charakter praktyczny, problemowy i projektowy. Uczniowie powinni pracować z rzeczywistymi lub realistycznymi zestawami danych pochodzącymi z otwartych źródeł, badań uczniowskich, obserwacji, pomiarów, ankiet, danych lokalnych oraz materiałów publikowanych w przestrzeni publicznej.\nZajęcia umożliwiają uczniom samodzielne formułowanie pytań badawczych, pozyskiwanie i porządkowanie danych, wykonywanie prostych analiz, tworzenie wizualizacji, formułowanie wniosków oraz ocenę wiarygodności wyników. Szczególne znaczenie ma praca metodą projektu, analiza przypadków, dyskusja, rozwiązywanie problemów oraz prezentowanie wyników na forum klasy.\nSzkoła powinna zapewnić dostęp do urządzeń cyfrowych oraz narzędzi umożliwiających gromadzenie, analizę i prezentację danych, w szczególności arkuszy kalkulacyjnych, aplikacji do tworzenia ankiet, prostych programów statystycznych, środowisk programistycznych (w tym wspomaganych przez sztuczną inteligencję) lub otwartych baz danych. Narzędzia cyfrowe pełnią funkcję pomocniczą w rozwijaniu myślenia analitycznego, dlatego część zajęć może być realizowana bez komputera, zwłaszcza w zakresie planowania badań, interpretacji danych i krytycznej oceny informacji.\nW realizacji przedmiotu należy rozwijać krytyczne myślenie, współpracę, odpowiedzialne korzystanie z danych, odporność na manipulację informacją oraz umiejętność argumentowania na podstawie dowodów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Przedmiot analiza i modelowanie danych polega na praktycznym rozwijaniu umiejętności poszukiwania, porządkowania, analizowania, interpretowania i prezentowania danych w celu opisywania zjawisk oraz rozwiązywania problemów osadzonych w realnych kontekstach. Przedmiot ma charakter interdyscyplinarny, ponieważ łączy elementy matematyki, statystyki, informatyki oraz edukacji obywatelskiej. Jego istotą nie jest nauka obsługi konkretnych narzędzi cyfrowych, lecz kształtowanie myślenia analitycznego, statystycznego, krytycznego i modelowego.\nUczeń uczy się formułować pytania badawcze, dobierać adekwatne dane, oceniać ich wiarygodność i ograniczenia, rozpoznawać możliwe błędy oraz manipulacje, a następnie wyciągać wnioski na podstawie wyników analizy. Szczególne znaczenie ma wykorzystywanie danych do uzasadniania opinii, podejmowania decyzji oraz krytycznej oceny informacji przedstawianych w tabelach, wykresach, zestawieniach i innych formach prezentacji. Przedmiot uwrażliwia ucznia na manipulacje danymi, które mają celowo wprowadzić odbiorcę w błąd.\nPodstawa przedmiotu jest zbudowana wokół kolejnych etapów pracy z danymi: od określenia problemu i pozyskania danych, przez ich przygotowanie i analizę, po proste modelowanie, interpretację wyników oraz komunikowanie wniosków. W przedmiocie nacisk należy położyć na rozumienie danych, podstawowe miary statystyczne, interpretację wykresów i praktyczne wnioskowanie. Szczególnie ważne jest pokazanie na konkretnych przykładach problemu korelacji pozornych, czyli sytuacji, w których korelacja dwóch wielkości nie dowodzi istnienia między nimi związku przyczynowo-skutkowego. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-obcy-nowozytny",
+  "subjectName": "Język obcy nowożytny",
+  "level": null,
+  "variant": "A1+",
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-obcy-nowozytny",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_obcy_nowozytny.txt",
+    "pages": "3–47"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Posługiwanie się środkami językowymi: leksykalnymi, gramatycznymi, fonetycznymi i ortograficznymi",
+      "text": "Posługiwanie się środkami językowymi: leksykalnymi, gramatycznymi, fonetycznymi i ortograficznymi."
+    },
+    {
+      "code": "2",
+      "title": "Rozumienie wypowiedzi ustnych i pisemnych",
+      "text": "Rozumienie wypowiedzi ustnych i pisemnych."
+    },
+    {
+      "code": "3",
+      "title": "Tworzenie wypowiedzi ustnych i pisemnych",
+      "text": "Tworzenie wypowiedzi ustnych i pisemnych."
+    },
+    {
+      "code": "4",
+      "title": "Uczestniczenie w rozmowie i reagowanie w sytuacjach życia codziennego, adekwatnie do sytuacji komunikacyjnej, ustnie lub pisemnie",
+      "text": "Uczestniczenie w rozmowie i reagowanie w sytuacjach życia codziennego, adekwatnie do sytuacji komunikacyjnej, ustnie lub pisemnie."
+    },
+    {
+      "code": "5",
+      "title": "Przekształcanie przekazu w ramach tego samego języka obcego nowożytnego oraz między tym językiem a językiem ojczystym, a także z formy ustnej, pisemnej lub wizualnej na inną formę",
+      "text": "Przekształcanie przekazu w ramach tego samego języka obcego nowożytnego oraz między tym językiem a językiem ojczystym, a także z formy ustnej, pisemnej lub wizualnej na inną formę."
+    },
+    {
+      "code": "6",
+      "title": "Posługiwanie się strategiami i technikami uczenia się języka obcego nowożytnego",
+      "text": "Posługiwanie się strategiami i technikami uczenia się języka obcego nowożytnego."
+    },
+    {
+      "code": "7",
+      "title": "Rozwijanie otwartości na różnorodność kulturową",
+      "text": "Rozwijanie otwartości na różnorodność kulturową."
+    }
+  ],
+  "sections": [
+    {
+      "code": "1",
+      "title": "",
+      "intro": "Uczeń posługuje się podstawowym zasobem środków językowych: leksykalnych, gramatycznych, fonetycznych i ortograficznych, niezbędnych do realizacji pozostałych wymagań szczegółowych dotyczących wiedzy i umiejętności, w zakresie tematów:",
+      "items": [
+        {
+          "code": "1.1",
+          "label": "1)",
+          "text": "człowiek: dane personalne, wygląd zewnętrzny, cechy charakteru, rzeczy osobiste, uczucia i emocje, umiejętności i zainteresowania;"
+        },
+        {
+          "code": "1.2",
+          "label": "2)",
+          "text": "miejsce zamieszkania: dom i jego okolica, pomieszczenia i wyposażenie domu, obowiązki domowe;"
+        },
+        {
+          "code": "1.3",
+          "label": "3)",
+          "text": "edukacja: szkoła i jej pomieszczenia, przedmioty nauczania, uczenie się, przybory szkolne, życie szkoły, ocenianie;"
+        },
+        {
+          "code": "1.4",
+          "label": "4)",
+          "text": "praca: zawody i związane z nimi czynności, miejsce pracy, wybór zawodu;"
+        },
+        {
+          "code": "1.5",
+          "label": "5)",
+          "text": "życie prywatne: rodzina, znajomi i przyjaciele, czynności życia codziennego, przedmioty codziennego użytku, określanie czasu, formy spędzania czasu wolnego, urodziny, święta;"
+        },
+        {
+          "code": "1.6",
+          "label": "6)",
+          "text": "żywienie: artykuły spożywcze, posiłki i ich przygotowywanie, nawyki żywieniowe, lokale gastronomiczne;"
+        },
+        {
+          "code": "1.7",
+          "label": "7)",
+          "text": "zakupy i usługi: rodzaje sklepów, towary i ich cechy, sprzedawanie i kupowanie, środki płatnicze, korzystanie z usług;"
+        },
+        {
+          "code": "1.8",
+          "label": "8)",
+          "text": "podróżowanie i turystyka: środki transportu i korzystanie z nich, orientacja w terenie, baza noclegowa, wycieczki, zwiedzanie;"
+        },
+        {
+          "code": "1.9",
+          "label": "9)",
+          "text": "kultura: uczestnictwo w kulturze;"
+        },
+        {
+          "code": "1.10",
+          "label": "10)",
+          "text": "aktywność fizyczna i sport: dyscypliny sportu, obiekty sportowe, uprawianie sportu;"
+        },
+        {
+          "code": "1.11",
+          "label": "11)",
+          "text": "zdrowie: części ciała, tryb życia, samopoczucie, profilaktyka, choroby, ich objawy, wizyta u lekarza;"
+        },
+        {
+          "code": "1.12",
+          "label": "12)",
+          "text": "korzystanie z technologii informacyjno-komunikacyjnych;"
+        },
+        {
+          "code": "1.13",
+          "label": "13)",
+          "text": "świat przyrody: pogoda, pory roku, klimat, rośliny i zwierzęta, krajobraz."
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "title": "",
+      "intro": "Uczeń rozumie bardzo proste wypowiedzi ustne (np. rozmowy, wiadomości, komunikaty, ogłoszenia, instrukcje, informacje), artykułowane wyraźnie i powoli w standardowej odmianie języka:",
+      "items": [
+        {
+          "code": "2.1",
+          "label": "1)",
+          "text": "reaguje na polecenia;"
+        },
+        {
+          "code": "2.2",
+          "label": "2)",
+          "text": "rozumie wypowiedź lub jej fragment na poziomie ogólnym: określa główną myśl, intencje nadawcy lub autora, kontekst (np. formę, czas, miejsce, sytuację, uczestników);"
+        },
+        {
+          "code": "2.3",
+          "label": "3)",
+          "text": "rozumie wypowiedź lub jej fragment na poziomie szczegółowym: znajduje w niej określone informacje;"
+        },
+        {
+          "code": "2.4",
+          "label": "4)",
+          "text": "układa informacje w określonym porządku."
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": "",
+      "intro": "Uczeń rozumie bardzo proste wypowiedzi pisemne (np. e-maile, wiadomości w komunikatorach, napisy, ulotki, etykiety, jadłospisy, ogłoszenia, krótkie teksty informacyjne, rozkłady jazdy, komiksy, posty, teksty narracyjne):",
+      "items": [
+        {
+          "code": "3.1",
+          "label": "1)",
+          "text": "rozumie tekst lub jego fragment na poziomie ogólnym: określa główną myśl, intencje autora, kontekst wypowiedzi (np. nadawcę, odbiorcę, formę tekstu, czas, miejsce, sytuację);"
+        },
+        {
+          "code": "3.2",
+          "label": "2)",
+          "text": "układa informacje w określonym porządku;"
+        },
+        {
+          "code": "3.3",
+          "label": "3)",
+          "text": "rozumie tekst lub jego fragment na poziomie szczegółowym: znajduje w nim określone informacje."
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "title": "",
+      "intro": "Uczeń tworzy bardzo krótkie, proste, spójne i logiczne wypowiedzi ustne, zachowując zasady grzeczności językowej:",
+      "items": [
+        {
+          "code": "4.1",
+          "label": "1)",
+          "text": "opisuje ludzi, zwierzęta, przedmioty, miejsca i zjawiska;"
+        },
+        {
+          "code": "4.2",
+          "label": "2)",
+          "text": "opowiada o czynnościach, doświadczeniach i wydarzeniach z teraźniejszości;"
+        },
+        {
+          "code": "4.3",
+          "label": "3)",
+          "text": "opowiada o czynnościach i doświadczeniach z przeszłości z użyciem kilku do kilkunastu wybranych czasowników (np. być, mieć, iść, robić, brać, widzieć, kupować, jeść, pić, grać, dawać, dostawać);"
+        },
+        {
+          "code": "4.4",
+          "label": "4)",
+          "text": "przedstawia intencje i plany na przyszłość;"
+        },
+        {
+          "code": "4.5",
+          "label": "5)",
+          "text": "opisuje upodobania;"
+        },
+        {
+          "code": "4.6",
+          "label": "6)",
+          "text": "wyraża i uzasadnia swoje opinie;"
+        },
+        {
+          "code": "4.7",
+          "label": "7)",
+          "text": "wyraża uczucia i emocje;"
+        },
+        {
+          "code": "4.8",
+          "label": "8)",
+          "text": "udziela wskazówek i instrukcji;"
+        },
+        {
+          "code": "4.9",
+          "label": "9)",
+          "text": "stosuje zwroty i formy grzecznościowe."
+        }
+      ]
+    },
+    {
+      "code": "5",
+      "title": "",
+      "intro": "Uczeń, posługując się właściwym dla danego języka obcego alfabetem lub sposobem zapisu, tworzy bardzo krótkie, proste, spójne i logiczne wypowiedzi pisemne (np. wiadomość, post, e-mail, historyjkę), z zachowaniem zasad grzeczności językowej oraz, jeśli to konieczne, zasad konstruowania tekstów danego rodzaju:",
+      "items": [
+        {
+          "code": "5.1",
+          "label": "1)",
+          "text": "opisuje ludzi, zwierzęta, przedmioty, miejsca i zjawiska;"
+        },
+        {
+          "code": "5.2",
+          "label": "2)",
+          "text": "opowiada o czynnościach, doświadczeniach i wydarzeniach z teraźniejszości;"
+        },
+        {
+          "code": "5.3",
+          "label": "3)",
+          "text": "opowiada o czynnościach z przeszłości z użyciem kilku do kilkunastu wybranych czasowników (np. być, mieć, iść, robić, brać, widzieć, kupować, jeść, pić, grać, dawać, dostawać);"
+        },
+        {
+          "code": "5.4",
+          "label": "4)",
+          "text": "przedstawia intencje i plany na przyszłość;"
+        },
+        {
+          "code": "5.5",
+          "label": "5)",
+          "text": "opisuje upodobania;"
+        },
+        {
+          "code": "5.6",
+          "label": "6)",
+          "text": "wyraża i uzasadnia swoje opinie;"
+        },
+        {
+          "code": "5.7",
+          "label": "7)",
+          "text": "wyraża uczucia i emocje;"
+        },
+        {
+          "code": "5.8",
+          "label": "8)",
+          "text": "udziela wskazówek i instrukcji;"
+        },
+        {
+          "code": "5.9",
+          "label": "9)",
+          "text": "stosuje zwroty i formy grzecznościowe."
+        }
+      ]
+    },
+    {
+      "code": "6",
+      "title": "",
+      "intro": "Uczeń reaguje ustnie w najbardziej typowych sytuacjach życia codziennego, w sposób zrozumiały, adekwatnie do sytuacji komunikacyjnej, zachowując zasady grzeczności językowej:",
+      "items": [
+        {
+          "code": "6.1",
+          "label": "1)",
+          "text": "przedstawia siebie i inne osoby;"
+        },
+        {
+          "code": "6.2",
+          "label": "2)",
+          "text": "nawiązuje kontakty towarzyskie; rozpoczyna, prowadzi i kończy rozmowę; podtrzymuje rozmowę, a w przypadku trudności w jej przebiegu prosi np. o wyjaśnienie, powtórzenie lub doprecyzowanie; upewnia się, że rozmówca zrozumiał jego wypowiedź;"
+        },
+        {
+          "code": "6.3",
+          "label": "3)",
+          "text": "uzyskuje i przekazuje informacje i wyjaśnienia;"
+        },
+        {
+          "code": "6.4",
+          "label": "4)",
+          "text": "wyraża swoje opinie, pyta o opinie, zgadza się lub nie zgadza się z opiniami innych osób;"
+        },
+        {
+          "code": "6.5",
+          "label": "5)",
+          "text": "wyraża i uzasadnia swoje upodobania, preferencje i intencje, pyta o upodobania, preferencje i intencje innych osób;"
+        },
+        {
+          "code": "6.6",
+          "label": "6)",
+          "text": "składa życzenia i gratulacje, odpowiada na życzenia i gratulacje;"
+        },
+        {
+          "code": "6.7",
+          "label": "7)",
+          "text": "zaprasza i odpowiada na zaproszenie;"
+        },
+        {
+          "code": "6.8",
+          "label": "8)",
+          "text": "proponuje, zachęca, przyjmuje i odrzuca propozycje, prowadzi proste negocjacje;"
+        },
+        {
+          "code": "6.9",
+          "label": "9)",
+          "text": "prosi o radę i udziela rady;"
+        },
+        {
+          "code": "6.10",
+          "label": "10)",
+          "text": "pyta o pozwolenie, udziela i odmawia pozwolenia;"
+        },
+        {
+          "code": "6.11",
+          "label": "11)",
+          "text": "ostrzega, nakazuje, zakazuje, instruuje;"
+        },
+        {
+          "code": "6.12",
+          "label": "12)",
+          "text": "wyraża prośbę oraz zgodę na spełnienie prośby lub odmowę spełnienia prośby;"
+        },
+        {
+          "code": "6.13",
+          "label": "13)",
+          "text": "wyraża uczucia i emocje (np. radość, wdzięczność, smutek, złość, współczucie);"
+        },
+        {
+          "code": "6.14",
+          "label": "14)",
+          "text": "stosuje zwroty i formy grzecznościowe."
+        }
+      ]
+    },
+    {
+      "code": "7",
+      "title": "",
+      "intro": "Uczeń, posługując się właściwym dla danego języka obcego alfabetem lub sposobem zapisu, tworzy – w reakcji na najbardziej typowe sytuacje życia codziennego – bardzo prosty, zrozumiały i adekwatny do sytuacji komunikacyjnej tekst pisany (np. wiadomość, formularz, post, e-mail, komentarz, wpis na czacie lub forum), z zachowaniem zasad grzeczności językowej:",
+      "items": [
+        {
+          "code": "7.1",
+          "label": "1)",
+          "text": "przedstawia siebie i inne osoby;"
+        },
+        {
+          "code": "7.2",
+          "label": "2)",
+          "text": "nawiązuje kontakty towarzyskie; rozpoczyna, prowadzi i kończy rozmowę (np. w komunikatorze); podtrzymuje rozmowę, a w przypadku trudności w jej przebiegu prosi np. o wyjaśnienie, doprecyzowanie;"
+        },
+        {
+          "code": "7.3",
+          "label": "3)",
+          "text": "uzyskuje i przekazuje informacje i wyjaśnienia (np. wypełnia formularz albo ankietę);"
+        },
+        {
+          "code": "7.4",
+          "label": "4)",
+          "text": "wyraża swoje opinie, pyta o opinie, zgadza się lub nie zgadza się z opiniami innych osób;"
+        },
+        {
+          "code": "7.5",
+          "label": "5)",
+          "text": "wyraża i uzasadnia swoje upodobania, preferencje i intencje, pyta o upodobania, preferencje i intencje innych osób;"
+        },
+        {
+          "code": "7.6",
+          "label": "6)",
+          "text": "składa życzenia i gratulacje, odpowiada na życzenia i gratulacje;"
+        },
+        {
+          "code": "7.7",
+          "label": "7)",
+          "text": "zaprasza i odpowiada na zaproszenie;"
+        },
+        {
+          "code": "7.8",
+          "label": "8)",
+          "text": "proponuje, zachęca, przyjmuje i odrzuca propozycje, prowadzi proste negocjacje;"
+        },
+        {
+          "code": "7.9",
+          "label": "9)",
+          "text": "prosi o radę i udziela rady;"
+        },
+        {
+          "code": "7.10",
+          "label": "10)",
+          "text": "pyta o pozwolenie, udziela i odmawia pozwolenia;"
+        },
+        {
+          "code": "7.11",
+          "label": "11)",
+          "text": "ostrzega, nakazuje, zakazuje, instruuje;"
+        },
+        {
+          "code": "7.12",
+          "label": "12)",
+          "text": "wyraża prośbę oraz zgodę na spełnienie prośby lub odmowę spełnienia prośby;"
+        },
+        {
+          "code": "7.13",
+          "label": "13)",
+          "text": "wyraża uczucia i emocje (np. radość, wdzięczność, smutek, złość, współczucie);"
+        },
+        {
+          "code": "7.14",
+          "label": "14)",
+          "text": "stosuje zwroty i formy grzecznościowe."
+        }
+      ]
+    },
+    {
+      "code": "8",
+      "title": "",
+      "intro": "Uczeń przetwarza bardzo prosty tekst ustnie lub pisemnie:",
+      "items": [
+        {
+          "code": "8.1",
+          "label": "1)",
+          "text": "przekazuje w języku obcym nowożytnym lub języku polskim informacje sformułowane w tym języku obcym;"
+        },
+        {
+          "code": "8.2",
+          "label": "2)",
+          "text": "przekazuje w języku obcym nowożytnym informacje sformułowane w języku polskim;"
+        },
+        {
+          "code": "8.3",
+          "label": "3)",
+          "text": "pracując w parze lub w grupie, współtworzy wypowiedź pisemną lub ustną w języku obcym nowożytnym;"
+        },
+        {
+          "code": "8.4",
+          "label": "4)",
+          "text": "pracując w parze lub w grupie, uzgadnia znaczenie przeczytanego lub wysłuchanego tekstu w języku obcym nowożytnym;"
+        },
+        {
+          "code": "8.5",
+          "label": "5)",
+          "text": "przekazuje w języku obcym nowożytnym informacje zawarte w materiałach wizualnych (np. wykresach, mapach, symbolach, piktogramach) lub audiowizualnych (np. filmach, reklamach);"
+        },
+        {
+          "code": "8.6",
+          "label": "6)",
+          "text": "przekazuje w języku polskim informacje zawarte w obcojęzycznych materiałach wizualnych (np. wykresach, mapach, symbolach, piktogramach) lub audiowizualnych (np. filmach, reklamach);"
+        },
+        {
+          "code": "8.7",
+          "label": "7)",
+          "text": "przedstawia publicznie w języku obcym nowożytnym wcześniej przygotowany materiał (np. prezentację, film)."
+        }
+      ]
+    },
+    {
+      "code": "9",
+      "title": "",
+      "intro": "Uczeń posługuje się strategiami i technikami uczenia się języka obcego nowożytnego, w tym z wykorzystaniem narzędzi cyfrowych, adekwatnymi do realizowanego zadania oraz zgodnymi z jego indywidualnymi preferencjami:",
+      "items": [
+        {
+          "code": "9.1",
+          "label": "1)",
+          "text": "wykazuje się świadomością językową (np. podobieństw i różnic między językami);"
+        },
+        {
+          "code": "9.2",
+          "label": "2)",
+          "text": "wykorzystuje techniki samodzielnej pracy nad językiem (np. korzystanie ze słownika, poprawianie błędów, prowadzenie notatek, stosowanie mnemotechnik, korzystanie z tekstów kultury w języku obcym nowożytnym);"
+        },
+        {
+          "code": "9.3",
+          "label": "3)",
+          "text": "współdziała w parze lub w grupie w celu doskonalenia własnych umiejętności językowych lub pomocy innym uczniom w rozwijaniu umiejętności językowych;"
+        },
+        {
+          "code": "9.4",
+          "label": "4)",
+          "text": "korzysta z różnych źródeł informacji w języku obcym nowożytnym, również za pomocą technologii informacyjno-komunikacyjnych;"
+        },
+        {
+          "code": "9.5",
+          "label": "5)",
+          "text": "stosuje strategie komunikacyjne (np. domyślanie się znaczenia wyrazów z kontekstu, identyfikowanie słów kluczy lub internacjonalizmów) oraz strategie kompensacyjne w przypadku braków leksykalnych lub gramatycznych (np. upraszczanie wypowiedzi, zastępowanie wyrazu innym, opisywanie, wykorzystywanie środków niewerbalnych);"
+        },
+        {
+          "code": "9.6",
+          "label": "6)",
+          "text": "dokonuje samooceny własnej pracy oraz własnych postępów w nauce języka obcego nowożytnego;"
+        },
+        {
+          "code": "9.7",
+          "label": "7)",
+          "text": "wykorzystuje informację zwrotną, w tym o popełnionym błędzie, jako wskazówkę dotyczącą zakresu wiedzy lub umiejętności, które wymagają doskonalenia lub rozwijania."
+        }
+      ]
+    },
+    {
+      "code": "10",
+      "title": "",
+      "intro": "Uczeń rozwija wiedzę, umiejętności oraz postawy, w tym rozumienie własnej tożsamości kulturowej, niezbędne do efektywnego funkcjonowania w wielokulturowym świecie:",
+      "items": [
+        {
+          "code": "10.1",
+          "label": "1)",
+          "text": "wykorzystuje wiedzę o krajach, społeczeństwach i kulturach społeczności, które posługują się danym językiem obcym nowożytnym, do realizacji pozostałych wymagań szczegółowych dotyczących wiedzy i umiejętności;"
+        },
+        {
+          "code": "10.2",
+          "label": "2)",
+          "text": "dostrzega podobieństwa i różnice między kulturą własną, kulturą kraju ojczystego a kulturą społeczności, które posługują się danym językiem obcym nowożytnym, uwzględniając kontekst lokalny, europejski i globalny;"
+        },
+        {
+          "code": "10.3",
+          "label": "3)",
+          "text": "przejawia wrażliwość międzykulturową;"
+        },
+        {
+          "code": "10.4",
+          "label": "4)",
+          "text": "odróżnia stereotypy od faktów dotyczących kultury własnej, kultury kraju ojczystego oraz kultury społeczności, które posługują się danym językiem obcym nowożytnym."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka obcego nowożytnego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej dwa doświadczenia edukacyjne wybrane z klasą i nauczycielem. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie opracowuje materiały do nauki języka obcego nowożytnego (np. samouczki, infografiki, quizy) i przekazuje je do wykorzystania przez inne osoby;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie lub w grupie przygotowuje, realizuje i prezentuje przed klasą materiał w języku obcym nowożytnym o charakterze artystycznym, informacyjnym lub publicystycznym (np. podcast, krótki film, wideoesej, reportaż, teledysk, spot reklamowy);"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie przygotowuje i prezentuje w języku obcym nowożytnym projekt kampanii społecznej;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w grupie tworzy słowniczek audiowizualny (np. słownictwa zgodnego z zainteresowaniami młodzieży) z możliwością rozszerzenia go na formę wielojęzyczną;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "przeprowadza rozmowę, w tym rozmowę online ustnie lub pisemnie, z użytkownikiem języka obcego nowożytnego w celu realizacji konkretnego zadania (np. wywiadu, negocjacji);"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "indywidualnie lub w grupie uczestniczy w wydarzeniu o charakterze kulturalnym w języku obcym nowożytnym (np. w seansie filmowym, koncercie, przedstawieniu) oraz przygotowuje i przedstawia jego recenzję w języku obcym nowożytnym;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "w grupie organizuje i prowadzi w języku obcym nowożytnym wydarzenie o charakterze kulturalnym (np. spotkanie z interesującym użytkownikiem języka obcego nowożytnego);"
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "indywidualnie lub w grupie przygotowuje i przeprowadza grę, integrującą znajomość języka obcego nowożytnego (np. z wiedzą kulturową lub z zakresu wybranych zajęć edukacyjnych);"
+        },
+        {
+          "code": "S1.9",
+          "label": "9.",
+          "text": "w grupie organizuje przedsięwzięcie promujące uczenie się języka obcego nowożytnego i wiedzę o krajach, społeczeństwach i kulturach społeczności, które posługują się tym językiem;"
+        },
+        {
+          "code": "S1.10",
+          "label": "10.",
+          "text": "przygotowuje się do debaty i uczestniczy w debacie w języku obcym nowożytnym na temat uzgodniony z innymi uczniami;"
+        },
+        {
+          "code": "S1.11",
+          "label": "11.",
+          "text": "indywidualnie lub w grupie przygotowuje tłumaczenie, odpowiednio na język polski albo na język obcy nowożytny, wybranego samodzielnie tekstu kultury (np. fragmentu filmu, wiersza, piosenki) oraz prezentuje swoją pracę na forum klasy, omawiając problemy w tłumaczeniu, wynikające ze specyfiki obu języków i kultur;"
+        },
+        {
+          "code": "S1.12",
+          "label": "12.",
+          "text": "indywidualnie lub w grupie realizuje projekt twórczy pozwalający na doskonalenie umiejętności kreatywnego pisania (np. prowadzi dziennik, gazetkę lub blog w języku obcym nowożytnym, tworzy broszurę na temat kraju, którego języka się uczy);"
+        },
+        {
+          "code": "S1.13",
+          "label": "13.",
+          "text": "w grupie planuje wyjazd do kraju nauczanego języka w ramach określonego budżetu i prezentuje wyniki pracy w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.14",
+          "label": "14.",
+          "text": "przygotowuje i przedstawia omówienie wybranego tekstu literackiego w języku obcym nowożytnym (np. fragmentu powieści, opowiadania, dramatu) oraz dokonuje jego prezentacji i oceny w formie ustalonej z nauczycielem."
+        }
+      ]
+    }
+  ],
+  "conditions": "Nadrzędnym celem kształcenia językowego jest skuteczne porozumiewanie się w języku obcym nowożytnym – zarówno w mowie, jak i w piśmie – jednak u podstaw działań językowych w klasie powinna leżeć komunikacja w formie ustnej, obejmująca słuchanie, mówienie oraz reagowanie i przetwarzanie językowe.\nW kształceniu językowym niezbędne jest zapewnienie przez szkołę zajęć z języka obcego nowożytnego, którego uczeń uczył się w szkole podstawowej, szczególnie w przypadku języka obcego nowożytnego nauczanego jako pierwszy. Zmiana języka nauczanego jako pierwszy w szkole podstawowej na inny język obcy nowożytny nauczany jako pierwszy w liceum ogólnokształcącym i technikum jest możliwa m.in.:\n1) w przypadku oddziałów lub szkół dwujęzycznych, w których język nauczany jako drugi w szkole podstawowej może stać się językiem nauczanym jako pierwszy w liceum ogólnokształcącym i technikum;\n2) w przypadku klas wstępnych przygotowujących uczniów do kontynuowania nauki w oddziałach dwujęzycznych;\n3) w przypadku, gdy konieczność kontynuacji nauczania danego języka obcego nowożytnego jako pierwszego wiązałaby się z ograniczeniem możliwości wyboru liceum ogólnokształcącego i technikum.\nDecydując się w liceum ogólnokształcącym i technikum na zmianę języka nauczanego jako pierwszy, należy mieć świadomość, że na zakończenie kształcenia w tych typach szkół uczeń powinien osiągnąć poziom biegłości językowej wymagany na egzaminie maturalnym na poziomie podstawowym, to jest B1.\nNależy mieć na względzie, że rozwój umiejętności w zakresie języka obcego nowożytnego jest zależny od warunków, w których odbywa się kształcenie. Zadaniem szkoły jest zapewnienie takich warunków, w których godziny przeznaczone na kształcenie językowe są wykorzystywane w sposób optymalny.\nKształcenie w zakresie języka obcego nowożytnego nauczanego jako pierwszy i drugi powinno odbywać się w możliwie małych grupach o zbliżonym poziomie językowym.\nW procesie kształcenia językowego szczególnie istotne jest:\n1) tworzenie i wykorzystywanie takich zadań językowych, które stanowią ilustrację przydatności języka obcego nowożytnego do realizacji własnych celów komunikacyjnych uczniów, w tym związanych z ich planami edukacyjnymi, a w technikum – z zawodem, w którym się kształcą, spójnych z potrzebami poznawczymi, emocjonalnymi i społecznymi uczniów;\n2) stosowanie metody małych kroków, polegającej na dzieleniu złożonych zagadnień na mniejsze części, których opanowanie daje uczniom satysfakcję i poczucie sukcesu;\n3) uporządkowanie treści nauczania w sposób sprzyjający osiąganiu przez uczniów coraz wyższego stopnia poprawności językowej;\n4) traktowanie błędu językowego jako nieodłącznego elementu procesu uczenia się;\n5) przekazywanie konstruktywnej informacji zwrotnej;\n6) prowadzenie zajęć z języka obcego nowożytnego w sali wyposażonej w pomoce wizualne, słowniki, sprzęt umożliwiający odtwarzanie plików audio i wideo w dobrej jakości, komputer ze stałym łączem internetowym oraz stoliki w ustawieniu sprzyjającym komunikacji i pracy w grupie;\n7) używanie języka obcego nowożytnego jako języka komunikacji podczas zajęć w interakcjach nauczyciel–uczeń oraz uczeń–uczeń;\n8) stosowanie różnorodnych, adekwatnych do stawianych celów, form, metod i technik pracy, w tym ćwiczeń bazujących na pracy w parach lub grupach, które dają możliwość rozwijania m.in. umiejętności współpracy;\n9) wykorzystywanie autentycznych materiałów źródłowych – tekstów, zdjęć, filmów, nagrań audio, w tym prezentujących różnorodne warianty danego języka obcego nowożytnego, zarówno rodzimych, jak i nierodzimych użytkowników języka, również z użyciem narzędzi związanych z technologiami informacyjno-komunikacyjnymi;\n10) wykorzystywanie – odpowiednio do celów kształcenia, potrzeb uczniów oraz możliwości organizacyjnych – dydaktycznie zasadnych rozwiązań z zakresu technologii informacyjno-komunikacyjnych jako narzędzi wspierających rozwijanie umiejętności rozumienia, tworzenia, reagowania i przetwarzania językowego;\n11) monitorowanie przez uczniów własnych postępów i refleksja nad uczeniem się, w tym budowanie świadomości długotrwałości procesu opanowywania umiejętności językowych;\n12) zachęcanie uczniów do podejmowania samodzielnych aktywności, m.in. w ramach realizowania kolejnych doświadczeń edukacyjnych, pracy z wykorzystaniem filmów, zasobów internetu, książek (np. uproszczonych lektur), komunikatorów i mediów społecznościowych, w odpowiednim zakresie i stosownie do wieku uczniów, służących doskonaleniu własnych umiejętności językowych, których efektem jest stopniowo rozwijana autonomia;\n13) rozwijanie umiejętności uczenia się, w tym strategii uczenia się języków obcych, planowania własnej nauki oraz dokonywania samooceny;\n14) wykorzystywanie zajęć z języka obcego nowożytnego do rozwijania wrażliwości międzykulturowej oraz kształtowania postawy ciekawości, szacunku i otwartości wobec innych kultur;\n15) podejmowanie przez szkołę działań nakierowanych na organizowanie wydarzeń związanych z językami obcymi nowożytnymi (np. konkursów, wystaw, seansów filmowych, spotkań czytelniczych, dni języków obcych nowożytnych, zajęć teatralnych, wymian międzynarodowych), umożliwiających uczniom kontakt z rodzimymi użytkownikami języka oraz innymi użytkownikami języka, którego uczą się w szkole.\nNa zajęciach z języka obcego nowożytnego uczniowie korzystają z doświadczeń zdobytych w trakcie dotychczasowej nauki języków obcych, wykorzystują poznane strategie kompensacyjne oraz różne techniki i strategie uczenia się, w tym polegające na identyfikowaniu podobieństw i różnic między językami.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wariant = poziom biegłości (ESOKJ) z projektu IBE: POZIOM A1+. Poziom oczekiwany na zakończenie nauki dla 2. języka rozpoczynanego w LO/technikum. Cele kształcenia i wymagania dotyczące doświadczeń edukacyjnych są w projekcie wspólne dla wszystkich poziomów – skopiowane do każdego pliku. Wg projektu IBE wymagań języka obcego nie dzieli się na rok bazowy; zakres rozszerzony można rozpocząć od kl. I. Wstęp projektu: Podstawa programowa w zakresie przedmiotu język obcy nowożytny jest wspólna dla wszystkich języków obcych nowożytnych.\nNadrzędnym celem kształcenia w zakresie języka obcego nowożytnego jest skuteczne porozumiewanie się, w szczególności w mowie.\nUczenie się języka obcego nowożytnego umożliwia uczniom porozumiewanie się, wyrażanie swoich myśli i reagowanie na wypowiedzi sformułowane w języku obcym nowożytnym, a tym samym pogłębia ich rozumienie świata oraz rozwija otwartość na różnorodność językową i kulturową.\nW nauczaniu języka obcego nowożytnego obowiązują zasady spiralności, czyli cyklicznego powracania do wcześniej omawianych zagadnień, oraz kumulatywności, czyli nadbudowywania wiadomości i umiejętności przy każdym powrocie do zagadnienia wcześniej omawianego.\nKażdy uczeń liceum ogólnokształcącego i technikum obowiązkowo uczy się dwóch języków obcych nowożytnych. Zasadą powinno być zapewnienie uczniowi możliwości kontynuowania nauki tego samego języka obcego nowożytnego nauczanego jako pierwszy na wszystkich etapach edukacyjnych.\nW podstawie programowej w zakresie przedmiotu język obcy nowożytny nie wyodrębnia się wymagań realizowanych w roku bazowym. Naukę w zakresie rozszerzonym można rozpocząć od pierwszej klasy liceum ogólnokształcącego albo technikum.\nDodatkowo przewidziano możliwość nauczania języka obcego nowożytnego:\n1) pierwszego – w zwiększonej liczbie godzin, w zakresie rozszerzonym;\n2) pierwszego albo drugiego – w zwiększonej liczbie godzin w oddziałach lub szkołach dwujęzycznych.\nUwzględniając doświadczenia uczniów w zakresie uczenia się danego języka obcego nowożytnego w szkole podstawowej, w podstawie programowej dla liceum ogólnokształcącego i technikum określono wymagania dla sześciu poziomów biegłości językowej, zwanych dalej „poziomami”. Poziomy te zostały oznaczone symbolami wynikającymi z Europejskiego Systemu Opisu Kształcenia Językowego i są to: A1+, A2, A2+, B1, B2 oraz B2+.\nNauczyciel języka obcego nowożytnego – zarówno nauczanego jako pierwszy, jak i jako drugi – biorąc pod uwagę m.in. osiągnięty przez uczniów poziom biegłości językowej w zakresie danego języka obcego nowożytnego, decyduje o realizacji jednego z poziomów określonych w podstawie programowej. Na zakończenie nauki w liceum ogólnokształcącym albo technikum oczekiwanym od ucznia poziomem biegłości językowej jest:\n1) poziom B1 – dla języka obcego nowożytnego nauczanego jako pierwszy w zakresie podstawowym;\n2) poziom B2 – dla języka obcego nowożytnego nauczanego jako pierwszy w zakresie rozszerzonym;\n3) poziom A2 – dla języka obcego nowożytnego nauczanego jako drugi, jeżeli uczeń kontynuuje naukę tego języka obcego nowożytnego, którego uczył się w szkole podstawowej;\n4) poziom A1+ – dla języka obcego nowożytnego nauczanego jako drugi, jeżeli naukę tego języka obcego nowożytnego uczeń rozpoczyna w liceum ogólnokształcącym albo technikum;\n5) poziom B2+ – dla języka obcego nowożytnego nauczanego w oddziałach lub szkołach dwujęzycznych.\nOczekiwany poziom biegłości językowej ucznia jest najniższym poziomem podstawy programowej w zakresie przedmiotu język obcy nowożytny realizowanym w liceum ogólnokształcącym i technikum w przypadku języka obcego nowożytnego nauczanego odpowiednio jako pierwszy albo jako drugi.\nDla poziomu B2+ w wymaganiach szczegółowych nie określa się zakresu środków leksykalnych. Umożliwia to elastyczne dostosowanie procesu kształcenia do możliwości i zainteresowań uczniów, a w przypadku oddziałów dwujęzycznych – do ich różnorodnych profili.\nNauczyciel języka obcego nowożytnego może również podjąć decyzję o realizacji podstawy programowej w zakresie przedmiotu język obcy nowożytny na poziomie wyższym niż oczekiwany. W przypadku chęci realizacji poziomu wyższego niż B2+ kluczowe jest rozwijanie zasobu środków językowych, w tym ich poprawności.\nJeżeli język obcy nowożytny nauczany jako drugi w liceum ogólnokształcącym albo technikum to ten sam język, którego uczeń uczył się w szkole podstawowej, to szkoła ponadpodstawowa powinna podjąć działania umożliwiające osiągnięcie przez tego ucznia, na zakończenie nauki w liceum ogólnokształcącym albo technikum, wyższego poziomu biegłości językowej niż poziom osiągnięty w szkole podstawowej.\nDla każdego poziomu podstawy programowej w zakresie przedmiotu język obcy nowożytny założono do realizacji siedem celów. Treści nauczania, służące realizacji założonych celów, są określone w wymaganiach szczegółowych dotyczących wiedzy i umiejętności. Liczba i złożoność tych wymagań rosną adekwatnie do realizowanego poziomu."
+  }
+}

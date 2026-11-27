@@ -1,0 +1,1167 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "biologia",
+  "subjectName": "Biologia",
+  "level": null,
+  "variant": null,
+  "grades": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Nauczanie biologii w szkole podstawowej ma na celu rozwijanie u uczniów naturalnej chęci poznawania świata, kształtowanie u nich właściwej postawy wobec przyrody i środowiska. Człowiek jako integralna część świata ożywionego powinien poznać podstawy jego funkcjonowania. O tym traktują treści dotyczące różnorodności biologicznej i środowiska przyrodniczego, a także ich ochrony.\nNiezwykle istotnym aspektem nauczania biologii jest zdrowie człowieka, stąd w podstawie programowej w zakresie przedmiotu biologia bardzo ważne są zagadnienia dotyczące anatomii, fizjologii, zasad higieny oraz ochrony zdrowia.\nAby zrozumieć istotę nauki o życiu, nieodzowna jest także wiedza praktyczna. Stawianie pytań oraz wyszukiwanie odpowiedzi, zgodnie z metodą naukową, wymaga od ucznia nabycia szeregu umiejętności takich jak: analizowanie różnorodnych źródeł informacji, planowanie i przeprowadzanie prostych doświadczeń oraz obserwacji w szkole i w terenie.\nBiologia jako nauka interdyscyplinarna kształtuje u uczniów myślenie naukowe i krytyczne podejście do informacji. Umiejętności te przydatne są zarówno w codziennym życiu, jak i w dalszej edukacji. Nauka biologii w szkole podstawowej umożliwi zatem uczniom nabycie niezbędnej wiedzy użytecznej w każdej sferze życia oraz rozwijanie ich kompetencji kluczowych.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "147–161"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Znajomość różnorodności biologicznej oraz podstawowych zjawisk i procesów biologicznych. Uczeń:",
+      "text": "Znajomość różnorodności biologicznej oraz podstawowych zjawisk i procesów biologicznych. Uczeń:"
+    },
+    {
+      "code": "II",
+      "title": "Planowanie i przeprowadzanie obserwacji oraz doświadczeń; wnioskowanie w oparciu o ich wyniki. Uczeń:",
+      "text": "Planowanie i przeprowadzanie obserwacji oraz doświadczeń; wnioskowanie w oparciu o ich wyniki. Uczeń:"
+    },
+    {
+      "code": "III",
+      "title": "Posługiwanie się informacjami pochodzącymi z analizy materiałów źródłowych.",
+      "text": "Posługiwanie się informacjami pochodzącymi z analizy materiałów źródłowych."
+    },
+    {
+      "code": "IV",
+      "title": "Rozumowanie i zastosowanie nabytej wiedzy do rozwiązywania problemów biologicznych. Uczeń:",
+      "text": "Rozumowanie i zastosowanie nabytej wiedzy do rozwiązywania problemów biologicznych. Uczeń:"
+    },
+    {
+      "code": "V",
+      "title": "Znajomość uwarunkowań zdrowia człowieka. Uczeń:",
+      "text": "Znajomość uwarunkowań zdrowia człowieka. Uczeń:"
+    },
+    {
+      "code": "VI",
+      "title": "Postawa wobec przyrody i środowiska. Uczeń:",
+      "text": "Postawa wobec przyrody i środowiska. Uczeń:"
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Organizacja i chemizm życia.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "przedstawia hierarchiczną organizację budowy organizmów;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dokonuje obserwacji mikroskopowych komórki (podstawowej jednostki życia), rozpoznaje (pod mikroskopem, na schemacie, na zdjęciu lub na podstawie opisu) podstawowe elementy budowy komórki (błona komórkowa, cytoplazma, jądro komórkowe, chloroplast, mitochondrium, wakuola, ściana komórkowa) i przedstawia ich funkcje;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "porównuje budowę komórki bakterii, roślin i zwierząt, wskazując cechy umożliwiające ich rozróżnienie;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "przedstawia istotę fotosyntezy jako jednego ze sposobów odżywiania się organizmów (substraty, produkty i warunki przebiegu procesu) oraz planuje i przeprowadza doświadczenie wykazujące wpływ wybranych czynników na intensywność procesu fotosyntezy;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "przedstawia oddychanie tlenowe i fermentację jako sposoby uwalniania energii potrzebnej do życia (substraty, produkty i warunki przebiegu procesów) oraz planuje i przeprowadza doświadczenie wykazujące, że podczas fermentacji drożdże wydzielają dwutlenek węgla;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "przedstawia czynności życiowe organizmów."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Różnorodność życia.",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Klasyfikacja organizmów. Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "przedstawia zasady systemu klasyfikacji biologicznej;"
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "przedstawia charakterystyczne cechy organizmów pozwalające przyporządkować je do odpowiedniego królestwa."
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Wirusy – bezkomórkowe formy materii. Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "uzasadnia, dlaczego wirusy nie są organizmami;"
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "przedstawia drogi rozprzestrzeniania się i zasady profilaktyki chorób wywoływanych przez wirusy (grypa, ospa, różyczka, świnka, odra, AIDS)."
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Bakterie – organizmy jednokomórkowe. Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "podaje miejsca występowania bakterii;"
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "przedstawia czynności życiowe bakterii;"
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "przedstawia drogi rozprzestrzeniania się i zasady profilaktyki chorób wywoływanych przez bakterie (gruźlica, borelioza, tężec, salmonelloza);"
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "wyjaśnia znaczenie bakterii w przyrodzie i dla człowieka."
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Różnorodność i jedność roślin:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "mchy – uczeń:",
+              "items": [
+                {
+                  "code": "II.4.1.a",
+                  "label": "a)",
+                  "text": "dokonuje obserwacji przedstawicieli mchów (zdjęcia, ryciny, okazy żywe) i przedstawia cechy ich budowy zewnętrznej,"
+                },
+                {
+                  "code": "II.4.1.b",
+                  "label": "b)",
+                  "text": "na podstawie obecności charakterystycznych cech identyfikuje nieznany organizm jako przedstawiciela mchów;"
+                }
+              ]
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "paprociowe – uczeń:",
+              "items": [
+                {
+                  "code": "II.4.2.a",
+                  "label": "a)",
+                  "text": "dokonuje obserwacji przedstawicieli paprociowych (zdjęcia, ryciny, okazy żywe) oraz przedstawia cechy ich budowy zewnętrznej,"
+                },
+                {
+                  "code": "II.4.2.b",
+                  "label": "b)",
+                  "text": "na podstawie obecności charakterystycznych cech identyfikuje nieznany organizm jako przedstawiciela paprociowych,"
+                },
+                {
+                  "code": "II.4.2.c",
+                  "label": "c)",
+                  "text": "wyjaśnia znaczenie paprociowych w przyrodzie;"
+                }
+              ]
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "rośliny nagonasienne – uczeń:",
+              "items": [
+                {
+                  "code": "II.4.3.a",
+                  "label": "a)",
+                  "text": "przedstawia cechy budowy zewnętrznej rośliny nagonasiennej na przykładzie sosny,"
+                },
+                {
+                  "code": "II.4.3.b",
+                  "label": "b)",
+                  "text": "rozpoznaje przedstawicieli rodzimych drzew nagonasiennych,"
+                },
+                {
+                  "code": "II.4.3.c",
+                  "label": "c)",
+                  "text": "przedstawia znaczenie roślin nagonasiennych w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.4.4",
+              "label": "4)",
+              "text": "rośliny okrytonasienne – uczeń:",
+              "items": [
+                {
+                  "code": "II.4.4.a",
+                  "label": "a)",
+                  "text": "rozróżnia formy morfologiczne roślin okrytonasiennych (rośliny zielne, krzewinki, krzewy, drzewa),"
+                },
+                {
+                  "code": "II.4.4.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji rośliny okrytonasiennej (zdjęcia, ryciny, okazy żywe); rozpoznaje jej organy i określa ich funkcje (korzeń, łodyga, liść, kwiat, owoc),"
+                },
+                {
+                  "code": "II.4.4.c",
+                  "label": "c)",
+                  "text": "rozróżnia elementy budowy kwiatu i określa ich funkcje w rozmnażaniu płciowym,"
+                },
+                {
+                  "code": "II.4.4.d",
+                  "label": "d)",
+                  "text": "planuje i przeprowadza doświadczenie wykazujące wpływ wybranego czynnika środowiska (temperatura, dostęp światła lub wody) na proces kiełkowania nasion,"
+                },
+                {
+                  "code": "II.4.4.e",
+                  "label": "e)",
+                  "text": "przedstawia sposoby rozprzestrzeniania się nasion,"
+                },
+                {
+                  "code": "II.4.4.f",
+                  "label": "f)",
+                  "text": "rozpoznaje przedstawicieli rodzimych drzew liściastych,"
+                },
+                {
+                  "code": "II.4.4.g",
+                  "label": "g)",
+                  "text": "przedstawia znaczenie roślin okrytonasiennych w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.4.5",
+              "label": "5)",
+              "text": "uczeń identyfikuje nieznany organizm jako przedstawiciela jednej z grup wymienionych w pkt 1–4 na podstawie jego cech morfologicznych."
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Grzyby – organizmy cudzożywne. Uczeń:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "przedstawia środowiska życia grzybów (w tym grzybów porostowych);"
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "wymienia cechy umożliwiające zaklasyfikowanie organizmu do grzybów;"
+            },
+            {
+              "code": "II.5.3",
+              "label": "3)",
+              "text": "wykazuje różnorodność budowy grzybów (jednokomórkowe, wielokomórkowe);"
+            },
+            {
+              "code": "II.5.4",
+              "label": "4)",
+              "text": "przedstawia wybrane czynności życiowe grzybów (odżywianie, oddychanie);"
+            },
+            {
+              "code": "II.5.5",
+              "label": "5)",
+              "text": "przedstawia znaczenie grzybów w przyrodzie i dla człowieka."
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Różnorodność i jedność świata zwierząt:",
+          "items": [
+            {
+              "code": "II.6.1",
+              "label": "1)",
+              "text": "tkanki – uczeń dokonuje obserwacji i rozpoznaje (pod mikroskopem, na schemacie, na zdjęciu lub na podstawie opisu) tkanki zwierzęce na przykładzie organizmu człowieka (tkanka nabłonkowa, mięśniowa, łączna, nerwowa) i wskazuje ich cechy adaptacyjne do pełnienia określonych funkcji;"
+            },
+            {
+              "code": "II.6.2",
+              "label": "2)",
+              "text": "płazińce – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.2.a",
+                  "label": "a)",
+                  "text": "przedstawia środowiska i tryb życia płazińców,"
+                },
+                {
+                  "code": "II.6.2.b",
+                  "label": "b)",
+                  "text": "obserwuje przedstawicieli płazińców (zdjęcia, filmy, schematy itd.) i przedstawia cechy wspólne tej grupy zwierząt,"
+                },
+                {
+                  "code": "II.6.2.c",
+                  "label": "c)",
+                  "text": "wykazuje związek budowy morfologicznej tasiemców z pasożytniczym trybem życia,"
+                },
+                {
+                  "code": "II.6.2.d",
+                  "label": "d)",
+                  "text": "przedstawia drogi inwazji płazińców pasożytniczych i omawia sposoby profilaktyki chorób wywoływanych przez wybrane pasożyty (tasiemiec uzbrojony i tasiemiec nieuzbrojony);"
+                }
+              ]
+            },
+            {
+              "code": "II.6.3",
+              "label": "3)",
+              "text": "nicienie – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.3.a",
+                  "label": "a)",
+                  "text": "przedstawia środowisko i tryb życia nicieni,"
+                },
+                {
+                  "code": "II.6.3.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji przedstawicieli nicieni (zdjęcia, filmy, schematy itd.) i przedstawia cechy wspólne tej grupy zwierząt,"
+                },
+                {
+                  "code": "II.6.3.c",
+                  "label": "c)",
+                  "text": "przedstawia drogi inwazji nicieni pasożytniczych (owsik) i omawia sposoby profilaktyki owsicy;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.4",
+              "label": "4)",
+              "text": "pierścienice (skąposzczety i pijawki) – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.4.a",
+                  "label": "a)",
+                  "text": "przedstawia środowisko życia, cechy morfologiczne oraz przystosowania pierścienic do trybu życia,"
+                },
+                {
+                  "code": "II.6.4.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji poznanych przedstawicieli pierścienic (zdjęcia, filmy, schematy itd.) i przedstawia cechy wspólne tej grupy zwierząt,"
+                },
+                {
+                  "code": "II.6.4.c",
+                  "label": "c)",
+                  "text": "przedstawia znaczenie pierścienic w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.5",
+              "label": "5)",
+              "text": "stawonogi (skorupiaki, owady i pajęczaki) – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.5.a",
+                  "label": "a)",
+                  "text": "przedstawia środowisko życia, cechy morfologiczne oraz tryb życia skorupiaków, owadów i pajęczaków oraz wskazuje cechy adaptacyjne umożliwiające im opanowanie różnych środowisk,"
+                },
+                {
+                  "code": "II.6.5.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji przedstawicieli stawonogów (zdjęcia, filmy, schematy itd.) i przedstawia cechy wspólne tej grupy zwierząt,"
+                },
+                {
+                  "code": "II.6.5.c",
+                  "label": "c)",
+                  "text": "przedstawia znaczenie stawonogów w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.6",
+              "label": "6)",
+              "text": "mięczaki – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.6.a",
+                  "label": "a)",
+                  "text": "przedstawia środowisko życia, cechy morfologiczne oraz tryb życia ślimaków, małży i głowonogów,"
+                },
+                {
+                  "code": "II.6.6.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji przedstawicieli mięczaków (zdjęcia, filmy, schematy itd.) i przedstawia cechy wspólne tej grupy zwierząt,"
+                },
+                {
+                  "code": "II.6.6.c",
+                  "label": "c)",
+                  "text": "przedstawia znaczenie mięczaków w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.7",
+              "label": "7)",
+              "text": "różnorodność zwierząt bezkręgowych – uczeń identyfikuje nieznany organizm jako przedstawiciela jednej z grup wymienionych w pkt 2–6 na podstawie jego cech morfologicznych;"
+            },
+            {
+              "code": "II.6.8",
+              "label": "8)",
+              "text": "ryby kostnoszkieletowe – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.8.a",
+                  "label": "a)",
+                  "text": "dokonuje obserwacji przedstawicieli ryb (zdjęcia, filmy, schematy, hodowle akwariowe itd.) i przedstawia ich cechy wspólne oraz opisuje przystosowania ryb do życia w wodzie,"
+                },
+                {
+                  "code": "II.6.8.b",
+                  "label": "b)",
+                  "text": "określa ryby jako zwierzęta zmiennocieplne,"
+                },
+                {
+                  "code": "II.6.8.c",
+                  "label": "c)",
+                  "text": "przedstawia sposób rozmnażania i rozwój ryb,"
+                },
+                {
+                  "code": "II.6.8.d",
+                  "label": "d)",
+                  "text": "przedstawia znaczenie ryb w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.9",
+              "label": "9)",
+              "text": "płazy bezogonowe i ogoniaste – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.9.a",
+                  "label": "a)",
+                  "text": "dokonuje obserwacji przedstawicieli płazów (zdjęcia, filmy, schematy, okazy naturalne w terenie itd.) i przedstawia ich cechy wspólne oraz opisuje przystosowania płazów do życia w wodzie i na lądzie,"
+                },
+                {
+                  "code": "II.6.9.b",
+                  "label": "b)",
+                  "text": "określa płazy jako zwierzęta zmiennocieplne,"
+                },
+                {
+                  "code": "II.6.9.c",
+                  "label": "c)",
+                  "text": "przedstawia sposób rozmnażania i rozwój płazów,"
+                },
+                {
+                  "code": "II.6.9.d",
+                  "label": "d)",
+                  "text": "przedstawia znaczenie płazów w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.10",
+              "label": "10)",
+              "text": "gady – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.10.a",
+                  "label": "a)",
+                  "text": "dokonuje obserwacji przedstawicieli gadów (zdjęcia, filmy, schematy, okazy naturalne w terenie itd.) i przedstawia ich cechy wspólne oraz opisuje przystosowania gadów do życia na lądzie,"
+                },
+                {
+                  "code": "II.6.10.b",
+                  "label": "b)",
+                  "text": "określa gady jako zwierzęta zmiennocieplne,"
+                },
+                {
+                  "code": "II.6.10.c",
+                  "label": "c)",
+                  "text": "przedstawia sposób rozmnażania i rozwój gadów,"
+                },
+                {
+                  "code": "II.6.10.d",
+                  "label": "d)",
+                  "text": "przedstawia znaczenie gadów w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.11",
+              "label": "11)",
+              "text": "ptaki – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.11.a",
+                  "label": "a)",
+                  "text": "przedstawia różnorodność środowisk życia i cech morfologicznych ptaków,"
+                },
+                {
+                  "code": "II.6.11.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji przedstawicieli ptaków (zdjęcia, filmy, schematy, okazy naturalne w terenie itd.) i przedstawia ich cechy wspólne oraz opisuje przystosowania ptaków do lotu,"
+                },
+                {
+                  "code": "II.6.11.c",
+                  "label": "c)",
+                  "text": "określa ptaki jako zwierzęta stałocieplne,"
+                },
+                {
+                  "code": "II.6.11.d",
+                  "label": "d)",
+                  "text": "przedstawia sposób rozmnażania i rozwój ptaków,"
+                },
+                {
+                  "code": "II.6.11.e",
+                  "label": "e)",
+                  "text": "przedstawia znaczenie ptaków w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.12",
+              "label": "12)",
+              "text": "ssaki łożyskowe – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.12.a",
+                  "label": "a)",
+                  "text": "przedstawia różnorodność środowisk życia i cech morfologicznych ssaków,"
+                },
+                {
+                  "code": "II.6.12.b",
+                  "label": "b)",
+                  "text": "dokonuje obserwacji przedstawicieli ssaków (zdjęcia, filmy, schematy, okazy naturalne w terenie, itd.) i przedstawia ich cechy wspólne,"
+                },
+                {
+                  "code": "II.6.12.c",
+                  "label": "c)",
+                  "text": "określa ssaki jako zwierzęta stałocieplne,"
+                },
+                {
+                  "code": "II.6.12.d",
+                  "label": "d)",
+                  "text": "przedstawia sposób rozmnażania i rozwój ssaków,"
+                },
+                {
+                  "code": "II.6.12.e",
+                  "label": "e)",
+                  "text": "przedstawia znaczenie ssaków w przyrodzie i dla człowieka;"
+                }
+              ]
+            },
+            {
+              "code": "II.6.13",
+              "label": "13)",
+              "text": "różnorodność zwierząt kręgowych – uczeń:",
+              "items": [
+                {
+                  "code": "II.6.13.a",
+                  "label": "a)",
+                  "text": "identyfikuje nieznany organizm jako przedstawiciela jednej z gromad kręgowców wymienionych w pkt 8–12 na podstawie jego cech morfologicznych;"
+                },
+                {
+                  "code": "II.6.13.b",
+                  "label": "b)",
+                  "text": "porównuje grupy kręgowców pod względem cech morfologicznych, rozmnażania i rozwoju oraz wykazuje związek tych cech z opanowaniem środowisk ich życia;"
+                },
+                {
+                  "code": "II.6.13.c",
+                  "label": "c)",
+                  "text": "przedstawia przykłady działań człowieka wpływających na różnorodność ryb, płazów, gadów, ptaków i ssaków."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Organizm człowieka.",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Skóra. Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "przedstawia funkcje skóry;"
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "rozpoznaje elementy budowy skóry (na modelu, rysunku, według opisu itd.) oraz określa związek budowy tych elementów z funkcjami pełnionymi przez skórę;"
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "uzasadnia konieczność konsultacji lekarskiej w przypadku rozpoznania niepokojących zmian na skórze;"
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "podaje przykłady chorób skóry (grzybice skóry, czerniak) oraz zasady ich profilaktyki;"
+            },
+            {
+              "code": "III.1.5",
+              "label": "5)",
+              "text": "określa związek nadmiernej ekspozycji na promieniowanie UV ze zwiększonym ryzykiem występowania i rozwoju chorób nowotworowych skóry."
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Układ ruchu. Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "rozpoznaje (na schemacie, rysunku, modelu, według opisu itd.) elementy szkieletu osiowego, obręczy i kończyn;"
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "przedstawia funkcje kości; określa cechy budowy fizycznej kości;"
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "przedstawia rolę i współdziałanie mięśni, ścięgien, kości i stawów w wykonywaniu ruchów;"
+            },
+            {
+              "code": "III.2.4",
+              "label": "4)",
+              "text": "analizuje wpływ aktywności fizycznej na prawidłową budowę i funkcjonowanie układu ruchu;"
+            },
+            {
+              "code": "III.2.5",
+              "label": "5)",
+              "text": "podaje zasady profilaktyki skrzywień kręgosłupa."
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Układ pokarmowy i odżywianie się. Uczeń:",
+          "items": [
+            {
+              "code": "III.3.1",
+              "label": "1)",
+              "text": "rozpoznaje (na schemacie, rysunku, modelu, według opisu itd.) elementy układu pokarmowego; przedstawia ich funkcje oraz określa związek budowy tych elementów z pełnioną funkcją;"
+            },
+            {
+              "code": "III.3.2",
+              "label": "2)",
+              "text": "rozpoznaje (na schemacie, rysunku, modelu, według opisu itd.) rodzaje zębów oraz określa ich znaczenie w mechanicznej obróbce pokarmu; przedstawia przyczyny próchnicy i zasady jej profilaktyki;"
+            },
+            {
+              "code": "III.3.3",
+              "label": "3)",
+              "text": "przedstawia źródła i określa znaczenie składników pokarmowych (białka, cukry, tłuszcze, witaminy, sole mineralne i woda) dla prawidłowego funkcjonowania organizmu;"
+            },
+            {
+              "code": "III.3.4",
+              "label": "4)",
+              "text": "wyjaśnia rolę błonnika w funkcjonowaniu układu pokarmowego oraz uzasadnia konieczność systematycznego spożywania owoców i warzyw;"
+            },
+            {
+              "code": "III.3.5",
+              "label": "5)",
+              "text": "uzasadnia konieczność stosowania diety zróżnicowanej i dostosowanej do potrzeb organizmu (wiek, płeć, stan zdrowia, aktywność fizyczna itp.), przedstawia i analizuje konsekwencje zdrowotne niewłaściwego odżywiania (otyłość, anoreksja, bulimia, cukrzyca);"
+            },
+            {
+              "code": "III.3.6",
+              "label": "6)",
+              "text": "podaje przykłady chorób układu pokarmowego (WZW A, WZW B, WZW C, rak jelita grubego) oraz zasady ich profilaktyki."
+            }
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Układ krążenia. Uczeń:",
+          "items": [
+            {
+              "code": "III.4.1",
+              "label": "1)",
+              "text": "rozpoznaje elementy budowy układu krążenia (na schemacie, rysunku, według opisu itd.) i przedstawia ich funkcje;"
+            },
+            {
+              "code": "III.4.2",
+              "label": "2)",
+              "text": "analizuje krążenie krwi w obiegu małym i dużym;"
+            },
+            {
+              "code": "III.4.3",
+              "label": "3)",
+              "text": "przedstawia rolę głównych składników krwi (krwinki czerwone i białe, płytki krwi, osocze);"
+            },
+            {
+              "code": "III.4.4",
+              "label": "4)",
+              "text": "wymienia grupy krwi układu ABO i Rh oraz przedstawia społeczne znaczenie krwiodawstwa;"
+            },
+            {
+              "code": "III.4.5",
+              "label": "5)",
+              "text": "przedstawia zasady prawidłowego pomiaru ciśnienia tętniczego krwi i stosuje się do tych zasad podczas wykonywania pomiaru;"
+            },
+            {
+              "code": "III.4.6",
+              "label": "6)",
+              "text": "analizuje wpływ aktywności fizycznej i prawidłowej diety na funkcjonowanie układu krążenia;"
+            },
+            {
+              "code": "III.4.7",
+              "label": "7)",
+              "text": "podaje zasady profilaktyki chorób układu krążenia (miażdżyca, nadciśnienie tętnicze, zawał serca);"
+            },
+            {
+              "code": "III.4.8",
+              "label": "8)",
+              "text": "uzasadnia konieczność okresowego wykonywania badań kontrolnych krwi, pomiaru tętna i ciśnienia tętniczego."
+            }
+          ]
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Układ odpornościowy. Uczeń:",
+          "items": [
+            {
+              "code": "III.5.1",
+              "label": "1)",
+              "text": "wskazuje lokalizację (na schemacie, rysunku, według opisu itd.) węzłów chłonnych oraz określa ich funkcje;"
+            },
+            {
+              "code": "III.5.2",
+              "label": "2)",
+              "text": "rozróżnia odporność wrodzoną i nabytą;"
+            },
+            {
+              "code": "III.5.3",
+              "label": "3)",
+              "text": "przedstawia istotę działania szczepionek; podaje wskazania zastosowania szczepionek i uzasadnia konieczność stosowania obowiązkowych szczepień;"
+            },
+            {
+              "code": "III.5.4",
+              "label": "4)",
+              "text": "przedstawia znaczenie przeszczepów oraz zgody na transplantację narządów;"
+            },
+            {
+              "code": "III.5.5",
+              "label": "5)",
+              "text": "określa alergię jako nadwrażliwość układu odpornościowego na określony czynnik;"
+            },
+            {
+              "code": "III.5.6",
+              "label": "6)",
+              "text": "określa AIDS jako zaburzenie mechanizmów odporności."
+            }
+          ]
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Układ oddechowy. Uczeń:",
+          "items": [
+            {
+              "code": "III.6.1",
+              "label": "1)",
+              "text": "rozpoznaje elementy budowy układu oddechowego (na schemacie, modelu, rysunku, według opisu itd.) i przedstawia ich funkcje oraz określa związek budowy tych elementów z pełnioną funkcją;"
+            },
+            {
+              "code": "III.6.2",
+              "label": "2)",
+              "text": "przedstawia mechanizm wentylacji płuc (wdech i wydech);"
+            },
+            {
+              "code": "III.6.3",
+              "label": "3)",
+              "text": "analizuje przebieg wymiany gazowej w tkankach i w płucach; planuje i przeprowadza doświadczenie wykrywające obecność dwutlenku węgla oraz pary wodnej w powietrzu wydychanym;"
+            },
+            {
+              "code": "III.6.4",
+              "label": "4)",
+              "text": "analizuje wpływ palenia tytoniu (bierne i czynne), zanieczyszczeń pyłowych powietrza na stan i funkcjonowanie układu oddechowego;"
+            },
+            {
+              "code": "III.6.5",
+              "label": "5)",
+              "text": "podaje przykłady chorób układu oddechowego (angina, gruźlica, rak płuca) oraz zasady ich profilaktyki."
+            }
+          ]
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Układ moczowy i wydalanie. Uczeń:",
+          "items": [
+            {
+              "code": "III.7.1",
+              "label": "1)",
+              "text": "przedstawia istotę procesu wydalania i podaje przykłady substancji, które są wydalane z organizmu człowieka (mocznik, dwutlenek węgla) oraz wymienia narządy biorące udział w ich wydalaniu;"
+            },
+            {
+              "code": "III.7.2",
+              "label": "2)",
+              "text": "rozpoznaje elementy układu moczowego (na modelu, rysunku, według opisu itd.) oraz przedstawia ich funkcje;"
+            },
+            {
+              "code": "III.7.3",
+              "label": "3)",
+              "text": "podaje przykłady chorób układu moczowego (zakażenia dróg moczowych, kamica nerkowa) oraz zasady ich profilaktyki;"
+            },
+            {
+              "code": "III.7.4",
+              "label": "4)",
+              "text": "przedstawia znaczenie badania moczu w diagnostyce zakażeń układu moczowego, kamicy nerkowej i cukrzycy."
+            }
+          ]
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Układ nerwowy. Uczeń:",
+          "items": [
+            {
+              "code": "III.8.1",
+              "label": "1)",
+              "text": "rozpoznaje elementy ośrodkowego i obwodowego układu nerwowego (na modelu, rysunku, według opisu itd.) oraz określa ich funkcje;"
+            },
+            {
+              "code": "III.8.2",
+              "label": "2)",
+              "text": "opisuje łuk odruchowy i wymienia rodzaje odruchów; dokonuje obserwacji odruchu kolanowego;"
+            },
+            {
+              "code": "III.8.3",
+              "label": "3)",
+              "text": "przedstawia sposoby radzenia sobie ze stresem;"
+            },
+            {
+              "code": "III.8.4",
+              "label": "4)",
+              "text": "przedstawia znaczenie snu w prawidłowym funkcjonowaniu układu nerwowego;"
+            },
+            {
+              "code": "III.8.5",
+              "label": "5)",
+              "text": "przedstawia negatywny wpływ na funkcjonowanie układu nerwowego niektórych substancji psychoaktywnych: alkoholu, nikotyny (w tym w e-papierosach) oraz nadużywania kofeiny; przedstawia zagrożenia związane z zażywaniem narkotyków, środków dopingujących i dopalaczy."
+            }
+          ]
+        },
+        {
+          "code": "III.9",
+          "label": "9.",
+          "text": "Narządy zmysłów. Uczeń:",
+          "items": [
+            {
+              "code": "III.9.1",
+              "label": "1)",
+              "text": "rozpoznaje elementy budowy oka (na modelu, rysunku, według opisu itd.) oraz przedstawia ich funkcje w powstawaniu obrazu;"
+            },
+            {
+              "code": "III.9.2",
+              "label": "2)",
+              "text": "przedstawia przyczyny powstawania oraz sposoby korygowania wad wzroku (krótkowzroczność, dalekowzroczność);"
+            },
+            {
+              "code": "III.9.3",
+              "label": "3)",
+              "text": "rozpoznaje elementy budowy ucha (na modelu, rysunku, według opisu itd.) oraz przedstawia ich funkcje;"
+            },
+            {
+              "code": "III.9.4",
+              "label": "4)",
+              "text": "opisuje wpływ hałasu na zdrowie człowieka;"
+            },
+            {
+              "code": "III.9.6",
+              "label": "6)",
+              "text": "przedstawia rolę zmysłu równowagi, smaku, węchu i dotyku; wskazuje umiejscowienie receptorów właściwych tym zmysłom oraz planuje i przeprowadza doświadczenie sprawdzające gęstość rozmieszczenia receptorów w skórze różnych części ciała."
+            }
+          ]
+        },
+        {
+          "code": "III.10",
+          "label": "10.",
+          "text": "Układ dokrewny. Uczeń:",
+          "items": [
+            {
+              "code": "III.10.1",
+              "label": "1)",
+              "text": "wymienia gruczoły dokrewne (przysadka, tarczyca, trzustka, nadnercza, jądra i jajniki); wskazuje ich lokalizację i podaje nazwy hormonów wydzielanych przez nie (hormon wzrostu, tyroksyna, insulina, glukagon, adrenalina, testosteron, estrogeny i progesteron) oraz przedstawia rolę tych hormonów;"
+            },
+            {
+              "code": "III.10.2",
+              "label": "2)",
+              "text": "przedstawia antagonistyczne działanie insuliny i glukagonu."
+            }
+          ]
+        },
+        {
+          "code": "III.11",
+          "label": "11.",
+          "text": "Rozmnażanie i rozwój. Uczeń:",
+          "items": [
+            {
+              "code": "III.11.1",
+              "label": "1)",
+              "text": "rozpoznaje elementy budowy układu rozrodczego męskiego i żeńskiego (na schemacie, według opisu itd.) oraz podaje ich funkcje;"
+            },
+            {
+              "code": "III.11.2",
+              "label": "2)",
+              "text": "opisuje fazy cyklu miesiączkowego kobiety;"
+            },
+            {
+              "code": "III.11.3",
+              "label": "3)",
+              "text": "określa rolę gamet w procesie zapłodnienia;"
+            },
+            {
+              "code": "III.11.4",
+              "label": "4)",
+              "text": "wymienia etapy rozwoju przedurodzeniowego człowieka (zygota, zarodek, płód) i wyjaśnia wpływ alkoholu i nikotyny na rozwój zarodka i płodu;"
+            },
+            {
+              "code": "III.11.5",
+              "label": "5)",
+              "text": "przedstawia cechy fizycznego, psychicznego i społecznego dojrzewania człowieka;"
+            },
+            {
+              "code": "III.11.6",
+              "label": "6)",
+              "text": "przedstawia zasady profilaktyki chorób przenoszonych drogą płciową;"
+            },
+            {
+              "code": "III.11.7",
+              "label": "7)",
+              "text": "uzasadnia konieczność wykonywania badań kontrolnych jako sposobu wczesnego wykrywania raka piersi, raka szyjki macicy i raka prostaty."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Homeostaza.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "analizuje współdziałanie poszczególnych układów narządów w utrzymaniu niektórych parametrów środowiska wewnętrznego na określonym poziomie (temperatura, ilość wody w organizmie);"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "analizuje informacje dołączane do leków oraz wyjaśnia, dlaczego nie należy bez wyraźnej potrzeby przyjmować leków ogólnodostępnych i suplementów;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "uzasadnia, że antybiotyki i inne leki należy stosować zgodnie z zaleceniem lekarza (dawka, godziny przyjmowania leku i długość kuracji)."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Genetyka.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "przedstawia strukturę i rolę DNA;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wskazuje znaczenie struktury podwójnej helisy w procesie replikacji DNA; podaje znaczenie procesu replikacji DNA;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "opisuje budowę chromosomu (chromatydy, centromer) i podaje liczbę chromosomów komórek człowieka oraz rozróżnia autosomy i chromosomy płci;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "przedstawia znaczenie biologiczne mitozy i mejozy, rozróżnia komórki haploidalne i diploidalne;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "przedstawia nowotwory jako skutek niekontrolowanych podziałów komórkowych oraz przedstawia czynniki sprzyjające ich rozwojowi (np. niewłaściwa dieta, składniki dymu tytoniowego, niewłaściwy tryb życia, promieniowanie UV, promieniowanie X, zanieczyszczenia środowiska, wirus HPV);"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "przedstawia dziedziczenie jednogenowe, posługując się podstawowymi pojęciami genetyki (fenotyp, genotyp, gen, allel, homozygota, heterozygota, dominacja, recesywność);"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "przedstawia dziedziczenie płci u człowieka;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "wyjaśnia dziedziczenie grup krwi człowieka (układ ABO, czynnik Rh);"
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "określa, czym jest mutacja oraz wymienia możliwe przyczyny ich występowania (mutacje spontaniczne i wywołane przez czynniki mutagenne);"
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "podaje przykłady chorób genetycznych człowieka warunkowanych mutacjami (mukowiscydoza, zespół Downa)."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Ewolucja życia.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wyjaśnia istotę procesu ewolucji organizmów i przedstawia źródła wiedzy o jej przebiegu;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wyjaśnia na przykładach, na czym polega dobór naturalny i sztuczny oraz przedstawia różnice między nimi;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "przedstawia podobieństwa i różnice między człowiekiem a małpami człekokształtnymi jako wynik procesów ewolucyjnych."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Ekologia i ochrona środowiska.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wskazuje żywe i nieożywione elementy ekosystemu oraz wykazuje, że są one powiązane różnorodnymi zależnościami;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "opisuje cechy populacji (liczebność, zagęszczenie, rozrodczość, śmiertelność, struktura przestrzenna, wiekowa i płciowa);"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "analizuje oddziaływania antagonistyczne: konkurencję wewnątrzgatunkową i międzygatunkową, pasożytnictwo, drapieżnictwo i roślinożerność;"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "analizuje oddziaływania nieantagonistyczne: mutualizm i komensalizm;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "przedstawia strukturę troficzną ekosystemu, rozróżnia producentów, konsumentów (I-go i dalszych rzędów) i destruentów oraz przedstawia ich rolę w obiegu materii i przepływie energii przez ekosystem;"
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "analizuje zależności pokarmowe (łańcuchy pokarmowe i sieci troficzne), konstruuje proste łańcuchy pokarmowe (łańcuchy spasania) oraz analizuje przedstawione (w postaci schematu) sieci i łańcuchy pokarmowe;"
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "analizuje zakresy tolerancji organizmu na wybrane czynniki środowiska (temperatura, wilgotność);"
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "przedstawia odnawialne i nieodnawialne zasoby przyrody oraz propozycje racjonalnego gospodarowania tymi zasobami zgodnie z zasadą zrównoważonego rozwoju;"
+        },
+        {
+          "code": "VII.9",
+          "label": "9)",
+          "text": "przedstawia zagrożenia dla środowiska przyrodniczego wynikające z działań człowieka, w tym z antropogenicznej zmiany klimatu, a take sposoby zwalczania tych zagrożeń."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Zagrożenia różnorodności biologicznej.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "przedstawia poziomy różnorodności biologicznej;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "analizuje wpływ człowieka na różnorodność biologiczną;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "uzasadnia konieczność ochrony różnorodności biologicznej;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "przedstawia wybrane formy ochrony przyrody w Polsce (parki narodowe, rezerwaty przyrody, ochrona gatunkowa, pomniki przyrody) oraz uzasadnia konieczność ich stosowania dla zachowania gatunków i ekosystemów."
+        }
+      ]
+    }
+  ],
+  "conditions": "Proponuje się realizację treści i wymagań następująco w:\n1) klasach V dział I oraz część działu II (ust. 1–5);\n2) klasach VI część działu II (dział II ust. 6);\n3) klasach VII działy III i IV;\n4) klasach VIII działy V–VIII.\nPrzedstawione wymagania będą zrealizowane, jeśli wypełnione zostaną opisane poniżej warunki ich realizacji.\nPrzedmiot biologia powinien służyć kształtowaniu postawy ciekawości poznawczej poprzez zachęcanie uczniów do stawiania pytań, formułowania problemów, krytycznego odnoszenia się do różnych informacji, dostrzegania powiązań nauki z życiem codziennym oraz związku między różnymi dziedzinami nauki. Nabyta przez ucznia wiedza (wiadomości i umiejętności) powinna mieć zastosowanie w rozwiązywaniu bliskich mu problemów, a także służyć rozwijaniu świadomości znaczenia biologii w różnych dziedzinach życia. Ważne jest omawianie niektórych zagadnień, np. struktury DNA, czy mechanizmów ewolucji w świetle istotnych odkryć naukowych.\nUczniowie szkoły podstawowej powinni zdobyć umiejętności umożliwiające podejmowanie świadomych decyzji związanych ze zdrowiem własnym i innych ludzi. Realizacja zagadnień dotyczących funkcjonowania organizmu człowieka powinna nierozerwalnie łączyć się z kształtowaniem u uczniów nawyków zdrowego stylu życia oraz dostarczeniem informacji o różnych zagrożeniach zdrowia i możliwościach ich ograniczania.\nW procesie kształcenia istotne jest zaplanowanie cyklu obserwacji i doświadczeń prowadzonych przez ucznia lub mały zespół uczniowski, samodzielnie oraz pod kierunkiem nauczyciela. Ważne jest, aby doświadczenia i obserwacje były proste do wykonania, nie wymagały skomplikowanych urządzeń i drogich materiałów. Podczas planowania i przeprowadzania doświadczeń oraz obserwacji należy stworzyć warunki umożliwiające uczniom zadawanie pytań, zbieranie, analizowanie i prezentowanie danych oraz konstruowanie odpowiedzi na zadane pytania. W prawidłowym kształtowaniu umiejętności badawczych uczniów jest istotne, aby uczeń umiał odróżnić doświadczenia od obserwacji oraz od pokazu będącego ilustracją omawianego zjawiska, a także znał metody badawcze. Dużą wagę należy przykładać do tego, aby prawidłowo kształtować umiejętność określania prób kontrolnych i badawczych oraz analizy wyników. Większość doświadczeń powinna być przeprowadzona bezpośrednio podczas zajęć lekcyjnych. Przykłady doświadczeń zawarto w wymaganiach szczegółowych. Rekomendowane jest, aby w procesie dydaktycznym były uwzględniane także inne obserwacje i doświadczenia, które wynikają z ciekawości poznawczej uczniów, np.:\n1) doświadczenie wykazujące zdolność mchów do chłonięcia wody (należy pamiętać o aspektach prawnych związanych z pozyskiwaniem mchów ze środowiska);\n2) doświadczenie wykrywające obecność wybranych składników pokarmowych w produktach spożywczych;\n3) obserwacja wpływu wysiłku fizycznego na zmiany tętna i ciśnienia tętniczego krwi oraz obserwacja wpływu wysiłku fizycznego na zmiany częstości oddechu (należy pamiętać o zasadach bezpieczeństwa; można rozważyć połączenie lekcji biologii i wychowania fizycznego w celu zapewnienia odpowiednich warunków);\n4) obserwacja wykazująca obecność tarczy nerwu wzrokowego;\n5) obserwacja liczebności, rozmieszczenia i zagęszczenia wybranego gatunku rośliny zielnej w terenie.\nW ramach przedmiotu biologia powinny odbywać się zajęcia terenowe (umożliwiające realizację treści z zakresu ekologii i różnorodności organizmów), wycieczki do ogrodu botanicznego, ogrodu zoologicznego, do lasu, na łąkę lub pole uprawne. Podczas tych zajęć uczniowie powinni obserwować i rozpoznawać rośliny, zwierzęta oraz zjawiska zachodzące w określonym ekosystemie.\nPraca uczniów w terenie powinna być ukierunkowana przez nauczyciela poprzez wcześniejsze określenie zadania, które będzie realizowane podczas zajęć terenowych, przygotowanie materiałów potrzebnych do jego realizacji, np. przyrządów, kart pracy, ustalenie zakresu, sposobu zbierania i zapisu informacji. Zajęcia, zarówno w terenie, jak i w salach lekcyjnych, powinny być wzbogacone wykorzystywaniem aplikacji mobilnych lub oprogramowania komputerowego oraz zasobów cyfrowych dostępnych w Internecie.\nZajęcia z biologii powinny być prowadzone we właściwie wyposażonej pracowni zapewniającej nowoczesne warunki kształcenia, indywidualizację procesu nauczania oraz bezpieczeństwo pracy. Istotne jest, aby w pracowni znajdował się sprzęt niezbędny do przeprowadzania wskazanych w podstawie doświadczeń i obserwacji, tj. przyrządy pomiarowe, przyrządy optyczne, szkło laboratoryjne, szkiełka mikroskopowe, odczynniki chemiczne, środki czystości, środki ochrony (fartuchy i rękawice ochronne, apteczka). Pomocami dydaktycznymi w każdej pracowni powinny być podręczne wydawnictwa książkowe (np. słowniki, przewodniki roślin i zwierząt, atlasy), preparaty mikroskopowe (tkanki zwierzęce), modele obrazujące wybrane elementy budowy organizmu człowieka (np. model szkieletu, model oka, model ucha, model klatki piersiowej).\nWażne jest także wykorzystywanie podczas zajęć różnorodnych materiałów źródłowych zarówno w formie papierowej, jak i cyfrowej, np. z zasobów Zintegrowanej Platformy Edukacyjnej, w której każdy nauczyciel i uczeń ma własne konto.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "197 wymagań szczegółowych (łącznie z podpunktami), 6 celów ogólnych. W dziale III.9 (Narządy zmysłów) rozporządzenie przechodzi z pkt 4) do 6) – pkt 5) usunięty przy „uszczupleniu” 2024 bez przenumerowania (luka zachowana)."
+  }
+}

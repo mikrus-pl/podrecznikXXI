@@ -1,50 +1,437 @@
 [
   {
     "versionId": "pp2024",
-    "name": "Podstawa programowa 2024",
-    "shortName": "2024",
+    "name": "Podstawa programowa 2024 (uszczuplona)",
+    "shortName": "PP 2024 (uszczuplona)",
     "status": "archiwalna",
     "effectiveFrom": "2024-09-01",
-    "legalActs": [],
-    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Podstawa z 2017 r. (SP) i 2018 r. (LO) po zmianach obowiązujących od 1 września 2024 r.",
-    "highlights": [],
-    "rollout": [],
-    "verified": false
+    "legalActs": [
+      {
+        "title": "Rozporządzenie MEN z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej",
+        "dzU": "Dz.U. 2017 poz. 356",
+        "date": "2017-02-14",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2017/356/text/O/D20170356.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej … (uszczuplenie SP)",
+        "dzU": "Dz.U. 2024 poz. 996",
+        "date": "2024-06-28",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/996/text/O/D20240996.pdf"
+      },
+      {
+        "title": "Rozporządzenie MEN z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+        "dzU": "Dz.U. 2018 poz. 467",
+        "date": "2018-01-30",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/467/text/O/D20180467.pdf",
+        "sourceId": "lo-dzu-2018-467"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia (uszczuplenie LO)",
+        "dzU": "Dz.U. 2024 poz. 1019",
+        "date": "2024-06-28",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1019/text/O/D20241019.pdf",
+        "sourceId": "lo-pp2024-dzu-2024-1019"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 20 maja 2024 r. w sprawie ramowych planów nauczania dla publicznych szkół",
+        "dzU": "Dz.U. 2024 poz. 781",
+        "date": "2024-05-20",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
+        "sourceId": "ctx-rp-dzu-2024-781"
+      }
+    ],
+    "summary": "Stan podstawy od 1.09.2024 po tzw. uszczupleniu (MEN, czerwiec 2024): w SP nowe brzmienie całego załącznika nr 2 do rozporządzenia z 2017 r., w LO – całego załącznika nr 1 do rozporządzenia z 2018 r. Usunięto lub przeniesiono do części fakultatywnej ok. 20% wymagań szczegółowych w większości przedmiotów i zmieniono kanon lektur. Uszczuplona podstawa objęła od razu wszystkie klasy SP i LO (wyjątki przejściowe: technika w kl. VI SP 2024/25, HiT w kl. II LO 2024/25 wg zał. 5, historia i WOS w kl. IV LO 2024/25 wg zał. 4). W LO dodano język łaciński (alternatywa drugiego języka obcego) i historię tańca w zakresie rozszerzonym; HiT zniknął z nowego zał. 1 (rocznik 2024 nie ma HiT). Ta treść jest podstawą E8 2025–2030 i matury (formuła 2023) 2025–2030 – w przedmiotach egzaminacyjnych późniejsze snapshoty starej podstawy (pp2025, pp2026) jej nie zmieniają.",
+    "highlights": [
+      "Uszczuplenie wymagań szczegółowych (ok. 20%) we wszystkich przedmiotach SP i LO",
+      "Nowy, krótszy kanon lektur (polski SP i LO)",
+      "LO: język łaciński jako alternatywa drugiego języka obcego; historia tańca (rozszerzony)",
+      "LO: koniec HiT dla roczników od 2024 (HiT tylko przejściowo w kl. II 2024/25)",
+      "Nowe ramowe plany nauczania (Dz.U. 2024 poz. 781) – w LO rocznikowo od kl. I",
+      "Od 2025 r. E8 i matura sprawdzają całą (uszczuploną) podstawę – koniec odrębnych wymagań egzaminacyjnych"
+    ],
+    "rollout": [
+      {
+        "schoolYear": "2024/2025",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2024/2025",
+        "school": "lo",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "verified": true
   },
   {
     "versionId": "pp2025",
-    "name": "Podstawa programowa 2025",
-    "shortName": "2025",
+    "name": "Podstawa programowa 2025 (edukacja zdrowotna, edukacja obywatelska, nowe WF)",
+    "shortName": "PP 2025",
     "status": "obowiazujaca",
     "effectiveFrom": "2025-09-01",
-    "legalActs": [],
-    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2025 r.",
-    "highlights": [],
-    "rollout": [],
-    "verified": false
+    "legalActs": [
+      {
+        "title": "Rozporządzenie MEN z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej",
+        "dzU": "Dz.U. 2017 poz. 356",
+        "date": "2017-02-14",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2017/356/text/O/D20170356.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz … kształcenia ogólnego dla szkoły podstawowej … (edukacja zdrowotna zamiast WDŻ)",
+        "dzU": "Dz.U. 2025 poz. 378",
+        "date": "2025-03-06",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/378/text/O/D20250378.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej … dla szkoły podstawowej … (nowa podstawa wychowania fizycznego)",
+        "dzU": "Dz.U. 2025 poz. 1052",
+        "date": "2025-07-21",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1052/text/O/D20251052.pdf"
+      },
+      {
+        "title": "Rozporządzenie MEN z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+        "dzU": "Dz.U. 2018 poz. 467",
+        "date": "2018-01-30",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/467/text/O/D20180467.pdf",
+        "sourceId": "lo-dzu-2018-467"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla LO, technikum oraz BS II st. (edukacja zdrowotna, edukacja obywatelska)",
+        "dzU": "Dz.U. 2025 poz. 382",
+        "date": "2025-03-06",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/382/text/O/D20250382.pdf",
+        "sourceId": "lo-pp2025-dzu-2025-382"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla LO, technikum oraz BS II st. (nowa podstawa wychowania fizycznego)",
+        "dzU": "Dz.U. 2025 poz. 1035",
+        "date": "2025-07-21",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1035/text/O/D20251035.pdf",
+        "sourceId": "lo-pp2025-dzu-2025-1035"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 7 kwietnia 2025 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka … (organizacja edukacji zdrowotnej 2025/26, prawo rezygnacji)",
+        "dzU": "Dz.U. 2025 poz. 467",
+        "date": "2025-04-07",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/467/text/O/D20250467.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół",
+        "dzU": "Dz.U. 2025 poz. 363",
+        "date": "2025-03-12",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
+        "sourceId": "ctx-rp-dzu-2025-363"
+      }
+    ],
+    "summary": "Stan podstawy od 1.09.2025 – pierwszy etap Reformy26 „Kompas Jutra”. W SP (kl. IV–VIII) i w szkołach ponadpodstawowych (kl. I–III) wprowadzono przedmiot edukacja zdrowotna w miejsce wychowania do życia w rodzinie; w roku 2025/26 był nieobowiązkowy w tym sensie, że rodzice/pełnoletni uczeń mogli z niego zrezygnować do 25 września (Dz.U. 2025 poz. 467). W LO wprowadzono edukację obywatelską (kl. II – 2 h, kl. III – 1 h) dla roczników od 2024 (2025/26 w kl. II, 2026/27 w kl. III). Wymieniono podstawę wychowania fizycznego w SP (także w kl. I–III) i LO. Pozostałe przedmioty bez zmian względem pp2024. W SP snapshot pp2025 = „stara podstawa” (2017 z późn. zm.), która przejściowo obowiązuje w klasach nieobjętych jeszcze Reformą26 (2026/27: kl. II, III, V–VIII; ostatnio 2029/30 w kl. VIII) – z wyjątkiem edukacji zdrowotnej i kształcenia obronnego, realizowanych już wg pp2026.",
+    "highlights": [
+      "Edukacja zdrowotna (nowy przedmiot) zamiast WDŻ: SP kl. IV–VIII (1 h/tydz.), LO 2 h w cyklu",
+      "2025/26: edukacja zdrowotna z możliwością rezygnacji (deklaracja do 25 września)",
+      "LO: edukacja obywatelska (3 h w cyklu: kl. II – 2 h, kl. III – 1 h) dla roczników od 2024",
+      "Nowa podstawa wychowania fizycznego (SP i LO)",
+      "SP: stara podstawa (pp2025) wygaszana rocznikowo do 2029/30"
+    ],
+    "rollout": [
+      {
+        "schoolYear": "2025/2026",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2025/2026",
+        "school": "lo",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "schoolYear": "2026/2027",
+        "school": "sp",
+        "grades": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2027/2028",
+        "school": "sp",
+        "grades": [
+          3,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2028/2029",
+        "school": "sp",
+        "grades": [
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2029/2030",
+        "school": "sp",
+        "grades": [
+          8
+        ]
+      }
+    ],
+    "verified": true
   },
   {
     "versionId": "pp2026",
-    "name": "Podstawa programowa 2026",
-    "shortName": "2026",
+    "name": "Podstawa programowa 2026 – Reforma26 „Kompas Jutra” (nowa podstawa SP; LO: obowiązkowa edukacja zdrowotna)",
+    "shortName": "PP 2026 (Kompas Jutra – SP)",
     "status": "wdrazana",
     "effectiveFrom": "2026-09-01",
-    "legalActs": [],
-    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2026 r.",
-    "highlights": [],
-    "rollout": [],
-    "verified": false
+    "legalActs": [
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym (nowa podstawa SP – Reforma26)",
+        "dzU": "Dz.U. 2026 poz. 378",
+        "date": "2026-03-11",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/378/text/O/D20260378.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej … (edukacja zdrowotna obowiązkowa, edukacja zdrowotna – zdrowie seksualne, EDB → kształcenie obronne)",
+        "dzU": "Dz.U. 2026 poz. 958",
+        "date": "2026-07-08",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/958/text/O/D20260958.pdf"
+      },
+      {
+        "title": "Rozporządzenie MEN z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+        "dzU": "Dz.U. 2018 poz. 467",
+        "date": "2018-01-30",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/467/text/O/D20180467.pdf",
+        "sourceId": "lo-dzu-2018-467"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla LO, technikum oraz BS II st. (edukacja zdrowotna obowiązkowa + zdrowie seksualne)",
+        "dzU": "Dz.U. 2026 poz. 947",
+        "date": "2026-07-08",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/947/text/O/D20260947.pdf",
+        "sourceId": "lo-pp2026-dzu-2026-947"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 17 lipca 2026 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka … (organizacja przedmiotu edukacja zdrowotna – zdrowie seksualne)",
+        "dzU": "Dz.U. 2026 poz. 966",
+        "date": "2026-07-17",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/966/text/O/D20260966.pdf"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2026 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół",
+        "dzU": "Dz.U. 2026 poz. 380",
+        "date": "2026-03-12",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/380/text/O/D20260380.pdf",
+        "sourceId": "ctx-rp-dzu-2026-380"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 22 lipca 2026 r. w sprawie ramowych planów nauczania dla publicznych szkół",
+        "dzU": "Dz.U. 2026 poz. 1028",
+        "date": "2026-07-22",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
+        "sourceId": "ctx-rp-dzu-2026-1028"
+      },
+      {
+        "title": "Rozporządzenie Ministra Edukacji z dnia 20 sierpnia 2026 r. zmieniające rozporządzenie w sprawie oceniania, klasyfikowania i promowania uczniów i słuchaczy w szkołach publicznych",
+        "dzU": "Dz.U. 2026 poz. 1122",
+        "date": "2026-08-20",
+        "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1122/text/O/D20261122.pdf",
+        "sourceId": "ctx-ref-dzu-2026-1122-ocenianie"
+      }
+    ],
+    "summary": "Stan od 1.09.2026 – główny etap Reformy26 „Kompas Jutra”. W SP nowa podstawa (Dz.U. 2026 poz. 378) zastępuje podstawę z 2017 r. rocznikowo: 2026/27 kl. I i IV, potem co roku kolejne klasy (pełne wdrożenie 2030/31). Nowa konstrukcja: kompetencje fundamentalne i przekrojowe, sprawczość, wymagania szczegółowe językiem efektów uczenia się, doświadczenia edukacyjne, sześć modułów tematycznych i wymagania do wyboru (nieobjęte E8). Nowe przedmioty: przyroda w kl. IV–VI (3 h), zajęcia praktyczno-techniczne IV–VI (zamiast techniki), edukacja obywatelska VI–VII (zamiast WOS w kl. VIII), kształcenie obronne w kl. VIII (zamiast EDB, od 2027/28 także dla rocznika starej podstawy). Edukacja zdrowotna staje się obowiązkowa (SP IV–VIII, LO dwie klasy z I–III), a treści o seksualności wydzielono do nieobowiązkowego przedmiotu edukacja zdrowotna – zdrowie seksualne (z prawem rezygnacji). W LO zmienia się tylko edukacja zdrowotna (Dz.U. 2026 poz. 947) – reszta jak w pp2025. Nowy ramowy plan (Dz.U. 2026 poz. 1028).",
+    "highlights": [
+      "SP: nowa podstawa (Reforma26) od 2026/27 w kl. I i IV, potem rocznikowo do 2030/31",
+      "Kl. I–III: edukacja wczesnoszkolna 21 h/tydz. (było 20), zintegrowana, wokół kompetencji fundamentalnych",
+      "Przyroda w kl. IV–VI (3 h/tydz., bloki); biologia/geografia/chemia/fizyka od kl. VII",
+      "Zajęcia praktyczno-techniczne IV–VI (2 h w bloku) zamiast techniki",
+      "Edukacja obywatelska w SP kl. VI–VII zamiast WOS w kl. VIII",
+      "Kształcenie obronne (kl. VIII, od 2027/28) zamiast edukacji dla bezpieczeństwa",
+      "Edukacja zdrowotna obowiązkowa; „zdrowie seksualne” jako odrębny przedmiot nieobowiązkowy",
+      "Moduły tematyczne: bezpieczeństwo i obrona, medialny, filozoficzny, ekonomiczno-finansowy, klimatyczny, kultura",
+      "Wymagania do wyboru (fakultatywne) – nie obowiązują na E8",
+      "Tydzień projektowy w kl. IV–VIII (obowiązkowy rocznikowo od 2027/28)",
+      "6 godzin dyrektorskich w kl. IV–VIII (było 4), m.in. na kompetencje fundamentalne"
+    ],
+    "rollout": [
+      {
+        "schoolYear": "2026/2027",
+        "school": "sp",
+        "grades": [
+          1,
+          4
+        ]
+      },
+      {
+        "schoolYear": "2027/2028",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          4,
+          5
+        ]
+      },
+      {
+        "schoolYear": "2028/2029",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "schoolYear": "2029/2030",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "schoolYear": "2030/2031",
+        "school": "sp",
+        "grades": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "schoolYear": "2026/2027",
+        "school": "lo",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "schoolYear": "2027/2028",
+        "school": "lo",
+        "grades": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "schoolYear": "2028/2029",
+        "school": "lo",
+        "grades": [
+          3,
+          4
+        ]
+      },
+      {
+        "schoolYear": "2029/2030",
+        "school": "lo",
+        "grades": [
+          4
+        ]
+      }
+    ],
+    "verified": true
   },
   {
     "versionId": "pp2027",
-    "name": "Podstawa programowa 2027",
-    "shortName": "2027",
+    "name": "Podstawa programowa 2027 – Reforma26 „Kompas Jutra” dla szkół ponadpodstawowych (projekt)",
+    "shortName": "PP 2027 (Kompas Jutra – LO, projekt)",
     "status": "projekt",
     "effectiveFrom": "2027-09-01",
     "legalActs": [],
-    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2027 r.",
-    "highlights": [],
-    "rollout": [],
-    "verified": false
+    "summary": "Planowany stan od 1.09.2027: nowa podstawa kształcenia ogólnego dla szkół ponadpodstawowych (LO, technikum, BS I/II st.) w ramach Reformy26, wdrażana rocznikowo od kl. I (LO: 2027/28 kl. I … 2030/31 kl. I–IV), z nową maturą dla LO w 2031 r. (technikum 2032). Na 27.11.2026 istnieją wyłącznie propozycje ekspertów IBE PIB (opublikowane 22.10.2026) – MEN zapowiedział przygotowanie na ich podstawie projektu rozporządzenia i konsultacje publiczne; w RCL nie ma jeszcze projektu, nie ma też nowego ramowego planu dla LO. Propozycje IBE: wspólny „rok bazowy” w kl. I (rozszerzenia od kl. II), utrzymanie 21+1 godzin na rozszerzenia (min. 6 h każde), 12 przedmiotów do wyboru dyrektora po 2 h, doświadczenia edukacyjne w każdym przedmiocie, kontynuacja kategorii z podstawy SP 2026. Dla SP brak odrębnej wersji – obowiązuje pp2026.",
+    "highlights": [
+      "Status: tylko propozycje IBE (22.10.2026); brak projektu MEN w RCL i brak rozporządzenia",
+      "Planowany start: 1.09.2027 w kl. I LO/technikum/BS I st.",
+      "Rok bazowy w kl. I – wspólna podstawa, rozszerzenia od kl. II (propozycja)",
+      "Rozszerzenia: 21+1 h, każde ≥ 6 h, rozkład godzin ustala dyrektor (propozycja)",
+      "Przedmioty do wyboru dyrektora: 12 zamiast 4, po 2 h (propozycja)",
+      "Nowa matura dla LO w 2031 r., informatory CKE do 1.09.2029"
+    ],
+    "rollout": [
+      {
+        "schoolYear": "2027/2028",
+        "school": "lo",
+        "grades": [
+          1
+        ]
+      },
+      {
+        "schoolYear": "2028/2029",
+        "school": "lo",
+        "grades": [
+          1,
+          2
+        ]
+      },
+      {
+        "schoolYear": "2029/2030",
+        "school": "lo",
+        "grades": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "schoolYear": "2030/2031",
+        "school": "lo",
+        "grades": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    ],
+    "verified": true
   }
 ]

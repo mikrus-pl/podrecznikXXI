@@ -1,0 +1,1438 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-polski",
+  "subjectName": "Język polski",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Język polski jest kluczowym przedmiotem nauczania – poznawanie wybitnych utworów literackich sprzyja rozwojowi osobowemu ucznia, wprowadza go w świat kultury polskiej i europejskiej. Zakres znajomości języka ojczystego i sprawność w posługiwaniu się nim ułatwia przyswajanie wiedzy z innych dziedzin (przedmiotów) i jest dla każdego ucznia podstawą sukcesu szkolnego.\nCele kształcenia – wymagania ogólne i treści nauczania – wymagania szczegółowe przedmiotu język polski zostały sformułowane dla czterech obszarów, tj. kształcenia literackiego i kulturowego, kształcenia językowego, tworzenia wypowiedzi i samokształcenia, a ich realizacja w klasach IV‒VIII szkoły podstawowej wymaga zintegrowania, które ma służyć osiągnięciu przez ucznia szkoły podstawowej umiejętności celowego i świadomego posługiwania się językiem polskim.\nWykaz lektur dla uczniów klas IV‒VIII szkoły podstawowej obejmuje pozycje obowiązkowe, a jego trzon stanowią wybrane dzieła klasyki polskiej i światowej oraz literatura dla dzieci i młodzieży. Ponadto nauczyciele zobowiązani są do omawiania lektur uzupełniających, wybranych przez siebie lub zaproponowanych przez uczniów.\nRozwijanie umiejętności posługiwania się językiem polskim w mowie i w piśmie, w tym dbałość o wzbogacanie zasobu słownictwa uczniów oraz przestrzeganie przez nich norm poprawnościowych, należy do obowiązków nauczycieli wszystkich przedmiotów.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "61–75"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Kształcenie literackie i kulturowe.",
+      "text": "Kształcenie literackie i kulturowe."
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe.",
+      "text": "Kształcenie językowe."
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi.",
+      "text": "Tworzenie wypowiedzi."
+    },
+    {
+      "code": "IV",
+      "title": "Samokształcenie.",
+      "text": "Samokształcenie."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.I",
+      "title": "Kształcenie literackie i kulturowe.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-6.I.1",
+          "label": "1.",
+          "text": "Czytanie utworów literackich. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.I.1.1",
+              "label": "1)",
+              "text": "omawia elementy świata przedstawionego, wyodrębnia obrazy poetyckie w poezji;"
+            },
+            {
+              "code": "kl4-6.I.1.2",
+              "label": "2)",
+              "text": "rozpoznaje fikcję literacką; rozróżnia elementy realistyczne i fantastyczne w utworach;"
+            },
+            {
+              "code": "kl4-6.I.1.3",
+              "label": "3)",
+              "text": "rozpoznaje czytany utwór jako baśń, legendę, bajkę, hymn, przypowieść, mit, opowiadanie, nowelę i powieść oraz wskazuje jego cechy gatunkowe; rozpoznaje odmiany powieści i opowiadania np. obyczajowe, przygodowe, detektywistyczne, fantastycznonaukowe, fantasy;"
+            },
+            {
+              "code": "kl4-6.I.1.4",
+              "label": "4)",
+              "text": "zna i rozpoznaje w tekście literackim: epitet, porównanie, przenośnię, uosobienie, ożywienie, wyrazy dźwiękonaśladowcze, zdrobnienie, zgrubienie, apostrofę, pytanie retoryczne, powtórzenie oraz określa ich funkcje;"
+            },
+            {
+              "code": "kl4-6.I.1.5",
+              "label": "5)",
+              "text": "omawia funkcje elementów konstrukcyjnych utworu, w tym tytułu, podtytułu, motta, puenty, punktu kulminacyjnego;"
+            },
+            {
+              "code": "kl4-6.I.1.6",
+              "label": "6)",
+              "text": "rozpoznaje elementy rytmizujące wypowiedź, w tym wers, rym, strofę i refren;"
+            },
+            {
+              "code": "kl4-6.I.1.7",
+              "label": "7)",
+              "text": "opowiada o wydarzeniach fabuły oraz ustala kolejność zdarzeń i rozumie ich wzajemną zależność;"
+            },
+            {
+              "code": "kl4-6.I.1.8",
+              "label": "8)",
+              "text": "odróżnia dialog od monologu, rozumie ich funkcje w utworze;"
+            },
+            {
+              "code": "kl4-6.I.1.9",
+              "label": "9)",
+              "text": "charakteryzuje podmiot liryczny, narratora i bohaterów w czytanych utworach;"
+            },
+            {
+              "code": "kl4-6.I.1.10",
+              "label": "10)",
+              "text": "rozróżnia narrację pierwszoosobową i trzecioosobową oraz wskazuje ich funkcje w utworze;"
+            },
+            {
+              "code": "kl4-6.I.1.11",
+              "label": "11)",
+              "text": "wskazuje w utworze bohaterów głównych i drugoplanowych oraz określa ich cechy;"
+            },
+            {
+              "code": "kl4-6.I.1.12",
+              "label": "12)",
+              "text": "określa tematykę oraz problematykę utworu;"
+            },
+            {
+              "code": "kl4-6.I.1.13",
+              "label": "13)",
+              "text": "wskazuje i omawia wątek główny oraz wątki poboczne;"
+            },
+            {
+              "code": "kl4-6.I.1.14",
+              "label": "14)",
+              "text": "nazywa wrażenia, jakie wzbudza w nim czytany tekst;"
+            },
+            {
+              "code": "kl4-6.I.1.15",
+              "label": "15)",
+              "text": "objaśnia znaczenia dosłowne i przenośne w tekstach;"
+            },
+            {
+              "code": "kl4-6.I.1.16",
+              "label": "16)",
+              "text": "przedstawia własne rozumienie utworu i je uzasadnia;"
+            },
+            {
+              "code": "kl4-6.I.1.17",
+              "label": "17)",
+              "text": "wykorzystuje w interpretacji tekstów doświadczenia własne oraz elementy wiedzy o kulturze;"
+            },
+            {
+              "code": "kl4-6.I.1.18",
+              "label": "18)",
+              "text": "wyraża własny sąd o postaciach i zdarzeniach oraz określa wartości ważne dla bohatera."
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.I.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.I.2.1",
+              "label": "1)",
+              "text": "identyfikuje wypowiedź jako tekst informacyjny, publicystyczny lub reklamowy;"
+            },
+            {
+              "code": "kl4-6.I.2.2",
+              "label": "2)",
+              "text": "wyszukuje w tekście informacje wyrażone wprost i pośrednio;"
+            },
+            {
+              "code": "kl4-6.I.2.3",
+              "label": "3)",
+              "text": "określa temat i główną myśl tekstu;"
+            },
+            {
+              "code": "kl4-6.I.2.4",
+              "label": "4)",
+              "text": "dostrzega relacje między częściami wypowiedzi (np. tytuł, wstęp, rozwinięcie, zakończenie);"
+            },
+            {
+              "code": "kl4-6.I.2.5",
+              "label": "5)",
+              "text": "odróżnia zawarte w tekście informacje ważne od drugorzędnych;"
+            },
+            {
+              "code": "kl4-6.I.2.6",
+              "label": "6)",
+              "text": "odróżnia informacje o faktach od opinii;"
+            },
+            {
+              "code": "kl4-6.I.2.7",
+              "label": "7)",
+              "text": "charakteryzuje komiks jako tekst kultury; wskazuje charakterystyczne dla niego cechy;"
+            },
+            {
+              "code": "kl4-6.I.2.8",
+              "label": "8)",
+              "text": "rozumie swoistość tekstów kultury przynależnych do: literatury, teatru, filmu, muzyki, sztuk plastycznych i audiowizualnych;"
+            },
+            {
+              "code": "kl4-6.I.2.9",
+              "label": "9)",
+              "text": "wyodrębnia elementy składające się na spektakl teatralny i film (reżyseria, gra aktorska, dekoracja, charakteryzacja, kostiumy, rekwizyty, muzyka); wskazuje cechy charakterystyczne przekazów audiowizualnych (filmu, programu informacyjnego, programu rozrywkowego);"
+            },
+            {
+              "code": "kl4-6.I.2.10",
+              "label": "10)",
+              "text": "rozumie, czym jest adaptacja utworu literackiego oraz wskazuje różnice między tekstem literackim a jego adaptacją;"
+            },
+            {
+              "code": "kl4-6.I.2.11",
+              "label": "11)",
+              "text": "odnosi treści tekstów kultury do własnego doświadczenia;"
+            },
+            {
+              "code": "kl4-6.I.2.12",
+              "label": "12)",
+              "text": "dokonuje odczytania tekstów poprzez przekład intersemiotyczny (np. rysunek, drama, spektakl teatralny);"
+            },
+            {
+              "code": "kl4-6.I.2.13",
+              "label": "13)",
+              "text": "świadomie i z uwagą odbiera filmy oraz spektakle, zwłaszcza adresowane do dzieci i młodzieży."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.II",
+      "title": "Kształcenie językowe.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-6.II.1",
+          "label": "1.",
+          "text": "Gramatyka języka polskiego. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.II.1.1",
+              "label": "1)",
+              "text": "rozpoznaje w wypowiedziach części mowy (czasownik, rzeczownik, przymiotnik, przysłówek, liczebnik, zaimek, przyimek, spójnik, partykuła, wykrzyknik) i określa ich funkcje w tekście;"
+            },
+            {
+              "code": "kl4-6.II.1.2",
+              "label": "2)",
+              "text": "odróżnia części mowy odmienne od nieodmiennych;"
+            },
+            {
+              "code": "kl4-6.II.1.3",
+              "label": "3)",
+              "text": "dostrzega rolę czasownika w wypowiedzi, odróżnia czasowniki dokonane od niedokonanych, rozpoznaje bezosobowe formy czasownika: formy zakończone na -no, -to, konstrukcje z się; rozumie ich znaczenie w wypowiedzeniu oraz funkcje w tekście;"
+            },
+            {
+              "code": "kl4-6.II.1.4",
+              "label": "4)",
+              "text": "rozpoznaje formy przypadków, liczby, osoby, czasu, trybu i rodzaju gramatycznego odpowiednio: rzeczownika, przymiotnika, liczebnika, czasownika i zaimka oraz określa ich funkcje w wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.1.5",
+              "label": "5)",
+              "text": "rozumie konstrukcję strony biernej i czynnej czasownika, przekształca konstrukcję strony biernej i czynnej i odwrotnie, odpowiednio do celu i intencji wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.1.6",
+              "label": "6)",
+              "text": "stosuje poprawne formy gramatyczne wyrazów odmiennych;"
+            },
+            {
+              "code": "kl4-6.II.1.7",
+              "label": "7)",
+              "text": "poprawnie stopniuje przymiotniki i przysłówki oraz używa ich we właściwych kontekstach;"
+            },
+            {
+              "code": "kl4-6.II.1.8",
+              "label": "8)",
+              "text": "nazywa części zdania i rozpoznaje ich funkcje składniowe w wypowiedzeniach (podmiot, orzeczenie, dopełnienie, przydawka, okolicznik);"
+            },
+            {
+              "code": "kl4-6.II.1.9",
+              "label": "9)",
+              "text": "określa funkcję wyrazów poza zdaniem, rozumie ich znaczenie i poprawnie stosuje w swoich wypowiedziach;"
+            },
+            {
+              "code": "kl4-6.II.1.10",
+              "label": "10)",
+              "text": "rozpoznaje związki wyrazów w zdaniu;"
+            },
+            {
+              "code": "kl4-6.II.1.11",
+              "label": "11)",
+              "text": "rozpoznaje wypowiedzenia oznajmujące, pytające i rozkazujące oraz stosuje je, uwzględniając cel wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.1.12",
+              "label": "12)",
+              "text": "rozpoznaje w tekście typy wypowiedzeń: zdanie pojedyncze, zdania złożone (podrzędnie i współrzędnie), równoważniki zdań; rozumie ich funkcje i stosuje w praktyce językowej;"
+            },
+            {
+              "code": "kl4-6.II.1.13",
+              "label": "13)",
+              "text": "przekształca konstrukcje składniowe, np. zdania złożone w pojedyncze i odwrotnie, zdania w równoważniki zdań i odwrotnie."
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.II.2.1",
+              "label": "1)",
+              "text": "wskazuje główne cechy języka mówionego i języka pisanego;"
+            },
+            {
+              "code": "kl4-6.II.2.2",
+              "label": "2)",
+              "text": "posługuje się oficjalną i nieoficjalną odmianą polszczyzny;"
+            },
+            {
+              "code": "kl4-6.II.2.3",
+              "label": "3)",
+              "text": "używa stylu stosownego do sytuacji komunikacyjnej;"
+            },
+            {
+              "code": "kl4-6.II.2.4",
+              "label": "4)",
+              "text": "rozumie dosłowne i przenośne znaczenie wyrazów w wypowiedzi; rozpoznaje wyrazy wieloznaczne, rozumie ich znaczenie w tekście oraz świadomie wykorzystuje do tworzenia własnych wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.2.5",
+              "label": "5)",
+              "text": "rozpoznaje w wypowiedziach związki frazeologiczne, rozumie ich znaczenie oraz poprawnie stosuje w wypowiedziach;"
+            },
+            {
+              "code": "kl4-6.II.2.6",
+              "label": "6)",
+              "text": "rozpoznaje słownictwo neutralne i wartościujące, rozumie jego funkcje w tekście;"
+            },
+            {
+              "code": "kl4-6.II.2.7",
+              "label": "7)",
+              "text": "dostosowuje sposób wyrażania się do zamierzonego celu wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.2.8",
+              "label": "8)",
+              "text": "rozróżnia synonimy, antonimy, rozumie ich funkcje w tekście i stosuje we własnych wypowiedziach;"
+            },
+            {
+              "code": "kl4-6.II.2.9",
+              "label": "9)",
+              "text": "zna i stosuje zasady spójności formalnej i semantycznej tekstu."
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.II.3.1",
+              "label": "1)",
+              "text": "identyfikuje tekst jako komunikat;"
+            },
+            {
+              "code": "kl4-6.II.3.2",
+              "label": "2)",
+              "text": "identyfikuje nadawcę i odbiorcę wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.3.3",
+              "label": "3)",
+              "text": "określa sytuację komunikacyjną i rozumie jej wpływ na kształt wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.3.4",
+              "label": "4)",
+              "text": "rozpoznaje znaczenie niewerbalnych środków komunikacji (np. gest, mimika, postawa ciała);"
+            },
+            {
+              "code": "kl4-6.II.3.5",
+              "label": "5)",
+              "text": "rozumie pojęcie głoska, litera, sylaba, akcent; zna i stosuje reguły akcentowania wyrazów;"
+            },
+            {
+              "code": "kl4-6.II.3.6",
+              "label": "6)",
+              "text": "stosuje intonację poprawną ze względu na cel wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.II.3.7",
+              "label": "7)",
+              "text": "rozumie, na czym polega etykieta językowa i stosuje jej zasady."
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.II.4",
+          "label": "4.",
+          "text": "Ortografia i interpunkcja. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.II.4.1",
+              "label": "1)",
+              "text": "pisze poprawnie pod względem ortograficznym oraz stosuje reguły pisowni;"
+            },
+            {
+              "code": "kl4-6.II.4.2",
+              "label": "2)",
+              "text": "poprawnie używa znaków interpunkcyjnych: kropki, przecinka, znaku zapytania, znaku wykrzyknika, cudzysłowu, dwukropka, średnika, nawiasu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.III",
+      "title": "Tworzenie wypowiedzi.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-6.III.1",
+          "label": "1.",
+          "text": "Elementy retoryki. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.III.1.1",
+              "label": "1)",
+              "text": "uczestniczy w rozmowie na zadany temat;"
+            },
+            {
+              "code": "kl4-6.III.1.2",
+              "label": "2)",
+              "text": "rozróżnia argumenty odnoszące się do faktów i logiki oraz odwołujące się do emocji;"
+            },
+            {
+              "code": "kl4-6.III.1.3",
+              "label": "3)",
+              "text": "tworzy logiczną, semantycznie pełną i uporządkowaną wypowiedź, stosując odpowiednią do danej formy gatunkowej kompozycję i układ graficzny;"
+            },
+            {
+              "code": "kl4-6.III.1.4",
+              "label": "4)",
+              "text": "zna zasady budowania akapitów i rozumie ich rolę w tworzeniu całości myślowej wypowiedzi;"
+            },
+            {
+              "code": "kl4-6.III.1.5",
+              "label": "5)",
+              "text": "dokonuje selekcji informacji;"
+            },
+            {
+              "code": "kl4-6.III.1.6",
+              "label": "6)",
+              "text": "rozróżnia i wskazuje środki perswazji, rozumie ich funkcję."
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.III.2",
+          "label": "2.",
+          "text": "Mówienie i pisanie. Uczeń:",
+          "items": [
+            {
+              "code": "kl4-6.III.2.1",
+              "label": "1)",
+              "text": "tworzy spójne wypowiedzi w formach gatunkowych: dialog, opowiadanie (twórcze, odtwórcze), opis (w tym opis przeżyć wewnętrznych), list, sprawozdanie, dedykacja, zaproszenie, podziękowanie, ogłoszenie, życzenia, charakterystyka, tekst o charakterze argumentacyjnym;"
+            },
+            {
+              "code": "kl4-6.III.2.2",
+              "label": "2)",
+              "text": "wygłasza z pamięci tekst, ze zrozumieniem oraz odpowiednią intonacją, dykcją, właściwym akcentowaniem, z odpowiednim napięciem emocjonalnym i z następstwem pauz;"
+            },
+            {
+              "code": "kl4-6.III.2.3",
+              "label": "3)",
+              "text": "tworzy plan odtwórczy i twórczy tekstu;"
+            },
+            {
+              "code": "kl4-6.III.2.4",
+              "label": "4)",
+              "text": "redaguje notatki;"
+            },
+            {
+              "code": "kl4-6.III.2.5",
+              "label": "5)",
+              "text": "opowiada o przeczytanym tekście;"
+            },
+            {
+              "code": "kl4-6.III.2.6",
+              "label": "6)",
+              "text": "tworzy opowiadania związane z treścią utworu, np. dalsze losy bohatera, komponowanie początku i zakończenia na podstawie fragmentu tekstu lub na podstawie ilustracji;"
+            },
+            {
+              "code": "kl4-6.III.2.7",
+              "label": "7)",
+              "text": "rozróżnia współczesne formy komunikatów i odpowiednio się nimi posługuje, zachowując zasady etykiety językowej;"
+            },
+            {
+              "code": "kl4-6.III.2.8",
+              "label": "8)",
+              "text": "wykorzystuje wiedzę o języku w tworzonych wypowiedziach."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IV",
+      "title": "Samokształcenie.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IV.1",
+          "label": "1)",
+          "text": "doskonali ciche i głośne czytanie;"
+        },
+        {
+          "code": "kl4-6.IV.2",
+          "label": "2)",
+          "text": "doskonali różne formy zapisywania pozyskanych informacji;"
+        },
+        {
+          "code": "kl4-6.IV.3",
+          "label": "3)",
+          "text": "korzysta z informacji zawartych w różnych źródłach, gromadzi wiadomości, selekcjonuje informacje;"
+        },
+        {
+          "code": "kl4-6.IV.4",
+          "label": "4)",
+          "text": "zna i stosuje zasady korzystania z zasobów bibliotecznych (np. w bibliotekach szkolnych oraz on-line);"
+        },
+        {
+          "code": "kl4-6.IV.5",
+          "label": "5)",
+          "text": "korzysta ze słowników ogólnych języka polskiego, także specjalnych, oraz słownika terminów literackich;"
+        },
+        {
+          "code": "kl4-6.IV.6",
+          "label": "6)",
+          "text": "rozwija umiejętność krytycznej oceny pozyskanych informacji;"
+        },
+        {
+          "code": "kl4-6.IV.7",
+          "label": "7)",
+          "text": "rozwija umiejętności efektywnego posługiwania się nowymi technologiami oraz zasobami internetowymi;"
+        },
+        {
+          "code": "kl4-6.IV.8",
+          "label": "8)",
+          "text": "poznaje życie kulturalne swojego regionu."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.p1",
+      "title": "Lektury obowiązkowe (pozycje książkowe poznawane w całości):",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-6.p1.1",
+          "label": "1)",
+          "text": "Jan Brzechwa, Akademia Pana Kleksa;"
+        },
+        {
+          "code": "kl4-6.p1.2",
+          "label": "2)",
+          "text": "Janusz Christa, Kajko i Kokosz. Szkoła latania (komiks);"
+        },
+        {
+          "code": "kl4-6.p1.3",
+          "label": "3)",
+          "text": "Clive Staples Lewis, Opowieści z Narnii. Lew, czarownica i stara szafa;"
+        },
+        {
+          "code": "kl4-6.p1.4",
+          "label": "4)",
+          "text": "Ferenc Molnár, Chłopcy z Placu Broni;"
+        },
+        {
+          "code": "kl4-6.p1.5",
+          "label": "5)",
+          "text": "John Ronald Reuel Tolkien, Hobbit, czyli tam i z powrotem."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.p2",
+      "title": "Krótkie utwory literackie poznawane w całości, utwory literackie poznawane we fragmentach i utwory poetyckie7):",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-6.p2.1",
+          "label": "1)",
+          "text": "René Goscinny, Jean-Jacques Sempé, Mikołajek (wybór opowiadań);"
+        },
+        {
+          "code": "kl4-6.p2.2",
+          "label": "2)",
+          "text": "Ignacy Krasicki, wybrane bajki;"
+        },
+        {
+          "code": "kl4-6.p2.3",
+          "label": "3)",
+          "text": "Adam Mickiewicz, Pan Tadeusz (wybrane fragmenty);"
+        },
+        {
+          "code": "kl4-6.p2.4",
+          "label": "4)",
+          "text": "Józef Wybicki, Mazurek Dąbrowskiego;"
+        },
+        {
+          "code": "kl4-6.p2.5",
+          "label": "5)",
+          "text": "wybrane mity greckie, w tym mit o powstaniu świata oraz mity o Prometeuszu, o Syzyfie, o Demeter i Korze, o Dedalu i Ikarze, o Heraklesie, o Tezeuszu i Ariadnie;"
+        },
+        {
+          "code": "kl4-6.p2.6",
+          "label": "6)",
+          "text": "Biblia: stworzenie świata i człowieka oraz wybrane przypowieści ewangeliczne, w tym o talentach, o miłosiernym Samarytaninie;"
+        },
+        {
+          "code": "kl4-6.p2.7",
+          "label": "7)",
+          "text": "wybrane podania i legendy polskie;"
+        },
+        {
+          "code": "kl4-6.p2.8",
+          "label": "8)",
+          "text": "wybrane baśnie polskie i europejskie;"
+        },
+        {
+          "code": "kl4-6.p2.9",
+          "label": "9)",
+          "text": "wybrane wiersze: Jana Brzechwy, Konstantego Ildefonsa Gałczyńskiego, Anny Kamieńskiej, Joanny Kulmowej, Adama Mickiewicza, Juliusza Słowackiego, Leopolda Staffa, Juliana Tuwima, Jana Twardowskiego, oraz pieśni patriotyczne (w tym Rota Marii Konopnickiej)."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.I",
+      "title": "Kształcenie literackie i kulturowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.I.1",
+          "label": "1.",
+          "text": "Czytanie utworów literackich. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.I.1.1",
+              "label": "1)",
+              "text": "rozpoznaje rodzaje literackie: epika, liryka i dramat; określa cechy charakterystyczne dla poszczególnych rodzajów i przypisuje czytany utwór do odpowiedniego rodzaju;"
+            },
+            {
+              "code": "kl7-8.I.1.2",
+              "label": "2)",
+              "text": "rozróżnia gatunki epiki, liryki, dramatu, w tym: komedia, fraszka, pieśń, tren, ballada, epopeja, tragedia – i wymienia ich podstawowe cechy oraz wskazuje cechy gatunkowe czytanych utworów literackich;"
+            },
+            {
+              "code": "kl7-8.I.1.3",
+              "label": "3)",
+              "text": "wskazuje elementy dramatu (rodzaj): akt, scena, tekst główny, didaskalia, monolog, dialog;"
+            },
+            {
+              "code": "kl7-8.I.1.4",
+              "label": "4)",
+              "text": "rozpoznaje w tekście literackim: neologizm, inwokację, symbol, alegorię i określa ich funkcje;"
+            },
+            {
+              "code": "kl7-8.I.1.5",
+              "label": "5)",
+              "text": "zna pojęcie komizmu oraz określa jego funkcje;"
+            },
+            {
+              "code": "kl7-8.I.1.6",
+              "label": "6)",
+              "text": "zna pojęcie ironii, rozpoznaje ją w tekstach;"
+            },
+            {
+              "code": "kl7-8.I.1.7",
+              "label": "7)",
+              "text": "określa w poznawanych tekstach problematykę egzystencjalną i poddaje ją refleksji;"
+            },
+            {
+              "code": "kl7-8.I.1.8",
+              "label": "8)",
+              "text": "określa wartości estetyczne poznawanych tekstów literackich;"
+            },
+            {
+              "code": "kl7-8.I.1.9",
+              "label": "9)",
+              "text": "wykorzystuje w interpretacji utworów literackich odwołania do wartości uniwersalnych związane z postawami społecznymi, narodowymi, religijnymi, etycznymi;"
+            },
+            {
+              "code": "kl7-8.I.1.10",
+              "label": "10)",
+              "text": "wykorzystuje w interpretacji utworów literackich potrzebne konteksty, np. biograficzny, historyczny, kulturowy, społeczny."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.I.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.I.2.1",
+              "label": "1)",
+              "text": "wyszukuje w tekście potrzebne informacje oraz cytuje odpowiednie fragmenty tekstu publicystycznego, popularnonaukowego lub naukowego;"
+            },
+            {
+              "code": "kl7-8.I.2.2",
+              "label": "2)",
+              "text": "porządkuje informacje w zależności od ich funkcji w przekazie;"
+            },
+            {
+              "code": "kl7-8.I.2.3",
+              "label": "3)",
+              "text": "interpretuje dzieła sztuki (obraz, grafika, rzeźba, fotografia);"
+            },
+            {
+              "code": "kl7-8.I.2.4",
+              "label": "4)",
+              "text": "dostrzega różnice między literaturą piękną a literaturą naukową, popularnonaukową, publicystyką i określa funkcje tych rodzajów piśmiennictwa;"
+            },
+            {
+              "code": "kl7-8.I.2.5",
+              "label": "5)",
+              "text": "rozpoznaje gatunki dziennikarskie: reportaż, wywiad, artykuł i określa ich podstawowe cechy;"
+            },
+            {
+              "code": "kl7-8.I.2.6",
+              "label": "6)",
+              "text": "określa wartości estetyczne poznawanych tekstów kultury;"
+            },
+            {
+              "code": "kl7-8.I.2.7",
+              "label": "7)",
+              "text": "znajduje w tekstach współczesnej kultury popularnej (np. w filmach, komiksach, piosenkach) nawiązania do tradycyjnych wątków literackich i kulturowych."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.II",
+      "title": "Kształcenie językowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.II.1",
+          "label": "1.",
+          "text": "Gramatyka języka polskiego. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.1.1",
+              "label": "1)",
+              "text": "rozumie mechanizm upodobnień fonetycznych; rozumie rozbieżności między mową a pismem;"
+            },
+            {
+              "code": "kl7-8.II.1.2",
+              "label": "2)",
+              "text": "rozpoznaje wyraz podstawowy i wyraz pochodny; w wyrazie pochodnym wskazuje temat słowotwórczy i formant; określa rodzaj formantu, wskazuje funkcje formantów w nadawaniu znaczenia wyrazom pochodnym rozpoznaje rodzinę wyrazów, łączy wyrazy pokrewne, wskazuje rdzeń;"
+            },
+            {
+              "code": "kl7-8.II.1.3",
+              "label": "3)",
+              "text": "zna zasady tworzenia wyrazów złożonych;"
+            },
+            {
+              "code": "kl7-8.II.1.4",
+              "label": "4)",
+              "text": "rozpoznaje imiesłowy, rozumie zasady ich tworzenia i odmiany, poprawnie stosuje imiesłowowy równoważnik zdania i rozumie jego funkcje; przekształca go na zdanie złożone i odwrotnie;"
+            },
+            {
+              "code": "kl7-8.II.1.5",
+              "label": "5)",
+              "text": "rozróżnia wypowiedzenia wielokrotnie złożone;"
+            },
+            {
+              "code": "kl7-8.II.1.6",
+              "label": "6)",
+              "text": "odróżnia mowę zależną i niezależną, przekształca mowę zależną na niezależną i odwrotnie;"
+            },
+            {
+              "code": "kl7-8.II.1.7",
+              "label": "7)",
+              "text": "rozumie i stosuje zasady dotyczące wyjątków od reguły polskiego akcentu."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.2.1",
+              "label": "1)",
+              "text": "dostrzega zróżnicowanie słownictwa, w tym rozpoznaje słownictwo ogólnonarodowe i słownictwo o ograniczonym zasięgu (np. terminy naukowe, archaizmy, kolokwializmy); rozpoznaje wyrazy rodzime i zapożyczone, określa ich funkcje w tekście;"
+            },
+            {
+              "code": "kl7-8.II.2.2",
+              "label": "2)",
+              "text": "rozpoznaje nazwy osobowe i miejscowe, używa poprawnych form gramatycznych imion, nazwisk, nazw miejscowych i nazw mieszkańców;"
+            },
+            {
+              "code": "kl7-8.II.2.3",
+              "label": "3)",
+              "text": "zna sposoby wzbogacania słownictwa;"
+            },
+            {
+              "code": "kl7-8.II.2.4",
+              "label": "4)",
+              "text": "rozumie znaczenie homonimów;"
+            },
+            {
+              "code": "kl7-8.II.2.5",
+              "label": "5)",
+              "text": "rozróżnia treść i zakres znaczeniowy wyrazu;"
+            },
+            {
+              "code": "kl7-8.II.2.6",
+              "label": "6)",
+              "text": "rozumie pojęcie stylu, rozpoznaje styl potoczny, urzędowy, artystyczny, naukowy, publicystyczny."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.3.1",
+              "label": "1)",
+              "text": "rozumie, na czym polega grzeczność językowa i stosuje ją w wypowiedziach;"
+            },
+            {
+              "code": "kl7-8.II.3.2",
+              "label": "2)",
+              "text": "rozróżnia normę językową wzorcową oraz użytkową i stosuje się do nich;"
+            },
+            {
+              "code": "kl7-8.II.3.3",
+              "label": "3)",
+              "text": "rozumie, na czym polega błąd językowy."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.II.4",
+          "label": "4.",
+          "text": "Ortografia i interpunkcja. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.4.1",
+              "label": "1)",
+              "text": "wykorzystuje wiedzę o wymianie głosek w wyrazach pokrewnych oraz w tematach fleksyjnych wyrazów odmiennych;"
+            },
+            {
+              "code": "kl7-8.II.4.2",
+              "label": "2)",
+              "text": "poprawnie przytacza cudze wypowiedzi, stosując odpowiednie znaki interpunkcyjne;"
+            },
+            {
+              "code": "kl7-8.II.4.3",
+              "label": "3)",
+              "text": "poprawnie zapisuje samogłoski ustne i nosowe, spółgłoski twarde i miękkie, dźwięczne i bezdźwięczne;"
+            },
+            {
+              "code": "kl7-8.II.4.4",
+              "label": "4)",
+              "text": "zna zasady pisowni wyrazów nieodmiennych i pisowni partykuły „nie” z różnymi częściami mowy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.III",
+      "title": "Tworzenie wypowiedzi.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.III.1",
+          "label": "1.",
+          "text": "Elementy retoryki. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.III.1.1",
+              "label": "1)",
+              "text": "funkcjonalnie wykorzystuje środki retoryczne oraz rozumie ich oddziaływanie na odbiorcę;"
+            },
+            {
+              "code": "kl7-8.III.1.2",
+              "label": "2)",
+              "text": "gromadzi i porządkuje materiał rzeczowy potrzebny do tworzenia wypowiedzi; redaguje plan kompozycyjny własnej wypowiedzi;"
+            },
+            {
+              "code": "kl7-8.III.1.3",
+              "label": "3)",
+              "text": "tworzy wypowiedź, stosując odpowiednią dla danej formy gatunkowej kompozycję oraz zasady spójności językowej między akapitami; rozumie rolę akapitów jako spójnych całości myślowych w tworzeniu wypowiedzi pisemnych;"
+            },
+            {
+              "code": "kl7-8.III.1.4",
+              "label": "4)",
+              "text": "wykorzystuje znajomość zasad tworzenia tezy i hipotezy oraz argumentów przy tworzeniu rozprawki oraz innych tekstów argumentacyjnych;"
+            },
+            {
+              "code": "kl7-8.III.1.5",
+              "label": "5)",
+              "text": "odróżnia przykład od argumentu;"
+            },
+            {
+              "code": "kl7-8.III.1.6",
+              "label": "6)",
+              "text": "przeprowadza wnioskowanie jako element wywodu argumentacyjnego;"
+            },
+            {
+              "code": "kl7-8.III.1.7",
+              "label": "7)",
+              "text": "zgadza się z cudzymi poglądami lub polemizuje z nimi, rzeczowo uzasadniając własne zdanie;"
+            },
+            {
+              "code": "kl7-8.III.1.8",
+              "label": "8)",
+              "text": "rozpoznaje manipulację językową i przeciwstawia jej zasady etyki wypowiedzi."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.III.2",
+          "label": "2.",
+          "text": "Mówienie i pisanie. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.III.2.1",
+              "label": "1)",
+              "text": "tworzy spójne wypowiedzi w formach gatunkowych: recenzja, rozprawka, podanie, CV, list motywacyjny, przemówienie, wywiad;"
+            },
+            {
+              "code": "kl7-8.III.2.2",
+              "label": "2)",
+              "text": "wykonuje przekształcenia na tekście cudzym, w tym streszcza i parafrazuje;"
+            },
+            {
+              "code": "kl7-8.III.2.3",
+              "label": "3)",
+              "text": "formułuje pytania do tekstu;"
+            },
+            {
+              "code": "kl7-8.III.2.4",
+              "label": "4)",
+              "text": "dokonuje interpretacji głosowej czytanych i wygłaszanych tekstów."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IV",
+      "title": "Samokształcenie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IV.1",
+          "label": "1)",
+          "text": "rzetelnie, z poszanowaniem praw autorskich, korzysta z informacji;"
+        },
+        {
+          "code": "kl7-8.IV.2",
+          "label": "2)",
+          "text": "rozwija swoje uzdolnienia i zainteresowania;"
+        },
+        {
+          "code": "kl7-8.IV.3",
+          "label": "3)",
+          "text": "uczestniczy w życiu kulturalnym w swoim regionie;"
+        },
+        {
+          "code": "kl7-8.IV.4",
+          "label": "4)",
+          "text": "uczestniczy w projektach edukacyjnych oraz konkursach;"
+        },
+        {
+          "code": "kl7-8.IV.5",
+          "label": "5)",
+          "text": "rozwija umiejętności samodzielnej prezentacji wyników swojej pracy;"
+        },
+        {
+          "code": "kl7-8.IV.6",
+          "label": "6)",
+          "text": "rozwija nawyki systematycznego uczenia się;"
+        },
+        {
+          "code": "kl7-8.IV.7",
+          "label": "7)",
+          "text": "rozwija umiejętność krytycznego myślenia i formułowania opinii."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p1",
+      "title": "Lektury obowiązkowe (pozycje książkowe poznawane w całości):",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.p1.1",
+          "label": "1)",
+          "text": "Charles Dickens, Opowieść wigilijna;"
+        },
+        {
+          "code": "kl7-8.p1.2",
+          "label": "2)",
+          "text": "Aleksander Fredro, Zemsta;"
+        },
+        {
+          "code": "kl7-8.p1.3",
+          "label": "3)",
+          "text": "Aleksander Kamiński, Kamienie na szaniec;"
+        },
+        {
+          "code": "kl7-8.p1.4",
+          "label": "4)",
+          "text": "Adam Mickiewicz, Dziady część II;"
+        },
+        {
+          "code": "kl7-8.p1.5",
+          "label": "5)",
+          "text": "Antoine de Saint-Exupéry, Mały Książę;"
+        },
+        {
+          "code": "kl7-8.p1.6",
+          "label": "6)",
+          "text": "Juliusz Słowacki, Balladyna."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p2",
+      "title": "Krótkie utwory literackie poznawane w całości, utwory literackie poznawane we fragmentach i utwory poetyckie:",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.p2.1",
+          "label": "1)",
+          "text": "Jan Kochanowski, wybór fraszek, wybrana pieśń, treny VII i VIII;"
+        },
+        {
+          "code": "kl7-8.p2.2",
+          "label": "2)",
+          "text": "Adam Mickiewicz, Reduta Ordona, Świtezianka, Pan Tadeusz (księgi: I, II, IV, X, XI, XII);"
+        },
+        {
+          "code": "kl7-8.p2.3",
+          "label": "3)",
+          "text": "Sławomir Mrożek, Artysta;"
+        },
+        {
+          "code": "kl7-8.p2.4",
+          "label": "4)",
+          "text": "Henryk Sienkiewicz, Latarnik, Quo vadis (fragmenty);"
+        },
+        {
+          "code": "kl7-8.p2.5",
+          "label": "5)",
+          "text": "Stefan Żeromski, Syzyfowe prace (fragmenty);"
+        },
+        {
+          "code": "kl7-8.p2.6",
+          "label": "6)",
+          "text": "wybrane wiersze poetów wskazanych w klasach IV–VI, a ponadto wybrane wiersze: Krzysztofa Kamila Baczyńskiego, Zbigniewa Herberta, Bolesława Leśmiana, Czesława Miłosza, Tadeusza Różewicza, Wisławy Szymborskiej, oraz aforyzmy Stanisława Jerzego Leca."
+        }
+      ]
+    },
+    {
+      "code": "kl4-8.p1",
+      "title": "Przykładowe lektury uzupełniające dla klas IV–VIII:",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-8.p1.1",
+          "label": "1)",
+          "text": "Adam Bahdaj, Kapelusz za 100 tysięcy;"
+        },
+        {
+          "code": "kl4-8.p1.2",
+          "label": "2)",
+          "text": "Miron Białoszewski, Pamiętnik z powstania warszawskiego (fragmenty);"
+        },
+        {
+          "code": "kl4-8.p1.3",
+          "label": "3)",
+          "text": "Justyna Bednarek, Dom nr 5;"
+        },
+        {
+          "code": "kl4-8.p1.4",
+          "label": "4)",
+          "text": "Paweł Beręsewicz, Wszystkie lajki Marczuka;"
+        },
+        {
+          "code": "kl4-8.p1.5",
+          "label": "5)",
+          "text": "Frances Hodgson Burnett, Tajemniczy ogród lub inna powieść;"
+        },
+        {
+          "code": "kl4-8.p1.6",
+          "label": "6)",
+          "text": "Lewis Carroll, Alicja w Krainie Czarów;"
+        },
+        {
+          "code": "kl4-8.p1.7",
+          "label": "7)",
+          "text": "Agatha Christie, wybrana powieść kryminalna;"
+        },
+        {
+          "code": "kl4-8.p1.8",
+          "label": "8)",
+          "text": "Carlo Collodi, Pinokio;"
+        },
+        {
+          "code": "kl4-8.p1.9",
+          "label": "9)",
+          "text": "Lloyd Cassel Douglas, Wielki Rybak;"
+        },
+        {
+          "code": "kl4-8.p1.10",
+          "label": "10)",
+          "text": "Aleksander Dumas, Trzej muszkieterowie;"
+        },
+        {
+          "code": "kl4-8.p1.11",
+          "label": "11)",
+          "text": "Arkady Fiedler, Dywizjon 303;"
+        },
+        {
+          "code": "kl4-8.p1.12",
+          "label": "12)",
+          "text": "John Flanagan, Zwiadowcy. Księga 1. Ruiny Gorlanu;"
+        },
+        {
+          "code": "kl4-8.p1.13",
+          "label": "13)",
+          "text": "Olaf Fritsche, Skarb Troi;"
+        },
+        {
+          "code": "kl4-8.p1.14",
+          "label": "14)",
+          "text": "Ernest Hemingway, Stary człowiek i morze;"
+        },
+        {
+          "code": "kl4-8.p1.15",
+          "label": "15)",
+          "text": "Emilia Kiereś, Rzeka;"
+        },
+        {
+          "code": "kl4-8.p1.16",
+          "label": "16)",
+          "text": "Joseph Rudyard Kipling, Księga dżungli;"
+        },
+        {
+          "code": "kl4-8.p1.17",
+          "label": "17)",
+          "text": "Janusz Korczak, Król Maciuś Pierwszy, Bankructwo małego Dżeka;"
+        },
+        {
+          "code": "kl4-8.p1.18",
+          "label": "18)",
+          "text": "Rafał Kosik, Felix, Net i Nika oraz Gang Niewidzialnych Ludzi;"
+        },
+        {
+          "code": "kl4-8.p1.19",
+          "label": "19)",
+          "text": "Barbara Kosmowska, Pozłacana rybka;"
+        },
+        {
+          "code": "kl4-8.p1.20",
+          "label": "20)",
+          "text": "Barbara Kosmowska, Paweł Beręsewicz i inni, Gorzka czekolada i inne opowiadania o ważnych sprawach;"
+        },
+        {
+          "code": "kl4-8.p1.21",
+          "label": "21)",
+          "text": "Zofia Kossak-Szczucka, Bursztyny (wybrane opowiadanie), Topsy i Lupus;"
+        },
+        {
+          "code": "kl4-8.p1.22",
+          "label": "22)",
+          "text": "Marcin Kozioł, Skrzynia Władcy Piorunów;"
+        },
+        {
+          "code": "kl4-8.p1.23",
+          "label": "23)",
+          "text": "Selma Lagerlöf, Cudowna podróż;"
+        },
+        {
+          "code": "kl4-8.p1.24",
+          "label": "24)",
+          "text": "Karolina Lanckorońska, Wspomnienia wojenne 22 IX 1939–5 IV 1945 (fragmenty);"
+        },
+        {
+          "code": "kl4-8.p1.25",
+          "label": "25)",
+          "text": "Stanisław Lem, Cyberiada (fragmenty);"
+        },
+        {
+          "code": "kl4-8.p1.26",
+          "label": "26)",
+          "text": "Bolesław Leśmian, Klechdy sezamowe;"
+        },
+        {
+          "code": "kl4-8.p1.27",
+          "label": "27)",
+          "text": "Kornel Makuszyński, wybrana powieść;"
+        },
+        {
+          "code": "kl4-8.p1.28",
+          "label": "28)",
+          "text": "Andrzej Maleszka, Magiczne drzewo;"
+        },
+        {
+          "code": "kl4-8.p1.29",
+          "label": "29)",
+          "text": "Alan Aleksander Milne, Kubuś Puchatek;"
+        },
+        {
+          "code": "kl4-8.p1.30",
+          "label": "30)",
+          "text": "Lucy Maud Montgomery, Ania z Zielonego Wzgórza;"
+        },
+        {
+          "code": "kl4-8.p1.31",
+          "label": "31)",
+          "text": "Małgorzata Musierowicz, wybrana powieść;"
+        },
+        {
+          "code": "kl4-8.p1.32",
+          "label": "32)",
+          "text": "Ewa Nowak, Pajączek na rowerze;"
+        },
+        {
+          "code": "kl4-8.p1.33",
+          "label": "33)",
+          "text": "Edmund Niziurski, Sposób na Alcybiadesa;"
+        },
+        {
+          "code": "kl4-8.p1.34",
+          "label": "34)",
+          "text": "Sat-Okh, Biały Mustang;"
+        },
+        {
+          "code": "kl4-8.p1.35",
+          "label": "35)",
+          "text": "Longin Jan Okoń, Tecumseh;"
+        },
+        {
+          "code": "kl4-8.p1.36",
+          "label": "36)",
+          "text": "Raquel Jaramillo Palacio, Cudowny chłopak;"
+        },
+        {
+          "code": "kl4-8.p1.37",
+          "label": "37)",
+          "text": "Katherine Paterson, Most do Terabithii;"
+        },
+        {
+          "code": "kl4-8.p1.38",
+          "label": "38)",
+          "text": "Sara Pennypacker, Pax;"
+        },
+        {
+          "code": "kl4-8.p1.39",
+          "label": "39)",
+          "text": "Jacek Podsiadło, Czerwona kartka dla Sprężyny;"
+        },
+        {
+          "code": "kl4-8.p1.40",
+          "label": "40)",
+          "text": "Bolesław Prus, Katarynka, Placówka, Zemsta;"
+        },
+        {
+          "code": "kl4-8.p1.41",
+          "label": "41)",
+          "text": "Rick Riordan, Percy Jackson i bogowie olimpijscy;"
+        },
+        {
+          "code": "kl4-8.p1.42",
+          "label": "42)",
+          "text": "Henryk Sienkiewicz, Janko Muzykant, Krzyżacy, Sąd Ozyrysa, W pustyni i w puszczy;"
+        },
+        {
+          "code": "kl4-8.p1.43",
+          "label": "43)",
+          "text": "Eric-Emmanuel Schmitt, Oskar i pani Róża;"
+        },
+        {
+          "code": "kl4-8.p1.44",
+          "label": "44)",
+          "text": "Nicolas Sparks, Jesienna miłość;"
+        },
+        {
+          "code": "kl4-8.p1.45",
+          "label": "45)",
+          "text": "Marcin Szczygielski, Teatr Niewidzialnych Dzieci, Arka czasu;"
+        },
+        {
+          "code": "kl4-8.p1.46",
+          "label": "46)",
+          "text": "Alfred Szklarski, wybrana powieść;"
+        },
+        {
+          "code": "kl4-8.p1.47",
+          "label": "47)",
+          "text": "Mark Twain, Przygody Tomka Sawyera;"
+        },
+        {
+          "code": "kl4-8.p1.48",
+          "label": "48)",
+          "text": "Melchior Wańkowicz, Bitwa o Monte Cassino (fragmenty), Ziele na kraterze;"
+        },
+        {
+          "code": "kl4-8.p1.49",
+          "label": "49)",
+          "text": "Danuta Wawiłow, Natalia Usenko, Wierzbowa 13. Opowieści z Wierzbowej 13;"
+        },
+        {
+          "code": "kl4-8.p1.50",
+          "label": "50)",
+          "text": "Louis de Wohl, Posłaniec króla;"
+        },
+        {
+          "code": "kl4-8.p1.51",
+          "label": "51)",
+          "text": "Roksana Jędrzejewska-Wróbel, Stan splątania;"
+        },
+        {
+          "code": "kl4-8.p1.52",
+          "label": "52)",
+          "text": "Marcus Zusak, Złodziejka książek;"
+        },
+        {
+          "code": "kl4-8.p1.53",
+          "label": "53)",
+          "text": "wybrane pozycje z serii Nazywam się… (np. Mikołaj Kopernik, Fryderyk Chopin, Maria Skłodowska-Curie, Jan Paweł II i inni);"
+        },
+        {
+          "code": "kl4-8.p1.54",
+          "label": "54)",
+          "text": "inne utwory literackie i teksty kultury, w tym wiersze poetów współczesnych i reportaże."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p3",
+      "title": "W każdym roku szkolnym są obowiązkowo poznawane:",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.p3.1",
+          "label": "1)",
+          "text": "w przypadku klas IV–VI – co najmniej dwie pozycje książkowe,"
+        },
+        {
+          "code": "kl7-8.p3.2",
+          "label": "2)",
+          "text": "w przypadku klas VII i VIII – co najmniej jedna pozycja książkowa – z listy przykładowych lektur uzupełniających lub spoza tej listy, wybrane przez nauczyciela lub zaproponowane przez uczniów."
+        }
+      ]
+    }
+  ],
+  "conditions": "Klasy IV–VIII szkoły podstawowej to okres kształtowania sposobów poznawania świata i postaw wobec niego, poznawania kultury i jej wytworów, rozwijania umiejętności komunikowania się z innymi ludźmi, doskonalenia myślenia konkretnego oraz abstrakcyjnego. To również czas formowania indywidualnej osobowości i charakteru młodego człowieka oraz internalizacji systemu wartości, w tym szczególnie prawdy, dobra i piękna.\nZadaniem nauczyciela języka polskiego na II etapie edukacyjnym jest przede wszystkim:\n1) wychowywanie świadomego odbiorcy i uczestnika kultury, szczególnie dzieł literackich;\n2) rozwijanie poczucia tożsamości narodowej oraz szacunku dla tradycji;\n3) rozwijanie w uczniu ciekawości świata, motywacji do poznawania kultury własnego regionu oraz dziedzictwa narodowego;\n4) kształtowanie postawy otwartości wobec innych kultur i szacunku dla ich dorobku;\n5) rozwijanie umiejętności komunikowania się w różnych sytuacjach oraz sprawnego posługiwania się językiem polskim w zależności od celu wypowiedzi;\n6) rozwijanie umiejętności formułowania myśli, operowania bogatym słownictwem oraz wykorzystywania go do opisywania świata, oceniania postaw i zachowań ludzkich z zachowaniem zasad etyki i kultury języka;\n7) kształcenie umiejętności posługiwania się różnymi gatunkami wypowiedzi ustnej i pisemnej, potrzebnymi w dalszej edukacji oraz różnych sytuacjach życiowych;\n8) kształtowanie samodzielności w docieraniu do informacji, rozwijanie umiejętności ich selekcjonowania, krytycznej oceny oraz wykorzystania we własnym rozwoju;\n9) wychowanie do przyjmowania aktywnych postaw w życiu i brania odpowiedzialności za własne czyny.\nPraca nauczyciela języka polskiego w klasach IV–VIII szkoły podstawowej obejmuje tworzenie sytuacji sprzyjających rozwojowi zainteresowań uczniów i ich zdolności poznawczych.\nNauczyciel w organizowaniu procesu dydaktycznego jest zobowiązany do stosowania rozwiązań metodycznych, które zapewnią integrację kształcenia literackiego, językowego i kulturowego oraz rozwój intelektualny i emocjonalny uczniom o różnych potrzebach. W swojej pracy powinien wykorzystywać metody, takie jak dyskusja i debata, drama lub projekt edukacyjny, które wspomagają rozwój samodzielnego docierania do informacji i prezentowania efektów kształcenia przez uczniów.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "238 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych."
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "informatyka",
+  "subjectName": "Informatyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-informatyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Informatyka.txt",
+    "pages": "2–9"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji",
+      "text": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji."
+    },
+    {
+      "code": "2",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych",
+      "text": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych."
+    },
+    {
+      "code": "3",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem narzędzi cyfrowych",
+      "text": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem narzędzi cyfrowych."
+    },
+    {
+      "code": "4",
+      "title": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, z uwzględnieniem ochrony własnych danych oraz wpływu technologii na człowieka i środowisko",
+      "text": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, z uwzględnieniem ochrony własnych danych oraz wpływu technologii na człowieka i środowisko."
+    },
+    {
+      "code": "5",
+      "title": "Krytyczne ocenianie technologii i informacji oraz odpowiedzialne funkcjonowanie w środowisku cyfrowym, w tym komunikowanie się i współpraca z innymi z poszanowaniem zasad etycznych i prawnych",
+      "text": "Krytyczne ocenianie technologii i informacji oraz odpowiedzialne funkcjonowanie w środowisku cyfrowym, w tym komunikowanie się i współpraca z innymi z poszanowaniem zasad etycznych i prawnych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji",
+      "intro": "Pytanie wiodące: Jak precyzyjnie opisać problem, w tym określić specyfikację danych wejściowych i oczekiwanych wyników, dobrać odpowiedni model lub reprezentację problemu oraz zaprojektować i przedstawić jego rozwiązanie?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozwiązuje problem, stosując metody myślenia komputacyjnego oraz różne sposoby przedstawiania rozwiązania – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wyjaśnia i stosuje algorytm zamiany reprezentacji liczb pomiędzy pozycyjnymi systemami liczbowymi;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wyjaśnia i stosuje w rozwiązaniach problemów algorytmy poznane w szkole podstawowej oraz algorytmy na liczbach naturalnych: badanie pierwszości liczb, wyodrębnianie cyfr w liczbie;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wyjaśnia i stosuje w rozwiązaniach problemów algorytmy operujące na tekstach:",
+          "items": [
+            {
+              "code": "I.4.a",
+              "label": "a)",
+              "text": "badanie, czy wyraz jest palindromem,"
+            },
+            {
+              "code": "I.4.b",
+              "label": "b)",
+              "text": "weryfikowanie, czy wyrazy są anagramami, przez zliczanie lub sortowanie,"
+            },
+            {
+              "code": "I.4.c",
+              "label": "c)",
+              "text": "szyfrowanie Cezara;"
+            }
+          ]
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "projektuje działanie mikrokontrolera lub robota do realizacji określonego działania, wykorzystując dane sygnałowe pochodzące z czujników."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych",
+      "intro": "Pytanie wiodące: Jak dobrać odpowiedni algorytm do rozwiązania problemu, zapisać go w wybranym języku programowania oraz sprawdzić poprawność działania programu przez testowanie i poprawianie błędów?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "projektuje i programuje w tekstowym języku programowania rozwiązania sytuacji problemowych z różnych dziedzin zgodnie z etapami procesu rozwiązywania problemów – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "stosuje w programach zmienne typu prostego, instrukcje wejścia i wyjścia, wyrażenia arytmetyczne i logiczne, instrukcje warunkowe oraz instrukcje iteracyjne – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "stosuje w programach zmienne tablicowe i łańcuchy znaków;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "stosuje w programach operacje na łańcuchach znaków, w tym odczytywanie pojedynczego znaku, obliczanie długości łańcucha, konkatenację, porównywanie oraz odwracanie;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyjaśnia działanie swojego programu, analizując kolejno wykonywane instrukcje;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "testuje poprawność działania programu na różnych danych wejściowych, poprawia ewentualne błędy;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "zapisuje w tekstowym języku programowania i uruchamia programy wykorzystujące wybrane algorytmy poznane w szkole podstawowej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "zapisuje w tekstowym języku programowania i uruchamia programy wykorzystujące:",
+          "items": [
+            {
+              "code": "II.8.a",
+              "label": "a)",
+              "text": "algorytmy na liczbach naturalnych: badanie pierwszości liczb, wyodrębnianie cyfr w liczbie, zamiana reprezentacji liczb pomiędzy pozycyjnymi systemami liczbowymi,"
+            },
+            {
+              "code": "II.8.b",
+              "label": "b)",
+              "text": "algorytmy operujące na tekstach: badanie, czy wyraz jest palindromem, oraz weryfikacja, czy wyrazy są anagramami, szyfrowanie Cezara;"
+            }
+          ]
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "programuje mikrokontroler lub robota do realizacji określonych zadań, wykorzystując dane sygnałowe z czujników, oraz rozróżnia sygnały cyfrowe i analogowe."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem narzędzi cyfrowych",
+      "intro": "Pytanie wiodące: Jak tworzyć, przetwarzać i porządkować zasoby cyfrowe, aby były poprawne, czytelne, użyteczne oraz dostosowane do celu, treści i odbiorcy?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "pozyskuje rzeczywiste dane oraz informacje z różnych źródeł, stosując strategie wyszukiwania i zawężania wyników, oraz ocenia wiarygodność i przydatność źródeł, aby dobrać treści adekwatne do rozwiązania problemu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "przetwarza i analizuje dane pochodzące z różnych źródeł, wykorzystując arkusz kalkulacyjny lub inne narzędzia do pracy z danymi, stosując:",
+          "items": [
+            {
+              "code": "III.2.a",
+              "label": "a)",
+              "text": "formuły, funkcje, operacje porządkowania, filtrowania – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "III.2.b",
+              "label": "b)",
+              "text": "operacje grupowania oraz łączenia danych z różnych zbiorów;"
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "tworzy zestawienia i wizualizacje wyników analizy danych oraz interpretuje je, dostrzegając zależności i formułując wnioski w kontekście rozwiązywanego problemu",
+          "items": [
+            {
+              "code": "III.3.t1",
+              "label": "–",
+              "text": "rok bazowy;"
+            }
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "tworzy i edytuje złożone dokumenty oraz inne treści cyfrowe, wykorzystując odpowiednie elementy strukturalne, narzędzia redakcyjne, szablony i mechanizmy automatyzacji – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "projektuje i tworzy materiały graficzne, prezentacje i inne formy przekazu multimedialnego, łącząc różne formy informacji oraz dostosowując sposób ich przedstawienia do celu, treści i odbiorcy;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "tworzy i modyfikuje treści przeznaczone do publikacji w internecie, spełniające podstawowe wymagania dostępności, posługując się kreatorami lub szablonami oraz podstawowymi elementami hipertekstowego języka znaczników;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "ocenia poprawność, spójność, kompletność i użyteczność opracowanych treści cyfrowych oraz wprowadza modyfikacje doskonalące ich formy i treści."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, z uwzględnieniem ochrony własnych danych oraz wpływu technologii na człowieka i środowisko",
+      "intro": "Pytanie wiodące: Jak bezpiecznie i odpowiedzialnie korzystać z technologii cyfrowych, aby\nchronić siebie i innych oraz minimalizować własny wpływ na środowisko?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia istotę cyberbezpieczeństwa jako procesu ochrony informacji, systemów i usług cyfrowych oraz ich użytkowników przed zagrożeniami, z uwzględnieniem ochrony danych osobowych, prywatności i cyfrowej tożsamości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "rozpoznaje zagrożenia związane z wykorzystaniem narzędzi sztucznej inteligencji do tworzenia treści socjotechnicznych oraz stosuje sposoby ochrony przed nimi;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje cykl życia urządzeń cyfrowych oraz ocenia wpływ korzystania z technologii na środowisko przyrodnicze;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia rolę kryptografii, technik uwierzytelniania i podpisu elektronicznego w ochronie atrybutów informacji: poufności, integralności i autentyczności;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "korzysta z narzędzi sztucznej inteligencji:",
+          "items": [
+            {
+              "code": "IV.5.a",
+              "label": "a)",
+              "text": "w sposób bezpieczny i odpowiedzialny – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.5.b",
+              "label": "b)",
+              "text": "rozpoznaje ich ograniczenia i ryzyka, weryfikuje wyniki oraz chroni dane osobowe i poufne przekazywane tym narzędziom;"
+            }
+          ]
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "świadomie zarządza danymi osobowymi oraz ustawieniami prywatności w usługach i aplikacjach, dbając o bezpieczeństwo swojej tożsamości cyfrowej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "identyfikuje zagrożenia związane z korzystaniem z różnych form dostępu do sieci i w praktyce stosuje zasady bezpiecznej transmisji danych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "stosuje podstawowe środki bezpieczeństwa służące ochronie kont, urządzeń, danych i płatności online oraz rozpoznaje bezpieczne środowiska transakcyjne – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "instaluje, konfiguruje i aktualizuje oprogramowanie zgodnie z potrzebami użytkownika i zasadami bezpieczeństwa oraz tworzy i odtwarza kopie zapasowe danych;"
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "zabezpiecza podstawowe informacje i ślady po wystąpieniu incydentu bezpieczeństwa, wskazuje właściwy sposób jego zgłoszenia, poszerza wiedzę o cyberzagrożeniach i sposobach ochrony przed nimi."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Krytyczne ocenianie technologii i informacji oraz odpowiedzialne funkcjonowanie w środowisku cyfrowym, w tym komunikowanie się i współpraca z innymi z poszanowaniem zasad etycznych i prawnych",
+      "intro": "Pytanie wiodące: Jak odpowiedzialnie korzystać z informacji, komunikować się i współpracować w środowisku cyfrowym, przestrzegając zasad etycznych i prawnych oraz dbając o dobro własne i innych, w tym o higienę cyfrową?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "ocenia skutki społeczne, prawne i etyczne dezinformacji, manipulacji i prób wyłudzania danych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "współtworzy treści cyfrowe i dokumentuje przebieg pracy, biorąc odpowiedzialność za efekty działań zespołowych;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "współpracuje w środowisku cyfrowym z poszanowaniem zasad netykiety, bezpieczeństwa, higieny cyfrowej i kultury dialogu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "identyfikuje zjawisko cyberprzemocy i podejmuje działania w celu ochrony siebie i innych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "świadomie kształtuje tożsamość cyfrową i wyjaśnia pojęcie śladu cyfrowego, przewidując konsekwencje swojej aktywności w sieci – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "rozpoznaje zasady wykorzystywania treści i danych przez usługi cyfrowe, w tym systemy sztucznej inteligencji, dobiera ustawienia i sposób publikacji ograniczający ich niepożądane wykorzystanie;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "legalnie i etycznie korzysta z zasobów cyfrowych, stosując zasady licencjonowania i prawo autorskie – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "wyjaśnia różnice we wzorcach komunikacji pomiędzy systemami sztucznej inteligencji a ludźmi;"
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "ocenia wpływ technologii cyfrowych na życie osobiste i społeczne oraz omawia zjawisko wykluczenia cyfrowego;"
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "wykorzystuje narzędzia sztucznej inteligencji w uczeniu się w taki sposób, aby wspierały, a nie zastępowały samodzielną pracę intelektualną, oraz ocenia konsekwencje używania sztucznej inteligencji dla własnego rozwoju."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z informatyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW roku bazowym uczeń realizuje dwa doświadczenia edukacyjne.",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "Dane i rozwiązywanie problemów – uczeń indywidualnie lub w grupie identyfikuje rzeczywisty problem z najbliższego otoczenia i rozwiązuje go z wykorzystaniem metod i narzędzi informatycznych. W tym celu pozyskuje dane z wiarygodnych źródeł, analizuje je, formułuje wnioski oraz uzasadnia przyjęty sposób rozwiązania, wskazując przesłanki swojego wyboru;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "Informacja i wiarygodność przekazu cyfrowego – uczeń indywidualnie lub w grupie ocenia wiarygodność informacji dotyczących wybranego rzeczywistego wydarzenia lub problemu, pochodzących z różnych źródeł cyfrowych. W tym celu wyszukuje i porównuje źródła, wykorzystuje odpowiednie narzędzia i metody cyfrowe do weryfikacji pochodzenia i autentyczności treści, rozpoznaje elementy manipulacji lub dezinformacji, formułuje wnioski oraz wskazówki dotyczące odpowiedzialnego korzystania z informacji i ich udostępniania."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "W kolejnych latach nauki uczeń realizuje doświadczenia edukacyjne od 3 do 5 oraz jedno z dwóch doświadczeń dotyczących wykorzystania sztucznej inteligencji."
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "Algorytmika i programowanie – uczeń indywidualnie lub w grupie wybiera rzeczywisty problem możliwy do rozwiązania metodami informatycznymi, opracowuje algorytm i tworzy jego implementację, a następnie testuje rozwiązanie w warunkach zbliżonych do jego rzeczywistego zastosowania, analizuje uzyskane wyniki i informacje zwrotne od innych osób oraz na tej podstawie wprowadza uzasadnione poprawki;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "Bezpieczeństwo cyfrowe – uczeń indywidualnie lub w grupie analizuje rzeczywisty albo realistycznie odtworzony incydent bezpieczeństwa cyfrowego, rozpoznaje jego przyczyny i skutki oraz podatności, które umożliwiły jego wystąpienie, opracowuje projekt zgłoszenia incydentu do właściwego podmiotu oraz plan działań naprawczych i profilaktycznych;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "Technologie cyfrowe a środowisko – uczeń indywidualnie lub w grupie analizuje wybrany sposób korzystania z technologii cyfrowych, pozyskuje lub wykorzystuje dane pozwalające oszacować jego wpływ na środowisko, porównuje możliwe sposoby jego ograniczenia, a następnie wdraża wybrane rozwiązanie i ocenia jego efekty;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "Sztuczna inteligencja w rozwiązywaniu problemów – uczeń indywidualnie lub w grupie rozwiązuje rzeczywisty problem z wykorzystaniem narzędzia sztucznej inteligencji oraz metody niezależnej od tego narzędzia, porównuje rezultaty, weryfikuje ich poprawność i wiarygodność oraz w formie ustalonej z nauczycielem przedstawia refleksję nad własnym wkładem i rolą człowieka w opracowaniu rozwiązania;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "Od pomysłu do działającego rozwiązania cyfrowego z wykorzystaniem sztucznej inteligencji – uczeń indywidualnie lub w grupie formułuje własny pomysł na proste rozwiązanie cyfrowe, tworzy je z wykorzystaniem narzędzi sztucznej inteligencji wspierających proces projektowania i tworzenia rozwiązania, testuje je i doskonali, a następnie w formie ustalonej z nauczycielem przedstawia rezultat wraz z refleksją nad własnym wkładem i rolą sztucznej inteligencji."
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu ma charakter praktyczny, problemowy i projektowy. Szczególnie istotne są doświadczenia edukacyjne, w tym projekty indywidualne i zespołowe, realizowane przede wszystkim podczas zajęć. Punktem wyjścia powinny być problemy osadzone w rzeczywistych kontekstach, wymagające analizy, doboru metod i narzędzi, opracowania, testowania i doskonalenia rozwiązania oraz oceny efektów. Przez rzeczywisty problem należy rozumieć problem osadzony w autentycznym kontekście, odnoszący się do rzeczywistej sytuacji, potrzeby lub zjawiska i możliwy do odpowiedniego uproszczenia na potrzeby procesu dydaktycznego.\nSzkoła zapewnia uczniom dostęp do stanowisk komputerowych lub innych urządzeń cyfrowych umożliwiających indywidualną i zespołową pracę z informacją, danymi, kodem, grafiką, multimediami i zasobami internetowymi. Zapewnia także stabilny dostęp do internetu i usług sieciowych oraz środowiska i narzędzia do programowania w języku tekstowym, analizy danych, tworzenia treści cyfrowych, współpracy oraz bezpiecznego przechowywania i udostępniania wyników pracy. Do realizacji wymagań związanych z programowaniem urządzeń szkoła zapewnia dostęp do mikrokontrolerów, robotów edukacyjnych lub innych urządzeń łączących kod z działaniem systemu fizycznego. W zakresie rozszerzonym zapewnia także środowiska i narzędzia do pracy z bazami danych, rozwiązaniami internetowymi, automatyzacją, repozytoriami, systemami wersjonowania i analizą sieci.\nDobór narzędzi powinien opierać się na ich klasach, typach środowisk i sposobach pracy, a nie na nazwach konkretnych aplikacji, tak aby wymagania pozostawały aktualne mimo zmian technologicznych. Szkoła zapewnia uczniom równy i zgodny z prawem dostęp do narzędzi sztucznej inteligencji wykorzystywanych na zajęciach. Narzędzia te wspierają wyszukiwanie, analizę, programowanie, redagowanie, wizualizację i uczenie się, z zachowaniem weryfikacji wyników, ochrony danych i samodzielności intelektualnej ucznia.\nW zakresie podstawowym nacisk położony jest na świadome i odpowiedzialne wykorzystywanie technologii cyfrowych, rozumienie sposobu działania algorytmów i programów, analizę informacji, tworzenie treści cyfrowych oraz bezpieczne funkcjonowanie w środowisku cyfrowym.\nW zakresie rozszerzonym szczególne znaczenie ma samodzielne projektowanie, implementowanie, integrowanie i ocenianie rozwiązań informatycznych oraz realizacja złożonych projektów wykorzystujących dane, usługi sieciowe i współpracę zespołową. Należy rozwijać umiejętność doboru struktur danych, technik algorytmicznych, środowisk programistycznych, rozwiązań sieciowych, bazodanowych i projektowych.\nZajęcia powinny umożliwiać eksperymentowanie, iteracyjne doskonalenie rozwiązań, analizę błędów i refleksję nad konsekwencjami stosowanych technologii. Kluczowe jest kształtowanie kompetencji w zakresie cyberbezpieczeństwa, ochrony prywatności, prawa autorskiego, dostępności, projektowania uniwersalnego, netykiety i odpowiedzialności za działania w sieci. Zagadnienia te nie powinny być realizowane wyłącznie jako osobne tematy, lecz towarzyszyć pracy z danymi, programowaniu, publikowaniu treści, korzystaniu ze sztucznej inteligencji i realizacji projektów. Zadania dotyczące cyberbezpieczeństwa należy realizować bez ujawniania prywatnych danych, haseł, informacji finansowych ani dostępu do prywatnych kont uczniów, z wykorzystaniem w razie potrzeby materiałów symulowanych oraz kont szkolnych lub testowych. Wymagania dotyczące monitorowania ruchu sieciowego, konfigurowania wirtualnej sieci prywatnej oraz zabezpieczania śladów po wystąpieniu incydentu bezpieczeństwa realizuje się wyłącznie w wydzielonym środowisku testowym szkoły.\nW ocenianiu należy uwzględniać nie tylko końcowy rezultat, lecz także proces dochodzenia do rozwiązania: poprawność analizy problemu, dobór metody, czytelność algorytmu lub kodu, testowanie, dokumentowanie pracy, jakość współpracy w grupie, respektowanie zasad bezpieczeństwa i prawa oraz umiejętność krytycznej oceny efektów własnych i cudzych działań.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: W nauczaniu informatyki rozwijane są myślenie komputacyjne i programowanie jako podstawa projektowania i doskonalenia rozwiązań. Istotny jest uporządkowany proces obejmujący analizę sytuacji problemowej, ocenę wiarygodności informacji i danych, dobór metod i narzędzi, tworzenie rozwiązań oraz ocenę ich skuteczności. Punktem wyjścia powinny być, gdy jest to możliwe i bezpieczne, problemy dostrzegane przez uczniów w ich otoczeniu, analizowane z wykorzystaniem dostępnych danych rzeczywistych. Kompetencje te są rozwijane spiralnie, z zachowaniem ciągłości kształcenia ze szkołą podstawową, i pogłębiane wraz z rozwojem technologii oraz wyzwaniami cywilizacyjnymi.\nPrzedmiot łączy analityczne myślenie, praktyczne działanie i świadome korzystanie z narzędzi cyfrowych. Jego interdyscyplinarny charakter pozwala stosować te kompetencje w innych dziedzinach oraz w życiu społecznym i zawodowym. Szczególne znaczenie ma odpowiedzialne i bezpieczne korzystanie z technologii, w tym sztucznej inteligencji, obejmujące ochronę danych, rozpoznawanie zagrożeń oraz rozumienie społecznych, gospodarczych i etycznych konsekwencji rozwoju technologii.\nRok bazowy tworzy wspólny fundament cyklu nauczania: porządkuje i uzupełnia przygotowanie uczniów, rozwija wspólny język pojęciowy oraz wprowadza ich w charakterystyczne dla informatyki metody pracy.\nZakres podstawowy rozwija sprawczość uczniów w rozwiązywaniu problemów metodami informatycznymi, z wykorzystaniem programowania i narzędzi cyfrowych, oraz przygotowuje do odpowiedzialnego funkcjonowania w świecie cyfrowym.\nZakres rozszerzony prowadzi do pogłębionej analizy algorytmicznej, modelowania obliczeń, oceny efektywności oraz projektowania zaawansowanych rozwiązań cyfrowych z uwzględnieniem ich konsekwencji technologicznych, społecznych i etycznych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

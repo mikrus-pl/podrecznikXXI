@@ -1,0 +1,703 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-polski",
+  "subjectName": "Język polski",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-polski",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_polski.txt",
+    "pages": "2–11"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Etyczne, kreatywne i skuteczne komunikowanie się w mowie i piśmie w różnych sytuacjach społecznych i formach gatunkowych, także w środowisku cyfrowym",
+      "text": "Etyczne, kreatywne i skuteczne komunikowanie się w mowie i piśmie w różnych sytuacjach społecznych i formach gatunkowych, także w środowisku cyfrowym."
+    },
+    {
+      "code": "2",
+      "title": "Interpretowanie różnorodnych tekstów literackich i innych tekstów kultury z uwzględnieniem funkcjonalnej analizy oraz istotnych kontekstów",
+      "text": "Interpretowanie różnorodnych tekstów literackich i innych tekstów kultury z uwzględnieniem funkcjonalnej analizy oraz istotnych kontekstów."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie wrażliwości aksjologicznej inspirowane literaturą oraz innymi tekstami kultury",
+      "text": "Rozwijanie wrażliwości aksjologicznej inspirowane literaturą oraz innymi tekstami kultury."
+    },
+    {
+      "code": "4",
+      "title": "Pogłębianie zainteresowań lekturowych i rozwijanie pozytywnych nawyków czytelniczych",
+      "text": "Pogłębianie zainteresowań lekturowych i rozwijanie pozytywnych nawyków czytelniczych."
+    },
+    {
+      "code": "5",
+      "title": "Tworzenie ustnych i pisemnych wypowiedzi poprawnych językowo, stylistycznie i kompozycyjnie, z wykorzystaniem elementów retoryki",
+      "text": "Tworzenie ustnych i pisemnych wypowiedzi poprawnych językowo, stylistycznie i kompozycyjnie, z wykorzystaniem elementów retoryki."
+    },
+    {
+      "code": "6",
+      "title": "Pogłębianie świadomości językowej oraz poprawne i adekwatne do sytuacji posługiwanie się zasobami językowymi",
+      "text": "Pogłębianie świadomości językowej oraz poprawne i adekwatne do sytuacji posługiwanie się zasobami językowymi."
+    },
+    {
+      "code": "7",
+      "title": "Rozwijanie sprawczości przez podejmowanie działań twórczych oraz krytyczne, odpowiedzialne i aktywne uczestnictwo w życiu społecznym i kulturalnym",
+      "text": "Rozwijanie sprawczości przez podejmowanie działań twórczych oraz krytyczne, odpowiedzialne i aktywne uczestnictwo w życiu społecznym i kulturalnym."
+    },
+    {
+      "code": "8",
+      "title": "Autorefleksja oraz budowanie tożsamości osobistej i wspólnotowej w odniesieniu do kultury lokalnej, narodowej, europejskiej i światowej, także w kontekście wyzwań współczesności",
+      "text": "Autorefleksja oraz budowanie tożsamości osobistej i wspólnotowej w odniesieniu do kultury lokalnej, narodowej, europejskiej i światowej, także w kontekście wyzwań współczesności."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Komunikacja i świadomość językowa",
+      "intro": "Pytanie wiodące: Jak komunikować się w różnych sytuacjach życiowych z wykorzystaniem różnorodnych środków językowych, zasad poprawności i etykiety językowej?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "dostosowuje styl i formę wypowiedzi do jej celu, sytuacji komunikacyjnej oraz odbiorcy zarówno w kontaktach bezpośrednich, jak i w środowisku cyfrowym – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "komunikuje się w sposób sprzyjający budowaniu relacji, w tym przez stosowanie zasad poprawności językowej i etykiety językowej – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "dokonuje korekty wypowiedzi pod kątem poprawności językowej, stylu odpowiedniego do sytuacji oraz spójności i logiki wywodu – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "identyfikuje błędy językowe oraz rozpoznaje innowacje językowe i odróżnia je od błędów;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "świadomie podejmuje grę z językiem i zabawę słowem;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "przestrzega zasad formalnych, logicznych i etycznych podczas dyskusji i debaty;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "redaguje i modyfikuje wypowiedź na podstawie uzyskanej informacji zwrotnej i własnej świadomości językowej;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "identyfikuje i charakteryzuje różne odmiany polszczyzny, style funkcjonalne języka polskiego oraz rodzaje stylizacji;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "analizuje zmiany zachodzące we współczesnym języku, w tym w środowisku cyfrowym;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "stosuje w swoich wypowiedziach różne elementy leksykalne adekwatnie do swojej intencji i sytuacji komunikacyjnej;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "wygłasza przygotowane wypowiedzi z dbałością o odpowiednią dykcję, postawę ciała, gestykulację oraz dynamikę wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "wykorzystuje pojęcia: błąd językowy, dialekt, frazeologizm, gwara, innowacja językowa, język regionalny, styl wypowiedzi, style funkcjonalne polszczyzny, stylizacja, sytuacja komunikacyjna, zapożyczenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Odbiór tekstów kultury",
+      "intro": "Pytanie wiodące: Jak interpretować teksty kultury?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "interpretuje różnorodne wypowiedzi i teksty kultury z uwzględnieniem ich kompozycji, wieloznaczności, intencji nadawcy, problematyki egzystencjalnej i etycznej oraz odnosi je do własnych doświadczeń – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyszukuje, selekcjonuje, hierarchizuje, syntetyzuje i krytycznie ocenia informacje i opinie zawarte w wypowiedziach, w adekwatny do potrzeb sposób korzysta z narzędzi sztucznej inteligencji – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "stosuje różnorodne strategie pracy z tekstem kultury, w tym formy selekcji i zapisu informacji – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia związek motywów, tematów i problemów omawianych tekstów kultury ze swoimi doświadczeniami oraz problemami świata współczesnego, w tym społecznymi, technologicznymi, informacyjnymi i klimatycznymi – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "przedstawia różne uzasadnione propozycje interpretacji tekstów kultury uwzględniające:",
+          "items": [
+            {
+              "code": "II.5.a",
+              "label": "a)",
+              "text": "osobistą perspektywę, własne przekonania i doświadczenia,",
+              "items": []
+            },
+            {
+              "code": "II.5.b",
+              "label": "b)",
+              "text": "różne cele i metody interpretacji oraz specyfikę form przekazu, a także konteksty, w tym filozoficzny, historyczny, historycznoliteracki, kulturowy,",
+              "items": []
+            },
+            {
+              "code": "II.5.c",
+              "label": "c)",
+              "text": "wybrane idee filozoficzne i estetyczne oraz odwołania do tradycji biblijnej i antycznej oraz innych mitologii,",
+              "items": []
+            },
+            {
+              "code": "II.5.d",
+              "label": "d)",
+              "text": "wybrane konwencje literackie, w tym gatunki i odmiany gatunkowe,",
+              "items": []
+            },
+            {
+              "code": "II.5.e",
+              "label": "e)",
+              "text": "wybrane środki wyrazu artystycznego,",
+              "items": []
+            },
+            {
+              "code": "II.5.f",
+              "label": "f)",
+              "text": "różne sposoby kreacji świata przedstawionego oraz kategorie estetyczne,",
+              "items": []
+            },
+            {
+              "code": "II.5.g",
+              "label": "g)",
+              "text": "wybrane archetypy, motywy i toposy,",
+              "items": []
+            },
+            {
+              "code": "II.5.h",
+              "label": "h)",
+              "text": "sensy alegoryczne, symboliczne i metaforyczne,",
+              "items": []
+            },
+            {
+              "code": "II.5.i",
+              "label": "i)",
+              "text": "wybrane teksty niefikcjonalne jako konteksty interpretacyjne;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "interpretuje teksty niefikcjonalne, w tym publicystyczne, popularnonaukowe i naukowe, z uwzględnieniem ich specyfiki;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wartościuje, ocenia i komentuje różnorodne teksty kultury, w tym filmowe, teatralne oraz treści cyfrowe, z uwzględnieniem ich specyfiki, oraz odnosi rozpoznane w utworach wartości i problemy do własnych doświadczeń, wyborów, postaw oraz do problemów współczesności;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "porównuje teksty kultury, w tym pod względem archetypów, motywów oraz innych odniesień do tradycji, a w tekstach o charakterze argumentacyjnym porównuje problematykę, stanowiska i argumentację;",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "wykorzystuje pojęcia: archetyp, awangarda, barok, dekadentyzm, egzystencjalizm, empiryzm, epikureizm, fantastyka, fantasy, groteska, humanizm, impresjonizm, ironia, katharsis, klasycyzm, komizm, kontekst, konwencja literacka, kultura, modernizm, motyw, neoromantyzm, nihilizm, nowożytność, oświecenie, posthumanizm, pozytywizm, profanum, racjonalizm, realizm, relatywizm, renesans, romantyzm, rytuał przejścia, sacrum, starożytność, stoicyzm, surrealizm, symbolizm, średniowiecze, tabu, topos, tragizm.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi",
+      "intro": "Pytanie wiodące: Jak tworzyć wypowiedzi ustne, pisemne i multimodalne, aby precyzyjnie wyrażać myśli, uzasadniać własne stanowisko oraz interpretować teksty i zjawiska społeczno-kulturowe?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "tworzy wypowiedzi argumentacyjne ustne i pisemne – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "selekcjonuje treści, porządkuje je i formułuje wnioski w formie notatek, konspektów, planów wypowiedzi i prezentacji – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "redaguje wypowiedzi użytkowe, w tym: notatkę, streszczenie, pismo interwencyjne – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "tworzy wypowiedzi odwołujące się do własnych doświadczeń czytelniczych, działań interpretacyjnych, obserwacji społecznych i kulturowych, w tym komunikacyjnojęzykowych, dostosowując kompozycję i język do ich celu, odbiorcy i sytuacji komunikacyjnej;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "tworzy wypowiedzi o charakterze porównawczym;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wykorzystuje zasady logiki i retoryki w tworzeniu wypowiedzi, w szczególności w precyzyjnym formułowaniu i uzasadnianiu stanowiska oraz przekonywaniu odbiorcy, weryfikując wywód pod kątem dezinformacji i nieuczciwych zabiegów perswazyjnych, w tym greenwashingu;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "dokonuje korekty wypowiedzi pod względem poprawności kompozycyjnej i rzeczowej;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "wykorzystuje pojęcia: funkcja wypowiedzi, kompozycja, parafraza, perswazja, styl, synteza, wnioskowanie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Edukacja medialna",
+      "intro": "Pytanie wiodące: Jak skutecznie, krytycznie i twórczo korzystać z przekazów medialnych i wzmacniać podmiotowość informacyjno-komunikacyjną?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "interpretuje przekazy medialne z uwzględnieniem relacji między słowem, obrazem i dźwiękiem – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "stosuje różnorodne metody aktywnego wyszukiwania i weryfikowania potrzebnych informacji w różnorodnych źródłach, z uwzględnieniem kryterium poprawności rzeczowej, oraz krytycznie ocenia ich zawartość – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozróżnia przekazy o charakterze informacyjnym, opiniotwórczym i perswazyjnym z wykorzystaniem wiedzy o języku i strukturze tekstu – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "tworzy różnorodne przekazy medialne z wykorzystaniem językowych i pozajęzykowych środków komunikacji oraz z zachowaniem etycznej odpowiedzialności za słowo – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "analizuje język przekazów medialnych jako narzędzie kreowania obrazu rzeczywistości, uwzględniając selekcję faktów i sposób ich przedstawienia oraz zastosowane strategie argumentacyjne;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "porównuje obraz rzeczywistości obecny w różnych przekazach medialnych, z uwzględnieniem, kto, w jakim celu i dla kogo go wykreował;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "rozpoznaje mechanizmy perswazji w przekazach medialnych, w tym politycznych i reklamowych, oraz ocenia je pod względem etyki i skuteczności;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "wykorzystuje pojęcia: dyskurs medialny, eufemizacja, fact-checking, mowa nienawiści, narracja medialna, netykieta, stereotyp, stygmatyzacja, tekst multimodalny, wiralność.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rozwijanie umiejętności autorefleksji i tworzenie tożsamości",
+      "intro": "Pytanie wiodące: W jaki sposób budować swoją tożsamość i rozumienie współczesnego świata w odniesieniu do własnych wartości, kultury i doświadczeń edukacyjnych?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "dokonuje autorefleksji metapoznawczej, analizuje własne procesy uczenia się, identyfikuje ich mocne i słabe strony oraz formułuje wnioski i strategie służące świadomemu doskonaleniu własnego uczenia się – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "prezentuje swoje przekonania oraz poglądy w odniesieniu do ważnych dla siebie wartości z poszanowaniem zasad współżycia społecznego – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "poddaje refleksji wartości ujawnione w poznawanych przez siebie tekstach kultury i odnosi je do własnego systemu aksjologicznego – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "rozpoznaje w tekstach kultury wyzwania współczesności, w tym społeczne, technologiczne, informacyjne i klimatyczne – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie dziedzictwa kulturowego i historycznego oraz opisuje związki między przeszłością a współczesnością i omawia zagadnienie ciągłości kultury;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "formułuje wnioski o znaczeniu kultury i języka oraz dziedzictwa kulturowego, historycznego i przyrodniczego w budowaniu tożsamości narodowej, wspólnotowej i osobistej w odniesieniu do poznawanych tekstów kultury.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Praktyki lekturowe",
+      "intro": "Pytanie wiodące: W jaki sposób czytanie literatury pomaga rozpoznawać wartości, rozumieć doświadczenia innych i rozwijać krytyczne myślenie?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "czyta różne teksty, rozwija świadomość własnego sposobu odbioru, rozpoznaje bariery utrudniające rozumienie przekazów oraz poszukuje sposobów ich przezwyciężenia – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "poznaje fragmenty Biblii, mitologii grecko-rzymskiej, mitologii różnych kultur oraz wybraną tragedię antyczną jako źródła fundamentów kultury, motywów, symboli i archetypów – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "czyta nie mniej niż 3 dłuższe utwory literackie podejmujące zagadnienia istotne dla współczesnego doświadczenia młodych ludzi oraz problemów społecznych, kulturowych i egzystencjalnych, wybrane wspólnie przez nauczyciela oraz uczniów spośród propozycji obejmujących współczesną literaturę polską i światową, z których dwa opublikowane zostały po 1989 r. – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "czyta różnorodne inne teksty literackie i nieliterackie, w tym – rok bazowy:",
+          "items": [
+            {
+              "code": "VI.4.a",
+              "label": "a)",
+              "text": "utwory poetyckie, krótkie formy narracyjne, dramatyczne i niefikcjonalne, reprezentujące różne okresy literackie i style,",
+              "items": []
+            },
+            {
+              "code": "VI.4.b",
+              "label": "b)",
+              "text": "teksty publicystyczne i popularnonaukowe,",
+              "items": []
+            },
+            {
+              "code": "VI.4.c",
+              "label": "c)",
+              "text": "teksty podejmujące problematykę społeczną, kulturową, historyczną i etyczną;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "poznaje teksty kultury należące do różnych dziedzin sztuki i mediów, w tym filmu, teatru, sztuk wizualnych, muzyki oraz form audiowizualnych i cyfrowych, dostrzegając związki między nimi a literaturą oraz kontekstami historycznymi i współczesnymi – rok bazowy;",
+          "items": [],
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "uczestniczy w dyskusji o lekturze, formułuje własne stanowisko, uzasadnia je przykładami oraz odnosi się do stanowisk innych osób;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "w każdym roku szkolnym czyta nie mniej niż 4 dłuższe utwory, krótsze utwory lub fragmenty dłuższych utworów reprezentujące różnorodne rodzaje, gatunki i konwencje literackie, publicystykę, a także poznaje inne teksty kultury poruszające ważne dla współczesności zagadnienia, w tym globalne i lokalne wyzwania, relacje międzyludzkie i społeczne oraz podkreślające wartość człowieka i otaczającego go świata, przy czym nie można pominąć utworów z literatury polskiej i światowej wymienionych poniżej:",
+          "items": [
+            {
+              "code": "VI.7.a",
+              "label": "a)",
+              "text": "wybrane utwory literatury staropolskiej, w tym Bogurodzicę, oraz wybrane pieśni i treny Jana Kochanowskiego,",
+              "items": []
+            },
+            {
+              "code": "VI.7.b",
+              "label": "b)",
+              "text": "wybrane utwory dramatyczne z kanonu literatury polskiej, w tym:",
+              "items": [
+                {
+                  "code": "VI.7.b.t1",
+                  "label": "–",
+                  "text": "wybrany dramat romantyczny (np. Dziady cz. III Adama Mickiewicza, Kordian Juliusza Słowackiego, Nie-Boska komedia Zygmunta Krasińskiego),",
+                  "items": []
+                },
+                {
+                  "code": "VI.7.b.t2",
+                  "label": "–",
+                  "text": "Wesele Stanisława Wyspiańskiego,",
+                  "items": []
+                },
+                {
+                  "code": "VI.7.b.t3",
+                  "label": "–",
+                  "text": "wybrany utwór dramatyczny z XX w.,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "VI.7.c",
+              "label": "c)",
+              "text": "wybrane utwory epickie z kanonu literatury polskiej, w tym Pana Tadeusza Adama Mickiewicza oraz Lalkę Bolesława Prusa,",
+              "items": []
+            },
+            {
+              "code": "VI.7.d",
+              "label": "d)",
+              "text": "wybrane utwory lub fragmenty utworów polskich noblistów: Henryka Sienkiewicza, Władysława Stanisława Reymonta, Czesława Miłosza, Wisławy Szymborskiej, Olgi Tokarczuk,",
+              "items": []
+            },
+            {
+              "code": "VI.7.e",
+              "label": "e)",
+              "text": "wybrane utwory liryczne XIX, XX i XXI w.,",
+              "items": []
+            },
+            {
+              "code": "VI.7.f",
+              "label": "f)",
+              "text": "wybrane utwory z literatury europejskiej, w tym wybrany dramat Williama Shakespeare'a,",
+              "items": []
+            },
+            {
+              "code": "VI.7.g",
+              "label": "g)",
+              "text": "wybrany utwór liryczny, epicki lub dramatyczny spoza europejskiego i północnoamerykańskiego kręgu kulturowego,",
+              "items": []
+            },
+            {
+              "code": "VI.7.h",
+              "label": "h)",
+              "text": "wybrane utwory odnoszące się do wojny i okupacji oraz totalitaryzmów XX w., w tym przykłady tekstów fikcjonalnych i literatury faktu.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka polskiego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Raz w każdym roku szkolnym, w tym w roku bazowym, uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "uczestniczy w wybranych wydarzeniach artystycznych (np. teatralnych, muzycznych, tanecznych lub innych formach życia kulturalnego, stacjonarnie lub online) oraz interpretuje je i ocenia w wybranej formie wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "przygotowuje i prezentuje na forum klasy projekt interpretacyjny wybranego tekstu kultury, wykorzystując zróżnicowane formy przekazu (np. formy performatywne, audialne, wizualne, medialne);",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "przygotowuje i wygłasza publiczną wypowiedź na temat związany z własnymi zainteresowaniami w obszarze literatury, filmu lub innych dziedzin kultury, wykazując się umiejętnością argumentacji i świadomym doborem środków językowych, a także dbałością o należytą dykcję, postawę i emisję głosu;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "tworzy własne teksty o charakterze twórczym, podejmując eksperymenty językowe i wykorzystując różnorodne środki wyrazu, adekwatne do zamierzonego efektu komunikacyjnego;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "indywidualnie lub w grupie przygotowuje i prezentuje wydarzenie artystyczne (np. przedstawienie, słuchowisko, czytanie performatywne) inspirowane współczesnym tekstem literackim;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "uczestniczy, także jako współorganizator, w działaniach służących budowaniu relacji przez kontakt z literaturą, językiem i kulturą, takich jak warsztaty czytelnicze, slam poetycki, wieczór poezji czy konferencja.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Raz w trakcie etapu edukacyjnego uczeń:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "uczestniczy w debacie lub projekcie dotyczącym wybranych problemów społecznych, kulturowych lub literackich, prezentując i uzasadniając własne stanowisko oraz odnosząc się do argumentów innych uczestników;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "podejmuje działania polegające na przekształcaniu tekstów (np. przekład, adaptacja, zmiana rejestru, przekład intersemiotyczny, wykorzystanie komunikacji niewerbalnej), wykazując się rozumieniem funkcji języka oraz refleksją nad procesem komunikacji;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "realizuje indywidualnie lub w grupie projekt upowszechniający wybrane teksty kultury lub zjawiska literackie, wykorzystując różnorodne kanały przekazu i środki wyrazu, w tym media cyfrowe, oraz podejmuje ich interpretację i ocenę;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4.",
+              "text": "uczestniczy w projekcie dokumentującym lokalne dziedzictwo kulturowe i przyrodnicze, krajobraz kulturowy, pamięć miejsca oraz świadectwa historii lokalnej, wykorzystując różnorodne teksty kultury i źródła.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Proces kształcenia należy organizować w sposób sprzyjający rozwijaniu sprawczości uczniów, ich samodzielności, odpowiedzialności za własne uczenie się oraz dobrostanu. Szkoła zapewnia dostęp do biblioteki i zróżnicowanych tekstów kultury, także w formie cyfrowej, audialnej i audiowizualnej, a w miarę potrzeb – w formatach dostępnych dla osób ze szczególnymi potrzebami. Umożliwia również korzystanie z urządzeń cyfrowych, internetu oraz narzędzi służących do tworzenia, opracowywania i prezentowania treści. Korzystanie z technologii, w tym narzędzi sztucznej inteligencji, powinno odbywać się zgodnie z zasadami bezpieczeństwa, ochrony danych, poszanowania praw autorskich i odpowiedzialności za publikowane treści.\nOrganizacja zajęć powinna umożliwiać różnorodne formy i strategie pracy i komunikacji, w tym pracę indywidualną i zespołową, rozmowę, debatę, działania twórcze, badawcze i projektowe oraz prezentowanie ich efektów. Wskazane jest korzystanie z zasobów instytucji kultury, bibliotek, mediów i środowiska lokalnego, a także – w miarę możliwości – bezpośrednie uczestnictwo w wydarzeniach kulturalnych.\nKształcenie ma charakter spiralny: wiadomości i umiejętności zdobyte na wcześniejszych etapach są utrwalane, pogłębiane i wykorzystywane w coraz bardziej złożonych działaniach. W liceum ogólnokształcącym i technikum uczniowie korzystają z osiągnięć szkoły podstawowej, a w zakresie rozszerzonym – również z wiedzy i umiejętności rozwijanych w zakresie podstawowym.\nRok bazowy służy ugruntowaniu kluczowych umiejętności odbiorczych, komunikacyjnych i tekstotwórczych, nie jest natomiast przeznaczony na systematyczny kurs historii literatury.\nUczniowie powinni samodzielnie pracować z różnorodnymi tekstami kultury: uważnie je czytać, analizować ich język i kompozycję, interpretować, formułować pytania, uzasadniać wnioski oraz tworzyć własne wypowiedzi. Należy stwarzać im okazje do spotkania z tekstami reprezentującymi różne gatunki, media, konwencje, perspektywy i tradycje kulturowe.\nDobór tekstów powinien odpowiadać celom kształcenia, potrzebom rozwojowym uczniów oraz specyfice zespołu klasowego. Swoboda w komponowaniu części listy lektur pozwala uwzględniać ich zainteresowania, doświadczenia i perspektywy. Uczniowie powinni mieć możliwość współdecydowania o wyborze części tekstów, współtworzenia pytań interpretacyjnych oraz wyboru sposobu opracowania i prezentowania efektów pracy.\nW nauczaniu należy przeznaczać czas na podejmowanie decyzji, planowanie i realizowanie działań oraz refleksję nad ich przebiegiem i rezultatami. Szczególne znaczenie mają zadania problemowe, projekty, samodzielne poszukiwania interpretacyjne, działania zespołowe i własna ekspresja artystyczna. Tworzenie tekstów, interpretacji i innych wypowiedzi rozwija wyobraźnię, krytyczne myślenie, umiejętność argumentowania, współpracę, samoregulację i przekonanie o własnej skuteczności.\nNależy systematycznie udzielać uczniom informacji zwrotnej oraz stwarzać warunki do samooceny i oceny koleżeńskiej. W procesie dydaktycznym trzeba uwzględniać zróżnicowane potrzeby, możliwości i doświadczenia uczących się oraz dobierać metody, materiały i formy pracy pozwalające każdemu uczestniczyć w zajęciach i osiągać cele kształcenia.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Język polski jako przedmiot w zakresie podstawowym łączy wiedzę o języku, literaturze i kulturze. Jego celem jest przygotowanie świadomych odbiorców i twórców różnorodnych tekstów kultury zdolnych do interpretowania różnych zjawisk, argumentowania oraz aktywnego uczestnictwa w życiu społecznym. Język polski pełni również kluczową rolę w kształtowaniu relacji społecznych i tożsamości w różnych jej wymiarach, a także w budowaniu pomostu między kulturą pisma a nowymi formami komunikacji (w tym audialnymi i audiowizualnymi oraz związanymi z zastosowaniem sztucznej inteligencji). Służy także wspieraniu postawy patriotycznej w jej nowoczesnym, obywatelskim i społecznym wymiarze.\nPodstawa programowa daje nauczycielowi znaczną swobodę w doborze lektur, aby umożliwić pracę z różnorodnymi tekstami. Podkreśla rolę uważnego i krytycznego czytania oraz analizy i interpretacji tekstów z uwzględnieniem różnych kontekstów, w tym osobistego i społecznego, a także medialnego. W wypadku lektur wskazanych jako obowiązkowe do przeczytania jednym z ważnych narzędzi interpretacyjnych powinna być wiedza historycznoliteracka, niekoniecznie jednak opierająca się na sztywnej periodyzacji.\nNa zajęciach języka polskiego uczniowie rozwijają umiejętności językowe i komunikacyjne: uczą się tworzenia wypowiedzi oraz krytycznej analizy współczesnych zjawisk językowych.\nKształcenie polonistyczne rozwija nawyk świadomego uczestnictwa w kulturze i pracy z różnymi tekstami kultury traktowanymi jako równorzędne źródła interpretacji i refleksji; w zakresie rozszerzonym pogłębia perspektywę historyczno- i teoretycznoliteracką oraz językoznawczą, oferując różne narzędzia interpretacyjne. Wiąże się to m.in. z kształceniem umiejętności formułowania problemów badawczych, dokonywania interpretacji porównawczej, wykorzystywania wiedzy o języku do analizy dzieł oraz tworzenia wypowiedzi eseistycznych i argumentacyjnych, a także korzystania z różnorodnych metod interpretacyjnych i szerokiego spektrum tekstów kultury. Na III etapie edukacyjnym obowiązuje znajomość oraz utrwalanie, poszerzanie i doskonalenie wiadomości i umiejętności nabytych w szkole podstawowej w zakresie opisanym przez cele kształcenia i wymagania szczegółowe.\nW każdym miejscu, w którym jest mowa o wykorzystywaniu pojęć, należy przez to rozumieć, że uczeń zna i definiuje pojęcia wymienione w danym dziale oraz świadomie posługuje się nimi w swojej pracy. Nauczyciel może rozszerzyć katalog pojęć, jednak obowiązkowa jest wyłącznie znajomość i umiejętność stosowania pojęć wskazanych w podstawie programowej. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1].",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

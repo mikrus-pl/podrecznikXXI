@@ -1,0 +1,630 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "effectiveFrom": "2026-09-01",
+  "legalBasis": [
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym",
+      "dzU": "Dz.U. 2026 poz. 378",
+      "date": "2026-03-11",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000378",
+      "sourceId": "sp-dzu-2026-378"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym",
+      "dzU": "Dz.U. 2026 poz. 958",
+      "date": "2026-07-08",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000958",
+      "sourceId": "sp-dzu-2026-958"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 17 lipca 2026 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka (…) zawartych w podstawie programowej kształcenia ogólnego",
+      "dzU": "Dz.U. 2026 poz. 966",
+      "date": "2026-07-17",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000966",
+      "sourceId": "sp-dzu-2026-966"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 22 lipca 2026 r. w sprawie ramowych planów nauczania dla publicznych szkół",
+      "dzU": "Dz.U. 2026 poz. 1028",
+      "date": "2026-07-22",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001028",
+      "sourceId": "sp-dzu-2026-1028"
+    }
+  ],
+  "summary": "Nowa podstawa programowa SP (Reforma26 „Kompas Jutra”): rozp. ME z 11.03.2026 (Dz.U. 2026 poz. 378), zmienione przed wejściem w życie rozp. z 8.07.2026 (Dz.U. 2026 poz. 958). Wchodzi stopniowo: od 2026/27 w kl. I i IV, w kolejnych latach w następnych klasach (pełne wdrożenie 2030/31); w pozostałych klasach obowiązuje pp2025. Wymagania opisane językiem efektów uczenia się, w wielu przedmiotach przypisane do klas lub grup klas, z wymaganiami do wyboru i modułami tematycznymi (bezpieczeństwo i obrona, medialny, filozoficzny, ekonomiczno-finansowy, klimatyczny, kultura). Nowe przedmioty: edukacja obywatelska (zamiast WOS), zajęcia praktyczno-techniczne (zamiast techniki), kształcenie obronne (zamiast EDB, kl. VIII od 2027/28), edukacja zdrowotna – zdrowie seksualne (nieobowiązkowa). Edukacja zdrowotna obowiązkowa od 2026/27 w kl. IV–VIII. Języki obce: poziomy A1/A1+/A2/B1 zamiast wariantów II.1/II.2. W edukacji wczesnoszkolnej połączono obszary plastyczny z muzycznym i techniczny z informatycznym.",
+  "subjects": [
+    {
+      "subjectId": "edukacja-artystyczna",
+      "name": "Edukacja artystyczna – plastyka i muzyka",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-artystyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy obszar edukacji wczesnoszkolnej łączący edukację plastyczną i muzyczną."
+    },
+    {
+      "subjectId": "edukacja-matematyczna",
+      "name": "Edukacja matematyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-matematyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "edukacja-polonistyczna",
+      "name": "Edukacja językowa – polonistyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-polonistyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "edukacja-przyrodnicza",
+      "name": "Edukacja przyrodnicza",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-przyrodnicza.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "edukacja-spoleczna",
+      "name": "Edukacja społeczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-spoleczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "edukacja-techniczna-i-informatyczna",
+      "name": "Edukacja techniczna i informatyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-techniczna-i-informatyczna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy obszar edukacji wczesnoszkolnej łączący edukację techniczną i informatyczną."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "etyka.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Edukacja językowa – język mniejszości narodowej lub etnicznej",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Edukacja językowa – język obcy nowożytny",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-obcy-nowozytny.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Edukacja językowa – język regionalny – język kaszubski",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "jezyk-regionalny-kaszubski.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "wychowanie-fizyczne.sp-1-3.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": "biologia.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zmiana zakresu klas: przyroda kl. IV–VI, geografia i biologia kl. VII–VIII (ramowy plan Dz.U. 2026 poz. 1028)."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": "chemia.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny – poziom A1 (oczekiwany)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A1",
+      "grades": [
+        7,
+        8
+      ],
+      "file": "drugi-jezyk-obcy.A1.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Wymagania poziomu A1 (CEFR) – nowy układ zamiast wariantów II.1/II.2."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny – poziom A1+ (wyższy)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A1+",
+      "grades": [
+        7,
+        8
+      ],
+      "file": "drugi-jezyk-obcy.A1plus.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Wymagania poziomu A1+ (CEFR) – nowy układ zamiast wariantów II.1/II.2."
+    },
+    {
+      "subjectId": "edukacja-obywatelska",
+      "name": "Edukacja obywatelska",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        6,
+        7
+      ],
+      "file": "edukacja-obywatelska.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (kl. VI–VII wg ramowego planu 2026/1028) zastępujący wiedzę o społeczeństwie."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+      "name": "Edukacja zdrowotna – zdrowie seksualne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "edukacja-zdrowotna-zdrowie-seksualne.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowe zajęcia wydzielone z edukacji zdrowotnej (Dz.U. 2026 poz. 958); nieobowiązkowe (rezygnacja rodziców), poza obowiązkowym wymiarem; godziny: kl. IV–VI 1 h/rok, kl. VII–VIII 2 h/rok (Dz.U. 2026 poz. 966); od 2026/27 we wszystkich kl. IV–VIII."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna",
+      "name": "Edukacja zdrowotna",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "edukacja-zdrowotna.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowe brzmienie (Dz.U. 2026 poz. 958) – przedmiot obowiązkowy; od 2026/27 stosowany we wszystkich kl. IV–VIII (także w klasach uczących się wg starej podstawy); treści o zdrowiu seksualnym wydzielone do osobnych zajęć."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "etyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": "fizyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": "geografia.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zmiana zakresu klas: przyroda kl. IV–VI, geografia i biologia kl. VII–VIII (ramowy plan Dz.U. 2026 poz. 1028)."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "historia.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "informatyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": "jezyk-lacinski.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny – poziom A2 (oczekiwany)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A2",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "jezyk-obcy-nowozytny.A2.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Wymagania poziomu A2 (CEFR) – nowy układ zamiast wariantów II.1/II.2."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny – poziom B1 (wyższy)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "B1",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "jezyk-obcy-nowozytny.B1.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Wymagania poziomu B1 (CEFR) – nowy układ zamiast wariantów II.1/II.2."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "jezyk-polski.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "jezyk-regionalny-kaszubski.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zajęcia dodatkowe/fakultatywne lub alternatywne – klasy orientacyjnie."
+    },
+    {
+      "subjectId": "ksztalcenie-obronne",
+      "name": "Kształcenie obronne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        8
+      ],
+      "file": "ksztalcenie-obronne.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (kl. VIII) zastępujący edukację dla bezpieczeństwa – wprowadzony rozp. Dz.U. 2026 poz. 958; stosowany w kl. VIII od r. szk. 2027/2028."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "matematyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": "muzyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "plastyka",
+      "name": "Plastyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": "plastyka.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "przyroda",
+      "name": "Przyroda",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "file": "przyroda.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378. Zmiana zakresu klas: przyroda kl. IV–VI, geografia i biologia kl. VII–VIII (ramowy plan Dz.U. 2026 poz. 1028)."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": "wychowanie-fizyczne.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowa podstawa programowa (Reforma26 „Kompas Jutra”), Dz.U. 2026 poz. 378."
+    },
+    {
+      "subjectId": "zajecia-praktyczno-techniczne",
+      "name": "Zajęcia praktyczno-techniczne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "file": "zajecia-praktyczno-techniczne.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (kl. IV–VI) zastępujący technikę."
+    }
+  ]
+}

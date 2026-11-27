@@ -1,0 +1,471 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "edukacja-dla-bezpieczenstwa",
+  "subjectName": "Edukacja dla bezpieczeństwa",
+  "level": null,
+  "variant": null,
+  "grades": [
+    8
+  ],
+  "description": "Edukacja dla bezpieczeństwa służy przygotowaniu uczniów do właściwego zachowania i odpowiednich reakcji w sytuacjach stwarzających zagrożenie dla zdrowia i życia oraz w stanach nadzwyczajnych. Przedmiot obejmuje treści kształcenia z zakresu bezpieczeństwa państwa, treści dotyczące organizacji działań ratowniczych, pierwszej pomocy oraz edukacji obronnej.\nBezpieczeństwo państwa jest pojmowane jako obszar wiedzy, który objaśnia działanie mechanizmów rządzących zapewnieniem ładu, porządku i stabilności społeczności ludzkich, towarzyszących temu koncepcji, metod i form postępowania. Kształcenie w ramach przygotowania do działania w stanach nadzwyczajnych ma charakter interdyscyplinarny, nastawiony na skuteczne działanie i radzenie sobie poszczególnych jednostek w sytuacjach określonych zagrożeń. Celem zajęć z edukacji dla bezpieczeństwa jest przekazanie uczniom wiedzy o zagrożeniach dnia codziennego i w stanach nadzwyczajnych oraz wykształcenie w nich praktycznych umiejętności w tym obszarze.\nJedną z najważniejszych umiejętności zdobywanych w szkole jest umiejętność udzielania pierwszej pomocy. Już na wczesnym etapie edukacji należy wprowadzić zagadnienia związane z ochroną zdrowia i życia: ocenę bezpieczeństwa miejsca zdarzenia, rozpoznanie potencjalnego zagrożenia życia na podstawie prostych objawów, skuteczne wezwanie pomocy, podejmowanie wstępnych czynności ratujących życie.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "221–226"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": null,
+      "text": "Rozumienie istoty bezpieczeństwa państwa."
+    },
+    {
+      "code": "II",
+      "title": null,
+      "text": "Przygotowanie uczniów do działań w sytuacjach nadzwyczajnych zagrożeń (katastrof i wypadków masowych)."
+    },
+    {
+      "code": "III",
+      "title": null,
+      "text": "Kształtowanie umiejętności z zakresu podstaw pierwszej pomocy."
+    },
+    {
+      "code": "IV",
+      "title": null,
+      "text": "Kształtowanie postaw obronnych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Bezpieczeństwo państwa.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "zna i charakteryzuje podstawowe pojęcia związane z bezpieczeństwem państwa, rozumie istotę problemu bezpieczeństwa; wymienia składniki bezpieczeństwa państwa;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "jest zorientowany w geopolitycznych uwarunkowaniach bezpieczeństwa wynikających z położenia Polski;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "zna i przedstawia rolę organizacji międzynarodowych w zapewnieniu bezpieczeństwa Polski;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "zna misję Sił Zbrojnych Rzeczypospolitej Polskiej, ich rolę, podstawowe zadania w systemie obronności państwa oraz strukturę organizacyjną i uzbrojenie."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Działania w sytuacjach nadzwyczajnych zagrożeń (katastrof i wypadków masowych).",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wymienia przykłady nadzwyczajnych zagrożeń (pochodzenia naturalnego i wywołanych przez człowieka);"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wymienia zasady ostrzegania ludności o zagrożeniach; rozróżnia poszczególne sygnały alarmowe i środki alarmowe; omawia zasady właściwego zachowania się w razie uruchomienia sygnałów alarmowych;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "przedstawia obowiązki ludności w sytuacjach wymagających ewakuacji;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "omawia rolę różnych służb i innych podmiotów, uzasadnia znaczenie bezwzględnego stosowania się do ich zaleceń;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wymienia przykłady zagrożeń środowiskowych, w tym zna zasady postępowania w razie pożaru, wypadku komunikacyjnego, zagrożenia powodzią, intensywnej śnieżycy, uwolnienia niebezpiecznych środków chemicznych, zdarzenia terrorystycznego."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Podstawy pierwszej pomocy.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozumie znaczenie podejmowania działań z zakresu udzielania pierwszej pomocy przez świadka zdarzenia oraz przedstawia jego rolę;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "zna zasady bezpiecznego postępowania w miejscu zdarzenia, w tym:",
+          "items": [
+            {
+              "code": "III.2.a",
+              "label": "a)",
+              "text": "unikania narażania własnego zdrowia,"
+            },
+            {
+              "code": "III.2.b",
+              "label": "b)",
+              "text": "oceniania własnych możliwości,"
+            },
+            {
+              "code": "III.2.c",
+              "label": "c)",
+              "text": "rozpoznawania potencjalnych źródeł zagrożenia w kontakcie z poszkodowanym,"
+            },
+            {
+              "code": "III.2.d",
+              "label": "d)",
+              "text": "wskazywania sposobu zabezpieczenia się przed zakażeniem w kontakcie z krwią i płynami ustrojowymi, stosowania uniwersalnych środków ochrony osobistej;"
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "podaje przykłady zagrożeń w środowisku domowym, ulicznym, wodnym, w przestrzeniach podziemnych, w lasach;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "przedstawia metody zapewnienia bezpieczeństwa własnego, osoby poszkodowanej i otoczenia w sytuacjach symulowanych podczas zajęć;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "potrafi rozpoznać osobę w stanie zagrożenia życia:",
+          "items": [
+            {
+              "code": "III.5.a",
+              "label": "a)",
+              "text": "wyjaśnia pojęcie stanu zagrożenia życia,"
+            },
+            {
+              "code": "III.5.b",
+              "label": "b)",
+              "text": "wskazuje przyczyny i okoliczności prowadzące do szybkiego pogorszenia stanu zdrowia lub zagrożenia życia,"
+            },
+            {
+              "code": "III.5.c",
+              "label": "c)",
+              "text": "wyjaśnia rolę układu nerwowego, układu krążenia i układu oddechowego w utrzymywaniu podstawowych funkcji życiowych;"
+            }
+          ]
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wie, jak prawidłowo wezwać pomoc:",
+          "items": [
+            {
+              "code": "III.6.a",
+              "label": "a)",
+              "text": "wymienia nazwy służb ratunkowych i podaje ich numery alarmowe,"
+            },
+            {
+              "code": "III.6.b",
+              "label": "b)",
+              "text": "wskazuje, kiedy wezwać pomoc i w jaki sposób przekazać informacje o zdarzeniu;"
+            }
+          ]
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "podaje przykład aplikacji na telefon komórkowy wspierającej udzielanie pierwszej pomocy;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "zna zasady postępowania z osobą nieprzytomną:",
+          "items": [
+            {
+              "code": "III.8.a",
+              "label": "a)",
+              "text": "wymienia objawy utraty przytomności,"
+            },
+            {
+              "code": "III.8.b",
+              "label": "b)",
+              "text": "ocenia przytomność poszkodowanego,"
+            },
+            {
+              "code": "III.8.c",
+              "label": "c)",
+              "text": "ocenia czynność oddychania u osoby nieprzytomnej (trzema zmysłami przez okres do 10 sekund),"
+            },
+            {
+              "code": "III.8.d",
+              "label": "d)",
+              "text": "wyjaśnia mechanizm niedrożności dróg oddechowych u osoby nieprzytomnej,"
+            },
+            {
+              "code": "III.8.e",
+              "label": "e)",
+              "text": "udrażnia drogi oddechowe rękoczynem czoło – żuchwa,"
+            },
+            {
+              "code": "III.8.f",
+              "label": "f)",
+              "text": "układa osobę nieprzytomną w pozycji bocznej bezpiecznej,"
+            },
+            {
+              "code": "III.8.g",
+              "label": "g)",
+              "text": "zapewnia osobie nieprzytomnej komfort termiczny;"
+            }
+          ]
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "systematycznie ponawia ocenę oddychania u osoby nieprzytomnej;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "zna i wykonuje podstawowe czynności resuscytacji krążeniowo-oddechowej:",
+          "items": [
+            {
+              "code": "III.10.a",
+              "label": "a)",
+              "text": "wyjaśnia pojęcie nagłego zatrzymania krążenia i wymienia jego oznaki,"
+            },
+            {
+              "code": "III.10.b",
+              "label": "b)",
+              "text": "wymienia warunki i czynniki zapewniające resuscytację wysokiej jakości,"
+            },
+            {
+              "code": "III.10.c",
+              "label": "c)",
+              "text": "omawia uniwersalny algorytm w nagłym zatrzymaniu krążenia,"
+            },
+            {
+              "code": "III.10.d",
+              "label": "d)",
+              "text": "wykonuje na manekinie uciski klatki piersiowej i sztuczne oddychanie samodzielnie i we współpracy z drugą osobą,"
+            },
+            {
+              "code": "III.10.e",
+              "label": "e)",
+              "text": "opisuje zastosowanie automatycznego defibrylatora zewnętrznego (AED) oraz wskazuje na jego znaczenie dla zwiększenia skuteczności akcji resuscytacyjnej;"
+            }
+          ]
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wykonuje podstawowe czynności pierwszej pomocy w zadławieniu:",
+          "items": [
+            {
+              "code": "III.11.a",
+              "label": "a)",
+              "text": "wyjaśnia pojęcie i mechanizm zadławienia,"
+            },
+            {
+              "code": "III.11.b",
+              "label": "b)",
+              "text": "omawia schemat postępowania w przypadku zadławienia,"
+            },
+            {
+              "code": "III.11.c",
+              "label": "c)",
+              "text": "wykonuje na manekinie rękoczyny ratunkowe w przypadku zadławienia,"
+            },
+            {
+              "code": "III.11.d",
+              "label": "d)",
+              "text": "wymienia przykłady działań zapobiegających zadławieniu u małych dzieci;"
+            }
+          ]
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "zna wyposażenie apteczki pierwszej pomocy: wymienia przedmioty, które powinny znaleźć się w apteczce domowej, samochodowej, przygotowanej na wyprawę turystyczną;"
+        },
+        {
+          "code": "III.13",
+          "label": "13)",
+          "text": "zna zasady pierwszej pomocy w urazach kończyn:",
+          "items": [
+            {
+              "code": "III.13.a",
+              "label": "a)",
+              "text": "wyjaśnia pojęcia rany, krwotoku,"
+            },
+            {
+              "code": "III.13.b",
+              "label": "b)",
+              "text": "wykonuje opatrunek osłaniający na ranę w obrębie kończyny,"
+            },
+            {
+              "code": "III.13.c",
+              "label": "c)",
+              "text": "wyjaśnia, jak rozpoznać krwotok zewnętrzny,"
+            },
+            {
+              "code": "III.13.d",
+              "label": "d)",
+              "text": "wykonuje opatrunek uciskowy,"
+            },
+            {
+              "code": "III.13.e",
+              "label": "e)",
+              "text": "bezpiecznie zdejmuje rękawiczki ochronne,"
+            },
+            {
+              "code": "III.13.f",
+              "label": "f)",
+              "text": "wyjaśnia pojęcia złamania, skręcenia, zwichnięcia,"
+            },
+            {
+              "code": "III.13.g",
+              "label": "g)",
+              "text": "stosuje zasady unieruchamiania doraźnego kości i stawów,"
+            },
+            {
+              "code": "III.13.h",
+              "label": "h)",
+              "text": "wymienia przykłady zapobiegania urazom w sporcie, w domu, w pracy;"
+            }
+          ]
+        },
+        {
+          "code": "III.14",
+          "label": "14)",
+          "text": "rozumie, na czym polega udzielenie pierwszej pomocy w oparzeniach:",
+          "items": [
+            {
+              "code": "III.14.a",
+              "label": "a)",
+              "text": "wyjaśnia pojęcie oparzenia,"
+            },
+            {
+              "code": "III.14.b",
+              "label": "b)",
+              "text": "omawia zasady postępowania w przypadku oparzenia termicznego,"
+            },
+            {
+              "code": "III.14.c",
+              "label": "c)",
+              "text": "demonstruje metodę chłodzenia w przypadku oparzenia kończyny,"
+            },
+            {
+              "code": "III.14.d",
+              "label": "d)",
+              "text": "wymienia przykłady zapobiegania oparzeniom, ze szczególnym uwzględnieniem małych dzieci i środowiska domowego;"
+            }
+          ]
+        },
+        {
+          "code": "III.15",
+          "label": "15)",
+          "text": "zna zasady pierwszej pomocy w sytuacji wystąpienia zagrożenia z użyciem broni konwencjonalnej:",
+          "items": [
+            {
+              "code": "III.15.a",
+              "label": "a)",
+              "text": "potrafi rozróżnić rodzaje krwotoków, potrafi zatamować krwotok przy użyciu dłoni oraz opatrunku uciskowego,"
+            },
+            {
+              "code": "III.15.b",
+              "label": "b)",
+              "text": "zna zasady zachowania się w sytuacji zagrożenia (zasada „uciekaj, schowaj się, walcz”)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Kształtowanie postaw obronnych.",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Terenoznawstwo. Uczeń:",
+          "items": [
+            {
+              "code": "IV.1.1",
+              "label": "1)",
+              "text": "zna podstawy orientowania się w terenie, w tym potrafi wskazywać kierunki stron świata za pomocą np. kompasu, busoli, GPS oraz orientować się w terenie za pomocą charakterystycznych przedmiotów terenowych;"
+            },
+            {
+              "code": "IV.1.2",
+              "label": "2)",
+              "text": "potrafi używać różnych rodzajów map do orientacji w terenie."
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Cyberbezpieczeństwo w wymiarze wojskowym. Uczeń:",
+          "items": [
+            {
+              "code": "IV.2.1",
+              "label": "1)",
+              "text": "zna istotę cyberbezpieczeństwa;"
+            },
+            {
+              "code": "IV.2.2",
+              "label": "2)",
+              "text": "potrafi odbierać ze zrozumieniem, tworzyć i przedstawiać umiarkowanie złożone wypowiedzi dotyczące roli i miejsca cyberbezpieczeństwa militarnego w systemie cyberbezpieczeństwa państwa."
+            }
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Przygotowanie do szkolenia strzeleckiego. Uczeń:",
+          "items": [
+            {
+              "code": "IV.3.1",
+              "label": "1)",
+              "text": "zna zasady bezpiecznego i efektywnego posługiwania się bronią strzelecką;"
+            },
+            {
+              "code": "IV.3.2",
+              "label": "2)",
+              "text": "zna podstawowe części składowe broni strzeleckiej;"
+            },
+            {
+              "code": "IV.3.3",
+              "label": "3)",
+              "text": "potrafi przyjmować postawy strzeleckie;"
+            },
+            {
+              "code": "IV.3.4",
+              "label": "4)",
+              "text": "potrafi prawidłowo zgrywać przyrządy celownicze, regulować oddech w czasie składania się do strzału oraz ściągać język spustowy."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Niezwykle istotne jest, aby w trakcie nauczania przedmiotu koncentrować się na kluczowych problemach, szczególnie w aspekcie praktycznym, i poświęcać im najwięcej czasu.\nW ramach realizacji celu „Rozumienie istoty bezpieczeństwa państwa” ważne jest, aby korzystać z pomocy multimedialnych, które przybliżą uczniom istotę bezpieczeństwa i charakterystykę jego zagrożeń. Zajęcia w tym przypadku powinny też być wspomagane wizytami w instytucjach państwowych stojących na straży bezpieczeństwa. Istotne znaczenie w rozwoju młodzieży ma wychowanie mające na celu kształtowanie postawy patriotycznej oraz poczucia odpowiedzialności za dorobek minionych pokoleń.\nZajęcia związane z celem „Przygotowanie uczniów do działań w sytuacjach nadzwyczajnych zagrożeń (katastrof i wypadków masowych)” powinny obejmować udział uczniów w symulacji ewakuacji szkoły. Uczniów należy wdrażać do dbałości o bezpieczeństwo własne oraz innych, wskazując, w jaki sposób uzyskać pomoc od innych osób i służb ratunkowych.\nNa zajęciach związanych z celem „Kształtowanie umiejętności z zakresu podstaw pierwszej pomocy” należy zwrócić szczególną uwagę na wykształcenie umiejętności praktycznych, szczególnie rozpoznawania niebezpieczeństw i właściwego reagowania na nie. Istotne jest też kształtowanie poczucia odpowiedzialności za jakość udzielonej pierwszej pomocy. Uczeń, który zaczyna realizację zajęć z zakresu pierwszej pomocy, powinien być należycie przygotowany już w klasach młodszych do reagowania na nagły wypadek.\nNiezbędne są pomoce dydaktyczne do skutecznego nauczania podstaw pierwszej pomocy. Do sprzętu pożądanego zaliczyć należy fantom do nauki resuscytacji krążeniowo-oddechowej z obniżoną siłą ucisku klatki piersiowej, apteczkę, tablice i plansze dydaktyczne. Do materiałów szkoleniowych zaliczyć należy maseczki do wentylacji, płyny dezynfekcyjne, gazy opatrunkowe, bandaże, chusty trójkątne itp.\nNa zajęciach związanych z celem „Kształtowanie postaw obronnych” należy zwrócić szczególną uwagę na umiejętne określanie kierunków za pomocą dostępnych narzędzi takich jak kompas, busola czy GPS. Zajęcia te powinny odbywać się w terenie. Podczas używania plansz oraz różnego rodzaju replik broni lub broni ćwiczebnej uczeń powinien poznać postawy strzeleckie, a także sposób umiejętnego i bezpiecznego obchodzenia się z bronią. Należy uwrażliwić uczniów na cyberprzestępstwo, w tym cyberprzestępstwo militarne. Nauczyciel powinien też zachęcać uczniów do poszerzania wiedzy w zakresie cyberbezpieczeństwa.\nZajęcia mogą być uzupełniane innymi formami, wśród których wymienić można:\n1) wizyty w instytucjach ratowniczych, jednostkach wojskowych, jednostkach służb mundurowych lub organizacjach proobronnych, które zostały zdefiniowane w ustawie z dnia 11 marca 2022 r. o obronie Ojczyzny (Dz. U. z 2024 r. poz. 248 i 834);\n2) spotkania, prelekcje, wykłady z policjantami, strażnikami miejskimi, ratownikami medycznymi, kombatantami itp.;\n3) udział w konkursach, których zakres jest zbieżny z problematyką przedmiotu edukacja dla bezpieczeństwa.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "74 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych."
+  }
+}

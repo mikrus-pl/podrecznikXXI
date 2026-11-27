@@ -1,0 +1,782 @@
+{
+  "versionId": "pp2025",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "wychowanie-fizyczne",
+  "subjectName": "Wychowanie fizyczne",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2025-dzu-2025-1035",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – część „WYCHOWANIE FIZYCZNE ZAKRES PODSTAWOWY” zał. nr 1 w brzmieniu nadanym przez Dz.U. 2025 poz. 1035",
+    "textPath": "knowledge/text/lo/pp2025/D20251035.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": null,
+      "title": "Przedmiot wychowanie fizyczne realizuje następujące cele kształcenia:",
+      "text": "Przedmiot wychowanie fizyczne realizuje następujące cele kształcenia:"
+    },
+    {
+      "code": "1",
+      "title": "Cel – rozwijanie sprawności fizycznej przez różnorodne formy aktywności fizycznej dostosowane do potrzeb i możliwości uczniów. Wykorzystywanie różnorodnych ćwiczeń, zadań ruchowych i dyscyplin sportowych sprzyja kształtowaniu kondycji fizycznej oraz rozwijaniu wydolności organizmu uczniów. Uwzględnienie indywidualnych predyspozycji, zainteresowań oraz stanu zdrowia uczniów zwiększa efektywność nauczania i motywuje do systematycznego podejmowania aktywności fizycznej",
+      "text": "Cel – rozwijanie sprawności fizycznej przez różnorodne formy aktywności fizycznej dostosowane do potrzeb i możliwości uczniów. Wykorzystywanie różnorodnych ćwiczeń, zadań ruchowych i dyscyplin sportowych sprzyja kształtowaniu kondycji fizycznej oraz rozwijaniu wydolności organizmu uczniów. Uwzględnienie indywidualnych predyspozycji, zainteresowań oraz stanu zdrowia uczniów zwiększa efektywność nauczania i motywuje do systematycznego podejmowania aktywności fizycznej."
+    },
+    {
+      "code": "2",
+      "title": "Cel – doskonalenie umiejętności ruchowych sprzyjających zdrowemu, opartemu na aktywności fizycznej stylowi życia oraz pogłębianie wiedzy na temat bezpiecznego i efektywnego korzystania z różnych form aktywności fizycznej, w tym także na świeżym powietrzu. Opanowywanie technik ruchowych w wybranych dyscyplinach sportowych oraz poznawanie ich zasad pozwala w pełni czerpać korzyści z wysiłku fizycznego i świadomie zapobiegać kontuzjom. Wzmacnianie kompetencji w zakresie prawidłowego wykonania ćwiczeń umożliwia wykorzystanie aktywności fizycznej jako stałego elementu dbałości o zdrowie",
+      "text": "Cel – doskonalenie umiejętności ruchowych sprzyjających zdrowemu, opartemu na aktywności fizycznej stylowi życia oraz pogłębianie wiedzy na temat bezpiecznego i efektywnego korzystania z różnych form aktywności fizycznej, w tym także na świeżym powietrzu. Opanowywanie technik ruchowych w wybranych dyscyplinach sportowych oraz poznawanie ich zasad pozwala w pełni czerpać korzyści z wysiłku fizycznego i świadomie zapobiegać kontuzjom. Wzmacnianie kompetencji w zakresie prawidłowego wykonania ćwiczeń umożliwia wykorzystanie aktywności fizycznej jako stałego elementu dbałości o zdrowie."
+    },
+    {
+      "code": "3",
+      "title": "Cel – kształtowanie postawy stałego dążenia do zdrowego stylu życia, rozumianego jako dbałość o zdrowie fizyczne i psychiczne oraz umiejętność świadomego i regularnego podejmowania aktywności fizycznej, w tym także na świeżym powietrzu. Wzmacnianie przekonania, że aktywność fizyczna stanowi naturalną i długotrwałą inwestycję w dobrostan organizmu oraz sprzyja konsekwentnemu budowaniu zdrowych nawyków. Pozytywny stosunek do ruchu, połączony z umiejętnością radzenia sobie ze stresem i dbaniem o równowagę psychiczną, stanowi fundament zrównoważonego rozwoju młodego człowieka",
+      "text": "Cel – kształtowanie postawy stałego dążenia do zdrowego stylu życia, rozumianego jako dbałość o zdrowie fizyczne i psychiczne oraz umiejętność świadomego i regularnego podejmowania aktywności fizycznej, w tym także na świeżym powietrzu. Wzmacnianie przekonania, że aktywność fizyczna stanowi naturalną i długotrwałą inwestycję w dobrostan organizmu oraz sprzyja konsekwentnemu budowaniu zdrowych nawyków. Pozytywny stosunek do ruchu, połączony z umiejętnością radzenia sobie ze stresem i dbaniem o równowagę psychiczną, stanowi fundament zrównoważonego rozwoju młodego człowieka."
+    },
+    {
+      "code": "4",
+      "title": "Cel – rozwijanie umiejętności świadomej samooceny i monitorowania własnej aktywności i sprawności fizycznej, ustalania celów rozwojowych i planowania działań prowadzących do ich osiągnięcia. Regularna ewaluacja swoich osiągnięć i identyfikacja obszarów do poprawy sprzyjają ciągłemu podnoszeniu poziomu sprawności fizycznej. Tworzenie indywidualnych planów opartych na realnych celach wzmacnia poczucie sprawczości i motywuje do dalszej pracy nad sobą",
+      "text": "Cel – rozwijanie umiejętności świadomej samooceny i monitorowania własnej aktywności i sprawności fizycznej, ustalania celów rozwojowych i planowania działań prowadzących do ich osiągnięcia. Regularna ewaluacja swoich osiągnięć i identyfikacja obszarów do poprawy sprzyjają ciągłemu podnoszeniu poziomu sprawności fizycznej. Tworzenie indywidualnych planów opartych na realnych celach wzmacnia poczucie sprawczości i motywuje do dalszej pracy nad sobą."
+    },
+    {
+      "code": "5",
+      "title": "Cel – kształtowanie kompetencji społecznych, w tym umiejętności współpracy i komunikacji w grupie, respektowanie zasad fair play oraz szacunek dla rywali. Wspólne dążenie do celu sportowego oraz dzielenie się zadaniami w zespole rozwija odpowiedzialność, empatię i wzajemne zaufanie. Postawa oparta na zasadach fair play i poszanowaniu drugiego człowieka stanowi podstawę harmonijnego współżycia społecznego, wykraczającego poza kontekst sportowy",
+      "text": "Cel – kształtowanie kompetencji społecznych, w tym umiejętności współpracy i komunikacji w grupie, respektowanie zasad fair play oraz szacunek dla rywali. Wspólne dążenie do celu sportowego oraz dzielenie się zadaniami w zespole rozwija odpowiedzialność, empatię i wzajemne zaufanie. Postawa oparta na zasadach fair play i poszanowaniu drugiego człowieka stanowi podstawę harmonijnego współżycia społecznego, wykraczającego poza kontekst sportowy."
+    },
+    {
+      "code": null,
+      "title": "Ze względu na cele wychowania fizycznego dla liceum ogólnokształcącego i technikum, zwłaszcza te związane z rozwojem sprawności fizycznej i kształtowaniem postaw prozdrowotnych, szczególnie istotne jest rozwijanie następujących umiejętności:",
+      "text": "1. Umiejętność – samodzielne i staranne wykonywanie różnorodnych ćwiczeń oraz zadań ruchowych, z uwzględnieniem bieżącej kontroli i korekty postawy ciała.\n2. Umiejętność – samodzielne dobieranie ćwiczeń i form aktywności fizycznej sprzyjających systematycznej poprawie kondycji fizycznej, z uwzględnieniem indywidualnego poziomu sprawności i aktualnych możliwości organizmu.\n3. Umiejętność – prawidłowe wykonywanie ćwiczeń i elementów technicznych charakterystycznych dla wybranych dyscyplin sportowych (np. pływania, sportów rakietowych, lekkoatletyki) w sposób zapewniający bezpieczeństwo własne i innych.\n4. Umiejętność – rozpoznawanie potencjalnych zagrożeń (np. niedostosowanie obciążenia, nieodpowiedni sprzęt, niekorzystne warunki) i świadome ich ograniczanie przez właściwe przygotowanie, profilaktykę i asekurację.\n5. Umiejętność – planowanie własnego programu ruchowego w odniesieniu do celów zdrowotnych oraz umiejętne modyfikowanie założeń (np. obniżenie lub zwiększenie intensywności ćwiczeń, wprowadzenie regeneracji) w zależności od zmieniających się potrzeb i sygnałów płynących z organizmu.\n6. Umiejętność – regularne monitorowanie własnej sprawności fizycznej (np. za pomocą prostych testów sprawności fizycznej, aplikacji mobilnych, dzienniczka treningowego), analizowanie uzyskanych wyników oraz wyciąganie wniosków dotyczących dalszego rozwoju fizycznego i psychicznego.\n7. Umiejętność – wyznaczanie realistycznych celów krótko- i długoterminowych w obszarze aktywności fizycznej, a także konsekwentne planowanie i realizacja działań umożliwiających ich osiągnięcie.\n8. Umiejętność – pełnienie wyznaczonych ról w zespole (np. kapitana, sędziego), budowanie pozytywnej atmosfery, rozwiązywanie konfliktów przez dialog oraz przestrzeganie zasad fair play i okazywanie szacunku rywalom.\nDzięki takiemu przyporządkowaniu każda umiejętność w sposób jednoznaczny wspiera osiąganie konkretnego celu kształcenia, co wyraźnie ułatwia dalsze dopasowywanie treści zajęć, metod i form pracy do oczekiwanych efektów uczenia się.",
+      "items": [
+        {
+          "code": "S3.1",
+          "label": "1.",
+          "text": "Umiejętność – samodzielne i staranne wykonywanie różnorodnych ćwiczeń oraz zadań ruchowych, z uwzględnieniem bieżącej kontroli i korekty postawy ciała.",
+          "items": []
+        },
+        {
+          "code": "S3.2",
+          "label": "2.",
+          "text": "Umiejętność – samodzielne dobieranie ćwiczeń i form aktywności fizycznej sprzyjających systematycznej poprawie kondycji fizycznej, z uwzględnieniem indywidualnego poziomu sprawności i aktualnych możliwości organizmu.",
+          "items": []
+        },
+        {
+          "code": "S3.3",
+          "label": "3.",
+          "text": "Umiejętność – prawidłowe wykonywanie ćwiczeń i elementów technicznych charakterystycznych dla wybranych dyscyplin sportowych (np. pływania, sportów rakietowych, lekkoatletyki) w sposób zapewniający bezpieczeństwo własne i innych.",
+          "items": []
+        },
+        {
+          "code": "S3.4",
+          "label": "4.",
+          "text": "Umiejętność – rozpoznawanie potencjalnych zagrożeń (np. niedostosowanie obciążenia, nieodpowiedni sprzęt, niekorzystne warunki) i świadome ich ograniczanie przez właściwe przygotowanie, profilaktykę i asekurację.",
+          "items": []
+        },
+        {
+          "code": "S3.5",
+          "label": "5.",
+          "text": "Umiejętność – planowanie własnego programu ruchowego w odniesieniu do celów zdrowotnych oraz umiejętne modyfikowanie założeń (np. obniżenie lub zwiększenie intensywności ćwiczeń, wprowadzenie regeneracji) w zależności od zmieniających się potrzeb i sygnałów płynących z organizmu.",
+          "items": []
+        },
+        {
+          "code": "S3.6",
+          "label": "6.",
+          "text": "Umiejętność – regularne monitorowanie własnej sprawności fizycznej (np. za pomocą prostych testów sprawności fizycznej, aplikacji mobilnych, dzienniczka treningowego), analizowanie uzyskanych wyników oraz wyciąganie wniosków dotyczących dalszego rozwoju fizycznego i psychicznego.",
+          "items": []
+        },
+        {
+          "code": "S3.7",
+          "label": "7.",
+          "text": "Umiejętność – wyznaczanie realistycznych celów krótko- i długoterminowych w obszarze aktywności fizycznej, a także konsekwentne planowanie i realizacja działań umożliwiających ich osiągnięcie.",
+          "items": []
+        },
+        {
+          "code": "S3.8",
+          "label": "8.",
+          "text": "Umiejętność – pełnienie wyznaczonych ról w zespole (np. kapitana, sędziego), budowanie pozytywnej atmosfery, rozwiązywanie konfliktów przez dialog oraz przestrzeganie zasad fair play i okazywanie szacunku rywalom.",
+          "items": []
+        },
+        {
+          "code": "S3.G1",
+          "label": null,
+          "text": "Dzięki takiemu przyporządkowaniu każda umiejętność w sposób jednoznaczny wspiera osiąganie konkretnego celu kształcenia, co wyraźnie ułatwia dalsze dopasowywanie treści zajęć, metod i form pracy do oczekiwanych efektów uczenia się.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Podstawa programowa w zakresie przedmiotu wychowanie fizyczne obejmuje dziewięć działów, które odzwierciedlają różne wymiary aktywności fizycznej oraz obszary kształcenia niezbędne do rozwijania świadomej, całożyciowej postawy prozdrowotnej. Każdy dział uwzględnia zarówno rozwój motoryczny uczniów, jak i kształtowanie ich kompetencji społecznych oraz umiejętności monitorowania i planowania własnej aktywności fizycznej. Wymagania szczegółowe dotyczące wiedzy i umiejętności w poszczególnych działach wzajemnie się uzupełniają i tylko ich równoległa oraz spójna realizacja pozwala w pełni osiągnąć cele kształcenia – wymagania ogólne określone dla przedmiotu wychowanie fizyczne.\nTreści nauczania uwzględniają różnorodność form aktywności fizycznej oraz podkreślają konieczność ich dostosowania przez nauczyciela do indywidualnych możliwości uczniów. W trakcie realizowanych form aktywności fizycznej i zadań edukacyjnych uczniowie zdobywają zarówno wiedzę (m.in. dotyczącą przepisów i zasad gier zespołowych, zasad bezpieczeństwa, metod treningowych), jak i rozwijają konkretne umiejętności (takie jak technika ruchu, współpraca w zespole, planowanie własnej aktywności, monitorowanie postępów). Na zajęciach wychowania fizycznego nauczyciele podkreślają postępy indywidualne i grupowe oraz wspierają uczniów w odkrywaniu własnych uzdolnień i rozwijaniu pewności siebie. Docenianie wysiłku, konstruktywna informacja zwrotna oraz wzmacnianie pozytywnych emocji związanych z ruchem sprzyjają zarówno poprawie sprawności fizycznej, jak i budowaniu dojrzałych, zdrowych relacji z rówieśnikami.\nKażde z wymagań szczegółowych łączy w sobie treści nauczania (np. zasady gier, elementy techniczne, podstawy fizjologii wysiłku) oraz praktyczne umiejętności (np. wykonywanie ćwiczeń z zachowaniem prawidłowej techniki i bezpieczeństwa, korzystanie z narzędzi do monitorowania aktywności, współdziałanie w grupie). Prezentowany układ treści nauczania pozwala na dostosowanie metod i form pracy do potrzeb danej klasy, stwarzając jednocześnie możliwość efektywnej realizacji celów wychowania fizycznego, tj.: kształtowania zdrowego stylu życia, rozwijania sprawności fizycznej, kształtowania kompetencji społecznych, przestrzegania zasad fair play i budowania poczucia własnej wartości w trakcie aktywnego uczestnictwa w kulturze fizycznej. Znak „X” w tabelach oznacza, że sposób pracy z danym wymaganiem powinien realizować dany cel kształcenia oraz umożliwiać uczniom nabycie wskazanych umiejętności.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Ćwiczenia ogólnorozwojowe",
+      "intro": "Pytanie wiodące: W jaki sposób ćwiczenia ogólnorozwojowe wykonywane w różnych warunkach (np. na świeżym powietrzu) oraz z wykorzystaniem dostępnych przyborów lub nowoczesnych technologii mogą wspierać długofalową sprawność fizyczną, poprawę samopoczucia i zapobieganie przeciążeniom organizmu? Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykonuje ćwiczenia wzmacniające różne grupy mięśni, z użyciem przyborów lub bez nich;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              1
+            ]
+          }
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dba o właściwe przygotowanie do wysiłku przez samodzielne wykonanie rozgrzewki;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              2
+            ]
+          }
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wykonuje ćwiczenia kształtujące prawidłową postawę ciała;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              1
+            ]
+          }
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wykonuje ćwiczenia zapobiegające przeciążeniom układu ruchowego, które wynikają z codziennych aktywności i z długotrwałego pozostawania w jednej pozycji (np. podczas nauki lub korzystania z komputera);",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              4
+            ]
+          }
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykonuje na świeżym powietrzu marsze, marszobiegi oraz ćwiczenia funkcjonalne z wykorzystaniem ciężaru własnego ciała, traktując je jako formę odprężenia i aktywnego wypoczynku;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              2
+            ]
+          }
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "rozumie znaczenie aktywności fizycznej na świeżym powietrzu dla poprawy samopoczucia i regeneracji organizmu oraz traktuje ją jako istotny element wspierający zdrowie;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              3
+            ],
+            "umiejetnosci": [
+              5
+            ]
+          }
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "korzysta z nowoczesnych technologii do opracowania planu aktywności fizycznej dopasowanego do własnych zainteresowań (np. gry interaktywne, wyzwania zespołowe on-line).",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              3
+            ],
+            "umiejetnosci": [
+              5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Gry zespołowe i rekreacyjne",
+      "intro": "Pytanie wiodące: Jak uczestniczenie w grach zespołowych i rekreacyjnych wpływa na sprawność fizyczną, postawę prozdrowotną oraz kształtowanie umiejętności współpracy i wzajemnego szacunku?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "uczestniczy w grach zespołowych oraz w różnych formach gier rekreacyjnych, kształtując sprawność fizyczną i rozwijając postawę prozdrowotną;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              1
+            ]
+          }
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "stosuje technikę gry indywidualnej;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "omawia taktykę gier zespołowych, w tym zasady ataku i obrony oraz stosuje je w grze;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "pełni funkcję gracza, kapitana drużyny i sędziego w ramach współzawodnictwa szkolnego oraz stosuje zasady fair play;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2,
+              5
+            ],
+            "umiejetnosci": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "współpracuje z innymi uczniami podczas ćwiczeń i podczas gry;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              5
+            ],
+            "umiejetnosci": [
+              8
+            ]
+          }
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "pełni rolę kibica, wspierając grające drużyny.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              5
+            ],
+            "umiejetnosci": [
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Lekkoatletyka",
+      "intro": "Pytanie wiodące: W jaki sposób technika i trening lekkoatletyczny mogą wspierać ogólną sprawność fizyczną oraz efektywność w innych dyscyplinach sportowych i codziennych aktywnościach fizycznych?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "dostosowuje tempo biegu podczas wykonywania ćwiczeń sprinterskich;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wykonuje przekazanie pałeczki w strefie zmian;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2,
+              5
+            ],
+            "umiejetnosci": [
+              3,
+              8
+            ]
+          }
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wykonuje wieloboje rzutowe lekkimi piłkami lekarskimi i innymi przyborami;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wykonuje bieg ciągły w umiarkowanym tempie;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wykonuje skok w dal z rozbiegu wybraną techniką oraz skoki naprzemienne (wieloskoki);",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wykorzystuje elementy przygotowania lekkoatletycznego w innych dyscyplinach sportowych i aktywnościach fizycznych.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Taniec",
+      "intro": "Pytanie wiodące: W jaki sposób uczestnictwo w różnych formach tańca wpływa na rozwijanie sprawności fizycznej, umiejętność wyrażania emocji przez ruch oraz współdziałanie w grupie z poszanowaniem zasad etykiety tanecznej?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "rozpoznaje tańce: tradycyjne, nowoczesne, aerobik;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1,
+              2
+            ],
+            "umiejetnosci": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wymienia zalety tańca w kształtowaniu sprawności fizycznej;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              2
+            ]
+          }
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wykonuje kroki w aerobiku (np. step touch, grape vine);",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wykonuje wybrany taniec tradycyjny i nowoczesny;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1
+            ],
+            "umiejetnosci": [
+              1
+            ]
+          }
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "organizuje tańce w parach lub grupach według aktualnych trendów;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              5
+            ],
+            "umiejetnosci": [
+              8
+            ]
+          }
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "omawia zasady etykiety tanecznej.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              5
+            ],
+            "umiejetnosci": [
+              8
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Relaksacja i odprężenie",
+      "intro": "Pytanie wiodące: Jakie techniki relaksacyjne i ćwiczenia odprężające można zastosować, aby poprawić samopoczucie, zregenerować organizm i zmniejszyć napięcie mięśniowe po wysiłku fizycznym?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wywołuje u siebie stan odprężenia i relaksacji za pomocą technik oddechowych, rozciągania i masażu mięśni;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              3
+            ],
+            "umiejetnosci": [
+              5
+            ]
+          }
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wykonuje ćwiczenia relaksacyjne, dostosowując je do swoich potrzeb;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              1,
+              3
+            ],
+            "umiejetnosci": [
+              2,
+              5
+            ]
+          }
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "stosuje metody regeneracji po aktywności fizycznej, co wspiera jego bieżącą kondycję i minimalizuje ryzyko kontuzji.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              2
+            ],
+            "umiejetnosci": [
+              3
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Monitorowanie aktywności i sprawności fizycznej",
+      "intro": "Pytanie wiodące: W jaki sposób testy sprawności fizycznej i nowoczesne technologie mogą wspierać świadome planowanie codziennej aktywności fizycznej, motywować do regularnych ćwiczeń oraz pomagać w dbałości o zdrowie i kondycję fizyczną?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "planuje swoją aktywność fizyczną;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              3,
+              4
+            ],
+            "umiejetnosci": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "rozpoznaje i opisuje wybrane testy sprawności fizycznej oraz zna przykłady technologii wspomagających ocenę poziomu sprawności fizycznej;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              4
+            ],
+            "umiejetnosci": [
+              6
+            ]
+          }
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "potrafi korzystać z nowoczesnych technologii wspierających aktywność fizyczną, takich jak ogólnodostępne aplikacje mobilne, platformy edukacyjne lub urządzenia pomiarowe, z zachowaniem zasad ochrony danych osobowych oraz bez konieczności udostępniania informacji identyfikujących użytkownika.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              4
+            ],
+            "umiejetnosci": [
+              6,
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Sprawność fizyczna w służbach mundurowych i innych zawodach",
+      "intro": "Pytanie wiodące: W jaki sposób samodzielne planowanie i realizacja treningu, wraz z regularnym pomiarem oraz interpretacją wyników testów sprawności fizycznej, mogą pomóc w przygotowaniu do rekrutacji do służb mundurowych i innych zawodów, w których wymagana jest wysoka sprawność fizyczna?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "potrafi zaplanować i realizować trening przygotowujący do rekrutacji do służb mundurowych, rozwijający siłę, szybkość, wytrzymałość i koordynację ruchową, z uwzględnieniem właściwej rozgrzewki i regeneracji; wymienia inne zawody, w których wysoka sprawność fizyczna stanowi istotny warunek wykonywania pracy;",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              3
+            ],
+            "umiejetnosci": [
+              5
+            ]
+          }
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "wykonuje próby sprawnościowe stosowane w rekrutacji do służb mundurowych, mające na celu ocenę zdolności motorycznych (siły, szybkości, wytrzymałości i koordynacji ruchowej), a także interpretuje uzyskane wyniki w kontekście poprawy sprawności fizycznej.",
+          "items": [],
+          "goalRefs": {
+            "cele": [
+              4
+            ],
+            "umiejetnosci": [
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Bezpieczeństwo w aktywności fizycznej",
+      "intro": "Pytanie wiodące: W jaki sposób świadome przestrzeganie zasad bezpieczeństwa, odpowiedni dobór sprzętu i stroju sportowego oraz dostosowanie się do warunków otoczenia wpływają na zdrowie, komfort i efektywność uczestników zajęć sportowych?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "korzysta ze sprzętu i urządzeń sportowych zgodnie z ich przeznaczeniem;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "dba o bezpieczeństwo swoje i innych uczestników podczas ćwiczeń oraz współzawodnictwa;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "przygotowuje się do aktywności fizycznej, dobierając odpowiedni strój sportowy i obuwie dostosowane do rodzaju aktywności fizycznej oraz warunków atmosferycznych, dbając o bezpieczeństwo swoje i innych;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "stosuje zasady bezpiecznego zachowania podczas aktywności fizycznej poza szkołą (np. podczas pływania, kąpieli, wypoczynku nad wodą, jazdy rowerem, hulajnogą i innymi środkami transportu osobistego);",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "omawia i wymienia zasady dotyczące aktywności fizycznej oraz poruszania się w terenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Kompetencje społeczne",
+      "intro": "Pytanie wiodące: W jaki sposób rozwijanie kompetencji społecznych – takich jak współpraca, odpowiedzialność i przestrzeganie zasad fair play – wpływa na skuteczną realizację zadań, atmosferę w grupie i osobistą satysfakcję z uczestniczenia w aktywności fizycznej?\nWymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "rozumie znaczenie idei olimpizmu oraz wywodzącą się z niej zasadę fair play;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "uczestniczy w działaniach promujących aktywność fizyczną w szkole (np. w pomocy przy organizacji dni sportu, turniejów lub innych wydarzeń związanych z aktywnością fizyczną);",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "inicjuje projekty zachęcające rówieśników do większej aktywności.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "W ramach zajęć wychowania fizycznego uczniowie zdobywają unikalne doświadczenia edukacyjne, które wspierają ich rozwój fizyczny, psychiczny, społeczny i osobisty oraz budują poczucie sprawczości i odpowiedzialności za własne zdrowie. Doświadczenia te mają charakter praktyczny, wzmacniają kompetencje przekrojowe oraz rozwijają umiejętności organizacyjne, komunikacyjne i współpracy",
+      "intro": "Doświadczenia edukacyjne w ramach wychowania fizycznego mogą być realizowane w formie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1)",
+          "text": "samodzielnego zaplanowania i zorganizowania wydarzenia sportowego, rekreacyjnego lub prozdrowotnego, tj. uczeń przynajmniej raz w trakcie nauki w liceum ogólnokształcącym lub technikum uczestniczy w organizacji (lub współorganizacji) wybranego wydarzenia sportowego, rekreacyjnego lub prozdrowotnego (np. turnieju, biegu charytatywnego, festynu rodzinnego, maratonu fitness) oraz dba o promocję wybranego wydarzenia; w ramach tego działania uczeń planuje i przydziela zadania, zarządza zasobami (np. sprzętem sportowym), a następnie dokonuje ewaluacji swojego zaangażowania oraz efektów wydarzenia;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2)",
+          "text": "projektu edukacyjnego związanego ze zdrowym stylem życia, aktywnością fizyczną lub sportem dla wszystkich, tj. uczeń przynajmniej raz w trakcie nauki w liceum ogólnokształcącym lub technikum samodzielnie lub w zespole realizuje projekt (badawczy, społeczny lub organizacyjny); projekt może obejmować m.in. zaplanowanie i przeprowadzenie zajęć sportowych dla młodszych kolegów, przygotowanie projektu dotyczącego aktywnego stylu życia, aktywności fizycznej lub sportu (np. kampanii edukacyjnej, spotkania z osobami lub instytucjami działającymi lokalnie na rzecz zdrowia, aktywności fizycznej lub sportu, opracowanie koncepcji gry lub aplikacji mobilnej promującej aktywność fizyczną); uczeń prezentuje rezultaty projektu na forum klasy, szkoły lub w lokalnej społeczności;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3)",
+          "text": "krótkiej prezentacji (np. plakat, portfolio, film) dotyczącej refleksji i oceny własnych postępów w rozwoju fizycznym, tj. uczeń w wybranym czasie w ciągu roku szkolnego (przynajmniej raz w trakcie nauki w liceum ogólnokształcącym lub technikum) dokonuje refleksji nad własnymi postępami w aktywności fizycznej i dbałości o zdrowie, przy czym może do tego wykorzystać dzienniczek treningowy, aplikację mobilną, urządzenie do pomiaru aktywności lub inne narzędzia, a swoje spostrzeżenia i wnioski przedstawia uwzględniając wpływ zdobytej wiedzy i doświadczeń na motywację oraz plany na przyszłość;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4)",
+          "text": "współpracy w ramach zajęć ruchowych z uwzględnieniem różnorodnych potrzeb i możliwości, tj. uczeń bierze udział w przynajmniej jednym działaniu w trakcie nauki w liceum ogólnokształcącym lub technikum (realizowanym podczas zajęć wychowania fizycznego lub jako dodatkowa inicjatywa) włączającym osoby o zróżnicowanych umiejętnościach, potrzebach lub ograniczeniach (np. w zajęciach integracyjnych, wolontariacie sportowym z dziećmi z niepełnosprawnościami); celem jest rozwój empatii, umiejętności współpracy i poszanowania różnorodności w środowisku sportowym;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5)",
+          "text": "uczestnictwa w aktywności fizycznej w środowisku lokalnym i poza szkołą, tj. uczeń przynajmniej raz w trakcie nauki w liceum ogólnokształcącym lub technikum dołącza do lokalnej inicjatywy sportowej lub rekreacyjnej (np. do zawodów organizowanych przez klub sportowy, „marszu Nordic Walking” w gminie, akcji prozdrowotnych w parku miejskim); w ten sposób uczeń zdobywa doświadczenie umożliwiające funkcjonowanie w społeczności poza szkołą, poznaje zasady bezpieczeństwa i rozwija nawyk aktywnego stylu życia w różnych kontekstach.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Powyższe doświadczenia edukacyjne mają na celu:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1)",
+              "text": "kształtowanie sprawczości (przez samodzielne działanie, planowanie i ocenę własnych postępów);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2)",
+              "text": "rozwój kompetencji przekrojowych (współpracy, komunikacji, umiejętności społecznych, odpowiedzialności);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3)",
+              "text": "pogłębianie motywacji do aktywnego stylu życia i świadomego dbania o zdrowie.",
+              "items": []
+            },
+            {
+              "code": "S1.G1.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne nie stanowią elementu podlegającego ocenie w formie testów sprawności fizycznej czy egzaminów, lecz mają zapewnić uczniom niepowtarzalne doświadczenia, kształtujące nawyki i postawy prozdrowotne, budujące ich pewność siebie oraz zachęcające do twórczego, aktywnego uczestnictwa w życiu szkolnym i lokalnym.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Przedmiot wychowanie fizyczne wymaga zapewnienia odpowiednich warunków realizacji, które wspierają wszechstronny rozwój uczniów oraz umożliwiają efektywne nabywanie wiedzy i umiejętności ruchowych. Kluczowe znaczenie mają metody nauczania i infrastruktura dostosowane do potrzeb i możliwości uczniów. Zajęcia wychowania fizycznego dla uczniów liceum ogólnokształcącego i technikum są realizowane w formie:\n1) zajęć klasowo-lekcyjnych;\n2) zajęć do wyboru przez uczniów: zajęć sportowych, zajęć rekreacyjno-zdrowotnych, zajęć tanecznych lub aktywnej turystyki.\nWskazane jest również, aby nauczyciele wykorzystywali swoje dodatkowe kompetencje i kwalifikacje do wzbogacania zajęć o formy aktywności fizycznej, które nie zostały ujęte w podstawie programowej. Takie działania – przy zachowaniu zgodności z ogólnymi celami kształcenia – pozwalają na urozmaicenie zajęć, zwiększenie ich atrakcyjności oraz lepsze dostosowanie do indywidualnych potrzeb i zainteresowań uczniów. Zaleca się rozszerzenie zestawu gier zespołowych i rekreacyjnych wymienionych w wymaganiach szczegółowych na podstawie diagnozy sprawności fizycznej, analizy potrzeb i preferencji uczniów, z uwzględnieniem tradycji szkoły, środowiska lokalnego oraz możliwości organizacyjnych szkoły.\nZajęcia powinny jak najczęściej odbywać się na świeżym powietrzu, niezależnie od pory roku, a w ich realizacji warto również wykorzystywać zewnętrzne obiekty sportowe (np. pływalnie, lodowiska, hale sportowe). Aktywności muszą być zróżnicowane, aby każdy mógł w nich uczestniczyć i rozwijać swoje umiejętności. Dyrektor, nauczyciele i rodzice odgrywają istotną rolę w kształtowaniu postaw sprzyjających aktywności fizycznej i zdrowemu stylowi życia. Szkoła, traktując ruch jako naturalny element codzienności, tworzy warunki sprzyjające aktywności, udostępniając przestrzenie do ćwiczeń (np. salę gimnastyczną, boisko, strefy rekreacyjne) oraz odpowiedni sprzęt sportowy. Takie środowisko wspiera zaangażowanie uczniów w działalność sportową, w tym np. uczestniczenie w rozgrywkach międzyszkolnych, jako element rozwijania pasji i aktywności uczniów, a także zdrowie, dobre samopoczucie i wszechstronny rozwój uczniów, sprzyjając ich sukcesom edukacyjnym. Nauczyciel dba o atmosferę wsparcia i poszanowania różnic w poziomie sprawności fizycznej, zachęcając uczniów do wymiany doświadczeń, podejmowania inicjatyw prozdrowotnych i angażowania się w wydarzenia sportowe w szkole oraz w ramach lokalnej społeczności.\nNależy systematycznie stosować elementy relaksacji podczas każdej lekcji oraz w sytuacjach, w których mogą pojawiać się objawy napięcia i zmęczenia psychicznego u uczniów. Tworzenie warunków sprzyjających rozwijaniu umiejętności bezpiecznego poruszania się oraz korzystania ze sprzętu sportowego stanowi istotny element wspierania aktywności fizycznej uczniów. Działania te powinny przygotować uczniów do świadomego i bezpiecznego uczestnictwa w aktywnościach fizycznych zarówno podczas zajęć szkolnych, jak i w codziennym życiu.\nW ramach zajęć wychowania fizycznego realizuje się treści nauczania związane z diagnozowaniem i interpretowaniem rozwoju fizycznego i sprawności fizycznej uczniów. Testy sprawnościowe, o których mowa w art. 28 ust. 2a ustawy z dnia 14 grudnia 2016 r. – Prawo oświatowe (Dz. U. z 2024 r. poz. 737, z późn. zm.⁴⁾), są przeprowadzane w okresie od lutego do kwietnia w każdej klasie. Testy sprawnościowe obejmują:\n1) bieg wahadłowy 10 razy po 5 metrów – służący pomiarowi zdolności szybkościowo-siłowo-koordynacyjnych;\n2) 20-metrowy wytrzymałościowy bieg wahadłowy wykonywany według Europejskiego Testu Sprawności Fizycznej – Eurofit opracowanego przez Radę Europy – służący pomiarowi zdolności wytrzymałościowych w biegu;\n3) podpór leżąc przodem na przedramionach (deska) – służący pomiarowi zdolności siłowo-wytrzymałościowych całego ciała;\n4) skok w dal z miejsca – służący pomiarowi skoczności i siły.\nZwraca się uwagę na rozróżnienie pojęć, diagnozowanie i ocenianie. Pomiary sprawności fizycznej nie mogą być kryterium oceny z przedmiotu wychowanie fizyczne, lecz powinny być wykorzystywane do wskazania mocnych i słabych stron sprawności fizycznej ucznia w celu planowania dalszego jej rozwoju. Wyniki testów sprawnościowych mogą być wykorzystywane wyłącznie do planowania ćwiczeń i aktywności fizycznych pomagających w rozwoju sprawności fizycznej. Nie mogą natomiast wpływać na oceny z wychowania fizycznego.\nkształceniaPodstawaogólnegoprogramowaw Podstawa programowa kształcenia ogólnego zakresie w zakresie innych przedmiotów przedmiotu wychowanie fizyczne (poszczególne działy) (poszczególne działy)\nDział I. Edukacja zdrowotna (zakres podstawowy): Dział II. Zdrowie fizyczne Ćwiczenia ogólnorozwojowe\nDział II. \nGry zespołowe i rekreacyjne Edukacja zdrowotna (zakres podstawowy): Dział III. Aktywność\nDział III. fizyczna\nLekkoatletyka\nDział IV. Muzyka (zakres podstawowy): Dział I. Ekspresja muzyczna w zakresie Taniec ust. 2 pkt dotyczącego doskonalenia własnego warsztatu muzycznego i autoekspresji przez muzykowanie (śpiew, gra na instrumentach, taniec, tworzenie)\nDział V. Biologia (zakres podstawowy): Dział V. Budowa i fizjologia człowieka Relaksacja i odprężenie w zakresie ust. dotyczącego poruszania się\nDział VI. Informatyka (zakres podstawowy): Dział II. Programowanie Monitorowanie aktywności i sprawności i rozwiązywanie problemów z wykorzystaniem komputera oraz innych fizycznej urządzeń cyfrowych\nDział VII. Edukacja dla bezpieczeństwa (zakres podstawowy): Dział IV. Edukacja Sprawność fizyczna w służbach obronna mundurowych i innych zawodach\nDział VIII. Edukacja dla bezpieczeństwa (zakres podstawowy): Dział III. Podstawy Bezpieczeństwo w aktywności fizycznej pierwszej pomocy\nDział IX. Etyka (zakres podstawowy): Dział I. Elementy etyki ogólnej Kompetencje społeczne Edukacja obywatelska (zakres podstawowy): Dział I. Ja i społeczeństwo\nNa zajęciach wychowania fizycznego należy stwarzać warunki do rozwoju kompetencji społecznych, inicjując współdziałanie, określając role i zadania w grach zespołowych oraz angażując uczniów w organizowanie wydarzeń sportowych, rekreacyjnych i turystycznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Tabele wymagań: znaki „X” zapisano w polu goalRefs elementu ({cele: […], umiejetnosci: […]}) – numery celów kształcenia i umiejętności z nagłówków tabel.",
+    "includesBasicScope": null
+  }
+}

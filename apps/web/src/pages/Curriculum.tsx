@@ -4,6 +4,7 @@ import { levelLabel, plural, type Level, type RequirementItem, type SchoolId } f
 import { ApiError, useCatalog, useRequirements } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import "./Curriculum.css";
+import "./Toc.css";
 
 const norm = (s: string) =>
   s
@@ -113,6 +114,12 @@ export function CurriculumPage() {
           </p>
         )}
       </header>
+
+      {version?.status === "projekt" && (
+        <div className="toc-notice" style={{ marginBottom: 20 }}>
+          ⚠ To <strong>projekt</strong> podstawy programowej, a nie obowiązujące rozporządzenie — treść może się jeszcze zmienić.
+        </div>
+      )}
 
       {d.description && !f && (
         <details className="cur-description">

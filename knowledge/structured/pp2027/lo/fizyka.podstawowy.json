@@ -1,0 +1,775 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "fizyka",
+  "subjectName": "Fizyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-fizyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Fizyka.txt",
+    "pages": "2–12"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozwijanie ciekawości poznawczej wobec świata przyrody i techniki, szczególnie w zakresie zjawisk fizycznych",
+      "text": "Rozwijanie ciekawości poznawczej wobec świata przyrody i techniki, szczególnie w zakresie zjawisk fizycznych."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie rozumienia zjawisk i praw fizyki przez badanie i dociekanie ich przyczyn, mechanizmów oraz zależności, realizowane indywidualnie lub w grupie",
+      "text": "Rozwijanie rozumienia zjawisk i praw fizyki przez badanie i dociekanie ich przyczyn, mechanizmów oraz zależności, realizowane indywidualnie lub w grupie."
+    },
+    {
+      "code": "3",
+      "title": "Poszukiwanie, weryfikowanie i krytyczne analizowanie informacji, dyskutowanie pomysłów, argumentowanie własnego stanowiska oraz współpracowanie w dążeniu do rozwiązania problemu fizycznego",
+      "text": "Poszukiwanie, weryfikowanie i krytyczne analizowanie informacji, dyskutowanie pomysłów, argumentowanie własnego stanowiska oraz współpracowanie w dążeniu do rozwiązania problemu fizycznego."
+    },
+    {
+      "code": "4",
+      "title": "Posługiwanie się wiedzą i językiem fizycznym oraz metodami ilościowymi, jakościowymi i graficznymi do opisu, przewidywania i wyjaśniania zjawisk fizycznych oraz rozwiązywania zadań",
+      "text": "Posługiwanie się wiedzą i językiem fizycznym oraz metodami ilościowymi, jakościowymi i graficznymi do opisu, przewidywania i wyjaśniania zjawisk fizycznych oraz rozwiązywania zadań."
+    },
+    {
+      "code": "5",
+      "title": "Analizowanie i rozwiązywanie problemów z życia codziennego z wykorzystaniem metod fizyki",
+      "text": "Analizowanie i rozwiązywanie problemów z życia codziennego z wykorzystaniem metod fizyki."
+    },
+    {
+      "code": "6",
+      "title": "Praktyczne stosowanie praw fizyki w innych dziedzinach nauki i techniki oraz w życiu codziennym",
+      "text": "Praktyczne stosowanie praw fizyki w innych dziedzinach nauki i techniki oraz w życiu codziennym."
+    },
+    {
+      "code": "7",
+      "title": "Postrzeganie odkryć naukowych jako elementów dziedzictwa kulturowego w kontekście rozwoju cywilizacji i myśli naukowej",
+      "text": "Postrzeganie odkryć naukowych jako elementów dziedzictwa kulturowego w kontekście rozwoju cywilizacji i myśli naukowej."
+    },
+    {
+      "code": "8",
+      "title": "Rozumienie miejsca człowieka we Wszechświecie w odniesieniu do przyrody oraz wytworów cywilizacji",
+      "text": "Rozumienie miejsca człowieka we Wszechświecie w odniesieniu do przyrody oraz wytworów cywilizacji."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane. W poszczególnych działach realizowanych w roku bazowym przewidziano wymagania do wyboru. W ramach roku bazowego nauczyciel wybiera do realizacji z klasą co najmniej dwa wymagania z całej listy.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Wstęp do dociekania naukowego – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje elementy dociekania naukowego, wyjaśnia różnice między wynikami badań naukowych a hipotezami i opiniami;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "bada w grupie wybrane zjawisko fizyczne metodą dociekania naukowego oraz wskazuje czynniki istotne i nieistotne dla przebiegu zjawiska;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wskazuje źródła niepewności pomiarowych, szacuje ich wartość w wykonywanych doświadczeniach, zaokrągla wyniki pomiarów oraz ocenia rzetelność ich wykonania i wiarygodność uzyskanych wyników.",
+          "items": []
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Energia i ruch – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "porównuje różne formy energii, demonstruje ich przemiany, stosuje zasadę zachowania energii do wyjaśniania zjawisk, uwzględniając procesy rozpraszania energii;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "omawia na przykładach pojęcia energii kinetycznej i energii potencjalnej grawitacji oraz posługuje się wzorami opisującymi te rodzaje energii;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "demonstruje indywidualnie lub w grupie przemiany energii mechanicznej na wybranym przykładzie, rozwiązuje zadania związane z przemianami energii mechanicznej, omawia przykłady tych przemian w życiu codziennym;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "posługuje się pojęciem pracy jako sposobu przekazywania energii i pojęciem mocy do opisu zjawisk i rozwiązywania zadań.",
+          "items": []
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "omawia pojęcie energii potencjalnej sprężystości na podstawie przykładów z życia codziennego i stosuje je do rozwiązywania prostych zadań.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Energia w zjawiskach cieplnych – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozróżnia pojęcia energii wewnętrznej, ciepła i temperatury, posługuje się skalami Celsjusza i Kelvina;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "demonstruje i opisuje przewodnictwo cieplne, konwekcję oraz promieniowanie jako sposoby przekazywania energii, omawia ich rolę w przyrodzie oraz zastosowania w życiu codziennym i technice;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "indywidualnie lub w grupie bada zjawiska zmiany stanu skupienia i towarzyszące im przemiany energii, interpretuje przedstawiające je wykresy oraz wyznacza doświadczalnie ciepło przemiany fazowej;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "rozwiązuje zadania związane z ciepłem właściwym i ciepłem przemian fazowych;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie wartości energetycznej paliw i żywności, wyraża ją w dżulach, kaloriach i kilokaloriach, analizuje etykiety produktów spożywczych pod kątem dostarczanej energii oraz dane dotyczące paliw pod kątem opłacalności ich stosowania;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wyznacza doświadczalnie ciepło właściwe wybranej substancji;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "wyjaśnia zasadę działania lodówki, klimatyzatora i pompy ciepła.",
+          "items": []
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "indywidualnie lub w grupie buduje kalorymetr, bada za jego pomocą zjawisko związane z przepływem ciepła i proponuje sposoby udoskonalenia kalorymetru na podstawie własnych pomysłów lub analizy informacji z różnych źródeł.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Energia elektryczna – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "indywidualnie lub w grupie buduje obwody elektryczne prądu stałego z elementami połączonymi szeregowo lub równolegle, mierzy napięcie i natężenie prądu w obwodzie oraz opór elektryczny oporników, bada wpływ sposobu połączenia na działanie odbiorników;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "oblicza energię elektryczną w dżulach i kilowatogodzinach oraz moc urządzeń elektrycznych, także na podstawie tabliczek znamionowych urządzeń, oraz oblicza zużycie energii i proponuje sposoby jego ograniczenia;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "omawia działanie domowej sieci elektrycznej i zasady bezpiecznego korzystania z urządzeń elektrycznych.",
+          "items": []
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "indywidualnie lub w grupie bada zależność natężenia prądu od napięcia dla odbiorników spełniających prawo Ohma i takich, które go nie spełniają;",
+              "items": []
+            },
+            {
+              "code": "IV.G1.2",
+              "label": "2)",
+              "text": "indywidualnie lub w grupie bada czynniki, od których zależy opór elektryczny.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Drgania, fale i energia – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "omawia przykłady ruchu drgającego w otoczeniu, posługuje się pojęciami: amplitudy, okresu i częstotliwości oraz bada zależność okresu drgań od parametrów wybranego oscylatora;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "porównuje cechy i klasyfikuje według różnych kryteriów fale mechaniczne oraz elektromagnetyczne, posługując się pojęciami: amplituda, okres, częstotliwość, długość, prędkość i czoło fali, oraz demonstruje rozchodzenie się fal mechanicznych;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "poszukuje informacji na temat fal elektromagnetycznych, omawia ich zakresy, właściwości i zastosowania oraz analizuje ich wpływ na człowieka i środowisko;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wyjaśnia mechanizm efektu cieplarnianego na podstawie selektywnej przepuszczalności atmosfery dla promieniowania Słońca i Ziemi oraz zależności widma emisji od temperatury tych ciał, omawia wpływ zmian stężenia gazów cieplarnianych na równowagę radiacyjną planety.",
+          "items": []
+        },
+        {
+          "code": "V.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "V.G1.1",
+              "label": "1)",
+              "text": "demonstruje użycie termometru bezdotykowego i wyjaśnia zasadę jego działania oraz omawia sposób wyznaczania temperatury gwiazd na podstawie widma ich promieniowania.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Wyzwania energetyczne – rok bazowy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "analizuje i weryfikuje informacje na temat sposobów ochrony klimatu, odnosząc je do bilansu energetycznego i emisji gazów cieplarnianych;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "dyskutuje w grupie nad środowiskowymi i ekonomicznymi skutkami wykorzystania odnawialnych oraz nieodnawialnych źródeł energii, przedstawiając argumentację naukową;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "omawia budowę atomu i jego jądra, stosuje pojęcia: liczba atomowa, liczba masowa, izotop;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "porównuje podstawowe właściwości różnych rodzajów promieniowania jądrowego, w tym jego wpływ na organizmy i zasady ochrony przed promieniowaniem;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "omawia rozpady promieniotwórcze oraz stosuje zasadę zachowania liczby nukleonów i zasadę zachowania ładunku do opisu przemian jądrowych;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "stosuje zasadę równoważności masy i energii spoczynkowej do wyjaśnienia bilansu energetycznego przemian jądrowych oraz omawia rozszczepienie jąder jako źródło energii elektrowni jądrowych;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "weryfikuje informacje dotyczące bezpieczeństwa energetyki jądrowej i dyskutuje na ich temat;",
+          "items": []
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "omawia syntezę termojądrową, wskazuje ją jako źródło energii gwiazd i wyjaśnia problemy utrudniające jej pokojowe wykorzystanie na Ziemi.",
+          "items": []
+        },
+        {
+          "code": "VI.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "VI.G1.1",
+              "label": "1)",
+              "text": "posługuje się prawem rozpadu promieniotwórczego i stosuje je do rozwiązywania zadań;",
+              "items": []
+            },
+            {
+              "code": "VI.G1.2",
+              "label": "2)",
+              "text": "oblicza energię wyzwalaną w przemianach jądrowych;",
+              "items": []
+            },
+            {
+              "code": "VI.G1.3",
+              "label": "3)",
+              "text": "bada promieniowanie jądrowe tła i substancji codziennego użytku przy użyciu dostępnych detektorów oraz analizuje wpływ osłon i odległości od źródła na natężenie promieniowania.",
+              "items": []
+            },
+            {
+              "code": "VI.G1.G1",
+              "label": null,
+              "text": "W zakresie podstawowym po zakończeniu roku bazowego nie przewidziano wymagań do wyboru.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "grades": [
+        1
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Ruch",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "rozpoznaje wielkości wektorowe i skalarne oraz ich jednostki, przelicza wielokrotności i podwielokrotności jednostek;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "indywidualnie lub w grupie bada ruch jednostajny prostoliniowy, oblicza drogę na podstawie wykresu zależności wartości prędkości od czasu;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "indywidualnie lub w grupie bada ruch prostoliniowy jednostajnie zmienny, oblicza parametry tego ruchu na podstawie ilustrujących go wykresów;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "analizuje ruch prostoliniowy ciała na podstawie zebranych przez siebie danych pomiarowych oraz wykresów zależności współrzędnych: położenia, prędkości i przyspieszenia od czasu;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "omawia cechy ruchu jednostajnego po okręgu i podaje jego przykłady, oblicza: okres, częstotliwość i prędkość liniową w tym ruchu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Siły",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "omawia pojęcie siły jako wielkości wektorowej, rozróżnia skutki działania sił, wyznacza graficznie wypadkową sił;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "demonstruje i wyjaśnia pierwszą i trzecią zasadę dynamiki Newtona;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "rozróżnia układ inercjalny i nieinercjalny, stosuje pojęcie siły bezwładności, demonstruje zachowanie ciała w układzie nieinercjalnym;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "omawia drugą zasadę dynamiki Newtona i stosuje ją do obliczeń w ruchu prostoliniowym;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "analizuje wpływ siły wypadkowej na ruch ciała;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "omawia pojęcie pędu, wykorzystuje do obliczeń zależność między masą, prędkością i pędem ciała, stosuje zasadę zachowania pędu w ruchu prostoliniowym;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "demonstruje zjawisko odrzutu oraz omawia jego znaczenie w technice i przyrodzie;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "posługuje się pojęciem siły dośrodkowej, bada jej wpływ na ruch ciała oraz wskazuje przykłady sił pełniących funkcję siły dośrodkowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Grawitacja i Kosmos",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "poszukuje i przedstawia informacje na temat ewolucji poglądów na budowę Układu Słonecznego i ruch planet wokół Słońca oraz omawia prawa Keplera;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "omawia prawo grawitacji i stosuje je w obliczeniach;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "interpretuje siłę grawitacji jako siłę dośrodkową w ruchu po orbicie kołowej oraz oblicza prędkość ciała na orbicie o danym promieniu;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "poszukuje i analizuje informacje na temat zjawisk: przeciążenia, niedociążenia i nieważkości oraz omawia ich wpływ na organizm człowieka;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "poszukuje i prezentuje informacje na temat budowy i ewolucji Wszechświata oraz współczesnych metod jego badania;",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "rozróżnia obiekty astronomiczne: galaktyki, gwiazdy, planety, planety karłowate, księżyce, planetoidy, komety oraz omawia ich podstawowe cechy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Elektryczność i magnetyzm",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "indywidualnie lub w grupie bada sposoby elektryzowania ciał oraz wyjaśnia zasadę zachowania ładunku elektrycznego;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "stosuje prawo Coulomba, omawia podobieństwa i różnice między prawem Coulomba a prawem grawitacji;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "demonstruje działanie klatki Faradaya oraz wyjaśnia zasady bezpieczeństwa podczas burzy;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "posługuje się pojęciem pola elektrostatycznego oraz bada linie pola i przedstawia ich przebieg;",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "demonstruje i omawia oddziaływania między magnesami oraz między magnesami i różnymi substancjami;",
+          "items": []
+        },
+        {
+          "code": "X.6",
+          "label": "6)",
+          "text": "posługuje się pojęciem pola magnetycznego oraz bada linie pola i przedstawia ich przebieg;",
+          "items": []
+        },
+        {
+          "code": "X.7",
+          "label": "7)",
+          "text": "omawia cechy pola magnetycznego wokół przewodników z prądem, wyznacza zwrot linii pola;",
+          "items": []
+        },
+        {
+          "code": "X.8",
+          "label": "8)",
+          "text": "omawia jakościowo siłę elektrodynamiczną i siłę Lorentza, ustala ich cechy oraz poszukuje informacji na temat ich zastosowań w technice;",
+          "items": []
+        },
+        {
+          "code": "X.9",
+          "label": "9)",
+          "text": "omawia budowę i zasadę działania silnika prądu stałego i jego wykorzystanie w technice;",
+          "items": []
+        },
+        {
+          "code": "X.10",
+          "label": "10)",
+          "text": "indywidualnie lub w grupie demonstruje zjawisko indukcji elektromagnetycznej;",
+          "items": []
+        },
+        {
+          "code": "X.11",
+          "label": "11)",
+          "text": "omawia jakościowo zasadę działania prądnicy prądu przemiennego oraz podstawowe cechy prądu przemiennego;",
+          "items": []
+        },
+        {
+          "code": "X.12",
+          "label": "12)",
+          "text": "omawia budowę i zasadę działania transformatora oraz jego wykorzystanie w technice.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Natura światła i materii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "demonstruje zachowanie światła przechodzącego przez filtry polaryzacyjne, omawia zjawisko polaryzacji i jego zastosowanie;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "indywidualnie lub w grupie bada zjawiska dyfrakcji i interferencji światła oraz omawia falową naturę światła;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "rozróżnia falowy i korpuskularny opis promieniowania i materii, omawia zjawisko fotoelektryczne zewnętrzne, oblicza energię fotonu;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "analizuje widma emisyjne i absorpcyjne, interpretuje widma liniowe jako eksperymentalne potwierdzenie kwantyzacji energii atomu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Współczesny obraz Wszechświata",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "omawia etapy ewolucji gwiazd w zależności od ich masy początkowej, charakteryzuje wybrane rodzaje gwiazd;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "omawia jakościowo podstawowe idee szczególnej i ogólnej teorii względności, w tym dylatację czasu i skrócenie długości;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "wyszukuje przykładowe otwarte problemy współczesnej fizyki i astronomii, weryfikuje źródła informacji i ocenia ich wiarygodność.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z fizyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW roku bazowym uczeń bierze udział w co najmniej dwóch doświadczeniach edukacyjnych z listy. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie prezentuje swoją ocenę wiarygodności wybranego źródła popularnonaukowego (np. artykułu, podcastu, filmu, infografiki) z dziedziny fizyki lub astronomii, odnosząc się do aktualnej wiedzy naukowej;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie lub w grupie planuje i wykonuje pomiary wielkości fizycznych (np. temperatury, wilgotności powietrza, poziomu hałasu) ważne w kontekście życia codziennego i prezentuje ich wyniki;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie prowadzi proste obserwacje nieba, podsumowuje i opracowuje wyniki obserwacji, odnosząc się do wiedzy z fizyki i astronomii;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie przeprowadza ustalone z nauczycielem proste doświadczenie, rejestrując i analizując wyniki cyfrowym czujnikiem pomiarowym oraz współpracującym z nim oprogramowaniem;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "w grupie uczestniczy w badaniu wpływu sztucznego oświetlenia na widoczność nieba nocnego oraz proponuje różne techniczne rozwiązania poprawy infrastruktury oświetlenia w swojej okolicy;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "indywidualnie lub w grupie realizuje interdyscyplinarny projekt badawczy polegający na zaprojektowaniu, zbudowaniu i zoptymalizowaniu prototypu urządzenia lub układu wykorzystującego przemiany energii;",
+          "items": []
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "w grupie uczestniczy w projekcie dotyczącym przemian energii mechanicznej w wybranej przez siebie dyscyplinie sportowej.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Po ukończeniu roku bazowego, w toku realizacji podstawy programowej w zakresie podstawowym, uczeń bierze udział w co najmniej dwóch doświadczeniach edukacyjnych z poniższej listy. Uczeń:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "indywidualnie lub w grupie zbiera i opracowuje dane statystyczne na wybrany temat związany z pogodą i klimatem, w tym jego antropogeniczną zmianą, i wyciąga z nich wnioski ważne dla społeczności lokalnej;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "indywidualnie poszukuje informacji na temat wybranego zagadnienia dotyczącego problemów fizyki współczesnej lub astronomii w internecie, książkach popularnonaukowych, artykułach, a następnie analizuje ich treść, przedstawia własne refleksje i bierze udział w debacie na ich temat;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "indywidualnie lub w grupie bierze udział w jednym z projektów nauki obywatelskiej organizowanych przez instytucje i organizacje naukowe, związanym z fizyką lub astronomią;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4.",
+              "text": "indywidualnie lub w grupie prowadzi proste obserwacje nieba, podsumowuje i opracowuje wyniki obserwacji, odnosząc się do wiedzy z fizyki i astronomii (jeżeli to doświadczenie nie było realizowane w roku bazowym);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5.",
+              "text": "indywidualnie lub w grupie przeprowadza ustalone z nauczycielem doświadczenie z wykorzystaniem cyfrowych urządzeń pomiarowych i współpracującego z nimi oprogramowania do analizy danych (jeżeli to doświadczenie nie było realizowane w roku bazowym);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.6",
+              "label": "6.",
+              "text": "w grupie przygotowuje krótką inscenizację, wcielając się w role polskich naukowców i przedstawiając doświadczenie związane z ich odkryciami;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.7",
+              "label": "7.",
+              "text": "indywidualnie uczestniczy w wybranym wydarzeniu naukowym na żywo lub w wykładzie online z dziedziny fizyki lub astronomii, a następnie samodzielnie sporządza krótką notatkę zawierającą osobiste refleksje na jego temat;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.8",
+              "label": "8.",
+              "text": "indywidualnie lub w grupie tworzy symulację wybranego zjawiska fizycznego z wykorzystaniem narzędzi sztucznej inteligencji.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja wymagań opiera się na stawianiu i weryfikowaniu hipotez, planowaniu i wykonywaniu przez uczniów doświadczeń oraz obserwacji, a także na analizowaniu ich wyników. W ten sposób uczniowie nie tylko poznają prawa przyrody, ale także pojmują, jak nauka bada świat. Pozwala im to zrozumieć, dlaczego warto kierować się wiedzą naukową w różnych sytuacjach życiowych. Jednocześnie uczniowie rozwijają sprawczość dzięki samodzielnemu podejmowaniu decyzji badawczych, projektowaniu prototypów oraz wykorzystaniu niepowodzeń i błędów jako elementu procesu uczenia się.\nW treściach nauczania fraza „uczeń demonstruje” oznacza, że uczeń planuje, przeprowadza i omawia demonstrację (pokaz) z wykorzystaniem odpowiednich pomocy. Fraza „uczeń prowadzi obserwacje” oznacza uczestnictwo w obserwacji wraz z jej dokumentowaniem i analizą danych i notatek. Fraza „bada” oznacza przeprowadzenie pełnego doświadczenia przez dociekanie naukowe. Tam, gdzie to możliwe, zachęca się do wykorzystania w doświadczeniach przedmiotów i materiałów codziennego użytku.\nNiezbędnym filarem jest rozwijanie umiejętności modelowania procesów fizycznych oraz rozwiązywania zadań jakościowych i ilościowych, a także zadań problemowych bez jednoznacznego rozwiązania, wymagających wyszukania dodatkowych informacji. Fraza „rozwiązuje zadania” oznacza konieczność zastosowania wszystkich trzech typów zadań.\nNauczanie fizyki opiera się na:\n1) kształtowaniu postawy badawczej w dociekaniu naukowym w zespołach uczniowskich – za pomocą obserwacji, demonstracji i doświadczeń;\n2) analizie danych pochodzących z doświadczeń oraz innych źródeł, z wykorzystaniem narzędzi cyfrowych;\n3) realizacji projektów;\n4) rozwiązywaniu realnych problemów, w tym zadań jakościowych, ilościowych i problemowych, z wykorzystaniem różnych reprezentacji danych – graficznych, tekstowych, algebraicznych, tabelarycznych;\n5) poszukiwaniu i weryfikowaniu informacji w kontekście zagadnień z fizyki, w tym z wykorzystaniem sztucznej inteligencji;\n6) pracy w grupach, prowadzeniu dyskusji oraz argumentowaniu;\n7) uczeniu się w kontekście życia codziennego.\nUczniowie wykonują większość działań w małych, 3–4-osobowych grupach.\nDoświadczenia edukacyjne są wybierane z list, oddzielnie dla zakresu podstawowego (w tym osobno – roku bazowego) i dla zakresu rozszerzonego. Zachęca się do różnicowania wyboru tych doświadczeń dla poszczególnych uczniów lub zespołów uczniowskich ze względu na ich zainteresowania i preferencje.\nUczniowie podczas zajęć mogą korzystać z kalkulatorów naukowych oraz tablic wzorów i stałych fizycznych. W trakcie rozwiązywania zadań oraz opracowywania wyników eksperymentów uczeń podaje wartości wielkości fizycznych wraz z odpowiednimi jednostkami, a wyniki pomiarów – wraz z oszacowaniem ich niepewności oraz odpowiednio zaokrągla wyniki.\nSzkoła zapewnia pracownię fizyczną umożliwiającą bezpieczne prowadzenie zajęć z wykorzystaniem dociekania naukowego w małych zespołach badawczych oraz aranżację przestrzeni sprzyjającą pracy w grupie.\nPracownia fizyczna powinna być wyposażona w:\n1) odpowiednią do liczby stanowisk uczniowskich liczbę gniazdek elektrycznych;\n2) instalację umożliwiającą całkowite zaciemnienie sali;\n3) dostęp do bieżącej wody;\n4) lodówkę z zamrażalnikiem oraz czajnik;\n5) pomoce dydaktyczne umożliwiające realizację wymagań podstawy programowej w małych zespołach oraz miejsce do ich przechowywania;\n6) dostęp do szybkiego internetu dla uczniów, a także urządzenia cyfrowe z możliwością instalacji oprogramowania i aplikacji niezbędnych do przeprowadzania eksperymentów i analizy danych;\n7) urządzenie do wyświetlania obrazu w dużym formacie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Fizyka jest nauką przyrodniczą, której fundamentem są obserwacje i doświadczenia. Opisuje i wyjaśnia funkcjonowanie świata za pomocą praw stanowiących podstawę innych nauk przyrodniczych i inżynieryjnych.\nGłównym założeniem jest wykształcenie u uczniów postawy badawczej, opartej na rzetelnej interpretacji dowodów empirycznych oraz umiejętności modelowania procesów fizycznych zachodzących w otaczającym świecie, a także świadomego i odpowiedzialnego korzystania z dorobku nauki.\nOpisane wymagania opierają się na dociekaniu naukowym, strategiach analitycznoproblemowych, pracy projektowej oraz pracy z informacją. Ścisłe powiązanie teorii z praktyką badawczą rozwija umiejętność rozwiązywania zadań i problemów o różnym stopniu złożoności oraz zdolność do abstrakcyjnego i logicznego myślenia. Kształci umiejętność stosowania praw fizyki w życiu codziennym oraz wykorzystywania metod i narzędzi fizyki, w tym narzędzi cyfrowych. Rozwija krytyczne myślenie i umiejętność weryfikacji źródeł informacji, w tym odróżniania faktów naukowych od dezinformacji i pseudonauki. Tworzy przestrzeń do współpracy, dyskusji i działań interdyscyplinarnych. W zakresie rozszerzonym nauczanie fizyki dodatkowo rozwija biegłość w wykorzystywaniu dostępnego aparatu matematycznego do opisu zjawisk, połączoną z nawykiem krytycznej analizy uzyskanych rozwiązań i weryfikacji ich wiarygodności. Kształci umiejętności tworzenia modeli matematycznych i określania granic ich stosowalności.\nRok bazowy, którego przewodnim motywem jest pojęcie energii, poświęcono zagadnieniom bliskim życiu codziennemu. Po jego zakończeniu uczniowie pogłębiają rozumienie praw natury i rozwijają naukowy obraz świata, uwzględniający wyzwania współczesnej fizyki, jej korelacje z innymi naukami przyrodniczymi oraz łączenie wiedzy z jej praktycznym zastosowaniem. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1].",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

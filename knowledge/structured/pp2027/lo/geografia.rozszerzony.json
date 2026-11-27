@@ -1,0 +1,621 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "geografia",
+  "subjectName": "Geografia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-geografia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Geografia.txt",
+    "pages": "8–17"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Posługiwanie się specjalistycznymi terminami geograficznymi do wyjaśniania, analizowania i oceniania zjawisk i procesów zachodzących w środowisku geograficznym w różnych skalach",
+      "text": "Posługiwanie się specjalistycznymi terminami geograficznymi do wyjaśniania, analizowania i oceniania zjawisk i procesów zachodzących w środowisku geograficznym w różnych skalach."
+    },
+    {
+      "code": "2",
+      "title": "Rozszerzanie wiedzy niezbędnej do zrozumienia istoty zjawisk i procesów zachodzących w środowisku geograficznym",
+      "text": "Rozszerzanie wiedzy niezbędnej do zrozumienia istoty zjawisk i procesów zachodzących w środowisku geograficznym."
+    },
+    {
+      "code": "3",
+      "title": "Analizowanie procesów przyrodniczych i społeczno-gospodarczych oraz relacji przestrzennych zachodzących między komponentami środowiska geograficznego",
+      "text": "Analizowanie procesów przyrodniczych i społeczno-gospodarczych oraz relacji przestrzennych zachodzących między komponentami środowiska geograficznego."
+    },
+    {
+      "code": "4",
+      "title": "Stawianie pytań, formułowanie hipotez, przedstawianie propozycji rozwiązań problemów występujących w środowisku geograficznym w różnych skalach",
+      "text": "Stawianie pytań, formułowanie hipotez, przedstawianie propozycji rozwiązań problemów występujących w środowisku geograficznym w różnych skalach."
+    },
+    {
+      "code": "5",
+      "title": "Prowadzenie obserwacji i badań terenowych, analizowanie pozyskanych danych, ich wizualizacja oraz formułowanie na ich podstawie wniosków",
+      "text": "Prowadzenie obserwacji i badań terenowych, analizowanie pozyskanych danych, ich wizualizacja oraz formułowanie na ich podstawie wniosków."
+    },
+    {
+      "code": "6",
+      "title": "Wykorzystanie wiedzy i umiejętności geograficznych do aktywnego i odpowiedzialnego uczestnictwa w procesach kształtowania ładu przestrzennego i procesów społeczno-gospodarczych z zastosowaniem zasad zrównoważonego rozwoju",
+      "text": "Wykorzystanie wiedzy i umiejętności geograficznych do aktywnego i odpowiedzialnego uczestnictwa w procesach kształtowania ładu przestrzennego i procesów społeczno-gospodarczych z zastosowaniem zasad zrównoważonego rozwoju."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Mapa jako źródło informacji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wskazuje na mapach świata i Polski najważniejsze obiekty i regiony geograficzne, omawia zróżnicowanie środowiska geograficznego, korzystając z map;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "prowadzi obserwacje i badania terenowe oraz wykorzystuje uzyskane informacje do opisania i wyjaśnienia wybranych zjawisk w najbliższym środowisku geograficznym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Ziemia we Wszechświecie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "analizuje wpływ czynników astronomicznych na występowanie zaćmień Słońca i Księżyca, faz Księżyca, naturalnych przyczyn zmian klimatu w przeszłości Ziemi;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "ocenia znaczenie pola magnetycznego Ziemi dla ochrony przed wiatrem słonecznym, omawia wpływ pogody kosmicznej na środowisko geograficzne;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "ocenia szanse i zagrożenia wynikające z eksploracji i wykorzystania przestrzeni kosmicznej w wymiarze gospodarczym, politycznym i środowiskowym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Atmosfera",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "analizuje pionową budowę atmosfery, wykazuje rolę ozonosfery w pochłanianiu promieniowania ultrafioletowego;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę wiatrów okresowych i lokalnych na przykładzie monsunu, bryzy i fenu;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "analizuje zmiany warunków pogodowych podczas przemieszczania się frontów atmosferycznych, identyfikuje zjawiska związane z frontami atmosferycznymi oraz omawia produkty kondensacji pary wodnej;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "na podstawie map synoptycznych i innych źródeł informacji prezentuje stan pogody oraz przygotowuje jej prognozę;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyjaśnia powstawanie i występowanie ekstremalnych zjawisk meteorologicznych, w tym cyklonów tropikalnych, trąb powietrznych, fal upałów i mrozów, omawia ich skutki oraz ocenia sposoby łagodzenia tych skutków w zależności od poziomu rozwoju społeczno-gospodarczego państwa;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "charakteryzuje klimat Polski, analizuje przyczyny jego zróżnicowania, przedstawia gospodarcze konsekwencje zmienności klimatu w różnych regionach Polski;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "rozpoznaje na podstawie rocznego przebiegu temperatury powietrza i opadów atmosferycznych strefę klimatyczną i typ klimatu oraz analizuje ich rozmieszczenie na Ziemi;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "analizuje roczny przebieg temperatury powietrza i opadów atmosferycznych we własnym regionie, ocenia wpływ człowieka na klimat lokalny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Hydrosfera",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny zróżnicowania temperatury i zasolenia wód morskich, analizuje mechanizmy ruchów wody morskiej i Oscylacji Południowej (ENSO) oraz ich wpływ na środowisko geograficzne;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "omawia rodzaje i występowanie wód podziemnych, ocenia możliwości wykorzystania gospodarczego wód podziemnych i ryzyko związane z ich nadmierną eksploatacją;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje przyczyny zróżnicowania sieci rzecznej, omawia cechy ustrojów wybranych rzek na świecie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia genezę i cechy różnych typów jezior, na przykładach ocenia znaczenie jezior w środowisku geograficznym, w tym dla kształtowania mikroklimatu i retencji wodnej;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "wyjaśnia warunki tworzenia się lodowców, analizuje zmiany w kriosferze i ich wpływ na środowisko geograficzne w wybranych regionach świata, w tym w Arktyce;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "analizuje na przykładach ze świata i Polski skutki przyrodnicze, społeczne i gospodarcze inwestycji hydrotechnicznych;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "analizuje rozmieszczenie obszarów podmokłych na świecie i w Polsce, ocenia ich znaczenie środowiskowe i gospodarcze.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Litosfera",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozpoznaje na podstawie cech fizycznych wybrane skały magmowe, osadowe i metamorficzne oraz wyjaśnia ich genezę;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "omawia budowę wnętrza Ziemi, wyjaśnia mechanizm ruchu płyt litosfery i jego wpływ na genezę procesów endogenicznych;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wyjaśnia przebieg i zróżnicowanie procesów wulkanicznych, plutonicznych, ruchów górotwórczych, trzęsień ziemi i ruchów izostatycznych;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "analizuje wpływ procesów endogenicznych na środowisko przyrodnicze i gospodarkę, ocenia ryzyko wystąpienia zagrożeń geologicznych w wybranych regionach świata oraz proponuje działania ograniczające ich negatywne skutki;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "analizuje procesy związane z rzeźbotwórczą działalnością rzek, morza, wiatru, lodowców i lądolodów, rozpoznaje wybrane formy terenu powstałe w wyniku tych procesów;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wyjaśnia zależności między budową geologiczną, czynnikami klimatycznymi a intensywnością wietrzenia, krasowienia i ruchów masowych, rozpoznaje formy terenu powstałe w wyniku tych procesów;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "omawia główne wydarzenia geologiczne oraz rozwój życia w dziejach Ziemi, na podstawie przekroju geologicznego odtwarza przeszłość geologiczną wybranego obszaru;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "charakteryzuje wpływ procesów endogenicznych i egzogenicznych na kształtowanie i zróżnicowanie rzeźby terenu w Polsce;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "analizuje wpływ człowieka na rzeźbę terenu oraz ocenia skutki tych oddziaływań, z uwzględnieniem własnego regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Biosfera i pedosfera",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "analizuje wpływ czynników glebotwórczych na powstawanie wybranych typów gleb, uzasadnia rozmieszczenie gleb na świecie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wyjaśnia zależności między klimatem, roślinnością i typem gleby, analizuje zróżnicowanie piętrowości roślinnej w wybranych łańcuchach górskich;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "analizuje uwarunkowania występowania i strukturę gatunkową lasów w Polsce oraz wyjaśnia ich przestrzenne zróżnicowanie;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "analizuje przyczyny i skutki erozji oraz zanieczyszczenia gleb, dyskutuje o sposobach ochrony pedosfery.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Zróżnicowanie polityczne i ekonomiczne państw świata",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "przedstawia podział polityczny świata, na przykładach dyskutuje o przyczynach współczesnych zmian na mapie politycznej świata;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "analizuje na podstawie różnych źródeł informacji wybrane współczesne konflikty zbrojne i napięcia geopolityczne na świecie oraz ocenia ich skutki społeczne, gospodarcze i środowiskowe;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "ocenia wpływ globalizacji i deglobalizacji na społeczeństwo oraz gospodarkę na świecie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "dyskutuje o wpływie Unii Europejskiej i innych organizacji międzynarodowych na rozwój, bezpieczeństwo oraz rozwiązywanie globalnych problemów środowiskowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Społeczne wyzwania współczesnego świata",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "dyskutuje o jakości życia w wybranych krajach i w Polsce na podstawie wskaźników demograficznych, społecznych i ekonomicznych;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "analizuje wpływ transformacji gospodarczej, czynników technologicznych, ekonomicznych i społecznych na regionalne zróżnicowanie rynku pracy w Polsce, prognozuje możliwe kierunki zmian na rynku pracy;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "omawia zróżnicowanie etniczne i kulturowe ludności świata i Polski, dyskutuje o wpływie różnych kultur na społeczeństwo i gospodarkę;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "identyfikuje przykłady dyskryminacji kulturowej i etnicznej we współczesnym świecie, dyskutuje o jej przyczynach, konsekwencjach i sposobach przeciwdziałania w wybranych regionach świata i w Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Rolnictwo",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "analizuje wpływ czynników przyrodniczych i pozaprzyrodniczych na rozwój rolnictwa oraz rozmieszczenie upraw roślin i chowu zwierząt na świecie i w Polsce, dyskutuje o kierunkach zmian w produkcji rolnej w wybranych regionach;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "analizuje zróżnicowanie rolnictwa i porównuje jego cechy w wybranych krajach, dyskutuje o korzyściach i zagrożeniach wynikających z intensyfikacji produkcji rolnej;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "charakteryzuje zróżnicowanie zasobów leśnych świata, dyskutuje o wpływie gospodarki leśnej na środowisko przyrodnicze i działalność człowieka w krajach o różnym poziomie rozwoju;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "uzasadnia zależność między typem gleby a formami użytkowania ziemi, korzystając z aplikacji GIS, identyfikuje klasy bonitacyjne i przydatność rolniczą gleb w najbliższym regionie i w Polsce;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "analizuje na przykładach ze świata i Polski skutki wzrostu zapotrzebowania na żywność pochodzącą z ekosystemów wodnych oraz ocenia wybrane działania prowadzące do ich zrównoważonej eksploatacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Przemysł",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "ocenia wpływ czynników przyrodniczych i pozaprzyrodniczych na lokalizację przemysłu, uzasadnia rozmieszczenie wybranych okręgów przemysłowych na świecie;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "analizuje obszary występowania i eksploatacji kopalin w Polsce, omawia ich wykorzystanie oraz dyskutuje o bezpieczeństwie surowcowym Polski i Europy;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "wyjaśnia rozmieszczenie wybranych gałęzi przemysłu w Polsce, analizuje współczesne kierunki zmian strukturalnych i przestrzennych zachodzące w przemyśle w Polsce i wybranych państwach;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "ocenia potencjał rozwoju innowacyjnych branż przemysłu w Polsce, dyskutuje o konkurencyjności polskiego przemysłu na arenie międzynarodowej;",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "ocenia znaczenie transformacji energetycznej i gospodarki o obiegu zamkniętym w ograniczaniu negatywnego wpływu przemysłu na środowisko geograficzne.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Usługi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "wyjaśnia uwarunkowania rozmieszczenia i gęstości sieci transportowej oraz korytarzy transportowych na świecie i w Polsce, ocenia rolę transportu, telekomunikacji i centrów logistycznych w kształtowaniu globalnych powiązań gospodarczych;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "analizuje uwarunkowania i strukturę handlu międzynarodowego wybranych państw, w tym Polski, ocenia znaczenie globalnych łańcuchów dostaw w zapewnieniu odporności gospodarczej wybranych regionów;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "analizuje ruch turystyczny na świecie i w Polsce, dyskutuje o przyczynach i skutkach rozwoju turystyki dla wybranych regionów i państw;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "analizuje dostępność usług zdrowotnych w wybranych państwach oraz ocenia ich wpływ na jakość życia ludności;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "analizuje rolę usług edukacyjnych i kapitału ludzkiego w kształtowaniu przewagi konkurencyjnej państw, ocenia konsekwencje wykluczenia cyfrowego i dezinformacji dla spójności społecznej;",
+          "items": []
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "analizuje czynniki rozwoju usług otoczenia biznesu i rynków finansowych na świecie i w Polsce oraz wykazuje ich rolę w procesach metropolizacji;",
+          "items": []
+        },
+        {
+          "code": "XI.7",
+          "label": "7)",
+          "text": "analizuje wpływ rozwoju handlu elektronicznego i gospodarki platformowej na zmiany w zachowaniach konsumentów oraz na strukturę sektora usług i rynku pracy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Wpływ człowieka na przyrodę i krajobraz",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "wyjaśnia znaczenie usług ekosystemowych dla funkcjonowania społeczeństwa i gospodarki, ocenia skutki degradacji ekosystemów dla jakości życia człowieka;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "ocenia współczesne zmiany zachodzące w środowisku przyrodniczym w odniesieniu do koncepcji granic planetarnych, uzasadnia znaczenie zrównoważonego rozwoju społeczeństw dla mitygowania negatywnych skutków tych zmian;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "analizuje wybrane konflikty środowiskowe w Polsce i na świecie oraz ocenia propozycje ich rozwiązań pod kątem zgodności z zasadami zrównoważonego rozwoju z perspektywy środowiskowej, społecznej i ekonomicznej;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "ocenia wybrane działania podejmowane na świecie i w Polsce na rzecz ochrony i renaturyzacji środowiska przyrodniczego;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "analizuje na podstawie różnych źródeł, w tym aplikacji GIS, stan środowiska przyrodniczego we własnym regionie oraz proponuje działania służące ochronie przyrody i krajobrazu;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "ocenia na przykładach ze świata i Polski wpływ zagospodarowania przestrzeni na walory przyrodnicze, kulturowe i estetyczne krajobrazu, uzasadnia rolę planowania przestrzennego w ich ochronie;",
+          "items": []
+        },
+        {
+          "code": "XII.7",
+          "label": "7)",
+          "text": "ocenia różne sposoby zarządzania odpadami w kontekście ich wpływu na środowisko przyrodnicze i jakość życia człowieka, porównuje skuteczność wybranych strategii ograniczania ilości odpadów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z geografii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW ostatnim roku nauki, w zakresie rozszerzonym, uczeń realizuje co najmniej jedno doświadczenie edukacyjne. Uczeń indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "projektuje grę, w której uwzględnia uwarunkowania związane z rachubą czasu na Ziemi, konfrontując ze sobą czas słoneczny, strefowy oraz urzędowy;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "prowadzi badania terenowe w najbliższym otoczeniu, omawia ich wyniki, uwzględniając wzajemne oddziaływania między poszczególnymi geosferami;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "analizuje zmiany przestrzenne, społeczne lub gospodarcze wybranej jednostki osadniczej, korzystając z różnych źródeł informacji;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "porównuje fizjonomię i układ przestrzenny wybranych jednostek osadniczych z wykorzystaniem narzędzi GIS;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "projektuje trasę i program wycieczki krajoznawczej oraz prezentuje projekt wraz z uzasadnieniem dokonanych wyborów;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przeprowadza badanie opinii społecznej na temat gospodarowania odpadami w najbliższym otoczeniu, formułuje wnioski i proponuje rozwiązania sprzyjające zrównoważonemu zagospodarowaniu odpadów;",
+          "items": []
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "analizuje odkrywkę glebową, identyfikuje poziomy i rozpoznaje typ gleby oraz prezentuje uzyskane wyniki;",
+          "items": []
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "analizuje przekazy medialne z różnych międzynarodowych źródeł informacji dotyczące wybranego współczesnego konfliktu geopolitycznego, porównując odmienne perspektywy;",
+          "items": []
+        },
+        {
+          "code": "S1.9",
+          "label": "9.",
+          "text": "analizuje rozmieszczenie wybranej gałęzi przemysłu wysokich technologii (np. produkcji półprzewodników, samochodów elektrycznych lub baterii litowo-jonowych) na świecie, identyfikuje czynniki lokalizacji głównych ośrodków produkcyjnych oraz przedstawia wyniki na mapie cyfrowej wykonanej w aplikacji GIS;",
+          "items": []
+        },
+        {
+          "code": "S1.10",
+          "label": "10.",
+          "text": "analizuje możliwości retencjonowania wód opadowych dla wybranego budynku, oblicza, uwzględniając dane meteorologiczne, potencjalną objętość wody możliwej do odzyskania w ciągu roku i projektuje sposób jej wykorzystania;",
+          "items": []
+        },
+        {
+          "code": "S1.11",
+          "label": "11.",
+          "text": "na podstawie dostępnych dla wybranego obszaru danych dotyczących jakości powietrza analizuje zależności między warunkami meteorologicznymi, zagospodarowaniem przestrzennym a poziomem zanieczyszczeń oraz proponuje działania prowadzące do poprawy jakości powietrza;",
+          "items": []
+        },
+        {
+          "code": "S1.12",
+          "label": "12.",
+          "text": "projektuje i przeprowadza badanie o charakterze ilościowym lub jakościowym dotyczące przestrzennego zróżnicowania dostępności usług oraz związanych z nim zachowań konsumentów.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Współczesne kształcenie geograficzne w liceum ogólnokształcącym i technikum oparte jest na aktywnym procesie uczenia się. Ważne jest rozwijanie na zajęciach z geografii umiejętności analizowania zjawisk przestrzennych, krytycznego myślenia oraz wykorzystywania wiedzy w praktyce, a metody stosowane na zajęciach powinny włączać ucznia w proces kształcenia. Sprzyja temu wykorzystanie rozwiązań zorientowanych na proces poznawczy, w którym samodzielne dochodzenie do wiedzy stanowi fundament jej poszerzania. Na zajęciach uczeń aktywnie buduje wiedzę przez działanie, rozwiązywanie problemów oraz odwoływanie się do wcześniejszych doświadczeń, a nauczyciel pełni rolę doradcy, moderatora i organizatora środowiska uczenia się. Ważna jest również interakcja społeczna: praca w grupie oraz wymiana poglądów ułatwiają konfrontowanie różnych punktów widzenia i głębsze zrozumienie badanych zagadnień.\nNa zajęciach z geografii wykorzystywane są dyskusje, debaty i projekty edukacyjne oraz analizowanie różnego typu map, informacji źródłowych i danych statystycznych zapisanych w formie tabel, diagramów, wykresów. Należy uwzględnić konieczność korzystania z aktualnych i zweryfikowanych źródeł informacji; jest to istotne w obliczu tempa zmian zachodzących na Ziemi oraz rosnącego problemu dezinformacji. W realizacji wymagań ważną rolę pełni studium przypadku, umożliwiając uczniom doskonalenie umiejętności analizy informacji oraz stosowania wiedzy w praktyce.\nDla efektywnego zrealizowania wymagań zawartych w podstawie programowej należy w jak największym zakresie korzystać z narzędzi cyfrowych: geograficznych systemów informacyjnych (GIS), map interaktywnych, zdjęć satelitarnych oraz aplikacji mobilnych. Konieczne jest zatem zapewnienie uczniom dostępu do internetu oraz urządzeń, danych i oprogramowania, które umożliwiają im systematyczne korzystanie na zajęciach z tych zasobów. Rozwojowi kompetencji przekrojowych i sprawczości sprzyja realizacja doświadczeń edukacyjnych, które uważa się za integralną część kształcenia geograficznego. W każdym roku szkolnym realizuje się co najmniej dwa doświadczenia edukacyjne, a w ostatnim roku nauki w zakresie rozszerzonym – co najmniej jedno. Nauczyciele wraz z uczniami dokonują wyboru spośród przedstawionych propozycji doświadczeń, przy czym w zakresie rozszerzonym mogą korzystać także z puli przewidzianej dla zakresu podstawowego.\nZagadnienia realizowane na zajęciach z geografii powinny odnosić się do zjawisk zachodzących w najbliższym otoczeniu oraz aktualnych problemów społecznych i środowiskowych. Zaleca się, aby uczniowie mieli zapewnione warunki do samodzielnego prowadzenia obserwacji i badań z wykorzystaniem sprzętu badawczego, kwestionariuszy ankiet i scenariuszy wywiadów. Dotyczy to zwłaszcza uczniów realizujących zakres rozszerzony.\nPodstawa programowa nie narzuca określonej kolejności realizacji poszczególnych wymagań szczegółowych. Wyjątek stanowią wymagania przypisane do roku bazowego, które zaleca się realizować w zaproponowanej kolejności. Dodatkowo wymagania zawarte w dziale Źródła danych i metody badań geograficznych należy uwzględniać również przy realizacji treści z pozostałych obszarów tematycznych, zarówno z zakresu podstawowego, jak i rozszerzonego. Stanowią one fundament dla dalszego kształcenia i mają charakter przekrojowy.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Nadrzędnym celem kształcenia geograficznego w liceum ogólnokształcącym i technikum jest przygotowanie uczniów do odpowiedzialnego funkcjonowania w świecie dynamicznych zmian środowiskowych, technologicznych i społeczno-gospodarczych; wymaga to analizowania złożonych zależności i świadomego korzystania z informacji.\nPrzedmiot wspiera rozwój kompetencji niezbędnych do rozumienia świata, kształtując zdolność krytycznej analizy zjawisk i procesów zachodzących w różnych skalach przestrzennych, od lokalnej po globalną. Kluczowe jest rozwijanie sprawczości uczniów, obecne w diagnozowaniu problemów środowiskowych i społeczno-gospodarczych, proponowaniu możliwych rozwiązań oraz świadomym uczestnictwie w życiu społecznym i obywatelskim.\nTreści nauczania integrują wiedzę z zakresu nauk o Ziemi i nauk społecznych, rozwijając holistyczne rozumienie relacji między środowiskiem przyrodniczym a działalnością człowieka. Uczeń poznaje mechanizmy funkcjonowania środowiska geograficznego, analizuje procesy demograficzne, gospodarcze i społeczne oraz ich wpływ na jakość życia i zrównoważony rozwój, kształtując przy tym kompetencje poznawcze (krytyczne i kreatywne myślenie, rozwiązywanie problemów) i społeczne (współpraca, dbanie o innych). Ważne miejsce zajmuje praca z mapami, danymi statystycznymi i narzędziami geoinformacyjnymi, rozwijająca kompetencje matematyczne i cyfrowe.\nPodstawa programowa skupia się na kluczowych wyzwaniach XXI w., takich jak zmiana klimatu, gospodarowanie zasobami wodnymi, ochrona środowiska, bezpieczeństwo żywnościowe, transformacja energetyczna, wykorzystanie kopalin czy rozwój nowych technologii, w tym sztucznej inteligencji. Przygotowuje to uczniów do odpowiedzialnego podejmowania decyzji i aktywnego uczestnictwa w rozwiązywaniu wyzwań lokalnych i globalnych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

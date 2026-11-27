@@ -1,0 +1,616 @@
+{
+  "versionId": "pp2027",
+  "school": "sp",
+  "effectiveFrom": "2027-09-01",
+  "legalBasis": [
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym",
+      "dzU": "Dz.U. 2026 poz. 378",
+      "date": "2026-03-11",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000378",
+      "sourceId": "sp-dzu-2026-378"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym",
+      "dzU": "Dz.U. 2026 poz. 958",
+      "date": "2026-07-08",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000958",
+      "sourceId": "sp-dzu-2026-958"
+    }
+  ],
+  "summary": "Dla szkoły podstawowej nie ogłoszono (stan na 27.11.2026) żadnego aktu zmieniającego podstawę ze skutkiem od 1.09.2027 – pp2027 = pp2026 w kolejnym etapie wdrażania: w r. szk. 2027/28 nowa podstawa w kl. I, II, IV, V oraz kształcenie obronne w kl. VIII i edukacja zdrowotna (+ zdrowie seksualne) w kl. VI–VIII; kl. III, VI–VIII – pozostałe przedmioty wg pp2025. Wszystkie wpisy dziedziczą z pp2026.",
+  "subjects": [
+    {
+      "subjectId": "edukacja-artystyczna",
+      "name": "Edukacja artystyczna – plastyka i muzyka",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-matematyczna",
+      "name": "Edukacja matematyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-polonistyczna",
+      "name": "Edukacja językowa – polonistyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-przyrodnicza",
+      "name": "Edukacja przyrodnicza",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-spoleczna",
+      "name": "Edukacja społeczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-techniczna-i-informatyczna",
+      "name": "Edukacja techniczna i informatyczna",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Edukacja językowa – język mniejszości narodowej lub etnicznej",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Edukacja językowa – język obcy nowożytny",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Edukacja językowa – język regionalny – język kaszubski",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-1-3",
+      "level": null,
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny – poziom A1 (oczekiwany)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A1",
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny – poziom A1+ (wyższy)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A1+",
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-obywatelska",
+      "name": "Edukacja obywatelska",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        6,
+        7
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+      "name": "Edukacja zdrowotna – zdrowie seksualne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna",
+      "name": "Edukacja zdrowotna",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny – poziom A2 (oczekiwany)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "A2",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny – poziom B1 (wyższy)",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": "B1",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "ksztalcenie-obronne",
+      "name": "Kształcenie obronne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout). Od 2027/28 przedmiot realizowany w kl. VIII."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "plastyka",
+      "name": "Plastyka",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "przyroda",
+      "name": "Przyroda",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    },
+    {
+      "subjectId": "zajecia-praktyczno-techniczne",
+      "name": "Zajęcia praktyczno-techniczne",
+      "stage": "sp-4-8",
+      "level": null,
+      "variant": null,
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Bez zmian w treści; kolejny etap wdrażania nowej podstawy (zob. pp2026.rollout)."
+    }
+  ]
+}

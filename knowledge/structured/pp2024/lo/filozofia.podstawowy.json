@@ -1,0 +1,393 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "filozofia",
+  "subjectName": "Filozofia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "89–93"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Rozumienie filozofii jako fundamentalnego – obok nauki, sztuki, religii i prawa – składnika dziedzictwa kultury śródziemnomorskiej",
+      "text": "Rozumienie filozofii jako fundamentalnego – obok nauki, sztuki, religii i prawa – składnika dziedzictwa kultury śródziemnomorskiej."
+    },
+    {
+      "code": "II",
+      "title": "Świadomość wpływu starożytnej filozofii greckiej na europejską kulturę późniejszych epok, a zwłaszcza na literaturę piękną, naukę i religię",
+      "text": "Świadomość wpływu starożytnej filozofii greckiej na europejską kulturę późniejszych epok, a zwłaszcza na literaturę piękną, naukę i religię."
+    },
+    {
+      "code": "III",
+      "title": "Znajomość głównych dyscyplin filozoficznych, ich problematyki i terminologii",
+      "text": "Znajomość głównych dyscyplin filozoficznych, ich problematyki i terminologii."
+    },
+    {
+      "code": "IV",
+      "title": "Dostrzeganie w poglądach wielkich filozofów starożytnych paradygmatów myślowych, które są obecne w kulturze aż do czasów dzisiejszych",
+      "text": "Dostrzeganie w poglądach wielkich filozofów starożytnych paradygmatów myślowych, które są obecne w kulturze aż do czasów dzisiejszych."
+    },
+    {
+      "code": "V",
+      "title": "Identyfikowanie różnych problemów, stanowisk i nurtów filozoficznych na przykładach pytań i twierdzeń wielkich filozofów starożytnych",
+      "text": "Identyfikowanie różnych problemów, stanowisk i nurtów filozoficznych na przykładach pytań i twierdzeń wielkich filozofów starożytnych."
+    },
+    {
+      "code": "VI",
+      "title": "Rozwijanie krytycznego myślenia i sprawności logicznych poprzez analizę wybranych pytań i argumentów filozoficznych",
+      "text": "Rozwijanie krytycznego myślenia i sprawności logicznych poprzez analizę wybranych pytań i argumentów filozoficznych."
+    },
+    {
+      "code": "VII",
+      "title": "Umiejętność jasnego formułowania i rzetelnego uzasadniania własnych poglądów filozoficznych w dyskusji",
+      "text": "Umiejętność jasnego formułowania i rzetelnego uzasadniania własnych poglądów filozoficznych w dyskusji."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Pojęcie filozofii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "przedstawia etymologię słowa filozofia;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wymienia i charakteryzuje ważniejsze dyscypliny filozofii: metafizyka (ontologia), epistemologia, etyka, filozofia przyrody, antropologia filozoficzna, teologia filozoficzna, filozofia piękna i sztuki (estetyka), filozofia polityki;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "określa rolę logiki jako narzędzia nauki i filozofii;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wskazuje istotne cechy pytań filozoficznych: ogólność (abstrakcyjność), racjonalność, zorientowanie na to, co ostateczne lub najbardziej podstawowe.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Pierwsze pytanie filozoficzne: co stanowi archē świata?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "objaśnia znaczenia słowa archē;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "kojarzy imiona jońskich filozofów przyrody (Tales, Anaksymander, Anaksymenes) z przyjętymi przez nich zasadami (woda, bezkres, powietrze);",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "przedstawia koncepcję czterech żywiołów jako pierwszą próbę rozwiązania naukowego i filozoficznego problemu elementarności;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "dostrzega w metodzie jońskich filozofów przyrody zalążek empirycznej metody naukowej: obserwacja zjawisk przyrodniczych oraz wysuwanie hipotez wyjaśniających te zjawiska.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Pierwsze spory filozoficzne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "na przykładzie poglądów Talesa i Empedoklesa rekonstruuje spór między monizmem a pluralizmem;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "na przykładzie poglądów Heraklita i Parmenidesa rekonstruuje spór między wariabilizmem a statyzmem (inwariabilizmem);",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dostrzega w rozumowaniach eleatów zalążek procedury dowodzenia (Parmenides) oraz argumentacji typu reductio ad absurdum (paradoksy Zenona z Elei).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Atomizm grecki (filozofia Leucypa i Demokryta) jako paradygmat ontologii naturalistycznej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "objaśnia stanowisko atomizmu Demokryta i stojące za nim racje;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "podaje przykłady wyjaśniania wybranych zjawisk w świecie w odwołaniu do procesów składania i rozkładania konfiguracji składników prostszych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Filozofia Sokratesa jako początki filozofii człowieka i etyki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "charakteryzuje filozofię Sokratesa w kontekście jego życia i postawy moralnej;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "objaśnia koncepcję uprawiania filozofii poprzez autorefleksję (hasło „poznaj samego siebie”);",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "objaśnia terminy: psychē, aretē, daimonion jako kluczowe terminy filozofii Sokratesa;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "objaśnia intelektualizm etyczny i stojące za nim racje.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Filozofia Platona jako paradygmat antynaturalizmu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wyjaśnia platońską teorię idei jako niematerialnych, niezmiennych i wiecznych wzorców dla zmiennych i czasowych rzeczy fizycznych;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "objaśnia platońską koncepcję człowieka i rekonstruuje argument na rzecz nieśmiertelności duszy z jej podobieństwa do wiecznych idei (Fedon, 78 d – 80 b);",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "rekonstruuje spór o to, czy ludzkie czynności umysłowe można wyjaśnić wyłącznie w odwołaniu do procesów fizycznych: materializm (naturalizm) vs. dualizm (antynaturalizm);",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "objaśnia termin anamneza i prezentuje platońskie stanowisko w kwestii źródeł poznania (aprioryzm);",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "objaśnia sens potoczny i sens źródłowy (Uczta, 209 e – 212 c) pojęcia miłość platoniczna;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "przedstawia oraz interpretuje alegorię „jaskini” (Państwo, 514 a – 517 a).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Filozofia Arystotelesa jako próba pogodzenia dotychczasowych opozycji filozoficznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "objaśnia teorię możności i aktu jako próbę pogodzenia wariabilizmu i statyzmu;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "przedstawia teorię materii i formy (hylemorfizm) jako próbę pogodzenia materializmu (naturalizmu) i platonizmu (antynaturalizmu);",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "wyjaśnia koncepcję człowieka jako jedności ciała i duszy (jedności psychofizycznej);",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "omawia koncepcję szczęścia (eudajmonii) jako celu ludzkiego życia;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "przedstawia koncepcję cnoty jako trwałej dyspozycji do zachowania właściwej miary i wyjaśnia jej rolę w arystotelesowskiej koncepcji przyjaźni.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Epikureizm i stoicyzm",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "przedstawia rolę przyjemności w epikurejskiej koncepcji szczęścia;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "przedstawia rolę cnoty w stoickiej koncepcji szczęścia;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "porównuje epikurejski model szczęścia z modelem stoickim;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "rozpatruje wybrane problemy moralne z punktu widzenia etyki epikurejskiej i stoickiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Tropy sceptyckie jako wyzwanie dla epistemologii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "wyjaśnia na wybranych przykładach, na czym polega względność spostrzeżeń;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "identyfikuje na wybranych przykładach regres, błędne koło oraz arbitralność w uzasadnieniu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Początki filozoficznej teologii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "przedstawia główne starożytne koncepcje absolutu (Boga): demiurg oraz idea dobra (Platon), nieporuszony poruszyciel (Arystoteles), rozumna natura świata (stoicyzm), prajednia (Plotyn);",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "wyjaśnia wpływ filozofii starożytnej na formowanie się teologii i filozofii chrześcijańskiej;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "rekonstruuje filozoficzno-duchowe poszukiwania św. Augustyna: manicheizm, sceptycyzm, neoplatonizm, chrześcijaństwo.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Lektura obowiązkowa:",
+      "intro": null,
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1)",
+          "text": "Platon, Obrona Sokratesa;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2)",
+          "text": "Platon, fragmenty z następujących dialogów: Państwo (514 a – 517 a), Fedon (78 d – 80 b, 98 c – 100 b), Uczta (209 e – 212 c);",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3)",
+          "text": "Arystoteles, Etyka nikomachejska (ks. II, 7–8, 1107 a);",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4)",
+          "text": "Epikur, List do Menoikeusa (wybrany fragment);",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5)",
+          "text": "Seneka (wybrany fragment).",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Na każdy temat nauczyciel powinien przeznaczyć przeciętnie 2 godziny lekcyjne. Pozostałe godziny należą do dyspozycji nauczyciela i służą pogłębieniu, uzupełnieniu lub powtórzeniu materiału. Zaleca się, aby – o ile to możliwe – w realizacji każdego tematu uwzględniono cztery aspekty:\n1) aspekt historyczno-filozoficzny: przedstawienie poglądów wybranych filozofów starożytnych na określone kwestie;\n2) aspekt kulturowy: zwrócenie uwagi na wpływ omawianych pojęć i koncepcji filozoficznych na różne działy kultury europejskiej późniejszych epok;\n3) aspekt problemowy: rekonstrukcja problemów filozoficznych poruszonych niegdyś przez myślicieli starożytnych i aktualnych aż do dziś;\n4) aspekt logiczny: analiza pytań filozoficznych oraz argumentów, które można wysunąć za dyskutowanymi stanowiskami filozoficznymi lub przeciw nim.\nRównomierne uwzględnienie tych czterech aspektów jest ważne, dlatego że lekcje filozofii w klasie I liceum ogólnokształcącego i klasie I technikum nie powinny być jedynie lekcjami z zakresu historii filozofii starożytnej, lecz przede wszystkim wprowadzeniem do filozofii za pośrednictwem starożytnej filozofii greckiej. Zaleca się więc, aby omawiać wybrane idee tej filozofii jako przykłady głównych zagadnień i stanowisk poszczególnych dyscyplin filozofii. W związku z tym należy zwracać uwagę na zapoczątkowane w starożytności, ale ponadczasowe i wciąż podejmowane problemy i spory filozoficzne. Jeśli ułatwi to spełnienie tego celu, nauczyciel może w prezentacji materiału odbiegać od porządku chronologicznego oraz nawiązywać do filozofów wybranych przez siebie epok. Warto zaczynać lekcje nie od referatu poglądów danego filozofa, lecz od postawienia pytania filozoficznego, które pobudzi uczniów do poszukiwania własnych odpowiedzi i konfrontowania ich z odpowiedziami udzielanymi przez klasyków filozofii.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Jeden z przedmiotów do wyboru dyrektora (filozofia/plastyka/muzyka/język łaciński i kultura antyczna) – 1 godz. w kl. I.",
+    "includesBasicScope": null
+  }
+}

@@ -1,0 +1,454 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "wychowanie-fizyczne",
+  "subjectName": "Wychowanie fizyczne",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "351–357"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Doskonalenie umiejętności rozpoznawania i oceny własnego rozwoju fizycznego oraz sprawności fizycznej",
+      "text": "Doskonalenie umiejętności rozpoznawania i oceny własnego rozwoju fizycznego oraz sprawności fizycznej."
+    },
+    {
+      "code": "II",
+      "title": "Wzmacnianie potrzeby podejmowania aktywności fizycznej przez całe życie, z uwzględnieniem zasad bezpieczeństwa",
+      "text": "Wzmacnianie potrzeby podejmowania aktywności fizycznej przez całe życie, z uwzględnieniem zasad bezpieczeństwa."
+    },
+    {
+      "code": "III",
+      "title": "Utrwalanie umiejętności stosowania w życiu codziennym zasad sprzyjających zachowaniu zdrowia fizycznego, psychicznego i społecznego, z uwzględnieniem różnych okresów życia i specyfiki zawodu",
+      "text": "Utrwalanie umiejętności stosowania w życiu codziennym zasad sprzyjających zachowaniu zdrowia fizycznego, psychicznego i społecznego, z uwzględnieniem różnych okresów życia i specyfiki zawodu."
+    },
+    {
+      "code": "IV",
+      "title": "Kształtowanie umiejętności działania jako krytyczny konsument (odbiorca) sportu oraz produktów i usług rekreacyjnych i zdrowotnych",
+      "text": "Kształtowanie umiejętności działania jako krytyczny konsument (odbiorca) sportu oraz produktów i usług rekreacyjnych i zdrowotnych."
+    },
+    {
+      "code": "V",
+      "title": "Doskonalenie umiejętności osobistych i społecznych sprzyjających całożyciowej aktywności fizycznej",
+      "text": "Doskonalenie umiejętności osobistych i społecznych sprzyjających całożyciowej aktywności fizycznej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Rozwój fizyczny i sprawność fizyczna",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "wyjaśnia związek między sprawnością fizyczną a zdrowiem i dobrym samopoczuciem;",
+              "items": []
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "wskazuje mocne i słabe strony własnej sprawności fizycznej;",
+              "items": []
+            },
+            {
+              "code": "I.1.3",
+              "label": "3)",
+              "text": "omawia sposoby utrzymania odpowiedniej masy ciała we wszystkich okresach życia;",
+              "items": []
+            },
+            {
+              "code": "I.1.4",
+              "label": "4)",
+              "text": "definiuje pojęcie wskaźnika masy ciała (BMI).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "dokonuje samooceny sprawności fizycznej na tle indywidualnych potrzeb i norm zdrowotnych dla kategorii wiekowej;",
+              "items": []
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "dobiera sposoby kształtowania sprawności fizycznej w zależności od zainteresowań i charakteru pracy zawodowej;",
+              "items": []
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "ocenia reakcje własnego organizmu na wysiłek fizyczny o różnej intensywności;",
+              "items": []
+            },
+            {
+              "code": "I.2.4",
+              "label": "4)",
+              "text": "wylicza oraz interpretuje wskaźnik masy ciała (BMI) na tle indywidualnych potrzeb i norm zdrowotnych dla kategorii wiekowej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Aktywność fizyczna",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "omawia zalecenia dotyczące aktywności fizycznej w zależności od płci, okresu życia, rodzaju pracy zawodowej, pory roku, środowiska;",
+              "items": []
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "wymienia czynniki wpływające na podejmowanie aktywności fizycznej zależne od rodziny, kolegów, mediów i społeczności lokalnej oraz warunków środowiskowych;",
+              "items": []
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "opisuje wybrane techniki relaksacyjne;",
+              "items": []
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "wskazuje możliwości wykorzystania nowoczesnych technologii do oceny tygodniowej aktywności fizycznej;",
+              "items": []
+            },
+            {
+              "code": "II.1.5",
+              "label": "5)",
+              "text": "wskazuje zagrożenia związane z komercjalizacją sportu w tym ruchu olimpijskiego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "diagnozuje, planuje i organizuje własną, tygodniową aktywność fizyczną (trening zdrowotny), z uwzględnieniem sportów całego życia przy wykorzystaniu nowoczesnych technologii (urządzenia monitorujące, aplikacje internetowe) i rekomendacji zdrowotnych (np. WHO lub UE);",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "przeprowadza rozgrzewkę ukierunkowaną na wybraną formę aktywności fizycznej;",
+              "items": []
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "stosuje poznane elementy techniki i taktyki w wybranych indywidualnych i zespołowych formach aktywności fizycznej (z uwzględnieniem form nowoczesnych i form z innych kręgów kulturowych, np. capoeira, frisbee ultimate, lacrosse, kabbadi, korfball, tchoukball);",
+              "items": []
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "planuje i współorganizuje szkolne rozgrywki sportowe według systemu pucharowego i „każdy z każdym”;",
+              "items": []
+            },
+            {
+              "code": "II.2.5",
+              "label": "5)",
+              "text": "wykonuje ćwiczenia relaksacyjne dostosowane do indywidualnych potrzeb;",
+              "items": []
+            },
+            {
+              "code": "II.2.6",
+              "label": "6)",
+              "text": "opracowuje i wykonuje indywidualnie, w parze lub zespole dowolny układ tańca towarzyskiego lub nowoczesnego;",
+              "items": []
+            },
+            {
+              "code": "II.2.7",
+              "label": "7)",
+              "text": "wykorzystuje środowisko do planowania aktywności fizycznej (np. programowanie ścieżki zdrowia, biegi terenowe), z uwzględnieniem zastosowania nowoczesnych technologii;",
+              "items": []
+            },
+            {
+              "code": "II.2.8",
+              "label": "8)",
+              "text": "wykonuje podstawowe elementy samoobrony.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Bezpieczeństwo w aktywności fizycznej",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "wyjaśnia, na czym polega umiejętność oceny stopnia ryzyka wystąpienia urazu związanego z niektórymi sportami lub wysiłkami fizycznymi;",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "wyjaśnia, na czym polega umiejętność planowania bezpiecznej aktywności fizycznej dla siebie i innych;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "opisuje zasady ergonomicznej organizacji stanowiska pracy;",
+              "items": []
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "opisuje zasady asekuracji i pomocy w różnych sytuacjach życiowych osobom młodszym, seniorom, osobom z niepełnosprawnością;",
+              "items": []
+            },
+            {
+              "code": "III.1.5",
+              "label": "5)",
+              "text": "wskazuje zagrożenia związane z korzystaniem z nowoczesnego sprzętu sportowego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "wskazuje i wyjaśnia zalety i niebezpieczeństwa wynikające z uprawiania turystyki rowerowej, zna przepisy ruchu drogowego i zasady zachowania się na drodze;",
+              "items": []
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "stosuje zasady samoasekuracji i asekuracji w różnych sytuacjach życiowych;",
+              "items": []
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "potrafi zachować się w sytuacji wypadków (w tym komunikacyjnych) i urazów w czasie zajęć ruchowych – udzielić pierwszej pomocy przedmedycznej (wykorzystanie wiedzy z przedmiotu edukacja dla bezpieczeństwa);",
+              "items": []
+            },
+            {
+              "code": "III.2.4",
+              "label": "4)",
+              "text": "opracowuje regulamin uczestnictwa w zawodach sportowych lub korzystania z wybranego obiektu sportowego;",
+              "items": []
+            },
+            {
+              "code": "III.2.5",
+              "label": "5)",
+              "text": "organizuje bezpieczną imprezę rekreacyjno-sportową (np. festyn, turniej).",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Edukacja zdrowotna",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "IV.1.1",
+              "label": "1)",
+              "text": "wyjaśnia, co oznacza odpowiedzialność za zdrowie własne i innych ludzi;",
+              "items": []
+            },
+            {
+              "code": "IV.1.2",
+              "label": "2)",
+              "text": "wyjaśnia zależności między odżywianiem i nawadnianiem a wysiłkiem fizycznym i rodzajem pracy zawodowej;",
+              "items": []
+            },
+            {
+              "code": "IV.1.3",
+              "label": "3)",
+              "text": "wyjaśnia, gdzie szukać wiarygodnych informacji dotyczących zdrowia oraz dokonuje krytycznej analizy informacji medialnych w tym zakresie (trendy, mody, diety, wzorce żywieniowe);",
+              "items": []
+            },
+            {
+              "code": "IV.1.4",
+              "label": "4)",
+              "text": "wymienia choroby cywilizacyjne uwarunkowane niedostatkiem ruchu, nieodpowiednim odżywianiem, w szczególności choroby układu krążenia, układu ruchu i otyłość, oraz omawia sposoby zapobiegania im;",
+              "items": []
+            },
+            {
+              "code": "IV.1.5",
+              "label": "5)",
+              "text": "wyjaśnia relacje między sportem profesjonalnym i sportem dla wszystkich a zdrowiem, w tym omawia problem dopingu;",
+              "items": []
+            },
+            {
+              "code": "IV.1.6",
+              "label": "6)",
+              "text": "wyjaśnia, dlaczego zdrowie jest wartością dla człowieka i zasobem dla społeczeństwa oraz na czym polega dbałość o zdrowie w różnych okresach życia;",
+              "items": []
+            },
+            {
+              "code": "IV.1.7",
+              "label": "7)",
+              "text": "omawia zasady racjonalnego gospodarowania czasem i dostosowania formy aktywnego wypoczynku do rodzaju pracy zawodowej i okresu życia;",
+              "items": []
+            },
+            {
+              "code": "IV.1.8",
+              "label": "8)",
+              "text": "wyjaśnia, na czym polega samobadanie i samokontrola zdrowia oraz dlaczego należy poddawać się badaniom profilaktycznym w okresie całego życia;",
+              "items": []
+            },
+            {
+              "code": "IV.1.9",
+              "label": "9)",
+              "text": "omawia przyczyny i skutki stereotypów i stygmatyzacji osób z niepełnosprawnością, chorych psychicznie i dyskryminowanych;",
+              "items": []
+            },
+            {
+              "code": "IV.1.10",
+              "label": "10)",
+              "text": "omawia szkody zdrowotne i społeczne związane z paleniem tytoniu, nadużywaniem alkoholu i używaniem innych substancji psychoaktywnych; wyjaśnia, dlaczego i w jaki sposób należy opierać się presji oraz namowom do używania substancji psychoaktywnych i innych zachowań ryzykownych.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "IV.2.1",
+              "label": "1)",
+              "text": "opracowuje indywidualny, jednodniowy plan żywienia, z uwzględnieniem bilansu energetycznego i zgodny z planem treningu zdrowotnego;",
+              "items": []
+            },
+            {
+              "code": "IV.2.2",
+              "label": "2)",
+              "text": "opracowuje projekt dotyczący wybranych zagadnień zdrowia oraz wskazuje na sposoby pozyskania sojuszników i współuczestników projektów w szkole, domu lub w społeczności lokalnej;",
+              "items": []
+            },
+            {
+              "code": "IV.2.3",
+              "label": "3)",
+              "text": "dobiera sposoby redukowania nadmiernego stresu i radzenia sobie z nim w sposób konstruktywny;",
+              "items": []
+            },
+            {
+              "code": "IV.2.4",
+              "label": "4)",
+              "text": "opracowuje i wykonuje zestaw ćwiczeń kształtujących i kompensacyjnych w zakresie treningu funkcjonalnego, ze szczególnym uwzględnieniem profilaktyki bólów kręgosłupa oraz rodzaju pracy zawodowej.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Kompetencje społeczne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wyjaśnia, na czym polega praca nad sobą dla zwiększenia wiary w siebie, poczucia własnej wartości i umiejętności podejmowania decyzji;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyjaśnia, na czym polega konstruktywne przekazywanie i odbieranie pozytywnych i negatywnych informacji zwrotnych oraz radzenie sobie z krytyką;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "pełni rolę organizatora, zawodnika, sędziego i kibica w zawodach sportowych i imprezach rekreacyjnych; podejmuje inicjatywy indywidualne i zespołowe;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wymienia i interpretuje przykłady konstruktywnego i destrukcyjnego zachowania się kibiców sportowych;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "wskazuje związki między wartościami etyki olimpijskiej a życiem pozasportowym;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "omawia etyczne konsekwencje stosowania środków dopingujących.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Szkoła zapewnia warunki realizacji określonych w podstawie programowej w zakresie przedmiotu wychowanie fizyczne wymagań szczegółowych, które należy traktować jako wskaźniki rozwoju dyspozycji osobowych niezbędnych do realizacji celów kształcenia na danym etapie edukacji.\nWymagania szczegółowe odnoszą się do zajęć prowadzonych w następujących blokach tematycznych.\n1. Rozwój fizyczny i sprawność fizyczna.\nW tym bloku tematycznym zawarto treści związane z diagnozowaniem i interpretowaniem rozwoju fizycznego i sprawności fizycznej. Testy sprawnościowe, o których mowa w art. 28 ust. 2a ustawy z dnia 14 grudnia 2016 r. – Prawo oświatowe (Dz. U. z 2024 r. poz. 737 i 854), są przeprowadzane w okresie od lutego do kwietnia w każdej klasie. Testy sprawnościowe obejmują:\n1) bieg wahadłowy 10 razy po 5 metrów – służący pomiarowi zdolności szybkościowo-siłowo-koordynacyjnych;\n2) 20-metrowy wytrzymałościowy bieg wahadłowy wykonywany według Europejskiego Testu Sprawności Fizycznej – Eurofit, opracowanego przez Radę Europy – służący pomiarowi zdolności wytrzymałościowych w biegu;\n3) podpór leżąc przodem na przedramionach (deska) – służący pomiarowi zdolności siłowo-wytrzymałościowych całego ciała;\n4) skok w dal z miejsca – służący pomiarowi skoczności i siły.\nZwraca się uwagę na rozróżnienie pojęć diagnozowanie i ocenianie. Pomiary sprawności fizycznej nie mogą być kryterium oceny z przedmiotu wychowanie fizyczne, lecz powinny być wykorzystywane do wskazania mocnych i słabych stron sprawności fizycznej ucznia w celu planowania ich zmian w kontekście całożyciowej aktywności fizycznej.\n2. Aktywność fizyczna.\nW tym bloku tematycznym zawarto treści doskonalące indywidualne i zespołowe formy rekreacyjno-sportowe. Treści obszaru wzbogacono o nowoczesne formy ruchu, formy z innych kręgów kulturowych oraz wykorzystanie nowoczesnych technologii w celu monitorowania i planowania aktywności fizycznej. Zwraca się uwagę na konieczność wykorzystywania różnorodnych form aktywności dających uczniom możliwość dokonywania wyborów dla zdrowia, z uwzględnieniem także przyszłych ról zawodowych i rodzinnych.\n3. Bezpieczeństwo w aktywności fizycznej.\nW tym bloku tematycznym zawarto treści dotyczące działań związanych z umiejętnością określenia ryzyka dotyczącego planowania i organizacji aktywności fizycznej dla siebie i innych. W treściach zawarto zagadnienia dotyczące zasad ergonomicznej organizacji stanowiska pracy oraz udzielania pierwszej pomocy przedmedycznej w sytuacji wypadków (w tym komunikacyjnych) i urazów.\n4. Edukacja zdrowotna.\nW tym bloku tematycznym zawarto treści dotyczące zdrowia i jego diagnozowania w kontekście przeciwdziałania chorobom cywilizacyjnym i zawodowym. Łączenie treści z tego bloku z wdrażaniem kompetencji społecznych sprzyja rozwijaniu poczucia odpowiedzialności za zdrowie własne i innych ludzi, wzmacnianiu poczucia własnej wartości i wiary w swoje możliwości.\n5. Kompetencje społeczne.\nKompetencje społeczne dotyczą rozwijania w toku uczenia się zdolności kształtowania własnego rozwoju oraz autonomicznego i odpowiedzialnego uczestniczenia w życiu społecznym, z uwzględnieniem etycznego kontekstu własnego postępowania. Wychowanie fizyczne dla uczniów liceów ogólnokształcących i techników powinno być realizowane w formie zajęć klasowo-lekcyjnych i zajęć do wyboru przez ucznia, w tym: zajęć sportowych, zajęć rekreacyjno-zdrowotnych, zajęć tanecznych lub aktywnej turystyki. Wymagania szczegółowe odnoszą się do zajęć w systemie klasowo-lekcyjnym. W ramach zajęć do wyboru treści mogą wykraczać poza podstawę programową w zakresie przedmiotu wychowanie fizyczne.\nZajęcia wychowania fizycznego powinny być prowadzone w sali sportowej, w specjalnie przygotowanym pomieszczeniu zastępczym bądź na boisku szkolnym. Szczególnie zalecane są zajęcia ruchowe na zewnątrz budynku szkolnego, w środowisku naturalnym, również w okresie jesienno-zimowym. W wychowaniu fizycznym należy uwzględniać interdyscyplinarne zajęcia terenowe. W tym celu można wykorzystywać bazę rekreacyjną istniejącą na terenach leśnych. Szkoła powinna zapewnić urządzenia i sprzęt sportowy niezbędne do zdobycia przez uczniów umiejętności i wiadomości oraz kompetencji społecznych określonych w podstawie programowej w zakresie przedmiotu wychowanie fizyczne.\nRealizacja podstawy programowej w zakresie edukacji zdrowotnej powinna być dostosowana do potrzeb uczniów (po przeprowadzeniu diagnozy tych potrzeb) oraz do możliwości organizacyjnych szkoły. Warunkiem skuteczności realizacji bloku tematycznego edukacja zdrowotna jest integrowanie treści z innymi przedmiotami, w tym np. z biologią, wychowaniem do życia w rodzinie, edukacją dla bezpieczeństwa. Wymaga to współdziałania nauczycieli różnych przedmiotów, współpracy z pielęgniarką albo higienistką szkolną oraz z rodzicami. Niezbędne jest także skoordynowanie tych zajęć z programami edukacyjnymi dotyczącymi zdrowia i profilaktyki zachowań ryzykownych lub chorób, oferowanymi szkołom przez różne podmioty.\nDo realizacji treści nauczania z wychowania fizycznego należy włączać uczniów czasowo lub częściowo zwolnionych z ćwiczeń fizycznych. Dotyczy to kompetencji z zakresu wiedzy w każdym bloku tematycznym oraz wybranych kompetencji z zakresu umiejętności ze szczególnym uwzględnieniem bloku edukacja zdrowotna.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "",
+    "includesBasicScope": null
+  }
+}

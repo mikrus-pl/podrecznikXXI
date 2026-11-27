@@ -1,0 +1,1487 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "matematyka",
+  "subjectName": "Matematyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "182–196"
+  },
+  "description": "Matematyka jest nauką, która dostarcza narzędzi do poznawania środowiska i opisu zjawisk, dotyczących różnych aspektów działalności człowieka. Funkcjonowanie w konkretnych sytuacjach życiowych, rozwiązywanie typowych i nietypowych problemów, którym trzeba stawić czoła w różnych etapach życia, staje się łatwiejsze dzięki umiejętnościom kształconym przez matematykę. Podejmowanie właściwych decyzji, organizacja własnych działań czy precyzyjne porozumiewanie się często są niemożliwe bez umiejętności matematycznych. Znaczenie matematyki dla indywidualnego rozwoju jest nie do przecenienia.\nNauczanie matematyki w szkole powinno być dostosowane do konkretnego etapu rozwojowego i możliwości intelektualnych uczniów. Na I etapie edukacyjnym nauczanie matematyki powinno być organizowane w taki sposób, aby uczniowie koncentrowali się na odniesieniach do znanej sobie rzeczywistości, a stosowane pojęcia i metody powinny być powiązane z obiektami, występującymi w znanym środowisku. Uczniowie muszą mieć szansę na stosowanie kształconych umiejętności w sytuacjach konkretnych, a poszukiwanie odpowiedzi na stawiane pytania powinno pomóc im w organizowaniu własnej nauki i osiąganiu nowych możliwości działania. Ostatnie lata szkoły podstawowej to w przypadku matematyki czas na wprowadzenie takich pojęć i własności, które pozwolą na doskonalenie myślenia abstrakcyjnego, a w konsekwencji na naukę przeprowadzania rozumowań i poprawnego wnioskowania w sytuacjach nowych, a także dotyczących zagadnień złożonych i nietypowych.",
+  "generalGoals": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Sprawność rachunkowa.",
+      "text": "Sprawność rachunkowa.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Wykonywanie nieskomplikowanych obliczeń w pamięci lub pisemnie oraz wykorzystanie tych umiejętności w sytuacjach praktycznych.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Weryfikowanie i interpretowanie otrzymanych wyników oraz ocena sensowności rozwiązania.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Wykorzystanie i tworzenie informacji.",
+      "text": "Wykorzystanie i tworzenie informacji.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Odczytywanie i interpretowanie danych przedstawionych w różnej formie oraz ich przetwarzanie.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Interpretowanie i tworzenie tekstów o charakterze matematycznym oraz graficzne przedstawianie danych.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Używanie języka matematycznego do opisu rozumowania i uzyskanych wyników.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Wykorzystanie i interpretowanie reprezentacji.",
+      "text": "Wykorzystanie i interpretowanie reprezentacji.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Używanie prostych, dobrze znanych obiektów matematycznych, interpretowanie pojęć matematycznych i operowanie obiektami matematycznymi.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Dobieranie modelu matematycznego do prostej sytuacji oraz budowanie go w różnych kontekstach, także w kontekście praktycznym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": "Rozumowanie i argumentacja.",
+      "text": "Rozumowanie i argumentacja.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Przeprowadzanie prostego rozumowania, podawanie argumentów uzasadniających poprawność rozumowania, rozróżnianie dowodu od przykładu.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Dostrzeganie regularności, podobieństw oraz analogii i formułowanie wniosków na ich podstawie.",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Stosowanie strategii wynikającej z treści zadania, tworzenie strategii rozwiązania problemu, również w rozwiązaniach wieloetapowych oraz w takich, które wymagają umiejętności łączenia wiedzy z różnych działów matematyki.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.I",
+      "label": "I.",
+      "title": "Liczby naturalne w dziesiątkowym układzie pozycyjnym.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.I.1",
+          "label": "1)",
+          "text": "zapisuje i odczytuje liczby naturalne wielocyfrowe;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.I.2",
+          "label": "2)",
+          "text": "interpretuje liczby naturalne na osi liczbowej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.I.3",
+          "label": "3)",
+          "text": "porównuje liczby naturalne;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.I.4",
+          "label": "4)",
+          "text": "zaokrągla liczby naturalne;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.I.5",
+          "label": "5)",
+          "text": "liczby w zakresie do 3000 zapisane w systemie rzymskim przedstawia w systemie dziesiątkowym, a zapisane w systemie dziesiątkowym przedstawia w systemie rzymskim.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.II",
+      "label": "II.",
+      "title": "Działania na liczbach naturalnych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.II.1",
+          "label": "1)",
+          "text": "dodaje i odejmuje w pamięci liczby naturalne dwucyfrowe lub większe, liczbę jednocyfrową dodaje do dowolnej liczby naturalnej i odejmuje od dowolnej liczby naturalnej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.2",
+          "label": "2)",
+          "text": "dodaje i odejmuje liczby naturalne wielocyfrowe sposobem pisemnym i za pomocą kalkulatora;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.3",
+          "label": "3)",
+          "text": "mnoży i dzieli liczbę naturalną przez liczbę naturalną jednocyfrową, dwucyfrową lub trzycyfrową sposobem pisemnym, w pamięci (w najprostszych przykładach) i za pomocą kalkulatora (w trudniejszych przykładach);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.4",
+          "label": "4)",
+          "text": "stosuje wygodne dla siebie sposoby ułatwiające obliczenia, w tym przemienność i łączność dodawania i mnożenia oraz rozdzielność mnożenia względem dodawania;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.5",
+          "label": "5)",
+          "text": "porównuje liczby naturalne z wykorzystaniem ich różnicy lub ilorazu;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.6",
+          "label": "6)",
+          "text": "rozpoznaje liczby podzielne przez 2, 3, 4, 5, 9, 10, 100;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.7",
+          "label": "7)",
+          "text": "rozpoznaje liczbę złożoną, gdy jest ona jednocyfrowa lub dwucyfrowa, a także gdy na istnienie dzielnika właściwego wskazuje cecha podzielności;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.8",
+          "label": "8)",
+          "text": "oblicza kwadraty i sześciany liczb naturalnych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.9",
+          "label": "9)",
+          "text": "stosuje reguły dotyczące kolejności wykonywania działań;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.10",
+          "label": "10)",
+          "text": "szacuje wyniki działań;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.11",
+          "label": "11)",
+          "text": "znajduje największy wspólny dzielnik (NWD) i najmniejszą wspólną wielokrotność (NWW) dwóch liczb naturalnych co najwyżej trzycyfrowych metodą rozkładu na czynniki;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.12",
+          "label": "12)",
+          "text": "rozpoznaje wielokrotności danej liczby, kwadraty, sześciany, liczby pierwsze, liczby złożone;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.13",
+          "label": "13)",
+          "text": "odpowiada na pytania dotyczące liczebności zbiorów różnych rodzajów liczb wśród liczb z pewnego niewielkiego zakresu (np. od 1 do 200 czy od 100 do 1000), o ile liczba w odpowiedzi jest na tyle mała, że wszystkie rozważane liczby uczeń może wypisać;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.14",
+          "label": "14)",
+          "text": "rozkłada liczby naturalne na czynniki pierwsze, co najwyżej trzycyfrowe, w przypadku gdy co najwyżej jeden z tych czynników jest liczbą większą niż 10;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.II.15",
+          "label": "15)",
+          "text": "wyznacza wynik dzielenia z resztą liczby a przez liczbę b i zapisuje liczbę a w postaci a = b ∙ q + r, gdzie 0 ≤ r < b.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.III",
+      "label": "III.",
+      "title": "Liczby całkowite.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.III.1",
+          "label": "1)",
+          "text": "podaje praktyczne przykłady stosowania liczb ujemnych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.III.2",
+          "label": "2)",
+          "text": "interpretuje liczby całkowite na osi liczbowej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.III.3",
+          "label": "3)",
+          "text": "oblicza wartość bezwzględną;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.III.4",
+          "label": "4)",
+          "text": "porównuje liczby całkowite;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.III.5",
+          "label": "5)",
+          "text": "wykonuje proste rachunki pamięciowe na liczbach całkowitych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IV",
+      "label": "IV.",
+      "title": "Ułamki zwykłe i dziesiętne.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IV.1",
+          "label": "1)",
+          "text": "opisuje część danej całości za pomocą ułamka;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.2",
+          "label": "2)",
+          "text": "przedstawia ułamek jako iloraz liczb naturalnych, a iloraz liczb naturalnych jako ułamek zwykły;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.3",
+          "label": "3)",
+          "text": "skraca i rozszerza ułamki zwykłe;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.4",
+          "label": "4)",
+          "text": "sprowadza ułamki zwykłe do wspólnego mianownika;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.5",
+          "label": "5)",
+          "text": "przedstawia ułamki niewłaściwe w postaci liczby mieszanej, a liczbę mieszaną w postaci ułamka niewłaściwego;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.6",
+          "label": "6)",
+          "text": "zapisuje wyrażenia dwumianowane w postaci ułamka dziesiętnego i odwrotnie;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.7",
+          "label": "7)",
+          "text": "zaznacza ułamki zwykłe i dziesiętne na osi liczbowej oraz odczytuje ułamki zwykłe i dziesiętne zaznaczone na osi liczbowej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.8",
+          "label": "8)",
+          "text": "zapisuje ułamki dziesiętne skończone w postaci ułamków zwykłych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.9",
+          "label": "9)",
+          "text": "zamienia ułamki zwykłe o mianownikach będących dzielnikami liczb 10, 100, 1000 itd. na ułamki dziesiętne skończone dowolną metodą (przez rozszerzanie lub skracanie ułamków zwykłych, dzielenie licznika przez mianownik w pamięci, pisemnie lub za pomocą kalkulatora);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.10",
+          "label": "10)",
+          "text": "zapisuje ułamki zwykłe o mianownikach innych niż wymienione w pkt 9 w postaci rozwinięcia dziesiętnego nieskończonego, uzyskane w wyniku dzielenia licznika przez mianownik w pamięci, pisemnie lub za pomocą kalkulatora;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.11",
+          "label": "11)",
+          "text": "w sytuacjach praktycznych zaokrągla ułamki dziesiętne do co najwyżej drugiego miejsca po przecinku (zł, gr, m, cm, mm itp.);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.12",
+          "label": "12)",
+          "text": "porównuje ułamki (zwykłe i dziesiętne);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.13",
+          "label": "13)",
+          "text": "oblicza liczbę, której część jest podana (wyznacza całość, której część określono za pomocą ułamka)",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IV.14",
+          "label": "14)",
+          "text": "wyznacza liczbę, która powstaje po powiększeniu lub pomniejszeniu o pewną część innej liczby.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.V",
+      "label": "V.",
+      "title": "Działania na ułamkach zwykłych i dziesiętnych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.V.1",
+          "label": "1)",
+          "text": "dodaje, odejmuje, mnoży i dzieli ułamki zwykłe o mianownikach jedno- lub dwucyfrowych, a także liczby mieszane;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.2",
+          "label": "2)",
+          "text": "dodaje, odejmuje, mnoży i dzieli ułamki dziesiętne w pamięci (w przykładach najprostszych), pisemnie (w przypadku gdy ułamki mają razem co najwyżej 6 cyfr różnych od zera) i za pomocą kalkulatora (w przykładach trudniejszych);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.3",
+          "label": "3)",
+          "text": "porównuje ułamki z wykorzystaniem ich różnicy;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.4",
+          "label": "4)",
+          "text": "oblicza ułamek danej liczby całkowitej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.5",
+          "label": "5)",
+          "text": "oblicza kwadraty i sześciany ułamków zwykłych i dziesiętnych oraz liczb mieszanych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.6",
+          "label": "6)",
+          "text": "wykonuje działania na ułamkach dziesiętnych, używając własnych, poprawnych strategii lub za pomocą kalkulatora;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.V.7",
+          "label": "7)",
+          "text": "oblicza wartości wyrażeń arytmetycznych, wymagających stosowania działań arytmetycznych na liczbach całkowitych lub na liczbach zapisanych za pomocą ułamków zwykłych, liczb mieszanych i ułamków dziesiętnych, także wymiernych ujemnych, z uwzględnieniem reguł dotyczących kolejności wykonywania działań, o stopniu trudności nie większym niż w przykładzie:",
+          "items": [
+            {
+              "code": "kl4-6.V.7.t1",
+              "label": "–",
+              "text": ": 0,25 + 5,25 ∶ 0,05 − 7 ∙ (2,5 − 3 ) + 1,25.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VI",
+      "label": "VI.",
+      "title": "Elementy algebry.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VI.1",
+          "label": "1)",
+          "text": "korzysta z nieskomplikowanych wzorów, w których występują oznaczenia literowe, opisuje wzór słowami;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VI.2",
+          "label": "2)",
+          "text": "stosuje oznaczenia literowe nieznanych wielkości liczbowych i zapisuje proste wyrażenia algebraiczne na podstawie informacji osadzonych w kontekście praktycznym, np. zapisuje obwód trójkąta o bokach: a, a + 2, b;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VI.3",
+          "label": "3)",
+          "text": "rozwiązuje równania pierwszego stopnia z jedną niewiadomą występującą po jednej stronie równania (przez zgadywanie, dopełnianie lub wykonanie działania odwrotnego), 𝑥𝑥 − 2 np. 3 = 4.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VII",
+      "label": "VII.",
+      "title": "Proste i odcinki.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VII.1",
+          "label": "1)",
+          "text": "rozpoznaje i nazywa figury: punkt, prosta, półprosta, odcinek;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VII.2",
+          "label": "2)",
+          "text": "rozpoznaje proste, odcinki prostopadłe i równoległe;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VII.3",
+          "label": "3)",
+          "text": "rysuje pary odcinków prostopadłych i równoległych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VII.4",
+          "label": "4)",
+          "text": "mierzy odcinek z dokładnością do 1 mm;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VII.5",
+          "label": "5)",
+          "text": "znajduje odległość punktu od prostej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VIII",
+      "label": "VIII.",
+      "title": "Kąty.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VIII.1",
+          "label": "1)",
+          "text": "wskazuje w dowolnym kącie ramiona i wierzchołek;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VIII.2",
+          "label": "2)",
+          "text": "mierzy z dokładnością do 1° kąty mniejsze niż 180°;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VIII.3",
+          "label": "3)",
+          "text": "rysuje kąty mniejsze od 180°;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VIII.4",
+          "label": "4)",
+          "text": "rozpoznaje kąt prosty, ostry i rozwarty;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VIII.5",
+          "label": "5)",
+          "text": "porównuje kąty;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.VIII.6",
+          "label": "6)",
+          "text": "rozpoznaje kąty wierzchołkowe i przyległe oraz korzysta z ich własności.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IX",
+      "label": "IX.",
+      "title": "Wielokąty, koła i okręgi.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IX.1",
+          "label": "1)",
+          "text": "rozpoznaje i nazywa trójkąty ostrokątne, prostokątne, rozwartokątne, równoboczne i równoramienne;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.2",
+          "label": "2)",
+          "text": "konstruuje trójkąt o danych trzech bokach i ustala możliwość zbudowania trójkąta o zadanych bokach;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.3",
+          "label": "3)",
+          "text": "stosuje twierdzenie o sumie kątów wewnętrznych trójkąta;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.4",
+          "label": "4)",
+          "text": "rozpoznaje i nazywa: kwadrat, prostokąt, romb, równoległobok i trapez;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.5",
+          "label": "5)",
+          "text": "zna najważniejsze własności kwadratu, prostokąta, rombu, równoległoboku i trapezu, rozpoznaje figury osiowosymetryczne i wskazuje osie symetrii figur;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.6",
+          "label": "6)",
+          "text": "wskazuje na rysunku cięciwę, średnicę oraz promień koła i okręgu;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.7",
+          "label": "7)",
+          "text": "rysuje cięciwę koła i okręgu, a także, jeżeli dany jest środek okręgu, promień i średnicę;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.IX.8",
+          "label": "8)",
+          "text": "w trójkącie równoramiennym wyznacza przy danym jednym kącie: miary pozostałych kątów; oraz przy danych obwodzie i długości jednego boku – długości pozostałych boków.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.X",
+      "label": "X.",
+      "title": "Bryły.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.X.1",
+          "label": "1)",
+          "text": "rozpoznaje graniastosłupy proste, ostrosłupy, walce, stożki i kule w sytuacjach praktycznych i wskazuje te bryły wśród innych modeli brył;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.X.2",
+          "label": "2)",
+          "text": "wskazuje wśród graniastosłupów prostopadłościany i sześciany oraz uzasadnia swój wybór;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.X.3",
+          "label": "3)",
+          "text": "rozpoznaje siatki graniastosłupów prostych i ostrosłupów;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.X.4",
+          "label": "4)",
+          "text": "rysuje siatki prostopadłościanów;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.X.5",
+          "label": "5)",
+          "text": "wykorzystuje podane zależności między długościami krawędzi graniastosłupa do wyznaczania długości poszczególnych krawędzi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.XI",
+      "label": "XI.",
+      "title": "Obliczenia w geometrii.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.XI.1",
+          "label": "1)",
+          "text": "oblicza miary kątów, stosując przy tym poznane własności kątów i wielokątów;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.2",
+          "label": "2)",
+          "text": "oblicza obwód wielokąta o danych długościach boków;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.3",
+          "label": "3)",
+          "text": "oblicza pola: trójkąta, kwadratu, prostokąta, rombu, równoległoboku, trapezu, przedstawionych na rysunku oraz w sytuacjach praktycznych, w tym także dla danych wymagających zamiany jednostek;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.4",
+          "label": "4)",
+          "text": "stosuje jednostki pola: mm2, cm2, dm2, m2, km2, ar, hektar (bez zamiany jednostek w trakcie obliczeń);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.5",
+          "label": "5)",
+          "text": "oblicza pola wielokątów metodą podziału na mniejsze wielokąty lub uzupełniania do większych wielokątów jak w sytuacjach:",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.6",
+          "label": "6)",
+          "text": "oblicza objętość i pole powierzchni prostopadłościanu przy danych długościach krawędzi;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XI.7",
+          "label": "7)",
+          "text": "stosuje jednostki objętości i pojemności: cm3, dm3, m3, mililitr, litr.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.XII",
+      "label": "XII.",
+      "title": "Obliczenia praktyczne.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.XII.1",
+          "label": "1)",
+          "text": "interpretuje 100 % danej wielkości jako całość, 50 % – jako połowę, 25 % – jako jedną czwartą, 10 % – jako jedną dziesiątą, 1 % – jako jedną setną części danej wielkości liczbowej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.2",
+          "label": "2)",
+          "text": "w przypadkach osadzonych w kontekście praktycznym oblicza procent danej wielkości w stopniu trudności typu 50 %, 20 %, 10 %;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.3",
+          "label": "3)",
+          "text": "wykonuje proste obliczenia zegarowe na godzinach, minutach i sekundach;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.4",
+          "label": "4)",
+          "text": "wykonuje proste obliczenia kalendarzowe na dniach, tygodniach, miesiącach, latach;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.5",
+          "label": "5)",
+          "text": "odczytuje temperaturę (dodatnią i ujemną);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.6",
+          "label": "6)",
+          "text": "zamienia i prawidłowo stosuje jednostki długości: milimetr, centymetr, decymetr, metr, kilometr;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.7",
+          "label": "7)",
+          "text": "zamienia i prawidłowo stosuje jednostki masy: gram, dekagram, kilogram, tona;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.8",
+          "label": "8)",
+          "text": "oblicza rzeczywistą długość odcinka, gdy dana jest jego długość w skali oraz długość odcinka w skali, gdy dana jest jego rzeczywista długość;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XII.9",
+          "label": "9)",
+          "text": "w sytuacji praktycznej oblicza: drogę przy danej prędkości i czasie, prędkość przy danej drodze i czasie, czas przy danej drodze i prędkości oraz stosuje jednostki prędkości km/h i m/s.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.XIII",
+      "label": "XIII.",
+      "title": "Elementy statystyki opisowej.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.XIII.1",
+          "label": "1)",
+          "text": "gromadzi i porządkuje dane;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIII.2",
+          "label": "2)",
+          "text": "odczytuje i interpretuje dane przedstawione w tekstach, tabelach, na diagramach i na wykresach, np.: wartości z wykresu, wartość największą, najmniejszą, opisuje przedstawione w tekstach, tabelach, na diagramach i na wykresach zjawiska przez określenie przebiegu zmiany wartości danych, np. z użyciem określenia „wartości rosną”, „wartości maleją”, „wartości są takie same” („przyjmowana wartość jest stała”).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.XIV",
+      "label": "XIV.",
+      "title": "Zadania tekstowe.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.XIV.1",
+          "label": "1)",
+          "text": "czyta ze zrozumieniem tekst zawierający informacje liczbowe;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.2",
+          "label": "2)",
+          "text": "wykonuje wstępne czynności ułatwiające rozwiązanie zadania, w tym rysunek pomocniczy lub wygodne dla niego zapisanie informacji i danych z treści zadania;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.3",
+          "label": "3)",
+          "text": "dostrzega zależności między podanymi informacjami;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.4",
+          "label": "4)",
+          "text": "dzieli rozwiązanie zadania na etapy, stosując własne, poprawne, wygodne dla niego strategie rozwiązania;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.5",
+          "label": "5)",
+          "text": "do rozwiązywania zadań osadzonych w kontekście praktycznym stosuje poznaną wiedzę z zakresu arytmetyki i geometrii oraz nabyte umiejętności rachunkowe, a także własne poprawne metody;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.6",
+          "label": "6)",
+          "text": "weryfikuje wynik zadania tekstowego, oceniając sensowność rozwiązania, np. poprzez szacowanie, sprawdzanie wszystkich warunków zadania, ocenianie rzędu wielkości otrzymanego wyniku;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.XIV.7",
+          "label": "7)",
+          "text": "układa zadania i łamigłówki, rozwiązuje je; stawia nowe pytania związane z sytuacją w rozwiązanym zadaniu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.I",
+      "label": "I.",
+      "title": "Potęgi o podstawach wymiernych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.I.1",
+          "label": "1)",
+          "text": "zapisuje iloczyn jednakowych czynników w postaci potęgi o wykładniku całkowitym dodatnim;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.I.2",
+          "label": "2)",
+          "text": "mnoży i dzieli potęgi o wykładnikach całkowitych dodatnich;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.I.3",
+          "label": "3)",
+          "text": "mnoży potęgi o różnych podstawach i jednakowych wykładnikach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.I.4",
+          "label": "4)",
+          "text": "podnosi potęgę do potęgi;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.I.5",
+          "label": "5)",
+          "text": "odczytuje i zapisuje liczby w notacji wykładniczej 𝑎𝑎 ∙ 10𝑘𝑘 , gdy 1 ≤ 𝑎𝑎 < 10, k jest liczbą całkowitą.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.II",
+      "label": "II.",
+      "title": "Pierwiastki.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.II.1",
+          "label": "1)",
+          "text": "oblicza wartości pierwiastków kwadratowych i sześciennych z liczb, które są odpowiednio kwadratami lub sześcianami liczb wymiernych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.II.2",
+          "label": "2)",
+          "text": "szacuje wielkość danego pierwiastka kwadratowego lub sześciennego oraz wyrażenia arytmetycznego zawierającego pierwiastki;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.II.3",
+          "label": "3)",
+          "text": "porównuje wartość wyrażenia arytmetycznego zawierającego pierwiastki z daną liczbą wymierną oraz znajduje liczby wymierne większe lub mniejsze od takiej wartości, np. znajduje liczbę całkowitą 𝑎𝑎 taką, że: 𝑎𝑎 ≤ √137 < 𝑎𝑎 + 1;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.II.4",
+          "label": "4)",
+          "text": "oblicza pierwiastek z iloczynu i ilorazu dwóch liczb, wyłącza liczbę przed znak pierwiastka i włącza liczbę pod znak pierwiastka;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.II.5",
+          "label": "5)",
+          "text": "mnoży i dzieli pierwiastki tego samego stopnia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.III",
+      "label": "III.",
+      "title": "Tworzenie wyrażeń algebraicznych z jedną i wieloma zmiennymi.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.III.1",
+          "label": "1)",
+          "text": "zapisuje wyniki podanych działań w postaci wyrażeń algebraicznych jednej lub kilku zmiennych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.III.2",
+          "label": "2)",
+          "text": "oblicza wartości liczbowe wyrażeń algebraicznych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.III.3",
+          "label": "3)",
+          "text": "zapisuje zależności przedstawione w zadaniach w postaci wyrażeń algebraicznych jednej lub kilku zmiennych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.III.4",
+          "label": "4)",
+          "text": "zapisuje rozwiązania zadań w postaci wyrażeń algebraicznych jak w przykładzie: Bartek i Grześ zbierali kasztany. Bartek zebrał n kasztanów, Grześ zebrał 7 razy więcej. Następnie Grześ w drodze do domu zgubił 10 kasztanów, a połowę pozostałych oddał Bartkowi. Ile kasztanów ma teraz Bartek, a ile ma Grześ?",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IV",
+      "label": "IV.",
+      "title": "Przekształcanie wyrażeń algebraicznych. Sumy algebraiczne i działania na nich.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IV.1",
+          "label": "1)",
+          "text": "porządkuje jednomiany i dodaje jednomiany podobne (tzn. różniące się jedynie współczynnikiem liczbowym);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.IV.2",
+          "label": "2)",
+          "text": "dodaje i odejmuje sumy algebraiczne, redukując wyrazy podobne;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.IV.3",
+          "label": "3)",
+          "text": "mnoży sumy algebraiczne przez jednomian i dodaje wyrażenia powstałe z mnożenia sum algebraicznych przez jednomiany;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.IV.4",
+          "label": "4)",
+          "text": "mnoży dwumian przez dwumian, redukując wyrazy podobne.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.V",
+      "label": "V.",
+      "title": "Obliczenia procentowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.V.1",
+          "label": "1)",
+          "text": "przedstawia część wielkości jako procent tej wielkości;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.V.2",
+          "label": "2)",
+          "text": "oblicza liczbę a równą p procent danej liczby b;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.V.3",
+          "label": "3)",
+          "text": "oblicza, jaki procent danej liczby b stanowi liczba a;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.V.4",
+          "label": "4)",
+          "text": "oblicza liczbę b, której p procent jest równe a;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.V.5",
+          "label": "5)",
+          "text": "stosuje obliczenia procentowe do rozwiązywania problemów w kontekście praktycznym, również w przypadkach dwukrotnych podwyżek lub obniżek danej wielkości.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VI",
+      "label": "VI.",
+      "title": "Równania z jedną niewiadomą.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VI.1",
+          "label": "1)",
+          "text": "sprawdza, czy dana liczba jest rozwiązaniem równania (stopnia pierwszego, drugiego lub trzeciego) z jedną niewiadomą, np. sprawdza, które liczby całkowite niedodatnie i większe 𝑥𝑥3 𝑥𝑥2 od – 8\u0003ą rozwiązaniami równania 8 + 2 = 0;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VI.2",
+          "label": "2)",
+          "text": "rozwiązuje równania pierwszego stopnia z jedną niewiadomą metodą równań równoważnych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VI.3",
+          "label": "3)",
+          "text": "rozwiązuje równania, które po prostych przekształceniach wyrażeń algebraicznych sprowadzają się do równań pierwszego stopnia z jedną niewiadomą;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VI.4",
+          "label": "4)",
+          "text": "rozwiązuje zadania tekstowe za pomocą równań pierwszego stopnia z jedną niewiadomą, w tym także z obliczeniami procentowymi;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VI.5",
+          "label": "5)",
+          "text": "przekształca proste wzory, aby wyznaczyć zadaną wielkość we wzorach geometrycznych (np. pól figur) i fizycznych (np. dotyczących prędkości, drogi i czasu).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VII",
+      "label": "VII.",
+      "title": "Proporcjonalność prosta.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VII.1",
+          "label": "1)",
+          "text": "podaje przykłady wielkości wprost proporcjonalnych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VII.2",
+          "label": "2)",
+          "text": "wyznacza wartość przyjmowaną przez wielkość wprost proporcjonalną w przypadku konkretnej zależności proporcjonalnej, np. wartość zakupionego towaru w zależności od liczby sztuk towaru;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VII.3",
+          "label": "3)",
+          "text": "stosuje podział proporcjonalny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VIII",
+      "label": "VIII.",
+      "title": "Własności figur geometrycznych na płaszczyźnie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VIII.1",
+          "label": "1)",
+          "text": "zna i stosuje twierdzenie o równości kątów wierzchołkowych (z wykorzystaniem zależności między kątami przyległymi);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.2",
+          "label": "2)",
+          "text": "przedstawia na płaszczyźnie dwie proste w różnych położeniach względem siebie, w szczególności proste prostopadłe i proste równoległe;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.3",
+          "label": "3)",
+          "text": "korzysta z własności prostych równoległych, w szczególności stosuje równość kątów odpowiadających i naprzemianległych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.4",
+          "label": "4)",
+          "text": "zna i stosuje cechy przystawania trójkątów;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.5",
+          "label": "5)",
+          "text": "zna nierówność trójkąta AB + BC ≥ AC i wie, kiedy zachodzi równość;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.6",
+          "label": "6)",
+          "text": "wykonuje proste obliczenia geometryczne, wykorzystując sumę kątów wewnętrznych trójkąta i własności trójkątów równoramiennych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.7",
+          "label": "7)",
+          "text": "zna i stosuje w sytuacjach praktycznych twierdzenie Pitagorasa (bez twierdzenia odwrotnego);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.VIII.8",
+          "label": "8)",
+          "text": "przeprowadza dowody geometryczne nie trudniejsze niż w przykładach:",
+          "items": [
+            {
+              "code": "kl7-8.VIII.8.a",
+              "label": "a)",
+              "text": "dany jest ostrokątny trójkąt równoramienny ABC, w którym AC = BC. W tym trójkącie poprowadzono wysokość AD. Udowodnij, że kąt ACB jest dwa razy większy od kąta BAD,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.VIII.8.b",
+              "label": "b)",
+              "text": "na bokach BC i CD prostokąta ABCD zbudowano, na zewnątrz prostokąta, dwa trójkąty równoboczne BCE i CDF. Udowodnij, że AE = AF.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IX",
+      "label": "IX.",
+      "title": "Wielokąty.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IX.1",
+          "label": "1)",
+          "text": "zna pojęcie wielokąta foremnego;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.IX.2",
+          "label": "2)",
+          "text": "stosuje wzory na pole trójkąta, prostokąta, kwadratu, równoległoboku, rombu, trapezu, a także do wyznaczania długości odcinków w zadaniach nie trudniejszych niż w przykładach:",
+          "items": [
+            {
+              "code": "kl7-8.IX.2.a",
+              "label": "a)",
+              "text": "oblicz najkrótszą wysokość trójkąta prostokątnego o bokach długości: 5 cm, 12 cm i 13 cm,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.IX.2.b",
+              "label": "b)",
+              "text": "przekątne rombu ABCD mają długości AC = 8 dm i BD = 10 dm. Przekątną BD rombu przedłużono do punktu E w taki sposób, że odcinek BE jest dwa razy dłuższy od tej przekątnej. Oblicz pole trójkąta CDE. (Zadanie ma dwie odpowiedzi.)",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.X",
+      "label": "X.",
+      "title": "Oś liczbowa. Układ współrzędnych na płaszczyźnie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.X.1",
+          "label": "1)",
+          "text": "zaznacza na osi liczbowej zbiory liczb spełniających warunek taki jak 𝑥𝑥 ≥ 1,5 lub taki jak 𝑥𝑥 < − ;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.X.2",
+          "label": "2)",
+          "text": "znajduje współrzędne danych (na rysunku) punktów kratowych w układzie współrzędnych na płaszczyźnie;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.X.3",
+          "label": "3)",
+          "text": "rysuje w układzie współrzędnych na płaszczyźnie punkty kratowe o danych współrzędnych całkowitych (dowolnego znaku);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.X.4",
+          "label": "4)",
+          "text": "znajduje środek odcinka, którego końce mają dane współrzędne (całkowite lub wymierne) oraz znajduje współrzędne drugiego końca odcinka, gdy dany jest jeden koniec i środek;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.X.5",
+          "label": "5)",
+          "text": "oblicza długość odcinka, którego końce są danymi punktami kratowymi w układzie współrzędnych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.X.6",
+          "label": "6)",
+          "text": "dla danych punktów kratowych A i B znajduje inne punkty kratowe należące do prostej AB.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.XI",
+      "label": "XI.",
+      "title": "Geometria przestrzenna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.XI.1",
+          "label": "1)",
+          "text": "rozpoznaje graniastosłupy i ostrosłupy – w tym proste i prawidłowe;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XI.2",
+          "label": "2)",
+          "text": "oblicza objętości i pola powierzchni graniastosłupów prostych, prawidłowych i takich, które nie są prawidłowe o poziomie trudności nie większym niż w przykładowym zadaniu: Podstawą graniastosłupa prostego jest trójkąt równoramienny, którego dwa kąty mają miarę po 45°, a najdłuższy bok ma długość 6√2 dm. Jeden z boków prostokąta, który jest w tym graniastosłupie ścianą boczną o największej powierzchni, ma długość 4 dm. Oblicz objętość i pole powierzchni całkowitej tego graniastosłupa.",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XI.3",
+          "label": "3)",
+          "text": "oblicza objętości ostrosłupów i pola powierzchni ostrosłupów prawidłowych, i takich, które nie są prawidłowe w zadaniach nie trudniejszych niż w przykładzie: Prostokąt ABCD jest podstawą ostrosłupa ABCDS, punkt M jest środkiem krawędzi AD, odcinek MS jest wysokością ostrosłupa. Dane są następujące długości krawędzi: AD = 10 cm, AS = 13 cm oraz AB = 20 cm.",
+          "items": []
+        }
+      ],
+      "notes": "Oblicz objętość ostrosłupa."
+    },
+    {
+      "code": "kl7-8.XII",
+      "label": "XII.",
+      "title": "Wprowadzenie do kombinatoryki i rachunku prawdopodobieństwa.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.XII.1",
+          "label": "1)",
+          "text": "wyznacza zbiory obiektów, analizuje i oblicza, ile jest obiektów, mających daną własność, w przypadkach niewymagających stosowania reguł mnożenia i dodawania;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XII.2",
+          "label": "2)",
+          "text": "przeprowadza proste doświadczenia losowe, polegające na rzucie monetą, rzucie sześcienną kostką do gry, rzucie kostką wielościenną lub losowaniu kuli spośród zestawu kul, analizuje je i oblicza prawdopodobieństwa zdarzeń w doświadczeniach losowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.XIII",
+      "label": "XIII.",
+      "title": "Odczytywanie danych i elementy statystyki opisowej.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.XIII.1",
+          "label": "1)",
+          "text": "interpretuje dane przedstawione za pomocą tabel, diagramów słupkowych i kołowych, wykresów, w tym także wykresów w układzie współrzędnych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XIII.2",
+          "label": "2)",
+          "text": "tworzy diagramy słupkowe i kołowe oraz wykresy liniowe na podstawie zebranych przez siebie danych lub danych pochodzących z różnych źródeł;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XIII.3",
+          "label": "3)",
+          "text": "oblicza średnią arytmetyczną kilku liczb.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.XIV",
+      "label": "XIV.",
+      "title": "Długość okręgu i pole koła.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.XIV.1",
+          "label": "1)",
+          "text": "oblicza długość okręgu o danym promieniu lub danej średnicy;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XIV.2",
+          "label": "2)",
+          "text": "oblicza promień lub średnicę okręgu o danej długości okręgu;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XIV.3",
+          "label": "3)",
+          "text": "oblicza pole koła o danym promieniu lub danej średnicy;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XIV.4",
+          "label": "4)",
+          "text": "oblicza promień lub średnicę koła o danym polu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.XV",
+      "label": "XV.",
+      "title": "Symetrie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.XV.1",
+          "label": "1)",
+          "text": "rozpoznaje symetralną odcinka i dwusieczną kąta;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XV.2",
+          "label": "2)",
+          "text": "zna i stosuje w zadaniach podstawowe własności symetralnej odcinka i dwusiecznej kąta jak w przykładzie: Wierzchołek C rombu ABCD leży na symetralnych boków AB i AD. Oblicz miary kątów tego rombu;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XV.3",
+          "label": "3)",
+          "text": "rozpoznaje figury osiowosymetryczne i wskazuje ich osie symetrii oraz uzupełnia figurę do figury osiowosymetrycznej przy danych: osi symetrii figury i części figury;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.XV.4",
+          "label": "4)",
+          "text": "rozpoznaje figury środkowosymetryczne i wskazuje ich środki symetrii.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Dział XV podstawy programowej w zakresie przedmiotu matematyka dla klas VII i VIII może zostać zrealizowany po egzaminie ósmoklasisty.\nW klasach IV–VI, kiedy nauka matematyki odbywa się przede wszystkim na konkretnych obiektach, należy zadbać o pracę na przykładach, bez wprowadzania nadmiaru pojęć abstrakcyjnych. Dużą pomocą dla ucznia jest możliwość eksperymentowania z liczbami, rozwiązywania zagadek logicznych i logiczno-matematycznych, a także ćwiczenia polegające na pracy lub zabawie z różnymi figurami lub bryłami w geometrii. W szczególności, rozwiązywanie równań przez zgadywanie powinno być w klasach IV–VI traktowane jako poprawna metoda.\nW klasach IV–VI należy dbać o precyzję wypowiedzi, ale trzeba pamiętać o tym, aby unikać sytuacji, w której uczeń zostaje uznany za nieuzdolnionego matematycznie, gdy nie potrafi wyrazić poprawnego rozwiązania w sposób odpowiednio formalny, zgodnie z oczekiwaniami nauczyciela. Umiejętność posługiwania się takimi pojęciami matematycznymi jak: kąt, długość, pole, suma algebraiczna jest o wiele bardziej istotna niż zapamiętanie formalnej definicji. W nauczaniu matematyki ważne jest, aby uczeń zrozumiał sens reguł formalnych.\n1. Nauczanie wielopoziomowe.\nMyślenie abstrakcyjne kształtuje się w wieku 11–15 lat, ale u wielu dzieci w różnym tempie, i nie musi to oznaczać większych bądź mniejszych zdolności matematycznych. Z uwagi na różną szybkość rozwoju myślenia uczniów klas VII i VIII, a także częściowo klasy VI, można rozważyć wprowadzenie nauczania matematyki w grupach międzyoddziałowych na różnych poziomach, podobnie jak to jest praktykowane w nauczaniu języków obcych nowożytnych. Grupy międzyoddziałowe realizowałyby różne partie materiału w tempie dostosowanym do możliwości uczniów, przy zachowaniu realizacji podstawy programowej w zakresie przedmiotu matematyka. Takie podejście nie powinno dzielić uczniów na lepszych lub gorszych, ale ma umożliwić uczniom, u których myślenie abstrakcyjne rozwija się wolniej, płynne przejście do etapu myślenia abstrakcyjnego. Uczniom, u których to myślenie rozwinęło się szybciej, należy proponować zadania trudniejsze i pozwalające na głębszą analizę zagadnień, aby właściwie stymulować ich rozwój.\n2. Sprawność rachunkowa.\nUmiejętność wykonywania działań w pamięci, poza ćwiczeniem pamięci i koncentracji, rozwija i wspomaga zdolność przeprowadzania rozumowania. Pożądaną umiejętnością u ucznia jest, aby mając do obliczenia 23 + 49 + 77, zauważył, że 23 + 77 = 100, a więc ostateczny wynik sumy jest równy 149.\nWykonywanie działań pisemnie jest wstępem do bardziej zaawansowanych zagadnień. Dodawanie, odejmowanie i mnożenie pisemne przygotowuje do dodawania, odejmowania i mnożenia sum algebraicznych. Dzielenie pisemne przygotowuje do dzielenia wielomianu przez wielomian. Niemniej, wykonywanie działań pisemnych nie powinno prowadzić do uciążliwych rachunków.\n3. Ułamki zwykłe.\nUczeń powinien dobrze poznać i stosować zasady dodawania i odejmowania, mnożenia i dzielenia, oraz rozszerzania i skracania ułamków zwykłych. Aby dobrze opanować podstawowe działania na ułamkach, umiejętność tę należy systematycznie utrwalać na II. etapie nauczania.\n4. Kalkulatory.\nUczeń powinien umieć korzystać z nowoczesnych metod wykonywania obliczeń, w tym za pomocą kalkulatora.\nUczeń powinien zapoznać się z ograniczeniami (niektórych) kalkulatorów, mianowicie obliczenie pierwiastka z liczby całkowitej i podniesienie go do kwadratu niekoniecznie prowadzi do wyjściowej liczby, ze względu na błąd zaokrąglenia. Z tego samego powodu obliczenie rozwinięcia dziesiętnego za pomocą kalkulatora a następnie pomnożenie na kalkulatorze przez mianownik, niekoniecznie musi prowadzić do liczby całkowitej równej licznikowi. Inną sprawą jest znajdowanie rozwinięć okresowych za pomocą kalkulatora: jeśli kalkulator wypisuje rozwinięcie dziesiętne ułamka jako np. 0,463417171, to uczeń powinien wiedzieć, że może to oznaczać zarówno 0,46341(71), jak i 0,463(417171), a nawet 0,4634171(70); naturalnie istnieją jeszcze inne możliwości.\n5. Zadania na dowodzenie.\nZadania na dowodzenie stanowią ważny element wykształcenia matematycznego. Uczeń powinien dowiedzieć się, że w twierdzeniach zaczynających się od słów „wykaż, że dla każdego…” podawanie wielu przykładów nie jest dowodem, a podanie jednego kontrprzykładu świadczy o tym, że stwierdzenie nie jest prawdziwe. Nie oznacza to, że uczeń nie powinien szukać przykładów bądź kontrprzykładów. Często takie poszukiwanie i sprawdzanie prawdziwości tezy dla konkretnych przypadków pozwala uczniowi zrozumieć postawiony problem, a następnie podać ogólne rozumowanie.\nW szkole podstawowej zadania na dowodzenie powinny być proste (w przypadku zdolnych uczniów można rozszerzyć stopień trudności). Oznacza to, że np. do dowodu zadania z geometrii powinno wystarczyć obliczanie kątów (z wykorzystaniem równości kątów wierzchołkowych, odpowiadających i naprzemianległych, twierdzenia o sumie kątów trójkąta oraz twierdzenia o kątach przy podstawie trójkąta równoramiennego), użycie cech przystawania trójkątów do uzasadnienia przystawania jednej dostrzeżonej pary trójkątów przystających oraz wyciągnięcie wniosków z tej własności.\n6. Statystyka.\nSzczególną rolę w kształceniu matematycznym odgrywają zadania ze statystyki. Z jednej strony odczytywanie i prezentowanie danych wiąże matematykę z życiem codziennym i otwiera cały wachlarz zastosowań praktycznych, zatem wskazane jest, aby znaczna część zadań dotyczyła danych rzeczywistych wraz z podaniem ich weryfikowalnego źródła.\nZ drugiej strony, np. operowanie wykresami zależności pozwala na intuicyjne opanowanie trudnych i abstrakcyjnych pojęć takich jak funkcja, monotoniczność, ekstrema, przy użyciu minimalnej wiedzy matematycznej (nie należy wprowadzać tych pojęć w szkole podstawowej). Stanowi to wstęp do wprowadzenia tych pojęć w szkole ponadpodstawowej.\nWarto przy tym dodać, że operowanie na danych rzeczywistych wiąże się ze sporą złożonością rachunkową. Uczniowie powinni być nauczeni, jak efektywnie wspomagać się sprzętem elektronicznym (kalkulator, komputer) przy rozwiązywaniu zadań ze statystyki.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "166 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych. Przykładowe zadania z rysunkami: zdanie „Oblicz objętość ostrosłupa.” (po rysunku) trafiło do notes sekcji kl7-8.XI; rysunki i indeksy górne/dolne (np. cm2 zamiast cm²) nie są odtwarzane."
+  }
+}

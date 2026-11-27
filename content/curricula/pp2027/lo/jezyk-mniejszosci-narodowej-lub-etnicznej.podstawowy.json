@@ -1,0 +1,714 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+  "subjectName": "Język mniejszości narodowej lub etnicznej",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-mniejszosci",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_mniejszosci_narodowej_lub_etnicznej.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Efektywne posługiwanie się językiem mniejszości w typowych sytuacjach komunikacyjnych",
+      "text": "Efektywne posługiwanie się językiem mniejszości w typowych sytuacjach komunikacyjnych."
+    },
+    {
+      "code": "2",
+      "title": "Rozumienie, interpretowanie i analiza tekstów kultury z uwzględnieniem kontekstów historycznych, społecznych i kulturowych",
+      "text": "Rozumienie, interpretowanie i analiza tekstów kultury z uwzględnieniem kontekstów historycznych, społecznych i kulturowych."
+    },
+    {
+      "code": "3",
+      "title": "Tworzenie wypowiedzi ustnych, pisemnych i multimedialnych w języku mniejszości, z wykorzystaniem narzędzi cyfrowych oraz współczesnych form komunikacji",
+      "text": "Tworzenie wypowiedzi ustnych, pisemnych i multimedialnych w języku mniejszości, z wykorzystaniem narzędzi cyfrowych oraz współczesnych form komunikacji."
+    },
+    {
+      "code": "4",
+      "title": "Pogłębianie wiedzy o historii, geografii, kulturze i dziedzictwie mniejszości oraz rozumienie ich znaczenia dla współczesności",
+      "text": "Pogłębianie wiedzy o historii, geografii, kulturze i dziedzictwie mniejszości oraz rozumienie ich znaczenia dla współczesności."
+    },
+    {
+      "code": "5",
+      "title": "Kształtowanie postawy otwartości i szacunku wobec różnorodności kulturowej oraz świadome funkcjonowanie w świecie wielokulturowym",
+      "text": "Kształtowanie postawy otwartości i szacunku wobec różnorodności kulturowej oraz świadome funkcjonowanie w świecie wielokulturowym."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie krytycznego myślenia przez ocenę różnorodnych źródeł informacji, identyfikowanie stereotypów, uprzedzeń i manipulacji oraz formułowanie własnych opinii",
+      "text": "Rozwijanie krytycznego myślenia przez ocenę różnorodnych źródeł informacji, identyfikowanie stereotypów, uprzedzeń i manipulacji oraz formułowanie własnych opinii."
+    },
+    {
+      "code": "7",
+      "title": "Wzmacnianie sprawczości przez podejmowanie działań sprzyjających podtrzymywaniu języka oraz kultury mniejszości",
+      "text": "Wzmacnianie sprawczości przez podejmowanie działań sprzyjających podtrzymywaniu języka oraz kultury mniejszości."
+    },
+    {
+      "code": "8",
+      "title": "Świadome odbieranie kultury mniejszości oraz rozwijanie wrażliwości estetycznej",
+      "text": "Świadome odbieranie kultury mniejszości oraz rozwijanie wrażliwości estetycznej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Tożsamość, przynależność i język mniejszości",
+      "intro": "Pytanie wiodące: Jaką wartość widzę w przynależności do wspólnoty i w języku ojczystym swoim lub moich przodków?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykorzystuje środki językowe do przedstawiania siebie, rodziny i swojego środowiska",
+          "items": [
+            {
+              "code": "I.1.t1",
+              "label": "–",
+              "text": "rok bazowy;"
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "uczestniczy w sytuacjach komunikacyjnych związanych z codziennym życiem – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "tworzy wypowiedzi dotyczące własnej tożsamości językowej i kulturowej;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "opisuje własne doświadczenia i opinie dotyczące przynależności kulturowej;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykorzystuje język mniejszości w sytuacjach związanych z życiem codziennym i społecznym;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "omawia specyfikę sposobów funkcjonowania języka mniejszości w rodzinie, szkole i środowisku lokalnym."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Język mniejszości: historia, status i perspektywy rozwoju",
+      "intro": "Pytanie wiodące: Jak mogę wpłynąć na rozwój języka ojczystego swojego lub moich przodków?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wykorzystuje podstawowe słownictwo związane z historią i statusem języka mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "omawia rolę szkoły i rodziny w przekazywaniu języka jako wartości istotnej dla zachowania tożsamości i ciągłości kulturowej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "omawia znaczenie wybranych wydarzeń historycznych związanych z funkcjonowaniem języka mniejszości;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wykorzystuje różnorodne źródła informacji do przedstawienia historii i rozwoju języka mniejszości;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "tworzy wypowiedzi dotyczące znaczenia ochrony języka i dziedzictwa kulturowego wspólnoty mniejszości;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "argumentuje potrzebę działań wspierających podtrzymywanie i rozwój języka mniejszości we współczesnym społeczeństwie."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Mniejszości w społeczeństwie i kulturze współczesnej",
+      "intro": "Pytanie wiodące: Jak bycie przedstawicielem mniejszości wpływa na moje funkcjonowanie w społeczeństwie i kulturze?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "analizuje normy społeczne i zasady współpracy w społeczeństwie wielokulturowym, odwołując się do doświadczeń mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "przedstawia wybrane elementy życia codziennego swojej wspólnoty kulturowej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "interpretuje teksty literackie i publicystyczne podejmujące problematykę społeczną i kulturową mniejszości;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "porównuje różne wizje człowieka i społeczeństwa obecne w tekstach kultury;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "uzasadnia własne stanowisko w odniesieniu do problemów świata współczesnego, odwołując się do doświadczeń i dziedzictwa mniejszości;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "tworzy spójne wypowiedzi dotyczące relacji między jednostką, kulturą i społeczeństwem."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Historia mniejszości: pamięć, narracja i doświadczenie zbiorowe",
+      "intro": "Pytanie wiodące: Jak znajomość historii mniejszości, której jestem członkiem, wpływa na moją tożsamość i poczucie przynależności do wspólnoty?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "przedstawia wybrane wydarzenia i postacie związane z historią mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "tworzy wypowiedzi dotyczące pamięci rodzinnej i lokalnej, odwołując się do doświadczeń oraz dziedzictwa kulturowego mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje teksty literackie, historyczne i wspomnieniowe odnoszące się do doświadczeń mniejszości;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia wpływ wydarzeń historycznych na tożsamość wspólnoty;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "omawia sposoby przedstawiania pamięci zbiorowej w kulturze i literaturze;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "wykorzystuje konteksty historyczne w interpretacji tekstów kultury."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Dziedzictwo kulturowe mniejszości",
+      "intro": "Pytanie wiodące: Jak mogę wspierać zachowanie dziedzictwa kulturowego mojej wspólnoty?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozpoznaje wybrane elementy dziedzictwa kulturowego mniejszości i wyjaśnia ich znaczenie dla wspólnoty – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "opisuje tradycje, święta i zwyczaje charakterystyczne dla wspólnoty – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "interpretuje różnorodne teksty kultury charakterystyczne dla swojej mniejszości, uwzględniając ich kontekst historyczny i społeczny;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "charakteryzuje kluczowe zjawiska oraz postacie związane z dziedzictwem kulturowym mniejszości i ocenia ich znaczenie dla tożsamości kulturowej;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "prezentuje zagadnienia związane z kulturą i tradycją mniejszości;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "analizuje podobieństwa i różnice między kulturami."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Literatura mniejszości – tekst, kontekst i związki z kulturami sąsiednimi",
+      "intro": "Pytanie wiodące: W jaki sposób literatura mniejszości odzwierciedla moją tożsamość kulturową?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "omawia wybrane teksty literackie – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wyjaśnia związki tekstu literackiego z kulturą i tradycją mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "formułuje własne opinie i wnioski, uzasadniając je na podstawie analizowanego materiału literackiego – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "omawia dzieła literackie w kontekście historycznym, społecznym i kulturowym, dostrzegając wpływ kontekstów na treść i formę dzieł;"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "wyjaśnia związki między literaturą a innymi dziedzinami kultury (np. muzyką, teatrem, sztukami wizualnymi);"
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "interpretuje główne motywy wybranych utworów literackich, odnosząc się do współczesności;"
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "analizuje rolę literatury w zachowaniu i przekazywaniu dziedzictwa kulturowego oraz w budowaniu tożsamości."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Sztuka mniejszości jako forma ekspresji tożsamościowej, kulturowej i językowej",
+      "intro": "Pytanie wiodące: W jaki sposób sztuka kształtuje tożsamość moją i mojej wspólnoty w przestrzeni publicznej?\nUczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "rozpoznaje wybrane dzieła i formy sztuki związane z kulturą mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "tworzy prostą wypowiedź dotyczącą sztuki lub kultury mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "recytuje fragment tekstu literackiego – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "rozpoznaje kluczowe motywy, symbole, barwy i elementy zdobnicze charakterystyczne dla sztuki swojego regionu lub swojej mniejszości narodowej lub etnicznej;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "opisuje emocje i wrażenia związane z odbiorem sztuki;"
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "omawia wybranych artystów danej mniejszości z różnych dziedzin sztuki;"
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "opisuje treść i nastrój wybranych dzieł twórców mniejszościowych."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Media, technologie cyfrowe i komunikacja międzykulturowa",
+      "intro": "Pytanie wiodące: W jaki sposób mogę mądrze i etycznie korzystać z informacji medialnych i technologii cyfrowych, aby rozwijać własną tożsamość i lepiej rozumieć innych? Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wyszukuje podstawowe informacje dotyczące kultury i języka mniejszości, korzystając z przekazów medialnych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "odróżnia w źródłach, z których korzysta, fakty od opinii – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "korzysta z narzędzi cyfrowych do nauki języka – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "weryfikuje rzetelność i wiarygodność informacji zawartych w mediach;"
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "analizuje wybrane, różnorodne przekazy medialne w języku mniejszości;"
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "tworzy krótkie formy użytkowe i medialne, w tym do mediów społecznościowych, także z wykorzystaniem technologii cyfrowych;"
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "ocenia znaczenie technologii w ochronie dziedzictwa kulturowego;"
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "stosuje zasady bezpiecznego, etycznego i odpowiedzialnego korzystania z narzędzi sztucznej inteligencji w nauce języka mniejszości."
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Współczesny świat – wyzwania regionalne i globalne z perspektywy mniejszości",
+      "intro": "Pytanie wiodące: W jaki sposób współczesne wyzwania regionalne i globalne wpływają na moją tożsamość, język i kulturę?\nUczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "rozpoznaje problemy mniejszości we współczesnym świecie – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "proponuje proste działania wspierające współpracę i odpowiedzialność społeczną – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "opisuje wybrane problemy współczesnego świata;"
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wyraża poglądy i opinie na tematy społeczne i kulturowe;"
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "analizuje procesy asymilacyjne oraz integracyjne;"
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "wykazuje postawę otwartości i szacunku wobec różnorodności kulturowej."
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Natura i środowisko jako element tożsamości narodowej lub etnicznej",
+      "intro": "Pytanie wiodące: W jaki sposób natura i środowisko kształtują oraz wyrażają moją tożsamość narodową lub etniczną?\nUczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "opisuje elementy przyrody i środowiska lokalnego danej mniejszości – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "stosuje słownictwo związane z ekologią i ochroną przyrody – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "wyjaśnia znaczenie natury i środowiska w kształtowaniu tożsamości narodowej lub etnicznej;"
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "uzasadnia potrzebę ochrony środowiska jako elementu dziedzictwa kulturowego i narodowego lub etnicznego;"
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "interpretuje symbole przyrodnicze obecne w literaturze i w innych tekstach kultury mniejszości;"
+        },
+        {
+          "code": "X.6",
+          "label": "6)",
+          "text": "wskazuje przykłady elementów środowiska naturalnego stanowiących część dziedzictwa narodowego lub etnicznego;"
+        },
+        {
+          "code": "X.7",
+          "label": "7)",
+          "text": "proponuje i uzasadnia rozwiązania związane z ochroną przyrody i dziedzictwa kulturowego."
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Uczenie się i rozwój osobisty",
+      "intro": "Pytanie wiodące: Jak moje wybory edukacyjne i rozwój osobisty wpływają na moją tożsamość i przyszłość we wspólnocie?\nUczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "rozpoznaje własne mocne strony i obszary wymagające wsparcia – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "planuje swój rozwój tożsamościowy, wskazując priorytety i zasoby;"
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wykorzystuje zasoby społeczne wspólnoty do samodzielnego poszerzania wiedzy;"
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "formułuje i argumentuje wnioski dotyczące roli edukacji w podtrzymywaniu dziedzictwa mniejszości."
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Praca, zawód i rynek pracy",
+      "intro": "Pytanie wiodące: Jak wielojęzyczność i przynależność do mniejszości mogą wpłynąć na moje funkcjonowanie na współczesnym rynku pracy?\nUczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "omawia znaczenie wielojęzyczności w życiu zawodowym – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "analizuje sytuację zawodową mniejszości w regionie i kraju z wielu perspektyw, w tym z perspektywy wielojęzyczności;"
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "przygotowuje dokumenty aplikacyjne (np. CV, list motywacyjny) w języku mniejszości;"
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "prowadzi rozmowę w symulowanych sytuacjach zawodowych, stosując etykietę językową."
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Argumentacja, ocena, opinia i debata publiczna",
+      "intro": "Pytanie wiodące: Jak mogę efektywnie i na podstawie rzetelnych źródeł formułować własne opinie i wypowiedzi argumentacyjne?\nUczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "formułuje opinię o tekście lub zjawisku kulturowym i ją uzasadnia – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "wyraża własne stanowisko w dyskusji dotyczącej spraw wspólnoty – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "analizuje argumenty oraz rozpoznaje manipulację i dezinformację w przekazach publicznych;"
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "ocenia wiarygodność źródeł, w tym źródeł wykorzystywanych w debacie publicznej;"
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "dyskutuje o problemach wspólnoty z uwzględnieniem i poszanowaniem różnych perspektyw;"
+        },
+        {
+          "code": "XIII.6",
+          "label": "6)",
+          "text": "uzasadnia przyjęte stanowisko, odwołując się do źródeł i kontekstów kulturowych;"
+        },
+        {
+          "code": "XIII.7",
+          "label": "7)",
+          "text": "tworzy wypowiedzi argumentacyjne zgodnie z określonymi wytycznymi."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka mniejszości narodowej lub etnicznej uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej dwa doświadczenia edukacyjne wybrane z klasą i nauczycielem; w roku bazowym realizuje doświadczenia oznaczone zapisem „– rok bazowy”. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "przygotowuje krótką audycję audio (np. podcast) prezentującą prosty temat związany z jego zainteresowaniami lub środowiskiem lokalnym – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "bierze udział w wydarzeniu związanym z językiem lub dziedzictwem kulturowym mniejszości narodowej lub etnicznej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie przygotowuje prosty projekt kulinarny związany z tradycyjną potrawą regionu lub wspólnoty mniejszości narodowej lub etnicznej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie przygotowuje i przeprowadza wydarzenie artystyczne upamiętniające ważne wydarzenia literackie, historyczne lub kulturowe związane ze wspólnotą mniejszości i uczestniczy w jego publicznej prezentacji;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "uczestniczy w wydarzeniu kulturalno-edukacyjnym swojej mniejszości (np. spektakl, wystawa, spotkanie autorskie, koncert, seans filmowy) i przygotowuje na jego podstawie indywidualnie lub w grupie relację z wydarzenia w języku mniejszości;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przeprowadza wywiad z członkiem rodziny lub społeczności lokalnej dotyczący języka, tradycji lub codziennego życia wspólnoty mniejszości narodowej lub etnicznej;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "pisze reportaż na wybrany przez siebie temat dotyczący spraw mniejszości;"
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "tworzy blog w języku mniejszości, publikując regularne wpisy związane z życiem swojej grupy rówieśniczej;"
+        },
+        {
+          "code": "S1.9",
+          "label": "9.",
+          "text": "opracowuje mapę językową regionu, wskazując miejsca, w których jest używany język mniejszości, oraz opisuje ich znaczenie."
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczanie języka mniejszości narodowej lub etnicznej w liceum ogólnokształcącym i technikum stanowi kluczowy etap pogłębiania świadomości językowej, kulturowej i tożsamościowej uczniów. Przedmiot pełni funkcję nie tylko edukacyjną, lecz także społeczną – wzmacnia więzi ze wspólnotą oraz poczucie przynależności. Szkoła wspiera proces budowania tożsamości, traktując język jako żywy element dziedzictwa. Kształcenie na III etapie edukacyjnym łączy rozwój językowy z kulturą, historią i współczesnymi wyzwaniami. Elastyczne podejście do nauczania, dostosowane do lokalnych warunków oraz realnych potrzeb młodzieży, pozwala uczynić przedmiot autentycznym i osadzonym w codzienności.\nSzkoła powinna zapewnić odpowiednie warunki organizacyjne i materiałowe umożliwiające skuteczną realizację przedmiotu oraz wspierać nauczycieli w prowadzeniu zajęć w sposób zaangażowany i zgodny z charakterem mniejszości, którą reprezentują uczniowie. Do kluczowych zadań szkoły należy udostępnianie materiałów dostosowanych do specyfiki języka, w tym tekstów autentycznych, zasobów bibliotecznych, cyfrowych oraz literatury, zapewnianie dostępu do internetu, sprzętu multimedialnego oraz nowoczesnych narzędzi informacyjno-komunikacyjnych. Zróżnicowany poziom znajomości języka w grupie wymaga indywidualizacji procesu kształcenia, np. pracy w mniejszych grupach dostosowanych do poziomu uczniów. Szkoła powinna systematycznie wspierać nauczycieli przez umożliwienie doskonalenia zawodowego i tworzenie warunków do wymiany dobrych praktyk.\nZadaniem nauczyciela jest budowanie motywacji do poznawania języka, literatury, historii i kultury mniejszości, tworzenie sytuacji edukacyjnych sprzyjających samodzielnemu zdobywaniu wiedzy, krytycznemu myśleniu, argumentacji oraz łączenie kształcenia językowego, literackiego i historycznego z osobistymi doświadczeniami uczniów, historią rodzinną i pamięcią lokalną. Zadaniem nauczyciela jest także kształtowanie postawy szacunku wobec własnego dziedzictwa przy jednoczesnym rozwijaniu otwartości na różnorodność kulturową.\nProces dydaktyczny opiera się na podejściu komunikacyjnym, międzykulturowym i funkcjonalnym. Język jest traktowany jako naturalne narzędzie porozumiewania się i budowania relacji. Główne założenia metodyczne to stosowanie – odpowiednio do warunków i potrzeb uczniów – projektów edukacyjnych, debat, dyskusji, działań badawczych, dramy oraz pracy zespołowej, wykorzystywanie struktur językowych w realnych sytuacjach komunikacyjnych oraz tworzenie form twórczych. Proces nauczania uwzględnia indywidualizację i spiralność przez dostosowanie tempa i metod pracy do zróżnicowanego poziomu uczniów, a treści są systematycznie powtarzane i pogłębiane na kolejnych etapach edukacji. Nauczanie języka mniejszości narodowej lub etnicznej powinno być zintegrowane z nauką innych przedmiotów, takich jak historia, geografia, muzyka, sztuki wizualne czy język polski. Metodyka nauczania powinna uwzględniać organizowanie wydarzeń szkolnych, projektów edukacyjnych służących ochronie i upowszechnianiu dziedzictwa mniejszości oraz umożliwiać prowadzenie zajęć terenowych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Przedmiot łączy rozwój kompetencji w języku ojczystym ucznia lub jego przodków z rozwijaniem tożsamości kulturowej oraz wzmacnianiem uczestnictwa w życiu grupy, do której przynależy. Założenia podstawy programowej koncentrują się na kształtowaniu postaw wobec języka opartych na umacnianiu jego wartości jako żywego narzędzia komunikacji oraz gwaranta trwania wspólnoty i zachowania przekazu międzypokoleniowego.\nOsiągnięcie tak określonych założeń odbywa się przez rozwijanie umiejętności językowych, komunikacyjnych, pogłębianie wiedzy o literaturze, kulturze i historii mniejszości oraz wspieranie świadomego funkcjonowania w świecie wielokulturowym. Istotne znaczenie mają analiza różnorodnych źródeł informacji, rozwijanie krytycznego myślenia pozwalającego rozpoznawać stereotypy, uprzedzenia i dezinformację oraz rozwijanie sprawczości uczniów.\nRok bazowy pełni funkcję utrwalającą, wprowadzającą i motywującą, odpowiadając na zróżnicowany poziom kompetencji językowych uczniów. Jego nadrzędnym celem jest stworzenie stabilnych podstaw do dalszego rozwoju językowego, literackiego i kulturowego, przy jednoczesnym wzmacnianiu poczucia sprawczości ucznia oraz jego zaangażowania w proces uczenia się.\nW zakresie rozszerzonym przedmiot pogłębia i rozwija wymienione założenia, kładąc większy nacisk na analityczne, interpretacyjne i twórcze wykorzystanie języka w kontekstach kulturowych i społecznych. Kształcenie jest ukierunkowane na osiąganie kompetencji umożliwiających formułowanie złożonych wypowiedzi oraz podejmowanie świadomej refleksji nad zjawiskami literackimi, kulturowymi i społecznymi. Szczególne znaczenie mają pogłębiona interpretacja tekstów kultury, krytyczna analiza źródeł informacji oraz samodzielne tworzenie różnorodnych form wypowiedzi, w tym o charakterze artystycznym. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

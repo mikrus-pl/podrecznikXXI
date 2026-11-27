@@ -1,0 +1,797 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-regionalny-kaszubski",
+  "subjectName": "Język regionalny – język kaszubski",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-kaszubski",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_regionalny_jezyk_kaszubski.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie wypowiedzi ustnych i pisemnych w różnych sytuacjach komunikacyjnych",
+      "text": "Rozumienie wypowiedzi ustnych i pisemnych w różnych sytuacjach komunikacyjnych."
+    },
+    {
+      "code": "2",
+      "title": "Tworzenie i przetwarzanie wypowiedzi ustnych i pisemnych, dostosowanych do sytuacji komunikacyjnej",
+      "text": "Tworzenie i przetwarzanie wypowiedzi ustnych i pisemnych, dostosowanych do sytuacji komunikacyjnej."
+    },
+    {
+      "code": "3",
+      "title": "Analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury",
+      "text": "Analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury."
+    },
+    {
+      "code": "4",
+      "title": "Poznawanie dziedzictwa kulturowego Kaszub i Pomorza",
+      "text": "Poznawanie dziedzictwa kulturowego Kaszub i Pomorza."
+    },
+    {
+      "code": "5",
+      "title": "Uczestniczenie w życiu kulturalnym Kaszub i Pomorza",
+      "text": "Uczestniczenie w życiu kulturalnym Kaszub i Pomorza."
+    },
+    {
+      "code": "6",
+      "title": "Kształtowanie postawy szacunku wobec języka i kultury Kaszubów oraz wrażliwości na różnorodność kulturową",
+      "text": "Kształtowanie postawy szacunku wobec języka i kultury Kaszubów oraz wrażliwości na różnorodność kulturową."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Rozumienie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykonuje polecenia i instrukcje przekazywane w formie ustnej lub pisemnej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wskazuje kontekst wypowiedzi (np. nadawcę, odbiorcę, formę, czas, miejsce, sytuację, uczestników) – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wyszukuje w wypowiedzi określone informacje – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wyodrębnia elementy kompozycji wypowiedzi (np. wstęp, rozwinięcie, zakończenie) – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "stosuje strategie rozumienia wypowiedzi, korzystając w razie potrzeby ze źródeł wspomagających rozumienie, np. słowników, encyklopedii, internetu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wykonuje rozbudowane polecenia i instrukcje przekazywane w formie ustnej lub pisemnej;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "odróżnia fakty od opinii nadawcy wypowiedzi;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "interpretuje główną myśl wypowiedzi;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "kategoryzuje informacje wyszukane w wypowiedzi;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "stosuje różne style czytania oraz różne tempo w zależności od celu czytania;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "dobiera strategie i źródła wspomagające rozumienie wypowiedzi, uwzględniając jej cel, formę i kontekst."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Tworzenie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "inicjuje rozmowę i reaguje na wypowiedzi rozmówcy – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyraża uczucia i opisuje emocje swoje i innych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "podtrzymuje rozmowę, wykorzystując pytania, informacje i argumenty;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "posługuje się różnymi formami wypowiedzi, w tym wypowiedzią argumentacyjną, dostosowując formę, styl i język do celu oraz odbiorcy wypowiedzi;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "przytacza i przedstawia opinie innych osób w tworzonych przez siebie wypowiedziach;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "wyraża i uzasadnia swoje opinie na dany temat;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "posługuje się językiem kaszubskim poprawnie pod względem leksykalnym, gramatycznym, stylistycznym i ortograficznym, przy czym w wypowiedziach ustnych może posługiwać się formami charakterystycznymi dla regionalnych odmian języka;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wykorzystuje narzędzia cyfrowe do komunikowania się, współpracy oraz tworzenia, udostępniania i prezentowania treści w języku kaszubskim;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "stosuje strategie planowania, tworzenia i redagowania wypowiedzi, uwzględniając jej cel, odbiorcę i sytuację komunikacyjną."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Przetwarzanie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "tworzy wypowiedzi ustne i pisemne na podstawie informacji zawartych w tekstach – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "tłumaczy wypowiedzi z języka kaszubskiego na polski – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "stosuje strategie przetwarzania tekstów – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "tworzy wypowiedzi ustne i pisemne, wykorzystując informacje z różnych tekstów kultury;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "przygotowuje wypowiedź na podstawie tekstów usłyszanych lub przeczytanych w języku polskim;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "streszcza utwory literackie, teksty popularnonaukowe i inne rodzaje tekstów;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "analizuje i interpretuje diagramy, schematy oraz inne wizualne przedstawienia treści, a następnie formułuje na ich podstawie wypowiedź ustną lub pisemną;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "przekłada treść wypowiedzi z języka kaszubskiego na polski oraz z polskiego na kaszubski."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Świadomość językowa",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "Leksyka. Uczeń:",
+          "items": [
+            {
+              "code": "IV.1.a",
+              "label": "a)",
+              "text": "posługuje się słownictwem z zakresów tematycznych: człowiek, rodzina i relacje, natura i przestrzeń, ojczyzna i tożsamość, tradycja i kultura – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.1.b",
+              "label": "b)",
+              "text": "rozpoznaje leksykalne środki stylistyczne, w tym neologizmy, zdrobnienia i zgrubienia – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.1.c",
+              "label": "c)",
+              "text": "objaśnia znaczenia wybranych kaszubskich przysłów i powiedzeń – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.1.d",
+              "label": "d)",
+              "text": "posługuje się słownictwem z zakresów tematycznych: czas i przemijanie, dobro i zło, sacrum, literatura i sztuka,"
+            },
+            {
+              "code": "IV.1.e",
+              "label": "e)",
+              "text": "posługuje się wybranymi związkami frazeologicznymi,"
+            },
+            {
+              "code": "IV.1.f",
+              "label": "f)",
+              "text": "wykorzystuje wiedzę o relacjach znaczeniowych między wyrazami (w tym wieloznaczność, synonimię i antonimię) do tworzenia i przetwarzania wypowiedzi;"
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "Gramatyka. Uczeń:",
+          "items": [
+            {
+              "code": "IV.2.a",
+              "label": "a)",
+              "text": "wymawia głoski w wyrazach zgodnie z zasadami fonetyki – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.2.b",
+              "label": "b)",
+              "text": "stosuje właściwy akcent wyrazowy i intonację zdaniową – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.2.c",
+              "label": "c)",
+              "text": "posługuje się właściwymi formami fleksyjnymi wyrazów – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.2.d",
+              "label": "d)",
+              "text": "pisze zgodnie z poznanymi regułami ortografii i interpunkcji – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.2.e",
+              "label": "e)",
+              "text": "objaśnia, jak zbudowane są słowa,"
+            },
+            {
+              "code": "IV.2.f",
+              "label": "f)",
+              "text": "buduje wypowiedzenia zgodnie z zasadami łączliwości wyrazów,"
+            },
+            {
+              "code": "IV.2.g",
+              "label": "g)",
+              "text": "stosuje zasady ortografii i interpunkcji w tworzonych przez siebie złożonych wypowiedziach;"
+            }
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "Świadomość językowa. Język w działaniu. Uczeń:",
+          "items": [
+            {
+              "code": "IV.3.a",
+              "label": "a)",
+              "text": "rozpoznaje intencję nadawcy wypowiedzi – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.3.b",
+              "label": "b)",
+              "text": "przestrzega zasad etykiety językowej, w tym stosuje odpowiednie zwroty grzecznościowe – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.3.c",
+              "label": "c)",
+              "text": "dostosowuje własną wypowiedź do celu komunikacyjnego (np. informuje, przekonuje, prosi),"
+            },
+            {
+              "code": "IV.3.d",
+              "label": "d)",
+              "text": "używa środków językowych odpowiednich do sytuacji komunikacyjnej;"
+            }
+          ]
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "Świadomość językowa. Język kaszubski a inne języki. Uczeń:",
+          "items": [
+            {
+              "code": "IV.4.a",
+              "label": "a)",
+              "text": "wskazuje podobieństwa i różnice między językami kaszubskim a polskim – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.4.b",
+              "label": "b)",
+              "text": "wyjaśnia znaczenie języka kaszubskiego jako elementu dziedzictwa kulturowego i tożsamości regionalnej – rok bazowy,",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "IV.4.c",
+              "label": "c)",
+              "text": "wskazuje miejsce języka kaszubskiego wśród języków słowiańskich i podaje argumenty za odrębnością języka kaszubskiego,"
+            },
+            {
+              "code": "IV.4.d",
+              "label": "d)",
+              "text": "rozpoznaje różnice między kaszubskim językiem literackim a gwarami języka kaszubskiego."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Odbiór i analiza tekstów literackich oraz innych tekstów kultury",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozpoznaje i wskazuje elementy świata przedstawionego w kaszubskojęzycznych utworach epickich i dramatycznych oraz podmiot liryczny, sytuację liryczną i podstawowe środki poetyckie w utworach lirycznych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wskazuje główną myśl oraz intencje nadawcy dzieła literackiego i innych tekstów kultury – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "rozróżnia teksty kultury, nazywa ich tworzywo – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "czyta teksty literackie, publicystyczne oraz użytkowe w języku kaszubskim;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "charakteryzuje elementy świata przedstawionego w kaszubskojęzycznych utworach epickich i dramatycznych oraz podmiot liryczny i sytuację liryczną, określa funkcję zastosowanych środków poetyckich w utworach lirycznych;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "analizuje informacje zawarte w dziełach literackich i innych tekstach kultury oraz interpretuje ich znaczenie;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "rozpoznaje w tekstach nawiązania intertekstualne (np. biblijne, mitologiczne, literackie) i wyjaśnia ich funkcję w budowaniu znaczenia utworu;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "analizuje warstwę językową tekstu, wskazując na funkcję użytych środków stylistycznych;"
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "identyfikuje i charakteryzuje podstawowe gatunki w obrębie rodzajów literackich;"
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "wyszukuje filmy, audycje radiowe i strony internetowe w języku kaszubskim związane tematycznie z analizowanymi zagadnieniami edukacyjnymi."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Uczestnictwo w kulturze",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "rozpoznaje i wskazuje wybrane elementy kaszubskiej kultury ludowej, wysokiej i masowej, materialnej i niematerialnej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "omawia wybrane wydarzenia i postaci z historii Kaszubów – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "opisuje walory turystyczne Kaszub i Pomorza oraz przedstawia argumenty zachęcające do poznawania regionu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "zna i stosuje zasady właściwego zachowania wobec symboli, świąt i obrzędów mniejszości narodowych i etnicznych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "charakteryzuje wybrane elementy kaszubskiej kultury ludowej, wysokiej i masowej, materialnej i niematerialnej oraz omawia ich znaczenie dla dziedzictwa kulturowego;"
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "wyjaśnia znaczenie wybranych wydarzeń i postaci z historii Kaszubów dla współczesności;"
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "opisuje geografię i przyrodę Kaszub, uwzględniając przemiany, w tym zagrożenia dla środowiska przyrodniczego;"
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "wyjaśnia rolę organizacji kaszubskich w życiu społecznym i kulturalnym regionu;"
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "wyszukuje i analizuje informacje o twórcach kultury kaszubskiej, dostępne także w przestrzeni cyfrowej;"
+        },
+        {
+          "code": "VI.10",
+          "label": "10)",
+          "text": "tworzy materiały na temat kaszubskiej kultury z wykorzystaniem narzędzi cyfrowych;"
+        },
+        {
+          "code": "VI.11",
+          "label": "11)",
+          "text": "używa języka kaszubskiego w sytuacjach pozaszkolnych oraz podczas wydarzeń ważnych dla społeczności;"
+        },
+        {
+          "code": "VI.12",
+          "label": "12)",
+          "text": "wypowiada się na temat kultury kaszubskiej, formułując pozbawione stereotypów opinie."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka regionalnego – języka kaszubskiego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje przynajmniej dwa doświadczenia edukacyjne z poniższej listy; w roku bazowym realizuje doświadczenia określone w pkt 1 i 2. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie przygotowuje szkolne przedsięwzięcie promujące kulturę, historię i tradycję Kaszub;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "uczestniczy w wydarzeniu kulturalnym realizowanym w języku kaszubskim lub dotyczącym dziedzictwa regionu (np. spektakl teatralny, projekcja filmu, spotkanie autorskie, koncert, wystawa) i przygotowuje na jego podstawie indywidualnie lub w grupie relację z wydarzenia;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie przygotowuje w języku kaszubskim prezentację multimedialną lub materiał wideo o wybranym współczesnym twórcy kaszubskim (np. pisarzu, artyście, twórcy internetowym, działaczu społecznym) i przedstawia ją na forum klasy;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie wybiera tekst literacki w języku kaszubskim i przygotowuje na jego podstawie wybraną formę twórczą (np. komiks, mem, grę planszową lub komputerową, piosenkę);"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "indywidualnie lub w grupie przygotowuje tłumaczenie współczesnego tekstu kultury (np. piosenki, prozy, wiersza lub dialogów filmowych) z dowolnego języka na język kaszubski;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przeprowadza i opisuje proste badanie (np. metodą wywiadu lub ankiety) dotyczące odbioru wybranego tekstu kultury kaszubskiej wśród różnych pokoleń (np. rówieśników, seniorów) oraz analizuje dane, interpretuje wyniki i prezentuje je w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "indywidualnie lub w grupie organizuje i przeprowadza wydarzenie sportowe lub rekreacyjne w języku kaszubskim."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Lista lektur"
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "Proza:",
+          "items": [
+            {
+              "code": "S1.G2.1",
+              "label": "1)",
+              "text": "Hieronim Derdowski, Ò panu Czôrlińsczim, co do Pùcka pò sécë jachôł – fragmenty",
+              "items": [
+                {
+                  "code": "S1.G2.1.t1",
+                  "label": "–",
+                  "text": "rok bazowy;"
+                }
+              ]
+            },
+            {
+              "code": "S1.G2.2",
+              "label": "2)",
+              "text": "Aleksander Labuda, Aniół Kaszëb z nieba – rok bazowy;",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "S1.G2.3",
+              "label": "3)",
+              "text": "Aleksander Majkowski, Żëcé i przigòdë Remùsa – całość, część I Na pùstkòwiu – rok bazowy;",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "S1.G2.4",
+              "label": "4)",
+              "text": "wybrane legendy kaszubskie – rok bazowy;",
+              "grades": [
+                1
+              ]
+            },
+            {
+              "code": "S1.G2.5",
+              "label": "5)",
+              "text": "Florian Ceynowa, Rozmòwa Pòlôcha z Kaszëbą – fragment;"
+            },
+            {
+              "code": "S1.G2.6",
+              "label": "6)",
+              "text": "Jan Drzeżdżon, Twarz Smętka – fragmenty;"
+            },
+            {
+              "code": "S1.G2.7",
+              "label": "7)",
+              "text": "Stanisław Janke, Psë;"
+            },
+            {
+              "code": "S1.G2.8",
+              "label": "8)",
+              "text": "Anna Łajming, Czterolistna koniczyna ze zbioru Czterolistna koniczyna;"
+            },
+            {
+              "code": "S1.G2.9",
+              "label": "9)",
+              "text": "Jón Natrzecy, Kaszëbògònia – fragmenty;"
+            },
+            {
+              "code": "S1.G2.10",
+              "label": "10)",
+              "text": "wybrana twórczość innych pisarzy kaszubskich."
+            },
+            {
+              "code": "S1.G2.G1",
+              "label": null,
+              "text": "Poezja:",
+              "items": [
+                {
+                  "code": "S1.G2.G1.1",
+                  "label": "1)",
+                  "text": "Tomasz Fopke, Testament pisajka – rok bazowy, oraz inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.2",
+                  "label": "2)",
+                  "text": "Jan Karnowski, Naszô mòwa – rok bazowy, oraz inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.3",
+                  "label": "3)",
+                  "text": "Aleksander Majkowski, Kaszëbskò-pòmòrskô mòwa – rok bazowy, oraz inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.4",
+                  "label": "4)",
+                  "text": "Jan Trepczyk, Do młodëch, Zemia Rodnô – rok bazowy, oraz inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.5",
+                  "label": "5)",
+                  "text": "Ida Czaja, Ballada ò apartny diôbelnicë i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.6",
+                  "label": "6)",
+                  "text": "Leon Heyke, Kaszëbskô, Mòrskô bùrza i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.7",
+                  "label": "7)",
+                  "text": "Stanisław Janke, Swójszczëzna i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.8",
+                  "label": "8)",
+                  "text": "Aleksander Labuda, Òdeckł sã Grif i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.9",
+                  "label": "9)",
+                  "text": "Jan Piepka, Miłosc, Dwiérze i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.10",
+                  "label": "10)",
+                  "text": "Bożena Szymańska-Ugowska, Móm jô dlô ce i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.11",
+                  "label": "11)",
+                  "text": "Jan Walkusz, Aùtorefleksjô i inne liryki;"
+                },
+                {
+                  "code": "S1.G2.G1.12",
+                  "label": "12)",
+                  "text": "wybrana twórczość innych poetów kaszubskich."
+                }
+              ]
+            },
+            {
+              "code": "S1.G2.G2",
+              "label": null,
+              "text": "Dramat:",
+              "items": [
+                {
+                  "code": "S1.G2.G2.1",
+                  "label": "1)",
+                  "text": "Jan Karnowski, Òtrok Swiãtowida;"
+                },
+                {
+                  "code": "S1.G2.G2.2",
+                  "label": "2)",
+                  "text": "wybrana twórczość innych dramatopisarzy kaszubskich."
+                }
+              ]
+            },
+            {
+              "code": "S1.G2.G3",
+              "label": null,
+              "text": "Inne:",
+              "items": [
+                {
+                  "code": "S1.G2.G3.1",
+                  "label": "1)",
+                  "text": "tłumaczenia literatury polskiej i światowej na język kaszubski (wybrane utwory lub ich fragmenty);"
+                },
+                {
+                  "code": "S1.G2.G3.2",
+                  "label": "2)",
+                  "text": "wybrane słuchowisko, przedstawienie teatralne lub film."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauka języka regionalnego – języka kaszubskiego w ramach obowiązkowych zajęć edukacyjnych w roku bazowym, w zakresie podstawowym i rozszerzonym odbywa się w klasie i poza szkołą. Jej integralną częścią są wycieczki przedmiotowe do miejsc związanych z kulturą i historią kaszubską, takich jak muzea, wystawy, miejsca pamięci, a także udział w wydarzeniach kulturalnych, wyjazdy związane z poznawaniem środowiska geograficznego i przyrodniczego Kaszub i Pomorza, warsztaty, spotkania z ciekawymi ludźmi czy projekty edukacyjne.\nRozwijanie kompetencji fundamentalnych i przekrojowych odbywa się przez łączenie nauki języka z działaniami kulturalnymi. Szczególny nacisk jest położony na umiejętność użycia języka kaszubskiego w sytuacjach komunikacyjnych, świadome uczestnictwo w kulturze regionu, a także okazywanie szacunku wobec dziedzictwa Kaszub i Pomorza oraz innych społeczności. Rozwijanie sprawczości odbywa się przez zadania wymagające samodzielności, pracy projektowej oraz praktycznych działań kulturowych, w tym doświadczeń edukacyjnych. Dzięki temu uczniowie zdobywają wiedzę i umiejętności językowe, a także rozwijają odpowiedzialność za własne działania, co przygotowuje ich do dorosłego życia.\nZadaniem szkoły jest zapewnienie uczniom i nauczycielom optymalnych warunków pozwalających na zrealizowanie wymagań szczegółowych wskazanych w podstawie programowej oraz przeprowadzenie doświadczeń edukacyjnych, w tym umożliwienie realizacji zajęć w instytucjach związanych z językiem i kulturą kaszubską. Zapewnienie skuteczności planowanych działań wymaga dostępu do obowiązujących lektur, podręczników, słowników, map, czasopism i gier edukacyjnych oraz materiałów i pomocy dydaktycznych.\nW procesie nauczania języka kaszubskiego ważne jest uczenie się z wykorzystaniem narzędzi cyfrowych i zasobów edukacyjnych dostępnych w internecie. Językiem stosowanym podczas nauki jest język kaszubski. Nauczyciel, odpowiednio do zaawansowania grupy uczniów, wyjaśnia zadania, formułuje polecenia i reaguje w języku kaszubskim na sytuacje w klasie. Język kaszubski jest narzędziem autentycznej komunikacji podczas zajęć, wspiera umiejętność rozumienia ze słuchu i opanowanie struktur językowych. Nauczyciel przygotowuje uczniów do stosowania różnych sposobów uczenia się języka kaszubskiego.\nTreści kształcenia językowego i kulturowego są prezentowane w spiralnej progresji, powtarzane i rozszerzane w różnych kontekstach i formach, aby zapewnić uczniom nowe możliwości działań językowych. Zadania i projekty realizowane poza terenem szkoły zapewniają w szczególnym stopniu różnorodne strategie i konteksty uczenia się.\nNauczyciel języka kaszubskiego ma często do czynienia z niejednorodnymi pod względem językowym grupami, zwłaszcza w roku bazowym, co wymaga dostosowania form pracy. Możliwości zróżnicowania zadań stwarzają: praca w grupie, w parach, projekty, otwarte formy zajęć, dobór materiałów i pomocy dydaktycznych, dostosowanie poleceń do możliwości uczniów. Do realizacji wymagań szczegółowych stosowane są metody i techniki pracy na zajęciach wynikające z podejścia zadaniowego i dydaktyki postkomunikacyjnej.\nZnajomość języka kaszubskiego mierzy się przede wszystkim tym, jak dobrze uczeń rozumie ten język i jak dobrze się w nim komunikuje. Ewaluacja opiera się głównie na ocenie kształtującej, w której dużą rolę odgrywa informacja zwrotna kierowana systematycznie do uczniów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Celem nauki języka kaszubskiego w liceum ogólnokształcącym i technikum jest kształcenie umiejętności posługiwania się językiem kaszubskim w powiązaniu z budowaniem poczucia świadomości oraz tożsamości regionalnej, przygotowanie uczniów do uczestnictwa w kulturze regionu, a także wprowadzenie w świat wartości i przygotowanie do życia w świecie, w tym cyfrowym. Efektem nauki jest przygotowanie uczniów do udziału w życiu wspólnoty lokalnej, regionalnej, narodowej i wielokulturowej. Wymagania zapisano z podziałem na rok bazowy, zakres podstawowy i rozszerzony. Uczniowie po ukończeniu nauki mogą przystąpić do egzaminu maturalnego na poziomie rozszerzonym. Rok bazowy przygotowuje uczniów o różnym poziomie znajomości języka do realizacji celów zapisanych w podstawie programowej. Na kompetencjach fundamentalnych (głównie językowych) oparte są umiejętności, które uczeń rozwija w kolejnych latach nauki. W zakresie podstawowym uczniowie rozwijają kompetencje językowe, głównie komunikacyjne – w obszarze rozumienia, mówienia, czytania, pisania i przetwarzania informacji, a także kulturowe, społeczne i przekrojowe, obejmujące wiedzę, umiejętności i postawy. Ponadto w zakresie podstawowym rozwijane są, a w rozszerzonym pogłębiane kompetencje językowe, literackie i kulturowe przez analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury, kształtowana jest umiejętność krytycznego odbioru, samodzielnego tworzenia i twórczego wykorzystania języka. Uczniowie zdobywają i pogłębiają wiedzę dotyczącą dziedzictwa kulturowego z uwzględnieniem historii, geografii i przyrody Kaszub i Pomorza oraz uczestniczą w wycieczkach przedmiotowych i działaniach kulturalnych, wykazując inicjatywę i postawę szacunku wobec tradycji, zwyczajów własnych oraz innych społeczności. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

@@ -1,0 +1,1063 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-regionalny-kaszubski",
+  "subjectName": "Język regionalny – język kaszubski",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "332–343"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "Rozumienie wypowiedzi ustnych i pisemnych."
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "Tworzenie wypowiedzi ustnych i pisemnych."
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "Odbiór i interpretacja dzieł literackich oraz innych tekstów kultury."
+    },
+    {
+      "code": "4",
+      "title": null,
+      "text": "Poznawanie dziedzictwa kulturowego Kaszubów z uwzględnieniem historii, geografii i przyrody."
+    },
+    {
+      "code": "5",
+      "title": null,
+      "text": "Uczestniczenie w kulturze regionu."
+    },
+    {
+      "code": "6",
+      "title": null,
+      "text": "Kształtowanie postawy szacunku i odpowiedzialności za dziedzictwo kulturowe regionu."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.1",
+      "title": "Słuchanie wypowiedzi w języku kaszubskim.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.1.1",
+          "label": "1)",
+          "text": "reaguje na polecenia i uwagi;"
+        },
+        {
+          "code": "kl4-6.1.2",
+          "label": "2)",
+          "text": "rozpoznaje ogólny sens wypowiedzi informacyjnej i fabularnej;"
+        },
+        {
+          "code": "kl4-6.1.3",
+          "label": "3)",
+          "text": "wyodrębnia ważne informacje zawarte w tekstach użytkowych: zaproszeniu, ogłoszeniu, życzeniach, prostej instrukcji."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.2",
+      "title": "Czytanie w języku kaszubskim.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.2.1",
+          "label": "1)",
+          "text": "czyta na głos krótkie teksty literackie;"
+        },
+        {
+          "code": "kl4-6.2.2",
+          "label": "2)",
+          "text": "omawia z pomocą nauczyciela treść tekstów czytanych po cichu;"
+        },
+        {
+          "code": "kl4-6.2.3",
+          "label": "3)",
+          "text": "znajduje w tekście określone informacje;"
+        },
+        {
+          "code": "kl4-6.2.4",
+          "label": "4)",
+          "text": "rozpoznaje kompozycję tekstów literackich pisanych prozą i wierszem."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.3",
+      "title": "Tworzenie wypowiedzi ustnych w języku kaszubskim.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.3.1",
+          "label": "1)",
+          "text": "poprawnie wymawia samogłoski labializowane i miękkie spółgłoski sz, ż, cz, dż, stosuje intonację językową;"
+        },
+        {
+          "code": "kl4-6.3.2",
+          "label": "2)",
+          "text": "prowadzi dialog z zachowaniem zasad etykiety grzecznościowej: zadaje pytania, stosuje wykrzyknienia;"
+        },
+        {
+          "code": "kl4-6.3.3",
+          "label": "3)",
+          "text": "opowiada usłyszaną lub przeczytaną bajkę, legendę, historyjkę;"
+        },
+        {
+          "code": "kl4-6.3.4",
+          "label": "4)",
+          "text": "opowiada o doświadczeniach własnych i innych osób;"
+        },
+        {
+          "code": "kl4-6.3.5",
+          "label": "5)",
+          "text": "opisuje postaci, przedmioty i miejsca."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.4",
+      "title": "Tworzenie wypowiedzi pisemnych w języku kaszubskim.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.4.1",
+          "label": "1)",
+          "text": "stosuje odpowiednie znaki diakrytyczne, pisząc tekst w języku kaszubskim;"
+        },
+        {
+          "code": "kl4-6.4.2",
+          "label": "2)",
+          "text": "stosuje elementarne zasady ortografii kaszubskiej;"
+        },
+        {
+          "code": "kl4-6.4.3",
+          "label": "3)",
+          "text": "zapisuje krótkie zdania z pamięci i ze słuchu;"
+        },
+        {
+          "code": "kl4-6.4.4",
+          "label": "4)",
+          "text": "przepisuje i przekształca wypowiedź ze zmianą form gramatycznych w kategorii liczby, czasu, osoby i rodzaju;"
+        },
+        {
+          "code": "kl4-6.4.5",
+          "label": "5)",
+          "text": "tworzy teksty użytkowe: zaproszenie, ogłoszenie, życzenia, prostą instrukcję, list prywatny;"
+        },
+        {
+          "code": "kl4-6.4.6",
+          "label": "6)",
+          "text": "pisze samodzielnie opowiadanie w narracji pierwszoosobowej i trzecioosobowej związane z doświadczeniem życiowym;"
+        },
+        {
+          "code": "kl4-6.4.7",
+          "label": "7)",
+          "text": "pisze krótki opis postaci, miejsca, przedmiotu;"
+        },
+        {
+          "code": "kl4-6.4.8",
+          "label": "8)",
+          "text": "wzbogaca strukturę składniową wypowiedzi o przydawki i okoliczniki."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.5",
+      "title": "Przetwarzanie wypowiedzi ustnych i pisemnych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.5.1",
+          "label": "1)",
+          "text": "nazywa w języku kaszubskim obiekty i czynności przedstawione w materiałach wizualnych i audiowizualnych;"
+        },
+        {
+          "code": "kl4-6.5.2",
+          "label": "2)",
+          "text": "formułuje w języku polskim główną myśl tekstu po kaszubsku;"
+        },
+        {
+          "code": "kl4-6.5.3",
+          "label": "3)",
+          "text": "formułuje w języku kaszubskim główną myśl tekstu po polsku;"
+        },
+        {
+          "code": "kl4-6.5.4",
+          "label": "4)",
+          "text": "tworzy przekład intersemiotyczny;"
+        },
+        {
+          "code": "kl4-6.5.5",
+          "label": "5)",
+          "text": "dostosowuje styl wypowiedzi do różnych grup odbiorców."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.6",
+      "title": "Rozwijanie zasobu słownictwa w języku kaszubskim.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.6.1",
+          "label": "1)",
+          "text": "rozwija słownictwo i związki składniowe w powiązaniu z tematyką tekstów słuchanych i czytanych w zakresie: życia rodzinnego ucznia, życia szkolnego ucznia, życia osobistego człowieka, życia w środowisku społecznym i przyrodniczym, życia ludzi w Polsce i na świecie;"
+        },
+        {
+          "code": "kl4-6.6.2",
+          "label": "2)",
+          "text": "rozpoznaje znaczenie wyrazu w kontekście sytuacyjnym;"
+        },
+        {
+          "code": "kl4-6.6.3",
+          "label": "3)",
+          "text": "nazywa obiekty z otoczenia i czynności wykonywane oraz ilustrowane za pomocą obrazów, filmów;"
+        },
+        {
+          "code": "kl4-6.6.4",
+          "label": "4)",
+          "text": "opisuje przedmioty, osoby i miejsca z użyciem wyrazów określających;"
+        },
+        {
+          "code": "kl4-6.6.5",
+          "label": "5)",
+          "text": "rozpoznaje w wypowiedzi popularne zwroty grzecznościowe i związki frazeologiczne oraz przypisuje im znaczenie;"
+        },
+        {
+          "code": "kl4-6.6.6",
+          "label": "6)",
+          "text": "korzysta na lekcji ze słownika ortograficznego i słowników tematycznych języka kaszubskiego."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.7",
+      "title": "Rozwijanie umiejętności gramatycznych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.7.1",
+          "label": "1)",
+          "text": "rozpoznaje i wyjaśnia strukturę zdania ze względu na cel wypowiedzi;"
+        },
+        {
+          "code": "kl4-6.7.2",
+          "label": "2)",
+          "text": "identyfikuje wykonawcę czynności, o której orzeka czasownik w zdaniu pojedynczym;"
+        },
+        {
+          "code": "kl4-6.7.3",
+          "label": "3)",
+          "text": "rozróżnia związki składniowe w zdaniu pojedynczym, zadaje pytanie do wybranych składników zdania;"
+        },
+        {
+          "code": "kl4-6.7.4",
+          "label": "4)",
+          "text": "formułuje zasady pisowni na podstawie obserwacji odpowiednio zestawionych przykładów językowych;"
+        },
+        {
+          "code": "kl4-6.7.5",
+          "label": "5)",
+          "text": "rozpoznaje zdanie złożone i opisuje zależność między zdaniami składowymi;"
+        },
+        {
+          "code": "kl4-6.7.6",
+          "label": "6)",
+          "text": "stosuje poprawne formy fleksyjne rzeczowników, przymiotników i czasowników w zdaniu;"
+        },
+        {
+          "code": "kl4-6.7.7",
+          "label": "7)",
+          "text": "stosuje formy zaimków osobowych i dzierżawczych w liczbie pojedynczej oraz mnogiej;"
+        },
+        {
+          "code": "kl4-6.7.8",
+          "label": "8)",
+          "text": "przekształca zdania pojedyncze w złożone z użyciem adekwatnych spójników: i, ale, leno, abò, czej, bò, dlôte, chtërny."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.8",
+      "title": "Odbiór i interpretacja dzieł literackich i innych tekstów kultury.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.8.1",
+          "label": "1)",
+          "text": "czyta utwory literackie i inne teksty kultury;"
+        },
+        {
+          "code": "kl4-6.8.2",
+          "label": "2)",
+          "text": "rozpoznaje i charakteryzuje gatunki literackie omawiane na zajęciach i przypisuje do nich konkretne utwory;"
+        },
+        {
+          "code": "kl4-6.8.3",
+          "label": "3)",
+          "text": "identyfikuje wypowiedź jako tekst literacki, informacyjny, publicystyczny lub reklamowy;"
+        },
+        {
+          "code": "kl4-6.8.4",
+          "label": "4)",
+          "text": "wymienia elementy świata przedstawionego w prozie i obrazy poetyckie w wierszu;"
+        },
+        {
+          "code": "kl4-6.8.5",
+          "label": "5)",
+          "text": "charakteryzuje narratora i podmiot liryczny;"
+        },
+        {
+          "code": "kl4-6.8.6",
+          "label": "6)",
+          "text": "omawia problematykę i sens utworu;"
+        },
+        {
+          "code": "kl4-6.8.7",
+          "label": "7)",
+          "text": "ocenia postawy i zachowania bohaterów w kontekście wartości uniwersalnych;"
+        },
+        {
+          "code": "kl4-6.8.8",
+          "label": "8)",
+          "text": "rozpoznaje i nazywa środki stylistyczne użyte w wierszu, takie jak epitet, porównanie, metafora, a także wyjaśnia ich funkcję w budowaniu sensu wypowiedzi;"
+        },
+        {
+          "code": "kl4-6.8.9",
+          "label": "9)",
+          "text": "rozpoznaje powiedzenia i przysłowia kaszubskie oraz objaśnia ich znaczenie;"
+        },
+        {
+          "code": "kl4-6.8.10",
+          "label": "10)",
+          "text": "recytuje wybrane utwory kaszubskie w całości lub we fragmentach;"
+        },
+        {
+          "code": "kl4-6.8.11",
+          "label": "11)",
+          "text": "rozwija wrażliwość estetyczną, etyczną i kulturową."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.9",
+      "title": "Poznawanie dziedzictwa kulturowego Kaszubów z uwzględnieniem historii, geografii i przyrody.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.9.1",
+          "label": "1)",
+          "text": "opisuje historię, geografię i przyrodę najbliższej okolicy i wybranych miejsc na Kaszubach;"
+        },
+        {
+          "code": "kl4-6.9.2",
+          "label": "2)",
+          "text": "identyfikuje wybrane wydarzenia z historii Kaszubów;"
+        },
+        {
+          "code": "kl4-6.9.3",
+          "label": "3)",
+          "text": "omawia życie i działalność wybranych postaci zapisanych w dziejach Kaszubów;"
+        },
+        {
+          "code": "kl4-6.9.4",
+          "label": "4)",
+          "text": "wskazuje walory historyczne, geograficzne i przyrodnicze swojej okolicy oraz innych miejsc w kontekście czytanych tekstów i wyjazdów;"
+        },
+        {
+          "code": "kl4-6.9.5",
+          "label": "5)",
+          "text": "określa położenie wybranych miejscowości i obiektów fizjograficznych na Kaszubach oraz odnajduje je na mapie;"
+        },
+        {
+          "code": "kl4-6.9.6",
+          "label": "6)",
+          "text": "charakteryzuje wybrane obrzędy i tradycje kaszubskie;"
+        },
+        {
+          "code": "kl4-6.9.7",
+          "label": "7)",
+          "text": "rozpoznaje wybrane postaci z demonologii kaszubskiej;"
+        },
+        {
+          "code": "kl4-6.9.8",
+          "label": "8)",
+          "text": "odtwarza wybrane tańce, pieśni i zabawy kaszubskie;"
+        },
+        {
+          "code": "kl4-6.9.9",
+          "label": "9)",
+          "text": "okazuje postawę szacunku wobec dziedzictwa kulturowego Kaszubów."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.1",
+      "title": "Słuchanie wypowiedzi w języku kaszubskim.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.1.1",
+          "label": "1)",
+          "text": "wykonuje polecenia;"
+        },
+        {
+          "code": "kl7-8.1.2",
+          "label": "2)",
+          "text": "rozpoznaje temat i problematykę wypowiedzi;"
+        },
+        {
+          "code": "kl7-8.1.3",
+          "label": "3)",
+          "text": "wyodrębnia ważne informacje zawarte w tekstach użytkowych: instrukcji, reklamie, relacji udostępnianych za pomocą różnych środków przekazu;"
+        },
+        {
+          "code": "kl7-8.1.4",
+          "label": "4)",
+          "text": "określa sytuację komunikacyjną i rozumie jej wpływ na styl wypowiedzi."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.2",
+      "title": "Czytanie w języku kaszubskim.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.2.1",
+          "label": "1)",
+          "text": "czyta na głos różne rodzaje tekstów, dostosowuje sposób prezentacji do odbiorców;"
+        },
+        {
+          "code": "kl7-8.2.2",
+          "label": "2)",
+          "text": "omawia treść tekstów czytanych po cichu;"
+        },
+        {
+          "code": "kl7-8.2.3",
+          "label": "3)",
+          "text": "znajduje w tekście określone informacje, odróżnia fakty od opinii;"
+        },
+        {
+          "code": "kl7-8.2.4",
+          "label": "4)",
+          "text": "rozpoznaje kompozycję krótkich tekstów popularnonaukowych."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.3",
+      "title": "Tworzenie wypowiedzi ustnych w języku kaszubskim.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.3.1",
+          "label": "1)",
+          "text": "wypowiada się poprawnie i starannie, zachowując odpowiedni akcent i intonację;"
+        },
+        {
+          "code": "kl7-8.3.2",
+          "label": "2)",
+          "text": "prowadzi konwersację: udziela informacji, prosi o pozwolenie, odmawia, wyjaśnia swoje stanowisko, umiejętnie inicjuje i kończy rozmowę, stosuje różne strategie podtrzymania rozmowy;"
+        },
+        {
+          "code": "kl7-8.3.3",
+          "label": "3)",
+          "text": "rozmawia o tekście literackim, publicystycznym lub popularnonaukowym, wysłuchanej audycji czy wywiadzie, stosując adekwatne środki językowe;"
+        },
+        {
+          "code": "kl7-8.3.4",
+          "label": "4)",
+          "text": "wyraża swoje stanowisko w rozmowie i dyskusji;"
+        },
+        {
+          "code": "kl7-8.3.5",
+          "label": "5)",
+          "text": "prezentuje publicznie wcześniej przygotowany tekst."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.4",
+      "title": "Tworzenie wypowiedzi pisemnych w języku kaszubskim.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.4.1",
+          "label": "1)",
+          "text": "pisze z użyciem kaszubskich znaków na urządzeniach elektronicznych;"
+        },
+        {
+          "code": "kl7-8.4.2",
+          "label": "2)",
+          "text": "stosuje zasady ortografii kaszubskiej z wykorzystaniem wiedzy o budowie i odmianie wyrazu;"
+        },
+        {
+          "code": "kl7-8.4.3",
+          "label": "3)",
+          "text": "stosuje zasady związane z pisownią wielką literą, pisownią łączną i rozłączną rzeczowników, czasowników i przymiotników;"
+        },
+        {
+          "code": "kl7-8.4.4",
+          "label": "4)",
+          "text": "pisze teksty z pamięci i ze słuchu;"
+        },
+        {
+          "code": "kl7-8.4.5",
+          "label": "5)",
+          "text": "stosuje poprawne formy wyrazów odmiennych w samodzielnej wypowiedzi pisemnej;"
+        },
+        {
+          "code": "kl7-8.4.6",
+          "label": "6)",
+          "text": "tworzy notatkę z lekcji lub eksploracji terenowej;"
+        },
+        {
+          "code": "kl7-8.4.7",
+          "label": "7)",
+          "text": "pisze samodzielnie opowiadanie w narracji pierwszoosobowej i trzecioosobowej związane z doświadczeniem życiowym i lekturą szkolną;"
+        },
+        {
+          "code": "kl7-8.4.8",
+          "label": "8)",
+          "text": "redaguje opis postaci, miejsca i przedmiotu, w tym dzieła sztuki: rzeźby, obrazu, pomnika;"
+        },
+        {
+          "code": "kl7-8.4.9",
+          "label": "9)",
+          "text": "rozwija struktury składniowe wypowiedzi: informację rozszerza za pomocą określeń wyrażonych przymiotnikiem, rzeczownikiem, liczebnikiem i zaimkiem, przysłówkiem i wyrażeniem przyimkowym."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.5",
+      "title": "Przetwarzanie wypowiedzi ustnych i pisemnych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.5.1",
+          "label": "1)",
+          "text": "przekazuje w języku kaszubskim informacje przedstawione w materiałach wizualnych i audiowizualnych;"
+        },
+        {
+          "code": "kl7-8.5.2",
+          "label": "2)",
+          "text": "formułuje w języku polskim treść tekstu po kaszubsku;"
+        },
+        {
+          "code": "kl7-8.5.3",
+          "label": "3)",
+          "text": "formułuje w języku kaszubskim treść tekstu po polsku;"
+        },
+        {
+          "code": "kl7-8.5.4",
+          "label": "4)",
+          "text": "przekazuje w języku kaszubskim informacje sformułowane w języku polskim;"
+        },
+        {
+          "code": "kl7-8.5.5",
+          "label": "5)",
+          "text": "przekazuje w języku polskim informacje sformułowane w języku kaszubskim;"
+        },
+        {
+          "code": "kl7-8.5.6",
+          "label": "6)",
+          "text": "dostosowuje styl i formę wypowiedzi do różnych grup odbiorców."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.6",
+      "title": "Rozwijanie zasobu słownictwa w języku kaszubskim.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.6.1",
+          "label": "1)",
+          "text": "rozwija słownictwo i związki składniowe w powiązaniu z tematyką tekstów w zakresie: życia rodzinnego ucznia, życia szkolnego ucznia, życia osobistego człowieka, życia w środowisku społecznym i przyrodniczym, życia ludzi w Polsce i na świecie, udostępnianych za pomocą różnych środków przekazu;"
+        },
+        {
+          "code": "kl7-8.6.2",
+          "label": "2)",
+          "text": "rozpoznaje znaczenie wyrazu w kontekście sytuacyjnym i zdaniowym oraz przez dedukowanie znaczenia z obserwacji budowy słowotwórczej wyrazu;"
+        },
+        {
+          "code": "kl7-8.6.3",
+          "label": "3)",
+          "text": "uzupełnia informację o wykonywanej czynności z użyciem przysłówków i wyrażeń przyimkowych;"
+        },
+        {
+          "code": "kl7-8.6.4",
+          "label": "4)",
+          "text": "rozpoznaje popularne związki frazeologiczne w tekstach słuchanych i czytanych;"
+        },
+        {
+          "code": "kl7-8.6.5",
+          "label": "5)",
+          "text": "wykorzystuje różne strategie kompensacyjne: parafrazę, użycie wyrazów, wyrażeń i zwrotów bliskoznacznych;"
+        },
+        {
+          "code": "kl7-8.6.6",
+          "label": "6)",
+          "text": "stosuje popularne związki frazeologiczne w swoich wypowiedziach ustnych;"
+        },
+        {
+          "code": "kl7-8.6.7",
+          "label": "7)",
+          "text": "korzysta samodzielnie ze słowników."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.7",
+      "title": "Rozwijanie umiejętności gramatycznych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.7.1",
+          "label": "1)",
+          "text": "rozróżnia i wyjaśnia struktury gramatyczne w zdaniu pojedynczym i złożonym;"
+        },
+        {
+          "code": "kl7-8.7.2",
+          "label": "2)",
+          "text": "wyjaśnia funkcje wyrazów w zdaniu pojedynczym;"
+        },
+        {
+          "code": "kl7-8.7.3",
+          "label": "3)",
+          "text": "charakteryzuje formy fleksyjne rzeczownika, przymiotnika, liczebnika i czasownika;"
+        },
+        {
+          "code": "kl7-8.7.4",
+          "label": "4)",
+          "text": "formułuje zasady odmiany wyrazów przez liczby, przypadki i rodzaje na podstawie obserwacji odpowiednio zestawionych przykładów językowych;"
+        },
+        {
+          "code": "kl7-8.7.5",
+          "label": "5)",
+          "text": "analizuje znaczenie słowotwórcze wyrazów;"
+        },
+        {
+          "code": "kl7-8.7.6",
+          "label": "6)",
+          "text": "wyjaśnia zapis wyrazów, odwołując się do ich wymowy, budowy słowotwórczej, historii i ogólnie przyjętego zwyczaju;"
+        },
+        {
+          "code": "kl7-8.7.7",
+          "label": "7)",
+          "text": "odmienia rzeczowniki, przymiotniki, czasowniki, liczebniki główne i porządkowe;"
+        },
+        {
+          "code": "kl7-8.7.8",
+          "label": "8)",
+          "text": "używa zaimków osobowych i dzierżawczych w odpowiednich formach;"
+        },
+        {
+          "code": "kl7-8.7.9",
+          "label": "9)",
+          "text": "rozwija struktury składniowe w zdaniu złożonym podrzędnie i współrzędnie."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.8",
+      "title": "Odbiór i interpretacja dzieł literackich i innych tekstów kultury.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.8.1",
+          "label": "1)",
+          "text": "rozpoznaje gatunki dziennikarskie omawiane na zajęciach i przypisuje do nich konkretne utwory;"
+        },
+        {
+          "code": "kl7-8.8.2",
+          "label": "2)",
+          "text": "odczytuje sens dosłowny i metaforyczny utworu;"
+        },
+        {
+          "code": "kl7-8.8.3",
+          "label": "3)",
+          "text": "interpretuje utwór w kontekście innych tekstów kultury;"
+        },
+        {
+          "code": "kl7-8.8.4",
+          "label": "4)",
+          "text": "rozpoznaje kontekst historyczny i kulturowy dzieła;"
+        },
+        {
+          "code": "kl7-8.8.5",
+          "label": "5)",
+          "text": "wskazuje w analizowanym utworze symbol, apostrofę, puentę;"
+        },
+        {
+          "code": "kl7-8.8.6",
+          "label": "6)",
+          "text": "rozpoznaje komizm i określa jego rodzaje i funkcje;"
+        },
+        {
+          "code": "kl7-8.8.7",
+          "label": "7)",
+          "text": "omawia dzieła sztuki: obrazy, grafiki, rzeźby, fotografie;"
+        },
+        {
+          "code": "kl7-8.8.8",
+          "label": "8)",
+          "text": "formułuje własne sądy o dziełach literackich;"
+        },
+        {
+          "code": "kl7-8.8.9",
+          "label": "9)",
+          "text": "formułuje własne opinie o filmach, koncertach, spektaklach, programach telewizyjnych i radiowych, podcastach;"
+        },
+        {
+          "code": "kl7-8.8.10",
+          "label": "10)",
+          "text": "dyskutuje na temat przeczytanego utworu literackiego, tekstu kultury, używając argumentów w obronie swojego stanowiska."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.9",
+      "title": "Poznawanie dziedzictwa kulturowego Kaszubów z uwzględnieniem historii, geografii i przyrody.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.9.1",
+          "label": "1)",
+          "text": "opisuje historię, geografię i przyrodę Kaszub;"
+        },
+        {
+          "code": "kl7-8.9.2",
+          "label": "2)",
+          "text": "charakteryzuje wydarzenia z historii Kaszubów;"
+        },
+        {
+          "code": "kl7-8.9.3",
+          "label": "3)",
+          "text": "omawia życie i działalność wybranych przedstawicieli ruchu kaszubsko-pomorskiego;"
+        },
+        {
+          "code": "kl7-8.9.4",
+          "label": "4)",
+          "text": "wskazuje atrakcje turystyczne Kaszub i Pomorza;"
+        },
+        {
+          "code": "kl7-8.9.5",
+          "label": "5)",
+          "text": "wyjaśnia symbolikę i znaczenie wybranych obrzędów i tradycji kaszubskich;"
+        },
+        {
+          "code": "kl7-8.9.6",
+          "label": "6)",
+          "text": "okazuje postawę szacunku wobec dziedzictwa kulturowego Pomorza oraz mniejszości narodowych i etnicznych."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.p1",
+      "title": "Doświadczenia edukacyjne (klasy IV–VI)",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "W ramach zajęć z języka kaszubskiego uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój językowy, osobisty, psychiczny i społeczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. W przypadku klas IV–VI uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.p1.1",
+          "label": "1)",
+          "text": "przynajmniej raz w roku:",
+          "items": [
+            {
+              "code": "kl4-6.p1.1.a",
+              "label": "a)",
+              "text": "indywidualnie lub w grupie odwiedza wybrane muzeum kaszubskie lub inne miejsce ważne dla historii i kultury kaszubskiej i realizuje projekt edukacyjny z nią związany,"
+            },
+            {
+              "code": "kl4-6.p1.1.b",
+              "label": "b)",
+              "text": "uczestniczy w wydarzeniu związanym z językiem lub dziedzictwem kulturowym Kaszubów;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.p1.2",
+          "label": "2)",
+          "text": "przynajmniej raz w trakcie nauki w klasach IV–VI indywidualnie lub w grupie przygotowuje wydarzenie artystyczne w języku kaszubskim związane z dziedzictwem kulturowym Kaszubów."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p1",
+      "title": "Lista lektur:",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.p1.1",
+          "label": "1)",
+          "text": "Roman Drzeżdżon, Mariolka i ji przigòdë – wybrane fragmenty;"
+        },
+        {
+          "code": "kl7-8.p1.2",
+          "label": "2)",
+          "text": "Leon Heyke, Swiãt kaszëbsczi;"
+        },
+        {
+          "code": "kl7-8.p1.3",
+          "label": "3)",
+          "text": "Jan Karnowski, Jô bëm leno chcôł;"
+        },
+        {
+          "code": "kl7-8.p1.4",
+          "label": "4)",
+          "text": "Aleksander Majkowski, Żëcé i przigòdë Remùsa – rozdział III i inne wybrane fragmenty;"
+        },
+        {
+          "code": "kl7-8.p1.5",
+          "label": "5)",
+          "text": "Janusz Mamelski, Pisarze żëją. Zéńdzenié z kaszëbską lëteraturą – opowiadanie o Ceynowie i Derdowskim i inne wybrane fragmenty;"
+        },
+        {
+          "code": "kl7-8.p1.6",
+          "label": "6)",
+          "text": "Janusz Mamelski, Mack – wybrane fragmenty;"
+        },
+        {
+          "code": "kl7-8.p1.7",
+          "label": "7)",
+          "text": "Jan Piepka, Mòje stronë;"
+        },
+        {
+          "code": "kl7-8.p1.8",
+          "label": "8)",
+          "text": "Danuta Stanulewicz, Balbina z IV B – wybrane fragmenty;"
+        },
+        {
+          "code": "kl7-8.p1.9",
+          "label": "9)",
+          "text": "Bernard Sychta, Kaszëba béł mój tatk;"
+        },
+        {
+          "code": "kl7-8.p1.10",
+          "label": "10)",
+          "text": "wybrane bajki, legendy i podania kaszubskie ze zbiorów: Jerzy Samp, Zaklęta stegna / Zaklãtô stegna, Bożena Ugowska, W krainie baśni i bajek kaszubskich / W krôjnie kaszëbsczich brawãdów;"
+        },
+        {
+          "code": "kl7-8.p1.11",
+          "label": "11)",
+          "text": "wybrana twórczość innych współczesnych pisarzy kaszubskich."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p2",
+      "title": "Doświadczenia edukacyjne (klasy VII i VIII)",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "W przypadku klas VII i VIII uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.p2.1",
+          "label": "1)",
+          "text": "przynajmniej raz w roku:",
+          "items": [
+            {
+              "code": "kl7-8.p2.1.a",
+              "label": "a)",
+              "text": "indywidualnie lub w grupie odwiedza wybrane muzeum kaszubskie lub inne miejsce ważne dla historii i kultury kaszubskiej i realizuje projekt edukacyjny z nią związany,"
+            },
+            {
+              "code": "kl7-8.p2.1.b",
+              "label": "b)",
+              "text": "uczestniczy w wydarzeniu związanym z językiem lub dziedzictwem kulturowym Kaszubów;"
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.p2.2",
+          "label": "2)",
+          "text": "przynajmniej raz w trakcie nauki w klasach VII i VIII przeprowadza rozmowę z przedstawicielem społeczności kaszubskiej, dokumentuje ją i prezentuje w sposób ustalony z nauczycielem."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p3",
+      "title": "Lista lektur",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.p3.1",
+          "label": "1)",
+          "text": "Hieronim Derdowski, Ò panu Czôrlińsczim, co do Pùcka pò sécë jachôł – fragmenty pt. Czôrlińsczi jedze do Pùcka pò sécë i długò nie wrôcô i Czôrlińsczi spòtikô sã w òliwsczim kòscele z bracyszkã Léónã, chtëren mù pòkazuje pòrtretë kaszubsczich ksążãt;"
+        },
+        {
+          "code": "kl7-8.p3.2",
+          "label": "2)",
+          "text": "Jan Drzeżdżon, Twarz Smętka – fragment rozdziału pt. Kòżdi na tim swiece nosy w sercu swòje Pùstczi i inny wybrany fragment;"
+        },
+        {
+          "code": "kl7-8.p3.3",
+          "label": "3)",
+          "text": "Stanisław Janke, Bënë i bùtën – fragmenty rozdziału I;"
+        },
+        {
+          "code": "kl7-8.p3.4",
+          "label": "4)",
+          "text": "Roman Kucharski, Jón Natrzecy, Szczeniã Swiãców – fragment;"
+        },
+        {
+          "code": "kl7-8.p3.5",
+          "label": "5)",
+          "text": "Aleksander Majkowski, Żëcé i przigòdë Remùsa – fragmenty rozdziału XIV i XXII;"
+        },
+        {
+          "code": "kl7-8.p3.6",
+          "label": "6)",
+          "text": "Dariusz Majkowski, Pòd òkã Jastrë – rozdział I i III oraz inny wybrany fragment;"
+        },
+        {
+          "code": "kl7-8.p3.7",
+          "label": "7)",
+          "text": "wybór wierszy: Leon Heyke, Jan Karnowski, Aleksander Labuda, Franciszek Sędzicki, Jan Trepczyk;"
+        },
+        {
+          "code": "kl7-8.p3.8",
+          "label": "8)",
+          "text": "wybrana twórczość innych współczesnych pisarzy kaszubskich;"
+        },
+        {
+          "code": "kl7-8.p3.9",
+          "label": "9)",
+          "text": "wybrane fragmenty dramatu;"
+        },
+        {
+          "code": "kl7-8.p3.10",
+          "label": "10)",
+          "text": "wybrany felieton;"
+        },
+        {
+          "code": "kl7-8.p3.11",
+          "label": "11)",
+          "text": "wybrane słuchowisko, przedstawienie teatralne lub film."
+        }
+      ]
+    }
+  ],
+  "conditions": "Rozwijanie poczucia przynależności do wspólnoty, w tym kaszubskiej, odbywa się w szczególności przez wzmacnianie i celebrowanie więzi, tradycji, świąt i uroczystości kaszubskich, udział w różnorodnych wydarzeniach związanych z promowaniem języka i kultury kaszubskiej oraz docenienie różnorodności środowiska, w którym uczeń funkcjonuje. Realizacja nauki języka kaszubskiego odbywa się przez zanurzenie ucznia w kulturze.\nNauka języka kaszubskiego odbywa się w klasie i poza szkołą, a jej integralną częścią są wycieczki do miejsc związanych z kulturą i historią kaszubską, takich jak muzea czy wystawy, a także udział w wydarzeniach kulturalnych, wyjazdy związane z poznawaniem środowiska geograficznego i przyrodniczego Kaszub, warsztaty, spotkania z ciekawymi ludźmi czy projekty edukacyjne. Celem tych form aktywności jest uczestnictwo ucznia w życiu społecznym regionu i kształtowanie postawy szacunku oraz odpowiedzialności za dziedzictwo kulturowe regionu. Uczniowie doskonalą kompetencje językowe, przekrojowe i sprawczość, a także wchodzą w świat wartości.\nW procesie nauczania języka kaszubskiego ważne jest uczenie się z wykorzystaniem narzędzi cyfrowych i zasobów edukacyjnych dostępnych w Internecie. Nauczyciel motywuje uczniów i stwarza warunki do aktywności kulturowej oraz angażowania się w życie społeczne. Niezbędny jest dostęp do obowiązujących lektur, słowników, map, czasopism i gier edukacyjnych oraz materiałów i pomocy dydaktycznych. Zadaniem szkoły jest zapewnienie optymalnych warunków pozwalających na osiągnięcie przez uczniów wskazanych w podstawie programowej wymagań szczegółowych dotyczących wiedzy i umiejętności oraz zrealizowanie doświadczeń edukacyjnych, w tym umożliwienie realizacji zajęć z języka kaszubskiego w instytucjach związanych z językiem i kulturą kaszubską.\nZajęcia z języka kaszubskiego koncentrują się na treściach istotnych dla uczniów i jednocześnie stwarzają im możliwość aktywnego posługiwania się językiem, czyli wyrażania siebie. Zorientowanie na treść oznacza, że uczniowie na lekcjach języka zdobywają wiedzę o świecie. Działanie językowe wymaga skutecznej komunikacji, co ma zapewnić rozwijanie – w ścisłym połączeniu – czterech sprawności językowych: słuchania, mówienia, czytania i pisania. Tym sprawnościom jest podporządkowane uczenie się słownictwa, gramatyki, ortografii i wymowy.\nJęzyk stosowany w trakcie zajęć to język kaszubski. Nauczyciel, odpowiednio do zaawansowania grupy uczniów, wyjaśnia zadania, formułuje polecenia i reaguje w języku kaszubskim na sytuacje w klasie. Język kaszubski jest elementem autentycznej komunikacji, wspiera umiejętność rozumienia ze słuchu i opanowanie struktur językowych (w tym związków frazeologicznych). Zadania językowe obejmujące słuchanie, mówienie, czytanie i pisanie dotyczą treści powiązanych ze światem uczniów, kulturą codzienną oraz tradycją i historią Kaszub i Kaszubów. Treści związane z życiem codziennym są prezentowane przez dialogi, ilustracje, teksty użytkowe. Literatura wskazana na liście lektur udostępnia uczniom fundamentalną zbiorową wiedzę Kaszubów i o Kaszubach. Lista lektur zawiera wykaz tekstów polecanych do przeczytania przez uczniów w całości lub we fragmentach. W przypadku niektórych autorów podano konkretny tytuł wiersza lub prozy z większego zbioru (np. legendę lub opowiadanie). Utwory wskazane na liście lektur są dostosowane do wieku ucznia, odnoszą się do grupy rówieśniczej, a także służą kształtowaniu poczucia tożsamości i przynależności regionalnej, co wiąże się z wartościami. Zakorzenienie w regionie pozwala odnaleźć uczniowi swoje miejsce w świecie.\nNa zajęciach z języka kaszubskiego ważne jest stworzenie warunków do pokazania, że to, czego się uczeń nauczył, ma dla niego sens i związek ze światem, w którym żyje. W tym względzie kluczową rolę (po przyswojeniu materiału) ma wykorzystanie nabytej wiedzy i umiejętności językowych w nowych kontekstach.\nDo efektywnego wykonywania zadań uczniowie potrzebują wiedzy, jak można uzyskać dostęp do nieznanych słów, jak się uczyć i jak pracować z tekstami. Dlatego nauczyciel wdraża uczniów do stosowania różnych sposobów uczenia się języka kaszubskiego.\nTreści kształcenia językowego i kulturowego są prezentowane w spiralnej progresji, są powtarzane i rozszerzane w różnych kontekstach oraz formach, aby zapewnić uczniom nowe możliwości działań językowych. Różnorodne konteksty uczenia się zapewniają w szczególnym stopniu zadania i projekty realizowane poza terenem szkoły.\nNauczyciel języka kaszubskiego ma dość często do czynienia z niejednorodnymi pod względem językowym grupami, co wymaga dostosowania form pracy. Indywidualne różnice wynikają m.in. z odmiennych doświadczeń uczniów w zakresie intensywności kontaktu z kulturą i językiem kaszubskim. Możliwości zróżnicowania zadań stwarzają praca w grupie, w parach, projekty, otwarte formy lekcji, wybór materiałów dydaktycznych, dostosowanie poleceń i pomocy wizualnych.\nDo realizacji wymagań szczegółowych dotyczących wiedzy i umiejętności są stosowane odpowiednie do celów metody i techniki pracy na zajęciach wynikające z podejścia zadaniowego oraz dydaktyki postkomunikacyjnej. Duży nacisk kładzie się na interakcję, uczenie się przez odkrywanie oraz gry i zabawy językowe.\nZnajomość języka kaszubskiego mierzy się przede wszystkim tym, jak dobrze uczeń rozumie ten język i jak dobrze się w nim komunikuje.\nPoz.\nZałącznik nr 3",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "149 wymagań szczegółowych (łącznie z podpunktami), 6 celów ogólnych."
+  }
+}

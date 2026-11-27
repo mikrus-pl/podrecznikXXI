@@ -1,0 +1,376 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-lacinski",
+  "subjectName": "Język łaciński",
+  "level": null,
+  "variant": null,
+  "grades": [
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "89–93"
+  },
+  "description": "Zasadniczym założeniem przedmiotu język łaciński nauczanego w klasach VII i VIII szkoły podstawowej jest uczenie rozumienia tekstów w języku łacińskim. Mając na uwadze realizację tego celu, w ramach tego przedmiotu przewidziano nauczanie elementów gramatyki, leksyki i frazeologii (na podstawie słowników frekwencyjnych) oraz kształtowanie umiejętności rozumienia i tłumaczenia tekstu łacińskiego.\nNauczanie języka łacińskiego w oczywisty sposób różni się od nauczania języków obcych nowożytnych, co zostało odzwierciedlone w podstawie programowej w zakresie przedmiotu język łaciński. Należy podkreślić, że języki, wartości, idee, gatunki literackie oraz kultura materialna starożytnej Grecji i starożytnego Rzymu przez wieki wpływały, a w pewnej mierze do dziś wpływają na kształt świata cywilizacji zachodniej i nie tylko zachodniej. Z tego względu nauczanie języka łacińskiego ma uzupełniać i wzbogacać informacje na temat starożytnego świata, które uczniowie uzyskują przede wszystkim na zajęciach z innych przedmiotów humanistycznych. Język łaciński był też pierwszym językiem nauk biologicznych, a jego leksyka jest obecna w pojęciach fizycznych i chemicznych.",
+  "generalGoals": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "W zakresie kompetencji językowych.",
+      "text": "W zakresie kompetencji językowych.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Znajomość gramatyki i słownictwa języka łacińskiego na poziomie pozwalającym na rozumienie prostych tekstów.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Świadomość relacji między językami używanymi w Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "W zakresie kompetencji kulturowych.",
+      "text": "W zakresie kompetencji kulturowych.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Znajomość podstawowych faktów dotyczących twórczości najważniejszych autorów piszących po łacinie od starożytności do czasów nowożytnych i wybranych autorów starogreckich.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Podstawowa znajomość wybranych ważnych zjawisk z zakresu kultury antycznej oraz tradycji antyku w kulturze polskiej i światowej.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Znajomość wybranych pojęć i terminów naukowych oraz ich grecko-rzymskiego rodowodu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "W zakresie kompetencji społecznych.",
+      "text": "W zakresie kompetencji społecznych.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Rozumienie dziedzictwa antyku grecko-rzymskiego jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Świadomość istnienia wartości zrodzonych na podłożu kultur greckiej i rzymskiej, wzbogaconych o pierwiastek judeochrześcijański, aktualnych w późniejszych epokach i współcześnie.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Świadomość celowości nauczania przedmiotów humanistycznych, nakierowanych na zakorzenienie w tradycji, ocalenie i aktualizowanie istotnych z historycznego punktu widzenia wartości, postaw i idei.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "W zakresie kompetencji językowych.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "zna około 500 najczęściej używanych łacińskich wyrazów (według słownika frekwencyjnego opartego na korpusie tekstów klasycznych);",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozpoznaje formy z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.2.a",
+              "label": "a)",
+              "text": "formy fleksyjne rzeczowników regularnych deklinacji I–V,",
+              "items": []
+            },
+            {
+              "code": "I.2.b",
+              "label": "b)",
+              "text": "formy fleksyjne przymiotników regularnych deklinacji I–III w stopniu równym,",
+              "items": []
+            },
+            {
+              "code": "I.2.c",
+              "label": "c)",
+              "text": "formy przymiotników bonus, malus, magnus, parvus, multi w stopniu równym, wyższym i najwyższym,",
+              "items": []
+            },
+            {
+              "code": "I.2.d",
+              "label": "d)",
+              "text": "formy przysłówków pochodzących od przymiotników regularnych w stopniu równym,",
+              "items": []
+            },
+            {
+              "code": "I.2.e",
+              "label": "e)",
+              "text": "formy przysłówków bene i male w stopniu równym, wyższym i najwyższym,",
+              "items": []
+            },
+            {
+              "code": "I.2.f",
+              "label": "f)",
+              "text": "formy fleksyjne zaimków osobowych i dzierżawczych oraz zaimków: is, qui, quis,",
+              "items": []
+            },
+            {
+              "code": "I.2.g",
+              "label": "g)",
+              "text": "formy fleksyjne liczebników głównych i porządkowych 1–20 oraz centum i mille,",
+              "items": []
+            },
+            {
+              "code": "I.2.h",
+              "label": "h)",
+              "text": "formy podstawowe czasowników koniugacji I–IV oraz:",
+              "items": [
+                {
+                  "code": "I.2.h.t1",
+                  "label": "–",
+                  "text": "formy trybu rozkazującego czasu teraźniejszego (imperativus praesentis activi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.h.t2",
+                  "label": "–",
+                  "text": "formy bezokolicznika czasu teraźniejszego strony czynnej (infinitivus praesentis activi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.h.t3",
+                  "label": "–",
+                  "text": "formy trybu orzekającego w stronie czynnej i biernej czasu: teraźniejszego (indicativus praesentis activi et passivi), przeszłego dokonanego (indicativus perfecti activi et passivi), przeszłego niedokonanego (indicativus imperfecti activi et passivi) i przyszłego (indicativus futuri I activi et passivi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.h.t4",
+                  "label": "–",
+                  "text": "formy imiesłowów: participium praesentis activi, participium perfecti passivi,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "I.2.g_2",
+              "label": "g)",
+              "text": "wymienione w lit. h formy czasownika esse oraz jego złożeń: abesse, adesse, posse,",
+              "items": []
+            },
+            {
+              "code": "I.2.h_2",
+              "label": "h)",
+              "text": "podstawowe przyimki;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2_2",
+          "label": "2)",
+          "text": "rozpoznaje zjawiska składniowe z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.2_2.a",
+              "label": "a)",
+              "text": "zdania z orzeczeniem imiennym,",
+              "items": []
+            },
+            {
+              "code": "I.2_2.b",
+              "label": "b)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,",
+              "items": []
+            },
+            {
+              "code": "I.2_2.c",
+              "label": "c)",
+              "text": "podstawowe spójniki zdań podrzędnych łączących się z indicativem,",
+              "items": []
+            },
+            {
+              "code": "I.2_2.d",
+              "label": "d)",
+              "text": "konstrukcję składniową accusativus cum infinitivo,",
+              "items": []
+            },
+            {
+              "code": "I.2_2.e",
+              "label": "e)",
+              "text": "funkcje składniowe i semantyczne przypadków: dativus possessivus, ablativus temporis,",
+              "items": []
+            },
+            {
+              "code": "I.2_2.f",
+              "label": "f)",
+              "text": "bezprzyimkowe użycie nazw miast;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "potrafi posługiwać się podstawową terminologią gramatyczną;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "rozróżnia najważniejsze warianty wymowy łacińskiej;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozumie proste wypowiedzi pisemne w języku łacińskim:",
+          "items": [
+            {
+              "code": "I.5.a",
+              "label": "a)",
+              "text": "określa główną myśl tekstu,",
+              "items": []
+            },
+            {
+              "code": "I.5.b",
+              "label": "b)",
+              "text": "znajduje w tekście określone informacje,",
+              "items": []
+            },
+            {
+              "code": "I.5.c",
+              "label": "c)",
+              "text": "rozpoznaje związki między poszczególnymi częściami tekstu,",
+              "items": []
+            },
+            {
+              "code": "I.5.d",
+              "label": "d)",
+              "text": "układa informacje w określonym porządku;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "rozumie znaczenie najczęściej używanych łacińskich zwrotów i sentencji;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "korzysta ze źródeł informacji dotyczących języka łacińskiego (np. słowników, baz danych), również za pomocą technologii informacyjno-komunikacyjnych;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "potrafi przełożyć prosty tekst łaciński na język polski z zachowaniem polskiej normy językowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "W zakresie kompetencji kulturowych.",
+      "intro": "Uczeń rozumie specyfikę kultury klasycznej:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "zna wybrane utwory literackie i inne teksty ważne dla kultury klasycznej w jej ciągłości od starożytności po czasy współczesne;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "zna wybrane teksty kultury istotne dla wspólnoty europejskiej i światowej, które czerpią z kultury klasycznej;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozpoznaje wartości związane z dziedzictwem kulturowym antyku (np. demokracja, republika, tolerancja, wolność, cnota);",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "potrafi wskazać elementy kultury europejskiej zakorzenione w tradycji antycznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "W zakresie kompetencji społecznych.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "dokonuje samooceny i wykorzystuje techniki samodzielnej pracy nad językiem (np. korzystanie ze słownika, korzystanie z zasobów cyfrowych i narzędzi technologii informacyjno-komunikacyjnych, poprawianie błędów, prowadzenie notatek, stosowanie mnemotechnik);",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "współdziała w grupie (np. w pracach projektowych);",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dostrzega wagę systematyczności i dokładności w poznawaniu języka obcego;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "dostrzega i docenia rolę języka łacińskiego oraz kultury starożytnej Grecji i starożytnego Rzymu w kształtowaniu języków i kultur czerpiących z dziedzictwa antyku.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawowym celem nauczania języka łacińskiego jest możliwie najefektywniejsze obcowanie ucznia z tekstami literackimi i nieliterackimi (np. inskrypcjami), zapisanymi w języku łacińskim. Droga prowadząca do tego celu, a więc metody, które konkretni nauczyciele, jak również autorzy podręczników uznają za najlepsze, nie są określone w podstawie programowej w zakresie przedmiotu język łaciński. Należy pamiętać, że w Polsce, w przeciwieństwie do większości społeczeństw zachodnich, nauczanie języka łacińskiego jest niemal nieobecne, w związku z tym, niezależnie od wybranych metod nauczania, istotnym i trudnym zadaniem stojącym przed nauczycielami jest przekonanie uczniów o atrakcyjności i wadze nauki tego języka.\nW związku z tym jest niezbędne:\n1) zapewnienie przez szkołę odpowiednio wyposażonej sali z dostępem do pomocy wizualnych, projektora, komputera i słowników;\n2) tworzenie takich zadań, które wykażą aktualność języka łacińskiego jako kodu kulturowego ułatwiającego rozumienie kultury współczesnej;\n3) tworzenie takich zadań językowych, które wykażą wpływy i obecność języka łacińskiego we współczesnej polszczyźnie;\n4) uświadomienie uczniom, że nauka języka łacińskiego służy nie tylko wąsko pojmowanym celom pragmatycznym (np. rozwój kariery zawodowej i umiejętności profesjonalnych), ale przede wszystkim poszerzeniu rozumienia świata i spotkaniu z inną kulturą;\n5) zachęcanie uczniów do samooceny własnej pracy i stosowania różnych technik służących uczeniu się.\nTeksty do czytania dla uczniów powinny być dobrane tak, aby mogli oni sami przekonać się o tym, że język łaciński był językiem powszechnie używanym przez ponad 2000 lat w literaturze i nauce europejskiej. Materiał kulturowy również powinien zostać opracowany tak, aby wykazać długie trwanie pewnych wzorów kulturowych, instytucji czy idei wykształconych i rozwiniętych w grecko-rzymskim antyku oraz ich dzisiejszą aktualność. Zadaniem nauczycieli jest więc rozwijanie ciekawości, szacunku i otwartości wobec innych kultur – także tych tworzonych przez społeczeństwa w przeszłości.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "medium",
+    "notes": "41 wymagań szczegółowych (łącznie z podpunktami), 3 celów ogólnych. Błędy numeracji w samym akcie (Dz.U. 2024 poz. 996, s. 91): po „h)” następują ponownie „g)” i „h)”, a „2)” występuje dwukrotnie; zachowano kolejność z aktu, powtórzone numery mają kody z sufiksem „_2”. Część „Warunki realizacji” (bez „i sposób”) rozpoznana jako warunki."
+  }
+}

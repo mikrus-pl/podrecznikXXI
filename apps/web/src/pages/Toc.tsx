@@ -16,7 +16,7 @@ import { KnowledgeMap } from "../components/KnowledgeMap";
 import { ProgressRing } from "../components/ProgressRing";
 import { ApiError, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import { LESSON_STATUS } from "../lib/labels";
+import { LESSON_STATUS, versionYear } from "../lib/labels";
 import { useProgress } from "../lib/progress";
 import "./Toc.css";
 
@@ -217,7 +217,7 @@ export function TocPage() {
         <Link to="/nauka">Nauka</Link>
         <span>/</span>
         <Link to={learnBack}>
-          PP {data.version?.shortName ?? tb.versionId} · {school?.toUpperCase()} · {school && grade ? gradeLabel(school, grade) : ""}
+          PP {versionYear(tb.versionId)} · {school?.toUpperCase()} · {school && grade ? gradeLabel(school, grade) : ""}
         </Link>
         <span>/</span>
         <span aria-current="page">{tb.title}</span>
@@ -278,6 +278,11 @@ export function TocPage() {
         </div>
       </header>
 
+      {data.version?.status === "projekt" && (
+        <div className="toc-notice">
+          ⚠ {data.version.name}: to <strong>projekt</strong>, a nie obowiązujące rozporządzenie — wymagania mogą się jeszcze zmienić.
+        </div>
+      )}
       {data.notice && <div className="toc-notice">{data.notice}</div>}
 
       <div className="toc-toolbar">

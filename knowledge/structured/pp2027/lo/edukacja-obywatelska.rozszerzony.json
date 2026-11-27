@@ -1,0 +1,871 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "edukacja-obywatelska",
+  "subjectName": "Edukacja obywatelska",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-edukacja-obywatelska",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Edukacja_obywatelska.txt",
+    "pages": "15–31"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Pogłębione rozumienie sfery publicznej, w tym zjawisk i procesów społecznych oraz politycznych, a także zasad nimi rządzących, oraz analizowanie tych zjawisk",
+      "text": "Pogłębione rozumienie sfery publicznej, w tym zjawisk i procesów społecznych oraz politycznych, a także zasad nimi rządzących, oraz analizowanie tych zjawisk."
+    },
+    {
+      "code": "2",
+      "title": "Pogłębione rozumienie zasad i mechanizmów demokratycznego państwa prawa oraz praw i wolności człowieka, a także analizowanie przez ich pryzmat złożonych sytuacji społecznych, politycznych i prawnych",
+      "text": "Pogłębione rozumienie zasad i mechanizmów demokratycznego państwa prawa oraz praw i wolności człowieka, a także analizowanie przez ich pryzmat złożonych sytuacji społecznych, politycznych i prawnych."
+    },
+    {
+      "code": "3",
+      "title": "Zainteresowanie sferą publiczną oraz formułowanie i uzasadnianie własnych opinii w sprawach publicznych na podstawie sprawdzonych informacji, różnych źródeł, perspektyw i wartości",
+      "text": "Zainteresowanie sferą publiczną oraz formułowanie i uzasadnianie własnych opinii w sprawach publicznych na podstawie sprawdzonych informacji, różnych źródeł, perspektyw i wartości."
+    },
+    {
+      "code": "4",
+      "title": "Rozumienie i poszanowanie opinii innych osób, rozpoznawanie i analizowanie kwestii kontrowersyjnych, prezentowanie i uzasadnianie własnego zdania z szacunkiem dla odmiennych opinii oraz poszukiwanie porozumienia",
+      "text": "Rozumienie i poszanowanie opinii innych osób, rozpoznawanie i analizowanie kwestii kontrowersyjnych, prezentowanie i uzasadnianie własnego zdania z szacunkiem dla odmiennych opinii oraz poszukiwanie porozumienia."
+    },
+    {
+      "code": "5",
+      "title": "Identyfikowanie i analizowanie problemów społecznych, poszukiwanie ich rozwiązań oraz planowanie i podejmowanie indywidualnych i zespołowych działań na rzecz dobra wspólnego i ojczyzny",
+      "text": "Identyfikowanie i analizowanie problemów społecznych, poszukiwanie ich rozwiązań oraz planowanie i podejmowanie indywidualnych i zespołowych działań na rzecz dobra wspólnego i ojczyzny."
+    },
+    {
+      "code": "6",
+      "title": "Rozumienie mechanizmów i form uczestnictwa obywatelskiego oraz korzystanie z nich w relacjach z instytucjami państwa, w tym udział w prostych postępowaniach administracyjnych lub sądowych",
+      "text": "Rozumienie mechanizmów i form uczestnictwa obywatelskiego oraz korzystanie z nich w relacjach z instytucjami państwa, w tym udział w prostych postępowaniach administracyjnych lub sądowych."
+    },
+    {
+      "code": "7",
+      "title": "Rozumienie roli prawa w życiu społecznym, w tym rozpoznawanie wybranych zasad, instytucji i procedur regulujących relacje pomiędzy obywatelami i instytucjami oraz ich stosowanie w obronie i dochodzeniu swoich praw",
+      "text": "Rozumienie roli prawa w życiu społecznym, w tym rozpoznawanie wybranych zasad, instytucji i procedur regulujących relacje pomiędzy obywatelami i instytucjami oraz ich stosowanie w obronie i dochodzeniu swoich praw."
+    },
+    {
+      "code": "8",
+      "title": "Badanie zjawisk społecznych i politycznych oraz wskazywanie zależności między nimi z zastosowaniem podstawowych metod, technik i narzędzi badawczych charakterystycznych dla nauk społecznych",
+      "text": "Badanie zjawisk społecznych i politycznych oraz wskazywanie zależności między nimi z zastosowaniem podstawowych metod, technik i narzędzi badawczych charakterystycznych dla nauk społecznych."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Socjologia",
+      "intro": "Pytanie wiodące: Jak społeczeństwo kształtuje człowieka i jak ludzie kształtują społeczeństwo?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wyjaśnia społeczną naturę człowieka, stosuje pojęcie roli społecznej i konfliktu ról społecznych do interpretacji sytuacji z życia społecznego oraz na przykładach analizuje proces socjalizacji;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "analizuje przemiany zachodzące w funkcjach i formach rodziny, na podstawie wyników badań społecznych identyfikuje tendencje i wyzwania stojące przed instytucją rodziny, a także proponuje rozwiązania wzmacniające relacje rodzinne;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje różne typy grup społecznych oraz ich normy i wartości, analizuje przejawy anomii, wykluczenia i alienacji, proponuje działania sprzyjające integracji i przeciwdziałające wykluczeniu;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "analizuje strukturę społeczeństwa polskiego, posługując się pojęciami: warstwa, klasa i stratyfikacja społeczna oraz wynikami badań społecznych, rozróżnia zjawisko poziomej i pionowej ruchliwości społecznej oraz analizuje czynniki wpływające na nią;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozróżnia podmioty społeczeństwa obywatelskiego, formułuje opinię i dyskutuje o roli kapitału społecznego oraz znaczeniu aktywności obywatelskiej i nieposłuszeństwa obywatelskiego;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "charakteryzuje etapy procesu badawczego w naukach społecznych, w prostych sytuacjach stosuje metodę badawczą analizując wybrane problemy adekwatnie do postawionego celu;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "analizuje rolę czynników narodowotwórczych w kształtowaniu tożsamości narodowej, rozróżnia polityczną i etniczno-kulturową koncepcję narodu oraz reprezentowane w społeczeństwie postawy wobec własnego narodu i innych grup narodowych, etnicznych, religijnych; na przykładach ocenia rolę tolerancji lub akceptacji w życiu społecznym;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "charakteryzuje społeczne i kulturowe zróżnicowanie społeczeństwa polskiego, na przykładach analizuje zjawiska włączania i wykluczenia, formułuje opinię i dyskutuje na temat równości, w tym równości szans i równości wobec prawa;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "analizuje przyczyny, formy i skutki migracji dla krajów pochodzenia i przyjmujących, identyfikuje podstawowe różnice w politykach migracyjnych wybranych państw, formułuje opinię i dyskutuje o znaczeniu migracji;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "analizuje strukturę narodowościową współczesnego społeczeństwa polskiego, w tym obecność mniejszości narodowych i etnicznych, identyfikuje najważniejsze zmiany w społeczeństwie polskim związane z obecnością cudzoziemców, formułuje opinię i dyskutuje na ich temat;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "analizuje na przykładach przyczyny i mechanizmy konfliktów społecznych, w tym zjawiska polaryzacji, eskalacji, radykalizmu i ekstremizmu, proponuje i ocenia sposoby ich rozwiązywania, takie jak mediacje, arbitraż i negocjacje;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "porównuje największe religie oraz kościoły i związki wyznaniowe obecne w Polsce, formułuje opinię i dyskutuje o znaczeniu religii w społeczeństwie, wpływie procesów sekularyzacji i renesansu religijności oraz tolerancji i wolności religijnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Psychologia społeczna",
+      "intro": "Pytanie wiodące: Co decyduje o naszych zachowaniach wobec innych?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "charakteryzuje składowe postawy, wyjaśnia, w jaki sposób potrzeba zachowania spójnego obrazu siebie prowadzi do redukcji dysonansu poznawczego i wpływa na zachowanie;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyjaśnia związek między potrzebami a motywacją i zachowaniami człowieka, ocenia wpływ zaspokojenia lub deprywacji potrzeb na działania ludzi w życiu prywatnym, zawodowym i obywatelskim;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "porównuje nastawienie na stałość i na rozwój oraz identyfikuje czynniki sprzyjające rozwijaniu nastawienia na rozwój, ocenia rolę sprawczości i wytrwałości w realizacji celów w życiu prywatnym, zawodowym i obywatelskim;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia wpływ mechanizmów poznania społecznego (heurystyk, błędów atrybucji i zniekształceń poznawczych) na interpretację informacji o świecie, na przykładach ocenia ich skutki dla życia publicznego i proponuje sposoby ograniczania negatywnych zjawisk;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "charakteryzuje etapy rozwoju grupy i role jej członków, analizuje na przykładach własnych doświadczeń, jak zjawiska grupowe (deindywiduacja, myślenie grupowe i próżniactwo społeczne) wpływają na działania jednostek i skuteczność działania grupy;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "identyfikuje czynniki indywidualne i sytuacyjne wpływające na gotowość do pomagania innym i proponuje działania zwiększające ją, wyjaśnia mechanizm rozproszenia odpowiedzialności;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "identyfikuje czynniki indywidualne i sytuacyjne sprzyjające zachowaniom agresywnym oraz ocenia rolę stereotypów i dehumanizacji w nasilaniu wrogości i konfliktów, proponuje działania deeskalujące napięcie w takich sytuacjach;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wyjaśnia mechanizmy wpływu społecznego oraz charakteryzuje przykłady ulegania (naśladownictwo, konformizm, posłuszeństwo) i oporu (nonkonformizm), identyfikuje pozytywne i negatywne skutki tych reakcji, formułuje opinię i podejmuje dyskusję na ich temat.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Komunikacja społeczna i media",
+      "intro": "Pytanie wiodące: Jak rozmawiać, bronić się przed manipulacją i odpowiedzialnie działać w cyfrowym świecie?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozróżnia wypowiedzi z użyciem różnych rodzajów argumentów (logicznych, rzeczowych, emocjonalnych, ad rem, ad hominem, ad personam), formułuje różne rodzaje argumentów i podejmuje dyskusję w wybranej kwestii spornej w sposób służący budowaniu porozumienia i konsensusu;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wyjaśnia mechanizmy wywierania wpływu, autoprezentacji i wykorzystuje je w praktyce oraz proponuje sposoby obrony przed niepożądanym wpływem innych, stosując komunikaty asertywne;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje funkcje i rodzaje mediów (cyfrowe i tradycyjne, społecznościowe i jednokierunkowe) i najważniejsze uwarunkowania rozprzestrzeniania treści w mediach cyfrowych (algorytmizacja, rekomendacje i bańki informacyjne) oraz ocenia na przykładach ich wpływ na odbiorców i społeczeństwo;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "charakteryzuje cechy komunikacji cyfrowej (interaktywność, personalizacja, anonimowość, asynchroniczność), zasady odpowiedzialnego zarządzania tożsamością cyfrową (portfel tożsamości cyfrowej, profile w mediach społecznościowych) oraz formułuje opinię i podejmuje dyskusję na temat wpływu technologii cyfrowych na społeczeństwo;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie pluralizmu, wolności słowa i niezależności mediów dla funkcjonowania demokracji oraz ocenia realizację tych zasad w działalności współczesnych mediów, formułuje opinię i podejmuje dyskusję w tej sprawie;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wyjaśnia wpływ i sposoby wykorzystania nowych mediów do kształtowania postaw społecznych i aktywności obywatelskiej, charakteryzuje zasady odpowiedzialnego uczestnictwa w debacie publicznej oraz w miarę możliwości wykorzystuje je w działaniach na rzecz dobra wspólnego;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "identyfikuje różne typy i przykłady dezinformacji posługując się pojęciami: fake news, manipulacja, propaganda, misinformacja, malinformacja, clickbait, pseudonauka, teoria spiskowa oraz opisuje ich wpływ na społeczeństwo i proponuje sposoby ich rozpoznawania oraz ograniczania wpływu na odbiorców;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "charakteryzuje zasady etyki dziennikarskiej i etyki mediów wskazane w Karcie Etycznej Mediów oraz formułuje opinię i dyskutuje na temat odpowiedzialności mediów oraz użytkowników za publikowane treści i ich wpływu na funkcjonowanie społeczeństwa i państwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Nauka o polityce",
+      "intro": "Pytanie wiodące: W jaki sposób działa system polityczny i jak wpływa na życie obywateli?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje elementy państwa wskazane w trójelementowej koncepcji G. Jellinka (ludność, terytorium, władza suwerenna) i analizuje ich współczesne przemiany, porównuje różne sposoby rozumienia polityki, analizuje sposoby legitymizacji władzy politycznej wskazane przez M. Webera;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "identyfikuje i kategoryzuje przejawy kultury politycznej społeczeństwa według typologii G. Almonda i S. Verby, wyjaśnia konsekwencje dominującego w społeczeństwie typu kultury politycznej dla funkcjonowania systemu politycznego;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "identyfikuje przykłady i ocenia skuteczność różnych form konwencjonalnej i niekonwencjonalnej partycypacji politycznej, formułuje opinię i dyskutuje o ich znaczeniu dla demokracji;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "ocenia modele współczesnej demokracji (liberalną, przedstawicielską, bezpośrednią, deliberatywną) pod kątem wpływu na prawa i wolności obywatelskie i poziom partycypacji politycznej;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "identyfikuje cechy współczesnych reżimów hybrydowych, autorytarnych i totalitarnych, a także związanych z nimi doktryn politycznych; charakteryzuje procesy prowadzące do kształtowania się systemów niedemokratycznych oraz skutki ich funkcjonowania dla obywateli;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "porównuje założenia liberalizmu, konserwatyzmu, socjaldemokracji, chrześcijańskiej demokracji i nacjonalizmu w obszarze wartości, wizji człowieka, społeczeństwa, państwa i gospodarki; ocenia wpływ populizmu na debatę publiczną;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "identyfikuje elementy doktryn politycznych w programach partii politycznych i umiejscawia ugrupowania w politycznym spektrum, ocenia zasadność i skutki etykietowania w polityce;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "na przykładach porównuje system parlamentarno-gabinetowy, system kanclerski i system parlamentarno-komitetowy (rządy zgromadzenia), uwzględniając ich wpływ na stabilność i skuteczność rządów;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "na przykładach porównuje system prezydencki i system semiprezydencki (mieszany), uwzględniając ich wpływ na stabilność i skuteczność rządów oraz równowagę władz;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "na przykładach porównuje modele organizacji terytorialno-prawnej państw (w szczególności państwa unitarne i złożone, scentralizowane i zdecentralizowane), uwzględniając wpływ na funkcjonowanie systemu politycznego i życie obywateli;",
+          "items": []
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "wyjaśnia rolę poszczególnych organów Sejmu i Senatu oraz klubów i kół w procesie tworzenia prawa, porównuje szczególne tryby ustawodawcze z trybem zwykłym, formułuje opinię i dyskutuje o znaczeniu immunitetu i mandatu wolnego jako narzędzi zapewniających parlamentarzystom swobodę działań;",
+          "items": []
+        },
+        {
+          "code": "IV.12",
+          "label": "12)",
+          "text": "wyjaśnia rolę Prezydenta Rzeczypospolitej Polskiej i Sejmu w procesie powoływania Rady Ministrów; porównuje relacje między organami legislatywy i egzekutywy w Polsce i w innych systemach rządów, formułuje opinię i dyskutuje na temat wpływu różnych form kontrolowania egzekutywy w Polsce;",
+          "items": []
+        },
+        {
+          "code": "IV.13",
+          "label": "13)",
+          "text": "wyjaśnia funkcje Trybunału Konstytucyjnego i Trybunału Stanu w Polsce, ocenia skuteczność procedury odpowiedzialności konstytucyjnej w Polsce; identyfikuje czynniki gwarantujące skuteczność wymiaru sprawiedliwości i ocenia jego działanie w Polsce;",
+          "items": []
+        },
+        {
+          "code": "IV.14",
+          "label": "14)",
+          "text": "wyjaśnia pozycję ustrojową Najwyższej Izby Kontroli, Rzecznika Praw Obywatelskich, Krajowej Rady Radiofonii i Telewizji oraz ich znaczenie dla funkcjonowania demokratycznego państwa prawa;",
+          "items": []
+        },
+        {
+          "code": "IV.15",
+          "label": "15)",
+          "text": "wyjaśnia wpływ samorządu terytorialnego w Polsce na jakość demokracji oraz rozwój lokalny i regionalny, na przykładach ocenia funkcjonowanie form demokracji bezpośredniej na poziomie samorządu terytorialnego;",
+          "items": []
+        },
+        {
+          "code": "IV.16",
+          "label": "16)",
+          "text": "analizuje proces transformacji systemowej w Polsce, ocenia i dyskutuje na temat efektów transformacji systemowej z perspektywy aktualnych podziałów społecznopolitycznych;",
+          "items": []
+        },
+        {
+          "code": "IV.17",
+          "label": "17)",
+          "text": "ocenia skutki działań państw w wybranych obszarach polityki społecznej z perspektywy godności jednostki, dobrostanu społecznego, spójności społecznej oraz rozwoju kapitału ludzkiego;",
+          "items": []
+        },
+        {
+          "code": "IV.18",
+          "label": "18)",
+          "text": "porównuje modele polityki gospodarczej pod kątem stopnia interwencjonizmu gospodarczego, na przykładach charakteryzuje ich pozytywne i negatywne konsekwencje, formułuje opinię i dyskutuje na ich temat;",
+          "items": []
+        },
+        {
+          "code": "IV.19",
+          "label": "19)",
+          "text": "identyfikuje czynniki wpływające na bezpieczeństwo narodowe Rzeczypospolitej Polskiej, uwzględniając potencjał strategiczny państwa oraz środowisko bezpieczeństwa, identyfikuje dylematy związane z jednoczesnym zapewnieniem bezpieczeństwa i ochroną wolności jednostki;",
+          "items": []
+        },
+        {
+          "code": "IV.20",
+          "label": "20)",
+          "text": "charakteryzuje różne modele relacji między państwem a związkami wyznaniowymi oraz stosunki Rzeczpospolitej Polskiej z wybranym Kościołem lub związkiem wyznaniowym, w tym zasadę autonomii i współdziałania, ocenia ich konsekwencje dla życia codziennego jego wyznawców i innych obywateli;",
+          "items": []
+        },
+        {
+          "code": "IV.21",
+          "label": "21)",
+          "text": "porównuje funkcje partii politycznych w systemach demokratycznych i niedemokratycznych; wyjaśnia istotę wolności tworzenia i działania oraz przesłanki delegalizacji partii politycznej w Rzeczypospolitej Polskiej, porównuje programy partii politycznych uczestniczących w rządach, opozycji parlamentarnej i pozaparlamentarnej;",
+          "items": []
+        },
+        {
+          "code": "IV.22",
+          "label": "22)",
+          "text": "porównuje rodzaje systemów partyjnych z punktu widzenia ich wpływu na skuteczność rządzenia, reprezentację wyborców, łatwość tworzenia i stabilność rządów, analizuje konsekwencje systemu finansowania partii politycznych w Rzeczypospolitej Polskiej, dyskutuje na temat roli opozycji politycznej;",
+          "items": []
+        },
+        {
+          "code": "IV.23",
+          "label": "23)",
+          "text": "na przykładach analizuje wpływ systemu wyborczego na system partyjny, reprezentatywność parlamentu, stabilność systemu politycznego i efektywność rządzenia, identyfikuje działania państwa, organizacji pozarządowych, mediów i obywateli zapobiegające manipulacjom wyborczym, ocenia skuteczność i etyczność różnych form marketingu politycznego w kampaniach wyborczych;",
+          "items": []
+        },
+        {
+          "code": "IV.24",
+          "label": "24)",
+          "text": "charakteryzuje główne etapy ewolucji polskiego systemu partyjnego od 1989 r. i czynniki na nią wpływające, ocenia skutki poszczególnych elementów systemu wyborczego (ordynacja proporcjonalna i większościowa, okręgi wyborcze, progi wyborcze, metody przeliczania głosów na mandaty) dla funkcjonowania demokracji w Polsce;",
+          "items": []
+        },
+        {
+          "code": "IV.25",
+          "label": "25)",
+          "text": "identyfikuje główne linie podziałów socjopolitycznych w polskim społeczeństwie i podaje ich przykłady, analizuje zróżnicowanie geograficzne frekwencji i preferencji wyborczych oraz wyjaśnia wpływ cech społeczno-demograficznych na te zjawiska.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Prawo",
+      "intro": "Pytanie wiodące: Jak działa prawo i jak obywatel może z niego skutecznie korzystać?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "na przykładach wyjaśnia działanie podstawowych zasad prawa (równość wobec prawa, prawo nie działa wstecz, domniemanie niewinności, nie ma przestępstwa bez ustawy, nieznajomość prawa szkodzi), omawia zasady hierarchiczności, spójności i zupełności w systemie prawnym oraz pojęcie luki prawnej; stosuje pojęcia przepis prawny i norma prawna;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "odróżnia normy prawne od innych norm społecznych i charakteryzuje źródła ich pochodzenia w różnych systemach prawnych (prawo pozytywne, precedensowe, zwyczajowe, religijne), formułuje opinię i podejmuje dyskusję na temat roli prawa w życiu społecznym;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "charakteryzuje źródła powszechnie obowiązującego prawa w Rzeczypospolitej Polskiej, wyjaśnia zasadę nadrzędności Konstytucji i miejsce prawa unijnego w systemie prawa krajowego, identyfikuje argumenty stron sporu w sprawie znaczenia orzecznictwa trybunałów międzynarodowych;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "analizuje strukturę i zadania władzy sądowniczej; wyjaśnia znaczenie niezależności sądów i niezawisłości sędziów oraz formułuje opinię i podejmuje dyskusję na temat ochrony tych zasad;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "ocenia konsekwencje prawne umów na przykładach umowy sprzedaży, o dzieło, zlecenia i najmu stosując pojęcia: osoba fizyczna, zdolność prawna, zdolność do czynności prawnych, odpowiedzialność cywilna, opracowuje prostą umowę cywilnoprawną;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wyjaśnia znaczenie ochrony prawa własności dla funkcjonowania społeczeństwa i gospodarki, analizuje sposoby dochodzenia roszczeń na gruncie prawa cywilnego, w tym spadkowego oraz sporządza prosty testament lub pozew o ochronę własności;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "analizuje i proponuje sposoby zastosowania wybranych przepisów kodeksu rodzinnego i opiekuńczego dotyczących praw i obowiązków małżonków, rodziców i dzieci, sporządza pismo w sprawie dotyczącej władzy rodzicielskiej lub świadczenia socjalnego;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "porównuje sytuację prawną osób świadczących pracę na podstawie kodeksu pracy i innego stosunku prawnego, identyfikuje i ocenia sposoby ochrony praw pracowniczych i dochodzenia roszczeń uwzględniając rolę związków zawodowych;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "charakteryzuje źródła i zakres obowiązywania prawa karnego; na przykładach omawia wybrane rodzaje przestępstw oraz okoliczności wyłączające odpowiedzialność karną, rozróżnia kary i środki karne;",
+          "items": []
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "wyjaśnia istotę wykroczeń, na przykładach rozróżnia rodzaje wykroczeń, analizuje tryb postępowania w sprawach o wykroczenia;",
+          "items": []
+        },
+        {
+          "code": "V.11",
+          "label": "11)",
+          "text": "porównuje postępowanie cywilne i postępowanie karne biorąc pod uwagę źródła prawa, podstawowe zasady, cel, strony, procedurę, skutki oraz znaczenie mediacji, sporządza podstawowe pisma procesowe, w tym zawiadomienie o możliwości popełnienia przestępstwa lub pozew;",
+          "items": []
+        },
+        {
+          "code": "V.12",
+          "label": "12)",
+          "text": "analizuje sposoby ochrony praw jednostki w postępowaniu karnym i cywilnym oraz charakteryzuje rolę prokuratora i innych uczestników postępowania w zabezpieczeniu tych praw;",
+          "items": []
+        },
+        {
+          "code": "V.13",
+          "label": "13)",
+          "text": "wyjaśnia pojęcie administracja publiczna, charakteryzuje zasady i prawne formy działania administracji publicznej, wyjaśnia znaczenie znajomości prawa i procedur administracyjnych dla skuteczności korzystania przez obywateli z przysługujących im praw;",
+          "items": []
+        },
+        {
+          "code": "V.14",
+          "label": "14)",
+          "text": "sporządza wniosek o wszczęcie postępowania administracyjnego i potrafi go skutecznie złożyć, analizuje przebieg postępowania z wykorzystaniem kodeksu postępowania administracyjnego, opracowuje odwołanie lub zażalenie;",
+          "items": []
+        },
+        {
+          "code": "V.15",
+          "label": "15)",
+          "text": "charakteryzuje przebieg postępowania sądowoadministracyjnego, wyjaśnia znaczenie tej formy kontroli administracji dla ochrony praw obywatela;",
+          "items": []
+        },
+        {
+          "code": "V.16",
+          "label": "16)",
+          "text": "stosuje zdobytą wiedzę do rozwiązywania prostych problemów z zakresu postępowania cywilnego, karnego, administracyjnego i sądowoadministracyjnego, formułuje i uzasadnia stanowisko w wybranych sprawach z tego zakresu;",
+          "items": []
+        },
+        {
+          "code": "V.17",
+          "label": "17)",
+          "text": "identyfikuje organy i instytucje, do których można się zwrócić o pomoc prawną; na przykładach omawia podstawowe zadania przedstawicieli zawodów prawniczych i wyjaśnia rolę samorządów prawniczych;",
+          "items": []
+        },
+        {
+          "code": "V.18",
+          "label": "18)",
+          "text": "charakteryzuje istotę i generacje praw człowieka oraz na podstawie Konstytucji Rzeczypospolitej Polskiej analizuje przykłady praw i wolności; wyjaśnia znaczenie konstytucyjnych środków ochrony wolności i praw;",
+          "items": []
+        },
+        {
+          "code": "V.19",
+          "label": "19)",
+          "text": "charakteryzuje i ocenia na aktualnych przykładach działanie systemów ochrony praw człowieka w ramach Organizacji Narodów Zjednoczonych, Rady Europy i Unii Europejskiej; identyfikuje elementy skargi do Europejskiego Trybunału Praw Człowieka.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Stosunki międzynarodowe",
+      "intro": "Pytanie wiodące: Jak wpływa na nas współczesny świat?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wyjaśnia podstawowe zasady prawa międzynarodowego wymienione w Deklaracji zasad prawa międzynarodowego dotyczących przyjaznych stosunków i współdziałania państw zgodnie z Kartą Narodów Zjednoczonych i na podstawie aktualnych przykładów ocenia ich znaczenie i przestrzeganie;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "analizuje przyczyny i skutki najważniejszych toczących się w ostatnim dziesięcioleciu sporów i konfliktów międzynarodowych oraz ocenia próby ich rozwiązania, weryfikuje prawdziwość różnorodnych przekazów medialnych na ten temat;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "na podstawie analizy różnorodnych źródeł ocenia znaczenie wybranych surowców, w tym surowców energetycznych i wody, dla sytuacji gospodarczej i politycznej wybranych państw globalnej Północy i globalnego Południa;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wyjaśnia istotę i identyfikuje aktualne przykłady nowych zagrożeń dla bezpieczeństwa, w tym terroryzmu i wojny hybrydowej, proponuje działania budujące odporność państw na te zagrożenia;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "analizuje najważniejsze działania wybranych instytucji systemu Narodów Zjednoczonych w dziedzinie rozwoju społeczno-gospodarczego, ocenia skuteczność Organizacji Narodów Zjednoczonych w zakresie utrzymywania międzynarodowego pokoju i bezpieczeństwa;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "analizuje najważniejsze działania i ocenia aktualne znaczenie Organizacji Traktatu Północnoatlantyckiego, formułuje opinię i podejmuje dyskusję na temat wewnętrznych i zewnętrznych uwarunkowań skuteczności sojuszu;",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "charakteryzuje współczesny ład międzynarodowy uwzględniając rolę i sposoby działania mocarstw globalnych oraz wybranych mocarstw regionalnych we współczesnych międzynarodowych stosunkach gospodarczych i politycznych, ocenia je przez pryzmat zasad prawa międzynarodowego oraz skuteczności;",
+          "items": []
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "identyfikuje przykłady tendencji integracyjnych i dezintegracyjnych we współczesnych stosunkach międzynarodowych, ocenia ich wpływ na stabilność ładu międzynarodowego oraz dobrobyt państw i narodów;",
+          "items": []
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "analizuje wpływ czterech swobód jednolitego rynku europejskiego i wspólnej polityki walutowej Unii Europejskiej na gospodarki państw członkowskich oraz proces integracji, formułuje opinię i podejmuje dyskusję na temat dylematów integracji gospodarczej;",
+          "items": []
+        },
+        {
+          "code": "VI.10",
+          "label": "10)",
+          "text": "wyjaśnia założenia i formy realizacji Wspólnej Polityki Zagranicznej i Bezpieczeństwa oraz ocenia znaczenie integracji w tym obszarze w kontekście bieżących wydarzeń międzynarodowych;",
+          "items": []
+        },
+        {
+          "code": "VI.11",
+          "label": "11)",
+          "text": "wyjaśnia założenia i formy realizacji unijnej polityki energetycznej i klimatycznej, rozważa jej konsekwencje gospodarcze i w zakresie ochrony środowiska przyrodniczego, formułuje opinię i podejmuje dyskusję na temat postulatów jej modyfikacji;",
+          "items": []
+        },
+        {
+          "code": "VI.12",
+          "label": "12)",
+          "text": "charakteryzuje priorytety polskiej polityki zagranicznej i analizuje dylematy z nią związane, korzystając z aktualnych przykładów, ocenia sposób jej prowadzenia;",
+          "items": []
+        },
+        {
+          "code": "VI.13",
+          "label": "13)",
+          "text": "charakteryzuje sposób realizacji polskich interesów na forum Unii Europejskiej i NATO oraz rolę regionalnych inicjatyw integracyjnych w polskiej polityce zagranicznej, formułuje opinię i podejmuje dyskusję na temat skuteczności tych działań;",
+          "items": []
+        },
+        {
+          "code": "VI.14",
+          "label": "14)",
+          "text": "identyfikuje interesy realizowane przez Polskę w relacjach z jej sąsiadami, mocarstwami europejskimi i globalnymi, analizuje uwarunkowania stosunków bilateralnych, ocenia stan relacji z tymi państwami.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z edukacji obywatelskiej uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczeń realizuje doświadczenia edukacyjne określone dla zakresu podstawowego, a ponadto sześć doświadczeń edukacyjnych określonych dla zakresu rozszerzonego. Dla zakresu rozszerzonego jest to jedno doświadczenie w każdym dziale, trzy wybrane wspólnie z nauczycielem grupowe doświadczenia edukacyjne i trzy wybrane samodzielnie doświadczenia indywidualne.",
+      "items": [
+        {
+          "code": "S1.I",
+          "label": "I.",
+          "text": "Socjologia\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.I.1",
+              "label": "1.",
+              "text": "przygotowuje i przeprowadza badanie sondażowe, analizuje zebrane dane i prezentuje wyniki i wnioski w formie ustalonej z nauczycielem;",
+              "items": []
+            },
+            {
+              "code": "S1.I.2",
+              "label": "2.",
+              "text": "analizuje wybrany konflikt społeczny lub sytuację kontrowersyjną, prezentuje argumenty i wartości różnych stron sporu, identyfikuje podobieństwa i różnice w stanowiskach i projektuje możliwe rozwiązania kompromisowe.",
+              "items": []
+            },
+            {
+              "code": "S1.I.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.I.G1.1",
+                  "label": "1.",
+                  "text": "analizuje wyniki badań społecznych (ilościowych i jakościowych) na wybrany temat, wyciąga wnioski związane ze zdefiniowanym pytaniem badawczym i prezentuje wyniki w formie ustalonej z nauczycielem;",
+                  "items": []
+                },
+                {
+                  "code": "S1.I.G1.2",
+                  "label": "2.",
+                  "text": "planuje (w tym ustala cele i pytania badawcze) i przeprowadza prostą obserwację socjologiczną wybranej przestrzeni, grupy lub zjawiska, dokumentuje obserwacje i prezentuje je w formie ustalonej z nauczycielem.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S1.II",
+          "label": "II.",
+          "text": "Psychologia społeczna\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.II.1",
+              "label": "1.",
+              "text": "przygotowuje i przeprowadza zajęcia dla rówieśników lub młodszych uczniów na temat wybranego zjawiska lub problemu omawianego w dziale;",
+              "items": []
+            },
+            {
+              "code": "S1.II.2",
+              "label": "2.",
+              "text": "za pomocą sztuki i ekspresji twórczej interpretuje wybrane zjawisko psychologii społecznej i prezentuje je w formie wizualnej, performatywnej lub multimedialnej.",
+              "items": []
+            },
+            {
+              "code": "S1.II.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.II.G1.1",
+                  "label": "1.",
+                  "text": "przeprowadza analizę wybranego wydarzenia społecznego, kulturalnego lub sportowego i interpretuje je, wykorzystując wybrane koncepcje omawiane w dziale, opracowuje wnioski i prezentuje je w formie ustalonej z nauczycielem;",
+                  "items": []
+                },
+                {
+                  "code": "S1.II.G1.2",
+                  "label": "2.",
+                  "text": "analizuje wybrany przeprowadzony przez naukowców eksperyment z psychologii społecznej, omawia jego przebieg i aspekty etyczne oraz identyfikuje zachowanie z codziennego życia, w którym ujawniają się mechanizmy opisane w tym eksperymencie, a następnie prezentuje wnioski w formie ustalonej z nauczycielem.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S1.III",
+          "label": "III.",
+          "text": "Komunikacja społeczna i media\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.III.1",
+              "label": "1.",
+              "text": "projektuje i przeprowadza kampanię społeczną dotyczącą wybranego tematu, wykorzystując w niej sprawdzone informacje i komunikaty perswazyjne, ocenia jej wpływ i prezentuje wnioski w formie ustalonej z nauczycielem;",
+              "items": []
+            },
+            {
+              "code": "S1.III.2",
+              "label": "2.",
+              "text": "wyszukuje w internecie nieprawdziwe informacje na wybrany temat, weryfikuje je w wiarygodnych źródłach, zgłasza ewentualne naruszenia.",
+              "items": []
+            },
+            {
+              "code": "S1.III.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.III.G1.1",
+                  "label": "1.",
+                  "text": "sprawdza, jakie dane o nim są publicznie dostępne, analizuje ryzyka, przygotowuje plan ochrony prywatności w internecie i wdraża go;",
+                  "items": []
+                },
+                {
+                  "code": "S1.III.G1.2",
+                  "label": "2.",
+                  "text": "przeprowadza analizę wybranego wystąpienia osoby publicznej pod kątem treści i formy przekazu; prezentuje wyniki analizy w formie ustalonej z nauczycielem.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S1.IV",
+          "label": "IV.",
+          "text": "Nauka o polityce\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.IV.1",
+              "label": "1.",
+              "text": "przygotowuje i przeprowadza szkolną symulację wyborów poprzedzoną debatą na wybrany przez uczniów temat;",
+              "items": []
+            },
+            {
+              "code": "S1.IV.2",
+              "label": "2.",
+              "text": "przygotowuje analizę wybranego problemu z zakresu polityk publicznych w Rzeczypospolitej Polskiej.",
+              "items": []
+            },
+            {
+              "code": "S1.IV.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.IV.G1.1",
+                  "label": "1.",
+                  "text": "ocenia jakość demokracji w wybranym państwie z zastosowaniem określonej metodologii, efekty swojej pracy przedstawia w formie ustalonej z nauczycielem;",
+                  "items": []
+                },
+                {
+                  "code": "S1.IV.G1.2",
+                  "label": "2.",
+                  "text": "przygotowuje i uzasadnia propozycję zmiany prawa w ramach obywatelskiej inicjatywy ustawodawczej lub uchwałodawczej.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S1.V",
+          "label": "V.",
+          "text": "Prawo\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.V.1",
+              "label": "1.",
+              "text": "organizuje i przeprowadza spotkanie z przedstawicielem zawodów prawniczych, w czasie którego zadaje pytania na temat roli zawodu w demokratycznym państwie prawa;",
+              "items": []
+            },
+            {
+              "code": "S1.V.2",
+              "label": "2.",
+              "text": "przygotowuje i przeprowadza symulację rozprawy z zakresu postępowania cywilnego lub karnego.",
+              "items": []
+            },
+            {
+              "code": "S1.V.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.V.G1.1",
+                  "label": "1.",
+                  "text": "przeprowadza analizę wybranego typu przestępstw lub wykroczeń, samodzielnie dobiera metody badawcze, a następnie opracowuje wnioski i prezentuje wyniki w formie ustalonej z nauczycielem;",
+                  "items": []
+                },
+                {
+                  "code": "S1.V.G1.2",
+                  "label": "2.",
+                  "text": "przygotowuje pismo procesowe lub pismo do organów władzy publicznej w wybranej sprawie.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "S1.VI",
+          "label": "VI.",
+          "text": "Stosunki międzynarodowe\nDoświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.VI.1",
+              "label": "1.",
+              "text": "przygotowuje i przeprowadza symulację obrad wybranego organu organizacji międzynarodowej lub symulację negocjacji międzynarodowych;",
+              "items": []
+            },
+            {
+              "code": "S1.VI.2",
+              "label": "2.",
+              "text": "angażuje się w przygotowanie i prowadzenie projektu międzynarodowej współpracy szkół lub wymiany z inną szkołą.",
+              "items": []
+            },
+            {
+              "code": "S1.VI.G1",
+              "label": null,
+              "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+              "items": [
+                {
+                  "code": "S1.VI.G1.1",
+                  "label": "1.",
+                  "text": "prowadzi wywiad z obywatelem innego kraju dotyczący sytuacji w tym kraju oraz związków tego kraju z Polską, opracowuje go i prezentuje w formie ustalonej z nauczycielem;",
+                  "items": []
+                },
+                {
+                  "code": "S1.VI.G1.2",
+                  "label": "2.",
+                  "text": "angażuje się we wsparcie działań pomocowych prowadzonych przez wybraną instytucję, podsumowuje je i ocenia ich skuteczność.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Praktyczny charakter edukacji obywatelskiej wymaga stosowania metod aktywizujących, aby zwiększyć zaangażowanie uczniów w proces uczenia się oraz w realizację wymagań ogólnych – celów kształcenia. Metody podawcze stosuje się jako uzupełniające.\nZ uwagi na specyfikę celów kształcenia edukacji obywatelskiej najlepiej sprawdzają się następujące metody i techniki pracy: praca w grupach, burza mózgów, metaplan, dyskusja, różne formy debat, metoda studiów przypadku, symulacja, odgrywanie ról i drama. Wśród metod aktywizujących szczególne miejsce w edukacji obywatelskiej zajmuje projekt edukacyjny, którego realizacja przez uczniów jest obowiązkowym elementem procesu dydaktycznego.\nW ramach przedmiotu edukacja obywatelska istotnym elementem są:\n1) wizyty w instytucjach publicznych (np. urzędach gmin, miast i powiatów, sądach, domach kultury);\n2) spotkania z przedstawicielami władz publicznych;\n3) kontakty z organizacjami społecznymi (lokalnymi, ogólnopolskimi, międzynarodowymi);\n4) spotkania z postaciami ważnymi dla lokalnej społeczności, w tym świadkami historii.\nEdukacja obywatelska zakłada omawianie podczas zajęć tematów związanych z bieżącymi zagadnieniami społeczno-politycznymi, w tym także tematów budzących w polskim społeczeństwie kontrowersje. Szkoła powinna być bowiem miejscem, w którym uczniowie starają się zrozumieć, co łączy i co dzieli Polaków, a także miejscem, w którym uczą się weryfikować informacje na te tematy, poznają różnorodne stanowiska, starają się wyrobić sobie własną opinię, uzasadniają ją, prezentują ją z szacunkiem dla innych i podejmują dialog z osobami, których poglądy mogą być odmienne.\nWymaga to od nauczyciela zachowania neutralności światopoglądowej i politycznej szczególnie w sprawach, co do których istnieją w polskim społeczeństwie różnice poglądów. Celem zajęć nie może być przekonanie uczniów do konkretnej opinii. Na zajęciach nie prowadzi się agitacji politycznej na rzecz żadnej formacji. Co do zasady nauczanie edukacji obywatelskiej ma więc charakter nieperswazyjny. Wyjątkiem są zasady i wartości wyznaczone przez Konstytucję Rzeczypospolitej Polskiej, uznawane za aksjologiczny fundament wspólnoty obywatelskiej, do których przyjęcia i uznania za własne edukacja obywatelska powinna zachęcać. Na nich powinny opierać się postawy patriotyczne rozwijane na zajęciach.\nEdukacja obywatelska opiera się na wiedzy i umiejętnościach uzyskanych przez uczniów w ramach zajęć edukacji obywatelskiej w szkole podstawowej.\nInterdyscyplinarny charakter edukacji obywatelskiej wymaga nawiązania również do zagadnień poruszanych na zajęciach z innych przedmiotów nauczanych w liceum ogólnokształcącym i technikum, a także wykorzystania zróżnicowanych metod dydaktycznych (np. gier edukacyjnych, narzędzi cyfrowych) i materiałów dydaktycznych (tekstów, map, danych statystycznych, interaktywnych portali internetowych).\nWyróżnikiem edukacji obywatelskiej na poziomie rozszerzonym jest przygotowanie uczniów do naukowej analizy otaczającej ich rzeczywistości społeczno-politycznej. W każdym z działów uwzględniono wymagania szczegółowe pozwalające uczniom wykorzystać różnorodne źródła wiedzy oraz zapoznać się z metodami badawczymi charakterystycznymi dla danej dyscypliny nauk społecznych. Wymagania dotyczące doświadczeń edukacyjnych zaprojektowano tak, aby uczniowie mogli wcielić się w rolę badacza analizującego określony problem z obszaru nauk społecznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Głównym celem przedmiotu edukacja obywatelska jest przygotowanie uczniów do świadomego i odpowiedzialnego zaangażowania obywatelskiego w społeczeństwie demokratycznym. W zakresie rozszerzonym przedmiot przygotowuje uczniów do głębszego analizowania i dalszego poznawania wybranych zjawisk sfery publicznej.\nPrzedmiot buduje i wzmacnia postawy patriotyczne młodych ludzi oparte na poczuciu tożsamości i dumie z przynależności do wspólnoty, trosce o małą i dużą ojczyznę, poczuciu odpowiedzialności za jej kształt. Równolegle przedmiot kształtuje otwartość i szacunek wobec innych, empatię i solidarność z innymi oraz zaangażowanie na rzecz dobra wspólnego.\nWymagania ogólne podstawy programowej w zakresie przedmiotu edukacja obywatelska dotyczą: rozumienia sfery publicznej, zainteresowania sprawami publicznymi oraz zaangażowania obywatelskiego, które są warunkiem świadomego i odpowiedzialnego udziału w życiu wspólnoty.\nPodstawa opiera się na perspektywie nauk społecznych, które dostarczają narzędzi do interpretowania współczesnych zjawisk społecznych i politycznych.\nW edukacji obywatelskiej szczególnie istotne jest rozwijanie następujących umiejętności:\n1) poszukiwanie, weryfikowanie, analizowanie i wykorzystywanie informacji na tematy społeczne i polityczne;\n2) formułowanie i uzasadnianie własnego zdania na podstawie danych, wartości i potrzeb;\n3) prowadzenie z szacunkiem dla innych dialogu w kwestiach spornych;\n4) identyfikowanie i analizowanie wybranych problemów społecznych oraz formułowanie propozycji ich rozwiązań;\n5) podejmowanie indywidualnie lub w grupie działań nakierowanych na rozwiązanie problemów społecznych;\n6) wpływanie na działania władz publicznych przez świadomy udział w głosowaniu, dialog z przedstawicielami władzy oraz dopuszczone w porządku demokratycznym formy protestu;\n7) załatwianie podstawowych spraw urzędowych i ochrona własnych praw w relacji z instytucjami publicznymi i innymi uczestnikami życia społecznego;\n8) rozpoznawanie wpływu otoczenia społecznego, w tym przekazów medialnych, oraz reagowanie w sposób chroniący własny dobrostan, bezpieczeństwo i prawa. W projekcie IBE edukacja obywatelska ma zakres podstawowy i rozszerzony; brak projektu WOS (zakres rozszerzony EO zastępuje WOS). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

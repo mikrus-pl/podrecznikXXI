@@ -1,0 +1,459 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "informatyka",
+  "subjectName": "Informatyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Od wielu lat komputery wywierają coraz większy wpływ na zmiany zachodzące w funkcjonowaniu społeczeństw: w gospodarce, administracji, bankowości, handlu, komunikacji, nauce i edukacji, czy życiu osobistym obywateli. Informatyka jako dziedzina wiedzy wraz z technologiami, które wspiera, integruje się z niemal wszystkimi innymi dziedzinami i staje się ich nieodłącznym elementem. Wczesny kontakt w szkole z informatyką powinien przybliżyć uczniom możliwości zastosowań tej dziedziny oraz wzbudzić zainteresowanie informatyką. Oczekuje się, że wkraczający w zawodowe i dorosłe życie uczniowie będą przygotowani do podjęcia obowiązków i wyzwań, jakie stawia przed nimi XXI w. Powinni zatem poznać podstawowe metody informatyki, aby w przyszłości stosować je w praktycznych sytuacjach w różnych dziedzinach.\nOczekiwane obecnie kompetencje obywateli w zakresie technologii cyfrowej wykraczają poza tradycyjnie rozumianą alfabetyzację komputerową i biegłość w zakresie korzystania z technologii. Te umiejętności są nadal potrzebne, ale nie są już wystarczające w czasach, gdy informatyka staje się powszechnym językiem niemal każdej dziedziny i wyposaża je w nowe narzędzia. Podstawowe zadanie szkoły – alfabetyzacja w zakresie czytania, pisania i rachowania – wymaga poszerzenia o alfabetyzację w zakresie umiejętności rozwiązywania problemów z różnych dziedzin ze świadomym wykorzystaniem metod i narzędzi wywodzących się z informatyki6) oraz na lepsze zrozumienie, jakie są obecne możliwości technologii, komputerów i ich zastosowań.\nElementem powszechnego kształcenia staje się również umiejętność programowania.\nProgramowanie jest tu rozumiane znacznie szerzej niż tylko samo napisanie programu w języku programowania. To cały proces, informatyczne podejście do rozwiązywania problemu: od specyfikacji problemu (określenie danych i wyników, a ogólniej – celów rozwiązania problemu), przez znalezienie i opracowanie rozwiązania, do zaprogramowania rozwiązania, przetestowania jego poprawności i ewentualnej korekty przy użyciu odpowiednio dobranej aplikacji lub języka programowania. Tak rozumiane programowanie jest częścią zajęć informatycznych od najmłodszych lat, wpływa na sposób nauczania innych przedmiotów, służy właściwemu rozumieniu pojęć informatycznych i metod informatyki. Wspomaga kształcenie takich umiejętności, jak: logiczne myślenie, precyzyjne prezentowanie myśli i pomysłów, sprzyja dobrej organizacji pracy, buduje kompetencje potrzebne do pracy zespołowej i efektywnej realizacji projektów.\n6) Jest to nawiązanie do operacyjnej definicji myślenia komputacyjnego (ang. computational thinking), które określa procesy myślowe towarzyszące formułowaniu problemów i ich rozwiązań w postaci umożliwiającej ich efektywną realizację z wykorzystaniem komputera. Obejmuje szeroki zakres intelektualnych metod i narzędzi, mających swoje źródło w informatyce, wywodzących się z komputerowego przetwarzania informacji i rozwiązywania problemów z pomocą komputerów w różnych dziedzinach. Integruje ludzkie myślenie z możliwościami komputerów. Według Jeannette Wing, która ukuła ten termin (2006), myślenie komputacyjne określa użyteczne postawy i umiejętności, jakie każdy, nie tylko informatyk, powinien starać się wykształcić i stosować. Dzięki takiemu szerokiemu spojrzeniu na kompetencje informatyczne, informatyka nie jest ograniczana do nauki o komputerach, ale dostarcza metod dla działalności umysłowej, które mogą być wykorzystane z korzyścią dla innych dziedzin, jak i w codziennym życiu.\nUmiejętności nabyte podczas programowania są przydatne na zajęciach z innych przedmiotów, jak i później w różnych zawodach, niekoniecznie informatycznych.\nCele ogólne kształcenia informatycznego są takie same dla wszystkich etapów edukacyjnych. Opis wymagań szczegółowych ma charakter spiralny (przyrostowy) – na każdym etapie edukacyjnym wymaga się od uczniów umiejętności zdobytych na wcześniejszych etapach edukacyjnych i rozszerza się je o umiejętności nowe.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "197–202"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": null,
+      "text": "Rozumienie, analizowanie i rozwiązywanie problemów na bazie logicznego i abstrakcyjnego myślenia, myślenia algorytmicznego i sposobów reprezentowania informacji."
+    },
+    {
+      "code": "II",
+      "title": null,
+      "text": "Programowanie i rozwiązywanie problemów z wykorzystaniem komputera oraz innych urządzeń cyfrowych: układanie i programowanie algorytmów, organizowanie, wyszukiwanie i udostępnianie informacji, posługiwanie się aplikacjami komputerowymi."
+    },
+    {
+      "code": "III",
+      "title": null,
+      "text": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi, w tym znajomość zasad działania urządzeń cyfrowych i sieci komputerowych oraz wykonywania obliczeń i programów."
+    },
+    {
+      "code": "IV",
+      "title": null,
+      "text": "Rozwijanie kompetencji społecznych, takich jak komunikacja i współpraca w grupie, w tym w środowiskach wirtualnych, udział w projektach zespołowych oraz zarządzanie projektami."
+    },
+    {
+      "code": "V",
+      "title": null,
+      "text": "Przestrzeganie prawa i zasad bezpieczeństwa. Respektowanie prywatności informacji i ochrony danych, praw własności intelektualnej, etykiety w komunikacji i norm współżycia społecznego, ocena zagrożeń związanych z technologią i ich uwzględnienie dla bezpieczeństwa swojego i innych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.I",
+      "title": "Rozumienie, analizowanie i rozwiązywanie problemów.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.I.1",
+          "label": "1)",
+          "text": "tworzy i porządkuje w postaci sekwencji (liniowo) lub drzewa (nieliniowo) informacje, takie jak:",
+          "items": [
+            {
+              "code": "kl4-6.I.1.a",
+              "label": "a)",
+              "text": "obrazki i teksty ilustrujące wybrane sytuacje,"
+            },
+            {
+              "code": "kl4-6.I.1.b",
+              "label": "b)",
+              "text": "obiekty, z uwzględnieniem ich cech charakterystycznych;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.I.2",
+          "label": "2)",
+          "text": "formułuje i zapisuje w postaci algorytmów polecenia składające się na:",
+          "items": [
+            {
+              "code": "kl4-6.I.2.a",
+              "label": "a)",
+              "text": "rozwiązanie problemów z życia codziennego i z różnych przedmiotów,"
+            },
+            {
+              "code": "kl4-6.I.2.b",
+              "label": "b)",
+              "text": "sterowanie robotem lub obiektem na ekranie;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.I.3",
+          "label": "3)",
+          "text": "wyróżnia podstawowe kroki w podejściu algorytmicznym do rozwiązywania problemów."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.II",
+      "title": "Programowanie i rozwiązywanie problemów z wykorzystaniem komputera i innych urządzeń cyfrowych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.II.1",
+          "label": "1)",
+          "text": "projektuje, tworzy i zapisuje w wizualnym języku programowania:",
+          "items": [
+            {
+              "code": "kl4-6.II.1.a",
+              "label": "a)",
+              "text": "pomysły historyjek i rozwiązania problemów, w tym proste algorytmy z wykorzystaniem poleceń sekwencyjnych, warunkowych i iteracyjnych oraz zdarzeń,"
+            },
+            {
+              "code": "kl4-6.II.1.b",
+              "label": "b)",
+              "text": "prosty program sterujący robotem lub innym obiektem na ekranie komputera;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.II.2",
+          "label": "2)",
+          "text": "testuje na komputerze swoje programy pod względem zgodności z przyjętymi założeniami i ewentualnie je poprawia, objaśnia przebieg działania programów;"
+        },
+        {
+          "code": "kl4-6.II.3",
+          "label": "3)",
+          "text": "przygotowuje i prezentuje rozwiązania problemów, posługując się podstawowymi aplikacjami (edytor tekstu oraz grafiki, arkusz kalkulacyjny, program do tworzenia prezentacji multimedialnej) na swoim komputerze lub w chmurze, wykazując się przy tym umiejętnościami:",
+          "items": [
+            {
+              "code": "kl4-6.II.3.a",
+              "label": "a)",
+              "text": "tworzenia ilustracji w edytorze grafiki: rysuje za pomocą wybranych narzędzi, przekształca obrazy, uzupełnia grafikę tekstem,"
+            },
+            {
+              "code": "kl4-6.II.3.b",
+              "label": "b)",
+              "text": "tworzenia dokumentów tekstowych: dobiera czcionkę, formatuje akapity, wstawia do tekstu ilustracje, napisy i kształty, tworzy tabele oraz listy numerowane i punktowane,"
+            },
+            {
+              "code": "kl4-6.II.3.c",
+              "label": "c)",
+              "text": "korzystania z arkusza kalkulacyjnego w trakcie rozwiązywania zadań związanych z prostymi obliczeniami: wprowadza dane do arkusza, formatuje komórki, definiuje proste formuły i dobiera wykresy do danych i celów obliczeń,"
+            },
+            {
+              "code": "kl4-6.II.3.d",
+              "label": "d)",
+              "text": "tworzenia krótkich prezentacji multimedialnych łączących tekst z grafiką, korzysta przy tym z gotowych szablonów lub projektuje według własnych pomysłów;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.II.4",
+          "label": "4)",
+          "text": "gromadzi, porządkuje i selekcjonuje efekty swojej pracy oraz potrzebne zasoby w komputerze lub w innych urządzeniach, a także w środowiskach wirtualnych (w chmurze)."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.III",
+      "title": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.III.1",
+          "label": "1)",
+          "text": "opisuje funkcje podstawowych elementów komputera i urządzeń zewnętrznych oraz:",
+          "items": [
+            {
+              "code": "kl4-6.III.1.a",
+              "label": "a)",
+              "text": "korzysta z urządzeń do nagrywania obrazów, dźwięków i filmów, w tym urządzeń mobilnych,"
+            },
+            {
+              "code": "kl4-6.III.1.b",
+              "label": "b)",
+              "text": "wykorzystuje komputer lub inne urządzenie cyfrowe do gromadzenia, porządkowania i selekcjonowania własnych zasobów;"
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.III.2",
+          "label": "2)",
+          "text": "wykorzystuje sieć komputerową (szkolną, sieć Internet):",
+          "items": [
+            {
+              "code": "kl4-6.III.2.a",
+              "label": "a)",
+              "text": "do wyszukiwania potrzebnych informacji i zasobów edukacyjnych, nawigując między stronami,"
+            },
+            {
+              "code": "kl4-6.III.2.b",
+              "label": "b)",
+              "text": "jako medium komunikacyjne,"
+            },
+            {
+              "code": "kl4-6.III.2.c",
+              "label": "c)",
+              "text": "do pracy w wirtualnym środowisku (na platformie, w chmurze), stosując się do sposobów i zasad pracy w takim środowisku,"
+            },
+            {
+              "code": "kl4-6.III.2.d",
+              "label": "d)",
+              "text": "organizuje swoje pliki w folderach umieszczonych lokalnie lub w sieci;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IV",
+      "title": "Rozwijanie kompetencji społecznych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IV.1",
+          "label": "1)",
+          "text": "uczestniczy w zespołowym rozwiązaniu problemu posługując się technologią taką jak: poczta elektroniczna, forum, wirtualne środowisko kształcenia, dedykowany portal edukacyjny;"
+        },
+        {
+          "code": "kl4-6.IV.2",
+          "label": "2)",
+          "text": "identyfikuje i docenia korzyści płynące ze współpracy nad wspólnym rozwiązywaniem problemów;"
+        },
+        {
+          "code": "kl4-6.IV.3",
+          "label": "3)",
+          "text": "respektuje zasadę równości w dostępie do technologii i informacji, w tym w dostępie do komputerów w społeczności szkolnej;"
+        },
+        {
+          "code": "kl4-6.IV.4",
+          "label": "4)",
+          "text": "określa zawody i wymienia przykłady z życia codziennego, w których są wykorzystywane kompetencje informatyczne."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.V",
+      "title": "Przestrzeganie prawa i zasad bezpieczeństwa.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.V.1",
+          "label": "1)",
+          "text": "posługuje się technologią zgodnie z przyjętymi zasadami i prawem; przestrzega zasad bezpieczeństwa i higieny pracy;"
+        },
+        {
+          "code": "kl4-6.V.2",
+          "label": "2)",
+          "text": "uznaje i respektuje prawo do prywatności danych i informacji oraz prawo do własności intelektualnej;"
+        },
+        {
+          "code": "kl4-6.V.3",
+          "label": "3)",
+          "text": "wymienia zagrożenia związane z powszechnym dostępem do technologii oraz do informacji i opisuje metody wystrzegania się ich."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.I",
+      "title": "Rozumienie, analizowanie i rozwiązywanie problemów.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.I.1",
+          "label": "1)",
+          "text": "formułuje problem w postaci specyfikacji (czyli opisuje dane i wyniki) oraz wyróżnia kroki w algorytmicznym rozwiązywaniu problemów. Stosuje różne sposoby przedstawiania algorytmów, w tym w języku naturalnym, w postaci listy kroków;"
+        },
+        {
+          "code": "kl7-8.I.2",
+          "label": "2)",
+          "text": "stosuje przy rozwiązywaniu problemów podstawowe algorytmy:",
+          "items": [
+            {
+              "code": "kl7-8.I.2.a",
+              "label": "a)",
+              "text": "na liczbach naturalnych: bada podzielność liczb, wyodrębnia cyfry danej liczby, przedstawia działanie algorytmu Euklidesa,"
+            },
+            {
+              "code": "kl7-8.I.2.b",
+              "label": "b)",
+              "text": "wyszukiwania i porządkowania: wyszukuje element w zbiorze nieuporządkowanym oraz porządkuje elementy w zbiorze metodą przez proste wybieranie;"
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.I.3",
+          "label": "3)",
+          "text": "przedstawia sposoby reprezentowania w komputerze wartości logicznych, liczb naturalnych (system binarny), znaków (kody ASCII) i tekstów."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.II",
+      "title": "Programowanie i rozwiązywanie problemów z wykorzystaniem komputera i innych urządzeń cyfrowych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.II.1",
+          "label": "1)",
+          "text": "projektuje, tworzy i testuje programy w procesie rozwiązywania problemów. W programach stosuje: instrukcje wejścia / wyjścia, wyrażenia arytmetyczne i logiczne, instrukcje warunkowe, instrukcje iteracyjne, funkcje oraz zmienne i tablice. W szczególności programuje algorytmy z działu I pkt 2;"
+        },
+        {
+          "code": "kl7-8.II.2",
+          "label": "2)",
+          "text": "steruje robotem lub innym obiektem na ekranie;"
+        },
+        {
+          "code": "kl7-8.II.3",
+          "label": "3)",
+          "text": "korzystając z aplikacji komputerowych, przygotowuje dokumenty i prezentacje, także w chmurze, na pożytek rozwiązywanych problemów i własnych prac z różnych dziedzin (przedmiotów), dostosowuje format i wygląd opracowań do ich treści i przeznaczenia, wykazując się przy tym umiejętnościami:",
+          "items": [
+            {
+              "code": "kl7-8.II.3.a",
+              "label": "a)",
+              "text": "tworzenia i podstawowej obróbki cyfrowej plików multimedialnych (zdjęć, filmów),"
+            },
+            {
+              "code": "kl7-8.II.3.b",
+              "label": "b)",
+              "text": "tworzenia różnych dokumentów: formatuje teksty, wstawia symbole, obrazy, tabele, dłuższe dokumenty dzieli na strony,"
+            },
+            {
+              "code": "kl7-8.II.3.c",
+              "label": "c)",
+              "text": "rozwiązywania zadań rachunkowych z programu nauczania z różnych przedmiotów w zakresie szkoły podstawowej, z codziennego życia w arkuszu kalkulacyjnym: umieszcza dane w tabeli arkusza kalkulacyjnego, posługuje się podstawowymi funkcjami, stosuje adresowanie względne, bezwzględne i mieszane, przedstawia dane w postaci różnego typu wykresów, porządkuje i filtruje dane,"
+            },
+            {
+              "code": "kl7-8.II.3.d",
+              "label": "d)",
+              "text": "tworzenia prezentacji multimedialnej oraz prostej strony internetowej zawierającej tekst i grafikę;"
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.II.4",
+          "label": "4)",
+          "text": "zapisuje efekty swojej pracy w różnych formatach i przygotowuje wydruki;"
+        },
+        {
+          "code": "kl7-8.II.5",
+          "label": "5)",
+          "text": "wyszukuje w sieci informacje potrzebne do realizacji wykonywanego zadania."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.III",
+      "title": "Posługiwanie się komputerem, urządzeniami cyfrowymi i sieciami komputerowymi.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.III.1",
+          "label": "1)",
+          "text": "przedstawia funkcjonowanie sieci komputerowej i sieci Internet;"
+        },
+        {
+          "code": "kl7-8.III.2",
+          "label": "2)",
+          "text": "rozwija umiejętności korzystania z różnych urządzeń do tworzenia elektronicznych wersji tekstów, obrazów, dźwięków, filmów i animacji;"
+        },
+        {
+          "code": "kl7-8.III.3",
+          "label": "3)",
+          "text": "poprawnie posługuje się terminologią związaną z informatyką i technologią."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IV",
+      "title": "Rozwijanie kompetencji społecznych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IV.1",
+          "label": "1)",
+          "text": "bierze udział w różnych formach współpracy, jak: programowanie w parach lub w zespole, realizacja projektów, uczestnictwo w zorganizowanej grupie uczących się, projektuje, tworzy i prezentuje efekty wspólnej pracy;"
+        },
+        {
+          "code": "kl7-8.IV.2",
+          "label": "2)",
+          "text": "ocenia krytycznie informacje i ich źródła, w szczególności w sieci, pod względem rzetelności i wiarygodności w odniesieniu do rzeczywistych sytuacji, docenia znaczenie otwartych zasobów w sieci i korzysta z nich."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.V",
+      "title": "Przestrzeganie prawa i zasad bezpieczeństwa.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.V.1",
+          "label": "1)",
+          "text": "opisuje kwestie etyczne związane z wykorzystaniem komputerów i sieci komputerowych, takie jak: bezpieczeństwo, cyfrowa tożsamość, prywatność, własność intelektualna, równy dostęp do informacji i dzielenie się informacją;"
+        },
+        {
+          "code": "kl7-8.V.2",
+          "label": "2)",
+          "text": "postępuje etycznie w pracy z informacjami;"
+        },
+        {
+          "code": "kl7-8.V.3",
+          "label": "3)",
+          "text": "rozróżnia typy licencji na oprogramowanie oraz na zasoby w sieci."
+        }
+      ]
+    }
+  ],
+  "conditions": "Od klasy IV zajęcia informatyki zaczynają mieć charakter bardziej formalny. Uczniowie nadal zajmują się różnymi sytuacjami problemowymi, przedstawianymi w sposób opisowy, w tym za pomocą ilustracji i historyjek, ale tworzą je samodzielnie i abstrahują z nich działania, które składają się na własne realizacje w postaci programów lub czynności wykonywanych w innych programach. Rozwijają w ten sposób podejście algorytmiczne przy rozwiązywaniu różnorodnych sytuacji problemowych z różnych dziedzin. Posługują się komputerem rozwijając również umiejętności wyrażania swoich myśli i ich prezentacji, które wykonują indywidualnie, a także zespołowo, w tym przy realizacji projektów dotyczących problemów z różnych dziedzin. W sieci poszukują informacji przydatnych w rozwiązywaniu stawianych zadań i problemów. Doceniają rolę współpracy w rozwoju swojej wiedzy i umiejętności. Postępują odpowiedzialnie i etycznie w środowisku komputerowo-sieciowym.\nUczniowie w klasach IV–VI zostali wprowadzeni do myślenia algorytmicznego, poznając podstawowe pojęcia informatyczne i rozwiązując algorytmicznie wybrane problemy, programując przy tym ich rozwiązania. Dotychczas zdobyte wiedza i umiejętności informatyczne są rozwijane i poszerzane oraz stawiane są pierwsze kroki w tekstowym języku programowania.\nPrzy użyciu dostępnego oprogramowania uczniowie realizują projekty i rozwijają kompetencje zespołowego rozwiązywania problemów pochodzących z różnych dziedzin.\nPodczas zajęć każdy uczeń powinien mieć do swojej dyspozycji osobny komputer z dostępem do Internetu i odpowiednim oprogramowaniem. W trakcie prac nad projektami (indywidualnymi lub zespołowymi) uczniowie powinni mieć również możliwość korzystania z komputerów lub innych urządzeń cyfrowych, w zależności od potrzeb wynikających z charakteru zajęć, realizowanych celów i tematów.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "54 wymagań szczegółowych (łącznie z podpunktami), 5 celów ogólnych."
+  }
+}

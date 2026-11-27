@@ -1,0 +1,1088 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "geografia",
+  "subjectName": "Geografia",
+  "level": null,
+  "variant": null,
+  "grades": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "131–147"
+  },
+  "description": "Wartość edukacyjna geografii jako przedmiotu szkolnego wynika z integrowania wiedzy ucznia o środowisku przyrodniczym z wiedzą społeczno-ekonomiczną i humanistyczną. Takie holistyczne i zarazem relacyjne ujęcie sprzyja wszechstronnemu rozwojowi ucznia. Pomaga mu stworzyć całościowy obraz świata i kraju ojczystego, łączyć refleksję nad pięknem i harmonią świata przyrody z racjonalnością naukowego poznania, rozwijać umiejętności rozumienia funkcjonowania środowiska geograficznego i oceny działalności w nim człowieka, kształtować pozytywny obraz Polski i więzi zarówno z małą, jak i dużą ojczyzną.\nGeografia powinna umożliwiać uczniom rozumienie współczesnego świata, w tym dostrzeganie powiązań regionalnych i globalnych, wyjaśnianie dynamicznych przemian gospodarczych i społecznych oraz rozumienie ich przyczyn i skutków dla środowiska przyrodniczego. Ma ona także prowadzić do zdobywania i pogłębiania przez ucznia wiedzy użytecznej w połączeniu z kształtowaniem umiejętności przydatnych w życiu codziennym. Geografia, w tym szczególnie zajęcia prowadzone w terenie, powinny przyczyniać się do zrozumienia sensu i warunków realizacji zasady zrównoważonego rozwoju, m.in. poprzez poznawanie przykładów racjonalnego gospodarowania, oceny zamieszkiwanego środowiska, poczucie odpowiedzialności za tworzenie ładu i piękna w miejscach swego życia. Integralną część kształcenia geograficznego stanowi geograficzna edukacja regionalna. Zdobywanie wiedzy geograficznej o „małej ojczyźnie” i własnym regionie oraz sprowadzenie geograficznego poznania do „tu i teraz”, nadaje edukacji konkretny wymiar, który można łatwo przełożyć na działania praktyczne w codziennym życiu ucznia. Ma to szczególne znaczenie w dobie upodmiotowienia społeczności lokalnych, a wraz z tym kształtowania się emocjonalnych więzi ucznia ze swoim miejscem. Treści geograficzne stwarzają doskonałą okazję do prowadzenia edukacji patriotycznej. Istotne jest w niej odniesienie do różnych skal przestrzennych (dom, miejscowość, region, kraj) i czasowych (przeszłość, teraźniejszość, przyszłość). Ważne zadanie geografii kształtującej postawy patriotyczne i poczucie dumy z bycia Polakiem powinno być realizowane za pomocą działań dydaktycznych służących zdobyciu rzetelnej wiedzy na temat dziedzictwa przyrodniczego i kulturowego Polski oraz jej miejsca w Europie i świecie. Ugruntowana świadomość własnej wartości i korzeni oraz tożsamość terytorialna, kształtowana w procesie poznawania geografii własnego regionu oraz kraju ojczystego, stanowi we współczesnym świecie fundament rozumienia innych narodów i kultur bez obawy o utratę własnej tożsamości.",
+  "generalGoals": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Wiedza geograficzna.",
+      "text": "Wiedza geograficzna.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Opanowanie podstawowego słownictwa geograficznego w celu opisywania oraz wyjaśniania występujących w środowisku geograficznym zjawisk i zachodzących w nim procesów.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Poznanie wybranych krajobrazów Polski i świata, ich głównych cech i składników.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Poznanie głównych cech środowiska geograficznego Polski, własnego regionu oraz najbliższego otoczenia – „małej ojczyzny”, a także wybranych krajów i regionów Europy oraz świata.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Poznanie zróżnicowanych form działalności człowieka w środowisku, ich uwarunkowań i konsekwencji oraz dostrzeganie potrzeby racjonalnego gospodarowania zasobami przyrody.",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5.",
+          "text": "Rozumienie zróżnicowania przyrodniczego, społeczno-gospodarczego i kulturowego świata.",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6.",
+          "text": "Identyfikowanie współzależności między elementami środowiska przyrodniczego i społeczno-gospodarczego oraz związków i zależności w środowisku geograficznym na wybranych przykładach w skali lokalnej, regionalnej i globalnej.",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7.",
+          "text": "Określanie prawidłowości w zakresie przestrzennego zróżnicowania warunków środowiska przyrodniczego oraz życia i różnych form działalności człowieka.",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8.",
+          "text": "Integrowanie wiedzy przyrodniczej z wiedzą społeczno-ekonomiczną i humanistyczną.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Umiejętności i stosowanie wiedzy w praktyce.",
+      "text": "Umiejętności i stosowanie wiedzy w praktyce.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Prowadzenie obserwacji i pomiarów w terenie, analizowanie pozyskanych danych i formułowanie wniosków na ich podstawie.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Korzystanie z planów, map, fotografii, rysunków, wykresów, diagramów, danych statystycznych, tekstów źródłowych oraz technologii informacyjno-komunikacyjnych w celu zdobywania, przetwarzania i prezentowania informacji geograficznych.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Interpretowanie map różnej treści.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Określanie związków i zależności między poszczególnymi elementami środowiska przyrodniczego, społeczno-gospodarczego i kulturowego, dokonywanie uogólnień.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Ocenianie zjawisk i procesów społeczno-kulturowych oraz gospodarczych zachodzących w Polsce i różnych regionach świata.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Stawianie pytań oraz proponowanie rozwiązań problemów dotyczących środowiska geograficznego.",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Podejmowanie nowych wyzwań oraz racjonalnych działań prośrodowiskowych i społecznych.",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "Rozwijanie umiejętności percepcji przestrzeni i wyobraźni przestrzennej.",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Podejmowanie konstruktywnej współpracy i rozwijanie umiejętności komunikowania się z innymi.",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10.",
+          "text": "Wykorzystywanie zdobytej wiedzy i umiejętności geograficznych w życiu codziennym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Kształtowanie postaw.",
+      "text": "Kształtowanie postaw.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Rozpoznawanie swoich predyspozycji i talentów oraz rozwijanie pasji i zainteresowań geograficznych.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Łączenie racjonalności naukowej z refleksją nad pięknem i harmonią świata przyrody oraz dziedzictwem kulturowym ludzkości.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Przyjmowanie postawy szacunku do środowiska przyrodniczego i kulturowego oraz rozumienie potrzeby racjonalnego w nim gospodarowania.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Rozwijanie w sobie poczucia tożsamości oraz wykazywanie postawy patriotycznej, wspólnotowej i obywatelskiej.",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Kształtowanie poczucia dumy z piękna ojczystej przyrody i dorobku narodu.",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Kształtowanie pozytywnych – emocjonalnych i duchowych – więzi z najbliższym otoczeniem, krajem ojczystym, a także z całą planetą Ziemią.",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Rozwijanie zdolności percepcji najbliższego otoczenia.",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Rozwijanie postawy współodpowiedzialności za stan środowiska geograficznego, kształtowanie ładu przestrzennego oraz przyszłego rozwoju społeczno-kulturowego i gospodarczego „małej ojczyzny”, własnego regionu i Polski.",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9.",
+          "text": "Przełamywanie stereotypów i kształtowanie postawy szacunku, zrozumienia, akceptacji i poszanowania innych kultur przy jednoczesnym zachowaniu poczucia wartości dziedzictwa kulturowego własnego narodu i własnej tożsamości.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Mapa Polski: mapa ogólnogeograficzna, krajobrazowa, turystyczna (drukowana i cyfrowa), skala mapy, znaki na mapie, treść mapy.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje legendę mapy do odczytywania informacji oraz skalę mapy do obliczania odległości między wybranymi obiektami;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozpoznaje na mapie składniki krajobrazu Polski;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "czyta treść mapy Polski;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "czyta treść mapy lub planu najbliższego otoczenia szkoły, odnosząc je do elementów środowiska geograficznego obserwowanych w terenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Krajobrazy Polski: wysokogórski (Tatry), wyżynny (Wyżyna Krakowsko-Częstochowska), nizinny (Nizina Mazowiecka), pojezierny (Pojezierze Mazurskie), nadmorski (Pobrzeże Słowińskie), wielkomiejski (Warszawa), miejsko-przemysłowy (Wyżyna Śląska), rolniczy (Wyżyna Lubelska).",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wskazuje na mapie położenie krain geograficznych Polski;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "przedstawia główne cechy krajobrazów Polski oraz wykazuje ich zróżnicowanie;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozpoznaje krajobrazy Polski w opisach oraz na filmach i ilustracjach;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "przedstawia podstawowe zależności między składnikami poznawanych krajobrazów;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "opisuje najważniejsze obiekty dziedzictwa przyrodniczego i kulturowego Polski oraz wskazuje je na mapie;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "przedstawia pozytywne i negatywne zmiany w krajobrazach powstałe w wyniku działalności człowieka;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "dokonuje oceny krajobrazu najbliższego otoczenia szkoły pod względem jego ładu i estetyki zagospodarowania podczas zajęć realizowanych w terenie oraz proponuje zmiany w jego zagospodarowaniu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Lądy i oceany na Ziemi: rozmieszczenie lądów i oceanów, pierwsze wyprawy geograficzne.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wskazuje na globusie i mapie świata: bieguny, równik, południk zerowy i 180°, półkule, zwrotniki i koła podbiegunowe;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wymienia nazwy kontynentów i oceanów oraz wskazuje ich położenie na globusie i mapie świata oraz określa ich położenie względem równika i południka zerowego;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wskazuje na mapie wielkie formy ukształtowania powierzchni Ziemi i akweny morskie na trasach pierwszych wypraw geograficznych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": "Krajobrazy świata: wilgotnego lasu równikowego i lasu strefy umiarkowanej, sawanny i stepu, pustyni gorącej i lodowej, tajgi i tundry, śródziemnomorski, wysokogórski Himalajów; strefowość a piętrowość klimatyczno-roślinna na świecie.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wskazuje na mapie położenie poznawanych typów krajobrazów;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "odczytuje wartość i opisuje przebieg temperatury powietrza oraz rozkład opadów atmosferycznych na podstawie klimatogramów i map klimatycznych;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "przedstawia główne cechy i porównuje poznawane krajobrazy świata oraz rozpoznaje je w opisach, na filmach i ilustracjach;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "rozpoznaje rośliny i zwierzęta typowe dla poznawanych krajobrazów;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "prezentuje niektóre przykłady budownictwa, sposobów gospodarowania, głównych zajęć mieszkańców poznawanych obszarów;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "identyfikuje przykłady współzależności między składnikami poznawanych krajobrazów i warunkami życia człowieka;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "wykazuje związek między położeniem wybranych krajobrazów na kuli ziemskiej, warunkami klimatycznymi i głównymi cechami krajobrazów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "label": "V.",
+      "title": "Ruchy Ziemi: Ziemia w Układzie Słonecznym; ruch obrotowy i obiegowy; następstwa ruchów Ziemi.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "porównuje wyniki pomiaru wysokości Słońca w różnych porach dnia i roku;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "demonstruje przy użyciu modeli (np. tellurium lub globusa) ruch obrotowy Ziemi, określa jego kierunek, czas trwania, miejsca wschodu i zachodu Słońca oraz południa słonecznego;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wyjaśnia związek między ruchem obrotowym a widomą wędrówką i górowaniem Słońca, istnieniem dnia i nocy, występowaniem stref czasowych;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "demonstruje przy użyciu modeli (np. tellurium lub globusów) ruch obiegowy Ziemi;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "porównuje oświetlenie Ziemi w pierwszych dniach astronomicznych pór roku;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wykazuje związek między ruchem obiegowym Ziemi a strefami jej oświetlenia oraz strefowym zróżnicowaniem klimatu i krajobrazów na Ziemi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "label": "VI.",
+      "title": "Współrzędne geograficzne: szerokość i długość geograficzna; położenie matematyczno-geograficzne punktów i obszarów; rozciągłość południkowa i równoleżnikowa.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "odczytuje szerokość i długość geograficzną wybranych punktów na globusie i mapie;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "na podstawie podanych współrzędnych geograficznych wskazuje położenie punktów i obszarów na mapach w różnych skalach;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wyznacza w terenie współrzędne geograficzne dowolnych punktów (za pomocą mapy lub GPS).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "label": "VII.",
+      "title": "Geografia Europy: położenie i granice kontynentu; podział polityczny Europy; rola Unii Europejskiej; główne cechy środowiska przyrodniczego Europy; zjawiska występujące na granicach płyt litosfery; rozmieszczenie i migracje ludności oraz starzenie się społeczeństw;",
+      "intro": "wielkie europejskie metropolie; zróżnicowanie źródeł energii w krajach europejskich; przemysł i usługi w wybranych krajach europejskich; turystyka w Europie Południowej. Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "charakteryzuje położenie, przebieg granic oraz linii brzegowej Europy;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "wskazuje na mapie państwa Europy oraz przedstawia rolę Unii Europejskiej w przemianach społecznych i gospodarczych kontynentu;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "charakteryzuje ukształtowanie powierzchni Europy;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "na przykładzie Islandii określa związek między położeniem na granicy płyt litosfery a występowaniem wulkanów i trzęsień ziemi;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "przedstawia zróżnicowanie klimatyczne Europy oraz czynniki, które o nim decydują;",
+          "items": []
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "wyjaśnia rozmieszczenie ludności oraz główne przyczyny i skutki starzenia się społeczeństw w Europie;",
+          "items": []
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "przedstawia społeczno-ekonomiczne i kulturowe konsekwencje migracji ludności na obszarze Europy;",
+          "items": []
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "określa podobieństwa i różnice między wielkimi miastami Europy: Londynem i Paryżem;",
+          "items": []
+        },
+        {
+          "code": "VII.9",
+          "label": "9)",
+          "text": "wykazuje związek między cechami środowiska przyrodniczego wybranych krajów Europy a wykorzystaniem różnych źródeł energii oraz wyszukuje i prezentuje informacje o skutkach ich wykorzystywania dla środowiska geograficznego;",
+          "items": []
+        },
+        {
+          "code": "VII.10",
+          "label": "10)",
+          "text": "przedstawia znaczenie nowoczesnego przemysłu i usług w gospodarce na przykładzie Francji;",
+          "items": []
+        },
+        {
+          "code": "VII.11",
+          "label": "11)",
+          "text": "wykazuje związki między rozwojem turystyki w Europie Południowej a warunkami przyrodniczymi oraz dziedzictwem kultury śródziemnomorskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "label": "VIII.",
+      "title": "Sąsiedzi Polski: przemiany przemysłu w Niemczech; dziedzictwo kulturowe Litwy i Białorusi; środowisko przyrodnicze i atrakcje turystyczne Czech i Słowacji; problemy polityczne, społeczne i gospodarcze Ukrainy; zróżnicowanie przyrodnicze Rosji; relacje Polski z sąsiadami.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "charakteryzuje przemiany w strukturze przemysłu w Niemczech na przykładzie Nadrenii Północnej-Westfalii;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "przedstawia wybrane walory środowiska przyrodniczego i kulturowego Litwy i Białorusi;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "przedstawia przykłady atrakcji turystycznych Czech i Słowacji;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "rozumie problemy polityczne, społeczne i gospodarcze Ukrainy;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "wykazuje zróżnicowanie środowiska przyrodniczego Rosji;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "charakteryzuje relacje Polski z krajami sąsiadującymi;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "uzasadnia potrzebę kształtowania dobrych relacji Polski z jej sąsiadami.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "label": "IX.",
+      "title": "Środowisko przyrodnicze Polski na tle Europy: położenie geograficzne Polski; wpływ ruchów górotwórczych i zlodowaceń na rzeźbę Europy i Polski; przejściowość klimatu Polski;",
+      "intro": "Morze Bałtyckie; główne rzeki Polski i ich systemy; główne typy gleb w Polsce; lasy w Polsce; dziedzictwo przyrodnicze Polski, surowce mineralne Polski. Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "określa położenie fizycznogeograficzne i polityczne Polski, wskazuje na mapie przebieg jej granic (w tym morskich wód wewnętrznych);",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "odczytuje szerokość i długość geograficzną wybranych punktów na mapie Polski i Europy;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "na podstawie podanych współrzędnych geograficznych wskazuje skrajne punkty Polski i Europy oraz wyjaśnia konsekwencje rozciągłości południkowej i równoleżnikowej ich obszarów;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wskazuje na mapie województwa i ich stolice;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "przedstawia wpływ ruchów górotwórczych i zlodowaceń w Europie na ukształtowanie powierzchni Polski;",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "wymienia główne czynniki kształtujące klimat Polski;",
+          "items": []
+        },
+        {
+          "code": "IX.7",
+          "label": "7)",
+          "text": "charakteryzuje elementy klimatu Polski oraz długość okresu wegetacyjnego;",
+          "items": []
+        },
+        {
+          "code": "IX.8",
+          "label": "8)",
+          "text": "wyszukuje i prezentuje informacje z zakresu prognozowania pogody i zmian klimatu Polski oraz wyjaśnia wpływ zmienności pogody w Polsce na rolnictwo, transport i turystykę;",
+          "items": []
+        },
+        {
+          "code": "IX.9",
+          "label": "9)",
+          "text": "przedstawia główne cechy przyrodnicze Morza Bałtyckiego oraz przyczyny degradacji jego wód;",
+          "items": []
+        },
+        {
+          "code": "IX.10",
+          "label": "10)",
+          "text": "opisuje walory przyrodnicze Wisły i Odry oraz charakteryzuje systemy rzeczne tych rzek;",
+          "items": []
+        },
+        {
+          "code": "IX.11",
+          "label": "11)",
+          "text": "wyróżnia najważniejsze cechy gleb charakterystycznych dla obszaru Polski, wskazuje ich rozmieszczenie na mapie oraz ocenia przydatność rolniczą;",
+          "items": []
+        },
+        {
+          "code": "IX.12",
+          "label": "12)",
+          "text": "rozróżnia rodzaje lasów w Polsce (na podstawie filmu, ilustracji lub w terenie);",
+          "items": []
+        },
+        {
+          "code": "IX.13",
+          "label": "13)",
+          "text": "wskazuje na mapie parki narodowe oraz podaje przykłady rezerwatów przyrody, parków krajobrazowych i pomników przyrody występujących na obszarze własnego regionu;",
+          "items": []
+        },
+        {
+          "code": "IX.14",
+          "label": "14)",
+          "text": "podaje argumenty za koniecznością zachowania walorów dziedzictwa przyrodniczego;",
+          "items": []
+        },
+        {
+          "code": "IX.15",
+          "label": "15)",
+          "text": "wskazuje na mapie rozmieszczenie głównych surowców mineralnych Polski oraz omawia ich znaczenie gospodarcze.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "label": "X.",
+      "title": "Społeczeństwo i gospodarka Polski na tle Europy: rozmieszczenie ludności, struktura ludności Polski (wiekowa, narodowościowa, wyznaniowa, zatrudnienia); migracje Polaków;",
+      "intro": "zróżnicowanie polskich miast; sektory gospodarki Polski; rolnictwo Polski; zmiany struktury przemysłu Polski; zróżnicowanie usług i ich rola w rozwoju gospodarki; rozwój komunikacji; atrakcyjność turystyczna Polski. Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "wyjaśnia zróżnicowanie gęstości zaludnienia na obszarze Polski na podstawie map tematycznych;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "analizuje zmiany liczby ludności Polski po 1945 r. na podstawie danych statystycznych;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "analizuje piramidę wieku i płci ludności Polski;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "porównuje zmiany w przyroście naturalnym i rzeczywistym ludności w Polsce i wybranych krajach Europy;",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "przedstawia przyczyny i skutki migracji zagranicznych w Polsce;",
+          "items": []
+        },
+        {
+          "code": "X.6",
+          "label": "6)",
+          "text": "przedstawia na podstawie materiałów źródłowych zróżnicowanie narodowościowe, etniczne i wyznaniowe ludności Polski;",
+          "items": []
+        },
+        {
+          "code": "X.7",
+          "label": "7)",
+          "text": "wykazuje znaczenie poszczególnych sektorów gospodarki w rozwoju kraju oraz określa różnice w strukturze zatrudnienia ludności w Polsce i wybranych państwach europejskich;",
+          "items": []
+        },
+        {
+          "code": "X.8",
+          "label": "8)",
+          "text": "analizuje poziom urbanizacji w Polsce i Europie, rozmieszczenie i wielkość miast w Polsce oraz identyfikuje przyczyny rozwoju największych polskich miast;",
+          "items": []
+        },
+        {
+          "code": "X.9",
+          "label": "9)",
+          "text": "opisuje warunki przyrodnicze i pozaprzyrodnicze rozwoju rolnictwa w Polsce;",
+          "items": []
+        },
+        {
+          "code": "X.10",
+          "label": "10)",
+          "text": "przedstawia na podstawie map przestrzenne zróżnicowanie głównych upraw i chowu zwierząt w Polsce oraz ich znaczenie gospodarcze;",
+          "items": []
+        },
+        {
+          "code": "X.11",
+          "label": "11)",
+          "text": "wyjaśnia przyczyny zmian w strukturze przemysłu Polski;",
+          "items": []
+        },
+        {
+          "code": "X.12",
+          "label": "12)",
+          "text": "podaje przykłady różnych rodzajów usług w Polsce;",
+          "items": []
+        },
+        {
+          "code": "X.13",
+          "label": "13)",
+          "text": "charakteryzuje na przykładach walory turystyczne Polski oraz wybrane obiekty z Listy Światowego Dziedzictwa Kulturowego i Przyrodniczego Ludzkości położone w Polsce;",
+          "items": []
+        },
+        {
+          "code": "X.14",
+          "label": "14)",
+          "text": "podaje przykłady osiągnięć Polaków w różnych dziedzinach życia społeczno-gospodarczego oraz sukcesów polskich przedsiębiorstw na arenie międzynarodowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "label": "XI.",
+      "title": "Relacje między elementami środowiska geograficznego na przykładzie wybranych obszarów Polski. Wpływ: sposobu zagospodarowania dorzecza na występowanie powodzi;",
+      "intro": "warunków przyrodniczych (zasobów surowców mineralnych, wiatru, wód i usłonecznienia) i pozaprzyrodniczych na energetykę; rozwoju dużych miast na przekształcenia strefy podmiejskiej; procesów migracyjnych na strukturę wieku i zmiany w zaludnieniu obszarów wiejskich; przemian gospodarczych po 1989 r. na zmiany struktury zatrudnienia; transportu na rozwój działalności gospodarczej; walorów środowiska przyrodniczego i dziedzictwa kulturowego na rozwój turystyki. Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "przedstawia metody ochrony przeciwpowodziowej oraz określa wpływ zabudowy obszarów zalewowych i tworzenia sztucznych zbiorników wodnych na występowanie i skutki powodzi na przykładzie Dolnego Śląska i Małopolski;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "analizuje warunki przyrodnicze i pozaprzyrodnicze sprzyjające produkcji energii ze źródeł nieodnawialnych i odnawialnych oraz określa ich wpływ na rozwój energetyki na przykładzie województw pomorskiego i łódzkiego;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "identyfikuje związki między rozwojem dużych miast a zmianami w strefach podmiejskich w zakresie użytkowania i zagospodarowania terenu, stylu zabudowy oraz struktury ludności na przykładzie obszarów metropolitalnych Warszawy i Krakowa;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "wyjaśnia wpływ migracji na strukturę wieku i zmiany w zaludnieniu na obszarach wiejskich na przykładach wybranych gmin województw zachodniopomorskiego i podlaskiego;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "wykazuje wpływ przemian gospodarczych w Polsce po 1989 r. na zmiany struktury zatrudnienia na przykładzie konurbacji katowickiej i aglomeracji łódzkiej;",
+          "items": []
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "identyfikuje związki między transportem morskim a lokalizacją inwestycji przemysłowych i usługowych na przykładzie Trójmiasta;",
+          "items": []
+        },
+        {
+          "code": "XI.7",
+          "label": "7)",
+          "text": "określa wpływ walorów przyrodniczych Pobrzeża Bałtyku oraz dziedzictwa kulturowego Małopolski na rozwój turystyki na tych obszarach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "label": "XII.",
+      "title": "Własny region: źródła informacji o regionie; dominujące cechy środowiska przyrodniczego i gospodarki; walory turystyczne.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "wskazuje położenie swojego regionu geograficznego na mapie Polski;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "podaje główne cechy środowiska przyrodniczego regionu na podstawie map tematycznych;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "prezentuje główne cechy gospodarki regionu na podstawie wyszukanych danych statystycznych i map tematycznych;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "przedstawia w wybranej formie (np. prezentacji multimedialnej, plakatu, filmu, wystawy fotograficznej) przyrodnicze i kulturowe walory regionu;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "projektuje trasę wycieczki krajoznawczej po własnym regionie na podstawie wyszukanych źródeł informacji;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "wykazuje zależności między elementami środowiska geograficznego na podstawie obserwacji terenowych przeprowadzonych w wybranym miejscu własnego regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "label": "XIII.",
+      "title": "„Mała ojczyzna”: obszar, środowisko geograficzne, atrakcyjność, tożsamość.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "określa obszar utożsamiany z własną „małą ojczyzną” jako symboliczną przestrzenią w wymiarze lokalnym (np. gmina, miasto, wieś, dzielnica dużego miasta lub układ lokalny o nieokreślonych granicach administracyjnych);",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "rozpoznaje w terenie główne obiekty decydujące o atrakcyjności „małej ojczyzny”;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "przedstawia w wybranej formie (np. prezentacji multimedialnej, plakatu, filmu, wystawy fotograficznej) atrakcyjność „małej ojczyzny” jako miejsca zamieszkania i działalności gospodarczej na podstawie informacji wyszukanych w różnych źródłach;",
+          "items": []
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "projektuje na podstawie własnych obserwacji terenowych działania służące zachowaniu walorów środowiska geograficznego (przyrodniczego i kulturowego) oraz poprawie warunków życia lokalnej społeczności.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "label": "XIV.",
+      "title": "Wybrane problemy i regiony geograficzne Azji: Azja jako kontynent kontrastów geograficznych; pacyficzny „pierścień ognia”; klimat monsunowy w Azji Południowo-Wschodniej; Japonia – gospodarka na tle warunków przyrodniczych i społeczno-kulturowych;",
+      "intro": "Chiny – rozmieszczenie ludności, problemy demograficzne oraz znaczenie w gospodarce światowej; Indie krajem wielkich możliwości rozwojowych oraz kontrastów społecznych i gospodarczych; Bliski Wschód – kultura regionu, ropa naftowa, obszar konfliktów zbrojnych. Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "wykazuje na podstawie map ogólnogeograficznych i tematycznych, że Azja jest obszarem wielkich geograficznych kontrastów;",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "identyfikuje związki między przebiegiem granic płyt litosfery a występowaniem rowów tektonicznych, wulkanów, trzęsień ziemi i tsunami;",
+          "items": []
+        },
+        {
+          "code": "XIV.3",
+          "label": "3)",
+          "text": "dyskutuje na temat sposobów zapobiegania tragicznym skutkom trzęsień ziemi i tsunami;",
+          "items": []
+        },
+        {
+          "code": "XIV.4",
+          "label": "4)",
+          "text": "wykazuje związek między cechami klimatu monsunowego a rytmem upraw i „kulturą ryżu” w Azji Południowo-Wschodniej;",
+          "items": []
+        },
+        {
+          "code": "XIV.5",
+          "label": "5)",
+          "text": "przedstawia znaczenie warunków przyrodniczych i czynników społeczno-kulturowych w tworzeniu nowoczesnej gospodarki Japonii;",
+          "items": []
+        },
+        {
+          "code": "XIV.6",
+          "label": "6)",
+          "text": "na podstawie mapy wyjaśnia zróżnicowanie gęstości zaludnienia na obszarze Chin;",
+          "items": []
+        },
+        {
+          "code": "XIV.7",
+          "label": "7)",
+          "text": "przedstawia kierunki rozwoju gospodarczego Chin oraz ocenia ich znaczenie w gospodarce światowej;",
+          "items": []
+        },
+        {
+          "code": "XIV.8",
+          "label": "8)",
+          "text": "przedstawia możliwości rozwoju gospodarczego Indii oraz kontrasty społeczne w tym kraju;",
+          "items": []
+        },
+        {
+          "code": "XIV.9",
+          "label": "9)",
+          "text": "charakteryzuje region Bliskiego Wschodu pod względem cech kulturowych oraz zasobów ropy naftowej i poziomu rozwoju gospodarczego;",
+          "items": []
+        },
+        {
+          "code": "XIV.10",
+          "label": "10)",
+          "text": "wskazuje na mapie miejsca konfliktów zbrojnych na Bliskim Wschodzie, identyfikuje ich główne przyczyny i skutki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "label": "XV.",
+      "title": "Wybrane problemy i regiony geograficzne Afryki: położenie Afryki i jego wpływ na cyrkulację powietrza i rozmieszczenie opadów atmosferycznych; strefowość klimatyczno-roślinno-glebowa; warunki gospodarowania człowieka w strefie Sahelu – problem zachowania równowagi ekologicznej; rozwój turystyki w Afryce; przyczyny niedożywienia w Afryce;",
+      "intro": "tradycyjna i nowoczesna gospodarka w Afryce. Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "wykazuje związek rozmieszczenia opadów w Afryce z cyrkulacją powietrza w strefie międzyzwrotnikowej;",
+          "items": []
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "wyjaśnia na podstawie map tematycznych istnienie strefowości klimatyczno-roślinno-glebowej w Afryce;",
+          "items": []
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "wyjaśnia związki między warunkami przyrodniczymi a możliwościami gospodarowania w strefie Sahelu oraz przyczyny procesu pustynnienia;",
+          "items": []
+        },
+        {
+          "code": "XV.4",
+          "label": "4)",
+          "text": "określa związki między walorami przyrodniczymi i kulturowymi a rozwojem turystyki na przykładzie wybranego kraju Afryki;",
+          "items": []
+        },
+        {
+          "code": "XV.5",
+          "label": "5)",
+          "text": "identyfikuje na podstawie tekstów źródłowych przyczyny i skutki niedożywienia ludności Afryki;",
+          "items": []
+        },
+        {
+          "code": "XV.6",
+          "label": "6)",
+          "text": "określa rolę tradycyjnych i nowoczesnych działów gospodarki w rozwoju wybranych krajów Afryki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "label": "XVI.",
+      "title": "Wybrane problemy i regiony geograficzne Ameryki Północnej i Południowej:",
+      "intro": "rozciągłość południkowa i ukształtowanie powierzchni; cyklony w Ameryce Północnej; problemy zagospodarowania Amazonii; sytuacja rdzennej ludności; slumsy w wielkich miastach; megalopolis; Dolina Krzemowa jako przykład technopolii; znaczenie gospodarcze Stanów Zjednoczonych w świecie. Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "przedstawia cechy ukształtowania powierzchni Ameryki Północnej i Południowej na podstawie map;",
+          "items": []
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "identyfikuje skutki występowania tornad i cyklonów tropikalnych w Ameryce Północnej;",
+          "items": []
+        },
+        {
+          "code": "XVI.3",
+          "label": "3)",
+          "text": "identyfikuje konflikt interesów między gospodarczym wykorzystaniem Amazonii a ekologicznymi skutkami jej wylesiania;",
+          "items": []
+        },
+        {
+          "code": "XVI.4",
+          "label": "4)",
+          "text": "ocenia sytuację rdzennej ludności na przykładzie Ameryki Północnej lub Południowej;",
+          "items": []
+        },
+        {
+          "code": "XVI.5",
+          "label": "5)",
+          "text": "określa cechy megalopolis w Ameryce Północnej oraz wyjaśnia przyczyny powstawania slumsów w wielkich miastach na przykładzie Ameryki Południowej;",
+          "items": []
+        },
+        {
+          "code": "XVI.6",
+          "label": "6)",
+          "text": "na przykładzie Doliny Krzemowej wyjaśnia przyczyny rozwoju technopolii oraz jej znaczenie w rozwoju gospodarki opartej na wiedzy;",
+          "items": []
+        },
+        {
+          "code": "XVI.7",
+          "label": "7)",
+          "text": "na podstawie danych statystycznych określa rolę Stanów Zjednoczonych w gospodarce światowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "label": "XVII.",
+      "title": "Wybrane problemy i regiony geograficzne Australii i Oceanii: środowisko przyrodnicze; rozmieszczenie ludności i gospodarka.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "przedstawia specyfikę środowiska przyrodniczego Australii i Oceanii;",
+          "items": []
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "przedstawia rozmieszczenie ludności i główne cechy gospodarki Australii na tle warunków przyrodniczych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "label": "XVIII.",
+      "title": "Geografia obszarów okołobiegunowych: środowisko przyrodnicze; skutki zmian klimatu.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "charakteryzuje położenie i środowisko przyrodnicze Antarktydy oraz wyjaśnia konieczność zachowania jej statusu określonego Traktatem Antarktycznym;",
+          "items": []
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "wyszukuje i prezentuje informacje o skutkach zmian klimatycznych, w tym zmianach zlodzenia, dla środowiska geograficznego obszarów okołobiegunowych.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Zakłada się realizację przedstawionych treści kształcenia, podzielonych na 18 działów tematycznych, w klasach od piątej do ósmej. Proponuje się następujące założenia realizacji działów tematycznych w poszczególnych klasach: w V klasie: działy I–IV, w VI klasie: działy V–VIII, w VII klasie: działy IX–XIII, w VIII klasie: działy XIV–XVIII.\nZasadnicza część podstawy programowej w zakresie przedmiotu geografia zawiera zarówno treści nauczania, jak i związane z nimi wymagania szczegółowe. Bardzo istotne jest ich właściwe odczytywanie. Wyartykułowane treści wskazują dość szeroko na zagadnienia, których dotyczyć może materiał realizowany podczas zajęć – daje to nauczycielowi pewną swobodę w doborze szczegółowych treści zajęć. Natomiast wymienione pod treściami, powiązane z nimi wymaganie szczegółowe, powinno być traktowane jako efekt, do osiągnięcia którego (i tylko tego) powinien czuć się zobowiązany zarówno uczeń, jak również nauczyciel, np. jeśli treść wymagania brzmi: „na przykładzie Islandii określa związek między położeniem na granicy płyt litosfery a występowaniem wulkanów i trzęsień ziemi” to należy skupić uwagę na wyeksponowaniu tego związku przez: wyjaśnienie co to są płyty litosfery, ukazanie położenia Islandii na granicy odsuwających się od siebie płyt, przybliżenie zjawiska trzęsień ziemi, wybuchu wulkanu i ewentualnie gejzerów jako zjawisk, które towarzyszą rozsuwaniu się płyt litosfery. Nie ma potrzeby szczegółowego analizowania budowy wnętrza Ziemi, procesu subdukcji i ryftu, szczegółowego omawiania przyczyn i skutków trzęsienia ziemi oraz powstawania wulkanów, analizowania budowy wulkanu czy produktów jego wybuchu. Istotą tych zajęć jest dążenie do ukazania zależności i zainteresowania ucznia zjawiskiem, a nie opanowanie wielu nowych pojęć i poznania szczegółów zjawisk i procesów. Należy podkreślić, że dobór treści wymagań szczegółowych sprzyja kształtowaniu postaw opisanych w wymaganiach ogólnych, które wskazują konieczność systematycznych działań nauczyciela, np. jeśli treść wymagania ogólnego brzmi „kształtowanie poczucia dumy z piękna ojczystej przyrody i dorobku narodu”, to podczas realizacji odpowiednich wymagań szczegółowych z różnych działów należy eksponować znaczenie np. obiektów dziedzictwa przyrodniczego i kulturowego własnego regionu i Polski, krajobrazów Polski, walorów przyrodniczych, kulturowych, turystycznych, sukcesów polskich naukowców, podróżników czy przedsiębiorstw na arenie międzynarodowej. Celem działań nauczyciela w zakresie kształtowania postaw powinno być wdrożenie odpowiednich zasad postępowania w życiu codziennym, a następnie podejmowanie przez uczniów samodzielnych działań w tym zakresie, takich jak np. planowanie i realizowanie podróży w celu poznawania dziedzictwa przyrodniczego i kulturowego Polski.\nGłównym celem poznawania krajobrazów w klasie V jest przybliżenie najważniejszych cech krajobrazów, kształtowanie w uczniach umiejętności ich opisu oraz rozumienie prostych współzależności. Ważną umiejętnością kształconą w tej klasie jest czytanie mapy, wskazywanie na niej położenia krain geograficznych Polski oraz obszarów o określonych cechach krajobrazu. W dziale II wskazano konkretne krainy, na przykładzie których omawiane winny być poszczególne typy krajobrazów. Istnieje jednak możliwość realizacji wymienionych w tym dziale wymagań także w odniesieniu do innych krain geograficznych bliższych uczniom, w ramach dodatkowego czasu, jaki pozostaje do dyspozycji nauczyciela. Przy poznawaniu krajobrazów świata ważne jest wykorzystywanie klimatogramów i map klimatycznych do wyjaśniania zależności między położeniem wybranych krajobrazów na kuli ziemskiej, warunkami klimatycznymi, roślinnością i innymi głównymi cechami krajobrazów. Istotnym założeniem dydaktycznym jest kształtowanie umiejętności porównywania, to jest przeciwstawiania (określania różnic) i podawania podobieństw w cechach zestawionych parami krajobrazów świata. Wprowadzenie ruchów Ziemi po krajobrazach pozwala na potraktowanie poznawania zróżnicowania strefowego krajobrazów jako swego rodzaju sytuacji problemowej, poprzedzającej postawienie problemu dotyczącego przyczyn tego zróżnicowania, a następnie szukania jego rozwiązania w istnieniu stref oświetlenia jako najważniejszej konsekwencji ruchu obiegowego.\nKluczowym zadaniem geografii w klasie VI–VIII, odnoszącym się do geografii regionalnej Europy i świata, jest rozumienie zróżnicowania środowiska geograficznego na Ziemi, najważniejszych problemów współczesnego świata jak również kontynuacja poznawania relacji człowiek – przyroda. Dobór regionów uwarunkowany jest rangą, aktualnością i reprezentatywnością problemów, które można omówić na ich przykładzie. Został on również podporządkowany poznaniu podstaw geografii ogólnej: fizycznej i społeczno-ekonomicznej. Jest przy tym istotne, aby ukazując dane zjawisko lub proces geograficzny na dobrze dobranym, poglądowym przykładzie, nie ograniczać jego występowania do tego jednego miejsca, ale dokonywać jak najczęściej tzw. transferu, to jest szukania i wskazywania na mapie innych miejsc, w których ono również występuje. Treści z zakresu geografii regionalnej powinny być okazją do określania wzajemnych relacji człowiek – przyroda oraz służyć rozwijaniu myślenia geograficznego, szczególnie myślenia przyczynowo-skutkowego, dotyczącego poznawania związków i zależności zachodzących:\n1) w samym środowisku przyrodniczym;\n2) między warunkami naturalnymi i gospodarką człowieka;\n3) w gospodarce i życiu społeczno-kulturowym na poznawanych obszarach.\nTen rodzaj poznania powinien pomóc uczniowi lepiej rozumieć współczesną rzeczywistość, zachodzące w niej zmiany oraz zróżnicowanie regionalne świata. Istotne jest przy tym koncentrowanie treści lekcji na przewodnim zagadnieniu, zależnościach, natomiast unikanie wprowadzania wątków pobocznych oraz stylu encyklopedyczno-schematycznego. Ważne jest wprowadzanie w realizacji tematyki geografii regionalnej myślenia refleksyjnego i kontemplacji (m.in. krajobrazu, znaczeń nadawanych mu przez społeczności zamieszkujące dane terytorium, odmienności doświadczeń mieszkańców obszarów o różnych warunkach przyrodniczych). Warto w planowaniu lekcji przewidzieć czas na analizę odpowiednio dobranych materiałów ilustracyjnych, prezentujących typowy dla danego regionu krajobraz kulturowy, wyrażający relacje przyroda – człowiek i człowiek – przyroda.\nW klasie VII uczeń poznaje geografię Polski. Poszczególne zagadnienia z zakresu geografii fizycznej i geografii społeczno-ekonomicznej rozpatrywane są na tle geografii Europy. Powiązanie treści odnoszących się do geografii własnego kraju z podobnymi dotyczącymi Europy pozwala na ukazanie związków i zależności poszczególnych zjawisk, procesów i problemów. Ukazywanie relacji między elementami środowiska geograficznego na wybranych obszarach Polski pozwala na praktyczne wykorzystywanie wiedzy i umiejętności geograficznych w celu lepszego rozumienia współzależności w środowisku geograficznym ojczystego kraju. Nauczyciel może rozszerzyć podstawowy zakres treści dotyczący środowiska przyrodniczego oraz społeczeństwa i gospodarki Polski o przykłady miejsc, które uzna za niezbędne do pełniejszego przedstawienia relacji między elementami środowiska geograficznego w Polsce. Dotyczy to w szczególności działu XI, w którym wymagania można osiągnąć także na przykładzie województwa lub aglomeracji bliskich uczniom, pod warunkiem występowania wymienionych zależności na tym terenie i porównania z innym, wskazanym w tym dziale, obszarem.\nWażnymi metodami i formami kształcenia są realizacja projektu edukacyjnego oraz zajęcia w terenie. Szkoła powinna zapewnić warunki do bezpiecznego prowadzenia przez uczniów prac badawczych oraz obserwacji terenowych, koniecznych do realizacji niektórych wymagań, co zostało oznaczone w ich treści. Podczas tych zajęć nauczyciel winien otrzymać wsparcie ze strony dyrekcji szkoły, władz samorządowych i społeczności lokalnej, a sam aktywnie uczestniczyć w tworzeniu odpowiednich warunków organizacyjnych do ich prowadzenia. Zakres tych zajęć nie powinien być ograniczony do wymagań szczegółowych, w których zamieszczono informację o konieczności ich przeprowadzenia w terenie. Ważne jest, aby podczas zajęć organizowanych w terenie była wykorzystywana mapa. Zbieranie materiałów i informacji o własnym regionie i „małej ojczyźnie” może być zakończone publiczną prezentacją opracowanych wyników na forum klasy lub szkoły (np. w obecności rodziców w ostatnim miesiącu roku szkolnego).\nWykorzystanie walorów edukacyjno-wychowawczych geografii i realizacja zakładanych osiągnięć ucznia może zachodzić tylko w warunkach aktywnego i świadomego konstruowania wiedzy przez ucznia, a nie transmisji wiedzy od nauczyciela do ucznia.\nRealizacja celów kształcenia geograficznego powinna odbywać się przez:\n1) stosowanie metod umożliwiających kształtowanie umiejętności obserwacji (krajobrazów, zjawisk, procesów naturalnych i antropogenicznych) podczas zajęć w terenie (obowiązkowych i realizowanych w znacznie większym wymiarze niż dotychczas);\n2) traktowanie mapy (w tym cyfrowej) jako podstawowego źródła informacji oraz pomocy służącej kształtowaniu umiejętności myślenia geograficznego;\n3) wykorzystanie technologii informacyjno-komunikacyjnych do pozyskiwania, gromadzenia, analizy i prezentacji informacji o środowisku geograficznym i działalności człowieka, w tym map synoptycznych oraz informacji o skutkach zmian klimatu;\n4) stosowanie metody projektu w celu stworzenia warunków do podejmowania przez uczniów badań terenowych oraz konfrontowania informacji pozyskanych z różnych źródeł wiedzy geograficznej (w tym zasobów cyfrowych) z samodzielnie zgromadzonymi danymi;\n5) organizowanie debat, seminariów, konkursów, wystaw fotograficznych, opracowywanie przewodników, folderów, portfolio, w tym z wykorzystaniem środków informatycznych i nowoczesnych technik multimedialnych;\n6) stosowanie w większym zakresie strategii wyprzedzającej, która polega na wcześniejszym przygotowywaniu się uczniów do lekcji, przez zbieranie informacji, wykonywanie zadań oraz samodzielne uczenie się przed lekcją z wykorzystaniem m.in. odpowiednich aplikacji komputerowych i zasobów Internetu;\n7) wprowadzenie takich metod i środków, które stwarzają warunki do dostrzegania piękna otaczającego świata w różnych jego aspektach, sprzyjających kontemplacji wartości przyrody i obiektów dziedzictwa kulturowego;\n8) stosowanie w jak największym zakresie pracy w grupach, stwarzającej warunki do kształtowania umiejętności komunikacji, współpracy, odpowiedzialności.\nIstotne jest odejście od metod podających i przejście do kształcenia poszukującego. Najbardziej kształcącymi metodami nauczania są te, które aktywizują ucznia, umożliwiając mu konstruowanie wiedzy przez samodzielne obserwowanie, analizowanie, porównywanie, wnioskowanie, ocenianie, projektowanie i podejmowanie działań sprzyjających rozwiązywaniu problemów dotyczących środowiska geograficznego. Do decyzji nauczyciela pozostawia się rozszerzenie treści z zakresu pogody i klimatu – ze względu na ich znaczenie praktyczne – np. o analizę meteorogramów, a także aktualizowanie danych klimatycznych zamieszczonych w podręcznikach. Ważne jest stosowanie różnego rodzaju form ćwiczeniowych (z mapą, ilustracjami, tekstem źródłowym), metod aktywizujących (m.in. graficznego zapisu, decyzyjnych, metody problemowej, dyskusji, SWOT), metod waloryzacyjnych, w tym eksponujących.\nPodstawową zasadą doboru środków dydaktycznych i metod powinno być systematyczne korzystanie z atlasu, ściennych map geograficznych oraz zasobów kartograficznych Internetu. Posługiwanie się mapą, orientowanie się w przestrzeni geograficznej, wykazywanie zróżnicowania przestrzennego składników przyrodniczych i działalności człowieka w środowisku geograficznym oraz interpretacja treści map jest podstawowym celem edukacji na tym poziomie.\nW nauczaniu i uczeniu się geografii w szkole podstawowej wskazane jest stosowanie metody studiów przykładowych stanowiących szczegółowe studium jednostki (regionu, jednostki administracyjnej, miasta, wsi, gospodarstwa rolnego, innych obiektów geograficznych) dobrze reprezentującego typowe cechy, zjawiska, procesy i relacje człowiek – przyroda.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "121 wymagań szczegółowych (łącznie z podpunktami), 3 celów ogólnych."
+  }
+}

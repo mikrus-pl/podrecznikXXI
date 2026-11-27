@@ -1,0 +1,542 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "muzyka",
+  "subjectName": "Muzyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "description": "Powszechna edukacja muzyczna adresowana jest do wszystkich uczestników procesu edukacyjnego niezależnie od poziomu zdolności i umiejętności muzycznych, postaw, zainteresowań czy przekonań. Podstawowym jej celem jest przygotowanie świadomych odbiorców i uczestników kultury muzycznej. Muzyka jest szczególną dziedziną sztuk pięknych, która stymuluje wielostronny, harmonijny i całościowy rozwój ucznia. Poprzez realizację wszystkich jej funkcji: wychowawczej, poznawczej, kształcącej, kompensacyjno-terapeutycznej, estetycznej, integrującej, ludycznej i kreacyjnej, przyczynia się do kształtowania osobowości młodego człowieka otwartego na świat i wyzwania, które niesie współczesność. Zadaniem muzyki jest przede wszystkim rozwijanie wrażliwości, wyobraźni i kreatywności uczniów. Nie do przecenienia jest również znaczenie emocjonalne muzyki, które niesie aktywne muzykowanie i jej percepcja. Emocjonalność stanowi istotny czynnik kształtujący rozwój ucznia i determinujący postrzeganie siebie, innych ludzi i świata. Znaczącą rolę w tym procesie pełni nauczyciel muzyki, którego zadaniem jest nieustanne dążenie do uwrażliwienia ucznia na jej piękno, potrzebę obcowania z nią, przyjemność jaką niesie oraz na uświadomienie obecności muzyki w życiu człowieka, każdej grupy społecznej, kultury i czasu historycznego. Szczególnie ważne jest, aby uczeń doświadczał radości z muzykowania. Uzupełnieniem muzykowania podczas zajęć oraz szansą na rozwijanie zainteresowań, predyspozycji i uzdolnień uczniów może być ich udział w zespole muzycznym. Zajęcia te powinny odbywać się w grupie międzyklasowej, na poziomie danego etapu edukacyjnego. Wyjątkowe znaczenie w nauczaniu i uczeniu się przez uczniów przedmiotu posiada muzyczna aktywność własna nauczyciela, który poprzez kompetencje warsztatowe (specjalistyczne), kreatywne, osobowościowe, dydaktyczne i wychowawcze, a także indywidualny rodzaj pasji, wchodzi w specyficzną interakcję z uczniami opartą na humanistycznych intencjach edukacji.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "93–99"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Indywidualna i zespołowa ekspresja muzyczna.",
+      "text": "Uczeń indywidualnie i zespołowo muzykuje, tworzy i improwizuje proste struktury dźwiękowe i układy ruchowo-taneczne, przedstawia cechy i charakter wykonywanych utworów werbalnie i pozawerbalnie, rozwijając swoje zdolności i umiejętności muzyczne, preferencje oraz umiejętności wartościowania wytworów kultury."
+    },
+    {
+      "code": "II",
+      "title": "Język i funkcje muzyki, myślenie muzyczne, kreacja i twórcze działania.",
+      "text": "Uczeń rozumie podstawowe pojęcia i terminy muzyczne niezbędne w praktyce wykonawczej, percepcji oraz prowadzeniu rozmów o muzyce, poszukiwaniu informacji i twórczym działaniu, dostrzegając przy tym wzajemne relacje między nimi."
+    },
+    {
+      "code": "III",
+      "title": "Wiedza o kulturze muzycznej, narodowym i światowym dziedzictwie kulturowym.",
+      "text": "Uczeń interpretuje zjawiska związane z kulturą muzyczną, słucha muzyki, rozpoznaje, rozróżnia i omawia jej cechy, przedstawia własny stosunek do słuchanego i wykonywanego repertuaru, jest świadomym odbiorcą sztuki."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Indywidualna i zespołowa ekspresja muzyczna.",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "W zakresie śpiewu. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "śpiewa ze słuchu lub z wykorzystaniem nut (w zespole, solo, a cappella, z akompaniamentem) minimum 10 różnorodnych utworów wokalnych w roku szkolnym:",
+              "items": [
+                {
+                  "code": "I.1.1.a",
+                  "label": "a)",
+                  "text": "piosenki z repertuaru dziecięcego, młodzieżowego, popularnego i ludowego,"
+                },
+                {
+                  "code": "I.1.1.b",
+                  "label": "b)",
+                  "text": "wybrane pieśni (w tym artystyczne i patriotyczne),"
+                },
+                {
+                  "code": "I.1.1.c",
+                  "label": "c)",
+                  "text": "kanony;"
+                }
+              ]
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "poprawnie śpiewa z pamięci, zachowując należytą postawę, hymn państwowy „Mazurek Dąbrowskiego”;"
+            },
+            {
+              "code": "I.1.3",
+              "label": "3)",
+              "text": "śpiewa, dbając o emisję i higienę głosu, stosuje ćwiczenia oddechowe, dykcyjne i inne, zachowując naturalne właściwości głosu;"
+            },
+            {
+              "code": "I.1.4",
+              "label": "4)",
+              "text": "wykonuje solo lub w zespole „rapowanki”, rytmiczne recytacje itp.;"
+            },
+            {
+              "code": "I.1.5",
+              "label": "5)",
+              "text": "tworzy z pomocą nauczyciela i samodzielnie:",
+              "items": [
+                {
+                  "code": "I.1.5.a",
+                  "label": "a)",
+                  "text": "struktury melodyczne,"
+                },
+                {
+                  "code": "I.1.5.b",
+                  "label": "b)",
+                  "text": "sygnały dźwiękowe (w kontekście danej tonalności),"
+                },
+                {
+                  "code": "I.1.5.c",
+                  "label": "c)",
+                  "text": "prosty dwugłos (burdon, ostinato, głos towarzyszący górny lub dolny),"
+                },
+                {
+                  "code": "I.1.5.d",
+                  "label": "d)",
+                  "text": "głosowe ilustracje dźwiękowe (onomatopeje) do scen sytuacyjnych, tekstów literackich i obrazów;"
+                }
+              ]
+            },
+            {
+              "code": "I.1.6",
+              "label": "6)",
+              "text": "improwizuje wokalnie oraz tworzy – pod kierunkiem nauczyciela i samodzielnie – różnorodne wypowiedzi muzyczne według ustalonych zasad."
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "W zakresie gry na instrumentach. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "gra na instrumentach ze słuchu lub przy pomocy nut (w zespole lub solo) na jednym lub kilku instrumentach melodycznych (do wyboru np. flet podłużny, flażolet / flecik polski, pianino, keyboard, gitara, dzwonki, metalofon, ksylofon i inne) oraz perkusyjnych niemelodycznych:",
+              "items": [
+                {
+                  "code": "I.2.1.a",
+                  "label": "a)",
+                  "text": "schematy rytmiczne,"
+                },
+                {
+                  "code": "I.2.1.b",
+                  "label": "b)",
+                  "text": "melodie,"
+                },
+                {
+                  "code": "I.2.1.c",
+                  "label": "c)",
+                  "text": "proste utwory,"
+                },
+                {
+                  "code": "I.2.1.d",
+                  "label": "d)",
+                  "text": "akompaniamenty;"
+                }
+              ]
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "gra na wybranym instrumencie melodycznym Hymn Europy (instrumentalną wersję „Ody do radości” Ludwiga van Beethovena);"
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "odtwarza gestodźwiękami proste rytmy i schematy rytmiczne;"
+            },
+            {
+              "code": "I.2.4",
+              "label": "4)",
+              "text": "tworzy z pomocą nauczyciela i samodzielnie:",
+              "items": [
+                {
+                  "code": "I.2.4.a",
+                  "label": "a)",
+                  "text": "proste struktury rytmiczne,"
+                },
+                {
+                  "code": "I.2.4.b",
+                  "label": "b)",
+                  "text": "swobodny akompaniament rytmiczny i melodyczny,"
+                },
+                {
+                  "code": "I.2.4.c",
+                  "label": "c)",
+                  "text": "instrumentalne ilustracje dźwiękowe do scen sytuacyjnych, tekstów literackich i obrazów;"
+                }
+              ]
+            },
+            {
+              "code": "I.2.5",
+              "label": "5)",
+              "text": "improwizuje oraz tworzy – pod kierunkiem nauczyciela lub samodzielnie – różnorodne wypowiedzi muzyczne według ustalonych zasad, z użyciem dostępnych lub wykonanych przez siebie instrumentów."
+            }
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "W zakresie ruchu przy muzyce. Uczeń:",
+          "items": [
+            {
+              "code": "I.3.1",
+              "label": "1)",
+              "text": "odtwarza ruchem proste rytmy i schematy rytmiczne;"
+            },
+            {
+              "code": "I.3.2",
+              "label": "2)",
+              "text": "wykonuje podstawowe kroki, figury i układy taneczne:",
+              "items": [
+                {
+                  "code": "I.3.2.a",
+                  "label": "a)",
+                  "text": "polskich tańców narodowych: poloneza, kujawiaka i krakowiaka;"
+                },
+                {
+                  "code": "I.3.2.b",
+                  "label": "b)",
+                  "text": "wybranych tańców ludowych (szczególnie własnego regionu),"
+                },
+                {
+                  "code": "I.3.2.c",
+                  "label": "c)",
+                  "text": "wybranych tańców różnych narodów,"
+                },
+                {
+                  "code": "I.3.2.d",
+                  "label": "d)",
+                  "text": "wybranych tańców towarzyskich (fakultatywnie);"
+                }
+              ]
+            },
+            {
+              "code": "I.3.3",
+              "label": "3)",
+              "text": "improwizuje za pomocą gestu i ruchu oraz tworzy ilustracje ruchowe do muzyki."
+            }
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "W zakresie słuchania i percepcji muzyki. Uczeń:",
+          "items": [
+            {
+              "code": "I.4.1",
+              "label": "1)",
+              "text": "świadomie słucha wybranych dzieł literatury muzycznej (fragmentów lub w całości):",
+              "items": [
+                {
+                  "code": "I.4.1.a",
+                  "label": "a)",
+                  "text": "reprezentatywnych dla kolejnych epok (od średniowiecza do współczesności),"
+                },
+                {
+                  "code": "I.4.1.b",
+                  "label": "b)",
+                  "text": "muzyki jazzowej i rozrywkowej,"
+                },
+                {
+                  "code": "I.4.1.c",
+                  "label": "c)",
+                  "text": "polskich pieśni artystycznych i patriotycznych,"
+                },
+                {
+                  "code": "I.4.1.d",
+                  "label": "d)",
+                  "text": "utworów ludowych w postaci oryginalnej i artystycznie opracowanej;"
+                }
+              ]
+            },
+            {
+              "code": "I.4.2",
+              "label": "2)",
+              "text": "rozpoznaje ze słuchu:",
+              "items": [
+                {
+                  "code": "I.4.2.a",
+                  "label": "a)",
+                  "text": "brzmienie instrumentów muzycznych,"
+                },
+                {
+                  "code": "I.4.2.b",
+                  "label": "b)",
+                  "text": "brzmienie głosów ludzkich: sopran, alt, tenor, bas,"
+                },
+                {
+                  "code": "I.4.2.c",
+                  "label": "c)",
+                  "text": "podstawowe formy muzyczne: AB, ABA, ABA1, rondo i wariacje,"
+                },
+                {
+                  "code": "I.4.2.d",
+                  "label": "d)",
+                  "text": "polskie tańce narodowe,"
+                },
+                {
+                  "code": "I.4.2.e",
+                  "label": "e)",
+                  "text": "aparat wykonawczy: solista, zespół kameralny, chór, orkiestra, big-band i zespół folkowy;"
+                }
+              ]
+            },
+            {
+              "code": "I.4.3",
+              "label": "3)",
+              "text": "rozpoznaje i analizuje utwory muzyczne określając ich elementy, nastrój i charakter, formułuje wypowiedzi, stosując pojęcia charakterystyczne dla języka muzycznego;"
+            },
+            {
+              "code": "I.4.4",
+              "label": "4)",
+              "text": "przedstawia słuchaną muzykę za pomocą środków pozamuzycznych (łącząc muzykę z innymi obszarami wiedzy):",
+              "items": [
+                {
+                  "code": "I.4.4.a",
+                  "label": "a)",
+                  "text": "odzwierciedla graficznie cechy muzyki i strukturę form muzycznych,"
+                },
+                {
+                  "code": "I.4.4.b",
+                  "label": "b)",
+                  "text": "rysuje, maluje oraz układa teksty do muzyki,"
+                },
+                {
+                  "code": "I.4.4.c",
+                  "label": "c)",
+                  "text": "werbalizuje emocje i odczucia,"
+                },
+                {
+                  "code": "I.4.4.d",
+                  "label": "d)",
+                  "text": "opisuje słowami cechy i charakter słuchanych utworów."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Język i funkcje muzyki, myślenie muzyczne, kreacja i twórcze działania.",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Uczeń zna, rozumie i wykorzystuje w praktyce:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "podstawowe pojęcia i terminy muzyczne (pięciolinia, klucz, nuta, pauza, wartość rytmiczna, dźwięk, gama, akord, akompaniament) oraz zależności między nimi;"
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "określa podstawowe elementy muzyki (rytm, melodię, harmonię, agogikę, dynamikę, kolorystykę, artykulację)."
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Uczeń odczytuje i zapisuje elementy notacji muzycznej:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "nazywa dźwięki gamy, rozpoznaje ich położenie na pięciolinii;"
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "różnicuje wartości rytmiczne nut i pauz;"
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "zna skróty pisowni muzycznej: repetycja, volty, da capo al fine;"
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "zna podstawowe oznaczenia: metryczne, agogiczne, dynamiczne i artykulacyjne oraz fermatę;"
+            },
+            {
+              "code": "II.2.5",
+              "label": "5)",
+              "text": "potrafi posługiwać się symboliką beznutową (np. tabulaturą, fonogestyką, uproszczoną fonogestyką, tataizacją)."
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Uczeń wykazuje się znajomością i dokonuje podziału:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "instrumentów muzycznych ze względu na źródło dźwięku – nazywa i charakteryzuje je;"
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "głosów ludzkich (sopran, alt, tenor, bas) oraz technik wokalnych (np. śpiew estradowy, śpiew biały, jodłowanie i inne);"
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "aparatu wykonawczego (solista, zespół kameralny, chór, orkiestra, big band, zespół folkowy)."
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Uczeń wykazuje się znajomością i dokonuje charakterystyki:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "muzyki ze względu na jej rodzaj (wokalna, instrumentalna, wokalno-instrumentalna, artystyczna, rozrywkowa, ludowa oraz do wyboru: sakralna, filmowa, teatralna i inne);"
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "stylów muzycznych (do wyboru: pop, rock, jazz, folk, rap, techno, disco, reggae i inne);"
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "form muzycznych: budowa okresowa, AB, ABA, ABA1, kanon, rondo, wariacje, pieśń, opera, balet, operetka, musical, koncert, symfonia;"
+            },
+            {
+              "code": "II.4.4",
+              "label": "4)",
+              "text": "faktury muzycznej: homofoniczna, polifoniczna."
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Uczeń określa charakterystyczne cechy:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "polskich tańców narodowych: poloneza, mazura, kujawiaka, oberka, krakowiaka;"
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "wybranych polskich tańców ludowych, z uwzględnieniem własnego regionu;"
+            },
+            {
+              "code": "II.5.3",
+              "label": "3)",
+              "text": "wybranych tańców towarzyskich i współczesnych."
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Wymienia nazwy epok w dziejach muzyki (średniowiecze, renesans, barok, klasycyzm, romantyzm, muzyka XX w.) oraz potrafi wskazać kompozytorów reprezentatywnych dla nich."
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Porządkuje chronologicznie postacie kompozytorów: np. Mikołaj Gomółka, Jan Sebastian Bach, Antonio Vivaldi, Wolfgang Amadeusz Mozart, Ludwig van Beethoven, Fryderyk Chopin, Stanisław Moniuszko, Karol Szymanowski, Witold Lutosławski, Wojciech Kilar, Henryk Mikołaj Górecki, Krzysztof Penderecki i inni)."
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "Potrafi uzasadnić własne preferencje muzyczne argumentując swoje wybory."
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Tworzy, odtwarza i zapisuje muzykę przy użyciu dostępnych technologii."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kultura muzyczna, narodowe i światowe dziedzictwo kulturowe.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "zna repertuar kulturalnego człowieka, orientując się w sztandarowych utworach z dziejów historii muzyki i współczesnej kultury muzycznej oraz wartościowej muzyki popularnej;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "zna i wymienia instytucje upowszechniające kulturę muzyczną we własnym regionie, kraju i na świecie oraz ich działalność, a także śledzi wydarzenia artystyczne;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "poszukuje informacji o muzyce w wydawnictwach książkowych, multimedialnych i innych dostępnych źródłach;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "poznaje przykłady muzycznej twórczości ludowej, obrzędy, zwyczaje, tradycje swojego regionu;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wyszukuje nagrania z literatury muzycznej w celu zilustrowania twórczości kompozytorów, cech epoki, charakterystyki stylów, przygotowując prezentacje lub, muzyczne portfolio;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "uczestniczy w tworzeniu artystycznych projektów edukacyjnych o charakterze interdyscyplinarnym (również z wykorzystaniem technologii informacyjnej);"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "angażuje się w kreowanie kultury artystycznej swojej szkoły i najbliższego środowiska;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "uczestniczy realnie lub wirtualnie w różnorodnych wydarzeniach muzycznych;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "stosuje zasady wynikające ze świadomego korzystania i uczestniczenia w dorobku kultury muzycznej: odpowiednie zachowanie podczas koncertu, przedstawienia operowego itp., tolerancja dla preferencji muzycznych innych osób oraz szacunek dla twórców i wykonawców."
+        }
+      ]
+    }
+  ],
+  "conditions": "Podczas organizowania procesu dydaktyczno-wychowawczego należy pamiętać, że działania praktyczne muszą dominować nad zagadnieniami teoretycznymi. Wszelkie wiadomości z zakresu teorii i historii muzyki stanowią ich uzupełnienie.\nDo prawidłowego prowadzenie zajęć z muzyki ważne jest, aby pracownia była wyposażona w:\n1) instrumenty muzyczne: perkusyjne niemelodyczne i melodyczne, instrument lub instrumenty klawiszowe (akustyczne lub elektroniczne), instrumenty dęte, instrumenty strunowe;\n2) tablicę z pięciolinią, rzutnik multimedialny i ekran lub tablicę multimedialną;\n3) sprzęt do odtwarzania, nagrywania i nagłaśniania dźwięku, komputer z oprogramowaniem muzycznym (np. edytory tekstu muzycznego, obróbki cyfrowej dźwięku, mini-studio muzyczne itp.) i z dostępem do Internetu;\n4) bibliotekę muzyczną (nuty, śpiewniki, podręczniki), fonotekę i filmotekę;\n5) plansze dydaktyczne (papierowe lub multimedialne).\nMonitorując rozwój muzyczny uczniów, nauczyciel powinien zaproponować dostosowaną odpowiednio ofertę zajęć pozalekcyjnych, a w szczególnych przypadkach, w porozumieniu z rodzicami, skierować dziecko do placówki kształcenia artystycznego.\nSzkoła powinna stwarzać warunki do obcowania z muzyką „na żywo” poprzez udział uczniów w koncertach i spektaklach muzycznych, organizowanych w szkole i poza szkołą oraz do publicznej prezentacji umiejętności muzycznych uczniów. Zajęcia mogą być uzupełniane innymi formami zajęć, wśród których wymienić można:\n1) udział w koncertach, przedstawieniach i audycjach muzycznych;\n2) lekcje w salach koncertowych, szkołach muzycznych, muzeach;\n3) współtworzenie koncertów, prezentacji, imprez muzycznych;\n4) organizowanie, propagowanie i udział w koncertach typu „dzieci – dzieciom”;\n5) udział w projektach interdyscyplinarnych klasowych i szkolnych;\n6) spotkania z artystami;\n7) poznawanie lokalnego folkloru muzycznego i jego twórców, w miarę możliwości współtworzenie kultury regionalnej w powiązaniu z instytucjami zajmującymi się upowszechnianiem kultury i sztuki;\n8) udział w przeglądach, festiwalach i konkursach muzycznych.\nNależy zachować szczególną dbałość o jakość edukacji muzycznej warunkowaną wielością i różnorodnością doświadczeń w zakresie śpiewu, gry na instrumentach, tworzenia i improwizowania muzyki, kreatywności muzycznej, słuchania i percepcji muzyki oraz ruchu z muzyką i tańca.\nWszelka aktywność muzyczna prowadzi do zdobycia niezbędnych wiadomości teoretycznych przez uczniów.\nRodzaj aktywności muzycznej powinien być elastycznie dostosowany do indywidualnych predyspozycji każdego ucznia.\nRealizacja zajęć winna umożliwiać każdemu uczniowi rozwijanie kreatywności oraz kompetencji społecznych, takich jak: współdziałanie, współodpowiedzialność, umiejętność prezentacji osiągnięć indywidualnych i zespołowych, pełnienie różnorodnych funkcji w grupie, tolerancję dla gustów i upodobań oraz tradycji kulturowych odmiennych od własnych.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "88 wymagań szczegółowych (łącznie z podpunktami), 3 celów ogólnych."
+  }
+}

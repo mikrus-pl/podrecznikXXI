@@ -1,0 +1,420 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+  "subjectName": "Język łaciński i kultura antyczna",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-lacinski-i-kultura-antyczna-podstawowy",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Jlac_i_kult_ant_zakres_podst.txt",
+    "pages": "2–6"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie prostych tekstów łacińskich przy użyciu słownika łacińsko-polskiego",
+      "text": "Rozumienie prostych tekstów łacińskich przy użyciu słownika łacińsko-polskiego."
+    },
+    {
+      "code": "2",
+      "title": "Identyfikowanie znaczenia i funkcji form morfologicznych słów występujących w czytanych tekstach",
+      "text": "Identyfikowanie znaczenia i funkcji form morfologicznych słów występujących w czytanych tekstach."
+    },
+    {
+      "code": "3",
+      "title": "Wskazywanie związków językowych (w szczególności leksykalnych) i kulturowych między językiem łacińskim i grecko-rzymskim antykiem oraz jego dziedzictwem a językiem polskim i współczesną kulturą",
+      "text": "Wskazywanie związków językowych (w szczególności leksykalnych) i kulturowych między językiem łacińskim i grecko-rzymskim antykiem oraz jego dziedzictwem a językiem polskim i współczesną kulturą."
+    },
+    {
+      "code": "4",
+      "title": "Krytyczne wykorzystywanie wiedzy z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach w języku polskim oraz w innych działaniach",
+      "text": "Krytyczne wykorzystywanie wiedzy z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach w języku polskim oraz w innych działaniach."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W dziale II przewidziano wymagania do wyboru, z których nauczyciel, uwzględniając warunki organizacyjne i zainteresowania uczniów, wybiera do realizacji z klasą jedno wymaganie.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Rozumienie tekstu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wskazuje główną myśl tekstu oraz znajduje w nim określone informacje;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wykorzystuje znajomość podstaw gramatyki i elementarnej leksyki łacińskiej oraz kontekstu kulturowego do zrozumienia tekstu;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "korzysta ze źródeł informacji na temat języka łacińskiego, w tym z tablic gramatycznych i słownika łacińsko-polskiego."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Świadomość językowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "identyfikuje, wykorzystując tablice gramatyczne, formy morfologiczne:",
+          "items": [
+            {
+              "code": "II.1.a",
+              "label": "a)",
+              "text": "rzeczowników regularnych deklinacji I–III,"
+            },
+            {
+              "code": "II.1.b",
+              "label": "b)",
+              "text": "przymiotników deklinacji I–III w stopniu równym,"
+            },
+            {
+              "code": "II.1.c",
+              "label": "c)",
+              "text": "zaimków osobowych i dzierżawczych,"
+            },
+            {
+              "code": "II.1.d",
+              "label": "d)",
+              "text": "czasowników regularnych koniugacji I–IV:",
+              "items": [
+                {
+                  "code": "II.1.d.t1",
+                  "label": "–",
+                  "text": "tryb orzekający (indicativus) w stronie czynnej i biernej w czasie praesens,"
+                },
+                {
+                  "code": "II.1.d.t2",
+                  "label": "–",
+                  "text": "tryb rozkazujący (imperativus) w stronie czynnej w czasie praesens,"
+                },
+                {
+                  "code": "II.1.d.t3",
+                  "label": "–",
+                  "text": "bezokolicznik (infinitivus) w stronie czynnej w czasie praesens,"
+                }
+              ]
+            },
+            {
+              "code": "II.1.e",
+              "label": "e)",
+              "text": "czasowników nieregularnych esse i posse: tryb orzekający (indicativus) w czasie praesens i bezokolicznik (infinitivus) w czasie praesens;"
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "identyfikuje elementy składni:",
+          "items": [
+            {
+              "code": "II.2.a",
+              "label": "a)",
+              "text": "podmiot, orzeczenie, dopełnienie,"
+            },
+            {
+              "code": "II.2.b",
+              "label": "b)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,"
+            },
+            {
+              "code": "II.2.c",
+              "label": "c)",
+              "text": "nominativus jako orzecznik,"
+            },
+            {
+              "code": "II.2.d",
+              "label": "d)",
+              "text": "ablativus temporis,"
+            },
+            {
+              "code": "II.2.e",
+              "label": "e)",
+              "text": "accusativus cum infinitivo;"
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "poznaje najważniejsze słowa występujące w czytanych tekstach oraz terminy i pojęcia wywodzące się z języka łacińskiego obecne w językach nowożytnych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wskazuje związki między językiem łacińskim a językiem polskim i innymi językami nowożytnymi."
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "identyfikuje formy morfologiczne rzeczowników deklinacji IV;"
+            },
+            {
+              "code": "II.G1.2",
+              "label": "2)",
+              "text": "identyfikuje formy morfologiczne rzeczowników deklinacji V;"
+            },
+            {
+              "code": "II.G1.3",
+              "label": "3)",
+              "text": "identyfikuje formy morfologiczne czasowników w czasie imperfectum w stronie czynnej i biernej;"
+            },
+            {
+              "code": "II.G1.4",
+              "label": "4)",
+              "text": "identyfikuje formy morfologiczne czasowników w czasie perfectum w stronie czynnej;"
+            },
+            {
+              "code": "II.G1.5",
+              "label": "5)",
+              "text": "identyfikuje strukturę składniową dativus possessivus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świadomość kulturowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "korzysta z czytanych tekstów łacińskich, przekładów literatury antycznej i opracowań jako źródeł wiedzy o kulturze antycznej;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "omawia zjawiska z zakresu kultury antycznej i jej recepcji w obszarach tematycznych:",
+          "items": [
+            {
+              "code": "III.2.a",
+              "label": "a)",
+              "text": "mity w tekstach literackich i dziełach sztuki starożytnej:",
+              "items": [
+                {
+                  "code": "III.2.a.t1",
+                  "label": "–",
+                  "text": "mity homeryckie: wojna trojańska, Odyseja (główne wątki fabularne),"
+                },
+                {
+                  "code": "III.2.a.t2",
+                  "label": "–",
+                  "text": "mit o założeniu Rzymu,"
+                },
+                {
+                  "code": "III.2.a.t3",
+                  "label": "–",
+                  "text": "mity o podróży: Eneida Wergiliusza (główne wątki fabularne),"
+                },
+                {
+                  "code": "III.2.a.t4",
+                  "label": "–",
+                  "text": "kanoniczne dzieła sztuki antycznej: dzieła Fidiasza, Apollo Belwederski, Nike z Samotraki, Wenus z Milo, Grupa Laokoona,"
+                }
+              ]
+            },
+            {
+              "code": "III.2.b",
+              "label": "b)",
+              "text": "religia państwowa i prywatna, filozofia:",
+              "items": [
+                {
+                  "code": "III.2.b.t1",
+                  "label": "–",
+                  "text": "religijność grecka i rzymska: kult bogów i herosów, wyrocznie i wróżbiarstwo,"
+                },
+                {
+                  "code": "III.2.b.t2",
+                  "label": "–",
+                  "text": "filozofia grecka: Sokrates, Platon i Arystoteles jako myśliciele i uczeni, stoicyzm,"
+                }
+              ]
+            },
+            {
+              "code": "III.2.c",
+              "label": "c)",
+              "text": "życie polityczne i obywatelskie:",
+              "items": [
+                {
+                  "code": "III.2.c.t1",
+                  "label": "–",
+                  "text": "demokracja ateńska,"
+                },
+                {
+                  "code": "III.2.c.t2",
+                  "label": "–",
+                  "text": "rzymska republika,"
+                },
+                {
+                  "code": "III.2.c.t3",
+                  "label": "–",
+                  "text": "niewolnictwo,"
+                }
+              ]
+            },
+            {
+              "code": "III.2.d",
+              "label": "d)",
+              "text": "społeczeństwo i obyczaje:",
+              "items": [
+                {
+                  "code": "III.2.d.t1",
+                  "label": "–",
+                  "text": "igrzyska w Grecji i ich religijny charakter, kalokagathia,"
+                },
+                {
+                  "code": "III.2.d.t2",
+                  "label": "–",
+                  "text": "pozycja kobiet w Atenach i w Rzymie,"
+                },
+                {
+                  "code": "III.2.d.t3",
+                  "label": "–",
+                  "text": "widowiska rzymskie (walki gladiatorów, wyścigi rydwanów),"
+                }
+              ]
+            },
+            {
+              "code": "III.2.e",
+              "label": "e)",
+              "text": "historia i geografia historyczna:",
+              "items": [
+                {
+                  "code": "III.2.e.t1",
+                  "label": "–",
+                  "text": "periodyzacja dziejów Grecji (epoka archaiczna, klasyczna, hellenizm) i Rzymu (epoka królewska, republika, pryncypat, cesarstwo),"
+                },
+                {
+                  "code": "III.2.e.t2",
+                  "label": "–",
+                  "text": "najważniejsze krainy historyczne (Attyka, Lacjum),"
+                },
+                {
+                  "code": "III.2.e.t3",
+                  "label": "–",
+                  "text": "ekspansja i konflikty zbrojne: wojny perskie, wojny punickie,"
+                }
+              ]
+            },
+            {
+              "code": "III.2.f",
+              "label": "f)",
+              "text": "architektura, urbanistyka i kultura materialna:",
+              "items": [
+                {
+                  "code": "III.2.f.t1",
+                  "label": "–",
+                  "text": "grecka (agora, Akropol w Atenach) i rzymska (Forum Romanum, Kapitol, Panteon, Koloseum),"
+                },
+                {
+                  "code": "III.2.f.t2",
+                  "label": "–",
+                  "text": "podstawowe porządki architektury greckiej i rzymskiej,"
+                },
+                {
+                  "code": "III.2.f.t3",
+                  "label": "–",
+                  "text": "dom rzymski (domus, insula, villa),"
+                }
+              ]
+            },
+            {
+              "code": "III.2.g",
+              "label": "g)",
+              "text": "trwanie antycznych idei i form w kulturze światowej:",
+              "items": [
+                {
+                  "code": "III.2.g.t1",
+                  "label": "–",
+                  "text": "łacina jako język średniowiecznej i nowożytnej Europy,"
+                },
+                {
+                  "code": "III.2.g.t2",
+                  "label": "–",
+                  "text": "obecność antycznych idei i form w kulturze światowej: mitologia, literatura, edukacja, sztuka i architektura, idee filozoficzne i polityczne;"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozpoznaje elementy dziedzictwa grecko-rzymskiego antyku we współczesności."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Twórcze formułowanie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "krytycznie wykorzystuje informacje dotyczące języka łacińskiego, kultury antycznej i jej recepcji, zawarte w źródłach tradycyjnych i cyfrowych;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "formułuje wypowiedzi w języku polskim (pisemne i ustne) na tematy związane z językiem łacińskim oraz kulturą antyczną i jej recepcją."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka łacińskiego i kultury antycznej uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń w porozumieniu z nauczycielem wybiera dwa doświadczenia edukacyjne.\nUczeń indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "identyfikuje obecne w przestrzeni publicznej elementy nawiązujące do języka łacińskiego lub kultury antycznej, tworzy dokumentację, a następnie przygotowuje prezentację w wybranej przez siebie formie;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "uczestniczy na żywo lub zdalnie w wydarzeniu kulturalnym (np. w spektaklu teatralnym, wystawie) lub naukowym (np. w wykładzie, warsztatach) nawiązującym do języka łacińskiego, kultury antycznej albo recepcji antyku, a następnie przygotowuje i prezentuje notatkę syntetyzującą;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "przygotowuje argumentację i bierze udział w dyskusji lub debacie, której temat przewodni związany jest z językiem łacińskim, kulturą antyczną albo recepcją antyku."
+        }
+      ]
+    }
+  ],
+  "conditions": "Język łaciński i kultura antyczna to przedmiot o charakterze propedeutycznym, który łączy w sobie elementy kształcenia językowego i kulturowego. Z tej specyfiki wynika konieczność stosowania charakterystycznego dla edukacji klasycznej integratywnego modelu kształcenia językowo-kulturowego, w którym uczniowie z jednej strony poznają język starożytnych Rzymian i kulturę grecko-rzymskiego antyku, a z drugiej nabywają metakompetencji niezbędnych do świadomego odbioru oraz rozumienia łacińskiego dziedzictwa językowego i kulturowego. Język łaciński należy traktować jako element spuścizny kulturowej antyku. Nauczanie treści kulturowych musi więc przebiegać równolegle z nauczaniem treści językowych. Szczególnie ważne jest używanie przez nauczycieli zróżnicowanych metod i technik nauczania, które powinny być dobierane w taki sposób, aby uczniowie nabywali umiejętności twórczego rozwiązywania zadań o charakterze językowym i kulturowym. W ten sposób zyskują wrażliwość językową, rozbudowują zasób leksykalny również w zakresie języka polskiego oraz poznają precyzyjny model funkcjonowania systemu językowego. Nauczanie przedmiotu powinno opierać się na autentycznych tekstach autorów antycznych oraz późniejszych, których dobór powinien uwzględniać indywidualne potrzeby i zainteresowania uczniów. Lektura tekstów literackich w języku łacińskim oraz w polskim przekładzie rozwija poczucie estetyki, umiejętności retoryczne i stylistykę wypowiedzi. Osiągnięcie tych celów nie jest możliwe bez zastosowania nowoczesnych środków dydaktycznych. Warunkiem koniecznym jest więc zapewnienie przez szkołę odpowiedniego wyposażenia sali lekcyjnej, umożliwiającego nauczycielowi stosowanie w czasie zajęć zarówno tradycyjnych, jak i cyfrowych narzędzi dydaktycznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Założeniem przedmiotu jest wyposażenie uczniów w wiedzę i umiejętności umożliwiające im rozumienie i świadome korzystanie z depozytu starożytnej kultury śródziemnomorskiej. Poznanie dziedzictwa grecko-rzymskiego antyku umożliwia odczytywanie, rozumienie, analizowanie oraz interpretowanie kodu kulturowego, jakim posługiwał się przez wieki i posługuje się nadal świat Zachodu w nauce, sztuce i życiu publicznym. Specyfika przedmiotu polega na równorzędnym traktowaniu treści językowych i kulturowych. W przypadku języka łacińskiego nie stosuje się standardów Europejskiego Systemu Opisu Kształcenia Językowego, a kształtowanie kompetencji językowych ma za cel rozumienie i umiejętność tłumaczenia tekstu łacińskiego. Nawet podstawowa znajomość języka łacińskiego i kultury antycznej ułatwia i usprawnia wyrażanie myśli, interpretację pojęć i opinii, posługiwanie się językami obcymi, rozumienie kodu kulturowego i twórcze posługiwanie się nim. Przedmiot, wspierając wielojęzyczność uczniów oraz kształtując postawy prospołeczne i obywatelskie na fundamencie wartości przekazywanych przez poprzednie pokolenia, wpisuje się w założenia nowoczesnej edukacji ukierunkowanej na rozwój kompetencji fundamentalnych i przekrojowych. Ze względu na obecność języka łacińskiego i kultury antycznej w wielu dziedzinach nauki oraz interdyscyplinarny charakter przedmiotu jednym z głównych założeń dydaktycznych powinna być indywidualizacja procesu dydaktycznego, pozwalająca na budowanie autonomii uczniów oraz wzmacnianie ich podmiotowości i sprawczości. Ważnym elementem procesu dydaktycznego są także doświadczenia edukacyjne, dające uczniom możliwość zetknięcia się z materialnymi śladami spuścizny grecko-rzymskiej i doskonalenia umiejętności świadomego uczestniczenia w życiu społecznym i kulturalnym. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

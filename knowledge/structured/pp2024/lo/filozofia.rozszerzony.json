@@ -1,0 +1,840 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "filozofia",
+  "subjectName": "Filozofia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "93–101"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Świadomość znaczenia filozofii jako istotnej części dziedzictwa kultury śródziemnomorskiej",
+      "text": "Świadomość znaczenia filozofii jako istotnej części dziedzictwa kultury śródziemnomorskiej."
+    },
+    {
+      "code": "II",
+      "title": "Rozpoznawanie związków między filozofią a innymi działami kultury europejskiej, zwłaszcza między filozofią a sztuką (w tym literaturą piękną), religią i nauką",
+      "text": "Rozpoznawanie związków między filozofią a innymi działami kultury europejskiej, zwłaszcza między filozofią a sztuką (w tym literaturą piękną), religią i nauką."
+    },
+    {
+      "code": "III",
+      "title": "Znajomość poglądów filozofów reprezentatywnych dla poszczególnych epok kultury europejskiej",
+      "text": "Znajomość poglądów filozofów reprezentatywnych dla poszczególnych epok kultury europejskiej."
+    },
+    {
+      "code": "IV",
+      "title": "Rozumienie ważniejszych pojęć, zagadnień i stanowisk głównych dyscyplin filozoficznych",
+      "text": "Rozumienie ważniejszych pojęć, zagadnień i stanowisk głównych dyscyplin filozoficznych."
+    },
+    {
+      "code": "V",
+      "title": "Umiejętność stawiania pytań światopoglądowych (w tym moralnych) i poszukiwania odpowiedzi na nie z wykorzystaniem wiedzy filozoficznej",
+      "text": "Umiejętność stawiania pytań światopoglądowych (w tym moralnych) i poszukiwania odpowiedzi na nie z wykorzystaniem wiedzy filozoficznej."
+    },
+    {
+      "code": "VI",
+      "title": "Podejmowanie rzetelnej dyskusji filozoficznej oraz formułowanie w niej jasnego i uzasadnionego stanowiska",
+      "text": "Podejmowanie rzetelnej dyskusji filozoficznej oraz formułowanie w niej jasnego i uzasadnionego stanowiska."
+    },
+    {
+      "code": "VII",
+      "title": "Posługiwanie się podstawowymi kategoriami logiki i dbanie o kulturę logiczną wypowiedzi",
+      "text": "Posługiwanie się podstawowymi kategoriami logiki i dbanie o kulturę logiczną wypowiedzi."
+    },
+    {
+      "code": "VIII",
+      "title": "Stosowanie narzędzi logiki w analizie tekstu filozoficznego i zawartej w nim argumentacji, a także w obronie przed manipulacją",
+      "text": "Stosowanie narzędzi logiki w analizie tekstu filozoficznego i zawartej w nim argumentacji, a także w obronie przed manipulacją."
+    },
+    {
+      "code": "IX",
+      "title": "Umiejętność pisania tekstu (eseju) filozoficznego, w którym – korzystając ze zdobytej wiedzy z zakresu logiki i historii filozofii – identyfikuje się i rozpatruje określone poglądy filozoficzne",
+      "text": "Umiejętność pisania tekstu (eseju) filozoficznego, w którym – korzystając ze zdobytej wiedzy z zakresu logiki i historii filozofii – identyfikuje się i rozpatruje określone poglądy filozoficzne."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Kultura logiczna",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Podstawowe kategorie logiczne języka: nazwy i zdania. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "wskazuje w odpowiednich tekstach nazwy i zdania w sensie logicznym;",
+              "items": []
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "odróżnia zdania w sensie logicznym od imperatywów (nakazów) i interrogatywów (pytań) oraz dostrzega związki między nimi.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Logiczne wady wypowiedzi: sprzeczność wewnętrzna, nieostrość, wieloznaczność. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "odróżnia wyrażenia sprzeczne wewnętrznie od wyrażeń fałszywych i nonsensownych;",
+              "items": []
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "wyjaśnia, czym są wyrażenia nieostre, i podaje ich przykłady;",
+              "items": []
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "wyodrębnia poszczególne znaczenia przykładowych wyrażeń wieloznacznych.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Definicje jako środek uściślania myśli i mowy: typy definicji, kryteria poprawności definicji. Uczeń:",
+          "items": [
+            {
+              "code": "I.3.1",
+              "label": "1)",
+              "text": "wymienia wybrane odmiany definicji (definicja klasyczna, definicje nieklasyczne: definicja ostensywna, definicja enumeratywna, definicja kontekstowa) i podaje ich przykłady;",
+              "items": []
+            },
+            {
+              "code": "I.3.2",
+              "label": "2)",
+              "text": "tworzy dla ustalonego wyrażenia definicję klasyczną i wyodrębnia w niej definiendum, łącznik i definiens;",
+              "items": []
+            },
+            {
+              "code": "I.3.3",
+              "label": "3)",
+              "text": "określa, które z warunków poprawności łamie określona definicja, i usuwa znalezione wady (nieadekwatność, ignotum per ignotum, błędne koło).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Uzasadnianie bezpośrednie: spostrzeżenie, introspekcja, intuicja. Uczeń:",
+          "items": [
+            {
+              "code": "I.4.1",
+              "label": "1)",
+              "text": "odróżnia zdania, które można uzasadnić w odwołaniu do spostrzeżenia, od zdań, które można uzasadnić w odwołaniu do introspekcji;",
+              "items": []
+            },
+            {
+              "code": "I.4.2",
+              "label": "2)",
+              "text": "wyróżnia i objaśnia wybrane pojęcia intuicji (intuicja intelektualna, intuicja aksjologiczna, intuicja w sensie potocznym).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.5",
+          "label": "5.",
+          "text": "Uzasadnianie pośrednie: wnioskowanie (rozumowanie) niezawodne (oparte na wynikaniu logicznym) i zawodne, wybrane schematy (reguły) wnioskowań. Uczeń:",
+          "items": [
+            {
+              "code": "I.5.1",
+              "label": "1)",
+              "text": "odróżnia w rozumowaniu przesłanki od wniosku oraz formułuje przesłanki pominięte w entymemacie;",
+              "items": []
+            },
+            {
+              "code": "I.5.2",
+              "label": "2)",
+              "text": "rozstrzyga, czy dane zdanie wynika logicznie z innego zdania lub zbioru zdań;",
+              "items": []
+            },
+            {
+              "code": "I.5.3",
+              "label": "3)",
+              "text": "zna i stosuje przykładowe schematy wnioskowań (modus ponendo ponens, modus tollendo tollens, modus tollendo ponens, sylogizm hipotetyczny, dylemat konstrukcyjny prosty);",
+              "items": []
+            },
+            {
+              "code": "I.5.4",
+              "label": "4)",
+              "text": "odtwarza i zapisuje w języku klasycznego rachunku zdań schemat, na którym opiera się określone wnioskowanie;",
+              "items": []
+            },
+            {
+              "code": "I.5.5",
+              "label": "5)",
+              "text": "z podanej listy wnioskowań wyodrębnia wnioskowania zawodne (niededukcyjne) i niezawodne (dedukcyjne) i wskazuje powody przypisania im odpowiednio zawodności lub niezawodności.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.6",
+          "label": "6.",
+          "text": "Błędy w rozumowaniach: błąd materialny i formalny, błędne koło w rozumowaniu, ekwiwokacja. Uczeń:",
+          "items": [
+            {
+              "code": "I.6.1",
+              "label": "1)",
+              "text": "ocenia dane rozumowanie pod względem materialnym i formalnym i wskazuje powody swojej oceny;",
+              "items": []
+            },
+            {
+              "code": "I.6.2",
+              "label": "2)",
+              "text": "wyjaśnia, na czym polega błędne koło w podanym rozumowaniu;",
+              "items": []
+            },
+            {
+              "code": "I.6.3",
+              "label": "3)",
+              "text": "wyjaśnia, na czym polega błąd ekwiwokacji w podanym rozumowaniu.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.7",
+          "label": "7.",
+          "text": "Argumentacja: dyskusja a wymiana poglądów, parlamentarne i logiczne kryteria rzetelnej dyskusji, nieuczciwe chwyty w dyskusji. Uczeń:",
+          "items": [
+            {
+              "code": "I.7.1",
+              "label": "1)",
+              "text": "zna listę kryteriów rzetelnej dyskusji – parlamentarnych (ustalony porządek wypowiedzi, prawdomówność i życzliwe nastawienie do siebie dyskutantów) i logicznych (zrozumiałość wypowiedzi, określenie przedmiotu i założeń dyskusji) – i stosuje się do nich w praktyce;",
+              "items": []
+            },
+            {
+              "code": "I.7.2",
+              "label": "2)",
+              "text": "wskazuje przykładowe chwyty erystyczne (ad vanitatem, ad verecundiam, ad ignorantiam, ad personam, ad populum) stosowane w nieuczciwej dyskusji i opisuje, na czym polega ich nieuczciwość.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Elementy historii filozofii",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Filozofia starożytna. Uczeń opanowuje wszystkie treści nauczania – wymagania szczegółowe zawarte w podstawie programowej w zakresie przedmiotu filozofia w zakresie podstawowym.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Św. Tomasz z Akwinu. Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "przedstawia św. Tomasza koncepcję Boga i człowieka;",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "krytycznie rekonstruuje i porównuje dwie argumentacje za istnieniem Boga – argumentację św. Tomasza („pięć dróg”) z argumentacją św. Anzelma z Canterbury (argument ontologiczny).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "René Descartes. Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "wyjaśnia, na czym polega kartezjański racjonalizm, sceptycyzm metodyczny i dualizm psychofizyczny;",
+              "items": []
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "objaśnia sens formuły „myślę, więc jestem”;",
+              "items": []
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "krytycznie rekonstruuje kartezjański argument na rzecz istnienia świata zewnętrznego;",
+              "items": []
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "omawia poglądy jednego z następujących kontynuatorów filozofii René Descartesa: Gotfrieda Wilhelma Leibniza lub Barucha Spinozy;",
+              "items": []
+            },
+            {
+              "code": "II.3.5",
+              "label": "5)",
+              "text": "analizuje fragment Rozprawy o metodzie René Descartesa (cz. IV).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Blaise Pascal. Uczeń:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "wyjaśnia, na czym w ujęciu Blaise Pascala polega wielkość i nędza człowieka;",
+              "items": []
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "krytycznie rekonstruuje „zakład Pascala”.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Empiryzm brytyjski. Uczeń:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "przedstawia poglądy Johna Locke’a z zakresu epistemologii i filozofii polityki;",
+              "items": []
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "wskazuje na jedną z możliwych konsekwencji empiryzmu: sceptyczną (na przykładzie filozofii Davida Hume’a) bądź idealistyczną (na przykładzie filozofii George’a Berkeleya);",
+              "items": []
+            },
+            {
+              "code": "II.5.3",
+              "label": "3)",
+              "text": "analizuje fragment Rozważań dotyczących rozumu ludzkiego Johna Locke’a (t. I, ks. II, rozdz. I, par. 1–6).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Immanuel Kant. Uczeń:",
+          "items": [
+            {
+              "code": "II.6.1",
+              "label": "1)",
+              "text": "objaśnia, na czym polega kantowski „przewrót kopernikański” w filozofii i przedstawia główne tezy jego epistemologii;",
+              "items": []
+            },
+            {
+              "code": "II.6.2",
+              "label": "2)",
+              "text": "przedstawia kantowską koncepcję etyki deontologicznej;",
+              "items": []
+            },
+            {
+              "code": "II.6.3",
+              "label": "3)",
+              "text": "prezentuje i objaśnia treść imperatywu kategorycznego (formuła powszechnego prawa oraz formuła człowieczeństwa jako celu) oraz stosuje jego formuły do analizy i oceny przykładowych problemów moralnych;",
+              "items": []
+            },
+            {
+              "code": "II.6.4",
+              "label": "4)",
+              "text": "analizuje fragment Uzasadnienia metafizyki moralności Immanuela Kanta (rozdz. 2).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.7",
+          "label": "7.",
+          "text": "Georg Wilhelm Friedrich Hegel. Uczeń:",
+          "items": [
+            {
+              "code": "II.7.1",
+              "label": "1)",
+              "text": "objaśnia kluczowe tezy heglowskiej historiozofii;",
+              "items": []
+            },
+            {
+              "code": "II.7.2",
+              "label": "2)",
+              "text": "wyjaśnia heglowską koncepcję wolności jako uświadomionej konieczności oraz koncepcję dziejów jako postępu w uświadomieniu wolności.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.8",
+          "label": "8.",
+          "text": "John Stuart Mill. Uczeń:",
+          "items": [
+            {
+              "code": "II.8.1",
+              "label": "1)",
+              "text": "przedstawia główne tezy etyki utylitarystycznej;",
+              "items": []
+            },
+            {
+              "code": "II.8.2",
+              "label": "2)",
+              "text": "omawia dziedziny ludzkiej wolności: wolność przekonań, wolność postępowania, wolność zrzeszania i wyjaśnia zasadę niekrzywdzenia innych;",
+              "items": []
+            },
+            {
+              "code": "II.8.3",
+              "label": "3)",
+              "text": "rozpatruje wybrane problemy moralne z punktu widzenia utylitaryzmu i zasady niekrzywdzenia innych;",
+              "items": []
+            },
+            {
+              "code": "II.8.4",
+              "label": "4)",
+              "text": "analizuje fragment O wolności Johna Stuarta Milla (rozdz. I Rozważania wstępne).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.9",
+          "label": "9.",
+          "text": "Friedrich Nietzsche. Uczeń:",
+          "items": [
+            {
+              "code": "II.9.1",
+              "label": "1)",
+              "text": "przedstawia motywy nietzscheańskiej krytyki moralności tradycyjnej i chrześcijaństwa;",
+              "items": []
+            },
+            {
+              "code": "II.9.2",
+              "label": "2)",
+              "text": "wyjaśnia pojęcia woli mocy i nadczłowieka;",
+              "items": []
+            },
+            {
+              "code": "II.9.3",
+              "label": "3)",
+              "text": "odróżnia i charakteryzuje postawę apollińską i dionizyjską.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.10",
+          "label": "10.",
+          "text": "Pozytywizm. Uczeń:",
+          "items": [
+            {
+              "code": "II.10.1",
+              "label": "1)",
+              "text": "przedstawia główne idee filozofii pozytywnej Augusta Comte’a;",
+              "items": []
+            },
+            {
+              "code": "II.10.2",
+              "label": "2)",
+              "text": "prezentuje poglądy przedstawicieli Koła Wiedeńskiego (neopozytywizm);",
+              "items": []
+            },
+            {
+              "code": "II.10.3",
+              "label": "3)",
+              "text": "analizuje fragment Metody pozytywnej w szesnastu wykładach Augusta Comte’a (wykład pierwszy).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.11",
+          "label": "11.",
+          "text": "Fenomenologia. Uczeń:",
+          "items": [
+            {
+              "code": "II.11.1",
+              "label": "1)",
+              "text": "wyjaśnia, na czym polega metoda fenomenologiczna Edmunda Husserla;",
+              "items": []
+            },
+            {
+              "code": "II.11.2",
+              "label": "2)",
+              "text": "charakteryzuje główne idee fenomenologii wartości Maxa Schelera (przedstawia i wyjaśnia schelerowską hierarchię wartości);",
+              "items": []
+            },
+            {
+              "code": "II.11.3",
+              "label": "3)",
+              "text": "przedstawia Romana Ingardena koncepcję dzieła sztuki.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.12",
+          "label": "12.",
+          "text": "Egzystencjalizm. Uczeń:",
+          "items": [
+            {
+              "code": "II.12.1",
+              "label": "1)",
+              "text": "przedstawia główne idee egzystencjalizmu Jean-Paula Sartre’a;",
+              "items": []
+            },
+            {
+              "code": "II.12.2",
+              "label": "2)",
+              "text": "objaśnia Karla Jaspersa pojęcie sytuacji granicznych;",
+              "items": []
+            },
+            {
+              "code": "II.12.3",
+              "label": "3)",
+              "text": "charakteryzuje jeden z następujących kierunków filozofii XX w.: hermeneutyka, personalizm, filozofia dialogu;",
+              "items": []
+            },
+            {
+              "code": "II.12.4",
+              "label": "4)",
+              "text": "analizuje fragmenty następujących tekstów: Wprowadzenie do filozofii Karla Jaspersa (rozdz. 2 Źródła filozofii) oraz Egzystencjalizm jest humanizmem Jean-Paula Sartre’a.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.13",
+          "label": "13.",
+          "text": "Filozofia analityczna. Uczeń:",
+          "items": [
+            {
+              "code": "II.13.1",
+              "label": "1)",
+              "text": "przedstawia główne idee wczesnej filozofii analitycznej na przykładzie jednego z następujących autorów: George Edward Moore, Bertrand Russell, Ludwig Wittgenstein;",
+              "items": []
+            },
+            {
+              "code": "II.13.2",
+              "label": "2)",
+              "text": "charakteryzuje Szkołę Lwowsko-Warszawską na przykładzie osiągnięć jednego z jej przedstawicieli: Kazimierz Twardowski, Tadeusz Kotarbiński, Kazimierz Ajdukiewicz, Tadeusz Czeżowski;",
+              "items": []
+            },
+            {
+              "code": "II.13.3",
+              "label": "3)",
+              "text": "analizuje fragment jednego z następujących tekstów: Problemy filozofii Bertranda Russella, Z głównych zagadnień filozofii George’a Edwarda Moore’a, O tak zwanych prawdach względnych Kazimierza Twardowskiego, Zagadnienia i kierunki filozofii Kazimierza Ajdukiewicza, Medytacje o życiu godziwym Tadeusza Kotarbińskiego.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Wybrane problemy filozofii",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Dyscypliny filozofii. Uczeń wymienia następujące dyscypliny filozofii oraz określa przedmioty ich badań:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "dyscypliny podstawowe (ogólniejsze) – teoria bytu (ontologia, metafizyka), teoria poznania (epistemologia), ogólna teoria wartości (aksjologia) wraz z teorią moralności (etyką);",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "dyscypliny szczegółowe – filozofia człowieka (antropologia filozoficzna), filozofia przyrody, filozofia nauki, filozofia kultury, filozofia religii (wraz z teologią filozoficzną), filozofia piękna i sztuki (estetyka filozoficzna), filozofia polityki;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "dyscypliny pomocnicze – historia filozofii, logika.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Wybrane spory metafizyczne (ontologiczne). Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "stosunek rzeczy do umysłu (realizm – idealizm);",
+              "items": []
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "różnorodność bytów (monizm – pluralizm);",
+              "items": []
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "podłoże rzeczywistości (materializm – hylemorfizm – spirytualizm);",
+              "items": []
+            },
+            {
+              "code": "III.2.4",
+              "label": "4)",
+              "text": "przyczynowość (determinizm – indeterminizm);",
+              "items": []
+            },
+            {
+              "code": "III.2.5",
+              "label": "5)",
+              "text": "uniwersalia lub powszechniki (nominalizm – platonizm).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Wybrane spory epistemologiczne. Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.3.1",
+              "label": "1)",
+              "text": "źródła poznania (empiryzm lub aposterioryzm – aprioryzm);",
+              "items": []
+            },
+            {
+              "code": "III.3.2",
+              "label": "2)",
+              "text": "rolę rozumu w poznaniu (racjonalizm – irracjonalizm);",
+              "items": []
+            },
+            {
+              "code": "III.3.3",
+              "label": "3)",
+              "text": "możliwość zdobycia wiedzy pewnej (sceptycyzm – hipotetyzm – dogmatyzm);",
+              "items": []
+            },
+            {
+              "code": "III.3.4",
+              "label": "4)",
+              "text": "naturę i kryterium prawdy (klasyczna lub korespondencyjna koncepcja prawdy – koncepcje nieklasyczne, zwłaszcza koherencyjna i pragmatyczna).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Wybrane spory antropologiczne. Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.4.1",
+              "label": "1)",
+              "text": "istotę człowieka (naturalizm lub redukcjonizm biologiczny lub społeczny – antynaturalizm lub antyredukcjonizm, np. personalizm);",
+              "items": []
+            },
+            {
+              "code": "III.4.2",
+              "label": "2)",
+              "text": "relację umysł – ciało (dualizm – monizm materialistyczny lub naturalistyczny);",
+              "items": []
+            },
+            {
+              "code": "III.4.3",
+              "label": "3)",
+              "text": "wolność woli (libertarianizm – fatalizm – kompatybilizm);",
+              "items": []
+            },
+            {
+              "code": "III.4.4",
+              "label": "4)",
+              "text": "życie po śmierci biologicznej (mortalizm – immortalizm na przykładzie wybranej koncepcji nieśmiertelności).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Wybrane spory etyczne. Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.5.1",
+              "label": "1)",
+              "text": "naturę wartości lub powinności moralnych (relatywizm – absolutyzm lub uniwersalizm, subiektywizm – obiektywizm);",
+              "items": []
+            },
+            {
+              "code": "III.5.2",
+              "label": "2)",
+              "text": "sposób formułowania i uzasadniania ocen moralnych (konsekwencjalizm, w szczególności utylitaryzm – nonkonsekwencjalizm, w szczególności deontologizm kantowski);",
+              "items": []
+            },
+            {
+              "code": "III.5.3",
+              "label": "3)",
+              "text": "źródło moralnych zobowiązań (autonomizm – heteronomizm).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Wybrane współczesne spory bioetyczne. Uczeń:",
+          "items": [
+            {
+              "code": "III.6.1",
+              "label": "1)",
+              "text": "wymienia ważniejsze współczesne problemy bioetyczne oraz przedstawia ich główne rozwiązania;",
+              "items": []
+            },
+            {
+              "code": "III.6.2",
+              "label": "2)",
+              "text": "określa związek między tymi rozwiązaniami a przyjętymi założeniami ontologicznymi, antropologicznymi i ogólnoetycznymi;",
+              "items": []
+            },
+            {
+              "code": "III.6.3",
+              "label": "3)",
+              "text": "podejmuje dyskusję na temat wybranego sporu bioetycznego, korzystając z posiadanej wiedzy filozoficznej i logicznej.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Spór o istnienie i naturę absolutu (Boga). Uczeń:",
+          "items": [
+            {
+              "code": "III.7.1",
+              "label": "1)",
+              "text": "odróżnia i wyjaśnia następujące stanowiska: teizm, deizm, panteizm, agnostycyzm, ateizm;",
+              "items": []
+            },
+            {
+              "code": "III.7.2",
+              "label": "2)",
+              "text": "krytycznie rekonstruuje następujące argumenty za istnieniem Boga: argument ontologiczny, argument kosmologiczny, argument teleologiczny, argument moralny;",
+              "items": []
+            },
+            {
+              "code": "III.7.3",
+              "label": "3)",
+              "text": "przedstawia światopoglądowe znaczenie sporu o istnienie Boga i rolę religii w życiu człowieka;",
+              "items": []
+            },
+            {
+              "code": "III.7.4",
+              "label": "4)",
+              "text": "w kontekście sporu teizm – ateizm omawia wybrane koncepcje genezy zła moralnego i pozamoralnego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Wybrane spory estetyczne. Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.8.1",
+              "label": "1)",
+              "text": "istotę piękna (koncepcja pitagorejska – koncepcje alternatywne);",
+              "items": []
+            },
+            {
+              "code": "III.8.2",
+              "label": "2)",
+              "text": "istotę sztuki (koncepcja klasyczna – alternatywna definicja sztuki Władysława Tatarkiewicza).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.9",
+          "label": "9.",
+          "text": "Wybrane spory z zakresu filozofii polityki. Uczeń, definiując odpowiednie terminy i analizując argumenty, rekonstruuje następujące spory o:",
+          "items": [
+            {
+              "code": "III.9.1",
+              "label": "1)",
+              "text": "naturę społeczeństwa (indywidualizm – kolektywizm);",
+              "items": []
+            },
+            {
+              "code": "III.9.2",
+              "label": "2)",
+              "text": "genezę państwa (koncepcja umowy społecznej – koncepcja samorzutnej ewolucji);",
+              "items": []
+            },
+            {
+              "code": "III.9.3",
+              "label": "3)",
+              "text": "naczelne wartości życia społecznego (liberalizm kulturowy – konserwatyzm);",
+              "items": []
+            },
+            {
+              "code": "III.9.4",
+              "label": "4)",
+              "text": "podstawy prawa stanowionego (pozytywizm prawniczy – teoria prawa naturalnego).",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Treści nauczania – wymagania szczegółowe w zakresie rozszerzonym zostały podzielone na trzy części:\n1) kultura logiczna (część I) – elementy semiotyki i teorii argumentacji;\n2) elementy historii filozofii (część II) o nachyleniu kulturoznawczym – historia filozofii uwzględniająca przede wszystkim myślicieli lub prądy filozoficzne, które miały wyraźniejszy wpływ na inne działy kultury europejskiej, w tym na polską literaturę piękną;\n3) wybrane problemy filozofii (część III) – wprowadzenie do głównych zagadnień, pojęć i stanowisk filozoficznych.\nTreści nauczania określone w części I służą przygotowaniu ucznia do krytycznego zaznajamiania się z historią filozofii (część II); z kolei część III ma na celu porządkowanie wiedzy uzyskanej w ramach części II oraz wprowadzenie ucznia w proces uprawiania filozofii, polegający na formułowaniu i rozwiązywaniu określonych problemów. Przy omawianiu części II warto zwracać uwagę na korelacje między filozofią a innymi działami kultury. Z kolei przy realizacji części III warto zachęcać uczniów do samodzielnego stawiania (w kontekście posiadanej wiedzy i osobistych doświadczeń) pytań filozoficznych i poszukiwania na nie odpowiedzi, a także do uświadamiania sobie ich życiowej doniosłości. Choć każda z tych części występuje oddzielnie, w trakcie realizowania materiału nauczyciel powinien kłaść nacisk na związki zachodzące między częścią I, II i III. Poglądy każdego filozofa można bowiem rozpatrywać jako:\n1) wyraz sposobu myślenia typowego dla danej epoki;\n2) przykład możliwego rozwiązania określonego zagadnienia filozoficznego;\n3) przedmiot logicznej analizy.\nO kolejności i sposobie realizacji poszczególnych treści podstawy programowej w zakresie przedmiotu filozofia decyduje nauczyciel. Wśród form kształtowania logiczno-filozoficznych kompetencji uczniów powinny znaleźć się: uczestnictwo w dyskusji ustnej, pisanie eseju filozoficznego oraz analiza fragmentu klasycznego tekstu filozoficznego.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony jest w akcie samodzielną, pełną listą wymagań (nie odsyła do zakresu podstawowego) – plik zawiera komplet wymagań R w brzmieniu aktu. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania).",
+    "includesBasicScope": false
+  }
+}

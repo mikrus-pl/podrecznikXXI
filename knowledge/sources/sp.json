@@ -1,0 +1,779 @@
+[
+  {
+    "id": "sp-dzu-2017-356",
+    "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 14 lutego 2017 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2017 poz. 356) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2017/356/text/O/D20170356.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ea439bb2f2632b29299c890c4ff4c2c0bc64e411c9d71860ed7c7912c3679e10",
+    "bytes": 3925392,
+    "rawPath": "knowledge/raw/sp/pp2024/D20170356.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20170356.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Akt pierwotny (tekst ogłoszony). Zał. nr 2 = podstawa SP w brzmieniu pierwotnym; od 1.09.2024 zastąpiony w całości przez zał. nr 1 do Dz.U. 2024 poz. 996. Uchylony z dniem 1.09.2026 (§ 6 Dz.U. 2026 poz. 378 w zakresie SP; Dz.U. 2026 poz. 1012 w całości), ale zał. nr 2 stosuje się przejściowo w klasach wygaszanych (§ 4 ust. 2 Dz.U. 2026 poz. 378). Tekst ujednolicony ISAP niedostępny dla pobierania automatycznego (ochrona antybotowa) – nie pobierano. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20170000356"
+  },
+  {
+    "id": "sp-eli-2017-356",
+    "title": "Metadane ELI aktu Dz.U. 2017 poz. 356 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2017/356",
+    "retrieved": "2026-11-27",
+    "sha256": "c2794bb91a417ed30477dbe20f6e657f7ce5da451941e517e11a04f1671e6909",
+    "bytes": 1904,
+    "rawPath": "knowledge/raw/sp/eli/DU_2017_356.json",
+    "textPath": "knowledge/text/sp/eli/DU_2017_356.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2018-1679",
+    "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 26 lipca 2018 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2018 poz. 1679) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/1679/text/O/D20181679.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1a0279e347b2b52814d072aaf1ff20d6b10b82180c0d0fb1bb7cae13e98950b1",
+    "bytes": 1690827,
+    "rawPath": "knowledge/raw/sp/pp2024/D20181679.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20181679.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (m.in. matematyka kl. VII–VIII dz. VIII pkt 9a); treść uwzględniona w tekście z 2024/996. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180001679"
+  },
+  {
+    "id": "sp-eli-2018-1679",
+    "title": "Metadane ELI aktu Dz.U. 2018 poz. 1679 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/1679",
+    "retrieved": "2026-11-27",
+    "sha256": "66c98cdc3e774271d026e7e01c5caa368821de084bd50c2dbad2c7fd485916c2",
+    "bytes": 1592,
+    "rawPath": "knowledge/raw/sp/eli/DU_2018_1679.json",
+    "textPath": "knowledge/text/sp/eli/DU_2018_1679.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2021-1533",
+    "title": "Rozporządzenie Ministra Edukacji i Nauki z dnia 13 sierpnia 2021 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2021 poz. 1533) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/1533/text/O/D20211533.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1787ae621d94ae099cbdd246fd76425a3fa8949bc7e1cecd30df0e22a3c1adce",
+    "bytes": 346807,
+    "rawPath": "knowledge/raw/sp/pp2024/D20211533.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20211533.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (wykazy lektur, od 1.09.2021); uwzględniona w tekście z 2024/996. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20210001533"
+  },
+  {
+    "id": "sp-eli-2021-1533",
+    "title": "Metadane ELI aktu Dz.U. 2021 poz. 1533 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/1533",
+    "retrieved": "2026-11-27",
+    "sha256": "72281ed38e67ab6579f6cde6b391f0ea9706c2cd4be224b0fbff703f804bbbe4",
+    "bytes": 1501,
+    "rawPath": "knowledge/raw/sp/eli/DU_2021_1533.json",
+    "textPath": "knowledge/text/sp/eli/DU_2021_1533.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2022-609",
+    "title": "Rozporządzenie Ministra Edukacji i Nauki z dnia 8 marca 2022 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2022 poz. 609) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/609/text/O/D20220609.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "480b2b603e885a9d6e63830085a2bd934c7e8fc5a27c2d4f9f4a7d5945f6a2bc",
+    "bytes": 443728,
+    "rawPath": "knowledge/raw/sp/pp2024/D20220609.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20220609.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (historia, od 31.03.2022); uwzględniona w tekście z 2024/996. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220000609"
+  },
+  {
+    "id": "sp-eli-2022-609",
+    "title": "Metadane ELI aktu Dz.U. 2022 poz. 609 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/609",
+    "retrieved": "2026-11-27",
+    "sha256": "4c20fbc7adf1a96198a43d7b6e8ec5078fcc10d4085a705f1c413994641b2734",
+    "bytes": 1513,
+    "rawPath": "knowledge/raw/sp/eli/DU_2022_609.json",
+    "textPath": "knowledge/text/sp/eli/DU_2022_609.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2022-1717",
+    "title": "Rozporządzenie Ministra Edukacji i Nauki z dnia 1 sierpnia 2022 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2022 poz. 1717) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/1717/text/O/D20221717.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "37c59c3a4a040553bdfb29f83d27715903c63b87822b2db17f7f67e069593815",
+    "bytes": 396457,
+    "rawPath": "knowledge/raw/sp/pp2024/D20221717.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20221717.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (edukacja dla bezpieczeństwa, od 1.09.2022); uwzględniona w tekście z 2024/996. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220001717"
+  },
+  {
+    "id": "sp-eli-2022-1717",
+    "title": "Metadane ELI aktu Dz.U. 2022 poz. 1717 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/1717",
+    "retrieved": "2026-11-27",
+    "sha256": "7fababdc544456c2bc412010a50ac0168f6e58eb3aa5d114bac662f7ea7aefaf",
+    "bytes": 1566,
+    "rawPath": "knowledge/raw/sp/eli/DU_2022_1717.json",
+    "textPath": "knowledge/text/sp/eli/DU_2022_1717.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2023-312",
+    "title": "Rozporządzenie Ministra Edukacji i Nauki z dnia 6 lutego 2023 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2023 poz. 312) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/312/text/O/D20230312.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "19392ec3aeeb93c054afd62c72a86f2c30a89e99221552fcb405d3bd7f8c216e",
+    "bytes": 483884,
+    "rawPath": "knowledge/raw/sp/pp2024/D20230312.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20230312.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (technika – nowe brzmienie, wdrażana od 2023/24); uwzględniona w tekście z 2024/996. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230000312"
+  },
+  {
+    "id": "sp-eli-2023-312",
+    "title": "Metadane ELI aktu Dz.U. 2023 poz. 312 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/312",
+    "retrieved": "2026-11-27",
+    "sha256": "d310ed4efe11cd6c28de521382b8cc217b541cc9c10dd5f025be8ef235983524",
+    "bytes": 1547,
+    "rawPath": "knowledge/raw/sp/eli/DU_2023_312.json",
+    "textPath": "knowledge/text/sp/eli/DU_2023_312.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2023-1759",
+    "title": "Rozporządzenie Ministra Edukacji i Nauki z dnia 28 sierpnia 2023 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2023 poz. 1759) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1759/text/O/D20231759.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c8c85e84326cbf2599878b2070d96915218fab318c477b7eb5d2156c2b133fb1",
+    "bytes": 203114,
+    "rawPath": "knowledge/raw/sp/pp2024/D20231759.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20231759.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Zmiana historyczna (wychowanie fizyczne – testy sprawnościowe w warunkach realizacji, od 1.09.2023). Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230001759"
+  },
+  {
+    "id": "sp-eli-2023-1759",
+    "title": "Metadane ELI aktu Dz.U. 2023 poz. 1759 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1759",
+    "retrieved": "2026-11-27",
+    "sha256": "b09202179df36a22eaa9c349e5fa368ad1d51adb66b75b19497b95cb08fa85ea",
+    "bytes": 1553,
+    "rawPath": "knowledge/raw/sp/eli/DU_2023_1759.json",
+    "textPath": "knowledge/text/sp/eli/DU_2023_1759.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2024-996",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2024 poz. 996) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/996/text/O/D20240996.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c5a2793b9641ecc7b7d871509dfe779e42310a97fda3ae9c0d7d1a8fd8c4fb64",
+    "bytes": 37456277,
+    "rawPath": "knowledge/raw/sp/pp2024/D20240996.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "GŁÓWNE ŹRÓDŁO pp2024: zał. nr 1 = pełne nowe brzmienie zał. nr 2 (podstawa SP, „uszczuplenie”), od 1.09.2024. Parsowane do knowledge/structured/pp2024/sp/. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240000996"
+  },
+  {
+    "id": "sp-eli-2024-996",
+    "title": "Metadane ELI aktu Dz.U. 2024 poz. 996 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/996",
+    "retrieved": "2026-11-27",
+    "sha256": "5bba437cf2ef8545ec47f2c1901a649c0c39b15c8387ee2d0bb93eefedc8b4c0",
+    "bytes": 1533,
+    "rawPath": "knowledge/raw/sp/eli/DU_2024_996.json",
+    "textPath": "knowledge/text/sp/eli/DU_2024_996.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2024-781",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 20 maja 2024 r. w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2024 poz. 781) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1a8776fb73202f34d4950fb01a64574c6e212d8ac3906c06671aac051f0225ed",
+    "bytes": 2212717,
+    "rawPath": "knowledge/raw/sp/pp2024/D20240781.pdf",
+    "textPath": "knowledge/text/sp/pp2024/D20240781.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Ramowe plany nauczania (od 2024/25) – źródło pól grades w _index pp2024/pp2025. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240000781"
+  },
+  {
+    "id": "sp-eli-2024-781",
+    "title": "Metadane ELI aktu Dz.U. 2024 poz. 781 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781",
+    "retrieved": "2026-11-27",
+    "sha256": "022e7a7d7a4959da187ad1890cd86414b46eeacbf2830947cee42ff904b70a50",
+    "bytes": 1408,
+    "rawPath": "knowledge/raw/sp/eli/DU_2024_781.json",
+    "textPath": "knowledge/text/sp/eli/DU_2024_781.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2024",
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2025-378",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2025 poz. 378) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/378/text/O/D20250378.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "9feb7ff381b33cfc56ed317c2c517bf034e6cd71674455ff1da8c0ca21188d96",
+    "bytes": 895400,
+    "rawPath": "knowledge/raw/sp/pp2025/D20250378.pdf",
+    "textPath": "knowledge/text/sp/pp2025/D20250378.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Edukacja zdrowotna (nowy przedmiot kl. IV–VIII), uchylenie „Wychowania do życia w rodzinie” w podstawie SP, poprawki w warunkach realizacji techniki i WF; od 1.09.2025. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000378"
+  },
+  {
+    "id": "sp-eli-2025-378",
+    "title": "Metadane ELI aktu Dz.U. 2025 poz. 378 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/378",
+    "retrieved": "2026-11-27",
+    "sha256": "937744b6e5a6d9df27a61dde2dc98a703710f0a7d8568fe3da982cd7b6bc74cb",
+    "bytes": 1452,
+    "rawPath": "knowledge/raw/sp/eli/DU_2025_378.json",
+    "textPath": "knowledge/text/sp/eli/DU_2025_378.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2025-1052",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym, kształcenia ogólnego dla branżowej szkoły I stopnia, kształcenia ogólnego dla szkoły specjalnej przysposabiającej do pracy oraz kształcenia ogólnego dla szkoły policealnej (Dz.U. 2025 poz. 1052) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1052/text/O/D20251052.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "9e5c48ff17a33aa2a1c86a17b05963979bf2d9853151f97ab6a062309d9069fc",
+    "bytes": 621336,
+    "rawPath": "knowledge/raw/sp/pp2025/D20251052.pdf",
+    "textPath": "knowledge/text/sp/pp2025/D20251052.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Nowe brzmienie wychowania fizycznego (kl. IV–VIII i I etap), cel I edukacji wczesnoszkolnej, tabela powiązań w warunkach realizacji edukacji zdrowotnej; od 1.09.2025. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001052"
+  },
+  {
+    "id": "sp-eli-2025-1052",
+    "title": "Metadane ELI aktu Dz.U. 2025 poz. 1052 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1052",
+    "retrieved": "2026-11-27",
+    "sha256": "d2304c2896cd0c9cb0da1119e2d06a2d04e991ac81930b21682e8aed2ef20ea7",
+    "bytes": 1503,
+    "rawPath": "knowledge/raw/sp/eli/DU_2025_1052.json",
+    "textPath": "knowledge/text/sp/eli/DU_2025_1052.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2025-363",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2025 poz. 363) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ca80052a0372832c3422a37b8e7dcb3ed9580b75b37ed6496bffb4e7dfb791ae",
+    "bytes": 1109096,
+    "rawPath": "knowledge/raw/sp/pp2025/D20250363.pdf",
+    "textPath": "knowledge/text/sp/pp2025/D20250363.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Ramowe plany od 2025/26 (edukacja zdrowotna zamiast WDŻ). Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000363"
+  },
+  {
+    "id": "sp-eli-2025-363",
+    "title": "Metadane ELI aktu Dz.U. 2025 poz. 363 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363",
+    "retrieved": "2026-11-27",
+    "sha256": "877372c31439138967a20a80cd9ecc8da5150d5c89fef7ae15bb746af461311c",
+    "bytes": 1084,
+    "rawPath": "knowledge/raw/sp/eli/DU_2025_363.json",
+    "textPath": "knowledge/text/sp/eli/DU_2025_363.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2025-467",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 7 kwietnia 2025 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka, o zasadach świadomego i odpowiedzialnego rodzicielstwa, o wartości rodziny, życia w fazie prenatalnej oraz metodach i środkach świadomej prokreacji zawartych w podstawie programowej kształcenia ogólnego (Dz.U. 2025 poz. 467) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/467/text/O/D20250467.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "6ea10b1e3ce4209106d468145573cb7fe57feb02efe0d147ad141f4ffaac2da7",
+    "bytes": 172590,
+    "rawPath": "knowledge/raw/sp/pp2025/D20250467.pdf",
+    "textPath": "knowledge/text/sp/pp2025/D20250467.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Sposób realizacji edukacji zdrowotnej w 2025/26: 1 h tygodniowo w kl. IV–VIII (w kl. VIII do końca stycznia), możliwość rezygnacji na wniosek rodziców (§ 6). Uchylone od 1.09.2026 przez Dz.U. 2026 poz. 966. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000467"
+  },
+  {
+    "id": "sp-eli-2025-467",
+    "title": "Metadane ELI aktu Dz.U. 2025 poz. 467 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/467",
+    "retrieved": "2026-11-27",
+    "sha256": "1a93fbde19c01fe92da9ee6f372a7330bb735f52fb251beff7db66a8cd4f4b7d",
+    "bytes": 1549,
+    "rawPath": "knowledge/raw/sp/eli/DU_2025_467.json",
+    "textPath": "knowledge/text/sp/eli/DU_2025_467.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-378",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 11 marca 2026 r. w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym (Dz.U. 2026 poz. 378) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/378/text/O/D20260378.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1bd70a426cfdac6df15c471501a52dbc6b699c1e8246e302910a7022bbb6bf84",
+    "bytes": 4454629,
+    "rawPath": "knowledge/raw/sp/pp2026/D20260378.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "GŁÓWNE ŹRÓDŁO pp2026: nowa podstawa SP (Reforma26 „Kompas Jutra”), zał. nr 2; wdrażana od 2026/27 w kl. I i IV i kolejno w następnych klasach (§ 4). Parsowane do knowledge/structured/pp2026/sp/. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000378"
+  },
+  {
+    "id": "sp-eli-2026-378",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 378 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/378",
+    "retrieved": "2026-11-27",
+    "sha256": "8046e6dde7cce2cef3a06edc14f71b68a0246faa7cb98b1684f020b59a3ad997",
+    "bytes": 1231,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_378.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_378.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-958",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej wychowania przedszkolnego oraz podstawy programowej kształcenia ogólnego dla szkoły podstawowej, w tym dla uczniów z niepełnosprawnością intelektualną w stopniu umiarkowanym lub znacznym (Dz.U. 2026 poz. 958) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/958/text/O/D20260958.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "b13746a2cffea65c64b572807e5cada8813abf01f71b75bc85f3b573f4489e5d",
+    "bytes": 300582,
+    "rawPath": "knowledge/raw/sp/pp2026/D20260958.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20260958.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Zmiany przed wejściem w życie (od 1.09.2026): kształcenie obronne zamiast edukacji dla bezpieczeństwa, nowe brzmienie edukacji zdrowotnej, nowy przedmiot „edukacja zdrowotna – zdrowie seksualne”, zmiany § 4 (EZ wg nowej podstawy także w kl. V–VIII). Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000958"
+  },
+  {
+    "id": "sp-eli-2026-958",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 958 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/958",
+    "retrieved": "2026-11-27",
+    "sha256": "0492d0583c21943cd04b9a175382a1b965543118e43251e074c0fc9be05b3ed6",
+    "bytes": 1196,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_958.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_958.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-1012",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 14 lipca 2026 r. w sprawie podstawy programowej kształcenia ogólnego dla branżowej szkoły I stopnia, szkoły specjalnej przysposabiającej do pracy oraz szkoły policealnej (Dz.U. 2026 poz. 1012) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1012/text/O/D20261012.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "61b75b62edf5af96af0bdd5a1677bf8b79c2bff761c53899b11c4f74422019dc",
+    "bytes": 2746445,
+    "rawPath": "knowledge/raw/sp/pp2026/D20261012.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20261012.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Dotyczy branżowej I st./SPdP/policealnej; istotne dla SP tylko jako akt uchylający w całości rozp. z 14.02.2017 (Dz.U. 2017 poz. 356) i wszystkie akty zmieniające – z dniem 1.09.2026. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001012"
+  },
+  {
+    "id": "sp-eli-2026-1012",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 1012 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1012",
+    "retrieved": "2026-11-27",
+    "sha256": "78aefe08c7eae8ed5c198c02771e4723dcb14c7f8d91e185c80fb7777ea9118f",
+    "bytes": 1504,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_1012.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_1012.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-1028",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 22 lipca 2026 r. w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2026 poz. 1028) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "01895d905494bbafceda3247d37b0fb60682088f92224033383894c7383a3566",
+    "bytes": 1400164,
+    "rawPath": "knowledge/raw/sp/pp2026/D20261028.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20261028.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Nowe ramowe plany (od 2026/27) – źródło pól grades w _index pp2026/pp2027. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001028"
+  },
+  {
+    "id": "sp-eli-2026-1028",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 1028 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028",
+    "retrieved": "2026-11-27",
+    "sha256": "f6a0cde44d930022d47b2dc313b6552721e76cf074a4d87ef2d1ffbbe84438ea",
+    "bytes": 1052,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_1028.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_1028.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-380",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2026 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół (Dz.U. 2026 poz. 380) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/380/text/O/D20260380.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "450297a3dce4408305a72bcf7fda5b2e8e01084ea5fde7f1b66e9f7a5ec7fbd7",
+    "bytes": 492380,
+    "rawPath": "knowledge/raw/sp/pp2026/D20260380.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20260380.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Pierwsza zmiana ramowych planów pod nową podstawę; uchylona (zastąpiona przez Dz.U. 2026 poz. 1028). Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000380"
+  },
+  {
+    "id": "sp-eli-2026-380",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 380 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/380",
+    "retrieved": "2026-11-27",
+    "sha256": "98c6c89560ec1a34b79ffaabc94db4407c52999a90faa42d88ea6f21bc387b29",
+    "bytes": 1085,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_380.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_380.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-dzu-2026-966",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 17 lipca 2026 r. w sprawie sposobu nauczania szkolnego oraz zakresu treści dotyczących wiedzy o życiu seksualnym człowieka, o zasadach świadomego i odpowiedzialnego rodzicielstwa, o wartości rodziny, życia w fazie prenatalnej oraz metodach i środkach świadomej prokreacji zawartych w podstawie programowej kształcenia ogólnego (Dz.U. 2026 poz. 966) – tekst ogłoszony",
+    "publisher": "Dziennik Ustaw RP / ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/966/text/O/D20260966.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "6479070f5d9f4ee9204b2c1caba9ad8c304328d49c5e2ebaf7d7e7c8a474e7c3",
+    "bytes": 169267,
+    "rawPath": "knowledge/raw/sp/pp2026/D20260966.pdf",
+    "textPath": "knowledge/text/sp/pp2026/D20260966.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Zajęcia „edukacja zdrowotna – zdrowie seksualne”: kl. IV–VI 1 h/rok, kl. VII–VIII 2 h/rok; rezygnacja na wniosek rodziców; zajęcia nieoceniane. Od 1.09.2026. Karta aktu: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000966"
+  },
+  {
+    "id": "sp-eli-2026-966",
+    "title": "Metadane ELI aktu Dz.U. 2026 poz. 966 (status, akty zmieniające/uchylające)",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/966",
+    "retrieved": "2026-11-27",
+    "sha256": "d0a65be74a209fae0880e5f2e00598c27ca93df42cc1bb6e1297c8d7d8260a2f",
+    "bytes": 1211,
+    "rawPath": "knowledge/raw/sp/eli/DU_2026_966.json",
+    "textPath": "knowledge/text/sp/eli/DU_2026_966.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2026",
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Metadane do osi czasu aktów (wejście w życie, uchylenie, relacje)."
+  },
+  {
+    "id": "sp-rcl-12406306-uzasadnienie-do-podpisu",
+    "title": "Uzasadnienie do projektu rozp. ME w sprawie podstawy programowej wychowania przedszkolnego i kształcenia ogólnego dla SP (wersja do podpisu)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.gov.pl)",
+    "url": "https://legislacja.gov.pl/docs//579/12406306/13181164/dokument767013.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "962945e392295b2fde36d9de393b8ca6cae88731fec365c5c01fd238f434d6dd",
+    "bytes": 35872,
+    "rawPath": "knowledge/raw/sp/pp2026/legislacja/rcl-12406306-uzasadnienie-do-podpisu.docx",
+    "textPath": "knowledge/text/sp/pp2026/legislacja/rcl-12406306-uzasadnienie-do-podpisu.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "RCL, projekt nr 100 (legislacja.gov.pl/projekt/12406306) – uzasadnienie aktu Dz.U. 2026 poz. 378."
+  },
+  {
+    "id": "sp-rcl-12406306-osr-do-podpisu",
+    "title": "OSR do projektu rozp. ME w sprawie podstawy programowej wychowania przedszkolnego i kształcenia ogólnego dla SP (wersja do podpisu)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.gov.pl)",
+    "url": "https://legislacja.gov.pl/docs//579/12406306/13181164/dokument767014.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "0903870b09b4a542cfaf765bafd8c4c0f2f333a81bf129fce8d4a19bf8bafc77",
+    "bytes": 47008,
+    "rawPath": "knowledge/raw/sp/pp2026/legislacja/rcl-12406306-osr-do-podpisu.docx",
+    "textPath": "knowledge/text/sp/pp2026/legislacja/rcl-12406306-osr-do-podpisu.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Ocena skutków regulacji do Dz.U. 2026 poz. 378."
+  },
+  {
+    "id": "sp-rcl-12410502-uzasadnienie-do-podpisu",
+    "title": "Uzasadnienie do rozp. ME zmieniającego rozp. w sprawie podstawy programowej dla SP (wersja do podpisu)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.gov.pl)",
+    "url": "https://legislacja.gov.pl/docs//579/12410502/13205227/dokument786602.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "89b92880f57579102c9c32a8c2da0adcd4a72fe7cca0b500c0887eda3b22c3b0",
+    "bytes": 59432,
+    "rawPath": "knowledge/raw/sp/pp2026/legislacja/rcl-12410502-uzasadnienie-do-podpisu.docx",
+    "textPath": "knowledge/text/sp/pp2026/legislacja/rcl-12410502-uzasadnienie-do-podpisu.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "RCL, projekt nr 118 (legislacja.gov.pl/projekt/12410502) – uzasadnienie aktu Dz.U. 2026 poz. 958 (EZ, EZ–zdrowie seksualne, zmiana nazwy EDB na kształcenie obronne, § 4)."
+  },
+  {
+    "id": "sp-rcl-12410502-osr-do-podpisu",
+    "title": "OSR do rozp. ME zmieniającego rozp. w sprawie podstawy programowej dla SP (wersja do podpisu)",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.gov.pl)",
+    "url": "https://legislacja.gov.pl/docs//579/12410502/13205227/dokument786603.docx",
+    "retrieved": "2026-11-27",
+    "sha256": "a2cf56ec6588b37a42e47933622ec7e0f7bd2749120104279fd9246799640397",
+    "bytes": 42819,
+    "rawPath": "knowledge/raw/sp/pp2026/legislacja/rcl-12410502-osr-do-podpisu.docx",
+    "textPath": "knowledge/text/sp/pp2026/legislacja/rcl-12410502-osr-do-podpisu.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "sp",
+    "notes": "Ocena skutków regulacji do Dz.U. 2026 poz. 958."
+  },
+  {
+    "id": "sp-pp2027-eli-search-podstawy-programowej-2026-11-27",
+    "title": "ELI API Sejmu – wyszukiwanie aktów DU z „podstawy programowej” w tytule (od 2023), stan 27.11.2026",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/search?publisher=DU&title=podstawy%20programowej&dateFrom=2023-01-01&limit=100",
+    "retrieved": "2026-11-27",
+    "sha256": "c2556bc5565dd82cd583ebfeb6b9f367af4848408a9aafc7d19590be43bcae5d",
+    "bytes": 18569,
+    "rawPath": "knowledge/raw/sp/pp2027/eli-search-podstawy-programowej-2026-11-27.json",
+    "textPath": "knowledge/text/sp/pp2027/eli-search-podstawy-programowej-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Dowód do pp2027: brak aktu zmieniającego podstawę SP ze skutkiem od 1.09.2027 (najnowsze: 2026/958, 2026/1012)."
+  },
+  {
+    "id": "sp-pp2027-eli-search-ramowe-plany-2026-11-27",
+    "title": "ELI API Sejmu – wyszukiwanie aktów DU z „ramowych planów nauczania” w tytule (od 2019), stan 27.11.2026",
+    "publisher": "ELI API Sejmu RP",
+    "url": "https://api.sejm.gov.pl/eli/acts/search?publisher=DU&title=ramowych%20plan%C3%B3w%20nauczania&dateFrom=2019-01-01&limit=100",
+    "retrieved": "2026-11-27",
+    "sha256": "f88735780455eca69f586f80b7767adb669e8eca04530e879257653cbb38625a",
+    "bytes": 24728,
+    "rawPath": "knowledge/raw/sp/pp2027/eli-search-ramowe-plany-2026-11-27.json",
+    "textPath": "knowledge/text/sp/pp2027/eli-search-ramowe-plany-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Historia ramowych planów nauczania."
+  },
+  {
+    "id": "sp-pp2027-legislacja-szukaj-podstawy-programowej-2026-11-27",
+    "title": "legislacja.gov.pl – lista projektów z „podstawy programowej” w tytule, sortowanie wg daty utworzenia, stan 27.11.2026",
+    "publisher": "Rządowe Centrum Legislacji (legislacja.gov.pl)",
+    "url": "https://legislacja.gov.pl/szukaj?title=podstawy+programowej&sKey=createDate&sOrder=desc",
+    "retrieved": "2026-11-27",
+    "sha256": "12608483ca828a912e86e38cf17c486438acdf59839a26299171b0e6a6541f16",
+    "bytes": 1894437,
+    "rawPath": "knowledge/raw/sp/pp2027/legislacja-szukaj-podstawy-programowej-2026-11-27.html",
+    "textPath": "knowledge/text/sp/pp2027/legislacja-szukaj-podstawy-programowej-2026-11-27.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "sp",
+    "notes": "Dowód do pp2027: najnowszy projekt dotyczący SP to nr 118 z 21.05.2026 (= Dz.U. 2026 poz. 958); brak nowszych projektów dla SP."
+  }
+]

@@ -1,0 +1,739 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia",
+  "subjectName": "Historia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-historia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia.txt",
+    "pages": "16–26"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Doskonalenie umiejętności rozumienia procesów dziejowych oraz wzajemnych wpływów politycznych, społeczno-gospodarczych i kulturowych przez pogłębianie, systematyzowanie i synchronizowanie wiedzy z dziejów narodu i państwa polskiego oraz z historii powszechnej",
+      "text": "Doskonalenie umiejętności rozumienia procesów dziejowych oraz wzajemnych wpływów politycznych, społeczno-gospodarczych i kulturowych przez pogłębianie, systematyzowanie i synchronizowanie wiedzy z dziejów narodu i państwa polskiego oraz z historii powszechnej."
+    },
+    {
+      "code": "2",
+      "title": "Doskonalenie umiejętności tworzenia narracji historycznej w ujęciu porównawczym, problemowym i przekrojowym",
+      "text": "Doskonalenie umiejętności tworzenia narracji historycznej w ujęciu porównawczym, problemowym i przekrojowym."
+    },
+    {
+      "code": "3",
+      "title": "Pogłębianie umiejętności dostrzegania mnogości perspektyw badawczych oraz różnych interpretacji historii i ich przyczyn",
+      "text": "Pogłębianie umiejętności dostrzegania mnogości perspektyw badawczych oraz różnych interpretacji historii i ich przyczyn."
+    },
+    {
+      "code": "4",
+      "title": "Doskonalenie umiejętności samodzielnego analizowania i interpretowania poglądów, wydarzeń i procesów historycznych na podstawie wiedzy i umiejętności historycznych",
+      "text": "Doskonalenie umiejętności samodzielnego analizowania i interpretowania poglądów, wydarzeń i procesów historycznych na podstawie wiedzy i umiejętności historycznych."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Starożytność",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, porównuje formy ustrojowe i struktury społeczne w cywilizacjach Bliskiego i Dalekiego Wschodu;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "porównuje formy ustrojowe państw starożytnych i ich struktury społeczne, uwzględniając rolę niewolnictwa;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wykorzystując mapy, analizuje formy ekspansji w świecie greckim i rzymskim oraz ocenia ich konsekwencje;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wykorzystując oceny historyków, przedstawia przyczyny upadku cesarstwa zachodniorzymskiego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Bizancjum i świat arabski",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, omawia zasięgi oraz wzajemne wpływy cywilizacji łacińskiej, bizantyjskiej i islamskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Europa wczesnego i pełnego średniowiecza",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wykorzystując mapę, omawia rolę chrystianizacji w procesie kształtowania się państw powstałych na gruzach cesarstwa zachodniorzymskiego;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wykorzystując mapę, charakteryzuje wpływ cywilizacji łacińskiej i bizantyjskiej oraz rolę Normanów na kształtowanie się pierwszych państw w Europie Północnej i Środkowo-Wschodniej w IX–X w.;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "ocenia znaczenie ruchu krucjatowego i rekonkwisty oraz charakteryzuje genezę i znaczenie zakonów rycerskich;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyjaśnia ideowe i polityczne przyczyny rywalizacji papiestwa z cesarstwem o zwierzchnictwo nad średniowieczną Europą;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wykorzystując źródła, omawia przyczyny i przejawy ożywienia gospodarczego w Europie w XI–XIII w., w tym rozwój i rolę miast oraz wpływ zmian klimatycznych na gospodarkę i społeczeństwo.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Polska wczesnopiastowska i dzielnicowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje organizację państwa piastowskiego, uwzględniając tendencje centralistyczne i decentralistyczne w życiu politycznym w XI–XII w.;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wykorzystując źródła, charakteryzuje przemiany gospodarcze i społeczne na ziemiach polskich, w tym procesy kolonizacyjne, oraz ocenia skutki tych przemian z uwzględnieniem własnego lub wybranego regionu;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wykorzystując mapy, charakteryzuje konflikty wewnętrzne oraz zagrożenia zewnętrzne w okresie rozbicia dzielnicowego;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wykorzystując opinie historyków, dokonuje bilansu panowania dynastii Piastów w X– XIII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Europa w późnym średniowieczu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, wyjaśnia znaczenie upadku cesarstwa bizantyjskiego i ekspansji tureckiej w Europie;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "charakteryzuje wybrane kryzysy polityczne, religijne i społeczne późnego średniowiecza.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Polska w XIV i XV w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, porównuje proces kształtowania się monarchii stanowej w Polsce i w państwach Europy Zachodniej;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i opinie historyków, wyjaśnia przyczyny i skutki unii personalnych Polski z Węgrami i Litwą w XIV–XV w. oraz ocenia ich znaczenie z perspektywy tych państw;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wykorzystując opinie historyków, dokonuje bilansu panowania ostatnich Piastów w XIV w. i Jagiellonów w XIV–XV w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Kultura średniowiecznej Europy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "ocenia znaczenie reform Karola Wielkiego oraz renesansu karolińskiego dla rozwoju kultury europejskiej;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "ocenia rolę Kościoła katolickiego, uwzględniając jego wpływ na edukację, kulturę i naukę, w tym rolę uniwersytetów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Europa i świat w XVI i XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapę, przedstawia osiągnięcia cywilizacji prekolumbijskich oraz podejmuje dyskusję o przyczynach ich upadku;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "charakteryzuje różnice między luteranizmem, kalwinizmem, anglikanizmem a Kościołem katolickim oraz wpływ reformacji i kontrreformacji na politykę, społeczeństwo i kulturę Europy w XVI w.;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "wykorzystując mapę i źródła, charakteryzuje ewolucję układu sił w Europie w XVI i XVII w., uwzględniając politykę dynastyczną Habsburgów i Jagiellonów, wojnę trzydziestoletnią, ekspansję turecką i rolę Wielkiego Księstwa Moskiewskiego oraz zmiany klimatyczne.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Korona Królestwa Polskiego i Wielkie Księstwo Litewskie w XVI w. oraz Rzeczpospolita Obojga Narodów do końca XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, analizuje polską specyfikę rozwiązań ustrojowych, życia gospodarczego i strukturę społeczną na tle europejskim w XVI i XVII w.;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "wykorzystując mapę, analizuje strukturę wyznaniową w XVI w. z uwzględnieniem unii brzeskiej i wyjaśnia prawne, kulturowe i polityczne podstawy tolerancji religijnej;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wykorzystując mapy, analizuje przyczyny i następstwa wojen z państwami sąsiednimi i Kozakami oraz ocenia rolę przełomowych bitew;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wykorzystując opinie historyków, dokonuje bilansu panowania ostatnich Jagiellonów i władców elekcyjnych do końca XVII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Świat i Europa w XVIII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, wyjaśnia polityczne, gospodarcze, społeczne i kulturowe uwarunkowania kształtowania się idei oświeceniowych;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, przedstawia i ocenia skutki kolonializmu dla Europy i świata, uwzględniając rosyjski imperializm;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "ocenia znaczenie rewolucji amerykańskiej i francuskiej, uwzględniając perspektywę polityczną, społeczno-gospodarczą i kulturową.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Rzeczpospolita w XVIII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, uzasadnia stanowisko na temat prób naprawy Rzeczypospolitej w XVIII w. oraz skuteczności podejmowanych działań;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "charakteryzuje specyfikę polskiego oświecenia na tle europejskim;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wykorzystując opinie historyków, podejmuje dyskusję na temat panowania Stanisława Augusta Poniatowskiego, przyczyn rozbiorów i upadku Rzeczypospolitej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Europa napoleońska",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "charakteryzuje system napoleoński w Europie oraz, wykorzystując oceny historyków, podejmuje dyskusję na temat „białej” i „czarnej” legendy Napoleona.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Świat i Europa w latach 1815–1914",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "podejmuje dyskusję na temat funkcjonowania systemu wiedeńskiego oraz ocenia znaczenie Świętego Przymierza;",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "ocenia znaczenie ruchów rewolucyjnych i powstań dla rozwoju idei narodowych, niepodległościowych i demokratycznych w Europie;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i mapy, przedstawia proces uprzemysłowienia państw europejskich i Stanów Zjednoczonych oraz ocenia społeczne, gospodarcze, kulturowe i ekologiczne konsekwencje rewolucji przemysłowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Ziemie polskie w latach 1815–1914",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, podejmuje dyskusję na temat szans zrywów niepodległościowych oraz charakteryzuje ich wpływ na sytuację polityczną, społeczną i kulturę na ziemiach polskich i na emigracji;",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny odmiennego tempa i kierunków rozwoju gospodarczego ziem polskich, w tym przebieg procesów uwłaszczeniowych i urbanizacyjnych, uwzględniając własny lub wybrany region.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Świat i Europa podczas I wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, charakteryzuje podział polityczny świata u schyłku XIX w. i na początku XX w. oraz główne konflikty poprzedzające wybuch I wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i opinie historyków, opisuje sytuację żołnierzy i ludności cywilnej, uwzględniając losy mieszkańców własnej lub wybranej miejscowości, oraz porównuje pamięć o niej w Europie Zachodniej i w Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "title": "Świat i Europa w okresie międzywojennym",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, omawia ustalenia konferencji pokojowej w Paryżu oraz ocenia system wersalsko-waszyngtoński, uwzględniając Ligę Narodów;",
+          "items": []
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "wykorzystując opinie historyków, wyjaśnia przyczyny kryzysu demokracji w Europie i wskazuje jego przejawy oraz porównuje system totalitarny i autorytarny, uwzględniając płaszczyznę polityczną, społeczną, gospodarczą i kulturową.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "II Rzeczpospolita",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, ocenia znaczenie powstań wielkopolskiego i śląskich oraz walki o granicę wschodnią, w tym bitwy warszawskiej;",
+          "items": []
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "charakteryzuje problemy odrodzonego państwa ze szczególnym uwzględnieniem procesów integracyjnych oraz stosunków międzynarodowych;",
+          "items": []
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i opinie historyków, podejmuje dyskusję na temat postaci, które odegrały znaczącą rolę w odrodzeniu i odbudowie państwa polskiego;",
+          "items": []
+        },
+        {
+          "code": "XVII.4",
+          "label": "4)",
+          "text": "wykorzystując źródła i opinie historyków, porównuje życie polityczne w kraju przed i po zamachu majowym;",
+          "items": []
+        },
+        {
+          "code": "XVII.5",
+          "label": "5)",
+          "text": "wykorzystując źródła, przedstawia udział społeczeństwa w życiu publicznym, w tym aktywność kobiet oraz wpływ upowszechnienia oświaty na kształtowanie postaw obywatelskich;",
+          "items": []
+        },
+        {
+          "code": "XVII.6",
+          "label": "6)",
+          "text": "wykorzystując opinie historyków, ocenia politykę zagraniczną II Rzeczypospolitej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Świat i Europa podczas II wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i opinie historyków, podejmuje dyskusję na temat klęski kampanii polskiej i wyjaśnia jej znaczenie w pamięci narodowej;",
+          "items": []
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i opinie historyków, charakteryzuje postawy społeczeństwa polskiego i społeczeństw okupowanej Europy wobec Zagłady;",
+          "items": []
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "podejmuje dyskusję na temat przyczyn klęski państw Osi oraz przyczyn zwycięstwa aliantów, uwzględniając aspekty demograficzne, ekonomiczne, militarne i polityczne;",
+          "items": []
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "wykorzystując opinie historyków, ocenia rezultaty II wojny światowej dla światowego układu sił, uwzględniając powstanie Organizacji Narodów Zjednoczonych oraz sytuację w Europie, Polsce, w tym w swoim lub wybranym regionie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Losy społeczeństwa i ziem polskich podczas okupacji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIX.1",
+          "label": "1)",
+          "text": "charakteryzuje polityczne i militarne działania przeciw okupantom oraz ich miejsce we współczesnej pamięci historycznej;",
+          "items": []
+        },
+        {
+          "code": "XIX.2",
+          "label": "2)",
+          "text": "analizując opinie historyków, ocenia działalność rządu emigracyjnego oraz decyzje polityczne i wojskowe generałów: Władysława Andersa, Tadeusza Bora-Komorowskiego, Leopolda Niedźwiadka-Okulickiego i Stefana Grota-Roweckiego;",
+          "items": []
+        },
+        {
+          "code": "XIX.3",
+          "label": "3)",
+          "text": "wyjaśnia okoliczności kształtowania się zależnego od Związku Sowieckiego ośrodka władzy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XX",
+      "title": "Świat i Europa w okresie zimnej wojny i odprężenia",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XX.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, podejmuje dyskusję na temat odpowiedzialności za zbrodnie wojenne, przebieg i rezultaty denazyfikacji oraz wpływ doświadczeń wojennych, w tym Holokaustu, na kształtowanie się nowoczesnej koncepcji praw człowieka;",
+          "items": []
+        },
+        {
+          "code": "XX.2",
+          "label": "2)",
+          "text": "wyjaśnia podłoże kulturowo-religijne i geopolityczne powstania państwa Izrael, uwzględniając perspektywę żydowską (syjonistyczną) i arabską (palestyńską) oraz znaczenie konfliktów izraelsko-arabskich;",
+          "items": []
+        },
+        {
+          "code": "XX.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny i znaczenie przełomowych konfliktów zimnej wojny, uwzględniając wojny w Korei, Wietnamie, Afganistanie i kryzys kubański;",
+          "items": []
+        },
+        {
+          "code": "XX.4",
+          "label": "4)",
+          "text": "wykorzystując mapy, przedstawia rezultaty procesów dekolonizacyjnych na świecie oraz ocenia rolę mocarstw, ONZ i Organizacji Jedności Afrykańskiej w tych procesach;",
+          "items": []
+        },
+        {
+          "code": "XX.5",
+          "label": "5)",
+          "text": "charakteryzuje proces destalinizacji w Związku Sowieckim i krajach bloku wschodniego, uwzględniając wystąpienia w NRD w 1953 r., powstanie węgierskie i Praską Wiosnę.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXI",
+      "title": "Polska w latach 1944–1956",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXI.1",
+          "label": "1)",
+          "text": "ocenia wpływ II wojny światowej na położenie międzynarodowe i sytuację wewnętrzną Polski oraz charakteryzuje proces przejmowania władzy przez komunistów w Polsce w latach 1944–1948;",
+          "items": []
+        },
+        {
+          "code": "XXI.2",
+          "label": "2)",
+          "text": "charakteryzuje zmiany ustrojowe, społeczne, gospodarcze i kulturowe w okresie stalinowskim, w tym metody indoktrynacji i propagandy;",
+          "items": []
+        },
+        {
+          "code": "XXI.3",
+          "label": "3)",
+          "text": "wykorzystując źródła, formułuje i uzasadnia ocenę znaczenia Października 1956 r., uwzględniając postawy społeczeństwa wobec wydarzeń poznańskich i węgierskich.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXII",
+      "title": "Polska w latach 1957–1981",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, charakteryzuje relacje państwo – Kościół katolicki i ocenia znaczenie Kościoła w życiu społecznym;",
+          "items": []
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "wykorzystując opinie historyków, ocenia przemiany polityczne, społeczne i gospodarcze w latach 1957–1981.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIII",
+      "title": "Polska i Europa – upadek systemu komunistycznego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, charakteryzuje sytuację polityczną, społeczną i gospodarczą w Polsce w latach 1981–1989;",
+          "items": []
+        },
+        {
+          "code": "XXIII.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, charakteryzuje politykę wewnętrzną i zagraniczną Michaiła Gorbaczowa oraz ocenia jej wpływ na przemiany polityczne w krajach bloku wschodniego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIV",
+      "title": "Świat i Europa od końca XX w. do pierwszej ćwierci XXI w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIV.1",
+          "label": "1)",
+          "text": "wyjaśnia proces przeobrażenia ładu światowego po zakończeniu zimnej wojny, uwzględniając rolę i znaczenie Organizacji Narodów Zjednoczonych oraz Paktu Północnoatlantyckiego;",
+          "items": []
+        },
+        {
+          "code": "XXIV.2",
+          "label": "2)",
+          "text": "wykorzystując mapy, omawia wpływ współczesnych konfliktów na układ sił na świecie, uwzględniając konflikty w rejonie Zatoki Perskiej, atak na World Trade Center, wojnę z terroryzmem;",
+          "items": []
+        },
+        {
+          "code": "XXIV.3",
+          "label": "3)",
+          "text": "charakteryzuje przemiany religijności w społeczeństwach współczesnych, uwzględniając rolę Kościoła katolickiego, w tym Soboru Watykańskiego II i pontyfikatu Jana Pawła II oraz oddziaływania islamu;",
+          "items": []
+        },
+        {
+          "code": "XXIV.4",
+          "label": "4)",
+          "text": "charakteryzuje skutki intensywnej industrializacji, urbanizacji i eksploatacji zasobów naturalnych na przestrzeni XIX–XXI w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXV",
+      "title": "III Rzeczpospolita",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXV.1",
+          "label": "1)",
+          "text": "formułuje i uzasadnia ocenę konsekwencji przemian społecznych i gospodarczych w Polsce po 1989 r., analizując ich wpływ na rozwój państwa, poziom życia obywateli i funkcjonowanie różnych grup społecznych;",
+          "items": []
+        },
+        {
+          "code": "XXV.2",
+          "label": "2)",
+          "text": "charakteryzuje polską politykę zagraniczną, w tym uwarunkowania relacji Polski z państwami sąsiadującymi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres",
+      "intro": "rozszerzony)\nW ramach zajęć z historii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń bierze udział w co najmniej dwóch doświadczeniach edukacyjnych, w tym jednym grupowym.\nDoświadczenia edukacyjne indywidualne. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "przygotowuje omówienie wybranej publikacji historycznej: naukowej lub popularnonaukowej, wraz z przeglądem dorobku jej autora i uzasadnia swój wybór;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "planuje i przeprowadza wywiad ze świadkiem historii, dokonuje krytycznej weryfikacji uzyskanych relacji na podstawie dostępnych źródeł pisanych i wybranej literatury przedmiotu, a wyniki opracowuje i prezentuje w formie ustalonej z nauczycielem;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "na podstawie zasobów archiwów cyfrowych przygotowuje opis wybranego wydarzenia lub postaci, uzasadnia wybór i prezentuje rezultaty w formie ustalonej z nauczycielem.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Doświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "przeprowadza debatę dotyczącą istotnego sporu politycznego, społecznego, ekonomicznego lub kulturowego (V–XXI w.), a następnie analizuje jej przebieg;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "w formie ustalonej z nauczycielem przygotowuje projekt kampanii służącej budowaniu pozytywnego wizerunku Polski za granicą na podstawie wybranych wydarzeń lub postaci historycznych;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "identyfikuje przykłady dezinformacji dotyczące historii (np. fałszywe informacje), tworzy tekst kultury (np. podcast, film lub słuchowisko) demaskujący te przekazy i prezentuje go w formie ustalonej z nauczycielem;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4.",
+              "text": "analizuje wybrany tekst kultury (np. film fabularny, komiks), oceniając wiarygodność informacji i zgodność faktografii z realiami epoki oraz przedstawia wnioski w formie ustalonej z nauczycielem.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa dla zakresu podstawowego liczy dwadzieścia dziewięć działów, które obejmują kluczowe wydarzenia z dziejów ojczystych z uwzględnieniem historii regionalnej i lokalnej oraz historii powszechnej. Wymagania zostały ułożone w porządku chronologiczno-problemowym. W zakresie rozszerzonym uczeń realizuje wymagania z zakresu podstawowego oraz takie, które pogłębiają jego wiedzę i umiejętności historyczne – zawierają się one w dwudziestu pięciu działach. Zaproponowany układ treści nauczania stwarza możliwość pogłębienia i usystematyzowania w stosunku do szkoły podstawowej znajomości dziejów ojczystych oraz osadzenia ich w szerszym kontekście historii powszechnej. Wymagania dla zakresu rozszerzonego są zintegrowane z wymaganiami dla zakresu podstawowego i powinny być realizowane w sposób spójny.\nZgodnie z celami ogólnymi nauczania historii w liceum ogólnokształcącym i technikum poznanie przeszłości ma służyć lepszemu rozumieniu współczesności oraz rozwijaniu i umacnianiu poczucia tożsamości i przynależności do wspólnot, w tym regionalnej, narodowej, państwowej, europejskiej, a także budowaniu wiedzy i doskonaleniu umiejętności przedmiotowych oraz kompetencji przekrojowych. Ponadto układ treści i wymagań przedmiotowych oraz dobrane przez nauczyciela metody nauczania i środki dydaktyczne powinny sprzyjać budowaniu naukowego obrazu przeszłości oraz budzeniu zainteresowania przedmiotem.\nW celu umożliwienia uczniom osiągnięcia założonych wymagań nauczyciel może swobodnie dobierać treści szczegółowe, w tym z zakresu historii regionalnej i lokalnej, oraz uwzględniać możliwości edukacyjne i zainteresowania uczniów. Szczególny nacisk powinien być położony na wykorzystanie metod aktywizujących, zwłaszcza na samodzielną pracę uczniów z mapami historycznymi i różnymi rodzajami źródeł historycznych oraz podejmowanie przez nich dyskusji i argumentowanie. Katalog źródeł powinien być uzależniony od specyfiki danej epoki i respektować zasadę stopniowania trudności, dlatego oprócz tekstów źródłowych powinien obejmować zwłaszcza źródła ikonograficzne, statystyczne, współczesne teksty kultury, w tym filmy, gry i komiksy, oraz teksty historiograficzne. Realizacja tego założenia wymaga odpowiedniego wyposażenia pracowni historycznej w zbiory tekstów źródłowych, zestawy map i atlasów oraz cyfrowe narzędzia dydaktyczne. Ważnym uzupełnieniem metod stosowanych w klasie lekcyjnej powinny być wycieczki szkolne, zwłaszcza do muzeów historycznych i miejsc pamięci. Szczególny nacisk należy położyć na wycieczki umożliwiające uczniom poznanie zabytków architektury, miejsc pamięci oraz zasobów instytucji zajmujących się historią w danym regionie, takich jak muzea i archiwa. Poszerzanie znajomości historii lokalnej i regionalnej stanowi bowiem ważne narzędzie budowania zainteresowania przeszłością oraz rozwijania i wzmacniania więzi uczniów z najbliższym otoczeniem.\nWymagania dla zakresu rozszerzonego mają służyć pogłębieniu i poszerzeniu wiedzy o przeszłości, doskonaleniu umiejętności historycznych, zwłaszcza krytycznej analizy i interpretacji oraz umiejętności tworzenia wieloaspektowej narracji. Są one niezbędne do przystąpienia do egzaminu maturalnego z przedmiotu i uzyskania satysfakcjonującego wyniku.\nRealizacja doświadczeń edukacyjnych ma służyć doskonaleniu umiejętności przedmiotowych oraz wzmocnieniu sprawczości uczniów. Wskazane jest zatem stworzenie uczniom warunków, aby doświadczenia edukacyjne stanowiły integralną część procesu dydaktycznego, a uczniowie w trakcie ich realizacji doświadczali indywidualnie lub grupowo procesu dochodzenia do wiedzy historycznej na podstawie źródeł historycznych oraz mieli okazję do zaprezentowania i przedyskutowania wyników na forum klasy.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Intencją przedmiotu historia jest pogłębienie wiedzy uczniów o kluczowych wydarzeniach historycznych, niezbędnej do zrozumienia współczesnych zjawisk politycznych, społecznych, gospodarczych i kulturowych. Przedmiot służy również kształtowaniu postaw patriotycznych i obywatelskich oraz umacnianiu poczucia przynależności do wspólnot: lokalnej, regionalnej, narodowej, państwowej oraz europejskiej.\nPodstawa programowa kładzie nacisk na kształcenie myślenia historycznego, zwłaszcza krytyczną analizę źródeł oraz tworzenie narracji. W realizacji tak sformułowanych wymagań ogólnych szczególną rolę powinny pełnić źródła i mapy historyczne, a także doświadczenia edukacyjne realizowane w każdym roku nauki.\nW roku bazowym realizowane są wymagania szczegółowe z działów I–VI oraz jedno doświadczenie edukacyjne. Realizacja tych działów stanowi wprowadzenie do dalszej edukacji historycznej i skupia się na istocie historii jako nauki i jej społecznym wymiarze oraz dziedzictwie starożytności. W ostatnim roku kształcenia wskazane jest, by uczniowie realizowali wymagania dotyczące okresu po II wojnie światowej.\nW zakresie rozszerzonym przedmiot przygotowuje uczniów do pogłębionego rozumienia procesów dziejowych oraz tworzenia wieloaspektowej narracji historycznej. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

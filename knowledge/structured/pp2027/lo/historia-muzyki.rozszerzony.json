@@ -1,0 +1,1652 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia-muzyki",
+  "subjectName": "Historia muzyki",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-historia-muzyki",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia_muzyki.txt",
+    "pages": "1–18"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozpoznawanie reprezentatywnych dzieł, twórców, stylów, gatunków i praktyk wykonawczych oraz porządkowanie ich w ujęciu historycznym",
+      "text": "Rozpoznawanie reprezentatywnych dzieł, twórców, stylów, gatunków i praktyk wykonawczych oraz porządkowanie ich w ujęciu historycznym."
+    },
+    {
+      "code": "2",
+      "title": "Analizowanie i interpretowanie utworów muzycznych w kontekstach historycznym, kulturowym i społecznym",
+      "text": "Analizowanie i interpretowanie utworów muzycznych w kontekstach historycznym, kulturowym i społecznym."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie wrażliwości muzycznej i świadomości oddziaływania muzyki na dobrostan jednostki i społeczeństwa",
+      "text": "Rozwijanie wrażliwości muzycznej i świadomości oddziaływania muzyki na dobrostan jednostki i społeczeństwa."
+    },
+    {
+      "code": "4",
+      "title": "Rozpoznawanie relacji między muzyką a innymi obszarami kultury, w tym literaturą, sztukami wizualnymi, religią, nauką, mediami",
+      "text": "Rozpoznawanie relacji między muzyką a innymi obszarami kultury, w tym literaturą, sztukami wizualnymi, religią, nauką, mediami."
+    },
+    {
+      "code": "5",
+      "title": "Formułowanie spójnych wypowiedzi ustnych i pisemnych o muzyce z wykorzystaniem adekwatnej terminologii, argumentów oraz odwołań do przykładów muzycznych",
+      "text": "Formułowanie spójnych wypowiedzi ustnych i pisemnych o muzyce z wykorzystaniem adekwatnej terminologii, argumentów oraz odwołań do przykładów muzycznych."
+    },
+    {
+      "code": "6",
+      "title": "Krytyczne i odpowiedzialne korzystanie ze źródeł informacji, nagrań i narzędzi cyfrowych w poznawaniu, analizowaniu i prezentowaniu wiedzy o muzyce",
+      "text": "Krytyczne i odpowiedzialne korzystanie ze źródeł informacji, nagrań i narzędzi cyfrowych w poznawaniu, analizowaniu i prezentowaniu wiedzy o muzyce."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Język muzyki i tworzenie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "charakteryzuje wybrane elementy dzieła muzycznego użyte w wybranym utworze (np. rytm, melodię, harmonię, barwę dźwięku, dynamikę, agogikę i artykulację) i na ich podstawie uzasadnia przyporządkowanie utworu do określonego stylu lub gatunku;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "określa typ zespołu wykonawczego, posługując się pojęciami: muzyka wokalna, wokalno-instrumentalna i instrumentalna, muzyka solowa, kameralna i symfoniczna;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "odwołując się do wybranych przykładów form i gatunków muzycznych, uzasadnia ich przynależność do faktury monofonicznej, polifonicznej lub homofonicznej;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "klasyfikuje instrumenty muzyczne na podstawie ich charakterystycznych cech oraz sposobu wydobycia z nich dźwięku;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "formułuje opinię na temat różnych opracowań lub interpretacji tego samego utworu w odniesieniu do różnych sposobów wykonania i indywidualnych wrażeń słuchowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Prehistoria i antyk",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "przedstawia wybrane hipotezy dotyczące powstania muzyki i uzasadnia wybór jednej z przedstawionych hipotez;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "na podstawie wybranych świadectw historycznych i archeologicznych omawia praktyki wykonawcze, instrumentarium oraz rolę społeczną muzyki wybranej cywilizacji starożytnej (np. Chiny, Indie lub Egipt);",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "wyjaśnia wpływ greckich filozofów (np. Pitagorasa, Arystotelesa i Platona) na kształt ówczesnej muzyki;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "omawia cechy charakterystyczne muzyki starożytnej Grecji i Rzymu na przykładzie utworów wskazanych w wykazie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Średniowiecze",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "omawia cechy charakterystyczne chorału gregoriańskiego (np. melodykę, rytmikę, style wykonania) jako podstawy rozwoju muzyki sakralnej średniowiecza oraz podaje przykłady form i gatunków związanych z chorałem;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "przedstawia główne etapy rozwoju wielogłosowości w średniowieczu, w odniesieniu do wybranych pojęć (np. szkoła Notre Dame, ars antiqua, ars nova, organum, motet, msza) i dorobku twórców epoki;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje tradycję wykonawczą, język, tematykę oraz instrumentarium świeckiej i sakralnej muzyki średniowiecza;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "omawia twórczość polskich kompozytorów średniowiecza oraz analizuje kluczowe polskie zabytki muzyczne tej epoki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Renesans",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "omawia problematykę obecności w kulturze muzycznej renesansu głównych idei i przemian społecznych epoki (np. humanizm, racjonalizm, reformacja, kontrreformacja);",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "charakteryzuje język sakralnej muzyki renesansu (np. polifonia imitacyjna, śpiew a cappella, polichóralność) na podstawie dorobku kompozytorskiego głównych twórców epoki;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozpoznaje i charakteryzuje najważniejsze gatunki świeckiej muzyki wokalnej (np. madrygał, chanson) i instrumentalnej (np. ricercar, canzona), wyjaśniając związki muzyki i tekstu oraz przemiany praktyki wykonawczej;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "omawia kontekst historyczny, kulturowy i religijny muzyki polskiego renesansu, odwołując się do najważniejszych dzieł kompozytorów epoki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Barok",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wyjaśnia związki muzyki baroku z kulturą, religijnością i teatrem epoki oraz określa wpływ tych zjawisk na rozwój nowych form muzycznych;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "omawia ogólne cechy opery barokowej;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "charakteryzuje najważniejsze dzieła Johanna Sebastiana Bacha pod względem formy, gatunku, instrumentarium oraz okoliczności powstania;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wskazuje podobieństwa i różnice między wybranymi gatunkami wokalnoinstrumentalnymi baroku (np. msza, kantata, oratorium, pasja);",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "wyjaśnia budowę wybranych form instrumentalnych baroku (np. koncert, sonata) oraz charakteryzuje instrumentarium epoki;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wskazuje gatunki, obsadę wykonawczą oraz cechy stylu w twórczości wybranych polskich kompozytorów baroku.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Klasycyzm",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "rozpoznaje w wybranych utworach cechy klasycyzmu w kontekście kultury oświecenia i przemian życia muzycznego XVIII w.;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "analizuje zastosowanie cyklu sonatowego w wybranych sonatach, symfoniach, kwartetach smyczkowych lub koncertach instrumentalnych;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "porównuje wybrane symfonie klasyczne pod względem obsady, faktury, planu formalnego i przemian orkiestry w XVIII w.;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "omawia cechy charakterystyczne wybranych gatunków opery w XVIII w.;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "analizuje wybrane przykłady muzyki polskiej przełomu XVIII i XIX w. w kontekście przemian życia muzycznego, stylizacji tańców narodowych i kształtowania świadomości narodowej;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "uzasadnia przełomowe znaczenie twórczości Ludwiga van Beethovena na podstawie cech klasycznych i romantycznych obecnych w wybranych utworach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Romantyzm",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "charakteryzuje romantyzm w muzyce w kontekście sposobów ekspresji oraz związków muzyki z literaturą, naturą, historią i ideą narodową;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "analizuje wybrane utwory fortepianowe romantyzmu pod względem cech nokturnu, etiudy, preludium, mazurka, poloneza, ballady i scherza oraz ich funkcji ekspresyjnych i narodowych;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "określa relacje słowa i muzyki w wybranych pieśniach romantycznych na podstawie użytych narracji, nastroju oraz środków ilustracyjnych;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "wyjaśnia znaczenie wirtuozerii dla przemian statusu wykonawcy-kompozytora w XIX w.;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "omawia znaczenie rozwoju orkiestry romantycznej, instrumentacji i kolorystyki brzmieniowej dla budowania dramaturgii, nastroju oraz narracji dzieł symfonicznych;",
+          "items": []
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "wyjaśnia związki muzyki programowej z inspiracjami pozamuzycznymi, w tym funkcję idée fixe;",
+          "items": []
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "charakteryzuje wybrane przykłady opery włoskiej, niemieckiej oraz oper szkół narodowych, a także dramatu muzycznego, w tym rolę motywu przewodniego i idei syntezy sztuk, w kontekście przemian teatru muzycznego XIX w.;",
+          "items": []
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "interpretuje wybrane utwory Fryderyka Chopina i Stanisława Moniuszki w kontekście historycznym i narodowym, ze szczególnym odniesieniem do stylizacji folkloru i tańców narodowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Przełom XIX i XX w",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "charakteryzuje środki wyrazu muzycznego typowe dla impresjonizmu, w tym ich rolę w kształtowaniu nastroju, brzmienia i formy utworów;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "charakteryzuje cechy stylu późnoromantycznego oraz wskazuje jego przemiany na przełomie XIX i XX w.;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "omawia twórczość Karola Szymanowskiego, w tym rozpoznaje wybrane cechy języka muzycznego kompozytora oraz jego przemiany w ciągu lat;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "omawia główne cechy neoklasycyzmu i folkloryzmu w muzyce XX w.;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "omawia założenia dodekafonii oraz wyjaśnia jej rozwój i znaczenie w muzyce XX w. na podstawie działalności drugiej szkoły wiedeńskiej;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "omawia najważniejsze cechy twórczości i działalności polskich kompozytorów pierwszej połowy XX w.;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "wyjaśnia wpływ uwarunkowań społeczno-politycznych na charakter twórczości Dmitrija Szostakowicza;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "omawia cechy języka muzycznego Oliviera Messiaena.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Druga połowa XX w. i XXI w",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "charakteryzuje rozwój muzyki konkretnej, elektronicznej i elektroakustycznej w XX i XXI w., rozpoznaje jej podstawowe środki wyrazu oraz wyjaśnia znaczenie technologii, eksperymentu studyjnego i głównych ośrodków twórczych dla rozwoju muzyki współczesnej;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "omawia przemiany stylistyczne w twórczości Krzysztofa Pendereckiego oraz rozpoznaje i opisuje wykorzystywane przez niego techniki kompozytorskie;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "charakteryzuje zjawisko aleatoryzmu i wpływu przypadku w muzyce;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "rozpoznaje założenia estetyczne nurtu minimal music;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie duchowości i kontemplacji w twórczości kompozytorów polskich i zagranicznych przełomu XX i XXI w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Muzyka filmowa",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "charakteryzuje muzykę filmową jako zjawisko łączące muzykę, obraz i dramaturgię, wskazując jej związki z wcześniejszymi formami scenicznymi, w tym operą, dramatem muzycznym i teatrem muzycznym;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "omawia rozwój muzyki filmowej XX i XXI w. od modelu symfonicznego po współczesne sposoby kształtowania brzmienia;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "omawia wybrane zjawiska polskiej muzyki filmowej oraz twórczość polskich kompozytorów działających w kinie międzynarodowym;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "analizuje przemiany stylistyczne w muzyce filmowej i popularnej drugiej połowy XX w. oraz początku XXI w. na przykładzie wybranej serii filmowej, motywu przewodniego lub piosenki filmowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Muzyka jazzowa i nurty muzyki popularnej XX i XXI w",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "omawia główne cechy brzmieniowe, wykonawcze, technologiczne i kulturowe wybranych nurtów muzyki popularnej od połowy XX w. do współczesności (np. rock, pop, disco, hip-hop);",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie muzyki rockowej jako zjawiska muzycznego, społecznego i medialnego drugiej połowy XX w.;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wypowiada się na temat zjawisk w polskiej muzyce rozrywkowej po II wojnie światowej (np. przemiany piosenki, rocka, tekstu, brzmienia oraz społecznych i kulturowych funkcji muzyki);",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "omawia genezę jazzu, jego podstawowe cechy i charakteryzuje najważniejsze style w muzyce jazzowej;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "omawia najważniejsze postaci związane z polską muzyką jazzową i ich wkład w rozwój polskiego jazzu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Konteksty i przemiany kultury muzycznej",
+      "intro": "Na podstawie obowiązkowych przykładów muzycznych wskazanych w wykazie uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "formułuje własną opinię na temat odniesień do muzyki dawnej w projektach artystycznych i kompozycjach XX i XXI w.;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "wskazuje podstawowe różnice między muzyką tradycyjną a artystyczną (np. autorstwo, sposoby utrwalania i rozpowszechniania utworów, wymagania wykonawcze, kontekst społeczny) oraz podaje przykłady inspiracji muzyką tradycyjną w utworach artystycznych z XIX lub XX w.;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "charakteryzuje przestrzenie wykonywania i prezentacji muzyki w różnych epokach (np. salon artystyczny, teatr operowy, filharmonia, klub muzyczny, hala widowiskowa, obiekt sportowy i przestrzeń plenerowa), wyjaśniając ich wpływ na sposób wykonywania, odbioru i społeczne funkcje muzyki;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "analizuje związki muzyki z matematyką w wybranych okresach historycznych na przykładzie pitagorejskiej teorii proporcji dźwiękowych, średniowiecznego systemu notacji muzycznej Guido z Arezzo oraz techniki serializacji materiału dźwiękowego w muzyce XX w.;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "wyjaśnia związki tańca z wybranymi zjawiskami kultury muzycznej: formą suity, teatrem baletowym, instrumentalnymi tańcami stylizowanymi oraz muzyką swingową;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "omawia funkcję ilustracyjną muzyki na przykładzie muzyki programowej, baletowej, teatralnej i filmowej, analizując przy tym relacje między dźwiękiem a narracją literacką, ruchem lub obrazem;",
+          "items": []
+        },
+        {
+          "code": "XII.7",
+          "label": "7)",
+          "text": "charakteryzuje zawód kompozytora oraz jego przemiany w ciągu wieków, analizuje przykłady działalności twórczej kompozytorów różnych epok, z uwzględnieniem warunków życia, możliwości kształcenia, źródeł utrzymania oraz roli społecznej w kulturze muzycznej;",
+          "items": []
+        },
+        {
+          "code": "XII.8",
+          "label": "8)",
+          "text": "porównuje działalność XIX-wiecznych wirtuozów z fenomenem współczesnych gwiazd muzyki rozrywkowej;",
+          "items": []
+        },
+        {
+          "code": "XII.9",
+          "label": "9)",
+          "text": "charakteryzuje rozwój instrumentarium muzycznego w ciągu dziejów, od najstarszych instrumentów akustycznych, przez ewolucję instrumentów klasycznych, aż do powstania i rozwoju instrumentów elektronicznych i cyfrowych;",
+          "items": []
+        },
+        {
+          "code": "XII.10",
+          "label": "10)",
+          "text": "charakteryzuje musical jako formę teatru muzycznego XX i XXI w.",
+          "items": []
+        },
+        {
+          "code": "XII.G1",
+          "label": null,
+          "text": "Wykaz obowiązkowych przykładów muzycznych",
+          "items": []
+        },
+        {
+          "code": "XII.G2",
+          "label": null,
+          "text": "Numery w nawiasach kwadratowych wskazują treści nauczania, do których odnoszą się poszczególne przykłady muzyczne.",
+          "items": []
+        },
+        {
+          "code": "XII.1",
+          "label": "1.",
+          "text": "Prehistoria i antyk",
+          "items": [
+            {
+              "code": "XII.1.1",
+              "label": "1)",
+              "text": "Anonim, Epitafium Seikilosa [II.4];",
+              "items": []
+            },
+            {
+              "code": "XII.1.2",
+              "label": "2)",
+              "text": "Anonim, Hymny delfickie ku czci Apollina [II.4];",
+              "items": []
+            },
+            {
+              "code": "XII.1.3",
+              "label": "3)",
+              "text": "Eurypides, Orestes, chór: Katolophyromai [II.4].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.2",
+          "label": "2.",
+          "text": "Średniowiecze",
+          "items": [
+            {
+              "code": "XII.2.1",
+              "label": "1)",
+              "text": "Chorał gregoriański, Missa VIII „De Angelis”, cz. I: Kyrie [III.1];",
+              "items": []
+            },
+            {
+              "code": "XII.2.2",
+              "label": "2)",
+              "text": "Chorał gregoriański, Dies irae [III.1];",
+              "items": []
+            },
+            {
+              "code": "XII.2.3",
+              "label": "3)",
+              "text": "Hildegarda z Bingen, O virga ac diadema [III.1];",
+              "items": []
+            },
+            {
+              "code": "XII.2.4",
+              "label": "4)",
+              "text": "Perotinus, Viderunt omnes [III.2];",
+              "items": []
+            },
+            {
+              "code": "XII.2.5",
+              "label": "5)",
+              "text": "Guillaume de Machaut, Messe de Nostre Dame, cz. I: Kyrie [III.2];",
+              "items": []
+            },
+            {
+              "code": "XII.2.6",
+              "label": "6)",
+              "text": "Philippe de Vitry, Garrit gallus / In nova fert [III.2];",
+              "items": []
+            },
+            {
+              "code": "XII.2.7",
+              "label": "7)",
+              "text": "Guillaume de Machaut, Je puis trop bien [III.3];",
+              "items": []
+            },
+            {
+              "code": "XII.2.8",
+              "label": "8)",
+              "text": "Anonim, Breve regnum [III.3; III.4];",
+              "items": []
+            },
+            {
+              "code": "XII.2.9",
+              "label": "9)",
+              "text": "Anonim, Bogurodzica [III.4];",
+              "items": []
+            },
+            {
+              "code": "XII.2.10",
+              "label": "10)",
+              "text": "Anonim, Gaude Mater Polonia [III.4];",
+              "items": []
+            },
+            {
+              "code": "XII.2.11",
+              "label": "11)",
+              "text": "Mikołaj z Radomia, Magnificat [III.4].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.3",
+          "label": "3.",
+          "text": "Renesans",
+          "items": [
+            {
+              "code": "XII.3.1",
+              "label": "1)",
+              "text": "Anonim, L’homme armé [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.2",
+              "label": "2)",
+              "text": "Josquin des Prez, Ave Maria… virgo serena [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.3",
+              "label": "3)",
+              "text": "Josquin des Prez, Missa L’homme armé, cz. I: Kyrie [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.4",
+              "label": "4)",
+              "text": "Giovanni Gabrieli, In Ecclesiis [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.5",
+              "label": "5)",
+              "text": "Giovanni Pierluigi da Palestrina, Missa Papae Marcelli, cz. II: Gloria [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.6",
+              "label": "6)",
+              "text": "Adrian Willaert, Laudate pueri Dominum (Psalm 112) [IV.2];",
+              "items": []
+            },
+            {
+              "code": "XII.3.7",
+              "label": "7)",
+              "text": "Clément Janequin, Le chant des oiseaux [IV.3; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.3.8",
+              "label": "8)",
+              "text": "John Dowland, Come Again [IV.3; XII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.3.9",
+              "label": "9)",
+              "text": "Orlando di Lasso, Matona mia cara [IV.3];",
+              "items": []
+            },
+            {
+              "code": "XII.3.10",
+              "label": "10)",
+              "text": "Orlando di Lasso, Echo [IV.3];",
+              "items": []
+            },
+            {
+              "code": "XII.3.11",
+              "label": "11)",
+              "text": "Andrea Gabrieli, Ricercar del duodecimo tuono [IV.3];",
+              "items": []
+            },
+            {
+              "code": "XII.3.12",
+              "label": "12)",
+              "text": "Wacław z Szamotuł, Modlitwa, gdy dziatki spać idą („Już się zmierzcha”) [IV.4];",
+              "items": []
+            },
+            {
+              "code": "XII.3.13",
+              "label": "13)",
+              "text": "Mikołaj Gomółka, Melodie na Psałterz polski: Nieście chwałę mocarze [IV.4];",
+              "items": []
+            },
+            {
+              "code": "XII.3.14",
+              "label": "14)",
+              "text": "Mikołaj Gomółka, Melodie na Psałterz polski: Panu ja ufam [IV.4];",
+              "items": []
+            },
+            {
+              "code": "XII.3.15",
+              "label": "15)",
+              "text": "Mikołaj Zieleński, Magnificat [IV.4].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.4",
+          "label": "4.",
+          "text": "Barok",
+          "items": [
+            {
+              "code": "XII.4.1",
+              "label": "1)",
+              "text": "Claudio Monteverdi, L’Orfeo, lament Orfeusza: Possente spirto [V.1; V.2];",
+              "items": []
+            },
+            {
+              "code": "XII.4.2",
+              "label": "2)",
+              "text": "Jean-Baptiste Lully, Armide, recytatyw i aria Armidy: Enfin, il est en ma puissance [V.2];",
+              "items": []
+            },
+            {
+              "code": "XII.4.3",
+              "label": "3)",
+              "text": "Georg Friedrich Händel, Giulio Cesare in Egitto, aria Juliusza Cezara: Al lampo dell’armi [V.2];",
+              "items": []
+            },
+            {
+              "code": "XII.4.4",
+              "label": "4)",
+              "text": "Henry Purcell, Dido and Aeneas, lament Dydony: When I am laid in earth [V.2];",
+              "items": []
+            },
+            {
+              "code": "XII.4.5",
+              "label": "5)",
+              "text": "Johann Sebastian Bach, Das wohltemperierte Klavier, księga I: Preludium C-dur BWV 846 [V.3];",
+              "items": []
+            },
+            {
+              "code": "XII.4.6",
+              "label": "6)",
+              "text": "Johann Sebastian Bach, Pasja według św. Mateusza BWV 244, aria: Erbarme dich, mein Gott [V.3; V.4];",
+              "items": []
+            },
+            {
+              "code": "XII.4.7",
+              "label": "7)",
+              "text": "Johann Sebastian Bach, Msza h-moll BWV 232, Crucifixus [V.3; V.4];",
+              "items": []
+            },
+            {
+              "code": "XII.4.8",
+              "label": "8)",
+              "text": "Johann Sebastian Bach, kantata Wachet auf, ruft uns die Stimme BWV 140, cz. I: Wachet auf, ruft uns die Stimme [V.4];",
+              "items": []
+            },
+            {
+              "code": "XII.4.9",
+              "label": "9)",
+              "text": "Georg Friedrich Händel, Mesjasz HWV 56, chór: Alleluja [V.4];",
+              "items": []
+            },
+            {
+              "code": "XII.4.10",
+              "label": "10)",
+              "text": "Arcangelo Corelli, Sonata da chiesa a tre op. 1 nr 1 [V.5];",
+              "items": []
+            },
+            {
+              "code": "XII.4.11",
+              "label": "11)",
+              "text": "Antonio Vivaldi, Cztery pory roku: Zima, cz. I [V.5; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.4.12",
+              "label": "12)",
+              "text": "Adam Jarzębski, Tamburetta [V.6];",
+              "items": []
+            },
+            {
+              "code": "XII.4.13",
+              "label": "13)",
+              "text": "Bartłomiej Pękiel, Audite mortales [V.6];",
+              "items": []
+            },
+            {
+              "code": "XII.4.14",
+              "label": "14)",
+              "text": "Marcin Mielczewski, Missa O gloriosa Domina, Kyrie [V.6];",
+              "items": []
+            },
+            {
+              "code": "XII.4.15",
+              "label": "15)",
+              "text": "Grzegorz Gerwazy Gorczycki, Laetatus sum [V.6].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.5",
+          "label": "5.",
+          "text": "Klasycyzm",
+          "items": [
+            {
+              "code": "XII.5.1",
+              "label": "1)",
+              "text": "Joseph Haydn, Stworzenie świata, chór: Die Himmel erzählen die Ehre Gottes [VI.1];",
+              "items": []
+            },
+            {
+              "code": "XII.5.2",
+              "label": "2)",
+              "text": "Wolfgang Amadeusz Mozart, Requiem d-moll KV 626, Lacrimosa [VI.1];",
+              "items": []
+            },
+            {
+              "code": "XII.5.3",
+              "label": "3)",
+              "text": "Wolfgang Amadeusz Mozart, Sonata fortepianowa A-dur KV 331, cz. I [VI.1; VI.2];",
+              "items": []
+            },
+            {
+              "code": "XII.5.4",
+              "label": "4)",
+              "text": "Joseph Haydn, Kwartet smyczkowy d-moll op. 76 nr 2 „Kwintowy”, cz. I [VI.2];",
+              "items": []
+            },
+            {
+              "code": "XII.5.5",
+              "label": "5)",
+              "text": "Wolfgang Amadeusz Mozart, Symfonia g-moll KV 550, cz. I [VI.2; VI.3];",
+              "items": []
+            },
+            {
+              "code": "XII.5.6",
+              "label": "6)",
+              "text": "Joseph Haydn, Symfonia nr 94 G-dur „Niespodzianka”, cz. II: Andante [VI.2; VI.3];",
+              "items": []
+            },
+            {
+              "code": "XII.5.7",
+              "label": "7)",
+              "text": "Ludwig van Beethoven, Sonata fortepianowa c-moll op. 13 „Patetyczna”, cz. I [VI.2; VI.6];",
+              "items": []
+            },
+            {
+              "code": "XII.5.8",
+              "label": "8)",
+              "text": "Ludwig van Beethoven, IX Symfonia d-moll op. 125, cz. IV: finał z Odą do radości [VI.3; VI.6];",
+              "items": []
+            },
+            {
+              "code": "XII.5.9",
+              "label": "9)",
+              "text": "Christoph Willibald Gluck, Orfeusz i Eurydyka, aria Orfeusza: Che farò senza Euridice? [VI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.5.10",
+              "label": "10)",
+              "text": "Wolfgang Amadeusz Mozart, Czarodziejski flet, aria Królowej Nocy: Der Hölle Rache kocht in meinem Herzen [VI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.5.11",
+              "label": "11)",
+              "text": "Wolfgang Amadeusz Mozart, Wesele Figara KV 492, aria Figara: Non più andrai [VI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.5.12",
+              "label": "12)",
+              "text": "Maria Szymanowska, Polonez f-moll [VI.5];",
+              "items": []
+            },
+            {
+              "code": "XII.5.13",
+              "label": "13)",
+              "text": "Karol Kurpiński, Koncert klarnetowy B-dur, cz. I [VI.5];",
+              "items": []
+            },
+            {
+              "code": "XII.5.14",
+              "label": "14)",
+              "text": "Józef Elsner, Symfonia C-dur op. 11, cz. I [VI.5];",
+              "items": []
+            },
+            {
+              "code": "XII.5.15",
+              "label": "15)",
+              "text": "Ludwig van Beethoven, Uwertura „Coriolan” op. 62 [VI.6].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.6",
+          "label": "6.",
+          "text": "Romantyzm",
+          "items": [
+            {
+              "code": "XII.6.1",
+              "label": "1)",
+              "text": "Felix Mendelssohn Bartholdy, Sen nocy letniej op. 61, cz. IV: Marsz weselny [VII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.6.2",
+              "label": "2)",
+              "text": "Edvard Grieg, Peer Gynt, suita nr 1, cz. I: Poranek [VII.1; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.6.3",
+              "label": "3)",
+              "text": "Robert Schumann, Kinderszenen op. 15: Träumerei („Marzenie”) [VII.2];",
+              "items": []
+            },
+            {
+              "code": "XII.6.4",
+              "label": "4)",
+              "text": "Fryderyk Chopin, Ballada g-moll op. 23 [VII.2; VII.8; XII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.6.5",
+              "label": "5)",
+              "text": "Fryderyk Chopin, Mazurek a-moll op. 59 nr 1 [VII.2; VII.8; XII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.6",
+              "label": "6)",
+              "text": "Fryderyk Chopin, Polonez As-dur op. 53 [VII.2; VII.8; XII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.7",
+              "label": "7)",
+              "text": "Fryderyk Chopin, Nokturn Des-dur op. 27 nr 2 [VII.2; VII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.8",
+              "label": "8)",
+              "text": "Franz Schubert, Król elfów [VII.3];",
+              "items": []
+            },
+            {
+              "code": "XII.6.9",
+              "label": "9)",
+              "text": "Robert Schumann, Myrthen op. 25, nr 1: Widmung [VII.3];",
+              "items": []
+            },
+            {
+              "code": "XII.6.10",
+              "label": "10)",
+              "text": "Stanisław Moniuszko, Prząśniczka [VII.3; VII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.11",
+              "label": "11)",
+              "text": "Niccolò Paganini, Kaprys nr 24 a-moll op. 1 [VII.4; XII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.12",
+              "label": "12)",
+              "text": "Henryk Wieniawski, Koncert skrzypcowy d-moll op. 22, cz. I: Allegro moderato [VII.4; XII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.13",
+              "label": "13)",
+              "text": "Ferenc Liszt, Études d’exécution transcendante S.139, nr 4: Mazeppa [VII.4; VII.6; XII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.14",
+              "label": "14)",
+              "text": "Franz Schubert, Symfonia h-moll „Niedokończona” D 759, cz. I: Allegro moderato [VII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.15",
+              "label": "15)",
+              "text": "Johannes Brahms, III Symfonia F-dur op. 90, cz. III: Poco allegretto [VII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.16",
+              "label": "16)",
+              "text": "Piotr Czajkowski, I Koncert fortepianowy b-moll op. 23, cz. I: Allegro non troppo e molto maestoso [VII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.17",
+              "label": "17)",
+              "text": "Antonín Dvořák, IX Symfonia e-moll „Z Nowego Świata” op. 95, cz. I: Adagio – Allegro molto [VII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.18",
+              "label": "18)",
+              "text": "Piotr Czajkowski, VI Symfonia h-moll „Patetyczna” op. 74, cz. II: Allegro con grazia [VII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.6.19",
+              "label": "19)",
+              "text": "Hector Berlioz, Symfonia fantastyczna op. 14, cz. V: Songe d’une nuit du sabbat („Sabat czarownic”) [VII.6; VII.7; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.6.20",
+              "label": "20)",
+              "text": "Bedřich Smetana, Wełtawa [VII.6; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.6.21",
+              "label": "21)",
+              "text": "Stanisław Moniuszko, Bajka (Uwertura fantastyczna) [VII.6; VII.8; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.6.22",
+              "label": "22)",
+              "text": "Piotr Czajkowski, Dziadek do orzechów, „Taniec Wieszczki Cukrowej” [VII.7; XII.5; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.6.23",
+              "label": "23)",
+              "text": "Stanisław Moniuszko, Straszny dwór, aria Skołuby: Ten zegar stary [VII.7; VII.8];",
+              "items": []
+            },
+            {
+              "code": "XII.6.24",
+              "label": "24)",
+              "text": "Giuseppe Verdi, La traviata, toast: Libiam ne’ lieti calici [VII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.6.25",
+              "label": "25)",
+              "text": "Richard Wagner, Walkiria, „Cwał Walkirii” [VII.7].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.7",
+          "label": "7.",
+          "text": "Przełom XIX i XX w.",
+          "items": [
+            {
+              "code": "XII.7.1",
+              "label": "1)",
+              "text": "Claude Debussy, Clair de lune [VIII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.7.2",
+              "label": "2)",
+              "text": "Maurice Ravel, Pavane pour une infante défunte [VIII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.7.3",
+              "label": "3)",
+              "text": "Erik Satie, Gymnopédie No. 1 [VIII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.7.4",
+              "label": "4)",
+              "text": "Mieczysław Karłowicz, Odwieczne pieśni, cz. III: Pieśń o wszechbycie [VIII.2; VIII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.7.5",
+              "label": "5)",
+              "text": "Gustav Mahler, Kindertotenlieder: Nun seh’ ich wohl, warum so dunkle Flammen [VIII.2];",
+              "items": []
+            },
+            {
+              "code": "XII.7.6",
+              "label": "6)",
+              "text": "Siergiej Rachmaninow, II Symfonia e-moll op. 27, cz. I: Largo – Allegro moderato [VIII.2];",
+              "items": []
+            },
+            {
+              "code": "XII.7.7",
+              "label": "7)",
+              "text": "Richard Strauss, Also sprach Zarathustra op. 30, TrV 176, cz. I: Einleitung (Sonnenaufgang) [VIII.2; VIII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.7.8",
+              "label": "8)",
+              "text": "Karol Szymanowski, Stabat Mater, cz. VI: Chrystus niech mi będzie grodem [VIII.3];",
+              "items": []
+            },
+            {
+              "code": "XII.7.9",
+              "label": "9)",
+              "text": "Karol Szymanowski, Źródło Aretuzy [VIII.3];",
+              "items": []
+            },
+            {
+              "code": "XII.7.10",
+              "label": "10)",
+              "text": "Karol Szymanowski, Łowiczanka („Uwoz mamo”) [VIII.3; VIII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.7.11",
+              "label": "11)",
+              "text": "Igor Strawiński, Święto wiosny, cz. II: Taniec ziemi [VIII.4; XII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.7.12",
+              "label": "12)",
+              "text": "Béla Bartók, Music for Strings, Percussion and Celesta, cz. IV [VIII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.7.13",
+              "label": "13)",
+              "text": "Béla Bartók, Rumuńskie tańce ludowe, cz. V: Poargă românească [VIII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.7.14",
+              "label": "14)",
+              "text": "Siergiej Prokofiew, I Symfonia D-dur op. 25 „Klasyczna”, cz. I [VIII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.7.15",
+              "label": "15)",
+              "text": "Alban Berg, Koncert skrzypcowy op. 35, cz. I [VIII.5];",
+              "items": []
+            },
+            {
+              "code": "XII.7.16",
+              "label": "16)",
+              "text": "Arnold Schönberg, Suite für Klavier op. 25, Präludium [VIII.5; XII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.7.17",
+              "label": "17)",
+              "text": "Zygmunt Noskowski, Step [VIII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.7.18",
+              "label": "18)",
+              "text": "Grażyna Bacewicz, Koncert na orkiestrę smyczkową, cz. I: Allegro [VIII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.7.19",
+              "label": "19)",
+              "text": "Ignacy Jan Paderewski, Album tatrzańskie op. 12, cz. I [VIII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.7.20",
+              "label": "20)",
+              "text": "Dmitrij Szostakowicz, II Koncert fortepianowy F-dur op. 102, cz. II: Andante [VIII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.7.21",
+              "label": "21)",
+              "text": "Dmitrij Szostakowicz, V Symfonia d-moll op. 47, cz. IV: Allegro non troppo [VIII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.7.22",
+              "label": "22)",
+              "text": "Olivier Messiaen, Quatuor pour la fin du Temps, cz. VIII: Louange à l’immortalité de Jésus [VIII.8].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.8",
+          "label": "8.",
+          "text": "Druga połowa XX w. i XXI w.",
+          "items": [
+            {
+              "code": "XII.8.1",
+              "label": "1)",
+              "text": "Karlheinz Stockhausen, Gesang der Jünglinge [IX.1; XII.9];",
+              "items": []
+            },
+            {
+              "code": "XII.8.2",
+              "label": "2)",
+              "text": "Edgard Varèse, Poème électronique [IX.1; XII.9];",
+              "items": []
+            },
+            {
+              "code": "XII.8.3",
+              "label": "3)",
+              "text": "Włodzimierz Kotoński, Etiuda na jedno uderzenie w talerz [IX.1];",
+              "items": []
+            },
+            {
+              "code": "XII.8.4",
+              "label": "4)",
+              "text": "Krzysztof Penderecki, Tren ofiarom Hiroszimy [IX.2; XII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.8.5",
+              "label": "5)",
+              "text": "Krzysztof Penderecki, Stabat Mater [IX.2; IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.6",
+              "label": "6)",
+              "text": "Krzysztof Penderecki, Lacrimosa [IX.2; IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.7",
+              "label": "7)",
+              "text": "Witold Lutosławski, Jeux vénitiens, cz. I [IX.3];",
+              "items": []
+            },
+            {
+              "code": "XII.8.8",
+              "label": "8)",
+              "text": "John Cage, Music of Changes, księga I, cz. I [IX.3];",
+              "items": []
+            },
+            {
+              "code": "XII.8.9",
+              "label": "9)",
+              "text": "Philip Glass, Glassworks, nr 1: Opening [IX.4];",
+              "items": []
+            },
+            {
+              "code": "XII.8.10",
+              "label": "10)",
+              "text": "Steve Reich, Clapping Music [IX.4];",
+              "items": []
+            },
+            {
+              "code": "XII.8.11",
+              "label": "11)",
+              "text": "Henryk Mikołaj Górecki, Symfonia nr 3 „Symfonia pieśni żałosnych”, cz. III: Lento – cantabile semplice [IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.12",
+              "label": "12)",
+              "text": "Wojciech Kilar, Exodus [IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.13",
+              "label": "13)",
+              "text": "Paweł Łukaszewski, Nunc dimittis [IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.14",
+              "label": "14)",
+              "text": "Arvo Pärt, Stabat Mater [IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.15",
+              "label": "15)",
+              "text": "Paweł Mykietyn, Pasja według św. Marka, cz. V [IX.5];",
+              "items": []
+            },
+            {
+              "code": "XII.8.16",
+              "label": "16)",
+              "text": "Jean-Michel Jarre, Oxygène, cz. IV [IX.1; XII.9];",
+              "items": []
+            },
+            {
+              "code": "XII.8.17",
+              "label": "17)",
+              "text": "Vangelis, Spiral [IX.1; XII.9];",
+              "items": []
+            },
+            {
+              "code": "XII.8.18",
+              "label": "18)",
+              "text": "Kraftwerk, Das Model [IX.1; XI.1; XII.9].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.9",
+          "label": "9.",
+          "text": "Muzyka filmowa",
+          "items": [
+            {
+              "code": "XII.9.1",
+              "label": "1)",
+              "text": "Nino Rota, Ojciec chrzestny, The Godfather Waltz [X.1; XII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.9.2",
+              "label": "2)",
+              "text": "Ennio Morricone, Dobry, zły i brzydki, The Ecstasy of Gold [X.1; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.9.3",
+              "label": "3)",
+              "text": "John Williams, Lista Schindlera, temat: Theme from Schindler’s List [X.1; X.2; X.4];",
+              "items": []
+            },
+            {
+              "code": "XII.9.4",
+              "label": "4)",
+              "text": "Hans Zimmer, Incepcja, temat: Time [X.2; X.4; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.9.5",
+              "label": "5)",
+              "text": "Wojciech Kilar, Pan Tadeusz, Polonez [X.3; XII.5; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.9.6",
+              "label": "6)",
+              "text": "Zbigniew Preisner, Podwójne życie Weroniki, Concerto en mi mineur [X.3; XII.7];",
+              "items": []
+            },
+            {
+              "code": "XII.9.7",
+              "label": "7)",
+              "text": "Jan A. P. Kaczmarek, Marzyciel, Impossible Opening [X.3; X.4; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.9.8",
+              "label": "8)",
+              "text": "Krzysztof Komeda, Dziecko Rosemary, Sleep Safe and Warm („Kołysanka Rosemary”) [X.3; X.4; XI.5; XII.6].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.10",
+          "label": "10.",
+          "text": "Muzyka jazzowa i nurty muzyki popularnej XX i XXI w.",
+          "items": [
+            {
+              "code": "XII.10.1",
+              "label": "1)",
+              "text": "The Beatles, Don’t Let Me Down [XI.1; XI.2];",
+              "items": []
+            },
+            {
+              "code": "XII.10.2",
+              "label": "2)",
+              "text": "The Rolling Stones, Paint It, Black [XI.1; XI.2];",
+              "items": []
+            },
+            {
+              "code": "XII.10.3",
+              "label": "3)",
+              "text": "Donna Summer, I Feel Love [XI.1];",
+              "items": []
+            },
+            {
+              "code": "XII.10.4",
+              "label": "4)",
+              "text": "GrubSon, Na szczycie [XI.1];",
+              "items": []
+            },
+            {
+              "code": "XII.10.5",
+              "label": "5)",
+              "text": "Czesław Niemen, Dziwny jest ten świat [XI.1; XI.3];",
+              "items": []
+            },
+            {
+              "code": "XII.10.6",
+              "label": "6)",
+              "text": "Marek Grechuta, Dni, których nie znamy [XI.1; XI.3];",
+              "items": []
+            },
+            {
+              "code": "XII.10.7",
+              "label": "7)",
+              "text": "Maanam, Krakowski spleen [XI.1; XI.3];",
+              "items": []
+            },
+            {
+              "code": "XII.10.8",
+              "label": "8)",
+              "text": "Louis Armstrong, West End Blues [XI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.10.9",
+              "label": "9)",
+              "text": "Duke Ellington, Caravan [XI.4; XII.6];",
+              "items": []
+            },
+            {
+              "code": "XII.10.10",
+              "label": "10)",
+              "text": "Charlie Parker, Koko [XI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.10.11",
+              "label": "11)",
+              "text": "Miles Davis, So What [XI.4];",
+              "items": []
+            },
+            {
+              "code": "XII.10.12",
+              "label": "12)",
+              "text": "Jan „Ptaszyn” Wróblewski, Hear Music [XI.5];",
+              "items": []
+            },
+            {
+              "code": "XII.10.13",
+              "label": "13)",
+              "text": "Tomasz Stańko, Droga [XI.5];",
+              "items": []
+            },
+            {
+              "code": "XII.10.14",
+              "label": "14)",
+              "text": "Michał Urbaniak, Manhattan Dream [XI.5].",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "XII.11",
+          "label": "11.",
+          "text": "Konteksty i przemiany kultury muzycznej",
+          "items": [
+            {
+              "code": "XII.11.1",
+              "label": "1)",
+              "text": "Sting, Can She Excuse My Wrongs? [XII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.11.2",
+              "label": "2)",
+              "text": "Alfred Schnittke, Concerto grosso nr 1, cz. V: Rondo. Agitato [XII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.11.3",
+              "label": "3)",
+              "text": "Max Richter, Recomposed: Vivaldi – The Four Seasons, Spring 1 [XII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.11.4",
+              "label": "4)",
+              "text": "Carl Orff, Carmina Burana, chór: O Fortuna [XII.1];",
+              "items": []
+            },
+            {
+              "code": "XII.11.5",
+              "label": "5)",
+              "text": "Polska pieśń ludowa, Oj, chmielu, chmielu [XII.2];",
+              "items": []
+            },
+            {
+              "code": "XII.11.6",
+              "label": "6)",
+              "text": "Pierre Boulez, Structures Ia [XII.4];",
+              "items": []
+            },
+            {
+              "code": "XII.11.7",
+              "label": "7)",
+              "text": "Paul McCartney & Wings, Live and Let Die [XII.10];",
+              "items": []
+            },
+            {
+              "code": "XII.11.8",
+              "label": "8)",
+              "text": "Billie Eilish, No Time to Die [XII.10];",
+              "items": []
+            },
+            {
+              "code": "XII.11.9",
+              "label": "9)",
+              "text": "Leonard Bernstein, West Side Story, America [XII.5; XII.11];",
+              "items": []
+            },
+            {
+              "code": "XII.11.10",
+              "label": "10)",
+              "text": "Andrew Lloyd Webber, The Phantom of the Opera, utwór tytułowy: The Phantom of the Opera [XII.11];",
+              "items": []
+            },
+            {
+              "code": "XII.11.11",
+              "label": "11)",
+              "text": "Claude-Michel Schönberg, Les Misérables, I Dreamed a Dream [XII.11];",
+              "items": []
+            },
+            {
+              "code": "XII.11.12",
+              "label": "12)",
+              "text": "Justin Hurwitz, La La Land, Epilogue [X.2; X.4; XII.11].",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z historii muzyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej dwa doświadczenia edukacyjne. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "uczestniczy w wybranym wydarzeniu muzycznym (np. koncercie, spektaklu muzycznym, transmisji, projekcji filmu z istotną warstwą muzyczną, stacjonarnie lub zdalnie), a następnie przygotowuje krótką relację, recenzję, notatkę lub materiał audiowizualny oraz wskazuje związki tego wydarzenia z poznanymi zagadnieniami z historii muzyki;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "przygotowuje i prowadzi dla klasy krótką prezentację wybranego utworu muzycznego, np. w formie miniaudycji, zapowiedzi koncertowej, podcastu lub komentarza do słuchanego fragmentu utworu; wskazuje elementy, na które warto zwrócić uwagę, oraz formułuje pytania pomagające odbiorcom rozpoznać cechy muzyki, funkcję utworu i jego kontekst kulturowy;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "dokumentuje przez dwa tygodnie w dowolnej formie swoje kontakty z muzyką w codziennym życiu (np. jako dziennik, notatkę audio, fotorelację, prezentację, kolaż, mapę dźwiękową albo materiał multimedialny), uwzględnia muzykę obecną np. w filmie, grach, mediach społecznościowych, reklamie, przestrzeni publicznej, uroczystościach, praktykach religijnych lub życiu rodzinnym oraz odnosi wybrane obserwacje do funkcji muzyki poznanych na zajęciach;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "uczestniczy w spotkaniu z artystą muzykiem (np. kompozytorem, instrumentalistą, wokalistą lub dyrygentem), stacjonarnie lub zdalnie, oraz formułuje wnioski dotyczące warsztatu twórczego lub wykonawczego oraz kontekstów interpretacyjnych wybranych dzieł muzycznych;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "przygotowuje i realizuje indywidualnie lub w grupie projekt multimedialny (np. podcast, prezentację, film, wystawę, sesję posterową) związany z wybranym zagadnieniem z historii muzyki;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przygotowuje i przeprowadza krótką debatę lub dyskusję problemową dotyczącą wybranego zagadnienia z historii muzyki;",
+          "items": []
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "przeprowadza badanie odbioru wybranego utworu, gatunku lub zjawiska muzycznego (np. sonda, ankieta internetowa, rozmowa kierowana); dobiera pytania, zbiera wypowiedzi odbiorców, porównuje je z własną interpretacją i przedstawia wnioski dotyczące różnic w sposobie słuchania, rozumienia i wartościowania muzyki.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu historia muzyki wymaga stworzenia środowiska dydaktycznego sprzyjającego rozwijaniu kompetencji analitycznych, interpretacyjnych i kulturowych uczniów. Proces kształcenia powinien odchodzić od modelu podawczego na rzecz metod aktywizujących, opartych przede wszystkim na słuchaniu muzyki, analizie źródeł oraz działaniach projektowych, które wspierają samodzielne myślenie, argumentowanie i interpretowanie zjawisk muzycznych w szerokim kontekście historyczno-kulturowym.\nWarunkiem skutecznej realizacji podstawy programowej jest zapewnienie przez szkołę odpowiednich warunków organizacyjnych i technicznych. Niezbędna jest sala dydaktyczna umożliwiająca pracę z materiałami dźwiękowymi i audiowizualnymi, wyposażona w wysokiej jakości sprzęt audio (np. zestaw nagłośnieniowy i słuchawki) oraz sprzęt multimedialny (komputer, projektor lub monitor interaktywny). Umożliwia to uważne słuchanie muzyki oraz analizę nagrań i materiałów audiowizualnych.\nIstotnym elementem zaplecza dydaktycznego jest także dostęp do zasobów cyfrowych archiwów nagrań, bibliotek cyfrowych oraz nagrań wykorzystywanych zgodnie z przepisami prawa autorskiego i zasadami dozwolonego użytku edukacyjnego oraz narzędzi wspierających analizę muzyki. Szkoła powinna również zapewnić podstawowy zestaw materiałów źródłowych, obejmujący partytury, wyciągi fortepianowe, opracowania oraz nagrania reprezentatywnych dzieł muzycznych. Uzupełnieniem tych warunków jest możliwość kontaktu uczniów z żywą kulturą muzyczną przez uczestnictwo w wydarzeniach artystycznych w instytucjach kultury, takich jak filharmonie czy opery, zarówno w formie bezpośredniej, jak i transmisji online.\nZaleca się wykorzystywanie metod pracy opartych na dyskusji, analizie porównawczej oraz samodzielnym interpretowaniu muzyki przez uczniów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Nauczanie przedmiotu historia muzyki opiera się na rozumieniu procesów historycznych i kulturowych przez analizę wybranych dzieł kluczowych dla rozwoju kultury muzycznej oraz rozwijanie umiejętności interpretacji muzyki.\nAnalityczne i porównawcze słuchanie muzyki, analiza źródeł nutowych, ikonograficznych, tekstowych i audiowizualnych oraz porównywanie wykonań stanowią podstawę formułowania wypowiedzi interpretacyjnych i opinii o muzyce. Historia muzyki ujmowana jest w porządku chronologicznym, z uwzględnieniem procesów ciągłości i przemian oraz zagadnień przekrojowych pozwalających dostrzegać związki między epokami, kulturą i współczesnością.\nPrzedmiot uwzględnia również związki muzyki z historią, literaturą, sztukami wizualnymi, mediami i kulturą popularną, a także działania analityczne, interpretacyjne, komunikacyjne i projektowe, w których uczeń wykorzystuje wiedzę o muzyce do tworzenia wypowiedzi ustnych, pisemnych i multimedialnych.\nIstotnym elementem jest włączenie działań projektowych (np. podcasty, prezentacje, listy odtwarzania, analizy porównawcze), sprzyjających rozwijaniu umiejętności analitycznych i komunikacyjnych. W ten sposób wzmocniony zostaje rozwój kompetencji przekrojowych, w szczególności krytycznego i kreatywnego myślenia, oraz umiejętność samodzielnej organizacji uczenia się. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

@@ -1,0 +1,823 @@
+                                                                                  październik 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+FILOZOFIA
+
+Filozofia była i jest rozumiana oraz uprawiana na wiele sposobów. Przy formułowaniu
+celów ogólnych oraz treści nauczania wzięto pod uwagę dwa kryteria: doniosłość
+poszczególnych zagadnień wyrażającą się ich obecnością w refleksji filozoficznej przez
+wieki oraz możliwość ich praktycznego wykorzystania przez uczniów, zarówno
+w kontekście uczenia się innych przedmiotów, jak i poza tym kontekstem. Przy
+formułowaniu wymagań szczegółowych wzięto pod uwagę specyficzne cechy refleksji
+filozoficznej: ogólność, istotność, holistyczność, krytycyzm, osadzenie w historii filozofii;
+wzięto także pod uwagę jej związki z innymi dziedzinami kultury, w szczególności z nauką.
+
+Treści nauczania umieszczono w czterech działach: kultura logiczna, elementy historii
+filozofii, wybrane problemy i spory filozoficzne oraz umiejętności w zakresie analizy
+i interpretacji tekstów. Realizacja podstawy wymaga umiejętnego łączenia treści
+nauczania z różnych jej działów. Kształcenie filozoficzne powinno koncentrować się na
+rozpoznawaniu i rozjaśnianiu problemów filozoficznych, ich analizie oraz podejmowanych
+przez uczniów próbach rozstrzygania niektórych z nich.
+
+Ważną rolę w kształceniu filozoficznym odgrywa rozwijanie kultury logicznej, której jakość
+współgra z jakością filozofowania oraz przekłada się na efektywne rozwijanie wielu
+kompetencji i sprawczości.
+
+
+ZAKRES ROZSZERZONY
+
+
+Cele kształcenia – wymagania ogólne (zakres rozszerzony)
+
+1.    Rozumienie specyfiki filozofii, jej aktualności oraz związków z innymi obszarami
+      kultury.
+
+2.    Wyjaśnianie wybranych pojęć, stanowisk i sporów filozoficznych.
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            1/18
+3.    Rozwijanie sprawczości przez samodzielne stawianie pytań filozoficznych
+      i poszukiwanie na nie odpowiedzi.
+
+4.    Kształtowanie refleksyjności przez krytyczny namysł nad własnymi przekonaniami,
+      w szczególności aksjologiczno-moralnymi.
+
+5.    Rozwijanie krytycyzmu i kultury logicznej, w tym kultury dyskusji.
+
+6.    Rozwijanie umiejętności filozoficznej analizy tekstów kultury oraz tworzenia
+      argumentacyjnej wypowiedzi pisemnej, wykorzystującej wiedzę filozoficzną.
+
+7.    Wykorzystywanie wiedzy z zakresu filozofii do pogłębionej analizy siebie i świata.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności (zakres rozszerzony)
+
+W działach I i III przewidziano wymagania do wyboru, z których nauczyciel wybiera do
+realizacji z klasą dwa wymagania z działu I oraz sześć wymagań z działu III.
+
+
+I. Kultura logiczna
+
+Uczeń:
+
+1)    wskazuje nazwy, zdania i funktory oraz wyjaśnia ich funkcje logiczne w podanym
+      tekście;
+
+2)    odróżnia zdania w sensie logicznym od innych wyrażeń, w tym od zdań pytających
+      i rozkazujących, a także wyjaśnia logicznie istotne różnice między nimi;
+
+3)    rozpoznaje pytania źle postawione: pytania z fałszywymi założeniami, o niejasnej
+      osnowie, pytania podwójne, a także wskazuje na możliwość ich zastosowania
+      w manipulacji;
+
+4)    odróżnia właściwe i niewłaściwe odpowiedzi na pytania, a także wyjaśnia przyczyny
+      dostrzeżonej niewłaściwości: odpowiedzi korekcyjne, niewystarczające i nie na
+      temat;
+
+5)    charakteryzuje wymienione typy definicji: definicję klasyczną, definicję ostensywną,
+      definicję enumeratywną, a także tworzy definicję klasyczną, podając najbliższy rodzaj
+      oraz różnicę gatunkową;
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/18
+6)    charakteryzuje i usuwa podstawowe wady definicji: nieadekwatność, kolistość
+      i niezrozumiałość definiensa oraz wyjaśnia, kiedy definicja jest za szeroka, za wąska,
+      zarazem za szeroka i za wąska, sprzeczna, kolista;
+
+7)    we wnioskowaniach odróżnia przesłanki od wniosku oraz formułuje przesłanki
+      pominięte w entymemacie;
+
+8)    wyjaśnia różnicę między wnioskowaniem dedukcyjnym a niededukcyjnym oraz
+      rozstrzyga, czy dane zdanie wynika logicznie z podanego zdania lub zbioru zdań;
+
+9)    wyjaśnia, czym jest materialna i formalna poprawność wnioskowania oraz ocenia
+      wybrane wnioskowania pod względem ich poprawności materialnej i formalnej;
+
+10) tworzy argumentację zawierającą tezę, właściwie dobrane przesłanki, możliwe
+      zarzuty oraz odpowiedzi na nie;
+
+11) posługuje się wymienionymi typami argumentów: argumentem dedukcyjnym,
+      argumentem z analogii, argumentem z autorytetu, argumentem z konsekwencji,
+      a także ocenia argumenty pod względem poprawności logicznej i mocy perswazyjnej;
+
+12) odróżnia dowód w sensie logiczno-matematycznym od dowodu w rozumieniu
+      prawniczym i wyjaśnia różnicę między nimi;
+
+13) w wybranych wypowiedziach rozpoznaje następujące chwyty erystyczne: ad
+      vanitatem, ad verecundiam, ad ignorantiam, ad misericordiam, ad populum, ad
+      personam i wyjaśnia, na czym one polegają;
+
+14) rozpoznaje implikatury konwersacyjne powstające w wyniku ostentacyjnego
+      naruszenia maksym ilości, jakości, istotności i sposobu oraz formułuje wypowiedzi
+      pozwalające odbiorcy odtworzyć takie implikatury;
+
+15) przekłada krótkie rozumowania na język klasycznego rachunku zdań oraz stosuje
+      metodę zero-jedynkową i metodę kontrprzykładów do badania ich poprawności
+      logicznej;
+
+16) wyjaśnia różnicę między klasyfikacją a typologią oraz tworzy poprawne klasyfikacje
+      i typologie;
+
+17) odróżnia wyrażenia sprzeczne wewnętrznie od wyrażeń fałszywych i nonsensownych
+      oraz rozpoznaje i charakteryzuje błędy związane z wieloznacznością: ekwiwokację,
+      amfibolię;
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            3/18
+18) rozpoznaje następujące błędy logiczne i wyjaśnia, na czym one polegają:
+      nieskończony regres, błędne koło, non sequitur, ignoratio elenchi, przesunięcie
+      kategorialne, nieuprawnione uogólnienie.
+
+Wymagania do wyboru. Uczeń:
+
+1)    wyjaśnia, czym jest zakres i treść nazwy, a także odróżnia nazwy proste od
+      złożonych, jednostkowe od ogólnych i pustych oraz konkretne od abstrakcyjnych;
+
+2)    wyjaśnia różnicę między performatywami a wypowiedziami oznajmującymi bądź
+      konstatacjami i podaje przykłady obu rodzajów wyrażeń;
+
+3)    wyjaśnia każdy z trzech aspektów aktu mowy: akt lokucyjny, illokucyjny
+      i perlokucyjny, a także stosuje wymienione pojęcia przy interpretacji wypowiedzi;
+
+4)    odróżnia pytania rozstrzygnięcia od pytań dopełnienia oraz wyjaśnia strukturalne
+      różnice między nimi;
+
+5)    wyjaśnia pojęcie prawa logiki, a także stosuje następujące prawa logiki: prawo
+      tożsamości, prawo niesprzeczności, prawo wyłączonego środka, prawo podwójnego
+      przeczenia, I i II prawo de Morgana;
+
+6)    wyjaśnia pojęcie tautologii oraz ocenia, czy podane zdanie logiczne jest tautologią
+      bądź kontrtautologią;
+
+7)    stosuje następujące schematy wnioskowań: modus ponendo ponens, modus tollendo
+      tollens, modus tollendo ponens, sylogizm hipotetyczny, dylemat konstrukcyjny prosty.
+
+
+II. Elementy historii filozofii
+
+Uczeń:
+
+1)    charakteryzuje problematykę i sposób uprawiania filozofii dwóch filozofów wybranych
+      przez nauczyciela oraz korzysta z ich pojęć i twierdzeń do rozważania wybranych
+      problemów filozoficznych;
+
+2)    analizuje fragmenty wymienionych tekstów filozoficznych:
+
+      a)    Platon, Państwo, ks. VII, 514a–518c,
+
+      b)    Platon, Uczta, 203a–206a; 210a–213a,
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/18
+      c)    Platon, Teajtet, 201c–202c,
+
+      d)    Arystoteles, Etyka nikomachejska, ks. II, rozdz. 6, 1106b–1107a; ks. VIII, rozdz.
+            4, 1157a–1157b,
+
+      e)    Augustyn z Hippony, Wyznania, ks. VII, 12–13,
+
+      f)    Anzelm z Canterbury, Proslogion, rozdz. 2–4,
+
+      g)    Tomasz z Akwinu, Suma teologiczna, cz. I, kwestia 2, artykuł 3 (I, q. 2, a. 3):
+            Czy Bóg istnieje?,
+
+      h)    René Descartes, Rozprawa o metodzie właściwego kierowania rozumem
+            i poszukiwania prawdy w naukach,
+
+      i)    Gottfried Wilhelm Leibniz, Teodycea. O dobroci Boga, wolności człowieka
+            i pochodzeniu zła, cz. I, § 21,
+
+      j)    John Locke, Rozważania dotyczące rozumu ludzkiego, ks. II, rozdz. XXVII, §
+            23,
+
+      k)    David Hume, Traktat o naturze ludzkiej, ks. I: O rozumie, cz. III, sekcja II,
+
+      l)    Immanuel Kant, Uzasadnienie metafizyki moralności, rozdz. II,
+
+      m)    John Stuart Mill, Utylitaryzm, rozdz. II; O wolności, rozdz. I–II,
+
+      n)    Friedrich Nietzsche, Z genealogii moralności. Pismo polemiczne, rozprawa I, §§
+            10–11,
+
+      o)    Karol Marks, Przyczynek do krytyki heglowskiej filozofii prawa, Wstęp,
+
+      p)    Auguste Comte, Metoda pozytywna w 16 wykładach,
+
+      q)    Jean-Paul Sartre, Egzystencjalizm jest humanizmem,
+
+      r)    Bertrand Russell, Problemy filozofii, rozdz. IX: Świat powszechników,
+
+      s)    Ludwig Wittgenstein, Dociekania filozoficzne, §§ 201–203, 206, 241, 293,
+
+      t)    Rudolf Carnap, Przezwyciężenie metafizyki przez logiczną analizę języka, cz. I:
+            Fałsz, sprzeczność i brak znaczenia,
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            5/18
+      u)    Roman Ingarden, O odpowiedzialności i jej podstawach ontycznych, cz. II:
+            Odróżnienie rozmaitych sytuacji odpowiedzialności; cz. V: Wartość jako
+            ontyczny fundament odpowiedzialności,
+
+      v)    Władysław Tatarkiewicz, O szczęściu, rozdz. I: Cztery pojęcia szczęścia; rozdz.
+            II: Definicja szczęścia,
+
+      w)    Simone de Beauvoir, Druga płeć, Wstęp,
+
+      x)    Hannah Arendt, Eichmann w Jerozolimie. Rzecz o banalności zła,
+            Postscriptum,
+
+      y)    Thomas Nagel, Widok znikąd, rozdz. Narodziny, śmierć i sens życia, cz. I:
+            Sens,
+
+      z)    Michael Walzer, Działalność polityczna: problem brudnych rąk,
+
+      aa) Michael J. Sandel, Liberalizm a granice sprawiedliwości, rozdz. Podsumowanie.
+            Charakter, samowiedza i przyjaźń,
+
+      bb) John Rawls, Teoria sprawiedliwości, § 24: Zasłona niewiedzy; § 3: Główna idea
+            teorii sprawiedliwości,
+
+      cc)   Maria Ossowska, Wzór obywatela w ustroju demokratycznym, §§ 2, 4, 7–9,
+
+      dd) Herbert Marcuse, Człowiek jednowymiarowy. Badania nad ideologią
+            rozwiniętego społeczeństwa przemysłowego, Wstęp; rozdz. I: Nowe formy
+            kontroli,
+
+      ee) Hans Jonas, Zasada odpowiedzialności. Etyka dla cywilizacji technologicznej,
+            rozdz. IV: Dobro, powinność i byt: teoria odpowiedzialności,
+
+      ff)   Karol Wojtyła, Miłość i odpowiedzialność, rozdz. Norma personalistyczna,
+            Miłość oblubieńcza,
+
+      gg) Józef Tischner, Filozofia dramatu, Wstęp, rozdz. Świadomość drugiego,
+
+      hh) Karl Raimund Popper, Wiedza obiektywna. Ewolucyjna teoria epistemologiczna,
+            rozdz. 1, § 7: Preferencje dla teorii a poszukiwanie prawdy, pkt 3, 5–7, 11,
+
+      ii)   Erich Fromm, O sztuce miłości,
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            6/18
+      jj)   Leszek Kołakowski, Kapłan i błazen (Rozważania o teologicznym dziedzictwie
+            współczesnego myślenia),
+
+      kk)   Martha Nussbaum, W trosce o człowieczeństwo. Klasyczna obrona reformy
+            kształcenia ogólnego, rozdz. I, część: Sokrates i edukacja wyzwolona – stoicy,
+
+      ll)   Clive Staples Lewis, Cztery miłości, rozdz. II, część: Patriotyzm,
+
+      mm) Richard Rorty, Przygodność, ironia i solidarność, cz. II, rozdz. IV.
+
+
+III. Wybrane problemy i spory filozoficzne
+
+1. Wybrane zagadnienia metafilozoficzne
+
+Uczeń:
+
+1)    omawia następujące koncepcje filozofii: klasyczną, analityczną, egzystencjalną,
+      a także ilustruje je przykładami z historii filozofii;
+
+2)    objaśnia etymologię terminu „filozofia” oraz omawia genezę i źródła filozofii
+      z uwzględnieniem różnych kręgów kulturowych;
+
+3)    wyróżnia następujące dyscypliny filozoficzne: metafizykę lub ontologię,
+      epistemologię, aksjologię ogólną, antropologię filozoficzną, etykę, filozofię religii,
+      filozofię społeczeństwa i polityki, filozofię nauki, a także określa przedmiot badań
+      każdej z nich oraz podaje przykłady typowych dla nich zagadnień i sporów;
+
+4)    porównuje filozofię z innymi obszarami kultury, zwłaszcza z nauką, religią i sztuką,
+      a także podaje przykłady zależności między nimi.
+
+Wymagania do wyboru. Uczeń:
+
+1)    dyskutuje na temat korzyści płynących z zajmowania się filozofią;
+
+2)    wyjaśnia ideę „filozofii pierwszej” i podaje przykłady różnych jej realizacji;
+
+3)    wyjaśnia rolę logiki i historii filozofii w uprawianiu filozofii;
+
+4)    dyskutuje o specyfice i trudnościach refleksji filozoficznej.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             7/18
+2. Wybrane zagadnienia z ontologii
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o naturę rzeczywistości: naturalizm metafizyczny –
+      antynaturalizm metafizyczny;
+
+2)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o stosunek bytu do umysłu: realizm – idealizm;
+
+3)    wyjaśnia pojęcie związku kauzalnego oraz przedstawia sformułowaną przez Davida
+      Hume’a krytykę standardowego rozumienia tego pojęcia w kontekście sporu między
+      determinizmem a indeterminizmem;
+
+4)    przywołując pojęcia, tezy i argumenty Heraklita z Efezu, Parmenidesa z Elei,
+      Demokryta z Abdery, Platona i Arystotelesa, wyjaśnia problem tożsamości
+      i zmienności bytu;
+
+5)    objaśnia rozumienie bytu autorstwa Arystotelesa, posługując się następującymi
+      pojęciami: substancja, przypadłość, materia, forma, akt, możność;
+
+6)    omawia następujące koncepcje zła: zło jako brak dobra, zło jako realna postać bytu,
+      zło jako konieczny składnik rzeczywistości, posługując się wprowadzonym przez
+      Gottfrieda Wilhelma Leibniza rozróżnieniem między złem metafizycznym, fizycznym
+      a moralnym.
+
+Wymagania do wyboru. Uczeń:
+
+1)    wyjaśnia problem arche na wybranych przez siebie przykładach;
+
+2)    przedstawia atomizm starożytny jako paradygmatyczny przykład ontologii
+      naturalistycznej i wyjaśnia związki starożytnego atomizmu ze współczesnymi teoriami
+      atomu;
+
+3)    przedstawia krytykę pojęcia substancji sformułowaną przez Davida Hume’a;
+
+4)    dyskutując na temat istnienia przedmiotów potocznego doświadczenia, przedmiotów
+      abstrakcyjnych, teoretycznych przedmiotów nauki oraz przedmiotów fikcyjnych,
+      odwołuje się do właściwych dla danego typu przedmiotów kryteriów istnienia:
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            8/18
+      tożsamości, dostępności w doświadczeniu, ciągłości czasoprzestrzennej,
+      przydatności teoretycznej, funkcji eksplanacyjnej;
+
+5)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o istnienie przedmiotów abstrakcyjnych: realizm skrajny,
+      realizm umiarkowany, konceptualizm, nominalizm.
+
+
+3. Wybrane zagadnienia z epistemologii
+
+Uczeń:
+
+1)    wyjaśnia problem pochodzenia treści poznawczych w kontekście sporu między
+      empiryzmem genetycznym a racjonalizmem genetycznym oraz odróżnia poznanie
+      a priori od poznania a posteriori;
+
+2)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o możliwość zdobycia wiedzy pewnej: fundamentalizm
+      epistemologiczny, agnostycyzm, fallibilizm, sceptycyzm epistemologiczny;
+
+3)    charakteryzuje klasyczną, koherencyjną i pragmatyczną koncepcję prawdy oraz
+      odróżnia problem natury prawdy od jej kryterium;
+
+4)    rozważa problem racjonalności oraz kryteriów wiarygodnego poznania w kontekście
+      sporu między racjonalizmem i irracjonalizmem;
+
+5)    ocenia racjonalność przekonań na podstawie jakości ich uzasadnienia;
+
+6)    przedstawia trójskładnikową definicję wiedzy oraz omawia jej trudności;
+
+7)    wskazuje podobieństwa i różnice między sceptycyzmem jako tezą epistemologiczną
+      dotyczącą możliwości zdobycia wiedzy, sceptycyzmem jako postawą życiową oraz
+      sceptycyzmem metodycznym, przywołując poglądy Pirrona z Elidy i René
+      Descartesa.
+
+Wymagania do wyboru. Uczeń:
+
+1)    analizuje wybrane argumenty sceptyckie: ze względności postrzeżeń, ze złudzeń,
+      z halucynacji, z nieskończonego regresu w dowodzeniu, ze snu, hipotezę demona-
+      zwodziciela, hipotezę mózgów w kadziach;
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            9/18
+2)    charakteryzuje typy przekonań ze względu na ich źródło: oparte na percepcji,
+      pamięci, introspekcji, rozumowaniu, świadectwie innych osób;
+
+3)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o przedmiot poznania: realizm epistemologiczny, idealizm
+      epistemologiczny;
+
+4)    wyjaśnia rozwiązanie paradoksu kłamcy za pomocą wprowadzonego przez Alfreda
+      Tarskiego odróżnienia języka od metajęzyka w wypowiedziach o prawdzie;
+
+5)    wyjaśnia motywacje do przyjęcia deflacyjnej teorii prawdy;
+
+6)    na wybranych przykładach wyjaśnia, czym jest niesprawiedliwość epistemiczna;
+
+7)    ocenia argumenty dotyczące możliwości posiadania wiedzy przez systemy sztucznej
+      inteligencji oraz rozważa zagadnienie odpowiedzialności za korzystanie z takich
+      systemów;
+
+8)    wyjaśnia różnicę między uzasadnieniem epistemicznym a pragmatycznym.
+
+
+4. Wybrane zagadnienia z filozofii człowieka
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o ontologiczną naturę człowieka: dualizm, monizm
+      spirytualistyczny, monizm materialistyczny oraz naturalizm, antynaturalizm;
+
+2)    rozważa zagadnienie kryteriów bycia osobą, przywołując definicję osoby
+      sformułowaną przez Boecjusza i Johna Locke’a;
+
+3)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o istnienie wolnej woli: kompatybilizm, inkompatybilizm oraz
+      silny determinizm, libertarianizm metafizyczny;
+
+4)    porównuje starożytne koncepcje szczęścia: arystotelesowską, epikurejską, stoicką
+      i augustyńską;
+
+5)    wyjaśnia rozumienie szczęścia i sprawiedliwości w koncepcji Marthy Nussbaum,
+      posługując się jej koncepcją zdolności;
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            10/18
+6)    prezentuje koncepcję człowieka Karola Marksa i w jej kontekście objaśnia jego
+      rozumienie alienacji;
+
+7)    porównuje koncepcje miłości Platona i Ericha Fromma oraz dyskutuje na temat
+      znaczenia miłości w życiu człowieka.
+
+Wymagania do wyboru. Uczeń:
+
+1)    dyskutuje nad zagadnieniem sensu życia;
+
+2)    formułuje własne stanowisko w kwestii istoty szczęścia, posługując się różnymi
+      znaczeniami terminu „szczęście” oraz odwołując się do wybranych filozoficznych
+      koncepcji szczęścia, a także dyskutuje na temat warunków i sposobów jego
+      osiągania;
+
+3)    przedstawia problem wolnej woli, posługując się rozróżnieniem Harry’ego Frankfurta
+      na pragnienia pierwszego i drugiego rzędu;
+
+4)    interpretuje wybrany tekst kultury, odwołując się do metafizycznej i etycznej analizy
+      miłości Karola Wojtyły;
+
+5)    analizuje oparte na badaniach neuropsychologicznych argumenty Antónia Damásia
+      dotyczące roli emocji i procesów cielesnych w racjonalnym podejmowaniu decyzji
+      oraz ocenia, w jakim zakresie uzasadniają one formułowaną przez niego krytykę
+      filozofii René Descartesa.
+
+
+5. Wybrane zagadnienia z aksjologii ogólnej
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o naturę wartości: realizm aksjologiczny, antyrealizm
+      aksjologiczny; obiektywizm aksjologiczny, subiektywizm aksjologiczny; absolutyzm
+      aksjologiczny, relatywizm aksjologiczny;
+
+2)    charakteryzuje takie wartości jak: godność, odpowiedzialność i piękno, a także
+      dyskutuje o roli tych wartości w życiu indywidualnym i społecznym;
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            11/18
+3)    przedstawia koncepcję wartości Maksa Schelera, uwzględniając następujące
+      zagadnienia: pojęcie wartości, sposób istnienia i hierarchia wartości, sposób
+      poznania wartości, rozumienie wartości moralnych.
+
+Wymagania do wyboru. Uczeń:
+
+1)    wyjaśnia pojęcie wartości estetycznych i dyskutuje nad zagadnieniem istoty dzieła
+      sztuki.
+
+
+6. Wybrane zagadnienia z etyki i filozofii działania
+
+Uczeń:
+
+1)    rozważa problem genezy i obiektywności norm moralnych w kontekście sporu między
+      relatywizmem i absolutyzmem moralnym;
+
+2)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o istotę oceny moralnej i sposób uzasadniania przekonań
+      moralnych: konsekwencjalizm, deontologizm, etyka cnót;
+
+3)    analizuje i ocenia wybrane problemy moralne, posługując się pojęciami
+      i twierdzeniami wybranych teorii etycznych: etyki Arystotelesa, etyki prawa
+      naturalnego Tomasza z Akwinu, etyki Immanuela Kanta, utylitaryzmu Johna Stuarta
+      Milla;
+
+4)    objaśnia przypisywaną Sokratesowi tezę intelektualizmu etycznego, przywołując jego
+      rozumienie cnoty moralnej;
+
+5)    omawia rozumienie cnoty autorstwa Arystotelesa oraz wyjaśnia rolę tego pojęcia
+      w jego filozofii praktycznej;
+
+6)    wskazuje na podobieństwa i różnice między hedonizmem Arystypa z Cyreny, Epikura
+      z Samos i Petera Singera;
+
+7)    wyjaśnia krytykę obiektywistycznego rozumienia moralności w ujęciu Fryderyka
+      Nietzschego, posługując się rozróżnieniem na moralność panów i moralność
+      niewolników oraz pojęciem przewartościowania wszystkich wartości;
+
+8)    stosuje zasadę maksymalizacji użyteczności oczekiwanej do rozwiązywania
+      problemów wyboru działania w warunkach niepewności.
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            12/18
+Wymagania do wyboru. Uczeń:
+
+1)    przedstawia zarzuty formułowane przeciw etyce kantowskiej oraz etyce
+      utylitarystycznej oraz analizuje możliwe odpowiedzi na te zarzuty i ocenia ich
+      trafność;
+
+2)    wyjaśnia zarzut błędu naturalistycznego sformułowany przez George’a Edwarda
+      Moore’a oraz rozważa jego zasadność w kontekście sporu metaetycznego między
+      naturalizmem, intuicjonizmem a emotywizmem;
+
+3)    omawia dylemat Eutyfrona i w jego kontekście rozważa relację między etyką
+      a religią;
+
+4)    wymienia ważniejsze współczesne problemy bioetyczne, przedstawia konkurencyjne
+      rozwiązania niektórych z nich oraz wyjaśnia wybrane związki między określonymi
+      rozwiązaniami a przyjętymi założeniami ontologicznymi, antropologicznymi
+      i ogólnoetycznymi;
+
+5)    dyskutuje na temat wybranego sporu bioetycznego, korzystając z posiadanej wiedzy
+      filozoficznej i logicznej;
+
+6)    dyskutuje nad sformułowaną przez Hansa Jonasa ideą odpowiedzialności za
+      przyszłe pokolenia;
+
+7)    rozważa problem „brudnych rąk”, nawiązując do głównych tez Michaela Walzera;
+
+8)    omawia Tadeusza Kotarbińskiego koncepcję prakseologii jako teorii sprawnego
+      działania oraz wyjaśnia relację między jego etyką niezależną a prakseologią
+      i eudajmonologią;
+
+9)    porównuje buddyjską i jogiczną koncepcję dobrego życia.
+
+
+7. Wybrane zagadnienia z filozofii religii
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o istnienie i naturę Boga: teizm, ateizm, panteizm, deizm;
+
+2)    rekonstruuje następujące argumenty za istnieniem Boga: dowód ontologiczny
+      Anzelma z Canterbury, argument z przyczynowości Tomasza z Akwinu, argument
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            13/18
+      z moralności Immanuela Kanta, a także ocenia je pod względem poprawności
+      logicznej i mocy perswazyjnej;
+
+3)    rekonstruuje następujące argumenty przeciwko istnieniu Boga: z istnienia zła
+      w świecie, z ukrytości Boga, z sukcesów nauki i z brzytwy Ockhama, a także ocenia
+      je pod względem poprawności logicznej i mocy perswazyjnej.
+
+Wymagania do wyboru. Uczeń:
+
+1)    przedstawia następujące filozoficzne koncepcje Absolutu: koncepcję Platona,
+      Arystotelesa, Zenona z Kition, św. Augustyna, Barucha Spinozy;
+
+2)    przedstawia wybrane z historii filozofii krytyki argumentów za istnieniem Boga;
+
+3)    rozważa wpływ wiary lub jej odrzucenia na koncepcję dobrego życia i na zagadnienie
+      sensu życia;
+
+4)    przedstawia koncepcję pluralizmu religijnego Johna Hicka;
+
+5)    przedstawia wybrany argument pragmatyczny na korzyść wiary: zakład Pascala lub
+      argument meliorystyczny Williama Jamesa oraz konstruuje kontrargumenty.
+
+
+8. Wybrane zagadnienia z filozofii społeczeństwa i polityki
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o relacje między jednostką a wspólnotą oraz preferowane
+      wartości: komunitaryzm, liberalizm;
+
+2)    porównuje teorie umowy społecznej Thomasa Hobbesa, Johna Locke’a, Johna
+      Rawlsa oraz formułuje własne stanowisko w sporze o genezę państwa między teorią
+      umowy społecznej a teorią naturalistyczną;
+
+3)    rozważa problem sprawiedliwości, nawiązując do sporu między egalitaryzmem
+      a libertarianizmem, przywołując przykłady obecne we współczesnej debacie
+      publicznej;
+
+4)    prezentuje koncepcję wolności politycznej Johna Stuarta Milla i w jej świetle
+      dyskutuje nad zagadnieniem granic wolności słowa;
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            14/18
+5)    dyskutuje na temat istoty demokracji, jej zalet, ograniczeń i zagrożeń, posługując się
+      rozróżnieniem na społeczeństwo otwarte i zamknięte.
+
+Wymagania do wyboru. Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o podstawy prawa stanowionego: pozytywizm prawniczy, teoria
+      prawa naturalnego;
+
+2)    omawia zasadę różnicowania autorstwa Johna Rawlsa jako korektę klasycznego
+      liberalizmu;
+
+3)    rozważa problem światopoglądowej neutralności państwa liberalnego, odwołując się
+      do rozróżnienia na wolność pozytywną i negatywną Isaiaha Berlina;
+
+4)    omawia ideę demokracji deliberatywnej autorstwa Jürgena Habermasa i dyskutuje
+      nad potrzebą upowszechniania instytucji panelu obywatelskiego;
+
+5)    omawia rozróżnienie na patriotyzm zdrowy i chorobliwy Clive’a Staplesa Lewisa oraz
+      stosuje je w dyskusjach na bieżące tematy.
+
+
+9. Wybrane zagadnienia z filozofii nauki
+
+Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o istotę naukowości: indukcjonizm, falsyfikacjonizm,
+      eksplanacjonizm;
+
+2)    wyjaśnia funkcję zasady jednostajności przyrody Johna Stuarta Milla jako
+      uzasadnienie zasady przyczynowości i metody indukcyjnej;
+
+3)    wyjaśnia hipotetyczny charakter nauki jako samokorygującego się przedsięwzięcia,
+      przywołując poglądy Karla Poppera;
+
+4)    na wybranym przykładzie z historii nauki wyjaśnia kierującą rolę hipotez
+      w interpretacji i planowaniu doświadczenia, w tym kontroli eksperymentalnej;
+
+5)    odróżnia teorie naukowe od pseudonaukowych, przywołując wybrane kryteria
+      naukowości;
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            15/18
+6)    wyjaśnia rolę refleksji etycznej dotyczącej przedmiotu i metod badań naukowych oraz
+      dyskutuje na temat odpowiedzialności moralnej naukowców za ewentualne wyniki ich
+      badań.
+
+Wymagania do wyboru. Uczeń:
+
+1)    definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne
+      stanowiska w sporze o relacje między teoriami naukowymi a rzeczywistością: realizm
+      naukowy, instrumentalizm;
+
+2)    objaśnia rozróżnienie na nauki przyrodnicze i humanistyczno-społeczne autorstwa
+      Wilhelma Diltheya;
+
+3)    ocenia znaczenie recenzowania, niezależnego powtarzania badań oraz jawności
+      metod i danych dla wykrywania błędów i kontroli wyników, z uwzględnieniem różnicy
+      między wiarygodnością pojedynczego badania a wiarygodnością ustaleń
+      potwierdzonych przez wiele niezależnych badań.
+
+
+IV. Umiejętności w zakresie analizy i interpretacji tekstów
+
+Uczeń:
+
+1)    rekonstruuje zawarte w tekście problemy, pytania, tezy i argumenty;
+
+2)    odróżnia zawarte w tekście założenia od tez, tezy od hipotez, argumenty od
+      kontrargumentów, przykłady od kontrprzykładów, przesłanki od wniosków, przesłanki
+      jawne od przesłanek ukrytych;
+
+3)    odnajduje występujące w tekście terminy kluczowe i je objaśnia;
+
+4)    rozpoznaje w tekście błędy logiczne i rzeczowe oraz dostrzega przejawy manipulacji;
+
+5)    formułuje pytania do tekstu i odpowiada na nie, uwzględniając intencje autora tekstu;
+
+6)    ilustruje fragmenty tekstów filozoficznych przykładami zaczerpniętymi z innych
+      tekstów kultury lub osobistych przeżyć;
+
+7)    stosuje wiedzę filozoficzną do analizy i interpretacji tekstów kultury;
+
+8)    tworzy tekst polemiczny do tekstu wyjściowego lub jego fragmentu.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            16/18
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres
+rozszerzony)
+
+W ramach zajęć z filozofii uczeń zdobywa doświadczenia edukacyjne, które przez swój
+praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia
+edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają
+sprawczość ucznia. W każdym roku szkolnym uczeń realizuje przynajmniej dwa
+doświadczenia edukacyjne. W trakcie cyklu kształcenia uczeń:
+
+1.    w grupie analizuje bieżące wydarzenie społeczno-polityczne, wykorzystując wiedzę
+      filozoficzną, a wynik pracy przedstawia w wybranej przez siebie formie;
+
+2.    interpretuje wybrane przez siebie dzieło kultury, wykorzystując poznane idee
+      filozoficzne, a interpretację przedstawia jako podstawę dyskusji w grupie;
+
+3.    prowadzi przez miesiąc indywidualny dziennik refleksji inspirowanych tematyką zajęć
+      z filozofii i prezentuje na zajęciach wybrane przez siebie fragmenty;
+
+4.    uczestniczy w przygotowanej przez grupę debacie dotyczącej wybranego problemu
+      filozoficznego;
+
+5.    uczestniczy w dociekaniach filozoficznych inspirowanych fragmentem literackim,
+      krótkim filmem, opisem sytuacji problemowej lub eksperymentem myślowym; celem
+      dialogu jest wspólne poszukiwanie odpowiedzi na pytanie postawione samodzielnie
+      przez grupę.
+
+W trakcie cyklu kształcenia uczeń realizuje co najmniej jedno wybrane doświadczenie
+edukacyjne z poniższych:
+
+1.    przygotowuje spotkanie z osobą wykorzystującą narzędzia filozoficzne w pracy
+      zawodowej i uczestniczy w nim, dyskutuje o praktycznych zastosowaniach filozofii;
+
+2.    indywidualnie lub w grupie angażuje się w wybraną formę ekspresji artystycznej
+      będącą wizualizacją wybranej idei filozoficznej (np. przedstawienie teatralne,
+      opowiadanie twórcze, scenariusz filmowy, reportaż fotograficzny, film, praca
+      plastyczna wykonana w dowolnej technice, w tym makieta lub komiks, albo
+      z wykorzystaniem nowych technologii);
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            17/18
+3.    bierze udział w przygotowaniu i przeprowadzeniu symulacji rozprawy sądowej, której
+      celem jest sformułowanie osądu moralnego przy wykorzystaniu wiedzy z zakresu
+      etyki lub filozofii społecznej.
+
+
+Warunki i sposób realizacji
+
+Realizacja podstawy programowej wymaga łączenia różnych treści nauczania.
+Podejmując zagadnienia filozoficzne, należy zadbać o to, aby wyjaśnianie poszczególnych
+pojęć, problemów czy tez łączyć z wybranymi rozwiązaniami historycznymi, wykorzystując
+w części przypadków stosowne fragmenty tekstów filozoficznych. Wdrażając uczniów do
+refleksji filozoficznej, należy zadbać o rozwijanie wymienionych w podstawie sprawności
+logicznych.
+
+Należy stwarzać uczniom warunki do swobodnego wypowiadania się w różnych formach,
+akcentując potrzebę prezentowania efektów prowadzonego samodzielnie lub we
+współpracy z innymi namysłu, z poszanowaniem każdego z uczestników zajęć. Zaleca się
+możliwie częste nawiązywanie do zagadnień z zakresu innych przedmiotów szkolnych
+oraz do aktualnych wydarzeń dyskutowanych w przestrzeni publicznej.
+
+Obok realizacji wymagań obowiązkowych nauczyciele są zobowiązani do wskazania –
+spośród wymagań do wyboru – dwóch wymagań z działu I, sześciu z działu III oraz
+jednego doświadczenia edukacyjnego; na dowolnym etapie kształcenia uczniowie powinni
+w pogłębiony sposób zapoznać się z myślą filozoficzną dwóch wybranych przez
+nauczyciela filozofów.
+
+Nauczyciele mają autonomię w zakresie metodyki nauczania. Należy jednak podkreślić, że
+wiele ze sformułowanych w podstawie treści nauczania w pewnym zakresie wymusza
+stosowanie określonych metod dydaktycznych, w szczególności analizy tekstu i dyskusji.
+
+Podstawa programowa obejmuje niemal wyłącznie treści filozoficzne wypracowane
+w zachodnim kręgu kulturowym. Na wybranych zajęciach nauczyciel wskazuje, że filozofia
+była również uprawiana w innych kulturach; może też wprowadzać wątki filozofii
+pozaeuropejskiej, o ile sprzyja to realizacji celów ogólnych.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            18/18
+

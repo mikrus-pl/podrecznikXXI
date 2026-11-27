@@ -1,0 +1,422 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "matematyka",
+  "subjectName": "Matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-matematyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Matematyka.txt",
+    "pages": "1–8"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Korzystanie z narzędzi matematycznych – dobieranie metod wykonywania obliczeń i ocenianie sensowności otrzymanych wyników, w tym uzyskanych z wykorzystaniem narzędzi cyfrowych",
+      "text": "Korzystanie z narzędzi matematycznych – dobieranie metod wykonywania obliczeń i ocenianie sensowności otrzymanych wyników, w tym uzyskanych z wykorzystaniem narzędzi cyfrowych."
+    },
+    {
+      "code": "2",
+      "title": "Korzystanie z informacji i ich krytyczna interpretacja – analizowanie i przetwarzanie danych pochodzących z różnych źródeł, stosowanie narzędzi i argumentów matematycznych do wyciągania z nich wniosków i rozpoznawania wniosków nieuprawnionych",
+      "text": "Korzystanie z informacji i ich krytyczna interpretacja – analizowanie i przetwarzanie danych pochodzących z różnych źródeł, stosowanie narzędzi i argumentów matematycznych do wyciągania z nich wniosków i rozpoznawania wniosków nieuprawnionych."
+    },
+    {
+      "code": "3",
+      "title": "Posługiwanie się językiem matematycznym w sposób komunikatywny",
+      "text": "Posługiwanie się językiem matematycznym w sposób komunikatywny."
+    },
+    {
+      "code": "4",
+      "title": "Korzystanie z modeli matematycznych opisujących zjawiska, także osadzone w kontekstach praktycznych, dostrzeganie ograniczeń stosowania wybranego modelu",
+      "text": "Korzystanie z modeli matematycznych opisujących zjawiska, także osadzone w kontekstach praktycznych, dostrzeganie ograniczeń stosowania wybranego modelu."
+    },
+    {
+      "code": "5",
+      "title": "Prowadzenie rozumowań matematycznych, dobieranie argumentu lub sekwencji argumentów uzasadniających przedstawianą tezę, analizowanie poprawności argumentów własnych oraz cudzych",
+      "text": "Prowadzenie rozumowań matematycznych, dobieranie argumentu lub sekwencji argumentów uzasadniających przedstawianą tezę, analizowanie poprawności argumentów własnych oraz cudzych."
+    },
+    {
+      "code": "6",
+      "title": "Rozwiązywanie problemów indywidualnie oraz w grupie – tworzenie strategii rozwiązania, uzasadnianie doboru i poprawności kolejnych kroków, analizowanie alternatywnych sposobów rozwiązania",
+      "text": "Rozwiązywanie problemów indywidualnie oraz w grupie – tworzenie strategii rozwiązania, uzasadnianie doboru i poprawności kolejnych kroków, analizowanie alternatywnych sposobów rozwiązania."
+    },
+    {
+      "code": "7",
+      "title": "Wykorzystywanie narzędzi cyfrowych do wspomagania modelowania, analizowania danych oraz rozwiązywania problemów",
+      "text": "Wykorzystywanie narzędzi cyfrowych do wspomagania modelowania, analizowania danych oraz rozwiązywania problemów."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Liczby",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykonuje dodawanie, odejmowanie, mnożenie, dzielenie, potęgowanie i pierwiastkowanie w zbiorze liczb rzeczywistych, porównuje liczby, również zapisane za pomocą potęg i pierwiastków – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "stosuje własności pierwiastków dowolnego stopnia, w tym pierwiastków stopnia nieparzystego z liczb ujemnych, oraz związek pierwiastkowania z potęgowaniem i prawa działań na potęgach i pierwiastkach – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "stosuje związek logarytmowania z potęgowaniem dla logarytmu o podstawie będącej liczbą naturalną – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "posługuje się wzorami na: logarytm iloczynu, logarytm ilorazu oraz logarytm potęgi dla logarytmu o podstawie będącej liczbą naturalną;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "posługuje się pojęciem przedziału liczbowego, zaznacza przedziały na osi liczbowej",
+          "items": [
+            {
+              "code": "I.5.t1",
+              "label": "–",
+              "text": "rok bazowy;"
+            }
+          ]
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wyznacza sumę, część wspólną i różnicę dwóch przedziałów;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wyznacza wartość bezwzględną liczby, stosuje interpretację geometryczną wartości bezwzględnej do rozwiązywania równań i nierówności typu:|x − a| = r, |x − a| < r, |x − a| ≥ r, gdzie x jest niewiadomą;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "posługuje się wzorem ogólnym ciągu, rozpoznaje ciągi arytmetyczne oraz ciągi geometryczne;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "stosuje wzory na n-ty wyraz oraz na sumę n początkowych wyrazów ciągu arytmetycznego i ciągu geometrycznego;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "wykorzystuje własności ciągów arytmetycznych i geometrycznych do rozwiązywania zadań;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "analizuje i krytycznie interpretuje dane empiryczne z wykorzystaniem miar statystycznych: mediany, średniej arytmetycznej i średniej ważonej, rozpoznaje błędy wnioskowania oraz ewentualne manipulacje sposobem prezentacji lub interpretacji danych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "zlicza obiekty w prostych sytuacjach kombinatorycznych, w tym stosując regułę mnożenia i regułę dodawania."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Algebra",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "oblicza wartość wyrażenia algebraicznego, sprawdza, czy dana liczba jest rozwiązaniem równania lub nierówności z jedną niewiadomą oraz czy dana para liczb jest rozwiązaniem układu dwóch równań z dwiema niewiadomymi – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyłącza poza nawias jednomian z sumy algebraicznej – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "dodaje, odejmuje i mnoży wielomiany jednej i wielu zmiennych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "stosuje wzory skróconego mnożenia dla (a + b)², (a − b)² oraz a² − b² – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "rozwiązuje równania co najwyżej drugiego stopnia z jedną niewiadomą oraz nierówności liniowe z jedną niewiadomą – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "rozwiązuje układy dwóch równań liniowych z dwiema niewiadomymi – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "rozwiązuje równania postaci W(x) = 0, gdzie W(x) jest wielomianem zapisanym jako iloczyn czynników liniowych, czynników postaci x² − a lub x³ − b, dla dowolnych liczb całkowitych a oraz b, bądź wielomianem, który można sprowadzić do takiej postaci przez wyłączenie jednomianu poza nawias;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "rozwiązuje równania typu równania typu $\\frac{W_1(x)}{V_1(x)} = \\frac{W_2(x)}{V_2(x)}$, gdzie W₁(x), W₂(x), V₁(x) oraz V₂(x) są wielomianami stopnia co najwyżej pierwszego."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Funkcje",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "posługuje się funkcją jako zależnością jednej wielkości od drugiej, korzysta ze wzoru i wykresu funkcji, odczytuje z wykresu funkcji: dziedzinę, zbiór wartości, miejsca zerowe, przedziały, w których wartości funkcji maleją, rosną lub są stałe, przedziały, w których funkcja przyjmuje wartości większe (niemniejsze) lub mniejsze (niewiększe) od danej liczby, największe i najmniejsze wartości funkcji, o ile istnieją, w danym przedziale domkniętym oraz argumenty, dla których wartości największe i najmniejsze są przez funkcję przyjmowane – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "posługuje się wzorem i wykresem funkcji liniowej oraz stosuje jej własności – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "posługuje się wzorem i wykresem funkcji kwadratowej oraz stosuje jej własności, w tym do rozwiązywania nierówności kwadratowych i rozstrzygania zagadnień optymalizacyjnych;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "posługuje się wzorem i wykresem funkcji wykładniczej oraz stosuje jej własności;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "posługuje się funkcją $f(x) = \\frac{a}{x}$, w tym jej wykresem, do opisu i interpretacji zagadnień związanych z wielkościami odwrotnie proporcjonalnymi;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "na podstawie wykresu funkcji y = f(x) szkicuje wykres funkcji y = f(x − a) + b."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Geometria i trygonometria",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "stosuje własności trójkątów podobnych – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "stosuje definicje sinusa, cosinusa i tangensa dla kątów ostrych w trójkącie prostokątnym, stosuje wzory $\\sin^2\\alpha + \\cos^2\\alpha = 1, \\operatorname{tg}\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$ dla kąta ostrego – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "stosuje definicje sinusa, cosinusa i tangensa dla kątów o mierze od 0 do 180 stopni, stosuje wzory $\\sin^2\\alpha + \\cos^2\\alpha = 1, \\operatorname{tg}\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha}$; wykorzystuje trygonometrię do prostych obliczeń geometrycznych;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "stosuje podstawowe fakty z geometrii okręgu, w tym: własności kątów wpisanych i środkowych, prostopadłość stycznej do promienia w punkcie styczności, twierdzenie o odcinkach stycznych, własności okręgów wpisanych w trójkąty, kwadraty i sześciokąty foremne oraz opisanych na tych figurach – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "stosuje wzory na pole wycinka koła i długość łuku okręgu – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "ustala wzajemne położenie prostej i okręgu oraz dwóch okręgów – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "na płaszczyźnie kartezjańskiej znajduje obrazy punktów w symetrii osiowej względem osi układu współrzędnych oraz w symetrii środkowej względem początku układu współrzędnych;"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "na płaszczyźnie kartezjańskiej oblicza odległość dwóch punktów i wyznacza środek odcinka;"
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "na płaszczyźnie kartezjańskiej posługuje się równaniem prostej w postaci x = a oraz równaniem kierunkowym prostej, w tym: wyznacza równanie prostej przechodzącej przez dwa dane punkty, znajduje punkty wspólne dwóch prostych, rozpoznaje wzajemne położenie dwóch prostych na podstawie ich równań, wyznacza równanie prostej równoległej lub prostopadłej do danej prostej;"
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "rozpoznaje w graniastosłupach i ostrosłupach kąt między odcinkami, odcinkiem i ścianą, a w ostrosłupach także kąt między ścianą boczną a podstawą, oraz wykorzystuje miary tych kątów w graniastosłupach prostych i ostrosłupach prawidłowych do obliczeń i rozumowań;"
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "rozpoznaje w walcach i stożkach kąt między odcinkami oraz kąt między odcinkiem i podstawą oraz wykorzystuje miary tych kątów w obliczeniach i rozumowaniach;"
+        },
+        {
+          "code": "IV.12",
+          "label": "12)",
+          "text": "oblicza objętość i pole powierzchni graniastosłupa, ostrosłupa, walca, stożka i kuli, również z wykorzystaniem trygonometrii;"
+        },
+        {
+          "code": "IV.13",
+          "label": "13)",
+          "text": "w figurach podobnych wykorzystuje zależności między długościami odpowiadających sobie odcinków, obwodami, polami oraz, w przypadku brył, objętościami."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rachunek prawdopodobieństwa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "oblicza prawdopodobieństwo zdarzeń w modelu klasycznym."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Myślenie matematyczne w zróżnicowanych kontekstach",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "formułuje uzasadnienia własności arytmetycznych, algebraicznych i geometrycznych, składające się z kilku argumentów, używa komunikatywnego języka matematycznego, analizuje różne strategie rozwiązywania zadań i przyczyny popełnianych błędów;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "stosuje poznane pojęcia i własności matematyczne do rozwiązywania problemów osadzonych w kontekście praktycznym;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "posługuje się kalkulatorem naukowym lub aplikacjami komputerowymi przy wykonywaniu obliczeń, sprawdzaniu wyników oraz eksploracji zagadnień matematycznych."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z matematyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej dwa doświadczenia edukacyjne. W pierwszym roku nauki obligatoryjne są doświadczenia oznaczone zapisem „– rok bazowy”. Każde doświadczenie może być realizowane wielokrotnie, w różnych działach, w ciągu całego okresu nauki w liceum ogólnokształcącym lub technikum.\nUczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie wyszukuje w mediach lub w internecie treści dotyczące wybranego zagadnienia z aktualnie realizowanego działu matematyki lub przykłady prezentacji danych (np. statystycznych), analizuje je, używając przy tym argumentów matematycznych, identyfikuje ewentualne błędy i manipulacje, przedstawia wyniki swojej pracy w formie ustalonej z nauczycielem – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "indywidualnie lub w grupie korzysta z wybranego narzędzia cyfrowego do analizowania pojęć, własności lub problemów matematycznych z aktualnie realizowanego działu, prezentuje w formie ustalonej z nauczycielem efekt swojej pracy i refleksję na temat użyteczności wybranego narzędzia – rok bazowy;",
+          "grades": [
+            1
+          ]
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie rozwiązuje interdyscyplinarny problem z życia codziennego, który wymaga zastosowania wiedzy i umiejętności matematycznych z dotychczasowego toku nauki, problem definiuje sam lub z pomocą nauczyciela, przedstawia wyniki swojej pracy w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie analizuje rzeczywiste dane finansowe (np. oferty bankowe, rachunki, zestawienia wydatków, plany oszczędnościowe), porównuje je, wykorzystując przy tym poznane metody matematyczne, formułuje wnioski dotyczące świadomego zarządzania finansami, przedstawia wyniki swojej pracy w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "bierze udział (stacjonarnie lub online) w wydarzeniu popularnonaukowym dotyczącym matematyki, przedstawia swoje refleksje w formie ustalonej z nauczycielem."
+        }
+      ]
+    }
+  ],
+  "conditions": "Ucznia liceum ogólnokształcącego i technikum obowiązują wiadomości i umiejętności ze szkoły podstawowej, przypominane i pogłębiane przy okazji nowych zagadnień. Zakres rozszerzony obejmuje także realizację celów i treści zakresu podstawowego. Nauczanie, zwłaszcza w roku bazowym, powinno pozwalać uczniowi odkrywać jego indywidualny sens i wartość uczenia się matematyki.\nNależy równolegle rozwijać rozumienie instrumentalne i relacyjne matematyki. Stosując wzór, uczeń powinien także rozumieć, jakie zależności ten wzór opisuje i w jakich sytuacjach może być użyty. Na przykład stosowanie wzoru na n-ty wyraz ciągu arytmetycznego obejmuje obliczanie n-tego wyrazu ciągu, ale też, przy odpowiednich danych, wyznaczanie pierwszego wyrazu lub różnicy ciągu.\nNależy zachować równowagę między ćwiczeniem sprawności rachunkowej a rozwijaniem rozumienia pojęć i strategii rozwiązywania zadań.\nBłąd należy traktować jako element procesu uczenia się i okazję do pogłębienia rozumienia.\nOgraniczenie stopnia trudności pewnych zagadnień (np. podstaw logarytmów, stopnia wielomianów, postaci równań wymiernych) służy temu, aby uczeń rozwijał rozumienie metod, a nie wykonywał nadmiernie złożone rachunki. Przekształcenia algebraiczne powinny rozwijać u uczniów zmysł struktury, tj. zdolność dostrzegania wewnętrznej organizacji wyrażeń algebraicznych.\nUmieszczenie zagadnienia w danym dziale wskazuje proponowane akcenty dydaktyczne. Elementy statystyki i kombinatoryki powinny być realizowane jako narzędzia porządkowania, zliczania, opisywania i interpretowania informacji liczbowych. W kombinatoryce należy akcentować sensowność strategii zliczania, a nie nazwy stosowanych narzędzi czy wzory.\nRównania i nierówności z wartością bezwzględną w zakresie podstawowym należy rozwiązywać przede wszystkim na podstawie geometrycznej interpretacji wartości bezwzględnej na osi liczbowej. Ciągi w zakresie podstawowym należy traktować jako narzędzie do opisywania zależności liczbowych, a ciąg jako funkcję wystarczy przedstawiać w zakresie rozszerzonym.\nWymagania odwołujące się do płaszczyzny kartezjańskiej lub metod analitycznych dotyczą geometrii analitycznej, pozostałe wymagania geometryczne należy realizować w zakresie geometrii syntetycznej. Trygonometrię w zakresie podstawowym należy rozumieć jako narzędzie geometrii, a język funkcji trygonometrycznych rozwijać w zakresie rozszerzonym. Funkcję należy rozumieć przede wszystkim jako zależność jednej wielkości od drugiej.\nWarto pozwolić uczniom na wybór reprezentacji i metod rozwiązywania zadań. Obok metody równań równoważnych można stosować metodę analizy starożytnych. Uczeń powinien posługiwać się różnymi postaciami wzoru funkcji kwadratowej, nie należy narzucać jednej z nich jako podstawowej. Uczeń powinien umieć rozwiązywać układy równań liniowych algebraicznie (dowolną metodą), a ich interpretację geometryczną warto omawiać wtedy, gdy jest ona wykorzystywana. Uczniowie powinni wiedzieć, że uprawnioną metodą dowodzenia jest równoważne przekształcanie tezy.\nUczniowie powinni posługiwać się powszechnie przyjętymi oznaczeniami zbiorów liczbowych. W zakresie rozszerzonym zaleca się, aby uczniowie używali oznaczenia Σ na sumę. W klasach, w których jest to wskazane ze względu na korelację międzyprzedmiotową, warto wspomnieć o funkcjach e^{x} oraz ln x.\nMyślenie matematyczne w zróżnicowanych kontekstach jest realizowane w ramach wszystkich pozostałych działów, także w roku bazowym. Obejmuje stosowanie wiedzy i umiejętności matematycznych do przeprowadzania rozumowań i rozwiązywania problemów praktycznych, a także świadome wykorzystywanie narzędzi cyfrowych podczas uczenia się matematyki.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Matematyka stanowi spójny obszar systematycznego kształcenia, rozwijający zarówno sprawność operacyjną, jak i rozumienie pojęć oraz własności matematycznych. Przedmiot ten dostarcza narzędzi opisu, analizy i interpretacji rzeczywistości oraz rozwija kompetencje poznawcze, w szczególności zdolność rozumowania, argumentowania i wnioskowania. Nauczanie przedmiotu w liceum ogólnokształcącym i technikum opiera się na spiralnej organizacji treści i zachowaniu równowagi między rozumieniem instrumentalnym a rozumieniem relacyjnym matematyki.\nZakres podstawowy i rozszerzony różnią się nie tylko poziomem trudności, lecz przede wszystkim celami kształcenia. Zakres podstawowy rozwija funkcjonalne kompetencje matematyczne, umiejętność operowania podstawowymi pojęciami i metodami matematycznymi oraz wspiera ogólne rozumowanie i argumentowanie. Zakres rozszerzony to ścieżka pogłębionej pracy matematycznej, która koncentruje się na rozumieniu pojęć i struktur matematycznych, formalizacji języka wypowiedzi i zapisu oraz na rozwijaniu umiejętności dowodzenia twierdzeń, a także stanowi przygotowanie do dalszego kształcenia akademickiego. W technikum nauczanie matematyki jest w miarę możliwości powiązane z profilem kształcenia i uwzględnia zastosowania właściwe dla zawodów, które uczniowie będą wykonywać w przyszłości. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]. Ręcznie poprawiono wg obrazu strony PDF: II 8), III 5), IV 2), IV 3)."
+  }
+}

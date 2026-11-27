@@ -1,0 +1,360 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "matematyka",
+  "subjectName": "Matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "326–341"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Sprawność rachunkowa",
+      "text": "Wykonywanie obliczeń na liczbach rzeczywistych, także przy użyciu kalkulatora, stosowanie praw działań matematycznych przy przekształcaniu wyrażeń algebraicznych oraz wykorzystywanie tych umiejętności przy rozwiązywaniu problemów w kontekstach rzeczywistych i teoretycznych."
+    },
+    {
+      "code": "II",
+      "title": "Wykorzystanie i tworzenie informacji",
+      "text": "1. Interpretowanie i operowanie informacjami przedstawionymi w tekście, zarówno matematycznym, jak i popularnonaukowym, a także w formie wykresów, diagramów, tabel. 2. Używanie języka matematycznego do tworzenia tekstów matematycznych, w tym do opisu prowadzonych rozumowań i uzasadniania wniosków, a także do przedstawiania danych."
+    },
+    {
+      "code": "III",
+      "title": "Wykorzystanie i interpretowanie reprezentacji",
+      "text": "1. Stosowanie obiektów matematycznych i operowanie nimi, interpretowanie pojęć matematycznych. 2. Dobieranie i tworzenie modeli matematycznych przy rozwiązywaniu problemów praktycznych i teoretycznych. 3. Tworzenie pomocniczych obiektów matematycznych na podstawie istniejących, w celu przeprowadzenia argumentacji lub rozwiązania problemu. 4. Wskazywanie konieczności lub możliwości modyfikacji modelu matematycznego w przypadkach wymagających specjalnych zastrzeżeń, dodatkowych założeń, rozważenia szczególnych uwarunkowań."
+    },
+    {
+      "code": "IV",
+      "title": "Rozumowanie i argumentacja",
+      "text": "1. Przeprowadzanie rozumowań, także kilkuetapowych, podawanie argumentów uzasadniających poprawność rozumowania, odróżnianie dowodu od przykładu. 2. Dostrzeganie regularności, podobieństw oraz analogii, formułowanie wniosków na ich podstawie i uzasadnianie ich poprawności. 3. Dobieranie argumentów do uzasadnienia poprawności rozwiązywania problemów, tworzenie ciągu argumentów gwarantujących poprawność rozwiązania i skuteczność w poszukiwaniu rozwiązań zagadnienia. 4. Stosowanie i tworzenie strategii przy rozwiązywaniu zadań, również w sytuacjach nietypowych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Liczby rzeczywiste",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto stosuje wzór na zamianę podstawy logarytmu.",
+      "items": []
+    },
+    {
+      "code": "II",
+      "title": "Wyrażenia algebraiczne",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "dzieli wielomian jednej zmiennej W(x) przez dwumian postaci x − a;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozkłada wielomiany na czynniki metodą wyłączania wspólnego czynnika przed nawias oraz metodą grupowania wyrazów;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "znajduje pierwiastki całkowite wielomianu o współczynnikach całkowitych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "stosuje podstawowe własności trójkąta Pascala oraz następujące własności współczynnika dwumianowego (symbolu Newtona): $\\binom{n}{0} = 1$, $\\binom{n}{1} = n$, $\\binom{n}{n-1} = n$, $\\binom{n}{k} = \\binom{n}{n-k}$, $\\binom{n}{k} + \\binom{n}{k+1} = \\binom{n+1}{k+1}$;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "korzysta ze wzorów na: a³ + b³, a³ − b³, aⁿ − bⁿ, (a + b)ⁿ i (a − b)ⁿ;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "dodaje i odejmuje wyrażenia wymierne, np.: $\\frac{1}{x+1} - \\frac{1}{x}$, $\\frac{1}{x} + \\frac{1}{x^2} + \\frac{1}{x^3}$, $\\frac{x+1}{x+2} + \\frac{x-1}{x+1}$."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Równania i nierówności",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozwiązuje równania wielomianowe postaci W(x) = 0 oraz nierówności wielomianowe typu: W(x) > 0, W(x) ≥ 0, W(x) < 0, W(x) ≤ 0 dla wielomianów doprowadzonych do postaci iloczynowej lub takich, które dają się doprowadzić do postaci iloczynowej metodą wyłączania wspólnego czynnika przed nawias lub metodą grupowania;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozwiązuje równania i nierówności wymierne, które dadzą się sprowadzić do równania lub nierówności liniowej lub kwadratowej;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "stosuje wzory Viète’a dla równań kwadratowych;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "rozwiązuje równania i nierówności z wartością bezwzględną;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "analizuje równania i nierówności liniowe z parametrami oraz równania i nierówności kwadratowe z parametrami, w szczególności: wyznacza liczbę rozwiązań w zależności od parametrów, podaje warunki, przy których rozwiązania mają określone znaki bądź należą do określonego przedziału, wyznacza rozwiązania w zależności od parametrów;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "rozwiązuje równania wielomianowe, które dają się doprowadzić do równania kwadratowego, w szczególności równania dwukwadratowe;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "rozwiązuje równania wymierne postaci V(x)/W(x) = 0, gdzie wielomiany V(x) i W(x) są zapisane w postaci iloczynowej."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Układy równań",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto rozwiązuje układy równań liniowych i kwadratowych z dwiema niewiadomymi, które można sprowadzić do równania kwadratowego lub liniowego, a które nie są trudniejsze niż $\\begin{cases} x^2 + y^2 + ax + by = c \\\\ x^2 + y^2 + dx + ey = f \\end{cases}$.",
+      "items": []
+    },
+    {
+      "code": "V",
+      "title": "Funkcje",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "na podstawie wykresu funkcji y = f(x) rysuje wykresy funkcji y = −f(x), y = f(−x);"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "posługuje się złożeniami funkcji;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "dowodzi monotoniczności funkcji zadanej wzorem, jak w przykładzie: wykaż, że funkcja $f(x) = \\frac{x-1}{x+2}$ jest monotoniczna w przedziale (−∞, −2)."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Ciągi",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "oblicza granice ciągów, korzystając z granic ciągów typu $\\frac{1}{n}$, $\\sqrt[n]{a}$ oraz twierdzeń o granicach sumy, różnicy, iloczynu i ilorazu ciągów zbieżnych, a także twierdzenia o trzech ciągach;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "rozpoznaje zbieżne szeregi geometryczne i oblicza ich sumę."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Trygonometria",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "stosuje miarę łukową, zamienia stopnie na radiany i odwrotnie;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "posługuje się wykresami funkcji trygonometrycznych: sinus, cosinus, tangens;"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "wykorzystuje okresowość funkcji trygonometrycznych;"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "stosuje wzory redukcyjne dla funkcji trygonometrycznych;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "korzysta z wzorów na sinus, cosinus i tangens sumy i różnicy kątów, a także na funkcje trygonometryczne kątów podwojonych;"
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "rozwiązuje równania trygonometryczne;"
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "stosuje twierdzenie sinusów;"
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "oblicza kąty trójkąta i długości jego boków przy odpowiednich danych (rozwiązuje trójkąty)."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Planimetria",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "stosuje własności czworokątów wpisanych w okrąg i opisanych na okręgu;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "stosuje twierdzenie odwrotne do twierdzenia Talesa."
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Geometria analityczna na płaszczyźnie kartezjańskiej",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "znajduje punkty wspólne prostej i okręgu;"
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "znajduje punkty wspólne dwóch okręgów;"
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "zna pojęcie wektora i oblicza jego współrzędne oraz długość, dodaje wektory i mnoży wektor przez liczbę, oba te działania wykonuje zarówno analitycznie, jak i geometrycznie;"
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wyznacza równanie prostej prostopadłej do zadanej prostej i prostej stycznej do zadanego okręgu."
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Stereometria",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "zna i stosuje twierdzenie o prostej prostopadłej do płaszczyzny i o trzech prostopadłych;"
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "wyznacza przekroje sześcianu i ostrosłupów prawidłowych oraz oblicza ich pola, także z wykorzystaniem trygonometrii."
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Kombinatoryka",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "oblicza liczbę możliwych sytuacji, spełniających określone kryteria, z wykorzystaniem reguły mnożenia i dodawania (także łącznie) oraz wzorów na liczbę: permutacji, kombinacji i wariacji;"
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "stosuje współczynnik dwumianowy (symbol Newtona) i jego własności przy rozwiązywaniu problemów kombinatorycznych."
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Rachunek prawdopodobieństwa i statystyka",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "oblicza prawdopodobieństwo warunkowe i stosuje wzór Bayesa, stosuje twierdzenie o prawdopodobieństwie całkowitym;"
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "stosuje schemat Bernoullego."
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Optymalizacja i rachunek różniczkowy",
+      "intro": "Zakres rozszerzony. Uczeń spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "oblicza granice funkcji (w tym jednostronne);"
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "stosuje własność Darboux do uzasadniania istnienia miejsca zerowego funkcji;"
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "stosuje definicję pochodnej funkcji, podaje interpretację geometryczną i fizyczną pochodnej;"
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "oblicza pochodną funkcji potęgowej o wykładniku rzeczywistym oraz oblicza pochodną, korzystając z twierdzeń o pochodnej sumy, różnicy, iloczynu, ilorazu i funkcji złożonej;"
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "stosuje pochodną do badania monotoniczności funkcji;"
+        },
+        {
+          "code": "XIII.6",
+          "label": "6)",
+          "text": "rozwiązuje zadania optymalizacyjne z zastosowaniem pochodnej."
+        }
+      ]
+    }
+  ],
+  "conditions": "1. Korelacja.\nZe względu na użyteczność matematyki i jej zastosowania w szkolnym nauczaniu fizyki, informatyki, geografii i chemii zaleca się zrealizować treści nauczania określone w działach: I pkt 9 (logarytmy) i w miarę możliwości V pkt 14, V pkt 1 (pojęcie funkcji) i V pkt 5 (funkcje liniowe) w pierwszym półroczu klasy I, zaś treści nauczania określone w działach: V pkt 11 (funkcje kwadratowe) i V pkt 13 (proporcjonalność odwrotna) nie później niż do końca klasy\nI. Treści nauczania określone w dziale VI pkt 2 (obliczanie początkowych wyrazów ciągów określonych rekurencyjnie) można realizować w korelacji z analogicznym zagadnieniem podstawy programowej z informatyki.\n2. Oznaczenia.\nUczniowie powinni używać powszechnie przyjętego oznaczenia zbiorów liczbowych, a w szczególności: dla liczb naturalnych symbolu N, dla liczb całkowitych symbolu Z, dla liczb wymiernych symbolu Q, dla liczb rzeczywistych symbolu R.\n3. Przedziały.\nUczeń powinien wykorzystywać przedziały do opisu zbioru rozwiązań nierówności. Najważniejsza w odpowiedzi jest jej poprawność. Na przykład rozwiązanie nierówności x 2 − 9x + 20 > 0 może być zapisane na każdy z poniższych sposobów:\n1) rozwiązaniem nierówności może być każda liczba x, która jest mniejsza od 4 lub większa od 5;\n2) rozwiązaniami są wszystkie liczby x, mniejsze od 4 i wszystkie liczby x większe od 5;\n³⁾⁴⁾ xx <∈ (−∞,4 ^{lub} 4)x >^{lub}5;x ∈ (5, ∞); ⁵⁾ x ∈ (−∞, 4) ∪ (5, ∞).\n4. Zastosowania logarytmów.\nPrzy nauczaniu logarytmów warto podkreślić ich zastosowania w wyjaśnianiu zjawisk przyrodniczych, których przebieg opisuje funkcja logarytmiczna. Procesy takie zachodzą, gdy w przedziale czasowym pewna wielkość zawsze rośnie (lub maleje) ze stałą krotnością. Poniższe przykładowe zadania ilustrują zastosowania logarytmu.\nZ1. Skala Richtera służy do określenia siły trzęsień ziemi. Siła ta jest opisana wzorem R = log A, gdzie A oznacza amplitudę trzęsienia wyrażoną w centymetrach, A₀ = 10⁻⁴ cm jest stałą, nazywanąA0 amplitudą wzorcową. 25 kwietnia 2015 r. w Nepalu miało miejsce trzęsienie ziemi o sile 7,8 w skali Richtera. Oblicz amplitudę tego trzęsienia ziemi. Z2. Chory przyjął dawkę 100 mg leku. Masę tego leku pozostałą w organizmie po czasie t określa zależność M (t) = a ⋅ bt. Po pięciu godzinach organizm usuwa 30 % leku. Oblicz, ile leku pozostanie w organizmie chorego po upływie doby.\n5. Zastosowanie algebry.\nWarunkiem powodzenia procesu nauczania matematyki jest sprawne posługiwanie się wyrażeniami algebraicznymi. Metody algebraiczne często dają się stosować w sytuacjach geometrycznych i na odwrót ilustracja geometryczna pozwala lepiej zrozumieć zagadnienia algebraiczne.\n6. Przekształcenia równoważne.\nW trakcie rozwiązywania równań i nierówności należy zwracać uwagę, że obok metody przekształceń równoważnych można stosować metodę wnioskowania (metoda analizy starożytnych). Po wyznaczeniu potencjalnego zbioru rozwiązań następuje sprawdzenie, które z wyznaczonych wartości istotnie są rozwiązaniami. W wielu sytuacjach nie warto domagać się przekształceń równoważnych, gdy metoda wnioskowania prowadzi do szybkich rezultatów. Ponadto uczniowie powinni wiedzieć, że uprawnioną metodą dowodzenia jest równoważne przekształcanie tezy.\n7. Postać kanoniczna.\nPrzy omawianiu funkcji kwadratowej należy podkreślać znaczenie postaci kanonicznej i wynikających z tej postaci własności. Warto zwrócić uwagę, że wzory na pierwiastki trójmianu kwadratowego oraz na współrzędne wierzchołka paraboli, a także pojęcie i własności wyróżnika są jedynie wnioskami z postaci kanonicznej. Wiele zagadnień związanych z funkcją kwadratową daje się rozwiązać bezpośrednio z tej postaci, bez mechanicznego stosowania wzorów. W szczególności postać kanoniczna pozwala znajdować najmniejszą lub największą wartość funkcji kwadratowej, a także oś symetrii jej wykresu.\n8. Złożenia funkcji i funkcje odwrotne.\nDefinicja funkcji złożonej pojawia się dopiero w zakresie rozszerzonym, ale już w zakresie podstawowym oczekuje się od ucznia umiejętności operowania równocześnie danymi zaczerpniętymi z kilku źródeł. Nie wymaga to jednak formalnego wprowadzenia operacji złożenia czy odwracania funkcji.\n9. Ciągi.\nZagadnienie to należy omawiać tak, aby uczniowie zdali sobie sprawę, że poza ciągami arytmetycznymi i geometrycznymi istnieją też inne. Podobnie należy podkreślić, że poza ciągami niemalejącymi, rosnącymi, nierosnącymi, malejącymi i stałymi istnieją też takie, które nie są monotoniczne. Warto zwrócić uwagę uczniów, że niektóre ciągi opisują dynamikę procesów występujących w przyrodzie bądź społeczeństwie, np. szybkość rozprzestrzeniania się plotki (liczba an podaje, ile osób o plotce słyszało).\n10. Granica ciągu.\nPrzed sformułowaniem definicji granicy ciągu warto zadawać uczniom pytania w rodzaju: czy istnieje taka liczba naturalna k, że dla każdej liczby naturalnej n większej od k zachodzi nierówność 1 < n < 2ǫ Twierdzenie o trzech ciągach wspiera także budowanie intuicji granicy ciągu. Obliczanie3 2n+1granic3 ciągów warto poprzedzić wykorzystaniem programów komputerowych do rysowania wykresów ciągów. Dokładniejsze obliczenia ułatwią w odpowiednio dobranych przykładach formułowanie hipotez na temat istnienia wartości granicy ciągu.\n11. Funkcje trygonometryczne.\nFunkcje trygonometryczne, oprócz szerokich zastosowań w fizyce, służą do opisu związków miarowych w figurach płaskich oraz bryłach (np. twierdzenie sinusów i twierdzenie cosinusów). W wielu sytuacjach dla danego argumentu nie są potrzebne dokładne wartości tych funkcji, tylko ich przybliżenia. Uczniowie powinni umieć korzystać z tablic matematycznych jak i kalkulatora w dwóch celach: wyznaczania przybliżonych wartości funkcji trygonometrycznych danego kąta oraz określenia kąta, dla którego funkcja trygonometryczna osiąga określoną wartość.\n12. Planimetria.\nRozwiązywanie klasycznych problemów geometrycznych jest skutecznym sposobem kształtowania świadomości matematycznej. Uczniowie, którzy rozwiązują zadania konstrukcyjne, nabywają przez to wprawy w rozwiązywaniu zadań geometrycznych różnego typu, np. uczeń z łatwością przyswoi własności okręgów wpisanych w trójkąt czy czworokąt, jeśli potrafi skonstruować te figury. Nauczanie konstrukcji geometrycznych można przeprowadzać w sposób klasyczny, za pomocą linijki i cyrkla, można też używać specjalistycznych programów komputerowych, takich jak np. GeoGebra.\n13. Dwumian Newtona.\nWażne jest, żeby przy okazji nauczania wzoru na (a + b)n podkreślić znaczenie współczynnika dwumianowego (symbolu Newtona) (nk) w kombinatoryce. Warto go również zapisywać w postaci (nk) = n(n−1)⋅…⋅(n−k+2)(n−k+1), gdyż w tej formie jest bardziej widoczna jego interpretacja i łatwiej obliczyć jego1⋅2⋅…⋅(k−1)⋅kwartość dla małych k.\n14. Rachunek prawdopodobieństwa.\nUczniowie w przyszłości będą mieli do czynienia z zagadnieniami powiązanymi z losowością, które występują w różnych dziedzinach życia i nauki, np. przy analizie sondaży, zagadnień z zakresu ekonomii i badaniach rynków finansowych lub w naukach przyrodniczych i społecznych. Warto wspomnieć o paradoksach rachunku prawdopodobieństwa, które pokazują typowe błędy w rozumowaniu, i omówić niektóre z nich. Warto też przeprowadzać z uczniami eksperymenty, np. eksperyment, w którym uczniowie zapisują długi ciąg orłów i reszek bez losowania, a następnie zapisują ciąg orłów i reszek powstały w wyniku losowych rzutów monetą. Błędne intuicje na temat losowości podpowiadają zwykle, że nie powinny pojawiać się długie sekwencje orłów (albo reszek), podczas gdy w rzeczywistości takie długie sekwencje orłów (lub reszek) występują.\nW zakresie rozszerzonym jest ważne uświadomienie uczniom, że rachunek prawdopodobieństwa nie ogranicza się jedynie do schematu klasycznego i używanej tam kombinatoryki. Dobrą ilustracją są przykłady zastosowania schematu Bernoullego dla dużej liczby prób.\n15. Pochodne.\nPosługiwanie się pojęciem granicy ilorazu różnicowego konieczne do zrozumienia pojęcia pochodnej wymaga dużych możliwości poznawczych. Dlatego też pochodne należy wprowadzać w pierwszej kolejności intuicyjnie, posługując się interpretacją fizyczną (prędkość chwilowa, natężenie prądu) oraz geometryczną (styczna, nachylenie wykresu). Podstawowym zastosowaniem definicji pochodnej może być wyprowadzenie wzoru na pochodną jednomianu i pochodną sumy, iloczynu i złożenia funkcji (gdy funkcja wewnętrzna jest różnowartościowa). Uczniowie powinni też poznać twierdzenie mówiące, że funkcja ciągła na przedziale i różniczkowalna wewnątrz tego przedziału jest niemalejąca wtedy i tylko wtedy, gdy jej pochodna jest nieujemna.\n16. Dowody.\nSamodzielne przeprowadzanie dowodów przez uczniów rozwija takie umiejętności, jak: logiczne myślenie, precyzyjne wyrażanie myśli i zdolność rozwiązywania złożonych problemów. Dowodzenie pozwala doskonalić umiejętność dobierania trafnych argumentów i konstruowania poprawnych rozumowań. Jedną z metod rozwijania umiejętności dowodzenia jest analizowanie dowodów poznawanych twierdzeń. Można uczyć w ten sposób, jak powinien wyglądać właściwie przeprowadzony dowód. Umiejętność formułowania poprawnych rozumowań i uzasadnień jest ważna również poza matematyką. Na poziomie rozszerzonym język matematyczny powinien osiągnąć wyższy stopień sformalizowania. Uczeń powinien poznać dowody następujących twierdzeń.\nTwierdzenia, dowody – zakres podstawowy:\n1) Istnienie nieskończenie wielu liczb pierwszych;\n2) Niewymierność liczb: √2, log2 5 itp.;\n3) Wzory na pierwiastki trójmianu kwadratowego;\n4) Podstawowe własności potęg (o wykładnikach całkowitych i wymiernych) i logarytmów;\n5) Wzory na n-ty wyraz i sumę n początkowych wyrazów ciągu arytmetycznego i geometrycznego;\n6) Twierdzenie o kątach w okręgu:\na) kąt wpisany jest połową kąta środkowego opartego na tym samym łuku,\nb) jeżeli dwa kąty są wpisane w ten sam okrąg, to są równe wtedy i tylko wtedy, gdy są oparte na równych łukach;\n7) Twierdzenie o odcinkach w trójkącie prostokątnym. Jeśli odcinek CD jest wysokością trójkąta prostokątnego ABC o kącie prostym ACB, to |AD| ⋅ |BD| = |CD|²,\n8) Twierdzenie|AC|² = |AB| o⋅ |AD|dwusiecznej.oraz |BC|Jeśli² = |AB|prosta⋅ |BD|;CD jest dwusieczną kąta ACB w trójkącie ABC i punkt D leży na boku AB, to |ADBD| = |ACBC|;\n⁹⁾ ^{Wzór} ^{na} ^{pole} ^{trójkąta} P = ¹₂ ⋅^{|}a ⋅ ^{|}b ⋅ sin^{|} γ^{|;}\n10) Twierdzenie cosinusów i twierdzenie odwrotne do twierdzenia Pitagorasa.\nTwierdzenia, dowody – zakres rozszerzony:\n1) 2) DowódWzór dwumianowykombinatorycznyNewtona.tożsamości:Wzoryjeśli 0skróconego< k < n, to (mnożeniank) = (n−1k−1) +na(n−1k n); n (przy odpowiednich założeniach o n) oraz jako wniosek: dla liczb całkowitycha ± b a i b,\n3) Twierdzenie(a − b)|(an −obndzieleniu); z resztą wielomianu przez dwumian postaci x − a wraz ze wzorami rekurencyjnymi na współczynniki ilorazu i resztę (algorytm Hornera) – dowód można przeprowadzić w szczególnym przypadku, np. dla wielomianu czwartego stopnia.\n4) Wzory Viète’a;\n5) Wzory na sinus i cosinus sumy i różnicy kątów;\n6) Twierdzenie sinusów;\n7) Twierdzenia o istnieniu niektórych punktów szczególnych trójkąta:\na) symetralne boków trójkąta przecinają się w jednym punkcie i (jako wniosek) proste zawierające wysokości trójkąta przecinają się w jednym punkcie,\nb) środkowe trójkąta przecinają się w jednym punkcie;\n8) Twierdzenie o czworokącie wpisanym w okrąg. Czworokąt wypukły ABCD można wpisać w okrąg wtedy i tylko wtedy, gdy\n9) |∠BBB|Twierdzenie+ |∠BBB|o czworokącie= |∠AAA|opisanym+ |∠AAA|na =okręgu.180°; W czworokąt wypukły można wpisać\n10) okrągTwierdzeniewtedy iotylkoprostejwtedy,prostopadłejgdy |AA|do+ płaszczyzny.|CC| = |AA|Dane+ |BB|;są proste k, l i m leżące na jednej płaszczyźnie. Jeśli proste k i l mają dokładnie jeden punkt wspólny i prosta n jest do nich prostopadła, to prosta n jest także prostopadła do prostej m;\n11) Twierdzenie o trzech prostopadłych. Prosta k przecina płaszczyznę P i nie jest do niej prostopadła. Prosta l jest rzutem prostokątnym prostej k na płaszczyznę P. Prosta m leży na płaszczyźnie P. Wówczas proste k i m są prostopadłe wtedy i tylko wtedy, gdy proste l i m są prostopadłe.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "medium",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik. Wzory matematyczne odtworzone z PDF: indeksy górne/dolne zapisano znakami Unicode (np. a², aₙ) lub notacją ^{…}/_{…}; ułamki i symbole Newtona z wielopoziomowego składu PDF poprawiono ręcznie tam, gdzie wskazano w notatkach (knowledge/notes/lo-podstawy.md). Ręcznie poprawiono wg obrazu strony PDF: intro IV, intro V, intro VI, II 4), II 5), II 6), III 7), V 1), V 2), V 3), VI 1), VI 2)."
+  }
+}

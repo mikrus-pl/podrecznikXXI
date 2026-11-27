@@ -1,0 +1,325 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "matematyka",
+  "subjectName": "Matematyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-matematyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Matematyka.txt",
+    "pages": "8–13"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Posługiwanie się pojęciami i obiektami matematycznymi w sposób pogłębiony, obejmujący analizowanie oraz interpretowanie ich własności, także w sytuacjach złożonych",
+      "text": "Posługiwanie się pojęciami i obiektami matematycznymi w sposób pogłębiony, obejmujący analizowanie oraz interpretowanie ich własności, także w sytuacjach złożonych."
+    },
+    {
+      "code": "2",
+      "title": "Korzystanie z modeli matematycznych opisujących złożone problemy, ocenianie optymalności modelu",
+      "text": "Korzystanie z modeli matematycznych opisujących złożone problemy, ocenianie optymalności modelu."
+    },
+    {
+      "code": "3",
+      "title": "Formułowanie i weryfikowanie hipotez, tworzenie strategii rozwiązywania problemów, również w sytuacjach nietypowych, analiza danych i weryfikacja ich sensowności",
+      "text": "Formułowanie i weryfikowanie hipotez, tworzenie strategii rozwiązywania problemów, również w sytuacjach nietypowych, analiza danych i weryfikacja ich sensowności."
+    },
+    {
+      "code": "4",
+      "title": "Stosowanie formalnej argumentacji, przeprowadzanie dowodów matematycznych",
+      "text": "Stosowanie formalnej argumentacji, przeprowadzanie dowodów matematycznych."
+    },
+    {
+      "code": "5",
+      "title": "Wykorzystanie technologii jako narzędzia badawczego i weryfikacyjnego",
+      "text": "Wykorzystanie technologii jako narzędzia badawczego i weryfikacyjnego."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Liczby",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje dzielenie z resztą liczb całkowitych;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "stosuje związek logarytmowania z potęgowaniem oraz wzory na: logarytm iloczynu, logarytm ilorazu, logarytm potęgi i wzór na zamianę podstawy logarytmu dla logarytmu o dowolnej podstawie;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "oblicza początkowe wyrazy ciągów określonych rekurencyjnie;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "stosuje kombinatoryczne metody zliczania."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Algebra",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "stosuje wzory skróconego mnożenia dla (a + b)³, (a − b)³, a³ − b³ oraz a³ + b³;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "mnoży, dzieli, dodaje i odejmuje wyrażenia wymierne;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "stosuje wzory Viète'a dla równań kwadratowych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "analizuje równania i nierówności co najwyżej drugiego stopnia z jedną niewiadomą i parametrem występującym w co najwyżej dwóch współczynnikach, w szczególności wyznacza rozwiązania i liczbę rozwiązań w zależności od parametru, podaje wartości parametrów, dla których rozwiązania spełniają określony warunek;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyznacza pierwiastki całkowite wielomianu o współczynnikach całkowitych;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "dzieli wielomian jednej zmiennej W(x) przez dwumian postaci x − a oraz stosuje twierdzenie Bézouta i twierdzenie o reszcie z dzielenia wielomianu przez dwumian postaci x − a;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "stosuje metodę wyłączania wspólnego czynnika poza nawias do rozkładania na czynniki wielomianów co najwyżej czwartego stopnia oraz do rozwiązywania równań i nierówności wielomianowych i wymiernych;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "rozwiązuje równania i nierówności z wartością bezwzględną, w których wartość bezwzględna występuje co najwyżej dwukrotnie, a rozwiązanie sprowadza się do analizy odpowiednio równań lub nierówności liniowych;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "rozwiązuje równania, których rozwiązywanie daje się sprowadzić, np. metodą podstawiania, do rozwiązywania równań kwadratowych;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "rozwiązuje układy równań, których rozwiązywanie daje się sprowadzić do rozwiązania równania kwadratowego."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Funkcje",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "bada monotoniczność ciągu, oblicza granice ciągów, korzystając z granic ciągów typu $\\frac{1}{n}$, $\\sqrt[n]{a}$ oraz twierdzeń o granicach sumy, różnicy, iloczynu i ilorazu ciągów zbieżnych;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "bada zbieżność szeregu geometrycznego, oblicza sumę szeregu zbieżnego;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "na podstawie wykresu funkcji y = f(x) szkicuje wykresy funkcji y = −f(x), y = f(−x);"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "posługuje się wzorem i wykresem funkcji logarytmicznej oraz stosuje jej własności;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "stosuje definicje funkcji sinus, cosinus, tangens dowolnego kąta o mierze wyrażonej w stopniach lub radianach, zamienia stopnie na radiany i odwrotnie;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "posługuje się wykresami i własnościami, w tym okresowością, funkcji trygonometrycznych sinus, cosinus i tangens, stosuje wzory redukcyjne, rozwiązuje równania trygonometryczne;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "posługuje się wzorami na sinus, cosinus oraz tangens sumy i różnicy kątów, w tym na funkcje trygonometryczne kąta podwojonego;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "oblicza granice funkcji, w tym granice jednostronne;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "korzysta z interpretacji geometrycznej i fizycznej pochodnej, oblicza pochodną funkcji potęgowej o wykładniku rzeczywistym oraz oblicza pochodne funkcji, korzystając z twierdzeń o pochodnej sumy, różnicy, iloczynu, ilorazu i funkcji złożonej;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "stosuje pochodną do wyznaczania równania stycznej do wykresu funkcji w punkcie, badania monotoniczności funkcji i rozwiązywania zadań optymalizacyjnych."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Geometria i trygonometria",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "stosuje twierdzenie Talesa i twierdzenie do niego odwrotne;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "stosuje twierdzenie o środkowych w trójkącie oraz twierdzenie o dwusiecznej kąta wewnętrznego w trójkącie;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "stosuje twierdzenie sinusów oraz twierdzenie cosinusów, stosuje twierdzenie odwrotne do twierdzenia Pitagorasa;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "stosuje własności czworokątów wpisanych w okrąg i opisanych na okręgu;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "stosuje funkcje trygonometryczne do wyznaczania miar kątów, długości odcinków, pól figur płaskich i objętości brył, w tym korzystając z kalkulatora;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "na płaszczyźnie kartezjańskiej stosuje równanie ogólne prostej, w tym: wyznacza odległość punktu od prostej, rozpoznaje wzajemne położenie dwóch prostych, wyznacza równanie prostej równoległej lub prostopadłej do danej prostej;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "stosuje równanie okręgu w postaci kanonicznej, w tym na płaszczyźnie kartezjańskiej ustala wzajemne położenie prostej i okręgu oraz dwóch okręgów na podstawie ich równań, a także znajduje ich punkty wspólne (jeśli istnieją);"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "posługuje się wektorami, w szczególności wyznacza współrzędne wektora, oblicza jego długość, dodaje wektory oraz mnoży wektor przez liczbę, działania te wykonuje zarówno analitycznie, jak i geometrycznie;"
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "wyznacza nieskomplikowane przekroje graniastosłupów prostych i ostrosłupów prawidłowych oraz oblicza ich pola, także z wykorzystaniem trygonometrii."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rachunek prawdopodobieństwa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "oblicza prawdopodobieństwo warunkowe, rozpoznaje i interpretuje zależności między dwoma zdarzeniami, w tym ustala, czy dwa zdarzenia są niezależne;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "oblicza prawdopodobieństwa zdarzeń, korzystając z twierdzenia o prawdopodobieństwie całkowitym oraz z reguły Bayesa."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Myślenie matematyczne w zróżnicowanych kontekstach",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "przeprowadza wieloetapowe rozumowania, w tym dowody matematyczne, używając precyzyjnego języka matematycznego i dbając o poprawność każdego kroku;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "formułuje i rozwiązuje problemy matematyczne osadzone w kontekście praktycznym lub teoretycznym, dobiera model, analizuje jego ograniczenia i ocenia adekwatność rozwiązania;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wykorzystuje narzędzia cyfrowe do stawiania i weryfikowania hipotez, poszukiwania prawidłowości i kontrprzykładów oraz eksploracji zagadnień matematycznych."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z matematyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym, począwszy od klasy drugiej, uczeń realizuje, oprócz doświadczeń edukacyjnych przewidzianych dla zakresu podstawowego, co najmniej jedno doświadczenie edukacyjne z poniższej listy. Każde z doświadczeń może być realizowane wielokrotnie, w różnych działach, w różnych latach nauki w liceum ogólnokształcącym lub technikum.\nUczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie wyszukuje w literaturze popularnonaukowej, prasie naukowej lub w internecie przykłady stosowania matematyki w naukach ścisłych i przyrodniczych, medycznych, inżynieryjno-technicznych, społecznych, humanistycznych lub w dziedzinie sztuki, analizuje sposób wykorzystania pojęć i metod matematycznych, ocenia poprawność wnioskowania, wyniki pracy prezentuje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "korzystając z narzędzi cyfrowych, indywidualnie lub w grupie, modeluje wybrany proces lub zjawisko rzeczywiste (np. przyrost populacji, spłatę kredytu, optymalizację trasy), dobiera model matematyczny, analizuje jego ograniczenia, wyniki pracy prezentuje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "bierze udział (stacjonarnie lub online) w wykładzie popularnonaukowym dotyczącym matematyki, a następnie indywidualnie lub w grupie pogłębia wybrane zagadnienie z wykładu, przedstawia swoje refleksje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie formułuje hipotezę matematyczną dotyczącą dostrzeżonej prawidłowości lub analogii, podejmuje próbę uzasadnienia lub obalenia (np. kontrprzykładem) hipotezy, wyniki pracy prezentuje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "indywidualnie lub w grupie analizuje historyczny błąd matematyczny, fałszywą hipotezę lub długo nierozwiązany problem – odtwarza kontekst historyczny wybranego przez siebie zagadnienia, wyjaśnia źródła trudności lub błędnych intuicji, formułuje wnioski dotyczące natury matematyki, rozwoju wiedzy matematycznej i procesu poznania matematycznego, wyniki pracy prezentuje w formie ustalonej z nauczycielem."
+        }
+      ]
+    }
+  ],
+  "conditions": "Ucznia liceum ogólnokształcącego i technikum obowiązują wiadomości i umiejętności ze szkoły podstawowej, przypominane i pogłębiane przy okazji nowych zagadnień. Zakres rozszerzony obejmuje także realizację celów i treści zakresu podstawowego. Nauczanie, zwłaszcza w roku bazowym, powinno pozwalać uczniowi odkrywać jego indywidualny sens i wartość uczenia się matematyki.\nNależy równolegle rozwijać rozumienie instrumentalne i relacyjne matematyki. Stosując wzór, uczeń powinien także rozumieć, jakie zależności ten wzór opisuje i w jakich sytuacjach może być użyty. Na przykład stosowanie wzoru na n-ty wyraz ciągu arytmetycznego obejmuje obliczanie n-tego wyrazu ciągu, ale też, przy odpowiednich danych, wyznaczanie pierwszego wyrazu lub różnicy ciągu.\nNależy zachować równowagę między ćwiczeniem sprawności rachunkowej a rozwijaniem rozumienia pojęć i strategii rozwiązywania zadań.\nBłąd należy traktować jako element procesu uczenia się i okazję do pogłębienia rozumienia.\nOgraniczenie stopnia trudności pewnych zagadnień (np. podstaw logarytmów, stopnia wielomianów, postaci równań wymiernych) służy temu, aby uczeń rozwijał rozumienie metod, a nie wykonywał nadmiernie złożone rachunki. Przekształcenia algebraiczne powinny rozwijać u uczniów zmysł struktury, tj. zdolność dostrzegania wewnętrznej organizacji wyrażeń algebraicznych.\nUmieszczenie zagadnienia w danym dziale wskazuje proponowane akcenty dydaktyczne. Elementy statystyki i kombinatoryki powinny być realizowane jako narzędzia porządkowania, zliczania, opisywania i interpretowania informacji liczbowych. W kombinatoryce należy akcentować sensowność strategii zliczania, a nie nazwy stosowanych narzędzi czy wzory.\nRównania i nierówności z wartością bezwzględną w zakresie podstawowym należy rozwiązywać przede wszystkim na podstawie geometrycznej interpretacji wartości bezwzględnej na osi liczbowej. Ciągi w zakresie podstawowym należy traktować jako narzędzie do opisywania zależności liczbowych, a ciąg jako funkcję wystarczy przedstawiać w zakresie rozszerzonym.\nWymagania odwołujące się do płaszczyzny kartezjańskiej lub metod analitycznych dotyczą geometrii analitycznej, pozostałe wymagania geometryczne należy realizować w zakresie geometrii syntetycznej. Trygonometrię w zakresie podstawowym należy rozumieć jako narzędzie geometrii, a język funkcji trygonometrycznych rozwijać w zakresie rozszerzonym. Funkcję należy rozumieć przede wszystkim jako zależność jednej wielkości od drugiej.\nWarto pozwolić uczniom na wybór reprezentacji i metod rozwiązywania zadań. Obok metody równań równoważnych można stosować metodę analizy starożytnych. Uczeń powinien posługiwać się różnymi postaciami wzoru funkcji kwadratowej, nie należy narzucać jednej z nich jako podstawowej. Uczeń powinien umieć rozwiązywać układy równań liniowych algebraicznie (dowolną metodą), a ich interpretację geometryczną warto omawiać wtedy, gdy jest ona wykorzystywana. Uczniowie powinni wiedzieć, że uprawnioną metodą dowodzenia jest równoważne przekształcanie tezy.\nUczniowie powinni posługiwać się powszechnie przyjętymi oznaczeniami zbiorów liczbowych. W zakresie rozszerzonym zaleca się, aby uczniowie używali oznaczenia Σ na sumę. W klasach, w których jest to wskazane ze względu na korelację międzyprzedmiotową, warto wspomnieć o funkcjach e^{x} oraz ln x.\nMyślenie matematyczne w zróżnicowanych kontekstach jest realizowane w ramach wszystkich pozostałych działów, także w roku bazowym. Obejmuje stosowanie wiedzy i umiejętności matematycznych do przeprowadzania rozumowań i rozwiązywania problemów praktycznych, a także świadome wykorzystywanie narzędzi cyfrowych podczas uczenia się matematyki.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Matematyka stanowi spójny obszar systematycznego kształcenia, rozwijający zarówno sprawność operacyjną, jak i rozumienie pojęć oraz własności matematycznych. Przedmiot ten dostarcza narzędzi opisu, analizy i interpretacji rzeczywistości oraz rozwija kompetencje poznawcze, w szczególności zdolność rozumowania, argumentowania i wnioskowania. Nauczanie przedmiotu w liceum ogólnokształcącym i technikum opiera się na spiralnej organizacji treści i zachowaniu równowagi między rozumieniem instrumentalnym a rozumieniem relacyjnym matematyki.\nZakres podstawowy i rozszerzony różnią się nie tylko poziomem trudności, lecz przede wszystkim celami kształcenia. Zakres podstawowy rozwija funkcjonalne kompetencje matematyczne, umiejętność operowania podstawowymi pojęciami i metodami matematycznymi oraz wspiera ogólne rozumowanie i argumentowanie. Zakres rozszerzony to ścieżka pogłębionej pracy matematycznej, która koncentruje się na rozumieniu pojęć i struktur matematycznych, formalizacji języka wypowiedzi i zapisu oraz na rozwijaniu umiejętności dowodzenia twierdzeń, a także stanowi przygotowanie do dalszego kształcenia akademickiego. W technikum nauczanie matematyki jest w miarę możliwości powiązane z profilem kształcenia i uwzględnia zastosowania właściwe dla zawodów, które uczniowie będą wykonywać w przyszłości. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Ręcznie poprawiono wg obrazu strony PDF: III 1)."
+  }
+}

@@ -1,0 +1,928 @@
+{
+  "versionId": "pp2025",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "edukacja-zdrowotna",
+  "subjectName": "Edukacja zdrowotna",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Głównym celem podstawy programowej w zakresie przedmiotu edukacja zdrowotna jest kształtowanie kompetencji uczniów w zakresie całożyciowej dbałości o zdrowie oraz budowanie potencjału zdrowotnego własnego i otoczenia w zgodzie z aktualnymi wyzwaniami epidemicznymi oraz sytuacją geopolityczną.\nEdukacja zdrowotna to wieloetapowy, wielopłaszczyznowy i interdyscyplinarny proces prowadzący do budowania alfabetyzmu zdrowotnego (ang. health literacy), czyli wiedzy, umiejętności i kompetencji społecznych pozwalających na trafne rozpoznanie potrzeb zdrowotnych własnych i otoczenia oraz podejmowanie odpowiednich działań profilaktycznych czy naprawczych. Aby ten proces mógł być skuteczny i spełniał swoją prewencyjną funkcję, istotne jest, żeby odpowiednie dla danej grupy wiekowej treści pojawiały się przed wystąpieniem sytuacji, w której będą potrzebne. W szczególności odnosi się to do zachowań ryzykownych. Uczeń powinien zdobyć odpowiednią wiedzę i umiejętności, zanim pojawi się potrzeba skorzystania z nich.\nWymagania ogólne podstawy programowej w zakresie przedmiotu edukacja zdrowotna obejmują rozumienie powiązań między różnymi aspektami zdrowia i czynnikami na nie wpływającymi, zainteresowanie zdrowiem własnym i otoczenia oraz zaangażowanie w zdrowy styl życia.\nZgodnie z założeniami podstawy programowej w zakresie przedmiotu edukacja zdrowotna – zdrowie jest wartością, o którą należy dbać w wymiarze fizycznym, psychicznym, seksualnym, społecznym i środowiskowym na wszystkich etapach życia.\nPrzedmiot edukacja zdrowotna ma charakter interdyscyplinarny, integrując elementy nauk medycznych i nauk o zdrowiu oraz nauk społecznych, humanistycznych, przyrodniczych i ścisłych.",
+  "source": {
+    "sourceId": "sp-dzu-2025-378",
+    "act": "Dz.U. 2025 poz. 378 (część „Warunki i sposób realizacji” – tabela powiązań w brzmieniu Dz.U. 2025 poz. 1052)",
+    "textPath": "knowledge/text/sp/pp2025/D20250378.txt",
+    "pages": "2–19"
+  },
+  "generalGoals": [
+    {
+      "code": "C1",
+      "title": "Cel – podejmowanie działań wspierających zdrowie we wszystkich jego wymiarach na wszystkich etapach życia.",
+      "text": "Cel – podejmowanie działań wspierających zdrowie we wszystkich jego wymiarach na wszystkich etapach życia. Uczeń jest gotowy do podejmowania działań dotyczących sposobów zachowania, dbania i poprawy zdrowia we wszystkich jego wymiarach (tj. fizycznym, psychicznym, społecznym, seksualnym i środowiskowym) oraz do dbałości o bezpieczeństwo zdrowotne własne i innych osób."
+    },
+    {
+      "code": "C2",
+      "title": "Cel – rozumienie i akceptacja przemian oraz procesów zachodzących w ludzkim ciele na wszystkich etapach życia.",
+      "text": "Cel – rozumienie i akceptacja przemian oraz procesów zachodzących w ludzkim ciele na wszystkich etapach życia. Uczeń zna i rozumie proste pojęcia z zakresu zdrowia oraz zależności wybranych zjawisk i procesów zachodzących w ciele człowieka, w tym chorób i niepełnosprawności. Uczeń jest gotowy do akceptowania zmian zachodzących w ciele człowieka."
+    },
+    {
+      "code": "C3",
+      "title": "Cel – odpowiedzialne pełnienie ról społecznych i budowanie relacji opartych na wartości zdrowia, godności, szacunku i tolerancji na wszystkich etapach życia.",
+      "text": "Cel – odpowiedzialne pełnienie ról społecznych i budowanie relacji opartych na wartości zdrowia, godności, szacunku i tolerancji na wszystkich etapach życia. Uczeń zna i rozumie zasady funkcjonowania w różnych grupach społecznych oraz podstawowe obowiązki człowieka wobec rodziny i społeczności lokalnej oraz środowiska. W swoim postępowaniu przejawia akceptację i szacunek wobec siebie i innych osób. Dostrzega potrzeby innych osób i reaguje na nie."
+    },
+    {
+      "code": "C4",
+      "title": "Cel – monitorowanie własnego stanu zdrowia we wszystkich jego wymiarach na wszystkich etapach życia.",
+      "text": "Cel – monitorowanie własnego stanu zdrowia we wszystkich jego wymiarach na wszystkich etapach życia. Uczeń potrafi obserwować swój stan zdrowia w różnych sytuacjach, w tym z wykorzystaniem technologii informacyjno-komunikacyjnych. Potrafi odbierać ze zrozumieniem komunikaty dotyczące swojego stanu zdrowia. Rozumie konsekwencje braku dbania o zdrowie."
+    },
+    {
+      "code": "C5",
+      "title": "Cel – rozumienie czynników wpływających na zdrowie we wszystkich jego wymiarach.",
+      "text": "Cel – rozumienie czynników wpływających na zdrowie we wszystkich jego wymiarach. Uczeń potrafi dostrzegać czynniki pozytywnie i negatywnie wpływające na zdrowie we wszystkich jego wymiarach (tj. fizycznym, psychicznym, społecznym, seksualnym i środowiskowym)."
+    },
+    {
+      "code": "U1",
+      "title": "Umiejętność – realizowanie działań wpływających na utrzymanie, poprawę i ochronę zdrowia.",
+      "text": "Umiejętność – realizowanie działań wpływających na utrzymanie, poprawę i ochronę zdrowia."
+    },
+    {
+      "code": "U2",
+      "title": "Umiejętność – rozpoznawanie sytuacji zagrażających życiu i zdrowiu, w tym zagrożeń wynikających z degradacji środowiska naturalnego i zmiany klimatu, i reagowanie na nie.",
+      "text": "Umiejętność – rozpoznawanie sytuacji zagrażających życiu i zdrowiu, w tym zagrożeń wynikających z degradacji środowiska naturalnego i zmiany klimatu, i reagowanie na nie."
+    },
+    {
+      "code": "U3",
+      "title": "Umiejętność – budowanie pozytywnego wizerunku siebie i innych osób oraz podtrzymywanie zdrowych relacji interpersonalnych (w rodzinie i otoczeniu) i kształtowanie postawy szacunku wobec środowiska naturalnego.",
+      "text": "Umiejętność – budowanie pozytywnego wizerunku siebie i innych osób oraz podtrzymywanie zdrowych relacji interpersonalnych (w rodzinie i otoczeniu) i kształtowanie postawy szacunku wobec środowiska naturalnego."
+    },
+    {
+      "code": "U4",
+      "title": "Umiejętność – promowanie w swoim otoczeniu postaw opartych na zdrowym stylu życia.",
+      "text": "Umiejętność – promowanie w swoim otoczeniu postaw opartych na zdrowym stylu życia."
+    },
+    {
+      "code": "U5",
+      "title": "Umiejętność – monitorowanie aktualnego stanu zdrowia we wszystkich jego wymiarach.",
+      "text": "Umiejętność – monitorowanie aktualnego stanu zdrowia we wszystkich jego wymiarach."
+    },
+    {
+      "code": "U6",
+      "title": "Umiejętność – poszukiwanie, weryfikowanie i analizowanie informacji w zakresie własnego zdrowia i czynników na nie wpływających.",
+      "text": "Umiejętność – poszukiwanie, weryfikowanie i analizowanie informacji w zakresie własnego zdrowia i czynników na nie wpływających."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.I",
+      "title": "Wartości i postawy",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.I.1",
+          "label": "1)",
+          "text": "traktuje zdrowie jako wartość na różnych etapach życia człowieka i klasyfikuje je w osobistej hierarchii wartości;"
+        },
+        {
+          "code": "kl4-6.I.2",
+          "label": "2)",
+          "text": "traktuje zdrowie jako zasób człowieka, o który należy się troszczyć i który należy rozwijać – w wymiarze indywidualnym, społecznym i środowiskowym;"
+        },
+        {
+          "code": "kl4-6.I.3",
+          "label": "3)",
+          "text": "rozumie, na czym polega postawa troski i odpowiedzialności za własne zdrowie;"
+        },
+        {
+          "code": "kl4-6.I.4",
+          "label": "4)",
+          "text": "okazuje szacunek sobie i rozwija poczucie własnej wartości; okazuje szacunek i empatię w relacjach międzyludzkich i jest gotów przyjąć perspektywę drugiego człowieka oraz troszczyć się o świat przyrody, dostrzegając perspektywę przyszłych pokoleń;"
+        },
+        {
+          "code": "kl4-6.I.5",
+          "label": "5)",
+          "text": "prezentuje postawę optymizmu życiowego, który sprzyja zdrowiu i harmonii z otaczającym środowiskiem."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.II",
+      "title": "Zdrowie fizyczne",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.II.1",
+          "label": "1)",
+          "text": "omawia pojęcie zdrowia i zdrowego stylu życia; wymienia wiarygodne i rzetelne źródła informacji o zdrowiu i zdrowym stylu życia;"
+        },
+        {
+          "code": "kl4-6.II.2",
+          "label": "2)",
+          "text": "wykonuje czynności higieniczne (tj. mycie zębów, mycie rąk, mycie twarzy, mycie ciała, mycie włosów, dba o czystość bielizny i odzieży); korzysta z podstawowych środków higienicznych i pielęgnacyjnych; omawia znaczenie higieny osobistej dla utrzymania zdrowia;"
+        },
+        {
+          "code": "kl4-6.II.3",
+          "label": "3)",
+          "text": "wyjaśnia, czym jest nadwaga i otyłość, oraz omawia, na czym polega ich profilaktyka;"
+        },
+        {
+          "code": "kl4-6.II.4",
+          "label": "4)",
+          "text": "wyjaśnia, czym są badania profilaktyczne i badania przesiewowe oraz w jakich grupach i kiedy powinny być wykonywane; omawia pojęcie grupy ryzyka;"
+        },
+        {
+          "code": "kl4-6.II.5",
+          "label": "5)",
+          "text": "wymienia objawy, które mogą świadczyć o chorobie, w tym: zmiany skórne, bóle brzucha, klatki piersiowej, głowy, wymioty, krew w stolcu;"
+        },
+        {
+          "code": "kl4-6.II.6",
+          "label": "6)",
+          "text": "mierzy temperaturę ciała przy użyciu różnych termometrów; wyjaśnia, czym jest gorączka, kiedy jest groźna, a kiedy nie trzeba jej obniżać;"
+        },
+        {
+          "code": "kl4-6.II.7",
+          "label": "7)",
+          "text": "wyjaśnia, czym są szczepienia; wyjaśnia, dlaczego warto się szczepić;"
+        },
+        {
+          "code": "kl4-6.II.8",
+          "label": "8)",
+          "text": "wymienia zasady przygotowania się do wizyty lekarskiej, w tym do wizyty stomatologicznej, oraz zasady higieny osobistej; przygotowuje odpowiedzi na pytania standardowo zadawane przez lekarza;"
+        },
+        {
+          "code": "kl4-6.II.9",
+          "label": "9)",
+          "text": "postępuje w stanach zagrożenia życia i zdrowia zgodnie z zasadami udzielania pierwszej pomocy; wymienia sytuacje, w których należy wezwać zespół ratownictwa medycznego (karetkę pogotowia)."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.III",
+      "title": "Aktywność fizyczna",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.III.1",
+          "label": "1)",
+          "text": "systematycznie uczestniczy w różnorodnych formach aktywności fizycznej, szczególnie na świeżym powietrzu; dobiera strój do panujących warunków atmosferycznych; stosuje zasady bezpieczeństwa podczas aktywności fizycznej; wymienia korzyści zdrowotne wynikające z aktywności fizycznej, w tym w profilaktyce nadwagi i otyłości;"
+        },
+        {
+          "code": "kl4-6.III.2",
+          "label": "2)",
+          "text": "promuje aktywność fizyczną w grupach rówieśniczych i rodzinie; dąży do zalecanego poziomu aktywności fizycznej (np. wspomagając się technologiami informacyjno-komunikacyjnymi);"
+        },
+        {
+          "code": "kl4-6.III.3",
+          "label": "3)",
+          "text": "znajduje miejsca, obiekty i wydarzenia w najbliższej okolicy, które można wykorzystać do podejmowania aktywności fizycznej w sposób bezpieczny i zgodny z jego zainteresowaniami;"
+        },
+        {
+          "code": "kl4-6.III.4",
+          "label": "4)",
+          "text": "ogranicza czas spędzany w pozycji siedzącej lub leżącej w ciągu dnia przez aktywne przerwy (np. ćwiczenia rozciągające, ćwiczenia oporowe, ćwiczenia oddechowe, ćwiczenia wzroku); wymienia negatywne skutki zdrowotne wynikające z prowadzenia sedentarnego stylu życia (bezczynności ruchowej);"
+        },
+        {
+          "code": "kl4-6.III.5",
+          "label": "5)",
+          "text": "systematycznie wykonuje ćwiczenia relaksacyjne, w tym ćwiczenia oddechowe; rozumie znaczenie ćwiczeń fizycznych dla obniżenia stresu;"
+        },
+        {
+          "code": "kl4-6.III.6",
+          "label": "6)",
+          "text": "przyjmuje prawidłową pozycję ciała podczas codziennych aktywności; regularnie wykonuje ćwiczenia ukierunkowane na kształtowanie prawidłowej postawy;"
+        },
+        {
+          "code": "kl4-6.III.7",
+          "label": "7)",
+          "text": "praktykuje techniki relaksacji przed zaśnięciem i stosuje zasady higieny snu; wyjaśnia znaczenie snu dla zdrowia fizycznego i psychicznego; określa zalecaną długość snu dla osób w jego wieku; opisuje kluczowe czynniki wpływające na jakość snu, ze szczególnym uwzględnieniem negatywnego wpływu korzystania z urządzeń elektronicznych przed zaśnięciem."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IV",
+      "title": "Odżywianie",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IV.1",
+          "label": "1)",
+          "text": "stosuje się do zaleceń zgodnych z talerzem zdrowego żywienia, ze szczególnym uwzględnieniem regularnego spożywania posiłków, w tym dużej ilości warzyw i owoców; dostosowuje wielkość porcji do swoich potrzeb; unika żywności niekorzystnej dla zdrowia (np. fast foodów, słodyczy);"
+        },
+        {
+          "code": "kl4-6.IV.2",
+          "label": "2)",
+          "text": "stosuje zasady zdrowego nawadniania; unika słodzonych napojów;"
+        },
+        {
+          "code": "kl4-6.IV.3",
+          "label": "3)",
+          "text": "samodzielnie przygotowuje proste, zdrowe posiłki oraz zdrowe przekąski; wybiera produkty bogate w podstawowe składniki odżywcze;"
+        },
+        {
+          "code": "kl4-6.IV.4",
+          "label": "4)",
+          "text": "uprawia rośliny jadalne w celu przygotowania zdrowych posiłków; wskazuje produkty pochodzenia roślinnego korzystne dla zdrowia;"
+        },
+        {
+          "code": "kl4-6.IV.5",
+          "label": "5)",
+          "text": "rozpoznaje oznakowania na etykietach produktów spożywczych, w tym informacje o wartości odżywczej i alergenach, a także wyjaśnia ich znaczenie oraz zastosowanie w wyborze produktów; korzysta z wiarygodnych aplikacji mobilnych do analizy składu produktów;"
+        },
+        {
+          "code": "kl4-6.IV.6",
+          "label": "6)",
+          "text": "ocenia świeżość produktów spożywczych; rozpoznaje oznaki psucia się żywności; stosuje podstawowe metody przechowywania żywności; szacuje zapotrzebowanie na produkty spożywcze, aby unikać ich marnotrawienia."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.V",
+      "title": "Zdrowie psychiczne",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.V.1",
+          "label": "1)",
+          "text": "omawia pojęcie zdrowia psychicznego, czynniki je chroniące oraz te, które zwiększają ryzyko występowania zaburzeń psychicznych;"
+        },
+        {
+          "code": "kl4-6.V.2",
+          "label": "2)",
+          "text": "rozpoznaje i nazywa emocje u siebie i innych osób; omawia i stosuje konstruktywne sposoby radzenia sobie z emocjami, m.in. techniki uważności; omawia zasady pierwszej pomocy emocjonalnej;"
+        },
+        {
+          "code": "kl4-6.V.3",
+          "label": "3)",
+          "text": "omawia pojęcie stresu; wyjaśnia wpływ stresu na ciało, myśli, emocje, zdolności poznawcze; stosuje konstruktywne sposoby radzenia sobie ze stresem;"
+        },
+        {
+          "code": "kl4-6.V.4",
+          "label": "4)",
+          "text": "omawia pojęcie pozytywnej samooceny i pozytywnego obrazu siebie, a także wymienia sposoby ich budowania w swoim życiu;"
+        },
+        {
+          "code": "kl4-6.V.5",
+          "label": "5)",
+          "text": "omawia pojęcie postawy asertywnej; adekwatnie do sytuacji korzysta z asertywności; odróżnia, czym jest postawa asertywna, a czym agresywna i uległa;"
+        },
+        {
+          "code": "kl4-6.V.6",
+          "label": "6)",
+          "text": "omawia pojęcie przemocy; wymienia przykłady zachowań przemocowych, w tym przemoc fizyczną, psychiczną, rówieśniczą i cyberprzemoc; omawia sposoby reagowania na przemoc i wskazuje miejsca, w których można szukać pomocy, będąc osobą doświadczającą przemocy lub jej świadkiem;"
+        },
+        {
+          "code": "kl4-6.V.7",
+          "label": "7)",
+          "text": "omawia pojęcie zachowań autoagresywnych; wymienia konsekwencje zdrowotne związane z zachowaniami autoagresywnymi; wskazuje miejsca, w których można szukać pomocy;"
+        },
+        {
+          "code": "kl4-6.V.8",
+          "label": "8)",
+          "text": "omawia zagadnienie komunikacji werbalnej i niewerbalnej oraz ich znaczenie w relacjach interpersonalnych, w tym rówieśniczych, rodzinnych i innych; rozwija umiejętności komunikacyjne;"
+        },
+        {
+          "code": "kl4-6.V.9",
+          "label": "9)",
+          "text": "wskazuje miejsca uzyskania pomocy psychologicznej, psychoterapeutycznej i psychiatrycznej dla dzieci i młodzieży, w tym telefony zaufania; omawia sytuacje wymagające reakcji osób dorosłych;"
+        },
+        {
+          "code": "kl4-6.V.10",
+          "label": "10)",
+          "text": "omawia potrzeby osób z zaburzeniami neurorozwojowymi, w tym z zaburzeniem ze spektrum autyzmu, ADHD, rozwojowymi zaburzeniami uczenia się, zaburzeniem rozwoju intelektualnego, oraz potrzeby osób z niepełnosprawnościami fizycznymi."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VI",
+      "title": "Zdrowie społeczne",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VI.1",
+          "label": "1)",
+          "text": "wyjaśnia pojęcia: koleżeństwo, przyjaźń, zauroczenie, zakochanie, miłość, a także rozpoznaje niewłaściwe zachowania w tych relacjach;"
+        },
+        {
+          "code": "kl4-6.VI.2",
+          "label": "2)",
+          "text": "wymienia i omawia funkcje rodziny; opisuje przejawy jej prawidłowego funkcjonowania; omawia wartość rodziny w życiu osobistym człowieka;"
+        },
+        {
+          "code": "kl4-6.VI.3",
+          "label": "3)",
+          "text": "omawia czynniki wpływające na atmosferę w rodzinie, zna prawa i obowiązki dziecka oraz rodziców;"
+        },
+        {
+          "code": "kl4-6.VI.4",
+          "label": "4)",
+          "text": "omawia sposoby dbania o więzi rodzinne (relacje z matką, ojcem, rodzeństwem, dziadkami i dalszą rodziną);"
+        },
+        {
+          "code": "kl4-6.VI.5",
+          "label": "5)",
+          "text": "opisuje zmiany mogące występować w rodzinach, w tym separację, rozwód, wejście rodziców w nowe związki, adopcję, rodzicielstwo zastępcze, pojawienie się rodzeństwa, chorobę i śmierć, a także wymienia sposoby radzenia sobie w takich sytuacjach."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VII",
+      "title": "Dojrzewanie",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VII.1",
+          "label": "1)",
+          "text": "opisuje fizyczne, psychiczne, emocjonalne oraz społeczne zmiany występujące w okresie dojrzewania; omawia zmiany zachodzące w mózgu podczas dojrzewania oraz wpływ tych zmian na zachowanie nastolatków; wyjaśnia różnice między dojrzewaniem fizycznym a dojrzałością psychiczną;"
+        },
+        {
+          "code": "kl4-6.VII.2",
+          "label": "2)",
+          "text": "identyfikuje zmiany dotyczące dojrzewania należące do normy medycznej, w tym różne tempo wzrostu, zmianę sylwetki, ginekomastię, nocne polucje, mutację, wzmożone pocenie się, zmianę zapachu, mimowolne erekcje, owłosienie, wzrost piersi, pojawienie się miesiączki, trądzik, a także odbiegające od normy medycznej, w tym przedwczesne lub opóźnione dojrzewanie, stulejkę, nieprawidłową wydzielinę z pochwy, nieprawidłowości związane z miesiączkowaniem;"
+        },
+        {
+          "code": "kl4-6.VII.3",
+          "label": "3)",
+          "text": "wymienia i stosuje zasady higieny osobistej związanej ze zmianami okresu dojrzewania, higieny skóry twarzy, higieny całego ciała, w tym narządów płciowych; wymienia zasady użycia podpasek i tamponów;"
+        },
+        {
+          "code": "kl4-6.VII.4",
+          "label": "4)",
+          "text": "omawia etapy cyklu miesiączkowego i jego wpływ na codzienne funkcjonowanie i samopoczucie."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.VIII",
+      "title": "Zdrowie seksualne",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.VIII.1",
+          "label": "1)",
+          "text": "charakteryzuje pojęcia: zdrowie seksualne, seksualność i omawia ich rolę w życiu człowieka;"
+        },
+        {
+          "code": "kl4-6.VIII.2",
+          "label": "2)",
+          "text": "omawia budowę i podstawowe funkcje narządów płciowych wewnętrznych i zewnętrznych;"
+        },
+        {
+          "code": "kl4-6.VIII.3",
+          "label": "3)",
+          "text": "wyjaśnia proces zapłodnienia; wymienia najważniejsze fakty dotyczące przebiegu ciąży, porodu oraz opieki nad noworodkiem;"
+        },
+        {
+          "code": "kl4-6.VIII.4",
+          "label": "4)",
+          "text": "omawia zagadnienie autonomii cielesnej oraz to, w jaki sposób asertywnie o nią dbać; wymienia rodzaje zachowań dorosłego lub rówieśnika, które są przekroczeniem granic intymnych; wyszukuje przepisy prawne dotyczące ochrony seksualności osób poniżej 15 roku życia, w tym art. 200 i art. 202 ustawy z dnia 6 czerwca 1997 r. – Kodeks karny (Dz. U. z 2024 r. poz. 17, 1228, 1907 i 1965); omawia możliwości uzyskania pomocy w sytuacji zagrożenia;"
+        },
+        {
+          "code": "kl4-6.VIII.5",
+          "label": "5)",
+          "text": "wymienia stereotypy płciowe oraz wyjaśnia ich wpływ na funkcjonowanie człowieka."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.IX",
+      "title": "Zdrowie środowiskowe",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.IX.1",
+          "label": "1)",
+          "text": "omawia wpływ jakości środowiska naturalnego na zdrowie człowieka, w tym zanieczyszczenia powietrza i wód, zmniejszenie ilości terenów zielonych, zmiany klimatu; wyjaśnia, jak wzrost średniej globalnej temperatury wpływa na zdrowie i warunki życia człowieka;"
+        },
+        {
+          "code": "kl4-6.IX.2",
+          "label": "2)",
+          "text": "sprawdza aktualny stan zanieczyszczenia powietrza przy użyciu technologii informacyjno-komunikacyjnych (np. specjalistycznych aplikacji mobilnych) oraz podaje przykłady ograniczania jego poziomu w swoim otoczeniu;"
+        },
+        {
+          "code": "kl4-6.IX.3",
+          "label": "3)",
+          "text": "wyjaśnia, dlaczego kontakt z naturą jest istotny dla zdrowia; wyjaśnia, czym jest odpowiedzialność za zwierzęta domowe, jak również za dziką przyrodę i ekosystemy;"
+        },
+        {
+          "code": "kl4-6.IX.4",
+          "label": "4)",
+          "text": "sprawdza natężenie hałasu przy użyciu technologii informacyjno-komunikacyjnych (np. specjalistycznych aplikacji mobilnych) oraz podaje przykłady ograniczania jego poziomu w swoim otoczeniu; wyjaśnia zasady profilaktyki niedosłuchu;"
+        },
+        {
+          "code": "kl4-6.IX.5",
+          "label": "5)",
+          "text": "podejmuje działania proekologiczne, aby poprawić stan środowiska naturalnego i własne zdrowie."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.X",
+      "title": "Internet i profilaktyka uzależnień",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.X.1",
+          "label": "1)",
+          "text": "przestrzega zasad higieny cyfrowej; omawia definicje zjawiska: niebieskiego światła, szyi SMS-owej, krótkowzroczności w kontekście nadużywania urządzeń ekranowych; omawia różnice między relacjami międzyludzkimi bez użycia oraz z użyciem technologii i urządzeń elektronicznych;"
+        },
+        {
+          "code": "kl4-6.X.2",
+          "label": "2)",
+          "text": "omawia zagrożenia wynikające z niewłaściwego używania technologii informacyjno-komunikacyjnych, w tym cyberprzemoc, hejt, mowę nienawiści, kreowanie cyberrzeczywistości, zjawisko patostreamingu, uzależnienie od Internetu i gier komputerowych oraz niebezpieczne kontakty w sieci, m.in. uwodzenie w sieci (grooming); omawia korzyści i zagrożenia związane ze sztuczną inteligencją oraz wirtualną rzeczywistością (VR);"
+        },
+        {
+          "code": "kl4-6.X.3",
+          "label": "3)",
+          "text": "omawia korzyści wynikające z przestrzegania „domowych zasad ekranowych”;"
+        },
+        {
+          "code": "kl4-6.X.4",
+          "label": "4)",
+          "text": "omawia zagrożenia związane z zażywaniem substancji psychoaktywnych, w tym alkoholu, wyrobów tytoniowych, napojów energetyzujących;"
+        },
+        {
+          "code": "kl4-6.X.5",
+          "label": "5)",
+          "text": "omawia sposoby reagowania w sytuacjach występowania zagrożeń związanych z korzystaniem z Internetu i zażywaniem substancji psychoaktywnych, w tym ze spożywaniem alkoholu, używaniem wyrobów tytoniowych, spożywaniem napojów energetyzujących, a także wymienia sposoby uzyskania pomocy specjalistycznej w tym zakresie;"
+        },
+        {
+          "code": "kl4-6.X.6",
+          "label": "6)",
+          "text": "formułuje argumenty dotyczące korzyści wynikających z niezażywania substancji psychoaktywnych, w tym niespożywania alkoholu, nieużywania wyrobów tytoniowych, niespożywania napojów energetyzujących."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.I",
+      "title": "Wartości i postawy",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.I.1",
+          "label": "1)",
+          "text": "rozumie, że godność człowieka stanowi fundamentalną wartość na wszystkich etapach jego życia;"
+        },
+        {
+          "code": "kl7-8.I.2",
+          "label": "2)",
+          "text": "potrafi w imię godności i ludzkiego szacunku akceptować człowieka bez względu na jego indywidualne cechy, choroby, niepełnosprawności;"
+        },
+        {
+          "code": "kl7-8.I.3",
+          "label": "3)",
+          "text": "rozumie, że zdrowie stanowi wartość nadrzędną w różnych kręgach kulturowych;"
+        },
+        {
+          "code": "kl7-8.I.4",
+          "label": "4)",
+          "text": "dba o poczucie własnej sprawczości w odniesieniu do zdrowia własnego i innych osób oraz stanu środowiska naturalnego i klimatu;"
+        },
+        {
+          "code": "kl7-8.I.5",
+          "label": "5)",
+          "text": "przyjmuje postawę prospołeczną w odniesieniu do zdrowia innych osób; rozumie ideę zachowań prozdrowotnych w kontekście zdrowia publicznego, w tym donacji krwi, szczepień ochronnych, badań profilaktycznych oraz unikania zażywania substancji psychoaktywnych; rozumie, na czym polega kultura wolontariatu i ma świadomość, że służy ona dobru innych osób, w tym działaniom na rzecz ochrony środowiska naturalnego."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.II",
+      "title": "Zdrowie fizyczne",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.II.1",
+          "label": "1)",
+          "text": "omawia czynniki, które wpływają pozytywnie i negatywnie na zdrowie i samopoczucie; wyjaśnia, w jaki sposób sam może wpływać na zdrowie;"
+        },
+        {
+          "code": "kl7-8.II.2",
+          "label": "2)",
+          "text": "wyjaśnia, czym są choroby zakaźne, jakie są drogi ich przenoszenia, w tym droga kropelkowa, płciowa, przez krew, przez kontakt, a także wyjaśnia, jak można ograniczyć ryzyko zakażenia; opisuje objawy najczęstszych chorób zakaźnych oraz wymienia, które z nich mogą być groźne; wymienia objawy sepsy; wyjaśnia, czym są antybiotyki, czym jest antybiotykoodporność i zagrożenia z niej wynikające;"
+        },
+        {
+          "code": "kl7-8.II.3",
+          "label": "3)",
+          "text": "stosuje zasady epidemiologicznej profilaktyki; wyjaśnia, czym są epidemie i pandemie oraz jak do nich dochodzi;"
+        },
+        {
+          "code": "kl7-8.II.4",
+          "label": "4)",
+          "text": "wyjaśnia znaczenie szczepień w przeszłości i obecnie; rozróżnia szczepienia obowiązkowe i zalecane; omawia, czym są ruchy antyszczepionkowe, czym jest dezinformacja o szczepieniach i jak ją rozpoznać;"
+        },
+        {
+          "code": "kl7-8.II.5",
+          "label": "5)",
+          "text": "opisuje podstawowe mierniki zdrowia fizycznego oraz ich wartości referencyjne dla swojego wieku, w tym wskaźnik masy ciała (BMI), ciśnienie tętnicze krwi, tętno, stężenie glukozy we krwi, profil lipidowy; za pomocą aparatu automatycznego mierzy tętno oraz ciśnienie tętnicze krwi w spoczynku i po wysiłku fizycznym, a także wyjaśnia znaczenie monitorowania tych parametrów przez całe życie;"
+        },
+        {
+          "code": "kl7-8.II.6",
+          "label": "6)",
+          "text": "identyfikuje przeszkody społeczne, techniczne i architektoniczne w życiu osób z niepełnosprawnością oraz podaje przykłady rozwiązań pozwalających na tworzenie przestrzeni przyjaznej osobom z niepełnosprawnością."
+        },
+        {
+          "code": "kl7-8.II.p1",
+          "label": null,
+          "text": "Wymagania fakultatywne (nauczyciel realizuje przynajmniej jedno z wymagań fakultatywnych). Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.p1.1",
+              "label": "1)",
+              "text": "wymienia choroby przenoszone przez zwierzęta na ludzi oraz sposoby ochrony przed nimi; opisuje, jak usunąć kleszcza;"
+            },
+            {
+              "code": "kl7-8.II.p1.2",
+              "label": "2)",
+              "text": "omawia najczęstsze choroby przewlekłe i cywilizacyjne (np. otyłość, nadciśnienie tętnicze, różne typy cukrzycy, zaburzenia lipidowe, choroby nerek, choroby wątroby, choroby serca, alergie, nowotwory, zaburzenia psychiczne, choroby otępienne); opisuje wyzwania osób żyjących z chorobami przewlekłymi; prezentuje postawę opartą na zrozumieniu problemów stojących przed osobami chorymi przewlekle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.III",
+      "title": "Aktywność fizyczna",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.III.1",
+          "label": "1)",
+          "text": "promuje aktywność fizyczną, inicjując, organizując i uczestnicząc w różnorodnych wydarzeniach, projektach i wyzwaniach, które zachęcają do aktywności fizycznej; angażuje społeczność szkolną i lokalną do wykonywania regularnych ćwiczeń; wyjaśnia korzyści zdrowotne wynikające z aktywności fizycznej w kontekście profilaktyki chorób;"
+        },
+        {
+          "code": "kl7-8.III.2",
+          "label": "2)",
+          "text": "planuje i monitoruje własną 24-godzinną aktywność, w tym aktywność fizyczną, wypoczynek i sen, także z wykorzystaniem technologii informacyjno-komunikacyjnych;"
+        },
+        {
+          "code": "kl7-8.III.3",
+          "label": "3)",
+          "text": "regularnie wykonuje ćwiczenia, które wspierają prawidłową postawę ciała oraz zapobiegają bólom pleców i dysfunkcjom mięśni dna miednicy;"
+        },
+        {
+          "code": "kl7-8.III.4",
+          "label": "4)",
+          "text": "zastępuje bezruch ruchem w codziennych czynnościach (np. wybiera schody zamiast windy) oraz systematycznie korzysta z aktywnego transportu (np. chodzenie pieszo, jazda na rowerze); uzasadnia znaczenie aktywnego stylu życia dla zdrowia fizycznego, psychicznego oraz środowiska naturalnego;"
+        },
+        {
+          "code": "kl7-8.III.5",
+          "label": "5)",
+          "text": "korzysta z różnych metod hartowania organizmu; wymienia różne metody i korzyści zdrowotne hartowania organizmu."
+        },
+        {
+          "code": "kl7-8.III.p1",
+          "label": null,
+          "text": "Wymagania fakultatywne (nauczyciel realizuje przynajmniej jedno z wymagań fakultatywnych). Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.III.p1.1",
+              "label": "1)",
+              "text": "formułuje argumenty na temat korzyści zdrowotnych wynikających z aktywności fizycznej w kontekście profilaktyki wybranych chorób niezakaźnych (np. otyłości, chorób sercowo-naczyniowych, cukrzycy typu 2, zaburzeń metabolicznych, niepłodności, zwyrodnienia stawów i osteoporozy, depresji i innych zaburzeń psychicznych); wyjaśnia krótko- oraz długoterminowe konsekwencje zdrowotne wynikające z braku aktywności fizycznej;"
+            },
+            {
+              "code": "kl7-8.III.p1.2",
+              "label": "2)",
+              "text": "formułuje argumenty na temat motywów uczestnictwa w aktywności fizycznej, a także omawia bariery i sposoby ich pokonywania; omawia znaczenie aktywności fizycznej dla rozwoju psychospołecznego."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IV",
+      "title": "Odżywianie",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IV.1",
+          "label": "1)",
+          "text": "samodzielnie planuje i komponuje zbilansowane posiłki zgodnie z zaleceniami talerza zdrowego żywienia, w tym z wykorzystaniem technologii informacyjno-komunikacyjnych (np. wiarygodnych aplikacji mobilnych, programów komputerowych);"
+        },
+        {
+          "code": "kl7-8.IV.2",
+          "label": "2)",
+          "text": "przygotowuje napój izotoniczny oraz posiłki przedwysiłkowe i powysiłkowe;"
+        },
+        {
+          "code": "kl7-8.IV.3",
+          "label": "3)",
+          "text": "wymienia konsekwencje zdrowotne wynikające z niewłaściwego odżywiania (np. nadwagę, otyłość, insulinooporność, cukrzycę typu 2, choroby układu krążenia); omawia znaczenie diety w kontekście chorób autoimmunologicznych (np. celiakię, cukrzycę typu 1, Hashimoto) i alergii pokarmowych;"
+        },
+        {
+          "code": "kl7-8.IV.4",
+          "label": "4)",
+          "text": "opisuje negatywne skutki stosowania nieprawidłowych diet, nadużywania suplementów, spożywania napojów energetyzujących oraz stosowania środków dopingujących."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.V",
+      "title": "Zdrowie psychiczne",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.V.1",
+          "label": "1)",
+          "text": "omawia zależność między emocjami, myślami a objawami fizycznymi i zachowaniem;"
+        },
+        {
+          "code": "kl7-8.V.2",
+          "label": "2)",
+          "text": "analizuje swoje zachowanie, uczucia i potrzeby w różnych sytuacjach pod kątem budowania poczucia własnej wartości;"
+        },
+        {
+          "code": "kl7-8.V.3",
+          "label": "3)",
+          "text": "dba o pozytywny obraz własnego ciała; analizuje, jaki wpływ na obraz ciała mają m.in. Internet oraz media społecznościowe;"
+        },
+        {
+          "code": "kl7-8.V.4",
+          "label": "4)",
+          "text": "stosuje zasady pierwszej pomocy emocjonalnej wobec osób ze swojego otoczenia."
+        },
+        {
+          "code": "kl7-8.V.p1",
+          "label": null,
+          "text": "Wymagania fakultatywne (nauczyciel realizuje przynajmniej jedno z wymagań fakultatywnych). Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.V.p1.1",
+              "label": "1)",
+              "text": "identyfikuje czynniki indywidualne i środowiskowe mające wpływ na własny dobrostan i stosuje adekwatne techniki radzenia sobie z trudnościami;"
+            },
+            {
+              "code": "kl7-8.V.p1.2",
+              "label": "2)",
+              "text": "omawia potrzeby osób z zaburzeniami psychicznymi występującymi najczęściej w okresie dojrzewania, w tym z zaburzeniami depresyjnymi, lękowymi, psychotycznymi, odżywiania (bulimią, anoreksją), dysmorfofobią."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VI",
+      "title": "Zdrowie społeczne",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VI.1",
+          "label": "1)",
+          "text": "opisuje oznaki zakochania; odróżnia zakochanie od popędu seksualnego oraz od miłości, a także miłość młodzieńczą od miłości dojrzałej;"
+        },
+        {
+          "code": "kl7-8.VI.2",
+          "label": "2)",
+          "text": "nawiązuje i utrzymuje relacje, dbając o swoje potrzeby, jednocześnie szanując potrzeby innych osób; rozumie swoją rolę w budowaniu pozytywnej atmosfery w rodzinie;"
+        },
+        {
+          "code": "kl7-8.VI.3",
+          "label": "3)",
+          "text": "rozpoznaje manipulację w najbliższym otoczeniu oraz asertywnie na nią reaguje;"
+        },
+        {
+          "code": "kl7-8.VI.4",
+          "label": "4)",
+          "text": "omawia sposoby rozwiązywania problemów i konfliktów, w tym alternatywne metody rozwiązywania sporów, w szczególności mediacje."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VII",
+      "title": "Dojrzewanie",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VII.1",
+          "label": "1)",
+          "text": "omawia cele rozwojowe i wyzwania etapu dojrzewania oraz kolejnych etapów życia człowieka, w tym menopauzy, andropauzy, starości;"
+        },
+        {
+          "code": "kl7-8.VII.2",
+          "label": "2)",
+          "text": "omawia czynniki wpływające na prawidłowy rozwój płciowy; monitoruje stan swojego ciała oraz identyfikuje możliwe nieprawidłowości i urazy układu moczowo-płciowego, w tym endometriozę, adenomiozę, zespół policystycznych jajników, nietrzymanie moczu, skręt jądra, złamanie prącia, wnętrostwo, spodziectwo, załupek;"
+        },
+        {
+          "code": "kl7-8.VII.3",
+          "label": "3)",
+          "text": "charakteryzuje dostępne na rynku produkty menstruacyjne; wyjaśnia zjawisko ubóstwa menstruacyjnego i sposoby przeciwdziałania mu."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.VIII",
+      "title": "Zdrowie seksualne",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.VIII.1",
+          "label": "1)",
+          "text": "wyjaśnia pozytywne znaczenie ludzkiej seksualności; omawia pojęcie popędu seksualnego i jego zmian w okresie dojrzewania; wymienia powody podjęcia aktywności seksualnej oraz konsekwencje z nią związane; rozumie rolę odpowiedzialności w odniesieniu do seksualności w życiu człowieka;"
+        },
+        {
+          "code": "kl7-8.VIII.2",
+          "label": "2)",
+          "text": "omawia pojęcie orientacji psychoseksualnej i kierunki jej rozwoju; wyjaśnia pojęcia związane z tożsamością płciową;"
+        },
+        {
+          "code": "kl7-8.VIII.3",
+          "label": "3)",
+          "text": "omawia kryteria świadomej zgody; identyfikuje elementy seksualizacji oraz presji związanej z podjęciem aktywności seksualnej obecne w mediach społecznościowych, środkach masowego przekazu, kulturze młodzieżowej oraz we własnym otoczeniu, a także wymienia sposoby przeciwdziałania im i radzenia sobie z nimi; omawia elementy dojrzałego, świadomego i odpowiedzialnego przygotowania się do inicjacji seksualnej; wymienia konsekwencje przedwczesnej inicjacji seksualnej;"
+        },
+        {
+          "code": "kl7-8.VIII.4",
+          "label": "4)",
+          "text": "charakteryzuje metody antykoncepcji (mechaniczne, hormonalne, chemiczne, naturalne);"
+        },
+        {
+          "code": "kl7-8.VIII.5",
+          "label": "5)",
+          "text": "rozróżnia formy przemocy seksualnej, w tym molestowania seksualnego, a także omawia sposoby reagowania, gdy sam jej doświadcza lub gdy doświadczają jej inni; identyfikuje miejsca, w których można uzyskać pomoc."
+        },
+        {
+          "code": "kl7-8.VIII.p1",
+          "label": null,
+          "text": "Wymagania fakultatywne (nauczyciel realizuje przynajmniej jedno z wymagań fakultatywnych). Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.VIII.p1.1",
+              "label": "1)",
+              "text": "wymienia infekcje i choroby przenoszone drogą płciową, w tym kiłę, rzeżączkę, chlamydiozę, zakażenie wirusem HPV, HBV, HCV, HIV i HSV; wymienia uniwersalne zasady profilaktyki infekcji i chorób przenoszonych drogą płciową; rozpoznaje objawy wymagające interwencji lekarskiej;"
+            },
+            {
+              "code": "kl7-8.VIII.p1.2",
+              "label": "2)",
+              "text": "wymienia specjalności zawodowe zajmujące się tematem seksualności człowieka i zdrowia reprodukcyjnego (ginekologię, urologię, andrologię, seksuologię, dermatologię i wenerologię, proktologię, endokrynologię, położnictwo, fizjoterapię uroginekologiczną, farmację)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IX",
+      "title": "Zdrowie środowiskowe",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.IX.1",
+          "label": "1)",
+          "text": "opisuje, jak zmiany klimatu i degradacja środowiska naturalnego wpływają na zdrowie indywidualne i publiczne, wymienia choroby, które mogą być ich wynikiem, w tym zaburzenia psychiczne, choroby układu oddechowego, układu sercowo-naczyniowego, choroby skóry, a także wskazuje negatywne następstwa ekstremalnych zjawisk pogodowych dla zdrowia;"
+        },
+        {
+          "code": "kl7-8.IX.2",
+          "label": "2)",
+          "text": "wyjaśnia, jak utrata bioróżnorodności wpływa na zdrowie indywidualne i zdrowie publiczne;"
+        },
+        {
+          "code": "kl7-8.IX.3",
+          "label": "3)",
+          "text": "realizuje działania na rzecz poprawy stanu środowiska naturalnego; uczestniczy w działaniach promujących zdrowie środowiskowe."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.X",
+      "title": "Internet i profilaktyka uzależnień",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Wymagania szczegółowe dotyczące wiedzy i umiejętności. Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.X.1",
+          "label": "1)",
+          "text": "opisuje specyfikę cyfrowych relacji i zachowań; wymienia konsekwencje nadmiernego dzielenia się informacjami osobistymi w Internecie oraz konsekwencje odbioru niewłaściwych treści, takich jak patostreaming, internetowe wyzwania (challenge);"
+        },
+        {
+          "code": "kl7-8.X.2",
+          "label": "2)",
+          "text": "analizuje własną aktywność w Internecie pod kątem potencjalnych zagrożeń (np. cyberprzemocy, hejtu i mowy nienawiści, sekstingu, korzystania z pornografii, uzależnienia od mediów społecznościowych i gier komputerowych);"
+        },
+        {
+          "code": "kl7-8.X.3",
+          "label": "3)",
+          "text": "wymienia konsekwencje zdrowotne i psychospołeczne zażywania substancji psychoaktywnych (np. spożywania alkoholu, używania wyrobów tytoniowych, zażywania narkotyków, nowych substancji psychoaktywnych, leków przyjmowanych w celach innych niż wskazania medyczne, niezgodnie z zaleceniami lekarza i potrzebami zdrowotnymi) oraz korzystania z technologii informacyjno-komunikacyjnych w szkodliwy dla siebie oraz najbliższego otoczenia sposób;"
+        },
+        {
+          "code": "kl7-8.X.4",
+          "label": "4)",
+          "text": "wykorzystuje sposoby chroniące przed szkodliwym korzystaniem z technologii informacyjno-komunikacyjnych i przed zażywaniem substancji psychoaktywnych (np. spożywaniem alkoholu, używaniem wyrobów tytoniowych, zażywaniem narkotyków, nowych substancji psychoaktywnych, leków przyjmowanych w celach innych niż wskazania medyczne, niezgodnie z zaleceniami lekarza i potrzebami zdrowotnymi), a także stosuje postawę asertywną i nie ulega presji otoczenia."
+        },
+        {
+          "code": "kl7-8.X.p1",
+          "label": null,
+          "text": "Wymagania fakultatywne (nauczyciel realizuje przynajmniej jedno z wymagań fakultatywnych). Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.X.p1.1",
+              "label": "1)",
+              "text": "formułuje argumenty zachęcające do unikania ryzykownych zachowań wpływających na rozwój uzależnień;"
+            },
+            {
+              "code": "kl7-8.X.p1.2",
+              "label": "2)",
+              "text": "realizuje działania promujące higienę cyfrową i styl życia wolny od ryzykownych zachowań we współpracy ze środowiskiem rówieśniczym, rodzinnym, szkolnym i lokalnym."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Przedmiot edukacja zdrowotna pozwala uczniom na zdobywanie wiedzy i rozwijanie umiejętności, które mają realne zastosowanie w ich codziennym życiu i które wpływają na ich świadome decyzje dotyczące zdrowia. Nauczyciel w tym procesie odgrywa rolę przewodnika i mentora, który współpracuje z uczniami, wspiera ich w kształtowaniu postaw, wartości i nawyków sprzyjających dbałości o zdrowie.\nZadaniem nauczyciela jest również inspirowanie uczniów do podejmowania świadomych i odpowiedzialnych decyzji dotyczących zdrowia – zarówno własnego, jak i otoczenia.\nWymagania szczegółowe w podstawie programowej w zakresie przedmiotu edukacja zdrowotna obejmują dziesięć działów, których realizacja powinna uwzględniać całościowe podejście, a proces nauczania musi być spójny. Nauczyciel powinien zaplanować odpowiednią liczbę godzin dla każdego działu, proporcjonalnie do wymagań szczegółowych i potrzeb uczniów.\nZe względu na cele edukacji zdrowotnej, w szczególności rozwijanie kompetencji związanych z całożyciową dbałością o zdrowie oraz budowanie potencjału zdrowotnego własnego i otoczenia, przedmiot powinien mieć charakter praktyczny oraz wykorzystywać nowoczesne, aktywizujące metody nauczania. Konieczne jest przekazanie uczniom wiedzy na temat wybranych zagadnień (np. symptomów chorób). Jednak do realizacji edukacji zdrowotnej rekomendowana jest metoda projektu, przede wszystkim w zakresie wymagań szczegółowych dotyczących aktywności fizycznej i odżywiania, zdrowia środowiskowego oraz budowania postaw i relacji społecznych. Z jednej strony wzmocni to samodzielność i odpowiedzialność uczniów za wdrażanie zachowań prozdrowotnych i unikanie zachowań ryzykownych, a z drugiej strony stworzy im warunki do indywidualnego kierowania procesem uczenia się.\nRekomendowane jest też wykorzystanie aktywnych form pracy z dziećmi i młodzieżą pozwalających na pogłębienie tematu, pracę warsztatową czy podzielenie się własnymi przemyśleniami.\nZe względu na potrzebę kształtowania nawyku regularnej aktywności fizycznej i zdrowego odżywiania zaleca się realizację wymagań szczegółowych z działów dotyczących regularnej aktywności fizycznej i zdrowego odżywiania w formie semestralnych projektów tematycznych. Projekty powinny obejmować zajęcia wprowadzające, ustalenie zadań na cały semestr oraz ich weryfikację na zakończenie. Wykonywanie zadań i wyzwań powinno być wspierane korzystaniem z nowoczesnych technologii (np. wiarygodnych aplikacji mobilnych) oraz z dzienniczków aktywności fizycznej czy zdrowego odżywiania.\nZ uwagi na specyfikę celów kształcenia w nauczaniu edukacji zdrowotnej najlepiej sprawdzą się następujące metody i techniki pracy: praca w grupach, burza mózgów, metaplan, dyskusja, różne formy debat, metoda studiów przypadku i drama.\nDoświadczenia edukacyjne i projekty w ramach edukacji zdrowotnej mogą być realizowane m.in. w formie:\n1) zorganizowania międzypokoleniowego pikniku rekreacyjnego;\n2) wyjścia edukacyjnego do pobliskiego ekologicznego gospodarstwa rolnego i wspólnego przygotowania posiłku z uprawianej tam żywności;\n3) wizyty w domu seniora i uczestnictwa w zajęciach integracyjnych;\n4) wizyty w gabinecie lekarskim (np. podstawowej opieki zdrowotnej, stomatologicznym, dermatologicznym), stacji sanitarno-epidemiologicznej lub w formie spotkania z przedstawicielem zawodu związanego ze zdrowiem człowieka;\n5) zorganizowania szkolnego dnia sportu;\n6) przygotowania i przeprowadzenia zajęć na temat wybranego zagadnienia zdrowotnego przez uczniów starszych klas dla uczniów młodszych klas;\n7) zorganizowania klasowej wycieczki rowerowej lub uczestnictwa w programach popularyzujących rower jako środek transportu do szkoły;\n8) przygotowania postów edukacyjnych na temat wybranego zagadnienia dotyczącego edukacji zdrowotnej przeznaczonych do zamieszczenia na profilu lub stronie internetowej szkoły;\n9) wizyty w klubie gospodyń wiejskich i udziału we wspólnych aktywnościach;\n10) wyjścia do sklepu spożywczego, w tym analizowania etykiet wybranych rodzajów produktów spożywczych, a następnie przeprowadzenia dyskusji w klasie na temat świadomych wyborów konsumenckich;\n11) zorganizowania zajęć dla młodszych uczniów w szkolnej świetlicy lub bibliotece;\n12) przeprowadzenia przez uczniów ankiety wśród członków ich rodzin i lokalnego środowiska na temat wybranego zagadnienia zdrowotnego, a następnie analizy i prezentacji wyników zebranych przez wszystkich uczniów;\n13) zorganizowania wystawy plakatów zachęcających do podejmowania zachowań prozdrowotnych;\n14) wizyty w lokalnej instytucji zajmującej się wspieraniem ludzi chorych lub działaniami na rzecz zdrowego środowiska;\n15) wizyty w instytucji organizującej wolontariat promujący zachowania prozdrowotne, związany z szeroko pojętym zdrowiem;\n16) wyjścia edukacyjnego w naturę (np. do pobliskiego lasu, parku miejskiego, parku krajobrazowego, parku narodowego). Realizacja edukacji zdrowotnej powinna być również włączona w strategię i plany rozwoju szkoły oraz program wychowawczo-profilaktyczny szkoły we współpracy z rodzicami oraz środowiskiem lokalnym. Interdyscyplinarny charakter edukacji zdrowotnej wymaga współpracy z nauczycielami innych przedmiotów obejmujących treści zbliżone do problematyki edukacji zdrowotnej lub z nią związane (m.in. przyrody, biologii, geografii, wychowania fizycznego, chemii, edukacji dla bezpieczeństwa, etyki) oraz współpracy z psychologiem szkolnym, pedagogiem szkolnym, pielęgniarką środowiska nauczania i wychowania lub higienistką szkolną.\n[TABELA – układ jak w Dz.U. 2025 poz. 1052]\n                 „Powiązanie podstawy programowej kształcenia ogólnego w zakresie przedmiotu edukacja zdrowotna\n                         (w zakresie poszczególnych działów) z podstawą programową kształcenia ogólnego\n                                w zakresie innych przedmiotów(w zakresie poszczególnych działów)\n          Podstawa programowa\n                                                             Podstawa programowa kształcenia ogólnego\n      kształcenia ogólnego w zakresie\n                                                                   w zakresie innych przedmiotów\n      przedmiotu edukacja zdrowotna\n                                                                        (poszczególne działy)\n           (poszczególne działy)\n                                                Biologia: Dział III. Organizm człowieka w zakresie ust. 4 dotyczącego\n                                                układu krążenia i ust. 6 dotyczącego układu oddechowego\n                                                Wychowanie fizyczne:\nDział II.                                       1) w przypadku klas IV–VI Dział VII. Bezpieczeństwo w aktywności\nZdrowie fizyczne                                   fizycznej;\n                                                2) w przypadku klas VII i VIII: Dział VIII. Bezpieczeństwo\n                                                   w aktywności fizycznej\n                                                Edukacja dla bezpieczeństwa: Dział III. Podstawy pierwszej pomocy\nDział III.                                      Wychowanie fizyczne: Dział I. Ćwiczenia ogólnorozwojowe;\nAktywność fizyczna                              Dział IV. Taniec; Dział V. Relaksacja i odprężenie\nDział IV.                                       Biologia: Dział III. Organizm człowieka w zakresie ust. 3 dotyczącego\nOdżywianie                                      układu pokarmowego i odżywiania się\nDział V.\n                                                Etyka: Dział III. Człowiek wobec siebie\nZdrowie psychiczne\n                                                Etyka: Dział II. Człowiek wobec innych ludzi\nDział VI.\nZdrowie społeczne\n                                                Wiedza o społeczeństwie: Dział I. Społeczna natura człowieka\nDział VII.\nDojrzewanie                                     Biologia: Dział III. Organizm człowieka w zakresie ust. 11 dotyczącego\nDział VIII.                                     rozmnażania i rozwoju\nZdrowie seksualne\nDział IX.                                       Geografia: Dział. XVIII. Geografia obszarów okołobiegunowych:\nZdrowie środowiskowe                            środowisko przyrodnicze; skutki zmian klimatu\nWażne jest także kształtowanie kompetencji związanych z empatią, asertywnością, wyszukiwaniem, weryfikowaniem i prezentowaniem informacji, a takie umiejętności są uwzględnione w wymaganiach szczegółowych w podstawie programowej w zakresie przedmiotu język polski (tj. tworzenie wypowiedzi, uczestniczenie w rozmowie na zadany temat, sygnały konstrukcyjne wzmacniające więź między uczestnikami dialogu, tłumaczące sens, rozróżnianie argumentów odnoszących się do faktów i logiki oraz odwołujących się do emocji, dokonywanie selekcji informacji, rozwijanie umiejętności krytycznej oceny pozyskanych informacji itp.).",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "120 wymagań szczegółowych (łącznie z podpunktami), 11 celów ogólnych. Tekst z rozp. zmieniającego (składany w DzU): usunięto kolumny „X” tabel przyporządkowania wymagań do celów (C1–C5) i umiejętności (U1–U6) – mapowanie nie jest odtworzone. Tabela powiązań w warunkach realizacji przepisana w układzie kolumnowym."
+  }
+}

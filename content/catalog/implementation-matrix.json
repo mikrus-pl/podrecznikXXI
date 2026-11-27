@@ -1,0 +1,141 @@
+{
+  "schoolYears": [
+    "2024/2025",
+    "2025/2026",
+    "2026/2027",
+    "2027/2028",
+    "2028/2029",
+    "2029/2030",
+    "2030/2031"
+  ],
+  "matrix": {
+    "2024/2025": {
+      "sp": {
+        "1": "pp2024",
+        "2": "pp2024",
+        "3": "pp2024",
+        "4": "pp2024",
+        "5": "pp2024",
+        "6": "pp2024",
+        "7": "pp2024",
+        "8": "pp2024"
+      },
+      "lo": {
+        "1": "pp2024",
+        "2": "pp2024",
+        "3": "pp2024",
+        "4": "pp2024"
+      }
+    },
+    "2025/2026": {
+      "sp": {
+        "1": "pp2025",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2025",
+        "5": "pp2025",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2025",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2025"
+      }
+    },
+    "2026/2027": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2025",
+        "3": "pp2025",
+        "4": "pp2026",
+        "5": "pp2025",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2027/2028": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2025",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2025",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2028/2029": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2025",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2026",
+        "4": "pp2026"
+      }
+    },
+    "2029/2030": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2026",
+        "8": "pp2025"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2027",
+        "4": "pp2026"
+      }
+    },
+    "2030/2031": {
+      "sp": {
+        "1": "pp2026",
+        "2": "pp2026",
+        "3": "pp2026",
+        "4": "pp2026",
+        "5": "pp2026",
+        "6": "pp2026",
+        "7": "pp2026",
+        "8": "pp2026"
+      },
+      "lo": {
+        "1": "pp2027",
+        "2": "pp2027",
+        "3": "pp2027",
+        "4": "pp2027"
+      }
+    }
+  },
+  "notes": "Wartość w matrix = versionId snapshotu, którego TEKST podstawy obowiązuje uczniów danej klasy w danym roku szkolnym (dla nowej podstawy SP zawsze pp2026 – kolejne roczniki przechodzą na ten sam tekst; snapshot pp2027 dla SP nie wprowadza zmian). Stara podstawa SP (rozp. 2017 z późn. zm.) jest stosowana przejściowo jako pp2025 (§ 4 ust. 2 Dz.U. 2026 poz. 378): 2026/27 kl. II, III, V–VIII; 2027/28 kl. III, VI–VIII; 2028/29 kl. VII–VIII; 2029/30 kl. VIII. Wyjątki przedmiotowe (edukacja zdrowotna, zdrowie seksualne, kształcenie obronne wg pp2026 w klasach starej podstawy; przejściowe HiT/historia/WOS w LO 2024/25) są w 'overrides'. LO: snapshoty pp2024→pp2025→pp2026 obejmują od razu wszystkie klasy (zmiany 2024 r. objęły wszystkie klasy; nowe przedmioty – edukacja obywatelska rocznikowo od rocznika 2024, edukacja zdrowotna w kl. I–III – są częścią tych snapshotów). Od 2027/28 kl. I LO → pp2027 (PROJEKT, brak rozporządzenia na 2026-11-27), kl. II–IV → pp2026; pełne wdrożenie 2030/31. 'ramowePlany' wskazuje planId z ramowe-plany.json. Technikum, BS i szkoły dla dorosłych pominięto.",
+  "verified": true
+}

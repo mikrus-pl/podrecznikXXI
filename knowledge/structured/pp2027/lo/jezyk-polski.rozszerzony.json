@@ -1,0 +1,1975 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-polski",
+  "subjectName": "Język polski",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-polski",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_polski.txt",
+    "pages": "11–27"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozwijanie postawy badawczej przez samodzielne formułowanie pytań i problemów oraz krytyczną analizę źródeł",
+      "text": "Rozwijanie postawy badawczej przez samodzielne formułowanie pytań i problemów oraz krytyczną analizę źródeł."
+    },
+    {
+      "code": "2",
+      "title": "Pogłębiona i wieloaspektowa interpretacja tekstów literackich i innych tekstów kultury z wykorzystaniem różnorodnych kontekstów",
+      "text": "Pogłębiona i wieloaspektowa interpretacja tekstów literackich i innych tekstów kultury z wykorzystaniem różnorodnych kontekstów."
+    },
+    {
+      "code": "3",
+      "title": "Analizowanie relacji między różnorodnymi zjawiskami kulturowymi oraz ich przemian, z wykorzystaniem wiedzy historycznoliterackiej i teoretycznoliterackiej",
+      "text": "Analizowanie relacji między różnorodnymi zjawiskami kulturowymi oraz ich przemian, z wykorzystaniem wiedzy historycznoliterackiej i teoretycznoliterackiej."
+    },
+    {
+      "code": "4",
+      "title": "Wykorzystywanie wiedzy o języku do krytycznej analizy wypowiedzi",
+      "text": "Wykorzystywanie wiedzy o języku do krytycznej analizy wypowiedzi."
+    },
+    {
+      "code": "5",
+      "title": "Tworzenie wypowiedzi zróżnicowanych stylistycznie i kompozycyjnie z wykorzystaniem różnorodnych środków językowych i retorycznych",
+      "text": "Tworzenie wypowiedzi zróżnicowanych stylistycznie i kompozycyjnie z wykorzystaniem różnorodnych środków językowych i retorycznych."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Komunikacja i świadomość językowa",
+      "intro": "Pytanie wiodące: Jak komunikować się w różnych sytuacjach życiowych z wykorzystaniem różnorodnych środków językowych, zasad poprawności i etykiety językowej?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykorzystuje środki językowe jako narzędzia budowania relacji, wyrażania tożsamości oraz kształtowania wizerunku;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "analizuje wypowiedź jako akt komunikacji językowej i określa jego elementy oraz funkcje.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Odbiór tekstów kultury",
+      "intro": "Pytanie wiodące: Jak w różny sposób i z wykorzystaniem różnych kontekstów interpretować teksty kultury?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "interpretuje różnorodne teksty kultury z wykorzystaniem funkcjonalnej analizy, a także dokonuje interpretacji porównawczej z uwzględnieniem:",
+          "items": [
+            {
+              "code": "II.1.a",
+              "label": "a)",
+              "text": "zastosowanych w tekście kultury zabiegów artystycznych, w tym sposobów kreacji różnych elementów świata przedstawionego, oraz ich funkcji,",
+              "items": []
+            },
+            {
+              "code": "II.1.b",
+              "label": "b)",
+              "text": "zastosowanych konwencji artystycznych,",
+              "items": []
+            },
+            {
+              "code": "II.1.c",
+              "label": "c)",
+              "text": "odniesień do założeń programowych i cech okresów oraz prądów literackich, artystycznych i filozoficznych,",
+              "items": []
+            },
+            {
+              "code": "II.1.d",
+              "label": "d)",
+              "text": "aluzji i innych odniesień intertekstualnych,",
+              "items": []
+            },
+            {
+              "code": "II.1.e",
+              "label": "e)",
+              "text": "wybranych strategii interpretacyjnych;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "porównuje różne interpretacje tego samego tekstu kultury pod względem wybranych kryteriów;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "analizuje relacje między utworami literackimi i innymi tekstami kultury oraz wyjaśnia ich znaczenie z wykorzystaniem wiedzy historycznoliterackiej i teoretycznoliterackiej;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "interpretuje teksty niefikcjonalne z uwzględnieniem ich struktury oraz zastosowanych zabiegów retorycznych i autorskiej intencji;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "funkcjonalnie wykorzystuje teksty naukowe w interpretacji tekstów kultury;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "omawia zjawiska charakterystyczne dla następujących okresów literackich: starożytność, średniowiecze, renesans, barok, oświecenie, romantyzm, pozytywizm, Młoda Polska, dwudziestolecie międzywojenne, literatura wojny i okupacji, literatura po 1945 r., literatura XXI w.;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wykorzystuje pojęcia: aluzja literacka, autobiografizm, brzydota, decorum, dystopia, ekspresjonizm, esej, hiperbola, intertekstualność, inwersja, konceptyzm, metonimia, mimesis, mitologizacja, naturalizm, oniryzm, parabola, parafraza, parodia, piękno, postmodernizm, reinterpretacja, synestezja, synkretyzm, utopia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie wypowiedzi",
+      "intro": "Pytanie wiodące: Jak tworzyć wypowiedzi problemowe i interpretacyjne, które pogłębiają rozumienie tekstów, zjawisk kulturowych oraz procesów zachodzących we współczesnej polszczyźnie i komunikacji?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "formułuje problem badawczy, dobiera i weryfikuje źródła służące jego analizie, tworzy wypowiedź stanowiącą propozycję jego rozwiązania;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "funkcjonalnie wykorzystuje zróżnicowane konteksty we własnych wypowiedziach;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "poprawia i udoskonala wypowiedzi pod względem retorycznym i logicznym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Edukacja medialna",
+      "intro": "Pytanie wiodące: Jak skutecznie, krytycznie i twórczo korzystać z przekazów medialnych i wzmacniać podmiotowość informacyjno-komunikacyjną?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "charakteryzuje gatunki medialne z uwzględnieniem ich funkcji oraz przemian we współczesnej komunikacji medialnej, w tym vlog, relacja, spot, podcast, post;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "rozpoznaje w przekazach medialnych nawiązania do tradycji kulturowej (np. gatunków, motywów, konwencji);",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje i ocenia zjawiska artystyczne charakterystyczne dla komunikacji cyfrowej (np. powieść współtworzona, powieść hipertekstowa).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rozwijanie umiejętności autorefleksji i tworzenie tożsamości",
+      "intro": "Pytanie wiodące: W jaki sposób budować swoją tożsamość i rozumienie współczesnego świata w odniesieniu do własnych wartości, kultury i doświadczeń edukacyjnych?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "podejmuje krytyczną refleksję nad tradycją oraz jej relacjami ze współczesnością w odniesieniu do poznawanych przez siebie tekstów kultury;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "dokonuje interpretacji różnorodnych zjawisk kulturowych w kontekście ich znaczenia w kształtowaniu tożsamości różnych grup społecznych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Praktyki lekturowe",
+      "intro": "Pytanie wiodące: W jaki sposób nawyki lekturowe umożliwiają dostrzeganie związków między tekstami, tradycją kulturową i współczesnością?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "formułuje pytania problemowe do lektury oraz różne możliwości odczytania tekstu, uzasadnia własną interpretację, odnosząc się do własnych doświadczeń;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "samodzielnie poszukuje tekstów literackich oraz innych źródeł wiedzy i inspiracji, a także uczestniczy w inicjatywach czytelniczych w szkole lub poza nią, wykorzystując zdobyte informacje i doświadczenia we własnym uczeniu się;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "czyta:",
+          "items": [
+            {
+              "code": "VI.3.a",
+              "label": "a)",
+              "text": "nie mniej niż dwa dłuższe utwory literackie w ciągu roku,",
+              "items": []
+            },
+            {
+              "code": "VI.3.b",
+              "label": "b)",
+              "text": "utwory i fragmenty utworów charakterystyczne dla prądów literackich, takich jak barok, sentymentalizm, klasycyzm, realizm, naturalizm, ekspresjonizm, impresjonizm, symbolizm, neoromantyzm, awangarda XX w., postmodernizm,",
+              "items": []
+            },
+            {
+              "code": "VI.3.c",
+              "label": "c)",
+              "text": "wybrane artykuły naukowe z co najmniej dwóch różnych dyscyplin humanistyki, w tym wybrany esej filozoficzny.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z języka polskiego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Raz w trakcie etapu edukacyjnego uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "tworzy portfolio w samodzielnie wybranej formie, gromadząc w nim dowody własnej lektury, teksty krytyczne oraz własne refleksje i interpretacje uwzględniające różnorodne konteksty;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "zapoznaje się z dziełem scenicznym, odczytuje i ocenia sposób wykorzystania w nim motywów literackich z uwzględnieniem środków artystycznych właściwych dla teatru.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Przykładowe teksty do omówienia w zakresie podstawowym i rozszerzonym",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1)",
+              "text": "Chaczatur Abowian, Rany Armenii;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2)",
+              "text": "Dante Alighieri, Boska komedia;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3)",
+              "text": "Lidia Amejko, Farrago;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4)",
+              "text": "Szymon An-ski, Dybuk;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5)",
+              "text": "Karen Armstrong, Krótka historia mitu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.6",
+              "label": "6)",
+              "text": "Arystoteles, Poetyka (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.7",
+              "label": "7)",
+              "text": "Adam Asnyk, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.8",
+              "label": "8)",
+              "text": "Margaret Atwood, Oryks i Derkacz, Penelopiada, Rok potopu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.9",
+              "label": "9)",
+              "text": "św. Augustyn, Wyznania;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.10",
+              "label": "10)",
+              "text": "Jane Austen, Rozważna i romantyczna, Duma i uprzedzenia, Perswazje;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.11",
+              "label": "11)",
+              "text": "Krzysztof Kamil Baczyński, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.12",
+              "label": "12)",
+              "text": "Jan Bajtlik, Nić Ariadny;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.13",
+              "label": "13)",
+              "text": "ks. Józef Baka, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.14",
+              "label": "14)",
+              "text": "Honoré de Balzac, Ojciec Goriot;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.15",
+              "label": "15)",
+              "text": "Stanisław Barańczak, Etyka i poetyka, Tablica z Macondo, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.16",
+              "label": "16)",
+              "text": "Jerzy Bartmiński, Językowe podstawy obrazu świata;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.17",
+              "label": "17)",
+              "text": "Joanna Bator, Ciemno, prawie noc;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.18",
+              "label": "18)",
+              "text": "Charles Baudelaire, Kwiaty zła;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.19",
+              "label": "19)",
+              "text": "Samuel Beckett, Czekając na Godota;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.20",
+              "label": "20)",
+              "text": "Zbigniew Białas, Rutka;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.21",
+              "label": "21)",
+              "text": "Elizabeth Bishop, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.22",
+              "label": "22)",
+              "text": "Katarzyna Boni, Elżbieta Cherezińska i inni, Ziarno granatu. Mitologia według kobiet (wstęp Zyta Rudzka, red. Paweł Goźliński);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.23",
+              "label": "23)",
+              "text": "Jorge Luis Borges, Alef, Fikcje;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.24",
+              "label": "24)",
+              "text": "Tadeusz Borowski, Proszę państwa do gazu, U nas w Auschwitzu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.25",
+              "label": "25)",
+              "text": "Jolanta Brach-Czaina, Szczeliny istnienia, Błony umysłu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.26",
+              "label": "26)",
+              "text": "Jerzy Bralczyk, Zwierzyniec, Jeść!!!, Język na sprzedaż;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.27",
+              "label": "27)",
+              "text": "Bertolt Brecht, Matka Courage i jej dzieci;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.28",
+              "label": "28)",
+              "text": "Andrzej Brzeziecki, Małgorzata Nocuń, Armenia. Karawany śmierci;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.29",
+              "label": "29)",
+              "text": "Stanisław Brzozowski, Legenda Młodej Polski, Kultura i życie;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.30",
+              "label": "30)",
+              "text": "Szymon Bujalski, wybrane teksty poświęcone kryzysowi klimatycznemu i transformacji energetycznej, np. Recepta na lepszy klimat;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.31",
+              "label": "31)",
+              "text": "Michaił Bułhakow, Mistrz i Małgorzata;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.32",
+              "label": "32)",
+              "text": "Jessie Burton, Miniaturzystka;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.33",
+              "label": "33)",
+              "text": "Anna Burzyńska, Nicland;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.34",
+              "label": "34)",
+              "text": "Pedro Calderón de la Barca, Życie snem;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.35",
+              "label": "35)",
+              "text": "Albert Camus, Dżuma, Obcy, Mit Syzyfa, Człowiek zbuntowany;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.36",
+              "label": "36)",
+              "text": "Miguel de Cervantes, Don Kichot;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.37",
+              "label": "37)",
+              "text": "Gajusz Juliusz Cezar, Wojna galijska;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.38",
+              "label": "38)",
+              "text": "Sylwia Chutnik, Smutek cinkciarza;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.39",
+              "label": "39)",
+              "text": "John Maxwell Coetzee, Hańba;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.40",
+              "label": "40)",
+              "text": "Suzanne Collins, Igrzyska śmierci;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.41",
+              "label": "41)",
+              "text": "Joseph Conrad, Jądro ciemności, Lord Jim, Smuga cienia;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.42",
+              "label": "42)",
+              "text": "Pierre Corneille, Cyd;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.43",
+              "label": "43)",
+              "text": "Julio Cortázar, Gra w klasy;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.44",
+              "label": "44)",
+              "text": "Józef Czapski, Na nieludzkiej ziemi;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.45",
+              "label": "45)",
+              "text": "Anton Czechow, Wiśniowy sad, Trzy siostry, Wujaszek Wania, Mewa, krótkie formy prozatorskie, np. Śmierć urzędnika, Dama z pieskiem;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.46",
+              "label": "46)",
+              "text": "Józef Czechowicz, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.47",
+              "label": "47)",
+              "text": "Jacek Dehnel, Balzakiana;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.48",
+              "label": "48)",
+              "text": "Paweł Demirski, W imię Jakuba S.;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.49",
+              "label": "49)",
+              "text": "Charles Dickens, Ciężkie czasy, Wielkie nadzieje;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.50",
+              "label": "50)",
+              "text": "Artur Domosławski, Śmierć w Amazonii;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.51",
+              "label": "51)",
+              "text": "Fiodor Dostojewski, Biesy, Bracia Karamazow, Zbrodnia i kara, Łagodna;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.52",
+              "label": "52)",
+              "text": "Elżbieta Drużbacka, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.53",
+              "label": "53)",
+              "text": "Jacek Dukaj, Wroniec;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.54",
+              "label": "54)",
+              "text": "Friedrich Dürrenmatt, Wizyta starszej pani;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.55",
+              "label": "55)",
+              "text": "Umberto Eco, Imię róży, Wahadło Foucaulta, Historia piękna (fragmenty), Historia brzydoty (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.56",
+              "label": "56)",
+              "text": "Thomas Stearns Eliot, Ziemia jałowa;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.57",
+              "label": "57)",
+              "text": "Erazm z Rotterdamu, Pochwała głupoty;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.58",
+              "label": "58)",
+              "text": "Etyka słowa. Wybór opracowań, red. Jerzy Bartmiński i inni;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.59",
+              "label": "59)",
+              "text": "Eurypides, Bachantki;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.60",
+              "label": "60)",
+              "text": "Elena Fanailova, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.61",
+              "label": "61)",
+              "text": "Luc Ferry, Clotilde Bruneau, Pierre Taranzano, Iliada (seria Świat mitów);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.62",
+              "label": "62)",
+              "text": "Magda Fertacz, Trash Story;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.63",
+              "label": "63)",
+              "text": "Jerzy Ficowski, Cyganie na polskich drogach, Demony cudzego strachu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.64",
+              "label": "64)",
+              "text": "Julia Fiedorczuk, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.65",
+              "label": "65)",
+              "text": "Ida Fink, Wiosna 1941;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.66",
+              "label": "66)",
+              "text": "Gustave Flaubert, Pani Bovary;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.67",
+              "label": "67)",
+              "text": "Aleksander Fredro, Damy i huzary, Śluby panieńskie, czyli Magnetyzm serca;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.68",
+              "label": "68)",
+              "text": "Max Frisch, Homo Faber;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.69",
+              "label": "69)",
+              "text": "Tadeusz Gajcy, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.70",
+              "label": "70)",
+              "text": "Krzysztof Gawronkiewicz, Krystian Rosenberg, Achtung Zelig! Druga wojna;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.71",
+              "label": "71)",
+              "text": "Joanna Gierak-Onoszko, 27 śmierci Toby'ego Obeda;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.72",
+              "label": "72)",
+              "text": "Zuzanna Ginczanka, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.73",
+              "label": "73)",
+              "text": "Louise Glück, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.74",
+              "label": "74)",
+              "text": "Dmitry Glukhovsky, Metro 2033;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.75",
+              "label": "75)",
+              "text": "Johann Wolfgang von Goethe, Cierpienia młodego Wertera, Faust;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.76",
+              "label": "76)",
+              "text": "Nikołaj Gogol, Martwe dusze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.77",
+              "label": "77)",
+              "text": "Pola Gojawiczyńska, Dziewczęta z Nowolipek;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.78",
+              "label": "78)",
+              "text": "William Golding, Władca much;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.79",
+              "label": "79)",
+              "text": "Witold Gombrowicz, Ferdydurke, wybrane opowiadania z tomu Bakakaj;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.80",
+              "label": "80)",
+              "text": "Günter Grass, Blaszany bębenek;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.81",
+              "label": "81)",
+              "text": "Jacek Grębowiec, Mówić i działać. Wykłady z pragmatyki języka;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.82",
+              "label": "82)",
+              "text": "Mikołaj Grynberg, Rejwach;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.83",
+              "label": "83)",
+              "text": "Renata Grzegorczykowa, Wstęp do językoznawstwa;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.84",
+              "label": "84)",
+              "text": "Jarosław Grzędowicz, Pan Lodowego Ogrodu;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.85",
+              "label": "85)",
+              "text": "Abdulrazak Gurnah, Powróceni;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.86",
+              "label": "86)",
+              "text": "Wanda Hagedorn, Jacek Frąś, Totalnie nie nostalgia. Memuar;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.87",
+              "label": "87)",
+              "text": "Wanda Hagedorn, Ola Szmida, Twarz, brzuch, głowa. Memuar graficzny;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.88",
+              "label": "88)",
+              "text": "Yuval Noah Harari, Sapiens, Homo Deus, 21 lekcji na XXI wiek, Nexus;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.89",
+              "label": "89)",
+              "text": "Julia Hartwig, wybrane wiersze, np. ze zbioru Bez pożegnania;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.90",
+              "label": "90)",
+              "text": "Seamus Heaney, wybrane wiersze;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.91",
+              "label": "91)",
+              "text": "Joseph Heller, Paragraf 22;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.92",
+              "label": "92)",
+              "text": "Michał Heller, Jerzy Stelmach, Bartosz Brożek, Szkice z filozofii głupoty;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.93",
+              "label": "93)",
+              "text": "Zbigniew Herbert, Barbarzyńca w ogrodzie, Król mrówek, wybrane wiersze, np. z tomu Pan Cogito;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.94",
+              "label": "94)",
+              "text": "Gustaw Herling-Grudziński, Inny świat, Dziennik pisany nocą (publikowany od 1971 r.; późniejsze części także po 1989 r.);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.95",
+              "label": "95)",
+              "text": "Susan Hill, Albatros;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.96",
+              "label": "96)",
+              "text": "Marek Hłasko, Pierwszy krok w chmurach;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.97",
+              "label": "97)",
+              "text": "Homer, Iliada, Odyseja;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.98",
+              "label": "98)",
+              "text": "Horacy, Pieśni;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.99",
+              "label": "99)",
+              "text": "Paweł Huelle, Weiser Dawidek;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.G1",
+              "label": null,
+              "text": "100) Jacek Hugo-Bader, Biała gorączka;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "101) Johan Huizinga, Homo ludens;",
+          "items": []
+        },
+        {
+          "code": "S1.G3",
+          "label": null,
+          "text": "102) Aldous Huxley, Nowy wspaniały świat;",
+          "items": []
+        },
+        {
+          "code": "S1.G4",
+          "label": null,
+          "text": "103) Henrik Ibsen, Nora, czyli Dom lalki, Dzika kaczka;",
+          "items": []
+        },
+        {
+          "code": "S1.G5",
+          "label": null,
+          "text": "104) Kazimiera Iłłakowiczówna, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G6",
+          "label": null,
+          "text": "105) Eugène Ionesco, Krzesła;",
+          "items": []
+        },
+        {
+          "code": "S1.G7",
+          "label": null,
+          "text": "106) Jarosław Iwaszkiewicz, Brzezina, Matka Joanna od Aniołów, Panny z Wilka, Dzienniki (obejmują lata 1911–1980, wydawane w latach 2007–2011);",
+          "items": []
+        },
+        {
+          "code": "S1.G8",
+          "label": null,
+          "text": "107) Maria Janion, Niesamowita Słowiańszczyzna;",
+          "items": []
+        },
+        {
+          "code": "S1.G9",
+          "label": null,
+          "text": "108) Paweł Jasienica, wybrane eseje, np. Polska Piastów;",
+          "items": []
+        },
+        {
+          "code": "S1.G10",
+          "label": null,
+          "text": "109) Miljenko Jergović, Sarajewskie Marlboro; 110) Michał Jędryka, Ołowiane dzieci. Zapomniana epidemia;",
+          "items": []
+        },
+        {
+          "code": "S1.G11",
+          "label": null,
+          "text": "111) James Joyce, Ulisses;",
+          "items": []
+        },
+        {
+          "code": "S1.G12",
+          "label": null,
+          "text": "112) Icchak Kacenelson, Pieśń o zamordowanym żydowskim narodzie (i poezja jidysz epoki);",
+          "items": []
+        },
+        {
+          "code": "S1.G13",
+          "label": null,
+          "text": "113) Franz Kafka, Proces, Przemiana;",
+          "items": []
+        },
+        {
+          "code": "S1.G14",
+          "label": null,
+          "text": "114) Włodzimierz Kalicki, Zdarzyło się;",
+          "items": []
+        },
+        {
+          "code": "S1.G15",
+          "label": null,
+          "text": "115) Anna Kamińska, Simona. Opowieść o niezwyczajnym życiu Simony Kossak;",
+          "items": []
+        },
+        {
+          "code": "S1.G16",
+          "label": null,
+          "text": "116) Sarah Kane, Miłość Fedry;",
+          "items": []
+        },
+        {
+          "code": "S1.G17",
+          "label": null,
+          "text": "117) Ryszard Kapuściński, Cesarz, Podróże z Herodotem;",
+          "items": []
+        },
+        {
+          "code": "S1.G18",
+          "label": null,
+          "text": "118) Jan Kasprowicz, Hymny, Krzak dzikiej róży;",
+          "items": []
+        },
+        {
+          "code": "S1.G19",
+          "label": null,
+          "text": "119) Wolfgang Kayser, Próba określenia istoty groteskowości;",
+          "items": []
+        },
+        {
+          "code": "S1.G20",
+          "label": null,
+          "text": "120) Eliza Kącka, Strefa zgniotu, Wczoraj byłaś zła na zielono;",
+          "items": []
+        },
+        {
+          "code": "S1.G21",
+          "label": null,
+          "text": "121) Jan August Kisielewski, W sieci;",
+          "items": []
+        },
+        {
+          "code": "S1.G22",
+          "label": null,
+          "text": "122) Katarzyna Kłosińska, Co w mowie piszczy;",
+          "items": []
+        },
+        {
+          "code": "S1.G23",
+          "label": null,
+          "text": "123) Jan Kochanowski, Odprawa posłów greckich;",
+          "items": []
+        },
+        {
+          "code": "S1.G24",
+          "label": null,
+          "text": "124) Leszek Kołakowski, Jeśli Boga nie ma, Mini wykłady o maxi sprawach, O co pytają nas wielcy filozofowie;",
+          "items": []
+        },
+        {
+          "code": "S1.G25",
+          "label": null,
+          "text": "125) Maria Konopnicka, Obrazki więzienne, Szpital żydowski w Warszawie, krótkie formy prozatorskie, np. Mendel Gdański, Martwa natura, Lalki moich dzieci, Bogu. Kartka z Tyrolu;",
+          "items": []
+        },
+        {
+          "code": "S1.G26",
+          "label": null,
+          "text": "126) Tadeusz Konwicki, Mała Apokalipsa;",
+          "items": []
+        },
+        {
+          "code": "S1.G27",
+          "label": null,
+          "text": "127) Zofia Kossak-Szczucka, Pożoga;",
+          "items": []
+        },
+        {
+          "code": "S1.G28",
+          "label": null,
+          "text": "128) Dorota Kotas, Cukry;",
+          "items": []
+        },
+        {
+          "code": "S1.G29",
+          "label": null,
+          "text": "129) Urszula Kozioł, wybrane wiersze, np. ze zbiorów Raptularz, Przelotem;",
+          "items": []
+        },
+        {
+          "code": "S1.G30",
+          "label": null,
+          "text": "130) Ryszard Koziołek, Dobrze się myśli literaturą;",
+          "items": []
+        },
+        {
+          "code": "S1.G31",
+          "label": null,
+          "text": "131) Hanna Krall, Zdążyć przed Panem Bogiem; 132) Ignacy Krasicki, Bajki i przypowieści, Hymn do miłości ojczyzny, Satyry, Monachomachia;",
+          "items": []
+        },
+        {
+          "code": "S1.G32",
+          "label": null,
+          "text": "133) Zygmunt Krasiński, Nie-Boska komedia;",
+          "items": []
+        },
+        {
+          "code": "S1.G33",
+          "label": null,
+          "text": "134) Ryszard Krynicki, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G34",
+          "label": null,
+          "text": "135) Grzegorz Kucharczyk, Pierwszy holocaust XX wieku;",
+          "items": []
+        },
+        {
+          "code": "S1.G35",
+          "label": null,
+          "text": "136) Wojciech Kuczok, Gnój, Czarna;",
+          "items": []
+        },
+        {
+          "code": "S1.G36",
+          "label": null,
+          "text": "137) Guus Kuijer, Książka wszystkich rzeczy;",
+          "items": []
+        },
+        {
+          "code": "S1.G37",
+          "label": null,
+          "text": "138) Maria Kuncewiczowa, Cudzoziemka;",
+          "items": []
+        },
+        {
+          "code": "S1.G38",
+          "label": null,
+          "text": "139) Milan Kundera, Nieznośna lekkość bytu;",
+          "items": []
+        },
+        {
+          "code": "S1.G39",
+          "label": null,
+          "text": "140) Lament świętokrzyski;",
+          "items": []
+        },
+        {
+          "code": "S1.G40",
+          "label": null,
+          "text": "141) Magdalena Lankosz, Joanna Karpowicz, Anastazja;",
+          "items": []
+        },
+        {
+          "code": "S1.G41",
+          "label": null,
+          "text": "142) Małgorzata Lebda, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G42",
+          "label": null,
+          "text": "143) Stanisław Jerzy Lec, Myśli nieuczesane;",
+          "items": []
+        },
+        {
+          "code": "S1.G43",
+          "label": null,
+          "text": "144) Legenda o świętym Aleksym;",
+          "items": []
+        },
+        {
+          "code": "S1.G44",
+          "label": null,
+          "text": "145) Stanisław Lem, Solaris, Cyberiada;",
+          "items": []
+        },
+        {
+          "code": "S1.G45",
+          "label": null,
+          "text": "146) Michaił Lermontow, Maskarada;",
+          "items": []
+        },
+        {
+          "code": "S1.G46",
+          "label": null,
+          "text": "147) Bolesław Leśmian, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G47",
+          "label": null,
+          "text": "148) Hanoch Levin, Requiem;",
+          "items": []
+        },
+        {
+          "code": "S1.G48",
+          "label": null,
+          "text": "149) Ewa Lipska, wybrane wiersze, np. ze zbiorów Ja, Czytnik linii papilarnych;",
+          "items": []
+        },
+        {
+          "code": "S1.G49",
+          "label": null,
+          "text": "150) Józef Mackiewicz, teksty katyńskie, np. Zbrodnia katyńska w świetle dokumentów;",
+          "items": []
+        },
+        {
+          "code": "S1.G50",
+          "label": null,
+          "text": "151) Maciej Malinowski, Język niegiętki (wybrany artykuł);",
+          "items": []
+        },
+        {
+          "code": "S1.G51",
+          "label": null,
+          "text": "152) Thomas Mann, Czarodziejska góra;",
+          "items": []
+        },
+        {
+          "code": "S1.G52",
+          "label": null,
+          "text": "153) Sándor Márai, Żar (I wyd. pol. 2000), Krew świętego Januarego (I wyd. pol. 2006), Występ gościnny w Bolzano (I wyd. pol. 2005);",
+          "items": []
+        },
+        {
+          "code": "S1.G53",
+          "label": null,
+          "text": "154) Małgorzata Marcjanik, Polska grzeczność językowa;",
+          "items": []
+        },
+        {
+          "code": "S1.G54",
+          "label": null,
+          "text": "155) Gabriel García Márquez, Miłość w czasach zarazy, Sto lat samotności; 156) Dorota Masłowska, Między nami dobrze jest, Wojna polsko-ruska pod flagą białoczerwoną, Inni ludzie;",
+          "items": []
+        },
+        {
+          "code": "S1.G55",
+          "label": null,
+          "text": "157) Elle McNicoll, Iskry w mojej głowie;",
+          "items": []
+        },
+        {
+          "code": "S1.G56",
+          "label": null,
+          "text": "158) Jan Mencwel, Hydrozagadka. Kto zabiera polską wodę i jak ją odzyskać;",
+          "items": []
+        },
+        {
+          "code": "S1.G57",
+          "label": null,
+          "text": "159) Adam Mickiewicz, Dziady część II, III, IV, Oda do młodości, Sonety krymskie, Ballady i romanse, Liryki lozańskie;",
+          "items": []
+        },
+        {
+          "code": "S1.G58",
+          "label": null,
+          "text": "160) Jarosław Mikołajewski, Wielki przypływ;",
+          "items": []
+        },
+        {
+          "code": "S1.G59",
+          "label": null,
+          "text": "161) Madeline Miller, Kirke;",
+          "items": []
+        },
+        {
+          "code": "S1.G60",
+          "label": null,
+          "text": "162) Krystyna Miłobędzka, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G61",
+          "label": null,
+          "text": "163) Czesław Miłosz, Zniewolony umysł, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G62",
+          "label": null,
+          "text": "164) Kazimierz Moczarski, Rozmowy z katem;",
+          "items": []
+        },
+        {
+          "code": "S1.G63",
+          "label": null,
+          "text": "165) Andrzej Frycz Modrzewski, O poprawie Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "S1.G64",
+          "label": null,
+          "text": "166) Bart Moeyaert, Gołymi rękoma;",
+          "items": []
+        },
+        {
+          "code": "S1.G65",
+          "label": null,
+          "text": "167) Molier, Świętoszek, Skąpiec;",
+          "items": []
+        },
+        {
+          "code": "S1.G66",
+          "label": null,
+          "text": "168) Kadia Mołodowska, Spadek po pradziadku (I wyd. pol. 2021);",
+          "items": []
+        },
+        {
+          "code": "S1.G67",
+          "label": null,
+          "text": "169) Jan Andrzej Morsztyn, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G68",
+          "label": null,
+          "text": "170) Sławomir Mrożek, Baltazar, Na pełnym morzu, Tango, Śmierć porucznika, Wina i kara;",
+          "items": []
+        },
+        {
+          "code": "S1.G69",
+          "label": null,
+          "text": "171) Weronika Murek, Feinweinblein, Wujaszki, Morowe;",
+          "items": []
+        },
+        {
+          "code": "S1.G70",
+          "label": null,
+          "text": "172) Wiesław Myśliwski, Kamień na kamieniu, Widnokrąg, Traktat o łuskaniu fasoli;",
+          "items": []
+        },
+        {
+          "code": "S1.G71",
+          "label": null,
+          "text": "173) Vladimir Nabokov, Lolita;",
+          "items": []
+        },
+        {
+          "code": "S1.G72",
+          "label": null,
+          "text": "174) Daniel Naborowski, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G73",
+          "label": null,
+          "text": "175) Zofia Nałkowska, Dom kobiet, Dzień jego powrotu, Medaliony, Granica;",
+          "items": []
+        },
+        {
+          "code": "S1.G74",
+          "label": null,
+          "text": "176) Rosa Navarro Durán, Iliada. Wersja nie dla dorosłych;",
+          "items": []
+        },
+        {
+          "code": "S1.G75",
+          "label": null,
+          "text": "177) Pablo Neruda, Wyznaję, że żyłem;",
+          "items": []
+        },
+        {
+          "code": "S1.G76",
+          "label": null,
+          "text": "178) Friedrich Nietzsche, Narodziny tragedii, Tako rzecze Zaratustra; 179) Cyprian Kamil Norwid, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G77",
+          "label": null,
+          "text": "180) Ewa Nowak, Orkan. Depresja, Bardzo biała wrona;",
+          "items": []
+        },
+        {
+          "code": "S1.G78",
+          "label": null,
+          "text": "181) Marek Nowakowski, wybrane opowiadanie z tomu Raport o stanie wojennym;",
+          "items": []
+        },
+        {
+          "code": "S1.G79",
+          "label": null,
+          "text": "182) Yōko Ogawa, Ukochane równanie profesora;",
+          "items": []
+        },
+        {
+          "code": "S1.G80",
+          "label": null,
+          "text": "183) Szymon Opryszek, Woda. Historia pewnego porwania;",
+          "items": []
+        },
+        {
+          "code": "S1.G81",
+          "label": null,
+          "text": "184) Łukasz Orbitowski, Inna dusza, Kult;",
+          "items": []
+        },
+        {
+          "code": "S1.G82",
+          "label": null,
+          "text": "185) George Orwell, Folwark zwierzęcy, Rok 1984;",
+          "items": []
+        },
+        {
+          "code": "S1.G83",
+          "label": null,
+          "text": "186) Eliza Orzeszkowa, Nad Niemnem, Cham, wybrane krótkie formy prozatorskie, np. A... B... C..., Pytania, Ogniwa, Czego na świecie szukał Smutek, Wesele Wiesiołka oraz z cyklu Gloria victis, wybrana publicystyka, np. Kilka słów o kobietach, Cnoty proste;",
+          "items": []
+        },
+        {
+          "code": "S1.G84",
+          "label": null,
+          "text": "187) Ferdynand Antoni Ossendowski, Zwierzęta, ludzie, bogowie;",
+          "items": []
+        },
+        {
+          "code": "S1.G85",
+          "label": null,
+          "text": "188) Maria Pawlikowska-Jasnorzewska, Gąsiornica, Baba-Dziwo, Szofer Archibald, Mrówki;",
+          "items": []
+        },
+        {
+          "code": "S1.G86",
+          "label": null,
+          "text": "189) Maria Pawlikowska-Jasnorzewska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G87",
+          "label": null,
+          "text": "190) Icchok Lejb Perec, Cud chanukowy;",
+          "items": []
+        },
+        {
+          "code": "S1.G88",
+          "label": null,
+          "text": "191) Pieśń o Rolandzie;",
+          "items": []
+        },
+        {
+          "code": "S1.G89",
+          "label": null,
+          "text": "192) Jerzy Pilch, Pod Mocnym Aniołem;",
+          "items": []
+        },
+        {
+          "code": "S1.G90",
+          "label": null,
+          "text": "193) Witold Pilecki, Raport z 1945 roku;",
+          "items": []
+        },
+        {
+          "code": "S1.G91",
+          "label": null,
+          "text": "194) Eliza Piotrowska, Obczyzno moja;",
+          "items": []
+        },
+        {
+          "code": "S1.G92",
+          "label": null,
+          "text": "195) Anna Piwkowska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G93",
+          "label": null,
+          "text": "196) Platon, Uczta (fragmenty);",
+          "items": []
+        },
+        {
+          "code": "S1.G94",
+          "label": null,
+          "text": "197) Jacek Podsiadło, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G95",
+          "label": null,
+          "text": "198) Edgar Allan Poe, Zagłada domu Usherów, Czarny kot, Złoty żuk;",
+          "items": []
+        },
+        {
+          "code": "S1.G96",
+          "label": null,
+          "text": "199) Halina Poświatowska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G97",
+          "label": null,
+          "text": "200) Marcel Proust, W poszukiwaniu straconego czasu; 201) Bolesław Prus, Emancypantki, wybrane krótkie formy prozatorskie, np. Sen, Cienie, Pleśń świata, Widziadła;",
+          "items": []
+        },
+        {
+          "code": "S1.G98",
+          "label": null,
+          "text": "202) Bolesław Prus, Kroniki (fragmenty), wybrana publicystyka, np. Najogólniejsze ideały życiowe;",
+          "items": []
+        },
+        {
+          "code": "S1.G99",
+          "label": null,
+          "text": "203) Aneta Prymaka-Oniszk, Kamienie musiały polecieć. Wymazywana przeszłość Podlasia;",
+          "items": []
+        },
+        {
+          "code": "S1.G100",
+          "label": null,
+          "text": "204) Kazimierz Przerwa-Tetmajer, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G101",
+          "label": null,
+          "text": "205) Stanisława Przybyszewska, Sprawa Dantona;",
+          "items": []
+        },
+        {
+          "code": "S1.G102",
+          "label": null,
+          "text": "206) Jadwiga Puzynina, U podstaw etyki mowy;",
+          "items": []
+        },
+        {
+          "code": "S1.G103",
+          "label": null,
+          "text": "207) Radek Rak, Baśń o wężowym sercu albo wtóre słowo o Jakóbie Szeli;",
+          "items": []
+        },
+        {
+          "code": "S1.G104",
+          "label": null,
+          "text": "208) Władysław Stanisław Reymont, Chłopi, Ziemia obiecana;",
+          "items": []
+        },
+        {
+          "code": "S1.G105",
+          "label": null,
+          "text": "209) Yasmina Reza, Bóg mordu;",
+          "items": []
+        },
+        {
+          "code": "S1.G106",
+          "label": null,
+          "text": "210) Rainer Maria Rilke, Elegie duinejskie;",
+          "items": []
+        },
+        {
+          "code": "S1.G107",
+          "label": null,
+          "text": "211) Adam Robiński, Hajstry. Krajobraz bocznych dróg, Kiczery. Podróż przez Bieszczady, Puszcza domowa. Co kryje Kampinos;",
+          "items": []
+        },
+        {
+          "code": "S1.G108",
+          "label": null,
+          "text": "212) Zbigniew Rokita, Kajś. Opowieść o Górnym Śląsku;",
+          "items": []
+        },
+        {
+          "code": "S1.G109",
+          "label": null,
+          "text": "213) Rozmowa Mistrza Polikarpa ze Śmiercią;",
+          "items": []
+        },
+        {
+          "code": "S1.G110",
+          "label": null,
+          "text": "214) Tadeusz Różewicz, Kartoteka, Białe małżeństwo, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G111",
+          "label": null,
+          "text": "215) Tomasz Różycki, Dwanaście stacji, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G112",
+          "label": null,
+          "text": "216) Zyta Rudzka, Ten się śmieje, kto ma zęby;",
+          "items": []
+        },
+        {
+          "code": "S1.G113",
+          "label": null,
+          "text": "217) Ola Rusina, Morele rozkwitają nocą;",
+          "items": []
+        },
+        {
+          "code": "S1.G114",
+          "label": null,
+          "text": "218) Michał Rusinek, Pypcie na języku;",
+          "items": []
+        },
+        {
+          "code": "S1.G115",
+          "label": null,
+          "text": "219) Michał Rusinek, Aneta Załazińska, Jak się dogadać? Czyli retoryka codzienna (lub inne wydania);",
+          "items": []
+        },
+        {
+          "code": "S1.G116",
+          "label": null,
+          "text": "220) Magdalena Rybak, Olśnienia. Chwile, które odmieniają;",
+          "items": []
+        },
+        {
+          "code": "S1.G117",
+          "label": null,
+          "text": "221) Jarosław Marek Rymkiewicz, Juliusz Słowacki pyta o godzinę, wybrane wiersze; 222) Andrzej Sapkowski, cykl Wiedźmin (cykl publikowany od 1986 r., większość tomów po 1989 r.);",
+          "items": []
+        },
+        {
+          "code": "S1.G118",
+          "label": null,
+          "text": "223) Marjane Satrapi, Persepolis;",
+          "items": []
+        },
+        {
+          "code": "S1.G119",
+          "label": null,
+          "text": "224) Éric-Emmanuel Schmitt, Zazdrośnice, Napój miłosny, Marzycielka z Ostendy;",
+          "items": []
+        },
+        {
+          "code": "S1.G120",
+          "label": null,
+          "text": "225) Bruno Schulz, Sklepy cynamonowe;",
+          "items": []
+        },
+        {
+          "code": "S1.G121",
+          "label": null,
+          "text": "226) Mikołaj Sęp-Szarzyński, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G122",
+          "label": null,
+          "text": "227) William Shakespeare, Hamlet, Makbet, Romeo i Julia, Sen nocy letniej;",
+          "items": []
+        },
+        {
+          "code": "S1.G123",
+          "label": null,
+          "text": "228) George Bernard Shaw, Pigmalion;",
+          "items": []
+        },
+        {
+          "code": "S1.G124",
+          "label": null,
+          "text": "229) Warsan Shire, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G125",
+          "label": null,
+          "text": "230) Henryk Sienkiewicz, Ogniem i mieczem, Potop, Pan Wołodyjowski, wybrana krótka forma prozatorska, np. Latarnik, Sachem;",
+          "items": []
+        },
+        {
+          "code": "S1.G126",
+          "label": null,
+          "text": "231) Maciej Sieńczyk, Przygody na bezludnej wyspie bądź inna dowolna praca;",
+          "items": []
+        },
+        {
+          "code": "S1.G127",
+          "label": null,
+          "text": "232) Isaac Bashevis Singer, Dwór, Spuścizna;",
+          "items": []
+        },
+        {
+          "code": "S1.G128",
+          "label": null,
+          "text": "233) Israel Joshua Singer, Bracia Aszkenazy;",
+          "items": []
+        },
+        {
+          "code": "S1.G129",
+          "label": null,
+          "text": "234) Barbara Skarga, O filozofię bać się nie musimy, Człowiek to nie jest piękne zwierzę, Innego końca świata nie będzie;",
+          "items": []
+        },
+        {
+          "code": "S1.G130",
+          "label": null,
+          "text": "235) Skarga umierającego;",
+          "items": []
+        },
+        {
+          "code": "S1.G131",
+          "label": null,
+          "text": "236) Tadeusz Słobodzianek, Nasza klasa. Historia w XIV lekcjach;",
+          "items": []
+        },
+        {
+          "code": "S1.G132",
+          "label": null,
+          "text": "237) Tomasz Słomczyński, Kaszëbë;",
+          "items": []
+        },
+        {
+          "code": "S1.G133",
+          "label": null,
+          "text": "238) Juliusz Słowacki, Kordian, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G134",
+          "label": null,
+          "text": "239) Rachel Smythe, Lore Olympus;",
+          "items": []
+        },
+        {
+          "code": "S1.G135",
+          "label": null,
+          "text": "240) Sofokles, Antygona, Król Edyp;",
+          "items": []
+        },
+        {
+          "code": "S1.G136",
+          "label": null,
+          "text": "241) Aleksander Sołżenicyn, Archipelag Gułag;",
+          "items": []
+        },
+        {
+          "code": "S1.G137",
+          "label": null,
+          "text": "242) Marzena Sowa, Krzysztof Gawronkiewicz, Za dzień, za dwa (seria Powstanie);",
+          "items": []
+        },
+        {
+          "code": "S1.G138",
+          "label": null,
+          "text": "243) Marzena Sowa, Sylvain Savoia, Marzi;",
+          "items": []
+        },
+        {
+          "code": "S1.G139",
+          "label": null,
+          "text": "244) Art Spiegelman, Maus. Opowieść ocalałego; 245) Filip Springer, wybrane reportaże publikowane w „Piśmie”, w tym Zmiana klimatu już tu jest;",
+          "items": []
+        },
+        {
+          "code": "S1.G140",
+          "label": null,
+          "text": "246) Edward Stachura, Siekierezada albo Zima leśnych ludzi;",
+          "items": []
+        },
+        {
+          "code": "S1.G141",
+          "label": null,
+          "text": "247) Leopold Staff, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G142",
+          "label": null,
+          "text": "248) Saša Stanišić, Wilk;",
+          "items": []
+        },
+        {
+          "code": "S1.G143",
+          "label": null,
+          "text": "249) Andrzej Stasiuk, Opowieści galicyjskie;",
+          "items": []
+        },
+        {
+          "code": "S1.G144",
+          "label": null,
+          "text": "250) John Steinbeck, Grona gniewu;",
+          "items": []
+        },
+        {
+          "code": "S1.G145",
+          "label": null,
+          "text": "251) Beata Szady, Wieczny początek. Warmia i Mazury;",
+          "items": []
+        },
+        {
+          "code": "S1.G146",
+          "label": null,
+          "text": "252) Mariusz Szczygieł, Gottland, Kaprysik. Damskie historie, Nie ma, Fakty muszą zatańczyć;",
+          "items": []
+        },
+        {
+          "code": "S1.G147",
+          "label": null,
+          "text": "253) Władysław Szlengel, wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G148",
+          "label": null,
+          "text": "254) Wisława Szymborska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G149",
+          "label": null,
+          "text": "255) Marcin Świetlicki, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G150",
+          "label": null,
+          "text": "256) Władysław Tatarkiewicz, Historia filozofii (fragmenty);",
+          "items": []
+        },
+        {
+          "code": "S1.G151",
+          "label": null,
+          "text": "257) Eugeniusz Tkaczyszyn-Dycki, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G152",
+          "label": null,
+          "text": "258) Olga Tokarczuk, Prawiek i inne czasy, Dom dzienny, dom nocny, E.E., Bieguni, Zgubiona dusza, Opowiadania bizarne;",
+          "items": []
+        },
+        {
+          "code": "S1.G153",
+          "label": null,
+          "text": "259) Lew Tołstoj, Anna Karenina, Wojna i pokój;",
+          "items": []
+        },
+        {
+          "code": "S1.G154",
+          "label": null,
+          "text": "260) św. Tomasz z Akwinu, Suma teologiczna;",
+          "items": []
+        },
+        {
+          "code": "S1.G155",
+          "label": null,
+          "text": "261) Julian Tuwim, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G156",
+          "label": null,
+          "text": "262) Mark Twain, Pamiętniki Adama i Ewy;",
+          "items": []
+        },
+        {
+          "code": "S1.G157",
+          "label": null,
+          "text": "263) Jan Twardowski, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G158",
+          "label": null,
+          "text": "264) Leopold Tyrmand, Dziennik 1954, Zły;",
+          "items": []
+        },
+        {
+          "code": "S1.G159",
+          "label": null,
+          "text": "265) Ingmar Villqist (Jarosław Świerszcz), Noc Helvera;",
+          "items": []
+        },
+        {
+          "code": "S1.G160",
+          "label": null,
+          "text": "266) Kurt Vonnegut, Kocia kołyska;",
+          "items": []
+        },
+        {
+          "code": "S1.G161",
+          "label": null,
+          "text": "267) Małgorzata Warda, 5 sekund do Io; 268) Walt Whitman, Źdźbła trawy;",
+          "items": []
+        },
+        {
+          "code": "S1.G162",
+          "label": null,
+          "text": "269) Marcin Wicha, Proste rzeczy, Rzeczy, których nie wyrzuciłem;",
+          "items": []
+        },
+        {
+          "code": "S1.G163",
+          "label": null,
+          "text": "270) Anna Wierzbicka, Moje podwójne życie: dwa języki, dwie kultury, dwa światy;",
+          "items": []
+        },
+        {
+          "code": "S1.G164",
+          "label": null,
+          "text": "271) Oscar Wilde, Portret Doriana Graya;",
+          "items": []
+        },
+        {
+          "code": "S1.G165",
+          "label": null,
+          "text": "272) Stanisław Ignacy Witkiewicz, Pożegnanie jesieni, Szewcy;",
+          "items": []
+        },
+        {
+          "code": "S1.G166",
+          "label": null,
+          "text": "273) Przemysław Wojcieszek, Made in Poland;",
+          "items": []
+        },
+        {
+          "code": "S1.G167",
+          "label": null,
+          "text": "274) Karol Wojtyła, Przed sklepem jubilera;",
+          "items": []
+        },
+        {
+          "code": "S1.G168",
+          "label": null,
+          "text": "275) Lauren Wolk, Rok, w którym nauczyłam się kłamać;",
+          "items": []
+        },
+        {
+          "code": "S1.G169",
+          "label": null,
+          "text": "276) Wolter, Kandyd;",
+          "items": []
+        },
+        {
+          "code": "S1.G170",
+          "label": null,
+          "text": "277) Współczesny język polski, red. Jerzy Bartmiński;",
+          "items": []
+        },
+        {
+          "code": "S1.G171",
+          "label": null,
+          "text": "278) Wybrane przykłady polskiej piosenki artystycznej, np. Jacka Kaczmarskiego, Jonasza Kofty, Czesława Niemena, Wojciecha Młynarskiego, Agnieszki Osieckiej, Edwarda Stachury;",
+          "items": []
+        },
+        {
+          "code": "S1.G172",
+          "label": null,
+          "text": "279) Wybrane wiersze i piosenki różnych autorów, w tym: Grzegorza Ciechowskiego, Fisza, Krzysztofa „Grabaża” Grabowskiego, Taco Hemingwaya, Huberta „Spiętego” Dobaczewskiego (Lao Che), Łony, Marii Peszek, Ryfa Ri;",
+          "items": []
+        },
+        {
+          "code": "S1.G173",
+          "label": null,
+          "text": "280) Stanisław Wyspiański, Noc listopadowa, Wyzwolenie;",
+          "items": []
+        },
+        {
+          "code": "S1.G174",
+          "label": null,
+          "text": "281) Adam Zagajewski, Poeta rozmawia z filozofem, Solidarność i samotność, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G175",
+          "label": null,
+          "text": "282) Urszula Zajączkowska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "S1.G176",
+          "label": null,
+          "text": "283) Zofia Zaleska, Zaniechanie;",
+          "items": []
+        },
+        {
+          "code": "S1.G177",
+          "label": null,
+          "text": "284) Jewgienij Zamiatin, My;",
+          "items": []
+        },
+        {
+          "code": "S1.G178",
+          "label": null,
+          "text": "285) Gabriela Zapolska, Ich czworo, Moralność pani Dulskiej, Kaśka Kariatyda, Pani Dulska przed sądem, opowiadania z cyklu Menażeria ludzka;",
+          "items": []
+        },
+        {
+          "code": "S1.G179",
+          "label": null,
+          "text": "286) Émile Zola, Germinal, Nana;",
+          "items": []
+        },
+        {
+          "code": "S1.G180",
+          "label": null,
+          "text": "287) Stefan Żeromski, Ludzie bezdomni, Przedwiośnie, Popioły, Siłaczka, Rozdzióbią nas kruki, wrony....",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Proces kształcenia należy organizować w sposób sprzyjający rozwijaniu sprawczości uczniów, ich samodzielności, odpowiedzialności za własne uczenie się oraz dobrostanu. Szkoła zapewnia dostęp do biblioteki i zróżnicowanych tekstów kultury, także w formie cyfrowej, audialnej i audiowizualnej, a w miarę potrzeb – w formatach dostępnych dla osób ze szczególnymi potrzebami. Umożliwia również korzystanie z urządzeń cyfrowych, internetu oraz narzędzi służących do tworzenia, opracowywania i prezentowania treści. Korzystanie z technologii, w tym narzędzi sztucznej inteligencji, powinno odbywać się zgodnie z zasadami bezpieczeństwa, ochrony danych, poszanowania praw autorskich i odpowiedzialności za publikowane treści.\nOrganizacja zajęć powinna umożliwiać różnorodne formy i strategie pracy i komunikacji, w tym pracę indywidualną i zespołową, rozmowę, debatę, działania twórcze, badawcze i projektowe oraz prezentowanie ich efektów. Wskazane jest korzystanie z zasobów instytucji kultury, bibliotek, mediów i środowiska lokalnego, a także – w miarę możliwości – bezpośrednie uczestnictwo w wydarzeniach kulturalnych.\nKształcenie ma charakter spiralny: wiadomości i umiejętności zdobyte na wcześniejszych etapach są utrwalane, pogłębiane i wykorzystywane w coraz bardziej złożonych działaniach. W liceum ogólnokształcącym i technikum uczniowie korzystają z osiągnięć szkoły podstawowej, a w zakresie rozszerzonym – również z wiedzy i umiejętności rozwijanych w zakresie podstawowym.\nRok bazowy służy ugruntowaniu kluczowych umiejętności odbiorczych, komunikacyjnych i tekstotwórczych, nie jest natomiast przeznaczony na systematyczny kurs historii literatury.\nUczniowie powinni samodzielnie pracować z różnorodnymi tekstami kultury: uważnie je czytać, analizować ich język i kompozycję, interpretować, formułować pytania, uzasadniać wnioski oraz tworzyć własne wypowiedzi. Należy stwarzać im okazje do spotkania z tekstami reprezentującymi różne gatunki, media, konwencje, perspektywy i tradycje kulturowe.\nDobór tekstów powinien odpowiadać celom kształcenia, potrzebom rozwojowym uczniów oraz specyfice zespołu klasowego. Swoboda w komponowaniu części listy lektur pozwala uwzględniać ich zainteresowania, doświadczenia i perspektywy. Uczniowie powinni mieć możliwość współdecydowania o wyborze części tekstów, współtworzenia pytań interpretacyjnych oraz wyboru sposobu opracowania i prezentowania efektów pracy.\nW nauczaniu należy przeznaczać czas na podejmowanie decyzji, planowanie i realizowanie działań oraz refleksję nad ich przebiegiem i rezultatami. Szczególne znaczenie mają zadania problemowe, projekty, samodzielne poszukiwania interpretacyjne, działania zespołowe i własna ekspresja artystyczna. Tworzenie tekstów, interpretacji i innych wypowiedzi rozwija wyobraźnię, krytyczne myślenie, umiejętność argumentowania, współpracę, samoregulację i przekonanie o własnej skuteczności.\nNależy systematycznie udzielać uczniom informacji zwrotnej oraz stwarzać warunki do samooceny i oceny koleżeńskiej. W procesie dydaktycznym trzeba uwzględniać zróżnicowane potrzeby, możliwości i doświadczenia uczących się oraz dobierać metody, materiały i formy pracy pozwalające każdemu uczestniczyć w zajęciach i osiągać cele kształcenia.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Język polski jako przedmiot w zakresie podstawowym łączy wiedzę o języku, literaturze i kulturze. Jego celem jest przygotowanie świadomych odbiorców i twórców różnorodnych tekstów kultury zdolnych do interpretowania różnych zjawisk, argumentowania oraz aktywnego uczestnictwa w życiu społecznym. Język polski pełni również kluczową rolę w kształtowaniu relacji społecznych i tożsamości w różnych jej wymiarach, a także w budowaniu pomostu między kulturą pisma a nowymi formami komunikacji (w tym audialnymi i audiowizualnymi oraz związanymi z zastosowaniem sztucznej inteligencji). Służy także wspieraniu postawy patriotycznej w jej nowoczesnym, obywatelskim i społecznym wymiarze.\nPodstawa programowa daje nauczycielowi znaczną swobodę w doborze lektur, aby umożliwić pracę z różnorodnymi tekstami. Podkreśla rolę uważnego i krytycznego czytania oraz analizy i interpretacji tekstów z uwzględnieniem różnych kontekstów, w tym osobistego i społecznego, a także medialnego. W wypadku lektur wskazanych jako obowiązkowe do przeczytania jednym z ważnych narzędzi interpretacyjnych powinna być wiedza historycznoliteracka, niekoniecznie jednak opierająca się na sztywnej periodyzacji.\nNa zajęciach języka polskiego uczniowie rozwijają umiejętności językowe i komunikacyjne: uczą się tworzenia wypowiedzi oraz krytycznej analizy współczesnych zjawisk językowych.\nKształcenie polonistyczne rozwija nawyk świadomego uczestnictwa w kulturze i pracy z różnymi tekstami kultury traktowanymi jako równorzędne źródła interpretacji i refleksji; w zakresie rozszerzonym pogłębia perspektywę historyczno- i teoretycznoliteracką oraz językoznawczą, oferując różne narzędzia interpretacyjne. Wiąże się to m.in. z kształceniem umiejętności formułowania problemów badawczych, dokonywania interpretacji porównawczej, wykorzystywania wiedzy o języku do analizy dzieł oraz tworzenia wypowiedzi eseistycznych i argumentacyjnych, a także korzystania z różnorodnych metod interpretacyjnych i szerokiego spektrum tekstów kultury. Na III etapie edukacyjnym obowiązuje znajomość oraz utrwalanie, poszerzanie i doskonalenie wiadomości i umiejętności nabytych w szkole podstawowej w zakresie opisanym przez cele kształcenia i wymagania szczegółowe.\nW każdym miejscu, w którym jest mowa o wykorzystywaniu pojęć, należy przez to rozumieć, że uczeń zna i definiuje pojęcia wymienione w danym dziale oraz świadomie posługuje się nimi w swojej pracy. Nauczyciel może rozszerzyć katalog pojęć, jednak obowiązkowa jest wyłącznie znajomość i umiejętność stosowania pojęć wskazanych w podstawie programowej. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

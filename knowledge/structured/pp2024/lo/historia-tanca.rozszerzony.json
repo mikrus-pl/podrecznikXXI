@@ -1,0 +1,526 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia-tanca",
+  "subjectName": "Historia tańca",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "127–134"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Poznanie tańca i widowiska tanecznego w ujęciu historycznym od zarania dziejów przez starożytność, średniowiecze, renesans, barok, klasycyzm, XIX w. do współczesności. Rozumienie przemian zachodzących w tańcu i widowiskach tanecznych w kontekście uwarunkowań kulturowych, środowiskowych, epok, kierunków i stylów",
+      "text": "Poznanie tańca i widowiska tanecznego w ujęciu historycznym od zarania dziejów przez starożytność, średniowiecze, renesans, barok, klasycyzm, XIX w. do współczesności. Rozumienie przemian zachodzących w tańcu i widowiskach tanecznych w kontekście uwarunkowań kulturowych, środowiskowych, epok, kierunków i stylów."
+    },
+    {
+      "code": "II",
+      "title": "Zapoznanie z dorobkiem artystycznym najwybitniejszych przedstawicieli kultury tanecznej",
+      "text": "Zapoznanie z dorobkiem artystycznym najwybitniejszych przedstawicieli kultury tanecznej."
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie w zakresie rozumienia i stosowania pojęć, terminów oraz faktów z zakresu teorii, historii i estetyki tańca, umożliwiających rozumienie dzieł tanecznych w przekroju historycznym",
+      "text": "Kształcenie w zakresie rozumienia i stosowania pojęć, terminów oraz faktów z zakresu teorii, historii i estetyki tańca, umożliwiających rozumienie dzieł tanecznych w przekroju historycznym."
+    },
+    {
+      "code": "IV",
+      "title": "Dokonywanie opisu i analizy dzieł tanecznych reprezentatywnych dla poszczególnych epok pod względem strukturalnym i estetycznym, z uwzględnieniem treści, techniki, stylu i kierunku tańca, oraz ich interpretacja z uzasadnieniem własnego stanowiska",
+      "text": "Dokonywanie opisu i analizy dzieł tanecznych reprezentatywnych dla poszczególnych epok pod względem strukturalnym i estetycznym, z uwzględnieniem treści, techniki, stylu i kierunku tańca, oraz ich interpretacja z uzasadnieniem własnego stanowiska."
+    },
+    {
+      "code": "V",
+      "title": "Kształcenie umiejętności formułowania logicznej wypowiedzi prezentującej opinię na temat dzieła tanecznego, jego twórców, kultury tanecznej, związków tańca z innymi dziedzinami sztuki, wydarzeniami historycznymi i społecznymi",
+      "text": "Kształcenie umiejętności formułowania logicznej wypowiedzi prezentującej opinię na temat dzieła tanecznego, jego twórców, kultury tanecznej, związków tańca z innymi dziedzinami sztuki, wydarzeniami historycznymi i społecznymi."
+    },
+    {
+      "code": "VI",
+      "title": "Zapoznanie z dziełami tanecznymi",
+      "text": "Zapoznanie z dziełami tanecznymi."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Poznanie tańca i widowiska tanecznego w ujęciu historycznym od zarania dziejów przez starożytność, średniowiecze, renesans, barok, klasycyzm, XIX w. do współczesności. Rozumienie przemian zachodzących w tańcu i widowiskach tanecznych w kontekście uwarunkowań kulturowych, środowiskowych, epok, kierunków i stylów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykazuje się znajomością kultury tanecznej poszczególnych epok, form widowisk tanecznych, stylów i kierunków tańca, z uwzględnieniem:",
+          "items": [
+            {
+              "code": "I.1.a",
+              "label": "a)",
+              "text": "prehistorii (geneza i istota tańca w społeczeństwach pierwotnych, z uwzględnieniem motywów jego powstania),",
+              "items": []
+            },
+            {
+              "code": "I.1.b",
+              "label": "b)",
+              "text": "starożytności (kultura taneczna i teatralna Grecji i Rzymu, ich wpływ na kształtowanie się różnych form teatru i rodzajów tańca w poszczególnych epokach),",
+              "items": []
+            },
+            {
+              "code": "I.1.c",
+              "label": "c)",
+              "text": "średniowiecza (kultura taneczna w okresie chrześcijaństwa, elementy teatralne i taneczne w sztuce średniowiecznych wagantów oraz ich rola w upowszechnianiu i wzbogacaniu kultury tanecznej, początki dworskiej kultury tanecznej),",
+              "items": []
+            },
+            {
+              "code": "I.1.d",
+              "label": "d)",
+              "text": "renesansu (początek widowisk baletowych w Europie, commedia dell’arte, początek widowisk baletowych w Polsce),",
+              "items": []
+            },
+            {
+              "code": "I.1.e",
+              "label": "e)",
+              "text": "baroku (rozkwit baletu dworskiego i początki baletu teatralnego w Europie, profesjonalizacja edukacji tanecznej, widowiska baletowe w Polsce),",
+              "items": []
+            },
+            {
+              "code": "I.1.f",
+              "label": "f)",
+              "text": "klasycyzmu (rozwój baletu teatralnego w Europie, określenie nowych zasad estetyki baletu, reformatorzy, twórcy widowisk baletowych i zawodowi tancerze, balet w XVIII-wiecznej Polsce),",
+              "items": []
+            },
+            {
+              "code": "I.1.g",
+              "label": "g)",
+              "text": "wieku XIX (balet romantyczny i balet divertissement w Europie, balet romantyczny i balet divertissement w Warszawie),",
+              "items": []
+            },
+            {
+              "code": "I.1.h",
+              "label": "h)",
+              "text": "współczesności – XX i XXI w. (reforma baletu klasycznego, związki tańca ze współczesnymi sztukami plastycznymi i muzyką, nowe formy i zasady technik tanecznych, rozwój choreologii, powstanie nowych zespołów tanecznych, rozwój różnych form tańca widowiskowego, rozwój baletu i tańca współczesnego na świecie, awangardowe eksperymenty w dziedzinie teatralizacji tańca, taniec i balet w Polsce);",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "charakteryzuje reprezentatywne dla poszczególnych epok dzieła taneczne oraz reprezentatywne dla poszczególnych epok tańce dawne;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje polskie tańce narodowe w aspekcie historycznym i artystycznym;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "charakteryzuje dokonania wybranych polskich i światowych zespołów baletowych i tanecznych XX i XXI w.;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "omawia polskie i zagraniczne konkursy i festiwale taneczne XX i XXI w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Zapoznanie z dorobkiem artystycznym najwybitniejszych przedstawicieli kultury tanecznej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "charakteryzuje sylwetki i dorobek artystyczny wybranych choreografów zagranicznych, wymienia tytuły dzieł reprezentatywnych dla ich twórczości (Jean Georges Noverre, Jean Dauberval, Filippo Taglioni, August Bournonville, Jules Perrot, Arthur Saint-Léon, Marius Petipa, Lew Iwanow, Michaił Fokin, Wacław Niżyński, Leonid Miasin, Bronisława Niżyńska, George Balanchine, Ninette de Valois, Frederick Ashton, Maurice Béjart, Roland Petit, John Cranko, Jurij Grigorowicz, Jiří Kylián, John Neumeier, Hans van Manen, Jerome Robbins, Borys Ejfman, Mary Wigman, Kurt Jooss, Pina Bausch, Martha Graham, Alvin Ailey, Alvin Nicolais, José Limón, Merce Cunningham, Birgit Cullberg, Mats Ek, William Forsythe, Angelin Preljocaj);",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "charakteryzuje sylwetki i dorobek artystyczny wybranych tancerzy zagranicznych, określa ich emploi i wymienia najważniejsze kreacje sceniczne (Anna Pawłowa, Alicia Alonso, Michaił Barysznikow, Jorge Donn, Isadora Duncan, Margot Fonteyn, Carla Fracci, Sylvie Guillem, Marcia Haydée, Władimir Małachow, Rudolf Nurejew, Maja Plisiecka, Galina Ułanowa);",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "charakteryzuje twórczość wybranych teoretyków tańca i ruchu oraz pedagogów (Pierre Beauchamp, Jean Georges Noverre, Carlo Blasis, Enrico Cecchetti, François Delsarte, Michaił Fokin, Emil Jaques-Dalcroze, Rudolf von Laban, Martha Graham, Doris Humphrey, Agryppina Waganowa);",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "charakteryzuje sylwetki i dorobek artystyczny wybranych choreografów polskich, wymienia tytuły dzieł reprezentatywnych dla ich twórczości (Roman Turczynowicz, Feliks Parnell, Piotr Zajlich, Witold Gruca, Conrad Drzewiecki, Janina Jarzynówna-Sobczak, Teresa Kujawa, Henryk Tomaszewski, Witold Zapała, Elwira Kamińska, Krzysztof Pastor, Emil Wesołowski, Ewa Wycichowska);",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "charakteryzuje sylwetki i dorobek artystyczny wybranych polskich tancerzy, określa ich emploi i wymienia najważniejsze kreacje sceniczne (Konstancja Turczynowiczowa, Aleksander i Antoni Tarnowscy, Feliks Krzesiński, Helena Cholewicka, Halina Szmolcówna, Zygmunt Dąbrowski, Leon Wójcikowski, Olga Sławska, Barbara Bittnerówna, Witold Gruca, Alicja Boniuszko, Olga Sawicka, Stanisław Szymański, Bożena Kociołkowska, Wojciech Wiesiołłowski, Ewa Głowacka).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie w zakresie rozumienia i stosowania pojęć, terminów oraz faktów z zakresu teorii, historii i estetyki tańca, umożliwiających rozumienie dzieł tanecznych w przekroju historycznym",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "stosuje terminy i pojęcia z dziedziny teorii, estetyki i historii tańca dotyczące: notacji tańca, technik tańca, technik wspomagających taniec, formy dzieła tanecznego, procesu powstawania dzieła i kanonów estetycznych sztuki tańca;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "omawia strukturę organizacyjną i zasady funkcjonowania teatru jako miejsca działalności artystycznej choreografa, tancerza i pedagoga tańca;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "charakteryzuje warsztat pracy tancerza, choreografa i pedagoga tańca.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Dokonywanie opisu i analizy dzieł tanecznych reprezentatywnych dla poszczególnych epok pod względem strukturalnym i estetycznym, z uwzględnieniem treści, techniki, stylu i kierunku tańca, oraz ich interpretacja z uzasadnieniem własnego stanowiska",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "opisuje i analizuje techniki tańca oraz kanony estetyczne dzieł tanecznych w kontekście epoki, stylu i kierunku tańca;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "opisuje i analizuje sposoby interpretacji dzieł tanecznych przez choreografów i tancerzy; analizuje rozwój tańca w ujęciu chronologicznym (fakty, cechy epoki, reprezentatywne style i kierunki);",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje dzieło taneczne – jego formę i treść (np. strukturę, wątki fabularne, główne postacie, symbolikę i związki z epoką);",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "analizuje związki tańca z innymi dziedzinami sztuki poprzez interpretację różnych elementów, np. wątku fabularnego zaczerpniętego z literatury, tła dźwiękowego, elementów scenografii oraz wykorzystanych środków multimedialnych;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "opisuje uwarunkowania społeczne i historyczno-kulturowe sztuki tańca ze szczególnym uwzględnieniem:",
+          "items": [
+            {
+              "code": "IV.5.a",
+              "label": "a)",
+              "text": "form tanecznych typowych dla różnych grup społecznych oraz wpływu wydarzeń historycznych na powstawanie nowych kierunków,",
+              "items": []
+            },
+            {
+              "code": "IV.5.b",
+              "label": "b)",
+              "text": "form tanecznych i repertuaru scenicznego,",
+              "items": []
+            },
+            {
+              "code": "IV.5.c",
+              "label": "c)",
+              "text": "związków kultury tanecznej z wydarzeniami politycznymi.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Kształcenie umiejętności formułowania logicznej wypowiedzi prezentującej opinię na temat dzieła tanecznego, jego twórców, kultury tanecznej, związków tańca z innymi dziedzinami sztuki, wydarzeniami historycznymi i społecznymi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "prezentuje poglądy na temat kultury tanecznej i dokonań w dziedzinie tańca;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "porównuje dzieła taneczne, epoki, style, kierunki oraz sposoby interpretacji dzieł tanecznych;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "łączy taniec lub widowisko taneczne z twórcą, epoką, stylem lub kierunkiem tańca;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "dostrzega i opisuje podobieństwa i różnice epok, stylów i kierunków tańca;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "dostrzega i opisuje podobieństwa i różnice interpretacji tych samych dzieł przez różnych choreografów;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "krytycznie ocenia dzieła taneczne, epoki, style i kierunki;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "charakteryzuje osiągnięcia artystyczne tancerzy;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "omawia związki między zjawiskami artystycznymi w dziedzinie tańca a wydarzeniami społeczno-politycznymi i kulturowymi;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "formułuje opinie, dokonując syntezy różnych zjawisk kultury tanecznej reprezentatywnych dla poszczególnych epok, stylów i kierunków (dzieła, twórcy, wykonawcy).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Zapoznanie z dziełami tanecznymi",
+      "intro": "Uczeń zna następujące dzieła taneczne i potrafi dokonać analizy ich środków artystycznych (w nawiasach podano nazwiska choreografów):",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "Sylfida (August Bournonville);",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "Giselle (Jean Coralli i Jules Perrot);",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "Jezioro łabędzie (Marius Petipa i Lew Iwanow);",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "Dziadek do orzechów (Peter Wright);",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "Śpiąca królewna (Marius Petipa, Mats Ek);",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "Coppélia, Młodzieniec i śmierć, Carmen (Roland Petit);",
+          "items": []
+        },
+        {
+          "code": "VI.7",
+          "label": "7)",
+          "text": "Bajadera (Marius Petipa);",
+          "items": []
+        },
+        {
+          "code": "VI.8",
+          "label": "8)",
+          "text": "Don Kichot (Aleksander Gorski lub Michaił Barysznikow);",
+          "items": []
+        },
+        {
+          "code": "VI.9",
+          "label": "9)",
+          "text": "Córka źle strzeżona (Frederick Asthon);",
+          "items": []
+        },
+        {
+          "code": "VI.10",
+          "label": "10)",
+          "text": "Sylfidy, Duch róży, Pietruszka (Michaił Fokin);",
+          "items": []
+        },
+        {
+          "code": "VI.11",
+          "label": "11)",
+          "text": "Popołudnie fauna (Wacław Niżyński);",
+          "items": []
+        },
+        {
+          "code": "VI.12",
+          "label": "12)",
+          "text": "Święto wiosny (Wacław Niżyński, Maurice Béjart);",
+          "items": []
+        },
+        {
+          "code": "VI.13",
+          "label": "13)",
+          "text": "Trójkątny kapelusz (Leonid Miasin);",
+          "items": []
+        },
+        {
+          "code": "VI.14",
+          "label": "14)",
+          "text": "Wesele (Bronisława Niżyńska, Angelin Preljocaj);",
+          "items": []
+        },
+        {
+          "code": "VI.15",
+          "label": "15)",
+          "text": "Serenade, West Symphony (George Balanchine);",
+          "items": []
+        },
+        {
+          "code": "VI.16",
+          "label": "16)",
+          "text": "Romeo i Julia (Leonid Ławrowski lub Krzysztof Pastor, lub Kenneth MacMillan);",
+          "items": []
+        },
+        {
+          "code": "VI.17",
+          "label": "17)",
+          "text": "Bolero (Maurice Béjart);",
+          "items": []
+        },
+        {
+          "code": "VI.18",
+          "label": "18)",
+          "text": "Dama kameliowa (John Neumeier);",
+          "items": []
+        },
+        {
+          "code": "VI.19",
+          "label": "19)",
+          "text": "Czajkowski. Misterium życia i śmierci (Borys Ejfman);",
+          "items": []
+        },
+        {
+          "code": "VI.20",
+          "label": "20)",
+          "text": "Sechs Tanze, Sleepless (Jiří Kylián);",
+          "items": []
+        },
+        {
+          "code": "VI.21",
+          "label": "21)",
+          "text": "Lamentation, El Penitente (Martha Graham);",
+          "items": []
+        },
+        {
+          "code": "VI.22",
+          "label": "22)",
+          "text": "Zielony stół (Kurt Jooss);",
+          "items": []
+        },
+        {
+          "code": "VI.23",
+          "label": "23)",
+          "text": "Revelation, Cry (Alvin Ailey);",
+          "items": []
+        },
+        {
+          "code": "VI.24",
+          "label": "24)",
+          "text": "West Side Story, The Concert (Jerome Robbins);",
+          "items": []
+        },
+        {
+          "code": "VI.25",
+          "label": "25)",
+          "text": "Café Müller (Pina Bausch);",
+          "items": []
+        },
+        {
+          "code": "VI.26",
+          "label": "26)",
+          "text": "Summerspace (Merce Cunningham);",
+          "items": []
+        },
+        {
+          "code": "VI.27",
+          "label": "27)",
+          "text": "Pan Twardowski (Witold Gruca);",
+          "items": []
+        },
+        {
+          "code": "VI.28",
+          "label": "28)",
+          "text": "Niobe (Janina Jarzynówna-Sobczak);",
+          "items": []
+        },
+        {
+          "code": "VI.29",
+          "label": "29)",
+          "text": "Krzesany, Odwieczne pieśni, Adagio (Conrad Drzewiecki);",
+          "items": []
+        },
+        {
+          "code": "VI.30",
+          "label": "30)",
+          "text": "Walka karnawału z postem (Ewa Wycichowska);",
+          "items": []
+        },
+        {
+          "code": "VI.31",
+          "label": "31)",
+          "text": "Menażeria cesarzowej Filissy (Henryk Tomaszewski);",
+          "items": []
+        },
+        {
+          "code": "VI.32",
+          "label": "32)",
+          "text": "Moving Rooms, Burza (Krzysztof Pastor).",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Przy realizacji przedmiotu historia tańca należy uwzględnić wszystkie ujęte cele kształcenia – wymagania ogólne, gdyż są one ze sobą połączone i wzajemnie się dopełniają. W szczególności zaleca się odwoływanie do dzieł tanecznych wymienionych w podstawie programowej w zakresie przedmiotu historia tańca. Przekazywane uczniom wiadomości muszą podlegać odpowiedniemu stopniowaniu trudności i być wielokrotnie utrwalane przy użyciu różnych metod. Zadania stawiane uczniom przez nauczyciela powinny stwarzać szansę osiągnięcia celu i być odpowiednio dostosowane do ich możliwości. Zajęcia należy prowadzić w taki sposób, aby maksymalnie motywować i zachęcać uczniów do samodzielnego pogłębiania wiedzy, mobilizować ich do aktywnego uczestnictwa w życiu kulturalnym, obserwacji spektakli na żywo i w telewizji, korzystania z Internetu oraz tworzenia własnych filmotek. Zaleca się też, aby nauczyciele stosowali zróżnicowane formy działań, metody, techniki i środki dydaktyczne, m.in.:\n1) organizowali warunki umożliwiające uczniowi samodzielne zdobywanie wiedzy dzięki rozwiązywaniu problemów teoretycznych lub praktycznych;\n2) ukierunkowywali działania ucznia w taki sposób, aby po zapoznaniu się z celem zadania, a następnie po obserwacji prawidłowego wykonania zadania przez nauczyciela (innego ucznia) mógł on samodzielnie wykonać takie samo lub podobne zadanie;\n3) uzupełniali zajęcia o projekcje filmów, pracę w grupie, dyskusję i wykład.\nStosowanie zróżnicowanych metod nauczania zapewni uczniom pozyskanie umiejętności: rozumienia, wyjaśniania, uzasadniania, porównywania, analizowania, a także samodzielności działania. Należy również pamiętać o wykorzystaniu w procesie dydaktycznym szeroko rozumianych technik multimedialnych.\nZaleca się zwrócenie szczególnej uwagi na rozwijanie u uczniów umiejętności formułowania własnych osądów i opinii w postaci pisemnej i ustnej wypowiedzi. Wypowiedź powinna być formułowana w sposób logiczny, poparty argumentami wynikającymi z wiedzy ucznia w zakresie epok, kierunków, stylów, dzieł tanecznych, związków tańca z innymi dziedzinami sztuki, wydarzeniami historycznymi, społecznymi, uwarunkowaniami kulturowymi i środowiskowymi. Powinna zawierać uzasadnienie własnego stanowiska. Podczas kształtowania umiejętności analizy dzieła tanecznego należy jednocześnie rozwijać u uczniów umiejętność opisywania z wykorzystaniem środków artystycznych oraz umiejętność formułowania krytycznej wypowiedzi.\nZaleca się prowadzenie zajęć historii tańca w pracowni wyposażonej w komputer z dostępem do Internetu, rzutnik multimedialny i ekran lub tablicę multimedialną, sprzęt do odtwarzania płyt CD i DVD lub innych nośników audio i wideo. Zaleca się ponadto, aby szkoła miała filmotekę zawierającą dzieła taneczne. Szkoła powinna stwarzać uczniom warunki do bezpośredniego obcowania z widowiskiem tanecznym np. przez oglądanie spektakli tanecznych w teatrze.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony jest w akcie samodzielną, pełną listą wymagań (nie odsyła do zakresu podstawowego) – plik zawiera komplet wymagań R w brzmieniu aktu. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania). Przedmiot nowy w załączniku z 2024 r.",
+    "includesBasicScope": false
+  }
+}

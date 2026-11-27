@@ -1,0 +1,490 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "informatyka",
+  "subjectName": "Informatyka",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "252–262"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji."
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych."
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji w postaci tekstu, danych liczbowych, grafiki i multimediów z wykorzystaniem narzędzi cyfrowych, także wspomaganych sztuczną inteligencją."
+    },
+    {
+      "code": "4",
+      "title": null,
+      "text": "Rozwijanie umiejętności bezpiecznego i odpowiedzialnego korzystania z technologii cyfrowych, w tym także narzędzi opartych na sztucznej inteligencji, z uwzględnieniem ich ograniczeń oraz wpływu na człowieka i środowisko."
+    },
+    {
+      "code": "5",
+      "title": null,
+      "text": "Rozwijanie umiejętności krytycznej oceny informacji oraz kształtowanie kompetencji społecznych w środowisku cyfrowym, w tym komunikacji i współpracy, a także kształtowanie postaw związanych z ochroną danych osobowych oraz przestrzeganiem zasad etycznych i prawnych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.1",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem myślenia logicznego, abstrakcyjnego i komputacyjnego oraz z zastosowaniem różnych sposobów reprezentowania informacji.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.1.1",
+          "label": "1)",
+          "text": "ustawia w kolejności liniowej różne obiekty, takie jak: liczby, teksty, obrazki, z uwzględnieniem ich cech i relacji między nimi;"
+        },
+        {
+          "code": "kl4-6.1.2",
+          "label": "2)",
+          "text": "rozwiązuje sytuacje problemowe ze swojego otoczenia, stosując podejście komputacyjne;"
+        },
+        {
+          "code": "kl4-6.1.3",
+          "label": "3)",
+          "text": "znajduje w kolekcji obiektów lub w zbiorach informacji elementy o podanych własnościach;"
+        },
+        {
+          "code": "kl4-6.1.4",
+          "label": "4)",
+          "text": "planuje zachowanie robota fizycznego lub robota na ekranie, zmierzające do osiągnięcia przez niego określonego celu."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.2",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.2.1",
+          "label": "1)",
+          "text": "projektuje, tworzy i zapisuje w wybranym środowisku programistycznym pomysły historyjek i rozwiązania problemów, w tym proste algorytmy z wykorzystaniem poleceń sekwencyjnych, warunkowych i iteracyjnych;"
+        },
+        {
+          "code": "kl4-6.2.2",
+          "label": "2)",
+          "text": "tworzy i uruchamia program w wybranym środowisku programistycznym i porównuje jego działanie z przyjętymi założeniami lub testuje na wybranych danych, poprawia zauważone błędy;"
+        },
+        {
+          "code": "kl4-6.2.3",
+          "label": "3)",
+          "text": "uzasadnia swój sposób rozwiązania problemu, objaśnia działanie wybranych instrukcji w programie;"
+        },
+        {
+          "code": "kl4-6.2.4",
+          "label": "4)",
+          "text": "programuje robota fizycznego lub robota na ekranie lub tylko nim steruje w celu wykonania określonego zadania."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.3",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji w postaci tekstu, danych liczbowych, grafiki i multimediów z wykorzystaniem narzędzi cyfrowych, także wspomaganych sztuczną inteligencją.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.3.1",
+          "label": "1)",
+          "text": "tworzy ilustracje w edytorze grafiki, łączy je w spójne kompozycje;"
+        },
+        {
+          "code": "kl4-6.3.2",
+          "label": "2)",
+          "text": "wykonuje w arkuszu kalkulacyjnym proste obliczenia i analizę danych dla zadań z różnych przedmiotów, w tym zadań osadzonych w kontekście rzeczywistym, i uzupełnia je odpowiednimi wykresami, a następnie formułuje wnioski;"
+        },
+        {
+          "code": "kl4-6.3.3",
+          "label": "3)",
+          "text": "opracowuje proste dokumenty tekstowe rozbudowane o ilustracje (np. opisy zrealizowanych projektów, kartki okolicznościowe czy plakaty) i stosuje w nich elementy formatowania odpowiednie do treści, w tym wyliczenia i tabele;"
+        },
+        {
+          "code": "kl4-6.3.4",
+          "label": "4)",
+          "text": "planuje i tworzy prezentacje na różne tematy i dla różnych odbiorców;"
+        },
+        {
+          "code": "kl4-6.3.5",
+          "label": "5)",
+          "text": "przygotowuje materiały multimedialne, łącząc tekst, obraz i proste animacje, także wspomagające naukę innych dziedzin i przedmiotów szkolnych – moduł medialny;"
+        },
+        {
+          "code": "kl4-6.3.6",
+          "label": "6)",
+          "text": "tworzy treści z wykorzystaniem prostych narzędzi sztucznej inteligencji, w tym obrazy, multimedia i teksty;"
+        },
+        {
+          "code": "kl4-6.3.7",
+          "label": "7)",
+          "text": "zapisuje efekty swojej pracy lokalnie oraz w środowisku chmurowym."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.4",
+      "title": "Rozwijanie umiejętności bezpiecznego i odpowiedzialnego korzystania z technologii cyfrowych, w tym także narzędzi opartych na sztucznej inteligencji, z uwzględnieniem ich ograniczeń oraz wpływu na człowieka i środowisko.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.4.1",
+          "label": "1)",
+          "text": "korzysta w sposób celowy i bezpieczny z urządzeń cyfrowych, w tym z zestawu komputerowego;"
+        },
+        {
+          "code": "kl4-6.4.2",
+          "label": "2)",
+          "text": "wyjaśnia funkcjonowanie sieci komputerowej w kontekście komunikacji i dostępu do informacji;"
+        },
+        {
+          "code": "kl4-6.4.3",
+          "label": "3)",
+          "text": "rozpoznaje podejrzane treści on-line i podejmuje podstawowe działania obronne – moduł medialny;"
+        },
+        {
+          "code": "kl4-6.4.4",
+          "label": "4)",
+          "text": "trenuje prosty model sztucznej inteligencji i obserwuje, jak dane wpływają na jego wyniki;"
+        },
+        {
+          "code": "kl4-6.4.5",
+          "label": "5)",
+          "text": "omawia wpływ technologii na środowisko oraz stosuje zasady oszczędzania energii."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.5",
+      "title": "Rozwijanie umiejętności krytycznej oceny informacji oraz kształtowanie kompetencji społecznych w środowisku cyfrowym, w tym komunikacji i współpracy, a także kształtowanie postaw związanych z ochroną danych osobowych oraz przestrzeganiem zasad etycznych i prawnych.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.5.1",
+          "label": "1)",
+          "text": "korzysta z narzędzi cyfrowych do współpracy i tworzenia dokumentów;"
+        },
+        {
+          "code": "kl4-6.5.2",
+          "label": "2)",
+          "text": "komunikuje się w środowisku cyfrowym zgodnie z zasadami netykiety oraz regulaminami platform cyfrowych – moduł medialny;"
+        },
+        {
+          "code": "kl4-6.5.3",
+          "label": "3)",
+          "text": "przestrzega zasad bezpiecznego i higienicznego korzystania z technologii i mediów cyfrowych – moduł medialny;"
+        },
+        {
+          "code": "kl4-6.5.4",
+          "label": "4)",
+          "text": "ocenia konsekwencje różnych zagrożeń cyfrowych oraz wskazuje sposoby reagowania na nie i możliwości uzyskania wsparcia;"
+        },
+        {
+          "code": "kl4-6.5.5",
+          "label": "5)",
+          "text": "chroni dane osobowe, stosując hasła i podstawowe ustawienia prywatności;"
+        },
+        {
+          "code": "kl4-6.5.6",
+          "label": "6)",
+          "text": "respektuje prawa autorskie, podaje źródła wykorzystanych materiałów;"
+        },
+        {
+          "code": "kl4-6.5.7",
+          "label": "7)",
+          "text": "przestrzega zasad licencji na oprogramowanie, z którego korzysta."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.1",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem myślenia logicznego, abstrakcyjnego i komputacyjnego oraz z zastosowaniem sposobów reprezentowania informacji.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.1.1",
+          "label": "1)",
+          "text": "formułuje problem w postaci specyfikacji przez określenie danych i wyników oraz zależności między nimi;"
+        },
+        {
+          "code": "kl7-8.1.2",
+          "label": "2)",
+          "text": "rozwiązuje problem, przechodząc przez kolejne etapy podejścia komputacyjnego, i posługuje się różnymi sposobami przedstawiania rozwiązania;"
+        },
+        {
+          "code": "kl7-8.1.3",
+          "label": "3)",
+          "text": "objaśnia oraz stosuje podstawowe algorytmy na liczbach naturalnych: badanie podzielności liczb, rozkład liczby na czynniki pierwsze, algorytm Euklidesa;"
+        },
+        {
+          "code": "kl7-8.1.4",
+          "label": "4)",
+          "text": "stosuje podstawowe algorytmy do wyszukiwania, zliczania i porządkowania danych, w tym wyszukiwanie w ciągu uporządkowanym i nieuporządkowanym oraz porządkowanie przez wybór lub metodą bąbelkową;"
+        },
+        {
+          "code": "kl7-8.1.5",
+          "label": "5)",
+          "text": "przedstawia sposoby reprezentowania w komputerze wartości logicznych, liczb naturalnych (system binarny), znaków (kody ASCII)."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.2",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.2.1",
+          "label": "1)",
+          "text": "projektuje i programuje rozwiązania zgodnie z etapami procesu rozwiązywania problemów;"
+        },
+        {
+          "code": "kl7-8.2.2",
+          "label": "2)",
+          "text": "stosuje w programach instrukcje wejścia i wyjścia, zmienne, wyrażenia arytmetyczne oraz logiczne, instrukcje warunkowe, instrukcje iteracyjne;"
+        },
+        {
+          "code": "kl7-8.2.3",
+          "label": "3)",
+          "text": "analizuje poprawność działania programu, w tym zgodność ze specyfikacją problemu, i poprawia ewentualne błędy;"
+        },
+        {
+          "code": "kl7-8.2.4",
+          "label": "4)",
+          "text": "implementuje w postaci programów wybrane algorytmy na liczbach naturalnych oraz algorytmy do wyszukiwania, zliczania i porządkowania danych."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.3",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji w postaci tekstu, danych liczbowych, grafiki i multimediów z wykorzystaniem narzędzi cyfrowych, także wspomaganych sztuczną inteligencją.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.3.1",
+          "label": "1)",
+          "text": "projektuje publikacje graficzne z wykorzystaniem narzędzi do edycji grafiki rastrowej i wektorowej, dbając o czytelność oraz spójność wizualną przekazu;"
+        },
+        {
+          "code": "kl7-8.3.2",
+          "label": "2)",
+          "text": "analizuje dane z różnych dziedzin z użyciem arkusza kalkulacyjnego, stosując formuły i różne rodzaje adresowania, porządkuje i filtruje dane, uzupełnia obliczenia odpowiednimi wykresami, a następnie interpretuje wyniki, dostrzega zależności i formułuje wnioski;"
+        },
+        {
+          "code": "kl7-8.3.3",
+          "label": "3)",
+          "text": "tworzy i edytuje złożone dokumenty tekstowe z tabelami, grafiką i fragmentami innych dokumentów, odpowiednio je formatuje, dostosowując do celu oraz odbiorcy;"
+        },
+        {
+          "code": "kl7-8.3.4",
+          "label": "4)",
+          "text": "tworzy prezentacje multimedialne i materiały cyfrowe z wykorzystaniem różnych sposobów reprezentowania informacji i za pomocą różnych narzędzi edytorskich – moduł medialny;"
+        },
+        {
+          "code": "kl7-8.3.5",
+          "label": "5)",
+          "text": "wykorzystuje narzędzia sztucznej inteligencji do wspomagania tworzenia treści, edytuje je i ocenia ich trafność oraz zgodność ze specyfikacją problemu;"
+        },
+        {
+          "code": "kl7-8.3.6",
+          "label": "6)",
+          "text": "tworzy i wypełnia szablon dokumentu elektronicznego (także on-line), wprowadzając wymagane informacje i zachowując jego strukturę;"
+        },
+        {
+          "code": "kl7-8.3.7",
+          "label": "7)",
+          "text": "dobiera formę wypowiedzi cyfrowej (dokument, prezentację, film, raport) odpowiednio do treści i sytuacji komunikacyjnej;"
+        },
+        {
+          "code": "kl7-8.3.8",
+          "label": "8)",
+          "text": "opracowuje prostą stronę internetową zawierającą tekst, obrazy i hiperłącza."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.4",
+      "title": "Rozwijanie umiejętności bezpiecznego i odpowiedzialnego korzystania z technologii cyfrowych, w tym także narzędzi opartych na sztucznej inteligencji, z uwzględnieniem ich ograniczeń oraz wpływu na człowieka i środowisko.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.4.1",
+          "label": "1)",
+          "text": "opisuje budowę i funkcje podstawowych podzespołów komputera i urządzeń cyfrowych;"
+        },
+        {
+          "code": "kl7-8.4.2",
+          "label": "2)",
+          "text": "przedstawia schemat budowy i funkcjonowania sieci lokalnych i Internetu;"
+        },
+        {
+          "code": "kl7-8.4.3",
+          "label": "3)",
+          "text": "trenuje model uczenia maszynowego, analizuje jego działanie oraz modyfikuje dane, aby poprawić precyzję i wiarygodność wyników;"
+        },
+        {
+          "code": "kl7-8.4.4",
+          "label": "4)",
+          "text": "stosuje odpowiedzialne praktyki korzystania z technologii, uwzględniając jej wpływ na środowisko i społeczeństwo, oraz wyjaśnia, czym jest ślad węglowy, i omawia sposoby jego ograniczania."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.5",
+      "title": "Rozwijanie umiejętności krytycznej oceny informacji oraz kształtowanie kompetencji społecznych w środowisku cyfrowym, w tym komunikacji i współpracy, a także kształtowanie postaw związanych z ochroną danych osobowych oraz przestrzeganiem zasad etycznych i prawnych.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.5.1",
+          "label": "1)",
+          "text": "chroni hasła, używa menedżera haseł oraz świadomie zarządza informacjami o sobie udostępnianymi w Internecie;"
+        },
+        {
+          "code": "kl7-8.5.2",
+          "label": "2)",
+          "text": "rozróżnia licencje, zna i stosuje prawo autorskie, korzysta legalnie z zasobów cyfrowych;"
+        },
+        {
+          "code": "kl7-8.5.3",
+          "label": "3)",
+          "text": "rozpoznaje próby wyłudzania danych i stosuje działania zapobiegawcze;"
+        },
+        {
+          "code": "kl7-8.5.4",
+          "label": "4)",
+          "text": "rozpoznaje manipulacje w środowisku cyfrowym oraz ocenia ich skutki etyczne, społeczne i prawne;"
+        },
+        {
+          "code": "kl7-8.5.5",
+          "label": "5)",
+          "text": "próbuje odróżnić treści tworzone przez człowieka od generowanych ze wsparciem sztucznej inteligencji oraz porównuje ich styl, jakość i wartość poznawczą."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.p1",
+      "title": "Doświadczenia edukacyjne (klasy IV–VI)",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "W ramach zajęć z informatyki uczniowie zdobywają doświadczenia edukacyjne, które rozwijają ich myślenie krytyczne i analityczne oraz budują poczucie sprawczości. Mają one charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. W każdym roku nauki uczeń realizuje jedno doświadczenie, przy czym w klasach VII i VIII obowiązkowe jest doświadczenie edukacyjne z algorytmiką i programowaniem, a spośród pozostałych dwóch nauczyciel wybiera jedno. W przypadku klas IV–VI uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.p1.1",
+          "label": "1)",
+          "text": "pracując w grupie, wykorzystuje wybrane narzędzie programistyczne do stworzenia prostego programu komputerowego odpowiadającego na zauważoną potrzebę (np. quiz, grę); program może dotyczyć problemu wynikającego z tematyki zajęć szkolnych; w procesie tworzenia uczeń sprawdza poprawność działania programu, zbiera uwagi, dokonuje poprawek, a ostateczny projekt prezentuje w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "kl4-6.p1.2",
+          "label": "2)",
+          "text": "korzystając z prostych narzędzi cyfrowych, projektuje i realizuje w grupie minikampanię informacyjną na wybrany temat związany z bezpieczeństwem cyfrowym, wpływem technologii na środowisko lub dezinformacją w mediach cyfrowych, gotowy przekaz kieruje do wybranych odbiorców, wykorzystując dostępne kanały komunikacji;"
+        },
+        {
+          "code": "kl4-6.p1.3",
+          "label": "3)",
+          "text": "pracując w grupie, tworzy klasowy kodeks bezpiecznego i etycznego użytkowania technologii, w tym urządzeń cyfrowych, formułuje zasady, uzgadnia je i wdraża, ustalając również sposób ich przestrzegania, po określonym czasie ocenia skuteczność kodeksu i wprowadza niezbędne poprawki."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p1",
+      "title": "Doświadczenia edukacyjne (klasy VII i VIII)",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "W przypadku klas VII i VIII uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.p1.1",
+          "label": "1)",
+          "text": "pracując w grupie, projektuje i tworzy interaktywną symulację lub grę edukacyjną na wybrany temat (np. model układu słonecznego lub prostą grę logiczną), planuje algorytmy sterujące zachowaniem obiektów i wdraża je za pomocą poznanych konstrukcji programistycznych, testuje gotowy projekt, dokumentuje kluczowe fragmenty jego kodu, a następnie prezentuje efekty pracy przed klasą, opowiadając o zastosowanych rozwiązaniach i napotkanych trudnościach;"
+        },
+        {
+          "code": "kl7-8.p1.2",
+          "label": "2)",
+          "text": "pracując w grupie, realizuje interdyscyplinarny projekt zakładający wykorzystanie technologii w działaniach na rzecz dobra wspólnego; projekt ma charakter badawczy lub społeczny; działanie ma zdefiniowany cel, harmonogram i podział zadań; projekt zostaje zrealizowany, podsumowany i zaprezentowany;"
+        },
+        {
+          "code": "kl7-8.p1.3",
+          "label": "3)",
+          "text": "indywidualnie lub w grupie analizuje komunikaty medialne na wybrany temat, uzgodniony wcześniej z nauczycielem, poszukuje w Internecie przekazów różnorodnych pod względem treści i formy (z mediów tradycyjnych i społecznościowych), ocenia ich wiarygodność i identyfikuje próby manipulacji, wnioski z analizy przedstawia w formie ustalonej z nauczycielem."
+        }
+      ]
+    }
+  ],
+  "conditions": "Szkoła zapewnia warunki sprzyjające bezpiecznemu i odpowiedzialnemu korzystaniu z technologii cyfrowych oraz aktywnemu i praktycznemu uczeniu się informatyki. Każdy uczeń ma do dyspozycji stanowisko komputerowe z dostępem do Internetu i odpowiednim oprogramowaniem, obejmującym m.in. edytory tekstu i grafiki, arkusze kalkulacyjne, środowiska programistyczne, narzędzia multimedialne oraz kreatory stron internetowych.\nW procesie nauczania są wykorzystywane nowoczesne narzędzia edukacyjne, takie jak: urządzenia cyfrowe, roboty edukacyjne, zestawy mikrokontrolerów czy platformy chmurowe. Sale przeznaczone do zajęć z informatyki są przystosowane do pracy indywidualnej i w grupie, sprzyjają realizacji projektów oraz stwarzają warunki do prezentacji efektów pracy uczniów.\nNauczanie informatyki opiera się na metodach wspierających sprawczość ucznia i jego aktywne zaangażowanie w proces uczenia się. Szczególnie rekomendowane są:\n1) różnicowanie metod i zadań dydaktycznych, dostosowanie ich do potrzeb, możliwości i stylów uczenia się uczniów;\n2) praca oparta na pytaniach i zadaniach otwartych, rozwijająca ciekawość poznawczą i krytyczne myślenie;\n3) nauczanie przez działanie i eksplorację, oparte na samodzielnym poszukiwaniu rozwiązań i doświadczaniu skutków własnych decyzji;\n4) podejście problemowe i projektowe, łączące teorię z praktyką oraz sprzyjające pracy w grupie.\nWażne jest, aby uczniowie mieli możliwość samodzielnego planowania, testowania i oceny własnych rozwiązań zarówno w pracy indywidualnej, jak i w grupie. Nauczyciel dobiera metody, elastycznie dostosowując je do potrzeb i możliwości uczniów.\nProblemy i projekty podejmowane w ramach zajęć z informatyki mogą odnosić się do różnych dziedzin kształcenia przy zachowaniu informatycznego charakteru działań.\nProgramowanie na lekcji informatyki jest działaniem wspierającym rozwój myślenia komputacyjnego, a także kreatywności i umiejętności rozwiązywania problemów. Realizuje się je zgodnie ze spiralną strukturą nauczania: od prostych działań w środowiskach blokowych i graficznych po bardziej złożone projekty w środowiskach tekstowych.\nWybór rodzaju środowiska programistycznego należy do nauczyciela i powinien być dostosowany do wieku i wcześniejszych doświadczeń uczniów, dostępnych zasobów technicznych oraz innych istotnych uwarunkowań organizacyjnych.\nNiezależnie od wybranego środowiska kluczowa jest realizacja wymagań szczegółowych dotyczących wiedzy i umiejętności, w tym rozwijanie myślenia komputacyjnego, umiejętności projektowania rozwiązań oraz testowania ich poprawności. Proces ten powinien angażować uczniów w analizę problemu, planowanie algorytmu, implementację oraz ocenę działania zaprojektowanego rozwiązania.\nSztuczna inteligencja zmienia sposób, w jaki uczniowie i nauczyciele korzystają z informacji. Ważniejsze od umiejętności wyszukiwania stają się krytyczne myślenie, ocena wiarygodności treści oraz świadome ich wykorzystanie. W tym kontekście kluczowe stają się takie umiejętności, jak: formułowanie trafnych zapytań, analiza treści generowanych przez systemy cyfrowe oraz refleksja nad ich zastosowaniem i konsekwencjami. Nawet jeśli w przyszłości znaczenie tego pojęcia się zmieni, jego obecność pozwala uczniom nie tylko wykorzystywać narzędzia sztucznej inteligencji, ale przede wszystkim:\n1) rozumieć zasady ich działania, w tym podstawowe mechanizmy uczenia maszynowego;\n2) rozpoznawać ich ograniczenia;\n3) podejmować świadome decyzje dotyczące ich stosowania.\nNauczyciel pełni funkcję przewodnika i organizatora procesu uczenia się, wspierając uczniów w samodzielnym dochodzeniu do wiedzy, formułowaniu problemów i projektowaniu rozwiązań z użyciem technologii cyfrowych. Motywuje do zadawania pytań, krytycznego myślenia i analizy informacji, wspiera współpracę uczniów oraz łączenie treści informatycznych z innymi obszarami edukacji.\nTreści i metody nauczania są dostosowywane elastycznie do dynamicznych zmian w dziedzinie technologii cyfrowych oraz aktualnych trendów społeczno-gospodarczych. Istotne jest łączenie teorii z praktyką oraz wykorzystywanie wiedzy i narzędzi cyfrowych w zadaniach bliskich doświadczeniom uczniów. Takie podejście zwiększa użyteczność nauki, wspiera motywację do działania i rozwój kompetencji przyszłości.\nW nauczaniu informatyki nauczyciel uwzględnia także rozwój narzędzi opartych na sztucznej inteligencji, prowadząc uczniów ku świadomemu, odpowiedzialnemu i kreatywnemu korzystaniu z technologii cyfrowych.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "59 wymagań szczegółowych (łącznie z podpunktami), 5 celów ogólnych."
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "bezzalogowe-statki-powietrzne",
+  "subjectName": "Bezzałogowe statki powietrzne",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-bezzalogowe-statki-powietrzne",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Bezzalogowe_statki_powietrzne.txt",
+    "pages": "2–4"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Przygotowanie do bezpiecznej i zgodnej z krajowymi i międzynarodowymi regulacjami eksploatacji bezzałogowych statków powietrznych",
+      "text": "Przygotowanie do bezpiecznej i zgodnej z krajowymi i międzynarodowymi regulacjami eksploatacji bezzałogowych statków powietrznych."
+    },
+    {
+      "code": "2",
+      "title": "Przygotowanie do współpracy z innymi osobami i podmiotami, w tym odpowiedzialnymi za zarządzanie przestrzenią powietrzną i bezpieczeństwo wewnętrzne państwa",
+      "text": "Przygotowanie do współpracy z innymi osobami i podmiotami, w tym odpowiedzialnymi za zarządzanie przestrzenią powietrzną i bezpieczeństwo wewnętrzne państwa."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie wiedzy na temat wykorzystania systemów bezzałogowych w różnych obszarach działalności człowieka – zastosowanie cywilne, komercyjne, badawcze i militarne",
+      "text": "Rozwijanie wiedzy na temat wykorzystania systemów bezzałogowych w różnych obszarach działalności człowieka – zastosowanie cywilne, komercyjne, badawcze i militarne."
+    },
+    {
+      "code": "4",
+      "title": "Kształtowanie postawy etycznego i bezpiecznego eksploatowania bezzałogowych statków powietrznych zwiększającego akceptację społeczną dla powszechnego użytkowania bezzałogowych statków powietrznych",
+      "text": "Kształtowanie postawy etycznego i bezpiecznego eksploatowania bezzałogowych statków powietrznych zwiększającego akceptację społeczną dla powszechnego użytkowania bezzałogowych statków powietrznych."
+    },
+    {
+      "code": "5",
+      "title": "Opanowanie umiejętności praktycznego, kontrolowanego przez pilota operowania bezzałogowym statkiem powietrznym w zasięgu wzroku (VLOS)",
+      "text": "Opanowanie umiejętności praktycznego, kontrolowanego przez pilota operowania bezzałogowym statkiem powietrznym w zasięgu wzroku (VLOS)."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie umiejętności zbierania i analizy danych przekazywanych przez BSP",
+      "text": "Rozwijanie umiejętności zbierania i analizy danych przekazywanych przez BSP."
+    },
+    {
+      "code": "7",
+      "title": "Rozwijanie wiedzy o możliwościach i ograniczeniach oraz zagrożeniach związanych z rozwojem systemów bezzałogowych",
+      "text": "Rozwijanie wiedzy o możliwościach i ograniczeniach oraz zagrożeniach związanych z rozwojem systemów bezzałogowych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Przygotowanie do operacji",
+      "intro": "Pytanie wiodące: Jak przygotować operację z użyciem BSP?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "klasyfikuje systemy bezzałogowe oraz charakteryzuje potencjał i zagrożenia w ich cywilnym i militarnym użytkowaniu;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wyszukuje przepisy i procedury lotnicze, podmioty i organizacje lotnicze, a także kategorie i rodzaje lotów;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wykonuje kolejne czynności z listy kontrolnej (checklisty), zmierzające do bezpiecznego zgłoszenia i wykonania operacji;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "omawia czynniki i warunki meteorologiczne mające wpływ na wykonywanie lotów;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozróżnia obowiązki i zadania pilota, operatora, analityka danych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Wykonywanie operacji",
+      "intro": "Pytanie wiodące: Jak wykonać operację z użyciem BSP?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wykonuje odprawę przed operacją (briefing), w tym definiuje cel i zakres operacji;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyznacza, przygotowuje i zabezpiecza miejsce startu i lądowania BSP oraz miejsce awaryjnego lądowania;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "informuje służby ruchu lotniczego o zamiarze wykonywania lotów;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "przygotowuje BSP do bezpiecznej eksploatacji w tym: sprawdza stan techniczny BSP i poszczególnych podzespołów, aparatury sterującej, poziom naładowania baterii, dokonuje kalibracji;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "ustawia parametry lotu w tym: ograniczenia odległości, wysokości, prędkości, funkcje trybów awaryjnych oraz sensorów dostosowane do celu i zakresu operacji;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "pilotuje BSP w tym: prowadzi skuteczną obserwację, monitoruje parametry lotu, zachowuje bezpieczne odległości, a w razie potrzeby korzysta z funkcji trybu awaryjnego;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wspiera pilota w wykonaniu operacji w tym: analizuje dane z sensorów, prowadzi obserwację BSP i przestrzeni powietrznej, a w razie konieczności ostrzega o niebezpieczeństwie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Zakończenie operacji lub odtworzenie gotowości do operacji",
+      "intro": "Pytanie wiodące: Jak przygotować BSP do ponownej operacji?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wykonuje kolejne czynności z listy kontrolnej (checklisty) zmierzające do zakończenia operacji i odtworzenia gotowości BSP;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "uczestniczy w odprawie po operacji w tym: omawia zaobserwowane zagrożenia, identyfikuje problemy, wyciąga wnioski oraz formułuje spostrzeżenia, dzieli się nimi z innymi członkami zespołu;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wypełnia formularz zgłoszenia zdarzenia lotniczego;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "analizuje dane zebrane za pomocą BSP.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z bezzałogowych statków powietrznych uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "planuje, wykonuje i ocenia operacje z wykorzystaniem bezzałogowych statków powietrznych.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Zajęcia z bezzałogowych statków powietrznych mają charakter praktyczny i kształtują umiejętności pracy w zespole pilot – analityk.\nRealizacja celów kształcenia wymaga odpowiedniego wyposażenia pracowni dydaktycznych. Uczniowie w trakcie zajęć korzystają z systemów bezzałogowych statków powietrznych.\nSzkoła jest zarejestrowanym operatorem systemu bezzałogowego statku powietrznego, prowadzi rejestr pilotów i BSP oraz posiada wewnętrzną instrukcję operacyjną zgodną z wymaganiami rozporządzenia wykonawczego Komisji (UE) 2019/947 z dnia 24 maja 2019 r. w sprawie przepisów i procedur dotyczących eksploatacji bezzałogowych statków powietrznych.\nSzkoła posiada ubezpieczenie odpowiedzialności cywilnej operatora systemu bezzałogowego statku powietrznego.\nNauczyciel prowadzący zajęcia posiada uprawnienia co najmniej STS-01. Zalecane jest posiadanie uprawnień do zadań z zakresu szkolenia praktycznego i oceny umiejętności praktycznych (INS).\nPracownia powinna być wyposażona w:\n1) co najmniej trzy BSP klasy C0–C4 adekwatne do rodzaju wykonywanych lotów w kategorii otwartej, wraz z dodatkowymi aparaturami sterującymi (oznaczone numerem operatora);\n2) co najmniej trzy ekrany zewnętrzne o przekątnej co najmniej 10 cali, z wyjściem i kablem HDMI do wyświetlania obrazu z BSP dla analityka danych;\n3) papierowe mapy przestrzeni powietrznej;\n4) bezprzewodowy dostęp do internetu;\n5) drukarkę, projektor z wyjściem i kablem HDMI;\n6) co najmniej trzy zestawy lądowisk – 5 pachołków do wyznaczania miejsca startu i lądowania, mata;\n7) kamizelki w jaskrawych barwach z napisem PILOT (jedna dla każdego ucznia) i INSTRUKTOR;\n8) środki gaśnicze i zabezpieczające dedykowane do pożarów baterii litowopolimerowych;\n9) co najmniej trzy baterie do każdego BSP wraz z ładowarkami;\n10) kable typu USB, HDMI – w zależności od typów BSP oraz sprzętu komputerowego posiadanego przez szkołę;\n11) walizki do transportu akcesoriów i osprzętu;\n12) bezpieczne torby (LiPo safe) do przechowywania baterii;\n13) bramki lub tor przeszkód dla BSP;\n14) oprogramowanie do tworzenia ortofotomap;\n15) karty microSD kompatybilne z BSP, z adapterami.\nDodatkowo pracownia może być wyposażona w:\n1) przenośne stacje ładowania i magazyny energii;\n2) drony FPV z goglami;\n3) moduły montowane do BSP rozszerzające ich funkcjonalność (np. mechanizmy zrzutu, światła kierunkowe, reflektory, głośniki lub megafony).\nPrzedmiot bezzałogowe statki powietrzne wspiera rozwój kompetencji przekrojowych i sprawczości uczniów przez umożliwienie im działania, podejmowania decyzji, współpracy w grupie oraz refleksji nad skutkami własnych wyborów. Metody pracy powinny kształtować samodzielność, współpracę w grupie, odpowiedzialność, inicjatywę i praktyczne wykorzystanie wiedzy. Przedmiot powinien być także skorelowany ze szkolnymi projektami edukacyjnymi o charakterze interdyscyplinarnym.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Istotą przedmiotu jest przygotowanie uczniów do świadomego, bezpiecznego, odpowiedzialnego i celowego korzystania z bezzałogowych statków powietrznych oraz danych pozyskiwanych z ich wykorzystaniem. Bezzałogowe statki powietrzne to przedmiot o charakterze interdyscyplinarnym, łączący elementy techniki, informatyki, geografii, fizyki, matematyki, kształcenia obronnego oraz edukacji obywatelskiej.\nNauczanie przedmiotu opiera się na łączeniu wiedzy z działaniem praktycznym. Szczególne znaczenie mają zadania problemowe, obserwacje, symulacje, ćwiczenia terenowe i działania zespołowe prowadzące do wykonania operacji (przez jej zaplanowanie i wykonanie), analizę rezultatów i ocenę przebiegu pracy. Zajęcia rozwijają umiejętność obsługi nowoczesnych urządzeń bezzałogowych, a także krytyczne myślenie, rozwiązywanie problemów, współpracę, w tym efektywną komunikację. Stanowią fundament budujący sprawczość uczniów, w szczególności w zakresie nastawienia na rozwój oraz przekonania o własnej skuteczności. Uczniowie opanowują umiejętności zarówno pilota, jak i analityka bezzałogowego statku powietrznego (BSP).\nWażnym wymiarem przedmiotu jest kształtowanie kultury bezpieczeństwa oraz postaw etycznych i prawnych, w tym poszanowania prywatności, ochrony danych, własności i dobra wspólnego.\nOpanowanie przez ucznia wymagań szczegółowych przedmiotu umożliwia wykorzystanie BSP w nauce wielu zawodów, w szczególności w branżach audiowizualnej, budowlanej, chemicznej i ochrony środowiska, elektroenergetycznej, leśnej, ochrony i bezpieczeństwa osób i mienia, ogrodniczej, rolno-hodowlanej, spedycyjno-logistycznej, teleinformatycznej oraz wszystkich transportowych.\nUczniowie, po ukończeniu kształcenia, są przygotowani do egzaminów organizowanych przez Urząd Lotnictwa Cywilnego w celu uzyskania certyfikatu kompetencji pilota bezzałogowego statku powietrznego w kategorii otwartej. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

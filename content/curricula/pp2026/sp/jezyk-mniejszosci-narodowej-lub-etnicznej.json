@@ -1,0 +1,1322 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+  "subjectName": "Język mniejszości narodowej lub etnicznej",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "320–331"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "Efektywne komunikowanie się w języku mniejszości."
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "Rozumienie historii i kultury danej mniejszości."
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "Wprowadzenie w świat wartości takich jak tolerancja, akceptacja, szacunek."
+    },
+    {
+      "code": "4",
+      "title": null,
+      "text": "Rozwijanie krytycznego myślenia przez analizę i interpretację tekstów literackich oraz kulturowych danej mniejszości."
+    },
+    {
+      "code": "5",
+      "title": null,
+      "text": "Wykorzystanie języka mniejszości w rozwijaniu kreatywności."
+    },
+    {
+      "code": "6",
+      "title": null,
+      "text": "Aktywne uczestnictwo w życiu szkolnym i lokalnym z wykorzystaniem języka mniejszości."
+    },
+    {
+      "code": "7",
+      "title": null,
+      "text": "Przygotowanie do funkcjonowania w środowisku zróżnicowanym kulturowo i językowo."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4-6.1",
+      "title": "Ja i moja rodzina.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.1.1",
+          "label": "1)",
+          "text": "przedstawia siebie i członków swojej rodziny;"
+        },
+        {
+          "code": "kl4-6.1.2",
+          "label": "2)",
+          "text": "tworzy proste wypowiedzi o swojej rodzinie, opisując relacje między jej członkami;"
+        },
+        {
+          "code": "kl4-6.1.3",
+          "label": "3)",
+          "text": "konstruuje krótkie dialogi dotyczące rodziny;"
+        },
+        {
+          "code": "kl4-6.1.4",
+          "label": "4)",
+          "text": "opowiada z pomocą nauczyciela o tradycjach rodzinnych w kontekście kultury mniejszości."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.2",
+      "title": "W moim domu.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.2.1",
+          "label": "1)",
+          "text": "rozpoznaje elementarne słownictwo i proste wypowiedzi dotyczące domu, pomieszczeń i codziennych zwyczajów;"
+        },
+        {
+          "code": "kl4-6.2.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach wygląd i funkcje pomieszczeń oraz codzienne czynności domowe;"
+        },
+        {
+          "code": "kl4-6.2.3",
+          "label": "3)",
+          "text": "tworzy proste wypowiedzi na temat wyposażenia domu, wykorzystując podstawowe struktury językowe."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.3",
+      "title": "Mój dzień.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.3.1",
+          "label": "1)",
+          "text": "rozpoznaje proste wypowiedzi dotyczące codziennych aktywności, porządku dnia i organizacji czasu;"
+        },
+        {
+          "code": "kl4-6.3.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach swój plan dnia i obowiązki, stosując podstawowe słownictwo oraz konstrukcje językowe;"
+        },
+        {
+          "code": "kl4-6.3.3",
+          "label": "3)",
+          "text": "wyszukuje informacje o czasie i czynnościach, w tekstach takich jak plan zajęć czy opis dnia;"
+        },
+        {
+          "code": "kl4-6.3.4",
+          "label": "4)",
+          "text": "konstruuje proste wypowiedzi o codziennych wydarzeniach, zachowując ogólną kolejność zdarzeń."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.4",
+      "title": "Czas wolny i hobby.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.4.1",
+          "label": "1)",
+          "text": "rozpoznaje proste wypowiedzi o sposobach spędzania czasu wolnego i zainteresowaniach;"
+        },
+        {
+          "code": "kl4-6.4.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach swoje hobby i popularne formy spędzania wolnego czasu w grupie rówieśniczej;"
+        },
+        {
+          "code": "kl4-6.4.3",
+          "label": "3)",
+          "text": "tworzy proste wypowiedzi pisemne, uwzględniając kontekst kulturowy i językowy;"
+        },
+        {
+          "code": "kl4-6.4.4",
+          "label": "4)",
+          "text": "wyszukuje ogólne informacje o sposobach spędzania wolnego czasu w prostych tekstach kulturowych."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.5",
+      "title": "W szkole.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.5.1",
+          "label": "1)",
+          "text": "opowiada o planie zajęć i zajęciach pozalekcyjnych w szkole;"
+        },
+        {
+          "code": "kl4-6.5.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach pomieszczenia szkolne i ich funkcje;"
+        },
+        {
+          "code": "kl4-6.5.3",
+          "label": "3)",
+          "text": "przedstawia szkołę jako zintegrowane środowisko uczniów, nauczycieli i rodziców;"
+        },
+        {
+          "code": "kl4-6.5.4",
+          "label": "4)",
+          "text": "formułuje krótkie wypowiedzi o szkole i relacjach z rówieśnikami."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.6",
+      "title": "Człowiek – istota biologiczna i społeczna.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.6.1",
+          "label": "1)",
+          "text": "wskazuje elementy różnorodności społecznej i kulturowej;"
+        },
+        {
+          "code": "kl4-6.6.2",
+          "label": "2)",
+          "text": "rozróżnia potrzeby człowieka niezbędne do życia i zdrowia oraz potrzeby wynikające z relacji i funkcjonowania społecznego;"
+        },
+        {
+          "code": "kl4-6.6.3",
+          "label": "3)",
+          "text": "konstruuje krótkie wypowiedzi na temat relacji międzyludzkich;"
+        },
+        {
+          "code": "kl4-6.6.4",
+          "label": "4)",
+          "text": "identyfikuje podstawowe emocje i odpowiednio nimi zarządza."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.7",
+      "title": "Moja miejscowość.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.7.1",
+          "label": "1)",
+          "text": "opisuje w kilku zdaniach swoją miejscowość;"
+        },
+        {
+          "code": "kl4-6.7.2",
+          "label": "2)",
+          "text": "rozpoznaje i nazywa podstawowe symbole lokalne związane z zamieszkiwanym regionem;"
+        },
+        {
+          "code": "kl4-6.7.3",
+          "label": "3)",
+          "text": "konstruuje z pomocą nauczyciela wypowiedzi na temat swojej miejscowości lub okolicy;"
+        },
+        {
+          "code": "kl4-6.7.4",
+          "label": "4)",
+          "text": "pozyskuje podstawowe informacje na temat swojej miejscowości."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.8",
+      "title": "Zwiedzam, więc jestem.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.8.1",
+          "label": "1)",
+          "text": "nazywa z pomocą nauczyciela środki transportu;"
+        },
+        {
+          "code": "kl4-6.8.2",
+          "label": "2)",
+          "text": "opisuje w kilku prostych zdaniach miejsca i zabytki związane z kulturą mniejszości;"
+        },
+        {
+          "code": "kl4-6.8.3",
+          "label": "3)",
+          "text": "pozyskuje podstawowe informacje na temat zabytków z różnych tekstów kultury;"
+        },
+        {
+          "code": "kl4-6.8.4",
+          "label": "4)",
+          "text": "tworzy krótkie wypowiedzi na temat wycieczek szkolnych i wyjść grupowych."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.9",
+      "title": "Środowisko.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.9.1",
+          "label": "1)",
+          "text": "opisuje w kilku zdaniach świat zwierząt i roślin;"
+        },
+        {
+          "code": "kl4-6.9.2",
+          "label": "2)",
+          "text": "tworzy krótkie wypowiedzi na temat krajobrazu swojego regionu;"
+        },
+        {
+          "code": "kl4-6.9.3",
+          "label": "3)",
+          "text": "wskazuje zagrożenia związane z niszczeniem środowiska;"
+        },
+        {
+          "code": "kl4-6.9.4",
+          "label": "4)",
+          "text": "przedstawia szkodliwe dla przyrody skutki działalności człowieka."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.10",
+      "title": "Pory roku i pogoda.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.10.1",
+          "label": "1)",
+          "text": "nazywa z pomocą nauczyciela zjawiska pogodowe i atmosferyczne;"
+        },
+        {
+          "code": "kl4-6.10.2",
+          "label": "2)",
+          "text": "wymienia charakterystyczne cechy pór roku;"
+        },
+        {
+          "code": "kl4-6.10.3",
+          "label": "3)",
+          "text": "opisuje w kilku zdaniach klimat swojego regionu;"
+        },
+        {
+          "code": "kl4-6.10.4",
+          "label": "4)",
+          "text": "tworzy krótkie wypowiedzi na temat ulubionej pory roku."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.11",
+      "title": "Święta i zwyczaje.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.11.1",
+          "label": "1)",
+          "text": "wymienia z pomocą nauczyciela najważniejsze święta celebrowane przez mniejszość, do której należy;"
+        },
+        {
+          "code": "kl4-6.11.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach tradycyjne potrawy, dekoracje i obrzędy;"
+        },
+        {
+          "code": "kl4-6.11.3",
+          "label": "3)",
+          "text": "tworzy proste wypowiedzi na temat wybranych świąt i przygotowań do nich;"
+        },
+        {
+          "code": "kl4-6.11.4",
+          "label": "4)",
+          "text": "wskazuje w tekstach elementy tradycji i symboliki świątecznej."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.12",
+      "title": "W świecie bajek i opowieści.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.12.1",
+          "label": "1)",
+          "text": "czyta teksty poprawnie pod względem interpunkcji, intonacji i wymowy;"
+        },
+        {
+          "code": "kl4-6.12.2",
+          "label": "2)",
+          "text": "analizuje z pomocą nauczyciela teksty literackie i kulturowe;"
+        },
+        {
+          "code": "kl4-6.12.3",
+          "label": "3)",
+          "text": "określa czas i miejsce akcji;"
+        },
+        {
+          "code": "kl4-6.12.4",
+          "label": "4)",
+          "text": "odpowiada na proste pytania dotyczące tekstu czytanego lub słuchanego;"
+        },
+        {
+          "code": "kl4-6.12.5",
+          "label": "5)",
+          "text": "pisze krótki plan wydarzeń lub krótkie streszczenie tekstu."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.13",
+      "title": "Z książką, pędzlem i mikrofonem.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.13.1",
+          "label": "1)",
+          "text": "wymienia głównych przedstawicieli artystów danej mniejszości z różnych dziedzin sztuki;"
+        },
+        {
+          "code": "kl4-6.13.2",
+          "label": "2)",
+          "text": "korzysta z informacji zawartych w różnych źródłach (np. encyklopediach, słownikach i Internecie);"
+        },
+        {
+          "code": "kl4-6.13.3",
+          "label": "3)",
+          "text": "identyfikuje i klasyfikuje teksty kultury (np. rzeźbę, kino, teksty literackie);"
+        },
+        {
+          "code": "kl4-6.13.4",
+          "label": "4)",
+          "text": "tworzy krótką wypowiedź na temat wybranego tekstu kultury."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.14",
+      "title": "Różnorodność kulturowa i mniejszości narodowe.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.14.1",
+          "label": "1)",
+          "text": "wymienia podstawowe pojęcia związane z różnorodnością kulturową i tożsamością;"
+        },
+        {
+          "code": "kl4-6.14.2",
+          "label": "2)",
+          "text": "przedstawia najważniejsze wydarzenia historyczne i kulturalne danej mniejszości;"
+        },
+        {
+          "code": "kl4-6.14.3",
+          "label": "3)",
+          "text": "nazywa i wskazuje na mapie Polski regiony zamieszkiwane przez swoją mniejszość;"
+        },
+        {
+          "code": "kl4-6.14.4",
+          "label": "4)",
+          "text": "rozpoznaje podstawowe zjawiska warunkujące równość i różnorodność społeczną."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.15",
+      "title": "Zakupy i jedzenie.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.15.1",
+          "label": "1)",
+          "text": "wymienia kilka tradycyjnych potraw danej mniejszości;"
+        },
+        {
+          "code": "kl4-6.15.2",
+          "label": "2)",
+          "text": "formułuje krótkie wypowiedzi związane z posiłkami i zakupami;"
+        },
+        {
+          "code": "kl4-6.15.3",
+          "label": "3)",
+          "text": "tworzy podstawową listę zakupów;"
+        },
+        {
+          "code": "kl4-6.15.4",
+          "label": "4)",
+          "text": "konstruuje proste dialogi na temat składania zamówienia w restauracji lub kawiarni."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.16",
+      "title": "Zdrowie.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.16.1",
+          "label": "1)",
+          "text": "nazywa z pomocą nauczyciela instytucje wspierające zdrowie i bezpieczeństwo;"
+        },
+        {
+          "code": "kl4-6.16.2",
+          "label": "2)",
+          "text": "wymienia podstawowe zasady pierwszej pomocy przedmedycznej;"
+        },
+        {
+          "code": "kl4-6.16.3",
+          "label": "3)",
+          "text": "konstruuje krótkie wypowiedzi na temat zdrowia;"
+        },
+        {
+          "code": "kl4-6.16.4",
+          "label": "4)",
+          "text": "opisuje z pomocą nauczyciela podstawowe zasady zdrowego stylu życia;"
+        },
+        {
+          "code": "kl4-6.16.5",
+          "label": "5)",
+          "text": "tworzy krótkie teksty informacyjne dotyczące zdrowia."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.17",
+      "title": "Sport i aktywność fizyczna.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.17.1",
+          "label": "1)",
+          "text": "wymienia podstawowe dyscypliny sportowe;"
+        },
+        {
+          "code": "kl4-6.17.2",
+          "label": "2)",
+          "text": "omawia w prosty sposób wybraną dyscyplinę sportową;"
+        },
+        {
+          "code": "kl4-6.17.3",
+          "label": "3)",
+          "text": "formułuje krótkie wypowiedzi związane z aktywnością fizyczną;"
+        },
+        {
+          "code": "kl4-6.17.4",
+          "label": "4)",
+          "text": "opisuje w kilku zdaniach znanego sportowca."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.18",
+      "title": "Kim chcę być? Zawody i przyszłość.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.18.1",
+          "label": "1)",
+          "text": "wymienia popularne zawody;"
+        },
+        {
+          "code": "kl4-6.18.2",
+          "label": "2)",
+          "text": "opisuje w kilku zdaniach zawody, w tym tradycyjne, wykonywane w danej mniejszości;"
+        },
+        {
+          "code": "kl4-6.18.3",
+          "label": "3)",
+          "text": "konstruuje krótkie wypowiedzi na temat wymarzonego zawodu;"
+        },
+        {
+          "code": "kl4-6.18.4",
+          "label": "4)",
+          "text": "omawia z pomocą nauczyciela teksty literackie i kulturowe o zawodach."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.19",
+      "title": "Klikam, piszę, rozmawiam.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.19.1",
+          "label": "1)",
+          "text": "wymienia podstawowe pojęcia związane z technologiami informacyjnymi;"
+        },
+        {
+          "code": "kl4-6.19.2",
+          "label": "2)",
+          "text": "konstruuje krótkie dialogi na temat najnowszych technologii;"
+        },
+        {
+          "code": "kl4-6.19.3",
+          "label": "3)",
+          "text": "formułuje proste wypowiedzi na podstawie informacji wyszukanych w Internecie;"
+        },
+        {
+          "code": "kl4-6.19.4",
+          "label": "4)",
+          "text": "korzysta z wybranych zasobów internetowych do nauki języka mniejszości;"
+        },
+        {
+          "code": "kl4-6.19.5",
+          "label": "5)",
+          "text": "wskazuje korzyści i zagrożenia związane z wykorzystaniem technologii informacyjnych."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.1",
+      "title": "Ja i moja rodzina.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.1.1",
+          "label": "1)",
+          "text": "tworzy dłuższe wypowiedzi o swojej rodzinie, opisując relacje między jej członkami;"
+        },
+        {
+          "code": "kl7-8.1.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie rodziny w życiu człowieka;"
+        },
+        {
+          "code": "kl7-8.1.3",
+          "label": "3)",
+          "text": "konstruuje rozbudowane dialogi dotyczące rodziny;"
+        },
+        {
+          "code": "kl7-8.1.4",
+          "label": "4)",
+          "text": "opowiada samodzielnie o tradycjach rodzinnych w kontekście kultury mniejszości."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.2",
+      "title": "W moim domu.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.2.1",
+          "label": "1)",
+          "text": "interpretuje złożone wypowiedzi oraz szczegółowo opisuje funkcje pomieszczeń i codzienne czynności w kontekście kultury danej mniejszości;"
+        },
+        {
+          "code": "kl7-8.2.2",
+          "label": "2)",
+          "text": "analizuje samodzielnie teksty tematyczne, odszukując w nich istotne informacje;"
+        },
+        {
+          "code": "kl7-8.2.3",
+          "label": "3)",
+          "text": "porównuje zwyczaje rodzinne, odwołując się do tekstów literackich, kultury i własnych doświadczeń."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.3",
+      "title": "Mój dzień.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.3.1",
+          "label": "1)",
+          "text": "opisuje swój plan dnia i obowiązki, stosując rozbudowane słownictwo oraz konstrukcje językowe;"
+        },
+        {
+          "code": "kl7-8.3.2",
+          "label": "2)",
+          "text": "interpretuje samodzielnie wypowiedzi na temat codziennych czynności i rytmu dnia, rozumiejąc szczegóły oraz zależności czasowe;"
+        },
+        {
+          "code": "kl7-8.3.3",
+          "label": "3)",
+          "text": "porównuje w sposób szczegółowy swój dzień z planem dnia innej osoby lub bohatera tekstu, samodzielnie wskazując podobieństwa i różnice, z odniesieniem do kontekstu kulturowego."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.4",
+      "title": "Czas wolny i hobby.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.4.1",
+          "label": "1)",
+          "text": "formułuje rozbudowane wypowiedzi (np. opowiadania, opisy, notatki) z uwzględnieniem kontekstu kulturowego i językowego;"
+        },
+        {
+          "code": "kl7-8.4.2",
+          "label": "2)",
+          "text": "interpretuje złożone wypowiedzi o hobby, preferencjach i czasie wolnym;"
+        },
+        {
+          "code": "kl7-8.4.3",
+          "label": "3)",
+          "text": "porównuje szczegółowo własne zainteresowania z aktywnościami innych osób lub bohaterów tekstów, wskazując różnice i podobieństwa."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.5",
+      "title": "W szkole.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.5.1",
+          "label": "1)",
+          "text": "charakteryzuje szkołę pod względem struktury, funkcjonowania i wyposażenia;"
+        },
+        {
+          "code": "kl7-8.5.2",
+          "label": "2)",
+          "text": "tworzy rozbudowane wypowiedzi na temat ulubionych przedmiotów szkolnych;"
+        },
+        {
+          "code": "kl7-8.5.3",
+          "label": "3)",
+          "text": "uzasadnia znaczenie szkoły i społeczności szkolnej w życiu jednostki;"
+        },
+        {
+          "code": "kl7-8.5.4",
+          "label": "4)",
+          "text": "porównuje tradycje szkolne danej mniejszości i innych szkół."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.6",
+      "title": "Człowiek – istota biologiczna i społeczna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.6.1",
+          "label": "1)",
+          "text": "charakteryzuje szczegółowo różnorodność społeczną i kulturową;"
+        },
+        {
+          "code": "kl7-8.6.2",
+          "label": "2)",
+          "text": "analizuje wpływ otoczenia na kształtowanie osobowości i tożsamości człowieka;"
+        },
+        {
+          "code": "kl7-8.6.3",
+          "label": "3)",
+          "text": "uzasadnia wpływ człowieka na środowisko;"
+        },
+        {
+          "code": "kl7-8.6.4",
+          "label": "4)",
+          "text": "porównuje wygląd zewnętrzny, cechy charakteru i osobowości rówieśników, wykorzystując rozbudowane słownictwo."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.7",
+      "title": "Moja miejscowość.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.7.1",
+          "label": "1)",
+          "text": "określa położenie i warunki geograficzne swojej miejscowości i okolicy;"
+        },
+        {
+          "code": "kl7-8.7.2",
+          "label": "2)",
+          "text": "pozyskuje z różnych źródeł szczegółowe informacje na temat swojej miejscowości;"
+        },
+        {
+          "code": "kl7-8.7.3",
+          "label": "3)",
+          "text": "opisuje szczegółowo swoją drogę do szkoły;"
+        },
+        {
+          "code": "kl7-8.7.4",
+          "label": "4)",
+          "text": "konstruuje samodzielnie wypowiedzi na temat swojej miejscowości lub okolicy."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.8",
+      "title": "Zwiedzam, więc jestem.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.8.1",
+          "label": "1)",
+          "text": "konstruuje rozbudowane dialogi na temat zabytków i atrakcji turystycznych;"
+        },
+        {
+          "code": "kl7-8.8.2",
+          "label": "2)",
+          "text": "wykorzystuje informacje z różnych źródeł na temat środków transportu podczas planowania podróży;"
+        },
+        {
+          "code": "kl7-8.8.3",
+          "label": "3)",
+          "text": "uzasadnia znaczenie zabytków i miejsc pamięci w budowaniu tożsamości narodowej lub etnicznej;"
+        },
+        {
+          "code": "kl7-8.8.4",
+          "label": "4)",
+          "text": "porównuje różne regiony Polski i świata pod względem atrakcyjności turystycznej."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.9",
+      "title": "Środowisko.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.9.1",
+          "label": "1)",
+          "text": "interpretuje znaczenie przyrody w literaturze i kulturze danej mniejszości;"
+        },
+        {
+          "code": "kl7-8.9.2",
+          "label": "2)",
+          "text": "tworzy rozbudowane wypowiedzi na temat zmiany klimatu;"
+        },
+        {
+          "code": "kl7-8.9.3",
+          "label": "3)",
+          "text": "analizuje zależności między człowiekiem a przyrodą;"
+        },
+        {
+          "code": "kl7-8.9.4",
+          "label": "4)",
+          "text": "argumentuje swoje stanowisko w dyskusji dotyczącej środowiska i ekologii."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.10",
+      "title": "Pory roku i pogoda.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.10.1",
+          "label": "1)",
+          "text": "tworzy rozbudowane wypowiedzi na temat pór roku;"
+        },
+        {
+          "code": "kl7-8.10.2",
+          "label": "2)",
+          "text": "konstruuje dłuższe dialogi na temat pór roku i pogody;"
+        },
+        {
+          "code": "kl7-8.10.3",
+          "label": "3)",
+          "text": "opisuje szczegółowo klimat swojego regionu;"
+        },
+        {
+          "code": "kl7-8.10.4",
+          "label": "4)",
+          "text": "uzasadnia wpływ zjawisk pogodowych na życie codzienne."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.11",
+      "title": "Święta i zwyczaje.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.11.1",
+          "label": "1)",
+          "text": "tworzy złożone wypowiedzi na temat świąt i przygotowań do nich;"
+        },
+        {
+          "code": "kl7-8.11.2",
+          "label": "2)",
+          "text": "opisuje samodzielnie kontekst historyczny wybranych świąt;"
+        },
+        {
+          "code": "kl7-8.11.3",
+          "label": "3)",
+          "text": "wyjaśnia rolę świąt w kształtowaniu tożsamości narodowej lub etnicznej;"
+        },
+        {
+          "code": "kl7-8.11.4",
+          "label": "4)",
+          "text": "porównuje zwyczaje świąteczne różnych społeczności."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.12",
+      "title": "W świecie bajek i opowieści.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.12.1",
+          "label": "1)",
+          "text": "pisze szczegółowy plan wydarzeń lub rozbudowane streszczenie tekstu;"
+        },
+        {
+          "code": "kl7-8.12.2",
+          "label": "2)",
+          "text": "tworzy własne opowieści, wykorzystując rozbudowane słownictwo i konstrukcje językowe;"
+        },
+        {
+          "code": "kl7-8.12.3",
+          "label": "3)",
+          "text": "identyfikuje samodzielnie w tekście elementy kultury narodowej lub etnicznej;"
+        },
+        {
+          "code": "kl7-8.12.4",
+          "label": "4)",
+          "text": "analizuje i interpretuje teksty literackie i kulturowe."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.13",
+      "title": "Z książką, pędzlem i mikrofonem.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.13.1",
+          "label": "1)",
+          "text": "charakteryzuje najważniejszych przedstawicieli artystów danej mniejszości;"
+        },
+        {
+          "code": "kl7-8.13.2",
+          "label": "2)",
+          "text": "uzasadnia potrzebę uczestnictwa w wydarzeniach kulturalnych mniejszości;"
+        },
+        {
+          "code": "kl7-8.13.3",
+          "label": "3)",
+          "text": "tworzy rozbudowaną wypowiedź na temat wybranego tekstu kultury;"
+        },
+        {
+          "code": "kl7-8.13.4",
+          "label": "4)",
+          "text": "interpretuje wybrane teksty kultury (np. obraz, sztukę teatralną, teksty literackie)."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.14",
+      "title": "Różnorodność kulturowa i mniejszości narodowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.14.1",
+          "label": "1)",
+          "text": "charakteryzuje szczegółowo daną mniejszość;"
+        },
+        {
+          "code": "kl7-8.14.2",
+          "label": "2)",
+          "text": "identyfikuje i interpretuje elementy kultury danej mniejszości;"
+        },
+        {
+          "code": "kl7-8.14.3",
+          "label": "3)",
+          "text": "uzasadnia w sposób rozbudowany znaczenie dialogu międzykulturowego dla życia społecznego;"
+        },
+        {
+          "code": "kl7-8.14.4",
+          "label": "4)",
+          "text": "analizuje szczegółowo podobieństwa i różnice kultury polskiej i danej mniejszości;"
+        },
+        {
+          "code": "kl7-8.14.5",
+          "label": "5)",
+          "text": "ocenia rolę integracji społecznej w budowaniu porozumienia międzykulturowego."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.15",
+      "title": "Zakupy i jedzenie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.15.1",
+          "label": "1)",
+          "text": "tworzy szczegółową listę zakupów, uwzględniając miary i wagi produktów;"
+        },
+        {
+          "code": "kl7-8.15.2",
+          "label": "2)",
+          "text": "konstruuje rozbudowane dialogi na temat składania zamówienia w restauracji lub kawiarni;"
+        },
+        {
+          "code": "kl7-8.15.3",
+          "label": "3)",
+          "text": "opisuje szczegółowo zasady zachowania przy stole;"
+        },
+        {
+          "code": "kl7-8.15.4",
+          "label": "4)",
+          "text": "argumentuje swoje zdanie na temat zasad zdrowego odżywiania;"
+        },
+        {
+          "code": "kl7-8.15.5",
+          "label": "5)",
+          "text": "uzasadnia swoje stanowisko dotyczące konsumpcyjnego stylu życia."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.16",
+      "title": "Zdrowie.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.16.1",
+          "label": "1)",
+          "text": "omawia szczegółowo zasady pierwszej pomocy przedmedycznej;"
+        },
+        {
+          "code": "kl7-8.16.2",
+          "label": "2)",
+          "text": "konstruuje rozbudowane dialogi związane z opieką zdrowotną;"
+        },
+        {
+          "code": "kl7-8.16.3",
+          "label": "3)",
+          "text": "opisuje zasady zdrowego stylu życia, promując je w społeczności szkolnej;"
+        },
+        {
+          "code": "kl7-8.16.4",
+          "label": "4)",
+          "text": "konstruuje samodzielnie wypowiedzi na temat higieny, zdrowia i samopoczucia."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.17",
+      "title": "Sport i aktywność fizyczna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.17.1",
+          "label": "1)",
+          "text": "formułuje samodzielnie wypowiedzi związane z aktywnością fizyczną;"
+        },
+        {
+          "code": "kl7-8.17.2",
+          "label": "2)",
+          "text": "charakteryzuje samodzielnie sylwetki znanych sportowców;"
+        },
+        {
+          "code": "kl7-8.17.3",
+          "label": "3)",
+          "text": "argumentuje pozytywny wpływ sportu na życie człowieka;"
+        },
+        {
+          "code": "kl7-8.17.4",
+          "label": "4)",
+          "text": "uzasadnia wpływ mediów na popularność sportu, wykorzystując rozbudowane słownictwo i konstrukcje językowe;"
+        },
+        {
+          "code": "kl7-8.17.5",
+          "label": "5)",
+          "text": "porównuje szczegółowo tradycje sportowe i formy aktywności fizycznej popularne w różnych krajach."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.18",
+      "title": "Kim chcę być? Zawody i przyszłość.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.18.1",
+          "label": "1)",
+          "text": "opisuje krok po kroku swoją przyszłość zawodową;"
+        },
+        {
+          "code": "kl7-8.18.2",
+          "label": "2)",
+          "text": "tworzy list motywacyjny lub CV;"
+        },
+        {
+          "code": "kl7-8.18.3",
+          "label": "3)",
+          "text": "omawia szczegółowo teksty literackie i kulturowe o zawodach;"
+        },
+        {
+          "code": "kl7-8.18.4",
+          "label": "4)",
+          "text": "porównuje zawody pod względem wymagań i umiejętności;"
+        },
+        {
+          "code": "kl7-8.18.5",
+          "label": "5)",
+          "text": "uzasadnia swój wybór zawodu w przyszłości pod kątem posiadanych umiejętności."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.19",
+      "title": "Klikam, piszę, rozmawiam.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.19.1",
+          "label": "1)",
+          "text": "wymienia szczegółowe pojęcia związane z technologiami informacyjnymi i mediami;"
+        },
+        {
+          "code": "kl7-8.19.2",
+          "label": "2)",
+          "text": "konstruuje rozbudowane dialogi na temat najnowszych technologii;"
+        },
+        {
+          "code": "kl7-8.19.3",
+          "label": "3)",
+          "text": "omawia szczegółowo korzyści i zagrożenia związane z wykorzystaniem technologii informacyjnych;"
+        },
+        {
+          "code": "kl7-8.19.4",
+          "label": "4)",
+          "text": "uzasadnia wybór dostępnych form komunikacji w sieci."
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.p1",
+      "title": "Doświadczenia edukacyjne (klasy IV–VI)",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "W ramach zajęć z języka mniejszości narodowej lub etnicznej uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój językowy, osobisty, psychiczny i społeczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. W przypadku klas IV–VI uczeń przynajmniej raz w roku szkolnym:",
+      "items": [
+        {
+          "code": "kl4-6.p1.1",
+          "label": "1)",
+          "text": "bierze udział w wydarzeniu związanym z językiem lub dziedzictwem kulturowym języka mniejszości narodowej lub etnicznej;"
+        },
+        {
+          "code": "kl4-6.p1.2",
+          "label": "2)",
+          "text": "w grupie wybiera lekturę w języku mniejszości narodowej lub etnicznej do omówienia podczas lekcji, a następnie indywidualnie lub w grupie tworzy pracę inspirowaną jej treścią."
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.p1",
+      "title": "Doświadczenia edukacyjne (klasy VII i VIII)",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "Uczeń przynajmniej raz w trakcie nauki w klasach IV–VI, pracując w grupie, planuje i przeprowadza projekt społeczny, którego celem jest promocja języka oraz kultury mniejszości narodowej lub etnicznej. W przypadku klas VII i VIII uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.p1.1",
+          "label": "1)",
+          "text": "przynajmniej raz w roku szkolnym przygotowuje twórczą interpretację lektury w języku mniejszości narodowej lub etnicznej w wybranej formie;"
+        },
+        {
+          "code": "kl7-8.p1.2",
+          "label": "2)",
+          "text": "przynajmniej raz w trakcie nauki w klasach VII i VIII, pracując w grupie, przygotowuje i realizuje wydarzenie kulturalne lub artystyczne w języku mniejszości narodowej lub etnicznej."
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczanie języka mniejszości narodowej lub etnicznej powinno łączyć rozwój językowy uczniów z ich kulturą, historią i tożsamością. Kluczowe jest, aby język był używany w naturalnych sytuacjach, jako narzędzie codziennej komunikacji i wyrażania siebie. Uczniowie powinni mieć możliwość swobodnego mówienia i pisania, tworzenia własnych wypowiedzi oraz prezentowania tematów związanych z ich doświadczeniem. Ważne jest stosowanie aktywnych metod pracy, w tym projektów, inscenizacji, działań grupowych i pracy z tekstami kultury, które angażują i rozwijają samodzielność uczniów. Zajęcia powinny być dostosowane do zróżnicowanego poziomu znajomości języka. Przedmiot pełni funkcję nie tylko edukacyjną, lecz także społeczną, gdyż wzmacnia więzi ze wspólnotą i poczucie przynależności. Dlatego istotna jest współpraca ze środowiskiem lokalnym i rodzinami uczniów. Język mniejszości jest traktowany jako element dziedzictwa i sposób budowania tożsamości, a szkoła wspiera ten proces. Elastyczne podejście do nauczania, dostosowane do lokalnych warunków i potrzeb uczniów, pozwala uczynić ten przedmiot żywym, autentycznym oraz osadzonym w codzienności.\nSzkoła powinna zapewnić odpowiednie warunki organizacyjne i materiałowe oraz wspierać nauczycieli w prowadzeniu zajęć w sposób zaangażowany i zgodny z charakterem mniejszości, którą reprezentują uczniowie.\nZajęcia z języka mniejszości narodowej lub etnicznej wymagają stosowania aktywnych metod, takich jak projekty, debaty, gry językowe, które rozwijają praktyczne umiejętności komunikacyjne i wspierają zaangażowanie. Ważnym elementem jest wykorzystywanie narzędzi cyfrowych w nauce języka. Istotą nauczania jest kontakt z językiem w realnych sytuacjach. Spotkania z przedstawicielami wspólnoty, udział w wydarzeniach kulturalnych czy wycieczki edukacyjne pozwalają na autentyczne zanurzenie w języku i kulturze. Język staje się wtedy nie tylko środkiem porozumiewania się, ale i nośnikiem tożsamości. Treści nauczania mogą być spójnie powiązane z innymi przedmiotami szkolnymi, takimi jak język polski, historia, geografia, plastyka, muzyka czy wychowanie fizyczne. Dzięki temu uczniowie dostrzegają, że język mniejszości znajduje zastosowanie w wielu kontekstach życia szkolnego i społecznego, a także jest żywym mostem łączącym pokolenia, przekazującym wartości, doświadczenia i pamięć zbiorową. Nauka języka mniejszości narodowej lub etnicznej służy nie tylko edukacji, lecz również ochronie dziedzictwa i wzmacnianiu więzi kulturowych w zmieniającym się społeczeństwie.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "159 wymagań szczegółowych (łącznie z podpunktami), 7 celów ogólnych."
+  }
+}

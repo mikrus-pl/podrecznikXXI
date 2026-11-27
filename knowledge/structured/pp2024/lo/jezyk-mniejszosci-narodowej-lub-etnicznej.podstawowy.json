@@ -1,0 +1,625 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+  "subjectName": "Język mniejszości narodowej lub etnicznej",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "378–386"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa narodowego lub etnicznego",
+      "text": "1. Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości narodowej lub etnicznej.\n2. Pogłębianie znajomości historii narodowej lub etnicznej.\n3. Pogłębianie wiedzy z zakresu kultury narodowej lub etnicznej.\n4. Kształtowanie świadomego uczestnictwa w życiu społeczności lokalnej.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Pogłębianie znajomości historii narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Pogłębianie wiedzy z zakresu kultury narodowej lub etnicznej.",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4.",
+          "text": "Kształtowanie świadomego uczestnictwa w życiu społeczności lokalnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "text": "1. Rozumienie wartości języka ojczystego oraz jego funkcji w budowaniu wspólnoty rodzinnej, narodowej i kulturowej.\n2. Kształtowanie odpowiedzialności za świadome posługiwanie się językiem ojczystym.\n3. Poznawanie pojęć służących do opisywania języka jako narzędzia komunikacji.\n4. Zdobycie funkcjonalnej wiedzy na temat wybranych zagadnień z zakresu gramatyki.\n5. Pogłębianie umiejętności porozumiewania się (słuchania, mówienia, czytania i pisania) w sytuacjach prywatnych i publicznych, w tym z osobami z trudnościami w komunikowaniu się.\n6. Pogłębianie umiejętności poprawnego mówienia i pisania zgodnego z zasadami poprawności językowej.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Rozumienie wartości języka ojczystego oraz jego funkcji w budowaniu wspólnoty rodzinnej, narodowej i kulturowej.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Kształtowanie odpowiedzialności za świadome posługiwanie się językiem ojczystym.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Poznawanie pojęć służących do opisywania języka jako narzędzia komunikacji.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Zdobycie funkcjonalnej wiedzy na temat wybranych zagadnień z zakresu gramatyki.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Pogłębianie umiejętności porozumiewania się (słuchania, mówienia, czytania i pisania) w sytuacjach prywatnych i publicznych, w tym z osobami z trudnościami w komunikowaniu się.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Pogłębianie umiejętności poprawnego mówienia i pisania zgodnego z zasadami poprawności językowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "text": "1. Pogłębianie umiejętności analizy i interpretacji utworów literackich i innych tekstów kultury z wykorzystaniem właściwej terminologii.\n2. Rozumienie zależności między wydarzeniami historycznymi a literaturą i kulturą.\n3. Pogłębianie zdolności rozumienia wartości o charakterze narodowym, etnicznym i uniwersalnym.\n4. Kształtowanie świadomego uczestnictwa w kulturze.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Pogłębianie umiejętności analizy i interpretacji utworów literackich i innych tekstów kultury z wykorzystaniem właściwej terminologii.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Rozumienie zależności między wydarzeniami historycznymi a literaturą i kulturą.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Pogłębianie zdolności rozumienia wartości o charakterze narodowym, etnicznym i uniwersalnym.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Kształtowanie świadomego uczestnictwa w kulturze.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "text": "1. Rozwijanie i pogłębianie umiejętności wypowiadania się w różnych formach.\n2. Doskonalenie umiejętności wygłaszania, recytacji i interpretacji głosowej tekstów.\n3. Doskonalenie posługiwania się zasadami retoryki, w szczególności argumentowania.\n4. Doskonalenie umiejętności tworzenia wypowiedzi pisemnych.\n5. Wyrażanie własnych poglądów i opinii.\n6. Tworzenie wypowiedzi pisemnych, z uwzględnieniem estetyki tekstu i zasad jego organizacji, również z wykorzystaniem nowoczesnych technologii.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Rozwijanie i pogłębianie umiejętności wypowiadania się w różnych formach.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Doskonalenie umiejętności wygłaszania, recytacji i interpretacji głosowej tekstów.",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Doskonalenie posługiwania się zasadami retoryki, w szczególności argumentowania.",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4.",
+          "text": "Doskonalenie umiejętności tworzenia wypowiedzi pisemnych.",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5.",
+          "text": "Wyrażanie własnych poglądów i opinii.",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6.",
+          "text": "Tworzenie wypowiedzi pisemnych, z uwzględnieniem estetyki tekstu i zasad jego organizacji, również z wykorzystaniem nowoczesnych technologii.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa narodowego lub etnicznego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "analizuje różne wzorce postaw społecznych, narodowych, obywatelskich, obyczajowych, kulturowych, moralnych, religijnych i w ich kontekście kształtuje swoją tożsamość;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie tematy, motywy, toposy charakterystyczne dla literatury narodowej;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozumie związek poznanych utworów z życiem narodu i różnych grup wspólnotowych;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wykazuje korzyści wynikające z wzajemnego przenikania się kultur.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Gramatyka. Uczeń:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "odmienia części mowy;",
+              "items": []
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "wskazuje różnice między nieodmiennymi częściami mowy;",
+              "items": []
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "wskazuje funkcje składniowe wyrazów użytych w zdaniu;",
+              "items": []
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "analizuje zdania złożone współrzędnie i podrzędnie, rozpoznaje równoważniki zdań;",
+              "items": []
+            },
+            {
+              "code": "II.1.5",
+              "label": "5)",
+              "text": "rozpoznaje znaczenie akcentu wyrazowego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "rozpoznaje wyrazy wieloznaczne i rozumie ich znaczenia w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "rozumie pojęcie stylu, rozpoznaje styl potoczny, urzędowy, artystyczny, naukowy, publicystyczny;",
+              "items": []
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "rozpoznaje funkcję języka w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "dostrzega zróżnicowanie słownictwa rozpoznaje słownictwo ogólnonarodowe i słownictwo o ograniczonym zasięgu (terminy naukowe, neologizmy, eufemizmy i wulgaryzmy);",
+              "items": []
+            },
+            {
+              "code": "II.2.5",
+              "label": "5)",
+              "text": "rozpoznaje wyrazy rodzime i zapożyczone, rozumie ich funkcję w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.2.6",
+              "label": "6)",
+              "text": "rozpoznaje różne odmiany języka, np. potoczny, gwarowy, literacki, dialekt.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "sprawnie posługuje się oficjalną i nieoficjalną odmianą języka narodowego lub etnicznego;",
+              "items": []
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "dostrzega i omawia współczesne zmiany modelu komunikacji językowej (np. różnice między tradycyjną komunikacją ustną lub pisaną a komunikacją przez Internet);",
+              "items": []
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "rozumie konsekwencje stosowania form charakterystycznych dla środków elektronicznych (takich, jak: SMS, e-mail, czat);",
+              "items": []
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "świadomie korzysta z zasobów Internetu, w tym multimedialnych, np. z: bibliotek, słowników on-line, wydawnictw e-book, autorskich stron internetowych twórców; dokonuje wyboru źródeł internetowych, uwzględniając kryterium poprawności rzeczowej oraz krytycznie ocenia ich wartość, przestrzega praw bezpieczeństwa w sieci;",
+              "items": []
+            },
+            {
+              "code": "II.3.5",
+              "label": "5)",
+              "text": "stosuje uczciwe zabiegi perswazyjne, zdając sobie sprawę z ich wartości i funkcji;",
+              "items": []
+            },
+            {
+              "code": "II.3.6",
+              "label": "6)",
+              "text": "rozróżnia pojęcia błędu językowego i innowacji językowej, poprawności i stosowności wypowiedzi; rozpoznaje i poprawia różne typy błędów językowych;",
+              "items": []
+            },
+            {
+              "code": "II.3.7",
+              "label": "7)",
+              "text": "czerpie dodatkowe informacje z przypisu;",
+              "items": []
+            },
+            {
+              "code": "II.3.8",
+              "label": "8)",
+              "text": "stosuje zasady etyki i etykiety językowej, wie, w jaki sposób zwracać się do rozmówcy w zależności od sytuacji i relacji z rozmówcą.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Odbiór przekazu językowego. Uczeń:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "wskazuje charakterystyczne cechy stylu danego tekstu, nazywa zastosowane w nim środki językowe i określa ich funkcje w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "odczytuje sens tekstu (a w nim znaczenia wyrazów, związków frazeologicznych, zdań, grup zdań porządkowanych w akapicie), potrafi wydzielić jego fragmenty i objaśnić ich sens oraz funkcję na tle całości;",
+              "items": []
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "dokonuje logicznego streszczenia tekstu argumentacyjnego (wyróżniając kluczowe pojęcia, twierdzenia i sposób ich uzasadnienia);",
+              "items": []
+            },
+            {
+              "code": "II.4.4",
+              "label": "4)",
+              "text": "odczytuje sens tekstów artystycznych, publicystycznych (artykuł), popularnonaukowych, prasowych (wiadomość, komentarz), również w sieci Internet, uwzględniając zawarte w nich informacje zarówno jawne, jak i ukryte;",
+              "items": []
+            },
+            {
+              "code": "II.4.5",
+              "label": "5)",
+              "text": "nazywa swoje reakcje czytelnicze (np. wrażenia);",
+              "items": []
+            },
+            {
+              "code": "II.4.6",
+              "label": "6)",
+              "text": "formułuje wnioski wynikające z przesłanek zawartych w tekście;",
+              "items": []
+            },
+            {
+              "code": "II.4.7",
+              "label": "7)",
+              "text": "rozpoznaje wypowiedź argumentacyjną, wskazuje tezę, argumenty i wnioski;",
+              "items": []
+            },
+            {
+              "code": "II.4.8",
+              "label": "8)",
+              "text": "rozpoznaje wypowiedź o charakterze informacyjnym, ekspresywnym i impresywnym;",
+              "items": []
+            },
+            {
+              "code": "II.4.9",
+              "label": "9)",
+              "text": "rozpoznaje manipulację językową;",
+              "items": []
+            },
+            {
+              "code": "II.4.10",
+              "label": "10)",
+              "text": "odróżnia opinię od faktu;",
+              "items": []
+            },
+            {
+              "code": "II.4.11",
+              "label": "11)",
+              "text": "rozpoznaje gatunki publicystyczne, prasowe, radiowe i telewizyjne.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Ortografia i interpunkcja. Uczeń:",
+          "items": [
+            {
+              "code": "II.5.1",
+              "label": "1)",
+              "text": "pisze poprawnie pod względem ortograficznym i interpunkcyjnym;",
+              "items": []
+            },
+            {
+              "code": "II.5.2",
+              "label": "2)",
+              "text": "wykorzystuje wiedzę o składni w stosowaniu reguł interpunkcyjnych.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Analiza i interpretacja utworów literackich. Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "zna podstawy periodyzacji literatury mniejszości narodowej lub etnicznej;",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "zna prądy literackie i artystyczne w epokach literackich, określa ich cechy;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "rozpoznaje gatunki literackie, potrafi wymienić ich cechy;",
+              "items": []
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "wskazuje zastosowane w utworze językowe środki wyrazu artystycznego oraz inne wyznaczniki poetyki danego utworu (z zakresu kompozycji) i określa ich funkcje;",
+              "items": []
+            },
+            {
+              "code": "III.1.5",
+              "label": "5)",
+              "text": "korzysta z informacji zawartych w encyklopediach i słownikach w formie książkowej i elektronicznej;",
+              "items": []
+            },
+            {
+              "code": "III.1.6",
+              "label": "6)",
+              "text": "rozpoznaje w utworze sposoby kreowania bohatera i świata przedstawionego (narracja, fabuła, sytuacja liryczna, akcja) oraz różne sposoby pokazywania świata przedstawionego: realizm, fantastyka;",
+              "items": []
+            },
+            {
+              "code": "III.1.7",
+              "label": "7)",
+              "text": "rozpoznaje podstawowe motywy (np. ojczyzny, poety, matki, ziemi, inne) oraz ich funkcje w utworze;",
+              "items": []
+            },
+            {
+              "code": "III.1.8",
+              "label": "8)",
+              "text": "wykorzystuje w interpretacji elementy znaczące dla odczytania sensu utworu (tytuł, podtytuł, puenta, kompozycja, słowa klucze, motto);",
+              "items": []
+            },
+            {
+              "code": "III.1.9",
+              "label": "9)",
+              "text": "wykorzystuje w interpretacji utworu konteksty: literacki, kulturowy, biograficzny;",
+              "items": []
+            },
+            {
+              "code": "III.1.10",
+              "label": "10)",
+              "text": "dostrzega obecne w utworach literackich oraz innych tekstach kultury wartości narodowe i uniwersalne.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "interpretuje dzieła sztuki;",
+              "items": []
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "określa wartości estetyczne poznawanych tekstów kultury.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Mówienie. Uczeń:",
+          "items": [
+            {
+              "code": "IV.1.1",
+              "label": "1)",
+              "text": "tworzy samodzielną wypowiedź argumentacyjną według podstawowych zasad logiki i retoryki (stawia tezę lub hipotezę, dobiera argumenty, porządkuje je, hierarchizuje, dokonuje ich selekcji pod względem użyteczności wypowiedzi, podsumowuje, dobiera przykłady ilustrujące wywód myślowy, przeprowadza prawidłowe wnioskowanie);",
+              "items": []
+            },
+            {
+              "code": "IV.1.2",
+              "label": "2)",
+              "text": "przygotowuje wypowiedź (analizuje temat, dostosowuje do niego formę wypowiedzi, sporządza plan wypowiedzi);",
+              "items": []
+            },
+            {
+              "code": "IV.1.3",
+              "label": "3)",
+              "text": "publicznie wygłasza przygotowaną przez siebie wypowiedź, dbając o dźwiękową wyrazistość przekazu (w tym także tempo mowy i donośność, poprawny akcent wyrazowy oraz poprawną intonację zdania);",
+              "items": []
+            },
+            {
+              "code": "IV.1.4",
+              "label": "4)",
+              "text": "hierarchizuje informacje w zależności od ich funkcji w przekazie.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Pisanie. Uczeń:",
+          "items": [
+            {
+              "code": "IV.2.1",
+              "label": "1)",
+              "text": "hierarchizuje informacje w zależności od ich funkcji w przekazie;",
+              "items": []
+            },
+            {
+              "code": "IV.2.2",
+              "label": "2)",
+              "text": "tworzy dłuższy tekst pisany (rozprawka, recenzja, referat, interpretacja utworu literackiego lub fragmentu) zgodnie z podstawowymi regułami jego organizacji, przestrzegając zasad spójności znaczeniowej i logicznej, w tym celu posługuje się też technologią informacyjno-technologiczną;",
+              "items": []
+            },
+            {
+              "code": "IV.2.3",
+              "label": "3)",
+              "text": "tworzy samodzielną wypowiedź argumentacyjną według podstawowych zasad logiki i retoryki (stawia tezę lub hipotezę, dobiera argumenty, porządkuje je, hierarchizuje, dokonuje ich selekcji pod względem użyteczności wypowiedzi, podsumowuje, dobiera przykłady ilustrujące wywód myślowy, przeprowadza prawidłowe wnioskowanie);",
+              "items": []
+            },
+            {
+              "code": "IV.2.4",
+              "label": "4)",
+              "text": "przygotowuje wypowiedź (analizuje temat, dostosowuje do niego formę wypowiedzi, sporządza plan wypowiedzi);",
+              "items": []
+            },
+            {
+              "code": "IV.2.5",
+              "label": "5)",
+              "text": "opracowuje redakcyjnie własny tekst (dokonuje przeróbek, uzupełnień, transformacji, skrótów, eliminuje przypadkową niejednoznaczność wypowiedzi);",
+              "items": []
+            },
+            {
+              "code": "IV.2.6",
+              "label": "6)",
+              "text": "wykonuje różne działania na tekście cudzym (np. streszcza, parafrazuje, sporządza konspekt, cytuje, sporządza przypisy);",
+              "items": []
+            },
+            {
+              "code": "IV.2.7",
+              "label": "7)",
+              "text": "uwzględnia w interpretacji potrzebne konteksty, np. biograficzny, historyczny.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Liceum ogólnokształcącym i technikum to czas wchodzenia młodego człowieka w dorosłe życie, pogłębiania poczucia własnej świadomości narodowej lub etnicznej, poznawania kultury, doskonalenia umiejętności komunikacyjnych, myślenia konkretnego i abstrakcyjnego. To również okres intensywnego rozwoju osobowości ucznia zarówno pod względem intelektualnym, jak i emocjonalnym, jego zainteresowań, wyznaczania sobie celów, do których dąży. Uczeń tworzy fundamenty swojego światopoglądu, kształtuje hierarchię wartości, samodzielnie analizuje i porządkuje rzeczywistość. Staje się świadomym odbiorcą kultury, potrafi systematyzować swoją wiedzę o języku, tradycji i współczesności, dostrzegać i rozumieć wartości narodowe oraz uniwersalne.\nZadaniem nauczyciela języka mniejszości narodowej lub etnicznej na III etapie edukacyjnym jest przede wszystkim:\n1) pogłębianie poczucia tożsamości narodowej lub etnicznej, szacunku do kultury i tradycji;\n2) rozwijanie motywacji do poznawania języka, kultury, tradycji;\n3) zapoznanie z najważniejszymi tendencjami w kulturze współczesnej mniejszości narodowej lub etnicznej;\n4) kształtowanie postawy otwartości wobec innych kultur i szacunku dla ich dorobku;\n5) pogłębianie umiejętności sprawnego posługiwania się językiem mniejszości narodowej lub etnicznej w różnych sytuacjach komunikacyjnych z zachowaniem norm kultury, etyki i etykiety językowej;\n6) pogłębianie umiejętności posługiwania się różnymi gatunkami wypowiedzi ustnych i pisemnych, które są niezbędne w edukacji szkolnej oraz w różnych sytuacjach życiowych;\n7) inspirowanie ucznia do samodzielnego poszukiwania źródeł wiedzy, również z wykorzystaniem środowiska wirtualnego z zachowaniem zasad bezpieczeństwa w sieci.\nNauczyciel odwołuje się do wiedzy i umiejętności, które uczeń nabył na wcześniejszych etapach edukacyjnych. Wprowadza go w świat kultury wysokiej, uczy świadomego, krytycznego odbioru tekstów kultury. Zwraca uwagę na specyfikę życia mniejszości narodowej lub etnicznej. Stwarza warunki do samodzielnego rozwoju intelektualnego oraz inspiruje do pogłębiania wiedzy. W tym celu stosuje wybrane metody wspierające rozwój ucznia, w tym metodę projektu polegającą na szerokiej współpracy między uczniami. W procesie nauczania są wykorzystywane cyfrowe narzędzia oraz zasoby edukacyjne dostępne w Internecie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Wymiar godzin wg odrębnych przepisów (art. 13 ust. 3 ustawy o systemie oświaty).",
+    "includesBasicScope": null
+  }
+}

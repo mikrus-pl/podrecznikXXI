@@ -1,0 +1,1607 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia",
+  "subjectName": "Historia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "147–171"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Chronologia historyczna",
+      "text": "Uczeń:\n1) porządkuje i synchronizuje wydarzenia z historii powszechnej oraz dziejów ojczystych;\n2) dostrzega zmienność i dynamikę wydarzeń w dziejach, a także ciągłość procesów historycznych i cywilizacyjnych.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "porządkuje i synchronizuje wydarzenia z historii powszechnej oraz dziejów ojczystych;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dostrzega zmienność i dynamikę wydarzeń w dziejach, a także ciągłość procesów historycznych i cywilizacyjnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Analiza i interpretacja historyczna",
+      "text": "Uczeń:\n1) analizuje wydarzenia, zjawiska i procesy historyczne w kontekście epok i dostrzega zależności między różnymi dziedzinami życia społecznego;\n2) rozpoznaje rodzaje źródeł i zna instytucje przechowujące źródła historyczne, ocenia przydatność źródła do wyjaśnienia problemu historycznego;\n3) dostrzega mnogość perspektyw badawczych zmierzających do poznania prawdy o przeszłości oraz różnorakie interpretacje historii i ich przyczyny;\n4) ugruntowuje potrzebę poznawania przeszłości dla rozumienia współczesnych mechanizmów społecznych i kulturowych.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "analizuje wydarzenia, zjawiska i procesy historyczne w kontekście epok i dostrzega zależności między różnymi dziedzinami życia społecznego;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozpoznaje rodzaje źródeł i zna instytucje przechowujące źródła historyczne, ocenia przydatność źródła do wyjaśnienia problemu historycznego;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "dostrzega mnogość perspektyw badawczych zmierzających do poznania prawdy o przeszłości oraz różnorakie interpretacje historii i ich przyczyny;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "ugruntowuje potrzebę poznawania przeszłości dla rozumienia współczesnych mechanizmów społecznych i kulturowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie narracji historycznej",
+      "text": "Uczeń:\n1) tworzy narrację historyczną w ujęciu zarówno przekrojowym, jak i problemowym;\n2) dostrzega problem i buduje argumentację, uwzględniając różne aspekty procesu historycznego;\n3) dokonuje selekcji i hierarchizacji oraz integruje informacje pozyskane z różnych źródeł wiedzy.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "tworzy narrację historyczną w ujęciu zarówno przekrojowym, jak i problemowym;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "dostrzega problem i buduje argumentację, uwzględniając różne aspekty procesu historycznego;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dokonuje selekcji i hierarchizacji oraz integruje informacje pozyskane z różnych źródeł wiedzy.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Historia jako nauka",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+      "items": []
+    },
+    {
+      "code": "II",
+      "title": "Pradzieje i historia starożytnego Wschodu",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia konsekwencje wprowadzenia rolnictwa, hodowli i przejścia do osiadłego trybu życia;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "charakteryzuje organizację państw i strukturę społeczeństw w cywilizacjach starożytnego Dalekiego Wschodu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świat starożytnych Greków",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "porównuje geograficzne uwarunkowania narodzin cywilizacji starożytnego Wschodu i starożytnej Grecji;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "charakteryzuje kolonizację grecką w basenie Morza Śródziemnego i Czarnego w odniesieniu do zasięgu oraz konsekwencji kulturowych, politycznych i gospodarczych;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "ocenia funkcjonowanie demokracji w Atenach czasów Peryklesa;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyjaśnia specyfikę kultury hellenistycznej oraz charakteryzuje założenia edukacji klasycznej i ideał paidei.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Społeczeństwo, życie polityczne i kultura starożytnego Rzymu",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "omawia początki Rzymu;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny kryzysu i upadku republiki rzymskiej;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "charakteryzuje etapy ekspansji rzymskiej;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wyjaśnia pojęcia obywatela i obywatelstwa w polis ateńskiej i republikańskim Rzymie oraz wyjaśnia recepcję antycznego pojęcia obywatela w późniejszych epokach.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Bizancjum i świat islamu",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "charakteryzuje etapy ekspansji Arabów i ocenia ich politykę wobec ludności podbitej;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyjaśnia wzajemne wpływy cywilizacji islamskiej, łacińskiej i bizantyjskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Europa wczesnego średniowiecza",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "charakteryzuje Słowiańszczyznę we wczesnym średniowieczu;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "opisuje proces powstawania pierwszych państw w Europie Środkowo-Wschodniej;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "ocenia znaczenie renesansu karolińskiego dla rozwoju kultury europejskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Europa w okresie krucjat",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "charakteryzuje istotę i przebieg reformy Kościoła w X i XI w. (reformy gregoriańskie);",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "wyjaśnia związek między reformami gregoriańskimi a powstaniem etosu rycerskiego i ruchem krucjatowym;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "charakteryzuje i ocenia rolę zakonów w średniowiecznej Europie;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "charakteryzuje uwarunkowania rekonkwisty i przedstawia jej skutki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Gospodarcze i społeczne realia średniowiecznej Europy",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "opisuje formy produkcji i handlu w średniowieczu;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "charakteryzuje genezę, rozwój i rolę średniowiecznych miast, z uwzględnieniem miejskich republik kupieckich;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "wyjaśnia rolę zmian klimatycznych dla przemian gospodarczych w średniowiecznej Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Polska w okresie wczesnopiastowskim",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "charakteryzuje organizację państwa wczesnopiastowskiego;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "dokonuje bilansu panowania władców piastowskich (do 1138 r.).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Polska w okresie rozbicia dzielnicowego",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "charakteryzuje przebieg walk o tron senioralny w kontekście postanowień tzw. testamentu Bolesława Krzywoustego;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "przedstawia zagrożenia zewnętrzne (Marchia Brandenburska, zakon krzyżacki, Mongołowie);",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "charakteryzuje zasady kolonizacji na prawie niemieckim;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "charakteryzuje proces formowania się społeczeństwa stanowego w Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Europa późnego średniowiecza",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny kryzysu idei władzy uniwersalnej w Europie późnego średniowiecza;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "charakteryzuje kryzysy religijne, polityczne, społeczne i zdrowotne (czarna śmierć) późnego średniowiecza;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wyjaśnia proces powstawania monarchii stanowych w Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Polska w XIV i XV w",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "ocenia znaczenie unii polsko-litewskiej z perspektywy obu narodów;",
+          "items": []
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "rozpoznaje polityczne i kulturowe znaczenie ekspansji wschodniej podjętej w okresie panowania ostatniego Piasta na polskim tronie;",
+          "items": []
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "wyjaśnia wpływ rozwoju przywilejów szlacheckich na sytuację gospodarczą państwa oraz utrwalenie unii polsko-litewskiej;",
+          "items": []
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "charakteryzuje i wyjaśnia znaczenie polskiej szkoły prawa międzynarodowego z XV w.;",
+          "items": []
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "dokonuje bilansu panowania władców panujących w Polsce w XIV i XV w.;",
+          "items": []
+        },
+        {
+          "code": "XII.6",
+          "label": "6)",
+          "text": "ocenia politykę dynastyczną Jagiellonów w XV w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Kultura średniowiecza",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "opisuje rolę uniwersytetów i ich organizację oraz wyjaśnia przyczyny trwałości idei uniwersyteckiej;",
+          "items": []
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "charakteryzuje znaczenie scholastyki dla rozwoju teologii, filozofii i nauk przyrodniczych;",
+          "items": []
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "charakteryzuje przemiany życia religijnego w okresie średniowiecza, w tym rolę franciszkanów i dominikanów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Odkrycia geograficzne i europejski kolonializm doby nowożytnej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "charakteryzuje cywilizacje prekolumbijskie;",
+          "items": []
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "przedstawia proces rozrostu posiadłości kolonialnych państw europejskich w XVI–XVIII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Czasy renesansu",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+      "items": []
+    },
+    {
+      "code": "XVI",
+      "title": "Reformacja i jej skutki",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "porównuje główne zasady luteranizmu, kalwinizmu, anglikanizmu;",
+          "items": []
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "ocenia reformę katolicką oraz kontrreformacyjne działania Kościoła katolickiego, ze szczególnym uwzględnieniem roli jezuitów;",
+          "items": []
+        },
+        {
+          "code": "XVI.3",
+          "label": "3)",
+          "text": "wyjaśnia wpływ reformacji i kontrreformacji na kulturę;",
+          "items": []
+        },
+        {
+          "code": "XVI.4",
+          "label": "4)",
+          "text": "charakteryzuje najważniejsze wojny religijne.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "Europa w XVI i XVII w",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "opisuje proces kształtowania się państwa moskiewskiego/rosyjskiego w XVI i XVII w.;",
+          "items": []
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "charakteryzuje konflikty polityczne w Europie, w uwzględnieniem ekspansji tureckiej i charakteru wojny trzydziestoletniej;",
+          "items": []
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "charakteryzuje przemiany kapitalistyczne w życiu gospodarczym Europy Zachodniej XVI i XVII w.;",
+          "items": []
+        },
+        {
+          "code": "XVII.4",
+          "label": "4)",
+          "text": "wyjaśnia rolę zmian klimatycznych („mała epoka lodowcowa”) dla procesów gospodarczych w Europie;",
+          "items": []
+        },
+        {
+          "code": "XVII.5",
+          "label": "5)",
+          "text": "charakteryzuje sztukę barokową.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Państwo polsko-litewskie w czasach ostatnich Jagiellonów",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "ocenia rozwiązanie problemu państw zakonnych w Prusach i Inflantach;",
+          "items": []
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "wyjaśnia program „zbierania ziem ruskich” i koncepcję „Trzeciego Rzymu” w polityce moskiewskiej w kontekście obecności Rzeczypospolitej na ziemiach litewsko-ruskich;",
+          "items": []
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "charakteryzuje ruch egzekucyjny szlachty i ocenia jego znaczenie dla rozwoju parlamentaryzmu w państwie polsko-litewskim;",
+          "items": []
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "charakteryzuje główne nurty reformacji w państwie polsko-litewskim.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Powstanie Rzeczypospolitej Obojga Narodów",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego.",
+      "items": []
+    },
+    {
+      "code": "XX",
+      "title": "Pierwsze wolne elekcje i ich następstwa",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto charakteryzuje sytuację wewnętrzną i międzynarodową Rzeczypospolitej na początku panowania Zygmunta III Wazy.",
+      "items": []
+    },
+    {
+      "code": "XXI",
+      "title": "Renesans w Polsce",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto ocenia wpływ reformacji i kontrreformacji na rozwój kultury w Rzeczypospolitej Obojga Narodów.",
+      "items": []
+    },
+    {
+      "code": "XXII",
+      "title": "Polityka wewnętrzna i zagraniczna Rzeczypospolitej Obojga Narodów w XVII w",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "przedstawia przebieg wojen toczonych przez Rzeczpospolitą Obojga Narodów w XVII w., z uwzględnieniem roli wybitnych dowódców i polityków, w tym: Stanisława Żółkiewskiego, Jana Karola Chodkiewicza, Stefana Czarnieckiego i Jana III Sobieskiego;",
+          "items": []
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "wyjaśnia okoliczności powstania i treść sarmackiej idei „przedmurza chrześcijaństwa”.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIII",
+      "title": "Ustrój, społeczeństwo i kultura Rzeczypospolitej Obojga Narodów w XVII w",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXIII.1",
+          "label": "1)",
+          "text": "charakteryzuje udział poszczególnych stanów w życiu gospodarczym Rzeczypospolitej Obojga Narodów;",
+          "items": []
+        },
+        {
+          "code": "XXIII.2",
+          "label": "2)",
+          "text": "opisuje i ocenia projekty wzmocnienia władzy królewskiej w Rzeczypospolitej Obojga Narodów;",
+          "items": []
+        },
+        {
+          "code": "XXIII.3",
+          "label": "3)",
+          "text": "charakteryzuje sarmatyzm;",
+          "items": []
+        },
+        {
+          "code": "XXIII.4",
+          "label": "4)",
+          "text": "charakteryzuje atrakcyjność kulturową Rzeczypospolitej dla ościennych narodów w XVII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIV",
+      "title": "Europa w dobie oświecenia",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXIV.1",
+          "label": "1)",
+          "text": "opisuje rozwój parlamentaryzmu i rewolucję przemysłową w Anglii;",
+          "items": []
+        },
+        {
+          "code": "XXIV.2",
+          "label": "2)",
+          "text": "charakteryzuje sztukę klasycystyczną;",
+          "items": []
+        },
+        {
+          "code": "XXIV.3",
+          "label": "3)",
+          "text": "charakteryzuje najważniejsze konflikty polityczne w Europie i na świecie w XVIII w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXV",
+      "title": "Rewolucje XVIII w",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXV.1",
+          "label": "1)",
+          "text": "przedstawia etapy rewolucji francuskiej prowadzące do jej radykalizacji, z uwzględnieniem przyczyn i przebiegu wojny w Wandei;",
+          "items": []
+        },
+        {
+          "code": "XXV.2",
+          "label": "2)",
+          "text": "ocenia znaczenie amerykańskiej wojny o niepodległość i rewolucji francuskiej z perspektywy politycznej, gospodarczej i społecznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVI",
+      "title": "Rzeczpospolita w XVIII w. (od czasów saskich do Konstytucji 3 maja)",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXVI.1",
+          "label": "1)",
+          "text": "charakteryzuje i ocenia projekty naprawy Rzeczypospolitej w I połowie XVIII w.;",
+          "items": []
+        },
+        {
+          "code": "XXVI.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie konfederacji barskiej;",
+          "items": []
+        },
+        {
+          "code": "XXVI.3",
+          "label": "3)",
+          "text": "charakteryzuje położenie międzynarodowe i sytuację wewnętrzną Rzeczypospolitej po pierwszym rozbiorze;",
+          "items": []
+        },
+        {
+          "code": "XXVI.4",
+          "label": "4)",
+          "text": "porównuje polskie rozwiązania konstytucyjne z amerykańskimi i francuskimi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVII",
+      "title": "Upadek Rzeczypospolitej (wojna z Rosją i powstanie kościuszkowskie)",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXVII.1",
+          "label": "1)",
+          "text": "przedstawia przebieg wojny w obronie Konstytucji 3 maja;",
+          "items": []
+        },
+        {
+          "code": "XXVII.2",
+          "label": "2)",
+          "text": "ocenia rolę Tadeusza Kościuszki w walce o zachowanie niepodległości Polski oraz jako bohatera walki „za naszą i waszą wolność”;",
+          "items": []
+        },
+        {
+          "code": "XXVII.3",
+          "label": "3)",
+          "text": "charakteryzuje wewnętrzne i zewnętrzne przyczyny upadku Rzeczypospolitej w XVIII w.;",
+          "items": []
+        },
+        {
+          "code": "XXVII.4",
+          "label": "4)",
+          "text": "charakteryzuje skutki upadku Rzeczypospolitej dla Europy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXVIII",
+      "title": "Kultura doby oświecenia w Rzeczypospolitej",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXVIII.1",
+          "label": "1)",
+          "text": "wyjaśnia specyfikę oświecenia polskiego na tle europejskim;",
+          "items": []
+        },
+        {
+          "code": "XXVIII.2",
+          "label": "2)",
+          "text": "omawia rolę Stanisława Augusta jako mecenasa sztuki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXIX",
+      "title": "Epoka napoleońska",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXIX.1",
+          "label": "1)",
+          "text": "wyjaśnia istotę systemu napoleońskiego w Europie;",
+          "items": []
+        },
+        {
+          "code": "XXIX.2",
+          "label": "2)",
+          "text": "przedstawia sukcesy i porażki wewnętrznej polityki Napoleona;",
+          "items": []
+        },
+        {
+          "code": "XXIX.3",
+          "label": "3)",
+          "text": "ocenia stosunek Napoleona do sprawy polskiej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXX",
+      "title": "Europa i świat po kongresie wiedeńskim",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXX.1",
+          "label": "1)",
+          "text": "ocenia rolę Świętego Przymierza;",
+          "items": []
+        },
+        {
+          "code": "XXX.2",
+          "label": "2)",
+          "text": "opisuje funkcjonowanie systemu wiedeńskiego i charakteryzuje próby jego podważenia;",
+          "items": []
+        },
+        {
+          "code": "XXX.3",
+          "label": "3)",
+          "text": "charakteryzuje ruchy społeczne i niepodległościowe w I połowie XIX w. w Europie i Ameryce Łacińskiej;",
+          "items": []
+        },
+        {
+          "code": "XXX.4",
+          "label": "4)",
+          "text": "wyjaśnia założenia doktryny Monroego;",
+          "items": []
+        },
+        {
+          "code": "XXX.5",
+          "label": "5)",
+          "text": "charakteryzuje przebieg Wiosny Ludów w Europie, uwzględniając udział Polaków.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXI",
+      "title": "Ziemie polskie i ich mieszkańcy w latach 1815–1848",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXI.1",
+          "label": "1)",
+          "text": "porównuje programy głównych obozów Wielkiej Emigracji i rozpoznaje ich przedstawicieli;",
+          "items": []
+        },
+        {
+          "code": "XXXI.2",
+          "label": "2)",
+          "text": "wyjaśnia okoliczności wybuchu powstania krakowskiego i opisuje jego skutki;",
+          "items": []
+        },
+        {
+          "code": "XXXI.3",
+          "label": "3)",
+          "text": "opisuje następstwa Wiosny Ludów na ziemiach polskich.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXII",
+      "title": "Powstanie styczniowe i jego następstwa",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXII.1",
+          "label": "1)",
+          "text": "ocenia znaczenie powstania styczniowego dla kształtowania się nowoczesnego narodu polskiego;",
+          "items": []
+        },
+        {
+          "code": "XXXII.2",
+          "label": "2)",
+          "text": "opisuje przykłady działalności Polaków w czasie zesłania na Syberii.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIII",
+      "title": "Europa i świat w II połowie XIX i na początku XX w",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXIII.1",
+          "label": "1)",
+          "text": "charakteryzuje podział polityczny świata u schyłku XIX w.;",
+          "items": []
+        },
+        {
+          "code": "XXXIII.2",
+          "label": "2)",
+          "text": "przedstawia reformy wewnętrzne w państwach zaborczych w II połowie XIX i na początku XX w.;",
+          "items": []
+        },
+        {
+          "code": "XXXIII.3",
+          "label": "3)",
+          "text": "charakteryzuje proces modernizacji Japonii.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIV",
+      "title": "Przemiany gospodarcze i społeczne. Nowe prądy ideowe",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXIV.1",
+          "label": "1)",
+          "text": "rozpoznaje wybitnych teoretyków i działaczy nowych ideologii; opisuje ich dokonania;",
+          "items": []
+        },
+        {
+          "code": "XXXIV.2",
+          "label": "2)",
+          "text": "wyjaśnia związki ideologii z ruchami narodowowyzwoleńczymi i zjednoczeniowymi, z działalnością partii politycznych oraz związków zawodowych;",
+          "items": []
+        },
+        {
+          "code": "XXXIV.3",
+          "label": "3)",
+          "text": "charakteryzuje kulturowe i polityczne skutki laicyzacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXV",
+      "title": "Ziemie polskie pod zaborami w II połowie XIX i na początku XX w",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXV.1",
+          "label": "1)",
+          "text": "charakteryzuje rozwój przemysłowy ziem polskich, z uwzględnieniem dokończenia procesów uwłaszczeniowych oraz urbanizacji;",
+          "items": []
+        },
+        {
+          "code": "XXXV.2",
+          "label": "2)",
+          "text": "charakteryzuje nowe klasy i warstwy społeczne;",
+          "items": []
+        },
+        {
+          "code": "XXXV.3",
+          "label": "3)",
+          "text": "porównuje programy nowoczesnych ruchów politycznych; charakteryzuje dokonania najważniejszych przedstawicieli tych ruchów;",
+          "items": []
+        },
+        {
+          "code": "XXXV.4",
+          "label": "4)",
+          "text": "rozpoznaje przejawy odradzania się polskości na Górnym Śląsku, Warmii i Mazurach;",
+          "items": []
+        },
+        {
+          "code": "XXXV.5",
+          "label": "5)",
+          "text": "porównuje przyczyny i przebieg rewolucji w latach 1905–1907 w Rosji i Królestwie Polskim;",
+          "items": []
+        },
+        {
+          "code": "XXXV.6",
+          "label": "6)",
+          "text": "przedstawia rezultaty wystąpień rewolucyjnych i ocenia ich znaczenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVI",
+      "title": "Kultura i nauka polska w II połowie XIX i na początku XX w",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXVI.1",
+          "label": "1)",
+          "text": "charakteryzuje podstawy ideowe i program polskiego pozytywizmu;",
+          "items": []
+        },
+        {
+          "code": "XXXVI.2",
+          "label": "2)",
+          "text": "charakteryzuje różne nurty w sztuce na przełomie XIX i XX w.;",
+          "items": []
+        },
+        {
+          "code": "XXXVI.3",
+          "label": "3)",
+          "text": "ocenia rolę kultury polskiej w dziele zachowania tożsamości narodowej przez Polaków w dobie rusyfikacji i germanizacji;",
+          "items": []
+        },
+        {
+          "code": "XXXVI.4",
+          "label": "4)",
+          "text": "charakteryzuje przejawy ożywienia religijnego w społeczeństwie polskim.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVII",
+      "title": "I wojna światowa",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXVII.1",
+          "label": "1)",
+          "text": "omawia najważniejsze konflikty polityczne i militarne poprzedzające I wojnę światową, z uwzględnieniem sytuacji na Bałkanach;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.2",
+          "label": "2)",
+          "text": "przedstawia przebieg działań wojennych na najważniejszych frontach, dostrzegając zależności między nimi;",
+          "items": []
+        },
+        {
+          "code": "XXXVII.3",
+          "label": "3)",
+          "text": "charakteryzuje sytuację ludności cywilnej, z uwzględnieniem przykładów jej eksterminacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXVIII",
+      "title": "Sprawa polska w przededniu i podczas I wojny światowej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXVIII.1",
+          "label": "1)",
+          "text": "opisuje polskie przedsięwzięcia polityczne po stronie państw centralnych i ententy;",
+          "items": []
+        },
+        {
+          "code": "XXXVIII.2",
+          "label": "2)",
+          "text": "charakteryzuje skalę zniszczeń wojennych na ziemiach polskich.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XXXIX",
+      "title": "Europa i świat po I wojnie światowej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XXXIX.1",
+          "label": "1)",
+          "text": "przedstawia postanowienia traktatów pokojowych podpisanych z sojusznikami Niemiec;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.2",
+          "label": "2)",
+          "text": "ocenia funkcjonowanie Ligi Narodów i skutki amerykańskiego izolacjonizmu;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny wielkiego kryzysu gospodarczego i ocenia skuteczność metod jego zwalczania na świecie;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.4",
+          "label": "4)",
+          "text": "ocenia sytuację Niemiec w latach 20.;",
+          "items": []
+        },
+        {
+          "code": "XXXIX.5",
+          "label": "5)",
+          "text": "charakteryzuje przemiany cywilizacyjne na świecie w okresie międzywojennym.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XL",
+      "title": "Narodziny i rozwój totalitaryzmów w okresie międzywojennym",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XL.1",
+          "label": "1)",
+          "text": "wyjaśnia zjawisko totalitaryzmu; porównuje systemy totalitarne, charakteryzując ich imperialne cele;",
+          "items": []
+        },
+        {
+          "code": "XL.2",
+          "label": "2)",
+          "text": "wyjaśnia rolę ideologii w systemach totalitarnych i zjawisko kultu jednostki;",
+          "items": []
+        },
+        {
+          "code": "XL.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny i opisuje przejawy kryzysu demokracji parlamentarnej w okresie międzywojennym;",
+          "items": []
+        },
+        {
+          "code": "XL.4",
+          "label": "4)",
+          "text": "charakteryzuje państwa autorytarne w Europie i na świecie; wyjaśnia różnice między totalitaryzmem a autorytaryzmem;",
+          "items": []
+        },
+        {
+          "code": "XL.5",
+          "label": "5)",
+          "text": "ukazuje skalę wewnętrznych represji w ZSRS w latach 30. (w tym tzw. operację polską NKWD 1937–1938).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLI",
+      "title": "Walka o odrodzenie państwa polskiego po I wojnie światowej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLI.1",
+          "label": "1)",
+          "text": "wyjaśnia wewnętrzne i międzynarodowe uwarunkowania odzyskania niepodległości przez Polskę;",
+          "items": []
+        },
+        {
+          "code": "XLI.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę powstania wielkopolskiego 1918–1919 i ocenia jego znaczenie dla przebiegu walk o granice i niepodległość Polski;",
+          "items": []
+        },
+        {
+          "code": "XLI.3",
+          "label": "3)",
+          "text": "opisuje genezę i przebieg wojny polsko-bolszewickiej oraz jej powiązanie z kwestią ukraińską i litewską;",
+          "items": []
+        },
+        {
+          "code": "XLI.4",
+          "label": "4)",
+          "text": "ocenia znaczenie bitwy warszawskiej;",
+          "items": []
+        },
+        {
+          "code": "XLI.5",
+          "label": "5)",
+          "text": "charakteryzuje proces formowania się granic z Czechosłowacją i Litwą;",
+          "items": []
+        },
+        {
+          "code": "XLI.6",
+          "label": "6)",
+          "text": "omawia sposoby upamiętnienia heroizmu Polaków na przykładzie Grobu Nieznanego Żołnierza, Cmentarza Obrońców Lwowa, Muzeum Powstań Śląskich, Muzeum Powstania Wielkopolskiego 1918– 1919.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLII",
+      "title": "Dzieje polityczne II Rzeczypospolitej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLII.1",
+          "label": "1)",
+          "text": "porównuje ustrój i rzeczywistość polityczną w II Rzeczypospolitej przed przewrotem majowym i po nim;",
+          "items": []
+        },
+        {
+          "code": "XLII.2",
+          "label": "2)",
+          "text": "charakteryzuje politykę zagraniczną II Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XLII.3",
+          "label": "3)",
+          "text": "ocenia wpływ Józefa Piłsudskiego, Romana Dmowskiego oraz innych polityków na powstanie i kształt II Rzeczypospolitej; porównuje ich wizje Polski.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLIII",
+      "title": "Społeczeństwo i gospodarka II Rzeczypospolitej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLIII.1",
+          "label": "1)",
+          "text": "charakteryzuje przemiany społeczne i gospodarcze w II Rzeczypospolitej, z uwzględnieniem problemu reformy rolnej;",
+          "items": []
+        },
+        {
+          "code": "XLIII.2",
+          "label": "2)",
+          "text": "analizuje stosunki narodowościowe i religijne na obszarze II Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XLIII.3",
+          "label": "3)",
+          "text": "ocenia politykę gospodarczą i społeczną władz II Rzeczypospolitej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLIV",
+      "title": "Kultura i nauka w okresie II Rzeczypospolitej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLIV.1",
+          "label": "1)",
+          "text": "opisuje proces upowszechniania oświaty w II Rzeczypospolitej;",
+          "items": []
+        },
+        {
+          "code": "XLIV.2",
+          "label": "2)",
+          "text": "charakteryzuje przejawy kultury masowej w Polsce międzywojennej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLV",
+      "title": "Świat na drodze do II wojny światowej",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLV.1",
+          "label": "1)",
+          "text": "charakteryzuje proces marginalizowania Ligi Narodów;",
+          "items": []
+        },
+        {
+          "code": "XLV.2",
+          "label": "2)",
+          "text": "charakteryzuje i ocenia ekspansję Włoch oraz wojnę domową w Hiszpanii i jej uwarunkowania wewnętrzne i zewnętrzne.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVI",
+      "title": "Wojna obronna Polski w 1939 r. Agresja Niemiec (1 września) i Związku Sowieckiego (17 września)",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLVI.1",
+          "label": "1)",
+          "text": "porównuje potencjał walczących stron;",
+          "items": []
+        },
+        {
+          "code": "XLVI.2",
+          "label": "2)",
+          "text": "ocenia zachowanie dowódców wojskowych i władz cywilnych podczas wojny obronnej w 1939 r.;",
+          "items": []
+        },
+        {
+          "code": "XLVI.3",
+          "label": "3)",
+          "text": "przedstawia i ocenia zachowania innych państw wobec agresji hitlerowskich Niemiec i agresji sowieckiej;",
+          "items": []
+        },
+        {
+          "code": "XLVI.4",
+          "label": "4)",
+          "text": "wskazuje przykłady współpracy między okupantami.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVII",
+      "title": "II wojna światowa i jej etapy",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLVII.1",
+          "label": "1)",
+          "text": "omawia współpracę hitlerowskich Niemiec i ZSRS w latach 1939–1941;",
+          "items": []
+        },
+        {
+          "code": "XLVII.2",
+          "label": "2)",
+          "text": "charakteryzuje przebieg działań wojennych na Dalekim Wschodzie i innych frontach II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "XLVII.3",
+          "label": "3)",
+          "text": "omawia narodziny i działalność Wielkiej Koalicji;",
+          "items": []
+        },
+        {
+          "code": "XLVII.4",
+          "label": "4)",
+          "text": "charakteryzuje sytuację ludności cywilnej oraz jeńców wojennych, z uwzględnieniem przykładów eksterminacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLVIII",
+      "title": "Polska pod okupacją niemiecką i sowiecką",
+      "intro": "Uczeń: spełnia wymagania dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLVIII.1",
+          "label": "1)",
+          "text": "przedstawia decyzje władz okupacyjnych dotyczące terytorium Rzeczypospolitej i jej ludności;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.2",
+          "label": "2)",
+          "text": "wyjaśnia rolę okupantów w zaognianiu trudnych relacji polsko-litewskich i polsko-ukraińskich;",
+          "items": []
+        },
+        {
+          "code": "XLVIII.3",
+          "label": "3)",
+          "text": "porównuje oraz ocenia założenia i metody polityki III Rzeszy Niemieckiej i Związku Sowieckiego w okupowanej Polsce.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XLIX",
+      "title": "Niemiecka polityka eksterminacji",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "XLIX.1",
+          "label": "1)",
+          "text": "wyjaśnia religijne, kulturowe i polityczne korzenie rasizmu i antysemityzmu oraz ich związek z hasłami naukowości, nowoczesności i postępu;",
+          "items": []
+        },
+        {
+          "code": "XLIX.2",
+          "label": "2)",
+          "text": "przedstawia i omawia działania rządu Rzeczypospolitej Polskiej wobec tragedii Zagłady.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "L",
+      "title": "Działalność władz Rzeczypospolitej Polskiej na uchodźstwie i w okupowanym kraju",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "L.1",
+          "label": "1)",
+          "text": "opisuje położenie rządu Rzeczypospolitej Polskiej na arenie międzynarodowej;",
+          "items": []
+        },
+        {
+          "code": "L.2",
+          "label": "2)",
+          "text": "charakteryzuje losy armii gen. Władysława Andersa;",
+          "items": []
+        },
+        {
+          "code": "L.3",
+          "label": "3)",
+          "text": "charakteryzuje działania polskich formacji wojskowych na różnych frontach II wojny światowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LI",
+      "title": "Świat po II wojnie światowej. Początek zimnej wojny",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LI.1",
+          "label": "1)",
+          "text": "charakteryzuje zagadnienia związane z osądzeniem zbrodni wojennych popełnionych podczas II wojny światowej;",
+          "items": []
+        },
+        {
+          "code": "LI.2",
+          "label": "2)",
+          "text": "ocenia działalność Organizacji Narodów Zjednoczonych w powojennym świecie;",
+          "items": []
+        },
+        {
+          "code": "LI.3",
+          "label": "3)",
+          "text": "wyjaśnia okoliczności utworzenia państwa Izrael i genezę konfliktu arabsko-izraelskiego;",
+          "items": []
+        },
+        {
+          "code": "LI.4",
+          "label": "4)",
+          "text": "omawia przemiany w Chinach po II wojnie światowej; charakteryzuje system maoistowski;",
+          "items": []
+        },
+        {
+          "code": "LI.5",
+          "label": "5)",
+          "text": "przedstawia przemiany kulturowe i cywilizacyjne na świecie w latach zimnej wojny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LII",
+      "title": "Dekolonizacja, integracja i nowe konflikty",
+      "intro": "Uczeń: spełnia wymagania dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LII.1",
+          "label": "1)",
+          "text": "charakteryzuje tzw. rok Afryki;",
+          "items": []
+        },
+        {
+          "code": "LII.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny i uwarunkowania rozwoju terroryzmu w Europie i na świecie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIII",
+      "title": "Przemiany cywilizacyjne na świecie",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LIII.1",
+          "label": "1)",
+          "text": "charakteryzuje najważniejsze współczesne zagrożenia cywilizacyjne;",
+          "items": []
+        },
+        {
+          "code": "LIII.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie Soboru Watykańskiego II oraz tzw. reform posoborowych dla działalności Kościoła katolickiego w świecie i idei ekumenizmu;",
+          "items": []
+        },
+        {
+          "code": "LIII.3",
+          "label": "3)",
+          "text": "wyjaśnia przyczyny wzrostu znaczenia islamu we współczesnym świecie, z uwzględnieniem rozwoju ruchów fundamentalistycznych;",
+          "items": []
+        },
+        {
+          "code": "LIII.4",
+          "label": "4)",
+          "text": "charakteryzuje rolę kultury masowej i sportu we współczesnym świecie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIV",
+      "title": "Świat na przełomie tysiącleci",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LIV.1",
+          "label": "1)",
+          "text": "porównuje proces obalania komunizmu w krajach Europy Środkowo-Wschodniej i transformacji ustrojowej tych państw;",
+          "items": []
+        },
+        {
+          "code": "LIV.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny rosnącego znaczenia Chin w świecie współczesnym;",
+          "items": []
+        },
+        {
+          "code": "LIV.3",
+          "label": "3)",
+          "text": "charakteryzuje nowe zagrożenia dla ładu międzynarodowego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LV",
+      "title": "Proces przejmowania władzy przez komunistów w Polsce (1944–1948)",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LV.1",
+          "label": "1)",
+          "text": "ocenia następstwa społeczno-gospodarcze zmiany granic państwa polskiego;",
+          "items": []
+        },
+        {
+          "code": "LV.2",
+          "label": "2)",
+          "text": "omawia sytuację polskiej emigracji politycznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVI",
+      "title": "Stalinizm w Polsce i jego erozja",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LVI.1",
+          "label": "1)",
+          "text": "wyjaśnia założenia propagandy komunistycznej i charakteryzuje cechy sztuki socrealizmu;",
+          "items": []
+        },
+        {
+          "code": "LVI.2",
+          "label": "2)",
+          "text": "ocenia efekty społeczne i gospodarcze planu sześcioletniego;",
+          "items": []
+        },
+        {
+          "code": "LVI.3",
+          "label": "3)",
+          "text": "charakteryzuje przejawy odwilży popaździernikowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVII",
+      "title": "Polska w latach 1957–1981",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LVII.1",
+          "label": "1)",
+          "text": "opisuje postawy społeczne wobec władzy komunistycznej (od negacji i oporu po przystosowanie i współpracę);",
+          "items": []
+        },
+        {
+          "code": "LVII.2",
+          "label": "2)",
+          "text": "przedstawia najważniejsze postacie „Solidarności” (z perspektywy ogólnopolskiej i lokalnej).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LVIII",
+      "title": "Dekada 1981–1989",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LVIII.1",
+          "label": "1)",
+          "text": "ocenia międzynarodową reakcję na wprowadzenie stanu wojennego w Polsce;",
+          "items": []
+        },
+        {
+          "code": "LVIII.2",
+          "label": "2)",
+          "text": "opisuje relacje państwo – Kościół w latach 80., z uwzględnieniem postaci ks. Jerzego Popiełuszki;",
+          "items": []
+        },
+        {
+          "code": "LVIII.3",
+          "label": "3)",
+          "text": "opisuje znaczenie Kościoła katolickiego dla samoorganizacji Polaków po 13 grudnia 1981 r.;",
+          "items": []
+        },
+        {
+          "code": "LVIII.4",
+          "label": "4)",
+          "text": "charakteryzuje realia życia codziennego w PRL lat 80.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "LIX",
+      "title": "Narodziny III Rzeczypospolitej i jej miejsce w świecie na przełomie XX i XXI w",
+      "intro": "Uczeń:\nspełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "LIX.1",
+          "label": "1)",
+          "text": "wyjaśnia kontrowersje wokół problemu dekomunizacji i lustracji;",
+          "items": []
+        },
+        {
+          "code": "LIX.2",
+          "label": "2)",
+          "text": "charakteryzuje przemiany społeczno-polityczne, gospodarcze i kulturowe lat 90.;",
+          "items": []
+        },
+        {
+          "code": "LIX.3",
+          "label": "3)",
+          "text": "charakteryzuje polityczne spory o kształt wolnej Polski;",
+          "items": []
+        },
+        {
+          "code": "LIX.4",
+          "label": "4)",
+          "text": "ocenia społeczne koszty transformacji;",
+          "items": []
+        },
+        {
+          "code": "LIX.5",
+          "label": "5)",
+          "text": "charakteryzuje stosunki Polski z państwami sąsiednimi.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Zaproponowany układ treści nauczania stwarza możliwość pogłębionej względem szkoły podstawowej refleksji nad dziejami ojczystymi, z uwzględnieniem szerokiego kontekstu uwarunkowań wewnętrznych i międzynarodowych.\nTreści z zakresu rozszerzonego są zintegrowane z wymaganiami dla zakresu podstawowego – ich realizacja w oddziałach z rozszerzonym zakresem nauczania historii powinna być zatem prowadzona w sposób spójny. Nauczyciel może swobodnie (w ramach przewidzianej liczby godzin) rozkładać akcenty na różne zagadnienia tematyczne, uwzględniając możliwości i zainteresowania swoich uczniów. Wymagania określone w podstawie programowej w zakresie przedmiotu historia nie są gotowym programem nauczania i nie mogą być traktowane jako zestaw tematów lekcji. Stanowią rejestr zakładanych umiejętności, które ma opanować uczeń liceum ogólnokształcącego i technikum.\nW procesie nauczania i uczenia się nauczyciele i uczniowie powinni wykorzystywać wszelkie dostępne zasoby źródeł i opracowań historycznych, czemu sprzyja postęp technologiczny, który stwarza coraz szersze możliwości docierania do świadectw minionej rzeczywistości. Dobór metod nauczania i środków dydaktycznych stosowanych w procesie kształcenia powinien być zależny od możliwości i potrzeb uczniów. Repertuar tych metod i środków wyznaczają jedynie wiedza i wyobraźnia nauczycieli oraz entuzjazm uczniów. Swoboda w doborze metod nauczania, a także w zakresie wykorzystania środków dydaktycznych będzie stanowić o jakości nauczania historii i wynikających z niego efektów. Nieocenioną pomoc w misji historycznego edukowania młodych Polaków stanowią niezliczone instytucje publiczne i niepubliczne, których zasoby (w większości dostępne w formie cyfrowej) mogą stanowić źródło inspiracji i wsparcia dla uczniów i nauczycieli.\nDodatkowo ważne jest, aby w procesie nauczania wykorzystywać, w miarę możliwości, takie formy upamiętniania kluczowych wydarzeń historycznych, jak wycieczki do miejsc pamięci i muzeów, w tym znajdujących się w danym regionie.\nZaleca się także możliwie częste uwzględnianie lokalnych kontekstów czy przykładów podczas omawiania zagadnień o ponadlokalnym charakterze, nie tylko w związku z historią sztuki. Treści nauczania obejmują 59 działów tematycznych, w których znajdują się wymagania z zakresu podstawowego i z zakresu rozszerzonego. Przyjęty przez nauczyciela podział w realizacji poszczególnych działów tematycznych w danych klasach powinienem zapewnić, odpowiednią do zakresu wymagań, ich realizację w cyklu kształcenia.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik.",
+    "includesBasicScope": true
+  }
+}

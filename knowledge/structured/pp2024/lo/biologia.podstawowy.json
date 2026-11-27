@@ -1,0 +1,1367 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "biologia",
+  "subjectName": "Biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "235–248"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Pogłębianie wiedzy z zakresu budowy i funkcjonowania organizmu człowieka",
+      "text": "Uczeń:\n1) wyjaśnia zjawiska i procesy biologiczne zachodzące w organizmie człowieka;\n2) wykazuje związki między strukturą a funkcją na różnych poziomach złożoności organizmu;\n3) objaśnia funkcjonowanie organizmu człowieka na poszczególnych etapach ontogenezy.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wyjaśnia zjawiska i procesy biologiczne zachodzące w organizmie człowieka;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wykazuje związki między strukturą a funkcją na różnych poziomach złożoności organizmu;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "objaśnia funkcjonowanie organizmu człowieka na poszczególnych etapach ontogenezy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Pogłębianie znajomości uwarunkowań zdrowia człowieka",
+      "text": "Uczeń:\n1) planuje działania prozdrowotne;\n2) rozumie znaczenie badań profilaktycznych i rozpoznaje sytuacje wymagające konsultacji lekarskiej;\n3) rozumie znaczenie poradnictwa genetycznego i transplantologii;\n4) dostrzega znaczenie osiągnięć współczesnej nauki w profilaktyce zdrowia;\n5) rozumie zagrożenia wynikające ze stosowania środków dopingujących i psychoaktywnych.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "planuje działania prozdrowotne;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozumie znaczenie badań profilaktycznych i rozpoznaje sytuacje wymagające konsultacji lekarskiej;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozumie znaczenie poradnictwa genetycznego i transplantologii;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "dostrzega znaczenie osiągnięć współczesnej nauki w profilaktyce zdrowia;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "rozumie zagrożenia wynikające ze stosowania środków dopingujących i psychoaktywnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Rozwijanie myślenia naukowego; doskonalenie umiejętności planowania i przeprowadzania obserwacji i doświadczeń oraz wnioskowania w oparciu o wyniki badań",
+      "text": "Uczeń:\n1) określa problem badawczy, formułuje hipotezy, planuje i przeprowadza oraz dokumentuje obserwacje i proste doświadczenia biologiczne;\n2) określa warunki doświadczenia, rozróżnia próbę kontrolną i badawczą;\n3) w oparciu o proste analizy statystyczne opracowuje, analizuje i interpretuje wyniki badań;\n4) ocenia poprawność zastosowanych procedur badawczych oraz formułuje wnioski;\n5) przeprowadza celowe obserwacje mikroskopowe i makroskopowe.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "określa problem badawczy, formułuje hipotezy, planuje i przeprowadza oraz dokumentuje obserwacje i proste doświadczenia biologiczne;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "określa warunki doświadczenia, rozróżnia próbę kontrolną i badawczą;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "w oparciu o proste analizy statystyczne opracowuje, analizuje i interpretuje wyniki badań;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "ocenia poprawność zastosowanych procedur badawczych oraz formułuje wnioski;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "przeprowadza celowe obserwacje mikroskopowe i makroskopowe.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Posługiwanie się informacjami pochodzącymi z analizy materiałów źródłowych",
+      "text": "Uczeń:\n1) wykorzystuje różnorodne źródła i metody pozyskiwania informacji;\n2) odczytuje, analizuje, interpretuje i przetwarza informacje tekstowe, graficzne, liczbowe;\n3) odróżnia wiedzę potoczną od uzyskanej metodami naukowymi;\n4) odróżnia fakty od opinii;\n5) objaśnia i komentuje informacje, posługując się terminologią biologiczną;\n6) odnosi się krytycznie do informacji pozyskanych z różnych źródeł, w tym internetowych.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wykorzystuje różnorodne źródła i metody pozyskiwania informacji;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "odczytuje, analizuje, interpretuje i przetwarza informacje tekstowe, graficzne, liczbowe;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "odróżnia wiedzę potoczną od uzyskanej metodami naukowymi;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "odróżnia fakty od opinii;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "objaśnia i komentuje informacje, posługując się terminologią biologiczną;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "odnosi się krytycznie do informacji pozyskanych z różnych źródeł, w tym internetowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Rozumowanie i zastosowanie nabytej wiedzy do rozwiązywania problemów biologicznych",
+      "text": "Uczeń:\n1) interpretuje informacje i wyjaśnia związki przyczynowo-skutkowe między procesami i zjawiskami, formułuje wnioski;\n2) przedstawia opinie i argumenty związane z omawianymi zagadnieniami biologicznymi;\n3) wyjaśnia zależności między organizmami oraz między organizmem a środowiskiem;\n4) wykazuje, że różnorodność organizmów jest wynikiem procesów ewolucyjnych.",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "interpretuje informacje i wyjaśnia związki przyczynowo-skutkowe między procesami i zjawiskami, formułuje wnioski;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "przedstawia opinie i argumenty związane z omawianymi zagadnieniami biologicznymi;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wyjaśnia zależności między organizmami oraz między organizmem a środowiskiem;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wykazuje, że różnorodność organizmów jest wynikiem procesów ewolucyjnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Rozwijanie postawy szacunku wobec przyrody i środowiska",
+      "text": "Uczeń:\n1) rozumie zasadność ochrony przyrody;\n2) prezentuje postawę szacunku wobec wszystkich istot żywych oraz odpowiedzialnego i świadomego korzystania z dóbr przyrody;\n3) objaśnia zasady zrównoważonego rozwoju;\n4) wskazuje współczesne zagrożenia dla przyrody i różnorodności biologicznej, w tym wynikające z antropogenicznych zmian klimatu.",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "rozumie zasadność ochrony przyrody;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "prezentuje postawę szacunku wobec wszystkich istot żywych oraz odpowiedzialnego i świadomego korzystania z dóbr przyrody;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "objaśnia zasady zrównoważonego rozwoju;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wskazuje współczesne zagrożenia dla przyrody i różnorodności biologicznej, w tym wynikające z antropogenicznych zmian klimatu.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Chemizm życia",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Składniki nieorganiczne. Uczeń:",
+          "items": [
+            {
+              "code": "I.1.1",
+              "label": "1)",
+              "text": "przedstawia znaczenie biologiczne makroelementów, w tym pierwiastków biogennych;",
+              "items": []
+            },
+            {
+              "code": "I.1.2",
+              "label": "2)",
+              "text": "przedstawia znaczenie biologiczne wybranych mikroelementów (Fe, I, F);",
+              "items": []
+            },
+            {
+              "code": "I.1.3",
+              "label": "3)",
+              "text": "wyjaśnia rolę wody w życiu organizmów w oparciu o jej właściwości fizykochemiczne.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Składniki organiczne. Uczeń:",
+          "items": [
+            {
+              "code": "I.2.1",
+              "label": "1)",
+              "text": "rozróżnia monosacharydy (glukoza, fruktoza, galaktoza, ryboza, deoksyryboza), disacharydy (sacharoza, laktoza, maltoza), polisacharydy (skrobia, glikogen, celuloza); określa znaczenie biologiczne węglowodanów; planuje oraz przeprowadza doświadczenie wykazujące obecność skrobi w materiale biologicznym;",
+              "items": []
+            },
+            {
+              "code": "I.2.2",
+              "label": "2)",
+              "text": "rozróżnia białka proste i złożone; określa biologiczne znaczenie białek (kolagen, keratyna, hemoglobina, mioglobina); przedstawia wpływ czynników fizykochemicznych na białko (zjawisko denaturacji); przeprowadza obserwacje wpływu wybranych czynników fizykochemicznych na białko;",
+              "items": []
+            },
+            {
+              "code": "I.2.3",
+              "label": "3)",
+              "text": "rozróżnia lipidy proste i złożone; przedstawia właściwości lipidów oraz określa ich znaczenie biologiczne;",
+              "items": []
+            },
+            {
+              "code": "I.2.4",
+              "label": "4)",
+              "text": "porównuje strukturę cząsteczek DNA i RNA; określa znaczenie biologiczne kwasów nukleinowych.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Komórka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozpoznaje elementy budowy komórki eukariotycznej na preparacie mikroskopowym, na mikrofotografii, rysunku lub na schemacie;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wykazuje związek budowy błony biologicznej z pełnionymi przez nią funkcjami;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "rozróżnia rodzaje transportu do i z komórki (dyfuzja prosta i wspomagana, transport aktywny, endocytoza i egzocytoza);",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia rolę błony komórkowej w procesach osmotycznych; planuje i przeprowadza doświadczenie wykazujące wpływ roztworów o różnym stężeniu na zjawisko osmozy;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "przedstawia budowę jądra komórkowego i jego rolę w funkcjonowaniu komórki; przedstawia funkcję rybosomów i mitochondriów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Energia i metabolizm",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Podstawowe zasady metabolizmu. Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "porównuje istotę procesów anabolicznych i katabolicznych oraz wykazuje, że są ze sobą powiązane;",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "przedstawia biologiczną rolę ATP.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Enzymy. Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "przedstawia charakterystyczne cechy budowy enzymu;",
+              "items": []
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "wyjaśnia istotę katalizy enzymatycznej;",
+              "items": []
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "wyjaśnia wpływ czynników fizykochemicznych (temperatury, pH) na przebieg katalizy enzymatycznej; planuje i przeprowadza doświadczenie badające wpływ czynników na aktywność wybranych enzymów (katalaza).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Oddychanie komórkowe. Uczeń:",
+          "items": [
+            {
+              "code": "III.3.1",
+              "label": "1)",
+              "text": "wyróżnia substraty i produkty oddychania komórkowego; przedstawia znaczenie oddychania komórkowego w pozyskiwaniu energii użytecznej biologicznie;",
+              "items": []
+            },
+            {
+              "code": "III.3.2",
+              "label": "2)",
+              "text": "wyróżnia substraty i produkty fermentacji mleczanowej oraz określa warunki jej przebiegu;",
+              "items": []
+            },
+            {
+              "code": "III.3.3",
+              "label": "3)",
+              "text": "porównuje zysk energetyczny oddychania tlenowego i fermentacji mleczanowej;",
+              "items": []
+            },
+            {
+              "code": "III.3.4",
+              "label": "4)",
+              "text": "przedstawia na podstawie analizy schematu znaczenie glikogenolizy w przemianach energetycznych komórki.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Podziały komórkowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "przedstawia organizację materiału genetycznego w jądrze komórkowym;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "opisuje cykl komórkowy, z uwzględnieniem zmian ilości DNA w poszczególnych jego etapach;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "przedstawia istotę procesu replikacji DNA i uzasadnia jego konieczność przed podziałem komórki;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "przedstawia znaczenie mitozy i mejozy w rozwoju i rozmnażaniu człowieka;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie apoptozy dla prawidłowego rozwoju i funkcjonowania organizmu człowieka.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Budowa i fizjologia człowieka",
+      "intro": null,
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1.",
+          "text": "Podstawowe zasady budowy i funkcjonowania organizmu człowieka. Uczeń:",
+          "items": [
+            {
+              "code": "V.1.1",
+              "label": "1)",
+              "text": "rozpoznaje tkanki organizmu człowieka na preparacie mikroskopowym, na schemacie, mikrofotografii, na podstawie opisu i wykazuje związek ich budowy z pełnioną funkcją;",
+              "items": []
+            },
+            {
+              "code": "V.1.2",
+              "label": "2)",
+              "text": "wykazuje związek budowy narządów z pełnioną przez nie funkcją;",
+              "items": []
+            },
+            {
+              "code": "V.1.3",
+              "label": "3)",
+              "text": "przedstawia powiązania funkcjonalne między narządami w obrębie układu;",
+              "items": []
+            },
+            {
+              "code": "V.1.4",
+              "label": "4)",
+              "text": "przedstawia powiązania funkcjonalne między układami narządów w obrębie organizmu;",
+              "items": []
+            },
+            {
+              "code": "V.1.5",
+              "label": "5)",
+              "text": "przedstawia mechanizmy warunkujące homeostazę (termoregulacja, osmoregulacja, ciśnienie krwi).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.2",
+          "label": "2.",
+          "text": "Odżywianie się. Uczeń:",
+          "items": [
+            {
+              "code": "V.2.1",
+              "label": "1)",
+              "text": "przedstawia rolę nieorganicznych i organicznych składników pokarmowych w odżywianiu, w szczególności białek pełnowartościowych i niepełnowartościowych, NNKT, błonnika, witamin;",
+              "items": []
+            },
+            {
+              "code": "V.2.2",
+              "label": "2)",
+              "text": "przedstawia związek budowy odcinków przewodu pokarmowego z pełnioną przez nie funkcją;",
+              "items": []
+            },
+            {
+              "code": "V.2.3",
+              "label": "3)",
+              "text": "przedstawia rolę wydzielin gruczołów i komórek gruczołowych w obróbce pokarmu;",
+              "items": []
+            },
+            {
+              "code": "V.2.4",
+              "label": "4)",
+              "text": "przedstawia proces trawienia poszczególnych składników pokarmowych w przewodzie pokarmowym człowieka; planuje i przeprowadza doświadczenie sprawdzające warunki trawienia skrobi;",
+              "items": []
+            },
+            {
+              "code": "V.2.5",
+              "label": "5)",
+              "text": "przedstawia wpływ mikrobiomu na funkcjonowanie organizmu człowieka;",
+              "items": []
+            },
+            {
+              "code": "V.2.6",
+              "label": "6)",
+              "text": "przedstawia proces wchłaniania poszczególnych produktów trawienia składników pokarmowych w przewodzie pokarmowym;",
+              "items": []
+            },
+            {
+              "code": "V.2.7",
+              "label": "7)",
+              "text": "przedstawia rolę wątroby w przemianach substancji wchłoniętych w przewodzie pokarmowym;",
+              "items": []
+            },
+            {
+              "code": "V.2.8",
+              "label": "8)",
+              "text": "przedstawia zasady racjonalnego żywienia;",
+              "items": []
+            },
+            {
+              "code": "V.2.9",
+              "label": "9)",
+              "text": "przedstawia zaburzenia odżywiania (anoreksja, bulimia) i przewiduje ich skutki zdrowotne;",
+              "items": []
+            },
+            {
+              "code": "V.2.10",
+              "label": "10)",
+              "text": "podaje przyczyny otyłości oraz sposoby jej profilaktyki;",
+              "items": []
+            },
+            {
+              "code": "V.2.11",
+              "label": "11)",
+              "text": "przedstawia znaczenie badań diagnostycznych (gastroskopia, kolonoskopia, USG) w profilaktyce chorób układu pokarmowego, w tym raka żołądka, raka jelita grubego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.3",
+          "label": "3.",
+          "text": "Odporność. Uczeń:",
+          "items": [
+            {
+              "code": "V.3.1",
+              "label": "1)",
+              "text": "rozróżnia odporność wrodzoną (nieswoistą) i nabytą (swoistą) oraz komórkową i humoralną;",
+              "items": []
+            },
+            {
+              "code": "V.3.2",
+              "label": "2)",
+              "text": "opisuje sposoby nabywania odporności swoistej (czynny i bierny);",
+              "items": []
+            },
+            {
+              "code": "V.3.3",
+              "label": "3)",
+              "text": "przedstawia narządy i komórki układu odpornościowego;",
+              "items": []
+            },
+            {
+              "code": "V.3.4",
+              "label": "4)",
+              "text": "wyjaśnia, na czym polega zgodność tkankowa, i przedstawia jej znaczenie w transplantologii;",
+              "items": []
+            },
+            {
+              "code": "V.3.5",
+              "label": "5)",
+              "text": "wyjaśnia istotę konfliktu serologicznego i przedstawia znaczenie podawania przeciwciał anty-Rh;",
+              "items": []
+            },
+            {
+              "code": "V.3.6",
+              "label": "6)",
+              "text": "analizuje zaburzenia funkcjonowania układu odpornościowego (nadmierna i osłabiona odpowiedź immunologiczna) oraz podaje sytuacje wymagające immunosupresji (przeszczepy, alergie, choroby autoimmunologiczne).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.4",
+          "label": "4.",
+          "text": "Wymiana gazowa i krążenie. Uczeń:",
+          "items": [
+            {
+              "code": "V.4.1",
+              "label": "1)",
+              "text": "wykazuje związek między budową a funkcją elementów układu oddechowego człowieka;",
+              "items": []
+            },
+            {
+              "code": "V.4.2",
+              "label": "2)",
+              "text": "wyjaśnia mechanizm wentylacji płuc;",
+              "items": []
+            },
+            {
+              "code": "V.4.3",
+              "label": "3)",
+              "text": "opisuje wymianę gazową w tkankach i płucach;",
+              "items": []
+            },
+            {
+              "code": "V.4.4",
+              "label": "4)",
+              "text": "analizuje wpływ czynników zewnętrznych na funkcjonowanie układu oddechowego (tlenek węgla, pyłowe zanieczyszczenie powietrza, dym tytoniowy, smog);",
+              "items": []
+            },
+            {
+              "code": "V.4.5",
+              "label": "5)",
+              "text": "przedstawia znaczenie badań diagnostycznych w profilaktyce chorób układu oddechowego (RTG klatki piersiowej, spirometria);",
+              "items": []
+            },
+            {
+              "code": "V.4.6",
+              "label": "6)",
+              "text": "przedstawia rolę krwi w transporcie gazów oddechowych;",
+              "items": []
+            },
+            {
+              "code": "V.4.7",
+              "label": "7)",
+              "text": "wykazuje związek między budową a funkcją naczyń krwionośnych;",
+              "items": []
+            },
+            {
+              "code": "V.4.8",
+              "label": "8)",
+              "text": "przedstawia budowę serca oraz krążenie krwi w obiegu płucnym i ustrojowym;",
+              "items": []
+            },
+            {
+              "code": "V.4.9",
+              "label": "9)",
+              "text": "przedstawia automatyzm pracy serca;",
+              "items": []
+            },
+            {
+              "code": "V.4.10",
+              "label": "10)",
+              "text": "wykazuje związek między stylem życia i chorobami układu krążenia (miażdżyca, zawał mięśnia sercowego, choroba wieńcowa serca, nadciśnienie tętnicze, udar, żylaki); przedstawia znaczenie badań diagnostycznych w profilaktyce chorób układu krążenia (EKG, pomiar ciśnienia tętniczego, badania krwi);",
+              "items": []
+            },
+            {
+              "code": "V.4.11",
+              "label": "11)",
+              "text": "przedstawia funkcje elementów układu limfatycznego i rolę limfy.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.5",
+          "label": "5.",
+          "text": "Wydalanie i osmoregulacja. Uczeń:",
+          "items": [
+            {
+              "code": "V.5.1",
+              "label": "1)",
+              "text": "przedstawia związek między budową a funkcją narządów układu moczowego;",
+              "items": []
+            },
+            {
+              "code": "V.5.2",
+              "label": "2)",
+              "text": "przedstawia istotę procesu wydalania oraz wymienia substancje, które są wydalane z organizmu;",
+              "items": []
+            },
+            {
+              "code": "V.5.3",
+              "label": "3)",
+              "text": "przedstawia proces tworzenia moczu oraz wyjaśnia znaczenie regulacji hormonalnej w tym procesie;",
+              "items": []
+            },
+            {
+              "code": "V.5.4",
+              "label": "4)",
+              "text": "analizuje znaczenie badań diagnostycznych w profilaktyce chorób układu moczowego (badanie ogólne moczu);",
+              "items": []
+            },
+            {
+              "code": "V.5.5",
+              "label": "5)",
+              "text": "przedstawia dializę jako metodę postępowania medycznego przy niewydolności nerek.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.6",
+          "label": "6.",
+          "text": "Regulacja hormonalna. Uczeń:",
+          "items": [
+            {
+              "code": "V.6.1",
+              "label": "1)",
+              "text": "podaje lokalizacje gruczołów dokrewnych i wymienia nazwy hormonów przez nie produkowanych;",
+              "items": []
+            },
+            {
+              "code": "V.6.2",
+              "label": "2)",
+              "text": "wyjaśnia mechanizm sprzężenia zwrotnego ujemnego na osi podwzgórze – przysadka – gruczoł na przykładzie regulacji wydzielania hormonów tarczycy;",
+              "items": []
+            },
+            {
+              "code": "V.6.3",
+              "label": "3)",
+              "text": "przedstawia antagonistyczne działanie hormonów na przykładzie regulacji poziomu glukozy we krwi;",
+              "items": []
+            },
+            {
+              "code": "V.6.4",
+              "label": "4)",
+              "text": "wyjaśnia rolę hormonów w reakcji na stres;",
+              "items": []
+            },
+            {
+              "code": "V.6.5",
+              "label": "5)",
+              "text": "przedstawia rolę hormonów w regulacji wzrostu i tempa metabolizmu;",
+              "items": []
+            },
+            {
+              "code": "V.6.6",
+              "label": "6)",
+              "text": "określa skutki niedoczynności i nadczynności tarczycy.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.7",
+          "label": "7.",
+          "text": "Regulacja nerwowa. Uczeń:",
+          "items": [
+            {
+              "code": "V.7.1",
+              "label": "1)",
+              "text": "wyjaśnia istotę powstawania i przewodzenia impulsu nerwowego;",
+              "items": []
+            },
+            {
+              "code": "V.7.2",
+              "label": "2)",
+              "text": "przedstawia działanie synapsy chemicznej, uwzględniając rolę przekaźników chemicznych; podaje przykłady tych neuroprzekaźników;",
+              "items": []
+            },
+            {
+              "code": "V.7.3",
+              "label": "3)",
+              "text": "przedstawia drogę impulsu nerwowego w łuku odruchowym;",
+              "items": []
+            },
+            {
+              "code": "V.7.4",
+              "label": "4)",
+              "text": "porównuje rodzaje odruchów i przedstawia rolę odruchów warunkowych w procesie uczenia się;",
+              "items": []
+            },
+            {
+              "code": "V.7.5",
+              "label": "5)",
+              "text": "przedstawia budowę i funkcje mózgu, rdzenia kręgowego i nerwów;",
+              "items": []
+            },
+            {
+              "code": "V.7.6",
+              "label": "6)",
+              "text": "przedstawia rolę autonomicznego układu nerwowego w utrzymaniu homeostazy;",
+              "items": []
+            },
+            {
+              "code": "V.7.7",
+              "label": "7)",
+              "text": "wyróżnia rodzaje receptorów ze względu na rodzaj odbieranego bodźca; wykazuje związek między lokalizacją receptorów w organizmie a pełnioną funkcją;",
+              "items": []
+            },
+            {
+              "code": "V.7.8",
+              "label": "8)",
+              "text": "przedstawia budowę oraz działanie oka i ucha; omawia podstawowe zasady higieny wzroku i słuchu;",
+              "items": []
+            },
+            {
+              "code": "V.7.9",
+              "label": "9)",
+              "text": "przedstawia budowę i rolę zmysłu smaku i węchu;",
+              "items": []
+            },
+            {
+              "code": "V.7.10",
+              "label": "10)",
+              "text": "wykazuje biologiczne znaczenie snu;",
+              "items": []
+            },
+            {
+              "code": "V.7.11",
+              "label": "11)",
+              "text": "wyjaśnia wpływ substancji psychoaktywnych, w tym dopalaczy, na funkcjonowanie organizmu;",
+              "items": []
+            },
+            {
+              "code": "V.7.12",
+              "label": "12)",
+              "text": "przedstawia wybrane choroby układu nerwowego (depresja, choroba Alzheimera, choroba Parkinsona) oraz znaczenie ich wczesnej diagnostyki dla ograniczenia społecznych skutków tych chorób.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.8",
+          "label": "8.",
+          "text": "Poruszanie się. Uczeń:",
+          "items": [
+            {
+              "code": "V.8.1",
+              "label": "1)",
+              "text": "rozpoznaje (na modelu, schemacie, rysunku) rodzaje połączeń kości i określa ich funkcje;",
+              "items": []
+            },
+            {
+              "code": "V.8.2",
+              "label": "2)",
+              "text": "rozpoznaje (na modelu, schemacie, rysunku) kości szkieletu osiowego, obręczy i kończyn;",
+              "items": []
+            },
+            {
+              "code": "V.8.3",
+              "label": "3)",
+              "text": "opisuje współdziałanie mięśni, ścięgien, stawów i kości w ruchu;",
+              "items": []
+            },
+            {
+              "code": "V.8.4",
+              "label": "4)",
+              "text": "przedstawia budowę mięśnia szkieletowego (włókno mięśniowe, brzusiec mięśnia);",
+              "items": []
+            },
+            {
+              "code": "V.8.5",
+              "label": "5)",
+              "text": "przedstawia antagonizm i współdziałanie mięśni w wykonywaniu ruchów;",
+              "items": []
+            },
+            {
+              "code": "V.8.6",
+              "label": "6)",
+              "text": "wyjaśnia wpływ odżywiania się (w tym suplementacji) i aktywności fizycznej na rozwój oraz stan kości i mięśni człowieka;",
+              "items": []
+            },
+            {
+              "code": "V.8.7",
+              "label": "7)",
+              "text": "przedstawia wpływ substancji stosowanych w dopingu na organizm człowieka.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.9",
+          "label": "9.",
+          "text": "Skóra i termoregulacja. Uczeń:",
+          "items": [
+            {
+              "code": "V.9.1",
+              "label": "1)",
+              "text": "wykazuje związek między budową a funkcją skóry;",
+              "items": []
+            },
+            {
+              "code": "V.9.2",
+              "label": "2)",
+              "text": "przedstawia rolę skóry w syntezie prowitaminy D; wykazuje związek nadmiernej ekspozycji na promieniowanie UV z procesem starzenia się skóry oraz zwiększonym ryzykiem wystąpienia chorób i zmian skórnych.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "V.10",
+          "label": "10.",
+          "text": "Rozmnażanie i rozwój. Uczeń:",
+          "items": [
+            {
+              "code": "V.10.1",
+              "label": "1)",
+              "text": "przedstawia budowę i funkcje narządów układu rozrodczego męskiego i żeńskiego;",
+              "items": []
+            },
+            {
+              "code": "V.10.2",
+              "label": "2)",
+              "text": "analizuje na podstawie schematu przebieg cyklu menstruacyjnego, z uwzględnieniem działania hormonów przysadkowych i jajnikowych w jego regulacji;",
+              "items": []
+            },
+            {
+              "code": "V.10.3",
+              "label": "3)",
+              "text": "przedstawia rolę syntetycznych hormonów (progesteronu i estrogenów) w regulacji cyklu menstruacyjnego;",
+              "items": []
+            },
+            {
+              "code": "V.10.4",
+              "label": "4)",
+              "text": "przedstawia przebieg ciąży, z uwzględnieniem funkcji łożyska i owodni; analizuje wpływ czynników wewnętrznych i zewnętrznych na przebieg ciąży; wyjaśnia istotę i znaczenie badań prenatalnych;",
+              "items": []
+            },
+            {
+              "code": "V.10.5",
+              "label": "5)",
+              "text": "przedstawia wybrane choroby układu rozrodczego (rak szyjki macicy, rak jądra, rak jajnika, przerost gruczołu krokowego) oraz znaczenie ich wczesnej diagnostyki;",
+              "items": []
+            },
+            {
+              "code": "V.10.6",
+              "label": "6)",
+              "text": "przedstawia wybrane choroby przenoszone drogą płciową (kiła, rzeżączka, chlamydioza, rzęsistkowica, zakażenia HPV, grzybice narządów płciowych) oraz sposoby ich profilaktyki;",
+              "items": []
+            },
+            {
+              "code": "V.10.7",
+              "label": "7)",
+              "text": "przedstawia etapy ontogenezy, uwzględniając skutki wydłużającego się okresu starości.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Ekspresja informacji genetycznej w komórkach człowieka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "opisuje kariotyp człowieka oraz strukturę genu;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "opisuje proces transkrypcji, z uwzględnieniem roli polimerazy RNA;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "opisuje proces obróbki potranskrypcyjnej;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "przedstawia cechy kodu genetycznego;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "opisuje proces translacji;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "przedstawia istotę regulacji ekspresji genów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Genetyka klasyczna",
+      "intro": null,
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1.",
+          "text": "Dziedziczenie cech. Uczeń:",
+          "items": [
+            {
+              "code": "VII.1.1",
+              "label": "1)",
+              "text": "zapisuje i analizuje krzyżówki (w tym krzyżówki testowe) oraz określa prawdopodobieństwo wystąpienia określonych genotypów i fenotypów oraz stosunek fenotypowy w pokoleniach potomnych, w tym cech warunkowanych przez allele wielokrotne;",
+              "items": []
+            },
+            {
+              "code": "VII.1.2",
+              "label": "2)",
+              "text": "przedstawia dziedziczenie jednogenowe, dwugenowe i wielogenowe (dominacja pełna, dominacja niepełna, kodominacja);",
+              "items": []
+            },
+            {
+              "code": "VII.1.3",
+              "label": "3)",
+              "text": "przedstawia determinację oraz dziedziczenie płci u człowieka;",
+              "items": []
+            },
+            {
+              "code": "VII.1.4",
+              "label": "4)",
+              "text": "przedstawia dziedziczenie cech sprzężonych z płcią;",
+              "items": []
+            },
+            {
+              "code": "VII.1.5",
+              "label": "5)",
+              "text": "analizuje rodowody i na ich podstawie ustala sposób dziedziczenia danej cechy.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "VII.2",
+          "label": "2.",
+          "text": "Zmienność organizmów. Uczeń:",
+          "items": [
+            {
+              "code": "VII.2.1",
+              "label": "1)",
+              "text": "opisuje zmienność jako różnorodność fenotypową osobników w populacji;",
+              "items": []
+            },
+            {
+              "code": "VII.2.2",
+              "label": "2)",
+              "text": "przedstawia typy zmienności genetycznej (rekombinacyjna i mutacyjna);",
+              "items": []
+            },
+            {
+              "code": "VII.2.3",
+              "label": "3)",
+              "text": "przedstawia źródła zmienności rekombinacyjnej;",
+              "items": []
+            },
+            {
+              "code": "VII.2.4",
+              "label": "4)",
+              "text": "określa skutki mutacji genowych;",
+              "items": []
+            },
+            {
+              "code": "VII.2.5",
+              "label": "5)",
+              "text": "rozróżnia rodzaje aberracji chromosomowych (strukturalnych i liczbowych) oraz określa ich skutki;",
+              "items": []
+            },
+            {
+              "code": "VII.2.6",
+              "label": "6)",
+              "text": "określa, na podstawie analizy rodowodu lub kariotypu, podłoże genetyczne chorób człowieka (mukowiscydoza, pląsawica Huntingtona, hemofilia, daltonizm, zespół Downa);",
+              "items": []
+            },
+            {
+              "code": "VII.2.7",
+              "label": "7)",
+              "text": "wykazuje związek między narażeniem organizmu na działanie czynników mutagennych (fizycznych, chemicznych, biologicznych) a zwiększonym ryzykiem wystąpienia chorób;",
+              "items": []
+            },
+            {
+              "code": "VII.2.8",
+              "label": "8)",
+              "text": "przedstawia transformację nowotworową komórek jako następstwo mutacji w obrębie genów kodujących białka regulujące cykl komórkowy oraz odpowiedzialne za naprawę DNA.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Biotechnologia. Podstawy inżynierii genetycznej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "rozróżnia biotechnologię tradycyjną i molekularną;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "przedstawia współczesne zastosowania metod biotechnologii tradycyjnej w przemyśle farmaceutycznym, spożywczym, rolnictwie, biodegradacji i oczyszczaniu ścieków;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "przedstawia istotę technik stosowanych w inżynierii genetycznej (elektroforeza DNA, metoda PCR);",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "przedstawia zastosowania wybranych technik inżynierii genetycznej w medycynie sądowej, kryminalistyce, diagnostyce chorób;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "wyjaśnia, czym jest organizm transgeniczny i GMO;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "przedstawia potencjalne korzyści i zagrożenia wynikające z zastosowania organizmów modyfikowanych genetycznie w rolnictwie, przemyśle, medycynie i badaniach naukowych; podaje przykłady produktów otrzymanych z wykorzystaniem modyfikowanych genetycznie organizmów;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "przedstawia sytuacje, w których zasadne jest korzystanie z poradnictwa genetycznego;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "przedstawia ogólną zasadę działania terapii genowej;",
+          "items": []
+        },
+        {
+          "code": "VIII.9",
+          "label": "9)",
+          "text": "przedstawia szanse i zagrożenia wynikające z zastosowań biotechnologii molekularnej;",
+          "items": []
+        },
+        {
+          "code": "VIII.10",
+          "label": "10)",
+          "text": "dyskutuje o problemach społecznych i etycznych związanych z rozwojem inżynierii genetycznej oraz formułuje własne opinie w tym zakresie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Ewolucja",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "przedstawia podstawowe źródła wiedzy o mechanizmach i przebiegu ewolucji;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "określa pokrewieństwo ewolucyjne gatunków na podstawie analizy drzewa filogenetycznego;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wykazuje znaczenie zmienności genetycznej w procesie ewolucji;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wyjaśnia mechanizm działania doboru naturalnego i przedstawia jego rodzaje (stabilizujący, kierunkowy i różnicujący);",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "wykazuje, że dzięki doborowi naturalnemu organizmy zyskują nowe cechy adaptacyjne;",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "przedstawia gatunek jako izolowaną pulę genową;",
+          "items": []
+        },
+        {
+          "code": "IX.7",
+          "label": "7)",
+          "text": "przedstawia specjację jako mechanizm powstawania gatunków;",
+          "items": []
+        },
+        {
+          "code": "IX.8",
+          "label": "8)",
+          "text": "rozpoznaje, na podstawie opisu, schematu, rysunku, konwergencję i dywergencję;",
+          "items": []
+        },
+        {
+          "code": "IX.9",
+          "label": "9)",
+          "text": "określa pokrewieństwo człowieka z innymi zwierzętami, na podstawie analizy drzewa rodowego;",
+          "items": []
+        },
+        {
+          "code": "IX.10",
+          "label": "10)",
+          "text": "przedstawia podobieństwa między człowiekiem a innymi naczelnymi; przedstawia cechy odróżniające człowieka od małp człekokształtnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Ekologia",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "rozróżnia czynniki biotyczne i abiotyczne oddziałujące na organizmy;",
+          "items": []
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "przedstawia elementy niszy ekologicznej organizmu; rozróżnia niszę ekologiczną od siedliska;",
+          "items": []
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "wyjaśnia, czym jest tolerancja ekologiczna;",
+          "items": []
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "wykazuje znaczenie organizmów o wąskim zakresie tolerancji ekologicznej w bioindykacji;",
+          "items": []
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "charakteryzuje populację, określając jej cechy (liczebność, zagęszczenie, struktura przestrzenna, wiekowa i płciowa); dokonuje obserwacji cech populacji wybranego gatunku;",
+          "items": []
+        },
+        {
+          "code": "X.6",
+          "label": "6)",
+          "text": "wyjaśnia znaczenie zależności nieantagonistycznych (mutualizm obligatoryjny i fakultatywny, komensalizm) w ekosystemie i podaje ich przykłady;",
+          "items": []
+        },
+        {
+          "code": "X.7",
+          "label": "7)",
+          "text": "przedstawia skutki konkurencji wewnątrzgatunkowej i międzygatunkowej;",
+          "items": []
+        },
+        {
+          "code": "X.8",
+          "label": "8)",
+          "text": "wyjaśnia zmiany liczebności populacji w układzie zjadający i zjadany;",
+          "items": []
+        },
+        {
+          "code": "X.9",
+          "label": "9)",
+          "text": "przedstawia adaptacje drapieżników, pasożytów i roślinożerców do zdobywania pokarmu;",
+          "items": []
+        },
+        {
+          "code": "X.10",
+          "label": "10)",
+          "text": "przedstawia obronne adaptacje ofiar drapieżników, żywicieli pasożytów oraz zjadanych roślin;",
+          "items": []
+        },
+        {
+          "code": "X.11",
+          "label": "11)",
+          "text": "określa zależności pokarmowe w ekosystemie na podstawie analizy fragmentów sieci pokarmowych; przedstawia zależności pokarmowe w biocenozie w postaci łańcuchów pokarmowych;",
+          "items": []
+        },
+        {
+          "code": "X.12",
+          "label": "12)",
+          "text": "wyjaśnia przepływ energii i obieg materii w ekosystemie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Różnorodność biologiczna, jej zagrożenia i ochrona",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "przedstawia typy różnorodności biologicznej: genetyczną, gatunkową i ekosystemową;",
+          "items": []
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "wymienia główne czynniki geograficzne kształtujące różnorodność gatunkową i ekosystemową Ziemi (klimat, ukształtowanie powierzchni); podaje przykłady miejsc charakteryzujących się szczególnym bogactwem gatunkowym; wykazuje związek między rozmieszczeniem biomów a warunkami klimatycznymi na kuli ziemskiej;",
+          "items": []
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wykazuje wpływ działalności człowieka (intensyfikacji rolnictwa, urbanizacji, industrializacji, rozwoju komunikacji i turystyki) na różnorodność biologiczną;",
+          "items": []
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "wyjaśnia znaczenie restytucji i reintrodukcji gatunków dla zachowania różnorodności biologicznej; podaje przykłady restytuowanych gatunków;",
+          "items": []
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "uzasadnia konieczność stosowania różnych form ochrony przyrody, w tym Natura 2000;",
+          "items": []
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "uzasadnia konieczność współpracy międzynarodowej (CITES, Konwencja o Różnorodności Biologicznej, Agenda 21) dla ochrony różnorodności biologicznej;",
+          "items": []
+        },
+        {
+          "code": "XI.7",
+          "label": "7)",
+          "text": "przedstawia istotę zrównoważonego rozwoju.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczanie biologii w liceum ogólnokształcącym i technikum w zakresie podstawowym powinno rozwijać ciekawość poznawczą poprzez zachęcanie uczniów do rozwiązywania problemów natury biologicznej metodami naukowymi, stawianie hipotez i ich weryfikowanie, analizowanie wyników eksperymentów czy doświadczeń z użyciem podstawowych parametrów statystycznych: średniej arytmetycznej i mediany.\nNauczanie biologii na tym etapie powinno służyć w szczególności pogłębieniu wiedzy dotyczącej organizmu człowieka, aby uczeń kończący edukację biologiczną był świadomy budowy i funkcji swojego organizmu. Duży nacisk należy położyć na edukację prozdrowotną\n– kształtowanie u młodego człowieka świadomości konieczności dbania o zdrowie własne i innych. Należy zwrócić uwagę na rozwijanie postaw sprzyjających zdrowiu, tj. racjonalne żywienie, odpowiednią aktywność fizyczną, dbałość o higienę, poddawanie się okresowym badaniom stanu zdrowia, umiejętne radzenie sobie ze stresem, a także na fakt znacznego wydłużania się czasu życia człowieka, co implikuje szereg aspektów życia biologicznego oraz społecznego człowieka. Ważnym elementem edukacji zdrowotnej jest zdrowie psychospołeczne oraz przygotowanie uczniów do życia w szybko zmieniającym się środowisku.\nW nauczaniu treści z zakresu ekologii oraz różnorodności biologicznej, jej zagrożeń i ochrony należy brać pod uwagę uniwersalne i najważniejsze zasady funkcjonowania ekosystemów, uwzględniając współczesne problemy z zakresu ochrony różnorodności biologicznej w aspekcie zrównoważonego rozwoju. Istotnym elementem edukacji przyrodniczej jest zilustrowanie praw ekologii i problemów ochrony różnorodności biologicznej obserwacjami prowadzonymi w terenie.\nW nauczaniu treści z zakresu biotechnologii i podstaw inżynierii genetycznej ważne jest wskazanie i uświadomienie uczniom korzyści, zagrożeń i dylematów etycznych związanych z badaniami naukowymi w dziedzinie inżynierii genetycznej. Duży nacisk powinno się kłaść na przygotowanie uczniów do formułowania – opartych na współczesnej nauce – argumentów, dotyczących konsekwencji stosowania technik inżynierii genetycznej dla zdrowia człowieka i dla środowiska oraz kształtowanie umiejętności krytycznego odbioru informacji z dziedziny inżynierii genetycznej dostępnych w środkach masowego przekazu.\nNależy rozwijać u uczniów umiejętność planowania i przeprowadzania doświadczeń i obserwacji oraz wnioskowania na ich podstawie. Istotne jest, aby doświadczenia i obserwacje były możliwe do wykonania w pracowni szkolnej lub w warunkach domowych, aby nie wymagały skomplikowanych urządzeń i drogich materiałów. Podczas planowania i przeprowadzania doświadczeń oraz obserwacji należy stworzyć warunki umożliwiające uczniom zadawanie pytań, zbieranie, analizowanie i prezentowanie danych oraz konstruowanie odpowiedzi na zadane pytania. W prawidłowym kształtowaniu umiejętności badawczych uczniów istotne jest, aby uczeń umiał odróżnić doświadczenia od obserwacji oraz od pokazu będącego ilustracją omawianego zjawiska, a także znał metody badawcze. Dużą wagę̨ należy przykładać́ do tego, aby prawidłowo kształtować umiejętność określania prób kontrolnych i badawczych oraz matematycznej analizy wyników (z zastosowaniem podstawowych statystyk opisowych: średniej arytmetycznej i mediany). Przykłady doświadczeń i obserwacji zawarto w wymaganiach szczegółowych, ale w ramach rozwijania ciekawości poznawczej uczniów należy w miarę możliwości wykonywać inne doświadczenia lub obserwacje. Zajęcia z biologii powinny być prowadzone we właściwie wyposażonej pracowni zapewniającej nowoczesne warunki kształcenia, indywidualizację procesu nauczania oraz bezpieczeństwo pracy. Istotne jest, aby w pracowni znajdował się̨ sprzęt niezbędny do przeprowadzania wskazanych w podstawie doświadczeń́ i obserwacji, tj. przyrządy pomiarowe, przyrządy optyczne, szkło laboratoryjne, szkiełka mikroskopowe, odczynniki chemiczne, środki czystości, środki ochrony (fartuchy i rękawice ochronne, apteczka). Pomocami dydaktycznymi w każdej pracowni powinny być podręczne wydawnictwa książkowe (np. słowniki, przewodniki roślin i zwierząt, atlasy), preparaty mikroskopowe, modele obrazujące wybrane elementy budowy organizmu człowieka (np. model szkieletu, model oka, model ucha, model klatki piersiowej). Ważne jest także wykorzystywanie podczas zajęć́ różnorodnych materiałów źródłowych zarówno w formie papierowej, jak i cyfrowej, np. z zasobów Zintegrowanej Platformy Edukacyjnej, w której każdy nauczyciel i uczeń ma własne konto.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "",
+    "includesBasicScope": null
+  }
+}

@@ -1,0 +1,894 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia",
+  "subjectName": "Historia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-historia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia.txt",
+    "pages": "1–16"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Doskonalenie rozumienia wydarzeń i procesów politycznych, społecznych, gospodarczych i kulturowych w przeszłości oraz dostrzeganie wpływu tych procesów na współczesność przez poszerzenie wiedzy o ważnych wydarzeniach z dziejów narodu i państwa polskiego oraz z historii powszechnej",
+      "text": "Doskonalenie rozumienia wydarzeń i procesów politycznych, społecznych, gospodarczych i kulturowych w przeszłości oraz dostrzeganie wpływu tych procesów na współczesność przez poszerzenie wiedzy o ważnych wydarzeniach z dziejów narodu i państwa polskiego oraz z historii powszechnej."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie myślenia historycznego, zwłaszcza porządkowania wydarzeń w czasie i przestrzeni, umiejętności selekcji i hierarchizacji oraz krytycznej analizy i interpretacji informacji pozyskanych z różnych źródeł wiedzy",
+      "text": "Rozwijanie myślenia historycznego, zwłaszcza porządkowania wydarzeń w czasie i przestrzeni, umiejętności selekcji i hierarchizacji oraz krytycznej analizy i interpretacji informacji pozyskanych z różnych źródeł wiedzy."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie umiejętności dostrzegania zmienności i dynamiki wydarzeń w dziejach, związków przyczynowo-skutkowych oraz ciągłości procesów historycznych i zależności między różnymi dziedzinami życia społecznego",
+      "text": "Rozwijanie umiejętności dostrzegania zmienności i dynamiki wydarzeń w dziejach, związków przyczynowo-skutkowych oraz ciągłości procesów historycznych i zależności między różnymi dziedzinami życia społecznego."
+    },
+    {
+      "code": "4",
+      "title": "Rozwijanie umiejętności rozpoznawania i oceny przydatności źródeł historycznych do wyjaśniania problemów historycznych oraz odróżniania faktów od opinii, interpretacji i manipulacji",
+      "text": "Rozwijanie umiejętności rozpoznawania i oceny przydatności źródeł historycznych do wyjaśniania problemów historycznych oraz odróżniania faktów od opinii, interpretacji i manipulacji."
+    },
+    {
+      "code": "5",
+      "title": "Rozwijanie umiejętności tworzenia narracji historycznej uwzględniającej różne aspekty procesu historycznego oraz różne perspektywy badawcze",
+      "text": "Rozwijanie umiejętności tworzenia narracji historycznej uwzględniającej różne aspekty procesu historycznego oraz różne perspektywy badawcze."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie zainteresowania historią jako dziedziną wiedzy służącą samorealizacji oraz rozumieniu współczesnego świata i własnego otoczenia",
+      "text": "Rozwijanie zainteresowania historią jako dziedziną wiedzy służącą samorealizacji oraz rozumieniu współczesnego świata i własnego otoczenia."
+    },
+    {
+      "code": "7",
+      "title": "Rozwijanie i umacnianie poczucia tożsamości i przynależności do wspólnot, w tym narodowej, państwowej i europejskiej",
+      "text": "Rozwijanie i umacnianie poczucia tożsamości i przynależności do wspólnot, w tym narodowej, państwowej i europejskiej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Refleksja nad historią jako nauką – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "podejmuje dyskusję o znaczeniu wiedzy historycznej dla jednostek i społeczności, charakteryzując główne nurty badawcze historii i stosując pojęcia: prehistoria, historia, historiografia;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "na podstawie przykładów zaczerpniętych ze współczesnej historiografii przedstawia periodyzację dziejów Polski i powszechnych, wskazując przyczyny ustalania różnych cezur czasowych."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Warsztat pracy badacza dziejów – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia pojęcie źródła historycznego i jego rolę w pracy badacza, rozróżniając rodzaje źródeł historycznych;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "opisuje rolę nauk pomocniczych historii oraz archiwów, bibliotek, muzeów i zasobów internetowych w pracy historyków."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Historia w praktyce – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "identyfikuje i interpretuje przejawy obecności historii w kulturze i w przestrzeni publicznej, w tym miejsca pamięci, murale, nazwy ulic, obchody rocznicowe, pomniki;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "ocenia znaczenie wiedzy historycznej dla budowania patriotyzmu i poczucia przynależności do wspólnot oraz przeciwdziałania dezinformacji, zniesławieniu i wykluczeniu;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "wykorzystując źródła do dziejów XIX–XXI w., dokonuje ich krytycznej analizy, odróżniając fakty, komentarze i oceny oraz, wykorzystując stanowiska historiografii, podejmuje dyskusję o odmiennych interpretacjach procesów i wydarzeń historycznych;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyszukuje i przedstawia źródła do historii swojego regionu lub miejscowości."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Pradzieje i historia starożytnego Wschodu – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wyjaśnia przyczyny rewolucji neolitycznej i jej znaczenie dla powstania pierwszych cywilizacji;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, lokalizuje w czasie oraz omawia warunki naturalne i osiągnięcia wybranych cywilizacji wielkich rzek."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Starożytna Grecja – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, analizuje wpływ warunków naturalnych Grecji na funkcjonowanie społeczeństwa oraz zasięg cywilizacji greckiej, uwzględniając kolonizację grecką i imperium Aleksandra Wielkiego;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wykorzystując źródła, porównuje formy ustrojowe Aten i Sparty, uwzględniając funkcjonowanie społeczeństwa i pozycję obywatela w państwie;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wykorzystując źródła, charakteryzuje osiągnięcia kulturowe cywilizacji greckiej i ich wpływ na współczesną kulturę Europy."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Starożytny Rzym – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, analizuje rozwój terytorialny Rzymu, główne kierunki ekspansji rzymskiej i zasięg imperium rzymskiego w IV w.;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "charakteryzuje zmiany społeczne i ustrojowe w okresie republiki i cesarstwa, uwzględniając rolę Juliusza Cezara i Oktawiana Augusta;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i mapy, wyjaśnia przyczyny i skutki upadku cesarstwa zachodniorzymskiego;"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wyjaśnia zasady religii chrześcijańskiej i wykazuje jej związek z judaizmem oraz, wykorzystując źródła i mapy, analizuje przyczyny rozprzestrzeniania się chrześcijaństwa w starożytności;"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "wykorzystując źródła, charakteryzuje osiągnięcia cywilizacji starożytnego Rzymu oraz ich wpływ na współczesną Europę."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Bizancjum i świat arabski",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, przedstawia najważniejsze osiągnięcia kultury bizantyjskiej, uwzględniając rolę religii;"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę i zasady islamu oraz charakteryzuje najważniejsze osiągnięcia cywilizacji islamskiej w zakresie architektury, sztuki i nauki."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Europa w średniowieczu",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, analizuje zasięg terytorialny i organizację państwa Franków i cesarstwa Ottonów oraz porównuje ideę cesarstwa karolińskiego z ideą cesarstwa Ottonów;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "wykorzystując mapy, omawia proces powstania Czech, Węgier i Rusi, uwzględniając rolę chrystianizacji;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i mapę, wyjaśnia przyczyny wypraw krzyżowych i ich następstwa;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "wykorzystując źródła, omawia przemiany społeczno-gospodarcze w Europie w późnym średniowieczu, w tym następstwa epidemii dżumy."
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Polska wczesnopiastowska i dzielnicowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "wyjaśnia okoliczności powstania państwa pierwszych Piastów, uwzględniając rolę Mieszka I i Bolesława Chrobrego oraz, wykorzystując mapy, przedstawia zmiany terytorialne państwa polskiego w X–XII w.;"
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapę, analizuje przyczyny i skutki rozbicia dzielnicowego oraz omawia próby zjednoczenia kraju na przełomie XIII i XIV w., uwzględniając rolę władców i Kościoła."
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Polska w XIV i XV w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "omawia związki Polski z Węgrami i Litwą oraz, wykorzystując mapy, analizuje zmiany terytorialne państwa polskiego w późnym średniowieczu;"
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, omawia stosunki polsko-krzyżackie, uwzględniając aspekty polityczne, gospodarcze i kulturowe;"
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "charakteryzuje rozwój monarchii stanowej w Polsce, uwzględniając rozwój przywilejów szlacheckich i powstanie sejmu walnego."
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Kultura średniowiecznej Europy",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "wyjaśnia zjawisko uniwersalizmu kultury średniowiecza oraz, wykorzystując źródła, omawia dorobek kultury średniowiecza w zakresie piśmiennictwa, prawa, filozofii, architektury i sztuki, z uwzględnieniem ziem polskich, w tym własnego lub wybranego regionu."
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Europa i świat w XVI i XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, przedstawia uwarunkowania wielkich odkryć geograficznych oraz ich wpływ na społeczeństwo, gospodarkę, kulturę Europy i obszarów pozaeuropejskich;"
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę i założenia głównych kierunków reformacji oraz omawia reakcje Kościoła katolickiego na reformację i, wykorzystując mapy, omawia podział wyznaniowy Europy w XVI w.;"
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "wyjaśnia istotę monarchii absolutnej na przykładzie Francji i monarchii parlamentarnej na przykładzie Anglii;"
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "charakteryzuje zmiany w kulturze europejskiej w okresie renesansu i baroku oraz, wykorzystując źródła, rozpoznaje wybrane dzieła twórców renesansu i baroku oraz osiągnięcia nauki."
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Królestwo Polskie i Wielkie Księstwo Litewskie w XVI w. oraz Rzeczpospolita Obojga Narodów do końca XVII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "opisuje ustrój państwa polsko-litewskiego w XVI w. oraz ocenia demokrację szlachecką w XVI w.;"
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, wyjaśnia znaczenie unii lubelskiej dla Korony i Litwy oraz charakteryzuje ustrój Rzeczypospolitej Obojga Narodów;"
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i mapy, analizuje strukturę narodowościową i wyznaniową Rzeczypospolitej Obojga Narodów, uwzględniając własny lub wybrany region oraz wyjaśnia specyfikę gospodarki folwarczno-pańszczyźnianej w XVI w.;"
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "wykorzystując mapy, wyjaśnia przyczyny zmian politycznych, społecznych i gospodarczych w Rzeczypospolitej w XVII w., uwzględniając wpływ konfliktów z Rosją, Szwecją, Turcją i Kozakami oraz zmian klimatu;"
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "charakteryzuje kulturę polskiego renesansu i baroku, w tym specyfikę sarmatyzmu, uwzględniając jej wpływ na życie polityczne oraz identyfikuje dzieła twórców, w tym we własnym lub wybranym regionie."
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Świat i Europa w XVIII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, omawia rewolucję agrarną i przemysłową oraz ocenia ich wpływ na gospodarkę, środowisko przyrodnicze i życie różnych grup społecznych w Europie Zachodniej;"
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "wyjaśnia znaczenie reform modernizacyjnych w Austrii, Prusach i Rosji dla rozwoju tych państw i ich pozycji w Europie;"
+        },
+        {
+          "code": "XIV.3",
+          "label": "3)",
+          "text": "wykorzystując źródła, analizuje główne idee oświecenia, ocenia ich wpływ na genezę rewolucji amerykańskiej i francuskiej oraz identyfikuje je we współczesnym świecie;"
+        },
+        {
+          "code": "XIV.4",
+          "label": "4)",
+          "text": "porównuje przyczyny i charakter rewolucji amerykańskiej i francuskiej."
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Rzeczpospolita w XVIII w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, analizuje zmiany sytuacji wewnętrznej i położenia międzynarodowego Rzeczypospolitej w XVIII w., uwzględniając przejawy osłabienia suwerenności oraz próby naprawy Rzeczypospolitej;"
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "wykorzystując mapy, analizuje uwarunkowania i zasięg terytorialny rozbiorów oraz przedstawia swoje stanowisko na temat przyczyn upadku Rzeczypospolitej;"
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "charakteryzuje dokonania polskiego oświecenia w dziedzinie kultury i polityki, uwzględniając działalność Stanisława Augusta Poniatowskiego, rolę zakonów nauczających i Komisji Edukacji Narodowej."
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "title": "Europa napoleońska",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, wyjaśnia przyczyny sukcesów i upadku Napoleona oraz omawia ich konsekwencje dla Europy;"
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, omawia stosunek Napoleona Bonaparte do sprawy polskiej, uwzględniając znaczenie Legionów Polskich i Księstwa Warszawskiego."
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "Świat i Europa w latach 1815–1914",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapę, analizuje postanowienia kongresu wiedeńskiego oraz ocenia ich wpływ na losy ziem polskich i Europy w I połowie XIX w.;"
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "wykorzystując źródła i mapy, porównuje okoliczności zjednoczenia Niemiec i Włoch oraz ocenia ich znaczenie dla zmiany układu sił politycznych w Europie w II połowie XIX w.;"
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "wykorzystując źródła i mapy, wyjaśnia przyczyny i skutki ekspansji kolonialnej państw europejskich, uwzględniając losy rdzennej ludności w koloniach i problem niewolnictwa;"
+        },
+        {
+          "code": "XVII.4",
+          "label": "4)",
+          "text": "wykorzystując źródła, w tym statystyczne, charakteryzuje przemiany gospodarcze, społeczne i kulturowe w Europie w II połowie XIX w. i ocenia ich wpływ na życie różnych grup społecznych;"
+        },
+        {
+          "code": "XVII.5",
+          "label": "5)",
+          "text": "wyjaśnia założenia oraz rolę: liberalizmu, konserwatyzmu, socjalizmu, komunizmu, chrześcijańskiej demokracji, nacjonalizmu oraz ruchu emancypacji kobiet (sufrażyzmu)."
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Ziemie polskie w latach 1815–1914",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, analizuje sytuację polityczną, strukturę społeczną i zmiany gospodarcze w poszczególnych zaborach, uwzględniając własny lub wybrany region;"
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "porównuje genezę, charakter i następstwa powstania listopadowego i styczniowego oraz, wykorzystując źródła, analizuje postawy jednostek i grup społecznych wobec walki powstańczej;"
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "porównuje politykę zaborców wobec Polaków po powstaniu styczniowym oraz wyjaśnia znaczenie autonomii galicyjskiej dla rozwoju tożsamości narodowej;"
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "wykorzystując źródła, charakteryzuje różne postawy społeczeństwa polskiego wobec zaborców, uwzględniając rewolucję lat 1905–1907;"
+        },
+        {
+          "code": "XVIII.5",
+          "label": "5)",
+          "text": "wykorzystując źródła, porównuje programy ruchu ludowego, narodowego i socjalistycznego;"
+        },
+        {
+          "code": "XVIII.6",
+          "label": "6)",
+          "text": "charakteryzuje dorobek kultury i nauki polskiej w dobie romantyzmu i pozytywizmu oraz ocenia znaczenie kultury dla rozwoju tożsamości narodowej."
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Świat i Europa podczas I wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIX.1",
+          "label": "1)",
+          "text": "wyjaśnia genezę wybuchu I wojny światowej oraz porównuje charakter walk i sytuację ludności na terenach objętych działaniami wojennymi, w tym we własnym lub wybranym regionie;"
+        },
+        {
+          "code": "XIX.2",
+          "label": "2)",
+          "text": "wyjaśnia przyczyny i znaczenie rewolucji rosyjskich w 1917 r.;"
+        },
+        {
+          "code": "XIX.3",
+          "label": "3)",
+          "text": "wykorzystując źródła, analizuje przykłady zaangażowania Polaków w odzyskanie niepodległego państwa w trakcie I wojny światowej oraz ocenia stosunek państw zaborczych do sprawy polskiej."
+        }
+      ]
+    },
+    {
+      "code": "XX",
+      "title": "Świat i Europa w okresie międzywojennym",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XX.1",
+          "label": "1)",
+          "text": "charakteryzuje polityczne, społeczne i gospodarcze następstwa I wojny światowej, uwzględniając własny lub wybrany region, oraz wykorzystując mapy, analizuje zmiany terytorialne w Europie po zakończeniu I wojny światowej;"
+        },
+        {
+          "code": "XX.2",
+          "label": "2)",
+          "text": "charakteryzuje przemiany gospodarcze, społeczne i kulturowe w dwudziestoleciu z uwzględnieniem następstw wielkiego kryzysu gospodarczego;"
+        },
+        {
+          "code": "XX.3",
+          "label": "3)",
+          "text": "omawia kształtowanie się ustroju totalitarnego w faszystowskich Włoszech i nazistowskich Niemczech;"
+        },
+        {
+          "code": "XX.4",
+          "label": "4)",
+          "text": "omawia kształtowanie się ustroju państwa radzieckiego i wzrost jego znaczenia na arenie międzynarodowej;"
+        },
+        {
+          "code": "XX.5",
+          "label": "5)",
+          "text": "charakteryzuje sytuację międzynarodową w Europie w latach 30. XX w., uwzględniając ekspansję terytorialną państw totalitarnych oraz przyczyny wybuchu II wojny światowej."
+        }
+      ]
+    },
+    {
+      "code": "XXI",
+      "title": "II Rzeczpospolita",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXI.1",
+          "label": "1)",
+          "text": "wykorzystując mapy, omawia proces kształtowania granic II Rzeczypospolitej ze szczególnym uwzględnieniem powstań śląskich, powstania wielkopolskiego i wojny polsko-bolszewickiej oraz ocenia znaczenie działań militarnych i dyplomatycznych dla tego procesu;"
+        },
+        {
+          "code": "XXI.2",
+          "label": "2)",
+          "text": "wykorzystując źródła, omawia ewolucję ustroju politycznego II Rzeczypospolitej oraz ocenia znaczenie przewrotu majowego;"
+        },
+        {
+          "code": "XXI.3",
+          "label": "3)",
+          "text": "wykorzystując źródła, w tym statystyczne, ocenia dorobek gospodarczy II Rzeczypospolitej, uwzględniając osiągnięcia modernizacyjne i wpływ wielkiego kryzysu gospodarczego;"
+        },
+        {
+          "code": "XXI.4",
+          "label": "4)",
+          "text": "wykorzystując mapę i źródła, charakteryzuje problemy społeczne II Rzeczypospolitej, w tym politykę narodowościową państwa oraz warunki życia różnych grup społecznych z uwzględnieniem własnej lub wybranej miejscowości;"
+        },
+        {
+          "code": "XXI.5",
+          "label": "5)",
+          "text": "omawia wybrane osiągnięcia w kulturze, nauce i sporcie;"
+        },
+        {
+          "code": "XXI.6",
+          "label": "6)",
+          "text": "charakteryzuje położenie międzynarodowe Polski w przededniu wybuchu II wojny światowej."
+        }
+      ]
+    },
+    {
+      "code": "XXII",
+      "title": "Świat i Europa podczas II wojny światowej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "wykorzystując mapę, charakteryzuje kampanię polską, uwzględniając działania we własnym lub wybranym regionie;"
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "wykorzystując mapy, analizuje przełomowe wydarzenia militarne oraz uzasadnia ich wpływ na losy wojny;"
+        },
+        {
+          "code": "XXII.3",
+          "label": "3)",
+          "text": "porównuje ruch oporu w wybranych państwach europejskich oraz omawia represje okupantów wobec jego członków i ludności cywilnej;"
+        },
+        {
+          "code": "XXII.4",
+          "label": "4)",
+          "text": "charakteryzuje cele i działania Wielkiej Koalicji, uwzględniając znaczenie postanowień konferencji w Teheranie, Jałcie i Poczdamie dla kształtowania się powojennego porządku świata;"
+        },
+        {
+          "code": "XXII.5",
+          "label": "5)",
+          "text": "przedstawia genezę i skutki Holokaustu oraz opisuje przykłady oporu ludności żydowskiej, w tym powstanie w getcie warszawskim."
+        }
+      ]
+    },
+    {
+      "code": "XXIII",
+      "title": "Losy społeczeństwa i ziem polskich podczas okupacji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIII.1",
+          "label": "1)",
+          "text": "porównuje cele i metody polityki okupantów na ziemiach Rzeczypospolitej, uwzględniając własny lub wybrany region, oraz wymienia i charakteryzuje przykłady zbrodni niemieckich i sowieckich – zarówno tych o wymiarze ogólnokrajowym (np. zbrodnia katyńska, Auschwitz), jak i regionalnym;"
+        },
+        {
+          "code": "XXIII.2",
+          "label": "2)",
+          "text": "wykorzystując źródła, analizuje postawy społeczeństwa polskiego wobec okupantów oraz ocenia znaczenie polskiego państwa podziemnego;"
+        },
+        {
+          "code": "XXIII.3",
+          "label": "3)",
+          "text": "wyjaśnia genezę i skutki powstania warszawskiego oraz ocenia jego znaczenie, uwzględniając opinie historyków;"
+        },
+        {
+          "code": "XXIII.4",
+          "label": "4)",
+          "text": "charakteryzuje stosunki narodowościowe na ziemiach polskich podczas II wojny światowej, uwzględniając politykę okupantów oraz wyjaśnia przyczyny konfliktów ludności polskiej z mniejszościami narodowymi, w tym ludobójstwa na Wołyniu i w Małopolsce Wschodniej;"
+        },
+        {
+          "code": "XXIII.5",
+          "label": "5)",
+          "text": "ocenia działalność władz Rzeczypospolitej Polskiej na emigracji, uwzględniając kontekst międzynarodowy, w tym konsekwencje decyzji Wielkiej Trójki w sprawie polskiej;"
+        },
+        {
+          "code": "XXIII.6",
+          "label": "6)",
+          "text": "wykorzystując mapę, analizuje udział polskich żołnierzy w działaniach wojennych podczas II wojny światowej."
+        }
+      ]
+    },
+    {
+      "code": "XXIV",
+      "title": "Świat i Europa w okresie zimnej wojny i odprężenia",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIV.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, analizuje polityczne, społeczne, gospodarcze i kulturowe skutki II wojny światowej oraz ocenia politykę aliantów wobec pokonanych Niemiec;"
+        },
+        {
+          "code": "XXIV.2",
+          "label": "2)",
+          "text": "charakteryzuje etapy zimnej wojny i rozpoznaje jej przejawy, uwzględniając rolę NATO i Układu Warszawskiego;"
+        },
+        {
+          "code": "XXIV.3",
+          "label": "3)",
+          "text": "wyjaśnia genezę i proces integracji Europy Zachodniej i ocenia znaczenie tego procesu;"
+        },
+        {
+          "code": "XXIV.4",
+          "label": "4)",
+          "text": "przedstawia procesy sowietyzacji państw Europy Środkowo-Wschodniej, zmiany w Związku Sowieckim i państwach bloku wschodniego po śmierci Stalina oraz, wykorzystując źródła, porównuje realia życia społecznego w państwach bloku wschodniego i w Europie Zachodniej."
+        }
+      ]
+    },
+    {
+      "code": "XXV",
+      "title": "Polska w latach 1944–1956",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXV.1",
+          "label": "1)",
+          "text": "wykorzystując źródła i mapy, analizuje polityczno-społeczne i gospodarcze skutki zmiany granic, w tym zasięg i znaczenie powojennych migracji ludności z uwzględnieniem własnego regionu;"
+        },
+        {
+          "code": "XXV.2",
+          "label": "2)",
+          "text": "omawia etapy przejmowania władzy przez komunistów w Polsce w latach 1944–1948 oraz postawy społeczeństwa wobec władzy komunistycznej;"
+        },
+        {
+          "code": "XXV.3",
+          "label": "3)",
+          "text": "omawia proces stalinizacji i destalinizacji, uwzględniając zmiany społecznogospodarcze i kulturowe, relacje państwo – Kościół katolicki, genezę i następstwa Poznańskiego Czerwca oraz wydarzeń październikowych 1956 r."
+        }
+      ]
+    },
+    {
+      "code": "XXVI",
+      "title": "Polska w latach 1957–1981",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVI.1",
+          "label": "1)",
+          "text": "wykorzystując źródła, charakteryzuje sytuację polityczną w okresie rządów Władysława Gomułki, w tym relacje państwo – Kościół oraz znaczenie wydarzeń 1966 r. i 1968 r.;"
+        },
+        {
+          "code": "XXVI.2",
+          "label": "2)",
+          "text": "omawia sytuację polityczną w okresie rządów Edwarda Gierka oraz, wykorzystując źródła, porównuje warunki życia codziennego społeczeństwa w latach 60. i 70. XX w., uwzględniając własny region;"
+        },
+        {
+          "code": "XXVI.3",
+          "label": "3)",
+          "text": "porównuje genezę i konsekwencje kryzysów społeczno-gospodarczych w latach 1970–1980, uwzględniając działalność opozycyjną oraz powstanie Niezależnego Samorządnego Związku Zawodowego „Solidarność”;"
+        },
+        {
+          "code": "XXVI.4",
+          "label": "4)",
+          "text": "omawia genezę i skutki społeczne, gospodarcze i polityczne stanu wojennego oraz, wykorzystując źródła, analizuje postawy Polaków wobec władz w okresie stanu wojennego, uwzględniając własny region."
+        }
+      ]
+    },
+    {
+      "code": "XXVII",
+      "title": "Polska i Europa – upadek systemu komunistycznego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVII.1",
+          "label": "1)",
+          "text": "ocenia znaczenie porozumień Okrągłego Stołu oraz proces transformacji ustrojowej i gospodarczej, uwzględniając własny region;"
+        },
+        {
+          "code": "XXVII.2",
+          "label": "2)",
+          "text": "wyjaśnia genezę i znaczenie Jesieni Narodów, uwzględniając wpływ wydarzeń w Polsce na rozpad systemu jałtańskiego."
+        }
+      ]
+    },
+    {
+      "code": "XXVIII",
+      "title": "Świat i Europa od końca XX w. do początku XXI w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXVIII.1",
+          "label": "1)",
+          "text": "wykorzystując mapę, przedstawia proces integracji europejskiej po 1989 r. oraz wyjaśnia znaczenie traktatów integracyjnych;"
+        },
+        {
+          "code": "XXVIII.2",
+          "label": "2)",
+          "text": "omawia najważniejsze zagrożenia dla współczesnego świata, uwzględniając przejawy wzrostu globalnego znaczenia Chin w XXI w., agresywną politykę Rosji pod rządami Władimira Putina oraz terroryzm, zmiany klimatyczne i zagrożenia ekologiczne;"
+        },
+        {
+          "code": "XXVIII.3",
+          "label": "3)",
+          "text": "wyjaśnia znaczenie najważniejszych przemian naukowo-technicznych, uwzględniając rozwój środków komunikacji społecznej, oraz ocenia ich znaczenie;"
+        },
+        {
+          "code": "XXVIII.4",
+          "label": "4)",
+          "text": "omawia wybrane przemiany społeczne i kulturowe po II wojnie światowej, uwzględniając dokonania Polaków w kraju i za granicą w zakresie kultury, nauki, sportu."
+        }
+      ]
+    },
+    {
+      "code": "XXIX",
+      "title": "III Rzeczpospolita",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXIX.1",
+          "label": "1)",
+          "text": "omawia przemiany ustrojowe, gospodarcze i społeczne po 1989 r.;"
+        },
+        {
+          "code": "XXIX.2",
+          "label": "2)",
+          "text": "ocenia polską politykę zagraniczną, uwzględniając przystąpienie Polski do NATO i do Unii Europejskiej."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z historii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW roku bazowym każdy uczeń bierze udział w co najmniej jednym doświadczeniu edukacyjnym. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "wykorzystując samodzielnie pozyskane źródła, przedstawia w formie ustalonej z nauczycielem swego przodka lub samodzielnie wybraną postać ważną dla historii własnego regionu;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "projektuje w formie cyfrowej lub analogowej autorską trasę zwiedzania lub przewodnik po obiekcie lub obiektach historycznych w kraju, we własnym regionie lub miejscowości, a następnie prezentuje projekt w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "w grupie projektuje program wycieczki historycznej oraz realizuje ją w formie wirtualnej lub rzeczywistej i ocenia rezultaty w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "w grupie, korzystając z ogólnodostępnych zasobów cyfrowych lub bibliotecznych, projektuje wycieczkę szlakiem zabytków cywilizacji starożytnego Wschodu, Grecji lub Rzymu i prezentuje wyniki w formie ustalonej z nauczycielem."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "W klasach II–IV lub II–V liceum ogólnokształcącego lub technikum każdy uczeń bierze udział w co najmniej trzech doświadczeniach edukacyjnych, w tym co najmniej w jednym grupowym."
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "Doświadczenia edukacyjne indywidualne. Uczeń:",
+          "items": [
+            {
+              "code": "S1.G2.1",
+              "label": "1.",
+              "text": "planuje i przeprowadza wywiad ze świadkiem historii na ustalony z nauczycielem temat, dokumentuje wywiad i prezentuje go w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G2.2",
+              "label": "2.",
+              "text": "w oparciu o ustalony z nauczycielem zestaw materiałów przeprowadza studium przypadku wybranej postaci historycznej oraz formułuje i uzasadnia ocenę jej postaw;"
+            },
+            {
+              "code": "S1.G2.3",
+              "label": "3.",
+              "text": "poszukuje informacji dotyczących wybranej postaci historycznej, porównuje jej losy z losami innych przedstawicieli tego samego pokolenia i zestawia z procesami historycznymi oraz przedstawia wynik w formie ustalonej z nauczycielem."
+            }
+          ]
+        },
+        {
+          "code": "S1.G3",
+          "label": null,
+          "text": "Doświadczenia edukacyjne grupowe. Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.G3.1",
+              "label": "1.",
+              "text": "planuje i organizuje obchody wybranej rocznicy lub święta państwowego, angażując społeczność szkolną lub lokalną oraz dostosowując formę przekazu do wybranej grupy odbiorców;"
+            },
+            {
+              "code": "S1.G3.2",
+              "label": "2.",
+              "text": "realizuje wystawę historyczną na wybrany temat z historii najnowszej lub tworzy projekt wystawy dotyczącej zagadnienia z innej epoki lub okresu, prezentuje wyniki w formie ustalonej z nauczycielem oraz ocenia rezultaty przedsięwzięcia;"
+            },
+            {
+              "code": "S1.G3.3",
+              "label": "3.",
+              "text": "wyszukuje źródła i tworzy tekst kultury (np. film, komiks, podcast) poświęcony samodzielnie wybranemu wydarzeniu lub postaci historycznej, a następnie prezentuje go w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G3.4",
+              "label": "4.",
+              "text": "identyfikuje zaniedbany zabytek w okolicy lub regionie, redaguje i, w porozumieniu z nauczycielem, wysyła petycję do właściwego urzędu, organizacji pozarządowej lub mediów bądź projektuje kampanię informacyjną służącą jego ochronie;"
+            },
+            {
+              "code": "S1.G3.5",
+              "label": "5.",
+              "text": "opracowuje scenariusz gry historycznej, uczestniczy w niej i ocenia zdobyte doświadczenia."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa dla zakresu podstawowego liczy dwadzieścia dziewięć działów, które obejmują kluczowe wydarzenia z dziejów ojczystych z uwzględnieniem historii regionalnej i lokalnej oraz historii powszechnej. Wymagania zostały ułożone w porządku chronologiczno-problemowym. W zakresie rozszerzonym uczeń realizuje wymagania z zakresu podstawowego oraz takie, które pogłębiają jego wiedzę i umiejętności historyczne – zawierają się one w dwudziestu pięciu działach. Zaproponowany układ treści nauczania stwarza możliwość pogłębienia i usystematyzowania w stosunku do szkoły podstawowej znajomości dziejów ojczystych oraz osadzenia ich w szerszym kontekście historii powszechnej. Wymagania dla zakresu rozszerzonego są zintegrowane z wymaganiami dla zakresu podstawowego i powinny być realizowane w sposób spójny.\nZgodnie z celami ogólnymi nauczania historii w liceum ogólnokształcącym i technikum poznanie przeszłości ma służyć lepszemu rozumieniu współczesności oraz rozwijaniu i umacnianiu poczucia tożsamości i przynależności do wspólnot, w tym regionalnej, narodowej, państwowej, europejskiej, a także budowaniu wiedzy i doskonaleniu umiejętności przedmiotowych oraz kompetencji przekrojowych. Ponadto układ treści i wymagań przedmiotowych oraz dobrane przez nauczyciela metody nauczania i środki dydaktyczne powinny sprzyjać budowaniu naukowego obrazu przeszłości oraz budzeniu zainteresowania przedmiotem.\nW celu umożliwienia uczniom osiągnięcia założonych wymagań nauczyciel może swobodnie dobierać treści szczegółowe, w tym z zakresu historii regionalnej i lokalnej, oraz uwzględniać możliwości edukacyjne i zainteresowania uczniów. Szczególny nacisk powinien być położony na wykorzystanie metod aktywizujących, zwłaszcza na samodzielną pracę uczniów z mapami historycznymi i różnymi rodzajami źródeł historycznych oraz podejmowanie przez nich dyskusji i argumentowanie. Katalog źródeł powinien być uzależniony od specyfiki danej epoki i respektować zasadę stopniowania trudności, dlatego oprócz tekstów źródłowych powinien obejmować zwłaszcza źródła ikonograficzne, statystyczne, współczesne teksty kultury, w tym filmy, gry i komiksy, oraz teksty historiograficzne. Realizacja tego założenia wymaga odpowiedniego wyposażenia pracowni historycznej w zbiory tekstów źródłowych, zestawy map i atlasów oraz cyfrowe narzędzia dydaktyczne. Ważnym uzupełnieniem metod stosowanych w klasie lekcyjnej powinny być wycieczki szkolne, zwłaszcza do muzeów historycznych i miejsc pamięci. Szczególny nacisk należy położyć na wycieczki umożliwiające uczniom poznanie zabytków architektury, miejsc pamięci oraz zasobów instytucji zajmujących się historią w danym regionie, takich jak muzea i archiwa. Poszerzanie znajomości historii lokalnej i regionalnej stanowi bowiem ważne narzędzie budowania zainteresowania przeszłością oraz rozwijania i wzmacniania więzi uczniów z najbliższym otoczeniem.\nWymagania dla zakresu rozszerzonego mają służyć pogłębieniu i poszerzeniu wiedzy o przeszłości, doskonaleniu umiejętności historycznych, zwłaszcza krytycznej analizy i interpretacji oraz umiejętności tworzenia wieloaspektowej narracji. Są one niezbędne do przystąpienia do egzaminu maturalnego z przedmiotu i uzyskania satysfakcjonującego wyniku.\nRealizacja doświadczeń edukacyjnych ma służyć doskonaleniu umiejętności przedmiotowych oraz wzmocnieniu sprawczości uczniów. Wskazane jest zatem stworzenie uczniom warunków, aby doświadczenia edukacyjne stanowiły integralną część procesu dydaktycznego, a uczniowie w trakcie ich realizacji doświadczali indywidualnie lub grupowo procesu dochodzenia do wiedzy historycznej na podstawie źródeł historycznych oraz mieli okazję do zaprezentowania i przedyskutowania wyników na forum klasy.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Intencją przedmiotu historia jest pogłębienie wiedzy uczniów o kluczowych wydarzeniach historycznych, niezbędnej do zrozumienia współczesnych zjawisk politycznych, społecznych, gospodarczych i kulturowych. Przedmiot służy również kształtowaniu postaw patriotycznych i obywatelskich oraz umacnianiu poczucia przynależności do wspólnot: lokalnej, regionalnej, narodowej, państwowej oraz europejskiej.\nPodstawa programowa kładzie nacisk na kształcenie myślenia historycznego, zwłaszcza krytyczną analizę źródeł oraz tworzenie narracji. W realizacji tak sformułowanych wymagań ogólnych szczególną rolę powinny pełnić źródła i mapy historyczne, a także doświadczenia edukacyjne realizowane w każdym roku nauki.\nW roku bazowym realizowane są wymagania szczegółowe z działów I–VI oraz jedno doświadczenie edukacyjne. Realizacja tych działów stanowi wprowadzenie do dalszej edukacji historycznej i skupia się na istocie historii jako nauki i jej społecznym wymiarze oraz dziedzictwie starożytności. W ostatnim roku kształcenia wskazane jest, by uczniowie realizowali wymagania dotyczące okresu po II wojnie światowej.\nW zakresie rozszerzonym przedmiot przygotowuje uczniów do pogłębionego rozumienia procesów dziejowych oraz tworzenia wieloaspektowej narracji historycznej. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

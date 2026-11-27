@@ -1,0 +1,349 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-lacinski",
+  "subjectName": "Język łaciński",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-lacinski",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_lacinski.txt",
+    "pages": "1–6"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie i tłumaczenie tekstów łacińskich z użyciem słownika łacińsko-polskiego",
+      "text": "Rozumienie i tłumaczenie tekstów łacińskich z użyciem słownika łacińsko-polskiego."
+    },
+    {
+      "code": "2",
+      "title": "Rozpoznawanie struktury gramatycznej tekstu łacińskiego oraz identyfikowanie występujących w nim jednostek leksykalnych i wyrażeń idiomatycznych",
+      "text": "Rozpoznawanie struktury gramatycznej tekstu łacińskiego oraz identyfikowanie występujących w nim jednostek leksykalnych i wyrażeń idiomatycznych."
+    },
+    {
+      "code": "3",
+      "title": "Analizowanie, syntetyzowanie i omawianie treści tekstu łacińskiego oraz wykorzystywanie zawartych w nim informacji",
+      "text": "Analizowanie, syntetyzowanie i omawianie treści tekstu łacińskiego oraz wykorzystywanie zawartych w nim informacji."
+    },
+    {
+      "code": "4",
+      "title": "Integrowanie wiedzy językowej i kulturowej w celu tworzenia tłumaczenia tekstu łacińskiego oraz formułowania krótkich wypowiedzi w języku łacińskim",
+      "text": "Integrowanie wiedzy językowej i kulturowej w celu tworzenia tłumaczenia tekstu łacińskiego oraz formułowania krótkich wypowiedzi w języku łacińskim."
+    },
+    {
+      "code": "5",
+      "title": "Identyfikowanie, tworzenie i przekształcanie form morfologicznych i struktur składniowych języka łacińskiego",
+      "text": "Identyfikowanie, tworzenie i przekształcanie form morfologicznych i struktur składniowych języka łacińskiego."
+    },
+    {
+      "code": "6",
+      "title": "Wyjaśnianie i twórcze wykorzystywanie terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych wywodzących się z języka łacińskiego i kultury antycznej, w szczególności w dyskusjach i debatach społecznych",
+      "text": "Wyjaśnianie i twórcze wykorzystywanie terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych wywodzących się z języka łacińskiego i kultury antycznej, w szczególności w dyskusjach i debatach społecznych."
+    },
+    {
+      "code": "7",
+      "title": "Krytyczne wykorzystywanie informacji z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach oraz indywidualnych i grupowych doświadczeniach edukacyjnych",
+      "text": "Krytyczne wykorzystywanie informacji z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach oraz indywidualnych i grupowych doświadczeniach edukacyjnych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Rozumienie tekstu łacińskiego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "określa gatunek i tematykę tekstu łacińskiego;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie poszczególne frazy i wyrażenia, selekcjonuje informacje zawarte w tekście, rozpoznaje związki między poszczególnymi częściami tekstu;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozumie znaczenie najczęściej używanych łacińskich zwrotów i sentencji;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "wykorzystuje znajomość gramatyki, leksyki i idiomatyki łacińskiej oraz kontekstu kulturowego do zrozumienia tekstu."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Tłumaczenie tekstu łacińskiego",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "tłumaczy tekst łaciński na język polski z zachowaniem poprawności językowej;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "korzysta ze słownika łacińsko-polskiego i wybiera właściwe znaczenie słów."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świadomość językowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "identyfikuje, tworzy i przekształca formy morfologiczne:",
+          "items": [
+            {
+              "code": "III.1.a",
+              "label": "a)",
+              "text": "rzeczowników regularnych deklinacji I–V,"
+            },
+            {
+              "code": "III.1.b",
+              "label": "b)",
+              "text": "rzeczowników nieregularnych: Iuppiter, deus, domus, vis,"
+            },
+            {
+              "code": "III.1.c",
+              "label": "c)",
+              "text": "przymiotników deklinacji I–III w stopniu równym, wyższym i najwyższym, w tym formy stopniowania opisowego i nieregularnego,"
+            },
+            {
+              "code": "III.1.d",
+              "label": "d)",
+              "text": "zaimków: is, quis, qui, hic, ille, iste, ipse, zaimków osobowych i dzierżawczych,"
+            },
+            {
+              "code": "III.1.e",
+              "label": "e)",
+              "text": "liczebników głównych i porządkowych 1–1000 (I–M),"
+            },
+            {
+              "code": "III.1.f",
+              "label": "f)",
+              "text": "przysłówków pochodzących od przymiotników deklinacji I–III w stopniu równym, wyższym i najwyższym, w tym formy stopniowania nieregularnego,"
+            },
+            {
+              "code": "III.1.g",
+              "label": "g)",
+              "text": "czasowników regularnych koniugacji I–IV:",
+              "items": [
+                {
+                  "code": "III.1.g.t1",
+                  "label": "–",
+                  "text": "tryb orzekający (indicativus) w stronie czynnej i biernej w czasach: praesens, imperfectum, futurum I, perfectum, plusquamperfectum, futurum II,"
+                },
+                {
+                  "code": "III.1.g.t2",
+                  "label": "–",
+                  "text": "tryb łączący (coniunctivus) w stronie czynnej i biernej w czasach: praesens, imperfectum, perfectum, plusquamperfectum,"
+                },
+                {
+                  "code": "III.1.g.t3",
+                  "label": "–",
+                  "text": "tryb rozkazujący (imperativus) w stronie czynnej w czasie praesens,"
+                }
+              ]
+            },
+            {
+              "code": "III.1.h",
+              "label": "h)",
+              "text": "bezokoliczników: infinitivus praesentis activi, infinitivus praesentis passivi, infinitivus perfecti activi, infinitivus perfecti passivi,"
+            },
+            {
+              "code": "III.1.i",
+              "label": "i)",
+              "text": "imiesłowów: participium praesentis activi, participium perfecti passivi, participium futuri passivi (gerundivum),"
+            },
+            {
+              "code": "III.1.j",
+              "label": "j)",
+              "text": "czasowników z grupy verba deponentia oraz czasowników nieregularnych i ich złożeń (composita): esse, volo, nolo, fio, eo, fero;"
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozpoznaje części zdania: podmiot, orzeczenie, dopełnienie, przydawkę, okolicznik;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "identyfikuje, tworzy i przekształca struktury składniowe:",
+          "items": [
+            {
+              "code": "III.3.a",
+              "label": "a)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,"
+            },
+            {
+              "code": "III.3.b",
+              "label": "b)",
+              "text": "nominativus jako orzecznik, nominativus duplex, genetivus partitivus, dativus possessivus, dativus auctoris, accusativus duplex, ablativus temporis, ablativus comparationis oraz wyrażenia przyimkowe,"
+            },
+            {
+              "code": "III.3.c",
+              "label": "c)",
+              "text": "konstrukcje składniowe: accusativus cum infinitivo, nominativus cum infinitivo, coniugatio periphrastica passiva, ablativus absolutus, bezprzyimkowe użycie nazw miast,"
+            },
+            {
+              "code": "III.3.d",
+              "label": "d)",
+              "text": "typy zdań podrzędnych: zdania okolicznikowe czasu, przyczyny, przyzwolenia, warunku, celu i skutku, zdania dopełnieniowe;"
+            }
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "rozpoznaje i stosuje najważniejsze słowa występujące w czytanych tekstach łacińskich;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "wymienia i wyjaśnia wywodzące się z języka łacińskiego terminy i pojęcia;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "rozpoznaje i stosuje łacińskie wyrażenia i związki frazeologiczne obecne we współczesnej komunikacji;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "wskazuje i analizuje związki między językiem łacińskim a językiem polskim i innymi językami nowożytnymi."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Świadomość kulturowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "wykorzystuje wiedzę o antyku i jego recepcji do odczytywania sensu tekstów łacińskich;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wykorzystuje wiedzę o realiach życia społeczności średniowiecznych i nowożytnych, które posługiwały się językiem łacińskim, do rozumienia i tłumaczenia tekstów łacińskich z tych epok;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "dostrzega związki kultury współczesnej z antykiem, ze szczególnym uwzględnieniem kontekstu polskiego i europejskiego."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Formułowanie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "formułuje proste wypowiedzi w języku łacińskim;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "znajduje i weryfikuje informacje niezbędne do formułowania wypowiedzi w języku polskim, wykorzystując źródła tradycyjne i cyfrowe;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "posługuje się zwrotami i wyrażeniami łacińskimi, formułując wypowiedzi w języku polskim;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "argumentuje z wykorzystaniem zasad retoryki antycznej."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z języka łacińskiego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń w porozumieniu z nauczycielem wybiera dwa doświadczenia edukacyjne. Uczeń indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "przygotowuje i prezentuje krótką formę artystyczną (np. spektakl, film, komiks, piosenkę, podcast, grę lub jej scenariusz) opartą na wybranym tekście łacińskim;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "identyfikuje obecne w przestrzeni publicznej elementy nawiązujące do języka łacińskiego, tworzy dokumentację, a następnie przygotowuje prezentację w wybranej przez siebie formie;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "uczestniczy na żywo lub zdalnie w wydarzeniu kulturalnym (np. w spektaklu teatralnym, wystawie) lub naukowym (np. w wykładzie, warsztatach, projekcie) związanym z językiem łacińskim, a następnie przygotowuje i prezentuje notatkę syntetyzującą;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "przygotowuje i udostępnia innym uczniom tłumaczenie inskrypcji łacińskich obecnych na obiektach uwzględnionych w programie wyjścia lub wyjazdu edukacyjnego;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "przygotowuje argumentację i bierze udział w dyskusji lub debacie, której temat przewodni związany jest z językiem łacińskim;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przygotowuje i prezentuje innym uczniom krótkie scenki w języku łacińskim, których tematyka związana jest z czytanymi na zajęciach tekstami;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "przygotowuje materiały pomocnicze do uczenia się języka łacińskiego i współtworzy klasowe portfolio językowe (np. listy leksykalne, fiszki autokorektywne, słowniczki obrazkowe, tabele gramatyczne);"
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "przygotowuje tłumaczenie wybranego tekstu łacińskiego, a następnie prezentuje i udostępnia innym uczniom wyniki swojej pracy;"
+        },
+        {
+          "code": "S1.9",
+          "label": "9.",
+          "text": "uczestniczy w przygotowaniu szkolnego dnia języków obcych, opracowuje i prezentuje w wybranej przez siebie formie materiały językowe ukazujące związki języka łacińskiego z językami nowożytnymi;"
+        },
+        {
+          "code": "S1.10",
+          "label": "10.",
+          "text": "uczestniczy w projekcie edukacyjnym (interdyscyplinarnym lub realizowanym we współpracy z podmiotem zewnętrznym), którego tematyka związana jest z językiem łacińskim."
+        }
+      ]
+    }
+  ],
+  "conditions": "W przypadku języka łacińskiego nauczanego jako język obcy najważniejsze jest kształtowanie receptywnych kompetencji językowych, skoncentrowanych na umiejętności rozumienia tekstu czytanego, jego analizy i interpretacji. W zakresie kompetencji produktywnych zaś ważne jest formułowanie tłumaczeń, tworzenie krótkich wypowiedzi, świadome posługiwanie się pojęciami i terminami wywodzącymi się z języka łacińskiego. Do osiągnięcia tych celów nauczyciele stosują polimetodyczne nauczanie. Nauczanie powinno opierać się na autentycznych tekstach autorów antycznych oraz późniejszych, których dobór uwzględnia indywidualne potrzeby i zainteresowania uczniów. Ze względu na obecność terminologii łacińskiej w wielu dziedzinach nauki oraz interdyscyplinarny charakter przedmiotu jako jedno z głównych założeń dydaktycznych należy przyjąć różnicowanie procesu dydaktycznego, m.in. przez ukazanie różnorodności gatunkowej i tematycznej tekstów, co pozwala uczniom o różnych zainteresowaniach odnaleźć w czytanych tekstach ciekawe dla nich treści oraz wzmocnić własną podmiotowość i sprawczość. Niezbędne jest ukazanie wykorzystywanych tekstów we właściwym dla nich kontekście kulturowym. Lektura i tłumaczenie tekstów literackich w języku łacińskim uczą wyszukiwania informacji i ich krytycznej oceny oraz rozwiązywania zadań problemowych o charakterze językowym, rozwijają także poczucie estetyki, umiejętności retoryczne i stylistykę wypowiedzi uczniów. Osiągnięcie tych celów nie jest możliwe bez zapewnienia przez szkołę odpowiedniego wyposażenia sali lekcyjnej, umożliwiającego nauczycielowi stosowanie na zajęciach zarówno tradycyjnych, jak i cyfrowych narzędzi dydaktycznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Język łaciński to przedmiot realizowany jako drugi język obcy. W przypadku języka łacińskiego nie mają zastosowania standardy Europejskiego Systemu Opisu Kształcenia Językowego, a nauczanie języka jest skoncentrowane przede wszystkim na rozumieniu tekstu. Ważnym elementem procesu dydaktycznego jest także kształtowanie umiejętności tłumaczenia wyrażeń, sentencji i krótkich fragmentów tekstów. Takie założenia wynikają ze specyfiki przedmiotu i służą rozwijaniu kompetencji fundamentalnych i przekrojowych. Znajomość języka łacińskiego ułatwia i usprawnia wyrażanie myśli, interpretację pojęć i opinii, posługiwanie się językami obcymi, rozumienie kodu kulturowego i twórcze posługiwanie się nim. W ten sposób przedmiot język łaciński wspomaga także umiejętność komunikowania się i kreatywne myślenie uczniów oraz budowanie postaw prospołecznych i obywatelskich na podstawie wartości wywodzących się z antyku. Ze względu na obecność języka łacińskiego w wielu dziedzinach nauki i interdyscyplinarny charakter przedmiotu w nauczaniu wykorzystuje się różnorodne gatunkowo i tematycznie teksty łacińskie z różnych epok, dobierane odpowiednio do zainteresowań uczniów. Istotną rolę w procesie dydaktycznym odgrywają także doświadczenia edukacyjne, które dają uczniom możliwość praktycznego zastosowania zdobytej wiedzy, rozwoju kreatywności i twórczego podejścia do spuścizny antycznej oraz rozwoju własnej sprawczości. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

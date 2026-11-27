@@ -1,0 +1,283 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "filozofia",
+  "subjectName": "Filozofia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-filozofia-podstawowy",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Filozofia_zakres_podstawowy.txt",
+    "pages": "1–5"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozwijanie umiejętności stawiania pytań filozoficznych oraz podejmowania refleksji nad własnymi przekonaniami",
+      "text": "Rozwijanie umiejętności stawiania pytań filozoficznych oraz podejmowania refleksji nad własnymi przekonaniami."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie kultury dyskusji i umiejętności formułowania własnego stanowiska",
+      "text": "Rozwijanie kultury dyskusji i umiejętności formułowania własnego stanowiska."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie myślenia abstrakcyjnego i problemowego przez analizę i interpretację wybranych problemów i stanowisk filozoficznych z wykorzystaniem podstawowych pojęć filozoficznych",
+      "text": "Rozwijanie myślenia abstrakcyjnego i problemowego przez analizę i interpretację wybranych problemów i stanowisk filozoficznych z wykorzystaniem podstawowych pojęć filozoficznych."
+    },
+    {
+      "code": "4",
+      "title": "Rozwijanie krytycznego myślenia przez analizę i ocenę argumentów",
+      "text": "Rozwijanie krytycznego myślenia przez analizę i ocenę argumentów."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W działach III–VI przewidziano wymagania do wyboru, z których nauczyciel wybiera do realizacji z klasą co najmniej trzy.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Podstawowe umiejętności filozoficzne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "formułuje pytania dotyczące rozpatrywanego problemu;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "formułuje własne stanowisko wobec rozpatrywanego problemu i przedstawia jego uzasadnienie;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "przedstawia znane mu stanowiska filozoficzne, które są zajmowane w odniesieniu do rozpatrywanego problemu;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "omawia pojęcia związane z rozpatrywanym problemem;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wskazuje argumenty za stanowiskami filozoficznymi i przeciw nim;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "dostrzega zagadnienia filozoficzne w tekstach kultury;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wypowiada się z poszanowaniem kultury dyskusji;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "na wybranych przykładach rozpoznaje podstawowe błędy logiczne i chwyty erystyczne."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Filozofia o sobie samej",
+      "intro": "Pytanie wiodące: Czym jest filozofia?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia znaczenie terminu „filozofia” i charakteryzuje podstawowe działy filozofii;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wskazuje podobieństwa i różnice między filozofią a innymi dziedzinami kultury, w szczególności religią, sztuką i naukami szczegółowymi."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Filozofia o tym, co istnieje",
+      "intro": "Pytanie wiodące: Jaką naturę ma to, co istnieje?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "rozważa problem istnienia bytów spoza porządku natury w kontekście sporu między naturalizmem i antynaturalizmem ontologicznym;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozważa problem istnienia osobowego Boga w kontekście sporu między teizmem i ateizmem."
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "rozważa problem istnienia wolnej woli w kontekście sporu między determinizmem i metafizycznym libertarianizmem;"
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "rozważa problem istnienia niematerialnego umysłu lub duszy w kontekście sporu między monizmem materialistycznym i dualizmem substancji."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Filozofia o ludzkiej wiedzy",
+      "intro": "Pytanie wiodące: Jaki charakter ma ludzkie poznanie?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "rozważa problem prawdy, odwołując się do koncepcji klasycznej oraz wybranych koncepcji nieklasycznych;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "rozważa problem wątpienia w kontekście sporu między dogmatyzmem, sceptycyzmem i fallibilizmem;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozważa problem kryteriów wiarygodnego poznania w kontekście sporu między racjonalizmem i irracjonalizmem."
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "rozważa problem kryteriów odróżnienia wiedzy naukowej od wiedzy nienaukowej i wiedzy pseudonaukowej w kontekście sporu między falsyfikacjonizmem i weryfikacjonizmem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Filozofia o wartościach",
+      "intro": "Pytanie wiodące: Jaką naturę mają wartości i moralność?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozważa problem obiektywności i genezy norm moralnych w kontekście sporu między relatywizmem i absolutyzmem moralnym;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "rozważa wybrane problemy moralne w kontekście sporu między konsekwencjalizmem i deontologizmem;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "rozważa problem rozumienia szczęścia w kontekście sporu między eudajmonizmem i hedonizmem."
+        },
+        {
+          "code": "V.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "V.G1.1",
+              "label": "1)",
+              "text": "rozważa problem kryteriów bycia osobą w kontekście sporu między klasyczną koncepcją osoby i nieklasycznymi koncepcjami osoby;"
+            },
+            {
+              "code": "V.G1.2",
+              "label": "2)",
+              "text": "rozważa problem obiektywności piękna w kontekście sporu między obiektywizmem i subiektywizmem estetycznym;"
+            },
+            {
+              "code": "V.G1.3",
+              "label": "3)",
+              "text": "rozważa problem natury dzieła sztuki w kontekście sporu między esencjalizmem i antyesencjalizmem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Filozofia o człowieku i społeczeństwie",
+      "intro": "Pytanie wiodące: Jakie jest miejsce człowieka we wspólnocie?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "rozważa relację między dobrem wspólnoty a dobrem jednostki w kontekście sporu między kolektywizmem i indywidualizmem;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "rozważa relację między przywiązaniem do tradycji a wolnością osobistą w kontekście sporu między konserwatyzmem i liberalizmem."
+        },
+        {
+          "code": "VI.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "VI.G1.1",
+              "label": "1)",
+              "text": "rozważa problem równości ludzi w kontekście sporu między elitaryzmem i egalitaryzmem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z filozofii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "w grupie uczestniczy w dociekaniach filozoficznych inspirowanych fragmentem literackim, krótkim filmem, opisem sytuacji problemowej lub eksperymentem myślowym; celem dialogu jest wspólne poszukiwanie odpowiedzi na pytanie postawione samodzielnie przez grupę;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "uczestniczy w przygotowanej przez grupę debacie dotyczącej wybranego problemu filozoficznego;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "indywidualnie lub w grupie analizuje wybrany tekst kultury (np. fragment filmu, opowiadanie, reportaż, artykuł publicystyczny lub fragment literacki) pod kątem obecnych w nim problemów filozoficznych."
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczyciel, oprócz obowiązkowych problemów filozoficznych, realizuje przynajmniej trzy z siedmiu problemów filozoficznych do wyboru. Realizacja przedmiotu powinna opierać się na nauce przez doświadczenie, pracy problemowej, dialogu oraz rozwijaniu umiejętności argumentacyjnych uczniów, a nie na pamięciowym opanowywaniu faktów z zakresu historii filozofii. Odzwierciedlają to treści nauczania, które przez czasownik operacyjny („rozważa”) sygnalizują konieczność stałego odniesienia do podstawowych umiejętności filozoficznych. Punktem wyjścia zajęć są pytania, dylematy i spory obecne w doświadczeniu uczniów. Nauczyciel pełni w tym podejściu przede wszystkim funkcję inicjatora dyskusji i organizatora procesu analizy problemu, wspierając uczniów w formułowaniu i uzasadnianiu stanowisk, doprecyzowywaniu pojęć oraz porządkowaniu argumentacji, a także wprowadzając odpowiednią terminologię lub poddając dyskusji argumenty filozoficzne. Zajęcia powinny być prowadzone metodami aktywizującymi, takimi jak: dyskusja, debata, analiza przypadków, tekstów źródłowych i tekstów kultury, praca w grupach czy ćwiczenia argumentacyjne.\nIstotne jest rozwijanie umiejętności dostrzegania podstawowych pytań filozoficznych ukrytych w problemach społecznych, naukowych, politycznych i egzystencjalnych, a także kształcenie kultury logicznej oraz kultury językowej wypowiedzi, odróżniania opinii od argumentu oraz prowadzenia polemiki z poszanowaniem odmiennych poglądów. Nauczanie ma za zadanie uwzględniać interdyscyplinarny charakter problemów filozoficznych przez odwoływanie się do nauki, historii i sztuki.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Filozofia nauczana w szkole ponadpodstawowej znacząco różni się od innych przedmiotów szkolnych, co wynika z szerokiego zakresu zagadnień klasyfikowanych jako filozoficzne, a także wielości podejść do filozofii, wizji jej celów i tradycji pojęciowych. Sprawia to, że dobór treści i sposobu realizacji przedmiotu jest do pewnego stopnia arbitralny. W kształceniu szkolnym powinny pojawić się zwłaszcza te zagadnienia, które spełniają łącznie trzy warunki: są problemami klasycznymi i centralnymi dla filozofii, mogą posłużyć do wypracowania podstawowych kompetencji filozoficznych, a ponadto da się je zaadaptować do współczesnych problemów bliskich uczniowi. Celem kształcenia w zakresie filozofii jest rozwój refleksyjności filozoficznej i wyposażenie ucznia w podstawowe narzędzia analizy filozoficznej. Cel ten łączy poznawczy wymiar filozofii ze wstępnym ćwiczeniem fundamentalnych umiejętności praktycznych z zakresu logiki niezbędnych do filozofowania.\nStruktura podstawy programowej odpowiada na wymóg opanowania zarówno wiedzy, jak i podstawowych umiejętności filozoficznych. Umiejętności, zebrane w pierwszym dziale, nie powinny stanowić przedmiotu osobnych zajęć, lecz służyć jako narzędzia do analizy konkretnych sporów. Ma to na celu zapobieżenie zarówno sprowadzaniu filozofii do nieusystematyzowanej refleksji bez odniesienia do aparatu filozoficznego, jak i wprowadzaniu pojęć i terminów bez zdroworozsądkowo uchwytnej treści. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

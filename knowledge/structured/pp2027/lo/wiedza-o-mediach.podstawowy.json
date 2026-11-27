@@ -1,0 +1,200 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "wiedza-o-mediach",
+  "subjectName": "Wiedza o mediach",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-wiedza-o-mediach",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wiedza_o_mediach.txt",
+    "pages": "2–4"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie funkcjonowania mediów jako środowisk komunikacji, ich wzajemnych zależności, przemian technologicznych oraz wpływu mediów na praktyki społeczne, kulturowe i życie codzienne",
+      "text": "Rozumienie funkcjonowania mediów jako środowisk komunikacji, ich wzajemnych zależności, przemian technologicznych oraz wpływu mediów na praktyki społeczne, kulturowe i życie codzienne."
+    },
+    {
+      "code": "2",
+      "title": "Krytyczne analizowanie i interpretowanie tekstów kultury funkcjonujących w przestrzeni medialnej",
+      "text": "Krytyczne analizowanie i interpretowanie tekstów kultury funkcjonujących w przestrzeni medialnej."
+    },
+    {
+      "code": "3",
+      "title": "Wykorzystywanie wiedzy o mediach we własnych praktykach medialnych, komunikowaniu się oraz budowaniu dobrostanu i wspólnoty",
+      "text": "Wykorzystywanie wiedzy o mediach we własnych praktykach medialnych, komunikowaniu się oraz budowaniu dobrostanu i wspólnoty."
+    },
+    {
+      "code": "4",
+      "title": "Świadome i odpowiedzialne tworzenie treści medialnych w środowisku cyfrowym i analogowym",
+      "text": "Świadome i odpowiedzialne tworzenie treści medialnych w środowisku cyfrowym i analogowym."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Poznawanie mediów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "omawia definicje mediów rozumianych jako środowiska komunikacji oraz przedłużenia zmysłów i przejawy technologii;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozróżnia rodzaje mediów, wyjaśnia ich genezę i funkcje oraz określa wzajemne relacje między różnymi treściami i formami przekazu;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje podstawowe gatunki przekazów medialnych, w tym filmowe, dziennikarskie i internetowe formy komunikacji;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "charakteryzuje wybrane zjawiska współczesnej kultury medialnej (np. kultura obrazu, kultura popularna, gry cyfrowe, gamifikacja, eskapizm, bańki informacyjne, dezinformacja, wykluczenie cyfrowe), w tym bariery w dostępie do informacji (np. wiek, sprawność, miejsce zamieszkania, sytuacja ekonomiczna, bariery technologiczne), wskazując znaczenie opisanych zjawisk dla życia codziennego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Rozumienie przekazów medialnych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "analizuje różne przekazy medialne, porównuje ich formy, środki wyrazu i sposoby oddziaływania oraz rozpoznaje wpływ medium na sens komunikatu;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "weryfikuje źródła informacji oraz wyjaśnia podstawowe mechanizmy działania platform, algorytmów i sztucznej inteligencji, w tym ich wpływ na kształtowanie debaty publicznej i indywidualnych wyborów użytkowników;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "opisuje sposoby budowania wizerunku w mediach oraz wyjaśnia, jaki wpływ na odbiorców mają personalizacja treści, mechanizmy przyciągania i utrzymania uwagi stosowane przez twórców cyfrowych oraz nadawców medialnych;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "rozpoznaje i interpretuje elementy języka filmu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Tworzenie przekazów medialnych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "tworzy krótkie formy komunikacji (np. wpis, materiał wizualny, nagranie) w sposób etyczny, zgodnie z zasadami dostępności i cytowania oraz przepisami prawa autorskiego;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "modyfikuje otrzymane treści (np. tekst, fragment nagrania, grafikę) oraz eksperymentuje z formą przekazu, świadomie zmieniając jego znaczenie i efekt oddziaływania;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "korzysta z narzędzi opartych na sztucznej inteligencji w sposób świadomy i krytyczny oraz ocenia ich wpływ na własny proces myślenia i tworzenia treści;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "ocenia własne praktyki medialne oraz skutki publikowania i rozpowszechniania treści, uwzględniając zasady etyczne i społeczne konsekwencje komunikacji.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z wiedzy o mediach uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczeń indywidualnie lub w grupie realizuje przynajmniej dwa z następujących doświadczeń edukacyjnych:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "uczestniczy w seansie kinowym i dyskusji na temat obejrzanego filmu;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "projektuje grę cyfrową odnoszącą się do wybranego problemu społecznego, dobierając rozwiązania odpowiadające celowi przekazu i potrzebom odbiorców;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "nagrywa pejzaż dźwiękowy i we współpracy z innymi uczniami tworzy mapę dźwiękową szkoły, okolicy lub innego wybranego miejsca;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "analizuje własne praktyki odbiorcze (np. dotyczące seriali, filmów, gier, książek) oraz ich wpływ na sposób odbioru informacji, kultury oraz na relacje społeczne, a wnioski prezentuje w wybranej formie;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "tworzy materiał (np. tekst, film, infografikę) dla rówieśników dotyczący świadomego korzystania z platform społecznościowych, opierając się na analizie wybranych profili lub kampanii pod kątem sposobów budowania wizerunku, angażowania odbiorców i prezentowania różnych treści;",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "zapoznaje się z działalnością instytucji, organizacji lub osób związanych z mediami w formie ustalonej z nauczycielem, a zdobyte doświadczenia wykorzystuje do opracowania planu własnego dzieła medialnego;",
+          "items": []
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "tworzy i prezentuje autorską wypowiedź medialną skierowaną do określonego odbiorcy z wykorzystaniem wybranej formy przekazu (np. plakatu, podcastu, filmu, okładki, reklamy, komiksu, prezentacji);",
+          "items": []
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "tworzy kampanię społeczną na temat sposobów oceny wiarygodności informacji pochodzących z różnych źródeł, w tym treści generowanych przez sztuczną inteligencję.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu umożliwia łączenie praktyk odbiorczych i twórczych oraz elastyczne osiąganie celów kształcenia.\nCele kształcenia – wymagania ogólne mogą być realizowane sekwencyjnie – od pierwszego do czwartego, przy czym dwa pierwsze odnoszą się do praktyk odbiorczych, a dwa kolejne do działań twórczych ucznia. Mogą być także realizowane równolegle, ponieważ wzajemnie się uzupełniają. Wiedza o mediach powinna opierać się przede wszystkim na działaniach warsztatowych i projektowych z wykorzystaniem zróżnicowanych form pracy: indywidualnej, w parach i grupowej. Szczególnie zalecana jest praca grupowa, odzwierciedlająca funkcjonowanie zespołów medialnych i rozwijająca umiejętność współdziałania.\nW zależności od tematu zajęć i możliwości organizacyjnych szkoły rekomendowane jest wykorzystanie m.in. książek, prasy, artykułów, plakatów, reklam, okładek, ulotek, fotografii, audycji radiowych, nagrań dźwiękowych, filmów, materiałów telewizyjnych, wydruków oraz kopii wybranych przekazów medialnych.\nWażny jest dostęp do narzędzi cyfrowych. Sala powinna być wyposażona w sprzęt i materiały dydaktyczne umożliwiające analizowanie i tworzenie przekazów medialnych. Mogą to być, zależnie od możliwości szkoły, poziomu zaawansowania uczniów oraz charakteru realizowanych zadań, narzędzia do edycji tekstu, grafiki, dźwięku i materiałów wideo, a także aplikacje internetowe wspierające współpracę, prezentację i publikację treści (np. platformy edukacyjne, edytory współdzielone, narzędzia do tworzenia prezentacji, infografik lub prostych materiałów multimedialnych). Narzędzia cyfrowe powinny wspierać realizację wybranych działań praktycznych, lecz nie stanowić wyłącznego ani koniecznego warunku prowadzenia zajęć.\nZaleca się również organizowanie spotkań z przedstawicielami lokalnych lub regionalnych mediów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Wiedza o mediach odpowiada na doświadczenia uczniów i wyzwania współczesnego świata, w którym media stanowią podstawowe środowisko komunikacji i uczestnictwa w życiu codziennym i kulturze. Istotą przedmiotu jest rozwijanie kompetencji niezbędnych do świadomego, krytycznego i odpowiedzialnego funkcjonowania w przestrzeni medialnej.\nPrzedmiot łączy refleksję nad funkcjonowaniem mediów z praktyką twórczą. Wymagania szczegółowe dzielą się na trzy działy, które odnoszą się do poziomów taksonomicznych.\nUczeń poznaje media jako narzędzia przekazu informacji, budowania relacji i tożsamości, a także obszar wpływu społecznego, ekonomicznego i technologicznego. Analizuje przekazy medialne, rozpoznaje sposoby oddziaływania mediów, rozumie mechanizmy działania platform cyfrowych, algorytmów i sztucznej inteligencji oraz dostrzega ich wpływ na wybory użytkowników, debatę publiczną i relacje społeczne. Wykorzystuje wiedzę o mediach do własnych praktyk twórczych.\nWażnym elementem kształcenia jest rozwijanie umiejętności weryfikowania źródeł informacji, rozpoznawania dezinformacji oraz świadomego korzystania z technologii cyfrowych, a także rozumienia ich wpływu – zarówno pozytywnego, jak i negatywnego – na współczesnego człowieka. Istotne miejsce zajmuje edukacja filmowa, rozumiana jako rozwijanie umiejętności odbioru i analizy przekazów audiowizualnych oraz świadomego uczestnictwa w kulturze.\nPrzedmiot wiedza o mediach integruje kompetencje kształtowane również na innych przedmiotach, jednak ujmuje je w sposób całościowy i rozwija w odmiennym kontekście dydaktycznym – skoncentrowanym na mediach, kulturze medialnej oraz praktykach komunikacyjnych współczesnego ucznia. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

@@ -1,0 +1,1748 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-polski",
+  "subjectName": "Język polski",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "80–97"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "label": "1.",
+      "title": null,
+      "text": "Etyczne, kreatywne i skuteczne komunikowanie się w mowie i piśmie w różnych sytuacjach i formach gatunkowych, także w środowisku cyfrowym."
+    },
+    {
+      "code": "2",
+      "label": "2.",
+      "title": null,
+      "text": "Interpretowanie różnorodnych utworów z uwzględnieniem kluczowych pojęć i istotnych kontekstów, w tym kulturowego, historycznego i filozoficznego."
+    },
+    {
+      "code": "3",
+      "label": "3.",
+      "title": null,
+      "text": "Rozumienie i analizowanie tekstów nieliterackich, w tym publicystycznych, użytkowych, popularnonaukowych i medialnych."
+    },
+    {
+      "code": "4",
+      "label": "4.",
+      "title": null,
+      "text": "Świadome i krytyczne korzystanie z przekazów medialnych."
+    },
+    {
+      "code": "5",
+      "label": "5.",
+      "title": null,
+      "text": "Rozwijanie zainteresowań lekturowych i kształtowanie pozytywnych nawyków czytelniczych."
+    },
+    {
+      "code": "6",
+      "label": "6.",
+      "title": null,
+      "text": "Rozwijanie świadomości językowej oraz poprawne i adekwatne do sytuacji posługiwanie się zasobami językowymi."
+    },
+    {
+      "code": "7",
+      "label": "7.",
+      "title": null,
+      "text": "Rozwijanie sprawczości przez działania twórcze i aktywne, odpowiedzialne uczestnictwo w życiu społecznym i kulturalnym."
+    },
+    {
+      "code": "8",
+      "label": "8.",
+      "title": null,
+      "text": "Autorefleksja i budowanie tożsamości osobistej oraz wspólnotowej, w odniesieniu do kultury lokalnej, narodowej, europejskiej i światowej, z uwzględnieniem wpływu człowieka na środowisko oraz klimat."
+    }
+  ],
+  "generalGoalsNotes": "Uczenie się języka polskiego odgrywa kluczową rolę w procesie poznawania i rozumienia rzeczywistości oraz budowania tożsamości i relacji społecznych. W obliczu przemian współczesnego świata język polski stanowi pomost między tradycyjną kulturą pisma a nowymi formami przekazów audialnych i audiowizualnych. Zajęcia z języka polskiego służą przede wszystkim przygotowaniu do aktywnego i świadomego uczestnictwa w życiu społecznym i kulturalnym.\n\nKluczowe w nauczaniu języka polskiego są interdyscyplinarność i otwarcie na wykorzystanie różnorodnych kontekstów w interpretacji wypowiedzi. Język polski obejmuje także edukację medialną, filmową i teatralną. Wiąże się to z rozwijaniem krytycznego odbioru przekazów i odpowiedzialnym korzystaniem z technologii cyfrowych. Pozwala to na przygotowanie do funkcjonowania w świecie łączącym tradycyjne i nowoczesne formy komunikacji.",
+  "sections": [
+    {
+      "code": "kl4-6.1",
+      "label": "1.",
+      "title": "Komunikacja.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak komunikować się w sposób skuteczny, etyczny i budujący dobre relacje z innymi ludźmi w różnych sytuacjach życiowych?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.1.1",
+          "label": "1)",
+          "text": "tworzy wypowiedź w mowie i piśmie w sposób pozwalający wyrazić myśl zgodnie z własną intencją;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.2",
+          "label": "2)",
+          "text": "słucha rozmówcy w sposób uważny i zaangażowany;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.3",
+          "label": "3)",
+          "text": "dostosowuje wypowiedź do sytuacji i odbiorcy;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.4",
+          "label": "4)",
+          "text": "wyraża swoje potrzeby, emocje i uczucia w sposób zrozumiały, adekwatny do sytuacji i akceptowany społecznie;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.5",
+          "label": "5)",
+          "text": "stosuje zasady grzeczności językowej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.6",
+          "label": "6)",
+          "text": "wyraża i uzasadnia swoje stanowisko w rozmowie – moduł filozoficzny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.7",
+          "label": "7)",
+          "text": "rozpoznaje komunikaty niewerbalne;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.8",
+          "label": "8)",
+          "text": "przedstawia się, mówi o swoich doświadczeniach i zainteresowaniach;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.1.9",
+          "label": "9)",
+          "text": "wykorzystuje pojęcia: komunikacja, nadawca, odbiorca, intencja wypowiedzi, komunikat niewerbalny, grzeczność językowa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.2",
+      "label": "2.",
+      "title": "Odbiór tekstów kultury.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak i za pomocą jakich zabiegów wypowiedzi i zjawiska kultury oddziałują na odbiorcę?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.2.1",
+          "label": "1)",
+          "text": "przedstawia uzasadnioną propozycję odczytania tekstów należących do różnych sztuk, w tym literatury, filmu, teatru, komiksu, muzyki, sztuk plastycznych, audialnych i audiowizualnych – moduł kultura;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.2",
+          "label": "2)",
+          "text": "określa i porównuje perspektywy oraz intencje nadawców, tematykę i problematykę wypowiedzi jako różnych sposobów wyrażania postaw, intencji, emocji oraz myśli;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.3",
+          "label": "3)",
+          "text": "określa i odnosi do rzeczywistych sytuacji wrażenia, jakie wywołują w nim wypowiedzi oraz zabiegi służące wywołaniu reakcji odbiorcy, w tym rozśmieszenia, wzruszenia, przestraszenia;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.4",
+          "label": "4)",
+          "text": "określa elementy świata przedstawionego i specyfikę fikcjonalnych tekstów literackich, w tym realistycznych oraz fantastycznych, jako różnych sposobów wyrażania myśli i emocji;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.5",
+          "label": "5)",
+          "text": "porównuje i ocenia postępowanie bohaterów, w tym w odniesieniu do własnych doświadczeń;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.6",
+          "label": "6)",
+          "text": "rozpoznaje różne środki językowe i zabiegi artystyczne oraz określa ich oddziaływanie na wyobraźnię, przekonania, emocje oraz zmysły;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.7",
+          "label": "7)",
+          "text": "interpretuje głosowo wybrane teksty;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.2.8",
+          "label": "8)",
+          "text": "wykorzystuje pojęcia: tekst, tekst kultury, argument, fikcja, utwór realistyczny, utwór fantastyczny, mit, baśń, legenda, przypowieść, powieść, opowiadanie, świat przedstawiony, narrator, bohater, fabuła, podmiot mówiący, epitet, porównanie, wyliczenie, powtórzenie, metafora lub przenośnia, wyraz dźwiękonaśladowczy, rymy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.3",
+      "label": "3.",
+      "title": "Świadomość języka.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak porozumiewać się skutecznie, poprawnie i etycznie, świadomie wykorzystując wiedzę o języku oraz zasoby językowe?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.3.1",
+          "label": "1)",
+          "text": "rozpoznaje w wypowiedziach odmienne i nieodmienne części mowy, przypisuje im właściwe kategorie gramatyczne, stosuje poprawne formy wyrazów odmiennych w wypowiedziach ustnych i pisemnych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.2",
+          "label": "2)",
+          "text": "analizuje nacechowanie emocjonalne i stylistyczne wyrazów oraz związków wyrazowych w zdaniu;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.3",
+          "label": "3)",
+          "text": "bada różnice i zależności między częściami mowy a częściami zdania;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.4",
+          "label": "4)",
+          "text": "buduje zdania poprawne pod względem logicznym i gramatycznym w mowie oraz piśmie, określa zależności między wyrazami w zdaniu, identyfikuje funkcje głównych części zdania oraz ich określeń;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.5",
+          "label": "5)",
+          "text": "wyjaśnia znaczenie wyrazów w kontekście, korzystając ze słowników i innych źródeł informacji;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.6",
+          "label": "6)",
+          "text": "wzbogaca słownictwo, stosuje w swoich wypowiedziach różne elementy leksykalne (np. wyrazy neutralne i wartościujące, wyrazy bliskoznaczne i przeciwstawne, związki frazeologiczne);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.7",
+          "label": "7)",
+          "text": "wyjaśnia różnice między znaczeniem dosłownym a przenośnym wyrazów i związków wyrazowych;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.8",
+          "label": "8)",
+          "text": "stosuje zasady pisowni, także z wykorzystaniem wiedzy o odmianie i wymowie wyrazów;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.9",
+          "label": "9)",
+          "text": "stosuje znaki interpunkcyjne w różnych typach wypowiedzeń z wykorzystaniem wiedzy o składni;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.3.10",
+          "label": "10)",
+          "text": "wykorzystuje pojęcia: rzeczownik, czasownik, przymiotnik, przysłówek, liczebnik, zaimek, spójnik, przyimek, liczba, osoba, rodzaj, przypadek, czas, tryb, stopniowanie, podmiot, orzeczenie, wypowiedzenie (oznajmujące, pytające, rozkazujące, wykrzyknikowe), równoważnik zdania, zdanie, zdanie pojedyncze, zdanie złożone, synonim, antonim, związek frazeologiczny, głoska dźwięczna i bezdźwięczna, głoska ustna i nosowa, samogłoska, spółgłoska, sylaba, kropka, przecinek, znak zapytania, wykrzyknik, cudzysłów, nawias, dwukropek.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.4",
+      "label": "4.",
+      "title": "Tworzenie wypowiedzi.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak za pomocą różnych form wypowiedzi i środków wyrazu przekazywać myśli, emocje i opinie różnym odbiorcom w różnych sytuacjach?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.4.1",
+          "label": "1)",
+          "text": "tworzy notatki w różnych formach, syntetycznie ujmujące najważniejsze informacje z różnych źródeł, w tym z zajęć i podręcznika;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.2",
+          "label": "2)",
+          "text": "przekształca cudze teksty, w tym formułuje pytania do tekstu i sporządza jego plan odtwórczy;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.3",
+          "label": "3)",
+          "text": "komponuje krótsze i dłuższe wypowiedzi o charakterze użytkowym, takie jak sprawozdanie i inne wypowiedzi relacjonujące, korespondencja tradycyjna i elektroniczna, samodzielnie przygotowana prezentacja multimedialna;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.4",
+          "label": "4)",
+          "text": "tworzy różnorodne wypowiedzi argumentacyjne na tematy poruszane na zajęciach, formułuje i uzasadnia swoją opinię;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.5",
+          "label": "5)",
+          "text": "opisuje przedmiot, krajobraz, sytuację, przeżycia oraz charakteryzuje postać, także w dłuższych wypowiedziach o charakterze twórczym;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.6",
+          "label": "6)",
+          "text": "podejmuje różne działania o charakterze twórczym z wykorzystaniem języka i różnych form literackich, w tym lirycznych i narracyjnych, takich jak opowiadania o zróżnicowanej kompozycji, fabule, kreacji świata przedstawionego, oraz form dziennikarskich;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.7",
+          "label": "7)",
+          "text": "posługuje się kompozycją i układem graficznym adekwatnymi do formy i charakteru wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.4.8",
+          "label": "8)",
+          "text": "wykorzystuje pojęcia: opinia, opis, charakterystyka, opowiadanie, list tradycyjny i elektroniczny, sprawozdanie, akapit, wstęp, rozwinięcie, zakończenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.5",
+      "label": "5.",
+      "title": "Rozwijanie umiejętności autorefleksji i tworzenie tożsamości.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak wyznawane wartości i role odgrywane w różnych wspólnotach kształtują tożsamość i odpowiedzialność za otaczający świat?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.5.1",
+          "label": "1)",
+          "text": "opisuje istotne dla siebie wartości i prezentuje stanowisko wobec uniwersalnych wartości – moduł filozoficzny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.5.2",
+          "label": "2)",
+          "text": "omawia różne aspekty doświadczenia wspólnotowego, w tym dotyczące ich wartości w odniesieniu do różnych wspólnot, takich jak rodzina, społeczność szkolna, lokalna, narodowa – moduł filozoficzny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.5.3",
+          "label": "3)",
+          "text": "określa role, jakie odgrywa w różnych wspólnotach, w tym w rodzinie, szkole, grupie rówieśniczej, kraju itd. – moduł filozoficzny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.5.4",
+          "label": "4)",
+          "text": "omawia i ocenia swoje zaangażowanie w procesie uczenia się;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.5.5",
+          "label": "5)",
+          "text": "rozpoznaje i nazywa emocje własne i innych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.6",
+      "label": "6.",
+      "title": "Elementy edukacji medialnej.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak skutecznie, krytycznie i z dbałością o higienę psychiczną poruszać się w świecie przekazów medialnych i wzmacniać podmiotowość informacyjno-komunikacyjną?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.6.1",
+          "label": "1)",
+          "text": "aktywnie wyszukuje potrzebne informacje w różnorodnych źródłach – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.6.2",
+          "label": "2)",
+          "text": "odróżnia informacje o faktach od opinii – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.6.3",
+          "label": "3)",
+          "text": "korzysta z różnorodnych źródeł informacji do poszerzania własnej wiedzy i rozwijania zainteresowań – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.6.4",
+          "label": "4)",
+          "text": "rozpoznaje, w jaki sposób przekazy, w tym reklamy, wpływają na zachowania i kluczowe życiowe decyzje – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.6.5",
+          "label": "5)",
+          "text": "stosuje zasady higieny cyfrowej i opisuje zagrożenia wynikające z korzystania z Internetu, w tym uzależnienia od ekranów, telefonów, gier, komputerów i konsekwencje przeładowania informacyjnego – moduł medialny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4-6.7",
+      "label": "7.",
+      "title": "Praktyki lekturowe.",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób teksty i nawyki lekturowe mogą pomóc zrozumieć siebie i świat?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.7.1",
+          "label": "1)",
+          "text": "wybiera teksty zgodnie z preferencjami i zainteresowaniami oraz uzasadnia swój wybór;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.7.2",
+          "label": "2)",
+          "text": "planuje proces czytania;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.7.3",
+          "label": "3)",
+          "text": "dzieli się pierwszymi wrażeniami z przeczytanego tekstu;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.7.4",
+          "label": "4)",
+          "text": "czyta w każdym roku szkolnym niemniej niż 4 dłuższe teksty literackie dla dzieci i młodzieży:",
+          "items": [
+            {
+              "code": "kl4-6.7.4.a",
+              "label": "a)",
+              "text": "wybrane wspólnie przez nauczyciela i uczniów z listy przykładowych tekstów do omówienia w klasach IV–VIII lub spoza tej listy,",
+              "items": []
+            },
+            {
+              "code": "kl4-6.7.4.b",
+              "label": "b)",
+              "text": "wśród których znajdują się teksty poruszające zagadnienia bliskie doświadczeniom uczniów, takie jak: dom, rodzina, relacje rówieśnicze, przyjaźń, emocje, relacje człowieka i natury, różnorodność, wspólnotowość;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.7.5",
+          "label": "5)",
+          "text": "zapoznaje się z wybranymi fragmentami Biblii, w tym z opisem stworzenia świata oraz przypowieściami o miłosiernym Samarytaninie i o synu marnotrawnym, z wybranymi mitami greckimi, w tym o stworzeniu świata, o Syzyfie, o Dedalu i Ikarze, o Demeter i Korze, z baśniami i legendami ważnymi dla kultury światowej, europejskiej, narodowej i regionalnej;",
+          "items": []
+        },
+        {
+          "code": "kl4-6.7.6",
+          "label": "6)",
+          "text": "czyta krótsze teksty literackie, w tym:",
+          "items": [
+            {
+              "code": "kl4-6.7.6.a",
+              "label": "a)",
+              "text": "utwory narracyjne,",
+              "items": []
+            },
+            {
+              "code": "kl4-6.7.6.b",
+              "label": "b)",
+              "text": "utwory liryczne,",
+              "items": []
+            },
+            {
+              "code": "kl4-6.7.6.c",
+              "label": "c)",
+              "text": "utwory o charakterze patriotycznym, w tym Mazurek Dąbrowskiego Józefa Wybickiego i Rotę Marii Konopnickiej;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl4-6.7.7",
+          "label": "7)",
+          "text": "zapoznaje się z tekstami kultury należącymi do różnych sztuk, w tym filmu, teatru, malarstwa, rzeźby, muzyki, komiksu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.1",
+      "label": "1.",
+      "title": "Komunikacja.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak komunikować się w sposób skuteczny, etyczny i budujący dobre relacje z innymi ludźmi w różnych sytuacjach życiowych?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.1.1",
+          "label": "1)",
+          "text": "komunikuje się w sposób asertywny, z uważnością na innych rozmówców;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.2",
+          "label": "2)",
+          "text": "aktywnie słucha, parafrazuje wypowiedzi innych oraz zadaje pytania pogłębiające rozmowę i podtrzymujące kontakt – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.3",
+          "label": "3)",
+          "text": "uczestniczy w dyskusji i debacie z poszanowaniem perspektywy i przekonań innych uczestników, przekonuje do swoich racji – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.4",
+          "label": "4)",
+          "text": "udziela informacji zwrotnej i przyjmuje ją w różnych sytuacjach komunikacyjnych – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.5",
+          "label": "5)",
+          "text": "rozpoznaje przejawy agresji, dyskryminacji i manipulacji w języku oraz przeciwstawia się im – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.6",
+          "label": "6)",
+          "text": "wykorzystuje pojęcia: parafrazowanie, dyskusja, debata, informacja zwrotna, asertywność, agresja językowa, manipulacja, dyskryminacja, perswazja – moduł medialny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.2",
+      "label": "2.",
+      "title": "Odbiór tekstów kultury.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak i za pomocą jakich zabiegów wypowiedzi oraz zjawiska kultury oddziałują na odbiorcę?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.2.1",
+          "label": "1)",
+          "text": "interpretuje teksty należące do różnych sztuk, w tym literatury, filmu, teatru, komiksu, sztuk plastycznych, audialnych i audiowizualnych, z wykorzystaniem różnorodnych kontekstów – moduł kultura;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.2",
+          "label": "2)",
+          "text": "omawia różnice między utworami epickimi, lirycznymi i dramatycznymi, w tym jako różnymi sposobami wyrażania myśli, emocji i oddziaływania na odbiorców;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.3",
+          "label": "3)",
+          "text": "określa różne perspektywy narratora i sposoby prowadzenia narracji, w tym narratora pierwszo- i trzecioosobowego, wszechwiedzącego, oraz opisuje ich wpływ na odbiorcę;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.4",
+          "label": "4)",
+          "text": "rozpoznaje sposób prowadzenia argumentacji i kompozycję wypowiedzi jako formy porządkowania i wyrażania myśli oraz oddziaływania na odbiorców;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.5",
+          "label": "5)",
+          "text": "wyszukuje, selekcjonuje, syntetyzuje i krytycznie ocenia informacje oraz opinie zawarte w wypowiedziach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.6",
+          "label": "6)",
+          "text": "porównuje teksty pod względem kryteriów zaproponowanych przez siebie i nauczyciela, w tym porównuje stanowiska i argumenty;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.7",
+          "label": "7)",
+          "text": "wykorzystuje pojęcia: epika, liryka, dramat, tren, fraszka, bajka, argumentacja, kompozycja, tytuł, podtytuł, motto, nowela, punkt kulminacyjny, alegoria, kontrast, symbol, pytanie retoryczne, informacja, opinia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.3",
+      "label": "3.",
+      "title": "Świadomość językowa.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak porozumiewać się skutecznie, poprawnie i etycznie, świadomie wykorzystując wiedzę o języku i zasoby językowe?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.3.1",
+          "label": "1)",
+          "text": "tworzy rodzinę wyrazów i bada relacje między jej elementami, wykorzystuje wiedzę ze słowotwórstwa do bogacenia słownictwa;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.2",
+          "label": "2)",
+          "text": "stosuje w swoich wypowiedziach czasowniki w różnych aspektach, trybach i stronach oraz określa ich funkcje w tekście, a także stosuje w swoich wypowiedziach różne rodzaje podmiotów, orzeczeń, przydawek, dopełnień i okoliczników w celu składniowego urozmaicenia wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.3",
+          "label": "3)",
+          "text": "określa relacje między zdaniami składowymi w zdaniu złożonym;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.4",
+          "label": "4)",
+          "text": "rozpoznaje imiesłowy przymiotnikowe i przysłówkowe oraz stosuje je w swoich wypowiedziach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.5",
+          "label": "5)",
+          "text": "wykorzystuje mowę zależną i niezależną w swoich wypowiedziach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.6",
+          "label": "6)",
+          "text": "dobiera różnorodne środki językowe adekwatnie do intencji, stylu i formy wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.7",
+          "label": "7)",
+          "text": "stosuje reguły interpunkcyjne w zdaniach złożonych i wielokrotnie złożonych, wykorzystuje interpunkcję jako narzędzie organizacji tekstu i podkreślania intencji wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.8",
+          "label": "8)",
+          "text": "dokonuje korekty własnych wypowiedzi pod względem poprawności językowej i skuteczności komunikacyjnej;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.9",
+          "label": "9)",
+          "text": "wykorzystuje pojęcia: formant, wyraz podstawowy, wyraz pochodny, rodzina wyrazów, aspekt, strona czasownika, przydawka, dopełnienie, okolicznik, zdanie złożone współrzędnie, zdanie złożone podrzędnie, imiesłów przymiotnikowy i przysłówkowy, imiesłowowy równoważnik zdania, mowa zależna, mowa niezależna, przysłowie, archaizm, neologizm, termin naukowy, wyraz potoczny, wulgaryzm.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.4",
+      "label": "4.",
+      "title": "Tworzenie wypowiedzi.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak za pomocą różnych form wypowiedzi i środków wyrazu przekazywać myśli, emocje oraz opinie różnym odbiorcom w różnych sytuacjach?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.4.1",
+          "label": "1)",
+          "text": "przekształca cudze teksty, w tym streszcza je i parafrazuje;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.2",
+          "label": "2)",
+          "text": "opisuje dzieło sztuki (np. obraz, grafikę, rzeźbę, fotografię, utwór muzyczny) z wykorzystaniem elementów interpretacji – moduł kultura;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.3",
+          "label": "3)",
+          "text": "tworzy dłuższe wypowiedzi argumentacyjne ustne i pisemne, w tym rozprawkę, list otwarty i przemówienie;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.4",
+          "label": "4)",
+          "text": "formułuje stanowisko, wspiera je argumentami i przykładami;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.5",
+          "label": "5)",
+          "text": "tworzy wypowiedzi nieoficjalne i oficjalne o charakterze użytkowym, służące realizacji różnych celów, w tym prośby i zapytania, także w formie korespondencji elektronicznej;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.6",
+          "label": "6)",
+          "text": "dostosowuje tworzone przez siebie wypowiedzi do sytuacji, słuchaczy i celu wypowiedzi, wykorzystuje wiedzę o języku, zasadach kompozycji i retoryce;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.4.7",
+          "label": "7)",
+          "text": "wykorzystuje pojęcia: apostrofa, pytanie retoryczne, argument, kontrargument, wywód, teza, hipoteza, stanowisko, rozprawka, przemówienie, streszczenie, przykład.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.5",
+      "label": "5.",
+      "title": "Rozwijanie umiejętności autorefleksji i tworzenie tożsamości.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak wyznawane wartości i role odgrywane w różnych wspólnotach kształtują tożsamość i odpowiedzialność za otaczający świat?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.5.1",
+          "label": "1)",
+          "text": "podejmuje refleksję o roli dziejów kultury i historii w rozumieniu współczesności;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.5.2",
+          "label": "2)",
+          "text": "omawia znaczenie symboli, języka i literatury w budowaniu tożsamości narodowej – moduł kultura;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.5.3",
+          "label": "3)",
+          "text": "wyraża refleksję o charakterze filozoficznym inspirowaną tekstami – moduł filozoficzny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.5.4",
+          "label": "4)",
+          "text": "wyraża refleksję nad relacjami między człowiekiem a naturą w kontekście odpowiedzialności za Ziemię i na jej podstawie kształtuje swoje postawy życiowe;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.5.5",
+          "label": "5)",
+          "text": "określa znaczenie własnej twórczości i uczestnictwa w kulturze w budowaniu odporności psychicznej – moduł kultura;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.5.6",
+          "label": "6)",
+          "text": "wykorzystuje pojęcia: relacje, wartości uniwersalne, wspólnota, rodzina, społeczność szkolna, społeczność lokalna, naród, tożsamość narodowa, tożsamość osobista, współpraca w grupie, autorefleksja, odporność psychiczna, empatia, dialog, solidarność społeczna oraz dobro wspólne – moduł filozoficzny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.6",
+      "label": "6.",
+      "title": "Elementy edukacji medialnej.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak skutecznie, krytycznie i z dbałością o higienę psychiczną poruszać się w świecie przekazów medialnych i wzmacniać podmiotowość informacyjno-komunikacyjną?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.6.1",
+          "label": "1)",
+          "text": "rozpoznaje czynniki wpływające na dostępność, wiarygodność i bezstronność przekazów oraz na ich odbiór, a także rozpoznaje fałsz i dezinformację – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.2",
+          "label": "2)",
+          "text": "odnajduje różne treści w mediach i Internecie, ocenia ich wartość i uzasadnia swoją ocenę – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.3",
+          "label": "3)",
+          "text": "uzyskuje informacje za pomocą narzędzi opartych na sztucznej inteligencji i weryfikuje je w innych źródłach – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.4",
+          "label": "4)",
+          "text": "stosuje zasady etycznego wykorzystania treści medialnych – moduł medialny;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.5",
+          "label": "5)",
+          "text": "wykorzystuje pojęcia: analiza krytyczna, bańka informacyjna, błędy poznawcze, higiena cyfrowa, krytyczne myślenie, profilowanie treści, przekaz informacyjny, przekaz medialny, przeładowanie informacyjne, fałszywe informacje, dezinformacja – moduł medialny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.7",
+      "label": "7.",
+      "title": "Praktyki lekturowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "W jaki sposób teksty i nawyki lekturowe mogą pomóc zrozumieć siebie i świat?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.7.1",
+          "label": "1)",
+          "text": "czyta następujące teksty z klasyki literatury polskiej:",
+          "items": [
+            {
+              "code": "kl7-8.7.1.a",
+              "label": "a)",
+              "text": "Jan Kochanowski, Tren VII i Tren VIII, wybrane fraszki,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.b",
+              "label": "b)",
+              "text": "Ignacy Krasicki, wybrane bajki,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.c",
+              "label": "c)",
+              "text": "Adam Mickiewicz, Dziady część II, Reduta Ordona, Śmierć pułkownika, Pan Tadeusz – Inwokacja, wybrana ballada,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.d",
+              "label": "d)",
+              "text": "Juliusz Słowacki, Balladyna,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.e",
+              "label": "e)",
+              "text": "wybrana nowela Bolesława Prusa lub Henryka Sienkiewicza,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.f",
+              "label": "f)",
+              "text": "Aleksander Kamiński, Kamienie na szaniec,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.g",
+              "label": "g)",
+              "text": "wybrane opowiadanie lub jednoaktówka Sławomira Mrożka,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.1.h",
+              "label": "h)",
+              "text": "wybrane opowiadanie Idy Fink;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.7.2",
+          "label": "2)",
+          "text": "czyta w każdym roku szkolnym niemniej niż 4 dłuższe utwory literackie, w tym:",
+          "items": [
+            {
+              "code": "kl7-8.7.2.a",
+              "label": "a)",
+              "text": "wybrane wspólnie przez nauczyciela i uczniów z listy przykładowych tekstów do omówienia w klasach IV–VIII lub spoza tej listy:",
+              "items": [
+                {
+                  "code": "kl7-8.7.2.a.t1",
+                  "label": "–",
+                  "text": "teksty epickie reprezentujące różne sposoby prowadzenia narracji,",
+                  "items": []
+                },
+                {
+                  "code": "kl7-8.7.2.a.t2",
+                  "label": "–",
+                  "text": "utwory należące do literatury gatunkowej (np. fantasy, science fiction, kryminalne, przygodowe, obyczajowe),",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "kl7-8.7.2.b",
+              "label": "b)",
+              "text": "teksty z kanonu literatury światowej;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.7.3",
+          "label": "3)",
+          "text": "zapoznaje się ze zróżnicowanymi tematycznie i gatunkowo tekstami, w tym:",
+          "items": [
+            {
+              "code": "kl7-8.7.3.a",
+              "label": "a)",
+              "text": "wybranymi utworami poetyckimi Krzysztofa Kamila Baczyńskiego, Konstantego Ildefonsa Gałczyńskiego, Julii Hartwig, Zbigniewa Herberta, Marii Konopnickiej, Urszuli Kozioł, Bolesława Leśmiana, Czesława Miłosza, Marii Pawlikowskiej-Jasnorzewskiej, Agnieszki Osieckiej, Haliny Poświatowskiej, Tadeusza Różewicza, Juliusza Słowackiego, Wisławy Szymborskiej, Juliana Tuwima, Jana Twardowskiego,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.3.b",
+              "label": "b)",
+              "text": "wypowiedziami i przekazami medialnymi: relacjonującymi (np. wiadomość prasowa, reportaż, sprawozdanie), wyrażającymi stanowisko (np. felieton, przemówienie), popularnonaukowymi i filozoficznymi – moduł filozoficzny,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.7.3.c",
+              "label": "c)",
+              "text": "podejmującymi refleksję nad relacjami między człowiekiem a naturą, jednostką a społeczeństwem oraz obywatelem a władzą.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-8.p1",
+      "label": null,
+      "title": "Przykładowe teksty do omówienia w klasach IV–VIII",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4-8.p1.1",
+          "label": "1.",
+          "text": "Teksty narracyjne i dramatyczne:",
+          "items": [
+            {
+              "code": "kl4-8.p1.1.1",
+              "label": "1)",
+              "text": "Adam Bahdaj, Do przerwy 0:1 lub inna powieść;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.2",
+              "label": "2)",
+              "text": "Justyna Bednarek, Dom numer 5;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.3",
+              "label": "3)",
+              "text": "Paweł Beręsewicz, Wszystkie lajki Marczuka, Szeptane lub inna powieść;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.4",
+              "label": "4)",
+              "text": "Miron Białoszewski, Pamiętnik z powstania warszawskiego (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.5",
+              "label": "5)",
+              "text": "Karol Olgierd Borchardt, Znaczy Kapitan;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.6",
+              "label": "6)",
+              "text": "Frances Hodgson Burnett, Tajemniczy ogród lub inna powieść;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.7",
+              "label": "7)",
+              "text": "Lewis Carroll, Alicja w Krainie Czarów;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.8",
+              "label": "8)",
+              "text": "Marine Carteron, wybrana powieść z serii Podpalacze książek;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.9",
+              "label": "9)",
+              "text": "Joanna Chmielewska, Nawiedzony dom, Zwyczajne życie;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.10",
+              "label": "10)",
+              "text": "Agatha Christie, wybrana powieść kryminalna;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.11",
+              "label": "11)",
+              "text": "Carlo Collodi, Pinokio;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.12",
+              "label": "12)",
+              "text": "Sarah Crossan, Kasieńka, My dwie, my trzy, my cztery, Tippi i ja, Kończy się czas;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.13",
+              "label": "13)",
+              "text": "Charles Dickens, Opowieść wigilijna;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.14",
+              "label": "14)",
+              "text": "Lloyd Cassel Douglas, Wielki Rybak;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.15",
+              "label": "15)",
+              "text": "Jacek Dukaj, Wroniec;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.16",
+              "label": "16)",
+              "text": "Aleksander Dumas, Trzej muszkieterowie;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.17",
+              "label": "17)",
+              "text": "Michael Ende, Momo, Niekończąca się historia;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.18",
+              "label": "18)",
+              "text": "John Flanagan, wybrana powieść z cyklu Zwiadowcy;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.19",
+              "label": "19)",
+              "text": "Aleksander Fredro, Zemsta, Śluby panieńskie;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.20",
+              "label": "20)",
+              "text": "Olaf Fritsche, Skarb Troi;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.21",
+              "label": "21)",
+              "text": "Ernest Hemingway, Stary człowiek i morze;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.22",
+              "label": "22)",
+              "text": "Roksana Jędrzejewska-Wróbel, Stan splątania;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.23",
+              "label": "23)",
+              "text": "Grzegorz Kasdepke, wybrana powieść;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.24",
+              "label": "24)",
+              "text": "Jacqueline Kelly, Ewolucja według Calpurnii Tate;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.25",
+              "label": "25)",
+              "text": "Emilia Kiereś, Rzeka;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.26",
+              "label": "26)",
+              "text": "Joseph Rudyard Kipling, Księga dżungli;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.27",
+              "label": "27)",
+              "text": "Nancy H. Kleinbaum, Stowarzyszenie umarłych poetów;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.28",
+              "label": "28)",
+              "text": "Janusz Korczak, Król Maciuś Pierwszy, Bankructwo małego Dżeka;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.29",
+              "label": "29)",
+              "text": "Rafał Kosik, Felix, Net i Nika oraz Gang Niewidzialnych Ludzi;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.30",
+              "label": "30)",
+              "text": "Barbara Kosmowska, Pozłacana rybka;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.31",
+              "label": "31)",
+              "text": "Zofia Kossak-Szczucka, Topsy i Lupus, wybrane opowiadanie z tomu Bursztyny;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.32",
+              "label": "32)",
+              "text": "Marcin Kozioł, Skrzynia Władcy Piorunów;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.33",
+              "label": "33)",
+              "text": "Alice Kuipers, Najgorsza rzecz, jaką zrobiła, Życie na drzwiach lodówki: powieść w notatkach;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.34",
+              "label": "34)",
+              "text": "Selma Lagerlöf, Cudowna podróż;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.35",
+              "label": "35)",
+              "text": "Ursula K. Le Guin, Czarnoksiężnik z Archipelagu;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.36",
+              "label": "36)",
+              "text": "Stanisław Lem, Cyberiada, Bajki robotów;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.37",
+              "label": "37)",
+              "text": "Bolesław Leśmian, Klechdy sezamowe;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.38",
+              "label": "38)",
+              "text": "Clive Staples Lewis, wybrana powieść z cyklu Opowieści z Narnii;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.39",
+              "label": "39)",
+              "text": "Astrid Lindgren, Bracia Lwie Serce, Ronja, córka zbójnika;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.40",
+              "label": "40)",
+              "text": "Kornel Makuszyński, wybrana powieść;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.41",
+              "label": "41)",
+              "text": "Andrzej Maleszka, wybrana powieść z cyklu Magiczne drzewo;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.42",
+              "label": "42)",
+              "text": "Alan Aleksander Milne, Kubuś Puchatek;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.43",
+              "label": "43)",
+              "text": "Ferenc Molnár, Chłopcy z Placu Broni (Chłopcy z ulicy Pawła);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.44",
+              "label": "44)",
+              "text": "Lucy Maud Montgomery, Ania z Zielonego Wzgórza (Anne z Zielonych Szczytów);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.45",
+              "label": "45)",
+              "text": "Brandon Mull, Wojna cukierkowa, Baśniobór;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.46",
+              "label": "46)",
+              "text": "Małgorzata Musierowicz, wybrana powieść z cyklu Jeżycjada;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.47",
+              "label": "47)",
+              "text": "Edmund Niziurski, Sposób na Alcybiadesa;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.48",
+              "label": "48)",
+              "text": "Ewa Nowak, Pajączek na rowerze;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.49",
+              "label": "49)",
+              "text": "Longin Jan Okoń, Tecumseh;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.50",
+              "label": "50)",
+              "text": "George Orwell, Folwark zwierzęcy;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.51",
+              "label": "51)",
+              "text": "Ferdynand Antoni Ossendowski, Słoń Birara;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.52",
+              "label": "52)",
+              "text": "Raquel Jaramillo Palacio, Cudowny chłopak;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.53",
+              "label": "53)",
+              "text": "Katherine Paterson, Most do Terabithii;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.54",
+              "label": "54)",
+              "text": "Sara Pennypacker, Pax;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.55",
+              "label": "55)",
+              "text": "Jacek Podsiadło, Czerwona kartka dla Sprężyny;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.56",
+              "label": "56)",
+              "text": "Rick Riordan, wybrana powieść z cyklu Percy Jackson i bogowie olimpijscy;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.57",
+              "label": "57)",
+              "text": "J.K. Rowling, wybrana powieść o Harrym Potterze;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.58",
+              "label": "58)",
+              "text": "Katarzyna Ryrych, Król, Wyspa mojej siostry, Lato na Rodos;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.59",
+              "label": "59)",
+              "text": "Antoine de Saint-Exupéry, Mały Książę;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.60",
+              "label": "60)",
+              "text": "Éric-Emmanuel Schmitt, Oskar i pani Róża;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.61",
+              "label": "61)",
+              "text": "William Shakespeare, Romeo i Julia, Sen nocy letniej;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.62",
+              "label": "62)",
+              "text": "Henryk Sienkiewicz, Krzyżacy, W pustyni i w puszczy, Quo vadis;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.63",
+              "label": "63)",
+              "text": "Linn Skåber, Młodość. Wyznania nastolatków;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.64",
+              "label": "64)",
+              "text": "Nancy Springer, wybrana powieść z cyklu Enola Holmes;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.65",
+              "label": "65)",
+              "text": "Erin Stewart, Blizny jak skrzydła;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.66",
+              "label": "66)",
+              "text": "Marcin Szczygielski, Teatr Niewidzialnych Dzieci, Arka Czasu, czyli wielka ucieczka Rafała od kiedyś przez wtedy do teraz i wstecz;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.67",
+              "label": "67)",
+              "text": "Alfred Szklarski, wybrana powieść o Tomku Wilmowskim;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.68",
+              "label": "68)",
+              "text": "Dorota Terakowska, Tam, gdzie spadają anioły, Córka czarownic;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.69",
+              "label": "69)",
+              "text": "John Ronald Reuel Tolkien, Hobbit, czyli tam i z powrotem;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.70",
+              "label": "70)",
+              "text": "Mark Twain, Przygody Tomka Sawyera;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.71",
+              "label": "71)",
+              "text": "Katarzyna Wasilkowska, Już, już!;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.72",
+              "label": "72)",
+              "text": "Danuta Wawiłow, Natalia Usenko, Wierzbowa 13. Opowieści z Wierzbowej 13;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.73",
+              "label": "73)",
+              "text": "Louis de Wohl, Posłaniec króla;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.74",
+              "label": "74)",
+              "text": "Karol Wojtyła, wybrany utwór;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.75",
+              "label": "75)",
+              "text": "Markus Zusak, Złodziejka książek;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.1.76",
+              "label": "76)",
+              "text": "Stefan Żeromski, Syzyfowe prace, Siłaczka.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl4-8.p1.2",
+          "label": "2.",
+          "text": "Antologie i wybory tekstów:",
+          "items": [
+            {
+              "code": "kl4-8.p1.2.1",
+              "label": "1)",
+              "text": "Gorzka czekolada i inne opowiadania o ważnych sprawach, autorzy: Paweł Beręsewicz, Wojciech Cesarz, Barbara Kosmowska, Andrzej Maleszka, Katarzyna Ryrych, Katarzyna Terechowicz;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.2.2",
+              "label": "2)",
+              "text": "Nazywam się… (np. Mikołaj Kopernik, Fryderyk Chopin, Maria Skłodowska-Curie, Jan Paweł II i inni);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.2.3",
+              "label": "3)",
+              "text": "Wszystkie kolory świata, autorzy zebrani (Michał Rusinek i inni);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.2.4",
+              "label": "4)",
+              "text": "wiersze poetów dawnych i współczesnych niewymienionych w podstawie programowej;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.2.5",
+              "label": "5)",
+              "text": "zbiory mitologii światowej (np. słowiańskiej, skandynawskiej, staroegipskiej).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl4-8.p1.3",
+          "label": "3.",
+          "text": "Teksty publicystyczne, popularnonaukowe, filozoficzne, biograficzne, literatura faktu:",
+          "items": [
+            {
+              "code": "kl4-8.p1.3.1",
+              "label": "1)",
+              "text": "Francesco D’Adamo, Iqbal;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.2",
+              "label": "2)",
+              "text": "Jacek Dąbała, wybrany tekst ze zbioru Media ćwiczą rozum. Vademecum rozsądku dla obywateli, polityków i dziennikarzy;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.3",
+              "label": "3)",
+              "text": "Anna Dziewit-Meller, Damy, dziewuchy, dziewczyny. Historia w spódnicy;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.4",
+              "label": "4)",
+              "text": "Umberto Eco, wybrany felieton ze zbiorów Zapiski na pudełku od zapałek;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.5",
+              "label": "5)",
+              "text": "Arkady Fiedler, Dywizjon 303;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.6",
+              "label": "6)",
+              "text": "Rachel Firth, Minna Lacey, Jordan Akpojaro, Filozofia dla początkujących;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.7",
+              "label": "7)",
+              "text": "André Frossard, Nie lękajcie się! Rozmowy z Janem Pawłem II;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.8",
+              "label": "8)",
+              "text": "Natalia Gancarz, Mietek na wojnie;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.9",
+              "label": "9)",
+              "text": "Magdalena Grzebałkowska, Wojenka. O dzieciach, które dorosły bez ostrzeżenia (wybrany reportaż);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.10",
+              "label": "10)",
+              "text": "Boguś Janiszewski, wybrana pozycja z serii To, o czym dorośli ci nie mówią lub Wyzwania;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.11",
+              "label": "11)",
+              "text": "Leszek Kołakowski, Mini-wykłady o maxi-sprawach, 13 bajek z królestwa Lailonii dla dużych i małych (wybrany fragment);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.12",
+              "label": "12)",
+              "text": "Simona Kossak, Serce i pazur. Opowieści o uczuciach zwierząt;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.13",
+              "label": "13)",
+              "text": "Anna Kowalczyk, Brakująca połowa dziejów. Krótka historia kobiet na ziemiach polskich;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.14",
+              "label": "14)",
+              "text": "Karolina Lanckorońska, Wspomnienia wojenne 22 IX 1939–5 IV 1945 (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.15",
+              "label": "15)",
+              "text": "Anna Mieszkowska, Dzieci Ireny Sendlerowej;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.16",
+              "label": "16)",
+              "text": "Nela Mała Reporterka, wybrany utwór;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.17",
+              "label": "17)",
+              "text": "Lidia Ostałowska, Bezprizorni;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.18",
+              "label": "18)",
+              "text": "Marie Pavlenko, A kiedy zniknie pustynia;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.19",
+              "label": "19)",
+              "text": "Łukasz Pilip, Podwórko bez trzepaka. Reportaże z dzieciństwa (wybrany reportaż);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.20",
+              "label": "20)",
+              "text": "Michel Piquemal, Bajki filozoficzne;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.21",
+              "label": "21)",
+              "text": "Magdalena Rigamonti, Niewygodni. Mówią prawdę o wojnie (wywiad z Adą Willenberg lub inny);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.22",
+              "label": "22)",
+              "text": "Michał Rusinek, Szalik. O Wisławie Szymborskiej dla dzieci;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.23",
+              "label": "23)",
+              "text": "Maria Strzelecka, Simona;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.24",
+              "label": "24)",
+              "text": "Justyna Suchecka, Young power. 30 historii o tym, jak młodzi zmieniają świat;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.25",
+              "label": "25)",
+              "text": "Zbigniew Urbanyi, Na szlaku kliprów i windjammerów (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.26",
+              "label": "26)",
+              "text": "Melchior Wańkowicz, Bitwa o Monte Cassino, Ziele na kraterze;",
+              "items": []
+            },
+            {
+              "code": "kl4-8.p1.3.27",
+              "label": "27)",
+              "text": "Urszula Zajączkowska, Patyki, badyle.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "kind": "lektury"
+    },
+    {
+      "code": "kl4-6.p1",
+      "label": null,
+      "title": "Doświadczenia edukacyjne (klasy IV–VI)",
+      "grades": [
+        4,
+        5,
+        6
+      ],
+      "intro": "W ramach zajęć z języka polskiego uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój osobisty, psychiczny i społeczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. W przypadku klas IV–VI uczeń:",
+      "items": [
+        {
+          "code": "kl4-6.p1.1",
+          "label": "1)",
+          "text": "raz w roku szkolnym uczestniczy w spektaklu teatralnym (np. w teatrze tradycyjnym, muzycznym, w teatrze lalek) lub w innym wydarzeniu kulturalnym (np. koncercie, wystawie na żywo lub on-line);",
+          "items": []
+        },
+        {
+          "code": "kl4-6.p1.2",
+          "label": "2)",
+          "text": "raz w trakcie nauki w klasach IV–VI:",
+          "items": [
+            {
+              "code": "kl4-6.p1.2.a",
+              "label": "a)",
+              "text": "tworzy w grupie krótką formę artystyczną (np. przedstawienie teatralne, film, teledysk, słuchowisko lub podcast na podstawie wybranej baśni, legendy, mitu lub innego tekstu literackiego), a następnie prezentuje ją na forum klasy,",
+              "items": []
+            },
+            {
+              "code": "kl4-6.p1.2.b",
+              "label": "b)",
+              "text": "realizuje indywidualnie lub w grupie projekt twórczy związany z przeczytaną lekturą (np. przygotowuje konkurs lub grę fabularną opartą na fabule dzieła, tworzy nowe okładki lub obwoluty korelujące z treścią, opracowuje komiks na podstawie tekstu, odgrywa scenki lub przygotowuje improwizacje na podstawie lektury),",
+              "items": []
+            },
+            {
+              "code": "kl4-6.p1.2.c",
+              "label": "c)",
+              "text": "projektuje w grupie i realizuje projekt czytelniczy mający na celu rozwijanie zainteresowania literaturą oraz promujący kulturę czytelnictwa.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "kind": "doswiadczenia-edukacyjne"
+    },
+    {
+      "code": "kl7-8.p1",
+      "label": null,
+      "title": "Doświadczenia edukacyjne (klasy VII i VIII)",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": "W przypadku klas VII i VIII uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.p1.1",
+          "label": "1)",
+          "text": "raz w roku szkolnym:",
+          "items": [
+            {
+              "code": "kl7-8.p1.1.a",
+              "label": "a)",
+              "text": "uczestniczy w spektaklu teatralnym (np. w teatrze tradycyjnym, muzycznym, w teatrze lalek) lub w innym wydarzeniu kulturalnym (np. koncercie, wystawie na żywo lub on-line),",
+              "items": []
+            },
+            {
+              "code": "kl7-8.p1.1.b",
+              "label": "b)",
+              "text": "przygotowuje i przedstawia indywidualnie przegląd prasy, mediów i innych źródeł na zadany temat;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.p1.2",
+          "label": "2)",
+          "text": "raz w trakcie nauki w klasach VII i VIII:",
+          "items": [
+            {
+              "code": "kl7-8.p1.2.a",
+              "label": "a)",
+              "text": "tworzy w grupie krótką formę artystyczną (np. przedstawienie teatralne, film, teledysk, słuchowisko lub podcast na podstawie własnego scenariusza), a następnie prezentuje ją na forum klasy,",
+              "items": []
+            },
+            {
+              "code": "kl7-8.p1.2.b",
+              "label": "b)",
+              "text": "uczestniczy w zorganizowanej dyskusji lub debacie (np. oksfordzkiej, „za i przeciw”, sokratejskiej, panelowej) na temat związany z przeczytaną lekturą.",
+              "items": []
+            }
+          ]
+        }
+      ],
+      "kind": "doswiadczenia-edukacyjne"
+    }
+  ],
+  "requirementsNotes": "Wybrane wymagania szczegółowe zostały oznaczone jako należące do modułów: kultura, medialny oraz filozoficzny.",
+  "conditions": "Nauka w klasach IV–VIII przypada na kluczowy okres rozwojowy, w którym młodzi ludzie kształtują poczucie sprawczości i uczą się samodzielnego oraz krytycznego myślenia, szczególnie wobec przekazów medialnych. To jednocześnie czas budowania dobrostanu psychicznego uczniów przez wspieranie formowania się ich tożsamości indywidualnej i zbiorowej oraz wzmacnianie odporności psychicznej w obliczu wyzwań rozwojowych. Nauczyciel, planując pracę, powinien uwzględniać wiedzę o dynamice rozwojowej charakterystyczną dla tego etapu, uwzględniając fakt, że uczniowie przechodzą intensywne procesy: poznawania świata i kształtowania postaw wobec niego, odkrywania kultury i jej wytworów, doskonalenia umiejętności komunikowania się z innymi oraz rozwoju myślenia od konkretnego ku abstrakcyjnemu.\nFundamenty edukacji w zakresie języka polskiego w klasach IV–VI są budowane przez praktykę komunikacyjną i doświadczenia czytelnicze – uczniowie poznają różnorodne teksty dostosowane do ich możliwości, co wspiera rozwój zainteresowań czytelniczych. W klasach VII i VIII wzrasta poziom złożoności pracy z tekstami i przekazami medialnymi przy jednoczesnym wprowadzaniu elementów wiedzy teoretycznej – tam, gdzie to konieczne, uczniowie posługują się stosownymi terminami. Uczniowie zapoznają się także z tekstami literackimi wskazanymi na liście obejmującej wybrane dzieła klasyki polskiej, które umożliwiają zaznajomienie się z różnymi zjawiskami literackimi istotnymi dla kultury narodowej. W procesie dydaktycznym ważne jest także zapewnienie nauczycielom i uczniom swobody w doborze tekstów oraz zaplanowanie wystarczającego czasu na ich pogłębioną analizę, co sprzyja rozwijaniu kreatywności, samodzielności myślenia i sprawczości oraz umożliwia dostosowanie procesu uczenia się do indywidualnych potrzeb i zainteresowań uczniów.\nNauczyciele dobierają teksty różnorodne tematycznie i gatunkowo, wykorzystując zróżnicowane formy ich odbioru: e-booki, audiobooki i zasoby cyfrowe. W zakresie nauki o języku ograniczają kategorie gramatyczne do niezbędnych, koncentrując się na perspektywie komunikologicznej, wprowadzają elementy teorii literatury, wyjaśniając funkcje zabiegów artystycznych i retorycznych, oraz wspierają budowanie i doskonalenie warsztatu pisarskiego. Proces edukacyjny obejmuje kształtowanie umiejętności komunikacyjnych przez wypowiedzi ustne, aktywne słuchanie i udział w dyskusji, a także funkcjonalne rozwijanie świadomości językowej przez tworzenie warunków do odkrywania języka przez obserwację oraz analizę intencji i funkcji wypowiedzi.\nOdpowiedzialność nauczycieli polega na stworzeniu środowiska uczenia się, które nie tylko respektuje naturalne procesy rozwojowe, ale także aktywnie je wspiera przez dostosowywanie metod nauczania, form współpracy i wymagań do indywidualnych potrzeb oraz możliwości każdego ucznia. Nauczyciele tworzą wspierające środowisko uczenia się na podstawie zasad projektowania uniwersalnego dla edukacji, rozwijając podmiotowość i sprawczość uczniów przez włączanie ich w podejmowanie decyzji takich jak wybór lektury. Stwarzają sytuacje edukacyjne umożliwiające działania grupowe, współpracę i pracę projektową, a także systematycznie wykorzystują informację zwrotną w procesie uczenia się.\nRealizacji tych założeń sprzyja ukierunkowanie na działania praktyczne, kształtowanie umiejętności i nawyków, w tym mówienia, pisania, słuchania i czytania, oraz wykorzystywanie doświadczeń uczniów do budowania sytuacji dydaktycznych i poszerzania ich wiedzy. Istotnym elementem edukacji jest również aktywność społeczna i lokalna: stymulowanie działań na rzecz wspólnoty, organizowanie debat, projektów i tworzenie petycji dotyczących problemów lokalnych oraz wykorzystywanie narzędzi polonistycznych do promowania inicjatyw uczniowskich.\nSzkoła powinna wspierać nauczycieli w prowadzeniu procesu dydaktycznego, zapewniając odpowiednie warunki, w tym:\n1) dostęp do księgozbioru, z uwzględnieniem zarówno współczesnych utworów literatury dziecięcej i młodzieżowej, dostosowanych do potrzeb i zainteresowań uczniów, jak i utworów z listy lektur dla klas IV–VIII;\n2) sprzęt elektroniczny oraz dostęp do Internetu i różnorodnych narzędzi cyfrowych, w tym platform edukacyjnych i portali informacyjnych, wspierających realizację wymagań szczegółowych z zakresu edukacji medialnej;\n3) promowanie czytelnictwa przez tworzenie kącików czytelniczych w klasach lub we wspólnej przestrzeni szkolnej;\n4) organizowanie spotkań z lokalnymi twórcami kultury lub dziennikarzami.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "237 wymagań szczegółowych (łącznie z podpunktami), 8 celów ogólnych."
+  }
+}

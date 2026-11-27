@@ -1,0 +1,450 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-regionalny-kaszubski",
+  "subjectName": "Język regionalny – język kaszubski",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "386–393"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa regionalnego",
+      "text": "1. Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości regionalnej.\n2. Pogłębianie znajomości literatury, języka, historii i kultury regionu.\n3. Przygotowanie do świadomego uczestnictwa w życiu społeczności lokalnej.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Rozumienie znaczenia literatury i kultury w kształtowaniu poczucia tożsamości regionalnej.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Pogłębianie znajomości literatury, języka, historii i kultury regionu.",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3.",
+          "text": "Przygotowanie do świadomego uczestnictwa w życiu społeczności lokalnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "text": "1. Kształcenie umiejętności posługiwania się leksykalnymi zasobami języka.\n2. Świadome wykorzystanie języka regionalnego do wzmacniania poczucia tożsamości i uczestnictwa w życiu wspólnoty regionalnej.\n3. Pogłębianie wiedzy na temat zagadnień z zakresu nauki o języku.\n4. Wzbogacanie umiejętności komunikacyjnych, wykorzystywanie języka kaszubskiego w różnych sytuacjach.\n5. Stosowanie szeroko pojętej indywidualizacji nauczania w wyrównywaniu kompetencji językowych uczniów.\n6. Wyrabianie szacunku do lokalnych odmian języka regionalnego.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Kształcenie umiejętności posługiwania się leksykalnymi zasobami języka.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Świadome wykorzystanie języka regionalnego do wzmacniania poczucia tożsamości i uczestnictwa w życiu wspólnoty regionalnej.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Pogłębianie wiedzy na temat zagadnień z zakresu nauki o języku.",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Wzbogacanie umiejętności komunikacyjnych, wykorzystywanie języka kaszubskiego w różnych sytuacjach.",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5.",
+          "text": "Stosowanie szeroko pojętej indywidualizacji nauczania w wyrównywaniu kompetencji językowych uczniów.",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6.",
+          "text": "Wyrabianie szacunku do lokalnych odmian języka regionalnego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "text": "1. Poznawanie i poszerzanie zakresu znajomości literatury kaszubskiej.\n2. Kształcenie umiejętności analizy i interpretacji dzieł literackich oraz innych tekstów kultury.\n3. Kształtowanie umiejętności świadomego uczestniczenia w kulturze: regionalnej, polskiej, europejskiej i światowej.\n4. Kształcenie szacunku dla kultury własnej i innych.\n5. Rozwijanie zainteresowania kulturą w środowisku lokalnym i rozwijanie potrzeby uczestnictwa w wydarzeniach kulturalnych.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Poznawanie i poszerzanie zakresu znajomości literatury kaszubskiej.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Kształcenie umiejętności analizy i interpretacji dzieł literackich oraz innych tekstów kultury.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Kształtowanie umiejętności świadomego uczestniczenia w kulturze: regionalnej, polskiej, europejskiej i światowej.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Kształcenie szacunku dla kultury własnej i innych.",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Rozwijanie zainteresowania kulturą w środowisku lokalnym i rozwijanie potrzeby uczestnictwa w wydarzeniach kulturalnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "text": "1. Rozwijanie umiejętności wypowiadania się w języku kaszubskim w różnych formach wypowiedzi ustnych i pisemnych.\n2. Szerokie wykorzystywanie kompetencji językowych w różnych sytuacjach.\n3. Doskonalenie umiejętności wyrażania własnych sądów, poglądów i opinii.",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Rozwijanie umiejętności wypowiadania się w języku kaszubskim w różnych formach wypowiedzi ustnych i pisemnych.",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Szerokie wykorzystywanie kompetencji językowych w różnych sytuacjach.",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3.",
+          "text": "Doskonalenie umiejętności wyrażania własnych sądów, poglądów i opinii.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Świadomość własnego dziedzictwa regionalnego",
+      "intro": "Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozpoznaje w tekstach kultury różne problemy związane z życiem społeczności posługującej się językiem regionalnym kaszubskim;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozpoznaje i rozumie wzajemne wpływy języków na siebie;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "ma świadomość współistnienia różnych kultur;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "poznaje kaszubskie zabytki językowe.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Kształcenie językowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Gramatyka. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Zróżnicowanie języka. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "rozpoznaje i nazywa wybrane cechy języka kaszubskiego;",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "sytuuje język kaszubski na tle innych języków.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Komunikacja językowa i kultura języka. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto rozróżnia i omawia na wybranych przykładach funkcje języka – poznawczą (kategoryzowanie świata), komunikacyjną (tworzenie wypowiedzi i stosowanie języka w aktach komunikacji) oraz społeczną (jednoczenie grupy i budowanie tożsamości zbiorowej – regionalnej, środowiskowej, narodowej).",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Odbiór przekazu językowego. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "dokonuje logicznego streszczenia tekstu argumentacyjnego (wyróżniając kluczowe pojęcia, twierdzenia i sposób ich uzasadnienia);",
+              "items": []
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "rozpoznaje wypowiedź argumentacyjną, wskazuje tezę, argumenty i wnioski.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Kształcenie literackie i kulturowe",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Analiza i interpretacja utworów literackich. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "dostrzega estetyczne wartości utworu literackiego;",
+              "items": []
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "przeprowadza interpretację porównawczą utworów literackich;",
+              "items": []
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "w interpretacji tekstów wykorzystuje wiedzę o ich cechach gatunkowych;",
+              "items": []
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "przyporządkowuje poznane utwory do określonych grup literackich (np. Młodokaszubi, Zrzeszeńcy).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Odbiór tekstów kultury. Uczeń: spełnia wymagania określone dla zakresu podstawowego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie wypowiedzi",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1.",
+          "text": "Mówienie. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "IV.1.1",
+              "label": "1)",
+              "text": "stawia tezę lub hipotezę, dobiera argumenty, porządkuje je, hierarchizuje, dokonuje ich selekcji pod względem użyteczności wypowiedzi, podsumowuje, dobiera przykłady ilustrujące wywód myślowy, przeprowadza prawidłowe wnioskowanie;",
+              "items": []
+            },
+            {
+              "code": "IV.1.2",
+              "label": "2)",
+              "text": "przygotowuje wypowiedź (analizuje temat, dostosowuje do niego formę wypowiedzi, sporządza plan wypowiedzi).",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2.",
+          "text": "Pisanie. Uczeń: spełnia wymagania określone dla zakresu podstawowego, a ponadto:",
+          "items": [
+            {
+              "code": "IV.2.1",
+              "label": "1)",
+              "text": "tworzy dłuższy tekst pisany (rozprawka, referat, interpretacja utworu literackiego lub fragmentu) zgodnie z podstawowymi regułami jego organizacji, przestrzegając zasad spójności znaczeniowej i logicznej;",
+              "items": []
+            },
+            {
+              "code": "IV.2.2",
+              "label": "2)",
+              "text": "tworzy samodzielną wypowiedź argumentacyjną według podstawowych zasad logiki i retoryki (stawia tezę lub hipotezę, dobiera argumenty, porządkuje je, hierarchizuje, dokonuje ich selekcji pod względem użyteczności wypowiedzi, podsumowuje, dobiera przykłady ilustrujące wywód myślowy, przeprowadza prawidłowe wnioskowanie).",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Lista lektur",
+      "intro": null,
+      "items": [
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Proza:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1)",
+              "text": "Alojzy Budzisz, Dokôzë (wybrane utwory lub fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2)",
+              "text": "Florian Ceynowa, Rozmòwa Pòlôcha z Kaszëbą (całość);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3)",
+              "text": "Hieronim Derdowski, Ò panu Czôrlińsczim, co do Pùcka pò sécë jachôł (całość);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4)",
+              "text": "Jan Drzeżdżon, Twarz Smętka (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5)",
+              "text": "Stanisław Janke, Psë (całość);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.6",
+              "label": "6)",
+              "text": "Aleksander Labuda, Guczów Mack gôdô (wybrane felietony);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.7",
+              "label": "7)",
+              "text": "Anna Łajming, Czterolistna koniczyna (wybrane opowiadania lub fragmenty); Dzieciństwo, Młodość (wybrane fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.8",
+              "label": "8)",
+              "text": "Aleksander Majkowski, Żëcé i przigòdë Remùsa (całość);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.9",
+              "label": "9)",
+              "text": "Jan Walkusz, Sztrądã słowa (fragmenty);",
+              "items": []
+            },
+            {
+              "code": "S1.G1.10",
+              "label": "10)",
+              "text": "oraz inne teksty wybrane przez nauczyciela i uczniów.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "Poezja – wybór wierszy następujących poetów: Stefan Bieszk, Ida Czaja, Jan Drzeżdżon, Henryk Hewelt, Leon Heyke, Stanisław Janke, Jan Karnowski, Aleksander Labuda, Jaromira Labuda, Aleksander Majkowski, Krystyna Muza, Alojzy Nagel, Antoni Pepliński, Franciszek Sędzicki, Jerzy Stachurski, Bożena Szymańska-Ugowska, Jan Trepczyk oraz inne utwory wybrane przez nauczyciela i uczniów.",
+          "items": []
+        },
+        {
+          "code": "S1.G3",
+          "label": null,
+          "text": "Dramat:",
+          "items": [
+            {
+              "code": "S1.G3.1",
+              "label": "1)",
+              "text": "wybrane dramaty w całości lub fragmentach, np. Jana Karnowskiego (Scynanié kani – całość) oraz Jana Rompskiego (Òżniwinë – całość, Jô chcã na swiat – całość);",
+              "items": []
+            },
+            {
+              "code": "S1.G3.2",
+              "label": "2)",
+              "text": "Bernard Sychta, Hanka sã żeni (całość), inny dramat we fragmentach.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.G4",
+          "label": null,
+          "text": "Przekłady: tłumaczenia literatury polskiej i światowej na język kaszubski (wybrane utwory lub ich fragmenty).",
+          "items": []
+        },
+        {
+          "code": "S1.G5",
+          "label": null,
+          "text": "Inne propozycje literackie inspirowane tematyką kaszubską.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa w zakresie przedmiotu język regionalny – język kaszubski obejmuje podstawowy i rozszerzony zakres nauczania tego przedmiotu. Kształcenie w obu tych zakresach powinno być realizowane przy użyciu różnorodnych metod. Edukacja kaszubska powinna być realizowana w szkole i poza szkołą. Ważne jest wprowadzenie elementów historii, geografii, przyrody i kultury regionu w obręb treści nauczanych na języku kaszubskim, co powinno być realizowane głównie poprzez uczestnictwo w życiu kulturalnym Kaszub oraz na podstawie literatury.\nNależy zadbać o to, aby wykorzystywane w procesie edukacyjnym teksty miały standaryzowaną pisownię.\nZnajomość i rozumienie elementarnych treści kulturowych, społeczno-historycznych i przyrodniczo-geograficznych związanych z Kaszubami i Pomorzem, umiejętność funkcjonowania we wspólnocie kaszubskiej i pomorskiej stosownie do roli społecznej ucznia nabywane są w czasie lekcji, wycieczek, spotkań z ciekawymi ludźmi oraz warsztatów i projektów edukacyjnych.\nW procesie nauczania są wykorzystywane cyfrowe narzędzia oraz zasoby edukacyjne dostępne w Internecie. PODSTAWA PROGRAMOWA KSZTAŁCENIA OGÓLNEGO _{Załączniknr2} DLA BRANŻOWEJ SZKOŁY II STOPNIA",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony w akcie OBEJMUJE zakres podstawowy przez odesłanie („spełnia wymagania określone dla zakresu podstawowego, a ponadto:”) – plik zawiera wymagania R dokładnie tak jak w akcie (odesłanie + wymagania dodatkowe); pełny zakres R = plik .podstawowy.json + ten plik. Wymiar godzin wg odrębnych przepisów.",
+    "includesBasicScope": true
+  }
+}

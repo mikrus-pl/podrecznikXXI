@@ -1,0 +1,176 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-1-3",
+  "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+  "subjectName": "Edukacja językowa. Język mniejszości narodowej lub etnicznej",
+  "level": null,
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "49–50"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "W zakresie fizycznego obszaru rozwoju uczeń osiąga:",
+      "text": "W zakresie fizycznego obszaru rozwoju uczeń osiąga:"
+    },
+    {
+      "code": "II",
+      "title": "W zakresie emocjonalnego obszaru rozwoju uczeń osiąga:",
+      "text": "W zakresie emocjonalnego obszaru rozwoju uczeń osiąga:"
+    },
+    {
+      "code": "III",
+      "title": "W zakresie społecznego obszaru rozwoju uczeń osiąga:",
+      "text": "W zakresie społecznego obszaru rozwoju uczeń osiąga:"
+    },
+    {
+      "code": "IV",
+      "title": "W zakresie poznawczego obszaru rozwoju uczeń osiąga:",
+      "text": "W zakresie poznawczego obszaru rozwoju uczeń osiąga:"
+    }
+  ],
+  "sections": [
+    {
+      "code": "XI.1",
+      "title": "Świadomość własnego dziedzictwa narodowego lub etnicznego.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1.1",
+          "label": "1)",
+          "text": "dostrzega i rozumie wartość swego języka ojczystego, ma świadomość swojej tożsamości narodowej lub etnicznej;"
+        },
+        {
+          "code": "XI.1.2",
+          "label": "2)",
+          "text": "poznaje elementy przyrody, kultury materialnej i duchowej mniejszości narodowej lub etnicznej, do której należy;"
+        },
+        {
+          "code": "XI.1.3",
+          "label": "3)",
+          "text": "poznaje elementy historii mniejszości narodowej lub etnicznej, do której należy."
+        }
+      ]
+    },
+    {
+      "code": "XI.2",
+      "title": "Kształcenie językowe.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.2.1",
+          "label": "1)",
+          "text": "uważnie słucha wypowiedzi i korzysta z przekazywanych informacji;"
+        },
+        {
+          "code": "XI.2.2",
+          "label": "2)",
+          "text": "czyta ze zrozumieniem teksty literackie oraz informacyjne;"
+        },
+        {
+          "code": "XI.2.3",
+          "label": "3)",
+          "text": "wyciąga wnioski z przesłanek zawartych w tekście;"
+        },
+        {
+          "code": "XI.2.4",
+          "label": "4)",
+          "text": "wyszukuje w tekście potrzebne informacje i w miarę możliwości korzysta ze słowników i encyklopedii przeznaczonych dla dzieci na I etapie edukacyjnym;"
+        },
+        {
+          "code": "XI.2.5",
+          "label": "5)",
+          "text": "zna formy użytkowe: życzenia, zaproszenie, zawiadomienie, list, notatka do kroniki;"
+        },
+        {
+          "code": "XI.2.6",
+          "label": "6)",
+          "text": "zna i stosuje formy grzecznościowe w kontaktach międzyludzkich;"
+        },
+        {
+          "code": "XI.2.7",
+          "label": "7)",
+          "text": "tworzy w formie ustnej i pisemnej kilkuzdaniową wypowiedź, krótkie opowiadanie i opis, list prywatny, życzenia, zaproszenie;"
+        },
+        {
+          "code": "XI.2.8",
+          "label": "8)",
+          "text": "dobiera właściwe formy komunikowania się w różnych sytuacjach społecznych;"
+        },
+        {
+          "code": "XI.2.9",
+          "label": "9)",
+          "text": "przejawia wrażliwość estetyczną w wypowiedziach inspirowanych twórczością dla dzieci, tworzy, przekształca i rozwija swoje wypowiedzi;"
+        },
+        {
+          "code": "XI.2.10",
+          "label": "10)",
+          "text": "uczestniczy w rozmowach: zadaje pytania, udziela odpowiedzi i prezentuje własne zdanie;"
+        },
+        {
+          "code": "XI.2.11",
+          "label": "11)",
+          "text": "poszerza zasób słownictwa, czytając teksty literackie oraz inne teksty kultury;"
+        },
+        {
+          "code": "XI.2.12",
+          "label": "12)",
+          "text": "zna alfabet: rozróżnia litery, głoski, znaki fonetyczne; dzieli wyrazy na sylaby; oddziela wyrazy w zdaniu, oddziela zdania w tekście i poprawnie je zapisuje (zgodnie z elementarnymi zasadami ortografii i interpunkcji;"
+        },
+        {
+          "code": "XI.2.13",
+          "label": "13)",
+          "text": "pisze czytelnie i estetycznie;"
+        },
+        {
+          "code": "XI.2.14",
+          "label": "14)",
+          "text": "przepisuje teksty, pisze z pamięci i ze słuchu; w miarę swoich możliwości samodzielnie realizuje pisemne zadania domowe."
+        }
+      ]
+    },
+    {
+      "code": "XI.3",
+      "title": "Kształcenie literackie i kulturowe.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.3.1",
+          "label": "1)",
+          "text": "w tekście literackim wybiera określone fragmenty, określa czas i miejsce akcji, wskazuje głównych bohaterów;"
+        },
+        {
+          "code": "XI.3.2",
+          "label": "2)",
+          "text": "czyta i recytuje, z uwzględnieniem interpunkcji, intonacji, akcentów, poprawnej wymowy;"
+        },
+        {
+          "code": "XI.3.3",
+          "label": "3)",
+          "text": "wykorzystuje teksty literackie do tworzenia własnych wypowiedzi;"
+        },
+        {
+          "code": "XI.3.4",
+          "label": "4)",
+          "text": "czyta wskazane teksty literackie i wypowiada się na ich temat."
+        }
+      ]
+    }
+  ],
+  "conditions": "Edukacja wczesnoszkolna jako pierwszy etap kształcenia w systemie szkolnym obejmuje trzy lata nauki w klasach I–III. Charakteryzują ją:\n1) spokój i systematyczność procesu nauki;\n2) wielokierunkowość;\n3) dostosowanie tempa pracy do możliwości psychoruchowych każdego ucznia;\n4) dostosowanie poznawanych zagadnień do możliwości percepcyjnych ucznia.\nEdukacja na tym etapie wymaga niezwykłej staranności w doborze treści, środków, strategii, metod kształcenia, aby ukazać uczniom scalony obraz świata i ułatwić jego rozumienie.\nKształcenie na I etapie edukacyjnym kontynuuje rozpoczęty w przedszkolu proces adaptacji do współpracy w grupie oraz proces indywidualnej i grupowej aktywności poznawczej. Pozwala to uczniom na stopniowe rozpoznawanie różnych wzorów uczenia się, umożliwia pełne i bardziej świadome uczestnictwo w procesie edukacyjnym, a także optymalne wykorzystanie swojego potencjału.\nEdukacja w klasach I–III jest realizowana w postaci kształcenia zintegrowanego. Kształcenie zintegrowane obejmuje: integrację czynnościową, metodyczną, organizacyjną i treściową. Podstawową formą organizowania pracy dziecka powinien być dzień jego wielokierunkowej aktywności, a nie klasyczna lekcja szkolna. Kształcenie zintegrowane to koncepcja wieloaspektowej aktywizacji dziecka wraz z potrzebą stałego diagnozowania jego rozwoju, wspieranie funkcji stymulujących rozwój i jednocześnie odrzucenie funkcji selektywnych. Elementem integrującym kierunki edukacji jest język w swym aspekcie semiotycznym. Nauczyciele w klasach I–III, rozpoznając możliwości uczniów, w tym uczniów o specjalnych potrzebach edukacyjnych, posługują się własnymi twórczymi rozwiązaniami w zakresie realizacji treści podstawy programowej kształcenia ogólnego dla szkoły podstawowej. Uczenie się jako proces twórczy samo w sobie wyklucza jeden wzór organizacyjny czy metodyczny. Nauczyciele, organizując zajęcia, planują proces wychowania, w którym realizowane zadania pomagają uczniom:\n1) poznać wartości i adekwatne do nich zachowania;\n2) osiągnąć sukces budujący poczucie własnej wartości uczniów oraz rozwijający motywację i zamiłowanie do dalszej nauki.\nProces edukacji przybiera różne formy: pracy z udziałem całego zespołu, pracy w grupach, pracy indywidualnej i jest wyprowadzany z naturalnych sytuacji edukacyjnych.\nNauczyciele organizują edukację dzieci jako dynamiczny proces nadawania osobistego sensu i rozumienia ciągle zmieniającej się rzeczywistości, a nie jako przekaz gotowych informacji.\nProces edukacji umożliwia eksplorację świata, zdobywanie nowych doświadczeń i interakcję z otoczeniem. Na tej podstawie uczeń buduje swoją wiedzę.\nNauczyciele w klasach I–III uwzględniają:\n1) trzy naturalne strategie uczenia się dzieci: percepcyjno-odtwórczą (uczeń uczy się według przedstawionego wzoru – naśladuje), percepcyjno-wyjaśniającą (uczeń uczy się częściowo według wzoru, szuka wyjaśnień i podpowiedzi) i percepcyjno-innowacyjną (uczeń przekształca informacje i tworzy innowacje, w tym własne strategie myślenia);\n2) stosowanie różnorodnych metod kształcenia, w tym metod organizacyjnych (łącznie z klasami autorskimi). Nauczyciel prowadzący klasę zna funkcje stosowanych metod i dostosowuje je do stylu uczenia się swoich uczniów. Warsztat pracy nauczyciela opiera się na współczesnych podstawach naukowych.\nIstotą edukacji polonistycznej jest proces poznawania języka mówionego i pisanego w kontakcie ze światem zewnętrznym, w tym z otoczeniem społeczno-przyrodniczym oraz kulturą regionalną i narodową. Nadrzędną wartością edukacji polonistycznej staje się zatem komunikatywne posługiwanie się przez dzieci językiem ojczystym w mowie i w piśmie połączone z umiejętnością czytania w stopniu umożliwiającym płynne uczenie się przez dziecko tego języka na I i kolejnych etapach edukacyjnych. Budowanie umiejętności czytania powinno się odbywać przez codzienne czytanie przez nauczyciela fragmentów lektur oraz wspólne rozmowy o nich tak, aby każdy uczeń miał szansę na polisensoryczną eksplorację treści utworów. Taka forma pozwala uniknąć zniechęcenia do czytania, a wprost przeciwnie – zachęca, intryguje i poszerza zakres percepcji tekstu.\nIstota edukacji matematycznej prowadzi do stopniowego odkrywania i poznania pojęć podstawowych, takich jak liczba czy działanie arytmetyczne. Proces ten oparty jest na intuicji matematycznej dziecka oraz własnych strategiach myślenia dziecka. Nauczyciel zobowiązany jest zatem tak planować zajęcia, aby wiedza matematyczna stopniowo układała się w logicznie powiązany system prowadzący od myślenia konkretno-obrazowego w kierunku myślenia pojęciowego. Pomaga w tym spiralny i liniowy układ treści.\nIstotą edukacji społecznej i jej rezultatem jest odkrycie istnienia określonych procesów zachodzących w otoczeniu uczniów. Ich rozumienie jest zawsze pochodną obserwacji i doświadczenia jako wyniku celowego spostrzegania. Nauczyciel dba zatem o organizację przestrzeni, w której uczniowie mogą eksplorować, obserwować i doświadczać. Ta przestrzeń nie zamyka się wyłącznie w obrębie klasy czy budynku szkoły.\nEdukacja muzyczna, która z uwagi na swą specyfikę, doskonali percepcję słuchową, sferę emocjonalną, wrażliwość estetyczną i ekspresję twórczą, w kształceniu zintegrowanym jest codziennym elementem zajęć. Muzykowanie wspiera motywację do działań grupowych oraz wpływa na nastrój uczniów, co ma wielkie znaczenie w procesie organizacji grupy.\nNieodzownym elementem codziennych doświadczeń uczniów w klasach I–III są wszelkie działania wykorzystujące mnogość technik plastycznych. Istotą edukacji plastycznej jest umożliwienie dzieciom postrzegania wartości wizualnych, które zawarte są w otoczeniu oraz w naturze. Uczeń przez ich przeżywanie rozwija swoją sferę duchową. Dzieci, mając naturalną potrzebę wyrażania swych doznań wewnętrznych, wykorzystują do tego techniki plastyczne, muzykowanie czy działania konstrukcyjne. Znaczenie tych działań jest równorzędne z aktywnością polonistyczną czy matematyczną, a dzięki integracji czynnościowej, organizacyjnej i metodycznej działania te wspomagają rozwój mowy i myślenia.\nIstotą edukacji technicznej jest praca dziecka, a podejmowane przez dziecko zadania techniczne prowadzą do konstrukcji form użytkowych. Te zaś nauczyciel włącza do kolejnych działań jako materiał dydaktyczny, ukazując dzieciom ich funkcjonalność. Nadrzędna wartość zadań technicznych to określone umiejętności oraz sprawności techniczne, w tym manualne.\nProces edukacji w klasach I–III opiera się na podstawowych potrzebach dzieci. Jedną z najważniejszych jest potrzeba ruchu. Dla zabezpieczenia zdrowego rozwoju, zajęcia ruchowe odbywają się każdego dnia jako element kształcenia zintegrowanego. Wskazane jest, aby co najmniej jedna godzina zajęć wychowania fizycznego w tygodniu odbywała się w sali gimnastycznej z dostępem do wszelkich środków i sprzętów sportowych. Nauczyciel, planując pracę oddziału, uwzględnia wszelkie zabawy i gry ruchowe, zapobiegające wadom postawy oraz ćwiczenia kształtujące nawyki utrzymania prawidłowej postawy. Istnieje także potrzeba organizowania odrębnych zajęć gimnastyki kompensacyjno-korekcyjnej prowadzonych przez specjalistów posiadających odpowiednie kwalifikacje. W klasach I–III wiele zajęć, w tym ruchowych, nauczyciel organizuje na świeżym powietrzu.\nRozwijanie kompetencji w zakresie języka obcego nowożytnego należy z założenia traktować jako proces wieloletni, naznaczony nierównomiernym rozwojem w zakresie poszczególnych umiejętności, zależny od warunków, w których kształcenie to się odbywa. Wprowadzenie do tego procesu stanowi I etap edukacyjny i na tym etapie język obcy nowożytny powinien przede wszystkim przyczyniać się do wszechstronnego rozwoju dziecka, a nie stanowić celu samego w sobie. Istotne jest, aby w tym okresie pomóc uczniom rozbudzić w sobie pozytywne nastawienie do nauki języka obcego nowożytnego oraz budować postawę otwartości i szacunku wobec różnorodności języków, kultur i narodowości, przy jednoczesnym wspieraniu ucznia w budowaniu poczucia własnej wartości i wiary we własne możliwości. Wprowadzenie w życie wszystkich tych założeń to zadanie niełatwe, wymagające odpowiednich warunków sprzyjających jego realizacji.\nW kształceniu językowym na I etapie edukacyjnym jest niezbędne:\n1) zapewnienie przez szkołę zajęć z takiego języka obcego nowożytnego, którego nauka może być kontynuowana na II i III etapie edukacyjnym (odpowiednio w klasach IV–VIII szkoły podstawowej i szkole ponadpodstawowej);\n2) realizowanie treści zawartych w podstawie programowej kształcenia ogólnego z zakresu języka obcego nowożytnego w sposób spójny z treściami podstawy programowej kształcenia ogólnego dla edukacji wczesnoszkolnej z zakresu edukacji polonistycznej, matematycznej, społecznej, plastycznej, technicznej, informatycznej i muzycznej. Niezbędne jest zatem, aby nauczyciel języka obcego nowożytnego zapoznał się z całą podstawą programową kształcenia ogólnego dla szkoły podstawowej z zakresu edukacji wczesnoszkolnej i na bieżąco śledził jej realizację, tak aby edukacja z zakresu języka obcego nowożytnego wspierała i była wspierana przez treści nauczania określone dla pozostałych edukacji, przede wszystkim w zakresie kluczowych pojęć i umiejętności, takich jak np. liczenie, pisanie;\n3) stosowanie przez nauczyciela technik uwzględniających możliwości i potrzeby rozwojowe dzieci, w tym przede wszystkim technik odwołujących się do multisensoryczności (wykorzystujących ruch, dźwięk, obraz), sprzyjających kształtowaniu twórczego podejścia i pozytywnego nastawienia do nauki języka obcego nowożytnego. Ważne jest, aby sala, w której odbywa się nauka języka obcego nowożytnego, dawała możliwość przeprowadzania ćwiczeń językowych wymagających ruchu, w tym ćwiczeń w parach i małych grupach oraz była odpowiednio wyposażona, tj. z dostępem do słowników, pomocy wizualnych, odtwarzacza płyt CD / plików dźwiękowych, komputera ze stałym łączem internetowym;\n4) stwarzanie sytuacji edukacyjnych sprzyjających poznawaniu i rozwijaniu przez dzieci własnych zainteresowań oraz pasji;\n5) używanie języka obcego nowożytnego nie tylko jako treści swoistej dla przedmiotu nauczania, ale również jako języka komunikacji podczas zajęć w różnych rodzajach interakcji, tj. zarówno nauczyciel – uczeń, jak i uczeń – uczeń. Język obcy nowożytny powinien – docelowo – stać się głównym narzędziem komunikacji podczas zajęć, nie wyklucza to jednak używania podczas zajęć języka rodzimego, np. do przekazania przez ucznia w języku polskim ogólnego sensu słuchanego tekstu w języku obcym nowożytnym;\n6) wykorzystywanie autentycznych materiałów źródłowych (zdjęć, filmów, nagrań audio, książeczek), w tym z użyciem narzędzi związanych z technologiami informacyjno-komunikacyjnymi, takich jak np. tablice interaktywne z oprogramowaniem, urządzenia mobilne;\n7) przeprowadzanie „na bieżąco” nieformalnej diagnozy oraz systematyczne przekazywanie uczniowi i jego rodzicom (opiekunom prawnym) – w sposób zrozumiały i czytelny dla odbiorcy – informacji zwrotnej na temat poziomu osiągnięć / postępów ucznia w zakresie poszczególnych umiejętności językowych;\n8) zachęcanie uczniów do podejmowania próby samooceny własnej pracy i stosowania różnych technik służących uczeniu się. Nauczyciele powinni zachęcać uczniów do pracy własnej z wykorzystaniem filmów (np. bajek), zasobów Internetu i książek (np. książeczek z obrazkami), w odpowiednim zakresie i stosownie do wieku uczniów. W szkole powinny być organizowane wydarzenia związane z językami obcymi nowożytnymi, np. konkursy, wystawy, dni języków obcych nowożytnych, zajęcia teatralne, udział w programach europejskich typu eTwinning;\n9) wykorzystanie zajęć z języka obcego nowożytnego do kształtowania postawy ciekawości, szacunku i otwartości wobec innych kultur, niekoniecznie tylko tych związanych z językiem docelowym, np. przez zachęcanie uczniów do refleksji nad zjawiskami typowymi dla kultur innych niż własna oraz stosowanie odniesień do kultury, tradycji i historii kraju pochodzenia uczniów.\nPrzygotowując uczniów do myślenia abstrakcyjnego w przyszłości i rozwiązywania problemów, w tym programowania, nauczyciel wykorzystuje treści wszystkich edukacji.\nW początkowej fazie przeprowadza zajęcia informatyczne, wykorzystując przestrzeń klasy, organizując aktywność dzieci z wykorzystaniem liczmanów, gier planszowych, materiału naturalnego czy form plastycznych, technicznych wykonanych przez dzieci, nie zawsze używając komputerów czy innych urządzeń. Edukacja informatyczna wprowadza uczniów w świat języka informatyki. Uczeń np. układając sekwencje zdarzeń w logicznym porządku, poznaje intuicyjnie pojęcie „liniowa kolejność” formułując polecenia do wybranego obiektu i sterując nim poznaje znaczenie słowa „instrukcja”. Nauczyciel w pracy z uczniem wykorzystuje do tego zabawy i gry interakcyjne oraz planszowe, w tym strategiczne, które są wprowadzane systematycznie i umiejętnie. Praca z urządzeniem np. komputerem powinna, w miarę możliwości, dotyczyć wszelkich zadań i ćwiczeń wynikających z programu nauczania w zakresie treści wszystkich edukacji. Jeżeli szkoła nie dysponuje możliwością organizacji kącika informatycznego w klasie, np. z dostępem do dwóch, trzech komputerów dla dzieci, nauczyciel powinien mieć dostęp do tzw. mobilnego sprzętu, który w razie potrzeby może sprawnie zainstalować w swojej klasie. Istotne jest, aby praca z komputerem lub innym urządzeniem cyfrowym łączona była z różnymi formami aktywności poznawczej ucznia w młodszym wieku szkolnym. Ważne jest, aby w miarę możliwości uczniowie mieli dostęp do pracowni komputerowej.\nKlasa w edukacji wczesnoszkolnej powinna być przestrzenią umożliwiającą swobodny ruch, pracę w różnorodnych grupach, przy stołach, a także na odpowiednio przygotowanej podłodze (np. na dywanie, wykładzinie). Wyposażenie klasy w meble potrzebne do zajęć nie powinno ograniczać uczniom możliwości przyjmowania różnorodnych pozycji ciała w trakcie nauki i zabawy. Krzesła, stoły i meble, a także tablice, wykładziny czy dywan umożliwiają zarówno pracę w pełnym zespole, jak i pracę w małych grupach, z możliwością indywidualizacji i dostosowaniem zajęć także dla uczniów o specjalnych potrzebach edukacyjnych. Zagospodarowanie przestrzeni umożliwia skupienie uwagi uczniów, rozwijanie różnorodnej aktywności, a także możliwość odpoczynku. Sala do zajęć wyposażona jest w urządzenia techniczne, których parametry informują o możliwości stosowania urządzenia w edukacji, np. tablica interaktywna o charakterze pasywnym, oświetlenie zbliżone do naturalnego światła.\nSala do zajęć wyposażona jest także w narzędzia i środki dydaktyczne ze szczególnym uwzględnieniem dużej liczby atrakcyjnych elementów manipulacyjnych, przeznaczonych do samodzielnego eksperymentowania i uczenia się zgodnego z preferowanymi zdolnościami poznawczymi.\nNauczyciel ma dostęp do różnorodnych narzędzi i pomocy umożliwiających przeprowadzanie zajęć ruchowych, muzycznych, plastycznych lub technicznych, np. piłki, skakanki, woreczki, słupki, grzechotki.\nW sali do zajęć powinna znajdować się tablica gładka z liniaturą lub siecią kwadratową umożliwiającą dziecku naukę pisania. Nauczyciel dobiera środki i narzędzia dydaktyczne do sali zgodnie z potrzebami oddziału i specyfiką stosowanych metod. Wyposażenie sali umożliwia prezentację wytworów pracy uczniów, np. sztalugi, parawany, instalacje, tablice korkowe itp.\nNauczyciel odpowiada za taką aranżację sali do zajęć, która umożliwia i zachęca dzieci do samodzielnego poszukiwania i odkrywania wiedzy. Wystrój sali ma charakter zmienny, odzwierciedla aktualną tematykę pracy dzieci. Zawiera elementy przygotowane przez nauczyciela i uczniów. Nauczyciel usuwa zbędne elementy dekoracji sali i pomoce dydaktyczne, które aktualnie nie służą realizacji programu. Dba, aby wystrój sali stwarzał optymalne warunki uczenia się. Aranżacja wnętrza, począwszy od ustawienia mebli, a także elementów dekoracji, umożliwia pracę metodą wybraną przez nauczyciela.\nNauczyciel zobowiązany jest zapoznać się z podstawą programową kształcenia ogólnego dla edukacji wczesnoszkolnej, która określa osiągnięcia możliwe do uzyskania przez całą populację dzieci w danym wieku. Dla zapewnienia ciągłości procesu edukacji nauczyciele klas I–III powinni znać podstawę programową wychowania przedszkolnego oraz zorganizować dostosowany do potrzeb dzieci okres ich adaptacji w szkole.\nCodzienna praca nauczyciela wyznaczona jest przez realizowany i interpretowany program nauczania, oparty na podstawie programowej kształcenia ogólnego dla edukacji wczesnoszkolnej. Interpretacja programu to dostosowanie sposobów osiągania celów, czyli efektów do indywidualnych potrzeb i możliwości uczniów. Nauczyciel, diagnozując umiejętności uczniów, ich możliwości i potrzeby, może tak organizować ich pracę, aby uczniowie osiągnęli cele wykraczające poza treści określone w podstawie programowej.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "21 wymagań szczegółowych (łącznie z podpunktami), 4 celów ogólnych. Cele ogólne (cztery obszary rozwoju) i „Warunki i sposób realizacji” są wspólne dla całej edukacji wczesnoszkolnej i powtórzone w każdym obszarze. Kody wymagań zachowują numer obszaru z rozporządzenia (XI)."
+  }
+}

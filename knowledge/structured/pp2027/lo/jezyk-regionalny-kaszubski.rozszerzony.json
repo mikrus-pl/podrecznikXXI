@@ -1,0 +1,346 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-regionalny-kaszubski",
+  "subjectName": "Język regionalny – język kaszubski",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-kaszubski",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_regionalny_jezyk_kaszubski.txt",
+    "pages": "10–14"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie wypowiedzi ustnych i pisemnych w różnych sytuacjach komunikacyjnych",
+      "text": "Rozumienie wypowiedzi ustnych i pisemnych w różnych sytuacjach komunikacyjnych."
+    },
+    {
+      "code": "2",
+      "title": "Tworzenie i przetwarzanie wypowiedzi ustnych i pisemnych, dostosowanych do sytuacji komunikacyjnej",
+      "text": "Tworzenie i przetwarzanie wypowiedzi ustnych i pisemnych, dostosowanych do sytuacji komunikacyjnej."
+    },
+    {
+      "code": "3",
+      "title": "Analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury",
+      "text": "Analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury."
+    },
+    {
+      "code": "4",
+      "title": "Poznawanie dziedzictwa kulturowego Kaszub i Pomorza",
+      "text": "Poznawanie dziedzictwa kulturowego Kaszub i Pomorza."
+    },
+    {
+      "code": "5",
+      "title": "Uczestniczenie w życiu kulturalnym Kaszub i Pomorza",
+      "text": "Uczestniczenie w życiu kulturalnym Kaszub i Pomorza."
+    },
+    {
+      "code": "6",
+      "title": "Kształtowanie postawy szacunku wobec języka i kultury Kaszubów oraz wrażliwości na różnorodność kulturową",
+      "text": "Kształtowanie postawy szacunku wobec języka i kultury Kaszubów oraz wrażliwości na różnorodność kulturową."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Rozumienie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "interpretuje argumenty nadawcy wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "interpretuje wypowiedzi w języku kaszubskim, uwzględniając ich kontekst społeczny, kulturowy i historyczny.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Tworzenie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wyjaśnia i analizuje problem oraz uczestniczy w dyskusji;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "tworzy wypowiedź ustną i pisemną na zadany temat, w nawiązaniu do utworów literackich i innych tekstów kultury z wykorzystaniem wybranego stylu wypowiedzi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Przetwarzanie tekstów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "omawia, analizuje i interpretuje usłyszane, przeczytane lub obejrzane teksty kultury;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "porównuje, analizuje i interpretuje informacje oraz argumenty przedstawione w różnych źródłach w języku kaszubskim i polskim.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Świadomość językowa",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "Leksyka. Uczeń:",
+          "items": [
+            {
+              "code": "IV.1.a",
+              "label": "a)",
+              "text": "powtarza, porządkuje i rozszerza słownictwo z zakresów tematycznych: człowiek, rodzina i relacje, natura i przestrzeń, ojczyzna i tożsamość, tradycja i kultura, czas i przemijanie, dobro i zło, sacrum, literatura i sztuka;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "Gramatyka. Uczeń:",
+          "items": [
+            {
+              "code": "IV.2.a",
+              "label": "a)",
+              "text": "rozpoznaje wyrazy należące do tych samych rodzin oraz mające formanty wskazujące na tę samą funkcję;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "Język w działaniu. Uczeń:",
+          "items": [
+            {
+              "code": "IV.3.a",
+              "label": "a)",
+              "text": "stosuje formy liczby mnogiej godnościowej, jeśli są one adekwatne do relacji między rozmówcami;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "Język kaszubski a inne języki. Uczeń:",
+          "items": [
+            {
+              "code": "IV.4.a",
+              "label": "a)",
+              "text": "charakteryzuje sytuację języka regionalnego – języka kaszubskiego na tle innych języków mniejszościowych w Europie,",
+              "items": []
+            },
+            {
+              "code": "IV.4.b",
+              "label": "b)",
+              "text": "wskazuje przykłady wspólnego dziedzictwa językowego w obrębie języków słowiańskich,",
+              "items": []
+            },
+            {
+              "code": "IV.4.c",
+              "label": "c)",
+              "text": "wskazuje wpływy innych języków (np. angielskiego, niemieckiego) na rozwój języka kaszubskiego.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Odbiór i analiza tekstów literackich oraz innych tekstów kultury",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "charakteryzuje grupy literackie i artystyczne;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "interpretuje tekst, odnosząc go do własnego doświadczenia, wartości oraz kontekstu regionalnego;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "interpretuje tekst, wykorzystując zaawansowane konteksty (np. filozoficzne, biograficzne, socjologiczne, historyczne, literackie, kulturowe);",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "formułuje argumenty na poparcie własnej interpretacji tekstu;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "rozpoznaje i wyjaśnia wartości etyczne obecne w tekstach literackich i innych tekstach kultury, w tym tekstach niefikcjonalnych: publicystycznych, prasowych, popularnonaukowych i użytkowych, a także tekstach audiowizualnych i cyfrowych, oraz odnosi je do wybranych wyzwań współczesności;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "przeprowadza interpretację porównawczą wybranych utworów literackich i innych tekstów kultury.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Uczestnictwo w kulturze",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "analizuje przykłady działań podejmowanych na rzecz ochrony i rozwoju kultury regionu oraz uzasadnia ich znaczenie;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "uczestniczy w życiu kulturalnym regionu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z języka regionalnego – języka kaszubskiego uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczeń uczestniczy w debacie na temat problemów przedstawionych w dziełach literatury kaszubskiej, a także innych tekstach kultury.\nLista lektur (zakres rozszerzony)\nLektury obowiązujące w zakresie podstawowym, a ponadto:\nProza:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1)",
+          "text": "Dariusz Majkowski, Pòd òkã Jastrë – wybrane fragmenty;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2)",
+          "text": "Grzegorz Schramke, Gruzgòtowiszcze – wybrane fragmenty;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3)",
+          "text": "Jón Zbrzëca, Akwarela filozoficznô ze zbioru W stolëcë chmùrników.",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Poezja:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1)",
+              "text": "Jan Drzeżdżon, Przeszlë do mie i inne liryki;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2)",
+              "text": "Hanna Makurat, na greńcë żëcô i smiercë i inne liryki;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3)",
+              "text": "Stanisław Pestka, Rzmë Piôsznicë i inne liryki;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4)",
+              "text": "Robert Zmùda-Trzebiatowski, Òd pòprzédców i inne liryki.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "Dramat:",
+          "items": [
+            {
+              "code": "S1.G2.1",
+              "label": "1)",
+              "text": "Bernard Sychta, Hanka sã żeni – wybrane fragmenty;",
+              "items": []
+            },
+            {
+              "code": "S1.G2.2",
+              "label": "2)",
+              "text": "Jan Rompski, Jô chcã na swiat.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "S1.G3",
+          "label": null,
+          "text": "Inne:",
+          "items": [
+            {
+              "code": "S1.G3.1",
+              "label": "1)",
+              "text": "wybrane utwory związane z tematem wojny, miłości i przemijania.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauka języka regionalnego – języka kaszubskiego w ramach obowiązkowych zajęć edukacyjnych w roku bazowym, w zakresie podstawowym i rozszerzonym odbywa się w klasie i poza szkołą. Jej integralną częścią są wycieczki przedmiotowe do miejsc związanych z kulturą i historią kaszubską, takich jak muzea, wystawy, miejsca pamięci, a także udział w wydarzeniach kulturalnych, wyjazdy związane z poznawaniem środowiska geograficznego i przyrodniczego Kaszub i Pomorza, warsztaty, spotkania z ciekawymi ludźmi czy projekty edukacyjne.\nRozwijanie kompetencji fundamentalnych i przekrojowych odbywa się przez łączenie nauki języka z działaniami kulturalnymi. Szczególny nacisk jest położony na umiejętność użycia języka kaszubskiego w sytuacjach komunikacyjnych, świadome uczestnictwo w kulturze regionu, a także okazywanie szacunku wobec dziedzictwa Kaszub i Pomorza oraz innych społeczności. Rozwijanie sprawczości odbywa się przez zadania wymagające samodzielności, pracy projektowej oraz praktycznych działań kulturowych, w tym doświadczeń edukacyjnych. Dzięki temu uczniowie zdobywają wiedzę i umiejętności językowe, a także rozwijają odpowiedzialność za własne działania, co przygotowuje ich do dorosłego życia.\nZadaniem szkoły jest zapewnienie uczniom i nauczycielom optymalnych warunków pozwalających na zrealizowanie wymagań szczegółowych wskazanych w podstawie programowej oraz przeprowadzenie doświadczeń edukacyjnych, w tym umożliwienie realizacji zajęć w instytucjach związanych z językiem i kulturą kaszubską. Zapewnienie skuteczności planowanych działań wymaga dostępu do obowiązujących lektur, podręczników, słowników, map, czasopism i gier edukacyjnych oraz materiałów i pomocy dydaktycznych.\nW procesie nauczania języka kaszubskiego ważne jest uczenie się z wykorzystaniem narzędzi cyfrowych i zasobów edukacyjnych dostępnych w internecie. Językiem stosowanym podczas nauki jest język kaszubski. Nauczyciel, odpowiednio do zaawansowania grupy uczniów, wyjaśnia zadania, formułuje polecenia i reaguje w języku kaszubskim na sytuacje w klasie. Język kaszubski jest narzędziem autentycznej komunikacji podczas zajęć, wspiera umiejętność rozumienia ze słuchu i opanowanie struktur językowych. Nauczyciel przygotowuje uczniów do stosowania różnych sposobów uczenia się języka kaszubskiego.\nTreści kształcenia językowego i kulturowego są prezentowane w spiralnej progresji, powtarzane i rozszerzane w różnych kontekstach i formach, aby zapewnić uczniom nowe możliwości działań językowych. Zadania i projekty realizowane poza terenem szkoły zapewniają w szczególnym stopniu różnorodne strategie i konteksty uczenia się.\nNauczyciel języka kaszubskiego ma często do czynienia z niejednorodnymi pod względem językowym grupami, zwłaszcza w roku bazowym, co wymaga dostosowania form pracy. Możliwości zróżnicowania zadań stwarzają: praca w grupie, w parach, projekty, otwarte formy zajęć, dobór materiałów i pomocy dydaktycznych, dostosowanie poleceń do możliwości uczniów. Do realizacji wymagań szczegółowych stosowane są metody i techniki pracy na zajęciach wynikające z podejścia zadaniowego i dydaktyki postkomunikacyjnej.\nZnajomość języka kaszubskiego mierzy się przede wszystkim tym, jak dobrze uczeń rozumie ten język i jak dobrze się w nim komunikuje. Ewaluacja opiera się głównie na ocenie kształtującej, w której dużą rolę odgrywa informacja zwrotna kierowana systematycznie do uczniów.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Celem nauki języka kaszubskiego w liceum ogólnokształcącym i technikum jest kształcenie umiejętności posługiwania się językiem kaszubskim w powiązaniu z budowaniem poczucia świadomości oraz tożsamości regionalnej, przygotowanie uczniów do uczestnictwa w kulturze regionu, a także wprowadzenie w świat wartości i przygotowanie do życia w świecie, w tym cyfrowym. Efektem nauki jest przygotowanie uczniów do udziału w życiu wspólnoty lokalnej, regionalnej, narodowej i wielokulturowej. Wymagania zapisano z podziałem na rok bazowy, zakres podstawowy i rozszerzony. Uczniowie po ukończeniu nauki mogą przystąpić do egzaminu maturalnego na poziomie rozszerzonym. Rok bazowy przygotowuje uczniów o różnym poziomie znajomości języka do realizacji celów zapisanych w podstawie programowej. Na kompetencjach fundamentalnych (głównie językowych) oparte są umiejętności, które uczeń rozwija w kolejnych latach nauki. W zakresie podstawowym uczniowie rozwijają kompetencje językowe, głównie komunikacyjne – w obszarze rozumienia, mówienia, czytania, pisania i przetwarzania informacji, a także kulturowe, społeczne i przekrojowe, obejmujące wiedzę, umiejętności i postawy. Ponadto w zakresie podstawowym rozwijane są, a w rozszerzonym pogłębiane kompetencje językowe, literackie i kulturowe przez analizowanie i interpretowanie kaszubskojęzycznych dzieł literackich oraz innych tekstów kultury, kształtowana jest umiejętność krytycznego odbioru, samodzielnego tworzenia i twórczego wykorzystania języka. Uczniowie zdobywają i pogłębiają wiedzę dotyczącą dziedzictwa kulturowego z uwzględnieniem historii, geografii i przyrody Kaszub i Pomorza oraz uczestniczą w wycieczkach przedmiotowych i działaniach kulturalnych, wykazując inicjatywę i postawę szacunku wobec tradycji, zwyczajów własnych oraz innych społeczności. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

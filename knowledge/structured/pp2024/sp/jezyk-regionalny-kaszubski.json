@@ -1,0 +1,680 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-regionalny-kaszubski",
+  "subjectName": "Język regionalny – język kaszubski",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "248–253"
+  },
+  "description": "Edukacja kaszubska jest procesem, w ramach którego kształtuje się językowa, kulturowa i tożsamościowa świadomość dziecka i młodego człowieka. Partnerem w tym procesie powinna być rodzina ucznia, środowisko lokalne i regionalne.\nDla wspólnoty Kaszubów ważne jest trwanie i rozwój języka kaszubskiego jako szczególnego dobra i kultury kaszubskiej rozumianej jako dziedzictwo Kaszubów. Kultura rozumiana jest jako materialne wytwory i niematerialne (duchowe i symboliczne) dziedzictwo.\nEdukacja kaszubska przebiega w dwóch dopełniających się obszarach: nauki języka kaszubskiego oraz wiedzy o języku i kulturze kaszubskiej, dlatego treści kulturowe (w tym treści historyczne) i wiedza o języku ujmowane są w sposób całościowy i traktowane jako towarzysze nauki języka kaszubskiego.\nCelem edukacji kaszubskiej jest kształtowanie językowej, kulturowej i tożsamościowej świadomości ucznia w partnerstwie z rodziną, środowiskiem lokalnym i regionalnym. W szczególności cel ten realizuje się przez:\n1) dostarczenie i pogłębienie wiedzy o języku, literaturze, piśmiennictwie, tradycji, obrzędach, historii, religii, architekturze, muzyce, malarstwie, szeroko rozumianej sztuce (w tym sztuce ludowej), a także codzienności Kaszubów, z uwzględnieniem specyfiki lokalnej i geograficzno-przyrodniczej;\n2) kształtowanie umiejętności językowych dla potrzeb komunikacji międzyludzkiej, dostępu do dziedzictwa kulturowego (piśmiennictwa, literatury, muzyki itp.) i twórczego rozwoju potencjału własnego ucznia;\n3) kształtowanie pozytywnego stosunku do języka i kultury kaszubskiej;\n4) kształtowanie postawy zaangażowania w rozwój środowiska geograficzno-przyrodniczego, kulturowego i społecznego Kaszub i Pomorza;\n5) kształtowanie otwartości na inne kultury Pomorza, kulturę polską i europejską.",
+  "generalGoals": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Znajomość środków językowych.",
+      "text": "Uczeń posługuje się podstawowym zasobem środków językowych umożliwiającym realizację pozostałych wymagań ogólnych w zakresie tematów wskazanych w wymaganiach szczegółowych."
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Rozumienie wypowiedzi.",
+      "text": "Rozumienie wypowiedzi.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Rozumienie wypowiedzi ustnych (rozumienie ze słyszenia). Uczeń rozumie proste wypowiedzi ustne w zakresie opisanym w wymaganiach szczegółowych.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Rozumienie wypowiedzi pisemnych (czytanie). Uczeń rozumie proste wypowiedzi pisemne w zakresie opisanym w wymaganiach szczegółowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Tworzenie wypowiedzi.",
+      "text": "Tworzenie wypowiedzi.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Tworzenie wypowiedzi ustnych (mówienie). Uczeń samodzielnie formułuje krótkie, proste, spójne i logiczne wypowiedzi ustne w zakresie opisanym w wymaganiach szczegółowych.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Tworzenie wypowiedzi pisemnych (pisanie). Uczeń samodzielnie formułuje spójne i logiczne wypowiedzi pisemne w zakresie opisanym w wymaganiach szczegółowych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": "Reagowanie na wypowiedzi.",
+      "text": "Uczeń uczestniczy w rozmowie i w typowych sytuacjach reaguje w sposób zrozumiały, adekwatnie do sytuacji komunikacyjnej. Wypowiada się ustnie lub w formie prostego tekstu pisanego w zakresie opisanym w wymaganiach szczegółowych."
+    },
+    {
+      "code": "V",
+      "label": "V.",
+      "title": "Przetwarzanie wypowiedzi.",
+      "text": "Uczeń zmienia formę przekazu ustnego lub pisemnego w zakresie opisanym w wymaganiach szczegółowych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "label": "I.",
+      "title": "Osiągnięcia w zakresie znajomości środków językowych. Uczeń posługuje się podstawowym zasobem środków językowych (leksykalnych) w zakresie następujących obszarów tematycznych:",
+      "intro": null,
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "człowiek, ludzie, relacje międzyludzkie;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "miejsce zamieszkania: Kaszuby, Pomorze, Polska, Europa, świat;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "świat przyrody;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "kultura, tradycje, wielokulturowość, media;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "czas, kalendarz, rok obrzędowy;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "szkoła, edukacja;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "pożywienie;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "zdrowie i higiena;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "praca ludzi;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "czas wolny, wakacje, podróże, sport;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "zainteresowania;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "świat społeczny realny i wyobrażony (np. mitologia kaszubska, fantastyka);",
+          "items": []
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "różne teksty i przekazy kulturowe (film, teatr, wernisaż, wystawa).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "label": "II.",
+      "title": "Osiągnięcia w zakresie rozumienia wypowiedzi ustnych. Uczeń rozumie proste wypowiedzi ustne (np. polecenia, wiadomości, komunikaty, ogłoszenia, instrukcje, rozmowy) w języku kaszubskim:",
+      "intro": null,
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "reaguje na polecenia;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "określa główną myśl wypowiedzi / fragmentu wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "określa intencje nadawcy lub autora wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "określa kontekst wypowiedzi (np. formę, czas, miejsce, sytuację, uczestników);",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "znajduje w wypowiedzi określone informacje;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "rozróżnia formalny i nieformalny styl wypowiedzi;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "zna i rozumie struktury prostych wypowiedzi i zasady ich tworzenia.",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wskazuje w usłyszanych tekstach popularne związki frazeologiczne i rozumie ich znaczenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "label": "III.",
+      "title": "Osiągnięcia w zakresie rozumienia wypowiedzi pisemnych. Uczeń rozumie wypowiedzi pisemne (np. wywiady, e-maile):",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "reaguje na polecenia zawarte w tekście;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "określa główną myśl tekstu / fragmentu tekstu pisemnego;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "określa intencje nadawcy lub autora tekstu;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "określa kontekst wypowiedzi pisemnej / tekstu pisemnego (np. nadawcę, odbiorcę, formę, czas, miejsce, sytuację, uczestników);",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "znajduje w tekście określone informacje;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "rozróżnia formalny i nieformalny styl tekstu;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "rozpoznaje związki między poszczególnymi częściami tekstu;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "układa informacje w określonym porządku;",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "zna i rozumie struktury prostych wypowiedzi i zasady ich tworzenia.",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "wskazuje w czytanych tekstach popularne związki frazeologiczne i rozumie ich znaczenie;",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wskazuje cechy podstawowych rodzajów i gatunków literackich;",
+          "items": []
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "określa świat przedstawiony utworu literackiego (czas akcji, miejsce akcji, bohaterów, zdarzenia, świat fizyczny).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "label": "IV.",
+      "title": "Osiągnięcia w zakresie tworzenia wypowiedzi ustnych. Uczeń tworzy krótkie, proste, spójne i logiczne wypowiedzi ustne w języku kaszubskim:",
+      "intro": null,
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "recytuje teksty w języku kaszubskim;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "posługuje się poprawną kaszubszczyzną, potrafi stosować synonimy, unika powtórzeń;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "w swojej wypowiedzi nie miesza słów z języka kaszubskiego i polskiego;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "posługuje się w wypowiedzi ustnej elementami opisu, charakterystyki, opowiadania i sprawozdania;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "przedstawia intencje, marzenia, nadzieje i plany na przyszłość;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "wyraża uczucia i emocje swoje i innych;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "przedstawia opinie innych osób; wyraża i uzasadnia swoje opinie na dany temat;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "stosuje formalny lub nieformalny styl wypowiedzi adekwatnie do sytuacji;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "stosuje poprawne formy wyrazów odmiennych;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "stosuje właściwą intonację zdaniową;",
+          "items": []
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "stosuje równoważniki zdań, zdania pojedyncze oraz zdania współrzędnie i podrzędnie złożone;",
+          "items": []
+        },
+        {
+          "code": "IV.12",
+          "label": "12)",
+          "text": "stosuje popularne związki frazeologiczne ze zrozumieniem ich znaczeń.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "label": "V.",
+      "title": "Osiągnięcia w zakresie tworzenia wypowiedzi pisemnych. Uczeń tworzy krótkie, proste, spójne i logiczne wypowiedzi pisemne (np. notatkę, historyjkę, opis, charakterystykę, plan, sprawozdanie, ogłoszenie, zaproszenie, życzenia, wiadomość, e-mail, list prywatny):",
+      "intro": null,
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "dostosowuje odmianę i styl wypowiedzi do gatunku, w którym się wypowiada i do zamierzonych treści;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "stosuje różne formy narracji;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "przedstawia intencje, marzenia, nadzieje i plany na przyszłość;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "wyraża uczucia i emocje swoje i innych;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "wyraża i uzasadnia swoje opinie;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "stosuje styl wypowiedzi adekwatnie do opisywanej sytuacji;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "stosuje poprawne formy odmiennych części mowy;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "stosuje poznane zasady ortograficzne i interpunkcyjne;",
+          "items": []
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "stosuje równoważniki zdań, zdania pojedyncze;",
+          "items": []
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "stosuje popularne związki frazeologiczne ze zrozumieniem ich znaczeń.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "label": "VI.",
+      "title": "Osiągnięcia w zakresie ustnego reagowania na wypowiedź. Uczeń odpowiednio reaguje w następujących sytuacjach:",
+      "intro": null,
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "porozumiewa się w sytuacjach prostych i rutynowych, wymienia informacje na tematy znane;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "radzi sobie w krótkich rozmowach towarzyskich, nawet jeśli nie potrafi zrozumieć wszystkiego i nie potrafi jeszcze samodzielnie podtrzymać konwersacji;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "posługuje się poznanym zasobem środków językowych w celu nawiązania i poprowadzenia rozmowy, przedstawienia siebie, uzyskania informacji, wyrażenia opinii, prośby o radę, pytania o pozwolenie, wyrażenia uczuć i emocji;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "potrafi zamieniać nieznane słowa synonimami, parafrazą;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "argumentuje, uzasadnia swoje zdanie, odpowiada na argumenty innych osób;",
+          "items": []
+        },
+        {
+          "code": "VI.6",
+          "label": "6)",
+          "text": "przeprowadza wywiad na wybrany temat.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "label": "VII.",
+      "title": "Osiągnięcia w zakresie pisemnego reagowania na wypowiedź. Uczeń reaguje w formie prostego tekstu pisanego (np. wiadomość, SMS, krótki list prywatny, e-mail) w typowych sytuacjach:",
+      "intro": null,
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "nawiązuje i prowadzi rozmowy, przedstawia siebie, uzyskuje informacje, wyraża opinie;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "bierze udział w dyskusji na nieskomplikowane tematy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "label": "VIII.",
+      "title": "Osiągnięcia w zakresie przetwarzania wypowiedzi. Uczeń przetwarza ustnie lub pisemnie tekst pisemny oraz wypowiedź ustną. Tworzy opis, charakterystykę, streszczenie, tłumaczenie, plan:",
+      "intro": null,
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "przekazuje w języku kaszubskim informacje zawarte w tekstach kultury: pisanych i mówionych, materiałach wizualnych (np. obrazach), audiowizualnych (np. audycjach telewizyjnych, filmach, reklamach) i materiałach dźwiękowych (piosenkach, audycjach radiowych, audiobookach);",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "relacjonuje po kaszubsku teksty usłyszane lub przeczytane w języku polskim;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "streszcza utwory literackie, teksty popularnonaukowe i inne rodzaje tekstów;",
+          "items": []
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "dokonuje selekcji informacji i hierarchizuje je;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "ocenia wartość usłyszanych, przeczytanych lub obejrzanych tekstów kultury",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "przytacza zasłyszane opinie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "p1",
+      "label": null,
+      "title": "Lektury:",
+      "intro": null,
+      "items": [
+        {
+          "code": "p1.1",
+          "label": "1)",
+          "text": "Bolesław Bork, Lesôcczé pòwiòstczi ë jiné dokôzë (wybrane opowiadania);",
+          "items": []
+        },
+        {
+          "code": "p1.2",
+          "label": "2)",
+          "text": "Florian Ceynowa, Rozmòwa Pòlôcha z Kaszëbą (fragmenty);",
+          "items": []
+        },
+        {
+          "code": "p1.3",
+          "label": "3)",
+          "text": "Hieronim Derdowski, Ò panu Czôrlińsczim, co do Pùcka pò sécë jachôł (fragmenty);",
+          "items": []
+        },
+        {
+          "code": "p1.4",
+          "label": "4)",
+          "text": "Jan Drzeżdżon (wybrane wiersze i fragmenty utworów prozatorskich);",
+          "items": []
+        },
+        {
+          "code": "p1.5",
+          "label": "5)",
+          "text": "Leon Heyke, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "p1.6",
+          "label": "6)",
+          "text": "Stanisław Janke, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "p1.7",
+          "label": "7)",
+          "text": "Roman Kucharski, Jón Natrzecy, Szczeniã Swiãców;",
+          "items": []
+        },
+        {
+          "code": "p1.8",
+          "label": "8)",
+          "text": "Róman Kùcharsczi, Maja Nowotnik, Akademiô Błotowëch Żółwiów;",
+          "items": []
+        },
+        {
+          "code": "p1.9",
+          "label": "9)",
+          "text": "Aleksander Labuda, Bogowie i duchy naszych przodków/W kręgu mitologii kaszubskiej, Guczów Mack gôdô (wybrane felietony);",
+          "items": []
+        },
+        {
+          "code": "p1.10",
+          "label": "10)",
+          "text": "Anna Łajming, Czterolistna koniczyna (wybrane opowiadania);",
+          "items": []
+        },
+        {
+          "code": "p1.11",
+          "label": "11)",
+          "text": "Aleksander Majkowski, Żëcé i przigòdë Remùsa (fragmenty);",
+          "items": []
+        },
+        {
+          "code": "p1.12",
+          "label": "12)",
+          "text": "Janusz Mamelski, Mack (wybrane rozdziały);",
+          "items": []
+        },
+        {
+          "code": "p1.13",
+          "label": "13)",
+          "text": "Danuta Stanulewicz, Balbina z IV B (wybrane rozdziały);",
+          "items": []
+        },
+        {
+          "code": "p1.14",
+          "label": "14)",
+          "text": "Jan Trepczyk, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "p1.15",
+          "label": "15)",
+          "text": "W krainie baśni i bajek kaszubskich, red. B. Ugowska;",
+          "items": []
+        },
+        {
+          "code": "p1.16",
+          "label": "16)",
+          "text": "Ewa Warmowska, wybrane wiersze;",
+          "items": []
+        },
+        {
+          "code": "p1.17",
+          "label": "17)",
+          "text": "wybrana twórczość innych współczesnych pisarzy kaszubskich.",
+          "items": []
+        }
+      ],
+      "kind": "lektury"
+    }
+  ],
+  "conditions": "Nauczanie przedmiotu język regionalny – język kaszubski jest procesem, w ramach którego kształtuje się językowa, kulturowa i tożsamościowa świadomość dziecka i młodego człowieka. Partnerem w tym procesie powinna być rodzina ucznia, środowisko lokalne i regionalne.\nDla wspólnoty Kaszubów ważne jest trwanie i rozwój języka kaszubskiego jako szczególnego dobra i kultury kaszubskiej rozumianej jako dziedzictwo Kaszubów. Kultura rozumiana jest jako materialne wytwory i niematerialne dziedzictwo.\nNauczanie przedmiotu język regionalny – język kaszubski odbywa się przy użyciu metod i form pracy, które kształtują kompetencje kulturowe i międzykulturowe uczniów oraz ich zaangażowanie w życie regionu i państwa. Szczególnym obszarem edukacji kaszubskiej jest jej wymiar aksjologiczny. Podstawa programowa w zakresie przedmiotu język regionalny – język kaszubski wskazuje przykładowe wartości ważne dla dziedzictwa kultury kaszubskiej, które zostały zawarte i opisane w tekstach kultury kaszubskiej.\nCelem przedmiotu język regionalny – język kaszubski jest kształtowanie językowej, kulturowej i tożsamościowej świadomości ucznia w partnerstwie z rodziną, środowiskiem lokalnym i regionalnym. W szczególności cel ten realizuje się przez:\n1) dostarczenie i pogłębienie wiedzy o języku, literaturze, piśmiennictwie, tradycji, obrzędach, historii, religii, architekturze, muzyce, malarstwie, szeroko rozumianej sztuce (w tym sztuce ludowej), a także codzienności Kaszubów, z uwzględnieniem specyfiki lokalnej i geograficzno-przyrodniczej;\n2) kształtowanie umiejętności językowych dla potrzeb komunikacji międzyludzkiej, dostępu do dziedzictwa kulturowego (piśmiennictwa, literatury, muzyki, itp.) i twórczego rozwoju potencjału własnego ucznia;\n3) kształtowanie pozytywnego stosunku do języka i kultury kaszubskiej,\n4) kształtowanie postawy zaangażowania w rozwój środowiska geograficzno-przyrodniczego, kulturowego i społecznego Kaszub i Pomorza;\n5) kształtowanie otwartości na inne kultury.\nZnajomość i rozumienie elementarnych treści kulturowych, społeczno-historycznych i przyrodniczo-geograficznych związanych z Kaszubami i Pomorzem, umiejętność funkcjonowania we wspólnocie kaszubskiej i pomorskiej stosownie do roli społecznej ucznia nabywane są w czasie lekcji, wycieczek, spotkań z ciekawymi ludźmi oraz warsztatów i projektów edukacyjnych.\nW procesie nauczania są wykorzystywane cyfrowe narzędzia oraz zasoby edukacyjne dostępne w Internecie.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "86 wymagań szczegółowych (łącznie z podpunktami), 5 celów ogólnych. Wymaganie VIII.5 bez końcowej interpunkcji – zgodnie z tekstem aktu."
+  }
+}

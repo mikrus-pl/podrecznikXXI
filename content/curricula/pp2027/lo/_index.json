@@ -1,0 +1,877 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "effectiveFrom": "2027-09-01",
+  "legalBasis": [
+    {
+      "title": "BRAK ROZPORZĄDZENIA (stan na 2026-11-27). Podstawa merytoryczna: projekty podstaw programowych dla liceum ogólnokształcącego i technikum opracowane przez IBE PIB (Reforma26 „Kompas Jutra”), opublikowane 22.10.2026",
+      "dzU": null,
+      "date": "2026-10-22",
+      "url": "https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych",
+      "sourceId": "lo-pp2027-ibe-strona-projekty"
+    }
+  ],
+  "summary": "STATUS: PROJEKT – brak rozporządzenia. Nowa podstawa programowa dla szkół ponadpodstawowych w ramach reformy „Reforma26. Kompas Jutra” ma obowiązywać od 1.09.2027 r. w klasach I LO i technikum (harmonogram MEN), ale na dzień 2026-11-27 MEN nie opublikował projektu rozporządzenia (brak w RCL/legislacja.gov.pl; ostatni projekt dotyczący LO nr 12410503 = Dz.U. 2026 poz. 947). Pliki w tej wersji to eksperckie projekty IBE PIB z 22.10.2026, przekazane MEN i Radzie ds. monitorowania wdrażania reformy. Główne założenia projektów: wspólny „rok bazowy” w kl. I (wymagania oznaczone „– rok bazowy”), rozszerzenia od kl. II (z wyjątkiem języka obcego), zachowana liczba godzin na rozszerzenia (21+1, min. 6 godz. na rozszerzenie), 12 przedmiotów do wyboru dyrektora (po 2 godz.), w tym nowe: wiedza o mediach, wstęp do rozumowań matematycznych, matematyka wyższa, analiza i modelowanie danych, astronomia, technologie przełomowe, bezzałogowe statki powietrzne, sztuki wizualne (zamiast plastyki). Brak WOS (zakres rozszerzony edukacji obywatelskiej), brak historii i teraźniejszości. Język obcy: 6 poziomów biegłości (A1+…B2+) zamiast wariantów III.x. Projektów dla wychowania fizycznego i edukacji zdrowotnej (choć są na liście przedmiotów) IBE nie opublikował – w indeksie wskazano dziedziczenie z obecnej podstawy (niepewne). Nowa matura od 2031 r. Klasy (grades) są orientacyjne.",
+  "subjects": [
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-polski.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-polski.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "A1+",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.A1plus.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej A1+. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "A2",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.A2.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej A2. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "A2+",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.A2plus.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej A2+. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "B1",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.B1.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej B1. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "B2",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.B2.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej B2. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "B2+",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.B2plus.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Poziom biegłości językowej B2+. Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "matematyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "matematyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "historia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "edukacja-obywatelska",
+      "name": "Edukacja obywatelska",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "edukacja-obywatelska.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "edukacja-obywatelska",
+      "name": "Edukacja obywatelska",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "edukacja-obywatelska.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "biologia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "biologia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "chemia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "chemia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "fizyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "fizyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "geografia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "geografia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "informatyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "informatyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2
+      ],
+      "file": "biznes-i-zarzadzanie.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "biznes-i-zarzadzanie.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "filozofia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "filozofia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski-i-kultura-antyczna.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski-i-kultura-antyczna.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "muzyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia-muzyki",
+      "name": "Historia muzyki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "historia-muzyki.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia-sztuki",
+      "name": "Historia sztuki",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "historia-sztuki.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia-sztuki",
+      "name": "Historia sztuki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "historia-sztuki.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "historia-tanca",
+      "name": "Historia tańca",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "historia-tanca.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2025",
+      "changed": false,
+      "changeNote": "Brak projektu IBE (przedmiot jest na liście przedmiotów projektu części ogólnej). NIEPEWNE: do czasu wydania nowego rozporządzenia przyjęto podstawę WF z Dz.U. 2025 poz. 1035."
+    },
+    {
+      "subjectId": "edukacja-dla-bezpieczenstwa",
+      "name": "Edukacja dla bezpieczeństwa",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "edukacja-dla-bezpieczenstwa.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna",
+      "name": "Edukacja zdrowotna",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Brak projektu IBE (przedmiot jest na liście przedmiotów projektu części ogólnej). NIEPEWNE: przyjęto podstawę EZ z Dz.U. 2026 poz. 947."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+      "name": "Edukacja zdrowotna – zdrowie seksualne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2026",
+      "changed": false,
+      "changeNote": "Brak projektu IBE i brak tego przedmiotu na liście przedmiotów projektu IBE. NIEPEWNE: przyjęto podstawę z Dz.U. 2026 poz. 947."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "etyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-regionalny-kaszubski.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-regionalny-kaszubski.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "analiza-i-modelowanie-danych",
+      "name": "Analiza i modelowanie danych",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "analiza-i-modelowanie-danych.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "astronomia",
+      "name": "Astronomia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "astronomia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "bezzalogowe-statki-powietrzne",
+      "name": "Bezzałogowe statki powietrzne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "bezzalogowe-statki-powietrzne.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "matematyka-wyzsza",
+      "name": "Matematyka wyższa",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "matematyka-wyzsza.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "sztuki-wizualne",
+      "name": "Sztuki wizualne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "sztuki-wizualne.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "technologie-przelomowe",
+      "name": "Technologie przełomowe",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "technologie-przelomowe.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "wiedza-o-mediach",
+      "name": "Wiedza o mediach",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "wiedza-o-mediach.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    },
+    {
+      "subjectId": "wstep-do-rozumowan-matematycznych",
+      "name": "Wstęp do rozumowań matematycznych",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3,
+        4
+      ],
+      "file": "wstep-do-rozumowan-matematycznych.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Projekt ekspercki IBE PIB (22.10.2026). Nowy przedmiot (do wyboru dyrektora). Klasy orientacyjne (brak ramowego planu nauczania)."
+    }
+  ]
+}

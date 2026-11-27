@@ -1,0 +1,470 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "informatyka",
+  "subjectName": "Informatyka",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-informatyka",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Informatyka.txt",
+    "pages": "9–17"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji",
+      "text": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji."
+    },
+    {
+      "code": "2",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych",
+      "text": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych."
+    },
+    {
+      "code": "3",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem zaawansowanych narzędzi cyfrowych",
+      "text": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem zaawansowanych narzędzi cyfrowych."
+    },
+    {
+      "code": "4",
+      "title": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, obejmujące analizowanie zagrożeń i dobieranie zabezpieczeń, z uwzględnieniem ochrony danych i prywatności",
+      "text": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, obejmujące analizowanie zagrożeń i dobieranie zabezpieczeń, z uwzględnieniem ochrony danych i prywatności."
+    },
+    {
+      "code": "5",
+      "title": "Krytyczne analizowanie i ocenianie technologii i informacji, a także społecznych, etycznych i prawnych konsekwencji ich rozwoju i stosowania",
+      "text": "Krytyczne analizowanie i ocenianie technologii i informacji, a także społecznych, etycznych i prawnych konsekwencji ich rozwoju i stosowania."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Analizowanie, formułowanie i rozwiązywanie sytuacji problemowych z wykorzystaniem logicznego, abstrakcyjnego i komputacyjnego myślenia oraz z zastosowaniem różnych sposobów reprezentowania informacji",
+      "intro": "Pytanie wiodące: Jak precyzyjnie opisać problem, w tym określić specyfikację danych wejściowych i oczekiwanych wyników, dobrać odpowiedni model matematyczny lub formalny oraz zaprojektować i przedstawić jego rozwiązanie?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje w rozwiązaniach problemów metody myślenia komputacyjnego, w tym redukcję problemu, abstrahowanie, podział problemu na podproblemy, myślenie rekurencyjne oraz podejście heurystyczne;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "dobiera narzędzie informatyczne do realizacji rozwiązania problemu;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wyjaśnia dobrany algorytm, uzasadnia poprawność rozwiązania;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "omawia, wyjaśnia i stosuje podstawowe elementy analizy złożoności obliczeniowej algorytmu:",
+          "items": [
+            {
+              "code": "I.4.a",
+              "label": "a)",
+              "text": "rozmiar danych,"
+            },
+            {
+              "code": "I.4.b",
+              "label": "b)",
+              "text": "operacja dominująca,"
+            },
+            {
+              "code": "I.4.c",
+              "label": "c)",
+              "text": "złożoność czasowa i pamięciowa,"
+            },
+            {
+              "code": "I.4.d",
+              "label": "d)",
+              "text": "notacja asymptotyczna O,"
+            },
+            {
+              "code": "I.4.e",
+              "label": "e)",
+              "text": "klasy złożoności: logarytmiczna, liniowa, liniowo-logarytmiczna, kwadratowa, sześcienna, wielomianowa i wykładnicza;"
+            }
+          ]
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "przedstawia sposoby reprezentowania w komputerze liczb całkowitych (kod U2), liczb zmiennoprzecinkowych, obrazów;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "wyjaśnia sposoby wykonywania przez komputer działań arytmetycznych na liczbach całkowitych i zmiennoprzecinkowych oraz operacji logicznych;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "wyjaśnia źródła błędów obliczeniowych: błąd zaokrąglenia, błąd przybliżenia;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "analizuje algorytmy niezależnie od sposobu ich zapisu;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wyjaśnia zasady działania algorytmów uczenia maszynowego."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Programowanie rozwiązań sytuacji problemowych z różnych dziedzin w środowiskach programistycznych",
+      "intro": "Pytanie wiodące: Jak dobrać odpowiedni algorytm do rozwiązania problemu, zaimplementować go w wybranym języku programowania oraz sprawdzić poprawność i efektywność programu przez testowanie, poprawianie błędów i ocenę działania rozwiązania?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wykorzystuje zintegrowane środowisko programistyczne do implementowania, kompilowania lub interpretowania, testowania swoich programów;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyjaśnia:",
+          "items": [
+            {
+              "code": "II.2.a",
+              "label": "a)",
+              "text": "działanie abstrakcyjnych struktur danych: stosu, kolejki, listy, kopca,"
+            },
+            {
+              "code": "II.2.b",
+              "label": "b)",
+              "text": "metody i techniki algorytmiczne: przeszukiwanie wyczerpujące, przeszukiwanie z nawrotami, rekurencję, dziel i zwyciężaj, sumy prefiksowe;"
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "dobiera odpowiednie metody i techniki algorytmiczne oraz struktury danych do zaprojektowania rozwiązania problemu;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "rozwiązuje problemy optymalizacyjne z wykorzystaniem:",
+          "items": [
+            {
+              "code": "II.4.a",
+              "label": "a)",
+              "text": "metody zachłannej,"
+            },
+            {
+              "code": "II.4.b",
+              "label": "b)",
+              "text": "programowania dynamicznego;"
+            }
+          ]
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wykorzystuje gotowe implementacje abstrakcyjnych struktur danych w swoich programach oraz rozpoznaje pojęcia klasy, obiektu i metody w kontekście korzystania z bibliotek programistycznych;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "implementuje własne funkcje, wykorzystując różne sposoby przekazywania parametrów;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wykorzystuje w rozwiązaniach problemów własne implementacje algorytmów:",
+          "items": [
+            {
+              "code": "II.7.a",
+              "label": "a)",
+              "text": "rozkładu liczby na czynniki pierwsze, sita Eratostenesa, rozszerzonego algorytmu Euklidesa, poszukiwania odwrotności w arytmetyce modularnej,"
+            },
+            {
+              "code": "II.7.b",
+              "label": "b)",
+              "text": "schematu Hornera do obliczania wartości wielomianu w punkcie, szybkiego potęgowania,"
+            },
+            {
+              "code": "II.7.c",
+              "label": "c)",
+              "text": "obliczania wyrazów ciągów określonych rekurencyjnie,"
+            },
+            {
+              "code": "II.7.d",
+              "label": "d)",
+              "text": "sortowania przez wstawianie, sortowania przez scalanie, sortowania szybkiego, sortowania przez kopcowanie,"
+            },
+            {
+              "code": "II.7.e",
+              "label": "e)",
+              "text": "wyszukiwania liniowego, wyszukiwania binarnego,"
+            },
+            {
+              "code": "II.7.f",
+              "label": "f)",
+              "text": "wydawania reszty metodą zachłanną i programowania dynamicznego,"
+            },
+            {
+              "code": "II.7.g",
+              "label": "g)",
+              "text": "znajdowania maksymalnej liczby nieprzecinających się odcinków na osi liczbowej,"
+            },
+            {
+              "code": "II.7.h",
+              "label": "h)",
+              "text": "zamiany wyrażenia arytmetycznego w postaci infiksowej na postać w odwrotnej notacji polskiej i obliczania jego wartości na podstawie tej postaci,"
+            },
+            {
+              "code": "II.7.i",
+              "label": "i)",
+              "text": "znajdowania dominanty i elementu większościowego w ciągu,"
+            },
+            {
+              "code": "II.7.j",
+              "label": "j)",
+              "text": "naiwnego wyszukiwania wzorca w tekście,"
+            },
+            {
+              "code": "II.7.k",
+              "label": "k)",
+              "text": "pisemnego dodawania lub odejmowania (w różnych systemach pozycyjnych),"
+            },
+            {
+              "code": "II.7.l",
+              "label": "l)",
+              "text": "szyfrowania Vigenère'a oraz algorytmu łamania na podstawie analizy częstości znaków w szyfrogramie,"
+            },
+            {
+              "code": "II.7.m",
+              "label": "m)",
+              "text": "szyfrowania kolumnowego,"
+            },
+            {
+              "code": "II.7.n",
+              "label": "n)",
+              "text": "obliczania przybliżonej wartości pierwiastka kwadratowego metodą Newtona–Raphsona,"
+            },
+            {
+              "code": "II.7.o",
+              "label": "o)",
+              "text": "obliczania przybliżonych pól powierzchni metodą Monte Carlo;"
+            }
+          ]
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wyjaśnia pojęcie grafu i drzewa, wykorzystuje je do modelowania sytuacji problemowych;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "projektuje i implementuje algorytm o wskazanej z góry złożoności obliczeniowej (czasowej lub pamięciowej) dla zadanego problemu;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "implementuje wybrane algorytmy uczenia maszynowego, w tym algorytm knajbliższych sąsiadów;"
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "trenuje wybrane modele uczenia maszynowego z gotowych bibliotek programistycznych, analizuje ich działanie oraz modyfikuje dane, aby poprawić jakość predykcji i wiarygodność wyników."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Rozwiązywanie problemów oraz tworzenie, analizowanie, przetwarzanie i udostępnianie informacji z wykorzystaniem zaawansowanych narzędzi cyfrowych",
+      "intro": "Pytanie wiodące: Jak projektować i tworzyć złożone zasoby cyfrowe, wykorzystując dane, multimedia oraz odpowiednio dobrane narzędzia, aby skutecznie rozwiązywać problemy i prezentować wyniki pracy?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "projektuje rozwiązania informatyczne z wykorzystaniem arkusza kalkulacyjnego lub innych narzędzi cyfrowych, w tym symulacje rzeczywistych problemów, wykorzystujące dane pochodzące z różnych źródeł;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "projektuje i tworzy relacyjne bazy danych, uwzględniając strukturę informacji, powiązania między danymi, oraz stosuje mechanizmy wyszukiwania informacji, w tym zapytania formułowane w języku SQL;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "tworzy i wykorzystuje skrypty oraz mechanizmy automatyzacji do przetwarzania danych i wykonywania powtarzalnych operacji;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "projektuje i doskonali rozwiązanie rzeczywistego problemu informatycznego, planując oraz dokumentując kolejne etapy jego tworzenia i testowania."
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "tworzy i modyfikuje materiały multimedialne, integrując tekst, obraz, animację, dźwięk lub wideo w celu prezentacji rezultatów projektów z różnych dziedzin;"
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "tworzy i modyfikuje środowiska immersyjne, integrując obraz, animację, dźwięk, wideo lub modele trójwymiarowe w celu realizacji i prezentacji rezultatów projektów;"
+            },
+            {
+              "code": "III.G1.3",
+              "label": "3)",
+              "text": "programuje elementy strony internetowej współpracujące z sieciową bazą danych, uwzględniając zasady cyberbezpieczeństwa przygotowywanego rozwiązania."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Bezpieczne, świadome i odpowiedzialne korzystanie z technologii cyfrowych, obejmujące analizowanie zagrożeń i dobieranie zabezpieczeń, z uwzględnieniem ochrony danych i prywatności",
+      "intro": "Pytanie wiodące: W jaki sposób znajomość architektury sieci, zasad kryptografii i mechanizmów bezpieczeństwa pozwala projektować bezpieczną komunikację oraz odpowiedzialnie i zgodnie z prawem reagować na zagrożenia i incydenty cyfrowe?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "analizuje najważniejsze zasady i regulacje prawne dotyczące ochrony danych osobowych oraz zgodnego z prawem funkcjonowania w cyberprzestrzeni;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wyjaśnia, w jaki sposób sztuczna inteligencja może być wykorzystywana do przeprowadzania cyberataków, w tym tworzenia treści socjotechnicznych, oraz do ochrony przed cyberatakami;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wyjaśnia zasady przesyłania danych w sieciach komputerowych, posługując się modelem OSI, wyjaśnia przeznaczenie podstawowych protokołów sieciowych, takich jak ARP, IP, TCP, UDP, DNS, DHCP i HTTPS, oraz podaje przykłady usług korzystających z tych protokołów;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wykorzystuje protokół SSH oraz kryptografię asymetryczną do bezpiecznej komunikacji sieciowej;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "odróżnia usługi automatycznej synchronizacji w chmurze od systemów kopii zapasowych, dobiera odpowiedni model archiwizacji, analizuje ich podatność na rozprzestrzenianie się skutków cyberataków;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "dobiera adekwatne zabezpieczenia dla systemów i przechowywanych w nich danych w celu ochrony poufności i integralności informacji."
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "monitoruje ruch sieciowy pod kątem potencjalnych zagrożeń;"
+            },
+            {
+              "code": "IV.G1.2",
+              "label": "2)",
+              "text": "samodzielnie zabezpiecza połączenia, konfigurując wirtualną sieć prywatną."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Krytyczne analizowanie i ocenianie technologii i informacji, a także społecznych, etycznych i prawnych konsekwencji ich rozwoju i stosowania",
+      "intro": "Pytanie wiodące: Jak krytycznie oceniać informacje i świadomie uczestniczyć\nw środowisku cyfrowym, tworząc, udostępniając i wykorzystując treści z poszanowaniem\nprawa, zasad etyki oraz odpowiedzialności społecznej?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "wyjaśnia sposoby i skutki kształtowania przez technologie cyfrowe zachowań, wyborów, relacji i obrazu świata człowieka;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "stosuje zasady projektowego wytwarzania produktów cyfrowych, uwzględniając role zespołowe, komunikację, etapy pracy oraz odpowiedzialność za potrzeby różnych kategorii użytkowników i skutki społeczne rozwiązania;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "analizuje mechanizmy cyberprzemocy w środowisku cyfrowym, dobierając działania ograniczające jej eskalację, utrwalanie oraz skutki jednostkowe i społeczne;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "zarządza rozproszoną tożsamością cyfrową, audytując swój ślad cyfrowy oraz dobierając strategie ochrony prywatności;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "analizuje dylematy etyczno-prawne dotyczące prywatności i własności intelektualnej, argumentuje własne stanowisko ze szczególnym uwzględnieniem odróżnienia twórczości człowieka od treści wygenerowanych przez sztuczną inteligencję;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "diagnozuje bariery dostępności w środowisku cyfrowym, oceniając istniejące i projektując nowe rozwiązania technologiczne uwzględniające zasady projektowania uniwersalnego."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z informatyki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczniowie uczący się informatyki w zakresie rozszerzonym realizują także doświadczenia edukacyjne przewidziane dla zakresu podstawowego, zgodnie z określonymi tam zasadami wyboru. Doświadczenia te są odpowiednio pogłębiane pod względem podejmowanych problemów i stosowanych metod informatycznych, a ponadto uczniowie obowiązkowo realizują dwa spośród czterech doświadczeń edukacyjnych wskazanych dla zakresu rozszerzonego:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "Zespołowy projekt rozwiązania rzeczywistego problemu – uczeń w grupie projektuje i tworzy rozwiązanie rzeczywistego problemu, dobierając i łącząc odpowiednie metody i narzędzia informatyczne. Planuje i dokumentuje przebieg pracy, testuje i doskonali rozwiązanie na podstawie uzyskanych wyników oraz informacji zwrotnych, a następnie prezentuje działający rezultat wraz z oceną jego poprawności, użyteczności i ograniczeń;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "Badanie modelu uczenia maszynowego – uczeń indywidualnie lub w grupie bada możliwość rozwiązania rzeczywistego problemu z wykorzystaniem uczenia maszynowego. Przygotowuje dane, tworzy lub wykorzystuje prosty model klasyfikacyjny albo regresyjny, ocenia jego działanie na danych testowych oraz analizuje błędy, ograniczenia i możliwą stronniczość wyników. Na podstawie tej analizy modyfikuje dane lub sposób wykorzystania modelu, ponownie ocenia jego działanie oraz przedstawia rezultaty eksperymentu i uzasadnia sformułowane wnioski;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "Analiza incydentu i projekt zabezpieczeń – uczeń indywidualnie lub w grupie analizuje rzeczywisty albo realistycznie odtworzony incydent bezpieczeństwa cyfrowego, identyfikuje zasoby, zagrożenia, podatności i skutki zdarzenia oraz projektuje i uzasadnia zestaw działań ograniczających ryzyko. W warunkach symulacji testuje wybrane zabezpieczenia i ocenia ich skuteczność, uwzględniając aspekty techniczne, organizacyjne, prawne i etyczne;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "Technologie cyfrowe – konsekwencje i odpowiedzialne decyzje – uczeń indywidualnie lub w grupie analizuje rzeczywisty problem związany z rozwojem lub wykorzystaniem technologii cyfrowych, uwzględniając jego konsekwencje społeczne, środowiskowe, etyczne, prawne lub gospodarcze. Pozyskuje i weryfikuje informacje oraz dane, przedstawia różne perspektywy problemu, formułuje własne stanowisko oraz proponuje i uzasadnia rozwiązanie, oceniając jego możliwe skutki."
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu ma charakter praktyczny, problemowy i projektowy. Szczególnie istotne są doświadczenia edukacyjne, w tym projekty indywidualne i zespołowe, realizowane przede wszystkim podczas zajęć. Punktem wyjścia powinny być problemy osadzone w rzeczywistych kontekstach, wymagające analizy, doboru metod i narzędzi, opracowania, testowania i doskonalenia rozwiązania oraz oceny efektów. Przez rzeczywisty problem należy rozumieć problem osadzony w autentycznym kontekście, odnoszący się do rzeczywistej sytuacji, potrzeby lub zjawiska i możliwy do odpowiedniego uproszczenia na potrzeby procesu dydaktycznego.\nSzkoła zapewnia uczniom dostęp do stanowisk komputerowych lub innych urządzeń cyfrowych umożliwiających indywidualną i zespołową pracę z informacją, danymi, kodem, grafiką, multimediami i zasobami internetowymi. Zapewnia także stabilny dostęp do internetu i usług sieciowych oraz środowiska i narzędzia do programowania w języku tekstowym, analizy danych, tworzenia treści cyfrowych, współpracy oraz bezpiecznego przechowywania i udostępniania wyników pracy. Do realizacji wymagań związanych z programowaniem urządzeń szkoła zapewnia dostęp do mikrokontrolerów, robotów edukacyjnych lub innych urządzeń łączących kod z działaniem systemu fizycznego. W zakresie rozszerzonym zapewnia także środowiska i narzędzia do pracy z bazami danych, rozwiązaniami internetowymi, automatyzacją, repozytoriami, systemami wersjonowania i analizą sieci.\nDobór narzędzi powinien opierać się na ich klasach, typach środowisk i sposobach pracy, a nie na nazwach konkretnych aplikacji, tak aby wymagania pozostawały aktualne mimo zmian technologicznych. Szkoła zapewnia uczniom równy i zgodny z prawem dostęp do narzędzi sztucznej inteligencji wykorzystywanych na zajęciach. Narzędzia te wspierają wyszukiwanie, analizę, programowanie, redagowanie, wizualizację i uczenie się, z zachowaniem weryfikacji wyników, ochrony danych i samodzielności intelektualnej ucznia.\nW zakresie podstawowym nacisk położony jest na świadome i odpowiedzialne wykorzystywanie technologii cyfrowych, rozumienie sposobu działania algorytmów i programów, analizę informacji, tworzenie treści cyfrowych oraz bezpieczne funkcjonowanie w środowisku cyfrowym.\nW zakresie rozszerzonym szczególne znaczenie ma samodzielne projektowanie, implementowanie, integrowanie i ocenianie rozwiązań informatycznych oraz realizacja złożonych projektów wykorzystujących dane, usługi sieciowe i współpracę zespołową. Należy rozwijać umiejętność doboru struktur danych, technik algorytmicznych, środowisk programistycznych, rozwiązań sieciowych, bazodanowych i projektowych.\nZajęcia powinny umożliwiać eksperymentowanie, iteracyjne doskonalenie rozwiązań, analizę błędów i refleksję nad konsekwencjami stosowanych technologii. Kluczowe jest kształtowanie kompetencji w zakresie cyberbezpieczeństwa, ochrony prywatności, prawa autorskiego, dostępności, projektowania uniwersalnego, netykiety i odpowiedzialności za działania w sieci. Zagadnienia te nie powinny być realizowane wyłącznie jako osobne tematy, lecz towarzyszyć pracy z danymi, programowaniu, publikowaniu treści, korzystaniu ze sztucznej inteligencji i realizacji projektów. Zadania dotyczące cyberbezpieczeństwa należy realizować bez ujawniania prywatnych danych, haseł, informacji finansowych ani dostępu do prywatnych kont uczniów, z wykorzystaniem w razie potrzeby materiałów symulowanych oraz kont szkolnych lub testowych. Wymagania dotyczące monitorowania ruchu sieciowego, konfigurowania wirtualnej sieci prywatnej oraz zabezpieczania śladów po wystąpieniu incydentu bezpieczeństwa realizuje się wyłącznie w wydzielonym środowisku testowym szkoły.\nW ocenianiu należy uwzględniać nie tylko końcowy rezultat, lecz także proces dochodzenia do rozwiązania: poprawność analizy problemu, dobór metody, czytelność algorytmu lub kodu, testowanie, dokumentowanie pracy, jakość współpracy w grupie, respektowanie zasad bezpieczeństwa i prawa oraz umiejętność krytycznej oceny efektów własnych i cudzych działań.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: W nauczaniu informatyki rozwijane są myślenie komputacyjne i programowanie jako podstawa projektowania i doskonalenia rozwiązań. Istotny jest uporządkowany proces obejmujący analizę sytuacji problemowej, ocenę wiarygodności informacji i danych, dobór metod i narzędzi, tworzenie rozwiązań oraz ocenę ich skuteczności. Punktem wyjścia powinny być, gdy jest to możliwe i bezpieczne, problemy dostrzegane przez uczniów w ich otoczeniu, analizowane z wykorzystaniem dostępnych danych rzeczywistych. Kompetencje te są rozwijane spiralnie, z zachowaniem ciągłości kształcenia ze szkołą podstawową, i pogłębiane wraz z rozwojem technologii oraz wyzwaniami cywilizacyjnymi.\nPrzedmiot łączy analityczne myślenie, praktyczne działanie i świadome korzystanie z narzędzi cyfrowych. Jego interdyscyplinarny charakter pozwala stosować te kompetencje w innych dziedzinach oraz w życiu społecznym i zawodowym. Szczególne znaczenie ma odpowiedzialne i bezpieczne korzystanie z technologii, w tym sztucznej inteligencji, obejmujące ochronę danych, rozpoznawanie zagrożeń oraz rozumienie społecznych, gospodarczych i etycznych konsekwencji rozwoju technologii.\nRok bazowy tworzy wspólny fundament cyklu nauczania: porządkuje i uzupełnia przygotowanie uczniów, rozwija wspólny język pojęciowy oraz wprowadza ich w charakterystyczne dla informatyki metody pracy.\nZakres podstawowy rozwija sprawczość uczniów w rozwiązywaniu problemów metodami informatycznymi, z wykorzystaniem programowania i narzędzi cyfrowych, oraz przygotowuje do odpowiedzialnego funkcjonowania w świecie cyfrowym.\nZakres rozszerzony prowadzi do pogłębionej analizy algorytmicznej, modelowania obliczeń, oceny efektywności oraz projektowania zaawansowanych rozwiązań cyfrowych z uwzględnieniem ich konsekwencji technologicznych, społecznych i etycznych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku."
+  }
+}

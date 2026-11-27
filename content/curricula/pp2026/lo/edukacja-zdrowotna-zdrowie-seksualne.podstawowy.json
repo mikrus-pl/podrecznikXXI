@@ -1,0 +1,100 @@
+{
+  "versionId": "pp2026",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "edukacja-zdrowotna-zdrowie-seksualne",
+  "subjectName": "Edukacja zdrowotna – zdrowie seksualne",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2026-dzu-2026-947",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – część „EDUKACJA ZDROWOTNA – ZDROWIE SEKSUALNE ZAKRES PODSTAWOWY” dodana do zał. nr 1 przez Dz.U. 2026 poz. 947",
+    "textPath": "knowledge/text/lo/pp2026/D20260947.txt",
+    "pages": "9–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie roli szeroko rozumianej seksualności dla całości zdrowia i funkcjonowania człowieka",
+      "text": "Rozumienie roli szeroko rozumianej seksualności dla całości zdrowia i funkcjonowania człowieka."
+    },
+    {
+      "code": "2",
+      "title": "Odpowiedzialne pełnienie ról społecznych i budowanie relacji opartych na wartości zdrowia, bezpieczeństwa, szacunku, odpowiedzialności i miłości na wszystkich etapach życia",
+      "text": "Odpowiedzialne pełnienie ról społecznych i budowanie relacji opartych na wartości zdrowia, bezpieczeństwa, szacunku, odpowiedzialności i miłości na wszystkich etapach życia."
+    },
+    {
+      "code": "3",
+      "title": "Rozumienie zagrożeń związanych z obszarem seksualności i umiejętność przeciwdziałania im, reakcji na nie, pomocy innym i szukania wsparcia",
+      "text": "Rozumienie zagrożeń związanych z obszarem seksualności i umiejętność przeciwdziałania im, reakcji na nie, pomocy innym i szukania wsparcia."
+    },
+    {
+      "code": "4",
+      "title": "Korzystanie z wiedzy opartej na dowodach naukowych oraz podejmowanie świadomych i odpowiedzialnych decyzji, także w środowisku cyfrowym i społecznym",
+      "text": "Korzystanie z wiedzy opartej na dowodach naukowych oraz podejmowanie świadomych i odpowiedzialnych decyzji, także w środowisku cyfrowym i społecznym."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Wymagania szczegółowe przedmiotu edukacja zdrowotna – zdrowie seksualne w szkole ponadpodstawowej stanowią pogłębienie i rozwinięcie zagadnień wprowadzonych na wcześniejszym etapie edukacyjnym. Koncentrują się na kształtowaniu dojrzałej, odpowiedzialnej i świadomej postawy wobec zdrowia seksualnego, uwzględniającej jego znaczenie dla dobrostanu jednostki oraz jakości relacji społecznych. Obejmują zarówno wymiar poznawczy, jak i praktyczny, rozwijają umiejętności analizy informacji, podejmowania decyzji oraz dbania o zdrowie własne i innych.\nZagadnienia zostały uporządkowane według lat nauczania przedmiotu, z uwzględnieniem stopniowego rozwoju kompetencji uczniów – od pogłębionej analizy informacji i podejmowania odpowiedzialnych decyzji aż do rozumienia złożonych zagadnień związanych z relacjami, zdrowiem, płodnością, małżeństwem i rodziną.",
+      "items": []
+    },
+    {
+      "code": "S1",
+      "title": "W pierwszym roku nauczania uczeń:",
+      "intro": null,
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1)",
+          "text": "dokonuje pogłębionej analizy informacji dotyczących zdrowia seksualnego, weryfikuje ich rzetelność, w tym identyfikuje dezinformację i treści niezgodne z aktualnym stanem wiedzy naukowej, oraz wykorzystuje je do podejmowania świadomych decyzji;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2)",
+          "text": "omawia profilaktykę infekcji i chorób przenoszonych drogą płciową; wymienia miejsca, w których można wykonać testy i badania;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3)",
+          "text": "omawia metody antykoncepcji, mechanizm ich działania i kryteria wyboru odpowiedniej metody; rozumie istotę świadomego i odpowiedzialnego przygotowania się do rodzicielstwa."
+        }
+      ]
+    },
+    {
+      "code": "S2",
+      "title": "W drugim roku nauczania uczeń:",
+      "intro": null,
+      "items": [
+        {
+          "code": "S2.1",
+          "label": "1)",
+          "text": "wymienia czynniki wpływające na płodność człowieka i sposoby dbania o nią; omawia zjawisko niepłodności, określa jej możliwe przyczyny, w tym związane ze stylem życia, a także omawia jej skutki i metody leczenia;"
+        },
+        {
+          "code": "S2.2",
+          "label": "2)",
+          "text": "omawia kwestie związane ze świadomym i odpowiedzialnym rodzicielstwem, ciążą, porodem, połogiem, karmieniem i opieką nad niemowlęciem oraz ich wpływ na zdrowie i rozwój człowieka; omawia rolę wsparcia dla osób oczekujących na dziecko, sposób organizacji opieki okołoporodowej i prawa kobiet w tym zakresie; wyjaśnia pojęcia: poronienie, aborcja;"
+        },
+        {
+          "code": "S2.3",
+          "label": "3)",
+          "text": "wymienia i charakteryzuje czynniki wpływające na trwałość związku; rozumie rolę szacunku, odpowiedzialności, miłości i komunikacji dla budowania i utrzymania zdrowych oraz bezpiecznych relacji; wskazuje źródła wsparcia i wie, gdzie można szukać pomocy w przypadku trudności w relacjach oraz problemów związanych ze zdrowiem seksualnym."
+        }
+      ]
+    }
+  ],
+  "conditions": "Ze względu na cele przedmiotu edukacja zdrowotna – zdrowie seksualne nauczyciel prowadzący te zajęcia powinien wykorzystywać nowoczesne, aktywizujące metody nauczania, które pozwolą na pogłębienie tematu, pracę warsztatową czy dzielenie się własnymi przemyśleniami. Z tego powodu najlepiej sprawdzą się następujące metody i techniki pracy: praca w grupach, burza mózgów, metaplan, dyskusja, różne formy debat, metoda studiów przypadku i drama. Warto zachęcać uczniów, aby nie tylko samodzielnie poszukiwali informacji, ale krytycznie oceniali jakość źródeł i korzystali z danych opartych na dowodach naukowych.\nSzczególnie ważne jest także, aby zadbać o atmosferę na tych zajęciach, tj. o poczucie bezpieczeństwa, otwartość, szacunek dla każdego człowieka. Poruszając tematy związane z tą wrażliwą sferą ludzkiego funkcjonowania, nauczyciel powinien pamiętać o wadze odpowiedniego słownictwa, ustalenia zasad pracy z grupą, dobrego samopoczucia każdego ucznia. Nauczyciel powinien być także świadomy tego, że swoim zachowaniem modeluje postawy uczniów, dlatego tak ważna będzie jego postawa otwartości, szacunku, poszanowania dla ludzkiej różnorodności, asertywności, samoświadomości i opieranie swojej wiedzy na rzetelnych źródłach. Rozmawiając o kwestiach związanych z przyszłymi decyzjami uczniów, nauczyciel powinien wskazywać na kwestie związane ze zdrowiem, bezpieczeństwem, szczęściem, etyką, odpowiedzialnością za siebie i innych, oraz pamiętać, że nie istnieje jedna, najlepsza ścieżka życia dla każdej osoby.\nPomocne może być też przygotowanie listy osób, miejsc i instytucji, w których potrzebujący uczeń może uzyskać odpowiednią pomoc (np. w rodzinie, u bliskich i specjalistów pracujących w szkole).",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Nowy przedmiot od 2026/27 (wydzielony z edukacji zdrowotnej); wymiar godzin i zasady udziału wg przepisów wydanych na podstawie art. 4 ust. 3 ustawy o planowaniu rodziny. Wymagania podzielone wg lat nauczania przedmiotu (nie klas)."
+  }
+}

@@ -1,0 +1,149 @@
+                                                                                  październik 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+WSTĘP DO ROZUMOWAŃ MATEMATYCZNYCH
+
+Wstęp do rozumowań matematycznych jest przedmiotem przeznaczonym do realizacji
+w klasie pierwszej liceum ogólnokształcącego, skierowanym do uczniów rozważających
+kontynuację nauki przedmiotów ścisłych i przyrodniczych, zwłaszcza matematyki,
+w zakresie rozszerzonym.
+
+Przedmiot koncentruje się na pogłębianiu umiejętności: świadomego posługiwania się
+językiem matematyki, analizowania rozumowań oraz formułowania poprawnych
+uzasadnień. Wyposaża ucznia w aparat pojęciowy niezbędny do czytania, pogłębionego
+rozumienia i tworzenia wypowiedzi matematycznych. Obejmuje zarówno elementy nowe
+dla ucznia, jak i zagadnienia, z którymi uczeń miał już kontakt w szkole podstawowej,
+podejmowane teraz na nowym poziomie refleksji. Pozwala skupić uwagę na rozumieniu
+pojęć i zależności oraz na logicznej strukturze uzasadnień.
+
+Przedmiot ma charakter eksploracyjny, problemowy i refleksyjny: punktem wyjścia jest
+problem, a nie algorytm, zaś przedmiotem pracy ucznia – uzasadnienie, a nie wyłącznie
+wynik. Umożliwia rozwijanie pogłębionych kompetencji matematycznych oraz kompetencji
+poznawczych. Nacisk kładzie na rozumienie i stosowanie matematyki oraz wyrażanie
+myśli matematycznej w sposób jasny i precyzyjny, przy czym celem nie jest opanowanie
+rozbudowanego aparatu symbolicznego, lecz umiejętność precyzyjnego myślenia
+i argumentowania.
+
+
+ZAKRES PODSTAWOWY
+
+
+Cele kształcenia – wymagania ogólne
+
+1.    Rozumienie logicznej struktury stwierdzeń matematycznych.
+
+2.    Przeprowadzanie dowodów matematycznych, w tym wieloetapowych,
+      z zastosowaniem różnych metod i technik dowodzenia.
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             1/4
+3.    Identyfikowanie błędów w rozumowaniach.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności
+
+W dziale II przewidziano wymagania do wyboru. Należy wybrać co najmniej dwa
+wymagania.
+
+
+I. Wprowadzenie do dowodzenia twierdzeń
+
+Uczeń:
+
+1)    formułuje wypowiedzi zawierające zwroty „dla każdego”, „istnieje”, „i”, „lub”, „jeżeli...,
+      to...” oraz ich zaprzeczenia;
+
+2)    analizuje strukturę logiczną wybranych przykładów twierdzeń, w tym sformułowanych
+      w postaci równoważności, odróżnia twierdzenie od twierdzenia do niego odwrotnego;
+
+3)    na konkretnych przykładach analizuje metody dowodzenia, w tym dowód wprost,
+      dowód nie wprost oraz dowód przez rozpatrywanie wszystkich możliwych
+      przypadków;
+
+4)    uzasadnia fałszywość danego stwierdzenia, podając odpowiedni kontrprzykład;
+
+5)    analizuje przykłady typowych błędów w dowodzeniu twierdzeń.
+
+
+II. Dowodzenie twierdzeń
+
+Uczeń:
+
+1)    planuje, przeprowadza i zapisuje dowody matematyczne, posługując się poprawnym
+      językiem matematycznym.
+
+Wymagania do wyboru. Uczeń:
+
+1)    stosuje w dowodzie matematycznym nierówności między średnimi;
+
+2)    stosuje w dowodzie matematycznym zasadę indukcji matematycznej;
+
+3)    stosuje w dowodzie matematycznym arytmetykę modularną;
+
+4)    stosuje w dowodzie matematycznym zasadę szufladkową Dirichleta;
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/4
+5)    stosuje w dowodzie matematycznym metodę niezmienników.
+
+
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych
+
+W ramach zajęć ze wstępu do rozumowań matematycznych uczeń zdobywa
+doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają
+wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają
+kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.
+
+Uczeń w grupie:
+
+1.    wyszukuje fragmenty tekstów lub materiałów filmowych zawierające zwroty „dla
+      każdego”, „istnieje”, „i”, „lub”, „jeżeli..., to...” oraz argumentację przedstawianych
+      stwierdzeń, analizuje logiczną budowę zdań oraz poprawność podawanej
+      argumentacji, prezentuje rezultaty pracy w formie ustalonej z nauczycielem;
+
+2.    analizuje wybrane w porozumieniu z nauczycielem znane twierdzenie
+      matematyczne, zapoznaje się, w miarę możliwości, z jego historią oraz analizuje
+      dowód lub różne dowody tego twierdzenia.
+
+
+Warunki i sposób realizacji
+
+Analizowanie twierdzeń warto rozpocząć od przykładów znanych uczniom ze szkoły
+podstawowej. Należy zwrócić uwagę, że twierdzenia matematyczne w nauczaniu
+szkolnym występują pod różnymi nazwami oraz w różnych formach. Mogą być określane
+jako cechy, własności, wzory lub zależności. Dobrym wstępem do metody dowodu nie
+wprost jest rozwiązywanie łamigłówek typu sudoku, np. uczeń stwierdza, że w danym polu
+nie może być siódemki, bo gdyby było inaczej, to w innym kwadracie musiałyby być dwie.
+Uczeń poznaje w szczególności dowód nieskończoności zbioru liczb pierwszych.
+
+Stosowanie nierówności między średnimi warto uzupełnić o interpretacje geometryczne,
+np. w trapezie lub półokręgu. W początkowej fazie nauczania zasady indukcji
+matematycznej ścisłe rozgraniczenie między założeniem indukcyjnym a krokiem
+indukcyjnym i precyzyjne określenie, czym jest krok indukcyjny, mogą być istotne.
+Arytmetykę modularną można rozpocząć od dodawania godzin na zegarze czy dni
+w tygodniu. Znajomość rachunków na resztach umożliwia uporządkowanie rozumowania
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             3/4
+i uproszczenie zapisu rozwiązania wielu standardowych zadań dotyczących podzielności.
+W nauczaniu metody niezmienników warto odwoływać się do przykładów z matematyki
+szkolnej, takich jak badanie parzystości liczb, reszt z dzielenia, sumy lub różnicy
+wybranych wielkości. Uczniowie mogą analizować, czy po wykonaniu określonych działań
+pewna własność pozostaje bez zmian, np. czy suma liczb zachowuje parzystość albo
+podzielność przez daną liczbę.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/4
+

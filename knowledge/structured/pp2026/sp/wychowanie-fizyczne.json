@@ -1,0 +1,1325 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "wychowanie-fizyczne",
+  "subjectName": "Wychowanie fizyczne",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "270–287"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "label": "1.",
+      "title": null,
+      "text": "Rozwijanie sprawności fizycznej oraz umiejętności świadomej i dokładnej kontroli ruchu podczas wykonywania zadań ruchowych."
+    },
+    {
+      "code": "2",
+      "label": "2.",
+      "title": null,
+      "text": "Utrwalanie nawyków zdrowego stylu życia oraz samodzielne zarządzanie swoją aktywnością fizyczną i zdrowiem."
+    },
+    {
+      "code": "3",
+      "label": "3.",
+      "title": null,
+      "text": "Rozwijanie odpowiedzialności podczas gier rekreacyjnych i zespołowych, w duchu zasad fair play oraz postawy szacunku wobec środowiska."
+    },
+    {
+      "code": "4",
+      "label": "4.",
+      "title": null,
+      "text": "Stosowanie zasad bezpieczeństwa podczas aktywności fizycznych w różnych warunkach i sytuacjach."
+    },
+    {
+      "code": "5",
+      "label": "5.",
+      "title": null,
+      "text": "Rozwijanie zainteresowania różnorodnymi formami aktywności fizycznej jako elementu zdrowego stylu życia oraz kształtowanie postawy sprzyjającej podejmowaniu aktywności fizycznej przez całe życie."
+    },
+    {
+      "code": "6",
+      "label": "6.",
+      "title": null,
+      "text": "Doskonalenie umiejętności współpracy w grupie i budowanie relacji społecznych przez aktywność fizyczną."
+    },
+    {
+      "code": "7",
+      "label": "7.",
+      "title": null,
+      "text": "Rozwijanie świadomości swojego ciała, postępów fizycznych i wpływu aktywności fizycznej na zdrowie i samopoczucie."
+    }
+  ],
+  "generalGoalsNotes": "Wychowanie fizyczne opiera się głównie na koncepcji alfabetu ruchowego, obejmującej rozwijanie czterech wzajemnie powiązanych obszarów: kompetencji fizycznych, motywacji i pewności siebie, wiedzy i zrozumienia w zakresie aktywności fizycznej i zdrowia oraz nawyków regularnego uczestnictwa w aktywności fizycznej.\n\nNa tym etapie edukacyjnym kluczowe jest doskonalenie i łączenie opanowanych wcześniej umiejętności ruchowych w bardziej złożone formy aktywności fizycznej, w tym sportowej i rekreacyjnej, a także rozwijanie świadomości wpływu aktywności fizycznej na zdrowie, sprawność fizyczną i samopoczucie.\n\nUczniowie uczą się planować, monitorować i oceniać własną aktywność fizyczną, podejmować działania na rzecz zdrowego stylu życia oraz angażować się w inicjatywy promujące aktywność fizyczną w środowisku szkolnym i lokalnym. Ważnym elementem jest również kształtowanie postaw współpracy, odpowiedzialności i samodzielności w podejmowaniu decyzji dotyczących aktywności fizycznej i dbałości o zdrowie.",
+  "sections": [
+    {
+      "code": "p1",
+      "label": null,
+      "title": "Wymagania szczegółowe odnoszą się do konkretnych obszarów wiedzy i praktycznych umiejętności, takich jak ćwiczenia ogólnorozwojowe, gry zespołowe, lekkoatletyka, taniec, bezpieczeństwo podczas aktywności fizycznej. Obejmują one:",
+      "intro": null,
+      "items": [
+        {
+          "code": "p1.1",
+          "label": "1)",
+          "text": "znajomość przepisów i zasad bezpieczeństwa, w tym zasady zachowania na obszarach zielonych, w tym na obszarach chronionych;",
+          "items": []
+        },
+        {
+          "code": "p1.2",
+          "label": "2)",
+          "text": "naukę i doskonalenie techniki ruchu (np. w biegach, grach zespołowych);",
+          "items": []
+        },
+        {
+          "code": "p1.3",
+          "label": "3)",
+          "text": "rozwijanie świadomości swojego ciała i zmian zachodzących w sprawności fizycznej (monitorowanie sprawności fizycznej);",
+          "items": []
+        },
+        {
+          "code": "p1.4",
+          "label": "4)",
+          "text": "kształtowanie pozytywnych postaw społecznych (współpracę, rozwiązywanie konfliktów, akceptację różnorodności w grupie);",
+          "items": []
+        },
+        {
+          "code": "p1.5",
+          "label": "5)",
+          "text": "umiejętność planowania i oceny własnej aktywności fizycznej (korzystanie z przyborów, narzędzi pomiarowych, aplikacji mobilnych).",
+          "items": []
+        }
+      ],
+      "kind": "lista"
+    },
+    {
+      "code": "kl4.1",
+      "label": "1.",
+      "title": "Ćwiczenia ogólnorozwojowe.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Jak prawidłowo wykonać ćwiczenia rozwijające różne zdolności motoryczne i wspomagające utrzymanie prawidłowej postawy ciała, aby wzmacniać nawyk dbania o własne zdrowie i kondycję fizyczną?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.1.1",
+          "label": "1)",
+          "text": "wykonuje co najmniej cztery wybrane ćwiczenia zwinnościowo-akrobatyczne;",
+          "items": []
+        },
+        {
+          "code": "kl4.1.2",
+          "label": "2)",
+          "text": "wykonuje ćwiczenia wzmacniające mięśnie brzucha i poprawiające ruchomość kręgosłupa;",
+          "items": []
+        },
+        {
+          "code": "kl4.1.3",
+          "label": "3)",
+          "text": "dobiera i wykonuje co najmniej jedno ćwiczenie kształtujące zdolność motoryczną;",
+          "items": []
+        },
+        {
+          "code": "kl4.1.4",
+          "label": "4)",
+          "text": "wykonuje ćwiczenia wspomagające utrzymywanie prawidłowej postawy ciała;",
+          "items": []
+        },
+        {
+          "code": "kl4.1.5",
+          "label": "5)",
+          "text": "wykonuje co najmniej dwa ćwiczenia poprawiające równowagę i koordynację wzrokowo-ruchową.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4.2",
+      "label": "2.",
+      "title": "Gry zespołowe i rekreacyjne.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Jakie gry zespołowe, minigry i zabawy ruchowe można realizować na lekcjach wychowania fizycznego oraz jak ich wybór może odpowiadać umiejętnościom i zainteresowaniom uczniów?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.2.1",
+          "label": "1)",
+          "text": "potrafi wykonać oraz stosować w grach uproszczonych, minigrach i zabawach podstawowe elementy techniczne charakterystyczne dla gier zespołowych, tj. w przypadku:",
+          "items": [
+            {
+              "code": "kl4.2.1.a",
+              "label": "a)",
+              "text": "koszykówki – przyjmowanie postawy koszykarskiej, kozłowanie, podania i rzuty do kosza,",
+              "items": []
+            },
+            {
+              "code": "kl4.2.1.b",
+              "label": "b)",
+              "text": "piłki nożnej – prowadzenie piłki, podania i strzały do bramki,",
+              "items": []
+            },
+            {
+              "code": "kl4.2.1.c",
+              "label": "c)",
+              "text": "piłki ręcznej – kozłowanie, podania i rzuty,",
+              "items": []
+            },
+            {
+              "code": "kl4.2.1.d",
+              "label": "d)",
+              "text": "siatkówki – przyjmowanie postawy siatkarskiej, odbicia piłki i gra w rzucankę siatkarską;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl4.2.2",
+          "label": "2)",
+          "text": "uczestniczy w dwóch grach zespołowych i minigrach, innych niż wymienione w pkt 1, wybranych zgodnie z preferencjami uczniów, tradycją szkoły i środowiska lokalnego oraz warunkami organizacyjnymi szkoły;",
+          "items": []
+        },
+        {
+          "code": "kl4.2.3",
+          "label": "3)",
+          "text": "uczestniczy w wybranej zabawie lub grze ruchowej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4.3",
+      "label": "3.",
+      "title": "Lekkoatletyka.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Jak przez podstawowe umiejętności lekkoatletyczne budować sprawność fizyczną potrzebną w codziennych aktywnościach?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.3.1",
+          "label": "1)",
+          "text": "wykonuje bieg i chód z zachowaniem poprawnej techniki;",
+          "items": []
+        },
+        {
+          "code": "kl4.3.2",
+          "label": "2)",
+          "text": "uczestniczy w grach i zabawach sztafetowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.3.3",
+          "label": "3)",
+          "text": "wykonuje pchnięcie i rzut lekkim przyborem z miejsca i wolnego biegu, uczestniczy w grach i zabawach rzutnych;",
+          "items": []
+        },
+        {
+          "code": "kl4.3.4",
+          "label": "4)",
+          "text": "wykonuje bieg krótki ze startu wysokiego, uczestniczy w grach i zabawach szybkościowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.3.5",
+          "label": "5)",
+          "text": "wykonuje skok w dal z miejsca, uczestniczy w grach i zabawach skocznościowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.3.6",
+          "label": "6)",
+          "text": "wykonuje marszobiegi, uczestniczy w grach i zabawach wytrzymałościowych w sali i w terenie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4.4",
+      "label": "4.",
+      "title": "Taniec.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Jak można wykorzystać własną ekspresję ruchową do stworzenia układu tanecznego przy muzyce?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.4.0",
+          "label": null,
+          "text": "Uczeń wykonuje dowolny układ taneczny przy muzyce, wykorzystując własną ekspresję ruchową.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl4.5",
+      "label": "5.",
+      "title": "Relaksacja i odprężenie.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "W jaki sposób ćwiczenia oddechowe i rozciągające mogą wspierać regenerację organizmu i poprawiać samopoczucie po wysiłku fizycznym?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.5.0",
+          "label": null,
+          "text": "Uczeń wykonuje ćwiczenia oddechowe i rozciągające poprawiające samopoczucie oraz wspierające regenerację po wysiłku fizycznym.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl4.6",
+      "label": "6.",
+      "title": "Monitorowanie aktywności i sprawności fizycznej",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Czym charakteryzują się poszczególne zdolności motoryczne, jakie są cechy prawidłowej postawy ciała oraz dlaczego warto mierzyć tętno przed wysiłkiem fizycznym i po wysiłku oraz interpretować wyniki?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.6.1",
+          "label": "1)",
+          "text": "rozpoznaje i opisuje zdolności motoryczne człowieka;",
+          "items": []
+        },
+        {
+          "code": "kl4.6.2",
+          "label": "2)",
+          "text": "wymienia cechy prawidłowej postawy ciała, wskazuje elementy wymagające korekty;",
+          "items": []
+        },
+        {
+          "code": "kl4.6.3",
+          "label": "3)",
+          "text": "mierzy tętno przed wysiłkiem fizycznym i po wysiłku, przy użyciu narzędzi pomiarowych, z pomocą nauczyciela interpretuje wyniki – formułuje wnioski dotyczące wpływu wysiłku fizycznego na organizm.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4.7",
+      "label": "7.",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "W jaki sposób znajomość zasad bezpieczeństwa oraz umiejętne korzystanie z dostępnych urządzeń i przyborów pomagają nam chronić siebie i innych w trakcie aktywności fizycznej (np. w sali gimnastycznej, na boisku, nad wodą i w górach)?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.7.1",
+          "label": "1)",
+          "text": "omawia regulamin sali gimnastycznej i boiska szkolnego;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.2",
+          "label": "2)",
+          "text": "opisuje zasady bezpiecznego poruszania się po boisku;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.3",
+          "label": "3)",
+          "text": "wymienia osoby, do których należy zwrócić się o pomoc w sytuacji wystąpienia urazu ciała – moduł bezpieczeństwo i obrona;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.4",
+          "label": "4)",
+          "text": "respektuje zasady bezpiecznego zachowania podczas zajęć ruchowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.5",
+          "label": "5)",
+          "text": "wybiera bezpieczne miejsce do zabaw i gier ruchowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.6",
+          "label": "6)",
+          "text": "dobiera odpowiedni strój sportowy i obuwie dostosowane do rodzaju aktywności fizycznej oraz warunków atmosferycznych;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.7",
+          "label": "7)",
+          "text": "posługuje się przyborami zgodnie z ich przeznaczeniem;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.8",
+          "label": "8)",
+          "text": "wykonuje elementy samoasekuracji umożliwiające bezpieczne upadanie;",
+          "items": []
+        },
+        {
+          "code": "kl4.7.9",
+          "label": "9)",
+          "text": "omawia zasady bezpiecznego zachowania nad wodą i w górach w różnych porach roku oraz zasady zachowania na terenach zielonych tak, aby kształtować postawy szacunku wobec środowiska przyrodniczego – moduł bezpieczeństwo i obrona.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl4.8",
+      "label": "8.",
+      "title": "Kompetencje społeczne.",
+      "grades": [
+        4
+      ],
+      "guidingQuestion": "Jak aktywność fizyczna i sport pomagają budować relacje, rozwijać współpracę oraz kształtować szacunek, empatię i poczucie własnej wartości?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl4.8.1",
+          "label": "1)",
+          "text": "rozumie znaczenie idei olimpizmu oraz wynikającej z niej zasady fair play;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.2",
+          "label": "2)",
+          "text": "uczestniczy w rywalizacji sportowej jako zawodnik, przestrzegając zasad fair play;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.3",
+          "label": "3)",
+          "text": "okazuje szacunek wobec przeciwnika, sędziego i współuczestników przez przestrzeganie zasad obowiązujących w grach i zabawach ruchowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.4",
+          "label": "4)",
+          "text": "współdziała w grupie, wiedząc, że sukces drużyny zależy od zaangażowania wszystkich uczestników;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.5",
+          "label": "5)",
+          "text": "komunikuje się efektywnie w grupie i buduje relacje przez gry zespołowe i ćwiczenia w parach;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.6",
+          "label": "6)",
+          "text": "pełni funkcję organizatora, sędziego i kibica w ramach szkolnych zawodów sportowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.7",
+          "label": "7)",
+          "text": "wyjaśnia zasady kulturalnego kibicowania;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.8",
+          "label": "8)",
+          "text": "wykazuje kreatywność w poszukiwaniu rozwiązań sytuacji problemowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.9",
+          "label": "9)",
+          "text": "traktuje problem jako motywację do działania, a nie barierę nie do pokonania;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.10",
+          "label": "10)",
+          "text": "przez doświadczenia, takie jak wygrana czy przegrana, nazywa i rozumie emocje towarzyszące rywalizacji sportowej, co przekłada się na codzienne funkcjonowanie społeczne;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.11",
+          "label": "11)",
+          "text": "współpracuje w grupie, szanując poglądy i wysiłki innych uczniów, wykazując asertywność i empatię;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.12",
+          "label": "12)",
+          "text": "motywuje innych uczniów do uczestniczenia w aktywności fizycznej, ze szczególnym uwzględnieniem osób o niższej sprawności fizycznej i zróżnicowanych potrzebach edukacyjnych;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.13",
+          "label": "13)",
+          "text": "przeciwdziała wykluczeniu uczniów mniej sprawnych fizycznie i promuje wzajemne wsparcie;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.14",
+          "label": "14)",
+          "text": "rozwiązuje nieporozumienia w sposób bezkonfliktowy zarówno w trakcie rywalizacji, jak i w sytuacjach pozasportowych;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.15",
+          "label": "15)",
+          "text": "wzmacnia poczucie własnej wartości;",
+          "items": []
+        },
+        {
+          "code": "kl4.8.16",
+          "label": "16)",
+          "text": "buduje pozytywny obraz siebie przez współpracę i wsparcie grupy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.1",
+      "label": "1.",
+      "title": "Ćwiczenia ogólnorozwojowe.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "Jakie ćwiczenia pomagają wzmacniać mięśnie posturalne, poprawiać gibkość i koordynację, a także kształtować prawidłową postawę ciała?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.1.1",
+          "label": "1)",
+          "text": "wykonuje co najmniej cztery wybrane ćwiczenie zwinnościowo-akrobatyczne;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.1.2",
+          "label": "2)",
+          "text": "wykonuje statyczne i dynamiczne ćwiczenia wzmacniające mięśnie posturalne oraz ćwiczenia gibkościowe – indywidualne i z partnerem;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.1.3",
+          "label": "3)",
+          "text": "wykonuje ćwiczenia rozwijające zdolności koordynacyjne – indywidualnie i z partnerem;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.1.4",
+          "label": "4)",
+          "text": "wykonuje ćwiczenia kształtujące nawyk prawidłowej postawy ciała w pozycji stojącej, siedzącej i leżącej oraz w trakcie wykonywania różnych codziennych czynności;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.1.5",
+          "label": "5)",
+          "text": "wskazuje grupy mięśniowe odpowiedzialne za prawidłową postawę ciała oraz prezentuje ćwiczenia wzmacniające daną partię mięśni;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.1.6",
+          "label": "6)",
+          "text": "omawia znaczenie rozgrzewki i opisuje jej zasady, a także przeprowadza jej część.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.2",
+      "label": "2.",
+      "title": "Gry zespołowe i rekreacyjne.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób znajomość zasad i uczestnictwo w grach zespołowych pomaga rozwijać sprawność fizyczną oraz uczyć współpracy i odpowiedzialności w zespole?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.2.1",
+          "label": "1)",
+          "text": "omawia i stosuje przepisy wybranych gier sportowych i rekreacyjnych, w tym posługuje się nazewnictwem specyficznym dla poszczególnych gier zespołowych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.2.2",
+          "label": "2)",
+          "text": "potrafi w:",
+          "items": [
+            {
+              "code": "kl5-6.2.2.a",
+              "label": "a)",
+              "text": "koszykówce – poruszać się po boisku, kozłować i podawać piłkę oraz rzucać do kosza,",
+              "items": []
+            },
+            {
+              "code": "kl5-6.2.2.b",
+              "label": "b)",
+              "text": "piłce nożnej – poruszać się po boisku, prowadzić piłkę, podawać i strzelać do bramki,",
+              "items": []
+            },
+            {
+              "code": "kl5-6.2.2.c",
+              "label": "c)",
+              "text": "piłce ręcznej – poruszać się po boisku, kozłować piłkę, podawać piłkę i rzucać do bramki,",
+              "items": []
+            },
+            {
+              "code": "kl5-6.2.2.d",
+              "label": "d)",
+              "text": "siatkówce – przyjmować postawę siatkarską, odbijać piłkę, rozgrywać i wykonywać zagrywkę oraz uczestniczyć w rzucance siatkarskiej;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "kl5-6.2.3",
+          "label": "3)",
+          "text": "uczestniczy w co najmniej dwóch grach zespołowych innych niż wymienione w pkt 2, wybranych zgodnie z preferencjami uczniów, tradycją szkoły i środowiska lokalnego oraz warunkami organizacyjnymi szkoły;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.2.4",
+          "label": "4)",
+          "text": "uczestniczy w minigrach oraz grach szkolnych i uproszczonych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.2.5",
+          "label": "5)",
+          "text": "organizuje w gronie rówieśników co najmniej jedną grę sportową lub rekreacyjną.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.3",
+      "label": "3.",
+      "title": "Lekkoatletyka.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób biegi, skoki i rzuty w lekkoatletyce rozwijają sprawność fizyczną?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.3.1",
+          "label": "1)",
+          "text": "uczestniczy w grach i zabawach szybkościowych, rozwijających czas reakcji i wybieg startowy (prędkość biegu);",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.2",
+          "label": "2)",
+          "text": "wykonuje bieg krótki ze startu niskiego;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.3",
+          "label": "3)",
+          "text": "wykonuje bieg przez przeszkody;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.4",
+          "label": "4)",
+          "text": "wykonuje pchnięcie i rzut zamachowy piłką z miejsca i krótkiego rozbiegu;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.5",
+          "label": "5)",
+          "text": "wybiera i pokonuje trasę marszobiegu lub biegu terenowego;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.6",
+          "label": "6)",
+          "text": "wykonuje przekazanie pałeczki w miejscu i lekkim biegu;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.3.7",
+          "label": "7)",
+          "text": "wykonuje skok w dal jednonóż z krótkiego rozbiegu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.4",
+      "label": "4.",
+      "title": "Taniec.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak nauka prostych kroków i figur tanecznych w tańcach tradycyjnych i nowoczesnych pomaga rozwijać koordynację ruchową?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.4.0",
+          "label": null,
+          "text": "Uczeń wykonuje proste kroki i figury tańców tradycyjnych i nowoczesnych.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl5-6.5",
+      "label": "5.",
+      "title": "Relaksacja i odprężenie.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób ćwiczenia oddechowe i rozciągające wpływają na relaksację organizmu?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.5.1",
+          "label": "1)",
+          "text": "wykonuje ćwiczenia oddechowe i rozciągające o charakterze relaksacyjnym;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.5.2",
+          "label": "2)",
+          "text": "omawia korzyści płynące z podejmowania aktywności fizycznej na świeżym powietrzu, ze szczególnym uwzględnieniem jej wpływu na redukcję stresu i poprawę samopoczucia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.6",
+      "label": "6.",
+      "title": "Monitorowanie aktywności i sprawności fizycznej.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób testy sprawności fizycznej i analiza wyników pomagają lepiej poznać własne możliwości fizyczne?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.6.0",
+          "label": null,
+          "text": "Uczeń wykonuje testy sprawności fizycznej, pozwalające ocenić szybkość, wytrzymałość tlenową, siłę i gibkość, a z pomocą nauczyciela interpretuje wyniki i formułuje wnioski dotyczące wpływu wysiłku fizycznego na organizm.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl5-6.7",
+      "label": "7.",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "W jaki sposób znajomość zasad bezpieczeństwa, odpowiedzialne korzystanie ze sprzętu sportowego i umiejętność reagowania na zagrożenia (w tym kontuzje) pozwalają czerpać radość z aktywności fizycznej i chronić się w różnych warunkach (np. nad wodą i w górach)?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.7.1",
+          "label": "1)",
+          "text": "przygotowuje się właściwie do wybranej formy aktywności fizycznej, uwzględniając miejsce jej realizacji, odpowiedni strój sportowy i rozgrzewkę;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.7.2",
+          "label": "2)",
+          "text": "wyjaśnia, dlaczego należy przestrzegać ustalonych reguł w trakcie rywalizacji;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.7.3",
+          "label": "3)",
+          "text": "omawia, jak postępować przy najczęstszych kontuzjach związanych z podejmowaniem aktywności fizycznej;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.7.4",
+          "label": "4)",
+          "text": "korzysta bezpiecznie ze sprzętu i urządzeń sportowych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.7.5",
+          "label": "5)",
+          "text": "wykonuje elementy samoasekuracji w różnych formach aktywności fizycznej, uwzględniając własne bezpieczeństwo;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.7.6",
+          "label": "6)",
+          "text": "omawia i stosuje zasady bezpiecznego zachowania nad wodą, w górach i na terenach zielonych, w różnych porach roku, oraz wyjaśnia, jak jego postawa i działania mogą wpływać na bezpieczeństwo własne, bezpieczeństwo innych oraz stan środowiska – moduł bezpieczeństwo i obrona.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.8",
+      "label": "8.",
+      "title": "Kompetencje społeczne.",
+      "grades": [
+        5,
+        6
+      ],
+      "guidingQuestion": "Jak aktywność fizyczna i sport pomagają budować relacje, rozwijać współpracę oraz kształtować szacunek, empatię i poczucie własnej wartości?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl5-6.8.1",
+          "label": "1)",
+          "text": "rozumie znaczenie idei olimpizmu oraz wynikającej z niej zasady fair play;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.2",
+          "label": "2)",
+          "text": "uczestniczy w rywalizacji sportowej jako zawodnik, przestrzegając zasad fair play;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.3",
+          "label": "3)",
+          "text": "okazuje szacunek wobec przeciwnika, sędziego i współuczestników gry przez przestrzeganie przepisów gier zespołowych poznanych podczas zajęć;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.4",
+          "label": "4)",
+          "text": "współdziała w grupie, wiedząc, że sukces drużyny zależy od zaangażowania wszystkich uczestników;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.5",
+          "label": "5)",
+          "text": "komunikuje się efektywnie w grupie i buduje relacje przez gry zespołowe i ćwiczenia w parach;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.6",
+          "label": "6)",
+          "text": "pełni funkcję organizatora, sędziego i kibica w ramach szkolnych zawodów sportowych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.7",
+          "label": "7)",
+          "text": "wyjaśnia zasady kulturalnego kibicowania;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.8",
+          "label": "8)",
+          "text": "wykazuje kreatywność w poszukiwaniu rozwiązań sytuacji problemowych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.9",
+          "label": "9)",
+          "text": "traktuje problem jako motywację do działania, a nie barierę nie do pokonania;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.10",
+          "label": "10)",
+          "text": "przez doświadczenia, takie jak wygrana czy przegrana, nazywa i rozumie emocje towarzyszące rywalizacji sportowej, co przekłada się na codzienne funkcjonowanie społeczne;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.11",
+          "label": "11)",
+          "text": "współpracuje w grupie, szanując poglądy i wysiłki innych uczniów, wykazując asertywność i empatię;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.12",
+          "label": "12)",
+          "text": "motywuje innych uczniów do uczestniczenia w aktywności fizycznej, ze szczególnym uwzględnieniem osób o niższej sprawności fizycznej i zróżnicowanych potrzebach edukacyjnych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.13",
+          "label": "13)",
+          "text": "przeciwdziała wykluczeniu uczniów mniej sprawnych fizycznie i promuje wzajemne wsparcie;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.14",
+          "label": "14)",
+          "text": "rozwiązuje nieporozumienia w sposób bezkonfliktowy zarówno w trakcie rywalizacji, jak i sytuacjach pozasportowych;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.15",
+          "label": "15)",
+          "text": "wzmacnia poczucie własnej wartości;",
+          "items": []
+        },
+        {
+          "code": "kl5-6.8.16",
+          "label": "16)",
+          "text": "buduje pozytywny obraz siebie przez współpracę i wsparcie grupy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.1",
+      "label": "1.",
+      "title": "Ćwiczenia ogólnorozwojowe.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jakie ćwiczenia ogólnorozwojowe i formy aktywności fizycznej można wykonać, aby rozwijać siłę, zwinność i koordynację, oraz w jaki sposób technologia może wspierać ich realizację i ocenę?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.1.1",
+          "label": "1)",
+          "text": "wykonuje wybrane cztery ćwiczenia zwinnościowo-akrobatyczne;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.2",
+          "label": "2)",
+          "text": "wykonuje elementy treningu funkcjonalnego, wzmacniającego gorset mięśniowy;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.3",
+          "label": "3)",
+          "text": "omawia i stosuje co najmniej dwa wybrane rodzaje treningu wzmacniającego (np. trening HIIT, trening tabata, trening obwodowy);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.4",
+          "label": "4)",
+          "text": "wskazuje możliwości wykorzystania nowoczesnych technologii do oceny dziennej aktywności fizycznej;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.5",
+          "label": "5)",
+          "text": "wykonuje co najmniej jedną nowoczesną formę aktywności fizycznej (np. pilates, zumbę, nordic walking);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.6",
+          "label": "6)",
+          "text": "przeprowadza rozgrzewkę dostosowaną do rodzaju aktywności;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.7",
+          "label": "7)",
+          "text": "wykonuje ergonomiczne podnoszenie i przenoszenie przedmiotów o różnej wielkości i różnym ciężarze;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.1.8",
+          "label": "8)",
+          "text": "omawia znaczenie aktywności fizycznej na świeżym powietrzu dla zdrowia fizycznego i psychicznego, regeneracji organizmu oraz ogólnego samopoczucia, a także wyjaśnia jej rolę w profilaktyce zdrowotnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.2",
+      "label": "2.",
+      "title": "Gry zespołowe i rekreacyjne.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak rozwijanie umiejętności technicznych i organizacyjnych w różnych grach zespołowych pomaga poprawiać nie tylko sprawność fizyczną, ale również uczyć odpowiedzialności, współpracy i zasad fair play w codziennym życiu?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.2.1",
+          "label": "1)",
+          "text": "wykonuje i stosuje elementy techniczne w koszykówce, piłce nożnej, piłce ręcznej i siatkówce;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.2",
+          "label": "2)",
+          "text": "przyjmuje pozycję w ataku i obronie zgodnie z zasadami gier zespołowych, o których mowa w pkt 1;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.3",
+          "label": "3)",
+          "text": "uczestniczy w co najmniej dwóch grach zespołowych innych niż gry wymienione w pkt 1, wybranych zgodnie z preferencjami uczniów, tradycją szkoły i środowiska lokalnego oraz warunkami organizacyjnymi szkoły;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.4",
+          "label": "4)",
+          "text": "uczestniczy w grach szkolnych i uproszczonych, pełniąc funkcję zawodnika i sędziego;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.2.5",
+          "label": "5)",
+          "text": "planuje szkolne rozgrywki według systemu pucharowego i „każdy z każdym”.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.3",
+      "label": "3.",
+      "title": "Lekkoatletyka.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "W jaki sposób doskonalenie różnych form biegu, rzutu i skoku w lekkoatletyce przekłada się na ogólną sprawność fizyczną?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.3.1",
+          "label": "1)",
+          "text": "wykonuje ćwiczenia sprinterskie oraz bieg krótki ze startu niskiego, osiągając maksymalną prędkość;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.2",
+          "label": "2)",
+          "text": "wykonuje ćwiczenia kształtujące prawidłowy rytm biegu i odpowiednią dynamikę biegu na różnych dystansach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.3",
+          "label": "3)",
+          "text": "wykonuje rzut zamachowy piłką z rozbiegu z zaznaczeniem kroku skrzyżnego i pozycji wyrzutnej;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.4",
+          "label": "4)",
+          "text": "wykonuje przekazanie pałeczki w biegu sztafetowym;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.5",
+          "label": "5)",
+          "text": "wybiera i pokonuje trasę marszobiegu lub biegu terenowego z elementami orientacji w terenie;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.3.6",
+          "label": "6)",
+          "text": "wykonuje skok w dal z rozbiegu z odbicia ze strefy lub z belki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.4",
+      "label": "4.",
+      "title": "Taniec.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak opracować i wykonać układ taneczny – indywidualnie, w parze lub zespole – w wybranym stylu tanecznym?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.4.0",
+          "label": null,
+          "text": "Uczeń opracowuje i wykonuje indywidualnie, w parze lub zespole dowolny układ tańca tradycyjnego lub nowoczesnego.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl7-8.5",
+      "label": "5.",
+      "title": "Relaksacja i odprężenie.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak właściwie wykonać rozciąganie i ćwiczenia oddechowe, aby wspierać zachowanie równowagi fizycznej i psychicznej?",
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.5.0",
+          "label": null,
+          "text": "Uczeń stosuje techniki relaksacyjne i ćwiczenia wyciszające, takie jak rozciąganie i ćwiczenia oddechowe w celu regeneracji oraz zapewnienia dobrostanu psychicznego.",
+          "items": []
+        }
+      ],
+      "unnumbered": true
+    },
+    {
+      "code": "kl7-8.6",
+      "label": "6.",
+      "title": "Monitorowanie aktywności i sprawności fizycznej.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "W jaki sposób znajomość testów sprawności fizycznej oraz korzystanie z nowoczesnych technologii może pomóc w monitorowaniu aktywności fizycznej i lepszym poznaniu własnej sprawności fizycznej?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.6.1",
+          "label": "1)",
+          "text": "wymienia testy sprawności fizycznej i wykorzystuje nowoczesne technologie do pomiaru aktywności i sprawności fizycznej;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.2",
+          "label": "2)",
+          "text": "korzysta z dostępnych urządzeń pomiarowych do sprawdzenia poziomu sprawności fizycznej (np. aplikacji mobilnych, opasek na rękę, sport testerów);",
+          "items": []
+        },
+        {
+          "code": "kl7-8.6.3",
+          "label": "3)",
+          "text": "mierzy swoją dzienną aktywność fizyczną i interpretuje zarejestrowane dane, a następnie formułuje wnioski.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.7",
+      "label": "7.",
+      "title": "Sprawność fizyczna w służbach mundurowych i innych zawodach (dział fakultatywny – decyzję o jego zrealizowaniu oraz zakresie, w jakim będzie zrealizowany, podejmuje nauczyciel na podstawie oceny dostępnego czasu, umiejętności uczniów i ich zainteresowania danymi zagadnieniami).",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jakie podstawowe testy sprawności fizycznej są stosowane w trakcie rekrutacji do służb mundurowych oraz w jakich innych zawodach jest wymagana wysoka sprawność fizyczna?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.7.1",
+          "label": "1)",
+          "text": "poznaje próby sprawnościowe wchodzące w skład testów sprawności fizycznej stosowanych w trakcie rekrutacji do służb mundurowych i potrafi wyjaśnić, dlaczego są one istotne w pracy w tych służbach, wymienia przykłady innych aktywności zawodowych, w których jest wymagana wysoka sprawność fizyczna (np. sportowiec zawodowy, ratownik górski lub wodny, trener personalny, górnik) – moduł bezpieczeństwo i obrona;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.7.2",
+          "label": "2)",
+          "text": "wykonuje wybrane próby sprawnościowe w podstawowym zakresie (np. biegi średnie i długie, uginanie ramion w podporze przodem, podciąganie się na drążku), z uwzględnieniem własnych możliwości i zasad bezpieczeństwa.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.8",
+      "label": "8.",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jakie działania i nawyki pozwalają bezpiecznie uczestniczyć w aktywności fizycznej, chronić siebie i innych przed urazami oraz świadomie reagować w sytuacjach zagrożenia?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.8.1",
+          "label": "1)",
+          "text": "omawia sposoby zapobiegania najczęstszym urazom i wypadkom w czasie zajęć ruchowych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.8.2",
+          "label": "2)",
+          "text": "stosuje zasady samoasekuracji i asekuracji w aktywnościach fizycznych wymagających współpracy i odpowiedzialności za bezpieczeństwo innych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.8.3",
+          "label": "3)",
+          "text": "planuje aktywność fizyczną nad wodą, w górach i terenie zielonym, z uwzględnieniem zasad bezpieczeństwa i ochrony środowiska, oraz promuje postawy odpowiedzialnego zachowania wśród rówieśników – moduł bezpieczeństwo i obrona.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.9",
+      "label": "9.",
+      "title": "Kompetencje społeczne.",
+      "grades": [
+        7,
+        8
+      ],
+      "guidingQuestion": "Jak aktywność fizyczna i sport pomagają budować relacje, rozwijać współpracę oraz kształtować szacunek, empatię i poczucie własnej wartości?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "kl7-8.9.1",
+          "label": "1)",
+          "text": "rozumie znaczenie idei olimpizmu oraz wynikającej z niej zasady fair play;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.2",
+          "label": "2)",
+          "text": "uczestniczy w rywalizacji sportowej jako zawodnik, przestrzegając zasad fair play;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.3",
+          "label": "3)",
+          "text": "okazuje szacunek wobec przeciwnika, sędziego i współuczestników gry przez przestrzeganie przepisów gier zespołowych obowiązujących w szkolnych rozgrywkach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.4",
+          "label": "4)",
+          "text": "współdziała w grupie, wiedząc, że sukces drużyny zależy od zaangażowania wszystkich uczestników;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.5",
+          "label": "5)",
+          "text": "komunikuje się efektywnie w grupie i buduje relacje przez gry zespołowe i ćwiczenia w parach;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.6",
+          "label": "6)",
+          "text": "pełni funkcję organizatora, sędziego i kibica w ramach szkolnych zawodów sportowych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.7",
+          "label": "7)",
+          "text": "wyjaśnia zasady kulturalnego kibicowania;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.8",
+          "label": "8)",
+          "text": "wykazuje kreatywność w poszukiwaniu rozwiązań sytuacji problemowych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.9",
+          "label": "9)",
+          "text": "traktuje problem jako motywację do działania, a nie barierę nie do pokonania;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.10",
+          "label": "10)",
+          "text": "przez doświadczenia, takie jak wygrana czy przegrana, nazywa i rozumie emocje towarzyszące rywalizacji sportowej, co przekłada się na codzienne funkcjonowanie społeczne;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.11",
+          "label": "11)",
+          "text": "współpracuje w grupie, szanując poglądy i wysiłki innych uczniów, wykazując asertywność i empatię;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.12",
+          "label": "12)",
+          "text": "motywuje innych uczniów do uczestniczenia w aktywności fizycznej, ze szczególnym uwzględnieniem osób o niższej sprawności fizycznej i zróżnicowanych potrzebach edukacyjnych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.13",
+          "label": "13)",
+          "text": "przeciwdziała wykluczeniu uczniów mniej sprawnych fizycznie i promuje wzajemne wsparcie;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.14",
+          "label": "14)",
+          "text": "rozwiązuje nieporozumienia w sposób bezkonfliktowy zarówno w trakcie rywalizacji, jak i w sytuacjach pozasportowych;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.15",
+          "label": "15)",
+          "text": "wzmacnia poczucie własnej wartości;",
+          "items": []
+        },
+        {
+          "code": "kl7-8.9.16",
+          "label": "16)",
+          "text": "buduje pozytywny obraz siebie przez współpracę i wsparcie grupy.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "p2",
+      "label": null,
+      "title": "Doświadczenia edukacyjne",
+      "intro": "W ramach zajęć wychowania fizycznego uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój psychiczny, społeczny i osobisty, oraz budują poczucie sprawczości i odpowiedzialności za własne zdrowie. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje przekrojowe oraz rozwijają umiejętności organizacyjne, komunikacyjne i współpracę. Doświadczenia edukacyjne w ramach wychowania fizycznego są realizowane w formie:",
+      "items": [
+        {
+          "code": "p2.1",
+          "label": "1)",
+          "text": "projektów związanych z aktywnością fizyczną, tj. uczeń przynajmniej raz w każdym roku szkolnym współorganizuje wydarzenie, takie jak minidzień sportu, turniej międzyklasowy, spotkanie ze sportowcem, zawody szkolne, kampanię promującą ideę olimpizmu lub zdrowy styl życia; w ramach tego doświadczenia uczeń uczy się planowania, organizowania i realizowania wybranych elementów wydarzenia, uwzględniając potrzeby i zainteresowania grupy;",
+          "items": []
+        },
+        {
+          "code": "p2.2",
+          "label": "2)",
+          "text": "indywidualnego zaplanowania i przeprowadzenia ćwiczeń, tj. uczeń przynajmniej dwa razy w każdym roku szkolnym przygotowuje i prowadzi samodzielnie krótką rozgrzewkę, zestaw ćwiczeń lub dowolną grę dla swojej klasy lub grupy rówieśniczej; w ramach tego doświadczenia uczeń uczy się planowania aktywności fizycznej, dostosowywania ćwiczeń do potrzeb uczestników i udzielania informacji zwrotnej;",
+          "items": []
+        },
+        {
+          "code": "p2.3",
+          "label": "3)",
+          "text": "dokumentowania własnej aktywności fizycznej, tj. uczeń raz w półroczu przez tydzień dokumentuje w wybrany sposób swoje codzienne formy aktywności fizycznej, analizuje ich wpływ na zdrowie i samopoczucie oraz wyznacza cele dotyczące poprawy kondycji fizycznej; w ramach tego doświadczenia uczeń uczy się samodzielnego monitorowania swojego rozwoju oraz świadomego planowania aktywności fizycznej;",
+          "items": []
+        },
+        {
+          "code": "p2.4",
+          "label": "4)",
+          "text": "podejmowania działań na rzecz promocji aktywności fizycznej, tj. uczeń przynajmniej raz w każdym roku szkolnym współorganizuje działania promujące aktywność fizyczną w społeczności szkolnej lub lokalnej, takie jak wycieczki rowerowe, spacery integracyjne, akcje charytatywne związane z aktywnością fizyczną, kampanie informacyjne na temat zdrowego stylu życia czy spotkania z osobami lub instytucjami działającymi lokalnie na rzecz zdrowia, aktywności fizycznej lub sportu; w ramach tego doświadczenia uczeń rozwija kompetencje społeczne, organizacyjne i komunikacyjne;",
+          "items": []
+        },
+        {
+          "code": "p2.5",
+          "label": "5)",
+          "text": "uczestnictwa w wydarzeniu sportowym i rekreacyjnym, tj. uczeń przynajmniej raz w każdym roku szkolnym aktywnie bierze udział w wydarzeniu sportowym o charakterze lokalnym lub ogólnopolskim (np. w zawodach międzyszkolnych, biegach miejskich, innym wydarzeniu promującym aktywność fizyczną lub turnieju sportowym); w ramach tego doświadczenia uczeń uczy się współzawodnictwa w duchu zasad fair play, buduje poczucie przynależności do społeczności sportowej oraz rozwija umiejętność radzenia sobie z emocjami.",
+          "items": []
+        }
+      ],
+      "kind": "doswiadczenia-edukacyjne"
+    }
+  ],
+  "requirementsNotes": "W przypadku klas IV–VI wymagania szczegółowe są podzielone na osiem działów, natomiast dla klas VII i VIII na dziewięć działów, które odzwierciedlają kluczowe obszary rozwoju fizycznego oraz społecznego. Każdy dział uwzględnia zarówno kształtowanie sprawności fizycznej, jak i rozwijanie umiejętności współpracy, świadomego planowania aktywności fizycznej oraz troski o zdrowie własne i innych.\n\nW dziale dotyczącym kompetencji społecznych podkreśla się uniwersalne zasady i kompetencje społeczne stanowiące fundament kultury fizycznej. Wychowanie fizyczne w klasach IV–VIII uwzględnia indywidualną hierarchię wartości każdego ucznia, wspiera jego rozwój emocjonalny oraz kształtuje postawę zdrowego stylu życia.\n\nDodatkowo wybrane wymagania szczegółowe zostały oznaczone jako należące do modułu bezpieczeństwo i obrona.",
+  "conditions": "Spójna i równoległa realizacja wymagań szczegółowych w różnych działach pozwala osiągnąć cele kształcenia określone dla przedmiotu wychowanie fizyczne na II etapie edukacyjnym. Ważnym założeniem jest wzbudzanie i utrwalanie w uczniach motywacji do samodzielnej, systematycznej aktywności fizycznej – również poza szkołą, tak aby potrafili oni korzystać z ruchu jako naturalnej drogi do utrzymania dobrego zdrowia fizycznego, psychicznego i społecznego. W niektórych działach nauczyciel możne wprowadzić dodatkowe wymagania, dostosowane do lokalnych warunków szkoły, potrzeb i zainteresowań uczniów oraz ich poziomu zaawansowania. Istotnym elementem jest także organizowanie zajęć na świeżym powietrzu, poza budynkiem szkoły, co sprzyja rozwijaniu odporności, troski o otoczenie oraz umiejętności wykorzystywania przestrzeni otwartej do podejmowania aktywności fizycznej. Na zajęciach wychowania fizycznego nauczyciele podkreślają postępy indywidualne i grupowe, wspierają uczniów w odkrywaniu swoich uzdolnień i rozwijaniu pewności siebie. Docenianie wysiłku, konstruktywna informacja zwrotna oraz wzmacnianie pozytywnych emocji związanych z ruchem sprzyjają zarówno poprawie sprawności fizycznej, jak i budowaniu dojrzałych, zdrowych relacji z rówieśnikami.\nKażde z wymagań szczegółowych integruje treści nauczania z praktycznymi umiejętnościami – od podstawowej wiedzy (np. zasad pracy z tętnem czy techniki wykonywania ćwiczeń) po rozwój koordynacji ruchowej, umiejętność planowania indywidualnych programów treningowych oraz skutecznego współdziałania w grupie.\nPrezentowany układ treści nauczania pozwala na dostosowanie metod i form pracy do potrzeb danej klasy. Najważniejszym celem jest przygotowanie uczniów klas IV–VIII do świadomego, aktywnego uczestnictwa w kulturze fizycznej oraz umiejętnego wykorzystania nabytych kompetencji w życiu codziennym w taki sposób, aby ruch i sport były nie tylko źródłem zdrowia, ale i radości, pewności siebie oraz budowania relacji z innymi.\nWychowanie fizyczne wymaga zapewnienia odpowiednich warunków realizacji, które wspierają wszechstronny rozwój uczniów oraz umożliwiają efektywne nabywanie wiedzy i umiejętności ruchowych. Kluczowe znaczenie mają metody nauczania i infrastruktura dostosowane do potrzeb i możliwości uczniów.\nSzkoła powinna organizować i realizować lekcje wychowania fizycznego w sposób, który najlepiej odpowiada jej możliwościom, dostępnej infrastrukturze, kompetencjom kadry nauczycielskiej, a także potrzebom uczniów.\nWychowanie fizyczne powinno być integralną częścią działań promujących zdrowy styl życia w całej szkole. Rola dyrektora szkoły, nauczycieli innych przedmiotów oraz rodziców jest kluczowa w tworzeniu warunków sprzyjających aktywności fizycznej. Tworzenie przestrzeni do ćwiczeń, uczestnictwo w wydarzeniach sportowych oraz wzmacnianie postaw prozdrowotnych w programach wychowawczych wspiera osiąganie celów kształcenia i rozwój uczniów.\nSzkoła wspiera także zaangażowanie uczniów w działalność sportową, w tym przykładowo udział w rozgrywkach międzyszkolnych, jako element rozwijania pasji i aktywności uczniów. Szkoła promuje ruch jako integralną część codziennego życia. Przez aktywne dojazdy, przerwy i nauczanie szkoła tworzy środowisko wspierające zdrowie, dobrostan i lepsze wyniki edukacyjne uczniów.\nSzkoła zapewnia dostęp do odpowiednich przestrzeni do prowadzenia zajęć wychowania fizycznego (np. sali gimnastycznej, boiska szkolnego, przestrzeni rekreacyjnych) oraz pomocy dydaktycznych (np. sprzętu sportowego, przyborów gimnastycznych).\nZaleca się, aby zajęcia jak najczęściej odbywały się na świeżym powietrzu, niezależnie od pory roku, oraz aby w ich realizacji wykorzystywano również zewnętrzne obiekty sportowe (np. pływalnie, lodowiska, hale sportowe).\nZajęcia powinny obejmować różnorodne formy aktywności fizycznej, dostosowane do wieku, zainteresowań, stanu zdrowia i poziomu sprawności fizycznej uczniów, aby każdy mógł znaleźć formę aktywności odpowiednią dla siebie. Do udziału w zajęciach wychowania fizycznego należy włączać uczniów czasowo lub częściowo zwolnionych z ćwiczeń fizycznych w zakresie wybranych wymagań szczegółowych oraz doświadczeń edukacyjnych.\nZaleca się rozszerzenie zestawu gier zespołowych i rekreacyjnych wymienionych w wymaganiach szczegółowych na podstawie diagnozy sprawności fizycznej, analizy potrzeb i preferencji uczniów, z uwzględnieniem tradycji szkoły, środowiska lokalnego oraz możliwości organizacyjnych szkoły.\nW nauczaniu wychowania fizycznego są stosowane aktywizujące metody pracy, które angażują uczniów i sprzyjają ich wszechstronnemu rozwojowi. Należą do nich: gry i zabawy ruchowe, projekty edukacyjne (np. organizacja wydarzeń sportowych i kampanii prozdrowotnych lub udział w nich), rywalizacja w duchu zasad fair play (np. zdobywanie odznak za aktywność, współpracę i postępy), wyzwania wirtualne (np. zbieranie kroków, wyścigi wirtualne), zajęcia na świeżym powietrzu (np. biegi terenowe, gry zespołowe), samodzielne wyzwania ruchowe, a także zajęcia z wykorzystaniem muzyki.\nTesty sprawnościowe, o których mowa w art. 28 ust. 2a ustawy z dnia 14 grudnia 2016 r. – Prawo oświatowe (Dz. U. z 2025 r. poz. 1043, 1160 i 1837 oraz z 2026 r. poz. 187 i 203), są przeprowadzane w okresie od lutego do kwietnia. Testy sprawnościowe obejmują:\n1) bieg wahadłowy 10 razy po 5 metrów – służący pomiarowi zdolności szybkościowo-siłowo-koordynacyjnych;\n2) 20-metrowy wytrzymałościowy bieg wahadłowy wykonywany według Europejskiego Testu Sprawności Fizycznej – Eurofit opracowanego przez Radę Europy – służący pomiarowi zdolności wytrzymałościowych w biegu;\n3) podpór leżąc przodem na przedramionach (deska) – służący pomiarowi zdolności siłowo-wytrzymałościowych całego ciała;\n4) skok w dal z miejsca – służący pomiarowi skoczności i siły.\nZwraca się uwagę na rozróżnienie pojęć diagnozowanie i ocenianie. Pomiary sprawności fizycznej nie mogą stanowić kryterium oceny z wychowania fizycznego, lecz powinny służyć diagnozie, czyli rozpoznaniu mocnych i słabych stron sprawności fizycznej ucznia. Wyniki testów sprawnościowych wykorzystuje się wyłącznie do planowania ćwiczeń i aktywności fizycznych wspierających dalszy rozwój sprawności fizycznej.\nW procesie kształcenia nauczyciel stosuje zróżnicowane metody i formy pracy, dostosowane do możliwości psychofizycznych uczniów. Uwzględnia ich potrzeby, potencjał oraz ewentualne ograniczenia. Wykorzystuje indywidualizację w planowaniu i prowadzeniu zajęć, tworząc przy tym środowisko współpracy i wzajemnego wsparcia. Dba o ciągłość i progresję kształcenia, systematycznie rozwijając umiejętności uczniów nabyte wcześniej. Bezpieczeństwo uczniów stanowi integralny element organizacji zajęć. Nauczyciel zapewnia warunki sprzyjające bezpiecznemu wykonywaniu ćwiczeń, zwracając szczególną uwagę na właściwe korzystanie z przyborów sportowych oraz stosowanie zasad asekuracji i samoasekuracji. Nauczyciel podejmuje współpracę z rodzicami, lokalnymi klubami sportowymi oraz instytucjami promującymi zdrowy styl życia, wspierając rozwój aktywności fizycznej uczniów zarówno w szkole, jak i poza nią.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "151 wymagań szczegółowych (łącznie z podpunktami), 7 celów ogólnych."
+  }
+}

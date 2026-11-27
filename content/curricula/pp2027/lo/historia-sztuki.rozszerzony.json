@@ -1,0 +1,2926 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia-sztuki",
+  "subjectName": "Historia sztuki",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-historia-sztuki-rozszerzony",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia_sztuki_zakres_rozszerzony.txt",
+    "pages": "2–37"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie przemian w dziejach sztuki od prehistorii po współczesność, z uwzględnieniem chronologii oraz uwarunkowań historycznych, kulturowych i geograficznych",
+      "text": "Rozumienie przemian w dziejach sztuki od prehistorii po współczesność, z uwzględnieniem chronologii oraz uwarunkowań historycznych, kulturowych i geograficznych."
+    },
+    {
+      "code": "2",
+      "title": "Rozpoznawanie najważniejszych dzieł sztuki, określanie ich przynależności do epoki, stylu lub kierunku oraz charakteryzowanie twórczości najistotniejszych artystów",
+      "text": "Rozpoznawanie najważniejszych dzieł sztuki, określanie ich przynależności do epoki, stylu lub kierunku oraz charakteryzowanie twórczości najistotniejszych artystów."
+    },
+    {
+      "code": "3",
+      "title": "Precyzyjne komunikowanie się na temat sztuki z zastosowaniem terminologii związanej z elementami formalnymi dzieł, stylami i kierunkami, gatunkami, ikonografią oraz technikami artystycznymi i współczesnymi formami wypowiedzi artystycznej",
+      "text": "Precyzyjne komunikowanie się na temat sztuki z zastosowaniem terminologii związanej z elementami formalnymi dzieł, stylami i kierunkami, gatunkami, ikonografią oraz technikami artystycznymi i współczesnymi formami wypowiedzi artystycznej."
+    },
+    {
+      "code": "4",
+      "title": "Rozwijanie umiejętności analizy formy i interpretacji treści dzieł sztuki z uwzględnieniem kontekstów umożliwiających ich odczytanie (np. historycznego, kulturowego, społecznego, biograficznego, religijnego, filozoficznego, politycznego, estetycznego)",
+      "text": "Rozwijanie umiejętności analizy formy i interpretacji treści dzieł sztuki z uwzględnieniem kontekstów umożliwiających ich odczytanie (np. historycznego, kulturowego, społecznego, biograficznego, religijnego, filozoficznego, politycznego, estetycznego)."
+    },
+    {
+      "code": "5",
+      "title": "Kształtowanie umiejętności formułowania wypowiedzi ustnych i pisemnych na temat sztuki z uwzględnieniem różnych interpretacji",
+      "text": "Kształtowanie umiejętności formułowania wypowiedzi ustnych i pisemnych na temat sztuki z uwzględnieniem różnych interpretacji."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie wrażliwości estetycznej oraz kształtowanie tożsamości osobistej i wspólnotowej przez kontakt z dziełami sztuki lokalnej, narodowej, europejskiej i światowej",
+      "text": "Rozwijanie wrażliwości estetycznej oraz kształtowanie tożsamości osobistej i wspólnotowej przez kontakt z dziełami sztuki lokalnej, narodowej, europejskiej i światowej."
+    },
+    {
+      "code": "7",
+      "title": "Pogłębianie zainteresowania sztuką, kształtowanie postawy otwartości wobec różnorodnych zjawisk artystycznych oraz przygotowanie do aktywnego uczestnictwa w kulturze",
+      "text": "Pogłębianie zainteresowania sztuką, kształtowanie postawy otwartości wobec różnorodnych zjawisk artystycznych oraz przygotowanie do aktywnego uczestnictwa w kulturze."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W poszczególnych działach przewidziano wymagania do wyboru, z których nauczyciel wybiera do realizacji z klasą co najmniej trzy w trakcie całego cyklu kształcenia.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Chronologia dziejów sztuki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozpoznaje dzieła sztuki wymienione w wykazie dzieł obowiązkowych;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "charakteryzuje sztukę powstałą w czasach prehistorycznych i starożytnych, z uwzględnieniem kultur egipskiej, mezopotamskiej, egejskiej, greckiej, etruskiej i rzymskiej;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "charakteryzuje sztukę wczesnochrześcijańską, bizantyńską, pobizantyńską i ruską;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "charakteryzuje sztukę preromańską, z uwzględnieniem miniatur iroszkockich, sztuki karolińskiej, ottońskiej, oraz sztukę romańską w Europie i w Polsce;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "charakteryzuje sztukę gotycką w Europie i w Polsce z uwzględnieniem różnic architektonicznych wynikających ze specyfiki środowiska i fazy stylu oraz takich zjawisk w sztukach plastycznych, jak dekoracje rzeźbiarskie francuskich katedr, szkoła sieneńska w malarstwie, nurt dworski, nurt mistyczny, styl międzynarodowy i styl szat łamanych;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "charakteryzuje sztukę protorenesansową i malarstwo niderlandzkie XV w.;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "charakteryzuje sztukę włoską renesansu i manieryzmu, z uwzględnieniem roli Florencji, Wenecji i Rzymu, a także sztukę renesansu i manieryzmu innych środowisk europejskich, w tym Polski;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "charakteryzuje sztukę barokową i rokokową, z uwzględnieniem dzieł powstałych w środowisku włoskim, hiszpańskim, francuskim, flamandzkim, holenderskim i angielskim, a także w krajach niemieckich i w Polsce;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "charakteryzuje sztukę klasycystyczną w Europie i w Polsce, w tym wyróżnia styl stanisławowski;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "charakteryzuje sztukę europejską i polską XIX i początku XX w., z uwzględnieniem dzieł reprezentujących romantyzm, realizm, akademizm, symbolizm, malarstwo prerafaelitów, impresjonizm, neoimpresjonizm, postimpresjonizm, secesję, historyzm, styl zakopiański i nurt inżynieryjny w architekturze;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "charakteryzuje twórczość wybranych artystów europejskich i polskich debiutujących w pierwszej połowie XX w., w tym reprezentujących takie nurty i zjawiska, jak fowizm, ekspresjonizm niemiecki, kubizm, futuryzm, suprematyzm, neoplastycyzm, konstruktywizm, dadaizm, malarstwo metafizyczne, surrealizm, Bauhaus, École de Paris, art déco, formizm, koloryzm, Grupa Rytm;"
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "charakteryzuje twórczość wybranych artystów działających po II wojnie światowej, w tym reprezentujących takie nurty i zjawiska, jak abstrakcjonizm, socrealizm, Nowy Realizm, neofiguracja, pop-art, land art, op-art, minimalizm, konceptualizm, hiperrealizm, postmodernizm, sztuka krytyczna, street art;"
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "łączy wybrane dzieła sztuki z właściwym dla nich kontekstem historycznym, kulturowym, społecznym, biograficznym, religijnym, filozoficznym, politycznym, estetycznym oraz ze środowiskiem artystycznym i z fundatorem lub mecenasem dzieła;"
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "sytuuje w czasie poszczególne epoki, style, kierunki, tendencje i wybrane dzieła sztuki, datując je do stulecia, a w przypadku sztuki nowoczesnej i współczesnej – do połowy stulecia."
+        },
+        {
+          "code": "I.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "I.G1.1",
+              "label": "1)",
+              "text": "charakteryzuje sztukę prehistoryczną na ziemiach polskich;"
+            },
+            {
+              "code": "I.G1.2",
+              "label": "2)",
+              "text": "charakteryzuje sztukę islamską na terenie Półwyspu Iberyjskiego;"
+            },
+            {
+              "code": "I.G1.3",
+              "label": "3)",
+              "text": "charakteryzuje sztukę czeską XIV w."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Język sztuki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką prehistoryczną i starożytną: akant, amfiteatr, amfora, akwedukt, arena, architektura sepulkralna, architraw, atrium, abakus, baza, bazylika rzymska, belkowanie, cyrk, chryzelefantyna, dziedziniec, echinus, forum, frontalizm, fryz ciągły, fryz tryglifowo-metopowy, girlanda, gzyms, głowica lub kapitel, hieratyzm, hieroglify, hiperbolizacja proporcji postaci, izokefalia, kariatyda, kaseton, kanelury lub żłobkowanie, kapitel wolutowy, kimation joński, kora, kontrapost, kromlech, krater, księga umarłych, kuros, łuk triumfalny, mastaba, mauzoleum, meander, megalit, mur cyklopowy, narracja kontynuacyjna, obelisk, oculus, odlew w brązie, orchestra, peripteros, perystyl, piramida ostrosłupowa, piramida schodkowa, pylon, pomnik konny, proscenium, portret mumiowy, porządki architektoniczne (dorycki, joński, koryncki, toskański, kompozytowy), sala hypostylowa, sanktuarium, sarkofag, skene, styl czarnofigurowy, styl czerwonofigurowy, styl geometryczny, styl mokrych szat, termy, theatron, tolos, trzon, trybowanie, uszebti, weryzm, wić roślinna, woluta, zasada hierarchizacji, zikkurat;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką wczesnochrześcijańską, bizantyńską, pobizantyńską i ruską: bazylika wczesnochrześcijańska, baptysterium, ikona, ikonoklazm, kapitel bizantyński, katakumby, nimb, szrafowanie, złocone tło;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką preromańską i romańską: archiwolta, biforium, blenda, bordiura, dormitorium, dwuchórowość, ewangeliarz, fara, folio, fryz arkadkowy, gród, inicjał, kampanila, kapitularz, katedra, kielich mszalny, kodeks, kolegiata, kościół klasztorny, kościół pielgrzymkowy, lizena, malarstwo miniaturowe (iluminacja), mandorla, nadproże, ościeże, orientacja kościoła, palatium, plecionka, portal, prawo ram, refektarz, relikwiarz, skryptorium, triforium, tympanon, tympanon fundacyjny, westwerk, wirydarz, zasada addycji;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką gotycką: baldachim, barbakan, baszta, blanki, czołganka (żabka), doloryzm, dyptyk, epitafium, galeria królewska, gotyk katedralny, gotyk płomienisty, gotyk promienisty, gotyk wczesny, korpus ołtarza, krucyfiks, kwatera, kwiaton, maswerk, monstrancja, nagrobek tumbowy, nurt mistyczny, ołtarz szafiasty, pentaptyk, perizonium, pinakiel, poliptyk, predella, retabulum (nastawa ołtarzowa), rozeta, skrzydło ołtarza, styl międzynarodowy (piękny), styl szat łamanych, służka, system filarowo-przyporowy, tapiseria, tryptyk, wimperga, zwieńczenie, zwornik, żebro sklepienne;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką protorenesansową i malarstwem niderlandzkim XV w.: en grisaille, trecento;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką renesansu i manieryzmu: anamorfoza, atektonika, chiaroscuro, cinquecento, colorito, disegno, figura serpentinata, horror vacui, ignudi, kartusz herbowy, lukarna, maniera, maszkaron, mecenat, miasto idealne, non finito, ornament groteskowy, ornament okuciowy, ornament zwijany (rollwerk), panoplia, plafon, poza sansovinowska, putto, quattrocento, rozeta, sfumato, sprezzatura, sygnatura, tondo, trompe-l’œil;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką baroku i rokoka: apoteoza, barok klasycyzujący, barokowy realizm, berninizm, buduar, camera obscura, caravaggionizm, chinoiserie, commedia dell’arte, contra luce, danse macabre, ekstaza, en pied, entre cour et jardin (między dziedzińcem a ogrodem), gloria promienista, iluzjonizm, impast, kwadratura, lambrekin, luminizm, maison de plaisance, maniera tenebrosa (tenebryzm), nurt dynamiczny w architekturze, ogród francuski, panneau, patos, porcelana, portret trumienny, repoussoir, rocaille, styl Ludwika XV, synteza sztuk (Gesamtkunstwerk), theatrum sacrum, vanitas;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką klasycyzmu: antykizacja, ogród angielski, palladianizm, styl empire, styl stanisławowski;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką europejską i polską XIX i początku XX w.: Arts and Crafts, autonomia barwna, barbizończycy, dagerotyp, drzeworyt japoński, dywizjonizm, dzieło totalne, efekt fini, eklektyzm, femme fatale, fin de siècle, groteska, kluazonizm, konstrukcja szkieletowa, korespondencja sztuk, marszand, neobarok, neogotyk, neorenesans, neoromanizm, orientalizm, panorama, plakat, plener, pointylizm, prefabrykat, protoekspresjonizm, realizm krytyczny, salon paryski, secesyjne formy zdobnicze, seryjność, szkoła chicagowska, szkoła monachijska, symbolizm, syntetyzm, synteza światła i koloru, szkło iryzujące, szkło warstwowe, żelbet;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką pierwszej połowy XX w.: a.r., abstrakcja geometryczna, antysztuka, automatyzm, autonomia dzieła sztuki, awangarda, biomorfizm, dekalkomania, frotaż, kapiści, manifest artystyczny, modernizm, modulor, oniryzm, plan libre, ruch symultaniczny, rzeźba kinetyczna, styl międzynarodowy w architekturze, subiektywizm, synteza formy, sztuka organiczna, ściana osłonowa, teoria czystej formy;"
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "stosuje terminy i pojęcia związane ze sztuką po II wojnie światowej: abakan, action painting, akcjonizm, art brut, arte povera, biennale, body art, brutalizm, camp, color field painting, combine painting, dekonstruktywizm, dach łupinowy, dripping, funkcjonalizm, high-tech, informel, malarstwo materii, multiplikacja, neoekspresjonizm, pastisz, prowokacja artystyczna, site-specific, sztuka feministyczna, sztuka partycypacyjna, sztuka postgaleryjna;"
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "rozpoznaje typy budowli sakralnych – cerkiew, kościół, meczet, synagoga – oraz elementy ich wyposażenia: ambona, Aron ha-Kodesz, chrzcielnica, ikonostas, menora, mihrab, ołtarz, stalle;"
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "wskazuje funkcje dzieł sztuki: sakralna, komemoratywna, reprezentacyjna, propagandowa, ekspresywna, sepulkralna, magiczna, obronna, dydaktyczna, użytkowa, estetyczna, ludyczna, społeczna, polityczna;"
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "identyfikuje rodzaje przedstawień i gatunki malarskie w sztuce figuratywnej: portret, w tym autoportret, portret psychologiczny, oficjalny, alegoryczny i zbiorowy; pejzaż, w tym wedutę, marinę, pejzaż ze sztafażem i kaprys; scenę rodzajową, fête galante; scenę religijną, mitologiczną, historyczną, batalistyczną i animalistyczną; nokturn; martwą naturę; akt; tronie;"
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "rozpoznaje techniki wykonania dzieł malarskich: enkaustykę, temperę, malarstwo olejne, pastel, malarstwo akwarelowe, akrylowe, gwasz, mozaikę, witraż, sgraffito, fresk, polichromię;"
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "wyjaśnia sposób tworzenia matrycy i jej wpływ na ekspresję dzieła graficznego w takich technikach jak: drzeworyt, linoryt, miedzioryt, akwaforta, akwatinta, litografia, sitodruk, monotypia;"
+        },
+        {
+          "code": "II.17",
+          "label": "17)",
+          "text": "rozpoznaje materiały, z których wykonane są rzeźby oraz wskazuje ich związek z formą i charakterem dzieła;"
+        },
+        {
+          "code": "II.18",
+          "label": "18)",
+          "text": "rozpoznaje dziedziny rzemiosła artystycznego: ceramikę, szkło artystyczne, złotnictwo, meblarstwo i tkactwo oraz wybrane techniki zdobnicze: emalię, intarsję i inkrustację;"
+        },
+        {
+          "code": "II.19",
+          "label": "19)",
+          "text": "rozpoznaje współczesne formy wypowiedzi artystycznej: kolaż, instalację, asamblaż, ambalaż, ready-made, fotomontaż, happening, performance, wideo, neon, tkaninę artystyczną;"
+        },
+        {
+          "code": "II.20",
+          "label": "20)",
+          "text": "rozpoznaje postaci oraz stworzenia z mitologii greckiej oraz z mitów i legend rzymskich na podstawie atrybutów i scen, w których występują;"
+        },
+        {
+          "code": "II.21",
+          "label": "21)",
+          "text": "określa motywy i tematy ikonograficzne związane z chrześcijańską sztuką sakralną: Dobry Pasterz, orantka, symbole Ewangelistów, Maiestas Domini, Deesis, Pantokrator, Eleusa, Hodegetria, Trójca Święta, Tron Łaski, Salvator Mundi, Piękna Madonna, Maesta, Immaculata, Sacra Conversazione, Pieta, Drzewo Jessego;"
+        },
+        {
+          "code": "II.22",
+          "label": "22)",
+          "text": "rozpoznaje tematy dzieł sztuki, zaczerpnięte z Biblii i apokryfów: Stworzenie Adama, Grzech pierworodny, Wygnanie z raju, Arka Noego, Wieża Babel, Dawid i Goliat, Judyta i Holofernes, Zuzanna i starcy, Zwiastowanie, Nawiedzenie św. Elżbiety, Boże Narodzenie, Pokłon pasterzy, Pokłon Trzech Króli, Ucieczka do Egiptu, Chrzest Chrystusa, Uczta w Kanie Galilejskiej, Przemienienie, Wjazd do Jerozolimy, Ostatnia Wieczerza, sceny pasyjne, Zmartwychwstanie, Wniebowstąpienie, Zesłanie Ducha Świętego, Zaśnięcie Marii, Wniebowzięcie Marii, Sąd Ostateczny, sceny apokaliptyczne;"
+        },
+        {
+          "code": "II.23",
+          "label": "23)",
+          "text": "rozpoznaje świętych chrześcijańskich i postaci biblijne na podstawie atrybutów i scen, w których występują."
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "stosuje w analizie dzieł sztuki i dyskusji pojęcia: intertekstualność, reinterpretacja, kopia."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Analiza i interpretacja dzieł sztuki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "analizuje plany budowli sakralnych, posługując się terminami: plan centralny, rotunda, oktagon, kwadrat, krzyż grecki; plan eliptyczny; plan podłużny, plan prostokątny, krzyż łaciński; przedsionek, nawa główna, nawa boczna, przęsło, transept, prezbiterium, absyda, obejście, wieniec kaplic, dziedziniec, atrium;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "analizuje bryły budowli, posługując się terminami: wieża, kaplica boczna, bazylika, pseudobazylika, hala, empora, krypta, arkada, filar, kolumna, kopuła, pendentyw, bęben (tambur) kopuły, latarnia, sygnaturka, strop, otwarta więźba dachowa, sklepienia kolebkowe, kolebkowe z lunetami, krzyżowe, krzyżowo-żebrowe, gwiaździste, sieciowe, kryształowe, palmowe, wachlarzowe;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "analizuje fasady i elewacje budowli, posługując się terminami: kondygnacja, oś, fasada wieżowa, szczyt, portyk, portal, ryzalit, przyczółek, tympanon, loggia, attyka, porządek spiętrzony, wielki porządek, boniowanie, rustyka, piano nobile, obramienia okien i drzwi, nisza, woluty, gzyms gierowany (powyłamywany), pilaster, półkolumna, lizena, kariatyda, atlant, herma, porte-fenêtre, przypora, łuk przyporowy;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "analizuje formę dzieł rzeźbiarskich z uwzględnieniem: materiału, bryły, kompozycji, faktury, relacji z otoczeniem oraz określa w rzeźbie jej typ: pełnoplastyczna, przyścienna, relief, architektoniczna;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "analizuje kompozycję dzieł malarskich, graficznych i rysunkowych: kształt pola obrazowego, osie i kierunki kompozycyjne, konstrukcję planów, symetrię i asymetrię, statykę i dynamikę, linię horyzontu, dominantę;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "określa sposób budowania iluzji głębi w dziele malarskim, graficznym i rysunkowym, w tym perspektywę kulisową, intuicyjną, linearną, żabią, z lotu ptaka, powietrzną, barwną i wielokierunkową;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "analizuje kolorystykę dzieł malarskich i graficznych, uwzględniając cechy barw: odcień, temperaturę, jasność i nasycenie (czystość), dominantę kolorystyczną, relacje między barwami (harmonię, kontrast walorowy i temperaturowy, akcent), występowanie wąskiej lub szerokiej gamy barwnej;"
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "analizuje fakturę dzieł malarskich, uwzględniając takie środki wyrazu, jak: impast, laserunek, technikę alla prima, widoczny dukt użytego narzędzia;"
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "analizuje sposób operowania światłem i modelunek światłocieniowy dzieł malarskich, graficznych i rysunkowych, uwzględniając kierunek padania, źródło i rodzaj światła, relacje światła i cienia, refleksy świetlne;"
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "analizuje w dziełach figuratywnych sposoby oddania rzeczywistości lub jej przekształcenia, w tym idealizację i deformację;"
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "wyjaśnia pojęcie abstrakcji oraz charakteryzuje jej typy;"
+        },
+        {
+          "code": "III.12",
+          "label": "12)",
+          "text": "wyjaśnia, jak ekspresja dzieł sztuki oraz przyjęta konwencja służą realizacji tematu lub innym celom artystycznym;"
+        },
+        {
+          "code": "III.13",
+          "label": "13)",
+          "text": "łączy analizowane dzieło z odpowiednim stylem, kierunkiem, środowiskiem artystycznym lub autorem na podstawie charakterystycznych środków wyrazu artystycznego;"
+        },
+        {
+          "code": "III.14",
+          "label": "14)",
+          "text": "interpretuje dzieła sztuki oraz zjawiska artystyczne z uwzględnieniem funkcji, treści i przekazu oraz właściwych dla tych dzieł i zjawisk kontekstów: historycznych, biograficznych, kulturowych, religijnych, filozoficznych, politycznych, literackich, estetycznych, społecznych;"
+        },
+        {
+          "code": "III.15",
+          "label": "15)",
+          "text": "wskazuje związki wybranych dzieł sztuki powstałych po II wojnie światowej z takimi zagadnieniami, jak postkolonializm, feminizm, zmiany klimatu, konsumpcjonizm i tożsamość;"
+        },
+        {
+          "code": "III.16",
+          "label": "16)",
+          "text": "analizuje dzieła sztuki pod względem ikonograficznym, w tym rozpoznaje temat i wskazuje jego źródło;"
+        },
+        {
+          "code": "III.17",
+          "label": "17)",
+          "text": "charakteryzuje cechy twórczości artystów: Poliklet, Fidiasz, Giotto, Wit Stwosz, Jan van Eyck, Hieronim Bosch, Filippo Brunelleschi, Masaccio, Sandro Botticelli, Piero della Francesca, Leonardo da Vinci, Michał Anioł, Rafael, Andrea Palladio, Tycjan, Albrecht Dürer, Pieter Bruegel Starszy, El Greco, Gianlorenzo Bernini, Francesco Borromini, Caravaggio, Artemisia Gentileschi, Diego Rodríguez de Silva y Velázquez, Georges de La Tour, Nicolas Poussin, Claude Lorrain, Pieter Paul Rubens, Rembrandt Harmensz van Rijn, Johannes Vermeer van Delft, Antoine Watteau, Antonio Canova, Bertel Thorvaldsen, Jacques-Louis David, Jean-Auguste-Dominique Ingres, Marcello Bacciarelli, Bernardo Bellotto, Francisco Goya, Eugène Delacroix, Caspar David Friedrich, William Turner, Gustave Courbet, Aleksander Gierymski, Józef Chełmoński, Jan Matejko, Henryk Siemiradzki, Édouard Manet, Claude Monet, Edgar Degas, Georges Seurat, Paul Cézanne, Vincent van Gogh, Henri de Toulouse-Lautrec, Paul Gauguin, Edvard Munch, Auguste Rodin, Gustav Klimt, Alfons Mucha, Antonio Gaudí, Xawery Dunikowski, Leon Wyczółkowski, Stanisław Wyspiański, Jacek Malczewski, Olga Boznańska, Henri Matisse, Wassily Kandinsky, Pablo Picasso, Marcel Duchamp, Piet Mondrian, Giorgio de Chirico, René Magritte, Salvador Dalí, Frida Kahlo, Marc Chagall, Amedeo Modigliani, Constantin Brâncuși, Henry Moore, Stanisław Ignacy Witkiewicz, Władysław Strzemiński, Ludwig Mies van der Rohe, Le Corbusier, Jackson Pollock, Mark Rothko, Andy Warhol, Roy Lichtenstein, Francis Bacon, Andrzej Wróblewski, Tadeusz Kantor, Jerzy Nowosielski, Magdalena Abakanowicz, Alina Szapocznikow, Władysław Hasior;"
+        },
+        {
+          "code": "III.18",
+          "label": "18)",
+          "text": "analizuje porównawczo dzieła sztuki;"
+        },
+        {
+          "code": "III.19",
+          "label": "19)",
+          "text": "porównuje dzieła powstałe w różnych fazach twórczości Michała Anioła, Tycjana, Rembrandta, Vincenta van Gogha, Pabla Picassa;"
+        },
+        {
+          "code": "III.20",
+          "label": "20)",
+          "text": "porównuje dzieła sztuki powstałe w zbliżonym czasie, a jednocześnie reprezentujące różne nurty lub środowiska artystyczne;"
+        },
+        {
+          "code": "III.21",
+          "label": "21)",
+          "text": "porównuje style i kierunki oraz ich wzajemne oddziaływania, uwzględniając źródła inspiracji, wpływ wydarzeń historycznych i kulturalnych oraz estetyki na cechy tych stylów;"
+        },
+        {
+          "code": "III.22",
+          "label": "22)",
+          "text": "analizuje wybrane dzieło sztuki lokalnej."
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "wykorzystuje w analizie dzieła wiedzę z innych dyscyplin (np. neuroestetyki, psychologii, fizyki, antropologii kulturowej, teorii mediów);"
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "wskazuje inspiracje historią sztuki w filmach, teledyskach, grach, reklamach, literaturze;"
+            },
+            {
+              "code": "III.G1.3",
+              "label": "3)",
+              "text": "analizuje wzajemne wpływy sztuki Zachodu i kultur pozaeuropejskich;"
+            },
+            {
+              "code": "III.G1.4",
+              "label": "4)",
+              "text": "omawia proces powstawania dzieł wybranego artysty, opierając się na jego szkicach, zapiskach i życiorysie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Tworzenie i odbiór wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "formułuje krytyczne ustne i pisemne wypowiedzi argumentacyjne na temat sztuki z uwzględnieniem analizy formalnej, interpretacji treści oraz różnych kontekstów;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wykorzystuje wiarygodne źródła informacji do tworzenia wypowiedzi o sztuce dawnej i współczesnej, stosując poprawną terminologię z zakresu historii i teorii sztuki oraz dbając o logiczną organizację i komunikatywność wywodu;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "czyta ze zrozumieniem teksty źródłowe oraz różnorodne publikacje o sztuce i wykorzystuje je do formułowania własnych wypowiedzi;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "dyskutuje o sztuce z wykorzystaniem informacji obecnych w przestrzeni publicznej, medialnej i cyfrowej, dokonując selekcji źródeł oraz oceniając ich wiarygodność;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "omawia współczesne praktyki artystyczne w przestrzeni publicznej z uwzględnieniem kontekstu upubliczniania, zjawiska instytucjonalizacji i funkcjonowania na rynku sztuki;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "wykorzystuje narzędzia cyfrowe do opracowywania i prezentowania informacji o sztuce, z poszanowaniem zasad prawa autorskiego i oznaczaniem źródeł;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "identyfikuje cechy sztuki nowych mediów, takie jak interaktywność, hipertekstowość, intermedialność, digitalność."
+        },
+        {
+          "code": "IV.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "IV.G1.1",
+              "label": "1)",
+              "text": "analizuje różne interpretacje dzieła sztuki, uwzględniając ich wieloznaczność, uwarunkowania epoki oraz historię recepcji;"
+            },
+            {
+              "code": "IV.G1.2",
+              "label": "2)",
+              "text": "porównuje wypowiedzi o sztuce, rozpoznając różnice w metodzie interpretacji oraz sposobie argumentowania;"
+            },
+            {
+              "code": "IV.G1.3",
+              "label": "3)",
+              "text": "przedstawia możliwe społeczne i polityczne skutki cenzury w sztuce oraz komercjalizacji dóbr kultury."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z historii sztuki uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń realizuje co najmniej jedno doświadczenie edukacyjne spośród wymienionych poniżej. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "bezpośrednio doświadcza sztuki (np. w muzeum, galerii sztuki, pracowni, przestrzeni publicznej) i indywidualnie lub w grupie przygotowuje wypowiedź o wybranym dziele sztuki;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "odwiedza wystawę sztuki, zapoznaje się z jej koncepcją kuratorską i formułuje o niej opinię;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "przygotowuje pytania na spotkanie z osobami tworzącymi środowisko artystyczne (np. artystami, kuratorami lub historykami sztuki) oraz w rozmowie z nimi poznaje specyfikę praktyki artystycznej, organizacji wystaw i pracy w muzeum, galerii lub na rynku sztuki;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "indywidualnie lub w grupie projektuje koncepcję wystawy wokół wybranego, opracowanego przez siebie problemu;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "w grupie projektuje działanie artystyczne inspirowane współczesnymi formami wypowiedzi artystycznej;"
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "w grupie tworzy program kulturalny (np. podcast, nagranie wideo, słuchowisko) na wybrany przez siebie temat z zakresu sztuki;"
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "indywidualnie wykonuje fotografię lub serię fotografii inspirowanych dziełami sztuki lub twórczością wybranego artysty;"
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "projektuje trasę wycieczki tematycznej z zakresu sztuki;"
+        },
+        {
+          "code": "S1.9",
+          "label": "9.",
+          "text": "w grupie tworzy multimedialną mapę street artu w najbliższej okolicy."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Wykaz dzieł obowiązkowych"
+        },
+        {
+          "code": "S1.G2",
+          "label": null,
+          "text": "W trakcie realizacji podstawy programowej uczeń zapoznaje się z następującymi dziełami:",
+          "items": [
+            {
+              "code": "S1.G2.1",
+              "label": "1)",
+              "text": "malowidła naścienne w jaskini Lascaux;"
+            },
+            {
+              "code": "S1.G2.2",
+              "label": "2)",
+              "text": "„Wenus” z Willendorfu;"
+            },
+            {
+              "code": "S1.G2.3",
+              "label": "3)",
+              "text": "kromlech w Stonehenge;"
+            },
+            {
+              "code": "S1.G2.4",
+              "label": "4)",
+              "text": "Sztandar z Ur;"
+            },
+            {
+              "code": "S1.G2.5",
+              "label": "5)",
+              "text": "Zikkurat w Ur;"
+            },
+            {
+              "code": "S1.G2.6",
+              "label": "6)",
+              "text": "reliefy ze zranioną lwicą i z polowaniem na lwy z pałacu Aszurbanipala w Niniwie;"
+            },
+            {
+              "code": "S1.G2.7",
+              "label": "7)",
+              "text": "Brama bogini Isztar;"
+            },
+            {
+              "code": "S1.G2.8",
+              "label": "8)",
+              "text": "piramida schodkowa w Sakkarze;"
+            },
+            {
+              "code": "S1.G2.9",
+              "label": "9)",
+              "text": "piramidy w Gizie;"
+            },
+            {
+              "code": "S1.G2.10",
+              "label": "10)",
+              "text": "świątynie egipskie (w tym Amona w Luksorze);"
+            },
+            {
+              "code": "S1.G2.11",
+              "label": "11)",
+              "text": "Paleta Narmera;"
+            },
+            {
+              "code": "S1.G2.12",
+              "label": "12)",
+              "text": "rzeźby faraonów, w tym Triada Mykerinosa;"
+            },
+            {
+              "code": "S1.G2.13",
+              "label": "13)",
+              "text": "skryba z Sakkary;"
+            },
+            {
+              "code": "S1.G2.14",
+              "label": "14)",
+              "text": "Wielki Sfinks w Gizie;"
+            },
+            {
+              "code": "S1.G2.15",
+              "label": "15)",
+              "text": "Popiersie Nefretete;"
+            },
+            {
+              "code": "S1.G2.16",
+              "label": "16)",
+              "text": "Ołtarz Echnatona;"
+            },
+            {
+              "code": "S1.G2.17",
+              "label": "17)",
+              "text": "malowidła z grobowców egipskich, w tym z grobowca Nebamona w Tebach;"
+            },
+            {
+              "code": "S1.G2.18",
+              "label": "18)",
+              "text": "pałac w Knossos wraz z dekoracją malarską;"
+            },
+            {
+              "code": "S1.G2.19",
+              "label": "19)",
+              "text": "Brama lwic w Mykenach;"
+            },
+            {
+              "code": "S1.G2.20",
+              "label": "20)",
+              "text": "złota maska grobowa, tzw. Maska Agamemnona;"
+            },
+            {
+              "code": "S1.G2.21",
+              "label": "21)",
+              "text": "Partenon (bryła, wnętrze, plan) wraz z dekoracją rzeźbiarską;"
+            },
+            {
+              "code": "S1.G2.22",
+              "label": "22)",
+              "text": "Erechtejon (bryła);"
+            },
+            {
+              "code": "S1.G2.23",
+              "label": "23)",
+              "text": "świątynia Nike Apteros;"
+            },
+            {
+              "code": "S1.G2.24",
+              "label": "24)",
+              "text": "teatr w Epidauros (widok, plan);"
+            },
+            {
+              "code": "S1.G2.25",
+              "label": "25)",
+              "text": "wybrane przedstawienia kurosów i kor;"
+            },
+            {
+              "code": "S1.G2.26",
+              "label": "26)",
+              "text": "Woźnica z Delf;"
+            },
+            {
+              "code": "S1.G2.27",
+              "label": "27)",
+              "text": "Poliklet, rzeźby, w tym Doryforos (kopia rzymska);"
+            },
+            {
+              "code": "S1.G2.28",
+              "label": "28)",
+              "text": "Myron, Dyskobol (kopia rzymska);"
+            },
+            {
+              "code": "S1.G2.29",
+              "label": "29)",
+              "text": "Atena z Warwakionu (kopia rzymska Ateny Partenos Fidiasza);"
+            },
+            {
+              "code": "S1.G2.30",
+              "label": "30)",
+              "text": "Nike rozwiązująca sandał;"
+            },
+            {
+              "code": "S1.G2.31",
+              "label": "31)",
+              "text": "Praksyteles, rzeźby, w tym Apollo zabijający jaszczurkę i Afrodyta z Knidos (kopie rzymskie);"
+            },
+            {
+              "code": "S1.G2.32",
+              "label": "32)",
+              "text": "Lizyp, Herakles Farnezyjski;"
+            },
+            {
+              "code": "S1.G2.33",
+              "label": "33)",
+              "text": "Leochares, Apollo Belwederski (kopia rzymska);"
+            },
+            {
+              "code": "S1.G2.34",
+              "label": "34)",
+              "text": "Afrodyta z Melos;"
+            },
+            {
+              "code": "S1.G2.35",
+              "label": "35)",
+              "text": "Nike z Samotraki;"
+            },
+            {
+              "code": "S1.G2.36",
+              "label": "36)",
+              "text": "Grupa Laokoona;"
+            },
+            {
+              "code": "S1.G2.37",
+              "label": "37)",
+              "text": "Ołtarz Pergamoński;"
+            },
+            {
+              "code": "S1.G2.38",
+              "label": "38)",
+              "text": "Umierający Gal;"
+            },
+            {
+              "code": "S1.G2.39",
+              "label": "39)",
+              "text": "wazy greckie reprezentujące różne typy naczyń, w tym amfora i krater, i różne style, w tym czarnofigurowa amfora Eksekiasa z Achillesem i Ajaksem grającymi w kości;"
+            },
+            {
+              "code": "S1.G2.40",
+              "label": "40)",
+              "text": "sarkofag małżonków z Caere;"
+            },
+            {
+              "code": "S1.G2.41",
+              "label": "41)",
+              "text": "Panteon (bryła, fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.42",
+              "label": "42)",
+              "text": "świątynia Westy w Tivoli (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.43",
+              "label": "43)",
+              "text": "Forum Romanum z ruinami bazyliki Maksencjusza;"
+            },
+            {
+              "code": "S1.G2.44",
+              "label": "44)",
+              "text": "Mauzoleum Hadriana (bryła);"
+            },
+            {
+              "code": "S1.G2.45",
+              "label": "45)",
+              "text": "Koloseum w Rzymie (bryła);"
+            },
+            {
+              "code": "S1.G2.46",
+              "label": "46)",
+              "text": "akwedukt Pont-du-Gard w Nîmes;"
+            },
+            {
+              "code": "S1.G2.47",
+              "label": "47)",
+              "text": "Ołtarz Pokoju (Ara Pacis) w Rzymie (bryła, dekoracja);"
+            },
+            {
+              "code": "S1.G2.48",
+              "label": "48)",
+              "text": "wybrany dom rzymski (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.49",
+              "label": "49)",
+              "text": "łuki triumfalne, w tym Łuk Tytusa;"
+            },
+            {
+              "code": "S1.G2.50",
+              "label": "50)",
+              "text": "Kolumna Trajana;"
+            },
+            {
+              "code": "S1.G2.51",
+              "label": "51)",
+              "text": "Togatus Barberini (Rzymianin z wizerunkami przodków);"
+            },
+            {
+              "code": "S1.G2.52",
+              "label": "52)",
+              "text": "Oktawian August z Prima Porta;"
+            },
+            {
+              "code": "S1.G2.53",
+              "label": "53)",
+              "text": "pomnik konny Marka Aureliusza;"
+            },
+            {
+              "code": "S1.G2.54",
+              "label": "54)",
+              "text": "freski pompejańskie z Willi Misteriów i Domu Wettiuszy oraz Flora z willi w Stabiach;"
+            },
+            {
+              "code": "S1.G2.55",
+              "label": "55)",
+              "text": "wybrane portrety mumiowe z Fajum;"
+            },
+            {
+              "code": "S1.G2.56",
+              "label": "56)",
+              "text": "malowidła z katakumb, w tym Dobry Pasterz z katakumb Pryscylli w Rzymie;"
+            },
+            {
+              "code": "S1.G2.57",
+              "label": "57)",
+              "text": "rekonstrukcja bazyliki św. Piotra w Rzymie z IV w.;"
+            },
+            {
+              "code": "S1.G2.58",
+              "label": "58)",
+              "text": "Mauzoleum Galli Placydii w Rawennie (bryła, plan) wraz z wystrojem mozaikowym;"
+            },
+            {
+              "code": "S1.G2.59",
+              "label": "59)",
+              "text": "rzeźba Chrystusa Dobrego Pasterza z Muzeów Watykańskich;"
+            },
+            {
+              "code": "S1.G2.60",
+              "label": "60)",
+              "text": "San Vitale w Rawennie (bryła, wnętrze, plan) wraz z wystrojem mozaikowym, w tym Pochody Teodory i Justyniana;"
+            },
+            {
+              "code": "S1.G2.61",
+              "label": "61)",
+              "text": "Hagia Sophia w Stambule (bryła, wnętrze, plan) wraz z wystrojem mozaikowym, w tym Deesis;"
+            },
+            {
+              "code": "S1.G2.62",
+              "label": "62)",
+              "text": "San Marco w Wenecji (bryła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.63",
+              "label": "63)",
+              "text": "wybrane ikony, w tym ikona Chrystusa Pantokratora z Synaju z VI w., ikona Matki Boskiej Włodzimierskiej, ikona Trójcy Świętej Andrieja Rublowa;"
+            },
+            {
+              "code": "S1.G2.64",
+              "label": "64)",
+              "text": "przykładowe mozaiki, w tym dowolne przedstawienie Pantokratora;"
+            },
+            {
+              "code": "S1.G2.65",
+              "label": "65)",
+              "text": "wybrana cerkiew ruska lub pobizantyńska z ikonostasem (bryła, wnętrze);"
+            },
+            {
+              "code": "S1.G2.66",
+              "label": "66)",
+              "text": "Ewangeliarz z Kells;"
+            },
+            {
+              "code": "S1.G2.67",
+              "label": "67)",
+              "text": "kaplica w Akwizgranie (wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.68",
+              "label": "68)",
+              "text": "posążek konny Karola Wielkiego;"
+            },
+            {
+              "code": "S1.G2.69",
+              "label": "69)",
+              "text": "Ewangeliarz Ebbona, miniatury z Ewangelistami;"
+            },
+            {
+              "code": "S1.G2.70",
+              "label": "70)",
+              "text": "kościół św. Michała w Hildesheim (bryła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.71",
+              "label": "71)",
+              "text": "drzwi z katedry w Hildesheim;"
+            },
+            {
+              "code": "S1.G2.72",
+              "label": "72)",
+              "text": "wybrany plan kościoła pielgrzymkowego;"
+            },
+            {
+              "code": "S1.G2.73",
+              "label": "73)",
+              "text": "plan i rekonstrukcja kościoła opackiego Cluny III;"
+            },
+            {
+              "code": "S1.G2.74",
+              "label": "74)",
+              "text": "wybrany kościół i opactwo cystersów (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.75",
+              "label": "75)",
+              "text": "Notre-Dame-la-Grande w Poitiers (fasada);"
+            },
+            {
+              "code": "S1.G2.76",
+              "label": "76)",
+              "text": "zespół katedralny w Pizie, w tym fasada i bryła katedry;"
+            },
+            {
+              "code": "S1.G2.77",
+              "label": "77)",
+              "text": "opactwo Maria Laach w Eifel (bryła);"
+            },
+            {
+              "code": "S1.G2.78",
+              "label": "78)",
+              "text": "wybrane portale romańskie we Francji, w tym portale w Autun i Moissac;"
+            },
+            {
+              "code": "S1.G2.79",
+              "label": "79)",
+              "text": "fresk ukazujący Pantokratora z kościoła San Clemente w Tahull;"
+            },
+            {
+              "code": "S1.G2.80",
+              "label": "80)",
+              "text": "tkanina z Bayeux;"
+            },
+            {
+              "code": "S1.G2.81",
+              "label": "81)",
+              "text": "krypta św. Leonarda pod katedrą na Wawelu;"
+            },
+            {
+              "code": "S1.G2.82",
+              "label": "82)",
+              "text": "kościół św. Andrzeja w Krakowie (bryła);"
+            },
+            {
+              "code": "S1.G2.83",
+              "label": "83)",
+              "text": "kolegiata w Tumie pod Łęczycą (bryła, wnętrze, plan) wraz z dekoracją rzeźbiarską;"
+            },
+            {
+              "code": "S1.G2.84",
+              "label": "84)",
+              "text": "rotunda św. Prokopa w Strzelnie (bryła);"
+            },
+            {
+              "code": "S1.G2.85",
+              "label": "85)",
+              "text": "kolumny w Strzelnie z postaciami alegorycznymi;"
+            },
+            {
+              "code": "S1.G2.86",
+              "label": "86)",
+              "text": "Drzwi Gnieźnieńskie;"
+            },
+            {
+              "code": "S1.G2.87",
+              "label": "87)",
+              "text": "prezbiterium i ambit kościoła Saint-Denis;"
+            },
+            {
+              "code": "S1.G2.88",
+              "label": "88)",
+              "text": "katedra Notre-Dame w Paryżu (bryła, fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.89",
+              "label": "89)",
+              "text": "katedra w Chartres (bryła, fasada, wnętrze, plan) wraz z rzeźbami portalowymi i witrażami;"
+            },
+            {
+              "code": "S1.G2.90",
+              "label": "90)",
+              "text": "katedra w Reims (fasada) wraz z rzeźbami portalowymi;"
+            },
+            {
+              "code": "S1.G2.91",
+              "label": "91)",
+              "text": "Sainte-Chapelle (bryła, wnętrze) wraz z witrażami;"
+            },
+            {
+              "code": "S1.G2.92",
+              "label": "92)",
+              "text": "katedra w Salisbury (bryła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.93",
+              "label": "93)",
+              "text": "katedra w Wells (fasada, wnętrze);"
+            },
+            {
+              "code": "S1.G2.94",
+              "label": "94)",
+              "text": "Opactwo Westminsterskie w Londynie (bryła, plan) wraz z kaplicą Henryka VII (wnętrze);"
+            },
+            {
+              "code": "S1.G2.95",
+              "label": "95)",
+              "text": "kaplica King’s College w Cambridge (wnętrze);"
+            },
+            {
+              "code": "S1.G2.96",
+              "label": "96)",
+              "text": "Palazzo Vecchio we Florencji (fasada);"
+            },
+            {
+              "code": "S1.G2.97",
+              "label": "97)",
+              "text": "katedra w Sienie (bryła, fasada, wnętrze);"
+            },
+            {
+              "code": "S1.G2.98",
+              "label": "98)",
+              "text": "katedra w Mediolanie (bryła, fasada);"
+            },
+            {
+              "code": "S1.G2.99",
+              "label": "99)",
+              "text": "Pałac Dożów w Wenecji (bryła);"
+            },
+            {
+              "code": "S1.G2.G1",
+              "label": null,
+              "text": "100) prezbiterium katedry św. Wita w Pradze (wnętrze);"
+            },
+            {
+              "code": "S1.G2.G2",
+              "label": null,
+              "text": "101) katedra w Kolonii (bryła);"
+            },
+            {
+              "code": "S1.G2.G3",
+              "label": null,
+              "text": "102) Duccio, Maesta;"
+            },
+            {
+              "code": "S1.G2.G4",
+              "label": null,
+              "text": "103) Simone Martini, Złote Zwiastowanie;"
+            },
+            {
+              "code": "S1.G2.G5",
+              "label": null,
+              "text": "104) Giotto, malarstwo, w tym wybrane freski z Kaplicy Scrovegnich w Padwie i przypisywane mu Kazanie do ptaków z kościoła w Asyżu;"
+            },
+            {
+              "code": "S1.G2.G6",
+              "label": null,
+              "text": "105) wybrane miniatury braci Limburg z Bardzo Bogatych Godzinek księcia de Berry;"
+            },
+            {
+              "code": "S1.G2.G7",
+              "label": null,
+              "text": "106) Dyptyk z Wilton House;"
+            },
+            {
+              "code": "S1.G2.G8",
+              "label": null,
+              "text": "107) Jan van Eyck, malarstwo, w tym Ołtarz Gandawski, Zaślubiny Arnolfinich, Madonna Kanclerza Rolin;"
+            },
+            {
+              "code": "S1.G2.G9",
+              "label": null,
+              "text": "108) Rogier van der Weyden, Zdjęcie z krzyża; 109) Hans Memling, Sąd Ostateczny;"
+            },
+            {
+              "code": "S1.G2.G10",
+              "label": null,
+              "text": "110) Hieronim Bosch, malarstwo, w tym Ogród rozkoszy ziemskich;"
+            },
+            {
+              "code": "S1.G2.G11",
+              "label": null,
+              "text": "111) Pieta z Awinionu;"
+            },
+            {
+              "code": "S1.G2.G12",
+              "label": null,
+              "text": "112) Martin Schongauer, Madonna w krzewie różanym;"
+            },
+            {
+              "code": "S1.G2.G13",
+              "label": null,
+              "text": "113) Matthias Grünewald, Ukrzyżowanie z Ołtarza z Isenheim;"
+            },
+            {
+              "code": "S1.G2.G14",
+              "label": null,
+              "text": "114) katedra we Wrocławiu (bryła);"
+            },
+            {
+              "code": "S1.G2.G15",
+              "label": null,
+              "text": "115) katedra na Wawelu w Krakowie (bryła, fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G16",
+              "label": null,
+              "text": "116) Kościół Mariacki w Krakowie (bryła, fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G17",
+              "label": null,
+              "text": "117) katedra w Gnieźnie (bryła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G18",
+              "label": null,
+              "text": "118) Kościół Mariacki w Gdańsku (bryła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G19",
+              "label": null,
+              "text": "119) ratusz we Wrocławiu (elewacja wschodnia);"
+            },
+            {
+              "code": "S1.G2.G20",
+              "label": null,
+              "text": "120) Toruń jako przykład miasta gotyckiego (układ urbanistyczny);"
+            },
+            {
+              "code": "S1.G2.G21",
+              "label": null,
+              "text": "121) zamek krzyżacki w Malborku (bryła);"
+            },
+            {
+              "code": "S1.G2.G22",
+              "label": null,
+              "text": "122) Pieta z Lubiąża;"
+            },
+            {
+              "code": "S1.G2.G23",
+              "label": null,
+              "text": "123) Krucyfiks mistyczny z kościoła Bożego Ciała we Wrocławiu;"
+            },
+            {
+              "code": "S1.G2.G24",
+              "label": null,
+              "text": "124) Piękna Madonna z Wrocławia;"
+            },
+            {
+              "code": "S1.G2.G25",
+              "label": null,
+              "text": "125) Madonna z Krużlowej;"
+            },
+            {
+              "code": "S1.G2.G26",
+              "label": null,
+              "text": "126) Wit Stwosz, twórczość, w tym Ołtarz Mariacki, Krucyfiks z Kościoła Mariackiego, nagrobek Kazimierza Jagiellończyka, epitafium Kallimacha;"
+            },
+            {
+              "code": "S1.G2.G27",
+              "label": null,
+              "text": "127) Poliptyk Grudziądzki;"
+            },
+            {
+              "code": "S1.G2.G28",
+              "label": null,
+              "text": "128) Opłakiwanie z Chomranic;"
+            },
+            {
+              "code": "S1.G2.G29",
+              "label": null,
+              "text": "129) Filippo Brunelleschi, architektura, w tym kopuła katedry we Florencji, Szpital Niewiniątek (fasada) we Florencji, kościół San Lorenzo we Florencji (wnętrze), kaplica Pazzich przy kościele Santa Croce we Florencji (fasada, wnętrze);"
+            },
+            {
+              "code": "S1.G2.G30",
+              "label": null,
+              "text": "130) Michelozzo di Bartolommeo, Palazzo Medici Riccardi we Florencji (bryła, dziedziniec); 131) Leon Battista Alberti, fasada kościoła Santa Maria Novella we Florencji, fasada kościoła Sant’Andrea w Mantui;"
+            },
+            {
+              "code": "S1.G2.G31",
+              "label": null,
+              "text": "132) Donato Bramante, Tempietto przy San Pietro in Montorio (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.G32",
+              "label": null,
+              "text": "133) Michał Anioł, twórczość, w tym plan i kopuła bazyliki św. Piotra w Watykanie, westybul Biblioteki Laurenziana we Florencji, plac Kapitoliński, Pieta watykańska, Dawid, Mojżesz, nagrobki Lorenza i Giuliana de Medici, Pieta Rondanini, Święta Rodzina z Janem Chrzcicielem (Tondo Doni), freski w Kaplicy Sykstyńskiej, w tym Stworzenie Adama, Grzech pierworodny i Wygnanie z raju, Sąd Ostateczny;"
+            },
+            {
+              "code": "S1.G2.G33",
+              "label": null,
+              "text": "134) Andrea Palladio, architektura, w tym Villa Rotonda w Vicenzie (bryła, fasada, plan), kościół Il Redentore w Wenecji (fasada, plan), Teatro Olimpico w Vicenzie (wnętrze);"
+            },
+            {
+              "code": "S1.G2.G34",
+              "label": null,
+              "text": "135) Lorenzo Ghiberti, Ofiarowanie Izaaka, Wrota Raju (Porta del Paradiso);"
+            },
+            {
+              "code": "S1.G2.G35",
+              "label": null,
+              "text": "136) Donatello, Dawid, pomnik konny kondotiera Gattamelaty w Padwie;"
+            },
+            {
+              "code": "S1.G2.G36",
+              "label": null,
+              "text": "137) Andrea del Verrocchio, Dawid, pomnik konny kondotiera Colleoniego w Wenecji;"
+            },
+            {
+              "code": "S1.G2.G37",
+              "label": null,
+              "text": "138) Masaccio, Tron Łaski (fresk w kościele Santa Maria Novella we Florencji), Grosz czynszowy i Wygnanie z raju – freski z kaplicy Brancaccich w kościele Santa Maria del Carmine we Florencji;"
+            },
+            {
+              "code": "S1.G2.G38",
+              "label": null,
+              "text": "139) Fra Angelico, Zwiastowanie (fresk w klasztorze San Marco we Florencji);"
+            },
+            {
+              "code": "S1.G2.G39",
+              "label": null,
+              "text": "140) Paolo Uccello, Bitwa pod San Romano, Święty Jerzy, księżniczka i smok;"
+            },
+            {
+              "code": "S1.G2.G40",
+              "label": null,
+              "text": "141) Sandro Botticelli, malarstwo, w tym Narodziny Wenus, Primavera, Wenus i Mars, Madonna z Dzieciątkiem, św. Janem i aniołem z Muzeum Narodowego w Warszawie;"
+            },
+            {
+              "code": "S1.G2.G41",
+              "label": null,
+              "text": "142) Domenico Ghirlandaio, Narodziny Marii (fresk w kościele Santa Maria Novella we Florencji), Pokłon pasterzy, Stary mężczyzna z wnukiem;"
+            },
+            {
+              "code": "S1.G2.G42",
+              "label": null,
+              "text": "143) Andrea Mantegna, oculus sklepienia w Camera degli Sposi w Pałacu Książęcym w Mantui, Święty Sebastian, Chrystus w grobie;"
+            },
+            {
+              "code": "S1.G2.G43",
+              "label": null,
+              "text": "144) Piero della Francesca, Chrzest Chrystusa, Biczowanie Chrystusa, Zmartwychwstanie (fresk w Muzeum Miejskim w Sansepolcro), Madonna z Dzieciątkiem w otoczeniu świętych, Portrety Federica da Montefeltro i Battisty Sforzy;"
+            },
+            {
+              "code": "S1.G2.G44",
+              "label": null,
+              "text": "145) Andrea del Verrocchio, Chrzest Chrystusa; 146) Pietro Perugino, Przekazanie kluczy św. Piotrowi, fresk w Kaplicy Sykstyńskiej;"
+            },
+            {
+              "code": "S1.G2.G45",
+              "label": null,
+              "text": "147) Leonardo da Vinci, twórczość, w tym Człowiek witruwiański, Zwiastowanie, Madonna w grocie skalnej – wersja z Luwru, Dama z gronostajem, Ostatnia Wieczerza, Mona Lisa, Święta Anna Samotrzecia;"
+            },
+            {
+              "code": "S1.G2.G46",
+              "label": null,
+              "text": "148) Rafael Santi, malarstwo, w tym Zaślubiny Marii, Madonna ze szczygłem, freski, w tym Szkoła Ateńska w Pałacu Apostolskim w Watykanie, Portret Juliusza II z National Gallery w Londynie, Madonna Sykstyńska, Madonna della sedia, Przemienienie Pańskie;"
+            },
+            {
+              "code": "S1.G2.G47",
+              "label": null,
+              "text": "149) Giovanni Bellini, Madonna z Dzieciątkiem i świętymi (Sacra Conversazione) z kościoła św. Zachariasza w Wenecji;"
+            },
+            {
+              "code": "S1.G2.G48",
+              "label": null,
+              "text": "150) Giorgione, Burza, Śpiąca Wenus;"
+            },
+            {
+              "code": "S1.G2.G49",
+              "label": null,
+              "text": "151) Giorgione lub Tycjan, Koncert wiejski;"
+            },
+            {
+              "code": "S1.G2.G50",
+              "label": null,
+              "text": "152) Tycjan, malarstwo, w tym Miłość niebiańska i ziemska, Assunta, Wenus z Urbino;"
+            },
+            {
+              "code": "S1.G2.G51",
+              "label": null,
+              "text": "153) Karol V po bitwie pod Mühlebergiem, Pieta;"
+            },
+            {
+              "code": "S1.G2.G52",
+              "label": null,
+              "text": "154) Paolo Veronese, Uczta w domu Lewiego, Gody w Kanie Galilejskiej;"
+            },
+            {
+              "code": "S1.G2.G53",
+              "label": null,
+              "text": "155) Jacopo Tintoretto, Przeniesienie ciała św. Marka, Ostatnia Wieczerza w kościele San Giorgio Maggiore w Wenecji;"
+            },
+            {
+              "code": "S1.G2.G54",
+              "label": null,
+              "text": "156) Sofonisba Anguissola, Gra w szachy;"
+            },
+            {
+              "code": "S1.G2.G55",
+              "label": null,
+              "text": "157) Giovanni da Bologna, Porwanie Sabinek, Merkury;"
+            },
+            {
+              "code": "S1.G2.G56",
+              "label": null,
+              "text": "158) Benvenuto Cellini, Perseusz z głową Meduzy, Solniczka Franciszka I;"
+            },
+            {
+              "code": "S1.G2.G57",
+              "label": null,
+              "text": "159) Parmigianino, Madonna z długą szyją, Autoportret w wypukłym zwierciadle;"
+            },
+            {
+              "code": "S1.G2.G58",
+              "label": null,
+              "text": "160) Pontormo, Nawiedzenie, Zdjęcie z krzyża;"
+            },
+            {
+              "code": "S1.G2.G59",
+              "label": null,
+              "text": "161) Agnolo Bronzino, Alegoria czasu i miłości (Alegoria z Wenus i Kupidynem), wybrany portret;"
+            },
+            {
+              "code": "S1.G2.G60",
+              "label": null,
+              "text": "162) zamek w Chambord (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.G61",
+              "label": null,
+              "text": "163) Albrecht Dürer, malarstwo i grafika, w tym Czterej jeźdźcy Apokalipsy, Melancholia, Adam i Ewa (wersja malarska i graficzna), Autoportret w szubie, Czterej święci, Święto różańcowe, Zając; 164) Pieter Bruegel Starszy, malarstwo, w tym Przysłowia niderlandzkie, Wesele chłopskie, Myśliwi na śniegu, Walka karnawału z postem, Upadek Ikara;"
+            },
+            {
+              "code": "S1.G2.G62",
+              "label": null,
+              "text": "165) Hans Holbein Młodszy, Ambasadorowie;"
+            },
+            {
+              "code": "S1.G2.G63",
+              "label": null,
+              "text": "166) Lucas Cranach Starszy, Adam i Ewa z Muzeum Narodowego w Warszawie, Madonna pod jodłami z Muzeum Archidiecezjalnego we Wrocławiu;"
+            },
+            {
+              "code": "S1.G2.G64",
+              "label": null,
+              "text": "167) El Greco, malarstwo, w tym Laokoon, Pogrzeb hrabiego Orgaza, Widok Toledo, św. Franciszek z Muzeum Diecezjalnego w Siedlcach;"
+            },
+            {
+              "code": "S1.G2.G65",
+              "label": null,
+              "text": "168) Giuseppe Arcimboldo, Portret Rudolfa II jako Wertumnusa;"
+            },
+            {
+              "code": "S1.G2.G66",
+              "label": null,
+              "text": "169) Franciszek Florentczyk, Bartolomeo Berrecci, renesansowa przebudowa zamku na Wawelu (bryła, plan, wnętrze Sali Poselskiej);"
+            },
+            {
+              "code": "S1.G2.G67",
+              "label": null,
+              "text": "170) Bartolomeo Berrecci, Kaplica Zygmuntowska przy katedrze wawelskiej (bryła, wnętrze, nagrobki Jagiellonów);"
+            },
+            {
+              "code": "S1.G2.G68",
+              "label": null,
+              "text": "171) Santi Gucci, nagrobek Stefana Batorego;"
+            },
+            {
+              "code": "S1.G2.G69",
+              "label": null,
+              "text": "172) wybrane arrasy wawelskie;"
+            },
+            {
+              "code": "S1.G2.G70",
+              "label": null,
+              "text": "173) Sukiennice w Krakowie (bryła);"
+            },
+            {
+              "code": "S1.G2.G71",
+              "label": null,
+              "text": "174) Jan Baptysta Quadro, ratusz w Poznaniu (bryła);"
+            },
+            {
+              "code": "S1.G2.G72",
+              "label": null,
+              "text": "175) Bernardo Morando, Zamość (plan, widok rynku z ratuszem, bryła i wnętrze kolegiaty);"
+            },
+            {
+              "code": "S1.G2.G73",
+              "label": null,
+              "text": "176) Wielka Zbrojownia w Gdańsku (fasada od strony miasta);"
+            },
+            {
+              "code": "S1.G2.G74",
+              "label": null,
+              "text": "177) Izaak van den Blocke, Apoteoza Gdańska;"
+            },
+            {
+              "code": "S1.G2.G75",
+              "label": null,
+              "text": "178) Fontanna Neptuna w Gdańsku;"
+            },
+            {
+              "code": "S1.G2.G76",
+              "label": null,
+              "text": "179) Jacopo da Vignola, Giacomo della Porta, kościół Il Gesù w Rzymie (fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G77",
+              "label": null,
+              "text": "180) Carlo Maderno, fasada bazyliki św. Piotra w Watykanie;"
+            },
+            {
+              "code": "S1.G2.G78",
+              "label": null,
+              "text": "181) Francesco Borromini, architektura, w tym kościół San Carlo alle Quattro Fontane w Rzymie (fasada, plan, wnętrze), kościół Sant’Ivo alla Sapienza w Rzymie (fasada, plan), schody w Palazzo Spada;"
+            },
+            {
+              "code": "S1.G2.G79",
+              "label": null,
+              "text": "182) Baldassare Longhena, kościół Santa Maria della Salute w Wenecji (bryła, plan); 183) Annibale Carracci, Triumf Bachusa i Ariadny;"
+            },
+            {
+              "code": "S1.G2.G80",
+              "label": null,
+              "text": "184) Caravaggio, malarstwo, w tym cykl św. Mateusza z kościoła San Luigi dei Francesi w Rzymie, Nawrócenie św. Pawła, Ukrzyżowanie św. Piotra, Wieczerza w Emaus, Złożenie do grobu, Śmierć Marii, Narcyz;"
+            },
+            {
+              "code": "S1.G2.G81",
+              "label": null,
+              "text": "185) Artemisia Gentileschi, malarstwo, w tym Judyta zabijająca Holofernesa z Galleria degli Uffizi we Florencji;"
+            },
+            {
+              "code": "S1.G2.G82",
+              "label": null,
+              "text": "186) Guido Reni, Zuzanna i starcy;"
+            },
+            {
+              "code": "S1.G2.G83",
+              "label": null,
+              "text": "187) Andrea Pozzo, Apoteoza św. Ignacego;"
+            },
+            {
+              "code": "S1.G2.G84",
+              "label": null,
+              "text": "188) Gianlorenzo Bernini, twórczość, w tym Apollo i Dafne, Dawid, Ekstaza św. Teresy, Popiersie króla Ludwika XIV, nagrobek Aleksandra VII, Fontanna Czterech Rzek, baldachim nad grobem św. Piotra, kościół Sant’Andrea al Quirinale w Rzymie (fasada, plan), Plac św. Piotra w Watykanie i jego architektoniczna oprawa;"
+            },
+            {
+              "code": "S1.G2.G85",
+              "label": null,
+              "text": "189) Nicola Salvi, Fontanna di Trevi;"
+            },
+            {
+              "code": "S1.G2.G86",
+              "label": null,
+              "text": "190) fasada zachodnia katedry w Santiago de Compostela;"
+            },
+            {
+              "code": "S1.G2.G87",
+              "label": null,
+              "text": "191) Diego Rodríguez de Silva y Velázquez, malarstwo, w tym Poddanie Bredy, Portret Innocentego X, Panny dworskie (Las Meninas), Prządki, Wenus z lustrem;"
+            },
+            {
+              "code": "S1.G2.G88",
+              "label": null,
+              "text": "192) José de Ribera, Męczeństwo św. Bartłomieja z Muzeum Sztuki Katalońskiej w Barcelonie;"
+            },
+            {
+              "code": "S1.G2.G89",
+              "label": null,
+              "text": "193) Francisco de Zurbarán, Martwa natura z czterema naczyniami, Ciało św. Franciszka cudem zabalsamowane;"
+            },
+            {
+              "code": "S1.G2.G90",
+              "label": null,
+              "text": "194) Bartolomé Esteban Murillo, Immaculata, Mały żebrak;"
+            },
+            {
+              "code": "S1.G2.G91",
+              "label": null,
+              "text": "195) Louis Le Vau, Charles Le Brun, André Le Nôtre, Jules Hardouin-Mansart, pałac w Wersalu (plan, bryła, fasady od strony dziedzińca i ogrodu, wnętrze Galerii Zwierciadlanej);"
+            },
+            {
+              "code": "S1.G2.G92",
+              "label": null,
+              "text": "196) François Girardon, Kąpiel Apollina;"
+            },
+            {
+              "code": "S1.G2.G93",
+              "label": null,
+              "text": "197) Jules Hardouin-Mansart, kościół Inwalidów w Paryżu (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.G94",
+              "label": null,
+              "text": "198) Claude Perrault, Luwr w Paryżu (fasada); 199) Georges de La Tour, malarstwo, w tym Oszust z asem karo, św. Maria Magdalena z Metropolitan Museum of Art w Nowym Jorku;"
+            },
+            {
+              "code": "S1.G2.G95",
+              "label": null,
+              "text": "200) Nicolas Poussin, malarstwo, w tym Et in Arcadia Ego, cykl Cztery pory roku;"
+            },
+            {
+              "code": "S1.G2.G96",
+              "label": null,
+              "text": "201) Claude Lorrain, malarstwo, w tym Pejzaż ze świętą Urszulą;"
+            },
+            {
+              "code": "S1.G2.G97",
+              "label": null,
+              "text": "202) Hyacinthe Rigaud, Portret Ludwika XIV w stroju koronacyjnym;"
+            },
+            {
+              "code": "S1.G2.G98",
+              "label": null,
+              "text": "203) Christopher Wren, katedra św. Pawła w Londynie (bryła, fasada);"
+            },
+            {
+              "code": "S1.G2.G99",
+              "label": null,
+              "text": "204) Pieter Paul Rubens, malarstwo, w tym Autoportret z Izabelą Brandt, Zdjęcie z krzyża w Antwerpii, Porwanie córek Leukippa, Helena Fourment w futrze, Przybycie Marii Medycejskiej do Marsylii, Sąd Parysa z National Gallery, Londyn;"
+            },
+            {
+              "code": "S1.G2.G100",
+              "label": null,
+              "text": "205) Anton van Dyck, Autoportret ze słonecznikiem, Portret Karola I na polowaniu;"
+            },
+            {
+              "code": "S1.G2.G101",
+              "label": null,
+              "text": "206) Frans Snyders, wybrana scena targowa;"
+            },
+            {
+              "code": "S1.G2.G102",
+              "label": null,
+              "text": "207) Jacob Jordaens, Król pije z Królewskich Muzeów Sztuk Pięknych w Brukseli;"
+            },
+            {
+              "code": "S1.G2.G103",
+              "label": null,
+              "text": "208) Jan Brueghel Aksamitny, wybrana martwa natura z motywem bukietu;"
+            },
+            {
+              "code": "S1.G2.G104",
+              "label": null,
+              "text": "209) Jacob van Campen, ratusz w Amsterdamie (fasada);"
+            },
+            {
+              "code": "S1.G2.G105",
+              "label": null,
+              "text": "210) Rembrandt Harmensz van Rijn, twórczość, w tym Saskia jako Flora, Lekcja anatomii doktora Tulpa, Wymarsz strzelców, Autoportret z Saskią na kolanach, Pejzaż z miłosiernym Samarytaninem, Powrót syna marnotrawnego, wybrane autoportrety, Trzy drzewa (akwaforta);"
+            },
+            {
+              "code": "S1.G2.G106",
+              "label": null,
+              "text": "211) Frans Hals, Malle Babbe (Czarownica z Haarlemu), Portret regentek w domu starców;"
+            },
+            {
+              "code": "S1.G2.G107",
+              "label": null,
+              "text": "212) Judith Leyster, Flecista;"
+            },
+            {
+              "code": "S1.G2.G108",
+              "label": null,
+              "text": "213) Johannes Vermeer van Delft, malarstwo, w tym Czytająca list z Drezna, Alegoria malarstwa, Widok Delft, Dziewczyna z perłą, Dziewczyna ważąca perłę;"
+            },
+            {
+              "code": "S1.G2.G109",
+              "label": null,
+              "text": "214) Jacob van Ruisdael, Młyn koło Wijk;"
+            },
+            {
+              "code": "S1.G2.G110",
+              "label": null,
+              "text": "215) Jan Steen, Zwariowane gospodarstwo;"
+            },
+            {
+              "code": "S1.G2.G111",
+              "label": null,
+              "text": "216) Willem Claesz Heda, wybrana martwa natura śniadaniowa;"
+            },
+            {
+              "code": "S1.G2.G112",
+              "label": null,
+              "text": "217) wybrany holenderski pejzaż marynistyczny; 218) wybrane rokokowe wnętrze pałacowe;"
+            },
+            {
+              "code": "S1.G2.G113",
+              "label": null,
+              "text": "219) Antoine Watteau, malarstwo, w tym Pielgrzymowanie na Cyterę, Pierrot;"
+            },
+            {
+              "code": "S1.G2.G114",
+              "label": null,
+              "text": "220) François Boucher, Kąpiel Diany i Portret Madame Pompadour w Starej Pinakotece w Monachium;"
+            },
+            {
+              "code": "S1.G2.G115",
+              "label": null,
+              "text": "221) Jean-Honoré Fragonard, Huśtawka;"
+            },
+            {
+              "code": "S1.G2.G116",
+              "label": null,
+              "text": "222) Jean-Baptiste-Siméon Chardin, wybrana martwa natura i scena rodzajowa;"
+            },
+            {
+              "code": "S1.G2.G117",
+              "label": null,
+              "text": "223) Jean-Étienne Liotard, Niosąca czekoladę;"
+            },
+            {
+              "code": "S1.G2.G118",
+              "label": null,
+              "text": "224) Thomas Gainsborough, Małżonkowie Andrews, Błękitny chłopiec;"
+            },
+            {
+              "code": "S1.G2.G119",
+              "label": null,
+              "text": "225) William Hogarth, wybrane obrazy i ich wersje graficzne z cyklu Modne małżeństwo;"
+            },
+            {
+              "code": "S1.G2.G120",
+              "label": null,
+              "text": "226) Giovanni Antonio Canal zwany Canalettem, wybrane weduty;"
+            },
+            {
+              "code": "S1.G2.G121",
+              "label": null,
+              "text": "227) Giovanni Battista Tiepolo, wybrane freski iluzjonistyczne;"
+            },
+            {
+              "code": "S1.G2.G122",
+              "label": null,
+              "text": "228) Rosalba Carriera, wybrany portret pastelowy;"
+            },
+            {
+              "code": "S1.G2.G123",
+              "label": null,
+              "text": "229) wybrane meble w stylu Ludwika XV;"
+            },
+            {
+              "code": "S1.G2.G124",
+              "label": null,
+              "text": "230) Johann Bernhard Fischer von Erlach, kościół św. Karola Boromeusza w Wiedniu (fasada, plan);"
+            },
+            {
+              "code": "S1.G2.G125",
+              "label": null,
+              "text": "231) Johann Lucas von Hildebrandt, Górny Belweder w Wiedniu (fasada od strony dziedzińca);"
+            },
+            {
+              "code": "S1.G2.G126",
+              "label": null,
+              "text": "232) Jakob Prandtauer, opactwo benedyktyńskie w Melku (bryła);"
+            },
+            {
+              "code": "S1.G2.G127",
+              "label": null,
+              "text": "233) Kilian Ignaz Dientzenhofer, kościół św. Mikołaja na Małej Stranie (fasada);"
+            },
+            {
+              "code": "S1.G2.G128",
+              "label": null,
+              "text": "234) Matthäus Daniel Pöppelmann, Pałac Zwinger w Dreźnie (bryła, elewacje od strony dziedzińca);"
+            },
+            {
+              "code": "S1.G2.G129",
+              "label": null,
+              "text": "235) Georg Wenzeslaus von Knobelsdorff, Pałac Sanssouci w Poczdamie (elewacja od strony ogrodu, wnętrze Salonu Muzycznego);"
+            },
+            {
+              "code": "S1.G2.G130",
+              "label": null,
+              "text": "236) Balthasar Neumann, kościół Czternastu Świętych Wspomożycieli w Vierzehnheiligen (bryła, fasada, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G131",
+              "label": null,
+              "text": "237) Cosmas Damian Asam, Egid Quirin Asam, Wniebowzięcie – nastawa ołtarzowa w kościele benedyktyńskim w Rohr; 238) Franz Ignaz Günther, Zwiastowanie;"
+            },
+            {
+              "code": "S1.G2.G132",
+              "label": null,
+              "text": "239) Johann Joachim Kändler, wybrane dzieła z porcelany;"
+            },
+            {
+              "code": "S1.G2.G133",
+              "label": null,
+              "text": "240) Giovanni Trevano, kościół Świętych Apostołów Piotra i Pawła w Krakowie (fasada);"
+            },
+            {
+              "code": "S1.G2.G134",
+              "label": null,
+              "text": "241) Zamek Królewski w Warszawie (fasada, wnętrze Sali Marmurowej i Sali Prospektowej);"
+            },
+            {
+              "code": "S1.G2.G135",
+              "label": null,
+              "text": "242) Augustyn Locci, Pałac w Wilanowie (bryła, fasady, wnętrze antykamery króla);"
+            },
+            {
+              "code": "S1.G2.G136",
+              "label": null,
+              "text": "243) Tylman z Gameren, kościół św. Anny w Krakowie (fasada i wnętrze), kościół Sakramentek w Warszawie (bryła), Pałac Krasińskich w Warszawie (fasada);"
+            },
+            {
+              "code": "S1.G2.G137",
+              "label": null,
+              "text": "244) Jerzy Siemiginowski-Eleuter, Maria Kazimiera z dziećmi, Jan III Sobieski pod Wiedniem (kopia warsztatowa);"
+            },
+            {
+              "code": "S1.G2.G138",
+              "label": null,
+              "text": "245) Daniel Schultz, Portret Jana Kazimierza z Muzeum Narodowego w Warszawie;"
+            },
+            {
+              "code": "S1.G2.G139",
+              "label": null,
+              "text": "246) Kolumna Zygmunta III Wazy w Warszawie;"
+            },
+            {
+              "code": "S1.G2.G140",
+              "label": null,
+              "text": "247) Baltazar Fontana, Ołtarz Niepokalanego Poczęcia w kościele św. Anny w Krakowie;"
+            },
+            {
+              "code": "S1.G2.G141",
+              "label": null,
+              "text": "248) Johann Georg Pinsel, Ofiara Abrahama;"
+            },
+            {
+              "code": "S1.G2.G142",
+              "label": null,
+              "text": "249) Jean Pierre Norblin, Kąpiel w parku;"
+            },
+            {
+              "code": "S1.G2.G143",
+              "label": null,
+              "text": "250) kościół Wniebowzięcia Najświętszej Maryi Panny w Krzeszowie (fasada);"
+            },
+            {
+              "code": "S1.G2.G144",
+              "label": null,
+              "text": "251) wybrany portret trumienny;"
+            },
+            {
+              "code": "S1.G2.G145",
+              "label": null,
+              "text": "252) wybrany portret sarmacki;"
+            },
+            {
+              "code": "S1.G2.G146",
+              "label": null,
+              "text": "253) Ange-Jacques Gabriel, Petit Trianon w Wersalu (fasada);"
+            },
+            {
+              "code": "S1.G2.G147",
+              "label": null,
+              "text": "254) Jacques-Germain Soufflot, Panteon w Paryżu (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.G148",
+              "label": null,
+              "text": "255) Pierre Alexandre Vignon, kościół św. Marii Magdaleny w Paryżu (bryła, plan);"
+            },
+            {
+              "code": "S1.G2.G149",
+              "label": null,
+              "text": "256) Jean-François Chalgrin, Łuk Triumfalny w Paryżu;"
+            },
+            {
+              "code": "S1.G2.G150",
+              "label": null,
+              "text": "257) Richard Boyle, fasada Chiswick House w Londynie;"
+            },
+            {
+              "code": "S1.G2.G151",
+              "label": null,
+              "text": "258) Robert Smirke, fasada British Museum w Londynie;"
+            },
+            {
+              "code": "S1.G2.G152",
+              "label": null,
+              "text": "259) Carl Gotthard Langhans, Brama Brandenburska w Berlinie;"
+            },
+            {
+              "code": "S1.G2.G153",
+              "label": null,
+              "text": "260) Karl Friedrich Schinkel, fasada Altes Museum w Berlinie; 261) wybrany przykład ogrodu angielskiego;"
+            },
+            {
+              "code": "S1.G2.G154",
+              "label": null,
+              "text": "262) Antonio Canova, rzeźby, w tym Amor i Psyche z Luwru, Paulina Borgese jako zwycięska Wenus i nagrobek Marii Krystyny Austriackiej;"
+            },
+            {
+              "code": "S1.G2.G155",
+              "label": null,
+              "text": "263) Bertel Thorvaldsen, rzeźby, w tym pomnik księcia Józefa Poniatowskiego, pomnik Mikołaja Kopernika w Warszawie, Ganimedes z orłem Jowisza;"
+            },
+            {
+              "code": "S1.G2.G156",
+              "label": null,
+              "text": "264) Jacques-Louis David, malarstwo, w tym Portret konny Stanisława Kostki Potockiego, Przysięga Horacjuszy, Śmierć Marata, Portret pani Récamier, Śmierć Sokratesa, Napoleon na przełęczy św. Bernarda;"
+            },
+            {
+              "code": "S1.G2.G157",
+              "label": null,
+              "text": "265) Jean-Auguste-Dominique Ingres, malarstwo, w tym Portret panny Rivière, Wielka Odaliska, Łaźnia turecka;"
+            },
+            {
+              "code": "S1.G2.G158",
+              "label": null,
+              "text": "266) Angelika Kauffmann, Autoportret z popiersiem Minerwy;"
+            },
+            {
+              "code": "S1.G2.G159",
+              "label": null,
+              "text": "267) Giovanni Battista Piranesi, wybrana grafika z cyklu Vedute di Roma lub Antichità romane;"
+            },
+            {
+              "code": "S1.G2.G160",
+              "label": null,
+              "text": "268) Domenico Merlini i Jan Chrystian Kamsetzer, Pałac na Wodzie w Łazienkach Królewskich w Warszawie (fasady, wnętrze Sali Balowej) oraz wybrane budowle parku łazienkowskiego;"
+            },
+            {
+              "code": "S1.G2.G161",
+              "label": null,
+              "text": "269) Szymon Bogumił Zug, Kościół Ewangelicki w Warszawie (bryła);"
+            },
+            {
+              "code": "S1.G2.G162",
+              "label": null,
+              "text": "270) Chrystian Piotr Aigner, kościół św. Aleksandra w Warszawie (bryła, plan), świątynia Sybilli w Puławach (bryła), fasada Pałacu Namiestnikowskiego w Warszawie;"
+            },
+            {
+              "code": "S1.G2.G163",
+              "label": null,
+              "text": "271) Antonio Corazzi, fasada Teatru Wielkiego w Warszawie;"
+            },
+            {
+              "code": "S1.G2.G164",
+              "label": null,
+              "text": "272) Marcello Bacciarelli, malarstwo, w tym Portret koronacyjny Stanisława Augusta Poniatowskiego, Stanisław August z klepsydrą, wybrane wizerunki z pocztu królów;"
+            },
+            {
+              "code": "S1.G2.G165",
+              "label": null,
+              "text": "273) Bernardo Bellotto, wybrane weduty ukazujące Warszawę;"
+            },
+            {
+              "code": "S1.G2.G166",
+              "label": null,
+              "text": "274) Francisco Goya, malarstwo i grafika, w tym Rodzina Karola IV, Maja naga i Maja ubrana, Rozstrzelanie powstańców madryckich, Saturn, Gdy rozum śpi, budzą się upiory;"
+            },
+            {
+              "code": "S1.G2.G167",
+              "label": null,
+              "text": "275) Théodore Géricault, Tratwa Meduzy; 276) Eugène Delacroix, malarstwo, w tym Barka Dantego, Masakra na Chios, Wolność wiodąca lud na barykady, Śmierć Sardanapala, Kobiety algierskie;"
+            },
+            {
+              "code": "S1.G2.G168",
+              "label": null,
+              "text": "277) Caspar David Friedrich, malarstwo, w tym Krzyż na wzgórzu, Wędrowiec w morzu chmur, Skały kredowe na Rugii;"
+            },
+            {
+              "code": "S1.G2.G169",
+              "label": null,
+              "text": "278) William Blake, Stworzenie świata;"
+            },
+            {
+              "code": "S1.G2.G170",
+              "label": null,
+              "text": "279) John Constable, Wóz na siano i Katedra w Salisbury – wybrana wersja;"
+            },
+            {
+              "code": "S1.G2.G171",
+              "label": null,
+              "text": "280) William Turner, malarstwo, w tym Ostatni rejs Temeraire’a, Statek niewolników, Deszcz, para i szybkość;"
+            },
+            {
+              "code": "S1.G2.G172",
+              "label": null,
+              "text": "281) Gustave Courbet, Kamieniarze, Atelier malarza, Dzień dobry, panie Courbet, Pogrzeb w Ornans;"
+            },
+            {
+              "code": "S1.G2.G173",
+              "label": null,
+              "text": "282) Jean-Baptiste-Camille Corot, Wspomnienie z Mortefontaine, Katedra w Chartres;"
+            },
+            {
+              "code": "S1.G2.G174",
+              "label": null,
+              "text": "283) Jean-François Millet, Anioł Pański, Kobiety zbierające kłosy;"
+            },
+            {
+              "code": "S1.G2.G175",
+              "label": null,
+              "text": "284) wybrane dzieła barbizończyków, w tym obraz Théodore’a Rousseau;"
+            },
+            {
+              "code": "S1.G2.G176",
+              "label": null,
+              "text": "285) Honoré Daumier, Praczka, Ulica Transnonain w Paryżu;"
+            },
+            {
+              "code": "S1.G2.G177",
+              "label": null,
+              "text": "286) Paul Delaroche, Ścięcie Lady Jane;"
+            },
+            {
+              "code": "S1.G2.G178",
+              "label": null,
+              "text": "287) Alexandre Cabanel, Narodziny Wenus;"
+            },
+            {
+              "code": "S1.G2.G179",
+              "label": null,
+              "text": "288) Piotr Michałowski, Bitwa pod Somosierrą, Napoleon na koniu, Seńko;"
+            },
+            {
+              "code": "S1.G2.G180",
+              "label": null,
+              "text": "289) Artur Grottger, Pożegnanie i powitanie powstańca, wybrane rysunki z tek Polonia i Lithuania;"
+            },
+            {
+              "code": "S1.G2.G181",
+              "label": null,
+              "text": "290) Maksymilian Gierymski, Patrol powstańczy;"
+            },
+            {
+              "code": "S1.G2.G182",
+              "label": null,
+              "text": "291) Aleksander Gierymski, W altanie, Żydówka z pomarańczami, Święto trąbek, Opera paryska nocą, Trumna chłopska, Wieczór nad Sekwaną;"
+            },
+            {
+              "code": "S1.G2.G183",
+              "label": null,
+              "text": "292) Józef Chełmoński, Babie lato, Czwórka, Kuropatwy, Bociany;"
+            },
+            {
+              "code": "S1.G2.G184",
+              "label": null,
+              "text": "293) Jan Styka, Wojciech Kossak i inni, Panorama Racławicka;"
+            },
+            {
+              "code": "S1.G2.G185",
+              "label": null,
+              "text": "294) Wojciech Gerson, Cmentarz w górach;"
+            },
+            {
+              "code": "S1.G2.G186",
+              "label": null,
+              "text": "295) Józef Brandt, Spotkanie na moście z Muzeum Narodowego w Krakowie;"
+            },
+            {
+              "code": "S1.G2.G187",
+              "label": null,
+              "text": "296) Anna Bilińska-Bohdanowiczowa, Autoportret z 1887 r.; 297) Józef Simmler, Śmierć Barbary Radziwiłłówny;"
+            },
+            {
+              "code": "S1.G2.G188",
+              "label": null,
+              "text": "298) Henryk Rodakowski, Matka, Portret generała Henryka Dembińskiego;"
+            },
+            {
+              "code": "S1.G2.G189",
+              "label": null,
+              "text": "299) Jan Matejko, twórczość, w tym Stańczyk, Kazanie Skargi, Rejtan, Hołd pruski, Bitwa pod Grunwaldem, Batory pod Pskowem, Sobieski pod Wiedniem, Konstytucja 3 Maja 1791 roku, wybrany portret, wybrane wizerunki z pocztu królów i książąt polskich;"
+            },
+            {
+              "code": "S1.G2.G190",
+              "label": null,
+              "text": "300) Henryk Siemiradzki, malarstwo, w tym Pochodnie Nerona, Dirce chrześcijańska, kurtyna Teatru im. Juliusza Słowackiego w Krakowie, wybrana sielanka;"
+            },
+            {
+              "code": "S1.G2.G191",
+              "label": null,
+              "text": "301) Édouard Manet, malarstwo, w tym Olimpia, Śniadanie na trawie, Bar w Folies Bergère, Rozstrzelanie cesarza Maksymiliana;"
+            },
+            {
+              "code": "S1.G2.G192",
+              "label": null,
+              "text": "302) Claude Monet, malarstwo, w tym Impresja, wschód słońca, Dworzec Saint-Lazare (przynajmniej dwie wersje), Katedra w Rouen (przynajmniej trzy wersje), Japoński mostek, Nenufary (dwie wersje);"
+            },
+            {
+              "code": "S1.G2.G193",
+              "label": null,
+              "text": "303) Edgar Degas, Primabalerina, Klasa tańca, Absynt, Wyścigi konne (Jeźdźcy. Amatorzy), Czternastoletnia tancerka (rzeźba);"
+            },
+            {
+              "code": "S1.G2.G194",
+              "label": null,
+              "text": "304) Pierre-Auguste Renoir, Moulin de la Galette, Śniadanie wioślarzy, Huśtawka, Wielkie kąpiące się;"
+            },
+            {
+              "code": "S1.G2.G195",
+              "label": null,
+              "text": "305) Berthe Morisot, Kołyska;"
+            },
+            {
+              "code": "S1.G2.G196",
+              "label": null,
+              "text": "306) wybrany drzeworyt ukiyo-e;"
+            },
+            {
+              "code": "S1.G2.G197",
+              "label": null,
+              "text": "307) Georges Seurat, Niedzielne popołudnie na wyspie Grande Jatte;"
+            },
+            {
+              "code": "S1.G2.G198",
+              "label": null,
+              "text": "308) Paul Signac, wybrany obraz marynistyczny;"
+            },
+            {
+              "code": "S1.G2.G199",
+              "label": null,
+              "text": "309) Paul Cézanne, malarstwo, w tym Martwa natura z kuchennym stołem, Góra Sainte-Victoire (kilka wersji), Grający w karty, Wielkie kąpiące się;"
+            },
+            {
+              "code": "S1.G2.G200",
+              "label": null,
+              "text": "310) Vincent van Gogh, malarstwo, w tym Jedzący kartofle, Portret „Ojca” Tanguy, Taras kawiarni w Arles, Nocna kawiarnia w Arles, wybrane autoportrety, Słoneczniki (przynajmniej dwie wersje), Pokój artysty w Arles, Gwiaździsta noc z 1889 r., Kościół w Auvers, Kruki nad łanem zboża;"
+            },
+            {
+              "code": "S1.G2.G201",
+              "label": null,
+              "text": "311) Henri de Toulouse-Lautrec, twórczość, w tym plakaty Moulin Rouge, Les Ambassadeurs: Aristide Bruant, Jane Avril w Jardin de Paris, Divan Japonais i obrazy: W salonie przy Rue des Moulins, W Moulin Rouge; 312) Paul Gauguin, malarstwo, w tym Wizja po kazaniu, czyli Walka Jakuba z aniołem, Autoportret z żółtym Chrystusem, Manao Tupapau, Nevermore, Skąd przychodzimy? Kim jesteśmy? Dokąd zmierzamy?, Tahitańskie kobiety na plaży;"
+            },
+            {
+              "code": "S1.G2.G202",
+              "label": null,
+              "text": "313) Paul Sérusier, Talizman;"
+            },
+            {
+              "code": "S1.G2.G203",
+              "label": null,
+              "text": "314) Dante Gabriel Rossetti, Zwiastowanie;"
+            },
+            {
+              "code": "S1.G2.G204",
+              "label": null,
+              "text": "315) John Everett Millais, Ofelia;"
+            },
+            {
+              "code": "S1.G2.G205",
+              "label": null,
+              "text": "316) Gustave Moreau, Zjawa;"
+            },
+            {
+              "code": "S1.G2.G206",
+              "label": null,
+              "text": "317) Arnold Böcklin, Wyspa umarłych;"
+            },
+            {
+              "code": "S1.G2.G207",
+              "label": null,
+              "text": "318) Odilon Redon, Oko jako wielki balon;"
+            },
+            {
+              "code": "S1.G2.G208",
+              "label": null,
+              "text": "319) Edvard Munch, twórczość, w tym Krzyk, Taniec życia ludzkiego, Madonna;"
+            },
+            {
+              "code": "S1.G2.G209",
+              "label": null,
+              "text": "320) Karl Friedrich Schinkel, zamek w Kórniku (bryła);"
+            },
+            {
+              "code": "S1.G2.G210",
+              "label": null,
+              "text": "321) Horace Walpole, Strawberry Hill w Londynie (bryła);"
+            },
+            {
+              "code": "S1.G2.G211",
+              "label": null,
+              "text": "322) Charles Barry, Parlament w Londynie (fasada od strony Tamizy);"
+            },
+            {
+              "code": "S1.G2.G212",
+              "label": null,
+              "text": "323) Charles Garnier, Opera w Paryżu (bryła, fasada, wnętrza: foyer, klatka schodowa, sala główna);"
+            },
+            {
+              "code": "S1.G2.G213",
+              "label": null,
+              "text": "324) Jan Zawiejski, Teatr im. Juliusza Słowackiego w Krakowie (bryła, wnętrze – widownia);"
+            },
+            {
+              "code": "S1.G2.G214",
+              "label": null,
+              "text": "325) Joseph Paxton, Pałac Kryształowy w Londynie (zdjęcia archiwalne);"
+            },
+            {
+              "code": "S1.G2.G215",
+              "label": null,
+              "text": "326) Gustave Eiffel, wieża Eiffela w Paryżu;"
+            },
+            {
+              "code": "S1.G2.G216",
+              "label": null,
+              "text": "327) wybrany przykład architektury szkoły chicagowskiej;"
+            },
+            {
+              "code": "S1.G2.G217",
+              "label": null,
+              "text": "328) François Rude, Wymarsz ochotników (Marsylianka);"
+            },
+            {
+              "code": "S1.G2.G218",
+              "label": null,
+              "text": "329) Jean-Baptiste Carpeaux, Taniec;"
+            },
+            {
+              "code": "S1.G2.G219",
+              "label": null,
+              "text": "330) Auguste Rodin, rzeźba, w tym: Brama piekieł, Myśliciel, Danaida, Pocałunek, Ręka Boga, Mieszczanie z Calais, Katedra;"
+            },
+            {
+              "code": "S1.G2.G220",
+              "label": null,
+              "text": "331) Camille Claudel, Walc, Fala;"
+            },
+            {
+              "code": "S1.G2.G221",
+              "label": null,
+              "text": "332) William Morris, wybrany projekt; 333) wybrane przykłady rzemiosła secesyjnego, w tym lampa Louisa Tiffany’ego, szkło i meble Émile’a Gallé oraz biżuteria René Lalique’a;"
+            },
+            {
+              "code": "S1.G2.G222",
+              "label": null,
+              "text": "334) Gustav Klimt, malarstwo, w tym Pocałunek, Judyta z głową Holofernesa, Portret Adeli Bloch-Bauer;"
+            },
+            {
+              "code": "S1.G2.G223",
+              "label": null,
+              "text": "335) Alfons Mucha, twórczość, w tym reklama bibułek Job, plakat do sztuki Gismonda;"
+            },
+            {
+              "code": "S1.G2.G224",
+              "label": null,
+              "text": "336) Aubrey Beardsley, Salome z głową Jana Chrzciciela;"
+            },
+            {
+              "code": "S1.G2.G225",
+              "label": null,
+              "text": "337) Antonio Gaudí, Sagrada Familia (bryła, fasada Narodzenia, wnętrze, plan), Casa Milà (fasada), Casa Batlló (fasada, wnętrze), Park Güell;"
+            },
+            {
+              "code": "S1.G2.G226",
+              "label": null,
+              "text": "338) Victor Horta, klatka schodowa domu Tassela w Brukseli;"
+            },
+            {
+              "code": "S1.G2.G227",
+              "label": null,
+              "text": "339) Hector Guimard, wejście do metra w Paryżu;"
+            },
+            {
+              "code": "S1.G2.G228",
+              "label": null,
+              "text": "340) Otto Wagner, stacja kolejki na Karlsplatz w Wiedniu (fasada);"
+            },
+            {
+              "code": "S1.G2.G229",
+              "label": null,
+              "text": "341) Joseph Maria Olbrich, Pawilon Secesji w Wiedniu (fasada);"
+            },
+            {
+              "code": "S1.G2.G230",
+              "label": null,
+              "text": "342) Franciszek Mączyński, fasada Pałacu Sztuki w Krakowie;"
+            },
+            {
+              "code": "S1.G2.G231",
+              "label": null,
+              "text": "343) Gustaw Landau-Gutenteger, willa Leopolda Kindermanna w Łodzi (elewacja);"
+            },
+            {
+              "code": "S1.G2.G232",
+              "label": null,
+              "text": "344) Stanisław Witkiewicz, Dom pod Jedlami (bryła), kaplica w Jaszczurówce (bryła);"
+            },
+            {
+              "code": "S1.G2.G233",
+              "label": null,
+              "text": "345) Wacław Szymanowski, Pomnik Chopina w Łazienkach Królewskich;"
+            },
+            {
+              "code": "S1.G2.G234",
+              "label": null,
+              "text": "346) Xawery Dunikowski, twórczość, w tym: Kobiety brzemienne, Tchnienie, Autoportret (Idę ku słońcu);"
+            },
+            {
+              "code": "S1.G2.G235",
+              "label": null,
+              "text": "347) Józef Pankiewicz, Targ na kwiaty przed kościołem św. Marii Magdaleny, Łabędzie w Ogrodzie Saskim nocą, Japonka, Dziewczynka w czerwonej sukience;"
+            },
+            {
+              "code": "S1.G2.G236",
+              "label": null,
+              "text": "348) Władysław Podkowiński, Dzieci w ogrodzie, Szał uniesień;"
+            },
+            {
+              "code": "S1.G2.G237",
+              "label": null,
+              "text": "349) Jan Stanisławski, wybrany pejzaż;"
+            },
+            {
+              "code": "S1.G2.G238",
+              "label": null,
+              "text": "350) Leon Wyczółkowski, twórczość, w tym: Orka na Ukrainie, Kopanie buraków, Rybacy brodzący w wodzie, wybrana litografia;"
+            },
+            {
+              "code": "S1.G2.G239",
+              "label": null,
+              "text": "351) Stanisław Wyspiański, twórczość, w tym: wybrane wizerunki dzieci, Macierzyństwo z 1905 r., Autoportret z żoną, wybrany obraz z serii Widok na Kopiec Kościuszki, Chochoły, projekty polichromii i witraży z kościoła franciszkanów, w tym witraż Bóg Ojciec – Stań się, Apollo. System Kopernika, projekty witraży do katedry wawelskiej, Gmach Towarzystwa Lekarskiego (wystrój wnętrz);"
+            },
+            {
+              "code": "S1.G2.G240",
+              "label": null,
+              "text": "352) Józef Mehoffer, Dziwny ogród, wybrany witraż;"
+            },
+            {
+              "code": "S1.G2.G241",
+              "label": null,
+              "text": "353) Władysław Ślewiński, Czesząca się, Dwie Bretonki z koszem jabłek;"
+            },
+            {
+              "code": "S1.G2.G242",
+              "label": null,
+              "text": "354) Jacek Malczewski, malarstwo, w tym: Śmierć Ellenai z 1883 r., Melancholia, Błędne koło, Hamlet polski, wybrane obrazy z cyklów Thanatos, Zatruta studnia, wybrane autoportrety;"
+            },
+            {
+              "code": "S1.G2.G243",
+              "label": null,
+              "text": "355) Witold Wojtkiewicz, Krucjata dziecięca, Chrystus i dzieci, Porwanie królewny, Orka, Lalki;"
+            },
+            {
+              "code": "S1.G2.G244",
+              "label": null,
+              "text": "356) Olga Boznańska, malarstwo, w tym: Dziewczynka z chryzantemami, Imieniny babuni, Kwiaciarki, W oranżerii, wybrany autoportret;"
+            },
+            {
+              "code": "S1.G2.G245",
+              "label": null,
+              "text": "357) Henri Matisse, twórczość, w tym Portret żony z zieloną pręgą, Harmonia w czerwieni, Taniec, Upadek Ikara;"
+            },
+            {
+              "code": "S1.G2.G246",
+              "label": null,
+              "text": "358) André Derain, Most Westminsterski;"
+            },
+            {
+              "code": "S1.G2.G247",
+              "label": null,
+              "text": "359) Ernst Ludwig Kirchner, Autoportret z modelką, Autoportret jako żołnierz, Kobiety na ulicy;"
+            },
+            {
+              "code": "S1.G2.G248",
+              "label": null,
+              "text": "360) Emil Nolde, Ukrzyżowanie;"
+            },
+            {
+              "code": "S1.G2.G249",
+              "label": null,
+              "text": "361) Franz Marc, Żółta krowa;"
+            },
+            {
+              "code": "S1.G2.G250",
+              "label": null,
+              "text": "362) Paul Klee, Złota rybka;"
+            },
+            {
+              "code": "S1.G2.G251",
+              "label": null,
+              "text": "363) Hilma af Klint, wybrane dzieło abstrakcyjne;"
+            },
+            {
+              "code": "S1.G2.G252",
+              "label": null,
+              "text": "364) Wassily Kandinsky, wybrane dzieło z czasów Der Blaue Reiter, Pierwsza akwarela abstrakcyjna;"
+            },
+            {
+              "code": "S1.G2.G253",
+              "label": null,
+              "text": "365) Otto Dix, Wojna;"
+            },
+            {
+              "code": "S1.G2.G254",
+              "label": null,
+              "text": "366) Frida Kahlo, wybrane autoportrety;"
+            },
+            {
+              "code": "S1.G2.G255",
+              "label": null,
+              "text": "367) Pablo Picasso, twórczość, w tym La Vie, Rodzina kuglarzy, Portret Gertrudy Stein, Panny z Awinionu, Trzej muzykanci, Guernica, Głowa byka (instalacja), wybrane dzieło z okresu analitycznego, wybrany kolaż;"
+            },
+            {
+              "code": "S1.G2.G256",
+              "label": null,
+              "text": "368) Georges Braque, Skrzypce i fajka; 369) Umberto Boccioni, Jedyna forma ciągłości w przestrzeni, Wizja symultaniczna;"
+            },
+            {
+              "code": "S1.G2.G257",
+              "label": null,
+              "text": "370) Giacomo Balla, Dynamika psa na smyczy;"
+            },
+            {
+              "code": "S1.G2.G258",
+              "label": null,
+              "text": "371) Marcel Duchamp, Akt schodzący po schodach, Fontanna, Koło rowerowe, L.H.O.O.Q., Wielka szyba;"
+            },
+            {
+              "code": "S1.G2.G259",
+              "label": null,
+              "text": "372) Man Ray, Podarek;"
+            },
+            {
+              "code": "S1.G2.G260",
+              "label": null,
+              "text": "373) Piet Mondrian, wybrane kompozycje neoplastyczne, w tym Boogie woogie na Broadwayu;"
+            },
+            {
+              "code": "S1.G2.G261",
+              "label": null,
+              "text": "374) Kazimierz Malewicz, wybrane kompozycje suprematyczne, w tym Czarny kwadrat na białym tle;"
+            },
+            {
+              "code": "S1.G2.G262",
+              "label": null,
+              "text": "375) El Lissitzky, Czerwonym klinem uderz białych;"
+            },
+            {
+              "code": "S1.G2.G263",
+              "label": null,
+              "text": "376) Naum Gabo, wybrana Konstrukcja linearna;"
+            },
+            {
+              "code": "S1.G2.G264",
+              "label": null,
+              "text": "377) Giorgio de Chirico, Niepokojące muzy, Tajemnica i melancholia ulicy;"
+            },
+            {
+              "code": "S1.G2.G265",
+              "label": null,
+              "text": "378) René Magritte, malarstwo, w tym Zwycięstwo, Terapeuta, Imperium świateł, Zdradliwość obrazów, Kochankowie;"
+            },
+            {
+              "code": "S1.G2.G266",
+              "label": null,
+              "text": "379) Joan Miró, Karnawał Arlekina;"
+            },
+            {
+              "code": "S1.G2.G267",
+              "label": null,
+              "text": "380) Max Ernst, Ubieranie panny młodej, wybrane dzieła stworzone w technice dekalkomanii i frotażu;"
+            },
+            {
+              "code": "S1.G2.G268",
+              "label": null,
+              "text": "381) Salvador Dalí, twórczość, w tym Trwałość pamięci, Płonąca żyrafa, Ostatnia wieczerza, Telefon-homar;"
+            },
+            {
+              "code": "S1.G2.G269",
+              "label": null,
+              "text": "382) Meret Oppenheim, Śniadanie w futerku;"
+            },
+            {
+              "code": "S1.G2.G270",
+              "label": null,
+              "text": "383) Marc Chagall, twórczość, w tym Ja i moja wieś, Autoportret z sześcioma palcami, Zielony skrzypek, freski w Operze Paryskiej;"
+            },
+            {
+              "code": "S1.G2.G271",
+              "label": null,
+              "text": "384) Amedeo Modigliani, Wielki akt leżący, wybrany portret;"
+            },
+            {
+              "code": "S1.G2.G272",
+              "label": null,
+              "text": "385) Constantin Brâncuși, Początek świata, Pocałunek, seria rzeźb Ptak, Niekończąca się kolumna;"
+            },
+            {
+              "code": "S1.G2.G273",
+              "label": null,
+              "text": "386) Henry Moore, twórczość, w tym Postać spoczywająca, Król i królowa (dowolne wersje); 387) Alberto Giacometti, wybrana postać krocząca;"
+            },
+            {
+              "code": "S1.G2.G274",
+              "label": null,
+              "text": "388) Alexander Calder, wybrane mobile;"
+            },
+            {
+              "code": "S1.G2.G275",
+              "label": null,
+              "text": "389) Wiera Muchina, Robotnik i kołchoźnica;"
+            },
+            {
+              "code": "S1.G2.G276",
+              "label": null,
+              "text": "390) Stanisław Ignacy Witkiewicz, twórczość, w tym Marysia i Burek na Cejlonie i wybrane portrety w typach A, B i C, Autoportret w rozbitym lustrze – fotografia;"
+            },
+            {
+              "code": "S1.G2.G277",
+              "label": null,
+              "text": "391) Andrzej Pronaszko, Ucieczka do Egiptu;"
+            },
+            {
+              "code": "S1.G2.G278",
+              "label": null,
+              "text": "392) Leon Chwistek, Szermierka i wybrany obraz strefistyczny;"
+            },
+            {
+              "code": "S1.G2.G279",
+              "label": null,
+              "text": "393) Tytus Czyżewski, Madonna, Akt z kotem;"
+            },
+            {
+              "code": "S1.G2.G280",
+              "label": null,
+              "text": "394) Jan Cybis, Martwa natura z motylkiem;"
+            },
+            {
+              "code": "S1.G2.G281",
+              "label": null,
+              "text": "395) Hanna Rudzka-Cybisowa, Portret Xawerego Dunikowskiego;"
+            },
+            {
+              "code": "S1.G2.G282",
+              "label": null,
+              "text": "396) Zygmunt Waliszewski, wybrana Uczta renesansowa;"
+            },
+            {
+              "code": "S1.G2.G283",
+              "label": null,
+              "text": "397) Artur Nacht-Samborski, wybrana martwa natura z motywem liści fikusa;"
+            },
+            {
+              "code": "S1.G2.G284",
+              "label": null,
+              "text": "398) Piotr Potworowski, wybrany pejzaż;"
+            },
+            {
+              "code": "S1.G2.G285",
+              "label": null,
+              "text": "399) Władysław Strzemiński, Sala neoplastyczna w Muzeum Sztuki w Łodzi (rekonstrukcja), wybrana kompozycja unistyczna, wybrany obraz z serii Powidoki;"
+            },
+            {
+              "code": "S1.G2.G286",
+              "label": null,
+              "text": "400) Katarzyna Kobro, Kompozycja przestrzenna nr 4;"
+            },
+            {
+              "code": "S1.G2.G287",
+              "label": null,
+              "text": "401) Henryk Stażewski, wybrany relief;"
+            },
+            {
+              "code": "S1.G2.G288",
+              "label": null,
+              "text": "402) Władysław Skoczylas, Zbójcy idą;"
+            },
+            {
+              "code": "S1.G2.G289",
+              "label": null,
+              "text": "403) Zofia Stryjeńska, Zima, wybrane dzieło z cyklu Bożki słowiańskie;"
+            },
+            {
+              "code": "S1.G2.G290",
+              "label": null,
+              "text": "404) Jan Szczepkowski, Ołtarz (Kapliczka) Bożego Narodzenia;"
+            },
+            {
+              "code": "S1.G2.G291",
+              "label": null,
+              "text": "405) Eugeniusz Zak, Pierrot (Tancerz);"
+            },
+            {
+              "code": "S1.G2.G292",
+              "label": null,
+              "text": "406) Tamara Łempicka, Tamara w zielonym bugatti;"
+            },
+            {
+              "code": "S1.G2.G293",
+              "label": null,
+              "text": "407) Tadeusz Makowski, Teatr dziecięcy, Szewc;"
+            },
+            {
+              "code": "S1.G2.G294",
+              "label": null,
+              "text": "408) Erich Mendelsohn, Wieża Einsteina w Poczdamie (bryła);"
+            },
+            {
+              "code": "S1.G2.G295",
+              "label": null,
+              "text": "409) Walter Gropius, Fabryka Fagus w Alfeld, Gmach Bauhausu w Dessau (bryła); 410) Ludwig Mies van der Rohe, Seagram Building w Nowym Jorku (bryła), Neue Nationalgalerie (bryła) w Berlinie;"
+            },
+            {
+              "code": "S1.G2.G296",
+              "label": null,
+              "text": "411) Gerrit Rietveld, dom Rietvelda-Schrödera w Utrechcie (bryła, wnętrze), krzesło czerwono-niebieskie (Red Blue Chair);"
+            },
+            {
+              "code": "S1.G2.G297",
+              "label": null,
+              "text": "412) Le Corbusier, twórczość, w tym Villa Savoye w Poissy (bryła), Unité d’Habitation w Marsylii (bryła), kaplica w Ronchamp (bryła, wnętrze, plan), projekt Modulora;"
+            },
+            {
+              "code": "S1.G2.G298",
+              "label": null,
+              "text": "413) Frank Lloyd Wright, Dom nad wodospadem w Bear Run (bryła, wnętrze), Muzeum Guggenheima w Nowym Jorku (bryła, wnętrze);"
+            },
+            {
+              "code": "S1.G2.G299",
+              "label": null,
+              "text": "414) Max Berg, Hala Stulecia we Wrocławiu (bryła);"
+            },
+            {
+              "code": "S1.G2.G300",
+              "label": null,
+              "text": "415) Józef Czajkowski, Pawilon polski na wystawie sztuk dekoracyjnych w Paryżu (dokumentacja fotograficzna);"
+            },
+            {
+              "code": "S1.G2.G301",
+              "label": null,
+              "text": "416) Tadeusz Tołwiński, gmach Muzeum Narodowego w Warszawie (fasada);"
+            },
+            {
+              "code": "S1.G2.G302",
+              "label": null,
+              "text": "417) wybrane przykłady modernizmu w architekturze polskiej, w tym przykład z Gdyni;"
+            },
+            {
+              "code": "S1.G2.G303",
+              "label": null,
+              "text": "418) Edward Hopper, Nocne marki;"
+            },
+            {
+              "code": "S1.G2.G304",
+              "label": null,
+              "text": "419) Jackson Pollock, wybrane obrazy reprezentujące action painting;"
+            },
+            {
+              "code": "S1.G2.G305",
+              "label": null,
+              "text": "420) Mark Rothko, wybrane obrazy reprezentujące nurt color field painting;"
+            },
+            {
+              "code": "S1.G2.G306",
+              "label": null,
+              "text": "421) Willem de Kooning, Woman I;"
+            },
+            {
+              "code": "S1.G2.G307",
+              "label": null,
+              "text": "422) Donald Judd, wybrana praca w estetyce minimal artu;"
+            },
+            {
+              "code": "S1.G2.G308",
+              "label": null,
+              "text": "423) Jean Dubuffet, wybrane dzieło reprezentujące art brut;"
+            },
+            {
+              "code": "S1.G2.G309",
+              "label": null,
+              "text": "424) Richard Hamilton, Co właściwie sprawia, że dzisiejsze mieszkania są tak odmienne, tak pociągające;"
+            },
+            {
+              "code": "S1.G2.G310",
+              "label": null,
+              "text": "425) Jasper Johns, wybrane dzieło z motywem flagi amerykańskiej;"
+            },
+            {
+              "code": "S1.G2.G311",
+              "label": null,
+              "text": "426) Andy Warhol, twórczość, w tym Puszki z zupą Campbell’s, Dyptyk Marilyn;"
+            },
+            {
+              "code": "S1.G2.G312",
+              "label": null,
+              "text": "427) Roy Lichtenstein, wybrane obrazy w konwencji komiksu;"
+            },
+            {
+              "code": "S1.G2.G313",
+              "label": null,
+              "text": "428) Robert Rauschenberg, Łóżko artysty, Monogram;"
+            },
+            {
+              "code": "S1.G2.G314",
+              "label": null,
+              "text": "429) Claes Oldenburg, Two Cheeseburgers, with Everything (Dual Hamburgers);"
+            },
+            {
+              "code": "S1.G2.G315",
+              "label": null,
+              "text": "430) Arman, Akumulacja dzbanków; 431) Niki de Saint Phalle, wybrany przykład Nany;"
+            },
+            {
+              "code": "S1.G2.G316",
+              "label": null,
+              "text": "432) Michelangelo Pistoletto, Wenus wśród szmat;"
+            },
+            {
+              "code": "S1.G2.G317",
+              "label": null,
+              "text": "433) Victor Vasarely, wybrane obrazy w konwencji op-artu;"
+            },
+            {
+              "code": "S1.G2.G318",
+              "label": null,
+              "text": "434) Yves Klein, Antropometrie, Skok w pustkę (fotomontaż);"
+            },
+            {
+              "code": "S1.G2.G319",
+              "label": null,
+              "text": "435) Francis Bacon, malarstwo, w tym wybrane studium Innocentego X według Velázqueza;"
+            },
+            {
+              "code": "S1.G2.G320",
+              "label": null,
+              "text": "436) Lucian Freud, Benefits Supervisor Sleeping;"
+            },
+            {
+              "code": "S1.G2.G321",
+              "label": null,
+              "text": "437) David Hockney, Wielki plusk, Państwo Clark i Percy;"
+            },
+            {
+              "code": "S1.G2.G322",
+              "label": null,
+              "text": "438) Joseph Kosuth, Jedno i trzy krzesła;"
+            },
+            {
+              "code": "S1.G2.G323",
+              "label": null,
+              "text": "439) Robert Smithson, Spiralna grobla;"
+            },
+            {
+              "code": "S1.G2.G324",
+              "label": null,
+              "text": "440) Christo i Jeanne-Claude, opakowanie Reichstagu;"
+            },
+            {
+              "code": "S1.G2.G325",
+              "label": null,
+              "text": "441) Agnes Denes, Pola pszenicy – konfrontacja: wysypisko Battery Park, Dolny Manhattan;"
+            },
+            {
+              "code": "S1.G2.G326",
+              "label": null,
+              "text": "442) Duane Hanson, wybrane rzeźby, w tym Supermarket lady;"
+            },
+            {
+              "code": "S1.G2.G327",
+              "label": null,
+              "text": "443) Richard Estes, wybrana weduta;"
+            },
+            {
+              "code": "S1.G2.G328",
+              "label": null,
+              "text": "444) Allan Kaprow, przebieg wybranego happeningu;"
+            },
+            {
+              "code": "S1.G2.G329",
+              "label": null,
+              "text": "445) Marina Abramović, przebieg wybranego performansu;"
+            },
+            {
+              "code": "S1.G2.G330",
+              "label": null,
+              "text": "446) Joseph Beuys, przebieg performansów: Lubię Amerykę i Ameryka lubi mnie, W jaki sposób wyjaśnić obrazy martwemu zającowi, 7000 dębów;"
+            },
+            {
+              "code": "S1.G2.G331",
+              "label": null,
+              "text": "447) Anselm Kiefer, Wnętrze;"
+            },
+            {
+              "code": "S1.G2.G332",
+              "label": null,
+              "text": "448) Jeff Koons, Michael Jackson i Bubbles, Balloon Dog;"
+            },
+            {
+              "code": "S1.G2.G333",
+              "label": null,
+              "text": "449) Damien Hirst, Fizyczna niemożliwość śmierci w umyśle osoby żyjącej;"
+            },
+            {
+              "code": "S1.G2.G334",
+              "label": null,
+              "text": "450) Jean-Michel Basquiat, wybrana praca;"
+            },
+            {
+              "code": "S1.G2.G335",
+              "label": null,
+              "text": "451) wybrane dzieła graffiti, postgraffiti i street artu, w tym prace Banksy’ego;"
+            },
+            {
+              "code": "S1.G2.G336",
+              "label": null,
+              "text": "452) Ai Weiwei, Ziarna słonecznika;"
+            },
+            {
+              "code": "S1.G2.G337",
+              "label": null,
+              "text": "453) Guerrilla Girls, Do women have to be naked to get into the Met. Museum?; 454) Olafur Eliasson, Ice watch;"
+            },
+            {
+              "code": "S1.G2.G338",
+              "label": null,
+              "text": "455) Lew Rudniew, Pałac Kultury i Nauki w Warszawie (bryła);"
+            },
+            {
+              "code": "S1.G2.G339",
+              "label": null,
+              "text": "456) wybrane osiedle mieszkaniowe z czasów PRL;"
+            },
+            {
+              "code": "S1.G2.G340",
+              "label": null,
+              "text": "457) wybrane obrazy i plakaty socrealistyczne, w tym Podaj cegłę Aleksandra Kobzdeja;"
+            },
+            {
+              "code": "S1.G2.G341",
+              "label": null,
+              "text": "458) Andrzej Wróblewski, malarstwo, w tym Rozstrzelanie VIII, Kolejka trwa;"
+            },
+            {
+              "code": "S1.G2.G342",
+              "label": null,
+              "text": "459) Tadeusz Kantor, twórczość, w tym dokumentacja fotograficzna Umarłej klasy, Panoramicznego happeningu morskiego, Lekcji anatomii według Rembrandta, wybrane dzieło z parasolem;"
+            },
+            {
+              "code": "S1.G2.G343",
+              "label": null,
+              "text": "460) Jerzy Nowosielski, twórczość, w tym Tajemnica narzeczonych, Pantokrator z ikonostasu z Orzeszkowa, Villa dei Misteri, Cerkiew Narodzenia Przenajświętszej Bogarodzicy w Białym Borze;"
+            },
+            {
+              "code": "S1.G2.G344",
+              "label": null,
+              "text": "461) Maria Jarema, wybrana praca abstrakcyjna;"
+            },
+            {
+              "code": "S1.G2.G345",
+              "label": null,
+              "text": "462) Bronisław Linke, Czerwony autobus;"
+            },
+            {
+              "code": "S1.G2.G346",
+              "label": null,
+              "text": "463) wybrane plakaty twórców polskiej szkoły plakatu, w tym Henryk Tomaszewski, plakat do Króla Edypa i do wystawy rzeźb Henry’ego Moore’a;"
+            },
+            {
+              "code": "S1.G2.G347",
+              "label": null,
+              "text": "464) Jerzy Duda-Gracz, wybrana reinterpretacja malarstwa dawnego;"
+            },
+            {
+              "code": "S1.G2.G348",
+              "label": null,
+              "text": "465) Wojciech Fangor, wybrana praca w konwencji op-artu;"
+            },
+            {
+              "code": "S1.G2.G349",
+              "label": null,
+              "text": "466) Alina Szapocznikow, twórczość, w tym Autoportret wielokrotny;"
+            },
+            {
+              "code": "S1.G2.G350",
+              "label": null,
+              "text": "467) Władysław Hasior, twórczość, w tym Wyszywanie charakteru, Ogniste ptaki, wybrany sztandar;"
+            },
+            {
+              "code": "S1.G2.G351",
+              "label": null,
+              "text": "468) Magdalena Abakanowicz, twórczość, w tym wybrany abakan, wybrana praca z tłumem postaci;"
+            },
+            {
+              "code": "S1.G2.G352",
+              "label": null,
+              "text": "469) Roman Opałka, wybrana praca z cyklu 1965/1 – ∞;"
+            },
+            {
+              "code": "S1.G2.G353",
+              "label": null,
+              "text": "470) Łukasz Korolkiewicz, wybrany obraz;"
+            },
+            {
+              "code": "S1.G2.G354",
+              "label": null,
+              "text": "471) Zdzisław Beksiński, wybrane obrazy;"
+            },
+            {
+              "code": "S1.G2.G355",
+              "label": null,
+              "text": "472) Wilhelm Sasnal, Bratki, Shoah (Las);"
+            },
+            {
+              "code": "S1.G2.G356",
+              "label": null,
+              "text": "473) Igor Mitoraj, wybrana rzeźba; 474) Katarzyna Kozyra, Piramida zwierząt, Olimpia;"
+            },
+            {
+              "code": "S1.G2.G357",
+              "label": null,
+              "text": "475) Zbigniew Libera, Lego. Obóz koncentracyjny;"
+            },
+            {
+              "code": "S1.G2.G358",
+              "label": null,
+              "text": "476) Mirosław Bałka, How it is;"
+            },
+            {
+              "code": "S1.G2.G359",
+              "label": null,
+              "text": "477) Joanna Rajkowska, pasaż Róży, Pozdrowienia z Alej Jerozolimskich;"
+            },
+            {
+              "code": "S1.G2.G360",
+              "label": null,
+              "text": "478) Jørn Utzon, Opera w Sydney (bryła);"
+            },
+            {
+              "code": "S1.G2.G361",
+              "label": null,
+              "text": "479) Renzo Piano i Richard Rogers, Centrum Pompidou w Paryżu (elewacje);"
+            },
+            {
+              "code": "S1.G2.G362",
+              "label": null,
+              "text": "480) Ieoh Ming Pei, Szklana Piramida w Luwrze;"
+            },
+            {
+              "code": "S1.G2.G363",
+              "label": null,
+              "text": "481) Charles Moore, Piazza d’Italia w Nowym Orleanie;"
+            },
+            {
+              "code": "S1.G2.G364",
+              "label": null,
+              "text": "482) Frank O. Gehry, Muzeum Guggenheima w Bilbao (bryła);"
+            },
+            {
+              "code": "S1.G2.G365",
+              "label": null,
+              "text": "483) Norman Foster, wieżowiec 30 St Mary Axe w Londynie (bryła);"
+            },
+            {
+              "code": "S1.G2.G366",
+              "label": null,
+              "text": "484) Jean Nouvel, muzeum Luwr w Abu Zabi (bryła – kopuła, wnętrze, plan);"
+            },
+            {
+              "code": "S1.G2.G367",
+              "label": null,
+              "text": "485) Daniel Libeskind, Muzeum Żydowskie w Berlinie (bryła);"
+            },
+            {
+              "code": "S1.G2.G368",
+              "label": null,
+              "text": "486) pracownia Barozzi Veiga, filharmonia w Szczecinie (bryła);"
+            },
+            {
+              "code": "S1.G2.G369",
+              "label": null,
+              "text": "487) Thomas Phifer, Muzeum Sztuki Nowoczesnej w Warszawie (bryła, wnętrze);"
+            },
+            {
+              "code": "S1.G2.G370",
+              "label": null,
+              "text": "488) Rainer Mahlamäki, Muzeum Historii Żydów Polskich POLIN w Warszawie (bryła, wnętrze);"
+            },
+            {
+              "code": "S1.G2.G371",
+              "label": null,
+              "text": "489) studio Kwadrat, Muzeum II Wojny Światowej w Gdańsku (bryła)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Interdyscyplinarność przedmiotu umożliwia uczniowi łączenie wiedzy i umiejętności z różnych dziedzin humanistycznych. Nauczanie historii sztuki można prowadzić w układzie chronologicznym, opierając się na wykazie dzieł obowiązkowych zamieszczonym w treściach nauczania. Zaleca się regularne wprowadzanie ćwiczeń dotyczących analizy i interpretacji dzieł sztuki, tak aby rozwijać umiejętność krytycznej oceny i opisu dzieł oraz zjawisk artystycznych. Należy ćwiczyć umiejętność tworzenia krytycznych i argumentacyjnych wypowiedzi o sztuce w formie ustnej i pisemnej, zwracając uwagę na szeroki kontekst poruszanych tematów. Stałym elementem zajęć powinny być również dyskusje o sztuce. Należy zachęcać uczniów do swobodnego wypowiadania się na temat dzieł sztuki i zjawisk artystycznych. W trakcie realizacji przedmiotu powinno się uwzględniać pracę z tekstami źródłowymi, w tym z wypowiedziami myślicieli, twórców i krytyków o sztuce, oraz z publikacjami popularnonaukowymi.\nZajęcia w klasie powinny być uzupełniane innymi formami, takimi jak: zwiedzanie wystaw, lekcje muzealne, wycieczki, spotkania z artystami, wykłady i prezentacje na temat sztuki w instytucjach zewnętrznych. Należy przy tym wykorzystywać różnorodne metody nauczania, w tym aktywizujące. W procesie nauczania należy zwrócić uwagę na umiejętność korzystania z cyfrowych narzędzi oraz zasobów dostępnych w internecie. Kluczowe jest przy tym kładzenie nacisku na wiarygodność źródeł oraz krytyczną ocenę dostępnych informacji.\nDo realizacji podstawy programowej niezbędna jest sala lekcyjna wyposażona w komputer z dostępem do internetu, głośniki, ekran oraz rzutnik multimedialny. Warto zgromadzić w klasie podstawową literaturę z historii sztuki, w tym albumy z reprodukcjami dzieł sztuki, słowniki terminologiczne i leksykony.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Historia sztuki jest przedmiotem rozwijającym umiejętność świadomego odbioru, analizy i interpretacji dzieł sztuki oraz rozumienia ich znaczenia w kulturze dawnej i współczesnej. Specyfika przedmiotu polega na łączeniu wiedzy o sztuce z kompetencjami poznawczymi, w tym z krytycznym myśleniem, i społecznymi. Uczeń poznaje język sztuki, uczy się rozpoznawać środki wyrazu artystycznego oraz dostrzegać związki między dziełami a kontekstem historycznym, kulturowym, społecznym, biograficznym, środowiskowym, religijnym, filozoficznym i politycznym. Przedmiot kształtuje wrażliwość estetyczną, postawę otwartości wobec różnorodności kulturowej oraz przygotowuje do aktywnego uczestnictwa w kulturze.\nHistoria sztuki w zakresie rozszerzonym obejmuje zasób treści faktograficznych i ikonograficznych oraz terminologię, ze szczególnym uwzględnieniem samodzielnej analizy i interpretacji, porównywania dzieł i nurtów artystycznych oraz wykorzystania różnorodnych kontekstów. Przedmiot rozwija świadome i pogłębione rozumienie zjawisk artystycznych oraz dzieł sztuki, komunikatów wizualnych i zjawisk kulturowych, które współtworzą współczesną rzeczywistość. Uczeń zdobywa pogłębioną wiedzę o dziełach sztuki, twórcach, kierunkach, stylach i zjawiskach artystycznych. Poznaje chronologię dziejów sztuki, posługuje się specjalistyczną terminologią, porównuje dzieła oraz analizuje ich związki z kulturą i społeczeństwem.\nSzczególne znaczenie mają: kontakt z dziełami sztuki przez korzystanie z zasobów muzeów i galerii oraz ich cyfrowych katalogów, interpretacja dzieł, formułowanie argumentów w dyskusji i formach pisemnych. Przedmiot wspiera rozwój umiejętności oceny wiarygodności informacji oraz świadomego korzystania z narzędzi cyfrowych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

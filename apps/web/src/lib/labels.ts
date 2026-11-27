@@ -1,5 +1,8 @@
 import type { LessonStatus } from "@podrecznik/shared";
 
+/** pp2026 → "2026" — rok do dużych cyfr w interfejsie. */
+export const versionYear = (versionId: string) => versionId.replace(/^pp/, "");
+
 /** Rok szkolny zaczyna się 1 września: listopad 2026 → "2026/2027". */
 export function currentSchoolYear(d = new Date()): string {
   const y = d.getFullYear();

@@ -1,0 +1,360 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "ksztalcenie-obronne",
+  "subjectName": "Kształcenie obronne",
+  "level": null,
+  "variant": null,
+  "grades": [
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-958",
+    "act": "Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260958.txt",
+    "pages": "2–5"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "label": "1.",
+      "title": null,
+      "text": "Rozumienie i krytyczna ocena podstaw bezpieczeństwa państwa."
+    },
+    {
+      "code": "2",
+      "label": "2.",
+      "title": null,
+      "text": "Rozumienie i krytyczna ocena uwarunkowań bezpieczeństwa ludzi."
+    },
+    {
+      "code": "3",
+      "label": "3.",
+      "title": null,
+      "text": "Rozwijanie umiejętności przewidywania zagrożeń, zapobiegania zagrożeniom i działania w sytuacjach zagrożeń."
+    },
+    {
+      "code": "4",
+      "label": "4.",
+      "title": null,
+      "text": "Rozwijanie umiejętności udzielania pierwszej pomocy osobom poszkodowanym."
+    },
+    {
+      "code": "5",
+      "label": "5.",
+      "title": null,
+      "text": "Rozwijanie gotowości do dbania o innych i o otoczenie oraz do podejmowania działań na rzecz dobra wspólnego w kontekście bezpieczeństwa."
+    },
+    {
+      "code": "6",
+      "label": "6.",
+      "title": null,
+      "text": "Budowanie i wzmacnianie postaw proobronnych, czyli gotowości do obrony kraju."
+    }
+  ],
+  "generalGoalsNotes": "Kształcenie obronne buduje odporność społeczną przez rozwijanie świadomości w zakresie bezpieczeństwa państwa i obywateli, przygotowanie, rozumiane jako przewidywanie zagrożeń i zapobieganie zagrożeniom, a jeżeli to konieczne, właściwe reagowanie w sytuacjach zagrożenia oraz znajomość struktur odpowiedzialnych za obronność państwa. Kształcenie obronne ma na celu także wzmocnienie postaw proobronnych przez budowanie gotowości do przetrwania w przypadku wystąpienia zagrożeń nadzwyczajnych.\n\nProces nauczania i uczenia się kształcenia obronnego w każdym z trzech działów obejmuje dwa równoważne elementy: opanowanie wiedzy i umiejętności opisanych w wymaganiach szczegółowych oraz realizację doświadczeń edukacyjnych. Elementy te wzajemnie się uzupełniają, co pozwala optymalizować osiąganie celów kształcenia. Wsparciem tego procesu jest współpraca z podmiotami zewnętrznymi, prowadzącymi działalność edukacyjną w tym obszarze.\n\nZajęcia kształcenia obronnego są okazją do rozwijania szeregu kompetencji przekrojowych, w szczególności rozwiązywania problemów, współpracy, kierowania sobą oraz dbania o innych. Stanowią też ważny element rozwijania sprawczości uczniów, szczególnie poczucia przekonania o własnej skuteczności i umiejętności samoregulacji.\n\nProces nauczania i uczenia się prowadzi uczniów do zdobycia następujących umiejętności:\n1) przewidywania zagrożeń i zapobiegania zagrożeniom, a jeżeli to konieczne – właściwego reagowania w sytuacjach ich wystąpienia;\n2) udzielania pierwszej pomocy osobom poszkodowanym;\n3) dbania o innych i o otoczenie w zakresie bezpieczeństwa;\n4) przetrwania w przypadku wystąpienia zagrożeń nadzwyczajnych.",
+  "sections": [
+    {
+      "code": "1",
+      "label": "1.",
+      "title": "Bezpieczeństwo i ochrona ludności przed skutkami zagrożeń nadzwyczajnych.",
+      "guidingQuestion": "Czym jest bezpieczeństwo państwa i ludzi oraz jak pozostać bezpiecznym?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "1.1",
+          "label": "1)",
+          "text": "wyjaśnia, od jakich czynników zależy bezpieczeństwo Polski, ocenia aktualną sytuację bezpieczeństwa kraju oraz identyfikuje działania obywateli i władz państwa wzmacniające bezpieczeństwo Polski;",
+          "items": []
+        },
+        {
+          "code": "1.2",
+          "label": "2)",
+          "text": "rozpoznaje komunikaty alarmowe i ostrzegawcze, w szczególności alerty Rządowego Centrum Bezpieczeństwa i regionalnego systemu ostrzegania, sygnały dźwiękowe i stosuje się do nich w sytuacji wystąpienia zagrożenia oraz weryfikuje informacje o zagrożeniach w wiarygodnych źródłach;",
+          "items": []
+        },
+        {
+          "code": "1.3",
+          "label": "3)",
+          "text": "wyjaśnia zasady ewakuacji w sytuacjach zagrożenia i przygotowuje się do niej;",
+          "items": []
+        },
+        {
+          "code": "1.4",
+          "label": "4)",
+          "text": "wyjaśnia rolę Sił Zbrojnych Rzeczypospolitej Polskiej, służb ratowniczych i innych podmiotów odpowiedzialnych za bezpieczeństwo państwa;",
+          "items": []
+        },
+        {
+          "code": "1.5",
+          "label": "5)",
+          "text": "identyfikuje zagrożenia nadzwyczajne, w szczególności klęski żywiołowe, pożar, powódź, awarie, wypadki komunikacyjne, katastrofy, epidemie, działania terrorystyczne, cyberzagrożenia, a także wyjaśnia najważniejsze zasady zachowania się w przypadku wystąpienia wybranych spośród tych zagrożeń;",
+          "items": []
+        },
+        {
+          "code": "1.6",
+          "label": "6)",
+          "text": "rozpoznaje dezinformację w obszarze bezpieczeństwa i wyjaśnia jej możliwe skutki.",
+          "items": []
+        },
+        {
+          "code": "1.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "1.p1.1",
+              "label": "1)",
+              "text": "posługuje się gaśnicą lub innym podręcznym sprzętem gaśniczym;",
+              "items": []
+            },
+            {
+              "code": "1.p1.2",
+              "label": "2)",
+              "text": "ocenia bezpieczeństwo wybranych miejsc, zwłaszcza domu, przestrzeni publicznej i cyfrowej;",
+              "items": []
+            },
+            {
+              "code": "1.p1.3",
+              "label": "3)",
+              "text": "opisuje działania informacyjne kierowane do społeczności lokalnej w sytuacjach kryzysowych i potrafi podjąć je w sytuacji zagrożenia;",
+              "items": []
+            },
+            {
+              "code": "1.p1.4",
+              "label": "4)",
+              "text": "charakteryzuje wybrane organizacje społeczne działające na rzecz bezpieczeństwa i w miarę możliwości angażuje się w działania jednej z nich.",
+              "items": []
+            }
+          ],
+          "kind": "wymagania-do-wyboru"
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "label": "2.",
+      "title": "Podstawy pierwszej pomocy.",
+      "guidingQuestion": "Jak udzielać pierwszej pomocy?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "2.1",
+          "label": "1)",
+          "text": "uzasadnia konieczność udzielania pierwszej pomocy i wyjaśnia obowiązki świadka zdarzenia;",
+          "items": []
+        },
+        {
+          "code": "2.2",
+          "label": "2)",
+          "text": "potrafi zastosować zasady bezpiecznego postępowania przy udzielaniu pierwszej pomocy;",
+          "items": []
+        },
+        {
+          "code": "2.3",
+          "label": "3)",
+          "text": "potrafi wezwać pomoc w sytuacjach zagrożenia;",
+          "items": []
+        },
+        {
+          "code": "2.4",
+          "label": "4)",
+          "text": "opisuje konieczną zawartość apteczki pierwszej pomocy;",
+          "items": []
+        },
+        {
+          "code": "2.5",
+          "label": "5)",
+          "text": "dobiera środki opatrunkowe odpowiednio do rodzaju urazu oraz proponuje zastępcze środki opatrunkowe;",
+          "items": []
+        },
+        {
+          "code": "2.6",
+          "label": "6)",
+          "text": "wyjaśnia zasady postępowania z osobą przytomną, nieprzytomną oddychającą i nieoddychającą oraz potrafi podjąć odpowiednie działania ratunkowe z zastosowaniem algorytmu pierwszej pomocy;",
+          "items": []
+        },
+        {
+          "code": "2.7",
+          "label": "7)",
+          "text": "wykonuje podstawowe czynności resuscytacyjne z wykorzystaniem fantomów i defibrylatora zewnętrznego AED oraz wyszukuje lokalizacje defibrylatorów AED w przestrzeni publicznej za pomocą aplikacji mobilnych;",
+          "items": []
+        },
+        {
+          "code": "2.8",
+          "label": "8)",
+          "text": "potrafi udzielić pierwszej pomocy osobie poszkodowanej, zwłaszcza w przypadku urazów kostno-stawowych kończyn i krwawień kończyn, tonięcia, oparzeń i zadławienia, w tym z użyciem aplikacji mobilnych wspierających udzielanie pierwszej pomocy.",
+          "items": []
+        },
+        {
+          "code": "2.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "2.p1.1",
+              "label": "1)",
+              "text": "wykonuje na fantomach dziecka i niemowlęcia rękoczyn ratunkowy w przypadku zadławienia;",
+              "items": []
+            },
+            {
+              "code": "2.p1.2",
+              "label": "2)",
+              "text": "przedstawia zasady pierwszej pomocy w przypadkach nagłego zagrożenia zdrowotnego, w szczególności zawału serca, wstrząsu, udaru, utraty przytomności, cukrzycy, wstrząsu mózgu, porażenia prądem, epilepsji, zatrucia, w tym czadem, ukąszenia i użądlenia;",
+              "items": []
+            },
+            {
+              "code": "2.p1.3",
+              "label": "3)",
+              "text": "demonstruje techniki i zasady podnoszenia oraz ewakuacji poszkodowanych;",
+              "items": []
+            },
+            {
+              "code": "2.p1.4",
+              "label": "4)",
+              "text": "opisuje sposoby radzenia sobie ze stresem i z lękiem w sytuacji zagrożenia i potrafi je zastosować;",
+              "items": []
+            },
+            {
+              "code": "2.p1.5",
+              "label": "5)",
+              "text": "wyjaśnia zasady pierwszej pomocy w sytuacji użycia broni konwencjonalnej.",
+              "items": []
+            }
+          ],
+          "kind": "wymagania-do-wyboru"
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "label": "3.",
+      "title": "Kształtowanie postaw proobronnych.",
+      "guidingQuestion": "Jak przetrwać w przypadku wystąpienia zagrożeń nadzwyczajnych?",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "3.1",
+          "label": "1)",
+          "text": "dokonuje prostych pomiarów drogi marszu oraz pomiarów przybliżonych odległości od przedmiotów terenowych;",
+          "items": []
+        },
+        {
+          "code": "3.2",
+          "label": "2)",
+          "text": "orientuje się w terenie za pomocą identyfikowania charakterystycznych obiektów i za pomocą mapy;",
+          "items": []
+        },
+        {
+          "code": "3.3",
+          "label": "3)",
+          "text": "wyjaśnia i potrafi zastosować podstawowe zasady działania związane z koniecznością przetrwania w warunkach terenowych w sytuacji zagrożenia, uwzględniając ograniczenia ludzkiego organizmu;",
+          "items": []
+        },
+        {
+          "code": "3.4",
+          "label": "4)",
+          "text": "wyjaśnia podstawowe zasady działania związane z koniecznością przetrwania w terenie zurbanizowanym w sytuacji masowych zniszczeń, braku dostaw energii elektrycznej, braku ogrzewania, braku kanalizacji oraz dostępu do wody;",
+          "items": []
+        },
+        {
+          "code": "3.5",
+          "label": "5)",
+          "text": "zna podstawowe zasady zachowania się w sytuacji wzięcia zakładnika i reagowania w przypadku zachowań napastnika oraz potrafi zastosować zasadę „uciekaj, schowaj się, walcz” w konkretnym scenariuszu.",
+          "items": []
+        },
+        {
+          "code": "3.p1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "3.p1.1",
+              "label": "1)",
+              "text": "wyznacza azymut za pomocą kompasu i maszeruje w terenie, utrzymując wyznaczony kierunek;",
+              "items": []
+            },
+            {
+              "code": "3.p1.2",
+              "label": "2)",
+              "text": "wyznacza kierunki stron świata za pomocą ciał niebieskich, zegarka i kompasu;",
+              "items": []
+            },
+            {
+              "code": "3.p1.3",
+              "label": "3)",
+              "text": "wykonuje szkic drogi marszu i plan sytuacyjny;",
+              "items": []
+            },
+            {
+              "code": "3.p1.4",
+              "label": "4)",
+              "text": "wybiera miejsce i planuje wyposażenie schronienia lub miejsca przetrwania w warunkach kryzysowych.",
+              "items": []
+            }
+          ],
+          "kind": "wymagania-do-wyboru"
+        }
+      ]
+    },
+    {
+      "code": "p1",
+      "label": null,
+      "title": "Doświadczenia edukacyjne",
+      "intro": "W ramach zajęć kształcenie obronne uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój fizyczny, psychiczny, społeczny i osobisty oraz budują poczucie sprawczości i odpowiedzialności. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje przekrojowe oraz rozwijają umiejętności organizacyjne, komunikacyjne i współpracę. Uczeń:",
+      "items": [
+        {
+          "code": "p1.1",
+          "label": "1)",
+          "text": "podejmuje działania w symulowanych sytuacjach zagrożeń nadzwyczajnych, w tym uczestniczy w ewakuacji szkoły lub budynku użyteczności publicznej, opracowuje klasowy plan zachowania się w przypadku wybranych zagrożeń, z uwzględnieniem potrzeb uczniów ze szczególnymi potrzebami, w tym z niepełnosprawnościami, bierze udział w ćwiczeniach rozpoznawania sygnałów alarmowych i reagowania na komunikaty ostrzegawcze;",
+          "items": []
+        },
+        {
+          "code": "p1.2",
+          "label": "2)",
+          "text": "analizuje minimum dwa rzeczywiste przypadki zagrożeń nadzwyczajnych, w tym jeden będący efektem działania człowieka i jeden przykład katastrofy naturalnej, oraz proponuje strategie działania w tych sytuacjach;",
+          "items": []
+        },
+        {
+          "code": "p1.3",
+          "label": "3)",
+          "text": "bierze udział w warsztatach z udzielania pierwszej pomocy, w czasie których ćwiczy wzywanie pomocy, stosowanie środków ochrony, w tym bezpieczne zdejmowanie rękawiczek z imitacją krwi, układanie poszkodowanego w pozycji bezpiecznej, wykonywanie resuscytacji krążeniowo-oddechowej, w tym z użyciem defibrylatora AED, zachowanie się w sytuacji wstrząsu anafilaktycznego i kardiogennego, omdlenia i napadu padaczki, tamowanie różnych rodzajów krwotoków, wykonywanie temblaka, bandażowanie i unieruchamianie kończyn przy różnych urazach, udzielanie pierwszej pomocy i ewakuacji poszkodowanych w symulacji wypadku w ruchu lądowym;",
+          "items": []
+        },
+        {
+          "code": "p1.4",
+          "label": "4)",
+          "text": "pracując w grupie, wykonuje obliczenia podczas marszu, mierzy czas i odległości (w metrach, krokach, parokrokach), szacuje dystans do obiektów terenowych i porównuje mapę z otaczającym ją terenem, identyfikując charakterystyczne punkty i obiekty, aby określić swoje położenie;",
+          "items": []
+        },
+        {
+          "code": "p1.5",
+          "label": "5)",
+          "text": "kompletuje plecak przetrwania (dobierając wyposażenie do przewidywanych warunków terenowych, własnych potrzeb oraz możliwości), porównuje propozycje z innymi, omawia je na forum klasy;",
+          "items": []
+        },
+        {
+          "code": "p1.6",
+          "label": "6)",
+          "text": "pracując w grupie, wykonuje różnymi sposobami proste urządzenia do pozyskiwania wody pitnej w terenie;",
+          "items": []
+        },
+        {
+          "code": "p1.7",
+          "label": "7)",
+          "text": "w sytuacji kryzysowej wyszukuje informacje oraz komunikaty bez możliwości skorzystania z telefonu i Internetu, a także identyfikuje sposoby przekazania zdobytych informacji innym potrzebującym.",
+          "items": []
+        }
+      ],
+      "kind": "doswiadczenia-edukacyjne"
+    }
+  ],
+  "requirementsNotes": "W poszczególnych działach przewidziano wymagania do wyboru, które nauczyciel wybiera do realizacji z klasą, tj. przynajmniej jedno wymaganie w ramach danego działu.",
+  "conditions": "Zajęcia kształcenia obronnego mają charakter praktyczny i powinny być realizowane z wykorzystaniem metod aktywizujących, opartych na ćwiczeniach praktycznych, pracy w grupie, działaniach terenowych oraz symulacjach realistycznych sytuacji zagrożeń. Kluczowe jest stworzenie uczniom bezpiecznych warunków do aktywnego uczestnictwa w zajęciach – zarówno w szkole, jak i poza jej budynkiem.\nRealizacja celów kształcenia wymaga wyposażenia pracowni w: fantomy, ćwiczebne defibrylatory AED, środki opatrunkowe, kompasy, apteczki szkoleniowe, radiotelefony do cywilnej łączności radiowej bez licencji typu PMR (tzw. walkie-talkie), mapy oraz w inny sprzęt potrzebny do prowadzenia symulacji i zajęć terenowych.\nObowiązkowym elementem kształcenia obronnego są warsztaty z pierwszej pomocy i zajęcia terenowe, które powinny być planowane z uwzględnieniem zasad bezpieczeństwa oraz dostosowane do warunków lokalnych. Wskazane jest, aby nauczyciel podejmował współpracę z instytucjami ratowniczymi, ze służbami mundurowymi, z organizacjami społecznymi oraz jednostkami samorządu terytorialnego, które działają na rzecz bezpieczeństwa i obronności (m.in. z Wojskiem Polskim, Policją, Państwową i Ochotniczą Strażą Pożarną, podmiotami uprawnionymi do wykonywania ratownictwa górskiego – GOPR i TOPR, podmiotami uprawnionymi do wykonywania ratownictwa wodnego, Polskim Czerwonym Krzyżem, organizacjami proobronnymi oraz z Ministerstwem Obrony Narodowej).\nKształcenie obronne wspiera rozwój kompetencji przekrojowych i sprawczości uczniów – przez umożliwienie im działania, podejmowania decyzji, współpracy w grupie oraz refleksji nad skutkami własnych wyborów. Formy pracy powinny promować samodzielność, odpowiedzialność i praktyczne wykorzystanie wiedzy. Kształcenie obronne powinno być także skorelowane z innymi działaniami szkoły w obszarze wychowania i profilaktyki oraz – tam gdzie to możliwe – z projektami edukacyjnymi o charakterze interdyscyplinarnym.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "42 wymagań szczegółowych (łącznie z podpunktami), 6 celów ogólnych. Nowy przedmiot zastępujący edukację dla bezpieczeństwa (Dz.U. 2026 poz. 958). Tekst składany w DzU (dzielenie wyrazów usunięte; kolumny „X” tabel usunięte, jeśli były)."
+  }
+}

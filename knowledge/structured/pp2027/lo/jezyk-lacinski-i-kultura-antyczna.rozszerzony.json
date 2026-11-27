@@ -1,0 +1,862 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+  "subjectName": "Język łaciński i kultura antyczna",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-jezyk-lacinski-i-kultura-antyczna-rozszerzony",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_lacinski_i_kultura_antyczna_zakres_rozszerzony.txt",
+    "pages": "2–11"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie i tłumaczenie tekstów łacińskich z użyciem słownika łacińsko-polskiego",
+      "text": "Rozumienie i tłumaczenie tekstów łacińskich z użyciem słownika łacińsko-polskiego."
+    },
+    {
+      "code": "2",
+      "title": "Wykorzystywanie znajomości fleksji, składni i leksyki języka łacińskiego oraz znajomości realiów kulturowych do tworzenia poprawnego pod względem językowym i rzeczowym tłumaczenia tekstu łacińskiego",
+      "text": "Wykorzystywanie znajomości fleksji, składni i leksyki języka łacińskiego oraz znajomości realiów kulturowych do tworzenia poprawnego pod względem językowym i rzeczowym tłumaczenia tekstu łacińskiego."
+    },
+    {
+      "code": "3",
+      "title": "Identyfikowanie, tworzenie i przekształcanie form morfologicznych i struktur składniowych języka łacińskiego",
+      "text": "Identyfikowanie, tworzenie i przekształcanie form morfologicznych i struktur składniowych języka łacińskiego."
+    },
+    {
+      "code": "4",
+      "title": "Wskazywanie, analizowanie i charakteryzowanie związków między językiem łacińskim a językiem polskim i innymi językami nowożytnymi",
+      "text": "Wskazywanie, analizowanie i charakteryzowanie związków między językiem łacińskim a językiem polskim i innymi językami nowożytnymi."
+    },
+    {
+      "code": "5",
+      "title": "Wymienianie i objaśnianie wywodzących się z języka łacińskiego i kultury antycznej terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych",
+      "text": "Wymienianie i objaśnianie wywodzących się z języka łacińskiego i kultury antycznej terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych."
+    },
+    {
+      "code": "6",
+      "title": "Twórcze stosowanie wywodzących się z języka łacińskiego i kultury antycznej terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych, w szczególności w dyskusjach i debatach społecznych",
+      "text": "Twórcze stosowanie wywodzących się z języka łacińskiego i kultury antycznej terminów, pojęć, wyrażeń, sentencji i związków frazeologicznych, w szczególności w dyskusjach i debatach społecznych."
+    },
+    {
+      "code": "7",
+      "title": "Analizowanie i charakteryzowanie związków kulturowych między grecko-rzymskim antykiem, jego dziedzictwem i współczesną kulturą, prowadzące do rozumienia tego dziedzictwa jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej",
+      "text": "Analizowanie i charakteryzowanie związków kulturowych między grecko-rzymskim antykiem, jego dziedzictwem i współczesną kulturą, prowadzące do rozumienia tego dziedzictwa jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej."
+    },
+    {
+      "code": "8",
+      "title": "Krytyczne wykorzystywanie wiedzy z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach w języku polskim oraz w innych działaniach",
+      "text": "Krytyczne wykorzystywanie wiedzy z zakresu języka łacińskiego i kultury antycznej w samodzielnie formułowanych wypowiedziach w języku polskim oraz w innych działaniach."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "W działach I i III przewidziano wymagania do wyboru, z których nauczyciel, uwzględniając warunki organizacyjne i zainteresowania uczniów, wybiera do realizacji z klasą jedno wymaganie w ramach danego działu.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Rozumienie i tłumaczenie tekstów łacińskich",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wskazuje główną myśl tekstu oraz znajduje w nim określone informacje;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "wykorzystuje znajomość gramatyki, leksyki i idiomatyki łacińskiej oraz kontekstu kulturowego do zrozumienia i przetłumaczenia tekstu;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "korzysta ze słownika łacińsko-polskiego i wybiera właściwe znaczenie słów;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "tłumaczy na język polski teksty łacińskie z następującego kanonu, z zachowaniem poprawności językowej:",
+          "items": [
+            {
+              "code": "I.4.a",
+              "label": "a)",
+              "text": "Cicero: De amicitia, De senectute, In Verrem, In Catilinam, Pro Archia poeta, Disputationes Tusculanae,",
+              "items": []
+            },
+            {
+              "code": "I.4.b",
+              "label": "b)",
+              "text": "Caesar: Commentarii de bello Gallico,",
+              "items": []
+            },
+            {
+              "code": "I.4.c",
+              "label": "c)",
+              "text": "Nepos: De viris illustribus (Hannibal, Epaminondas, Aristides, Themistocles, Cato),",
+              "items": []
+            },
+            {
+              "code": "I.4.d",
+              "label": "d)",
+              "text": "Res gestae Divi Augusti,",
+              "items": []
+            },
+            {
+              "code": "I.4.e",
+              "label": "e)",
+              "text": "Hyginus: Fabulae,",
+              "items": []
+            },
+            {
+              "code": "I.4.f",
+              "label": "f)",
+              "text": "Seneca: Epistulae morales ad Lucilium.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "I.G1.1",
+              "label": "1)",
+              "text": "rozumie i tłumaczy na język polski co najmniej jeden fragment prozatorskiego tekstu łacińskiego spoza kanonu określonego w dziale I pkt 4, wybrany z następujących dzieł:",
+              "items": [
+                {
+                  "code": "I.G1.1.a",
+                  "label": "a)",
+                  "text": "Livius, Ab Urbe condita,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.b",
+                  "label": "b)",
+                  "text": "Plinius, Epistulae,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.c",
+                  "label": "c)",
+                  "text": "Tacitus, Germania,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.d",
+                  "label": "d)",
+                  "text": "Vulgata, Testamentum Novum,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.e",
+                  "label": "e)",
+                  "text": "Gall Anonim, Chronica,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.f",
+                  "label": "f)",
+                  "text": "Jan Długosz, Annales,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.1.g",
+                  "label": "g)",
+                  "text": "Andrzej Frycz Modrzewski, De Republica emendanda;",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "I.G1.2",
+              "label": "2)",
+              "text": "rozumie i tłumaczy na język polski co najmniej jeden fragment łacińskiego tekstu poetyckiego wybranego z twórczości następujących autorów:",
+              "items": [
+                {
+                  "code": "I.G1.2.a",
+                  "label": "a)",
+                  "text": "Catullus,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.b",
+                  "label": "b)",
+                  "text": "Vergilius,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.c",
+                  "label": "c)",
+                  "text": "Horatius,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.d",
+                  "label": "d)",
+                  "text": "Ovidius,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.e",
+                  "label": "e)",
+                  "text": "Martialis,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.f",
+                  "label": "f)",
+                  "text": "Klemens Janicki,",
+                  "items": []
+                },
+                {
+                  "code": "I.G1.2.g",
+                  "label": "g)",
+                  "text": "Jan Kochanowski.",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Świadomość językowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "identyfikuje, tworzy i przekształca formy morfologiczne:",
+          "items": [
+            {
+              "code": "II.1.a",
+              "label": "a)",
+              "text": "rzeczowników regularnych deklinacji I–V,",
+              "items": []
+            },
+            {
+              "code": "II.1.b",
+              "label": "b)",
+              "text": "rzeczowników nieregularnych: Iuppiter, deus, domus, vis,",
+              "items": []
+            },
+            {
+              "code": "II.1.c",
+              "label": "c)",
+              "text": "przymiotników deklinacji I–III w stopniu równym, wyższym i najwyższym, w tym nieregularnych form stopnia wyższego i najwyższego przymiotników: bonus, malus, parvus, magnus, multi,",
+              "items": []
+            },
+            {
+              "code": "II.1.d",
+              "label": "d)",
+              "text": "zaimków: is, quis, qui, hic, ille, iste, ipse oraz zaimków osobowych i dzierżawczych,",
+              "items": []
+            },
+            {
+              "code": "II.1.e",
+              "label": "e)",
+              "text": "liczebników głównych i porządkowych: 1–20, 30, 40, 50, 60, 70, 80, 90, 100, 1000,",
+              "items": []
+            },
+            {
+              "code": "II.1.f",
+              "label": "f)",
+              "text": "przysłówków pochodzących od przymiotników deklinacji I–III w stopniu równym, wyższym i najwyższym, w tym nieregularnych form stopnia wyższego i najwyższego przysłówków: bene, male, parum, magnopere, multum, diu, saepe,",
+              "items": []
+            },
+            {
+              "code": "II.1.g",
+              "label": "g)",
+              "text": "czasowników regularnych koniugacji I–IV:",
+              "items": [
+                {
+                  "code": "II.1.g.t1",
+                  "label": "–",
+                  "text": "tryb orzekający (indicativus) w stronie czynnej i biernej w czasach: praesens, imperfectum, futurum I, perfectum, plusquamperfectum,",
+                  "items": []
+                },
+                {
+                  "code": "II.1.g.t2",
+                  "label": "–",
+                  "text": "tryb łączący (coniunctivus) w stronie czynnej i biernej w czasach: praesens, imperfectum, perfectum, plusquamperfectum,",
+                  "items": []
+                },
+                {
+                  "code": "II.1.g.t3",
+                  "label": "–",
+                  "text": "tryb rozkazujący (imperativus) w stronie czynnej w czasie praesens,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "II.1.h",
+              "label": "h)",
+              "text": "bezokoliczników: infinitivus praesentis activi, infinitivus praesentis passivi, infinitivus perfecti activi, infinitivus perfecti passivi,",
+              "items": []
+            },
+            {
+              "code": "II.1.i",
+              "label": "i)",
+              "text": "imiesłowów: participium praesentis activi, participium perfecti passivi, participium futuri passivi (gerundivum),",
+              "items": []
+            },
+            {
+              "code": "II.1.j",
+              "label": "j)",
+              "text": "czasowników z grupy verba deponentia oraz czasowników nieregularnych i ich wybranych złożeń (composita): sum, possum, adsum, volo, nolo, fio, eo, abeo, redeo, obeo, fero, affero, aufero, differo;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "rozpoznaje części zdania: podmiot, orzeczenie, dopełnienie, przydawkę, okolicznik;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "identyfikuje, tworzy i przekształca struktury składniowe:",
+          "items": [
+            {
+              "code": "II.3.a",
+              "label": "a)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,",
+              "items": []
+            },
+            {
+              "code": "II.3.b",
+              "label": "b)",
+              "text": "nominativus jako orzecznik, nominativus duplex, genetivus partitivus, dativus possessivus, dativus auctoris, accusativus duplex, ablativus temporis, ablativus comparationis oraz wyrażenia przyimkowe,",
+              "items": []
+            },
+            {
+              "code": "II.3.c",
+              "label": "c)",
+              "text": "konstrukcje składniowe: accusativus cum infinitivo, nominativus cum infinitivo, coniugatio periphrastica passiva, ablativus absolutus, bezprzyimkowe użycie nazw miast,",
+              "items": []
+            },
+            {
+              "code": "II.3.d",
+              "label": "d)",
+              "text": "typy zdań podrzędnych: zdania okolicznikowe czasu, przyczyny, przyzwolenia, warunku, celu i skutku, zdania dopełnieniowe;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "rozpoznaje i stosuje słownictwo występujące w tłumaczonych tekstach, określonych w kanonie w dziale I pkt 4;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wyjaśnia wywodzące się z języka łacińskiego terminy i pojęcia;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "rozpoznaje i stosuje łacińskie wyrażenia i związki frazeologiczne obecne we współczesnej komunikacji;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "wskazuje i analizuje związki między językiem łacińskim a językiem polskim i innymi językami nowożytnymi.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Świadomość kulturowa",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "korzysta z czytanych tekstów łacińskich, przekładów literatury antycznej i opracowań jako źródeł wiedzy o kulturze antycznej;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "omawia zjawiska z zakresu kultury antycznej i jej recepcji w obszarach tematycznych:",
+          "items": [
+            {
+              "code": "III.2.a",
+              "label": "a)",
+              "text": "mity w tekstach literackich i dziełach sztuki starożytnej:",
+              "items": [
+                {
+                  "code": "III.2.a.t1",
+                  "label": "–",
+                  "text": "mity o początkach: powstanie świata, narodziny bogów, pierwotne bóstwa, tytani i tytanidy: Chaos, Uranos, Gaja (Tellus), Kronos (Saturn), Reja, Helios (Sol), Selene (Luna), Eos (Aurora),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t2",
+                  "label": "–",
+                  "text": "bogowie olimpijscy pierwszego i drugiego pokolenia, ich greckie i rzymskie imiona oraz domeny: Hestia (Westa) jako patronka państwa i domu; Demeter (Ceres) jako bogini plonów; Hera (Junona) jako bogini małżeństwa i archetyp zazdrosnej macochy; Hades (Pluton) jako władca zaświatów; Posejdon (Neptun) jako bóg morza; Zeus (Jowisz) jako władca Olimpu, strażnik porządku, ojciec bogów i herosów; Afrodyta (Wenus) jako bogini miłości; Persefona (Prozerpina) jako bogini podziemia; Apollo jako bóg sztuki i muzyki, przewodnik Muz, patron wyroczni; Artemida (Diana) jako bogini łowów; Ares (Mars) jako bóg wojny; Atena (Minerwa) jako bogini mądrości, opiekunka rzemiosła i wojny, patronka Aten; Hefajstos (Wulkan) jako boski kowal; Hermes (Merkury) jako wysłannik bogów, bóg podróżnych i złodziei; Dionizos (Bachus) jako bóg wina i patron teatru,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t3",
+                  "label": "–",
+                  "text": "mity homeryckie: Iliada (inwokacja, główne wątki fabularne – gniew Achillesa, spór Achillesa z Agamemnonem, śmierć Patroklosa, pojedynek Achillesa z Hektorem, wykupienie zwłok Hektora), Odyseja (inwokacja, główne wątki fabularne – przygody Odyseusza, pokonanie zalotników i odzyskanie tronu),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t4",
+                  "label": "–",
+                  "text": "mity o herosach: dwanaście prac Heraklesa (Herkulesa), Prometeusz, Tezeusz i Minotaur,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t5",
+                  "label": "–",
+                  "text": "mity o dramatach ludzkich: główne wątki tragedii Król Edyp Sofoklesa, Medea Eurypidesa,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t6",
+                  "label": "–",
+                  "text": "mit o założeniu Rzymu,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t7",
+                  "label": "–",
+                  "text": "mity o podróży: Eneida Wergiliusza (inwokacja, główne wątki fabularne, spotkanie Eneasza z ojcem w ks. VI), podróż Eneasza, powrót Agamemnona spod Troi,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t8",
+                  "label": "–",
+                  "text": "mity o przemianach: Metamorfozy Owidiusza (Narcyz i Echo, Arachne, Dedal i Ikar, Orfeusz i Eurydyka),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.a.t9",
+                  "label": "–",
+                  "text": "kanoniczne dzieła sztuki antycznej: kyliks Eksekiasa, dzieła Fidiasza, Apollo Belwederski, Nike z Samotraki, Wenus z Milo, Grupa Laokoona,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.b",
+              "label": "b)",
+              "text": "religia państwowa i prywatna, filozofia:",
+              "items": [
+                {
+                  "code": "III.2.b.t1",
+                  "label": "–",
+                  "text": "religijność grecka i rzymska (kult bogów i herosów, składanie ofiar, rzymskie bóstwa domowe, wyrocznie i wróżbiarstwo, obyczaje pogrzebowe, kult cesarski),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.b.t2",
+                  "label": "–",
+                  "text": "narodziny filozofii (filozofia przyrody), Sokrates i narodziny filozofii człowieka, Platon i Arystoteles jako myśliciele i uczeni, stoicyzm,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.b.t3",
+                  "label": "–",
+                  "text": "chrześcijaństwo w świecie rzymskim (chrześcijanie a państwo rzymskie, prześladowania, symbole i znaki w sztuce chrześcijańskiej, Septuaginta, Vulgata),",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.c",
+              "label": "c)",
+              "text": "życie polityczne i obywatelskie:",
+              "items": [
+                {
+                  "code": "III.2.c.t1",
+                  "label": "–",
+                  "text": "charakterystyczne zjawiska: poleis, niewolnictwo, demokracja ateńska, rzymska republika, pryncypat, Imperium Romanum, pax Romana,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.c.t2",
+                  "label": "–",
+                  "text": "retoryka w Atenach i Rzymie (Demostenes, Cyceron),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.c.t3",
+                  "label": "–",
+                  "text": "antyczne wzorce obywatelskie (Leonidas, Perykles, Lucjusz Juniusz Brutus, Klelia, Cyncynat, Kornelia matka Grakchów, Katon),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.c.t4",
+                  "label": "–",
+                  "text": "archetypy wroga-barbarzyńcy (Kserkses, Hannibal, Wercyngetoryks),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.c.t5",
+                  "label": "–",
+                  "text": "prawo rzymskie (kodyfikacja, ius i lex),",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.d",
+              "label": "d)",
+              "text": "społeczeństwo i obyczaje:",
+              "items": [
+                {
+                  "code": "III.2.d.t1",
+                  "label": "–",
+                  "text": "wychowanie i edukacja w Grecji (paideia),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t2",
+                  "label": "–",
+                  "text": "współzawodnictwo (agon), sport,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t3",
+                  "label": "–",
+                  "text": "igrzyska w Grecji i ich religijny charakter, kalokagathia (wzorce atlety: Doryforos Polikleta, Dyskobol Myrona, Apoksyomenos Lizypa),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t4",
+                  "label": "–",
+                  "text": "teatr grecki (Małe i Wielkie Dionizje, wystawianie dramatów, maski),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t5",
+                  "label": "–",
+                  "text": "obyczajowość antyczna w poezji: Safona (sylwetka i twórczość miłosna poetki, wybrany utwór), Katullus (sylwetka i twórczość miłosna poety, wybrany utwór), Horacy (sylwetka i twórczość poety, Pieśni: I, 11; II, 20; III, 30),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t6",
+                  "label": "–",
+                  "text": "rodzina rzymska, pozycja mężczyzny (pater familias) i kobiety (matrona Romana) w Rzymie, strój jako oznaka statusu społecznego,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.d.t7",
+                  "label": "–",
+                  "text": "widowiska rzymskie (walki gladiatorów, wyścigi rydwanów),",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.e",
+              "label": "e)",
+              "text": "historia i geografia historyczna:",
+              "items": [
+                {
+                  "code": "III.2.e.t1",
+                  "label": "–",
+                  "text": "literatura historyczna: twórczość Herodota i Tukidydesa, Liwiusz (Ab urbe condita: założenie Rzymu), Cezar (Pamiętniki o wojnie galijskiej – charakter i treść dzieła),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t2",
+                  "label": "–",
+                  "text": "periodyzacja dziejów Grecji (epoka archaiczna, klasyczna, hellenizm) i Rzymu (epoka królewska, republika, pryncypat, cesarstwo),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t3",
+                  "label": "–",
+                  "text": "najważniejsze krainy historyczne Grecji (Attyka, Beocja, Jonia, Lakonia) i Italii (Apulia, Etruria, Kampania, Lacjum),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t4",
+                  "label": "–",
+                  "text": "ekspansja i konflikty zbrojne: wielka kolonizacja, wojny perskie, wojna peloponeska, podboje Aleksandra, wojny punickie, wojna galijska, granice świata rzymskiego (limes),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t5",
+                  "label": "–",
+                  "text": "upadek republiki i dyktatura Cezara,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t6",
+                  "label": "–",
+                  "text": "droga do władzy i panowanie Oktawiana Augusta,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.e.t7",
+                  "label": "–",
+                  "text": "kalendarz rzymski (nazwy miesięcy i dni), określanie daty dziennej i rocznej,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.f",
+              "label": "f)",
+              "text": "architektura, urbanistyka i kultura materialna:",
+              "items": [
+                {
+                  "code": "III.2.f.t1",
+                  "label": "–",
+                  "text": "grecka (agora, Akropol w Atenach, teatr, stadion, gimnazjon) i rzymska (Forum Romanum, Kapitol, Panteon, Koloseum, Circus Maximus, termy, bazylika, akwedukty, kolumna Trajana i łuk Tytusa),",
+                  "items": []
+                },
+                {
+                  "code": "III.2.f.t2",
+                  "label": "–",
+                  "text": "podstawowe porządki architektury greckiej i rzymskiej,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.f.t3",
+                  "label": "–",
+                  "text": "miasta Rzym i Pompeje jako źródła nowożytnego zainteresowania antykiem,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.f.t4",
+                  "label": "–",
+                  "text": "dom rzymski (domus, insula, villa),",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "III.2.g",
+              "label": "g)",
+              "text": "trwanie antycznych idei i form w kulturze światowej:",
+              "items": [
+                {
+                  "code": "III.2.g.t1",
+                  "label": "–",
+                  "text": "łacina jako język średniowiecznej i nowożytnej Europy,",
+                  "items": []
+                },
+                {
+                  "code": "III.2.g.t2",
+                  "label": "–",
+                  "text": "obecność antycznych idei i form w kulturze światowej: mitologia, literatura, edukacja, sztuka i architektura, idee filozoficzne i polityczne;",
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozpoznaje i komentuje elementy dziedzictwa grecko-rzymskiego antyku w epokach późniejszych;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "wyjaśnia i interpretuje sentencje łacińskie, w tym najważniejsze paremie prawnicze.",
+          "items": []
+        },
+        {
+          "code": "III.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "III.G1.1",
+              "label": "1)",
+              "text": "omawia mit o założeniu Aten;",
+              "items": []
+            },
+            {
+              "code": "III.G1.2",
+              "label": "2)",
+              "text": "omawia mit o wyprawie Argonautów;",
+              "items": []
+            },
+            {
+              "code": "III.G1.3",
+              "label": "3)",
+              "text": "charakteryzuje osiągnięcia nauki greckiej i rzymskiej;",
+              "items": []
+            },
+            {
+              "code": "III.G1.4",
+              "label": "4)",
+              "text": "komentuje problematykę niezachowanych dzieł sztuki antycznej, rzymskich kopii i nowożytnych rekonstrukcji (rzeźby Fidiasza, Praksytelesa, obrazy Apellesa);",
+              "items": []
+            },
+            {
+              "code": "III.G1.5",
+              "label": "5)",
+              "text": "komentuje problem spotkania świata grecko-rzymskiego z nową religią ze Wschodu i kształtowania się podstaw religii chrześcijańskiej na podstawie Credo;",
+              "items": []
+            },
+            {
+              "code": "III.G1.6",
+              "label": "6)",
+              "text": "wyjaśnia podstawowe założenia platonizmu oraz jego znaczenie w czasach nowożytnych.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Twórcze formułowanie wypowiedzi",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "formułuje proste wypowiedzi w języku łacińskim;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "znajduje i weryfikuje informacje niezbędne do formułowania wypowiedzi w języku polskim, wykorzystując źródła tradycyjne i cyfrowe;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "tworzy wypowiedzi w języku polskim na tematy związane z antykiem i jego recepcją;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "formułuje wypowiedzi w języku polskim, krytycznie wykorzystując informacje z zakresu języka łacińskiego i kultury antycznej, w tym posługuje się zwrotami i wyrażeniami łacińskimi;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "argumentuje z wykorzystaniem zasad retoryki antycznej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z języka łacińskiego i kultury antycznej uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nW każdym roku szkolnym uczeń w porozumieniu z nauczycielem wybiera dwa doświadczenia edukacyjne.\nUczeń indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "przygotowuje i prezentuje krótką formę artystyczną (np. spektakl, film, komiks, piosenkę, podcast, grę lub jej scenariusz) opartą na wybranym tekście kultury grecko-rzymskiego antyku lub nawiązującą do tradycji antycznej;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "identyfikuje obecne w przestrzeni publicznej elementy nawiązujące do języka łacińskiego lub kultury antycznej, tworzy dokumentację, a następnie przygotowuje prezentację w wybranej przez siebie formie;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "uczestniczy na żywo lub zdalnie w wydarzeniu kulturalnym (np. w spektaklu teatralnym, wystawie) lub naukowym (np. w wykładzie, warsztatach, projekcie) nawiązującym do języka łacińskiego, kultury antycznej albo recepcji antyku, a następnie przygotowuje i prezentuje notatkę syntetyzującą;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "przygotowuje argumentację i bierze udział w dyskusji lub debacie, której temat przewodni związany jest z językiem łacińskim, kulturą antyczną albo recepcją antyku;",
+          "items": []
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "przygotowuje prezentację na temat wybranego tekstu kultury grecko-rzymskiego antyku lub nawiązującego do tradycji antycznej (np. tekstu literackiego, obiektu architektonicznego, rzeźby, obrazu, filmu);",
+          "items": []
+        },
+        {
+          "code": "S1.6",
+          "label": "6.",
+          "text": "przygotowuje materiały pomocnicze do nauki języka łacińskiego i współtworzy klasowe portfolio językowe (np. listy leksykalne, fiszki autokorektywne, słowniczki obrazkowe, tabele gramatyczne);",
+          "items": []
+        },
+        {
+          "code": "S1.7",
+          "label": "7.",
+          "text": "przygotowuje tłumaczenie wybranego tekstu łacińskiego spoza kanonu określonego w dziale I, a następnie prezentuje i udostępnia innym uczniom wyniki swojej pracy;",
+          "items": []
+        },
+        {
+          "code": "S1.8",
+          "label": "8.",
+          "text": "uczestniczy w związanym z językiem łacińskim i kulturą antyczną projekcie edukacyjnym (interdyscyplinarnym lub realizowanym we współpracy z podmiotem zewnętrznym).",
+          "items": []
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Uczeń w grupie:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "bierze udział w opracowaniu programu wyjścia lub wyjazdu edukacyjnego, którego tematyka związana jest z językiem łacińskim, kulturą antyczną albo recepcją antyku, a następnie w miarę możliwości uczestniczy w tym wyjeździe;",
+              "items": []
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "przygotowuje wydarzenie kulturalne promujące język łaciński i kulturę antyczną lub aktywnie uczestniczy w takim wydarzeniu organizowanym poza szkołą.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Język łaciński i kultura antyczna to przedmiot o charakterze propedeutycznym, który łączy w sobie elementy kształcenia językowego i kulturowego. Z tej specyfiki wynika konieczność stosowania charakterystycznego dla edukacji klasycznej integratywnego modelu kształcenia językowo-kulturowego, w którym uczniowie z jednej strony poznają język starożytnych Rzymian i kulturę grecko-rzymskiego antyku, a z drugiej nabywają metakompetencji niezbędnych do świadomego odbioru oraz rozumienia łacińskiego dziedzictwa językowego i kulturowego. Język łaciński należy traktować jako element spuścizny kulturowej antyku. Nauczanie treści kulturowych musi więc przebiegać równolegle z nauczaniem treści językowych. Szczególnie ważne jest używanie przez nauczycieli zróżnicowanych metod i technik nauczania, które powinny być dobierane w taki sposób, aby uczniowie nabywali umiejętności twórczego rozwiązywania zadań o charakterze językowym i kulturowym. W ten sposób zyskują wrażliwość językową, rozbudowują zasób leksykalny również w zakresie języka polskiego oraz poznają precyzyjny model funkcjonowania systemu językowego. Nauczanie przedmiotu powinno opierać się na autentycznych tekstach autorów antycznych oraz późniejszych, których dobór powinien uwzględniać indywidualne potrzeby i zainteresowania uczniów. Lektura tekstów literackich w języku łacińskim oraz w polskim przekładzie rozwija poczucie estetyki, umiejętności retoryczne i stylistykę wypowiedzi. Osiągnięcie tych celów nie jest możliwe bez zastosowania nowoczesnych środków dydaktycznych. Warunkiem koniecznym jest więc zapewnienie przez szkołę odpowiedniego wyposażenia sali lekcyjnej, umożliwiającego nauczycielowi stosowanie w czasie zajęć zarówno tradycyjnych, jak i cyfrowych narzędzi dydaktycznych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Założeniem przedmiotu jest wyposażenie uczniów w wiedzę i umiejętności umożliwiające im rozumienie i świadome korzystanie z depozytu starożytnej kultury śródziemnomorskiej. Poznanie dziedzictwa grecko-rzymskiego antyku umożliwia odczytywanie, rozumienie, analizowanie oraz interpretowanie kodu kulturowego, jakim posługiwał się przez wieki i posługuje się nadal świat Zachodu w nauce, sztuce i życiu publicznym. Specyfika przedmiotu polega na równorzędnym traktowaniu treści językowych i kulturowych. W przypadku języka łacińskiego nie stosuje się standardów Europejskiego Systemu Opisu Kształcenia Językowego, a kształtowanie kompetencji językowych ma za cel rozumienie i umiejętność tłumaczenia tekstu łacińskiego. Nawet podstawowa znajomość języka łacińskiego i kultury antycznej ułatwia i usprawnia wyrażanie myśli, interpretację pojęć i opinii, posługiwanie się językami obcymi, rozumienie kodu kulturowego i twórcze posługiwanie się nim. Przedmiot, wspierając wielojęzyczność uczniów oraz kształtując postawy prospołeczne i obywatelskie na fundamencie wartości przekazywanych przez poprzednie pokolenia, wpisuje się w założenia nowoczesnej edukacji ukierunkowanej na rozwój kompetencji fundamentalnych i przekrojowych. Ze względu na obecność języka łacińskiego i kultury antycznej w wielu dziedzinach nauki oraz interdyscyplinarny charakter przedmiotu jednym z głównych założeń dydaktycznych powinna być indywidualizacja procesu dydaktycznego, pozwalająca na budowanie autonomii uczniów oraz wzmacnianie ich podmiotowości i sprawczości. Ważnym elementem procesu dydaktycznego są także doświadczenia edukacyjne, dające uczniom możliwość zetknięcia się z materialnymi śladami spuścizny grecko-rzymskiej i doskonalenia umiejętności świadomego uczestniczenia w życiu społecznym i kulturalnym. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

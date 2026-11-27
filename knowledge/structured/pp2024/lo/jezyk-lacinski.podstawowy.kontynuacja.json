@@ -1,0 +1,532 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "jezyk-lacinski",
+  "subjectName": "Język łaciński",
+  "level": "podstawowy",
+  "variant": "kontynuacja",
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "84–89"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "W zakresie kompetencji językowych",
+      "text": "1. Znajomość gramatyki i słownictwa języka łacińskiego oraz umiejętność rozumienia i tłumaczenia tekstu łacińskiego przy pomocy słownika łacińsko-polskiego.\n2. Świadomość relacji między językami używanymi w Europie.",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1.",
+          "text": "Znajomość gramatyki i słownictwa języka łacińskiego oraz umiejętność rozumienia i tłumaczenia tekstu łacińskiego przy pomocy słownika łacińsko-polskiego.",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2.",
+          "text": "Świadomość relacji między językami używanymi w Europie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "W zakresie kompetencji kulturowych",
+      "text": "1. Znajomość faktów dotyczących twórczości wybranych ważnych autorów piszących po łacinie od starożytności do czasów nowożytnych oraz wybranych autorów starogreckich.\n2. Znajomość wybranych ważnych zjawisk z zakresu kultury antycznej oraz tradycji antyku w kulturze polskiej i światowej.\n3. Znajomość wybranych pojęć i terminów naukowych oraz ich grecko-rzymskiego rodowodu.",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Znajomość faktów dotyczących twórczości wybranych ważnych autorów piszących po łacinie od starożytności do czasów nowożytnych oraz wybranych autorów starogreckich.",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Znajomość wybranych ważnych zjawisk z zakresu kultury antycznej oraz tradycji antyku w kulturze polskiej i światowej.",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Znajomość wybranych pojęć i terminów naukowych oraz ich grecko-rzymskiego rodowodu.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "W zakresie kompetencji społecznych",
+      "text": "1. Rozumienie dziedzictwa antyku grecko-rzymskiego jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej.\n2. Świadomość długiego trwania wartości zrodzonych na podłożu kultur greckiej i rzymskiej, wzbogaconych o pierwiastek judeochrześcijański.\n3. Świadomość przynależności do kultury ukształtowanej w dużym stopniu przez tradycję grecko-rzymską.\n4. Świadomość celowości nauczania przedmiotów humanistycznych, nakierowanych na zakorzenienie w tradycji, ocalenie i aktualizowanie istotnych z historycznego punktu widzenia wartości, postaw i idei.",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Rozumienie dziedzictwa antyku grecko-rzymskiego jako ideowego i materialnego fundamentu cywilizacji zachodniej i kultury polskiej.",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Świadomość długiego trwania wartości zrodzonych na podłożu kultur greckiej i rzymskiej, wzbogaconych o pierwiastek judeochrześcijański.",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Świadomość przynależności do kultury ukształtowanej w dużym stopniu przez tradycję grecko-rzymską.",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Świadomość celowości nauczania przedmiotów humanistycznych, nakierowanych na zakorzenienie w tradycji, ocalenie i aktualizowanie istotnych z historycznego punktu widzenia wartości, postaw i idei.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "W zakresie kompetencji językowych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "zna około 1500 najczęściej używanych łacińskich wyrazów (według słownika frekwencyjnego opartego na korpusie tekstów klasycznych);",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozpoznaje formy z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.2.a",
+              "label": "a)",
+              "text": "formy fleksyjne rzeczowników regularnych deklinacji I–V oraz najczęściej używanych rzeczowników nieregularnych: deus, locus, domus, Iuppiter, vis, dies,",
+              "items": []
+            },
+            {
+              "code": "I.2.b",
+              "label": "b)",
+              "text": "formy fleksyjne przymiotników deklinacji I–III w stopniu równym, wyższym i najwyższym,",
+              "items": []
+            },
+            {
+              "code": "I.2.c",
+              "label": "c)",
+              "text": "formy przysłówków w stopniu równym, wyższym i najwyższym,",
+              "items": []
+            },
+            {
+              "code": "I.2.d",
+              "label": "d)",
+              "text": "formy fleksyjne zaimków osobowych i dzierżawczych oraz zaimków: hic, ille, iste, is, ipse, qui, quis oraz zna zasady ich użycia,",
+              "items": []
+            },
+            {
+              "code": "I.2.e",
+              "label": "e)",
+              "text": "formy fleksyjne liczebników głównych i porządkowych 1–100 oraz setki i mille,",
+              "items": []
+            },
+            {
+              "code": "I.2.f",
+              "label": "f)",
+              "text": "formy podstawowe czasowników koniugacji I–IV oraz:",
+              "items": [
+                {
+                  "code": "I.2.f.t1",
+                  "label": "–",
+                  "text": "formy trybu rozkazującego czasu teraźniejszego strony czynnej (imperativus praesentis activi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.f.t2",
+                  "label": "–",
+                  "text": "formy bezokolicznika czasu teraźniejszego (infinitivus praesentis activi et passivi) i przeszłego dokonanego (infinitivus perfecti activi et passivi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.f.t3",
+                  "label": "–",
+                  "text": "formy trybu orzekającego w stronie czynnej i biernej czasu: teraźniejszego (indicativus praesentis activi et passivi), przeszłego dokonanego (indicativus perfecti activi et passivi), przeszłego niedokonanego (indicativus imperfecti activi et passivi), przyszłego (indicativus futuri I activi et passivi) i zaprzeszłego (indicativus plusquamperfecti activi et passivi),",
+                  "items": []
+                },
+                {
+                  "code": "I.2.f.t4",
+                  "label": "–",
+                  "text": "formy trybu łączącego (coniunctivus) dla wszystkich czasów w stronie czynnej i biernej,",
+                  "items": []
+                },
+                {
+                  "code": "I.2.f.t5",
+                  "label": "–",
+                  "text": "formy imiesłowów: participium praesentis activi, participium perfecti passivi, participium futuri passivi,",
+                  "items": []
+                }
+              ]
+            },
+            {
+              "code": "I.2.g",
+              "label": "g)",
+              "text": "wymienione w lit. f formy najczęściej używanych czasowników nieregularnych: esse, ire, ferre, velle, nolle oraz ich najczęściej występujące composita,",
+              "items": []
+            },
+            {
+              "code": "I.2.h",
+              "label": "h)",
+              "text": "podstawowe przyimki;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozpoznaje zjawiska składniowe z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "I.3.a",
+              "label": "a)",
+              "text": "zdania z orzeczeniem imiennym,",
+              "items": []
+            },
+            {
+              "code": "I.3.b",
+              "label": "b)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,",
+              "items": []
+            },
+            {
+              "code": "I.3.c",
+              "label": "c)",
+              "text": "konstrukcję składniową accusativus cum infinitivo, nominativus cum infinitivo, ablativus absolutus, coniugatio periphrastica passiva,",
+              "items": []
+            },
+            {
+              "code": "I.3.d",
+              "label": "d)",
+              "text": "funkcje składniowe i semantyczne przypadków: dativus possessivus, ablativus temporis, nominativus i accusativus duplex, dativus auctoris, genetivus partitivus, ablativus comparationis,",
+              "items": []
+            },
+            {
+              "code": "I.3.e",
+              "label": "e)",
+              "text": "zdania podrzędne: zdania okolicznikowe celu, przyczyny, przyzwolenia, czasu, zdania warunkowe, skutkowe i dopełnieniowe,",
+              "items": []
+            },
+            {
+              "code": "I.3.f",
+              "label": "f)",
+              "text": "bezprzyimkowe użycie nazw miast;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "potrafi posługiwać się podstawową terminologią gramatyczną;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "rozróżnia najważniejsze warianty wymowy łacińskiej;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "rozumie wypowiedzi pisemne w języku łacińskim:",
+          "items": [
+            {
+              "code": "I.6.a",
+              "label": "a)",
+              "text": "określa główną myśl tekstu,",
+              "items": []
+            },
+            {
+              "code": "I.6.b",
+              "label": "b)",
+              "text": "znajduje w tekście określone informacje,",
+              "items": []
+            },
+            {
+              "code": "I.6.c",
+              "label": "c)",
+              "text": "rozpoznaje związki między poszczególnymi częściami tekstu,",
+              "items": []
+            },
+            {
+              "code": "I.6.d",
+              "label": "d)",
+              "text": "układa informacje w określonym porządku;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "rozumie znaczenie najczęściej używanych łacińskich zwrotów i sentencji;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "korzysta ze źródeł informacji dotyczących języka łacińskiego (np. słowników, baz danych), również za pomocą technologii informacyjno-komunikacyjnych;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "potrafi przełożyć tekst łaciński na język polski przy pomocy słownika łacińsko-polskiego i z zachowaniem polskiej normy językowej;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "posiada świadomość językową (np. podobieństw i różnic między językami oraz wpływu języka łacińskiego na języki nowożytne).",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "W zakresie kompetencji kulturowych",
+      "intro": "Uczeń posiada wiedzę na temat kultur i społeczeństw antycznych i późniejszych, korzystających z dorobku antycznego, w następujących obszarach:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1.",
+          "text": "Osoby:",
+          "items": [
+            {
+              "code": "II.1.1",
+              "label": "1)",
+              "text": "bogowie: kanon bóstw greckich i rzymskich (tradycja i recepcja);",
+              "items": []
+            },
+            {
+              "code": "II.1.2",
+              "label": "2)",
+              "text": "herosi, heroiny i inne postacie mitologiczne: Achilles, Antygona, Dedal i Ikar, Edyp, Eneasz, Helena, Herakles, Kasandra, Medea, Meduza, Midas, Narcyz, Niobe, Odyseusz, Orfeusz, Penelopa, Perseusz, Prometeusz, Romulus i Remus, Sfinks, Sybilla, Syzyf, Tezeusz;",
+              "items": []
+            },
+            {
+              "code": "II.1.3",
+              "label": "3)",
+              "text": "wodzowie i politycy: Solon, Perykles, Demostenes, Aleksander Wielki, Hannibal, Scypion Afrykański, Pompejusz, Cezar, Cyceron, Kleopatra VII, Oktawian August, Liwia, Neron, Trajan, Marek Aureliusz, Konstantyn Wielki;",
+              "items": []
+            },
+            {
+              "code": "II.1.4",
+              "label": "4)",
+              "text": "poeci i utwory poetyckie: Homer, Safona, Ajschylos, Sofokles, Eurypides, Katullus, Wergiliusz, Horacy, Owidiusz, Carmina Burana, Petrarka, Klemens Janicki, Jan Kochanowski, Maciej Kazimierz Sarbiewski;",
+              "items": []
+            },
+            {
+              "code": "II.1.5",
+              "label": "5)",
+              "text": "prozaicy: Herodot, Tukidydes, Demostenes, Cyceron, Liwiusz, Tacyt, wybrani polscy kronikarze łacińskojęzyczni;",
+              "items": []
+            },
+            {
+              "code": "II.1.6",
+              "label": "6)",
+              "text": "filozofowie: Pitagoras, Sokrates, Platon, Arystoteles, Epikur, Seneka, Tomasz z Akwinu;",
+              "items": []
+            },
+            {
+              "code": "II.1.7",
+              "label": "7)",
+              "text": "artyści: Fidiasz, Poliklet, Myron, Lizyp;",
+              "items": []
+            },
+            {
+              "code": "II.1.8",
+              "label": "8)",
+              "text": "uczeni: Archimedes, Hipokrates, Izydor z Sewilli, Erazm z Rotterdamu oraz inni wybrani przedstawiciele humanizmu renesansowego, Mikołaj Kopernik, Andrzej Frycz Modrzewski, Isaac Newton.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.2",
+          "label": "2.",
+          "text": "Miejsca:",
+          "items": [
+            {
+              "code": "II.2.1",
+              "label": "1)",
+              "text": "świątynie, sanktuaria, wyrocznie: Delfy, Delos, Eleusis, Epidauros, Kume;",
+              "items": []
+            },
+            {
+              "code": "II.2.2",
+              "label": "2)",
+              "text": "Akropol i agora ateńska;",
+              "items": []
+            },
+            {
+              "code": "II.2.3",
+              "label": "3)",
+              "text": "Kapitol i forum rzymskie;",
+              "items": []
+            },
+            {
+              "code": "II.2.4",
+              "label": "4)",
+              "text": "Biblioteka w Aleksandrii.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.3",
+          "label": "3.",
+          "text": "Wydarzenia:",
+          "items": [
+            {
+              "code": "II.3.1",
+              "label": "1)",
+              "text": "święta: Wielkie Dionizje, Saturnalia;",
+              "items": []
+            },
+            {
+              "code": "II.3.2",
+              "label": "2)",
+              "text": "igrzyska olimpijskie;",
+              "items": []
+            },
+            {
+              "code": "II.3.3",
+              "label": "3)",
+              "text": "powstanie demokracji ateńskiej;",
+              "items": []
+            },
+            {
+              "code": "II.3.4",
+              "label": "4)",
+              "text": "upadek republiki rzymskiej;",
+              "items": []
+            },
+            {
+              "code": "II.3.5",
+              "label": "5)",
+              "text": "powstanie cesarstwa rzymskiego.",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.4",
+          "label": "4.",
+          "text": "Pojęcia:",
+          "items": [
+            {
+              "code": "II.4.1",
+              "label": "1)",
+              "text": "filologia, retoryka;",
+              "items": []
+            },
+            {
+              "code": "II.4.2",
+              "label": "2)",
+              "text": "trivium, quadrivium;",
+              "items": []
+            },
+            {
+              "code": "II.4.3",
+              "label": "3)",
+              "text": "virtus (arete), ars (techne), otium i negotium;",
+              "items": []
+            },
+            {
+              "code": "II.4.4",
+              "label": "4)",
+              "text": "demokracja, republika;",
+              "items": []
+            },
+            {
+              "code": "II.4.5",
+              "label": "5)",
+              "text": "mos maiorum, patron i klient;",
+              "items": []
+            },
+            {
+              "code": "II.4.6",
+              "label": "6)",
+              "text": "logos, credo;",
+              "items": []
+            },
+            {
+              "code": "II.4.7",
+              "label": "7)",
+              "text": "kanon i złoty podział;",
+              "items": []
+            },
+            {
+              "code": "II.4.8",
+              "label": "8)",
+              "text": "epos, heksametr, epigram, elegia.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "W zakresie kompetencji społecznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "dokonuje samooceny i wykorzystuje techniki samodzielnej pracy nad językiem (np. korzystanie ze słownika, korzystanie z zasobów cyfrowych i narzędzi technologii informacyjno-komunikacyjnych, poprawianie błędów, prowadzenie notatek, stosowanie mnemotechnik);",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "współdziała w grupie (np. w pracach projektowych);",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "dostrzega wagę systematyczności i dokładności w poznawaniu języka obcego;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "dostrzega i docenia rolę języka łacińskiego oraz kultury starożytnej Grecji i starożytnego Rzymu w kształtowaniu języków i kultur czerpiących z dziedzictwa antyku.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawowym celem nauczania języka łacińskiego jest możliwie najefektywniejsze obcowanie ucznia z tekstami literackimi i nieliterackimi (np. inskrypcjami) zapisanymi w języku łacińskim. Droga prowadząca do tego celu, a więc metody, które konkretni nauczyciele, jak również autorzy podręczników uznają za najlepsze, nie są określone w podstawie programowej w zakresie przedmiotu język łaciński. Należy pamiętać, że w Polsce, w przeciwieństwie do większości społeczeństw zachodnich, nauczanie języka łacińskiego jest niemal nieobecne, w związku z czym, niezależnie od wybranych metod nauczania, niezwykle istotnym i trudnym zadaniem stojącym przed nauczycielami jest przekonanie uczniów o atrakcyjności i wadze nauki tego języka.\nW związku z tym jest niezbędne:\n1) zapewnienie przez szkołę odpowiednio wyposażonej sali z dostępem do pomocy wizualnych, projektora, komputera i słowników;\n2) tworzenie takich zadań, które wykażą aktualność języka łacińskiego jako kodu kulturowego ułatwiającego rozumienie kultury współczesnej;\n3) tworzenie takich zadań językowych, które wykażą pokrewieństwo języków obcych nowożytnych z językiem łacińskim;\n4) uświadomienie uczniom, że nauka języka łacińskiego służy nie tylko wąsko pojmowanym celom pragmatycznym (np. rozwój kariery zawodowej i umiejętności zawodowych), ale przede wszystkim poszerzeniu rozumienia świata oraz spotkaniu z inną kulturą;\n5) zachęcanie uczniów do samooceny własnej pracy i stosowania różnych technik służących uczeniu się.\nTeksty do czytania dla uczniów powinny być dobrane tak, aby mogli oni sami przekonać się o tym, że język łaciński był językiem powszechnie używanym przez ponad 2000 lat w literaturze i nauce europejskiej. Materiał kulturowy również powinien zostać opracowany tak, aby wykazać długie trwanie pewnych wzorów kulturowych, instytucji czy idei wykształconych i rozwiniętych w grecko-rzymskim antyku oraz ich dzisiejszą aktualność. Zadaniem nauczycieli jest więc rozwijanie ciekawości, szacunku i otwartości wobec innych kultur – także tych tworzonych przez społeczeństwa w przeszłości.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Nowy przedmiot od 2024/25 (zamiast drugiego języka obcego nowożytnego); warianty nie mają oficjalnych kodów – nazwy wariantów nadane przez nas.",
+    "includesBasicScope": null
+  }
+}

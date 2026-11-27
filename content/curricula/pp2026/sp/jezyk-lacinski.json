@@ -1,0 +1,325 @@
+{
+  "versionId": "pp2026",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "jezyk-lacinski",
+  "subjectName": "Język łaciński",
+  "level": null,
+  "variant": null,
+  "grades": [
+    7,
+    8
+  ],
+  "source": {
+    "sourceId": "sp-dzu-2026-378",
+    "act": "Dz.U. 2026 poz. 378 (zał. nr 2), w brzmieniu Dz.U. 2026 poz. 958",
+    "textPath": "knowledge/text/sp/pp2026/D20260378.txt",
+    "pages": "125–130"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": null,
+      "text": "W zakresie kompetencji językowych:"
+    },
+    {
+      "code": "2",
+      "title": null,
+      "text": "W zakresie kompetencji kulturowych:"
+    },
+    {
+      "code": "3",
+      "title": null,
+      "text": "W zakresie kompetencji społecznych."
+    }
+  ],
+  "sections": [
+    {
+      "code": "1",
+      "title": "W zakresie kompetencji językowych.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "1.1",
+          "label": "1)",
+          "text": "rozpoznaje około 500 najczęściej używanych łacińskich wyrazów (według słownika frekwencyjnego opartego na korpusie tekstów klasycznych);"
+        },
+        {
+          "code": "1.2",
+          "label": "2)",
+          "text": "rozpoznaje następujące formy z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "1.2.a",
+              "label": "a)",
+              "text": "formy fleksyjne rzeczowników regularnych deklinacji I–V,"
+            },
+            {
+              "code": "1.2.b",
+              "label": "b)",
+              "text": "formy fleksyjne przymiotników regularnych deklinacji I–III w stopniu równym,"
+            },
+            {
+              "code": "1.2.c",
+              "label": "c)",
+              "text": "formy przymiotników bonus, malus, magnus, parvus, multi, pauci w stopniu równym, wyższym i najwyższym,"
+            },
+            {
+              "code": "1.2.d",
+              "label": "d)",
+              "text": "formy przysłówków pochodzących od przymiotników regularnych w stopniu równym,"
+            },
+            {
+              "code": "1.2.e",
+              "label": "e)",
+              "text": "formy przysłówków bene i male w stopniu równym, wyższym i najwyższym,"
+            },
+            {
+              "code": "1.2.f",
+              "label": "f)",
+              "text": "formy fleksyjne zaimków osobowych i dzierżawczych oraz zaimków: hic, ille, is, qui, quis oraz zna zasady ich użycia,"
+            },
+            {
+              "code": "1.2.g",
+              "label": "g)",
+              "text": "formy fleksyjne liczebników głównych i porządkowych 1–100 oraz mille,"
+            },
+            {
+              "code": "1.2.h",
+              "label": "h)",
+              "text": "formy podstawowe czasowników koniugacji I–IV oraz – formy trybu rozkazującego czasu teraźniejszego (imperativus praesentis activi),",
+              "items": [
+                {
+                  "code": "1.2.h.t1",
+                  "label": "–",
+                  "text": "formy bezokolicznika czasu teraźniejszego strony czynnej (infinitivus praesentis activi),"
+                },
+                {
+                  "code": "1.2.h.t2",
+                  "label": "–",
+                  "text": "formy trybu orzekającego w stronie czynnej i biernej czasu: teraźniejszego (indicativus praesentis activi et passivi), przeszłego dokonanego (indicativus perfecti activi et passivi), przeszłego niedokonanego (indicativus imperfecti activi et passivi) i przyszłego (indicativus futuri I activi et passivi),"
+                },
+                {
+                  "code": "1.2.h.t3",
+                  "label": "–",
+                  "text": "formy imiesłowów: participium praesentis activi, participium perfecti passivi,"
+                }
+              ]
+            },
+            {
+              "code": "1.2.i",
+              "label": "i)",
+              "text": "wymienione w lit. h formy najczęściej używanych czasowników nieregularnych: esse, fieri, ire, ferre, velle, nolle oraz ich najczęściej występujące composita,"
+            },
+            {
+              "code": "1.2.j",
+              "label": "j)",
+              "text": "podstawowe przyimki i ich rekcję;"
+            }
+          ]
+        },
+        {
+          "code": "1.3",
+          "label": "3)",
+          "text": "rozpoznaje następujące zjawiska składniowe z zakresu gramatyki języka łacińskiego:",
+          "items": [
+            {
+              "code": "1.3.a",
+              "label": "a)",
+              "text": "zdania z orzeczeniem imiennym,"
+            },
+            {
+              "code": "1.3.b",
+              "label": "b)",
+              "text": "strukturę składniową zdania w stronie czynnej i biernej,"
+            },
+            {
+              "code": "1.3.c",
+              "label": "c)",
+              "text": "podstawowe spójniki zdań współrzędnych,"
+            },
+            {
+              "code": "1.3.d",
+              "label": "d)",
+              "text": "podstawowe spójniki zdań podrzędnych łączących się z indicativem,"
+            },
+            {
+              "code": "1.3.e",
+              "label": "e)",
+              "text": "konstrukcję składniową accusativus cum infinitivo,"
+            },
+            {
+              "code": "1.3.f",
+              "label": "f)",
+              "text": "funkcje składniowe i semantyczne przypadków: dativus possessivus, ablativus temporis, ablativus instrumenti,"
+            },
+            {
+              "code": "1.3.g",
+              "label": "g)",
+              "text": "bezprzyimkowe użycie nazw miast;"
+            }
+          ]
+        },
+        {
+          "code": "1.4",
+          "label": "4)",
+          "text": "posługuje się podstawową łacińską terminologią gramatyczną i potrafi podać polskie odpowiedniki łacińskich określeń gramatycznych;"
+        },
+        {
+          "code": "1.5",
+          "label": "5)",
+          "text": "rozróżnia najważniejsze warianty wymowy łacińskiej;"
+        },
+        {
+          "code": "1.6",
+          "label": "6)",
+          "text": "rozumie proste wypowiedzi pisemne w języku łacińskim:",
+          "items": [
+            {
+              "code": "1.6.a",
+              "label": "a)",
+              "text": "określa główną myśl tekstu,"
+            },
+            {
+              "code": "1.6.b",
+              "label": "b)",
+              "text": "znajduje w tekście określone informacje,"
+            },
+            {
+              "code": "1.6.c",
+              "label": "c)",
+              "text": "rozpoznaje związki między poszczególnymi częściami tekstu,"
+            },
+            {
+              "code": "1.6.d",
+              "label": "d)",
+              "text": "układa informacje w określonym porządku;"
+            }
+          ]
+        },
+        {
+          "code": "1.7",
+          "label": "7)",
+          "text": "rozumie znaczenie najczęściej używanych łacińskich zwrotów i sentencji oraz paremii, a także podstawowy sens łacińskich inskrypcji obecnych w przestrzeni publicznej i krótkich cytatów łacińskich pojawiających się w tekstach polskich;"
+        },
+        {
+          "code": "1.8",
+          "label": "8)",
+          "text": "korzysta ze źródeł informacji dotyczących języka łacińskiego (np. słowników, baz danych), również za pomocą technologii informacyjno-komunikacyjnych;"
+        },
+        {
+          "code": "1.9",
+          "label": "9)",
+          "text": "przekłada prosty tekst łaciński na język polski z zachowaniem polskiej normy językowej;"
+        },
+        {
+          "code": "1.10",
+          "label": "10)",
+          "text": "posiada świadomość językową (np. podobieństw i różnic między językami oraz wpływu języka łacińskiego na języki nowożytne)."
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "title": "W zakresie kompetencji kulturowych. Uczeń rozumie specyfikę kultury klasycznej, w tym:",
+      "intro": null,
+      "items": [
+        {
+          "code": "2.1",
+          "label": "1)",
+          "text": "rozpoznaje wybrane utwory literackie i inne teksty ważne dla kultury klasycznej w jej ciągłości od starożytności po czasy współczesne;"
+        },
+        {
+          "code": "2.2",
+          "label": "2)",
+          "text": "rozpoznaje wybrane teksty kultury istotne dla wspólnoty europejskiej i światowej, które czerpią z kultury klasycznej;"
+        },
+        {
+          "code": "2.3",
+          "label": "3)",
+          "text": "rozpoznaje wartości związane z dziedzictwem kulturowym antyku (np. demokracja, republika, tolerancja, wolność, cnota, umiar, stosowność);"
+        },
+        {
+          "code": "2.4",
+          "label": "4)",
+          "text": "rozpoznaje tematy, motywy, toposy charakterystyczne dla literatury antycznej;"
+        },
+        {
+          "code": "2.5",
+          "label": "5)",
+          "text": "rozumie najważniejsze aspekty procesów kształtowania się kultury świata zachodniego;"
+        },
+        {
+          "code": "2.6",
+          "label": "6)",
+          "text": "wskazuje elementy kultury europejskiej zakorzenione w tradycji antycznej i potrafi ocenić jej wartość."
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": "W zakresie kompetencji społecznych.",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "3.1",
+          "label": "1)",
+          "text": "dokonuje samooceny i wykorzystuje techniki samodzielnej pracy nad językiem (np. korzystanie ze słownika, poprawianie błędów, prowadzenie notatek, stosowanie mnemotechnik);"
+        },
+        {
+          "code": "3.2",
+          "label": "2)",
+          "text": "współdziała w grupie (np. w lekcyjnych i pozalekcyjnych językowych pracach projektowych);"
+        },
+        {
+          "code": "3.3",
+          "label": "3)",
+          "text": "dostrzega wagę systematyczności i dokładności w poznawaniu języka obcego;"
+        },
+        {
+          "code": "3.4",
+          "label": "4)",
+          "text": "uczy się pokonywać trudności w mierzeniu się z wyzwaniami intelektualnymi;"
+        },
+        {
+          "code": "3.5",
+          "label": "5)",
+          "text": "dostrzega i docenia rolę języka łacińskiego oraz kultury starożytnej Grecji i starożytnego Rzymu w kształtowaniu języków i kultur czerpiących z dziedzictwa antyku."
+        }
+      ]
+    },
+    {
+      "code": "p1",
+      "title": "Doświadczenia edukacyjne",
+      "intro": "W ramach zajęć z języka łacińskiego uczniowie zdobywają doświadczenia edukacyjne, które wspierają ich rozwój językowy, osobisty, psychiczny i społeczny oraz budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. Dokonując wyboru doświadczenia edukacyjnego, należy uwzględnić m.in. poziom biegłości językowej uczniów i ich wiek. Uczeń realizuje w cyklu kształcenia przynajmniej jedno wybrane z klasą lub nauczycielem doświadczenie edukacyjne, tj.:",
+      "items": [
+        {
+          "code": "p1.1",
+          "label": "1)",
+          "text": "odkrywa teksty łacińskie w najbliższej okolicy (np. w obiektach sakralnych, w tym na cmentarzu, na pomnikach, na starych budynkach);"
+        },
+        {
+          "code": "p1.2",
+          "label": "2)",
+          "text": "uczestniczy w wydarzeniu, w trakcie którego używany jest język łaciński (np. promocja doktorska, ceremonia religijna, rekonstrukcja historyczna);"
+        },
+        {
+          "code": "p1.3",
+          "label": "3)",
+          "text": "uczestniczy w projekcie edukacyjnym, w którym posługuje się łacińskim nazewnictwem (np. biologicznym, astronomicznym, medycznym, prawnym);"
+        },
+        {
+          "code": "p1.4",
+          "label": "4)",
+          "text": "w sposób ustalony z nauczycielem prezentuje wybrane aforyzmy w języku łacińskim i kontekst, w którym można je stosować."
+        }
+      ]
+    }
+  ],
+  "conditions": "Nauczanie języka łacińskiego jako języka obcego różni się zasadniczo od nauczania języków obcych nowożytnych. Podstawowym celem nauczania języka łacińskiego jest możliwie najefektywniejsze obcowanie ucznia z tekstami literackimi i nieliterackimi (np. inskrypcjami), zapisywanymi w języku łacińskim od ponad 2000 lat.\nNiezależnie od wybranych metod nauczania istotnym i trudnym zadaniem stojącym przed nauczycielami jest przekonanie uczniów o atrakcyjności i doniosłości nauki tego języka. W związku z tym jest niezbędne:\n1) zapewnienie przez szkołę odpowiednio wyposażonej sali z dostępem do pomocy wizualnych, projektora, komputera i słowników;\n2) tworzenie takich zadań, które wykażą aktualność języka łacińskiego jako kodu kulturowego elit w historii kultury świata zachodniego ostatnich 2000 lat;\n3) tworzenie takich zadań językowych, które wykażą pokrewieństwo języków obcych nowożytnych z językiem łacińskim;\n4) uświadomienie uczniom, że nauka języka łacińskiego, służy nie tylko wąsko pojmowanym celom pragmatycznym (np. rozwój kariery zawodowej i umiejętności profesjonalnych), ale przede wszystkim poszerzeniu rozumienia świata i spotkaniu z inną kulturą;\n5) zachęcanie uczniów do samooceny własnej pracy i stosowania różnych technik służących uczeniu się.\nTeksty do czytania dla uczniów powinny być dobrane tak, aby mogli oni sami przekonać się o tym, że język łaciński był językiem powszechnie używanym przez ponad 2000 lat w literaturze i nauce europejskiej. Materiał kulturowy również powinien zostać opracowany tak, aby wykazać długie trwanie pewnych wzorów kulturowych, instytucji czy idei wykształconych i rozwiniętych w grecko-rzymskim antyku oraz ich dzisiejszą aktualność. W przypadku języka łacińskiego kultura jest niezwykle istotna również dla kształtu współczesności, w której żyjemy. Zadaniem nauczycieli jest więc rozwijanie ciekawości, szacunku i otwartości wobec innych kultur – także tych tworzonych przez społeczeństwa w przeszłości.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "49 wymagań szczegółowych (łącznie z podpunktami), 3 celów ogólnych."
+  }
+}

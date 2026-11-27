@@ -1,0 +1,746 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "effectiveFrom": "2024-09-01",
+  "legalBasis": [
+    {
+      "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2018 poz. 467",
+      "date": "2018-01-30",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000467",
+      "sourceId": "lo-dzu-2018-467"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2024 poz. 1019",
+      "date": "2024-06-28",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001019",
+      "sourceId": "lo-pp2024-dzu-2024-1019"
+    }
+  ],
+  "summary": "Podstawa programowa LO (i technikum) z rozporządzenia MEN z 30.01.2018 r. (Dz.U. 2018 poz. 467) w brzmieniu nadanym rozporządzeniem ME z 28.06.2024 r. (Dz.U. 2024 poz. 1019), stosowana od 1.09.2024 we wszystkich klasach LO (z wyjątkami przejściowymi). Rozporządzenie z 2024 r. zastąpiło w całości załącznik nr 1 – tzw. „uszczuplenie” podstawy (ograniczenie zakresu wymagań w większości przedmiotów). Wprowadzono przedmiot język łaciński (alternatywa dla drugiego języka obcego) i historię tańca w zakresie rozszerzonym. Historia i teraźniejszość nie występuje już w nowym brzmieniu zał. nr 1 – dla uczniów, którzy zaczęli naukę przed 1.09.2024, obowiązuje przejściowo zał. nr 5 (HiT tylko w kl. II w 2024/25). WOS w LO tylko w zakresie rozszerzonym (od 2022). Dla uczniów, którzy rozpoczęli naukę przed 1.09.2022, historia i WOS wg zał. nr 4 (kl. IV w 2024/25) – tej podstawy przejściowej nie strukturyzowano. Podstawy przedsiębiorczości (stara podstawa) tylko w kl. III w 2024/25 – nie strukturyzowano.",
+  "subjects": [
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-polski.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-polski.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "III.1.P",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.podstawowy.III.1.P.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.DJ",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.III.DJ.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wariant dla oddziałów/szkół dwujęzycznych (dodatkowe godziny wg ramowego planu)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": "III.1.R",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-obcy-nowozytny.rozszerzony.III.1.R.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.2",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "drugi-jezyk-obcy.III.2.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Ramowy plan: „Drugi język obcy nowożytny albo język łaciński” – 2 godz. w kl. I–IV."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.2.0",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "drugi-jezyk-obcy.III.2.0.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Ramowy plan: „Drugi język obcy nowożytny albo język łaciński” – 2 godz. w kl. I–IV."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "kontynuacja",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski.podstawowy.kontynuacja.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot w zał. nr 1 od 1.09.2024 (stosowany od 2024/25 w kl. I i II, dalej w kolejnych klasach). Klasy: Nowy przedmiot od 2024/25 (zamiast drugiego języka obcego nowożytnego); warianty nie mają oficjalnych kodów – nazwy wariantów nadane przez nas."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "od-podstaw",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski.podstawowy.od-podstaw.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot w zał. nr 1 od 1.09.2024 (stosowany od 2024/25 w kl. I i II, dalej w kolejnych klasach). Klasy: Nowy przedmiot od 2024/25 (zamiast drugiego języka obcego nowożytnego); warianty nie mają oficjalnych kodów – nazwy wariantów nadane przez nas."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "matematyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "matematyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: W kl. IV realizowana nie dłużej niż do końca stycznia."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "historia-i-terazniejszosc",
+      "name": "Historia i teraźniejszość",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2
+      ],
+      "file": "historia-i-terazniejszosc.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Podstawa przejściowa – zał. nr 5 (HiT dla rozpoczynających naukę przed 1.09.2024); tylko kl. II w 2024/25. Klasy: Podstawa przejściowa (zał. nr 5) – tylko dla uczniów, którzy rozpoczęli naukę przed 1.09.2024; w LO w r. szk. 2024/2025 tylko w kl. II (przedmiot w kl. I–II wg ramowego planu z 2022 r.). Od 2025/26 nie występuje w LO dla młodzieży."
+    },
+    {
+      "subjectId": "wiedza-o-spoleczenstwie",
+      "name": "Wiedza o społeczeństwie",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "wiedza-o-spoleczenstwie.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Od 2022 r. WOS w LO tylko w zakresie rozszerzonym. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "biologia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "biologia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "chemia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "chemia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "fizyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "fizyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "geografia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "geografia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "informatyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "informatyka.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2
+      ],
+      "file": "biznes-i-zarzadzanie.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Realizowany tylko w kl. I albo tylko w kl. II, albo w kl. I i II (decyzja dyrektora)."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "biznes-i-zarzadzanie.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "filozofia.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Jeden z przedmiotów do wyboru dyrektora (filozofia/plastyka/muzyka/język łaciński i kultura antyczna) – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "filozofia.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "jezyk-lacinski-i-kultura-antyczna.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-lacinski-i-kultura-antyczna.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "muzyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "historia-muzyki",
+      "name": "Historia muzyki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia-muzyki.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "plastyka",
+      "name": "Plastyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "plastyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "historia-sztuki",
+      "name": "Historia sztuki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia-sztuki.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "historia-tanca",
+      "name": "Historia tańca",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "historia-tanca.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (zakres rozszerzony) od 1.09.2024 (stosowany od 2024/25 w kl. I i II, dalej w kolejnych). Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania). Przedmiot nowy w załączniku z 2024 r."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "wychowanie-fizyczne.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "edukacja-dla-bezpieczenstwa",
+      "name": "Edukacja dla bezpieczeństwa",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": "edukacja-dla-bezpieczenstwa.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano."
+    },
+    {
+      "subjectId": "wychowanie-do-zycia-w-rodzinie",
+      "name": "Wychowanie do życia w rodzinie",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "wychowanie-do-zycia-w-rodzinie.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Zajęcia nieobowiązkowe (rodzic/pełnoletni uczeń może zgłosić rezygnację); kl. I–III LO wg rozp. MEN z 12.08.1999 (t.j. Dz.U. 2023 poz. 2431), 14 godz. rocznie."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "etyka.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wymiar godzin religii/etyki wg odrębnych przepisów (rozp. w sprawie organizacji nauki religii)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wymiar godzin wg odrębnych przepisów (art. 13 ust. 3 ustawy o systemie oświaty)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-mniejszosci-narodowej-lub-etnicznej.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wymiar godzin wg odrębnych przepisów."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-regionalny-kaszubski.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wymiar godzin wg odrębnych przepisów (art. 13 ust. 3 ustawy o systemie oświaty)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "jezyk-regionalny-kaszubski.rozszerzony.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Brzmienie z Dz.U. 2024 poz. 1019 (nowy zał. nr 1, „uszczuplenie” podstawy z 2024 r.); szczegółowego porównania z brzmieniem 2018–2023 nie wykonano. Klasy: Wymiar godzin wg odrębnych przepisów."
+    }
+  ]
+}

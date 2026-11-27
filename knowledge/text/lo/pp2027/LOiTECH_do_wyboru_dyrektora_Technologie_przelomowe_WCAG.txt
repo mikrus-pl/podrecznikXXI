@@ -1,0 +1,195 @@
+                                                                                  październik 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+TECHNOLOGIE PRZEŁOMOWE
+
+Technologie przełomowe to interdyscyplinarny przedmiot łączący elementy informatyki,
+automatyki, matematyki oraz refleksji społeczno-etycznej nad technologią. Jego celem jest
+budowanie rozumienia zasad działania systemów inteligentnych i robotycznych oraz
+rozwijanie sprawczości ucznia jako świadomego użytkownika i twórcy technologii.
+Przedmiot opiera się na modelu „praktyka – refleksja”: każdemu działaniu technicznemu
+(np. prezentacja działania zaprogramowanego robota, wykorzystanie narzędzi sztucznej
+inteligencji) towarzyszy analiza jego ograniczeń oraz konsekwencji społecznych,
+etycznych i środowiskowych. Przedmiot jest elastyczny – może być realizowany zarówno
+z wykorzystaniem robotów i mikrokontrolerów, jak i w środowiskach symulacyjnych.
+
+
+ZAKRES PODSTAWOWY
+
+Cele kształcenia – wymagania ogólne
+
+1.    Rozwijanie myślenia komputacyjnego w kontekście sztucznej inteligencji, automatyki
+      i robotyki.
+
+2.    Świadome korzystanie z rozwiązań sztucznej inteligencji, automatyki i robotyki.
+
+3.    Przewidywanie możliwych konsekwencji społecznych i gospodarczych rozwoju
+      nowoczesnych technologii.
+
+4.    Rozumienie szans i zagrożeń społecznych, środowiskowych i politycznych
+      związanych z rozwojem i wykorzystywaniem nowoczesnych technologii.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             1/5
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności
+
+
+I. Roboty i ich funkcje
+
+Uczeń:
+
+1)    wykorzystuje myślenie komputacyjne jako metodę dekompozycji i rozwiązywania
+      problemów, eksperymentując z algorytmami sterowania;
+
+2)    projektuje algorytmy sterowania robotem, wykorzystując instrukcje warunkowe, pętle
+      oraz podstawowe elementy sterowania serwomechanizmami, robotami mobilnymi lub
+      manipulatorami;
+
+3)    analizuje zagrożenia związane z działaniem systemów autonomicznych i proponuje
+      zasady bezpiecznej współpracy człowieka z robotem;
+
+4)    ocenia, na podstawie współczesnych tendencji, kierunki rozwoju automatyzacji
+      w różnych sektorach (np. medycyna, transport, przemysł).
+
+
+II. Odpowiedzialne korzystanie ze sztucznej inteligencji
+
+Uczeń:
+
+1)    ocenia wpływ jakości danych wejściowych na wynik działania modelu predykcyjnego
+      lub generatywnego, klasyfikując dane z wykorzystaniem narzędzi sztucznej
+      inteligencji;
+
+2)    wyjaśnia, na podstawie analizy materiałów generowanych przez sztuczną
+      inteligencję, że modele jedynie przetwarzają wzorce, a nie „rozumieją” treści;
+
+3)    rozpoznaje w algorytmach rekomendacyjnych techniki manipulacji wykorzystujące
+      zjawiska takie jak bańki informacyjne, błąd konfirmacji lub mechanizmy dopaminowe.
+
+
+III. Szanse i zagrożenia związane z wykorzystaniem technologii
+przełomowych
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/5
+Uczeń:
+
+1)    identyfikuje problemy etyczne, prawne i społeczne związane z wykorzystaniem
+      technologii przełomowych, w szczególności dotyczące ochrony prywatności, praw
+      autorskich, wiarygodności informacji, odpowiedzialności za szkody, dezinformacji
+      oraz polaryzacji opinii;
+
+2)    analizuje, na podstawie danych, ślad węglowy oraz koszty energetyczne technologii
+      cyfrowych;
+
+3)    ocenia szanse i zagrożenia związane z wykorzystaniem sztucznej inteligencji
+      w kontekście bezpieczeństwa państwa, biorąc pod uwagę przewagę strategiczną
+      i wyścig zbrojeń, autonomię i kontrolę człowieka, cyberbezpieczeństwo, wojnę
+      informacyjną, nadzór i prawa obywatelskie;
+
+4)    wyjaśnia pojęcie suwerenności technologicznej oraz znaczenie rozwoju lokalnych
+      technologii dla bezpieczeństwa i niezależności państwa;
+
+5)    analizuje wpływ kluczowych wynalazków na zmiany społeczne, również w kontekście
+      historycznym.
+
+
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych
+
+W ramach zajęć z technologii przełomowych uczeń zdobywa doświadczenia edukacyjne,
+które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej.
+Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz
+rozwijają sprawczość ucznia.
+
+Nauczyciel wybiera co najmniej dwa doświadczenia z poniższej listy. Uczeń:
+
+1.    projektuje, indywidualnie lub w grupie, prosty system zbierania danych do
+      konkretnego zadania (np. monitorowanie temperatury w klasie, wykrywanie
+      przekroczenia progu światła). Wybiera odpowiedni czujnik, określa częstotliwość
+      próbkowania i przewiduje możliwe źródła błędów. Prezentuje schemat blokowy
+      działania systemu;
+
+2.    projektuje, indywidualnie lub w grupie, funkcje robota wspomagającego człowieka
+      w codziennych czynnościach lub w wybranym procesie technicznym i prezentuje
+      działanie tego robota z wykorzystaniem prostych modeli lub odgrywania scen.
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            3/5
+      Analizuje wymagania interfejsów człowiek–robot pod względem efektywności
+      systemu;
+
+3.    porównuje, indywidualnie lub w grupie, granice poprawnego rozpoznania obrazu
+      przez model sztucznej inteligencji i przez człowieka oraz ocenia różnice w sposobie
+      interpretacji obrazów;
+
+4.    w grupie bada, czy odpowiedzi wybranego modelu generatywnego zmieniają się
+      w zależności od cech osoby opisanej w poleceniu, dokumentuje wyniki, a następnie
+      przygotowuje argumenty na potrzeby debaty na temat odpowiedzialności twórców
+      technologii za powielanie szkodliwych wzorców;
+
+5.    konfrontuje dane na temat efektywności systemów sztucznej inteligencji z ich
+      realnym zużyciem energii, tworząc mapę zależności między postępem
+      technologicznym a obciążeniem zasobów naturalnych;
+
+6.    indywidualnie lub w grupie tworzy interaktywną oś czasu rozwoju robotyki i sztucznej
+      inteligencji. Dla każdego punktu na osi określa jego znaczenie dla rozwoju idei
+      inteligentnych maszyn. Formułuje i uzasadnia stanowisko w kwestii, w którym
+      momencie automaty stały się robotami.
+
+
+Warunki i sposób realizacji
+
+Przedmiot warto prowadzić w formule „praktyka – refleksja”, wykorzystując uczenie przez
+działanie i dyskusję, bez narzucania gotowych odpowiedzi.
+
+Do realizacji działu I uczniowie powinni mieć dostęp do mikrokontrolerów, czujników lub do
+danych pomiarowych. Dzięki temu mogą badać niedokładności pomiarów oraz wpływ
+jakości danych na decyzje algorytmów, odróżniając rzeczywistość fizyczną od jej
+cyfrowych reprezentacji. W kolejnej części działu I projektują lub analizują algorytmy
+sterowania systemami autonomicznymi. Po ćwiczeniach praktycznych należy podjąć
+dyskusję na temat odpowiedzialności za błędy systemów autonomicznych oraz
+bezpieczeństwa człowieka w kontakcie z robotem.
+
+Do realizacji działu II uczniowie powinni mieć dostęp do komputerów i modeli sztucznej
+inteligencji. Dzięki temu mogą wykorzystać modele do analizy danych i obrazów,
+porównać jakość wyników oraz ich ograniczenia. Mogą zastanowić się nad różnicą między
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/5
+ludzkim rozumieniem a maszynowym rozpoznawaniem wzorców, a także nad
+antropomorfizacją sztucznej inteligencji i związanym z nią ryzykiem uzależnienia.
+Następnie badają stronniczość danych i modeli. Po ćwiczeniu praktycznym warto omówić
+z uczniami skutki wykorzystania sztucznej inteligencji w pracy zawodowej, ochronie
+zdrowia, edukacji, pomocy społecznej, wojsku i policji.
+
+W dziale III należy zapewnić uczniom dostęp do komputerów z dostępem do internetu.
+Dzięki temu, na podstawie materiałów znalezionych w sieci, analizują ślad środowiskowy
+technologii, tworzą oś czasu jej rozwoju oraz rozważają etyczne koszty postępu, m.in.
+zależność państw od surowców i degradację środowiska. Następnie korzystają z narzędzi
+generatywnej sztucznej inteligencji, testując różne instrukcje i agentów oraz weryfikując
+wiarygodność ich odpowiedzi.
+
+Zajęcia realizuje się z wykorzystaniem środowisk programistycznych lub symulacyjnych.
+Pomocne w prowadzeniu zajęć mogą być: prototypowanie, debaty, studia przypadków.
+Wskazane jest wykorzystanie współpracy z uczelniami i przedsiębiorstwami.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            5/5
+

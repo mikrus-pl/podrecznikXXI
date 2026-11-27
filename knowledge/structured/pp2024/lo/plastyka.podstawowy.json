@@ -1,0 +1,227 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "plastyka",
+  "subjectName": "Plastyka",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "134–138"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Uczestniczenie w kulturze poprzez kontakt, analizę i interpretację dzieł sztuki; dostrzeganie kontekstów powstawania dzieła",
+      "text": "Uczestniczenie w kulturze poprzez kontakt, analizę i interpretację dzieł sztuki; dostrzeganie kontekstów powstawania dzieła."
+    },
+    {
+      "code": "II",
+      "title": "Zapoznanie z wybranymi zagadnieniami dotyczącymi współczesnych awangard artystycznych i sztuki lokalnego środowiska; ekspresja twórcza podejmowana w oparciu o środki wyrazu charakterystyczne dla sztuki II poł. XX w",
+      "text": "Zapoznanie z wybranymi zagadnieniami dotyczącymi współczesnych awangard artystycznych i sztuki lokalnego środowiska; ekspresja twórcza podejmowana w oparciu o środki wyrazu charakterystyczne dla sztuki II poł. XX w."
+    },
+    {
+      "code": "III",
+      "title": "Wprowadzenie w obszar działań instytucji profesjonalnie zajmujących się upowszechnianiem kultury w zakresie sztuk plastycznych; ekspresja twórcza podejmowana w związku z organizacją wystaw",
+      "text": "Wprowadzenie w obszar działań instytucji profesjonalnie zajmujących się upowszechnianiem kultury w zakresie sztuk plastycznych; ekspresja twórcza podejmowana w związku z organizacją wystaw."
+    },
+    {
+      "code": "IV",
+      "title": "Wprowadzenie w zakres sztuk o charakterze multimedialnym; ekspresja twórcza z wykorzystaniem współczesnych narzędzi komunikacji wizualnej",
+      "text": "Wprowadzenie w zakres sztuk o charakterze multimedialnym; ekspresja twórcza z wykorzystaniem współczesnych narzędzi komunikacji wizualnej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Uczestniczenie w kulturze poprzez kontakt, analizę i interpretację dzieł sztuki; dostrzeganie kontekstów powstawania dzieła",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "zna terminy i pojęcia właściwe dla analizy formy dzieła sztuk plastycznych;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozróżnia poszczególne dyscypliny sztuki, wskazuje formy wypowiedzi artystycznej, które wymykają się tradycyjnej klasyfikacji (w tym: akcjonizm, instalacja, sztuka mediów);",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozumie, że sztuka powstaje w kontekście innych dziedzin kultury, a także historii, filozofii, religii;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "z wykorzystaniem właściwej terminologii dokonuje opisu i analizy wybranych dzieł sztuki różnych dyscyplin;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "przybliża twórczość artystów różnych dziedzin sztuki, w szczególności plastycznych;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "interpretuje i odczytuje wybrane dzieła sztuki w kontekście epoki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Zapoznanie z wybranymi zagadnieniami dotyczącymi współczesnych awangard artystycznych i sztuki lokalnego środowiska; ekspresja twórcza podejmowana w oparciu o środki wyrazu, charakterystyczne dla sztuki II poł. XX w",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "wymienia zabytki i dzieła architektury najbliższej okolicy;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "zna najwybitniejszych lokalnych twórców, ich obszar działań artystycznych (dyscypliny, gatunki, techniki artystyczne, które wykorzystują w swojej twórczości);",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "wymienia najistotniejsze kierunki współczesnych awangard artystycznych (abstrakcjonizm, pop-art, konceptualizm, neofiguracja, hiperrealizm, op-art, street-art, akcjonizm i sztuka mediów), łączy je z postaciami wybitnych twórców;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "opisuje dzieła sztuki regionu, stosując terminy i pojęcia właściwe dla danego obiektu i stylu;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "dokumentuje (fotografuje, filmuje lub tworzy prezentacje z wykorzystaniem nowoczesnych technologii) dzieła lub wydarzenia istotne dla kultury lokalnej;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "charakteryzuje kierunki działań wybranych współczesnych awangard i ich twórców;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "podejmuje działania twórcze w oparciu o środki wyrazu charakterystyczne dla wybranych form wypowiedzi sztuki II poł. XX w.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Wprowadzenie w obszar działań instytucji profesjonalnie zajmujących się upowszechnianiem kultury w zakresie sztuk plastycznych, ekspresja twórcza podejmowana w związku z organizacją wystaw",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wymienia i rozróżnia instytucje kultury zajmujące się profesjonalnym jej upowszechnianiem, w tym: muzea, galerie, teatry, ośrodki kultury i biblioteki;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "rozróżnia zakres działania wymienionych instytucji oraz funkcje, jakie pełnią;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozróżnia i definiuje terminy i pojęcia związane z obszarem działań instytucji upowszechniającej kulturę i sztukę, jak: wystawa (ekspozycja), wernisaż, finisaż, premiera, spektakl, scenografia;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "formułuje samodzielne sądy (pisemne lub ustne) na temat zwiedzanych galerii, wystaw i wydarzeń artystycznych;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "organizuje samodzielnie lub zespołowo wystawę rzeczywistą lub wirtualną prac plastycznych (np. fotografii), poprzedzoną promocją i reklamą (np. zaproszenie, ulotka, plakat) i np. organizacją wernisażu;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "aktywnie uczestniczy w wystawach i akcjach organizowanych przez twórców.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Wprowadzenie w zakres sztuk o charakterze multimedialnym, ekspresja twórcza w oparciu o współczesne narzędzia komunikacji wizualnej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "definiuje pojęcie multimedia jako media stanowiące połączenie różnych form przekazu informacji (tekstu, dźwięku, grafiki, animacji, video);",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "wymienia obszary, w których multimedia mają zastosowanie (sztuka, reklama, edukacja, rozrywka);",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozumie, że współczesna działalność twórcza pozwala na wykorzystanie różnorodnych technik i narzędzi medialnych;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "z wykorzystaniem prostych narzędzi rejestrujących samodzielnie wykonuje kilkunastosekundowy film, prezentację lub cykl fotografii na zadany lub wybrany temat;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "opisuje założenia, koncepcję realizacyjną oraz sposób wykonania swojej pracy;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "krytycznie ocenia wykonane przez siebie i innych autorów filmy, prezentacje i fotografie.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Zajęcia z plastyki mają zarówno aspekt kształcący, jak i poznawczy. Sztuka dociera do emocjonalnej sfery osobowości, dlatego wpływa znacząco na rozwój intelektu, wyobraźni i kreatywności.\nPodstawa programowa w zakresie przedmiotu plastyka zorganizowana jest wokół czterech głównych zagadnień, które w naturalny sposób się ze sobą wiążą:\n1) sztuki współczesnej;\n2) sztuki regionu;\n3) wystawiennictwa (w tym umiejętności sporządzenia recenzji);\n4) wykorzystywania nowych technologii w działaniach plastycznych.\nWszystkie problemy plastyczne powinny być powiązane ze wskazanymi zagadnieniami, a przede wszystkim ze sztuką środowiska, w którym uczeń funkcjonuje. Znajomość współczesnych form i sposobów wypowiedzi artystycznej pozwoli dorastającemu człowiekowi na świadome uczestniczenie w życiu kulturalnym. Jednocześnie sztuka nowoczesna, ze względu na swój interdyscyplinarny charakter, pozwala na umiejscowienie dokonań twórców w szerszym kontekście (zarówno w warstwie formalnej, jak i treściowej). Dzięki poznawaniu dzieł architektury i sztuki lokalnej uczeń może docenić miejsce dziedzictwa narodowego regionalnego na tle zjawisk w kulturze polskiej i światowej, a także rozwijać wrażliwość estetyczną. Celem jego peregrynacji w poszukiwaniu lokalnych zabytków i twórców może być stworzenie cyklu fotografii, filmu lub prezentacji multimedialnej na temat wybranego twórcy lub kierunku w sztuce, z dbałością o czytelność przekazu i estetykę. Przy doborze zadań dla uczniów należy wziąć pod uwagę specyfikę szkoły i klasy, możliwości i preferencje uczniów, a także środowisko artystyczne i czynniki okolicznościowe (np. czasowe wystawy). Przez sztukę regionu mogą być rozumiane zarówno zabytki, jak i zbiory muzealne, galerie sztuki, działania współczesne na terenie miejscowości, powiatu, krainy geograficznej, a nawet województwa. Ważne jest, aby omawiane dzieła pochodziły z różnych epok artystycznych i reprezentowały różne dziedziny twórczości (np. architekturę, rzeźbę, malarstwo, grafikę). Lekcje szkolne można uzupełniać innymi formami zajęć, wśród których wymienić można:\n1) lekcje muzealne;\n2) wycieczki;\n3) wykłady i prezentacje na temat sztuki w instytucjach zewnętrznych (np. muzea, galerie);\n4) zwiedzanie wystaw;\n5) spotkania z wybitnymi artystami.\nUcząc się organizacji wystaw, uczniowie mogą zaprojektować własną „wirtualną” wystawę (tzw. muzeum wyobraźni) z uzasadnieniem doboru eksponowanych dzieł lub wystawę autentyczną, do której będą mogli przygotować oprawę plastyczną (zaproszenie, plakat). Mogą także sporządzić recenzję obejrzanej wystawy sztuki uwzględniającą: cel ekspozycji, charakter eksponatów, opis wybranych prac i scenografii. Najlepiej, jeśli wystawę będą zwiedzać „na żywo”. Jeśli okaże się to niemożliwe, można posłużyć się zasobami Internetu. Lekcje prowadzone w szkole powinna cechować różnorodność stosowanych metod. Wśród metod wprowadzających nowy materiał i praktykujących jego przyswajanie ważne są metody aktywizujące. Nauczyciele mają obowiązek dostosowania wymagań do indywidualnych potrzeb, możliwości i predyspozycji uczniów. Dotyczy to zwłaszcza uczniów ze specjalnymi potrzebami edukacyjnymi, których charakteryzuje szczególna wrażliwość artystyczna i zdolności twórcze. W przypadku takich uczniów wymagania edukacyjne należy poszerzać o inne, w tym tradycyjne, sposoby wypowiedzi artystycznej (rysunek, malarstwo). Uczniów przejawiających szczególne pasje artystyczne należy wspierać w rozwoju, zachęcając do udziału w różnego rodzaju konkursach.\nW toku realizacji podstawy programowej w zakresie przedmiotu plastyka uczniowie wykorzystują swoją wiedzę i umiejętności nabyte na poprzednich etapach edukacyjnych w zakresie innych przedmiotów. Treści kształcenia integrują się z innymi przedmiotami nauczanymi w szkołach w następujących obszarach:\n1) historia – zakres zagadnień dotyczących uwarunkowań historycznych i geograficznych dzieła sztuki;\n2) język polski – zakres zagadnień dotyczących cech i stylistyki epok oraz kierunków, umiejętność formułowania wypowiedzi;\n3) informatyka – zakres działań wiążący się z wykorzystaniem nowych technologii oraz korzystania z zasobów Internetu.\nIstotne znaczenie w rozwoju ma też wychowanie w poczuciu odpowiedzialności i szacunku dla prac własnych i cudzych, w tym dziedzictwa kulturowego. Zagadnienia dotyczące zgodnego z prawem publikowania prac (w tym prawa cytatu) wprowadzane były już na II etapie edukacyjnym. W liceum ogólnokształcącym i technikum należy te zasady powtarzać. Nauczyciele powinni zwracać uwagę i uwrażliwiać uczniów na ochronę własności intelektualnej i nie dopuszczać do tworzenia plagiatów oraz publikowania m.in. w mediach prac bez zgody twórcy oraz prac przedstawiających inne osoby bez ich zgody (ochrona wizerunku). Powinni też kształtować postawy właściwie rozumianej tolerancji dla twórczości innych osób, z uwzględnieniem poszanowania godności człowieka oraz postawy odpowiedzialności za treść i formę własnej twórczości plastycznej.\nDla realizacji programu ważna jest sala lekcyjna (pracownia) wyposażona w komputer z dostępem do Internetu, monitor interaktywny lub ekran oraz rzutnik multimedialny do demonstracji i prezentacji oraz podstawowe narzędzia rejestracji cyfrowej (fotografia i film).",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I.",
+    "includesBasicScope": null
+  }
+}

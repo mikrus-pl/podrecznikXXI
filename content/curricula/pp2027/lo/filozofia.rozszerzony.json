@@ -1,0 +1,1123 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "filozofia",
+  "subjectName": "Filozofia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-filozofia-rozszerzony",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Filozofia_zakres_rozszerzony.txt",
+    "pages": "1–18"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie specyfiki filozofii, jej aktualności oraz związków z innymi obszarami kultury",
+      "text": "Rozumienie specyfiki filozofii, jej aktualności oraz związków z innymi obszarami kultury."
+    },
+    {
+      "code": "2",
+      "title": "Wyjaśnianie wybranych pojęć, stanowisk i sporów filozoficznych",
+      "text": "Wyjaśnianie wybranych pojęć, stanowisk i sporów filozoficznych."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie sprawczości przez samodzielne stawianie pytań filozoficznych i poszukiwanie na nie odpowiedzi",
+      "text": "Rozwijanie sprawczości przez samodzielne stawianie pytań filozoficznych i poszukiwanie na nie odpowiedzi."
+    },
+    {
+      "code": "4",
+      "title": "Kształtowanie refleksyjności przez krytyczny namysł nad własnymi przekonaniami, w szczególności aksjologiczno-moralnymi",
+      "text": "Kształtowanie refleksyjności przez krytyczny namysł nad własnymi przekonaniami, w szczególności aksjologiczno-moralnymi."
+    },
+    {
+      "code": "5",
+      "title": "Rozwijanie krytycyzmu i kultury logicznej, w tym kultury dyskusji",
+      "text": "Rozwijanie krytycyzmu i kultury logicznej, w tym kultury dyskusji."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie umiejętności filozoficznej analizy tekstów kultury oraz tworzenia argumentacyjnej wypowiedzi pisemnej, wykorzystującej wiedzę filozoficzną",
+      "text": "Rozwijanie umiejętności filozoficznej analizy tekstów kultury oraz tworzenia argumentacyjnej wypowiedzi pisemnej, wykorzystującej wiedzę filozoficzną."
+    },
+    {
+      "code": "7",
+      "title": "Wykorzystywanie wiedzy z zakresu filozofii do pogłębionej analizy siebie i świata",
+      "text": "Wykorzystywanie wiedzy z zakresu filozofii do pogłębionej analizy siebie i świata."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W działach I i III przewidziano wymagania do wyboru, z których nauczyciel wybiera do realizacji z klasą dwa wymagania z działu I oraz sześć wymagań z działu III.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Kultura logiczna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wskazuje nazwy, zdania i funktory oraz wyjaśnia ich funkcje logiczne w podanym tekście;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "odróżnia zdania w sensie logicznym od innych wyrażeń, w tym od zdań pytających i rozkazujących, a także wyjaśnia logicznie istotne różnice między nimi;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "rozpoznaje pytania źle postawione: pytania z fałszywymi założeniami, o niejasnej osnowie, pytania podwójne, a także wskazuje na możliwość ich zastosowania w manipulacji;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "odróżnia właściwe i niewłaściwe odpowiedzi na pytania, a także wyjaśnia przyczyny dostrzeżonej niewłaściwości: odpowiedzi korekcyjne, niewystarczające i nie na temat;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "charakteryzuje wymienione typy definicji: definicję klasyczną, definicję ostensywną, definicję enumeratywną, a także tworzy definicję klasyczną, podając najbliższy rodzaj oraz różnicę gatunkową;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "charakteryzuje i usuwa podstawowe wady definicji: nieadekwatność, kolistość i niezrozumiałość definiensa oraz wyjaśnia, kiedy definicja jest za szeroka, za wąska, zarazem za szeroka i za wąska, sprzeczna, kolista;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "we wnioskowaniach odróżnia przesłanki od wniosku oraz formułuje przesłanki pominięte w entymemacie;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "wyjaśnia różnicę między wnioskowaniem dedukcyjnym a niededukcyjnym oraz rozstrzyga, czy dane zdanie wynika logicznie z podanego zdania lub zbioru zdań;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wyjaśnia, czym jest materialna i formalna poprawność wnioskowania oraz ocenia wybrane wnioskowania pod względem ich poprawności materialnej i formalnej;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "tworzy argumentację zawierającą tezę, właściwie dobrane przesłanki, możliwe zarzuty oraz odpowiedzi na nie;"
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "posługuje się wymienionymi typami argumentów: argumentem dedukcyjnym, argumentem z analogii, argumentem z autorytetu, argumentem z konsekwencji, a także ocenia argumenty pod względem poprawności logicznej i mocy perswazyjnej;"
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "odróżnia dowód w sensie logiczno-matematycznym od dowodu w rozumieniu prawniczym i wyjaśnia różnicę między nimi;"
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "w wybranych wypowiedziach rozpoznaje następujące chwyty erystyczne: ad vanitatem, ad verecundiam, ad ignorantiam, ad misericordiam, ad populum, ad personam i wyjaśnia, na czym one polegają;"
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "rozpoznaje implikatury konwersacyjne powstające w wyniku ostentacyjnego naruszenia maksym ilości, jakości, istotności i sposobu oraz formułuje wypowiedzi pozwalające odbiorcy odtworzyć takie implikatury;"
+        },
+        {
+          "code": "I.15",
+          "label": "15)",
+          "text": "przekłada krótkie rozumowania na język klasycznego rachunku zdań oraz stosuje metodę zero-jedynkową i metodę kontrprzykładów do badania ich poprawności logicznej;"
+        },
+        {
+          "code": "I.16",
+          "label": "16)",
+          "text": "wyjaśnia różnicę między klasyfikacją a typologią oraz tworzy poprawne klasyfikacje i typologie;"
+        },
+        {
+          "code": "I.17",
+          "label": "17)",
+          "text": "odróżnia wyrażenia sprzeczne wewnętrznie od wyrażeń fałszywych i nonsensownych oraz rozpoznaje i charakteryzuje błędy związane z wieloznacznością: ekwiwokację, amfibolię;"
+        },
+        {
+          "code": "I.18",
+          "label": "18)",
+          "text": "rozpoznaje następujące błędy logiczne i wyjaśnia, na czym one polegają: nieskończony regres, błędne koło, non sequitur, ignoratio elenchi, przesunięcie kategorialne, nieuprawnione uogólnienie."
+        },
+        {
+          "code": "I.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "I.G1.1",
+              "label": "1)",
+              "text": "wyjaśnia, czym jest zakres i treść nazwy, a także odróżnia nazwy proste od złożonych, jednostkowe od ogólnych i pustych oraz konkretne od abstrakcyjnych;"
+            },
+            {
+              "code": "I.G1.2",
+              "label": "2)",
+              "text": "wyjaśnia różnicę między performatywami a wypowiedziami oznajmującymi bądź konstatacjami i podaje przykłady obu rodzajów wyrażeń;"
+            },
+            {
+              "code": "I.G1.3",
+              "label": "3)",
+              "text": "wyjaśnia każdy z trzech aspektów aktu mowy: akt lokucyjny, illokucyjny i perlokucyjny, a także stosuje wymienione pojęcia przy interpretacji wypowiedzi;"
+            },
+            {
+              "code": "I.G1.4",
+              "label": "4)",
+              "text": "odróżnia pytania rozstrzygnięcia od pytań dopełnienia oraz wyjaśnia strukturalne różnice między nimi;"
+            },
+            {
+              "code": "I.G1.5",
+              "label": "5)",
+              "text": "wyjaśnia pojęcie prawa logiki, a także stosuje następujące prawa logiki: prawo tożsamości, prawo niesprzeczności, prawo wyłączonego środka, prawo podwójnego przeczenia, I i II prawo de Morgana;"
+            },
+            {
+              "code": "I.G1.6",
+              "label": "6)",
+              "text": "wyjaśnia pojęcie tautologii oraz ocenia, czy podane zdanie logiczne jest tautologią bądź kontrtautologią;"
+            },
+            {
+              "code": "I.G1.7",
+              "label": "7)",
+              "text": "stosuje następujące schematy wnioskowań: modus ponendo ponens, modus tollendo tollens, modus tollendo ponens, sylogizm hipotetyczny, dylemat konstrukcyjny prosty."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Elementy historii filozofii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "charakteryzuje problematykę i sposób uprawiania filozofii dwóch filozofów wybranych przez nauczyciela oraz korzysta z ich pojęć i twierdzeń do rozważania wybranych problemów filozoficznych;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "analizuje fragmenty wymienionych tekstów filozoficznych:",
+          "items": [
+            {
+              "code": "II.2.a",
+              "label": "a)",
+              "text": "Platon, Państwo, ks. VII, 514a–518c,"
+            },
+            {
+              "code": "II.2.b",
+              "label": "b)",
+              "text": "Platon, Uczta, 203a–206a; 210a–213a,"
+            },
+            {
+              "code": "II.2.c",
+              "label": "c)",
+              "text": "Platon, Teajtet, 201c–202c,"
+            },
+            {
+              "code": "II.2.d",
+              "label": "d)",
+              "text": "Arystoteles, Etyka nikomachejska, ks. II, rozdz. 6, 1106b–1107a; ks. VIII, rozdz. 4, 1157a–1157b,"
+            },
+            {
+              "code": "II.2.e",
+              "label": "e)",
+              "text": "Augustyn z Hippony, Wyznania, ks. VII, 12–13,"
+            },
+            {
+              "code": "II.2.f",
+              "label": "f)",
+              "text": "Anzelm z Canterbury, Proslogion, rozdz. 2–4,"
+            },
+            {
+              "code": "II.2.g",
+              "label": "g)",
+              "text": "Tomasz z Akwinu, Suma teologiczna, cz. I, kwestia 2, artykuł 3 (I, q. 2, a. 3): Czy Bóg istnieje?,"
+            },
+            {
+              "code": "II.2.h",
+              "label": "h)",
+              "text": "René Descartes, Rozprawa o metodzie właściwego kierowania rozumem i poszukiwania prawdy w naukach,"
+            },
+            {
+              "code": "II.2.i",
+              "label": "i)",
+              "text": "Gottfried Wilhelm Leibniz, Teodycea. O dobroci Boga, wolności człowieka i pochodzeniu zła, cz. I, § 21,"
+            },
+            {
+              "code": "II.2.j",
+              "label": "j)",
+              "text": "John Locke, Rozważania dotyczące rozumu ludzkiego, ks. II, rozdz. XXVII, § 23,"
+            },
+            {
+              "code": "II.2.k",
+              "label": "k)",
+              "text": "David Hume, Traktat o naturze ludzkiej, ks. I: O rozumie, cz. III, sekcja II,"
+            },
+            {
+              "code": "II.2.l",
+              "label": "l)",
+              "text": "Immanuel Kant, Uzasadnienie metafizyki moralności, rozdz. II,"
+            },
+            {
+              "code": "II.2.m",
+              "label": "m)",
+              "text": "John Stuart Mill, Utylitaryzm, rozdz. II; O wolności, rozdz. I–II,"
+            },
+            {
+              "code": "II.2.n",
+              "label": "n)",
+              "text": "Friedrich Nietzsche, Z genealogii moralności. Pismo polemiczne, rozprawa I, §§ 10–11,"
+            },
+            {
+              "code": "II.2.o",
+              "label": "o)",
+              "text": "Karol Marks, Przyczynek do krytyki heglowskiej filozofii prawa, Wstęp,"
+            },
+            {
+              "code": "II.2.p",
+              "label": "p)",
+              "text": "Auguste Comte, Metoda pozytywna w 16 wykładach,"
+            },
+            {
+              "code": "II.2.q",
+              "label": "q)",
+              "text": "Jean-Paul Sartre, Egzystencjalizm jest humanizmem,"
+            },
+            {
+              "code": "II.2.r",
+              "label": "r)",
+              "text": "Bertrand Russell, Problemy filozofii, rozdz. IX: Świat powszechników,"
+            },
+            {
+              "code": "II.2.s",
+              "label": "s)",
+              "text": "Ludwig Wittgenstein, Dociekania filozoficzne, §§ 201–203, 206, 241, 293,"
+            },
+            {
+              "code": "II.2.t",
+              "label": "t)",
+              "text": "Rudolf Carnap, Przezwyciężenie metafizyki przez logiczną analizę języka, cz. I: Fałsz, sprzeczność i brak znaczenia,"
+            },
+            {
+              "code": "II.2.u",
+              "label": "u)",
+              "text": "Roman Ingarden, O odpowiedzialności i jej podstawach ontycznych, cz. II: Odróżnienie rozmaitych sytuacji odpowiedzialności; cz. V: Wartość jako ontyczny fundament odpowiedzialności,"
+            },
+            {
+              "code": "II.2.v",
+              "label": "v)",
+              "text": "Władysław Tatarkiewicz, O szczęściu, rozdz. I: Cztery pojęcia szczęścia; rozdz. II: Definicja szczęścia,"
+            },
+            {
+              "code": "II.2.w",
+              "label": "w)",
+              "text": "Simone de Beauvoir, Druga płeć, Wstęp,"
+            },
+            {
+              "code": "II.2.x",
+              "label": "x)",
+              "text": "Hannah Arendt, Eichmann w Jerozolimie. Rzecz o banalności zła, Postscriptum,"
+            },
+            {
+              "code": "II.2.y",
+              "label": "y)",
+              "text": "Thomas Nagel, Widok znikąd, rozdz. Narodziny, śmierć i sens życia, cz. I: Sens,"
+            },
+            {
+              "code": "II.2.z",
+              "label": "z)",
+              "text": "Michael Walzer, Działalność polityczna: problem brudnych rąk,"
+            },
+            {
+              "code": "II.2.G1",
+              "label": null,
+              "text": "aa) Michael J. Sandel, Liberalizm a granice sprawiedliwości, rozdz. Podsumowanie. Charakter, samowiedza i przyjaźń,"
+            },
+            {
+              "code": "II.2.G2",
+              "label": null,
+              "text": "bb) John Rawls, Teoria sprawiedliwości, § 24: Zasłona niewiedzy; § 3: Główna idea teorii sprawiedliwości,"
+            },
+            {
+              "code": "II.2.G3",
+              "label": null,
+              "text": "cc) Maria Ossowska, Wzór obywatela w ustroju demokratycznym, §§ 2, 4, 7–9,"
+            },
+            {
+              "code": "II.2.G4",
+              "label": null,
+              "text": "dd) Herbert Marcuse, Człowiek jednowymiarowy. Badania nad ideologią rozwiniętego społeczeństwa przemysłowego, Wstęp; rozdz. I: Nowe formy kontroli,"
+            },
+            {
+              "code": "II.2.G5",
+              "label": null,
+              "text": "ee) Hans Jonas, Zasada odpowiedzialności. Etyka dla cywilizacji technologicznej, rozdz. IV: Dobro, powinność i byt: teoria odpowiedzialności,"
+            },
+            {
+              "code": "II.2.G6",
+              "label": null,
+              "text": "ff) Karol Wojtyła, Miłość i odpowiedzialność, rozdz. Norma personalistyczna, Miłość oblubieńcza,"
+            },
+            {
+              "code": "II.2.G7",
+              "label": null,
+              "text": "gg) Józef Tischner, Filozofia dramatu, Wstęp, rozdz. Świadomość drugiego,"
+            },
+            {
+              "code": "II.2.G8",
+              "label": null,
+              "text": "hh) Karl Raimund Popper, Wiedza obiektywna. Ewolucyjna teoria epistemologiczna, rozdz. 1, § 7: Preferencje dla teorii a poszukiwanie prawdy, pkt 3, 5–7, 11,"
+            },
+            {
+              "code": "II.2.G9",
+              "label": null,
+              "text": "ii) Erich Fromm, O sztuce miłości, jj) Leszek Kołakowski, Kapłan i błazen (Rozważania o teologicznym dziedzictwie współczesnego myślenia),"
+            },
+            {
+              "code": "II.2.G10",
+              "label": null,
+              "text": "kk) Martha Nussbaum, W trosce o człowieczeństwo. Klasyczna obrona reformy kształcenia ogólnego, rozdz. I, część: Sokrates i edukacja wyzwolona – stoicy,"
+            },
+            {
+              "code": "II.2.G11",
+              "label": null,
+              "text": "ll) Clive Staples Lewis, Cztery miłości, rozdz. II, część: Patriotyzm,"
+            },
+            {
+              "code": "II.2.G12",
+              "label": null,
+              "text": "mm) Richard Rorty, Przygodność, ironia i solidarność, cz. II, rozdz. IV."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Wybrane problemy i spory filozoficzne",
+      "intro": null,
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1.",
+          "text": "Wybrane zagadnienia metafilozoficzne Uczeń:",
+          "items": [
+            {
+              "code": "III.1.1",
+              "label": "1)",
+              "text": "omawia następujące koncepcje filozofii: klasyczną, analityczną, egzystencjalną, a także ilustruje je przykładami z historii filozofii;"
+            },
+            {
+              "code": "III.1.2",
+              "label": "2)",
+              "text": "objaśnia etymologię terminu „filozofia” oraz omawia genezę i źródła filozofii z uwzględnieniem różnych kręgów kulturowych;"
+            },
+            {
+              "code": "III.1.3",
+              "label": "3)",
+              "text": "wyróżnia następujące dyscypliny filozoficzne: metafizykę lub ontologię, epistemologię, aksjologię ogólną, antropologię filozoficzną, etykę, filozofię religii, filozofię społeczeństwa i polityki, filozofię nauki, a także określa przedmiot badań każdej z nich oraz podaje przykłady typowych dla nich zagadnień i sporów;"
+            },
+            {
+              "code": "III.1.4",
+              "label": "4)",
+              "text": "porównuje filozofię z innymi obszarami kultury, zwłaszcza z nauką, religią i sztuką, a także podaje przykłady zależności między nimi."
+            },
+            {
+              "code": "III.1.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.1.G1.1",
+                  "label": "1)",
+                  "text": "dyskutuje na temat korzyści płynących z zajmowania się filozofią;"
+                },
+                {
+                  "code": "III.1.G1.2",
+                  "label": "2)",
+                  "text": "wyjaśnia ideę „filozofii pierwszej” i podaje przykłady różnych jej realizacji;"
+                },
+                {
+                  "code": "III.1.G1.3",
+                  "label": "3)",
+                  "text": "wyjaśnia rolę logiki i historii filozofii w uprawianiu filozofii;"
+                },
+                {
+                  "code": "III.1.G1.4",
+                  "label": "4)",
+                  "text": "dyskutuje o specyfice i trudnościach refleksji filozoficznej."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.2",
+          "label": "2.",
+          "text": "Wybrane zagadnienia z ontologii Uczeń:",
+          "items": [
+            {
+              "code": "III.2.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o naturę rzeczywistości: naturalizm metafizyczny – antynaturalizm metafizyczny;"
+            },
+            {
+              "code": "III.2.2",
+              "label": "2)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o stosunek bytu do umysłu: realizm – idealizm;"
+            },
+            {
+              "code": "III.2.3",
+              "label": "3)",
+              "text": "wyjaśnia pojęcie związku kauzalnego oraz przedstawia sformułowaną przez Davida Hume’a krytykę standardowego rozumienia tego pojęcia w kontekście sporu między determinizmem a indeterminizmem;"
+            },
+            {
+              "code": "III.2.4",
+              "label": "4)",
+              "text": "przywołując pojęcia, tezy i argumenty Heraklita z Efezu, Parmenidesa z Elei, Demokryta z Abdery, Platona i Arystotelesa, wyjaśnia problem tożsamości i zmienności bytu;"
+            },
+            {
+              "code": "III.2.5",
+              "label": "5)",
+              "text": "objaśnia rozumienie bytu autorstwa Arystotelesa, posługując się następującymi pojęciami: substancja, przypadłość, materia, forma, akt, możność;"
+            },
+            {
+              "code": "III.2.6",
+              "label": "6)",
+              "text": "omawia następujące koncepcje zła: zło jako brak dobra, zło jako realna postać bytu, zło jako konieczny składnik rzeczywistości, posługując się wprowadzonym przez Gottfrieda Wilhelma Leibniza rozróżnieniem między złem metafizycznym, fizycznym a moralnym."
+            },
+            {
+              "code": "III.2.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.2.G1.1",
+                  "label": "1)",
+                  "text": "wyjaśnia problem arche na wybranych przez siebie przykładach;"
+                },
+                {
+                  "code": "III.2.G1.2",
+                  "label": "2)",
+                  "text": "przedstawia atomizm starożytny jako paradygmatyczny przykład ontologii naturalistycznej i wyjaśnia związki starożytnego atomizmu ze współczesnymi teoriami atomu;"
+                },
+                {
+                  "code": "III.2.G1.3",
+                  "label": "3)",
+                  "text": "przedstawia krytykę pojęcia substancji sformułowaną przez Davida Hume’a;"
+                },
+                {
+                  "code": "III.2.G1.4",
+                  "label": "4)",
+                  "text": "dyskutując na temat istnienia przedmiotów potocznego doświadczenia, przedmiotów abstrakcyjnych, teoretycznych przedmiotów nauki oraz przedmiotów fikcyjnych, odwołuje się do właściwych dla danego typu przedmiotów kryteriów istnienia: tożsamości, dostępności w doświadczeniu, ciągłości czasoprzestrzennej, przydatności teoretycznej, funkcji eksplanacyjnej;"
+                },
+                {
+                  "code": "III.2.G1.5",
+                  "label": "5)",
+                  "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o istnienie przedmiotów abstrakcyjnych: realizm skrajny, realizm umiarkowany, konceptualizm, nominalizm."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.3",
+          "label": "3.",
+          "text": "Wybrane zagadnienia z epistemologii Uczeń:",
+          "items": [
+            {
+              "code": "III.3.1",
+              "label": "1)",
+              "text": "wyjaśnia problem pochodzenia treści poznawczych w kontekście sporu między empiryzmem genetycznym a racjonalizmem genetycznym oraz odróżnia poznanie a priori od poznania a posteriori;"
+            },
+            {
+              "code": "III.3.2",
+              "label": "2)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o możliwość zdobycia wiedzy pewnej: fundamentalizm epistemologiczny, agnostycyzm, fallibilizm, sceptycyzm epistemologiczny;"
+            },
+            {
+              "code": "III.3.3",
+              "label": "3)",
+              "text": "charakteryzuje klasyczną, koherencyjną i pragmatyczną koncepcję prawdy oraz odróżnia problem natury prawdy od jej kryterium;"
+            },
+            {
+              "code": "III.3.4",
+              "label": "4)",
+              "text": "rozważa problem racjonalności oraz kryteriów wiarygodnego poznania w kontekście sporu między racjonalizmem i irracjonalizmem;"
+            },
+            {
+              "code": "III.3.5",
+              "label": "5)",
+              "text": "ocenia racjonalność przekonań na podstawie jakości ich uzasadnienia;"
+            },
+            {
+              "code": "III.3.6",
+              "label": "6)",
+              "text": "przedstawia trójskładnikową definicję wiedzy oraz omawia jej trudności;"
+            },
+            {
+              "code": "III.3.7",
+              "label": "7)",
+              "text": "wskazuje podobieństwa i różnice między sceptycyzmem jako tezą epistemologiczną dotyczącą możliwości zdobycia wiedzy, sceptycyzmem jako postawą życiową oraz sceptycyzmem metodycznym, przywołując poglądy Pirrona z Elidy i René Descartesa."
+            },
+            {
+              "code": "III.3.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.3.G1.1",
+                  "label": "1)",
+                  "text": "analizuje wybrane argumenty sceptyckie: ze względności postrzeżeń, ze złudzeń, z halucynacji, z nieskończonego regresu w dowodzeniu, ze snu, hipotezę demonazwodziciela, hipotezę mózgów w kadziach;"
+                },
+                {
+                  "code": "III.3.G1.2",
+                  "label": "2)",
+                  "text": "charakteryzuje typy przekonań ze względu na ich źródło: oparte na percepcji, pamięci, introspekcji, rozumowaniu, świadectwie innych osób;"
+                },
+                {
+                  "code": "III.3.G1.3",
+                  "label": "3)",
+                  "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o przedmiot poznania: realizm epistemologiczny, idealizm epistemologiczny;"
+                },
+                {
+                  "code": "III.3.G1.4",
+                  "label": "4)",
+                  "text": "wyjaśnia rozwiązanie paradoksu kłamcy za pomocą wprowadzonego przez Alfreda Tarskiego odróżnienia języka od metajęzyka w wypowiedziach o prawdzie;"
+                },
+                {
+                  "code": "III.3.G1.5",
+                  "label": "5)",
+                  "text": "wyjaśnia motywacje do przyjęcia deflacyjnej teorii prawdy;"
+                },
+                {
+                  "code": "III.3.G1.6",
+                  "label": "6)",
+                  "text": "na wybranych przykładach wyjaśnia, czym jest niesprawiedliwość epistemiczna;"
+                },
+                {
+                  "code": "III.3.G1.7",
+                  "label": "7)",
+                  "text": "ocenia argumenty dotyczące możliwości posiadania wiedzy przez systemy sztucznej inteligencji oraz rozważa zagadnienie odpowiedzialności za korzystanie z takich systemów;"
+                },
+                {
+                  "code": "III.3.G1.8",
+                  "label": "8)",
+                  "text": "wyjaśnia różnicę między uzasadnieniem epistemicznym a pragmatycznym."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.4",
+          "label": "4.",
+          "text": "Wybrane zagadnienia z filozofii człowieka Uczeń:",
+          "items": [
+            {
+              "code": "III.4.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o ontologiczną naturę człowieka: dualizm, monizm spirytualistyczny, monizm materialistyczny oraz naturalizm, antynaturalizm;"
+            },
+            {
+              "code": "III.4.2",
+              "label": "2)",
+              "text": "rozważa zagadnienie kryteriów bycia osobą, przywołując definicję osoby sformułowaną przez Boecjusza i Johna Locke’a;"
+            },
+            {
+              "code": "III.4.3",
+              "label": "3)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o istnienie wolnej woli: kompatybilizm, inkompatybilizm oraz silny determinizm, libertarianizm metafizyczny;"
+            },
+            {
+              "code": "III.4.4",
+              "label": "4)",
+              "text": "porównuje starożytne koncepcje szczęścia: arystotelesowską, epikurejską, stoicką i augustyńską;"
+            },
+            {
+              "code": "III.4.5",
+              "label": "5)",
+              "text": "wyjaśnia rozumienie szczęścia i sprawiedliwości w koncepcji Marthy Nussbaum, posługując się jej koncepcją zdolności;"
+            },
+            {
+              "code": "III.4.6",
+              "label": "6)",
+              "text": "prezentuje koncepcję człowieka Karola Marksa i w jej kontekście objaśnia jego rozumienie alienacji;"
+            },
+            {
+              "code": "III.4.7",
+              "label": "7)",
+              "text": "porównuje koncepcje miłości Platona i Ericha Fromma oraz dyskutuje na temat znaczenia miłości w życiu człowieka."
+            },
+            {
+              "code": "III.4.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.4.G1.1",
+                  "label": "1)",
+                  "text": "dyskutuje nad zagadnieniem sensu życia;"
+                },
+                {
+                  "code": "III.4.G1.2",
+                  "label": "2)",
+                  "text": "formułuje własne stanowisko w kwestii istoty szczęścia, posługując się różnymi znaczeniami terminu „szczęście” oraz odwołując się do wybranych filozoficznych koncepcji szczęścia, a także dyskutuje na temat warunków i sposobów jego osiągania;"
+                },
+                {
+                  "code": "III.4.G1.3",
+                  "label": "3)",
+                  "text": "przedstawia problem wolnej woli, posługując się rozróżnieniem Harry’ego Frankfurta na pragnienia pierwszego i drugiego rzędu;"
+                },
+                {
+                  "code": "III.4.G1.4",
+                  "label": "4)",
+                  "text": "interpretuje wybrany tekst kultury, odwołując się do metafizycznej i etycznej analizy miłości Karola Wojtyły;"
+                },
+                {
+                  "code": "III.4.G1.5",
+                  "label": "5)",
+                  "text": "analizuje oparte na badaniach neuropsychologicznych argumenty Antónia Damásia dotyczące roli emocji i procesów cielesnych w racjonalnym podejmowaniu decyzji oraz ocenia, w jakim zakresie uzasadniają one formułowaną przez niego krytykę filozofii René Descartesa."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.5",
+          "label": "5.",
+          "text": "Wybrane zagadnienia z aksjologii ogólnej Uczeń:",
+          "items": [
+            {
+              "code": "III.5.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o naturę wartości: realizm aksjologiczny, antyrealizm aksjologiczny; obiektywizm aksjologiczny, subiektywizm aksjologiczny; absolutyzm aksjologiczny, relatywizm aksjologiczny;"
+            },
+            {
+              "code": "III.5.2",
+              "label": "2)",
+              "text": "charakteryzuje takie wartości jak: godność, odpowiedzialność i piękno, a także dyskutuje o roli tych wartości w życiu indywidualnym i społecznym;"
+            },
+            {
+              "code": "III.5.3",
+              "label": "3)",
+              "text": "przedstawia koncepcję wartości Maksa Schelera, uwzględniając następujące zagadnienia: pojęcie wartości, sposób istnienia i hierarchia wartości, sposób poznania wartości, rozumienie wartości moralnych."
+            },
+            {
+              "code": "III.5.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.5.G1.1",
+                  "label": "1)",
+                  "text": "wyjaśnia pojęcie wartości estetycznych i dyskutuje nad zagadnieniem istoty dzieła sztuki."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.6",
+          "label": "6.",
+          "text": "Wybrane zagadnienia z etyki i filozofii działania Uczeń:",
+          "items": [
+            {
+              "code": "III.6.1",
+              "label": "1)",
+              "text": "rozważa problem genezy i obiektywności norm moralnych w kontekście sporu między relatywizmem i absolutyzmem moralnym;"
+            },
+            {
+              "code": "III.6.2",
+              "label": "2)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o istotę oceny moralnej i sposób uzasadniania przekonań moralnych: konsekwencjalizm, deontologizm, etyka cnót;"
+            },
+            {
+              "code": "III.6.3",
+              "label": "3)",
+              "text": "analizuje i ocenia wybrane problemy moralne, posługując się pojęciami i twierdzeniami wybranych teorii etycznych: etyki Arystotelesa, etyki prawa naturalnego Tomasza z Akwinu, etyki Immanuela Kanta, utylitaryzmu Johna Stuarta Milla;"
+            },
+            {
+              "code": "III.6.4",
+              "label": "4)",
+              "text": "objaśnia przypisywaną Sokratesowi tezę intelektualizmu etycznego, przywołując jego rozumienie cnoty moralnej;"
+            },
+            {
+              "code": "III.6.5",
+              "label": "5)",
+              "text": "omawia rozumienie cnoty autorstwa Arystotelesa oraz wyjaśnia rolę tego pojęcia w jego filozofii praktycznej;"
+            },
+            {
+              "code": "III.6.6",
+              "label": "6)",
+              "text": "wskazuje na podobieństwa i różnice między hedonizmem Arystypa z Cyreny, Epikura z Samos i Petera Singera;"
+            },
+            {
+              "code": "III.6.7",
+              "label": "7)",
+              "text": "wyjaśnia krytykę obiektywistycznego rozumienia moralności w ujęciu Fryderyka Nietzschego, posługując się rozróżnieniem na moralność panów i moralność niewolników oraz pojęciem przewartościowania wszystkich wartości;"
+            },
+            {
+              "code": "III.6.8",
+              "label": "8)",
+              "text": "stosuje zasadę maksymalizacji użyteczności oczekiwanej do rozwiązywania problemów wyboru działania w warunkach niepewności."
+            },
+            {
+              "code": "III.6.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.6.G1.1",
+                  "label": "1)",
+                  "text": "przedstawia zarzuty formułowane przeciw etyce kantowskiej oraz etyce utylitarystycznej oraz analizuje możliwe odpowiedzi na te zarzuty i ocenia ich trafność;"
+                },
+                {
+                  "code": "III.6.G1.2",
+                  "label": "2)",
+                  "text": "wyjaśnia zarzut błędu naturalistycznego sformułowany przez George’a Edwarda Moore’a oraz rozważa jego zasadność w kontekście sporu metaetycznego między naturalizmem, intuicjonizmem a emotywizmem;"
+                },
+                {
+                  "code": "III.6.G1.3",
+                  "label": "3)",
+                  "text": "omawia dylemat Eutyfrona i w jego kontekście rozważa relację między etyką a religią;"
+                },
+                {
+                  "code": "III.6.G1.4",
+                  "label": "4)",
+                  "text": "wymienia ważniejsze współczesne problemy bioetyczne, przedstawia konkurencyjne rozwiązania niektórych z nich oraz wyjaśnia wybrane związki między określonymi rozwiązaniami a przyjętymi założeniami ontologicznymi, antropologicznymi i ogólnoetycznymi;"
+                },
+                {
+                  "code": "III.6.G1.5",
+                  "label": "5)",
+                  "text": "dyskutuje na temat wybranego sporu bioetycznego, korzystając z posiadanej wiedzy filozoficznej i logicznej;"
+                },
+                {
+                  "code": "III.6.G1.6",
+                  "label": "6)",
+                  "text": "dyskutuje nad sformułowaną przez Hansa Jonasa ideą odpowiedzialności za przyszłe pokolenia;"
+                },
+                {
+                  "code": "III.6.G1.7",
+                  "label": "7)",
+                  "text": "rozważa problem „brudnych rąk”, nawiązując do głównych tez Michaela Walzera;"
+                },
+                {
+                  "code": "III.6.G1.8",
+                  "label": "8)",
+                  "text": "omawia Tadeusza Kotarbińskiego koncepcję prakseologii jako teorii sprawnego działania oraz wyjaśnia relację między jego etyką niezależną a prakseologią i eudajmonologią;"
+                },
+                {
+                  "code": "III.6.G1.9",
+                  "label": "9)",
+                  "text": "porównuje buddyjską i jogiczną koncepcję dobrego życia."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.7",
+          "label": "7.",
+          "text": "Wybrane zagadnienia z filozofii religii Uczeń:",
+          "items": [
+            {
+              "code": "III.7.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o istnienie i naturę Boga: teizm, ateizm, panteizm, deizm;"
+            },
+            {
+              "code": "III.7.2",
+              "label": "2)",
+              "text": "rekonstruuje następujące argumenty za istnieniem Boga: dowód ontologiczny Anzelma z Canterbury, argument z przyczynowości Tomasza z Akwinu, argument z moralności Immanuela Kanta, a także ocenia je pod względem poprawności logicznej i mocy perswazyjnej;"
+            },
+            {
+              "code": "III.7.3",
+              "label": "3)",
+              "text": "rekonstruuje następujące argumenty przeciwko istnieniu Boga: z istnienia zła w świecie, z ukrytości Boga, z sukcesów nauki i z brzytwy Ockhama, a także ocenia je pod względem poprawności logicznej i mocy perswazyjnej."
+            },
+            {
+              "code": "III.7.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.7.G1.1",
+                  "label": "1)",
+                  "text": "przedstawia następujące filozoficzne koncepcje Absolutu: koncepcję Platona, Arystotelesa, Zenona z Kition, św. Augustyna, Barucha Spinozy;"
+                },
+                {
+                  "code": "III.7.G1.2",
+                  "label": "2)",
+                  "text": "przedstawia wybrane z historii filozofii krytyki argumentów za istnieniem Boga;"
+                },
+                {
+                  "code": "III.7.G1.3",
+                  "label": "3)",
+                  "text": "rozważa wpływ wiary lub jej odrzucenia na koncepcję dobrego życia i na zagadnienie sensu życia;"
+                },
+                {
+                  "code": "III.7.G1.4",
+                  "label": "4)",
+                  "text": "przedstawia koncepcję pluralizmu religijnego Johna Hicka;"
+                },
+                {
+                  "code": "III.7.G1.5",
+                  "label": "5)",
+                  "text": "przedstawia wybrany argument pragmatyczny na korzyść wiary: zakład Pascala lub argument meliorystyczny Williama Jamesa oraz konstruuje kontrargumenty."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.8",
+          "label": "8.",
+          "text": "Wybrane zagadnienia z filozofii społeczeństwa i polityki Uczeń:",
+          "items": [
+            {
+              "code": "III.8.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o relacje między jednostką a wspólnotą oraz preferowane wartości: komunitaryzm, liberalizm;"
+            },
+            {
+              "code": "III.8.2",
+              "label": "2)",
+              "text": "porównuje teorie umowy społecznej Thomasa Hobbesa, Johna Locke’a, Johna Rawlsa oraz formułuje własne stanowisko w sporze o genezę państwa między teorią umowy społecznej a teorią naturalistyczną;"
+            },
+            {
+              "code": "III.8.3",
+              "label": "3)",
+              "text": "rozważa problem sprawiedliwości, nawiązując do sporu między egalitaryzmem a libertarianizmem, przywołując przykłady obecne we współczesnej debacie publicznej;"
+            },
+            {
+              "code": "III.8.4",
+              "label": "4)",
+              "text": "prezentuje koncepcję wolności politycznej Johna Stuarta Milla i w jej świetle dyskutuje nad zagadnieniem granic wolności słowa;"
+            },
+            {
+              "code": "III.8.5",
+              "label": "5)",
+              "text": "dyskutuje na temat istoty demokracji, jej zalet, ograniczeń i zagrożeń, posługując się rozróżnieniem na społeczeństwo otwarte i zamknięte."
+            },
+            {
+              "code": "III.8.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.8.G1.1",
+                  "label": "1)",
+                  "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o podstawy prawa stanowionego: pozytywizm prawniczy, teoria prawa naturalnego;"
+                },
+                {
+                  "code": "III.8.G1.2",
+                  "label": "2)",
+                  "text": "omawia zasadę różnicowania autorstwa Johna Rawlsa jako korektę klasycznego liberalizmu;"
+                },
+                {
+                  "code": "III.8.G1.3",
+                  "label": "3)",
+                  "text": "rozważa problem światopoglądowej neutralności państwa liberalnego, odwołując się do rozróżnienia na wolność pozytywną i negatywną Isaiaha Berlina;"
+                },
+                {
+                  "code": "III.8.G1.4",
+                  "label": "4)",
+                  "text": "omawia ideę demokracji deliberatywnej autorstwa Jürgena Habermasa i dyskutuje nad potrzebą upowszechniania instytucji panelu obywatelskiego;"
+                },
+                {
+                  "code": "III.8.G1.5",
+                  "label": "5)",
+                  "text": "omawia rozróżnienie na patriotyzm zdrowy i chorobliwy Clive’a Staplesa Lewisa oraz stosuje je w dyskusjach na bieżące tematy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "code": "III.9",
+          "label": "9.",
+          "text": "Wybrane zagadnienia z filozofii nauki Uczeń:",
+          "items": [
+            {
+              "code": "III.9.1",
+              "label": "1)",
+              "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o istotę naukowości: indukcjonizm, falsyfikacjonizm, eksplanacjonizm;"
+            },
+            {
+              "code": "III.9.2",
+              "label": "2)",
+              "text": "wyjaśnia funkcję zasady jednostajności przyrody Johna Stuarta Milla jako uzasadnienie zasady przyczynowości i metody indukcyjnej;"
+            },
+            {
+              "code": "III.9.3",
+              "label": "3)",
+              "text": "wyjaśnia hipotetyczny charakter nauki jako samokorygującego się przedsięwzięcia, przywołując poglądy Karla Poppera;"
+            },
+            {
+              "code": "III.9.4",
+              "label": "4)",
+              "text": "na wybranym przykładzie z historii nauki wyjaśnia kierującą rolę hipotez w interpretacji i planowaniu doświadczenia, w tym kontroli eksperymentalnej;"
+            },
+            {
+              "code": "III.9.5",
+              "label": "5)",
+              "text": "odróżnia teorie naukowe od pseudonaukowych, przywołując wybrane kryteria naukowości;"
+            },
+            {
+              "code": "III.9.6",
+              "label": "6)",
+              "text": "wyjaśnia rolę refleksji etycznej dotyczącej przedmiotu i metod badań naukowych oraz dyskutuje na temat odpowiedzialności moralnej naukowców za ewentualne wyniki ich badań."
+            },
+            {
+              "code": "III.9.G1",
+              "label": null,
+              "text": "Wymagania do wyboru. Uczeń:",
+              "items": [
+                {
+                  "code": "III.9.G1.1",
+                  "label": "1)",
+                  "text": "definiując odpowiednie terminy i analizując argumenty, rekonstruuje główne stanowiska w sporze o relacje między teoriami naukowymi a rzeczywistością: realizm naukowy, instrumentalizm;"
+                },
+                {
+                  "code": "III.9.G1.2",
+                  "label": "2)",
+                  "text": "objaśnia rozróżnienie na nauki przyrodnicze i humanistyczno-społeczne autorstwa Wilhelma Diltheya;"
+                },
+                {
+                  "code": "III.9.G1.3",
+                  "label": "3)",
+                  "text": "ocenia znaczenie recenzowania, niezależnego powtarzania badań oraz jawności metod i danych dla wykrywania błędów i kontroli wyników, z uwzględnieniem różnicy między wiarygodnością pojedynczego badania a wiarygodnością ustaleń potwierdzonych przez wiele niezależnych badań."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Umiejętności w zakresie analizy i interpretacji tekstów",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "rekonstruuje zawarte w tekście problemy, pytania, tezy i argumenty;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "odróżnia zawarte w tekście założenia od tez, tezy od hipotez, argumenty od kontrargumentów, przykłady od kontrprzykładów, przesłanki od wniosków, przesłanki jawne od przesłanek ukrytych;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "odnajduje występujące w tekście terminy kluczowe i je objaśnia;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "rozpoznaje w tekście błędy logiczne i rzeczowe oraz dostrzega przejawy manipulacji;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "formułuje pytania do tekstu i odpowiada na nie, uwzględniając intencje autora tekstu;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "ilustruje fragmenty tekstów filozoficznych przykładami zaczerpniętymi z innych tekstów kultury lub osobistych przeżyć;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "stosuje wiedzę filozoficzną do analizy i interpretacji tekstów kultury;"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "tworzy tekst polemiczny do tekstu wyjściowego lub jego fragmentu."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z filozofii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. W każdym roku szkolnym uczeń realizuje przynajmniej dwa doświadczenia edukacyjne. W trakcie cyklu kształcenia uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "w grupie analizuje bieżące wydarzenie społeczno-polityczne, wykorzystując wiedzę filozoficzną, a wynik pracy przedstawia w wybranej przez siebie formie;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "interpretuje wybrane przez siebie dzieło kultury, wykorzystując poznane idee filozoficzne, a interpretację przedstawia jako podstawę dyskusji w grupie;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "prowadzi przez miesiąc indywidualny dziennik refleksji inspirowanych tematyką zajęć z filozofii i prezentuje na zajęciach wybrane przez siebie fragmenty;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "uczestniczy w przygotowanej przez grupę debacie dotyczącej wybranego problemu filozoficznego;"
+        },
+        {
+          "code": "S1.5",
+          "label": "5.",
+          "text": "uczestniczy w dociekaniach filozoficznych inspirowanych fragmentem literackim, krótkim filmem, opisem sytuacji problemowej lub eksperymentem myślowym; celem dialogu jest wspólne poszukiwanie odpowiedzi na pytanie postawione samodzielnie przez grupę."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "W trakcie cyklu kształcenia uczeń realizuje co najmniej jedno wybrane doświadczenie edukacyjne z poniższych:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "przygotowuje spotkanie z osobą wykorzystującą narzędzia filozoficzne w pracy zawodowej i uczestniczy w nim, dyskutuje o praktycznych zastosowaniach filozofii;"
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "indywidualnie lub w grupie angażuje się w wybraną formę ekspresji artystycznej będącą wizualizacją wybranej idei filozoficznej (np. przedstawienie teatralne, opowiadanie twórcze, scenariusz filmowy, reportaż fotograficzny, film, praca plastyczna wykonana w dowolnej technice, w tym makieta lub komiks, albo z wykorzystaniem nowych technologii);"
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "bierze udział w przygotowaniu i przeprowadzeniu symulacji rozprawy sądowej, której celem jest sformułowanie osądu moralnego przy wykorzystaniu wiedzy z zakresu etyki lub filozofii społecznej."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja podstawy programowej wymaga łączenia różnych treści nauczania. Podejmując zagadnienia filozoficzne, należy zadbać o to, aby wyjaśnianie poszczególnych pojęć, problemów czy tez łączyć z wybranymi rozwiązaniami historycznymi, wykorzystując w części przypadków stosowne fragmenty tekstów filozoficznych. Wdrażając uczniów do refleksji filozoficznej, należy zadbać o rozwijanie wymienionych w podstawie sprawności logicznych.\nNależy stwarzać uczniom warunki do swobodnego wypowiadania się w różnych formach, akcentując potrzebę prezentowania efektów prowadzonego samodzielnie lub we współpracy z innymi namysłu, z poszanowaniem każdego z uczestników zajęć. Zaleca się możliwie częste nawiązywanie do zagadnień z zakresu innych przedmiotów szkolnych oraz do aktualnych wydarzeń dyskutowanych w przestrzeni publicznej.\nObok realizacji wymagań obowiązkowych nauczyciele są zobowiązani do wskazania – spośród wymagań do wyboru – dwóch wymagań z działu I, sześciu z działu III oraz jednego doświadczenia edukacyjnego; na dowolnym etapie kształcenia uczniowie powinni w pogłębiony sposób zapoznać się z myślą filozoficzną dwóch wybranych przez nauczyciela filozofów.\nNauczyciele mają autonomię w zakresie metodyki nauczania. Należy jednak podkreślić, że wiele ze sformułowanych w podstawie treści nauczania w pewnym zakresie wymusza stosowanie określonych metod dydaktycznych, w szczególności analizy tekstu i dyskusji.\nPodstawa programowa obejmuje niemal wyłącznie treści filozoficzne wypracowane w zachodnim kręgu kulturowym. Na wybranych zajęciach nauczyciel wskazuje, że filozofia była również uprawiana w innych kulturach; może też wprowadzać wątki filozofii pozaeuropejskiej, o ile sprzyja to realizacji celów ogólnych.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Filozofia była i jest rozumiana oraz uprawiana na wiele sposobów. Przy formułowaniu celów ogólnych oraz treści nauczania wzięto pod uwagę dwa kryteria: doniosłość poszczególnych zagadnień wyrażającą się ich obecnością w refleksji filozoficznej przez wieki oraz możliwość ich praktycznego wykorzystania przez uczniów, zarówno w kontekście uczenia się innych przedmiotów, jak i poza tym kontekstem. Przy formułowaniu wymagań szczegółowych wzięto pod uwagę specyficzne cechy refleksji filozoficznej: ogólność, istotność, holistyczność, krytycyzm, osadzenie w historii filozofii; wzięto także pod uwagę jej związki z innymi dziedzinami kultury, w szczególności z nauką.\nTreści nauczania umieszczono w czterech działach: kultura logiczna, elementy historii filozofii, wybrane problemy i spory filozoficzne oraz umiejętności w zakresie analizy i interpretacji tekstów. Realizacja podstawy wymaga umiejętnego łączenia treści nauczania z różnych jej działów. Kształcenie filozoficzne powinno koncentrować się na rozpoznawaniu i rozjaśnianiu problemów filozoficznych, ich analizie oraz podejmowanych przez uczniów próbach rozstrzygania niektórych z nich.\nWażną rolę w kształceniu filozoficznym odgrywa rozwijanie kultury logicznej, której jakość współgra z jakością filozofowania oraz przekłada się na efektywne rozwijanie wielu kompetencji i sprawczości. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "historia-sztuki",
+  "subjectName": "Historia sztuki",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "139–146"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Rozwijanie zdolności rozumienia przemian w dziejach sztuki w kontekście ich uwarunkowań kulturowych i środowiskowych, epok, kierunków, stylów i tendencji w sztuce",
+      "text": "Rozwijanie zdolności rozumienia przemian w dziejach sztuki w kontekście ich uwarunkowań kulturowych i środowiskowych, epok, kierunków, stylów i tendencji w sztuce."
+    },
+    {
+      "code": "II",
+      "title": "Zapoznawanie z najwybitniejszymi osiągnięciami w zakresie architektury i sztuk plastycznych",
+      "text": "Zapoznawanie z najwybitniejszymi osiągnięciami w zakresie architektury i sztuk plastycznych."
+    },
+    {
+      "code": "III",
+      "title": "Zapoznawanie z dorobkiem najwybitniejszych twórców dzieł architektury i sztuk plastycznych",
+      "text": "Zapoznawanie z dorobkiem najwybitniejszych twórców dzieł architektury i sztuk plastycznych."
+    },
+    {
+      "code": "IV",
+      "title": "Kształcenie w zakresie rozumienia i stosowania terminów i pojęć związanych z dziełami sztuki, ich strukturą i formą, tematyką, techniką wykonania",
+      "text": "Kształcenie w zakresie rozumienia i stosowania terminów i pojęć związanych z dziełami sztuki, ich strukturą i formą, tematyką, techniką wykonania."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Rozwijanie zdolności rozumienia przemian w dziejach sztuki w kontekście ich uwarunkowań kulturowych, środowiskowych, epok, kierunków, stylów i tendencji w sztuce",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wykazuje się znajomością chronologii dziejów sztuki, z uwzględnieniem:",
+          "items": [
+            {
+              "code": "I.1.a",
+              "label": "a)",
+              "text": "prehistorii,",
+              "items": []
+            },
+            {
+              "code": "I.1.b",
+              "label": "b)",
+              "text": "starożytności (kultur: Mezopotamii, Egiptu, Grecji, Rzymu),",
+              "items": []
+            },
+            {
+              "code": "I.1.c",
+              "label": "c)",
+              "text": "średniowiecza (sztuki bizantyńskiej, karolińskiej, ottońskiej, romańskiej, gotyckiej, protorenesansowej),",
+              "items": []
+            },
+            {
+              "code": "I.1.d",
+              "label": "d)",
+              "text": "sztuki nowożytnej (renesans, manieryzm, barok, rokoko, klasycyzm),",
+              "items": []
+            },
+            {
+              "code": "I.1.e",
+              "label": "e)",
+              "text": "sztuki XIX w. (romantyzm, realizm, akademizm, impresjonizm, postimpresjonizm, historyzm, eklektyzm i nurt inżynieryjny w architekturze),",
+              "items": []
+            },
+            {
+              "code": "I.1.f",
+              "label": "f)",
+              "text": "sztuki przełomu XIX i XX w. (secesja, symbolizm, protoekspresjonizm),",
+              "items": []
+            },
+            {
+              "code": "I.1.g",
+              "label": "g)",
+              "text": "sztuki XX w. (fowizm, ekspresjonizm, kubizm, futuryzm, formizm, koloryzm, abstrakcjonizm geometryczny i niegeometryczny, dadaizm, surrealizm, konstruktywizm, École de Paris, styl art déco, socrealizm, informel, pop-art, minimal art, hiperrealizm, land art, konceptualizm, neofiguracja, Nowy Realizm (Nouveau Realisme), op-art, tendencja zerowa, modernizm i postmodernizm w architekturze, nurt organiczny i kinetyczny w rzeźbie oraz sztuka krytyczna i zaangażowana);",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "rozumie konteksty kulturowe i uwarunkowania przemian w dziejach sztuki (w tym historyczne, religijne, filozoficzne);",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "prawidłowo sytuuje w czasie i w przestrzeni geograficznej poszczególne epoki, style, kierunki i tendencje w sztuce;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "charakteryzuje i opisuje sztukę powstałą w obrębie poszczególnych epok, kierunków i tendencji;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "samodzielnie wyszukuje informacje na temat sztuki i zjawisk artystycznych, określa źródła informacji zgodnie z zasadami prawa autorskiego i praw pokrewnych;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "łączy najistotniejsze dzieła ze środowiskiem artystycznym, a także z mecenasami, dla których powstały;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "porównuje style i kierunki oraz ich wzajemne oddziaływania; uwzględnia źródła inspiracji, wpływ wydarzeń historycznych i kulturalnych oraz estetyki na cechy tych stylów;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "analizuje teksty pisarzy, filozofów, krytyków sztuki i artystów, interpretuje je i wskazuje wpływ tych wypowiedzi na charakter stylów, epok i tendencji w sztuce oraz na kształt dzieła;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "formułuje samodzielne, logiczne wypowiedzi argumentacyjne na temat epok, kierunków, stylów i tendencji w sztuce oraz środowisk artystycznych i mecenatu artystycznego.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Zapoznawanie z najwybitniejszymi dziełami w zakresie architektury i sztuk plastycznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozpoznaje najbardziej znane dzieła sztuki; łączy je z właściwą epoką, stylem lub kierunkiem w sztuce;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wskazuje twórców najsłynniejszych i najbardziej reprezentatywnych dzieł;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "umiejscawia dzieła w czasie (wskazuje stulecie powstania dzieł sztuki dawnej, a w przypadku dzieł sztuki nowoczesnej i współczesnej datuje je z dokładnością do połowy wieku) i w przestrzeni geograficznej;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "zna plany i układy przestrzenne najbardziej znanych dzieł architektury oraz dzieł charakterystycznych dla danego stylu i kręgu kulturowego;",
+          "items": []
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "wymienia podstawowe gatunki w dziełach sztuk plastycznych, m.in. portret (w tym autoportret, portret psychologiczny i oficjalny), pejzaż (w tym: weduta, marina, pejzaż ze sztafażem), sceny: rodzajowa, religijna, mitologiczna, historyczna (w tym batalistyczna), martwa natura, akt;",
+          "items": []
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "definiuje pojęcie „abstrakcja” i przytacza przykłady dzieł abstrakcyjnych;",
+          "items": []
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "rozróżnia podstawowe motywy ikonograficzne;",
+          "items": []
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "wskazuje różne funkcje dzieł sztuki, takie jak: sakralna, sepulkralna, estetyczna i dekoracyjna, dydaktyczna, ekspresywna, użytkowa, reprezentacyjna, kommemoratywna, propagandowa, kompensacyjna, mieszkalna i rezydencjonalna, obronna, magiczna;",
+          "items": []
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "rozpoznaje gatunek artystyczny, który dzieło reprezentuje;",
+          "items": []
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "wskazuje w dziele sztuki symbol i alegorię, potrafi wytłumaczyć ich znaczenie;",
+          "items": []
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "dokonuje opisu i analizy, w tym porównawczej, dzieł z uwzględnieniem ich cech formalnych w:",
+          "items": [
+            {
+              "code": "II.11.a",
+              "label": "a)",
+              "text": "architekturze: planu, układu przestrzennego, opisu fasady i elewacji, wnętrza,",
+              "items": []
+            },
+            {
+              "code": "II.11.b",
+              "label": "b)",
+              "text": "rzeźbie: bryły, kompozycji, faktury, relacji z otoczeniem,",
+              "items": []
+            },
+            {
+              "code": "II.11.c",
+              "label": "c)",
+              "text": "malarstwie i grafice: kompozycji, koloru, sposobów ukazania iluzji przestrzeni, kształtowania formy przez światło, w dziełach figuratywnych stopnia oddania rzeczywistości lub jej deformacji;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "wskazuje środki stylistyczne i środki ekspresji, które identyfikują analizowane dzieło z odpowiednim stylem, środowiskiem artystycznym lub autorem;",
+          "items": []
+        },
+        {
+          "code": "II.13",
+          "label": "13)",
+          "text": "rozpoznaje w dziele sztuki temat i wskazuje jego źródło ikonograficzne;",
+          "items": []
+        },
+        {
+          "code": "II.14",
+          "label": "14)",
+          "text": "rozpoznaje podstawowe motywy ikonograficzne, świętych chrześcijańskich, bogów greckich na podstawie atrybutów;",
+          "items": []
+        },
+        {
+          "code": "II.15",
+          "label": "15)",
+          "text": "analizuje dzieła pod względem ikonograficznym, z wykorzystaniem słowników symboli i źródeł cyfrowych;",
+          "items": []
+        },
+        {
+          "code": "II.16",
+          "label": "16)",
+          "text": "formułuje samodzielne, logiczne wypowiedzi argumentacyjne na temat dzieł sztuki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Zapoznawanie z dorobkiem najwybitniejszych twórców dzieł architektury i sztuk plastycznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "wymienia najistotniejszych twórców dla danego stylu lub kierunku w sztuce;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "zna najwybitniejsze dzieła z dorobku artystycznego wybitnych przedstawicieli poszczególnych epok, kierunków i tendencji w sztuce od starożytności po czasy współczesne, z uwzględnieniem artystów schyłku XX i początku XXI w.;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "sytuuje twórczość artystów powszechnie uznawanych za najwybitniejszych w czasie, w którym tworzyli (z dokładnością do jednego wieku, a w przypadku twórców sztuki nowoczesnej i współczesnej – z dokładnością do połowy wieku), oraz we właściwym środowisku artystycznym;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "łączy najwybitniejsze i najbardziej reprezentatywne dzieła z ich autorami na podstawie charakterystycznych środków formalnych;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "formułuje ogólne cechy twórczości takich artystów jak: Fidiasz, Poliklet, Praksyteles, Giotto, Jan van Eyck, Hieronim Bosch, Masaccio, Sandro Botticelli, Leonardo da Vinci, Michał Anioł, Andrea Mantegna, Piero della Francesca, Rafael Santi, Giorgione, Tycjan, Jacopo Tintoretto, Pieter Bruegel Starszy, Albrecht Dürer, Hans Holbein Młodszy, Donatello, Filippo Brunelleschi, Andrea Palladio, El Greco, Caravaggio, Gianlorenzo Bernini, Francesco Borromini, Diego Velázquez, Bartolomé Esteban Murillo, Georges de la Tour, Nicolas Poussin, Claude Lorrain, Peter Rubens, Anton van Dyck, Frans Hals, Rembrandt van Rijn, Jan Vermeer van Delft, Antoine Watteau, Jacques Louis David, Jean Auguste Dominique Ingres, Antonio Canova, Berthel Thorvaldsen, Francisco Goya, Eugène Delacroix, Caspar David Friedrich, William Turner, John Constable, Gustave Courbet, Jean François Millet, Eduard Manet, Claude Monet, Edgar Degas, August Renoir, Georges Seurat, Vincent van Gogh, Paul Gauguin, Paul Cézanne, Henri de Toulouse-Lautrec, August Rodin, Gustaw Klimt, Alfons Mucha, Antonio Gaudí, Edward Munch, Henri Matisse, Pablo Picasso, Umberto Boccioni, Wasyl Kandinsky, Piet Mondrian, Kazimierz Malewicz, Marcel Duchamp, Giorgio de Chirico, Salvador Dalí, René Magritte, Marc Chagall, Amedeo Modigliani, Jackson Pollock, Andy Warhol, Roy Lichtenstein, Claes Oldenburg, Francis Bacon, Yves Klein, Niki de Saint Phalle, Christo, Duane Hanson, Victor Vasarelly, Alberto Giacometti, Constantin Brançusi, Henry Moore, Le Corbusier, Frank Lloyd Wright oraz artystów polskich i działających w Polsce (m.in. takich jak: Wit Stwosz, Bartłomiej Berrecci, Tylman z Gameren, Dominik Merlini, Bernardo Belotto, Marceli Bacciarelli, Piotr Aigner, Piotr Michałowski, Artur Grottger, Henryk Rodakowski, Jan Matejko, Józef Chełmoński, Maksymilian i Aleksander Gierymscy, Józef Brandt, Olga Boznańska, Józef Pankiewicz, Władysław Podkowiński, Jan Stanisławski, Leon Wyczółkowski, Henryk Siemiradzki, Xawery Dunikowski, Stanisław Wyspiański, Józef Mehoffer, Jacek Malczewski, Witold Wojtkiewicz, Witkacy, Leon Chwistek i inni przedstawiciele grupy formistów, przedstawiciele grupy Rytm, kapistów i grupy a.r., Tadeusz Makowski, Andrzej Wróblewski, Tadeusz Kantor, Jerzy Nowosielski, Alina Szapocznikow, Władysław Hasior, Roman Opałka, Magdalena Abakanowicz);",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "porównuje dzieła różnych artystów tworzących w podobnym czasie;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "w przypadku słynnych artystów, takich jak np. Michał Anioł, Tycjan, Rembrandt, August Renoir, Vincent van Gogh, Pablo Picasso – porównuje dzieła powstałe w różnych fazach ich twórczości;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "formułuje samodzielne, logiczne wypowiedzi argumentacyjne na temat twórczości wybitnych artystów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Kształcenie w zakresie rozumienia i stosowania terminów i pojęć związanych z dziełami sztuki, ich strukturą i formą, tematyką oraz techniką wykonania",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "poprawnie stosuje terminy związane z opisem formy i struktury dzieła architektonicznego, w tym określenia dotyczące typów i elementów planów budowli, elementów konstrukcyjnych i dekoracyjnych (dekoracji fasady i wnętrza) oraz układu przestrzennego;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "poprawnie stosuje terminy związane z opisem formy i treści dzieła malarskiego, rzeźbiarskiego i graficznego, w tym m.in. nazwy formuł ikonograficznych, słownictwo niezbędne do opisu kompozycji, kolorystyki, relacji przestrzennych i faktury dzieła;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "rozpoznaje i nazywa takie formy wypowiedzi artystycznej jak: kolaż, instalacja, asamblaż, ambalaż, ready made, dekalkomania, fotomontaż, frotaż, happenning i performance;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "wymienia cechy i rozróżnia techniki sztuk plastycznych, takie jak:",
+          "items": [
+            {
+              "code": "IV.4.a",
+              "label": "a)",
+              "text": "w malarstwie: enkaustyka, mozaika, witraż, fresk, tempera, malarstwo olejne, pastel, malarstwo akwarelowe, akrylowe,",
+              "items": []
+            },
+            {
+              "code": "IV.4.b",
+              "label": "b)",
+              "text": "w grafice: techniki druku wypukłego (drzeworyt, linoryt), techniki druku wklęsłego (miedzioryt, akwaforta, akwatinta), techniki druku płaskiego (litografia, sitodruk-serigrafia),",
+              "items": []
+            },
+            {
+              "code": "IV.4.c",
+              "label": "c)",
+              "text": "w rzeźbie: chryzelefantyna, rzeźba w drewnie, kamieniu, złocie, odlew w gipsie, odlew w brązie,",
+              "items": []
+            },
+            {
+              "code": "IV.4.d",
+              "label": "d)",
+              "text": "techniki zdobnicze: emalia, intarsja i inkrustacja;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "nazywa oznaczone na ilustracji elementy architektoniczne, właściwe dla poszczególnych stylów i tendencji, w tym:",
+          "items": [
+            {
+              "code": "IV.5.a",
+              "label": "a)",
+              "text": "dzieł antycznych egipskich,",
+              "items": []
+            },
+            {
+              "code": "IV.5.b",
+              "label": "b)",
+              "text": "dzieł antycznych greckich i rzymskich (a także powstałych w okresie renesansu, baroku i klasycyzmu, dla których antyk był inspiracją),",
+              "items": []
+            },
+            {
+              "code": "IV.5.c",
+              "label": "c)",
+              "text": "wczesnochrześcijańskich,",
+              "items": []
+            },
+            {
+              "code": "IV.5.d",
+              "label": "d)",
+              "text": "bizantyńskich,",
+              "items": []
+            },
+            {
+              "code": "IV.5.e",
+              "label": "e)",
+              "text": "romańskich,",
+              "items": []
+            },
+            {
+              "code": "IV.5.f",
+              "label": "f)",
+              "text": "gotyckich.",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Zajęcia z historii sztuki mają zarówno aspekt poznawczy, jak i wychowawczy. Sztuka dociera do emocjonalnej sfery osobowości, dlatego wpływa znacząco na rozwój intelektu, wyobraźni i kreatywności. Bardzo ważną kwestią w nauczaniu historii sztuki jest zróżnicowanie form działań i metod kształcenia. W realizacji powinny przeważać lekcje szkolne, uzupełniane innymi formami zajęć, wśród których wymienić można:\n1) lekcje muzealne;\n2) wycieczki i objazdy;\n3) wykłady i prezentacje na temat sztuki w instytucjach zewnętrznych (muzea, galerie, uniwersytety);\n4) zwiedzanie wystaw;\n5) spotkania z wybitnymi artystami;\n6) udział w konkursach przedmiotowych.\nLekcje prowadzone w szkole powinna cechować różnorodność stosowanych metod. Wśród metod wprowadzających nowy materiał i praktykujących jego przyswajanie zalecane są metody aktywizujące uczniów. Na zajęciach historii sztuki należy uczyć analizy dzieła sztuki w ten sposób, aby wykształcić umiejętności opisywania oraz krytycznej oceny dzieł i zjawisk w sztuce.\nOpisy i analizy, w tym porównawcze, dzieł z różnych dziedzin sztuki powinny przebiegać według określonych kategorii (np. w architekturze: plan, układ przestrzenny, opis fasady i elewacji, wnętrza; w malarstwie: kompozycja, kolor, sposób ukazania iluzji przestrzeni, kształtowanie formy przez światło; w rzeźbie: bryła, kompozycja, faktura, relacje z otoczeniem). W przypadku sztuki figuratywnej warto zwrócić uwagę także na tematykę i stopień oddania rzeczywistości lub deformacji. Te kategorie nie są stałe, ich dobór jest uzależniony od rodzaju i specyfiki wybranych do analizy dzieł.\nNależy też uwzględniać w trakcie realizacji przedmiotu pracę z tekstem źródłowym (wypowiedzi myślicieli, twórców i krytyków o sztuce). Warto urozmaicać kształcenie prezentacją filmów o sztuce, ale nie mogą one zastępować lekcji. W każdym przypadku uczniowie powinni przed prezentacją filmu otrzymać zestaw pytań i problemów, nad którymi mają się zastanowić w trakcie oglądania. Dla urozmaicenia można też włączyć do katalogu metod kształcenia dramę, a zwłaszcza techniki: żywy obraz oraz obraz. W procesie nauczania należy zwrócić uwagę na umiejętność korzystania i uczenia się z cyfrowych narzędzi oraz zasobów edukacyjnych dostępnych w Internecie. Kształcone w ten sposób kompetencje pozwolą na osiąganie umiejętności poszukiwania, gromadzenia, przetwarzania, oceniania i krytycznego wykorzystywania informacji. Zastosowanie technologii informacyjno-komunikacyjnych (TIK) jako narzędzia na lekcjach historii sztuki pozwoli na rozwijanie krytycznego myślenia, pobudzi kreatywność i innowacyjność. Historia sztuki jest przedmiotem humanistycznym, dlatego jednym z jej zadań, obok kształcenia umiejętności opisu i analizy dzieła, jest przygotowanie uczniów do formułowania samodzielnych, logicznych wypowiedzi argumentacyjnych na temat epok, kierunków, stylów i tendencji w sztuce, środowisk artystycznych dzieł oraz ich twórców. Wypowiedzi powinny mieć charakter ustny i pisemny. W pracach pisemnych zaleca się zwracanie uwagi na poprawność logiczną pracy (w tym właściwą, trójdzielną kompozycję oraz poprawne wnioskowanie z odniesieniem do problemu zawartego w temacie), treść pracy, w której uczeń powinien wykazać się wiedzą o epokach, kontekstach powstania dzieła (estetycznym, biograficznym, historycznym, literackim, filozoficznym, społecznym, religijnym), umiejętnością analizowania i porównywania dzieł sztuki, postaw i zjawisk artystycznych, a także twórczości artystów. W pracach pisemnych należy również zwracać uwagę na poprawność terminologiczną oraz język i styl pracy.\nNauczanie historii sztuki warto zacząć od chronologii dziejów sztuki, aby w kolejnych latach kształcenia uczeń umiał prawidłowo usytuować w czasie i w przestrzeni geograficznej poszczególne kierunki, style, tendencje oraz twórców dzieł. W ramach wstępu można powtórzyć informacje na temat dziedzin sztuk plastycznych, stylu, a także poszerzyć informacje dotyczące treści i formy dzieła sztuki. Powinno też się przypomnieć informacje na temat dziedzin sztuki oraz wprowadzić pojęcia dotyczące form wypowiedzi i technik właściwych sztuce współczesnej. Poszerzyć się też powinno informacje dotyczące funkcji sztuki oraz wstępnie omówić najważniejsze muzea i kolekcje dzieł sztuki na świecie i w Polsce. W kolejnych latach nauki treści można realizować w naturalnym układzie historyczno-problemowym, to znaczy z całościowym uwzględnieniem kultur: pierwotnych, starożytnych, a następnie epok, stylów i tendencji z podziałem na istotne środowiska rozwoju sztuki. Należy zauważyć, że zaproponowane w treściach kształcenia nazwiska artystów nie wyczerpują w żadnym razie katalogu wszystkich twórców, którzy powinni pojawić się w toku kształcenia. W przypadku tych, których uczeń poznaje na podstawie jednego dzieła, należy raczej skupić się na analizie formy i treści konkretnego obrazu czy rzeźby, a nie na całej twórczości autora.\nW toku realizacji materiału należy powracać do zagadnień poruszanych wcześniej, uwzględniając naturalny, historyczny rozwój. Istotne znaczenie w rozwoju ma też wychowanie w poczuciu odpowiedzialności i szacunku dla prac własnych i cudzych, w tym dziedzictwa kulturowego. Zagadnienia dotyczące zgodnego z prawem publikowania prac (w tym prawa cytatu) wprowadzane były już na II etapie edukacyjnym. W liceum ogólnokształcącym i technikum należy te zasady powtarzać, a prezentowane dzieła opatrywać informacją o źródle, z jakiego zostało pozyskane. Nauczyciele powinni zwracać uwagę i uwrażliwiać uczniów na ochronę własności, w tym własności intelektualnej.\nPrzedmiot historia sztuki bazuje na wiedzy i umiejętnościach pozyskanych zarówno na wcześniejszych etapach edukacyjnych, jak i w klasie pierwszej liceum ogólnokształcącego i technikum. Treści kształcenia integrują się z innymi przedmiotami nauczanymi w szkołach w następujących obszarach:\n1) historia – zakres zagadnień dotyczących uwarunkowań historycznych i geograficznych dzieła sztuki, wprowadzenie do epok itd., osadzenie w epoce;\n2) język polski – zakres zagadnień dotyczących cech i stylistyki epok i kierunków, umiejętności pisania dłuższej wypowiedzi pisemnej na zadany temat;\n3) muzyka (dotyczy uczniów realizujących przedmiot) zakres zagadnień dotyczących cech i stylistyki epok oraz dzieł muzycznych;\n4) religia (dotyczy uczniów realizujących przedmiot) – zakres zagadnień dotyczących ikonografii chrześcijańskiej, a zwłaszcza żywoty świętych i atrybucja w sztuce;\n5) etyka oraz filozofia (dotyczy uczniów realizujących przedmiot) – zakres zagadnień dotyczących historii estetyki i formułowania doktryn artystycznych;\n6) informatyka – zakres działań wiążący się z wykorzystaniem nowych technologii oraz korzystania z zasobów Internetu.\nNiezbędne warunki bazowe do realizacji programu to sala lekcyjna (pracownia) wyposażona w komputer z dostępem do Internetu, głośniki, ekran oraz rzutnik multimedialny do demonstracji i prezentacji.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Zakres rozszerzony jest w akcie samodzielną, pełną listą wymagań (nie odsyła do zakresu podstawowego) – plik zawiera komplet wymagań R w brzmieniu aktu. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania).",
+    "includesBasicScope": false
+  }
+}

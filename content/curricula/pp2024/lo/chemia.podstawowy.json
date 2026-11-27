@@ -1,0 +1,828 @@
+{
+  "versionId": "pp2024",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "chemia",
+  "subjectName": "Chemia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2024-dzu-2024-1019",
+    "act": "Dz.U. 2018 poz. 467 z późn. zm. – załącznik nr 1 w brzmieniu nadanym przez Dz.U. 2024 poz. 1019",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "pages": "271–284"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": "Pozyskiwanie, przetwarzanie i tworzenie informacji",
+      "text": "Uczeń: 1) pozyskuje i przetwarza informacje z różnorodnych źródeł; 2) korzysta z technologii informacyjno-komunikacyjnych do wyszukiwania, przetwarzania, selekcji, agregacji, weryfikacji i wykorzystania danych; 3) ocenia wiarygodność uzyskanych danych; 4) konstruuje wykresy, tabele i schematy na podstawie dostępnych informacji."
+    },
+    {
+      "code": "II",
+      "title": "Rozumowanie i zastosowanie nabytej wiedzy do rozwiązywania problemów",
+      "text": "Uczeń: 1) opisuje właściwości substancji i wyjaśnia przebieg procesów chemicznych; 2) wskazuje na związek właściwości różnorodnych substancji z ich zastosowaniami i ich wpływem na środowisko naturalne; 3) reaguje w przypadku wystąpienia zagrożenia dla środowiska; 4) wskazuje na związek między właściwościami substancji a ich budową chemiczną; 5) wykorzystuje wiedzę i dostępne informacje do rozwiązywania problemów chemicznych z zastosowaniem podstaw metody naukowej; 6) stosuje poprawną terminologię; 7) wykonuje obliczenia dotyczące praw chemicznych."
+    },
+    {
+      "code": "III",
+      "title": "Opanowanie czynności praktycznych",
+      "text": "Uczeń: 1) bezpiecznie posługuje się sprzętem laboratoryjnym i odczynnikami chemicznymi; 2) projektuje i przeprowadza doświadczenia chemiczne, rejestruje ich wyniki w różnej formie, formułuje obserwacje, wnioski oraz wyjaśnienia; 3) stawia hipotezy oraz proponuje sposoby ich weryfikacji; 4) przestrzega zasad bezpieczeństwa i higieny pracy."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Atomy, cząsteczki i stechiometria chemiczna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje pojęcie mola i stałej Avogadra;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "odczytuje w układzie okresowym masy atomowe pierwiastków i na ich podstawie oblicza masę molową związków chemicznych (nieorganicznych i organicznych) o podanych wzorach lub nazwach;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "dokonuje interpretacji jakościowej i ilościowej równania reakcji w ujęciu molowym, masowym i objętościowym (dla gazów);"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "ustala wzór empiryczny i rzeczywisty związku chemicznego (nieorganicznego i organicznego) na podstawie jego składu i masy molowej;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykonuje obliczenia dotyczące: liczby moli oraz mas substratów i produktów (stechiometria wzorów i równań chemicznych), objętości gazów w warunkach normalnych, po zmieszaniu substratów w stosunku stechiometrycznym."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Budowa atomu a układ okresowy pierwiastków",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: powłoka, podpowłoka; pisze konfiguracje elektronowe atomów pierwiastków do Z=20 i jonów o podanym ładunku, uwzględniając przynależność elektronów do podpowłok (zapisy konfiguracji: pełne, skrócone);"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "określa przynależność pierwiastków do bloków konfiguracyjnych: s, p układu okresowego na podstawie konfiguracji elektronowej;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "wskazuje związek między budową elektronową atomu a położeniem pierwiastka w układzie okresowym i jego właściwościami fizycznymi (np. promieniem atomowym, energią jonizacji) i chemicznymi."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Wiązania chemiczne. Oddziaływania międzycząsteczkowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "określa rodzaj wiązania (jonowe, kowalencyjne, metaliczne); na podstawie elektroujemności według Paulinga określa polaryzację wiązania kowalencyjnego;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "pisze wzory elektronowe typowych cząsteczek związków kowalencyjnych i jonów złożonych, z uwzględnieniem wolnych par elektronowych;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "określa typ wiązania (σ i π) w cząsteczkach związków nieorganicznych i organicznych;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "opisuje i przewiduje wpływ rodzaju wiązania (jonowe, kowalencyjne, metaliczne), oddziaływań międzycząsteczkowych (siły van der Waalsa, wiązania wodorowe) na właściwości fizyczne substancji nieorganicznych i organicznych; wskazuje te cząsteczki i fragmenty cząsteczek, które są polarne, oraz te, które są niepolarne;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "porównuje właściwości fizyczne substancji tworzących kryształy jonowe, kowalencyjne, molekularne oraz metaliczne;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "wyjaśnia pojęcie alotropii pierwiastków; wyszukuje, porządkuje, porównuje i prezentuje informacje o budowie diamentu, grafitu, grafenu i fullerenów oraz o ich właściwościach i zastosowaniach."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Kinetyka i statyka chemiczna. Energetyka reakcji chemicznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "definiuje szybkość reakcji (jako zmianę stężenia reagenta w czasie);"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "przewiduje wpływ: stężenia (ciśnienia) substratów, obecności katalizatora, stopnia rozdrobnienia substratów i temperatury na szybkość reakcji; projektuje i przeprowadza odpowiednie doświadczenia;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "stosuje pojęcia: egzoenergetyczny, endoenergetyczny, energia aktywacji do opisu efektów energetycznych przemian; zaznacza wartość energii aktywacji na schemacie ilustrującym zmiany energii w reakcji egzo- i endoenergetycznej;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "porównuje wartość energii aktywacji przebiegającej z udziałem i bez udziału katalizatora;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "stosuje pojęcie entalpii; interpretuje zapis ΔH < 0 i ΔH > 0; określa efekt energetyczny reakcji chemicznej na podstawie wartości entalpii."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Roztwory",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "rozróżnia układy homogeniczne i heterogeniczne; opisuje tworzenie się emulsji;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wykonuje obliczenia związane z przygotowaniem, rozcieńczaniem i zatężaniem roztworów z zastosowaniem pojęć: stężenie procentowe i molowe oraz rozpuszczalność;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "projektuje i przeprowadza doświadczenie pozwalające otrzymać roztwór o zadanym stężeniu procentowym lub molowym;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "opisuje sposoby rozdzielenia roztworów właściwych (ciał stałych w cieczach, cieczy w cieczach) na składniki (m.in. ekstrakcja, chromatografia);"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "projektuje i przeprowadza doświadczenie pozwalające rozdzielić mieszaninę niejednorodną (ciał stałych w cieczach) na składniki."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Reakcje w roztworach wodnych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "pisze równania dysocjacji elektrolitycznej związków nieorganicznych i organicznych, z uwzględnieniem dysocjacji stopniowej;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "stosuje termin stopień dysocjacji dla ilościowego opisu zjawiska dysocjacji elektrolitycznej;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "interpretuje wartości pH w ujęciu jakościowym i ilościowym (związek między wartością pH a stężeniem jonów wodorowych);"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "uzasadnia przyczynę kwasowego odczynu wodnych roztworów kwasów, zasadowego odczynu wodnych roztworów niektórych wodorotlenków (zasad) i amoniaku oraz odczynu niektórych wodnych roztworów soli; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "pisze równania reakcji: zobojętniania, wytrącania osadów i wybranych soli z wodą w formie jonowej pełnej i skróconej."
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Systematyka związków nieorganicznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "na podstawie wzoru sumarycznego, opisu budowy lub właściwości fizykochemicznych klasyfikuje dany związek chemiczny do: tlenków, wodorków, wodorotlenków, kwasów, soli (w tym wodorosoli i hydratów);"
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "na podstawie wzoru sumarycznego związku nieorganicznego pisze jego nazwę, na podstawie nazwy pisze jego wzór sumaryczny;"
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "pisze równania reakcji otrzymywania tlenków pierwiastków o liczbach atomowych od 1 do 30 (synteza pierwiastków z tlenem, rozkład soli, np. CaCO₃, i wodorotlenków, np. Cu(OH)₂);"
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "opisuje typowe właściwości chemiczne tlenków pierwiastków o liczbach atomowych od 1 do 20, w tym zachowanie wobec wody, kwasów i zasad; pisze odpowiednie równania reakcji w formie cząsteczkowej i jonowej;"
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "klasyfikuje tlenki pierwiastków o liczbach atomowych od 1 do 20 ze względu na ich charakter chemiczny (kwasowy, zasadowy, amfoteryczny i obojętny); wnioskuje o charakterze chemicznym tlenku na podstawie wyników doświadczenia;"
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "klasyfikuje wodorki: CH₄, NH₃, H₂O, HF, H₂S, HCl, HBr, HI ze względu na ich charakter chemiczny (kwasowy, zasadowy i obojętny); wnioskuje o charakterze chemicznym wodorku na podstawie wyników doświadczenia; pisze odpowiednie równania reakcji potwierdzające charakter chemiczny wodorków;"
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "projektuje i przeprowadza doświadczenia pozwalające otrzymać różnymi metodami: wodorotlenki, kwasy i sole; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "wnioskuje o charakterze chemicznym (zasadowym, amfoterycznym) wodorotlenku na podstawie wyników doświadczenia; pisze odpowiednie równania reakcji potwierdzające charakter chemiczny wodorotlenków;"
+        },
+        {
+          "code": "VII.9",
+          "label": "9)",
+          "text": "opisuje typowe właściwości chemiczne kwasów, w tym zachowanie wobec metali, tlenków metali, wodorotlenków i soli kwasów o mniejszej mocy; projektuje i przeprowadza odpowiednie doświadczenia; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "VII.10",
+          "label": "10)",
+          "text": "klasyfikuje poznane kwasy ze względu na ich skład (kwasy tlenowe i beztlenowe), moc i właściwości utleniające;"
+        },
+        {
+          "code": "VII.11",
+          "label": "11)",
+          "text": "przewiduje przebieg reakcji soli z mocnymi kwasami (wypieranie kwasów słabszych, nietrwałych, lotnych) oraz soli z zasadami; pisze odpowiednie równania reakcji."
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Reakcje utleniania i redukcji",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: utleniacz, reduktor, utlenianie, redukcja;"
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "wskazuje utleniacz, reduktor, proces utleniania i redukcji w podanej reakcji;"
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "oblicza stopnie utlenienia pierwiastków w jonie i cząsteczce związku nieorganicznego;"
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "stosuje zasady bilansu elektronowego – dobiera współczynniki stechiometryczne w schematach reakcji utleniania-redukcji (w formie cząsteczkowej)."
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Elektrochemia",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: półogniwo, anoda, katoda, ogniwo galwaniczne, klucz elektrolityczny, potencjał standardowy półogniwa, szereg elektrochemiczny, SEM;"
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "pisze równania reakcji zachodzących na elektrodach (na katodzie i anodzie) ogniwa galwanicznego zbudowanego z półogniw metalicznych (I rodzaju) o danym schemacie;"
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "oblicza SEM ogniwa galwanicznego zbudowanego z półogniw metalicznych (I rodzaju) na podstawie standardowych potencjałów półogniw, z których jest ono zbudowane;"
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "wyszukuje, porządkuje, porównuje i prezentuje informacje o współczesnych źródłach prądu stałego (akumulator, bateria, ogniwo paliwowe);"
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "wyszukuje, porządkuje, porównuje i prezentuje informacje o przebiegu korozji elektrochemicznej stali i żeliwa; oraz o sposobach ochrony metali przed korozją elektrochemiczną."
+        }
+      ]
+    },
+    {
+      "code": "X",
+      "title": "Metale, niemetale i ich związki",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "X.1",
+          "label": "1)",
+          "text": "opisuje podobieństwa we właściwościach pierwiastków w grupach układu okresowego i zmienność właściwości w okresach;"
+        },
+        {
+          "code": "X.2",
+          "label": "2)",
+          "text": "opisuje podstawowe właściwości fizyczne metali i wyjaśnia je na podstawie znajomości natury wiązania metalicznego;"
+        },
+        {
+          "code": "X.3",
+          "label": "3)",
+          "text": "wyjaśnia, na czym polega pasywacja glinu; tłumaczy znaczenie tego zjawiska w zastosowaniu glinu w technice;"
+        },
+        {
+          "code": "X.4",
+          "label": "4)",
+          "text": "pisze równania reakcji ilustrujące typowe właściwości chemiczne metali wobec: wody (dla Na, K, Mg, Ca), kwasów nieutleniających (dla Na, K, Ca, Mg, Al, Zn, Fe, Mn, Cr), przewiduje i opisuje przebieg reakcji rozcieńczonego i stężonego kwasu azotowego(V) z Al, Cu, Ag;"
+        },
+        {
+          "code": "X.5",
+          "label": "5)",
+          "text": "pisze równania reakcji ilustrujące typowe właściwości chemiczne niemetali, w tym m.in. równania reakcji: wodoru z niemetalami (Cl₂, O₂, N₂, S), chloru, siarki z metalami (Na, K, Mg, Ca, Fe, Cu)."
+        }
+      ]
+    },
+    {
+      "code": "XI",
+      "title": "Zastosowania wybranych związków nieorganicznych",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XI.1",
+          "label": "1)",
+          "text": "bada i opisuje właściwości tlenku krzemu(IV); wyszukuje, porządkuje, porównuje i prezentuje informacje o odmianach tlenku krzemu(IV) występujących w przyrodzie i ich zastosowaniach;"
+        },
+        {
+          "code": "XI.2",
+          "label": "2)",
+          "text": "wyszukuje, porządkuje, porównuje i prezentuje informacje o procesie produkcji szkła, rodzajach szkła oraz jego właściwościach i zastosowaniach;"
+        },
+        {
+          "code": "XI.3",
+          "label": "3)",
+          "text": "wyszukuje, porządkuje, porównuje i prezentuje informacje o właściwościach i zastosowaniach skał wapiennych (wapień, marmur, kreda); projektuje i przeprowadza doświadczenie, którego celem będzie odróżnienie skał wapiennych od innych skał i minerałów; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XI.4",
+          "label": "4)",
+          "text": "opisuje mechanizm usuwania twardości przemijającej wody; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XI.5",
+          "label": "5)",
+          "text": "pisze wzory hydratów i soli bezwodnych (CaSO₄, (CaSO₄)₂·H₂O i CaSO₄·2H₂O); przewiduje zachowanie się hydratów podczas ogrzewania i weryfikuje swoje przewidywania doświadczalnie; wyjaśnia proces twardnienia zaprawy gipsowej; pisze odpowiednie równanie reakcji;"
+        },
+        {
+          "code": "XI.6",
+          "label": "6)",
+          "text": "wyszukuje i prezentuje informacje na temat składu nawozów naturalnych i sztucznych oraz klasyfikuje je pod kątem zawartości pierwiastków."
+        }
+      ]
+    },
+    {
+      "code": "XII",
+      "title": "Wstęp do chemii organicznej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XII.1",
+          "label": "1)",
+          "text": "na podstawie wzoru sumarycznego, półstrukturalnego (grupowego), opisu budowy lub właściwości fizykochemicznych klasyfikuje dany związek chemiczny do: węglowodorów (nasyconych, nienasyconych, aromatycznych), związków jednofunkcyjnych (fluorowcopochodnych, alkoholi i fenoli, aldehydów i ketonów, kwasów karboksylowych, estrów, amin), związków wielofunkcyjnych (hydroksykwasów, aminokwasów, peptydów, cukrów); na podstawie wzorów strukturalnych lub półstrukturalnych (grupowych) podaje nazwy systematyczne związków zawierających w szkielecie do 8 atomów węgla: węglowodorów, jednofunkcyjnych pochodnych węglowodorów (fluorowcopochodnych, alkoholi, fenoli, aldehydów, ketonów, kwasów karboksylowych, estrów); na podstawie nazw systematycznych rysuje ich wzory strukturalne i półstrukturalne (grupowe);"
+        },
+        {
+          "code": "XII.2",
+          "label": "2)",
+          "text": "stosuje pojęcia: homolog, szereg homologiczny, wzór ogólny, izomeria konstytucyjna (szkieletowa, położenia, grup funkcyjnych); rozpoznaje i klasyfikuje izomery;"
+        },
+        {
+          "code": "XII.3",
+          "label": "3)",
+          "text": "rysuje wzory strukturalne i półstrukturalne izomerów konstytucyjnych o podanym wzorze sumarycznym; wśród podanych wzorów węglowodorów i ich pochodnych wskazuje izomery konstytucyjne;"
+        },
+        {
+          "code": "XII.4",
+          "label": "4)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o właściwościach fizycznych (np. temperatura topnienia, temperatura wrzenia, rozpuszczalność w wodzie) związków organicznych; porównuje właściwości substancji wynikające z różnic w budowie cząsteczek (długość łańcucha węglowego, kształt łańcucha węglowego, obecność podstawnika lub grupy funkcyjnej);"
+        },
+        {
+          "code": "XII.5",
+          "label": "5)",
+          "text": "klasyfikuje reakcje związków organicznych ze względu na typ procesu (addycja, eliminacja, substytucja, polimeryzacja, kondensacja)."
+        }
+      ]
+    },
+    {
+      "code": "XIII",
+      "title": "Węglowodory",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIII.1",
+          "label": "1)",
+          "text": "opisuje właściwości chemiczne alkanów na przykładzie reakcji: spalania, substytucji (podstawiania) atomu (lub atomów) wodoru przez atom (lub atomy) chloru przy udziale światła; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XIII.2",
+          "label": "2)",
+          "text": "opisuje właściwości chemiczne alkenów na przykładzie reakcji: spalania, addycji (przyłączania): H₂, Br₂ lub Cl₂, HCl, H₂O, polimeryzacji; przewiduje możliwość powstania różnych produktów w reakcji przyłączenia cząsteczek niesymetrycznych do niesymetrycznych alkenów; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XIII.3",
+          "label": "3)",
+          "text": "opisuje właściwości chemiczne alkinów na przykładzie reakcji: spalania, addycji (przyłączenia): H₂, Br₂ lub Cl₂, HCl, H₂O; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XIII.4",
+          "label": "4)",
+          "text": "ustala wzór monomeru, z którego został otrzymany polimer o podanej strukturze; rysuje wzór polimeru powstającego z monomeru o podanym wzorze lub nazwie; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XIII.5",
+          "label": "5)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o tworzywach; wskazuje na zagrożenia związane z gazami powstającymi w wyniku ich spalania;"
+        },
+        {
+          "code": "XIII.6",
+          "label": "6)",
+          "text": "opisuje budowę cząsteczki benzenu, z uwzględnieniem delokalizacji elektronów; wyjaśnia, dlaczego benzen, w przeciwieństwie do alkenów i alkinów, nie odbarwia wody bromowej ani wodnego roztworu manganianu(VII) potasu;"
+        },
+        {
+          "code": "XIII.7",
+          "label": "7)",
+          "text": "wyszukuje, porządkuje, porównuje i prezentuje informacje na temat destylacji ropy naftowej i pirolizy węgla kamiennego;"
+        },
+        {
+          "code": "XIII.8",
+          "label": "8)",
+          "text": "wyjaśnia pojęcie liczby oktanowej (LO) i podaje sposoby zwiększania LO benzyny; tłumaczy, na czym polega kraking oraz reforming."
+        }
+      ]
+    },
+    {
+      "code": "XIV",
+      "title": "Hydroksylowe pochodne węglowodorów − alkohole i fenole",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIV.1",
+          "label": "1)",
+          "text": "na podstawie wzoru lub opisu klasyfikuje substancje do alkoholi lub fenoli;"
+        },
+        {
+          "code": "XIV.2",
+          "label": "2)",
+          "text": "opisuje właściwości chemiczne alkoholi na przykładzie reakcji: spalania, reakcji z HBr, zachowania wobec sodu, utlenienia do związków karbonylowych, eliminacji wody, reakcji z kwasami karboksylowymi; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XIV.3",
+          "label": "3)",
+          "text": "porównuje właściwości fizyczne i chemiczne alkoholi mono- i polihydroksylowych (etanolu (alkoholu etylowego), etano-1,2-diolu (glikolu etylenowego) i propano-1,2,3- triolu (glicerolu)); odróżnia alkohol monohydroksylowy od alkoholu polihydroksylowego; na podstawie obserwacji wyników doświadczenia klasyfikuje alkohol do mono- lub polihydroksylowych;"
+        },
+        {
+          "code": "XIV.4",
+          "label": "4)",
+          "text": "opisuje właściwości chemiczne fenolu (benzenolu, hydroksybenzenu) na podstawie reakcji z: sodem, wodorotlenkiem sodu; formułuje wniosek dotyczący kwasowego charakteru fenolu; pisze odpowiednie równania reakcji; na podstawie wyników doświadczenia klasyfikuje substancję do alkoholi lub fenoli;"
+        },
+        {
+          "code": "XIV.5",
+          "label": "5)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o metodach otrzymywania, właściwościach fizycznych i chemicznych oraz zastosowaniach alkoholi i fenoli."
+        }
+      ]
+    },
+    {
+      "code": "XV",
+      "title": "Związki karbonylowe − aldehydy i ketony",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XV.1",
+          "label": "1)",
+          "text": "opisuje podobieństwa i różnice w budowie cząsteczek aldehydów i ketonów (położenie grupy karbonylowej); na podstawie wzoru lub opisu klasyfikuje substancję do aldehydów lub ketonów;"
+        },
+        {
+          "code": "XV.2",
+          "label": "2)",
+          "text": "pisze równania reakcji utleniania metanolu, etanolu, propan-1-olu, propan-2-olu;"
+        },
+        {
+          "code": "XV.3",
+          "label": "3)",
+          "text": "na podstawie wyników doświadczenia klasyfikuje substancję do aldehydów lub ketonów; przewiduje produkty organiczne reakcji aldehydów z odczynnikiem Tollensa i odczynnikiem Trommera;"
+        },
+        {
+          "code": "XV.4",
+          "label": "4)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o metodach otrzymywania, właściwościach i zastosowaniach aldehydów i ketonów."
+        }
+      ]
+    },
+    {
+      "code": "XVI",
+      "title": "Kwasy karboksylowe",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVI.1",
+          "label": "1)",
+          "text": "wskazuje grupę karboksylową i resztę kwasową we wzorach kwasów karboksylowych (alifatycznych i aromatycznych);"
+        },
+        {
+          "code": "XVI.2",
+          "label": "2)",
+          "text": "pisze równania reakcji otrzymywania kwasów karboksylowych (np. z alkoholi lub z aldehydów);"
+        },
+        {
+          "code": "XVI.3",
+          "label": "3)",
+          "text": "pisze równania dysocjacji elektrolitycznej rozpuszczalnych w wodzie kwasów karboksylowych i nazywa powstające w tych reakcjach jony;"
+        },
+        {
+          "code": "XVI.4",
+          "label": "4)",
+          "text": "opisuje właściwości chemiczne kwasów karboksylowych na podstawie reakcji tworzenia: soli, estrów; pisze odpowiednie równania reakcji; przeprowadza doświadczenia pozwalające otrzymywać sole kwasów karboksylowych (w reakcjach kwasów z: metalami, tlenkami metali, wodorotlenkami metali i solami kwasów o mniejszej mocy);"
+        },
+        {
+          "code": "XVI.5",
+          "label": "5)",
+          "text": "na podstawie wyników doświadczenia porównuje moc kwasów;"
+        },
+        {
+          "code": "XVI.6",
+          "label": "6)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o:",
+          "items": [
+            {
+              "code": "XVI.6.a",
+              "label": "a)",
+              "text": "zastosowaniu kwasów karboksylowych,"
+            },
+            {
+              "code": "XVI.6.b",
+              "label": "b)",
+              "text": "budowie, występowaniu i zastosowaniach hydroksykwasów."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "XVII",
+      "title": "Estry i tłuszcze",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVII.1",
+          "label": "1)",
+          "text": "opisuje strukturę cząsteczek estrów i wiązania estrowego;"
+        },
+        {
+          "code": "XVII.2",
+          "label": "2)",
+          "text": "projektuje i przeprowadza reakcje estryfikacji; pisze równania reakcji alkoholi z kwasami karboksylowymi; wskazuje funkcję stężonego H₂SO₄;"
+        },
+        {
+          "code": "XVII.3",
+          "label": "3)",
+          "text": "wyjaśnia i porównuje przebieg hydrolizy estrów (np. octanu etylu) w środowisku kwasowym (reakcja z wodą w obecności kwasu siarkowego(VI)) oraz w środowisku zasadowym (reakcja z wodorotlenkiem sodu); pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XVII.4",
+          "label": "4)",
+          "text": "opisuje budowę tłuszczów stałych i ciekłych (jako estrów glicerolu i długołańcuchowych kwasów tłuszczowych;"
+        },
+        {
+          "code": "XVII.5",
+          "label": "5)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o:",
+          "items": [
+            {
+              "code": "XVII.5.a",
+              "label": "a)",
+              "text": "procesie usuwania brudu; zaznacza fragmenty hydrofobowe i hydrofilowe we wzorach cząsteczek substancji powierzchniowo czynnych,"
+            },
+            {
+              "code": "XVII.5.b",
+              "label": "b)",
+              "text": "właściwościach fizycznych i zastosowaniach estrów i tłuszczów."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "XVIII",
+      "title": "Związki organiczne zawierające azot",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XVIII.1",
+          "label": "1)",
+          "text": "opisuje budowę i klasyfikacje amin;"
+        },
+        {
+          "code": "XVIII.2",
+          "label": "2)",
+          "text": "porównuje budowę amoniaku i amin; rysuje wzory elektronowe cząsteczek amoniaku i metyloaminy;"
+        },
+        {
+          "code": "XVIII.3",
+          "label": "3)",
+          "text": "wskazuje na różnice i podobieństwa w budowie metyloaminy i fenyloaminy (aniliny);"
+        },
+        {
+          "code": "XVIII.4",
+          "label": "4)",
+          "text": "wyjaśnia przyczynę zasadowych właściwości amoniaku i amin; pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "XVIII.5",
+          "label": "5)",
+          "text": "pisze równania reakcji metyloaminy z wodą i z kwasem solnym;"
+        },
+        {
+          "code": "XVIII.6",
+          "label": "6)",
+          "text": "pisze równanie reakcji fenyloaminy (aniliny) z kwasem solnym;"
+        },
+        {
+          "code": "XVIII.7",
+          "label": "7)",
+          "text": "pisze wzór ogólny α-aminokwasów, w postaci RCH(NH₂)COOH;"
+        },
+        {
+          "code": "XVIII.8",
+          "label": "8)",
+          "text": "opisuje właściwości kwasowo-zasadowe aminokwasów oraz mechanizm powstawania jonów obojnaczych;"
+        },
+        {
+          "code": "XVIII.9",
+          "label": "9)",
+          "text": "pisze równania reakcji kondensacji dwóch cząsteczek aminokwasów (o podanych wzorach) i wskazuje wiązanie peptydowe w otrzymanym produkcie;"
+        },
+        {
+          "code": "XVIII.10",
+          "label": "10)",
+          "text": "tworzy wzory dipeptydów, powstających z podanych aminokwasów;"
+        },
+        {
+          "code": "XVIII.11",
+          "label": "11)",
+          "text": "opisuje przebieg hydrolizy peptydów, rysuje wzory półstrukturalne (grupowe) aminokwasów powstających w procesie hydrolizy peptydu o danej strukturze."
+        }
+      ]
+    },
+    {
+      "code": "XIX",
+      "title": "Białka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XIX.1",
+          "label": "1)",
+          "text": "opisuje budowę białek (jako polimerów kondensacyjnych aminokwasów);"
+        },
+        {
+          "code": "XIX.2",
+          "label": "2)",
+          "text": "obserwuje proces denaturacji białek wywołanej oddziaływaniem na nie soli metali ciężkich i wysokiej temperatury;"
+        },
+        {
+          "code": "XIX.3",
+          "label": "3)",
+          "text": "projektuje i przeprowadza doświadczenie pozwalające na identyfikację białek (reakcja biuretowa i reakcja ksantoproteinowa)."
+        }
+      ]
+    },
+    {
+      "code": "XX",
+      "title": "Cukry",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XX.1",
+          "label": "1)",
+          "text": "dokonuje podziału cukrów na proste i złożone, klasyfikuje cukry proste ze względu na liczbę atomów węgla w cząsteczce i grupę funkcyjną;"
+        },
+        {
+          "code": "XX.2",
+          "label": "2)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o pochodzeniu cukrów prostych, zawartych np. w owocach (fotosynteza);"
+        },
+        {
+          "code": "XX.3",
+          "label": "3)",
+          "text": "zapisuje wzory łańcuchowe w projekcji Fischera glukozy i fruktozy; wykazuje, że cukry proste należą do polihydroksyaldehydów lub polihydroksyketonów;"
+        },
+        {
+          "code": "XX.4",
+          "label": "4)",
+          "text": "projektuje i przeprowadza doświadczenie, którego wynik potwierdzi właściwości redukujące glukozy;"
+        },
+        {
+          "code": "XX.5",
+          "label": "5)",
+          "text": "obserwuje różnice we właściwościach skrobi i celulozy."
+        }
+      ]
+    },
+    {
+      "code": "XXI",
+      "title": "Chemia wokół nas",
+      "intro": "Uczeń wyszukuje, porządkuje, porównuje i prezentuje informacje:",
+      "items": [
+        {
+          "code": "XXI.1",
+          "label": "1)",
+          "text": "o właściwościach leczniczych i toksycznych substancji chemicznych (dawka, rozpuszczalność w wodzie, sposób przenikania do organizmu), np. leków, nikotyny, etanolu;"
+        },
+        {
+          "code": "XXI.2",
+          "label": "2)",
+          "text": "na temat działania składników popularnych leków (np. węgla aktywowanego, kwasu acetylosalicylowego, środków neutralizujących nadmiar kwasu w żołądku);"
+        },
+        {
+          "code": "XXI.3",
+          "label": "3)",
+          "text": "na temat składników zawartych w kawie, herbacie, mleku, wodzie mineralnej, napojach typu cola w aspekcie ich działania na organizm ludzki;"
+        },
+        {
+          "code": "XXI.4",
+          "label": "4)",
+          "text": "o procesach zachodzących podczas wyrabiania ciasta i pieczenia chleba, produkcji wina, otrzymywania kwaśnego mleka, jogurtów, serów;"
+        },
+        {
+          "code": "XXI.5",
+          "label": "5)",
+          "text": "o chemicznym składzie środków do mycia szkła, przetykania rur, czyszczenia metali i biżuterii w aspekcie zastosowań tych produktów; stosuje te środki, z uwzględnieniem zasad bezpieczeństwa."
+        }
+      ]
+    },
+    {
+      "code": "XXII",
+      "title": "Elementy ochrony środowiska",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "XXII.1",
+          "label": "1)",
+          "text": "tłumaczy, na czym polegają sorpcyjne właściwości gleby w uprawie roślin i ochronie środowiska; planuje i przeprowadza badanie kwasowości gleby oraz badanie właściwości sorpcyjnych gleby;"
+        },
+        {
+          "code": "XXII.2",
+          "label": "2)",
+          "text": "wyszukuje, porządkuje i prezentuje informacje o rodzajach zanieczyszczeń powietrza, wody i gleby (np. metale ciężkie, węglowodory, produkty spalania paliw, freony, pyły, azotany(V), fosforany(V) (ortofosforany(V)), ich źródłach oraz wpływie na stan środowiska naturalnego, w tym klimatu;"
+        },
+        {
+          "code": "XXII.3",
+          "label": "3)",
+          "text": "proponuje sposoby ochrony środowiska naturalnego przed zanieczyszczeniem i degradacją zgodnie z zasadami zrównoważonego rozwoju;"
+        },
+        {
+          "code": "XXII.4",
+          "label": "4)",
+          "text": "wskazuje potrzebę rozwoju gałęzi przemysłu chemicznego (leki, źródła energii, materiały); wskazuje problemy i zagrożenia wynikające z niewłaściwego planowania i prowadzenia procesów chemicznych; uzasadnia konieczność projektowania i wdrażania procesów chemicznych umożliwiających ograniczenie lub wyeliminowanie używania albo wytwarzania niebezpiecznych substancji; wyjaśnia zasady tzw. zielonej chemii."
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa w zakresie przedmiotu chemia ma układ spiralny, a zagadnienia wprowadzone w szkole podstawowej są na tym etapie rozwijane i uzupełniane o nowe treści. Podczas realizacji podstawy programowej w zakresie przedmiotu chemia powinno się kłaść nacisk na kształtowanie umiejętności rozumowania, dostrzegania zależności przyczynowo-skutkowych, wnioskowania, analizy i syntezy informacji.\nIstotną funkcję w nauczaniu chemii jako przedmiotu przyrodniczego pełni eksperyment chemiczny. Umożliwia on rozwijanie aktywności uczniów i kształtowanie samodzielności w działaniu. Dzięki samodzielnemu wykonywaniu doświadczeń lub ich aktywnej obserwacji uczniowie poznają metody badawcze oraz sposoby opisu i prezentacji wyników. Aby edukacja w zakresie chemii była możliwie najbardziej skuteczna, należy zajęcia prowadzić w niezbyt licznych grupach (podział na grupy) w salach wyposażonych w niezbędne sprzęty i odczynniki chemiczne. Nauczyciele mogą w doświadczeniach wykorzystywać substancje znane uczniom z życia codziennego (np. naturalne wskaźniki kwasowo-zasadowe, ocet, mąkę, cukier), pokazując w ten sposób obecność chemii w ich otoczeniu.\nDobór wiadomości i umiejętności wskazuje na konieczność łączenia wiedzy teoretycznej z doświadczalną. Treści nauczania opracowano tak, aby uczniowie mogli sami obserwować i badać właściwości substancji i zjawiska oraz projektować i przeprowadzać doświadczenia chemiczne, interpretować ich wyniki i formułować uogólnienia. Istotne jest również samodzielne wykorzystywanie i przetwarzanie informacji oraz kształtowanie nawyków ich krytycznej oceny.\nZakres treści nauczania stwarza wiele możliwości pracy metodą projektu edukacyjnego (szczególnie o charakterze badawczym), metodą eksperymentu chemicznego, w formie zajęć terenowych lub innymi metodami pobudzającymi aktywność poznawczą uczniów, co pozwoli im na pozyskiwanie i przetwarzanie informacji na różne sposoby i z różnych źródeł. Obserwowanie, wyciąganie wniosków, stawianie hipotez i ich weryfikacja mogą nauczyć uczniów twórczego i krytycznego myślenia. Może to pomóc w kształtowaniu postawy odkrywcy i badacza, który umie weryfikować poprawność nowych informacji. W pozyskiwaniu niezbędnych informacji, wykonywaniu obliczeń, interpretowaniu wyników i wreszcie rozwiązywaniu bardziej złożonych problemów metodą projektu edukacyjnego, bardzo pomocnym narzędziem może okazać się komputer z celowo dobranym oprogramowaniem oraz dostępnymi w Internecie zasobami cyfrowymi. Kształcone w ten sposób kompetencje pozwolą na osiąganie umiejętności poszukiwania, gromadzenia, przetwarzania, oceniania i krytycznego wykorzystywania informacji. Zastosowanie technologii informacyjno-komunikacyjnych jako narzędzia na lekcjach chemii pozwoli na rozwijanie krytycznego myślenia, pobudzi kreatywność i innowacyjność, a w dalszej perspektywie spowoduje proaktywne nastawienie i chęć tworzenia innowacyjnych rozwiązań. Takie przygotowanie spowoduje, że uczniowie będą potrafili efektywnie funkcjonować w stale ewoluującym świecie. Treści nauczania opisane czasownikami operacyjnymi: wyszukuje, porządkuje, porównuje, prezentuje opisują umiejętności, które nie są związane z przyswajaniem wiadomości przez zapamiętywanie i nie powinny być egzekwowane jako wiedza faktograficzna.\nW procesie kształcenia chemicznego istnieje konieczność skoncentrowania się na rozwijaniu umiejętności zorientowanych na przyszłość, które mogą stanowić jeden z fundamentów osiągnięcia sukcesu w dynamicznym środowisku zawodowym. Jednym z kluczowych elementów osiągania sukcesu zawodowego jest zdolność do szybkiego przyswajania informacji dostępnych w wyniku nowych odkryć i postępów naukowych. Ponadto istotne jest nabywanie i rozwijanie umiejętności kompleksowego rozwiązywania problemów. Myślenie analityczne i krytyczne, w tym umiejętne wyciąganie wniosków poprzedzone analizą danych, stanowi kolejny kluczowy aspekt, za pomocą którego możliwe jest głębsze zrozumienie zjawisk chemicznych. Równocześnie, umiejętności oceny i podejmowania decyzji są niezbędne, aby skutecznie zarządzać i podejmować trafne decyzje w różnorodnych sytuacjach. Rejestrowanie i ocena uzyskanych wyników to istotny element, który wspiera rozwój umiejętności samooceny. Poprzez systematyczne analizowanie wyników eksperymentów czy projektów uczniowie uzyskują możliwość oceny efektywności swojej pracy i mogą podejmować świadome decyzje dotyczące dalszego rozwoju. Wspólnie te umiejętności tworzą solidny fundament dla absolwentów kształcenia chemicznego, przygotowując ich do wyzwań i dynamicznych zmian w dziedzinie chemii.\nWskazuje się następujący minimalny zestaw doświadczeń do wykonania samodzielnie przez uczniów lub w formie pokazu nauczycielskiego:\n1) porównanie masy substratów i masy produktów reakcji chemicznej;\n2) badanie wybranych właściwości chemicznych (np. zachowania wobec wody) pierwiastków należących do jednej grupy/okresu;\n3) badanie właściwości fizycznych substancji tworzących kryształy jonowe, kowalencyjne, molekularne i metaliczne;\n4) badanie wpływu różnych czynników (stężenia (ciśnienia) substratów, temperatury, obecności katalizatora i stopnia rozdrobnienia substratów) na szybkość reakcji;\n5) badanie efektu energetycznego reakcji chemicznej;\n6) sporządzanie roztworów o określonym stężeniu procentowym i molowym;\n7) rozdzielanie mieszaniny niejednorodnej i jednorodnej na składniki (np. ekstrakcja i rozdzielanie chromatograficzne barwników roślinnych);\n8) badanie odczynu oraz pH wodnych roztworów kwasów, zasad i soli;\n9) badanie charakteru chemicznego wybranych tlenków pierwiastków 3. okresu;\n10) otrzymywanie kwasów, zasad i soli różnymi metodami;\n11) badanie aktywności chemicznej metali;\n12) badanie właściwości metali (reakcje z tlenem, wodą, kwasami);\n13) budowa i pomiar napięcia ogniwa galwanicznego;\n14) badanie korozji metali;\n15) otrzymywanie wodoru (np. w reakcji Zn z HCl(aq));\n16) otrzymywanie tlenu (np. w reakcji rozkładu H₂O₂ lub KMnO₄);\n17) odróżnianie skał wapiennych od innych skał i minerałów;\n18) badanie reaktywności węglowodorów nasyconych, nienasyconych i aromatycznych ze zwróceniem uwagi na różnice w ich właściwościach (np. spalanie, zachowanie wobec chlorowca, wodnego roztworu manganianu(VII) potasu);\n19) porównanie zachowania alkoholi pierwszo- i drugorzędowych wobec utleniaczy;\n20) badanie zachowania alkoholi wobec wodorotlenku miedzi(II);\n21) otrzymywanie etanalu i badanie jego właściwości;\n22) reakcja metanalu z odczynnikiem Tollensa i z wodorotlenkiem miedzi(II);\n23) odróżnianie aldehydów od ketonów (np. próba Trommera);\n24) badanie właściwości fizycznych i chemicznych kwasów karboksylowych;\n25) porównywanie mocy kwasów karboksylowych i nieorganicznych;\n26) badanie właściwości wyższych kwasów karboksylowych, odróżnianie kwasów nasyconych od nienasyconych;\n27) otrzymywanie estrów (np. w reakcji alkoholu etylowego z kwasem octowym);\n28) badanie właściwości amfoterycznych aminokwasów (np. glicyny);\n29) badanie obecności wiązań peptydowych w białkach (reakcja biuretowa);\n30) badanie działania różnych substancji (np. soli metali ciężkich, alkoholu) i wysokiej temperatury na roztwór białka;\n31) badanie zachowania się białka w reakcji ksantoproteinowej;\n32) badanie właściwości cukrów prostych (np. glukozy i fruktozy) oraz złożonych (sacharozy, skrobi i celulozy);\n33) badanie obecności grup hydroksylowych w cząsteczce glukozy oraz badanie właściwości redukujących.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_2018_family.py)",
+    "confidence": "high",
+    "notes": "Wzory chemiczne: indeksy dolne/górne zapisano znakami Unicode (np. H₂SO₄, Fe³⁺)."
+  }
+}

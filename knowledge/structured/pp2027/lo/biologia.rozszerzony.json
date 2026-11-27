@@ -1,0 +1,636 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "biologia",
+  "subjectName": "Biologia",
+  "level": "rozszerzony",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-biologia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Biologia.txt",
+    "pages": "11–21"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Opisywanie organizmów oraz wyjaśnianie procesów, zjawisk i zależności biologicznych z użyciem poprawnej terminologii i języka naukowego oraz różnorodnych form przekazu",
+      "text": "Opisywanie organizmów oraz wyjaśnianie procesów, zjawisk i zależności biologicznych z użyciem poprawnej terminologii i języka naukowego oraz różnorodnych form przekazu."
+    },
+    {
+      "code": "2",
+      "title": "Integrowanie wiedzy z różnych dyscyplin naukowych dotyczącej organizmów, procesów, zależności i zjawisk biologicznych, występujących na różnych poziomach organizacji życia oraz prezentowanie wiedzy z użyciem języka naukowego, danych empirycznych i różnych form przekazu",
+      "text": "Integrowanie wiedzy z różnych dyscyplin naukowych dotyczącej organizmów, procesów, zależności i zjawisk biologicznych, występujących na różnych poziomach organizacji życia oraz prezentowanie wiedzy z użyciem języka naukowego, danych empirycznych i różnych form przekazu."
+    },
+    {
+      "code": "3",
+      "title": "Formułowanie hipotez i problemów badawczych, planowanie i przeprowadzanie obserwacji i eksperymentów oraz wnioskowanie na podstawie uzyskanych wyników i ewaluacja przeprowadzonych badań",
+      "text": "Formułowanie hipotez i problemów badawczych, planowanie i przeprowadzanie obserwacji i eksperymentów oraz wnioskowanie na podstawie uzyskanych wyników i ewaluacja przeprowadzonych badań."
+    },
+    {
+      "code": "4",
+      "title": "Modelowanie obiektów i procesów biologicznych oraz wykorzystywanie modeli do analizy i wyjaśniania mechanizmów funkcjonowania organizmów i ekosystemów",
+      "text": "Modelowanie obiektów i procesów biologicznych oraz wykorzystywanie modeli do analizy i wyjaśniania mechanizmów funkcjonowania organizmów i ekosystemów."
+    },
+    {
+      "code": "5",
+      "title": "Identyfikowanie i analizowanie problemów dotyczących środowiska przyrodniczego i zdrowia człowieka oraz projektowanie i podejmowanie świadomych działań na rzecz środowiska, zdrowia własnego i innych",
+      "text": "Identyfikowanie i analizowanie problemów dotyczących środowiska przyrodniczego i zdrowia człowieka oraz projektowanie i podejmowanie świadomych działań na rzecz środowiska, zdrowia własnego i innych."
+    },
+    {
+      "code": "6",
+      "title": "Wykorzystanie argumentów naukowych w krytycznej ocenie informacji, odróżnianie wiedzy naukowej od opinii i od przekonań oraz rozumienie konsekwencji wykorzystywania informacji nienaukowych",
+      "text": "Wykorzystanie argumentów naukowych w krytycznej ocenie informacji, odróżnianie wiedzy naukowej od opinii i od przekonań oraz rozumienie konsekwencji wykorzystywania informacji nienaukowych."
+    },
+    {
+      "code": "7",
+      "title": "Aktualizowanie własnej wiedzy biologicznej z wykorzystaniem różnych źródeł informacji",
+      "text": "Aktualizowanie własnej wiedzy biologicznej z wykorzystaniem różnych źródeł informacji."
+    }
+  ],
+  "sections": [
+    {
+      "code": null,
+      "title": null,
+      "intro": "Uczeń spełnia wymagania określone dla zakresu podstawowego oraz poszerza wiedzę i umiejętności w zakresie rozszerzonym.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Ewolucja",
+      "intro": "Pytanie wiodące: W jaki sposób mechanizmy ewolucyjne kształtują różnorodność biologiczną oraz prowadzą do powstawania i różnicowania gatunków?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "wyjaśnia mechanizm działania doboru zależnego od częstości, doboru krewniaczego oraz doboru pośredniego;",
+          "items": []
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "przedstawia hipotezę czerwonej królowej na przykładzie koewolucji układu pasożyt – gospodarz;",
+          "items": []
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "wyjaśnia, na czym polega równowaga genetyczna populacji, oraz stosuje prawo Hardy’ego–Weinberga do obliczania częstości alleli i genotypów w populacji;",
+          "items": []
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "przedstawia wpływ doboru naturalnego oraz czynników losowych na różnorodność genetyczną, przedstawia utrwalenie allelu w populacji jako efekt działania doboru naturalnego lub dryfu genetycznego;",
+          "items": []
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "wykazuje, że kojarzenie krewniacze jest przyczyną zmiany częstości genotypów bez zmiany częstości alleli;",
+          "items": []
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "przedstawia źródła zmienności rekombinacyjnej u prokariontów: koniugacja, transdukcja i transformacja, oraz przedstawia źródła zmienności rekombinacyjnej u eukariontów: niezależna segregacja chromosomów i crossing-over;",
+          "items": []
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "analizuje wpływ sprzężenia genów, doboru naturalnego oraz dryfu genetycznego na nierównowagę sprzężeń w populacji;",
+          "items": []
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "określa korzyści oraz koszty wynikające z ewolucji płci;",
+          "items": []
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "analizuje mechanizmy izolacji genetycznej, przedstawia przykłady gatunków pierścieniowych;",
+          "items": []
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "rozróżnia specjację allopatryczną i sympatryczną, wymienia przyczyny ekstynkcji, przedstawia tempo dywersyfikacji netto jako różnicę między tempem specjacji a tempem ekstynkcji;",
+          "items": []
+        },
+        {
+          "code": "I.11",
+          "label": "11)",
+          "text": "analizuje relacje pokrewieństwa na podstawie drzew filogenetycznych: kladogramów, filogramów i chronogramów;",
+          "items": []
+        },
+        {
+          "code": "I.12",
+          "label": "12)",
+          "text": "przedstawia historię ewolucji wybranej cechy na drzewie filogenetycznym za pomocą zasady największej oszczędności;",
+          "items": []
+        },
+        {
+          "code": "I.13",
+          "label": "13)",
+          "text": "rozróżnia taksony: mono-, para- i polifiletyczne;",
+          "items": []
+        },
+        {
+          "code": "I.14",
+          "label": "14)",
+          "text": "opisuje budowę białek i kwasów nukleinowych, wnioskuje o stopniu pokrewieństwa organizmów na podstawie analizy sekwencji nukleotydowych lub aminokwasowych;",
+          "items": []
+        },
+        {
+          "code": "I.15",
+          "label": "15)",
+          "text": "przedstawia hipotezę zegara molekularnego, określa czynniki wpływające na tempo ewolucji molekularnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Ekologia",
+      "intro": "Pytanie wiodące: Jakie czynniki decydują o liczebności populacji i rozmieszczeniu gatunków?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "rozróżnia niszę ekologiczną podstawową od niszy zrealizowanej, odróżnia niszę ekologiczną od siedliska i od zasięgu geograficznego;",
+          "items": []
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "wyjaśnia, na czym polega konserwatyzm niszy ekologicznej, przedstawia ewolucję zasięgów geograficznych w kontekście antropogenicznego kryzysu klimatycznego;",
+          "items": []
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "analizuje dynamikę liczebności populacji, wykorzystując modele: logistyczny dla jednej populacji ograniczonej przez opór środowiska oraz Lotki–Volterry dla dwóch gatunków: zjadającego i zjadanego;",
+          "items": []
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "wyjaśnia ewolucję strategii zachowań w warunkach konkurencji o zasoby za pomocą teorii gier Johna Maynarda Smitha na podstawie gry jastrzębie – gołębie.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Komórka – miejsce przemian materii i energii",
+      "intro": "Pytanie wiodące: Dzięki czemu komórka jest zdolna do wzrostu, do podziałów, do przepływu materii i energii oraz do reagowania na zmiany środowiska?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "opisuje katalizę enzymatyczną, analizuje budowę i działanie enzymów białkowych na podstawie interaktywnych modeli cyfrowych, analizuje wpływ różnych czynników na aktywność enzymów;",
+          "items": []
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "przedstawia znaczenie dynamiki cytoszkieletu dla funkcjonowania komórki na przykładach: polimeryzacji i depolimeryzacji mikrotubul wrzeciona podziałowego, transportu wewnątrzkomórkowego z udziałem kinezyny i dyneiny, oraz zaciskania pierścienia miozynowo-aktynowego podczas cytokinezy komórki zwierzęcej;",
+          "items": []
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "opisuje kolejne etapy oddychania tlenowego zachodzącego w komórce: glikoliza, reakcja pomostowa, cykl Krebsa, łańcuch oddechowy, fosforylacja oksydacyjna, oraz przedstawia znaczenie ATP dla funkcjonowania komórki;",
+          "items": []
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "analizuje możliwe ścieżki metaboliczne pirogronianu w zależności od dostępności tlenu, porównuje różne przemiany pirogronianu pod względem ilości energii pozyskiwanej przez komórkę;",
+          "items": []
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "analizuje organizację jądra komórkowego na podstawie obrazów chromatyny i wykazuje związek między stanem chromatyny a aktywnością genów;",
+          "items": []
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "przedstawia rolę mitochondriów i chloroplastów w przemianach energetycznych komórki;",
+          "items": []
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "przedstawia działanie lizosomów na przykładach degradacji uszkodzonych struktur i chorób spichrzeniowych;",
+          "items": []
+        },
+        {
+          "code": "III.8",
+          "label": "8)",
+          "text": "określa funkcje mikrociałek w detoksykacji, w przemianach lipidów i w kiełkowaniu nasion;",
+          "items": []
+        },
+        {
+          "code": "III.9",
+          "label": "9)",
+          "text": "wykazuje, że wpływ zmiany objętości wakuoli na wzrost, kształt i turgor komórki zależy od budowy ściany komórkowej;",
+          "items": []
+        },
+        {
+          "code": "III.10",
+          "label": "10)",
+          "text": "wyjaśnia reakcje fizjologiczne typowych roślin – mezofitów na nagłe zmiany środowiska: suszę, falę upałów, nadmiar wody w glebie i nadmierne zasolenie, posługując się pojęciami: turgor, plazmoliza oraz więdnięcie;",
+          "items": []
+        },
+        {
+          "code": "III.11",
+          "label": "11)",
+          "text": "opisuje cykl komórkowy, opisuje przebieg mitozy i mejozy, identyfikuje na obrazie mikroskopowym fazy mitozy oraz porównuje mitozę z mejozą, analizuje znaczenie podziałów jądra komórkowego dla wzrostu, regeneracji i zmienności organizmów.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Regulacja ekspresji genów",
+      "intro": "Pytanie wiodące: W jaki sposób organizmy zapisują, przechowują, odczytują i przekazują informację genetyczną?\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "modeluje budowę DNA i analizuje zależność między strukturą DNA a jego funkcją, wykazuje związek między strukturą DNA a przebiegiem replikacji;",
+          "items": []
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "opisuje rodzaje RNA: mRNA, tRNA, rRNA, siRNA, miRNA, oraz określa ich funkcje w ekspresji informacji genetycznej;",
+          "items": []
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "analizuje budowę i funkcje genu, rozróżnia sekwencje nukleotydowe kodujące białka od niekodujących białek, porównuje organizację materiału genetycznego u organizmów prokariotycznych i eukariotycznych;",
+          "items": []
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "analizuje proces transkrypcji u eukariontów, przedstawiając rolę polimerazy RNA, sekwencji regulatorowych i czynników transkrypcyjnych, przedstawia hamowanie transkrypcji genów prozapalnych w odpowiedzi na kortyzol oraz wyjaśnia, dlaczego w sytuacji przewlekłego stresu odporność organizmu jest obniżona;",
+          "items": []
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "przedstawia proces dojrzewania mRNA u eukariontów, wykazuje, że alternatywne łączenie eksonów genu CALCA przekłada się na różnorodność powstających białek;",
+          "items": []
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "modeluje proces translacji u eukariontów, opisuje rolę rybosomów, analizuje wpływ mutacji genowych na sekwencję aminokwasową w łańcuchu peptydowym;",
+          "items": []
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "analizuje przykłady mutacji chromosomowych liczbowych: poliploidia, aneuploidia, oraz strukturalnych: duplikacja, insercja, delecja, inwersja, oraz analizuje ich skutki dla roślin i dla zwierząt;",
+          "items": []
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "analizuje wpływ wylizywania potomstwa przez samicę szczura wędrownego na różnice w odporności potomstwa na stres oraz wpływ pokarmu na rozwój larw pszczoły miodnej jako efekty działania mechanizmów epigenetycznych;",
+          "items": []
+        },
+        {
+          "code": "IV.9",
+          "label": "9)",
+          "text": "odróżnia dziedziczenie autosomalne od dziedziczenia sprzężonego z płcią, odróżnia cechy recesywne i dominujące;",
+          "items": []
+        },
+        {
+          "code": "IV.10",
+          "label": "10)",
+          "text": "klasyfikuje choroby genetyczne człowieka ze względu na sposób ich dziedziczenia oraz przedstawia sposoby wykorzystywania wiedzy na temat sposobu dziedziczenia choroby;",
+          "items": []
+        },
+        {
+          "code": "IV.11",
+          "label": "11)",
+          "text": "przedstawia jednorodzicielskie dziedziczenie mitochondriów i chloroplastów jako mechanizm warunkujący kompatybilność genomów jądrowego i organellarnych.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Materia i energia w organizmach roślinnych",
+      "intro": "Pytanie wiodące: W jaki sposób mechanizmy fizjologiczne i adaptacje strukturalne roślin warunkują efektywność procesów metabolicznych w zróżnicowanym środowisku?\nUczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "opisuje ultrastrukturę chloroplastu: otoczkę chloroplastu, stromę, tylakoidy stromy, tylakoidy gran, DNA, rybosomy, oraz określa funkcje poszczególnych elementów chloroplastu;",
+          "items": []
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyjaśnia rolę chlorofilu i karotenoidów w fotosyntezie, opisuje proces rozszczepienia wody oraz powstawania siły asymilacyjnej: ATP i NADPH;",
+          "items": []
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "analizuje na podstawie schematu cykl Calvina: wiązanie dwutlenku węgla, redukcję PGA i regenerację RuBP; identyfikuje PGAL jako bezpośredni produkt cyklu Calvina;",
+          "items": []
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "projektuje, przeprowadza i poddaje ewaluacji eksperyment badający wpływ natężenia światła na intensywność fotosyntezy, przedstawia na wykresach dane dotyczące wpływu natężenia światła, temperatury i stężenia CO₂ na intensywność fotosyntezy;",
+          "items": []
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "projektuje, przeprowadza i poddaje ewaluacji eksperyment badający wpływ wybranego czynnika środowiskowego na transpirację lub na funkcjonowanie aparatów szparkowych, dokumentuje przebieg eksperymentu i interpretuje uzyskane wyniki;",
+          "items": []
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "wyjaśnia, w jaki sposób są regulowane ruchy otwierania i zamykania szparki w aparacie szparkowym oraz przedstawia znaczenie tego procesu dla gospodarki wodnej i wymiany gazowej rośliny;",
+          "items": []
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "wyjaśnia, w jaki sposób grzyby mikoryzowe oraz bakterie: Azotobacter, Rhizobium i Azospirillum, zwiększają dostępność azotu i fosforu dla roślin, podnoszą oporność roślin na suszę oraz chronią rośliny przed patogenami;",
+          "items": []
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "projektuje, przeprowadza i poddaje ewaluacji eksperyment badający wpływ dostępności wody lub tlenu, lub temperatury na kiełkowanie nasion, dokumentuje przebieg eksperymentu i interpretuje uzyskane wyniki.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Strategie rozmnażania i ich znaczenie dla organizmów",
+      "intro": "Pytanie wiodące: Jakie jest znaczenie adaptacyjne różnych strategii rozmnażania?\nUczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "wyjaśnia, dlaczego warunki środowiskowe determinują strategię rozmnażania mszyc, rozwielitek i drożdży, uwzględniając zmienność genetyczną oraz struktury przetrwalne;",
+          "items": []
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "porównuje jajorodność, jajożyworodność i żyworodność u rekinów, uwzględniając ochronę zarodka i szanse przeżycia potomstwa;",
+          "items": []
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "przedstawia znaczenie rozmnażania wegetatywnego i przemiany pokoleń u roślin nasiennych;",
+          "items": []
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "porównuje znaczenie gametofitu i sporofitu w cyklu życiowym mchów, paproci, roślin nagonasiennych i roślin okrytonasiennych, tworzy schemat cyklu życiowego wybranej rośliny i przedstawia znaczenie poszczególnych etapów cyklu życiowego dla jej przetrwania;",
+          "items": []
+        },
+        {
+          "code": "VI.5",
+          "label": "5)",
+          "text": "przedstawia adaptacje uniezależniające zapłodnienie u roślin od obecności wody w środowisku.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VII",
+      "title": "Odporność człowieka",
+      "intro": "Pytanie wiodące: Na czym polega współdziałanie komórek i cząsteczek układu odpornościowego podczas obrony organizmu?\nUczeń:",
+      "items": [
+        {
+          "code": "VII.1",
+          "label": "1)",
+          "text": "przedstawia rolę makrofagów i komórek dendrytycznych jako komórek żernych prezentujących antygeny oraz przedstawia znaczenie tych komórek w inicjowaniu swoistej odpowiedzi immunologicznej w następstwie reakcji odporności nieswoistej;",
+          "items": []
+        },
+        {
+          "code": "VII.2",
+          "label": "2)",
+          "text": "rozróżnia limfocyty T i B, określa miejsce ich powstawania i mechanizmy dojrzewania; rozróżnia funkcje białek MHC klasy I obecnych na komórkach jądrzastych oraz białek MHC klasy II obecnych na komórkach prezentujących antygeny w ukierunkowaniu odpowiedzi na drogę komórkową lub humoralną;",
+          "items": []
+        },
+        {
+          "code": "VII.3",
+          "label": "3)",
+          "text": "wyjaśnia mechanizm chorób autoimmunologicznych, wyjaśnia mechanizm odrzucania przeszczepu allogenicznego;",
+          "items": []
+        },
+        {
+          "code": "VII.4",
+          "label": "4)",
+          "text": "opisuje mechanizm selekcji i ekspansji klonalnej limfocytów: Tc, Th oraz limfocytów B, oraz molekularne współdziałanie komórek zależne od cytokin wydzielanych przez limfocyty Th;",
+          "items": []
+        },
+        {
+          "code": "VII.5",
+          "label": "5)",
+          "text": "wyjaśnia, dlaczego zakażenie wirusem HIV prowadzi do upośledzenia odporności komórkowej i humoralnej, uwzględniając rolę komórek CD4+ w rozwoju odpowiedzi immunologicznej;",
+          "items": []
+        },
+        {
+          "code": "VII.6",
+          "label": "6)",
+          "text": "wyjaśnia, jak struktura przestrzenna przeciwciała warunkuje jego swoistość antygenową oraz funkcje efektorowe: neutralizację, aglutynację, opsonizację, aktywację dopełniacza, oraz uzasadnia zastosowanie przeciwciał monoklonalnych w testach ELISA i w terapiach celowanych;",
+          "items": []
+        },
+        {
+          "code": "VII.7",
+          "label": "7)",
+          "text": "przedstawia typ I reakcji alergicznej z uwzględnieniem roli przeciwciał IgE oraz komórek tucznych;",
+          "items": []
+        },
+        {
+          "code": "VII.8",
+          "label": "8)",
+          "text": "porównuje kinetykę pierwotnej i wtórnej odpowiedzi immunologicznej: czas reakcji, miano przeciwciał, oraz wyjaśnia rolę komórek pamięci B i T w zapewnianiu długotrwałej odporności.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "VIII",
+      "title": "Różnorodność biologiczna – przegląd drzewa życia",
+      "intro": "Pytanie wiodące: Jakie procesy ewolucyjne doprowadziły do powstania współczesnej różnorodności biologicznej?\nUczeń:",
+      "items": [
+        {
+          "code": "VIII.1",
+          "label": "1)",
+          "text": "porównuje budowę bakterii i eukariontów, formułuje argumenty – oparte na dowodach naukowych – na temat ewolucyjnego pochodzenia eukariontów;",
+          "items": []
+        },
+        {
+          "code": "VIII.2",
+          "label": "2)",
+          "text": "formułuje argumenty – oparte na dowodach naukowych – za bliższym pokrewieństwem grzybów ze zwierzętami niż z roślinami;",
+          "items": []
+        },
+        {
+          "code": "VIII.3",
+          "label": "3)",
+          "text": "opisuje budowę gąbek oraz formułuje argumenty – oparte na dowodach naukowych",
+          "items": [
+            {
+              "code": "VIII.3.t1",
+              "label": "–",
+              "text": "o ewolucyjnym pochodzeniu prostej budowy gąbek;",
+              "items": []
+            }
+          ]
+        },
+        {
+          "code": "VIII.4",
+          "label": "4)",
+          "text": "rozróżnia wśród zwierząt dwubocznie symetrycznych pierwouste i wtórouste;",
+          "items": []
+        },
+        {
+          "code": "VIII.5",
+          "label": "5)",
+          "text": "na podstawie charakterystycznych cech przyporządkowuje mięczaki i pierścienice do lofotrochowców, a nicienie, skorupiaki, owady i pajęczaki – do wylinkowców;",
+          "items": []
+        },
+        {
+          "code": "VIII.6",
+          "label": "6)",
+          "text": "w obrębie wtóroustych przedstawia relacje pokrewieństwa między szkarłupniami a strunowcami;",
+          "items": []
+        },
+        {
+          "code": "VIII.7",
+          "label": "7)",
+          "text": "przedstawia relacje pokrewieństwa między głównymi grupami kręgowców, przedstawia cechy świadczące o wspólnym pochodzeniu owodniowców, podaje argumenty i kontrargumenty za włączeniem ptaków do gadów;",
+          "items": []
+        },
+        {
+          "code": "VIII.8",
+          "label": "8)",
+          "text": "przedstawia relacje pokrewieństwa roślin nagonasiennych i okrytonasiennych, wyjaśnia teorię głównie męskiego pochodzenia kwiatu okrytonasiennych ze szczególnym uwzględnieniem homologii miejsca i procesu;",
+          "items": []
+        },
+        {
+          "code": "VIII.9",
+          "label": "9)",
+          "text": "przedstawia ewolucyjne pochodzenie mitochondriów i chloroplastów, podaje przykłady pierwotnej i wtórnej endosymbiozy chloroplastów oraz identyfikuje na drzewie filogenetycznym eukariontów organizmy z chloroplastami nabytymi na drodze endosymbiozy pierwotnej i wtórnej.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "IX",
+      "title": "Elementy biotechnologii molekularnej",
+      "intro": "Pytanie wiodące: W jaki sposób biotechnologia i rozwiązania inspirowane biologią organizmów pomagają rozwiązywać problemy zdrowotne człowieka?\nUczeń:",
+      "items": [
+        {
+          "code": "IX.1",
+          "label": "1)",
+          "text": "przedstawia narzędzia wykorzystywane w biotechnologii molekularnej: wektory, polimerazy, ligazy i restryktazy, oraz określa ich zastosowania;",
+          "items": []
+        },
+        {
+          "code": "IX.2",
+          "label": "2)",
+          "text": "przedstawia sposób działania technik stosowanych w inżynierii genetycznej: sondy molekularnej z wykorzystaniem hybrydyzacji DNA, analizy restrykcyjnej, elektroforezy DNA, metody PCR, sekwencjonowania DNA metodą Sangera i sekwencjonowania nanoporowego;",
+          "items": []
+        },
+        {
+          "code": "IX.3",
+          "label": "3)",
+          "text": "wyjaśnia, na czym polega działanie metody CRISPR-Cas9 i przedstawia sposób jej wykorzystania w leczeniu anemii sierpowatej;",
+          "items": []
+        },
+        {
+          "code": "IX.4",
+          "label": "4)",
+          "text": "przedstawia różnice między edycją genomu komórek somatycznych i komórek linii zarodkowej oraz przewiduje biologiczne konsekwencje takich ingerencji;",
+          "items": []
+        },
+        {
+          "code": "IX.5",
+          "label": "5)",
+          "text": "formułuje argumenty dotyczące edycji genomu człowieka poparte wiedzą naukową; ocenia wiarygodność informacji pochodzących z różnych źródeł na temat znaczenia organizmów modyfikowanych genetycznie (GMO);",
+          "items": []
+        },
+        {
+          "code": "IX.6",
+          "label": "6)",
+          "text": "przedstawia wykorzystanie mikroorganizmów w produkcji insuliny, leków, w tym szczepionek, ocenia znaczenie wymienionych produktów dla zdrowia.",
+          "items": []
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych (zakres rozszerzony)",
+      "intro": "W ramach zajęć z biologii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nKażdy uczeń co najmniej raz w trakcie zajęć z zakresu rozszerzonego, indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "projektuje i przeprowadza kampanię edukacyjną na wybrany temat z obszaru: ekologii, genetyki lub odporności, adresowaną do społeczności szkolnej lub lokalnej oraz ocenia skuteczność przeprowadzonych działań;",
+          "items": []
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "planuje i realizuje projekt badawczy dotyczący antropopresji, ocenia znaczenie wyników projektu dla jakości życia i funkcjonowania organizmów w warunkach współczesnych przekształceń środowiska oraz upowszechnia wyniki projektu w społeczności szkolnej lub lokalnej;",
+          "items": []
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "projektuje i przeprowadza długoterminowy eksperyment dotyczący fizjologii roślin, przedstawia wyniki eksperymentu w formie ustalonej z nauczycielem i proponuje sposób wykorzystania ich w uprawie, w pielęgnacji lub w ochronie roślin;",
+          "items": []
+        },
+        {
+          "code": "S1.4",
+          "label": "4.",
+          "text": "przeprowadza debatę lub dyskusję na temat etycznych, prawnych i społecznych dylematów współczesnej biotechnologii molekularnej, ocenia wiarygodność informacji, formułuje argumenty oparte na dowodach naukowych oraz rozpoznaje konflikty wartości związane z rozwojem nauki.",
+          "items": []
+        }
+      ]
+    }
+  ],
+  "conditions": "Spiralna struktura podstawy programowej i kompleksowe ujęcie zagadnień skłaniają do częstego przywoływania wiedzy, nauczania przeplatanego i uczenia się przez dociekanie naukowe.\nW całym cyklu kształcenia biologicznego istotne jest budowanie bezpiecznej przestrzeni do dzielenia się wiedzą oraz traktowanie błędu jako naturalnego elementu procesu uczenia się.\nGłówne założenia dydaktyczne kształcenia biologicznego to:\n1) integrowanie wiedzy z różnych dziedzin nauki;\n2) stosowanie metody naukowej w indywidualnej i zespołowej pracy badawczej;\n3) wykorzystanie różnych form nauczania rówieśniczego, dzielenia się wiedzą i doświadczeniem;\n4) świadome uczenie się i wykorzystanie strategii metapoznawczych;\n5) głębokie uczenie się, rozwijanie myślenia analitycznego i przyczynowo-skutkowego;\n6) praca z tekstem naukowym lub popularnonaukowym;\n7) zaangażowanie uczniów w debaty, w dyskusje i w realizację projektów związanych z bieżącymi wyzwaniami.\nW trakcie realizacji podstawy programowej uczeń zdobywa wiedzę opartą na nauce. Towarzyszy temu rozwijanie sprawczości oraz kompetencji, wśród których silnie zaakcentowane są: rozwiązywanie problemów, krytyczne myślenie, kierowanie sobą i współpraca.\nNauczyciel zapewnia uczniom możliwość aktywnego wykorzystywania wiedzy do wyjaśniania zjawisk, do analizowania problemów oraz do kierowania się dowodami naukowymi w podejmowaniu decyzji dotyczących dbania o siebie oraz o środowisko przyrodnicze. Stąd bierze się konieczność tworzenia sytuacji edukacyjnych wymagających od ucznia argumentowania, uzasadniania, wnioskowania, interpretowania danych oraz refleksji nad przebiegiem własnego myślenia i uczenia się.\nKluczowe są dobór i powtarzalność metod badawczych, aby uczeń osiągnął biegłość w planowaniu i prowadzeniu obserwacji oraz eksperymentów, analizowaniu danych, formułowaniu i weryfikowaniu hipotez, interpretowaniu wyników oraz samodzielnym wyciąganiu wniosków. W realizacji naukowego podejścia niezbędne jest porównywanie cech, procesów i wyników, pomiary i ich dokumentowanie, interpretowanie wyników badań własnych i cudzych oraz ocena wiarygodności źródeł informacji.\nOrganizowanie indywidualnej i zespołowej pracy uczniów, uczenia się od siebie nawzajem i pracy nad osiąganiem synergii w działaniach zespołowych wspiera uzyskanie gotowości ucznia do podejmowania samodzielnych lub zespołowych prac badawczych.\nZróżnicowane potrzeby edukacyjne uczniów uwzględnia się przez wykorzystanie zadań o zróżnicowanym poziomie trudności, wybór formy pracy i prezentacji efektów oraz łączenie pracy indywidualnej i zespołowej, w tym wykorzystanie zajęć terenowych i edukacji w terenie.\nPrzeprowadzeniu obowiązkowych eksperymentów i doświadczeń edukacyjnych sprzyja łączenie zajęć w bloki, co ułatwia wykonanie przez uczniów zadań wymagających ciągłości i dłuższego czasu realizacji, szczególnie w zakresie rozszerzonym.\nDo osiągnięcia wymagań edukacyjnych rekomendowane są komputery z dostępem do internetu oraz zasoby cyfrowe do analizy danych i pracy ze źródłami.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Koncepcja kształcenia biologicznego opiera się na spiralnym i integrującym układzie treści. Zagadnienia nie są ujmowane jako odrębne, następujące po sobie bloki tematyczne, lecz przenikają się. Te same procesy i mechanizmy biologiczne są rozpatrywane z różnych perspektyw i na różnych poziomach organizacji życia, co pozwala uczniowi łączyć wiedzę dotyczącą m.in. fizjologii, metabolizmu, genetyki, ewolucji, ekologii i różnorodności biologicznej.\nW roku bazowym uczeń porządkuje wiedzę zdobytą w szkole podstawowej i rozwija rozumienie procesów ewolucyjnych, zależności ekologicznych oraz fizjologii człowieka. Jednocześnie kształtuje naukowy sposób myślenia, sprawczość oraz odpowiedzialność za zdrowie i za środowisko.\nW zakresie podstawowym te zagadnienia są rozwijane przez ich łączenie z treściami dotyczącymi fizjologii człowieka oraz przemian materii i energii. Uczeń dostrzega zależności między procesami biologicznymi, interpretuje zjawiska biologiczne, analizuje wyniki badań, wnioskuje i poszukuje praktycznych zastosowań wiedzy.\nDo zakresu rozszerzonego włączono treści z następujących obszarów: budowa komórki, biochemiczne podstawy życia, genetyka klasyczna, molekularna i populacyjna, interdyscyplinarne dziedziny nauki związane z biologią. Zagadnienia dotyczące różnorodności biologicznej, ewolucji, ekologii i edukacji klimatyczno-środowiskowej pogłębiono i osadzono w nowych kontekstach.\nUczeń realizujący zakres rozszerzony łączy wiedzę z różnych nauk przyrodniczych, odwołuje się do wyników badań i do dowodów naukowych w rozwiązywaniu problemów, przeprowadza własne badania i poddaje je ewaluacji oraz przygotowuje się do studiów wyższych. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku.",
+    "includesBasicScope": null,
+    "status": "projekt"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "wstep-do-rozumowan-matematycznych",
+  "subjectName": "Wstęp do rozumowań matematycznych",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-wstep-do-rozumowan-matematycznych",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wstep_do_rozumowan_matem.txt",
+    "pages": "1–3"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Rozumienie logicznej struktury stwierdzeń matematycznych",
+      "text": "Rozumienie logicznej struktury stwierdzeń matematycznych."
+    },
+    {
+      "code": "2",
+      "title": "Przeprowadzanie dowodów matematycznych, w tym wieloetapowych, z zastosowaniem różnych metod i technik dowodzenia",
+      "text": "Przeprowadzanie dowodów matematycznych, w tym wieloetapowych, z zastosowaniem różnych metod i technik dowodzenia."
+    },
+    {
+      "code": "3",
+      "title": "Identyfikowanie błędów w rozumowaniach",
+      "text": "Identyfikowanie błędów w rozumowaniach."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "W dziale II przewidziano wymagania do wyboru. Należy wybrać co najmniej dwa wymagania.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Wprowadzenie do dowodzenia twierdzeń",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "formułuje wypowiedzi zawierające zwroty „dla każdego”, „istnieje”, „i”, „lub”, „jeżeli..., to...” oraz ich zaprzeczenia;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "analizuje strukturę logiczną wybranych przykładów twierdzeń, w tym sformułowanych w postaci równoważności, odróżnia twierdzenie od twierdzenia do niego odwrotnego;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "na konkretnych przykładach analizuje metody dowodzenia, w tym dowód wprost, dowód nie wprost oraz dowód przez rozpatrywanie wszystkich możliwych przypadków;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "uzasadnia fałszywość danego stwierdzenia, podając odpowiedni kontrprzykład;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "analizuje przykłady typowych błędów w dowodzeniu twierdzeń."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Dowodzenie twierdzeń",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "planuje, przeprowadza i zapisuje dowody matematyczne, posługując się poprawnym językiem matematycznym."
+        },
+        {
+          "code": "II.G1",
+          "label": null,
+          "text": "Wymagania do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "II.G1.1",
+              "label": "1)",
+              "text": "stosuje w dowodzie matematycznym nierówności między średnimi;"
+            },
+            {
+              "code": "II.G1.2",
+              "label": "2)",
+              "text": "stosuje w dowodzie matematycznym zasadę indukcji matematycznej;"
+            },
+            {
+              "code": "II.G1.3",
+              "label": "3)",
+              "text": "stosuje w dowodzie matematycznym arytmetykę modularną;"
+            },
+            {
+              "code": "II.G1.4",
+              "label": "4)",
+              "text": "stosuje w dowodzie matematycznym zasadę szufladkową Dirichleta;"
+            },
+            {
+              "code": "II.G1.5",
+              "label": "5)",
+              "text": "stosuje w dowodzie matematycznym metodę niezmienników."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć ze wstępu do rozumowań matematycznych uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nUczeń w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "wyszukuje fragmenty tekstów lub materiałów filmowych zawierające zwroty „dla każdego”, „istnieje”, „i”, „lub”, „jeżeli..., to...” oraz argumentację przedstawianych stwierdzeń, analizuje logiczną budowę zdań oraz poprawność podawanej argumentacji, prezentuje rezultaty pracy w formie ustalonej z nauczycielem;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "analizuje wybrane w porozumieniu z nauczycielem znane twierdzenie matematyczne, zapoznaje się, w miarę możliwości, z jego historią oraz analizuje dowód lub różne dowody tego twierdzenia."
+        }
+      ]
+    }
+  ],
+  "conditions": "Analizowanie twierdzeń warto rozpocząć od przykładów znanych uczniom ze szkoły podstawowej. Należy zwrócić uwagę, że twierdzenia matematyczne w nauczaniu szkolnym występują pod różnymi nazwami oraz w różnych formach. Mogą być określane jako cechy, własności, wzory lub zależności. Dobrym wstępem do metody dowodu nie wprost jest rozwiązywanie łamigłówek typu sudoku, np. uczeń stwierdza, że w danym polu nie może być siódemki, bo gdyby było inaczej, to w innym kwadracie musiałyby być dwie. Uczeń poznaje w szczególności dowód nieskończoności zbioru liczb pierwszych.\nStosowanie nierówności między średnimi warto uzupełnić o interpretacje geometryczne, np. w trapezie lub półokręgu. W początkowej fazie nauczania zasady indukcji matematycznej ścisłe rozgraniczenie między założeniem indukcyjnym a krokiem indukcyjnym i precyzyjne określenie, czym jest krok indukcyjny, mogą być istotne. Arytmetykę modularną można rozpocząć od dodawania godzin na zegarze czy dni w tygodniu. Znajomość rachunków na resztach umożliwia uporządkowanie rozumowania i uproszczenie zapisu rozwiązania wielu standardowych zadań dotyczących podzielności. W nauczaniu metody niezmienników warto odwoływać się do przykładów z matematyki szkolnej, takich jak badanie parzystości liczb, reszt z dzielenia, sumy lub różnicy wybranych wielkości. Uczniowie mogą analizować, czy po wykonaniu określonych działań pewna własność pozostaje bez zmian, np. czy suma liczb zachowuje parzystość albo podzielność przez daną liczbę.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Wstęp do rozumowań matematycznych jest przedmiotem przeznaczonym do realizacji w klasie pierwszej liceum ogólnokształcącego, skierowanym do uczniów rozważających kontynuację nauki przedmiotów ścisłych i przyrodniczych, zwłaszcza matematyki, w zakresie rozszerzonym.\nPrzedmiot koncentruje się na pogłębianiu umiejętności: świadomego posługiwania się językiem matematyki, analizowania rozumowań oraz formułowania poprawnych uzasadnień. Wyposaża ucznia w aparat pojęciowy niezbędny do czytania, pogłębionego rozumienia i tworzenia wypowiedzi matematycznych. Obejmuje zarówno elementy nowe dla ucznia, jak i zagadnienia, z którymi uczeń miał już kontakt w szkole podstawowej, podejmowane teraz na nowym poziomie refleksji. Pozwala skupić uwagę na rozumieniu pojęć i zależności oraz na logicznej strukturze uzasadnień.\nPrzedmiot ma charakter eksploracyjny, problemowy i refleksyjny: punktem wyjścia jest problem, a nie algorytm, zaś przedmiotem pracy ucznia – uzasadnienie, a nie wyłącznie wynik. Umożliwia rozwijanie pogłębionych kompetencji matematycznych oraz kompetencji poznawczych. Nacisk kładzie na rozumienie i stosowanie matematyki oraz wyrażanie myśli matematycznej w sposób jasny i precyzyjny, przy czym celem nie jest opanowanie rozbudowanego aparatu symbolicznego, lecz umiejętność precyzyjnego myślenia i argumentowania. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

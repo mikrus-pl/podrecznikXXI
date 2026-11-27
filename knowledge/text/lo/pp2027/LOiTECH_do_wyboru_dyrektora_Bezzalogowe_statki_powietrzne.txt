@@ -1,0 +1,252 @@
+                                                                                  październik 2026
+
+
+
+
+Projekt podstawy programowej dla liceum ogólnokształcącego i technikum
+
+BEZZAŁOGOWE STATKI POWIETRZNE
+
+Istotą przedmiotu jest przygotowanie uczniów do świadomego, bezpiecznego,
+odpowiedzialnego i celowego korzystania z bezzałogowych statków powietrznych oraz
+danych pozyskiwanych z ich wykorzystaniem. Bezzałogowe statki powietrzne to przedmiot
+o charakterze interdyscyplinarnym, łączący elementy techniki, informatyki, geografii, fizyki,
+matematyki, kształcenia obronnego oraz edukacji obywatelskiej.
+
+Nauczanie przedmiotu opiera się na łączeniu wiedzy z działaniem praktycznym.
+Szczególne znaczenie mają zadania problemowe, obserwacje, symulacje, ćwiczenia
+terenowe i działania zespołowe prowadzące do wykonania operacji (przez jej
+zaplanowanie i wykonanie), analizę rezultatów i ocenę przebiegu pracy. Zajęcia rozwijają
+umiejętność obsługi nowoczesnych urządzeń bezzałogowych, a także krytyczne myślenie,
+rozwiązywanie problemów, współpracę, w tym efektywną komunikację. Stanowią
+fundament budujący sprawczość uczniów, w szczególności w zakresie nastawienia na
+rozwój oraz przekonania o własnej skuteczności. Uczniowie opanowują umiejętności
+zarówno pilota, jak i analityka bezzałogowego statku powietrznego (BSP).
+
+Ważnym wymiarem przedmiotu jest kształtowanie kultury bezpieczeństwa oraz postaw
+etycznych i prawnych, w tym poszanowania prywatności, ochrony danych, własności
+i dobra wspólnego.
+
+Opanowanie przez ucznia wymagań szczegółowych przedmiotu umożliwia wykorzystanie
+BSP w nauce wielu zawodów, w szczególności w branżach audiowizualnej, budowlanej,
+chemicznej i ochrony środowiska, elektroenergetycznej, leśnej, ochrony i bezpieczeństwa
+osób i mienia, ogrodniczej, rolno-hodowlanej, spedycyjno-logistycznej, teleinformatycznej
+oraz wszystkich transportowych.
+
+Uczniowie, po ukończeniu kształcenia, są przygotowani do egzaminów organizowanych
+przez Urząd Lotnictwa Cywilnego w celu uzyskania certyfikatu kompetencji pilota
+bezzałogowego statku powietrznego w kategorii otwartej.
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                             1/6
+ZAKRES PODSTAWOWY
+
+
+Cele kształcenia – wymagania ogólne
+
+1.    Przygotowanie do bezpiecznej i zgodnej z krajowymi i międzynarodowymi
+      regulacjami eksploatacji bezzałogowych statków powietrznych.
+
+2.    Przygotowanie do współpracy z innymi osobami i podmiotami, w tym
+      odpowiedzialnymi za zarządzanie przestrzenią powietrzną i bezpieczeństwo
+      wewnętrzne państwa.
+
+3.    Rozwijanie wiedzy na temat wykorzystania systemów bezzałogowych w różnych
+      obszarach działalności człowieka – zastosowanie cywilne, komercyjne, badawcze
+      i militarne.
+
+4.    Kształtowanie postawy etycznego i bezpiecznego eksploatowania bezzałogowych
+      statków powietrznych zwiększającego akceptację społeczną dla powszechnego
+      użytkowania bezzałogowych statków powietrznych.
+
+5.    Opanowanie umiejętności praktycznego, kontrolowanego przez pilota operowania
+      bezzałogowym statkiem powietrznym w zasięgu wzroku (VLOS).
+
+6.    Rozwijanie umiejętności zbierania i analizy danych przekazywanych przez BSP.
+
+7.    Rozwijanie wiedzy o możliwościach i ograniczeniach oraz zagrożeniach związanych
+      z rozwojem systemów bezzałogowych.
+
+
+Treści nauczania – wymagania szczegółowe dotyczące wiedzy
+i umiejętności
+
+
+I. Przygotowanie do operacji
+
+Pytanie wiodące: Jak przygotować operację z użyciem BSP?
+
+Uczeń:
+
+1)    klasyfikuje systemy bezzałogowe oraz charakteryzuje potencjał i zagrożenia w ich
+      cywilnym i militarnym użytkowaniu;
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            2/6
+2)    wyszukuje przepisy i procedury lotnicze, podmioty i organizacje lotnicze, a także
+      kategorie i rodzaje lotów;
+
+3)    wykonuje kolejne czynności z listy kontrolnej (checklisty), zmierzające do
+      bezpiecznego zgłoszenia i wykonania operacji;
+
+4)    omawia czynniki i warunki meteorologiczne mające wpływ na wykonywanie lotów;
+
+5)    rozróżnia obowiązki i zadania pilota, operatora, analityka danych.
+
+
+II. Wykonywanie operacji
+
+Pytanie wiodące: Jak wykonać operację z użyciem BSP?
+
+Uczeń:
+
+1)    wykonuje odprawę przed operacją (briefing), w tym definiuje cel i zakres operacji;
+
+2)    wyznacza, przygotowuje i zabezpiecza miejsce startu i lądowania BSP oraz miejsce
+      awaryjnego lądowania;
+
+3)    informuje służby ruchu lotniczego o zamiarze wykonywania lotów;
+
+4)    przygotowuje BSP do bezpiecznej eksploatacji w tym: sprawdza stan techniczny
+      BSP i poszczególnych podzespołów, aparatury sterującej, poziom naładowania
+      baterii, dokonuje kalibracji;
+
+5)    ustawia parametry lotu w tym: ograniczenia odległości, wysokości, prędkości, funkcje
+      trybów awaryjnych oraz sensorów dostosowane do celu i zakresu operacji;
+
+6)    pilotuje BSP w tym: prowadzi skuteczną obserwację, monitoruje parametry lotu,
+      zachowuje bezpieczne odległości, a w razie potrzeby korzysta z funkcji trybu
+      awaryjnego;
+
+7)    wspiera pilota w wykonaniu operacji w tym: analizuje dane z sensorów, prowadzi
+      obserwację BSP i przestrzeni powietrznej, a w razie konieczności ostrzega
+      o niebezpieczeństwie.
+
+
+III. Zakończenie operacji lub odtworzenie gotowości do operacji
+
+Pytanie wiodące: Jak przygotować BSP do ponownej operacji?
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            3/6
+Uczeń:
+
+1)    wykonuje kolejne czynności z listy kontrolnej (checklisty) zmierzające do zakończenia
+      operacji i odtworzenia gotowości BSP;
+
+2)    uczestniczy w odprawie po operacji w tym: omawia zaobserwowane zagrożenia,
+      identyfikuje problemy, wyciąga wnioski oraz formułuje spostrzeżenia, dzieli się nimi
+      z innymi członkami zespołu;
+
+3)    wypełnia formularz zgłoszenia zdarzenia lotniczego;
+
+4)    analizuje dane zebrane za pomocą BSP.
+
+
+Wymagania szczegółowe dotyczące doświadczeń edukacyjnych
+
+W ramach zajęć z bezzałogowych statków powietrznych uczeń zdobywa doświadczenia
+edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy
+przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne
+i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń w grupie:
+
+1.    planuje, wykonuje i ocenia operacje z wykorzystaniem bezzałogowych statków
+      powietrznych.
+
+
+Warunki i sposób realizacji
+
+Zajęcia z bezzałogowych statków powietrznych mają charakter praktyczny i kształtują
+umiejętności pracy w zespole pilot – analityk.
+
+Realizacja celów kształcenia wymaga odpowiedniego wyposażenia pracowni
+dydaktycznych. Uczniowie w trakcie zajęć korzystają z systemów bezzałogowych statków
+powietrznych.
+
+Szkoła jest zarejestrowanym operatorem systemu bezzałogowego statku powietrznego,
+prowadzi rejestr pilotów i BSP oraz posiada wewnętrzną instrukcję operacyjną zgodną
+z wymaganiami rozporządzenia wykonawczego Komisji (UE) 2019/947 z dnia 24 maja
+2019 r. w sprawie przepisów i procedur dotyczących eksploatacji bezzałogowych statków
+powietrznych.
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            4/6
+Szkoła posiada ubezpieczenie odpowiedzialności cywilnej operatora systemu
+bezzałogowego statku powietrznego.
+
+Nauczyciel prowadzący zajęcia posiada uprawnienia co najmniej STS-01. Zalecane jest
+posiadanie uprawnień do zadań z zakresu szkolenia praktycznego i oceny umiejętności
+praktycznych (INS).
+
+Pracownia powinna być wyposażona w:
+
+1)    co najmniej trzy BSP klasy C0–C4 adekwatne do rodzaju wykonywanych lotów
+      w kategorii otwartej, wraz z dodatkowymi aparaturami sterującymi (oznaczone
+      numerem operatora);
+
+2)    co najmniej trzy ekrany zewnętrzne o przekątnej co najmniej 10 cali, z wyjściem
+      i kablem HDMI do wyświetlania obrazu z BSP dla analityka danych;
+
+3)    papierowe mapy przestrzeni powietrznej;
+
+4)    bezprzewodowy dostęp do internetu;
+
+5)    drukarkę, projektor z wyjściem i kablem HDMI;
+
+6)    co najmniej trzy zestawy lądowisk – 5 pachołków do wyznaczania miejsca startu
+      i lądowania, mata;
+
+7)    kamizelki w jaskrawych barwach z napisem PILOT (jedna dla każdego ucznia)
+      i INSTRUKTOR;
+
+8)    środki gaśnicze i zabezpieczające dedykowane do pożarów baterii litowo-
+      polimerowych;
+
+9)    co najmniej trzy baterie do każdego BSP wraz z ładowarkami;
+
+10) kable typu USB, HDMI – w zależności od typów BSP oraz sprzętu komputerowego
+      posiadanego przez szkołę;
+
+11) walizki do transportu akcesoriów i osprzętu;
+
+12) bezpieczne torby (LiPo safe) do przechowywania baterii;
+
+13) bramki lub tor przeszkód dla BSP;
+
+14) oprogramowanie do tworzenia ortofotomap;
+
+15) karty microSD kompatybilne z BSP, z adapterami.
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            5/6
+Dodatkowo pracownia może być wyposażona w:
+
+1)    przenośne stacje ładowania i magazyny energii;
+
+2)    drony FPV z goglami;
+
+3)    moduły montowane do BSP rozszerzające ich funkcjonalność (np. mechanizmy
+      zrzutu, światła kierunkowe, reflektory, głośniki lub megafony).
+
+Przedmiot bezzałogowe statki powietrzne wspiera rozwój kompetencji przekrojowych
+i sprawczości uczniów przez umożliwienie im działania, podejmowania decyzji, współpracy
+w grupie oraz refleksji nad skutkami własnych wyborów. Metody pracy powinny
+kształtować samodzielność, współpracę w grupie, odpowiedzialność, inicjatywę
+i praktyczne wykorzystanie wiedzy. Przedmiot powinien być także skorelowany ze
+szkolnymi projektami edukacyjnymi o charakterze interdyscyplinarnym.
+
+
+
+
+Projekt wypracowany przez zespół ekspertów pracujących przy Instytucie Badań Edukacyjnych –
+Państwowym Instytucie Badawczym, realizującym na zlecenie MEN zadanie pn. „Wsparcie
+rozwoju edukacji”.                                                                            6/6
+

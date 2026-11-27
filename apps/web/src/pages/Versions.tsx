@@ -4,7 +4,7 @@ import { toRoman, type SchoolId } from "@podrecznik/shared";
 import { VersionStatusPill } from "../components/VersionStatusPill";
 import { useCatalog, useImplementation } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import { currentSchoolYear } from "../lib/labels";
+import { currentSchoolYear, versionYear } from "../lib/labels";
 import "./Learn.css";
 import "./Versions.css";
 
@@ -80,7 +80,7 @@ export function VersionsPage() {
         <div className="calc-result" style={{ "--v": colorFor(calcVersion) } as CSSProperties}>
           {calcVersion ? (
             <>
-              <span className="calc-big">{calcInfo?.shortName ?? calcVersion}</span>
+              <span className="calc-big">{versionYear(calcVersion)}</span>
               <span>
                 <strong>{calcInfo?.name ?? calcVersion}</strong>
                 <span className="muted">
@@ -157,7 +157,7 @@ export function VersionsPage() {
           {(catalog?.versions ?? []).map((v) => (
             <article key={v.versionId} className="vcard glass" style={{ "--v": colorFor(v.versionId) } as CSSProperties}>
               <div className="row" style={{ justifyContent: "space-between" }}>
-                <span className="vcard-year">{v.shortName}</span>
+                <span className="vcard-year">{versionYear(v.versionId)}</span>
                 <VersionStatusPill status={v.status} />
               </div>
               <h3>{v.name}</h3>

@@ -1,0 +1,171 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "edukacja-dla-bezpieczenstwa",
+  "subjectName": "Edukacja dla bezpieczeństwa",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-edukacja-dla-bezpieczenstwa",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Edukacja_dla_bezpieczenstwa.txt",
+    "pages": "1–4"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Przygotowanie do odpowiedzialnego działania w sytuacjach zagrożeń czasu pokoju, kryzysu i wojny",
+      "text": "Przygotowanie do odpowiedzialnego działania w sytuacjach zagrożeń czasu pokoju, kryzysu i wojny."
+    },
+    {
+      "code": "2",
+      "title": "Przygotowanie do współpracy z innymi osobami i podmiotami odpowiedzialnymi za bezpieczeństwo",
+      "text": "Przygotowanie do współpracy z innymi osobami i podmiotami odpowiedzialnymi za bezpieczeństwo."
+    },
+    {
+      "code": "3",
+      "title": "Rozwijanie umiejętności udzielania pierwszej pomocy",
+      "text": "Rozwijanie umiejętności udzielania pierwszej pomocy."
+    },
+    {
+      "code": "4",
+      "title": "Rozwijanie postaw proobronnych, czyli gotowości do działania na rzecz bezpieczeństwa państwa, w tym jego obrony",
+      "text": "Rozwijanie postaw proobronnych, czyli gotowości do działania na rzecz bezpieczeństwa państwa, w tym jego obrony."
+    },
+    {
+      "code": "5",
+      "title": "Opanowanie umiejętności bezpiecznego i etycznego posługiwania się bronią strzelecką",
+      "text": "Opanowanie umiejętności bezpiecznego i etycznego posługiwania się bronią strzelecką."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Ochrona ludności i obrona cywilna",
+      "intro": "Pytanie wiodące: Jak przygotować się do sytuacji zagrożeń oraz współpracować z innymi, aby skutecznie chronić życie i zdrowie?\nUczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "rozpoznaje wybrane zagrożenia oraz proponuje sposoby zapobiegania im i minimalizowania ich skutków;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "reaguje zgodnie z procedurami alarmowymi i ewakuacyjnymi, identyfikuje miejsca schronienia oraz stosuje się do komunikatów podmiotów odpowiedzialnych za bezpieczeństwo;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "proponuje elementy indywidualnego zestawu przetrwania na co najmniej 72 godziny oraz tworzy plan działania na wypadek wybranych zagrożeń;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "identyfikuje zagrożenia związane z wojną kognitywną oraz stosuje zasady odpowiedzialnego korzystania z mediów i innych kanałów komunikacji;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "identyfikuje podmioty odpowiedzialne za bezpieczeństwo w sytuacji wybranych zagrożeń oraz zasady współpracy z nimi, jest przygotowany do stosowania się do ich poleceń i współpracy z nimi;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "proponuje działania wzmacniające bezpieczeństwo własne i społeczności lokalnej w sytuacjach wybranych zagrożeń."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Pierwsza pomoc",
+      "intro": "Pytanie wiodące: Jak udzielać pierwszej pomocy?\nUczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "organizuje miejsce zdarzenia podczas udzielania pierwszej pomocy;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "postępuje z osobą nieprzytomną oddychającą i nieoddychającą, w tym wykonuje podstawowe czynności podtrzymujące życie z użyciem automatycznego defibrylatora zewnętrznego (AED) i bez jego użycia u dziecka i osoby dorosłej;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "udziela pierwszej pomocy w przypadku ran i krwotoków;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "udziela pierwszej pomocy w stanach nagłego zagrożenia życia i zdrowia, w tym w przypadku udaru mózgu i zawału serca;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "stabilizuje i zabezpiecza poszkodowanego w przypadku urazów w obrębie tułowia, szyi i głowy, a w razie konieczności ewakuuje poszkodowanego."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Obrona Ojczyzny",
+      "intro": "Pytanie wiodące: Jak wesprzeć zdolności obronne państwa i odporność społeczeństwa?\nUczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "opisuje prawa i obowiązki człowieka, w tym obywatela, podczas konfliktów zbrojnych oraz zasady zachowania się w sytuacjach zakładniczych;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "proponuje sposoby działania w sytuacjach zagrożeń związanych z użyciem broni konwencjonalnej, w tym bezzałogowych statków powietrznych oraz broni masowego rażenia;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "proponuje sposoby działania w sytuacji ograniczonego dostępu do infrastruktury, usług i zasobów niezbędnych do przetrwania, w tym wody, żywności, środków medycznych oraz źródeł energii;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "posługuje się indywidualną bronią strzelecką w sposób etyczny i z zachowaniem zasad bezpieczeństwa, w tym oddaje strzał z długiej broni palnej."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z przedmiotu edukacja dla bezpieczeństwa uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "uczestniczy w symulacji wybranego zagrożenia czasu pokoju, kryzysu i wojny, podejmując decyzje i działania zwiększające prawdopodobieństwo przetrwania oraz bezpieczeństwo własne i innych, z uwzględnieniem współpracy z podmiotami odpowiedzialnymi za bezpieczeństwo;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2.",
+          "text": "uczestniczy w symulacji wypadku w ruchu lądowym, udziela pierwszej pomocy i ćwiczy ewakuację poszkodowanych, ucząc się bezpiecznego postępowania w miejscu zdarzenia oraz współpracy i podziału ról w zespole ratunkowym;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3.",
+          "text": "uczestniczy w szkoleniu strzeleckim, oddając strzały z długiej broni palnej."
+        }
+      ]
+    }
+  ],
+  "conditions": "Zajęcia z edukacji dla bezpieczeństwa mają charakter praktyczny i powinny być realizowane z wykorzystaniem metod aktywizujących, opartych na ćwiczeniach praktycznych i symulacjach realistycznych sytuacji zagrożeń. Rozwijają poczucie odpowiedzialności za przetrwanie i bezpieczeństwo własne oraz społeczności lokalnej.\nRealizacja celów kształcenia wymaga dostępu do odpowiednio wyposażonych pracowni przedmiotowych i strzelnic. Uczniowie podczas zajęć powinni wykorzystywać sprzęt i pomoce dydaktyczne umożliwiające realizację ćwiczeń z zakresu ochrony ludności i obrony cywilnej, pierwszej pomocy oraz obronności, w szczególności: broń strzelecką, repliki broni ASG (Air Soft Gun), przekroje broni, bezzałogowe statki powietrzne, maski przeciwgazowe, środki ochrony indywidualnej, stazy taktyczne, nosze, fantomy, defibrylatory AED, zestawy do pozoracji ran i krwotoków, środki opatrunkowe, apteczki szkoleniowe, mapy i przyrządy orientacji terenowej, podręczne środki gaśnicze oraz inny sprzęt potrzebny do prowadzenia symulacji. Ważne jest stworzenie uczniom bezpiecznych warunków do aktywnego uczestnictwa w zajęciach zarówno w szkole, jak i poza jej budynkiem.\nWskazane jest, aby nauczyciel oraz uczniowie podejmowali współpracę z instytucjami ratowniczymi, służbami mundurowymi, organizacjami pozarządowymi oraz jednostkami samorządu terytorialnego, które działają na rzecz bezpieczeństwa i obronności. Edukacja dla bezpieczeństwa wspiera rozwój kompetencji przekrojowych i sprawczości uczniów przez umożliwienie im praktycznego działania, rozwiązywania problemów, podejmowania decyzji, krytycznej analizy informacji, współpracy z innymi oraz świadomego kierowania własnym działaniem. Metody pracy powinny promować samodzielność, odpowiedzialność, inicjatywę i praktyczne wykorzystanie wiedzy. Przedmiot powinien być także skorelowany z innymi działaniami szkoły w obszarze wychowania i profilaktyki oraz – tam, gdzie to możliwe – z projektami edukacyjnymi o charakterze interdyscyplinarnym i proobronnym.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Edukacja dla bezpieczeństwa kształtuje odporność społeczną przez budowanie wiedzy oraz rozwijanie u uczniów postaw i umiejętności niezbędnych do świadomego, odpowiedzialnego, sprawczego działania, w tym pomocy innym w sytuacjach zagrożeń czasu pokoju i wojny oraz do współdziałania z innymi osobami, a także współpracy z podmiotami odpowiedzialnymi za bezpieczeństwo.\nProces nauczania i uczenia się w ramach edukacji dla bezpieczeństwa w każdym z działów obejmuje dwa równoważne elementy: opanowanie wiedzy i umiejętności opisanych w wymaganiach szczegółowych oraz realizację doświadczeń edukacyjnych. Elementy te wzajemnie się uzupełniają, umożliwiając osiąganie celów kształcenia. Wsparciem tego procesu jest współpraca z instytucjami otoczenia szkoły oraz podmiotami odpowiedzialnymi za bezpieczeństwo.\nZajęcia z edukacji dla bezpieczeństwa są okazją do rozwijania kompetencji przekrojowych, w szczególności rozwiązywania problemów, krytycznego myślenia, współpracy, kierowania sobą oraz dbania o siebie i innych. Stanowią też ważny element rozwijania sprawczości uczniów, szczególnie przekonania o własnej skuteczności, samoregulacji oraz poczucia przynależności do wspólnoty. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}

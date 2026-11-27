@@ -42,5 +42,13 @@
   {"id": "edukacja-informatyczna", "name": "Edukacja informatyczna", "symbol": "Inf", "color": "#b9a3ff", "group": "wczesnoszkolne", "distribution": "spiral", "tagline": "Mały programista"},
   {"id": "edukacja-muzyczna", "name": "Edukacja muzyczna", "symbol": "Muz", "color": "#ff8ae6", "group": "wczesnoszkolne", "distribution": "spiral", "tagline": "Śpiewam i gram"},
   {"id": "edukacja-artystyczna", "name": "Edukacja artystyczna – plastyka i muzyka", "symbol": "Art", "color": "#ff8ad8", "group": "wczesnoszkolne", "distribution": "spiral", "tagline": "Rysuję, śpiewam, tworzę"},
-  {"id": "edukacja-techniczna-i-informatyczna", "name": "Edukacja techniczna i informatyczna", "symbol": "TiI", "color": "#a9b4ff", "group": "wczesnoszkolne", "distribution": "spiral", "tagline": "Buduję i programuję"}
+  {"id": "edukacja-techniczna-i-informatyczna", "name": "Edukacja techniczna i informatyczna", "symbol": "TiI", "color": "#a9b4ff", "group": "wczesnoszkolne", "distribution": "spiral", "tagline": "Buduję i programuję"},
+  {"id": "analiza-i-modelowanie-danych", "name": "Analiza i modelowanie danych", "symbol": "Ad", "color": "#7df9ff", "group": "scisle", "distribution": "sequential", "tagline": "Dane, które opowiadają historie"},
+  {"id": "astronomia", "name": "Astronomia", "symbol": "As", "color": "#9d8cff", "group": "przyrodnicze", "distribution": "sequential", "tagline": "Patrz w górę"},
+  {"id": "bezzalogowe-statki-powietrzne", "name": "Bezzałogowe statki powietrzne", "symbol": "Bs", "color": "#6fd3ff", "group": "techniczne", "distribution": "sequential", "tagline": "Drony od teorii do lotu"},
+  {"id": "matematyka-wyzsza", "name": "Matematyka wyższa", "symbol": "Mw", "color": "#e4ff7a", "group": "scisle", "distribution": "sequential", "tagline": "Granice, pochodne, dowody"},
+  {"id": "sztuki-wizualne", "name": "Sztuki wizualne", "symbol": "Sw", "color": "#ff96e6", "group": "artystyczne", "distribution": "spiral", "tagline": "Obraz jako język"},
+  {"id": "technologie-przelomowe", "name": "Technologie przełomowe", "symbol": "Tp", "color": "#8affc1", "group": "techniczne", "distribution": "sequential", "tagline": "Jutro, które już jest"},
+  {"id": "wiedza-o-mediach", "name": "Wiedza o mediach", "symbol": "Wm", "color": "#ffb38a", "group": "spoleczne", "distribution": "sequential", "tagline": "Czytaj media krytycznie"},
+  {"id": "wstep-do-rozumowan-matematycznych", "name": "Wstęp do rozumowań matematycznych", "symbol": "Dw", "color": "#d7ff5a", "group": "scisle", "distribution": "sequential", "tagline": "Logika i dowód"}
 ]

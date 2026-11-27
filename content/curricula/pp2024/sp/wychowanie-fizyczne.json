@@ -1,0 +1,993 @@
+{
+  "versionId": "pp2024",
+  "school": "sp",
+  "stage": "sp-4-8",
+  "subjectId": "wychowanie-fizyczne",
+  "subjectName": "Wychowanie fizyczne",
+  "level": null,
+  "variant": null,
+  "grades": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "description": "Wychowanie fizyczne pełni ważne funkcje edukacyjne, rozwojowe i zdrowotne: wspiera rozwój fizyczny, psychiczny, intelektualny i społeczny uczniów oraz kształtuje obyczaj aktywności fizycznej i troski o zdrowie w okresie całego życia, wspomaga efektywność procesu uczenia się oraz edukację zdrowotną uczniów.\nOczekiwania wobec współczesnego wychowania fizycznego wymagają nowych standardów przygotowania ucznia do całożyciowej aktywności fizycznej i troski o zdrowie. Wychowanie fizyczne to nie tylko przygotowanie sprawnościowe, ale przede wszystkim prozdrowotne. Pełni ono, oprócz swej funkcji doraźnej, również funkcję prospektywną (przygotowuje do dokonywania w życiu wyborów korzystnych dla zdrowia). W podstawie programowej w zakresie przedmiotu wychowanie fizycznewidoczna jest personalistyczna koncepcja wychowania oraz koncepcja sprawności fizycznej ukierunkowanej na zdrowie.\nWychowanie fizyczne dla uczniów klas IV–VIII szkół podstawowych jest realizowane w formie zajęć klasowo-lekcyjnych i zajęć do wyboru przez ucznia, w tym: zajęć sportowych, zajęć rekreacyjno-zdrowotnych, zajęć tanecznych lub aktywnej turystyki.\nZajęcia z wychowania fizycznego zarówno te realizowane w formie zajęć klasowo-lekcyjnych, jak i te prowadzone do wyboru przez ucznia, prowadzą nauczyciele wychowania fizycznego zatrudnieni w szkole. Zajęcia wychowania fizycznego mogą być realizowane w obiektach sportowych znajdujących się w otoczeniu szkoły (np. korzystanie z hal sportowych).\nWymagania szczegółowe podstawy programowej w zakresie przedmiotu wychowanie fizyczne odnoszą się do zajęć prowadzonych w systemie klasowo-lekcyjnym. W ramach zajęć do wyboru realizacja treści jest dowolna i powinna wykraczać poza podstawę programową w zakresie przedmiotu wychowanie fizyczne.",
+  "source": {
+    "sourceId": "sp-dzu-2024-996",
+    "act": "Dz.U. 2024 poz. 996 (zał. nr 1 – nowe brzmienie zał. nr 2 do rozp. MEN z 14.02.2017, Dz.U. 2017 poz. 356)",
+    "textPath": "knowledge/text/sp/pp2024/D20240996.txt",
+    "pages": "211–221"
+  },
+  "generalGoals": [
+    {
+      "code": "I",
+      "title": null,
+      "text": "Kształtowanie umiejętności rozpoznawania i oceny własnego rozwoju fizycznego oraz sprawności fizycznej."
+    },
+    {
+      "code": "II",
+      "title": null,
+      "text": "Zachęcanie do uczestnictwa w rekreacyjnych i sportowych formach aktywności fizycznej."
+    },
+    {
+      "code": "III",
+      "title": null,
+      "text": "Poznawanie i stosowanie zasad bezpieczeństwa podczas aktywności fizycznej."
+    },
+    {
+      "code": "IV",
+      "title": null,
+      "text": "Kształtowanie umiejętności rozumienia związku aktywności fizycznej ze zdrowiem oraz praktykowania zachowań prozdrowotnych."
+    },
+    {
+      "code": "V",
+      "title": null,
+      "text": "Kształtowanie umiejętności osobistych i społecznych sprzyjających całożyciowej aktywności fizycznej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "kl4.I",
+      "title": "Rozwój fizyczny i sprawność fizyczna.",
+      "grades": [
+        4
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.I.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.I.1.1",
+              "label": "1)",
+              "text": "rozpoznaje wybrane zdolności motoryczne człowieka;"
+            },
+            {
+              "code": "kl4.I.1.2",
+              "label": "2)",
+              "text": "rozróżnia pojęcie tętna spoczynkowego i powysiłkowego;"
+            },
+            {
+              "code": "kl4.I.1.3",
+              "label": "3)",
+              "text": "wymienia cechy prawidłowej postawy ciała."
+            }
+          ]
+        },
+        {
+          "code": "kl4.I.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.I.2.1",
+              "label": "1)",
+              "text": "dokonuje pomiarów wysokości i masy ciała oraz z pomocą nauczyciela interpretuje wyniki;"
+            },
+            {
+              "code": "kl4.I.2.2",
+              "label": "2)",
+              "text": "mierzy tętno przed i po wysiłku oraz z pomocą nauczyciela interpretuje wyniki;"
+            },
+            {
+              "code": "kl4.I.2.3",
+              "label": "3)",
+              "text": "wykonuje próbę siły mięśni brzucha oraz gibkości kręgosłupa;"
+            },
+            {
+              "code": "kl4.I.2.4",
+              "label": "4)",
+              "text": "demonstruje po jednym ćwiczeniu kształtującym wybrane zdolności motoryczne;"
+            },
+            {
+              "code": "kl4.I.2.5",
+              "label": "5)",
+              "text": "wykonuje ćwiczenia wspomagające utrzymywanie prawidłowej postawy ciała."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4.II",
+      "title": "Aktywność fizyczna.",
+      "grades": [
+        4
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.II.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.II.1.1",
+              "label": "1)",
+              "text": "opisuje sposób wykonywania poznawanych umiejętności ruchowych;"
+            },
+            {
+              "code": "kl4.II.1.2",
+              "label": "2)",
+              "text": "opisuje zasady wybranej regionalnej zabawy lub gry ruchowej;"
+            },
+            {
+              "code": "kl4.II.1.3",
+              "label": "3)",
+              "text": "rozróżnia pojęcia technika i taktyka;"
+            },
+            {
+              "code": "kl4.II.1.4",
+              "label": "4)",
+              "text": "wymienia miejsca, obiekty i urządzenia w najbliższej okolicy, które można wykorzystać do aktywności fizycznej;"
+            },
+            {
+              "code": "kl4.II.1.5",
+              "label": "5)",
+              "text": "wyjaśnia co symbolizują flaga i znicz olimpijski, rozróżnia pojęcia olimpiada i igrzyska olimpijskie."
+            }
+          ]
+        },
+        {
+          "code": "kl4.II.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.II.2.1",
+              "label": "1)",
+              "text": "wykonuje i stosuje w grze: kozłowanie piłki w miejscu i ruchu, prowadzenie piłki nogą, podanie piłki oburącz i jednorącz, rzut piłki do kosza z miejsca, rzut i strzał piłki do bramki z miejsca, odbicie piłki oburącz sposobem górnym;"
+            },
+            {
+              "code": "kl4.II.2.2",
+              "label": "2)",
+              "text": "uczestniczy w mini-grach;"
+            },
+            {
+              "code": "kl4.II.2.3",
+              "label": "3)",
+              "text": "organizuje w gronie rówieśników wybraną zabawę lub grę ruchową, stosując przepisy w formie uproszczonej;"
+            },
+            {
+              "code": "kl4.II.2.4",
+              "label": "4)",
+              "text": "uczestniczy w wybranej regionalnej zabawie lub grze ruchowej;"
+            },
+            {
+              "code": "kl4.II.2.5",
+              "label": "5)",
+              "text": "wykonuje przewrót w przód z różnych pozycji wyjściowych;"
+            },
+            {
+              "code": "kl4.II.2.6",
+              "label": "6)",
+              "text": "wykonuje dowolny układ gimnastyczny lub taneczny w oparciu o własną ekspresję ruchową;"
+            },
+            {
+              "code": "kl4.II.2.7",
+              "label": "7)",
+              "text": "wykonuje bieg krótki ze startu wysokiego;"
+            },
+            {
+              "code": "kl4.II.2.8",
+              "label": "8)",
+              "text": "wykonuje marszobiegi w terenie;"
+            },
+            {
+              "code": "kl4.II.2.9",
+              "label": "9)",
+              "text": "wykonuje rzut z miejsca i z krótkiego rozbiegu lekkim przyborem;"
+            },
+            {
+              "code": "kl4.II.2.10",
+              "label": "10)",
+              "text": "wykonuje skok w dal z miejsca i z krótkiego rozbiegu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4.III",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        4
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.III.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.III.1.1",
+              "label": "1)",
+              "text": "zna regulamin sali gimnastycznej i boiska sportowego;"
+            },
+            {
+              "code": "kl4.III.1.2",
+              "label": "2)",
+              "text": "opisuje zasady bezpiecznego poruszania się po boisku;"
+            },
+            {
+              "code": "kl4.III.1.3",
+              "label": "3)",
+              "text": "wymienia osoby, do których należy zwrócić się o pomoc w sytuacji zagrożenia zdrowia lub życia."
+            }
+          ]
+        },
+        {
+          "code": "kl4.III.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.III.2.1",
+              "label": "1)",
+              "text": "respektuje zasady bezpiecznego zachowania się podczas zajęć ruchowych;"
+            },
+            {
+              "code": "kl4.III.2.2",
+              "label": "2)",
+              "text": "wybiera bezpieczne miejsce do zabaw i gier ruchowych;"
+            },
+            {
+              "code": "kl4.III.2.3",
+              "label": "3)",
+              "text": "posługuje się przyborami sportowymi zgodnie z ich przeznaczeniem;"
+            },
+            {
+              "code": "kl4.III.2.4",
+              "label": "4)",
+              "text": "wykonuje elementy samoochrony przy upadku, zeskoku."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4.IV",
+      "title": "Edukacja zdrowotna.",
+      "grades": [
+        4
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl4.IV.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.IV.1.1",
+              "label": "1)",
+              "text": "opisuje jakie znaczenie ma aktywność fizyczna dla zdrowia;"
+            },
+            {
+              "code": "kl4.IV.1.2",
+              "label": "2)",
+              "text": "opisuje piramidę żywienia i aktywności fizycznej;"
+            },
+            {
+              "code": "kl4.IV.1.3",
+              "label": "3)",
+              "text": "opisuje zasady zdrowego odżywiania;"
+            },
+            {
+              "code": "kl4.IV.1.4",
+              "label": "4)",
+              "text": "opisuje zasady doboru stroju do warunków atmosferycznych w trakcie zajęć ruchowych."
+            }
+          ]
+        },
+        {
+          "code": "kl4.IV.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl4.IV.2.1",
+              "label": "1)",
+              "text": "przestrzega zasad higieny osobistej i czystości odzieży;"
+            },
+            {
+              "code": "kl4.IV.2.2",
+              "label": "2)",
+              "text": "przyjmuje prawidłową postawę ciała w różnych sytuacjach."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.I",
+      "title": "Rozwój fizyczny i sprawność fizyczna.",
+      "grades": [
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.I.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.I.1.1",
+              "label": "1)",
+              "text": "wymienia kryteria oceny wytrzymałości w odniesieniu do wybranej próby testowej (np. test Coopera);"
+            },
+            {
+              "code": "kl5-6.I.1.2",
+              "label": "2)",
+              "text": "wymienia kryteria oceny siły i gibkości w odniesieniu do wybranej próby testowej (np. siły mięśni brzucha, gibkości dolnego odcinka kręgosłupa);"
+            },
+            {
+              "code": "kl5-6.I.1.3",
+              "label": "3)",
+              "text": "wskazuje grupy mięśniowe odpowiedzialne za prawidłową postawę ciała."
+            }
+          ]
+        },
+        {
+          "code": "kl5-6.I.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.I.2.1",
+              "label": "1)",
+              "text": "wykonuje próby sprawnościowe pozwalające ocenić wytrzymałość tlenową, siłę i gibkość oraz z pomocą nauczyciela interpretuje uzyskane wyniki;"
+            },
+            {
+              "code": "kl5-6.I.2.2",
+              "label": "2)",
+              "text": "demonstruje ćwiczenia wzmacniające mięśnie posturalne i ćwiczenia gibkościowe, indywidualne i z partnerem;"
+            },
+            {
+              "code": "kl5-6.I.2.3",
+              "label": "3)",
+              "text": "demonstruje ćwiczenia rozwijające zdolności koordynacyjne wykonywane indywidualnie i z partnerem."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.II",
+      "title": "Aktywność fizyczna.",
+      "grades": [
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.II.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.II.1.1",
+              "label": "1)",
+              "text": "wymienia podstawowe przepisy wybranych sportowych i rekreacyjnych gier zespołowych;"
+            },
+            {
+              "code": "kl5-6.II.1.2",
+              "label": "2)",
+              "text": "opisuje zasady wybranej gry rekreacyjnej pochodzącej z innego kraju europejskiego;"
+            },
+            {
+              "code": "kl5-6.II.1.3",
+              "label": "3)",
+              "text": "opisuje podstawowe zasady taktyki obrony i ataku w wybranych grach zespołowych;"
+            },
+            {
+              "code": "kl5-6.II.1.4",
+              "label": "4)",
+              "text": "wymienia rekomendacje aktywności fizycznej dla swojego wieku (np. Światowej Organizacji Zdrowia lub Unii Europejskiej);"
+            },
+            {
+              "code": "kl5-6.II.1.5",
+              "label": "5)",
+              "text": "definiuje pojęcie rozgrzewki i opisuje jej zasady;"
+            },
+            {
+              "code": "kl5-6.II.1.6",
+              "label": "6)",
+              "text": "rozumie i opisuje ideę starożytnego i nowożytnego ruchu olimpijskiego."
+            }
+          ]
+        },
+        {
+          "code": "kl5-6.II.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.II.2.1",
+              "label": "1)",
+              "text": "wykonuje i stosuje w grze: kozłowanie piłki w ruchu ze zmianą tempa i kierunku, prowadzenie piłki nogą ze zmianą tempa i kierunku, podanie piłki oburącz i jednorącz w ruchu, rzut piłki do kosza z biegu po kozłowaniu (dwutakt), rzut i strzał piłki do bramki w ruchu, odbicie piłki oburącz sposobem górnym i dolnym, rozegranie „na trzy”, zagrywkę ze zmniejszonej odległości, rzut i chwyt ringo;"
+            },
+            {
+              "code": "kl5-6.II.2.2",
+              "label": "2)",
+              "text": "uczestniczy w mini-grach oraz grach szkolnych i uproszczonych;"
+            },
+            {
+              "code": "kl5-6.II.2.3",
+              "label": "3)",
+              "text": "uczestniczy w grze rekreacyjnej pochodzącej z innego kraju europejskiego;"
+            },
+            {
+              "code": "kl5-6.II.2.4",
+              "label": "4)",
+              "text": "organizuje w gronie rówieśników wybraną grę sportową lub rekreacyjną;"
+            },
+            {
+              "code": "kl5-6.II.2.5",
+              "label": "5)",
+              "text": "wykonuje przewrót w przód z marszu oraz przewrót w tył z przysiadu;"
+            },
+            {
+              "code": "kl5-6.II.2.6",
+              "label": "6)",
+              "text": "wykonuje wybrane inne ćwiczenie zwinnościowo-akrobatyczne (np. stanie na rękach lub na głowie z asekuracją, przerzut bokiem);"
+            },
+            {
+              "code": "kl5-6.II.2.7",
+              "label": "7)",
+              "text": "wykonuje układ ćwiczeń zwinnościowo-akrobatycznych z przyborem lub bez;"
+            },
+            {
+              "code": "kl5-6.II.2.8",
+              "label": "8)",
+              "text": "wykonuje dowolny skok przez przyrząd z asekuracją;"
+            },
+            {
+              "code": "kl5-6.II.2.9",
+              "label": "9)",
+              "text": "wykonuje proste kroki i figury tańców regionalnych i nowoczesnych;"
+            },
+            {
+              "code": "kl5-6.II.2.10",
+              "label": "10)",
+              "text": "wybiera i pokonuje trasę biegu terenowego;"
+            },
+            {
+              "code": "kl5-6.II.2.11",
+              "label": "11)",
+              "text": "wykonuje bieg krótki ze startu niskiego;"
+            },
+            {
+              "code": "kl5-6.II.2.12",
+              "label": "12)",
+              "text": "wykonuje rzut małą piłką z rozbiegu;"
+            },
+            {
+              "code": "kl5-6.II.2.13",
+              "label": "13)",
+              "text": "wykonuje skok w dal po rozbiegu oraz skoki przez przeszkody;"
+            },
+            {
+              "code": "kl5-6.II.2.14",
+              "label": "14)",
+              "text": "przeprowadza fragment rozgrzewki."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.III",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.III.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.III.1.1",
+              "label": "1)",
+              "text": "wyjaśnia, dlaczego należy przestrzegać ustalonych reguł w trakcie rywalizacji sportowej;"
+            },
+            {
+              "code": "kl5-6.III.1.2",
+              "label": "2)",
+              "text": "omawia sposoby postępowania w sytuacji zagrożenia zdrowia lub życia;"
+            },
+            {
+              "code": "kl5-6.III.1.3",
+              "label": "3)",
+              "text": "wymienia zasady bezpiecznego korzystania ze sprzętu sportowego;"
+            },
+            {
+              "code": "kl5-6.III.1.4",
+              "label": "4)",
+              "text": "omawia zasady bezpiecznego zachowania się nad wodą i w górach w różnych porach roku."
+            }
+          ]
+        },
+        {
+          "code": "kl5-6.III.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.III.2.1",
+              "label": "1)",
+              "text": "stosuje zasady asekuracji podczas zajęć ruchowych;"
+            },
+            {
+              "code": "kl5-6.III.2.2",
+              "label": "2)",
+              "text": "korzysta bezpiecznie ze sprzętu i urządzeń sportowych;"
+            },
+            {
+              "code": "kl5-6.III.2.3",
+              "label": "3)",
+              "text": "wykonuje elementy samoobrony (np. zasłona, unik, pad)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl5-6.IV",
+      "title": "Edukacja zdrowotna.",
+      "grades": [
+        5,
+        6
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl5-6.IV.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.IV.1.1",
+              "label": "1)",
+              "text": "wyjaśnia pojęcie zdrowia;"
+            },
+            {
+              "code": "kl5-6.IV.1.2",
+              "label": "2)",
+              "text": "opisuje pozytywne mierniki zdrowia;"
+            },
+            {
+              "code": "kl5-6.IV.1.3",
+              "label": "3)",
+              "text": "wymienia zasady i metody hartowania organizmu;"
+            },
+            {
+              "code": "kl5-6.IV.1.4",
+              "label": "4)",
+              "text": "omawia sposoby ochrony przed nadmiernym nasłonecznieniem i niską temperaturą;"
+            },
+            {
+              "code": "kl5-6.IV.1.5",
+              "label": "5)",
+              "text": "omawia zasady aktywnego wypoczynku zgodne z rekomendacjami aktywności fizycznej dla swojego wieku (np. WHO lub UE)."
+            }
+          ]
+        },
+        {
+          "code": "kl5-6.IV.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl5-6.IV.2.1",
+              "label": "1)",
+              "text": "wykonuje ćwiczenia kształtujące nawyk prawidłowej postawy ciała w postawie stojącej, siedzącej i leżeniu oraz w czasie wykonywania różnych codziennych czynności;"
+            },
+            {
+              "code": "kl5-6.IV.2.2",
+              "label": "2)",
+              "text": "wykonuje ćwiczenia oddechowe i inne o charakterze relaksacyjnym;"
+            },
+            {
+              "code": "kl5-6.IV.2.3",
+              "label": "3)",
+              "text": "podejmuje aktywność fizyczną w różnych warunkach atmosferycznych."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.I",
+      "title": "Rozwój fizyczny i sprawność fizyczna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.I.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.I.1.1",
+              "label": "1)",
+              "text": "wyjaśnia, jakie zmiany zachodzą w budowie ciała i sprawności fizycznej w okresie dojrzewania płciowego;"
+            },
+            {
+              "code": "kl7-8.I.1.2",
+              "label": "2)",
+              "text": "wymienia testy i narzędzia do pomiaru sprawności fizycznej;"
+            },
+            {
+              "code": "kl7-8.I.1.3",
+              "label": "3)",
+              "text": "wskazuje zastosowanie siatek centylowych w ocenie własnego rozwoju fizycznego."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.I.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.I.2.1",
+              "label": "1)",
+              "text": "dokonuje pomiarów wysokości i masy ciała oraz samodzielnie interpretuje wyniki;"
+            },
+            {
+              "code": "kl7-8.I.2.2",
+              "label": "2)",
+              "text": "wykonuje wybrane próby kondycyjnych i koordynacyjnych zdolności motorycznych;"
+            },
+            {
+              "code": "kl7-8.I.2.3",
+              "label": "3)",
+              "text": "ocenia i interpretuje poziom własnej sprawności fizycznej;"
+            },
+            {
+              "code": "kl7-8.I.2.4",
+              "label": "4)",
+              "text": "demonstruje zestaw ćwiczeń kształtujących wybrane zdolności motoryczne;"
+            },
+            {
+              "code": "kl7-8.I.2.5",
+              "label": "5)",
+              "text": "demonstruje zestaw ćwiczeń kształtujących prawidłową postawę ciała."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.II",
+      "title": "Aktywność fizyczna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.II.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.1.1",
+              "label": "1)",
+              "text": "omawia zmiany zachodzące w organizmie podczas wysiłku fizycznego;"
+            },
+            {
+              "code": "kl7-8.II.1.2",
+              "label": "2)",
+              "text": "wskazuje korzyści wynikające z aktywności fizycznej w terenie;"
+            },
+            {
+              "code": "kl7-8.II.1.3",
+              "label": "3)",
+              "text": "wskazuje możliwości wykorzystania nowoczesnych technologii do oceny dziennej aktywności fizycznej;"
+            },
+            {
+              "code": "kl7-8.II.1.4",
+              "label": "4)",
+              "text": "charakteryzuje nowoczesne formy aktywności fizycznej (np. pilates, zumba, nordic walking);"
+            },
+            {
+              "code": "kl7-8.II.1.5",
+              "label": "5)",
+              "text": "opisuje zasady wybranej formy aktywności fizycznej spoza Europy;"
+            },
+            {
+              "code": "kl7-8.II.1.6",
+              "label": "6)",
+              "text": "wyjaśnia ideę olimpijską, paraolimpijską i olimpiad specjalnych."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.II.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.II.2.1",
+              "label": "1)",
+              "text": "wykonuje i stosuje w grze techniczne i taktyczne elementy gier: w koszykówce, piłce ręcznej i piłce nożnej: zwody, obronę „każdy swego”, w siatkówce: wystawienie, zbicie i odbiór piłki; ustawia się prawidłowo na boisku w ataku i obronie;"
+            },
+            {
+              "code": "kl7-8.II.2.2",
+              "label": "2)",
+              "text": "uczestniczy w grach szkolnych i uproszczonych jako zawodnik i jako sędzia;"
+            },
+            {
+              "code": "kl7-8.II.2.3",
+              "label": "3)",
+              "text": "planuje szkolne rozgrywki sportowe według systemu pucharowego i „każdy z każdym”;"
+            },
+            {
+              "code": "kl7-8.II.2.4",
+              "label": "4)",
+              "text": "uczestniczy w wybranej formie aktywności fizycznej spoza Europy;"
+            },
+            {
+              "code": "kl7-8.II.2.5",
+              "label": "5)",
+              "text": "wykonuje wybrane ćwiczenie zwinnościowo-akrobatyczne (np. stanie na rękach lub na głowie z asekuracją, przerzut bokiem, piramida dwójkowa lub trójkowa);"
+            },
+            {
+              "code": "kl7-8.II.2.6",
+              "label": "6)",
+              "text": "planuje i wykonuje dowolny układ gimnastyczny;"
+            },
+            {
+              "code": "kl7-8.II.2.7",
+              "label": "7)",
+              "text": "opracowuje i wykonuje indywidualnie, w parze lub w zespole dowolny układ tańca z wykorzystaniem elementów nowoczesnych form aktywności fizycznej;"
+            },
+            {
+              "code": "kl7-8.II.2.8",
+              "label": "8)",
+              "text": "wybiera i pokonuje trasę biegu terenowego z elementami orientacji w terenie;"
+            },
+            {
+              "code": "kl7-8.II.2.9",
+              "label": "9)",
+              "text": "wykonuje przekazanie pałeczki w biegu sztafetowym;"
+            },
+            {
+              "code": "kl7-8.II.2.10",
+              "label": "10)",
+              "text": "wykonuje skok w dal po rozbiegu z odbicia ze strefy lub belki oraz skoki przez przeszkody techniką naturalną;"
+            },
+            {
+              "code": "kl7-8.II.2.11",
+              "label": "11)",
+              "text": "diagnozuje własną, dzienną aktywność fizyczną, wykorzystując nowoczesne technologie (np. urządzenia monitorujące, aplikacje internetowe);"
+            },
+            {
+              "code": "kl7-8.II.2.12",
+              "label": "12)",
+              "text": "przeprowadza rozgrzewkę w zależności od rodzaju aktywności."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.III",
+      "title": "Bezpieczeństwo w aktywności fizycznej.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.III.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.III.1.1",
+              "label": "1)",
+              "text": "wymienia najczęstsze przyczyny oraz okoliczności wypadków i urazów w czasie zajęć ruchowych, omawia sposoby zapobiegania im;"
+            },
+            {
+              "code": "kl7-8.III.1.2",
+              "label": "2)",
+              "text": "wskazuje zagrożenia związane z uprawianiem niektórych dyscyplin sportu."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.III.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.III.2.1",
+              "label": "1)",
+              "text": "stosuje zasady samoasekuracji i asekuracji;"
+            },
+            {
+              "code": "kl7-8.III.2.2",
+              "label": "2)",
+              "text": "potrafi zachować się w sytuacji wypadków i urazów w czasie zajęć ruchowych."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl7-8.IV",
+      "title": "Edukacja zdrowotna.",
+      "grades": [
+        7,
+        8
+      ],
+      "intro": null,
+      "items": [
+        {
+          "code": "kl7-8.IV.1",
+          "label": "1.",
+          "text": "W zakresie wiedzy. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.IV.1.1",
+              "label": "1)",
+              "text": "wymienia czynniki, które wpływają pozytywnie i negatywnie na zdrowie i samopoczucie oraz wskazuje te, na które może mieć wpływ;"
+            },
+            {
+              "code": "kl7-8.IV.1.2",
+              "label": "2)",
+              "text": "omawia sposoby redukowania nadmiernego stresu i radzenia sobie z nim w sposób konstruktywny;"
+            },
+            {
+              "code": "kl7-8.IV.1.3",
+              "label": "3)",
+              "text": "omawia konsekwencje zdrowotne stosowania używek i substancji psychoaktywnych w odniesieniu do podejmowania aktywności fizycznej;"
+            },
+            {
+              "code": "kl7-8.IV.1.4",
+              "label": "4)",
+              "text": "wymienia przyczyny i skutki otyłości oraz nieuzasadnionego odchudzania się i używania sterydów w celu zwiększenia masy mięśni;"
+            },
+            {
+              "code": "kl7-8.IV.1.5",
+              "label": "5)",
+              "text": "wyjaśnia wymogi higieny wynikające ze zmian zachodzących w organizmie w okresie dojrzewania."
+            }
+          ]
+        },
+        {
+          "code": "kl7-8.IV.2",
+          "label": "2.",
+          "text": "W zakresie umiejętności. Uczeń:",
+          "items": [
+            {
+              "code": "kl7-8.IV.2.1",
+              "label": "1)",
+              "text": "opracowuje rozkład dnia, uwzględniając proporcje między pracą a wypoczynkiem, wysiłkiem umysłowym a fizycznym rozumiejąc rolę wypoczynku w efektywnym wykonywaniu pracy zawodowej;"
+            },
+            {
+              "code": "kl7-8.IV.2.2",
+              "label": "2)",
+              "text": "dobiera rodzaj ćwiczeń relaksacyjnych do własnych potrzeb;"
+            },
+            {
+              "code": "kl7-8.IV.2.3",
+              "label": "3)",
+              "text": "demonstruje ergonomiczne podnoszenie i przenoszenie przedmiotów o różnej wielkości i różnym ciężarze."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "kl4-8",
+      "title": "Klasy IV–VIII",
+      "grades": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "intro": "Kompetencje społeczne. Uczeń:",
+      "items": [
+        {
+          "code": "kl4-8.1",
+          "label": "1)",
+          "text": "uczestniczy w sportowych rozgrywkach klasowych w roli zawodnika, stosując zasady „czystej gry”: szacunku dla rywala, respektowania przepisów gry, podporządkowania się decyzjom sędziego, potrafi właściwie zachować się w sytuacji zwycięstwa i porażki, podziękować za wspólną grę;"
+        },
+        {
+          "code": "kl4-8.2",
+          "label": "2)",
+          "text": "pełni rolę organizatora, sędziego i kibica w ramach szkolnych zawodów sportowych;"
+        },
+        {
+          "code": "kl4-8.3",
+          "label": "3)",
+          "text": "wyjaśnia zasady kulturalnego kibicowania;"
+        },
+        {
+          "code": "kl4-8.4",
+          "label": "4)",
+          "text": "wyjaśnia, jak należy zachować się w sytuacjach związanych z aktywnością taneczną;"
+        },
+        {
+          "code": "kl4-8.5",
+          "label": "5)",
+          "text": "omawia znaczenie dobrych relacji z innymi ludźmi, w tym z rodzicami oraz rówieśnikami tej samej i odmiennej płci;"
+        },
+        {
+          "code": "kl4-8.6",
+          "label": "6)",
+          "text": "identyfikuje swoje mocne strony, budując poczucie własnej wartości, planuje sposoby rozwoju oraz ma świadomość słabych stron, nad którymi należy pracować;"
+        },
+        {
+          "code": "kl4-8.7",
+          "label": "7)",
+          "text": "wykazuje umiejętność adekwatnej samooceny swoich możliwości psychofizycznych;"
+        },
+        {
+          "code": "kl4-8.8",
+          "label": "8)",
+          "text": "wykazuje kreatywność w poszukiwaniu rozwiązań sytuacji problemowych;"
+        },
+        {
+          "code": "kl4-8.9",
+          "label": "9)",
+          "text": "współpracuje w grupie szanując poglądy i wysiłki innych ludzi, wykazując asertywność i empatię;"
+        },
+        {
+          "code": "kl4-8.10",
+          "label": "10)",
+          "text": "motywuje innych do udziału w aktywności fizycznej, ze szczególnym uwzględnieniem osób o niższej sprawności fizycznej i specjalnych potrzebach edukacyjnych (np. osoby niepełnosprawne, osoby starsze)."
+        }
+      ]
+    }
+  ],
+  "conditions": "Szkoła zapewnia warunki realizacji określonych w podstawie programowej w zakresie przedmiotu wychowanie fizyczne wymagań szczegółowych, które należy traktować jako wskaźniki rozwoju dyspozycji osobowych niezbędnych do realizacji celów kształcenia na danym etapie edukacyjnym.\nW podstawie programowej w zakresie przedmiotu wychowanie fizyczne wymagania szczegółowe odnoszą się do zajęć prowadzonych w następujących blokach tematycznych.\n1. Rozwój fizyczny i sprawność fizyczna.\nW tym bloku tematycznym zawarto treści związane z diagnozowaniem i interpretowaniem rozwoju fizycznego i sprawności fizycznej. Testy sprawnościowe, o których mowa w art. 28 ust. 2a ustawy z dnia 14 grudnia 2016 r. – Prawo oświatowe (Dz. U. z 2024 r. poz. 737 i 854), są przeprowadzane w okresie od lutego do kwietnia w każdej klasie. Testy sprawnościowe obejmują:\n1) bieg wahadłowy 10 razy po 5 metrów – służący pomiarowi zdolności szybkościowo-siłowo-koordynacyjnych;\n2) 20-metrowy wytrzymałościowy bieg wahadłowy wykonywany według Europejskiego Testu Sprawności Fizycznej – Eurofit, opracowanego przez Radę Europy – służący pomiarowi zdolności wytrzymałościowych w biegu;\n3) podpór leżąc przodem na przedramionach (deska) – służący pomiarowi zdolności siłowo-wytrzymałościowych całego ciała;\n4) skok w dal z miejsca – służący pomiarowi skoczności i siły.\nZwraca się uwagę na rozróżnienie pojęć diagnozowanie i ocenianie. Pomiary sprawności fizycznej nie mogą być kryterium oceny z przedmiotu wychowanie fizyczne, lecz powinny być wykorzystywane do wskazania mocnych i słabych stron sprawności fizycznej ucznia w celu planowania dalszego jej rozwoju.\n2. Aktywność fizyczna.\nW tym bloku tematycznym zawarto treści dotyczące indywidualnych i zespołowych form rekreacyjno-sportowych. Układ treści uwzględnia zasadę stopniowania trudności i rozwój psychofizyczny ucznia. Treści obszaru wzbogacono o nowoczesne formy ruchu, aktywności fizyczne z innych krajów europejskich oraz wykorzystanie nowoczesnych technologii w celu monitorowania i planowania aktywności fizycznej.\n3. Bezpieczeństwo w aktywności fizycznej.\nW tym bloku tematycznym zawarto treści dotyczące organizacji bezpiecznego miejsca ćwiczeń, doboru i wykorzystania sprzętu sportowego począwszy od bezpiecznych działań związanych z własną osobą, przez wspólne formy działania do świadomości odpowiedzialności za zdrowie innych.\n4. Edukacja zdrowotna.\nW tym bloku tematycznym zawarto treści dotyczące zdrowia i jego diagnozowania w kontekście przeciwdziałania chorobom cywilizacyjnym. Łączenie treści z tego bloku z wdrażaniem kompetencji społecznych sprzyja rozwijaniu poczucia odpowiedzialności za zdrowie własne i innych ludzi, wzmacnianiu poczucia własnej wartości i wiary w swoje możliwości. Treści w tym bloku wzmacniają znaczenie aktywnego i zdrowego trybu życia w celu jak najdłuższego zachowania sprawności i zdrowia.\n5. Kompetencje społeczne.\nW tym bloku tematycznym zawarto treści dotyczące rozwijania w toku uczenia się zdolności kształtowania własnego rozwoju oraz autonomicznego i odpowiedzialnego uczestniczenia w życiu społecznym, z uwzględnieniem etycznego kontekstu własnego postępowania. Wychowanie fizyczne powinno być prowadzone w sali sportowej, w specjalnie przygotowanym pomieszczeniu zastępczym bądź na boisku szkolnym. Szczególnie istotne są zajęcia ruchowe na zewnątrz budynku szkolnego, w środowisku naturalnym, również w okresie jesienno-zimowym. Szkoła w miarę możliwości powinna zapewnić urządzenia i sprzęt sportowy niezbędny do zdobycia przez uczniów umiejętności i wiadomości oraz kompetencji społecznych określonych w podstawie programowej w zakresie przedmiotu wychowanie fizyczne.\nRealizacja podstawy programowej z przedmiotu wychowanie fizyczne w bloku tematycznym edukacja zdrowotna powinna być dostosowana do potrzeb uczniów (po przeprowadzeniu diagnozy tych potrzeb) oraz do możliwości organizacyjnych szkoły. Warunkiem skuteczności realizacji tego bloku jest integrowanie treści z innymi przedmiotami, w tym np. biologią, wychowaniem do życia w rodzinie, wiedzą o społeczeństwie, edukacją dla bezpieczeństwa. Wymaga to współdziałania nauczycieli różnych przedmiotów, współpracy z pielęgniarką albo higienistką szkolną oraz z rodzicami. Niezbędne jest także skoordynowanie tych zajęć z programami edukacyjnymi dotyczącymi zdrowia i profilaktyki zachowań ryzykownych lub chorób, oferowanymi szkołom przez różne podmioty.\nDo realizacji treści nauczania przedmiotu wychowanie fizyczne, należy włączać uczniów czasowo lub częściowo zwolnionych z ćwiczeń fizycznych. Dotyczy to kompetencji z zakresu wiedzy w każdym bloku tematycznym oraz wybranych kompetencji z zakresu umiejętności ze szczególnym uwzględnieniem bloku edukacja zdrowotna.\nW trosce o prawidłowy rozwój ucznia nie należy zapominać o działaniach szkoły wspomagających korygowanie i kompensowanie występujących u dzieci wad postawy.",
+  "extraction": {
+    "method": "pdftotext -layout + scripts/knowledge/sp/pplib.py + build_sp.py (parser v1)",
+    "confidence": "high",
+    "notes": "149 wymagań szczegółowych (łącznie z podpunktami), 5 celów ogólnych."
+  }
+}

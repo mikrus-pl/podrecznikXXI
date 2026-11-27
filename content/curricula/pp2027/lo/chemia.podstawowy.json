@@ -1,0 +1,436 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "chemia",
+  "subjectName": "Chemia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    1,
+    2,
+    3
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-chemia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Chemia.txt",
+    "pages": "2–10"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Operowanie wiedzą i terminologią chemiczną, wykorzystywanie metod, narzędzi i technik nauk przyrodniczych",
+      "text": "Operowanie wiedzą i terminologią chemiczną, wykorzystywanie metod, narzędzi i technik nauk przyrodniczych."
+    },
+    {
+      "code": "2",
+      "title": "Rozwijanie wiedzy chemicznej na podstawie dociekania naukowego przez zadawanie pytań, stawianie hipotez, prowadzenie obserwacji, doświadczeń i eksperymentów, analizę problemów jakościowych i ilościowych oraz wnioskowanie",
+      "text": "Rozwijanie wiedzy chemicznej na podstawie dociekania naukowego przez zadawanie pytań, stawianie hipotez, prowadzenie obserwacji, doświadczeń i eksperymentów, analizę problemów jakościowych i ilościowych oraz wnioskowanie."
+    },
+    {
+      "code": "3",
+      "title": "Posługiwanie się sprzętem laboratoryjnym i odczynnikami chemicznymi, przeprowadzanie oraz dokumentowanie doświadczeń i eksperymentów chemicznych, zgodnie z zasadami bezpieczeństwa i higieny pracy",
+      "text": "Posługiwanie się sprzętem laboratoryjnym i odczynnikami chemicznymi, przeprowadzanie oraz dokumentowanie doświadczeń i eksperymentów chemicznych, zgodnie z zasadami bezpieczeństwa i higieny pracy."
+    },
+    {
+      "code": "4",
+      "title": "Pozyskiwanie, przetwarzanie, krytyczna ocena wiarygodności i prezentowanie informacji, ze zwróceniem uwagi na błędy poznawcze, manipulacje i uprzedzenia, rozwijanie świadomości osiągnięć i ograniczeń nauki",
+      "text": "Pozyskiwanie, przetwarzanie, krytyczna ocena wiarygodności i prezentowanie informacji, ze zwróceniem uwagi na błędy poznawcze, manipulacje i uprzedzenia, rozwijanie świadomości osiągnięć i ograniczeń nauki."
+    },
+    {
+      "code": "5",
+      "title": "Kształtowanie własnego wpływu na środowisko przyrodnicze, rozumienie roli chemii w przemyśle, medycynie i życiu codziennym",
+      "text": "Kształtowanie własnego wpływu na środowisko przyrodnicze, rozumienie roli chemii w przemyśle, medycynie i życiu codziennym."
+    },
+    {
+      "code": "6",
+      "title": "Rozwijanie ciekawości poznawczej i zainteresowań naukami przyrodniczymi, rozumienie relacji między dyscyplinami naukowymi",
+      "text": "Rozwijanie ciekawości poznawczej i zainteresowań naukami przyrodniczymi, rozumienie relacji między dyscyplinami naukowymi."
+    }
+  ],
+  "sections": [
+    {
+      "code": "",
+      "title": "",
+      "intro": "Rok bazowy – wskazane treści do realizacji w roku bazowym zostały odpowiednio oznakowane.",
+      "items": []
+    },
+    {
+      "code": "I",
+      "title": "Powietrze i jego składniki – od budowy atomów i cząsteczek do chemii środowiska – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: elektrony walencyjne, powłoka elektronowa, wiązanie kowalencyjne, polaryzacja wiązania, elektroujemność, polarność cząsteczek, dipol elektryczny;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "opisuje skład powietrza, wymienia jego składniki (N₂, O₂, Ar, CO₂, H₂O_{(g)}), w tym składniki śladowe i zanieczyszczenia (He, Ne, Kr, Xe, CH₄, H₂, O₃, SO₂, NO_{x}) oraz analizuje ich pochodzenie;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "pisze powłokową konfigurację elektronową atomów pierwiastków wchodzących w skład powietrza (H, He, C, N, O, Ne, S, Ar) na podstawie ich położenia w układzie okresowym;"
+        },
+        {
+          "code": "I.4",
+          "label": "4)",
+          "text": "podaje liczbę elektronów walencyjnych atomów pierwiastków należących do grup 1. i 2. oraz 13.–17. układu okresowego na podstawie przynależności do grupy;"
+        },
+        {
+          "code": "I.5",
+          "label": "5)",
+          "text": "omawia powstawanie wiązania kowalencyjnego w wyniku tworzenia uwspólnionych par elektronowych, omawia bardzo niską reaktywność gazów szlachetnych w odniesieniu do trwałej konfiguracji elektronowej ich atomów;"
+        },
+        {
+          "code": "I.6",
+          "label": "6)",
+          "text": "pisze wzory elektronowe cząsteczek: H₂, N₂, O₂, H₂O, CO₂, CH₄, określa rodzaj i krotność wiązań oraz wskazuje wolne pary elektronowe;"
+        },
+        {
+          "code": "I.7",
+          "label": "7)",
+          "text": "przeprowadza doświadczenia chemiczne, w których otrzymuje gazy: H₂, O₂, CO₂, porównuje ich palność oraz gęstość względem powietrza;"
+        },
+        {
+          "code": "I.8",
+          "label": "8)",
+          "text": "analizuje polaryzację wiązań kowalencyjnych na podstawie różnicy elektroujemności według skali Paulinga, omawia budowę cząsteczki wody jako dipola elektrycznego na podstawie jej kształtu i polaryzacji wiązań O–H;"
+        },
+        {
+          "code": "I.9",
+          "label": "9)",
+          "text": "wyszukuje, przetwarza i prezentuje informacje na temat źródeł emisji CO₂, SO₂, NO i NO₂, tłumaczy występowanie kwaśnych opadów i zakwaszenia oceanów, pisze równania reakcji otrzymywania CO₂ i SO₂ z pierwiastków, równania ich reakcji z wodą oraz równania pierwszego etapu dysocjacji powstających kwasów;"
+        },
+        {
+          "code": "I.10",
+          "label": "10)",
+          "text": "wyszukuje, przetwarza i prezentuje informacje na temat pyłowych zanieczyszczeń powietrza, dzieli zanieczyszczenia na naturalne i antropogeniczne, interpretuje zapisy PM10, PM2,5, proponuje działania ograniczające emisję pyłów antropogenicznych."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Otrzymywanie związku o budowie jonowej – roztwory, reakcje strąceniowe i stechiometria – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: masa atomowa, masa cząsteczkowa, dysocjacja elektrolityczna, wiązanie jonowe, wydajność procesu, stężenie procentowe;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "bada pod kierunkiem nauczyciela procesy strącania osadów związków jonowych, prowadzi obserwacje i opisuje wygląd powstających osadów;"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "omawia przebieg strącania osadów związków jonowych na podstawie tabeli rozpuszczalności soli i wodorotlenków oraz tabeli barw jonów w roztworach wodnych oraz barw osadów, pisze odpowiednie równania reakcji;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "omawia wiązanie jonowe jako oddziaływanie elektrostatyczne między jonami;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "analizuje kilkuetapową procedurę laboratoryjną prowadzącą do otrzymania określonej ilości związku jonowego ustalonego z nauczycielem, omawia cel i przebieg każdego etapu;"
+        },
+        {
+          "code": "II.6",
+          "label": "6)",
+          "text": "oblicza masę cząsteczkową odpowiadającą danemu wzorowi związku chemicznego na podstawie mas atomowych odczytanych z układu okresowego pierwiastków;"
+        },
+        {
+          "code": "II.7",
+          "label": "7)",
+          "text": "oblicza masy substratów niezbędne do otrzymania zadanej masy produktów na podstawie równania reakcji i stosunków masowych reagentów;"
+        },
+        {
+          "code": "II.8",
+          "label": "8)",
+          "text": "przygotowuje roztwory o zadanym stężeniu procentowym niezbędne do przeprowadzenia wskazanej procedury laboratoryjnej, wykonuje niezbędne obliczenia;"
+        },
+        {
+          "code": "II.9",
+          "label": "9)",
+          "text": "pisze równania dysocjacji elektrolitycznej związków jonowych rozpuszczalnych w wodzie, omawia przebieg dysocjacji elektrolitycznej z wykorzystaniem modeli uwzględniających oddziaływanie cząsteczek wody jako dipoli elektrycznych z jonami;"
+        },
+        {
+          "code": "II.10",
+          "label": "10)",
+          "text": "przeprowadza procedurę otrzymywania wybranego związku chemicznego, dokumentuje przebieg i wyniki doświadczenia;"
+        },
+        {
+          "code": "II.11",
+          "label": "11)",
+          "text": "wybiera i stosuje właściwą metodę rozdziału mieszaniny poreakcyjnej i izolacji produktu (np. dekantacja, sączenie, odparowanie rozpuszczalnika);"
+        },
+        {
+          "code": "II.12",
+          "label": "12)",
+          "text": "porównuje masę otrzymanego produktu z masą teoretyczną, oblicza wydajność procesu na podstawie uzyskanych danych."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Budowa metali i reakcje z ich udziałem jako źródło prądu elektrycznego – rok bazowy",
+      "grades": [
+        1
+      ],
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: metal, niemetal, metaloid, wiązanie metaliczne, stopień utlenienia, ogniwo galwaniczne, szereg elektrochemiczny metali, utleniacz, reduktor, utlenianie, redukcja;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "klasyfikuje pierwiastki jako metale, niemetale i metaloidy, omawia podobieństwa oraz wskazuje tendencje zmian właściwości fizycznych lub chemicznych w grupach lub okresach układu okresowego na podstawie danych literaturowych;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "omawia wiązanie metaliczne jako oddziaływanie swobodnych elektronów z kationami metalu, tłumaczy przewodnictwo metali w odniesieniu do ich budowy;"
+        },
+        {
+          "code": "III.4",
+          "label": "4)",
+          "text": "pisze wzory jonów prostych tworzonych przez metale grupy 1. i 2. oraz niemetale grupy 16. i 17., omawia związek między ładunkiem jonu a konfiguracją elektronową gazu szlachetnego;"
+        },
+        {
+          "code": "III.5",
+          "label": "5)",
+          "text": "określa stopień utlenienia dla atomu pierwiastka w formie elementarnej oraz tworzącego jon prosty;"
+        },
+        {
+          "code": "III.6",
+          "label": "6)",
+          "text": "bada pod kierunkiem nauczyciela zachowanie metali (Cu, Zn, Mg) wobec kwasu o słabych właściwościach utleniających (np. HCl), interpretuje uzyskane wyniki na podstawie szeregu elektrochemicznego metali, pisze równania zachodzących reakcji w formie jonowej skróconej, formułuje wnioski dotyczące aktywności metali;"
+        },
+        {
+          "code": "III.7",
+          "label": "7)",
+          "text": "konstruuje ogniwo Volty i bada pod kierunkiem nauczyciela jego działanie, wykonuje schematyczny rysunek ogniwa, opisuje zachodzące w nim procesy oraz określa kierunek przepływu jonów i elektronów, pisze odpowiednie równania reakcji elektrodowych i sumaryczne równanie reakcji w formie jonowej skróconej."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Wstęp do chemii organicznej",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: wzór strukturalny, wzór półstrukturalny, wzór szkieletowy, podstawnik, grupa funkcyjna, izomer konstytucyjny;"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "omawia i stosuje założenia teorii strukturalnej budowy związków organicznych zbudowanych z atomów węgla, wodoru, tlenu i halogenów, pisze wzory sumaryczne, rysuje wzory strukturalne, półstrukturalne, szkieletowe cząsteczek tych związków na podstawie informacji o ich strukturze, w tym modelu budowy cząsteczki, na podstawie wzoru strukturalnego, półstrukturalnego, szkieletowego lub modelu budowy cząsteczki pisze wzór sumaryczny cząsteczki;"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wskazuje i nazywa we wzorach strukturalnych i szkieletowych cząsteczek związków organicznych (w tym leków i substancji pochodzenia naturalnego) wiązanie podwójne, wiązanie potrójne, pierścień benzenowy, podstawniki halogenowe i grupy funkcyjne: hydroksylową, karboksylową, estrową;"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "klasyfikuje związki organiczne do odpowiedniej grupy (alkany, alkeny, alkiny, węglowodory aromatyczne, alkohole, kwasy karboksylowe, estry) na podstawie analizy ich wzorów strukturalnych, półstrukturalnych, szkieletowych lub modeli cząsteczek;"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "pisze nazwy systematyczne węglowodorów łańcuchowych zawierających nie więcej niż 8 atomów węgla w cząsteczce, z podstawnikami nierozgałęzionymi i ewentualnymi wiązaniami wielokrotnymi w łańcuchu głównym, oraz pochodnych jednofunkcyjnych tych węglowodorów zawierających następujące podstawniki i grupy funkcyjne w cząsteczce: halogenowe, hydroksylowe, karboksylowe, estrowe, oraz stosuje nazwy zwyczajowe związków: etylen, acetylen, glicerol, kwas mrówkowy, kwas octowy, kwas szczawiowy, kwas palmitynowy, kwas stearynowy, kwas oleinowy, kwas mlekowy, kwas salicylowy;"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "buduje modele i rysuje wzory strukturalne i półstrukturalne izomerów konstytucyjnych związku organicznego na podstawie podanego wzoru sumarycznego, strukturalnego, półstrukturalnego, szkieletowego lub modelu budowy cząsteczki zawierającej nie więcej niż 8 atomów węgla;"
+        },
+        {
+          "code": "IV.7",
+          "label": "7)",
+          "text": "wskazuje fragmenty polarne (grupy hydroksylowe, grupy karboksylowe) oraz fragmenty niepolarne (grupy węglowodorowe) cząsteczek związków organicznych;"
+        },
+        {
+          "code": "IV.8",
+          "label": "8)",
+          "text": "formułuje hipotezy dotyczące rozpuszczalności substancji na podstawie zgodności budowy jej cząsteczki z charakterem rozpuszczalnika oraz bada pod kierunkiem nauczyciela rozpuszczalność powszechnie dostępnych związków organicznych (np. glukozy, sacharozy, kwasu cytrynowego, heksanu, ksylenu, mentolu) w wodzie i rozpuszczalnikach niepolarnych (np. benzyna ekstrakcyjna)."
+        }
+      ]
+    },
+    {
+      "code": "V",
+      "title": "Chemia organiczna w życiu człowieka",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "V.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: liczba oktanowa, biokomponenty paliw, mer, monomer, polimer, polimeryzacja addycyjna, fermentacja alkoholowa, fermentacja mlekowa, kwas tłuszczowy, substancja powierzchniowo czynna, mydło;"
+        },
+        {
+          "code": "V.2",
+          "label": "2)",
+          "text": "wyszukuje, przetwarza i prezentuje informacje na temat pochodzenia, pozyskiwania i składu paliw: LPG, benzyny, oleju napędowego oraz paliw alternatywnych, analizuje informacje zamieszczone na dystrybutorach paliw;"
+        },
+        {
+          "code": "V.3",
+          "label": "3)",
+          "text": "wyszukuje, przetwarza i prezentuje informacje na temat właściwości i wynikających z nich zastosowań polimerów addycyjnych: polietylenu (PE), polipropylenu (PP), poli(chlorku winylu) (PCW), politetrafluoroetylenu (PTFE), polistyrenu (PS), poli(metakrylanu metylu) (PMMA) oraz ich wpływu na środowisko, wskazuje na schematach reakcji polimeryzacji mer, pisze wzór monomeru na podstawie struktury polimeru;"
+        },
+        {
+          "code": "V.4",
+          "label": "4)",
+          "text": "porównuje budowę cząsteczek metanolu, etanolu, propan-1-olu, propan-2-olu, etano-1,2-diolu i glicerolu, wyszukuje, przetwarza i prezentuje informacje na temat właściwości fizycznych, toksyczności i zastosowania tych substancji;"
+        },
+        {
+          "code": "V.5",
+          "label": "5)",
+          "text": "bada samodzielnie przebieg fermentacji alkoholowej lub mlekowej w skali laboratoryjnej, wymienia substraty, produkty i warunki zachodzenia tych procesów oraz wyszukuje, przetwarza i prezentuje informacje na temat ich wykorzystania w życiu codziennym i przemyśle;"
+        },
+        {
+          "code": "V.6",
+          "label": "6)",
+          "text": "porównuje budowę cząsteczek kwasów: mrówkowego, octowego, propanowego, szczawiowego, palmitynowego, stearynowego, oleinowego oraz wyszukuje, przetwarza i prezentuje informacje na temat ich właściwości fizycznych i zastosowań;"
+        },
+        {
+          "code": "V.7",
+          "label": "7)",
+          "text": "pisze równania reakcji otrzymywania estrów zawierających nie więcej niż 5 atomów węgla w cząsteczce, wyszukuje, przetwarza i prezentuje informacje na temat ich właściwości fizycznych i zastosowań;"
+        },
+        {
+          "code": "V.8",
+          "label": "8)",
+          "text": "opisuje budowę cząsteczek estrów glicerolu i kwasów tłuszczowych: palmitynowego, stearynowego, oleinowego, wskazuje w cząsteczce tłuszczu właściwego grupy estrowe i reszty węglowodorowe pochodzące od cząsteczek kwasów tłuszczowych oraz omawia wpływ obecności wiązań podwójnych pomiędzy atomami węgla na stan skupienia tłuszczów, np. w temperaturze pokojowej;"
+        },
+        {
+          "code": "V.9",
+          "label": "9)",
+          "text": "bada samodzielnie i omawia właściwości mydeł jako substancji powierzchniowo czynnych oraz wpływ jonów wapnia i magnezu na właściwości użytkowe mydeł oraz wyszukuje, przetwarza i prezentuje informacje na temat procesu usuwania zabrudzeń przez mydła;"
+        },
+        {
+          "code": "V.10",
+          "label": "10)",
+          "text": "analizuje i porównuje skład, przeznaczenie, sposób działania i potencjalne działanie niepożądane wybranych produktów leczniczych (np. preparatów witaminowych, środków przeciwdziałających zgadze i nadkwasocie żołądka, węgla aktywnego, środków przeciwbólowych i przeciwgorączkowych) na podstawie informacji dołączonych do opakowania;"
+        },
+        {
+          "code": "V.11",
+          "label": "11)",
+          "text": "wyszukuje i analizuje informacje o działaniu substancji psychoaktywnych zawartych w używkach (etanolu, nikotyny, kofeiny), odróżnia informacje naukowo uzasadnione od opinii i reklamy oraz porównuje skład i sposób działania używek, omawia krótkoi długoterminowe konsekwencje zdrowotne stosowania używek."
+        }
+      ]
+    },
+    {
+      "code": "VI",
+      "title": "Proces badawczy i krytyczne myślenie w chemii",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "VI.1",
+          "label": "1)",
+          "text": "stosuje pojęcia: wiedza naukowa, hipoteza, paradygmat, fakt naukowy, mit pseudonaukowy, błędy poznawcze, błędy logiczne, etyka badań naukowych;"
+        },
+        {
+          "code": "VI.2",
+          "label": "2)",
+          "text": "omawia kryteria rozróżnienia wiedzy racjonalnej od nieracjonalnej, analizuje pojęcie wiedzy naukowej i odróżnia ją od przekonań, opinii, wiedzy potocznej i pseudonauki, analizuje przykłady dotyczące chemii, w tym historyczne (alchemia) oraz współczesne mity i pseudonaukowe przekonania, np. dotyczące wody;"
+        },
+        {
+          "code": "VI.3",
+          "label": "3)",
+          "text": "opisuje metodę naukową jako proces tworzenia teorii przez stawianie hipotez i próby ich weryfikacji, oparty na gotowości do rewizji aktualnego stanu wiedzy, analizuje w tym kontekście kluczowe momenty zmiany paradygmatu naukowego na przykładzie kolejnych etapów w historii rozwoju poglądów na temat budowy atomu (koncepcja Daltona, model Thomsona, model Rutherforda, model powłokowy, współczesny model kwantowo-mechaniczny);"
+        },
+        {
+          "code": "VI.4",
+          "label": "4)",
+          "text": "wyszukuje i porządkuje przykłady błędów poznawczych i krytycznie analizuje informacje z zakresu chemii publikowane w mediach, w tym na platformach internetowych, identyfikuje błędy poznawcze, błędy logiczne oraz manipulacje faktami."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z chemii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia.\nKażdy uczeń realizuje co najmniej dwa z podanych doświadczeń edukacyjnych w roku bazowym. Uczeń indywidualnie lub w grupie:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1)",
+          "text": "w przedziale czasu wybranym razem z nauczycielem analizuje jakość powietrza w swojej miejscowości lub regionie na podstawie danych z publicznych stacji pomiarowych lub własnych czujników, dokumentuje oraz analizuje wyniki pomiarów, sporządza raport uwzględniający korelację stopnia zanieczyszczenia, np. z warunkami pogodowymi lub porą dnia;"
+        },
+        {
+          "code": "S1.2",
+          "label": "2)",
+          "text": "poszukuje, przetwarza i interpretuje dane historyczne dotyczące emisji CO₂ związanej z działalnością człowieka oraz dane na temat klimatu (np. średnie temperatury dobowe, temperatury wód morskich, grubość pokrywy lodowcowej), ocenia wiarygodność wykorzystanych źródeł informacji i prezentuje efekty swojej pracy w sposób ustalony z nauczycielem;"
+        },
+        {
+          "code": "S1.3",
+          "label": "3)",
+          "text": "otrzymuje wybrany wraz z nauczycielem związek jonowy (np. CuO – w wyniku strącenia i termicznego rozkładu wodorotlenku miedzi(II), CaSO₄·2H₂O – w wyniku reakcji strąceniowej, cytrynian sodu – w wyniku reakcji zobojętnienia i krystalizacji lub inny związek), w tym analizuje instrukcję ćwiczenia i planuje jego wykonanie, przeprowadza niezbędne obliczenia, przygotowuje potrzebne roztwory, przeprowadza zaplanowane czynności, wydziela produkt i oblicza wydajność reakcji, dokumentuje przebieg wykonywanego ćwiczenia w formie raportu;"
+        },
+        {
+          "code": "S1.4",
+          "label": "4)",
+          "text": "przygotowuje model wystawowy przedstawiający w formie interaktywnej budowę i zasadę działania ogniwa Volty oraz wybranych historycznych ogniw galwanicznych, prezentuje stworzone modele, omawia i porównuje ich budowę, zasadę działania, zastosowane elektrody i elektrolity oraz zachodzące procesy elektrodowe."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Uczeń w kolejnych latach edukacji realizuje co najmniej dwa z podanych doświadczeń edukacyjnych. Uczeń indywidualnie lub w grupie:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1)",
+              "text": "tworzy grę (np. planszową) dotyczącą budowy cząsteczek, różnych sposobów ich przedstawiania, nazewnictwa, właściwości i zastosowania związków organicznych, a następnie prezentuje efekty swojej pracy w sposób ustalony z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2)",
+              "text": "przygotowuje stanowisko w debacie na temat wybranego problemu chemicznego o znaczeniu społecznym, dokumentuje przyjętą argumentację i wskazuje dane źródłowe, na których ją oparł, następnie prezentuje efekty swojej pracy w sposób ustalony z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3)",
+              "text": "przygotowuje wywiad z naukowcem na temat aktualnych badań chemicznych, w tym przebiegu procesu badawczego oraz kwestii etycznych, ekonomicznych, społecznych i kulturowych, przeprowadza wywiad z naukowcem na żywo lub online, prezentuje efekty swojej pracy w sposób ustalony z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4)",
+              "text": "wyszukuje i analizuje informacje na temat składu oraz procesu otrzymywania mydła z dostępnych surowców lub półproduktów, przygotowuje i realizuje procedurę otrzymywania mydła, bada samodzielnie wybrane właściwości fizyczne i chemiczne otrzymanego mydła, prezentuje efekty swojej pracy w sposób ustalony z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5)",
+              "text": "wyszukuje i porządkuje informacje na temat działalności znanych chemików i ocenia pod względem etycznym skutki ich odkryć, wskazuje korzyści i potencjalne zagrożenia wynikające z rozwoju nauki, prezentuje efekty swojej pracy w sposób ustalony z nauczycielem."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Podstawa programowa chemii kładzie nacisk na zdobywanie wiedzy przez uczniów przez prowadzenie obserwacji, doświadczanie, dociekanie naukowe oraz eksperymentowanie. W zapisie treści nauczania zastosowano szereg czasowników operacyjnych, wskazujących, jakie czynności powinien wykonać i opanować uczeń:\n1) zapis „bada samodzielnie” wskazuje, że uczeń planuje eksperyment, czyli formułuje pytanie badawcze oraz hipotezę wraz z uzasadnieniem (teorią na temat prawdopodobnego wyniku), planuje i wykonuje czynności laboratoryjne, zapisuje obserwacje lub dane liczbowe, przeprowadza ich krytyczną analizę, formułuje wnioski, uzasadnienia i uogólnienia, czasownik ten można łączyć z ang. open inquiry;\n2) zapis „bada pod kierunkiem nauczyciela” wskazuje, że uczeń po raz pierwszy spotyka się z danym zagadnieniem i dociekanie naukowe ukierunkowane jest przez nauczyciela, nacisk położony jest na wykonanie czynności laboratoryjnych, rejestrację wyników, analizę i wnioskowanie (z ang. guided inquiry);\n3) zapis „planuje doświadczenie” wskazuje, że uczeń stosuje zdobytą wiedzę, np. na temat właściwości substancji i reakcji charakterystycznych, na tej podstawie proponuje schemat postępowania laboratoryjnego pozwalający np. rozróżnić analizowane substancje.\nIstotne jest powiązanie obserwowanych na poziomie makroskopowym właściwości substancji oraz objawów reakcji chemicznych z opisem submikroskopowym substancji i procesów, a następnie z zapisem symbolicznym charakterystycznym dla chemii. W tym celu zaleca się angażowanie uczniów w proces modelowania struktury materii oraz reakcji chemicznych z wykorzystaniem klasycznych modeli (np. kulkowych) oraz narzędzi cyfrowych (programów do rysowania i wizualizacji przestrzennej struktur).\nZdobywanie i wykorzystanie wiedzy chemicznej powinno opierać się na zrozumieniu zależności, korelacji, wnioskowaniu, analitycznym i krytycznym myśleniu, formułowaniu hipotez oraz ich testowaniu. Rozwiązywanie zadań i problemów chemicznych nie powinno opierać się wyłącznie na wiedzy pamięciowej, lecz w znacznym stopniu na praktycznym zastosowaniu zdobytych umiejętności. Uczeń podczas zajęć powinien korzystać z tablic wzorów i stałych fizykochemicznych, w tym tablicy przedstawiającej barwy roztworów i osadów. Uczeń powinien opanować umiejętność odczytywania wyników pomiarów dla urządzeń cyfrowych, analogowych i szkła miarowego oraz zapisywania zmierzonej wartości z dokładnością stosowną dla danej skali i urządzenia. Podczas przetwarzania danych powinien posługiwać się kalkulatorem naukowym, obliczyć oraz przedstawić wynik końcowy z zachowaniem odpowiedniej liczby cyfr znaczących.\nSzkolna pracownia chemiczna powinna umożliwiać uczniom bezpieczną, samodzielną pracę laboratoryjną w 2–4-osobowych zespołach badawczych oraz zapewniać przestrzeń sprzyjającą pracy w grupie. Pracownia powinna być wyposażona w:\n1) dostęp do bieżącej wody;\n2) stoły laboratoryjne ze stanowiskami pracy w liczbie odpowiadającej liczebności grupy;\n3) szkło i sprzęt laboratoryjny;\n4) zestawy czujników pomiarowych pozwalających na cyfrową rejestrację danych (m.in. pH-metry, termometry, wagi, czujniki CO₂);\n5) niezbędne odczynniki chemiczne;\n6) obowiązkowe wyposażenie bezpieczeństwa i higieny pracy;\n7) środki ochrony osobistej dla nauczyciela i uczniów;\n8) zestawy do budowania modeli struktur chemicznych;\n9) dygestorium;\n10) dostęp do internetu;\n11) urządzenie do wyświetlania obrazu w dużym formacie.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Chemia jako nauka przyrodnicza odgrywa znaczącą rolę w opisie otaczającego świata, materii i jej przemian. Jako przedmiot szkolny wyróżnia się podejściem integrującym opis substancji na poziomie makroskopowym, submikroskopowym i symbolicznym z badawczym podejściem do świata oraz tworzeniem modeli opisujących budowę, właściwości materii i przebieg procesów chemicznych. Nauczanie chemii opiera się na doświadczaniu oraz eksperymentowaniu, a stosowanie dociekania naukowego pozwala rozwijać umiejętności badawcze uczniów i łączyć je z kształtowaniem kompetencji matematycznych oraz wykorzystaniem technologii cyfrowych. Ważnym aspektem przedmiotu jest także powiązanie wiedzy przedmiotowej z życiem codziennym, przemysłem oraz odpowiedzialnym podejściem do własnego zdrowia i środowiska przyrodniczego.\nPrzyjęta koncepcja kształcenia opiera się na ciągłości między rokiem bazowym, zakresem podstawowym i rozszerzonym oraz na spiralnym pogłębianiu wiedzy i umiejętności. Rok bazowy porządkuje wiedzę ze szkoły podstawowej, pogłębia rozumienie budowy materii i energii w przemianach chemicznych. W roku bazowym zrezygnowano z klasycznego podziału treści na rzecz nauczania kontekstowego, skupionego wokół tematyki chemii środowiska, otrzymywania substancji oraz źródeł prądu elektrycznego. Zakres podstawowy kontynuuje to podejście i skupia się na elementach chemii organicznej w kontekście chemii w otoczeniu człowieka. W zakresie rozszerzonym zachowano klasyczny systematyczny podział treści nauczania między działy. Pierwszy dział, poświęcony rozwijaniu umiejętności badawczych i krytycznego myślenia, realizowany jest przekrojowo przez wszystkie lata nauki. Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II. „Warunki i sposób realizacji” wspólne dla obu zakresów – skopiowane do każdego pliku. Działy/wymagania oznaczone w projekcie „– rok bazowy” (realizacja w kl. I) mają pole grades: [1]."
+  }
+}

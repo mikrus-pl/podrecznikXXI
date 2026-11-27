@@ -1,0 +1,846 @@
+[
+  {
+    "id": "lo-dzu-2018-467",
+    "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia (tekst ogłoszony)",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2018/467/text/O/D20180467.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "53cbc9fc2cde4c6f17587baaf868c3340534c5376fd2680b2d6fd4755984d2ac",
+    "sizeBytes": 4834546,
+    "rawPath": "knowledge/raw/lo/pp2024/D20180467.pdf",
+    "textPath": "knowledge/text/lo/pp2024/D20180467.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Akt bazowy (Dz.U. 2018 poz. 467), wszedł w życie 1.09.2018. Wciąż obowiązuje (z późn. zm.). ISAP nie publikuje tekstu ujednoliconego tego aktu (brak pliku U/T w ISAP), dlatego stan na dany rok odtwarzamy z aktów zmieniających. Załącznik nr 1 (LO i technikum) w brzmieniu z 2018 r. został w całości zastąpiony przez Dz.U. 2024 poz. 1019. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000467"
+  },
+  {
+    "id": "lo-dzu-2020-1248",
+    "title": "Rozporządzenie MEN z dnia 24 czerwca 2020 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2020/1248/text/O/D20201248.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "b2e47a58f9760a8cdddf468b7883a979fb06c898c8f729df4c7054635b933010",
+    "sizeBytes": 1013731,
+    "rawPath": "knowledge/raw/lo/historia/D20201248.pdf",
+    "textPath": "knowledge/text/lo/historia/D20201248.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 1.09.2020); treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20200001248"
+  },
+  {
+    "id": "lo-dzu-2021-1537",
+    "title": "Rozporządzenie MEiN z dnia 13 sierpnia 2021 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2021/1537/text/O/D20211537.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "60e29f542319910927d359b0dcb82fdf3d8a39d6bfc4e73ee7c777c29bf893b9",
+    "sizeBytes": 652894,
+    "rawPath": "knowledge/raw/lo/historia/D20211537.pdf",
+    "textPath": "knowledge/text/lo/historia/D20211537.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 1.09.2021); treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20210001537"
+  },
+  {
+    "id": "lo-dzu-2022-622",
+    "title": "Rozporządzenie MEiN z dnia 8 marca 2022 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/622/text/O/D20220622.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "107731f138637bc85f5f635fe88eb14b764369bb67db76a609c63a57cc10d49c",
+    "sizeBytes": 694111,
+    "rawPath": "knowledge/raw/lo/historia/D20220622.pdf",
+    "textPath": "knowledge/text/lo/historia/D20220622.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 1.04.2022) – wprowadzenie przedmiotu historia i teraźniejszość (od 1.09.2022) i nowe brzmienie historii; treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220000622"
+  },
+  {
+    "id": "lo-dzu-2022-1705",
+    "title": "Rozporządzenie MEiN z dnia 1 sierpnia 2022 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2022/1705/text/O/D20221705.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "837647abfa4e538fa82ce7ae346f3d35c18957ed459f243eb00b43dff32a25ec",
+    "sizeBytes": 417673,
+    "rawPath": "knowledge/raw/lo/historia/D20221705.pdf",
+    "textPath": "knowledge/text/lo/historia/D20221705.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 1.09.2022); treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20220001705"
+  },
+  {
+    "id": "lo-dzu-2023-314",
+    "title": "Rozporządzenie MEiN z dnia 6 lutego 2023 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/314/text/O/D20230314.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d520437aba27912da16106351c04e77a58dc3ed3083beb306165c2e2df84006e",
+    "sizeBytes": 518896,
+    "rawPath": "knowledge/raw/lo/historia/D20230314.pdf",
+    "textPath": "knowledge/text/lo/historia/D20230314.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 4.03.2023) – m.in. przedmiot biznes i zarządzanie (od 1.09.2023 zamiast podstaw przedsiębiorczości); treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230000314"
+  },
+  {
+    "id": "lo-dzu-2023-1755",
+    "title": "Rozporządzenie MEiN z dnia 28 sierpnia 2023 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2023/1755/text/O/D20231755.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ab043bbbdfa36e506cba62522ebce9f33f69f0927cdc57b14d6880fe4ae832ea",
+    "sizeBytes": 195128,
+    "rawPath": "knowledge/raw/lo/historia/D20231755.pdf",
+    "textPath": "knowledge/text/lo/historia/D20231755.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [],
+    "school": "lo",
+    "notes": "Zmiana historyczna (od 1.09.2023); treść załącznika nr 1 zastąpiona w 2024 r. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20230001755"
+  },
+  {
+    "id": "lo-pp2024-dzu-2024-1019",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/1019/text/O/D20241019.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "4ec3ad07dc6912223f9973991f647b8759e7d41eb9889b94f396d6935fd5f8ed",
+    "sizeBytes": 44981434,
+    "rawPath": "knowledge/raw/lo/pp2024/D20241019.pdf",
+    "textPath": "knowledge/text/lo/pp2024/D20241019.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2024",
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Dz.U. 2024 poz. 1019 (ogł. 10.07.2024, w życie 1.09.2024) – „uszczuplenie” podstawy. Załącznik nr 1 do tego rozporządzenia zawiera PEŁNY nowy tekst załącznika nr 1 (podstawa dla LO i technikum) – jest to główne źródło wersji pp2024 (i bazowe dla pp2025/pp2026). Załącznik nr 3 = historia i WOS dla uczniów, którzy rozpoczęli naukę przed 1.09.2022 (zał. nr 4 do rozp.); załącznik nr 4 = historia i teraźniejszość dla uczniów, którzy rozpoczęli naukę przed 1.09.2024 (zał. nr 5 do rozp.). Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001019"
+  },
+  {
+    "id": "lo-pp2024-ramowe-dzu-2024-781",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 20 maja 2024 r. w sprawie ramowych planów nauczania dla publicznych szkół",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2024/781/text/O/D20240781.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "1a8776fb73202f34d4950fb01a64574c6e212d8ac3906c06671aac051f0225ed",
+    "sizeBytes": 2212717,
+    "rawPath": "knowledge/raw/lo/pp2024/D20240781.pdf",
+    "textPath": "knowledge/text/lo/pp2024/D20240781.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2024"
+    ],
+    "school": "lo",
+    "notes": "Ramowe plany nauczania od 1.09.2024 (załącznik nr 4 – LO). Użyte do ustalenia klas (grades) przedmiotów w pp2024. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240000781"
+  },
+  {
+    "id": "lo-pp2025-dzu-2025-382",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/382/text/O/D20250382.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c8f52e88b0a1e3014dd0870cd03ecdac25e6c5905f255624f7c3b5653bbed385",
+    "sizeBytes": 956676,
+    "rawPath": "knowledge/raw/lo/pp2025/D20250382.pdf",
+    "textPath": "knowledge/text/lo/pp2025/D20250382.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Dz.U. 2025 poz. 382 (w życie 1.09.2025): dodaje edukację obywatelską (zakres podstawowy; od 2025/26 w kl. II, od 2026/27 w kl. III LO) i edukację zdrowotną (kl. I–III), uchyla wychowanie do życia w rodzinie. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000382"
+  },
+  {
+    "id": "lo-pp2025-dzu-2025-1035",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/1035/text/O/D20251035.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "65248243bec0091905bb1965e176f884c2a2349c23818cf8a7fffdfdccc42ca3",
+    "sizeBytes": 395371,
+    "rawPath": "knowledge/raw/lo/pp2025/D20251035.pdf",
+    "textPath": "knowledge/text/lo/pp2025/D20251035.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2025",
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Dz.U. 2025 poz. 1035 (w życie 1.09.2025): nowe brzmienie wychowania fizycznego (zakres podstawowy) oraz zmiana tabeli powiązań w „Warunkach i sposobie realizacji” edukacji zdrowotnej. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001035"
+  },
+  {
+    "id": "lo-pp2025-ramowe-dzu-2025-363",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 12 marca 2025 r. zmieniające rozporządzenie w sprawie ramowych planów nauczania dla publicznych szkół",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2025/363/text/O/D20250363.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ca80052a0372832c3422a37b8e7dcb3ed9580b75b37ed6496bffb4e7dfb791ae",
+    "sizeBytes": 1109096,
+    "rawPath": "knowledge/raw/lo/pp2025/D20250363.pdf",
+    "textPath": "knowledge/text/lo/pp2025/D20250363.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2025"
+    ],
+    "school": "lo",
+    "notes": "Ramowy plan LO od 2025/26: edukacja obywatelska (kl. II – 2 godz., kl. III – 1 godz.), edukacja zdrowotna zamiast wychowania do życia w rodzinie. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000363"
+  },
+  {
+    "id": "lo-pp2026-dzu-2026-947",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 8 lipca 2026 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/947/text/O/D20260947.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ef5b42836ceda417e297e4a341dcc891ce37a737e64617cc8866e3e9f2c16870",
+    "sizeBytes": 265942,
+    "rawPath": "knowledge/raw/lo/pp2026/D20260947.pdf",
+    "textPath": "knowledge/text/lo/pp2026/D20260947.txt",
+    "kind": "rozporzadzenie",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Dz.U. 2026 poz. 947 (ogł. 15.07.2026, w życie 1.09.2026): nowe brzmienie edukacji zdrowotnej (9 działów, bez zdrowia seksualnego) i nowy przedmiot „edukacja zdrowotna – zdrowie seksualne”; stosuje się od 2026/27 w kl. I–III. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000947"
+  },
+  {
+    "id": "lo-pp2026-ramowe-dzu-2026-1028",
+    "title": "Rozporządzenie Ministra Edukacji z dnia 22 lipca 2026 r. w sprawie ramowych planów nauczania dla publicznych szkół",
+    "publisher": "Kancelaria Sejmu – ISAP (API api.sejm.gov.pl, tekst ogłoszony w Dz.U.)",
+    "url": "https://api.sejm.gov.pl/eli/acts/DU/2026/1028/text/O/D20261028.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "01895d905494bbafceda3247d37b0fb60682088f92224033383894c7383a3566",
+    "sizeBytes": 1400164,
+    "rawPath": "knowledge/raw/lo/pp2026/D20261028.pdf",
+    "textPath": "knowledge/text/lo/pp2026/D20261028.txt",
+    "kind": "ramowy-plan",
+    "versionIds": [
+      "pp2026"
+    ],
+    "school": "lo",
+    "notes": "Nowe ramowe plany od 1.09.2026 (zał. nr 4 – LO, stosowany od 2026/27 w kl. I i II): edukacja zdrowotna jako obowiązkowy przedmiot (2 godz. w cyklu: kl. I i II albo II i III, albo I i III), edukacja zdrowotna – zdrowie seksualne wg odrębnych przepisów. Strona: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001028"
+  },
+  {
+    "id": "lo-pp2027-ibe-podstawa-ksztalcenia-ogolnego",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Część ogólna (wstęp) podstawy programowej kształcenia ogólnego dla LO i technikum",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Podstawa_programowa_ksztalcenia_ogolnego.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8287d852de69657c01470564b9b27e302d37d5747970b2a6891073b2076e7319",
+    "sizeBytes": 355959,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Podstawa_programowa_ksztalcenia_ogolnego.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Podstawa_programowa_ksztalcenia_ogolnego.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-polski",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język polski",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_polski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "5b1907fa83889e32c612275f701809375a9402e07a9dbd39a32277125b7fe8a7",
+    "sizeBytes": 386043,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_polski.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_polski.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-obcy-nowozytny",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język obcy nowożytny",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_obcy_nowozytny.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ece623de22d6ef555a7d4661540cadda78cd0471141c5ab8a27f3b3d93600295",
+    "sizeBytes": 484300,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_obcy_nowozytny.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_obcy_nowozytny.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-matematyka",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Matematyka",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Matematyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d1e960c99a0ed789326b56c0bf8b1c83a6881ad38365c37a535e5a2eb0b20c99",
+    "sizeBytes": 275582,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Matematyka.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Matematyka.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-historia",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Historia",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Historia.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ceb7d7fd5ed332e98e10d30c8fa8d93db54454c69a43edfac6d8ba9099753539",
+    "sizeBytes": 221541,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Historia.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-edukacja-obywatelska",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Edukacja obywatelska",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Edukacja_obywatelska.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "3dcaff4fe0cfc862c7031da4d229d31eb7ce3bb2b8ae624596b31116122c2fd1",
+    "sizeBytes": 333245,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Edukacja_obywatelska.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Edukacja_obywatelska.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-biologia",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Biologia",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Biologia.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8f0451db325ba811f0c4811914406a642c73773d6d12c57c7b0473cea9378fba",
+    "sizeBytes": 305580,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Biologia.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Biologia.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-chemia",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Chemia",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Chemia.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c61ef86b7933bcbfc8236b77e048cd0265c6d1dbabde5b680773ce5f0e8c4ed1",
+    "sizeBytes": 372778,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Chemia.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Chemia.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-fizyka",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Fizyka",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Fizyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "d6ca147317e84cb6bf1f75cd76269a72a7b900ccba5ffbfe150710f79f96cbca",
+    "sizeBytes": 294005,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Fizyka.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Fizyka.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-geografia",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Geografia",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Geografia.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "ecc0fd834c4f95aa3094d5c487c1d69f6a4ec903793cfce6cff627e2cc54e0ac",
+    "sizeBytes": 258467,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Geografia.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Geografia.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-informatyka",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Informatyka",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Informatyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "3bbd015e80bd142e02d04c68eadd5461eff16be27c39ea29a3eaaeacb7b6d971",
+    "sizeBytes": 238115,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Informatyka.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Informatyka.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-biznes-i-zarzadzanie",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Biznes i zarządzanie",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Biznes_i_zarzadzanie.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "503891bf7f3308cbb4b8dd7eb14306c1eb80e5d6804ba5a2051adf5fee8e4666",
+    "sizeBytes": 241737,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Biznes_i_zarzadzanie.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Biznes_i_zarzadzanie.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-edukacja-dla-bezpieczenstwa",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Edukacja dla bezpieczeństwa",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Edukacja_dla_bezpieczenstwa.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "7bf86cd492240661cd5406dbbe00cd4549863f4424f108a861c2830a9bd548eb",
+    "sizeBytes": 130877,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Edukacja_dla_bezpieczenstwa.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Edukacja_dla_bezpieczenstwa.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-etyka",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Etyka",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Etyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "844af8293582cc0fcd5799cc30d2f3622c0f05fe7ea067e96d3a2555c6552986",
+    "sizeBytes": 176689,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Etyka.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Etyka.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-filozofia-rozszerzony",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Filozofia – zakres rozszerzony",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Filozofia_zakres_rozszerzony.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "fd116d1fdfba4923a3a3357b2a3331874dd0e582cde3bf5f565e5757286ccaaf",
+    "sizeBytes": 283271,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Filozofia_zakres_rozszerzony.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Filozofia_zakres_rozszerzony.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-historia-muzyki",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Historia muzyki – zakres rozszerzony",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Historia_muzyki.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "9d98ade7a466ee28a89bd3a5a9bce3c5d07843ee07888c81b72c4ba252a9e02d",
+    "sizeBytes": 308209,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Historia_muzyki.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia_muzyki.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-historia-sztuki-rozszerzony",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Historia sztuki – zakres rozszerzony",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Historia_sztuki_zakres_rozszerzony.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "8e95cd00d3e5824eb904f57b72a127c0ea29058c67f6a766c20a34c9905f5f33",
+    "sizeBytes": 423770,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Historia_sztuki_zakres_rozszerzony.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia_sztuki_zakres_rozszerzony.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-historia-tanca",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Historia tańca – zakres rozszerzony",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Historia_tanca.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c1b8ea37ac97a2d78d9a2f39e885e87e578d4da49632d991937852b8ea22316a",
+    "sizeBytes": 202220,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Historia_tanca.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Historia_tanca.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-lacinski",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język łaciński",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_lacinski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "c7a56afe789ca86a32023f9983037d594a9d139e0e57a386c1cf52127f51090a",
+    "sizeBytes": 176290,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_lacinski.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_lacinski.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-lacinski-i-kultura-antyczna-rozszerzony",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język łaciński i kultura antyczna – zakres rozszerzony",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_lacinski_i_kultura_antyczna_zakres_rozszerzony.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "e0927850c9429f1f26d21eeeb969ac2b5bcaa140baec9d03b59df4b6a9ed7c0f",
+    "sizeBytes": 228868,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_lacinski_i_kultura_antyczna_zakres_rozszerzony.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_lacinski_i_kultura_antyczna_zakres_rozszerzony.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-mniejszosci",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język mniejszości narodowej lub etnicznej",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_mniejszosci_narodowej_lub_etnicznej.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "403ebf99aa8bb6a4aada30eb78d1263c749885cf469339fc617fcde7a6caf1b4",
+    "sizeBytes": 239356,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_mniejszosci_narodowej_lub_etnicznej.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_mniejszosci_narodowej_lub_etnicznej.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-kaszubski",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język regionalny – język kaszubski",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/LOiTECH/LOiTECH_Jezyk_regionalny_jezyk_kaszubski.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "bd8166326c138437b48149b176cf0585f26f6c546216e2ef97e1cd70e984bb1b",
+    "sizeBytes": 250276,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_Jezyk_regionalny_jezyk_kaszubski.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_Jezyk_regionalny_jezyk_kaszubski.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-analiza-i-modelowanie-danych",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Analiza i modelowanie danych (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Analiza_i_modelowanie_danych.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "62dde44706568a6cd0ecc36cd76c65793411eccd69538599435e5a3cc7815501",
+    "sizeBytes": 134881,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Analiza_i_modelowanie_danych.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Analiza_i_modelowanie_danych.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-astronomia",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Astronomia (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Astronomia.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "5e9870023279f79b146ad9e24dff9b9588f39d7d68e9e28444ee0273e42bddfe",
+    "sizeBytes": 156317,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Astronomia.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Astronomia.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-bezzalogowe-statki-powietrzne",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Bezzałogowe statki powietrzne (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Bezzalogowe_statki_powietrzne.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "a885d97781d5631b4e5e3dd351df318ef4f83c92b6407d85b81406cbb9fb8714",
+    "sizeBytes": 141933,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Bezzalogowe_statki_powietrzne.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Bezzalogowe_statki_powietrzne.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-filozofia-podstawowy",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Filozofia – zakres podstawowy (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Filozofia_zakres_podstawowy.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "4b20e14f2b92081ce948451d7690f7fa5a8c0001168a92785fe7f14cf8a8ed47",
+    "sizeBytes": 140402,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Filozofia_zakres_podstawowy.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Filozofia_zakres_podstawowy.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-historia-sztuki-podstawowy",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Historia sztuki – zakres podstawowy (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Historia_sztuki_zakres_podst.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "f17df217db406de5c27a601675f1be470c670f0dbf9c54e1df21c4ce3a18ae20",
+    "sizeBytes": 126365,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Historia_sztuki_zakres_podst.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Historia_sztuki_zakres_podst.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-jezyk-lacinski-i-kultura-antyczna-podstawowy",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Język łaciński i kultura antyczna – zakres podstawowy (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Jlac_i_kult_ant_zakres_podst.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "784e611e43a3667a2e8866ca26f9a131047e56e18027afc7c62bd80f995961e6",
+    "sizeBytes": 179940,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Jlac_i_kult_ant_zakres_podst.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Jlac_i_kult_ant_zakres_podst.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-matematyka-wyzsza",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Matematyka wyższa (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Matematyka_wyzsza_WCAG_10.11.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "a37bdfc579bc239494ab954f38889543fe4f11560a6febde1aa5ef9ac1b1aa3d",
+    "sizeBytes": 181314,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Matematyka_wyzsza_WCAG_10.11.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Matematyka_wyzsza_WCAG_10.11.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-muzyka",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Muzyka (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Muzyka.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "f7616c2b73fcbc8993aafee3eecab9d595cf1648fc9829f6690bea42ce05f767",
+    "sizeBytes": 134948,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Muzyka.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Muzyka.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-sztuki-wizualne",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Sztuki wizualne (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Sztuki_wizualne.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "f66211b1d547f62003ab9809580c40d50c76909a340b03802f62ac9747b7e31d",
+    "sizeBytes": 126039,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Sztuki_wizualne.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Sztuki_wizualne.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-technologie-przelomowe",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Technologie przełomowe (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Technologie_przelomowe_WCAG.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "30502bd12765f2bc3949d5da28cae9ee387a78d128681f5bd882269bbd606d4b",
+    "sizeBytes": 130765,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Technologie_przelomowe_WCAG.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Technologie_przelomowe_WCAG.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-wiedza-o-mediach",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Wiedza o mediach (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Wiedza_o_mediach.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "208678af3ba3c0b1cb9cc833af473d7e0419345b76e0ea1dfae8abd0cc0d1400",
+    "sizeBytes": 132553,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wiedza_o_mediach.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wiedza_o_mediach.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-wstep-do-rozumowan-matematycznych",
+    "title": "IBE PIB, projekt podstawy programowej dla liceum i technikum (Reforma26) – Wstęp do rozumowań matematycznych (przedmiot do wyboru dyrektora)",
+    "publisher": "Instytut Badań Edukacyjnych – Państwowy Instytut Badawczy (IBE PIB)",
+    "url": "https://www.ibe.edu.pl/files/Reforma26/Podstawy_programowe/Dyrektor_LOiTECH/LOiTECH_do_wyboru_dyrektora_Wstep_do_rozumowan_matem.pdf",
+    "retrieved": "2026-11-27",
+    "sha256": "525aa073996d9c72a0f3237542ea1e53337cadd74378a38b59103881bba92c50",
+    "sizeBytes": 123271,
+    "rawPath": "knowledge/raw/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wstep_do_rozumowan_matem.pdf",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Wstep_do_rozumowan_matem.txt",
+    "kind": "projekt",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Ekspercki projekt podstawy programowej (Reforma26 „Kompas Jutra”) dla liceum ogólnokształcącego i technikum, opublikowany przez IBE PIB 22.10.2026 i przekazany MEN oraz Radzie ds. monitorowania wdrażania reformy. NIE jest to projekt rozporządzenia MEN ani akt prawny – MEN ma dopiero przygotować projekt rozporządzenia i skierować go do konsultacji publicznych (stan na 2026-11-27). Planowane stosowanie: od 1.09.2027 w klasach I. Strona: https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych"
+  },
+  {
+    "id": "lo-pp2027-ibe-strona-projekty",
+    "title": "IBE PIB – Projekty podstaw programowych dla szkół ponadpodstawowych (strona z listą plików)",
+    "publisher": "IBE PIB",
+    "url": "https://www.ibe.edu.pl/pl/projekty-podstaw-programowych-dla-szkol-ponadpodstawowych",
+    "retrieved": "2026-11-27",
+    "sha256": "23816899ae856b2932a673900626772ad6ac7c3aa2ce7213011c75efcfb34bfd",
+    "sizeBytes": 82744,
+    "rawPath": "knowledge/raw/lo/pp2027/ibe-projekty-podstaw-programowych-ponadpodstawowe.html",
+    "textPath": "knowledge/text/lo/pp2027/ibe-projekty-podstaw-programowych-ponadpodstawowe.txt",
+    "kind": "inne",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Strona źródłowa listy projektów (stan 2026-11-27): projekty przekazane MEN; MEN przygotuje propozycje przepisów do konsultacji."
+  },
+  {
+    "id": "lo-pp2027-ibe-aktualnosc-2026-10-22",
+    "title": "IBE PIB – „Propozycje podstaw programowych dla szkół ponadpodstawowych” (aktualność z 22.10.2026)",
+    "publisher": "IBE PIB",
+    "url": "https://ibe.edu.pl/pl/zmiany-w-szkolach-aktualnosci/4023-propozycje-podstaw-programowych-dla-szkol-ponadpodstawowych-2",
+    "retrieved": "2026-11-27",
+    "sha256": "d47e1796a6040f1a272dd7cc6895cde4ea4c73fc32d1686e72670bf54eb7e8cc",
+    "sizeBytes": 39590,
+    "rawPath": "knowledge/raw/lo/pp2027/ibe-aktualnosc-4023-propozycje-podstaw-2026-10-22.html",
+    "textPath": "knowledge/text/lo/pp2027/ibe-aktualnosc-4023-propozycje-podstaw-2026-10-22.txt",
+    "kind": "komentarz",
+    "versionIds": [
+      "pp2027"
+    ],
+    "school": "lo",
+    "notes": "Założenia: rok bazowy (kl. I wspólna), rozszerzenia od kl. II, 21+1 godz. na rozszerzenia (min. 6 godz. każde), przedmioty do wyboru dyrektora 4→12 (po 2 godz.), nowa matura od 2031."
+  }
+]

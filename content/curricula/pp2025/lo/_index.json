@@ -1,0 +1,761 @@
+{
+  "versionId": "pp2025",
+  "school": "lo",
+  "effectiveFrom": "2025-09-01",
+  "legalBasis": [
+    {
+      "title": "Rozporządzenie Ministra Edukacji Narodowej z dnia 30 stycznia 2018 r. w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2018 poz. 467",
+      "date": "2018-01-30",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20180000467",
+      "sourceId": "lo-dzu-2018-467"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 28 czerwca 2024 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2024 poz. 1019",
+      "date": "2024-06-28",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001019",
+      "sourceId": "lo-pp2024-dzu-2024-1019"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 6 marca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2025 poz. 382",
+      "date": "2025-03-06",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000382",
+      "sourceId": "lo-pp2025-dzu-2025-382"
+    },
+    {
+      "title": "Rozporządzenie Ministra Edukacji z dnia 21 lipca 2025 r. zmieniające rozporządzenie w sprawie podstawy programowej kształcenia ogólnego dla liceum ogólnokształcącego, technikum oraz branżowej szkoły II stopnia",
+      "dzU": "Dz.U. 2025 poz. 1035",
+      "date": "2025-07-21",
+      "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001035",
+      "sourceId": "lo-pp2025-dzu-2025-1035"
+    }
+  ],
+  "summary": "Od 1.09.2025 obowiązują zmiany z Dz.U. 2025 poz. 382 i poz. 1035. Nowy przedmiot edukacja obywatelska (zakres podstawowy; kl. II od 2025/26 i kl. III od 2026/27, 2+1 godz.) – zastępuje w praktyce historię i teraźniejszość, która w LO dla młodzieży wygasła po r. szk. 2024/25. Nowy przedmiot edukacja zdrowotna (kl. I–III) w miejsce uchylonego wychowania do życia w rodzinie (w 2025/26 udział w EZ był dobrowolny – wg odrębnego rozporządzenia o sposobie nauczania). Nowe brzmienie wychowania fizycznego (Dz.U. 2025 poz. 1035), który zmienił też tabelę powiązań w warunkach realizacji edukacji zdrowotnej. Pozostałe przedmioty – bez zmian względem pp2024 (dziedziczone).",
+  "subjects": [
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "jezyk-polski",
+      "name": "Język polski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "III.1.P",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.DJ",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wariant dla oddziałów/szkół dwujęzycznych (dodatkowe godziny wg ramowego planu)."
+    },
+    {
+      "subjectId": "jezyk-obcy-nowozytny",
+      "name": "Język obcy nowożytny",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": "III.1.R",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.2",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Ramowy plan: „Drugi język obcy nowożytny albo język łaciński” – 2 godz. w kl. I–IV."
+    },
+    {
+      "subjectId": "drugi-jezyk-obcy",
+      "name": "Drugi język obcy nowożytny",
+      "stage": "lo",
+      "level": null,
+      "variant": "III.2.0",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Ramowy plan: „Drugi język obcy nowożytny albo język łaciński” – 2 godz. w kl. I–IV."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "kontynuacja",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Nowy przedmiot od 2024/25 (zamiast drugiego języka obcego nowożytnego); warianty nie mają oficjalnych kodów – nazwy wariantów nadane przez nas."
+    },
+    {
+      "subjectId": "jezyk-lacinski",
+      "name": "Język łaciński",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": "od-podstaw",
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Nowy przedmiot od 2024/25 (zamiast drugiego języka obcego nowożytnego); warianty nie mają oficjalnych kodów – nazwy wariantów nadane przez nas."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "matematyka",
+      "name": "Matematyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: W kl. IV realizowana nie dłużej niż do końca stycznia."
+    },
+    {
+      "subjectId": "historia",
+      "name": "Historia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "edukacja-obywatelska",
+      "name": "Edukacja obywatelska",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        2,
+        3
+      ],
+      "file": "edukacja-obywatelska.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (Dz.U. 2025 poz. 382), kl. II od 2025/26, kl. III od 2026/27. Klasy: Ramowy plan od 2025/26: kl. II – 2 godz., kl. III – 1 godz.; podstawę stosuje się od 2025/26 w kl. II, od 2026/27 także w kl. III."
+    },
+    {
+      "subjectId": "wiedza-o-spoleczenstwie",
+      "name": "Wiedza o społeczeństwie",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Od 2022 r. WOS w LO tylko w zakresie rozszerzonym. Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "biologia",
+      "name": "Biologia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "chemia",
+      "name": "Chemia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "fizyka",
+      "name": "Fizyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "geografia",
+      "name": "Geografia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "informatyka",
+      "name": "Informatyka",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Realizowany tylko w kl. I albo tylko w kl. II, albo w kl. I i II (decyzja dyrektora)."
+    },
+    {
+      "subjectId": "biznes-i-zarzadzanie",
+      "name": "Biznes i zarządzanie",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Jeden z przedmiotów do wyboru dyrektora (filozofia/plastyka/muzyka/język łaciński i kultura antyczna) – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "filozofia",
+      "name": "Filozofia",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "jezyk-lacinski-i-kultura-antyczna",
+      "name": "Język łaciński i kultura antyczna",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "muzyka",
+      "name": "Muzyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "historia-muzyki",
+      "name": "Historia muzyki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "plastyka",
+      "name": "Plastyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Jeden z przedmiotów do wyboru dyrektora – 1 godz. w kl. I."
+    },
+    {
+      "subjectId": "historia-sztuki",
+      "name": "Historia sztuki",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania)."
+    },
+    {
+      "subjectId": "historia-tanca",
+      "name": "Historia tańca",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Zakres rozszerzony realizowany w kl. I–IV; dla WOS, historii muzyki, historii tańca, historii sztuki, języka łacińskiego i kultury antycznej, filozofii oraz biznesu i zarządzania realizacja może się rozpocząć w kl. I, II lub III (ramowy plan nauczania). Przedmiot nowy w załączniku z 2024 r."
+    },
+    {
+      "subjectId": "wychowanie-fizyczne",
+      "name": "Wychowanie fizyczne",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": "wychowanie-fizyczne.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowe brzmienie podstawy WF (Dz.U. 2025 poz. 1035), m.in. 9 działów w tabelach z odniesieniami do celów i umiejętności."
+    },
+    {
+      "subjectId": "edukacja-dla-bezpieczenstwa",
+      "name": "Edukacja dla bezpieczeństwa",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024."
+    },
+    {
+      "subjectId": "edukacja-zdrowotna",
+      "name": "Edukacja zdrowotna",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3
+      ],
+      "file": "edukacja-zdrowotna.podstawowy.json",
+      "inheritsFrom": null,
+      "changed": true,
+      "changeNote": "Nowy przedmiot (Dz.U. 2025 poz. 382) zamiast wychowania do życia w rodzinie; tabela powiązań w warunkach realizacji zmieniona przez Dz.U. 2025 poz. 1035."
+    },
+    {
+      "subjectId": "etyka",
+      "name": "Etyka",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wymiar godzin religii/etyki wg odrębnych przepisów (rozp. w sprawie organizacji nauki religii)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wymiar godzin wg odrębnych przepisów (art. 13 ust. 3 ustawy o systemie oświaty)."
+    },
+    {
+      "subjectId": "jezyk-mniejszosci-narodowej-lub-etnicznej",
+      "name": "Język mniejszości narodowej lub etnicznej",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wymiar godzin wg odrębnych przepisów."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "podstawowy",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wymiar godzin wg odrębnych przepisów (art. 13 ust. 3 ustawy o systemie oświaty)."
+    },
+    {
+      "subjectId": "jezyk-regionalny-kaszubski",
+      "name": "Język regionalny – język kaszubski",
+      "stage": "lo",
+      "level": "rozszerzony",
+      "variant": null,
+      "grades": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "file": null,
+      "inheritsFrom": "pp2024",
+      "changed": false,
+      "changeNote": "Bez zmian – dziedziczone z pp2024. Klasy: Wymiar godzin wg odrębnych przepisów."
+    }
+  ]
+}

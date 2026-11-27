@@ -5,7 +5,7 @@ import { ElementTile } from "../components/ElementTile";
 import { VersionStatusPill } from "../components/VersionStatusPill";
 import { useCatalog, useImplementation, useOfferings } from "../lib/api";
 import { useDocumentTitle, useTilt } from "../lib/hooks";
-import { currentSchoolYear, variantLabel } from "../lib/labels";
+import { currentSchoolYear, variantLabel, versionYear } from "../lib/labels";
 import "./Learn.css";
 
 function Step(props: { n: string; title: string; hint?: ReactNode; locked?: boolean; children: ReactNode; id: string }) {
@@ -129,9 +129,9 @@ export function LearnPage() {
                 aria-pressed={v === ver.versionId}
                 onClick={() => update({ v: ver.versionId }, s ? (g ? "krok-przedmiot" : "krok-klasa") : "krok-szkola")}
               >
-                <span className="version-year">{ver.shortName}</span>
+                <span className="version-year">{versionYear(ver.versionId)}</span>
                 <VersionStatusPill status={ver.status} />
-                <span className="version-name">{ver.name}</span>
+                <span className="version-name">{ver.shortName}</span>
                 {rollout.length > 0 && (
                   <span className="version-rollout">
                     {schoolYear}:{" "}
@@ -316,7 +316,7 @@ export function LearnPage() {
 
       <div className={`launch-dock glass${ready ? " is-ready" : ""}`}>
         <div className="dock-chips">
-          <span className={`dock-chip${v ? " on" : ""}`}>{version ? `PP ${version.shortName}` : "podstawa"}</span>
+          <span className={`dock-chip${v ? " on" : ""}`}>{version ? `PP ${versionYear(version.versionId)}` : "podstawa"}</span>
           <span className={`dock-chip${s ? " on" : ""}`}>{school?.shortName ?? "szkoła"}</span>
           <span className={`dock-chip${g ? " on" : ""}`}>{g && s ? gradeLabel(s, g) : "klasa"}</span>
           <span className={`dock-chip${offer ? " on" : ""}`}>{offer?.name ?? "przedmiot"}</span>

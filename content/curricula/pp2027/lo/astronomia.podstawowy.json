@@ -1,0 +1,212 @@
+{
+  "versionId": "pp2027",
+  "school": "lo",
+  "stage": "lo",
+  "subjectId": "astronomia",
+  "subjectName": "Astronomia",
+  "level": "podstawowy",
+  "variant": null,
+  "grades": [
+    2,
+    3,
+    4
+  ],
+  "source": {
+    "sourceId": "lo-pp2027-ibe-astronomia",
+    "act": "PROJEKT EKSPERCKI IBE PIB (22.10.2026) – nie jest aktem prawnym ani projektem rozporządzenia MEN",
+    "textPath": "knowledge/text/lo/pp2027/LOiTECH_do_wyboru_dyrektora_Astronomia.txt",
+    "pages": "1–5"
+  },
+  "generalGoals": [
+    {
+      "code": "1",
+      "title": "Budowanie spójnej wizji Wszechświata przez integrowanie wiedzy przedmiotowej i metod pochodzących z różnych dyscyplin naukowych",
+      "text": "Budowanie spójnej wizji Wszechświata przez integrowanie wiedzy przedmiotowej i metod pochodzących z różnych dyscyplin naukowych."
+    },
+    {
+      "code": "2",
+      "title": "Świadome korzystanie z narzędzi cyfrowych w astronomii oraz rozumienie znaczenia osiągnięć technologii kosmicznych",
+      "text": "Świadome korzystanie z narzędzi cyfrowych w astronomii oraz rozumienie znaczenia osiągnięć technologii kosmicznych."
+    },
+    {
+      "code": "3",
+      "title": "Planowanie i prowadzenie samodzielnych obserwacji astronomicznych",
+      "text": "Planowanie i prowadzenie samodzielnych obserwacji astronomicznych."
+    },
+    {
+      "code": "4",
+      "title": "Poszukiwanie i weryfikowanie informacji o tematyce astronomicznej, sprzyjające rozwijaniu ciekawości poznawczej",
+      "text": "Poszukiwanie i weryfikowanie informacji o tematyce astronomicznej, sprzyjające rozwijaniu ciekawości poznawczej."
+    }
+  ],
+  "sections": [
+    {
+      "code": "I",
+      "title": "Astronomia obserwacyjna",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "I.1",
+          "label": "1)",
+          "text": "opisuje położenie i ruch obiektów na niebie (w szczególności planet, Słońca i Księżyca) zależnie od czasu i miejsca obserwacji, a w tym celu korzysta z podstawowych pojęć astronomii sferycznej;"
+        },
+        {
+          "code": "I.2",
+          "label": "2)",
+          "text": "posługuje się pojęciem wielkości gwiazdowej oraz wyjaśnia geometryczne i fizyczne przyczyny zmian jasności ciał niebieskich, a także opisuje problem zanieczyszczenia światłem i jego wpływ na obserwacje astronomiczne;"
+        },
+        {
+          "code": "I.3",
+          "label": "3)",
+          "text": "korzysta z narzędzi, programów i przyrządów do planowania prostych obserwacji astronomicznych oraz rozpoznawania obiektów i zjawisk na niebie indywidualnie lub w grupie, stosuje zasady bezpieczeństwa obserwacji astronomicznych."
+        }
+      ]
+    },
+    {
+      "code": "II",
+      "title": "Wiedza o Wszechświecie",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "II.1",
+          "label": "1)",
+          "text": "przedstawia podstawowe metody wyznaczania rozmiarów i odległości obiektów astronomicznych, a na tej podstawie kształtuje wyobrażenie skali odległości we Wszechświecie z uwzględnieniem odpowiednich jednostek;"
+        },
+        {
+          "code": "II.2",
+          "label": "2)",
+          "text": "porównuje i grupuje obiekty astronomiczne pod względem ich cech charakterystycznych (wygląd, masa, rozmiar, temperatura, miejsce występowania);"
+        },
+        {
+          "code": "II.3",
+          "label": "3)",
+          "text": "opisuje ewolucję Wszechświata, powstawanie pierwiastków chemicznych oraz ewolucję galaktyk, gwiazd i układów planetarnych;"
+        },
+        {
+          "code": "II.4",
+          "label": "4)",
+          "text": "krytycznie analizuje i ocenia materiały o tematyce astronomicznej pod względem poprawności merytorycznej i uzasadnia własną opinię;"
+        },
+        {
+          "code": "II.5",
+          "label": "5)",
+          "text": "przedstawia współcześnie stosowane w astronomii metody pozyskiwania informacji o Wszechświecie, obejmujące obserwacje w całym zakresie widma elektromagnetycznego oraz detekcję fal grawitacyjnych i cząstek promieniowania kosmicznego."
+        }
+      ]
+    },
+    {
+      "code": "III",
+      "title": "Technologie kosmiczne",
+      "intro": "Uczeń:",
+      "items": [
+        {
+          "code": "III.1",
+          "label": "1)",
+          "text": "omawia wybrane technologie oraz urządzenia powstałe na potrzeby eksploracji kosmosu i opisuje przykłady rozwiązań, które znalazły zastosowanie w nauce, w technice lub w życiu codziennym;"
+        },
+        {
+          "code": "III.2",
+          "label": "2)",
+          "text": "wykorzystuje dane lub zdjęcia pozyskane przez misje kosmiczne lub satelity do interpretacji wybranych zjawisk fizycznych, przyrodniczych, gospodarczych lub społecznych;"
+        },
+        {
+          "code": "III.3",
+          "label": "3)",
+          "text": "rozpoznaje zagrożenia związane z przestrzenią kosmiczną oraz przedstawia działania podejmowane w ramach programów bezpieczeństwa kosmicznego."
+        }
+      ]
+    },
+    {
+      "code": "IV",
+      "title": "Wymagania do wyboru",
+      "intro": "Nauczyciel wybiera do realizacji z klasą jedno z poniższych wymagań.\nUczeń:",
+      "items": [
+        {
+          "code": "IV.1",
+          "label": "1)",
+          "text": "omawia warunki sprzyjające istnieniu życia w kosmosie oraz przedstawia wybrane metody jego poszukiwania (astrobiologia);"
+        },
+        {
+          "code": "IV.2",
+          "label": "2)",
+          "text": "analizuje i omawia wybrane teksty kultury z zakresu literatury, filmu, teatru, komiksu, muzyki lub sztuk plastycznych, audialnych i audiowizualnych o tematyce związanej z kosmosem (astronomia w kulturze);"
+        },
+        {
+          "code": "IV.3",
+          "label": "3)",
+          "text": "wskazuje na przykładach z historii astronomii wpływ rozwoju wiedzy naukowej na przemiany cywilizacyjne (historia astronomii);"
+        },
+        {
+          "code": "IV.4",
+          "label": "4)",
+          "text": "opisuje ewolucję gwiazd, posługując się diagramem Hertzsprunga–Russella (astrofizyka gwiazd);"
+        },
+        {
+          "code": "IV.5",
+          "label": "5)",
+          "text": "analizuje najważniejsze etapy rozwoju astronautyki oraz wpływ eksploracji kosmosu na rozwój nauki i techniki oraz na historię świata (eksploracja kosmosu);"
+        },
+        {
+          "code": "IV.6",
+          "label": "6)",
+          "text": "opisuje budowę ciał Układu Słonecznego i procesy na nich zachodzące (planetologia)."
+        }
+      ]
+    },
+    {
+      "code": "S1",
+      "title": "Wymagania szczegółowe dotyczące doświadczeń edukacyjnych",
+      "intro": "W ramach zajęć z astronomii uczeń zdobywa doświadczenia edukacyjne, które przez swój praktyczny charakter wspierają wykorzystanie wiedzy przedmiotowej. Doświadczenia edukacyjne wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają sprawczość ucznia. Uczeń realizuje obowiązkowe doświadczenie edukacyjne oraz jedno z doświadczeń edukacyjnych do wyboru.\nDoświadczenie edukacyjne obowiązkowe. Uczeń:",
+      "items": [
+        {
+          "code": "S1.1",
+          "label": "1.",
+          "text": "indywidualnie lub w grupie planuje i przeprowadza obserwacje astronomiczne, a otrzymane wyniki analizuje i prezentuje w formie ustalonej z nauczycielem."
+        },
+        {
+          "code": "S1.G1",
+          "label": null,
+          "text": "Doświadczenia edukacyjne do wyboru. Uczeń:",
+          "items": [
+            {
+              "code": "S1.G1.1",
+              "label": "1.",
+              "text": "indywidualnie lub w grupie przygotowuje model fizyczny pozwalający zrozumieć wybrane zjawisko zachodzące we Wszechświecie lub budowę wybranego obiektu astronomicznego, a wyniki swojej pracy przedstawia w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.2",
+              "label": "2.",
+              "text": "w grupie przygotowuje koncepcję misji kosmicznej, a wyniki swojej pracy przedstawia w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.3",
+              "label": "3.",
+              "text": "indywidualnie lub w grupie korzysta z danych astronomicznych lub satelitarnych w celu uzyskania pogłębionej analizy wybranego problemu, a wyniki swojej pracy przedstawia w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.4",
+              "label": "4.",
+              "text": "indywidualnie lub w grupie realizuje projekt edukacyjny łączący wiedzę o Wszechświecie z działaniami artystycznymi, a wyniki swojej pracy przedstawia w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.5",
+              "label": "5.",
+              "text": "indywidualnie lub w grupie upowszechnia wiedzę o działalności lub osiągnięciach osób związanych z astronomią w formie ustalonej z nauczycielem;"
+            },
+            {
+              "code": "S1.G1.6",
+              "label": "6.",
+              "text": "przedstawia w formie ustalonej z nauczycielem zdobytą podczas wycieczki edukacyjnej wiedzę o Wszechświecie i metodach jego badania."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": "Realizacja przedmiotu powinna uwzględniać różne zainteresowania i umiejętności uczniów. Astronomia może być nauczana zarówno w perspektywie nauk ścisłych, jak i humanistycznych. Nauczyciel może dostosować zakres treści (w ramach wymagań do wyboru) i metody pracy do własnych umiejętności oraz do zróżnicowanego poziomu wiedzy i umiejętności uczniów. Podstawa programowa formułuje przede wszystkim ogólne wymagania, pozostawiając nauczycielowi dużą sprawczość i autonomię w organizacji procesu kształcenia.\nInterdyscyplinarny charakter astronomii sprzyja wykorzystaniu podejścia STEAM (ang. Science, Technology, Engineering, Arts, Mathematics), które integruje wiedzę i umiejętności z różnych obszarów nauki. Doświadczenia edukacyjne opracowano z myślą o zastosowaniu metod problemowych i badawczych umożliwiających uczniom samodzielne poszukiwanie rozwiązań, krytyczne analizowanie informacji oraz rozwijanie kompetencji społecznych. Dzięki temu nauka staje się bardziej angażująca i praktyczna, a uczniowie lepiej rozumieją związki między teorią a jej zastosowaniami w życiu codziennym.\nObowiązkowe doświadczenie edukacyjne w miarę możliwości powinno być realizowane przy użyciu szkolnych instrumentów astronomicznych. Jeśli jest to niemożliwe, uczniowie mogą wykonać obserwacje bez specjalistycznego sprzętu (np. pomiar zanieczyszczenia światłem, śledzenie przelotu stacji kosmicznej, zarejestrowanie zjawiska astronomicznego z wykorzystaniem aparatu fotograficznego, smartfona) lub za pomocą instrumentów zdalnych. Nauczyciel zapoznaje uczniów z zasadami bezpieczeństwa podczas prowadzenia obserwacji astronomicznych, zwłaszcza obserwacji Słońca.\nRealizację przedmiotu warto wzbogacać zajęciami w planetarium, obserwatorium, muzeum, innej instytucji naukowej lub kulturalnej.",
+  "extraction": {
+    "method": "pdftotext -bbox (poppler) + parser v1 (scripts/knowledge/lo/build_pp2027_ibe.py)",
+    "confidence": "high",
+    "notes": "Wstęp projektu: Do kluczowych celów nauczania należą rozwijanie zainteresowań uczniów oraz integrowanie ich wiedzy z różnych przedmiotów. Nowoczesne nauczanie astronomii w naturalny sposób realizuje te cele, ponieważ łączy elementy nauk ścisłych, przyrodniczych, technicznych i humanistycznych. Podstawa programowa uwzględnia treści nauczania w ujęciu problemowym i kontekstowym, co sprzyja lepszemu rozumieniu zależności między różnymi obszarami nauki oraz wymaga od uczniów świadomego odwoływania się do wiedzy zdobytej podczas dotychczasowej edukacji.\nAstronomia jako jedna z najbardziej zaawansowanych technologicznie dziedzin nauki pozwala uczniom zetknąć się z profesjonalnymi badaniami, których wyniki są w dużej mierze ogólnodostępne w postaci danych cyfrowych. Wymagania dotyczące wiedzy są uzupełniane o umiejętności praktyczne, takie jak planowanie obserwacji, prowadzenie pomiarów i interpretowanie danych. Łączenie wiedzy teoretycznej z działaniami praktycznymi budzi u uczniów ciekawość, kształtuje kompetencje poznawcze, wzmacnia sprawczość, zwiększa zainteresowanie przedmiotami ścisłymi, przyrodniczymi i technicznymi oraz inspiruje do działań twórczych. Przedmiot do wyboru dyrektora szkoły (wg projektu IBE: 2 godz., od kl. II). Klasy orientacyjne – brak ramowego planu nauczania dla nowej podstawy; wg założeń IBE kl. I to „rok bazowy” (wspólny dla wszystkich), rozszerzenia od kl. II."
+  }
+}
