@@ -8,55 +8,103 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Podręcznik wzorcowy — klasa IV, nowa podstawa programowa 2026",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Wzorcowy podręcznik pokazujący docelowy format: rozkład materiału powiązany z wymaganiami podstawy programowej 2026 (klasy IV–VI) i w pełni interaktywne lekcje w rozdziale o ułamkach zwykłych.",
+  "description": "Podręcznik do matematyki dla klasy IV szkoły podstawowej według podstawy programowej 2026 (Dz.U. 2026 poz. 378, wymagania dla klas IV–VI, kody kl4-6.*). Rozkład: 12 rozdziałów, 106 tematów, 115 jednostek po 45 minut — przy 4 godzinach tygodniowo zostaje ok. 25–30 godzin rezerwy nauczyciela (wycieczki, dni szkolne bez lekcji, dodatkowe ćwiczenia). Podstawa nie przypisuje wymagań do pojedynczych klas IV–VI i każe uczyć spiralnie, dlatego klasa IV buduje fundament: system dziesiątkowy i rzymski, cztery działania w pamięci i z zapisem obliczeń pośrednich (dzielenie i mnożenie przez liczby jedno- i dwucyfrowe), kolejność działań, szacowanie, kwadraty i sześciany, pierwsze ułamki zwykłe i dziesiętne (część całości, iloraz, oś liczbowa, liczby mieszane, porównywanie, dodawanie i odejmowanie przy jednakowych mianownikach, proste rachunki na ułamkach dziesiętnych), czas, pieniądze, długość, masę i skalę, figury płaskie (proste, kąty, wielokąty, prostokąt, kwadrat, koło), pole prostokąta, prostopadłościan i sześcian oraz czytanie danych. Do klas V–VI wracają lub dopiero tam się pojawiają: podzielność, liczby pierwsze, NWD i NWW (1.3–1.7), liczby całkowite (1.16), pełne skracanie i rozszerzanie ułamków ze wspólnym mianownikiem (1.19), działania na ułamkach o różnych mianownikach, mnożenie i dzielenie ułamków (1.27–1.30), rozwinięcia nieskończone i zaokrąglanie ułamków dziesiętnych (1.24–1.25), procenty (1.33–1.34), liczby wymierne (1.32), mierzenie kątów kątomierzem (2.3), objętość i przeliczanie jednostek pola i objętości (2.5–2.6), prędkość (2.12), wyrażenia algebraiczne i równania (3.1–3.4; w kl. IV tylko „ukryta liczba”), trójkąty i pozostałe czworokąty, symetria, wysokości, układ współrzędnych, pole powierzchni i objętość brył (4.4, 4.7–4.13, 4.16–4.17, 4.21–4.22) oraz średnia arytmetyczna (5.3–5.4). Rozumowanie (dział 6) jest obecne w każdym rozdziale, a moduł ekonomiczno-finansowy — w rozdziałach o działaniach, pieniądzach i ułamkach dziesiętnych oraz w projektach.",
   "chapters": [
     {
       "id": "liczby-naturalne",
       "title": "Liczby naturalne bez tajemnic",
-      "summary": "System dziesiątkowy, oś liczbowa i zapis rzymski.",
+      "summary": "Klocki, liczydło i oś liczbowa: jak dziesięć cyfr wystarcza do zapisania każdej liczby. Porównywanie, zaokrąglanie i zapis rzymski.",
       "sections": [
         "kl4-6.1"
       ],
       "lessons": [
         {
           "id": "system-dziesiatkowy",
-          "title": "Cyfry, liczby i system dziesiątkowy",
-          "status": "plan",
+          "title": "Dziesięć cyfr i system dziesiątkowy",
+          "summary": "Kostka, słupek, płytka, sześcian: dziesięć jedności to dziesiątka, a miejsce cyfry mówi, ile jest warta.",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.1"
           ]
         },
         {
-          "id": "porownywanie-i-zaokraglanie",
-          "title": "Porównywanie i zaokrąglanie liczb naturalnych",
-          "status": "plan",
+          "id": "tysiace-i-miliony",
+          "title": "Duże liczby: tysiące i miliony",
+          "summary": "Liczydło z siedmioma prętami: klasy jedności, tysięcy i milionów. Czytamy i zapisujemy duże liczby.",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
-            "kl4-6.1.1"
+            "kl4-6.1.1",
+            "kl4-6.1.8"
+          ]
+        },
+        {
+          "id": "porownywanie-i-zaokraglanie",
+          "title": "Porównywanie liczb naturalnych",
+          "summary": "Wieże klocków: porównujemy od najwyższego rzędu. Znaki <, > i =.",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.1",
+            "kl4-6.6.2.b"
           ]
         },
         {
           "id": "os-liczbowa",
           "title": "Liczby naturalne na osi liczbowej",
-          "status": "plan",
+          "summary": "Zero, zwrot, jednostka i działka. Przybliżamy oś jak lupą — od tysięcy do jedności.",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
-            "kl4-6.1.1"
+            "kl4-6.1.1",
+            "kl4-6.1.8"
+          ]
+        },
+        {
+          "id": "zaokraglanie",
+          "title": "Zaokrąglanie liczb naturalnych",
+          "summary": "Kulka toczy się do najbliższej dziesiątki: zaokrąglanie do dziesiątek, setek i tysięcy.",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.1",
+            "kl4-6.1.37"
           ]
         },
         {
           "id": "system-rzymski",
           "title": "Jak liczyli Rzymianie — system rzymski",
+          "summary": "Siedem znaków, reguły dodawania i odejmowania. Liczby od 1 do 3000 na zegarach, w książkach i na budynkach.",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.2"
+          ]
+        },
+        {
+          "id": "powtorka-liczby-naturalne",
+          "title": "Powtórka: liczby naturalne",
+          "summary": "Wszystkie sceny rozdziału w jednym miejscu i zadania na koniec.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-liczby-naturalne",
+          "title": "Sprawdzian: liczby naturalne",
+          "kind": "sprawdzian",
           "status": "plan",
           "minutes": 45,
           "requirements": [
+            "kl4-6.1.1",
             "kl4-6.1.2"
           ]
         }
@@ -64,15 +112,17 @@
     },
     {
       "id": "dzialania-na-liczbach-naturalnych",
-      "title": "Działania na liczbach naturalnych",
-      "summary": "Rachunek pamięciowy i pisemny, sprytne strategie, kolejność działań.",
+      "title": "Dodawanie i odejmowanie",
+      "summary": "Rachunek w pamięci i z zapisem obliczeń pośrednich, sprytne strategie, szacowanie i zadania tekstowe krok po kroku.",
       "sections": [
-        "kl4-6.1"
+        "kl4-6.1",
+        "kl4-6.3",
+        "kl4-6.6"
       ],
       "lessons": [
         {
           "id": "dodawanie-i-odejmowanie",
-          "title": "Dodawanie i odejmowanie — w pamięci i na papierze",
+          "title": "Dodawanie i odejmowanie w pamięci",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -80,12 +130,124 @@
           ]
         },
         {
-          "id": "mnozenie-i-dzielenie",
-          "title": "Mnożenie i dzielenie przez liczby jedno- i dwucyfrowe",
+          "id": "obliczenia-posrednie",
+          "title": "Rachunki z zapisem obliczeń pośrednich",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.1.10"
+            "kl4-6.1.9",
+            "kl4-6.6.2.a"
+          ]
+        },
+        {
+          "id": "dodawanie-pisemne",
+          "title": "Dodawanie pisemne — słupki i wymiana",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.9"
+          ]
+        },
+        {
+          "id": "odejmowanie-pisemne",
+          "title": "Odejmowanie pisemne — rozmienianie dziesiątki",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.9"
+          ]
+        },
+        {
+          "id": "sprytne-rachowanie",
+          "title": "Sprytne dodawanie: przemienność i łączność",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.12"
+          ]
+        },
+        {
+          "id": "o-ile-wiecej-o-ile-mniej",
+          "title": "O ile więcej? O ile mniej?",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.14"
+          ]
+        },
+        {
+          "id": "ukryta-liczba",
+          "title": "Ukryta liczba — działania odwrotne",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.9",
+            "kl4-6.3.5",
+            "kl4-6.6.3.b"
+          ]
+        },
+        {
+          "id": "szacowanie",
+          "title": "Szacowanie wyników — czy to ma sens?",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.37",
+            "kl4-6.6.1.c"
+          ]
+        },
+        {
+          "id": "zadania-tekstowe",
+          "title": "Zadanie tekstowe krok po kroku: rysunek, plan, sprawdzenie",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.6.1.a",
+            "kl4-6.6.1.b",
+            "kl4-6.6.1.c",
+            "kl4-6.6.2.a"
+          ]
+        },
+        {
+          "id": "powtorka-dodawanie-i-odejmowanie",
+          "title": "Powtórka: dodawanie i odejmowanie",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-dodawanie-i-odejmowanie",
+          "title": "Sprawdzian: dodawanie i odejmowanie",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.9",
+            "kl4-6.1.12",
+            "kl4-6.1.14",
+            "kl4-6.1.37"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mnozenie-i-dzielenie-liczb",
+      "title": "Mnożenie i dzielenie",
+      "summary": "Równe grupy, prostokąty i sprytne rozkłady. Mnożenie i dzielenie przez liczby jedno- i dwucyfrowe, reszty, potęgi, kolejność działań i zakupy.",
+      "sections": [
+        "kl4-6.1",
+        "kl4-6.6"
+      ],
+      "lessons": [
+        {
+          "id": "mnozenie-rowne-grupy",
+          "title": "Mnożenie: równe grupy i prostokąty",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.10",
+            "kl4-6.1.12"
           ]
         },
         {
@@ -98,12 +260,58 @@
           ]
         },
         {
-          "id": "sprytne-rachowanie",
-          "title": "Sprytne rachowanie: przemienność, łączność, rozdzielność",
+          "id": "mnozenie-i-dzielenie",
+          "title": "Mnożenie i dzielenie w pamięci",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.10"
+          ]
+        },
+        {
+          "id": "mnozenie-przez-10-100-1000",
+          "title": "Mnożenie i dzielenie przez 10, 100, 1000",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.10",
+            "kl4-6.1.1"
+          ]
+        },
+        {
+          "id": "rozdzielnosc-mnozenia",
+          "title": "Sprytne mnożenie: rozdzielność",
           "status": "plan",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.12"
+          ]
+        },
+        {
+          "id": "mnozenie-pisemne",
+          "title": "Mnożenie pisemne przez liczbę jednocyfrową",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.10"
+          ]
+        },
+        {
+          "id": "mnozenie-przez-dwucyfrowe",
+          "title": "Mnożenie przez liczbę dwucyfrową",
+          "status": "plan",
+          "minutes": 90,
+          "requirements": [
+            "kl4-6.1.10"
+          ]
+        },
+        {
+          "id": "dzielenie-pisemne",
+          "title": "Dzielenie pisemne przez liczbę jednocyfrową",
+          "status": "plan",
+          "minutes": 90,
+          "requirements": [
+            "kl4-6.1.10"
           ]
         },
         {
@@ -116,8 +324,18 @@
           ]
         },
         {
+          "id": "reszty-w-kalendarzu",
+          "title": "Reszty z dzielenia: liczby parzyste i dni tygodnia",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.13",
+            "kl4-6.2.8"
+          ]
+        },
+        {
           "id": "o-ile-wiecej-ile-razy-wiecej",
-          "title": "O ile więcej? Ile razy więcej?",
+          "title": "O ile? Ile razy? Dwa sposoby porównywania",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -137,24 +355,281 @@
           "id": "kolejnosc-dzialan",
           "title": "Kolejność wykonywania działań",
           "status": "plan",
-          "minutes": 45,
+          "minutes": 90,
           "requirements": [
             "kl4-6.1.36"
           ]
         },
         {
-          "id": "szacowanie",
-          "title": "Szacowanie wyników — czy to ma sens?",
+          "id": "cena-ilosc-wartosc",
+          "title": "Cena, ilość, wartość — ile zapłacę?",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.1.37"
+            "kl4-6.1.35",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "rozumowanie-proporcjonalne",
+          "title": "Dwa razy więcej sztuk — dwa razy większy koszt",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.6.3.d",
+            "kl4-6.1.35"
           ]
         },
         {
           "id": "powtorka-dzialania",
-          "title": "Powtórka: działania na liczbach naturalnych",
+          "title": "Powtórka: mnożenie i dzielenie",
           "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-mnozenie-i-dzielenie",
+          "title": "Sprawdzian: mnożenie i dzielenie",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.10",
+            "kl4-6.1.11",
+            "kl4-6.1.13",
+            "kl4-6.1.15",
+            "kl4-6.1.36"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "czas-i-pieniadze",
+      "title": "Czas i pieniądze",
+      "summary": "Kalendarz, zegar, rozkład jazdy, złote i grosze — z modułem ekonomiczno-finansowym.",
+      "sections": [
+        "kl4-6.2",
+        "kl4-6.1",
+        "kl4-6.5"
+      ],
+      "lessons": [
+        {
+          "id": "kalendarz-i-zegar",
+          "title": "Jak mierzymy czas: kalendarz i zegar",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.8",
+            "kl4-6.2.9"
+          ]
+        },
+        {
+          "id": "obliczenia-kalendarzowe",
+          "title": "Obliczenia kalendarzowe",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.8"
+          ]
+        },
+        {
+          "id": "obliczenia-zegarowe",
+          "title": "Obliczenia zegarowe: godziny, minuty, sekundy",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.9"
+          ]
+        },
+        {
+          "id": "rozklad-jazdy",
+          "title": "Rozkład jazdy i plan dnia",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.9",
+            "kl4-6.5.1"
+          ]
+        },
+        {
+          "id": "zlote-i-grosze",
+          "title": "Złote i grosze",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.13",
+            "kl4-6.1.1"
+          ]
+        },
+        {
+          "id": "paragon",
+          "title": "Czytamy paragon i porównujemy ceny",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.13",
+            "kl4-6.5.1",
+            "kl4-6.1.35"
+          ]
+        },
+        {
+          "id": "kieszonkowe",
+          "title": "Moje kieszonkowe — budżet i oszczędzanie",
+          "kind": "projekt",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "powtorka-czas-i-pieniadze",
+          "title": "Powtórka: czas i pieniądze",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "figury-na-plaszczyznie",
+      "title": "Figury na płaszczyźnie",
+      "summary": "Od punktu do koła: proste, odcinki, kąty, wielokąty, prostokąt, kwadrat i obwody.",
+      "sections": [
+        "kl4-6.4",
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "punkt-prosta-odcinek",
+          "title": "Punkt, prosta, półprosta, odcinek",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.1"
+          ]
+        },
+        {
+          "id": "mierzenie-odcinkow",
+          "title": "Mierzymy i rysujemy odcinki",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.1"
+          ]
+        },
+        {
+          "id": "proste-prostopadle-rownolegle",
+          "title": "Proste prostopadłe i równoległe",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.3"
+          ]
+        },
+        {
+          "id": "na-kartce-w-kratke",
+          "title": "Prostopadłe i równoległe na kartce w kratkę",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.3"
+          ]
+        },
+        {
+          "id": "katy",
+          "title": "Kąty i ich rodzaje",
+          "kind": "laboratorium",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.2"
+          ]
+        },
+        {
+          "id": "kat-jako-obrot",
+          "title": "Kąt pełny, półpełny i wklęsły — kąt jako obrót",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.2"
+          ]
+        },
+        {
+          "id": "wielokaty",
+          "title": "Wielokąty",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.5"
+          ]
+        },
+        {
+          "id": "prostokat-i-kwadrat",
+          "title": "Prostokąt i kwadrat",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.11"
+          ]
+        },
+        {
+          "id": "obwody",
+          "title": "Obwód wielokąta",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.15"
+          ]
+        },
+        {
+          "id": "kolo-i-okrag",
+          "title": "Koło i okrąg",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.6"
+          ]
+        },
+        {
+          "id": "rysujemy-cyrklem",
+          "title": "Rysujemy cyrklem: promień, średnica, cięciwa",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.6"
+          ]
+        },
+        {
+          "id": "powtorka-figury",
+          "title": "Powtórka: figury na płaszczyźnie",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-figury",
+          "title": "Sprawdzian: figury na płaszczyźnie",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.1",
+            "kl4-6.4.2",
+            "kl4-6.4.3",
+            "kl4-6.4.5",
+            "kl4-6.4.6",
+            "kl4-6.4.11",
+            "kl4-6.4.15"
+          ]
+        },
+        {
+          "id": "sprawdzian-semestralny",
+          "title": "Sprawdzian półroczny: liczby, działania, czas i figury",
+          "kind": "sprawdzian",
           "status": "plan",
           "minutes": 45,
           "requirements": []
@@ -164,7 +639,7 @@
     {
       "id": "ulamki-zwykle",
       "title": "Ułamki zwykłe",
-      "summary": "Część całości, iloraz i liczby mieszane — z laboratorium ułamków.",
+      "summary": "Część całości, iloraz, oś liczbowa i liczby mieszane — z pizzą, czekoladą i laboratorium ułamków.",
       "sections": [
         "kl4-6.1"
       ],
@@ -203,7 +678,7 @@
           "id": "liczby-mieszane",
           "title": "Ułamki niewłaściwe i liczby mieszane",
           "status": "plan",
-          "minutes": 45,
+          "minutes": 90,
           "requirements": [
             "kl4-6.1.20"
           ]
@@ -218,12 +693,40 @@
           ]
         },
         {
+          "id": "ulamki-rowne",
+          "title": "Ułamki równe — ta sama część, inny zapis",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.19"
+          ]
+        },
+        {
           "id": "dodawanie-ulamkow",
           "title": "Dodawanie i odejmowanie ułamków o jednakowych mianownikach",
           "status": "plan",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.27"
+          ]
+        },
+        {
+          "id": "dodawanie-liczb-mieszanych",
+          "title": "Dodawanie i odejmowanie liczb mieszanych",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.27",
+            "kl4-6.1.20"
+          ]
+        },
+        {
+          "id": "ulamek-danej-wielkosci",
+          "title": "Pół godziny, ćwierć kilograma — ułamek danej wielkości",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.31"
           ]
         },
         {
@@ -234,15 +737,116 @@
           "minutes": 90,
           "requirements": [
             "kl4-6.1.17",
-            "kl4-6.1.31"
+            "kl4-6.1.31",
+            "kl4-6.p1.4"
           ]
+        },
+        {
+          "id": "powtorka-ulamki-zwykle",
+          "title": "Powtórka: ułamki zwykłe",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-ulamki-zwykle",
+          "title": "Sprawdzian: ułamki zwykłe",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.17",
+            "kl4-6.1.18",
+            "kl4-6.1.20",
+            "kl4-6.1.21",
+            "kl4-6.1.26",
+            "kl4-6.1.27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "miary-w-zyciu",
+      "title": "Długość i masa",
+      "summary": "Milimetr, metr i kilometr, skala i plan, gramy i kilogramy — w klasie, w kuchni i w sklepie.",
+      "sections": [
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "jednostki-dlugosci",
+          "title": "Milimetr, centymetr, metr, kilometr",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.2"
+          ]
+        },
+        {
+          "id": "przeliczanie-dlugosci",
+          "title": "Przeliczamy jednostki długości",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.2"
+          ]
+        },
+        {
+          "id": "skala-i-plan",
+          "title": "Skala i plan",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.11"
+          ]
+        },
+        {
+          "id": "projekt-plan-klasy",
+          "title": "Projekt: plan naszej klasy w skali",
+          "kind": "projekt",
+          "status": "plan",
+          "minutes": 90,
+          "requirements": [
+            "kl4-6.2.1",
+            "kl4-6.2.11",
+            "kl4-6.2.14",
+            "kl4-6.p1.3"
+          ]
+        },
+        {
+          "id": "jednostki-masy",
+          "title": "Gramy, dekagramy, kilogramy, tony",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.7"
+          ]
+        },
+        {
+          "id": "masa-w-praktyce",
+          "title": "Masa w praktyce: zakupy i przepisy",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.7",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "powtorka-miary",
+          "title": "Powtórka: długość i masa",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
         }
       ]
     },
     {
       "id": "ulamki-dziesietne",
       "title": "Ułamki dziesiętne — pierwsze kroki",
-      "summary": "Przecinek, który zmienia wszystko: pieniądze, długości, masy.",
+      "summary": "Przecinek, który zmienia wszystko: dziesiąte i setne części w pieniądzach, długościach i masach.",
       "sections": [
         "kl4-6.1",
         "kl4-6.2"
@@ -250,12 +854,31 @@
       "lessons": [
         {
           "id": "zapis-dziesietny",
-          "title": "Zapis dziesiętny ułamka",
+          "title": "Dziesiąte i setne części — zapis dziesiętny",
           "status": "plan",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.22",
             "kl4-6.1.23"
+          ]
+        },
+        {
+          "id": "ulamki-dziesietne-i-zwykle",
+          "title": "Ułamek dziesiętny i zwykły — dwa zapisy jednej liczby",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.22",
+            "kl4-6.1.23"
+          ]
+        },
+        {
+          "id": "ulamki-dziesietne-na-osi",
+          "title": "Ułamki dziesiętne na osi liczbowej",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.21"
           ]
         },
         {
@@ -275,138 +898,284 @@
           "requirements": [
             "kl4-6.1.26"
           ]
+        },
+        {
+          "id": "dodawanie-ulamkow-dziesietnych",
+          "title": "Dodawanie i odejmowanie ułamków dziesiętnych",
+          "status": "plan",
+          "minutes": 90,
+          "requirements": [
+            "kl4-6.1.28.a"
+          ]
+        },
+        {
+          "id": "zakupy-z-przecinkiem",
+          "title": "Zakupy z przecinkiem: ceny, reszta, promocje",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.28.a",
+            "kl4-6.1.35",
+            "kl4-6.2.13"
+          ]
+        },
+        {
+          "id": "powtorka-ulamki-dziesietne",
+          "title": "Powtórka: ułamki dziesiętne",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        },
+        {
+          "id": "sprawdzian-ulamki-dziesietne",
+          "title": "Sprawdzian: ułamki dziesiętne",
+          "kind": "sprawdzian",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.21",
+            "kl4-6.1.22",
+            "kl4-6.1.23",
+            "kl4-6.1.26",
+            "kl4-6.1.28.a",
+            "kl4-6.2.10"
+          ]
         }
       ]
     },
     {
-      "id": "figury-na-plaszczyznie",
-      "title": "Figury na płaszczyźnie",
-      "summary": "Od punktu do prostokąta: proste, kąty, wielokąty, koła.",
+      "id": "pole-prostokata",
+      "title": "Pole prostokąta i kwadratu",
+      "summary": "Ile kwadracików zmieści się w środku? Jednostki pola, pole prostokąta i figur z prostokątów.",
+      "sections": [
+        "kl4-6.4",
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "co-to-jest-pole",
+          "title": "Co to jest pole? Mierzymy kwadratami",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14",
+            "kl4-6.2.4"
+          ]
+        },
+        {
+          "id": "jednostki-pola",
+          "title": "Centymetr kwadratowy i metr kwadratowy",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.2.4"
+          ]
+        },
+        {
+          "id": "pole-prostokata",
+          "title": "Pole prostokąta i kwadratu",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14"
+          ]
+        },
+        {
+          "id": "pola-figur-z-prostokatow",
+          "title": "Pola figur złożonych z prostokątów",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14",
+            "kl4-6.6.1.b"
+          ]
+        },
+        {
+          "id": "pole-i-obwod",
+          "title": "Pole a obwód — dwie różne miary",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.14",
+            "kl4-6.4.15",
+            "kl4-6.6.3.a"
+          ]
+        },
+        {
+          "id": "powtorka-pole",
+          "title": "Powtórka: pole prostokąta",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "prostopadlosciany",
+      "title": "Prostopadłościany i sześciany",
+      "summary": "Bryły wokół nas: ściany, krawędzie, wierzchołki, siatki i budowle z sześcianów.",
       "sections": [
         "kl4-6.4"
       ],
       "lessons": [
         {
-          "id": "punkt-prosta-odcinek",
-          "title": "Punkt, prosta, półprosta, odcinek",
+          "id": "bryly-wokol-nas",
+          "title": "Bryły wokół nas",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.1"
+            "kl4-6.4.18"
           ]
         },
         {
-          "id": "proste-prostopadle-rownolegle",
-          "title": "Proste prostopadłe i równoległe",
+          "id": "prostopadloscian-i-szescian",
+          "title": "Prostopadłościan i sześcian: ściany, krawędzie, wierzchołki",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.3"
+            "kl4-6.4.18",
+            "kl4-6.4.19"
           ]
         },
         {
-          "id": "katy",
-          "title": "Kąty i ich rodzaje",
+          "id": "siatka-szescianu",
+          "title": "Siatka sześcianu",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.4.20"
+          ]
+        },
+        {
+          "id": "siatka-prostopadloscianu",
+          "title": "Siatka prostopadłościanu — model z kartonu",
           "kind": "laboratorium",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.2",
-            "kl4-6.2.3"
+            "kl4-6.4.20"
           ]
         },
         {
-          "id": "wielokaty",
-          "title": "Wielokąty",
+          "id": "budowle-z-szescianow",
+          "title": "Budowle z sześcianów — ćwiczymy wyobraźnię",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.5"
+            "kl4-6.4.18",
+            "kl4-6.6.3.c"
           ]
         },
         {
-          "id": "prostokat-i-kwadrat",
-          "title": "Prostokąt i kwadrat",
+          "id": "powtorka-bryly",
+          "title": "Powtórka: prostopadłościany i sześciany",
+          "kind": "powtorka",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "dane-wokol-nas",
+      "title": "Dane wokół nas",
+      "summary": "Tabele, diagramy i własne badanie w klasie. Projekt: budżet wycieczki klasowej.",
+      "sections": [
+        "kl4-6.5",
+        "kl4-6.1",
+        "kl4-6.2"
+      ],
+      "lessons": [
+        {
+          "id": "tabele",
+          "title": "Czytamy tabele",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.11"
+            "kl4-6.5.1"
           ]
         },
         {
-          "id": "kolo-i-okrag",
-          "title": "Koło i okrąg",
+          "id": "diagramy",
+          "title": "Diagramy słupkowe i piktogramy",
           "status": "plan",
           "minutes": 45,
           "requirements": [
-            "kl4-6.4.6"
+            "kl4-6.5.1"
           ]
         },
         {
-          "id": "obwody",
-          "title": "Obwód wielokąta",
+          "id": "badanie-w-klasie",
+          "title": "Badanie w klasie: zbieramy i porządkujemy dane",
+          "kind": "projekt",
           "status": "plan",
-          "minutes": 45,
+          "minutes": 90,
           "requirements": [
-            "kl4-6.4.15"
+            "kl4-6.5.2",
+            "kl4-6.5.1"
+          ]
+        },
+        {
+          "id": "projekt-wycieczka",
+          "title": "Projekt: planujemy wycieczkę klasową",
+          "kind": "projekt",
+          "status": "plan",
+          "minutes": 90,
+          "requirements": [
+            "kl4-6.p1.2",
+            "kl4-6.2.13",
+            "kl4-6.1.35",
+            "kl4-6.1.38"
           ]
         }
       ]
     },
     {
-      "id": "miary-w-zyciu",
-      "title": "Miary w życiu codziennym",
-      "summary": "Długość, masa, czas i pieniądze — z modułem ekonomiczno-finansowym.",
+      "id": "na-koniec-roku",
+      "title": "Na koniec roku",
+      "summary": "Wielka powtórka, sprawdzian roczny i łamigłówki na wakacje.",
       "sections": [
-        "kl4-6.2"
+        "kl4-6.1",
+        "kl4-6.4",
+        "kl4-6.6"
       ],
       "lessons": [
         {
-          "id": "jednostki-dlugosci",
-          "title": "Mierzymy i przeliczamy jednostki długości",
+          "id": "powtorka-liczby-i-dzialania",
+          "title": "Wielka powtórka: liczby i działania",
+          "kind": "powtorka",
           "status": "plan",
           "minutes": 45,
-          "requirements": [
-            "kl4-6.2.1",
-            "kl4-6.2.2"
-          ]
+          "requirements": []
         },
         {
-          "id": "jednostki-masy",
-          "title": "Gramy, dekagramy, kilogramy, tony",
+          "id": "powtorka-ulamki-i-figury",
+          "title": "Wielka powtórka: ułamki, miary i figury",
+          "kind": "powtorka",
           "status": "plan",
           "minutes": 45,
-          "requirements": [
-            "kl4-6.2.7"
-          ]
+          "requirements": []
         },
         {
-          "id": "kalendarz-i-zegar",
-          "title": "Obliczenia kalendarzowe i zegarowe",
-          "status": "plan",
-          "minutes": 45,
-          "requirements": [
-            "kl4-6.2.8",
-            "kl4-6.2.9"
-          ]
-        },
-        {
-          "id": "kieszonkowe",
-          "title": "Moje kieszonkowe — budżet i oszczędzanie",
-          "kind": "projekt",
-          "status": "plan",
-          "minutes": 45,
-          "requirements": [
-            "kl4-6.2.13"
-          ]
-        },
-        {
-          "id": "sprawdzian-semestralny",
-          "title": "Sprawdź się: liczby, ułamki, figury, miary",
+          "id": "sprawdzian-roczny",
+          "title": "Sprawdzian roczny",
           "kind": "sprawdzian",
           "status": "plan",
           "minutes": 45,
           "requirements": []
+        },
+        {
+          "id": "lamiglowki",
+          "title": "Łamigłówki i gry liczbowe na wakacje",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": [
+            "kl4-6.1.8",
+            "kl4-6.6.3.b",
+            "kl4-6.6.3.c"
+          ]
         }
       ]
     }

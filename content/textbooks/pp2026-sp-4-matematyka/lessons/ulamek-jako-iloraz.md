@@ -14,7 +14,62 @@ keywords: [dzielenie, iloraz, kreska ułamkowa]
 
 Na urodzinach Zosi zostały **3 pizze**, a chętnych jest **4 osoby**. Jak podzielić je sprawiedliwie?
 
-Najprościej pokroić każdą pizzę na 4 równe kawałki. Z każdej pizzy każda osoba dostaje $\frac{1}{4}$. Z trzech pizz — trzy takie kawałki:
+```steps
+title: Sprawiedliwy podział
+steps:
+  - icon: 🍕
+    text: 'Są **3** pizze i **4** osoby. Po całej pizzy dla każdego nie wystarczy.'
+  - text: 'Kroimy **każdą** pizzę na **4 równe** kawałki — tyle, ile jest osób.'
+  - text: 'Z każdej pizzy każda osoba dostaje **1** kawałek, czyli $\frac{1}{4}$ pizzy.'
+  - text: 'Pizze są trzy, więc każda osoba dostaje **3** takie kawałki: $\frac{3}{4}$ pizzy.'
+  - title: Wniosek
+    text: 'Dzieliliśmy 3 pizze na 4 osoby, czyli liczyliśmy $3 : 4$. Wynik to $\frac{3}{4}$.'
+done: Rozumiem!
+```
+
+## Rozdajemy kawałki
+
+```scene
+model: matematyka/podzial-pizzy
+title: Podział pizzy
+caption: Ustaw liczbę pizz i osób, a potem włącz „Rozdaj kawałki”. Kawałki z każdej pizzy lecą na talerze.
+height: 470
+controls:
+  - { id: pizze, label: Pizze, type: slider, min: 1, max: 5, value: 3 }
+  - { id: osoby, label: Osoby, type: slider, min: 2, max: 6, value: 4 }
+  - { id: rozdaj, label: Rozdaj kawałki, type: toggle }
+steps:
+  - title: Trzy pizze, cztery talerze
+    text: 'Na stole są **3** pizze, a przy stole siedzą **4** osoby: Ola, Kuba, Zosia i Tymek.'
+    focus: pizze
+    state: { pizze: 3, osoby: 4, rozdaj: false }
+  - title: Kroimy i rozdajemy
+    text: 'Każdą pizzę kroimy na **4** kawałki. Z każdej pizzy każda osoba dostaje po jednym kawałku. Patrz, jak lecą!'
+    state: { pizze: 3, osoby: 4, rozdaj: true }
+  - title: Porcja Oli
+    text: 'Na talerzu Oli leżą **3** ćwiartki. Ułożone obok siebie tworzą $\frac{3}{4}$ pizzy. Zatem $3 : 4 = \frac{3}{4}$.'
+    focus: porcja
+  - title: Dwie pizze, pięć osób
+    text: '2 pizze dla 5 osób: każdą pizzę kroimy na 5 kawałków, każdy dostaje 2 takie kawałki. $2 : 5 = \frac{2}{5}$.'
+    state: { pizze: 2, osoby: 5, rozdaj: true }
+  - title: Więcej niż cała
+    text: '5 pizz dla 2 osób: każdy dostaje 5 połówek — więcej niż całą pizzę! $5 : 2 = \frac{5}{2}$.'
+    state: { pizze: 5, osoby: 2, rozdaj: true }
+parts:
+  - id: pizze
+    name: Pizze — dzielna
+    text: 'Liczba pizz to **dzielna**. W ułamku trafia **nad kreskę** — do licznika.'
+  - id: talerze
+    name: Talerze — dzielnik
+    text: 'Liczba osób to **dzielnik**. Na tyle kawałków kroimy każdą pizzę — w ułamku to **mianownik**.'
+  - id: porcja
+    name: Porcja jednej osoby
+    text: 'Wynik dzielenia: tyle pizzy dostaje każda osoba. Przy 3 pizzach i 4 osobach to $\frac{3}{4}$.'
+```
+
+## Liczymy
+
+Zapiszmy to, co widać na talerzach. Z każdej pizzy każda osoba dostaje $\frac{1}{4}$. Z trzech pizz — trzy takie kawałki:
 
 $$
 \frac{1}{4} + \frac{1}{4} + \frac{1}{4} = \frac{3}{4}

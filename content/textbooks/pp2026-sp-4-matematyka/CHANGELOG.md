@@ -6,6 +6,65 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** — nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** — poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] — 2026-11-27
+
+### Dodano
+- **Plan całego roku szkolnego klasy IV**: 12 rozdziałów, 106 tematów, **115 jednostek po 45 minut** (tematy 90-minutowe liczone podwójnie). Przy 4 godzinach tygodniowo i ok. 37 tygodniach nauki (ok. 148 godzin) zostaje ok. 30 godzin rezerwy nauczyciela.
+
+  | rozdział | tematy | jednostki |
+  |---|---|---|
+  | Liczby naturalne bez tajemnic | 8 | 8 |
+  | Dodawanie i odejmowanie | 11 | 11 |
+  | Mnożenie i dzielenie | 17 | 20 |
+  | Czas i pieniądze | 8 | 8 |
+  | Figury na płaszczyźnie (z półrocznym sprawdzianem) | 14 | 14 |
+  | Ułamki zwykłe | 12 | 14 |
+  | Długość i masa | 7 | 8 |
+  | Ułamki dziesiętne — pierwsze kroki | 9 | 10 |
+  | Pole prostokąta i kwadratu | 6 | 6 |
+  | Prostopadłościany i sześciany | 6 | 6 |
+  | Dane wokół nas | 4 | 6 |
+  | Na koniec roku | 4 | 4 |
+
+- **Podział wymagań kl. IV–VI** (uzasadnienie także w `description`). Podstawa 2026 nie przypisuje wymagań do pojedynczych klas i każe uczyć spiralnie, więc klasa IV buduje fundament:
+  - *w klasie IV*: 1.1, 1.2, 1.8 (proste przypadki), 1.9–1.15, 1.17, 1.18, 1.20, 1.21, 1.22, 1.23, 1.26, 1.27 (jednakowe mianowniki), 1.28.a (proste przypadki), 1.31, 1.35–1.38, 2.1, 2.2, 2.4 (pierwsze jednostki pola), 2.7–2.11, 2.13, 2.14, 3.5 (tylko „ukryta liczba”), 4.1–4.3, 4.5, 4.6, 4.11 (prostokąt i kwadrat), 4.14 (pole prostokąta), 4.15, 4.18–4.20, 5.1, 5.2, 6.1–6.3, p1.2–p1.4;
+  - *wracają lub pojawiają się w klasach V–VI*: podzielność, liczby pierwsze, NWD i NWW (1.3–1.7), liczby całkowite (1.16), pełne skracanie i rozszerzanie ułamków (1.19 — w kl. IV tylko intuicja ułamków równych), działania na ułamkach o różnych mianownikach oraz mnożenie i dzielenie ułamków (1.27–1.30), rozwinięcia nieskończone i zaokrąglanie ułamków dziesiętnych (1.24, 1.25), liczby wymierne (1.32), procenty (1.33, 1.34), mierzenie kątów (2.3), objętość i przeliczanie jednostek pola i objętości (2.5, 2.6), prędkość (2.12), wyrażenia algebraiczne i równania (3.1–3.4), kąty przyległe i wierzchołkowe, trójkąty, pozostałe czworokąty, symetria, wysokości, układ współrzędnych (4.4, 4.7–4.13, 4.16, 4.17), pole powierzchni i objętość brył (4.21, 4.22), średnia arytmetyczna (5.3, 5.4), projekt z danymi i średnią (p1.1).
+- **Siedem lekcji rozdziału „Liczby naturalne bez tajemnic”** (status: szkic), każda z przewodnikiem `steps`, sceną `scene`, ćwiczeniami, „Sprawdź się” i podsumowaniem:
+  - *Dziesięć cyfr i system dziesiątkowy* — scena `matematyka/klocki-dziesiatkowe`,
+  - *Duże liczby: tysiące i miliony* — sceny `matematyka/liczydlo` i `matematyka/milion`,
+  - *Porównywanie liczb naturalnych* — scena `matematyka/wieze-klockow`,
+  - *Liczby naturalne na osi liczbowej* — scena `matematyka/os-liczbowa`,
+  - *Zaokrąglanie liczb naturalnych* — scena `matematyka/zaokraglanie` (do dziesiątek i do setek),
+  - *Jak liczyli Rzymianie — system rzymski* — scena `matematyka/liczby-rzymskie`,
+  - *Powtórka: liczby naturalne* — klocki, fiszki, quiz mieszany i zadania z rozumowaniem.
+- **Dziesięć nowych scen** w `apps/web/src/scenes/matematyka/`: klocki dziesiątkowe z wymianą 10 → 1 (3D), liczydło z klikanymi koralikami i klasami (3D), „od kostki do miliona” (3D), wieże do porównywania liczb (3D), oś liczbowa z przybliżaniem i skokami od zera (SVG), zaokrąglanie jako toczenie kulki (3D), liczby rzymskie budowane cyfra po cyfrze (SVG), pizza — część całości (3D), podział pizzy — ułamek jako iloraz (3D), czekolada nad osią — ułamki na osi (SVG). Kolory rzędów są wspólne dla scen i tekstów: jedności żółte, dziesiątki niebieskie, setki różowe, tysiące fioletowe.
+
+### Zmieniono
+- Układ rozdziałów (podział rozdziału o działaniach, nowe rozdziały). Według tabeli z nagłówka to zmiana MAJOR, ale podręcznik jest jeszcze przed publikacją (wersja 0.x), więc — zgodnie z SemVer — podbijamy MINOR.
+- Odświeżone lekcje o ułamkach według zasad z CONTENT_GUIDE §4a: *Ułamek — część całości* (przewodnik + scena `pizza` + scena `budowa-ulamka` do odkrywania), *Ułamki na osi liczbowej* (przewodnik „Od czekolady do osi” + scena `ulamki-na-osi`), *Ułamek jako wynik dzielenia* (przewodnik „Sprawiedliwy podział” + scena `podzial-pizzy`).
+- Zachowane `id` wszystkich lekcji z wersji 0.1.0; część z nich ma nowy tytuł lub miejsce:
+  - `porownywanie-i-zaokraglanie` → „Porównywanie liczb naturalnych” (zaokrąglanie ma osobną lekcję `zaokraglanie`, żeby nie wprowadzać dwóch pojęć naraz),
+  - rozdział `dzialania-na-liczbach-naturalnych` → „Dodawanie i odejmowanie”; mnożenie i dzielenie mają nowy rozdział `mnozenie-i-dzielenie-liczb` (tam trafiły m.in. `mnozenie-i-dzielenie`, `dzielenie-z-reszta`, `kwadraty-i-szesciany`, `kolejnosc-dzialan`, `powtorka-dzialania`),
+  - `sprytne-rachowanie` — tylko przemienność i łączność dodawania; rozdzielność w nowej lekcji `rozdzielnosc-mnozenia`,
+  - `kalendarz-i-zegar` i `kieszonkowe` — w nowym rozdziale „Czas i pieniądze”; `miary-w-zyciu` → „Długość i masa”,
+  - `katy` — tylko wymaganie 4.2 (mierzenie kątów przeniesione do kl. V),
+  - `sprawdzian-semestralny` — na końcu I półrocza (po figurach).
+
+### Wątpliwości merytoryczne (do recenzji)
+- Podział wymagań między klasy IV, V i VI to propozycja zespołu, nie zapis podstawy. Do decyzji nauczycieli: mierzenie kątów kątomierzem (2.3), rodzaje trójkątów (4.7) i symetria osiowa (4.12) bywają realizowane już w kl. IV.
+- Warunki realizacji mówią, że algorytmy działań pisemnych nie są wymagane. W planie są tematy z działaniami pisemnymi jako jedno z narzędzi (obok rachunku pamięciowego i zapisu obliczeń pośrednich) — do potwierdzenia, czy zostawić je w kl. IV.
+- Zapis liczb: czterocyfrowe bez odstępu (2305), od pięciu cyfr z odstępami między klasami (52 019) — zgodnie z polską typografią. W lekcji o dużych liczbach odstęp jest tłumaczony jako granica klas.
+- Oś liczbowa liczb naturalnych jest rysowana od zera w prawo (w praktyce półprosta), choć definicja mówi o prostej. Liczby ujemne pojawią się dopiero w kl. VI.
+- Zaokrąglanie „piątki w górę” jest przedstawione jako **umowa** (kulka na szczycie górki).
+- Dane rzeczywiste podane w przybliżeniu — sprawdzić przed publikacją: wysokości szczytów (Rysy 2499 m, Kasprowy Wierch 1987 m, Babia Góra 1725 m, Śnieżka 1603 m), „duży stadion — ponad 50 000 miejsc”, Warszawa „prawie 2 000 000” i Polska „około 37 000 000” mieszkańców.
+- Scena „milion”: sylwetka ucznia ma umowne ok. 140 cm, a sześcian o krawędzi 1 m opisano jako „mniej więcej do pasa dorosłej osoby” — to przybliżenia.
+- „C jak *centum*, M jak *mille*” podajemy jako sposób zapamiętania znaków; historia powstania znaków rzymskich jest bardziej złożona.
+- Lekcje mają po kilka zadań. Do utrwalenia przyda się osobny zbiór zadań (np. jako widżety `reveal`) — do uzgodnienia z nauczycielami.
+
+### Do zrobienia
+- Lekcje pozostałych rozdziałów (status: plan), w tym sprawdzian `sprawdzian-liczby-naturalne`.
+- Recenzja nauczycielska siedmiu nowych lekcji i trzech odświeżonych.
+
 ## [0.1.0] — 2026-11-27
 
 ### Dodano

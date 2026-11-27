@@ -12,13 +12,69 @@ keywords: [ułamek, licznik, mianownik, kreska ułamkowa, część całości]
 
 ## Pizza dla czterech osób
 
-Ola, Kuba, Zosia i Tymek zamówili jedną dużą pizzę. Pizzaiolo pokroił ją na **4 równe kawałki**. Każde z nich dostało jeden kawałek — czyli **jedną czwartą** pizzy. Zapisujemy to tak:
+Ola, Kuba, Zosia i Tymek zamówili jedną dużą pizzę. Jak ją sprawiedliwie podzielić? Odsłaniaj kolejne kroki.
 
-$$
-\frac{1}{4}
-$$
+```steps
+title: Skąd się bierze ułamek?
+steps:
+  - icon: 🍕
+    text: 'Na stole leży **jedna** cała pizza. To nasza **całość**.'
+  - text: 'Pizzaiolo kroi ją na **4 równe** kawałki — tak, żeby żaden nie był większy od innych.'
+  - text: 'Ola bierze **1** kawałek z **4**. To **jedna czwarta** pizzy. Zapisujemy: $\frac{1}{4}$.'
+  - text: 'Tymek oddaje Oli swój kawałek. Ola ma już **2** kawałki z 4, czyli **dwie czwarte**: $\frac{2}{4}$.'
+  - text: 'Gdy wszyscy zjedzą swoje kawałki, znikną **cztery czwarte** pizzy — cała pizza: $\frac{4}{4} = 1$.'
+  - title: Wniosek
+    text: 'Liczba **pod kreską** mówi, na ile równych części pokrojono całość. Liczba **nad kreską** mówi, ile części wzięto.'
+done: Rozumiem!
+```
 
-Gdy Tymek oddał swój kawałek Oli, Ola miała już **dwie czwarte** pizzy, czyli $\frac{2}{4}$. A gdy wszyscy zjedli swoje kawałki, zniknęły **cztery czwarte** — cała pizza.
+## Kroimy pizzę
+
+Teraz Ty jesteś pizzaiolo. Przejdź przewodnik, a potem krój pizzę suwakiem „Mianownik” i wybieraj kawałki suwakiem „Licznik”.
+
+```scene
+model: matematyka/pizza
+title: Pizza — ułamek jako część całości
+caption: Mianownik — na ile równych kawałków kroimy. Licznik — ile kawałków bierzemy. Wzięte kawałki wysuwają się do przodu.
+height: 450
+controls:
+  - { id: d, label: Mianownik, type: slider, min: 1, max: 12, value: 4 }
+  - { id: n, label: Licznik, type: slider, min: 0, max: 12, value: 1 }
+  - { id: slownie, label: Ułamek słownie, type: toggle, value: true }
+steps:
+  - title: Całość
+    text: 'Cała, niepokrojona pizza — to **całość**. Zapisujemy ją jako 1.'
+    focus: calosc
+    state: { d: 1, n: 0 }
+  - title: Mianownik
+    text: 'Kroimy pizzę na **4 równe** kawałki. Liczba kawałków, czyli 4, trafia **pod kreskę** — to **mianownik**.'
+    focus: calosc
+    state: { d: 4, n: 0 }
+  - title: Licznik
+    text: 'Ola bierze **1** kawałek. Liczba wziętych kawałków trafia **nad kreskę** — to **licznik**: $\frac{1}{4}$.'
+    focus: wziete
+    state: { d: 4, n: 1 }
+  - title: Trzy czwarte
+    text: 'Trzy kawałki z czterech to $\frac{3}{4}$ — trzy czwarte pizzy. Został jeden kawałek, czyli $\frac{1}{4}$.'
+    focus: wziete
+    state: { d: 4, n: 3 }
+  - title: Cała pizza
+    text: 'Wszystkie 4 kawałki to $\frac{4}{4}$ — cała pizza. Gdy licznik jest równy mianownikowi, ułamek to **1**.'
+    state: { d: 4, n: 4 }
+  - title: Inne krojenie
+    text: 'Pokrójmy pizzę na **8** kawałków i weźmy **6**. Na talerzu jest $\frac{6}{8}$ pizzy — popatrz, to tyle samo co $\frac{3}{4}$!'
+    state: { d: 8, n: 6 }
+parts:
+  - id: wziete
+    name: Wzięte kawałki
+    text: 'Kawałki, które bierzemy. Ich liczbę zapisujemy **nad kreską** — to **licznik**.'
+  - id: reszta
+    name: Pozostałe kawałki
+    text: 'Kawałki, które zostały na desce. Też tworzą ułamek: przy $\frac{3}{4}$ zostaje $\frac{1}{4}$.'
+  - id: calosc
+    name: Całość
+    text: 'Cała pizza. Na ile **równych** części ją pokroimy, tyle wynosi **mianownik**.'
+```
 
 ```callout
 kind: uwaga
@@ -52,6 +108,29 @@ Tak czytamy ułamki:
 | $\frac{2}{5}$ | dwie piąte |
 | $\frac{5}{8}$ | pięć ósmych |
 | $\frac{7}{10}$ | siedem dziesiątych |
+
+Kliknij każdą część ułamka na rysunku i sprawdź, co oznacza.
+
+```scene
+model: matematyka/budowa-ulamka
+title: Z czego składa się ułamek?
+height: 340
+start: explore
+params: { n: 3, d: 4 }
+parts:
+  - id: licznik
+    name: Licznik
+    text: 'Liczba **nad** kreską. Mówi, **ile części bierzemy**. W $\frac{3}{4}$ bierzemy 3 części.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: Oddziela licznik od mianownika.
+  - id: mianownik
+    name: Mianownik
+    text: 'Liczba **pod** kreską. Mówi, **na ile równych części** podzielono całość. W $\frac{3}{4}$ — na 4 części.'
+  - id: calosc
+    name: Całość
+    text: Koło to jedna cała pizza. Zamalowane kawałki to część, o której mówi ułamek.
+```
 
 ## Laboratorium ułamków
 

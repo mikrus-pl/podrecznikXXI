@@ -16,6 +16,75 @@ Na osi liczbowej każda liczba ma swój adres. Liczby naturalne $0, 1, 2, 3, \do
 
 A co leży **pomiędzy** $0$ i $1$? Ułamki! Żeby je znaleźć, dzielimy odcinek jednostkowy na równe części — dokładnie tak, jak kroiliśmy pizzę.
 
+```steps
+title: Od czekolady do osi
+steps:
+  - icon: 🍫
+    text: 'Nad odcinkiem od $0$ do $1$ kładziemy tabliczkę czekolady. Jest dokładnie tak długa jak odcinek jednostkowy.'
+  - text: 'Łamiemy ją na **4 równe** kawałki. Miejsca złamania przenosimy w dół, na oś — powstają kreski w równych odstępach.'
+  - text: 'Każdy kawałek czekolady to $\frac{1}{4}$ tabliczki. Na osi to jeden **skok** o długości $\frac{1}{4}$.'
+  - text: 'Od zera robimy **3** takie skoki i lądujemy w punkcie $\frac{3}{4}$.'
+  - title: Wniosek
+    text: '**Mianownik** mówi, na ile równych części dzielimy odcinek od 0 do 1. **Licznik** mówi, ile takich części odliczamy od zera.'
+done: Rozumiem!
+```
+
+## Czekolada nad osią
+
+```scene
+model: matematyka/ulamki-na-osi
+title: Czekolada nad osią liczbową
+caption: Mianownik dzieli czekoladę (i odcinek od 0 do 1) na równe części. Licznik mówi, ile skoków robimy od zera.
+height: 420
+controls:
+  - { id: d, label: Mianownik, type: slider, min: 1, max: 10, value: 4 }
+  - { id: n, label: Licznik, type: slider, min: 0, max: 20, value: 3 }
+  - { id: pasek, label: Czekolada nad osią, type: toggle, value: true }
+steps:
+  - title: Cała tabliczka
+    text: 'Nad odcinkiem od 0 do 1 leży **cała** tabliczka czekolady.'
+    focus: czekolada
+    state: { d: 1, n: 0, pasek: true }
+  - title: Łamiemy na 4
+    text: 'Łamiemy czekoladę na **4 równe** kawałki. Przerywane linie pokazują, gdzie cięcia „spadają” na oś. Odcinek od 0 do 1 ma teraz 4 równe działki.'
+    focus: dzialka
+    state: { d: 4, n: 0 }
+  - title: Jeden skok
+    text: 'Jeden kawałek = jedna działka = $\frac{1}{4}$. Robimy jeden skok od zera.'
+    focus: punkt
+    state: { d: 4, n: 1 }
+  - title: Trzy czwarte
+    text: 'Trzy skoki od zera — jesteśmy w punkcie $\frac{3}{4}$. Zielone kawałki czekolady pokazują to samo.'
+    focus: punkt
+    state: { d: 4, n: 3 }
+  - title: Cztery czwarte
+    text: 'Cztery skoki to cała tabliczka: $\frac{4}{4} = 1$. Lądujemy dokładnie na jedynce.'
+    focus: jeden
+    state: { d: 4, n: 4 }
+  - title: Za jedynką
+    text: 'Piąta ćwiartka jest już z **drugiej** tabliczki. Punkt $\frac{5}{4}$ leży za jedynką.'
+    state: { d: 4, n: 5 }
+  - title: Inny mianownik
+    text: 'Teraz dzielimy na **3** części. Dwa skoki po $\frac{1}{3}$ to $\frac{2}{3}$.'
+    state: { d: 3, n: 2 }
+parts:
+  - id: czekolada
+    name: Czekolada
+    text: 'Tabliczka ma długość odcinka od 0 do 1. Dzielimy ją na tyle równych kawałków, ile wynosi **mianownik**.'
+  - id: zero
+    name: Zero
+    text: Stąd zaczynamy odliczać skoki.
+  - id: jeden
+    name: Jeden
+    text: 'Koniec odcinka jednostkowego. Ułamki z licznikiem równym mianownikowi leżą właśnie tutaj.'
+  - id: dzialka
+    name: Działka
+    text: 'Jedna równa część odcinka od 0 do 1. Ma długość $\frac{1}{d}$, gdzie $d$ to mianownik.'
+  - id: punkt
+    name: Ułamek na osi
+    text: 'Punkt, do którego dochodzimy po tylu skokach, ile wynosi **licznik**.'
+```
+
 ```callout
 kind: wskazowka
 title: Przepis na ułamek na osi
