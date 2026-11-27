@@ -1,0 +1,502 @@
+/* ───── typografia lekcji ───── */
+
+.prose {
+  font-size: 18px;
+  line-height: 1.72;
+  color: #e6e3fa;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  position: relative;
+  font-size: clamp(26px, 3vw, 34px);
+  margin-top: 2.2em;
+  margin-bottom: 0.2em;
+  color: var(--text);
+}
+.prose h2 .anchor {
+  position: absolute;
+  left: -1.1em;
+  color: var(--el, var(--lime));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.prose h2:hover .anchor {
+  opacity: 1;
+}
+.prose h3 {
+  font-size: 21px;
+  margin-top: 1.8em;
+  color: var(--text);
+}
+.prose strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.prose a {
+  color: var(--el, var(--lime));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--el, var(--lime));
+}
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--el, var(--lime));
+  color: var(--muted);
+  font-style: italic;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.prose .code-block {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: #0b0a17;
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 14px;
+}
+.prose .code-block code {
+  background: none;
+  padding: 0;
+}
+.prose .table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15.5px;
+}
+.prose th,
+.prose td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.prose th {
+  background: var(--surface-2);
+  font-weight: 650;
+}
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--border);
+  margin: 2.4em 0;
+}
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 0;
+}
+.prose .katex {
+  font-size: 1.08em;
+}
+
+/* ───── widżety — wspólne ───── */
+
+.widget {
+  --w: var(--el, var(--lime));
+  margin: 2em 0;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--w) 28%, transparent);
+  background:
+    radial-gradient(600px 200px at 0% 0%, color-mix(in srgb, var(--w) 10%, transparent), transparent 70%),
+    rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.widget p {
+  margin: 0;
+}
+.widget-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--w);
+}
+.widget-error {
+  --w: var(--danger);
+}
+.widget-error pre {
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ───── quiz ───── */
+
+.quiz-q {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.quiz-q + .quiz-q {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.quiz-question {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.quiz-options {
+  display: grid;
+  gap: 8px;
+}
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s, transform 0.25s var(--ease-spring);
+}
+.quiz-option:hover {
+  border-color: var(--border-strong);
+  transform: translateX(3px);
+}
+.quiz-letter {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--surface-2);
+}
+.quiz-option.is-picked {
+  border-color: var(--w);
+}
+.quiz-option.is-correct {
+  border-color: var(--mint);
+  background: rgba(46, 229, 157, 0.1);
+}
+.quiz-option.is-correct .quiz-letter {
+  background: var(--mint);
+  color: #06130d;
+}
+.quiz-option.is-wrong {
+  border-color: var(--danger);
+  background: rgba(255, 90, 110, 0.08);
+  animation: shake 0.4s;
+}
+.quiz-option.is-wrong .quiz-letter {
+  background: var(--danger);
+  color: #1a0408;
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+.quiz-feedback {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 45%;
+}
+.quiz-result {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  animation: pop 0.3s var(--ease-spring);
+}
+.quiz-q.right .quiz-result strong {
+  color: var(--mint);
+}
+.quiz-q.wrong .quiz-result strong {
+  color: var(--sun);
+}
+
+/* ───── laboratorium ułamków ───── */
+
+.fraction-task {
+  font-weight: 600;
+  color: var(--text);
+}
+.fraction-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px;
+}
+.fraction-visual {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 240px;
+}
+.fraction-slice {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: color-mix(in srgb, var(--w) 70%, white);
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: fill 0.25s;
+}
+.fraction-slice:hover {
+  fill: color-mix(in srgb, var(--w) 25%, transparent);
+}
+.fraction-slice.on {
+  fill: var(--w);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--w) 60%, transparent));
+}
+.fraction-slice:focus {
+  outline: none;
+}
+.fraction-slice:focus-visible {
+  outline: none;
+  stroke-width: 3;
+  stroke: #fff;
+}
+.fraction-bar {
+  display: flex;
+  width: 260px;
+  height: 64px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--w) 70%, white);
+}
+.fraction-cell {
+  flex: 1;
+  border-right: 1.5px solid color-mix(in srgb, var(--w) 70%, white);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.25s;
+}
+.fraction-cell:last-child {
+  border-right: 0;
+}
+.fraction-cell.on {
+  background: var(--w);
+}
+.fraction-readout {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+.fraction-big {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 1.05;
+  color: var(--w);
+}
+.fraction-big i {
+  width: 100%;
+  min-width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+  margin: 4px 0;
+}
+.fraction-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.fraction-slider input {
+  accent-color: var(--w);
+  width: 160px;
+}
+.fraction-goal {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-weight: 600;
+  font-size: 14px;
+}
+.fraction-goal.ok {
+  background: rgba(46, 229, 157, 0.14);
+  color: var(--mint);
+}
+.widget.is-hit {
+  border-color: var(--mint);
+  box-shadow: 0 0 0 4px rgba(46, 229, 157, 0.12);
+}
+
+/* ───── fiszki ───── */
+
+.flashcard {
+  position: relative;
+  height: 210px;
+  perspective: 1000px;
+  border-radius: var(--radius);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.6s var(--ease-out);
+}
+.flashcard-face.front {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--w) 22%, transparent), rgba(255, 255, 255, 0.04));
+  border: 1px solid color-mix(in srgb, var(--w) 40%, transparent);
+}
+.flashcard-face.back {
+  background: var(--bg-3);
+  border: 1px solid var(--border-strong);
+  transform: rotateY(180deg);
+  font-weight: 450;
+  font-size: 17px;
+}
+.flashcard.flipped .front {
+  transform: rotateY(-180deg);
+}
+.flashcard.flipped .back {
+  transform: rotateY(0deg);
+}
+
+/* ───── zadanie z rozwiązaniem ───── */
+
+.reveal-box {
+  padding: 14px 18px;
+  border-radius: 14px;
+  animation: pop 0.3s var(--ease-spring);
+}
+.reveal-box.hint {
+  background: rgba(139, 108, 255, 0.1);
+  border: 1px solid rgba(139, 108, 255, 0.3);
+}
+.reveal-box.answer {
+  background: rgba(46, 229, 157, 0.08);
+  border: 1px solid rgba(46, 229, 157, 0.3);
+}
+
+/* ───── ramka (callout) ───── */
+
+.callout {
+  --c: var(--lime);
+  display: flex;
+  gap: 16px;
+  margin: 1.8em 0;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  font-size: 16.5px;
+}
+.callout-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: #0b0b12;
+  font-weight: 900;
+  font-size: 17px;
+}
+.callout-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--c);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.callout p {
+  margin: 0;
+}
+
+/* ───── oś liczbowa ───── */
+
+.numberline-svg {
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+.nl-axis {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 2;
+}
+.nl-tick {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.5;
+}
+.nl-tick.major {
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 2.2;
+}
+.nl-label {
+  fill: var(--muted);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.nl-point circle {
+  fill: var(--w);
+  filter: drop-shadow(0 0 8px var(--w));
+}
+.nl-point text {
+  fill: var(--w);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.prose .katex-display > .katex {
+  font-size: 1.5em;
+}
+.quiz-option .katex,
+.flashcard .katex,
+.reveal .katex {
+  font-size: 1.3em;
+}

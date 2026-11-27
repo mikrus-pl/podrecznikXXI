@@ -1,0 +1,8 @@
+{
+  "id": "pp2025-sp-5-historia", "versionId": "pp2025", "school": "sp", "grade": 5, "subjectId": "historia",
+  "title": "Historia", "version": "0.1.0", "status": "w-budowie", "updated": "2026-11-27",
+  "chapters": [ { "id": "sredniowiecze", "title": "Średniowiecze", "lessons": [
+    { "id": "feudalizm", "title": "Drabina feudalna", "status": "szkic", "requirements": ["II.1"] },
+    { "id": "rycerze", "title": "Rycerze", "requirements": ["II.2"] }
+  ] } ]
+}

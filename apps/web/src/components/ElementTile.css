@@ -1,0 +1,95 @@
+.element {
+  --el: var(--lime);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  text-align: left;
+  aspect-ratio: 1 / 1.08;
+  padding: 12px 13px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--el) 26%, transparent);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--el) 20%, transparent), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  color: var(--text);
+  transition: transform 0.35s var(--ease-spring), border-color 0.25s, box-shadow 0.3s, background 0.3s;
+  overflow: hidden;
+}
+button.element:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: color-mix(in srgb, var(--el) 70%, transparent);
+  box-shadow: 0 18px 50px -18px color-mix(in srgb, var(--el) 75%, transparent);
+}
+.element.is-selected {
+  border-color: var(--el);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--el) 45%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--el) 16%, transparent), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--el) 30%, transparent), 0 20px 60px -15px color-mix(in srgb, var(--el) 80%, transparent);
+}
+.element.is-disabled {
+  opacity: 0.35;
+  filter: grayscale(0.7);
+}
+.el-number {
+  grid-row: 1;
+  font-size: 11px;
+  color: var(--muted);
+}
+.el-badges {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+}
+.el-badges .mini {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--el) 22%, transparent);
+  color: var(--el);
+}
+.el-badges .mini.new {
+  background: var(--lime);
+  color: #0b0b12;
+}
+.el-symbol {
+  grid-row: 2;
+  align-self: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 3.2vw, 44px);
+  letter-spacing: -0.04em;
+  color: var(--el);
+  text-shadow: 0 0 26px color-mix(in srgb, var(--el) 55%, transparent);
+  line-height: 1;
+}
+.el-name {
+  grid-row: 3;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  min-height: 2.4em;
+}
+.el-mass {
+  grid-row: 4;
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: var(--dim);
+}
+.el-sm {
+  padding: 9px 10px;
+  border-radius: 14px;
+}
+.el-sm .el-symbol {
+  font-size: 26px;
+}
+.el-sm .el-name {
+  font-size: 11px;
+}
+.el-lg .el-symbol {
+  font-size: clamp(44px, 5vw, 64px);
+}

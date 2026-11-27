@@ -1,0 +1,4 @@
+[
+  { "versionId": "pp2024", "name": "Podstawa 2024", "shortName": "2024", "status": "archiwalna", "effectiveFrom": "2024-09-01" },
+  { "versionId": "pp2025", "name": "Podstawa 2025", "shortName": "2025", "status": "obowiazujaca", "effectiveFrom": "2025-09-01" }
+]

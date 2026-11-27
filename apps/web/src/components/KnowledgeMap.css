@@ -1,0 +1,122 @@
+.kmap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(closest-side, color-mix(in srgb, var(--el) 10%, transparent), transparent),
+    rgba(255, 255, 255, 0.015);
+  overflow: hidden;
+}
+.kmap-svg {
+  width: 100%;
+  height: auto;
+  max-height: 86vh;
+  margin: 0 auto;
+}
+.kmap-info {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 2;
+  max-width: min(380px, calc(100% - 32px));
+  padding: 14px 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  background: rgba(12, 11, 24, 0.82);
+}
+.kmap-info strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+}
+.kmap-lesson {
+  color: var(--el);
+  font-weight: 500;
+}
+.kmap-orbit {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.12);
+  stroke-dasharray: 3 7;
+}
+.kmap-orbit.faint {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+.kmap-spoke {
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 1;
+  transition: stroke 0.2s;
+}
+.kmap-spoke.on {
+  stroke: var(--el);
+  stroke-width: 1.5;
+}
+.kmap-symbol {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 34px;
+  fill: #0b0b12;
+  letter-spacing: -0.04em;
+}
+.kmap-cluster {
+  transition: opacity 0.25s;
+}
+.kmap-cluster.dim {
+  opacity: 0.25;
+}
+.kmap-dot {
+  fill: transparent;
+  stroke: color-mix(in srgb, var(--el) 65%, white);
+  stroke-width: 1.4;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotIn 0.6s var(--ease-spring) both;
+  transition: transform 0.2s var(--ease-spring), fill 0.2s;
+}
+.kmap-dot:focus {
+  outline: none;
+}
+.kmap-dot:hover,
+.kmap-dot:focus-visible {
+  transform: scale(1.9);
+  fill: var(--el);
+  outline: none;
+}
+.kmap-dot.content {
+  fill: color-mix(in srgb, var(--el) 35%, transparent);
+  stroke: var(--el);
+}
+.kmap-dot.done {
+  fill: var(--el);
+  filter: drop-shadow(0 0 6px var(--el));
+}
+@keyframes dotIn {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+.kmap-node {
+  cursor: default;
+}
+.kmap-node-bg {
+  fill: #0d0b1c;
+  stroke: color-mix(in srgb, var(--el) 60%, transparent);
+  stroke-width: 1.5;
+}
+.kmap-node-ring {
+  fill: none;
+  stroke: var(--el);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.kmap-node-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  fill: var(--text);
+}

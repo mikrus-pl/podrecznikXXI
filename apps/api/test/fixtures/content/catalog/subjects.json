@@ -1,0 +1,5 @@
+[
+  { "id": "historia", "name": "Historia", "symbol": "Hi", "color": "#ffcc33", "group": "humanistyczne", "distribution": "sequential" },
+  { "id": "jezyk-polski", "name": "Język polski", "symbol": "Pl", "color": "#ff4f8b", "group": "jezykowe", "distribution": "spiral" },
+  { "id": "fizyka", "name": "Fizyka", "symbol": "Fi", "color": "#5b8cff", "group": "przyrodnicze", "distribution": "sequential" }
+]

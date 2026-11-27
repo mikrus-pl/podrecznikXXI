@@ -1,0 +1,41 @@
+import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
+import { createBrowserRouter } from "react-router";
+import { Layout } from "./components/Layout";
+import { AboutPage } from "./pages/About";
+import { HomePage } from "./pages/Home";
+import { LearnPage } from "./pages/Learn";
+import { NotFoundPage } from "./pages/NotFound";
+import { TocPage } from "./pages/Toc";
+
+// Ciężkie widoki (Markdown, KaTeX) ładujemy dopiero, gdy są potrzebne.
+const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m.LessonPage })));
+const CurriculumPage = lazy(() => import("./pages/Curriculum").then((m) => ({ default: m.CurriculumPage })));
+const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
+
+const Fallback = () => (
+  <div className="page">
+    <div className="skeleton" style={{ height: 320, marginTop: 40 }} />
+  </div>
+);
+
+const withSuspense = (C: LazyExoticComponent<ComponentType>) => (
+  <Suspense fallback={<Fallback />}>
+    <C />
+  </Suspense>
+);
+
+export const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/nauka", element: <LearnPage /> },
+      { path: "/podrecznik/:versionId/:school/:grade/:subjectId", element: <TocPage /> },
+      { path: "/lekcja/:textbookId/:lessonId", element: withSuspense(LessonPage) },
+      { path: "/podstawa/:versionId/:school/:subjectId", element: withSuspense(CurriculumPage) },
+      { path: "/wersje", element: withSuspense(VersionsPage) },
+      { path: "/o-projekcie", element: <AboutPage /> },
+      { path: "*", element: <NotFoundPage /> },
+    ],
+  },
+]);

@@ -1,0 +1,7 @@
+{
+  "versionId": "pp2025", "school": "lo",
+  "subjects": [
+    { "subjectId": "fizyka", "name": "Fizyka", "stage": "lo", "level": "podstawowy", "grades": [1,2,3], "file": "fizyka.podstawowy.json" },
+    { "subjectId": "fizyka", "name": "Fizyka", "stage": "lo", "level": "rozszerzony", "grades": [1,2,3,4], "file": "fizyka.rozszerzony.json" }
+  ]
+}

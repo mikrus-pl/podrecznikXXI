@@ -1,0 +1,62 @@
+/**
+ * Walidacja całej treści w content/ (to samo, co robi serwer przy starcie).
+ * Użycie: npm run content:validate   — kod wyjścia 1, jeśli są problemy.
+ */
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { existsSync, readFileSync } from "node:fs";
+import { flattenRequirements } from "@podrecznik/shared";
+import { parse as parseYaml } from "yaml";
+import { ContentStore } from "../apps/api/src/content/store.js";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const store = new ContentStore(join(root, "content")).load();
+const issues = [...store.issues];
+
+// powiązania lekcji z wymaganiami: każdy kod musi istnieć w podstawie
+for (const { manifest } of store.textbooks.values()) {
+  const resolved = store.resolveSet(manifest.versionId, manifest.school, manifest.subjectId, manifest.level, manifest.variant);
+  if (!resolved) {
+    issues.push({ file: `textbooks/${manifest.id}`, message: "brak zestawu wymagań dla tego podręcznika (kody wymagań nie są sprawdzane)" });
+    continue;
+  }
+  const codes = new Set(flattenRequirements(resolved.set.sections).map((r) => r.code));
+  for (const ch of manifest.chapters)
+    for (const l of ch.lessons)
+      for (const c of l.requirements)
+        if (!codes.has(c)) issues.push({ file: `textbooks/${manifest.id}`, message: `lekcja ${l.id}: nieznany kod wymagania ${c}` });
+}
+
+// widżety w lekcjach: każdy blok ```quiz|fraction|… musi być poprawnym YAML-em
+const WIDGETS = ["quiz", "fraction", "flashcards", "reveal", "callout", "numberline"];
+for (const { manifest, dir } of store.textbooks.values()) {
+  for (const ch of manifest.chapters)
+    for (const l of ch.lessons) {
+      const file = join(dir, "lessons", `${l.id}.md`);
+      if (!existsSync(file)) continue;
+      const src = readFileSync(file, "utf8");
+      const re = /^```([\w-]+)\n([\s\S]*?)^```/gm;
+      for (let m = re.exec(src); m; m = re.exec(src)) {
+        if (!WIDGETS.includes(m[1]!)) continue;
+        try {
+          const spec = parseYaml(m[2]!);
+          if (!spec || typeof spec !== "object") throw new Error("pusty widżet");
+        } catch (err) {
+          const line = src.slice(0, m.index).split("\n").length;
+          issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md:${line}`, message: `widżet ${m[1]}: ${(err as Error).message.split("\n")[0]}` });
+        }
+      }
+      try {
+        store.readLesson(manifest.id, l.id);
+      } catch (err) {
+        issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md`, message: (err as Error).message });
+      }
+    }
+}
+
+const s = store.stats();
+console.log(`treść ${store.revision}: ${store.versions.length} wersji, ${s.requirementSets} zestawów wymagań, ${s.requirements} wymagań, ${s.curatedTextbooks} podręczników, ${s.lessonsWithContent} lekcji`);
+if (issues.length) {
+  for (const i of issues) console.log(`  ⚠ ${i.file}: ${i.message}`);
+  process.exitCode = 1;
+} else console.log("✓ treść poprawna");

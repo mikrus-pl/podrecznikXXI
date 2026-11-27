@@ -1,0 +1,128 @@
+import { isValidElement, type ReactElement, type ReactNode } from "react";
+import ReactMarkdown, { type Components } from "react-markdown";
+import rehypeKatex from "rehype-katex";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import { parse as parseYaml } from "yaml";
+import { slugify } from "@podrecznik/shared";
+import { Callout, type CalloutSpec } from "./widgets/Callout";
+import { Flashcards, type FlashcardsSpec } from "./widgets/Flashcards";
+import { FractionLab, type FractionSpec } from "./widgets/FractionLab";
+import { NumberLine, type NumberLineSpec } from "./widgets/NumberLine";
+import { Quiz, type QuizSpec } from "./widgets/Quiz";
+import { Reveal, type RevealSpec } from "./widgets/Reveal";
+import "katex/dist/katex.min.css";
+import "./widgets/widgets.css";
+
+/**
+ * Widżety osadzamy w Markdownie jako bloki kodu z YAML-em:
+ *
+ * ```quiz
+ * question: Ile to 1/2 + 1/4?
+ * options:
+ *   - text: "3/4"
+ *     correct: true
+ *   - text: "2/6"
+ * ```
+ */
+const WIDGETS: Record<string, (spec: never) => ReactNode> = {
+  quiz: (s: QuizSpec) => <Quiz spec={s} />,
+  fraction: (s: FractionSpec) => <FractionLab spec={s} />,
+  flashcards: (s: FlashcardsSpec) => <Flashcards spec={s} />,
+  reveal: (s: RevealSpec) => <Reveal spec={s} />,
+  callout: (s: CalloutSpec) => <Callout spec={s} />,
+  numberline: (s: NumberLineSpec) => <NumberLine spec={s} />,
+};
+
+export const WIDGET_NAMES = Object.keys(WIDGETS);
+
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (isValidElement(node)) return textOf((node.props as { children?: ReactNode }).children);
+  return "";
+}
+
+function WidgetError({ name, error }: { name: string; error: string }) {
+  return (
+    <div className="widget widget-error">
+      <div className="widget-label">⚠ Błąd widżetu „{name}”</div>
+      <pre className="mono">{error}</pre>
+    </div>
+  );
+}
+
+const components: Components = {
+  pre({ children }) {
+    const child = Array.isArray(children) ? children[0] : children;
+    if (isValidElement(child)) {
+      const el = child as ReactElement<{ className?: string; children?: ReactNode }>;
+      const lang = /language-([\w-]+)/.exec(el.props.className ?? "")?.[1];
+      if (lang && WIDGETS[lang]) {
+        try {
+          const spec = parseYaml(textOf(el.props.children)) ?? {};
+          return <>{WIDGETS[lang](spec as never)}</>;
+        } catch (err) {
+          return <WidgetError name={lang} error={(err as Error).message} />;
+        }
+      }
+    }
+    return <pre className="code-block">{children}</pre>;
+  },
+  h2({ children }) {
+    const id = slugify(textOf(children));
+    return (
+      <h2 id={id}>
+        <a href={`#${id}`} className="anchor" aria-hidden="true">
+          #
+        </a>
+        {children}
+      </h2>
+    );
+  },
+  h3({ children }) {
+    return <h3 id={slugify(textOf(children))}>{children}</h3>;
+  },
+  table({ children }) {
+    return (
+      <div className="table-wrap">
+        <table>{children}</table>
+      </div>
+    );
+  },
+  a({ href, children }) {
+    const external = href?.startsWith("http");
+    return (
+      <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+        {children}
+      </a>
+    );
+  },
+};
+
+const remarkPlugins = [remarkGfm, remarkMath];
+const rehypePlugins = [rehypeKatex];
+
+export function LessonMarkdown({ markdown }: { markdown: string }) {
+  return (
+    <div className="prose">
+      <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>
+        {markdown}
+      </ReactMarkdown>
+    </div>
+  );
+}
+
+/** Nagłówki h2 do bocznego spisu lekcji. */
+export function extractHeadings(markdown: string): { id: string; text: string }[] {
+  const out: { id: string; text: string }[] = [];
+  let inFence = false;
+  for (const line of markdown.split("\n")) {
+    if (line.startsWith("```")) inFence = !inFence;
+    if (!inFence && line.startsWith("## ")) {
+      const text = line.slice(3).replace(/[*_`]/g, "").trim();
+      out.push({ id: slugify(text), text });
+    }
+  }
+  return out;
+}

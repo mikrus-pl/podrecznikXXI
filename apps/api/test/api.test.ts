@@ -1,0 +1,143 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { beforeAll, describe, expect, it } from "vitest";
+import type { LessonResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
+import { buildApp } from "../src/app.js";
+import { ContentStore } from "../src/content/store.js";
+import { generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
+
+const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), "fixtures/content");
+let store: ContentStore;
+
+beforeAll(() => {
+  store = new ContentStore(FIXTURES).load();
+});
+
+describe("ContentStore", () => {
+  it("ładuje treść bez problemów walidacji", () => {
+    expect(store.issues).toEqual([]);
+    expect(store.versions.map((v) => v.versionId)).toEqual(["pp2024", "pp2025"]);
+    expect(store.sets.size).toBe(4);
+    expect(store.textbooks.size).toBe(1);
+  });
+
+  it("rozwiązuje dziedziczenie wersji (pp2025 → pp2024)", () => {
+    const r = store.resolveSet("pp2025", "sp", "historia", null, null);
+    expect(r?.resolvedFrom).toBe("pp2024");
+    expect(r?.set.sections).toHaveLength(5);
+  });
+
+  it("rozróżnia poziomy w liceum", () => {
+    expect(store.resolveSet("pp2025", "lo", "fizyka", "rozszerzony", null)?.set.level).toBe("rozszerzony");
+    expect(store.resolveSet("pp2025", "lo", "fizyka", null, null)).toBeNull();
+  });
+
+  it("oznacza lekcje z treścią", () => {
+    const tb = store.curatedTextbook("pp2025-sp-5-historia")!;
+    const [feudalizm, rycerze] = tb.manifest.chapters[0]!.lessons;
+    expect(feudalizm!.hasContent).toBe(true);
+    expect(rycerze!.hasContent).toBe(false);
+  });
+});
+
+describe("generator spisu treści", () => {
+  it("dzieli przedmiot sekwencyjny na klasy proporcjonalnie", () => {
+    const set = store.resolveSet("pp2024", "sp", "historia", null, null)!.set;
+    const subject = store.subject("historia");
+    const perGrade = [4, 5, 6, 7, 8].map((g) => sectionsForGrade(set, g, subject).map((s) => s.code));
+    expect(perGrade).toEqual([["I"], ["II"], ["III"], ["IV"], ["V"]]);
+  });
+
+  it("respektuje jawne klasy działów z rozporządzenia", () => {
+    const set = store.resolveSet("pp2024", "sp", "jezyk-polski", null, null)!.set;
+    const subject = store.subject("jezyk-polski");
+    expect(sectionsForGrade(set, 5, subject).map((s) => s.code)).toEqual(["I"]);
+    expect(sectionsForGrade(set, 8, subject).map((s) => s.code)).toEqual(["II"]);
+  });
+
+  it("rozwija nagłówki grup w tematy", () => {
+    const set = store.resolveSet("pp2024", "sp", "jezyk-polski", null, null)!.set;
+    const tb = generateTextbook({ set, versionId: "pp2024", school: "sp", grade: 4, subject: store.subject("jezyk-polski"), level: null, variant: null });
+    expect(tb.id).toBe("pp2024-sp-4-jezyk-polski");
+    expect(tb.chapters[0]!.lessons.map((l) => l.requirements)).toEqual([["I.1.1"], ["I.1.2"]]);
+    expect(tb.chapters[0]!.lessons[0]!.title).toBe("Omawia elementy świata przedstawionego");
+  });
+
+  it("skraca długie tytuły tematów", () => {
+    const t = lessonTitleFromRequirement("a".repeat(30) + " " + "b".repeat(40) + " " + "c".repeat(40) + ";");
+    expect(t.length).toBeLessThanOrEqual(97);
+    expect(t.endsWith("…")).toBe(true);
+  });
+});
+
+describe("API", () => {
+  const appP = buildApp(() => store, { logger: false });
+
+  it("GET /api/catalog", async () => {
+    const app = await appP;
+    const res = await app.inject("/api/catalog");
+    expect(res.statusCode).toBe(200);
+    expect(res.json().stats.requirementSets).toBe(4);
+  });
+
+  it("GET /api/offerings — grupuje poziomy przedmiotu", async () => {
+    const app = await appP;
+    const res = await app.inject("/api/offerings?versionId=pp2025&school=lo&grade=4");
+    const body = res.json<OfferingsResponse>();
+    expect(body.subjects).toHaveLength(1);
+    expect(body.subjects[0]!.levels).toEqual(["rozszerzony"]);
+    const res1 = await app.inject("/api/offerings?versionId=pp2025&school=lo&grade=1");
+    expect(res1.json<OfferingsResponse>().subjects[0]!.levels).toEqual(["podstawowy", "rozszerzony"]);
+  });
+
+  it("GET /api/offerings — waliduje parametry", async () => {
+    const app = await appP;
+    expect((await app.inject("/api/offerings?versionId=pp2025&school=xx&grade=1")).statusCode).toBe(400);
+  });
+
+  it("GET /api/curricula — dziedziczone wymagania", async () => {
+    const app = await appP;
+    const body = (await app.inject("/api/curricula/pp2025/sp/historia")).json<RequirementSetResponse>();
+    expect(body.resolvedFrom).toBe("pp2024");
+    expect(body.requirementCount).toBe(10);
+  });
+
+  it("GET /api/toc — podręcznik opracowany z pokryciem", async () => {
+    const app = await appP;
+    const body = (await app.inject("/api/toc/pp2025/sp/5/historia")).json<TocResponse>();
+    expect(body.origin).toBe("curated");
+    expect(body.requirements.covered).toBe(1);
+    expect(body.requirements.index["II.1"]).toBe("opisuje feudalizm");
+  });
+
+  it("GET /api/toc — szkic generowany", async () => {
+    const app = await appP;
+    const body = (await app.inject("/api/toc/pp2025/sp/8/historia")).json<TocResponse>();
+    expect(body.origin).toBe("generated");
+    expect(body.textbook.chapters.map((c) => c.sections[0])).toEqual(["V"]);
+  });
+
+  it("GET /api/toc — 404 bez danych", async () => {
+    const app = await appP;
+    expect((await app.inject("/api/toc/pp2025/sp/5/chemia")).statusCode).toBe(404);
+  });
+
+  it("GET /api/lessons", async () => {
+    const app = await appP;
+    const body = (await app.inject("/api/lessons/pp2025-sp-5-historia/feudalizm")).json<LessonResponse>();
+    expect(body.frontmatter.title).toBe("Drabina feudalna");
+    expect(body.requirements).toEqual([{ code: "II.1", text: "opisuje feudalizm" }]);
+    expect(body.next?.id).toBe("rycerze");
+    expect((await app.inject("/api/lessons/pp2025-sp-5-historia/..%2F..%2Fsecret")).statusCode).toBe(404);
+  });
+
+  it("GET /api/search — bez polskich znaków", async () => {
+    const app = await appP;
+    const body = (await app.inject("/api/search?q=sredniowiecze")).json<SearchResponse>();
+    expect(body.hits.length).toBe(0);
+    const b2 = (await app.inject("/api/search?q=powstania")).json<SearchResponse>();
+    expect(b2.hits.some((h) => h.code === "IV.2")).toBe(true);
+    const b3 = (await app.inject("/api/search?q=drabina")).json<SearchResponse>();
+    expect(b3.hits[0]?.kind).toBe("lesson");
+  });
+});

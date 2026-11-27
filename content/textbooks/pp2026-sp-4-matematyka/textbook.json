@@ -1,0 +1,141 @@
+{
+  "id": "pp2026-sp-4-matematyka",
+  "versionId": "pp2026",
+  "school": "sp",
+  "grade": 4,
+  "subjectId": "matematyka",
+  "level": null,
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Podręcznik wzorcowy — klasa IV, nowa podstawa programowa 2026",
+  "version": "0.1.0",
+  "status": "w-budowie",
+  "updated": "2026-11-27",
+  "authors": ["Zespół Podręcznik XXI"],
+  "description": "Wzorcowy podręcznik pokazujący docelowy format: rozkład materiału powiązany z wymaganiami podstawy programowej 2026 (klasy IV–VI) i w pełni interaktywne lekcje w rozdziale o ułamkach zwykłych.",
+  "chapters": [
+    {
+      "id": "liczby-naturalne",
+      "title": "Liczby naturalne bez tajemnic",
+      "summary": "System dziesiątkowy, oś liczbowa i zapis rzymski.",
+      "sections": ["1"],
+      "lessons": [
+        { "id": "system-dziesiatkowy", "title": "Cyfry, liczby i system dziesiątkowy", "status": "plan", "minutes": 45, "requirements": ["1.1"] },
+        { "id": "porownywanie-i-zaokraglanie", "title": "Porównywanie i zaokrąglanie liczb naturalnych", "status": "plan", "minutes": 45, "requirements": ["1.1"] },
+        { "id": "os-liczbowa", "title": "Liczby naturalne na osi liczbowej", "status": "plan", "minutes": 45, "requirements": ["1.1"] },
+        { "id": "system-rzymski", "title": "Jak liczyli Rzymianie — system rzymski", "status": "plan", "minutes": 45, "requirements": ["1.2"] }
+      ]
+    },
+    {
+      "id": "dzialania-na-liczbach-naturalnych",
+      "title": "Działania na liczbach naturalnych",
+      "summary": "Rachunek pamięciowy i pisemny, sprytne strategie, kolejność działań.",
+      "sections": ["1"],
+      "lessons": [
+        { "id": "dodawanie-i-odejmowanie", "title": "Dodawanie i odejmowanie — w pamięci i na papierze", "status": "plan", "minutes": 45, "requirements": ["1.9"] },
+        { "id": "mnozenie-i-dzielenie", "title": "Mnożenie i dzielenie przez liczby jedno- i dwucyfrowe", "status": "plan", "minutes": 45, "requirements": ["1.10"] },
+        { "id": "dzielenie-podzial-i-mieszczenie", "title": "Dzielenie jako podział i jako mieszczenie", "status": "plan", "minutes": 45, "requirements": ["1.11"] },
+        { "id": "sprytne-rachowanie", "title": "Sprytne rachowanie: przemienność, łączność, rozdzielność", "status": "plan", "minutes": 45, "requirements": ["1.12"] },
+        { "id": "dzielenie-z-reszta", "title": "Dzielenie z resztą", "status": "plan", "minutes": 45, "requirements": ["1.13"] },
+        { "id": "o-ile-wiecej-ile-razy-wiecej", "title": "O ile więcej? Ile razy więcej?", "status": "plan", "minutes": 45, "requirements": ["1.14"] },
+        { "id": "kwadraty-i-szesciany", "title": "Potęgi: kwadraty i sześciany liczb", "status": "plan", "minutes": 45, "requirements": ["1.15"] },
+        { "id": "kolejnosc-dzialan", "title": "Kolejność wykonywania działań", "status": "plan", "minutes": 45, "requirements": ["1.36"] },
+        { "id": "szacowanie", "title": "Szacowanie wyników — czy to ma sens?", "status": "plan", "minutes": 45, "requirements": ["1.37"] },
+        { "id": "powtorka-dzialania", "title": "Powtórka: działania na liczbach naturalnych", "kind": "powtorka", "status": "plan", "minutes": 45, "requirements": [] }
+      ]
+    },
+    {
+      "id": "ulamki-zwykle",
+      "title": "Ułamki zwykłe",
+      "summary": "Część całości, iloraz i liczby mieszane — z laboratorium ułamków.",
+      "sections": ["1"],
+      "lessons": [
+        {
+          "id": "ulamek-jako-czesc-calosci",
+          "title": "Ułamek — część całości",
+          "summary": "Licznik, mianownik i kreska ułamkowa na przykładzie pizzy i czekolady.",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": ["1.17"]
+        },
+        {
+          "id": "ulamki-na-osi-liczbowej",
+          "title": "Ułamki na osi liczbowej",
+          "summary": "Gdzie mieszka 3/4? Dzielimy odcinek jednostkowy na równe części.",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": ["1.21"]
+        },
+        {
+          "id": "ulamek-jako-iloraz",
+          "title": "Ułamek jako wynik dzielenia",
+          "summary": "3 pizze na 4 osoby — ile dostanie każdy?",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": ["1.18"]
+        },
+        {
+          "id": "liczby-mieszane",
+          "title": "Ułamki niewłaściwe i liczby mieszane",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": ["1.20"]
+        },
+        {
+          "id": "porownywanie-ulamkow",
+          "title": "Porównywanie ułamków o jednakowych licznikach lub mianownikach",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": ["1.26"]
+        },
+        {
+          "id": "dodawanie-ulamkow",
+          "title": "Dodawanie i odejmowanie ułamków o jednakowych mianownikach",
+          "status": "plan",
+          "minutes": 45,
+          "requirements": ["1.27"]
+        },
+        { "id": "projekt-ulamki-w-kuchni", "title": "Projekt: ułamki w kuchni — przepis na 4 i na 6 osób", "kind": "projekt", "status": "plan", "minutes": 90, "requirements": ["1.17", "1.31"] }
+      ]
+    },
+    {
+      "id": "ulamki-dziesietne",
+      "title": "Ułamki dziesiętne — pierwsze kroki",
+      "summary": "Przecinek, który zmienia wszystko: pieniądze, długości, masy.",
+      "sections": ["1", "2"],
+      "lessons": [
+        { "id": "zapis-dziesietny", "title": "Zapis dziesiętny ułamka", "status": "plan", "minutes": 45, "requirements": ["1.22", "1.23"] },
+        { "id": "wyrazenia-dwumianowane", "title": "Złotówki i grosze, metry i centymetry", "status": "plan", "minutes": 45, "requirements": ["2.10"] },
+        { "id": "porownywanie-ulamkow-dziesietnych", "title": "Porównywanie ułamków dziesiętnych", "status": "plan", "minutes": 45, "requirements": ["1.26"] }
+      ]
+    },
+    {
+      "id": "figury-na-plaszczyznie",
+      "title": "Figury na płaszczyźnie",
+      "summary": "Od punktu do prostokąta: proste, kąty, wielokąty, koła.",
+      "sections": ["4"],
+      "lessons": [
+        { "id": "punkt-prosta-odcinek", "title": "Punkt, prosta, półprosta, odcinek", "status": "plan", "minutes": 45, "requirements": ["4.1"] },
+        { "id": "proste-prostopadle-rownolegle", "title": "Proste prostopadłe i równoległe", "status": "plan", "minutes": 45, "requirements": ["4.3"] },
+        { "id": "katy", "title": "Kąty i ich rodzaje", "kind": "laboratorium", "status": "plan", "minutes": 45, "requirements": ["4.2", "2.3"] },
+        { "id": "wielokaty", "title": "Wielokąty", "status": "plan", "minutes": 45, "requirements": ["4.5"] },
+        { "id": "prostokat-i-kwadrat", "title": "Prostokąt i kwadrat", "status": "plan", "minutes": 45, "requirements": ["4.11"] },
+        { "id": "kolo-i-okrag", "title": "Koło i okrąg", "status": "plan", "minutes": 45, "requirements": ["4.6"] },
+        { "id": "obwody", "title": "Obwód wielokąta", "status": "plan", "minutes": 45, "requirements": ["4.15"] }
+      ]
+    },
+    {
+      "id": "miary-w-zyciu",
+      "title": "Miary w życiu codziennym",
+      "summary": "Długość, masa, czas i pieniądze — z modułem ekonomiczno-finansowym.",
+      "sections": ["2"],
+      "lessons": [
+        { "id": "jednostki-dlugosci", "title": "Mierzymy i przeliczamy jednostki długości", "status": "plan", "minutes": 45, "requirements": ["2.1", "2.2"] },
+        { "id": "jednostki-masy", "title": "Gramy, dekagramy, kilogramy, tony", "status": "plan", "minutes": 45, "requirements": ["2.7"] },
+        { "id": "kalendarz-i-zegar", "title": "Obliczenia kalendarzowe i zegarowe", "status": "plan", "minutes": 45, "requirements": ["2.8", "2.9"] },
+        { "id": "kieszonkowe", "title": "Moje kieszonkowe — budżet i oszczędzanie", "kind": "projekt", "status": "plan", "minutes": 45, "requirements": ["2.13"] },
+        { "id": "sprawdzian-semestralny", "title": "Sprawdź się: liczby, ułamki, figury, miary", "kind": "sprawdzian", "status": "plan", "minutes": 45, "requirements": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# Architektura — Podręcznik XXI
+
+## Założenia
+
+1. **Treść jest kodem.** Podstawy programowe, spisy treści i lekcje to pliki w Git (`content/`). Każda zmiana ma autora, datę, recenzję (PR) i historię. Nie ma bazy danych z treścią.
+2. **Podstawa programowa jest źródłem wymagań.** Każda lekcja wskazuje kody wymagań, które realizuje — z tego liczymy pokrycie podstawy.
+3. **Wersje podstawy żyją równolegle.** Reformy wchodzą rocznikami, więc portal obsługuje kilka wersji (`pp2024`–`pp2027`) jednocześnie.
+4. **Agentom łatwo pisać, trudno zepsuć.** Prosty format (JSON + Markdown + YAML), schematy zod, walidator, szkielety generowane z podstawy.
+
+## Komponenty
+
+```
+knowledge/structured  ──(npm run content:import)──▶  content/  ──▶  apps/api (ContentStore, w pamięci)  ──HTTP──▶  apps/web
+        ▲                                               ▲
+  agenci badawczy                              autorzy / agenci przedmiotowi
+  (parsery PDF → JSON)                          (textbooks/*, lessons/*.md)
+```
+
+- **`packages/shared`** — schematy zod (`schemas.ts`), kształty odpowiedzi API (`api.ts`), narzędzia (`util.ts`: cyfry rzymskie, `textbookId`, `slugify`, spłaszczanie wymagań, odmiana liczebników).
+- **`apps/api`** — Fastify 5:
+  - `content/store.ts` — ładuje i waliduje `content/`, indeksuje wymagania, rozwiązuje dziedziczenie wersji (`inheritsFrom`), czyta lekcje (gray-matter).
+  - `content/toc.ts` — generator szkicu spisu treści z podstawy: rozdział = dział, temat = wymaganie; rozkład działów na klasy spiralny lub sekwencyjny (pole `distribution` przedmiotu), z poszanowaniem jawnych `grades` z rozporządzenia.
+  - `routes.ts` — REST API (niżej). W trybie dev serwer przeładowuje treść po zmianie pliku; w produkcji serwuje też zbudowany frontend.
+- **`apps/web`** — React 19, React Router, TanStack Query, react-markdown + KaTeX, własny system wizualny (CSS, bez frameworka UI).
+
+## Model danych
+
+```
+CurriculumVersion (pp2026)          ← content/catalog/versions.json
+  └─ SchoolIndex (pp2026 × sp)      ← content/curricula/pp2026/sp/_index.json
+       └─ Offering (matematyka, etap sp-4-8, klasy 4–8, poziom, wariant, inheritsFrom?)
+            └─ RequirementSet       ← content/curricula/pp2026/sp/matematyka.json
+                 ├─ generalGoals[]  (cele kształcenia — wymagania ogólne)
+                 └─ sections[] → items[] → items[]   (wymagania szczegółowe, kody "1.17", "I.1.3.a")
+
+Textbook (pp2026-sp-4-matematyka)   ← content/textbooks/<id>/textbook.json   (SemVer + CHANGELOG.md)
+  └─ chapters[] → lessons[] (requirements: ["1.17"], status, kind)
+                    └─ lessons/<id>.md   (frontmatter + Markdown + widżety YAML)
+
+ImplementationMatrix                ← content/catalog/implementation-matrix.json
+  rok szkolny → szkoła → klasa → versionId
+```
+
+## API
+
+| metoda i ścieżka | opis |
+|---|---|
+| `GET /api/health` | status, rewizja treści, liczba problemów |
+| `GET /api/content/issues` | problemy walidacji treści |
+| `GET /api/catalog` | wersje podstawy, szkoły, przedmioty, statystyki |
+| `GET /api/implementation` | macierz wdrażania reform |
+| `GET /api/offerings?versionId&school&grade` | przedmioty dostępne w konfiguracji (poziomy, warianty, liczba wymagań) |
+| `GET /api/curricula/:versionId/:school/:subjectId?level&variant` | zestaw wymagań (z rozwiązanym dziedziczeniem) |
+| `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie |
+| `GET /api/lessons/:textbookId/:lessonId` | lekcja (frontmatter, Markdown, wymagania, poprzednia/następna) |
+| `GET /api/search?q=` | wyszukiwarka: przedmioty, tematy lekcji, wymagania |
+
+## Portal — trasy
+
+| trasa | widok |
+|---|---|
+| `/` | strona główna: orbita przedmiotów, układ okresowy przedmiotów, oś czasu podstaw |
+| `/nauka?v&s&g&subject&level&variant` | moduł nauczania (sekwencja startowa) — stan w adresie URL |
+| `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, pokrycie podstawy |
+| `/lekcja/:textbookId/:lessonId` | lekcja z widżetami, boczny spis, wymagania, oznaczanie ukończenia |
+| `/podstawa/:v/:s/:subject?level&variant&code` | przeglądarka podstawy programowej |
+| `/wersje` | kalkulator „która podstawa obowiązuje” + macierz wdrażania + karty wersji |
+
+Postęp ucznia jest na razie tylko w `localStorage` (bez kont, bez danych osobowych).
+
+## Kierunki rozwoju
+
+- Konta uczniów/nauczycieli i synchronizacja postępu (wtedy dopiero baza danych — np. PostgreSQL).
+- Kolejne widżety: symulacje fizyczne, geometria dynamiczna, mapy, oś czasu historii, dyktanda, nagrania wymowy.
+- Tryb nauczyciela: plan lekcji, przydział tematów klasie, raport pokrycia podstawy.
+- Zgodność z wymaganiami dopuszczenia podręcznika do użytku szkolnego i WCAG 2.1 AA (zob. `knowledge/notes/materialy.md`).

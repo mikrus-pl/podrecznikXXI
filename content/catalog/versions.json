@@ -1,0 +1,50 @@
+[
+  {
+    "versionId": "pp2024",
+    "name": "Podstawa programowa 2024",
+    "shortName": "2024",
+    "status": "archiwalna",
+    "effectiveFrom": "2024-09-01",
+    "legalActs": [],
+    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Podstawa z 2017 r. (SP) i 2018 r. (LO) po zmianach obowiązujących od 1 września 2024 r.",
+    "highlights": [],
+    "rollout": [],
+    "verified": false
+  },
+  {
+    "versionId": "pp2025",
+    "name": "Podstawa programowa 2025",
+    "shortName": "2025",
+    "status": "obowiazujaca",
+    "effectiveFrom": "2025-09-01",
+    "legalActs": [],
+    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2025 r.",
+    "highlights": [],
+    "rollout": [],
+    "verified": false
+  },
+  {
+    "versionId": "pp2026",
+    "name": "Podstawa programowa 2026",
+    "shortName": "2026",
+    "status": "wdrazana",
+    "effectiveFrom": "2026-09-01",
+    "legalActs": [],
+    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2026 r.",
+    "highlights": [],
+    "rollout": [],
+    "verified": false
+  },
+  {
+    "versionId": "pp2027",
+    "name": "Podstawa programowa 2027",
+    "shortName": "2027",
+    "status": "projekt",
+    "effectiveFrom": "2027-09-01",
+    "legalActs": [],
+    "summary": "Wpis roboczy — czeka na weryfikację przez bazę wiedzy (knowledge/). Stan podstawy od 1 września 2027 r.",
+    "highlights": [],
+    "rollout": [],
+    "verified": false
+  }
+]

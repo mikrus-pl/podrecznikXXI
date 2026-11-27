@@ -1,0 +1,5 @@
+{
+  "versionId": "pp2025", "school": "lo", "stage": "lo", "subjectId": "fizyka", "subjectName": "Fizyka",
+  "level": "podstawowy", "variant": null, "grades": [1,2,3],
+  "sections": [ { "code": "I", "title": "Wymagania przekrojowe", "items": [ { "code": "I.1", "text": "przeprowadza obliczenia (podstawowy)" } ] } ]
+}

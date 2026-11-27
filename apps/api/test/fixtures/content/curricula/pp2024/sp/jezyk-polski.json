@@ -1,0 +1,10 @@
+{
+  "versionId": "pp2024", "school": "sp", "stage": "sp-4-8", "subjectId": "jezyk-polski", "subjectName": "Język polski",
+  "level": null, "variant": null, "grades": [4,5,6,7,8],
+  "sections": [
+    { "code": "I", "title": "Kształcenie literackie i kulturowe", "grades": [4,5,6], "items": [
+      { "code": "I.1", "text": "Czytanie utworów literackich. Uczeń:", "items": [ { "code": "I.1.1", "text": "omawia elementy świata przedstawionego" }, { "code": "I.1.2", "text": "rozpoznaje fikcję literacką" } ] }
+    ] },
+    { "code": "II", "title": "Kształcenie literackie i kulturowe (VII–VIII)", "grades": [7,8], "items": [ { "code": "II.1", "text": "rozpoznaje rodzaje literackie" } ] }
+  ]
+}

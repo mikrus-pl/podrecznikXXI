@@ -1,0 +1,33 @@
+{
+  "name": "podrecznik-xxi",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Podręcznik XXI — interaktywne podręczniki oparte na polskich podstawach programowych (SP i LO).",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev -w @podrecznik/api",
+    "dev:web": "npm run dev -w @podrecznik/web",
+    "build": "npm run build -w @podrecznik/api && npm run build -w @podrecznik/web",
+    "start": "npm run start -w @podrecznik/api",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p scripts/tsconfig.json",
+    "test": "vitest run",
+    "content:import": "tsx scripts/import-knowledge.ts",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "content:new-textbook": "tsx scripts/new-textbook.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

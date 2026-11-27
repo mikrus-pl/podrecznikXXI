@@ -1,0 +1,45 @@
+# --- zależności ---
+node_modules/
+.pnpm-store/
+
+# --- buildy i cache ---
+dist/
+build/
+.vite/
+.cache/
+*.tsbuildinfo
+coverage/
+.turbo/
+.eslintcache
+
+# --- środowisko / sekrety ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- logi ---
+*.log
+npm-debug.log*
+logs/
+
+# --- system / edytory ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+
+# --- Claude Code (lokalne ustawienia) ---
+.claude/settings.local.json
+
+# --- baza wiedzy: pliki robocze ---
+knowledge/**/.tmp/
+knowledge/**/*.partial
+scripts/knowledge/**/__pycache__/
+**/__pycache__/
+*.pyc
+.venv/

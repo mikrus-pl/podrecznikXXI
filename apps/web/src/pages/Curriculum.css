@@ -1,0 +1,136 @@
+.curriculum {
+  padding: 40px 0 60px;
+  max-width: 1000px;
+}
+.cur-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.cur-hero h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  color: var(--el);
+}
+.cur-level {
+  color: var(--text);
+  font-size: 0.5em;
+  font-weight: 600;
+}
+.cur-source {
+  font-size: 13.5px;
+}
+.cur-source a {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+.cur-filter {
+  width: 100%;
+  margin-bottom: 30px;
+}
+.curriculum h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+.cur-goals {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 36px;
+}
+.cur-goals ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+}
+.cur-goals li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+.cur-goals .code-chip {
+  flex: none;
+}
+.cur-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cur-section {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+.cur-section[open] {
+  border-color: color-mix(in srgb, var(--el) 30%, transparent);
+}
+.cur-section summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+}
+.cur-section summary::-webkit-details-marker {
+  display: none;
+}
+.cur-section-code {
+  min-width: 2.5em;
+  font-weight: 800;
+  color: var(--el);
+}
+.cur-intro {
+  padding: 0 20px;
+  font-size: 14px;
+}
+.req-tree {
+  list-style: none;
+  margin: 0;
+  padding: 6px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.req-tree .req-tree {
+  padding: 4px 0 4px 26px;
+  border-left: 1px dashed var(--border-strong);
+  margin-left: 10px;
+}
+.req-line {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 10px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.req-line .code-chip {
+  flex: none;
+  cursor: default;
+}
+.req-text {
+  flex: 1;
+}
+li.is-focus > .req-line {
+  background: color-mix(in srgb, var(--el) 16%, transparent);
+  box-shadow: inset 0 0 0 1px var(--el);
+}
+.cur-conditions {
+  margin-top: 36px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  white-space: pre-line;
+  font-size: 14.5px;
+}

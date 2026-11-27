@@ -1,0 +1,12 @@
+{
+  "versionId": "pp2024", "school": "sp", "stage": "sp-4-8", "subjectId": "historia", "subjectName": "Historia",
+  "level": null, "variant": null, "grades": [4,5,6,7,8],
+  "generalGoals": [{ "code": "I", "title": "Chronologia historyczna", "text": "Odnoszenie wydarzeń do epoki." }],
+  "sections": [
+    { "code": "I", "title": "Starożytność", "items": [{ "code": "I.1", "text": "opisuje cywilizacje rzeczne" }, { "code": "I.2", "text": "charakteryzuje Grecję" }] },
+    { "code": "II", "title": "Średniowiecze", "items": [{ "code": "II.1", "text": "opisuje feudalizm" }, { "code": "II.2", "text": "charakteryzuje rycerstwo" }] },
+    { "code": "III", "title": "Nowożytność", "items": [{ "code": "III.1", "text": "opisuje odkrycia geograficzne" }, { "code": "III.2", "text": "charakteryzuje reformację" }] },
+    { "code": "IV", "title": "XIX wiek", "items": [{ "code": "IV.1", "text": "opisuje rewolucję przemysłową" }, { "code": "IV.2", "text": "charakteryzuje powstania narodowe" }] },
+    { "code": "V", "title": "XX wiek", "items": [{ "code": "V.1", "text": "opisuje I wojnę światową" }, { "code": "V.2", "text": "charakteryzuje II wojnę światową" }] }
+  ]
+}

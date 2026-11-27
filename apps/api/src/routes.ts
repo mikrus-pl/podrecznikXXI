@@ -1,0 +1,322 @@
+import type { FastifyInstance } from "fastify";
+import {
+  countRequirements,
+  flattenRequirements,
+  LevelSchema,
+  SchoolIdSchema,
+  textbookId,
+  type CatalogResponse,
+  type ImplementationResponse,
+  type Level,
+  type LessonResponse,
+  type OfferingsResponse,
+  type RequirementSetResponse,
+  type SearchHit,
+  type SearchResponse,
+  type SubjectOffer,
+  type TocResponse,
+} from "@podrecznik/shared";
+import { z } from "zod";
+import type { ContentStore } from "./content/store.js";
+import { generateTextbook, sectionsForGrade } from "./content/toc.js";
+
+const normalize = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/ł/g, "l")
+    .toLowerCase();
+
+const LevelParam = z
+  .union([LevelSchema, z.literal(""), z.literal("-")])
+  .optional()
+  .transform((v): Level | null => (v === "podstawowy" || v === "rozszerzony" ? v : null));
+
+export function registerRoutes(app: FastifyInstance, getStore: () => ContentStore) {
+  app.get("/api/health", async () => {
+    const store = getStore();
+    return {
+      ok: true,
+      revision: store.revision,
+      loadedAt: store.loadedAt.toISOString(),
+      issues: store.issues.length,
+    };
+  });
+
+  /** Problemy walidacji treści — przydatne dla autorów i agentów. */
+  app.get("/api/content/issues", async () => getStore().issues);
+
+  app.get("/api/catalog", async (): Promise<CatalogResponse> => {
+    const store = getStore();
+    return {
+      versions: store.versions,
+      schools: store.schools,
+      subjects: store.subjects,
+      stats: store.stats(),
+      contentRevision: store.revision,
+    };
+  });
+
+  app.get("/api/implementation", async (): Promise<ImplementationResponse> => {
+    const store = getStore();
+    return {
+      schoolYears: store.matrix?.schoolYears ?? [],
+      matrix: store.matrix?.matrix ?? {},
+      notes: store.matrix?.notes ?? null,
+      verified: store.matrixVerified,
+    };
+  });
+
+  app.get("/api/offerings", async (req, reply): Promise<OfferingsResponse | undefined> => {
+    const q = z
+      .object({
+        versionId: z.string(),
+        school: SchoolIdSchema,
+        grade: z.coerce.number().int().min(1).max(8),
+      })
+      .safeParse(req.query);
+    if (!q.success) {
+      reply.code(400).send({ error: z.prettifyError(q.error) });
+      return;
+    }
+    const { versionId, school, grade } = q.data;
+    const store = getStore();
+    const { stage, items } = store.offerings(versionId, school, grade);
+    const subjects: SubjectOffer[] = items.map((group) => {
+      const first = group[0]!;
+      let requirementCount = 0;
+      let hasRequirements = false;
+      for (const o of group) {
+        const r = store.resolveSet(versionId, school, o.subjectId, o.level ?? null, o.variant ?? null);
+        if (r) {
+          hasRequirements = true;
+          requirementCount = Math.max(requirementCount, countRequirements(r.set.sections));
+        }
+      }
+      const hasCuratedTextbook = group.some((o) =>
+        store.textbooks.has(
+          textbookId({ versionId, school, grade, subjectId: o.subjectId, level: o.level ?? null, variant: o.variant ?? null }),
+        ),
+      );
+      return {
+        subjectId: first.subjectId,
+        name: store.subject(first.subjectId)?.name ?? first.name,
+        stage: first.stage,
+        levels: [...new Set(group.map((o) => o.level ?? null))],
+        variants: [...new Set(group.map((o) => o.variant ?? null))],
+        grades: first.grades,
+        changed: group.some((o) => o.changed),
+        changeNote: group.map((o) => o.changeNote).filter(Boolean).join(" ") || null,
+        inheritsFrom: first.inheritsFrom ?? null,
+        hasRequirements,
+        hasCuratedTextbook,
+        requirementCount,
+      };
+    });
+    const order = new Map(store.subjects.map((s, i) => [s.id, i]));
+    subjects.sort((a, b) => (order.get(a.subjectId) ?? 999) - (order.get(b.subjectId) ?? 999));
+    return {
+      versionId,
+      school,
+      grade,
+      stage: stage?.id ?? null,
+      subjects,
+      notice: store.index(versionId, school)
+        ? null
+        : "Dla tej wersji podstawy i typu szkoły baza wiedzy nie ma jeszcze danych — agenci właśnie je zbierają.",
+    };
+  });
+
+  app.get("/api/curricula/:versionId/:school/:subjectId", async (req, reply): Promise<RequirementSetResponse | undefined> => {
+    const p = z
+      .object({ versionId: z.string(), school: SchoolIdSchema, subjectId: z.string() })
+      .safeParse(req.params);
+    const q = z.object({ level: LevelParam, variant: z.string().optional() }).safeParse(req.query);
+    if (!p.success || !q.success) {
+      reply.code(400).send({ error: "Nieprawidłowe parametry" });
+      return;
+    }
+    const store = getStore();
+    const r = store.resolveSet(p.data.versionId, p.data.school, p.data.subjectId, q.data.level, q.data.variant ?? null);
+    if (!r) {
+      reply.code(404).send({ error: "Brak danych podstawy programowej dla tej konfiguracji" });
+      return;
+    }
+    const { set, resolvedFrom } = r;
+    return {
+      versionId: p.data.versionId,
+      resolvedFrom,
+      school: set.school,
+      stage: set.stage,
+      subjectId: set.subjectId,
+      subjectName: set.subjectName,
+      level: set.level,
+      variant: set.variant,
+      grades: set.grades,
+      source: set.source as Record<string, string | null | undefined>,
+      generalGoals: set.generalGoals,
+      sections: set.sections,
+      conditions: set.conditions ?? null,
+      extraction: (set.extraction as Record<string, string | null | undefined> | null) ?? null,
+      requirementCount: countRequirements(set.sections),
+    };
+  });
+
+  app.get("/api/toc/:versionId/:school/:grade/:subjectId", async (req, reply): Promise<TocResponse | undefined> => {
+    const p = z
+      .object({
+        versionId: z.string(),
+        school: SchoolIdSchema,
+        grade: z.coerce.number().int().min(1).max(8),
+        subjectId: z.string(),
+      })
+      .safeParse(req.params);
+    const q = z.object({ level: LevelParam, variant: z.string().optional() }).safeParse(req.query);
+    if (!p.success || !q.success) {
+      reply.code(400).send({ error: "Nieprawidłowe parametry" });
+      return;
+    }
+    const { versionId, school, grade, subjectId } = p.data;
+    const level = q.data.level;
+    const variant = q.data.variant ?? null;
+    const store = getStore();
+    const subject = store.subject(subjectId);
+    const version = store.version(versionId);
+    const resolved = store.resolveSet(versionId, school, subjectId, level, variant);
+    const id = textbookId({ versionId, school, grade, subjectId, level, variant });
+    const curated = store.curatedTextbook(id);
+
+    const index = resolved ? store.requirementIndex(resolved.set) : {};
+
+    if (curated) {
+      const manifest = curated.manifest;
+      const scopeCodes = resolved
+        ? new Set(
+            flattenRequirements(sectionsForGrade(resolved.set, grade, subject))
+              .map((r) => r.code),
+          )
+        : new Set<string>();
+      const covered = new Set<string>();
+      for (const ch of manifest.chapters)
+        for (const l of ch.lessons) if (l.hasContent) for (const c of l.requirements) if (scopeCodes.has(c)) covered.add(c);
+      return {
+        textbook: manifest,
+        origin: "curated",
+        subject,
+        version,
+        requirements: {
+          available: Boolean(resolved),
+          resolvedFrom: resolved?.resolvedFrom ?? null,
+          total: scopeCodes.size,
+          covered: covered.size,
+          index,
+        },
+        notice: resolved ? null : "Podręcznik istnieje, ale baza wiedzy nie ma jeszcze wymagań tej podstawy — powiązania z wymaganiami pokażą się po imporcie.",
+      };
+    }
+
+    if (!resolved) {
+      reply.code(404).send({
+        error: "Brak danych",
+        notice: "Nie mamy jeszcze wymagań podstawy programowej ani podręcznika dla tej konfiguracji.",
+      });
+      return;
+    }
+
+    const textbook = generateTextbook({ set: resolved.set, versionId, school, grade, subject, level, variant });
+    const total = textbook.chapters.reduce((acc, c) => acc + c.lessons.reduce((a, l) => a + l.requirements.length, 0), 0);
+    return {
+      textbook,
+      origin: "generated",
+      subject,
+      version,
+      requirements: { available: true, resolvedFrom: resolved.resolvedFrom, total, covered: 0, index },
+      notice: null,
+    };
+  });
+
+  app.get("/api/lessons/:textbookId/:lessonId", async (req, reply): Promise<LessonResponse | undefined> => {
+    const p = z.object({ textbookId: z.string(), lessonId: z.string() }).safeParse(req.params);
+    if (!p.success) {
+      reply.code(400).send({ error: "Nieprawidłowe parametry" });
+      return;
+    }
+    const store = getStore();
+    const found = store.readLesson(p.data.textbookId, p.data.lessonId);
+    if (!found) {
+      reply.code(404).send({ error: "Lekcja nie istnieje (jeszcze)" });
+      return;
+    }
+    const m = found.entry.manifest;
+    const resolved = store.resolveSet(m.versionId, m.school, m.subjectId, m.level, m.variant);
+    const idx = resolved ? store.requirementIndex(resolved.set) : {};
+    const flat = m.chapters.flatMap((c) => c.lessons);
+    const i = flat.findIndex((l) => l.id === p.data.lessonId);
+    const neighbour = (j: number) => {
+      const l = flat[j];
+      return l ? { id: l.id, title: l.title } : null;
+    };
+    return {
+      textbookId: m.id,
+      lessonId: p.data.lessonId,
+      frontmatter: found.frontmatter,
+      markdown: found.markdown,
+      requirements: found.frontmatter.requirements.map((code) => ({ code, text: idx[code] ?? "" })),
+      prev: i > 0 ? neighbour(i - 1) : null,
+      next: i >= 0 ? neighbour(i + 1) : null,
+    };
+  });
+
+  app.get("/api/search", async (req): Promise<SearchResponse> => {
+    const q = String((req.query as Record<string, unknown>).q ?? "").trim();
+    const store = getStore();
+    if (q.length < 2) return { q, hits: [] };
+    const needle = normalize(q);
+    const hits: SearchHit[] = [];
+
+    for (const s of store.subjects) {
+      if (normalize(s.name).includes(needle))
+        hits.push({ kind: "subject", title: s.name, snippet: s.tagline, subjectId: s.id, href: `/nauka?subject=${s.id}` });
+    }
+    for (const t of store.textbooks.values()) {
+      const m = t.manifest;
+      for (const c of m.chapters)
+        for (const l of c.lessons)
+          if (normalize(l.title).includes(needle))
+            hits.push({
+              kind: "lesson",
+              title: l.title,
+              snippet: `${m.title} · ${c.title}`,
+              versionId: m.versionId,
+              school: m.school,
+              subjectId: m.subjectId,
+              level: m.level,
+              href: `/podrecznik/${m.versionId}/${m.school}/${m.grade}/${m.subjectId}${m.level ? `?level=${m.level}` : ""}#${l.id}`,
+            });
+    }
+    for (const set of store.sets.values()) {
+      for (const r of flattenRequirements(set.sections)) {
+        if (hits.length > 120) break;
+        if (normalize(r.text).includes(needle))
+          hits.push({
+            kind: "requirement",
+            title: `${set.subjectName}${set.level ? ` (${set.level === "rozszerzony" ? "R" : "P"})` : ""} — ${r.code}`,
+            snippet: r.text,
+            versionId: set.versionId,
+            school: set.school,
+            subjectId: set.subjectId,
+            level: set.level,
+            code: r.code,
+            href: `/podstawa/${set.versionId}/${set.school}/${set.subjectId}?${new URLSearchParams({
+              ...(set.level ? { level: set.level } : {}),
+              ...(set.variant ? { variant: set.variant } : {}),
+              code: r.code,
+            }).toString()}`,
+          });
+      }
+    }
+    const rank = { subject: 0, lesson: 1, requirement: 2 } as const;
+    hits.sort((a, b) => rank[a.kind] - rank[b.kind]);
+    return { q, hits: hits.slice(0, 80) };
+  });
+}

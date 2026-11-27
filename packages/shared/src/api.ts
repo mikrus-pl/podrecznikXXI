@@ -1,0 +1,122 @@
+/** Kształty odpowiedzi API — współdzielone przez backend i frontend. */
+import type {
+  CurriculumVersion,
+  GeneralGoal,
+  ImplementationMatrix,
+  Level,
+  LessonFrontmatter,
+  RequirementSection,
+  School,
+  SchoolId,
+  StageId,
+  Subject,
+  Textbook,
+  VersionId,
+} from "./schemas.js";
+
+export interface CatalogResponse {
+  versions: CurriculumVersion[];
+  schools: School[];
+  subjects: Subject[];
+  stats: {
+    requirementSets: number;
+    requirements: number;
+    curatedTextbooks: number;
+    lessonsWithContent: number;
+  };
+  contentRevision: string;
+}
+
+/** Przedmiot dostępny w wybranej konfiguracji (wersja × szkoła × klasa). */
+export interface SubjectOffer {
+  subjectId: string;
+  name: string;
+  stage: StageId;
+  levels: (Level | null)[];
+  variants: (string | null)[];
+  grades: number[];
+  changed: boolean;
+  changeNote?: string | null;
+  inheritsFrom?: VersionId | null;
+  /** czy mamy dane wymagań (z podstawy) dla tej oferty */
+  hasRequirements: boolean;
+  /** czy istnieje ręcznie opracowany podręcznik dla tej klasy */
+  hasCuratedTextbook: boolean;
+  requirementCount: number;
+}
+
+export interface OfferingsResponse {
+  versionId: VersionId;
+  school: SchoolId;
+  grade: number;
+  stage: StageId | null;
+  subjects: SubjectOffer[];
+  /** jeżeli brak danych, wyjaśnienie dla UI */
+  notice?: string | null;
+}
+
+export interface RequirementSetResponse {
+  versionId: VersionId;
+  /** wersja, z której faktycznie pochodzą dane (dziedziczenie) */
+  resolvedFrom: VersionId;
+  school: SchoolId;
+  stage: StageId;
+  subjectId: string;
+  subjectName: string;
+  level: Level | null;
+  variant: string | null;
+  grades: number[];
+  source: Record<string, string | null | undefined>;
+  generalGoals: GeneralGoal[];
+  sections: RequirementSection[];
+  conditions?: string | null;
+  extraction?: Record<string, string | null | undefined> | null;
+  requirementCount: number;
+}
+
+export interface TocResponse {
+  textbook: Textbook;
+  origin: "curated" | "generated";
+  subject: Subject | null;
+  version: CurriculumVersion | null;
+  requirements: {
+    available: boolean;
+    resolvedFrom: VersionId | null;
+    total: number;
+    covered: number;
+    /** płaska mapa kod → treść, do podpowiedzi przy lekcjach */
+    index: Record<string, string>;
+  };
+  notice?: string | null;
+}
+
+export interface LessonResponse {
+  textbookId: string;
+  lessonId: string;
+  frontmatter: LessonFrontmatter;
+  markdown: string;
+  requirements: { code: string; text: string }[];
+  prev?: { id: string; title: string } | null;
+  next?: { id: string; title: string } | null;
+}
+
+export interface ImplementationResponse extends ImplementationMatrix {
+  verified: boolean;
+}
+
+export interface SearchHit {
+  kind: "requirement" | "lesson" | "subject";
+  title: string;
+  snippet: string;
+  versionId?: string;
+  school?: SchoolId;
+  subjectId?: string;
+  level?: Level | null;
+  code?: string;
+  href: string;
+}
+
+export interface SearchResponse {
+  q: string;
+  hits: SearchHit[];
+}
