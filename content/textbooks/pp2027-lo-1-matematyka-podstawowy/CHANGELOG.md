@@ -2,6 +2,15 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.0] – 2026-11-28
+
+### Dodano
+
+- **Sceny interaktywne w 8 nowych lekcjach** – scenę ma każda z 14 lekcji. Teksty lekcji zostały bez zmian.
+  - *Liczby i statystyka:* scena `przedzialy` z nowymi trybami (porównanie krańców, przedziały nieograniczone, liczby całkowite w przedziale), `srednia-i-mediana` (wartość odstająca, ucięta oś wykresu).
+  - *Wyrażenia i równania:* `wylaczanie-przed-nawias` (sklejanie prostokątów o wspólnym boku), `kwadrat-wzorow` (pola dla (a + b)², (a − b)² i a² − b²), `parabola-i-delta`, `dwie-proste` (rodzaje układów równań, odwracanie znaku nierówności).
+  - *Geometria:* `podobienstwo-i-skala` (pole rośnie jak k², cień Talesa), `trygonometria-trojkata`, `kat-wpisany` (kąt wpisany i środkowy, styczna, wycinek), `dwa-okregi`.
+
 ## [0.5.0] – 2026-11-28
 
 ### Dodano

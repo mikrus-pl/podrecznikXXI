@@ -6,6 +6,20 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.0] – 2026-11-28
+
+### Dodano
+
+- **Sceny interaktywne w 20 nowych lekcjach** (scenę ma 35 z 37 lekcji; bez scen zostają dwa sprawdziany), według `docs/ANIMACJE-FIZYKA7-I-LO1.md`. Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty.
+  - *Dane mówią:* `wykres-z-punktow` (tabela ↔ wykres, łamana i linia trendu, rozrzut, zepsuta skala), `trojkat-przyrostow` (zmiana i tempo, odczyt między pomiarami), `wyplyw-z-butelki` (wirtualne stanowisko: jedna zmiana naraz, hipotezy i wniosek), `dane-z-wykresu` (odczyt cudzych danych, ucięta oś); istniejąca scena `stygniecie` jako źródło pomiarów.
+  - *Drgania, fale i dźwięk:* istniejące sceny `wahadlo`, `drgania-wykres` i `fala-na-linie` z nowymi, opcjonalnymi parametrami (ćwiartki drgania, pomiar N wahnięć, sznur z czerwoną wstążką, pojedyncze szarpnięcie, zdjęcie fali, λ · f); `dzwonek-pod-kloszem` (fala podłużna w zbliżeniu na cząsteczki, klosz próżniowy), `wysokosc-i-glosnosc` (częstotliwość i amplituda osobno, trzy butelki z wodą). Dźwięk z głośnika jest opcjonalny i włącza go tylko przycisk w scenie.
+  - *Światło:* `swiatlo-i-widzenie`, `cien-i-polcien` (źródło punktowe i rozciągłe, dwie lampy, zaćmienia), `camera-obscura`, `prawo-odbicia` (kąty od normalnej, powierzchnia chropowata, odblask), `obraz-w-lustrze`, `zalamanie-swiatla` (promień, wózek na piasku, moneta, basen, łyżeczka).
+
+### Poprawiono
+
+- „Jak powstaje obraz w lustrze?”: promienie odbiły się od lustra (było: załamały się).
+- „Złamana łyżeczka”: w ciekawostce o czapli usunięty dopisek, że ryba jest „nieco bliżej Ciebie”.
+
 ## [0.4.0] – 2026-11-28
 
 ### Dodano

@@ -2,6 +2,22 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.5.0] – 2026-11-28
+
+### Dodano
+
+- **Sceny interaktywne w 15 nowych lekcjach** – scenę ma każda z 18 lekcji. Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty.
+  - *Dociekanie naukowe:* istniejące sceny `stygniecie`, `wahadlo`, `spadanie`, `menzurka` i `rozrzut` z nowymi krokami (hipoteza i jej sprawdzenie, kontrola zmiennych, niepewność odczytu i serii).
+  - *Energia i ruch:* `kolejka-energii` (bilans E_p, E_k i energii rozproszonej, poziom odniesienia), `praca-i-moc`.
+  - *Zjawiska cieplne:* `temperatura-i-energia-wewnetrzna`, `krzywa-grzania` (prawdziwe proporcje odcinków, okno z cząsteczkami), `obieg-lodowki` (lodówka, otwarte drzwi, pompa ciepła i COP).
+  - *Energia elektryczna:* `laboratorium-obwodow` (układ szeregowy i równoległy, wpinanie mierników, także błędne), `rachunek-za-prad`, `rozdzielnica-domowa` (przeciążenie obwodu, przebicie na obudowę, PE i wyłącznik różnicowoprądowy – symulacja).
+  - *Klimat i fizyka jądrowa:* `efekt-cieplarniany` z nowymi krokami, `zrodla-energii` (emisje, miks, doba), `rozpad-jadra`, `przenikliwosc-promieniowania`, `reaktor-jadrowy`, `synteza-jadrowa`.
+
+### Poprawiono
+
+- „Formy energii”: tytuł zadania 1 zgodny z treścią (silnik windy).
+- „Jądro atomowe”: natężenie promieniowania maleje odwrotnie proporcjonalnie do kwadratu odległości.
+
 ## [0.4.0] – 2026-11-28
 
 ### Dodano

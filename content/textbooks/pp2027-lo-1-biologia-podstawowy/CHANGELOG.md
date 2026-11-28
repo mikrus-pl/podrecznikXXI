@@ -2,6 +2,20 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.0] – 2026-11-28
+
+### Dodano
+
+- **Sceny interaktywne w 12 nowych lekcjach** – scenę ma każda z 15 lekcji. Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty. Modele są uproszczone, a założenia nazwane w podpisach scen.
+  - *Ewolucja i ekologia:* `tempo-zmian-klimatu`, `wzrost-populacji` (staw z rzęsą, krzywa J i S), `siec-pokarmowa` (kaskada troficzna, łańcuch a sieć, piramida energii), `porosty-i-miasto` (skala porostowa, szkolne podwórko).
+  - *Regulacja i transport:* `luk-odruchowy` (wyścig dwóch impulsów ze stoperem), `transport-we-krwi` (dwa obiegi, limfa, wysiłek).
+  - *Odporność:* `bariery-ochronne`, `odpowiedz-immunologiczna` (pierwsze zakażenie, szczepionka, surowica), `odpornosc-populacyjna` (próg 1 − 1/R₀), `alergia-i-autoagresja`.
+  - *Rozmnażanie:* `cykl-menstruacyjny` (cztery zsynchronizowane pasma, długość cyklu), `ciaza-i-lozysko` (oś 40 tygodni, bariera łożyskowa), `skutecznosc-metod`.
+
+### Poprawiono
+
+- „Struktura troficzna”: w przewodniku o wydrach ikona przy jeżowcach nie przedstawia już jeża.
+
 ## [0.5.0] – 2026-11-28
 
 ### Dodano
