@@ -2,6 +2,24 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.5.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego roku bazowego (klasa I LO, 15/15 lekcji, 100%)** – dopisano wszystkie 12 brakujących lekcji (status `szkic`), każdą z intuicyjnym wyjaśnieniem mechanizmów biologicznych, tabelami porównawczymi, zadaniami problemowymi i sprawdzianem wiedzy:
+  1. *Kryzys klimatyczny a tempo wymierania gatunków* (I.5) – dlaczego tempo zmian wyprzedza ewolucję i przemieszczanie się siedlisk,
+  2. *Łuk odruchowy i odruchy w codziennych czynnościach* (IV.3) – 5 elementów łuku odruchowego, rola rdzenia kręgowego i porównanie odruchów bezwarunkowych oraz warunkowych,
+  3. *Transport gazów i substancji we krwi oraz limfie* (IV.5) – współdziałanie ruchów oddechowych, podwójnej pompy serca, krwi i układu limfatycznego,
+  4. *Model wzrostu wykładniczego populacji* (II.1) – krzywa J bez oporu środowiska, zagadka stawu z rzęsą wodną i zderzenie z pojemnością środowiska,
+  5. *Struktura troficzna i stabilność ekosystemu* (II.2) – poziomy troficzne, sieci pokarmowe, reguła 10%, gatunki kluczowe i kaskady troficzne,
+  6. *Wpływ człowieka na ekosystemy, gatunki wskaźnikowe i zrównoważony rozwój* (II.3, II.4, II.5) – ekosystemy naturalne, półnaturalne i antropogeniczne, skala porostowa i lokalne działania adaptacyjne,
+  7. *Naturalne bariery ochronne i pamięć immunologiczna* (V.3, V.5) – nieswoiste bariery ochronne, odporność czynna a bierna, odpowiedź pierwotna i wtórna,
+  8. *Jak działają szczepionki i odporność populacyjna* (V.6, V.7) – mechanizm szczepień, odporność zbiorowiskowa oraz fakty naukowe o składzie i NOP kontra dezinformacja,
+  9. *Alergie i choroby autoimmunologiczne* (V.8, V.9) – nadwrażliwość i wykaz alergenów, łuszczyca, choroba Hashimoto, cukrzyca typu 1A, RZS oraz potrzeby i codzienne wsparcie,
+  10. *Cykl menstruacyjny i jego regulacja hormonalna* (VI.1) – współdziałanie FSH, LH, estrogenów i progesteronu oraz wpływ zmian na zdrowie i samopoczucie,
+  11. *Zapłodnienie, ciąża, badania prenatalne i połóg* (VI.2) – etapy rozwoju płodu, łożysko, badania prenatalne, fazy porodu, połóg i znaczenie wsparcia bliskich,
+  12. *Metody regulacji urodzeń i profilaktyka chorób przenoszonych drogą płciową* (VI.3, VI.4) – mechanizmy, skuteczność w użyciu idealnym i typowym, działania niepożądane, profilaktyka STI, badania i szczepienia (HPV, WZW B).
+
 ## [0.4.0] – 2026-11-28
 
 ### Dodano

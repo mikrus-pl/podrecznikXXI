@@ -1,0 +1,222 @@
+---
+title: "Wartość energetyczna, lodówka i pompa ciepła"
+requirements: ["III.5", "III.7"]
+minutes: 45
+status: szkic
+goals:
+  - 'przeliczysz wartość energetyczną żywności i paliw między dżulami, kaloriami i kilokaloriami,'
+  - 'porównasz paliwa pod względem wartości opałowej, sprawności i realnego kosztu energii,'
+  - 'wyjaśnisz zasadę działania lodówki, klimatyzatora i pompy ciepła w czterech etapach obiegu czynnika,'
+  - 'uzasadnisz, dlaczego otwarta lodówka ogrzewa pokój oraz dlaczego pompa ciepła daje 3–4 kWh ciepła z 1 kWh prądu.'
+keywords: [wartość energetyczna, kilokaloria, wartość opałowa, lodówka, czynnik chłodniczy, parownik, sprężarka, skraplacz, pompa ciepła, COP]
+---
+
+## Dwie zagadki z domowej kuchni
+
+Rozejrzyj się po zwykłej kuchni – kryją się w niej dwie świetne łamigłówki z fizyki energii:
+
+1. Biorąc do ręki czekoladowy baton, widzisz na etykiecie napis: `2090 kJ / 500 kcal`. W codziennych rozmowach mówimy „ten baton ma 500 kalorii” – a tymczasem z punktu widzenia fizyki ma ich aż **pół miliona**! Skąd ta rozbieżność i ile minut jazdy na rowerze zużywa energię takiego batona?
+2. W upalny lipcowy dzień ktoś wpada na pomysł, żeby otworzyć szeroko drzwi lodówki i w ten sposób schłodzić zamkniętą kuchnię. Po godzinie okazuje się, że w pomieszczeniu zrobiło się… **jeszcze cieplej**! Dlaczego?
+
+Rozbroimy obie zagadki, zaczynając od energii ukrytej w jedzeniu i paliwach, a kończąc na niezwykłym obiegu w lodówce i pompie ciepła.
+
+## Wartość energetyczna żywności i paliw
+
+Zarówno nasz organizm, jak i silnik samochodu albo kocioł w domu korzystają z **energii chemicznej** uwalnianej podczas reakcji utleniania (spalania). Jej miarą jest **wartość energetyczna** (w przypadku paliw nazywana często **wartością opałową**).
+
+W układzie SI energię mierzymy w dżulach ($\text{J}$), kilodżulach ($\text{kJ}$) i megadżulach ($\text{MJ}$). W dietetyce tradycyjnie przetrwała jednak stara jednostka ciepła – **kaloria** ($\text{cal}$), zdefiniowana dawniej jako ilość ciepła potrzebna do ogrzania $1\ \text{g}$ wody o $1\ ^\circ\text{C}$.
+
+```callout
+kind: definicja
+title: Przeliczanie kalorii, kilokalorii i dżuli
+text: |
+  Związek między kaloriami a dżulami wynosi:
+
+  $$1\ \text{cal} \approx 4{,}19\ \text{J} \qquad \text{oraz} \qquad 1\ \text{kcal} = 1000\ \text{cal} \approx 4{,}19\ \text{kJ}$$
+
+  W szybkich rachunkach pamięciowych można mnożyć kilokalorie przez $4{,}2$, aby uzyskać kilodżule.
+```
+
+```callout
+kind: uwaga
+title: Pułapka potocznych „kalorii” na etykietach!
+text: 'Kiedy ktoś mówi, że dziennie potrzebuje „2000 kalorii”, ma w rzeczywistości na myśli **2000 kilokalorii** ($2000\ \text{kcal} \approx 8380\ \text{kJ} \approx 8{,}4\ \text{MJ}$)! Prawdziwe $2000\ \text{cal}$ to zaledwie $8{,}4\ \text{kJ}$ – energia małego kawałka jabłka. Na opakowaniach zawsze sprawdzaj przedrostek **kcal** i wartość w **kJ**.'
+```
+
+### Jak czytać etykietę produktu?
+
+Sprawdźmy typowy baton o masie $50\ \text{g}$, na którym widnieje wartość energetyczna $1050\ \text{kJ}$ (czyli ok. $250\ \text{kcal}$). Jeśli po zjedzeniu ruszymy w trasę, to przybliżony czas „spalania” tej energii (z uwzględnieniem sprawności mięśni) wynosi:
+- **spokojny marsz** (wydatek ok. $15\ \text{kJ/min}$): $\frac{1050}{15} = 70\ \text{min}$,
+- **energiczna jazda rowerem** (ok. $30\ \text{kJ/min}$): $\frac{1050}{30} = 35\ \text{min}$,
+- **szybki bieg** (ok. $45\ \text{kJ/min}$): $\frac{1050}{45} \approx 23\ \text{min}$.
+
+Zauważ, że nawet leżąc zupełnie bez ruchu, ludzki organizm zużywa około $70\text{–}90\ \text{W}$ (podstawowa przemiana materii na pracę mózgu, serca i utrzymanie $36{,}6\ ^\circ\text{C}$) – czyli świeci ciepłem mniej więcej jak dawna stuwatowa żarówka!
+
+### Wartość opałowa i opłacalność paliw
+
+W technice i ogrzewaniu domów porównujemy paliwa za pomocą **wartości opałowej** – liczby megadżuli energii uwalnianej ze spalenia $1\ \text{kg}$ (lub $1\ \text{m}^3$) paliwa:
+
+| Paliwo | Orientacyjna wartość opałowa | Co warto wiedzieć? |
+| --- | --- | --- |
+| **Benzyna / olej napędowy** | $43\text{–}44\ \text{MJ/kg}$ | Bardzo duża gęstość energii – wygodne w transporcie |
+| **Gaz ziemny** | ok. $48\ \text{MJ/kg}$ (ok. $36\ \text{MJ/m}^3$) | Wysoka sprawność kotłów kondensacyjnych (powyżej $90\%$) |
+| **Węgiel kamienny** | $24\text{–}28\ \text{MJ/kg}$ | Duża emisja $\text{CO}_2$ i pyłów w starszych piecach |
+| **Pellet drzewny (suchy)** | $17\text{–}19\ \text{MJ/kg}$ | Mała wilgotność, zautomatyzowane podawanie, wysoka sprawność |
+| **Suche drewno opałowe** | $14\text{–}16\ \text{MJ/kg}$ | Świeże, mokre drewno ma niemal o połowę mniejszą wartość opałową! |
+
+Dlaczego mokre drewno grzeje tak słabo? Bo zanim woda uwięziona w polanach zamieni się w parę i wyleci kominem, pochłania ogromne **ciepło parowania** ($2260\ \text{kJ/kg}$)! A przy porównywaniu kosztów ogrzewania nigdy nie patrzymy wyłącznie na cenę za tonę paliwa – liczy się **koszt jednego użytecznego megadżula** (czyli uwzględniamy zarówno wartość opałową, jak i sprawność pieca).
+
+## Jak działa lodówka? Sztuczka z parowaniem i ciśnieniem
+
+Wiemy już, że ciepło samo z siebie płynie **wyłącznie z ciała cieplejszego do chłodniejszego**. W kuchni panuje $+22\ ^\circ\text{C}$, a w środku lodówki $+4\ ^\circ\text{C}$. Jakim cudem lodówka zmusza ciepło, by płynęło „pod prąd” – z zimnego wnętrza na zewnątrz, do ciepłej kuchni?
+
+Sekret opiera się na dwóch genialnie wykorzystanych faktach z fizyki:
+1. **Parowanie pochłania wielkie ilości ciepła**, a **skraplanie tyle samo ciepła oddaje**.
+2. **Temperatura wrzenia zależy od ciśnienia**: specjalny **czynnik chłodniczy** krążący w szczelnych rurkach lodówki przy **niskim ciśnieniu** wrze już w temperaturze np. $-20\ ^\circ\text{C}$ (jest więc znacznie zimniejszy od jedzenia w lodówce!), a po silnym **sprężeniu** jego temperatura rośnie do $+50\ ^\circ\text{C}$ (jest więc znacznie cieplejszy od powietrza w kuchni!).
+
+Dzięki temu w obu miejscach ciepło płynie całkowicie **naturalnie z cieplejszego do chłodniejszego**! Tyle że potrzebna jest **sprężarka zasilana prądem**, aby podnosić ciśnienie czynnika.
+
+```steps
+title: Cztery etapy obiegu w lodówce (i w pompie ciepła)
+steps:
+  - icon: ❄️
+    title: 1. Parownik (wewnątrz lodówki – niskie ciśnienie)
+    text: 'Bardzo zimny, ciekły czynnik chłodniczy przepływa przez rurki w ściance lodówki. Ponieważ ma niskie ciśnienie, wrze i paruje w temperaturze poniżej zera, pobierając ciepło $Q_{\text{zimne}}$ z produktów w środku.'
+  - icon: ⚙️
+    title: 2. Sprężarka (kompresor na dole – zasilana prądem)
+    text: 'Gazowy czynnik trafia do sprężarki, która wykonuje pracę mechaniczną $W_{\text{prąd}}$: gwałtownie ściska gaz. Jego ciśnienie i temperatura mocno rosną (np. do $50\text{–}60\ ^\circ\text{C}$).'
+  - icon: 🔥
+    title: 3. Skraplacz (kratka z tyłu lodówki – wysokie ciśnienie)
+    text: 'Gorący gaz jest teraz dużo cieplejszy od powietrza w kuchni, więc oddaje ciepło $Q_{\text{ciepłe}}$ do pokoju i skrapla się z powrotem w ciecz (dlatego kratka z tyłu lodówki jest ciepła w dotyku!).'
+  - icon: 🔽
+    title: 4. Zawór rozprężny (cienka rurka kapilarna)
+    text: 'Ciekły czynnik przeciska się przez wąskie przewężenie do obszaru niskiego ciśnienia. Gwałtownie się rozpręża i ochładza, po czym wraca do parownika – obieg zamyka się i zaczyna od nowa.'
+done: Rozumiem zamknięty obieg czynnika chłodniczego
+```
+
+### Rozwiązanie zagadki z otwartą lodówką!
+
+Zapiszmy bilans energetyczny lodówki zgodnie z zasadą zachowania energii. Do układu wpływają dwie porcje energii: ciepło zabrane z wnętrza lodówki ($Q_{\text{zimne}}$) oraz energia elektryczna napędzająca sprężarkę ($W_{\text{prąd}}$). Cała ta energia musi opuścić lodówkę przez gorący skraplacz z tyłu:
+
+$$Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$$
+
+Gdy otworzysz drzwi lodówki w zamkniętej kuchni, parownik zabiera z powietrza kuchni $Q_{\text{zimne}}$, ale kilka chwil później skraplacz z tyłu oddaje do **tego samego pokoju** aż $Q_{\text{zimne}} + W_{\text{prąd}}$! Oznacza to, że po zsumowaniu kuchnia otrzymuje netto dodatkową dawkę ciepła równą $W_{\text{prąd}}$ – **otwarta lodówka działa jak grzejnik elektryczny i ogrzewa pokój!**
+
+## Klimatyzator i pompa ciepła – ta sama maszyna, różne cele
+
+Gdy znasz już obieg lodówki, natychmiast rozumiesz dwa inne kluczowe urządzenia XXI wieku:
+
+- **Klimatyzator** to po prostu lodówka z rozdzielonymi końcami: zimny **parownik** chłodzi powietrze w pokoju, a gorący **skraplacz** wystawiono **na zewnątrz budynku** (stąd gorące powietrze dmuchające z jednostki zewnętrznej na ścianie bloku!).
+- **Pompa ciepła** do ogrzewania domu wykorzystuje dokładnie ten sam czterostopniowy obieg, tylko odwracamy cel: zimny **parownik** znajduje się **na zewnątrz** (w powietrzu albo zakopany w gruncie pod ogrodem), skąd pobiera darmową energię cieplną otoczenia $Q_{\text{zimne}}$ nawet wtedy, gdy na dworze jest $0\ ^\circ\text{C}$ albo $-10\ ^\circ\text{C}$ (pamiętaj – w skali Kelvina $-10\ ^\circ\text{C}$ to wciąż aż $263\ \text{K}$!). Gorący **skraplacz** jest **w środku domu** i oddaje całe ciepło do ogrzewania podłogowego lub grzejników!
+
+```callout
+kind: zapamietaj
+title: Jak pompa ciepła daje 3–4 kWh ciepła z 1 kWh prądu i NIE łamie zasady zachowania energii?
+text: |
+  Zwykły grzejnik elektryczny zamienia $1\ \text{kWh}$ prądu w $1\ \text{kWh}$ ciepła. Tymczasem nowoczesna pompa ciepła za każdą zużytą **$1\ \text{kWh}$ prądu** dostarcza do domu aż **$3\text{–}4\ \text{kWh}$ ciepła**!
+
+  To wcale nie jest perpetuum mobile! Pompa ciepła **nie tworzy** energii z niczego – ona zużywa $1\ \text{kWh}$ prądu do napędzenia sprężarki, aby **przepompować** z powietrza lub gruntu na zewnątrz dodatkowe $2\text{–}3\ \text{kWh}$ energii wewnętrznej:
+
+  $$Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}} = 3\ \text{kWh} + 1\ \text{kWh} = 4\ \text{kWh}$$
+
+  Stosunek dostarczonego ciepła do zużytej energii elektrycznej nazywamy **współczynnikiem wydajności COP** ($\text{COP} = \frac{Q_{\text{ciepłe}}}{W_{\text{prąd}}}$, zwykle $3\text{–}4$).
+```
+
+Dlaczego podczas siarczystego mrozu ($-20\ ^\circ\text{C}$) powietrzna pompa ciepła zużywa więcej prądu niż przy $+5\ ^\circ\text{C}$? Im większa różnica temperatur między dworem a wnętrzem domu, tym ciężej musi pracować sprężarka, żeby „przepchnąć” ciepło pod bardziej stromą górkę – dlatego współczynnik COP maleje. Pompy gruntowe (czerpiące ciepło z głębokości, gdzie ziemia cały rok ma ok. $+8\ ^\circ\text{C}$) są na mrozy znacznie bardziej odporne!
+
+## Ćwiczenia i zadania
+
+```order
+task: Ułóż elementy obiegu czynnika chłodniczego w lodówce we właściwej kolejności – zaczynając od momentu, gdy czynnik pobiera ciepło z jedzenia.
+items:
+  - 'Parownik: zimny ciekły czynnik paruje pod niskim ciśnieniem, odbierając ciepło z wnętrza lodówki.'
+  - 'Sprężarka: ściska gazowy czynnik, mocno podnosząc jego ciśnienie i temperaturę.'
+  - 'Skraplacz: gorący gaz oddaje ciepło do kuchni i skrapla się w ciecz.'
+  - 'Zawór rozprężny: obniża ciśnienie cieczy, powodując jej silne ochłodzenie przed powrotem do parownika.'
+```
+
+```reveal
+title: 'Zadanie 1: Posiłek w kilodżulach i minuty na rowerze'
+prompt: 'Obiad ma wartość energetyczną $600\ \text{kcal}$. a) Przelicz tę energię na kilodżule i megadżule (przyjmij $1\ \text{kcal} = 4{,}19\ \text{kJ}$). b) Ile minut energicznej jazdy rowerem (wydatek energetyczny $30\ \text{kJ/min}$) odpowiada energii tego posiłku?'
+hint: 'Pomnóż $600$ przez $4{,}19$, a wynik podziel przez $30\ \text{kJ/min}$.'
+answer: 'a) $E = 600 \cdot 4{,}19\ \text{kJ} = 2514\ \text{kJ} \approx 2{,}51\ \text{MJ}$. b) Czas jazdy: $t = \frac{2514\ \text{kJ}}{30\ \text{kJ/min}} = 83{,}8\ \text{min}$, czyli około **1 godziny i 24 minut** energicznej jazdy na rowerze!'
+```
+
+```reveal
+title: 'Zadanie 2: Grzejnik elektryczny czy pompa ciepła?'
+prompt: 'Do ogrzania domu w mroźny dzień potrzeba $Q = 42\ \text{kWh}$ ciepła. Oblicz, ile energii elektrycznej (w $\text{kWh}$) zużyje: a) zwykły grzejnik elektryczny (sprawność $100\%$), b) pompa ciepła pracująca tego dnia ze współczynnikiem $\text{COP} = 3{,}5$. Ile energii pompa ciepła pobrała „za darmo” z otoczenia?'
+hint: 'Dla pompy ciepła użyj $\text{COP} = \frac{Q_{\text{ciepłe}}}{W_{\text{prąd}}}$ oraz bilansu $Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$.'
+answer: 'a) Grzejnik elektryczny zużyje dokładnie **$42\ \text{kWh}$** prądu. b) Pompa ciepła pobierze z sieci tylko $W_{\text{prąd}} = \frac{42\ \text{kWh}}{3{,}5} = 12\ \text{kWh}$ energii elektrycznej – czyli **3,5 razy mniej**! Pozostałe $Q_{\text{zimne}} = 42\ \text{kWh} - 12\ \text{kWh} = 30\ \text{kWh}$ ciepła zostało przepompowane z powietrza lub gruntu na zewnątrz domu.'
+```
+
+```reveal
+title: 'Zadanie 3: Dlaczego nie stawiamy lodówki tuż przy piekarniku?'
+prompt: 'Instrukcje obsługi lodówek przestrzegają, aby nie stawiać lodówki obok grzejnika ani piekarnika i zostawiać kilka centymetrów wolnej przestrzeni za tylną ścianką. Wyjaśnij fizyczną przyczynę tego zalecenia.'
+hint: 'Pomyśl o pracy skraplacza z tyłu lodówki oraz o różnicy temperatur między skraplaczem a powietrzem w kuchni.'
+answer: 'Ciepło zabrane z wnętrza lodówki musi zostać oddane do pokoju przez **skraplacz** (kratkę z tyłu). Jeśli z tyłu nie ma swobodnej konwekcji powietrza albo powietrze wokół lodówki jest gorące od piekarnika czy kaloryfera, skraplacz znacznie gorzej oddaje ciepło. Ponadto większa różnica temperatur sprawia, że więcej ciepła przenika przez ścianki z powrotem do środka. W efekcie sprężarka musi pracować częściej i dłużej, zużywając znacznie więcej prądu i szybciej się zużywając!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Na etykiecie soku widnieje napis: „Wartość energetyczna w $100\ \text{ml}$: $45\ \text{kcal}$”. Ile to w przybliżeniu kilodżuli?'
+    options:
+      - text: 'Około $189\ \text{kJ}$'
+        correct: true
+      - text: 'Około $11\ \text{kJ}$'
+        feedback: 'Jedna kilokaloria to $4{,}19\ \text{kJ}$, więc mnożymy, a nie dzielimy: $45 \cdot 4{,}19 \approx 189\ \text{kJ}$.'
+      - text: 'Około $45\ \text{kJ}$'
+        feedback: 'Kilokaloria jest ponad czterokrotnie większa od kilodżula ($1\ \text{kcal} \approx 4{,}19\ \text{kJ}$).'
+      - text: 'Około $189\ \text{J}$'
+        feedback: 'Uważaj na przedrostek „kilo”: $45\ \text{kcal} \approx 189\ \text{kJ} = 189\ 000\ \text{J}$.'
+  - question: 'Co się stanie ze średnią temperaturą w szczelnie zamkniętym pokoju, jeśli otworzymy na godzinę drzwi włączonej do gniazdka lodówki?'
+    options:
+      - text: 'Temperatura w pokoju wzrośnie, ponieważ lodówka oddaje z tyłu całe ciepło pobrane ze środka plus energię elektryczną zużytą przez sprężarkę.'
+        correct: true
+      - text: 'Temperatura wyraźnie spadnie, bo z lodówki wyleci zimne powietrze.'
+        feedback: 'Chłodny podmuch czuć tylko tuż przed drzwiczkami – z tyłu lodówka jednocześnie oddaje **więcej** ciepła, niż pochłonęła z przodu!'
+      - text: 'Temperatura nie zmieni się ani o ułamek stopnia.'
+        feedback: 'Sprężarka ciągle pobiera z gniazdka energię elektryczną, która w całości zamienia się ostatecznie w ciepło w pokoju.'
+      - text: 'Lodówka natychmiast się wyłączy i zamarznie.'
+        feedback: 'Przeciwnie – termostat będzie widział wysoką temperaturę w środku i sprężarka będzie pracowała bez przerwy, jeszcze mocniej grzejąc pokój.'
+  - question: 'W którym elemencie lodówki czynnik chłodniczy **pobiera** ciepło z przechowywanej żywności?'
+    options:
+      - text: 'W parowniku (gdzie ciecz paruje pod niskim ciśnieniem).'
+        correct: true
+      - text: 'W skraplaczu z tyłu lodówki.'
+        feedback: 'W skraplaczu gorący czynnik **oddaje** ciepło do powietrza w kuchni.'
+      - text: 'W sprężarce (kompresorze).'
+        feedback: 'Sprężarka ściska i podgrzewa gazowy czynnik, nie chłodzi produktów.'
+      - text: 'W kablu zasilającym.'
+        feedback: 'Kabel dostarcza energię elektryczną do sprężarki.'
+  - question: 'Pompa ciepła zużyła $1\ \text{kWh}$ energii elektrycznej i dostarczyła do ogrzewania domu $3{,}5\ \text{kWh}$ ciepła. Czy łamie to zasadę zachowania energii?'
+    options:
+      - text: 'Nie, ponieważ $1\ \text{kWh}$ pochodzi z sieci elektrycznej, a brakujące $2{,}5\ \text{kWh}$ zostało przepompowane z powietrza lub gruntu na zewnątrz.'
+        correct: true
+      - text: 'Tak, jest to współczesny przykład perpetuum mobile o sprawności $350\%$.'
+        feedback: 'Pompa ciepła nie wytwarza energii z niczego – przenosi istniejącą energię wewnętrzną z otoczenia do budynku.'
+      - text: 'Nie, ponieważ pompa ciepła spala wewnątrz ukryte paliwo kopalne.'
+        feedback: 'Pompa ciepła nie spala żadnego paliwa – korzysta wyłącznie z prądu i energii otoczenia.'
+      - text: 'Tak, dlatego pompy ciepła działają tylko w lato.'
+        feedback: 'Pompy ciepła działają sprawnie również zimą i są w pełni zgodne ze wszystkimi prawami termodynamiki.'
+  - question: 'Dlaczego spalanie świeżego, wilgotnego drewna daje w piecu znacznie mniej użytecznego ciepła niż spalanie takiej samej masy suchego drewna?'
+    options:
+      - text: 'Duża część energii ze spalania zużywana jest na odparowanie wody zawartej w drewnie (bardzo duże ciepło parowania wody).'
+        correct: true
+      - text: 'Woda w drewnie zmniejsza przyspieszenie grawitacyjne w kominie.'
+        feedback: 'Grawitacja nie ma tu żadnego związku – decyduje ogromne ciepło parowania wody ($2260\ \text{kJ/kg}$).'
+      - text: 'Mokre drewno ma większą wartość opałową, ale nie mieści się w piecu.'
+        feedback: 'Wartość opałowa wilgotnego drewna jest wyraźnie niższa niż suchego.'
+      - text: 'Woda w piecu zamienia się w energię jądrową.'
+        feedback: 'W piecu zachodzi zwykłe parowanie fizyczne, które pochłania ciepło.'
+```
+
+## Podsumowanie
+
+- **Wartość energetyczna** żywności i **wartość opałowa** paliw wyrażają ilość energii chemicznej uwalnianej podczas utleniania; $1\ \text{kcal} = 1000\ \text{cal} \approx 4{,}19\ \text{kJ}$.
+- Przy ocenie opłacalności paliw liczy się nie sama cena kilograma, lecz koszt jednego użytecznego megadżula (z uwzględnieniem wartości opałowej, wilgotności i sprawności urządzenia).
+- **Lodówka, klimatyzator i pompa ciepła** działają według tego samego obiegu: **parownik** (pobiera ciepło przy niskim ciśnieniu) → **sprężarka** (podnosi ciśnienie i temperaturę) → **skraplacz** (oddaje ciepło przy wysokim ciśnieniu) → **zawór rozprężny** (obniża ciśnienie).
+- Z bilansu $Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$ wynika, że otwarta lodówka **ogrzewa** zamknięty pokój.
+- **Pompa ciepła** dostarcza $3\text{–}4\ \text{kWh}$ ciepła z $1\ \text{kWh}$ prądu ($\text{COP} = 3\text{–}4$), nie łamiąc zasady zachowania energii, ponieważ przepompowuje istniejącą energię wewnętrzną z powietrza lub gruntu na zewnątrz.

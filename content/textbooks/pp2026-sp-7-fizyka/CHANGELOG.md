@@ -6,6 +6,15 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego podręcznika fizyki dla klasy VII (37/37 lekcji, 100%)** – dopisano wszystkie 22 brakujące lekcje z rozdziałów 2, 3 i 4 (status `szkic`), każdą z codziennym doświadczeniem, przejrzystym wyprowadzeniem pojęć, ćwiczeniami i sprawdzianem wiedzy:
+  - **Rozdział 2 „Dane mówią: tabele i wykresy” (7 jednostek):** *Tabela: porządek w wynikach*, *Rysujemy wykres z pomiarów*, *Wykres mówi: o ile i jak szybko?*, *Dane z innych źródeł: pogoda, klimat, sport*, *Laboratorium: nasze badanie od pytania do wniosku* (p1.1), *Projekt: zjawisko, które mnie zaciekawiło* (1.8, p1.2.a) oraz *Sprawdzian: jak badamy świat*.
+  - **Rozdział 3 „Drgania, fale i dźwięk” (6 jednostek):** *Tam i z powrotem: drgania, okres i częstotliwość*, *Fala na sznurze: drganie, które wędruje*, *Długość fali i jej prędkość* (z obliczeniami wyłącznie dla realistycznych fal na sznurze, wodzie i dźwięku), *Dźwięk: drgania, które słyszymy*, *Wysoki czy niski? Wysokość dźwięku* oraz *Powtórka: drgania, fale i dźwięk*.
+  - **Rozdział 4 „Światło: cienie, lustra i camera obscura” (9 jednostek):** *Dlaczego widzimy? Światło biegnie prosto*, *Cień i półcień*, *Odbicie światła: kąt padania i kąt odbicia*, *Lustro czy kartka? Odbicie od powierzchni gładkiej i chropowatej*, *Jak powstaje obraz w lustrze?*, *Camera obscura: pudełko, które rysuje światłem*, *Złamana łyżeczka: załamanie światła*, *Powtórka: światło* oraz *Sprawdzian: fale, dźwięk i światło*.
+
 ## [0.3.0] – 2026-11-28
 
 ### Dodano

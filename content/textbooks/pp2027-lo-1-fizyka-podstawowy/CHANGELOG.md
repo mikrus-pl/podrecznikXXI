@@ -2,6 +2,17 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego roku bazowego (klasa I LO, 18/18 lekcji, 100%)** – dopisano wszystkie 15 brakujących lekcji w pięciu pozostałych rozdziałach (status `szkic`), każdą z intuicyjnym wprowadzeniem, przykładami z życia, zadaniami rachunkowymi i problemowymi oraz quizem:
+  - **Wstęp do dociekania naukowego (3 lekcje):** *Badanie naukowe, hipoteza i opinia* (I.1), *Projektowanie doświadczenia: czynniki istotne i nieistotne* (I.2), *Niepewności pomiarowe i wiarygodność wyników* (I.3).
+  - **Energia i ruch (3 lekcje):** *Formy energii i zasada jej zachowania* (II.1), *Energia kinetyczna i potencjalna grawitacji* (II.2, II.3), *Praca i moc w fizyce* (II.4).
+  - **Energia w zjawiskach cieplnych (3 lekcje):** *Energia wewnętrzna, ciepło i skale temperatur* (III.1, III.2), *Ciepło właściwe i przemiany stanów skupienia* (III.3, III.4, III.6), *Wartość energetyczna, lodówka i pompa ciepła* (III.5, III.7).
+  - **Energia elektryczna (3 lekcje):** *Obwody szeregowe i równoległe, pomiary napięcia i prądu* (IV.1), *Moc i energia elektryczna: dżule i kilowatogodziny* (IV.2), *Domowa sieć elektryczna i bezpieczeństwo* (IV.3).
+  - **Wyzwania energetyczne i fizyka jądrowa (3 lekcje):** *Ochrona klimatu oraz odnawialne i nieodnawialne źródła energii* (VI.1, VI.2), *Jądro atomowe, izotopy i promieniowanie jądrowe* (VI.3, VI.4, VI.5), *Równoważność masy i energii, elektrownie jądrowe i synteza w gwiazdach* (VI.6, VI.7, VI.8).
+
 ## [0.3.0] – 2026-11-28
 
 ### Dodano

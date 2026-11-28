@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Biologia",
   "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Biologia dla pierwszej klasy liceum (rok bazowy). Gotowe są lekcje o powstawaniu gatunków i doborze naturalnym, lekooporności bakterii oraz synapsach, układzie nagrody i sprzężeniu zwrotnym hormonów. Pozostałe tematy roku bazowego są w przygotowaniu.",
+  "description": "Kompletny podręcznik biologii dla pierwszej klasy liceum (rok bazowy, 5 rozdziałów, 15 gotowych lekcji): ewolucja i dobór naturalny, komunikacja i regulacja w organizmie człowieka, ekologia i zrównoważony rozwój, odporność człowieka oraz rozmnażanie i zdrowie reprodukcyjne.",
   "chapters": [
     {
       "id": "ewolucja-i-dobor",
@@ -51,8 +51,10 @@
         {
           "id": "t-i-5",
           "title": "Kryzys klimatyczny a tempo wymierania gatunków",
+          "summary": "Dlaczego obecne tempo ocieplenia wyprzedza adaptację ewolucyjną i migrację gatunków oraz jak prowadzi do utraty bioróżnorodności.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.5"
           ]
@@ -83,8 +85,10 @@
         {
           "id": "t-iv-3",
           "title": "Łuk odruchowy i odruchy w codziennych czynnościach",
+          "summary": "Pięć elementów łuku odruchowego, szybka ścieżka przez rdzeń kręgowy oraz porównanie odruchów bezwarunkowych i warunkowych.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.3"
           ]
@@ -92,8 +96,10 @@
         {
           "id": "t-iv-5",
           "title": "Transport gazów i substancji we krwi oraz limfie",
+          "summary": "Współdziałanie ruchów oddechowych, pracy serca, obiegu krwi oraz limfy w transporcie tlenu, CO₂, składników pokarmowych, hormonów i zbędnych metabolitów.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.5"
           ]
@@ -111,8 +117,10 @@
         {
           "id": "t-ii-1",
           "title": "Model wzrostu wykładniczego populacji",
+          "summary": "Krzywa wykładnicza J bez oporu środowiska, lawinowe podwajanie liczebności i przyczyny wyhamowania wzrostu w naturze.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.1"
           ]
@@ -120,8 +128,10 @@
         {
           "id": "t-ii-2",
           "title": "Struktura troficzna i stabilność ekosystemu",
+          "summary": "Producenci, konsumenci, destruenci, sieci pokarmowe, reguła 10%, gatunki kluczowe i kaskady troficzne.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.2"
           ]
@@ -129,8 +139,10 @@
         {
           "id": "t-ii-3",
           "title": "Wpływ człowieka na ekosystemy, gatunki wskaźnikowe i zrównoważony rozwój",
+          "summary": "Ekosystemy naturalne, półnaturalne i antropogeniczne, bioindykacja porostowa i wodna oraz lokalne działania na rzecz zrównoważonego rozwoju.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.3",
             "II.4",
@@ -150,8 +162,10 @@
         {
           "id": "t-v-3",
           "title": "Naturalne bariery ochronne i pamięć immunologiczna",
+          "summary": "Nieswoiste bariery organizmu, weryfikacja metod wspierania odporności, odporność czynna i bierna oraz rola komórek pamięci.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "V.3",
             "V.5"
@@ -160,8 +174,10 @@
         {
           "id": "t-v-6",
           "title": "Jak działają szczepionki i odporność populacyjna",
+          "summary": "Trening pamięci immunologicznej, mechanizm odporności zbiorowiskowej oraz fakty naukowe o składzie szczepionek i NOP kontra dezinformacja.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "V.6",
             "V.7"
@@ -170,8 +186,10 @@
         {
           "id": "t-v-8",
           "title": "Alergie i choroby autoimmunologiczne",
+          "summary": "Nadwrażliwość na alergeny i czytanie etykiet, łuszczyca, Hashimoto, cukrzyca typu 1A i RZS oraz codzienne wsparcie osób chorych.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "V.8",
             "V.9"
@@ -190,8 +208,10 @@
         {
           "id": "t-vi-1",
           "title": "Cykl menstruacyjny i jego regulacja hormonalna",
+          "summary": "Współpraca FSH, LH, estrogenów i progesteronu, przemiany w jajniku i endometrium oraz ich znaczenie dla zdrowia i samopoczucia.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.1"
           ]
@@ -199,8 +219,10 @@
         {
           "id": "t-vi-2",
           "title": "Zapłodnienie, ciąża, badania prenatalne i połóg",
+          "summary": "Od zapłodnienia i implantacji przez trzy trymestry ciąży, rolę badań prenatalnych i fazy porodu aż po połóg i wsparcie bliskich.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.2"
           ]
@@ -208,8 +230,10 @@
         {
           "id": "t-vi-3",
           "title": "Metody regulacji urodzeń i profilaktyka chorób przenoszonych drogą płciową",
+          "summary": "Mechanizmy, skuteczność i działania niepożądane metod regulacji urodzeń oraz drogi zakażenia, badania profilaktyczne i szczepienia chroniące przed STI.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.3",
             "VI.4"

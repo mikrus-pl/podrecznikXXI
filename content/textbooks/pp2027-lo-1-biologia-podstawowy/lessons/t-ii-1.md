@@ -1,0 +1,201 @@
+---
+title: "Model wzrostu wykładniczego populacji"
+requirements: ["II.1"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, w jakich warunkach liczebność populacji rośnie według modelu wykładniczego (bez oporu środowiska i bez oddziaływań międzygatunkowych),'
+  - 'odczytasz i obliczysz liczebność populacji na podstawie wzoru na wzrost wykładniczy oraz rozpoznasz wykres w kształcie litery J,'
+  - 'odróżnisz wzrost wykładniczy od wzrostu liniowego i wyjaśnisz, dlaczego przy stałym tempie rozrodczości przyrost w kolejnych krokach rośnie lawinowo,'
+  - 'wskażesz przykłady chwilowego wzrostu wykładniczego w przyrodzie oraz czynniki, które zawsze go zatrzymują.'
+keywords: [populacja, wzrost wykładniczy, krzywa J, potencjał rozrodczy, opór środowiska, pojemność środowiska, oddziaływania międzygatunkowe, czas podwajania]
+---
+
+## Zagadka zarastającego stawu – pułapka naszej intuicji
+
+Na powierzchni spokojnego, żyznego stawu pojawia się niewielka kępka **rzęsy wodnej** – drobnej rośliny pływającej po tafli. W ciepłe lato rzęsa rozmnaża się błyskawicznie: każdego dnia powierzchnia stawu przykryta roślinami dokładnie się **podwaja**.
+
+Załóżmy, że staw zostaje w całości przykryty zielonym kożuchem dokładnie **14. dnia** od pojawienia się pierwszej kępki. Zanim przeczytasz odpowiedź poniżej, sprawdź swoją intuicję na osi!
+
+```numberline
+title: 'Kiedy staw był zarośnięty dokładnie w połowie?'
+task: 'Powierzchnia zajęta przez rzęsę podwaja się każdego dnia. Cały staw zarasta 14. dnia. Zaznacz dzień, w którym rzęsa zakrywała dokładnie połowę tafli wody.'
+min: 0
+max: 14
+subdivisions: 1
+target: 13
+```
+
+Większość ludzi w pierwszym odruchu wskazuje środek okresu – 7. dzień (albo w słynnej wersji 30-dniowej: 15. dzień). Tymczasem skoro powierzchnia podwaja się **każdego dnia**, to dokładnie w połowie staw musiał być zarośnięty **dzień przed końcem** – czyli **13. dnia** (w wersji 30-dniowej – **29. dnia**)!
+
+Spójrz wstecz jeszcze o kilka dni:
+- 14. dnia – $100\%$ stawu (cały zarośnięty),
+- 13. dnia – $50\%$ stawu (połowa),
+- 12. dnia – $25\%$ stawu (ćwierć),
+- 11. dnia – $12{,}5\%$ stawu,
+- 10. dnia – zaledwie $6{,}25\%$ stawu!
+
+Jeszcze cztery dni przed pełnym zarośnięciem ponad $93\%$ wody wyglądało na zupełnie otwarte. Właśnie tak zdradliwie zachowuje się **wzrost wykładniczy populacji** – długo wydaje się niemal niezauważalny, a na końcu przyspiesza jak lawina.
+
+## Najpierw świat idealny: populacja bez hamulców
+
+W ekologii **populacja** to zbiór osobników jednego gatunku żyjących na tym samym obszarze i w tym samym czasie, mogących się ze sobą krzyżować. Kiedy fizycy badają spadanie ciał, najpierw budują model bez oporu powietrza. Ekolodzy postępują dokładnie tak samo: najpierw sprawdzają, jak zachowywałaby się populacja w **modelu idealnym**, pozbawionym wszelkich hamulców.
+
+```callout
+kind: definicja
+title: 'Założenia modelu wzrostu wykładniczego'
+text: '**Model wzrostu wykładniczego** opisuje zmiany liczebności populacji w idealnych warunkach – **bez oporu środowiska** (nieograniczona ilość pokarmu, wody i przestrzeni, brak chorób, pasożytów, toksyn oraz klęsk pogodowych) oraz **bez oddziaływań międzygatunkowych** (brak drapieżników i konkurentów z innych gatunków). W takich warunkach populacja realizuje swój maksymalny **potencjał rozrodczy (biotyczny)**.'
+```
+
+## Dlaczego krzywa wzrostu ma kształt litery J?
+
+Wyobraź sobie pojedynczą bakterię (*Escherichia coli*), która trafia do ogromnej kadzi ze świeżą, ciepłą pożywką. W optymalnych warunkach każda bakteria dzieli się na dwie komórki potomne co **20 minut** (czas podwajania wynosi 20 min). Zobacz, co dzieje się z liczebnością populacji $N_t$ po kolejnych $t$ podziałach, startując od $N_0 = 1$:
+
+| upływ czasu | liczba podziałów ($t$) | wzór $N_t = N_0 \cdot 2^t$ | liczebność populacji ($N_t$) | ile nowych bakterii przybyło w ostatnim kroku ($\Delta N$) |
+|---|---|---|---|---|
+| 0 min | $0$ | $1 \cdot 2^0$ | $1$ | – |
+| 20 min | $1$ | $1 \cdot 2^1$ | $2$ | $+1$ |
+| 40 min | $2$ | $1 \cdot 2^2$ | $4$ | $+2$ |
+| 1 godz. | $3$ | $1 \cdot 2^3$ | $8$ | $+4$ |
+| 1 godz. 40 min | $5$ | $1 \cdot 2^5$ | $32$ | $+16$ |
+| 3 godz. 20 min | $10$ | $1 \cdot 2^{10}$ | $1\,024$ | $+512$ |
+| 6 godz. 40 min | $20$ | $1 \cdot 2^{20}$ | $1\,048\,576$ | $+524\,288$ |
+| 10 godz. | $30$ | $1 \cdot 2^{30}$ | $1\,073\,741\,824$ | $+536\,870\,912$ |
+
+Zwróć uwagę na dwie najważniejsze rzeczy w tej tabeli:
+
+1. **Tempo rozrodczości jednej bakterii nie zmieniło się ani trochę!** Na początku jedna bakteria dzieliła się co 20 minut – i po 10 godzinach każda pojedyncza bakteria nadal dzieli się co 20 minut.
+2. **Liczba nowych osobników w każdym kroku rośnie lawinowo**, ponieważ przyrost zależy od tego, **ile osobników już istnieje**. W pierwszym kroku przybyła 1 bakteria, a w trzydziestym – ponad pół miliarda w ciągu tych samych 20 minut!
+
+Dla populacji podwajającej się w stałym odstępie czasu liczebność po $t$ podwojeniach opisuje prosty wzór:
+
+$$N_t = N_0 \cdot 2^t$$
+
+gdzie $N_0$ to liczebność początkowa, a $t$ to liczba okresów podwajania. W ogólniejszym zapisie, gdy populacja w każdym kroku (np. co rok) mnoży się przez stały współczynnik $\lambda > 1$ (na przykład wzrost o $20\%$ rocznie oznacza $\lambda = 1{,}2$), zapisujemy:
+
+$$N_t = N_0 \cdot \lambda^t$$
+
+Gdy naniesiesz punkty z tabeli na wykres (czas na osi poziomej, liczebność $N$ na osi pionowej), linia przez długi czas biegnie nisko tuż nad osią czasu, a potem ostro zakręca niemal pionowo w górę. Taki charakterystyczny kształt nazywamy w ekologii **krzywą w kształcie litery J** (krzywą wykładniczą).
+
+```callout
+kind: uwaga
+title: 'Wzrost liniowy a wzrost wykładniczy – kluczowa różnica'
+text: 'We **wzroście liniowym** w każdym kroku **dodajesz** tę samą liczbę osobników (np. $+100$ co godzinę → wykres to linia prosta). We **wzroście wykładniczym** w każdym kroku **mnożysz** aktualną liczbę przez stały czynnik (np. $\times 2$ lub $\times 1{,}1$ → wykres to krzywa J). Nawet pozornie powolny wzrost wykładniczy po pewnym czasie bez trudu prześciga dowolnie szybki wzrost liniowy.'
+```
+
+## Dlaczego świat nie tonie w bakteriach? Zderzenie z oporem środowiska
+
+Gdyby nasza pojedyncza bakteria mogła dzielić się co 20 minut bez żadnych ograniczeń przez zaledwie **48 godzin** ($t = 144$ podziały), powstałaby kula bakterii o masie wielokrotnie przekraczającej masę całej planety Ziemi! Wiemy jednak dobrze, że nic takiego nie zachodzi. Dlaczego?
+
+W przyrodzie **wzrost wykładniczy trwa zawsze tylko przez pewien czas** – wtedy, gdy populacja trafia na przejściowo „puste” środowisko z ogromną nadwyżką zasobów:
+
+- **Wiosenny zakwit glonów i sinic** w jeziorze, gdy rośnie temperatura, przybywa światła, a woda jest pełna związków azotu i fosforu.
+- **Kolonizacja nowej wyspy lub nowego siedliska**, na którym brakuje jeszcze drapieżników i konkurentów.
+- **Wprowadzenie gatunku inwazyjnego** na nowy kontynent (np. 24 dzikie króliki wypuszczone w Australii w 1859 roku w ciągu kilkudziesięciu lat rozrosły się do setek milionów osobników!).
+- **Pierwsze godziny infekcji bakteryjnej** albo świeża hodowla w kolbie w laboratorium, zanim skończy się pożywka lub zadziała układ odpornościowy.
+
+Prędzej czy później każda realna populacja zderza się ze ścianą nazywaną **oporem środowiska** – zespołem wszystkich czynników hamujących dalszy wzrost:
+- **czynniki abiotyczne (nieożywione):** wyczerpanie przestrzeni, wody, światła, soli mineralnych, gromadzenie się toksycznych produktów metabolizmu, mrozy lub susze;
+- **czynniki biotyczne (oddziaływania z innymi organizmami):** brak pokarmu, nasilona konkurencja wewnątrz- i międzygatunkowa, błyskawiczne szerzenie się chorób zakaźnych i pasożytów w gęstym skupisku oraz wzrost liczby drapieżników.
+
+Każde środowisko ma swoją **pojemność środowiska ($K$)** – maksymalną liczebność populacji, jaką dany teren może trwale wyżywić bez degradacji zasobów. Kiedy populacja zbliża się do tej granicy, jej wzrost w naturze zwykle zwalnia (krzywa J przechodzi w spłaszczoną u góry **krzywą S**, czyli wzrost logistyczny) albo – jeśli populacja drastycznie przekroczy pojemność środowiska – dochodzi do gwałtownego załamania liczebności.
+
+```callout
+kind: ciekawostka
+title: 'Renifery z wyspy St. Matthew – prawdziwa historia krzywej J'
+text: 'W 1944 roku na bezludną wyspę St. Matthew na Morzu Beringa sprowadzono **29 reniferów**. Wyspa była pokryta grubym dywanem pożywnych porostów i nie mieszkał na niej żaden wilk. Przez kilkanaście lat stado rosło niemal idealnie wykładniczo: w 1957 roku liczyło ok. 1350 zwierząt, a w 1963 roku już ok. **6000**. Renifery zgryzły jednak wolno rosnące porosty niemal do gołej ziemi. Kiedy przyszła surowa zima 1963/1964, nie było już czego jeść – z 6000 zwierząt przeżyły zaledwie **42** (prawie wyłącznie samice, bez żadnego płodnego samca). To podręcznikowy dowód, że nieograniczony wzrost wykładniczy w skończonym środowisku nie może trwać w nieskończoność.'
+```
+
+## Poćwicz rachunki i analizę modelu
+
+```reveal
+title: 'Zadanie rachunkowe: Ile bakterii będzie po 3 godzinach?'
+prompt: 'W świeżej kolbie z pożywką umieszczono na początku $N_0 = 500$ komórek bakterii. W panującej temperaturze populacja podwaja się dokładnie co **30 minut**, a przez pierwsze 3 godziny nie działa żaden opór środowiska. Oblicz liczbę komórek w kolbie po 3 godzinach.'
+hint: 'Policz najpierw, ile okresów podwajania po 30 minut mieści się w 3 godzinach ($t$), a potem podstaw dane do wzoru $N_t = N_0 \cdot 2^t$.'
+answer: |
+  3 godziny to 180 minut. Liczba okresów podwajania wynosi $t = 180 / 30 = 6$. Podstawiamy dane do wzoru:
+
+  $$N_6 = 500 \cdot 2^6 = 500 \cdot 64 = 32\,000$$
+
+  Po 3 godzinach w kolbie będzie **$32\,000$ komórek bakterii**.
+```
+
+```reveal
+title: 'Zadanie problemowe: Mszyce w nowej szklarni'
+prompt: 'Do świeżo obsadzonej pomidorami szklarni wleciało 10 mszyc. W pierwszych dwóch tygodniach ich liczebność układała się dokładnie na krzywej w kształcie litery J. W czwartym tygodniu wzrost gwałtownie wyhamował, mimo że nikt nie użył oprysków chemicznych. Podaj trzy możliwe przyczyny biologiczne, które złamały założenia modelu wzrostu wykładniczego.'
+hint: 'Przypomnij sobie oba człony założeń modelu: brak oporu środowiska oraz brak oddziaływań międzygatunkowych.'
+answer: 'Wzrost wykładniczy załamał się, ponieważ zadziałał **opór środowiska** i **oddziaływania międzygatunkowe**: (1) **Ograniczenie zasobów** – silnie zaatakowane rośliny osłabły lub uschły, więc zabrakło soku roślinnego i przestrzeni na pędach. (2) **Choroby i pasożyty** – przy dużym zagęszczeniu mszyc łatwo rozprzestrzeniają się grzyby owadobójcze lub wirusy. (3) **Drapieżniki** – do szklarni przedostały się biedronki, złotooki lub pasożytnicze błonkówki, dla których ogromna liczba mszyc stała się łatwym źródłem pokarmu.'
+```
+
+```match
+title: 'Przyporządkuj sytuację do pojęcia ekologicznego'
+pairs:
+  - { left: 'każda bakteria dzieli się regularnie co 20 minut w nieograniczonej pożywce', right: 'realizacja potencjału rozrodczego (wzrost wykładniczy)' }
+  - { left: 'susza i brak azotu w glebie hamujące rozwój roślin', right: 'opór środowiska (czynniki abiotyczne)' }
+  - { left: 'pojawienie się wilków polujących na nadmiernie rozrośnięte stado jeleni', right: 'oddziaływanie międzygatunkowe (drapieżnictwo)' }
+  - { left: 'maksymalna liczba osobników, jaką dany staw potrafi trwale utrzymać', right: 'pojemność środowiska (K)' }
+```
+
+```flashcards
+title: 'Kluczowe pojęcia lekcji'
+cards:
+  - { front: 'Kiedy populacja rośnie według krzywej w kształcie litery J?', back: 'Gdy rozmnaża się ze stałym tempem na osobnika w idealnych warunkach: bez oporu środowiska (nieograniczone zasoby) i bez oddziaływań międzygatunkowych (drapieżników, konkurentów).' }
+  - { front: 'Co oznacza skrót N₀ oraz wykładnik t we wzorze N_t = N₀ · 2^t?', back: 'N₀ to początkowa liczebność populacji, a t to liczba pełnych okresów podwajania, jakie upłynęły od początku obserwacji.' }
+  - { front: 'Czym jest opór środowiska?', back: 'Zespołem wszystkich czynników abiotycznych (brak pokarmu, przestrzeni, skrajna pogoda, toksyny) i biotycznych (drapieżniki, choroby, konkurencja), które ograniczają wzrost liczebności populacji.' }
+  - { front: 'Dlaczego model wzrostu wykładniczego jest użyteczny, skoro w naturze nigdy nie trwa wiecznie?', back: 'Pozwala dokładnie przewidywać początkową fazę zakwitów glonów, inwazji biologicznych, rozwoju infekcji czy hodowli mikroorganizmów – oraz pokazuje, jak szybko populacja może przekroczyć granice środowiska.' }
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Sprawdź się: wzrost wykładniczy populacji'
+questions:
+  - question: 'Które z poniższych założeń MUSI być spełnione, aby populacja mogła rosnąć zgodnie z modelem wzrostu wykładniczego (krzywa J)?'
+    options:
+      - text: 'Nieograniczona dostępność zasobów oraz brak oporu środowiska i hamujących oddziaływań międzygatunkowych.'
+        correct: true
+      - text: 'Obecność licznych drapieżników utrzymujących populację na stałym poziomie.'
+        feedback: 'Drapieżniki są elementem oddziaływań międzygatunkowych i oporu środowiska – hamują wzrost, zamiast pozwalać na krzywą J.'
+      - text: 'W każdym kolejnym kroku czasowym przybywa dokładnie ta sama, stała liczba nowych osobników.'
+        feedback: 'Stały przyrost bezwzględny (np. +50 osobników co dzień) to wzrost liniowy, a nie wykładniczy. We wzroście wykładniczym stały jest mnożnik (tempo na jednego osobnika), więc przyrost bezwzględny rośnie coraz szybciej.'
+  - question: 'Populacja rzęsy wodnej podwaja swoją powierzchnię co 2 dni. Jeśli dziś pokrywa dokładnie 1/4 powierzchni stawu, za ile dni pokryje cały staw?'
+    options:
+      - text: 'za 4 dni'
+        correct: true
+      - text: 'za 8 dni'
+        feedback: 'Sprawdź krok po kroku: z 1/4 po 2 dniach robi się 1/2 stawu, a po kolejnych 2 dniach (łącznie po 4 dniach) – cały staw (1).'
+      - text: 'za 6 dni'
+        feedback: 'Potrzebne są tylko dwa podwojenia (1/4 → 1/2 → 1), a każde trwa 2 dni, czyli razem 4 dni.'
+  - question: 'W idealnych warunkach liczebność pewnej populacji drożdży zaczyna się od 100 komórek i podwaja co 1 godzinę. Ile komórek będzie po 4 godzinach?'
+    options:
+      - text: '1600'
+        correct: true
+      - text: '400'
+        feedback: 'To wynik mnożenia 100 · 4 (wzrost liniowy). Przy podwajaniu co godzinę liczymy 100 · 2⁴ = 100 · 16 = 1600.'
+      - text: '800'
+        feedback: '800 komórek będzie już po 3 godzinach (100 → 200 → 400 → 800). Po 4. godzinie następuje jeszcze jedno podwojenie do 1600.'
+  - question: 'Dlaczego na wykresie wzrostu wykładniczego krzywa staje się z czasem coraz bardziej stroma, mimo że tempo rozmnażania pojedynczego osobnika pozostaje stałe?'
+    options:
+      - text: 'Ponieważ z każdym krokiem jest coraz więcej osobników zdolnych do rozrodu, więc ten sam mnożnik daje coraz większą liczbę nowego potomstwa.'
+        correct: true
+      - text: 'Ponieważ pojedyncze osobniki zaczynają dzielić się coraz szybciej wraz ze wzrostem zagęszczenia.'
+        feedback: 'W modelu wykładniczym tempo rozrodczości na jednego osobnika jest stałe – nie przyspiesza. Lawinowy przyrost wynika z rosnącej bazy osobników.'
+      - text: 'Ponieważ w modelu wykładniczym osobniki przestają w ogóle zużywać energię.'
+        feedback: 'Organizmy nadal pobierają pokarm i energię – model zakłada jedynie, że zasobów w otoczeniu nie brakuje.'
+  - question: 'W której sytuacji przyrodniczej populacja ma największe szanse przejść przez wyraźną (choć przejściową) fazę wzrostu wykładniczego?'
+    options:
+      - text: 'Po wprowadzeniu roślinożernego gatunku na nową wyspę obfitującą w pokarm i pozbawioną drapieżników.'
+        correct: true
+      - text: 'W starym, dojrzałym lesie puszczańskim, w którym wszystkie nisze ekologiczne są zajęte i działa silna konkurencja.'
+        feedback: 'W ustabilizowanym lesie silny opór środowiska i oddziaływania międzygatunkowe od razu hamują niekontrolowany wzrost.'
+      - text: 'Podczas długotrwałej suszy na pustyni o skrajnie ubogiej roślinności.'
+        feedback: 'Brak wody i pokarmu to silny opór środowiska, który uniemożliwia wzrost wykładniczy.'
+```
+
+## Podsumowanie
+
+- **Model wzrostu wykładniczego** opisuje wzrost populacji w idealnych warunkach – **bez oporu środowiska** i **bez oddziaływań międzygatunkowych**, gdy populacja w pełni realizuje swój **potencjał rozrodczy**.
+- Liczebność populacji podwajającej się co stały krok opisuje wzór $N_t = N_0 \cdot 2^t$, a jej wykres w czasie tworzy charakterystyczną **krzywą w kształcie litery J**.
+- W przeciwieństwie do wzrostu liniowego, we wzroście wykładniczym przy stałym tempie na jednego osobnika **bezwzględny przyrost rośnie lawinowo** – dlatego połowa maksymalnej wartości pojawia się dopiero krok przed końcem.
+- W przyrodzie faza wykładnicza zdarza się tylko przejściowo (np. zakwity glonów, kolonizacja nowych siedlisk, początek inwazji gatunków obcych lub infekcji).
+- Każda realna populacja napotyka w końcu **opór środowiska** (brak zasobów, choroby, konkurencję, drapieżniki) oraz **pojemność środowiska ($K$)**, które hamują wzrost lub prowadzą do załamania liczebności.

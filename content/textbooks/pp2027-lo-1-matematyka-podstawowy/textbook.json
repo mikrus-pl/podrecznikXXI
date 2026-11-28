@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Matematyka dla pierwszej klasy liceum (rok bazowy). Zaczynamy od przyjaznego rozdziału „Absolutne podstawy” (nawiasy, kolejność działań, ułamki, potęgi, pierwiastki i słownik znaków we wzorach), do którego zawsze możesz wrócić bez wstydu. Gotowe są też lekcje o potęgach i pierwiastkach, logarytmach oraz funkcjach i wykresach.",
+  "description": "Kompletny podręcznik matematyki dla pierwszej klasy liceum (rok bazowy, 5 rozdziałów, 14 gotowych lekcji). Zaczyna się od przyjaznego rozdziału „Absolutne podstawy” (nawiasy, kolejność działań, ułamki, potęgi, pierwiastki i słownik znaków we wzorach), a następnie obejmuje liczby, potęgi, logarytmy, przedziały i statystykę, funkcje, algebrę, geometrię płaską i trygonometrię kąta ostrego.",
   "chapters": [
     {
       "id": "absolutne-podstawy",
@@ -98,8 +98,10 @@
         {
           "id": "t-i-5",
           "title": "Przedziały liczbowe na osi liczbowej",
+          "summary": "Przedziały otwarte, domknięte, półotwarte i nieograniczone, zapis nierówności podwójnych oraz ćwiczenia na osi liczbowej.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.5"
           ]
@@ -107,8 +109,10 @@
         {
           "id": "t-i-11",
           "title": "Średnia, mediana i pułapki w statystyce",
+          "summary": "Średnia arytmetyczna, ważona i mediana, wpływ wartości odstających oraz rozpoznawanie manipulacji na wykresach.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.11"
           ]
@@ -148,8 +152,10 @@
         {
           "id": "t-ii-1",
           "title": "Wyrażenia algebraiczne i wyłączanie jednomianu poza nawias",
+          "summary": "Wartości wyrażeń algebraicznych, podstawianie liczb ujemnych, sprawdzanie rozwiązań oraz wyłączanie wspólnego czynnika przed nawias.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.1",
             "II.2"
@@ -158,8 +164,10 @@
         {
           "id": "t-ii-4",
           "title": "Wzory skróconego mnożenia",
+          "summary": "Wzory na (a + b)², (a − b)² oraz a² − b² z geometrycznym sensem pola kwadratu i zastosowaniem do rozkładu na czynniki.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.4"
           ]
@@ -167,8 +175,10 @@
         {
           "id": "t-ii-5",
           "title": "Równania kwadratowe, nierówności liniowe i układy równań",
+          "summary": "Nierówności liniowe z odwracaniem znaku, równania kwadratowe niepełne i z wyróżnikiem Δ oraz układy równań liniowych.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.5",
             "II.6"
@@ -187,8 +197,10 @@
         {
           "id": "t-iv-1",
           "title": "Trójkąty podobne w zadaniach",
+          "summary": "Cechy podobieństwa KK, BBB i BKB, skala podobieństwa k, skala pól k² oraz praktyczne pomiary z cienia.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.1"
           ]
@@ -196,8 +208,10 @@
         {
           "id": "t-iv-2",
           "title": "Sinus, cosinus i tangens kąta ostrego",
+          "summary": "Stosunki boków w trójkącie prostokątnym, jedynka trygonometryczna, związek tg α = sin α / cos α oraz wartości dla 30°, 45° i 60°.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.2"
           ]
@@ -205,8 +219,10 @@
         {
           "id": "t-iv-4",
           "title": "Okrąg: kąty wpisane, styczne, łuki i wycinki koła",
+          "summary": "Kąt wpisany i środkowy, styczna prostopadła do promienia, okręgi wpisane i opisane, długość łuku, pole wycinka i położenie okręgów.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.4",
             "IV.5",

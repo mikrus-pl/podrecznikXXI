@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Fizyka dla pierwszej klasy liceum (rok bazowy). Gotowy jest rozdział o drganiach, falach mechanicznych i elektromagnetycznych oraz efekcie cieplarnianym, ze scenami 3D i zadaniami obliczeniowymi. Pozostałe rozdziały roku bazowego są w przygotowaniu.",
+  "description": "Kompletny podręcznik fizyki dla pierwszej klasy liceum (rok bazowy, 6 rozdziałów, 18 gotowych lekcji): drgania, fale i efekt cieplarniany, dociekanie naukowe i niepewności pomiarowe, energia i ruch, zjawiska cieplne i pompy ciepła, energia elektryczna w obwodach i domu oraz wyzwania energetyczne i fizyka jądrowa.",
   "chapters": [
     {
       "id": "drgania-fale-i-energia",
@@ -72,8 +72,10 @@
         {
           "id": "t-i-1",
           "title": "Badanie naukowe, hipoteza i opinia",
+          "summary": "Etapy dociekania naukowego, różnice między wynikami badań, hipotezą a opinią oraz rozpoznawanie pseudonauki.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.1"
           ]
@@ -81,8 +83,10 @@
         {
           "id": "t-i-2",
           "title": "Projektowanie doświadczenia: czynniki istotne i nieistotne",
+          "summary": "Planowanie badania zespołowego, rozdzielanie czynników istotnych od nieistotnych, kontrola zmiennych i dobór przyrządów.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.2"
           ]
@@ -90,8 +94,10 @@
         {
           "id": "t-i-3",
           "title": "Niepewności pomiarowe i wiarygodność wyników",
+          "summary": "Źródła niepewności, szacowanie niepewności z podziałki i rozrzutu serii, spójne zaokrąglanie wyników oraz ocena rzetelności.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "I.3"
           ]
@@ -109,8 +115,10 @@
         {
           "id": "t-ii-1",
           "title": "Formy energii i zasada jej zachowania",
+          "summary": "Energia jako waluta przemian przyrody, przegląd form energii, zasada zachowania energii oraz zjawisko jej rozpraszania.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.1"
           ]
@@ -118,8 +126,10 @@
         {
           "id": "t-ii-2",
           "title": "Energia kinetyczna i potencjalna grawitacji",
+          "summary": "Wzory na energię kinetyczną i potencjalną, rola kwadratu prędkości w drodze hamowania oraz przemiany energii mechanicznej.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.2",
             "II.3"
@@ -128,8 +138,10 @@
         {
           "id": "t-ii-4",
           "title": "Praca i moc w fizyce",
+          "summary": "Praca jako sposób przekazywania energii, różnica między pracą fizyczną a wysiłkiem mięśni oraz moc jako tempo przekazywania energii.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "II.4"
           ]
@@ -147,8 +159,10 @@
         {
           "id": "t-iii-1",
           "title": "Energia wewnętrzna, ciepło i skale temperatur",
+          "summary": "Rozróżnienie temperatury, energii wewnętrznej i ciepła, skale Celsjusza i Kelvina oraz przewodnictwo, konwekcja i promieniowanie.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "III.1",
             "III.2"
@@ -157,8 +171,10 @@
         {
           "id": "t-iii-3",
           "title": "Ciepło właściwe i przemiany stanów skupienia",
+          "summary": "Ciepło właściwe i bilans cieplny, płaskie odcinki krzywej grzania oraz ciepło topnienia i parowania.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "III.3",
             "III.4",
@@ -168,8 +184,10 @@
         {
           "id": "t-iii-5",
           "title": "Wartość energetyczna, lodówka i pompa ciepła",
+          "summary": "Dżule i kilokalorie na etykietach żywności, porównanie paliw oraz obieg czynnika chłodniczego w lodówce, klimatyzatorze i pompie ciepła.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "III.5",
             "III.7"
@@ -188,8 +206,10 @@
         {
           "id": "t-iv-1",
           "title": "Obwody szeregowe i równoległe, pomiary napięcia i prądu",
+          "summary": "Połączenia szeregowe i równoległe odbiorników, opór elektryczny oraz zasady poprawnego wpinania amperomierza i woltomierza.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.1"
           ]
@@ -197,8 +217,10 @@
         {
           "id": "t-iv-2",
           "title": "Moc i energia elektryczna: dżule i kilowatogodziny",
+          "summary": "Wzory na moc i energię elektryczną, przeliczenie 1 kWh = 3,6 MJ, czytanie tabliczek znamionowych i oszczędzanie prądu.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.2"
           ]
@@ -206,8 +228,10 @@
         {
           "id": "t-iv-3",
           "title": "Domowa sieć elektryczna i bezpieczeństwo",
+          "summary": "Równoległe gniazdka 230 V, przewody L, N i uziemienie PE, wyłącznik nadprądowy i różnicowoprądowy RCD oraz bezpieczne nawyki.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "IV.3"
           ]
@@ -225,8 +249,10 @@
         {
           "id": "t-vi-1",
           "title": "Ochrona klimatu oraz odnawialne i nieodnawialne źródła energii",
+          "summary": "Bilans energetyczny Ziemi, emisje gazów cieplarnianych oraz naukowe porównanie źródeł odnawialnych i nieodnawialnych.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.1",
             "VI.2"
@@ -235,8 +261,10 @@
         {
           "id": "t-vi-3",
           "title": "Jądro atomowe, izotopy i promieniowanie jądrowe",
+          "summary": "Liczba atomowa i masowa, izotopy, właściwości i przenikliwość promieniowania α, β⁻ i γ oraz zasada zachowania nukleonów i ładunku.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.3",
             "VI.4",
@@ -246,8 +274,10 @@
         {
           "id": "t-vi-6",
           "title": "Równoważność masy i energii, elektrownie jądrowe i synteza w gwiazdach",
+          "summary": "Wzór E = mc² i deficyt masy, reakcja rozszczepienia w elektrowni jądrowej, fakty o bezpieczeństwie oraz synteza termojądrowa w gwiazdach i na Ziemi.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "VI.6",
             "VI.7",
