@@ -121,6 +121,12 @@ export function LearnPage() {
           Wybierz podstawę programową, szkołę, klasę i przedmiot, aby otworzyć interaktywny spis treści. Każdy wybór zapisuje
           się w adresie strony — możesz go wysłać uczniom albo rodzicom.
         </p>
+        <p className="learn-map-link">
+          Nie wiesz, co już ma lekcje?{" "}
+          <Link to="/mapa" className="step-link">
+            Zobacz mapę podręczników →
+          </Link>
+        </p>
         {preselectedSubject && !g && (
           <p className="learn-preselected">
             Wybrany przedmiot: <strong>{preselectedSubject.name}</strong> — wskaż poniżej podstawę, szkołę i klasę.

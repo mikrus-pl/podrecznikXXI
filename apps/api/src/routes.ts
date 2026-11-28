@@ -10,6 +10,10 @@ import {
   type ImplementationResponse,
   type Level,
   type LessonResponse,
+  type MapCell,
+  type MapResponse,
+  type MapRow,
+  type MapTextbookRef,
   type OfferingsResponse,
   type RequirementSetResponse,
   type SearchHit,
@@ -86,6 +90,108 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       notes: store.matrix?.notes ?? null,
       verified: store.matrixVerified,
     };
+  });
+
+  /**
+   * Mapa projektu: dla każdej podstawy, szkoły, klasy i przedmiotu — co już mamy (lekcje, rozkład materiału,
+   * szkic z podstawy) i czego jeszcze nie. Jedno zapytanie na cały portal (kilkaset komórek).
+   */
+  app.get("/api/map", async (): Promise<MapResponse> => {
+    const store = getStore();
+    const tocHref = (versionId: string, school: string, grade: number, subjectId: string, level: string | null, variant: string | null) => {
+      const q = new URLSearchParams();
+      if (level) q.set("level", level);
+      if (variant) q.set("variant", variant);
+      const qs = q.toString();
+      return `/podrecznik/${versionId}/${school}/${grade}/${subjectId}${qs ? `?${qs}` : ""}`;
+    };
+    const order = new Map(store.subjects.map((x, i) => [x.id, i]));
+    const versions = store.versions.map((ver) => {
+      const totals = { cells: 0, withLessons: 0, withPlan: 0, sketches: 0, missing: 0, lessonsWithContent: 0 };
+      const schools = store.schools.map((sch) => {
+        const hasData = Boolean(store.index(ver.versionId, sch.id));
+        const rows = new Map<string, MapRow>();
+        for (const grade of sch.grades) {
+          const { items } = store.offerings(ver.versionId, sch.id, grade);
+          for (const group of items) {
+            const first = group[0]!;
+            const textbooks: MapTextbookRef[] = [];
+            let hasRequirements = false;
+            let sketchHref: string | null = null;
+            for (const o of group) {
+              const level = o.level ?? null;
+              const variant = o.variant ?? null;
+              const id = textbookId({ versionId: ver.versionId, school: sch.id, grade, subjectId: o.subjectId, level, variant });
+              const tb = store.textbooks.get(id);
+              const href = tocHref(ver.versionId, sch.id, grade, o.subjectId, level, variant);
+              if (tb && !textbooks.some((t) => t.id === id)) {
+                const lessons = tb.manifest.chapters.flatMap((c) => c.lessons);
+                textbooks.push({
+                  id,
+                  level,
+                  variant,
+                  title: tb.manifest.title,
+                  version: tb.manifest.version,
+                  status: tb.manifest.status,
+                  chapters: tb.manifest.chapters.length,
+                  totalLessons: lessons.length,
+                  lessonsWithContent: lessons.filter((l) => l.hasContent).length,
+                  href,
+                });
+              }
+              if (store.resolveSet(ver.versionId, sch.id, o.subjectId, level, variant, o.stage)) {
+                hasRequirements = true;
+                sketchHref ??= href;
+              }
+            }
+            const lessonsWithContent = textbooks.reduce((a, t) => a + t.lessonsWithContent, 0);
+            const totalLessons = textbooks.reduce((a, t) => a + t.totalLessons, 0);
+            const status: MapCell["status"] =
+              lessonsWithContent > 0 ? "lekcje" : textbooks.length > 0 ? "rozklad" : hasRequirements ? "szkic" : "brak-danych";
+            const best = [...textbooks].sort((a, b) => b.lessonsWithContent - a.lessonsWithContent)[0];
+            const cell: MapCell = {
+              grade,
+              status,
+              href: best?.href ?? sketchHref,
+              totalLessons,
+              lessonsWithContent,
+              textbooks,
+              levels: [...new Set(group.map((o) => o.level ?? null))],
+              variants: new Set(group.map((o) => o.variant ?? null)).size,
+            };
+            totals.cells++;
+            totals.lessonsWithContent += lessonsWithContent;
+            if (status === "lekcje") totals.withLessons++;
+            else if (status === "rozklad") totals.withPlan++;
+            else if (status === "szkic") totals.sketches++;
+            else totals.missing++;
+            const row = rows.get(first.subjectId) ?? {
+              subjectId: first.subjectId,
+              name: store.subject(first.subjectId)?.name ?? first.name,
+              cells: [],
+            };
+            row.cells.push(cell);
+            rows.set(first.subjectId, row);
+          }
+        }
+        return {
+          school: sch.id,
+          name: sch.name,
+          grades: sch.grades,
+          hasData,
+          rows: [...rows.values()].sort((a, b) => (order.get(a.subjectId) ?? 999) - (order.get(b.subjectId) ?? 999)),
+        };
+      });
+      return {
+        versionId: ver.versionId,
+        shortName: ver.shortName,
+        status: ver.status,
+        verified: ver.verified ?? false,
+        schools,
+        totals,
+      };
+    });
+    return { versions, contentRevision: store.revision };
   });
 
   app.get("/api/offerings", async (req, reply): Promise<OfferingsResponse | undefined> => {

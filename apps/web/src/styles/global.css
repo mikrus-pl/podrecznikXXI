@@ -344,6 +344,18 @@ p {
     display: none;
   }
 }
+.nav-short {
+  display: none;
+}
+/* węższy pasek: krótkie nazwy zakładek („Podstawy” zamiast „Podstawy programowe”) */
+@media (max-width: 1120px) {
+  .nav-long {
+    display: none;
+  }
+  .nav-short {
+    display: inline;
+  }
+}
 
 @media (max-width: 760px) {
   .nav {
@@ -361,7 +373,7 @@ p {
   /* dolny pasek jak w aplikacjach: na całą szerokość, nie zasłania treści na środku ekranu */
   .mobile-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     position: fixed;
     left: 0;
     right: 0;

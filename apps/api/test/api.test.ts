@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { LessonResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
+import type { LessonResponse, MapResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
 import { buildApp } from "../src/app.js";
 import { ContentStore } from "../src/content/store.js";
 import { cleanTitle, generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
@@ -98,6 +98,22 @@ describe("API", () => {
     const res = await app.inject("/api/catalog");
     expect(res.statusCode).toBe(200);
     expect(res.json().stats.requirementSets).toBe(4);
+  });
+
+  it("GET /api/map — stan przedmiotów w klasach", async () => {
+    const app = await appP;
+    const res = await app.inject({ url: "/api/map" });
+    expect(res.statusCode).toBe(200);
+    const body = res.json<MapResponse>();
+    expect(body.versions.map((v) => v.versionId)).toEqual(["pp2024", "pp2025"]);
+    const sp = body.versions.find((v) => v.versionId === "pp2025")!.schools.find((x) => x.school === "sp")!;
+    const historia5 = sp.rows.find((r) => r.subjectId === "historia")!.cells.find((c) => c.grade === 5)!;
+    expect(historia5.status).toBe("lekcje");
+    expect(historia5.lessonsWithContent).toBeGreaterThan(0);
+    expect(historia5.href).toBe("/podrecznik/pp2025/sp/5/historia");
+    const totals = body.versions.find((v) => v.versionId === "pp2025")!.totals;
+    expect(totals.withLessons).toBe(1);
+    expect(totals.cells).toBe(totals.withLessons + totals.withPlan + totals.sketches + totals.missing);
   });
 
   it("GET /api/offerings — grupuje poziomy przedmiotu", async () => {

@@ -4,6 +4,7 @@ import type {
   ImplementationResponse,
   Level,
   LessonResponse,
+  MapResponse,
   OfferingsResponse,
   RequirementSetResponse,
   SchoolId,
@@ -47,6 +48,9 @@ export const useCatalog = () =>
 
 export const useImplementation = () =>
   useQuery({ queryKey: ["implementation"], queryFn: () => get<ImplementationResponse>("/api/implementation") });
+
+export const useProjectMap = () =>
+  useQuery({ queryKey: ["map"], queryFn: () => get<MapResponse>("/api/map"), staleTime: 60_000 });
 
 export const useOfferings = (versionId?: string, school?: SchoolId, grade?: number) =>
   useQuery({

@@ -11,6 +11,7 @@ import { TocPage } from "./pages/Toc";
 const LessonPage = lazy(() => import("./pages/Lesson").then((m) => ({ default: m.LessonPage })));
 const CurriculumPage = lazy(() => import("./pages/Curriculum").then((m) => ({ default: m.CurriculumPage })));
 const WorkshopPage = lazy(() => import("./pages/Workshop").then((m) => ({ default: m.WorkshopPage })));
+const MapPage = lazy(() => import("./pages/Map").then((m) => ({ default: m.MapPage })));
 const VersionsPage = lazy(() => import("./pages/Versions").then((m) => ({ default: m.VersionsPage })));
 
 const Fallback = () => (
@@ -34,6 +35,7 @@ export const router = createBrowserRouter([
       { path: "/podrecznik/:versionId/:school/:grade/:subjectId", element: <TocPage /> },
       { path: "/lekcja/:textbookId/:lessonId", element: withSuspense(LessonPage) },
       { path: "/podstawa/:versionId/:school/:subjectId", element: withSuspense(CurriculumPage) },
+      { path: "/mapa", element: withSuspense(MapPage) },
       { path: "/wersje", element: withSuspense(VersionsPage) },
       { path: "/o-projekcie", element: <AboutPage /> },
       { path: "/pracownia", element: withSuspense(WorkshopPage) },

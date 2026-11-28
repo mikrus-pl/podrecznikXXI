@@ -7,6 +7,7 @@ import { SearchDialog } from "./SearchDialog";
 const NAV = [
   // spis treści i lekcje należą do „Nauki” — zakładka świeci się, żeby było wiadomo, gdzie jesteś
   { to: "/nauka", label: "Nauka", short: "Nauka", also: ["/podrecznik/", "/lekcja/"] },
+  { to: "/mapa", label: "Mapa", short: "Mapa", also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", also: ["/podstawa/"] },
   { to: "/o-projekcie", label: "O projekcie", short: "Info", also: [] as string[] },
 ];
@@ -45,7 +46,14 @@ export function Layout() {
           <nav className="nav" aria-label="Główna nawigacja">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive || inSection(n.also) ? "active" : undefined)}>
-                {n.label}
+                {n.label === n.short ? (
+                  n.label
+                ) : (
+                  <>
+                    <span className="nav-long">{n.label}</span>
+                    <span className="nav-short">{n.short}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -82,6 +90,7 @@ export function Layout() {
           </div>
           <div className="row wrap" style={{ gap: 20 }}>
             <NavLink to="/nauka">Nauka</NavLink>
+            <NavLink to="/mapa">Mapa podręczników</NavLink>
             <NavLink to="/wersje">Podstawy programowe</NavLink>
             <NavLink to="/o-projekcie">O projekcie</NavLink>
           </div>

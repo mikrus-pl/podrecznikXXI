@@ -20,6 +20,11 @@
   background: color-mix(in srgb, var(--lime) 7%, transparent);
   border: 1px solid color-mix(in srgb, var(--lime) 25%, transparent);
 }
+.learn-map-link {
+  margin-top: 12px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
 .step-link {
   color: var(--lime);
   font-weight: 600;

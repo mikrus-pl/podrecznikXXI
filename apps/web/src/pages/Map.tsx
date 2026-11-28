@@ -1,0 +1,320 @@
+import { useMemo, type CSSProperties } from "react";
+import { Link, useSearchParams } from "react-router";
+import { gradeLabel, plural, toRoman, type MapCell, type MapSchool, type MapVersion, type SchoolId, type Subject } from "@podrecznik/shared";
+import { VersionStatusPill } from "../components/VersionStatusPill";
+import { useCatalog, useProjectMap } from "../lib/api";
+import { subjectTint } from "../lib/color";
+import { useDocumentTitle } from "../lib/hooks";
+import { versionYear } from "../lib/labels";
+import "./Map.css";
+
+const STATUS_TEXT: Record<MapCell["status"], string> = {
+  lekcje: "ma lekcje",
+  rozklad: "rozkład materiału gotowy, lekcje w przygotowaniu",
+  szkic: "spis tematów wygenerowany z podstawy — lekcji jeszcze nie ma",
+  "brak-danych": "wymagania podstawy w przygotowaniu",
+};
+
+function gradeName(school: SchoolId, grade: number) {
+  return school === "sp" ? toRoman(grade) : String(grade);
+}
+
+function cellLabel(subject: string, school: SchoolId, c: MapCell) {
+  const base = `${subject}, ${gradeLabel(school, c.grade)}`;
+  if (c.status === "lekcje") return `${base}: ${c.lessonsWithContent} z ${c.totalLessons} tematów ma lekcje`;
+  return `${base}: ${STATUS_TEXT[c.status]}`;
+}
+
+/** Jedna komórka mapy: przedmiot × klasa. */
+function Cell({ cell, subject, school }: { cell: MapCell; subject: string; school: SchoolId }) {
+  const ratio = cell.totalLessons > 0 ? cell.lessonsWithContent / cell.totalLessons : 0;
+  const label = cellLabel(subject, school, cell);
+  const inner = (
+    <>
+      {cell.status === "lekcje" && (
+        <>
+          <span className="pm-count">
+            {cell.lessonsWithContent}
+            <span className="pm-of">/{cell.totalLessons}</span>
+          </span>
+          <span className="pm-bar" aria-hidden="true">
+            <span style={{ width: `${Math.max(6, ratio * 100)}%` }} />
+          </span>
+        </>
+      )}
+    </>
+  );
+  const cls = `pm-cell is-${cell.status}`;
+  if (!cell.href)
+    return (
+      <span className={cls} title={label} aria-label={label} role="img">
+        {inner}
+      </span>
+    );
+  return (
+    <Link className={cls} to={cell.href} title={label} aria-label={label}>
+      {inner}
+    </Link>
+  );
+}
+
+function Legend() {
+  return (
+    <ul className="pm-legend" aria-label="Legenda mapy">
+      <li>
+        <span className="pm-cell is-lekcje pm-sample" aria-hidden="true">
+          <span className="pm-bar">
+            <span style={{ width: "40%" }} />
+          </span>
+        </span>
+        ma lekcje (pasek: ile tematów gotowych)
+      </li>
+      <li>
+        <span className="pm-cell is-rozklad pm-sample" aria-hidden="true" />
+        rozkład materiału, lekcje w przygotowaniu
+      </li>
+      <li>
+        <span className="pm-cell is-szkic pm-sample" aria-hidden="true" />
+        szkic z podstawy — można zajrzeć do spisu tematów
+      </li>
+      <li>
+        <span className="pm-cell is-brak-danych pm-sample" aria-hidden="true" />
+        wymagania podstawy w przygotowaniu
+      </li>
+    </ul>
+  );
+}
+
+function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyContent: boolean; subjects: Map<string, Subject> }) {
+  const rows = onlyContent ? school.rows.filter((r) => r.cells.some((c) => c.status === "lekcje" || c.status === "rozklad")) : school.rows;
+  if (!school.hasData)
+    return <p className="empty">Dla tej podstawy i tego typu szkoły nie mamy jeszcze danych.</p>;
+  if (rows.length === 0)
+    return (
+      <p className="empty">
+        W tej podstawie i tej szkole nie ma jeszcze żadnych lekcji. Wszystkie przedmioty mają na razie tylko szkic spisu
+        tematów wygenerowany z podstawy — wyłącz filtr, żeby je zobaczyć.
+      </p>
+    );
+  return (
+    <div className="pm-scroll">
+      <div className="pm-grid" style={{ "--cols": school.grades.length } as CSSProperties} role="table" aria-label={`Przedmioty i klasy — ${school.name}`}>
+        <div className="pm-row pm-head" role="row">
+          <span className="pm-name" role="columnheader">
+            przedmiot
+          </span>
+          {school.grades.map((g) => (
+            <span key={g} className="pm-grade" role="columnheader" aria-label={gradeLabel(school.school, g)}>
+              {gradeName(school.school, g)}
+            </span>
+          ))}
+        </div>
+        {rows.map((r) => {
+          const subj = subjects.get(r.subjectId);
+          const has = r.cells.some((c) => c.status === "lekcje" || c.status === "rozklad");
+          return (
+            <div key={r.subjectId} className={`pm-row${has ? " has-content" : ""}`} role="row">
+              <span className="pm-name" role="rowheader" title={r.name}>
+                {subj && (
+                  <span className="pm-symbol" style={{ "--el": subjectTint(subj.color) } as CSSProperties} aria-hidden="true">
+                    {subj.symbol}
+                  </span>
+                )}
+                <span className="pm-name-text">{r.name}</span>
+              </span>
+              {school.grades.map((g) => {
+                const c = r.cells.find((x) => x.grade === g);
+                return (
+                  <span key={g} className="pm-slot" role="cell">
+                    {c ? <Cell cell={c} subject={r.name} school={school.school} /> : <span className="pm-none" aria-label="przedmiotu nie ma w tej klasie" />}
+                  </span>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/** Podręczniki, które mają już lekcje — najkrótsza droga do tego, co w projekcie naprawdę jest. */
+function Ready({ versions, subjects }: { versions: MapVersion[]; subjects: Map<string, Subject> }) {
+  const items = versions.flatMap((v) =>
+    v.schools.flatMap((s) =>
+      s.rows.flatMap((r) =>
+        r.cells
+          .filter((c) => c.status === "lekcje" || c.status === "rozklad")
+          .flatMap((c) =>
+            c.textbooks.map((t) => ({ v, school: s.school, subjectId: r.subjectId, name: r.name, grade: c.grade, t })),
+          ),
+      ),
+    ),
+  );
+  items.sort((a, b) => b.t.lessonsWithContent - a.t.lessonsWithContent);
+  if (items.length === 0) return <p className="empty">Jeszcze żaden podręcznik nie ma lekcji.</p>;
+  return (
+    <ul className="pm-ready">
+      {items.map(({ v, school, subjectId, name, grade, t }) => {
+        const subj = subjects.get(subjectId);
+        const ratio = t.totalLessons ? t.lessonsWithContent / t.totalLessons : 0;
+        return (
+          <li key={t.id}>
+            <Link to={t.href} className="pm-card" style={{ "--el": subjectTint(subj?.color ?? "#c8f257") } as CSSProperties}>
+              <span className="pm-card-top">
+                <span className="pm-symbol" aria-hidden="true">
+                  {subj?.symbol ?? "?"}
+                </span>
+                <span className="pm-card-title">
+                  <strong>{name}</strong>
+                  <span className="muted">
+                    {gradeLabel(school, grade)}
+                    {t.level ? ` · zakres ${t.level}` : ""}
+                  </span>
+                </span>
+              </span>
+              <span className="pm-card-meta mono">
+                PP {versionYear(v.versionId)} · {school.toUpperCase()} · v{t.version}
+              </span>
+              <span className="pm-card-progress">
+                <span className="pm-bar" aria-hidden="true">
+                  <span style={{ width: `${Math.max(4, ratio * 100)}%` }} />
+                </span>
+                <span>
+                  <strong>{t.lessonsWithContent}</strong> z {t.totalLessons} {plural(t.totalLessons, "tematu", "tematów", "tematów")} ma lekcje
+                </span>
+              </span>
+              <span className="pm-card-go">Spis tematów →</span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function MapPage() {
+  useDocumentTitle("Mapa podręczników");
+  const { data, isLoading, error } = useProjectMap();
+  const { data: catalog } = useCatalog();
+  const [params, setParams] = useSearchParams();
+  const subjects = useMemo(() => new Map((catalog?.subjects ?? []).map((s) => [s.id, s])), [catalog]);
+
+  const versions = data?.versions ?? [];
+  // domyślnie: podstawa, w której jest najwięcej treści (a gdy nigdzie nic — obowiązująca)
+  const defaultVersion = useMemo(() => {
+    const best = [...versions].sort((a, b) => b.totals.withLessons - a.totals.withLessons)[0];
+    if (best && best.totals.withLessons > 0) return best.versionId;
+    return versions.find((v) => v.status === "obowiazujaca")?.versionId ?? versions[0]?.versionId;
+  }, [versions]);
+  const vId = params.get("v") ?? defaultVersion;
+  const version = versions.find((v) => v.versionId === vId) ?? versions[0];
+  const schoolId = (params.get("s") as SchoolId | null) ?? "sp";
+  const school = version?.schools.find((s) => s.school === schoolId) ?? version?.schools[0];
+  const onlyContent = params.get("tylko") === "1";
+
+  const set = (patch: Record<string, string | null>) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        for (const [k, v] of Object.entries(patch)) {
+          if (v === null) next.delete(k);
+          else next.set(k, v);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+
+  const allLessons = versions.reduce((a, v) => a + v.totals.lessonsWithContent, 0);
+  const allTextbooks = versions.reduce((a, v) => a + v.totals.withLessons + v.totals.withPlan, 0);
+
+  return (
+    <div className="page pmap">
+      <header className="pmap-hero">
+        <span className="eyebrow">mapa projektu</span>
+        <h1>Co już jest w Podręczniku XXI</h1>
+        <p className="muted">
+          Każda podstawa programowa, klasa i przedmiot w jednym miejscu: gdzie są gotowe lekcje, gdzie na razie tylko spis
+          tematów z podstawy. Kliknij pole, żeby otworzyć spis tematów.
+        </p>
+        {data && (
+          <p className="pmap-stats">
+            <span>
+              <strong>{allTextbooks}</strong> {plural(allTextbooks, "podręcznik", "podręczniki", "podręczników")} w budowie
+            </span>
+            <span>
+              <strong>{allLessons}</strong> {plural(allLessons, "lekcja", "lekcje", "lekcji")} z treścią
+            </span>
+          </p>
+        )}
+      </header>
+
+      {isLoading && <div className="skeleton" style={{ height: 420 }} />}
+      {error && <p className="empty">Nie udało się wczytać mapy.</p>}
+
+      {data && (
+        <>
+          <section className="pmap-section" aria-labelledby="pm-gotowe">
+            <h2 id="pm-gotowe">Gotowe do nauki</h2>
+            <p className="muted pmap-lead">Podręczniki, które mają już lekcje z treścią, scenami i ćwiczeniami.</p>
+            <Ready versions={versions} subjects={subjects} />
+          </section>
+
+          <section className="pmap-section" aria-labelledby="pm-mapa">
+            <h2 id="pm-mapa">Mapa: przedmioty i klasy</h2>
+            <div className="pmap-controls">
+              <div className="segmented pmap-versions" role="group" aria-label="Podstawa programowa">
+                {versions.map((v) => (
+                  <button
+                    key={v.versionId}
+                    aria-pressed={v.versionId === version?.versionId}
+                    onClick={() => set({ v: v.versionId })}
+                    aria-label={`Podstawa ${versionYear(v.versionId)}${v.totals.withLessons ? `, ${v.totals.withLessons} z lekcjami` : ""}`}
+                  >
+                    <span className="pp-prefix">PP </span>
+                    {versionYear(v.versionId)}
+                    {v.totals.withLessons > 0 && <span className="pmap-badge">{v.totals.withLessons}</span>}
+                  </button>
+                ))}
+              </div>
+              <div className="segmented" role="group" aria-label="Szkoła">
+                {(version?.schools ?? []).map((s) => (
+                  <button key={s.school} aria-pressed={s.school === school?.school} onClick={() => set({ s: s.school })}>
+                    {s.school === "sp" ? "Szkoła podstawowa" : "Liceum"}
+                  </button>
+                ))}
+              </div>
+              <button
+                className={`pm-toggle${onlyContent ? " is-on" : ""}`}
+                onClick={() => set({ tylko: onlyContent ? null : "1" })}
+                aria-pressed={onlyContent}
+              >
+                <span className="pm-toggle-knob" aria-hidden="true" />
+                Tylko przedmioty z lekcjami
+              </button>
+            </div>
+
+            {version && (
+              <div className="pmap-version">
+                <VersionStatusPill status={version.status} />
+                <span className="muted">
+                  {version.shortName}
+                  {!version.verified && " · dane robocze"}
+                </span>
+                <span className="dim pmap-version-count">
+                  {version.totals.withLessons > 0
+                    ? `${version.totals.withLessons} z ${version.totals.cells} pól ma lekcje`
+                    : `${version.totals.cells} pól — na razie same szkice z podstawy`}
+                </span>
+              </div>
+            )}
+
+            {school && <Grid school={school} onlyContent={onlyContent} subjects={subjects} />}
+            <Legend />
+          </section>
+        </>
+      )}
+    </div>
+  );
+}

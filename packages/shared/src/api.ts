@@ -139,3 +139,76 @@ export interface SearchResponse {
   q: string;
   hits: SearchHit[];
 }
+
+/** Stan przedmiotu w danej klasie na mapie projektu. */
+export type MapCellStatus =
+  /** podręcznik ma lekcje z treścią */
+  | "lekcje"
+  /** zespół opracował rozkład materiału, lekcji jeszcze nie ma */
+  | "rozklad"
+  /** spis tematów wygenerowany automatycznie z podstawy programowej */
+  | "szkic"
+  /** przedmiot jest w podstawie, ale nie mamy jeszcze jego wymagań */
+  | "brak-danych";
+
+export interface MapTextbookRef {
+  id: string;
+  level: Level | null;
+  variant: string | null;
+  title: string;
+  version: string;
+  status: "plan" | "w-budowie" | "recenzja" | "opublikowany";
+  chapters: number;
+  totalLessons: number;
+  lessonsWithContent: number;
+  href: string;
+}
+
+export interface MapCell {
+  grade: number;
+  status: MapCellStatus;
+  /** spis treści (podręcznik opracowany albo szkic z podstawy); null, gdy nie ma czego otworzyć */
+  href: string | null;
+  totalLessons: number;
+  lessonsWithContent: number;
+  textbooks: MapTextbookRef[];
+  levels: (Level | null)[];
+  variants: number;
+}
+
+export interface MapRow {
+  subjectId: string;
+  name: string;
+  /** tylko klasy, w których przedmiot występuje */
+  cells: MapCell[];
+}
+
+export interface MapSchool {
+  school: SchoolId;
+  name: string;
+  grades: number[];
+  /** czy mamy w ogóle dane tej podstawy dla tej szkoły */
+  hasData: boolean;
+  rows: MapRow[];
+}
+
+export interface MapVersion {
+  versionId: VersionId;
+  shortName: string;
+  status: CurriculumVersion["status"];
+  verified: boolean;
+  schools: MapSchool[];
+  totals: {
+    cells: number;
+    withLessons: number;
+    withPlan: number;
+    sketches: number;
+    missing: number;
+    lessonsWithContent: number;
+  };
+}
+
+export interface MapResponse {
+  versions: MapVersion[];
+  contentRevision: string;
+}
