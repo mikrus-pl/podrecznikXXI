@@ -4,6 +4,7 @@
  * Wartości z `controls`/`state`:
  *   barwa   – podczerwien | czerwone | zielone | niebieskie | nadfiolet
  *   jasnosc – 0–100: ile fotonów na sekundę (skala logarytmiczna: ok. 0,5 … 60 na sekundę)
+ *   ksiegowosc – rozpisanie energii jednego fotonu: opłata za wyjście + energia ruchu (albo ciepło); domyślnie false
  *
  * Model: każdy foton trafia w JEDEN elektron i oddaje mu całą energię E = h·c/λ. Żeby elektron opuścił metal,
  * potrzebuje co najmniej W (praca wyjścia; tu W = 2,1 eV, jak dla cezu – próg wypada w świetle żółtym, ok. 590 nm).
@@ -18,7 +19,7 @@ import { RoundedBox } from "@react-three/drei";
 import { Matrix4, type Group, type InstancedMesh } from "three";
 import { Part, PartMaterial, SceneCanvas, damp, seeded, useSceneClock, useSceneValue, type Vec3 } from "../kit";
 import { EM, E_RED_EV, LIGHTS, packetLambda, photonEnergyEV, useFatSegments, writeWavePacket } from "./em";
-import { GlowFloor, LiveReadout, Readout, Settled, fmt, num } from "./lab";
+import { GlowFloor, LiveReadout, Readout, Settled, bool, fmt, num } from "./lab";
 
 const W_EV = 2.1; // praca wyjścia [eV]
 const W_REL = W_EV / E_RED_EV;
@@ -63,6 +64,7 @@ function Model() {
   const lambda = packetLambda(light.nm);
   const rate = 0.5 * Math.pow(120, Math.max(0, Math.min(100, jasnosc)) / 100);
   const escapes = energy >= W_REL;
+  const books = bool(useSceneValue<unknown>("ksiegowosc", false));
 
   const rnd = useMemo(() => seeded(1905), []);
   const el = useMemo(makeElectrons, []);
@@ -188,6 +190,7 @@ function Model() {
   });
 
   const progY = (W_REL / GAUGE_MAX) * GAUGE_H;
+  const fillTop = Math.min(1, energy / GAUGE_MAX) * GAUGE_H;
 
   return (
     <group position={[0.05, 0, 0]}>
@@ -256,7 +259,20 @@ function Model() {
             <PartMaterial color={EM.text} baseGlow={0.5} />
           </mesh>
         </Part>
-        <Readout position={[-0.64, progY, 0]} label="próg" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />
+        {/* księgowość energii jednego fotonu: nic nie ginie – opłata za wyjście + energia ruchu (albo ciepło) */}
+        {!books && <Readout position={[-0.64, progY, 0]} label="próg" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />}
+        {books && escapes && (
+          <>
+            <Readout position={[-0.74, progY * 0.5, 0]} label="na wyjście" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />
+            <Readout position={[-0.74, Math.max(progY + 0.32, (progY + fillTop) / 2), 0]} label="na ruch" value={`${fmt(energy - W_REL, 2)} ×`} color={EM.energy} small />
+          </>
+        )}
+        {books && !escapes && (
+          <>
+            <Readout position={[-0.64, progY + 0.2, 0]} label="próg" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />
+            <Readout position={[-0.74, Math.max(0.25, fillTop * 0.5), 0]} label="za mało" value="→ ciepło" color={EM.energy} small />
+          </>
+        )}
         <LiveReadout position={[-0.25, GAUGE_H + 0.44, 0]} label="energia fotonu (czerw. = 1)" get={() => `${fmt(energy, 2)} ×`} color={EM.energy} small />
       </group>
 

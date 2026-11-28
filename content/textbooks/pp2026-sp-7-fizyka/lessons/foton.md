@@ -148,6 +148,7 @@ controls:
       - { value: niebieskie, label: niebieskie }
       - { value: nadfiolet, label: nadfiolet }
   - { id: jasnosc, label: Jasność lampy, type: slider, min: 0, max: 100, step: 1, value: 40, unit: "%" }
+  - { id: ksiegowosc, label: Księgowość energii, type: toggle, value: false }
 steps:
   - title: Metal i jego elektrony
     text: Niebieskie kulki to elektrony przy powierzchni metalu. Metal je trzyma. Żeby elektron uciekł, musi dostać dość dużą porcję energii – na wskaźniku to biały pierścień, **próg**.
@@ -164,10 +165,17 @@ steps:
     state: { barwa: zielone, jasnosc: 45 }
   - title: Nadfiolet
     text: Im większa częstotliwość, tym większa porcja. Nadwyżka ponad próg zamienia się w **ruch** elektronu. Po nadfiolecie elektrony wylatują najszybciej.
-    state: { barwa: nadfiolet, jasnosc: 45 }
+    state: { barwa: nadfiolet, jasnosc: 45, ksiegowosc: false }
+  - title: Księgowość energii
+    text: 'Pamiętasz walutę przyrody? Każdy foton to jeden **banknot energii**. Elektron płaci nim za wyjście z metalu – to część do białego pierścienia. **Reszta** zamienia się w jego ruch. Nic nie ginie i nic nie powstaje z niczego.'
+    focus: energia
+    state: { barwa: nadfiolet, jasnosc: 45, ksiegowosc: true }
+  - title: Za mały banknot
+    text: 'Foton czerwony to za mały banknot, a elektron nie może złożyć dwóch naraz. Podskakuje i opada, a energia fotonu nie znika – zamienia się w **ciepło** metalu.'
+    state: { barwa: czerwone, jasnosc: 45, ksiegowosc: true }
   - title: Słaby nadfiolet
     text: Przyciemniamy nadfiolet. Fotonów jest mało, więc elektronów wylatuje niewiele – ale **każdy trafiony** elektron nadal ucieka, i to dokładnie tak samo szybko jak przedtem.
-    state: { barwa: nadfiolet, jasnosc: 8 }
+    state: { barwa: nadfiolet, jasnosc: 8, ksiegowosc: false }
   - title: Dwa pokrętła
     text: Widać jasno rolę dwóch pokręteł – **jasność** ustala, **ile** elektronów wyleci, a **barwa** (częstotliwość) – **czy** w ogóle wylecą i jak szybko.
     state: { barwa: niebieskie, jasnosc: 60 }

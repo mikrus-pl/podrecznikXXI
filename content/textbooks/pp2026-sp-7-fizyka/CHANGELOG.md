@@ -6,6 +6,22 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-28
+
+### Dodano
+
+- Obraz do pogłębionych wyjaśnień w lekcji „Siła bez dotyku: ładunek i jego pole” (teksty z redakcji 0.2.1 zostają, sceny je pokazują):
+  - scena `po-czym-poznac-ladunek` do sekcji „Co to właściwie znaczy, że cząstka ma ładunek?”:
+    - proton, elektron i neutron obok dużego ładunku; równe i przeciwne siły, neutron „głuchy”;
+    - atom wodoru, w którym +1 + (−1) = 0;
+    - przełącznik nazw „+ i −” / „A i B” pokazuje, że znaki są umowne, ale wygodne;
+  - scena `temperatura-a-pole` do sekcji „Jak pusta przestrzeń może mieć jakąś właściwość?”:
+    - ten sam przesuwany próbnik jest termometrem w pokoju z kaloryferem albo ładunkiem próbnym w polu;
+    - po wypompowaniu powietrza znika temperatura powietrza, a pole zostaje – tu porównanie się kończy.
+- „Foton: światło w porcjach”, scena `foton-i-elektron`:
+  - przełącznik „Księgowość energii”: energia fotonu = opłata za wyjście + energia ruchu (albo ciepło);
+  - dwa nowe kroki przewodnika („Księgowość energii”, „Za mały banknot”) nawiązują do ramki o energii jako walucie przyrody.
+
 ## [0.2.1] – 2026-11-28
 
 ### Zmieniono

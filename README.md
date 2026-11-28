@@ -40,7 +40,7 @@ content/        ŹRÓDŁO PRAWDY PORTALU (wersjonowane w Git)
   textbooks/      podręczniki: textbook.json + CHANGELOG.md + lessons/*.md
 knowledge/      baza wiedzy: oryginały aktów (Git LFS), teksty, dane strukturalne, notatki — zob. knowledge/README.md
 scripts/        import bazy wiedzy, walidacja treści, zakładanie podręczników, parsery (scripts/knowledge/)
-docs/           ARCHITECTURE.md, CONTENT_GUIDE.md
+docs/           ARCHITECTURE.md, CONTENT_GUIDE.md, ROADMAP.md, FEEDBACK.md, dzienniki/ (dzienniki sesji agentów)
 ```
 
 ## Polecenia
@@ -63,5 +63,7 @@ docs/           ARCHITECTURE.md, CONTENT_GUIDE.md
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architektura, model danych, API
 - [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) — jak pisać podręczniki i lekcje (dla ludzi i agentów)
+- [docs/FEEDBACK.md](docs/FEEDBACK.md) — przegląd portalu oczami ucznia, rodzica i nauczyciela; kierunki dalszych zmian
+- [docs/dzienniki/](docs/dzienniki/) — dzienniki prac poszczególnych sesji (np. Gemini 3.1 Pro, 2026-11-28)
 - [knowledge/README.md](knowledge/README.md) — konwencje bazy wiedzy
 - [knowledge/INDEX.md](knowledge/INDEX.md) — co jest w bazie wiedzy

@@ -48,6 +48,73 @@ Zatrzymajmy się na chwilę, bo to jedno z tych najprostszych pytań, które szk
 
 Uczciwa odpowiedź fizyki brzmi: **nie**. Ładunek elektryczny nie składa się z niczego mniejszego ani prostszego. Nawet fizycy nie potrafią „otworzyć” elektronu i pokazać kawałka ładunku osobno. To jedna z najbardziej elementarnych właściwości przyrody – dokładnie tak samo jak masa.
 
+Połóżmy więc trzy cząstki obok dużego ładunku i popatrzmy, co robią.
+
+```scene
+model: fizyka/po-czym-poznac-ladunek
+title: Po czym poznajemy ładunek?
+caption: Przesuwaj cząstki po stole. Siłę liczymy w tych samych jednostkach co w scenie z polem niżej. Elektron rysujemy mniejszy, bo jest prawie 2000 razy lżejszy od protonu – ładunek ma jednak tak samo duży.
+height: 460
+controls:
+  - id: zrodlo
+    label: Duży ładunek
+    type: choice
+    value: plus
+    options:
+      - { value: plus, label: dodatni }
+      - { value: minus, label: ujemny }
+  - { id: atom, label: Złóż atom, type: toggle, value: false }
+  - id: nazwy
+    label: Nazwy odmian
+    type: choice
+    value: znaki
+    options:
+      - { value: znaki, label: "+ i −" }
+      - { value: litery, label: "A i B" }
+steps:
+  - title: Proton
+    text: Obok dużego ładunku dodatniego kładziemy **proton**. Żółta strzałka pokazuje siłę – proton jest **odpychany**.
+    focus: proton
+    state: { pokaz: 1, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Elektron
+    text: Teraz **elektron**, w tej samej odległości. Jego strzałka jest **tak samo długa**, ale wskazuje w przeciwną stronę – elektron jest **przyciągany**.
+    state: { pokaz: 2, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Neutron
+    text: A **neutron**? Nie ma żadnej strzałki. Duży ładunek w ogóle na niego nie działa – neutron jest elektrycznie „głuchy”. Jego ładunek to **zero**.
+    state: { pokaz: 3, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Odwróć duży ładunek
+    text: Zamieniamy duży ładunek na ujemny. Strzałki protonu i elektronu się odwracają, a neutron dalej nic nie czuje. Właśnie tak poznajemy ładunek – **po zachowaniu cząstki**, a nie po tym, z czego jest zrobiona.
+    state: { pokaz: 3, zrodlo: minus, atom: false, nazwy: znaki }
+  - title: Przesuwaj
+    text: Złap dowolną cząstkę i przesuń ją. Bliżej dużego ładunku strzałka rośnie, dalej maleje. Proton i elektron w tej samej odległości zawsze dostają siłę **tej samej wielkości**.
+    state: { pokaz: 3, zrodlo: plus, atom: false, nazwy: znaki }
+  - title: Atom
+    text: 'Elektron otacza proton chmurą – tak wygląda najprostszy atom, **atom wodoru**. Dwie strzałki są równe i przeciwne, więc się znoszą: +1 + (−1) = 0. Z zewnątrz atom jest **obojętny**.'
+    state: { pokaz: 3, zrodlo: plus, atom: true, nazwy: znaki }
+  - title: Nazwy są umowne
+    text: Obie odmiany ładunku można by nazwać A i B – cząstki zachowywałyby się tak samo. Z literami trzeba jednak osobno pamiętać, że A i B razem dają zero. Ze znakami **+** i **−** wynika to wprost z rachunku. Dlatego fizycy ich używają.
+    state: { pokaz: 3, zrodlo: plus, atom: true, nazwy: litery }
+parts:
+  - id: zrodlo
+    name: Duży ładunek
+    text: Ładunek, obok którego sprawdzamy cząstki. Jego znak zmienisz pod modelem.
+  - id: proton
+    name: Proton
+    text: Cząstka z jądra atomu. Ma ładunek **dodatni** (+1).
+  - id: elektron
+    name: Elektron
+    text: Ma ładunek **ujemny** (−1), dokładnie tej samej wielkości co proton, choć sam jest prawie 2000 razy lżejszy.
+  - id: neutron
+    name: Neutron
+    text: Druga cząstka z jądra atomu. Ma ładunek **zero** – siła elektryczna na niego nie działa.
+  - id: sila
+    name: Siła
+    text: Żółta strzałka pokazuje, w którą stronę i jak mocno duży ładunek pcha cząstkę. Neutron strzałki nie ma.
+  - id: atom
+    name: Atom wodoru
+    text: Proton w środku, a dookoła chmura elektronu. Ładunki +1 i −1 dają razem 0, więc siły się znoszą. Bardzo silne pole potrafi chmurę lekko przesunąć – zobaczysz to niżej, w doświadczeniu ze strużką wody.
+```
+
 Skąd więc w ogóle wiemy, czym jest ładunek? **Poznajemy go po tym, jak cząstki zachowują się wobec siebie:**
 
 - **Neutron** ma ładunek równy zero – jest zupełnie „głuchy” na oddziaływanie elektryczne. Inne ładunki nie przyciągają go ani nie odpychają.
@@ -149,7 +216,76 @@ text: '**Pole elektryczne** to zmieniony, niewidzialny stan przestrzeni wokół 
 
 ## Jak pusta przestrzeń może mieć jakąś właściwość?
 
-Możesz w tym miejscu słusznie zaprotestować: *„Zaraz, przecież przestrzeń wokół balonu może być zupełnie pusta! Jak pusta przestrzeń bez powietrza może mieć jakąś właściwość albo stan?”* To świetne i bardzo głębokie pytanie – rozbierzmy je na trzy proste kroki.
+Możesz w tym miejscu słusznie zaprotestować: *„Zaraz, przecież przestrzeń wokół balonu może być zupełnie pusta! Jak pusta przestrzeń bez powietrza może mieć jakąś właściwość albo stan?”* To świetne i bardzo głębokie pytanie – rozbierzmy je na trzy proste kroki. Najpierw zobacz je na modelu.
+
+```scene
+model: fizyka/temperatura-a-pole
+title: Termometr i ładunek próbny
+caption: 'Przeciągaj próbnik po podłodze. Model jest uproszczony: w pokoju bez powietrza kaloryfer nadal ogrzewałby termometr promieniowaniem podczerwonym – pokazujemy tylko temperaturę samego powietrza.'
+height: 470
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: pokoj
+    options:
+      - { value: pokoj, label: pokój z kaloryferem }
+      - { value: pole, label: ładunek }
+  - { id: powietrze, label: Powietrze w pokoju, type: toggle, value: true }
+steps:
+  - title: Temperatura w każdym punkcie
+    text: Przy kaloryferze jest ciepło, przy oknie zimno. Kolor podłogi pokazuje temperaturę **w każdym punkcie** pokoju – także tam, gdzie nie stoi żaden termometr.
+    focus: temperatura
+    state: { widok: pokoj, powietrze: true }
+  - title: Termometr tylko odczytuje
+    text: Przeciągnij termometr po pokoju. Odczyt się zmienia, bo w każdym miejscu jest inna temperatura. Termometr jej **nie tworzy** – tylko ją odczytuje.
+    focus: termometr
+    distance: 4.6
+    state: { widok: pokoj, powietrze: true }
+  - title: Czym jest ta temperatura?
+    text: Temperatura powietrza to ruch jego cząsteczek. Przy kaloryferze cząsteczki pędzą szybciej, przy oknie wolniej. Bez cząsteczek nie byłoby czego mierzyć.
+    focus: powietrze
+    state: { widok: pokoj, powietrze: true }
+  - title: Ładunek zamiast kaloryfera
+    text: Teraz w pokoju stoi ładunek. W każdym punkcie dookoła czeka gotowe pchnięcie – żółte strzałki. To **pole elektryczne**. Jest wszędzie, także tam, gdzie nic go nie czuje.
+    focus: ladunek
+    distance: 5.5
+    state: { widok: pole, powietrze: true }
+  - title: Ładunek próbny to termometr pola
+    text: Termometr zamienił się w **ładunek próbny**. Przeciągnij go – strzałka siły zmienia się z miejscem. Ładunek próbny pola nie tworzy. Odczytuje je, dokładnie tak jak termometr odczytuje temperaturę.
+    state: { widok: pole, powietrze: true }
+  - title: Wypompuj powietrze z pokoju
+    text: Zabieramy całe powietrze. Nie ma już cząsteczek, które mogłyby być ciepłe albo zimne, więc znika też **temperatura powietrza**.
+    state: { widok: pokoj, powietrze: false }
+  - title: A pole?
+    text: Wokół ładunku też nie ma już powietrza – a strzałki są dokładnie takie same jak przedtem. Pole **nie jest zrobione z powietrza** ani z niczego innego. To stan samej przestrzeni. Tu porównanie z temperaturą się kończy.
+    state: { widok: pole, powietrze: false }
+parts:
+  - id: kaloryfer
+    name: Kaloryfer
+    text: Ogrzewa powietrze w pokoju. Najcieplej jest tuż przy nim.
+  - id: okno
+    name: Okno
+    text: Zimna szyba chłodzi powietrze obok siebie.
+  - id: temperatura
+    name: Mapa temperatury
+    text: Kolor podłogi pokazuje temperaturę powietrza w każdym miejscu – ciepły pomarańcz przy kaloryferze, chłodny niebieski przy oknie.
+  - id: powietrze
+    name: Cząsteczki powietrza
+    text: Ich ruch to właśnie temperatura powietrza. Im cieplej, tym szybciej się poruszają. W modelu jest ich tylko kilkadziesiąt – naprawdę w każdym centymetrze sześciennym są ich miliardy miliardów.
+  - id: termometr
+    name: Termometr
+    text: Odczytuje temperaturę w miejscu, w którym stoi. Możesz go przeciągać.
+  - id: ladunek
+    name: Ładunek
+    text: Wytwarza wokół siebie pole elektryczne – także w pokoju bez powietrza.
+  - id: pole
+    name: Pole elektryczne
+    text: Żółte strzałki pokazują pchnięcie, które czeka w każdym punkcie. Bliżej ładunku pole jest silniejsze.
+  - id: probnik
+    name: Ładunek próbny
+    text: Odczytuje pole tak, jak termometr odczytuje temperaturę – sam go nie tworzy.
+```
 
 1. **Pomyśl najpierw o temperaturze w pokoju.** W pokoju grzeje kaloryfer. Przy samym kaloryferze jest ciepło, na środku pokoju chłodniej, a przy szybie zimno. W **każdym punkcie** pokoju panuje konkretna temperatura – nawet tam, gdzie w tej chwili nie wisi żaden termometr. Termometr nie *tworzy* temperatury; on ją tylko *odczytuje*.
 2. **Teraz przenieś tę myśl na przestrzeń wokół ładunku.** Obecność naładowanego balonu zmienia samą przestrzeń dookoła niego. W każdym punkcie zapisana jest niewidzialna „instrukcja siły”: w którą stronę i jak mocno pchnąć inny ładunek, jeśli tylko tam trafi. **Ładunek próbny** pełni tu dokładnie taką rolę jak termometr w pokoju – nie tworzy pola, lecz pozwala nam je wykryć i zmierzyć.
