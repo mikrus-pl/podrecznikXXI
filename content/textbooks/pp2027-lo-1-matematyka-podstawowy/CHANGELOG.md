@@ -2,6 +2,20 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.5.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego roku bazowego (klasa I LO, 14/14 lekcji, 100%)** – dopisano wszystkie 8 brakujących lekcji (status `szkic`), każdą z przyjazną ramką powrotną do rozdziału „Absolutne podstawy”, zadaniami z ukrytymi rozwiązaniami i sprawdzianem wiedzy:
+  1. *Przedziały liczbowe na osi liczbowej* (I.5) – przedziały otwarte, domknięte, półotwarte i nieograniczone oraz dwa interaktywne widżety osi liczbowej,
+  2. *Średnia, mediana i pułapki w statystyce* (I.11) – średnia arytmetyczna, ważona, mediana, wpływ wartości odstających i rozpoznawanie manipulacji na wykresach,
+  3. *Wyrażenia algebraiczne i wyłączanie jednomianu poza nawias* (II.1, II.2) – podstawianie liczb ujemnych w nawiasie, sprawdzanie rozwiązań i rozkład przez wyłączanie wspólnego czynnika,
+  4. *Wzory skróconego mnożenia* (II.4) – $(a+b)^2$, $(a-b)^2$ i $a^2 - b^2$ z intuicją geometryczną pola kwadratu,
+  5. *Równania kwadratowe, nierówności liniowe i układy równań* (II.5, II.6) – odwracanie znaku nierówności, równania niepełne i wyróżnik $\Delta$ oraz dwie metody rozwiązywania układów równań,
+  6. *Trójkąty podobne w zadaniach* (IV.1) – cechy KK, BBB, BKB, skala $k$ i skala pól $k^2$ oraz zastosowania terenowe,
+  7. *Sinus, cosinus i tangens kąta ostrego* (IV.2) – wyprowadzenie z podobieństwa trójkątów, jedynka trygonometryczna, $\operatorname{tg}\alpha = \sin\alpha / \cos\alpha$ i wartości dla $30^\circ, 45^\circ, 60^\circ$,
+  8. *Okrąg: kąty wpisane, styczne, łuki i wycinki koła* (IV.4, IV.5, IV.6) – kąty wpisane i środkowe, prostopadłość stycznej, okręgi wpisane i opisane, długość łuku, pole wycinka i wzajemne położenie prostej oraz dwóch okręgów.
+
 ## [0.4.0] – 2026-11-28
 
 ### Dodano

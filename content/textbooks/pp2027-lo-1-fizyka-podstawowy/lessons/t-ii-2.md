@@ -1,0 +1,206 @@
+---
+title: "Energia kinetyczna i potencjalna grawitacji"
+requirements: ["II.2", "II.3"]
+minutes: 45
+status: szkic
+goals:
+  - 'zastosujesz wzór na energię kinetyczną i wyjaśnisz, dlaczego podwojenie prędkości zwiększa ją czterokrotnie,'
+  - 'zastosujesz wzór na energię potencjalną grawitacji i wyjaśnisz rolę poziomu odniesienia,'
+  - 'przeanalizujesz przemiany energii potencjalnej w kinetyczną w codziennych zjawiskach i w sporcie,'
+  - 'obliczysz prędkość ciała spadającego lub zjeżdżającego bez oporów ruchu ze wzoru v = √(2gh).'
+keywords: [energia kinetyczna, energia potencjalna grawitacji, poziom odniesienia, droga hamowania, zasada zachowania energii mechanicznej]
+---
+
+## Dwa razy szybciej – dlaczego droga hamowania rośnie aż cztery razy?
+
+Wyobraź sobie dwa identyczne samochody jadące tą samą suchą ulicą. Pierwszy jedzie z prędkością $50\ \text{km/h}$, a drugi z prędkością $100\ \text{km/h}$ – dokładnie **dwa razy szybciej**. Nagle przed oboma autami pojawia się przeszkoda i kierowcy w tej samej chwili wciskają hamulec do oporu.
+
+Większość ludzi zgaduje na wyczucie, że szybszy samochód przejedzie podczas hamowania dwa razy dłuższą drogę. W rzeczywistości jego droga hamowania jest aż **cztery razy dłuższa**! Jeśli przy $50\ \text{km/h}$ auto zatrzymuje się po $12\ \text{m}$, to przy $100\ \text{km/h}$ potrzebuje aż $48\ \text{m}$ – prawie połowy boiska piłkarskiego!
+
+Winowajcą tej zaskakującej (i na drodze śmiertelnie groźnej) różnicy jest jedna mała dwójka w wykładniku potęgi we wzorze na **energię kinetyczną**.
+
+## Energia kinetyczna – energia ruchu
+
+Każde poruszające się ciało ma **energię kinetyczną** $E_k$. Im większą ma masę i im szybciej pędzi, tym większą zmianę potrafi wywołać przy zderzeniu albo tym więcej ciepła muszą rozproszyć hamulce, aby je zatrzymać.
+
+```callout
+kind: definicja
+title: Energia kinetyczna
+text: |
+  Energia kinetyczna ciała o masie $m$ poruszającego się z prędkością $v$ wynosi:
+
+  $$E_k = \frac{m v^2}{2}$$
+
+  Gdy masę podstawiamy w kilogramach ($\text{kg}$), a prędkość w metrach na sekundę ($\text{m/s}$), wynik otrzymujemy w **dżulach** ($\text{J}$): $1\ \text{J} = 1\ \text{kg}\cdot\frac{\text{m}^2}{\text{s}^2}$.
+```
+
+Dlaczego prędkość występuje w **kwadracie** ($v^2$)? Pomyśl o rozpędzaniu wózka stałą siłą. Aby rozpędzić go od zera do prędkości $2v$, trzeba pchać go dwa razy dłużej niż do prędkości $v$. Ale skoro porusza się on ze średnią prędkością dwa razy większą przez dwa razy dłuższy czas, to podczas rozpędzania przebywa aż **$2 \cdot 2 = 4$ razy dłuższą drogę**! Przekazujemy mu więc cztery razy więcej energii.
+
+Ten sam mechanizm działa w drugą stronę podczas hamowania. Zobacz, jak błyskawicznie rośnie energia kinetyczna samochodu o masie $1200\ \text{kg}$ (którego hamulce muszą całą tę energię zamienić w ciepło):
+
+| Prędkość w $\text{km/h}$ | Prędkość w $\text{m/s}$ | Energia kinetyczna $E_k$ | Ile razy więcej niż przy $36\ \text{km/h}$? |
+| --- | --- | --- | --- |
+| $36\ \text{km/h}$ | $10\ \text{m/s}$ | $60\ 000\ \text{J} = 60\ \text{kJ}$ | $1\times$ |
+| $72\ \text{km/h}$ | $20\ \text{m/s}$ | $240\ 000\ \text{J} = 240\ \text{kJ}$ | $4\times$ |
+| $108\ \text{km/h}$ | $30\ \text{m/s}$ | $540\ 000\ \text{J} = 540\ \text{kJ}$ | $9\times$ |
+| $144\ \text{km/h}$ | $40\ \text{m/s}$ | $960\ 000\ \text{J} = 960\ \text{kJ}$ | $16\times$ |
+
+```callout
+kind: wskazowka
+title: Nie zapomnij o zamianie km/h na m/s!
+text: 'Najczęstszy błąd w zadaniach z energii kinetycznej to wstawienie prędkości w $\text{km/h}$ wprost do wzoru. Zawsze najpierw zamieniaj $\text{km/h}$ na $\text{m/s}$, dzieląc przez $3{,}6$: na przykład $72\ \text{km/h} = \frac{72}{3{,}6}\ \text{m/s} = 20\ \text{m/s}$, a $54\ \text{km/h} = 15\ \text{m/s}$.'
+```
+
+## Energia potencjalna grawitacji i poziom odniesienia
+
+Kiedy podnosisz ciężki plecak na półkę albo woda zbiera się wysoko za zaporą elektrowni, układ zyskuje **energię potencjalną grawitacji** $E_p$. Jest ona jak energia „na przechowaniu” – wystarczy puścić ciało, a grawitacja zamieni ten zapas w ruch.
+
+```callout
+kind: definicja
+title: Energia potencjalna grawitacji
+text: |
+  Energia potencjalna grawitacji ciała o masie $m$ znajdującego się na wysokości $h$ nad wybranym poziomem odniesienia wynosi:
+
+  $$E_p = m g h$$
+
+  gdzie $g$ to przyspieszenie ziemskie ($g \approx 9{,}81\ \text{m/s}^2$; w szybkich obliczeniach szkolnych często przyjmuje się $g \approx 10\ \text{m/s}^2$).
+```
+
+Tu pojawia się ważna i ciekawa kwestia: **od czego właściwie mierzymy wysokość $h$?**
+
+Wyobraź sobie doniczkę o masie $2\ \text{kg}$ stojącą na parapecie na trzecim piętrze ($1\ \text{m}$ nad podłogą pokoju i $10\ \text{m}$ nad trawnikiem przed blokiem). Przyjmując dla prostoty $g = 10\ \text{m/s}^2$:
+- względem samego parapetu ($h = 0\ \text{m}$): $E_p = 0\ \text{J}$,
+- względem podłogi w pokoju ($h = 1\ \text{m}$): $E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 1\ \text{m} = 20\ \text{J}$,
+- względem trawnika przed blokiem ($h = 10\ \text{m}$): $E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 10\ \text{m} = 200\ \text{J}$.
+
+Który z tych trzech wyników jest „prawdziwy”? **Wszystkie trzy są całkowicie poprawne!** Wartość samej $E_p$ zależy od wybranego **poziomu odniesienia** (czyli miejsca, w którym umawiamy się na $h = 0$). W fizyce liczy się bowiem **zmiana energii potencjalnej** $\Delta E_p = m g \Delta h$. Jeśli doniczka spadnie z parapetu na podłogę pokoju (o $1\ \text{m}$ w dół), to niezależnie od tego, czy zero ustawimy na parapecie, podłodze czy na poziomie morza, jej energia potencjalna zmaleje dokładnie o $20\ \text{J}$ – i właśnie te $20\ \text{J}$ zamieni się w energię kinetyczną!
+
+```callout
+kind: zapamietaj
+title: Poziom odniesienia wybierasz dla własnej wygody
+text: 'Najwygodniej ustawić poziom zerowy ($h = 0$) w najniższym punkcie ruchu badanego ciała (np. na dole zjazdu kolejki górskiej albo na powierzchni podłogi). Wtedy wszystkie wysokości w zadaniu są dodatnie, a rachunki najprostsze.'
+```
+
+## Taniec energii potencjalnej i kinetycznej
+
+W wielu zjawiskach z życia, techniki i sportu energia mechaniczna ($E_m = E_p + E_k$) nieustannie przelewa się między formą potencjalną a kinetyczną:
+
+- **Kolejka górska (rollercoaster)**: łańcuch wciąga wagonik na **pierwsze, najwyższe wzniesienie** – tam zapas $E_p$ jest maksymalny. Zjeżdżając w dół, wagonik wymienia $E_p$ na $E_k$ i nabiera ogromnej prędkości. Potem wspina się na kolejne wzniesienia, znów zamieniając $E_k$ na $E_p$. Ponieważ tarcie i opór powietrza stopniowo rozpraszają część energii na ciepło, każde kolejne wzniesienie bez dodatkowego napędu musi być **niższe od poprzedniego**!
+- **Wahadło i huśtawka**: w najwyższych punktach wychylenia ciało na ułamek sekundy zatrzymuje się ($E_k = 0$, $E_p$ maksymalne), a przechodząc przez najniższy punkt, porusza się najszybciej ($E_p$ minimalne, $E_k$ maksymalne).
+- **Skok o tyczce**: piękny czterostopniowy łańcuch! Rozbieg daje dużą **energię kinetyczną** → przy wbiciu tyczki w dołek energia kinetyczna zamienia się w **energię potencjalną sprężystości** wygiętego włókna szklanego → prostująca się tyczka oddaje energię i zamienia ją w **energię potencjalną grawitacji** wysoko nad poprzeczką → podczas opadania na materac $E_p$ wraca w $E_k$, a materac rozprasza ją bezpiecznie na ciepło.
+- **Elektrownia wodna**: woda spiętrzona za zaporą ma ogromną $E_p$, spadając kanałami, rozpędza się ($E_k$), napędza turbiny i generatory (energia elektryczna).
+
+### Jak szybko spadnie ciało bez oporów ruchu?
+
+Sprawdźmy, co wynika z zasady zachowania energii, gdy opory powietrza i tarcie są pomijalnie małe. Załóżmy, że wagonik lub kamień startuje z bezruchu z wysokości $h$. Na górze ma wyłącznie energię potencjalną $mgh$, a na dole ($h = 0$) wyłącznie energię kinetyczną $\frac{mv^2}{2}$. Zapiszmy równość:
+
+$$m g h = \frac{m v^2}{2}$$
+
+Spójrz uważnie na obie strony równania – po obu stronach stoi masa $m$, więc **można ją skrócić**! Po pomnożeniu przez $2$ i spierwiastkowaniu dostajemy niezwykle elegancki wzór:
+
+$$v = \sqrt{2 g h}$$
+
+Co mówi ten wzór? W idealnych warunkach (bez oporów) prędkość na dole zjazdu albo na końcu spadania **nie zależy od masy ciała ani od kształtu toru**, lecz wyłącznie od różnicy wysokości $h$! Zarówno pusty, jak i pełny pasażerów wagonik rollercoastera rozpędzi się na dole zjazdu do tej samej prędkości (choć pełny wagonik będzie miał większą energię kinetyczną, bo ma większą masę).
+
+W prawdziwym świecie zawsze działa pewien opór powietrza i tarcie, więc bilans wygląda tak:
+
+$$E_{p,\text{pocz}} = E_{k,\text{końc}} + E_{\text{rozpr}}$$
+
+Rzeczywista prędkość na dole jest więc zawsze nieco mniejsza niż $\sqrt{2gh}$, a różnica między energią początkową a końcową dokładnie mówi nam, ile dżuli uciekło na ciepło.
+
+## Ćwiczenia i zadania
+
+```match
+title: Połącz moment ruchu z opisem energii mechanicznej
+pairs:
+  - { left: 'Wagonik kolejki górskiej na samym szczycie pierwszego wzniesienia (tuż przed zjazdem)', right: 'Maksymalna $E_p$, minimalna $E_k$' }
+  - { left: 'Huśtawka przelatująca przez najniższy punkt toru', right: 'Minimalna $E_p$, maksymalna $E_k$' }
+  - { left: 'Wygięta do granic możliwości tyczka w połowie skoku o tyczce', right: 'Duża energia potencjalna sprężystości w trakcie przekazywania jej skoczkowi' }
+  - { left: 'Rowerzysta zjeżdżający ze stałą prędkością z wciśniętymi hamulcami', right: '$E_p$ maleje, $E_k$ jest stała, a nadmiar energii rozprasza się jako ciepło w hamulcach' }
+```
+
+```reveal
+title: 'Zadanie 1: Energia kinetyczna rowerzysty i efekt podwojenia prędkości'
+prompt: 'Rowerzysta wraz z rowerem ma masę $m = 80\ \text{kg}$ i jedzie z prędkością $v_1 = 18\ \text{km/h}$. Oblicz jego energię kinetyczną. Następnie sprawdź, ile wyniesie energia kinetyczna po rozpędzeniu się na zjeździe do $v_2 = 36\ \text{km/h}$.'
+hint: 'Zamień najpierw obie prędkości na $\text{m/s}$, dzieląc przez $3{,}6$, a potem użyj wzoru $E_k = \frac{mv^2}{2}$.'
+answer: 'Zamiana jednostek: $v_1 = \frac{18}{3{,}6} = 5\ \text{m/s}$ oraz $v_2 = \frac{36}{3{,}6} = 10\ \text{m/s}$. Dla $v_1$: $E_{k1} = \frac{80\ \text{kg} \cdot (5\ \text{m/s})^2}{2} = \frac{80 \cdot 25}{2} = 1000\ \text{J} = 1\ \text{kJ}$. Dla $v_2$: $E_{k2} = \frac{80\ \text{kg} \cdot (10\ \text{m/s})^2}{2} = \frac{80 \cdot 100}{2} = 4000\ \text{J} = 4\ \text{kJ}$. Prędkość wzrosła $2$ razy, a energia kinetyczna aż **$4$ razy**!'
+```
+
+```reveal
+title: 'Zadanie 2: Zjazd kolejką górską – teoria i rzeczywistość'
+prompt: 'Wagonik kolejki górskiej o masie $m = 500\ \text{kg}$ rusza niemal z bezruchu ze szczytu o wysokości $h = 20\ \text{m}$ (przyjmij $g = 10\ \text{m/s}^2$). a) Jaką prędkość osiągnąłby na dole ($h = 0$), gdyby nie było żadnych oporów ruchu? b) W rzeczywistości zmierzono na dole prędkość $v_{\text{rzecz}} = 18\ \text{m/s}$. Ile energii rozproszyło się podczas zjazdu na ciepło i dźwięk?'
+hint: 'W punkcie a) użyj wzoru $v = \sqrt{2gh}$. W punkcie b) porównaj początkową energię potencjalną z rzeczywistą energią kinetyczną na dole.'
+answer: 'a) Bez oporów: $v = \sqrt{2gh} = \sqrt{2 \cdot 10\ \text{m/s}^2 \cdot 20\ \text{m}} = \sqrt{400\ \text{m}^2/\text{s}^2} = 20\ \text{m/s}$ (czyli $72\ \text{km/h}$). b) Energia początkowa na górze: $E_p = mgh = 500 \cdot 10 \cdot 20 = 100\ 000\ \text{J} = 100\ \text{kJ}$. Rzeczywista energia kinetyczna na dole: $E_k = \frac{500 \cdot 18^2}{2} = 250 \cdot 324 = 81\ 000\ \text{J} = 81\ \text{kJ}$. Energia rozproszona przez tarcie i opór powietrza: $E_{\text{rozpr}} = 100\ \text{kJ} - 81\ \text{kJ} = 19\ \text{kJ}$ (19% początkowej energii).'
+```
+
+```reveal
+title: 'Zadanie 3: Ile energii ma woda w elektrowni wodnej?'
+prompt: 'W małej elektrowni wodnej każdej sekundy z wysokości $h = 30\ \text{m}$ spada na turbinę $m = 500\ \text{kg}$ wody (przyjmij $g = 10\ \text{m/s}^2$). Oblicz zmianę energii potencjalnej tej porcji wody.'
+hint: 'Podstaw dane do wzoru $\Delta E_p = m g \Delta h$.'
+answer: '$\Delta E_p = 500\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 30\ \text{m} = 150\ 000\ \text{J} = 150\ \text{kJ}$. Ponieważ tyle energii dostarcza woda w każdej sekundzie, odpowiada to strumieniowi energii $150\ \text{kW}$ (część z tego zostanie oczywiście rozproszona w rurociągu i turbinie).'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Prędkość samochodu wzrosła z $30\ \text{km/h}$ do $90\ \text{km/h}$ (czyli trzykrotnie). Ile razy wzrosła jego energia kinetyczna?'
+    options:
+      - text: '$9$ razy'
+        correct: true
+      - text: '$3$ razy'
+        feedback: 'Prędkość we wzorze $E_k = \frac{mv^2}{2}$ jest w kwadracie: $3^2 = 9$!'
+      - text: '$6$ razy'
+        feedback: 'Nie mnożymy przez $2$, tylko podnosimy czynnik zmiany prędkości do kwadratu: $3^2 = 9$.'
+      - text: '$1{,}5$ razy'
+        feedback: 'Wzrost prędkości powoduje znacznie szybszy (kwadratowy) wzrost energii kinetycznej.'
+  - question: 'Książka o masie $1\ \text{kg}$ leży na blacie biurka o wysokości $0{,}8\ \text{m}$ na drugim piętrze ($7\ \text{m}$ nad chodnikiem). Co jest prawdą o jej energii potencjalnej grawitacji?'
+    options:
+      - text: 'Jej wartość zależy od wybranego poziomu odniesienia, ale zmiana $\Delta E_p$ przy zsunięciu książki na podłogę jest zawsze taka sama.'
+        correct: true
+      - text: 'Można ją obliczać wyłącznie względem poziomu morza.'
+        feedback: 'Poziom odniesienia ($h = 0$) można wybrać dowolnie – w fizyce decyduje zmiana wysokości $\Delta h$.'
+      - text: 'Energia potencjalna książki wynosi zawsze zero, ponieważ książka się nie porusza.'
+        feedback: 'Brak ruchu oznacza $E_k = 0$, a nie $E_p = 0$!'
+      - text: 'Energia potencjalna rośnie proporcjonalnie do kwadratu wysokości.'
+        feedback: 'W $E_p = mgh$ wysokość występuje w pierwszej potędze – to prędkość w $E_k$ jest w kwadracie.'
+  - question: 'Z tej samej wysokości $h = 5\ \text{m}$ upuszczono jednocześnie bez prędkości początkowej stalową kulkę o masie $1\ \text{kg}$ i drugą o masie $4\ \text{kg}$ (pomijamy opór powietrza, $g = 10\ \text{m/s}^2$). Jakie prędkości będą miały obie kulki tuż przed ziemią?'
+    options:
+      - text: 'Obie dokładnie taką samą: $10\ \text{m/s}$.'
+        correct: true
+      - text: 'Cięższa kulka będzie miała prędkość cztery razy większą.'
+        feedback: 'W równaniu $mgh = \frac{mv^2}{2}$ masa się skraca, więc $v = \sqrt{2gh} = \sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$ dla obu kulek!'
+      - text: 'Cięższa kulka będzie miała prędkość dwa razy większą.'
+        feedback: 'Cięższa kulka ma $4$ razy większą energię kinetyczną, ale dokładnie taką samą prędkość!'
+      - text: 'Obie osiągną $50\ \text{m/s}$.'
+        feedback: 'Pamiętaj o pierwiastku: $v = \sqrt{2 \cdot 10 \cdot 5} = \sqrt{100} = 10\ \text{m/s}$.'
+  - question: 'Dlaczego w kolejce górskiej bez napędu na trasie każde kolejne wzniesienie musi być niższe od pierwszego szczytu startowego?'
+    options:
+      - text: 'Ponieważ tarcie i opór powietrza ciągle rozpraszają część energii mechanicznej w ciepło, więc nie starczy jej na powrót na pierwotną wysokość.'
+        correct: true
+      - text: 'Ponieważ przyspieszenie ziemskie $g$ maleje podczas jazdy.'
+        feedback: 'Przyspieszenie ziemskie jest praktycznie stałe na całym torze kolejki.'
+      - text: 'Ponieważ masa wagonika maleje w trakcie zjazdu.'
+        feedback: 'Masa wagonika z pasażerami nie zmienia się w czasie przejazdu.'
+      - text: 'To wyłącznie kwestia estetyki projektu.'
+        feedback: 'Gdyby kolejne wzniesienie było wyższe, wagonik bez napędu nie dojechałby na jego szczyt i stoczył się z powrotem.'
+  - question: 'Piłka o masie $0{,}5\ \text{kg}$ leci z prędkością $10\ \text{m/s}$. Ile wynosi jej energia kinetyczna?'
+    options:
+      - text: '$25\ \text{J}$'
+        correct: true
+      - text: '$50\ \text{J}$'
+        feedback: 'Pamiętaj o podzieleniu przez $2$ we wzorze: $E_k = \frac{0{,}5 \cdot 10^2}{2} = \frac{50}{2} = 25\ \text{J}$.'
+      - text: '$5\ \text{J}$'
+        feedback: 'Pamiętaj o podniesieniu prędkości do kwadratu: $10^2 = 100$.'
+      - text: '$2{,}5\ \text{J}$'
+        feedback: 'Sprawdź rachunek: $0{,}5 \cdot 100 / 2 = 25\ \text{J}$.'
+```
+
+## Podsumowanie
+
+- **Energia kinetyczna** wynosi $E_k = \frac{mv^2}{2}$. Prędkość wchodzi w kwadracie, dlatego dwukrotnie szybszy samochód ma aż **czterokrotnie** większą energię kinetyczną i czterokrotnie dłuższą drogę hamowania.
+- Przed podstawieniem prędkości do wzoru na $E_k$ zawsze zamieniamy $\text{km/h}$ na $\text{m/s}$ (dzieląc przez $3{,}6$).
+- **Energia potencjalna grawitacji** wynosi $E_p = mgh$. Jej wartość zależy od wybranego poziomu odniesienia, lecz fizyczne skutki zależą od **zmiany** $\Delta E_p = mg\Delta h$.
+- Bez oporów ruchu przemiana $E_p \to E_k$ daje prędkość $v = \sqrt{2gh}$, niezależną od masy ciała.
+- W rzeczywistych układach część energii mechanicznej rozprasza się w ciepło: $E_{p,\text{pocz}} = E_{k,\text{końc}} + E_{\text{rozpr}}$.

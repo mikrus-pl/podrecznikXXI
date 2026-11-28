@@ -1,0 +1,195 @@
+---
+title: "Odbicie światła: kąt padania i kąt odbicia"
+requirements: ["2.5"]
+minutes: 45
+status: szkic
+goals:
+  - 'odkryjesz doświadczalnie prawo odbicia światła na płaskim zwierciadle,'
+  - 'poprawnie narysujesz normalną oraz zaznaczysz kąt padania α i kąt odbicia β,'
+  - 'unikniesz najczęstszej pułapki rachunkowej – zamiany kąta do lustra na kąt do normalnej,'
+  - 'wyjaśnisz za pomocą prawa odbicia działanie peryskopu i odblasku rowerowego.'
+keywords: [odbicie światła, prawo odbicia, normalna, kąt padania, kąt odbicia, peryskop, odblask]
+---
+
+## Piłka przy ścianie i „zajączek” z lusterka
+
+Każda osoba, która kiedyś puściła na szkolną ścianę „zajączka” za pomocą lusterka albo tarczy zegarka, czuje intuicyjnie, że światło nie odbija się byle jak. Lekki obrót lusterka przesuwa jasną plamkę w zupełnie inne miejsce. Podobnie zachowuje się kula bilardowa odbita od gładkiej bandy: pod jakim kątem uderza w bandę, pod takim samym od niej odskakuje.
+
+W fizyce nie zgadujemy na oko – sprawdzamy dokładną zależność w doświadczeniu!
+
+## Doświadczenie: odkrywamy prawo odbicia
+
+Wystarczy płaskie lusterko, kartka z narysowanym kątomierzem oraz wąska wiązka światła (na przykład z latarki zasłoniętej kartonikiem z cienką pionową szczeliną albo z bezpiecznego lasera szkolnego skierowanego płasko po stole – pamiętaj, żeby nigdy nie kierować wiązki lasera w oczy!).
+
+```steps
+title: Jak zmierzyć kąty odbicia?
+steps:
+  - icon: 📐
+    title: Rysujemy linię lustra i normalną
+    text: Na białej kartce rysujemy prostą linię, wzdłuż której postawimy pionowo płaskie lusterko. W wybranym punkcie (punkcie padania) rysujemy linię przerywaną **dokładnie pod kątem 90°** do lusterka – to będzie nasza linia odniesienia, zwana **normalną**.
+  - icon: 🔦
+    title: Kierujemy wiązkę w punkt padania
+    text: W przyciemnionym pokoju puszczamy wąską wiązkę światła płasko po kartce tak, aby trafiła dokładnie w punkt, w którym normalna spotyka się z lusterkiem.
+  - icon: ✏️
+    title: Oznaczamy oba promienie
+    text: Na kartce widać wyraźny ślad promienia padającego i promienia odbitego. Zaznaczamy ich kierunki ołówkiem i mierzymy kątomierzem oba kąty **od normalnej**!
+  - icon: 📊
+    title: Powtarzamy dla pięciu różnych ustawień
+    text: Zmieniamy kierunek padania wiązki – najpierw mały kąt, potem większe, a na koniec świecimy dokładnie wzdłuż normalnej – i zapisujemy wszystkie pary wyników w tabeli.
+done: Zobaczmy wyniki pomiarów!
+```
+
+Oto typowa tabela z takiego doświadczenia:
+
+| Numer próby | Kąt padania $\alpha$ (od normalnej) | Kąt odbicia $\beta$ (od normalnej) |
+| --- | --- | --- |
+| 1 | $15^\circ$ | $15^\circ$ |
+| 2 | $30^\circ$ | $30^\circ$ |
+| 3 | $45^\circ$ | $45^\circ$ |
+| 4 | $60^\circ$ | $60^\circ$ |
+| 5 | $0^\circ$ (prostopadle na lustro) | $0^\circ$ (wraca po własnym śladzie!) |
+
+Wynik bije po oczach: w granicach niepewności pomiaru oba kąty są zawsze **identyczne**! Zauważ jeszcze jedno: ponieważ wiązka biegła płasko po kartce, promień odbity także pozostał na kartce – nie wyskoczył nagle w górę ku sufitowi.
+
+## Normalna i prawo odbicia – uwaga na wielką pułapkę!
+
+Zanim zapiszemy prawo odbicia, zatrzymaj się na chwilę przy najważniejszej definicji tej lekcji. To na niej wykłada się najwięcej osób na sprawdzianach – a przecież jest bardzo prosta!
+
+```callout
+kind: definicja
+title: Normalna, kąt padania i kąt odbicia
+text: '**Normalna** to pomocnicza prosta poprowadzona **prostopadle** (pod kątem $90^\circ$) do powierzchni lustra dokładnie w punkcie padania promienia. **Kąt padania $\alpha$** to kąt między promieniem padającym a normalną. **Kąt odbicia $\beta$** to kąt między promieniem odbitym a normalną.'
+```
+
+```callout
+kind: definicja
+title: Prawo odbicia światła
+text: '1. Kąt odbicia jest równy kątowi padania: $\beta = \alpha$ 2. Promień padający, normalna oraz promień odbity leżą w **jednej płaszczyźnie**.'
+```
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka! Kąt od normalnej, NIE od lustra!
+text: 'Kąt padania $\alpha$ i kąt odbicia $\beta$ mierzymy **ZAWSZE od normalnej**, a **NIGDY od powierzchni lustra**! Jeśli zadanie mówi, że promień tworzy z powierzchnią lustra kąt $20^\circ$, to kąt padania wynosi: $\alpha = 90^\circ - 20^\circ = 70^\circ$ Również wtedy, gdy promień pada prostopadle na lustro, pokrywa się z normalną – jego kąt padania to $\alpha = 0^\circ$ (a nie $90^\circ$!).'
+```
+
+Dlaczego fizycy mierzą kąty od normalnej zamiast od powierzchni lustra? Bo normalną można łatwo narysować nawet wtedy, gdy powierzchnia jest **zakrzywiona** (na przykład w lusterku samochodowym, łyżce czy soczewce)!
+
+Sprawdźmy jeszcze jeden przydatny rachunek. Jaki jest kąt między promieniem padającym a promieniem odbitym? Ponieważ leżą po dwóch stronach normalnej i oba tworzą z nią kąt $\alpha$, całkowity kąt między nimi wynosi:
+
+$$\alpha + \beta = 2\alpha$$
+
+Na przykład jeśli $\alpha = 35^\circ$, to $\beta = 35^\circ$, a kąt między promieniem padającym i odbitym to $35^\circ + 35^\circ = 70^\circ$.
+
+## Peryskop i odblask rowerowy – sprytne zastosowania prawa odbicia
+
+Prawo odbicia wygląda skromnie, ale kryją się w nim zaskakująco pomysłowe urządzenia!
+
+**1. Peryskop** pozwala zajrzeć ponad murkiem albo z wnętrza łodzi podwodnej ponad powierzchnię wody. W prostej rurze montuje się dwa płaskie lusterka ustawione równolegle do siebie pod kątem $45^\circ$ do ścianek rury:
+- Poziomy promień z zewnątrz trafia w górne lusterko pod kątem padania $\alpha = 45^\circ$.
+- Odbija się pod kątem $\beta = 45^\circ$, czyli skręca łącznie o $45^\circ + 45^\circ = 90^\circ$ – pionowo w dół rury!
+- Na dole trafia w drugie lusterko (również pod kątem $45^\circ$), znów skręca o $90^\circ$ i biegnie poziomo prosto do oka.
+
+**2. Odblask rowerowy (zwierciadło kątowe)** to prawdziwy majstersztyk geometrii! Wyobraź sobie dwa płaskie lusterka sklejone ze sobą dokładnie pod **kątem prostym** ($90^\circ$), jak narożnik pokoju.
+
+Co się stanie, gdy światło reflektorów samochodu wpadnie w taki narożnik pod dowolnym kątem, na przykład $\alpha_1 = 30^\circ$ do normalnej pierwszego lusterka?
+- Po pierwszym odbiciu promień leci dalej pod kątem $\beta_1 = 30^\circ$ i trafia w drugie, prostopadłe lusterko.
+- Ponieważ lusterka tworzą kąt prosty, kąt padania na drugie lusterko wynosi dokładnie $\alpha_2 = 90^\circ - 30^\circ = 60^\circ$.
+- Po drugim odbiciu ($\beta_2 = 60^\circ$) promień skręcił w sumie o $2 \cdot 30^\circ + 2 \cdot 60^\circ = 60^\circ + 120^\circ = 180^\circ$!
+- **Wraca dokładnie równolegle w stronę, skąd przyszedł** – prosto do oczu kierowcy samochodu, niezależnie od tego, pod jakim kątem samochód podjeżdża!
+
+```callout
+kind: ciekawostka
+title: Odblaski na Księżycu!
+text: 'Prawdziwy odblask rowerowy składa się z setek maleńkich trójściennych narożników (jak wycięte rogi sześcianu), żeby odbijać światło z powrotem we wszystkich trzech wymiarach. Dokładnie takie same lustrzane narożniki – zwane retroreflektorami – astronauci misji Apollo zostawili na powierzchni Księżyca! Naukowcy do dziś strzelają w nie z Ziemi impulsami lasera, łapią wracające światło i mierzą odległość do Księżyca z dokładnością do pojedynczych milimetrów.'
+```
+
+## Trening bez pułapek
+
+```numberline
+title: Szybki test normalnej
+task: Promień światła tworzy z powierzchnią płaskiego lustra kąt 35°. Zaznacz na osi wartość kąta padania α (w stopniach).
+min: 0
+max: 90
+subdivisions: 9
+target: 55
+tolerance: 2
+```
+
+```reveal
+title: Zadanie 1 – kąt do powierzchni lustra
+prompt: 'Promień światła pada na płaskie lusterko pod kątem $25^\circ$ do **powierzchni lustra**. Oblicz: a) kąt padania $\alpha$, b) kąt odbicia $\beta$, c) kąt między promieniem padającym a promieniem odbitym.'
+hint: Normalna tworzy z powierzchnią lustra kąt $90^\circ$. Najpierw odejmij $25^\circ$ od $90^\circ$!
+answer: 'a) Kąt padania mierzymy od normalnej: $\alpha = 90^\circ - 25^\circ = 65^\circ$. b) Z prawa odbicia kąt odbicia jest równy kątowi padania: $\beta = 65^\circ$. c) Kąt między promieniem padającym a odbitym to $\alpha + \beta = 65^\circ + 65^\circ = 130^\circ$.'
+```
+
+```reveal
+title: Zadanie 2 – od końca!
+prompt: 'Kąt między promieniem padającym a promieniem odbitym wynosi $110^\circ$. Ile wynosi kąt padania $\alpha$? Jaki kąt tworzy promień odbity z powierzchnią lustra?'
+hint: Normalna dzieli kąt między promieniem padającym a odbitym dokładnie na pół!
+answer: 'Skoro $\alpha + \beta = 110^\circ$ oraz $\alpha = \beta$, to kąt padania wynosi $\alpha = 110^\circ : 2 = 55^\circ$ (i tyle samo wynosi $\beta = 55^\circ$). Kąt między promieniem odbitym a powierzchnią lustra to dopełnienie do kąta prostego: $90^\circ - 55^\circ = 35^\circ$.'
+```
+
+```reveal
+title: Zadanie 3 – sprawdź odblask dla innego kąta
+prompt: 'Promień światła pada na pierwsze z dwóch prostopadłych lusterek pod kątem padania $\alpha_1 = 40^\circ$. Pod jakim kątem padania $\alpha_2$ uderzy w drugie lusterko i o jaki łączny kąt skręci po obu odbiciach?'
+hint: Policz kąty w małym trójkącie prostokątnym między dwoma lusterkami i promieniem!
+answer: 'Na pierwszym lusterku promień skręca o $2 \cdot 40^\circ = 80^\circ$. Ponieważ lusterka są prostopadłe, na drugie lusterko pada pod kątem $\alpha_2 = 90^\circ - 40^\circ = 50^\circ$ i skręca o kolejne $2 \cdot 50^\circ = 100^\circ$. Łączny skręt wynosi $80^\circ + 100^\circ = 180^\circ$ – promień wraca dokładnie równolegle tam, skąd przyleciał!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – prawo odbicia
+questions:
+  - question: Czym jest normalna na rysunku odbicia światła?
+    options:
+      - text: Prostą prostopadłą do powierzchni lustra poprowadzoną w punkcie padania promienia.
+        correct: true
+      - text: Linią równoległą do powierzchni lustra.
+        feedback: Normalna tworzy z powierzchnią lustra kąt prosty (90°), a nie jest do niej równoległa.
+      - text: Odbitym promieniem światła, który biegnie w stronę oka.
+        feedback: Normalna to pomocnicza linia geometryczna, a nie promień światła.
+  - question: Promień światła tworzy z powierzchnią lustra kąt 20°. Ile wynosi kąt odbicia?
+    options:
+      - text: 70°
+        correct: true
+      - text: 20°
+        feedback: Pułapka! 20° to kąt do powierzchni lustra. Kąt padania mierzymy od normalnej, czyli 90° − 20° = 70°.
+      - text: 40°
+        feedback: Najpierw znajdź kąt padania względem normalnej (90° − 20°), a kąt odbicia jest mu równy.
+      - text: 140°
+        feedback: 140° to kąt między promieniem padającym a odbitym (70° + 70°), a pytanie dotyczy samego kąta odbicia.
+  - question: Promień światła pada na lustro dokładnie prostopadle. Ile wynosi kąt padania i dokąd pobiegnie promień odbity?
+    options:
+      - text: Kąt padania wynosi 0°, a promień odbity wraca dokładnie po własnym śladzie.
+        correct: true
+      - text: Kąt padania wynosi 90°, a promień odbity biegnie wzdłuż lustra.
+        feedback: Gdy promień pada prostopadle, pokrywa się z normalną – kąt między nim a normalną to 0°!
+      - text: Promień w ogóle się nie odbije i zniknie w lustrze.
+        feedback: Światło padające prostopadle odbija się tak samo dobrze – po prostu wraca tą samą drogą!
+  - question: Pod jakim kątem do ścianek pionowej rury ustawia się lusterka w klasycznym peryskopie?
+    options:
+      - text: 45°
+        correct: true
+      - text: 90°
+        feedback: Przy kącie 90° poziomy promień w ogóle nie trafiłby w lusterko albo wróciłby prosto na zewnątrz.
+      - text: 30°
+        feedback: Aby skręcić promień dokładnie o 90° w dół, potrzeba kąta padania 45° (bo 45° + 45° = 90°).
+  - question: Dlaczego dwa lusterka ustawione pod kątem 90° świetnie sprawdzają się jako odblask rowerowy?
+    options:
+      - text: Bo po dwóch odbiciach światło reflektorów wraca równolegle dokładnie w stronę kierowcy, niezależnie od kąta padania.
+        correct: true
+      - text: Bo taki odblask wzmacnia światło jak dodatkowa żarówka.
+        feedback: Odblask nie wytwarza energii – po prostu bardzo celnie odsyła światło reflektorów z powrotem do kierowcy.
+      - text: Bo w narożniku dwóch lusterek światło przestaje podlegać prawu odbicia.
+        feedback: Wręcz przeciwnie – działanie odblasku wynika w 100% ze zwykłego prawa odbicia!
+```
+
+## Podsumowanie
+
+- **Normalna** to linia prostopadła do powierzchni w punkcie padania promienia.
+- **Kąt padania $\alpha$** i **kąt odbicia $\beta$** mierzymy **zawsze od normalnej**, nigdy od powierzchni lustra (jeśli znasz kąt do lustra, odejmij go od $90^\circ$).
+- **Prawo odbicia:** kąt odbicia jest równy kątowi padania ($\beta = \alpha$), a promień padający, normalna i promień odbity leżą w jednej płaszczyźnie.
+- Promień padający prostopadle na lustro ma $\alpha = 0^\circ$ i wraca dokładnie tą samą drogą ($\beta = 0^\circ$).
+- Prawo odbicia wyjaśnia działanie **peryskopu** (dwa równoległe lusterka pod kątem $45^\circ$) oraz **odblasku rowerowego** (prostopadłe ścianki zawracają światło o $180^\circ$ prosto do kierowcy).

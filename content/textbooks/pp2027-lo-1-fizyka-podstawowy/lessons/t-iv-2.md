@@ -1,0 +1,200 @@
+---
+title: "Moc i energia elektryczna: dżule i kilowatogodziny"
+requirements: ["IV.2"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz różnicę między mocą elektryczną a energią elektryczną oraz wyprowadzisz wzory P = U·I i E = P·t,'
+  - 'przeliczysz kilowatogodziny na dżule i megadżule oraz wytłumaczysz, dlaczego rachunki za prąd podaje się w kWh,'
+  - 'odczytasz parametry z tabliczek znamionowych urządzeń domowych i obliczysz koszt ich użytkowania,'
+  - 'wskażesz konkretne, oparte na fizyce sposoby ograniczania zużycia energii elektrycznej w domu.'
+keywords: [moc elektryczna, energia elektryczna, wat, kilowatogodzina, dżul, tabliczka znamionowa, tryb standby, klasa energetyczna]
+---
+
+## Zagadka czajnika i domowego routera
+
+Spójrz na dwa zupełnie różne urządzenia, które prawdopodobnie stoją w twoim domu. Czajnik elektryczny ma ogromną moc – aż **$2200\ \text{W}$**. Domowy router Wi-Fi jest ponad dwieście razy słabszy: pobiera zaledwie **$10\ \text{W}$**.
+
+Które z tych dwóch urządzeń zużyje więcej energii elektrycznej w ciągu miesiąca, jeśli czajnik włącza się na 5 minut dziennie, a router pracuje bez przerwy całą dobę? Intuicja podpowiada, że winowajcą na rachunku musi być potężny czajnik. Tymczasem rachunek pokazuje coś dokładnie odwrotnego:
+
+- czajnik przez 30 dni pracuje łącznie przez $2{,}5\ \text{h}$, zużywając $5{,}5\ \text{kWh}$,
+- router przez 30 dni pracuje przez $720\ \text{h}$, zużywając **$7{,}2\ \text{kWh}$**!
+
+Ta prosta zagadka natychmiast odsłania najważniejsze rozróżnienie tej lekcji: **moc** mówi, jak szybko urządzenie pobiera energię, ale o wielkości rachunku decyduje całkowita **energia**, czyli moc pomnożona przez czas działania.
+
+## Skąd biorą się wzory P = U · I oraz E = P · t?
+
+Wzór na moc elektryczną wcale nie wymaga wkuwania na pamięć – wystarczy przypomnieć sobie fizyczny sens wolta i ampera z poprzedniej lekcji:
+
+- **Napięcie $U$** informuje, ile dżuli energii elektrycznej pole przekazuje każdemu kulombowi ładunku ($1\ \text{V} = 1\ \frac{\text{J}}{\text{C}}$).
+- **Natężenie $I$** informuje, ile kulombów ładunku przepływa przez urządzenie w każdej sekundzie ($1\ \text{A} = 1\ \frac{\text{C}}{\text{s}}$).
+
+Jeśli pomnożysz ilość energii przypadającej na jeden kulomb przez liczbę kulombów przepływających w ciągu sekundy, kulomby się skracają i dostajesz liczbę **dżuli na sekundę**:
+
+$$1\ \text{V} \cdot 1\ \text{A} = 1\ \frac{\text{J}}{\text{C}} \cdot 1\ \frac{\text{C}}{\text{s}} = 1\ \frac{\text{J}}{\text{s}} = 1\ \text{W}$$
+
+A ilość energii przekazywanej (zamienianej w ciepło, światło lub pracę mechaniczną) w ciągu jednej sekundy to właśnie **moc**!
+
+```callout
+kind: definicja
+title: Moc elektryczna i energia elektryczna
+text: '**Moc elektryczna** odbiornika równa się iloczynowi napięcia na jego zaciskach i natężenia prądu płynącego przez ten odbiornik: $P = U \cdot I$. Jednostką mocy jest **wat** ($1\ \text{W} = 1\ \text{J/s}$). **Energia elektryczna** zamieniona w urządzeniu podczas pracy ze stałą mocą $P$ przez czas $t$ wynosi $E = P \cdot t = U \cdot I \cdot t$.'
+```
+
+Sprawdź to na szybkim przykładzie z codzienności. Nowoczesna ładowarka szybkiego ładowania podaje do smartfona napięcie $U = 9\ \text{V}$ przy natężeniu prądu $I = 2\ \text{A}$. Jej moc wynosi:
+
+$$P = U \cdot I = 9\ \text{V} \cdot 2\ \text{A} = 18\ \text{W}$$
+
+Oznacza to, że w każdej sekundzie ładowarka przekazuje do układu ładowania telefonu $18\ \text{J}$ energii (większość trafia do akumulatora jako energia chemiczna, a drobna część zamienia się w ciepło – dlatego ładowarka robi się lekko ciepła).
+
+## Dlaczego rachunek za prąd jest w kilowatogodzinach (kWh), a nie w dżulach?
+
+W układzie SI podstawową jednostką energii jest **dżul** ($1\ \text{J} = 1\ \text{W} \cdot 1\ \text{s}$). Problem w tym, że w skali domowej jeden dżul to bardzo mała porcja energii – tyle potrzeba, by podnieść małe jabłko na wysokość jednego metra.
+
+Gdyby elektrownia rozliczała mieszkanie w dżulach, przeciętny miesięczny rachunek wynosiłby około **$900\,000\,000\ \text{J}$** (dziewięćset milionów dżuli!). Łatwo o pomyłkę w zerach, dlatego w energetyce stosuje się wygodniejszą, większą jednostkę energii: **kilowatogodzinę ($\text{kWh}$)**.
+
+Jedna kilowatogodzina to energia zużyta przez urządzenie o mocy $1\ \text{kW}$ ($1000\ \text{W}$) działające przez $1\ \text{h}$ ($3600\ \text{s}$). Stąd natychmiast otrzymujemy dokładny przelicznik:
+
+$$1\ \text{kWh} = 1\ \text{kW} \cdot 1\ \text{h} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$$
+
+```callout
+kind: uwaga
+title: Kilowatogodzina to energia, a nie moc!
+text: 'W języku potocznym zdarza się słyszeć błędne określenie „kilowaty na godzinę”. W symbolu $\text{kWh}$ **mnożymy** kilowaty przez godziny, a nie dzielimy! Kilowat ($\text{kW}$) to jednostka **mocy** (jak szybko płynie energia), natomiast kilowatogodzina ($\text{kWh}$) to jednostka **energii** (ile energii zużyto łącznie).'
+```
+
+Żeby dobrze poczuć, ile to jest **$1\ \text{kWh}$**, wyobraź sobie, że ta jedna porcja energii wystarcza na:
+- zagotowanie około 8–9 litrów zimnej wody w czajniku elektrycznym,
+- pół godziny nieprzerwanej pracy suszarki do włosów o mocy $2000\ \text{W}$,
+- aż **100 godzin** świecenia nowoczesnej żarówki LED o mocy $10\ \text{W}$!
+
+## Tabliczki znamionowe i realny koszt pracy urządzeń
+
+Na obudowie każdego sprzętu elektrycznego (z tyłu telewizora, pod czajnikiem, na ładowarce) znajdziesz **tabliczkę znamionową**. Producent podaje na niej między innymi napięcie zasilania (w Polsce zwykle $230\ \text{V}$, $50\ \text{Hz}$) oraz **moc znamionową** w watach lub kilowatach.
+
+Warto zwrócić uwagę na ważny szczegół: **moc znamionowa to moc maksymalna podczas pełnej pracy elementu grzejnego lub silnika**. Urządzenia wyposażone w termostat – takie jak **lodówka**, żelazko czy piekarnik – włączają się okresowo. Lodówka o mocy znamionowej $150\ \text{W}$ nie pobiera $150\ \text{W}$ przez 24 godziny na dobę; jej sprężarka pracuje łącznie przez kilka godzin dziennie, a przez resztę czasu utrzymuje chłód dzięki izolacji termicznej.
+
+Porównajmy miesięczne zużycie energii i orientacyjny koszt (przy uproszczonej cenie **$1\ \text{zł}$ za $1\ \text{kWh}$**) dla popularnych urządzeń domowych przez 30 dni:
+
+| Urządzenie | Moc znamionowa | Typowy czas pracy w miesiącu | Energia miesięczna | Orientacyjny koszt ($1\ \text{zł/kWh}$) |
+| --- | --- | --- | --- | --- |
+| Czajnik elektryczny | $2200\ \text{W}$ ($2{,}2\ \text{kW}$) | $5\ \text{h}$ ($10\ \text{min}$ dziennie) | $11{,}0\ \text{kWh}$ | $11{,}00\ \text{zł}$ |
+| Tradycyjna żarówka żarowa | $60\ \text{W}$ ($0{,}06\ \text{kW}$) | $120\ \text{h}$ ($4\ \text{h}$ dziennie) | $7{,}2\ \text{kWh}$ | $7{,}20\ \text{zł}$ |
+| Żarówka LED (taka sama jasność) | $9\ \text{W}$ ($0{,}009\ \text{kW}$) | $120\ \text{h}$ ($4\ \text{h}$ dziennie) | $1{,}08\ \text{kWh}$ | $1{,}08\ \text{zł}$ |
+| Ładowarka smartfona | $20\ \text{W}$ ($0{,}02\ \text{kW}$) | $45\ \text{h}$ ($1{,}5\ \text{h}$ dziennie) | $0{,}9\ \text{kWh}$ | $0{,}90\ \text{zł}$ |
+| Lodówka (praca okresowa sprężarki) | $150\ \text{W}$ ($0{,}15\ \text{kW}$) | ok. $150\ \text{h}$ aktywnego chłodzenia | $22{,}5\ \text{kWh}$ | $22{,}50\ \text{zł}$ |
+| Sprzęty w trybie czuwania (*standby*) razem | $15\ \text{W}$ ($0{,}015\ \text{kW}$) | $720\ \text{h}$ ($24\ \text{h}$ dziennie) | $10{,}8\ \text{kWh}$ | $10{,}80\ \text{zł}$ |
+
+```steps
+title: Jak policzyć koszt prądu dla dowolnego urządzenia
+steps:
+  - icon: 1️⃣
+    title: Zamień moc z watów na kilowaty
+    text: 'Odczytaj moc z tabliczki znamionowej i podziel ją przez $1000$. Przykład: $1800\ \text{W} = 1{,}8\ \text{kW}$, a $9\ \text{W} = 0{,}009\ \text{kW}$.'
+  - icon: 2️⃣
+    title: Wyraź czas pracy w godzinach
+    text: 'Jeśli czas podano w minutach, podziel go przez $60$. Przykład: $15\ \text{min} = \frac{15}{60}\ \text{h} = 0{,}25\ \text{h}$.'
+  - icon: 3️⃣
+    title: Oblicz energię w kilowatogodzinach
+    text: 'Pomnóż moc w kilowatach przez czas w godzinach: $E = P\ [\text{kW}] \cdot t\ [\text{h}]$.'
+  - icon: 4️⃣
+    title: Pomnóż przez cenę jednej kilowatogodziny
+    text: 'Wynik w $\text{kWh}$ pomnóż przez stawkę z rachunku (np. $1\ \text{zł/kWh}$). Otrzymasz dokładny koszt w złotych.'
+done: Rachunek policzony!
+```
+
+## Jak oszczędzać energię elektryczną z głową?
+
+Znajomość fizyki pozwala odróżnić realne oszczędności od drobnych gestów, które niewiele zmieniają. Najwięcej energii w domu pochłaniają **urządzenia grzejne i chłodzące** oraz te, które pracują przez wiele godzin dziennie:
+
+- **Gotuj tyle wody, ile faktycznie potrzebujesz:** woda ma bardzo duże ciepło właściwe. Zagotowanie pełnego czajnika ($1{,}5\ \text{l}$) zamiast jednego kubka ($0{,}3\ \text{l}$) zużywa pięć razy więcej energii elektrycznej – nadmiar gorącej wody po prostu stygnie i ogrzewa powietrze w kuchni.
+- **Zamień żarówki żarowe na LED:** stara żarówka $60\ \text{W}$ zamienia około 95% energii w ciepło i zaledwie 5% w światło widzialne. Dioda LED $9\ \text{W}$ daje tyle samo światła, pobierając **85% mniej energii**.
+- **Korzystaj z niższych temperatur prania i programów Eco:** większość energii zużywanej przez pralkę i zmywarkę idzie na podgrzewanie wody, a nie na obracanie bębna. Pranie w $30^\circ\text{C}$ zamiast $60^\circ\text{C}$ może zmniejszyć zużycie prądu o ponad połowę.
+- **Zadbaj o lodówkę i klasę energetyczną:** nie stawiaj lodówki tuż obok piekarnika ani grzejnika, nie wkładaj do niej gorących garnków i dbaj o szczelność uszczelek. Przy zakupie nowego sprzętu sprawdzaj unijną **etykietę energetyczną** (skala od A do G) oraz konkretną liczbę $\text{kWh/rok}$ podaną na naklejce.
+- **Ogranicz zbędny tryb czuwania (*standby*):** pojedyncza nowoczesna ładowarka pozostawiona w gniazdku bez telefonu pobiera znikome ułamki wata, ale stare dekodery, konsole w trybie szybkiego startu czy wzmacniacze pracujące całą dobę mogą w skali roku kosztować ponad sto złotych.
+
+```callout
+kind: wskazowka
+title: Jak czytać unijną etykietę energetyczną?
+text: 'Nowe etykiety energetyczne (od A do G) zlikwidowały mylące oznaczenia typu A+++. Obok kolorowej skali zawsze znajduje się konkretna liczba – na przykład roczne zużycie energii lodówki w $\text{kWh/rok}$ albo zużycie pralki w $\text{kWh}$ na $100$ cykli prania. Dzięki niej w kilka sekund obliczysz różnicę w kosztach prądu przez 10 lat używania sprzętu.'
+```
+
+## Zadania i utrwalenie
+
+```reveal
+title: 'Zadanie 1: Suszenie włosów w kWh, MJ i złotówkach'
+prompt: 'Suszarka do włosów o mocy znamionowej $1800\ \text{W}$ pracowała bez przerwy przez $15\ \text{minut}$. Oblicz zużytą energię elektryczną w kilowatogodzinach oraz w megadżulach, a także koszt tego suszenia przy cenie $1\ \text{zł/kWh}$.'
+hint: 'Zamień $1800\ \text{W}$ na kilowaty, a $15\ \text{min}$ na ułamek godziny. Pamiętaj, że $1\ \text{kWh} = 3{,}6\ \text{MJ}$.'
+answer: '1. Zamiana jednostek: $P = 1800\ \text{W} = 1{,}8\ \text{kW}$, $t = 15\ \text{min} = 0{,}25\ \text{h}$. 2. Energia w kilowatogodzinach: $E = P \cdot t = 1{,}8\ \text{kW} \cdot 0{,}25\ \text{h} = 0{,}45\ \text{kWh}$. 3. Energia w megadżulach: $E = 0{,}45 \cdot 3{,}6\ \text{MJ} = 1{,}62\ \text{MJ}$ (sprawdzenie: $1800\ \text{W} \cdot 900\ \text{s} = 1\,620\,000\ \text{J} = 1{,}62\ \text{MJ}$). 4. Koszt: $0{,}45\ \text{kWh} \cdot 1\ \text{zł/kWh} = 0{,}45\ \text{zł}$ (45 groszy).'
+```
+
+```reveal
+title: 'Zadanie 2: Ile oszczędza wymiana żarówek na LED w ciągu roku?'
+prompt: 'W pokoju tradycyjna żarówka o mocy $60\ \text{W}$ świeci średnio $4\ \text{godziny}$ dziennie przez cały rok ($365\ \text{dni}$). Oblicz, ile pieniędzy zaoszczędzisz w ciągu roku, zastępując ją żarówką LED o mocy $9\ \text{W}$ (przyjmij cenę $1\ \text{zł/kWh}$). Ile wyniesie oszczędność dla całego mieszkania z $10$ takimi lampami?'
+hint: 'Najwygodniej policzyć najpierw różnicę mocy $\Delta P = 60\ \text{W} - 9\ \text{W}$, zamienić ją na kilowaty i pomnożyć przez całkowity roczny czas świecenia.'
+answer: '1. Roczny czas świecenia: $t = 4\ \text{h/dzień} \cdot 365\ \text{dni} = 1460\ \text{h}$. 2. Różnica mocy: $\Delta P = 60\ \text{W} - 9\ \text{W} = 51\ \text{W} = 0{,}051\ \text{kW}$. 3. Zaoszczędzona energia na jednej żarówce: $\Delta E = 0{,}051\ \text{kW} \cdot 1460\ \text{h} = 74{,}46\ \text{kWh}$. 4. Roczna oszczędność to **$74{,}46\ \text{zł}$** na jednej żarówce (czyli zwraca się ona już po kilku tygodniach!), a dla $10$ takich punktów świetlnych aż **$744{,}60\ \text{zł}$** każdego roku.'
+```
+
+```flashcards
+title: Szybkie powtórzenie wzorów i jednostek
+cards:
+  - { front: 'Wzór na moc elektryczną $P$', back: '$P = U \cdot I$ (napięcie razy natężenie prądu; jednostka: wat, $\text{W}$)' }
+  - { front: 'Wzór na energię elektryczną $E$', back: '$E = P \cdot t = U \cdot I \cdot t$ (jednostki: dżul $\text{J}$ lub kilowatogodzina $\text{kWh}$)' }
+  - { front: 'Ile dżuli ma $1\ \text{kWh}$?', back: '$1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$' }
+  - { front: 'Dlaczego lodówka o mocy $150\ \text{W}$ nie zużywa $3{,}6\ \text{kWh}$ dziennie?', back: 'Ponieważ ma termostat – jej sprężarka włącza się okresowo tylko wtedy, gdy temperatura w środku lekko wzrośnie.' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: Urządzenie podłączone do napięcia 230 V pobiera prąd o natężeniu 5 A. Jaką ma moc elektryczną?
+    options:
+      - text: '1150 W'
+        correct: true
+      - text: '46 W'
+        feedback: 'Moc obliczamy jako iloczyn $P = U \cdot I$, a nie iloraz $\frac{U}{I}$ (iloraz dałby opór w omach!).'
+      - text: '235 W'
+        feedback: 'Napięcia i natężenia nie dodajemy – mnożymy je przez siebie.'
+  - question: Ile dżuli energii odpowiada dokładnie 2 kWh?
+    options:
+      - text: '7 200 000 J (czyli 7,2 MJ)'
+        correct: true
+      - text: '2000 J'
+        feedback: 'Zapomniano o przeliczeniu godziny na $3600\ \text{s}$: $1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3{,}6\ \text{MJ}$.'
+      - text: '72 000 J'
+        feedback: 'Sprawdź liczbę zer: $2 \cdot 1000\ \text{W} \cdot 3600\ \text{s} = 7\,200\,000\ \text{J}$.'
+  - question: Które zdanie poprawnie odróżnia kilowat (kW) od kilowatogodziny (kWh)?
+    options:
+      - text: Kilowat jest jednostką mocy (tempa zużycia energii), a kilowatogodzina jest jednostką samej energii.
+        correct: true
+      - text: Kilowatogodzina jest jednostką mocy, a kilowat jest jednostką energii.
+        feedback: 'Jest dokładnie odwrotnie – moc mierzymy w watach i kilowatach, a energię w dżulach i kilowatogodzinach.'
+      - text: Obie jednostki mierzą tę samą wielkość, tylko w różnej skali.
+        feedback: 'Nie – jedna określa szybkość przekazywania energii, a druga jej łączną ilość w danym czasie.'
+  - question: Które działania w domu realnie i zauważalnie obniżają zużycie energii elektrycznej?
+    multiple: true
+    options:
+      - { text: 'Gotowanie w czajniku tylko takiej ilości wody, jaka jest aktualnie potrzebna.', correct: true }
+      - { text: 'Zastąpienie starych żarówek żarowych oświetleniem LED.', correct: true }
+      - { text: 'Obniżenie temperatury prania w pralce z 60 °C do 30–40 °C przy lekko zabrudzonych ubraniach.', correct: true }
+      - { text: 'Korzystanie z tradycyjnej żarówki 60 W zamiast LED, bo ma większą moc i szybciej oświetla pokój.' }
+    explanation: Największe oszczędności daje ograniczenie zbędnego grzania wody oraz wymiana nieefektywnych źródeł światła na LED. Światło z LED i żarówki rozchodzi się z tą samą prędkością światła!
+  - question: Piecyk elektryczny o mocy 2000 W pracował przez 30 minut. Ile energii zużył?
+    options:
+      - text: '1 kWh'
+        correct: true
+      - text: '60 kWh'
+        feedback: 'Minuty trzeba zamienić na godziny ($30\ \text{min} = 0{,}5\ \text{h}$), a waty na kilowaty ($2000\ \text{W} = 2\ \text{kW}$).'
+      - text: '4 kWh'
+        feedback: 'Zostało wykonane dzielenie zamiast mnożenia: $E = 2\ \text{kW} \cdot 0{,}5\ \text{h} = 1\ \text{kWh}$.'
+```
+
+## Podsumowanie
+
+- **Moc elektryczna** określa tempo zamiany energii elektrycznej na inne formy energii i wynosi $P = U \cdot I$ (w watach, $1\ \text{W} = 1\ \text{J/s}$).
+- **Energia elektryczna** zużyta przez odbiornik zależy zarówno od jego mocy, jak i od czasu pracy: $E = P \cdot t = U \cdot I \cdot t$.
+- Na rachunkach za prąd energię podaje się w **kilowatogodzinach**, ponieważ dżul jest zbyt małą jednostką do skali domowej: $1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$.
+- Odczytując **tabliczkę znamionową**, pamiętaj, że urządzenia z termostatem (np. lodówka) pracują okresowo, a urządzenia o małej mocy działające bez przerwy (np. router czy tryb *standby*) mogą w skali miesiąca zużyć zaskakująco dużo energii.
+- Największe, oparte na fizyce oszczędności energii w domu przynoszą: rozsądne podgrzewanie wody (czajnik, pralka), oświetlenie LED, właściwe ustawienie lodówki oraz wybór urządzeń o wysokiej klasie energetycznej.

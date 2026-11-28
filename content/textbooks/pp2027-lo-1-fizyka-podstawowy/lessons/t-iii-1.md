@@ -1,0 +1,189 @@
+---
+title: "Energia wewnętrzna, ciepło i skale temperatur"
+requirements: ["III.1", "III.2"]
+minutes: 45
+status: szkic
+goals:
+  - 'precyzyjnie odróżnisz temperaturę, energię wewnętrzną oraz ciepło,'
+  - 'przeliczysz temperaturę między skalą Celsjusza a skalą Kelvina i wyjaśnisz pojęcie zera bezwzględnego,'
+  - 'porównasz trzy mechanizmy przekazywania ciepła: przewodnictwo, konwekcję i promieniowanie,'
+  - 'wyjaśnisz codzienne zjawiska cieplne, w tym odczucie zimnych płytek w łazience, bryzę morską i działanie termosu.'
+keywords: [energia wewnętrzna, temperatura, ciepło, skala Kelvina, zero bezwzględne, przewodnictwo cieplne, konwekcja, promieniowanie cieplne, termos]
+---
+
+## Dwie codzienne zagadki, które rozwiązuje fizyka cieplna
+
+Zanim sięgniemy po wzory, przyjrzyj się dwóm prostym pytaniom:
+
+1. Wychodzisz rano boso do łazienki. Jedną stopą stajesz na ceramicznych płytkach, a drugą na miękkim dywaniku. Płytki wydają się lodowate, a dywanik przyjemnie ciepły – mimo że oba leżą w tym samym pokoju przez całą noc i termometr pokazuje dla obu dokładnie $21\ ^\circ\text{C}$. Jak to możliwe?
+2. Co zawiera więcej energii cieplnej: kubek parującego wrzątku o temperaturze $100\ ^\circ\text{C}$ czy całe jezioro jesienią o temperaturze zaledwie $10\ ^\circ\text{C}$?
+
+Aby bez wahania odpowiedzieć na oba pytania, wystarczy raz na zawsze oddzielić od siebie trzy pojęcia, które w języku codziennym niemal wszyscy wrzucają do jednego worka: **temperaturę**, **energię wewnętrzną** oraz **ciepło**.
+
+## Temperatura, energia wewnętrzna i ciepło – koniec z myleniem!
+
+Wszystko wokół nas zbudowane jest z niewyobrażalnie dużej liczby atomów i cząsteczek, które bez przerwy drgają, zderzają się i poruszają chaotycznie. To ten mikroskopowy świat tłumaczy wszystkie zjawiska cieplne.
+
+- **Temperatura ($T$ lub $t$)** jest miarą **średniej energii kinetycznej** chaotycznego ruchu pojedynczej cząsteczki. Nie zależy od wielkości ani masy ciała! W kubku wrzątku każda cząsteczka wody pędzi średnio szybciej niż w chłodnym jeziorze, więc kubek ma wyższą temperaturę.
+- **Energia wewnętrzna ($U$ lub $E_w$)** to **łączna** energia kinetyczna (ruchu chaotycznego) oraz potencjalna (wzajemnych oddziaływań) **wszystkich** cząsteczek w całym ciele. Zależy więc od temperatury, ale również od **masy (liczby cząsteczek)** i stanu skupienia. Choć w chłodnym jeziorze pojedyncza cząsteczka ma mniejszą średnią energię niż w kubku wrzątku, cząsteczek w jeziorze są miliardy razy więcej – dlatego **jezioro o $10\ ^\circ\text{C}$ ma nieporównywalnie większą energię wewnętrzną niż kubek wrzątku!**
+- **Ciepło ($Q$)** **nie jest rzeczą „siedzącą w ciele”**. W fizyce nie mówimy poprawnie, że „w tym ciele jest dużo ciepła”. **Ciepło to wyłącznie ilość energii przekazywanej** z ciała o wyższej temperaturze do ciała o niższej temperaturze w wyniku różnicy temperatur. Gdy temperatury się wyrównają (osiągniemy **równowagę termiczną**), przepływ ciepła ustaje!
+
+| Pojęcie | Co dokładnie oznacza? | Analogia finansowa | Jednostka SI |
+| --- | --- | --- | --- |
+| **Temperatura** | Średnia energia ruchu pojedynczej cząsteczki | Średni majątek jednej osoby w mieście | kelwin ($\text{K}$), potocznie stopień Celsjusza ($^\circ\text{C}$) |
+| **Energia wewnętrzna** | Łączna energia kinetyczna i potencjalna wszystkich cząsteczek ciała | Łączny majątek wszystkich mieszkańców miasta | dżul ($\text{J}$) |
+| **Ciepło** | Energia **przekazywana** między ciałami z powodu różnicy temperatur | Przelew pieniędzy z bogatszego konta na uboższe | dżul ($\text{J}$) |
+
+```callout
+kind: uwaga
+title: Energię wewnętrzną można zwiększyć też bez grzania!
+text: 'Dwa sposoby na wzrost energii wewnętrznej ciała to **dostarczenie ciepła** (np. postawienie garnka na palniku) oraz **wykonanie pracy mechanicznej**. Gdy na mrozie mocno pocierasz dłoń o dłoń albo pompujesz oponę roweru pompką ręczną, nie używasz grzejnika, a jednak dłonie i pompka stają się wyraźnie ciepłe – praca mechaniczna zwiększyła chaotyczny ruch cząsteczek!'
+```
+
+## Skala Celsjusza i skala Kelvina – gdzie jest dno zimna?
+
+W życiu codziennym korzystamy ze **skali Celsjusza** ($^\circ\text{C}$), opartej na dwóch wygodnych punktach odniesienia dla wody pod normalnym ciśnieniem atmosferycznym: $0\ ^\circ\text{C}$ to temperatura topnienia lodu, a $100\ ^\circ\text{C}$ to temperatura wrzenia wody. Jej wadą w fizyce jest to, że zero wybrano umownie – istnieją przecież temperatury ujemne (jak $-20\ ^\circ\text{C}$ zimą).
+
+A jak zimno może być maksymalnie? Skoro temperatura mierzy intensywność chaotycznego ruchu cząsteczek, to istnieje absolutna dolna granica: stan, w którym nie da się już bardziej spowolnić ruchu cieplnego i odebrać cząsteczkom ani odrobiny energii cieplnej. Tę granicę nazywamy **zerem bezwzględnym** i wynosi ono dokładnie **$-273{,}15\ ^\circ\text{C}$**. Na niej opiera się **skala bezwzględna (skala Kelvina)**, która jest podstawową jednostką temperatury w układzie SI.
+
+```callout
+kind: definicja
+title: Przeliczanie skali Celsjusza i Kelvina
+text: |
+  Temperaturę w kelwinach ($T$) obliczamy ze wzoru:
+
+  $$T[\text{K}] = t[^\circ\text{C}] + 273{,}15 \qquad \text{oraz} \qquad t[^\circ\text{C}] = T[\text{K}] - 273{,}15$$
+
+  W szybkich rachunkach szkolnych często używamy zaokrąglenia $273$, np. $20\ ^\circ\text{C} \approx 293\ \text{K}$, a $100\ ^\circ\text{C} \approx 373\ \text{K}$. Uwaga na zapis: przy kelwinach **nie stawiamy kółka stopnia** – piszemy po prostu $300\ \text{K}$, a nie $300\ ^\circ\text{K}$!
+```
+
+Zwróć uwagę na bardzo praktyczną własność obu skal: jeden kelwin ma dokładnie taką samą „szerokość” jak jeden stopień Celsjusza. Dlatego **przyrost (różnica) temperatury ma tę samą wartość liczbową w obu skalach**:
+
+$$\Delta T = \Delta t$$
+
+Jeśli herbata ostygła z $80\ ^\circ\text{C}$ ($353{,}15\ \text{K}$) do $30\ ^\circ\text{C}$ ($303{,}15\ \text{K}$), to jej temperatura spadła zarówno o $50\ ^\circ\text{C}$, jak i o $50\ \text{K}$! Wzór $Q = m \cdot c \cdot \Delta T$ daje więc identyczny wynik, niezależnie od tego, w której z tych dwóch skal policzysz różnicę temperatur.
+
+## Trzy drogi przekazywania ciepła (i tajemnica płytek w łazience)
+
+Gdy dwa ciała mają różne temperatury, energia przepływa zawsze z cieplejszego do chłodniejszego na jeden z trzech sposobów (albo na wszystkie trzy jednocześnie!).
+
+```steps
+title: Trzy mechanizmy przepływu ciepła
+steps:
+  - icon: 🥄
+    title: Przewodnictwo cieplne
+    text: 'Energia wędruje od cząsteczki do sąsiedniej cząsteczki przez drgania i zderzenia (a w metalach dodatkowo przenoszą ją swobodne elektrony!), bez przemieszczania samej substancji. Dlatego metalowa łyżeczka zostawiona w gorącej herbacie błyskawicznie parzy palce, a drewniana pozostaje chłodna. Metale to świetni **przewodnicy cieplni**, zaś powietrze, drewno, wełna i styropian to **izolatory**.'
+  - icon: 🌬️
+    title: Konwekcja
+    text: 'Zachodzi wyłącznie w **cieczach i gazach** (nie występuje w ciałach stałych ani w próżni). Ogrzana porcja płynu rozszerza się, staje się mniej gęsta i unosi się w górę, a na jej miejsce opada chłodniejszy, gęstszy płyn. Powstają **prądy konwekcyjne**: dlatego grzałka w czajniku leży na samym dnie, kaloryfer montuje się nisko pod oknem, a nad morzem w dzień wieje chłodna **bryza morska** znad wody w stronę nagrzanej plaży.'
+  - icon: ☀️
+    title: Promieniowanie cieplne
+    text: 'Każde ciało o temperaturze powyżej zera bezwzględnego emituje fale elektromagnetyczne (w temperaturach pokojowych głównie niewidoczną dla oka **podczerwień**). Promieniowanie jako **jedyny mechanizm działa w próżni** – właśnie w ten sposób dociera do nas energia ze Słońca i tak czujemy ciepło ogniska na twarzy nawet wtedy, gdy wiatr wieje w bok.'
+done: Rozumiem wszystkie trzy drogi przekazywania ciepła
+```
+
+Teraz możemy od razu rozwiązać zagadkę z początku lekcji! **Dlaczego płytki w łazience wydają się zimniejsze niż dywanik, choć mają tę samą temperaturę $21\ ^\circ\text{C}$?**
+
+Ludzka skóra ma temperaturę około $34\ ^\circ\text{C}$ – jest więc cieplejsza zarówno od płytek, jak i od dywanika. Płytki ceramiczne są dobrym przewodnikiem ciepła, więc natychmiast i w szybkim tempie **odbierają energię ze stopy**. Dywanik natomiast zawiera między włóknami mnóstwo nieruchomego powietrza, czyli świetnego izolatora, więc odbiera ciepło bardzo powoli. Nasze receptory termiczne w skórze nie działają jak dokładny termometr – one wyczuwają przede wszystkim **szybkość ucieczki ciepła ze skóry**!
+
+```callout
+kind: ciekawostka
+title: Termos – inżynierskie arcydzieło blokujące wszystkie trzy drogi!
+text: |
+  Dobry termos utrzymuje gorącą kawę (albo lodowatą lemoniadę!) przez wiele godzin, bo sprytnie blokuje każdy z trzech sposobów przepływu ciepła:
+
+  - **próżnia między podwójnymi ściankami** – zatrzymuje przewodnictwo oraz konwekcję (brak cząsteczek, brak nośnika!),
+  - **lustrzana, posrebrzana powierzchnia wewnętrzna** – odbija promieniowanie cieplne z powrotem do środka (lub na zewnątrz),
+  - **szczelny korek z izolującego tworzywa** – minimalizuje przewodnictwo przez szyjkę oraz ucieczkę energii z parą wodną.
+```
+
+## Ćwiczenia i zadania
+
+```match
+title: Połącz zjawisko z dominującym sposobem przekazywania energii
+pairs:
+  - { left: 'Ciepło docierające ze Słońca na Ziemię przez kosmiczną próżnię', right: 'Promieniowanie cieplne' }
+  - { left: 'Nagrzewanie się rączki metalowej łyżki zanurzonej w gorącej zupie', right: 'Przewodnictwo cieplne' }
+  - { left: 'Unoszenie się ciepłego powietrza znad grzejnika pod sufit pokoju', right: 'Konwekcja' }
+  - { left: 'Rozgrzanie się pompki rowerowej podczas szybkiego pompowania koła', right: 'Wzrost energii wewnętrznej przez wykonanie pracy' }
+  - { left: 'Bryza morska wiejąca w słoneczne popołudnie znad morza na gorącą plażę', right: 'Konwekcja (różnica nagrzania lądu i wody)' }
+```
+
+```reveal
+title: 'Zadanie 1: Skala Kelvina i różnica temperatur'
+prompt: 'Powietrze w klasie ogrzało się rano od $18\ ^\circ\text{C}$ do $23\ ^\circ\text{C}$. a) Zapisz obie temperatury w skali Kelvina (z dokładnością do $0{,}01\ \text{K}$). b) Oblicz przyrost temperatury w stopniach Celsjusza i w kelwinach. c) Ile stopni Celsjusza odpowiada temperaturze ciekłego azotu wynoszącej $77\ \text{K}$?'
+hint: 'Dodaj $273{,}15$, aby przejść z $^\circ\text{C}$ na $\text{K}$, i odejmij $273{,}15$, aby wrócić na $^\circ\text{C}$.'
+answer: 'a) $T_1 = 18 + 273{,}15 = 291{,}15\ \text{K}$ oraz $T_2 = 23 + 273{,}15 = 296{,}15\ \text{K}$. b) Przyrost: $\Delta t = 23 - 18 = 5\ ^\circ\text{C}$ oraz $\Delta T = 296{,}15 - 291{,}15 = 5\ \text{K}$ – obie różnice są dokładnie równe! c) Dla ciekłego azotu: $t = 77 - 273{,}15 = -196{,}15\ ^\circ\text{C}$ (prawie dwieście stopni poniżej zera!).'
+```
+
+```reveal
+title: 'Zadanie 2: Zimna puchowa kurtka na wieszaku'
+prompt: 'Często mówimy potocznie, że „gruba kurtka puchowa grzeje”. Z punktu widzenia fizyki sama kurtka wisząca w szafie ma temperaturę pokojową i w ogóle nie wytwarza ciepła. Jak więc utrzymuje nasze ciało w cieple podczas mrozu $-15\ ^\circ\text{C}$?'
+hint: 'Pomyśl o tym, co jest głównym źródłem ciepła i jaką rolę pełni powietrze uwięzione między piórkami puchu.'
+answer: 'Źródłem ciepła jest **nasz organizm** (spalający energię chemiczną z pożywienia). Kurtka puchowa niczego nie „grzeje” – działa jako znakomity **izolator cieplny**. Puch więzi tysiące drobnych kieszonek **nieruchomego powietrza**, które bardzo słabo przewodzi ciepło i nie może swobodnie krążyć (brak konwekcji). Dzięki temu kurtka drastycznie spowalnia ucieczkę energii z naszego ciała na mróz.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Porównaj kubek gorącej wody ($200\ \text{g}$, temperatura $90\ ^\circ\text{C}$) z pełną wanną letniej wody ($150\ \text{kg}$, temperatura $30\ ^\circ\text{C}$). Które zdanie jest prawdziwe?'
+    options:
+      - text: 'Kubek ma wyższą temperaturę, ale wanna ma znacznie większą energię wewnętrzną.'
+        correct: true
+      - text: 'Kubek ma zarówno wyższą temperaturę, jak i większą energię wewnętrzną.'
+        feedback: 'Temperatura zależy od średniej energii jednej cząsteczki, a energia wewnętrzna to suma energii wszystkich cząsteczek – w wannie jest ich 750 razy więcej!'
+      - text: 'Wanna ma wyższą temperaturę, bo jest w niej więcej wody.'
+        feedback: 'Temperatura nie zależy od objętości ani masy ($90\ ^\circ\text{C} > 30\ ^\circ\text{C}$).'
+      - text: 'Oba naczynia mają taką samą energię wewnętrzną, bo w obu znajduje się woda.'
+        feedback: 'Masa wody w wannie jest ogromna w porównaniu z kubkiem, więc jej całkowita energia wewnętrzna jest wielokrotnie większa.'
+  - question: 'Które stwierdzenie poprawnie definiuje ciepło $Q$ w fizyce?'
+    options:
+      - text: 'To ilość energii przekazywanej między ciałami na skutek różnicy ich temperatur.'
+        correct: true
+      - text: 'To inna nazwa temperatury ciała wyrażona w dżulach.'
+        feedback: 'Temperatura (w kelwinach) i ciepło (w dżulach) to zupełnie różne wielkości fizyczne.'
+      - text: 'To niewidzialny płyn zawarty wewnątrz każdego gorącego przedmiotu.'
+        feedback: 'To dawna, obalona w XIX wieku hipoteza „cieplika”; ciepło to wyłącznie przekaz energii.'
+      - text: 'To energia kinetyczna całego poruszającego się samochodu.'
+        feedback: 'Energia ruchu całego obiektu to energia kinetyczna mechaniczna, a nie ciepło.'
+  - question: 'Temperatura ludzkiego ciała to około $37\ ^\circ\text{C}$. Ile to w skali Kelvina (w zaokrągleniu do całkowitych kelwinów)?'
+    options:
+      - text: '$310\ \text{K}$'
+        correct: true
+      - text: '$236\ \text{K}$'
+        feedback: 'Aby przejść ze skali Celsjusza na Kelvina, dodajemy $273{,}15$, a nie odejmujemy: $37 + 273 = 310\ \text{K}$.'
+      - text: '$37\ \text{K}$'
+        feedback: '$37\ \text{K}$ to aż $-236\ ^\circ\text{C}$ – ekstremalny kosmiczny mróz!'
+      - text: '$137\ \text{K}$'
+        feedback: 'Pamiętaj o stałej przesunięcia: $0\ ^\circ\text{C} = 273{,}15\ \text{K}$, więc $37\ ^\circ\text{C} \approx 310\ \text{K}$.'
+  - question: 'Dlaczego klamka metalowa w chłodnym pokoju ($18\ ^\circ\text{C}$) wydaje się w dotyku wyraźnie zimniejsza niż drewniane drzwi o dokładnie tej samej temperaturze $18\ ^\circ\text{C}$?'
+    options:
+      - text: 'Metal znacznie lepiej przewodzi ciepło niż drewno, więc szybciej odbiera energię z cieplejszej dłoni.'
+        correct: true
+      - text: 'Metal w temperaturze pokojowej zawsze samorzutnie schładza się poniżej temperatury powietrza.'
+        feedback: 'Klamka i drzwi będące w pokoju od dłuższego czasu mają dokładnie tę samą temperaturę co powietrze.'
+      - text: 'W klamce zachodzi silniejsza konwekcja niż w drewnie.'
+        feedback: 'W ciałach stałych (metalu i drewnie) konwekcja w ogóle nie zachodzi.'
+      - text: 'Drewno wytwarza własne ciepło chemiczne.'
+        feedback: 'Drewno nie wytwarza ciepła – jest po prostu słabym przewodnikiem (izolatorem).'
+  - question: 'Który mechanizm przekazywania ciepła może zachodzić w próżni?'
+    options:
+      - text: 'Wyłącznie promieniowanie cieplne.'
+        correct: true
+      - text: 'Konwekcja i promieniowanie.'
+        feedback: 'Konwekcja wymaga ruchu cząsteczek cieczy lub gazu, więc w próżni jest niemożliwa.'
+      - text: 'Przewodnictwo cieplne i promieniowanie.'
+        feedback: 'Przewodnictwo wymaga sąsiadujących cząsteczek w ośrodku materialnym.'
+      - text: 'Wszystkie trzy sposoby w równym stopniu.'
+        feedback: 'W próżni nie ma materii, dlatego ani przewodnictwo, ani konwekcja nie działają – działa wyłącznie promieniowanie elektromagnetyczne.'
+```
+
+## Podsumowanie
+
+- **Temperatura** mierzy średnią energię kinetyczną pojedynczej cząsteczki; **energia wewnętrzna** to łączna energia wszystkich cząsteczek ciała; **ciepło** to energia przekazywana samorzutnie od ciała cieplejszego do chłodniejszego.
+- Energię wewnętrzną można zmienić zarówno przez przekaz ciepła, jak i przez wykonanie pracy mechanicznej (np. tarcie lub sprężanie gazu).
+- Skale Celsjusza i Kelvina łączy zależność $T[\text{K}] = t[^\circ\text{C}] + 273{,}15$, gdzie $0\ \text{K} = -273{,}15\ ^\circ\text{C}$ to **zero bezwzględne**, a różnice temperatur są równe ($\Delta T = \Delta t$).
+- Ciepło przenosi się przez **przewodnictwo** (w ciałach stałych, zwłaszcza metalach), **konwekcję** (unoszenie cieplejszego płynu w cieczach i gazach) oraz **promieniowanie** (fale elektromagnetyczne – jedyny sposób działający w próżni).
+- Nasza skóra ocenia szybkość ucieczki ciepła, dlatego dobry przewodnik (płytka, metal) wydaje się zimniejszy niż izolator (dywanik, drewno) w tej samej temperaturze.

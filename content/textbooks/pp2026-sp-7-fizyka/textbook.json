@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VII szkoły podstawowej – podstawa programowa 2026",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło – z interaktywnymi laboratoriami 3D i doświadczeniami do domu. Dla dociekliwych: rozdział o tym, czym naprawdę jest światło – pole, fala i foton.",
+  "description": "Kompletny podręcznik fizyki dla klasy VII (5 rozdziałów, 37 gotowych lekcji): jak fizyk bada świat na prostych zjawiskach z codzienności, tabele i wykresy, drgania, fale i dźwięk, światło (cienie, lustra, camera obscura, załamanie) oraz dodatkowy rozdział dla dociekliwych o tym, czym naprawdę jest światło – pole, fala i foton.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",
@@ -138,7 +138,7 @@
           "title": "Tabela: porządek w wynikach",
           "summary": "Jak zbudować tabelę pomiarów: nagłówki, jednostki, kolejność.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.3"
@@ -149,7 +149,7 @@
           "title": "Rysujemy wykres z pomiarów",
           "summary": "Osie, skala, punkty pomiarowe i linia – od tabeli do wykresu.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.3"
@@ -160,7 +160,7 @@
           "title": "Wykres mówi: o ile i jak szybko?",
           "summary": "Odczytujemy z wykresu zmianę wielkości i tempo zmiany (np. o ile stopni na minutę).",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.4"
@@ -171,7 +171,7 @@
           "title": "Dane z innych źródeł: pogoda, klimat, sport",
           "summary": "Analizujemy cudze dane: skąd pochodzą, czy są wiarygodne, co z nich wynika.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.3",
@@ -184,7 +184,7 @@
           "title": "Laboratorium: nasze badanie od pytania do wniosku",
           "summary": "Grupy wybierają problem (np. tempo rozładowania baterii, prędkość przepływu) i przeprowadzają całe badanie.",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.1",
@@ -200,7 +200,7 @@
           "title": "Projekt: zjawisko, które mnie zaciekawiło",
           "summary": "Każda osoba lub grupa przygotowuje doświadczenie pokazowe i opowiada o swoim zjawisku.",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.8",
@@ -213,7 +213,7 @@
           "title": "Sprawdzian: jak badamy świat",
           "summary": "Sprawdzian umiejętności badawczych z działu 1.",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.1",
@@ -240,7 +240,7 @@
           "title": "Tam i z powrotem: drgania, okres i częstotliwość",
           "summary": "Ruch drgający, okres i częstotliwość; obliczenia z f = 1/T.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
@@ -251,7 +251,7 @@
           "title": "Fala na sznurze: drganie, które wędruje",
           "summary": "Jak powstaje fala mechaniczna i co się w niej przemieszcza (a co nie).",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.1"
@@ -262,7 +262,7 @@
           "title": "Długość fali i jej prędkość",
           "summary": "Długość fali, prędkość, okres i częstotliwość – obliczenia dla fal na sznurze, na wodzie i dźwięku.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.p1.2",
@@ -274,7 +274,7 @@
           "title": "Dźwięk: drgania, które słyszymy",
           "summary": "Źródła dźwięku, zagęszczenia i rozrzedzenia powietrza, dźwięk potrzebuje ośrodka.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.1"
@@ -285,7 +285,7 @@
           "title": "Wysoki czy niski? Wysokość dźwięku",
           "summary": "Wysokość dźwięku a częstotliwość: struny, kamerton, butelki z wodą.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.3"
@@ -296,7 +296,7 @@
           "title": "Powtórka: drgania, fale i dźwięk",
           "summary": "Porządkujemy pojęcia i ćwiczymy obliczenia.",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.1",
@@ -320,7 +320,7 @@
           "title": "Dlaczego widzimy? Światło biegnie prosto",
           "summary": "Źródła światła, promień, widzenie dzięki światłu docierającemu do oka.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.4"
@@ -331,7 +331,7 @@
           "title": "Cień i półcień",
           "summary": "Cień i półcień za przeszkodą; gdzie jest źródło światła?",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.4"
@@ -342,7 +342,7 @@
           "title": "Odbicie światła: kąt padania i kąt odbicia",
           "summary": "Doświadczalne odkrycie prawa odbicia i jego zastosowania.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.5"
@@ -353,7 +353,7 @@
           "title": "Lustro czy kartka? Odbicie od powierzchni gładkiej i chropowatej",
           "summary": "Odbicie zwierciadlane i rozproszone; dlaczego kartka nie jest lustrem.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.6"
@@ -364,7 +364,7 @@
           "title": "Jak powstaje obraz w lustrze?",
           "summary": "Bieg promieni i obraz pozorny w zwierciadle płaskim.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.7",
@@ -376,7 +376,7 @@
           "title": "Camera obscura: pudełko, które rysuje światłem",
           "summary": "Budujemy kamerę otworkową i rysujemy bieg promieni.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.7",
@@ -388,7 +388,7 @@
           "title": "Złamana łyżeczka: załamanie światła",
           "summary": "Załamanie światła na granicy powietrza i wody – doświadczenia i jakościowe prawo załamania.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.p1.4"
@@ -399,7 +399,7 @@
           "title": "Powtórka: światło",
           "summary": "Porządkujemy wiadomości o świetle.",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.4",
@@ -414,7 +414,7 @@
           "title": "Sprawdzian: fale, dźwięk i światło",
           "summary": "Sprawdzian z działu 2.",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.1",

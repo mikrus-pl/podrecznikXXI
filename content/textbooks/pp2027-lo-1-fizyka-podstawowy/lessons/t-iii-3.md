@@ -1,0 +1,225 @@
+---
+title: "Ciepło właściwe i przemiany stanów skupienia"
+requirements: ["III.3", "III.4", "III.6"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz sens fizyczny ciepła właściwego i zastosujesz wzór Q = m · c · ΔT,'
+  - 'zastosujesz bilans cieplny (Q_oddane = Q_pobrane) do wyznaczania ciepła właściwego lub temperatury końcowej,'
+  - 'wyjaśnisz płaskie odcinki krzywej grzania i przemian fazowych na poziomie cząsteczkowym,'
+  - 'obliczysz ciepło topnienia i parowania oraz wyjaśnisz, dlaczego poparzenie parą wodną 100 °C jest groźniejsze niż wodą 100 °C.'
+keywords: [ciepło właściwe, bilans cieplny, kalorymetr, stany skupienia, krzywa grzania, ciepło topnienia, ciepło parowania]
+---
+
+## Gorący piasek i chłodne morze pod tym samym Słońcem
+
+Wyobraź sobie upalne lipcowe popołudnie na plaży. Przez całe przedpołudnie Słońce świeciło jednakowo mocno na pas piasku i na morską wodę dwa metry dalej. Kiedy jednak biegniesz boso po plaży, piasek aż parzy stopy – potrafi rozgrzać się powyżej $50\ ^\circ\text{C}$! Wskakujesz do wody i czujesz natychmiastową ulgę: morze ma przyjemne $20\ ^\circ\text{C}$. A późnym wieczorem role się odwracają – piasek staje się szybko chłodny, podczas gdy woda nadal długo trzyma ciepło.
+
+Dlaczego dwie substancje otrzymujące tę samą porcję promieniowania słonecznego zachowują się tak skrajnie odmiennie? Odpowiedzią jest jedna z najważniejszych właściwości materii: **ciepło właściwe**.
+
+## Ciepło właściwe – cieplna „pojemność” kilograma substancji
+
+Każda substancja inaczej reaguje na dopływ energii cieplnej. Żeby podnieść temperaturę $1\ \text{kg}$ piasku o $1\ ^\circ\text{C}$, wystarczy dostarczyć około $800\ \text{J}$. Tymczasem $1\ \text{kg}$ wody potrzebuje na taki sam skok temperatury aż **$4200\ \text{J}$** – ponad pięć razy więcej! Woda jest jak gigantyczny akumulator energii cieplnej: bardzo powoli się nagrzewa, ale też bardzo powoli oddaje zgromadzoną energię.
+
+```callout
+kind: definicja
+title: Ciepło właściwe
+text: |
+  **Ciepło właściwe** $c$ danej substancji określa, ile ciepła trzeba dostarczyć $1\ \text{kg}$ tej substancji, aby podnieść jej temperaturę o $1\ \text{K}$ (czyli o $1\ ^\circ\text{C}$):
+
+  $$Q = m \cdot c \cdot \Delta T \qquad \Longleftrightarrow \qquad c = \frac{Q}{m \cdot \Delta T}$$
+
+  Jednostką ciepła właściwego w układzie SI jest $\frac{\text{J}}{\text{kg}\cdot\text{K}}$ (równoważnie $\frac{\text{J}}{\text{kg}\cdot{^\circ\text{C}}}$).
+```
+
+Porównaj orientacyjne wartości ciepła właściwego popularnych substancji – zwróć uwagę, jak bardzo woda wybija się na szczyt tej tabeli:
+
+| Substancja | Ciepło właściwe $c\ \left[\frac{\text{J}}{\text{kg}\cdot\text{K}}\right]$ | Jak reaguje na ogrzewanie? |
+| --- | --- | --- |
+| **Woda (ciekła)** | **$4200$** | Nagrzewa się i stygnie wyjątkowo wolno |
+| Lód | $2100$ | Dwukrotnie mniejsze niż ciekłej wody |
+| Olej roślinny | ok. $2000$ | Nagrzewa się na patelni dwa razy szybciej niż woda |
+| Aluminium | $900$ | Lekki metal o dość dużym cieple właściwym |
+| Piasek, szkło | ok. $800$ | Szybko się nagrzewa w słońcu, szybko stygnie w nocy |
+| Żelazo, stal | $450$ | Nagrzewa się prawie $10$ razy szybciej niż woda |
+| Miedź | $385$ | Bardzo szybko zmienia temperaturę |
+| Ołów | $130$ | Wystarczy niewielka dawka ciepła do dużego wzrostu temperatury |
+
+Wyjątkowo duże ciepło właściwe wody ma kolosalne znaczenie dla życia na Ziemi:
+- **Łagodzi klimat**: morza i oceany pochłaniają w lecie ogromne ilości energii słonecznej, chłodząc wybrzeża, a zimą oddają ją powoli, chroniąc przed ekstremalnymi mrozami (dlatego nad Bałtykiem zimy są łagodniejsze niż na wschodzie kontynentu!).
+- **Stabilizuje temperaturę naszego ciała**: człowiek składa się w około $60\text{–}70\%$ z wody, więc trudniej doprowadzić do gwałtownego przegrzania lub wychłodzenia organizmu.
+- **Sprawdza się w technice**: woda (z dodatkiem płynu przeciw zamarzaniu) chłodzi silniki samochodowe i przenosi energię w domowych kaloryferach, bo każdy jej litr potrafi przetransportować dużo dżuli.
+
+## Bilans cieplny – jak zmierzyć ciepło właściwe w szkole?
+
+Jak wyznaczyć ciepło właściwe nieznanej metalowej kostki albo śruby? Wykorzystujemy dobrze izolowane naczynie – **kalorymetr** (w domowych warunkach świetnie zastępuje go kubek termiczny!).
+
+Rozgrzewamy metalową próbkę w gorącej wodzie do znanej temperatury $t_1$ (np. $90\ ^\circ\text{C}$) i szybko przekładamy do chłodnej wody w kalorymetrze o znanej masie $m_w$ i temperaturze $t_2$ (np. $20\ ^\circ\text{C}$). Gorący metal oddaje ciepło chłodnej wodzie, aż układ osiągnie wspólną temperaturę końcową $t_k$.
+
+Jeśli straty ciepła do otoczenia są pomijalnie małe, zasada zachowania energii daje nam równanie **bilansu cieplnego**:
+
+$$Q_{\text{oddane}} = Q_{\text{pobrane}}$$
+
+$$m_{\text{met}} \cdot c_{\text{met}} \cdot (t_1 - t_k) = m_w \cdot c_w \cdot (t_k - t_2)$$
+
+```callout
+kind: wskazowka
+title: Zawsze odejmuj niższą temperaturę od wyższej!
+text: 'W bilansie cieplnym obie wartości ciepła zapisujemy jako liczby dodatnie: dla ciała stygnącego bierzemy $\Delta T_{\text{odd}} = t_1 - t_k$, a dla ogrzewającego się $\Delta T_{\text{pob}} = t_k - t_2$. Dzięki temu unikniesz pomyłek ze znakami minus.'
+```
+
+**Przykład liczbowy**: Do $0{,}2\ \text{kg}$ wody o temperaturze $t_2 = 20\ ^\circ\text{C}$ wrzucono metalową śrubę o masie $m_{\text{met}} = 0{,}2\ \text{kg}$ rozgrzaną do $t_1 = 90\ ^\circ\text{C}$. Temperatura wyrównała się na $t_k = 26{,}8\ ^\circ\text{C}$. Sprawdźmy, z jakiego metalu zrobiono śrubę:
+
+- Ciepło pobrane przez wodę: $Q_{\text{pob}} = 0{,}2\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot (26{,}8 - 20)\ \text{K} = 840 \cdot 6{,}8 = 5712\ \text{J}$.
+- Tyle samo ciepła oddał metal, stygnąc o $90 - 26{,}8 = 63{,}2\ \text{K}$, więc:
+$$c_{\text{met}} = \frac{5712\ \text{J}}{0{,}2\ \text{kg} \cdot 63{,}2\ \text{K}} \approx 452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$$
+Spoglądamy do tabeli: wynik idealnie pasuje do **stali / żelaza** ($450\ \text{J/(kg}\cdot\text{K)}$)!
+
+## Przemiany stanów skupienia i zagadka „zastygłego” termometru
+
+Substancje nie tylko zmieniają temperaturę – mogą też zmieniać **stan skupienia** (fazę): stały, ciekły lub gazowy.
+
+| Przemiana | Zmiana stanu skupienia | Przepływ energii | Przykład z życia |
+| --- | --- | --- | --- |
+| **Topnienie** | Ciało stałe → ciecz | Pobiera ciepło | Topnienie kostki lodu w napoju |
+| **Krzepnięcie** | Ciecz → ciało stałe | Oddaje ciepło | Zamarzanie wody w zamrażarce |
+| **Parowanie / wrzenie** | Ciecz → gaz | Pobiera ciepło | Wysychanie prania, gotowanie wody w czajniku |
+| **Skraplanie** | Gaz → ciecz | Oddaje ciepło | Rosa na trawie, zaparowane lustro w łazience |
+| **Sublimacja** | Ciało stałe → gaz | Pobiera ciepło | „Dymiący” suchy lód ($\text{CO}_2$), wysychanie prania na mrozie |
+| **Resublimacja** | Gaz → ciało stałe | Oddaje ciepło | Szron na szybach i gałęziach zimą |
+
+Wyobraź sobie teraz proste, lecz zdumiewające doświadczenie. Wyjmujesz z zamrażarki skruszony lód o temperaturze $-10\ ^\circ\text{C}$, wkładasz do zlewki termometr i stawiasz wszystko na palniku o stałej mocy. Obserwujesz temperaturę minuta po minucie i rysujesz **krzywą grzania**:
+
+1. **Od $-10\ ^\circ\text{C}$ do $0\ ^\circ\text{C}$**: temperatura lodu rośnie. Cząsteczki w krysztale drgają coraz gwałtowniej.
+2. **Płaski odcinek w $0\ ^\circ\text{C}$ (topnienie)**: lód zaczyna topnieć, ale… **termometr nagle staje w miejscu!** Palnik cały czas dostarcza setki dżuli w każdej sekundzie, a mieszanina wody i lodu uparcie trzyma dokładnie $0\ ^\circ\text{C}$, dopóki nie zniknie ostatni kryształek lodu!
+3. **Od $0\ ^\circ\text{C}$ do $100\ ^\circ\text{C}$**: gdy cały lód jest już ciekłą wodą, temperatura znowu zaczyna równo rosnąć.
+4. **Drugi płaski odcinek w $100\ ^\circ\text{C}$ (wrzenie)**: woda zaczyna wrzeć (paruje całą objętością) i termometr **znów zastyga w miejscu** na $100\ ^\circ\text{C}$ aż do wyparowania całej cieczy!
+
+**Gdzie podziewa się energia dostarczana przez palnik na płaskich odcinkach wykresu?!**
+Pamiętasz z poprzedniej lekcji, że temperatura mierzy wyłącznie średnią **energię kinetyczną** cząsteczek? Podczas topnienia i wrzenia dostarczana energia **nie przyspiesza już cząsteczek**, lecz w całości zwiększa ich **energię potencjalną** – jest zużywana na **osłabianie i zrywanie wiązań między cząsteczkami** (przy topnieniu na rozbicie sztywnej sieci krystalicznej, a przy wrzeniu na całkowite oderwanie cząsteczek od siebie w gaz!).
+
+```callout
+kind: definicja
+title: Ciepło topnienia i ciepło parowania
+text: |
+  Ilość ciepła potrzebna do stopienia (w temperaturze topnienia) lub odparowania (w temperaturze wrzenia) substancji o masie $m$ wynosi:
+
+  $$Q = m \cdot L_t \qquad \text{oraz} \qquad Q = m \cdot L_p$$
+
+  Dla wody pod normalnym ciśnieniem:
+  - **ciepło topnienia lodu**: $L_t \approx 334\ 000\ \frac{\text{J}}{\text{kg}} = 334\ \text{kJ/kg}$,
+  - **ciepło parowania wody (w $100\ ^\circ\text{C}$)**: $L_p \approx 2\ 260\ 000\ \frac{\text{J}}{\text{kg}} = 2260\ \text{kJ/kg}$.
+
+  Podczas krzepnięcia i skraplania substancja **oddaje** otoczeniu dokładnie takie same ilości energii!
+```
+
+Spójrz na liczby dla $1\ \text{kg}$ wody – to robi ogromne wrażenie:
+- Stopienie $1\ \text{kg}$ lodu w $0\ ^\circ\text{C}$ wymaga $334\ \text{kJ}$.
+- Ogrzanie tego $1\ \text{kg}$ wody od $0\ ^\circ\text{C}$ aż do wrzenia ($100\ ^\circ\text{C}$) wymaga $420\ \text{kJ}$.
+- Ale zamiana tego samego $1\ \text{kg}$ wrzątku w parę wodną wymaga aż **$2260\ \text{kJ}$** – ponad pięć razy więcej niż całe podgrzewanie od lodu do wrzenia!
+
+```callout
+kind: uwaga
+title: Dlaczego poparzenie parą wodną 100 °C jest znacznie groźniejsze niż wodą 100 °C?
+text: 'Jeśli na dłoń wyleje się kropla wrzącej wody o temperaturze $100\ ^\circ\text{C}$, woda stygnie do temperatury skóry ($37\ ^\circ\text{C}$) i oddaje około $265\ \text{kJ}$ na każdy kilogram. Gdy jednak skóry dotknie **para wodna o temperaturze $100\ ^\circ\text{C}$**, to najpierw **skrapla się** w wodę $100\ ^\circ\text{C}$, uwalniając błyskawicznie potężne **ciepło skraplania** ($2260\ \text{kJ/kg}$!), a dopiero potem ta wrząca woda dodatkowo stygnie! Ta sama masa pary oddaje skórze prawie **dziesięć razy więcej energii** niż wrzątek w tej samej temperaturze!'
+```
+
+Ten sam mechanizm – tylko działający w naszą korzyść – ratuje nas w upał. Kiedy skóra jest wilgotna od potu, parująca woda pobiera z naszego ciała olbrzymie ciepło parowania i skutecznie nas chłodzi!
+
+## Zadania i ćwiczenia
+
+```order
+task: Uporządkuj etapy ogrzewania bryłki lodu na stałym palniku od najniższej do najwyższej energii wewnętrznej (krzywa grzania).
+items:
+  - 'Ogrzewanie lodu od $-15\ ^\circ\text{C}$ do $0\ ^\circ\text{C}$ – temperatura rośnie.'
+  - 'Topnienie lodu w $0\ ^\circ\text{C}$ – płaski odcinek wykresu, energia rozbija sieć krystaliczną.'
+  - 'Ogrzewanie ciekłej wody od $0\ ^\circ\text{C}$ do $100\ ^\circ\text{C}$ – temperatura znowu rośnie.'
+  - 'Wrzenie wody w $100\ ^\circ\text{C}$ – długi płaski odcinek, energia zrywa wiązania między cząsteczkami.'
+  - 'Ogrzewanie pary wodnej powyżej $100\ ^\circ\text{C}$ – temperatura rośnie dalej.'
+```
+
+```reveal
+title: 'Zadanie 1: Zagotowanie wody na herbatę'
+prompt: 'W czajniku elektrycznym o mocy $P = 2000\ \text{W}$ znajduje się $m = 1\ \text{kg}$ wody o temperaturze początkowej $t_1 = 20\ ^\circ\text{C}$ ($c_w = 4200\ \text{J/(kg}\cdot\text{K)}$). a) Ile ciepła trzeba dostarczyć wodzie, aby doprowadzić ją do wrzenia ($100\ ^\circ\text{C}$)? b) Ile czasu to zajmie, jeśli pominiemy straty ciepła do otoczenia?'
+hint: 'Oblicz $Q = m \cdot c_w \cdot \Delta T$, a następnie wyznacz czas z relacji $t = \frac{Q}{P}$.'
+answer: 'a) Przyrost temperatury: $\Delta T = 100 - 20 = 80\ \text{K}$. Potrzebne ciepło: $Q = 1\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot 80\ \text{K} = 336\ 000\ \text{J} = 336\ \text{kJ}$. b) Czas grzania: $t = \frac{336\ 000\ \text{J}}{2000\ \text{W}} = 168\ \text{s} = 2\ \text{min}\ 48\ \text{s}$. (W praktyce czajnik potrzebuje nieco ponad 3 minuty, bo nagrzewa też obudowę i traci część ciepła do powietrza).'
+```
+
+```reveal
+title: 'Zadanie 2: Bilans cieplny – mieszanie zimnej i gorącej wody'
+prompt: 'Do termosu wlano $0{,}3\ \text{kg}$ gorącej wody o temperaturze $80\ ^\circ\text{C}$ i dolano $0{,}2\ \text{kg}$ zimnej wody o temperaturze $20\ ^\circ\text{C}$. Zakładając brak strat ciepła, oblicz końcową temperaturę mieszaniny $t_k$.'
+hint: 'Zapisz bilans cieplny $m_1 c_w (t_1 - t_k) = m_2 c_w (t_k - t_2)$. Zauważ, że $c_w$ występuje po obu stronach i skraca się!'
+answer: 'Po skróceniu $c_w$ dostajemy: $0{,}3 \cdot (80 - t_k) = 0{,}2 \cdot (t_k - 20)$. Wymnażamy nawiasy: $24 - 0{,}3 t_k = 0{,}2 t_k - 4$. Przenosimy wyrazy z $t_k$ na jedną stronę: $28 = 0{,}5 t_k$, stąd **$t_k = 56\ ^\circ\text{C}$**. (Wynik jest bliżej $80\ ^\circ\text{C}$ niż $20\ ^\circ\text{C}$, bo gorącej wody było więcej – świetny test intuicji!).'
+```
+
+```reveal
+title: 'Zadanie 3: Ile energii pochłania topnienie lodu w napoju?'
+prompt: 'Oblicz całkowitą ilość ciepła potrzebną do stopienia $m = 0{,}5\ \text{kg}$ lodu o temperaturze $0\ ^\circ\text{C}$ ($L_t = 334\ \text{kJ/kg}$) i ogrzania powstałej z niego wody do $20\ ^\circ\text{C}$ ($c_w = 4{,}2\ \text{kJ/(kg}\cdot\text{K)}$).'
+hint: 'Zadanie składa się z dwóch etapów: $Q_1 = m \cdot L_t$ (topnienie bez zmiany temperatury) oraz $Q_2 = m \cdot c_w \cdot \Delta T$ (ogrzewanie wody).'
+answer: 'Etap 1 (topnienie): $Q_1 = 0{,}5\ \text{kg} \cdot 334\ \text{kJ/kg} = 167\ \text{kJ}$. Etap 2 (ogrzewanie wody o $20\ \text{K}$): $Q_2 = 0{,}5\ \text{kg} \cdot 4{,}2\ \text{kJ/(kg}\cdot\text{K)} \cdot 20\ \text{K} = 42\ \text{kJ}$. Razem: $Q = 167\ \text{kJ} + 42\ \text{kJ} = 209\ \text{kJ}$. Zauważ, że samo topnienie lodu pochłania aż czterokrotnie więcej ciepła niż późniejsze ogrzanie zimnej wody o $20\ ^\circ\text{C}$ – właśnie dlatego kostki lodu tak świetnie chłodzą napoje!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Dlaczego w słoneczny dzień piasek na plaży nagrzewa się do znacznie wyższej temperatury niż woda w morzu tuż obok?'
+    options:
+      - text: 'Piasek ma wielokrotnie mniejsze ciepło właściwe niż woda, więc ta sama dawka energii powoduje w nim dużo większy wzrost temperatury.'
+        correct: true
+      - text: 'Słońce świeci mocniej nad plażą niż nad wodą.'
+        feedback: 'Natężenie promieniowania słonecznego w obu miejscach oddalonych o kilka metrów jest takie samo.'
+      - text: 'Woda w ogóle nie pochłania energii słonecznej.'
+        feedback: 'Woda pochłania mnóstwo energii, ale ze względu na ogromne ciepło właściwe ($4200\ \text{J/(kg}\cdot\text{K)}$) jej temperatura rośnie powoli.'
+      - text: 'Piasek nie przewodzi ciepła, a woda jest metalem.'
+        feedback: 'Woda nie jest metalem; decydującym czynnikiem różnicy temperatur jest ciepło właściwe (oraz mieszanie wody w morzu).'
+  - question: 'Podczas topnienia kostek lodu w szklance na kuchence termometr pokazuje cały czas $0\ ^\circ\text{C}$, mimo że kuchenka nieprzerwanie dostarcza ciepło. Na co zużywana jest ta energia?'
+    options:
+      - text: 'Na osłabianie i rozrywanie wiązań między cząsteczkami w sieci krystalicznej lodu (wzrost energii potencjalnej cząsteczek).'
+        correct: true
+      - text: 'Energia znika w procesie topnienia.'
+        feedback: 'Energia nigdy nie znika – zmienia się w energię potencjalną oddziaływań międzycząsteczkowych.'
+      - text: 'Na szybkie przyspieszanie cząsteczek wody.'
+        feedback: 'Gdyby rosła średnia energia kinetyczna cząsteczek, termometr pokazałby wzrost temperatury!'
+      - text: 'Wyłącznie na ogrzanie powietrza wokół szklanki.'
+        feedback: 'Większość ciepła z kuchenki wnika do mieszaniny i powoduje topnienie lodu.'
+  - question: 'Do ogrzania $2\ \text{kg}$ pewnej cieczy o $10\ \text{K}$ potrzeba $40\ \text{kJ}$ ciepła. Ile wynosi ciepło właściwe tej cieczy?'
+    options:
+      - text: '$2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
+        correct: true
+      - text: '$2\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
+        feedback: 'Pamiętaj o zamianie kilodżuli na dżule: $40\ \text{kJ} = 40\ 000\ \text{J}$, stąd $c = \frac{40\ 000}{2 \cdot 10} = 2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
+      - text: '$800\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
+        feedback: 'Użyj wzoru $c = \frac{Q}{m \cdot \Delta T} = \frac{40\ 000\ \text{J}}{2\ \text{kg} \cdot 10\ \text{K}} = 2000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$.'
+      - text: '$4000\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$'
+        feedback: 'Nie zapomnij podzielić przez masę $m = 2\ \text{kg}$.'
+  - question: 'Które przemiany stanów skupienia wymagają **dostarczenia** (pobrania) ciepła z otoczenia?'
+    options:
+      - text: 'Topnienie, parowanie i sublimacja.'
+        correct: true
+      - text: 'Krzepnięcie, skraplanie i resublimacja.'
+        feedback: 'Te trzy przemiany wiążą cząsteczki ściślej, więc **oddają** ciepło do otoczenia.'
+      - text: 'Topnienie, skraplanie i krzepnięcie.'
+        feedback: 'Podczas skraplania i krzepnięcia substancja oddaje ciepło.'
+      - text: 'Wyłącznie wrzenie.'
+        feedback: 'Zarówno topnienie, parowanie (w tym wrzenie), jak i sublimacja pobierają energię na osłabianie wiązań.'
+  - question: 'Dlaczego strumień pary wodnej o temperaturze $100\ ^\circ\text{C}$ powoduje znacznie cięższe oparzenia niż taka sama masa wrzącej wody o temperaturze $100\ ^\circ\text{C}$?'
+    options:
+      - text: 'Ponieważ para najpierw skrapla się na skórze, oddając ogromne ciepło skraplania ($2260\ \text{kJ/kg}$), a dopiero potem powstała wrząca woda dodatkowo stygnie.'
+        correct: true
+      - text: 'Ponieważ para wodna ma zawsze temperaturę powyżej $200\ ^\circ\text{C}$.'
+        feedback: 'W pytaniu wyraźnie porównujemy parę i wodę o dokładnie tej samej temperaturze $100\ ^\circ\text{C}$.'
+      - text: 'Ponieważ para wodna jest znacznie gęstsza niż ciekła woda.'
+        feedback: 'Para wodna ma tysiące razy mniejszą gęstość niż woda ciekła – decyduje ciepło przemiany fazowej (skraplania).'
+      - text: 'Ponieważ woda o $100\ ^\circ\text{C}$ nie oddaje skórze żadnego ciepła.'
+        feedback: 'Wrzątek oczywiście mocno parzy, ale para o tej samej masie i temperaturze oddaje skórze wielokrotnie więcej energii.'
+```
+
+## Podsumowanie
+
+- **Ciepło właściwe** $c$ określa, ile energii trzeba dostarczyć $1\ \text{kg}$ substancji, aby podnieść jej temperaturę o $1\ \text{K}$: $Q = m \cdot c \cdot \Delta T$.
+- Ogromne ciepło właściwe wody ($4200\ \text{J/(kg}\cdot\text{K)}$) łagodzi klimat nad morzami, chroni organizm przed nagłymi skokami temperatury i czyni wodę świetnym nośnikiem ciepła.
+- W izolowanym układzie (kalorymetrze) obowiązuje **bilans cieplny**: $Q_{\text{oddane}} = Q_{\text{pobrane}}$.
+- Podczas topnienia i wrzenia temperatura **stoi w miejscu** (płaskie odcinki krzywej grzania), ponieważ dostarczana energia służy do zrywania wiązań między cząsteczkami ($Q = m \cdot L_t$ oraz $Q = m \cdot L_p$).
+- **Ciepło parowania wody** ($2260\ \text{kJ/kg}$) jest ogromne – dlatego parujący pot skutecznie chłodzi organizm, a skraplająca się para wodna o $100\ ^\circ\text{C}$ wyjątkowo silnie parzy.
