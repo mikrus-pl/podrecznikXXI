@@ -19,6 +19,56 @@ W starożytnej Grecji wielu mądrych filozofów sądziło, że z ludzkich oczu w
 
 Prosty test w ciemnym pokoju natychmiast obala ten mit! Gdyby oczy naprawdę wysyłały własne światło, w ciemnej piwnicy widziałoby się równie dobrze jak w słoneczne południe. Tymczasem nic nie widać, dopóki nie zapalisz choćby maleńkiej lampki.
 
+```scene
+model: fizyka/swiatlo-i-widzenie
+title: Lampa, książka i oko
+caption: 'Widok z boku, w ciemnym pokoju. Przejdź kroki, a potem przeciągaj oko, książkę i czarną zasłonę. Żółte linie to promienie światła: strzałki biegną zawsze od lampy albo od książki w stronę oka.'
+height: 460
+params: { tryb: pokoj }
+controls:
+  - { id: lampa, label: Lampa włączona, type: toggle, value: true }
+  - { id: oko, label: Wysokość oka, type: slider, min: 0, max: 100, step: 1, value: 45 }
+  - { id: ksiazka, label: Położenie książki na stole, type: slider, min: 0, max: 100, step: 1, value: 50 }
+  - { id: zaslona, label: Czarna zasłona, type: toggle, value: true }
+  - { id: zaslonaY, label: Wysokość zasłony, type: slider, min: 0, max: 100, step: 1, value: 0 }
+  - { id: promienie, label: Wszystkie promienie z lampy, type: toggle, value: true }
+steps:
+  - title: Ciemny pokój
+    text: Lampa jest zgaszona. Oko jest otwarte i zupełnie sprawne, a jednak **nic nie widzi**. Do oka nie dociera żadne światło.
+    state: { lampa: false, zaslona: false, ksiazkaNaStole: true, oko: 45, ksiazka: 50, promienie: true }
+  - title: Zapalamy lampę
+    text: Zdejmujemy na chwilę książkę ze stołu i zapalamy lampę. Z lampy światło biegnie **we wszystkie strony**, po liniach prostych. Jeden z promieni trafia prosto do oka – dlatego widzisz świecącą lampę.
+    state: { lampa: true, zaslona: false, ksiazkaNaStole: false }
+  - title: Książka sama nie świeci
+    text: Kładziemy książkę z powrotem. Światło z lampy pada na okładkę i **odbija się** od niej we wszystkie strony. Jeden z odbitych promieni trafia do oka – teraz widzisz też książkę.
+    state: { lampa: true, zaslona: false, ksiazkaNaStole: true, promienie: false }
+  - title: Zasłona przed książką
+    text: Czarna zasłona stoi na drodze od książki do oka. Światło nie umie jej ominąć, więc oko **nie widzi książki**. Lampę nadal widzi, bo droga od lampy do oka jest wolna.
+    state: { zaslona: true, zaslonaY: 10, promienie: false }
+  - title: Zasłona przed lampą
+    text: Podnosimy zasłonę. Teraz zasłania lampę, a droga od książki do oka jest wolna. Oko widzi książkę, chociaż nie widzi samej lampy – książka wciąż jest przez nią oświetlona.
+    state: { zaslona: true, zaslonaY: 55 }
+  - title: Twoja kolej
+    text: Przeciągnij oko nisko, pod blat stołu. Co widzi? Potem przesuń zasłonę albo książkę i sprawdź, kiedy oko widzi lampę, a kiedy książkę.
+    state: { zaslona: true, zaslonaY: 0, promienie: true }
+parts:
+  - id: lampa
+    name: Lampa – źródło światła
+    text: Wytwarza i wysyła **własne** światło we wszystkie strony. Gdy ją zgasisz, w pokoju nic nie widać.
+  - id: ksiazka
+    name: Książka – ciało oświetlone
+    text: Sama nie świeci. Widzisz ją tylko wtedy, gdy pada na nią światło z lampy i **odbite** od niej trafia do oka. Przeciągnij ją wzdłuż stołu.
+  - id: oko
+    name: Oko – odbiornik
+    text: Oko niczego nie wysyła, tylko **odbiera** światło. Źrenica zmienia kolor, gdy dociera do niej światło. Przeciągnij oko w górę albo w dół.
+  - id: zaslona
+    name: Czarna zasłona
+    text: Nieprzezroczysta przeszkoda zawieszona na nitce – przeciągnij ją w górę albo w dół. Zatrzymuje promienie, które w nią trafią – światło nie skręca, żeby ją ominąć.
+  - id: promien
+    name: Promienie, które docierają do oka
+    text: 'Grube żółte linie: od lampy do oka, od lampy do książki i od książki do oka. Żółta kropka pokazuje miejsce, w którym promień zatrzymał się na przeszkodzie.'
+```
+
 ```callout
 kind: zapamietaj
 title: Jak działa widzenie?
@@ -71,6 +121,49 @@ text: 'Samego światła przelatującego bokiem przez czyste powietrze nie widać
 
 Prostoliniowy bieg światła łatwo sprawdzić w klasycznym doświadczeniu z trzema kartonikami.
 
+```scene
+model: fizyka/swiatlo-i-widzenie
+title: Trzy tekturki z otworkiem
+caption: 'Widok z boku. Przejdź kroki, a potem przeciągnij środkową tekturkę w górę. Wiązka jest liczona z prostych linii: przechodzą tylko te promienie, które trafiają we wszystkie otworki.'
+height: 440
+params: { tryb: kartoniki }
+controls:
+  - { id: przesun, label: Przesunięcie środkowej tekturki, type: slider, min: 0, max: 3, step: 0.1, value: 0, unit: cm }
+  - { id: nitka, label: Napięta nitka, type: toggle, value: false }
+steps:
+  - title: Latarka i trzy tekturki
+    text: Latarka oświetla pierwszą tekturkę. Przez jej otworek przechodzi tylko **wąska wiązka** światła.
+    state: { przesun: 0, nitka: false }
+  - title: Otworki w jednej linii
+    text: Napięta nitka przechodzi przez wszystkie trzy otworki bez zginania się. Otworki leżą na **jednej prostej**.
+    state: { przesun: 0, nitka: true }
+  - title: Oko widzi latarkę
+    text: Wiązka przechodzi przez wszystkie trzy otworki i wpada do oka. Źrenica się rozjaśnia.
+    state: { przesun: 0, nitka: false }
+  - title: Przesuwamy środkową tekturkę
+    text: Środkowa tekturka jest przesunięta o **2 cm**. Wiązka uderza w nią obok otworka – widać tam jasną plamkę. Dalej światło nie biegnie i oko nic nie widzi.
+    state: { przesun: 2, nitka: false }
+  - title: Wystarczy 1 cm
+    text: Przy przesunięciu o 1 cm część wiązki jeszcze przejdzie przez środkowy otworek, ale trafi w trzecią tekturkę obok otworka. Światło nie skręci z powrotem do trzeciego otworka.
+    state: { przesun: 1, nitka: true }
+  - title: Twoja kolej
+    text: Przeciągaj środkową tekturkę i znajdź największe przesunięcie, przy którym oko jeszcze widzi światło.
+    state: { przesun: 0, nitka: false }
+parts:
+  - id: latarka
+    name: Latarka
+    text: Małe źródło światła. Jej światło biegnie po liniach prostych we wszystkie strony przed nią.
+  - id: kartonik
+    name: Środkowa tekturka
+    text: Przeciągnij ją w górę. Gdy otworek wyjdzie z linii prostej, wiązka zatrzymuje się na tekturce.
+  - id: wiazka
+    name: Wiązka światła
+    text: Jasny pas między skrajnymi promieniami. Za każdym otworkiem jest węższa, bo przechodzą tylko promienie, które trafiły w otworek.
+  - id: oko
+    name: Oko
+    text: Widzi latarkę tylko wtedy, gdy wiązka dotrze do niego **po linii prostej**.
+```
+
 ```steps
 title: Doświadczenie – trzy kartoniki z dziurką
 steps:
@@ -102,6 +195,41 @@ W codziennym języku mówimy o „promieniach Słońca”, mając na myśli jasn
 kind: definicja
 title: Promień świetlny i wiązka światła
 text: '**Promień świetlny** to nie jest fizyczna „nitka” ani kawałek sznurka – to **umowna linia ze strzałką**, którą rysujemy na schematach, żeby wskazać kierunek rozchodzenia się światła. W rzeczywistości zawsze mamy do czynienia z **wiązką światła**, czyli całym zbiorem wielu promieni biegnących obok siebie.'
+```
+
+```scene
+model: fizyka/swiatlo-i-widzenie
+title: Promień i trzy rodzaje wiązek
+caption: Wybierz rodzaj wiązki. Każda żółta linia ze strzałką to jeden promień – umowny znak kierunku, w którym biegnie światło.
+height: 420
+params: { tryb: wiazki }
+controls:
+  - id: wiazka
+    label: Wiązka
+    type: choice
+    options: [{ value: rozbiezna, label: rozbieżna }, { value: rownolegla, label: równoległa }, { value: zbiezna, label: zbieżna }]
+    value: rozbiezna
+  - { id: promien, label: Wyróżnij jeden promień, type: toggle, value: false }
+steps:
+  - title: Jeden promień
+    text: Wyróżniona linia ze strzałką to **promień świetlny**. To nie jest nitka ani smuga – to znak na rysunku, który pokazuje, dokąd biegnie światło.
+    state: { wiazka: rozbiezna, promien: true }
+  - title: Wiązka rozbieżna
+    text: Z małej żarówki promienie rozchodzą się na boki z jednego miejsca. Im dalej od żarówki, tym bardziej są od siebie oddalone.
+    state: { wiazka: rozbiezna, promien: false }
+  - title: Wiązka równoległa
+    text: Promienie biegną obok siebie w stałej odległości. Tak wygląda (prawie) wiązka lasera albo światło dalekiego Słońca.
+    state: { wiazka: rownolegla, promien: false }
+  - title: Wiązka zbieżna
+    text: Lupa skupia równoległe promienie Słońca w jednym punkcie. Za tym punktem promienie biegną dalej prosto i znów się rozchodzą.
+    state: { wiazka: zbiezna, promien: false }
+parts:
+  - id: zrodlo
+    name: Skąd biegnie światło
+    text: Żarówka daje wiązkę rozbieżną, laser i dalekie Słońce – prawie równoległą.
+  - id: wiazka
+    name: Wiązka światła
+    text: Zbiór wielu promieni biegnących obok siebie. Na rysunku pokazujemy tylko kilka z nich.
 ```
 
 W zależności od źródła i użytych przyrządów wiązka światła może mieć trzy kształty:

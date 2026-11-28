@@ -44,6 +44,52 @@ Zacznijmy od sprytnego pytania: **dlaczego na zwykłej białej ścianie przed ot
 
 Odpowiedź jest zaskakująco prosta! Z każdego punktu drzewa (z zielonej korony, brązowego pnia, z nieba nad nim) promienie biegną we wszystkie strony. Gdy okno jest szeroko otwarte, do **każdego** punktu ściany docierają naraz promienie ze wszystkich miejsc za oknem – zielone, brązowe i niebieskie mieszają się ze sobą i tworzą zwykłą jasną plamę.
 
+```scene
+model: fizyka/camera-obscura
+title: Bieg promieni przez otworek
+caption: 'Widok z boku i okienko z obrazem na matówce. Żółte promienie biegną od czubka płomienia, fioletowe – od podstawy świeczki. Przeciągnij świeczkę bliżej albo dalej od otworka.'
+height: 460
+params: { otworek: 1, otworki: 1 }
+controls:
+  - { id: odleglosc, label: Odległość świeczki od otworka, type: slider, min: 15, max: 50, step: 1, value: 40, unit: cm }
+  - { id: promienie, label: Promienie, type: toggle, value: true }
+steps:
+  - title: Pudełko z otworkiem
+    text: Świeczka stoi 40 cm przed pudełkiem. W przedniej ściance jest otworek o średnicy 1 mm, a z tyłu – półprzezroczysta **matówka**.
+    state: { odleglosc: 40, promienie: false, pokaz: oba }
+  - title: Z czubka płomienia
+    text: Z czubka płomienia przez otworek przechodzi tylko wąziutka wiązka. Biegnie prosto **w dół** i trafia w dolną część matówki.
+    state: { odleglosc: 40, promienie: true, pokaz: gora }
+  - title: Z podstawy świeczki
+    text: Z podstawy świeczki wiązka biegnie przez otworek prosto **w górę** i trafia w górną część matówki.
+    state: { promienie: true, pokaz: dol }
+  - title: Obraz odwrócony
+    text: Każdy punkt świeczki rysuje na matówce własną kropkę. Razem tworzą obraz **odwrócony** do góry nogami. Promienie naprawdę padają na matówkę, więc to obraz **rzeczywisty**.
+    state: { promienie: true, pokaz: oba }
+  - title: Świeczka bliżej
+    text: Świeczka stoi teraz 20 cm od otworka. Obraz ma 7,5 cm wysokości – dwa razy więcej niż przy 40 cm (3,75 cm).
+    state: { odleglosc: 20, promienie: true, pokaz: oba }
+  - title: Twoja kolej
+    text: Przeciągnij świeczkę i sprawdź, przy jakiej odległości obraz ma tyle samo centymetrów co świeczka (10 cm).
+    state: { odleglosc: 40, promienie: true, pokaz: oba }
+parts:
+  - id: swieczka
+    name: Świeczka (przedmiot)
+    text: Ma 10 cm od podstawy do czubka płomienia. Z każdego jej punktu światło biegnie we wszystkie strony. Przeciągnij ją.
+  - id: otworek
+    name: Otworek
+    text: Przepuszcza z każdego punktu świeczki tylko wąską wiązkę – „strażnik porządku”.
+  - id: promienie
+    name: Promienie
+    text: Biegną po liniach prostych i krzyżują się w otworku. Dlatego to, co było na górze, trafia na dół matówki.
+  - id: matowka
+    name: Matówka
+    text: Półprzezroczysty ekran z kalki. Na nim powstaje obraz.
+  - id: obraz
+    name: Obraz na matówce
+    text: 'Odwrócony i rzeczywisty. Wysokość obrazu = 10 cm · 15 cm (długość pudełka) : odległość świeczki.'
+```
+
 Malutki otworek w przedniej ściance pudełka działa jak surowy **strażnik porządku**:
 - z **góry** przedmiotu (na przykład z czubka płomienia świeczki) przez otworek przechodzi tylko wąziutka wiązka, która biegnie **prosto w dół** i uderza w **dolną** część matówki (tylnej ścianki pudełka),
 - ze **środka** płomienia promienie biegną prosto w środek matówki,
@@ -71,6 +117,55 @@ Porównajmy od razu oba urządzenia, które już znamy – zwierciadło płaskie
 ## Złoty kompromis: duży otworek czy malutki?
 
 Co się stanie, gdy w swojej camerze obscurze zaczniesz powiększać otworek – najpierw cienką igłą, potem gwoździem, a na koniec grubym ołówkiem?
+
+```scene
+model: fizyka/camera-obscura
+title: Mały czy duży otworek?
+caption: 'Zmieniaj średnicę otworka i liczbę otworków. Z każdego punktu płomienia na matówkę pada kółko światła wielkości „plamki” – im większy otworek, tym większe kółka i tym bardziej się nakładają. Jasność w okienku jest pokazana umownie.'
+height: 460
+params: { pokaz: oba }
+controls:
+  - { id: otworek, label: Średnica otworka, type: slider, min: 1, max: 20, step: 1, value: 1, unit: mm }
+  - id: otworki
+    label: Liczba otworków
+    type: choice
+    options: [{ value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }]
+    value: 1
+  - { id: odleglosc, label: Odległość świeczki, type: slider, min: 15, max: 50, step: 1, value: 40, unit: cm }
+  - { id: promienie, label: Promienie, type: toggle, value: true }
+steps:
+  - title: Ukłucie szpilką – 1 mm
+    text: Z jednego punktu płomienia na matówkę pada maleńka plamka (1,4 mm). Plamki nie nachodzą na siebie, więc obraz jest **ostry**. Ale przez taki otworek wpada mało światła – obraz jest **ciemny**.
+    state: { otworek: 1, otworki: 1, odleglosc: 40, promienie: true }
+  - title: Otworek 3 mm
+    text: Otworek ma 3 razy większą średnicę, ale 9 razy większe pole – wpada 9 razy więcej światła. Plamki mają już 4,1 mm i obraz jest lekko rozmyty.
+    state: { otworek: 3, otworki: 1, odleglosc: 40 }
+  - title: Otworek 1 cm
+    text: Wpada 100 razy więcej światła niż przez 1 mm, ale plamki mają prawie 14 mm. Plamki sąsiednich punktów płomienia nakładają się – obraz jest jasny i **rozmazany**.
+    state: { otworek: 10, otworki: 1, odleglosc: 40 }
+  - title: Otworek 2 cm
+    text: Plamki są prawie tak duże jak cały obraz. Zostaje jasna, rozmyta plama – trudno w niej rozpoznać świeczkę. Przy jeszcze większym otworze obraz znika zupełnie.
+    state: { otworek: 20, otworki: 1, odleglosc: 40 }
+  - title: Dwa otworki
+    text: Wracamy do 1 mm, ale nakłuwamy drugi otworek 2 cm obok pierwszego (na rysunku z boku oba wypadają w tym samym miejscu). Każdy otworek przepuszcza własne promienie i rysuje **własny** odwrócony obraz.
+    state: { otworek: 1, otworki: 2, odleglosc: 40 }
+  - title: Twoja kolej
+    text: Ustaw trzy otworki. Potem powiększaj otworek i znajdź średnicę, przy której obraz jest jeszcze w miarę ostry, a już wyraźnie jaśniejszy.
+    state: { otworek: 1, otworki: 3, odleglosc: 40 }
+parts:
+  - id: otworek
+    name: Otworek
+    text: Im większy, tym więcej światła wpada (tyle razy więcej, ile razy większe jest jego pole), ale tym większe plamki na matówce.
+  - id: promienie
+    name: Wiązka z jednego punktu
+    text: Promienie z czubka płomienia przechodzą przez cały otworek. Na matówce tworzą kółko światła – plamkę.
+  - id: obraz
+    name: Obraz na matówce
+    text: Złożony z plamek od wszystkich punktów świeczki. Małe plamki – ostry obraz, duże – rozmyty.
+  - id: swieczka
+    name: Świeczka
+    text: Przeciągnij ją bliżej albo dalej. Bliższa świeczka daje większy obraz.
+```
 
 Każdy pojedynczy punkt płomienia nie trafia wtedy w pojedynczą kropkę na matówce, lecz tworzy na niej **małe kółko światła** (dokładnie takiego kształtu jak otworek!).
 - Gdy otworek jest **bardzo mały** (ukłucie szpilką), kółka są maleńkie i nie nachodzą na siebie – obraz jest **bardzo ostry**, ale przez dziurkę wpada mało światła, więc obraz jest **ciemny**.

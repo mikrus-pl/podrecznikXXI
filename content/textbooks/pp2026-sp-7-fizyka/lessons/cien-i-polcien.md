@@ -23,6 +23,49 @@ Wyobraź sobie ciemny pokój, białą ścianę, nieprzezroczystą piłkę i bard
 
 Promienie wybiegają ze źródła we wszystkie strony po liniach prostych. Część z nich mija piłkę i oświetla ścianę, ale część uderza w piłkę i zostaje zatrzymana. Ponieważ światło nie potrafi skręcić za przeszkodę, za piłką tworzy się ciemny obszar.
 
+```scene
+model: fizyka/cien-i-polcien
+title: Lampka, piłka i ściana
+caption: 'Widok z góry. Lampka stoi 2 m od ściany, piłka ma średnicę 20 cm. Pasek nad ścianą pokazuje, ile światła dociera do każdego jej miejsca. Przeciągnij piłkę bliżej lampki albo bliżej ściany.'
+height: 460
+params: { tryb: cien, dwie: false, zrodlo: 0 }
+controls:
+  - { id: odleglosc, label: Odległość piłki od lampki, type: slider, min: 0.3, max: 1.9, step: 0.1, value: 1, unit: m }
+  - { id: promienie, label: Promienie skrajne, type: toggle, value: true }
+steps:
+  - title: Punktowe źródło
+    text: Mała lampka świeci we wszystkie strony. Za piłką na ścianie powstaje ciemny obszar z **ostrą** krawędzią.
+    state: { odleglosc: 1, promienie: false }
+  - title: Promienie skrajne
+    text: Dwa promienie ledwie muskają brzegi piłki. Między nimi nie dociera żadne światło – to **cień**. Ma on 40 cm, choć piłka ma tylko 20 cm.
+    state: { odleglosc: 1, promienie: true }
+  - title: Piłka bliżej lampki
+    text: Piłka stoi 0,4 m od lampki. Promienie skrajne rozchylają się pod dużym kątem i cień rośnie aż do 103 cm.
+    state: { odleglosc: 0.4, promienie: true }
+  - title: Piłka przy ścianie
+    text: Piłka prawie dotyka ściany. Cień ma 21 cm – niewiele więcej niż sama piłka.
+    state: { odleglosc: 1.9, promienie: true }
+  - title: Twoja kolej
+    text: Przeciągnij piłkę na 1,5 m od lampki, a potem na 1 m i 0,4 m. Ustaw te cienie od najmniejszego do największego.
+    state: { odleglosc: 1.5, promienie: true }
+parts:
+  - id: lampa
+    name: Źródło punktowe
+    text: Lampka tak mała w porównaniu z piłką i odległościami, że traktujemy ją jak punkt.
+  - id: pilka
+    name: Przeszkoda
+    text: Nieprzezroczysta piłka zatrzymuje promienie, które w nią trafią. Przeciągnij ją w górę albo w dół.
+  - id: promienie
+    name: Promienie skrajne
+    text: Promienie styczne do brzegów piłki. Wyznaczają, dokąd sięga cień.
+  - id: cien
+    name: Cień
+    text: Obszar za piłką, do którego nie dociera żaden promień z lampki. Na ścianie zaznaczony limonkową kreską.
+  - id: sciana
+    name: Ściana
+    text: Pasek nad ścianą pokazuje jej jasność – im jaśniejszy, tym więcej światła dociera w to miejsce.
+```
+
 ```callout
 kind: definicja
 title: Cień (cień całkowity)
@@ -38,6 +81,61 @@ Zauważ jeszcze jedną rzecz: gdy przesuniesz dłoń **bliżej latarki**, promie
 ## Dwie lampy i duże źródło: skąd bierze się półcień?
 
 Co się stanie, gdy obok pierwszej małej lampki zapalisz **drugą** – kilka centymetrów dalej? Prześledźmy to krok po kroku!
+
+```scene
+model: fizyka/cien-i-polcien
+title: Dwie lampki i duże źródło
+caption: 'Widok z góry. Lampki A i B stoją 30 cm od siebie. Włączaj je i wyłączaj, zmieniaj wielkość źródła i odległość piłki. Kliny za piłką to cienie rzucane przez poszczególne punkty źródła – tam, gdzie nakładają się wszystkie, jest cień.'
+height: 460
+params: { tryb: cien }
+controls:
+  - { id: dwie, label: Dwie lampki (A i B), type: toggle, value: true }
+  - { id: lampaA, label: Lampka A, type: toggle, value: true }
+  - { id: lampaB, label: Lampka B, type: toggle, value: true }
+  - { id: zrodlo, label: Wielkość źródła, type: slider, min: 0, max: 40, step: 2, value: 0, unit: cm }
+  - { id: odleglosc, label: Odległość piłki od lampek, type: slider, min: 0.3, max: 1.9, step: 0.1, value: 1, unit: m }
+  - { id: promienie, label: Promienie skrajne, type: toggle, value: true }
+steps:
+  - title: Świeci tylko lampka A
+    text: Lewa lampka A rzuca jeden ostry cień, przesunięty w prawo.
+    state: { dwie: true, lampaA: true, lampaB: false, zrodlo: 0, odleglosc: 1, promienie: true }
+  - title: Włączamy lampkę B
+    text: Prawa lampka B rzuca swój cień, przesunięty w lewo (jej promienie są przerywane). Oba cienie częściowo się nakładają.
+    state: { dwie: true, lampaA: true, lampaB: true, zrodlo: 0, odleglosc: 1 }
+  - title: Środek – cień
+    text: W środkowej strefie piłka zasłania **obie** lampki naraz. Nie dociera tam żaden promień – to cień. Ma tylko 10 cm.
+    focus: cien
+    state: { dwie: true, lampaA: true, lampaB: true }
+  - title: Boki – półcień
+    text: Po bokach piłka zasłania tylko jedną lampkę, a światło z drugiej dociera. Te szare pasy po 31 cm to **półcień**.
+    focus: polcien
+    state: { dwie: true, lampaA: true, lampaB: true }
+  - title: Jedno duże źródło
+    text: 'Zamiast dwóch lampek – jedna szeroka na 30 cm. Działa jak mnóstwo maleńkich lampek obok siebie: ich cienie przesuwają się po trochu, więc półcień jaśnieje płynnie, bez schodków.'
+    state: { dwie: false, zrodlo: 30, odleglosc: 1, promienie: true }
+  - title: Sam półcień
+    text: Źródło ma 40 cm, a piłka stoi 0,5 m od niego – daleko od ściany. Żadne miejsce ściany nie jest zasłonięte od całego źródła naraz. Cienia nie ma, jest tylko szeroki półcień.
+    state: { dwie: false, zrodlo: 40, odleglosc: 0.5, promienie: true }
+  - title: Twoja kolej
+    text: Włącz obie lampki i przewidź, co się stanie po wyłączeniu lampki B. Potem ją wyłącz i sprawdź.
+    state: { dwie: true, lampaA: true, lampaB: true, zrodlo: 0, odleglosc: 1, promienie: false }
+parts:
+  - id: lampa
+    name: Źródła światła
+    text: Dwie małe lampki A i B albo jedno duże źródło. Każdy punkt źródła rzuca za piłką własny cień.
+  - id: pilka
+    name: Piłka
+    text: Przeciągnij ją bliżej źródła albo bliżej ściany i patrz, jak zmienia się cień i półcień.
+  - id: cien
+    name: Cień
+    text: Tu piłka zasłania **całe** źródło (obie lampki). Na ścianie – limonkowa kreska.
+  - id: polcien
+    name: Półcień
+    text: Tu piłka zasłania tylko **część** źródła. Jest jaśniej niż w cieniu, ale ciemniej niż w pełnym świetle. Na ścianie – szara przerywana kreska.
+  - id: promienie
+    name: Promienie skrajne
+    text: Styczne do piłki, poprowadzone od skrajnych punktów każdego źródła. Linie ciągłe biegną od lampki A, przerywane – od lampki B.
+```
 
 ```steps
 title: Jak powstaje półcień?
@@ -92,6 +190,63 @@ Kieruj się trzema prostymi regułami detektywa:
 ## Kosmiczna gra cienia: zaćmienie Słońca i Księżyca
 
 Najbardziej spektakularny teatr cienia i półcienia rozgrywa się w kosmosie. Słońce jest ogromnym, rozciągłym źródłem światła, więc zarówno Ziemia, jak i Księżyc ciągną za sobą długi stożek **cienia całkowitego** otoczony szerokim pasem **półcienia**.
+
+```scene
+model: fizyka/cien-i-polcien
+title: Cień Księżyca i cień Ziemi
+caption: 'Widok z boku, bez zachowania skali: naprawdę Słońce jest dużo większe i dużo dalej. Wybierz zaćmienie i przesuwaj Księżyc. Okienko pokazuje, co widać wtedy z Ziemi.'
+height: 460
+params: { tryb: zacmienie }
+controls:
+  - id: zacmienie
+    label: Zaćmienie
+    type: choice
+    options: [{ value: slonca, label: Słońca }, { value: ksiezyca, label: Księżyca }]
+    value: slonca
+  - { id: ksiezyc, label: Położenie Księżyca, type: slider, min: -100, max: 100, step: 1, value: 0 }
+  - { id: promienie, label: Promienie skrajne, type: toggle, value: true }
+steps:
+  - title: Księżyc między Słońcem a Ziemią
+    text: Słońce to ogromne źródło rozciągłe. Księżyc ciągnie za sobą ciemny stożek **cienia** i szeroki pas **półcienia**.
+    state: { zacmienie: slonca, ksiezyc: 0, promienie: true }
+  - title: Wąski cień na Ziemi
+    text: Stożek cienia Księżyca ledwie sięga Ziemi. Kto stoi w tym wąskim pasie, widzi **całkowite zaćmienie Słońca** – Księżyc zakrywa całą tarczę.
+    state: { zacmienie: slonca, ksiezyc: 0 }
+  - title: W półcieniu
+    text: Księżyc przesunął się trochę. Obserwator jest teraz w półcieniu i widzi **częściowe zaćmienie** – Słońce jak nadgryzione jabłko.
+    state: { zacmienie: slonca, ksiezyc: 25 }
+  - title: Cień mija Ziemię
+    text: Gdy Księżyc nie stoi dokładnie na linii Słońce–Ziemia, jego cień i półcień mijają obserwatora. Zaćmienia nie ma.
+    state: { zacmienie: slonca, ksiezyc: 60 }
+  - title: Ziemia między Słońcem a Księżycem
+    text: Teraz to Ziemia rzuca cień. Jest dużo większa od Księżyca, więc jej cień jest szeroki i cały Księżyc mieści się w nim – to **całkowite zaćmienie Księżyca**.
+    state: { zacmienie: ksiezyca, ksiezyc: 0 }
+  - title: Częściowe zaćmienie Księżyca
+    text: Księżyc jest tylko częściowo w cieniu Ziemi. Na jego tarczę nachodzi ciemny łuk – to brzeg cienia Ziemi.
+    state: { zacmienie: ksiezyca, ksiezyc: 25 }
+  - title: Twoja kolej
+    text: Przesuwaj Księżyc suwakiem w obu zaćmieniach. Gdzie trzeba stać na Ziemi, żeby zobaczyć całkowite zaćmienie Słońca?
+    state: { zacmienie: slonca, ksiezyc: 0 }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Źródło rozciągłe – dlatego za Księżycem i za Ziemią powstaje i cień, i półcień.
+  - id: ksiezyc
+    name: Księżyc
+    text: Ciało oświetlone. W zaćmieniu Słońca jest przeszkodą, w zaćmieniu Księżyca – „ekranem”, na który pada cień Ziemi.
+  - id: ziemia
+    name: Ziemia
+    text: W zaćmieniu Słońca na jej powierzchnię pada cień Księżyca. W zaćmieniu Księżyca sama jest przeszkodą.
+  - id: cien
+    name: Cień
+    text: Stożek między stycznymi zewnętrznymi (linie ciągłe). Tu przeszkoda zasłania całą tarczę Słońca.
+  - id: polcien
+    name: Półcień
+    text: Obszar między liniami ciągłymi a przerywanymi. Tu przeszkoda zasłania tylko część tarczy Słońca.
+  - id: widok
+    name: Widok z Ziemi
+    text: Co widzi obserwator – limonkowa kropka na Ziemi (zaćmienie Słońca) albo każdy, kto patrzy w nocy na Księżyc (zaćmienie Księżyca).
+```
 
 - **Zaćmienie Słońca** następuje wtedy, gdy **Księżyc** znajdzie się dokładnie między Słońcem a Ziemią (podczas nowiu). Księżyc rzuca swój cień na powierzchnię Ziemi!
   - Osoby znajdujące się w wąskim pasie **cienia całkowitego** (ma on średnicę najwyżej ok. 270 km) widzą **całkowite zaćmienie Słońca** – w środku dnia robi się ciemno jak o zmierzchu i widać gwiazdy!
