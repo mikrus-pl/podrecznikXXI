@@ -25,6 +25,53 @@ Oto dane ze stacji meteorologicznej z pogodnego, słonecznego dnia w maju:
 |---|---|---|---|---|---|---|---|---|---|
 | temperatura $T$ [°C] | 11 | 9 | 8 | 14 | 20 | 23 | 21 | 16 | 12 |
 
+Te same liczby wyglądają tak na wykresie – kliknij punkty, żeby je odczytać.
+
+```scene
+model: fizyka/dane-z-wykresu
+title: Odczytaj dane z wykresu
+caption: 'Kliknij punkt – odczytasz wartość A. Kliknij drugi – odczytasz B, a scena policzy zmianę i tempo zmiany. Przełącznikiem zmienisz zestaw danych.'
+height: 440
+params: { dane: pogoda, start: 0, a: -1, b: -1 }
+controls:
+  - id: dane
+    label: Dane
+    type: choice
+    options: [{ value: pogoda, label: pogoda }, { value: klimat, label: klimat }, { value: sport, label: sport }]
+steps:
+  - title: Z tabeli na wykres
+    text: 'Każdy punkt to jedna kolumna tabeli: **godzina** na osi poziomej, **temperatura** na osi pionowej. Linia łączy kolejne pomiary.'
+    state: { dane: pogoda, start: 0, a: -1, b: -1 }
+  - title: Odczyt jednego punktu
+    text: 'Przerywane linie prowadzą od punktu do obu osi. O **6:00** było **8 °C** – najmniej w całej dobie, choć noc już minęła.'
+    state: { dane: pogoda, a: 2, b: -1 }
+  - title: Szczyt nie w południe
+    text: 'W południe (A) było 20 °C, ale najwyższy punkt (B) to dopiero **15:00** – **23 °C**.'
+    state: { dane: pogoda, a: 4, b: 5 }
+  - title: Dobowa rozpiętość
+    text: 'Porównaj najniższy i najwyższy punkt: od 6:00 do 15:00 temperatura wzrosła o **15 °C**. To dobowa rozpiętość (amplituda) temperatury.'
+    state: { dane: pogoda, a: 2, b: 5 }
+  - title: Tempo ocieplania
+    text: 'Od 6:00 do 12:00 przybyło 12 °C w 6 h, czyli średnio **2 °C na godzinę**. Tempo to zmiana podzielona przez czas.'
+    state: { dane: pogoda, a: 2, b: 4 }
+  - title: Twoja kolej
+    text: 'Przełącz dane na **klimat** albo **sport** i porównaj dwa dowolne punkty. Który odcinek sprintu był najszybszy?'
+    state: { a: -1, b: -1 }
+parts:
+  - id: wykres
+    name: Seria danych
+    text: 'Punkty (albo słupki) z tabeli. Kliknij jeden, a potem drugi, żeby je porównać.'
+  - id: os
+    name: Oś pionowa
+    text: 'Skala wartości. Zanim cokolwiek odczytasz, sprawdź jednostkę i to, **od jakiej liczby** zaczyna się oś.'
+  - id: odczyt
+    name: Odczyty A i B
+    text: 'Tu scena wypisuje odczytane wartości: A – pierwszy kliknięty punkt, B – drugi.'
+  - id: porownanie
+    name: Zmiana i tempo
+    text: 'Zmiana to różnica dwóch odczytów. Gdy na osi poziomej jest czas, scena dzieli zmianę przez upływ czasu – to **tempo zmiany**.'
+```
+
 Zatrzymaj się na chwilę przy tych liczbach – kryją dwa ciekawe zjawiska, o których rzadko myślimy:
 
 - **Najzimniej nie było o północy**, tylko dopiero o **6:00** ($8\ \text{°C}$), bo przez całą noc ziemia oddawała ciepło i przestała stygnąć dopiero po wschodzie Słońca.
@@ -101,6 +148,54 @@ answer: |
 ## Jak nie dać się nabrać na wykres? Pułapka uciętej osi
 
 Wykres potrafi wyjaśniać prawdę, ale może też bardzo łatwo wprowadzić w błąd – nawet gdy wszystkie wpisane liczby są prawdziwe! Najpopularniejszą sztuczką reklam i mediów jest **ucięta oś pionowa**.
+
+Zobacz tę sztuczkę na żywo – przesuwaj początek osi.
+
+```scene
+model: fizyka/dane-z-wykresu
+title: Pułapka uciętej osi
+caption: 'Suwak przesuwa początek osi pionowej. Liczby na wykresie są cały czas te same – zmienia się tylko rysunek.'
+height: 440
+params: { dane: baterie, start: 0, a: 0, b: 1 }
+controls:
+  - id: dane
+    label: Dane
+    type: choice
+    options: [{ value: baterie, label: baterie }, { value: klimat, label: klimat }, { value: sport, label: sport }]
+  - { id: start, label: Początek osi pionowej, type: slider, min: 0, max: 12, step: 0.1, value: 0 }
+steps:
+  - title: Oś od zera
+    text: 'Bateria A działa 10,0 h, bateria B – 10,4 h. Przy osi od zera słupki są **prawie równe** – i tak jest naprawdę: B działa tylko 1,04 raza dłużej.'
+    state: { dane: baterie, start: 0, a: 0, b: 1 }
+  - title: Oś od 9,8 h
+    text: 'Ten sam wykres z osią od **9,8 h**. Nad dół wykresu słupek A wystaje na 0,2 h, a B na 0,6 h – na rysunku B jest **3 razy wyższy**. Liczby się nie zmieniły.'
+    state: { dane: baterie, start: 9.8, a: 0, b: 1 }
+  - title: Oś od 10 h
+    text: 'Przy osi od 10 h słupek A **w ogóle znika**. Wygląda, jakby bateria A nie działała wcale.'
+    state: { dane: baterie, start: 10, a: 0, b: 1 }
+  - title: Klimat od zera
+    text: 'Średnia temperatura w Polsce na wykresie liniowym z osią od 0 °C. Wzrost o 1,9 °C w pół wieku wygląda na **niewielki** – linia jest prawie płaska.'
+    state: { dane: klimat, start: 0, a: 0, b: 5 }
+  - title: Klimat od 7 °C
+    text: 'Na wykresie liniowym ucięcie osi bywa przydatne – teraz widać trend. Ale czytaj liczby na osi: wzrost to wciąż te same **1,9 °C**.'
+    state: { dane: klimat, start: 7, a: 0, b: 5 }
+  - title: Twoja kolej
+    text: 'Przełącz na **sport** i przesuń początek osi na 6 m/s. Ile razy wyższy jest na rysunku słupek odcinka 40–60 m od słupka pierwszych 20 m? A ile razy naprawdę?'
+    state: { dane: sport, start: 0, a: 0, b: 2 }
+parts:
+  - id: os
+    name: Oś pionowa
+    text: 'Gdy oś nie zaczyna się od zera, scena rysuje na niej zygzak i podpisuje ją na różowo. Na wykresie słupkowym to sygnał: **uwaga, wysokości kłamią**.'
+  - id: wykres
+    name: Słupki albo linia
+    text: 'Dane z lekcji. Kliknij dwa słupki (A i B), żeby je porównać.'
+  - id: porownanie
+    name: Naprawdę i na rysunku
+    text: 'Scena porównuje dwie rzeczy: ile razy jedna liczba jest naprawdę większa od drugiej i ile razy wyższy jest jej słupek na rysunku.'
+  - id: odczyt
+    name: Odczyty A i B
+    text: 'Wartości odczytane z wykresu – te same bez względu na to, od czego zaczyna się oś.'
+```
 
 Wyobraź sobie reklamę dwóch baterii do latarki:
 

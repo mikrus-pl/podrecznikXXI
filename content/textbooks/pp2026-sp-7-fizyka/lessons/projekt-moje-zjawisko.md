@@ -63,6 +63,62 @@ steps:
 done: Mój plan projektu jest gotowy
 ```
 
+Zanim przejdziesz do kubka, zobacz cały tok – od pytania do wniosku – na wirtualnym zjawisku: strumieniu wody z dziurawej butelki.
+
+```scene
+model: fizyka/wyplyw-z-butelki
+title: 'Od pytania do wniosku: dziurawa butelka'
+caption: 'Przejdź kroki: obserwacja, pytanie, dwie hipotezy, dwa testy i wniosek z liczbami. Potem sprawdź własny pomysł suwakami i przyciskiem „Zmierz czas”.'
+height: 460
+params: { h: 20, d: 5, seria: '' }
+controls:
+  - { id: h, label: Wysokość słupa wody h, type: slider, min: 5, max: 20, step: 1, value: 20, unit: cm }
+  - { id: d, label: Średnica otworu d, type: slider, min: 2, max: 6, step: 0.1, value: 5, unit: mm }
+steps:
+  - title: Czysta obserwacja
+    text: 'Z małej dziurki przy dnie butelki tryska woda. Leci łukiem i spada na tackę ok. **30 cm** od butelki. Na razie tylko opisujemy, co widać.'
+    state: { h: 20, d: 5, seria: '' }
+  - title: Pytanie do klasy
+    text: 'Gdy wody ubywa, strumień spada coraz bliżej butelki. **Od czego zależy, jak daleko bije strumień?**'
+    state: { h: 10, d: 5, seria: '' }
+  - title: Dwie hipotezy
+    text: '**Hipoteza A:** strumień bije dalej z większej dziurki. **Hipoteza B:** bije dalej, gdy nad dziurką jest więcej wody. Plan testu: jeśli prawdziwa jest A, to po powiększeniu dziurki (przy tym samym słupie wody) strumień powinien spaść dalej.'
+    state: { h: 20, d: 3, seria: '' }
+  - title: Test hipotezy A
+    focus: tabela
+    text: 'Zmieniamy **tylko** średnicę otworu: 3, 4, 5 i 6 mm, słup wody zostaje 20 cm. Zasięg w tabeli prawie się nie zmienia (ok. 30 cm), za to 200 ml wypływa coraz szybciej. Hipoteza A nie przeszła testu.'
+    state: { h: 20, d: 6, seria: d }
+  - title: Test hipotezy B
+    focus: tabela
+    text: 'Teraz zmieniamy **tylko** wysokość słupa wody: 5, 10, 15 i 20 cm, otwór zostaje 5 mm. Zasięg rośnie od ok. 15 cm do ok. 30 cm. Hipoteza B przeszła test.'
+    state: { h: 20, d: 5, seria: h }
+  - title: Wniosek z liczbami
+    text: 'Zasięg strumienia zależy od wysokości słupa wody, a prawie nie zależy od średnicy otworu: przy 5 cm ok. 15 cm, przy 20 cm ok. 30 cm. Większa dziurka zmienia co innego – ile wody wypływa w każdej sekundzie.'
+    state: { h: 5, d: 5, seria: h }
+  - title: Twoja kolej
+    text: 'Wymyśl próbę kontrolną do pokazu z dwiema butelkami i sprawdź ją tutaj. Pamiętaj: zmieniaj jedną rzecz naraz – tabela ostrzeże Cię napisem **h i d naraz!**'
+    state: { h: 20, d: 5, seria: '' }
+parts:
+  - id: butelka
+    name: Butelka i słup wody
+    text: 'Wysokość słupa $h$ mierzymy od dziurki do powierzchni wody. W pomiarze dolewamy wodę do kreski, żeby $h$ się nie zmieniało.'
+  - id: otwor
+    name: Dziurka
+    text: 'Okrągły otwór o średnicy $d$. Większa dziurka przepuszcza więcej wody w każdej sekundzie, ale woda wylatuje z niej prawie tak samo szybko.'
+  - id: strumien
+    name: Strumień
+    text: 'Woda wylatuje poziomo i spada łukiem. Im szybciej wylatuje, tym dalej spada. W modelu prędkość zależy tylko od wysokości słupa wody (przy bardzo małej dziurce w rzeczywistości bije odrobinę bliżej).'
+  - id: linijka
+    name: Linijka
+    text: 'Na linijce odczytujemy zasięg $z$ – od ścianki butelki do miejsca, w które uderza strumień.'
+  - id: stoper
+    name: Stoper i kubek 200 ml
+    text: 'Drugi pomiar: ile sekund napełnia się kubek do kreski 200 ml. Ten czas już **zależy** od średnicy otworu.'
+  - id: tabela
+    name: Tabela wyników
+    text: 'Każdy pomiar to jeden wiersz. Kolumna „zmiana” pokazuje, co zmieniono względem wiersza wyżej – to szybki sposób, żeby sprawdzić uczciwość testu.'
+```
+
 ## Studium przypadku: „pocący się” kubek
 
 Zobacz, jak w praktyce zamienić prostą obserwację z kuchni w porywający pokaz naukowy.
