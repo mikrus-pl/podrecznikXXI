@@ -1,5 +1,114 @@
 [
   {
+    "id": "atom",
+    "term": "Atom",
+    "subjects": ["fizyka", "biologia"],
+    "forms": [
+      "atom",
+      "atomu",
+      "atomie",
+      "atomem",
+      "atomy",
+      "atomów",
+      "atomach",
+      "atomami"
+    ],
+    "short": "Najmniejsza „cegiełka” danego pierwiastka (np. wodoru, węgla, żelaza czy tlenu), z której zbudowana jest cała otaczająca nas materia.",
+    "deep": "Atom wcale nie jest pełną, twardą kuleczką. W samym środku ma niewyobrażalnie małe, ciężkie jądro (z protonów i neutronów), a wokół niego rozciąga się rozmyta chmura leciutkich elektronów. Gdyby powiększyć atom do rozmiarów stadionu piłkarskiego, jego jądro byłoby jak ziarnko grochu na środku murawy, a reszta to pusta przestrzeń wypełniona polami elektrycznymi.",
+    "example": "Dwa atomy wodoru połączone z jednym atomem tlenu tworzą jedną cząsteczkę wody (H₂O).",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-vi-3",
+    "lessonTitle": "Jądro atomowe, izotopy i promieniowanie jądrowe"
+  },
+  {
+    "id": "jadro-atomowe",
+    "term": "Jądro atomowe",
+    "subjects": ["fizyka"],
+    "forms": [
+      "jądro atomowe",
+      "jądra atomowego",
+      "jądrze atomowym",
+      "jądrem atomowym",
+      "jądra atomowe",
+      "jąder atomowych"
+    ],
+    "short": "Maleńki, niezwykle gęsty środek każdego atomu, złożony ze ściśle związanych ze sobą protonów (+) i neutronów (0).",
+    "deep": "Choć jądro zajmuje ułamek bilionowej części objętości atomu, skupia w sobie ponad 99,9% całej jego masy. To liczba protonów w jądrze decyduje o tym, z jakim pierwiastkiem mamy do czynienia – zmiana jądra oznacza zamianę jednego pierwiastka w inny.",
+    "example": "Jądro najprostszego atomu wodoru to pojedynczy proton, a jądro węgla ma w środku 6 protonów i zazwyczaj 6 neutronów.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-vi-3",
+    "lessonTitle": "Jądro atomowe, izotopy i promieniowanie jądrowe"
+  },
+  {
+    "id": "elektron",
+    "term": "Elektron",
+    "subjects": ["fizyka"],
+    "forms": [
+      "elektron",
+      "elektronu",
+      "elektronem",
+      "elektrony",
+      "elektronów",
+      "elektronach",
+      "elektronami"
+    ],
+    "short": "Jedna z najbardziej podstawowych cząstek budujących Wszechświat – maleńki, niezwykle lekki składnik każdego atomu, niosący ujemny ładunek elektryczny (−).",
+    "deep": "Elektron jest cząstką naprawdę elementarną – fizycy nie znają żadnych mniejszych części, z których byłby złożony. Jest prawie dwa tysiące razy lżejszy od protonu i nie krąży wokół jądra atomu jak twarda kulka po torze, lecz tworzy wokół niego niewyraźną, ujemnie naładowaną chmurę. To właśnie zewnętrzne elektrony łączą atomy w cząsteczki, odpowiadają za barwy przedmiotów, a nawet za to, że dłoń nie przenika przez blat stołu – bo chmury elektronów obu powierzchni wzajemnie się odpychają.",
+    "example": "Każdy atom wodoru ma 1 elektron, atom tlenu ma ich 8, a w jednej kropli wody jest ich więcej niż ziarenek piasku na wszystkich plażach Ziemi.",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#co-to-wlasciwie-znaczy-ze-czastka-ma-ladunek",
+    "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
+  },
+  {
+    "id": "elektrony-swobodne",
+    "term": "Elektrony swobodne",
+    "subjects": ["fizyka"],
+    "forms": [
+      "elektrony swobodne",
+      "elektronów swobodnych",
+      "elektronami swobodnymi",
+      "elektron swobodny",
+      "elektronu swobodnego"
+    ],
+    "short": "Zewnętrzne elektrony w metalach, które odłączyły się od pojedynczych atomów i mogą swobodnie przemieszczać się między wszystkimi atomami w całym kawałku metalu.",
+    "deep": "W plastiku czy szkle (izolatorach) elektrony są mocno przywiązane do swoich atomów. W metalach – takich jak miedź czy aluminium – najbardziej zewnętrzne elektrony stają się „wspólne” dla całego kawałka metalu i pędzą między atomami we wszystkie strony. Dopiero gdy podłączysz baterię, ta ruchliwa chmura zaczyna powoli przesuwać się w jedną stronę, tworząc prąd elektryczny.",
+    "example": "Miedziany przewód jest pełen elektronów swobodnych nawet wtedy, gdy leży w szufladzie i żaden prąd w nim nie płynie.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/co-plynie-w-przewodzie",
+    "lessonTitle": "Co płynie w przewodzie? Metal od środka"
+  },
+  {
+    "id": "proton",
+    "term": "Proton",
+    "subjects": ["fizyka"],
+    "forms": [
+      "proton",
+      "protonu",
+      "protonem",
+      "protony",
+      "protonów"
+    ],
+    "short": "Ciężka cząstka o dodatnim ładunku elektrycznym (+), siedząca w samym środku (jądrze) każdego atomu.",
+    "deep": "Proton jest niemal dwa tysiące razy cięższy od elektronu, ale ma dokładnie tak samo silny ładunek elektryczny – tylko przeciwnego znaku (+ zamiast −). Liczba protonów w jądrze działa jak „numer dowodu osobistego” pierwiastka: każdy atom z 1 protonem to wodór, z 6 protonami to węgiel, a z 79 protonami to złoto.",
+    "example": "W obojętnym atomie liczba protonów w jądrze jest dokładnie taka sama jak liczba elektronów wokół niego, więc ich ładunki znoszą się do zera.",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#co-to-wlasciwie-znaczy-ze-czastka-ma-ladunek",
+    "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
+  },
+  {
+    "id": "neutron",
+    "term": "Neutron",
+    "subjects": ["fizyka"],
+    "forms": [
+      "neutron",
+      "neutronu",
+      "neutronem",
+      "neutrony",
+      "neutronów",
+      "neutronami"
+    ],
+    "short": "Cząstka o masie niemal równej masie protonu, znajdująca się w jądrze atomu, która nie ma żadnego ładunku elektrycznego (jest elektrycznie obojętna).",
+    "deep": "Skoro dodatnie protony w jądrze atomu bardzo mocno się odpychają, dlaczego jądro się nie rozpada? Pomagają w tym właśnie neutrony: dokładają bardzo silnego przyciągania jądrowego, nie dokładając odpychania elektrycznego. Działają jak stabilizujący „klej” wewnątrz jądra.",
+    "example": "Węgiel-12 ma 6 protonów i 6 neutronów, a jego cięższy izotop węgiel-14 ma wciąż 6 protonów, ale aż 8 neutronów.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-vi-3",
+    "lessonTitle": "Jądro atomowe, izotopy i promieniowanie jądrowe"
+  },
+  {
     "id": "ladunek-elektryczny",
     "term": "Ładunek elektryczny",
     "subjects": ["fizyka"],
@@ -19,9 +128,9 @@
       "ładunkach",
       "ładunkami"
     ],
-    "short": "Pierwotna, wrodzona właściwość cząstek (podobnie jak masa), która decyduje o tym, czy i jak reagują one na oddziaływanie elektryczne. Występuje w dwóch przeciwstawnych odmianach nazywanych umownie dodatnią (+) i ujemną (−).",
-    "deep": "Ładunek nie jest żadną „substancją” ani namalowanym znakiem w środku elektronu – fizyka nie potrafi rozłożyć go na nic prostszego. Poznajemy go po zachowaniu: dwa ładunki przeciwnego znaku się przyciągają, dwa takiego samego znaku się odpychają, a połączone w parę (+1 i −1) znoszą swoje działanie na zewnątrz.",
-    "example": "Proton ma ładunek dodatni (+), elektron ma dokładnie taki sam co do wielkości ładunek ujemny (−), a neutron ma ładunek 0 i nie reaguje na pole elektryczne.",
+    "short": "Wrodzona cecha cząstek (podobnie jak masa), która decyduje o tym, czy i jak przyciągają się one lub odpychają elektrycznie. Występuje w dwóch przeciwstawnych odmianach: dodatniej (+) i ujemnej (−).",
+    "deep": "Ładunek nie jest żadną „substancją” ani namalowanym znakiem w środku cząstki – to elementarna właściwość, której fizyka nie potrafi rozłożyć na nic prostszego. Poznajemy ją po zachowaniu: przeciwne znaki przyciągają się, jednakowe odpychają się, a para (+1 i −1) znosi swoje działanie na zewnątrz, dzięki czemu zwykłe przedmioty wokół nas są elektrycznie obojętne.",
+    "example": "Proton ma ładunek dodatni (+), elektron dokładnie taki sam co do wielkości ładunek ujemny (−), a neutron ma ładunek 0 i nie reaguje na pole elektryczne.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#co-to-wlasciwie-znaczy-ze-czastka-ma-ladunek",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -36,8 +145,9 @@
       "ładunki próbne",
       "ładunków próbnych"
     ],
-    "short": "Bardzo mały ładunek dodatni, który stawiamy w wybranym punkcie przestrzeni, żeby sprawdzić, czy działa tam pole elektryczne, w którą stronę pcha i z jaką siłą.",
-    "deep": "Działa dokładnie jak termometr w pokoju: termometr nie wytwarza temperatury, tylko pozwala ją odczytać. Podobnie ładunek próbny nie tworzy badanego pola, lecz ujawnia je siłą, którą poczuje.",
+    "short": "Bardzo mały ładunek dodatni, który umieszczamy w wybranym punkcie przestrzeni, żeby sprawdzić, czy działa tam pole elektryczne, w którą stronę pcha i jak mocno.",
+    "deep": "Działa dokładnie jak termometr w pokoju: termometr nie wytwarza ciepła, tylko pozwala odczytać panującą w danym miejscu temperaturę. Ładunek próbny musi być malutki, żeby sam nie zaburzył badanego pola – jest po prostu naszym „czujnikiem siły” w wybranym punkcie przestrzeni.",
+    "example": "Gdy postawisz ładunek próbny blisko naelektryzowanej dodatnio kulki, pole odepchnie go prosto od niej – to pokazuje kierunek strzałki pola w tym punkcie.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -51,9 +161,9 @@
       "polu elektrycznym",
       "polem elektrycznym"
     ],
-    "short": "Realny, niewidzialny stan przestrzeni wokół ładunków elektrycznych: w każdym punkcie przestrzeni czeka konkretna „instrukcja siły” o określonym kierunku i wartości.",
-    "deep": "Jak pusta przestrzeń może mieć jakąś właściwość? Porównaj to z temperaturą w pokoju: w każdym miejscu pokoju panuje jakaś temperatura, nawet tam, gdzie nie wisi żaden termometr. Pole idzie krok dalej – istnieje także w próżni bez powietrza, potrafi magazynować energię i przenosić zmiany z prędkością światła.",
-    "example": "Gdy zbliżasz naelektryzowany balon do włosów, balon nie dotyka ich bezpośrednio – zmienia przestrzeń między sobą a włosami, a to pole w tej przestrzeni ciągnie włosy.",
+    "short": "Realny, niewidzialny stan przestrzeni wokół każdego ładunku elektrycznego: w każdym punkcie czeka konkretne „pchnięcie” o określonym kierunku i sile.",
+    "deep": "Jak pusta przestrzeń może mieć jakąś właściwość? Pomyśl o temperaturze w pokoju: w każdym punkcie pokoju jest jakaś temperatura, nawet tam, gdzie nie wisi żaden termometr. Pole elektryczne działa podobnie, ale jest jeszcze głębsze – istnieje także w całkowitej próżni bez powietrza, przechowuje energię i przekazuje zmiany od punktu do punktu z prędkością światła.",
+    "example": "Gdy zbliżasz naelektryzowany balon do włosów, balon nie dotyka ich bezpośrednio – zmienia przestrzeń wokół siebie, a to pole w tej przestrzeni przyciąga włosy.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#jak-pusta-przestrzen-moze-miec-jakas-wlasciwosc",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -67,8 +177,9 @@
       "polu magnetycznym",
       "polem magnetycznym"
     ],
-    "short": "Stan przestrzeni wytwarzany przez poruszające się ładunki elektryczne (na przykład prąd w przewodzie albo elektrony wewnątrz atomów magnesu), który działa siłą na magnesy i inne poruszające się ładunki.",
-    "deep": "Pole magnetyczne nie jest osobną substancją obok pola elektrycznego – to druga strona tego samego pola elektromagnetycznego, która ujawnia się wtedy, gdy ładunki są w ruchu.",
+    "short": "Stan przestrzeni wytwarzany przez poruszające się ładunki elektryczne (np. prąd w przewodzie lub elektrony wewnątrz atomów magnesu), który działa na magnesy i inne ładunki w ruchu.",
+    "deep": "Pole magnetyczne nie jest osobnym bytem obok pola elektrycznego – to drugie oblicze tego samego pola elektromagnetycznego, które ujawnia się wtedy, gdy ładunki zaczynają się poruszać. Zwykły magnes na lodówce działa dlatego, że miliony elektronów w jego atomach ustawiły swój mikroskopijny magnetyzm w jedną wspólną stronę.",
+    "example": "Igła kompasu ustawia się na północ, bo wyczuwa pole magnetyczne wytwarzane głęboko we wnętrzu Ziemi.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/magnes-kompas-prad",
     "lessonTitle": "Magnes, kompas i prąd: pole magnetyczne"
   },
@@ -82,8 +193,8 @@
       "polu elektromagnetycznym",
       "polem elektromagnetycznym"
     ],
-    "short": "Jedno wspólne pole fizyczne wypełniające całą przestrzeń, które ma dwa ściśle sprzężone oblicza: elektryczne i magnetyczne.",
-    "deep": "Gdy ładunek stoi, widzisz wokół niego część elektryczną. Gdy ruszy, pojawia się część magnetyczna. Gdy drga, oba składniki napędzają się nawzajem i biegną w świat jako fala – czyli między innymi światło.",
+    "short": "Jedno wspólne pole fizyczne wypełniające cały Wszechświat, mające dwie ściśle ze sobą powiązane strony: elektryczną i magnetyczną.",
+    "deep": "To nie są dwa oddzielne pola, tylko jedna całość oglądana w różnych sytuacjach. Gdy ładunek stoi nieruchomo, widzisz jego oblicze elektryczne. Gdy się porusza, dochodzi oblicze magnetyczne. A gdy zaczyna drgać, obie strony napędzają się nawzajem i odrywają w przestrzeń jako fala – czyli światło, fale radiowe albo promieniowanie X.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/pole-elektromagnetyczne",
     "lessonTitle": "Dwa pola czy jedno? Pole elektromagnetyczne"
   },
@@ -98,8 +209,8 @@
       "linie pola elektrycznego",
       "linie pola magnetycznego"
     ],
-    "short": "Umowny rysunek, dzięki któremu możemy „zobaczyć” niewidzialne pole: kierunek linii pokazuje kierunek działania pola, a gęstość linii pokazuje, gdzie pole jest silniejsze.",
-    "deep": "W samej przestrzeni nie ma żadnych nitek ani sznurków – linie pola są jak poziomice na mapie gór: pomagają oczom odczytać coś, co wypełnia przestrzeń w sposób ciągły.",
+    "short": "Umowny rysunek strzałek i krzywych, dzięki któremu możemy „zobaczyć” niewidzialne pole: kierunek linii wskazuje kierunek pchnięcia, a ich gęstość pokazuje, gdzie pole jest silniejsze.",
+    "deep": "W prawdziwej przestrzeni nie ma żadnych nitek, drutów ani przerw między liniami – pole wypełnia przestrzeń w sposób ciągły w każdym punkcie. Linie pola działają dokładnie tak jak poziomice na mapie gór: na samym stoku góry nie ma brązowych kresek, ale na mapie pozwalają od razu odczytać ukształtowanie terenu.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -113,8 +224,8 @@
       "polu",
       "polem"
     ],
-    "short": "Fizyczny stan samej przestrzeni, w którym każdemu punktowi przypisana jest konkretna wielkość (np. kierunek i natężenie pchnięcia), istniejący nawet tam, gdzie w danej chwili nie ma żadnego ciała ani powietrza.",
-    "deep": "To jedno z najgłębszych pojęć w fizyce: zamiast magicznego „działania na odległość przez nic”, przyroda używa przestrzeni jako realnego medium, które gromadzi energię i przekazuje zmiany od punktu do punktu z prędkością światła.",
+    "short": "Fizyczny stan samej przestrzeni, w którym każdemu jej punktowi przypisana jest konkretna wielkość (np. kierunek i siła pchnięcia), istniejący także w całkowitej próżni.",
+    "deep": "Zamiast tajemniczego „działania przez pustkę na odległość”, przyroda traktuje samą przestrzeń jak realny uczestnik zjawisk. Źródło zmienia pole tuż obok siebie, ta zmiana przekazuje się sąsiedniemu punktowi i tak dalej – z prędkością światła – aż dotrze do drugiego obiektu i wywrze na niego siłę.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#jak-pusta-przestrzen-moze-miec-jakas-wlasciwosc",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -127,30 +238,231 @@
       "siły elektrycznej",
       "siłą elektryczną",
       "siłę elektryczną",
+      "siła wypadkowa",
+      "siły wypadkowej",
+      "siłą wypadkową",
+      "siłę wypadkową",
       "siła",
       "siły",
       "siłą",
       "siłę"
     ],
-    "short": "Miara tego, jak mocno i w którą stronę jedno ciało (albo pole) popycha lub ciągnie inne ciało, próbując zmienić jego ruch albo kształt.",
-    "deep": "Siła nie jest rzeczą, którą ciało „ma w kieszeni” – siła pojawia się wyłącznie jako oddziaływanie między dwoma obiektami (albo między polem a ciałem). Ma zawsze wartość (jak mocno) i kierunek ze zwrotem (w którą stronę).",
-    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole",
-    "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
+    "short": "Miara wzajemnego popychania lub ciągnięcia dwóch ciał (albo pola i ciała), które próbuje zmienić prędkość, kierunek ruchu albo kształt ciała. Mierzymy ją w niutonach (N).",
+    "deep": "Siła nie jest zapasem, który obiekt „nosi w środku” – istnieje wyłącznie wtedy, gdy dwa obiekty na siebie oddziałują. Zawsze trzeba wiedzieć o niej nie tylko „jak mocno” (wartość w niutonach), ale też „w którą stronę” (kierunek i zwrot), bo dwa jednakowe pchnięcia w przeciwne strony znoszą się do zera.",
+    "example": "Ziemia przyciąga jabłko o masie 100 g siłą około 1 niutona (1 N) skierowaną pionowo w dół.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-1",
+    "lessonTitle": "Siły wokół nas: ciężkość, tarcie, opór, nacisk, wypór i siły bez dotyku"
+  },
+  {
+    "id": "masa",
+    "term": "Masa",
+    "subjects": ["fizyka"],
+    "forms": [
+      "masa ciała",
+      "masy ciała",
+      "masę ciała",
+      "masa",
+      "masy",
+      "masę",
+      "masą"
+    ],
+    "short": "Cecha samego ciała mówiąca, ile materii w nim się znajduje oraz jak opornie reaguje ono na próby rozpędzenia lub zatrzymania. Mierzymy ją w kilogramach (kg).",
+    "deep": "Masa należy do samego przedmiotu i nie zależy od tego, gdzie go zabierzesz: plecak o masie 5 kg na Ziemi ma dokładnie tę samą masę 5 kg na Księżycu i w otwartym kosmosie. Choć w kosmosie nic nie waży, wciąż trudno go rozpędzić i trudno zatrzymać – właśnie dlatego, że nadal ma swoją masę.",
+    "example": "Łatwiej popchnąć pusty wózek sklepowy niż pełny zakupów, bo pełny ma znacznie większą masę.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-4",
+    "lessonTitle": "Masa a ciężar: ile ważysz na Ziemi i na Księżycu?"
+  },
+  {
+    "id": "ciezar",
+    "term": "Ciężar (siła ciężkości)",
+    "subjects": ["fizyka"],
+    "forms": [
+      "siła ciężkości",
+      "siły ciężkości",
+      "siłą ciężkości",
+      "siłę ciężkości",
+      "ciężar",
+      "ciężaru",
+      "ciężarem"
+    ],
+    "short": "Siła, z jaką planeta (na przykład Ziemia) przyciąga ciało do siebie. Wyrażamy ją w niutonach (N), a nie w kilogramach.",
+    "deep": "W sklepie mówimy potocznie „waży 2 kilogramy”, ale fizyka rozdziela dwie zupełnie różne rzeczy. Masa (2 kg) to ilość materii i jest wszędzie taka sama. Ciężar to siła przyciągania grawitacyjnego (na Ziemi ok. 20 N) – dlatego na Księżycu, który przyciąga 6 razy słabiej, ten sam obiekt ma wciąż masę 2 kg, ale jego ciężar spada do zaledwie ok. 3,3 N.",
+    "example": "Osoba o masie 60 kg ma na Ziemi ciężar około 600 N, a na Księżycu tylko około 100 N.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-4",
+    "lessonTitle": "Masa a ciężar: ile ważysz na Ziemi i na Księżycu?"
+  },
+  {
+    "id": "grawitacja",
+    "term": "Grawitacja",
+    "subjects": ["fizyka"],
+    "forms": [
+      "grawitacja",
+      "grawitacji",
+      "grawitację",
+      "grawitacją",
+      "siła grawitacji",
+      "siły grawitacji"
+    ],
+    "short": "Powszechne wzajemne przyciąganie wszystkich ciał mających masę – od jabłka i Ziemi po gwiazdy i całe galaktyki.",
+    "deep": "Grawitacja działa zawsze jak przyciąganie (nigdy nie odpycha) i sięga w nieskończoność, choć słabnie wraz z odległością. Dwa długopisy na ławce też się przyciągają, ale ich masy są tak maleńkie, że tej siły nie czuć – dopiero ogromne masy planet i gwiazd robią widoczną różnicę i utrzymują Księżyc na orbicie wokół Ziemi.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-5-p1-1",
+    "lessonTitle": "Działo Newtona: dlaczego planety i satelity nie spadają?"
+  },
+  {
+    "id": "bezwladnosc",
+    "term": "Bezwładność",
+    "subjects": ["fizyka"],
+    "forms": [
+      "bezwładność",
+      "bezwładności",
+      "bezwładnością"
+    ],
+    "short": "Naturalna skłonność każdego ciała do zachowania swojego obecnego stanu ruchu: co stoi, chce stać dalej; co się porusza, chce sunąć dalej prosto z tą samą prędkością.",
+    "deep": "Ciało nie potrzebuje żadnej tajemnej siły, żeby po prostu lecieć dalej – siła jest potrzebna dopiero wtedy, gdy chcesz coś zmienić: ruszyć z miejsca, przyspieszyć, zahamować albo skręcić. Im większą masę ma ciało, tym większą ma bezwładność (dlatego rozpędzony pociąg potrzebuje setek metrów, żeby stanąć).",
+    "example": "Gdy autobus ostro hamuje, pasażerowie lecą do przodu nie dlatego, że coś ich pchnęło – po prostu ich ciała próbują jechać dalej z dawną prędkością.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-5",
+    "lessonTitle": "Bezwładność i wzajemność: I i III zasada dynamiki Newtona"
+  },
+  {
+    "id": "predkosc",
+    "term": "Prędkość",
+    "subjects": ["fizyka"],
+    "forms": [
+      "prędkość",
+      "prędkości",
+      "prędkością"
+    ],
+    "short": "Informacja o tym, jak szybko i w którą stronę ciało zmienia swoje położenie – czyli jaką drogę pokonuje w jednostce czasu (np. w metrach na sekundę lub kilometrach na godzinę).",
+    "deep": "Prędkość 10 m/s znaczy po prostu: „w każdej sekundzie ciało przesuwa się o 10 metrów”. Pamiętaj też, że dla fizyka liczy się kierunek ruchu – nawet jeśli jedziesz po rondzie ze stałym wskazaniem licznika 30 km/h, Twoja prędkość ciągle się zmienia, bo bez przerwy zmieniasz kierunek jazdy.",
+    "example": "Rowerzysta jadący ze stałą prędkością 5 m/s (czyli 18 km/h) w ciągu 10 sekund przejedzie 50 metrów.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-6",
+    "lessonTitle": "Prędkość, droga, czas i przyspieszenie"
+  },
+  {
+    "id": "przyspieszenie",
+    "term": "Przyspieszenie",
+    "subjects": ["fizyka"],
+    "forms": [
+      "przyspieszenie",
+      "przyspieszenia",
+      "przyspieszeniem"
+    ],
+    "short": "Tempo zmiany prędkości – czyli o ile metrów na sekundę zmienia się prędkość ciała w ciągu każdej kolejnej sekundy ruchu.",
+    "deep": "Prędkość mówi, jak szybko zmienia się położenie, a przyspieszenie idzie o piętro wyżej: mówi, jak szybko zmienia się sama prędkość. Jednostka m/s² brzmi tajemniczo, ale oznacza po prostu „(metr na sekundę) na każdą sekundę”. Spadający kamień ma przyspieszenie ok. 10 m/s², co znaczy, że po 1 s leci 10 m/s, po 2 s już 20 m/s, a po 3 s aż 30 m/s.",
+    "example": "Rakieta startująca z wyrzutni i hamujący samochód mają duże przyspieszenie, a samolot lecący równo 800 km/h po prostej ma przyspieszenie równe zero.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-6",
+    "lessonTitle": "Prędkość, droga, czas i przyspieszenie"
+  },
+  {
+    "id": "cisnienie",
+    "term": "Ciśnienie",
+    "subjects": ["fizyka"],
+    "forms": [
+      "ciśnienie atmosferyczne",
+      "ciśnienia atmosferycznego",
+      "ciśnieniem atmosferycznym",
+      "ciśnienie",
+      "ciśnienia",
+      "ciśnieniem"
+    ],
+    "short": "Miara tego, jak mocno siła nacisku skupia się na danej powierzchni – równa sile nacisku podzielonej przez pole powierzchni (p = F / S). Jednostką jest paskal (Pa).",
+    "deep": "Ta sama siła może dać zupełnie inny skutek, zależnie od tego, na jak dużym kawałku powierzchni się rozłoży. Ten sam człowiek w zwykłych butach zapada się w głębokim śniegu, ale na szerokich nartach jedzie po wierzchu – bo jego ciężar rozkłada się na dużo większe pole, więc ciśnienie pod nartami jest kilkukrotnie mniejsze.",
+    "example": "Ostry nóż kroi łatwo nie dlatego, że naciskasz mocniej, lecz dlatego, że jego mikroskopijnie cienkie ostrze skupia całą siłę na maleńkiej powierzchni.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-p1-3",
+    "lessonTitle": "Ciśnienie: dlaczego narty nie zapadają się w śniegu?"
   },
   {
     "id": "energia",
     "term": "Energia",
     "subjects": ["fizyka", "biologia"],
     "forms": [
+      "energia kinetyczna",
+      "energii kinetycznej",
+      "energię kinetyczną",
+      "energia potencjalna",
+      "energii potencjalnej",
+      "energię potencjalną",
+      "energia wewnętrzna",
+      "energii wewnętrznej",
+      "energię wewnętrzną",
       "energia",
       "energii",
       "energię",
       "energią"
     ],
-    "short": "Zdolność układu do wywołania fizycznej zmiany – na przykład rozpędzenia ciała, ogrzania wody, rozbicia cząsteczki albo zaświecenia żarówki.",
-    "deep": "Energia nie jest świecącym płynem ani rodzajem materii. Najuczciwiej myśleć o niej jak o „walucie przyrody”: nie da się jej stworzyć z niczego ani zniszczyć, można ją tylko przelewać z jednej postaci w drugą (np. z pola elektrycznego w ruch elektronu, a z pokarmu w pracę mięśni).",
-    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/foton",
-    "lessonTitle": "Foton: światło w porcjach"
+    "short": "Wielkość opisująca zdolność układu do wywołania fizycznej lub biologicznej zmiany – na przykład rozpędzenia ciała, ogrzania wody, zaświecenia żarówki albo skurczu mięśnia. Mierzymy ją w dżulach (J).",
+    "deep": "Energia nie jest świecącym płynem, iskrą ani niewidzialnym proszkiem. Najuczciwiej myśleć o niej jak o „walucie księgowości przyrody”: nigdy nie powstaje z niczego i nigdy nie znika – jedynie zmienia formę (z ruchu w wysokość, z pokarmu w ciepło, z pola elektrycznego w światło). Kiedy mówimy, że coś „zużyło energię”, w rzeczywistości energia po prostu rozproszyła się w postaci ciepła do otoczenia.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-ii-1",
+    "lessonTitle": "Formy energii i zasada jej zachowania"
+  },
+  {
+    "id": "praca-mechaniczna",
+    "term": "Praca mechaniczna",
+    "subjects": ["fizyka"],
+    "forms": [
+      "praca mechaniczna",
+      "pracy mechanicznej",
+      "pracę mechaniczną",
+      "pracą mechaniczną"
+    ],
+    "short": "Sposób przekazywania energii ciału za pomocą siły, która rzeczywiście przesuwa to ciało na pewną drogę (W = F · s). Mierzymy ją w dżulach (J).",
+    "deep": "W fizyce słowo „praca” znaczy coś znacznie ściślejszego niż codzienne zmęczenie. Jeśli trzymasz w bezruchu ciężki plecak, Twoje mięśnie spalają mnóstwo energii i zamieniają ją w ciepło, ale praca mechaniczna nad plecakiem wynosi 0 J – bo plecak nigdzie się nie przesunął i nie zyskał ani wysokości, ani prędkości.",
+    "example": "Podniesienie torby o ciężarze 50 N na wysokość 1 m wymaga wykonania pracy mechanicznej 50 J – tyle samo energii potencjalnej zyskała torba.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-8",
+    "lessonTitle": "Praca mechaniczna: kiedy siła naprawdę wykonuje pracę?"
+  },
+  {
+    "id": "moc-fizyczna",
+    "term": "Moc",
+    "subjects": ["fizyka"],
+    "forms": [
+      "moc elektryczna",
+      "mocy elektrycznej",
+      "moc mechaniczna",
+      "mocy mechanicznej",
+      "moc",
+      "mocy",
+      "mocą"
+    ],
+    "short": "Tempo wykonywania pracy lub przekazywania energii – czyli ile dżuli energii zostaje przekazane w ciągu jednej sekundy (P = W / t). Jednostką jest wat (1 W = 1 J/s).",
+    "deep": "Moc odróżnia „ile energii zużyto” od „jak szybko ją zużyto”. Jeśli wejdziesz na trzecie piętro spacerem albo wbiegniesz sprintem, wykonasz dokładnie taką samą pracę przeciwko grawitacji – ale wbiegając, osiągasz kilkakrotnie większą moc, bo wykonujesz tę samą pracę w znacznie krótszym czasie.",
+    "example": "Czajnik o mocy 2000 W zamienia na ciepło 2000 dżuli energii elektrycznej w każdej pojedynczej sekundzie.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-p1-7",
+    "lessonTitle": "Moc: jak szybko płynie energia?"
+  },
+  {
+    "id": "temperatura",
+    "term": "Temperatura",
+    "subjects": ["fizyka", "biologia"],
+    "forms": [
+      "temperatura",
+      "temperatury",
+      "temperaturze",
+      "temperaturę",
+      "temperaturą"
+    ],
+    "short": "Miara tego, jak gwałtownie drgają lub pędzą pojedyncze cząsteczki substancji (ich średniej energii kinetycznej ruchu chaotycznego). Mierzymy ją w stopniach Celsjusza (°C) lub kelwinach (K).",
+    "deep": "Temperatura NIE mówi, ile łącznie energii mieści cały obiekt – mówi tylko o „średnim rozbieganiu” jednej jego cząsteczki. Kubek wrzątku (100 °C) ma dużo wyższą temperaturę niż wielkie jezioro o temperaturze 10 °C, ale jezioro ma miliardy razy więcej cząsteczek, więc kryje bez porównania większą łączną energię wewnętrzną.",
+    "example": "Gdy rozgrzewasz garnek wody, dostarczona energia sprawia, że cząsteczki H₂O zderzają się coraz szybciej – termometr pokazuje wtedy wzrost temperatury.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-iii-1",
+    "lessonTitle": "Energia wewnętrzna, ciepło i skale temperatur"
+  },
+  {
+    "id": "cieplo",
+    "term": "Ciepło",
+    "subjects": ["fizyka"],
+    "forms": [
+      "ciepło właściwe",
+      "ciepła właściwego",
+      "ciepło",
+      "ciepła",
+      "ciepłem"
+    ],
+    "short": "Porcja energii przekazywana między dwoma ciałami z powodu różnicy ich temperatur – zawsze samoistnie od ciała cieplejszego do chłodniejszego. Mierzymy ją w dżulach (J).",
+    "deep": "W fizyce żaden przedmiot „nie zawiera ciepła” – przedmiot ma energię wewnętrzną. Ciepło to dopiero „przelew” tej energii w drodze między gorętszym a chłodniejszym miejscem, trochę jak płatność przelewem między dwoma kontami bankowymi. Gdy temperatury się wyrównają, przepływ ciepła ustaje.",
+    "example": "Gdy trzymasz kubek gorącej herbaty, ciepło przepływa z kubka do Twoich chłodniejszych dłoni – dlatego czujesz przyjemne rozgrzanie.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-iii-1",
+    "lessonTitle": "Energia wewnętrzna, ciepło i skale temperatur"
   },
   {
     "id": "proznia",
@@ -162,46 +474,10 @@
       "próżnię",
       "próżnią"
     ],
-    "short": "Przestrzeń pozbawiona powietrza i wszelkiej materii (cząsteczek gazu, pyłu, cieczy).",
-    "deep": "Brak materii nie oznacza jednak braku fizyki: przez próżnię nie przejdzie dźwięk (bo nie ma cząsteczek, które mogłyby drgać), ale bez przeszkód istnieje w niej pole elektromagnetyczne i biegnie przez nią światło.",
+    "short": "Przestrzeń, z której usunięto powietrze i całą materię – nie ma w niej cząsteczek gazu, pyłu ani cieczy.",
+    "deep": "Brak materii wcale nie oznacza, że w próżni „nic się nie da zrobić”. Ponieważ brakuje cząsteczek, przez próżnię nie przejdzie dźwięk (dlatego w kosmosie panuje cisza) i nie działa w niej opór powietrza (piórko spada tak samo szybko jak młotek). Natomiast pole elektromagnetyczne i światło nie potrzebują żadnego ośrodka i pędzą przez próżnię bez najmniejszej przeszkody.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/skad-sie-bierze-swiatlo",
     "lessonTitle": "Potrząśnij ładunkiem: skąd się bierze światło"
-  },
-  {
-    "id": "elektron",
-    "term": "Elektron",
-    "subjects": ["fizyka"],
-    "forms": [
-      "elektrony swobodne",
-      "elektronów swobodnych",
-      "elektronami swobodnymi",
-      "elektron",
-      "elektronu",
-      "elektronem",
-      "elektrony",
-      "elektronów",
-      "elektronach",
-      "elektronami"
-    ],
-    "short": "Elementarna cząstka o ładunku ujemnym (−), niemal dwa tysiące razy lżejsza od protonu, wchodząca w skład każdego atomu.",
-    "deep": "W izolatorach elektrony siedzą mocno przy swoich atomach. W metalach część z nich (elektrony swobodne) odrywa się i wędruje po całym przewodzie – to ich powolne, wspólne przesuwanie tworzy prąd elektryczny.",
-    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/co-plynie-w-przewodzie",
-    "lessonTitle": "Co płynie w przewodzie? Metal od środka"
-  },
-  {
-    "id": "proton",
-    "term": "Proton",
-    "subjects": ["fizyka"],
-    "forms": [
-      "proton",
-      "protonu",
-      "protonem",
-      "protony",
-      "protonów"
-    ],
-    "short": "Cząstka o ładunku dodatnim (+) znajdująca się w jądrze atomu. Jej ładunek ma dokładnie taką samą wielkość jak ładunek elektronu, tylko przeciwny znak.",
-    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole",
-    "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
   {
     "id": "indukcja-elektromagnetyczna",
@@ -213,10 +489,31 @@
       "indukcję elektromagnetyczną",
       "indukcją elektromagnetyczną"
     ],
-    "short": "Zjawisko polegające na tym, że zmieniające się pole magnetyczne wytwarza pole elektryczne (a jeśli w tym miejscu jest przewód, to pole popycha elektrony i zaczyna płynąć prąd).",
-    "deep": "Kluczowe jest słowo „zmieniające się”: sam magnes leżący nieruchomo przy cewce nie wytworzy żadnego prądu. Dopiero ruch albo zmiana siły pola magnetycznego budzi pole elektryczne.",
+    "short": "Zjawisko polegające na tym, że zmieniające się pole magnetyczne wytwarza pole elektryczne – a jeśli w pobliżu znajduje się zamknięty przewód, zaczyna w nim płynąć prąd.",
+    "deep": "Słowem-kluczem jest tu „zmieniające się”. Jeśli położysz nawet najsilniejszy magnes nieruchomo obok cewki z drutu, nie popłynie żaden prąd. Dopiero poruszenie magnesem albo zmiana siły pola magnetycznego budzi pole elektryczne – dokładnie tak działają prądnice w niemal wszystkich elektrowniach na świecie.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/pole-elektromagnetyczne",
     "lessonTitle": "Dwa pola czy jedno? Pole elektromagnetyczne"
+  },
+  {
+    "id": "fala-mechaniczna",
+    "term": "Fala mechaniczna",
+    "subjects": ["fizyka"],
+    "forms": [
+      "fala mechaniczna",
+      "fali mechanicznej",
+      "falę mechaniczną",
+      "falą mechaniczną",
+      "fale mechaniczne",
+      "fal mechanicznych",
+      "fala dźwiękowa",
+      "fali dźwiękowej",
+      "fale dźwiękowe"
+    ],
+    "short": "Rozchodzące się w materii (np. w sznurze, wodzie lub powietrzu) drganie, które przenosi energię z miejsca na miejsce bez przenoszenia samej materii.",
+    "deep": "Najczęstsze złudzenie przy falach polega na wrażeniu, że woda albo powietrze „płynie” razem z falą. W rzeczywistości każda cząsteczka ośrodka tylko drga tam i z powrotem wokół swojego miejsca i trąca sąsiadkę – dokładnie jak kibice w meksykańskiej fali na stadionie: fala obiega cały stadion, a nikt nie zmienia swojego krzesełka.",
+    "example": "Korek unoszący się na falach jeziora podnosi się i opada w górę i w dół, ale fale nie unoszą go ze sobą do brzegu.",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/fala-na-sznurze",
+    "lessonTitle": "Fala na sznurze: drganie, które wędruje"
   },
   {
     "id": "fala-elektromagnetyczna",
@@ -231,8 +528,8 @@
       "fal elektromagnetycznych",
       "falami elektromagnetycznymi"
     ],
-    "short": "Samopodtrzymujące się zaburzenie pola elektromagnetycznego, które odrywa się od przyspieszającego lub drgającego ładunku i biegnie przez przestrzeń – także przez próżnię – z prędkością około 300 000 km/s.",
-    "deep": "Do tej jednej rodziny należą fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie i gamma. Różnią się wyłącznie częstotliwością drgań (a więc długością fali i energią pojedynczego fotonu).",
+    "short": "Samopodtrzymująca się zmarszczka pola elektromagnetycznego wysyłana przez drgający ładunek, biegnąca także przez próżnię z prędkością około 300 000 km/s.",
+    "deep": "W przeciwieństwie do dźwięku czy fali na wodzie nie potrzebuje żadnego powietrza ani sznura – „faluje” w niej samo pole elektryczne i magnetyczne. Fale radiowe, Wi-Fi, podczerwień, światło widzialne, UV, promieniowanie rentgenowskie i gamma to dokładnie to samo zjawisko różniące się wyłącznie szybkością drgań (częstotliwością).",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/skad-sie-bierze-swiatlo",
     "lessonTitle": "Potrząśnij ładunkiem: skąd się bierze światło"
   },
@@ -246,10 +543,11 @@
       "długością fali",
       "długości fal"
     ],
-    "short": "Odległość między dwoma sąsiednimi grzbietami fali (albo dowolnymi dwoma kolejnymi punktami w tej samej fazie drgań), oznaczana grecką literą λ (lambda).",
-    "example": "Im szybciej drga źródło (większa częstotliwość), tym gęstsze powstają grzbiety i tym krótsza jest długość fali.",
-    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/fale-mechaniczne-i-elektromagnetyczne",
-    "lessonTitle": "Fale mechaniczne i elektromagnetyczne"
+    "short": "Odległość między dwoma sąsiednimi grzbietami fali (albo dowolnymi dwoma kolejnymi punktami powtarzającymi ten sam stan drgania), oznaczana literą λ (lambda).",
+    "deep": "Myśl o długości fali jak o „długości jednego kroku” fali – dokładnie taki dystans fala pokonuje w czasie jednego pełnego drgnięcia źródła. Gdy przy tej samej prędkości źródło zaczyna drgać szybciej (rośnie częstotliwość), grzbiety powstają gęściej, więc długość fali staje się krótsza.",
+    "example": "Fala dźwiękowa o częstotliwości 340 Hz ma w powietrzu długość dokładnie 1 metra, a fala światła czerwonego jest ponad milion razy krótsza.",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/dlugosc-i-predkosc-fali",
+    "lessonTitle": "Długość fali i jej prędkość"
   },
   {
     "id": "czestotliwosc",
@@ -260,10 +558,11 @@
       "częstotliwości",
       "częstotliwością"
     ],
-    "short": "Liczba pełnych drgań wykonywanych w ciągu jednej sekundy. Jej jednostką jest herc (Hz): 1 Hz oznacza dokładnie jedno drgnięcie na sekundę.",
-    "example": "Prąd w domowym gniazdku ma częstotliwość 50 Hz (zmienia kierunek tam i z powrotem 50 razy na sekundę), a światło zielone drga około 550 bilionów razy na sekundę.",
-    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/drgania-okres-czestotliwosc",
-    "lessonTitle": "Drgania wokół nas: okres, częstotliwość i amplituda"
+    "short": "Liczba pełnych drgań (cykli tam i z powrotem) wykonywanych w ciągu dokładnie jednej sekundy. Jednostką częstotliwości jest herc (Hz).",
+    "deep": "Częstotliwość mówi, jak gęsto „tyka” rytm drgania: 1 Hz to jedno pełne drgnięcie na sekundę, a 10 Hz to dziesięć drgnięć w każdej sekundzie. W dźwięku większa częstotliwość oznacza wyższy ton (piszczący zamiast basowego), a w świetle – inną barwę (od czerwieni ku fioletowi) i większą porcję energii w fotonie.",
+    "example": "Struna gitary drgająca 440 razy na sekundę (440 Hz) wydaje czysty dźwięk A.",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/drgania-okres-czestotliwosc",
+    "lessonTitle": "Tam i z powrotem: drgania, okres i częstotliwość"
   },
   {
     "id": "okres-drgan",
@@ -272,12 +571,14 @@
     "forms": [
       "okres drgań",
       "okresu drgań",
-      "okresem drgań"
+      "okresem drgań",
+      "okres wahadła"
     ],
-    "short": "Czas trwania dokładnie jednego pełnego cyklu ruchu (tam i z powrotem do stanu początkowego), oznaczany literą T i mierzony w sekundach.",
-    "example": "Jeśli wahadło wykonuje 2 pełne drgania na sekundę (f = 2 Hz), to jedno drganie trwa pół sekundy (T = 0,5 s).",
-    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/drgania-okres-czestotliwosc",
-    "lessonTitle": "Drgania wokół nas: okres, częstotliwość i amplituda"
+    "short": "Czas potrzebny na wykonanie dokładnie jednego pełnego cyklu drgania – tam i z powrotem do pozycji wyjściowej. Oznaczamy go literą T i mierzymy w sekundach (s).",
+    "deep": "Okres i częstotliwość opisują ten sam rytm z dwóch stron: okres pyta „ile sekund trwa jeden cykl?”, a częstotliwość pyta „ile cykli zmieści się w jednej sekundzie?”. Uwaga na częstą pomyłkę: ruch huśtawki tylko w jedną stronę (od tyłu do przodu) to dopiero połowa okresu – pełny okres kończy się dopiero po powrocie z powrotem.",
+    "example": "Jeśli wahadło wykonuje 2 pełne wahnięcia w sekundę (f = 2 Hz), to jedno wahnięcie trwa pół sekundy (T = 0,5 s).",
+    "lessonHref": "/lekcja/pp2026-sp-7-fizyka/drgania-okres-czestotliwosc",
+    "lessonTitle": "Tam i z powrotem: drgania, okres i częstotliwość"
   },
   {
     "id": "amplituda",
@@ -289,9 +590,11 @@
       "amplitudę",
       "amplitudą"
     ],
-    "short": "Maksymalne wychylenie ciała (albo wielkości pola) od położenia równowagi – mierzona zawsze od środka do skrajnego punktu, a nie od skraju do skraju.",
+    "short": "Największe wychylenie drgającego ciała (lub fali) od jego środkowego położenia równowagi.",
+    "deep": "Amplituda mierzy „rozmach” drgania, a nie jego szybkość. W dźwięku decyduje o głośności (szarpniesz strunę mocniej – wychyla się szerzej i brzmi głośniej, ale wysokość nuty zostaje ta sama!). Pamiętaj, żeby mierzyć ją zawsze od środka do skraju, bo pełna odległość od lewego do prawego skraju to dwie amplitudy.",
+    "example": "Jeśli huśtawka wychyla się maksymalnie 1,2 m w przód i 1,2 m w tył od pionu, jej amplituda wynosi 1,2 m (a nie 2,4 m).",
     "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/drgania-okres-czestotliwosc",
-    "lessonTitle": "Drgania wokół nas: okres, częstotliwość i amplituda"
+    "lessonTitle": "Drgania: amplituda, okres i częstotliwość"
   },
   {
     "id": "foton",
@@ -306,8 +609,9 @@
       "fotonach",
       "fotonami"
     ],
-    "short": "Najmniejsza, niepodzielna porcja energii, w jakiej fala elektromagnetyczna o danej częstotliwości może zostać wysłana albo pochłonięta.",
-    "deep": "Foton nie jest malutką kulką ani kawałkiem sznurka. Światło podróżuje przez przestrzeń jak fala, ale kiedy oddaje energię pojedynczemu atomowi czy czujnikowi aparatu, robi to zawsze całymi porcjami – fotonami. Im większa częstotliwość fali, tym większą porcję energii niesie jeden foton.",
+    "short": "Najmniejsza, niepodzielna porcja energii, w jakiej fala elektromagnetyczna (na przykład światło) może zostać wysłana albo pochłonięta.",
+    "deep": "Foton nie jest malutką świecącą kulką ani kawałkiem sznurka. Światło podróżuje przez przestrzeń jak fala, ale kiedy przekazuje energię pojedynczemu atomowi czy czujnikowi aparatu, robi to wyłącznie całymi „banknotami” – nigdy pół fotonu naraz. Im większa częstotliwość fali, tym większą wartość ma każdy taki banknot energii.",
+    "example": "Foton nadfioletu niesie tyle energii, że potrafi zmienić cząsteczki w skórze (opalenizna), podczas gdy miliardy fotonów podczerwieni z kaloryfera tylko ją ogrzewają.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/foton",
     "lessonTitle": "Foton: światło w porcjach"
   },
@@ -320,8 +624,8 @@
       "prądu elektrycznego",
       "prądem elektrycznym"
     ],
-    "short": "Uporządkowany ruch ładunków elektrycznych wywołany przez pole elektryczne – w metalowym przewodzie jest to powolny dryf elektronów swobodnych nałożony na ich chaotyczną bieganinę.",
-    "deep": "Przewód nie jest pustą rurką, do której bateria „wlewa” elektrony. Przewód jest pełen elektronów od zawsze – bateria wytwarza w nim pole elektryczne, które niemal natychmiast popycha wszystkie elektrony naraz.",
+    "short": "Wspólny, uporządkowany ruch ładunków elektrycznych wywołany przez pole elektryczne – w metalowym przewodzie jest to powolne przesuwanie się chmury elektronów swobodnych.",
+    "deep": "Przewód nie jest pustą rurką, do której bateria „wtłacza” prąd od zera. Przewód jest wypełniony elektronami swobodnymi przez cały czas – bateria wytwarza w nim pole elektryczne, które błyskawicznie popycha wszystkie elektrony naraz, także te, które od początku siedzą już w żarówce.",
     "lessonHref": "/lekcja/pp2026-sp-8-fizyka/co-plynie-w-przewodzie",
     "lessonTitle": "Co płynie w przewodzie? Metal od środka"
   },
@@ -335,9 +639,57 @@
       "prędkością dryfu",
       "dryf"
     ],
-    "short": "Bardzo powolne, średnie przesuwanie się całej chmury elektronów swobodnych w jedną stronę pod wpływem pola elektrycznego – zwykle wolniejsze niż ruch ślimaka (ułamek milimetra na sekundę).",
+    "short": "Bardzo powolne, wspólne przesuwanie się całej chmury elektronów swobodnych w jedną stronę pod wpływem pola elektrycznego – zwykle ułamek milimetra na sekundę.",
+    "deep": "Pojedyncze elektrony w metalu biegają chaotycznie z zawrotną prędkością ponad 1000 km/s, ciągle odbijając się od atomów sieci. Gdy włączasz prąd, pole lekko „ściąga” całą tę chmurę w jedną stronę, niczym gęsty tłum spacerujący chaotycznie po korytarzu, który powoli przesuwa się centymetr po centymetrze ku wyjściu. Prąd działa natychmiast nie dlatego, że elektrony szybko płyną, lecz dlatego, że pole popycha je wszystkie naraz.",
     "lessonHref": "/lekcja/pp2026-sp-8-fizyka/co-plynie-w-przewodzie",
     "lessonTitle": "Co płynie w przewodzie? Metal od środka"
+  },
+  {
+    "id": "napiecie-elektryczne",
+    "term": "Napięcie elektryczne",
+    "subjects": ["fizyka"],
+    "forms": [
+      "napięcie elektryczne",
+      "napięcia elektrycznego",
+      "napięciem elektrycznym",
+      "napięcie",
+      "napięcia",
+      "napięciem"
+    ],
+    "short": "Miara tego, jak dużą porcję energii pole elektryczne może przekazać każdemu ładunkowi przepływającemu między dwoma punktami obwodu. Mierzymy je w woltach (V).",
+    "deep": "Wyobraź sobie wodę w górskim potoku: napięcie elektryczne jest jak różnica wysokości między szczytem a doliną. Im wyższe napięcie (więcej woltów), tym mocniej pole „popycha” ładunki w obwodzie i tym więcej energii przekazuje każda ich porcja w żarówce czy silniku. Dlatego woltomierz podłączamy zawsze między dwoma punktami (równolegle), żeby zmierzyć właśnie tę różnicę.",
+    "example": "Zwykła bateria paluszek ma napięcie 1,5 V, akumulator w samochodzie 12 V, a domowe gniazdko 230 V.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-4-3",
+    "lessonTitle": "Napięcie, natężenie i miernik uniwersalny"
+  },
+  {
+    "id": "natezenie-pradu",
+    "term": "Natężenie prądu",
+    "subjects": ["fizyka"],
+    "forms": [
+      "natężenie prądu",
+      "natężenia prądu",
+      "natężeniem prądu"
+    ],
+    "short": "Wielkość mówiąca, jak dużo ładunku elektrycznego przepływa przez przekrój przewodu w ciągu jednej sekundy. Mierzymy je w amperach (A).",
+    "deep": "Jeśli napięcie przypomina ciśnienie w rurze z wodą, to natężenie prądu przypomina to, ile litrów wody faktycznie przepływa przez tę rurę w każdej sekundzie. Żeby to policzyć, miernik (amperomierz) musi stać bezpośrednio na drodze prądu (szeregowo), tak jak bramka zliczająca osoby wchodzące do kina.",
+    "example": "Ładowarka telefonu pobiera zwykle ok. 1–3 A, a włączony czajnik elektryczny niemal 10 A.",
+    "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-4-3",
+    "lessonTitle": "Napięcie, natężenie i miernik uniwersalny"
+  },
+  {
+    "id": "opor-elektryczny",
+    "term": "Opór elektryczny",
+    "subjects": ["fizyka"],
+    "forms": [
+      "opór elektryczny",
+      "oporu elektrycznego",
+      "oporem elektrycznym"
+    ],
+    "short": "Cecha przewodnika lub urządzenia mówiąca, jak bardzo utrudnia ono przepływ prądu elektrycznego (R = U / I). Jednostką oporu jest om (Ω).",
+    "deep": "Gdy elektrony przesuwają się przez przewód, ciągle zderzają się z drgającymi atomami materiału i oddają im część swojej energii – dlatego przewód lub spirala grzejna nagrzewa się. Grubszy przewód z miedzi daje elektronom szeroką „autostradę” (mały opór), a cienki, długi drut w tosterze to wąski tor przeszkód (duży opór), który rozgrzewa się aż do czerwoności.",
+    "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/t-iv-1",
+    "lessonTitle": "Obwody szeregowe i równoległe, pomiary napięcia i prądu"
   },
   {
     "id": "promieniowanie-jonizujace",
@@ -348,8 +700,8 @@
       "promieniowania jonizującego",
       "promieniowaniem jonizującym"
     ],
-    "short": "Promieniowanie, którego pojedyncze fotony (lub cząstki) mają tak dużą energię, że jednym trafieniem potrafią wybić elektron z atomu i uszkodzić cząsteczki – należy tu daleki nadfiolet, promieniowanie rentgenowskie i gamma.",
-    "deep": "Fale radiowe, mikrofale, podczerwień i światło widzialne mają fotony o zbyt małej energii, by wybić elektron z atomu – dlatego nie są promieniowaniem jonizującym, niezależnie od ich natężenia.",
+    "short": "Promieniowanie, którego pojedyncze fotony lub cząstki mają tak dużo energii, że jednym uderzeniem potrafią wybić elektron z atomu – należy tu daleki nadfiolet, promieniowanie rentgenowskie, gamma oraz cząstki α i β.",
+    "deep": "Wybijanie elektronów rozrywa wiązania chemiczne i potrafi uszkodzić cząsteczki DNA w żywych komórkach – dlatego przy zdjęciach rentgenowskich czy źródłach promieniotwórczych stosuje się krótkie czasy i osłony. Fale radiowe, Wi-Fi, podczerwień i światło widzialne mają fotony miliony razy za słabe, by wybić elektron z atomu, więc w ogóle nie są promieniowaniem jonizującym.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/foton",
     "lessonTitle": "Foton: światło w porcjach"
   },
@@ -363,9 +715,10 @@
       "efektem cieplarnianym",
       "efekcie cieplarnianym"
     ],
-    "short": "Zjawisko ogrzewania powierzchni planety przez atmosferę: gazy cieplarniane przepuszczają w dół światło widzialne Słońca, ale pochłaniają i odsyłają w dół część podczerwieni wypromieniowanej przez nagrzaną Ziemię.",
+    "short": "Naturalne ogrzewanie powierzchni planety przez atmosferę: gazy cieplarniane wpuszczają światło widzialne ze Słońca, ale pochłaniają i odsyłają część ciepła (podczerwieni) uciekającego z Ziemi.",
+    "deep": "Atmosfera działa dla promieniowania jak „jednokierunkowy koc”. Światło słoneczne przechodzi przez powietrze niemal bez przeszkód i nagrzewa lądy oraz oceany. Ogrzana Ziemia oddaje energię z powrotem w kosmos jako niewidzialną podczerwień – a cząsteczki CO₂, metanu i pary wodnej wyłapują tę podczerwień i część kierują z powrotem w dół. Naturalny efekt cieplarniany jest błogosławieństwem (bez niego na Ziemi byłoby średnio −18 °C), ale gwałtowne dołożenie gazów cieplarnianych ze spalania paliw sprawia, że ten „koc” robi się za gruby.",
     "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/efekt-cieplarniany",
-    "lessonTitle": "Efekt cieplarniany i bilans energetyczny Ziemi"
+    "lessonTitle": "Efekt cieplarniany i promieniowanie ciał"
   },
   {
     "id": "kolejnosc-dzialan",
@@ -376,8 +729,8 @@
       "kolejności działań",
       "kolejnością działań"
     ],
-    "short": "Umowna hierarchia mówiąca, co w wyrażeniu liczymy najpierw, żeby każdy człowiek i komputer otrzymał ten sam wynik: 1) nawiasy, 2) potęgi i pierwiastki, 3) mnożenie i dzielenie od lewej do prawej, 4) dodawanie i odejmowanie od lewej do prawej.",
-    "deep": "Ta kolejność nie jest przypadkowa: potęgowanie to skrócone mnożenie, a mnożenie to skrócone dodawanie, więc silniej „sklejone” działania rozwiązujemy wcześniej niż dodawanie i odejmowanie.",
+    "short": "Wspólna reguła mówiąca, w jakiej kolejności wykonujemy działania w jednym zapisie, żeby każdy dostał ten sam wynik: 1) nawiasy, 2) potęgi i pierwiastki, 3) mnożenie i dzielenie od lewej do prawej, 4) dodawanie i odejmowanie od lewej do prawej.",
+    "deep": "Ta kolejność nie została wymyślona na złość uczniom – wynika z „poziomów pakowania”. Mnożenie to skrócone dodawanie (3 · 4 = 4 + 4 + 4), a potęgowanie to skrócone mnożenie (2³ = 2 · 2 · 2). Zanim dodasz wszystko do siebie, musisz najpierw rozpakować najciaśniejsze paczki. I ważne: mnożenie nie ma pierwszeństwa przed dzieleniem – oba są równie ważne i idą od lewej do prawej.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc",
     "lessonTitle": "Nawiasy, kolejność działań i ułamki bez paniki"
   },
@@ -394,8 +747,8 @@
       "nawiasach",
       "nawiasem"
     ],
-    "short": "Znak grupowania, który mówi: „zatrzymaj się, najpierw policz to, co jest w środku, i traktuj cały wynik jak jedną paczkę”.",
-    "deep": "Pamiętaj o ukrytym nawiasie w ułamku: kreska ułamkowa działa tak, jakby cały licznik i cały mianownik były wzięte w nawias. A minus stojący przed nawiasem zmienia znak każdego wyrazu w środku.",
+    "short": "Znak grupowania mówiący wyraźnie: „zatrzymaj się, najpierw policz to, co jest w środku, i traktuj cały wynik jak jedną paczkę”.",
+    "deep": "Wszystko, co stoi przed nawiasem, działa na KAŻDY składnik w środku paczki – dlatego minus przed nawiasem zmienia znak każdego wyrazu wewnątrz na przeciwny. Pamiętaj też o „ukrytych nawiasach”: długa kreska ułamkowa i daszek pierwiastka działają dokładnie tak, jakby cały ich środek był ujęty w nawias.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc",
     "lessonTitle": "Nawiasy, kolejność działań i ułamki bez paniki"
   },
@@ -412,8 +765,8 @@
       "ułamków",
       "ułamkach"
     ],
-    "short": "Zapis podziału całości na równe części i jednocześnie inny sposób zapisania dzielenia: ułamek a/b to dokładnie tyle samo co a : b.",
-    "deep": "Dolna liczba (mianownik) mówi, na ile równych części podzielono całość (jaki mają rozmiar), a górna (licznik) mówi, ile takich części bierzemy. Dlatego przy dodawaniu ułamków potrzebujemy wspólnego mianownika – nie dodajemy bez zamiany ćwiartek do trzecich części.",
+    "short": "Zapis części równego podziału całości oraz inny sposób zapisania dzielenia: ułamek a/b oznacza dokładnie tyle samo co a : b.",
+    "deep": "Mianownik (na dole) mówi, jak wielkie są kawałki – na ile równych części pocięto całość. Licznik (na górze) liczy, ile takich kawałków bierzemy. To od razu wyjaśnia dwie zagadki: nie dodasz wprost ćwiartek do trzecich części bez wspólnego mianownika (bo kawałki mają inne rozmiary), a im większy mianownik, tym drobniejszy pojedynczy kawałek.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc",
     "lessonTitle": "Nawiasy, kolejność działań i ułamki bez paniki"
   },
@@ -434,9 +787,9 @@
       "potęgowaniu"
     ],
     "short": "Dla wykładnika naturalnego – skrócony zapis wielokrotnego mnożenia tej samej liczby (podstawy) przez samą siebie, np. 2⁴ = 2 · 2 · 2 · 2 = 16.",
-    "deep": "Dla wykładników zerowych, ujemnych i ułamkowych potęgi rozszerza się tak, by prawo dodawania wykładników działało bez wyjątków: a⁰ = 1, minus w wykładniku odwraca liczbę (a⁻ⁿ = 1/aⁿ), a ułamek w wykładniku oznacza pierwiastek.",
+    "deep": "Każdy krok w górę o 1 w wykładniku to kolejne mnożenie przez podstawę, a każdy krok w dół o 1 to dzielenie przez podstawę. Gdy schodzisz po tej drabinie poniżej jedynki, wszystko układa się samo bez wyjątków: wykładnik 0 daje 1 (bo dzielisz podstawę przez siebie), ujemny wykładnik odwraca liczbę (a⁻ⁿ = 1/aⁿ), a ułamek w wykładniku oznacza pierwiastek.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki",
-    "lessonTitle": "Potęgi, pierwiastki i łączenie działań"
+    "lessonTitle": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze"
   },
   {
     "id": "wykladnik",
@@ -453,10 +806,10 @@
       "wykładników",
       "wykładnikach"
     ],
-    "short": "Mała liczba zapisana u góry po prawej stronie podstawy (w zapisie aⁿ wykładnikiem jest n). Dla liczb naturalnych mówi, ile razy mnożymy podstawę przez siebie.",
-    "deep": "Gdy wykładnik jest równy 0, daje wynik 1 (dla a ≠ 0). Gdy jest ujemny, nie zmienia znaku wyniku na ujemny, lecz odwraca podstawę. Gdy jest ułamkiem 1/n, oznacza pierwiastek n-tego stopnia.",
+    "short": "Mała liczba zapisana u góry po prawej stronie podstawy (w zapisie aⁿ wykładnikiem jest n), mówiąca, jak daleko w górę lub w dół po „drabinie potęg” idziemy.",
+    "deep": "Wykładnik naturalny liczy po prostu, ile razy mnożymy podstawę przez siebie. Wykładnik ujemny NIE robi z liczby ujemnej – oznacza dzielenie (odwrotność podstawy), więc 2⁻³ to 1/8, a nie −8. Wykładnik ułamkowy 1/n mówi z kolei o „półszczeblu”, czyli pierwiastku n-tego stopnia.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki",
-    "lessonTitle": "Potęgi, pierwiastki i łączenie działań"
+    "lessonTitle": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze"
   },
   {
     "id": "pierwiastek",
@@ -473,10 +826,10 @@
       "pierwiastkowanie",
       "pierwiastkowania"
     ],
-    "short": "Odwrotne pytanie do potęgowania: zapis ⁿ√a pyta, jaką liczbę trzeba podnieść do potęgi n, żeby otrzymać a.",
-    "deep": "Jeśli w daszku pierwiastka nie ma żadnej liczby (√a), to zawsze jest to domyślnie stopień 2 (pierwiastek kwadratowy) i jego wynik jest nieujemny. Pierwiastki stopnia nieparzystego (np. ³√(−8) = −2) istnieją także dla liczb ujemnych.",
+    "short": "Odwrotne pytanie do potęgowania: zapis ⁿ√a pyta „jaką liczbę trzeba podnieść do potęgi n, żeby otrzymać a?”.",
+    "deep": "Potęgowanie idzie w jedną stronę (np. z boku kwadratu 5 oblicza pole 5² = 25), a pierwiastek cofa to działanie (z pola 25 odzyskuje bok √25 = 5). Jeśli w daszku nie wpisano żadnej liczby, zawsze chodzi o stopień 2, a wynik jest nieujemny. Przy stopniu nieparzystym można też pierwiastkować liczby ujemne, bo (−2)³ = −8, więc ³√(−8) = −2.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki",
-    "lessonTitle": "Potęgi, pierwiastki i łączenie działań"
+    "lessonTitle": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze"
   },
   {
     "id": "logarytm",
@@ -494,9 +847,9 @@
       "logarytmów",
       "logarytmowanie"
     ],
-    "short": "Szukany wykładnik potęgi: zapis logₐ b odpowiada na pytanie „do jakiej potęgi trzeba podnieść podstawę a, żeby dostać liczbę b?”.",
-    "deep": "Logarytm zamienia gigantyczne mnożenie na wygodne dodawanie: kiedy głośność rośnie 1000 razy, jej logarytm dziesiętny rośnie tylko o 3. Dlatego używa się go w skali decybeli, pH i na mapie widma elektromagnetycznego.",
-    "example": "log₂ 8 = 3, ponieważ 2³ = 8.",
+    "short": "Szukany wykładnik potęgi: zapis logₐ b odpowiada na proste pytanie „do jakiej potęgi trzeba podnieść podstawę a, żeby dostać liczbę b?”.",
+    "deep": "Gdy liczby w przyrodzie różnią się milion lub bilion razy (jak głośność szeptu i startu rakiety albo długości fal elektromagnetycznych), zwykła linijka przestaje wystarczać. Logarytm zamienia mnożenie na wygodne dodawanie: każdorazowy wzrost wartości 10 razy podnosi logarytm dziesiętny zaledwie o 1. Dlatego używamy go w decybelach, skali pH i skali trzęsień ziemi.",
+    "example": "log₂ 8 = 3, ponieważ 2³ = 8; a log₁₀ 1000 = 3, bo 10³ = 1000.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/logarytm",
     "lessonTitle": "Logarytm: odwrotne pytanie o potęgę"
   },
@@ -514,8 +867,8 @@
       "niewiadomej",
       "niewiadomą"
     ],
-    "short": "Litera (zwykle x, y albo t), która rezerwuje puste miejsce na liczbę – albo taką, która może się zmieniać (zmienna), albo konkretną liczbę, której dopiero szukamy w równaniu (niewiadoma).",
-    "deep": "Litera we wzorze nie ma żadnego tajemnego znaczenia – działa dokładnie jak pusty kwadracik „☐” z młodszych klas, w który można wstawiać różne liczby.",
+    "short": "Litera (najczęściej x, y lub t) trzymająca puste miejsce na liczbę – albo na różne wartości, które można podstawiać (zmienna), albo na jedną szukaną liczbę w równaniu (niewiadoma).",
+    "deep": "W literach we wzorach nie ma żadnej magii – działają dokładnie tak jak pusty kwadracik „☐” z pierwszych klas podstawówki. Gdy piszemy 2x + 3, mówimy po prostu „weź dowolną liczbę, pomnóż ją przez 2 i dodaj 3”. Używamy liter tylko dlatego, że gdy pustych miejsc jest kilka, łatwiej nazwać je x i y niż rysować kwadraciki w różnych kolorach.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory",
     "lessonTitle": "Dziwne znaki i litery we wzorach: słownik języka matematyki"
   },
@@ -533,8 +886,9 @@
       "współczynniki",
       "współczynników"
     ],
-    "short": "Litera (zwykle z początku alfabetu: a, b, c), która w konkretnym zadaniu oznacza ustaloną liczbę opisującą dany wzór – jak cennik, który jest stały dla jednej firmy, ale różny dla różnych firm.",
-    "example": "We wzorze f(x) = ax + b zmienną jest x (np. czas jazdy), a współczynnikami są a (cena za minutę) oraz b (opłata startowa).",
+    "short": "Litera (zwykle a, b, c) oznaczająca ustaloną liczbę w danym wzorze – w przeciwieństwie do zmiennej x, którą podstawiamy na bieżąco.",
+    "deep": "Pomyśl o wypożyczalni hulajnóg: dla jednej firmy cennik jest stały (np. 3 zł opłaty startowej i 0,80 zł za minutę), ale różne firmy mają różne cenniki. Kiedy chcemy opisać wszystkie firmy jednym wspólnym wzorem f(x) = ax + b, litera x to zmieniający się czas jazdy (zmienna), a litery a i b to „ustawienia cennika” (parametry/współczynniki).",
+    "example": "W funkcji f(x) = 2x + 5 współczynniki to a = 2 oraz b = 5, a zmienną jest x.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory",
     "lessonTitle": "Dziwne znaki i litery we wzorach: słownik języka matematyki"
   },
@@ -553,8 +907,8 @@
       "funkcje",
       "funkcjami"
     ],
-    "short": "Jednoznaczna reguła (zależność), która każdemu dozwolonemu wejściu x przyporządkowuje dokładnie jeden wynik f(x).",
-    "deep": "Zapis f(x) NIE oznacza mnożenia f razy x! Czytaj go jako „wynik funkcji f dla wejścia x” – dokładnie jak automat z napojami: wciskasz konkretny przycisk (x) i dostajesz dokładnie jeden napój (f(x)).",
+    "short": "Jednoznaczna zależność (reguła), która każdemu dozwolonemu wejściu x przyporządkowuje dokładnie jeden wynik f(x).",
+    "deep": "Zapis f(x) NIGDY nie oznacza mnożenia f razy x! Czytaj go jak pracę automatu z przekąskami: wpisujesz konkretny numer przycisku na wejściu (x) i masz gwarancję, że dostaniesz dokładnie jeden konkretny wynik (f(x)) – nie dwa różne naraz. Wykres funkcji to po prostu mapa wszystkich takich par wejście–wynik.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -571,7 +925,9 @@
       "argumentów",
       "argumentach"
     ],
-    "short": "Liczba „na wejściu” funkcji – czyli to, co podstawiamy w miejsce x i odczytujemy zawsze z poziomej osi x.",
+    "short": "Liczba podawana „na wejściu” funkcji – czyli to, co podstawiasz w miejsce x i odczytujesz zawsze z poziomej osi x.",
+    "deep": "W codziennym języku „argument” kojarzy się z dyskusją, ale w matematyce oznacza po prostu „dane wejściowe”. Jeśli sprawdzasz temperaturę w zależności od godziny, to godzina jest argumentem (oś pozioma x), a odczytana temperatura to wartość funkcji (oś pionowa y).",
+    "example": "Dla funkcji f(x) = 3x + 1 argument x = 2 daje wartość f(2) = 7.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -586,8 +942,9 @@
       "dziedzinie",
       "dziedziną"
     ],
-    "short": "Zbiór wszystkich dozwolonych argumentów x (wejść), dla których funkcja istnieje i ma sens. Na wykresie czytamy ją zawsze z poziomej osi x.",
-    "example": "Dla funkcji 1/x dziedziną są wszystkie liczby oprócz zera (bo nie wolno dzielić przez 0).",
+    "short": "Zbiór wszystkich dozwolonych argumentów x (wejść), dla których funkcja istnieje i daje się policzyć. Na wykresie czytamy ją zawsze z poziomej osi x.",
+    "deep": "Dziedzina to „obszar działania” funkcji – mówi, jakie liczby wolno w ogóle wrzucić do wzoru. Czasem ogranicza ją sama matematyka (nie wolno dzielić przez zero ani brać pierwiastka kwadratowego z liczby ujemnej), a czasem zdrowy rozsądek z zadania (czas jazdy czy długość boku nie mogą być ujemne).",
+    "example": "Dla funkcji f(x) = 1/x dziedziną są wszystkie liczby rzeczywiste oprócz zera.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -600,7 +957,9 @@
       "zbioru wartości",
       "zbiorem wartości"
     ],
-    "short": "Zbiór wszystkich wyników y, jakie funkcja rzeczywiście osiąga. Na wykresie czytamy go zawsze z pionowej osi y.",
+    "short": "Zbiór wszystkich wyników y, jakie funkcja rzeczywiście potrafi osiągnąć. Na wykresie odczytujemy go zawsze z pionowej osi y.",
+    "deep": "Wyobraź sobie, że rzucasz cień całego wykresu poziomo na pionową oś y (jakby słońce świeciło z boku). Wszystko, co znajdzie się w tym cieniu – od najniższego do najwyższego poziomu wykresu – to właśnie zbiór wartości funkcji.",
+    "example": "Dla funkcji f(x) = x² wynik nigdy nie jest ujemny, więc jej zbiorem wartości jest przedział ⟨0; +∞).",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -615,8 +974,8 @@
       "miejsca zerowe",
       "miejsc zerowych"
     ],
-    "short": "Taki argument x, dla którego wartość funkcji wynosi zero: f(x) = 0. Na wykresie to współrzędna x punktu, w którym wykres przecina poziomą oś x.",
-    "deep": "Uwaga na częsty błąd: miejscem zerowym jest sama liczba x (np. 3), a nie cały punkt (3, 0).",
+    "short": "Taki argument x, dla którego wartość funkcji wynosi dokładnie zero: f(x) = 0. Na wykresie wskazuje je punkt przecięcia z poziomą osią x.",
+    "deep": "Pomyśl o wykresie temperatury w zimowy dzień: miejsce zerowe to dokładnie ta godzina, o której temperatura przekracza 0 °C (z mrozu na plus lub odwrotnie). Uważaj na najczęstszą pomyłkę: miejscem zerowym jest sama liczba x (np. 3), a nie cały punkt (3, 0).",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -628,7 +987,8 @@
       "monotoniczność",
       "monotoniczności"
     ],
-    "short": "Informacja o tym, czy funkcja rośnie, maleje, czy pozostaje stała, gdy poruszamy się po osi x od lewej do prawej strony.",
+    "short": "Opis tego, czy wartości funkcji rosną, maleją, czy stoją w miejscu, gdy idziemy wzdłuż osi x od lewej do prawej strony.",
+    "deep": "Czytaj wykres dokładnie tak samo jak książkę – zawsze od lewej do prawej. Jeśli idąc w prawo wspinasz się pod górę, funkcja jest rosnąca; jeśli schodzisz w dół, jest malejąca; jeśli idziesz płasko, jest stała. Przedziały monotoniczności podajemy zawsze po poziomej osi x (kiedy rośnie, a nie jak wysoko sięga).",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -641,7 +1001,9 @@
       "współczynnika kierunkowego",
       "współczynnikiem kierunkowym"
     ],
-    "short": "Liczba a we wzorze funkcji liniowej f(x) = ax + b. Mówi, o ile zmienia się wartość funkcji, gdy x rośnie o 1 – czyli jak stromo wznosi się lub opada prosta.",
+    "short": "Liczba a stojąca przy x we wzorze funkcji liniowej f(x) = ax + b. Decyduje o nachyleniu prostej na wykresie.",
+    "deep": "Ma bardzo prosty sens praktyczny: mówi, o ile zmieni się wynik y, gdy przesuniesz się po osi x o dokładnie 1 krok w prawo. Jeśli a > 0, prosta pnie się w górę; jeśli a < 0, opada w dół; jeśli a = 0, biegnie zupełnie poziomo. Im większe a, tym bardziej stroma jest „górka”.",
+    "example": "W prostej f(x) = 3x − 2 każdy krok o +1 w prawo podnosi wykres o 3 jednostki w górę.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/funkcja-i-jej-wykres",
     "lessonTitle": "Funkcja i jej wykres: jak czytać zależność jak mapę?"
   },
@@ -661,10 +1023,11 @@
       "przedziały",
       "przedziałów"
     ],
-    "short": "Ciągły odcinek liczb na osi liczbowej pomiędzy dwoma krańcami. Nawias ostry ⟨ ⟩ oznacza, że kraniec wchodzi do przedziału; nawias okrągły ( ) oznacza, że kraniec nie należy do przedziału.",
+    "short": "Ciągły odcinek (albo półprosta) liczb na osi liczbowej między dwoma krańcami, obejmujący wszystkie liczby po drodze – także ułamki i liczby niewymierne.",
+    "deep": "Przedział ⟨2; 5) to nie tylko liczby całkowite 2, 3 i 4, lecz nieskończenie wiele wszystkich liczb pomiędzy 2 a 5 (jak 2,001, π czy 4,9999). Kształt nawiasu pilnuje wyłącznie samych granic: ostry nawias ⟨ ⟩ „łapie” liczbę graniczną do środka (kółko zamalowane), a okrągły ( ) zostawia samą granicę na zewnątrz (kółko puste).",
     "example": "Zapis x ∈ ⟨2; 5) oznacza wszystkie liczby od 2 włącznie aż do 5, ale bez samej piątki.",
-    "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory",
-    "lessonTitle": "Dziwne znaki i litery we wzorach: słownik języka matematyki"
+    "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-5",
+    "lessonTitle": "Przedziały liczbowe na osi liczbowej"
   },
   {
     "id": "wartosc-bezwzgledna",
@@ -675,9 +1038,41 @@
       "wartości bezwzględnej",
       "wartością bezwzględną"
     ],
-    "short": "Odległość liczby od zera na osi liczbowej, zapisywana w pionowych kreskach |x|. Odległość nigdy nie jest ujemna, więc |−5| = 5 oraz |5| = 5.",
+    "short": "Odległość liczby od zera na osi liczbowej, zapisywana w dwóch pionowych kreskach |x|.",
+    "deep": "Zamiast zapamiętywać suchą regułkę o „zdejmowaniu minusa”, pomyśl o zwykłej linijce: ile kroków od zera leży punkt −5? Pięć kroków. A ile kroków od zera leży punkt +5? Też pięć kroków! Odległość nigdy nie może być ujemna, więc |−5| = 5 oraz |5| = 5, a zapis |x − a| to po prostu odległość między liczbami x i a na osi.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory",
     "lessonTitle": "Dziwne znaki i litery we wzorach: słownik języka matematyki"
+  },
+  {
+    "id": "srednia-arytmetyczna",
+    "term": "Średnia arytmetyczna",
+    "subjects": ["matematyka", "fizyka"],
+    "forms": [
+      "średnia arytmetyczna",
+      "średniej arytmetycznej",
+      "średnią arytmetyczną"
+    ],
+    "short": "Suma wszystkich zebranych liczb podzielona przez to, ile ich jest.",
+    "deep": "Najprościej wyobrazić ją sobie jak sprawiedliwy podział po równo: wrzucasz wszystkie wyniki do jednej wspólnej puli i rozdajesz każdemu dokładnie taką samą część. Uwaga na ważną pułapkę: wystarczy jedna skrajnie duża albo mała wartość (np. jeden miliarder w zwykłej kawiarni), żeby średnia przestała opisywać typowy wynik grupy.",
+    "example": "Średnia z liczb 4, 5 i 9 wynosi (4 + 5 + 9) : 3 = 6.",
+    "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-11",
+    "lessonTitle": "Średnia, mediana i pułapki w statystyce"
+  },
+  {
+    "id": "mediana",
+    "term": "Mediana",
+    "subjects": ["matematyka"],
+    "forms": [
+      "mediana",
+      "mediany",
+      "medianę",
+      "medianą"
+    ],
+    "short": "Wartość leżąca dokładnie w środku zbioru danych po ustawieniu wszystkich wyników od najmniejszego do największego.",
+    "deep": "Gdy ustawisz wszystkie wyniki w kolejce rosnąco, mediana dzieli je idealnie na pół: połowa wyników jest od niej nie większa, a połowa nie mniejsza. Dzięki temu nie dają jej rady wartości odstające – nawet jeśli największa liczba wzrośnie tysiąc razy, środkowy wynik w kolejce ani drgnie. Dlatego przy zarobkach czy cenach mieszkań mediana mówi o zwykłym człowieku znacznie uczciwiej niż średnia.",
+    "example": "Dla uporządkowanych wyników 2, 3, 4, 5, 100 mediana wynosi 4 (a średnia aż 22,8!).",
+    "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-11",
+    "lessonTitle": "Średnia, mediana i pułapki w statystyce"
   },
   {
     "id": "hipoteza",
@@ -689,8 +1084,8 @@
       "hipotezę",
       "hipotezą"
     ],
-    "short": "Przemyślana, przypuszczalna odpowiedź na pytanie badawcze, którą da się sprawdzić doświadczeniem – i albo potwierdzić, albo odrzucić.",
-    "deep": "Odrzucona hipoteza nie jest błędem ani porażką badacza – to cenna informacja, że przyroda działa inaczej, niż początkowo sądziliśmy.",
+    "short": "Przemyślana, przypuszczalna odpowiedź na pytanie badawcze, sformułowana tak, żeby dało się ją sprawdzić doświadczeniem – i albo potwierdzić, albo obalić.",
+    "deep": "Hipoteza to nie zwykłe zgadywanie ani prywatna opinia, której nie da się przetestować. Dobra hipoteza wystawia się na ryzyko porażki: mówi wyraźnie, co powinno się wydarzyć w doświadczeniu, jeśli mamy rację. Odrzucona hipoteza nie jest błędem ani wstydem badacza – to cenne odkrycie, że przyroda działa inaczej, niż początkowo sądziliśmy.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/jak-pracuje-biolog",
     "lessonTitle": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment"
   },
@@ -704,7 +1099,8 @@
       "próbę kontrolną",
       "próbą kontrolną"
     ],
-    "short": "Zestaw doświadczalny identyczny jak próba badawcza, ale pozbawiony badanego czynnika – stanowi punkt odniesienia, bez którego nie wiadomo, czy wynik naprawdę wywołał badany czynnik.",
+    "short": "Zestaw doświadczalny identyczny pod każdym względem jak próba badawcza, ale pozbawiony jednego badanego czynnika – służy jako punkt odniesienia.",
+    "deep": "Bez próby kontrolnej nigdy nie masz pewności, co naprawdę zadziałało. Jeśli podlejesz roślinę nowym nawozem i urośnie, skąd wiesz, czy pomógł nawóz, czy po prostu słońce i zwykła woda? Dopiero porównanie z bliźniaczą rośliną podlewaną samą wodą (próbą kontrolną) pozwala uczciwie ocenić efekt nawozu.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/jak-pracuje-biolog",
     "lessonTitle": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment"
   },
@@ -723,7 +1119,8 @@
       "zmienne",
       "zmiennych"
     ],
-    "short": "Każdy warunek lub cecha, które w doświadczeniu mogą się zmieniać. W rzetelnym eksperymencie celowo zmieniamy tylko jeden warunek naraz, żeby mieć pewność, co wywołało obserwowany skutek.",
+    "short": "Każdy warunek lub cecha, która w doświadczeniu może przyjmować różne wartości (np. temperatura, długość sznurka albo czas).",
+    "deep": "Klucz do uczciwego eksperymentu to rozdzielenie ról: zmienną niezależną zmieniasz celowo sam (to „pokrętło”, którym kręcisz), zmienną zależną mierzysz na końcu jako wynik, a całą resztę warunków trzymasz bez zmian. Jeśli przekręcisz dwa pokrętła naraz, nie będziesz wiedzieć, które z nich zmieniło wynik.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/jak-pracuje-biolog",
     "lessonTitle": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment"
   },
@@ -741,7 +1138,8 @@
       "komórkach",
       "komórkami"
     ],
-    "short": "Najmniejsza samodzielna jednostka budowy i życia każdego organizmu – maleńki, otoczony błoną układ, w którym zachodzą reakcje życiowe i który potrafi się dzielić.",
+    "short": "Najmniejsza samodzielna jednostka życia – maleńki, otoczony błoną mikroskopijny „pokój”, w którym zachodzą procesy życiowe i który potrafi dzielić się na kolejne komórki.",
+    "deep": "Ciało człowieka nie jest odlane z jednolitej masy jak plastikowa figurka – składa się z około 30 bilionów maleńkich żywych komórek współpracujących jak wielkie miasto. Część organizmów (jak bakterie czy pantofelek) to zaledwie jedna taka komórka, która sama robi wszystko, co potrzebne do życia.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/komorka-czlowieka",
     "lessonTitle": "Zajrzyj do wnętrza komórki"
   },
@@ -756,7 +1154,8 @@
       "błonie komórkowej",
       "błoną komórkową"
     ],
-    "short": "Cienka, elastyczna granica otaczająca każdą komórkę, która oddziela jej wnętrze od otoczenia i wybiera, jakie substancje mogą wnikać do środka oraz z niej wychodzić.",
+    "short": "Cienka, elastyczna granica otaczająca każdą komórkę, która oddziela jej wnętrze od otoczenia i kontroluje, co może wejść do środka, a co wyjść na zewnątrz.",
+    "deep": "Błona komórkowa nie jest szczelną foliową torebką – działa jak pilnie strzeżona granica z inteligentnymi bramkami białkowymi. Przepuszcza tlen, wodę i składniki pokarmowe, usuwa zbędne produkty przemiany materii, a jednocześnie chroni wnętrze przed chaosem z zewnątrz i odbiera sygnały od innych komórek.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/komorka-czlowieka",
     "lessonTitle": "Zajrzyj do wnętrza komórki"
   },
@@ -770,7 +1169,8 @@
       "mitochondriów",
       "mitochondriach"
     ],
-    "short": "Organellum komórkowe, w którym z udziałem tlenu zachodzi oddychanie komórkowe – uwalnianie energii z substancji pokarmowych do formy, którą komórka może od razu wykorzystać.",
+    "short": "Drobne organellum wewnątrz komórki, w którym z udziałem tlenu zachodzi oddychanie komórkowe – czyli uwalnianie energii z pokarmu.",
+    "deep": "Samo zjedzenie kanapki nie sprawia jeszcze, że mięsień może się skurczyć – komórka musi najpierw „przeliczyć” energię ukrytą w glukozie na drobne, natychmiast gotowe do użycia porcje (cząsteczki ATP). Właśnie tym zajmują się mitochondria. Dlatego najwięcej mitochondriów mają komórki pracujące bez wytchnienia, na przykład komórki mięśnia sercowego.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/komorka-czlowieka",
     "lessonTitle": "Zajrzyj do wnętrza komórki"
   },
@@ -781,9 +1181,147 @@
     "forms": [
       "DNA"
     ],
-    "short": "Cząsteczka będąca chemicznym zapisem informacji genetycznej – instrukcji budowy białek i funkcjonowania komórki, przekazywanej przy podziale komórkom potomnym.",
+    "short": "Długa cząsteczka będąca chemicznym zapisem informacji genetycznej – instrukcji budowy białek i działania całej komórki.",
+    "deep": "Pomyśl o DNA jak o książce przepisów zapisanej zaledwie czterema chemicznymi „literami” (A, T, C, G). Kolejność tych liter mówi komórce, jakie białka zbudować i kiedy je włączyć. Przed podziałem komórka kopiuje całą swoją księgę DNA, żeby każda nowa komórka otrzymała pełny zestaw instrukcji.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/komorka-czlowieka",
     "lessonTitle": "Zajrzyj do wnętrza komórki"
+  },
+  {
+    "id": "tkanka",
+    "term": "Tkanka",
+    "subjects": ["biologia"],
+    "forms": [
+      "tkanka",
+      "tkanki",
+      "tkance",
+      "tkankę",
+      "tkanką",
+      "tkanek",
+      "tkankach",
+      "tkankami"
+    ],
+    "short": "Zespół komórek o podobnej budowie i wspólnym pochodzeniu, które wyspecjalizowały się w wykonywaniu tego samego zadania w organizmie.",
+    "deep": "W organizmie wielokomórkowym panuje podział pracy jak w dużej firmie: nie każda komórka musi robić wszystko. Komórki mięśniowe łączą się w zespół potrafiący się kurczyć (tkanka mięśniowa), komórki nerwowe tworzą sieć przewodów (tkanka nerwowa), a ciasno ułożony nabłonek tworzy szczelną warstwę ochronną. Dopiero kilka współpracujących tkanek buduje cały narząd, na przykład serce czy żołądek.",
+    "lessonHref": "/lekcja/pp2026-sp-7-biologia/od-komorki-do-organizmu",
+    "lessonTitle": "Jedna komórka czy miliardy? Od komórki do organizmu"
+  },
+  {
+    "id": "enzym",
+    "term": "Enzym",
+    "subjects": ["biologia"],
+    "forms": [
+      "enzym",
+      "enzymu",
+      "enzymem",
+      "enzymy",
+      "enzymów",
+      "enzymami"
+    ],
+    "short": "Specjalistyczne białko wytwarzane przez organizm, które wielokrotnie przyspiesza określoną reakcję chemiczną – na przykład rozkładanie pokarmu – i samo się przy tym nie zużywa.",
+    "deep": "Bez enzymów trawienie jednej kanapki trwałoby całe tygodnie, a nie godziny. Każdy enzym działa jak klucz pasujący do jednego konkretnego zamka: jeden tnie wyłącznie skrobię na proste cukry, inny wyłącznie białka, a jeszcze inny tłuszcze. Po rozcięciu jednej cząsteczki enzym jest od razu gotowy do następnej – i potrzebuje do tego odpowiedniej temperatury oraz odczynu (pH).",
+    "example": "Amylaza w ślinie zaczyna rozkładać skrobię z chleba już w jamie ustnej – dlatego długo żuta bułka staje się lekko słodkawa.",
+    "lessonHref": "/lekcja/pp2026-sp-7-biologia/trawienie-i-wchlanianie",
+    "lessonTitle": "Trawienie, wchłanianie i bakterie jelitowe"
+  },
+  {
+    "id": "oddychanie-komorkowe",
+    "term": "Oddychanie komórkowe",
+    "subjects": ["biologia"],
+    "forms": [
+      "oddychanie komórkowe",
+      "oddychania komórkowego",
+      "oddychaniu komórkowym",
+      "oddychaniem komórkowym"
+    ],
+    "short": "Proces chemiczny zachodzący wewnątrz żywych komórek (głównie w mitochondriach), podczas którego z glukozy i tlenu uwalniana jest energia, a powstają dwutlenek węgla i woda.",
+    "deep": "Nie myl oddychania komórkowego z samym nabieraniem powietrza do płuc! Wdech i wydech to tylko „dostawa” tlenu z powietrza i „odbiór” dwutlenku węgla – właściwe oddychanie dzieje się głęboko w bilionach Twoich komórek. Przypomina ono bardzo ostrożne, kontrolowane spalanie paliwa: zamiast płomienia komórka uwalnia energię małymi, bezpiecznymi porcjami na ruch, wzrost i utrzymanie ciepła ciała.",
+    "lessonHref": "/lekcja/pp2026-sp-7-biologia/droga-tlenu",
+    "lessonTitle": "Droga tlenu i energia z pokarmu"
+  },
+  {
+    "id": "homeostaza",
+    "term": "Homeostaza",
+    "subjects": ["biologia"],
+    "forms": [
+      "homeostaza",
+      "homeostazy",
+      "homeostazę",
+      "homeostazie",
+      "homeostazą"
+    ],
+    "short": "Zdolność organizmu do utrzymywania względnie stałych warunków wewnętrznych (np. temperatury ciała, poziomu glukozy i ilości wody) mimo zmian w otoczeniu.",
+    "deep": "Homeostaza nie oznacza bezruchu – to ciągła, aktywna praca „na żywo”, jak jazda na rowerze, na którym bez przerwy robisz drobne korekty kierownicą, żeby utrzymać równowagę. Kiedy wychodzisz na mróz, organizm zwęża naczynia w skórze i wywołuje dreszcze; kiedy biegniesz w upale, włącza pocenie – wszystko po to, by komórki w środku miały wciąż bezpieczne ok. 36,6 °C.",
+    "lessonHref": "/lekcja/pp2026-sp-7-biologia/homeostaza-i-skora",
+    "lessonTitle": "Homeostaza i skóra"
+  },
+  {
+    "id": "hormon",
+    "term": "Hormon",
+    "subjects": ["biologia"],
+    "forms": [
+      "hormon",
+      "hormonu",
+      "hormonem",
+      "hormony",
+      "hormonów",
+      "hormonami"
+    ],
+    "short": "Chemiczny „posłaniec” wytwarzany przez gruczoł dokrewny i wysyłany przez krew do innych narządów, żeby wydać im konkretne polecenie (np. przyspieszyć pracę serca lub zmagazynować cukier).",
+    "deep": "Układ nerwowy działa jak szybki kabel telefoniczny (błyskawiczny sygnał do jednego punktu), a hormony działają jak „listy rozsyłane pocztą krwionośną” po całym ciele. Chociaż płyną z krwią wszędzie, reagują na nie wyłącznie te komórki, które mają na sobie odpowiedni „zamek” (receptor) pasujący do kształtu danego hormonu.",
+    "example": "Insulina wydzielana przez trzustkę po posiłku daje komórkom sygnał do pobrania glukozy z krwi.",
+    "lessonHref": "/lekcja/pp2026-sp-7-biologia/hormony",
+    "lessonTitle": "Hormony – chemiczni posłańcy"
+  },
+  {
+    "id": "luk-odruchowy",
+    "term": "Łuk odruchowy",
+    "subjects": ["biologia"],
+    "forms": [
+      "łuk odruchowy",
+      "łuku odruchowego",
+      "łuku odruchowym",
+      "łukiem odruchowym"
+    ],
+    "short": "Najkrótsza droga, jaką przebywa impuls nerwowy od wykrycia bodźca przez receptor aż do natychmiastowej reakcji mięśnia lub gruczołu.",
+    "deep": "Gdy przypadkiem dotkniesz gorącego garnka, czekanie na świadomą decyzję mózgu trwałoby zbyt długo – skończyłoby się poparzeniem. Łuk odruchowy działa jak „ekspresowy skrót ratunkowy”: sygnał wpada z receptora do rdzenia kręgowego i od razu wraca rozkazem cofnięcia dłoni, a informacja o bólu dociera do mózgu ułamek sekundy później.",
+    "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/t-iv-3",
+    "lessonTitle": "Łuk odruchowy i odruchy w codziennych czynnościach"
+  },
+  {
+    "id": "szczepionka",
+    "term": "Szczepionka",
+    "subjects": ["biologia"],
+    "forms": [
+      "szczepionka",
+      "szczepionki",
+      "szczepionkę",
+      "szczepionką",
+      "szczepionek",
+      "szczepienia",
+      "szczepienie",
+      "szczepień"
+    ],
+    "short": "Preparat medyczny zawierający bezpieczny fragment lub osłabioną postać drobnoustroju (albo instrukcję jego jednego białka), który uczy układ odpornościowy obrony przed chorobą bez jej przechorowania.",
+    "deep": "Szczepionka działa dokładnie jak „trening na sucho” albo list gończy pokazany strażnikom, zanim groźny włamywacz w ogóle pojawi się w mieście. Układ odpornościowy spokojnie poznaje kształt intruza i tworzy komórki pamięci. Jeśli później zaatakuje prawdziwy wirus lub bakteria, obrona uruchamia się w kilka godzin zamiast wielu dni – zwykle zanim zdążą pojawić się objawy.",
+    "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/t-v-6",
+    "lessonTitle": "Jak działają szczepionki i odporność populacyjna"
+  },
+  {
+    "id": "alergen",
+    "term": "Alergen",
+    "subjects": ["biologia"],
+    "forms": [
+      "alergen",
+      "alergenu",
+      "alergenem",
+      "alergeny",
+      "alergenów",
+      "alergenami"
+    ],
+    "short": "Substancja sama w sobie nieszkodliwa dla większości ludzi (np. pyłek brzozy, białko orzeszków czy roztocza), która u osoby uczulonej wywołuje gwałtowną reakcję układu odpornościowego.",
+    "deep": "Alergen nie jest trucizną ani zarazkiem – problemem nie jest sam pyłek czy orzeszek, lecz „fałszywy alarm” nadwrażliwego układu odpornościowego, który myli niegroźną cząsteczkę z poważnym zagrożeniem i uruchamia obronę wywołującą katar, wysypkę albo duszność.",
+    "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/t-v-8",
+    "lessonTitle": "Alergie i choroby autoimmunologiczne"
   },
   {
     "id": "mutacja",
@@ -797,10 +1335,10 @@
       "mutacje",
       "mutacjami"
     ],
-    "short": "Losowa, trwała zmiana w zapisie DNA powstająca najczęściej jako błąd przy kopiowaniu materiału genetycznego. Może być obojętna, szkodliwa albo – w określonym środowisku – korzystna.",
-    "deep": "Mutacje nie powstają „na zamówienie” ani „po to”, żeby organizm przetrwał. Zachodzą przypadkowo, a dopiero środowisko (dobór naturalny) przesiewa, które z nich zwiększają szanse na przeżycie i potomstwo.",
+    "short": "Losowa, trwała zmiana w zapisie DNA, powstająca najczęściej jak literówka podczas kopiowania materiału genetycznego.",
+    "deep": "Mutacje nie powstają „na zamówienie” ani „po to”, żeby organizm lepiej przetrwał – zdarzają się przypadkowo, tak jak błąd przepisującego długą książkę. Większość jest obojętna albo szkodliwa, ale czasem trafia się „literówka”, która w nowych warunkach okazuje się pomocna – i właśnie z takich przypadkowych różnic korzysta dobór naturalny.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/gatunek-i-dobor-naturalny",
-    "lessonTitle": "Gatunek, zmienność i dobór naturalny"
+    "lessonTitle": "Skąd się biorą gatunki? Izolacja i dobór naturalny"
   },
   {
     "id": "dobor-naturalny",
@@ -812,10 +1350,10 @@
       "doborowi naturalnemu",
       "doborem naturalnym"
     ],
-    "short": "Mechanizm ewolucji polegający na tym, że osobniki posiadające cechy lepiej pasujące do danych warunków częściej przeżywają i wydają więcej potomstwa, więc ich warianty genów stają się z pokolenia na pokolenie częstsze.",
-    "deep": "Dobór naturalny nie „planuje” ani nie „dąży do doskonałości” – działa jak bezosobowy filtr sprawdzający, kto w obecnych warunkach skuteczniej przekaże swoje geny dalej.",
+    "short": "Mechanizm ewolucji sprawiający, że osobniki o cechach lepiej pasujących do danego środowiska częściej przeżywają i wydają więcej potomstwa, więc ich geny stają się coraz częstsze.",
+    "deep": "Dobór naturalny niczego nie „planuje” i nie dąży do jakiegoś wymyślonego ideału. Działa jak zupełnie bezosobowe sito: w każdej populacji osobniki trochę się od siebie różnią, a środowisko po prostu „przepuszcza” do kolejnego pokolenia więcej dzieci tych osobników, którym w obecnych warunkach udało się lepiej przetrwać.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/gatunek-i-dobor-naturalny",
-    "lessonTitle": "Gatunek, zmienność i dobór naturalny"
+    "lessonTitle": "Skąd się biorą gatunki? Izolacja i dobór naturalny"
   },
   {
     "id": "pula-genowa",
@@ -826,9 +1364,10 @@
       "puli genowej",
       "pulę genową"
     ],
-    "short": "Cały zestaw wszystkich wariantów genów (alleli) występujących u wszystkich osobników danej populacji. Ewolucja to zmiana częstości tych wariantów w puli genowej w kolejnych pokoleniach.",
+    "short": "Zbiór wszystkich wersji genów (alleli) obecnych łącznie u wszystkich osobników danej populacji lub gatunku.",
+    "deep": "Wyobraź sobie wszystkie geny całej populacji jak jedną wielką talię kart, z której każde nowe pokolenie losuje swoje układy. Dopóki osobniki mogą się ze sobą krzyżować, korzystają ze wspólnej talii. Gdy populację rozdzieli np. głęboki kanion, powstają dwie osobne talie – a ewolucja to stopniowa zmiana tego, jakich kart jest w talii więcej, a jakich mniej.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/gatunek-i-dobor-naturalny",
-    "lessonTitle": "Gatunek, zmienność i dobór naturalny"
+    "lessonTitle": "Skąd się biorą gatunki? Izolacja i dobór naturalny"
   },
   {
     "id": "antybiotyk",
@@ -842,9 +1381,10 @@
       "antybiotyków",
       "antybiotykami"
     ],
-    "short": "Lek, który zabija bakterie lub hamuje ich namnażanie, atakując struktury obecne w komórce bakteryjnej (np. ścianę komórkową). Antybiotyki w ogóle nie działają na wirusy.",
+    "short": "Lek zwalczający wyłącznie bakterie – niszczy ich komórki albo zatrzymuje ich dzielenie się. Na wirusy (np. grypę czy zwykłe przeziębienie) w ogóle nie działa.",
+    "deep": "Dlaczego antybiotyk zabija bakterie, a oszczędza komórki człowieka – i dlaczego jest bezradny wobec wirusów? Bo celuje w konkretne elementy, które mają bakterie (np. bakteryjną ścianę komórkową lub bakteryjne rybosomy). Wirusy w ogóle nie są komórkami i nie mają tych części, więc antybiotyk nie ma się do czego w nich przyczepić.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/lekoopornosc-bakterii",
-    "lessonTitle": "Lekooporność bakterii: ewolucja, którą widać na własne oczy"
+    "lessonTitle": "Lekooporność bakterii: ewolucja na naszych oczach"
   },
   {
     "id": "lekoopornosc",
@@ -859,10 +1399,10 @@
       "antybiotykooporność",
       "antybiotykooporności"
     ],
-    "short": "Zdolność szczepu bakterii do przeżycia i namnażania się mimo obecności antybiotyku, który wcześniej skutecznie zwalczał te drobnoustroje.",
-    "deep": "To nie człowiek staje się oporny na lek, tylko populacja bakterii ewoluuje pod presją antybiotyku: wrażliwe giną, a pojedyncze zmutowane bakterie przeżywają i zajmują całe miejsce.",
+    "short": "Zdolność szczepu bakterii do przetrwania i namnażania się mimo podania antybiotyku, który wcześniej skutecznie je zabijał.",
+    "deep": "Wbrew częstemu nieporozumieniu to nie organizm człowieka „uodparnia się” na lek – to bakterie ewoluują na naszych oczach. Gdy w milionach bakterii trafi się kilka z losową mutacją chroniącą przed lekiem, a kuracja zostanie przerwana za wcześnie, wrażliwe bakterie giną, a oporne zajmują całe zwolnione miejsce.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/lekoopornosc-bakterii",
-    "lessonTitle": "Lekooporność bakterii: ewolucja, którą widać na własne oczy"
+    "lessonTitle": "Lekooporność bakterii: ewolucja na naszych oczach"
   },
   {
     "id": "synapsa",
@@ -880,9 +1420,10 @@
       "synaps",
       "synapsach"
     ],
-    "short": "Miejsce komunikacji między dwiema komórkami nerwowymi (albo między neuronem a mięśniem czy gruczołem), gdzie impuls elektryczny zamienia się w sygnał chemiczny przekazywany przez mikroskopijną szczelinę.",
+    "short": "Mikroskopijne połączenie między dwiema komórkami nerwowymi (albo między neuronem a mięśniem czy gruczołem), przez które przekazywany jest sygnał.",
+    "deep": "Większość komórek nerwowych wcale się ze sobą bezpośrednio nie styka – dzieli je maleńka przerwa (szczelina synaptyczna). Gdy impuls elektryczny dobiega do końca pierwszego neuronu, nie „przeskakuje” jak iskra, lecz powoduje wyrzucenie chemicznych posłańców (neuroprzekaźników), które przepływają na drugą stronę i uruchamiają następną komórkę. Właśnie wzmacnianie często używanych synaps sprawia, że uczymy się nowych umiejętności.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/synapsa-uklad-nagrody-hormony",
-    "lessonTitle": "Synapsa, układ nagrody i regulacja hormonalna"
+    "lessonTitle": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów"
   },
   {
     "id": "neuroprzekaznik",
@@ -896,9 +1437,10 @@
       "neuroprzekaźników",
       "neuroprzekaźnikami"
     ],
-    "short": "Cząsteczka chemiczna (np. dopamina, serotonina, acetylocholina), którą neuron uwalnia do szczeliny synaptycznej, żeby przekazać sygnał pobudzający lub hamujący kolejnej komórce.",
+    "short": "Substancja chemiczna (np. dopamina, serotonina czy acetylocholina), za pomocą której jedna komórka nerwowa przekazuje sygnał kolejnej komórce w synapsie.",
+    "deep": "Neuroprzekaźnik działa jak krótka wiadomość przerzucana z brzegu na brzeg nad wąskim kanałem synapsy. Jedne neuroprzekaźniki mówią następnej komórce „odpal sygnał dalej!” (pobudzają), inne mówią „uspokój się, wstrzymaj sygnał” (hamują). Wiele leków oraz substancji uzależniających działa właśnie dlatego, że naśladują neuroprzekaźniki albo zakłócają ich sprzątanie ze szczeliny.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/synapsa-uklad-nagrody-hormony",
-    "lessonTitle": "Synapsa, układ nagrody i regulacja hormonalna"
+    "lessonTitle": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów"
   },
   {
     "id": "sprzezenie-zwrotne-ujemne",
@@ -912,8 +1454,9 @@
       "ujemnego sprzężenia zwrotnego",
       "ujemnym sprzężeniu zwrotnym"
     ],
-    "short": "Mechanizm samoregulacji działający jak termostat: gdy poziom jakiegoś parametru (np. hormonu lub glukozy) rośnie zbyt wysoko, sam ten wzrost uruchamia hamulec, który przywraca równowagę.",
+    "short": "Mechanizm samoregulacji, w którym zbyt wysoki poziom jakiejś substancji (np. hormonu) automatycznie hamuje jej dalsze wytwarzanie, a zbyt niski ponownie je włącza.",
+    "deep": "Działa dokładnie jak termostat w ogrzewaniu mieszkania: gdy w pokoju robi się za ciepło, sam wzrost temperatury wyłącza piec; gdy pokój przestygnie, spadek temperatury znów piec uruchamia. Słowo „ujemne” nie oznacza tu niczego złego – znaczy po prostu „przeciwdziałające wychyleniu”, dzięki czemu organizm stabilnie trzyma równowagę.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/synapsa-uklad-nagrody-hormony",
-    "lessonTitle": "Synapsa, układ nagrody i regulacja hormonalna"
+    "lessonTitle": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów"
   }
 ]

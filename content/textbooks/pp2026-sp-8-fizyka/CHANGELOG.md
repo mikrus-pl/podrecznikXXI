@@ -2,6 +2,16 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.2.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego podręcznika fizyki dla klasy VIII (40/40 lekcji, 100%)** – przeredagowano surowe tytuły z podstawy na przyjazne tytuły dla ucznia i dopisano wszystkie 37 brakujących lekcji (status `szkic`), nie modyfikując trzech istniejących lekcji o prądzie:
+  - **Siły, ruch i energia (18 lekcji):** siły wokół nas, siła wypadkowa i równowaga, siłomierz, masa a ciężar, I i III zasada dynamiki, prędkość i przyspieszenie, II zasada dynamiki, praca mechaniczna, formy i zasada zachowania energii oraz wymagania do wyboru: prawo Archimedesa, spadek swobodny, ciśnienie (wzór, przyroda/technika, ciśnienie atmosferyczne), obliczanie $E_k$ i $\Delta E_p$, moc oraz zasada dźwigni.
+  - **Prąd elektryczny (+5 lekcji → 8/8):** budowanie obwodów i skutki prądu, napięcie/natężenie i miernik uniwersalny, domowa sieć i bezpieczeństwo, badanie zależności $I(U)$ dla opornika, żarówki i diody LED oraz obsługa próbnika napięcia.
+  - **Ziemia i Wszechświat (7 lekcji):** metody poznawania Kosmosu, Układ Słoneczny i galaktyki, metoda tranzytu egzoplanet, bilans energetyczny planety i klimat, działo Newtona i ruch orbitalny, stan nieważkości oraz rozszerzający się Wszechświat.
+  - **Doświadczenia edukacyjne i projekty (7 jednostek):** laboratorium badawcze, doświadczenie pokazowe, projekt interdyscyplinarny, model fizyczny, obserwacje nocnego nieba, debata naukowa i spacer badawczy po instalacji elektrycznej.
+
 ## [0.1.1] – 2026-11-28
 
 ### Zmieniono

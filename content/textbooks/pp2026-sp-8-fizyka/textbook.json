@@ -8,188 +8,216 @@
   "variant": null,
   "title": "Fizyka",
   "subtitle": "Klasa VIII szkoły podstawowej – podstawa programowa 2026",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Początek rozdziału o prądzie elektrycznym ze scenami 3D: co naprawdę dzieje się w przewodzie, którędy płynie energia z baterii do żarówki i jak z prądu zmiennego powstaje fala elektromagnetyczna. Kolejne rozdziały (siły i energia, pomiary w obwodach, Kosmos) są w przygotowaniu.",
+  "description": "Kompletny podręcznik fizyki dla klasy VIII (4 rozdziały, 40 gotowych lekcji): siły, ruch, zasady dynamiki, praca, energia, ciśnienie, prawo Archimedesa i dźwignia, prąd elektryczny od wnętrza metalu po domową instalację i bezpieczeństwo, Ziemia i Wszechświat oraz praktyczne doświadczenia edukacyjne i projekty.",
   "chapters": [
     {
       "id": "r-3-sily-ruch-i-energia",
       "title": "Siły, ruch i energia",
-      "summary": "Uczeń:",
+      "summary": "Od sił działających wokół nas przez trzy zasady dynamiki Newtona, ruch, pracę i zachowanie energii aż po prawo Archimedesa, ciśnienie, moc i zasadę dźwigni. Dział 3 podstawy.",
       "sections": [
         "3"
       ],
       "lessons": [
         {
           "id": "t-3-1",
-          "title": "Obserwuje i opisuje skutki działania sił: ciężkości, nacisku, oporu, tarcia, wyporu…",
+          "title": "Siły wokół nas: ciężkość, tarcie, opór, nacisk, wypór i siły bez dotyku",
+          "summary": "Czym jest siła jako oddziaływanie, jakie wywołuje skutki oraz przegląd siedmiu rodzajów sił w codzienności.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.1"
           ]
         },
         {
           "id": "t-3-2",
-          "title": "Wyznacza dla sił o tym samym kierunku siłę wypadkową oraz stosuje warunek równowagi sił",
+          "title": "Siła wypadkowa i równowaga sił",
+          "summary": "Wyznaczanie siły wypadkowej wzdłuż jednej prostej oraz warunek równowagi sił w spoczynku i w ruchu jednostajnym.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.2"
           ]
         },
         {
           "id": "t-3-3",
-          "title": "Mierzy wartość siły za pomocą siłomierza",
+          "title": "Siłomierz: jak zmierzyć siłę w niutonach?",
+          "summary": "Budowa i odczyt siłomierza, zakres i działka elementarna, pomiar ciężaru oraz siły tarcia.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.3"
           ]
         },
         {
           "id": "t-3-4",
-          "title": "Stosuje w obliczeniach związek między wartością siły ciężkości (ciężarem), masą i…",
+          "title": "Masa a ciężar: ile ważysz na Ziemi i na Księżycu?",
+          "summary": "Różnica między niezmienną masą w kilogramach a ciężarem w niutonach oraz obliczenia ze wzoru Fg = m · g.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.4"
           ]
         },
         {
           "id": "t-3-5",
-          "title": "Demonstruje I i III zasadę dynamiki i stosuje je do opisu zjawisk",
+          "title": "Bezwładność i wzajemność: I i III zasada dynamiki Newtona",
+          "summary": "Dlaczego ciało w ruchu nie potrzebuje stałego pchania oraz dlaczego siły zawsze występują w parach na dwóch różnych ciałach.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.5"
           ]
         },
         {
           "id": "t-3-6",
-          "title": "Analizuje i stosuje do rozwiązywania problemów związki: między prędkością, drogą i czasem dla…",
+          "title": "Prędkość, droga, czas i przyspieszenie",
+          "summary": "Ruch jednostajny prostoliniowy, przeliczanie m/s i km/h oraz przyspieszenie jako tempo zmiany prędkości.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.6"
           ]
         },
         {
           "id": "t-3-7",
-          "title": "Demonstruje II zasadę dynamiki, formułuje ją ilościowo i stosuje w obliczeniach dla ruchu…",
+          "title": "Siła zmienia ruch: II zasada dynamiki Newtona",
+          "summary": "Zależność przyspieszenia od siły wypadkowej i masy (a = Fw / m), definicja 1 N i zadania obliczeniowe.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.7"
           ]
         },
         {
           "id": "t-3-8",
-          "title": "Demonstruje wykonanie pracy przez siłę oraz wykorzystuje w prostych obliczeniach związek między…",
+          "title": "Praca mechaniczna: kiedy siła naprawdę wykonuje pracę?",
+          "summary": "Praca jako przekazywanie energii (W = F · s), jednostka 1 J oraz dlaczego trzymanie ciężaru w bezruchu daje 0 J pracy.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.8"
           ]
         },
         {
           "id": "t-3-9",
-          "title": "Podaje przykłady różnych form energii (kinetycznej, potencjalnej grawitacji, potencjalnej…",
+          "title": "Formy energii w przyrodzie i w urządzeniach",
+          "summary": "Energia kinetyczna, potencjalna grawitacji i sprężystości, cieplna, fal i elektryczna oraz łańcuchy ich przemian.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.9"
           ]
         },
         {
           "id": "t-3-10",
-          "title": "Opisuje jakościowo zasadę zachowania energii na przykładach",
+          "title": "Zasada zachowania energii: nic nie ginie",
+          "summary": "Jakościowa księgowość energii, dlaczego huśtawka się zatrzymuje (rozpraszanie w ciepło) i dlaczego nie istnieje perpetuum mobile.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.10"
           ]
         },
         {
           "id": "t-3-p1-1",
-          "title": "Odkrywa doświadczalnie prawo Archimedesa i stosuje je do rozwiązywania problemów",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Dlaczego statek pływa? Prawo Archimedesa",
+          "summary": "Siła wyporu równa ciężarowi wypartej cieczy, warunki pływania i tonięcia oraz okręty podwodne i balony.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.1"
           ]
         },
         {
           "id": "t-3-p1-2",
-          "title": "Analizuje spadek swobodny jako przykład ruchu jednostajnie zmiennego",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Spadek swobodny: rozpędzanie przez grawitację",
+          "summary": "Spadek swobodny jako ruch jednostajnie przyspieszony z przyspieszeniem g i dlaczego masa nie przyspiesza spadania w próżni.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.2"
           ]
         },
         {
           "id": "t-3-p1-3",
-          "title": "Stosuje w obliczeniach związek między ciśnieniem, wartością siły nacisku i polem powierzchni",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Ciśnienie: dlaczego narty nie zapadają się w śniegu?",
+          "summary": "Związek ciśnienia, siły nacisku i pola powierzchni (p = F / S), paskale i przeliczanie jednostek pola.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.3"
           ]
         },
         {
           "id": "t-3-p1-4",
-          "title": "Stosuje pojęcie ciśnienia do opisu zjawisk w przyrodzie i technice",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Ciśnienie w przyrodzie, technice i naszym ciele",
+          "summary": "Zwiększanie i zmniejszanie ciśnienia w narzędziach, przyrodzie i maszynach, ciśnienie w cieczach i podnośniki hydrauliczne.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.4"
           ]
         },
         {
           "id": "t-3-p1-5",
-          "title": "Demonstruje istnienie ciśnienia atmosferycznego",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Ocean powietrza nad nami: ciśnienie atmosferyczne",
+          "summary": "Doświadczenia dowodzące ciśnienia atmosferycznego (szklanka z kartką, słomka, przyssawka, półkule magdeburskie) i barometr.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.5"
           ]
         },
         {
           "id": "t-3-p1-6",
-          "title": "Oblicza energię kinetyczną ciała i zmianę jego energii potencjalnej grawitacji",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Obliczamy energię kinetyczną i potencjalną grawitacji",
+          "summary": "Obliczenia Ek = mv²/2 i ΔEp = mgΔh, rola kwadratu prędkości w drodze hamowania i przemiany energii.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.6"
           ]
         },
         {
           "id": "t-3-p1-7",
-          "title": "Opisuje moc jako tempo wykonywania pracy lub przekazywania energii, stosuje w obliczeniach…",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Moc: jak szybko płynie energia?",
+          "summary": "Moc jako tempo wykonywania pracy i przekazywania energii (P = W / t), waty, kilowaty i proste zadania.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.7"
           ]
         },
         {
           "id": "t-3-p1-8",
-          "title": "Demonstruje, analizuje oraz stosuje w obliczeniach zasadę dźwigni",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Zasada dźwigni: małą siłą podnieś ciężar",
+          "summary": "Ramię siły, warunek równowagi dźwigni F1 · r1 = F2 · r2, złota zasada mechaniki oraz dźwignie w narzędziach i ciele.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "3.p1.8"
           ]
@@ -199,7 +227,7 @@
     {
       "id": "r-4-prad-elektryczny",
       "title": "Prąd elektryczny",
-      "summary": "Co naprawdę płynie w przewodzie, którędy wędruje energia i jak z prądu powstaje fala. Dalej: obwody, pomiary i bezpieczeństwo. Dział 4 podstawy.",
+      "summary": "Co naprawdę płynie w przewodzie, którędy wędruje energia i jak z prądu powstaje fala. Dalej: obwody, miernik uniwersalny, charakterystyki I(U), próbnik napięcia i bezpieczeństwo. Dział 4 podstawy.",
       "sections": [
         "4"
       ],
@@ -242,47 +270,55 @@
         },
         {
           "id": "t-4-2",
-          "title": "Buduje obwody elektryczne, obserwuje i omawia skutki przepływu prądu w tych obwodach",
+          "title": "Budujemy obwody elektryczne i badamy skutki przepływu prądu",
+          "summary": "Elementy obwodu, połączenia szeregowe i równoległe, zwarcie oraz cieplne, magnetyczne, świetlne i chemiczne skutki prądu.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "4.2"
           ]
         },
         {
           "id": "t-4-3",
-          "title": "Mierzy napięcie elektryczne i natężenie prądu miernikiem uniwersalnym, rysuje schematy obwodów…",
+          "title": "Napięcie, natężenie i miernik uniwersalny",
+          "summary": "Wolt i amper, schematy z miernikami oraz dlaczego woltomierz wpinamy równolegle, a amperomierz szeregowo.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "4.3"
           ]
         },
         {
           "id": "t-4-4",
-          "title": "Omawia zasady bezpiecznego i efektywnego korzystania z domowej sieci elektrycznej",
+          "title": "Domowa sieć elektryczna: bezpiecznie i oszczędnie",
+          "summary": "Przewody L, N i uziemienie PE, wyłącznik nadprądowy i różnicowoprądowy RCD, zasady bezpieczeństwa i oszczędzanie prądu.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "4.4"
           ]
         },
         {
           "id": "t-4-p1-1",
-          "title": "Bada doświadczalnie zależność natężenia prądu od napięcia dla co najmniej dwóch odbiorników…",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Opornik, żarówka i dioda: jak prąd zależy od napięcia?",
+          "summary": "Badanie zależności I(U): liniowy opornik (prawo Ohma), rozgrzewający się żarnik żarówki i jednokierunkowa dioda LED.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "4.p1.1"
           ]
         },
         {
           "id": "t-4-p1-2",
-          "title": "Posługuje się próbnikiem napięcia",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Próbnik napięcia: bezpieczne sprawdzanie gniazdka",
+          "summary": "Jak działa próbnik z neonówką i dużym opornikiem, odróżnianie fazy od zera oraz zasady bezpiecznego testu.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "4.p1.2"
           ]
@@ -292,73 +328,84 @@
     {
       "id": "r-5-ziemia-i-wszechswiat",
       "title": "Ziemia i Wszechświat",
-      "summary": "Uczeń:",
+      "summary": "Jak badamy Kosmos na odległość: teleskopy, Układ Słoneczny i galaktyki, metoda tranzytu, bilans energetyczny planety, działo Newtona, stan nieważkości i rozszerzający się Wszechświat. Dział 5 podstawy.",
       "sections": [
         "5"
       ],
       "lessons": [
         {
           "id": "t-5-1",
-          "title": "Opisuje wybrane metody poznawania Kosmosu",
+          "title": "Jak poznajemy Kosmos? Teleskopy, sondy i fale",
+          "summary": "Teleskopy optyczne, kosmiczne i radiowe, widmo światła jako kod kreskowy gwiazd, sondy kosmiczne i fale grawitacyjne.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.1"
           ]
         },
         {
           "id": "t-5-2",
-          "title": "Wymienia podstawowe cechy układu planetarnego i galaktyki, wskazuje, że Układ Słoneczny jest…",
+          "title": "Układ Słoneczny, Galaktyka i miliardy innych światów",
+          "summary": "Cechy układu planetarnego i galaktyki, rok świetlny jako jednostka odległości oraz miejsce Ziemi we Wszechświecie.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.2"
           ]
         },
         {
           "id": "t-5-3",
-          "title": "Demonstruje na modelu i wyjaśnia metodę tranzytu",
+          "title": "Metoda tranzytu: jak odkrywamy obce planety?",
+          "summary": "Spadki jasności gwiazdy na krzywej blasku, wyznaczanie rozmiaru i okresu obiegu egzoplanety oraz prosty model do klasy.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.3"
           ]
         },
         {
           "id": "t-5-4",
-          "title": "Opisuje jakościowo bilans energetyczny planety w Układzie Słonecznym oraz skutki jego…",
+          "title": "Bilans energetyczny planety i zmiana klimatu",
+          "summary": "Promieniowanie słoneczne kontra promieniowanie cieplne planety, równowaga radiacyjna, średnia temperatura i porównanie Ziemi, Wenus i Marsa.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.4"
           ]
         },
         {
           "id": "t-5-p1-1",
-          "title": "Wyjaśnia możliwość ruchu po orbicie kołowej pod wpływem siły grawitacji, odwołując się do…",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Działo Newtona: dlaczego planety i satelity nie spadają?",
+          "summary": "Ruch po okręgu pod wpływem siły grawitacji, pierwsza prędkość kosmiczna i doświadczenie myślowe z działem Newtona.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.p1.1"
           ]
         },
         {
           "id": "t-5-p1-2",
-          "title": "Wyjaśnia, na czym polega stan nieważkości",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Stan nieważkości: ciągłe spadanie na orbicie",
+          "summary": "Dlaczego na orbicie wciąż działa silna grawitacja, czym naprawdę jest nieważkość i dlaczego woda nie leci ze spadającej butelki.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.p1.2"
           ]
         },
         {
           "id": "t-5-p1-3",
-          "title": "Demonstruje na modelu i opisuje, na czym polega rozszerzanie się Wszechświata",
-          "summary": "Wymagania do wyboru. Uczeń",
+          "title": "Rozszerzający się Wszechświat",
+          "summary": "Odkrycie Hubble’a, model balonu i ciasta z rodzynkami oraz dlaczego rozszerza się sama przestrzeń między galaktykami.",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "5.p1.3"
           ]
@@ -367,77 +414,85 @@
     },
     {
       "id": "r-p1-doswiadczenia-edukacyjne",
-      "title": "Doświadczenia edukacyjne",
-      "summary": "W ramach zajęć z fizyki uczniowie zdobywają doświadczenia edukacyjne, które rozwijają ich myślenie krytyczne i analityczne, a także budują poczucie sprawczości. Doświadczenia edukacyjne mają charakter praktyczny, wzmacniają kompetencje fundamentalne i przekrojowe oraz rozwijają umiejętności komunikacyjne i współpracę. Uczeń w cyklu kształcenia fizyki:",
+      "title": "Doświadczenia edukacyjne i projekty",
+      "summary": "Praktyczne ścieżki badawcze i projektowe klasy VIII: własne badanie od pytania do wniosku, pokaz zjawiska, projekt interdyscyplinarny, budowa modelu, obserwacje nieba, debata i spacer po instalacji elektrycznej.",
       "sections": [
         "p1"
       ],
       "lessons": [
         {
           "id": "t-p1-1",
-          "title": "Indywidualnie lub w grupie przeprowadza badanie, w którego ramach wybiera problem badawczy…",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Laboratorium badawcze: własny problem od pytania do wniosku",
+          "summary": "Przewodnik zespołowego badania od wyboru problemu i hipotezy przez pomiary z kontrolą zmiennych aż po analizę niepewności i wnioski.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.1"
           ]
         },
         {
           "id": "t-p1-2-a",
-          "title": "Indywidualnie lub w grupie przygotowuje i prezentuje w formie ustalonej z nauczycielem…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Doświadczenie pokazowe: zjawisko fizyczne na żywo",
+          "summary": "Jak zaplanować, bezpiecznie przetestować i poprowadzić na forum klasy angażujący pokaz fizyczny z hipotezami publiczności.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.a"
           ]
         },
         {
           "id": "t-p1-2-b",
-          "title": "Indywidualnie lub w grupie rozwiązuje w formie projektu interdyscyplinarny problem związany z…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Projekt interdyscyplinarny: fizyka w codziennym życiu",
+          "summary": "Rozwiązywanie realnych problemów łączących fizykę z matematyką i ekologią: audyt energetyczny, bezpieczna jazda rowerem, izolacja cieplna.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.b"
           ]
         },
         {
           "id": "t-p1-2-c",
-          "title": "Indywidualnie lub w grupie przygotowuje model fizyczny urządzenia lub zjawiska i prezentuje go…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Model fizyczny urządzenia lub zjawiska",
+          "summary": "Budowa działającego modelu z prostych materiałów (dźwig hydrauliczny, prosty silnik, model tranzytu) i krytyczna analiza jego uproszczeń.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.c"
           ]
         },
         {
           "id": "t-p1-2-d",
-          "title": "Prowadzi proste obserwacje astronomiczne nocnego nieba (np. identyfikuje gwiazdozbiory…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Obserwacje nocnego nieba: gwiazdozbiory i planety",
+          "summary": "Poradnik obserwacji z mapą nieba i aplikacją: adaptacja wzroku do ciemności, Gwiazda Polarna, planety a gwiazdy i dziennik obserwacji.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.d"
           ]
         },
         {
           "id": "t-p1-2-e",
-          "title": "Bierze aktywny udział w debacie na temat związany z fizyką, nauką, techniką i technologią oraz…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Debata naukowa: fizyka, technologia i przyszłość",
+          "summary": "Przygotowanie argumentów opartych na faktach i źródłach, unikanie błędów logicznych oraz zasady rzetelnej debaty szkolnej.",
+          "kind": "projekt",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.e"
           ]
         },
         {
           "id": "t-p1-2-f",
-          "title": "Podczas spaceru z nauczycielem i pod jego nadzorem zapoznaje się z elementami rzeczywistej…",
-          "summary": "Wykonuje co najmniej jedno z poniższych doświadczeń edukacyjnych, tj",
-          "kind": "lekcja",
-          "status": "plan",
+          "title": "Spacer badawczy: rzeczywista instalacja elektryczna",
+          "summary": "Bezpieczne rozpoznawanie rozdzielnicy, bezpieczników, wyłącznika RCD, licznika kWh i tabliczek znamionowych pod opieką nauczyciela.",
+          "kind": "laboratorium",
+          "status": "szkic",
+          "minutes": 45,
           "requirements": [
             "p1.2.f"
           ]
