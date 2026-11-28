@@ -40,6 +40,58 @@ text: 'Jak zobaczysz w rozdziale 5 („Pole, fala, foton”), światło jest fal
 
 Ale chwileczkę – dlaczego sama zmiana prędkości miałaby powodować **skręcanie**?! Pomaga genialna codzienna analogia: wyobraź sobie zabawkowy wózek (albo kosiarkę) z dwoma kołami na jednej osi, który toczy się z gładkiego **asfaltu** na grząski **piasek**.
 
+```scene
+model: fizyka/zalamanie-swiatla
+title: Wózek na granicy asfaltu i piasku
+caption: 'Widok z góry. Strzałki przy kołach pokazują, jak szybko toczy się każde koło. Umownie w piasku wózek jedzie o jedną czwartą wolniej – tak jak światło w wodzie. Przycisk „jedź” puszcza wózek jeszcze raz.'
+height: 460
+params: { tryb: wozek }
+controls:
+  - { id: alfa, label: Kąt wjazdu (od normalnej), type: slider, min: 0, max: 80, step: 1, value: 40, unit: "°" }
+  - id: jazda
+    label: Kierunek jazdy
+    type: choice
+    options: [{ value: wjazd, label: z asfaltu na piasek }, { value: wyjazd, label: z piasku na asfalt }]
+steps:
+  - title: Ukośny wjazd
+    text: 'Wózek ma dwa koła na jednej osi i jedzie **pod skosem** do granicy asfaltu i piasku. Na asfalcie oba koła toczą się równo szybko, więc wózek jedzie prosto.'
+    state: { alfa: 40, jazda: wjazd }
+  - title: Jedno koło hamuje pierwsze
+    text: 'Patrz na strzałki przy kołach. **Prawe** koło (P) wpada w piasek pierwsze i zwalnia. Lewe (L) jeszcze pędzi po asfalcie – wyprzedza prawe, więc oś się obraca i wózek **skręca**.'
+    state: { alfa: 40, jazda: wjazd }
+  - title: Bliżej normalnej
+    text: 'Przerywana pionowa linia to **normalna** – prostopadła do granicy. Gdy oba koła są już w piasku, wózek znów jedzie prosto, ale jego tor leży **bliżej normalnej**: kąt β jest mniejszy od kąta α.'
+    state: { alfa: 40, jazda: wjazd }
+  - title: Wjazd na wprost
+    text: 'Teraz wózek wjeżdża prostopadle do granicy. Oba koła trafiają w piasek **w tej samej chwili** i hamują razem. Wózek zwalnia, ale **nie skręca**.'
+    state: { alfa: 0, jazda: wjazd }
+  - title: Wyjazd z piasku
+    text: 'Odwracamy drogę: wózek wyjeżdża ukośnie z piasku na asfalt. Teraz jedno koło **przyspiesza** wcześniej niż drugie – i wózek skręca **od normalnej**: β jest większy od α.'
+    state: { alfa: 30, jazda: wyjazd }
+  - title: Twoja kolej
+    text: 'Zmieniaj kąt wjazdu i kierunek jazdy. Sprawdź: czy im bardziej ukośnie wózek wjeżdża, tym mocniej skręca?'
+    state: { alfa: 60, jazda: wjazd }
+parts:
+  - id: asfalt
+    name: Asfalt
+    text: Gładka nawierzchnia – koła toczą się po niej szybko. W analogii to **powietrze**, w którym światło biegnie szybciej.
+  - id: piasek
+    name: Piasek
+    text: Grząska nawierzchnia – koła toczą się wolniej. W analogii to **woda** albo **szkło**, w których światło zwalnia.
+  - id: kolo-prawe
+    name: Prawe koło
+    text: Strzałka pokazuje, jak szybko toczy się to koło. Koło w piasku ma krótszą strzałkę.
+  - id: kolo-lewe
+    name: Lewe koło
+    text: Dopóki jedno koło jest na asfalcie, a drugie w piasku, koła jadą z różną prędkością – i właśnie wtedy oś się obraca.
+  - id: tor
+    name: Tor wózka
+    text: Ślad środka osi. Przed granicą i za nią jest prosty – zakręca tylko przy przejeżdżaniu przez granicę.
+  - id: normalna
+    name: Normalna
+    text: Prosta prostopadła do granicy w miejscu przejazdu. Kąty mierzymy **od normalnej**.
+```
+
 ```steps
 title: Wózek z asfaltu na piasek – klucz do załamania światła
 steps:
@@ -74,6 +126,69 @@ title: Załamanie światła (refrakcja)
 text: '**Załamanie światła** to zmiana kierunku rozchodzenia się światła na granicy dwóch różnych ośrodków przezroczystych, spowodowana zmianą prędkości światła przy przejściu z jednego ośrodka do drugiego.'
 ```
 
+```scene
+model: fizyka/zalamanie-swiatla
+title: Promień na granicy dwóch ośrodków
+caption: 'Żółta linia to promień światła, przerywana pionowa linia – normalna. Wybierz ośrodki i zmieniaj kąt padania. Przycisk „błysk” puszcza kropkę światła: w wodzie i w szkle jedzie wolniej.'
+height: 460
+params: { tryb: promien }
+controls:
+  - id: para
+    label: Skąd dokąd biegnie światło?
+    type: choice
+    options: [{ value: powietrze-woda, label: powietrze → woda }, { value: woda-powietrze, label: woda → powietrze }, { value: powietrze-szklo, label: powietrze → szkło }]
+  - { id: alfa, label: Kąt padania α, type: slider, min: 0, max: 80, step: 1, value: 50, unit: "°" }
+  - { id: prosto, label: Gdyby biegł prosto, type: toggle, value: true }
+  - { id: odbicie, label: Część się odbija, type: toggle, value: false }
+steps:
+  - title: Normalna i kąt padania
+    text: 'Promień pada z powietrza na wodę. W punkcie padania rysujemy **normalną** – prostą prostopadłą do granicy. **Kąt padania α** to kąt między promieniem a normalną (nie powierzchnią wody!).'
+    state: { para: powietrze-woda, alfa: 50, prosto: false, odbicie: false }
+  - title: W wodzie promień skręca
+    text: 'Szara przerywana linia pokazuje, gdzie biegłby promień, gdyby się nie załamał. W wodzie światło **zwalnia**, więc promień skręca **ku normalnej**. Kąt załamania β jest mniejszy od α.'
+    state: { para: powietrze-woda, alfa: 50, prosto: true }
+  - title: Szkło – jeszcze wolniej
+    text: 'W szkle światło biegnie jeszcze wolniej niż w wodzie. Promień skręca ku normalnej **jeszcze mocniej** – β wychodzi mniejszy niż w wodzie.'
+    state: { para: powietrze-szklo, alfa: 50, prosto: true }
+  - title: Padanie prostopadłe
+    text: 'Gdy promień pada wzdłuż normalnej (α = 0°), światło zwalnia, ale **nie zmienia kierunku**. Tak jak wózek, który wjeżdża w piasek na wprost.'
+    state: { para: powietrze-woda, alfa: 0, prosto: true }
+  - title: Z wody do powietrza
+    text: 'Teraz światło wychodzi z wody, na przykład z latarki nurka. W powietrzu **przyspiesza**, więc skręca **od normalnej**: β jest większy od α.'
+    state: { para: woda-powietrze, alfa: 35, prosto: true }
+  - title: Część światła się odbija
+    text: 'Na granicy zawsze część światła **odbija się** (słabszy promień, kąt odbicia równy α), a reszta wchodzi do wody i się załamuje. Załamanie i odbicie dzieją się naraz.'
+    state: { para: powietrze-woda, alfa: 50, prosto: false, odbicie: true }
+  - title: Twoja kolej
+    text: 'Wybierz parę ośrodków i przesuwaj suwak. Zanim spojrzysz na β, powiedz na głos: zwolni czy przyspieszy? Ku normalnej czy od normalnej?'
+    state: { para: powietrze-woda, alfa: 60, prosto: true, odbicie: false }
+parts:
+  - id: osrodek-gorny
+    name: Powietrze
+    text: Ośrodek, w którym światło biegnie najszybciej – ok. 300 000 km/s.
+  - id: osrodek-dolny
+    name: Woda albo szkło
+    text: 'Ośrodek, w którym światło biegnie wolniej: w wodzie ok. 225 000 km/s, w szkle ok. 200 000 km/s.'
+  - id: granica
+    name: Granica ośrodków
+    text: Powierzchnia, na której światło zmienia prędkość – i dlatego ukośny promień zmienia kierunek.
+  - id: normalna
+    name: Normalna
+    text: Prosta prostopadła do granicy w punkcie padania. Od niej mierzymy kąt padania i kąt załamania.
+  - id: padajacy
+    name: Promień padający
+    text: Promień, który dobiega do granicy ośrodków.
+  - id: zalamany
+    name: Promień załamany
+    text: Promień po przejściu do drugiego ośrodka. Biegnie dalej prosto, ale w innym kierunku.
+  - id: kat-padania
+    name: Kąt padania α
+    text: Kąt między promieniem padającym a normalną.
+  - id: kat-zalamania
+    name: Kąt załamania β
+    text: Kąt między promieniem załamanym a normalną. Gdy światło zwalnia, β < α; gdy przyspiesza, β > α.
+```
+
 Tak jak przy odbiciu, wszystkie kąty mierzymy **ZAWSZE od normalnej** (prostej prostopadłej do granicy ośrodków w punkcie padania!):
 - **$\alpha$ (kąt padania)** – kąt między promieniem padającym a normalną,
 - **$\beta$ (kąt załamania)** – kąt między promieniem załamanym a normalną.
@@ -102,6 +217,66 @@ text: 'Gdy światło pada z powietrza na wodę albo na szybę, nigdy nie załamu
 
 Teraz bez wysiłku wyjaśnisz wszystkie trzy zagadki z początku lekcji!
 
+```scene
+model: fizyka/zalamanie-swiatla
+title: Moneta, basen i łyżeczka
+caption: 'Widok z boku. Żółta linia to promień, który biegnie od przedmiotu do oka. Przerywana żółta linia pokazuje, jak mózg przedłuża ten promień prosto – tam „widzi” przedmiot.'
+height: 460
+params: { tryb: moneta }
+controls:
+  - id: tryb
+    label: Zagadka
+    type: choice
+    options: [{ value: moneta, label: moneta w kubku }, { value: basen, label: dno basenu }, { value: lyzeczka, label: łyżeczka }]
+  - { id: woda, label: Poziom wody, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: oko, label: Oko w bok (basen), type: slider, min: 0, max: 100, step: 5, value: 70 }
+  - { id: pozorny, label: Przedłużenie promienia, type: toggle, value: true }
+steps:
+  - title: Pusty kubek
+    text: 'Oko patrzy ponad krawędzią kubka. Promień od monety biegnie prosto i **uderza w ściankę** – monety nie widać.'
+    state: { tryb: moneta, woda: 0, pozorny: false }
+  - title: Dolewamy wody
+    text: 'Promień od monety wychodzi z **wody do powietrza** i przyspiesza, więc na powierzchni skręca **od normalnej**. Teraz omija krawędź kubka i trafia do oka. Przesuń suwak poziomu wody i znajdź chwilę, w której moneta się pojawia.'
+    state: { tryb: moneta, woda: 100, pozorny: false }
+  - title: Gdzie mózg widzi monetę?
+    text: 'Mózg nie wie o załamaniu. Przedłuża promień **prosto** w głąb wody (przerywana linia) i widzi monetę **wyżej**, niż leży naprawdę.'
+    state: { tryb: moneta, woda: 100, pozorny: true }
+  - title: Basen widziany z góry
+    text: 'Patrzymy na dno basenu głębokiego na 2 m prawie pionowo z góry. Promień od białego kafelka skręca od normalnej i dno wydaje się na głębokości ok. **1,5 m** – o jedną czwartą płycej.'
+    state: { tryb: basen, oko: 0, pozorny: true }
+  - title: Basen widziany z brzegu
+    text: 'Odsuwamy oko w bok. Im bardziej ukośnie patrzysz, tym płytsze wydaje się dno. Limonkowa przerywana linia to **pozorne dno** – im dalej od Ciebie, tym wyżej się „unosi”.'
+    state: { tryb: basen, oko: 90, pozorny: true }
+  - title: Złamana łyżeczka
+    text: 'Każdy punkt zanurzonej części łyżeczki wydaje się uniesiony – tak jak moneta. Część nad wodą widać tam, gdzie jest naprawdę. Dlatego łyżeczka wygląda na **złamaną** na powierzchni wody.'
+    state: { tryb: lyzeczka, woda: 60, pozorny: true }
+  - title: Twoja kolej
+    text: 'Przełączaj zagadki i zmieniaj poziom wody. W kubku znajdź najniższy poziom wody, przy którym moneta jest już widoczna.'
+    state: { tryb: moneta, woda: 40, pozorny: true }
+parts:
+  - id: moneta
+    name: Moneta
+    text: Leży cały czas w tym samym miejscu na dnie kubka.
+  - id: kubek
+    name: Ścianka
+    text: Nieprzezroczysta ścianka kubka (albo szklanki). Zatrzymuje promienie, które w nią trafią.
+  - id: powierzchnia
+    name: Powierzchnia wody
+    text: Tu światło przechodzi z wody do powietrza, przyspiesza i skręca od normalnej.
+  - id: promien
+    name: Promień do oka
+    text: Prawdziwa droga światła od przedmiotu do oka – załamana na powierzchni wody.
+  - id: przedluzenie
+    name: Przedłużenie promienia
+    text: Tak „myśli” mózg – przedłuża promień wpadający do oka po prostej. Naprawdę światło tamtędy nie biegnie.
+  - id: obraz
+    name: Obraz pozorny
+    text: Miejsce, w którym widzimy przedmiot. Leży płycej niż przedmiot.
+  - id: oko
+    name: Oko
+    text: Odbiornik światła. Widzi przedmiot w kierunku, z którego przychodzi do niego promień.
+```
+
 **1. Wracająca moneta w kubku:**
 - W pustym kubku wszystkie proste promienie biegnące od monety w Twoją stronę zatrzymują się na nieprzezroczystej ściance kubka.
 - Po dolaniu wody promienie biegnące od monety ku górze docierają do powierzchni wody i przechodzą z **wody do powietrza** (z ośrodka wolniejszego do szybszego).
@@ -117,7 +292,7 @@ Dokładnie przez ten sam efekt! Promienie od kafelków na dnie basenu wychodzą 
 ```callout
 kind: ciekawostka
 title: Jak czapla poluje na ryby?
-text: 'Jeśli spojrzysz ukośnie z pomostu na rybę pływającą pod wodą, ryba w rzeczywistości jest **głębiej** (i nieco bliżej Ciebie), niż pokazuje wzrok. Gdyby czapla albo rybak z oszczepem celowali dokładnie tam, gdzie widać rybę, uderzyliby nad nią! Ptaki brodzące uczą się instynktownie brać poprawkę na załamanie światła i celują nieco niżej niż pozorny obraz ryby.'
+text: 'Jeśli spojrzysz ukośnie z pomostu na rybę pływającą pod wodą, ryba w rzeczywistości jest **głębiej**, niż pokazuje wzrok. Gdyby czapla albo rybak z oszczepem celowali dokładnie tam, gdzie widać rybę, uderzyliby nad nią! Ptaki brodzące uczą się instynktownie brać poprawkę na załamanie światła i celują nieco niżej niż pozorny obraz ryby.'
 ```
 
 ## Doświadczenie do domu i ćwiczenia

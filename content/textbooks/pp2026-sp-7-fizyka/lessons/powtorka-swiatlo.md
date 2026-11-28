@@ -38,6 +38,56 @@ steps:
 done: Cały rozdział w głowie!
 ```
 
+Przypomnij sobie w obrazie ostatni filar – załamanie światła i jego skutki.
+
+```scene
+model: fizyka/zalamanie-swiatla
+title: Przypomnij sobie w obrazie – załamanie światła
+caption: 'Przejdź kroki, a potem samodzielnie wybieraj ośrodki i kąt. Zanim spojrzysz na rysunek, przewidź: ku normalnej czy od normalnej?'
+height: 460
+params: { tryb: promien, katy: false }
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    options: [{ value: promien, label: promień na granicy }, { value: moneta, label: moneta w kubku }]
+  - id: para
+    label: Skąd dokąd biegnie światło?
+    type: choice
+    options: [{ value: powietrze-woda, label: powietrze → woda }, { value: woda-powietrze, label: woda → powietrze }, { value: powietrze-szklo, label: powietrze → szkło }]
+  - { id: alfa, label: Kąt padania α, type: slider, min: 0, max: 80, step: 1, value: 50, unit: "°" }
+  - { id: woda, label: Poziom wody w kubku, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+steps:
+  - title: Kąty od normalnej
+    text: 'Jak przy odbiciu: kąt padania α i kąt załamania β mierzymy od **normalnej** (przerywana pionowa linia), nigdy od powierzchni.'
+    state: { tryb: promien, para: powietrze-szklo, alfa: 50, prosto: false }
+  - title: Wolniej – ku normalnej
+    text: 'Z powietrza do szkła (albo wody) światło **zwalnia**. Promień skręca ku normalnej, β < α. Szara przerywana linia pokazuje, gdzie biegłby bez załamania.'
+    state: { tryb: promien, para: powietrze-szklo, alfa: 50, prosto: true }
+  - title: Szybciej – od normalnej
+    text: 'Z wody do powietrza światło **przyspiesza**. Promień skręca od normalnej, β > α.'
+    state: { tryb: promien, para: woda-powietrze, alfa: 30, prosto: true }
+  - title: Prostopadle – bez skrętu
+    text: 'Przy α = 0° światło zmienia prędkość, ale **nie zmienia kierunku**.'
+    state: { tryb: promien, para: powietrze-woda, alfa: 0, prosto: true }
+  - title: Moneta w kubku
+    text: 'Sztuczka z lekcji o załamaniu: promień od monety wychodzi z wody, skręca od normalnej i omija krawędź kubka. Przerywane przedłużenie pokazuje, gdzie mózg „widzi” monetę – wyżej niż naprawdę.'
+    state: { tryb: moneta, woda: 100, pozorny: true }
+parts:
+  - id: normalna
+    name: Normalna
+    text: Prosta prostopadła do granicy ośrodków w punkcie padania. Od niej mierzymy kąty.
+  - id: padajacy
+    name: Promień padający
+    text: Promień, który dobiega do granicy ośrodków.
+  - id: zalamany
+    name: Promień załamany
+    text: Promień w drugim ośrodku – biegnie prosto, ale w nowym kierunku.
+  - id: kat-zalamania
+    name: Kąt załamania β
+    text: Mniejszy od α, gdy światło zwalnia; większy, gdy przyspiesza.
+```
+
 ```callout
 kind: wskazowka
 title: A czym światło jest „w środku”?
