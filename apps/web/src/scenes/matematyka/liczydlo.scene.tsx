@@ -197,7 +197,12 @@ function Abacus() {
   // – uczeń klika koraliki albo liczydło samo dodaje 1 → suwaki podążają za modelem (setValue).
   const countsRef = useRef(counts);
   countsRef.current = counts;
-  const push = (c: number[]) => PLACES.forEach((pl, i) => scene.setValue(pl.id, c[i]));
+  // Wysyłamy tylko pręty, które naprawdę się zmieniły: każde setValue to render strony i płótna (dwa drzewa Reacta),
+  // a siedem zbędnych wywołań po każdym kroku dawało w trybie deweloperskim ostrzeżenie o zbyt długim łańcuchu aktualizacji.
+  const push = (c: number[]) =>
+    PLACES.forEach((pl, i) => {
+      if (scene.state[pl.id] !== c[i]) scene.setValue(pl.id, c[i]);
+    });
   const sliders = PLACES.map((pl) => scene.state[pl.id]);
   const sliderKey = sliders.join(",");
   const prevSliders = useRef(sliderKey);
