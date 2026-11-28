@@ -69,6 +69,61 @@ Sprawdź na schemacie, jak pięknie zgadzają się długości!
 +--------+--------------+--------+
 ```
 
+Złóż tę siatkę na modelu i sprawdź, które krawędzie się spotkają.
+
+```scene
+model: matematyka/skladana-siatka
+title: Siatka pudełka 6 cm × 4 cm × 2 cm
+caption: Suwak „Para krawędzi” podświetla na biało dwie krawędzie, które po złożeniu się zetkną. Liczby na ścianach to ich wymiary w centymetrach.
+height: 470
+params: { bryla: prostopadloscian, a: 6, b: 4, c: 2, napisy: nazwy }
+controls:
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: para, label: Para krawędzi, type: slider, min: 0, max: 7, step: 1, value: 0 }
+  - id: kolory
+    label: Kolory ścian
+    type: choice
+    value: jeden
+    options:
+      - { value: jeden, label: jeden kolor }
+      - { value: pary, label: trzy pary }
+steps:
+  - title: Sześć prostokątów
+    text: Siatka z tabeli leży na stole. **DÓŁ** jest w zielonej ramce – to on zostanie na stole. Zielone linie to 5 zgięć.
+    state: { zloz: 0, para: 0, kolory: jeden }
+  - title: Trzy pary jednakowych ścian
+    text: Te same kolory to jednakowe ściany – DÓŁ i GÓRA (6 × 4), TYŁ i PRZÓD (6 × 2), LEWA i PRAWA (2 × 4).
+    state: { zloz: 0, para: 0, kolory: pary }
+  - title: LEWA spotyka TYŁ
+    text: Białe krawędzie mają po **2 cm**. Gdy obie ściany staną pionowo, te krawędzie zetkną się na całej długości.
+    state: { zloz: 0, para: 3, kolory: jeden }
+  - title: Pasują do siebie
+    text: Ściany stoją. Dwie białe krawędzie po 2 cm tworzą teraz jedną pionową krawędź pudełka.
+    state: { zloz: 34, para: 3, kolory: jeden }
+  - title: LEWA spotyka GÓRĘ
+    text: Zewnętrzny bok LEWEJ ściany ma **4 cm**, lewy bok GÓRY też **4 cm**. Spotkają się, gdy GÓRA zamknie pudełko.
+    state: { zloz: 67, para: 4, kolory: jeden }
+  - title: PRZÓD domyka pudełko
+    text: Wolny bok PRZODU ma **6 cm**, tak samo jak dolny bok DNA. To ostatnie połączenie.
+    state: { zloz: 100, para: 1, kolory: jeden }
+  - title: Siedem par, siedem skrzydełek
+    text: Rozłóż siatkę i przesuwaj suwak „Para krawędzi” od 1 do 7. W każdej parze obie krawędzie mają tę samą długość. Każda para to jedno skrzydełko do klejenia.
+    state: { zloz: 0, para: 5, kolory: jeden }
+parts:
+  - id: dno
+    name: Dół
+    text: Podstawa dolna 6 cm × 4 cm. Trzyma tył, lewą i prawą ścianę.
+  - id: sciany
+    name: Pozostałe ściany
+    text: TYŁ, GÓRA i PRZÓD tworzą pasek nad dnem. LEWA i PRAWA są doklejone po bokach dna.
+  - id: zgiecia
+    name: Zgięcia
+    text: Pięć krawędzi, wzdłuż których karton się zgina. Pozostałe 7 krawędzi pudełka trzeba skleić.
+  - id: sklejenie
+    name: Para krawędzi do sklejenia
+    text: Dwie krawędzie, które spotkają się po złożeniu. Muszą mieć tę samą długość.
+```
+
 Zauważ, jak działa **zasada stykających się krawędzi**:
 - Gdy **LEWA** ściana i **TYŁ** podniosą się do pionu, zetkną się ich krawędzie o długości **$2\text{ cm}$** i **$2\text{ cm}$** – pasują idealnie!
 - Górny bok **LEWEJ** ściany ma długość **$4\text{ cm}$**, a lewy bok **GÓRY** także ma **$4\text{ cm}$** – pasują idealnie!
@@ -126,6 +181,46 @@ title: Zadanie 1 – jak dużą kartkę wybrać?
 prompt: 'Jakie są całkowite wymiary (szerokość i wysokość) naszej siatki pudełka $6\text{ cm} \times 4\text{ cm} \times 2\text{ cm}$ bez skrzydełek? A ile miejsca trzeba zarezerwować na kartce, jeśli każde skrzydełko ma szerokość $1\text{ cm}$?'
 hint: 'Policz sumę szerokości w najszerszym miejscu (LEWA + DÓŁ + PRAWA) oraz długość pionowego paska (DÓŁ + TYŁ + GÓRA + PRZÓD).'
 answer: 'Bez skrzydełek siatka ma szerokość $2 + 6 + 2 = 10\text{ cm}$ i wysokość $4 + 2 + 4 + 2 = 12\text{ cm}$. Jeśli na skrajnych brzegach dołożymy po $1\text{ cm}$ skrzydełek z lewej, z prawej oraz na górze paska, potrzebujemy prostokąta o wymiarach co najmniej **$12\text{ cm} \times 13\text{ cm}$** (warto zostawić mały zapas i wziąć kartkę np. $14\text{ cm} \times 15\text{ cm}$).'
+```
+
+```scene
+model: matematyka/skladana-siatka
+title: Zaprojektuj własne pudełko
+caption: Ustaw wymiary i złóż siatkę. Przełącznik „Pomyłka Igora” obraca ściany boczne tak, jak na jego rysunku.
+height: 470
+params: { bryla: prostopadloscian, napisy: nazwy, kolory: pary }
+controls:
+  - { id: a, label: Długość, type: slider, min: 4, max: 8, step: 1, value: 6, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 3, max: 5, step: 1, value: 4, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 1, max: 3, step: 1, value: 2, unit: cm }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: blad, label: Pomyłka Igora, type: toggle, value: false }
+steps:
+  - title: Pudełko Poli
+    text: Pola chce pudełko 5 cm × 3 cm × 2 cm. Siatka zmienia się razem z wymiarami. Odczytaj z niej wymiary wszystkich sześciu ścian.
+    state: { a: 5, b: 3, c: 2, zloz: 0, blad: false }
+  - title: Składa się
+    text: Każda krawędź trafia na krawędź tej samej długości.
+    state: { a: 5, b: 3, c: 2, zloz: 100, blad: false }
+  - title: Rysunek Igora
+    text: Igor rysował pudełko 6 cm × 4 cm × 2 cm, ale ściany boczne przyłożył do dna krótszym bokiem. Zanim przejdziesz dalej, pomyśl, co się stanie przy składaniu.
+    state: { a: 6, b: 4, c: 2, zloz: 0, blad: true }
+  - title: Nie pasuje
+    text: Ściany boczne zakrywają tylko połowę boku dna i sterczą dwa razy wyżej niż TYŁ. Krawędź 4 cm trafiła na krawędź 2 cm.
+    state: { a: 6, b: 4, c: 2, zloz: 34, blad: true }
+  - title: Twój projekt
+    text: Wyłącz pomyłkę, ustaw własne wymiary i sprawdź, czy siatka się składa. Potem narysuj ją w zeszycie.
+    state: { a: 7, b: 4, c: 2, zloz: 0, blad: false }
+parts:
+  - id: dno
+    name: Dół
+    text: Podstawa dolna. Jej boki mają długość i szerokość pudełka.
+  - id: sciany
+    name: Pozostałe ściany
+    text: Każda ściana ma naprzeciwko siebie jednakową – w tym samym kolorze.
+  - id: zgiecia
+    name: Zgięcia
+    text: Pięć krawędzi, wzdłuż których karton się zgina.
 ```
 
 ```reveal

@@ -28,6 +28,61 @@ text: '**Figura płaska** (na przykład kwadrat, prostokąt, trójkąt czy koło
 
 Kacper próbował lekko popchnąć każdy przedmiot na stole. Część od razu się potoczyła, a część tylko przesunęła z cichym szuraniem. Właśnie to proste doświadczenie dzieli bryły na dwie wielkie rodziny!
 
+```scene
+model: matematyka/rodziny-bryl
+title: Siedem brył na stole
+caption: Włącz „Popchnij” i zobacz, które bryły się toczą. Model możesz obracać. Kolory i proporcje są umowne.
+height: 440
+controls:
+  - { id: pchnij, label: Popchnij, type: toggle, value: false }
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: nic }
+      - { value: rodziny, label: dwie rodziny }
+      - { value: podstawy, label: podstawy }
+steps:
+  - title: Bryły na stole
+    text: Siedem brył stoi na stole. Każdą można obejść dookoła i obejrzeć z każdej strony – tym różnią się od figur narysowanych na kartce.
+    state: { pchnij: false, wyroznij: nic }
+  - title: Popchnij!
+    text: Wszystkie bryły dostają lekkie pchnięcie. Cztery tylko się przesuwają i stają. Trzy się toczą – walec po prostej, stożek po łuku wokół własnego czubka, kula tam, dokąd ją popchnięto.
+    state: { pchnij: true, wyroznij: nic }
+  - title: Dwie rodziny
+    text: Niebieskie bryły mają tylko **płaskie ściany** i się nie toczą. Żółte mają **powierzchnię zakrzywioną** – to bryły okrągłe.
+    state: { pchnij: false, wyroznij: rodziny }
+  - title: Podstawy
+    text: Zielone ściany to **podstawy**. Graniastosłup ma dwie jednakowe, a ostrosłup jedną i czubek. Tak samo jest wśród brył okrągłych – walec ma dwie podstawy, stożek jedną i czubek, a kula żadnej.
+    state: { pchnij: false, wyroznij: podstawy }
+  - title: Twoja kolej
+    text: Przełącz na „Odkrywaj” i kliknij każdą bryłę. Do każdej wymyśl jeden przedmiot z domu, który ma taki kształt.
+    state: { pchnij: false, wyroznij: nic }
+parts:
+  - id: prostopadloscian
+    name: Prostopadłościan
+    text: Sześć ścian, wszystkie są prostokątami. Tak wygląda pudełko płatków, cegła albo książka.
+  - id: szescian
+    name: Sześcian
+    text: Sześć jednakowych kwadratowych ścian. Kostka cukru, kostka do gry.
+  - id: graniastoslup
+    name: Graniastosłup
+    text: Dwie jednakowe podstawy (tu trójkąty) i ściany boczne, które są prostokątami. Prostopadłościan i sześcian też są graniastosłupami.
+  - id: ostroslup
+    name: Ostrosłup
+    text: Jedna podstawa (tu kwadrat) i trójkątne ściany boczne, które spotykają się w jednym czubku. Piramida.
+  - id: walec
+    name: Walec
+    text: Dwie okrągłe podstawy i zakrzywiona powierzchnia boczna. Postawiony – stoi. Położony na boku – toczy się po prostej. Puszka.
+  - id: stozek
+    name: Stożek
+    text: Jedna okrągła podstawa i czubek. Położony na boku toczy się po łuku. Rożek do lodów, pachołek.
+  - id: kula
+    name: Kula
+    text: Nie ma żadnej płaskiej ściany ani czubka. Toczy się w każdą stronę. Piłka, pomarańcza.
+```
+
 ```steps
 title: Przegląd brył na kuchennym stole
 steps:
@@ -81,6 +136,51 @@ text: 'Gdy walec leży na boku, w każdym miejscu dotyka podłoża wzdłuż pros
 ## Graniastosłup czy ostrosłup?
 
 Te dwie nazwy czasem się mylą, bo obie kończą się na „słup” i obie bryły mają tylko płaskie ściany. Jak rozróżnić je w dwie sekundy?
+
+```scene
+model: matematyka/rodziny-bryl
+title: Dwie podstawy czy jedna i czubek?
+caption: Zielone ściany to podstawy. Obróć model i zajrzyj na bryły od góry.
+height: 420
+params: { wyroznij: podstawy, podpisy: false }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: podstawy
+    options:
+      - { value: nic, label: nic }
+      - { value: podstawy, label: podstawy }
+steps:
+  - title: Graniastosłup
+    text: Na dole i na górze ma dwie jednakowe podstawy – tu dwa trójkąty. Ściany boczne są prostokątami. Wygląda jak równy słupek z płaskim dachem.
+    focus: graniastoslup
+    distance: 3.6
+    state: { wyroznij: podstawy }
+  - title: Ostrosłup
+    text: Ma tylko jedną podstawę – tu kwadrat. Na górze zamiast drugiej podstawy jest ostry czubek, w którym spotykają się trójkątne ściany boczne.
+    focus: ostroslup
+    distance: 3.6
+    state: { wyroznij: podstawy }
+  - title: Prostopadłościan to też graniastosłup
+    text: Ma dwie jednakowe podstawy i prostokątne ściany boczne. Pasuje do opisu graniastosłupa.
+    focus: prostopadloscian
+    distance: 3.6
+    state: { wyroznij: podstawy }
+parts:
+  - id: graniastoslup
+    name: Graniastosłup
+    text: Dwie jednakowe podstawy i prostokątne ściany boczne.
+  - id: ostroslup
+    name: Ostrosłup
+    text: Jedna podstawa, czubek i trójkątne ściany boczne.
+  - id: prostopadloscian
+    name: Prostopadłościan
+    text: Graniastosłup, którego podstawy są prostokątami.
+  - id: szescian
+    name: Sześcian
+    text: Graniastosłup, którego wszystkie ściany są jednakowymi kwadratami.
+```
 
 Spójrz na górę bryły! **Graniastosłup** wygląda jak równy słupek albo budynek z płaskim dachem: podłoga (dolna podstawa) i sufit (górna podstawa) są dokładnie takie same, a ściany boczne są prostokątami. **Ostrosłup** ma na górze ostry czubek (jak sama nazwa podpowiada: „ostro-słup”), w którym spotykają się trójkątne ściany boczne.
 

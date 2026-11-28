@@ -21,6 +21,65 @@ Zanim wytną papier i potną tasiemkę, muszą dokładnie policzyć, ile częśc
 
 Weź do ręki dowolne pudełko (na przykład po lekach, herbacie albo butach) albo wyobraź je sobie na biurku. Przejdź przez nie krok po kroku!
 
+```scene
+model: matematyka/prostopadloscian-elementy
+title: Pudełko – ściany, krawędzie, wierzchołki
+caption: Wybierz, co chcesz policzyć. Model możesz obracać palcem albo myszą.
+height: 440
+params: { a: 8, b: 5, c: 3, grupy: warstwy }
+controls:
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    value: bryla
+    options:
+      - { value: bryla, label: całe pudełko }
+      - { value: sciany, label: ściany }
+      - { value: krawedzie, label: krawędzie }
+      - { value: wierzcholki, label: wierzchołki }
+  - { id: podstawy, label: Podstawy i ściany boczne, type: toggle, value: false }
+  - id: stoi
+    label: Pudełko stoi
+    type: choice
+    value: plasko
+    options:
+      - { value: plasko, label: na największej ścianie }
+      - { value: na-boku, label: na długim boku }
+      - { value: na-czole, label: na najmniejszej ścianie }
+steps:
+  - title: Pudełko
+    text: To prostopadłościan o wymiarach 8 cm, 5 cm i 3 cm. Obróć go i obejrzyj ze wszystkich stron.
+    state: { pokaz: bryla, podstawy: false, stoi: plasko }
+  - title: 6 ścian
+    text: Płaskie powierzchnie to **ściany**. Licz je parami – dół i góra (niebieskie), przód i tył (żółte), lewa i prawa (fioletowe). Razem 2 + 2 + 2 = 6. Ściany w jednej parze są jednakowe.
+    state: { pokaz: sciany, podstawy: false, stoi: plasko }
+  - title: 12 krawędzi
+    text: Odcinki, wzdłuż których stykają się dwie ściany, to **krawędzie**. Licz je warstwami – 4 na dole (niebieskie), 4 na górze (fioletowe) i 4 pionowe słupki (żółte). Razem 4 + 4 + 4 = 12.
+    state: { pokaz: krawedzie, podstawy: false, stoi: plasko }
+  - title: 8 wierzchołków
+    text: Punkty, w których spotykają się krawędzie, to **wierzchołki**. Na dole są 4 i na górze są 4. W każdym zbiegają się 3 krawędzie i 3 ściany.
+    state: { pokaz: wierzcholki, podstawy: false, stoi: plasko }
+  - title: Podstawy i ściany boczne
+    text: Pudełko stoi na stole. Ściana na dole i ściana na górze to **podstawy** (zielone). Cztery pozostałe to **ściany boczne**.
+    state: { pokaz: sciany, podstawy: true, stoi: plasko }
+  - title: Postaw je inaczej
+    text: Stawiamy pudełko na długim boku. Teraz podstawami są inne dwie ściany. W prostopadłościanie każda para ścian może być podstawami.
+    state: { pokaz: sciany, podstawy: true, stoi: na-boku }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: Dwie jednakowe ściany – ta, na której pudełko stoi, i ta naprzeciwko niej.
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: Cztery ściany dookoła pudełka. Ściany leżące naprzeciwko siebie są jednakowe.
+  - id: krawedzie
+    name: Krawędzie
+    text: Jest ich 12. Każda krawędź to wspólny bok dwóch sąsiednich ścian.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Jest ich 8. To rogi pudełka.
+```
+
 ```steps
 title: Z czego składa się prostopadłościan?
 steps:
@@ -58,6 +117,52 @@ Te trzy krawędzie podają **wymiary prostopadłościanu**:
 
 Teraz zobacz, jak sprytnie działają krawędzie w pudełku: każda z tych trzech długości powtarza się **dokładnie 4 razy**! Cztery krawędzie biegną w lewo–prawo (długość), cztery w przód–tył (szerokość) i cztery w górę–dół (wysokość).
 
+```scene
+model: matematyka/prostopadloscian-elementy
+title: Ile tasiemki na krawędzie?
+caption: Suwak „Zdejmij krawędzie” układa wszystkie 12 krawędzi obok pudełka. Zmieniaj wymiary i sprawdzaj wynik.
+height: 470
+params: { pokaz: krawedzie, grupy: kierunki }
+controls:
+  - { id: a, label: Długość, type: slider, min: 2, max: 10, step: 1, value: 8, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 2, max: 8, step: 1, value: 5, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 2, max: 8, step: 1, value: 3, unit: cm }
+  - { id: rozwin, label: Zdejmij krawędzie, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: czytaj
+    label: Licz
+    type: choice
+    value: kolumny
+    options:
+      - { value: kolumny, label: czwórkami }
+      - { value: rzedy, label: rzędami }
+steps:
+  - title: Trzy wymiary
+    text: Kolor mówi, w którą stronę biegnie krawędź – długość jest niebieska (8 cm), szerokość różowa (5 cm), wysokość żółta (3 cm).
+    state: { a: 8, b: 5, c: 3, rozwin: 0, czytaj: kolumny }
+  - title: Każda długość 4 razy
+    text: Policz krawędzie jednego koloru. Niebieskich jest 4, różowych 4 i żółtych 4.
+    state: { a: 8, b: 5, c: 3, rozwin: 0, czytaj: kolumny }
+  - title: Zdejmujemy krawędzie
+    text: 'Dwanaście krawędzi leży teraz w trzech kolumnach. Liczymy czwórkami: 4 · 8 = 32, 4 · 5 = 20, 4 · 3 = 12. Razem 64 cm tasiemki.'
+    state: { a: 8, b: 5, c: 3, rozwin: 100, czytaj: kolumny }
+  - title: Sprytny skrót
+    text: Te same krawędzie czytamy rzędami. W każdym rzędzie leży jedna niebieska, jedna różowa i jedna żółta – razem 8 + 5 + 3 = 16 cm. Rzędów jest 4, więc 4 · 16 = 64 cm.
+    state: { a: 8, b: 5, c: 3, rozwin: 100, czytaj: rzedy }
+  - title: Szkielet Filipa
+    text: Ustawiamy wymiary z zadania 1 – 10 cm, 6 cm i 4 cm. Policz najpierw w zeszycie, potem porównaj z wynikiem pod krawędziami.
+    state: { a: 10, b: 6, c: 4, rozwin: 100, czytaj: rzedy }
+parts:
+  - id: krawedzie
+    name: Krawędzie
+    text: Trzy czwórki równych odcinków. Krawędzie tego samego koloru są równoległe i mają tę samą długość.
+  - id: tasiemka
+    name: Zdjęte krawędzie
+    text: Cztery rzędy po trzy krawędzie. Kolumnami liczysz 4 · a + 4 · b + 4 · c, rzędami 4 · (a + b + c). Wynik jest ten sam.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Z każdego wierzchołka wychodzą trzy krawędzie – po jednej każdego koloru.
+```
+
 ```steps
 title: 'Ile tasiemki potrzeba na krawędzie pudełka 8 cm × 5 cm × 3 cm?'
 steps:
@@ -83,6 +188,42 @@ text: 'Każdy prostopadłościan ma **6 ścian** (3 pary jednakowych prostokąt�
 Co się stanie, gdy wszystkie trzy wymiary pudełka będą dokładnie takie same, na przykład $5\text{ cm} \times 5\text{ cm} \times 5\text{ cm}$?
 
 Wtedy wszystkie **6 ścian** staje się jednakowymi **kwadratami**, a wszystkie **12 krawędzi** ma tę samą długość! Otrzymujemy **sześcian**.
+
+```scene
+model: matematyka/prostopadloscian-elementy
+title: Z pudełka robi się sześcian
+caption: Przesuwaj suwaki, aż wszystkie trzy wymiary będą takie same.
+height: 440
+params: { pokaz: krawedzie, grupy: kierunki }
+controls:
+  - { id: a, label: Długość, type: slider, min: 2, max: 8, step: 1, value: 8, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 2, max: 8, step: 1, value: 5, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 2, max: 8, step: 1, value: 3, unit: cm }
+  - { id: rozwin, label: Zdejmij krawędzie, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Zwykłe pudełko
+    text: Długość, szerokość i wysokość są różne – 8 cm, 5 cm i 3 cm.
+    state: { a: 8, b: 5, c: 3, rozwin: 0 }
+  - title: Wyrównujemy wymiary
+    text: Wszystkie trzy wymiary mają teraz po 5 cm. Każda ściana jest kwadratem. To **sześcian**.
+    state: { a: 5, b: 5, c: 5, rozwin: 0 }
+  - title: 12 równych krawędzi
+    text: Zdjęte krawędzie są wszystkie tej samej długości, więc wystarczy jedno mnożenie – 12 · 5 = 60 cm.
+    state: { a: 5, b: 5, c: 5, rozwin: 100 }
+  - title: Pudełko na krem
+    text: A pudełko 5 cm × 5 cm × 8 cm z zadania 3? Dwie ściany są kwadratami, ale to nie sześcian – jedna czwórka krawędzi jest dłuższa.
+    state: { a: 5, b: 5, c: 8, rozwin: 0 }
+parts:
+  - id: krawedzie
+    name: Krawędzie
+    text: W sześcianie wszystkie 12 krawędzi ma tę samą długość.
+  - id: podstawy
+    name: Podstawy
+    text: W sześcianie każda ściana jest takim samym kwadratem.
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: W sześcianie nie różnią się niczym od podstaw.
+```
 
 ```callout
 kind: uwaga

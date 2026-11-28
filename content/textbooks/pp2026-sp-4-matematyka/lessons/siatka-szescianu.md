@@ -35,7 +35,51 @@ Najbardziej znana siatka sześcianu przypomina kształtem krzyż: cztery kwadrat
     [F]
 ```
 
-Jak sprawdzić w głowie, czy taki rysunek na pewno zamknie się w sześcian? Nie zgaduj – użyj niezawodnej metody „dna i ścianek”!
+Jak sprawdzić w głowie, czy taki rysunek na pewno zamknie się w sześcian? Nie zgaduj – użyj niezawodnej metody „dna i ścianek”! Najpierw zobacz ją na modelu.
+
+```scene
+model: matematyka/skladana-siatka
+title: Składamy krzyż w sześcian
+caption: Przesuwaj suwak, żeby złożyć i rozłożyć siatkę. Kliknij dowolny kwadrat, a zostanie nowym dnem.
+height: 440
+params: { numer: 1, napisy: litery, podpis: false }
+controls:
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: kolory
+    label: Kolory ścian
+    type: choice
+    value: jeden
+    options:
+      - { value: jeden, label: jeden kolor }
+      - { value: pary, label: pary naprzeciwko }
+steps:
+  - title: Siatka na stole
+    text: Sześć kwadratów leży płasko na stole. Zielone linie to **zgięcia** – miejsca, w których kwadraty trzymają się razem. Policz je. Jest ich 5.
+    state: { zloz: 0, kolory: jeden }
+  - title: Wybierz dno
+    text: Kwadrat **C** w zielonej ramce to **dno**. Zostaje na stole i się nie rusza.
+    focus: dno
+    state: { zloz: 0, kolory: jeden }
+  - title: Podnieś sąsiadów
+    text: Cztery kwadraty przyczepione do dna stają pionowo. **A** z tyłu, **F** z przodu, **B** z lewej, **D** z prawej. Kwadrat **E** jedzie w górę razem ze ścianą D.
+    state: { zloz: 50, kolory: jeden }
+  - title: Zamknij wieczko
+    text: Kwadrat **E** zagina się nad pudełko i zamyka je jako wieczko. Żadne dwa kwadraty nie nachodzą na siebie i nigdzie nie ma dziury. To poprawna siatka.
+    state: { zloz: 100, kolory: jeden }
+  - title: Twoja kolej
+    text: Rozłóż siatkę suwakiem i kliknij inny kwadrat, na przykład **D**. Teraz on jest dnem. Złóż siatkę jeszcze raz – sześcian powstaje zawsze, zmienia się tylko kolejność podnoszenia ścian.
+    state: { zloz: 0, kolory: jeden }
+parts:
+  - id: dno
+    name: Dno
+    text: Kwadrat, który zostaje na stole. Możesz wybrać inny – kliknij go w modelu.
+  - id: sciany
+    name: Pozostałe ściany
+    text: Pięć kwadratów, które podnoszą się na zawiasach. Najpierw sąsiedzi dna, potem kwadraty przyczepione do nich.
+  - id: zgiecia
+    name: Zgięcia
+    text: Pięć krawędzi, których nie rozcinamy. Pozostałe 7 krawędzi sześcianu jest rozciętych.
+```
 
 ```steps
 title: Składamy sześcian z siatki w myślach
@@ -67,6 +111,50 @@ To nie przypadek, że Antek może rozciąć pudełko na różne sposoby. Jeśli 
 
 Policz razem: $6 + 3 + 1 + 1 = 11$ siatek!
 
+Przejrzyj wszystkie jedenaście i każdą złóż.
+
+```scene
+model: matematyka/skladana-siatka
+title: Jedenaście siatek sześcianu
+caption: Wybierz numer siatki i złóż ją suwakiem. Siatki 1–6 mają typ 1–4–1, siatki 7–9 typ 1–3–2, dziesiąta to schodki, a jedenasta to układ 3–3.
+height: 440
+controls:
+  - { id: numer, label: Siatka nr, type: slider, min: 1, max: 11, step: 1, value: 1 }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Typ 1–4–1
+    text: Pasek z 4 kwadratów owinie pudełko dookoła, a dwa pojedyncze kwadraty zostaną dnem i wieczkiem. To znany Ci krzyż.
+    state: { numer: 1, zloz: 0 }
+  - title: Wieczko w innym miejscu
+    text: Pojedyncze kwadraty można przesuwać wzdłuż paska. Ten kształt też się składa – sprawdź suwakiem.
+    state: { numer: 4, zloz: 100 }
+  - title: Typ 1–3–2
+    text: Pasek z 3 kwadratów, z jednej strony 1 kwadrat, z drugiej „półka” z 2 kwadratów.
+    state: { numer: 7, zloz: 0 }
+  - title: Półka się zawija
+    text: Półka zagina się dwa razy i domyka pudełko.
+    state: { numer: 7, zloz: 100 }
+  - title: Schodki 2–2–2
+    text: Trzy przesunięte pary kwadratów. Trudno w to uwierzyć, dopóki się nie zobaczy, jak się składają.
+    state: { numer: 10, zloz: 100 }
+  - title: Układ 3–3
+    text: Dwa paski po 3 kwadraty połączone jednym bokiem. To ostatnia, jedenasta siatka.
+    state: { numer: 11, zloz: 100 }
+  - title: Sprawdź wszystkie
+    text: Ustaw po kolei numery od 1 do 11. Każdą siatkę najpierw złóż w myślach, a dopiero potem suwakiem.
+    state: { numer: 2, zloz: 0 }
+parts:
+  - id: dno
+    name: Dno
+    text: Kwadrat w zielonej ramce. Scena wybiera na dno kwadrat ze środka siatki – możesz kliknąć inny.
+  - id: sciany
+    name: Pozostałe ściany
+    text: W każdej z 11 siatek pięć kwadratów staje na swoich miejscach bez nakładania się.
+  - id: zgiecia
+    name: Zgięcia
+    text: W każdej siatce jest ich dokładnie 5.
+```
+
 ```text
 Przykład 1-3-2:      Schodki 2-2-2:       Układ 3-3:
   [ ]                [ ][ ]               [ ][ ][ ]
@@ -77,6 +165,50 @@ Przykład 1-3-2:      Schodki 2-2-2:       Układ 3-3:
 ## Dlaczego nie każde 6 kwadratów da się złożyć w sześcian?
 
 Nie każdy rysunek z 6 połączonych kwadratów jest siatką sześcianu. Trzy pułapki pojawiają się najczęściej – zobacz, **dlaczego** nie działają!
+
+```scene
+model: matematyka/skladana-siatka
+title: Trzy pułapki
+caption: Złóż każdy układ do końca. Różowe ściany nachodzą na siebie, a różowa ramka pokazuje miejsce, w którym ściany zabrakło.
+height: 440
+params: { pulapka: pasek }
+controls:
+  - id: pulapka
+    label: Układ
+    type: choice
+    value: pasek
+    options:
+      - { value: pasek, label: pasek 1×6 }
+      - { value: blok, label: blok 2×3 }
+      - { value: wieczka, label: dwa wieczka z jednej strony }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Pasek 1×6
+    text: Sześć kwadratów w jednym rzędzie. Spróbujmy go złożyć.
+    state: { pulapka: pasek, zloz: 0 }
+  - title: Pasek owija się dwa razy
+    text: Cztery kwadraty zamykają pętlę jak opaska. Piąty i szósty nie mają już wolnego miejsca – kładą się na ścianach, które już stoją. Dwie przeciwległe ściany zostają otwarte.
+    state: { pulapka: pasek, zloz: 100 }
+  - title: Blok 2×3
+    text: W środku tego układu cztery kwadraty stykają się jednym rogiem. W sześcianie przy jednym wierzchołku mieszczą się tylko 3 ściany.
+    state: { pulapka: blok, zloz: 0 }
+  - title: Czwarty kwadrat wpada na pierwszy
+    text: Dwa narożne kwadraty lądują dokładnie tam, gdzie stoją już ściany boczne – lewa i prawa. Przód i góra zostają bez ścian.
+    state: { pulapka: blok, zloz: 100 }
+  - title: Dwa wieczka z jednej strony
+    text: Pasek z 4 kwadratów jest w porządku, ale oba dodatkowe kwadraty zaginają się na tę samą stronę. Tam ściana jest podwójna, a naprzeciwko zostaje dziura.
+    state: { pulapka: wieczka, zloz: 100 }
+parts:
+  - id: kolizja
+    name: Kolizja i dziura
+    text: Na różowo – ściany, które trafiły w to samo miejsce. Różowa ramka to ściana, której zabrakło.
+  - id: dno
+    name: Dno
+    text: Kwadrat, który zostaje na stole. Kliknij inny, żeby sprawdzić, czy zmiana dna coś pomoże. Nie pomoże.
+  - id: zgiecia
+    name: Zgięcia
+    text: Linie, wzdłuż których układ się zgina.
+```
 
 ```text
 Pułapka 1 (1×6):            Pułapka 2 (blok 2×3):      Pułapka 3 (oba wieczka z jednej strony):
@@ -100,6 +232,46 @@ Hania buduje papierową kostkę do gry z siatki krzyża. Na prawdziwej kostce do
 - naprzeciwko **1** leży **6** ($1 + 6 = 7$),
 - naprzeciwko **2** leży **5** ($2 + 5 = 7$),
 - naprzeciwko **3** leży **4** ($3 + 4 = 7$).
+
+```scene
+model: matematyka/skladana-siatka
+title: Kostka Hani
+caption: Ściany w tym samym kolorze leżą po złożeniu naprzeciwko siebie. Na kostce do gry ich oczka dają razem 7.
+height: 440
+params: { numer: 1, napisy: oczka, oczka: "2,3,1,4,6,5", kolory: pary, podpis: false }
+controls:
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: kolory
+    label: Kolory ścian
+    type: choice
+    value: pary
+    options:
+      - { value: jeden, label: jeden kolor }
+      - { value: pary, label: pary naprzeciwko }
+steps:
+  - title: Siatka kostki
+    text: 'Hania narysowała oczka na krzyżu. Te same kolory to ściany, które po złożeniu znajdą się naprzeciwko siebie. Sprawdź sumy: 2 + 5, 3 + 4, 1 + 6.'
+    state: { numer: 1, napisy: oczka, oczka: "2,3,1,4,6,5", zloz: 0, kolory: pary }
+  - title: Co druga w pasku
+    text: W środkowym pasku ściany tego samego koloru leżą **co druga** – między nimi zawsze jest jedna ściana innego koloru.
+    state: { numer: 1, napisy: oczka, oczka: "2,3,1,4,6,5", zloz: 0, kolory: pary }
+  - title: Złożona kostka
+    text: Obróć model. Naprzeciwko 1 jest 6, naprzeciwko 2 jest 5, a naprzeciwko 3 jest 4. Zawsze razem 7.
+    state: { numer: 1, napisy: oczka, oczka: "2,3,1,4,6,5", zloz: 100, kolory: pary }
+  - title: Schodki z liczbami
+    text: Teraz schodki 2–2–2 z polami od 1 do 6. Dnem jest pole 3. Zanim przejdziesz dalej, zgadnij, które pole będzie wieczkiem.
+    state: { numer: 10, napisy: liczby, oczka: "1,2,3,4,5,6", dno: 2, zloz: 0, kolory: jeden }
+  - title: Wieczkiem jest 6
+    text: Pole 6 zagina się na samą górę. Kolory pokazują pary – 3 i 6, 2 i 5, 1 i 4.
+    state: { numer: 10, napisy: liczby, oczka: "1,2,3,4,5,6", dno: 2, zloz: 100, kolory: pary }
+parts:
+  - id: dno
+    name: Dno
+    text: Ściana, która leży na stole. Jej para – ściana w tym samym kolorze – zostanie wieczkiem.
+  - id: sciany
+    name: Pozostałe ściany
+    text: Każda ma dokładnie jedną ścianę naprzeciwko siebie. Razem są 3 pary.
+```
 
 Jak szybko znaleźć na siatce pary ścian przeciwległych?
 - W prostym pasku kwadratów ściany przeciwległe leżą **co druga** (przeskakujesz jedną ścianę pośrodku!). W naszym pierwszym krzyżu: **B** leży naprzeciwko **D**, **C** naprzeciwko **E**, a **A** naprzeciwko **F**.

@@ -13,9 +13,51 @@ keywords: [budowle z sześcianów, ukryte kostki, plan z góry, warstwy, wyobra�
 
 ## Zamek z klocków, który oszukuje oczy
 
-Nina i Staś zbudowali na dywanie schodki z jednakowych drewnianych sześcianów. Nina zrobiła zdjęcie z przodu i pokazała je bratu. Staś policzył wszystkie kostki widoczne na zdjęciu i zawołał: „Jest ich 9!”.
+Nina i Staś zbudowali na dywanie schodki z jednakowych drewnianych sześcianów. Nina zrobiła zdjęcie z przodu i pokazała je bratu. Staś policzył wszystkie kostki widoczne na zdjęciu i zawołał: „Jest ich 7!”.
 
-Nina uśmiechnęła się i rozebrała budowlę po kolei. Okazało się, że kostek było **10**, a nie 9! Jedna kostka schowała się w tylnym rogu na samym dole, zasłonięta przez niższe piętra z przodu i z boku.
+Nina uśmiechnęła się i rozebrała budowlę po kolei. Okazało się, że kostek było **10**, a nie 7! Trzy kostki schowały się w tylnym rzędzie na dolnych piętrach, zasłonięte przez kostki stojące z przodu, z boku i nad nimi.
+
+```scene
+model: matematyka/budowla-z-szescianow
+title: Schodki Niny
+caption: Obracaj budowlę palcem albo myszą. Licznik pokazuje, ile kostek widać z miejsca, z którego akurat patrzysz.
+height: 440
+params: { plan: "321/211", kartka: false }
+controls:
+  - { id: rentgen, label: Rentgen, type: toggle, value: false }
+  - { id: rozsun, label: Rozsuń piętra, type: toggle, value: false }
+  - id: licznik
+    label: Licznik
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: ukryty }
+      - { value: widac, label: ile widać }
+      - { value: razem, label: ile jest }
+steps:
+  - title: Zdjęcie Niny
+    text: Tak wyglądają schodki z przodu, trochę z prawej strony. Policz kostki, które widzisz, i zapamiętaj wynik.
+    state: { rentgen: false, rozsun: false, licznik: brak }
+  - title: Ile widać?
+    text: Scena policzyła to samo co Ty – każdą kostkę, której choć kawałek widać z tego miejsca.
+    state: { rentgen: false, rozsun: false, licznik: widac }
+  - title: Rentgen
+    text: Prześwietlamy budowlę. Trzy zielone kostki są całkiem zasłonięte – stoją w tylnym rzędzie, a z przodu, z boku i z góry zakrywają je inne kostki.
+    state: { rentgen: true, rozsun: false, licznik: widac }
+  - title: Ile jest naprawdę?
+    text: Wszystkich kostek jest 10. Kostka na 2. piętrze nie wisi w powietrzu – pod nią muszą stać dwie następne.
+    state: { rentgen: true, rozsun: false, licznik: razem }
+  - title: Obejdź budowlę
+    text: Wyłącz rentgen, ustaw licznik na „ile widać” i obracaj model. Z niektórych stron widać więcej kostek, z innych mniej. Dlatego nie liczymy „na oko”.
+    state: { rentgen: false, rozsun: false, licznik: widac }
+parts:
+  - id: budowla
+    name: Budowla
+    text: Dziesięć jednakowych sześcianów. Każdy stoi na stole albo na innym sześcianie.
+  - id: ukryte
+    name: Ukryte kostki
+    text: Kostki, których z danego miejsca nie widać wcale. Rentgen pokazuje je na zielono.
+```
 
 Kiedy budujemy z sześcianów na podłodze, działa ważna zasada przyrody: **grawitacja**. Żaden klocek na wyższym piętrze nie potrafi wisieć w powietrzu!
 
@@ -30,6 +72,48 @@ text: 'Jeśli widzisz kostkę stojącą na **2. piętrze** (w trzeciej warstwie 
 Żeby nigdy nie przeoczyć ukrytych sześcianów, matematycy i architekci używają dwóch sprytnych metod: **liczenia warstwami** albo **planu z góry** (metody kolumn).
 
 Zobaczmy obie metody na schodkach Niny. Wyobraź sobie podstawę podzieloną na 2 rzędy po 3 kwadratowe pola (tył i przód). W każdym polu stoi wieża z kilku kostek – wpiszmy jej wysokość w kratkę!
+
+```scene
+model: matematyka/budowla-z-szescianow
+title: Plan z góry i dwa sposoby liczenia
+caption: Kartka przed budowlą to plan z góry. Kliknij pole planu, żeby dołożyć kostkę – po czwartej pole wraca do zera.
+height: 470
+params: { plan: "321/211", licznik: brak }
+controls:
+  - id: licz
+    label: Licz
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: bez liczenia }
+      - { value: slupki, label: słupkami }
+      - { value: warstwy, label: warstwami }
+  - { id: rozsun, label: Rozsuń piętra, type: toggle, value: false }
+  - { id: rentgen, label: Rentgen, type: toggle, value: false }
+steps:
+  - title: Plan z góry
+    text: Przed budowlą leży kartka. Każde pole to miejsce jednego słupka, a liczba mówi, ile kostek stoi w nim jedna na drugiej.
+    state: { licz: brak, rozsun: false, rentgen: false }
+  - title: Liczymy słupkami
+    text: Dodajemy liczby z planu. W tylnym rzędzie 3 + 2 + 1 = 6, w przednim 2 + 1 + 1 = 4. Razem 10.
+    state: { licz: slupki, rozsun: false, rentgen: false }
+  - title: Liczymy warstwami
+    text: Rozsuwamy piętra, żeby zobaczyć każde osobno. Na parterze jest 6 kostek, na 1. piętrze 3, na 2. piętrze 1. Razem znów 10.
+    state: { licz: warstwy, rozsun: true, rentgen: false }
+  - title: Zmień budowlę
+    text: Klikaj pola planu. Budowla rośnie, a rachunek zmienia się razem z nią. Ułóż budowlę „tył 3, 3, 0 · przód 2, 1, 0” i sprawdź, czy ma 9 kostek.
+    state: { licz: slupki, rozsun: false, rentgen: false }
+parts:
+  - id: plan
+    name: Plan z góry
+    text: Tabelka wysokości słupków. Zero oznacza puste pole. Kliknięcie pola dokłada kostkę.
+  - id: budowla
+    name: Budowla
+    text: Każdy słupek stoi dokładnie nad swoim polem planu.
+  - id: ukryte
+    name: Ukryte kostki
+    text: Plan z góry „widzi” także kostki, których z przodu nie widać – liczba w polu liczy cały słupek.
+```
 
 | | Lewa kolumna | Środkowa kolumna | Prawa kolumna |
 |---|:---:|:---:|:---:|
@@ -49,7 +133,7 @@ steps:
     text: 'Kroimy budowlę w myślach jak tort na poziome piętra. **Parter** (warstwa 1): na wszystkich 6 polach stoi co najmniej 1 kostka, więc mamy **6 kostek**. **1. piętro** (warstwa 2): sięgają tam tylko trzy pola (o wysokościach 3, 2 i 2), więc mamy **3 kostki**. **2. piętro** (warstwa 3): sięga tam tylko jedno pole (o wysokości 3), więc mamy **1 kostkę**.'
   - icon: ✅
     title: Sprawdzenie
-    text: 'Dodajemy warstwy: $6 + 3 + 1 = 10$ kostek. Oba sposoby dały dokładnie ten sam wynik! A ta kostka, której Staś nie widział na zdjęciu, leży na parterze pod najwyższą wieżą (3) w tylnym lewym rogu.'
+    text: 'Dodajemy warstwy: $6 + 3 + 1 = 10$ kostek. Oba sposoby dały dokładnie ten sam wynik! A trzy kostki, których Staś nie widział na zdjęciu, stoją w tylnym rzędzie: dwie pod czubkiem najwyższej wieży (3) i jedna na parterze środkowej wieży (2).'
 done: Ten sposób jest niezawodny!
 ```
 
@@ -69,6 +153,50 @@ Czasem budujemy z małych kostek duży, pełny prostopadłościan albo duży sze
 
 Skoro w pudełku $3 \times 2 \times 3$ mieści się **18 kostek**, a Nina ustawiła już **10 kostek**, to ile kostek musiałaby dołożyć, aby powstał pełny prostopadłościan? Wystarczy odjąć: $18 - 10 = 8$ kostek!
 
+```scene
+model: matematyka/budowla-z-szescianow
+title: Ile brakuje do pełnego pudełka?
+caption: Przełącznik „Dopełnij” dorysowuje na niebiesko kostki, których brakuje do pełnego prostopadłościanu.
+height: 470
+params: { licznik: razem }
+controls:
+  - id: plan
+    label: Budowla
+    type: choice
+    value: "22/22"
+    options:
+      - { value: "22/22", label: sześcian 2×2×2 }
+      - { value: "333/333/333", label: sześcian 3×3×3 }
+      - { value: "321/211", label: schodki Niny }
+      - { value: "321/210/100", label: piramidka }
+      - { value: "222/211/110", label: budowla Stasia }
+  - { id: dopelnij, label: Dopełnij do pudełka, type: toggle, value: false }
+  - { id: rozsun, label: Rozsuń piętra, type: toggle, value: false }
+steps:
+  - title: Sześcian 2 × 2 × 2
+    text: Na parterze leżą 2 · 2 = 4 kostki. Warstwy są dwie, więc razem 4 · 2 = 8 kostek.
+    state: { plan: "22/22", dopelnij: false, rozsun: true, licz: warstwy }
+  - title: Sześcian 3 × 3 × 3
+    text: Na parterze leży 3 · 3 = 9 kostek, a warstwy są trzy. Razem 9 · 3 = 27 kostek.
+    state: { plan: "333/333/333", dopelnij: false, rozsun: true, licz: warstwy }
+  - title: Schodki w pudełku
+    text: Schodki Niny mieszczą się w pudełku 3 × 2 × 3. Niebieskie kostki pokazują, czego brakuje – 18 − 10 = 8.
+    state: { plan: "321/211", dopelnij: true, rozsun: false, licz: brak }
+  - title: Piramidka w rogu
+    text: To piramidka z zadania 1. Policz najpierw w zeszycie, ile kostek brakuje do sześcianu 3 × 3 × 3, a potem przełącz „Dopełnij”.
+    state: { plan: "321/210/100", dopelnij: false, rozsun: false, licz: brak }
+parts:
+  - id: budowla
+    name: Budowla
+    text: Kostki, które już stoją.
+  - id: dopelnienie
+    name: Brakujące kostki
+    text: Tyle trzeba dołożyć, żeby powstał pełny prostopadłościan – liczba kostek w pudełku minus liczba kostek w budowli.
+  - id: plan
+    name: Plan z góry
+    text: W pełnym pudełku we wszystkich polach planu stoi ta sama liczba.
+```
+
 ```callout
 kind: ciekawostka
 title: Tajemnica środka kostki Rubika
@@ -80,6 +208,47 @@ text: 'Klasyczna kostka Rubika ma kształt sześcianu $3 \times 3 \times 3$, wi�
 Wyobraź sobie, że masz **3 jednakowe sześciany** i sklejasz je ze sobą całymi ścianami. Ile **różnych** budowli potrafisz z nich ułożyć? (Jeśli jedną budowlę da się obrócić tak, by wyglądała dokładnie jak druga, uznajemy je za tę samą budowlę.)
 
 Żeby żadnego kształtu nie pominąć ani nie policzyć dwa razy, sprawdzajmy systematycznie – przypadek po przypadku!
+
+```scene
+model: matematyka/budowla-z-szescianow
+title: Budowle z trzech sześcianów
+caption: Kliknięcie pola planu stawia kostkę, a drugie kliknięcie ją zabiera. Obracaj budowle i porównuj kształty.
+height: 440
+params: { licznik: razem, maks: 1 }
+controls:
+  - id: plan
+    label: Budowla
+    type: choice
+    value: "11"
+    options:
+      - { value: "11", label: 2 kostki }
+      - { value: "111", label: słupek }
+      - { value: "11/10", label: litera L }
+      - { value: "3", label: wieża }
+steps:
+  - title: Dwie kostki
+    text: Dwa sześciany sklejone całymi ścianami zawsze dają ten sam klocek.
+    state: { plan: "11" }
+  - title: Trzecia na końcu
+    text: Doklejamy trzeci sześcian w tej samej linii. Powstaje słupek. To pierwszy przypadek.
+    state: { plan: "111" }
+  - title: Trzecia z boku
+    text: Doklejamy trzeci sześcian z boku, pod kątem prostym. Powstaje litera L. To drugi przypadek.
+    state: { plan: "11/10" }
+  - title: A wieża?
+    text: Trzy kostki jedna na drugiej wyglądają inaczej. Obróć jednak model w myślach – to ten sam słupek, tylko postawiony pionowo. Nie liczymy go drugi raz.
+    state: { plan: "3" }
+  - title: Cztery kostki na płasko
+    text: Teraz zadanie 3. Klikaj pola planu, żeby przestawiać kostki. Pilnuj, żeby zawsze były 4. Znajdź wszystkie 5 kształtów.
+    state: { plan: "1111/0000/0000" }
+parts:
+  - id: budowla
+    name: Budowla
+    text: Budowle, które różnią się tylko obrotem, to ta sama budowla.
+  - id: plan
+    name: Plan z góry
+    text: Tu przestawiasz kostki. Jedno pole to jedna kostka na parterze.
+```
 
 ```steps
 title: Wszystkie budowle z 3 sześcianów
