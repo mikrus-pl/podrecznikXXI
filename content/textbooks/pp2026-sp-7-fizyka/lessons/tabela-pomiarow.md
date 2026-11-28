@@ -47,7 +47,70 @@ text: 'Tabela pomiarów to uporządkowany zestaw wierszy i kolumn, w którym ka�
 
 ## Pięć zasad porządnej tabeli
 
-Dobrą tabelę można zbudować raz-dwa, jeśli trzymasz się pięciu prostych reguł.
+Dobrą tabelę można zbudować raz-dwa, jeśli trzymasz się pięciu prostych reguł. Najpierw zobacz trzy pierwsze z nich na pomiarach Kuby.
+
+```scene
+model: fizyka/wykres-z-punktow
+title: Tabela Kuby – od bałaganu do porządku
+caption: 'Kliknij wiersz tabeli albo krzyżyk na wykresie – podświetli się para. Przełączaj kolejność wierszy i miejsce jednostek. Liczby to pomiary Kuby z kuchni.'
+height: 460
+params: { dane: herbata, uloz: false, naniesione: 0, linia: brak, jednostki: naglowek }
+controls:
+  - { id: uloz, label: Wiersze rosnąco, type: toggle, value: false }
+  - id: jednostki
+    label: Jednostka
+    type: choice
+    options: [{ value: naglowek, label: raz w nagłówku }, { value: kratki, label: w każdej kratce }]
+  - id: linia
+    label: Linia przez punkty
+    type: choice
+    options: [{ value: brak, label: bez linii }, { value: lamana, label: od punktu do punktu }, { value: gladka, label: gładka }]
+  - { id: naniesione, label: Wiersze na wykresie, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: Pierwsza wersja tabeli
+    text: 'Kuba przepisał liczby z kartki do tabeli **w tej kolejności, w jakiej je zanotował**: 0, 8, 4, 16, 12 minut. Kolumny już są – ale coś tu jeszcze przeszkadza.'
+    state: { uloz: false, jednostki: naglowek, naniesione: 0, linia: brak }
+  - title: Nagłówek mówi wszystko
+    text: 'W górnym wierszu stoi **nazwa wielkości**, jej **symbol** i **jednostka** w nawiasie kwadratowym: `czas t [min]`, `T [°C]`. Dlatego w kratkach wystarczą same liczby.'
+    focus: naglowek
+    state: { uloz: false, jednostki: naglowek, naniesione: 0, linia: brak }
+  - title: Jednostka w każdej kratce?
+    text: 'Tak wyglądałaby tabela, gdyby jednostkę dopisywać przy każdej liczbie. Więcej pisania, trudniej porównać liczby – a informacja ta sama. **Jednostka raz, w nagłówku.**'
+    focus: wyniki
+    state: { jednostki: kratki }
+  - title: Najpierw zmienna niezależna
+    text: 'Pierwsza kolumna to **czas** – Kuba sam wybrał, kiedy patrzy na termometr (co 4 minuty). To **zmienna niezależna**. Temperatury obok to **zmienne zależne** – to, co zmierzył.'
+    focus: zmienna-niezalezna
+    state: { jednostki: naglowek }
+  - title: Bez porządku wykres się plącze
+    text: 'Przenieśmy wiersze na wykres w kolejności z tabeli i połączmy je po kolei. Linia skacze tam i z powrotem w czasie – nie da się z niej nic odczytać.'
+    state: { uloz: false, jednostki: naglowek, naniesione: 5, linia: lamana }
+  - title: Porządek rosnący
+    text: 'Ustawiamy wiersze **rosnąco według czasu**: 0, 4, 8, 12, 16. Linie się rozplątują i od razu widać, że otwarta herbata stygnie **coraz wolniej**: najpierw o 9 °C w 4 minuty, na końcu już tylko o 5 °C.'
+    state: { uloz: true, naniesione: 5, linia: lamana }
+  - title: Jeden wiersz = jedna chwila
+    text: 'Wiersz z 16. minutą: kubek otwarty 61 °C, przykryty 70 °C – różnica **9 °C**, największa w całej tabeli. Kliknij inne wiersze i porównaj różnice.'
+    state: { uloz: true, naniesione: 5, linia: lamana, wybor: 4 }
+parts:
+  - id: naglowek
+    name: Nagłówek tabeli
+    text: 'Nazwa wielkości, symbol i jednostka w nawiasie kwadratowym, np. `czas t [min]`. Zapisujemy je **raz** – na górze kolumny.'
+  - id: zmienna-niezalezna
+    name: Kolumna zmiennej niezależnej
+    text: 'Czas odczytu – to, co ustala osoba badająca. Stoi w **pierwszej** kolumnie, w kolejności **rosnącej**.'
+  - id: wyniki
+    name: Wyniki pomiarów
+    text: 'Temperatury zmierzone w obu kubkach – **zmienne zależne**. W kratkach same liczby, z jednakową dokładnością (tu: do 1 °C).'
+  - id: os-pozioma
+    name: Oś czasu
+    text: 'Zmienna niezależna z pierwszej kolumny trafia na oś poziomą wykresu.'
+  - id: os-pionowa
+    name: Oś temperatury
+    text: 'Zmienne zależne – temperatury – odkładamy na osi pionowej.'
+  - id: punkt
+    name: Punkty pomiarowe
+    text: 'Każdy wiersz tabeli daje jeden krzyżyk dla każdego kubka: niebieski – otwarty, różowy – przykryty.'
+```
 
 ```steps
 title: Jak zbudować dobrą tabelę pomiarów?

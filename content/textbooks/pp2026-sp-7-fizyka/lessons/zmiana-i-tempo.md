@@ -29,6 +29,46 @@ Szybciej stygł kubek A! Właśnie w taki sposób wykres odpowiada na dwa osobne
 
 ## Odczyt między punktami – interpolacja
 
+Skąd biorą się takie pomiary? Z doświadczenia z dwoma kubkami – kubek A to nasz otwarty kubek herbaty.
+
+```scene
+model: fizyka/stygniecie
+title: Skąd są liczby w tabeli?
+caption: 'Termometry mierzą temperaturę w obu kubkach, a tablica w tle rysuje wykres. Kubek A (niebieski) daje pomiary z tabeli poniżej.'
+height: 460
+controls:
+  - { id: pokrywka, label: Pokrywka na kubku B, type: toggle, value: false }
+  - { id: objetosc, label: Herbata w kubku B, type: slider, min: 100, max: 400, step: 50, value: 250, unit: ml }
+steps:
+  - title: Kubek A – nasze pomiary
+    text: 'Otwarty kubek z **250 ml** herbaty o temperaturze **90 °C** stoi w pokoju, w którym jest 20 °C. Termometr pokazuje, jak temperatura spada.'
+    focus: kubek-a
+    state: { pokrywka: false, objetosc: 250 }
+  - title: Wykres rośnie na tablicy
+    text: 'Co 2 minuty przybywa punkt. Niebieska linia to kubek A: po 4 minutach około 82 °C, po 20 minutach około 58 °C.'
+    focus: wykres
+  - title: Drugi kubek – przykryty
+    text: 'Kubek B przykrywamy pokrywką. Jego różowa linia opada **łagodniej** – ta herbata stygnie wolniej.'
+    focus: pokrywka
+    state: { pokrywka: true, objetosc: 250 }
+  - title: Teraz Ty
+    text: 'Zmieniaj ilość herbaty w kubku B i porównuj nachylenie obu linii. Za chwilę nauczysz się mierzyć to nachylenie liczbą.'
+    state: { pokrywka: false, objetosc: 100 }
+parts:
+  - id: kubek-a
+    name: Kubek A
+    text: '250 ml herbaty, bez pokrywki. Z tego kubka pochodzą pomiary w tabeli lekcji.'
+  - id: termometr
+    name: Termometry
+    text: 'Sondy termometrów elektronicznych w herbacie. Odczyt co 0,1 °C.'
+  - id: wykres
+    name: Wykres temperatury
+    text: 'Czas na osi poziomej, temperatura na osi pionowej. Punkty to pomiary co 2 minuty.'
+  - id: kubek-b
+    name: Kubek B
+    text: 'Tu zmieniamy jedną rzecz naraz – pokrywkę albo ilość herbaty.'
+```
+
 W pierwszym rozdziale mierzyliśmy temperaturę otwartego kubka herbaty co 4 minuty:
 
 | czas $t$ [min] | 0 | 4 | 8 | 12 | 16 | 20 |
@@ -36,6 +76,48 @@ W pierwszym rozdziale mierzyliśmy temperaturę otwartego kubka herbaty co 4 min
 | temperatura $T$ [°C] | 90 | 82 | 75 | 69 | 63 | 58 |
 
 Załóżmy, że ktoś pyta: **ile stopni miała herbata po 6 minutach?** W tabeli nie ma wiersza dla 6 minut. Nie trzeba jednak powtarzać całego doświadczenia!
+
+```scene
+model: fizyka/trojkat-przyrostow
+title: Odczyt między pomiarami
+caption: 'Przeciągnij znacznik t po osi czasu (albo użyj suwaka). Przerywane linie prowadzą od osi do krzywej i dalej do osi temperatury.'
+height: 420
+params: { dane: herbata, tryb: odczyt, t: 6 }
+controls:
+  - { id: t, label: Chwila odczytu t, type: slider, min: 0, max: 20, step: 1, value: 6, unit: min }
+steps:
+  - title: Pomiary i gładka krzywa
+    text: 'Krzyżyki to pomiary z tabeli, co 4 minuty. Przez nie biegnie **gładka krzywa** stygnięcia.'
+    focus: krzywa
+    state: { t: 4 }
+  - title: Chwila z tabeli
+    text: 'Dla 4 minut odczyt to po prostu pomiar z tabeli: **82 °C**.'
+    focus: odczyt
+    state: { t: 4 }
+  - title: 6 minut – między pomiarami
+    text: 'Z 6 minut idziemy pionowo w górę do krzywej, a potem poziomo w lewo do osi. Wychodzi około **78,5 °C** – między 82 °C a 75 °C.'
+    focus: odczyt
+    state: { t: 6 }
+  - title: Teraz Ty
+    text: 'Przesuń znacznik na 10 minut i odczytaj temperaturę. Sprawdź, czy wynik leży między pomiarami z 8. i 12. minuty.'
+    state: { t: 10 }
+parts:
+  - id: pomiary
+    name: Pomiary
+    text: 'Pomiary z tabeli: 0 min – 90 °C, 4 min – 82 °C, …, 20 min – 58 °C.'
+  - id: krzywa
+    name: Gładka krzywa
+    text: 'Linia trendu przez pomiary. Z niej odczytujemy wartości także w chwilach, w których nikt nie patrzył na termometr.'
+  - id: znacznik
+    name: Znacznik czasu
+    text: 'Przeciągnij go po osi czasu, żeby wybrać chwilę odczytu.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Pionowo w górę do krzywej, poziomo w lewo do osi temperatury – to jest **interpolacja**.'
+  - id: tempo
+    name: Wynik odczytu
+    text: 'Wartość z tabeli (znak „=”) albo odczyt z krzywej między pomiarami (znak „≈”).'
+```
 
 Gdy punkty są już naniesione na wykres i połączone gładką krzywą, robisz trzy krótkie ruchy wzrokiem (lub ołówkiem od linijki):
 
@@ -95,7 +177,57 @@ Zauważ, jak naturalna jest jednostka tempa zmiany – ma w sobie ukośnik „na
 
 Tak! Dobrze znana z codziennego życia **prędkość** to po prostu jeden z przykładów tempa zmiany – tempo przybywania przebytej drogi w czasie!
 
-Sprawdźmy teraz tempo stygnięcia herbaty z naszej tabeli na dwóch różnych odcinkach czasu:
+Sprawdźmy teraz tempo stygnięcia herbaty z naszej tabeli na dwóch różnych odcinkach czasu. Najpierw na wykresie:
+
+```scene
+model: fizyka/trojkat-przyrostow
+title: Trójkąt przyrostów
+caption: 'Przeciągnij znaczniki t₁ i t₂ po osi czasu. Żółty bok trójkąta to Δt, fioletowy to ΔT, a w ramce – tempo zmiany.'
+height: 440
+params: { dane: herbata, tryb: przyrost, t1: 0, t2: 4 }
+controls:
+  - { id: t1, label: Początek t₁, type: slider, min: 0, max: 20, step: 1, value: 0, unit: min }
+  - { id: t2, label: Koniec t₂, type: slider, min: 0, max: 20, step: 1, value: 4, unit: min }
+steps:
+  - title: Dwa znaczniki
+    text: 'Wybieramy początek **t₁ = 0 min** i koniec **t₂ = 4 min**. Z każdego znacznika idziemy w górę do krzywej.'
+    focus: znacznik
+    state: { t1: 0, t2: 4 }
+  - title: Poziomy bok – Δt
+    text: 'Poziomy bok trójkąta to **upływ czasu**: $\Delta t = 4\ \text{min} - 0\ \text{min} = 4\ \text{min}$.'
+    focus: przyrost-czasu
+    state: { t1: 0, t2: 4 }
+  - title: Pionowy bok – ΔT
+    text: 'Pionowy bok to **zmiana temperatury**: $\Delta T = 82\ \text{°C} - 90\ \text{°C} = -8\ \text{°C}$. Minus – bo temperatura spadła.'
+    focus: przyrost-wartosci
+    state: { t1: 0, t2: 4 }
+  - title: Tempo = ΔT podzielone przez Δt
+    text: 'Dzielimy: $-8\ \text{°C} : 4\ \text{min} = -2{,}0\ \text{°C/min}$. Herbata stygnie o **2 °C w każdą minutę**.'
+    focus: tempo
+    state: { t1: 0, t2: 4 }
+  - title: Ten sam Δt, później
+    text: 'Przesuwamy trójkąt na 16.–20. minutę. Δt dalej wynosi 4 min, ale pionowy bok jest krótszy: tylko −5 °C. Tempo: $1{,}25\ \text{°C/min}$ – stygnięcie zwalnia.'
+    state: { t1: 16, t2: 20 }
+  - title: Stromizna = tempo
+    text: 'Na początku krzywa jest stroma, na końcu łagodna. **Im bardziej stromy bok trójkąta, tym szybsza zmiana.** Przesuń znaczniki i porównaj inne odcinki.'
+    state: { t1: 4, t2: 12 }
+parts:
+  - id: krzywa
+    name: Krzywa stygnięcia
+    text: 'Gładka linia przez pomiary otwartego kubka.'
+  - id: znacznik
+    name: Znaczniki t₁ i t₂
+    text: 'Początek i koniec wybranego przedziału czasu – przeciągnij je po osi.'
+  - id: przyrost-czasu
+    name: Δt – upływ czasu
+    text: 'Poziomy bok trójkąta: $\Delta t = t_2 - t_1$.'
+  - id: przyrost-wartosci
+    name: ΔT – zmiana temperatury
+    text: 'Pionowy bok trójkąta: temperatura na końcu minus temperatura na początku. Spadek daje wynik ujemny.'
+  - id: tempo
+    name: Tempo zmiany
+    text: 'Zmiana podzielona przez czas: $\dfrac{\Delta T}{\Delta t}$, w °C/min.'
+```
 
 - **Od 0. do 4. minuty:** temperatura spadła o $8\ \text{°C}$ w czasie $\Delta t = 4\ \text{min}$.
   $$\text{tempo stygnięcia} = \frac{8\ \text{°C}}{4\ \text{min}} = 2{,}0\ \text{°C/min}$$
@@ -167,6 +299,50 @@ answer: |
      - Od 0 do 15 min: $4\ \text{km}$ w $15\ \text{min}$ (czyli w ćwierć godziny) $\Rightarrow 4 \cdot 4 = 16\ \text{km/h}$.
      - Od 40 do 50 min: $\Delta s = 11\ \text{km} - 8\ \text{km} = 3\ \text{km}$ w $\Delta t = 10\ \text{min}$ (czyli w $\frac{1}{6}$ godziny) $\Rightarrow 3 \cdot 6 = 18\ \text{km/h}$.
      Choć na ostatnim odcinku przebyta droga była krótsza (3 km zamiast 4 km), to trwała wyraźnie krócej – dlatego **najszybszy był odcinek od 40. do 50. minuty** (i byłby najbardziej stromy na wykresie)!
+```
+
+Sprawdź odpowiedzi z zadania 2 na wykresie wycieczki.
+
+```scene
+model: fizyka/trojkat-przyrostow
+title: Wycieczka rowerowa z postojem
+caption: 'Wykres drogi od czasu z tabeli w zadaniu 2. Przeciągaj znaczniki t₁ i t₂ – w ramce zobaczysz przebytą drogę, czas i prędkość.'
+height: 440
+params: { dane: rower, tryb: przyrost, t1: 0, t2: 15 }
+controls:
+  - { id: t1, label: Początek t₁, type: slider, min: 0, max: 50, step: 1, value: 0, unit: min }
+  - { id: t2, label: Koniec t₂, type: slider, min: 0, max: 50, step: 1, value: 15, unit: min }
+steps:
+  - title: Pierwsze 15 minut
+    text: 'Rower przejechał $\Delta s = 4\ \text{km}$ w czasie $\Delta t = 15\ \text{min}$. W godzinę – 4 razy dłużej – przejechałby 16 km: **16 km/h**.'
+    focus: tempo
+    state: { t1: 0, t2: 15 }
+  - title: Postój
+    text: 'Między 30. a 40. minutą droga się nie zmienia: $\Delta s = 0$. Wykres jest **poziomy**, trójkąt spłaszcza się do kreski, prędkość wynosi 0.'
+    state: { t1: 30, t2: 40 }
+  - title: Ostatni odcinek
+    text: '3 km w 10 minut – krócej niż 4 km, ale w krótszym czasie. W godzinę byłoby 6 razy więcej: **18 km/h**. Ten odcinek jest najbardziej stromy.'
+    focus: przyrost-wartosci
+    state: { t1: 40, t2: 50 }
+  - title: Cała wycieczka
+    text: 'Od startu do mety: 11 km w 50 minut. Średnie tempo jest mniejsze niż na każdym odcinku jazdy – bo wlicza się w nie postój.'
+    state: { t1: 0, t2: 50 }
+parts:
+  - id: krzywa
+    name: Wykres drogi
+    text: 'Między pomiarami rower jedzie równo, więc wykres składa się z odcinków prostych.'
+  - id: znacznik
+    name: Znaczniki t₁ i t₂
+    text: 'Początek i koniec przedziału czasu – przeciągnij je po osi.'
+  - id: przyrost-czasu
+    name: Δt – upływ czasu
+    text: 'Poziomy bok trójkąta.'
+  - id: przyrost-wartosci
+    name: Δs – przebyta droga
+    text: 'Pionowy bok trójkąta: droga na końcu minus droga na początku.'
+  - id: tempo
+    name: Prędkość
+    text: 'Tempo zmiany drogi: $\dfrac{\Delta s}{\Delta t}$. W km/min albo – po pomnożeniu przez 60 – w km/h.'
 ```
 
 ```match

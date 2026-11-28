@@ -44,6 +44,65 @@ text: 'Wykres to graficzny obraz związku między dwiema wielkościami fizycznym
 
 ## Od tabeli do wykresu w sześciu krokach
 
+Zanim weźmiesz ołówek, zobacz, jak wiersze tabeli Oli zamieniają się w punkty.
+
+```scene
+model: fizyka/wykres-z-punktow
+title: Od tabeli Oli do wykresu
+caption: 'Naciskaj „Nanieś punkt” – każdy wiersz tabeli staje się krzyżykiem. Kliknij wiersz albo punkt, żeby zobaczyć parę liczb. Suwak rozrzutu udaje mniej staranny pomiar (zmienione liczby są żółte).'
+height: 460
+params: { dane: sprezyna, naniesione: 0, linia: brak, rozrzut: 0 }
+controls:
+  - { id: naniesione, label: Wiersze na wykresie, type: slider, min: 0, max: 5, step: 1, value: 0 }
+  - id: linia
+    label: Linia przez punkty
+    type: choice
+    options: [{ value: brak, label: bez linii }, { value: lamana, label: łamana }, { value: gladka, label: prosta trendu }, { value: obie, label: obie }]
+  - { id: rozrzut, label: Rozrzut pomiarów, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Tabela i puste osie
+    text: 'Po lewej tabela Oli, po prawej dwie prostopadłe osie ze strzałkami. Na razie wykres jest pusty.'
+    state: { naniesione: 0, linia: brak, rozrzut: 0 }
+  - title: Oś pozioma – to, co zmieniamy
+    text: 'Ola sama wybierała odważniki, więc **masa** jest zmienną niezależną. Trafia na **oś poziomą**: 2 kratki = 50 g.'
+    focus: os-pozioma
+    state: { naniesione: 0, linia: brak, rozrzut: 0 }
+  - title: Oś pionowa – to, co mierzymy
+    text: '**Wydłużenie** sprężyny to wynik pomiaru – zmienna zależna. Trafia na **oś pionową**: 2 kratki = 2 cm.'
+    focus: os-pionowa
+  - title: Wiersz = punkt
+    text: 'Patrz, jak powstają punkty: najpierw idziemy po osi poziomej do masy, potem pionowo w górę do wydłużenia i stawiamy krzyżyk. Trzeci wiersz: **100 g i 3,9 cm**.'
+    state: { naniesione: 3, linia: brak, rozrzut: 0, wybor: 2 }
+  - title: Wszystkie pomiary
+    text: 'Pięć wierszy – pięć krzyżyków. Już widać, że układają się prawie wzdłuż jednej prostej.'
+    state: { naniesione: 5, linia: brak, rozrzut: 0 }
+  - title: Łamana się zacina
+    text: 'Połączmy punkty od krzyżyka do krzyżyka. Wychodzi lekko ząbkowana linia – jakby sprężyna raz była sztywniejsza, a raz bardziej miękka. To nieprawda: ząbki to tylko **niepewność** pomiaru.'
+    state: { naniesione: 5, linia: lamana, rozrzut: 0 }
+  - title: Prosta trendu
+    text: 'Zamiast łamanej prowadzimy **jedną prostą** jak najbliżej wszystkich punktów. Część krzyżyków jest trochę nad nią, część trochę pod nią – i tak ma być.'
+    state: { naniesione: 5, linia: gladka, rozrzut: 0 }
+  - title: Gorsze pomiary
+    text: 'Przesuń suwak rozrzutu. Łamana skacze coraz mocniej, a prosta trendu przesuwa się tylko trochę. Prosta pokazuje **regułę**, łamana – przypadkowe drgnięcia ręki.'
+    state: { naniesione: 5, linia: obie, rozrzut: 2 }
+parts:
+  - id: naglowek
+    name: Nagłówek tabeli
+    text: 'Nazwy wielkości z jednostkami: `masa m [g]`, `wydłużenie x [cm]`. Te same podpisy trafiają na osie wykresu.'
+  - id: os-pozioma
+    name: Oś pozioma
+    text: 'Zmienna niezależna – masa odważnika. Podpis z jednostką, równa skala: 2 kratki = 50 g.'
+  - id: os-pionowa
+    name: Oś pionowa
+    text: 'Zmienna zależna – wydłużenie sprężyny. Podpis z jednostką, równa skala: 2 kratki = 2 cm.'
+  - id: punkt
+    name: Punkty pomiarowe
+    text: 'Każdy krzyżyk to jeden wiersz tabeli – para liczb (masa, wydłużenie). Kliknij krzyżyk, a w tabeli podświetli się jego wiersz.'
+  - id: linia
+    name: Linia przez punkty
+    text: 'Łamana łączy krzyżyki po kolei. Prosta trendu biegnie jak najbliżej wszystkich naraz – pokazuje regułę, a nie przypadkowe odchylenia.'
+```
+
 ```steps
 title: Jak narysować wykres z tabeli pomiarów?
 steps:
@@ -69,6 +128,48 @@ done: Gotowe do rysowania!
 ```
 
 ## Równa skala – najczęstsza pułapka
+
+```scene
+model: fizyka/wykres-z-punktow
+title: Równa i zepsuta skala
+caption: 'Te same pięć pomiarów herbaty (po 0, 2, 4, 10 i 20 minutach). Przełącz skalę osi czasu i patrz, co dzieje się z kształtem wykresu.'
+height: 440
+params: { dane: nierowna, naniesione: 5, linia: gladka, skala: rowna }
+controls:
+  - id: skala
+    label: Skala osi czasu
+    type: choice
+    options: [{ value: rowna, label: równa }, { value: zepsuta, label: zepsuta }]
+  - id: linia
+    label: Linia przez punkty
+    type: choice
+    options: [{ value: brak, label: bez linii }, { value: lamana, label: łamana }, { value: gladka, label: gładka }]
+steps:
+  - title: Równa skala
+    text: 'Na osi czasu **1 kratka = 1 minuta** na całej długości. Herbata stygnie szybko na początku, a potem coraz wolniej – krzywa łagodnieje.'
+    focus: skala
+    state: { skala: rowna, linia: gladka }
+  - title: Liczby z tabeli co 2 kratki
+    text: 'Teraz ktoś wpisał pod osią co 2 kratki kolejne liczby z tabeli: 0, 2, 4, 10, 20. Punkty stoją w równych odstępach, choć pomiary nie były równo rozłożone w czasie.'
+    focus: skala
+    state: { skala: zepsuta, linia: gladka }
+  - title: Krzywe lustro
+    text: 'Pierwsze 2 kratki to 2 minuty, ostatnie 2 kratki – aż **10 minut**. Wykres się ścisnął i wygląda, jakby herbata stygła coraz **szybciej**. To fałsz – zrobiła to zepsuta skala.'
+    state: { skala: zepsuta, linia: gladka }
+  - title: Wracamy do równej skali
+    text: 'Przy równej skali ten sam przyrost kratek zawsze oznacza ten sam przyrost czasu. Tylko wtedy kształt wykresu mówi prawdę o zjawisku.'
+    state: { skala: rowna, linia: gladka }
+parts:
+  - id: skala
+    name: Skala osi czasu
+    text: 'Co oznaczają 2 kratki? Przy równej skali – zawsze 2 minuty. Przy zepsutej – raz 2, raz 6, raz 10 minut.'
+  - id: os-pozioma
+    name: Oś czasu
+    text: 'Podpisy pod osią. Przy zepsutej skali są pomarańczowe – odstępy między liczbami nie są równe.'
+  - id: linia
+    name: Linia trendu
+    text: 'Ta sama gładka krzywa przez te same punkty – zmienia się tylko jej kształt, bo zmienia się skala.'
+```
 
 Jednym z najczęstszych błędów na pierwszym wykresie jest wpisywanie na osi tylko liczb z tabeli w równych odstępach, nawet jeśli różnice między nimi są nierówne!
 
