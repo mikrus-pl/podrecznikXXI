@@ -26,6 +26,47 @@ text: '**Centymetr sześcienny** ($1\text{ cm}^3$) to objętość sześcianu o k
 
 Wyobraź sobie przezroczyste pudełko o długości **$5\text{ cm}$**, szerokości **$3\text{ cm}$** i wysokości **$4\text{ cm}$**. Wypełniamy je kostkami $1\text{ cm}^3$ jak klockami.
 
+```scene
+model: matematyka/kostki-objetosci
+title: Pudełko wypełniane kostkami 1 cm³
+caption: Przejdź przewodnik, a potem zmieniaj wymiary pudełka i dokładaj warstwy. Jedna żółta kostka to 1 cm³.
+height: 470
+controls:
+  - { id: warstwy, label: Ułożone warstwy, type: slider, min: 0, max: 6, step: 1, value: 0 }
+  - { id: a, label: Długość, type: slider, min: 1, max: 8, step: 1, value: 5, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 1, max: 6, step: 1, value: 3, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 1, max: 6, step: 1, value: 4, unit: cm }
+steps:
+  - title: Puste pudełko
+    text: 'Przezroczyste pudełko ma wymiary **5 cm × 3 cm × 4 cm**. Ile kostek o krawędzi 1 cm zmieści się w środku?'
+    state: { a: 5, b: 3, c: 4, warstwy: 0, czesc: brak }
+  - title: Jeden rządek
+    text: 'Wzdłuż krawędzi o długości 5 cm staje równo **5 kostek**.'
+    state: { a: 5, b: 3, c: 4, warstwy: 0, czesc: rzad }
+  - title: Cała dolna warstwa
+    text: 'Pudełko ma szerokość 3 cm, więc na dnie mieszczą się 3 takie rządki: **5 · 3 = 15 kostek**. To tyle, ile kratek ma dno – pole podstawy to 15 cm².'
+    state: { a: 5, b: 3, c: 4, warstwy: 1, czesc: brak }
+  - title: Druga warstwa
+    text: 'Na pierwszej warstwie kładziemy drugą, taką samą. Kostek jest już 15 · 2 = 30.'
+    state: { a: 5, b: 3, c: 4, warstwy: 2, czesc: brak }
+  - title: Do pełna
+    text: 'Wysokość 4 cm to **4 warstwy** po 15 kostek: 15 · 4 = **60 kostek**. Objętość pudełka to 60 cm³, czyli 5 · 3 · 4.'
+    state: { a: 5, b: 3, c: 4, warstwy: 4, czesc: brak }
+  - title: Twoja kolej
+    text: 'Ustaw pudełko 8 cm × 5 cm × 3 cm i układaj warstwy. Ile kostek jest w jednej warstwie, a ile w całym pudełku?'
+    state: { a: 8, b: 5, c: 3, warstwy: 1, czesc: brak }
+parts:
+  - id: kostki
+    name: Kostki jednostkowe
+    text: 'Każda kostka ma krawędź 1 cm i objętość **1 cm³**. Objętość bryły to liczba takich kostek, które ją wypełniają.'
+  - id: warstwa
+    name: Warstwa
+    text: 'W jednej warstwie jest tyle kostek, ile kratek ma dno: **długość · szerokość**.'
+  - id: pudelko
+    name: Pudełko
+    text: 'Warstw mieści się tyle, ile centymetrów ma wysokość. Stąd wzór: objętość = długość · szerokość · wysokość.'
+```
+
 ```steps
 title: Skąd bierze się wzór na objętość prostopadłościanu?
 steps:
@@ -47,6 +88,55 @@ done: Teraz pamiętam to obrazowo!
 ## Dlaczego 1 dm³ to dokładnie 1000 cm³ i dokładnie 1 litr?
 
 Wielu osobom wydaje się na pierwszy rzut oka, że skoro $1\text{ dm} = 10\text{ cm}$, to $1\text{ dm}^3$ powinno być równe $10\text{ cm}^3$. Sprawdźmy to na kostkach!
+
+```scene
+model: matematyka/kostki-objetosci
+title: Decymetr sześcienny i litr
+caption: 'Najpierw kostki, potem woda z litrowego kartonu. Model w jednej skali: sześcian 10 × 10 × 10 cm i karton 10 × 5 × 20 cm.'
+height: 480
+params: { tryb: litr }
+controls:
+  - { id: warstwy, label: Warstwy kostek, type: slider, min: 0, max: 10, step: 1, value: 0 }
+  - { id: woda, label: Wlana woda, type: slider, min: 0, max: 1000, step: 50, value: 0, unit: ml }
+steps:
+  - title: Sześcian o krawędzi 1 dm
+    text: 'Krawędź ma 1 dm, czyli 10 cm. Czy zmieści się w nim tylko 10 kostek o krawędzi 1 cm? Sprawdźmy.'
+    state: { warstwy: 0, woda: 0, czesc: brak }
+  - title: Jeden rządek
+    text: 'W jednym rządku na dnie mieści się **10 kostek**. A to dopiero początek.'
+    state: { warstwy: 0, woda: 0, czesc: rzad }
+  - title: Jedna warstwa
+    text: 'Takich rządków jest na dnie 10. Pierwsza warstwa ma już **10 · 10 = 100 kostek**.'
+    state: { warstwy: 1, woda: 0, czesc: brak }
+  - title: Dziesięć warstw
+    text: 'Do wysokości 10 cm wchodzi 10 warstw po 100 kostek. Razem **1000 kostek**: 1 dm³ = 1000 cm³, a nie 10 cm³.'
+    state: { warstwy: 10, woda: 0, czesc: brak }
+  - title: Litrowy karton
+    text: 'Obok stoi karton o wymiarach 10 cm × 5 cm × 20 cm. Jego objętość to 10 · 5 · 20 = **1000 cm³** – dokładnie tyle samo. W kartonie jest 1 litr wody.'
+    focus: karton
+    camera: [4.6, 5.0, 8.2]
+    target: [0.1, 1.0, 0.7]
+    state: { warstwy: 10, woda: 0, czesc: brak }
+  - title: Przelewamy połowę
+    text: 'Zamiast kostek wlewamy do sześcianu wodę. Pół kartonu to **500 ml** – woda sięga do połowy, czyli zajmuje 500 cm³.'
+    state: { warstwy: 10, woda: 500, czesc: brak }
+  - title: Po same brzegi
+    text: 'Cały litr wypełnia sześcian dokładnie po brzegi. **1 l = 1 dm³ = 1000 cm³**, a więc 1 ml = 1 cm³.'
+    state: { warstwy: 10, woda: 1000, czesc: brak }
+parts:
+  - id: kostki
+    name: Kostki 1 cm³
+    text: 'W rządku 10, w warstwie 100, w całym sześcianie 1000.'
+  - id: szescian
+    name: Sześcian 1 dm³
+    text: 'Sześcian o krawędzi 1 dm = 10 cm. Jego objętość to 10 · 10 · 10 = 1000 cm³.'
+  - id: karton
+    name: Litrowy karton
+    text: 'Prostopadłościan 10 cm × 5 cm × 20 cm. Ma inny kształt niż sześcian, ale tę samą objętość: 1000 cm³.'
+  - id: woda
+    name: Woda
+    text: 'Każde 100 ml wody podnosi poziom w sześcianie o 1 cm – to dokładnie jedna warstwa stu kostek.'
+```
 
 Zbuduj w myślach duży sześcian o krawędzi **$1\text{ dm} = 10\text{ cm}$**:
 - W jednym rządku na dnie mieści się **$10$ kostek** $1\text{ cm}^3$.
@@ -84,6 +174,49 @@ Akwarium Igora ma długość $60\text{ cm}$, szerokość $30\text{ cm}$ i wysoko
 A co wtedy, gdy bryła ma kształt schodków, podium albo litery L? Działamy dokładnie tak samo jak przy polach figur złożonych – mamy dwie niezawodne strategie!
 
 Wyobraź sobie drewniany stopień (schodki) o głębokości $4\text{ cm}$ i całkowitej długości $10\text{ cm}$. Niższa część ma wysokość $3\text{ cm}$, a na jej lewej połowie (o długości $5\text{ cm}$) stoi wyższy stopień podnoszący całość do $6\text{ cm}$.
+
+```scene
+model: matematyka/kostki-objetosci
+title: Schodki z kostek – dwie metody
+caption: Wybierz metodę i rozsuń części bryły. Każda kostka to 1 cm³.
+height: 450
+params: { tryb: schodki }
+controls:
+  - id: metoda
+    label: Metoda
+    type: choice
+    value: podzial
+    options:
+      - { value: podzial, label: tnij i dodaj }
+      - { value: dopelnienie, label: uzupełnij i odejmij }
+  - { id: rozsun, label: Rozsuń części, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+steps:
+  - title: Drewniane schodki
+    text: 'Bryła ma długość 10 cm i głębokość 4 cm. Niższa część ma wysokość 3 cm, a wyższa 6 cm. To nie jest prostopadłościan – ale da się z niego zrobić dwa.'
+    state: { metoda: podzial, rozsun: 0 }
+  - title: Tnij i dodaj
+    text: 'Rozcinamy schodki poziomo. Dolna płyta ma **10 · 4 · 3 = 120 cm³**, górny stopień **5 · 4 · 3 = 60 cm³**.'
+    state: { metoda: podzial, rozsun: 100 }
+  - title: Razem
+    text: 'Części wracają na miejsce: 120 + 60 = **180 cm³**.'
+    state: { metoda: podzial, rozsun: 0 }
+  - title: Uzupełnij
+    text: 'Druga metoda: dokładamy różowe kostki tak, żeby powstał pełny blok **10 · 4 · 6 = 240 cm³**.'
+    state: { metoda: dopelnienie, rozsun: 0 }
+  - title: Odejmij
+    text: 'Dołożona wnęka ma 5 · 4 · 3 = 60 cm³. Odejmujemy ją: 240 − 60 = **180 cm³**. Obie metody dają ten sam wynik.'
+    state: { metoda: dopelnienie, rozsun: 100 }
+parts:
+  - id: plyta
+    name: Dolna płyta
+    text: 'Prostopadłościan 10 cm × 4 cm × 3 cm, czyli 120 kostek.'
+  - id: stopien
+    name: Górny stopień
+    text: 'Prostopadłościan 5 cm × 4 cm × 3 cm, czyli 60 kostek.'
+  - id: wneka
+    name: Wycięta wnęka
+    text: 'Miejsce, którego brakuje do pełnego bloku: 5 cm × 4 cm × 3 cm. Widać ją w metodzie „uzupełnij i odejmij”.'
+```
 
 1. **Strategia podziału (tnij i dodaj)**: rozcinamy schodki poziomo na dwa prostopadłościany:
    - dolna płyta: $10\text{ cm} \times 4\text{ cm} \times 3\text{ cm} \Rightarrow V_1 = 10 \cdot 4 \cdot 3 = 120\text{ cm}^3$,

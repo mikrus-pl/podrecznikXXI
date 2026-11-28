@@ -16,6 +16,66 @@ Hania kupiła dla babci grę planszową w pudełku o wymiarach **$30\text{ cm} \
 
 Jak zmierzyć powierzchnię bryły, skoro nie da się jej położyć płasko na kratkach? Wystarczy w wyobraźni **rozciąć pudełko wzdłuż krawędzi i rozłożyć je na stole w płaską siatkę**! Wtedy bryła zamienia się w dobrze znane, płaskie prostokąty.
 
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Pudełko Hani rozłożone na siatkę
+caption: Przejdź przewodnik, a potem rozkładaj pudełko suwakiem i zmieniaj jego wymiary. Liczby na ścianach siatki to ich pola w cm².
+height: 470
+controls:
+  - { id: rozloz, label: Rozłóż pudełko, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: wieczko, label: Wieczko, type: toggle, value: true }
+  - { id: a, label: Długość, type: slider, min: 10, max: 30, step: 5, value: 30, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 5, max: 20, step: 5, value: 20, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 5, max: 20, step: 5, value: 5, unit: cm }
+steps:
+  - title: Pudełko Hani
+    text: 'Pudełko z grą ma wymiary **30 cm × 20 cm × 5 cm**. Ile papieru zakryje wszystkie jego ściany? Bryły nie da się położyć na kratkach – ale można ją rozciąć.'
+    state: { rozloz: 0, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: Rozcinamy wzdłuż krawędzi
+    text: 'Wieczko odchyla się, a ściany boczne kładą się na stole. Z bryły powstała **siatka** – sześć płaskich prostokątów. Niczego nie przybyło ani nie ubyło.'
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: 'Para 1: dół i góra'
+    text: 'Dno i wieczko to dwa jednakowe prostokąty **30 × 20**. Każdy ma pole 600 cm², razem **2 · 600 = 1200 cm²**.'
+    focus: podstawy
+    camera: [2.9, 8.6, 8.7]
+    target: [0, 0.2, 1.3]
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: 'Para 2: przód i tył'
+    text: 'Dwa prostokąty **30 × 5**. Każdy ma pole 150 cm², razem **2 · 150 = 300 cm²**.'
+    focus: przod-tyl
+    camera: [2.9, 8.6, 8.7]
+    target: [0, 0.2, 1.3]
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: 'Para 3: lewy i prawy bok'
+    text: 'Dwa prostokąty **20 × 5**. Każdy ma pole 100 cm², razem **2 · 100 = 200 cm²**.'
+    focus: boki
+    camera: [2.9, 8.6, 8.7]
+    target: [0, 0.2, 1.3]
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: Dodajemy trzy pary
+    text: '1200 + 300 + 200 = **1700 cm²**. Tyle wynosi pole siatki, czyli pole powierzchni całego pudełka. Hania ma 2000 cm² papieru – wystarczy.'
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: Składamy z powrotem
+    text: 'Ściany wracają na swoje miejsca, a ich pola się nie zmieniają. **Pole powierzchni bryły to pole jej siatki.**'
+    state: { rozloz: 0, wieczko: true, a: 30, b: 20, c: 5 }
+  - title: Twoja kolej
+    text: 'Zmieniaj wymiary suwakami i patrz, które pary ścian rosną. Potem wyłącz wieczko – która liczba w rachunku się zmieni?'
+    state: { rozloz: 100, wieczko: true, a: 30, b: 20, c: 5 }
+parts:
+  - id: podstawy
+    name: Dół i góra
+    text: 'Dwie podstawy – jednakowe prostokąty o bokach **długość × szerokość**. Gdy pudełko nie ma wieczka, liczymy tylko jedną.'
+  - id: przod-tyl
+    name: Przód i tył
+    text: 'Dwa jednakowe prostokąty o bokach **długość × wysokość**.'
+  - id: boki
+    name: Lewy i prawy bok
+    text: 'Dwa jednakowe prostokąty o bokach **szerokość × wysokość**.'
+  - id: wymiary
+    name: Trzy wymiary
+    text: 'Trzy krawędzie wychodzące z jednego wierzchołka: długość, szerokość i wysokość. Każda ściana ma dwa z tych trzech wymiarów.'
+```
+
 ```callout
 kind: definicja
 title: Pole powierzchni całkowitej prostopadłościanu
@@ -63,6 +123,34 @@ W **sześcianie** o krawędzi $a$ sprawa jest jeszcze prostsza! Każda z sześci
 
 $$P_c = 6 \cdot a^2$$
 
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Sześcian – sześć jednakowych kwadratów
+caption: Rozłóż sześcian i zmieniaj długość krawędzi. Każda z sześciu ścian ma takie samo pole.
+height: 440
+params: { szescian: true }
+controls:
+  - { id: rozloz, label: Rozłóż sześcian, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: a, label: Krawędź, type: slider, min: 1, max: 10, step: 1, value: 4, unit: cm }
+steps:
+  - title: Sześcian o krawędzi 4 cm
+    text: 'W sześcianie wszystkie krawędzie są równe. Jak wyglądają jego ściany po rozłożeniu?'
+    state: { rozloz: 0, a: 4 }
+  - title: Sześć takich samych kwadratów
+    text: 'Każda ściana to kwadrat **4 × 4** o polu 16 cm². Ścian jest sześć, więc pole powierzchni to **6 · 16 = 96 cm²**.'
+    state: { rozloz: 100, a: 4 }
+  - title: Dwa razy dłuższa krawędź
+    text: 'Krawędź ma teraz 8 cm. Każdy kwadrat ma pole 8 · 8 = 64 cm², czyli **4 razy** większe niż przedtem. Całe pole powierzchni też rośnie 4 razy: 6 · 64 = 384 cm².'
+    state: { rozloz: 100, a: 8 }
+parts:
+  - id: sciany
+    name: Ściany sześcianu
+    text: 'Sześć jednakowych kwadratów. Pole jednego to **krawędź · krawędź**.'
+  - id: wymiary
+    name: Krawędź
+    text: 'W sześcianie długość, szerokość i wysokość są takie same.'
+```
+
 Na przykład sześcian o krawędzi $4\text{ cm}$ ma jedną ścianę o polu $4 \cdot 4 = 16\text{ cm}^2$, a całe jego pole powierzchni to $6 \cdot 16 = \mathbf{96\text{ cm}^2}$.
 
 ```callout
@@ -74,6 +162,46 @@ text: 'Po pierwsze, **przed mnożeniem zawsze zamień wymiary na tę samą jedno
 ### Przykład z życia: otwarte akwarium Stasia
 
 Staś chce zamówić u szklarza otwarte z góry akwarium o długości $50\text{ cm}$, szerokości $30\text{ cm}$ i wysokości $40\text{ cm}$. Ile $\text{cm}^2$ (i ile $\text{dm}^2$) szkła zużyje szklarz?
+
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Akwarium bez pokrywy
+caption: Rozłóż akwarium na siatkę i policz szyby. Przełącznik dokłada pokrywę.
+height: 460
+params: { a: 50, b: 30, c: 40 }
+controls:
+  - { id: rozloz, label: Rozłóż akwarium, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: wieczko, label: Pokrywa, type: toggle, value: false }
+steps:
+  - title: Akwarium Stasia
+    text: 'Akwarium ma wymiary **50 cm × 30 cm × 40 cm** i jest otwarte z góry. Blady zarys pokazuje miejsce, w którym byłaby pokrywa.'
+    state: { rozloz: 0, wieczko: false }
+  - title: Pięć szyb na stole
+    text: 'Po rozłożeniu widać **5 prostokątów**. Szóstego – pokrywy – szklarz nie wycina.'
+    state: { rozloz: 100, wieczko: false }
+  - title: Dno jest tylko jedno
+    text: 'W pierwszej parze liczymy tym razem jeden prostokąt: **1 · 50 · 30 = 1500 cm²**.'
+    focus: podstawy
+    camera: [2.9, 8.6, 8.7]
+    target: [0, 0.2, 1.3]
+    state: { rozloz: 100, wieczko: false }
+  - title: Cztery szyby boczne
+    text: 'Przód i tył: 2 · 50 · 40 = 4000 cm². Boki: 2 · 30 · 40 = 2400 cm². Razem z dnem: 1500 + 4000 + 2400 = **7900 cm²**, czyli 79 dm² szkła.'
+    state: { rozloz: 100, wieczko: false }
+  - title: A z pokrywą?
+    text: 'Dokładamy pokrywę – taki sam prostokąt jak dno. Pole rośnie o 1500 cm², do 9400 cm². Zawsze sprawdzaj w treści zadania, które ściany naprawdę liczymy.'
+    state: { rozloz: 100, wieczko: true }
+parts:
+  - id: podstawy
+    name: Dno (i pokrywa)
+    text: 'Prostokąt 50 × 30. W otwartym akwarium jest tylko dno.'
+  - id: przod-tyl
+    name: Przednia i tylna szyba
+    text: 'Dwa prostokąty 50 × 40.'
+  - id: boki
+    name: Szyby boczne
+    text: 'Dwa prostokąty 30 × 40.'
+```
 
 Liczymy dokładnie **5 ścian** (bez górnej pokrywy):
 - **dno** (tylko jedno!): $50 \cdot 30 = 1500\text{ cm}^2$,
