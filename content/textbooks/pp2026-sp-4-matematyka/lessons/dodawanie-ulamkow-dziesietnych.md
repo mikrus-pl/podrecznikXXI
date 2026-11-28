@@ -1,0 +1,227 @@
+---
+title: 'Dodawanie i odejmowanie ułamków dziesiętnych'
+requirements: ["kl4-6.1.28.a"]
+minutes: 90
+status: szkic
+goals:
+  - dodasz i odejmiesz proste ułamki dziesiętne w pamięci,
+  - dodasz i odejmiesz ułamki dziesiętne sposobem pisemnym, zapisując przecinek pod przecinkiem,
+  - poprawnie odejmiesz ułamek dziesiętny od liczby naturalnej (np. 5 − 1,35), dopisując przecinek i zera,
+  - sprawdzisz wynik dodawania odejmowaniem i odwrotnie.
+keywords: [dodawanie ułamków dziesiętnych, odejmowanie ułamków dziesiętnych, sposób pisemny, przecinek pod przecinkiem, pożyczanie]
+---
+
+## Oszczędności na rolki i trasa rowerowa
+
+Staś i Weronika planują sobotnią wycieczkę rowerową do lasu. Pierwszy odcinek ścieżki rowerowej od szkoły do mostu ma długość **$3,4\text{ km}$**, a drugi odcinek od mostu do polany wynosi **$2,75\text{ km}$**. Ile kilometrów przejadą łącznie w jedną stronę?
+
+Gdyby Staś zapisał te liczby z wyrównaniem do prawej krawędzi (tak jak przy liczbach naturalnych), wyszłaby kompletna bzdura. Zobaczmy, **dlaczego** dodawanie ułamków dziesiętnych rządzi się jedną, żelazną zasadą!
+
+## Najpierw w pamięci – pieniądze wszystko wyjaśniają!
+
+Zanim sięgniemy po słupek, poćwiczmy rachunki w pamięci. Najprostszy sposób to wyobrazić sobie **złotówki i grosze**:
+
+- **$1,3 + 2,5$**: $1\text{ zł }30\text{ gr} + 2\text{ zł }50\text{ gr} = 3\text{ zł }80\text{ gr} = \mathbf{3,8}$.
+- **$0,7 + 0,5$**: siedem dziesiątych plus pięć dziesiątych to **dwanaście dziesiątych**! Dziesięć dziesiątych zamienia się w **1 całość**, więc $0,7 + 0,5 = \mathbf{1,2}$ (uwaga: NIE $0,12$!).
+- **$0,6 + 0,04$**: dopisz zero, żeby dodać setne do setnych! $0,60 + 0,04 = \mathbf{0,64}$ (uwaga: NIE $0,10$!).
+- **$1 - 0,3$**: jedna cała złotówka to $10$ dziesięciogroszówek ($1,0$). Gdy wydasz $3$ dziesięciogroszówki ($0,3$), zostanie $7$ dziesięciogroszówek: $1 - 0,3 = \mathbf{0,7}$.
+- **$1 - 0,25$**: $100\text{ gr} - 25\text{ gr} = 75\text{ gr}$, czyli $1 - 0,25 = \mathbf{0,75}$.
+
+```callout
+kind: uwaga
+title: Dwie klasyczne pułapki przy liczeniu w pamięci!
+text: '1. **$0,7 + 0,5 = 1,2$**, a NIE $0,12$! Siedemdziesiąt groszy i pięćdziesiąt groszy to złotówka i dwadzieścia groszy, a nie dwanaście groszy!  \n2. **$0,6 + 0,04 = 0,64$**, a NIE $0,10$! Bo $0,6$ to sześćdziesiąt setnych ($0,60$), a $0,04$ to cztery setne.'
+```
+
+## Dlaczego w słupku piszemy przecinek pod przecinkiem?
+
+Wróćmy do trasy rowerowej Stasia i Weroniki: **$3,4\text{ km} + 2,75\text{ km}$**.
+
+Dlaczego nie wolno zapisać czwórki nad piątką? Bo w liczbie $3,4$ cyfra **4** stoi w rzędzie **części dziesiątych** (cztery dziesiąte kilometra $= 400\text{ m}$), a w liczbie $2,75$ cyfra **5** stoi w rzędzie **części setnych** (pięć setnych kilometra $= 50\text{ m}$). Nie wolno dodawać różnych rzędów w jednej kolumnie – tak samo jak nie dodajesz dziesiątek do jedności!
+
+Kiedy ustawisz **przecinek dokładnie pod przecinkiem**, wszystkie rzędy same wskakują na swoje miejsca:
+- jedności pod jednościami,
+- części dziesiąte pod częściami dziesiątymi,
+- części setne pod częściami setnymi!
+
+```steps
+title: 'Dodawanie pisemne krok po kroku: 3,4 + 2,75'
+steps:
+  - icon: 📍
+    text: 'Zapisz liczby jedną pod drugą tak, aby **przecinek stał dokładnie pod przecinkiem**.'
+  - icon: 0️⃣
+    text: 'Liczba $3,4$ ma tylko jedną cyfrę po przecinku, a $2,75$ ma dwie. **Dopisz zero pomocnicze** na końcu: $3,4 = 3,40$. Teraz kolumny są równiutkie!'
+  - icon: ➕
+    text: 'Dodawaj od prawej kolumny (od części setnych): $0 + 5 = 5$. Zapisz **5** w kolumnie części setnych.'
+  - icon: ⬆️
+    text: 'Dodaj części dziesiąte: $4 + 7 = 11$. Ponieważ $10$ części dziesiątych tworzy **1 całość**, zapisz **1** w kolumnie części dziesiątych, a **1** przenieś do kolumny jedności (nad trójkę).'
+  - icon: ✅
+    text: 'Dodaj jedności razem z przeniesioną jedynką: $1 + 3 + 2 = 6$. Wpisz **przecinek dokładnie pod przecinkami**! Wynik: **$6,15\text{ km}$**.'
+done: Rozumiem!
+```
+
+Popatrz, jak wygląda ten słupek w tabeli kolumn:
+
+| działanie | jedności | , | części dziesiąte | części setne |
+|---|---|---|---|---|
+| przeniesienie | *(+1)* | | | |
+| pierwsza liczba | 3 | , | 4 | **0** |
+| druga liczba (+) | 2 | , | 7 | 5 |
+| **wynik** | **6** | **,** | **1** | **5** |
+
+Sprawdź wynik zdrowym rozsądkiem (szacowaniem): $3,4$ to trochę ponad $3$, a $2,75$ to prawie $3$. Razem powinno wyjść około $6$. Wyszło **$6,15$** – zgadza się idealnie!
+
+## Odejmowanie pisemne – i wielki test z liczbą całkowitą
+
+W odejmowaniu pisemnym obowiązuje dokładnie ta sama zasada: **przecinek pod przecinkiem** i **wyrównanie zerami na końcu**!
+
+Najtrudniejsze i najważniejsze sytuacje to te, w których trzeba **pożyczyć przez przecinek** albo **odjąć ułamek od liczby całkowitej**, na przykład:
+
+$$5 - 1,35$$
+
+Gdzie jest przecinek w liczbie $5$? Niewidzialny przecinek stoi zawsze **tuż za cyfrą jedności**! Pięć całych złotych to dokładnie tyle samo, co **$5,00\text{ zł}$**.
+
+```steps
+title: 'Jak odjąć ułamek od liczby całkowitej: 5 − 1,35?'
+steps:
+  - icon: 🪙
+    text: 'Zapisz liczbę $5$ z przecinkiem i dwoma zerami: **$5 = 5,00$**. Wyobraź sobie, że masz w ręku 5 pełnych złotówek i chcesz zapłacić $1,35\text{ zł}$.'
+  - icon: 🔄
+    text: 'W kolumnie setnych mamy $0 - 5$ – nie wystarczy! W dziesiątych też jest $0$. Idziemy więc pożyczyć do jedności (jak rozmienianie złotówki!).'
+  - icon: 💥
+    text: 'Z **5** jedności zabieramy 1 jedność (zostają **4** jedności) i rozmieniamy ją na **10 dziesiątych**. Zaraz potem z tych 10 dziesiątych zabieramy 1 dziesiątą (zostaje **9** dziesiątych) i rozmieniamy ją na **10 setnych**!'
+  - icon: ➖
+    text: 'Teraz odejmujemy każdą kolumnę z osobna od prawej: setne $10 - 5 = \mathbf{5}$, dziesiąte $9 - 3 = \mathbf{6}$, jedności $4 - 1 = \mathbf{3}$.'
+  - icon: ✔️
+    text: 'Stawiamy przecinek pod przecinkiem i mamy wynik: **$3,65$**. Sprawdźmy dodawaniem: $3,65 + 1,35 = 5,00$. Zgadza się co do setnej!'
+done: Rozumiem!
+```
+
+Zobacz ten sam przykład w tabeli kolumn:
+
+| działanie | jedności | , | części dziesiąte | części setne |
+|---|---|---|---|---|
+| po rozmienieniu | *4* | | *9* | *10* |
+| pierwsza liczba | 5 | , | **0** | **0** |
+| druga liczba (−) | 1 | , | 3 | 5 |
+| **wynik** | **3** | **,** | **6** | **5** |
+
+Sprawdźmy jeszcze jeden przykład, kiedy trzeba dopisać tylko jedno zero: **$4,2 - 1,68$**.
+
+| działanie | jedności | , | części dziesiąte | części setne |
+|---|---|---|---|---|
+| po rozmienieniu | *3* | | *11* | *10* |
+| pierwsza liczba | 4 | , | 2 | **0** |
+| druga liczba (−) | 1 | , | 6 | 8 |
+| **wynik** | **2** | **,** | **5** | **2** |
+
+Sprawdzenie dodawaniem: $2,52 + 1,68$: setne $2 + 8 = 10$ (0 i 1 dalej), dziesiąte $1 + 5 + 6 = 12$ (2 i 1 dalej), jedności $1 + 2 + 1 = 4$. Wynik $4,20 = 4,2$ – bezbłędnie!
+
+```callout
+kind: zapamietaj
+title: Cztery kroki bezbłędnego słupka z przecinkiem
+text: '1. Zapisz liczby tak, aby **przecinek był pod przecinkiem** (w liczbie naturalnej postaw przecinek za cyfrą jedności, np. $7 = 7,00$).  \n2. **Dopisz zera na końcu**, żeby obie liczby miały tyle samo cyfr po przecinku.  \n3. Dodaj albo odejmij dokładnie tak jak liczby naturalne – od prawej do lewej.  \n4. W wyniku postaw przecinek **dokładnie pod przecinkami** i sprawdź wynik działaniem odwrotnym albo szacowaniem!'
+```
+
+```callout
+kind: wskazowka
+title: Trik przy zerach na końcu wyniku
+text: 'Jeśli w wyniku wyjdzie Ci na przykład $2,40 + 1,60 = 4,00$ albo $3,25 + 0,45 = 3,70$, pamiętaj, że zbędne zera na końcu po przecinku możesz skreślić: $4,00 = 4$ oraz $3,70 = 3,7$ (w cenach jednak zwykle zostawiamy dwa miejsca po przecinku, np. $3,70\text{ zł}$).'
+```
+
+## Twoja kolej
+
+```match
+title: Szybkie rachunki w pamięci – połącz działanie z wynikiem
+pairs:
+  - { left: '$0,8 + 0,5$', right: '$1,3$' }
+  - { left: '$0,8 + 0,05$', right: '$0,85$' }
+  - { left: '$1 - 0,4$', right: '$0,6$' }
+  - { left: '$1 - 0,04$', right: '$0,96$' }
+  - { left: '$2,5 + 1,5$', right: '$4$' }
+```
+
+```reveal
+title: Zadanie 1 – dodawanie pisemne
+prompt: 'Oblicz sposobem pisemnym:  \na) $12,7 + 4,85$  \nb) $6 + 3,48$  \nc) $0,95 + 1,05$'
+hint: 'Pamiętaj o ustawieniu przecinka pod przecinkiem i dopisaniu brakujących zer ($12,70$ oraz $6,00$).'
+answer: 'a) $12,70 + 4,85$: setne $0+5=5$, dziesiąte $7+8=15$ (5 i 1 dalej), jedności $1+2+4=7$, dziesiątki $1$. Wynik: **$17,55$**.  \nb) $6,00 + 3,48 = \mathbf{9,48}$ (tu można nawet w pamięci: dodajemy tylko całości!).  \nc) $0,95 + 1,05$: setne $5+5=10$ (0 i 1 dalej), dziesiąte $1+9+0=10$ (0 i 1 dalej), jedności $1+0+1=2$. Wynik: $2,00 = \mathbf{2}$.'
+```
+
+```reveal
+title: Zadanie 2 – odejmowanie pisemne z pożyczaniem
+prompt: 'Oblicz sposobem pisemnym i sprawdź każdy wynik dodawaniem:  \na) $8,3 - 2,74$  \nb) $10 - 3,65$'
+hint: 'W przykładzie a) zapisz $8,3$ jako $8,30$. W przykładzie b) zapisz $10$ jako $10,00$.'
+answer: 'a) $8,30 - 2,74$: pożyczamy z dziesiątych ($10 - 4 = 6$), potem z jedności ($12 - 7 = 5$), jedności $7 - 2 = 5$. Wynik: **$5,56$**. Sprawdzenie: $5,56 + 2,74 = 8,30$.  \nb) $10,00 - 3,65$: rozmieniamy dziesiątkę kolejno aż do setnych ($9$ jedności, $9$ dziesiątych, $10$ setnych): $10 - 5 = 5$, $9 - 6 = 3$, $9 - 3 = 6$. Wynik: **$6,35$**. Sprawdzenie: $6,35 + 3,65 = 10,00$.'
+```
+
+```reveal
+title: Zadanie 3 – znajdź błąd Stasia!
+prompt: 'Staś liczył w zeszycie $4,6 - 1,25$ i otrzymał wynik $3,45$. Bez liczenia słupka zgadnij, czy wynik jest za duży, czy za mały, a potem wskaż, gdzie Staś popełnił błąd.'
+hint: 'Sprawdź wynik Stasia dodawaniem: ile to $3,45 + 1,25$?'
+answer: 'Sprawdzamy: $3,45 + 1,25 = 4,70$, a powinno być $4,60$ – wynik Stasia jest więc **za duży o $0,10$**. Staś dopisał zero do $4,60$ i pożyczył $1$ z szóstki, żeby odjąć $10 - 5 = 5$, ale zapomniał zmniejszyć szóstkę na piątkę i odjął $6 - 2 = 4$ zamiast $5 - 2 = 3$! Poprawny wynik to **$3,35$**.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Pięć pytań – dodawanie i odejmowanie
+questions:
+  - question: 'Ile to jest $0,9 + 0,4$?'
+    options:
+      - text: '$1,3$'
+        correct: true
+      - text: '$0,13$'
+        feedback: 'Dziewięć dziesiątych plus cztery dziesiąte to trzynaście dziesiątych, czyli $1$ całość i $3$ dziesiąte!'
+      - text: '$1,03$'
+      - text: '$0,94$'
+    explanation: '$0,9 + 0,4 = \frac{9}{10} + \frac{4}{10} = \frac{13}{10} = 1\frac{3}{10} = 1,3$.'
+  - question: 'Ile to jest $2,5 + 0,34$?'
+    options:
+      - text: '$2,84$'
+        correct: true
+      - text: '$2,39$'
+        feedback: 'Dodano $5$ dziesiątych do $4$ setnych! Wyrównaj miejsca po przecinku: $2,50 + 0,34$.'
+      - text: '$5,9$'
+      - text: '$2,534$'
+    explanation: 'Dopisz zero: $2,50 + 0,34 = 2,84$.'
+  - question: 'Ile wynosi różnica $4 - 1,25$?'
+    options:
+      - text: '$2,75$'
+        correct: true
+      - text: '$3,25$'
+        feedback: 'Odjęto $4 - 1 = 3$, ale nie odjęto już $0,25$! Sprawdź: $3,25 + 1,25 = 4,50$, a ma wyjść $4$.'
+      - text: '$3,75$'
+        feedback: 'Zapomniano zmniejszyć $4$ na $3$ po rozmienieniu jednej całości.'
+      - text: '$2,85$'
+    explanation: 'Zapisujemy $4,00 - 1,25 = 2,75$. Sprawdzenie: $2,75 + 1,25 = 4,00$.'
+  - question: 'Weronika miała $7,2\text{ m}$ wstążki. Odcięła kawałek o długości $1,65\text{ m}$. Ile wstążki jej zostało?'
+    options:
+      - text: '$5,55\text{ m}$'
+        correct: true
+      - text: '$5,65\text{ m}$'
+        feedback: 'Pamiętaj o zmniejszeniu dwójki w częściach dziesiątych po pożyczeniu do setnych!'
+      - text: '$6,45\text{ m}$'
+      - text: '$5,45\text{ m}$'
+    explanation: '$7,20 - 1,65 = 5,55\text{ m}$. Sprawdzenie: $5,55 + 1,65 = 7,20$.'
+  - question: 'Zaznacz wszystkie działania, których wynik jest równy dokładnie $3$.'
+    multiple: true
+    options:
+      - text: '$1,6 + 1,4$'
+        correct: true
+      - text: '$2,25 + 0,75$'
+        correct: true
+      - text: '$5,4 - 2,4$'
+        correct: true
+      - text: '$2,8 + 0,02$'
+        feedback: '$2,80 + 0,02 = 2,82$, bo dodajemy dwie setne, a nie dwie dziesiąte.'
+      - text: '$4 - 1,1$'
+        feedback: '$4,0 - 1,1 = 2,9$.'
+```
+
+## Podsumowanie
+
+- Dodając i odejmując ułamki dziesiętne sposobem pisemnym, zawsze ustawiamy **przecinek pod przecinkiem**, dzięki czemu łączymy ze sobą dokładnie te same rzędy.
+- Przed obliczeniem **dopisujemy brakujące zera na końcu po przecinku** (a przy liczbie całkowitej dopisujemy przecinek i zera, np. $5 = 5,00$).
+- Przy dodawaniu $10$ setnych daje $1$ dziesiątą, a $10$ dziesiątych daje $1$ jedność; przy odejmowaniu w ten sam sposób pożyczamy przez przecinek.
+- Wynik odejmowania warto zawsze sprawdzić **dodawaniem** (a wynik dodawania szybkim **szacowaniem**).

@@ -1,0 +1,180 @@
+---
+title: Mnożenie i dzielenie w pamięci
+requirements: ["kl4-6.1.10"]
+minutes: 45
+status: szkic
+goals:
+  - pomnożysz liczby w pamięci, korzystając z podwajania, połowienia i sąsiednich iloczynów,
+  - podzielisz liczbę dwucyfrową w pamięci przez rozbicie dzielnej na wygodną sumę,
+  - wykonasz dzielenie krok po kroku przez mniejsze dzielniki.
+keywords: [rachunek pamięciowy, mnożenie w pamięci, dzielenie w pamięci, podwajanie, połowienie, rozbicie dzielnej]
+---
+
+## Sala kinowa bez kalkulatora
+
+Filip i Hania ustawiają krzesła na szkolny seans filmowy. Potrzebują **8 rzędów po 15 krzeseł**, a na koniec chcą sprawiedliwie podzielić **72 bilety** między **6 klas**. Nie mają kalkulatora ani kartki – wszystko policzą w głowie. Jak to zrobić bez wysiłku?
+
+Rachunek w pamięci nie polega na wkuwaniu setek wyników na pamięć. Polega na zamianie trudnego działania na **proste działanie**, które już znasz!
+
+## Podwajanie i połowienie prostokąta
+
+Spójrz na iloczyn $8 \cdot 15$. Wyobraź sobie prostokąt o **8 rzędach** i **15 kolumnach**.
+
+```steps
+title: Przekrawamy i sklejamy prostokąt
+steps:
+  - icon: 🪑
+    text: 'Startujemy od prostokąta $8 \times 15$. Liczba 15 wygląda trochę niewygodnie, ale jej podwojenie to okrągłe **30**!'
+  - icon: ✂️
+    text: 'Przetnij prostokąt wzdłuż na pół (z 8 rzędów robią się dwa paski po 4 rzędy) i dostaw jeden pasek z boku drugiego.'
+  - text: 'Teraz masz **4 rzędy po 30 krzeseł**: $8 \cdot 15 = 4 \cdot 30$. Liczba krzeseł w ogóle się nie zmieniła!'
+  - text: 'Możesz powtórzyć tę sztuczkę jeszcze raz: połowa z 4 to 2, a podwojenie 30 to 60. Zatem $4 \cdot 30 = 2 \cdot 60 = \mathbf{120}$.'
+  - title: Wniosek
+    text: 'Gdy jeden czynnik podzielisz przez 2, a drugi pomnożysz przez 2, iloczyn pozostaje **taki sam**!'
+done: Sprytne!
+```
+
+Podobnie działa **podwajanie przy mnożeniu przez 4 i 8**:
+- Aby pomnożyć przez **4**, podwój liczbę **dwa razy**: $4 \cdot 17 \rightarrow 34 \rightarrow \mathbf{68}$.
+- Aby pomnożyć przez **8**, podwój liczbę **trzy razy**: $8 \cdot 13 \rightarrow 26 \rightarrow 52 \rightarrow \mathbf{104}$.
+
+## Pomocni sąsiedzi w tabliczce mnożenia
+
+Nawet gdy zapomnisz jakiś iloczyn z tabliczki mnożenia albo dostaniesz większą liczbę, zawsze możesz skorzystać z bliskiego, łatwego działania:
+
+- **Mnożenie przez 5**: to połowa mnożenia przez 10! Zamiast $16 \cdot 5$, policz $16 \cdot 10 = 160$, a potem weź połowę: **80**.
+- **Mnożenie przez 9**: to o jedną grupę mniej niż mnożenie przez 10! Na przykład $9 \cdot 14 = 10 \cdot 14 - 14 = 140 - 14 = \mathbf{126}$.
+- **Bliski sąsiad**: nie pamiętasz $7 \cdot 8$? Pamiętasz $7 \cdot 7 = 49$, więc dodaj jeszcze jedną siódemkę: $49 + 7 = \mathbf{56}$.
+
+```callout
+kind: wskazowka
+title: Skrzynka z narzędziami do mnożenia w pamięci
+text: 'Szukaj łatwego skrótu: podwajanie ($\cdot 4$, $\cdot 8$), zamiana na połowę i podwojenie ($8 \cdot 15 = 4 \cdot 30$), mnożenie przez $5$ jako połowa z $\cdot 10$, albo mnożenie przez $9$ jako $\cdot 10$ minus jedna grupa.'
+```
+
+## Dzielenie w pamięci: rozbijamy dzielną
+
+Teraz wróćmy do zadania Hani: trzeba podzielić **72 bilety** między **6 klas** ($72 : 6$). Liczby 72 nie ma w podstawowej tabliczce mnożenia do 60 – co wtedy?
+
+```steps
+title: Dzielenie przez rozbicie na wygodne kawałki
+steps:
+  - icon: 🎟️
+    text: 'Mamy 72 bilety do podziału na 6 klas. Zastanów się: jaką dużą, okrągłą liczbę łatwo podzielić przez 6? Oczywiście **60**!'
+  - text: 'Rozbij 72 na dwa kawałki: $72 = 60 + 12$. Najpierw rozdaj 60 biletów, a potem pozostałe 12.'
+  - text: 'Z pierwszej paczki każda klasa dostaje $60 : 6 = 10$ biletów. Z drugiej paczki: $12 : 6 = 2$ bilety.'
+  - text: 'Razem każda klasa ma $10 + 2 = \mathbf{12}$ biletów!'
+  - title: 'Drugi przykład: 91 : 7'
+    text: 'Rozbij 91 na $70 + 21$. Wtedy $70 : 7 = 10$ oraz $21 : 7 = 3$. Wynik: $10 + 3 = \mathbf{13}$.'
+done: Łatwe!
+```
+
+Możesz też czasem **dzielić na dwa kroki**. Bartek ma podzielić $84 : 4$. Ponieważ $4 = 2 \cdot 2$, dzieli przez 2 dwa razy: $84 : 2 = 42$, a następnie $42 : 2 = \mathbf{21}$. Podobnie $96 : 6$: najpierw przez 2 ($96 : 2 = 48$), potem przez 3 ($48 : 3 = \mathbf{16}$).
+
+```callout
+kind: uwaga
+title: Nie rozbijaj dzielnika na sumę!
+text: 'Wolno rozbić **dzielną** na sumę: $72 : 6 = 60 : 6 + 12 : 6 = 12$. Ale **NIE wolno** rozbijać dzielnika na sumę! $60 : 6$ to $10$, natomiast $60 : 4 + 60 : 2 = 15 + 30 = 45$ – zupełnie inny wynik! Dzielnik można rozłożyć tylko na **iloczyn** (np. $6 = 2 \cdot 3$) i dzielić kolejno.'
+```
+
+## Twoja kolej
+
+```match
+title: Połącz działanie ze sprytnym sposobem obliczenia
+pairs:
+  - { left: '$6 \cdot 15$', right: '$3 \cdot 30 = 90$' }
+  - { left: '$18 \cdot 5$', right: '$18 \cdot 10 : 2 = 90$' }
+  - { left: '$9 \cdot 12$', right: '$10 \cdot 12 - 12 = 108$' }
+  - { left: '$84 : 6$', right: '$60 : 6 + 24 : 6 = 14$' }
+```
+
+```order
+title: Uporządkuj wyniki
+task: Policz w pamięci i ułóż działania od najmniejszego do największego wyniku.
+items:
+  - '$96 : 8$'
+  - '$78 : 6$'
+  - '$95 : 5$'
+  - '$4 \cdot 16$'
+  - '$5 \cdot 14$'
+```
+
+```reveal
+title: Zadanie 1 – mnożenie i dzielenie na skróty
+prompt: 'Policz w pamięci i opisz swój sposób: a) $4 \cdot 23$, b) $14 \cdot 5$, c) $98 : 7$, d) $108 : 9$.'
+hint: 'W a) podwój dwa razy, w b) pomnóż przez 10 i weź połowę, w c) rozbij 98 na $70 + 28$, w d) rozbij 108 na $90 + 18$.'
+answer: 'a) $23 \to 46 \to \mathbf{92}$. b) $14 \cdot 10 = 140$, połowa to $\mathbf{70}$. c) $98 : 7 = 70 : 7 + 28 : 7 = 10 + 4 = \mathbf{14}$. d) $108 : 9 = 90 : 9 + 18 : 9 = 10 + 2 = \mathbf{12}$.'
+```
+
+```reveal
+title: Zadanie 2 – wykryj błąd
+prompt: 'Bartek chciał policzyć w pamięci $72 : 8$. Rozbił dzielnik 8 na $4 + 4$ i policzył $72 : 4 + 72 : 4 = 18 + 18 = 36$. Wyjaśnij, na czym polega błąd i podaj poprawny sprytny sposób.'
+hint: 'Sprawdź wynik mnożeniem: czy $36 \cdot 8 = 72$? Jak inaczej rozłożyć 8 na iloczyn?'
+answer: 'Wynik $36$ jest za duży ($36 \cdot 8 = 288$, a nie $72$), bo dzielnika nie wolno rozbijać na sumę. Zamiast tego można zapisać $8 = 2 \cdot 2 \cdot 2$ i trzy razy dzielić przez 2: $72 \to 36 \to 18 \to \mathbf{9}$, albo od razu skorzystać z tabliczki mnożenia: $9 \cdot 8 = 72$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Mnożenie i dzielenie w pamięci
+questions:
+  - question: 'Które działanie ma taki sam wynik jak $12 \cdot 15$?'
+    options:
+      - text: '$6 \cdot 30$'
+        correct: true
+      - text: '$6 \cdot 15$'
+        feedback: 'Gdy dzielisz pierwszy czynnik przez 2, drugi musisz pomnożyć przez 2.'
+      - text: '$24 \cdot 30$'
+        feedback: 'Tu oba czynniki zostały podwojone – wynik urośnie cztery razy!'
+      - text: '$10 \cdot 17$'
+        feedback: 'Dodawanie i odejmowanie tej samej liczby zmienia iloczyn: $12 \cdot 15 = 180$, a $10 \cdot 17 = 170$.'
+  - question: 'Ile wynosi $24 \cdot 5$?'
+    options:
+      - text: '120'
+        correct: true
+      - text: '100'
+        feedback: 'To byłoby $20 \cdot 5$. Dołóż jeszcze $4 \cdot 5 = 20$.'
+      - text: '110'
+      - text: '240'
+        feedback: 'To $24 \cdot 10$. Aby pomnożyć przez 5, weź połowę.'
+    explanation: '$24 \cdot 10 = 240$, a połowa z $240$ to $120$. Można też: $12 \cdot 10 = 120$.'
+  - question: 'Które rozbicie liczby 85 ułatwia policzenie w pamięci $85 : 5$?'
+    options:
+      - text: '$50 + 35$'
+        correct: true
+      - text: '$73 + 12$'
+        feedback: 'Ani 73, ani 12 nie dzielą się bez reszty przez 5.'
+      - text: '$81 + 4$'
+        feedback: 'Szukamy składników podzielnych przez 5 – ani 81, ani 4 się przez 5 nie dzielą.'
+      - text: '$62 + 23$'
+        feedback: 'Żaden z tych składników nie dzieli się bez reszty przez 5.'
+    explanation: 'Oba składniki $50$ i $35$ dzielą się przez $5$: $85 : 5 = 50 : 5 + 35 : 5 = 10 + 7 = 17$.'
+  - question: 'Ile wynosi $96 : 4$?'
+    options:
+      - text: '24'
+        correct: true
+      - text: '22'
+        feedback: 'Sprawdź: $22 \cdot 4 = 88$, brakuje jeszcze 8.'
+      - text: '26'
+        feedback: 'Sprawdź: $26 \cdot 4 = 104$, to za dużo.'
+      - text: '48'
+        feedback: '48 to wynik dzielenia przez 2 – trzeba podzielić przez 2 jeszcze raz!'
+    explanation: 'Dzielimy przez 2 dwa razy: $96 : 2 = 48$, $48 : 2 = 24$. Albo $80 : 4 + 16 : 4 = 20 + 4 = 24$.'
+  - question: 'Ile wynosi $9 \cdot 16$?'
+    options:
+      - text: '144'
+        correct: true
+      - text: '154'
+        feedback: 'Od $160$ odejmujemy $16$, a nie $6$.'
+      - text: '134'
+        feedback: 'Policz uważnie: $160 - 16 = 144$.'
+      - text: '160'
+        feedback: 'To wynik dla $10 \cdot 16$ – trzeba odjąć jedną szesnastkę.'
+```
+
+## Podsumowanie
+
+- **Połowienie i podwajanie** ułatwia mnożenie: $8 \cdot 15 = 4 \cdot 30 = 2 \cdot 60 = 120$.
+- Mnożenie przez **4** to dwukrotne podwojenie, przez **5** – połowa mnożenia przez 10, a przez **9** – odjęcie jednej grupy od mnożenia przez 10.
+- Przy **dzieleniu w pamięci** rozbijaj **dzielną** na wygodne składniki podzielne przez dzielnik, np. $91 : 7 = 70 : 7 + 21 : 7 = 13$.
+- Dzielenie przez 4, 6 lub 8 można wykonać etapami (np. przez 2, a potem znów przez 2). Nigdy nie rozbijaj dzielnika na sumę!

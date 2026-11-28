@@ -1,0 +1,204 @@
+---
+title: Dodawanie i odejmowanie ułamków o jednakowych mianownikach
+requirements: ["kl4-6.1.27"]
+minutes: 45
+status: szkic
+goals:
+  - dodasz i odejmiesz ułamki o jednakowych mianownikach,
+  - wyjaśnisz, dlaczego podczas dodawania i odejmowania mianownik się nie zmienia,
+  - odejmiesz ułamek właściwy od jedności oraz wyłączysz całości i skrócisz wynik.
+keywords: [dodawanie ułamków, odejmowanie ułamków, jednakowe mianowniki, odejmowanie od całości]
+---
+
+## Dwie ósme i trzy ósme – jak jabłka w koszyku
+
+Filip otworzył tabliczkę czekolady podzieloną na **8 równych** pasków. Po obiedzie zjadł **2** paski ($\frac{2}{8}$ tabliczki), a po treningu jeszcze **3** paski ($\frac{3}{8}$ tabliczki). Jaką część czekolady zjadł łącznie?
+
+Zauważ, jak prosto to policzyć, gdy wypowiesz nazwy części na głos!
+
+```steps
+title: Dlaczego mianownik zostaje bez zmian?
+steps:
+  - icon: 🍎
+    text: 'Ile to jest **2 jabłka + 3 jabłka**? Oczywiście **5 jabłek**. Nazwa „jabłka” się nie zmienia – zmienia się tylko ich liczba.'
+  - icon: 🍫
+    text: 'Tak samo działa ułamek! Mianownik **8** to nazwa (wielkość) kawałka: **ósma część** tabliczki.'
+  - text: 'Dodajemy **2 ósme** i **3 ósme**: razem dostajemy **5 ósmych**.'
+  - text: 'Zapisujemy to tak: $\frac{2}{8} + \frac{3}{8} = \frac{2 + 3}{8} = \frac{5}{8}$.'
+  - title: Wniosek
+    text: 'Gdy mianowniki są jednakowe, **dodajemy tylko liczniki**, a **mianownik przepisujemy bez zmian**!'
+done: To proste!
+```
+
+Sprawdź to w laboratorium na pasku czekolady!
+
+```fraction
+title: Laboratorium – dodaj 2/8 i 3/8
+task: 'Zamaluj najpierw 2 części paska, a potem jeszcze 3 części. Ile wynosi suma $\frac{2}{8} + \frac{3}{8}$?'
+denominator: 8
+shape: bar
+lockDenominator: true
+target:
+  numerator: 5
+  denominator: 8
+```
+
+```callout
+kind: uwaga
+title: Dlaczego NIE wolno dodawać mianowników?
+text: 'Pomyśl o dwóch połówkach jabłka: $\frac{1}{2} + \frac{1}{2}$ to oczywiście **całe jabłko**, czyli $\frac{2}{2} = 1$. Gdyby ktoś dodał też mianowniki, dostałby $\frac{2}{4}$, czyli… znowu tylko połowę! Dwie połówki nie mogą dawać jednej połówki. Dlatego mianowników nigdy nie dodajemy ani nie odejmujemy.'
+```
+
+## Odejmowanie ułamków i odejmowanie od jedności
+
+Odejmowanie działa dokładnie tak samo jak dodawanie: skoro 7 jabłek minus 4 jabłka to 3 jabłka, to **7 dziewiątych minus 4 dziewiąte** daje **3 dziewiąte**!
+
+$$
+\frac{7}{9} - \frac{4}{9} = \frac{7 - 4}{9} = \frac{3}{9} = \frac{1}{3}
+$$
+
+Zauważ, że na końcu wynik **skróciliśmy** przez 3 – dzięki temu wygląda czysto i elegancko.
+
+```callout
+kind: zapamietaj
+title: Reguła dodawania i odejmowania
+text: 'Aby dodać lub odjąć ułamki o **jednakowych mianownikach**, dodajemy lub odejmujemy ich **liczniki**, a **mianownik przepisujemy** bez zmian. Jeśli wynik można skrócić albo wyłączyć z niego całości – zawsze to robimy!'
+```
+
+A co zrobić, gdy odejmujemy ułamek od **całej jedności**, na przykład $1 - \frac{3}{7}$? Albo gdy w dodawaniu przekroczymy jedność, na przykład $\frac{5}{6} + \frac{4}{6}$? Odsłoń kolejne kroki!
+
+```steps
+title: Jedność w przebraniu i wynik większy od 1
+steps:
+  - icon: 🍕
+    text: 'Mamy policzyć $1 - \frac{3}{7}$. Całą jedność zamieniamy na ułamek o tym samym mianowniku: $1 = \frac{7}{7}$.'
+  - text: 'Teraz mianowniki są jednakowe, więc odejmujemy liczniki: $1 - \frac{3}{7} = \frac{7}{7} - \frac{3}{7} = \frac{4}{7}$.'
+  - icon: ✨
+    text: 'A teraz dodawanie: $\frac{5}{6} + \frac{4}{6} = \frac{9}{6}$. Otrzymaliśmy ułamek niewłaściwy!'
+  - text: 'Wyłączamy całości: $\frac{9}{6} = 1\frac{3}{6}$, a na koniec skracamy część ułamkową przez 3: $1\frac{3}{6} = 1\frac{1}{2}$.'
+done: Jasne!
+```
+
+Przećwicz oba przypadki interaktywnie – najpierw odejmowanie od jedności na kole, a potem dodawanie z wyjściem za jedynkę na osi liczbowej!
+
+```fraction
+title: Laboratorium – odejmowanie od całej pizzy
+task: 'Cała pizza ma 6 kawałków ($1 = \frac{6}{6}$). Hania i Kacper zjedli $\frac{2}{6}$ pizzy. Zamaluj, ile pizzy zostało ($1 - \frac{2}{6}$).'
+denominator: 6
+shape: circle
+lockDenominator: true
+target:
+  numerator: 4
+  denominator: 6
+```
+
+```numberline
+title: Oś liczbowa – dodawanie za jedynkę
+task: 'Zacznij od $\frac{2}{5}$ i zrób jeszcze 4 skoki po $\frac{1}{5}$ w prawo. Zaznacz wynik dodawania $\frac{2}{5} + \frac{4}{5}$.'
+min: 0
+max: 2
+subdivisions: 5
+target: 1.2
+tolerance: 0.01
+```
+
+Jeśli punkt zatrzymał się na $1\frac{1}{5}$ – brawo! Bo $\frac{2}{5} + \frac{4}{5} = \frac{6}{5} = 1\frac{1}{5}$.
+
+## Przykłady w skrócie
+
+| działanie | obliczenie | najprostszy wynik |
+|---|---|---|
+| $\frac{3}{10} + \frac{5}{10}$ | $\frac{8}{10}$ | $\frac{4}{5}$ (po skróceniu przez 2) |
+| $\frac{7}{8} + \frac{5}{8}$ | $\frac{12}{8} = 1\frac{4}{8}$ | $1\frac{1}{2}$ (wyłączyliśmy całości i skróciliśmy) |
+| $\frac{11}{12} - \frac{5}{12}$ | $\frac{6}{12}$ | $\frac{1}{2}$ |
+| $1 - \frac{5}{9}$ | $\frac{9}{9} - \frac{5}{9}$ | $\frac{4}{9}$ |
+
+## Sprawdź się
+
+```quiz
+title: Dodawanie i odejmowanie ułamków
+questions:
+  - question: 'Ile wynosi $\frac{3}{7} + \frac{2}{7}$?'
+    options:
+      - text: '$\frac{5}{7}$'
+        correct: true
+      - text: '$\frac{5}{14}$'
+        feedback: Mianowników nie dodajemy! 3 siódme + 2 siódme to 5 siódmych.
+      - text: '$\frac{6}{7}$'
+      - text: '$\frac{1}{7}$'
+        feedback: Tu mamy dodawanie, nie odejmowanie.
+  - question: 'Oblicz $\frac{5}{8} + \frac{7}{8}$ i zapisz wynik najprościej.'
+    options:
+      - text: '$1\frac{1}{2}$'
+        correct: true
+      - text: '$\frac{12}{16}$'
+        feedback: Pamiętaj, że mianownik 8 zostaje bez zmian!
+      - text: '$1\frac{3}{8}$'
+        feedback: '$5 + 7 = 12$, a $12 - 8 = 4$, więc zostają $\frac{4}{8} = \frac{1}{2}$.'
+      - text: '$2$'
+    explanation: '$\frac{5}{8} + \frac{7}{8} = \frac{12}{8} = 1\frac{4}{8} = 1\frac{1}{2}$.'
+  - question: 'Ile to jest $1 - \frac{4}{9}$?'
+    options:
+      - text: '$\frac{5}{9}$'
+        correct: true
+      - text: '$\frac{3}{9}$'
+        feedback: 'Jedynkę zapisujemy jako $\frac{9}{9}$, a $9 - 4 = 5$.'
+      - text: '$\frac{5}{8}$'
+      - text: '$1\frac{4}{9}$'
+        feedback: Tu odejmujemy od 1, więc wynik musi być mniejszy od 1.
+  - question: 'Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby $\frac{5}{12} + ? = 1$?'
+    options:
+      - text: '$\frac{7}{12}$'
+        correct: true
+      - text: '$\frac{5}{12}$'
+        feedback: '$\frac{5}{12} + \frac{5}{12} = \frac{10}{12}$, brakuje jeszcze $\frac{2}{12}$.'
+      - text: '$\frac{8}{12}$'
+      - text: '$\frac{7}{1}$'
+    explanation: 'Jedna całość to $\frac{12}{12}$, a $12 - 5 = 7$, więc brakuje $\frac{7}{12}$.'
+  - question: 'Pola przeczytała w piątek $\frac{3}{10}$ książki, a w sobotę $\frac{4}{10}$ tej samej książki. Jaka część książki została jej jeszcze do przeczytania?'
+    options:
+      - text: '$\frac{3}{10}$'
+        correct: true
+      - text: '$\frac{7}{10}$'
+        feedback: '$\frac{7}{10}$ to część, którą Pola już przeczytała. Pytanie dotyczy tego, co zostało!'
+      - text: '$\frac{1}{10}$'
+      - text: '$\frac{7}{20}$'
+    explanation: 'Razem przeczytała $\frac{3}{10} + \frac{4}{10} = \frac{7}{10}$. Do końca zostało $1 - \frac{7}{10} = \frac{10}{10} - \frac{7}{10} = \frac{3}{10}$.'
+```
+
+```reveal
+title: Zadanie 1 – oblicz i zapisz najprościej
+prompt: |
+  Oblicz, wyłącz całości i skróć wynik, jeśli to możliwe:  
+  a) $\frac{4}{9} + \frac{2}{9}$  
+  b) $\frac{7}{10} + \frac{9}{10}$  
+  c) $\frac{11}{15} - \frac{6}{15}$  
+  d) $1 - \frac{5}{12}$
+hint: 'Po wykonaniu działania zawsze zapytaj: czy licznik jest większy od mianownika? Czy licznik i mianownik mają wspólny dzielnik?'
+answer: |
+  a) $\frac{6}{9} = \frac{2}{3}$ (skrócono przez 3).  
+  b) $\frac{16}{10} = 1\frac{6}{10} = 1\frac{3}{5}$.  
+  c) $\frac{5}{15} = \frac{1}{3}$ (skrócono przez 5).  
+  d) $\frac{12}{12} - \frac{5}{12} = \frac{7}{12}$.
+```
+
+```reveal
+title: Zadanie 2 – dzbanek lemoniady
+prompt: 'W dzbanku była pełna porcja lemoniady. Hania wlała do swojej szklanki $\frac{2}{9}$ dzbanka, Filip $\frac{3}{9}$, a Kacper $\frac{1}{9}$. Jaka część lemoniady została jeszcze w dzbanku? Zapisz wynik w postaci nieskracalnej.'
+hint: 'Najpierw dodaj części wypite przez całą trójkę, a potem odejmij tę sumę od $1 = \frac{9}{9}$.'
+answer: 'Razem wypili $\frac{2}{9} + \frac{3}{9} + \frac{1}{9} = \frac{6}{9}$ dzbanka. W dzbanku zostało $1 - \frac{6}{9} = \frac{9}{9} - \frac{6}{9} = \frac{3}{9} = \frac{1}{3}$ lemoniady.'
+```
+
+```reveal
+title: Zadanie 3 – znajdź błąd
+prompt: 'Antek obliczył $\frac{3}{5} + \frac{4}{5} = \frac{7}{10}$ i ucieszył się, że ułamek jest nieskracalny. Jak najprościej wyjaśnić Antkowi, że jego wynik na pewno nie może być poprawny?'
+hint: 'Porównaj oba składniki i wynik Antka z liczbą $\frac{1}{2}$ albo z $1$!'
+answer: 'Oba ułamki $\frac{3}{5}$ i $\frac{4}{5}$ są większe niż połowa, więc ich suma musi być **większa od 1**! Tymczasem $\frac{7}{10}$ jest mniejsze od 1. Antek popełnił błąd, dodając mianowniki. Poprawny wynik to $\frac{3 + 4}{5} = \frac{7}{5} = 1\frac{2}{5}$.'
+```
+
+## Podsumowanie
+
+- Ułamki o **jednakowych mianownikach** dodajemy i odejmujemy, wykonując działanie tylko na **licznikach**, a **mianownik zostaje bez zmian**.
+- Mianowników nigdy nie dodajemy ani nie odejmujemy – one nazywają wielkość części.
+- Odejmując ułamek od jedności, zamieniamy $1$ na ułamek o takim samym mianowniku, np. $1 = \frac{8}{8}$.
+- Wynik zawsze porządkujemy: wyłączamy całości i skracamy część ułamkową.

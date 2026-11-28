@@ -1,0 +1,195 @@
+---
+title: 'Dzielenie ułamków dziesiętnych'
+requirements: ["kl4-6.1.28.b"]
+minutes: 45
+status: szkic
+goals:
+  - podzielisz ułamek dziesiętny przez liczbę naturalną w pamięci i sposobem pisemnym (również z dopisywaniem zer),
+  - wyjaśnisz, dlaczego przesunięcie przecinka o tyle samo miejsc w dzielnej i dzielniku nie zmienia wyniku dzielenia,
+  - podzielisz dowolną liczbę przez ułamek dziesiętny, sprowadzając zadanie do dzielenia przez liczbę naturalną,
+  - zrozumiesz, dlaczego dzielenie przez liczbę mniejszą od 1 daje wynik większy od dzielnej.
+keywords: [dzielenie ułamków dziesiętnych, dzielenie pisemne, przesuwanie przecinka, rozszerzanie ułamka, dzielenie przez ułamek mniejszy od 1]
+---
+
+## Domowa lemoniada i rachunek za pizzę
+
+Bartek i Maja przygotowali na piknik klasowy wielki dzbanek domowej lemoniady – dokładnie **$4,5\text{ l}$**. Chcą ją rozlać do jednakowych butelek o pojemności **$0,5\text{ l}$**. Ile butelek napełnią?
+
+Po pikniku czworo przyjaciół zamówiło wspólną pizzę za **$18,60\text{ zł}$** i postanowiło podzielić rachunek dokładnie po równo. Ile złotych powinien zapłacić każdy z nich?
+
+Zobacz: mamy tu **dwa rodzaje dzielenia**:
+1. Dzielenie ułamka dziesiętnego przez **liczbę naturalną**: $18,60 : 4$.
+2. Dzielenie przez **ułamek dziesiętny**: $4,5 : 0,5$.
+
+Oba są znacznie prostsze, niż wyglądają na pierwszy rzut oka!
+
+## Część 1: Dzielenie ułamka dziesiętnego przez liczbę naturalną
+
+Zacznijmy od rachunku za pizzę: **$18,6 : 4$**. Dzielimy pisemnie dokładnie tak jak liczby naturalne, pamiętając o dwóch prostych zasadach:
+- W chwili, gdy podczas dzielenia **przekraczasz przecinek** w dzielnej, natychmiast **stawiasz przecinek w wyniku**!
+- Jeśli skończyły się cyfry, a nadal została reszta, **dopisz zero na końcu** po przecinku i dziel dalej!
+
+```steps
+title: 'Dzielenie pisemne: 18,6 : 4'
+steps:
+  - icon: 1️⃣
+    text: 'Dzielimy część całkowitą: w $18$ czwórka mieści się **$4$ razy** ($4 \cdot 4 = 16$). Zostaje reszta $18 - 16 = 2$.'
+  - icon: 📍
+    text: 'Teraz chcemy spisać kolejną cyfrę ($6$), ale stoi ona **za przecinkiem**! Dlatego właśnie w tym momencie stawiamy **przecinek w wyniku**: mamy już **$4,$**.'
+  - icon: 2️⃣
+    text: 'Spisujemy $6$ obok reszty $2$ i dostajemy $26$. Dzielimy: $26 : 4 = \mathbf{6}$ ($6 \cdot 4 = 24$), zostaje reszta $2$. W wyniku mamy **$4,6$**.'
+  - icon: 0️⃣
+    text: 'Cyfry się skończyły, ale reszta ($2$) nie jest zerem! Ponieważ $18,6 = 18,60$, dopisujemy na końcu **$0$** i spisujemy je obok reszty: mamy $20$.'
+  - icon: ✅
+    text: 'Dzielimy $20 : 4 = \mathbf{5}$ (bez reszty!). Wynik: **$4,65\text{ zł}$**. Sprawdźmy mnożeniem: $4,65 \cdot 4 = 18,60$ – zgadza się co do grosza!'
+done: Rozumiem!
+```
+
+Ten sam trik z dopisywaniem zer pozwala podzielić jedną liczbę naturalną przez drugą bez zostawiania reszty! Na przykład **$7 : 4$**:
+$$7 : 4 = 7,00 : 4 = \mathbf{1,75}$$
+(bo $7 : 4 = 1$ reszty $3$; po przecinku $30 : 4 = 7$ reszty $2$; $20 : 4 = 5$!).
+
+```callout
+kind: uwaga
+title: Nie gub zer po przecinku!
+text: 'Co gdy część całkowita jest mniejsza niż dzielnik, na przykład **$2,4 : 6$** albo **$0,18 : 3$**? W liczbie $2,4$ szóstka mieści się w całościach **$0$ razy**, więc najpierw wpisujemy **$0,$**, a dopiero potem dzielimy $24 : 6 = 4$ i mamy **$0,4$**! W przykładzie **$0,18 : 3$** najpierw $0 : 3 = 0$, potem po przecinku $1 : 3 = \mathbf{0}$ (nie pomijaj tego zera!), a dopiero $18 : 3 = 6$ – wynik to **$0,06$**! Zawsze sprawdź mnożeniem: $0,06 \cdot 3 = 0,18$!'
+```
+
+## Część 2: Dzielenie przez ułamek dziesiętny – dlaczego przesuwanie przecinka działa?
+
+Wróćmy do lemoniady Bartka i Mai: **$4,5 : 0,5$**. Jak podzielić liczbę przez ułamek dziesiętny? Wystarczy przesunąć przecinek o **tyle samo miejsc w prawo w OBU liczbach**, aż druga liczba (dzielnik!) stanie się liczbą naturalną:
+
+$$4,5 : 0,5 = 45 : 5 = \mathbf{9}$$
+
+Ale zatrzymaj się na chwilę! **Dlaczego w ogóle wolno tak zrobić?!**
+
+Wyjaśniają to jednocześnie dwie bardzo proste obserwacje:
+1. **Rozszerzanie ułamka!** Kreska ułamkowa oznacza dzielenie, więc zapis $4,5 : 0,5$ to dokładnie to samo co ułamek $\frac{4,5}{0,5}$. Gdy mnożymy licznik i mianownik przez tę samą liczbę ($10$), wartość ułamka ani drgnie:
+   $$4,5 : 0,5 = \frac{4,5}{0,5} = \frac{4,5 \cdot 10}{0,5 \cdot 10} = \frac{45}{5} = \mathbf{9}$$
+2. **Zmiana jednostek!** Ile butelek $0,5\text{ l}$ napełnisz z $4,5\text{ l}$ lemoniady? Gdy zamiast w litrach zmierzysz wszystko w dziesiątych częściach litra (czyli w $100\text{ ml}$), masz **$45$** miarek lemoniady rozlewanych do butelek po **$5$** miarek. Liczba napełnionych butelek nie zmieniła się ani trochę: $45 : 5 = \mathbf{9}$ butelek!
+
+A gdy dzielisz przez liczbę z dwiema cyframi po przecinku, rozszerzasz ułamek przez **$100$** (przecinek o 2 miejsca w prawo w obu liczbach), a przy trzech cyfrach – przez **$1000$**!
+
+```steps
+title: 'Trzy różne przypadki przesuwania przecinka'
+steps:
+  - icon: 🍋
+    text: '**Tyle samo cyfr po przecinku**: $4,5 : 0,5$. Przesuwamy przecinek o **1 miejsce w prawo** w obu liczbach ($\cdot 10$): $45 : 5 = \mathbf{9}$.'
+  - icon: 📏
+    text: '**W pierwszej liczbie przecinek nadal zostaje**: $1,35 : 0,5$. Patrzysz TYLKO na **dzielnik** ($0,5$ ma 1 cyfrę po przecinku!), więc przesuwasz przecinek o **1 miejsce w prawo** w obu liczbach: $13,5 : 5$. Teraz dzielisz przez naturalną piątkę i dostajesz **$2,7$**! (Sprawdzenie: $2,7 \cdot 0,5 = 1,35$.)'
+  - icon: 0️⃣
+    text: '**W pierwszej liczbie brakuje cyfr**: $6 : 0,25$. Dzielnik ($0,25$) ma **2 cyfry** po przecinku, więc mnożymy obie liczby przez $100$ ($6 = 6,00$): $600 : 25 = \mathbf{24}$! (Sprawdzenie: $24 \cdot 0,25 = 6$.)'
+  - icon: ✅
+    text: '**Złota zasada**: zawsze patrz na **drugą liczbę** (dzielnik). Przesuń przecinek w obu liczbach w prawo o tyle miejsc, ile cyfr po przecinku ma dzielnik!'
+done: Rozumiem ten trik!
+```
+
+```callout
+kind: zapamietaj
+title: Dzielenie przez liczbę mniejszą od 1 POWIĘKSZA wynik!
+text: 'Może się wydawać dziwne, że $6 : 0,25 = 24$ (wynik jest większy niż $6$!), a $4,5 : 0,5 = 9$ (wynik jest dwa razy większy niż $4,5$!). Ale pomyśl o znaczeniu dzielenia: pytamy, **ile razy mała miarka mieści się w całości**! W $6$ litrach soku zmieści się aż **$24$** ćwierćlitrowe kubki ($0,25\text{ l}$), a w $4,5$ litra zmieści się **$9$** półlitrowych butelek ($0,5\text{ l}$). Im mniejsze butelki, tym **więcej** ich napełnisz!'
+```
+
+```callout
+kind: wskazowka
+title: Sprytne dzielenie w pamięci przez 0,5 i 0,25
+text: 'Podzielenie liczby przez **$0,5$** ($\frac{1}{2}$) to dokładnie to samo co **pomnożenie jej przez $2$** ($14 : 0,5 = 28$). Podzielenie liczby przez **$0,25$** ($\frac{1}{4}$) to to samo co **pomnożenie jej przez $4$** ($7 : 0,25 = 28$)!'
+```
+
+## Twoja kolej
+
+```match
+title: 'Połącz dzielenie przez ułamek z równoważnym dzieleniem przez liczbę naturalną'
+pairs:
+  - { left: '$4,5 : 0,5$', right: '$45 : 5$' }
+  - { left: '$1,35 : 0,5$', right: '$13,5 : 5$' }
+  - { left: '$6 : 0,25$', right: '$600 : 25$' }
+  - { left: '$3,6 : 0,12$', right: '$360 : 12$' }
+  - { left: '$0,72 : 0,08$', right: '$72 : 8$' }
+```
+
+```reveal
+title: 'Zadanie 1 – dzielenie przez liczbę naturalną'
+prompt: 'Oblicz i sprawdź każdy wynik mnożeniem: a) $13,8 : 4$, b) $0,24 : 6$, c) $9 : 8$.'
+hint: 'W przykładach a) i c) dopisz zera na końcu po przecinku, aż reszta wyniesie $0$. W przykładzie b) pamiętaj o zerze w częściach dziesiątych!'
+answer: 'a) $13,80 : 4 = \mathbf{3,45}$ (sprawdzenie: $3,45 \cdot 4 = 13,80$). b) $0,24 : 6 = \mathbf{0,04}$ (bo $2 : 6 = 0$, a $24 : 6 = 4$; sprawdzenie: $0,04 \cdot 6 = 0,24$). c) $9,000 : 8 = \mathbf{1,125}$ ($9:8=1$ r. $1$; $10:8=1$ r. $2$; $20:8=2$ r. $4$; $40:8=5$; sprawdzenie: $1,125 \cdot 8 = 9$).'
+```
+
+```reveal
+title: 'Zadanie 2 – przesuń przecinek w obu liczbach i oblicz'
+prompt: 'Oblicz: a) $7,2 : 0,9$, b) $1,44 : 1,2$, c) $15 : 0,06$.'
+hint: 'Najpierw sprawdź, ile cyfr po przecinku ma dzielnik (druga liczba), i przesuń przecinek o tyle samo miejsc w prawo w obu liczbach.'
+answer: 'a) Przesuwamy o 1 miejsce: $72 : 9 = \mathbf{8}$. b) Przesuwamy o 1 miejsce: $14,4 : 12 = \mathbf{1,2}$ (sprawdzenie: $1,2 \cdot 1,2 = 1,44$). c) Dzielnik $0,06$ ma 2 cyfry po przecinku, więc mnożymy obie liczby przez $100$: $1500 : 6 = \mathbf{250}$ (sprawdzenie: $250 \cdot 0,06 = 15$).'
+```
+
+```reveal
+title: 'Zadanie 3 – orzechy włoskie na wagę'
+prompt: 'Bartek kupił na targu $1,8\text{ kg}$ orzechów włoskich i zapłacił dokładnie $58,50\text{ zł}$. Ile złotych kosztował jeden kilogram tych orzechów?'
+hint: 'Podziel zapłaconą kwotę przez masę w kilogramach: $58,5 : 1,8$. Najpierw przesuń przecinek o jedno miejsce w prawo w obu liczbach!'
+answer: 'Liczymy $58,5 : 1,8 = 585 : 18$. Dzielimy pisemnie: $58 : 18 = 3$ ($3 \cdot 18 = 54$, reszta $4$); spisujemy $5 \to 45 : 18 = 2$ ($2 \cdot 18 = 36$, reszta $9$); stawiamy przecinek i dopisujemy zero $\to 90 : 18 = 5$. Jeden kilogram orzechów kosztował **$32,50\text{ zł}$** (sprawdzenie: $32,5 \cdot 1,8 = 58,5$).'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Dzielenie ułamków dziesiętnych – pięć pytań'
+questions:
+  - question: 'Ile wynosi iloraz $0,36 : 9$?'
+    options:
+      - text: '$0,04$'
+        correct: true
+      - text: '$0,4$'
+        feedback: 'Sprawdź mnożeniem: $0,4 \cdot 9 = 3,6$, a nie $0,36$! Brakuje zera w częściach dziesiątych.'
+      - text: '$4$'
+      - text: '$0,004$'
+    explanation: '$0 : 9 = 0$, po przecinku $3 : 9 = 0$, a $36 : 9 = 4$, więc wynik to $0,04$.'
+  - question: 'Które z poniższych działań ma taki sam wynik jak $2,4 : 0,06$?'
+    options:
+      - text: '$240 : 6$'
+        correct: true
+      - text: '$24 : 6$'
+        feedback: 'Przesunięto przecinek o 1 miejsce w dzielnej, ale aż o 2 miejsca w dzielniku! W obu liczbach trzeba przesunąć o tyle samo miejsc.'
+      - text: '$24 : 0,6$'
+        feedback: 'To jest również równoważne, ale jeszcze nie usunęło przecinka z dzielnika – właściwy krok z liczbą naturalną w dzielniku to $240 : 6$!'
+      - text: '$2400 : 6$'
+    explanation: 'Dzielnik $0,06$ ma 2 cyfry po przecinku, więc mnożymy obie liczby przez $100$: $2,4 \cdot 100 = 240$ oraz $0,06 \cdot 100 = 6$. Wynik to $240 : 6 = 40$.'
+  - question: 'Ile wynosi wynik działania $3,2 : 0,4$?'
+    options:
+      - text: '$8$'
+        correct: true
+      - text: '$0,8$'
+        feedback: 'Przesuń przecinek o 1 miejsce w obu liczbach: $3,2 : 0,4 = 32 : 4 = 8$. Sprawdź: $8 \cdot 0,4 = 3,2$!'
+      - text: '$80$'
+      - text: '$0,08$'
+    explanation: 'Po rozszerzeniu przez $10$ otrzymujemy $32 : 4 = 8$.'
+  - question: 'Ile kubeczków o pojemności $0,25\text{ l}$ można napełnić z kartonu zawierającego $2\text{ l}$ soku?'
+    options:
+      - text: '$8$'
+        correct: true
+      - text: '$0,5$'
+        feedback: 'Policzono mnożenie $2 \cdot 0,25$ zamiast dzielenia $2 : 0,25$!'
+      - text: '$4$'
+        feedback: 'Cztery kubeczki to tylko $1\text{ l}$ soku, a mamy $2\text{ l}$!'
+      - text: '$80$'
+    explanation: '$2 : 0,25 = 200 : 25 = 8$ kubeczków (w każdym litrze mieszczą się $4$ ćwierćlitrowe kubeczki).'
+  - question: 'Zaznacz wszystkie równości **prawdziwe**.'
+    multiple: true
+    options:
+      - text: '$5 : 2 = 2,5$'
+        correct: true
+      - text: '$1,5 : 0,5 = 3$'
+        correct: true
+      - text: '$0,12 : 0,3 = 0,4$'
+        correct: true
+      - text: '$4 : 0,2 = 2$'
+        feedback: '$4 : 0,2 = 40 : 2 = 20$! W czterech całościach mieści się aż $20$ kawałków po $0,2$.'
+      - text: '$2,5 : 0,05 = 5$'
+        feedback: 'Przesuwamy przecinek o 2 miejsca w obu liczbach: $250 : 5 = 50$!'
+```
+
+## Podsumowanie
+
+- Dzieląc ułamek dziesiętny przez liczbę naturalną sposobem pisemnym, stawiamy przecinek w wyniku w chwili przekroczenia przecinka w dzielnej; jeśli zostaje reszta, dopisujemy zera na końcu dzielnej.
+- Dzieląc przez ułamek dziesiętny, przesuwamy przecinek **o tyle samo miejsc w prawo w obu liczbach**, tak aby **dzielnik** (druga liczba) stał się liczbą naturalną.
+- Przesuwanie przecinka w obu liczbach działa, ponieważ oznacza rozszerzenie ułamka $\frac{\text{dzielna}}{\text{dzielnik}}$ przez $10$, $100$ lub $1000$, co nie zmienia ilorazu.
+- Dzielenie liczby dodatniej przez ułamek mniejszy od $1$ daje wynik **większy** od dzielnej, a każdy wynik dzielenia warto błyskawicznie sprawdzić **mnożeniem**.

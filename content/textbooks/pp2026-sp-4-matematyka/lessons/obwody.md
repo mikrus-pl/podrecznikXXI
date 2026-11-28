@@ -1,0 +1,217 @@
+---
+title: Obwód wielokąta
+requirements: ["kl4-6.4.15"]
+minutes: 45
+status: szkic
+goals:
+  - obliczysz obwód dowolnego wielokąta jako sumę długości jego boków,
+  - policzysz sprytnie obwód prostokąta i kwadratu oraz wyznaczysz brakujący bok, znając obwód,
+  - ujednolicisz różne jednostki długości przed obliczeniem obwodu.
+keywords: [obwód, wielokąt, obwód prostokąta, obwód kwadratu, zamiana jednostek, bok]
+---
+
+## Spacer wzdłuż płotu
+
+Kacper pomaga dziadkowi ogrodzić warzywnik siatką. Działka ma kształt czworokąta, ale żaden z boków nie jest taki sam: kolejno 5 m, 4 m, 6 m i 3 m. Ile metrów siatki trzeba kupić?
+
+Wystarczy przejść w myślach **dookoła całego ogródka**, dotykając każdego odcinka płotu, i dodać ich długości:
+
+$$5\text{ m} + 4\text{ m} + 6\text{ m} + 3\text{ m} = 18\text{ m}$$
+
+Ta łączna długość drogi dookoła figury to właśnie **obwód**. Słowo „obwód” brzmi podobnie do „obchodzić” albo „obwodzić palcem” – i dokładnie o to chodzi!
+
+```callout
+kind: definicja
+title: Obwód wielokąta
+text: '**Obwód wielokąta** to suma długości wszystkich jego boków. Oznaczamy go zwykle skrótem $\text{Obw}$ albo literą $L$.'
+```
+
+Zauważ, że ta zasada działa dla **każdego** wielokąta – trójkąta, czworokąta, pięciokąta czy dziwacznej gwiazdy. Zawsze dodajesz długości wszystkich odcinków tworzących zewnętrzny brzeg figury.
+
+## Sprytne liczenie obwodu prostokąta i kwadratu
+
+Gdy figura ma równe boki, nie musisz powtarzać w kółko tego samego dodawania. Zobacz, na ile sposobów możesz policzyć obwód prostokątnego boiska szkolnego o wymiarach 18 m na 10 m.
+
+```steps
+title: Trzy sposoby na obwód prostokąta (18 m na 10 m)
+steps:
+  - icon: '🚶'
+    text: '**Sposób 1 – bok po boku**: idziemy dookoła boiska i dodajemy wszystkie cztery boki: $18 + 10 + 18 + 10 = 56\text{ m}$.'
+  - icon: '✌️'
+    text: '**Sposób 2 – parami**: dwa dłuższe boki i dwa krótsze boki: $2 \cdot 18 + 2 \cdot 10 = 36 + 20 = 56\text{ m}$.'
+  - icon: '⚡'
+    text: '**Sposób 3 – pół drogi razy dwa**: najpierw jeden dłuższy i jeden krótszy bok (czyli połowa spaceru), a potem mnożymy przez 2: $2 \cdot (18 + 10) = 2 \cdot 28 = 56\text{ m}$.'
+  - title: Wniosek
+    text: 'Wszystkie trzy sposoby dają ten sam wynik **56 m**! Wybieraj ten, w którym najłatwiej liczy się w pamięci.'
+```
+
+A w **kwadracie** jest jeszcze prościej! Wszystkie cztery boki mają jednakową długość $a$, więc:
+
+$$\text{Obw} = a + a + a + a = 4 \cdot a$$
+
+Na przykład kwadratowa chustka o boku 25 cm ma obwód $4 \cdot 25\text{ cm} = 100\text{ cm} = 1\text{ m}$.
+
+```callout
+kind: zapamietaj
+title: Obwód prostokąta i kwadratu
+text: 'Prostokąt o bokach $a$ i $b$: $\text{Obw} = 2 \cdot a + 2 \cdot b = 2 \cdot (a + b)$. Kwadrat o boku $a$: $\text{Obw} = 4 \cdot a$.'
+```
+
+## Pułapka numer jeden: różne jednostki!
+
+Oto zadanie, na którym bardzo łatwo się potknąć: *oblicz obwód prostokąta o bokach 2 dm i 5 cm*.
+
+Gdyby ktoś od razu napisał $2 + 5 + 2 + 5 = 14$, to od razu pojawia się pytanie: **14 czego?** Decymetrów? Centymetrów? Nie wolno dodawać różnych jednostek, tak samo jak nie wolno dodać 2 złotówek do 5 groszy i powiedzieć, że mamy 7!
+
+```callout
+kind: uwaga
+title: Najpierw jednakowe jednostki!
+text: 'Zanim zaczniesz dodawać długości boków, zawsze zamień je na **tę samą jednostkę** (zwykle na mniejszą, żeby liczyć na wygodnych liczbach naturalnych).'
+```
+
+| Zamiana jednostek | Zależność | Przykład |
+| :--- | :--- | :--- |
+| centymetry na milimetry | $1\text{ cm} = 10\text{ mm}$ | $4\text{ cm } 3\text{ mm} = 43\text{ mm}$ |
+| decymetry na centymetry | $1\text{ dm} = 10\text{ cm}$ | $2\text{ dm} = 20\text{ cm}$ |
+| metry na centymetry | $1\text{ m} = 100\text{ cm}$ | $1\text{ m } 25\text{ cm} = 125\text{ cm}$ |
+| metry na decymetry | $1\text{ m} = 10\text{ dm}$ | $3\text{ m} = 30\text{ dm}$ |
+| kilometry na metry | $1\text{ km} = 1000\text{ m}$ | $2\text{ km} = 2000\text{ m}$ |
+
+Wróćmy teraz do naszego prostokąta o bokach 2 dm i 5 cm:
+
+- zamieniamy decymetry na centymetry: $2\text{ dm} = 20\text{ cm}$,
+- liczymy obwód: $2 \cdot (20\text{ cm} + 5\text{ cm}) = 2 \cdot 25\text{ cm} = 50\text{ cm}$ (czyli 5 dm).
+
+Teraz wynik ma pełny sens!
+
+## W drugą stronę: znamy obwód, szukamy boku
+
+Często w zadaniach wiemy, ile siatki albo tasiemki zużyto na cały obwód, i chcemy odkryć długość jednego boku.
+
+- **Kwadrat o obwodzie 36 cm**: cztery jednakowe boki dają razem 36 cm, więc dzielimy obwód przez 4. Jeden bok ma $36\text{ cm} : 4 = 9\text{ cm}$.
+- **Prostokąt o obwodzie 26 cm i jednym boku długości 8 cm**: tutaj znakomicie działa sztuczka z **połową obwodu**!
+
+```steps
+title: Jak znaleźć drugi bok prostokąta? (Obw = 26 cm, bok a = 8 cm)
+steps:
+  - icon: '✂️'
+    text: 'Podziel cały obwód na pół: $26\text{ cm} : 2 = 13\text{ cm}$. Tyle wynosi suma jednego dłuższego i jednego krótszego boku (pół drogi dookoła prostokąta).'
+  - icon: '➖'
+    text: 'Odejmij od tej połowy znany bok: $13\text{ cm} - 8\text{ cm} = 5\text{ cm}$.'
+  - icon: '✅'
+    text: 'Sprawdź wynik: $2 \cdot (8\text{ cm} + 5\text{ cm}) = 2 \cdot 13\text{ cm} = 26\text{ cm}$. Zgadza się co do centymetra!'
+```
+
+Możesz też najpierw odjąć od całego obwodu oba znane boki ($26 - 8 - 8 = 10\text{ cm}$), a potem podzielić wynik przez 2 ($10 : 2 = 5\text{ cm}$). Obie drogi prowadzą do tego samego wyniku!
+
+## Uwaga na sklejone figury
+
+Lena ułożyła obok siebie dwa jednakowe kwadratowe kafelki o boku 4 cm, stykając je jedną krawędzią. Powstał prostokąt. Jaki jest jego obwód?
+
+Obwód jednego kafelka to $4 \cdot 4 = 16\text{ cm}$. Bardzo kusi, żeby dodać $16 + 16 = 32\text{ cm}$ – ale to byłby **błąd**! Kiedy dwa kafelki stykają się bokiem, te dwie przylegające krawędzie chowają się **w środku** nowej figury i nie są już częścią zewnętrznego płotu.
+
+Nowy prostokąt ma boki: dłuższy $4 + 4 = 8\text{ cm}$ i krótszy $4\text{ cm}$. Jego obwód wynosi więc:
+
+$$2 \cdot (8\text{ cm} + 4\text{ cm}) = 2 \cdot 12\text{ cm} = 24\text{ cm}$$
+
+Dokładnie o dwa schowane boki ($2 \cdot 4 = 8\text{ cm}$) mniej niż suma obwodów osobnych kafelków!
+
+## Twoja kolej
+
+Ułóż podane figury od najmniejszego do największego obwodu. Uwaga – najpierw sprowadź wszystkie długości do centymetrów!
+
+```order
+title: Od najmniejszego do największego obwodu
+task: Ułóż wielokąty rosnąco według ich obwodów.
+items:
+  - 'Trójkąt o bokach 6 cm, 7 cm i 9 cm'
+  - 'Kwadrat o boku 60 mm'
+  - 'Prostokąt o bokach 1 dm i 4 cm'
+  - 'Kwadrat o boku 8 cm'
+  - 'Prostokąt o bokach 12 cm i 6 cm'
+```
+
+```reveal
+title: Zadanie 1 – ogródek z furtką
+prompt: Działka ma kształt prostokąta o wymiarach 15 m na 9 m. Dziadek chce ją ogrodzić siatką, ale zostawia przerwę szerokości 2 m na furtkę. Ile metrów siatki musi kupić?
+hint: Policz najpierw cały obwód prostokąta, a potem odejmij szerokość furtki – tam siatki nie zakładamy.
+answer: 'Cały obwód działki to $2 \cdot (15\text{ m} + 9\text{ m}) = 2 \cdot 24\text{ m} = 48\text{ m}$. Odejmujemy furtkę: $48\text{ m} - 2\text{ m} = 46\text{ m}$. Dziadek musi kupić **46 m** siatki.'
+```
+
+```reveal
+title: Zadanie 2 – trzy kafelki w rzędzie
+prompt: Filip ułożył w jednym rzędzie trzy jednakowe kwadraty o boku 5 cm, tak aby stykały się bokami. Jaki jest obwód otrzymanego długiego prostokąta?
+hint: Jakie wymiary ma nowy prostokąt? Policz jego długość i szerokość!
+answer: 'Dłuższy bok prostokąta składa się z trzech boków kwadratu: $3 \cdot 5\text{ cm} = 15\text{ cm}$. Krótszy bok ma nadal $5\text{ cm}$. Obwód wynosi $2 \cdot (15\text{ cm} + 5\text{ cm}) = 2 \cdot 20\text{ cm} = 40\text{ cm}$.'
+```
+
+```reveal
+title: Zadanie 3 – brakujący bok trójkąta
+prompt: Obwód trójkąta wynosi 2 dm. Jeden z boków ma 7 cm, a drugi 55 mm. Jaką długość ma trzeci bok tego trójkąta?
+hint: Zamień wszystkie trzy długości na milimetry, zanim zaczniesz odejmować.
+answer: 'Zamieniamy na milimetry: $2\text{ dm} = 20\text{ cm} = 200\text{ mm}$ oraz $7\text{ cm} = 70\text{ mm}$. Suma dwóch znanych boków: $70\text{ mm} + 55\text{ mm} = 125\text{ mm}$. Trzeci bok ma $200\text{ mm} - 125\text{ mm} = 75\text{ mm}$, czyli **7 cm 5 mm**.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Obwód wielokąta
+questions:
+  - question: Jaki jest obwód pięciokąta, którego każdy bok ma długość 7 cm?
+    options:
+      - text: '35 cm'
+        correct: true
+      - text: '28 cm'
+        feedback: Pięciokąt ma 5 boków, a 28 cm to obwód czworokąta.
+      - text: '12 cm'
+        feedback: Nie dodajemy liczby boków do długości boku, tylko mnożymy 5 przez 7 cm.
+      - text: '49 cm'
+    explanation: 'Pięciokąt ma 5 boków, więc $\text{Obw} = 5 \cdot 7\text{ cm} = 35\text{ cm}$.'
+  - question: Jaki jest obwód prostokąta o bokach 1 dm i 4 cm?
+    options:
+      - text: '28 cm'
+        correct: true
+      - text: '10 cm'
+        feedback: Nie można dodać 1 dm i 4 cm bez zamiany jednostek! $1\text{ dm} = 10\text{ cm}$.
+      - text: '14 cm'
+        feedback: To tylko połowa obwodu (jeden dłuższy i jeden krótszy bok).
+      - text: '40 cm'
+    explanation: 'Najpierw zamieniamy: $1\text{ dm} = 10\text{ cm}$. Obwód to $2 \cdot (10\text{ cm} + 4\text{ cm}) = 28\text{ cm}$.'
+  - question: Obwód kwadratu jest równy 48 cm. Ile wynosi długość jednego boku tego kwadratu?
+    options:
+      - text: '12 cm'
+        correct: true
+      - text: '24 cm'
+        feedback: Dzielimy przez 4 równe boki, nie przez 2.
+      - text: '16 cm'
+      - text: '192 cm'
+        feedback: Żeby wyznaczyć bok z obwodu, dzielimy przez 4, a nie mnożymy.
+  - question: Prostokąt ma obwód 30 cm, a jeden z jego boków ma 9 cm. Jaką długość ma sąsiedni bok?
+    options:
+      - text: '6 cm'
+        correct: true
+      - text: '21 cm'
+        feedback: Od 30 cm nie odejmujemy jednego boku, bo 30 cm to suma wszystkich czterech boków!
+      - text: '12 cm'
+        feedback: To suma dwóch krótszych boków. Podziel jeszcze wynik na 2.
+      - text: '15 cm'
+    explanation: 'Połowa obwodu wynosi $30 : 2 = 15\text{ cm}$. Drugi bok ma więc $15 - 9 = 6\text{ cm}$.'
+  - question: Z dwóch kwadratów o boku 6 cm ułożono obok siebie jeden prostokąt. Jaki jest obwód tego prostokąta?
+    options:
+      - text: '36 cm'
+        correct: true
+      - text: '48 cm'
+        feedback: Dwa stykające się boki schowały się wewnątrz prostokąta – nie należą już do jego obwodu.
+      - text: '24 cm'
+        feedback: To obwód tylko jednego kwadratu.
+      - text: '18 cm'
+    explanation: 'Nowy prostokąt ma boki 12 cm i 6 cm, więc jego obwód to $2 \cdot (12 + 6) = 36\text{ cm}$.'
+```
+
+## Podsumowanie
+
+- **Obwód wielokąta** to suma długości wszystkich jego boków – dokładnie długość drogi dookoła brzegu figury.
+- Obwód prostokąta o bokach $a$ i $b$ policzysz na trzy równoważne sposoby: $a + b + a + b$, $2 \cdot a + 2 \cdot b$ albo $2 \cdot (a + b)$. Obwód kwadratu o boku $a$ wynosi $4 \cdot a$.
+- Przed liczeniem obwodu zawsze **zamień wszystkie długości na tę samą jednostkę**.
+- Gdy znasz obwód prostokąta i jeden bok, podziel obwód przez 2 (dostaniesz sumę dwóch sąsiednich boków) i odejmij znany bok.
+- Kiedy łączysz figury bokami, krawędzie schowane w środku nie wchodzą w skład obwodu nowej figury.

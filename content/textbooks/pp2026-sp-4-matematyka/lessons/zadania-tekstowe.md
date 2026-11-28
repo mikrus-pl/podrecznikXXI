@@ -1,0 +1,186 @@
+---
+title: 'Zadanie tekstowe krok po kroku: rysunek, plan, sprawdzenie'
+requirements: ["kl4-6.6.1.a", "kl4-6.6.1.b", "kl4-6.6.1.c", "kl4-6.6.2.a"]
+minutes: 45
+status: szkic
+goals:
+  - przeanalizujesz treść zadania tekstowego, oddzielając dane potrzebne od zbędnych,
+  - narysujesz schemat pomocniczy i ułożysz czytelny plan rozwiązania krok po kroku,
+  - sprawdzisz sensowność wyniku przez szacowanie i zapiszesz pełną odpowiedź.
+keywords: [zadanie tekstowe, plan rozwiązania, rysunek pomocniczy, dane zbędne, sprawdzenie sensu]
+---
+
+## Jak nie zgubić się w długim zadaniu?
+
+Patrzysz na zadanie tekstowe z kilkoma zdaniami i liczbami, a pierwsza myśl brzmi: „Czy tu trzeba dodać, czy odjąć?”. Najgorsza strategia to wyłapywanie liczb na ślepo i próbowanie losowego działania.
+
+Dobry matematyk działa jak detektyw – spokojnie przechodzi przez **cztery stałe kroki**. Zobacz, jak ten plan działa na przykładzie szkolnego biegu charytatywnego!
+
+> **Treść zadania:** W sobotnim biegu charytatywnym na dystansie 2 km wystartowało **245** uczniów z klas I–III. Z klas IV–VI pobiegło o **68** uczniów więcej niż z klas I–III, a dorosłych było o **95** mniej niż uczniów z klas IV–VI. Ilu uczestników pobiegło łącznie w całym biegu?
+
+## Cztery kroki detektywa matematycznego
+
+```steps
+title: Rozwiązujemy zadanie o biegu krok po kroku
+steps:
+  - icon: 🔎
+    text: '**Krok 1 – Zrozum treść i wypisz dane.** Co wiemy? Klasy I–III: 245 osób; klasy IV–VI: o 68 więcej niż I–III; dorośli: o 95 mniej niż IV–VI. O co pytają? O **łączną liczbę wszystkich uczestników**. Uwaga: dystans **2 km** to dana zbędna – nie używamy jej w rachunkach!'
+  - icon: ✏️
+    text: '**Krok 2 – Narysuj prosty schemat paskowy.** Pasek klas I–III ma długość 245. Pasek klas IV–VI jest dłuższy o 68. Pasek dorosłych jest krótszy od paska IV–VI o 95. Z boku stawiamy dużą klamrę ze znakiem zapytania – szukamy sumy wszystkich trzech pasków!'
+  - icon: 📋
+    text: '**Krok 3 – Ułóż plan i policz po kolei.** (1) Liczba uczniów z klas IV–VI: $245 + 68 = 313$. (2) Liczba dorosłych: $313 - 95 = 218$. (3) Wszyscy uczestnicy razem: $245 + 313 + 218 = 776$.'
+  - icon: ✅
+    text: '**Krok 4 – Sprawdź sens i napisz odpowiedź.** Oszacowanie: $250 + 300 + 220 = 770$ – wynik **776** ma pełny sens! Zapisujemy pełną odpowiedź: „W biegu wystartowało łącznie 776 uczestników”.'
+done: Cztery kroki działają w każdym zadaniu!
+```
+
+```callout
+kind: zapamietaj
+title: Cztery kroki do każdego zadania tekstowego
+text: |
+  1. **Dane i pytanie** – przeczytaj uważnie, podkreśl pytanie i odłóż na bok dane zbędne.
+  2. **Rysunek** – narysuj paski, tabelkę albo oś liczbową, żeby *zobaczyć* zależności.
+  3. **Plan i obliczenia** – każdy krok podpisz krótkim zdaniem (co właśnie liczysz?), a dopiero potem zapisz działanie.
+  4. **Sprawdzenie i odpowiedź** – oszacuj, czy wynik ma sens, sprawdź jednostkę i napisz pełną odpowiedź na zadane pytanie.
+```
+
+## Pułapka 1: dane zbędne i brakujące
+
+W prawdziwym życiu informacje nie przychodzą wyczyszczone jak w prostym ćwiczeniu. Na bilecie kolejowym masz numer pociągu, peron, godzinę odjazdu, cenę i numer wagonu – a gdy liczysz resztę, potrzebujesz tylko ceny!
+
+```callout
+kind: uwaga
+title: Nie używaj każdej liczby z tekstu!
+text: 'Jeśli w zadaniu pojawia się „autobus linii 154 wyjechał o 8:00 z 42 pasażerami”, to **154** jest nazwą linii, a nie liczbą pasażerów! Zawsze pytaj: *czy ta liczba naprawdę jest potrzebna, żeby odpowiedzieć na pytanie?*'
+```
+
+Zdarza się też odwrotnie: w treści **brakuje** jakiejś ważnej informacji. Zanim zaczniesz liczyć, upewnij się, czy masz wszystkie elementy potrzebne do planu.
+
+## Pułapka 2: sprawdź, czy odpowiedź ma sens!
+
+Zawsze na koniec zatrzymaj się na pięć sekund i zapytaj: **czy mój wynik mógłby wydarzyć się naprawdę?**
+- Jeśli liczysz cenę zeszytu i wyszło **450 zł** – zatrzymaj się i sprawdź obliczenia!
+- Jeśli liczysz, ile dzieci zostało w autobusie, i wyszło więcej niż było na początku, choć więcej wysiadło niż wsiadło – coś poszło nie tak!
+- Jeśli zadanie pytało „o ile więcej?”, a w odpowiedzi podano sumę obu liczb – wróć do Kroku 1 i przeczytaj jeszcze raz ostatnie zdanie z pytaniem!
+
+```callout
+kind: wskazowka
+title: Podpisuj każdy krok planu
+text: 'Zamiast pisać w zeszycie gołe ciągi liczb, dopisz obok krótką etykietę, na przykład: *1. Uczniowie klas IV–VI: 245 + 68 = 313*. Dzięki temu nigdy nie pomylisz, co oznacza wynik pośredni, i łatwo znajdziesz odpowiedź na pytanie główne.'
+```
+
+## Twoja kolej
+
+```order
+title: Plan rozwiązania zadania tekstowego
+task: 'Zadanie: „Hania miała 120 zł. Kupiła książkę za 38 zł i grę o 15 zł droższą od książki. Ile pieniędzy jej zostało?”. Ułóż kroki planu we właściwej kolejności.'
+items:
+  - 'Oblicz cenę gry: 38 + 15 = 53 zł.'
+  - 'Oblicz łączny koszt obu zakupów: 38 + 53 = 91 zł.'
+  - 'Oblicz, ile pieniędzy zostało Hani: 120 − 91 = 29 zł.'
+  - 'Sprawdź sens (około 40 + 50 = 90 zł wydane ze 120 zł, zostaje ok. 30 zł) i zapisz odpowiedź.'
+```
+
+```reveal
+title: Zadanie 1 – autobus pełen danych
+prompt: 'Autobus linii 154 wyjechał o godzinie 8:00 z zajezdni z 42 pasażerami. Na pierwszym przystanku wysiadło 14 osób, a wsiadło 9. Na drugim przystanku wysiadło 11 osób, a wsiadło 16. Ilu pasażerów pojechało dalej? Wskaż w treści dane zbędne.'
+hint: 'Które liczby w tekście są tylko nazwą albo porą dnia, a nie liczbą osób?'
+answer: |
+  - **Dane zbędne:** numer linii (**154**) oraz godzina odjazdu (**8:00**).
+  - **Plan i obliczenia:**
+    1. Po pierwszym przystanku: $42 - 14 + 9 = 28 + 9 = 37$ pasażerów.
+    2. Po drugim przystanku: $37 - 11 + 16 = 26 + 16 = 42$ pasażerów.
+  - **Sprawdzenie sprytnym sposobem:** łącznie wysiadło $14 + 11 = 25$ osób, a wsiadło $9 + 16 = 25$ osób! Tyle samo wysiadło, co wsiadło, więc w autobusie nadal są **42 osoby**.
+  - **Odpowiedź:** Dalej pojechało 42 pasażerów.
+```
+
+```reveal
+title: Zadanie 2 – regał w bibliotece
+prompt: 'W szkolnej bibliotece na górnej półce stoi 86 książek. Na środkowej półce jest o 19 książek mniej niż na górnej, a na dolnej półce stoi dokładnie tyle książek, ile na górnej i środkowej razem. Ile książek stoi na wszystkich trzech półkach?'
+hint: 'Zrób trzy paski (górna, środkowa, dolna). Policz najpierw środkową, potem dolną, a na końcu dodaj wszystkie trzy.'
+answer: |
+  **Plan i obliczenia:**
+  1. Liczba książek na środkowej półce: $86 - 19 = 67$.
+  2. Liczba książek na dolnej półce (górna + środkowa): $86 + 67 = 153$.
+  3. Wszystkie książki razem: $86 + 67 + 153 = 153 + 153 = 306$.
+
+  **Sprawdzenie oszacowaniem:** górna ok. 90, środkowa ok. 70, dolna ok. 160; razem ok. $90 + 70 + 160 = 320$ (blisko 306 – ma sens!).
+  **Odpowiedź:** Na wszystkich trzech półkach stoi łącznie **306 książek**.
+```
+
+```reveal
+title: Zadanie 3 – czego brakuje w zadaniu?
+prompt: 'Przeczytaj treść: „Kacper kupił w księgarni książkę za 34 zł i komiks. Zapłacił banknotem 100 zł. Ile reszty otrzymał?”. (a) Wyjaśnij, dlaczego nie da się rozwiązać tego zadania. (b) Dopisz brakujące zdanie: „Komiks był o 8 zł tańszy od książki” i rozwiąż zadanie do końca.'
+hint: 'Sprawdź, co musisz wiedzieć, żeby policzyć łączną cenę zakupów.'
+answer: |
+  - **(a)** Brakuje informacji o **cenie komiksu** – bez niej nie znamy łącznej kwoty zakupów.
+  - **(b)** Z dopisaną informacją:
+    1. Cena komiksu: $34 - 8 = 26$ zł.
+    2. Łączna cena zakupów: $34 + 26 = 60$ zł.
+    3. Reszta ze 100 zł: $100 - 60 = 40$ zł.
+  - **Odpowiedź:** Kacper otrzymał **40 zł** reszty.
+```
+
+## Sprawdź się
+
+```quiz
+title: Zadania tekstowe krok po kroku
+questions:
+  - question: 'Treść zadania: „Bartek ma 12 lat i 154 cm wzrostu. Kupił 2 bilety do kina po 24 zł i popcorn za 18 zł. Ile zapłacił razem?”. Które liczby są danymi zbędnymi?'
+    options:
+      - text: '12 lat i 154 cm'
+        correct: true
+      - text: '24 zł i 18 zł'
+        feedback: 'To ceny biletów i popcornu – są niezbędne do policzenia rachunku.'
+      - text: '2 bilety i 12 lat'
+        feedback: 'Liczba biletów (2) jest potrzebna, bo Bartek kupił dwa bilety!'
+      - text: 'Wszystkie liczby są potrzebne.'
+    explanation: 'Wiek i wzrost Bartka nie mają żadnego wpływu na kwotę do zapłaty.'
+  - question: 'W sadzie rośnie 48 jabłoni, grusz jest o 14 mniej niż jabłoni, a śliw o 9 więcej niż grusz. Ile rośnie śliw?'
+    options:
+      - text: '43'
+        correct: true
+      - text: '57'
+        feedback: 'Uwaga! Śliw jest o 9 więcej niż GRUSZ, a nie niż jabłoni!'
+      - text: '34'
+        feedback: '34 to liczba grusz – brakuje jeszcze kroku ze śliwami.'
+      - text: '25'
+        feedback: 'Śliw jest o 9 WIĘCEJ niż grusz (34 + 9), nie mniej.'
+    explanation: 'Krok 1 – grusze: 48 − 14 = 34. Krok 2 – śliwy: 34 + 9 = 43.'
+  - question: 'Lena rozwiązywała zadanie: „W zbiorniku było 450 l wody. Zużyto 175 l, a potem dolano 90 l. Ile wody jest teraz w zbiorniku?”. Wyszło jej 715 l. Jak od razu rozpoznać, że popełniła błąd?'
+    options:
+      - text: 'Zużyto więcej wody niż dolano, więc w zbiorniku musi być mniej niż 450 l!'
+        correct: true
+      - text: 'Liczba 715 nie kończy się zerem.'
+        feedback: 'W wyniku może być piątka na końcu, bo 175 kończy się na 5 – tu problem polega na tym, że wynik jest za duży!'
+      - text: 'Wynik zawsze musi być mniejszy niż 200.'
+      - text: 'Nie da się tego ocenić bez dokładnego liczenia.'
+    explanation: 'Ubyło 175 l, a przybyło tylko 90 l, więc wody musi być mniej niż na początku (450 l). Dokładny wynik: 450 − 175 + 90 = 365 l.'
+  - question: 'Jaką pierwszą czynność warto zrobić po przeczytaniu trudnego zadania tekstowego?'
+    options:
+      - text: 'Wypisać potrzebne dane, podkreślić pytanie i narysować prosty schemat.'
+        correct: true
+      - text: 'Od razu dodać wszystkie liczby, które widać w tekście.'
+        feedback: 'W tekście mogą być dane zbędne albo odejmowanie!'
+      - text: 'Poszukać słowa „więcej” i natychmiast zapisać dodawanie.'
+        feedback: 'Pamiętaj o zdaniach-pułapkach: słowo „więcej” czasem prowadzi do odejmowania.'
+      - text: 'Zgadnąć wynik i dopiero potem dobrać działanie.'
+    explanation: 'Zrozumienie treści, oddzielenie danych i rysunek pomocniczy sprawiają, że plan rozwiązania układa się prawie sam.'
+  - question: 'W klasie IV a jest 24 uczniów, a w IV b o 3 uczniów mniej. Ile uczniów jest łącznie w obu klasach?'
+    options:
+      - text: '45'
+        correct: true
+      - text: '21'
+        feedback: '21 to liczba uczniów w klasie IV b, a pytanie dotyczy obu klas łącznie!'
+      - text: '51'
+        feedback: 'W IV b jest o 3 uczniów MNIEJ (24 − 3 = 21), nie więcej.'
+      - text: '48'
+    explanation: 'Krok 1 – klasa IV b: 24 − 3 = 21. Krok 2 – obie klasy razem: 24 + 21 = 45 uczniów.'
+```
+
+## Podsumowanie
+
+- Każde zadanie tekstowe rozwiązuj w czterech krokach: **dane i pytanie → rysunek → plan i obliczenia → sprawdzenie i odpowiedź**.
+- Uważaj na **dane zbędne** (nie każda liczba z treści trafia do rachunków) oraz sprawdzaj, czy nie brakuje żadnej informacji.
+- Podpisuj każdy krok planu krótkim zdaniem – łatwiej pilnować, co zostało już policzone.
+- Na końcu zawsze **sprawdź sens wyniku** (przez oszacowanie i zdrowy rozsądek) i upewnij się, że odpowiadasz dokładnie na zadane pytanie.

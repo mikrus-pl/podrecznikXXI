@@ -1,0 +1,174 @@
+---
+title: 'Centymetr kwadratowy i metr kwadratowy'
+requirements: ["kl4-6.2.4"]
+minutes: 45
+status: szkic
+goals:
+  - poznasz podstawowe jednostki pola (mm², cm², dm², m²) i dopasujesz je do przedmiotów z codziennego życia,
+  - zrozumiesz, dlaczego 1 m² to aż 10 000 cm², a 1 cm² to 100 mm²,
+  - przeliczysz proste jednostki pola w pamięci i na rysunku.
+keywords: [jednostki pola, centymetr kwadratowy, metr kwadratowy, decymetr kwadratowy, milimetr kwadratowy]
+---
+
+## Dlaczego „30 kratek” nie wystarczy?
+
+Lena chce kupić matę na biurko i dzwoni do taty, który jest w sklepie. Gdyby powiedziała: „Tato, moje biurko ma pole równe 200 płytek”, tata od razu zapytałby: „Ale jakich płytek? Małych kratek z zeszytu czy wielkich kafli podłogowych?”.
+
+Dlatego na całym świecie umówiono się na **wspólne kwadraty jednostkowe**. Ich boki mają znane już długości: $1\text{ mm}$, $1\text{ cm}$, $1\text{ dm}$ albo $1\text{ m}$. Mała dwójka w prawym górnym rogu (na przykład $\text{cm}^2$) przypomina, że mierzymy **kwadratem** – mamy dwa wymiary: długość i szerokość!
+
+## Poznaj cztery jednostki pola
+
+| jednostka | nazwa | jak wygląda ten kwadrat? | co w tym rozmiarze spotkasz na co dzień? |
+|---|---|---|---|
+| $1\text{ mm}^2$ | milimetr kwadratowy | kwadrat o boku $1\text{ mm}$ | łepek małej szpilki, ziarenko maku |
+| $1\text{ cm}^2$ | centymetr kwadratowy | kwadrat o boku $1\text{ cm}$ | paznokieć kciuka, mały guzik, klawisz na pilocie |
+| $1\text{ dm}^2$ | decymetr kwadratowy | kwadrat o boku $1\text{ dm} = 10\text{ cm}$ | podstawka pod kubek, otwarta dłoń |
+| $1\text{ m}^2$ | metr kwadratowy | kwadrat o boku $1\text{ m} = 100\text{ cm}$ | blat stołu, mały dywanik, miejsce dla $4$ stojących osób |
+
+```callout
+kind: ciekawostka
+title: Centymetr kwadratowy w Twoim zeszycie
+text: 'Jedna kratka w typowym zeszycie do matematyki ma bok równy pół centymetra ($0,5\text{ cm}$). Dlatego **jedna kratka to NIE jest $1\text{ cm}^2$**! Aby otrzymać kwadrat o boku $1\text{ cm}$, musisz połączyć **2 kratki w prawo i 2 kratki w dół**, czyli razem **4 kratki zeszytu = $1\text{ cm}^2$**.'
+```
+
+A czym mierzy się bardzo duże powierzchnie, na przykład pola uprawne, lasy albo całe miasta? Do tego służą jeszcze większe kwadraty:
+
+- **ar** ($1\text{ a}$) – kwadrat o boku $10\text{ m}$ (wielkość niedużego ogródka),
+- **hektar** ($1\text{ ha}$) – kwadrat o boku $100\text{ m}$ (trochę więcej niż pełnowymiarowe boisko piłkarskie),
+- **kilometr kwadratowy** ($1\text{ km}^2$) – kwadrat o boku $1\text{ km}$ (powierzchnia dzielnic, jezior i krajów).
+
+## Wielka zagadka: ile cm² mieści się w 1 m²?
+
+Tu kryje się najczęstsza pułapka w całej geometrii! Wiele osób myśli: „Skoro $1\text{ m} = 100\text{ cm}$, to pewnie $1\text{ m}^2 = 100\text{ cm}^2$”. Sprawdźmy na wyobraźni, czy to prawda!
+
+```steps
+title: Wypełniamy kwadrat 1 m × 1 m centymetrami kwadratowymi
+steps:
+  - icon: 📏
+    text: 'Narysuj na podłodze duży kwadrat o boku $1\text{ m}$, czyli $100\text{ cm}$ szerokości i $100\text{ cm}$ wysokości.'
+  - icon: ➡️
+    text: 'Wzdłuż dolnej krawędzi ułóż pierwszy pasek małych kwadracików $1\text{ cm}^2$. Zmieści się ich dokładnie **$100$**.'
+  - icon: ⬆️
+    text: 'Ile takich pasków ułożysz jeden nad drugim aż do górnej krawędzi? Skoro wysokość też wynosi $100\text{ cm}$, zmieści się **$100$ pasków**!'
+  - icon: 🧮
+    text: 'Liczymy wszystkie kwadraciki: $100$ pasków po $100$ kwadracików daje $100 \cdot 100 = 10\,000$.'
+  - title: Odkrycie
+    text: 'W jednym metrze kwadratowym mieści się aż **$10\,000$ centymetrów kwadratowych**! Zapisujemy: $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+done: Teraz to widzę!
+```
+
+```callout
+kind: uwaga
+title: Nie daj się nabrać na setkę!
+text: 'Przy jednostkach **długości** zamiana metrów na centymetry mnoży przez $100$, bo idziemy tylko w jednym kierunku. Przy jednostkach **pola** zamieniamy oba wymiary (długość i szerokość), więc mnożymy przez $100 \cdot 100 = 10\,000$!'
+```
+
+Dokładnie ta sama zasada działa dla pozostałych sąsiednich jednostek pola:
+
+- $1\text{ cm} = 10\text{ mm}$, więc w kwadracie $1\text{ cm} \times 1\text{ cm}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ mm}^2$:
+  $$1\text{ cm}^2 = 100\text{ mm}^2$$
+- $1\text{ dm} = 10\text{ cm}$, więc w kwadracie $1\text{ dm} \times 1\text{ dm}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ cm}^2$:
+  $$1\text{ dm}^2 = 100\text{ cm}^2$$
+- $1\text{ m} = 10\text{ dm}$, więc w kwadracie $1\text{ m} \times 1\text{ m}$ mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ dm}^2$:
+  $$1\text{ m}^2 = 100\text{ dm}^2$$
+- $1\text{ m} = 100\text{ cm}$, więc:
+  $$1\text{ m}^2 = 10\,000\text{ cm}^2$$
+
+```callout
+kind: zapamietaj
+title: Skok między sąsiednimi jednostkami pola
+text: 'Każdy krok w dół na schodkach $\text{m}^2 \rightarrow \text{dm}^2 \rightarrow \text{cm}^2 \rightarrow \text{mm}^2$ mnoży liczbę przez **$100$** (dwa zera!). Dwa kroki naraz ($\text{m}^2 \rightarrow \text{cm}^2$) mnożą przez $100 \cdot 100 = \mathbf{10\,000}$ (cztery zera!).'
+```
+
+## Dobierz jednostkę i porównaj
+
+```match
+title: Jaka jednostka pola pasuje najlepiej?
+pairs:
+  - { left: 'powierzchnia podłogi w klasie', right: 'm²' }
+  - { left: 'pole znaczka pocztowego', right: 'cm²' }
+  - { left: 'pole okładki zeszytu', right: 'dm² (lub cm²)' }
+  - { left: 'powierzchnia kropeczki z długopisu', right: 'mm²' }
+  - { left: 'powierzchnia całej Polski', right: 'km²' }
+```
+
+```order
+title: Od najmniejszego pola do największego
+task: Ułóż podane pola od najmniejszego do największego. W razie potrzeby zamień jednostki na centymetry kwadratowe!
+items:
+  - '$50\text{ mm}^2$'
+  - '$1\text{ cm}^2$'
+  - '$85\text{ cm}^2$'
+  - '$1\text{ dm}^2$'
+  - '$1\text{ m}^2$'
+```
+
+## Poćwicz przeliczanie
+
+```reveal
+title: Zadanie 1 – zamiana jednostek
+prompt: 'Zamień na wskazane jednostki: a) $4\text{ cm}^2$ na $\text{mm}^2$, b) $3\text{ m}^2$ na $\text{cm}^2$, c) $500\text{ cm}^2$ na $\text{dm}^2$, d) $20\,000\text{ cm}^2$ na $\text{m}^2$.'
+hint: 'Pamiętaj: $1\text{ cm}^2 = 100\text{ mm}^2$, $1\text{ dm}^2 = 100\text{ cm}^2$ oraz $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+answer: |
+  a) $4\text{ cm}^2 = 4 \cdot 100 = \mathbf{400\text{ mm}^2}$  
+  b) $3\text{ m}^2 = 3 \cdot 10\,000 = \mathbf{30\,000\text{ cm}^2}$  
+  c) $500\text{ cm}^2 = 500 : 100 = \mathbf{5\text{ dm}^2}$  
+  d) $20\,000\text{ cm}^2 = 20\,000 : 10\,000 = \mathbf{2\text{ m}^2}$
+```
+
+```reveal
+title: Zadanie 2 – rysunek w zeszycie w kratkę
+prompt: 'Filip narysował w zeszycie prostokąt złożony z 36 kratek. Ile centymetrów kwadratowych wynosi pole tego prostokąta?'
+hint: Przypomnij sobie, ile kratek w zeszycie składa się na jeden centymetr kwadratowy ($1\text{ cm}^2$).
+answer: 'Jeden centymetr kwadratowy to $4$ kratki w zeszycie ($2$ kratki na $2$ kratki). Dzielimy liczbę kratek przez $4$: $36 : 4 = \mathbf{9\text{ cm}^2}$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź jednostki pola
+questions:
+  - question: 'Ile wynosi pole kwadratu o boku $1\text{ cm}$?'
+    options:
+      - text: '$1\text{ cm}^2$'
+        correct: true
+      - text: '$4\text{ cm}^2$'
+        feedback: '$4\text{ cm}$ to obwód tego kwadratu, a nie jego pole!'
+      - text: '$1\text{ cm}$'
+        feedback: Centymetr to jednostka długości, a pole mierzymy w centymetrach kwadratowych.
+      - text: '$10\text{ cm}^2$'
+  - question: 'Ile centymetrów kwadratowych mieści się w $1\text{ m}^2$?'
+    options:
+      - text: '$10\,000\text{ cm}^2$'
+        correct: true
+      - text: '$100\text{ cm}^2$'
+        feedback: 'Uwaga! $100\text{ cm}^2$ to zaledwie jeden pasek wzdłuż dolnego boku – czyli $1\text{ dm}^2$. W metrze kwadratowym mieści się $100$ takich pasków!'
+      - text: '$1000\text{ cm}^2$'
+      - text: '$400\text{ cm}^2$'
+    explanation: 'Kwadrat $1\text{ m} \times 1\text{ m}$ ma $100\text{ cm}$ szerokości i $100\text{ cm}$ wysokości, więc mieści $100 \cdot 100 = 10\,000$ kwadratów $1\text{ cm}^2$.'
+  - question: Które z podanych pól jest równe $7\text{ dm}^2$?
+    options:
+      - text: '$700\text{ cm}^2$'
+        correct: true
+      - text: '$70\text{ cm}^2$'
+        feedback: '$1\text{ dm}^2 = 100\text{ cm}^2$, więc mnożymy przez $100$, a nie przez $10$.'
+      - text: '$7000\text{ cm}^2$'
+      - text: '$700\text{ m}^2$'
+  - question: 'Które oszacowanie pola podłogi w typowym pokoju ucznia ma sens?'
+    options:
+      - text: '$12\text{ m}^2$'
+        correct: true
+      - text: '$12\text{ cm}^2$'
+        feedback: '$12\text{ cm}^2$ to wielkość małej naklejki, a nie pokoju!'
+      - text: '$12\text{ km}^2$'
+        feedback: '$12\text{ km}^2$ to powierzchnia małego miasteczka!'
+      - text: '$12\text{ dm}^2$'
+        feedback: '$12\text{ dm}^2$ to mniej więcej dwie kartki z bloku.'
+```
+
+## Podsumowanie
+
+- **Centymetr kwadratowy ($1\text{ cm}^2$)** to pole kwadratu o boku $1\text{ cm}$ (w zeszycie to $4$ kratki), a **metr kwadratowy ($1\text{ m}^2$)** to pole kwadratu o boku $1\text{ m}$.
+- Przy zamianie jednostek pola mnożymy oba wymiary, dlatego:
+  $1\text{ cm}^2 = 100\text{ mm}^2$, $1\text{ dm}^2 = 100\text{ cm}^2$, $1\text{ m}^2 = 100\text{ dm}^2$ oraz **$1\text{ m}^2 = 10\,000\text{ cm}^2$**.
+- Dobieraj jednostkę do rozmiaru obiektu: małe elementy mierzymy w $\text{mm}^2$ i $\text{cm}^2$, pokoje i działki w $\text{m}^2$, a miasta i kraje w $\text{km}^2$.

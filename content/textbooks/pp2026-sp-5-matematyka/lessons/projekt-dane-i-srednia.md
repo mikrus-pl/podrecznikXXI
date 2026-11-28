@@ -1,0 +1,158 @@
+---
+title: 'Projekt: badanie danych środowiskowych i średnia'
+kind: projekt
+requirements: ["kl4-6.p1.1", "kl4-6.5.2", "kl4-6.5.3", "kl4-6.1.38"]
+minutes: 90
+status: szkic
+goals:
+  - zaplanujesz i przeprowadzisz tygodniowe badanie prawdziwych danych środowiskowych (zużycia wody lub energii elektrycznej),
+  - uporządkujesz zebrane wyniki w czytelnej tabeli, obliczysz średnie arytmetyczne (korzystając mądrze z kalkulatora i szacowania),
+  - wyciągniesz konkretne wnioski i policzysz realne oszczędności dla środowiska oraz domowego budżetu.
+keywords: [projekt, badanie statystyczne, średnia arytmetyczna, oszczędzanie wody, oszczędzanie energii, kalkulator, dane środowiskowe]
+---
+
+## Ile wody i prądu da się oszczędzić w jeden tydzień?
+
+Na lekcji przyrody klasa Vb rozmawiała o tym, że w Polsce zasoby słodkiej wody są jednymi z najmniejszych w Europie. Staś, Pola, Nina i Filip postanowili nie poprzestać na hasłach – zamienili się w prawdziwych badaczy danych!
+
+Ich pytanie badawcze brzmiało prosto: **ile litrów wody (albo kilowatogodzin prądu) zużywa średnio dziennie nasze gospodarstwo domowe – i jak bardzo spadnie ten wynik, jeśli przez tydzień wprowadzimy trzy proste nawyki EKO?**
+
+Teraz Wasza kolej! Możecie zrealizować ten projekt indywidualnie w domu (z pomocą dorosłych przy odczycie wodomierza lub licznika prądu) albo w grupie w szkole (np. mierząc zużycie wody w łazienkach, ważąc papier w klasowej makulaturze albo badając, jak uczniowie docierają do szkoły).
+
+## Pięć etapów projektu badawczego
+
+```steps
+title: Jak przeprowadzić rzetelne badanie środowiskowe?
+steps:
+  - icon: ❓
+    title: 'Etap 1: Wybierz temat i postaw pytanie badawcze'
+    text: 'Zdecydujcie, co badacie: (A) dzienne zużycie wody w domu w litrach, (B) dzienne zużycie prądu w $\text{kWh}$, albo (C) szkolne badanie – np. ile minut dziennie w klasie świeci się światło bez potrzeby lub jak uczniowie dojeżdżają do szkoły.'
+  - icon: 📋
+    title: 'Etap 2: Zbieraj dane regularnie przez 7 dni'
+    text: 'Odczytujcie licznik codziennie o tej samej porze (np. o $20{:}00$) i zapisujcie różnicę z ostatniej doby. Jeśli sprawdzacie efekt nawyków EKO, porównajcie **Tydzień 1 (zwykły)** z **Tygodniem 2 (oszczędny)** – na przykład z zakręcaniem kranu przy myciu zębów i prysznicem krótszym o 2 minuty.'
+  - icon: 📊
+    title: 'Etap 3: Uporządkuj dane w tabeli i na wykresie'
+    text: 'Zestawcie liczby dzień po dniu w przejrzystej tabeli. Narysujcie wykres słupkowy lub liniowy – na rysunku od razu widać dni „rekordowe” (np. sobotnie pranie i sprzątanie!).'
+  - icon: 🧮
+    title: 'Etap 4: Policz sumę i średnią (z kalkulatorem i szacowaniem!)'
+    text: 'Przy rzeczywistych, kilkucyfrowych danych śmiało użyjcie **kalkulatora** albo arkusza kalkulacyjnego. Najpierw jednak **oszacujcie średnią w pamięci**, żeby natychmiast wyłapać ewentualną literówkę!'
+  - icon: 🌍
+    title: 'Etap 5: Przedstaw wnioski i konkretny plan działania'
+    text: 'Policzcie różnicę średnich, przeliczcie ją na cały rok (52 tygodnie) i na złotówki. Przygotujcie plakat albo krótką prezentację z trzema radami, które naprawdę działają!'
+done: Mamy plan – możemy zaczynać badanie!
+```
+
+```callout
+kind: wskazowka
+title: Jak mądrze używać kalkulatora przy prawdziwych danych?
+text: 'Kalkulator świetnie oszczędza czas, gdy dodajesz siedem rzeczywistych odczytów z licznika (np. $482,6 + 451,3 + \dots$) albo mnożysz przez $52$ tygodnie i cenę wody. **Złota zasada badacza:** zawsze oszacuj wynik przed wciśnięciem `=`. Jeśli Twoje dzienne wyniki leżą między $370\text{ l}$ a $510\text{ l}$, to średnia MUSI wypaść gdzieś w okolicach $420\text{–}450\text{ l}$. Jeśli na ekranie wyskoczy $2940$, od razu wiesz, że zapomniano podzielić sumę przez $7$!'
+```
+
+## Przykładowe wyniki grupy Stasia (czteroosobowa rodzina)
+
+Zobacz tabelę, którą przygotował Staś z rodzicami. W **Tygodniu 1** rodzina korzystała z wody tak jak zawsze. W **Tygodniu 2 (EKO)** wprowadziła tylko trzy proste zasady: zakręcanie kranu podczas szczotkowania zębów, prysznic krótszy o 2 minuty oraz uruchamianie pralki i zmywarki wyłącznie wtedy, gdy są pełne.
+
+| Dzień tygodnia | Tydzień 1 – zwykły (litry) | Tydzień 2 – EKO (litry) | Oszczędność (litry) |
+|---|---|---|---|
+| Poniedziałek | $480$ | $390$ | $90$ |
+| Wtorek | $450$ | $370$ | $80$ |
+| Środa | $510$ | $410$ | $100$ |
+| Czwartek | $460$ | $380$ | $80$ |
+| Piątek | $490$ | $400$ | $90$ |
+| Sobota (pranie, sprzątanie) | $620$ | $510$ | $110$ |
+| Niedziela | $560$ | $480$ | $80$ |
+| **Razem w tygodniu** | **$3570\text{ l}$** | **$2940\text{ l}$** | **$630\text{ l}$** |
+| **Średnia dzienna (rodzina)** | **$510\text{ l}$** | **$420\text{ l}$** | **$90\text{ l}$** |
+| **Średnia dzienna na 1 osobę** | **$127,5\text{ l}$** | **$105\text{ l}$** | **$22,5\text{ l}$** |
+
+Sprawdź, co od razu widać z uporządkowanej tabeli:
+1. Najwięcej wody rodzina zużywa w **soboty** (dzień prania i porządków) oraz w **niedziele** (wspólne gotowanie i kąpiele).
+2. Trzy drobne zmiany bez żadnej straty wygody obniżyły średnie dzienne zużycie rodziny aż o **$90\text{ litrów}$** (czyli o $22,5\text{ l}$ na osobę – to ponad dwa pełne wiadra wody dziennie na każdego domownika!).
+
+```callout
+kind: uwaga
+title: Dbaj o rzetelność porównania!
+text: 'Jeśli porównujesz dwa tygodnie, dopilnuj, aby warunki były podobne. Gdyby w jednym tygodniu rodzina wyjechała na trzydniową wycieczkę, a w drugim była cały czas w domu, spadek zużycia wynikałby z wyjazdu, a nie z nawyków EKO! Takie wyjątkowe dni zawsze opisuj w notatce pod tabelą.'
+```
+
+## Modelowe obliczenia projektowe – sprawdź swoją biegłość
+
+Przećwicz na danych z projektu Stasia, Poli i Filipa obliczenia, które potem wykonasz dla własnych pomiarów (przy wielocyfrowych liczbach możesz użyć kalkulatora i sprawdzić szacunkiem!).
+
+```reveal
+title: Zadanie projektowe 1 – roczna oszczędność w litrach, m³ i złotówkach
+prompt: 'Rodzina Stasia zaoszczędziła $630\text{ litrów}$ wody w jeden tydzień. Przyjmijmy, że utrzyma te nawyki przez cały rok ($52$ tygodnie), a cena $1\text{ m}^3$ wody wraz ze ściekami wynosi $14,50\text{ zł}$. (a) Ile litrów i ile metrów sześciennych wody zaoszczędzi rodzina w ciągu roku? (b) Ile złotych zostanie w domowym budżecie po roku?'
+hint: '(a) Pomnóż $52 \cdot 630$, a potem podziel wynik przez $1000$, bo $1\text{ m}^3 = 1000\text{ l}$. (b) Pomnóż liczbę metrów sześciennych przez $14,50\text{ zł}$ (użyj kalkulatora i sprawdź szacunkiem: ok. $33 \cdot 15$).'
+answer: '(a) Roczna oszczędność wody: $52 \cdot 630\text{ l} = \mathbf{32\,760\text{ litrów}}$. Zamieniamy na metry sześcienne: $32\,760 : 1000 = \mathbf{32,76\text{ m}^3}$ (to ponad $160$ pełnych wanien wody!). (b) Oszczędność finansowa: $32,76 \cdot 14,50\text{ zł} = \mathbf{475,02\text{ zł}}$. *Sprawdzenie szacunkiem:* $33 \cdot 15 = 495\text{ zł}$ – wynik $475,02\text{ zł}$ ma idealny rząd wielkości!'
+```
+
+```reveal
+title: Zadanie projektowe 2 – detektyw kapiącego kranu
+prompt: 'Pola zauważyła w szkolnej łazience niedokręcony, kapiący kran. Podstawiła pod niego miarkę i zmierzyła, że przez $15\text{ minut}$ nakapało dokładnie $250\text{ ml}$ wody. Ile litrów wody zmarnuje się z tego jednego kranu w ciągu: (a) $1$ godziny, (b) $1$ doby ($24\text{ godzin}$), (c) $30$-dniowego miesiąca?'
+hint: 'W jednej godzinie mieszczą się cztery kwadranse ($4 \cdot 15\text{ min}$), a $1000\text{ ml} = 1\text{ l}$.'
+answer: '(a) W ciągu $1$ godziny: $4 \cdot 250\text{ ml} = 1000\text{ ml} = \mathbf{1\text{ litr}}$. (b) W ciągu $1$ doby: $24 \cdot 1\text{ l} = \mathbf{24\text{ litry}}$. (c) W ciągu $30$ dni: $30 \cdot 24\text{ l} = \mathbf{720\text{ litrów}}$ (prawie trzy czwarte metra sześciennego czystej wody pitnej z jednego niedokręconego kranu!). Warto natychmiast zgłosić cieknący kran konserwatorowi!'
+```
+
+```reveal
+title: Zadanie projektowe 3 – wariant energetyczny (prąd w kWh)
+prompt: 'Grupa Filipa zbadała dzienne zużycie energii elektrycznej w mieszkaniu przez pięć dni roboczych (w kilowatogodzinach, $\text{kWh}$): Pon $7,4$, Wt $6,8$, Śr $8,2$, Czw $7,1$, Pt $8,0$. Oblicz: (a) średnie dzienne zużycie prądu, (b) średni dzienny koszt energii, jeśli $1\text{ kWh}$ kosztuje $1,10\text{ zł}$.'
+hint: 'Dodaj pięć pomiarów (zauważ wygodną parę $6,8 + 8,2 = 15$!), podziel sumę przez $5$, a potem pomnóż wynik przez $1,10\text{ zł}$.'
+answer: '(a) Suma zużycia z $5$ dni: $(6,8 + 8,2) + (7,4 + 7,1) + 8,0 = 15,0 + 14,5 + 8,0 = 37,5\text{ kWh}$. Średnie dzienne zużycie: $37,5 : 5 = \mathbf{7,5\text{ kWh}}$. (b) Średni dzienny koszt: $7,5 \cdot 1,10\text{ zł} = 7,50 + 0,75 = \mathbf{8,25\text{ zł}}$.'
+```
+
+## Sprawdź się przed prezentacją projektu
+
+```quiz
+title: Kontrola badacza danych
+questions:
+  - question: 'Przez 7 dni rodzina zużyła łącznie $2800\text{ litrów}$ wody. Ile wyniosło średnie dzienne zużycie?'
+    options:
+      - text: '$400\text{ litrów}$'
+        correct: true
+      - text: '$280\text{ litrów}$'
+        feedback: 'Tydzień ma $7$ dni, a nie $10$ – podziel $2800$ przez $7$!'
+      - text: '$700\text{ litrów}$'
+        feedback: 'Sprawdź mnożenie: $7 \cdot 700 = 4900$, za dużo!'
+      - text: '$40\text{ litrów}$'
+        feedback: '$40 \cdot 7 = 280$, zabrakło jednego zera!'
+    explanation: '$2800 : 7 = 400\text{ litrów}$ dziennie.'
+  - question: 'Wyłączanie listwy zasilającej na noc oszczędza w pokoju $0,4\text{ kWh}$ energii dziennie. Ile $\text{kWh}$ zaoszczędzisz przez $30$ dni?'
+    options:
+      - text: '$12\text{ kWh}$'
+        correct: true
+      - text: '$1,2\text{ kWh}$'
+        feedback: '$30 \cdot 0,4 = 3 \cdot 4 = 12\text{ kWh}$, nie $1,2\text{ kWh}$!'
+      - text: '$120\text{ kWh}$'
+        feedback: 'Pamiętaj o jednym miejscu po przecinku: $30 \cdot 4 = 120$, więc $30 \cdot 0,4 = 12$.'
+      - text: '$7,5\text{ kWh}$'
+        feedback: 'Pomnóż $30$ przez $0,4$ (cztery dziesiąte z $30$).'
+    explanation: '$30 \cdot 0,4 = 12\text{ kWh}$.'
+  - question: 'Chcesz policzyć na kalkulatorze średnią z czterech dni: $142,8\text{ l}$, $151,2\text{ l}$, $139,6\text{ l}$ i $146,4\text{ l}$. Na ekranie kalkulatora pojawił się wynik $580$. Co najprawdopodobniej się stało?'
+    options:
+      - text: 'Dodano liczby, ale zapomniano podzielić sumę przez 4.'
+        correct: true
+      - text: 'To poprawna średnia arytmetyczna.'
+        feedback: 'Średnia nie może być większa od największej z liczb ($151,2$)! Szacowanie od razu ujawnia błąd.'
+      - text: 'Podzielono przez 4 dwa razy.'
+        feedback: 'Wtedy wynik byłby znacznie mniejszy od $140$, a nie czterokrotnie większy.'
+      - text: 'Kalkulator zaokrąglił wynik do pełnych dziesiątek.'
+        feedback: '$580$ to dokładna suma czterech pomiarów – trzeba ją jeszcze podzielić przez $4$ ($580 : 4 = 145\text{ l}$).'
+    explanation: 'Średnia musi leżeć między $139,6$ a $151,2$. Wynik $580$ to suma wszystkich czterech dni; po podzieleniu przez $4$ otrzymujemy $145\text{ l}$.'
+  - question: 'Co powinno znaleźć się w dobrym raporcie lub plakacie z projektu badawczego? Zaznacz WSZYSTKIE właściwe elementy.'
+    multiple: true
+    options:
+      - text: 'Jasne pytanie badawcze i opis, jak zbierano dane.'
+        correct: true
+      - text: 'Uporządkowana tabela lub wykres z prawdziwymi pomiarami i jednostkami.'
+        correct: true
+      - text: 'Obliczone sumy, średnie arytmetyczne oraz konkretne wnioski i rekomendacje.'
+        correct: true
+      - text: 'Wymyślone liczby bez przeprowadzania żadnych pomiarów.'
+        feedback: 'Wartość projektu polega na prawdziwych danych i rzetelnych wnioskach!'
+```
+
+## Podsumowanie
+
+- Badanie statystyczne składa się z pięciu kroków: **pytanie badawcze → systematyczne zbieranie danych → tabela i wykres → obliczenia (suma i średnia) → wnioski**.
+- Przy pracy z rzeczywistymi danymi **kalkulator** przyspiesza rachunki, ale zawsze warto **oszacować wynik**, aby mieć pewność, że nie wkradła się pomyłka.
+- Przeliczenie drobnej codziennej oszczędności na **tydzień, rok i złotówki** pokazuje prawdziwą skalę naszych nawyków – dla przyrody i dla domowego portfela!

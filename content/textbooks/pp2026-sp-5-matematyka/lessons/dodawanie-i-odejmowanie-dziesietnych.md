@@ -1,0 +1,220 @@
+---
+title: 'Dodawanie i odejmowanie ułamków dziesiętnych'
+requirements: ["kl4-6.1.28.a", "kl4-6.1.30"]
+minutes: 45
+status: szkic
+goals:
+  - sprawnie dodasz i odejmiesz ułamki dziesiętne (również z częściami tysięcznymi) w pamięci i sposobem pisemnym,
+  - poprawnie odejmiesz ułamek dziesiętny od liczby naturalnej, pożyczając przez kilka zer,
+  - wykorzystasz sprytne grupowanie składników i zaokrąglanie do całości w rachunkach pamięciowych,
+  - rozwiążesz zadania z porównywaniem różnicowym („o ile więcej”, „o ile mniej”).
+keywords: [dodawanie ułamków dziesiętnych, odejmowanie ułamków dziesiętnych, przecinek pod przecinkiem, pożyczanie przez zera, porównywanie różnicowe]
+---
+
+## Dwa plecaki przed górską wycieczką
+
+Nina i Filip pakują się na sobotni rajd po Beskidach. Przed wyjściem stawiają plecaki na dokładnej wadze bagażowej. Plecak Niny waży **$4,35\text{ kg}$**, a plecak Filipa **$3,875\text{ kg}$**.
+
+Od razu pojawiają się dwa konkretne pytania:
+1. Ile kilogramów ważą **oba plecaki razem**?
+2. **O ile kilogramów cięższy** jest plecak Niny od plecaka Filipa?
+
+W obu pytaniach liczby mają różną liczbę cyfr po przecinku – jedna kończy się na setnych, a druga na tysięcznych. Zobaczmy, jak policzyć to bez najmniejszego błędu!
+
+## Dlaczego „przecinek pod przecinkiem” nigdy nie zawodzi?
+
+Gdy dodajemy lub odejmujemy liczby, wolno nam łączyć tylko **takie same rzędy**: jedności z jednościami, dziesiąte z dziesiątymi, setne z setnymi i tysięczne z tysięcznymi.
+
+Gdyby ktoś wyrównał liczby $4,35$ i $3,875$ do prawej krawędzi, dodałby $5$ setnych ($50\text{ g}$) do $5$ tysięcznych ($5\text{ g}$) i wyszłaby kompletna bzdura. Ustawienie **przecinka pod przecinkiem** automatycznie pilnuje, by każda cyfra trafiła do swojej kolumny!
+
+```steps
+title: 'Dodawanie z częściami tysięcznymi: 4,35 + 3,875'
+steps:
+  - icon: 📍
+    text: 'Zapisz liczby w słupku tak, aby **przecinek stał dokładnie pod przecinkiem**.'
+  - icon: 0️⃣
+    text: 'Dopisz zero pomocnicze na końcu liczby $4,35$, czyli zapisz ją jako **$4,350$**. Teraz obie liczby mają trzy cyfry po przecinku.'
+  - icon: ➕
+    text: 'Dodawaj od prawej kolumny (od tysięcznych): $0 + 5 = \mathbf{5}$ tysięcznych.'
+  - icon: ⬆️
+    text: 'Dodaj setne: $5 + 7 = 12$ (wpisz **2** i przenieś **1** do dziesiątych). Dodaj dziesiąte: $1 + 3 + 8 = 12$ (wpisz **2** i przenieś **1** do jedności).'
+  - icon: ✅
+    text: 'Dodaj jedności: $1 + 4 + 3 = \mathbf{8}$. Postaw przecinek dokładnie pod przecinkami! Oba plecaki ważą razem **$8,225\text{ kg}$**.'
+done: Rozumiem!
+```
+
+Sprawdź ten słupek w tabeli kolumn:
+
+| działanie | jedności | , | dziesiąte | setne | tysięczne |
+|---|---|---|---|---|---|
+| przeniesienie | *(+1)* | | *(+1)* | | |
+| pierwsza liczba | 4 | , | 3 | 5 | **0** |
+| druga liczba (+) | 3 | , | 8 | 7 | 5 |
+| **wynik** | **8** | **,** | **2** | **2** | **5** |
+
+Szybki test zdrowego rozsądku: $4,35$ to trochę ponad $4$, a $3,875$ to prawie $4$, więc suma musi wyjść trochę powyżej $8$. Wynik $8,225\text{ kg}$ wygląda idealnie!
+
+## Odejmowanie z pożyczaniem przez kilka zer
+
+Teraz policzmy różnicę mas plecaków Niny i Filipa: **$4,35 - 3,875$**. Dopisujemy zero ($4,350 - 3,875$) i pożyczamy z kolejnych kolumn od prawej:
+
+| działanie | jedności | , | dziesiąte | setne | tysięczne |
+|---|---|---|---|---|---|
+| po pożyczeniu | *3* | | *12* | *14* | *10* |
+| pierwsza liczba | 4 | , | 3 | 5 | **0** |
+| druga liczba (−) | 3 | , | 8 | 7 | 5 |
+| **wynik** | **0** | **,** | **4** | **7** | **5** |
+
+Sprawdźmy dodawaniem: $3,875 + 0,475 = 4,350$. Zgadza się co do grama! Plecak Niny jest cięższy o **$0,475\text{ kg}$** (czyli o $475\text{ g}$).
+
+A co wtedy, gdy odejmujesz ułamek z częściami tysięcznymi od **liczby naturalnej**, na przykład **$6 - 2,345$**? Tu trzeba pożyczyć aż przez **trzy zera**!
+
+```steps
+title: 'Pożyczanie przez trzy zera: 6 − 2,345'
+steps:
+  - icon: 0️⃣
+    text: 'W liczbie naturalnej niewidzialny przecinek stoi za cyfrą jedności. Dopisz trzy zera: **$6 = 6,000$**.'
+  - icon: 🔄
+    text: 'Z $6$ jedności zabieramy $1$ całość (zostaje **$5$** jedności) i rozmieniamy ją kolejno w dół: daje nam **$9$ dziesiątych**, **$9$ setnych** i **$10$ tysięcznych**! Sprawdź: $0,9 + 0,09 + 0,010 = 1,000$ – nic nie zginęło!'
+  - icon: ➖
+    text: 'Teraz każdą kolumnę odejmujesz bez wysiłku od prawej: $10 - 5 = \mathbf{5}$, $9 - 4 = \mathbf{5}$, $9 - 3 = \mathbf{6}$, $5 - 2 = \mathbf{3}$.'
+  - icon: ✔️
+    text: 'Wynik: **$3,655$**. Natychmiastowe sprawdzenie dodawaniem: $3,655 + 2,345 = 6,000$. Bezbłędnie!'
+done: Zapamiętam!
+```
+
+```callout
+kind: zapamietaj
+title: Złota reguła rozmieniania jedynki przez zera
+text: 'Gdy pożyczasz $1$ całość przez szereg zer ($6,000$), ostatnie zero zamienia się w **$10$**, a wszystkie zera po drodze zamieniają się w **$9$**! Bo $1 = 0,99 + 0,01$ (dla setnych) albo $1 = 0,999 + 0,001$ (dla tysięcznych).'
+```
+
+## Sprytne liczenie w pamięci
+
+Nie do każdego działania trzeba rysować słupek. Zobacz trzy triki, które przyspieszają obliczenia jak rakieta:
+
+1. **Szukaj par dających pełne całości** (łączność i przemienność dodawania):
+   $$1,35 + 4,8 + 2,65 = (1,35 + 2,65) + 4,8 = 4 + 4,8 = \mathbf{8,8}$$
+   Zauważ, jak $0,35$ i $0,65$ natychmiast sklejają się w pełną jedynkę!
+2. **Liczby „prawie okrągłe”** ($1,99$, $2,98$, $0,95$):
+   - $5,4 + 2,99$: dodaj pełne $3$ ($5,4 + 3 = 8,4$), a potem oddaj nadwyżkę $0,01$: wynik **$8,39$**!
+   - $7,2 - 1,98$: odejmij pełne $2$ ($7,2 - 2 = 5,2$), a ponieważ zabrano o $0,02$ za dużo, oddaj $0,02$: wynik **$5,22$**!
+3. **Skreślaj zbędne zera w wyniku**: jeśli wyjdzie $2,450 + 1,550 = 4,000$, zapisz krótko **$4$**.
+
+```callout
+kind: wskazowka
+title: Pamiętaj o kolejności działań i nawiasach!
+text: 'W wyrażeniach z ułamkami dziesiętnymi obowiązują te same zasady kolejności działań co w liczbach naturalnych: **najpierw nawiasy**, a przy samym dodawaniu i odejmowaniu liczymy **od lewej do prawej**.'
+```
+
+## Porównywanie różnicowe – o ile więcej, o ile mniej?
+
+W zadaniach z życia często porównujemy dwa wyniki przez **odejmowanie** (to właśnie porównywanie różnicowe). Uważaj na kierunek zdania!
+
+Przeczytaj uważnie dwa podobne zdania:
+- *„Bartek rzucił piłeczką na odległość $24,5\text{ m}$, a Igor rzucił **o $1,75\text{ m}$ bliżej**.”* $\implies$ Igor ma mniej, więc **odejmujemy**: $24,50 - 1,75 = 22,75\text{ m}$.
+- *„Bartek rzucił na $24,5\text{ m}$ i było to **o $1,75\text{ m}$ bliżej niż** rzut Igora.”* $\implies$ Skoro Bartek miał bliżej, to Igor miał **dalej**! Tu **dodajemy**: $24,50 + 1,75 = 26,25\text{ m}$!
+
+```callout
+kind: uwaga
+title: Zawsze sprawdź, kto ma więcej!
+text: 'Nie szukaj w treści zadania słów „więcej = dodaj” albo „mniej = odejmij” na ślepo. Najpierw zadaj sobie pytanie: **szukana liczba ma być większa czy mniejsza od podanej?** Dopiero wtedy wybierz dodawanie lub odejmowanie!'
+```
+
+## Twoja kolej
+
+```match
+title: 'Sprytne rachunki w pamięci – połącz działanie z wynikiem'
+pairs:
+  - { left: '$1,35 + 2,65$', right: '$4$' }
+  - { left: '$5,4 + 2,99$', right: '$8,39$' }
+  - { left: '$7,2 - 1,98$', right: '$5,22$' }
+  - { left: '$1 - 0,005$', right: '$0,995$' }
+  - { left: '$0,8 + 0,25$', right: '$1,05$' }
+```
+
+```reveal
+title: 'Zadanie 1 – działania pisemne i nawiasy'
+prompt: 'Oblicz sposobem pisemnym: a) $12,48 + 3,725$, b) $9 - 4,625$, c) $15,2 - (3,85 + 2,475)$.'
+hint: 'Wyrównaj każdą liczbę zerami do trzech miejsc po przecinku. W przykładzie c) najpierw policz sumę w nawiasie!'
+answer: 'a) $12,480 + 3,725 = \mathbf{16,205}$. b) $9,000 - 4,625 = \mathbf{4,375}$ (sprawdzenie: $4,375 + 4,625 = 9,000$). c) Nawias: $3,850 + 2,475 = 6,325$. Następnie: $15,200 - 6,325 = \mathbf{8,875}$ (sprawdzenie: $8,875 + 6,325 = 15,200$).'
+```
+
+```reveal
+title: 'Zadanie 2 – zawody w skoku w dal'
+prompt: 'Podczas zawodów szkolnych Hania skoczyła w dal na odległość $3,42\text{ m}$. Był to wynik o $0,285\text{ m}$ lepszy od wyniku Poli. Staś skoczył o $0,19\text{ m}$ dalej niż Hania. Ile skoczyła Pola, ile Staś i o ile dalej skoczył Staś od Poli?'
+hint: 'Skoro wynik Hani był lepszy niż Poli, to Pola skoczyła bliżej niż Hania (odejmowanie!).'
+answer: 'Wynik Poli: $3,420 - 0,285 = \mathbf{3,135\text{ m}}$. Wynik Stasia: $3,42 + 0,19 = \mathbf{3,61\text{ m}}$. Różnica między Stasiem a Polą: $3,610 - 3,135 = \mathbf{0,475\text{ m}}$ (można też od razu dodać oba odstępy: $0,285 + 0,190 = 0,475\text{ m}$!).'
+```
+
+```reveal
+title: 'Zadanie 3 – zgrupuj i policz bez słupka'
+prompt: 'Oblicz sprytnie w pamięci: $3,75 + 1,42 + 6,25 + 0,58$.'
+hint: 'Połącz liczby tak, by części ułamkowe dopełniały się do pełnej jedynki.'
+answer: 'Łączymy w pary: $(3,75 + 6,25) + (1,42 + 0,58) = 10 + 2 = \mathbf{12}$. Nawet nie trzeba było sięgać po długopis!'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Dodawanie i odejmowanie – pięć pytań'
+questions:
+  - question: 'Ile wynosi suma $2,7 + 0,345$?'
+    options:
+      - text: '$3,045$'
+        correct: true
+      - text: '$2,352$'
+        feedback: 'Ustaw przecinek pod przecinkiem i dopisz zera: $2,700 + 0,345$.'
+      - text: '$2,1045$'
+      - text: '$3,45$'
+    explanation: '$2,700 + 0,345 = 3,045$, bo $7$ dziesiątych plus $3$ dziesiąte daje $1$ pełną całość.'
+  - question: 'Ile wynosi różnica $5 - 1,245$?'
+    options:
+      - text: '$3,755$'
+        correct: true
+      - text: '$4,245$'
+        feedback: 'Sprawdź dodawaniem: $4,245 + 1,245 = 5,490$, a miało wyjść $5$!'
+      - text: '$3,855$'
+        feedback: 'Po pożyczeniu przez zera z dziesiątych i setnych zostają dziewiątki: $9 - 2 = 7$, $9 - 4 = 5$, $10 - 5 = 5$.'
+      - text: '$4,755$'
+        feedback: 'Po pożyczeniu jednej całości z $5$ zostają $4$ jedności, a $4 - 1 = 3$.'
+    explanation: '$5,000 - 1,245 = 3,755$. Sprawdzenie: $3,755 + 1,245 = 5,000$.'
+  - question: 'O ile liczba $4,1$ jest większa od liczby $2,86$?'
+    options:
+      - text: '$1,24$'
+        correct: true
+      - text: '$1,34$'
+        feedback: 'Pamiętaj o zmniejszeniu jedynki w dziesiątych po pożyczeniu do setnych: $4,10 - 2,86 = 1,24$.'
+      - text: '$2,24$'
+      - text: '$1,76$'
+    explanation: 'Aby sprawdzić, o ile jedna liczba jest większa, odejmujemy: $4,10 - 2,86 = 1,24$.'
+  - question: 'Kacper przebiegł $2,45\text{ km}$. Był to dystans o $0,65\text{ km}$ krótszy niż dystans Mai. Ile kilometrów przebiegła Maja?'
+    options:
+      - text: '$3,1\text{ km}$'
+        correct: true
+      - text: '$1,8\text{ km}$'
+        feedback: 'Przeczytaj uważnie! Dystans Kacpra był krótszy niż Mai, więc Maja przebiegła **więcej** niż $2,45\text{ km}$!'
+      - text: '$3,05\text{ km}$'
+      - text: '$2,1\text{ km}$'
+    explanation: 'Maja przebiegła więcej, więc dodajemy: $2,45 + 0,65 = 3,10 = 3,1\text{ km}$.'
+  - question: 'Zaznacz wszystkie działania, których wynik jest równy **$10$**.'
+    multiple: true
+    options:
+      - text: '$6,375 + 3,625$'
+        correct: true
+      - text: '$12,4 - 2,4$'
+        correct: true
+      - text: '$4,55 + 2,8 + 2,65$'
+        correct: true
+      - text: '$8,9 + 1,01$'
+        feedback: '$8,90 + 1,01 = 9,91$ – brakuje jeszcze $0,09$ do dziesiątki.'
+      - text: '$15 - 5,01$'
+        feedback: '$15,00 - 5,01 = 9,99$.'
+```
+
+## Podsumowanie
+
+- W dodawaniu i odejmowaniu pisemnym zawsze zapisujemy **przecinek pod przecinkiem** i **dopisujemy zera na końcu**, żeby wszystkie rzędy stały w równych kolumnach.
+- Gdy odejmujemy ułamek dziesiętny od liczby naturalnej (np. $6 - 2,345$), dopisujemy przecinek i zera ($6,000$) i rozmieniamy jedność tak, że po drodze pojawiają się dziewiątki, a na końcu dziesiątka.
+- Warto korzystać z szybkich trików pamięciowych: łączenia par dopełniających się do całości oraz dodawania lub odejmowania liczb bliskich pełnym jednościom.
+- W porównywaniu różnicowym zawsze najpierw ustal, czy szukana wielkość jest większa, czy mniejsza od danej, a wynik odejmowania sprawdzaj dodawaniem.

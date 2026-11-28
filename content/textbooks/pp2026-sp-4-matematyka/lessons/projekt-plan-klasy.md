@@ -1,0 +1,155 @@
+---
+title: 'Projekt: plan naszej klasy w skali'
+requirements: ["kl4-6.2.1", "kl4-6.2.11", "kl4-6.2.14", "kl4-6.p1.3"]
+minutes: 90
+status: szkic
+goals:
+  - oszacujesz i zmierzysz wymiary prawdziwego pomieszczenia oraz sprzętów,
+  - dobierzesz odpowiednią skalę i przeliczysz wymiary na milimetry i centymetry z dokładnością do 1 mm,
+  - wspólnie z grupą wykonasz czytelny plan klasy na kartce w kratkę albo w prostym narzędziu cyfrowym.
+keywords: [projekt, plan klasy, skala, pomiar, szacowanie, dokładność do 1 mm, praca w grupie, narzędzia cyfrowe]
+---
+
+## Po co nam plan, zanim przestawimy ławki?
+
+Klasa IVb dostała od rady rodziców miękki dywan i pufy do **kącika czytelniczego**. Antek, Nina, Igor i Klara chcą sprawdzić, w którym rogu sali kącik zmieści się najlepiej, tak aby nikt nie potykał się o krzesła i żeby drzwi otwierały się swobodnie.
+
+Zamiast przesuwać ciężkie ławki na ślepo, czwórka przyjaciół postanowiła najpierw **zmierzyć salę i zrobić jej plan w skali**. Teraz pora na taki sam projekt w Waszej klasie – albo w pokoju w domu!
+
+## Pięć etapów projektu grupowego
+
+Podzielcie się w grupie (3–4 osoby) rolami:
+- **Mierniczy** – trzyma miarkę i pilnuje, by taśma była napięta prosto wzdłuż ściany.
+- **Zapisujący** – wpisuje najpierw szacunek, a obok dokładny pomiar do tabeli.
+- **Obliczeniowiec** – przelicza wymiary na wybraną skalę (i sprawdza wynik z kolegą albo w prostym narzędziu cyfrowym).
+- **Kreślarz** – rysuje plan z dokładnością do **1 mm** i dba o legendę.
+
+```steps
+title: Jak stworzyć świetny plan klasy?
+steps:
+  - icon: 👀
+    title: 'Etap 1: Najpierw oszacuj!'
+    text: 'Zanim rozwiniecie miarkę, każdy zapisuje swój szacunek: ile metrów ma długość i szerokość klasy? Ile centymetrów ma ławka? Porównanie szacunku z pomiarem świetnie ćwiczy „oko matematyka”.'
+  - icon: 📏
+    title: 'Etap 2: Zmierz salę i meble'
+    text: 'Zmierzcie miarką budowlaną lub krawiecką ściany, szerokość drzwi, tablicę, biurko, ławki, szafy oraz planowany dywan. Wyniki zapiszcie od razu w centymetrach, np. $800\text{ cm}$ i $600\text{ cm}$.'
+  - icon: 🧮
+    title: 'Etap 3: Wybierz skalę i przelicz wymiary'
+    text: 'Sprawdźcie, co zmieści się na kartce A4 ($21\text{ cm}$ na $29\text{ cm}$). Dla klasy o długości $800\text{ cm}$ idealna jest skala **1 : 50** (ściana ma wtedy $16\text{ cm}$ – jest duża i wyraźna!) albo **1 : 100** ($8\text{ cm}$).'
+  - icon: ✏️
+    title: 'Etap 4: Narysuj plan (kartka albo aplikacja)'
+    text: 'Narysujcie prostokąt sali, zaznaczcie okna, tablicę i łuk otwierania drzwi. Odcinki odmierzajcie linijką z dokładnością do **1 mm**. Meble możecie też wyciąć z kolorowego papieru w tej samej skali i przesuwać po planie!'
+  - icon: 🎤
+    title: 'Etap 5: Zaprezentuj i uzasadnij pomysł'
+    text: 'Pokażcie gotowy plan pozostałym grupom. Opowiedzcie, dlaczego wybraliście taką skalę, gdzie stanął kącik czytelniczy i ile centymetrów przejścia zostało między ławkami.'
+done: Możemy zaczynać pomiary!
+```
+
+```callout
+kind: wskazowka
+title: Kratki w zeszycie to Twój sprzymierzeniec
+text: 'Standardowa kratka w zeszycie ma bok **5 mm**. W skali **1 : 50** jedna kratka ($5\text{ mm}$) odpowiada $5\text{ mm} \cdot 50 = 250\text{ mm} = \mathbf{25\text{ cm}}$ w rzeczywistości, a dwie kratki ($1\text{ cm}$) to dokładnie **50 cm** (pół metra)!'
+```
+
+## Przykładowe pomiary klasy IVb (skala 1 : 50)
+
+Zobacz, jak grupa Antka i Niny przeliczyła pomiary na skalę **1 : 50**. Gdy wynik w centymetrach nie dzielił się równo, zamieniali najpierw centymetry na **milimetry**, a dopiero potem dzielili przez 50! Zauważ, jak czysto wszystko wyszło:
+
+| Element klasy | Szacunek | Pomiar rzeczywisty | Zamiana na mm | Wymiar na planie (1 : 50) |
+|---|---|---|---|---|
+| Długość sali | 7 m | 8 m (800 cm) | 8000 mm | **160 mm** (16 cm) |
+| Szerokość sali | 5 m | 6 m (600 cm) | 6000 mm | **120 mm** (12 cm) |
+| Tablica szkolna | 3 m | 300 cm | 3000 mm | **60 mm** (6 cm) |
+| Szerokość drzwi | 1 m | 90 cm | 900 mm | **18 mm** (1 cm 8 mm) |
+| Biurko nauczyciela | 150 cm × 70 cm | 140 cm × 70 cm | 1400 mm × 700 mm | **28 mm × 14 mm** |
+| Ławka dwuosobowa | 120 cm × 60 cm | 120 cm × 50 cm | 1200 mm × 500 mm | **24 mm × 10 mm** |
+| Szafa z pomocami | 100 cm × 50 cm | 100 cm × 50 cm | 1000 mm × 500 mm | **20 mm × 10 mm** |
+| Dywan do kącika | 2 m × 2 m | 200 cm × 150 cm | 2000 mm × 1500 mm | **40 mm × 30 mm** |
+
+```callout
+kind: uwaga
+title: Nie zapomnij o przejściach i otwieraniu drzwi!
+text: 'Na planie łatwo upchnąć meble ścianka przy ściance. Pamiętaj jednak, że między rzędami ławek powinno zostać co najmniej **60–80 cm** przejścia, a przed drzwiami musi być wolny kwadrat o boku równym szerokości skrzydła drzwi (np. 90 cm), żeby dało się je otworzyć!'
+```
+
+## Wersja cyfrowa – sprawdź i narysuj na ekranie
+
+Projekt możecie wykonać tradycyjnie na kartce w kratkę, ale możecie też sięgnąć po **proste narzędzia cyfrowe**:
+- **Przelicznik jednostek lub arkusz kalkulacyjny** – wpisujesz wymiary w centymetrach, a narzędzie błyskawicznie przelicza je na milimetry w wybranej skali. Pamiętaj tylko, aby co najmniej dwa wyniki sprawdzić samodzielnie w pamięci i upewnić się, że nie ma literówki!
+- **Aplikacja z siatką geometryczną (np. GeoGebra albo prosty edytor planów pomieszczeń)** – pozwala ustawić siatkę co 1 cm lub 5 mm, narysować prostokąty o dokładnych bokach i przesuwać meble jednym ruchem myszki bez użycia gumki.
+
+## Modelowe obliczenia – sprawdź, czy dasz radę
+
+```reveal
+title: Zadanie projektowe 1 – czy zmieści się regał?
+prompt: 'W klasie IVb wzdłuż tylnej ściany (600 cm) stoją dwie szafy (każda o szerokości 100 cm) oraz dywan do kącika czytelniczego (szerokość 200 cm). Grupa chce dostawić tam jeszcze regał na książki o szerokości 150 cm. Ile centymetrów wolnego miejsca zostanie przy tej ścianie i ile milimetrów zajmie ten wolny fragment na planie w skali 1 : 50?'
+hint: Zsumuj szerokości wszystkich mebli, odejmij od 600 cm, a resztę zamień na milimetry i podziel przez 50.
+answer: 'Meble zajmą razem $100 + 100 + 200 + 150 = 550\text{ cm}$. Przy ścianie zostanie $600\text{ cm} - 550\text{ cm} = \mathbf{50\text{ cm}}$ wolnego miejsca (czyli $500\text{ mm}$). Na planie w skali $1 : 50$ ten fragment będzie miał $500\text{ mm} : 50 = \mathbf{10\text{ mm}}$ (**1 cm**).'
+```
+
+```reveal
+title: 'Zadanie projektowe 2 – skala 1 : 100 zamiast 1 : 50'
+prompt: 'Igor zaproponował, żeby narysować tę samą klasę (800 cm na 600 cm) w skali 1 : 100. Jakie wymiary na takim planie miałaby ławka dwuosobowa (120 cm na 50 cm)? Dlaczego grupa uznała, że skala 1 : 50 będzie wygodniejsza do rysowania?'
+hint: Zamień wymiary ławki na milimetry i podziel przez 100.
+answer: 'Ławka ma $1200\text{ mm}$ na $500\text{ mm}$. W skali $1 : 100$ jej wymiary na planie to $1200 : 100 = \mathbf{12\text{ mm}}$ na $500 : 100 = \mathbf{5\text{ mm}}$ (tylko jedna kratka szerokości!). Tak małe prostokąty trudniej dokładnie wyciąć i podpisać, dlatego skala $1 : 50$ ($24\text{ mm}$ na $10\text{ mm}$) okazała się dużo czytelniejsza.'
+```
+
+```reveal
+title: Zadanie projektowe 3 – sprawdzamy szerokość przejścia
+prompt: 'Na gotowym planie klasy w skali 1 : 50 Klara zmierzyła linijką odstęp między dwoma rzędami ławek. Wyszło jej dokładnie 1 cm i 4 mm. Ile centymetrów ma to przejście w prawdziwej sali? Czy zmieści się nim bezpiecznie uczeń z plecakiem (potrzeba co najmniej 60 cm)?'
+hint: Zamień 1 cm 4 mm na milimetry i pomnóż przez 50.
+answer: '$1\text{ cm } 4\text{ mm} = 14\text{ mm}$. W rzeczywistości przejście ma $14\text{ mm} \cdot 50 = 700\text{ mm} = \mathbf{70\text{ cm}}$. Ponieważ $70\text{ cm} > 60\text{ cm}$, przejście jest wygodne i bezpieczne!'
+```
+
+## Sprawdź się przed prezentacją planu
+
+```quiz
+title: Kontrola projektanta
+questions:
+  - question: Która skala da na kartce A4 większy i dokładniejszy plan sali o długości 8 m?
+    options:
+      - text: '1 : 50'
+        correct: true
+      - text: '1 : 100'
+        feedback: 'W skali 1 : 100 sala ma długość 8 cm, a w skali 1 : 50 aż 16 cm – łatwiej narysować szczegóły.'
+      - text: '1 : 200'
+        feedback: 'W skali 1 : 200 cała klasa miałaby zaledwie 4 cm długości!'
+      - text: '1 : 10'
+        feedback: 'W skali 1 : 10 sala miałaby 80 cm długości – nie zmieściłaby się na kartce A4.'
+  - question: 'Na planie w skali 1 : 50 szafka ma długość 18 mm. Ile centymetrów ma prawdziwa szafka?'
+    options:
+      - text: '90 cm'
+        correct: true
+      - text: '900 cm'
+        feedback: '$18\text{ mm} \cdot 50 = 900\text{ mm}$, a $900\text{ mm}$ to $90\text{ cm}$, nie $900\text{ cm}$.'
+      - text: '36 cm'
+      - text: '9 cm'
+    explanation: '$18\text{ mm} \cdot 50 = 900\text{ mm} = 90\text{ cm}$.'
+  - question: 'Jedna kratka w zeszycie ma 5 mm. Ile centymetrów w rzeczywistości oznacza 1 kratka na planie w skali 1 : 50?'
+    options:
+      - text: '25 cm'
+        correct: true
+      - text: '50 cm'
+        feedback: 50 cm to dwie kratki (1 cm).
+      - text: '5 cm'
+      - text: '250 cm'
+        feedback: 250 mm to 25 cm, a nie 250 cm.
+  - question: Co MUSI znaleźć się na dobrze przygotowanym planie klasy? Zaznacz wszystkie właściwe elementy.
+    multiple: true
+    options:
+      - text: 'Zapisana skala planu (np. 1 : 50).'
+        correct: true
+      - text: Podpisy lub legenda oznaczająca meble, drzwi i okna.
+        correct: true
+      - text: Wymiary narysowane w tej samej skali dla wszystkich elementów.
+        correct: true
+      - text: Wyłącznie wymiary oszacowane „na oko”, bez żadnego mierzenia.
+        feedback: Szacowanie pomaga na początku, ale prawdziwy plan opiera się na dokładnych pomiarach.
+```
+
+## Podsumowanie
+
+- Przed zmierzeniem sali i mebli warto **oszacować** ich wymiary, a potem porównać szacunek z prawdziwym wynikiem.
+- Dobrą skalę dobieramy tak, aby plan zmieścił się na kartce i jednocześnie pozwalał wyraźnie narysować meble (dla sali szkolnej świetnie sprawdza się **1 : 50**).
+- Zamiana wymiarów rzeczywistych na milimetry pozwala dokładnie przeliczać i rysować odcinki z dokładnością do **1 mm**.
+- Przelicznik jednostek albo prosta aplikacja z siatką ułatwiają sprawdzanie wyników i testowanie różnych ustawień mebli.

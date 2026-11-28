@@ -1,0 +1,184 @@
+---
+title: 'Pole prostokąta i kwadratu'
+requirements: ["kl4-6.4.14"]
+minutes: 45
+status: szkic
+goals:
+  - wyprowadzisz i zrozumiesz wzory na pole prostokąta oraz pole kwadratu,
+  - obliczysz pole prostokąta i kwadratu, pamiętając o uzgodnieniu jednostek długości boków,
+  - wyznaczysz brakujący bok prostokąta lub kwadratu, gdy znasz jego pole.
+keywords: [pole prostokąta, pole kwadratu, wzór na pole, bok prostokąta, uzgadnianie jednostek]
+---
+
+## Szybkie liczenie kawałków szarlotki
+
+Hania i Antek upiekli prostokątną blachę szarlotki i pokroili ją na jednakowe kwadratowe porcje. Wzdłuż dłuższego boku zmieściło się $6$ kawałków, a wzdłuż krótszego – $4$ kawałki.
+
+Czy musisz liczyć porcje pojedynczo: jeden, dwa, trzy, cztery… aż do końca? W żadnym wypadku! Masz **$4$ równe rzędy po $6$ kawałków** w każdym rzędzie. Wystarczy jedno mnożenie:
+
+$$6 \cdot 4 = 24\text{ kawałki}$$
+
+Dokładnie tak samo działa obliczanie pola każdego prostokąta!
+
+```steps
+title: Skąd się bierze wzór na pole prostokąta?
+steps:
+  - icon: 📐
+    text: 'Mamy prostokąt o długości $6\text{ cm}$ i szerokości $4\text{ cm}$.'
+  - icon: 🟩
+    text: 'W jednym rzędzie wzdłuż dłuższego boku zmieści się **$6$ kwadratów** o polu $1\text{ cm}^2$.'
+  - icon: 📚
+    text: 'Takich rzędów ułożymy dokładnie **$4$**, jeden nad drugim.'
+  - icon: ✖️
+    text: 'Liczba wszystkich kwadratów to $6 \cdot 4 = 24$, więc pole prostokąta wynosi **$24\text{ cm}^2$**.'
+  - title: Ogólna zasada
+    text: 'Dla dowolnego prostokąta o bokach $a$ i $b$ (wyrażonych w **tej samej jednostce**) pole wynosi: $P = a \cdot b$.'
+done: Proste jak tabliczka mnożenia!
+```
+
+```callout
+kind: zapamietaj
+title: Wzory na pole prostokąta i kwadratu
+text: |
+  **Pole prostokąta** o bokach $a$ i $b$: $P = a \cdot b$.  
+  **Pole kwadratu** o boku $a$: $P = a \cdot a$ (można też zapisać $P = a^2$).  
+  Kwadrat to przecież szczególny prostokąt, w którym oba boki są równe!
+```
+
+## Dlaczego wynik ma dwójkę nad jednostką?
+
+Gdy mnożysz $6\text{ cm} \cdot 4\text{ cm}$, nie otrzymujesz $24\text{ cm}$ (to byłaby długość sznurka!), tylko **$24\text{ cm}^2$** – dwadzieścia cztery kwadraty o boku $1\text{ cm}$. Zawsze sprawdzaj na końcu obliczeń, czy dopisana jednostka ma wykładnik $^2$: $\text{mm}^2$, $\text{cm}^2$, $\text{dm}^2$ lub $\text{m}^2$.
+
+## Najważniejsza pułapka: różne jednostki boków!
+
+Wyobraź sobie prostokątną zakładkę do książki o długości $2\text{ dm}$ i szerokości $5\text{ cm}$. Ktoś policzył w pośpiechu: „$2 \cdot 5 = 10$”. Tylko $10$ czego?! Kwadrat o boku $1\text{ dm}$ na $1\text{ cm}$ w ogóle nie jest kwadratem!
+
+Zanim pomnożysz długości boków, **zawsze sprowadź je do tej samej jednostki**:
+
+1. Zamieniamy decymetry na centymetry: $2\text{ dm} = 20\text{ cm}$.
+2. Teraz oba boki są w centymetrach: $20\text{ cm}$ i $5\text{ cm}$.
+3. Obliczamy pole: $P = 20\text{ cm} \cdot 5\text{ cm} = 100\text{ cm}^2$ (co można też zapisać jako $1\text{ dm}^2$).
+
+```callout
+kind: uwaga
+title: Najpierw ta sama jednostka, potem mnożenie!
+text: 'Nigdy nie mnóż metrów przez centymetry ani decymetrów przez milimetry. Zamień najpierw większą jednostkę na mniejszą, aby oba boki były podane w **jednej, wspólnej jednostce**.'
+```
+
+## Zagadka w drugą stronę: znam pole, szukam boku
+
+A co zrobić, gdy znasz pole figury i chcesz odgadnąć długość boku?
+
+- **Prostokąt:** Ma pole $35\text{ m}^2$, a jeden jego bok ma długość $5\text{ m}$. Jaka jest długość drugiego boku?
+  Pytamy: „$5$ razy ile daje $35$?”. Używamy działania odwrotnego, czyli dzielenia:
+  $$35 : 5 = 7\text{ m}$$
+  Sprawdzenie: $5\text{ m} \cdot 7\text{ m} = 35\text{ m}^2$. Zgadza się!
+
+- **Kwadrat:** Ma pole $49\text{ cm}^2$. Jakiej długości jest jego bok?
+  Szukamy liczby, która pomnożona przez samą siebie daje $49$. Z tabliczki mnożenia wiemy, że $7 \cdot 7 = 49$, więc bok kwadratu wynosi **$7\text{ cm}$**.
+
+```callout
+kind: wskazowka
+title: Nie dziel pola kwadratu przez 4!
+text: 'Gdy znasz pole kwadratu (np. $36\text{ cm}^2$), **NIE dziel go przez $4$**! Dzielenie przez $4$ służy do szukania boku z **obwodu**. Z pola szukamy liczby, której kwadrat daje $36$: $6 \cdot 6 = 36$, więc bok ma $6\text{ cm}$ (a nie $9\text{ cm}$!).'
+```
+
+## Poćwicz obliczenia
+
+```match
+title: Połącz figurę z jej polem
+pairs:
+  - { left: 'prostokąt 8 cm × 3 cm', right: '24 cm²' }
+  - { left: 'kwadrat o boku 9 cm', right: '81 cm²' }
+  - { left: 'prostokąt 1 dm × 4 cm', right: '40 cm²' }
+  - { left: 'kwadrat o boku 10 m', right: '100 m²' }
+  - { left: 'prostokąt 12 m × 5 m', right: '60 m²' }
+```
+
+```reveal
+title: Zadanie 1 – dywan w pokoju Antka
+prompt: 'Pokój Antka ma kształt prostokąta o wymiarach 4 m na 3 m. Antek chce położyć w nim dywan o wymiarach 2 m na 3 m. Jakie pole podłogi zostanie nieprzykryte dywanem?'
+hint: Oblicz osobno pole całego pokoju i pole dywanu, a następnie odejmij mniejsze pole od większego.
+answer: |
+  Pole pokoju: $4\text{ m} \cdot 3\text{ m} = 12\text{ m}^2$.  
+  Pole dywanu: $2\text{ m} \cdot 3\text{ m} = 6\text{ m}^2$.  
+  Nieprzykryta podłoga: $12\text{ m}^2 - 6\text{ m}^2 = \mathbf{6\text{ m}^2}$ (dokładnie połowa pokoju!).
+```
+
+```reveal
+title: Zadanie 2 – pułapka z jednostkami
+prompt: 'Oblicz pole prostokątnej deseczki o długości 3 dm i szerokości 8 cm. Podaj wynik w centymetrach kwadratowych.'
+hint: Zanim pomnożysz, zamień decymetry na centymetry ($1\text{ dm} = 10\text{ cm}$).
+answer: |
+  Zamieniamy długość na centymetry: $3\text{ dm} = 30\text{ cm}$.  
+  Obliczamy pole: $P = 30\text{ cm} \cdot 8\text{ cm} = \mathbf{240\text{ cm}^2}$.
+```
+
+```reveal
+title: Zadanie 3 – szukamy brakującego boku
+prompt: |
+  a) Prostokątny ogródek ma pole 54 m², a jego szerokość wynosi 6 m. Jaka jest jego długość?  
+  b) Kwadratowa płytka ma pole 64 cm². Jakiej długości jest bok tej płytki?
+hint: W podpunkcie a podziel pole przez znany bok. W podpunkcie b przypomnij sobie, jaka liczba pomnożona przez samą siebie daje 64.
+answer: |
+  a) $54 : 6 = \mathbf{9\text{ m}}$ (sprawdzenie: $6 \cdot 9 = 54$).  
+  b) $8 \cdot 8 = 64$, więc bok płytki ma długość **8 cm**.
+```
+
+## Sprawdź się
+
+```quiz
+title: Pole prostokąta i kwadratu – pięć pytań
+questions:
+  - question: 'Ile wynosi pole prostokąta o bokach $7\text{ cm}$ i $9\text{ cm}$?'
+    options:
+      - text: '$63\text{ cm}^2$'
+        correct: true
+      - text: '$32\text{ cm}^2$'
+        feedback: '$32\text{ cm}$ to obwód tego prostokąta ($7+9+7+9$), a nie jego pole!'
+      - text: '$16\text{ cm}^2$'
+        feedback: 'Boki prostokąta mnożymy, a nie dodajemy.'
+      - text: '$63\text{ cm}$'
+        feedback: Brakuje dwójki w jednostce – pole mierzymy w centymetrach kwadratowych.
+  - question: 'Kwadrat ma bok długości $5\text{ m}$. Ile wynosi jego pole?'
+    options:
+      - text: '$25\text{ m}^2$'
+        correct: true
+      - text: '$20\text{ m}^2$'
+        feedback: '$4 \cdot 5 = 20\text{ m}$ to obwód kwadratu. Pole to $a \cdot a$.'
+      - text: '$10\text{ m}^2$'
+      - text: '$50\text{ m}^2$'
+  - question: 'Prostokątna wstążka ma długość $1\text{ m}$ i szerokość $4\text{ cm}$. Jakie jest jej pole?'
+    options:
+      - text: '$400\text{ cm}^2$'
+        correct: true
+      - text: '$4\text{ cm}^2$'
+        feedback: 'Nie wolno mnożyć $1\text{ m} \cdot 4\text{ cm}$! Najpierw zamień $1\text{ m} = 100\text{ cm}$.'
+      - text: '$40\text{ cm}^2$'
+      - text: '$4\text{ m}^2$'
+    explanation: 'Zamieniamy $1\text{ m} = 100\text{ cm}$. Wtedy $P = 100\text{ cm} \cdot 4\text{ cm} = 400\text{ cm}^2$.'
+  - question: 'Pole prostokąta wynosi $48\text{ cm}^2$, a jeden z jego boków ma $6\text{ cm}$. Ile wynosi drugi bok?'
+    options:
+      - text: '$8\text{ cm}$'
+        correct: true
+      - text: '$42\text{ cm}$'
+        feedback: Szukamy czynnika iloczynu – trzeba podzielić, a nie odjąć.
+      - text: '$18\text{ cm}$'
+      - text: '$6\text{ cm}$'
+  - question: 'Kwadrat ma pole równe $100\text{ cm}^2$. Jaki jest bok tego kwadratu?'
+    options:
+      - text: '$10\text{ cm}$'
+        correct: true
+      - text: '$25\text{ cm}$'
+        feedback: 'Uwaga! $25 \cdot 25 = 625$, a nie $100$. Podzielenie przez $4$ działa dla obwodu, nie dla pola!'
+      - text: '$50\text{ cm}$'
+      - text: '$20\text{ cm}$'
+    explanation: 'Ponieważ $10 \cdot 10 = 100$, bok kwadratu ma długość $10\text{ cm}$ (czyli $1\text{ dm}$).'
+```
+
+## Podsumowanie
+
+- Pole prostokąta obliczamy wzorem **$P = a \cdot b$**, ponieważ w prostokącie układają się równe rzędy kwadratów jednostkowych.
+- Pole kwadratu o boku $a$ wynosi **$P = a \cdot a$** (czyli $a^2$).
+- Zanim pomnożysz boki, **zawsze zamień je na tę samą jednostkę**.
+- Gdy znasz pole i jeden bok prostokąta, drugi bok znajdziesz przez **dzielenie**; dla kwadratu szukasz liczby, która pomnożona przez samą siebie daje podane pole.

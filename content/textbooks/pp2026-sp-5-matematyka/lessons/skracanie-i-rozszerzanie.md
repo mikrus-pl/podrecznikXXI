@@ -1,0 +1,201 @@
+---
+title: Skracanie i rozszerzanie ułamków zwykłych
+requirements: ["kl4-6.1.19"]
+minutes: 45
+status: szkic
+goals:
+  - rozszerzysz i skrócisz ułamek zwykły, wyjaśniając, dlaczego jego wartość się nie zmienia,
+  - doprowadzisz ułamek do postaci nieskracalnej za pomocą NWD lub cech podzielności,
+  - rozpoznasz ułamki równe i unikniesz błędu dodawania do licznika i mianownika.
+keywords: [skracanie ułamków, rozszerzanie ułamków, ułamek nieskracalny, ułamki równe, NWD]
+---
+
+## Dwie pizze, różne cięcia – ta sama ilość
+
+Nina i Bartek zamówili dwie identyczne pizze. Nina pokroiła swoją na **4 równe** kawałki i zjadła **3** z nich ($\frac{3}{4}$ pizzy). Bartek poprosił o drobniejsze cięcie: jego pizzę pokrojono na **8 równych** kawałków, a on zjadł **6** ($\frac{6}{8}$ pizzy).
+
+Kto zjadł więcej? Wyobraź sobie, że każdy z 4 kawałków pizzy Niny przecinasz nożem dokładnie na pół. Pizza nie urosła ani nie zmalała – zmieniła się tylko **liczba kawałków** i ich **wielkość**! Z 3 dużych kawałków zrobiło się 6 mniejszych, a z 4 wszystkich kawałków zrobiło się 8.
+
+$$
+\frac{3}{4} = \frac{3 \cdot 2}{4 \cdot 2} = \frac{6}{8}
+$$
+
+Sprawdź to na interaktywnej pizzy – zamaluj na 8 kawałkach dokładnie tyle, ile wynosi $\frac{3}{4}$!
+
+```fraction
+title: Laboratorium – pizza Bartka
+task: 'Pizza ma 8 kawałków. Zamaluj dokładnie tyle kawałków, aby otrzymać ułamek równy $\frac{3}{4}$.'
+denominator: 8
+shape: circle
+lockDenominator: true
+target:
+  numerator: 3
+  denominator: 4
+```
+
+## Rozszerzanie i skracanie – dwa kierunki tej samej drogi
+
+To, co właśnie zobaczyliśmy z pizzą, ma w matematyce dwie proste nazwy.
+
+```callout
+kind: definicja
+title: Rozszerzanie i skracanie ułamka
+text: '**Rozszerzanie ułamka** polega na pomnożeniu licznika i mianownika przez tę samą liczbę naturalną różną od zera (tniemy kawałki drobniej). **Skracanie ułamka** polega na podzieleniu licznika i mianownika przez ich wspólny dzielnik większy od 1 (sklejamy drobne kawałki w większe). W obu przypadkach **wartość ułamka się nie zmienia**!'
+```
+
+Dlaczego rozszerzanie nie zmienia wartości liczby? Spójrz: gdy mnożysz licznik i mianownik np. przez $3$, w gruncie rzeczy mnożysz cały ułamek przez $\frac{3}{3}$, czyli po prostu przez **$1$**! A mnożenie przez $1$ nigdy nie zmienia liczby.
+
+```steps
+title: Jak rozszerzać i skracać krok po kroku?
+steps:
+  - icon: ✂️
+    title: Rozszerzanie (drobniejsze cięcie)
+    text: 'Chcemy rozszerzyć $\frac{2}{5}$ tak, aby w mianowniku było $15$. Ponieważ $15 : 5 = 3$, mnożymy i licznik, i mianownik przez $3$: $\frac{2}{5} = \frac{2 \cdot 3}{5 \cdot 3} = \frac{6}{15}$.'
+  - icon: 🧩
+    title: Skracanie (większe kawałki)
+    text: 'Chcemy skrócić $\frac{18}{24}$. Obie liczby są parzyste, więc dzielimy przez $2$: $\frac{18 : 2}{24 : 2} = \frac{9}{12}$.'
+  - text: 'Czy $9$ i $12$ mają jeszcze wspólny dzielnik? Tak, dzielą się przez $3$! Dzielimy dalej: $\frac{9 : 3}{12 : 3} = \frac{3}{4}$.'
+  - icon: ⚡
+    title: Skrót z rozdziału 1 – użyj NWD!
+    text: 'Zamiast skracać na raty, możesz od razu użyć największego wspólnego dzielnika: $\text{NWD}(18, 24) = 6$, więc $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ w jednym ruchu!'
+done: Rozumiem!
+```
+
+Przetestuj rozszerzanie na pasku czekolady! Tym razem pasek ma **12** kostek, a Twoim zadaniem jest zaznaczyć dokładnie $\frac{2}{3}$ całego paska.
+
+```fraction
+title: Laboratorium – rozszerz 2/3 do mianownika 12
+task: 'Pasek podzielono na 12 równych części. Ile części trzeba zamalować, aby uzyskać ułamek równy $\frac{2}{3}$?'
+denominator: 12
+shape: bar
+lockDenominator: true
+target:
+  numerator: 2
+  denominator: 3
+```
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka – NIE dodawaj i NIE odejmuj!
+text: 'Do licznika i mianownika **nie wolno** dodawać ani odejmować tej samej liczby! Sprawdź na przykładzie połowy: $\frac{1}{2}$. Gdyby dodać $2$ do góry i do dołu, wyszłoby $\frac{1 + 2}{2 + 2} = \frac{3}{4}$. Ale trzy ćwiartki to wyraźnie więcej niż połowa! Wartość ułamka zachowuje tylko **mnożenie** i **dzielenie** licznika oraz mianownika przez tę samą liczbę.'
+```
+
+## Ułamek nieskracalny i pomoc cech podzielności
+
+Kiedy wiadomo, że skracanie dobiegło końca? Wtedy, gdy jedynym wspólnym dzielnikiem licznika i mianownika jest $1$ – czyli gdy $\text{NWD}$ licznika i mianownika wynosi $1$. Taki ułamek nazywamy **ułamkiem nieskracalnym**.
+
+Na przykład $\frac{3}{4}$, $\frac{5}{9}$ albo $\frac{14}{25}$ są nieskracalne. Zauważ, że w $\frac{14}{25}$ ani $14$, ani $25$ nie są liczbami pierwszymi, ale nie mają żadnego wspólnego dzielnika większego od $1$ ($14 = 2 \cdot 7$, a $25 = 5 \cdot 5$).
+
+W szybkim skracaniu świetnie pomagają **cechy podzielności** z poprzedniego rozdziału:
+
+| ułamek | na co patrzymy? | przez co skracamy? | wynik nieskracalny |
+|---|---|---|---|
+| $\frac{30}{50}$ | obie liczby kończą się zerem | przez $10$ | $\frac{3}{5}$ |
+| $\frac{35}{45}$ | obie kończą się cyfrą $5$ | przez $5$ | $\frac{7}{9}$ |
+| $\frac{27}{63}$ | suma cyfr dzieli się przez $9$ | przez $9$ | $\frac{3}{7}$ |
+| $\frac{24}{36}$ | $\text{NWD}(24, 36) = 12$ | od razu przez $12$ | $\frac{2}{3}$ |
+
+```callout
+kind: wskazowka
+title: Nie bój się skracać w kilku krokach
+text: 'Jeśli nie widzisz od razu największego wspólnego dzielnika, spokojnie skracaj po kolei mniejszymi liczbami (np. przez $2$, potem przez $3$). Zawsze dojdziesz do tego samego ułamka nieskracalnego! Pamiętaj tylko, by na końcu upewnić się, czy nic więcej nie da się już podzielić.'
+```
+
+## Połącz w pary
+
+```match
+title: Połącz każdy ułamek z jego postacią nieskracalną
+pairs:
+  - { left: '$\frac{15}{20}$', right: '$\frac{3}{4}$' }
+  - { left: '$\frac{14}{21}$', right: '$\frac{2}{3}$' }
+  - { left: '$\frac{18}{45}$', right: '$\frac{2}{5}$' }
+  - { left: '$\frac{24}{42}$', right: '$\frac{4}{7}$' }
+  - { left: '$\frac{27}{72}$', right: '$\frac{3}{8}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Skracanie i rozszerzanie ułamków
+questions:
+  - question: 'Który z poniższych ułamków jest równy ułamkowi $\frac{3}{5}$?'
+    options:
+      - text: '$\frac{12}{20}$'
+        correct: true
+      - text: '$\frac{6}{8}$'
+        feedback: 'Tu dodano $3$ do licznika i mianownika, a nie pomnożono!'
+      - text: '$\frac{9}{10}$'
+        feedback: 'Licznik pomnożono przez $3$, ale mianownik tylko przez $2$.'
+      - text: '$\frac{15}{20}$'
+        feedback: '$\frac{15}{20}$ po skróceniu przez $5$ daje $\frac{3}{4}$, a nie $\frac{3}{5}$.'
+    explanation: 'Rozszerzając $\frac{3}{5}$ przez $4$, dostajemy $\frac{3 \cdot 4}{5 \cdot 4} = \frac{12}{20}$.'
+  - question: 'Jaką postać nieskracalną ma ułamek $\frac{36}{48}$?'
+    options:
+      - text: '$\frac{3}{4}$'
+        correct: true
+      - text: '$\frac{6}{8}$'
+        feedback: 'Ten ułamek da się jeszcze skrócić przez $2$!'
+      - text: '$\frac{9}{12}$'
+        feedback: 'Liczby $9$ i $12$ dzielą się jeszcze przez $3$.'
+      - text: '$\frac{2}{3}$'
+        feedback: 'Sprawdź: $\frac{2}{3} = \frac{32}{48}$, a nie $\frac{36}{48}$.'
+    explanation: '$\text{NWD}(36, 48) = 12$, więc $\frac{36 : 12}{48 : 12} = \frac{3}{4}$.'
+  - question: 'Rozszerz ułamek $\frac{5}{6}$ tak, aby jego mianownik wynosił $42$. Jaki otrzymasz ułamek?'
+    options:
+      - text: '$\frac{35}{42}$'
+        correct: true
+      - text: '$\frac{30}{42}$'
+        feedback: '$42 : 6 = 7$, więc licznik $5$ mnożymy przez $7$, a nie przez $6$.'
+      - text: '$\frac{41}{42}$'
+        feedback: 'Nie dodajemy $36$ do licznika i mianownika – mnożymy obie liczby przez $7$.'
+      - text: '$\frac{25}{42}$'
+    explanation: 'Mianownik wzrósł $7$ razy ($6 \cdot 7 = 42$), więc licznik też mnożymy przez $7$: $5 \cdot 7 = 35$.'
+  - question: 'Który z poniższych ułamków jest już nieskracalny?'
+    options:
+      - text: '$\frac{14}{25}$'
+        correct: true
+      - text: '$\frac{15}{21}$'
+        feedback: 'Obie liczby dzielą się przez $3$: $\frac{15}{21} = \frac{5}{7}$.'
+      - text: '$\frac{14}{28}$'
+        feedback: 'To przecież dokładnie $\frac{1}{2}$!'
+      - text: '$\frac{27}{36}$'
+        feedback: 'Obie liczby dzielą się przez $9$: $\frac{27}{36} = \frac{3}{4}$.'
+    explanation: 'Dzielniki $14$ to $1, 2, 7, 14$, a dzielniki $25$ to $1, 5, 25$. Jedyny wspólny dzielnik to $1$.'
+  - question: 'Staś chciał skrócić ułamek $\frac{8}{12}$. Odjął $4$ od licznika i $4$ od mianownika, otrzymując $\frac{4}{8}$. Czy postąpił poprawnie?'
+    options:
+      - text: 'Nie – przy skracaniu dzielimy licznik i mianownik, więc $\frac{8}{12} = \frac{2}{3}$, a nie $\frac{4}{8}$.'
+        correct: true
+      - text: 'Tak – skoro odjął tę samą liczbę od góry i od dołu, wartość ułamka się nie zmieniła.'
+        feedback: 'Porównaj oba ułamki: $\frac{8}{12} = \frac{2}{3}$ (więcej niż połowa), a $\frac{4}{8} = \frac{1}{2}$ (równo połowa)!'
+      - text: 'Tak, ale powinien jeszcze skrócić $\frac{4}{8}$ do $\frac{1}{2}$.'
+        feedback: '$\frac{8}{12}$ nie jest równe $\frac{1}{2}$, ponieważ połowa z $12$ to $6$, a nie $8$.'
+      - text: 'Nie – powinien dodać $4$ zamiast odejmować.'
+```
+
+```reveal
+title: Zadanie 1 – skróć do postaci nieskracalnej
+prompt: 'Doprowadź każdy ułamek do postaci nieskracalnej:  \na) $\frac{16}{24}$  \nb) $\frac{30}{45}$  \nc) $\frac{42}{56}$  \nd) $\frac{45}{75}$'
+hint: 'Wykorzystaj cechy podzielności przez $2, 3, 5$ albo poszukaj $\text{NWD}$ licznika i mianownika.'
+answer: 'a) $\frac{16 : 8}{24 : 8} = \frac{2}{3}$  \nb) $\frac{30 : 15}{45 : 15} = \frac{2}{3}$  \nc) $\frac{42 : 14}{56 : 14} = \frac{3}{4}$ (można najpierw przez $7$: $\frac{6}{8}$, a potem przez $2$: $\frac{3}{4}$)  \nd) $\frac{45 : 15}{75 : 15} = \frac{3}{5}$ (najpierw przez $5$: $\frac{9}{15}$, potem przez $3$: $\frac{3}{5}$).'
+```
+
+```reveal
+title: Zadanie 2 – znajdź brakującą liczbę
+prompt: 'Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość była prawdziwa?  \na) $\frac{3}{7} = \frac{?}{28}$  \nb) $\frac{24}{30} = \frac{4}{?}$  \nc) $\frac{?}{9} = \frac{25}{45}$  \nd) $\frac{18}{?} = \frac{3}{7}$'
+hint: 'Sprawdź, przez ile pomnożono lub podzielono tę część ułamka (licznik albo mianownik), którą znasz po obu stronach znaku równości.'
+answer: 'a) Mianownik pomnożono przez $4$ ($7 \cdot 4 = 28$), więc $3 \cdot 4 = 12$.  \nb) Licznik podzielono przez $6$ ($24 : 6 = 4$), więc $30 : 6 = 5$.  \nc) Mianownik $45$ podzielono przez $5$ ($45 : 5 = 9$), więc $25 : 5 = 5$.  \nd) Licznik $3$ pomnożono przez $6$ ($3 \cdot 6 = 18$), więc $7 \cdot 6 = 42$.'
+```
+
+```reveal
+title: Zadanie 3 – tarta owocowa Niny
+prompt: 'Nina upiekła tartę owocową i pokroiła ją na $24$ równe kawałki. Na spotkaniu z przyjaciółmi zjedzono $18$ kawałków. Jaką część tarty zjedzono, a jaka część została? Zapisz oba ułamki w postaci nieskracalnej.'
+hint: 'Zapisz najpierw ułamki o mianowniku $24$, a następnie podziel ich liczniki i mianowniki przez $\text{NWD}$.'
+answer: 'Zjedzono $\frac{18}{24}$ tarty. Ponieważ $\text{NWD}(18, 24) = 6$, po skróceniu otrzymujemy $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ tarty.  \nZostało $24 - 18 = 6$ kawałków, czyli $\frac{6}{24} = \frac{6 : 6}{24 : 6} = \frac{1}{4}$ tarty.'
+```
+
+## Podsumowanie
+
+- **Rozszerzanie** (mnożenie licznika i mianownika przez tę samą liczbę $\neq 0$) i **skracanie** (dzielenie przez wspólny dzielnik $> 1$) nie zmieniają wartości ułamka.
+- Do licznika i mianownika **nie wolno** dodawać ani odejmować tej samej liczby – to zmienia wartość ułamka!
+- **Ułamek nieskracalny** ma licznik i mianownik, których jedynym wspólnym dzielnikiem jest $1$ ($\text{NWD} = 1$).
+- Podzielenie licznika i mianownika od razu przez ich **NWD** daje postać nieskracalną w jednym kroku.

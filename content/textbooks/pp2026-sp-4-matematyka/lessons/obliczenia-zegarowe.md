@@ -1,0 +1,217 @@
+---
+title: 'Obliczenia zegarowe: godziny, minuty, sekundy'
+requirements: ["kl4-6.2.9"]
+minutes: 45
+status: szkic
+goals:
+  - obliczysz czas trwania wydarzenia metodą „skoku do pełnej godziny”,
+  - wyznaczysz godzinę zakończenia lub rozpoczęcia wydarzenia, także przez północ,
+  - zamienisz godziny na minuty oraz minuty na sekundy (i odwrotnie),
+  - porównasz czasy zapisane w różnych jednostkach.
+keywords: [obliczenia zegarowe, czas trwania, skok do pełnej godziny, godziny, minuty, sekundy, północ]
+---
+
+## Dlaczego w czasie nie działa zwykłe odejmowanie?
+
+Filip i Hania idą do kina. Film zaczyna się o **14:40**, a napisy końcowe pojawiają się o **16:15**. Filip próbuje policzyć długość filmu w głowie jak zwykłe liczby: „1615 minus 1440 to 175… czy film trwał godzinę i 75 minut?!”.
+
+Oczywiście nie! Godzina nie ma 100 minut, tylko **60 minut**. Dlatego w obliczeniach zegarowych nie możemy traktować godziny i minut jak zwykłych liczb dziesiętnych. Na szczęście istnieje bardzo prosty sposób, dzięki któremu prawie nigdy się nie pomylisz.
+
+## Sztuczka „skoku do pełnej godziny”
+
+Wyobraź sobie oś czasu z zaznaczonymi pełnymi godzinami: **14:00**, **15:00**, **16:00**, **17:00**. Zamiast męczyć się z pożyczaniem minut, po prostu **doskakujesz do najbliższej pełnej godziny**, potem liczysz pełne godziny, a na końcu dodajesz brakujące minuty!
+
+```steps
+title: 'Ile trwa film od 14:40 do 16:15?'
+steps:
+  - icon: 🦘
+    text: '**Krok 1 (skok do pełnej godziny):** Od **14:40** do **15:00** brakuje $60 - 40 = \mathbf{20\text{ minut}}$.'
+  - icon: ⏰
+    text: '**Krok 2 (pełne godziny):** Od **15:00** do **16:00** mija dokładnie **1 godzina**.'
+  - icon: 🏁
+    text: '**Krok 3 (ogonek za pełną godziną):** Od **16:00** do **16:15** mija **15 minut**.'
+  - title: Sumujemy skoki!
+    text: 'Dodajemy osobno godziny i osobno minuty: $1\text{ h} + (20\text{ min} + 15\text{ min}) = \mathbf{1\text{ h } 35\text{ min}}$. Film trwał 1 godzinę i 35 minut!'
+```
+
+```callout
+kind: uwaga
+title: Co zrobić, gdy suma minut przekroczy 60?
+text: 'Jeśli po zsumowaniu skoków wyjdzie na przykład **1 h 75 min**, zamieniasz 60 minut na kolejną godzinę: $75\text{ min} = 60\text{ min} + 15\text{ min} = 1\text{ h } 15\text{ min}$. Zatem $1\text{ h } 75\text{ min} = \mathbf{2\text{ h } 15\text{ min}}$.'
+```
+
+## Dodawanie czasu i cofanie się w czasie
+
+Tą samą metodą skoków łatwo sprawdzisz, **o której godzinie coś się skończy** albo **o której trzeba wyjść z domu**, żeby zdążyć na czas.
+
+**Przykład 1 (do przodu):** Trening piłki nożnej u trenera Piotra zaczyna się o **16:35** i trwa **1 godzinę i 45 minut**. O której godzinie się skończy?
+
+- Najpierw dodajemy pełną godzinę: $16:35 \xrightarrow{+1\text{ h}} 17:35$.
+- Teraz dodajemy 45 minut przez pełną godzinę **18:00**:
+  - od 17:35 do 18:00 zużywamy **25 minut**,
+  - zostaje nam jeszcze $45 - 25 = \mathbf{20\text{ minut}}$,
+  - $18:00 \xrightarrow{+20\text{ min}} \mathbf{18:20}$.
+
+Trening skończy się o **18:20**.
+
+**Przykład 2 (do tyłu):** Mecz rozpoczyna się o **18:10**, a dojście na boisko zajmuje **35 minut**. O której najpóźniej trzeba wyjść z domu?
+
+```steps
+title: 'Cofamy czas od 18:10 o 35 minut'
+steps:
+  - icon: ⏪
+    text: 'Cofamy się od **18:10** do pełnej godziny **18:00** – zużyliśmy **10 minut**.'
+  - icon: ➖
+    text: 'Z 35 minut zostało jeszcze do cofnięcia $35 - 10 = \mathbf{25\text{ minut}}$.'
+  - title: Cofamy z pełnej godziny
+    text: 'Od pełnej godziny 18:00 (czyli 17 godzin i 60 minut) cofamy 25 minut: $60 - 25 = 35$. Trzeba wyjść najpóźniej o **17:35**!'
+```
+
+Sprawdź w drugą stronę: od 17:35 do 18:00 jest 25 minut, i jeszcze 10 minut do 18:10 – razem dokładnie 35 minut!
+
+## Co się dzieje, gdy przechodzimy przez północ?
+
+Nocny pociąg rusza o **22:45** i jedzie **3 godziny i 30 minut**. O której dotrze na miejsce?
+
+Gdy mijamy **24:00**, zegar zeruje się na **0:00** i zaczyna się nowy dzień! Znowu ratuje nas skok do pełnej godziny – tym razem do północy:
+- od **22:45** do **23:00** → **15 min**,
+- od **23:00** do **24:00 (0:00)** → **1 h**,
+- razem do północy minęło **1 h 15 min**.
+
+Z 3 h 30 min zostało jeszcze $3\text{ h } 30\text{ min} - 1\text{ h } 15\text{ min} = 2\text{ h } 15\text{ min}$ już w nowym dniu. Pociąg przyjedzie o **2:15** w nocy!
+
+## Zamiana i porównywanie jednostek czasu
+
+Na zawodach biegowych stoper czasem pokazuje wynik w samych sekundach (np. **105 s**), a czasem w minutach i sekundach (np. **1 min 48 s**). Żeby bezbłędnie porównać takie czasy, zamieniamy je na **tę samą jednostkę**:
+
+- $1\text{ min } 48\text{ s} = 60\text{ s} + 48\text{ s} = 108\text{ s}$.
+- Ponieważ $105\text{ s} < 108\text{ s}$, szybciej pobiegła osoba z wynikiem **105 s** (o 3 sekundy szybciej!).
+
+Podobnie zamieniamy duże liczby minut na godziny i minuty – szukamy, ile pełnych „sześćdziesiątek” mieści się w środku:
+- $150\text{ min} = 120\text{ min} + 30\text{ min} = \mathbf{2\text{ h } 30\text{ min}}$ (bo $2 \cdot 60 = 120$),
+- $200\text{ s} = 180\text{ s} + 20\text{ s} = \mathbf{3\text{ min } 20\text{ s}}$ (bo $3 \cdot 60 = 180$).
+
+```callout
+kind: zapamietaj
+title: Wielokrotności liczby 60, które warto znać na pamięć
+text: '$1 \cdot 60 = 60$ · $2 \cdot 60 = 120$ · $3 \cdot 60 = 180$ · $4 \cdot 60 = 240$ · $5 \cdot 60 = 300$. Dzięki nim w sekundę zamienisz minuty na godziny i sekundy na minuty!'
+```
+
+## Twoja kolej
+
+Wyobraź sobie tarczę jednej godziny rozprostowaną w oś minut od **0** do **60**. Zaznacz właściwy punkt!
+
+```numberline
+title: Oś minut jednej godziny
+task: 'Zaznacz na osi, ile minut oznacza 3 kwadranse.'
+min: 0
+max: 60
+subdivisions: 1
+target: 45
+tolerance: 0.5
+```
+
+```match
+title: Połącz równe odcinki czasu
+pairs:
+  - { left: '1 h 20 min', right: '80 min' }
+  - { left: '100 min', right: '1 h 40 min' }
+  - { left: '2 min 15 s', right: '135 s' }
+  - { left: 'półtorej godziny', right: '90 min' }
+  - { left: '3 min 10 s', right: '190 s' }
+```
+
+```order
+title: Kto dobiegł najszybciej?
+task: 'Ułóż czasy biegu na 600 metrów od najkrótszego (zwycięzcy) do najdłuższego.'
+items:
+  - '95 s'
+  - '1 min 40 s'
+  - '2 min 5 s'
+  - '130 s'
+  - '2 min 15 s'
+```
+
+```reveal
+title: Zadanie 1 – skok do pełnej godziny
+prompt: 'Warsztaty plastyczne zaczęły się o 10:25, a zakończyły o 12:10. Ile czasu trwały?'
+hint: 'Zrób skoki: 10:25 → 11:00 → 12:00 → 12:10.'
+answer: 'Od 10:25 do 11:00 mija 35 minut. Od 11:00 do 12:00 mija 1 godzina. Od 12:00 do 12:10 mija 10 minut. Razem: $1\text{ h} + 35\text{ min} + 10\text{ min} = \mathbf{1\text{ h } 45\text{ min}}$.'
+```
+
+```reveal
+title: Zadanie 2 – pieczenie ciasta
+prompt: 'Hania włożyła ciasto do piekarnika o 15:45. Ciasto musi się piec przez 50 minut. O której godzinie trzeba je wyjąć?'
+hint: 'Najpierw doskocz od 15:45 do 16:00 (to 15 minut). Ile minut zostanie do dopieczenia?'
+answer: 'Od 15:45 do 16:00 mija 15 minut. Z 50 minut zostaje $50 - 15 = 35$ minut. Dodajemy je po 16:00 → ciasto trzeba wyjąć o **16:35**.'
+```
+
+```reveal
+title: Zadanie 3 – nocna podróż
+prompt: 'Autobus wyruszył w podróż o 23:20 i dojechał na miejsce o 1:05 w nocy. Ile trwała podróż?'
+hint: 'Zrób przystanek o północy (24:00, czyli 0:00).'
+answer: 'Od 23:20 do północy (24:00) mija 40 minut. Od 0:00 do 1:05 mija 1 godzina i 5 minut. Razem: $1\text{ h} + 40\text{ min} + 5\text{ min} = \mathbf{1\text{ h } 45\text{ min}}$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Obliczenia zegarowe
+questions:
+  - question: 'Koncert rozpoczął się o 17:50 i zakończył o 19:25. Ile trwał?'
+    options:
+      - text: '1 h 35 min'
+        correct: true
+      - text: '1 h 75 min'
+        feedback: '75 minut to więcej niż godzina! Sprawdź skok: 17:50 → 18:00 (10 min) + 1 h + 25 min.'
+      - text: '2 h 35 min'
+        feedback: 'Od 18:00 do 19:00 jest tylko 1 pełna godzina.'
+      - text: '1 h 25 min'
+        feedback: 'Brakuje jeszcze 10 minut od 17:50 do 18:00.'
+    explanation: 'Skoki: 17:50 → 18:00 (10 min), 18:00 → 19:00 (1 h), 19:00 → 19:25 (25 min). Razem 1 h 35 min.'
+  - question: 'Lekcja zaczęła się o 11:35 i trwała 45 minut. O której godzinie zadzwonił dzwonek na przerwę?'
+    options:
+      - text: '12:20'
+        correct: true
+      - text: '11:80'
+        feedback: 'Zegar nie pokazuje 80 minut – zamień 60 minut na pełną godzinę!'
+      - text: '12:15'
+        feedback: 'Od 11:35 do 12:00 mija 25 min, więc zostaje $45 - 25 = 20$ min.'
+      - text: '12:10'
+  - question: 'Filip musi być na dworcu o 9:15. Dojazd trwa 40 minut. O której godzinie najpóźniej musi wyjść?'
+    options:
+      - text: '8:35'
+        correct: true
+      - text: '8:25'
+        feedback: 'Od 9:15 do 9:00 cofamy 15 min, zostaje jeszcze 25 min: $60 - 25 = 35$.'
+      - text: '8:45'
+        feedback: 'Z 8:45 do 9:15 jest tylko 30 minut.'
+      - text: '9:55'
+        feedback: 'Czas trzeba cofnąć, a nie dodać!'
+    explanation: 'Cofamy 15 min do 9:00, a potem jeszcze 25 min: $9:00 - 25\text{ min} = 8:35$.'
+  - question: 'Ile to jest 215 sekund?'
+    options:
+      - text: '3 min 35 s'
+        correct: true
+      - text: '2 min 15 s'
+        feedback: 'Minuta ma 60 sekund, nie 100! $2\text{ min } 15\text{ s}$ to tylko 135 sekund.'
+      - text: '3 min 25 s'
+        feedback: '$3 \cdot 60 = 180$, a $215 - 180 = 35$.'
+      - text: '4 min 15 s'
+        feedback: '4 minuty to już 240 sekund.'
+  - question: 'Film trwał 2 h 10 min, a serial miał trzy odcinki po 45 minut. Co trwało dłużej i o ile?'
+    options:
+      - text: 'trzy odcinki serialu – o 5 minut dłużej'
+        correct: true
+      - text: 'film – o 5 minut dłużej'
+        feedback: 'Sprawdź w minutach: film to $120 + 10 = 130$ min, a serial to $3 \cdot 45 = 135$ min.'
+      - text: 'trwały dokładnie tyle samo'
+      - text: 'trzy odcinki serialu – o 15 minut dłużej'
+    explanation: 'Film: $2 \cdot 60 + 10 = 130$ min. Serial: $3 \cdot 45 = 135$ min. Serial trwał o $135 - 130 = 5$ minut dłużej.'
+```
+
+## Podsumowanie
+
+- Czas trwania najprościej liczyć metodą **skoku do pełnej godziny** (np. $14:40 \to 15:00 \to 16:00 \to 16:15$).
+- Przy dodawaniu i cofaniu czasu zawsze pamiętamy, że pełna godzina to **60 minut**, a po **24:00** zaczyna się **0:00** nowego dnia.
+- Przed porównaniem dwóch odcinków czasu zamieniamy je na **tę samą jednostkę**, korzystając z wielokrotności liczby 60 (60, 120, 180, 240, 300).

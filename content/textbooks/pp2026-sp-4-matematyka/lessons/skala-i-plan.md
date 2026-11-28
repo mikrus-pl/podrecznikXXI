@@ -1,0 +1,183 @@
+---
+title: Skala i plan
+requirements: ["kl4-6.2.11"]
+minutes: 45
+status: szkic
+goals:
+  - odczytasz, co oznacza skala pomniejszająca (np. 1:100) i powiększająca (np. 2:1),
+  - obliczysz rzeczywistą długość przedmiotu na podstawie jego wymiaru na planie w skali,
+  - obliczysz, jakiej długości odcinek narysować na planie, gdy znasz wymiar rzeczywisty.
+keywords: [skala, plan, mapa, skala pomniejszająca, skala powiększająca, skala naturalna]
+---
+
+## Pokój na kartce i biedronka pod lupą
+
+Hania chce urządzić na nowo swój pokój, który ma długość **4 m** i szerokość **3 m**. Oczywiście nie zmieści ścian na kartce z zeszytu! Musi narysować pokój dużo mniejszy, ale tak, żeby wszystko zachowało prawdziwe proporcje – biurko nie może być na rysunku większe od łóżka.
+
+Tego samego dnia Bartek robi na przyrodę plakat o biedronce. Biedronka ma tylko **6 mm** długości – gdyby narysował ją w prawdziwych wymiarach, z tylnej ławki nikt nie zobaczyłby jej kropek. Bartek musi więc owada **powiększyć**.
+
+I plan pokoju Hani, i rysunek biedronki Bartka potrzebują tej samej rzeczy: **skali**.
+
+## Co oznaczają dwie liczby z dwukropkiem?
+
+Skalę zapisujemy za pomocą dwóch liczb rozdzielonych dwukropkiem, na przykład **1 : 100** albo **5 : 1**. Kolejność liczb jest święta i nigdy się nie zmienia:
+
+> **pierwsza liczba** dotyczy **rysunku (planu, mapy)** : **druga liczba** dotyczy **rzeczywistości**.
+
+```steps
+title: Trzy rodzaje skali – zobacz różnicę
+steps:
+  - icon: 🪞
+    title: 'Skala 1 : 1 (naturalna)'
+    text: '**1 cm na rysunku to 1 cm w rzeczywistości.** Rysunek ma dokładnie takie same wymiary jak prawdziwy przedmiot – tak powstaje na przykład odrysowana na kartce linijka albo dłoń.'
+  - icon: 🏠
+    title: 'Skala 1 : 100 (pomniejszająca)'
+    text: '**1 cm na planie to 100 cm w rzeczywistości.** A przecież $100\text{ cm} = 1\text{ m}$! Rysunek jest **100 razy mniejszy** niż prawdziwy pokój. Każde $1\text{ m}$ pokoju rysujemy jako $1\text{ cm}$ na kartce.'
+  - icon: 🐞
+    title: 'Skala 2 : 1 albo 5 : 1 (powiększająca)'
+    text: 'W skali **2 : 1** odcinek o długości **2 cm na rysunku to 1 cm w rzeczywistości**. Rysunek jest **2 razy większy** od oryginału! W skali **5 : 1** każdy wymiar na rysunku jest **5 razy większy** – biedronka długości 6 mm ma na plakacie $6\text{ mm} \cdot 5 = 30\text{ mm} = 3\text{ cm}$.'
+done: Teraz już nie pomylę 1:2 z 2:1!
+```
+
+```callout
+kind: definicja
+title: Skala
+text: '**Skala** mówi, ile razy wymiary na planie, rysunku lub mapie zostały pomniejszone albo powiększone w stosunku do rzeczywistości. Zapis $1 : 50$ oznacza pomniejszenie 50 razy, a zapis $3 : 1$ – powiększenie 3 razy.'
+```
+
+```callout
+kind: uwaga
+title: Nie myl kolejności liczb!
+text: 'Skala **1 : 2** i skala **2 : 1** to dwie zupełnie różne rzeczy. W skali **1 : 2** rysunek jest 2 razy **mniejszy** od oryginału. W skali **2 : 1** rysunek jest 2 razy **większy** od oryginału.'
+```
+
+## Liczymy w dwie strony
+
+Mając skalę, potrafimy odpowiedzieć na dwa pytania: „Jakie to jest w rzeczywistości?” oraz „Jakie to będzie na planie?”.
+
+```steps
+title: Jak obliczać długości w skali?
+steps:
+  - icon: 🗺️
+    title: Z planu do rzeczywistości (skala pomniejszająca)
+    text: 'Na planie mieszkania w skali **1 : 100** ściana ma długość **5 cm**. W rzeczywistości ściana jest 100 razy dłuższa: $5\text{ cm} \cdot 100 = 500\text{ cm} = \mathbf{5\text{ m}}$.'
+  - icon: ✏️
+    title: Z rzeczywistości na plan (skala pomniejszająca)
+    text: 'Łóżko Hani ma długość **2 m** ($200\text{ cm}$). Jak długie będzie na planie w skali **1 : 50**? Dzielimy wymiar rzeczywisty przez 50: $200\text{ cm} : 50 = \mathbf{4\text{ cm}}$.'
+  - icon: 🔍
+    title: Z rzeczywistości na rysunek (skala powiększająca)
+    text: 'Mrówka ma długość **4 mm**. Rysujemy ją w skali **10 : 1** (10 razy większą): $4\text{ mm} \cdot 10 = 40\text{ mm} = \mathbf{4\text{ cm}}$.'
+  - icon: 📐
+    title: Z rysunku do rzeczywistości (skala powiększająca)
+    text: 'Na ilustracji w skali **2 : 1** śrubka ma długość **6 cm**. Skoro rysunek jest 2 razy większy, to prawdziwa śrubka jest 2 razy krótsza: $6\text{ cm} : 2 = \mathbf{3\text{ cm}}$.'
+done: Znam oba kierunki!
+```
+
+## Skala na mapach turystycznych
+
+Na planach domów czy boisk spotkasz skale takie jak `1 : 50`, `1 : 100` albo `1 : 1000`. Na mapach miast i gór liczby są jeszcze większe, na przykład **1 : 100 000**.
+
+Jak szybko odczytać, ile kilometrów kryje się w `1 cm` na mapie w skali `1 : 100 000`? Zastosuj prosty dwustopniowy trik:
+1. $1\text{ cm}$ na mapie to $100\ 000\text{ cm}$ w terenie.
+2. Skreślasz **dwa zera** (bo $1\text{ m} = 100\text{ cm}$) → dostajesz $1000\text{ m}$.
+3. Skreślasz jeszcze **trzy zera** (bo $1\text{ km} = 1000\text{ m}$) → dostajesz **$1\text{ km}$**!
+
+```callout
+kind: wskazowka
+title: Trik na zera przy mapach
+text: 'Aby zamienić centymetry na metry, dzielimy przez 100 (ucinamy 2 zera). Aby zamienić centymetry od razu na kilometry, dzielimy przez $100\ 000$ (ucinamy 5 zer). Dlatego na mapie w skali **1 : 200 000** jeden centymetr odpowiada **2 km** w terenie!'
+```
+
+## Twoja kolej
+
+```match
+title: Połącz skalę z jej znaczeniem
+pairs:
+  - { left: '1 : 1', right: 'wymiary bez zmian (skala naturalna)' }
+  - { left: '1 : 100', right: '1 cm na planie to 1 m w rzeczywistości' }
+  - { left: '1 : 50', right: '1 cm na planie to 50 cm w rzeczywistości' }
+  - { left: '2 : 1', right: 'rysunek jest 2 razy większy od oryginału' }
+  - { left: '1 : 100 000', right: '1 cm na mapie to 1 km w terenie' }
+```
+
+```reveal
+title: Zadanie 1 – pokój Hani
+prompt: 'Pokój Hani ma wymiary 4 m na 3 m. Jakie wymiary będzie miał prostokąt przedstawiający ten pokój na planie w skali 1 : 100, a jakie w skali 1 : 50?'
+hint: Najpierw zamień metry na centymetry ($4\text{ m} = 400\text{ cm}$, $3\text{ m} = 300\text{ cm}$), a potem podziel przez liczbę ze skali.
+answer: 'W skali **1 : 100**: $400\text{ cm} : 100 = 4\text{ cm}$ oraz $300\text{ cm} : 100 = 3\text{ cm}$ (prostokąt **4 cm na 3 cm**). W skali **1 : 50**: $400\text{ cm} : 50 = 8\text{ cm}$ oraz $300\text{ cm} : 50 = 6\text{ cm}$ (prostokąt **8 cm na 6 cm**).'
+```
+
+```reveal
+title: Zadanie 2 – trasa na mapie
+prompt: 'Na mapie turystycznej w skali 1 : 100 000 szlak od schroniska do punktu widokowego ma długość 7 cm. Ile kilometrów ma ten szlak w rzeczywistości?'
+hint: Sprawdź, ilu kilometrom odpowiada 1 cm na tej mapie.
+answer: 'W skali $1 : 100\ 000$ każdy $1\text{ cm}$ na mapie to $100\ 000\text{ cm} = 1000\text{ m} = 1\text{ km}$ w terenie. Zatem $7\text{ cm}$ na mapie to **$7\text{ km}$** w rzeczywistości.'
+```
+
+```reveal
+title: Zadanie 3 – moneta pod lupą
+prompt: 'Na rysunku w skali 3 : 1 średnica koła przedstawiającego guzik wynosi 6 cm. Jaką średnicę ma prawdziwy guzik?'
+hint: 'Czy w skali 3 : 1 rysunek jest większy, czy mniejszy niż prawdziwy guzik?'
+answer: 'Skala **3 : 1** powiększa 3 razy, więc prawdziwy guzik jest 3 razy mniejszy niż na rysunku: $6\text{ cm} : 3 = \mathbf{2\text{ cm}}$ (czyli 20 mm).'
+```
+
+## Sprawdź się
+
+```quiz
+title: Skala i plan
+questions:
+  - question: 'Co oznacza skala 1 : 20?'
+    options:
+      - text: '1 cm na planie odpowiada 20 cm w rzeczywistości.'
+        correct: true
+      - text: '20 cm na planie odpowiada 1 cm w rzeczywistości.'
+        feedback: Pierwsza liczba w skali zawsze dotyczy planu, a druga – rzeczywistości.
+      - text: 'Rysunek jest 20 razy większy niż prawdziwy przedmiot.'
+        feedback: 'Powiększenie 20 razy zapisalibyśmy jako 20 : 1.'
+      - text: '1 cm na planie to 20 m w rzeczywistości.'
+        feedback: W skali po obu stronach dwukropka obowiązują te same jednostki (cm do cm).
+  - question: 'Odcinek długości 12 m narysowano na planie w skali 1 : 100. Jaką ma długość na planie?'
+    options:
+      - text: '12 cm'
+        correct: true
+      - text: '120 cm'
+        feedback: '12 m to 1200 cm, a $1200 : 100 = 12$.'
+      - text: '12 mm'
+      - text: '1200 cm'
+    explanation: 'W skali 1 : 100 każdy 1 m w rzeczywistości to 1 cm na planie, więc 12 m to 12 cm.'
+  - question: 'Biedronkę o długości 5 mm narysowano w skali 4 : 1. Jaką długość ma na rysunku?'
+    options:
+      - text: '20 mm (czyli 2 cm)'
+        correct: true
+      - text: '9 mm'
+        feedback: Skala mówi „ile razy większy”, a nie „o ile większy” – mnożymy, nie dodajemy.
+      - text: '40 mm'
+      - text: '5 mm'
+  - question: 'Na planie w skali 1 : 50 długość klasy wynosi 16 cm. Ile metrów ma klasa w rzeczywistości?'
+    options:
+      - text: '8 m'
+        correct: true
+      - text: '80 m'
+        feedback: '$16\text{ cm} \cdot 50 = 800\text{ cm}$, a $800\text{ cm}$ to $8\text{ m}$.'
+      - text: '32 m'
+      - text: '800 m'
+    explanation: '$16\text{ cm} \cdot 50 = 800\text{ cm} = 8\text{ m}$.'
+  - question: Które z podanych skal są skalami powiększającymi?
+    multiple: true
+    options:
+      - text: '2 : 1'
+        correct: true
+      - text: '10 : 1'
+        correct: true
+      - text: '1 : 5'
+        feedback: 'Skala 1 : 5 zmniejsza 5 razy.'
+      - text: '1 : 1'
+        feedback: 'Skala 1 : 1 pozostawia wymiary bez zmian.'
+```
+
+## Podsumowanie
+
+- Zapis skali ma zawsze stałą kolejność: **rysunek : rzeczywistość** (w tej samej jednostce).
+- Skala **1 : 1** to skala naturalna, skale typu **1 : 50** czy **1 : 100** **pomniejszają**, a skale typu **2 : 1** czy **5 : 1** **powiększają**.
+- Aby z wymiaru na planie w skali `1 : 100` otrzymać wymiar rzeczywisty, **mnożymy** przez 100. Aby przejść z rzeczywistości na plan, **dzielimy** przez 100.
+- Przy mapach w skali `1 : 100 000` pamiętaj, że $100\ 000\text{ cm} = 1000\text{ m} = 1\text{ km}$.

@@ -1,0 +1,207 @@
+---
+title: Odwrotność i dzielenie ułamków zwykłych
+requirements: ["kl4-6.1.27"]
+minutes: 45
+status: szkic
+goals:
+  - wyznaczysz odwrotność ułamka zwykłego, liczby naturalnej i liczby mieszanej (oraz wyjaśnisz, dlaczego 0 nie ma odwrotności),
+  - zrozumiesz obrazowo, dlaczego dzielenie przez ułamek jest równe mnożeniu przez jego odwrotność,
+  - podzielisz dowolne ułamki zwykłe, liczby naturalne i liczby mieszane, pamiętając o kolejności kroków.
+keywords: [liczby odwrotne, odwrotność ułamka, dzielenie ułamków, liczby mieszane]
+---
+
+## Zagadka na rozgrzewkę – pary, które dają jedynkę
+
+Zanim przejdziemy do dzielenia, rozwiąż krótką zagadkę: przez jaką liczbę trzeba pomnożyć $\frac{3}{4}$, żeby otrzymać dokładnie **$1$**?
+
+Sprawdźmy:
+
+$$
+\frac{3}{4} \cdot \frac{4}{3} = \frac{12}{12} = 1
+$$
+
+Wystarczyło zamienić licznik z mianownikiem! Takie dwie liczby mają w matematyce swoją nazwę.
+
+```callout
+kind: definicja
+title: Liczby odwrotne
+text: 'Dwie liczby, których iloczyn jest równy **$1$**, nazywamy **liczbami odwrotnymi**. Na przykład odwrotnością $\frac{3}{4}$ jest $\frac{4}{3}$ (czyli $1\frac{1}{3}$), a odwrotnością $5$ (czyli $\frac{5}{1}$) jest $\frac{1}{5}$. Jedynka jest odwrotnością samej siebie ($1 \cdot 1 = 1$), natomiast **liczba $0$ nie ma odwrotności**, ponieważ żadna liczba pomnożona przez $0$ nie da $1$!'
+```
+
+A jak znaleźć odwrotność **liczby mieszanej**, na przykład $1\frac{2}{3}$? Bardzo prosto: najpierw zamieniasz ją na ułamek niewłaściwy ($1\frac{2}{3} = \frac{5}{3}$), a dopiero potem zamieniasz licznik z mianownikiem – otrzymujesz $\frac{3}{5}$! Sprawdź: $\frac{5}{3} \cdot \frac{3}{5} = 1$.
+
+| liczba | zapis jako ułamek | odwrotność | sprawdzenie iloczynu |
+|---|---|---|---|
+| $\frac{3}{5}$ | $\frac{3}{5}$ | $\frac{5}{3} = 1\frac{2}{3}$ | $\frac{3}{5} \cdot \frac{5}{3} = 1$ |
+| $4$ | $\frac{4}{1}$ | $\frac{1}{4}$ | $4 \cdot \frac{1}{4} = 1$ |
+| $\frac{1}{7}$ | $\frac{1}{7}$ | $7$ | $\frac{1}{7} \cdot 7 = 1$ |
+| $1\frac{2}{3}$ | $\frac{5}{3}$ | $\frac{3}{5}$ | $\frac{5}{3} \cdot \frac{3}{5} = 1$ |
+
+Poćwicz znajdowanie liczb odwrotnych, łącząc pary!
+
+```match
+title: Połącz każdą liczbę z jej odwrotnością
+pairs:
+  - { left: '$\frac{2}{7}$', right: '$3\frac{1}{2}$' }
+  - { left: '$5$', right: '$\frac{1}{5}$' }
+  - { left: '$1\frac{3}{4}$', right: '$\frac{4}{7}$' }
+  - { left: '$\frac{1}{9}$', right: '$9$' }
+  - { left: '$2\frac{1}{2}$', right: '$\frac{2}{5}$' }
+```
+
+## Dlaczego dzielenie przez ułamek to mnożenie przez odwrotność?
+
+Wiele osób zna na pamięć regułkę „pomnóż przez odwrotność”, ale mało kto potrafi wyjaśnić, **dlaczego** to naprawdę działa. Odkryjmy to raz na zawsze z pomocą dzbanka soku Poli!
+
+Pamiętasz z klasy IV, że dzielenie odpowiada na pytanie o **mieszczenie**: *ile razy jedna porcja mieści się w drugiej*? Zobacz, jak naturalnie prowadzi to do naszej reguły!
+
+```steps
+title: Sok Poli – skąd bierze się mnożenie przez odwrotność?
+steps:
+  - icon: 🧃
+    title: Krok 1 – ile trzecich mieści się w 2 litrach?
+    text: 'Pola ma **$2$ litry** soku jabłkowego i rozlewa go do kubków po **$\frac{1}{3}$ litra**. W $1$ litrze mieszczą się dokładnie **$3$** takie kubki, więc w $2$ litrach zmieści się $2 \cdot 3 = 6$ kubków! Zatem $2 : \frac{1}{3} = 2 \cdot 3 = 6$.'
+  - icon: 🥛
+    title: Krok 2 – a gdyby kubki były 2 razy większe (po 2/3 litra)?
+    text: 'Jeśli każdy kubek mieści **$\frac{2}{3}$ litra** (dwa razy więcej niż $\frac{1}{3}$), to Pola napełni **dwa razy mniej** kubków! Dzielimy poprzedni wynik przez $2$: $2 : \frac{2}{3} = (2 \cdot 3) : 2 = 2 \cdot \frac{3}{2} = 3$ kubki.'
+  - icon: 📐
+    title: Krok 3 – teraz dzielimy ułamek przez ułamek!
+    text: 'Ile razy $\frac{1}{3}$ mieści się w $\frac{3}{4}$? Skoro w $1$ mieszczą się $3$ trzecie, to w $\frac{3}{4}$ mieści się $\frac{3}{4} \cdot 3 = \frac{9}{4}$ trzecich.'
+  - icon: 💡
+    title: Krok 4 – ile razy 2/3 mieści się w 3/4?
+    text: 'Porcja $\frac{2}{3}$ jest **2 razy większa** niż $\frac{1}{3}$, więc zmieści się **2 razy mniej razy**: $\frac{3}{4} : \frac{2}{3} = \left(\frac{3}{4} \cdot 3\right) : 2 = \frac{3}{4} \cdot \frac{3}{2} = \frac{9}{8} = 1\frac{1}{8}$!'
+  - title: Odkrycie!
+    text: 'Dzielenie przez $\frac{a}{b}$ zawsze oznacza: najpierw sprawdź, ile jest małych części (pomnóż przez $b$), a potem pogrupuj je po $a$ (podziel przez $a$). A to dokładnie tyle samo, co **pomnożyć przez odwrotność $\frac{b}{a}$**!'
+done: Teraz to wreszcie ma pełny sens!
+```
+
+```callout
+kind: ciekawostka
+title: Drugi dowód – przez wspólny mianownik!
+text: 'Możesz sprawdzić $\frac{3}{4} : \frac{2}{3}$ jeszcze inaczej! Sprowadź oba ułamki do wspólnego mianownika $12$: $\frac{3}{4} : \frac{2}{3} = \frac{9}{12} : \frac{8}{12}$. Ile razy $8$ dwunastych mieści się w $9$ dwunastych? Dokładnie tyle samo razy, ile $8$ jabłek mieści się w $9$ jabłkach, czyli $9 : 8 = \frac{9}{8} = 1\frac{1}{8}$! Obie drogi dają identyczny wynik.'
+```
+
+Zaznacz wynik dzielenia $\frac{3}{4} : \frac{2}{3}$ na osi liczbowej!
+
+```numberline
+title: 'Oś liczbowa – wynik dzielenia 3/4 : 2/3'
+task: 'Oblicz $\frac{3}{4} : \frac{2}{3}$ i zaznacz otrzymany wynik na osi liczbowej (jedna działka to $\frac{1}{8}$).'
+min: 0
+max: 2
+subdivisions: 8
+target: 1.125
+tolerance: 0.01
+```
+
+## Dzielenie z liczbami mieszanymi i dwie złote przestrogi
+
+Kiedy w dzieleniu pojawiają się liczby naturalne lub liczby mieszane, postępujemy spokojnie i w stałej kolejności:
+
+- **Liczby mieszane** zawsze najpierw zamieniamy na **ułamki niewłaściwe**:
+  $$2\frac{1}{4} : 1\frac{1}{2} = \frac{9}{4} : \frac{3}{2} = \frac{9}{4} \cdot \frac{2}{3} = \frac{3 \cdot 1}{2 \cdot 1} = \frac{3}{2} = 1\frac{1}{2}$$
+- **Liczbę naturalną** zapisujemy z mianownikiem $1$ (np. $3 = \frac{3}{1}$, więc jej odwrotność to $\frac{1}{3}$):
+  $$\frac{6}{7} : 3 = \frac{6}{7} \cdot \frac{1}{3} = \frac{2}{7}$$
+  Sprawdź zdrowym rozsądkiem: 6 siódmych podzielone równo między 3 osoby to rzeczywiście 2 siódme dla każdej!
+
+```callout
+kind: uwaga
+title: Dwie pułapki, na które nie dasz się złapać!
+text: '1. Odwracamy ZAWSZE **drugą liczbę (dzielnik)**, nigdy pierwszej (dzielnej)! Dzielenie nie jest przemienne.  \n2. Skracamy dopiero **PO** zamianie dzielenia na mnożenie! W zapisie $\frac{3}{4} : \frac{2}{3}$ NIE wolno skracać trójek na krzyż – po zamianie na $\frac{3}{4} \cdot \frac{3}{2}$ obie trójki stoją w liczniku i mnożą się, dając $9$!'
+```
+
+Ułóż etapy obliczania $2\frac{1}{4} : 1\frac{1}{2}$ w odpowiedniej kolejności!
+
+```order
+title: Kolejność kroków przy dzieleniu liczb mieszanych
+task: 'Ułóż etapy obliczania $2\frac{1}{4} : 1\frac{1}{2}$ od pierwszego kroku do ostatniego.'
+items:
+  - 'Zamień obie liczby mieszane na ułamki niewłaściwe: $\frac{9}{4} : \frac{3}{2}$.'
+  - 'Zastąp dzielenie mnożeniem przez odwrotność dzielnika: $\frac{9}{4} \cdot \frac{2}{3}$.'
+  - 'Skróć liczniki z mianownikami ($9$ z $3$ oraz $2$ z $4$): $\frac{3}{2} \cdot \frac{1}{1}$.'
+  - 'Pomnóż i wyłącz całości: $\frac{3}{2} = 1\frac{1}{2}$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Odwrotność i dzielenie ułamków
+questions:
+  - question: 'Jaka jest odwrotność liczby mieszanej $1\frac{2}{5}$?'
+    options:
+      - text: '$\frac{5}{7}$'
+        correct: true
+      - text: '$1\frac{5}{2}$'
+        feedback: 'Najpierw zamień $1\frac{2}{5}$ na ułamek niewłaściwy ($\frac{7}{5}$), a dopiero potem go odwróć!'
+      - text: '$\frac{7}{5}$'
+        feedback: '$\frac{7}{5}$ to ta sama liczba co $1\frac{2}{5}$, a nie jej odwrotność.'
+      - text: '$\frac{2}{7}$'
+    explanation: '$1\frac{2}{5} = \frac{7}{5}$, więc jej odwrotnością jest $\frac{5}{7}$ (bo $\frac{7}{5} \cdot \frac{5}{7} = 1$).'
+  - question: 'Ile wynosi $4 : \frac{2}{5}$?'
+    options:
+      - text: '$10$'
+        correct: true
+      - text: '$1\frac{3}{5}$'
+        feedback: 'Tu pomnożono $4$ przez $\frac{2}{5}$ zamiast przez odwrotność $\frac{5}{2}$!'
+      - text: '$\frac{1}{10}$'
+        feedback: 'Odwracamy drugą liczbę ($\frac{2}{5}$), a nie pierwszą ($4$)!'
+      - text: '$8$'
+    explanation: '$4 : \frac{2}{5} = 4 \cdot \frac{5}{2} = 2 \cdot 5 = 10$. W $4$ całościach mieści się $10$ porcji po $\frac{2}{5}$.'
+  - question: 'Oblicz $\frac{5}{6} : \frac{10}{9}$.'
+    options:
+      - text: '$\frac{3}{4}$'
+        correct: true
+      - text: '$1\frac{1}{3}$'
+        feedback: 'Sprawdź, którą liczbę odwrócono – odwracamy zawsze dzielnik ($\frac{10}{9}$).'
+      - text: '$\frac{25}{27}$'
+        feedback: 'To wynik mnożenia $\frac{5}{6} \cdot \frac{10}{9}$, a my dzielimy!'
+      - text: '$\frac{1}{2}$'
+    explanation: '$\frac{5}{6} : \frac{10}{9} = \frac{5}{6} \cdot \frac{9}{10}$. Po skróceniu $5$ z $10$ i $9$ z $6$ dostajemy $\frac{1 \cdot 3}{2 \cdot 2} = \frac{3}{4}$.'
+  - question: 'Ile wynosi $1\frac{3}{5} : 2\frac{2}{5}$?'
+    options:
+      - text: '$\frac{2}{3}$'
+        correct: true
+      - text: '$1\frac{1}{2}$'
+      - text: '$\frac{3}{4}$'
+      - text: '$3\frac{21}{25}$'
+        feedback: 'Zamień liczby na ułamki niewłaściwe ($\frac{8}{5}$ i $\frac{12}{5}$) i pomnóż przez odwrotność drugiej.'
+    explanation: '$\frac{8}{5} : \frac{12}{5} = \frac{8}{5} \cdot \frac{5}{12} = \frac{8}{12} = \frac{2}{3}$.'
+  - question: 'Bartek ma $3\frac{1}{2}\text{ m}$ wstążki i tnie ją na równe kawałki po $\frac{1}{4}\text{ m}$. Ile takich kawałków otrzyma?'
+    options:
+      - text: '$14$'
+        correct: true
+      - text: '$7$'
+        feedback: 'W $1$ metrze mieszczą się $4$ ćwierćmetrowe kawałki, więc w $3\frac{1}{2}\text{ m}$ będzie ich więcej niż $12$!'
+      - text: '$12$'
+        feedback: 'Nie zapomnij o jeszcze pół metra wstążki – z niego powstaną $2$ dodatkowe kawałki.'
+      - text: '$\frac{7}{8}$'
+        feedback: 'Trzeba podzielić długość wstążki przez długość jednego kawałka, a nie pomnożyć.'
+    explanation: '$3\frac{1}{2} : \frac{1}{4} = \frac{7}{2} \cdot 4 = 7 \cdot 2 = 14$ kawałków.'
+```
+
+```reveal
+title: Zadanie 1 – poćwicz cztery typy dzielenia
+prompt: 'Oblicz i zapisz wynik w najprostszej postaci:  \na) $\frac{4}{9} : \frac{2}{3}$  \nb) $\frac{8}{11} : 4$  \nc) $6 : \frac{3}{4}$  \nd) $2\frac{2}{3} : 1\frac{1}{9}$'
+hint: 'Pamiętaj: najpierw zamień liczby mieszane na niewłaściwe, potem zamień dzielenie na mnożenie przez odwrotność dzielnika, a dopiero na końcu skracaj!'
+answer: 'a) $\frac{4}{9} \cdot \frac{3}{2} = \frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}$  \nb) $\frac{8}{11} \cdot \frac{1}{4} = \frac{2}{11}$  \nc) $6 \cdot \frac{4}{3} = 2 \cdot 4 = 8$  \nd) $\frac{8}{3} : \frac{10}{9} = \frac{8}{3} \cdot \frac{9}{10} = \frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5} = 2\frac{2}{5}$.'
+```
+
+```reveal
+title: Zadanie 2 – dzbanek kakao Mai
+prompt: 'Maja przygotowała w dużym dzbanku $2\frac{1}{4}\text{ l}$ ciepłego kakao i rozlewa je do filiżanek o pojemności $\frac{3}{8}\text{ l}$. Ile pełnych filiżanek napełni?'
+hint: 'Zadaj pytanie o mieszczenie: ile razy $\frac{3}{8}\text{ l}$ mieści się w $2\frac{1}{4}\text{ l}$?'
+answer: '$2\frac{1}{4} : \frac{3}{8} = \frac{9}{4} : \frac{3}{8} = \frac{9}{4} \cdot \frac{8}{3} = 3 \cdot 2 = 6$. Maja napełni dokładnie **$6$ filiżanek**.'
+```
+
+```reveal
+title: Zadanie 3 – czy dzielenie zawsze zmniejsza?
+prompt: 'Oblicz dwa ilorazy: $3 : \frac{1}{2}$ oraz $3 : 1\frac{1}{2}$. Wyjaśnij własnymi słowami, dlaczego dzielenie przez ułamek właściwy daje wynik **większy** od dzielnej.'
+hint: 'Pomyśl o dzieleniu jako o liczeniu porcji: jeśli porcja jest mniejsza niż $1$ całość, czy zmieści się ich dużo, czy mało?'
+answer: '$3 : \frac{1}{2} = 3 \cdot 2 = 6$ (wynik jest większy od $3$!), natomiast $3 : 1\frac{1}{2} = 3 \cdot \frac{2}{3} = 2$ (wynik jest mniejszy od $3$). Gdy dzielimy przez liczbę mniejszą od $1$, sprawdzamy, ile **małych** porcji zmieści się w całości – a małych porcji zawsze zmieści się **więcej** niż całych jedności!'
+```
+
+## Podsumowanie
+
+- **Liczby odwrotne** to takie dwie liczby, których iloczyn wynosi $1$. Liczba **$0$ nie ma odwrotności**.
+- Odwrotność liczby mieszanej znajdujemy, zamieniając ją najpierw na ułamek niewłaściwy.
+- **Dzielenie przez ułamek** jest równe **mnożeniu przez jego odwrotność**: $\frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}$.
+- Zawsze odwracamy **dzielnik** (drugą liczbę), a skracamy dopiero **po** zamianie dzielenia na mnożenie.
