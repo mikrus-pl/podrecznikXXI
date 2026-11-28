@@ -31,6 +31,67 @@ Nierówność liniową (taką, w której niewiadoma $x$ występuje najwyżej w p
 
 Jest jednak **jedna kluczowa różnica**: gdy mnożysz lub dzielisz obie strony nierówności przez **liczbę ujemną**, znak nierówności **odwraca się w przeciwną stronę**!
 
+```scene
+model: matematyka/dwie-proste
+title: Dlaczego znak się odwraca?
+caption: 'Najpierw zobacz, co mnożenie przez −1 robi z osią liczbową, potem rozwiąż nierówność. Punkt próbny przeciągasz po osi (albo suwakiem x).'
+height: 460
+params: { tryb: nierownosc }
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: nierownosc
+    options:
+      - { value: lustro, label: 'mnożenie przez −1' }
+      - { value: nierownosc, label: nierówność }
+  - id: przyklad
+    label: Nierówność
+    type: choice
+    value: '5-3x<=17'
+    options:
+      - { value: '5-3x<=17', label: '5 − 3x ≤ 17' }
+      - { value: '3x<=-12', label: '3x ≤ −12' }
+      - { value: '2(x-3)>=5x+3', label: '2(x − 3) ≥ 5x + 3' }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 2 }
+  - { id: x, label: 'Punkt próbny x', type: slider, min: -7, max: 7, step: 0.5, value: 1 }
+steps:
+  - title: Większa leży na prawo
+    text: 'Na osi $2 < 5$: dwójka leży na lewo od piątki.'
+    state: { tryb: lustro, etap: 0 }
+  - title: Mnożymy przez −1
+    text: 'Każda liczba przechodzi na drugą stronę zera. Teraz $-2$ leży **na prawo** od $-5$, więc $-2 > -5$. Kolejność się zamieniła – dlatego zamienia się znak nierówności.'
+    state: { tryb: lustro, etap: 1 }
+  - title: Najpierw próbujemy
+    text: 'Nierówność $5 - 3x \le 17$. Dla $x = 1$ lewa strona to $5 - 3 = 2$, a $2 \le 17$ – prawda. Przesuń punkt daleko w lewo: od pewnego miejsca robi się fałsz.'
+    state: { tryb: nierownosc, przyklad: '5-3x<=17', etap: 0, x: 1 }
+  - title: Odejmujemy 5
+    text: 'Po odjęciu $5$ od obu stron: $-3x \le 12$. Odejmowanie nie zmienia znaku.'
+    state: { tryb: nierownosc, przyklad: '5-3x<=17', etap: 1, x: 1 }
+  - title: Dzielimy przez −3
+    text: 'Dzielimy przez liczbę **ujemną**, więc $\le$ zmienia się w $\ge$: $x \ge -4$. Rozwiązania to półprosta od $-4$ w prawo; pełna kropka, bo $-4$ też spełnia nierówność.'
+    state: { tryb: nierownosc, przyklad: '5-3x<=17', etap: 2, x: 1 }
+  - title: Dzielenie przez dodatnią
+    text: 'W $3x \le -12$ dzielimy przez **dodatnią** trójkę – znak zostaje: $x \le -4$. Minus po prawej stronie nic nie zmienia.'
+    state: { tryb: nierownosc, przyklad: '3x<=-12', etap: 2, x: -5 }
+  - title: Twoja kolej
+    text: 'Nierówność z zadania 1: $2(x - 3) \ge 5x + 3$. Przesuwaj punkt i znajdź granicę zbioru rozwiązań, a potem suwakiem „Etap” sprawdź rachunek.'
+    state: { tryb: nierownosc, przyklad: '2(x-3)>=5x+3', etap: 0, x: 0 }
+parts:
+  - id: nierownosc
+    name: Zapis nierówności
+    text: 'Kolejne kroki rozwiązania. Odejmowanie i dodawanie nie zmienia znaku, dzielenie przez liczbę ujemną – odwraca go.'
+  - id: punkt-probny
+    name: Punkt próbny
+    text: 'Podstawia swoje $x$ do wyjściowej nierówności. Zielony – nierówność prawdziwa, różowy – fałszywa.'
+  - id: polprosta
+    name: Zbiór rozwiązań
+    text: 'Półprosta: wszystkie liczby, dla których nierówność jest prawdziwa. Pod spodem zapis w postaci przedziału.'
+  - id: kraniec
+    name: Kraniec
+    text: 'Pełna kropka i nawias $\langle\ \rangle$ – kraniec należy do zbioru ($\le$, $\ge$). Pusta kropka i nawias $(\ )$ – nie należy ($<$, $>$).'
+```
+
 Dlaczego tak się dzieje? Sprawdź to na najprostszym przykładzie liczbowym:
 $$
 2 < 5
@@ -98,6 +159,61 @@ $$
 \Delta = b^2 - 4ac
 $$
 
+```scene
+model: matematyka/parabola-i-delta
+title: Parabola i wyróżnik Δ
+caption: 'Miejsca zerowe paraboli y = ax² + bx + c to rozwiązania równania ax² + bx + c = 0. Zmieniaj a, b i c i patrz, jak Δ decyduje o ich liczbie.'
+height: 470
+controls:
+  - { id: a, label: a, type: slider, min: -3, max: 3, step: 0.5, value: 1 }
+  - { id: b, label: b, type: slider, min: -8, max: 8, step: 1, value: -2 }
+  - { id: c, label: c, type: slider, min: -25, max: 25, step: 1, value: -3 }
+  - { id: symetria, label: 'Oś symetrii', type: toggle, value: true }
+steps:
+  - title: Równanie to wykres
+    text: 'Wykres $y = x^2 - 2x - 3$ przecina oś $x$ w dwóch punktach: $x = -1$ i $x = 3$. To dokładnie rozwiązania równania $x^2 - 2x - 3 = 0$.'
+    focus: miejsca-zerowe
+    state: { a: 1, b: -2, c: -3 }
+  - title: Δ > 0 – dwa rozwiązania
+    text: 'Przykład z przewodnika: $2x^2 - 5x - 3 = 0$. $\Delta = 25 + 24 = 49$, $\sqrt{\Delta} = 7$, więc $x_1 = -\frac{1}{2}$, $x_2 = 3$.'
+    state: { a: 2, b: -5, c: -3 }
+  - title: Δ = 0 – jedno rozwiązanie
+    text: 'Dla $x^2 - 4x + 4 = 0$ jest $\Delta = 16 - 16 = 0$. Parabola tylko **dotyka** osi $x$ w wierzchołku: $x_0 = 2$ (to przecież $(x - 2)^2 = 0$).'
+    state: { a: 1, b: -4, c: 4 }
+  - title: Δ < 0 – brak rozwiązań
+    text: 'Dla $2x^2 + 8 = 0$: $\Delta = 0 - 4 \cdot 2 \cdot 8 = -64$. Cała parabola leży nad osią $x$ – żaden $x$ nie daje zera.'
+    state: { a: 2, b: 0, c: 8 }
+  - title: Skąd √Δ we wzorze?
+    text: 'Rabata ze wstępu: $x^2 + 2x - 24 = 0$, $\Delta = 100$. Rozwiązania $-6$ i $4$ leżą symetrycznie wokół osi $x = -1$, każde w odległości $\frac{\sqrt{\Delta}}{2a} = 5$. Im mniejsza Δ, tym bliżej siebie.'
+    focus: os-symetrii
+    state: { a: 1, b: 2, c: -24 }
+  - title: Twoja kolej
+    text: 'Wróć do $x^2 - 2x - 3$ i zwiększaj $c$ suwakiem. Parabola idzie w górę, a $\Delta$ maleje. Przy jakim $c$ wychodzi $\Delta = 0$? Co dzieje się dalej?'
+    state: { a: 1, b: -2, c: -3 }
+parts:
+  - id: parabola
+    name: Parabola
+    text: 'Wykres $y = ax^2 + bx + c$. Dla $a > 0$ ramiona idą w górę, dla $a < 0$ – w dół.'
+  - id: delta
+    name: Wyróżnik Δ
+    text: '$\Delta = b^2 - 4ac$ z podstawionymi liczbami. Kolor i podświetlone pole mówią, ile rozwiązań ma równanie.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Punkty przecięcia z osią $x$ – rozwiązania równania $ax^2 + bx + c = 0$.'
+  - id: os-symetrii
+    name: Oś symetrii
+    text: 'Prosta $x = -\frac{b}{2a}$. Miejsca zerowe leżą po obu jej stronach w odległości $\frac{\sqrt{\Delta}}{2|a|}$.'
+  - id: wierzcholek
+    name: Wierzchołek
+    text: 'Najniższy (dla $a > 0$) albo najwyższy punkt paraboli. Leży na osi symetrii.'
+  - id: wyraz-wolny
+    name: Wyraz wolny c
+    text: 'Dla $x = 0$ wartość to $c$ – w tym punkcie parabola przecina oś $y$.'
+  - id: os-x
+    name: Oś x
+    text: 'Na niej czytamy rozwiązania: tam, gdzie wykres ma wartość $0$.'
+```
+
 Dlaczego $\Delta$ decyduje o liczbie rozwiązań? Ponieważ we wzorze na $x$ pojawia się **$\sqrt{\Delta}$**:
 - gdy $\Delta > 0$, pierwiastek istnieje i jest dodatni – dostajemy dwa różne rozwiązania (z plusem i z minusem przed $\sqrt{\Delta}$),
 - gdy $\Delta = 0$, mamy $\sqrt{0} = 0$, więc plus i minus dają ten sam wynik – jedno rozwiązanie,
@@ -163,6 +279,54 @@ Podstawiamy $x = 3$ do pierwszego równania: $2 \cdot 3 + 3y = 13 \implies 3y = 
 ### Trzy możliwe zakończenia układu równań
 
 Każde równanie liniowe z dwiema niewiadomymi opisuje **prostą** w układzie współrzędnych. Dlatego dla układu dwóch takich równań możliwe są dokładnie trzy sytuacje:
+
+```scene
+model: matematyka/dwie-proste
+title: Dwie proste, trzy zakończenia
+caption: 'Prosta I (niebieska) stoi w miejscu. Suwakami zmieniasz współczynniki prostej II (fioletowej) w równaniu a₂x + b₂y = c₂ i patrzysz, ile punktów wspólnych mają proste.'
+height: 470
+params: { tryb: uklad, a1: 1, b1: 2, c1: 7 }
+controls:
+  - { id: a2, label: 'a₂ (przy x)', type: slider, min: -4, max: 4, step: 1, value: 3 }
+  - { id: b2, label: 'b₂ (przy y)', type: slider, min: -4, max: 4, step: 1, value: -1 }
+  - { id: c2, label: 'c₂ (prawa strona)', type: slider, min: -10, max: 16, step: 1, value: 7 }
+steps:
+  - title: Jedno równanie – jedna prosta
+    text: 'Wszystkie pary $(x, y)$ spełniające $x + 2y = 7$ leżą na niebieskiej prostej, a pary spełniające $3x - y = 7$ – na fioletowej.'
+    state: { a1: 1, b1: 2, c1: 7, a2: 3, b2: -1, c2: 7 }
+  - title: Oznaczony – jeden punkt
+    text: 'Obie proste przechodzą przez $(3; 2)$ – to rozwiązanie z metody podstawiania. Para spełnia **oba** równania naraz.'
+    focus: punkt-wspolny
+    state: { a1: 1, b1: 2, c1: 7, a2: 3, b2: -1, c2: 7 }
+  - title: Drugi przykład z lekcji
+    text: 'Układ $2x + 3y = 13$, $5x - 3y = 8$: proste przecinają się w $\left(3; \frac{7}{3}\right)$ – tak samo jak w metodzie przeciwnych współczynników.'
+    state: { a1: 2, b1: 3, c1: 13, a2: 5, b2: -3, c2: 8 }
+  - title: Sprzeczny – równoległe
+    text: 'Weź $x + 2y = 7$ i $2x + 4y = 4$. Lewa strona drugiego to podwojona lewa pierwszego, ale prawa nie: odejmując $2 \cdot$ I, dostajemy $0 = -10$. Proste są równoległe i się nie spotykają.'
+    state: { a1: 1, b1: 2, c1: 7, a2: 2, b2: 4, c2: 4 }
+  - title: Nieoznaczony – ta sama prosta
+    text: 'Dla $2x + 4y = 14$ rachunek daje $0 = 0$. To to samo równanie pomnożone przez $2$ – proste się pokrywają, a rozwiązań jest nieskończenie wiele.'
+    state: { a1: 1, b1: 2, c1: 7, a2: 2, b2: 4, c2: 14 }
+  - title: Twoja kolej
+    text: 'Przy $a_2 = 2$, $b_2 = 4$ przesuwaj suwak $c_2$: prosta przesuwa się równolegle. Kiedy proste się pokryją? A potem zmień $a_2$ – co się stanie z układem?'
+    state: { a1: 1, b1: 2, c1: 7, a2: 2, b2: 4, c2: 8 }
+parts:
+  - id: prosta-1
+    name: Prosta I
+    text: 'Wykres pierwszego równania. Każdy jej punkt to para $(x, y)$, która je spełnia.'
+  - id: prosta-2
+    name: Prosta II
+    text: 'Wykres drugiego równania. Gdy pokrywa się z prostą I, rysujemy ją przerywaną linią.'
+  - id: punkt-wspolny
+    name: Punkt wspólny
+    text: 'Leży na obu prostych, więc spełnia oba równania – to rozwiązanie układu.'
+  - id: rachunek
+    name: Rodzaj układu
+    text: 'Gdy proste są równoległe, eliminacja daje $0 = $ liczba: fałsz (sprzeczny) albo $0 = 0$ (nieoznaczony).'
+  - id: osie
+    name: Układ współrzędnych
+    text: 'Te same jednostki na obu osiach – nachylenia prostych są prawdziwe.'
+```
 
 | rodzaj układu | co wychodzi w rachunkach? | liczba rozwiązań | obraz geometryczny dwóch prostych |
 |---|---|---|---|

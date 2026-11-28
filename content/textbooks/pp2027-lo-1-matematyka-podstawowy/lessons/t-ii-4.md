@@ -20,6 +20,55 @@ A teraz policz sumę samych kwadratów: $a^2 + b^2 = 3^2 + 2^2 = 9 + 4 = 13\ \te
 
 Chwila! **Gdzie zniknęło $12\ \text{m}^2$ tarasu?!**
 
+```scene
+model: matematyka/kwadrat-wzorow
+title: Taras o boku a + b
+caption: 'Każda kratka to 1 m². Suwakami zmieniasz a i b, przyciskiem „Dalej” powiększasz taras, a przełącznik pokazuje, co gubi błędny wzór.'
+height: 460
+params: { tryb: suma }
+controls:
+  - { id: a, label: 'Bok a', type: slider, min: 1, max: 8, step: 1, value: 3 }
+  - { id: b, label: 'Dołożone b', type: slider, min: 1, max: 6, step: 1, value: 2 }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 1, step: 1, value: 1 }
+  - { id: blad, label: 'Błąd (a + b)² = a² + b²', type: toggle, value: false }
+steps:
+  - title: Stary taras
+    text: 'Kwadrat o boku $a = 3$ ma pole $a^2 = 3 \cdot 3 = 9$ – policz kratki. Przerywana linia to kontur nowego tarasu o boku $a + b = 5$.'
+    state: { a: 3, b: 2, etap: 0, blad: false }
+  - title: Cztery kawałki
+    text: 'Po powiększeniu taras ma pole $5^2 = 25$. Cięcia wzdłuż starych krawędzi dzielą go na **cztery** części: $a^2$, $b^2$ i dwa paski.'
+    state: { a: 3, b: 2, etap: 1, blad: false }
+  - title: Dwa prostokąty ab
+    text: 'Każdy pasek ma boki $a = 3$ i $b = 2$, więc pole $ab = 6$. Pasków są **dwa** – razem $2ab = 12$.'
+    focus: prostokaty-ab
+    state: { a: 3, b: 2, etap: 1, blad: false }
+  - title: Gdzie znika 12 m²?
+    text: 'Wzór $(a + b)^2 = a^2 + b^2$ liczy tylko dwa kwadraty: $9 + 4 = 13$. Oba paski $ab$ wypadają – w tarasie zostają dwie dziury o łącznym polu $12$.'
+    state: { a: 3, b: 2, etap: 1, blad: true }
+  - title: Inne liczby, ten sam obraz
+    text: 'Dla $a = 5$, $b = 1$: $(5 + 1)^2 = 36 = 25 + 5 + 5 + 1$. Paski są wąskie, ale zawsze są dwa.'
+    state: { a: 5, b: 1, etap: 1, blad: false }
+  - title: Twoja kolej
+    text: 'Ustaw $a = 1$ i $b = 1$. Ile wynosi $(1 + 1)^2$, a ile $1^2 + 1^2$? Włączaj i wyłączaj błąd, a potem sprawdź swoje liczby suwakami.'
+    state: { a: 1, b: 1, etap: 1, blad: true }
+parts:
+  - id: kwadrat-a
+    name: Kwadrat a²
+    text: 'Stary taras: kwadrat o boku $a$, pole $a \cdot a = a^2$.'
+  - id: prostokaty-ab
+    name: Dwa prostokąty ab
+    text: 'Paski o bokach $a$ i $b$. Są dwa, więc razem dają $2ab$ – środkowy wyraz wzoru.'
+  - id: kwadrat-b
+    name: Kwadrat b²
+    text: 'Mały kwadrat w rogu o boku $b$, pole $b^2$.'
+  - id: boki
+    name: Boki
+    text: 'Bok dużego kwadratu to $a + b$, dlatego jego pole to $(a + b)^2$.'
+  - id: wzor
+    name: Rachunek
+    text: 'Pole liczone dwa razy: jako $(a + b)^2$ i jako suma czterech kawałków. Wynik zawsze ten sam.'
+```
+
 Narysuj w myślach ten duży kwadrat o boku $a + b$ i przetnij go wzdłuż starych krawędzi. Rozpadnie się nie na dwa, lecz na **cztery** kawałki:
 1. stary kwadrat w lewym górnym rogu o polu $a^2$ ($3 \cdot 3 = 9$),
 2. mały nowy kwadrat w prawym dolnym rogu o polu $b^2$ ($2 \cdot 2 = 4$),
@@ -48,6 +97,64 @@ Wszystkie trzy wzory wynikają ze zwykłego mnożenia nawiasu przez nawias – p
 kind: definicja
 title: Trzy podstawowe wzory skróconego mnożenia
 text: 'Dla dowolnych liczb rzeczywistych $a$ i $b$ zachodzą trzy kluczowe równości: **kwadrat sumy** $(a + b)^2 = a^2 + 2ab + b^2$, **kwadrat różnicy** $(a - b)^2 = a^2 - 2ab + b^2$ oraz **różnica kwadratów** $a^2 - b^2 = (a - b)(a + b)$.'
+```
+
+```scene
+model: matematyka/kwadrat-wzorow
+title: Kwadrat różnicy i różnica kwadratów
+caption: 'Każda kratka to jednostka pola. Wybierz wzór, ustaw a i b (b < a), a potem przechodź przez cięcia przyciskiem „Dalej”.'
+height: 460
+params: { tryb: roznica }
+controls:
+  - id: tryb
+    label: Wzór
+    type: choice
+    value: roznica
+    options:
+      - { value: roznica, label: '(a − b)²' }
+      - { value: roznica-kwadratow, label: 'a² − b²' }
+  - { id: a, label: a, type: slider, min: 2, max: 8, step: 1, value: 5 }
+  - { id: b, label: b, type: slider, min: 1, max: 6, step: 1, value: 2 }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Z kwadratu a² zrobić (a − b)²
+    text: 'Kwadrat o boku $a = 5$ ma pole $25$. Chcemy kwadrat o boku $a - b = 3$. Przerywane linie pokazują, gdzie ciąć.'
+    state: { tryb: roznica, a: 5, b: 2, etap: 0 }
+  - title: Pierwszy pasek
+    text: 'Odcinamy prawy pasek o bokach $5$ i $2$: zabieramy $ab = 10$. Zostaje $25 - 10 = 15$.'
+    state: { tryb: roznica, a: 5, b: 2, etap: 1 }
+  - title: Drugi pasek – za dużo!
+    text: 'Dolny pasek to też $ab = 10$, ale jego prawy róg (kwadrat $b^2$) odcięliśmy już z pierwszym paskiem. Rachunek $25 - 20 = 5$ odejmuje $b^2$ **dwa razy**, a naprawdę zostało $9$.'
+    focus: kwadrat-b
+    state: { tryb: roznica, a: 5, b: 2, etap: 2 }
+  - title: Oddajemy b² raz
+    text: '$5 + 4 = 9 = 3^2$. Stąd $(a - b)^2 = a^2 - 2ab + b^2$ – przy $b^2$ stoi **plus**.'
+    state: { tryb: roznica, a: 5, b: 2, etap: 3 }
+  - title: Teraz a² − b²
+    text: 'Inny wzór: z kwadratu $5 \times 5$ wycinamy kwadrat $2 \times 2$ z rogu.'
+    state: { tryb: roznica-kwadratow, a: 5, b: 2, etap: 0 }
+  - title: Zostaje „L”
+    text: 'Pole figury to $25 - 4 = 21$. Składa się z dwóch pasków: górnego $5 \times 3$ i dolnego $3 \times 2$.'
+    state: { tryb: roznica-kwadratow, a: 5, b: 2, etap: 1 }
+  - title: Pasek na bok
+    text: 'Obracamy dolny pasek i dosuwamy go z prawej. Powstaje prostokąt o bokach $a + b = 7$ i $a - b = 3$: $(a - b)(a + b) = 21$.'
+    state: { tryb: roznica-kwadratow, a: 5, b: 2, etap: 2 }
+  - title: Twoja kolej
+    text: 'Ustaw $a = 6$, $b = 4$ i policz w pamięci $(6 - 4)(6 + 4)$. Potem przejdź etapy i sprawdź, że wychodzi $36 - 16$.'
+    state: { tryb: roznica-kwadratow, a: 6, b: 4, etap: 0 }
+parts:
+  - id: kwadrat-b
+    name: Kwadrat b²
+    text: 'W $(a - b)^2$ odcinamy go dwa razy (z każdym paskiem) i oddajemy raz. W $a^2 - b^2$ po prostu wycinamy go z rogu.'
+  - id: boki
+    name: Boki
+    text: 'Długości boków odczytasz z suwaków: $a$, $b$, $a - b$, a po przestawieniu paska także $a + b$.'
+  - id: wzor
+    name: Rachunek
+    text: 'Każde cięcie to jedno działanie na polach. Liczby biorą się z suwaków.'
+  - id: przyciski
+    name: Wstecz i Dalej
+    text: 'Przechodzisz nimi przez kolejne cięcia – tak samo działa suwak „Etap”.'
 ```
 
 Dlaczego działa trzeci wzór? Wymnóż nawiasy na próbę:
