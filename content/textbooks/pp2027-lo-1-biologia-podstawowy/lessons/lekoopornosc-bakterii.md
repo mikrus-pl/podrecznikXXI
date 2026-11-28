@@ -41,6 +41,53 @@ Ewolucja kojarzy się zwykle z milionami lat i skamieniałościami dinozaurów. 
 
 Tu pojawia się najczęstsze nieporozumienie: wiele osób sądzi, że to antybiotyk „zmusza” bakterie do nauczenia się obrony albo że to ludzki organizm „uodparnia się na lek”. Oba te wyobrażenia są fałszywe. To **bakterie** stają się oporne na lek, a mechanizmem jest czysty **dobór naturalny**.
 
+Zobacz to najpierw na modelu: kropla z gardła chorej osoby i wykres liczby bakterii w kolejnych dniach leczenia.
+
+```scene
+model: biologia/lekoopornosc
+title: Antybiotyk dzień po dniu
+caption: Każda pałeczka to ogromna liczba bakterii. Oporność w modelu jest częściowa – lek zabija takie bakterie, tylko dużo wolniej. Liczby są umowne.
+height: 480
+start: steps
+params: { dzien: 0, kuracja: 7, odtwarzaj: false }
+steps:
+  - title: Zakażenie przed leczeniem
+    text: 'W gardle namnożyły się bakterie. Prawie wszystkie są **wrażliwe** na antybiotyk (niebieskie). Kilka jest **opornych** (bursztynowe): przypadkowa mutacja sprawiła, że lek zabija je dużo wolniej. Te mutacje były, zanim ktokolwiek sięgnął po lek.'
+    state: { dzien: 0, kuracja: 7, odtwarzaj: false }
+  - title: Pierwsze dni z antybiotykiem
+    text: Fioletowe kropki to cząsteczki leku. Wrażliwe bakterie giną masowo, a ich liczba spada poniżej progu objawów. Chora osoba czuje się lepiej. Oporne bakterie wciąż jednak żyją.
+    state: { dzien: 2.5, kuracja: 7, odtwarzaj: false }
+  - title: Lek odstawiony po trzech dniach
+    text: 'Antybiotyk przyjmowano tylko przez 3 dni. Wrażliwych bakterii już nie ma, więc ocalałe oporne mają całe gardło dla siebie. Namnażają się i choroba wraca, ale tym razem **prawie wszystkie bakterie są oporne**.'
+    state: { kuracja: 3, dzien: 10, odtwarzaj: false }
+  - title: Pełna kuracja
+    text: Przy siedmiodniowej kuracji lek działa wystarczająco długo, żeby zginęły także oporne bakterie. Ostatnie pojedyncze komórki usuwa układ odpornościowy. Choroba nie wraca.
+    state: { kuracja: 7, dzien: 10, odtwarzaj: false }
+  - title: Twoja kolej
+    text: Ustaw, przez ile dni chora osoba bierze antybiotyk, i kliknij **Odtwarzaj**. Od ilu dni leczenia w tym modelu choroba już nie wraca?
+    state: { dzien: 0, kuracja: 4, odtwarzaj: false }
+parts:
+  - id: wrazliwe
+    name: Bakterie wrażliwe
+    text: Antybiotyk szybko je zabija. Na początku zakażenia stanowią prawie całą populację.
+  - id: oporne
+    name: Bakterie oporne
+    text: Mają mutację (albo gen przejęty od innej bakterii), przez którą lek działa na nie dużo słabiej. Ich potomstwo dziedziczy tę cechę.
+  - id: antybiotyk
+    name: Antybiotyk
+    text: Fioletowe kropki pokazują stężenie leku. Rośnie w pierwszej dobie leczenia, a po odstawieniu leku spada w ciągu doby.
+  - id: wykres
+    name: Liczba bakterii
+    text: 'Niebieskie pole to bakterie wrażliwe, bursztynowe – oporne. Fioletowa linia u góry pokazuje stężenie leku w kolejnych dniach.'
+  - id: objawy
+    name: Próg objawów
+    text: Gdy bakterii jest więcej, chora osoba ma gorączkę i ból gardła. Poniżej progu czuje się zdrowa, choć bakterie mogą jeszcze żyć.
+controls:
+  - { id: kuracja, label: Dni z antybiotykiem, type: slider, min: 0, max: 7, step: 1, value: 7 }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 10, step: 0.1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ```steps
 title: Powstawanie lekooporności krok po kroku
 steps:

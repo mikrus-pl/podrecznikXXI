@@ -22,6 +22,77 @@ Do tych dwóch zadań ciało wykorzystuje dwa uzupełniające się systemy łąc
 
 Komórki nerwowe (**neurony**) nie stykają się ze sobą bezpośrednio jak zlutowane przewody. Między zakończeniem aksonu jednego neuronu a kolejną komórką znajduje się mikroskopijna przerwa, zwana **szczeliną synaptyczną**. Całe takie miejsce styku dwóch komórek to **synapsa**.
 
+```scene
+model: biologia/synapsa
+title: Synapsa w zwolnionym tempie
+caption: Model nie zachowuje proporcji. Prawdziwa szczelina ma ok. 20 milionowych części milimetra, a przekazanie sygnału trwa około tysięcznej części sekundy.
+height: 500
+start: steps
+params: { impulsy: true, czestotliwosc: 0.6, wychwyt: true, receptory: 14, tempo: 1 }
+steps:
+  - title: Dwa neurony, które się nie stykają
+    text: U góry jest zakończenie aksonu **neuronu przekazującego**, na dole fragment **neuronu odbierającego**. Między nimi leży wąska **szczelina synaptyczna**. Impuls elektryczny nie potrafi jej przeskoczyć.
+    state: { tempo: 0.35, impulsy: true, wychwyt: true, receptory: 14, czestotliwosc: 0.6 }
+  - title: Impuls dochodzi do końca aksonu
+    text: Bursztynowy pierścień to **impuls nerwowy**, czyli zmiana napięcia na błonie, która biegnie wzdłuż aksonu. Dociera do jego zakończenia.
+    camera: [1.6, 3.2, 6.2]
+    target: [0, 2.3, 0]
+    state: { tempo: 0.35 }
+  - title: Pęcherzyki wyrzucają neuroprzekaźnik
+    text: W zakończeniu czekają **pęcherzyki** wypełnione **neuroprzekaźnikiem**. Gdy dociera impuls, kilka z nich zlewa się z błoną i wysypuje cząsteczki do szczeliny.
+    camera: [1.3, 1.2, 4.6]
+    target: [0, 0.45, 0]
+    state: { tempo: 0.35 }
+  - title: Klucz pasuje do zamka
+    text: Cząsteczki błądzą po szczelinie. Gdy trafią na **receptor** w błonie neuronu odbierającego, łączą się z nim jak klucz z zamkiem. Zajęty receptor zmienia barwę na limonkową.
+    camera: [1.1, 0.5, 4.4]
+    target: [0, -0.15, 0]
+    state: { tempo: 0.5 }
+  - title: Sygnał biegnie dalej
+    text: Im więcej zajętych receptorów, tym silniej pobudzony jest neuron odbierający. Gdy pobudzenie wystarcza, nowy impuls biegnie dalej jego dendrytem.
+    camera: [1.8, -0.6, 7.2]
+    target: [0, -1.4, 0]
+    state: { tempo: 1 }
+  - title: Sprzątanie szczeliny
+    text: '**Transportery** w błonie neuronu przekazującego wciągają neuroprzekaźnik z powrotem (**wychwyt zwrotny**), a część cząsteczek zostaje rozłożona. Szczelina jest gotowa na kolejną wiadomość.'
+    camera: [1.6, 1.0, 4.6]
+    target: [0, 0.3, 0]
+    state: { tempo: 0.5 }
+  - title: Tak wygląda uczenie się
+    text: 'Gdy dwa neurony często pracują razem, w błonie odbierającej przybywa receptorów. Ten sam impuls pobudza wtedy neuron odbierający silniej. To **plastyczność synaptyczna**. Porównaj pasek pobudzenia przy 14 i przy 26 receptorach.'
+    state: { tempo: 1, receptory: 26 }
+parts:
+  - id: akson
+    name: Akson neuronu przekazującego
+    text: Długa wypustka neuronu. Impuls nerwowy biegnie nią od ciała komórki do zakończenia.
+  - id: zakonczenie
+    name: Zakończenie aksonu
+    text: Kolbka na końcu aksonu. Jej dolna błona tworzy jedną stronę synapsy.
+  - id: pecherzyki
+    name: Pęcherzyki synaptyczne
+    text: Drobne pęcherzyki wypełnione neuroprzekaźnikiem. Po dotarciu impulsu zlewają się z błoną i wyrzucają zawartość do szczeliny.
+  - id: szczelina
+    name: Szczelina synaptyczna
+    text: Wąska przerwa między neuronami. Sygnał pokonuje ją chemicznie, a nie elektrycznie.
+  - id: neuroprzekaznik
+    name: Neuroprzekaźnik
+    text: Cząsteczki, które przenoszą sygnał przez szczelinę, np. acetylocholina, glutaminian albo dopamina.
+  - id: receptory
+    name: Receptory
+    text: Białka w błonie neuronu odbierającego. Neuroprzekaźnik pasuje do nich jak klucz do zamka. Zajęty receptor zmienia barwę.
+  - id: transportery
+    name: Transportery
+    text: 'Białka w błonie neuronu przekazującego. Wciągają neuroprzekaźnik z powrotem do zakończenia aksonu – to **wychwyt zwrotny**.'
+  - id: neuron-odbierajacy
+    name: Neuron odbierający
+    text: Kolec dendrytu i dendryt kolejnego neuronu. Gdy zajętych receptorów jest dużo, powstaje w nim nowy impuls.
+controls:
+  - { id: impulsy, label: Impulsy, type: toggle, value: true }
+  - { id: czestotliwosc, label: Impulsy na sekundę, type: slider, min: 0.2, max: 3, step: 0.1, value: 0.6 }
+  - { id: receptory, label: Receptory, type: slider, min: 4, max: 28, step: 1, value: 14 }
+  - { id: wychwyt, label: Wychwyt zwrotny, type: toggle, value: true }
+```
+
 ```steps
 title: Przekazywanie sygnału przez synapsę chemiczną
 steps:
@@ -48,6 +119,64 @@ W głębi mózgu działa sieć neuronów nazywana **układem nagrody**. Kiedy ro
 
 Warto dobrze zrozumieć rolę dopaminy: nie jest ona wyłącznie „cząsteczką przyjemności”, lecz przede wszystkim **sygnałem uczenia i motywacji** mówiącym mózgowi: „To było ważne, zapamiętaj tę ścieżkę i zrób to ponownie!”. Dzięki temu kształtujemy **nawyki** – czynności, które z czasem wykonujemy niemal automatycznie.
 
+Ten sam model synapsy pokazuje, co dzieje się w układzie nagrody, gdy sygnał dopaminy staje się nienaturalnie silny.
+
+```scene
+model: biologia/synapsa
+title: Synapsa dopaminowa i pułapka uzależnienia
+caption: Ten sam model synapsy, tym razem neuroprzekaźnikiem jest dopamina. Liczby są umowne.
+height: 480
+start: steps
+params: { impulsy: true, czestotliwosc: 0.8, wychwyt: true, receptory: 14, tempo: 1, etykiety: false }
+steps:
+  - title: Zwykła nagroda
+    text: Coś się udało i neurony układu nagrody wysyłają impulsy. Dopamina pobudza neuron odbierający, a transportery szybko ją sprzątają. Pasek pobudzenia rośnie i opada.
+    state: { wychwyt: true, receptory: 14, czestotliwosc: 0.8, impulsy: true }
+  - title: Substancja blokuje wychwyt
+    text: Niektóre substancje, np. kokaina, blokują transportery. Dopamina zostaje w szczelinie, a receptory są zajęte prawie bez przerwy. Pobudzenie jest dużo silniejsze niż przy zwykłej nagrodzie.
+    camera: [1.6, 1.0, 5]
+    target: [0, 0.1, 0]
+    state: { wychwyt: false, receptory: 14 }
+  - title: Mózg się broni
+    text: 'Przy częstym nadmiarze dopaminy w błonie odbierającej ubywa receptorów. Ta sama dawka działa słabiej. To **tolerancja**.'
+    camera: [1.1, 0.4, 5]
+    target: [0, -0.3, 0]
+    state: { wychwyt: false, receptory: 6 }
+  - title: Codzienność bez smaku
+    text: Gdy substancji brak, transportery znów działają, ale receptorów zostało mało. Zwykła nagroda ledwo pobudza neuron odbierający, więc codzienne sprawy przestają cieszyć.
+    state: { wychwyt: true, receptory: 6 }
+parts:
+  - id: akson
+    name: Akson neuronu przekazującego
+    text: Długa wypustka neuronu. Impuls nerwowy biegnie nią od ciała komórki do zakończenia.
+  - id: zakonczenie
+    name: Zakończenie aksonu
+    text: Kolbka na końcu aksonu. Jej dolna błona tworzy jedną stronę synapsy.
+  - id: pecherzyki
+    name: Pęcherzyki synaptyczne
+    text: Drobne pęcherzyki wypełnione neuroprzekaźnikiem. Po dotarciu impulsu zlewają się z błoną i wyrzucają zawartość do szczeliny.
+  - id: szczelina
+    name: Szczelina synaptyczna
+    text: Wąska przerwa między neuronami. Sygnał pokonuje ją chemicznie, a nie elektrycznie.
+  - id: neuroprzekaznik
+    name: Neuroprzekaźnik
+    text: Cząsteczki, które przenoszą sygnał przez szczelinę, np. acetylocholina, glutaminian albo dopamina.
+  - id: receptory
+    name: Receptory
+    text: Białka w błonie neuronu odbierającego. Neuroprzekaźnik pasuje do nich jak klucz do zamka. Zajęty receptor zmienia barwę.
+  - id: transportery
+    name: Transportery
+    text: 'Białka w błonie neuronu przekazującego. Wciągają neuroprzekaźnik z powrotem do zakończenia aksonu – to **wychwyt zwrotny**.'
+  - id: neuron-odbierajacy
+    name: Neuron odbierający
+    text: Kolec dendrytu i dendryt kolejnego neuronu. Gdy zajętych receptorów jest dużo, powstaje w nim nowy impuls.
+controls:
+  - { id: impulsy, label: Impulsy, type: toggle, value: true }
+  - { id: czestotliwosc, label: Impulsy na sekundę, type: slider, min: 0.2, max: 3, step: 0.1, value: 0.8 }
+  - { id: receptory, label: Receptory, type: slider, min: 4, max: 28, step: 1, value: 14 }
+  - { id: wychwyt, label: Wychwyt zwrotny, type: toggle, value: true }
+```
+
 ```callout
 kind: uwaga
 title: Jak działa pułapka uzależnień?
@@ -63,6 +192,60 @@ Działa tu jeden z najmądrzejszych mechanizmów inżynierii i biologii: **sprz�
 - gdy temperatura osiąga $21^\circ\text{C}$, samo ciepło **wyłącza** piec, żeby mieszkanie się nie przegrzało.
 
 Dokładnie tak samo oś **podwzgórze – przysadka mózgowa – gruczoł dokrewny** reguluje poziom hormonów tarczycy (tyroksyny) oraz hormonu stresu z kory nadnerczy (kortyzolu).
+
+```scene
+model: biologia/sprzezenie-zwrotne
+title: Hormonalny termostat
+caption: Kropki płynące strzałkami to hormony – im gęściej, tym więcej hormonu. Pionowa kreska na paskach oznacza normę. Możesz też osłabić gruczoł i sprawdzić, co zrobią pozostałe narządy.
+height: 560
+start: steps
+params: { os: tarczyca, bodziec: false, hamowanie: true, sprawnosc: 100 }
+steps:
+  - title: Równowaga
+    text: 'Podwzgórze wydziela **TRH**, przysadka – **TSH**, tarczyca – **tyroksynę**. Wszystkie paski stoją przy normie, a linia na wykresie biegnie w jasnozielonym pasie.'
+    state: { os: tarczyca, bodziec: false, hamowanie: true, sprawnosc: 100 }
+  - title: Robi się zimno
+    text: Zimno silniej pobudza podwzgórze. Rośnie TRH, za nim TSH i tyroksyna, która przyspiesza przemianę materii i ogrzewa ciało. Obserwuj wykres – tyroksyna nie rośnie bez końca.
+    state: { bodziec: true, hamowanie: true }
+  - title: Hamowanie zatrzymuje wzrost
+    text: Tyroksyna we krwi **hamuje** podwzgórze i przysadkę (różowe linie). Im jej więcej, tym słabiej one pracują. Dlatego jej poziom zatrzymuje się tylko trochę powyżej normy.
+    focus: hamowanie
+    state: { bodziec: true, hamowanie: true }
+  - title: Termostat wyłączony
+    text: Wyobraź sobie, że hamowanie przestaje działać. Podwzgórze i przysadka pracują pełną parą, a tyroksyny jest coraz więcej – jak w mieszkaniu, w którym piec grzeje bez termostatu.
+    state: { bodziec: false, hamowanie: false }
+  - title: Kortyzol – ten sam schemat
+    text: 'Teraz nadnercza: **CRH**, **ACTH** i **kortyzol** tworzą taką samą oś. Stres pobudza podwzgórze, a kortyzol je hamuje. Przy długim stresie poziom kortyzolu utrzymuje się powyżej normy.'
+    state: { os: nadnercza, bodziec: true, hamowanie: true, sprawnosc: 100 }
+parts:
+  - id: podwzgorze
+    name: Podwzgórze
+    text: Część mózgu, która „mierzy” poziom hormonów we krwi i wydziela hormon uwalniający (TRH albo CRH).
+  - id: przysadka
+    name: Przysadka mózgowa
+    text: Mały gruczoł pod mózgiem. Pobudzona przez podwzgórze wydziela hormon, który pobudza gruczoł docelowy (TSH albo ACTH).
+  - id: gruczol
+    name: Gruczoł docelowy
+    text: Tarczyca albo kora nadnerczy. Wydziela hormon końcowy – tyroksynę albo kortyzol.
+  - id: krew
+    name: Krew i komórki ciała
+    text: Hormon końcowy krąży z krwią i działa na komórki całego ciała. Jego poziom we krwi wyczuwają podwzgórze i przysadka.
+  - id: hamowanie
+    name: Hamowanie zwrotne
+    text: 'Hormon końcowy hamuje podwzgórze i przysadkę. To **sprzężenie zwrotne ujemne**: skutek osłabia własną przyczynę.'
+  - id: wykres
+    name: Wykres w czasie
+    text: Linia ciągła to hormon końcowy, przerywana – hormon przysadki. Jasnozielony pas oznacza normę.
+controls:
+  - id: os
+    label: Oś
+    type: choice
+    value: tarczyca
+    options: [{ value: tarczyca, label: tarczyca }, { value: nadnercza, label: nadnercza }]
+  - { id: bodziec, label: Zimno lub stres, type: toggle, value: false }
+  - { id: hamowanie, label: Hamowanie zwrotne, type: toggle, value: true }
+  - { id: sprawnosc, label: Sprawność gruczołu, type: slider, min: 20, max: 100, step: 5, value: 100, unit: "%" }
+```
 
 ```steps
 title: Jak działa oś podwzgórze – przysadka – tarczyca?

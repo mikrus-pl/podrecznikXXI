@@ -53,6 +53,65 @@ Klasycznymi przykładami gatunków powstałych przez izolację geograficzną są
 
 W potocznych rozmowach często słyszy się zdania w rodzaju: „żyrafa wyciągała szyję, aż jej urosła” albo „motyl specjalnie pociemniał, żeby ukryć się na drzewach”. Takie opisy są **błędne**, ponieważ sugerują, że organizmy same celowo zmieniają swoje geny w odpowiedzi na potrzebę.
 
+Zobacz najpierw, jak to wygląda naprawdę – na populacji ślimaków, na które poluje drozd.
+
+```scene
+model: biologia/dobor-naturalny
+title: Drozd i ślimaki – dobór naturalny przez kolejne pokolenia
+caption: Każde ustawienie zaczyna od tej samej populacji 80 ślimaków. Barwę muszli wyznacza 5 genów. Liczby są umowne, kierunek zmian – zgodny z biologią.
+height: 500
+start: steps
+params: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: Ślimaki nie są jednakowe
+    text: 'Na ciemnym podłożu żyje 80 ślimaków. Ich muszle mają różne odcienie, od jasnych po ciemne. Ta **zmienność** istnieje od początku: biorą się z losowych mutacji i mieszania się genów rodziców. Słupki pokazują, ile ślimaków ma muszlę o danej barwie.'
+    state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: Przylatuje drozd
+    text: Drozd poluje wzrokiem. Najłatwiej wypatrzy muszle, które **odcinają się od tła**, czyli na ciemnym podłożu te jasne. Rozbija je o kamień. Rozbite skorupki to jego ofiary, a różowe ramki na wykresie pokazują, jakie miały barwy.
+    state: { drozd: true, pokolenie: 0, odtwarzaj: false }
+  - title: Potomstwo mają tylko ocalałe
+    text: 'Rozmnażają się ślimaki, które przeżyły. Potomstwo dziedziczy geny po rodzicach, więc ma podobną barwę. Patrz, jak mijają kolejne pokolenia. Jasnozielona kreska to średnia barwa populacji: przesuwa się w stronę ciemnych muszli. To **dobór kierunkowy**.'
+    state: { drozd: true, odtwarzaj: true }
+  - title: Nikt tu niczego nie planuje
+    text: 'Żaden ślimak nie pociemniał za życia i żaden „nie chciał” być ciemny. Każde pokolenie to po prostu potomkowie tych, których drozd nie zauważył. Wyłącz drozda: wtedy giną przypadkowe ślimaki, a populacja nie zmierza w żadną stronę.'
+    state: { pokolenie: 30, odtwarzaj: false }
+  - title: Szare podłoże
+    text: 'Na szarym podłożu drozd wyjada **obie skrajności**: najjaśniejsze i najciemniejsze muszle. Przeżywają ślimaki pośrednie, więc skrajne barwy zdarzają się coraz rzadziej. To **dobór stabilizujący**.'
+    state: { podloze: szare, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Dwa podłoża obok siebie
+    text: 'Po lewej jasne skały, po prawej ciemne. Najgorzej mają się **pośrednie**, szare ślimaki, bo widać je na obu podłożach. Populacja rozdziela się na dwie grupy barw. To **dobór rozrywający**. Na granicy wciąż jednak rodzą się szare mieszańce jasnych i ciemnych rodziców.'
+    state: { podloze: dwa, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Rzeka przerywa przepływ genów
+    text: 'Teraz teren przecina rzeka. Ślimaki z dwóch brzegów nie spotykają się, więc ich geny przestają się mieszać. Każda grupa zmienia się osobno i mieszańców już nie ma. Tak zaczyna się powstawanie nowych gatunków przez **izolację geograficzną**.'
+    state: { podloze: dwa, drozd: true, rzeka: true, pokolenie: 30, odtwarzaj: false }
+parts:
+  - id: podloze
+    name: Podłoże
+    text: Tło, na którym żyją ślimaki. Od jego barwy zależy, które muszle są dobrze ukryte, a które od razu rzucają się w oczy.
+  - id: slimaki
+    name: Ślimaki
+    text: Każdy ślimak ma muszlę o barwie wyznaczonej przez geny odziedziczone po rodzicach. Za życia barwa się nie zmienia.
+  - id: drozd
+    name: Drozd
+    text: 'Poluje wzrokiem i rozbija muszle o kamień. To on jest tu **czynnikiem doboru**: od niego zależy, które warianty barwy przeżyją.'
+  - id: ofiary
+    name: Rozbite muszle
+    text: Ślimaki zjedzone w tym pokoleniu. Zwykle te, których muszla najbardziej odcina się od tła.
+  - id: histogram
+    name: Rozkład barw
+    text: 'Słupki pokazują, ile ślimaków ma muszlę o danej barwie: od jasnej (po lewej) do ciemnej (po prawej). Różowe ramki to ślimaki zjedzone, kropkowana linia to stan z pokolenia 0, a jasnozielona kreska to średnia barwa.'
+controls:
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: ciemne
+    options: [{ value: jasne, label: jasne }, { value: szare, label: szare }, { value: ciemne, label: ciemne }, { value: dwa, label: dwa }]
+  - { id: drozd, label: Drozd poluje, type: toggle, value: false }
+  - { id: rzeka, label: Rzeka, type: toggle, value: false }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 30, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 W rzeczywistości **dobór naturalny** działa bez żadnego planu i bez świadomego wyboru. W każdej populacji osobniki od początku lekko się od siebie różnią dzięki losowym mutacjom i rekombinacji genów. Jeśli w danym środowisku pewna istniejąca już cecha zwiększa szansę na przeżycie i odchowanie liczniejszego potomstwa, to w kolejnym pokoleniu geny warunkujące tę cechę będą występować po prostu częściej.
 
 - **Dobór naturalny** prowadzi środowisko: przeżywają i przekazują geny osobniki lepiej dopasowane do aktualnych warunków (klimatu, drapieżników, pokarmu).
@@ -61,6 +120,8 @@ W rzeczywistości **dobór naturalny** działa bez żadnego planu i bez świadom
 ## Cztery oblicza doboru naturalnego
 
 W zależności od tego, które warianty danej cechy (np. mały, średni czy duży rozmiar ciała) sprzyjają przetrwaniu lub zdobyciu partnera, dobór naturalny działa na cztery sposoby:
+
+Trzy pierwsze sposoby możesz wywołać w modelu ślimaków powyżej: wystarczy zmienić podłoże.
 
 | rodzaj doboru | które osobniki mają przewagę | jak zmienia się populacja | przykład z przyrody |
 |---|---|---|---|
