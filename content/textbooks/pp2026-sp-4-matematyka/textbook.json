@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Matematyka",
   "subtitle": "Klasa IV szkoły podstawowej – nowa podstawa programowa 2026",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "status": "w-budowie",
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Liczby naturalne, cztery działania, czas i pieniądze, figury na płaszczyźnie, pierwsze ułamki zwykłe i dziesiętne oraz bryły – z interaktywnymi modelami klocków, liczydłem, osią liczbową i laboratorium ułamków.",
+  "description": "Kompletny podręcznik matematyki dla klasy IV (12 rozdziałów, 106 gotowych lekcji): liczby naturalne, cztery działania, czas i pieniądze, figury na płaszczyźnie, ułamki zwykłe i dziesiętne, miary, pole prostokąta, prostopadłościany, dane oraz powtórki i sprawdziany.",
   "chapters": [
     {
       "id": "liczby-naturalne",
@@ -101,7 +101,7 @@
           "id": "sprawdzian-liczby-naturalne",
           "title": "Sprawdzian: liczby naturalne",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.1",
@@ -123,7 +123,7 @@
         {
           "id": "dodawanie-i-odejmowanie",
           "title": "Dodawanie i odejmowanie w pamięci",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9"
@@ -132,7 +132,7 @@
         {
           "id": "obliczenia-posrednie",
           "title": "Rachunki z zapisem obliczeń pośrednich",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9",
@@ -142,7 +142,7 @@
         {
           "id": "dodawanie-pisemne",
           "title": "Dodawanie pisemne – słupki i wymiana",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9"
@@ -151,7 +151,7 @@
         {
           "id": "odejmowanie-pisemne",
           "title": "Odejmowanie pisemne – rozmienianie dziesiątki",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9"
@@ -160,7 +160,7 @@
         {
           "id": "sprytne-rachowanie",
           "title": "Sprytne dodawanie: przemienność i łączność",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.12"
@@ -169,7 +169,7 @@
         {
           "id": "o-ile-wiecej-o-ile-mniej",
           "title": "O ile więcej? O ile mniej?",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.14"
@@ -178,7 +178,7 @@
         {
           "id": "ukryta-liczba",
           "title": "Ukryta liczba – działania odwrotne",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9",
@@ -189,7 +189,7 @@
         {
           "id": "szacowanie",
           "title": "Szacowanie wyników – czy to ma sens?",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.37",
@@ -199,7 +199,7 @@
         {
           "id": "zadania-tekstowe",
           "title": "Zadanie tekstowe krok po kroku: rysunek, plan, sprawdzenie",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.6.1.a",
@@ -212,7 +212,7 @@
           "id": "powtorka-dodawanie-i-odejmowanie",
           "title": "Powtórka: dodawanie i odejmowanie",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -220,7 +220,7 @@
           "id": "sprawdzian-dodawanie-i-odejmowanie",
           "title": "Sprawdzian: dodawanie i odejmowanie",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.9",
@@ -243,7 +243,7 @@
         {
           "id": "mnozenie-rowne-grupy",
           "title": "Mnożenie: równe grupy i prostokąty",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.10",
@@ -253,7 +253,7 @@
         {
           "id": "dzielenie-podzial-i-mieszczenie",
           "title": "Dzielenie jako podział i jako mieszczenie",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.11"
@@ -262,7 +262,7 @@
         {
           "id": "mnozenie-i-dzielenie",
           "title": "Mnożenie i dzielenie w pamięci",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.10"
@@ -271,7 +271,7 @@
         {
           "id": "mnozenie-przez-10-100-1000",
           "title": "Mnożenie i dzielenie przez 10, 100, 1000",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.10",
@@ -281,7 +281,7 @@
         {
           "id": "rozdzielnosc-mnozenia",
           "title": "Sprytne mnożenie: rozdzielność",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.12"
@@ -290,7 +290,7 @@
         {
           "id": "mnozenie-pisemne",
           "title": "Mnożenie pisemne przez liczbę jednocyfrową",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.10"
@@ -299,7 +299,7 @@
         {
           "id": "mnozenie-przez-dwucyfrowe",
           "title": "Mnożenie przez liczbę dwucyfrową",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.10"
@@ -308,7 +308,7 @@
         {
           "id": "dzielenie-pisemne",
           "title": "Dzielenie pisemne przez liczbę jednocyfrową",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.10"
@@ -317,7 +317,7 @@
         {
           "id": "dzielenie-z-reszta",
           "title": "Dzielenie z resztą",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.13"
@@ -326,7 +326,7 @@
         {
           "id": "reszty-w-kalendarzu",
           "title": "Reszty z dzielenia: liczby parzyste i dni tygodnia",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.13",
@@ -336,7 +336,7 @@
         {
           "id": "o-ile-wiecej-ile-razy-wiecej",
           "title": "O ile? Ile razy? Dwa sposoby porównywania",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.14"
@@ -345,7 +345,7 @@
         {
           "id": "kwadraty-i-szesciany",
           "title": "Potęgi: kwadraty i sześciany liczb",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.15"
@@ -354,7 +354,7 @@
         {
           "id": "kolejnosc-dzialan",
           "title": "Kolejność wykonywania działań",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.36"
@@ -363,7 +363,7 @@
         {
           "id": "cena-ilosc-wartosc",
           "title": "Cena, ilość, wartość – ile zapłacę?",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.35",
@@ -373,7 +373,7 @@
         {
           "id": "rozumowanie-proporcjonalne",
           "title": "Dwa razy więcej sztuk – dwa razy większy koszt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.6.3.d",
@@ -384,7 +384,7 @@
           "id": "powtorka-dzialania",
           "title": "Powtórka: mnożenie i dzielenie",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -392,7 +392,7 @@
           "id": "sprawdzian-mnozenie-i-dzielenie",
           "title": "Sprawdzian: mnożenie i dzielenie",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.10",
@@ -417,7 +417,7 @@
         {
           "id": "kalendarz-i-zegar",
           "title": "Jak mierzymy czas: kalendarz i zegar",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.8",
@@ -427,7 +427,7 @@
         {
           "id": "obliczenia-kalendarzowe",
           "title": "Obliczenia kalendarzowe",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.8"
@@ -436,7 +436,7 @@
         {
           "id": "obliczenia-zegarowe",
           "title": "Obliczenia zegarowe: godziny, minuty, sekundy",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.9"
@@ -445,7 +445,7 @@
         {
           "id": "rozklad-jazdy",
           "title": "Rozkład jazdy i plan dnia",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.9",
@@ -455,7 +455,7 @@
         {
           "id": "zlote-i-grosze",
           "title": "Złote i grosze",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.13",
@@ -465,7 +465,7 @@
         {
           "id": "paragon",
           "title": "Czytamy paragon i porównujemy ceny",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.13",
@@ -477,7 +477,7 @@
           "id": "kieszonkowe",
           "title": "Moje kieszonkowe – budżet i oszczędzanie",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.13"
@@ -487,7 +487,7 @@
           "id": "powtorka-czas-i-pieniadze",
           "title": "Powtórka: czas i pieniądze",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         }
@@ -505,7 +505,7 @@
         {
           "id": "punkt-prosta-odcinek",
           "title": "Punkt, prosta, półprosta, odcinek",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.1"
@@ -514,7 +514,7 @@
         {
           "id": "mierzenie-odcinkow",
           "title": "Mierzymy i rysujemy odcinki",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.1"
@@ -523,7 +523,7 @@
         {
           "id": "proste-prostopadle-rownolegle",
           "title": "Proste prostopadłe i równoległe",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.3"
@@ -532,7 +532,7 @@
         {
           "id": "na-kartce-w-kratke",
           "title": "Prostopadłe i równoległe na kartce w kratkę",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.3"
@@ -542,7 +542,7 @@
           "id": "katy",
           "title": "Kąty i ich rodzaje",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.2"
@@ -551,7 +551,7 @@
         {
           "id": "kat-jako-obrot",
           "title": "Kąt pełny, półpełny i wklęsły – kąt jako obrót",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.2"
@@ -560,7 +560,7 @@
         {
           "id": "wielokaty",
           "title": "Wielokąty",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.5"
@@ -569,7 +569,7 @@
         {
           "id": "prostokat-i-kwadrat",
           "title": "Prostokąt i kwadrat",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.11"
@@ -578,7 +578,7 @@
         {
           "id": "obwody",
           "title": "Obwód wielokąta",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.15"
@@ -587,7 +587,7 @@
         {
           "id": "kolo-i-okrag",
           "title": "Koło i okrąg",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.6"
@@ -596,7 +596,7 @@
         {
           "id": "rysujemy-cyrklem",
           "title": "Rysujemy cyrklem: promień, średnica, cięciwa",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.6"
@@ -606,7 +606,7 @@
           "id": "powtorka-figury",
           "title": "Powtórka: figury na płaszczyźnie",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -614,7 +614,7 @@
           "id": "sprawdzian-figury",
           "title": "Sprawdzian: figury na płaszczyźnie",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.1",
@@ -630,7 +630,7 @@
           "id": "sprawdzian-semestralny",
           "title": "Sprawdzian półroczny: liczby, działania, czas i figury",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         }
@@ -677,7 +677,7 @@
         {
           "id": "liczby-mieszane",
           "title": "Ułamki niewłaściwe i liczby mieszane",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.20"
@@ -686,7 +686,7 @@
         {
           "id": "porownywanie-ulamkow",
           "title": "Porównywanie ułamków o jednakowych licznikach lub mianownikach",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.26"
@@ -695,7 +695,7 @@
         {
           "id": "ulamki-rowne",
           "title": "Ułamki równe – ta sama część, inny zapis",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.19"
@@ -704,7 +704,7 @@
         {
           "id": "dodawanie-ulamkow",
           "title": "Dodawanie i odejmowanie ułamków o jednakowych mianownikach",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.27"
@@ -713,7 +713,7 @@
         {
           "id": "dodawanie-liczb-mieszanych",
           "title": "Dodawanie i odejmowanie liczb mieszanych",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.27",
@@ -723,7 +723,7 @@
         {
           "id": "ulamek-danej-wielkosci",
           "title": "Pół godziny, ćwierć kilograma – ułamek danej wielkości",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.31"
@@ -733,7 +733,7 @@
           "id": "projekt-ulamki-w-kuchni",
           "title": "Projekt: ułamki w kuchni – przepis na 4 i na 6 osób",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.17",
@@ -745,7 +745,7 @@
           "id": "powtorka-ulamki-zwykle",
           "title": "Powtórka: ułamki zwykłe",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -753,7 +753,7 @@
           "id": "sprawdzian-ulamki-zwykle",
           "title": "Sprawdzian: ułamki zwykłe",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.17",
@@ -777,7 +777,7 @@
         {
           "id": "jednostki-dlugosci",
           "title": "Milimetr, centymetr, metr, kilometr",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.2"
@@ -786,7 +786,7 @@
         {
           "id": "przeliczanie-dlugosci",
           "title": "Przeliczamy jednostki długości",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.2"
@@ -795,7 +795,7 @@
         {
           "id": "skala-i-plan",
           "title": "Skala i plan",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.11"
@@ -805,7 +805,7 @@
           "id": "projekt-plan-klasy",
           "title": "Projekt: plan naszej klasy w skali",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.2.1",
@@ -817,7 +817,7 @@
         {
           "id": "jednostki-masy",
           "title": "Gramy, dekagramy, kilogramy, tony",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.7"
@@ -826,7 +826,7 @@
         {
           "id": "masa-w-praktyce",
           "title": "Masa w praktyce: zakupy i przepisy",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.7",
@@ -837,7 +837,7 @@
           "id": "powtorka-miary",
           "title": "Powtórka: długość i masa",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         }
@@ -855,7 +855,7 @@
         {
           "id": "zapis-dziesietny",
           "title": "Dziesiąte i setne części – zapis dziesiętny",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.22",
@@ -865,7 +865,7 @@
         {
           "id": "ulamki-dziesietne-i-zwykle",
           "title": "Ułamek dziesiętny i zwykły – dwa zapisy jednej liczby",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.22",
@@ -875,7 +875,7 @@
         {
           "id": "ulamki-dziesietne-na-osi",
           "title": "Ułamki dziesiętne na osi liczbowej",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.21"
@@ -884,7 +884,7 @@
         {
           "id": "wyrazenia-dwumianowane",
           "title": "Złotówki i grosze, metry i centymetry",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.10"
@@ -893,7 +893,7 @@
         {
           "id": "porownywanie-ulamkow-dziesietnych",
           "title": "Porównywanie ułamków dziesiętnych",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.26"
@@ -902,7 +902,7 @@
         {
           "id": "dodawanie-ulamkow-dziesietnych",
           "title": "Dodawanie i odejmowanie ułamków dziesiętnych",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.1.28.a"
@@ -911,7 +911,7 @@
         {
           "id": "zakupy-z-przecinkiem",
           "title": "Zakupy z przecinkiem: ceny, reszta, promocje",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.28.a",
@@ -923,7 +923,7 @@
           "id": "powtorka-ulamki-dziesietne",
           "title": "Powtórka: ułamki dziesiętne",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -931,7 +931,7 @@
           "id": "sprawdzian-ulamki-dziesietne",
           "title": "Sprawdzian: ułamki dziesiętne",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.21",
@@ -956,7 +956,7 @@
         {
           "id": "co-to-jest-pole",
           "title": "Co to jest pole? Mierzymy kwadratami",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.14",
@@ -966,7 +966,7 @@
         {
           "id": "jednostki-pola",
           "title": "Centymetr kwadratowy i metr kwadratowy",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.2.4"
@@ -975,7 +975,7 @@
         {
           "id": "pole-prostokata",
           "title": "Pole prostokąta i kwadratu",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.14"
@@ -984,7 +984,7 @@
         {
           "id": "pola-figur-z-prostokatow",
           "title": "Pola figur złożonych z prostokątów",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.14",
@@ -994,7 +994,7 @@
         {
           "id": "pole-i-obwod",
           "title": "Pole a obwód – dwie różne miary",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.14",
@@ -1006,7 +1006,7 @@
           "id": "powtorka-pole",
           "title": "Powtórka: pole prostokąta",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         }
@@ -1023,7 +1023,7 @@
         {
           "id": "bryly-wokol-nas",
           "title": "Bryły wokół nas",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.18"
@@ -1032,7 +1032,7 @@
         {
           "id": "prostopadloscian-i-szescian",
           "title": "Prostopadłościan i sześcian: ściany, krawędzie, wierzchołki",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.18",
@@ -1042,7 +1042,7 @@
         {
           "id": "siatka-szescianu",
           "title": "Siatka sześcianu",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.20"
@@ -1052,7 +1052,7 @@
           "id": "siatka-prostopadloscianu",
           "title": "Siatka prostopadłościanu – model z kartonu",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.20"
@@ -1061,7 +1061,7 @@
         {
           "id": "budowle-z-szescianow",
           "title": "Budowle z sześcianów – ćwiczymy wyobraźnię",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.4.18",
@@ -1072,7 +1072,7 @@
           "id": "powtorka-bryly",
           "title": "Powtórka: prostopadłościany i sześciany",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         }
@@ -1091,7 +1091,7 @@
         {
           "id": "tabele",
           "title": "Czytamy tabele",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.5.1"
@@ -1100,7 +1100,7 @@
         {
           "id": "diagramy",
           "title": "Diagramy słupkowe i piktogramy",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.5.1"
@@ -1110,7 +1110,7 @@
           "id": "badanie-w-klasie",
           "title": "Badanie w klasie: zbieramy i porządkujemy dane",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.5.2",
@@ -1121,7 +1121,7 @@
           "id": "projekt-wycieczka",
           "title": "Projekt: planujemy wycieczkę klasową",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 90,
           "requirements": [
             "kl4-6.p1.2",
@@ -1146,7 +1146,7 @@
           "id": "powtorka-liczby-i-dzialania",
           "title": "Wielka powtórka: liczby i działania",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -1154,7 +1154,7 @@
           "id": "powtorka-ulamki-i-figury",
           "title": "Wielka powtórka: ułamki, miary i figury",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
@@ -1162,14 +1162,14 @@
           "id": "sprawdzian-roczny",
           "title": "Sprawdzian roczny",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": []
         },
         {
           "id": "lamiglowki",
           "title": "Łamigłówki i gry liczbowe na wakacje",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "kl4-6.1.8",

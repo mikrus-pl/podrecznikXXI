@@ -1,0 +1,206 @@
+---
+title: "Budowle z sześcianów – ćwiczymy wyobraźnię"
+requirements: ["kl4-6.4.18", "kl4-6.6.3.c"]
+minutes: 45
+status: szkic
+goals:
+  - policzysz wszystkie sześciany w budowli, uwzględniając kostki niewidoczne z przodu,
+  - odczytasz i zapiszesz budowlę za pomocą planu z góry (wysokości kolumn),
+  - obliczysz, ile sześcianów brakuje do uzupełnienia budowli do pełnego prostopadłościanu lub większego sześcianu,
+  - rozważysz wszystkie możliwe przypadki ułożenia kilku sześcianów.
+keywords: [budowle z sześcianów, ukryte kostki, plan z góry, warstwy, wyobraźnia przestrzenna, wszystkie przypadki]
+---
+
+## Zamek z klocków, który oszukuje oczy
+
+Nina i Staś zbudowali na dywanie schodki z jednakowych drewnianych sześcianów. Nina zrobiła zdjęcie z przodu i pokazała je bratu. Staś policzył wszystkie kostki widoczne na zdjęciu i zawołał: „Jest ich 9!”.
+
+Nina uśmiechnęła się i rozebrała budowlę po kolei. Okazało się, że kostek było **10**, a nie 9! Jedna kostka schowała się w tylnym rogu na samym dole, zasłonięta przez niższe piętra z przodu i z boku.
+
+Kiedy budujemy z sześcianów na podłodze, działa ważna zasada przyrody: **grawitacja**. Żaden klocek na wyższym piętrze nie potrafi wisieć w powietrzu!
+
+```callout
+kind: uwaga
+title: Nie zapominaj o ukrytych kostkach!
+text: 'Jeśli widzisz kostkę stojącą na **2. piętrze** (w trzeciej warstwie od dołu), to pod nią muszą znajdować się jeszcze **2 kostki** (na parterze i na 1. piętrze) – nawet jeśli z przodu w ogóle ich nie widać!'
+```
+
+## Dwa niezawodne sposoby liczenia kostek
+
+Żeby nigdy nie przeoczyć ukrytych sześcianów, matematycy i architekci używają dwóch sprytnych metod: **liczenia warstwami** albo **planu z góry** (metody kolumn).
+
+Zobaczmy obie metody na schodkach Niny. Wyobraź sobie podstawę podzieloną na 2 rzędy po 3 kwadratowe pola (tył i przód). W każdym polu stoi wieża z kilku kostek – wpiszmy jej wysokość w kratkę!
+
+| | Lewa kolumna | Środkowa kolumna | Prawa kolumna |
+|---|:---:|:---:|:---:|
+| **Rząd tylny** | 3 | 2 | 1 |
+| **Rząd przedni** | 2 | 1 | 1 |
+
+Taka tabelka z liczbami to **plan budowli z góry**. Liczba w kratce mówi, ile kostek stoi jedna na drugiej w tym miejscu (0 oznacza puste pole).
+
+```steps
+title: Jak policzyć kostki w budowli Niny?
+steps:
+  - icon: 🗺️
+    title: 'Sposób 1: Metoda kolumn (plan z góry)'
+    text: 'Dodajemy po prostu wysokości wszystkich wież z planu z góry! W tylnym rzędzie stoi $3 + 2 + 1 = 6$ kostek. W przednim rzędzie stoi $2 + 1 + 1 = 4$ kostki. Razem: $6 + 4 = 10$ kostek.'
+  - icon: 🍰
+    title: 'Sposób 2: Metoda warstw (pięter)'
+    text: 'Kroimy budowlę w myślach jak tort na poziome piętra. **Parter** (warstwa 1): na wszystkich 6 polach stoi co najmniej 1 kostka, więc mamy **6 kostek**. **1. piętro** (warstwa 2): sięgają tam tylko trzy pola (o wysokościach 3, 2 i 2), więc mamy **3 kostki**. **2. piętro** (warstwa 3): sięga tam tylko jedno pole (o wysokości 3), więc mamy **1 kostkę**.'
+  - icon: ✅
+    title: Sprawdzenie
+    text: 'Dodajemy warstwy: $6 + 3 + 1 = 10$ kostek. Oba sposoby dały dokładnie ten sam wynik! A ta kostka, której Staś nie widział na zdjęciu, leży na parterze pod najwyższą wieżą (3) w tylnym lewym rogu.'
+done: Ten sposób jest niezawodny!
+```
+
+```callout
+kind: wskazowka
+title: Którą metodę wybrać?
+text: '**Metoda kolumn** (plan z góry) jest błyskawiczna, gdy widzisz czubki wszystkich wież. **Metoda warstw** świetnie działa przy schodkach i piramidkach. Najlepiej policzyć jedną metodą, a drugą zrobić szybkie sprawdzenie!'
+```
+
+## Pełne sześciany i dopełnianie do pudełka
+
+Czasem budujemy z małych kostek duży, pełny prostopadłościan albo duży sześcian – bez żadnych dziur w środku. Ile kostek wtedy potrzeba?
+
+- **Sześcian $2 \times 2 \times 2$**: na parterze leżą $2 \cdot 2 = 4$ kostki. Kładziemy 2 takie warstwy, więc razem mamy $4 \cdot 2 = 8$ kostek.
+- **Sześcian $3 \times 3 \times 3$**: na parterze leży $3 \cdot 3 = 9$ kostek. Kładziemy 3 takie warstwy, więc razem mamy $9 \cdot 3 = 27$ kostek!
+- **Prostopadłościan $3 \times 2 \times 3$** (taki, w którym zmieściłaby się cała budowla Niny): na parterze leży $3 \cdot 2 = 6$ kostek, a są 3 warstwy, więc mieści się w nim $6 \cdot 3 = 18$ kostek.
+
+Skoro w pudełku $3 \times 2 \times 3$ mieści się **18 kostek**, a Nina ustawiła już **10 kostek**, to ile kostek musiałaby dołożyć, aby powstał pełny prostopadłościan? Wystarczy odjąć: $18 - 10 = 8$ kostek!
+
+```callout
+kind: ciekawostka
+title: Tajemnica środka kostki Rubika
+text: 'Klasyczna kostka Rubika ma kształt sześcianu $3 \times 3 \times 3$, więc tworzy ją $3 \cdot 3 \cdot 3 = 27$ małych sześcianów. Z zewnątrz widać jednak tylko **26** z nich – jeden mały sześcian jest schowany w samym sercu kostki i nigdy go nie widać (w prawdziwej zabawce w tym miejscu siedzi mechanizm obrotowy)!'
+```
+
+## Rozważamy wszystkie przypadki
+
+Wyobraź sobie, że masz **3 jednakowe sześciany** i sklejasz je ze sobą całymi ścianami. Ile **różnych** budowli potrafisz z nich ułożyć? (Jeśli jedną budowlę da się obrócić tak, by wyglądała dokładnie jak druga, uznajemy je za tę samą budowlę.)
+
+Żeby żadnego kształtu nie pominąć ani nie policzyć dwa razy, sprawdzajmy systematycznie – przypadek po przypadku!
+
+```steps
+title: Wszystkie budowle z 3 sześcianów
+steps:
+  - icon: 1️⃣
+    text: 'Zacznij od **2 sześcianów**. Sklejone całymi ścianami zawsze tworzą ten sam klocek: prosty pasek $2 \times 1$.'
+  - icon: 2️⃣
+    text: 'Teraz doklej **3. sześcian** do jednego z końców paska, w tej samej linii. Powstaje **prosty słupek $3 \times 1$** (przypadek 1).'
+  - icon: 3️⃣
+    text: 'A jeśli dokleisz 3. sześcian z boku paska (pod kątem prostym)? Powstaje **narożnik w kształcie litery L** (przypadek 2).'
+  - title: Czy istnieje trzeci kształt?
+    text: 'Nie! Pasek $2 \times 1$ ma tylko ściany „na końcach” (dają słupek) i ściany „po bokach” (wszystkie dają taką samą literę L po obróceniu). Z 3 sześcianów powstają więc **dokładnie 2 różne budowle**.'
+done: Rozważono wszystkie przypadki!
+```
+
+## Twoja kolej
+
+```match
+title: Połącz plan z góry (dwa rzędy liczb) z łączną liczbą kostek
+pairs:
+  - { left: 'tył: 2, 2 | przód: 2, 2', right: '8 kostek (sześcian 2×2×2)' }
+  - { left: 'tył: 3, 2, 1 | przód: 2, 1, 1', right: '10 kostek' }
+  - { left: 'tył: 3, 3 | przód: 2, 1', right: '9 kostek' }
+  - { left: 'tył: 4, 2, 0 | przód: 3, 2, 1', right: '12 kostek' }
+```
+
+```order
+task: Ułóż budowle od najmniejszej do największej liczby użytych sześcianów.
+items:
+  - 'pełny sześcian 2×2×2'
+  - 'prostopadłościan 3×2×2'
+  - 'prostopadłościan 4×2×2'
+  - 'pełny sześcian 3×3×3'
+```
+
+```reveal
+title: Zadanie 1 – narożna piramidka
+prompt: 'Nina zbudowała piramidkę w rogu pokoju. Jej plan z góry (3 rzędy po 3 pola) wygląda tak: rząd tylny: 3, 2, 1; rząd środkowy: 2, 1, 0; rząd przedni: 1, 0, 0. Ile wszystkich sześcianów użyła Nina? Ile kostek musiałaby dołożyć, aby powstał pełny sześcian $3 \times 3 \times 3$?'
+hint: 'Policz sumę liczb z planu z góry, a potem odejmij ją od liczby kostek w sześcianie $3 \times 3 \times 3$ (27).'
+answer: 'Liczba kostek w piramidce: $(3 + 2 + 1) + (2 + 1 + 0) + (1 + 0 + 0) = 6 + 3 + 1 = 10$ kostek. (Sprawdzenie warstwami: parter 6, 1. piętro 3, 2. piętro 1 – też $10$.) Pełny sześcian $3 \times 3 \times 3$ ma $27$ kostek, więc trzeba dołożyć $27 - 10 = 17$ kostek.'
+```
+
+```reveal
+title: Zadanie 2 – dopełniamy do prostopadłościanu
+prompt: 'Staś ułożył budowlę, której plan z góry (3 na 3 pola) to: rząd tylny: 2, 2, 2; rząd środkowy: 2, 1, 1; rząd przedni: 1, 1, 0. Ile sześcianów ma budowla Stasia? Ile kostek brakuje, aby wypełnić cały prostopadłościan o wymiarach $3 \times 3 \times 2$?'
+hint: 'W prostopadłościanie $3 \times 3 \times 2$ na każdym z 9 pól powinny stać dokładnie 2 kostki.'
+answer: 'Budowla Stasia ma $(2 + 2 + 2) + (2 + 1 + 1) + (1 + 1 + 0) = 6 + 4 + 2 = 12$ kostek. Pełny prostopadłościan $3 \times 3 \times 2$ składa się z $3 \cdot 3 \cdot 2 = 18$ kostek. Brakuje $18 - 12 = 6$ kostek.'
+```
+
+```reveal
+title: Zadanie 3 – wszystkie jednowarstwowe budowle z 4 kostek
+prompt: 'Masz 4 jednakowe sześciany i układasz je płasko na stole (wszystkie na parterze), sklejone całymi ścianami. Jeśli dwa kształty można obrócić albo odwrócić na drugą stronę tak, aby się pokryły, liczymy je jako jeden kształt. Ile różnych kształtów potrafisz ułożyć? Opisz każdy z nich!'
+hint: 'Zacznij od dwóch możliwych budowli z 3 kostek (pasek 3×1 oraz litera L) i sprawdzaj po kolei wszystkie miejsca, gdzie da się dokleić 4. kostkę.'
+answer: 'Powstaje dokładnie **5 różnych kształtów** (dobrze znanych z gry Tetris!): (1) **prosty pasek** $4 \times 1$, (2) **kwadrat** $2 \times 2$, (3) **litera T** (pasek 3 + kostka przy środkowej), (4) **litera L** (pasek 3 + kostka na końcu pod kątem prostym), (5) **zygzak / schodek** (dwie pary przesunięte o jedno pole). Wszystkie inne przyłożenia po obróceniu lub odwróceniu dają jeden z tych pięciu kształtów!'
+```
+
+## Sprawdź się
+
+```quiz
+title: Pięć pytań o budowle z sześcianów
+questions:
+  - question: Ile małych sześcianów potrzeba do zbudowania pełnego sześcianu o krawędzi złożonej z 3 kostek (3×3×3)?
+    options:
+      - text: '27'
+        correct: true
+      - text: '9'
+        feedback: '9 kostek to tylko jedna warstwa (parter 3×3), a taki sześcian ma 3 warstwy!'
+      - text: '18'
+        feedback: '18 kostek dałoby tylko dwie warstwy, czyli prostopadłościan 3×3×2.'
+      - text: '12'
+        feedback: '12 to liczba krawędzi sześcianu, nie liczba kostek w środku.'
+    explanation: 'Każda z 3 warstw ma $3 \cdot 3 = 9$ kostek, więc razem $3 \cdot 9 = 27$ kostek.'
+  - question: 'Plan z góry pewnej budowli ma dwa rzędy: rząd tylny to 3, 2, 2, a rząd przedni to 1, 1, 0. Ile sześcianów tworzy tę budowlę?'
+    options:
+      - text: '9'
+        correct: true
+      - text: '6'
+        feedback: '6 to liczba wszystkich pól tabeli (w tym pustego), a nie suma wysokości wież.'
+      - text: '5'
+        feedback: '5 to tylko liczba kostek na samym parterze (tyle pól jest niepustych).'
+      - text: '10'
+        feedback: 'Policz jeszcze raz: $3 + 2 + 2 = 7$ w tylnym rzędzie oraz $1 + 1 + 0 = 2$ w przednim.'
+    explanation: 'Dodajemy wszystkie liczby z planu z góry: $(3 + 2 + 2) + (1 + 1 + 0) = 7 + 2 = 9$ kostek.'
+  - question: 'Ile kostek stoi na 1. piętrze (w drugiej warstwie od dołu) w budowli z poprzedniego pytania (tył: 3, 2, 2; przód: 1, 1, 0)?'
+    options:
+      - text: '3'
+        correct: true
+      - text: '5'
+        feedback: '5 kostek stoi na parterze (w pierwszej warstwie).'
+      - text: '1'
+        feedback: '1 kostka stoi na samym szczycie (na 2. piętrze, w trzeciej warstwie).'
+      - text: '7'
+        feedback: '7 to suma wszystkich kostek w tylnym rzędzie, we wszystkich trzech warstwach.'
+    explanation: 'Do 1. piętra (wysokość co najmniej 2) sięgają tylko trzy pola z tylnego rzędu: 3, 2 i 2 – razem 3 kostki.'
+  - question: Ile różnych budowli (nie licząc obrotów) da się ułożyć z 3 sześcianów sklejonych całymi ścianami?
+    options:
+      - text: '2'
+        correct: true
+      - text: '1'
+        feedback: 'Poza prostym słupkiem 3×1 można jeszcze zgiąć trzeci klocek pod kątem prostym (litera L).'
+      - text: '3'
+        feedback: 'Jeśli dwie litery L różnią się tylko obróceniem w przestrzeni, to jest ta sama budowla.'
+      - text: '6'
+        feedback: 'Z trzech sześcianów powstają tylko słupek 3×1 oraz litera L.'
+  - question: 'Zaznacz WSZYSTKIE budowle, które składają się dokładnie z 12 sześcianów.'
+    multiple: true
+    options:
+      - text: 'pełny prostopadłościan 3×2×2'
+        correct: true
+      - text: 'pełny prostopadłościan 4×3×1'
+        correct: true
+      - text: 'pełny sześcian 2×2×2'
+        feedback: 'Sześcian 2×2×2 ma $2 \cdot 2 \cdot 2 = 8$ kostek.'
+      - text: 'budowla o planie z góry: tył 3, 3; przód 3, 3'
+        correct: true
+    explanation: 'Sprawdzamy: $3 \cdot 2 \cdot 2 = 12$, $4 \cdot 3 \cdot 1 = 12$, a $3 + 3 + 3 + 3 = 12$ (to prostopadłościan $2 \times 2 \times 3$).'
+```
+
+## Podsumowanie
+
+- Licząc sześciany w budowli, pamiętaj o **ukrytych kostkach** pod wyższymi piętrami – klocki nie wiszą w powietrzu!
+- Dwie niezawodne metody liczenia to **metoda kolumn (plan z góry)** oraz **metoda warstw (pięter)**.
+- Pełny sześcian $2 \times 2 \times 2$ ma **8 kostek**, a pełny sześcian $3 \times 3 \times 3$ ma **27 kostek** (z czego 1 jest całkiem niewidoczna w środku).
+- Szukając wszystkich możliwych budowli z kilku klocków, sprawdzaj **wszystkie przypadki** po kolei i pamiętaj, że obrócona budowla to wciąż ta sama figura.

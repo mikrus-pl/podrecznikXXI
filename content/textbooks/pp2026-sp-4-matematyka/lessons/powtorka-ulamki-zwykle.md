@@ -1,0 +1,218 @@
+---
+title: 'Powtórka: ułamki zwykłe'
+kind: powtorka
+requirements: []
+minutes: 45
+status: szkic
+goals:
+  - przypomnisz sobie wszystkie najważniejsze pojęcia i zasady z rozdziału o ułamkach zwykłych,
+  - poćwiczysz zamianę, porównywanie, skracanie oraz dodawanie i odejmowanie ułamków i liczb mieszanych,
+  - zmierzysz się z zadaniami łączącymi kilka umiejętności naraz.
+keywords: [powtórka, ułamki zwykłe, liczby mieszane, skracanie, porównywanie, działania na ułamkach]
+---
+
+## Mapa rozdziału
+
+Sprawdź, ile już potrafisz zrobić z ułamkami zwykłymi! Odsłoń kolejne kroki mapy całego rozdziału.
+
+```steps
+title: Co już wiesz o ułamkach zwykłych?
+steps:
+  - icon: 🍕
+    text: '**Część całości:** mianownik nazywa równe części, na które podzielono całość, a licznik liczy, ile tych części bierzemy ($\frac{3}{4}$).'
+  - icon: 📏
+    text: '**Oś liczbowa:** dzielimy odcinek od $0$ do $1$ na tyle części, ile wynosi mianownik, i odliczamy skoki równe licznikowi.'
+  - icon: ➗
+    text: '**Kreska ułamkowa to dzielenie:** $a : b = \frac{a}{b}$, np. $3 : 4 = \frac{3}{4}$. Mianownik nigdy nie jest zerem!'
+  - icon: 🧩
+    text: '**Ułamki niewłaściwe i liczby mieszane:** $\frac{11}{4} = 2\frac{3}{4}$ (wyłączanie całości przez dzielenie z resztą) i $2\frac{3}{4} = \frac{2 \cdot 4 + 3}{4} = \frac{11}{4}$.'
+  - icon: ⚖️
+    text: '**Porównywanie:** przy jednakowych mianownikach większy licznik = większy ułamek ($\frac{5}{8} > \frac{3}{8}$); przy jednakowych licznikach mniejszy mianownik = większy ułamek ($\frac{2}{3} > \frac{2}{5}$).'
+  - icon: 🔁
+    text: |
+      **Ułamki równe:** mnożąc lub dzieląc licznik i mianownik przez tę samą liczbę ($  
+      e 0$), rozszerzamy lub skracamy ułamek bez zmiany jego wartości ($\frac{6}{8} = \frac{3}{4}$).
+  - icon: ➕
+    text: '**Działania i ułamek wielkości:** dodajemy i odejmujemy liczniki przy wspólnym mianowniku, pożyczamy 1 całość przy odejmowaniu ($3\frac{1}{4} = 2\frac{5}{4}$), a ułamek liczby liczymy w 2 krokach: podziel przez mianownik, pomnóż przez licznik!'
+done: Ruszamy z powtórką!
+```
+
+## Rozgrzewka z laboratorium i osią
+
+Najpierw dwa szybkie ćwiczenia na rozgrzewkę – sprawdź, czy oko i ręka dobrze pamiętają ułamki równe oraz liczby mieszane.
+
+```fraction
+title: Rozgrzewka 1 – ułamki równe na pasku
+task: 'Pasek ma 12 równych części. Zamaluj ułamek równy $\frac{2}{3}$.'
+denominator: 12
+shape: bar
+lockDenominator: true
+target:
+  numerator: 2
+  denominator: 3
+```
+
+```numberline
+title: Rozgrzewka 2 – ułamek niewłaściwy na osi
+task: 'Wyłącz całości z ułamka $\frac{9}{4}$ i zaznacz tę liczbę na osi liczbowej.'
+min: 0
+max: 3
+subdivisions: 4
+target: 2.25
+tolerance: 0.01
+```
+
+## Słowniczek i pary
+
+Przejrzyj fiszki – spróbuj najpierw odpowiedzieć w myślach, a potem kliknij kartę, żeby sprawdzić!
+
+```flashcards
+title: Najważniejsze pojęcia i przeliczenia
+cards:
+  - front: 'ułamek właściwy'
+    back: 'Ułamek, w którym licznik jest mniejszy od mianownika (jest mniejszy od 1), np. $\frac{3}{7}$.'
+  - front: 'ułamek niewłaściwy'
+    back: 'Ułamek, w którym licznik jest większy od mianownika lub równy mianownikowi ($\ge 1$), np. $\frac{5}{5}$, $\frac{9}{4}$.'
+  - front: 'ułamek nieskracalny'
+    back: 'Ułamek, którego licznik i mianownik nie mają wspólnego dzielnika większego od 1, np. $\frac{3}{4}$, $\frac{5}{9}$.'
+  - front: '$\frac{3}{4}$ godziny'
+    back: '45 minut (bo $60 : 4 = 15$, a $3 \cdot 15 = 45$).'
+  - front: '$\frac{1}{4}$ kilograma'
+    back: '250 gramów (bo $1000 : 4 = 250$).'
+  - front: 'rozmienienie $4\frac{1}{5}$ do odejmowania'
+    back: '$3\frac{6}{5}$ (zmniejszamy całości o 1, do licznika dodajemy mianownik: $1 + 5 = 6$).'
+  - front: 'kreska ułamkowa'
+    back: 'Zastępuje znak dzielenia: $a : b = \frac{a}{b}$.'
+```
+
+Połącz teraz wyrażenia z lewej strony z równymi im zapisami po prawej stronie!
+
+```match
+title: Połącz równe wartości
+pairs:
+  - { left: '$5 : 3$', right: '$1\frac{2}{3}$' }
+  - { left: '$\frac{12}{16}$', right: '$\frac{3}{4}$' }
+  - { left: '$2\frac{3}{5}$', right: '$\frac{13}{5}$' }
+  - { left: '$1 - \frac{3}{8}$', right: '$\frac{5}{8}$' }
+  - { left: '$\frac{2}{5}$ z $25$', right: '$10$' }
+```
+
+## Zadania mieszane
+
+```quiz
+title: Powtórka – osiem zadań ze wszystkich tematów
+questions:
+  - question: 'W sadzie rośnie 15 drzew, z czego 7 to jabłonie. Jaką część wszystkich drzew stanowią jabłonie?'
+    options:
+      - text: '$\frac{7}{15}$'
+        correct: true
+      - text: '$\frac{7}{8}$'
+        feedback: 8 to pozostałe drzewa – mianownikiem jest liczba WSZYSTKICH drzew.
+      - text: '$\frac{15}{7}$'
+      - text: '$\frac{8}{15}$'
+  - question: 'Trzy metry sznurka pocięto na 5 równych kawałków. Jaką długość ma jeden kawałek?'
+    options:
+      - text: '$\frac{3}{5}$ metra'
+        correct: true
+      - text: '$\frac{5}{3}$ metra'
+        feedback: 'Dzielimy 3 metry na 5 kawałków ($3 : 5$), więc 3 idzie do licznika.'
+      - text: '$\frac{1}{5}$ metra'
+      - text: '$\frac{1}{3}$ metra'
+  - question: 'Zamień liczbę mieszaną $3\frac{4}{7}$ na ułamek niewłaściwy.'
+    options:
+      - text: '$\frac{25}{7}$'
+        correct: true
+      - text: '$\frac{14}{7}$'
+        feedback: 'Mnożymy 3 przez 7 ($21$) i dodajemy 4: $21 + 4 = 25$.'
+      - text: '$\frac{34}{7}$'
+      - text: '$\frac{21}{7}$'
+    explanation: '$3 \cdot 7 + 4 = 25$, więc $3\frac{4}{7} = \frac{25}{7}$.'
+  - question: 'Która nierówność jest PRAWDZIWA?'
+    options:
+      - text: '$\frac{5}{6} > \frac{5}{9}$'
+        correct: true
+      - text: '$\frac{4}{7} < \frac{4}{11}$'
+        feedback: Przy jednakowych licznikach (4) większy jest ułamek o mniejszym mianowniku!
+      - text: '$\frac{3}{8} > \frac{5}{8}$'
+        feedback: Przy jednakowych mianownikach $3 < 5$.
+      - text: '$\frac{7}{8} > \frac{8}{7}$'
+        feedback: '$\frac{7}{8} < 1$, a $\frac{8}{7} > 1$.'
+  - question: 'Skróć ułamek $\frac{18}{24}$ do postaci nieskracalnej.'
+    options:
+      - text: '$\frac{3}{4}$'
+        correct: true
+      - text: '$\frac{9}{12}$'
+        feedback: To ułamek równy, ale można go jeszcze skrócić przez 3!
+      - text: '$\frac{6}{8}$'
+        feedback: Można jeszcze skrócić przez 2!
+      - text: '$\frac{2}{3}$'
+    explanation: 'Dzielimy licznik i mianownik przez 6: $18 : 6 = 3$ i $24 : 6 = 4$.'
+  - question: 'Oblicz $2\frac{5}{6} + 1\frac{5}{6}$ i zapisz wynik najprościej.'
+    options:
+      - text: '$4\frac{2}{3}$'
+        correct: true
+      - text: '$3\frac{10}{6}$'
+        feedback: 'Z $\frac{10}{6}$ trzeba wyłączyć całości i skrócić część ułamkową!'
+      - text: '$4\frac{4}{12}$'
+        feedback: Nie dodajemy mianowników!
+      - text: '$3\frac{2}{3}$'
+    explanation: '$2 + 1 = 3$, $\frac{5}{6} + \frac{5}{6} = \frac{10}{6} = 1\frac{4}{6} = 1\frac{2}{3}$. Razem $3 + 1\frac{2}{3} = 4\frac{2}{3}$.'
+  - question: 'Oblicz $5\frac{2}{9} - 2\frac{7}{9}$.'
+    options:
+      - text: '$2\frac{4}{9}$'
+        correct: true
+      - text: '$3\frac{5}{9}$'
+        feedback: 'Nie odwracamy odejmowania ułamków! Rozmień 1 całość z piątki: $5\frac{2}{9} = 4\frac{11}{9}$.'
+      - text: '$3\frac{4}{9}$'
+        feedback: Po rozmienieniu 1 z 5 zostają 4 całości, a $4 - 2 = 2$.
+      - text: '$2\frac{5}{9}$'
+    explanation: '$5\frac{2}{9} = 4\frac{11}{9}$, więc $4\frac{11}{9} - 2\frac{7}{9} = 2\frac{4}{9}$.'
+  - question: 'Zaznacz wszystkie wyrażenia, których wynik jest równy dokładnie $1$.'
+    multiple: true
+    options:
+      - text: '$\frac{9}{9}$'
+        correct: true
+      - text: '$\frac{3}{7} + \frac{4}{7}$'
+        correct: true
+      - text: '$2\frac{1}{5} - 1\frac{1}{5}$'
+        correct: true
+      - text: '$\frac{1}{4} + \frac{1}{4}$'
+        feedback: '$\frac{1}{4} + \frac{1}{4} = \frac{2}{4} = \frac{1}{2}$, to tylko połowa.'
+      - text: '$5 : 5$'
+        correct: true
+```
+
+## Wyzwania z rozumowaniem
+
+```reveal
+title: Wyzwanie 1 – kto ma rację?
+prompt: |
+  Pola i Staś dostali dwa zadania.  
+  1) Pola mówi: „Ułamek $\frac{6}{10}$ jest większy niż $\frac{3}{5}$, bo ma większy licznik i większy mianownik”.  
+  2) Staś mówi: „Gdy dodam $\frac{4}{7} + \frac{5}{7}$, dostanę mniej niż $1$, bo wyszło $\frac{9}{14}$”.  
+  Wytłumacz obojgu, gdzie kryje się błąd, i podaj poprawne odpowiedzi.
+hint: 'W pierwszej wypowiedzi skróć $\frac{6}{10}$. W drugiej przypomnij, co dzieje się z mianownikiem przy dodawaniu.'
+answer: |
+  1) Pola nie ma racji: $\frac{6}{10} = \frac{6 : 2}{10 : 2} = \frac{3}{5}$, więc oba ułamki są **równe**! Większe liczby w zapisie oznaczają tu tylko drobniejsze pocięcie tej samej części.  
+  2) Staś nie ma racji, bo dodał mianowniki! Mianownik zostaje bez zmian: $\frac{4}{7} + \frac{5}{7} = \frac{9}{7} = 1\frac{2}{7}$, co jest **większe od 1**.
+```
+
+```reveal
+title: Wyzwanie 2 – wielki remont pokoju
+prompt: |
+  Tata Igora kupił $6$ metrów listwy przypodłogowej. Na pierwszą ścianę zużył $2\frac{3}{5}$ metra, a na drugą ścianę $1\frac{4}{5}$ metra.  
+  a) Ile metrów listwy zostało mu jeszcze na trzecią ścianę?  
+  b) Ile to centymetrów?
+hint: 'W punkcie a najpierw dodaj zużyte kawałki, a potem odejmij od $6$ m. W punkcie b wykorzystaj to, że $1\text{ m} = 100\text{ cm}$!'
+answer: |
+  a) Zużyto razem: $2\frac{3}{5} + 1\frac{4}{5} = 3\frac{7}{5} = 4\frac{2}{5}$ metra.  
+  Zostało: $6 - 4\frac{2}{5} = 5\frac{5}{5} - 4\frac{2}{5} = \mathbf{1\frac{3}{5}\text{ metra}}$.  
+  b) $1\text{ m} = 100\text{ cm}$, a $\frac{3}{5}\text{ m}$ to $3 \cdot (100 : 5) = 3 \cdot 20 = 60\text{ cm}$. Razem zostało **$160\text{ cm}$** listwy.
+```
+
+## Podsumowanie
+
+- Ułamek zwykły opisuje część całości, wynik dzielenia i konkretny punkt na osi liczbowej.
+- Umiesz już swobodnie zamieniać ułamki niewłaściwe na liczby mieszane i odwrotnie, porównywać ułamki, skracać je i rozszerzać.
+- Przy dodawaniu i odejmowaniu pilnuj wspólnego mianownika, pamiętaj o wyłączaniu całości oraz o pożyczaniu $1$ całości, gdy pierwszy ułamek jest za mały.
+- Po takiej powtórce możesz spokojnie przejść do sprawdzianu z rozdziału!

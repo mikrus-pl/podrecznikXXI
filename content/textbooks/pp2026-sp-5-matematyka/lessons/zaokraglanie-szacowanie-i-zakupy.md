@@ -1,0 +1,213 @@
+---
+title: 'Zaokrąglanie, szacowanie i porównywanie ofert w sklepie'
+requirements: ["kl4-6.1.25", "kl4-6.1.35", "kl4-6.1.37", "kl4-6.2.13"]
+minutes: 45
+status: szkic
+goals:
+  - zaokrąglisz ułamki dziesiętne (także okresowe) do całości, części dziesiątych i części setnych,
+  - oszacujesz wynik rachunków w pamięci, w tym ocenisz przed podejściem do kasy, czy wystarczy pieniędzy na zakupy,
+  - porównasz oferty i promocje w sklepie za pomocą ceny jednostkowej (np. ceny za 1 kg lub 1 sztukę),
+  - przeliczysz kwoty przy wymianie walut (np. euro na złote i złote na euro) z zaokrągleniem do groszy lub centów.
+keywords: [zaokrąglanie ułamków dziesiętnych, szacowanie, zakupy, cena jednostkowa, promocje, wymiana walut]
+---
+
+## Zakupy z banknotem 50 zł i wycieczka za granicę
+
+Hania i Antek stoją w supermarkecie przed półką z płatkami śniadaniowymi. Mają przy sobie banknot **$30\text{ zł}$** i listę czterech rzeczy do kupienia. Na półce z płatkami kuszą aż trzy różne pudełka: małe $400\text{ g}$, średnie $750\text{ g}$ oraz wielka „MEGA PAKA” $1,2\text{ kg}$ z żółtą naklejką „SUPER CENA!”.
+
+A wieczorem Antek liczy jeszcze kieszonkowe na klasową wycieczkę do Berlina: ile euro dostanie w kantorze za zaoszczędzone **$215\text{ zł}$**?
+
+Na tej lekcji nauczysz się czterech praktycznych umiejętności, które przydają się w sklepie, na wakacjach i w codziennych decyzjach: **zaokrąglania**, **szacowania**, obliczania **ceny jednostkowej** oraz **wymiany walut**!
+
+## Część 1: Zaokrąglanie ułamków dziesiętnych
+
+Gdy na kalkulatorze wyjdzie wynik $4,66666\ldots\text{ zł}$, w sklepie nie zapłacisz ułamka grosza – kwotę trzeba **zaokrąglić** do części setnych (do groszy), czyli do **$4,67\text{ zł}$**.
+
+Jak działa zaokrąglanie? Wyobraź sobie oś liczbową! Zaokrąglając liczbę **$3,47$** do części dziesiątych, pytasz po prostu: *czy $3,47$ leży bliżej $3,4$, czy bliżej $3,5$?* Ponieważ $3,47$ przekroczyło połowę ($3,45$), leży bliżej **$3,5$**!
+
+```steps
+title: 'Przepis na zaokrąglanie ułamków dziesiętnych'
+steps:
+  - icon: 🎯
+    text: '**Znajdź cyfrę rzędu**, do którego zaokrąglasz (jedności, dziesiąte lub setne), i podkreśl ją.'
+  - icon: 👀
+    text: '**Spójrz na jedną cyfrę tuż po prawej stronie** od podkreślonej (dalsze cyfry nie mają znaczenia!).'
+  - icon: ⬇️
+    text: 'Jeśli ta sąsiednia cyfra to **$0, 1, 2, 3$ lub $4$** – zaokrąglasz **w dół**: podkreślona cyfra zostaje bez zmian, a wszystko za nią odrzucasz. Np. $7,3\underline{4}2 \approx \mathbf{7,34}$.'
+  - icon: ⬆️
+    text: 'Jeśli ta sąsiednia cyfra to **$5, 6, 7, 8$ lub $9$** – zaokrąglasz **w górę**: do podkreślonej cyfry dodajesz **$1$**, a wszystko za nią odrzucasz. Np. $7,3\underline{4}8 \approx \mathbf{7,35}$.'
+  - icon: 💥
+    text: '**Efekt domina przy dziewiątce**: gdy zaokrąglasz **$2,\underline{9}8$** do części dziesiątych, $9 + 1 = 10$ przenosi się do jedności i dostajesz **$3,0$**! Zero po przecinku zostawiamy, żeby pokazać, że wynik podano z dokładnością do części dziesiątych.'
+done: Rozumiem!
+```
+
+Sprawdź, jak ta sama liczba **$7,348$** oraz ułamek okresowy **$0,(6) = 0,6666\ldots$** wyglądają po zaokrągleniu do różnych rzędów:
+
+| liczba | do jedności (całości) | do części dziesiątych | do części setnych |
+|---|---|---|---|
+| $7,348$ | $7$ *(po 7 jest 3)* | $7,3$ *(po 3 jest 4)* | $7,35$ *(po 4 jest 8)* |
+| $2,983$ | $3$ *(po 2 jest 9)* | $3,0$ *(po 9 jest 8)* | $2,98$ *(po 8 jest 3)* |
+| $0,(6) = 0,6666\ldots$ | $1$ *(po 0 jest 6)* | $0,7$ *(po 6 jest 6)* | $0,67$ *(po 6 jest 6)* |
+
+```callout
+kind: uwaga
+title: Znak przybliżenia ≈ i pułapka podwójnego zaokrąglania!
+text: 'Po zaokrągleniu **nie piszemy** znaku równości $=$, lecz falisty znak **$\approx$** (*„w przybliżeniu równe”*). I ważna przestroga: nie zaokrąglaj liczby dwa razy po kolei! Liczba **$7,348$** zaokrąglona bezpośrednio do dziesiątych to **$7,3$** (bo po trójce stoi czwórka). Gdyby ktoś najpierw zaokrąglił ją do $7,35$, a potem jeszcze raz do $7,4$, popełniłby błąd!'
+```
+
+## Część 2: Szacowanie rachunku przed podejściem do kasy
+
+W sklepie nie musisz dodawać co do grosza w głowie, żeby wiedzieć, czy wystarczy pieniędzy. Wystarczy **szacowanie z górą** (zaokrąglenie każdej ceny w górę do pełnej złotówki)!
+
+Hania ma **$30\text{ zł}$** i wrzuca do koszyka:
+- sok za $6,49\text{ zł} < 7\text{ zł}$,
+- chleb za $5,85\text{ zł} < 6\text{ zł}$,
+- ser za $9,79\text{ zł} < 10\text{ zł}$,
+- jabłka za $6,90\text{ zł} < 7\text{ zł}$.
+
+Dodajemy zaokrąglenia w górę w dwie sekundy: **$7 + 6 + 10 + 7 = 30\text{ zł}$**. Skoro każdy produkt kosztował *mniej* niż jego górne oszacowanie, Hania ma **stuprocentową pewność**, że $30\text{ zł}$ wystarczy – i jeszcze dostanie resztę! (Dokładna suma to $29,03\text{ zł}$.)
+
+Szacowanie pomaga też przy mnożeniu i dzieleniu:
+- $4,92 \cdot 6,1 \approx 5 \cdot 6 = 30$
+- $39,6 : 4,9 \approx 40 : 5 = 8$
+
+## Część 3: Pojedynek ofert w sklepie – cena jednostkowa!
+
+Wróćmy przed półkę z płatkami owsianymi. Które opakowanie naprawdę najbardziej się opłaca? Nie da się porównać samych cen na metce, bo pudełka mają różną masę! Trzeba policzyć **cenę jednostkową**, czyli **cenę za $1\text{ kg}$** (albo za $100\text{ g}$ lub za $1\text{ l}$).
+
+| oferta | masa | cena na metce | jak liczymy cenę za $1\text{ kg}$? | cena za $1\text{ kg}$ |
+|---|---|---|---|---|
+| Paczka A | $400\text{ g} = 0,4\text{ kg}$ | $9,60\text{ zł}$ | $9,60 : 0,4 = 96 : 4$ | **$24,00\text{ zł/kg}$** |
+| Paczka B | $750\text{ g} = 0,75\text{ kg}$ | $16,50\text{ zł}$ | $16,50 : 0,75 = 1650 : 75$ | **$22,00\text{ zł/kg}$** |
+| Paczka C („MEGA PAKA”) | $1,2\text{ kg}$ | $30,00\text{ zł}$ | $30 : 1,2 = 300 : 12$ | **$25,00\text{ zł/kg}$** |
+
+Spójrz na wynik! Wielka „MEGA PAKA” z głośnym napisem okazała się **najdroższa w przeliczeniu na kilogram** ($25\text{ zł/kg}$), a bezkonkurencyjnym zwycięzcą jest średnia **Paczka B** ($22\text{ zł/kg}$)!
+
+```callout
+kind: wskazowka
+title: Mały druczek na sklepowej etykiecie i promocje typu „2+1 gratis”
+text: 'W każdym sklepie w Polsce na etykiecie cenowej pod dużą ceną musi widnieć małym drukiem **cena za $1\text{ kg}$ lub $1\text{ l}$** – zawsze rzuć na nią okiem! A przy promocji „**2+1 gratis**” na baton za $4,80\text{ zł}$ płacisz $2 \cdot 4,80 = 9,60\text{ zł}$ za $3$ sztuki, więc realna cena jednego batona to $9,60 : 3 = \mathbf{3,20\text{ zł}}$ (oczywiście tylko wtedy, gdy naprawdę potrzebujesz trzech sztuk!).'
+```
+
+## Część 4: Wymiana walut na wycieczkę
+
+Kiedy jedziesz za granicę lub kupujesz coś w zagranicznym sklepie, spotykasz inne waluty – na przykład **euro (EUR)**, **dolary amerykańskie (USD)** albo **korony czeskie (CZK)**. Przelicznik (czyli **kurs waluty**) mówi, ile złotych kosztuje jedna jednostka obcej waluty, na przykład:
+- **$1\text{ EUR} = 4,30\text{ zł}$**,
+- **$1\text{ CZK} = 0,17\text{ zł}$**.
+
+Zasada przeliczania jest prosta jak drut:
+- **Z obcej waluty na złote $\implies$ MNOŻYMY przez kurs**: bilet do muzeum w Berlinie kosztuje **$12\text{ EUR}$**. Ile to złotych?
+  $$12 \cdot 4,30\text{ zł} = \mathbf{51,60\text{ zł}}$$
+- **Ze złotych na obcą walutę $\implies$ DZIELIMY przez kurs**: Antek zaoszczędził **$215\text{ zł}$**. Ile euro kupi po kursie $4,30\text{ zł}$?
+  $$215 : 4,30 = 2150 : 43 = \mathbf{50\text{ EUR}}$$
+
+A jeśli wynik dzielenia nie jest liczbą całkowitą, na przykład wymieniasz **$100\text{ zł}$** po kursie $4,30\text{ zł}$:
+$$100 : 4,30 = 1000 : 43 = 23,2558\ldots \approx \mathbf{23,26\text{ EUR}}$$
+(zaokrąglamy do dwóch miejsc po przecinku, czyli do **eurocentów**!).
+
+```callout
+kind: zapamietaj
+title: Szybki test zdrowego rozsądku przy walutach
+text: 'Skoro $1\text{ EUR}$ jest wart ponad $4\text{ zł}$, to ta sama kwota zapisana w **złotych** ma zawsze **większą liczbę** niż w **euro** ($50\text{ EUR} = 215\text{ zł}$). Jeśli więc po przeliczeniu wyszło Ci odwrotnie, natychmiast wiesz, że pomylono mnożenie z dzieleniem!'
+```
+
+## Twoja kolej
+
+```match
+title: 'Zaokrąglij każdą liczbę do części dziesiątych i połącz w pary'
+pairs:
+  - { left: '$4,348$', right: '$4,3$' }
+  - { left: '$4,352$', right: '$4,4$' }
+  - { left: '$4,96$', right: '$5,0$' }
+  - { left: '$0,(6)$', right: '$0,7$' }
+  - { left: '$4,049$', right: '$4,0$' }
+```
+
+```reveal
+title: 'Zadanie 1 – zaokrąglanie do różnych rzędów'
+prompt: 'Zaokrąglij liczbę $12,496$ oraz liczbę $0,8(3)$: a) do całości, b) do części dziesiątych, c) do części setnych.'
+hint: 'Najpierw rozpisz $0,8(3) = 0,8333\ldots$ Przy zaokrąglaniu $12,496$ do setnych uważaj na efekt domina przy dziewiątce!'
+answer: 'Dla **$12,496$**: a) do całości $\approx \mathbf{12}$ (po $2$ jest $4$); b) do dziesiątych $\approx \mathbf{12,5}$ (po $4$ jest $9$); c) do setnych $\approx \mathbf{12,50}$ (po $9$ jest $6$, więc $9 + 1 = 10$ przenosi się do dziesiątych!). Dla **$0,8(3) = 0,8333\ldots$**: a) do całości $\approx \mathbf{1}$; b) do dziesiątych $\approx \mathbf{0,8}$; c) do setnych $\approx \mathbf{0,83}$.'
+```
+
+```reveal
+title: 'Zadanie 2 – który sok pomarańczowy wybrać?'
+prompt: 'W sklepie stoją dwa kartony tego samego soku: mały o pojemności $0,75\text{ l}$ za $5,40\text{ zł}$ oraz duży o pojemności $1,5\text{ l}$ za $10,20\text{ zł}$. Oblicz cenę za $1\text{ l}$ każdego soku i sprawdź, o ile złotych na litrze tańsza jest lepsza oferta.'
+hint: 'Podziel cenę każdego kartonu przez jego pojemność w litrach (albo zauważ, że $1,5\text{ l}$ to dokładnie dwa razy więcej niż $0,75\text{ l}$!).'
+answer: 'Mały karton: $5,40 : 0,75 = 540 : 75 = \mathbf{7,20\text{ zł/l}}$. Duży karton: $10,20 : 1,5 = 102 : 15 = \mathbf{6,80\text{ zł/l}}$. Duży karton jest tańszy o $7,20 - 6,80 = \mathbf{0,40\text{ zł}}$ na każdym litrze! (Sprytny skrót: dwa małe kartony mają razem $1,5\text{ l}$ i kosztują $2 \cdot 5,40 = 10,80\text{ zł}$, czyli o $0,60\text{ zł}$ drożej niż jeden duży karton.)'
+```
+
+```reveal
+title: 'Zadanie 3 – pamiątki z wycieczki do Pragi'
+prompt: 'W kantorze $1\text{ CZK}$ (korona czeska) kosztuje $0,17\text{ zł}$. Hania kupiła w Pradze magnes za $85\text{ CZK}$ oraz tradycyjnego trdelníka za $115\text{ CZK}$. Ile złotych łącznie wydała na oba zakupy?'
+hint: 'Najpierw dodaj ceny w koronach czeskich, a potem pomnóż sumę przez kurs $0,17\text{ zł}$!'
+answer: 'Łączny wydatek w koronach: $85 + 115 = 200\text{ CZK}$. Przeliczamy na złote: $200 \cdot 0,17\text{ zł} = 2 \cdot 17\text{ zł} = \mathbf{34\text{ zł}}$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Zaokrąglanie, szacowanie i zakupy – pięć pytań'
+questions:
+  - question: 'Ile wynosi zaokrąglenie liczby $6,847$ do **części dziesiątych**?'
+    options:
+      - text: '$6,8$'
+        correct: true
+      - text: '$6,9$'
+        feedback: 'Nie zaokrąglaj dwa razy po kolei! Patrzymy bezpośrednio na cyfrę po ósemce – stoi tam $4$, więc zaokrąglamy w dół!'
+      - text: '$6,85$'
+        feedback: '$6,85$ to zaokrąglenie do części setnych, a pytanie jest o części dziesiąte.'
+      - text: '$7$'
+    explanation: 'W liczbie $6,\underline{8}47$ pierwszą cyfrą za rzędem dziesiątych jest $4 < 5$, więc zaokrąglamy w dół do $6,8$.'
+  - question: 'Ile wynosi zaokrąglenie liczby $5,97$ do części dziesiątych?'
+    options:
+      - text: '$6,0$'
+        correct: true
+      - text: '$5,9$'
+        feedback: 'Po dziewiątce stoi $7 \ge 5$, więc zaokrąglamy w górę!'
+      - text: '$5,10$'
+        feedback: 'Gdy $9$ dziesiątych rośnie o $1$, tworzy się pełna jedność: $5 + 1 = 6$, czyli $6,0$.'
+      - text: '$5,0$'
+    explanation: 'Ponieważ $5,97$ leży bardzo blisko $6,0$ (po dziewiątce stoi $7$), zaokrąglenie do dziesiątych to $6,0$.'
+  - question: 'Który produkt jest **najtańszy w przeliczeniu na $1\text{ kg}$**?'
+    options:
+      - text: 'Słoik miodu $500\text{ g}$ za $18\text{ zł}$'
+        correct: true
+      - text: 'Słoik miodu $250\text{ g}$ za $10\text{ zł}$'
+        feedback: 'Cena za $1\text{ kg}$: $10 : 0,25 = 40\text{ zł/kg}$ – drożej niż $36\text{ zł/kg}$!'
+      - text: 'Słoik miodu $400\text{ g}$ za $15,20\text{ zł}$'
+        feedback: 'Cena za $1\text{ kg}$: $15,20 : 0,4 = 38\text{ zł/kg}$ – drożej niż $36\text{ zł/kg}$!'
+      - text: 'Słoik miodu $1\text{ kg}$ za $37,50\text{ zł}$'
+        feedback: '$37,50\text{ zł/kg}$ to wciąż drożej niż $36\text{ zł/kg}$!'
+    explanation: 'Liczymy ceny za $1\text{ kg}$: $500\text{ g}$ ($0,5\text{ kg}$) za $18\text{ zł}$ daje $18 : 0,5 = 36\text{ zł/kg}$ – to najkorzystniejsza oferta!'
+  - question: 'Kurs euro wynosi $1\text{ EUR} = 4,30\text{ zł}$. Ile złotych kosztuje gra planszowa w cenie $20\text{ EUR}$?'
+    options:
+      - text: '$86\text{ zł}$'
+        correct: true
+      - text: '$4,65\text{ zł}$'
+        feedback: 'Podzielono zamiast pomnożyć! Euro jest droższe niż złotówka, więc $20\text{ EUR}$ to dużo więcej niż $20\text{ zł}$.'
+      - text: '$8,60\text{ zł}$'
+        feedback: 'Zginęło jedno zero: $20 \cdot 4,30 = 2 \cdot 43 = 86\text{ zł}$.'
+      - text: '$24,30\text{ zł}$'
+    explanation: 'Przeliczając euro na złote, mnożymy przez kurs: $20 \cdot 4,30 = 86\text{ zł}$.'
+  - question: 'Zaznacz wszystkie zdania **prawdziwe**.'
+    multiple: true
+    options:
+      - text: '$3,95 \cdot 4,08$ jest w przybliżeniu równe $16$.'
+        correct: true
+      - text: '$0,(3) \approx 0,33$ (w zaokrągleniu do części setnych).'
+        correct: true
+      - text: 'W promocji „2+1 gratis” za trzy zeszyty po $3,60\text{ zł}$ płacimy średnio $2,40\text{ zł}$ za sztukę.'
+        correct: true
+      - text: 'Większe opakowanie w sklepie jest zawsze tańsze w przeliczeniu na kilogram.'
+        feedback: 'Nie zawsze! Czasem duże „mega paki” mają wyższą cenę jednostkową – zawsze warto sprawdzić cenę za $1\text{ kg}$.'
+      - text: 'Za $43\text{ zł}$ przy kursie $1\text{ EUR} = 4,30\text{ zł}$ kupimy $100\text{ EUR}$.'
+        feedback: '$43 : 4,30 = 430 : 43 = 10\text{ EUR}$, a nie $100\text{ EUR}$!'
+```
+
+## Podsumowanie
+
+- Przy **zaokrąglaniu** ułamka dziesiętnego patrzymy wyłącznie na pierwszą cyfrę za wybranym rzędem: $0$–$4$ oznacza zaokrąglenie w dół, a $5$–$9$ w górę (zapisujemy wynik ze znakiem $\approx$).
+- **Szacowanie z górą** pozwala w kilka sekund sprawdzić w sklepie, czy wystarczy pieniędzy na zakupy, zanim jeszcze podejdziesz do kasy.
+- Aby uczciwie porównać różne opakowania lub promocje, obliczamy **cenę jednostkową** (dzieląc cenę przez masę w kilogramach, objętość w litrach lub liczbę sztuk).
+- Przy **wymianie walut** mnożymy przez kurs, gdy przeliczamy obcą walutę na złote, a dzielimy przez kurs, gdy przeliczamy złote na obcą walutę.

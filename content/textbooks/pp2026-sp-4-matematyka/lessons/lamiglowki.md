@@ -1,0 +1,191 @@
+---
+title: 'Łamigłówki i gry liczbowe na wakacje'
+requirements: ["kl4-6.1.8", "kl4-6.6.3.b", "kl4-6.6.3.c"]
+minutes: 45
+status: szkic
+goals:
+  - odkryjesz matematyczną sztuczkę „zgadywania liczby” i zrozumiesz, dlaczego działa zawsze,
+  - rozwiążesz kwadraty magiczne, zagadki zapałkowe i klasyczne łamigłówki logiczne,
+  - poznasz strategię wygrywającą w wakacyjnej grze liczbowej „Kto powie 21”.
+keywords: [łamigłówki, gry liczbowe, kwadrat magiczny, sztuczka matematyczna, strategia wygrywająca, zagadki logiczne]
+---
+
+## Matematyka bez zeszytu i ocen!
+
+Koniec roku szkolnego tuż-tuż! Zanim zamkniesz podręcznik na wakacje, odkryj, że matematyka to nie tylko słupki i linijka – to także **sztuczki magiczne, szyfry, zapałkowe zagadki i gry, w których można wygrać za każdym razem**, jeśli tylko odkryje się ukryty wzór. Wszystkie zabawy z tej lekcji możesz zabrać ze sobą do pociągu, na plażę albo na ognisko!
+
+## Sztuczka magiczna: „Zgaduję Twój wynik!”
+
+Zrób teraz ten mały eksperyment w myślach (nie zdradzaj nikomu swojej liczby!). Odsłaniaj kolejne kroki po kolei.
+
+```steps
+title: Czytanie w myślach – krok po kroku
+steps:
+  - icon: 🎩
+    text: 'Pomyśl dowolną liczbę naturalną (na przykład między $1$ a $20$). Nie mów jej nikomu!'
+  - icon: ➕
+    text: 'Dodaj do niej **$3$**.'
+  - icon: ✖️
+    text: 'Otrzymany wynik **pomnóż przez $2$**.'
+  - icon: ➖
+    text: 'Od nowego wyniku **odejmij $4$**.'
+  - icon: ➗
+    text: 'To, co wyszło, **podziel przez $2$**.'
+  - icon: ✨
+    text: 'Na sam koniec **odejmij liczbę, o której pomyślano na samym początku**.'
+  - title: Abrakadabra!
+    text: 'Twój ostateczny wynik to dokładnie **$1$**! Zgadza się? Sprawdź z inną liczbą początkową – znowu wyjdzie $1$!'
+done: Jak to możliwe?!
+```
+
+Żadnych czarów! Zobacz, jak działa ten trik, wyobrażając sobie, że Twoja tajna liczba to **zamknięty woreczek z kulkami**:
+
+1. Start: `1 woreczek`
+2. Dodaj $3$: `1 woreczek + 3 kulki`
+3. Pomnóż przez $2$ (podwój wszystko!): `2 woreczki + 6 kulek`
+4. Odejmij $4$: `2 woreczki + 2 kulki`
+5. Podziel na pół (przez $2$): `1 woreczek + 1 kulka`
+6. Zabierz początkowy woreczek: zostaje zawsze dokładnie **`1 kulka`**!
+
+Nieważne, czy w woreczku było $5$ kulek, $17$ kulek, czy milion – w ostatnim kroku woreczek znika i zostaje sama jedynka! Możesz teraz zadziwić tą sztuczką rodzinę i znajomych na wakacjach.
+
+## Kwadrat magiczny – równowaga w każdym kierunku
+
+W **kwadracie magicznym** $3 \times 3$ wpisujemy liczby od $1$ do $9$ (każdą dokładnie raz) tak, aby **suma w każdym wierszu, w każdej kolumnie i na obu przekątnych była identyczna** – dla liczb $1$–$9$ ta magiczna suma to zawsze **$15$**!
+
+Sprawdź gotowy przykład:
+
+| 8 | 1 | 6 |
+|---|---|---|
+| 3 | 5 | 7 |
+| 4 | 9 | 2 |
+
+Policz w myślach: $8 + 1 + 6 = 15$, $3 + 5 + 7 = 15$, $4 + 9 + 2 = 15$, a po przekątnych $8 + 5 + 2 = 15$ oraz $6 + 5 + 4 = 15$! Zauważ, że w samym środku zawsze siedzi **piątka**, bo leży dokładnie w połowie między $1$ a $9$.
+
+```reveal
+title: Łamigłówka 1 – napraw kwadrat magiczny!
+prompt: 'W poniższym kwadracie magicznym (suma w każdym wierszu, kolumnie i po przekątnej wynosi 15) wiatr wywiał trzy liczby oznaczone literami A, B i C. Górny wiersz: 2, A, 6. Środkowy wiersz: 9, 5, B. Dolny wiersz: C, 3, 8. Jakie liczby kryją się pod A, B i C?'
+hint: W każdym wierszu i kolumnie brakuje tylko jednej liczby – odejmij dwie znane liczby od 15!
+answer: |
+  Górny wiersz: $2 + A + 6 = 15 \Rightarrow A = \mathbf{7}$.  
+  Środkowy wiersz: $9 + 5 + B = 15 \Rightarrow B = \mathbf{1}$.  
+  Dolny wiersz: $C + 3 + 8 = 15 \Rightarrow C = \mathbf{4}$.  
+  *Sprawdzenie po przekątnych:* $2 + 5 + 8 = 15$ oraz $6 + 5 + 4 = 15$. Wszystkie cyfry od $1$ do $9$ wystąpiły dokładnie raz!
+```
+
+## Gra na plażę i do pociągu: „Kto powie 21, ten wygrywa!”
+
+Do tej gry nie potrzebujesz planszy, kostki ani nawet kartki – wystarczą dwie osoby!
+
+**Zasady gry:**
+- Zaczynacie od zera.
+- Na zmianę dodajecie **$1$ albo $2$** i mówicie głośno nową liczbę. (Na przykład pierwsza osoba mówi „$2$”, druga może powiedzieć „$3$” albo „$4$”.)
+- **Wygrywa ten, kto powie dokładnie $21$!**
+
+```callout
+kind: ciekawostka
+title: Sekret wygrywającej strategii
+text: |
+  Jak wygrać za każdym razem? Pomyśl **od końca**!  
+  Aby na pewno powiedzieć **$21$**, musisz wcześniej powiedzieć **$18$** – wtedy, cokolwiek zrobi przeciwnik ($19$ albo $20$), Ty w kolejnym ruchu dojdziesz prosto do $21$!  
+  A żeby na pewno powiedzieć $18$, musisz wcześniej powiedzieć **$15$**, wcześniej **$12$**, **$9$**, **$6$** i **$3$**!  
+  **Plan mistrza:** oddaj pierwszy ruch przeciwnikowi. Jeśli przeciwnik doda $1$, dodaj $2$. Jeśli przeciwnik doda $2$, dodaj $1$. W każdej parze ruchów zawsze rośniecie o $3$, więc trafiasz na $3, 6, 9, 12, 15, 18$ i triumfalnie mówisz **$21$**!
+```
+
+## Zapałki, ślimak i szyfry – trzy wakacyjne zagadki
+
+```reveal
+title: Łamigłówka 2 – jedno przełożenie zapałki
+prompt: 'Z zapałek ułożono nieprawdziwe rzymskie równanie: VI + I = V. Przełóż dokładnie JEDNĄ zapałkę w inne miejsce tak, aby równanie stało się prawdziwe!'
+hint: Zobacz, gdzie po lewej stronie jest za dużo o 1, a po prawej za mało o 1!
+answer: |
+  Zabieramy zapałkę **I** z liczby **VI** (zostaje **V**) i dokładamy ją za **V** po prawej stronie (powstaje **VI**).  
+  Otrzymujemy prawdziwe równanie: **V + I = VI** ($5 + 1 = 6$)!
+```
+
+```reveal
+title: Łamigłówka 3 – ślimak na murze
+prompt: 'Ambitny ślimak wspina się na ogrodowy mur o wysokości 10 m. W ciągu dnia wchodzi 3 m w górę, ale w nocy podczas snu zsuwa się 2 m w dół. Jeśli wyruszył w poniedziałek rano, którego dnia dotrze na sam szczyt muru?'
+hint: Nie odpowiadaj od razu „dziesiątego”! Policz wysokość ślimaka pod koniec siódmej nocy i zobacz, co wydarzy się ósmego dnia rano!
+answer: |
+  Po każdej pełnej dobie (dzień + noc) ślimak zyskuje $3 - 2 = 1\text{ m}$ wysokości.  
+  Po $7$ dobach (rano ósmego dnia) jest więc na wysokości **$7\text{ m}$**.  
+  W ciągu **8. dnia** wspina się o $3\text{ m}$ w górę: $7 + 3 = 10\text{ m}$ – i **jest już na samym szczycie**! W nocy nie musi się już zsuwać.  
+  **Odpowiedź:** Ślimak wejdzie na szczyt **8. dnia** (w następny poniedziałek).
+```
+
+## Wakacyjny turniej łamigłówek
+
+```quiz
+title: Pięć szybkich zagadek dla bystrego umysłu
+questions:
+  - question: 'Odkryj ukrytą zasadę i wskaż kolejną liczbę w ciągu: $2, 5, 11, 23, 47, \ldots$'
+    options:
+      - text: '$95$'
+        correct: true
+      - text: '$71$'
+        feedback: 'Sprawdź, jak z jednej liczby powstaje następna: $2 \cdot 2 + 1 = 5$, $5 \cdot 2 + 1 = 11$, $11 \cdot 2 + 1 = 23$!'
+      - text: '$94$'
+        feedback: 'Prawie! Pomnożono przez $2$, ale zapomniano dodać $1$.'
+      - text: '$60$'
+    explanation: 'Każdą kolejną liczbę dostajemy, mnożąc poprzednią przez $2$ i dodając $1$: $47 \cdot 2 + 1 = 94 + 1 = 95$.'
+  - question: 'Gracie w „Kto powie 21” (dodajecie 1 lub 2). Twój przeciwnik powiedział właśnie $13$. Jaką liczbę warto powiedzieć, aby przejąć zwycięską strategię?'
+    options:
+      - text: '$15$'
+        correct: true
+      - text: '$14$'
+        feedback: Jeśli powiesz $14$, przeciwnik będzie mógł powiedzieć $15$ i sam przejmie wygrywającą ścieżkę!
+      - text: '$16$'
+        feedback: Można dodać maksymalnie $2$, więc z $13$ nie dojdziesz od razu do $16$.
+      - text: 'To nie ma znaczenia.'
+    explanation: 'Magiczne liczby prowadzące do $21$ to wielokrotności trójki: $3, 6, 9, 12, \mathbf{15}, 18, 21$. Z $13$ dodajemy $2$ i lądujemy dokładnie na $15$!'
+  - question: 'Na płocie siedzi 5 wróbli. Dwa z nich postanowiły odlecieć. Ile wróbli zostało na płocie?'
+    options:
+      - text: '$5$ wróbli – postanowienie to jeszcze nie odlot!'
+        correct: true
+      - text: '$3$ wróble'
+        feedback: 'Przeczytaj jeszcze raz bardzo uważnie: czy wróble już odleciały, czy dopiero „postanowiły” odlecieć?'
+      - text: '$2$ wróble'
+      - text: '$0$ wróbli'
+    explanation: 'Klasyczna zagadka na uważne czytanie! „Postanowić coś zrobić” nie oznacza jeszcze „zrobić to” – na płocie nadal siedzą wszystkie $5$ wróbli.'
+  - question: 'W magicznym kwadracie $3 \times 3$ o sumie równej $30$ (każdą liczbę z klasycznego kwadratu podwojono!) jaka liczba stoi w samym środku?'
+    options:
+      - text: '$10$'
+        correct: true
+      - text: '$5$'
+        feedback: Skoro wszystkie liczby podwojono (z $15$ zrobiło się $30$), podwoiła się również środkowa piątka!
+      - text: '$15$'
+      - text: '$3$'
+    explanation: 'W kwadracie o sumie $15$ w środku stoi $5$. Po podwojeniu wszystkich liczb suma wynosi $30$, a w środku stoi $2 \cdot 5 = 10$.'
+  - question: 'Dwie osoby zjadły razem 12 pierogów, przy czym jedna zjadła o 2 pierogi więcej niż druga. Ile pierogów zjadła osoba, która zjadła więcej?'
+    options:
+      - text: '$7$ pierogów'
+        correct: true
+      - text: '$8$ pierogów'
+        feedback: 'Gdyby jedna zjadła $8$, to druga zjadłaby $4$, a różnica wynosiłaby $4$, a nie $2$!'
+      - text: '$6$ pierogów'
+      - text: '$10$ pierogów'
+    explanation: 'Odłóżmy najpierw $2$ dodatkowe pierogi: z $10$ dzielimy po równo ($5$ i $5$), a potem dokładamy $2$ pierogi jednej osobie: $5 + 2 = 7$ oraz $5$. Sprawdzenie: $7 + 5 = 12$ i $7 - 5 = 2$.'
+```
+
+## Ułóż strategię od końca!
+
+```order
+title: Magiczne przystanki w grze „Kto powie 21”
+task: Ułóż wygrywające liczby (wielokrotności trójki) w kolejności, w jakiej pojawią się w trakcie partii – od początku gry do zwycięstwa!
+items:
+  - '$3$'
+  - '$6$'
+  - '$9$'
+  - '$12$'
+  - '$15$'
+  - '$18$'
+  - '$21$'
+```
+
+## Podsumowanie
+
+- Matematyczne „sztuczki magiczne” to po prostu sprytne przekształcenia – gdy wyobrazisz sobie tajną liczbę jako woreczek z kulkami, łatwo zobaczysz, dlaczego wynik jest zawsze taki sam!
+- W grach logicznych (takich jak „Kto powie 21”) najlepszym sposobem na odkrycie zwycięskiej strategii jest **myślenie od końca**.
+- Kwadraty magiczne, ciągi liczbowe i zagadki na uważne czytanie świetnie ćwiczą bystrość umysłu – zupełnie bez ocen i szkolnego stresu.
+- Wspaniałych, ciekawych i pełnych przygód wakacji – do zobaczenia w klasie V!

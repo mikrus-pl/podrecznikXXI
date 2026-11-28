@@ -1,0 +1,181 @@
+---
+title: 'Złotówki i grosze, metry i centymetry'
+requirements: ["kl4-6.2.10"]
+minutes: 45
+status: szkic
+goals:
+  - zapiszesz kwoty (złotówki i grosze) oraz długości (metry, centymetry, milimetry) za pomocą jednego ułamka dziesiętnego,
+  - unikniesz klasycznej pułapki przy jednocyfrowych groszach i centymetrach (np. 1 m 5 cm = 1,05 m),
+  - zamienisz zapis dziesiętny z powrotem na wyrażenie dwumianowane.
+keywords: [wyrażenie dwumianowane, złotówki i grosze, metry i centymetry, jednostki, zamiana jednostek]
+---
+
+## Zapis w dwóch jednostkach albo w jednej z przecinkiem
+
+Nina i Bartek robili notatki przed rodzinnym wyjazdem. Mama poprosiła, żeby zmierzyli walizkę i sprawdzili cenę biletu na kolejkę linową. Nina zapisała w zeszycie: „bilet kosztuje **7 zł 5 gr**, a wzrost Bartka to **1 m 42 cm**”. Kiedy Bartek wpisał te dane do tabeli w komputerze, napisał krócej: **7,05 zł** i **1,42 m**.
+
+Zapis z dwiema jednostkami (np. $1\text{ m }42\text{ cm}$ albo $7\text{ zł }5\text{ gr}$) nazywamy **wyrażeniem dwumianowanym**. Dzięki ułamkom dziesiętnym możemy zapisać taką samą wielkość z użyciem tylko **jednej** jednostki!
+
+```steps
+title: Dlaczego pieniądze i metry tak bardzo lubią przecinek?
+steps:
+  - icon: 🪙
+    text: 'W jednej złotówce jest dokładnie **100 groszy**: $1\text{ zł} = 100\text{ gr}$. Oznacza to, że $1\text{ gr} = \frac{1}{100}\text{ zł} = 0,01\text{ zł}$.'
+  - icon: 📏
+    text: 'W jednym metrze jest dokładnie **100 centymetrów**: $1\text{ m} = 100\text{ cm}$. Oznacza to, że $1\text{ cm} = \frac{1}{100}\text{ m} = 0,01\text{ m}$.'
+  - icon: 📐
+    text: 'W jednym centymetrze jest **10 milimetrów**: $1\text{ cm} = 10\text{ mm}$. Oznacza to, że $1\text{ mm} = \frac{1}{10}\text{ cm} = 0,1\text{ cm}$.'
+  - icon: 🎯
+    text: 'Klucz jest ten sam co przy ułamkach zwykłych: ile **zer** ma przelicznik ($10$ albo $100$), tyle **miejsc po przecinku** rezerwujemy dla mniejszej jednostki!'
+done: Rozumiem!
+```
+
+## Największa pułapka rozdziału: 1 m 5 cm to NIE 1,5 m!
+
+Zatrzymaj się na chwilę i sprawdź, na czym łapie się mnóstwo uczniów – nawet w starszych klasach!
+
+Bartek miał zapisać długość skoku **1 m 5 cm** w metrach. Najpierw chciał napisać $1,5\text{ m}$. Dobrze, że Nina w porę go zatrzymała!
+
+Popatrz na różnicę:
+- **$1,5\text{ m}$** to tyle samo co **$1,50\text{ m}$**, czyli $1\text{ m}$ i **50 cm** (półtora metra!).
+- **$1\text{ m }5\text{ cm}$** to $1\text{ m}$ i pięć setnych metra: $1\frac{5}{100}\text{ m} = \mathbf{1,05\text{ m}}$.
+
+Pół metra ($50\text{ cm}$) a szerokość trzech palców ($5\text{ cm}$) to ogromna różnica! Tak samo przy pieniądzach:
+- $3\text{ zł }50\text{ gr} = 3,50\text{ zł} = 3,5\text{ zł}$ (trzy i pół złotego),
+- $3\text{ zł }5\text{ gr} = \mathbf{3,05\text{ zł}}$ (tylko pięć groszy ponad 3 złote!).
+
+```callout
+kind: uwaga
+title: Dwa miejsca po przecinku na grosze i centymetry!
+text: 'Ponieważ $1\text{ zł} = 100\text{ gr}$ i $1\text{ m} = 100\text{ cm}$, **grosze i centymetry ZAWSZE zajmują dwa miejsca po przecinku**. Jeśli liczba groszy lub centymetrów jest jednocyfrowa (od 1 do 9), na pierwsze miejsce po przecinku **wpisz zero**! Przykłady: $8\text{ gr} = 0,08\text{ zł}$, $2\text{ m }4\text{ cm} = 2,04\text{ m}$, $1\text{ m }5\text{ cm} = 1,05\text{ m}$.'
+```
+
+## Ściągawka z najważniejszych jednostek
+
+Zobacz obok siebie przeliczniki dziesiętne, z których korzystasz w klasie czwartej:
+
+| większa i mniejsza jednostka | przelicznik | ile miejsc po przecinku? | przykłady |
+|---|---|---|---|
+| złotówki i grosze | $1\text{ zł} = 100\text{ gr}$ | **2** miejsca | $4\text{ zł }35\text{ gr} = 4,35\text{ zł}$; $4\text{ zł }5\text{ gr} = 4,05\text{ zł}$ |
+| metry i centymetry | $1\text{ m} = 100\text{ cm}$ | **2** miejsca | $2\text{ m }60\text{ cm} = 2,60\text{ m} = 2,6\text{ m}$; $2\text{ m }6\text{ cm} = 2,06\text{ m}$ |
+| centymetry i milimetry | $1\text{ cm} = 10\text{ mm}$ | **1** miejsce | $7\text{ cm }3\text{ mm} = 7,3\text{ cm}$; $8\text{ mm} = 0,8\text{ cm}$ |
+| metry i decymetry | $1\text{ m} = 10\text{ dm}$ | **1** miejsce | $3\text{ m }4\text{ dm} = 3,4\text{ m}$; $9\text{ dm} = 0,9\text{ m}$ |
+| dekagramy i gramy | $1\text{ dag} = 10\text{ g}$ | **1** miejsce | $6\text{ dag }5\text{ g} = 6,5\text{ dag}$; $4\text{ g} = 0,4\text{ dag}$ |
+| kilogramy i dekagramy | $1\text{ kg} = 100\text{ dag}$ | **2** miejsca | $1\text{ kg }25\text{ dag} = 1,25\text{ kg}$; $1\text{ kg }5\text{ dag} = 1,05\text{ kg}$ |
+
+## A jak wrócić do dwóch jednostek?
+
+Co zrobić, kiedy widzisz napis **$2,4\text{ m}$** i chcesz powiedzieć, ile to metrów i centymetrów? Uważaj, żeby nie powiedzieć „2 m 4 cm”!
+
+Zastosuj prosty trik: **dopisz zero na końcu**, żeby mieć **dwie** cyfry po przecinku (bo w metrze jest 100 centymetrów):
+
+$$2,4\text{ m} = 2,40\text{ m} = 2\text{ m }40\text{ cm}$$
+
+Sprawdź ten sam trik na złotówkach:
+
+$$6,8\text{ zł} = 6,80\text{ zł} = 6\text{ zł }80\text{ gr}$$
+
+A przy centymetrach i milimetrach wystarczy jedna cyfra po przecinku, bo $1\text{ cm} = 10\text{ mm}$:
+
+$$9,3\text{ cm} = 9\text{ cm }3\text{ mm}$$
+
+```callout
+kind: wskazowka
+title: Trik z dopisanym zerem
+text: 'Gdy zamieniasz metry na metry i centymetry albo złotówki na złotówki i grosze, **najpierw dopisz zero**, jeśli po przecinku stoi tylko jedna cyfra! Wtedy od razu widzisz pełną liczbę centymetrów lub groszy: $5,2\text{ m} = 5,20\text{ m} = 5\text{ m }20\text{ cm}$.'
+```
+
+## Twoja kolej
+
+```match
+title: Połącz wyrażenie dwumianowane z zapisem dziesiętnym
+pairs:
+  - { left: '1 m 5 cm', right: '1,05 m' }
+  - { left: '1 m 50 cm', right: '1,5 m' }
+  - { left: '15 cm', right: '0,15 m' }
+  - { left: '5 cm', right: '0,05 m' }
+  - { left: '1 cm 5 mm', right: '1,5 cm' }
+```
+
+```reveal
+title: Zadanie 1 – portfel Niny
+prompt: 'W portfelu Niny leżą: moneta 5 zł, moneta 2 zł, moneta 5 gr i moneta 2 gr. Zapisz całą tę kwotę w złotówkach za pomocą ułamka dziesiętnego.'
+hint: 'Policz osobno złotówki i osobno grosze. Pamiętaj, ile miejsc po przecinku zajmują grosze!'
+answer: 'Złotówki: $5\text{ zł} + 2\text{ zł} = 7\text{ zł}$. Grosze: $5\text{ gr} + 2\text{ gr} = 7\text{ gr}$. Zapis dziesiętny: $7\text{ zł }7\text{ gr} = \mathbf{7,07\text{ zł}}$ (nie $7,7\text{ zł}$, bo $7,7\text{ zł}$ to $7\text{ zł }70\text{ gr}$!).'
+```
+
+```reveal
+title: Zadanie 2 – wzrost rodzeństwa
+prompt: 'Wzrost trzech osób zapisano w różnych jednostkach: Maja ma $1\text{ m }38\text{ cm}$, Bartek ma $1,4\text{ m}$, a mały Antek ma $98\text{ cm}$. Zapisz wzrost każdego z nich w metrach i wskaż, kto jest najwyższy.'
+hint: 'W metrze jest 100 centymetrów, więc $98\text{ cm} = \frac{98}{100}\text{ m}$, a $1,4\text{ m} = 1,40\text{ m}$.'
+answer: 'Maja: **$1,38\text{ m}$**. Bartek: **$1,4\text{ m} = 1,40\text{ m}$** (czyli $1\text{ m }40\text{ cm}$). Antek: $98\text{ cm} = \mathbf{0,98\text{ m}}$. Najwyższy jest **Bartek** ($140\text{ cm} > 138\text{ cm} > 98\text{ cm}$).'
+```
+
+```reveal
+title: Zadanie 3 – waga w sklepie owocowym
+prompt: 'Na wadze położono jabłko o masie $18\text{ dag }4\text{ g}$ oraz woreczek orzechów o masie $1\text{ kg }8\text{ dag}$. Zapisz masę jabłka w dekagramach, a masę orzechów w kilogramach.'
+hint: 'Pamiętaj: $1\text{ dag} = 10\text{ g}$ (jedno miejsce po przecinku), a $1\text{ kg} = 100\text{ dag}$ (dwa miejsca po przecinku).'
+answer: 'Jabłko: $18\text{ dag }4\text{ g} = \mathbf{18,4\text{ dag}}$. Orzechy: $1\text{ kg }8\text{ dag} = \mathbf{1,08\text{ kg}}$ (zero pilnuje miejsca, bo w kilogramie jest 100 dekagramów!).'
+```
+
+## Sprawdź się
+
+```quiz
+title: Pięć pytań – bez wpadek z zerem!
+questions:
+  - question: 'Jak zapisać w metrach długość $3\text{ m }7\text{ cm}$?'
+    options:
+      - text: '$3,07\text{ m}$'
+        correct: true
+      - text: '$3,7\text{ m}$'
+        feedback: '$3,7\text{ m} = 3,70\text{ m}$, czyli $3\text{ m }70\text{ cm}$!'
+      - text: '$3,70\text{ m}$'
+        feedback: 'To 3 metry i 70 centymetrów.'
+      - text: '$0,37\text{ m}$'
+        feedback: 'To tylko 37 centymetrów – bez trzech pełnych metrów.'
+    explanation: 'W metrze jest 100 centymetrów, więc 7 centymetrów to $\frac{7}{100}\text{ m} = 0,07\text{ m}$. Razem $3,07\text{ m}$.'
+  - question: 'Ile to złotych i groszy: $4,6\text{ zł}$?'
+    options:
+      - text: '4 zł 60 gr'
+        correct: true
+      - text: '4 zł 6 gr'
+        feedback: '4 zł 6 gr zapisujemy jako $4,06\text{ zł}$. Dopisz zero na końcu: $4,6\text{ zł} = 4,60\text{ zł}$!'
+      - text: '46 zł'
+      - text: '40 zł 6 gr'
+  - question: 'Który zapis oznacza $6\text{ cm }9\text{ mm}$ w centymetrach?'
+    options:
+      - text: '$6,9\text{ cm}$'
+        correct: true
+      - text: '$6,09\text{ cm}$'
+        feedback: 'W centymetrze jest 10 milimetrów, a nie 100! Dlatego wystarczy jedno miejsce po przecinku.'
+      - text: '$0,69\text{ cm}$'
+      - text: '$69\text{ cm}$'
+  - question: 'Ile centymetrów to $0,09\text{ m}$?'
+    options:
+      - text: '$9\text{ cm}$'
+        correct: true
+      - text: '$90\text{ cm}$'
+        feedback: '$90\text{ cm}$ to $0,90\text{ m}$, czyli $0,9\text{ m}$.'
+      - text: '$0,9\text{ cm}$'
+      - text: '$900\text{ cm}$'
+  - question: 'Zaznacz wszystkie poprawne równości.'
+    multiple: true
+    options:
+      - text: '$2\text{ zł }5\text{ gr} = 2,05\text{ zł}$'
+        correct: true
+      - text: '$5\text{ cm }2\text{ mm} = 5,2\text{ cm}$'
+        correct: true
+      - text: '$1\text{ kg }30\text{ dag} = 1,3\text{ kg}$'
+        correct: true
+      - text: '$1\text{ m }8\text{ cm} = 1,8\text{ m}$'
+        feedback: 'Pułapka! $1\text{ m }8\text{ cm} = 1,08\text{ m}$, a $1,8\text{ m} = 1\text{ m }80\text{ cm}$.'
+      - text: '$4\text{ gr} = 0,4\text{ zł}$'
+        feedback: '$0,4\text{ zł} = 40\text{ gr}$, a $4\text{ gr} = 0,04\text{ zł}$.'
+```
+
+## Podsumowanie
+
+- Kiedy większa jednostka dzieli się na **100** mniejszych ($1\text{ zł} = 100\text{ gr}$, $1\text{ m} = 100\text{ cm}$, $1\text{ kg} = 100\text{ dag}$), mniejsza jednostka zajmuje **dwa miejsca po przecinku**.
+- Przy jednocyfrowej liczbie groszy, centymetrów lub dekagramów pamiętaj o zerze pomocniczym: $1\text{ m }5\text{ cm} = 1,05\text{ m}$, $3\text{ zł }5\text{ gr} = 3,05\text{ zł}$.
+- Kiedy większa jednostka dzieli się na **10** mniejszych ($1\text{ cm} = 10\text{ mm}$, $1\text{ m} = 10\text{ dm}$, $1\text{ dag} = 10\text{ g}$), mniejsza jednostka zajmuje **jedno miejsce po przecinku**: $4\text{ cm }7\text{ mm} = 4,7\text{ cm}$.
+- Wracając do dwóch jednostek przy przeliczniku 100, dopisz najpierw zero na końcu, jeśli brakuje drugiej cyfry po przecinku: $2,4\text{ m} = 2,40\text{ m} = 2\text{ m }40\text{ cm}$.

@@ -1,0 +1,231 @@
+---
+title: 'Mnożenie i dzielenie przez 10, 100 i 1000'
+requirements: ["kl4-6.1.28.a", "kl4-6.1.28.b"]
+minutes: 45
+status: szkic
+goals:
+  - pomnożysz i podzielisz dowolny ułamek dziesiętny przez 10, 100 i 1000 w pamięci,
+  - wyjaśnisz, dlaczego przesuwanie przecinka działa w układzie dziesiętnym,
+  - dopiszesz brakujące zera, gdy podczas przesuwania przecinka kończą się cyfry,
+  - wykorzystasz mnożenie i dzielenie przez 10, 100 i 1000 do błyskawicznej zamiany jednostek długości i masy.
+keywords: [mnożenie przez 10 100 1000, dzielenie przez 10 100 1000, przesuwanie przecinka, dopisywanie zer, zamiana jednostek]
+---
+
+## Szkolny kiermasz babeczek
+
+Lena i Antek przygotowują stoisko na szkolny kiermasz charytatywny. Jedna duża babeczka kosztuje **$3,45\text{ zł}$**. Zanim otworzą stoisko, chcą szybko policzyć:
+- ile zarobią, jeśli sprzedadzą **$10$** babeczek,
+- ile zarobią, jeśli sprzedadzą aż **$100$** babeczek!
+
+Z kolei na dekorację kupili rolkę kolorowej wstążki o długości **$12,5\text{ m}$** i muszą ją pociąć na **$10$** równych girland. Czy do takich rachunków trzeba budować długie słupki pisemne? W żadnym razie! W układzie dziesiętnym mnożenie i dzielenie przez $10$, $100$ i $1000$ trwa ułamek sekundy.
+
+## Dlaczego przecinek „wędruje”?
+
+Na pierwszy rzut oka wygląda to jak magiczna sztuczka: przesuwasz przecinek i gotowe! Ale w matematyce nie ma magii – jest genialny mechanizm **układu dziesiętnego**.
+
+W naszej tabeli rzędów każda kolumna na lewo jest dokładnie **$10$ razy większa** od sąsiedniej kolumny po prawej:
+- dziesięć tysięcznych daje $1$ setną,
+- dziesięć setnych daje $1$ dziesiątą,
+- dziesięć dziesiątych daje $1$ jedność,
+- dziesięć jedności daje $1$ dziesiątkę!
+
+Co się więc dzieje, gdy mnożymy cenę jednej babeczki **$3,45$** przez **$10$**? Każda jej część staje się $10$ razy większa:
+- $3$ jedności zamieniają się w $3$ dziesiątki ($30$),
+- $4$ dziesiąte zamieniają się w $4$ jedności ($4$),
+- $5$ setnych zamienia się w $5$ dziesiątych ($0,5$).
+
+Razem dostajemy **$34,5$**! Tak naprawdę to **wszystkie cyfry przeskoczyły o jedną kolumnę w lewo** – a z perspektywy przecinka wygląda to dokładnie tak, jakby przecinek przesunął się o **1 miejsce w prawo**!
+
+| działanie | setki | dziesiątki | jedności | , | dziesiąte | setne | wynik |
+|---|---|---|---|---|---|---|---|
+| liczba startowa | | | 3 | , | 4 | 5 | $3,45$ |
+| $\cdot 10$ (cyfry o 1 w lewo) | | 3 | 4 | , | 5 | | $34,5$ |
+| $\cdot 100$ (cyfry o 2 w lewo) | 3 | 4 | 5 | , | | | $345$ |
+| $: 10$ (cyfry o 1 w prawo) | | | 0 | , | 3 | 45* | $0,345$ |
+
+*(w ostatnim wierszu cyfra 4 trafia na setne, a cyfra 5 na tysięczne, więc $3,45 : 10 = 0,345$)*.
+
+## Mnożenie przez 10, 100 i 1000 – w prawo!
+
+Kiedy mnożysz ułamek dziesiętny przez $10$, $100$ lub $1000$, liczba musi się **powiększyć** (10 razy, 100 razy lub 1000 razy). Dlatego przesuwasz przecinek w **prawo** o tyle miejsc, ile zer ma liczba $10$, $100$ lub $1000$:
+
+- przez **$10$** (1 zero) $\implies$ o **1 miejsce w prawo**: $2,78 \cdot 10 = 27,8$
+- przez **$100$** (2 zera) $\implies$ o **2 miejsca w prawo**: $2,78 \cdot 100 = 278$
+- przez **$1000$** (3 zera) $\implies$ o **3 miejsca w prawo**: $2,78 \cdot 1000 = 2780$
+
+A co zrobić, gdy po przecinku **brakuje cyfr**? Pamiętasz, że na końcu ułamka dziesiętnego możesz dopisać dowolnie wiele zer!
+
+```steps
+title: 'Co robić, gdy kończą się cyfry? Przykład: 3,4 · 1000'
+steps:
+  - icon: 0️⃣
+    text: 'Musimy przesunąć przecinek o **3 miejsca w prawo**, ale w liczbie $3,4$ po przecinku stoi tylko jedna cyfra ($4$).'
+  - icon: ➕
+    text: 'Dopisz zera pomocnicze na końcu: $3,4 = 3,400$ (to nadal ta sama liczba!).'
+  - icon: ➡️
+    text: 'Teraz bez trudu przesuń przecinek o 3 miejsca w prawo: $3,400 \longrightarrow 3400, = \mathbf{3400}$.'
+  - icon: 🔎
+    text: 'Sprawdź jeszcze inny przykład z zerami z przodu: $0,05 \cdot 1000 = 0,050 \cdot 1000 = 0050 = \mathbf{50}$. Zbędne zera przed liczbą skreślamy!'
+done: Rozumiem!
+```
+
+## Dzielenie przez 10, 100 i 1000 – w lewo!
+
+Dzielenie to działanie odwrotne do mnożenia – liczba staje się **mniejsza** (10, 100 lub 1000 razy). Każda cyfra spada do mniejszej kolumny w prawo, czyli **przecinek wędruje w lewo** o tyle miejsc, ile zer ma dzielnik!
+
+- $12,5 : 10 = \mathbf{1,25}$ (każda girlanda Leny i Antka ma $1,25\text{ m}$!)
+- $12,5 : 100 = \mathbf{0,125}$
+- $48 : 10 = 48,0 : 10 = \mathbf{4,8}$ (pamiętaj o niewidzialnym przecinku na końcu liczby naturalnej!)
+
+Co zrobić, gdy przy przesuwaniu w lewo **zabraknie cyfr z przodu**? Dopisz zera **przed** liczbą!
+
+```steps
+title: 'Brakuje cyfr z przodu? Przykład: 4,7 : 100'
+steps:
+  - icon: ⬅️
+    text: 'Dzielimy przez $100$ (dwa zera), więc przecinek musi powędrować o **2 miejsca w lewo**.'
+  - icon: 0️⃣
+    text: 'Przed czwórką nie ma żadnych cyfr, więc dopisujemy zapasowe zera z przodu: $004,7$.'
+  - icon: 🎯
+    text: 'Przesuwamy przecinek o 2 miejsca w lewo: $004,7 \longrightarrow \mathbf{0,047}$.'
+  - icon: ✅
+    text: 'Sprawdź mnożeniem: $0,047 \cdot 100 = 4,7$! Podobnie $6 : 1000 = 0006, : 1000 = \mathbf{0,006}$.'
+done: Jasne!
+```
+
+```callout
+kind: zapamietaj
+title: 'Prosty kompas: prawo czy lewo?'
+text: 'Nie wkuwaj kierunku na pamięć – użyj zdrowego rozsądku! Gdy **mnożysz** przez $10$, $100$ lub $1000$, wynik musi być **WIĘKSZY** (przecinek idzie w **prawo**). Gdy **dzielisz** przez $10$, $100$ lub $1000$, wynik musi być **MNIEJSZY** (przecinek idzie w **lewo**).'
+```
+
+```callout
+kind: uwaga
+title: Najczęstszy błąd – mnożenie przez 10 to NIE „dopisz zero”!
+text: 'W liczbach naturalnych $7 \cdot 10 = 70$, więc łatwo z przyzwyczajenia dopisać zero na końcu ułamka i napisać $0,7 \cdot 10 = 0,70$. To błąd! Przecież $0,70$ to **tyle samo** co $0,7$, nic się nie powiększyło! W ułamkach dziesiętnych **przesuwamy przecinek**: $0,7 \cdot 10 = \mathbf{7}$.'
+```
+
+## Supermoc – błyskawiczna zamiana jednostek!
+
+Teraz zamiana jednostek długości i masy staje się dziecinnie prosta, bo wszystkie metryczne przeliczniki to $10$, $100$ albo $1000$!
+
+Zawsze zadaj jedno pytanie: **czy po zamianie sama liczba ma być większa, czy mniejsza?**
+- Zamieniasz na **mniejszą jednostkę** (np. $\text{km} \to \text{m}$, $\text{kg} \to \text{g}$) $\implies$ mniejszych kawałków wyjdzie **więcej**, więc **mnożysz**!
+  - $2,35\text{ km} = 2,35 \cdot 1000\text{ m} = \mathbf{2350\text{ m}}$
+  - $0,06\text{ t} = 0,06 \cdot 1000\text{ kg} = \mathbf{60\text{ kg}}$
+  - $1,8\text{ cm} = 1,8 \cdot 10\text{ mm} = \mathbf{18\text{ mm}}$
+- Zamieniasz na **większą jednostkę** (np. $\text{cm} \to \text{m}$, $\text{g} \to \text{kg}$) $\implies$ większych kawałków będzie **mniej**, więc **dzielisz**!
+  - $45\text{ cm} = 45 : 100\text{ m} = \mathbf{0,45\text{ m}}$
+  - $380\text{ g} = 380 : 1000\text{ kg} = 0,380\text{ kg} = \mathbf{0,38\text{ kg}}$
+  - $7\text{ mm} = 7 : 10\text{ cm} = \mathbf{0,7\text{ cm}}$
+
+## Twoja kolej
+
+```match
+title: 'Połącz działanie z poprawnym wynikiem'
+pairs:
+  - { left: '$0,45 \cdot 100$', right: '$45$' }
+  - { left: '$0,45 \cdot 1000$', right: '$450$' }
+  - { left: '$4,5 : 10$', right: '$0,45$' }
+  - { left: '$4,5 : 100$', right: '$0,045$' }
+  - { left: '$4,5 : 1000$', right: '$0,0045$' }
+```
+
+```order
+title: 'Ułóż wyniki od najmniejszego do największego'
+task: 'Oblicz w pamięci każde wyrażenie i ułóż je rosnąco.'
+items:
+  - '35 : 1000'
+  - '3,5 : 10'
+  - '0,035 · 100'
+  - '0,35 · 100'
+  - '3,5 · 100'
+```
+
+```reveal
+title: 'Zadanie 1 – trening przesuwania przecinka'
+prompt: 'Oblicz w pamięci: a) $6,2 \cdot 100$, b) $0,009 \cdot 1000$, c) $18,4 : 100$, d) $7 : 1000$.'
+hint: 'Najpierw zdecyduj: czy wynik ma być większy (w prawo), czy mniejszy (w lewo), a potem policz zera.'
+answer: 'a) $6,2 \cdot 100 = 6,20 \cdot 100 = \mathbf{620}$. b) $0,009 \cdot 1000 = \mathbf{9}$. c) $18,4 : 100 = \mathbf{0,184}$. d) $7 : 1000 = 0007, : 1000 = \mathbf{0,007}$.'
+```
+
+```reveal
+title: 'Zadanie 2 – jaka liczba ukryła się w kwadraciku?'
+prompt: 'Wpisz brakujące działanie ($\cdot 10$, $\cdot 100$, $\cdot 1000$, $: 10$, $: 100$ albo $: 1000$): a) $0,24 \;\square\; = 240$, b) $53,6 \;\square\; = 0,536$, c) $8,1 \;\square\; = 81$, d) $9 \;\square\; = 0,009$.'
+hint: 'Policz, o ile miejsc i w którą stronę przesunął się przecinek!'
+answer: 'a) Przecinek poszedł o 3 miejsca w prawo: **$\cdot 1000$**. b) O 2 miejsca w lewo: **$: 100$**. c) O 1 miejsce w prawo: **$\cdot 10$**. d) Z liczby $9,$ zrobiło się $0,009$, czyli o 3 miejsca w lewo: **$: 1000$**.'
+```
+
+```reveal
+title: 'Zadanie 3 – kiermasz i zamiana jednostek'
+prompt: 'Na kiermaszu Lena i Antek rozdzielili $7,5\text{ kg}$ domowych ciastek do $100$ jednakowych torebek. Ile kilogramów waży jedna torebka? A ile to jest gramów?'
+hint: 'Podziel $7,5\text{ kg}$ przez $100$, a potem zamień kilogramy na gramy, mnożąc przez $1000$!'
+answer: 'Masa jednej torebki w kilogramach: $7,5\text{ kg} : 100 = \mathbf{0,075\text{ kg}}$. Zamiana na gramy: $0,075 \cdot 1000\text{ g} = \mathbf{75\text{ g}}$. (Można też od razu zamienić $7,5\text{ kg} = 7500\text{ g}$ i podzielić $7500 : 100 = 75\text{ g}$!)'
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Mnożenie i dzielenie przez 10, 100 i 1000 – pięć pytań'
+questions:
+  - question: 'Ile to jest $0,8 \cdot 10$?'
+    options:
+      - text: '$8$'
+        correct: true
+      - text: '$0,80$'
+        feedback: 'Uwaga na pułapkę! $0,80$ to dokładnie tyle samo co $0,8$. Mnożąc przez $10$, przesuwamy przecinek o 1 miejsce w prawo.'
+      - text: '$80$'
+        feedback: '$80$ to wynik mnożenia $0,8 \cdot 100$.'
+      - text: '$0,08$'
+        feedback: '$0,08$ to wynik dzielenia $0,8 : 10$.'
+    explanation: 'Dziesięć razy po osiem dziesiątych to osiem całych: $0,8 \cdot 10 = 8$.'
+  - question: 'Ile wynosi wynik działania $2,6 \cdot 1000$?'
+    options:
+      - text: '$2600$'
+        correct: true
+      - text: '$260$'
+        feedback: 'Przesunięto przecinek tylko o 2 miejsca zamiast o 3.'
+      - text: '$26\,000$'
+        feedback: 'Przesunięcie o 1 miejsce daje $26$, więc zostają jeszcze tylko 2 zera do dopisania!'
+      - text: '$0,0026$'
+    explanation: 'Dopisujemy dwa zera ($2,600$) i przesuwamy przecinek o 3 miejsca w prawo: $2600$.'
+  - question: 'Ile wynosi wynik działania $5,3 : 100$?'
+    options:
+      - text: '$0,053$'
+        correct: true
+      - text: '$0,53$'
+        feedback: '$0,53$ to wynik dzielenia przez $10$, a my dzielimy przez $100$ (2 miejsca w lewo).'
+      - text: '$530$'
+        feedback: 'Dzielenie zmniejsza liczbę – nie zwiększa!'
+      - text: '$0,0053$'
+    explanation: 'Przesuwamy przecinek o 2 miejsca w lewo, dopisując zera z przodu: $005,3 \to 0,053$.'
+  - question: 'Ile metrów ma trasa o długości $0,45\text{ km}$?'
+    options:
+      - text: '$450\text{ m}$'
+        correct: true
+      - text: '$45\text{ m}$'
+        feedback: '$1\text{ km} = 1000\text{ m}$, więc mnożymy przez $1000$, a nie przez $100$!'
+      - text: '$4500\text{ m}$'
+      - text: '$0,00045\text{ m}$'
+    explanation: '$0,45\text{ km} = 0,45 \cdot 1000\text{ m} = 450\text{ m}$.'
+  - question: 'Zaznacz wszystkie równości **prawdziwe**.'
+    multiple: true
+    options:
+      - text: '$3,07 \cdot 100 = 307$'
+        correct: true
+      - text: '$14 : 100 = 0,14$'
+        correct: true
+      - text: '$0,05\text{ t} = 50\text{ kg}$'
+        correct: true
+      - text: '$4,2 \cdot 10 = 4,20$'
+        feedback: '$4,2 \cdot 10 = 42$, natomiast $4,20 = 4,2$.'
+      - text: '$60\text{ cm} = 6\text{ m}$'
+        feedback: '$1\text{ m} = 100\text{ cm}$, więc $60\text{ cm} = 60 : 100\text{ m} = 0,6\text{ m}$.'
+```
+
+## Podsumowanie
+
+- Mnożąc ułamek dziesiętny przez $10$, $100$ lub $1000$, przesuwamy przecinek o $1$, $2$ lub $3$ miejsca **w prawo** (wynik staje się większy). Brakujące cyfry na końcu uzupełniamy zerami.
+- Dzieląc ułamek dziesiętny przez $10$, $100$ lub $1000$, przesuwamy przecinek o $1$, $2$ lub $3$ miejsca **w lewo** (wynik staje się mniejszy). Brakujące cyfry na początku uzupełniamy zerami.
+- Przesuwanie przecinka to efekt działania układu dziesiętnego, w którym każdy sąsiedni rząd jest 10 razy większy lub mniejszy.
+- Te zasady pozwalają błyskawicznie zamieniać jednostki długości i masy ($\text{km}$, $\text{m}$, $\text{cm}$, $\text{mm}$, $\text{t}$, $\text{kg}$, $\text{dag}$, $\text{g}$).

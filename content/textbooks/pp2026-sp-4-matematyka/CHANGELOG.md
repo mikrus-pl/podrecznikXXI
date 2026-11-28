@@ -6,6 +6,24 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-28
+
+### Dodano
+- **Skompletowano cały podręcznik klasy IV (106/106 tematów z pełną treścią)**: napisano wszystkie 96 brakujących lekcji, projektów, laboratoriów, powtórek i sprawdzianów z rozdziałów 1–12 (bez modyfikowania 10 wcześniejszych lekcji ze scenami 3D/SVG):
+  - rozdział 1: sprawdzian z liczb naturalnych (1 temat),
+  - rozdział 2 – *Dodawanie i odejmowanie* (11 tematów),
+  - rozdział 3 – *Mnożenie i dzielenie* (17 tematów),
+  - rozdział 4 – *Czas i pieniądze* (8 tematów),
+  - rozdział 5 – *Figury na płaszczyźnie* (14 tematów, w tym sprawdzian półroczny),
+  - rozdział 6 – *Ułamki zwykłe* (9 pozostałych tematów, łącznie z projektem kuchennym),
+  - rozdział 7 – *Długość i masa* (7 tematów, w tym projekt planu klasy w skali),
+  - rozdział 8 – *Ułamki dziesiętne – pierwsze kroki* (9 tematów),
+  - rozdział 9 – *Pole prostokąta i kwadratu* (6 tematów),
+  - rozdział 10 – *Prostopadłościany i sześciany* (6 tematów),
+  - rozdział 11 – *Dane wokół nas* (4 tematy, w tym badanie klasowe i budżet wycieczki),
+  - rozdział 12 – *Na koniec roku* (4 tematy: wielkie powtórki, sprawdzian roczny i łamigłówki).
+- Wszystkie nowe lekcje powstały w języku neutralnym płciowo, bez długich pauz, z interaktywnymi widżetami (`steps`, `callout`, `quiz`, `reveal`, `match`, `order`, `flashcards`, `fraction`, `numberline`) i są gotowe na dołożenie dedykowanych scen/animacji.
+
 ## [0.2.2] – 2026-11-27
 
 ### Zmieniono

@@ -1,0 +1,224 @@
+---
+title: Dodawanie i odejmowanie liczb mieszanych
+requirements: ["kl4-6.1.27", "kl4-6.1.20"]
+minutes: 45
+status: szkic
+goals:
+  - dodasz liczby mieszane o jednakowych mianownikach, także gdy suma części ułamkowych przekracza 1,
+  - odejmiesz liczbę mieszaną od liczby naturalnej,
+  - odejmiesz liczby mieszane przez rozmienienie (pożyczenie) jednej całości.
+keywords: [liczby mieszane, dodawanie liczb mieszanych, odejmowanie liczb mieszanych, pożyczanie całości]
+---
+
+## Dwa dzbanki soku jabłkowego
+
+Staś przygotowuje sok na klasowy piknik. W jednym dzbanku ma $1\frac{3}{4}$ litra soku, a w drugim $2\frac{2}{4}$ litra. Ile litrów soku ma razem?
+
+Przy dodawaniu liczb mieszanych postępujemy bardzo naturalnie: **całości dodajemy do całości, a ułamki do ułamków**. Gdy części ułamkowe razem przekroczą jedną całość, po prostu pakujemy pełną całość i dokładamy ją do całości!
+
+```steps
+title: Dodawanie z przekroczeniem jedności
+steps:
+  - icon: 🧃
+    text: 'Dodajemy $1\frac{3}{4} + 2\frac{2}{4}$. Najpierw osobno całości i osobno ćwiartki!'
+  - text: 'Całości: $1 + 2 = 3$. Ułamki: $\frac{3}{4} + \frac{2}{4} = \frac{5}{4}$. Razem mamy $3\frac{5}{4}$.'
+  - text: 'Stop! W ułamku $\frac{5}{4}$ ukryła się jeszcze **jedna całość**, bo $\frac{5}{4} = 1\frac{1}{4}$.'
+  - text: 'Dokładamy tę nową całość do trójki: $3 + 1\frac{1}{4} = 4\frac{1}{4}$.'
+  - title: Wynik
+    text: 'Staś ma razem **$4\frac{1}{4}$ litra** soku jabłkowego!'
+done: Rozumiem!
+```
+
+Sprawdź dodawanie liczb mieszanych na osi liczbowej!
+
+```numberline
+title: Oś liczbowa – dodawanie liczb mieszanych
+task: 'Oblicz w pamięci $1\frac{2}{5} + 1\frac{4}{5}$ i zaznacz wynik na osi liczbowej.'
+min: 0
+max: 4
+subdivisions: 5
+target: 3.2
+tolerance: 0.01
+```
+
+Jeśli punkt stoi na $3\frac{1}{5}$ – znakomicie! Całości dały $1 + 1 = 2$, piąte części dały $\frac{6}{5} = 1\frac{1}{5}$, a razem $2 + 1\frac{1}{5} = 3\frac{1}{5}$.
+
+## Odejmowanie od liczby naturalnej
+
+Maja ma $4$ pełne metry wstążki i chce odciąć $1\frac{2}{5}$ metra na kokardy. Ile wstążki zostanie?
+
+Nie możemy od razu odjąć $\frac{2}{5}$, bo przy liczbie $4$ nie ma żadnych piątych części. Co robimy? **Rozmieniamy jeden metr na 5 piątych!** Z 4 całych metrów zostają 3 całe metry i $\frac{5}{5}$ metra:
+
+$$
+4 = 3 + 1 = 3 + \frac{5}{5} = 3\frac{5}{5}
+$$
+
+Teraz odejmowanie jest banalnie proste:
+
+$$
+4 - 1\frac{2}{5} = 3\frac{5}{5} - 1\frac{2}{5} = 2\frac{3}{5}
+$$
+
+Maja ma jeszcze $2\frac{3}{5}$ metra wstążki.
+
+## Najważniejsza sztuczka: pożyczanie jednej całości
+
+A co wtedy, gdy pierwszy ułamek jest **mniejszy** od drugiego? Zobacz przykład:
+
+$$
+3\frac{1}{4} - 1\frac{3}{4}
+$$
+
+Wyobraź sobie, że Antek ma na stole **3 całe pizze i 1 ćwiartkę**, a obiecał oddać kolegom **1 całą pizzę i 3 ćwiartki**. Z jednej ćwiartki nie da się odjąć trzech ćwiartek! Jak Antek sobie poradzi?
+
+```steps
+title: Kroimy jedną z całych pizz!
+steps:
+  - icon: 🍕
+    text: 'Mamy **3 całe** pizze i **1 ćwiartkę**: $3\frac{1}{4}$. Trzeba odjąć $1\frac{3}{4}$.'
+  - text: 'Nie możemy zabrać 3 ćwiartek z 1 ćwiartki. Bierzemy więc **1 z 3 całych pizz** i kroimy ją na **4 ćwiartki** ($\frac{4}{4}$).'
+  - text: 'Ile mamy teraz? Zostały **2 całe** pizze, a ćwiartek jest razem $4 + 1 = 5$. Zatem $3\frac{1}{4} = 2\frac{5}{4}$.'
+  - text: 'Teraz już bez trudu odejmujemy $1\frac{3}{4}$: od 2 całości odejmujemy 1, a od 5 ćwiartek odejmujemy 3!'
+  - title: Wynik i skrócenie
+    text: '$3\frac{1}{4} - 1\frac{3}{4} = 2\frac{5}{4} - 1\frac{3}{4} = 1\frac{2}{4} = 1\frac{1}{2}$.'
+done: Genialne!
+```
+
+To działa dokładnie tak samo jak rozmienianie banknotu 10 zł na dziesięć monet po 1 zł w sklepie – kwota się nie zmienia, ale możesz swobodnie wydać resztę!
+
+```callout
+kind: zapamietaj
+title: Jak rozmienić jedną całość?
+text: |
+  Zmniejsz liczbę całości o **1**, a do licznika **dodaj mianownik** (bo jedna całość ma tyle części, ile wynosi mianownik):
+  - $3\frac{1}{4} = 2\frac{1 + 4}{4} = 2\frac{5}{4}$
+  - $5\frac{2}{7} = 4\frac{2 + 7}{7} = 4\frac{9}{7}$
+  - $6 = 5\frac{8}{8}$ (gdy potrzebujemy ósmych części)
+```
+
+```callout
+kind: uwaga
+title: Najczęstszy błąd przy odejmowaniu
+text: 'W przykładzie $3\frac{1}{4} - 1\frac{3}{4}$ **nie wolno** odwracać odejmowania ułamków i liczyć $\frac{3}{4} - \frac{1}{4}$! Gdyby tak zrobić, wyszłoby $2\frac{2}{4} = 2\frac{1}{2}$ – o całą jedność za dużo! Zawsze sprawdzaj wynik dodawaniem: $1\frac{2}{4} + 1\frac{3}{4} = 2\frac{5}{4} = 3\frac{1}{4}$. Zgadza się!'
+```
+
+Sprawdź wynik tego odejmowania na osi liczbowej. Zauważ, jak pięknie widać skok w lewo!
+
+```numberline
+title: Oś liczbowa – odejmowanie z pożyczaniem
+task: 'Oblicz $3\frac{1}{4} - 1\frac{3}{4}$ i zaznacz wynik na osi liczbowej.'
+min: 0
+max: 4
+subdivisions: 4
+target: 1.5
+tolerance: 0.01
+```
+
+## Trening rozmieniania całości
+
+Zanim rozwiążesz quiz, połącz każdą liczbę z jej „rozmienioną” postacią, gotową do odejmowania!
+
+```match
+title: Rozmieniamy jedną całość
+pairs:
+  - { left: '$4$', right: '$3\frac{5}{5}$' }
+  - { left: '$3\frac{1}{4}$', right: '$2\frac{5}{4}$' }
+  - { left: '$5\frac{2}{7}$', right: '$4\frac{9}{7}$' }
+  - { left: '$2\frac{1}{6}$', right: '$1\frac{7}{6}$' }
+  - { left: '$6\frac{3}{8}$', right: '$5\frac{11}{8}$' }
+```
+
+## Sprawdź się
+
+```quiz
+title: Liczby mieszane w akcji
+questions:
+  - question: 'Oblicz $2\frac{3}{7} + 1\frac{2}{7}$.'
+    options:
+      - text: '$3\frac{5}{7}$'
+        correct: true
+      - text: '$3\frac{5}{14}$'
+        feedback: Mianownik 7 zostaje bez zmian!
+      - text: '$4\frac{5}{7}$'
+        feedback: '$2 + 1 = 3$, a $\frac{5}{7}$ nie przekracza jeszcze jedności.'
+      - text: '$1\frac{1}{7}$'
+  - question: 'Ile wynosi $3\frac{4}{5} + 2\frac{3}{5}$?'
+    options:
+      - text: '$6\frac{2}{5}$'
+        correct: true
+      - text: '$5\frac{7}{5}$'
+        feedback: Z ułamka $\frac{7}{5}$ trzeba jeszcze wyłączyć 1 całość!
+      - text: '$5\frac{2}{5}$'
+        feedback: Po wyłączeniu całości z $\frac{7}{5}$ trzeba dodać 1 do pięciu całości.
+      - text: '$6\frac{1}{5}$'
+    explanation: '$3 + 2 = 5$, $\frac{4}{5} + \frac{3}{5} = \frac{7}{5} = 1\frac{2}{5}$. Razem $5 + 1\frac{2}{5} = 6\frac{2}{5}$.'
+  - question: 'Oblicz $5 - 2\frac{3}{8}$.'
+    options:
+      - text: '$2\frac{5}{8}$'
+        correct: true
+      - text: '$3\frac{3}{8}$'
+        feedback: Nie odejmujemy samych całości – z piątki trzeba rozmienić 1 na $\frac{8}{8}$!
+      - text: '$3\frac{5}{8}$'
+        feedback: Po rozmienieniu 1 z 5 zostają 4 całości, a $4 - 2 = 2$.
+      - text: '$2\frac{3}{8}$'
+    explanation: '$5 = 4\frac{8}{8}$, więc $4\frac{8}{8} - 2\frac{3}{8} = 2\frac{5}{8}$.'
+  - question: 'Ile wynosi $4\frac{1}{6} - 1\frac{5}{6}$? Zapisz wynik najprościej.'
+    options:
+      - text: '$2\frac{1}{3}$'
+        correct: true
+      - text: '$3\frac{4}{6}$'
+        feedback: Pamiętaj, nie wolno odwracać kolejności ułamków! Rozmień 1 z czwórki.
+      - text: '$2\frac{4}{6}$'
+        feedback: 'Z 4 pożyczamy 1: $4\frac{1}{6} = 3\frac{7}{6}$, a $7 - 5 = 2$, czyli $2\frac{2}{6} = 2\frac{1}{3}$.'
+      - text: '$3\frac{1}{3}$'
+    explanation: '$4\frac{1}{6} = 3\frac{7}{6}$. Odejmujemy: $3\frac{7}{6} - 1\frac{5}{6} = 2\frac{2}{6} = 2\frac{1}{3}$.'
+  - question: 'Z worka o masie $6\frac{1}{5}$ kg odsypano $2\frac{3}{5}$ kg mąki. Ile mąki zostało w worku?'
+    options:
+      - text: '$3\frac{3}{5}$ kg'
+        correct: true
+      - text: '$4\frac{2}{5}$ kg'
+        feedback: Nie odwracamy odejmowania ułamków! Rozmieniamy 1 kg na $\frac{5}{5}$ kg.
+      - text: '$3\frac{2}{5}$ kg'
+        feedback: 'Po rozmienieniu mamy $5\frac{6}{5} - 2\frac{3}{5} = 3\frac{3}{5}$.'
+      - text: '$4\frac{3}{5}$ kg'
+```
+
+```reveal
+title: Zadanie 1 – cztery przykłady na rozgrzewkę
+prompt: |
+  Oblicz i doprowadź wyniki do najprostszej postaci:  
+  a) $2\frac{5}{8} + 3\frac{7}{8}$  
+  b) $7 - 4\frac{2}{9}$  
+  c) $5\frac{2}{7} - 2\frac{5}{7}$  
+  d) $4\frac{3}{10} - 1\frac{7}{10}$
+hint: 'W przykładach c i d rozmieniasz 1 całość na ułamek o takim samym mianowniku.'
+answer: |
+  a) $5\frac{12}{8} = 6\frac{4}{8} = 6\frac{1}{2}$.  
+  b) $6\frac{9}{9} - 4\frac{2}{9} = 2\frac{7}{9}$.  
+  c) $4\frac{9}{7} - 2\frac{5}{7} = 2\frac{4}{7}$.  
+  d) $3\frac{13}{10} - 1\frac{7}{10} = 2\frac{6}{10} = 2\frac{3}{5}$.
+```
+
+```reveal
+title: Zadanie 2 – trasa rowerowa Niny
+prompt: 'Nina zaplanowała sobotnią wycieczkę rowerową o długości $10$ km. Przed południem przejechała $3\frac{4}{5}$ km, a po przerwie jeszcze $2\frac{3}{5}$ km. Ile kilometrów zostało jej jeszcze do celu?'
+hint: 'Najpierw dodaj oba przejechane odcinki, a potem odejmij sumę od $10$ km.'
+answer: |
+  Przejechana droga: $3\frac{4}{5} + 2\frac{3}{5} = 5\frac{7}{5} = 6\frac{2}{5}$ km.  
+  Do celu zostało: $10 - 6\frac{2}{5} = 9\frac{5}{5} - 6\frac{2}{5} = 3\frac{3}{5}$ km.  
+  Ninie zostało jeszcze **$3\frac{3}{5}$ km**.
+```
+
+```reveal
+title: Zadanie 3 – druga metoda (wyzwanie)
+prompt: 'Czy odejmowanie $3\frac{1}{4} - 1\frac{3}{4}$ można wykonać inaczej – zamieniając obie liczby mieszane na ułamki niewłaściwe? Sprawdź, czy wyjdzie ten sam wynik!'
+hint: 'Zamień $3\frac{1}{4}$ i $1\frac{3}{4}$ na ćwiartki, odejmij, a na koniec wyłącz całości i skróć.'
+answer: 'Sprawdzamy: $3\frac{1}{4} = \frac{13}{4}$ oraz $1\frac{3}{4} = \frac{7}{4}$. Odejmujemy: $\frac{13}{4} - \frac{7}{4} = \frac{6}{4} = 1\frac{2}{4} = 1\frac{1}{2}$. Wychodzi dokładnie tyle samo! Przy dużych całościach (np. $25\frac{1}{4} - 12\frac{3}{4}$) rozmienienie jednej całości jest jednak o wiele szybsze niż mnożenie $25 \cdot 4$.'
+```
+
+## Podsumowanie
+
+- Dodając liczby mieszane, dodajemy osobno całości i osobno ułamki; gdy ułamek jest niewłaściwy, wyłączamy całości i dokładamy je do części całkowitej.
+- Odejmując liczbę mieszaną od liczby naturalnej, rozmieniamy $1$ całość na ułamek o potrzebnym mianowniku (np. $4 = 3\frac{5}{5}$).
+- Gdy w odejmowaniu pierwszy ułamek jest mniejszy od drugiego, **pożyczamy 1 całość**: zmniejszamy całości o $1$, a do licznika dodajemy mianownik (np. $3\frac{1}{4} = 2\frac{5}{4}$).
+- Wynik zawsze warto sprawdzić działaniem odwrotnym – dodawaniem!
