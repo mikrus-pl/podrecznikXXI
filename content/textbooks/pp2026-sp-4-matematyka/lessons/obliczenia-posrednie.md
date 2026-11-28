@@ -20,6 +20,78 @@ Taki rachunek da się policzyć bez słupka, ale trzymanie wszystkich wyników n
 
 To samo działanie $148 + 175$ można zapisać na trzy czytelne sposoby. Wypróbuj wszystkie i zobacz, który najlepiej pasuje do Twojego stylu myślenia.
 
+```scene
+model: matematyka/rozklad-na-rzedy
+title: Liczby rozpadają się na rzędy
+caption: Setki są różowe, dziesiątki niebieskie, jedności żółte. Klikaj „Dalej” – części tego samego rzędu dodajemy w jednej kolumnie, a w zeszycie przybywa linijek.
+height: 460
+params: { tryb: dodawanie, a: 148, b: 175, krok: 0 }
+controls:
+  - id: a
+    label: Pierwsza liczba
+    type: choice
+    value: '148'
+    options:
+      - { value: '148', label: '148' }
+      - { value: '367', label: '367' }
+      - { value: '345', label: '345' }
+  - id: b
+    label: Druga liczba
+    type: choice
+    value: '175'
+    options:
+      - { value: '175', label: '175' }
+      - { value: '285', label: '285' }
+      - { value: '234', label: '234' }
+  - { id: krok, label: Krok, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Dwie liczby
+    text: 'Liczymy $148 + 175$. Kolor cyfry mówi, który to rząd: 1 to setka, 4 to dziesiątki, 8 to jedności.'
+    focus: liczby
+    state: { a: '148', b: '175', krok: 0 }
+  - title: Rozkład na rzędy
+    text: 'Każda liczba rozpada się na trzy części: $148 = 100 + 40 + 8$ oraz $175 = 100 + 70 + 5$. W zeszycie – dwie pierwsze linijki.'
+    state: { a: '148', b: '175', krok: 1 }
+  - title: Ten sam rząd – jedna kolumna
+    text: 'Dodajemy osobno setki, dziesiątki i jedności: $100 + 100 = 200$, $40 + 70 = 110$, $8 + 5 = 13$.'
+    state: { a: '148', b: '175', krok: 2 }
+  - title: Składamy wynik
+    text: 'Wyniki pośrednie składamy w jedną sumę: $200 + 110 + 13 = 323$. Każdy krok widać w zeszycie.'
+    state: { a: '148', b: '175', krok: 3 }
+  - title: Zeszyt
+    text: 'Zapis w zeszycie to te same kroki co na żetonach – linijka po linijce. Łatwo w nim sprawdzić każdy rachunek.'
+    focus: zeszyt
+    state: { a: '148', b: '175', krok: 3 }
+  - title: Twoja kolej
+    text: 'Teraz $367 + 285$. Klikaj „Dalej” i przed każdym krokiem powiedz, co pojawi się w zeszycie.'
+    state: { a: '367', b: '285', krok: 0 }
+parts:
+  - id: liczby
+    name: Liczby
+    text: 'Dwie liczby, które dodajemy. Cyfry mają kolory swoich rzędów.'
+  - id: setki
+    name: Setki
+    text: 'Różowa kolumna: setki obu liczb i ich suma.'
+  - id: dziesiatki
+    name: Dziesiątki
+    text: 'Niebieska kolumna: dziesiątki obu liczb. Ich suma może przekroczyć 100 – to nic złego.'
+  - id: jednosci
+    name: Jedności
+    text: 'Żółta kolumna: jedności obu liczb i ich suma.'
+  - id: wyniki
+    name: Wyniki pośrednie
+    text: 'Sumy w rzędach – wyniki pośrednie, które zapisujemy w zeszycie.'
+  - id: wynik
+    name: Wynik
+    text: 'Suma wyników pośrednich to wynik całego działania.'
+  - id: zeszyt
+    name: Zeszyt
+    text: 'Każdy krok w osobnej linijce – w każdej linijce znak = łączy równe liczby.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” pokazuje następny krok, „od początku” wraca do liczb.'
+```
+
 ```steps
 title: Sposób 1 – rozkład na setki, dziesiątki i jedności
 steps:
@@ -59,6 +131,61 @@ To jeden z najważniejszych nawyków w matematyce. Spójrz, jak Kacper na począ
 
 - **Źle**: $148 + 100 = 248 + 70 = 318 + 5 = 323$
 
+```scene
+model: matematyka/rozklad-na-rzedy
+title: Znak równości to waga
+caption: Kliknij dowolny znak = – jego lewa i prawa strona trafią na szalki. Równe wartości – waga stoi prosto. Różne – przechyla się.
+height: 460
+params: { tryb: waga, a: 148, b: 175, zapis: zly, znak: 0, dzialanie: '+' }
+controls:
+  - id: zapis
+    label: Zapis
+    type: choice
+    value: zly
+    options:
+      - { value: zly, label: łańcuszek Kacpra }
+      - { value: linijki, label: w osobnych linijkach }
+      - { value: ciag, label: poprawny ciąg }
+steps:
+  - title: Pierwszy znak =
+    text: 'Po lewej $148 + 100$, czyli 248. Po prawej $248 + 70$, czyli 318. Waga się przechyla – 248 to nie to samo co 318.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: zly, znak: 0 }
+  - title: Drugi znak =
+    text: 'Tu też nierówno: $248 + 70$ to 318, a $318 + 5$ to 323.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: zly, znak: 1 }
+  - title: Ostatni znak =
+    text: 'Dopiero ostatni znak mówi prawdę: $318 + 5 = 323$. Wynik jest dobry, ale zapis – błędny.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: zly, znak: 2 }
+  - title: Każdy krok w osobnej linijce
+    text: 'Te same rachunki w trzech linijkach. Kliknij każdy znak = – waga zawsze stoi prosto.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: linijki, znak: 0 }
+  - title: Ciąg równości
+    text: 'Można też pisać w jednym ciągu, ale za każdym razem przepisujemy to, co jeszcze zostało: $148 + 175 = 248 + 75$. Obie strony to 323.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: ciag, znak: 0 }
+  - title: Wszystkie równe
+    text: 'W poprawnym ciągu każde wyrażenie jest warte **323**. Sprawdź kolejne znaki.'
+    state: { a: 148, b: 175, dzialanie: '+', zapis: ciag, znak: 2 }
+  - title: Tak samo przy odejmowaniu
+    text: 'Przykład z tabeli: $625 - 248 = 425 - 48 = 385 - 8 = 377$. Każda strona to 377.'
+    state: { a: 625, b: 248, dzialanie: '-', zapis: ciag, znak: 1 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Rachunek ze znakami =. Każdy znak można kliknąć i zważyć.'
+  - id: lewa
+    name: Lewa strona
+    text: 'To, co stoi przed wybranym znakiem =, i ile to jest.'
+  - id: prawa
+    name: Prawa strona
+    text: 'To, co stoi za wybranym znakiem =, i ile to jest.'
+  - id: belka
+    name: Belka wagi
+    text: 'Stoi prosto tylko wtedy, gdy obie strony są równe.'
+  - id: werdykt
+    name: Werdykt
+    text: 'Czy ten znak = mówi prawdę.'
+```
+
 Dlaczego ten zapis jest **błędny**? Ponieważ znak **=** oznacza, że po obu jego stronach stoi dokładnie ta sama wartość! Tymczasem:
 - $148 + 100$ to **248**,
 - a $248 + 70$ to **318**.
@@ -83,6 +210,73 @@ W obu kolumnach każda równość jest w stu procentach prawdziwa!
 ## Jak odejmować z rozkładem bez wpadki?
 
 Przy dodawaniu rozkład obu liczb zawsze działa gładko. Przy odejmowaniu trzeba uważać! Zobacz, co się dzieje przy $524 - 168$:
+```scene
+model: matematyka/rozklad-na-rzedy
+title: Skąd się bierze wpadka
+caption: 'Rozkład przy odejmowaniu: najpierw rozkładamy obie liczby (i patrzymy, gdzie robi się kłopot), potem tylko odjemnik. Klikaj „Dalej”.'
+height: 460
+params: { tryb: odejmowanie, a: 524, b: 168, sposob: oba, krok: 1 }
+controls:
+  - id: sposob
+    label: Rozkładamy
+    type: choice
+    value: oba
+    options:
+      - { value: oba, label: obie liczby }
+      - { value: odjemnik, label: tylko odjemnik }
+  - { id: krok, label: Krok, type: slider, min: 0, max: 5, step: 1, value: 1 }
+steps:
+  - title: Rozkładamy obie liczby
+    text: '$524 = 500 + 20 + 4$, a $168 = 100 + 60 + 8$. Spróbujmy odejmować w rzędach.'
+    state: { sposob: oba, krok: 1 }
+  - title: Setki – bez kłopotu
+    text: '$500 - 100 = 400$.'
+    state: { sposob: oba, krok: 2 }
+  - title: Dziesiątki – kłopot
+    text: 'Od 20 nie odejmiesz 60! Kusi, żeby odwrócić: $60 - 20 = 40$. Różowa przerywana ramka to sygnał ostrzegawczy.'
+    state: { sposob: oba, krok: 3 }
+  - title: Jedności – znowu
+    text: 'Od 4 nie odejmiesz 8. Kusi $8 - 4 = 4$.'
+    state: { sposob: oba, krok: 4 }
+  - title: Wpadka
+    text: 'Wychodzi $400 + 40 + 4 = 444$. Sprawdzenie dodawaniem: $444 + 168 = 612$, a nie 524. Wynik jest zły!'
+    state: { sposob: oba, krok: 5 }
+  - title: Złota zasada
+    text: 'Rozkładamy **tylko odjemnik**: $168 = 100 + 60 + 8$. Liczba 524 zostaje w całości.'
+    state: { sposob: odjemnik, krok: 1 }
+  - title: Odejmujemy po kawałku
+    text: '$524 - 100 = 424$, potem $424 - 60 = 364$. Każdy kawałek znika z odjemnika.'
+    state: { sposob: odjemnik, krok: 3 }
+  - title: Wynik
+    text: '$364 - 8 = 356$. Sprawdzenie: $356 + 168 = 524$ – zgadza się.'
+    state: { sposob: odjemnik, krok: 4 }
+parts:
+  - id: liczby
+    name: Liczby
+    text: 'Odjemna (524) i odjemnik (168). Kolory cyfr to rzędy.'
+  - id: setki
+    name: Setki
+    text: 'Różowa kolumna: setki obu liczb.'
+  - id: dziesiatki
+    name: Dziesiątki
+    text: 'Niebieska kolumna. Gdy na górze jest mniej niż na dole, w rzędzie odjąć się nie da.'
+  - id: jednosci
+    name: Jedności
+    text: 'Żółta kolumna. Tu też 4 to mniej niż 8.'
+  - id: wyniki
+    name: Wyniki w rzędach
+    text: 'Różnice w rzędach. Przerywana różowa ramka – tu ktoś odwrócił odejmowanie.'
+  - id: wynik
+    name: Wynik
+    text: 'Suma różnic w rzędach. Przy wpadce wychodzi zła liczba.'
+  - id: zeszyt
+    name: Zeszyt
+    text: 'Zapis obliczeń pośrednich – linijka po linijce.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” pokazuje następny krok, „od początku” wraca do liczb.'
+```
+
 - Od 500 łatwo odjąć 100.
 - Ale od 20 nie odejmiesz 60, a od 4 nie odejmiesz 8!
 

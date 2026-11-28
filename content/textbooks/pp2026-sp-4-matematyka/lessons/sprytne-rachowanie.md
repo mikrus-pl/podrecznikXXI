@@ -21,6 +21,65 @@ Wynik jest identyczny, a obliczenie zajmuje dwie sekundy! Dlaczego wolno tak prz
 
 ## Dwie supermoce dodawania
 
+```scene
+model: matematyka/przyjazne-pary
+title: Paski, które można przestawiać
+caption: Każdy pasek jest tak długi, jak liczba. Kliknij dwa paski, żeby zamienić je miejscami – cały rząd (suma) ma ciągle tę samą długość. „Połącz w pary” stawia przyjazne pary obok siebie i łączy je klamrą.
+height: 440
+params: { tryb: pary, liczby: '17,29,23' }
+controls:
+  - id: liczby
+    label: Liczby
+    type: choice
+    value: '17,29,23'
+    options:
+      - { value: '17,29,23', label: '17 + 29 + 23' }
+      - { value: '37,48,63,52', label: '37 + 48 + 63 + 52' }
+      - { value: '26,58,74,42', label: '26 + 58 + 74 + 42' }
+  - { id: wynik, label: Pokaż sumę, type: toggle, value: false }
+steps:
+  - title: Skarbonka na paskach
+    text: 'Nina wrzuca 17 zł, Bartek 29 zł, Igor 23 zł. Każda kwota to pasek. Cały rząd pasków to razem pieniądze w skarbonce.'
+    state: { liczby: '17,29,23', uloz: false, nawiasy: false, sumy: false, wynik: false, jednosci: false, kolory: false }
+  - title: Zamiana miejsc
+    text: 'Przestawiamy pasek 23 obok 17. Rząd ma **tę samą długość** – suma się nie zmieniła. To **przemienność dodawania**.'
+    state: { liczby: '17,29,23', uloz: true, nawiasy: false, sumy: false, wynik: false, jednosci: false, kolory: true }
+  - title: Klamra łączy sąsiadów
+    text: 'Klamra (nawias) łączy 17 i 23: razem **40** – pełne dziesiątki. Potem $40 + 29 = 69$. Grupowanie w nawiasy to **łączność dodawania**.'
+    state: { liczby: '17,29,23', uloz: true, nawiasy: true, sumy: true, wynik: true, jednosci: false, kolory: true }
+  - title: Długa suma
+    text: 'Teraz $37 + 48 + 63 + 52$. Zamiast dodawać po kolei, spójrz na **cyfry jedności**: 7, 8, 3, 2.'
+    state: { liczby: '37,48,63,52', uloz: false, nawiasy: false, sumy: false, wynik: false, jednosci: true, kolory: false }
+  - title: Przyjazne pary
+    text: '7 i 3 dają 10, 8 i 2 też. Paski 37 i 63 mają wspólny kolor, 48 i 52 – drugi. To **przyjazne pary**.'
+    state: { liczby: '37,48,63,52', uloz: false, nawiasy: false, sumy: false, wynik: false, jednosci: true, kolory: true }
+  - title: Przestaw i połącz
+    text: 'Przestawiamy paski i łączymy pary klamrami: $(37 + 63) + (48 + 52)$. Rząd jest dalej tak samo długi.'
+    state: { liczby: '37,48,63,52', uloz: true, nawiasy: true, sumy: false, wynik: false, jednosci: false, kolory: true }
+  - title: Wynik
+    text: 'Każda para to **100**, razem $100 + 100 = 200$. Cztery liczby dodane w trzy sekundy!'
+    state: { liczby: '37,48,63,52', uloz: true, nawiasy: true, sumy: true, wynik: true, jednosci: false, kolory: true }
+  - title: Twoja kolej
+    text: 'Paski stoją po kolei. Znajdź pary samodzielnie: klikaj po dwa paski, aż przyjazne pary staną obok siebie. Możesz też wybrać inne liczby.'
+    state: { liczby: '26,58,74,42', uloz: false, nawiasy: false, sumy: false, wynik: false, jednosci: true, kolory: false }
+parts:
+  - id: pasek
+    name: Pasek-składnik
+    text: 'Długość paska odpowiada liczbie. Kliknij dwa paski, a zamienią się miejscami.'
+  - id: suma
+    name: Cały rząd
+    text: 'Długość całego rzędu to suma. Przestawianie pasków jej nie zmienia – to przemienność.'
+  - id: klamra
+    name: Klamra (nawias)
+    text: 'Łączy dwa sąsiednie paski w przyjazną parę. Pod klamrą – suma pary, pełne dziesiątki albo setki.'
+  - id: zapis
+    name: Zapis
+    text: 'To, co widać na paskach, zapisane liczbami: kolejność składników i nawiasy.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Połącz w pary” ustawia przyjazne pary obok siebie, „po kolei” wraca do początku.'
+```
+
 Wyobraź sobie dwa pudełka klocków: w jednym jest 17 klocków, w drugim 23. Nie ma znaczenia, czy dosypiesz pierwszy zestaw do drugiego, czy odwrotnie – łączna liczba klocków jest taka sama. To **przemienność dodawania**.
 
 A gdy masz trzy pudełka (17, 29 i 23), możesz najpierw zsypać dwa pierwsze i dodać trzecie, albo najpierw zsypać dwa ostatnie i dodać pierwsze – razem znów będzie dokładnie tyle samo klocków. To **łączność dodawania**.
@@ -55,6 +114,45 @@ done: Spryt wygrywa z mozolnym liczeniem!
 Zapamiętaj pięć przyjaznych par cyfr jedności, które razem dają 10:
 **1 i 9 · 2 i 8 · 3 i 7 · 4 i 6 · 5 i 5**
 
+```scene
+model: matematyka/przyjazne-pary
+title: Schodki małego Gaussa
+caption: Każda liczba od 1 do n to pasek. „Połącz skrajne” dokłada największy pasek do najmniejszego – zobacz, jak długie są rzędy.
+height: 440
+params: { tryb: gauss, n: 10 }
+controls:
+  - { id: n, label: Do ilu dodajemy, type: slider, min: 3, max: 12, step: 1, value: 10 }
+steps:
+  - title: Schodki
+    text: 'Suma $1 + 2 + 3 + \dots + 10$. Każda liczba to pasek – razem wyglądają jak schodki.'
+    state: { n: 10, pary: false, wynik: false }
+  - title: Skrajne liczby w parę
+    text: 'Najdłuższy pasek (10) dokładamy do najkrótszego (1), 9 do 2, 8 do 3… Każdy rząd ma teraz tę samą długość!'
+    state: { n: 10, pary: true, wynik: false }
+  - title: Pięć par po 11
+    text: 'Jest 5 par, każda daje **11**: $5 \cdot 11 = 55$. Tak liczył Gauss – tylko u niego było 50 par po **101**.'
+    state: { n: 10, pary: true, wynik: true }
+  - title: Gdy liczb jest nieparzyście
+    text: 'Dla $1 + 2 + \dots + 9$ środkowa liczba **5** zostaje bez pary. Pozostałe pary dają po 10.'
+    state: { n: 9, pary: true, wynik: false }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem inną liczbę i kliknij „Połącz skrajne”. Ile par wychodzi i ile daje każda?'
+    state: { n: 12, pary: false, wynik: false }
+parts:
+  - id: schodki
+    name: Schodki
+    text: 'Pasek liczby 1 jest najkrótszy, pasek ostatniej liczby – najdłuższy. Każdy następny jest o 1 dłuższy.'
+  - id: rzad
+    name: Równe rzędy
+    text: 'Para skrajnych liczb: gdy jedna rośnie o 1, druga maleje o 1 – suma pary się nie zmienia.'
+  - id: zapis
+    name: Zapis
+    text: 'Pary zapisane w nawiasach i liczba par.'
+  - id: przyciski
+    name: Przycisk
+    text: 'Łączy skrajne paski w pary albo rozkłada je z powrotem na schodki.'
+```
+
 ```callout
 kind: ciekawostka
 title: Sztuczka małego Gaussa
@@ -64,6 +162,74 @@ text: 'Ponad 200 lat temu nauczyciel zadał uczniom w szkole podstawowej długie
 ## Uwaga na odejmowanie!
 
 Skoro przy dodawaniu można dowolnie przestawiać liczby i stawiać nawiasy, kusi, żeby robić tak samo przy odejmowaniu. Sprawdźmy, czy wolno!
+
+```scene
+model: matematyka/przyjazne-pary
+title: Odejmowanie na paskach
+caption: Odjemna to niebieski pasek, odjemnik (wydatek) – fioletowy. Odejmując, odcinamy go od prawego końca. Przycisk „Dalej” w scenie prowadzi krok po kroku.
+height: 440
+params: { tryb: wydatki, dzialanie: '10-3', wariant: zamiana, krok: 0, jedn: '' }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: '10-3'
+    options:
+      - { value: '10-3', label: '10 − 3' }
+      - { value: '10-6-2', label: '10 − 6 − 2' }
+      - { value: '100-24-36', label: '100 − 24 − 36' }
+      - { value: '500-137-63', label: '500 − 137 − 63' }
+  - id: wariant
+    label: Sposób
+    type: choice
+    value: zamiana
+    options:
+      - { value: zamiana, label: zamiana liczb }
+      - { value: nawias, label: nawias }
+      - { value: po-kolei, label: po kolei }
+      - { value: suma, label: najpierw suma }
+steps:
+  - title: 10 − 3
+    text: 'Od paska 10 odcinamy pasek 3. Zostaje **7**.'
+    state: { dzialanie: '10-3', wariant: zamiana, krok: 0, jedn: '' }
+  - title: Zamieniamy liczby
+    text: 'A $3 - 10$? Pasek 10 jest dłuższy niż 3 i wystaje – od 3 nie zabierzesz 10. **Odejmowanie nie jest przemienne.**'
+    state: { dzialanie: '10-3', wariant: zamiana, krok: 1, jedn: '' }
+  - title: Dwa odejmowania
+    text: 'Teraz $10 - 6 - 2$. Czy nawias może stać gdziekolwiek, jak przy dodawaniu?'
+    state: { dzialanie: '10-6-2', wariant: nawias, krok: 0, jedn: '' }
+  - title: Od lewej do prawej
+    text: '$(10 - 6) - 2$: odcinamy 6, potem 2. Zostają **2**.'
+    state: { dzialanie: '10-6-2', wariant: nawias, krok: 1, jedn: '' }
+  - title: Nawias w złym miejscu
+    text: '$10 - (6 - 2)$: najpierw $6 - 2 = 4$, więc odcinamy tylko 4 i zostaje **6**. Inny wynik! **Odejmowanie nie jest łączne.**'
+    state: { dzialanie: '10-6-2', wariant: nawias, krok: 2, jedn: '' }
+  - title: Wydatki po kolei
+    text: 'Ze 100 zł wydajesz 24 zł, potem 36 zł: $100 - 24 = 76$, $76 - 36 = 40$.'
+    state: { dzialanie: '100-24-36', wariant: po-kolei, krok: 2, jedn: 'zł' }
+  - title: Najpierw zsumuj wydatki
+    text: 'Fioletowe paski łączymy w jeden: $24 + 36 = 60$ zł – tyle razem ubyło z portfela.'
+    state: { dzialanie: '100-24-36', wariant: suma, krok: 1, jedn: 'zł' }
+  - title: Jedno odejmowanie
+    text: '$100 - 60 = 40$ zł – ten sam wynik, a odejmujemy tylko raz: $100 - 24 - 36 = 100 - (24 + 36)$.'
+    state: { dzialanie: '100-24-36', wariant: suma, krok: 2, jedn: 'zł' }
+parts:
+  - id: budzet
+    name: Odjemna (budżet)
+    text: 'Niebieski pasek – liczba, od której odejmujemy (pieniądze na start).'
+  - id: wydatek
+    name: Odjemnik (wydatek)
+    text: 'Fioletowy pasek – to, co odejmujemy. Odcinamy go od prawego końca niebieskiego paska.'
+  - id: reszta
+    name: Reszta
+    text: 'Część niebieskiego paska, która została – to wynik odejmowania (różnica). Różowa ramka pokazuje, czego brakuje.'
+  - id: zapis
+    name: Zapis
+    text: 'Rachunek zapisany linijka po linijce.'
+  - id: przyciski
+    name: Przyciski
+    text: '„Dalej” pokazuje następny krok, „od początku” wraca do pierwszego.'
+```
 
 1. **Czy odejmowanie jest przemienne?**
    Porównaj $10 - 3$ oraz $3 - 10$.
