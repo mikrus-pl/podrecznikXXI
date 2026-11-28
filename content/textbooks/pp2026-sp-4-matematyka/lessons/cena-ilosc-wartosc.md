@@ -38,6 +38,57 @@ done: Zakupy udane!
 
 ## Cena, ilość, wartość – zgrana trójka
 
+Zanim zajrzymy do tabeli, zobacz te trzy liczby na obrazku.
+
+```scene
+model: matematyka/cena-ilosc-wartosc
+title: Zgrana trójka – ilość, cena, wartość
+caption: 'Pod każdą sztuką leży tyle monet, ile ona kosztuje. Wszystkie monety razem – pasek na dole – to wartość. Przesuń suwaki i patrz, jak zmienia się pasek.'
+height: 440
+params: { tryb: trojka }
+controls:
+  - id: towar
+    label: Towar
+    type: choice
+    options: [{ value: woda, label: woda }, { value: jablka, label: jabłka }, { value: bulki, label: bułki }]
+  - { id: ilosc, label: Ilość, type: slider, min: 1, max: 10, step: 1, value: 6 }
+  - { id: cena, label: Cena 1 sztuki, type: slider, min: 0.5, max: 10, step: 0.5, value: 3, unit: zł }
+steps:
+  - title: Cena jednej sztuki
+    text: 'Staś i Maja biorą **6 butelek** wody. Każda ma metkę **3 zł** – to **cena** jednej sztuki.'
+    focus: metka
+    state: { towar: woda, ilosc: 6, cena: 3, zakryj: '' }
+  - title: Wartość – wszystkie monety razem
+    text: 'Pod każdą butelką leżą 3 monety po 1 zł. Wszystkie monety razem – pasek na dole – to **wartość**: $6 \cdot 3\text{ zł} = 18\text{ zł}$.'
+    focus: wartosc
+    state: { towar: woda, ilosc: 6, cena: 3, zakryj: '' }
+  - title: Jabłka na kilogramy
+    text: 'Jabłka kupujemy na kilogramy: **3 kg** po **5 zł** za kilogram. Wartość: $3 \cdot 5\text{ zł} = 15\text{ zł}$.'
+    state: { towar: jablka, ilosc: 3, cena: 5, zakryj: '' }
+  - title: Więcej sztuk, krótszy pasek?
+    text: '**8 bułek** po **2 zł**: $8 \cdot 2\text{ zł} = 16\text{ zł}$. Bułek jest więcej niż butelek, a pasek wcale nie jest dużo dłuższy – bo każda bułka jest tańsza.'
+    state: { towar: bulki, ilosc: 8, cena: 2, zakryj: '' }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami **5 bułek po 2,50 zł**. Najpierw policz wartość w pamięci, potem sprawdź na pasku.'
+    state: { towar: bulki, ilosc: 4, cena: 2, zakryj: '' }
+parts:
+  - id: towary
+    name: Ilość
+    text: 'Ile sztuk (albo kilogramów) kupujemy. Każda sztuka stoi w rzędzie osobno.'
+  - id: metka
+    name: Cena jednostkowa
+    text: 'Metka mówi, ile kosztuje **jedna** sztuka albo **jeden** kilogram.'
+  - id: monety
+    name: Monety pod sztukami
+    text: 'Pod każdą sztuką tyle monet po 1 zł, ile wynosi cena (pół monety = 50 gr).'
+  - id: wartosc
+    name: Wartość
+    text: 'Wszystkie monety razem: $\text{wartość} = \text{ilość} \cdot \text{cena}$. Pasek ma stałą podziałkę od 0 do 100 zł.'
+  - id: wzor
+    name: Wzór
+    text: 'Z dwóch liczb zawsze obliczysz trzecią: mnożąc ilość przez cenę albo dzieląc wartość przez jedną z nich.'
+```
+
 Na każdym sklepowym paragonie powtarzają się dokładnie te same trzy pojęcia. Spójrz na paragon Stasia i Mai w formie tabeli:
 
 | produkt | ilość | cena jednostkowa | wartość |
@@ -69,9 +120,105 @@ title: Złote i grosze
 text: 'Pamiętaj, że **1 zł = 100 gr**. Gdy dzielenie w złotych nie wychodzi dokładnie (np. 4 bułki za 6 zł), zamień złote na grosze: $6\text{ zł} = 600\text{ gr}$, więc 1 bułka kosztuje $600 : 4 = 150\text{ gr}$, czyli **1 zł 50 gr**.'
 ```
 
+Teraz Twoja kolej – w tej scenie jedna z trzech liczb jest zakryta.
+
+```scene
+model: matematyka/cena-ilosc-wartosc
+title: Zakryta liczba – z dwóch obliczysz trzecią
+caption: 'Jedna z trzech liczb jest zakryta. Policz ją z dwóch pozostałych, a potem kliknij „Oblicz” w scenie i sprawdź.'
+height: 440
+params: { tryb: trojka, towar: bulki, ilosc: 4, cena: 1.5, zakryj: cena }
+controls:
+  - id: zakryj
+    label: Zakryj
+    type: choice
+    value: cena
+    options: [{ value: '', label: nic }, { value: cena, label: cenę }, { value: ilosc, label: ilość }, { value: wartosc, label: wartość }]
+steps:
+  - title: Zakryta cena
+    text: '4 bułki kosztowały razem **6 zł**. Ile kosztuje jedna? Pasek 6 zł tniemy na **4 równe kawałki**: $\text{cena} = 6\text{ zł} : 4$. Kliknij **Oblicz**.'
+    focus: wzor
+    state: { towar: bulki, ilosc: 4, cena: 1.5, zakryj: cena }
+  - title: Liczymy w groszach
+    text: 'Dzielenie w złotych nie wychodzi równo, więc zamieniamy na grosze: $600\text{ gr} : 4 = 150\text{ gr}$, czyli **1 zł 50 gr** za bułkę.'
+    state: { towar: bulki, ilosc: 4, cena: 1.5, zakryj: cena, odkryj: true }
+  - title: Zakryta ilość
+    text: 'Za wodę zapłacili **18 zł**, butelka kosztuje **3 zł**. Ile butelek? Tniemy pasek na kawałki po 3 zł: $\text{ilość} = 18\text{ zł} : 3\text{ zł}$. Kliknij **Oblicz**.'
+    state: { towar: woda, ilosc: 6, cena: 3, zakryj: ilosc }
+  - title: Twoja kolej
+    text: 'Zakryta jest wartość jabłek: **3 kg po 5 zł**. Oblicz ją w pamięci i sprawdź przyciskiem. Potem wybierz pod sceną, co zakryć.'
+    state: { towar: jablka, ilosc: 3, cena: 5, zakryj: wartosc }
+parts:
+  - id: towary
+    name: Ilość
+    text: 'Ile sztuk (albo kilogramów) kupujemy. Każda sztuka stoi w rzędzie osobno.'
+  - id: metka
+    name: Cena jednostkowa
+    text: 'Metka mówi, ile kosztuje **jedna** sztuka albo **jeden** kilogram.'
+  - id: monety
+    name: Monety pod sztukami
+    text: 'Pod każdą sztuką tyle monet po 1 zł, ile wynosi cena (pół monety = 50 gr).'
+  - id: wartosc
+    name: Wartość
+    text: 'Wszystkie monety razem: $\text{wartość} = \text{ilość} \cdot \text{cena}$. Pasek ma stałą podziałkę od 0 do 100 zł.'
+  - id: wzor
+    name: Wzór
+    text: 'Z dwóch liczb zawsze obliczysz trzecią: mnożąc ilość przez cenę albo dzieląc wartość przez jedną z nich.'
+```
+
 ## Która oferta naprawdę się opłaca?
 
 Na sklepowych półkach często stoją obok siebie różne opakowania tego samego towaru. Jak mądrze wybrać? Najlepszym narzędziem kupującego jest **porównanie ceny jednostkowej** – czyli sprawdzenie, ile kosztuje dokładnie **1 sztuka** (albo 1 kg, albo 1 litr).
+
+```scene
+model: matematyka/cena-ilosc-wartosc
+title: Dwie oferty na jednej podziałce
+caption: 'Pasek to cena całego zakupu. Podziel go na tyle kawałków, ile jest sztuk – jeden kawałek to cena jednej sztuki.'
+height: 440
+params: { tryb: oferty, werdykt: true }
+controls:
+  - id: oferta
+    label: Oferta
+    type: choice
+    options: [{ value: zeszyty, label: zeszyty }, { value: dlugopisy, label: długopisy }, { value: soki, label: soki }]
+  - { id: podziel, label: Podziel na sztuki, type: toggle, value: false }
+steps:
+  - title: Który pakiet droższy?
+    text: 'Sklep A: 4 zeszyty za **20 zł**. Sklep B: 6 zeszytów za **24 zł**. Pasek B jest dłuższy – ale w pakiecie B jest też więcej zeszytów.'
+    state: { oferta: zeszyty, podziel: false }
+  - title: Tniemy na sztuki
+    text: 'Każdy pasek dzielimy na tyle kawałków, ile jest zeszytów: $20 : 4 = 5\text{ zł}$ i $24 : 6 = 4\text{ zł}$. Kawałek to **cena jednej sztuki**.'
+    focus: kawalek
+    state: { oferta: zeszyty, podziel: true, werdykt: false }
+  - title: Porównujemy kawałki
+    text: 'Kawałki w sklepie B są krótsze: każdy zeszyt kosztuje tam **o 1 zł mniej**.'
+    state: { oferta: zeszyty, podziel: true, werdykt: true }
+  - title: Zestaw promocyjny
+    text: 'Długopis pojedynczo: **4 zł**. Zestaw promocyjny: **3 długopisy za 15 zł**. Który pasek jest dłuższy?'
+    state: { oferta: dlugopisy, podziel: false }
+  - title: Większe nie zawsze tańsze
+    text: '$15 : 3 = 5\text{ zł}$ – w zestawie jeden długopis kosztuje **więcej** niż pojedynczo. Trzy pojedyncze to tylko $3 \cdot 4 = 12\text{ zł}$.'
+    state: { oferta: dlugopisy, podziel: true, werdykt: true }
+  - title: „2+1 gratis” czy rabat?
+    text: 'Sok kosztuje 9 zł. „2+1 gratis”: płacisz za 2 soki (**18 zł**), a bierzesz 3. Rabat 2 zł: każdy sok po 7 zł, za 3 soki **21 zł**.'
+    state: { oferta: soki, podziel: false }
+  - title: Cena jednego soku
+    text: 'Dzielimy na 3 soki: $18 : 3 = 6\text{ zł}$ i $21 : 3 = 7\text{ zł}$. Gdy potrzebujesz 3 soków, „2+1 gratis” wychodzi taniej o 3 zł.'
+    state: { oferta: soki, podziel: true, werdykt: true }
+parts:
+  - id: oferta-a
+    name: Pierwsza oferta
+    text: 'Górny rząd: co dostajesz i ile płacisz za całość.'
+  - id: oferta-b
+    name: Druga oferta
+    text: 'Dolny rząd – na tej samej podziałce, więc długości pasków można porównać.'
+  - id: kawalek
+    name: Kawałek paska
+    text: 'Po podzieleniu jeden kawałek to **cena jednej sztuki**: cena pakietu : liczba sztuk.'
+  - id: werdykt
+    name: Wniosek
+    text: 'Tańsza jest oferta z krótszym kawałkiem – czyli z niższą ceną jednostkową.'
+```
 
 ### Przykład 1: Mały pakiet czy duży pakiet?
 

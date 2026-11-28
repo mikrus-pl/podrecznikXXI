@@ -19,6 +19,60 @@ Skoro **6 bułek** to dokładnie **3 razy więcej** niż 2 bułki (trzy zestawy 
 
 Ten prosty, niezwykle potężny pomysł nazywamy **rozumowaniem proporcjonalnym**.
 
+```scene
+model: matematyka/tabela-proporcji
+title: Dwie osie spięte kreskami
+caption: 'Górna oś liczy sztuki, dolna – złote. Przesuń suwak: skok na górnej osi pociąga taki sam skok na dolnej.'
+height: 440
+params: { tryb: osie }
+controls:
+  - id: para
+    label: Zakupy
+    type: choice
+    options: [{ value: bulki, label: '2 bułki – 5 zł' }, { value: bilety, label: '4 bilety – 36 zł' }]
+  - { id: n, label: Liczba sztuk, type: slider, min: 1, max: 10, step: 1, value: 2 }
+steps:
+  - title: Znana para
+    text: 'Tabliczka w piekarni: **2 bułki → 5 zł**. Kreska spina 2 na osi bułek z 5 na osi złotych.'
+    focus: para
+    state: { para: bulki, n: 2, dodaj: false }
+  - title: Dwa razy więcej
+    text: 'Dwa razy więcej bułek: $2 \cdot 2 = 4$. Na dolnej osi taki sam skok: $5 \cdot 2 = 10\text{ zł}$.'
+    focus: skok
+    state: { para: bulki, n: 4, dodaj: false }
+  - title: Trzy razy więcej
+    text: '6 bułek to **3 razy więcej** niż 2. Łuk „· 3” u góry pociąga łuk „· 3” na dole: $5 \cdot 3 = 15\text{ zł}$.'
+    state: { para: bulki, n: 6, dodaj: false }
+  - title: Dodajemy gotowe kolumny
+    text: '8 bułek to 2 bułki i 6 bułek, więc koszt to $5 + 15 = 20\text{ zł}$ (albo $4 \cdot 5 = 20\text{ zł}$).'
+    state: { para: bulki, n: 8, dodaj: true }
+  - title: Równe odstępy
+    text: 'Kreski stoją w **równych odstępach** na obu osiach: co 2 bułki i co 5 zł. Ile razy zwiększysz liczbę bułek, tyle razy zwiększy się koszt.'
+    focus: kreski
+    state: { para: bulki, n: 10, dodaj: false }
+  - title: Przez jedność
+    text: '4 bilety kosztują 36 zł. Ile kosztuje 7 biletów? Z 4 na 7 nie ma prostego skoku – idziemy przez **1 bilet**: $36 : 4 = 9\text{ zł}$, potem $7 \cdot 9 = 63\text{ zł}$.'
+    state: { para: bilety, n: 7, dodaj: false }
+parts:
+  - id: os-sztuk
+    name: Oś sztuk
+    text: 'Liczba kupowanych sztuk. Grubsze kreski – co tyle sztuk, ile w znanej parze.'
+  - id: os-zlotych
+    name: Oś złotych
+    text: 'Koszt. Podziałka dobrana tak, żeby każda liczba sztuk stała dokładnie nad swoją ceną.'
+  - id: para
+    name: Znana para
+    text: 'Od niej zaczynamy: np. 2 bułki – 5 zł.'
+  - id: skok
+    name: Skok
+    text: 'Ile razy więcej sztuk – tyle razy więcej złotych. Ten sam skok na obu osiach.'
+  - id: kreski
+    name: Kreski w równych odstępach
+    text: 'Proporcjonalność widać po tym, że kreski są pionowe i stoją równo co tyle samo.'
+```
+
+
+
 ```steps
 title: Skalowanie w parze – jak działa tabelka proporcjonalności?
 steps:
@@ -52,6 +106,50 @@ Zasada skalowania pomaga nie tylko na zakupach, ale też zamienia **trudne mnoż
 
 ### Sztuczka 1: Podwajanie i połowienie w mnożeniu
 
+```scene
+model: matematyka/tabela-proporcji
+title: Prostokąt z płytek zmienia kształt
+caption: 'Przesuń suwak: prostokąt tnie się na pół, a druga połowa staje obok. Liczba płytek się nie zmienia.'
+height: 440
+params: { tryb: mnozenie }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options: [{ value: 16x25, label: '16 · 25' }, { value: 14x5, label: '14 · 5' }, { value: 12x25, label: '12 · 25' }, { value: 18x50, label: '18 · 50' }]
+  - { id: etap, label: Ile razy przecięto, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: 16 rzędów po 25
+    text: '$16 \cdot 25$ to prostokąt z **16 rzędów po 25 płytek**. Przerywana kreska tnie go na pół.'
+    state: { przyklad: 16x25, etap: 0 }
+  - title: Połowa staje obok
+    text: 'Dolna połowa ($8 \cdot 25$) przesuwa się obok górnej. Powstaje prostokąt **8 rzędów po 50** – płytek tyle samo.'
+    state: { przyklad: 16x25, etap: 1 }
+  - title: Jeszcze raz
+    text: '$16 \cdot 25 = 8 \cdot 50 = 4 \cdot 100 = 400$. Kształt zupełnie inny, a pole to samo.'
+    focus: lancuch
+    state: { przyklad: 16x25, etap: 2 }
+  - title: Inne przykłady
+    text: '$14 \cdot 5 = 7 \cdot 10 = 70$ – jedno przecięcie wystarczy.'
+    state: { przyklad: 14x5, etap: 1 }
+  - title: Do setki
+    text: '$12 \cdot 25 = 6 \cdot 50 = 3 \cdot 100 = 300$. Mnożenie przez 100 liczy się w pamięci najłatwiej.'
+    state: { przyklad: 12x25, etap: 2 }
+parts:
+  - id: prostokat
+    name: Prostokąt z płytek
+    text: 'Liczba płytek to wynik mnożenia: rzędy · płytki w rzędzie.'
+  - id: polowa
+    name: Cięcie na pół
+    text: 'Rzędów robi się 2 razy mniej, a płytek w rzędzie – 2 razy więcej.'
+  - id: wymiary
+    name: Wymiary
+    text: 'Liczby przy bokach to dwa czynniki. Pod spodem – ile płytek jest razem.'
+  - id: lancuch
+    name: Łańcuch równości
+    text: 'Jedną liczbę dzielimy przez 2, drugą mnożymy przez 2 – wynik się nie zmienia.'
+```
+
 Spróbuj policzyć w pamięci: **$16 \cdot 25$**. Wygląda groźnie? A teraz wyobraź sobie prostokąt ułożony z $16$ rzędów po $25$ płytek.
 1. Przetnij prostokąt dokładnie na pół wzdłuż liczby rzędów – dostaniesz dwie części po $8 \times 25$.
 2. Dostaw drugą połowę z boku pierwszej – otrzymasz prostokąt o wymiarach **$8 \times 50$**.
@@ -72,6 +170,48 @@ A jak policzyć w pamięci **$150 : 25$** albo **$360 : 12$**?
 
 Pomyśl o kupowaniu biletów. Masz **150 zł**, a jeden bilet kosztuje **25 zł**. Ile biletów kupisz? A co się stanie, jeśli dostaniesz **2 razy więcej pieniędzy** (300 zł), ale cena biletu też wzrośnie **2 razy** (50 zł)? Kupisz dokładnie **tyle samo** biletów!
 
+```scene
+model: matematyka/tabela-proporcji
+title: Ten sam wynik dzielenia
+caption: 'Pasek pieniędzy pocięty na bilety. Obie liczby rosną albo maleją tyle samo razy – liczba kawałków zostaje.'
+height: 440
+params: { tryb: dzielenie }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options: [{ value: '150:25', label: '150 : 25' }, { value: '360:12', label: '360 : 12' }]
+  - { id: etap, label: Krok, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: 150 zł, bilet po 25 zł
+    text: 'Pasek 150 zł tniemy na kawałki po 25 zł – wychodzi **6 biletów**.'
+    focus: kawalek
+    state: { przyklad: '150:25', etap: 0 }
+  - title: Dwa razy więcej i dwa razy drożej
+    text: '300 zł i bilet po 50 zł: pasek dwa razy dłuższy, kawałki też – nadal **6** biletów. $150 : 25 = 300 : 50$.'
+    state: { przyklad: '150:25', etap: 1 }
+  - title: Do setki
+    text: '$600 : 100 = 6$. Dzielenie przez 100 robimy w pamięci w sekundę.'
+    focus: lancuch
+    state: { przyklad: '150:25', etap: 2 }
+  - title: Skracanie
+    text: '$360 : 12$ – tym razem obie liczby **dzielimy** przez 2: $180 : 6$. Pasek się kurczy, kawałków wciąż 30.'
+    state: { przyklad: '360:12', etap: 1 }
+  - title: I jeszcze raz
+    text: '$360 : 12 = 180 : 6 = 90 : 3 = 30$. W dzieleniu obie liczby zmieniamy **w tę samą stronę**.'
+    state: { przyklad: '360:12', etap: 2 }
+parts:
+  - id: paski
+    name: Paski
+    text: 'Długość paska to dzielna, a kawałek – dzielnik. Liczba kawałków to wynik.'
+  - id: kawalek
+    name: Jeden kawałek
+    text: 'Cena jednego biletu (dzielnik).'
+  - id: lancuch
+    name: Łańcuch równości
+    text: 'Obie liczby mnożymy (albo obie dzielimy) przez to samo – wynik się nie zmienia.'
+```
+
 Sprawdźmy to na dwóch rachunkach:
 - **Rozszerzanie (mnożymy obie liczby przez 2)**:
   $$150 : 25 = 300 : 50 = 600 : 100 = 6$$
@@ -89,6 +229,41 @@ text: |
 ## Uwaga: nie wszystko na świecie jest proporcjonalne!
 
 Zanim pomnożysz wszystko przez 2 albo przez 3, zatrzymaj się na sekundę i sprawdź, czy to ma sens w prawdziwym życiu!
+
+```scene
+model: matematyka/tabela-proporcji
+title: Kiedy kreski się rozjeżdżają
+caption: 'Jajka gotują się razem w jednym garnku. Porównaj zgadywanie „3 razy więcej jajek – 3 razy dłużej” z prawdą.'
+height: 440
+params: { tryb: nieproporcjonalne }
+controls:
+  - { id: n, label: Liczba jajek, type: slider, min: 1, max: 4, step: 1, value: 3 }
+  - { id: prawda, label: Pokaż prawdę, type: toggle, value: false }
+steps:
+  - title: Zgadywanie
+    text: '1 jajko gotuje się **8 minut**. Gdyby było proporcjonalnie: 2 jajka – 16 minut, 3 jajka – 24 minuty… Przerywane kreski stoją w równych odstępach.'
+    state: { n: 3, prawda: false }
+  - title: Prawda
+    text: 'Jajka w jednym garnku gotują się **równocześnie**. Wszystkie kreski trafiają w **8 minut** – zbiegają się w jednym punkcie.'
+    state: { n: 3, prawda: true }
+  - title: To nie jest proporcjonalne
+    text: 'Kreski nie stoją już w równych odstępach na obu osiach – to znak, że mnożenie „3 razy więcej” tu nie działa. Zawsze sprawdź sens!'
+    focus: kreski
+    state: { n: 4, prawda: true }
+parts:
+  - id: os-sztuk
+    name: Oś jajek
+    text: 'Ile jajek wrzucamy do garnka.'
+  - id: os-zlotych
+    name: Oś czasu
+    text: 'Ile minut trwa gotowanie.'
+  - id: para
+    name: 1 jajko – 8 minut
+    text: 'To wiemy na pewno.'
+  - id: kreski
+    name: Kreski
+    text: 'W sytuacji proporcjonalnej stoją w równych odstępach na obu osiach. Tu wszystkie trafiają w 8 minut.'
+```
 
 - **1 jajko** gotuje się na twardo **8 minut**. Czy 3 jajka wrzucone razem do tego samego garnka będą się gotować $3 \cdot 8 = 24$ minuty? Oczywiście nie – wszystkie gotują się równocześnie, więc nadal **8 minut**!
 - **10-letni Filip** ma **140 cm** wzrostu. Czy w wieku **20 lat** (2 razy starszy) będzie mieć $2 \cdot 140 = 280\text{ cm}$? Nie! Człowiek nie rośnie proporcjonalnie przez całe życie.
