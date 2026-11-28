@@ -1,14 +1,14 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
 Stan na 2026-11-28: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **200 lekcji**, z czego **153** mają
-scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 113 scen (matematyka 76, fizyka 23, biologia 14).
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **200 lekcji**, z czego **192** mają
+scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 129 scen (matematyka 92, fizyka 23, biologia 14).
 Na żywo ten sam stan pokazuje strona `/mapa` w portalu.
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
-| `pp2026-sp-4-matematyka` | 0.4.0 | 106 / 106 | 68 | wszystkie 12 rozdziałów mają lekcje; recenzja i sceny dla pozostałych 38 lekcji |
-| `pp2026-sp-5-matematyka` | 0.2.0 | 56 / 56 | 47 | wszystkie 8 rozdziałów mają lekcje; recenzja |
+| `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | sceny we wszystkich lekcjach poza 8 sprawdzianami (celowo); przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
+| `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | sceny we wszystkich lekcjach; przegląd dydaktyczny z nauczycielem, test przeciągania na telefonie, potem matematyka kl. VI |
 | `pp2026-sp-7-biologia` | 0.1.1 | 8 / 62 | 8 | ostatni temat „Komórki” (8/9), potem rozdziały 2–6 (od „Tkanki, narządy, układy”) |
 | `pp2026-sp-7-fizyka` | 0.3.0 | 15 / 37 | 15 | gotowe rozdziały 1 i 5; brakuje „Dane mówią”, „Drgania, fale i dźwięk”, „Światło: cienie, lustra…” |
 | `pp2026-sp-8-fizyka` | 0.1.1 | 3 / 40 | 3 | „Prąd elektryczny” (3/8), potem przeredagowanie szkieletu pozostałych rozdziałów |

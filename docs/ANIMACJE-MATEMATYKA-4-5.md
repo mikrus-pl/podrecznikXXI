@@ -1,5 +1,7 @@
 # Brief dla agenta od animacji (Opus / Fable) – Matematyka kl. IV i V (PP 2026)
 
+> **Stan 2026-11-28:** sceny są już dopięte do 98 ze 106 lekcji kl. IV (bez sceny zostało 8 sprawdzianów – celowo) i do wszystkich 56 lekcji kl. V. Akapit poniżej opisuje stan sprzed dopinania scen.
+
 Wszystkie **152 nowe lekcje** matematyki (96 dopełniających klasę IV do **106/106** oraz 56 kompletnych lekcji klasy V – **56/56**) są napisane z pełnym tekstem, intuicyjnymi wyprowadzeniami i widżetami (`steps`, `callout`, `quiz`, `reveal`, `match`, `order`, `flashcards`, `fraction`, `numberline`). Celowo nie umieszczono w nich bloków `scene`, żeby można było bezpiecznie dopinać gotowe sceny 3D/SVG w miarę ich powstawania.
 
 Poniżej znajduje się priorytetyzowana lista **sceny → docelowe lekcje → co dokładnie ma pokazywać interakcja**, pogrupowana według największego efektu dydaktycznego.
