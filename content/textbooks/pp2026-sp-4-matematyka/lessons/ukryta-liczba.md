@@ -31,6 +31,68 @@ text: '**Dodawanie i odejmowanie** to działania odwrotne: jeśli do jakiejś li
 
 W matematyce ukrytą liczbę często oznaczamy pustym okienkiem $\square$ (albo małą literą, na przykład $x$). Są **trzy** podstawowe rodzaje zagadek z okienkiem. Zamiast wkuwać trzy różne regułki na pamięć, spójrz na każdy z nich jak na **całość złożoną z dwóch części**!
 
+```scene
+model: matematyka/maszyna-liczbowa
+title: Całość i dwie części
+caption: 'Górny pasek to całość, dolne – jej dwie części. Kreskowany pasek to okienko ☐. Wybierz zagadkę i klikaj „Dalej” w scenie: najpierw ustal, czy okienko jest całością, czy częścią, potem policz i odkryj okienko.'
+height: 460
+params: { widok: czesci, rownanie: '?+17=45', etap: 0, pulapka: false }
+controls:
+  - id: rownanie
+    label: Zagadka
+    type: choice
+    value: '?+17=45'
+    options:
+      - { value: '?+17=45', label: '☐ + 17 = 45' }
+      - { value: '?-19=35', label: '☐ − 19 = 35' }
+      - { value: '62-?=28', label: '62 − ☐ = 28' }
+  - { id: pulapka, label: Wstaw wynik złego działania, type: toggle, value: false }
+steps:
+  - title: Pudełko Filipa
+    text: 'Zagadka $\square + 17 = 45$. Górny pasek to **wszystkie** guziki – całość 45. Pod nim dwie części: guziki, które były na początku ($\square$), i 17 dołożonych.'
+    state: { rownanie: '?+17=45', etap: 0, pulapka: false }
+  - title: Okienko to część
+    text: 'Okienko jest jedną z dwóch części. Brakującą część dostajemy, gdy od całości odejmiemy drugą część: $45 - 17 = 28$.'
+    state: { rownanie: '?+17=45', etap: 2, pulapka: false }
+  - title: Teraz okienko to całość
+    text: 'Zagadka $\square - 19 = 35$: z pudełka wyjęto 19 cukierków, zostało 35. Okienko to **pełne pudełko**, czyli górny pasek – całość.'
+    state: { rownanie: '?-19=35', etap: 1, pulapka: false }
+  - title: Składamy części
+    text: 'Szukamy całości, więc dodajemy obie części: $35 + 19 = 54$. Test: $54 - 19 = 35$ – zgadza się.'
+    state: { rownanie: '?-19=35', etap: 3, pulapka: false }
+  - title: Zagadka z pułapką
+    text: 'Zagadka $62 - \square = 28$. Całością jest **62** – od niej coś zabrano. Okienko to część, która została zabrana.'
+    state: { rownanie: '62-?=28', etap: 1, pulapka: false }
+  - title: Ręka ciągnie do dodawania
+    text: 'Gdyby dodać $62 + 28 = 90$, część miałaby 90 – pasek wystaje poza całość 62. Test $62 - 90 = 28$ nie wychodzi.'
+    state: { rownanie: '62-?=28', etap: 3, pulapka: true }
+  - title: Złoty test poprawności
+    text: 'Okienko to część, więc odejmujemy od całości: $62 - 28 = 34$. Wstawiamy 34: $62 - 34 = 28$. Paski pasują, lewa strona równa się prawej.'
+    state: { rownanie: '62-?=28', etap: 3, pulapka: false }
+parts:
+  - id: rownanie
+    name: Zagadka z okienkiem
+    text: 'Działanie, w którym jedna liczba jest ukryta. Po pierwszym „Dalej” całość ma kolor akcentu, a części – niebieski.'
+  - id: okienko
+    name: Okienko ☐
+    text: 'Ukryta liczba. Może być **całością** (największą liczbą) albo jedną z **części**.'
+  - id: calosc
+    name: Całość
+    text: 'Górny pasek. Przy dodawaniu całością jest suma, przy odejmowaniu – liczba, od której odejmujemy.'
+  - id: czesci
+    name: Dwie części
+    text: 'Dwa dolne paski razem są tak długie jak całość. Kreska pokazuje, gdzie kończy się całość.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Szukasz całości – dodaj części. Szukasz części – od całości odejmij drugą część.'
+  - id: sprawdzenie
+    name: Złoty test
+    text: 'Wstaw wynik do okienka i sprawdź, czy lewa strona równa się prawej. Pojawia się po odkryciu okienka.'
+  - id: przyciski
+    name: Dalej i Od nowa
+    text: 'Prowadzą przez zagadkę: gdzie jest okienko, rachunek, odkrycie okienka.'
+```
+
 ```steps
 title: Trzy zagadki – jeden pomysł (całość i dwie części)
 steps:
@@ -58,6 +120,70 @@ text: 'Po obliczeniu ukrytej liczby wstaw ją w miejsce okienka i sprawdź, czy 
 ```
 
 ## Cofanie maszyny liczbowej
+
+```scene
+model: matematyka/maszyna-liczbowa
+title: Maszyna liczbowa
+caption: 'Liczba jedzie przez działania od lewej do prawej. Przełącz kierunek na „cofnij maszynę” i klikaj w scenie – wynik wraca przez działania odwrotne, od końca.'
+height: 440
+params: { widok: maszyna, przyklad: hania, kierunek: zagadka, etap: 0 }
+controls:
+  - id: przyklad
+    label: Zagadka
+    type: choice
+    value: hania
+    options:
+      - { value: filip, label: pudełko Filipa }
+      - { value: hania, label: Hania }
+      - { value: stas, label: Staś }
+      - { value: pola, label: skarbonka Poli }
+  - id: kierunek
+    label: Kierunek
+    type: choice
+    value: zagadka
+    options:
+      - { value: zagadka, label: maszyna działa }
+      - { value: cofnij, label: cofnij maszynę }
+      - { value: sprawdz, label: sprawdzenie }
+steps:
+  - title: Jedno działanie
+    text: 'Pudełko Filipa: na początku $\square$ guzików, Filip dokłada 17, jest 45. Cofamy film: zamiast dodać 17, odejmujemy 17.'
+    state: { przyklad: filip, kierunek: cofnij, etap: 1 }
+  - title: Maszyna z dwoma działaniami
+    text: 'Hania pomyślała liczbę, dodała 15, potem odjęła 8 i dostała 30. Znamy tylko koniec.'
+    state: { przyklad: hania, kierunek: zagadka, etap: 2 }
+  - title: Cofamy ostatni krok
+    text: 'Od końca! Ostatnie było $-8$, więc cofając, robimy $+8$: $30 + 8 = 38$ – tyle było po środku.'
+    state: { przyklad: hania, kierunek: cofnij, etap: 1 }
+  - title: Cofamy pierwszy krok
+    text: 'Pierwsze było $+15$, więc robimy $-15$: $38 - 15 = 23$. Hania pomyślała o liczbie 23.'
+    state: { przyklad: hania, kierunek: cofnij, etap: 2 }
+  - title: Sprawdzenie od początku
+    text: 'Puszczamy 23 przez maszynę: $23 + 15 = 38$, $38 - 8 = 30$. Zgadza się!'
+    state: { przyklad: hania, kierunek: sprawdz, etap: 2 }
+  - title: Ile było w skarbonce?
+    text: 'Pola: prezent $+45$ zł, gra $-38$ zł, zostały 72 zł. Cofnij maszynę przyciskiem „Cofnij o krok” w scenie.'
+    state: { przyklad: pola, kierunek: cofnij, etap: 0 }
+parts:
+  - id: start
+    name: Start ☐
+    text: 'Liczba, której szukamy. Dopóki maszyny nie cofniemy, jest ukryta.'
+  - id: dzialania
+    name: Działania
+    text: 'Każde działanie zmienia liczbę. Przy cofaniu zamienia się na odwrotne: $+15$ na $-15$, $-8$ na $+8$.'
+  - id: srodek
+    name: Po środku
+    text: 'Liczba między działaniami. Przy cofaniu poznajemy ją pierwszą.'
+  - id: wynik
+    name: Koniec
+    text: 'Jedyna liczba, którą znamy od początku. Od niej zaczyna się cofanie.'
+  - id: zapis
+    name: Zapis rachunków
+    text: 'Każdy przejazd przez działanie to jeden rachunek. Na końcu – liczba ze startu albo sprawdzenie.'
+  - id: przyciski
+    name: Przyciski maszyny
+    text: '„Uruchom”, „Cofnij o krok”, „Dalej” przesuwają liczbę o jedno działanie, „Od nowa” wraca na start.'
+```
 
 Wyobraź sobie maszynę, która wykonuje **dwa** działania po kolei. Hania myśli o pewnej liczbie, najpierw **dodaje 15**, potem **odejmuje 8** i na końcu dostaje **30**. O jakiej liczbie pomyślała Hania?
 

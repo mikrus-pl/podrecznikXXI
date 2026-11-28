@@ -16,6 +16,65 @@ Igor i Staś pakują drobne klocki w fabryce zabawek. W pojedynczym woreczku jes
 
 Nie musisz mnożyć w słupku – wystarczy przypomnieć sobie system dziesiątkowy!
 
+```scene
+model: matematyka/przesuwanie-cyfr
+title: Magazyn klocków w tabeli rzędów
+caption: 'Wybierz działanie: cyfry pojadą w tabeli rzędów. Kolor cyfry to kolor jej rzędu – jedności żółte, dziesiątki niebieskie, setki różowe, tysiące fioletowe.'
+height: 460
+params: { tryb: przesun, liczba: 24, ruch: 0, magazyn: true }
+controls:
+  - id: liczba
+    label: Liczba
+    type: choice
+    value: 24
+    options:
+      - { value: 24, label: '24' }
+      - { value: 305, label: '305' }
+      - { value: 1200, label: '1200' }
+  - id: ruch
+    label: Działanie
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: start }
+      - { value: 1, label: '· 10' }
+      - { value: 2, label: '· 100' }
+      - { value: 3, label: '· 1000' }
+steps:
+  - title: 2 paski i 4 woreczki
+    text: 'Liczba **24** to 2 dziesiątki i 4 jedności: w magazynie 2 paski po 10 klocków i 4 woreczki po 1 klocku.'
+    state: { liczba: 24, ruch: 0 }
+  - title: 10 razy więcej
+    text: 'Każdy pasek zamienia się w pudełko (10 pasków = 1 pudełko), każdy woreczek – w pasek. Cyfry jadą o jedną kolumnę w lewo i zmieniają kolor.'
+    state: { liczba: 24, ruch: 1 }
+  - title: Zero pilnuje rzędu
+    text: 'W jednościach nie ma już nic – staje tam **0**. Bez niego zostałoby 24, a nie 240.'
+    focus: zera
+    state: { liczba: 24, ruch: 1 }
+  - title: Razy 100
+    text: 'Przy mnożeniu przez 100 cyfry jadą o **dwa** miejsca w lewo, a puste dziesiątki i jedności dostają zera: $24 \cdot 100 = 2400$.'
+    state: { liczba: 24, ruch: 2 }
+  - title: Razy 1000
+    text: 'Przez 1000 – o **trzy** miejsca: $24 \cdot 1000 = 24\ 000$. Wybierz inną liczbę i zobacz, jak jadą cyfry.'
+    state: { liczba: 24, ruch: 3 }
+parts:
+  - id: kolumny
+    name: Tabela rzędów
+    text: 'Każda kolumna w lewo jest 10 razy więcej warta. Pod nazwą rzędu – opakowanie z magazynu: woreczek 1, pasek 10, pudełko 100, skrzynia 1000.'
+  - id: liczba
+    name: Liczba
+    text: 'Liczba przed mnożeniem. Każda cyfra stoi w kolumnie swojego rzędu.'
+  - id: wynik
+    name: Wynik
+    text: 'Te same cyfry po przejeździe w lewo. Cyfra jest ta sama, ale rząd – 10, 100 albo 1000 razy większy.'
+  - id: zera
+    name: Dopisane zera
+    text: 'Zera w ramkach stoją na pustych miejscach i pilnują, żeby cyfry nie spadły z powrotem w niższe rzędy.'
+  - id: zapis
+    name: Zapis
+    text: 'Działanie i jego wynik oraz o ile miejsc pojechały cyfry.'
+```
+
 ```steps
 title: Co naprawdę dzieje się z cyframi przy mnożeniu przez 10?
 steps:
@@ -41,6 +100,58 @@ Zobacz to przesunięcie w tabeli rzędów:
 
 ## Dzielenie cofa cyfry w prawo
 
+```scene
+model: matematyka/przesuwanie-cyfr
+title: Dzielenie – cyfry jadą w prawo
+caption: 'Wybierz liczbę i dzielenie. Cyfry jadą w prawo, a końcowe zera wypadają poza jedności i zostają skreślone.'
+height: 440
+params: { tryb: przesun, liczba: 370, ruch: 0 }
+controls:
+  - id: liczba
+    label: Liczba
+    type: choice
+    value: 370
+    options:
+      - { value: 370, label: '370' }
+      - { value: 4500, label: '4500' }
+      - { value: 80000, label: '80 000' }
+  - id: ruch
+    label: Działanie
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: start }
+      - { value: -1, label: ': 10' }
+      - { value: -2, label: ': 100' }
+      - { value: -3, label: ': 1000' }
+steps:
+  - title: Jedno miejsce w prawo
+    text: '$370 : 10$ – cyfry jadą o jedną kolumnę w prawo. Zero z jedności wypada i znika: $37$.'
+    state: { liczba: 370, ruch: -1 }
+  - title: Dwa miejsca w prawo
+    text: '$4500 : 100$ – dwa miejsca w prawo, znikają dwa zera: $45$.'
+    state: { liczba: 4500, ruch: -2 }
+  - title: Trzy miejsca w prawo
+    text: '$80\ 000 : 1000$ – trzy miejsca, znikają trzy zera. Czwarte zero zostaje – pilnuje teraz jedności w liczbie 80.'
+    state: { liczba: 80000, ruch: -3 }
+  - title: Gdy zer jest za mało
+    text: 'W $370 : 100$ z końca musiałaby wypaść cyfra 7. Takiego dzielenia nie zrobimy bez reszty – skreślamy tylko zera.'
+    state: { liczba: 370, ruch: -2 }
+parts:
+  - id: liczba
+    name: Dzielna
+    text: 'Liczba przed dzieleniem. Skreślone są zera, które wypadną za jedności.'
+  - id: wynik
+    name: Wynik
+    text: 'Cyfry po przejeździe w prawo – każda stoi w rzędzie 10, 100 albo 1000 razy mniejszym.'
+  - id: kolumny
+    name: Tabela rzędów
+    text: 'Za kolumną jedności nie ma już miejsca dla liczb naturalnych – to, co tam wypada, musi być zerem.'
+  - id: zapis
+    name: Zapis
+    text: 'Działanie, wynik i liczba zer, które zniknęły.'
+```
+
 Dzielenie przez 10, 100 i 1000 działa dokładnie odwrotnie – przesuwa cyfry w **prawo**. Jeśli liczba naturalna kończy się zerami, podczas dzielenia te zera znikają:
 
 - $370 : 10 = 37$ (jedno miejsce w prawo – znika jedno zero),
@@ -63,6 +174,60 @@ text: 'Przy liczbach naturalnych dopisywanie zer działa zawsze. Ale już niedł
 
 Klara ma policzyć $30 \cdot 400$. Wykorzystaj łączność mnożenia i rozdziel liczby na „cyfry” oraz „dziesiątki i setki”:
 
+```scene
+model: matematyka/przesuwanie-cyfr
+title: Zera na bok, cyfry razem
+caption: 'Przesuwaj suwak „Etap”: zera z końca czynników idą na bok, mnożymy same cyfry, a na końcu dopisujemy wszystkie zera. Uważaj na zero, które daje sam iloczyn cyfr.'
+height: 440
+params: { tryb: iloczyn, para: '30*400', etap: 0 }
+controls:
+  - id: para
+    label: Działanie
+    type: choice
+    value: '30*400'
+    options:
+      - { value: '30*400', label: '30 · 400' }
+      - { value: '50*40', label: '50 · 40' }
+      - { value: '40*500', label: '40 · 500' }
+      - { value: '120*30', label: '120 · 30' }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Zera na końcu
+    text: '$30 \cdot 400$. Zera z końca czynników są w niebieskich ramkach: 30 ma jedno, 400 – dwa.'
+    state: { para: '30*400', etap: 0 }
+  - title: Zera na bok
+    text: 'Odkładamy zera na bok. Zostają same cyfry: $3 \cdot 4$.'
+    state: { para: '30*400', etap: 1 }
+  - title: Mnożymy cyfry
+    text: '$3 \cdot 4 = 12$.'
+    state: { para: '30*400', etap: 2 }
+  - title: Dopisujemy zera
+    text: 'Do 12 dopisujemy wszystkie odłożone zera: $1 + 2 = 3$. Wynik: $12\ 000$.'
+    state: { para: '30*400', etap: 3 }
+  - title: Pułapka ukrytego zera
+    text: '$50 \cdot 40$: odkładamy dwa zera i mnożymy $5 \cdot 4 = 20$. Ta dwudziestka ma **własne** zero – różowe.'
+    state: { para: '50*40', etap: 2 }
+  - title: Trzy zera, nie dwa
+    text: 'Do 20 dopisujemy dwa odłożone zera: $2000$. W wyniku są trzy zera – jedno z iloczynu cyfr i dwa z czynników.'
+    state: { para: '50*40', etap: 3 }
+parts:
+  - id: czynniki
+    name: Czynniki
+    text: 'Pełne dziesiątki i setki: cyfry i zera na końcu (w niebieskich ramkach).'
+  - id: odlozone
+    name: Odłożone zera
+    text: 'Zera z obu czynników razem. Wszystkie wrócą na koniec wyniku.'
+  - id: cyfry
+    name: Iloczyn cyfr
+    text: 'Mnożymy liczby bez końcowych zer – z tabliczki mnożenia.'
+  - id: wynik
+    name: Wynik
+    text: 'Iloczyn cyfr, a za nim wszystkie odłożone zera.'
+  - id: zapis
+    name: Zapis
+    text: 'Działanie, wynik i to, skąd się wzięły zera.'
+```
+
 ```steps
 title: Mnożenie liczb z zerami na końcu
 steps:
@@ -83,6 +248,53 @@ text: 'Ile to jest $50 \cdot 40$? W czynnikach widzisz dwa zera, ale **$5 \cdot 
 ## Dzielenie z zerami na końcu
 
 Jak policzyć w pamięci $2400 : 60$? Pomyśl o pieniądzach! Pytanie „ile banknotów po **60 zł** mieści się w **2400 zł**?” daje dokładnie taką samą odpowiedź jak „ile banknotów po **6 zł** mieści się w **240 zł**?” – obie kwoty zmniejszyliśmy 10 razy.
+
+```scene
+model: matematyka/przesuwanie-cyfr
+title: Skreślaj po tyle samo zer
+caption: 'Suwak skreśla parę zer: jedno w dzielnej i jedno w dzielniku. Łuk łączy zera z jednej pary. Spróbuj skreślić więcej zer, niż ma dzielnik.'
+height: 440
+params: { tryb: iloraz, para: '2400:60', skresl: 0 }
+controls:
+  - id: para
+    label: Dzielenie
+    type: choice
+    value: '2400:60'
+    options:
+      - { value: '2400:60', label: '2400 : 60' }
+      - { value: '35000:700', label: '35 000 : 700' }
+      - { value: '3600:90', label: '3600 : 90' }
+  - { id: skresl, label: Skreślone zera, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Banknoty po 60 zł
+    text: 'Ile banknotów po 60 zł mieści się w 2400 zł? Zera na końcu obu liczb są w niebieskich ramkach.'
+    state: { para: '2400:60', skresl: 0 }
+  - title: Para zer
+    text: 'Skreślamy po jednym zerze w obu liczbach: $240 : 6$. Obie kwoty są 10 razy mniejsze, więc odpowiedź się nie zmienia: $40$.'
+    state: { para: '2400:60', skresl: 1 }
+  - title: Dwie pary
+    text: '$35\ 000 : 700$ – dzielnik ma dwa zera, więc skreślamy dwie pary: $350 : 7 = 50$.'
+    state: { para: '35000:700', skresl: 2 }
+  - title: Dzielnik ma jedno zero
+    text: '$3600 : 90$ – skreślamy jedną parę: $360 : 9 = 40$.'
+    state: { para: '3600:90', skresl: 1 }
+  - title: Zera bez pary
+    text: 'Skreślmy jeszcze jedno zero w 3600: wychodzi $36 : 9 = 4$, a nie 40. Drugie zero w 3600 nie ma pary w dzielniku – nie wolno go skreślić.'
+    state: { para: '3600:90', skresl: 2 }
+parts:
+  - id: dzielna
+    name: Dzielna
+    text: 'Liczba, którą dzielimy. Jej zera na końcu są w ramkach.'
+  - id: dzielnik
+    name: Dzielnik
+    text: 'Przez nią dzielimy. Ile ma zer na końcu – tyle par zer wolno skreślić.'
+  - id: pary
+    name: Pary zer
+    text: 'Każdy łuk łączy zero dzielnej z zerem dzielnika. Skreślenie pary to podzielenie obu liczb przez 10.'
+  - id: zapis
+    name: Zapis
+    text: 'Dzielenie przed skreśleniem i po nim – iloraz zostaje ten sam.'
+```
 
 Skreślamy **tę samą liczbę zer** w dzielnej i w dzielniku:
 
