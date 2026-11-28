@@ -16,6 +16,59 @@ Nina robi z mamą zakupy z jednym banknotem **100 zł** w kieszeni. Do koszyka t
 
 Zanim podejdą do kasy, chcą szybko sprawdzić, czy wystarczy pieniędzy. Nikt w sklepie nie liczy tego w słupku! Zamiast tego **szacujemy** wynik w głowie – zamieniamy dokładne ceny na wygodne, okrągłe liczby.
 
+```scene
+model: matematyka/szacowanie-kwot
+title: Rachunek Niny – szacowanie przed kasą
+caption: Kliknij „Dodaj kwotę” – każda cena przyciąga się do okrągłej liczby, a pasek oszacowania rośnie. Przerywana linia to 100 zł w kieszeni.
+height: 450
+params: { zestaw: nina, kierunek: gora, dokladnie: false, ile: 4 }
+controls:
+  - id: kierunek
+    label: Zaokrąglaj
+    type: choice
+    value: gora
+    options: [{ value: gora, label: w górę }, { value: najblizej, label: do najbliższej }, { value: dol, label: w dół }]
+  - { id: dokladnie, label: Pokaż sumę dokładną, type: toggle, value: false }
+steps:
+  - title: Cztery ceny i 100 zł
+    text: 'W koszyku są cztery produkty: 38 zł, 29 zł, 17 zł i 8 zł. Przerywana linia pokazuje **100 zł** w kieszeni.'
+    state: { kierunek: gora, dokladnie: false, ile: 0 }
+  - title: Pierwsza cena w górę
+    text: 'Zaokrąglamy **w górę** do pełnej dziesiątki: $38 \to 40$. Na pasku oszacowania pojawia się odcinek 40.'
+    state: { kierunek: gora, dokladnie: false, ile: 1 }
+  - title: Wszystkie ceny w górę
+    text: '$29 \to 30$, $17 \to 20$, $8 \to 10$. Oszacowanie: $40 + 30 + 20 + 10 = 100$ zł.'
+    state: { kierunek: gora, dokladnie: false, ile: 4 }
+  - title: Pewny wniosek
+    text: 'Każda prawdziwa cena jest mniejsza od swojej okrągłej liczby. Skoro nawet zawyżona suma mieści się w 100 zł, pieniędzy wystarczy **na pewno**.'
+    state: { kierunek: gora, dokladnie: false, ile: 4 }
+  - title: Sprawdzamy dokładnie
+    text: 'Suma dokładna to **92 zł**. Jej pasek jest krótszy od paska oszacowania – tak musiało być.'
+    state: { kierunek: gora, dokladnie: true, ile: 4 }
+  - title: A gdyby w dół?
+    text: 'W dół: $30 + 20 + 10 + 0 = 60$ zł. Zaniżona suma się mieści, ale prawdziwe ceny są wyższe – to nic nie mówi. Przy budżecie zaokrąglamy w górę.'
+    state: { kierunek: dol, dokladnie: false, ile: 4 }
+parts:
+  - id: kwoty
+    name: Ceny
+    text: 'Prawdziwa cena i strzałka do okrągłej liczby, do której się przyciąga.'
+  - id: szacunek
+    name: Pasek oszacowania
+    text: 'Odcinki o długościach zaokrąglonych cen, ułożone jeden za drugim. Koniec paska to suma oszacowana (≈).'
+  - id: dokladna
+    name: Pasek sumy dokładnej
+    text: 'Te same ceny bez zaokrąglania. Odkryj go, gdy oszacowanie nie wystarczy.'
+  - id: granica
+    name: Granica
+    text: 'Ile mamy pieniędzy. Pasek, który kończy się przed linią, mieści się w budżecie.'
+  - id: werdykt
+    name: Wniosek
+    text: 'Czy samo oszacowanie daje pewność? Czasem tak, czasem trzeba policzyć dokładnie.'
+  - id: przyciski
+    name: Przyciski
+    text: 'Dodaj kolejną kwotę, odkryj sumę dokładną albo zacznij od nowa.'
+```
+
 ```steps
 title: Jak oszacować rachunek Niny w 3 sekundy?
 steps:
@@ -48,6 +101,71 @@ $$398 + 512 \approx 400 + 500 = 900$$
 Wynik musi leżeć bardzo blisko **900**! Liczba 9100 jest dziesięć razy za duża – oczywisty błąd (dokładny wynik to **910**).
 
 ## W górę czy w dół? Myśl rozsądnie!
+
+```scene
+model: matematyka/szacowanie-kwot
+title: W górę czy w dół? Myśl rozsądnie
+caption: Wybierz sytuację i kierunek zaokrąglania. Wniosek pod paskami mówi, czy samo oszacowanie daje pewność.
+height: 450
+params: { zestaw: maja, kierunek: gora, dokladnie: false, ile: 3 }
+controls:
+  - id: zestaw
+    label: Sytuacja
+    type: choice
+    value: maja
+    options:
+      - { value: maja, label: 'prezent za 200 zł' }
+      - { value: zakupy50, label: 'zakupy za 50 zł' }
+      - { value: kiermasz, label: 'cel 1000 zł' }
+      - { value: kino, label: 'kino na 90 miejsc' }
+  - id: kierunek
+    label: Zaokrąglaj
+    type: choice
+    value: gora
+    options: [{ value: gora, label: w górę }, { value: najblizej, label: do najbliższej }, { value: dol, label: w dół }]
+  - { id: dokladnie, label: Pokaż sumę dokładną, type: toggle, value: false }
+steps:
+  - title: Budżet – w górę
+    text: 'Maja ma 200 zł. Ceny w górę: $80 + 60 + 50 = 190$ zł. Nawet zawyżona suma mieści się w budżecie – wystarczy **na pewno**.'
+    state: { zestaw: maja, kierunek: gora, dokladnie: false, ile: 3 }
+  - title: Cel – w dół
+    text: 'Klasa chce zebrać **co najmniej** 1000 zł. Teraz zaokrąglamy **w dół**: $300 + 400 + 300 = 1000$. Nawet zaniżona suma dochodzi do celu – cel osiągnięty na pewno.'
+    state: { zestaw: kiermasz, kierunek: dol, dokladnie: false, ile: 3 }
+  - title: Zła strona nic nie daje
+    text: 'W górę wyszłoby $400 + 500 + 400 = 1300$. Prawdziwa suma jest mniejsza od zawyżonej, więc z tego nie wiadomo, czy doszła do 1000.'
+    state: { zestaw: kiermasz, kierunek: gora, dokladnie: false, ile: 3 }
+  - title: Blisko granicy
+    text: 'Masz 50 zł, a ceny to 14, 16 i 18 zł. W górę: $20 + 20 + 20 = 60$ zł – więcej niż 50. Oszacowanie **nie rozstrzyga**.'
+    state: { zestaw: zakupy50, kierunek: gora, dokladnie: false, ile: 3 }
+  - title: Liczymy dokładnie
+    text: '$14 + 16 + 18 = 48$ zł. Wystarczy – zostaną 2 zł. Bez dokładnego rachunku nie dałoby się tego stwierdzić.'
+    state: { zestaw: zakupy50, kierunek: gora, dokladnie: true, ile: 3 }
+  - title: Sala kinowa
+    text: 'Sala ma 90 miejsc. Do najbliższej dziesiątki: $30 + 30 + 30 + 0 = 90$ – tuż przy granicy. Nie zgaduj!'
+    state: { zestaw: kino, kierunek: najblizej, dokladnie: false, ile: 4 }
+  - title: Jednego miejsca brakuje
+    text: 'Dokładnie: $28 + 31 + 29 + 3 = 91$ osób. W sali jest 90 miejsc – dla jednej osoby zabraknie miejsca.'
+    state: { zestaw: kino, kierunek: najblizej, dokladnie: true, ile: 4 }
+parts:
+  - id: kwoty
+    name: Kwoty
+    text: 'Prawdziwe liczby i okrągłe liczby, do których się przyciągają.'
+  - id: szacunek
+    name: Pasek oszacowania
+    text: 'Suma zaokrąglonych liczb. Zaokrąglając w górę, dostajemy sumę zawyżoną, w dół – zaniżoną.'
+  - id: dokladna
+    name: Pasek sumy dokładnej
+    text: 'Prawdziwa suma. Odkryj ją, gdy oszacowanie nie rozstrzyga.'
+  - id: granica
+    name: Granica
+    text: 'Budżet, liczba miejsc albo cel do osiągnięcia.'
+  - id: werdykt
+    name: Wniosek
+    text: 'Pewność daje zawyżona suma, która mieści się w budżecie, albo zaniżona suma, która dochodzi do celu. Blisko granicy – licz dokładnie.'
+  - id: przyciski
+    name: Przyciski
+    text: 'Dodaj kolejną kwotę, odkryj sumę dokładną albo zacznij od nowa.'
+```
 
 Przy zwykłym sprawdzeniu sensu wyniku zaokrąglamy liczby według znanych zasad (0–4 w dół, 5–9 w górę). Ale w praktycznych decyzjach czasem mądrzej zaokrąglić **wszystkie liczby w jedną stronę**:
 
@@ -146,13 +264,13 @@ questions:
     explanation: 'Szacujemy do tysięcy: 8000 − 4000 = 4000. Liczba 5145 jest aż o ponad tysiąc za duża!'
   - question: 'Masz 50 zł i chcesz kupić trzy rzeczy za 14 zł, 16 zł i 18 zł. Jak najbezpieczniej oszacować, czy pieniędzy wystarczy?'
     options:
-      - text: 'Zaokrąglić w górę: 15 + 20 + 20 = 55 zł – wychodzi powyżej 50 zł, więc trzeba policzyć dokładnie.'
+      - text: 'Zaokrąglić w górę: 20 + 20 + 20 = 60 zł – wychodzi powyżej 50 zł, więc trzeba policzyć dokładnie.'
         correct: true
       - text: 'Zaokrąglić w dół: 10 + 10 + 10 = 30 zł – na pewno wystarczy!'
         feedback: 'Zaokrąglanie cen w dół może Cię oszukać – prawdziwa cena jest wyższa niż oszacowana!'
       - text: 'Dodać tylko dwie najdroższe rzeczy.'
       - text: 'Zignorować końcówki i pomnożyć 10 · 3.'
-    explanation: 'Oszacowanie w górę (55 zł) przekroczyło 50 zł, więc sprawdzamy dokładnie: 14 + 16 + 18 = 48 zł – wystarczy, zostaną 2 zł!'
+    explanation: 'Oszacowanie w górę (60 zł) przekroczyło 50 zł, więc sprawdzamy dokładnie: 14 + 16 + 18 = 48 zł – wystarczy, zostaną 2 zł!'
   - question: 'Klasa ma uzbierać minimum 1000 zł na wycieczkę. Z trzech kiermaszów uzbierano: 342 zł, 418 zł i 325 zł. Które oszacowanie daje 100% pewności, że cel został osiągnięty?'
     options:
       - text: 'W dół: 300 + 400 + 300 = 1000 zł – skoro nawet zaniżone kwoty dają 1000 zł, cel jest na pewno przekroczony!'

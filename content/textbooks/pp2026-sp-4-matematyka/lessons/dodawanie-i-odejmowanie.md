@@ -20,6 +20,64 @@ W kolejce nikt nie wyciąga zeszytu w kratkę. Zamiast tego nasz mózg stosuje s
 
 Wyobraź sobie klocki dziesiątkowe. Masz 18 kostek (jeden słupek i 8 luźnych kostek) oraz 15 kostek (jeden słupek i 5 luźnych kostek). Do pełnego słupka przy 18 brakuje tylko 2 kostek – bierzemy je z piętnastki!
 
+```scene
+model: matematyka/skoki-na-osi
+title: Skoki po pustej osi – dopełnianie do dziesiątki
+caption: Kliknij „Następny skok”. Nad łukiem widać, o ile skaczesz, na osi – gdzie lądujesz, a pod osią rośnie zapis rachunku.
+height: 460
+params: { rachunek: '28+15', sposob: dopelnianie, porownaj: false, skok: 99 }
+controls:
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: '28+15'
+    options: [{ value: '28+15', label: '28 + 15' }, { value: '47+36', label: '47 + 36' }]
+  - id: sposob
+    label: Sposób
+    type: choice
+    value: dopelnianie
+    options: [{ value: dopelnianie, label: dopełnianie }, { value: kawalki, label: po kawałku }]
+  - { id: porownaj, label: Porównaj dwa sposoby, type: toggle, value: false }
+steps:
+  - title: Start w 28
+    text: 'Dodawanie to skoki **w prawo**. Stoimy w punkcie **28**. Do pełnej dziesiątki, czyli do **30**, brakuje tylko **2**.'
+    state: { rachunek: '28+15', sposob: dopelnianie, porownaj: false, skok: 0 }
+  - title: Mały skok do 30
+    text: 'Pierwszy skok: $28 + 2 = 30$. Z piętnastki zostało jeszcze $15 - 2 = 13$.'
+    state: { rachunek: '28+15', sposob: dopelnianie, porownaj: false, skok: 1 }
+  - title: Skok o resztę
+    text: 'Od okrągłej liczby skacze się łatwo: $30 + 13 = 43$. Dwa skoki, razem 15 – lądujemy w **43**.'
+    state: { rachunek: '28+15', sposob: dopelnianie, porownaj: false, skok: 2 }
+  - title: Inaczej – po kawałku
+    text: 'Ten sam rachunek można policzyć inaczej: najpierw dziesiątka ($28 + 10 = 38$), potem jedności ($38 + 5 = 43$).'
+    state: { rachunek: '28+15', sposob: kawalki, porownaj: false, skok: 2 }
+  - title: Dwa sposoby, jeden wynik
+    text: 'Dwie drogi, ten sam koniec: **43**. Wybierz sposób, który w danym przykładzie jest dla Ciebie łatwiejszy.'
+    state: { rachunek: '28+15', sposob: dopelnianie, porownaj: true, skok: 3 }
+  - title: Twoja kolej – 47 + 36
+    text: 'Policz $47 + 36$ po kawałku ($+30$, potem $+6$). Klikaj „Następny skok”, a potem włącz porównanie z dopełnianiem do 50.'
+    state: { rachunek: '47+36', sposob: kawalki, porownaj: false, skok: 0 }
+parts:
+  - id: wynik
+    name: Rachunek
+    text: 'Działanie, które liczymy. Znak zapytania zamienia się w wynik, gdy wykonamy wszystkie skoki.'
+  - id: os
+    name: Pusta oś
+    text: 'Oś bez podziałki – zaznaczamy na niej tylko liczby, na których lądujemy. Odległości są tylko w przybliżeniu.'
+  - id: skok
+    name: Skok
+    text: 'Łuk to jeden krok rachunku. Nad nim jest wartość skoku: **+** – w prawo (dodajemy), **−** – w lewo (odejmujemy).'
+  - id: ladowanie
+    name: Miejsce lądowania
+    text: 'Liczba, w której kończy się skok. Ostatnia – w kolorze akcentu – to wynik.'
+  - id: zapis
+    name: Zapis rachunku
+    text: 'Każdy skok to jedno łatwe działanie. Zapis rośnie razem ze skokami.'
+  - id: przyciski
+    name: Następny skok
+    text: 'Wykonaj kolejny skok albo zacznij od nowa.'
+```
+
 ```steps
 title: Jak w pamięci policzyć 28 + 15?
 steps:
@@ -48,6 +106,70 @@ text: 'W dodawaniu $28 + 15 = 43$ liczby 28 i 15 to **składniki**, a wynik 43 t
 ## Odejmowanie w pamięci – dwa niezawodne sposoby
 
 Wróćmy do Mai w piekarni. Chleb i bułki kosztują razem $18 + 15 = 33$ zł. Maja płaci banknotem 50 zł. Jak w pamięci obliczyć $50 - 33$ albo trudniejsze $83 - 27$?
+
+```scene
+model: matematyka/skoki-na-osi
+title: Odejmowanie w pamięci – dwie drogi na osi
+caption: 'Odejmowanie po kawałku to skoki w lewo. Metoda kasjerki to skoki w prawo: od odjemnika do odjemnej.'
+height: 460
+params: { rachunek: '83-27', sposob: kawalki, porownaj: false, skok: 99 }
+controls:
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: '83-27'
+    options: [{ value: '83-27', label: '83 − 27' }, { value: '50-33', label: '50 − 33' }, { value: '100-64', label: '100 − 64' }]
+  - id: sposob
+    label: Sposób
+    type: choice
+    value: kawalki
+    options: [{ value: kawalki, label: po kawałku }, { value: kasjerka, label: metoda kasjerki }]
+  - { id: porownaj, label: Porównaj dwa sposoby, type: toggle, value: false }
+steps:
+  - title: Start w 83
+    text: 'Odejmowanie to skoki **w lewo**. Zaczynamy w **83** i odejmujemy 27 po kawałku.'
+    state: { rachunek: '83-27', sposob: kawalki, porownaj: false, skok: 0 }
+  - title: Najpierw dziesiątki
+    text: 'Duży skok o 20 w lewo: $83 - 20 = 63$.'
+    state: { rachunek: '83-27', sposob: kawalki, porownaj: false, skok: 1 }
+  - title: Jedności w dwóch małych skokach
+    text: 'Zostało odjąć 7. Najpierw 3 – do pełnej dziesiątki: $63 - 3 = 60$. Potem jeszcze 4: $60 - 4 = 56$.'
+    state: { rachunek: '83-27', sposob: kawalki, porownaj: false, skok: 3 }
+  - title: Metoda kasjerki
+    text: 'Teraz inaczej: startujemy w **27** i skaczemy **w prawo**, aż dojdziemy do **83**. Pytamy: ile trzeba dodać?'
+    state: { rachunek: '83-27', sposob: kasjerka, porownaj: false, skok: 0 }
+  - title: Trzy wygodne skoki
+    text: 'Od 27 do 30 – **3**, od 30 do 80 – **50**, od 80 do 83 – **3**. Wynikiem jest suma skoków: $3 + 50 + 3 = 56$.'
+    state: { rachunek: '83-27', sposob: kasjerka, porownaj: false, skok: 3 }
+  - title: Ten sam wynik
+    text: 'Po kawałku lądujemy w **56**. Kasjerka mierzy drogę od 27 do 83 – też **56**. Odejmowanie to odległość między liczbami.'
+    state: { rachunek: '83-27', sposob: kawalki, drugi: kasjerka, porownaj: true, skok: 3 }
+  - title: Twoja kolej – 100 − 64
+    text: 'Policz $100 - 64$ metodą kasjerki: od 64 do 70, potem od 70 do 100. Klikaj „Następny skok”.'
+    state: { rachunek: '100-64', sposob: kasjerka, porownaj: false, skok: 0 }
+parts:
+  - id: wynik
+    name: Rachunek
+    text: 'Działanie, które liczymy. Wynik pojawia się, gdy wykonamy wszystkie skoki.'
+  - id: os
+    name: Pusta oś
+    text: 'Oś bez podziałki – zaznaczamy tylko liczby, na których lądujemy.'
+  - id: skok
+    name: Skok
+    text: 'Skok w lewo (**−**) odejmuje, skok w prawo (**+**) dodaje. W metodzie kasjerki wszystkie skoki są w prawo.'
+  - id: ladowanie
+    name: Miejsce lądowania
+    text: 'W odejmowaniu po kawałku wynikiem jest ostatnie miejsce lądowania. W metodzie kasjerki lądujemy w odjemnej.'
+  - id: razem
+    name: Suma skoków
+    text: 'W metodzie kasjerki wynik to długość całej drogi od odjemnika do odjemnej, czyli suma wszystkich skoków.'
+  - id: zapis
+    name: Zapis rachunku
+    text: 'Jedno łatwe działanie na każdy skok.'
+  - id: przyciski
+    name: Następny skok
+    text: 'Wykonaj kolejny skok albo zacznij od nowa.'
+```
 
 **Sposób 1: Odejmuj po kawałku (najpierw dziesiątki, potem jedności).**
 Aby policzyć $83 - 27$:
@@ -92,6 +214,70 @@ tolerance: 0.01
 ## Trik z liczbą „prawie okrągłą”
 
 Co zrobić, gdy musisz dodać **19**, **29** albo **98**? Te liczby są o włos od pełnej dziesiątki albo setki!
+
+```scene
+model: matematyka/skoki-na-osi
+title: Liczba prawie okrągła – skok za daleko i powrót
+caption: Skok o pełną dziesiątkę jest za daleki. Mały skok pod osią wraca w przeciwną stronę – to poprawka.
+height: 460
+params: { rachunek: '64+19', sposob: prawie, porownaj: false, skok: 99 }
+controls:
+  - id: rachunek
+    label: Rachunek
+    type: choice
+    value: '64+19'
+    options: [{ value: '64+19', label: '64 + 19' }, { value: '72-29', label: '72 − 29' }, { value: '345+99', label: '345 + 99' }, { value: '520-198', label: '520 − 198' }]
+  - id: sposob
+    label: Sposób
+    type: choice
+    value: prawie
+    options: [{ value: prawie, label: okrągła liczba i poprawka }, { value: kawalki, label: po kawałku }]
+  - { id: porownaj, label: Porównaj dwa sposoby, type: toggle, value: false }
+steps:
+  - title: 19 to prawie 20
+    text: 'Mamy policzyć $64 + 19$. Zamiast 19 dodamy okrągłe **20** – łatwiej.'
+    state: { rachunek: '64+19', sposob: prawie, porownaj: false, skok: 0 }
+  - title: Skok za daleko
+    text: '$64 + 20 = 84$. Ale mieliśmy dodać tylko 19 – wylądowaliśmy **o 1 za daleko**.'
+    state: { rachunek: '64+19', sposob: prawie, porownaj: false, skok: 1 }
+  - title: Mały skok z powrotem
+    text: 'Cofamy się o 1: $84 - 1 = 83$. Zatem $64 + 19 = 64 + 20 - 1 = 83$.'
+    state: { rachunek: '64+19', sposob: prawie, porownaj: false, skok: 2 }
+  - title: Odejmowanie 29
+    text: 'Teraz $72 - 29$. Skaczemy o okrągłe **30 w lewo**: $72 - 30 = 42$. Odjęliśmy o 1 za dużo, więc jesteśmy o 1 za daleko w lewo.'
+    state: { rachunek: '72-29', sposob: prawie, porownaj: false, skok: 1 }
+  - title: Dlaczego DODAJEMY 1?
+    text: 'Żeby wrócić, skaczemy **w prawo** – czyli dodajemy: $42 + 1 = 43$. Jak sprzedawca, który oddaje nadpłaconą złotówkę.'
+    state: { rachunek: '72-29', sposob: prawie, porownaj: false, skok: 2 }
+  - title: Po kawałku – dłużej
+    text: 'Po kawałku też wychodzi 43, ale skoków jest więcej: $72 - 20 - 2 - 7 = 43$.'
+    state: { rachunek: '72-29', sposob: prawie, drugi: kawalki, porownaj: true, skok: 3 }
+  - title: Z setkami tak samo
+    text: '$520 - 198$: odejmij okrągłe 200 i oddaj 2. $520 - 200 + 2 = 322$. Klikaj „Następny skok”.'
+    state: { rachunek: '520-198', sposob: prawie, porownaj: false, skok: 0 }
+parts:
+  - id: wynik
+    name: Rachunek
+    text: 'Działanie, które liczymy. Wynik pojawia się po ostatnim skoku.'
+  - id: skok
+    name: Skok o okrągłą liczbę
+    text: 'Zamiast 19 skaczemy o 20, zamiast 29 – o 30. Taki skok jest łatwy, ale trochę za daleki.'
+  - id: poprawka
+    name: Poprawka
+    text: 'Mały skok pod osią, w **przeciwną stronę** niż duży. Po dodaniu 20 zabieramy 1, po odjęciu 30 – oddajemy (dodajemy) 1.'
+  - id: ladowanie
+    name: Miejsce lądowania
+    text: 'Liczby, na których lądujemy. Ostatnia – w kolorze akcentu – to wynik.'
+  - id: os
+    name: Pusta oś
+    text: 'Oś bez podziałki – zaznaczamy tylko liczby, na których lądujemy.'
+  - id: zapis
+    name: Zapis rachunku
+    text: 'Jedno łatwe działanie na każdy skok – z notatką, co robi poprawka.'
+  - id: przyciski
+    name: Następny skok
+    text: 'Wykonaj kolejny skok albo zacznij od nowa.'
+```
 
 - **Dodawanie 19**: zamiast dodawać 19, dodaj **20**, a potem **odejmij 1** (bo dodano o 1 za dużo).
   $$64 + 19 = 64 + 20 - 1 = 84 - 1 = 83$$
