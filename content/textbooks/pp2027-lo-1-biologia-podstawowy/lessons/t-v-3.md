@@ -21,6 +21,80 @@ Co więcej, jeśli ktoś przeszedł w dzieciństwie ospę wietrzną, to ponowny 
 
 Zanim w ogóle uruchomi się skomplikowana produkcja przeciwciał, drobnoustroje chorobotwórcze (czyli **patogeny**) muszą pokonać **bariery nieswoiste**. Słowo *nieswoiste* oznacza tu bardzo prostą rzecz: działają one dokładnie tak samo przeciwko każdemu intruzowi, niezależnie od tego, czy jest to wirus grypy, bakteria z klamki czy zarodnik pleśni.
 
+```scene
+model: biologia/bariery-ochronne
+title: Mapa barier ochronnych
+caption: Schemat – proporcje narządów i rozmiary drobnoustrojów są umowne. Kolor bariery mówi, jak działa.
+height: 480
+start: steps
+params: { widok: mapa, dym: false, odtwarzaj: false }
+steps:
+  - title: Twierdza z murami i fosami
+    text: 'Różowe drobnoustroje próbują dostać się do organizmu różnymi drogami. Na każdej czeka **bariera nieswoista** – taka sama dla każdego intruza. Kolor mówi, jak działa: mechanicznie (niebieski), chemicznie (bursztynowy) albo biologicznie (zielony).'
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+  - title: Skóra
+    text: 'Zrogowaciały naskórek to fizyczna ściana. Pot i łój tworzą na niej kwaśny płaszcz (pH ok. 4,5–5,5), w którym wiele bakterii źle rośnie. Skóra jest więc barierą mechaniczną i chemiczną jednocześnie.'
+    focus: skora
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+  - title: Drogi oddechowe
+    text: 'Z każdym wdechem do nosa i tchawicy trafiają pył i mikroby. Przykleja je lepki **śluz**, a **kaszel i kichanie** wyrzucają jego nadmiar na zewnątrz. Co dzieje się z resztą śluzu? Zobacz z bliska.'
+    focus: sluz
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+  - title: 'Rzęski: ruchome schody'
+    text: 'Komórki nabłonka tchawicy mają **rzęski**, które biją falami i przesuwają śluz z uwięzionymi drobnoustrojami **ku gardłu**. Tam jest połykany albo odkrztuszany.'
+    state: { widok: tchawica, dym: false, odtwarzaj: true }
+  - title: Dym tytoniowy
+    text: 'Toksyny z dymu papierosowego (a także aerozol z e-papierosów) spowalniają i paraliżują rzęski. Śluz z bakteriami przestaje odpływać i zalega w dolnych drogach oddechowych.'
+    state: { widok: tchawica, dym: true, odtwarzaj: true }
+  - title: Łzy i ślina
+    text: 'Spłukują powierzchnię oka i jamy ustnej, a zawarty w nich enzym **lizozym** rozkłada ściany komórkowe wielu bakterii (przerywane kółko to zniszczona bakteria). To bariera chemiczna.'
+    focus: lizozym
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+  - title: Sok żołądkowy
+    text: 'Pokarm i połknięty śluz z dróg oddechowych trafiają do żołądka. Kwas solny o pH ok. 1,5–2 niszczy zdecydowaną większość bakterii.'
+    focus: zoladek
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+  - title: Mikrobiota
+    text: 'Jelita, skórę i błony śluzowe zasiedlają miliardy niegroźnych bakterii (zielone). Zajmują miejsce i zużywają pokarm, więc patogen nie ma gdzie się namnażać. To bariera biologiczna.'
+    focus: mikrobiota
+    state: { widok: mapa, dym: false, odtwarzaj: false }
+parts:
+  - id: skora
+    name: Skóra
+    text: 'Wielowarstwowy, zrogowaciały naskórek jest ścianą dla większości drobnoustrojów. Pot i łój tworzą kwaśny płaszcz lipidowy o pH ok. 4,5–5,5.'
+  - id: sluz
+    name: Śluz dróg oddechowych
+    text: Lepka wydzielina błon śluzowych wyłapuje pyłki i mikroby z wdychanego powietrza.
+  - id: rzeski
+    name: Nabłonek migawkowy
+    text: Komórki wyściełające tchawicę i oskrzela mają rzęski, które rytmicznie wymiatają śluz ku gardłu. Bursztynowe komórki bez rzęsek wytwarzają śluz.
+  - id: dym
+    name: Dym tytoniowy
+    text: Substancje toksyczne z dymu papierosowego i aerozolu e-papierosów spowalniają i paraliżują rzęski. Zanieczyszczony śluz zalega w dolnych drogach oddechowych.
+  - id: kaszel
+    name: Kaszel i kichanie
+    text: 'Odruchy obronne: nagły, silny strumień powietrza wyrzuca z dróg oddechowych drażniące cząstki, nadmiar śluzu i uwięzione w nim patogeny.'
+  - id: lizozym
+    name: Łzy i ślina
+    text: 'Spłukują oko i jamę ustną. Zawierają **lizozym** – enzym, który rozkłada ściany komórkowe wielu bakterii.'
+  - id: zoladek
+    name: Sok żołądkowy
+    text: 'Zawiera kwas solny (HCl) o pH ok. 1,5–2,0. Niszczy większość bakterii połkniętych z pokarmem i ze śluzem.'
+  - id: mikrobiota
+    name: Mikrobiota jelit
+    text: Pożyteczne bakterie zajmują miejsce i zużywają pokarm, a część z nich wydziela substancje hamujące wzrost intruzów.
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: mapa
+    options:
+      - { value: mapa, label: mapa barier }
+      - { value: tchawica, label: tchawica z bliska }
+  - { id: dym, label: Dym tytoniowy, type: toggle, value: false }
+  - { id: odtwarzaj, label: Odtwarzaj ruch, type: toggle, value: false }
+```
+
 | rodzaj bariery | element organizmu | jak zatrzymuje lub niszczy patogeny |
 |---|---|---|
 | mechaniczna i chemiczna | **skóra** z kwaśnym płaszczem lipidowym | wielowarstwowy, zrogowaciały naskórek jest fizyczną ścianą dla większości drobnoustrojów; pot i łój tworzą warstwę o kwaśnym odczynie ($\text{pH}$ ok. $4{,}5\text{–}5{,}5$), niekorzystnym dla wielu bakterii |
@@ -101,6 +175,75 @@ text: '**Szczepionka** zawiera bezpieczny antygen (lub przepis na niego) i pobud
 ## Odpowiedź pierwotna a wtórna: na czym polega pamięć immunologiczna?
 
 Dlaczego za pierwszym razem z nowym wirusem leżysz w łóżku z gorączką przez tydzień, a przy kolejnym spotkaniu z tym samym wariantem patogenu możesz w ogóle nie zauważyć zakażenia? Wszystko zależy od tempa i skali produkcji przeciwciał.
+
+```scene
+model: biologia/odpowiedz-immunologiczna
+title: Przeciwciała dzień po dniu
+caption: Liczby są umowne – to typowy przebieg dla jednego patogenu. Wykres rysuje się tylko do wybranego dnia, więc najpierw przewiduj, a potem przesuń suwak.
+height: 480
+start: steps
+params: { scenariusz: zakazenie, kontakt: 40, dzien: 0, odtwarzaj: false }
+steps:
+  - title: 'Dzień 0: patogen pokonał bariery'
+    text: 'U góry podgląd krwi, niżej dwa wykresy na wspólnej osi dni. Patogen (różowy) się namnaża, a **przeciwciał jeszcze nie ma** – układ odpornościowy dopiero szuka limfocytów pasujących do tego antygenu.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 2, odtwarzaj: false }
+  - title: Choroba
+    text: 'Patogenu jest już tyle, że przekroczył **próg objawów** – pojawia się gorączka. Pasujące limfocyty intensywnie się dzielą, ale pierwsze przeciwciała (zielone Y) dopiero się pojawiają.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 7, odtwarzaj: false }
+  - title: Przeciwciała wygrywają
+    text: 'Od mniej więcej 7. dnia przeciwciał przybywa, a patogenu ubywa. Około 10. dnia jest go już mniej niż próg objawów – gorączka ustępuje – a w dniu 14 nie ma go wcale. To była **odpowiedź pierwotna**: skuteczna, ale powolna.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 14, odtwarzaj: false }
+  - title: Zostają komórki pamięci
+    text: 'Komórki, które wytwarzały przeciwciała, w większości giną, więc przeciwciał ubywa. We krwi zostają jednak **komórki pamięci** (niebieskie) – długowieczne limfocyty, które „znają” ten antygen.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 38, odtwarzaj: false }
+    focus: pamiec
+  - title: 'Dzień 40: ten sam patogen wraca'
+    text: 'Komórki pamięci rozpoznają go od razu. Już po dwóch dniach przeciwciał jest więcej niż w szczycie pierwszej odpowiedzi, a po tygodniu – około cztery razy więcej. Patogen ginie daleko pod progiem objawów. To **odpowiedź wtórna**.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 47, odtwarzaj: false }
+  - title: 'Szczepionka: nauka bez choroby'
+    text: 'Tu w dniu 0 zamiast patogenu podano szczepionkę – antygen, który się nie namnaża (fioletowe „atrapy”). Odpowiedź pierwotna przebiegła bez choroby i zostawiła komórki pamięci. Prawdziwy patogen w dniu 40 trafia więc od razu na odpowiedź wtórną.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 47, odtwarzaj: false }
+  - title: 'Surowica: gotowe przeciwciała'
+    text: 'Fioletowe przeciwciała podano w zastrzyku. Działają od razu, ale organizm ich nie wytwarza: po kilku tygodniach się rozkładają, a komórek pamięci **brak**. Kontakt z patogenem w dniu 40 kończy się więc chorobą – jak przy pierwszym zakażeniu.'
+    state: { scenariusz: surowica, kontakt: 40, dzien: 52, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Zmieniaj **dzień kontaktu z patogenem** i włączaj **Odtwarzaj**. Do którego dnia po zastrzyku chroni surowica? Od którego dnia po szczepieniu patogen nie wywołuje już objawów?'
+    state: { scenariusz: surowica, kontakt: 5, dzien: 0, odtwarzaj: false }
+parts:
+  - id: krew
+    name: Podgląd krwi
+    text: Umowne powiększenie kropli krwi. Liczba narysowanych patogenów, przeciwciał i komórek pamięci odpowiada temu, co w danym dniu pokazują wykresy.
+  - id: patogen
+    name: Patogen
+    text: 'Różowe kulki z wypustkami. Wypustki to **antygeny** – po nich układ odpornościowy rozpoznaje intruza. Wykres pokazuje, ile patogenu jest w organizmie.'
+  - id: prog
+    name: Próg objawów
+    text: Dopóki patogenu jest mniej, zakażenie przebiega bez objawów. Powyżej progu pojawiają się gorączka i złe samopoczucie.
+  - id: przeciwciala
+    name: Przeciwciała
+    text: 'Białka w kształcie litery Y wytwarzane przez limfocyty B. Zielone organizm wytworzył sam (odporność czynna), fioletowe dostał gotowe w surowicy (odporność bierna).'
+  - id: pamiec
+    name: Komórki pamięci
+    text: Długowieczne limfocyty, które zostają po pierwszym kontakcie z antygenem. Dzięki nim odpowiedź wtórna rusza w ciągu godzin, a nie dni.
+  - id: preparat
+    name: Szczepionka albo surowica
+    text: 'Fioletowy romb na osi to zastrzyk w dniu 0. Szczepionka zawiera bezpieczny antygen (przerywane „atrapy” patogenu w podglądzie krwi), surowica – gotowe przeciwciała.'
+  - id: kontakt
+    name: Kontakt z patogenem
+    text: Różowy trójkąt wskazuje dzień, w którym patogen wnika do organizmu. Dzień ustawiasz suwakiem.
+controls:
+  - id: scenariusz
+    label: W dniu 0
+    type: choice
+    value: zakazenie
+    options:
+      - { value: zakazenie, label: zakażenie }
+      - { value: szczepionka, label: szczepionka }
+      - { value: surowica, label: surowica }
+  - { id: kontakt, label: Kontakt z patogenem w dniu, type: slider, min: 1, max: 50, step: 1, value: 40 }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 60, step: 0.5, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
 
 ```steps
 title: Pierwszy i drugi kontakt z tym samym patogenem

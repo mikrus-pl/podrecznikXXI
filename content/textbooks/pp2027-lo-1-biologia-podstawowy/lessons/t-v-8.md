@@ -24,6 +24,72 @@ W pierwszej sytuacji włącza syreny i zraszacze za każdym razem, gdy przez okn
 - **pokarmowe**: orzeszki ziemne, orzechy drzewne, białka mleka krowiego, jaja, ryby, soja, gluten,
 - **kontaktowe i wstrzykiwane**: nikiel w biżuterii, lateks, niektóre leki oraz jad owadów błonkoskrzydłych (pszczół, os, szerszeni).
 
+```scene
+model: biologia/alergia-i-autoagresja
+title: 'Ten sam alarm, inny cel: patogen i pyłek'
+caption: Schemat – rozmiary i liczby cząsteczek są umowne, kolejność zdarzeń jest prawdziwa.
+height: 480
+start: steps
+params: { widok: komorki, cel: patogen, etap: 0, odtwarzaj: false }
+steps:
+  - title: Słuszny alarm
+    text: 'Do tkanki wniknął patogen (różowy). To prawdziwe zagrożenie – właśnie na to układ odpornościowy ma reagować.'
+    state: { cel: patogen, etap: 0, odtwarzaj: false }
+  - title: Rozpoznanie i atak
+    text: 'Limfocyt B rozpoznał antygen i wytworzył **przeciwciała**. Oblepiają one patogen i oznaczają go do zniszczenia.'
+    state: { cel: patogen, etap: 2, odtwarzaj: false }
+  - title: Zagrożenie usunięte
+    text: 'Patogen jest zniszczony, a własne komórki pozostały nietknięte. Tak działa sprawna odporność.'
+    state: { cel: patogen, etap: 3, odtwarzaj: false }
+  - title: 'Fałszywy alarm: pyłek'
+    text: 'Teraz do organizmu trafia pyłek brzozy. Dla większości ludzi jest zupełnie nieszkodliwy.'
+    state: { cel: alergen, etap: 0, odtwarzaj: false }
+  - title: 'Pierwszy kontakt: jeszcze bez objawów'
+    text: 'U osoby ze skłonnością do alergii układ odpornościowy uznaje białko pyłku za wroga. Limfocyt B wytwarza przeciwciała **IgE**, które osiadają na **komórce tucznej**. Na razie nic nie czuć.'
+    state: { cel: alergen, etap: 1, odtwarzaj: false }
+  - title: Kolejny kontakt
+    text: 'Przy następnym spotkaniu pyłek łączy się z przeciwciałami IgE, które czekają na powierzchni komórki tucznej.'
+    state: { cel: alergen, etap: 2, odtwarzaj: false }
+  - title: Histamina
+    text: 'Komórka tuczna natychmiast uwalnia **histaminę**. Rozszerza ona naczynia krwionośne, nasila wydzielanie śluzu i kurczy mięśnie oskrzeli – stąd katar, łzawienie, pokrzywka, a czasem duszność. Wróg był zmyślony, objawy są prawdziwe.'
+    state: { cel: alergen, etap: 3, odtwarzaj: false }
+  - title: Porównaj obie historie
+    text: 'Przełączaj **cel** i przesuwaj **etap** (albo włącz **Odtwarzaj**). Co w obu historiach jest takie samo, a co inne?'
+    state: { cel: alergen, etap: 0, odtwarzaj: false }
+parts:
+  - id: limfocyt
+    name: Limfocyt B
+    text: Krwinka biała, która rozpoznaje antygen i wytwarza pasujące do niego przeciwciała.
+  - id: przeciwciala
+    name: Przeciwciała
+    text: 'Białka w kształcie litery Y. W alergii powstaje ich szczególna klasa – **IgE** – która przyczepia się do komórek tucznych.'
+  - id: patogen
+    name: Patogen
+    text: Prawdziwy intruz – wirus albo bakteria. Przeciwciała unieszkodliwiają go i oznaczają do zniszczenia.
+  - id: alergen
+    name: Alergen
+    text: 'Ziarno pyłku: substancja z otoczenia, dla większości ludzi nieszkodliwa. U osoby z alergią uruchamia fałszywy alarm.'
+  - id: tuczna
+    name: Komórka tuczna
+    text: Komórka pełna ziarnistości z histaminą. Na jej powierzchni czekają przeciwciała IgE.
+  - id: histamina
+    name: Histamina
+    text: 'Substancja zapalna uwalniana przez komórki tuczne. Rozszerza naczynia krwionośne, zwiększa wydzielanie śluzu i kurczy mięśnie gładkie oskrzeli.'
+  - id: tkanka
+    name: Własne komórki
+    text: Komórki tkanki, w której toczy się reakcja. Po prawidłowej obronie zostają całe; w alergii drażni je histamina (różowa obwódka).
+controls:
+  - id: cel
+    label: Cel
+    type: choice
+    value: patogen
+    options:
+      - { value: patogen, label: patogen }
+      - { value: alergen, label: alergen (pyłek) }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 Jak przebiega ten fałszywy alarm? Przy pierwszym kontakcie z alergenem układ odpornościowy osoby predysponowanej popełnia błąd: uznaje nieszkodliwe białko za groźnego wroga i wytwarza przeciwciała klasy **IgE**, które przyczepiają się do specjalnych komórek zwanych komórkami tucznymi. Podczas kolejnego spotkania alergen łączy się z tymi przeciwciałami, a komórki tuczne natychmiast uwalniają substancje zapalne – przede wszystkim **histaminę**.
 
 Histamina rozszerza naczynia krwionośne, zwiększa wydzielanie śluzu i kurczy mięśnie gładkie oskrzeli. W efekcie pojawiają się objawy: katar sienny, kichanie, łzawienie i swędzenie oczu, pokrzywka na skórze, bóle brzucha, a w cięższych przypadkach świszczący oddech i duszność.
@@ -54,6 +120,76 @@ text: 'Część osób uczulonych na pyłek brzozy odczuwa wiosną lekkie swędze
 ```
 
 ## Choroby autoimmunologiczne: gdy obrona atakuje własne tkanki
+
+```scene
+model: biologia/alergia-i-autoagresja
+title: Gdy celem stają się własne komórki
+caption: Schemat – rozmiary i liczby cząsteczek są umowne. Na sylwetce zaznaczono tkanki atakowane w czterech chorobach z tej lekcji.
+height: 480
+start: steps
+params: { widok: komorki, cel: wlasne, etap: 0, odtwarzaj: false, tkanka: własne komórki }
+steps:
+  - title: Zdrowa tkanka
+    text: 'Nie ma tu patogenu ani alergenu – tylko zdrowe komórki. Limfocyty je mijają: to **tolerancja immunologiczna**. Limfocyty, które reagowałyby na własne białka, są zwykle usuwane albo wyciszane, zanim dojrzeją.'
+    state: { widok: komorki, etap: 0, odtwarzaj: false }
+  - title: Błąd rozpoznania
+    text: 'W chorobie autoimmunologicznej ta kontrola zawodzi. Limfocyt uznaje białko własnych komórek za obce i wytwarza przeciwciała – **autoprzeciwciała**.'
+    state: { widok: komorki, etap: 1, odtwarzaj: false }
+  - title: Atak na swoich
+    text: 'Autoprzeciwciała i limfocyty T kierują się na własne komórki. Odpowiedź jest taka sama jak wobec patogenu – tylko cel jest błędny.'
+    state: { widok: komorki, etap: 2, odtwarzaj: false }
+  - title: Skutek
+    text: 'Zaatakowane komórki są uszkadzane, a w tkance utrzymuje się stan zapalny. To, **która tkanka** jest celem, decyduje o tym, jaka to choroba.'
+    state: { widok: komorki, etap: 3, odtwarzaj: false }
+  - title: Łuszczyca
+    text: 'Celem jest skóra. Przewlekły stan zapalny przyspiesza odnowę naskórka – powstają zaczerwienione ogniska pokryte srebrzystą łuską, często na łokciach, kolanach i skórze głowy.'
+    focus: luszczyca
+    state: { widok: cialo, odtwarzaj: false }
+  - title: Choroba Hashimoto
+    text: 'Celem są komórki tarczycy. Gruczoł jest stopniowo niszczony i wytwarza za mało hormonów – stąd zmęczenie, senność i uczucie zimna.'
+    focus: hashimoto
+    state: { widok: cialo, odtwarzaj: false }
+  - title: Cukrzyca typu 1A
+    text: 'Celem są komórki beta trzustki, które wytwarzają insulinę. Bez insuliny glukoza nie wnika z krwi do komórek, dlatego trzeba ją podawać z zewnątrz.'
+    focus: cukrzyca
+    state: { widok: cialo, odtwarzaj: false }
+  - title: RZS
+    text: 'W reumatoidalnym zapaleniu stawów celem jest błona maziowa wyściełająca stawy – najczęściej drobne stawy dłoni i stóp. Żadną z tych czterech chorób **nie można się zarazić**.'
+    focus: rzs
+    state: { widok: cialo, odtwarzaj: false }
+parts:
+  - id: limfocyt
+    name: Limfocyty B i T
+    text: 'Krwinki białe odpowiedzi swoistej. Limfocyt B wytwarza przeciwciała, limfocyty T potrafią niszczyć komórki bezpośrednio. Zdrowe limfocyty nie reagują na własne tkanki.'
+  - id: przeciwciala
+    name: Autoprzeciwciała
+    text: Przeciwciała skierowane przeciwko białkom własnego organizmu. Zbudowane są tak samo jak te, które zwalczają patogeny.
+  - id: tkanka
+    name: Własne komórki
+    text: Zdrowe komórki, które stały się celem. Różowa obwódka oznacza atak, przerywana – uszkodzenie.
+  - id: luszczyca
+    name: Łuszczyca
+    text: 'Przewlekła, **niezakaźna** choroba zapalna skóry (czasem także stawów) z okresami zaostrzeń i wyciszenia. Leczenie: leki miejscowe, fototerapia, leki ogólne i biologiczne.'
+  - id: hashimoto
+    name: Choroba Hashimoto
+    text: 'Stopniowe niszczenie tarczycy prowadzi do jej niedoczynności. Leczenie: regularne przyjmowanie hormonu tarczycy (lewotyroksyny) i okresowe badania krwi.'
+  - id: cukrzyca
+    name: Cukrzyca typu 1A
+    text: 'Zniszczenie komórek beta wysp trzustkowych. Choroba nie bierze się ze „zjedzenia za dużej ilości słodyczy”. Leczenie: insulina podawana penem albo pompą i stała kontrola glikemii.'
+  - id: rzs
+    name: Reumatoidalne zapalenie stawów
+    text: 'Ból, obrzęk i sztywność poranna stawów, przewlekłe zmęczenie. Wcześnie wdrożone leki modyfikujące przebieg choroby i fizjoterapia pozwalają zachować sprawność.'
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: komorki
+    options:
+      - { value: komorki, label: tkanka z bliska }
+      - { value: cialo, label: cztery choroby }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
 
 Zdrowy układ odpornościowy wykazuje **tolerancję immunologiczną** – podczas dojrzewania limfocytów w szpiku kostnym i grasicy komórki reagujące przeciwko własnym białkom organizmu są usuwane albo wyciszane. W **chorobach autoimmunologicznych** ten mechanizm kontroli zawodzi. Na skutek połączenia predyspozycji genetycznych i czynników środowiskowych (np. przebytych infekcji, przewlekłego stresu, palenia tytoniu) układ odpornościowy zaczyna wytwarzać przeciwciała (autoprzeciwciała) i limfocyty atakujące własne, zupełnie zdrowe tkanki.
 

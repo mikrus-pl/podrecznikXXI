@@ -21,6 +21,65 @@ Dokładnie na tym polega działanie **szczepionki**. To kontrolowany „trening 
 
 Aby wytworzyć pamięć immunologiczną, układ odpornościowy wcale nie musi mierzyć się z pełnoskalowym, groźnym patogenem. Wystarczy pokazać mu **bezpieczny „portret pamięciowy”** tego drobnoustroju – na przykład jego osłabioną lub zabitą postać, pojedyncze białko powierzchniowe albo krótkotrwałą instrukcję (mRNA) potrzebną do zbudowania jednego nieszkodliwego białka.
 
+```scene
+model: biologia/odpowiedz-immunologiczna
+title: 'Szczepionka: trening przed prawdziwym patogenem'
+caption: Liczby są umowne – to typowy przebieg dla jednego patogenu. Wykres rysuje się tylko do wybranego dnia.
+height: 480
+start: steps
+params: { scenariusz: szczepionka, kontakt: 40, dzien: 0, odtwarzaj: false }
+steps:
+  - title: 'Dzień 0: szczepionka'
+    text: 'Do organizmu trafia bezpieczny antygen – fioletowe „atrapy” patogenu, które się nie namnażają. Wykres patogenu jest pusty: **nie ma choroby**.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 3, odtwarzaj: false }
+  - title: Trening na sucho
+    text: 'Układ odpornościowy odpowiada tak jak na prawdziwego intruza: po ok. dwóch tygodniach we krwi krążą przeciwciała (zielone Y). To odpowiedź pierwotna – ale bez objawów zakażenia.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 16, odtwarzaj: false }
+  - title: Antygen znika, pamięć zostaje
+    text: 'Składniki szczepionki dawno się rozłożyły, przeciwciał ubywa. Na straży zostają **komórki pamięci** (niebieskie).'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 38, odtwarzaj: false }
+    focus: pamiec
+  - title: 'Dzień 40: prawdziwy patogen'
+    text: 'Komórki pamięci uruchamiają odpowiedź wtórną: w dwa dni przeciwciał jest więcej niż po samym szczepieniu. Patogen ginie daleko pod progiem objawów.'
+    state: { scenariusz: szczepionka, kontakt: 40, dzien: 47, odtwarzaj: false }
+  - title: A bez szczepionki?
+    text: 'Ten sam patogen u osoby nieszczepionej. Organizm też się uczy, ale zanim przeciwciał jest dość, patogen przekracza próg objawów – pamięć jest okupiona chorobą i ryzykiem powikłań.'
+    state: { scenariusz: zakazenie, kontakt: 40, dzien: 14, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Tu kontakt z patogenem następuje już 3 dni po szczepieniu. Włącz **Odtwarzaj** – czy szczepionka zdążyła zadziałać? Przesuwaj dzień kontaktu i znajdź pierwszy, przy którym patogen nie przekracza progu objawów.'
+    state: { scenariusz: szczepionka, kontakt: 3, dzien: 0, odtwarzaj: false }
+parts:
+  - id: preparat
+    name: Szczepionka
+    text: 'Fioletowy romb na osi to zastrzyk w dniu 0. W podglądzie krwi antygen ze szczepionki ma kształt patogenu, ale jest pusty w środku: nie namnaża się i nie wywołuje choroby.'
+  - id: przeciwciala
+    name: Przeciwciała
+    text: Białka w kształcie litery Y, które organizm wytwarza sam po rozpoznaniu antygenu – to odporność czynna.
+  - id: pamiec
+    name: Komórki pamięci
+    text: Długowieczne limfocyty, które zostają po szczepieniu. Dzięki nim odpowiedź na prawdziwy patogen rusza w ciągu godzin, a nie dni.
+  - id: kontakt
+    name: Kontakt z patogenem
+    text: Różowy trójkąt wskazuje dzień, w którym do organizmu wnika prawdziwy patogen. Dzień ustawiasz suwakiem.
+  - id: patogen
+    name: Patogen
+    text: Różowe kulki z wypustkami (antygenami). Wykres pokazuje, ile patogenu jest w organizmie.
+  - id: prog
+    name: Próg objawów
+    text: Dopóki patogenu jest mniej, zakażenie przebiega bez objawów. Powyżej progu pojawiają się gorączka i złe samopoczucie.
+controls:
+  - id: scenariusz
+    label: W dniu 0
+    type: choice
+    value: szczepionka
+    options:
+      - { value: szczepionka, label: szczepionka }
+      - { value: zakazenie, label: zakażenie bez szczepionki }
+  - { id: kontakt, label: Kontakt z patogenem w dniu, type: slider, min: 1, max: 50, step: 1, value: 40 }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 60, step: 0.5, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 Organizm rozpoznaje ten obcy antygen, uruchamia odpowiedź pierwotną i tworzy **przeciwciała** oraz długowieczne **komórki pamięci**. Jeśli miesiące lub lata później do organizmu wtargnie prawdziwy, groźny wirus albo bakteria, komórki pamięci uruchamiają błyskawiczną **odpowiedź wtórną** i neutralizują intruza, zanim rozwinie się ciężka choroba.
 
 | rodzaj szczepionki | co zawiera preparat | jak działa | przykłady |
@@ -58,6 +117,75 @@ Dlaczego to ma kluczowe znaczenie? W każdym społeczeństwie żyją osoby, któ
 - osoby z ciężkimi wrodzonymi niedoborami odporności lub rzadką, ciężką alergią na składnik preparatu.
 
 Dla tych osób odporność populacyjna jest jedyną skuteczną tarczą ochronną.
+
+```scene
+model: biologia/odpornosc-populacyjna
+title: Łańcuch zakażeń w grupie 120 osób
+caption: 'To jedna z wielu możliwych historii, wybrana tak, żeby próg było wyraźnie widać – w prawdziwej epidemii o tym, kto kogo spotka, decyduje przypadek i granica jest mniej ostra. Uproszczenia: każdy może spotkać każdego, a szczepionka chroni w 100%.'
+height: 480
+start: steps
+params: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+steps:
+  - title: 120 osób i jeden chory
+    text: 'Każdy pionek to jedna osoba. Szare są **podatne** na zakażenie. Pięć osób z bursztynową obwódką **nie może być zaszczepionych** (np. niemowlę albo osoba w trakcie chemioterapii). W przerywanym kółku stoi pierwszy chory na odrę.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+  - title: Jeden chory, piętnaście zakażeń
+    text: 'Gdy nikt wokół nie jest odporny, jeden chory na odrę zakaża średnio ok. 15 osób. Każda różowa linia to jedno zakażenie.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 1, prog: false, odtwarzaj: false }
+  - title: Epidemia
+    text: 'Każdy z zakażonych zakaża kolejnych. Po trzech krokach chorują wszyscy – także osoby, których nie można szczepić.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 14, prog: false, odtwarzaj: false }
+  - title: 85% zaszczepionych to wciąż za mało
+    text: 'Niebieskie pionki to osoby zaszczepione: nie chorują i nie podają wirusa dalej. Mimo to łańcuch znajduje nieodpornych – choruje 17 osób, w tym 4 z 5 tych, których nie można szczepić.'
+    state: { choroba: odra, zaszczepieni: 85, krok: 14, prog: false, odtwarzaj: false }
+  - title: '95%: łańcuch urywa się na starcie'
+    text: 'Wszystkie kontakty chorego (szare linie) trafiają na osoby zaszczepione. Nikt więcej nie choruje, choć pięć osób nadal nie jest zaszczepionych – **chroni je otoczenie**. Kreska na pasku to próg odporności populacyjnej dla odry.'
+    state: { choroba: odra, zaszczepieni: 95, krok: 14, prog: true, odtwarzaj: false }
+  - title: 'Grypa: mniej zakaźna'
+    text: 'Chory na grypę sezonową zakaża średnio ok. 2 osoby. Łańcuch rośnie wolniej i sam się urywa, zanim dotrze do wszystkich – ale bez szczepień i tak choruje większość grupy, w tym wszystkie osoby z bursztynową obwódką.'
+    state: { choroba: grypa, zaszczepieni: 0, krok: 14, prog: false, odtwarzaj: false }
+  - title: 'Grypa: próg jest niższy'
+    text: 'Przy tak małej zakaźności wystarczy, że zaszczepiona jest połowa osób: oba kontakty chorego trafiają na odpornych i łańcuch urywa się od razu.'
+    state: { choroba: grypa, zaszczepieni: 50, krok: 14, prog: true, odtwarzaj: false }
+  - title: 'Twoja kolej: błonica'
+    text: 'Chory na błonicę zakaża średnio ok. 5 osób. Zwiększaj odsetek zaszczepionych i za każdym razem włącz **Odtwarzaj**. Przy jakim odsetku łańcuch urywa się już po pierwszym kroku? Wynik sprawdzisz rachunkiem w zadaniu niżej, a potem przełącznikiem **Pokaż próg**.'
+    state: { choroba: blonica, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+parts:
+  - id: podatni
+    name: Osoby podatne
+    text: Nie były szczepione i nie chorowały. Jeśli zetkną się z chorym, zakażą się i podadzą zarazek dalej.
+  - id: zaszczepieni
+    name: Osoby zaszczepione
+    text: 'Mają komórki pamięci, więc nie chorują i nie podają zarazka dalej. Każda zaszczepiona osoba to ślepy zaułek łańcucha zakażeń. W modelu szczepionka chroni w 100% – w rzeczywistości nieco mniej.'
+  - id: bez-szczepienia
+    name: Osoby, których nie można szczepić
+    text: Niemowlęta za młode na daną szczepionkę, osoby w trakcie chemioterapii albo z ciężkimi niedoborami odporności. Chroni je tylko to, że zarazek do nich nie dociera.
+  - id: zakazeni
+    name: Chorzy
+    text: Pionek w przerywanym kółku to pierwszy chory. Pozostałe różowe pionki zachorowały w kolejnych krokach łańcucha.
+  - id: kontakty
+    name: Kontakty chorych
+    text: 'Różowa linia to zakażenie. Szara przerywana to kontakt bez zakażenia: druga osoba jest zaszczepiona albo już chorowała. Szare linie widać tylko wtedy, gdy w danym kroku zakaża najwyżej kilka osób.'
+  - id: prog
+    name: Odsetek zaszczepionych i próg
+    text: Niebieski pasek pokazuje, jaka część grupy jest zaszczepiona. Przerywana kreska to próg odporności populacyjnej – powyżej niego jeden chory zakaża średnio mniej niż jedną osobę i łańcuch wygasa.
+  - id: licznik
+    name: Licznik chorych
+    text: Ile osób zachorowało do tego kroku i ile wśród nich jest osób, których nie można szczepić.
+controls:
+  - id: choroba
+    label: Choroba
+    type: choice
+    value: odra
+    options:
+      - { value: grypa, label: 'grypa (R₀ ≈ 2)' }
+      - { value: blonica, label: 'błonica (R₀ ≈ 5)' }
+      - { value: odra, label: 'odra (R₀ ≈ 15)' }
+  - { id: zaszczepieni, label: Zaszczepieni, type: slider, min: 0, max: 95, step: 5, value: 0, unit: "%" }
+  - { id: krok, label: Krok łańcucha zakażeń, type: slider, min: 0, max: 14, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+  - { id: prog, label: Pokaż próg, type: toggle, value: false }
+```
 
 ### Ile osób musi być uodpornionych? Prosta matematyka epidemii
 
