@@ -110,6 +110,9 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   W fizyce: sceny SVG importują z `fizyka/svg-wspolne.ts` (paleta `F` zgodna z kolorami scen 3D, bez three.js),
   a nie z `fizyka/lab` ani `fizyka/em`, które ciągną R3F.
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
+- **Własna pętla animacji:** upływ czasu licz jako `Math.max(0, now - t0)` – znacznik czasu pierwszej klatki bywa
+  wcześniejszy od chwili, w której efekt zapisał `t0`, a ujemny czas kończy się np. ujemnym indeksem tablicy.
+  Animacja po zmianie stanu ma się sama zatrzymać (scena w spoczynku nie zużywa procesora).
 - **Przygaszanie robi zestaw.** `SvgPart` sam przygasza elementy poza fokusem i wyborem (klasa `is-dimmed`).
   Nie dokładaj wewnątrz `SvgPart` własnego `opacity` zależnego od `scene.active`/`scene.focus` – oba przyciemnienia
   się mnożą i liczby poza fokusem znikają.
