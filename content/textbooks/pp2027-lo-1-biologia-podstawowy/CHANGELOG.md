@@ -2,6 +2,15 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.0] – 2026-11-28
+
+### Dodano
+
+- *Lekooporność bakterii* – scena 3D `biologia/bakteria-a-wirus` przed tabelą porównawczą:
+  - budowa: bakteria (ściana, błona, rybosomy, DNA) obok wirusa (kapsyd z kwasem nukleinowym), przełącznik prawdziwych proporcji;
+  - namnażanie: bakteria dzieli się sama, wirus potrzebuje komórki gospodarza i jej rybosomów;
+  - antybiotyk: cząsteczki leku przyczepiają się do ściany i rybosomów bakterii (bakteria ginie), a od kapsydu wirusa się odbijają.
+
 ## [0.3.0] – 2026-11-28
 
 ### Dodano

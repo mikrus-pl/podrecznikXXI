@@ -21,6 +21,82 @@ Aby zrozumieć, dlaczego ma rację i dlaczego na całym świecie rośnie problem
 
 Bakterie to pełnoprawne, żywe **komórki** (choć bez jądra komórkowego), które same przeprowadzają przemianę materii i same się dzielą. Wirusy **nie są komórkami** i w ogóle nie prowadzą własnego metabolizmu. Poza żywą komórką wirus jest bezczynną cząstką zbudowaną z materiału genetycznego (DNA lub RNA) zamkniętego w białkowej otoczce (kapsydzie).
 
+Obejrzyj oba na jednym modelu, zanim przeczytasz tabelę.
+
+```scene
+model: biologia/bakteria-a-wirus
+title: Bakteria i wirus obok siebie
+caption: Model nie zachowuje proporcji ani czasu. Wirus jest powiększony (przełącznik pokazuje prawdziwą skalę), komórka człowieka byłaby kilkanaście razy większa od bakterii, a namnażanie trwa minuty i godziny, nie sekundy.
+height: 480
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: budowa
+    options:
+      - { value: budowa, label: budowa }
+      - { value: namnazanie, label: namnażanie }
+  - { id: antybiotyk, label: Antybiotyk, type: toggle, value: false }
+  - { id: gospodarz, label: Komórka gospodarza, type: toggle, value: false }
+  - { id: skala, label: Prawdziwe proporcje, type: toggle, value: false }
+steps:
+  - title: Dwa różne obiekty
+    text: Po lewej **bakteria**, po prawej **wirus**. Wyglądają na podobnie małe „zarazki”, ale to dwa zupełnie inne światy.
+    state: { widok: budowa, antybiotyk: false, gospodarz: false, skala: false }
+  - title: Bakteria to żywa komórka
+    text: 'Ma **ścianę komórkową**, pod nią **błonę**, w środku **rybosomy**, które budują białka, i **DNA**. Sama pobiera pokarm, sama wytwarza energię i białka.'
+    camera: [-1.75, 1.0, 3.6]
+    target: [-1.75, 0.95, 0]
+    state: { widok: budowa, antybiotyk: false, gospodarz: false, skala: false }
+  - title: Wirus nie jest komórką
+    text: 'To tylko **kwas nukleinowy** (DNA albo RNA) zamknięty w białkowym **kapsydzie**. Nie ma rybosomów, nie ma błony z własną przemianą materii. Sam nie wytworzy ani jednego białka.'
+    camera: [1.75, 0.6, 3.4]
+    target: [1.75, 0.5, 0]
+    state: { widok: budowa, antybiotyk: false, gospodarz: false, skala: false }
+  - title: Prawdziwe proporcje
+    text: Wirus narysowaliśmy w dużym powiększeniu. Naprawdę jest kilkadziesiąt razy mniejszy od bakterii – taki jak ta kropka.
+    state: { widok: budowa, antybiotyk: false, gospodarz: false, skala: true }
+  - title: Bakteria dzieli się sama
+    text: Komórka rośnie, kopiuje swoje DNA i dzieli się na dwie. Nie potrzebuje do tego nikogo – wystarczą jej pokarm i ciepło. W dobrych warunkach robi to co 20–30 minut.
+    state: { widok: namnazanie, antybiotyk: false, gospodarz: false, skala: false }
+  - title: Wirus potrzebuje gospodarza
+    text: Sam wirus tylko czeka. Dopiero gdy trafi na komórkę, przyczepia się do niej i wprowadza swój kwas nukleinowy. Komórka **własnymi rybosomami** buduje nowe wirusy, które potem ją opuszczają.
+    state: { widok: namnazanie, antybiotyk: false, gospodarz: true, skala: false }
+  - title: Antybiotyk kontra bakteria
+    text: 'Fioletowe cząsteczki to antybiotyk. Jedne blokują budowę **ściany komórkowej**, inne zatrzymują **rybosomy** bakterii. Ściana pęka i bakteria ginie.'
+    camera: [-1.4, 1.0, 4.4]
+    target: [-1.4, 0.95, 0]
+    state: { widok: budowa, antybiotyk: true, gospodarz: false, skala: false }
+  - title: Antybiotyk kontra wirus
+    text: W wirusie nie ma ani ściany komórkowej, ani bakteryjnych rybosomów. Cząsteczki leku odbijają się od kapsydu, a wirus dalej namnaża się w komórce gospodarza. Dlatego antybiotyk nie leczy przeziębienia ani grypy.
+    state: { widok: namnazanie, antybiotyk: true, gospodarz: true, skala: false }
+parts:
+  - id: sciana
+    name: Ściana komórkowa bakterii
+    text: Sztywna osłona komórki. Wiele antybiotyków blokuje jej budowę – bez niej bakteria pęka. Komórki człowieka ściany nie mają, więc lek im nie szkodzi.
+  - id: blona
+    name: Błona komórkowa
+    text: Oddziela wnętrze komórki od otoczenia i pilnuje, co do niej wchodzi i co wychodzi.
+  - id: rybosomy
+    name: Rybosomy
+    text: Wytwarzają białka. Rybosomy bakterii różnią się od ludzkich – niektóre antybiotyki zatrzymują tylko te bakteryjne.
+  - id: nukleoid
+    name: DNA bakterii
+    text: Materiał genetyczny leży wprost w cytozolu – bakteria nie ma jądra komórkowego.
+  - id: kapsyd
+    name: Kapsyd wirusa
+    text: Białkowa otoczka chroniąca kwas nukleinowy. Niektóre wirusy (np. grypy) mają na niej jeszcze osłonkę z tłuszczów.
+  - id: genom
+    name: Kwas nukleinowy wirusa
+    text: DNA albo RNA z przepisem na nowe wirusy. Zadziała dopiero w komórce gospodarza.
+  - id: antybiotyk
+    name: Antybiotyk
+    text: Cząsteczki leku wycelowane w ścianę komórkową i rybosomy bakterii. W wirusie nie mają celu.
+  - id: gospodarz
+    name: Komórka gospodarza
+    text: Komórka (np. człowieka), do której wnika wirus. To jej rybosomy i jej energia budują nowe wirusy.
+```
+
 | cecha | bakteria | wirus |
 |---|---|---|
 | budowa | pojedyncza żywa komórka ze ścianą komórkową, błoną, cytozolem, rybosomami i DNA | brak budowy komórkowej: kwas nukleinowy (DNA lub RNA) w otoczce białkowej (czasem z dodatkową osłonką lipidową) |
