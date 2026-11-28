@@ -43,7 +43,7 @@ Ale chwileczkę – dlaczego sama zmiana prędkości miałaby powodować **skrę
 ```scene
 model: fizyka/zalamanie-swiatla
 title: Wózek na granicy asfaltu i piasku
-caption: 'Widok z góry. Strzałki przy kołach pokazują, jak szybko toczy się każde koło. Umownie w piasku wózek jedzie o jedną czwartą wolniej – tak jak światło w wodzie. Przycisk „jedź” puszcza wózek jeszcze raz.'
+caption: 'Widok z góry. Strzałki przy kołach pokazują, jak szybko toczy się każde koło. Umownie w piasku wózek jedzie o jedną czwartą wolniej – tak jak światło w wodzie. Przycisk „jedź” puszcza wózek jeszcze raz, a w trakcie jazdy „pauza” zatrzymuje go w dowolnym miejscu.'
 height: 460
 params: { tryb: wozek }
 controls:
@@ -129,7 +129,7 @@ text: '**Załamanie światła** to zmiana kierunku rozchodzenia się światła n
 ```scene
 model: fizyka/zalamanie-swiatla
 title: Promień na granicy dwóch ośrodków
-caption: 'Żółta linia to promień światła, przerywana pionowa linia – normalna. Wybierz ośrodki i zmieniaj kąt padania. Przycisk „błysk” puszcza kropkę światła: w wodzie i w szkle jedzie wolniej.'
+caption: 'Żółta linia to promień światła, przerywana pionowa linia – normalna. Wybierz ośrodki i zmieniaj kąt padania. Przycisk „błysk” puszcza kropkę światła (w trakcie można ją zatrzymać pauzą): w wodzie i w szkle jedzie wolniej.'
 height: 460
 params: { tryb: promien }
 controls:

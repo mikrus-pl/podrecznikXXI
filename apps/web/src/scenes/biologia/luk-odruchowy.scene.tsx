@@ -144,18 +144,25 @@ export default function LukOdruchowy() {
   // zmiana kroku przewodnika zatrzymuje odtwarzanie
   const playRef = useRef(playing);
   playRef.current = playing;
+  const tRef = useRef(t);
+  tRef.current = t;
   const setValue = useRef(scene.setValue);
   setValue.current = scene.setValue;
   useEffect(() => {
     if (playRef.current) setValue.current("odtwarzaj", false);
   }, [scene.step]);
 
+  // przycisk w scenie: w trakcie – pauza, zatrzymany w połowie – dalej, na końcu – dotknij jeszcze raz
   const touch = () => {
     if (!anim) {
       setValue.current("czas", T.max);
       return;
     }
-    setValue.current("czas", 0);
+    if (playRef.current) {
+      setValue.current("odtwarzaj", false);
+      return;
+    }
+    if (tRef.current <= 0 || tRef.current >= T.max) setValue.current("czas", 0);
     setValue.current("odtwarzaj", true);
   };
 
@@ -231,7 +238,7 @@ export default function LukOdruchowy() {
   const tl = { x: L.narrow ? 40 : L.px + 4, w: L.narrow ? 640 : L.pw - 8, y: L.narrow ? L.py + 108 : L.py + 172 };
   const TX = (ms: number) => tl.x + (ms / T.max) * tl.w;
   const btn = L.narrow ? { x: 400, y: L.py + 10, w: 296, h: 60 } : { x: L.px, y: 520, w: L.pw, h: 54 };
-  const btnLabel = t > 0 && !playing ? "Dotknij jeszcze raz" : "Dotknij garnka";
+  const btnLabel = playing ? "Pauza" : t > 0 && t < T.max ? "Dalej" : t >= T.max ? "Dotknij jeszcze raz" : "Dotknij garnka";
 
   return (
     <SvgStage
@@ -421,7 +428,7 @@ export default function LukOdruchowy() {
       >
         <rect x={btn.x} y={btn.y} width={btn.w} height={btn.h} rx={btn.h / 2} fill={B.accent} fillOpacity={playing ? 0.08 : 0.16} stroke={B.accent} strokeWidth={2} />
         <text x={btn.x + btn.w / 2} y={btn.y + btn.h / 2 + fs * 0.36} textAnchor="middle" fontSize={fs} fontWeight={700} fill={B.accent} fontFamily={FONT}>
-          {playing ? "trwa…" : btnLabel}
+          {btnLabel}
         </text>
       </g>
     </SvgStage>

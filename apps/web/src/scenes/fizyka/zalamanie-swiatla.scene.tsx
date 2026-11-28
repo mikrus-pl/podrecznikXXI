@@ -123,37 +123,67 @@ function apparent(O: Pt, E: Pt, ys: number, n: number): { P: Pt; I: Pt } {
   return { P, I: { x: O.x, y: E.y + t * (P.y - E.y) } };
 }
 
-/* ───────────────────────── odtwarzanie (jeden przebieg, potem stoi) ───────────────────────── */
+/* ───────────────────────── odtwarzanie: start, pauza, dalej ───────────────────────── */
 
-function useRun(key: string, dur: number, enabled: boolean): [number, () => void] {
-  const [t, setT] = useState(enabled ? 0 : dur);
-  const [nonce, setNonce] = useState(0);
+interface Run {
+  /** czas animacji w sekundach (0 … dur) */
+  t: number;
+  playing: boolean;
+  /** przycisk w scenie: w trakcie – pauza, po pauzie – dalej, po końcu – od początku */
+  toggle: () => void;
+}
+
+/**
+ * Jeden przebieg animacji. Rusza sam przy zmianie `key` (np. wejście w krok, nowy kąt), potem stoi.
+ * Przycisk może go zatrzymać w dowolnej chwili i wznowić od tego miejsca.
+ */
+function useRun(key: string, dur: number, enabled: boolean): Run {
+  const [st, setSt] = useState({ key, t: enabled ? 0 : dur, playing: enabled, id: 0 });
+  // nowy klucz – nowy przebieg od zera (stan wyliczany w trakcie renderu, bez klatki ze starym czasem)
+  if (st.key !== key) setSt({ key, t: enabled ? 0 : dur, playing: enabled, id: st.id + 1 });
+  const from = st.t;
   useEffect(() => {
     if (!enabled) {
-      setT(dur);
+      setSt((s) => (s.t === dur && !s.playing ? s : { ...s, t: dur, playing: false }));
       return;
     }
+    if (!st.playing) return;
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const e = Math.max(0, now - t0) / 1000;
+      const e = from + Math.max(0, now - t0) / 1000;
       if (e >= dur) {
-        setT(dur);
+        setSt((s) => ({ ...s, t: dur, playing: false }));
         return;
       }
-      setT(e);
+      setSt((s) => ({ ...s, t: e }));
       raf = requestAnimationFrame(tick);
     };
-    setT(0);
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [key, nonce, dur, enabled]);
-  return [Math.min(t, dur), () => setNonce((k) => k + 1)];
+    // `from` czytamy tylko przy starcie przebiegu albo wznowieniu (zmiana id / playing)
+  }, [st.id, st.playing, enabled, dur]); // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () =>
+    setSt((s) => {
+      if (s.playing) return { ...s, playing: false };
+      if (s.t >= dur) return { ...s, t: 0, playing: true, id: s.id + 1 };
+      return { ...s, playing: true, id: s.id + 1 };
+    });
+  return { t: Math.min(Math.max(0, st.t), dur), playing: st.playing, toggle };
+}
+
+/** Napis przycisku odtwarzania: w trakcie „pauza”, zatrzymany w połowie „dalej”, na końcu – nazwa akcji. */
+function runLabel(run: Run, dur: number, akcja: string): { label: string; icon: "play" | "pause" } {
+  if (run.playing) return { label: "pauza", icon: "pause" };
+  if (run.t > 0 && run.t < dur) return { label: "dalej", icon: "play" };
+  return { label: akcja, icon: "play" };
 }
 
 /* ───────────────────────── wspólne kawałki rysunku ───────────────────────── */
 
-function Btn({ x, y, w, label, on }: { x: number; y: number; w: number; label: string; on: () => void }) {
+function Btn({ x, y, w, label, on, icon }: { x: number; y: number; w: number; label: string; on: () => void; icon?: "play" | "pause" }) {
+  const ix = x + 22;
+  const iy = y + 20;
   return (
     <g
       className="zs-btn"
@@ -172,7 +202,14 @@ function Btn({ x, y, w, label, on }: { x: number; y: number; w: number; label: s
       }}
     >
       <rect x={x} y={y} width={w} height={40} rx={20} fill={F.accent} fillOpacity={0.12} stroke={F.accent} strokeWidth={1.6} />
-      <text x={x + w / 2} y={y + 26} textAnchor="middle" fontSize={16} fontWeight={600} fill={F.accent} fontFamily={FONT}>
+      {icon === "play" && <path d={`M${ix - 5},${iy - 7} L${ix + 7},${iy} L${ix - 5},${iy + 7} Z`} fill={F.accent} />}
+      {icon === "pause" && (
+        <>
+          <rect x={ix - 6} y={iy - 7} width={4.5} height={14} rx={1} fill={F.accent} />
+          <rect x={ix + 1.5} y={iy - 7} width={4.5} height={14} rx={1} fill={F.accent} />
+        </>
+      )}
+      <text x={icon ? x + w / 2 + 9 : x + w / 2} y={y + 26} textAnchor="middle" fontSize={16} fontWeight={600} fill={F.accent} fontFamily={FONT}>
         {label}
       </text>
     </g>
@@ -249,7 +286,9 @@ function Promien({ W }: { W: number }) {
   const v2 = calk ? v1 : 150 / n2;
   const L2 = calk ? R3 : R2;
   const dur = R1 / v1 + L2 / v2;
-  const [t, replay] = useRun(`${String(useSceneValue("para", ""))}|${scene.step}`, dur, motion);
+  const run = useRun(`${String(useSceneValue("para", ""))}|${scene.step}`, dur, motion);
+  const t = run.t;
+  const btn = runLabel(run, dur, "błysk");
   const dot = !motion || t >= dur ? null : t < R1 / v1 ? add(S, dIn, t * v1) : add(P, calk ? dRef : dOut, (t - R1 / v1) * v2);
 
   const nUp = { x: 0, y: -1 };
@@ -356,7 +395,7 @@ function Promien({ W }: { W: number }) {
       <Lines x={16} y={28} lines={werdykt} />
       {katy && <Lines x={W - 16} y={28} anchor="end" lines={[{ t: aTxt, c: F.light, b: true }, { t: bTxt, c: F.accent, b: true }]} />}
 
-      {motion && <Btn x={W - 16 - 112} y={H - 56} w={112} label="▶ błysk" on={replay} />}
+      {motion && <Btn x={W - 16 - 112} y={H - 56} w={112} label={btn.label} icon={btn.icon} on={run.toggle} />}
     </>
   );
 }
@@ -423,7 +462,9 @@ function Wozek({ W }: { W: number }) {
   }, [alfa, wjazd, W]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const dur = (sim.poses.length - 1) * sim.dt;
-  const [t, replay] = useRun(`${alfa}|${wjazd}|${W}|${scene.step}`, dur, motion);
+  const run = useRun(`${alfa}|${wjazd}|${W}|${scene.step}`, dur, motion);
+  const t = run.t;
+  const btn = runLabel(run, dur, "jedź");
   // czas pierwszej klatki bywa minimalnie wcześniejszy od startu efektu – indeks trzymamy w tablicy
   const idx = Math.max(0, Math.min(sim.poses.length - 1, Math.round(t / sim.dt) || 0));
   const pose = sim.poses[idx]!;
@@ -563,7 +604,7 @@ function Wozek({ W }: { W: number }) {
           ]}
         />
       )}
-      {motion && <Btn x={W - 16 - 112} y={66} w={112} label="▶ jedź" on={replay} />}
+      {motion && <Btn x={W - 16 - 112} y={66} w={112} label={btn.label} icon={btn.icon} on={run.toggle} />}
     </>
   );
 }
