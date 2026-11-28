@@ -226,6 +226,47 @@ steps:
 done: Jasne!
 ```
 
+Zmarszczkę, która biegnie, choć nic nie płynie z miejsca na miejsce, najłatwiej zobaczyć na długiej sprężynie – to ta sama idea co z taflą jeziora.
+
+```scene
+model: fizyka/fala-na-linie
+title: Co biegnie, a co zostaje?
+caption: Śledź niebieski zwój. Potem zabierz sprężynę i porównaj z falą elektromagnetyczną.
+height: 420
+params: { liczby: false }
+controls:
+  - { id: osrodek, label: Sprężyna (ośrodek), type: toggle, value: true }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Garb biegnie
+    text: Ręka rusza końcem długiej sprężyny w górę i w dół. Garb za garbem biegnie wzdłuż sprężyny – jak zmarszczka po tafli jeziora.
+    focus: zrodlo
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, czestotliwosc: 1, amplituda: 30, osrodek: true, zwolnij: false }
+  - title: Zwój zostaje na miejscu
+    text: Śledź niebieski zwój. Podskakuje, ale zawsze wraca nad tę samą kreskę. Sprężyna nie płynie razem z falą – biegnie samo **drganie** i **energia**.
+    focus: zwoj
+    distance: 4.2
+    state: { rodzaj: poprzeczna, osrodek: true, zwolnij: true }
+  - title: Zabieramy sprężynę
+    text: Ręka dalej drga, ale fala nie ma czym biec. Fala na sprężynie albo na wodzie potrzebuje **ośrodka**. Pole elektromagnetyczne nie jest zrobione z żadnej substancji – a jego zmarszczka, światło, biegnie także przez pustą przestrzeń.
+    focus: zrodlo
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, osrodek: false, zwolnij: false }
+parts:
+  - id: zrodlo
+    name: Ręka
+    text: Porusza końcem sprężyny. Bez drgającego źródła nie ma fali – tak jak bez drgającego ładunku nie ma fali elektromagnetycznej.
+  - id: sprezyna
+    name: Sprężyna
+    text: Zwoje przekazują sobie ruch – każdy ciągnie sąsiada. Na jeziorze robią to cząsteczki wody.
+  - id: zwoj
+    name: Jeden zwój
+    text: Drga wokół jednego miejsca (niebieska kreska). Nie wędruje razem z falą.
+```
+
 ```callout
 kind: zapamietaj
 title: Jedno zdanie do zapamiętania

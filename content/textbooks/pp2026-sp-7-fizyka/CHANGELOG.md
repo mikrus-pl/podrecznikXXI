@@ -21,6 +21,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - „Foton: światło w porcjach”, scena `foton-i-elektron`:
   - przełącznik „Księgowość energii”: energia fotonu = opłata za wyjście + energia ruchu (albo ciepło);
   - dwa nowe kroki przewodnika („Księgowość energii”, „Za mały banknot”) nawiązują do ramki o energii jako walucie przyrody.
+- „Potrząśnij ładunkiem: skąd się bierze światło”: w sekcji „Pole a fala – co się właściwie przemieszcza?” scena `fala-na-linie` (z podręcznika LO, w wersji bez liczb) pokazuje porównanie z taflą jeziora – biegnie drganie i energia, zwój zostaje na miejscu, a bez ośrodka fala mechaniczna nie ma czym biec.
 
 ## [0.2.1] – 2026-11-28
 
