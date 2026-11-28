@@ -30,6 +30,50 @@ Ta umiejętność to klucz do mnożenia przez dowolną liczbę dwucyfrową!
 
 Wróćmy do $23 \cdot 14$. Wyobraź sobie salę jako prostokąt o wymiarach $23 \times 14$. Rozbijmy **oba** boki na dziesiątki i jedności: $23 = 20 + 3$ oraz $14 = 10 + 4$. Prostokąt dzieli się na **cztery mniejsze pokoje**:
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: Cztery pokoje i słupek
+caption: Każda kratka to jedno krzesło. Suwak „Etap” tnie salę na pokoje i dopisuje kolejne wiersze słupka – te same kolory to te same liczby.
+height: 460
+params: { tryb: pokoje, dzialanie: '23*14' }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, value: 0 }
+  - { id: pulapka, label: Pokaż częsty błąd, type: toggle }
+steps:
+  - title: Cała sala
+    text: '**14 rzędów po 23** krzesła – prostokąt z $23 \cdot 14$ kratek. Liczyć po jednej? Za długo!'
+    state: { etap: 0, pulapka: false }
+  - title: Cięcie krzyżowe
+    text: 'Tniemy oba boki: $23 = 20 + 3$ oraz $14 = 10 + 4$. Powstają **cztery pokoje**.'
+    state: { etap: 1, pulapka: false }
+  - title: Dolny pasek – 4 rzędy
+    text: '$4 \cdot 20 = 80$ i $4 \cdot 3 = 12$, razem $92$. To **pierwszy wiersz** słupka: $23 \cdot 4 = 92$.'
+    state: { etap: 2, pulapka: false }
+  - title: Górny pasek – 10 rzędów
+    text: '$10 \cdot 20 = 200$ i $10 \cdot 3 = 30$, razem $230$. To **drugi wiersz**: $23 \cdot 10 = 230$.'
+    state: { etap: 3, pulapka: false }
+  - title: Cała sala
+    text: 'Dodajemy oba paski: $92 + 230 = 322$, czyli $200 + 30 + 80 + 12 = 322$ krzesła.'
+    state: { etap: 4, pulapka: false }
+  - title: Gdzie zniknęły krzesła?
+    text: 'Rachunek $20 \cdot 10 + 3 \cdot 4 = 212$ liczy tylko dwa pokoje. Pokoje $30$ i $80$ zostały pominięte!'
+    state: { etap: 4, pulapka: true }
+    focus: pokoj
+parts:
+  - id: pokoj
+    name: Pokoje
+    text: 'Każda część pierwszej liczby razy każda część drugiej. Przy dwóch liczbach dwucyfrowych są **cztery** pokoje.'
+  - id: ciecie
+    name: Linie cięcia
+    text: 'Dzielą boki na dziesiątki i jedności: $23 = 20 + 3$, $14 = 10 + 4$.'
+  - id: slupek
+    name: Słupek
+    text: 'Pierwszy wiersz to dolny pasek ($23 \cdot 4$), drugi – górny pasek ($23 \cdot 10$). Zero na końcu drugiego wiersza jest szare, bo można go nie pisać.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Co liczymy w tym etapie.'
+```
+
 | | 20 krzeseł | 3 krzesła | Razem w pasku |
 |---|:---:|:---:|:---:|
 | **10 rzędów** | $10 \cdot 20 = 200$ | $10 \cdot 3 = 30$ | $10 \cdot 23 = 230$ |
@@ -62,6 +106,46 @@ Spójrz jeszcze raz na prawą kolumnę naszej tabeli:
 Dokładnie te dwa wyniki – nazywane **iloczynami częściowymi** – pojawiają się w mnożeniu pisemnym w słupku! Zobaczmy to na większym przykładzie: $146 \cdot 23$.
 
 Najpierw **oszacujmy** wynik: $146 \approx 150$, a $23 \approx 20$, więc wynik powinien leżeć blisko $150 \cdot 20 = 3000$.
+
+```scene
+model: matematyka/prostokat-mnozenia
+title: Dwa paski = dwa wiersze słupka
+caption: 'Duże liczby rysujemy schematycznie (nie w skali). Dolny pasek to mnożenie przez jedności, górny – przez dziesiątki.'
+height: 460
+params: { tryb: pokoje }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    options: [{ value: '146*23', label: '146 · 23' }, { value: '205*34', label: '205 · 34' }, { value: '23*14', label: '23 · 14' }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, value: 0 }
+steps:
+  - title: Rozkładamy oba czynniki
+    text: '$146 = 100 + 40 + 6$ oraz $23 = 20 + 3$. Prostokąt dzieli się na dwa paski po trzy pokoje.'
+    state: { dzialanie: '146*23', etap: 1 }
+  - title: Pierwszy wiersz
+    text: 'Dolny pasek to $3 \cdot 146 = 300 + 120 + 18 = 438$. W słupku: $146 \cdot 3 = 438$.'
+    state: { dzialanie: '146*23', etap: 2 }
+  - title: Drugi wiersz – dziesiątki
+    text: 'Górny pasek to $20 \cdot 146 = 2920$. W słupku liczymy $146 \cdot 2 = 292$, ale to **dziesiątki** – dlatego wiersz jest przesunięty w lewo.'
+    state: { dzialanie: '146*23', etap: 3 }
+  - title: Suma pasków
+    text: '$438 + 2920 = 3358$. Szacowaliśmy około $3000$ – zgadza się.'
+    state: { dzialanie: '146*23', etap: 4 }
+  - title: Zero w środku
+    text: 'W $205 \cdot 34$ pokoje dziesiątek mają $0$. Wiersze słupka: $205 \cdot 4 = 820$ i $205 \cdot 30 = 6150$, razem $6970$.'
+    state: { dzialanie: '205*34', etap: 4 }
+parts:
+  - id: pokoj
+    name: Pokoje
+    text: 'Każda część pierwszego czynnika razy każda część drugiego. Rysunek nie zachowuje proporcji.'
+  - id: slupek
+    name: Słupek
+    text: 'Pierwszy wiersz – mnożenie przez cyfrę jedności, drugi – przez cyfrę dziesiątek (czyli przez pełne dziesiątki).'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Jaki pasek liczymy w tym etapie i ile wynosi.'
+```
 
 ```steps
 title: Mnożenie pisemne 146 · 23 krok po kroku

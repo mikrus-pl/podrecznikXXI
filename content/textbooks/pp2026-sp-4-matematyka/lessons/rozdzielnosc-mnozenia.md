@@ -16,6 +16,54 @@ Emilka projektuje prostokątną grządkę z kwiatami. Grządka ma **6 rzędów**
 
 Liczenie $6 \cdot 14$ w głowie bywa męczące, więc Franek narysował pionową linię, która podzieliła długość 14 na **10 tulipanów** i **4 żonkile**.
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: Grządka z linią cięcia
+caption: Przeciągnij przerywaną linię (albo przesuń suwak) – prostokąt rozpada się na dwa łatwe prostokąty, a rachunek pod spodem liczy się sam.
+height: 440
+params: { tryb: ciecie }
+controls:
+  - { id: rzedy, label: Rzędy, type: slider, min: 1, max: 10, value: 6 }
+  - { id: kolumny, label: Sadzonek w rzędzie, type: slider, min: 2, max: 20, value: 14 }
+  - { id: ciecie, label: Linia cięcia, type: slider, min: 0, max: 19, value: 10 }
+  - { id: odejmij, label: Odetnij prawą część, type: toggle }
+steps:
+  - title: Cała grządka
+    text: 'Grządka ma **6 rzędów po 14** sadzonek. Ile to razem? Liczenie $6 \cdot 14$ od razu jest trudne.'
+    state: { rzedy: 6, kolumny: 14, ciecie: 0, odejmij: false }
+  - title: Rozcinamy 14 na 10 i 4
+    text: 'Pionowa linia dzieli każdy rząd na **10 tulipanów** i **4 żonkile**. Z jednego prostokąta są dwa.'
+    state: { rzedy: 6, kolumny: 14, ciecie: 10, odejmij: false }
+  - title: Lewy prostokąt
+    text: 'Tulipany: 6 rzędów po 10, czyli $6 \cdot 10 = 60$.'
+    state: { rzedy: 6, kolumny: 14, ciecie: 10, odejmij: false }
+    focus: lewa
+  - title: Prawy prostokąt
+    text: 'Żonkile: też **6 rzędów**, po 4 w każdym, czyli $6 \cdot 4 = 24$. Razem $60 + 24 = 84$.'
+    state: { rzedy: 6, kolumny: 14, ciecie: 10, odejmij: false }
+    focus: prawa
+  - title: Cięcie gdzie indziej
+    text: 'Przeciągnij linię w inne miejsce, np. $14 = 7 + 7$: $42 + 42 = 84$. Gdzie nie przetniesz, razem zawsze wychodzi **84**.'
+    state: { rzedy: 6, kolumny: 14, ciecie: 7, odejmij: false }
+  - title: Odcinamy pasek
+    text: 'A $7 \cdot 19$? Rysujemy prostokąt $7 \cdot 20$ i **odcinamy** pasek $7 \cdot 1$: $140 - 7 = 133$.'
+    state: { rzedy: 7, kolumny: 20, ciecie: 19, odejmij: true }
+    focus: prawa
+parts:
+  - id: ciecie
+    name: Linia cięcia
+    text: 'Dzieli każdy rząd na dwie części. Przeciągnij ją albo przesuń suwak **Linia cięcia**.'
+  - id: lewa
+    name: Lewy prostokąt
+    text: 'Tyle samo rzędów co cała grządka, tylko krótsze rzędy.'
+  - id: prawa
+    name: Prawy prostokąt
+    text: 'Też ma **wszystkie** rzędy grządki. Dlatego mnożymy przez liczbę rzędów obie części, a nie tylko jedną.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Rozdzielność: $a \cdot (b + c) = a \cdot b + a \cdot c$.'
+```
+
 | | 10 kolumn (tulipany) | 4 kolumny (żonkile) | Razem w rzędzie |
 |---|:---:|:---:|:---:|
 | **6 rzędów** | $6 \cdot 10 = 60$ | $6 \cdot 4 = 24$ | $6 \cdot 14 = 84$ |
@@ -73,6 +121,37 @@ $$
 $$
 
 Mógłby liczyć oba mnożenia osobno, ale zauważa coś sprytnego! Oba prostokąty mają **tę samą wysokość 8** – jeden ma szerokość 17, drugi szerokość 3. Dosuwamy je do siebie i sklejamy w **jeden** prostokąt!
+
+```scene
+model: matematyka/prostokat-mnozenia
+title: Sklejamy prostokąty
+caption: Przełącznik rozsuwa i dosuwa dwa prostokąty o tej samej wysokości.
+height: 440
+params: { tryb: ciecie, zapis: sklej, rzedy: 8, kolumny: 20, ciecie: 17 }
+controls:
+  - { id: rozsun, label: Rozsuń części, type: toggle, value: true }
+steps:
+  - title: Dwa prostokąty
+    text: 'Prostokąt $8 \cdot 17$ i prostokąt $8 \cdot 3$. Oba mają po **8 rzędów**.'
+    state: { rzedy: 8, kolumny: 20, ciecie: 17, rozsun: true, odejmij: false }
+  - title: Dosuwamy
+    text: 'Dosuwamy je do siebie. Rzędy się zgadzają, więc powstaje jeden prostokąt: $8 \cdot (17 + 3) = 8 \cdot 20 = 160$.'
+    state: { rzedy: 8, kolumny: 20, ciecie: 17, rozsun: false, odejmij: false }
+  - title: Z odejmowaniem
+    text: 'Od prostokąta $15 \cdot 27$ odcinamy pasek $15 \cdot 7$. Zostaje $15 \cdot (27 - 7) = 15 \cdot 20 = 300$.'
+    state: { rzedy: 15, kolumny: 27, ciecie: 20, rozsun: false, odejmij: true }
+    focus: prawa
+parts:
+  - id: lewa
+    name: Pierwszy prostokąt
+    text: 'Pierwszy iloczyn ze wspólnym czynnikiem – liczbą rzędów.'
+  - id: prawa
+    name: Drugi prostokąt
+    text: 'Drugi iloczyn. Ma tyle samo rzędów, więc da się go dokleić (albo odciąć).'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Wspólny czynnik wyciągamy przed nawias: $a \cdot b + a \cdot c = a \cdot (b + c)$.'
+```
 
 ```steps
 title: Sklejanie prostokątów ze wspólnym czynnikiem

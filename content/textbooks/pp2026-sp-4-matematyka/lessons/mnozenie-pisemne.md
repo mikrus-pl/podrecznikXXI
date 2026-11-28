@@ -26,6 +26,56 @@ $$
 
 Mnożenie pisemne w słupku robi **dokładnie to samo**, tylko znacznie krócej – wszystko zapisujemy w kolumnach rzędów od prawej do lewej, a nadwyżki przenosimy do sąsiedniej kolumny.
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: Pokoje i słupek
+caption: 'Prostokąt 4 na 237 pocięty na setki, dziesiątki i jedności (rysunek nie w skali). Każdy pokój to jedna kolumna słupka: liczymy od jedności.'
+height: 440
+params: { tryb: pokoje }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    options: [{ value: '237*4', label: '237 · 4' }, { value: '406*7', label: '406 · 7' }, { value: '185*3', label: '185 · 3' }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 5, value: 0 }
+steps:
+  - title: Prostokąt 4 na 237
+    text: 'Zamówienie to **4 zestawy po 237 zł**. Rysujemy je jak prostokąt: 4 rzędy po 237.'
+    state: { dzialanie: '237*4', etap: 0 }
+  - title: Tniemy według rzędów
+    text: 'Rozcinamy $237 = 200 + 30 + 7$. Powstają trzy pokoje: setki, dziesiątki i jedności.'
+    state: { dzialanie: '237*4', etap: 1 }
+  - title: Jedności
+    text: 'Najmniejszy pokój: $7 \cdot 4 = 28$. W słupku piszemy **8**, a **2** dziesiątki wędrują nad kolumnę dziesiątek.'
+    state: { dzialanie: '237*4', etap: 2 }
+  - title: Dziesiątki
+    text: 'Pokój dziesiątek: $30 \cdot 4 = 120$, czyli 12 dziesiątek. Z przeniesieniem: $3 \cdot 4 + 2 = 14$. Piszemy **4**, **1** przenosimy.'
+    state: { dzialanie: '237*4', etap: 3 }
+  - title: Setki
+    text: 'Pokój setek: $200 \cdot 4 = 800$. W słupku: $2 \cdot 4 + 1 = 9$ setek.'
+    state: { dzialanie: '237*4', etap: 4 }
+  - title: Trzy pokoje = jeden słupek
+    text: 'Dodajemy pokoje od jedności: $28 + 120 + 800 = 948$ – to ten sam wynik, który powstał w słupku.'
+    state: { dzialanie: '237*4', etap: 5 }
+    focus: pokoj
+  - title: Zero w środku
+    text: 'W $406 \cdot 7$ pokój dziesiątek jest pusty: $0 \cdot 7 = 0$. Ale przeniesione **4** trzeba w tej kolumnie zapisać! Przesuwaj suwak **Etap**.'
+    state: { dzialanie: '406*7', etap: 3 }
+parts:
+  - id: pokoj
+    name: Pokoje
+    text: 'Każdy pokój to jedna część pierwszego czynnika razy drugi czynnik. Rysunek nie zachowuje proporcji.'
+  - id: ciecie
+    name: Linie cięcia
+    text: 'Dzielą pierwszy czynnik na setki, dziesiątki i jedności – tak jak kolumny słupka.'
+  - id: slupek
+    name: Słupek
+    text: 'Mnożenie pisemne: od prawej, kolumna po kolumnie. Małe cyfry na górze to **przeniesienia**.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Co dzieje się w bieżącej kolumnie: najpierw mnożymy, potem dodajemy przeniesienie.'
+```
+
 ```steps
 title: Mnożymy pisemnie 237 · 4 krok po kroku
 steps:

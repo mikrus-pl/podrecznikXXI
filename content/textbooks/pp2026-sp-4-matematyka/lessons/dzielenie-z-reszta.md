@@ -14,6 +14,57 @@ keywords: [dzielenie z resztą, reszta, dzielna, dzielnik, iloraz, sprawdzenie, 
 
 Marcel i Tosia upiekli **23 babeczki** na piknik klasowy. Pakują je do pudełek, w których mieszczą się po **4 babeczki**. Ile pełnych pudełek zapełnią i ile babeczek zostanie na talerzu?
 
+```scene
+model: matematyka/podzial-i-mieszczenie
+title: Pakujemy babeczki
+caption: Pakuj przyciskami na rysunku albo suwakiem. Przełącznik „Kończę tutaj” sprawdza, czy można już przerwać pakowanie.
+height: 460
+params: { znaczenie: mieszczenie }
+controls:
+  - { id: dzielna, label: Babeczek, type: slider, min: 0, max: 30, value: 23 }
+  - { id: dzielnik, label: W pudełku, type: slider, min: 1, max: 10, value: 4 }
+  - { id: rozdane, label: Zapakowane, type: slider, min: 0, max: 30, value: 0 }
+  - { id: zakoncz, label: Kończę tutaj, type: toggle }
+steps:
+  - title: 23 babeczki, pudełka po 4
+    text: 'Pakujemy babeczki po **4** do pudełka. Pierwsze pudełko jest już pełne.'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 4, zakoncz: false }
+  - title: Pięć pełnych pudełek
+    text: 'Pakujemy dalej: $4, 8, 12, 16, 20$. Do **5 pudełek** weszło $5 \cdot 4 = 20$ babeczek.'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 20, zakoncz: false }
+    focus: grupy
+  - title: Reszta
+    text: 'W koszyku zostały **3** babeczki. To za mało na szóste pudełko – to **reszta**: $23 : 4 = 5 \text{ r. } 3$.'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 20, zakoncz: false }
+    focus: reszta
+  - title: Sprawdzenie
+    text: '$5 \cdot 4 + 3 = 23$, a reszta $3$ jest mniejsza od $4$. Oba warunki są spełnione.'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 20, zakoncz: false }
+    focus: sprawdzenie
+  - title: Pomysł Szymona
+    text: 'Szymon przerwał po 4 pudełkach: $23 : 4 = 4 \text{ r. } 7$? W koszyku jest 7 – **zmieści się jeszcze jedno pudełko!**'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 16, zakoncz: true }
+  - title: Największa reszta
+    text: 'Przy pudełkach po 4 reszta może wynosić tylko $0$, $1$, $2$ albo $3$. Zmieniaj liczbę babeczek suwakiem i sprawdź.'
+    state: { dzielna: 23, dzielnik: 4, rozdane: 20, zakoncz: false }
+parts:
+  - id: koszyk
+    name: Koszyk – dzielna
+    text: 'Wszystkie babeczki przed pakowaniem. Ich liczba to **dzielna**.'
+  - id: grupy
+    name: Pudełka
+    text: 'Każde pudełko mieści tyle babeczek, ile wynosi **dzielnik**. Liczba pełnych pudełek to **iloraz**.'
+  - id: reszta
+    name: Reszta
+    text: 'Babeczki, które zostały, gdy nie da się już zapełnić pudełka. Reszta jest zawsze **mniejsza od dzielnika**.'
+  - id: iloraz
+    name: Zapis dzielenia
+    text: 'Dzielna : dzielnik = iloraz r. reszta.'
+  - id: sprawdzenie
+    name: Sprawdzenie
+    text: 'Iloraz razy dzielnik plus reszta musi dać dzielną.'
+```
+
 ```steps
 title: Pakujemy 23 babeczki po 4 sztuki
 steps:

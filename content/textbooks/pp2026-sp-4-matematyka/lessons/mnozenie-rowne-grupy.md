@@ -45,6 +45,47 @@ Pola otworzyła tabliczkę czekolady. Kostki ułożone są równo w prostokąt: 
 
 Policzmy kostki na dwa sposoby – najpierw rzędami, a potem po obróceniu tabliczki na bok.
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: Tabliczka z kratek
+caption: Przejdź przewodnik, a potem sam ustaw liczbę rzędów i kratek w rzędzie. Przełącznik obraca prostokąt o ćwierć obrotu.
+height: 440
+params: { tryb: grupy }
+controls:
+  - { id: rzedy, label: Rzędy, type: slider, min: 0, max: 10, value: 3 }
+  - { id: kolumny, label: Kratek w rzędzie, type: slider, min: 1, max: 10, value: 4 }
+  - { id: obrot, label: Obróć o ćwierć obrotu, type: toggle }
+steps:
+  - title: Jeden rząd
+    text: 'Tabliczka ma kilka **równych rzędów**. W pierwszym rzędzie są **4** kostki.'
+    state: { rzedy: 3, kolumny: 4, obrot: false, licz: 1 }
+  - title: Rząd po rzędzie
+    text: 'Dokładamy kolejne rzędy: $4$, $8$, $12$. To są **3 rzędy po 4**, czyli $4 + 4 + 4 = 3 \cdot 4 = 12$.'
+    state: { rzedy: 3, kolumny: 4, obrot: false, licz: 3 }
+  - title: Obracamy tabliczkę
+    text: 'Obracamy cały prostokąt o ćwierć obrotu. Żadna kratka nie znika i żadna nie dochodzi.'
+    state: { rzedy: 3, kolumny: 4, obrot: true, licz: 0 }
+  - title: Inne rzędy, ta sama liczba
+    text: 'Teraz widać **4 rzędy po 3**: $3 + 3 + 3 + 3 = 12$. Zatem $3 \cdot 4 = 4 \cdot 3$.'
+    state: { rzedy: 3, kolumny: 4, obrot: true, licz: 4 }
+  - title: Kafelki Kacpra i Mai
+    text: '6 rzędów po 9 kafelków to po obrocie 9 rzędów po 6. Obrót nie zmienia liczby kafelków: $6 \cdot 9 = 9 \cdot 6 = 54$.'
+    state: { rzedy: 6, kolumny: 9, obrot: true }
+  - title: Jeden rząd i zero rzędów
+    text: 'Jeden rząd po 8 to po prostu 8 kratek: $1 \cdot 8 = 8$. Przesuń suwak **Rzędy** na $0$ – nie zostaje żadna kratka: $0 \cdot 8 = 0$.'
+    state: { rzedy: 1, kolumny: 8, obrot: false }
+parts:
+  - id: kratka
+    name: Kratka
+    text: 'Jedna kratka to jedna kostka czekolady. Wszystkie kratki razem to **iloczyn**.'
+  - id: rzad
+    name: Rząd
+    text: 'Jeden rząd to **jedna równa grupa**. W każdym rzędzie jest tyle samo kratek.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Liczba rzędów razy liczba kratek w rzędzie. Dodawanie tych samych liczb zapisujemy krócej jako mnożenie.'
+```
+
 ```steps
 title: Obracamy tabliczkę czekolady
 steps:

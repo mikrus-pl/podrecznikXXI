@@ -20,6 +20,41 @@ Rachunek w pamięci nie polega na wkuwaniu setek wyników na pamięć. Polega na
 
 Spójrz na iloczyn $8 \cdot 15$. Wyobraź sobie prostokąt o **8 rzędach** i **15 kolumnach**.
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: Przekrawamy i doklejamy
+caption: Suwak „Przecięcia” kroi prostokąt na pół i dokleja dolny pasek z boku. Liczba kratek się nie zmienia.
+height: 420
+params: { tryb: polowienie, rzedy: 8, kolumny: 15 }
+controls:
+  - { id: etap, label: Przecięcia, type: slider, min: 0, max: 2, value: 0 }
+steps:
+  - title: Prostokąt 8 na 15
+    text: 'Każda kratka to jedno krzesło: **8 rzędów po 15**. Przerywana linia dzieli rzędy na pół.'
+    state: { etap: 0 }
+  - title: Doklejamy pasek z boku
+    text: 'Dolne 4 rzędy przesuwamy na prawo od górnych. Teraz są **4 rzędy po 30**: $8 \cdot 15 = 4 \cdot 30$.'
+    state: { etap: 1 }
+    focus: pasek
+  - title: Jeszcze raz
+    text: 'Znów połowa rzędów i dwa razy dłuższe rzędy: $4 \cdot 30 = 2 \cdot 60 = 120$.'
+    state: { etap: 2 }
+  - title: Ten sam iloczyn
+    text: 'Kratek cały czas jest **120**. Jeden czynnik dzielimy przez 2, drugi mnożymy przez 2 – iloczyn się nie zmienia.'
+    state: { etap: 2 }
+    focus: iloczyn
+parts:
+  - id: ciecie
+    name: Linia cięcia
+    text: 'Dzieli rzędy na dwie równe połowy. Rzędów robi się dwa razy mniej.'
+  - id: pasek
+    name: Doklejony pasek
+    text: 'Dolna połowa dosunięta z boku. Każdy rząd jest teraz dwa razy dłuższy.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Połowa jednego czynnika razy podwojony drugi czynnik daje ten sam iloczyn.'
+```
+
 ```steps
 title: Przekrawamy i sklejamy prostokąt
 steps:
@@ -55,6 +90,42 @@ text: 'Szukaj łatwego skrótu: podwajanie ($\cdot 4$, $\cdot 8$), zamiana na po
 ## Dzielenie w pamięci: rozbijamy dzielną
 
 Teraz wróćmy do zadania Hani: trzeba podzielić **72 bilety** między **6 klas** ($72 : 6$). Liczby 72 nie ma w podstawowej tabliczce mnożenia do 60 – co wtedy?
+
+```scene
+model: matematyka/prostokat-mnozenia
+title: Bilety w 6 rzędach
+caption: Każdy rząd to jedna klasa. Bilety układamy kolumnami – po jednym dla każdej klasy. Najpierw 60 (niebieskie), potem 12 (fioletowe).
+height: 420
+params: { tryb: dzielenie, dzielna: 72, dzielnik: 6, rozbicie: 60 }
+controls:
+  - { id: wypelnij, label: Rozdane bilety, type: slider, min: 0, max: 72, step: 6, value: 0 }
+steps:
+  - title: 6 klas – 6 rzędów
+    text: 'Każdy rząd to jedna klasa. Rozdajemy bilety kolumnami: w każdej kolumnie każda klasa dostaje po jednym.'
+    state: { wypelnij: 6 }
+  - title: Najpierw 60
+    text: 'Okrągłe 60 biletów rozdajemy od razu: każda klasa ma po **10**, bo $60 : 6 = 10$.'
+    state: { wypelnij: 60 }
+  - title: Potem 12
+    text: 'Zostało $72 - 60 = 12$ biletów. To jeszcze po **2** dla każdej klasy: $12 : 6 = 2$.'
+    state: { wypelnij: 72 }
+  - title: Razem
+    text: 'W każdym rzędzie jest $10 + 2 = 12$ biletów. Zatem $72 : 6 = 12$, bo $6 \cdot 12 = 72$.'
+    state: { wypelnij: 72 }
+parts:
+  - id: rzad
+    name: Rząd – jedna klasa
+    text: 'Tyle biletów dostaje jedna klasa. Długość rzędu to **iloraz**.'
+  - id: kolumna
+    name: Kolumna
+    text: 'Jedna kolumna to jedna runda rozdawania: każda z 6 klas dostaje po jednym bilecie.'
+  - id: iloraz
+    name: Wynik dzielenia
+    text: 'Ile biletów jest w jednym rzędzie, czyli ile dostała każda klasa.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Rozbijamy dzielną na wygodne kawałki: $72 = 60 + 12$, i dzielimy każdy kawałek osobno.'
+```
 
 ```steps
 title: Dzielenie przez rozbicie na wygodne kawałki

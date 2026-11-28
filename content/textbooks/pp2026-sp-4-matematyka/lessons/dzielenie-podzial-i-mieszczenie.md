@@ -14,6 +14,58 @@ keywords: [dzielenie, podział, mieszczenie, dzielna, dzielnik, iloraz, dzieleni
 
 Na stole stoją dwa koszyki. W obu jest po **20 truskawek**. Lena i Antek robią z nimi coś zupełnie innego, ale oboje zapiszą w zeszycie to samo działanie: $20 : 4 = 5$. Sprawdź, dlaczego!
 
+```scene
+model: matematyka/podzial-i-mieszczenie
+title: Talerze Leny i pudełka Antka
+caption: Przełącz znaczenie dzielenia i rozdawaj truskawki przyciskami na rysunku albo suwakiem. Ten sam rachunek, dwa różne pytania.
+height: 460
+controls:
+  - id: znaczenie
+    label: Znaczenie
+    type: choice
+    options: [{ value: podzial, label: Podział }, { value: mieszczenie, label: Mieszczenie }]
+  - { id: dzielna, label: Truskawek, type: slider, min: 0, max: 30, value: 20 }
+  - { id: dzielnik, label: Talerzy / w pudełku, type: slider, min: 0, max: 10, value: 4 }
+  - { id: rozdane, label: Rozdane, type: slider, min: 0, max: 30, value: 0 }
+steps:
+  - title: 4 talerze Leny
+    text: 'Lena ma **20 truskawek** i **4 puste talerze**. Kładzie po jednej na każdy talerz – to jedna runda.'
+    state: { znaczenie: podzial, dzielna: 20, dzielnik: 4, rozdane: 4 }
+    focus: grupy
+  - title: Runda za rundą
+    text: 'Rozdaje dalej, aż koszyk jest pusty. Kliknij **Rozdaj jedną** albo **Do końca**. Na każdym talerzu leży po **5**.'
+    state: { znaczenie: podzial, dzielna: 20, dzielnik: 4, rozdane: 12 }
+  - title: Wynik Leny
+    text: 'Pytanie Leny: **po ile** na jednym talerzu? $20 : 4 = 5$. Znamy liczbę grup, szukamy wielkości grupy.'
+    state: { znaczenie: podzial, dzielna: 20, dzielnik: 4, rozdane: 20 }
+  - title: Pudełka Antka
+    text: 'Antek pakuje te same 20 truskawek **po 4 do pudełka**. Pudełka pojawiają się jedno po drugim.'
+    state: { znaczenie: mieszczenie, dzielna: 20, dzielnik: 4, rozdane: 8 }
+    focus: grupy
+  - title: Wynik Antka
+    text: 'Pytanie Antka: **ile pudełek**? Też $20 : 4 = 5$. Znamy wielkość grupy, szukamy liczby grup.'
+    state: { znaczenie: mieszczenie, dzielna: 20, dzielnik: 4, rozdane: 20 }
+  - title: Sprawdzenie mnożeniem
+    text: 'W obu historiach $5 \cdot 4 = 20$: iloraz razy dzielnik daje dzielną.'
+    state: { znaczenie: mieszczenie, dzielna: 20, dzielnik: 4, rozdane: 20 }
+  - title: A gdyby talerzy było 0?
+    text: 'Suwak **Talerzy / w pudełku** stoi na $0$. Nie ma komu rozdawać, a pudełko na 0 sztuk nigdy się nie zapełni. **Przez zero nie dzielimy.**'
+    state: { znaczenie: podzial, dzielna: 12, dzielnik: 0, rozdane: 0 }
+parts:
+  - id: koszyk
+    name: Koszyk – dzielna
+    text: 'Wszystkie truskawki na początku. Ich liczba to **dzielna**.'
+  - id: grupy
+    name: Talerze albo pudełka – dzielnik
+    text: 'W podziale **dzielnik** to liczba talerzy. W mieszczeniu – ile sztuk wchodzi do jednego pudełka.'
+  - id: iloraz
+    name: Iloraz
+    text: 'Wynik dzielenia. W podziale: ile na jednym talerzu. W mieszczeniu: ile pełnych pudełek.'
+  - id: sprawdzenie
+    name: Sprawdzenie
+    text: 'Iloraz razy dzielnik musi dać dzielną.'
+```
+
 ```steps
 title: 'Dwa różne znaczenia działania 20 : 4'
 steps:
@@ -44,6 +96,48 @@ text: 'W zapisie $20 : 4 = 5$ liczba **$20$** to **dzielna** (całość, którą
 ```
 
 ## Mnożenie i dzielenie to bliźnięta
+
+```scene
+model: matematyka/prostokat-mnozenia
+title: Prostokąt czytany wstecz
+caption: 'Układamy kratki w równe rzędy, kolumna po kolumnie. Ile kratek wyszło w jednym rzędzie? To wynik dzielenia.'
+height: 420
+params: { tryb: dzielenie }
+controls:
+  - { id: dzielna, label: Kratek, type: slider, min: 1, max: 60, value: 12 }
+  - { id: dzielnik, label: Rzędy, type: slider, min: 1, max: 10, value: 3 }
+  - { id: wypelnij, label: Ułożone kratki, type: slider, min: 0, max: 60, value: 12 }
+  - { id: rodzina, label: Rodzina działań, type: toggle }
+steps:
+  - title: 12 kratek, 3 rzędy
+    text: 'Mamy **12 kratek** i chcemy je ułożyć w **3 równe rzędy**. Kładziemy po jednej do każdego rzędu.'
+    state: { dzielna: 12, dzielnik: 3, wypelnij: 3, rodzina: false }
+  - title: Kolumna po kolumnie
+    text: 'Każda kolumna zabiera 3 kratki. Dokładamy kolejne kolumny, aż kratki się skończą.'
+    state: { dzielna: 12, dzielnik: 3, wypelnij: 9, rodzina: false }
+  - title: Wychodzi prostokąt 3 na 4
+    text: 'Powstał prostokąt: **3 rzędy po 4**. Zatem $12 : 3 = 4$, bo $3 \cdot 4 = 12$.'
+    state: { dzielna: 12, dzielnik: 3, wypelnij: 12, rodzina: false }
+  - title: Rodzina działań
+    text: 'Jeden prostokąt, cztery równości: $3 \cdot 4 = 12$, $4 \cdot 3 = 12$, $12 : 3 = 4$, $12 : 4 = 3$.'
+    state: { dzielna: 12, dzielnik: 3, wypelnij: 12, rodzina: true }
+  - title: 42 pola
+    text: 'Prostokąt $6 \cdot 7$ ma 42 pola. Czytany wstecz daje $42 : 6 = 7$ oraz $42 : 7 = 6$.'
+    state: { dzielna: 42, dzielnik: 6, wypelnij: 42, rodzina: true }
+parts:
+  - id: rzad
+    name: Rząd
+    text: 'Jeden rząd to jedna równa grupa. Jego długość to **iloraz**.'
+  - id: kolumna
+    name: Kolumna
+    text: 'Jedna kolumna to jedna runda: każdy rząd dostaje po jednej kratce.'
+  - id: iloraz
+    name: Iloraz
+    text: 'Ile kratek jest w jednym rzędzie, gdy wszystkie są już ułożone.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Dzielenie sprawdzamy mnożeniem: iloraz razy dzielnik daje dzielną.'
+```
 
 Dzielenie to działanie odwrotne do mnożenia – „cofamy” mnożenie. Jeśli wiesz, że w prostokącie $6 \cdot 7$ są **42** pola, to od razu znasz dwa dzielenia:
 
