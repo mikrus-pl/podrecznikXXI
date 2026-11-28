@@ -25,6 +25,12 @@ export function MiniMarkdown({
       p: ({ children }: { children?: ReactNode }) =>
         inline ? <>{annotate(children)}</> : <p>{annotate(children)}</p>,
       li: ({ children }: { children?: ReactNode }) => <li>{annotate(children)}</li>,
+      // szeroka tabela w widżecie (np. w rozwiązaniu zadania) przewija się w swojej ramce, a nie rozpycha strony
+      table: ({ children }: { children?: ReactNode }) => (
+        <div className="table-wrap">
+          <table>{children}</table>
+        </div>
+      ),
       a: ({ href, children }) => {
         if (href?.startsWith("/")) {
           return <Link to={href}>{children}</Link>;
