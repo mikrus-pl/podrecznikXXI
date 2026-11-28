@@ -26,6 +26,65 @@ Za każdym razem obserwacja prowadzi do jednego, prostego wniosku: **każde źr�
 
 Powietrze w pokoju wydaje się puste i przezroczyste, ale w rzeczywistości jest wypełnione miliardami niewidocznych cząsteczek gazów. Kiedy membrana głośnika (albo struna gitary) zaczyna drgać, wprawia w ruch powietrze tuż obok siebie – dokładnie tak samo, jak dłoń popychająca koniec sprężyny Slinky z poprzedniej lekcji!
 
+Zobacz to w ogromnym powiększeniu i w zwolnionym tempie – najpierw jedno pchnięcie membrany, potem całą falę.
+
+```scene
+model: fizyka/dzwonek-pod-kloszem
+title: Powietrze między głośnikiem a uchem
+caption: 'Model w ogromnym powiększeniu i zwolnieniu: kropki to cząsteczki powietrza (pomijamy ich bezładny ruch cieplny). Przejdź kroki, a potem złap miedzianą membranę i porusz nią w lewo i w prawo.'
+height: 400
+params: { klosz: false }
+controls:
+  - id: ruch
+    label: Membrana
+    type: choice
+    options: [{ value: stoi, label: stoi }, { value: wprzod, label: w przód }, { value: wtyl, label: w tył }, { value: drga, label: drga }]
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+  - { id: pasma, label: Zaznacz zagęszczenia, type: toggle, value: false }
+steps:
+  - title: Powietrze to cząsteczki
+    text: Z lewej miedziana **membrana głośnika**, z prawej **ucho** z błoną bębenkową (biała kreska). Między nimi powietrze – kropki to jego cząsteczki, rozłożone równomiernie. Trzy pomalowaliśmy na niebiesko, żeby łatwiej je śledzić.
+    state: { ruch: stoi, zwolnij: false, pasma: false }
+  - title: Membrana pcha – zagęszczenie
+    text: Membrana wysuwa się w przód i ściska najbliższe cząsteczki. Powstaje **zagęszczenie** – limonkowe pasmo. Popchnięte cząsteczki popychają sąsiadów, więc pasmo samo biegnie dalej, aż do ucha.
+    state: { ruch: wprzod, zwolnij: true, pasma: true }
+  - title: Membrana się cofa – rozrzedzenie
+    text: Teraz membrana cofa się. Cząsteczki przy niej mają więcej miejsca – powstaje **rozrzedzenie**, które biegnie tą samą drogą co zagęszczenie.
+    state: { ruch: wtyl, zwolnij: true, pasma: true }
+  - title: Raz za razem – fala
+    text: Membrana drga bez przerwy. Zagęszczenia i rozrzedzenia wychodzą jedno za drugim i biegną w stronę ucha (limonkowa strzałka). To jest **fala dźwiękowa**.
+    state: { ruch: drga, zwolnij: false, pasma: true }
+  - title: Cząsteczki zostają na miejscu
+    text: Śledź niebieskie cząsteczki. Każda kołysze się w przód i w tył wokół swojej kreski – **wzdłuż** kierunku biegu fali – i nigdzie nie odlatuje. Wędruje samo zaburzenie. Taką falę nazywamy **podłużną**.
+    focus: czasteczka
+    state: { ruch: drga, zwolnij: true, pasma: false }
+  - title: Ucho odbiera drgania
+    text: Zagęszczenia i rozrzedzenia docierają do **błony bębenkowej** i kołyszą nią w tym samym rytmie, w jakim drga membrana. Słupki w prawym dolnym rogu pokazują, że dźwięk dotarł.
+    state: { ruch: drga, zwolnij: false, pasma: true }
+  - title: Twoja kolej
+    text: Złap membranę i porusz nią – raz powoli, raz gwałtownie. Każdy ruch wysyła do ucha własne zaburzenie. Możesz też wybrać „drga” i włączyć cichy **dźwięk** przyciskiem w rogu sceny.
+    state: { ruch: stoi, zwolnij: false, pasma: true }
+parts:
+  - id: zrodlo
+    name: Membrana głośnika
+    text: Drga w przód i w tył i popycha powietrze tuż przed sobą. Każde źródło dźwięku drga. Gdy membrana stoi, możesz ją przeciągać palcem.
+  - id: powietrze
+    name: Cząsteczki powietrza
+    text: W modelu są ogromnie powiększone i stoją spokojnie. Naprawdę bez przerwy bezładnie się poruszają, a ruch wywołany przez falę nakłada się na ten bezład.
+  - id: czasteczka
+    name: Śledzona cząsteczka
+    text: Kreska pod spodem pokazuje jej miejsce spoczynku. Cząsteczka kołysze się wokół niego w przód i w tył – naprawdę o ułamek milimetra – i nie wędruje razem z falą.
+  - id: zageszczenie
+    name: Zagęszczenie i rozrzedzenie
+    text: Limonkowe pasmo to miejsce, w którym cząsteczki są ściśnięte, czyli **zagęszczenie**. Między pasmami jest ich mniej – to **rozrzedzenie**. Pasma biegną, cząsteczki zostają.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Fala biegnie od źródła do ucha i niesie **energię**. Cząsteczki drgają wzdłuż tej samej linii – dlatego falę nazywamy podłużną.
+  - id: ucho
+    name: Ucho
+    text: Biała kreska to **błona bębenkowa**. Fala kołysze nią tak samo, jak membrana kołysała powietrzem – tylko z opóźnieniem, bo fala musiała dobiec.
+```
+
 ```steps
 title: Podróż fali dźwiękowej z głośnika do ucha
 steps:
@@ -59,6 +118,71 @@ text: 'Kiedy kolega woła z drugiego końca boiska, cząsteczki powietrza z jego
 ## Czy w kosmosie słychać wybuchy? Dzwonek pod kloszem
 
 Skoro dźwięk to wędrujące zagęszczenia i rozrzedzenia cząsteczek ośrodka, to postawmy hipotezę: **co się stanie, jeśli zabierzemy całe powietrze wokół źródła dźwięku?**
+
+Zanim przeczytasz, jak to doświadczenie wygląda w szkolnej pracowni, przeprowadź je w modelu.
+
+```scene
+model: fizyka/dzwonek-pod-kloszem
+title: Dzwonek pod kloszem – ile powietrza, tyle dźwięku
+caption: 'U góry doświadczenie, u dołu zbliżenie drogi od dzwonka do ucha (ruch zwolniony, cząsteczki ogromnie powiększone, bez bezładnego ruchu cieplnego). Przejdź kroki, a potem przejmij pompę – przesuwaj suwak powietrza.'
+height: 480
+controls:
+  - { id: powietrze, label: Powietrze pod kloszem, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: dzwoni, label: Dzwonek włączony, type: toggle, value: false }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+  - { id: pasma, label: Zaznacz zagęszczenia, type: toggle, value: false }
+steps:
+  - title: Klosz pełen powietrza
+    text: Pod szklanym **kloszem** wisi na nitkach dzwonek elektryczny. Szare kropki to cząsteczki powietrza – pod kloszem jest ich tyle samo co na zewnątrz (manometr pompy pokazuje 100%). Na dole **zbliżenie** drogi od czaszy dzwonka do ucha.
+    state: { powietrze: 100, dzwoni: false, zwolnij: false, pasma: false }
+  - title: Dzwonek dzwoni
+    text: Młoteczek uderza w czaszę, czasza drga i popycha powietrze. Zagęszczenia (limonkowe pasma) biegną przez powietrze pod kloszem i trącają szkło, a szkło przekazuje drgania powietrzu na zewnątrz. Po chwili fala dociera do ucha – **słychać głośno**.
+    state: { powietrze: 100, dzwoni: true, zwolnij: false, pasma: true }
+  - title: Powietrze drga w miejscu
+    text: Niebieskie cząsteczki kołyszą się wokół swoich kresek. Żadna nie przelatuje od dzwonka do ucha – przez szkło i tak by nie przeszła. Wędruje samo **zaburzenie**.
+    focus: czasteczka
+    state: { powietrze: 100, dzwoni: true, zwolnij: true, pasma: false }
+  - title: Pompa zabiera powietrze
+    text: Pod kloszem zostało 40% cząsteczek. Czasza drga tak samo mocno jak przedtem, ale ma mniej cząsteczek do popychania, więc szkło dostaje słabsze pchnięcia. Fala na zewnątrz słabnie – dźwięk jest **cichszy**.
+    state: { powietrze: 40, dzwoni: true, zwolnij: false, pasma: true }
+  - title: Prawie próżnia
+    text: Zostało 5% powietrza. Nieliczne cząsteczki ledwo trącają szkło. Młoteczek uderza jak przedtem, a do ucha dociera już tylko ślad dźwięku.
+    state: { powietrze: 5, dzwoni: true, zwolnij: false, pasma: true }
+  - title: Próżnia – cisza
+    text: Pod kloszem nie ma już czego zagęszczać ani rozrzedzać. Czasza drga w pustce, szkło stoi, powietrze na zewnątrz jest spokojne. **Widać**, że dzwonek dzwoni – ale nic nie **słychać**.
+    state: { powietrze: 0, dzwoni: true, zwolnij: false, pasma: true }
+  - title: Wpuszczamy powietrze
+    text: Otwieramy zawór. Cząsteczki wracają pod klosz, fala znów ma czym biec – dźwięk wraca. Dźwięk potrzebuje **ośrodka**.
+    state: { powietrze: 100, dzwoni: true, zwolnij: false, pasma: true }
+  - title: Twoja kolej
+    text: Przesuwaj suwak powietrza i patrz na słupki przy uchu. Jeśli chcesz, włącz cichy **dźwięk** przyciskiem w rogu sceny – będzie cichł razem z ubywaniem powietrza.
+    state: { dzwoni: true, zwolnij: false, pasma: false }
+parts:
+  - id: dzwonek
+    name: Dzwonek elektryczny
+    text: Młoteczek uderza w metalową **czaszę** kilkanaście razy na sekundę, a czasza drga. W zbliżeniu czasza to miedziana ściana z lewej – gdy dzwonek jest wyłączony, możesz ją przeciągać palcem.
+  - id: nitki
+    name: Nitki
+    text: Dzwonek wisi na miękkich nitkach, żeby drgania nie uciekały do talerza pompy i dalej przez stół. Jedyną drogą dla dźwięku zostaje wtedy powietrze pod kloszem.
+  - id: klosz
+    name: Szklany klosz
+    text: Szczelnie przykrywa dzwonek. Samo szkło przenosi drgania – powietrze trąca je od środka, a ono trąca powietrze na zewnątrz. W zbliżeniu to jasny pasek pośrodku.
+  - id: pompa
+    name: Pompa próżniowa z manometrem
+    text: Wysysa powietrze spod klosza. Manometr pokazuje, ile go zostało – 100% to zwykłe powietrze w klasie, a 0% to **próżnia**.
+  - id: powietrze
+    name: Powietrze pod kloszem
+    text: Im mniej cząsteczek, tym słabiej popychają szkło. Gdy nie ma żadnej, czasza nie ma czego zagęszczać – fala nie powstaje.
+  - id: otoczenie
+    name: Powietrze na zewnątrz
+    text: Tutaj cząsteczek jest zawsze tyle samo. Gdy szkło drga, przekazują drgania dalej, aż do ucha.
+  - id: czasteczka
+    name: Śledzona cząsteczka
+    text: Kołysze się w przód i w tył wokół swojej kreski – wzdłuż kierunku biegu fali. Nie wędruje od dzwonka do ucha.
+  - id: ucho
+    name: Ucho
+    text: Błona bębenkowa (biała kreska w zbliżeniu) kołysze się tak, jak dociera do niej fala. Słupki i napis pokazują, ile słychać.
+```
 
 Można to sprawdzić w słynnym szkolnym doświadczeniu z **dzwonkiem elektrycznym pod szklanym kloszem** połączonym z pompą próżniową:
 

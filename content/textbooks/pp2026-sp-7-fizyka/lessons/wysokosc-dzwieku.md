@@ -26,6 +26,48 @@ Doświadczenie z linijką odkrywa kluczową zasadę akustyki: **wysokość dźwi
 - **Większa częstotliwość** (szybsze drgania, więcej cykli w $1\ \text{s}$) → **dźwięk wyższy**.
 - **Mniejsza częstotliwość** (wolniejsze drgania, mniej cykli w $1\ \text{s}$) → **dźwięk niższy**.
 
+Zobacz to na kamertonach różnej wielkości – w zwolnionym tempie.
+
+```scene
+model: fizyka/wysokosc-i-glosnosc
+title: Kamerton – im szybciej drga, tym wyższy dźwięk
+caption: 'Ruch jest zwolniony 340 razy, a cząsteczki powietrza ogromnie powiększone. Limonkowa linia to wykres fali – jej grzbiety leżą dokładnie nad zagęszczeniami powietrza.'
+height: 460
+params: { tryb: fala, zrodlo: kamerton, amplituda: 60, klamry: brak, wskazniki: wysokosc }
+controls:
+  - { id: czestotliwosc, label: Częstotliwość f, type: slider, min: 220, max: 680, step: 4, value: 440, unit: Hz }
+  - { id: gra, label: Kamerton drga, type: toggle, value: false }
+steps:
+  - title: Kamerton czeka
+    text: Miedziane widełki to **kamerton**. Obok pasek z trzema metrami powietrza – cząsteczki stoją spokojnie, a wykres fali nad nimi jest płaski. Cisza.
+    state: { gra: false, czestotliwosc: 440 }
+  - title: Wzorcowe 440 Hz
+    text: 'Uderzony kamerton drga $440$ razy na sekundę. Każde wychylenie ramion ściska powietrze – w prawo biegną zagęszczenia, a wykres rysuje nad nimi grzbiety. Wskaźnik u dołu pokazuje, jak wysoki jest dźwięk.'
+    state: { gra: true, czestotliwosc: 440 }
+  - title: Większy kamerton – 256 Hz
+    text: 'Dłuższe ramiona drgają **wolniej**. Zagęszczenia wychodzą rzadziej, więc na pasku leżą dalej od siebie. Ucho słyszy dźwięk **niższy**.'
+    state: { gra: true, czestotliwosc: 256 }
+  - title: Mniejszy kamerton – 512 Hz
+    text: 'Krótkie ramiona drgają **szybciej** – dwa razy szybciej niż przed chwilą. Zagęszczenia tłoczą się jedno za drugim. Dźwięk jest **wyższy**.'
+    state: { gra: true, czestotliwosc: 512 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak częstotliwości. Zwróć uwagę – zagęszczenia niskiego i wysokiego dźwięku biegną po pasku **tak samo szybko**, zmienia się tylko ich odstęp. Możesz też włączyć cichy **dźwięk** przyciskiem w rogu sceny.'
+    state: { gra: true }
+parts:
+  - id: zrodlo
+    name: Kamerton
+    text: Stalowe widełki, które po uderzeniu drgają zawsze z tą samą częstotliwością. Im krótsze ramiona, tym szybciej drgają. W modelu ich wychylenie jest mocno powiększone.
+  - id: powietrze
+    name: Powietrze przy kamertonie
+    text: Trzy metry powietrza w ogromnym powiększeniu. Limonkowe pasma to **zagęszczenia** – biegną w prawo, a cząsteczki tylko kołyszą się w miejscu.
+  - id: wykres
+    name: Wykres fali
+    text: Pokazuje, jak mocno ściśnięte jest powietrze w każdym miejscu paska. **Grzbiet** leży nad zagęszczeniem, **dolina** nad rozrzedzeniem.
+  - id: wysokosc
+    name: Wysokość dźwięku
+    text: Im większa częstotliwość drgań, tym dalej w prawo stoi znacznik – i tym wyższy ton słyszy ucho.
+```
+
 Muzycy i fizycy dokładnie mierzą częstotliwość każdego dźwięku. Na przykład standardowy **kamerton** stroikowy ma wygrawerowaną liczbę **$440\ \text{Hz}$** – jego ramiona wykonują $440$ pełnych drgań na sekundę, wytwarzając wzorcowy dźwięk $a^1$, do którego stroi się orkiestry na całym świecie! Krótszy, mniejszy kamerton drga szybciej (np. $512\ \text{Hz}$) i brzmi wyżej, a większy i dłuższy drga wolniej (np. $256\ \text{Hz}$) i brzmi niżej.
 
 ```callout
@@ -37,6 +79,64 @@ text: '**Wysokość dźwięku** to cecha pozwalająca odróżnić dźwięki nisk
 ## Częsta pułapka: wysokość to NIE głośność!
 
 W codziennej mowie zdarza się powiedzieć „podkręć muzykę wyżej”, gdy mamy na myśli „zrób głośniej”. W fizyce to **dwie zupełnie różne cechy dźwięku**, które zależą od dwóch różnych wielkości!
+
+Sprawdź to na jednej strunie – masz dwa osobne suwaki.
+
+```scene
+model: fizyka/wysokosc-i-glosnosc
+title: Jedna struna, dwa suwaki – wysokość i głośność
+caption: 'Suwak częstotliwości skraca strunę palcem, suwak amplitudy mówi, jak mocno ją szarpnięto. Wychylenie struny jest narysowane w powiększeniu, a ruch zwolniony 340 razy.'
+height: 470
+params: { tryb: fala, zrodlo: struna }
+controls:
+  - { id: czestotliwosc, label: Częstotliwość f, type: slider, min: 220, max: 680, step: 4, value: 220, unit: Hz }
+  - { id: amplituda, label: Amplituda A, type: slider, min: 0, max: 100, step: 5, value: 25, unit: "%" }
+  - { id: gra, label: Struna drga, type: toggle, value: false }
+steps:
+  - title: Struna czeka
+    text: Z lewej napięta **struna**. Obok pasek powietrza, nad nim wykres fali, a pod spodem dwa wskaźniki – wysokości i głośności dźwięku. Na razie cisza.
+    state: { gra: false, czestotliwosc: 220, amplituda: 25, klamry: brak }
+  - title: Delikatne szarpnięcie
+    text: 'Struna wychyla się tylko trochę – ma **małą amplitudę** $A$. Zagęszczenia powietrza są słabe, grzbiety wykresu niskie. Dźwięk jest **cichy**.'
+    state: { gra: true, czestotliwosc: 220, amplituda: 25, klamry: A }
+  - title: Mocne szarpnięcie
+    text: 'Ta sama struna, ale **duża amplituda**. Zagęszczenia są mocniejsze, grzbiety wyższe – dźwięk jest **głośny**. Spójrz na rytm i odstępy zagęszczeń – nie zmieniły się. To wciąż **ten sam ton**.'
+    state: { gra: true, czestotliwosc: 220, amplituda: 90, klamry: A }
+  - title: Krótsza struna
+    text: 'Palec dociska strunę w połowie długości. Krótsza struna drga **dwa razy szybciej**, zagęszczenia leżą dwa razy gęściej – dźwięk jest **wyższy**. Wskaźnik głośności ani drgnął.'
+    state: { gra: true, czestotliwosc: 440, amplituda: 90, klamry: A }
+  - title: Wysoki i cichy
+    text: Duża częstotliwość, malutka amplituda – jak **pisk komara**. Wysokość i głośność to dwie osobne sprawy.
+    state: { gra: true, czestotliwosc: 680, amplituda: 15, klamry: A }
+  - title: Niski i głośny
+    text: Mała częstotliwość, duża amplituda – jak **dudnienie wielkiego bębna**.
+    state: { gra: true, czestotliwosc: 220, amplituda: 100, klamry: A }
+  - title: Twoja kolej
+    text: Ustaw dźwięk niski i cichy, a potem wysoki i głośny. Który suwak zmienia odstęp zagęszczeń, a który ich siłę? Możesz też włączyć cichy **dźwięk** przyciskiem w rogu sceny.
+    state: { gra: true, klamry: obie }
+parts:
+  - id: zrodlo
+    name: Struna
+    text: Drga między palcem a mostkiem. Im krótsza drgająca część, tym większa częstotliwość – połowa długości to dwa razy szybsze drgania. Mocniejsze szarpnięcie zmienia tylko wychylenie.
+  - id: wykres
+    name: Wykres fali
+    text: Pokazuje, jak mocno ściśnięte jest powietrze wzdłuż paska. **Wysokość** grzbietów mówi o głośności, a ich **odstęp** – o wysokości dźwięku.
+  - id: amplituda
+    name: Amplituda
+    text: 'Klamra $A$ sięga od poziomu spokojnego powietrza (przerywana linia) do szczytu grzbietu. Większa amplituda to **głośniejszy** dźwięk.'
+  - id: dlugosc-fali
+    name: Długość fali
+    text: 'Odstęp od zagęszczenia do następnego zagęszczenia. Klamra mierzy go na pasku – wychodzi $\lambda = \frac{v}{f}$ dla $v = 340\ \text{m/s}$.'
+  - id: powietrze
+    name: Powietrze
+    text: Trzy metry powietrza przy strunie. Limonkowe pasma to zagęszczenia – im większa amplituda, tym wyraźniejsze, a im większa częstotliwość, tym gęściej ułożone.
+  - id: wysokosc
+    name: Wysokość dźwięku
+    text: Zależy tylko od **częstotliwości** – znacznik przesuwa się, gdy zmieniasz długość struny.
+  - id: glosnosc
+    name: Głośność dźwięku
+    text: Zależy od **amplitudy** – znacznik przesuwa się, gdy zmieniasz siłę szarpnięcia.
+```
 
 Weź ponownie tę samą linijkę (nie zmieniaj wystającej długości!) albo szarpnij jedną strunę gitary:
 - Jeśli szarpniesz ją **delikatnie**, wychyli się tylko trochę (**mała amplituda $A$**) – dźwięk będzie **cichy**.
@@ -71,6 +171,56 @@ Postaw obok siebie trzy identyczne szklane butelki:
 - **Butelka C** – prawie pełna (dużo wody, mało powietrza).
 
 Teraz sprawdź dwa sposoby grania na tych samych butelkach – kolejność dźwięków od najniższego do najwyższego będzie... **zupełnie odwrotna**! Dlaczego? W fizyce zawsze warto zadać pytanie: **co właściwie drga?**
+
+Zagraj najpierw w modelu i ułóż butelki od najniższego do najwyższego tonu – osobno dla każdego sposobu.
+
+```scene
+model: fizyka/wysokosc-i-glosnosc
+title: Trzy butelki – stuknij albo dmuchnij
+caption: 'Kliknij „▶” pod butelką, żeby ją zagrać (dźwięk włączysz przyciskiem w rogu sceny). Częstotliwości są orientacyjne – policzone dla butelki 0,5 l.'
+height: 470
+params: { tryb: butelki }
+controls:
+  - id: sposob
+    label: Sposób grania
+    type: choice
+    options: [{ value: stuknij, label: stuknij łyżeczką }, { value: dmuchnij, label: dmuchnij w szyjkę }]
+  - { id: wodaA, label: Woda w butelce A, type: slider, min: 10, max: 90, step: 10, value: 20, unit: "%" }
+  - { id: wodaB, label: Woda w butelce B, type: slider, min: 10, max: 90, step: 10, value: 50, unit: "%" }
+  - { id: wodaC, label: Woda w butelce C, type: slider, min: 10, max: 90, step: 10, value: 80, unit: "%" }
+steps:
+  - title: Trzy butelki
+    text: Butelka **A** jest prawie pusta, **B** napełniona do połowy, **C** prawie pełna. Nad wodą w każdej zostało powietrze (kropki). Zgadnij, zanim klikniesz „▶” – która zabrzmi **najniżej** po stuknięciu łyżeczką?
+    state: { sposob: stuknij, wodaA: 20, wodaB: 50, wodaC: 80, skala: false, codrga: false }
+  - title: Stukamy łyżeczką
+    text: Po stuknięciu drga **szkło razem z wodą** (limonkowy obrys). W butelce C wody jest najwięcej, więc cały układ jest najcięższy i drga **najwolniej**. Na skali u dołu C stoi najniżej, a A najwyżej.
+    state: { sposob: stuknij, wodaA: 20, wodaB: 50, wodaC: 80, graj: CBA }
+  - title: Dmuchamy w szyjkę
+    text: Teraz szkło prawie nie drga – drga **słup powietrza** nad wodą (limonkowe pole, klamra pokazuje jego długość). W butelce C słup jest najkrótszy, więc drga **najszybciej**. Kolejność na skali się **odwróciła**!
+    state: { sposob: dmuchnij, wodaA: 20, wodaB: 50, wodaC: 80, graj: ABC }
+  - title: Jedna reguła
+    text: W obu przypadkach to, co lżejsze albo krótsze, drga szybciej i brzmi wyżej. Trzeba tylko zapytać – **co właściwie drga?** Przełączaj sposób grania i patrz, co zmienia kolor.
+    state: { sposob: stuknij, wodaA: 20, wodaB: 50, wodaC: 80 }
+  - title: Twoja kolej
+    text: Dolej albo odlej wody suwakami tak, żeby przy dmuchaniu wszystkie trzy butelki grały **ten sam ton**. Potem ustaw je tak, żeby przy stukaniu ton rósł od A do C.
+    state: { sposob: dmuchnij }
+parts:
+  - id: butelka
+    name: Szklana butelka
+    text: Trzy jednakowe butelki. Po stuknięciu łyżeczką drgają ich szklane ścianki – razem z wodą, która je obciąża.
+  - id: woda
+    name: Woda
+    text: Przy **stukaniu** jest dodatkowym ciężarem dla szkła – więcej wody to wolniejsze drgania i niższy ton. Przy **dmuchaniu** tylko skraca słup powietrza.
+  - id: slup-powietrza
+    name: Słup powietrza
+    text: Powietrze zamknięte między wodą a wylotem szyjki. Gdy dmuchasz w poprzek szyjki, to ono drga – im krótszy słup, tym szybciej i tym wyższy ton.
+  - id: sposob
+    name: Łyżeczka albo dmuchnięcie
+    text: Dwa sposoby pobudzania tej samej butelki. Łyżeczka wprawia w drgania szkło z wodą, a strumień powietrza nad szyjką – słup powietrza w środku.
+  - id: skala
+    name: Skala wysokości tonu
+    text: Im dalej w prawo, tym wyższy ton. Skala porównuje butelki tylko w obrębie jednego sposobu grania – stukane szkło brzmi w ogóle dużo wyżej niż dmuchane powietrze.
+```
 
 ```steps
 title: Rozwiązujemy zagadkę butelek z wodą

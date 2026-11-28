@@ -28,6 +28,64 @@ title: Trzy złote zasady tego rozdziału
 text: '**1.** Fala mechaniczna przenosi **zaburzenie i energię**, ale **nie przenosi materii** – cząsteczki ośrodka drgają na miejscu. **2.** Każda fala mechaniczna (w tym dźwięk) potrzebuje **ośrodka** – w próżni panuje cisza. **3.** **Wysokość dźwięku** zależy od **częstotliwości $f$**, a **głośność** od **amplitudy $A$**!'
 ```
 
+Trzecią zasadę i wzór $\lambda = \frac{v}{f}$ przypomnij sobie w obrazie – na strunie gitary z zadania 4.
+
+```scene
+model: fizyka/wysokosc-i-glosnosc
+title: 'Przypomnij sobie w obrazie: struna, fala i dwa suwaki'
+caption: 'Struna gitary, a obok trzy metry powietrza w ogromnym powiększeniu (ruch zwolniony 340 razy). Przejdź kroki, a potem ustawiaj suwaki i sprawdzaj swoje rachunki klamrą λ.'
+height: 470
+params: { tryb: fala, zrodlo: struna }
+controls:
+  - { id: czestotliwosc, label: Częstotliwość f, type: slider, min: 220, max: 680, step: 4, value: 220, unit: Hz }
+  - { id: amplituda, label: Amplituda A, type: slider, min: 0, max: 100, step: 5, value: 25, unit: "%" }
+  - { id: gra, label: Struna drga, type: toggle, value: false }
+steps:
+  - title: Wolna struna
+    text: Struna czeka na szarpnięcie. Powietrze obok jest spokojne, a wykres fali płaski. Zanim pójdziesz dalej, przypomnij sobie – co decyduje o **głośności**, a co o **wysokości** dźwięku?
+    state: { gra: false, czestotliwosc: 220, amplituda: 25, klamry: brak }
+  - title: Delikatnie
+    text: 'Delikatne szarpnięcie to mała **amplituda** $A$. Klamra na wykresie sięga od środka do grzbietu – nie od doliny do grzbietu! Zagęszczenia są słabe, dźwięk **cichy**.'
+    state: { gra: true, czestotliwosc: 220, amplituda: 25, klamry: A }
+  - title: Mocno
+    text: 'Ta sama struna szarpnięta mocno – amplituda rośnie, dźwięk jest **głośniejszy**. Rytm drgań i odstęp zagęszczeń zostały te same, więc **wysokość** się nie zmieniła.'
+    state: { gra: true, czestotliwosc: 220, amplituda: 90, klamry: A }
+  - title: W połowie długości, delikatnie
+    text: 'Palec skraca strunę o połowę, więc drga ona dwa razy szybciej ($440\ \text{Hz}$) – dźwięk jest **wyższy**. Szarpnięcie było delikatne, więc jest też **cichszy**. Zmieniły się obie cechy, każda z innego powodu.'
+    state: { gra: true, czestotliwosc: 440, amplituda: 25, klamry: A }
+  - title: Długość fali
+    text: 'Klamra $\lambda$ mierzy odstęp od zagęszczenia do **następnego** zagęszczenia (od grzbietu do grzbietu). Przy $340\ \text{Hz}$ wychodzi $1\ \text{m}$, bo $\lambda = \frac{v}{f} = \frac{340\ \text{m/s}}{340\ \text{Hz}}$.'
+    state: { gra: true, czestotliwosc: 340, amplituda: 60, klamry: lambda }
+  - title: 680 Hz
+    text: 'Częstotliwość dwa razy większa, prędkość ta sama – zagęszczenia leżą dwa razy gęściej: $\lambda = \frac{340\ \text{m/s}}{680\ \text{Hz}} = 0{,}5\ \text{m}$. Fale biegną po pasku tak samo szybko jak przedtem.'
+    state: { gra: true, czestotliwosc: 680, amplituda: 60, klamry: lambda }
+  - title: Twoja kolej
+    text: 'Ustaw $f = 500\ \text{Hz}$ i policz w zeszycie $\lambda$. Potem sprawdź wynik klamrą. Na koniec włącz cichy **dźwięk** przyciskiem w rogu sceny i posłuchaj, co robi każdy suwak.'
+    state: { gra: true, klamry: obie }
+parts:
+  - id: zrodlo
+    name: Struna
+    text: Źródło dźwięku. Długość drgającej części ustala **częstotliwość** (krótsza – szybciej), a siła szarpnięcia – **amplitudę**.
+  - id: wykres
+    name: Wykres fali
+    text: Grzbiet leży nad zagęszczeniem powietrza, dolina nad rozrzedzeniem. To obraz fali podłużnej narysowany tak jak fala na sznurze.
+  - id: amplituda
+    name: Amplituda
+    text: 'Największe wychylenie od środka – klamra $A$ sięga od przerywanej linii do grzbietu. Decyduje o **głośności**.'
+  - id: dlugosc-fali
+    name: Długość fali
+    text: 'Odległość między sąsiednimi zagęszczeniami. Scena mierzy ją na pasku, a wynik zgadza się ze wzorem $\lambda = \frac{v}{f}$ dla $v = 340\ \text{m/s}$.'
+  - id: powietrze
+    name: Powietrze
+    text: Cząsteczki kołyszą się w miejscu, a zagęszczenia (limonkowe pasma) biegną w prawo – fala przenosi zaburzenie i energię, nie materię.
+  - id: wysokosc
+    name: Wysokość dźwięku
+    text: Zależy od częstotliwości $f$.
+  - id: glosnosc
+    name: Głośność dźwięku
+    text: Zależy od amplitudy $A$.
+```
+
 ## Połącz i uporządkuj
 
 Zacznijmy od rozgrzewki – połącz pojęcia z ich znaczeniem i ułóż drogę dźwięku ze struny gitary do ucha.
