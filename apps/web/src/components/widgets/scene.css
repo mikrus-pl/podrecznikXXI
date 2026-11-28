@@ -463,8 +463,9 @@
 .svg-part.is-active {
   filter: drop-shadow(0 0 10px var(--w)) brightness(1.15);
 }
+/* przygaszenie tylko kieruje wzrok – rysunek z liczbami i podpisami musi dać się dalej czytać */
 .svg-part.is-dimmed {
-  opacity: 0.28;
+  opacity: 0.5;
 }
 .svg-marker {
   cursor: pointer;
