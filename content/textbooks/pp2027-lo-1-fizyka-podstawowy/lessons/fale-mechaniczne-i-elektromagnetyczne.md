@@ -21,6 +21,77 @@ Każda fala ma swoje źródło (coś musi zadrgać), ma określoną prędkość 
 
 Żeby po powierzchni wody mogła rozchodzić się fala, oczywiście potrzebna jest woda. Żeby fala pobiegła wzdłuż napiętego sznura, musi istnieć sznur, a dźwięk potrzebuje powietrza, wody lub ciała stałego, żeby dotrzeć do naszych uszu. Wszystkie fale, które polegają na drganiach cząsteczek jakiegoś ośrodka materialnego, nazywamy **falami mechanicznymi**. W próżni fale mechaniczne nie mogą istnieć, bo nie ma w niej cząsteczek, które mogłyby przekazywać sobie drgania.
 
+Zobacz to na długiej sprężynie. Jej zwoje grają rolę cząsteczek ośrodka.
+
+```scene
+model: fizyka/fala-na-linie
+title: Fala na sprężynie
+caption: Poruszaj ręką w poprzek albo wzdłuż sprężyny, zmieniaj częstotliwość i śledź niebieski zwój. Możesz też zabrać sprężynę.
+height: 440
+controls:
+  - id: rodzaj
+    label: Ruch ręki
+    type: choice
+    options: [{ value: poprzeczna, label: w poprzek }, { value: podluzna, label: wzdłuż }]
+    value: poprzeczna
+  - { id: czestotliwosc, label: Częstotliwość, type: slider, min: 0.5, max: 2, step: 0.25, value: 1, unit: Hz }
+  - { id: amplituda, label: Wychylenie ręki, type: slider, min: 10, max: 50, step: 5, value: 30, unit: cm }
+  - { id: osrodek, label: Sprężyna (ośrodek), type: toggle, value: true }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Ręka porusza końcem sprężyny
+    text: Ręka rusza końcem długiej sprężyny w górę i w dół. Garb za garbem biegnie wzdłuż sprężyny – to **fala**. Limonkowa strzałka pokazuje, dokąd fala niesie energię.
+    focus: zrodlo
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, czestotliwosc: 1, amplituda: 30, osrodek: true, zwolnij: false }
+  - title: Zwój drga w miejscu
+    text: Śledź niebieski zwój. Podskakuje w górę i w dół, ale zawsze wraca nad tę samą niebieską kreskę. Fala biegnie dalej, a zwoje zostają na swoich miejscach – fala przenosi **energię, nie materię**.
+    focus: zwoj
+    distance: 4.2
+    state: { rodzaj: poprzeczna, zwolnij: true }
+  - title: 'Fala poprzeczna i podłużna'
+    text: Teraz ręka pcha i ciągnie sprężynę wzdłuż. Zwoje na przemian zbliżają się do siebie i oddalają – biegną **zagęszczenia** i **rozrzedzenia**. To fala podłużna, tak rozchodzi się dźwięk w powietrzu. Niebieski zwój drga teraz wzdłuż sprężyny.
+    focus: sprezyna
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: podluzna, zwolnij: false }
+  - title: Długość fali
+    text: Wracamy do fali poprzecznej. Klamra pokazuje **długość fali** λ – odległość między sąsiednimi grzbietami. W czasie jednego drgania ręki fala przesuwa się dokładnie o λ.
+    focus: dlugosc-fali
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, czestotliwosc: 1 }
+  - title: Dwa razy częściej – dwa razy krótsza fala
+    text: Ręka drga dwa razy częściej. Fala biegnie tak samo szybko, więc grzbiety leżą dwa razy gęściej. Odczyt nad sprężyną pokazuje, że iloczyn λ · f się nie zmienia – to **prędkość fali** v.
+    focus: dlugosc-fali
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, czestotliwosc: 2 }
+  - title: Zabieramy ośrodek
+    text: Sprężyny już nie ma. Ręka dalej drga, ale fala nie ma czym biec. Tak jest z każdą falą mechaniczną w próżni. Fala elektromagnetyczna, którą zobaczysz niżej, ośrodka nie potrzebuje.
+    focus: zrodlo
+    camera: [-2.0, 1.8, 9.9]
+    target: [-0.4, -0.12, 0]
+    state: { rodzaj: poprzeczna, czestotliwosc: 1, osrodek: false }
+parts:
+  - id: zrodlo
+    name: Źródło drgań
+    text: Ręka porusza końcem sprężyny. Bez drgającego źródła nie ma fali.
+  - id: sprezyna
+    name: Ośrodek (sprężyna)
+    text: Zwoje przekazują sobie ruch – każdy ciągnie sąsiada. W wodzie robią to cząsteczki wody, w powietrzu cząsteczki powietrza.
+  - id: zwoj
+    name: Jeden zwój
+    text: Drga wokół jednego miejsca (niebieska kreska). W fali poprzecznej w górę i w dół, w podłużnej – wzdłuż sprężyny.
+  - id: dlugosc-fali
+    name: Długość fali (λ)
+    text: Odległość między sąsiednimi grzbietami albo sąsiednimi zagęszczeniami. Im częściej drga ręka, tym krótsza fala.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Tędy płynie energia – od ręki wzdłuż sprężyny.
+```
+
 Ze światłem, sygnałem Wi-Fi czy promieniowaniem cieplnym Słońca jest inaczej. Między Słońcem a Ziemią panuje niemal idealna próżnia, a mimo to światło bez problemu do nas dociera. Dzieje się tak dlatego, że **fala elektromagnetyczna** nie jest drganiem powietrza ani żadnej substancji. Jest ona rozchodzącym się zaburzeniem samego **pola elektromagnetycznego**, w którym zmieniające się pole elektryczne wytwarza pole magnetyczne, a zmieniające się pole magnetyczne z powrotem wytwarza pole elektryczne.
 
 | cecha | fala mechaniczna | fala elektromagnetyczna |
@@ -214,7 +285,7 @@ questions:
     options:
       - text: '$2\text{ m}$'
         correct: true
-      - text: '$0,5\text{ m}$'
+      - text: '$0{,}5\text{ m}$'
         feedback: 'Dzielimy prędkość przez częstotliwość: $\lambda = \frac{340\text{ m/s}}{170\text{ Hz}} = 2\text{ m}$.'
       - text: '$510\text{ m}$'
   - question: Które z wymienionych fal należą do promieniowania jonizującego?

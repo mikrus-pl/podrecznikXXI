@@ -17,6 +17,92 @@ Gdyby Ziemia nie miała atmosfery, jej średnia temperatura powierzchni wynosił
 
 Różnica wynosi aż $33$ stopnie Celsjusza! Skąd bierze się to dodatkowe ciepło, skoro ilość światła docierającego ze Słońca jest w obu przypadkach taka sama? Odpowiedź leży w dwóch prostych faktach fizycznych o falach elektromagnetycznych.
 
+Zanim je nazwiemy, zobacz je w działaniu. W modelu możesz zabrać z powietrza gazy cieplarniane albo dodać ich więcej i obserwować termometr.
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: Słońce, Ziemia i atmosfera
+caption: Zmieniaj ilość gazów cieplarnianych i patrz na termometr oraz bilans energii. Model jest uproszczony – jedna warstwa atmosfery, fale nie w skali, a sekunda w modelu to wiele lat. Liczby są orientacyjne.
+height: 500
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż podczerwień, type: toggle, value: true }
+steps:
+  - title: Słońce świeci światłem widzialnym
+    text: Bardzo gorące Słońce (ok. 5500 °C) wysyła głównie **światło widzialne** – w modelu krótkie, jasne paczki fal. Przechodzą przez powietrze i ogrzewają powierzchnię Ziemi. Część światła odbija się i wraca w kosmos.
+    focus: slonce
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: false }
+  - title: Ziemia odpowiada podczerwienią
+    text: Ogrzana powierzchnia też świeci, tylko jest dużo chłodniejsza od Słońca. Dlatego wysyła **podczerwień** – w modelu dłuższe, szare paczki. Oko ich nie widzi, więc kolor jest umowny. Im cieplejsza powierzchnia, tym więcej paczek.
+    focus: powierzchnia
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: Azot i tlen przepuszczają podczerwień
+    text: Powietrze to głównie cząsteczki dwuatomowe – azot i tlen. Podczerwień przelatuje obok nich i ucieka w kosmos. Termometr pokazuje **−18 °C**. Tyle miałaby Ziemia bez gazów cieplarnianych.
+    focus: azot-tlen
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: Dodajemy gazy cieplarniane
+    text: Teraz w powietrzu są też cząsteczki z trzech atomów – para wodna (H₂O) i dwutlenek węgla (CO₂). Światło widzialne mija je bez przeszkód, ale **podczerwień pochłaniają**. Trafiona cząsteczka jaśnieje i drga.
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Część energii wraca w dół
+    text: Pobudzona cząsteczka po chwili sama wysyła podczerwień – w losową stronę. Część paczek leci w kosmos, a część **z powrotem w dół**. Powierzchnię ogrzewa więc Słońce i dodatkowo podczerwień z atmosfery.
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: 'Nowa równowaga: +15 °C'
+    text: Powierzchnia nagrzewa się, aż odpływ energii w kosmos zrówna się z dopływem ze Słońca – wtedy **bilans energii** wynosi zero. Tak ustala się naturalne **+15 °C**. Ciepła powierzchnia wysyła teraz więcej podczerwieni, niż dostaje światła, bo dogrzewa ją też atmosfera.
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Więcej gazów – cieplej
+    text: Dokładamy dwutlenku węgla (mniej więcej dwa razy tyle). Przez chwilę mniej energii ucieka, niż przychodzi – bilans jest dodatni i planeta się ogrzewa. Temperatura rośnie, aż do nowej, wyższej równowagi (ok. **+18 °C**).
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Bardzo gorąca kula gazu (powierzchnia ok. 5500 °C). Najwięcej energii wysyła w świetle widzialnym.
+  - id: swiatlo
+    name: Światło widzialne
+    text: Krótkie, jasne paczki fal. Atmosfera prawie ich nie zatrzymuje. Część odbija się od chmur, śniegu i lodu i wraca w kosmos (w modelu – od powierzchni).
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: Pochłania światło i się nagrzewa. Jak każde ciało wysyła promieniowanie cieplne – przy jej temperaturze to podczerwień. Gdy jest bardzo zimno, w modelu pokrywa się lodem.
+  - id: podczerwien
+    name: Podczerwień
+    text: Fale dłuższe niż światło czerwone – oko ich nie widzi, w modelu kolor jest umowny. Naprawdę podczerwień Ziemi ma fale ok. 20 razy dłuższe niż światło widzialne, w modelu tylko ok. 3 razy.
+  - id: atmosfera
+    name: Atmosfera
+    text: Warstwa powietrza nad powierzchnią. W modelu jest gruba na pół sceny – naprawdę to cienka powłoka w porównaniu z całą Ziemią.
+  - id: azot-tlen
+    name: Azot i tlen
+    text: Cząsteczki dwuatomowe (N₂, O₂), razem ok. 99% powietrza. Podczerwieni prawie nie pochłaniają.
+  - id: gazy
+    name: Gazy cieplarniane
+    text: Cząsteczki z trzech lub więcej atomów, np. para wodna, dwutlenek węgla i metan. Pochłaniają podczerwień, drgają i oddają energię w losową stronę – także w dół.
+  - id: termometr
+    name: Termometr
+    text: Średnia temperatura powierzchni. Zmienia się stopniowo, aż ustali się równowaga.
+  - id: bilans
+    name: Bilans energii
+    text: Ile energii Ziemia pochłania ze Słońca, a ile ucieka w kosmos (w watach na metr kwadratowy). Gdy dopływ jest większy, planeta się ogrzewa. Gdy oba są równe, temperatura stoi.
+```
+
 ## Fakt 1: Temperatura ciała decyduje o tym, jakie fale ono wysyła
 
 Każde ciało o temperaturze wyższej od zera absolutnego wysyła fale elektromagnetyczne (tzw. **promieniowanie cieplne**), ponieważ ładunki w jego atomach i cząsteczkach nieustannie drgają. Im ciało jest gorętsze, tym szybciej drgają ładunki i tym **krótsze fale** (o większej częstotliwości) dominują w jego promieniowaniu.
@@ -129,7 +215,7 @@ questions:
       - text: natężenie i widmo promieniowania podczerwonego wysyłanego przez skórę
         correct: true
       - text: temperaturę powietrza pomiędzy czołem a termometrem
-        feedback: Gdyby mierzył powietrze, wskazywałby temperaturę pokoju (około $21^\circ\text{C}$), a nie $36,6^\circ\text{C}$.
+        feedback: Gdyby mierzył powietrze, wskazywałby temperaturę pokoju (około $21^\circ\text{C}$), a nie $36{,}6^\circ\text{C}$.
       - text: odbicie czerwonej wiązki lasera od skóry
         feedback: Czerwona kropka to jedynie celownik optyczny; wiele termometrów bezdotykowych w ogóle jej nie ma.
   - question: Co dzieje się z równowagą radiacyjną Ziemi, gdy rośnie stężenie dwutlenku węgla w atmosferze?
