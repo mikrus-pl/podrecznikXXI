@@ -18,6 +18,55 @@ Uwaga na pierwszą myśl! Gdyby ktoś po prostu dodał ułamki $\frac{1}{3} + \f
 
 Najlepszym narzędziem do takich zadań jest prosty **rysunek paskowy** – na jednym pasku od razu widać całą historię!
 
+```scene
+model: matematyka/rysunek-do-zadania
+title: Trasa Hani i Filipa – ułamek całości i ułamek reszty
+caption: Przejdź etapy rysunku. Potem włącz pułapkę i zobacz, co się dzieje, gdy trzy czwarte policzymy od całej trasy.
+height: 480
+params: { zadanie: trasa, etap: 1 }
+controls:
+  - { id: etap, label: Etap rysunku, type: slider, min: 1, max: 5, step: 1, value: 1 }
+  - { id: naiwnie, label: 'Pułapka – drugi ułamek liczony od całej trasy', type: toggle, value: false }
+steps:
+  - title: Cała trasa
+    text: 'Jeden pasek to cała wycieczka: $36\text{ km}$.'
+    state: { etap: 1, naiwnie: false }
+  - title: Jedna trzecia całej trasy
+    text: 'Dzielimy pasek na $3$ równe części po $12\text{ km}$. Przed przerwą rowerzyści przejechali jedną z nich. Pozostała droga to $24\text{ km}$.'
+    state: { etap: 2, naiwnie: false }
+  - title: Reszta dzieli się na nowo
+    text: 'Teraz całością jest **pozostała droga**. Rysujemy ją niżej jako osobny pasek i dzielimy na $4$ równe kawałki po $6\text{ km}$.'
+    state: { etap: 3, naiwnie: false }
+  - title: Trzy czwarte reszty
+    text: 'Po przerwie przejechali $3$ z $4$ kawałków, czyli $18\text{ km}$. Do mety został jeden kawałek: $6\text{ km}$.'
+    state: { etap: 4, naiwnie: false }
+  - title: Jaka to część całej trasy?
+    text: 'Wracamy na górny pasek. Każdą z $3$ części dzielimy na $4$ – cała trasa ma $12$ równych odcinków. Limonkowy kawałek to $2$ z nich: $\frac{2}{12} = \frac{1}{6}$ całej trasy.'
+    state: { etap: 5, naiwnie: false }
+  - title: Pułapka – ułamek od złej całości
+    text: 'Gdyby $\frac{3}{4}$ policzyć od **całej** trasy, wyszłoby $27\text{ km}$. Razem z pierwszymi $12\text{ km}$ to $39\text{ km}$ – więcej niż cała trasa.'
+    state: { etap: 2, naiwnie: true }
+parts:
+  - id: calosc
+    name: Cała trasa
+    text: 'Górny pasek: $36\text{ km}$. Od niego liczymy pierwszy ułamek.'
+  - id: pierwsza
+    name: Przed przerwą
+    text: '$\frac{1}{3}$ całej trasy, czyli $12\text{ km}$.'
+  - id: reszta
+    name: Pozostała droga
+    text: 'Dolny pasek w tej samej skali: $24\text{ km}$. To on jest całością dla drugiego ułamka.'
+  - id: druga
+    name: Po przerwie
+    text: '$\frac{3}{4}$ pozostałej drogi, czyli $18\text{ km}$.'
+  - id: zostalo
+    name: Do mety
+    text: 'Ostatni kawałek pozostałej drogi: $6\text{ km}$, czyli $\frac{1}{6}$ całej trasy.'
+  - id: zapis
+    name: Zapis obliczeń
+    text: 'Działania, które odpowiadają bieżącemu etapowi rysunku.'
+```
+
 ```steps
 title: Rysunek paskowy w akcji – trasa Hani i Filipa
 steps:
@@ -163,6 +212,47 @@ title: Zadanie 2 – dwa wyrażenia z kolejnością działań
 prompt: 'Oblicz wartość każdego wyrażenia, rozpisując działania krok po kroku:  \na) $3\frac{1}{3} - 1\frac{1}{2} \cdot 1\frac{1}{9}$  \nb) $\left(\frac{2}{3} + \frac{1}{6}\right) : \left(\frac{5}{6}\right)^2$'
 hint: 'W podpunkcie a) najpierw wykonaj mnożenie (zamień na ułamki niewłaściwe i skróć!). W podpunkcie b) policz nawias i potęgę, a potem podziel.'
 answer: 'a) Najpierw mnożenie: $1\frac{1}{2} \cdot 1\frac{1}{9} = \frac{3}{2} \cdot \frac{10}{9} = \frac{5}{3} = 1\frac{2}{3}$. Następnie odejmowanie z pożyczeniem całości: $3\frac{1}{3} - 1\frac{2}{3} = 2\frac{4}{3} - 1\frac{2}{3} = 1\frac{2}{3}$.  \nb) Nawias: $\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$. Potęga: $\left(\frac{5}{6}\right)^2 = \frac{25}{36}$. Dzielenie: $\frac{5}{6} : \frac{25}{36} = \frac{5}{6} \cdot \frac{36}{25} = \frac{6}{5} = 1\frac{1}{5}$.'
+```
+
+Zadanie 3 warto zacząć od rysunku – zbuduj go i spróbuj policzyć, zanim zobaczysz dwa ostatnie etapy.
+
+```scene
+model: matematyka/rysunek-do-zadania
+title: Zbiornik z sokiem – rysunek „od końca”
+caption: Nie znamy całości, ale wiemy, ile litrów mają części, które zostały.
+height: 380
+params: { zadanie: zbiornik, etap: 1 }
+controls:
+  - { id: etap, label: Etap rysunku, type: slider, min: 1, max: 5, step: 1, value: 1 }
+steps:
+  - title: Pasek o nieznanej długości
+    text: 'Cały zbiornik to jeden pasek. Nie wiemy, ile ma litrów, ale możemy podzielić go na $7$ równych części – tyle, ile wskazuje mianownik.'
+    state: { etap: 1 }
+  - title: Odlano trzy siódme
+    text: 'Skreślamy $3$ z $7$ części.'
+    state: { etap: 2 }
+  - title: Co zostało?
+    text: 'Zostały $4$ części i wiemy, że to $28\text{ l}$. Twoja kolej: ile litrów ma jedna część? A cały zbiornik?'
+    state: { etap: 3 }
+  - title: Jedna część
+    text: 'Cztery równe części to $28\text{ l}$, więc jedna ma $28 : 4 = 7\text{ l}$. Skreślone części są takie same.'
+    state: { etap: 4 }
+  - title: Cały zbiornik
+    text: 'Siedem części po $7\text{ l}$: $7 \cdot 7 = 49\text{ l}$.'
+    state: { etap: 5 }
+parts:
+  - id: calosc
+    name: Cały zbiornik
+    text: 'Szukana wielkość. Pasek dzielimy na tyle równych części, ile wynosi mianownik ułamka.'
+  - id: pierwsza
+    name: Odlane części
+    text: '$\frac{3}{7}$ zbiornika – trzy z siedmiu części.'
+  - id: reszta
+    name: Części, które zostały
+    text: 'Cztery części, czyli $\frac{4}{7}$ zbiornika. Znamy ich łączną wielkość: $28\text{ l}$.'
+  - id: zapis
+    name: Zapis obliczeń
+    text: 'Najpierw jedna część, potem cały zbiornik.'
 ```
 
 ```reveal

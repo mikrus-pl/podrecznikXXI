@@ -20,6 +20,59 @@ Dobry matematyk działa jak detektyw – spokojnie przechodzi przez **cztery sta
 
 ## Cztery kroki detektywa matematycznego
 
+```scene
+model: matematyka/rysunek-do-zadania
+title: Bieg charytatywny – od treści do rysunku
+caption: Przejdź cztery kroki. W pierwszym kliknij daną, która nie jest potrzebna. W ostatnim włącz pomyłkę i zobacz, jak rysunek ją zdradza.
+height: 480
+params: { zadanie: bieg, etap: 1 }
+controls:
+  - { id: etap, label: Krok detektywa, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: policz, label: Policzone działania (krok 3), type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: blad, label: 'Pomyłka w kroku 4 – dodano 95, zamiast odjąć', type: toggle, value: false }
+steps:
+  - title: 'Krok 1 – dane i pytanie'
+    text: 'Na karteczkach są liczby z treści zadania. Kliknij tę, która nie jest potrzebna, żeby odpowiedzieć na pytanie – zostanie skreślona i nie trafi na rysunek.'
+    state: { etap: 1, policz: 0, blad: false }
+  - title: 'Krok 2 – rysunek'
+    text: 'Trzy paski równo od lewej. Pasek klas IV–VI to pasek klas I–III i jeszcze $68$. Pasek dorosłych jest od niego krótszy o $95$. Klamra z boku to pytanie o sumę.'
+    state: { etap: 2, policz: 0, blad: false }
+  - title: 'Krok 3 – plan'
+    text: 'Każde działanie ma podpis, więc wiadomo, co właśnie liczymy. Na razie znamy tylko pierwszy pasek – reszta to znaki zapytania.'
+    state: { etap: 3, policz: 0, blad: false }
+  - title: Liczymy po kolei
+    text: 'Najpierw klasy IV–VI: $245 + 68 = 313$. Dopiero teraz da się policzyć dorosłych: $313 - 95 = 218$. Wyniki trafiają na paski.'
+    state: { etap: 3, policz: 2, blad: false }
+  - title: Odpowiedź na pytanie
+    text: 'Suma trzech pasków: $245 + 313 + 218 = 776$. Liczba staje przy klamrze – tam, gdzie był znak zapytania.'
+    state: { etap: 3, policz: 3, blad: false }
+  - title: 'Krok 4 – sprawdzenie'
+    text: 'Szacujemy: $250 + 300 + 220 = 770$ – blisko $776$. Rysunek też się zgadza: pasek dorosłych jest krótszy od paska klas IV–VI.'
+    state: { etap: 4, blad: false }
+  - title: Rysunek zdradza pomyłkę
+    text: 'Kto zobaczy liczbę $95$ i odruchowo doda, dostanie $408$ dorosłych. Ich pasek wychodzi najdłuższy, a miał być krótszy od paska klas IV–VI – wracamy do planu.'
+    state: { etap: 4, blad: true }
+parts:
+  - id: dane
+    name: Dane z treści
+    text: 'Liczby wypisane z zadania. Dystans $2\text{ km}$ to dana zbędna – nie mówi nic o liczbie osób.'
+  - id: pytanie
+    name: Pytanie
+    text: 'To, czego szukamy. Odpowiedź na końcu musi dotyczyć właśnie tego pytania.'
+  - id: paski
+    name: Paski
+    text: 'Każda wielkość to jeden pasek. Kawałek „o … więcej” jest limonkowy, kawałek „o … mniej” ma przerywany obrys.'
+  - id: klamra
+    name: Klamra
+    text: 'Obejmuje wszystkie paski, bo pytanie dotyczy sumy. Znak zapytania zamienia się w wynik.'
+  - id: plan
+    name: Plan z podpisami
+    text: 'Działania w kolejności, w jakiej da się je policzyć. Każde zaczyna się od krótkiego podpisu.'
+  - id: sprawdzenie
+    name: Sprawdzenie i odpowiedź
+    text: 'Szacowanie pokazuje, czy wynik ma sens. Na końcu pełna odpowiedź na pytanie.'
+```
+
 ```steps
 title: Rozwiązujemy zadanie o biegu krok po kroku
 steps:
@@ -92,6 +145,45 @@ answer: |
     2. Po drugim przystanku: $37 - 11 + 16 = 26 + 16 = 42$ pasażerów.
   - **Sprawdzenie sprytnym sposobem:** łącznie wysiadło $14 + 11 = 25$ osób, a wsiadło $9 + 16 = 25$ osób! Tyle samo wysiadło, co wsiadło, więc w autobusie nadal są **42 osoby**.
   - **Odpowiedź:** Dalej pojechało 42 pasażerów.
+```
+
+Do zadania 2 przyda się rysunek – zbuduj go i spróbuj policzyć w zeszycie, zanim przejdziesz do dwóch ostatnich kroków.
+
+```scene
+model: matematyka/rysunek-do-zadania
+title: Regał w bibliotece – rysunek do zadania 2
+caption: Trzy półki to trzy paski. Dolny jest sklejony z kopii dwóch pozostałych.
+height: 460
+params: { zadanie: regal, etap: 1 }
+controls:
+  - { id: etap, label: Krok detektywa, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: policz, label: Policzone działania (krok 3), type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: 'Krok 1 – dane i pytanie'
+    text: 'Trzy półki i trzy informacje. Kliknij każdą karteczkę: czy któraś dana jest tu zbędna?'
+    state: { etap: 1, policz: 0 }
+  - title: 'Krok 2 – rysunek'
+    text: 'Pasek środkowej półki jest krótszy od górnego o $19$. Pasek dolnej półki to kopia górnego i kopia środkowego, jedna za drugą.'
+    state: { etap: 2, policz: 0 }
+  - title: Twoja kolej
+    text: 'Plan ma trzy podpisane działania. Policz je w zeszycie, a potem przesuwaj suwak „Policzone działania” i porównuj wyniki.'
+    state: { etap: 3, policz: 0 }
+  - title: Sprawdzenie
+    text: 'Szacowanie: $90 + 70 + 160 = 320$ – blisko $306$. Na rysunku dolny pasek jest najdłuższy, tak jak wynika z treści.'
+    state: { etap: 4 }
+parts:
+  - id: dane
+    name: Dane z treści
+    text: 'W tym zadaniu wszystkie dane są potrzebne.'
+  - id: paski
+    name: Paski półek
+    text: 'Jaśniejsze kawałki to kopie innych pasków: dolna półka mieści tyle książek, ile górna i środkowa razem.'
+  - id: klamra
+    name: Klamra
+    text: 'Pytanie dotyczy wszystkich trzech półek, więc klamra obejmuje trzy paski.'
+  - id: plan
+    name: Plan z podpisami
+    text: 'Najpierw środkowa półka, potem dolna, na końcu suma.'
 ```
 
 ```reveal

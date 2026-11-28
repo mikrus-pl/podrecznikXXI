@@ -20,6 +20,65 @@ Nina odpowiada: „Tak, a do tego jest **3 razy** wyższa od Twojej!”.
 
 Kto ma rację? Oboje! Po prostu użyli **dwóch różnych sposobów porównywania**.
 
+```scene
+model: matematyka/paski-porownania
+title: Dwie wieże – dwa pytania
+caption: Wybierz pytanie. Potem dołóż obojgu po tyle samo klocków i sprawdź, co się zmienia, a co zostaje.
+height: 440
+params: { tryb: porownaj, uklad: wieze, kto1: Bartek, kto2: Nina, a: 6, b: 18, max: 24, min: 1 }
+controls:
+  - id: pytanie
+    label: Pytanie
+    type: choice
+    value: oile
+    options:
+      - { value: oile, label: o ile? }
+      - { value: ilerazy, label: ile razy? }
+  - { id: dodaj, label: Dołóż obojgu po, type: slider, min: 0, max: 6, step: 1, value: 0 }
+  - id: uklad
+    label: Układ
+    type: choice
+    value: wieze
+    options:
+      - { value: wieze, label: wieże }
+      - { value: paski, label: paski }
+steps:
+  - title: Dwie wieże
+    text: 'Wieża Bartka ma $6$ klocków, wieża Niny – $18$. Stoją na tej samej podłodze, więc widać, która jest wyższa.'
+    state: { a: 6, b: 18, dodaj: 0, uklad: wieze, pytanie: "" }
+  - title: O ile wyższa?
+    text: 'Ponad wieżę Bartka wystaje $12$ klocków: $18 - 6 = 12$. To porównanie **różnicowe**.'
+    state: { a: 6, b: 18, dodaj: 0, uklad: wieze, pytanie: oile }
+  - title: Ile razy wyższa?
+    text: 'Wieża Bartka służy za miarkę. W wieży Niny mieści się $3$ razy: $18 : 6 = 3$. To porównanie **ilorazowe**.'
+    state: { a: 6, b: 18, dodaj: 0, uklad: wieze, pytanie: ilerazy }
+  - title: Dokładamy po 6 – różnica
+    text: 'Oboje dokładają po $6$ klocków (jaśniejszy dół wież). Teraz jest $12$ i $24$, a wystający kawałek ten sam: $24 - 12 = 12$.'
+    state: { a: 6, b: 18, dodaj: 6, uklad: wieze, pytanie: oile }
+  - title: Dokładamy po 6 – iloraz
+    text: 'Miarka urosła do $12$ klocków i mieści się już tylko $2$ razy: $24 : 12 = 2$. Różnica została, iloraz się zmienił.'
+    state: { a: 6, b: 18, dodaj: 6, uklad: wieze, pytanie: ilerazy }
+  - title: Wieże kładą się na bok
+    text: 'Położone wieże to **rysunek paskowy** – taki sam, jaki szkicujemy do zadań. Przeciągnij końce pasków i sprawdź inne liczby, na przykład $7$ i $19$.'
+    state: { a: 6, b: 18, dodaj: 0, uklad: paski, pytanie: ilerazy }
+parts:
+  - id: pasek1
+    name: Wieża Bartka
+    text: 'Niższa wieża. Przy pytaniu „ile razy?” to ona jest miarką.'
+  - id: pasek2
+    name: Wieża Niny
+    text: 'Wyższa wieża. Szczyt każdej wieży można przeciągać.'
+  - id: roznica
+    name: Różnica
+    text: 'Klocki wystające ponad niższą wieżę. Ich liczbę daje odejmowanie.'
+  - id: miarka
+    name: Miarka
+    text: 'Kopie niższej wieży odkładane w wyższej. Ich liczbę daje dzielenie; gdy miarka nie mieści się równo, zostaje reszta.'
+  - id: dzialanie
+    name: Działanie
+    text: '„O ile?” – odejmujemy. „Ile razy?” – dzielimy.'
+```
+
 ```steps
 title: Różnica czy iloraz?
 steps:
@@ -66,11 +125,109 @@ W zadaniach tekstowych czasem znamy dwie liczby i szukamy porównania, a czasem 
 | liczba $3$ **razy większa** od $12$ | mnożymy: $12 \cdot 3$ | $36$ |
 | liczba $3$ **razy mniejsza** od $12$ | dzielimy: $12 : 3$ | $4$ |
 
+Zobacz te cztery zdania na paskach:
+
+```scene
+model: matematyka/paski-porownania
+title: Cztery zdania – cztery paski
+caption: Znamy liczbę 12. Wybierz zdanie i zobacz, jak z pierwszego paska powstaje drugi.
+height: 440
+params: { tryb: zbuduj, kto1: znana, kto2: szukana, a: 12, o: 5, razy: 3, relacja: o-wiecej, szyk: prosty }
+controls:
+  - id: relacja
+    label: Szukana liczba jest
+    type: choice
+    value: o-wiecej
+    options:
+      - { value: o-wiecej, label: o 5 większa }
+      - { value: o-mniej, label: o 5 mniejsza }
+      - { value: razy-wiecej, label: 3 razy większa }
+      - { value: razy-mniej, label: 3 razy mniejsza }
+steps:
+  - title: O 5 większa
+    text: 'Drugi pasek to cały pasek $12$ i jeszcze kawałek $5$. Dodajemy: $12 + 5 = 17$.'
+    state: { relacja: o-wiecej, pokaz: 3 }
+  - title: O 5 mniejsza
+    text: 'Drugi pasek jest krótszy o kawałek $5$. Odejmujemy: $12 - 5 = 7$.'
+    state: { relacja: o-mniej, pokaz: 3 }
+  - title: 3 razy większa
+    text: 'Pasek $12$ odkładamy $3$ razy, jeden za drugim. Mnożymy: $12 \cdot 3 = 36$.'
+    state: { relacja: razy-wiecej, pokaz: 3 }
+  - title: 3 razy mniejsza
+    text: 'Pasek $12$ dzielimy na $3$ równe części i bierzemy jedną. Dzielimy: $12 : 3 = 4$.'
+    state: { relacja: razy-mniej, pokaz: 3 }
+parts:
+  - id: pasek1
+    name: Znana liczba
+    text: 'Pasek o długości $12$ – od niego zaczynamy.'
+  - id: pasek2
+    name: Szukana liczba
+    text: 'Pasek zbudowany według zdania: dłuższy albo krótszy od znanego.'
+  - id: roznica
+    name: Kawałek „o 5”
+    text: 'Przy porównaniu „o ile” paski różnią się jednym kawałkiem.'
+  - id: miarka
+    name: Równe części
+    text: 'Przy porównaniu „ile razy” jeden pasek składa się z kilku kopii drugiego.'
+  - id: dzialanie
+    name: Działanie
+    text: 'Cztery zdania – cztery działania: dodawanie, odejmowanie, mnożenie, dzielenie.'
+```
+
 ## Uwaga na odwrócone zdania!
 
 To najczęstsza pułapka w zadaniach! Przeczytaj bardzo uważnie poniższą zagadkę:
 
 > Hania zebrała **32 kasztany**. To **4 razy więcej**, niż zebrał Filip. Ile kasztanów zebrał Filip?
+
+```scene
+model: matematyka/paski-porownania
+title: Kasztany Hani i Filipa – czyj pasek jest dłuższy?
+caption: Przejdź kroki, a potem przełącz sposób czytania zdania i porównaj oba rysunki.
+height: 440
+params: { tryb: zbuduj, kto1: Hania, kto2: Filip, a: 32, razy: 4, relacja: razy-wiecej, szyk: odwrocony, pulapka: prosty, klocki: false }
+controls:
+  - id: szyk
+    label: Kto ma 4 razy więcej?
+    type: choice
+    value: odwrocony
+    options:
+      - { value: odwrocony, label: Hania (tak mówi zdanie) }
+      - { value: prosty, label: Filip (pułapka) }
+steps:
+  - title: Przeczytaj zdanie
+    text: '„Hania zebrała $32$ kasztany. To $4$ razy więcej, niż zebrał Filip”. Słowo „więcej” kusi, żeby mnożyć. Najpierw rysunek!'
+    focus: zdanie
+    state: { szyk: odwrocony, pokaz: 0 }
+  - title: Kto ma więcej?
+    text: 'Więcej ma **Hania**. Jej pasek to $4$ równe części, a pasek Filipa to jedna taka część – Filip ma $4$ razy **mniej**.'
+    state: { szyk: odwrocony, pokaz: 1 }
+  - title: Działanie
+    text: 'Szukamy jednej z czterech równych części, więc dzielimy: $32 : 4 = 8$ kasztanów.'
+    state: { szyk: odwrocony, pokaz: 2 }
+  - title: Sprawdzenie
+    text: 'Czy $32$ to $4$ razy więcej niż $8$? $8 \cdot 4 = 32$ – zgadza się.'
+    state: { szyk: odwrocony, pokaz: 3 }
+  - title: A gdyby pomnożyć?
+    text: 'Kto odruchowo liczy $32 \cdot 4 = 128$, rysuje dłuższy pasek Filipowi. A zdanie mówi wyraźnie, że więcej kasztanów ma Hania – rysunek zdradza pomyłkę.'
+    state: { szyk: prosty, pokaz: 2 }
+parts:
+  - id: zdanie
+    name: Zdanie z zadania
+    text: 'Różowe słowo „więcej” stoi przy Hani – to ona ma więcej, a szukamy liczby Filipa.'
+  - id: pasek1
+    name: Pasek Hani
+    text: 'Znana liczba: $32$ kasztany.'
+  - id: pasek2
+    name: Pasek Filipa
+    text: 'Szukana liczba. Z rysunku widać, czy ma wyjść większa, czy mniejsza od $32$.'
+  - id: miarka
+    name: Równe części
+    text: 'Porównanie „ile razy” dzieli dłuższy pasek na równe części wielkości krótszego.'
+  - id: dzialanie
+    name: Działanie i sprawdzenie
+    text: 'Krótszy pasek przy porównaniu „ile razy” – dzielimy. Sprawdzamy mnożeniem.'
+```
 
 W zdaniu pada słowo **„więcej”**, więc łatwo odruchowo pomnożyć $32 \cdot 4 = 128$. Stop! Sprawdź, kto ma więcej kasztanów:
 - Hania ma 32 kasztany i to **ona** ma 4 razy więcej.

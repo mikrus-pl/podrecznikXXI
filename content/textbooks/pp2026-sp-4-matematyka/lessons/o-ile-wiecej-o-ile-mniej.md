@@ -21,6 +21,47 @@ $$158 - 142 = 16$$
 
 ## Porównywanie różnicowe na paskach
 
+```scene
+model: matematyka/paski-porownania
+title: Dwa paski i jeden wystający kawałek
+caption: Przeciągnij koniec paska Antka albo Zuzi. Limonkowy kawałek to różnica – ten sam w obu zdaniach.
+height: 440
+params: { tryb: porownaj, kto1: Antek, kto2: Zuzia, jedn: cm, a: 142, b: 158, max: 200, min: 100, pytanie: oile }
+controls:
+  - { id: a, label: Antek, type: slider, min: 100, max: 190, step: 1, value: 142, unit: cm }
+  - { id: b, label: Zuzia, type: slider, min: 100, max: 190, step: 1, value: 158, unit: cm }
+  - { id: dodaj, label: Oboje rosną o, type: slider, min: 0, max: 10, step: 1, value: 0, unit: cm }
+steps:
+  - title: Dwa paski równo od lewej
+    text: 'Pasek Antka ma długość $142$, pasek Zuzi – $158$. Oba zaczynają się w tym samym miejscu, więc od razu widać, który jest dłuższy.'
+    state: { a: 142, b: 158, dodaj: 0, pytanie: "" }
+  - title: Liczy się tylko to, co wystaje
+    text: 'Do przerywanej linii oba paski są jednakowe. Limonkowy kawałek wystaje z paska Zuzi – i dokładnie tego kawałka brakuje paskowi Antka.'
+    state: { a: 142, b: 158, dodaj: 0, pytanie: oile }
+  - title: Jedno odejmowanie, dwa zdania
+    text: 'Długość kawałka to $158 - 142 = 16$. Ten sam wynik czytamy na dwa sposoby: Zuzia jest o $16\text{ cm}$ wyższa, Antek jest o $16\text{ cm}$ niższy.'
+    state: { a: 142, b: 158, dodaj: 0, pytanie: oile }
+  - title: Oboje rosną o tyle samo
+    text: 'Za jakiś czas oboje urosną o $10\text{ cm}$. Paski są dłuższe o jaśniejszy początek, ale wystający kawałek się nie zmienił: $168 - 152 = 16$.'
+    state: { a: 142, b: 158, dodaj: 10, pytanie: oile }
+  - title: Twoja kolej
+    text: 'Przeciągnij końce pasków. Ustaw Antka na $150$, a Zuzię na $135$ – kto jest teraz wyższy i o ile? Sprawdź odejmowaniem.'
+    state: { dodaj: 0, pytanie: oile }
+parts:
+  - id: pasek1
+    name: Pasek Antka
+    text: 'Długość paska to wzrost Antka. Koniec paska można przeciągać.'
+  - id: pasek2
+    name: Pasek Zuzi
+    text: 'Dłuższy pasek to większa liczba. Część do przerywanej linii pokrywa się z paskiem Antka.'
+  - id: roznica
+    name: Różnica
+    text: 'Wystający kawałek dłuższego paska i przerywany obrys przy krótszym to ta sama długość: różnica obu liczb.'
+  - id: dzialanie
+    name: Odejmowanie
+    text: 'Od większej liczby odejmujemy mniejszą. Wynik odpowiada na oba pytania: „o ile więcej?” i „o ile mniej?”.'
+```
+
 Kiedy porównujemy dwie wielkości, najwygodniej wyobrazić sobie dwa poziome paski ustawione jeden pod drugim, równo od lewej strony:
 - dłuższy pasek to większa liczba (tu: **158 cm** – Zuzia),
 - krótszy pasek to mniejsza liczba (tu: **142 cm** – Antek),
@@ -54,6 +95,68 @@ Wiele osób w szkole stosuje zgubny skrót: widzę w zadaniu słowo „więcej�
 - **Zdanie B:** Kuba ma **34** naklejki – to **o 12 naklejek więcej**, niż ma Maja. Ile naklejek ma Maja?
 
 W obu zdaniach pada słowo **„więcej”**, ale odpowiedzi są zupełnie różne! Dlaczego? Sprawdźmy na paskach!
+
+```scene
+model: matematyka/paski-porownania
+title: To samo słowo „więcej” – dwa różne paski
+caption: Przełącz zdanie A i zdanie B. Zanim wybierzesz działanie, sprawdź, czyj pasek jest dłuższy.
+height: 440
+params: { tryb: zbuduj, kto1: Kuba, kto2: Maja, a: 34, o: 12, relacja: o-wiecej, szyk: prosty, klocki: false }
+controls:
+  - id: szyk
+    label: Zdanie
+    type: choice
+    value: prosty
+    options:
+      - { value: prosty, label: 'A – Maja ma o 12 … niż Kuba' }
+      - { value: odwrocony, label: 'B – Kuba ma 34, to o 12 … niż Maja' }
+  - id: relacja
+    label: Słowo w zdaniu
+    type: choice
+    value: o-wiecej
+    options:
+      - { value: o-wiecej, label: więcej }
+      - { value: o-mniej, label: mniej }
+steps:
+  - title: Zdanie A – kto ma więcej?
+    text: '„Maja ma o $12$ naklejek więcej niż Kuba”. Dłuższy pasek ma **Maja**: to cały pasek Kuby i jeszcze limonkowy kawałek.'
+    state: { szyk: prosty, relacja: o-wiecej, pokaz: 1 }
+  - title: Zdanie A – działanie
+    text: 'Szukamy dłuższego paska, więc dodajemy: $34 + 12 = 46$ naklejek.'
+    state: { szyk: prosty, relacja: o-wiecej, pokaz: 2 }
+  - title: Zdanie B – stop!
+    text: '„Kuba ma $34$ naklejki – to o $12$ więcej, niż ma Maja”. Znowu słowo „więcej”. Zanim cokolwiek policzysz: czyj pasek jest dłuższy?'
+    focus: zdanie
+    state: { szyk: odwrocony, relacja: o-wiecej, pokaz: 0 }
+  - title: Dłuższy pasek ma Kuba
+    text: 'To **Kuba** ma więcej. Pasek Mai jest krótszy o limonkowy kawałek – Maja ma o $12$ **mniej**.'
+    state: { szyk: odwrocony, relacja: o-wiecej, pokaz: 1 }
+  - title: Zdanie B – działanie
+    text: 'Szukamy krótszego paska, więc odejmujemy: $34 - 12 = 22$ naklejki.'
+    state: { szyk: odwrocony, relacja: o-wiecej, pokaz: 2 }
+  - title: Sprawdzenie
+    text: 'Czy $34$ to o $12$ więcej niż $22$? $22 + 12 = 34$ – zgadza się.'
+    state: { szyk: odwrocony, relacja: o-wiecej, pokaz: 3 }
+  - title: A gdy w zdaniu jest „mniej”?
+    text: '„Kuba ma $34$ naklejki – to o $12$ mniej, niż ma Maja”. Słowo „mniej”, a pasek Mai jest dłuższy: $34 + 12 = 46$.'
+    state: { szyk: odwrocony, relacja: o-mniej, pokaz: 3 }
+parts:
+  - id: zdanie
+    name: Zdanie z zadania
+    text: 'Podkreślone słowo jeszcze nie mówi, jakie działanie wybrać. W zdaniu odwróconym (różowe słowo) prowadzi do działania odwrotnego.'
+  - id: pasek1
+    name: Pasek Kuby
+    text: 'Znana liczba: $34$ naklejki.'
+  - id: pasek2
+    name: Pasek Mai
+    text: 'Szukana liczba. Najpierw ustalamy, czy ten pasek jest dłuższy, czy krótszy od paska Kuby.'
+  - id: roznica
+    name: Kawałek 12
+    text: 'O tyle różnią się paski. Wystaje z paska tej osoby, która ma więcej.'
+  - id: dzialanie
+    name: Działanie i sprawdzenie
+    text: 'Dłuższy pasek – dodajemy. Krótszy pasek – odejmujemy. Sprawdzamy działaniem odwrotnym.'
+```
 
 ```steps
 title: Rozbrajamy zdanie-pułapkę (Zdanie B)
