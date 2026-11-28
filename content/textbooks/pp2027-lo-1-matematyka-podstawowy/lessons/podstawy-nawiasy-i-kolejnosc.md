@@ -52,6 +52,53 @@ steps:
 done: Teraz ta hierarchia ma sens!
 ```
 
+Te same piętra widać na rysunku: każde działanie to pudełko, w którym leżą jego składniki. Policzyć można tylko pudełko, w którym są już same liczby.
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Paczki w paczkach
+caption: Kliknij podświetlone pudełko albo przesuń suwak, żeby policzyć kolejne działanie. Przełącznik „rozpakuj” pokazuje, co kryje się w paczce.
+height: 440
+params: { wyrazenie: podstawa }
+controls:
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozpakuj, label: Rozpakuj mnożenie, type: toggle }
+steps:
+  - title: Dwie paczki
+    text: 'W zapisie $2 + 3 \cdot 4$ mnożenie $3 \cdot 4$ siedzi w osobnym, mniejszym pudełku – w środku dużego pudełka z dodawaniem.'
+    focus: paczka
+    state: { wyrazenie: podstawa, krok: 0, rozpakuj: false }
+  - title: Co jest w paczce?
+    text: 'Paczka $3 \cdot 4$ to skrót dodawania $4 + 4 + 4$. Dopóki jej nie rozpakujesz, nie wiesz, ile naprawdę dodajesz do dwójki.'
+    focus: nastepne
+    state: { wyrazenie: podstawa, krok: 0, rozpakuj: true }
+  - title: Najpierw wnętrze
+    text: 'Liczymy pudełko, w którym są same liczby: $3 \cdot 4 = 12$. Paczka zamienia się w zwykłą liczbę.'
+    state: { wyrazenie: podstawa, krok: 1, rozpakuj: false }
+  - title: Na końcu dodawanie
+    text: 'Zostaje $2 + 12 = 14$. Gdyby liczyć po kolei od lewej, wyszłoby błędne $20$.'
+    focus: wynik
+    state: { wyrazenie: podstawa, krok: 2 }
+  - title: Mnożenie i dzielenie są równe
+    text: 'W zapisie $2 + 18 : 3 \cdot 2$ dzielenie i mnożenie stoją obok siebie. Liczymy je **od lewej**: najpierw $18 : 3$.'
+    focus: nastepne
+    state: { wyrazenie: kolejnosc, krok: 0 }
+  - title: Krok po kroku
+    text: 'Potem $6 \cdot 2 = 12$, a na końcu $2 + 12 = 14$. Przesuń suwak albo klikaj pudełka i sprawdź każdy krok.'
+    focus: wynik
+    state: { wyrazenie: kolejnosc, krok: 3 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: 'Największe pudełko to całe wyrażenie. Jego wynik poznasz dopiero wtedy, gdy wszystkie mniejsze pudełka zamienią się w liczby.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Podświetlone pudełko zawiera same liczby i ma najwyższe piętro w kolejności działań. Kliknij je, żeby je policzyć.'
+  - id: wynik
+    name: Co już policzono
+    text: Pod rysunkiem widać ostatni krok i to, co liczymy teraz – razem z powodem.
+```
+
 ## Po co są nawiasy i dlaczego minus przed nawiasem jest tak zdradliwy?
 
 Nawias pełni dwie proste role: zmienia kolejność liczenia (każe coś policzyć wcześniej) oraz **pakuje całe wyrażenie w jedną całość**.
@@ -78,6 +125,47 @@ $$
 
 Sprawdźmy to na liczbach z góry: $10 - (4 - 1) = 10 - 4 + 1 = 7$. Zgadza się co do joty! Gdyby ktoś zmienił znak tylko pierwszej liczbie i napisał $10 - 4 - 1$, dostałby błędny wynik $5$.
 
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Minus przed nawiasem
+caption: Włącz „opuść nawias” i patrz na znaki w środku. Suwak liczy kolejne działania – wynik wychodzi ten sam.
+height: 420
+params: { wyrazenie: minus }
+controls:
+  - { id: opusc, label: Opuść nawias, type: toggle }
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Minus stoi przed całą paczką
+    text: 'W zapisie $10 - (4 - 1)$ minus nie dotyczy samej czwórki. Odejmujemy **całe pudełko** $(4 - 1)$.'
+    focus: minus
+    state: { opusc: false, krok: 0 }
+  - title: Najpierw środek
+    text: 'Możesz po prostu policzyć wnętrze: $4 - 1 = 3$, a potem $10 - 3 = 7$.'
+    focus: wynik
+    state: { opusc: false, krok: 2 }
+  - title: Opuszczamy nawias
+    text: 'Gdy w środku są litery, nawias trzeba opuścić. Minus zmienia wtedy znak **każdego** wyrazu: $-(4 - 1) = -4 + 1$. Zmienione znaki są podświetlone.'
+    focus: paczka
+    state: { opusc: true, krok: 0 }
+  - title: Ten sam wynik
+    text: 'Liczymy od lewej: $10 - 4 = 6$, potem $6 + 1 = 7$. Wychodzi tyle samo co przed opuszczeniem nawiasu – i o to chodzi.'
+    focus: wynik
+    state: { opusc: true, krok: 2 }
+parts:
+  - id: minus
+    name: Minus przed nawiasem
+    text: 'Działa jak mnożenie całego nawiasu przez $-1$, więc zmienia znak każdego wyrazu w środku.'
+  - id: nawias
+    name: Nawias
+    text: Pakuje kilka wyrazów w jedną całość. Wszystko, co stoi przed nim, działa na całą paczkę.
+  - id: paczka
+    name: Całe wyrażenie
+    text: Z nawiasem i bez niego to wciąż to samo wyrażenie o tej samej wartości.
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok i to, co liczymy teraz.
+```
+
 ```callout
 kind: zapamietaj
 title: Złota reguła opuszczania nawiasu
@@ -102,6 +190,43 @@ Właśnie dlatego **NIE WOLNO** skracać pojedynczego składnika w dodawaniu ani
 
 - **W mnożeniu skracać wolno:** $\frac{6 \cdot 4}{2} = 3 \cdot 4 = 12$ (tutaj cała góra to jedna paczka iloczynu).
 - **W dodawaniu dzielisz KAŻDY składnik:** $\frac{6 + 4}{2} = \frac{6}{2} + \frac{4}{2} = 3 + 2 = 5$.
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Ukryty nawias w kresce ułamkowej
+caption: Włącz „pokaż ukryte nawiasy”. Suwak liczy kolejne działania.
+height: 420
+params: { wyrazenie: ulamek }
+controls:
+  - { id: nawiasy, label: Pokaż ukryte nawiasy, type: toggle }
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Nie widać nawiasów…
+    text: 'W ułamku $\frac{6 + 4}{2}$ nikt nie napisał nawiasów. Ale cała góra leży w jednym pudełku.'
+    focus: kreska
+    state: { nawiasy: false, krok: 0 }
+  - title: …a jednak są
+    text: 'Kreska ułamkowa działa jak nawias wokół całej góry i całego dołu: $(6 + 4) : 2$.'
+    focus: paczka
+    state: { nawiasy: true, krok: 0 }
+  - title: Najpierw cała góra
+    text: 'Liczymy pudełko w liczniku: $6 + 4 = 10$. Dopiero potem dzielimy: $10 : 2 = 5$.'
+    focus: wynik
+    state: { nawiasy: true, krok: 2 }
+parts:
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Oznacza dzielenie całej góry przez cały dół – jak nawias wokół licznika i wokół mianownika.'
+  - id: paczka
+    name: Cały ułamek
+    text: Licznik i mianownik to osobne paczki. Każdą liczysz do końca, zanim podzielisz.
+  - id: nastepne
+    name: Następne działanie
+    text: Kliknij podświetlone pudełko, żeby je policzyć.
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok i to, co liczymy teraz.
+```
 
 ## Cztery działania na ułamkach w jednej pigułce
 
@@ -148,7 +273,7 @@ questions:
     options:
       - text: '$14$'
         correct: true
-      - text: '$18,5$'
+      - text: '$18{,}5$'
         feedback: 'Nie mnożymy $4 \cdot 2$ przed dzieleniem! Dzielenie i mnożenie mają ten sam priorytet i wykonujemy je od lewej do prawej: $12 : 4 = 3$, potem $3 \cdot 2 = 6$, i na końcu $20 - 6 = 14$.'
       - text: '$4$'
         feedback: 'Najpierw wykonujemy dzielenie i mnożenie, a dopiero na końcu odejmujemy od $20$.'
@@ -169,7 +294,7 @@ questions:
         feedback: 'Przy dodawaniu ułamków nie dodajemy mianowników! Trzeba sprowadzić je do wspólnego mianownika $6$: $\frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.'
   - question: 'Ile wynosi $\frac{2}{5} : \frac{4}{15}$?'
     options:
-      - text: '$\frac{3}{2}$ (czyli $1,5$)'
+      - text: '$\frac{3}{2}$ (czyli $1{,}5$)'
         correct: true
       - text: '$\frac{8}{75}$'
         feedback: 'Tak byłoby przy mnożeniu. Przy dzieleniu mnożymy przez odwrotność drugiego ułamka: $\frac{2}{5} \cdot \frac{15}{4} = \frac{30}{20} = \frac{3}{2}$.'

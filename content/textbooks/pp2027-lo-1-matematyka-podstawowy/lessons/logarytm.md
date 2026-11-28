@@ -23,6 +23,63 @@ Szept w cichym pokoju ma natężenie dźwięku około $100$ razy większe od pro
 
 Zamiast pisać długie łańcuchy zer ($100$, $1\,000\,000$, $1\,000\,000\,000\,000$), naukowcy i inżynierowie wolą pytać o sam **wykładnik potęgi dziesiątki**: $2$, $6$, $12$. Dokładnie tym zajmuje się **logarytm**. Dzięki niemu działają skala głośności w decybelach, skala pH w chemii, skala trzęsień ziemi oraz taśma widma elektromagnetycznego w fizyce.
 
+```scene
+model: matematyka/skala-logarytmiczna
+title: Ta sama głośność na dwóch skalach
+caption: Przełącz skalę i patrz, gdzie lądują źródła dźwięku. Suwak przesuwa liczbę b po osi.
+height: 440
+controls:
+  - id: skala
+    label: Skala
+    type: choice
+    value: liniowa
+    options:
+      - { value: liniowa, label: zwykła }
+      - { value: logarytmiczna, label: logarytmiczna }
+  - { id: b, label: Pokaż liczbę b, type: toggle }
+  - { id: w, label: Położenie b (log b), type: slider, min: 0, max: 12, step: 0.1, value: 4.7 }
+steps:
+  - title: Zwykła skala
+    text: 'Na zwykłej osi odległość od zera jest proporcjonalna do liczby. Odrzutowiec ląduje na samym końcu, a cała reszta zlewa się przy zerze.'
+    focus: odrzutowiec
+    state: { skala: liniowa, b: false }
+  - title: Szept i rozmowa w jednej kresce
+    text: 'Rozmowa ($10^6$) jest milion razy słabsza od odrzutowca ($10^{12}$). Na tej osi od zera dzieli ją milionowa część drogi – mniej niż grubość kreski.'
+    focus: rozmowa
+    state: { skala: liniowa }
+  - title: Każda działka to ×10
+    text: 'Na skali logarytmicznej kolejna działka nie dodaje, tylko **mnoży przez 10**. Teraz wszystkie źródła mają swoje miejsce.'
+    focus: dzialka
+    state: { skala: logarytmiczna }
+  - title: Numer działki to logarytm
+    text: 'Rozmowa stoi na działce numer $6$, bo $10^6$. To właśnie $\log 10^6 = 6$ – położenie liczby na tej skali to jej logarytm.'
+    focus: rozmowa
+    state: { skala: logarytmiczna }
+  - title: Liczba między działkami
+    text: 'Liczba $b \approx 50\,000$ leży między $10^4$ a $10^5$, więc $4 < \log b < 5$. Przesuń suwak i sprawdź inne liczby.'
+    focus: liczba-b
+    state: { skala: logarytmiczna, b: true, w: 4.7 }
+parts:
+  - id: os
+    name: Oś
+    text: 'Ta sama oś, dwa sposoby rozmieszczania liczb: zwykły (dodawanie) i logarytmiczny (mnożenie).'
+  - id: szept
+    name: Szept
+    text: 'Około $100 = 10^2$ razy więcej niż próg słyszalności – czyli $20$ decybeli.'
+  - id: rozmowa
+    name: Rozmowa
+    text: 'Około $10^6$ razy więcej niż próg słyszalności – $60$ decybeli.'
+  - id: odrzutowiec
+    name: Odrzutowiec
+    text: 'Około $10^{12}$ razy więcej niż próg słyszalności – $120$ decybeli. Decybele to dziesięć razy logarytm.'
+  - id: dzialka
+    name: 'Działka: ×10'
+    text: 'Krok w prawo o jedną działkę mnoży liczbę przez $10$ i zwiększa logarytm o $1$.'
+  - id: liczba-b
+    name: Liczba b
+    text: 'Jej położenie na skali logarytmicznej to $\log b$. Wystarczy sprawdzić, między którymi potęgami dziesiątki leży.'
+```
+
 ## Trzy pytania o tę samą równość
 
 Spójrz na bardzo prostą równość z potęgą:
@@ -136,12 +193,12 @@ questions:
       - text: '$27$'
         feedback: 'Logarytm to nie dzielenie! Pytamy o wykładnik: $3^4 = 81$, więc $\log_3 81 = 4$.'
       - text: '$3$'
-  - question: 'Ile wynosi $\log_{10} 0,001$?'
+  - question: 'Ile wynosi $\log_{10} 0{,}001$?'
     options:
       - text: '$-3$'
         correct: true
       - text: '$3$'
-        feedback: '$10^3 = 1000$, natomiast $0,001 = \frac{1}{1000} = 10^{-3}$, więc logarytm wynosi $-3$.'
+        feedback: '$10^3 = 1000$, natomiast $0{,}001 = \frac{1}{1000} = 10^{-3}$, więc logarytm wynosi $-3$.'
       - text: '$\frac{1}{3}$'
   - question: 'Który z poniższych zapisów **nie ma sensu** w zbiorze liczb rzeczywistych?'
     options:

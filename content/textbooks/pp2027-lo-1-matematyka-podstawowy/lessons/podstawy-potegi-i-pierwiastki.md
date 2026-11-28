@@ -26,6 +26,59 @@ Warto też mieć pod ręką trzy krótkie zasady, które w liceum pojawiają si�
 - $a^0 = 1$ dla każdego $a \neq 0$ (np. $7^0 = 1$, $1000^0 = 1$),
 - $a^{-1} = \frac{1}{a}$ (minus w wykładniku **odwraca** liczbę, a nie robi z niej liczby ujemnej!).
 
+Skąd się biorą te trzy zasady, widać najlepiej na drabinie potęg: każdy szczebel w górę to mnożenie przez podstawę, a każdy w dół – dzielenie.
+
+```scene
+model: matematyka/drabina-poteg
+title: Drabina potęg dwójki
+caption: Przesuwaj suwak wykładnika. Klocki obok pokazują, ile wynosi potęga.
+height: 520
+params: { a: 2, kmin: -3, kmax: 5 }
+controls:
+  - { id: k, label: Wykładnik, type: slider, min: -3, max: 5, step: 1, value: 5 }
+steps:
+  - title: Pięć dwójek
+    text: '$2^5$ to pięć dwójek pomnożonych przez siebie: $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$ klocki. Nie $2 \cdot 5 = 10$!'
+    focus: klocki
+    state: { k: 5 }
+  - title: Szczebel w dół
+    text: 'Zejście o szczebel to dzielenie przez $2$: z $32$ klocków zostaje $16$, bo $2^4 = 16$.'
+    focus: w-dol
+    state: { k: 4 }
+  - title: Jedna kopia
+    text: '$2^1 = 2$ – jedna dwójka to po prostu dwójka.'
+    focus: szczebel
+    state: { k: 1 }
+  - title: Wykładnik zero
+    text: 'Jeszcze szczebel niżej: $2 : 2 = 1$. Dlatego $2^0 = 1$ – i tak samo dla każdej podstawy różnej od zera.'
+    focus: jedynka
+    state: { k: 0 }
+  - title: Minus w wykładniku
+    text: 'Schodzimy dalej i dalej dzielimy: $2^{-1} = \frac{1}{2}$, pół klocka. Minus w wykładniku **odwraca** liczbę, nie robi jej ujemną.'
+    focus: klocki
+    state: { k: -1 }
+  - title: Coraz mniejsze, ale dodatnie
+    text: '$2^{-3} = \frac{1}{8}$ – jedna ósma klocka. Na drabinie potęg dwójki nie ma ani zera, ani liczb ujemnych.'
+    focus: klocki
+    state: { k: -3 }
+parts:
+  - id: szczebel
+    name: Tu jesteś
+    text: 'Szczebel o numerze $k$ to potęga $2^k$. Numer szczebla to wykładnik.'
+  - id: w-gore
+    name: Szczebel w górę
+    text: 'Krok w górę to mnożenie przez podstawę: $2^{k+1} = 2^k \cdot 2$.'
+  - id: w-dol
+    name: Szczebel w dół
+    text: 'Krok w dół to dzielenie przez podstawę: $2^{k-1} = 2^k : 2$.'
+  - id: jedynka
+    name: Szczebel zerowy
+    text: 'Tu stoi $2^0 = 1$. Nad nim są liczby większe od $1$, pod nim ułamki.'
+  - id: klocki
+    name: Klocki
+    text: 'Wartość potęgi. Klocek ma zawsze ten sam rozmiar, więc widać, jak liczba rośnie dwa razy przy każdym szczeblu w górę.'
+```
+
 ## Najbardziej podstępna pułapka: (−2)² kontra −2²
 
 Te dwa zapisy wyglądają niemal identycznie, ale dają **przeciwne wyniki**! Dlaczego?
@@ -36,6 +89,43 @@ Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi
   $$(-2)^2 = (-2) \cdot (-2) = +4$$
 - W zapisie **$-2^2$** bezpośrednio przed dwójką u góry stoi **tylko sama cyfra $2$**, bez minusa! Minus czeka z przodu tak jak w zapisie $-(2^2)$:
   $$-2^2 = -(2 \cdot 2) = -4$$
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: (−2)² kontra −2² w pudełkach
+caption: Suwak liczy kolejne działania w obu wyrażeniach naraz. Zobacz, co leży w pudełku z potęgą.
+height: 420
+params: { wyrazenie: pulapka }
+controls:
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozpakuj, label: Rozpakuj potęgę, type: toggle }
+steps:
+  - title: Co stoi przed wykładnikiem?
+    text: 'Po lewej w pudełku potęgi leży **cały nawias** $(-2)$. Po prawej leży w nim **tylko dwójka** – minus czeka na zewnątrz.'
+    focus: wykladnik
+    state: { krok: 0, rozpakuj: false }
+  - title: Rozpakuj potęgi
+    text: 'Po lewej mnożymy $(-2) \cdot (-2)$, po prawej tylko $2 \cdot 2$.'
+    state: { krok: 0, rozpakuj: true }
+  - title: Najpierw potęgi
+    text: 'Obie potęgi dają $4$. Ale po prawej został jeszcze minus przed pudełkiem.'
+    focus: minus
+    state: { krok: 2, rozpakuj: false }
+  - title: Przeciwne wyniki
+    text: 'Minus działa dopiero na wynik potęgi: $-2^2 = -4$, a $(-2)^2 = 4$.'
+    focus: wynik
+    state: { krok: 3 }
+parts:
+  - id: wykladnik
+    name: Wykładnik
+    text: Działa wyłącznie na to, co stoi bezpośrednio przed nim – na całe pudełko z podstawą.
+  - id: minus
+    name: Minus przed potęgą
+    text: 'W zapisie $-2^2$ minus nie jest w pudełku potęgi. Zmienia znak dopiero gotowego wyniku: $-(2^2)$.'
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok i to, co liczymy teraz.
+```
 
 ```callout
 kind: uwaga
@@ -77,8 +167,63 @@ steps:
     text: 'W liczniku mnożymy przed odejmowaniem: $3 \cdot 9 = 27$. Mamy teraz: $$\frac{27 - 5}{-4 + 9}$$'
   - icon: ➕
     title: 'Warstwa 4: dodawanie, odejmowanie i na samym końcu dzielenie przez kreskę'
-    text: 'Licznik daje $27 - 5 = 22$, a mianownik daje $-4 + 9 = 5$. Wynik to $\frac{22}{5} = 4\frac{2}{5} = 4,4$. Bez żadnej paniki!'
+    text: 'Licznik daje $27 - 5 = 22$, a mianownik daje $-4 + 9 = 5$. Wynik to $\frac{22}{5} = 4\frac{2}{5} = 4{,}4$. Bez żadnej paniki!'
 done: Metoda cebuli działa na każdy wzór!
+```
+
+Te same warstwy możesz obejrzeć jako pudełka, które po kolei zamieniają się w liczby.
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Metoda cebuli w pudełkach
+caption: Klikaj podświetlone pudełko albo przesuwaj suwak – po jednym działaniu naraz. Przełącznik pokazuje ukryte nawiasy.
+height: 460
+params: { wyrazenie: cebula }
+controls:
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 10, step: 1, value: 0 }
+  - { id: nawiasy, label: Pokaż ukryte nawiasy, type: toggle }
+steps:
+  - title: Cebula z pudełek
+    text: 'Każde działanie to pudełko w pudełku. Licznik, mianownik i wnętrze pierwiastka to osobne paczki – kreska i daszek działają jak ukryte nawiasy.'
+    focus: paczka
+    state: { krok: 0, nawiasy: true }
+  - title: 'Warstwa 1: środki paczek'
+    text: 'Najpierw nawias $5 - 2 = 3$ i wnętrze pierwiastka $9 + 16 = 25$.'
+    focus: nastepne
+    state: { krok: 2, nawiasy: false }
+  - title: 'Warstwa 2: potęgi i pierwiastki'
+    text: '$3^2 = 9$, $\sqrt{25} = 5$ i $2^2 = 4$. Minus przed $2^2$ działa dopiero na wynik: $-4$.'
+    focus: nastepne
+    state: { krok: 6 }
+  - title: 'Warstwa 3: mnożenie'
+    text: 'W liczniku $3 \cdot 9 = 27$.'
+    state: { krok: 7 }
+  - title: 'Warstwa 4: dodawanie i odejmowanie'
+    text: 'Licznik: $27 - 5 = 22$. Mianownik: $-4 + 9 = 5$.'
+    state: { krok: 9 }
+  - title: Na końcu kreska
+    text: 'Dzielimy całą górę przez cały dół: $22 : 5 = 4{,}4$.'
+    focus: wynik
+    state: { krok: 10 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: Największe pudełko. Jego wartość poznasz na samym końcu.
+  - id: kreska
+    name: Kreska ułamkowa
+    text: Ukryty nawias wokół całego licznika i całego mianownika. Dzielimy dopiero wtedy, gdy oba są gotowe.
+  - id: nawias
+    name: Nawias
+    text: Najwyższe piętro kolejności działań – jego wnętrze liczymy jako pierwsze.
+  - id: wykladnik
+    name: Wykładnik
+    text: Potęga działa na to, co stoi bezpośrednio przed nią.
+  - id: nastepne
+    name: Następne działanie
+    text: Kliknij podświetlone pudełko, żeby je policzyć.
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok, to, co liczymy teraz, i powód.
 ```
 
 ## Dwie rzeczy, których NIE WOLNO rozdzielać

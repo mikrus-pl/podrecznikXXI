@@ -2,6 +2,21 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.0] – 2026-11-28
+
+### Dodano
+
+- **Pięć scen interaktywnych (SVG)** wplecionych w lekcje Antigravity – obraz przed słowem, teksty bez zmian (dopisane tylko zdania-pomosty przed scenami):
+  - `matematyka/wykres-funkcji` – wykres temperatury w ciągu doby z przeciąganym punktem odczytu (najpierw oś x, potem y) i sześcioma odczytami: dziedzina i zbiór wartości jako cienie na osiach, miejsca zerowe, monotoniczność, znak, wartość największa i najmniejsza; druga instancja: prosta $f(x) = ax + b$ na suwakach ze schodkiem „+1 w prawo → +a w górę”, punktem $(0, b)$ i miejscem zerowym (lekcja `funkcja-i-jej-wykres`),
+  - `matematyka/kolejnosc-dzialan` – wyrażenie jako „pudełka w pudełkach”: klik w podświetlone pudełko liczy kolejne działanie, przełączniki „rozpakuj” (mnożenie jako dodawanie, potęga jako mnożenie), „opuść nawias” (minus zmienia znaki w środku) i „ukryte nawiasy” (kreska ułamkowa, daszek pierwiastka); trzy instancje w `podstawy-nawiasy-i-kolejnosc`, dwie w `podstawy-potegi-i-pierwiastki` ($(-2)^2$ kontra $-2^2$ oraz metoda cebuli),
+  - `matematyka/drabina-poteg` – drabina potęg dwójki: szczebel w górę ×2, w dół :2, klocki stałej wielkości, pod zerem jeden klocek w powiększeniu, półszczeble jako pierwiastek (lekcje `podstawy-potegi-i-pierwiastki` i `potegi-i-pierwiastki`),
+  - `matematyka/skala-logarytmiczna` – natężenie dźwięku na skali zwykłej i logarytmicznej z płynnym przejściem; położenie liczby $b$ na skali to $\log b$ (lekcja `logarytm`),
+  - `matematyka/przedzialy` – przedział na osi z krańcami domkniętymi i otwartymi, $+\infty$ i sprawdzaniem $x \in$ / $x \notin$ oraz wartość bezwzględna jako odległość od zera (lekcja `podstawy-znaki-i-wzory`).
+
+### Poprawiono
+
+- Przecinek dziesiętny we wzorach zapisany jako `{,}` (28 miejsc) – KaTeX nie wstawia już odstępu po przecinku („0,80 zł” zamiast „0, 80 zł”).
+
 ## [0.2.0] – 2026-11-28
 
 ### Dodano

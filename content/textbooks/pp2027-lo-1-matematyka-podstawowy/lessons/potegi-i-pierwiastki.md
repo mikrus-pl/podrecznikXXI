@@ -30,6 +30,59 @@ Zobaczmy krok po kroku, jak z tej jednej reguły wynikają wszystkie pozostałe.
 
 ## Trzy kroki od wykładnika naturalnego do ułamkowego
 
+Zanim przeczytasz rachunki, zejdź po drabinie potęg dwójki. Każdy szczebel w górę to mnożenie przez $2$, każdy w dół – dzielenie przez $2$. Wykładnik to po prostu numer szczebla.
+
+```scene
+model: matematyka/drabina-poteg
+title: Drabina potęg – także pod zerem i między szczeblami
+caption: Przesuwaj wykładnik co pół szczebla. Klocki pokazują wartość, a dla liczb mniejszych od 1 – jeden klocek w powiększeniu.
+height: 520
+params: { a: 2, kmin: -3, kmax: 5 }
+controls:
+  - { id: k, label: Wykładnik, type: slider, min: -3, max: 5, step: 0.5, value: 3 }
+  - { id: polowki, label: Pokaż półszczeble, type: toggle }
+steps:
+  - title: Drabina potęg
+    text: 'Stoimy na $2^3 = 8$. Szczebel w dół to $8 : 2 = 4$, szczebel w górę to $8 \cdot 2 = 16$.'
+    focus: szczebel
+    state: { k: 3, polowki: false }
+  - title: Zero nie jest wyjątkiem
+    text: 'Schodzimy aż do $2^0$. Ostatni krok to $2 : 2 = 1$, więc $2^0 = 1$ wynika z tej samej zasady co wszystkie inne szczeble.'
+    focus: jedynka
+    state: { k: 0 }
+  - title: Pod zerem – ułamki
+    text: 'Dalej dzielimy przez $2$: $2^{-2} = 1 : 2 : 2 = \frac{1}{4}$. Ćwierć klocka – liczba dodatnia, tylko mała.'
+    focus: klocki
+    state: { k: -2 }
+  - title: Pół szczebla
+    text: 'Jaki krok, zrobiony dwa razy, daje cały szczebel $\times 2$? Mnożenie przez $\sqrt{2} \approx 1{,}41$. Dlatego $2^{\frac{1}{2}} = \sqrt{2}$.'
+    focus: polowka
+    state: { k: 0.5, polowki: true }
+  - title: Wykładniki się dodają
+    text: '$2^{2{,}5} = 2^2 \cdot 2^{\frac{1}{2}} = 4 \cdot 1{,}41 \approx 5{,}66$. Dwa i pół szczebla to dwa całe i jeszcze pół.'
+    focus: klocki
+    state: { k: 2.5, polowki: true }
+parts:
+  - id: szczebel
+    name: Tu jesteś
+    text: 'Numer szczebla to wykładnik. Na szczeblu $k$ stoi liczba $2^k$.'
+  - id: w-gore
+    name: Szczebel w górę
+    text: Mnożenie przez podstawę.
+  - id: w-dol
+    name: Szczebel w dół
+    text: Dzielenie przez podstawę. Tak dochodzimy do $2^0 = 1$ i do wykładników ujemnych.
+  - id: jedynka
+    name: Szczebel zerowy
+    text: '$a^0 = 1$ dla każdej podstawy $a \neq 0$ – zawsze jeden szczebel pod $a^1 = a$.'
+  - id: polowka
+    name: Półszczebel
+    text: 'Pół kroku to mnożenie przez $\sqrt{a}$, bo dwa takie kroki dają $\sqrt{a} \cdot \sqrt{a} = a$.'
+  - id: klocki
+    name: Klocki
+    text: Wartość potęgi. Pod szczeblem zerowym widać jeden klocek w powiększeniu, pocięty na równe części.
+```
+
 ```steps
 title: Skąd się biorą potęgi o wykładniku zerowym, ujemnym i ułamkowym?
 steps:
@@ -84,7 +137,7 @@ Teraz porównanie jest natychmiastowe i oczywiste: skoro $2^{60} < 2^{63}$, to $
 title: 'Zadanie 1: Zamiana na jedną potęgę dwójki'
 prompt: 'Zapisz wyrażenie $\frac{8^2 \cdot \sqrt{2}}{4^{-1}}$ w postaci jednej potęgi liczby $2$.'
 hint: 'Zamień każdą liczbę na potęgę dwójki: $8 = 2^3$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4 = 2^2$.'
-answer: 'Mamy $8^2 = (2^3)^2 = 2^6$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4^{-1} = (2^2)^{-1} = 2^{-2}$. Podstawiamy do ułamka: $$\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}} = \frac{2^{6 + \frac{1}{2}}}{2^{-2}} = 2^{6,5 - (-2)} = 2^{8,5} = 2^{\frac{17}{2}}$$ Zwróć uwagę na odejmowanie ujemnego wykładnika w mianowniku: $6,5 - (-2) = 8,5$.'
+answer: 'Mamy $8^2 = (2^3)^2 = 2^6$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4^{-1} = (2^2)^{-1} = 2^{-2}$. Podstawiamy do ułamka: $$\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}} = \frac{2^{6 + \frac{1}{2}}}{2^{-2}} = 2^{6{,}5 - (-2)} = 2^{8{,}5} = 2^{\frac{17}{2}}$$ Zwróć uwagę na odejmowanie ujemnego wykładnika w mianowniku: $6{,}5 - (-2) = 8{,}5$.'
 ```
 
 ```reveal

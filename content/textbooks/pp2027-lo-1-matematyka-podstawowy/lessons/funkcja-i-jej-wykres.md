@@ -28,6 +28,90 @@ Zauważ, jak łatwo sprawdzić, czy dana krzywa w układzie współrzędnych jes
 
 Gdy patrzysz na wykres funkcji, nie zgaduj. Każdy z sześciu podstawowych elementów czyta się zawsze z konkretnej osi: albo z **poziomej osi $x$** (oś argumentów), albo z **pionowej osi $y$** (oś wartości).
 
+Najpierw zobacz wszystkie sześć odczytów na jednym wykresie temperatury z początku lekcji – potem te same zasady przeczytasz słowami.
+
+```scene
+model: matematyka/wykres-funkcji
+title: Wykres temperatury w ciągu doby
+caption: Przeciągnij punkt na osi x albo przesuń suwak godziny. Przyciski pokazują, co jeszcze można odczytać z wykresu. Kolor niebieski to odczyty z osi x, fioletowy – z osi y.
+height: 520
+params: { funkcja: doba }
+controls:
+  - { id: x, label: Godzina x, type: slider, min: 0, max: 24, step: 0.5, value: 14 }
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    value: odczyt
+    options:
+      - { value: odczyt, label: odczyt }
+      - { value: dziedzina, label: dziedzina }
+      - { value: zbior, label: zbiór wartości }
+      - { value: zera, label: miejsca zerowe }
+      - { value: monotonicznosc, label: monotoniczność }
+      - { value: znak, label: znak }
+      - { value: ekstrema, label: max i min }
+steps:
+  - title: Najpierw oś x
+    text: 'Odczyt zawsze zaczynasz na **poziomej osi $x$**: wybierasz godzinę, np. $x = 14$. Potem idziesz pionowo do wykresu, a stamtąd w bok do osi $y$. O 14:00 było około $7{,}5\text{ °C}$.'
+    focus: punkt
+    state: { pokaz: odczyt, x: 14 }
+  - title: Dziedzina – cień na osi x
+    text: 'Wykres zaczyna się o północy i kończy o kolejnej północy. Jego cień na osi $x$ to **dziedzina**: $D = \langle 0; 24 \rangle$.'
+    focus: dziedzina
+    state: { pokaz: dziedzina }
+  - title: Zbiór wartości – cień na osi y
+    text: 'Najniżej wykres schodzi do $-2$, najwyżej sięga $8$. Cień na osi $y$ to **zbiór wartości**: $ZW = \langle -2; 8 \rangle$.'
+    focus: zbior-wartosci
+    state: { pokaz: zbior }
+  - title: Miejsca zerowe
+    text: 'Wykres przecina oś $x$ o 4:00 i o 9:00. Miejscami zerowymi są **liczby** $4$ i $9$, czyli argumenty, dla których $f(x) = 0$.'
+    focus: miejsca-zerowe
+    state: { pokaz: zera }
+  - title: Monotoniczność – od lewej do prawej
+    text: 'Idziesz w prawo: do 6:00 temperatura spada, do 15:00 rośnie, potem znów spada. Przedziały monotoniczności odczytujesz z osi $x$.'
+    focus: monotonicznosc
+    state: { pokaz: monotonicznosc }
+  - title: Znak funkcji
+    text: 'Nad osią $x$ wartości są dodatnie, pod nią ujemne. Mróz był tylko między 4:00 a 9:00: $f(x) < 0$ dla $x \in (4; 9)$.'
+    focus: znak
+    state: { pokaz: znak }
+  - title: Wartość największa i najmniejsza
+    text: 'Szczyt to $8\text{ °C}$ o 15:00, dolina to $-2\text{ °C}$ o 6:00. Samą wartość czytasz z osi $y$, a godzinę, kiedy wystąpiła, z osi $x$.'
+    focus: ekstrema
+    state: { pokaz: ekstrema }
+parts:
+  - id: os-x
+    name: Oś x – argumenty
+    text: 'Pozioma oś. Tu leżą **argumenty** – w tym przykładzie godziny. Z niej czytasz odpowiedzi na pytania „kiedy?” i „dla jakich $x$?”.'
+  - id: os-y
+    name: Oś y – wartości
+    text: 'Pionowa oś. Tu leżą **wartości funkcji** – w tym przykładzie temperatury. Z niej czytasz odpowiedzi na pytanie „ile?”.'
+  - id: wykres
+    name: Wykres
+    text: Każdy punkt wykresu łączy jeden argument z jego jedyną wartością. Pionowa prosta przetnie go najwyżej raz.
+  - id: punkt
+    name: Odczyt wartości
+    text: 'Najpierw $x$ na osi poziomej, potem pionowo do wykresu, potem w bok do osi $y$. Przeciągnij punkt, żeby sprawdzić inne godziny.'
+  - id: dziedzina
+    name: Dziedzina
+    text: 'Cień wykresu rzucony na oś $x$: wszystkie argumenty, dla których funkcja ma wartość. Tu $D = \langle 0; 24 \rangle$.'
+  - id: zbior-wartosci
+    name: Zbiór wartości
+    text: 'Cień wykresu rzucony na oś $y$: wszystkie wartości, które funkcja przyjmuje. Tu $ZW = \langle -2; 8 \rangle$.'
+  - id: miejsca-zerowe
+    name: Miejsca zerowe
+    text: 'Argumenty, dla których $f(x) = 0$ – tam wykres przecina oś $x$. Tu są to liczby $4$ i $9$.'
+  - id: monotonicznosc
+    name: Monotoniczność
+    text: 'Idąc od lewej do prawej: gdzie wykres się wznosi, funkcja rośnie; gdzie opada – maleje. Przedziały podajemy na osi $x$.'
+  - id: znak
+    name: Znak funkcji
+    text: 'Nad osią $x$ jest $f(x) > 0$, pod osią $f(x) < 0$. Przedziały znaku też czytamy z osi $x$.'
+  - id: ekstrema
+    name: Wartość największa i najmniejsza
+    text: 'Najwyższy szczyt i najniższa dolina. Wartości ($8$ i $-2$) czytamy z osi $y$, a argumenty ($15$ i $6$) – z osi $x$.'
+```
+
 ```steps
 title: Sześć rzeczy, które odczytasz z każdego wykresu
 steps:
@@ -74,13 +158,72 @@ Wykresem każdej funkcji liniowej jest **linia prosta**, a obie liczby we wzorze
   - gdy $a = 0$, prosta jest pozioma (funkcja jest **stała**, $f(x) = b$).
 - **Wyraz wolny $b$** to wartość początkowa dla $x = 0$, ponieważ $f(0) = a \cdot 0 + b = b$. Na wykresie jest to dokładnie punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
 
-Wyobraź sobie wypożyczalnię hulajnóg: opłata startowa za odblokowanie wynosi $4\text{ zł}$, a każda minuta jazdy kosztuje $0,80\text{ zł}$. Całkowity koszt przejazdu po $x$ minutach wyraża funkcja liniowa:
+```scene
+model: matematyka/wykres-funkcji
+title: Prosta f(x) = ax + b na suwakach
+caption: Zmieniaj a i b i obserwuj prostą. Schodek pokazuje, o ile rośnie wartość, gdy x rośnie o 1. Punkt na osi x możesz przeciągać.
+height: 520
+params: { funkcja: liniowa }
+controls:
+  - { id: a, label: a – nachylenie, type: slider, min: -3, max: 3, step: 0.5, value: 1 }
+  - { id: b, label: b – wartość na starcie, type: slider, min: -6, max: 6, step: 1, value: 0 }
+  - { id: x, label: Argument x, type: slider, min: -6, max: 6, step: 0.5, value: 2 }
+steps:
+  - title: Najprostsza prosta
+    text: 'Dla $a = 1$ i $b = 0$ mamy $f(x) = x$. Wartość jest zawsze równa argumentowi: dla $x = 2$ jest $f(2) = 2$.'
+    focus: wykres
+    state: { a: 1, b: 0, x: 2 }
+  - title: Wyraz wolny b
+    text: 'Zmieniamy $b$ na $1$. Cała prosta przesuwa się w górę i przecina oś $y$ w punkcie $(0, 1)$. To wartość „na starcie”, dla $x = 0$.'
+    focus: wyraz-wolny
+    state: { a: 1, b: 1 }
+  - title: Współczynnik a – schodek
+    text: 'Zrób krok o $1$ w prawo. Prosta podniesie się wtedy dokładnie o $a$. Dla $a = 2$ każdy krok w prawo to $2$ w górę.'
+    focus: schodek
+    state: { a: 2, b: 1 }
+  - title: Ujemne a
+    text: 'Dla $a = -1{,}5$ krok w prawo oznacza $1{,}5$ w dół. Prosta opada, więc funkcja jest malejąca.'
+    focus: schodek
+    state: { a: -1.5, b: 1 }
+  - title: Gdy a = 0
+    text: 'Krok w prawo niczego nie zmienia. Prosta jest pozioma, a funkcja stała: $f(x) = b$.'
+    focus: wykres
+    state: { a: 0, b: 1 }
+  - title: Miejsce zerowe
+    text: 'Dla $f(x) = 2x - 6$ prosta przecina oś $x$ w punkcie $x_0 = 3$. Wzór daje to samo: $x_0 = -\frac{b}{a} = -\frac{-6}{2} = 3$.'
+    focus: miejsca-zerowe
+    state: { a: 2, b: -6, x: 3 }
+parts:
+  - id: wykres
+    name: Prosta
+    text: 'Wykres funkcji liniowej. Ma stałe tempo zmian, dlatego jest prostą, a nie krzywą.'
+  - id: wyraz-wolny
+    name: Punkt (0, b)
+    text: 'Tu prosta przecina oś $y$. Wartość funkcji dla $x = 0$ to dokładnie $b$.'
+  - id: schodek
+    name: 'Schodek: +1 w prawo, +a w górę'
+    text: 'Gdy argument rośnie o $1$, wartość zmienia się o $a$. Dodatnie $a$ – w górę, ujemne – w dół, zero – poziomo.'
+  - id: miejsca-zerowe
+    name: Miejsce zerowe
+    text: 'Argument, dla którego $f(x) = 0$. Dla $a \neq 0$ jest dokładnie jedno: $x_0 = -\frac{b}{a}$.'
+  - id: punkt
+    name: Odczyt wartości
+    text: 'Wybierz $x$ na osi poziomej, idź do prostej i w bok do osi $y$ – tam jest $f(x)$.'
+  - id: os-x
+    name: Oś x
+    text: Oś argumentów.
+  - id: os-y
+    name: Oś y
+    text: Oś wartości.
+```
+
+Wyobraź sobie wypożyczalnię hulajnóg: opłata startowa za odblokowanie wynosi $4\text{ zł}$, a każda minuta jazdy kosztuje $0{,}80\text{ zł}$. Całkowity koszt przejazdu po $x$ minutach wyraża funkcja liniowa:
 
 $$
-K(x) = 0,8x + 4
+K(x) = 0{,}8x + 4
 $$
 
-Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym starcie (w minucie $x = 0$), a $a = 0,8$ oznacza, że każda kolejna minuta podnosi rachunek o $0,80\text{ zł}$.
+Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym starcie (w minucie $x = 0$), a $a = 0{,}8$ oznacza, że każda kolejna minuta podnosi rachunek o $0{,}80\text{ zł}$.
 
 ```callout
 kind: wskazowka
@@ -103,7 +246,7 @@ pairs:
 title: 'Zadanie 1: Wyznaczenie wzoru funkcji liniowej z dwóch punktów'
 prompt: 'Wykres pewnej funkcji liniowej $f(x) = ax + b$ przechodzi przez punkty $A = (0, 5)$ oraz $B = (2, 1)$. Wyznacz wzór tej funkcji, jej miejsce zerowe oraz określ, czy jest rosnąca, czy malejąca.'
 hint: 'Punkt $A = (0, 5)$ od razu daje wyraz wolny $b$. Następnie wstaw współrzędne punktu $B$ do wzoru, aby wyliczyć współczynnik $a$.'
-answer: 'Ponieważ wykres przechodzi przez $(0, 5)$, wiemy od razu, że $b = 5$. Wzór ma postać $f(x) = ax + 5$. Podstawiamy współrzędne punktu $B = (2, 1)$: $1 = 2a + 5$, skąd $2a = -4$, czyli $a = -2$. Szukany wzór to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**. Jej miejsce zerowe wyznaczamy z równania $-2x + 5 = 0$, skąd $x_0 = 2,5$.'
+answer: 'Ponieważ wykres przechodzi przez $(0, 5)$, wiemy od razu, że $b = 5$. Wzór ma postać $f(x) = ax + 5$. Podstawiamy współrzędne punktu $B = (2, 1)$: $1 = 2a + 5$, skąd $2a = -4$, czyli $a = -2$. Szukany wzór to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**. Jej miejsce zerowe wyznaczamy z równania $-2x + 5 = 0$, skąd $x_0 = 2{,}5$.'
 ```
 
 ```reveal

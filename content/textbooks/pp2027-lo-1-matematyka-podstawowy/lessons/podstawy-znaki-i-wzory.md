@@ -23,7 +23,7 @@ Litery w matematyce nie mają żadnego magicznego znaczenia. Każda z nich pełn
 
 - **Zmienna lub niewiadoma** (najczęściej końcówka alfabetu: $x, y, t$): to **puste okienko na liczbę**, dokładnie jak kwadracik `☐` w podstawówce. W funkcji $x$ może się zmieniać (np. liczba minut jazdy), a w równaniu (jak $2x + 3 = 11$) jest konkretną liczbą, którą chcemy odnaleźć.
 - **Parametr lub współczynnik** (najczęściej początek alfabetu: $a, b, c$): to **ustalona liczba opisująca konkretny przypadek**. We wzorze na koszt przejazdu $K(x) = ax + b$ literą $x$ jest zmienny czas, natomiast $a$ (cena za minutę) i $b$ (opłata startowa) są stałe dla danej firmy.
-- **Stała matematyczna lub fizyczna**: litera zarezerwowana na zawsze dla jednej, konkretnej liczby, na przykład $\pi \approx 3,14159$ albo prędkość światła $c$.
+- **Stała matematyczna lub fizyczna**: litera zarezerwowana na zawsze dla jednej, konkretnej liczby, na przykład $\pi \approx 3{,}14159$ albo prędkość światła $c$.
 
 ## Trzy zapisy, które najczęściej wprowadzają w błąd
 
@@ -41,7 +41,7 @@ Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których niemal 
 |---|---|---|
 | $=$ | jest równe | $2 + 3 = 5$ (obie strony mają dokładnie tę samą wartość) |
 | $\neq$ | jest różne od (nie równa się) | $a \neq 0$ („liczba $a$ nie może być zerem”) |
-| $\approx$ | wynosi w przybliżeniu | $\pi \approx 3,14$ (wynik jest zaokrąglony) |
+| $\approx$ | wynosi w przybliżeniu | $\pi \approx 3{,}14$ (wynik jest zaokrąglony) |
 | $<$ oraz $>$ | jest mniejsze niż / większe niż | $3 < 5$ („ostrze” znaku zawsze wskazuje mniejszą liczbę!) |
 | $\le$ oraz $\ge$ | jest mniejsze lub równe / większe lub równe | $x \ge 0$ („$x$ jest dodatnie albo równe zero”, czyli nieujemne) |
 
@@ -66,6 +66,68 @@ Zanim przejdziemy do tabeli symboli, rozbrójmy trzy miejsca, w których niemal 
 | $(a; b)$ | **przedział otwarty** – bez krańców $a$ i $b$ | $x \in (2; 5)$ znaczy $2 < x < 5$ (ani $2$, ani $5$ nie wchodzą) |
 | $\langle a; b \rangle$ | **przedział domknięty** – razem z krańcami $a$ i $b$ | $x \in \langle 2; 5 \rangle$ znaczy $2 \le x \le 5$ (obie granice wchodzą; bywa też zapis $[2; 5]$) |
 | $+\infty$, $-\infty$ | plus nieskończoność, minus nieskończoność | przedział bez końca w prawo lub w lewo; przy nieskończoności nawias jest **zawsze okrągły**, np. $\langle 3; +\infty)$ |
+
+Przedziały najłatwiej zrozumieć na osi. Pełna kropka oznacza „razem z tą liczbą”, pusta – „bez niej”.
+
+```scene
+model: matematyka/przedzialy
+title: Przedział na osi liczbowej
+caption: Przeciągnij punkt x po osi albo przesuń suwak. Przełączniki domykają i otwierają krańce przedziału.
+height: 400
+controls:
+  - id: tryb
+    label: Pokaż
+    type: choice
+    value: przedzial
+    options:
+      - { value: przedzial, label: przedział }
+      - { value: modul, label: wartość bezwzględna }
+  - { id: x, label: Liczba x, type: slider, min: -8, max: 8, step: 0.1, value: 3 }
+  - { id: lewyDomkniety, label: Lewy kraniec domknięty, type: toggle, value: true }
+  - { id: prawyDomkniety, label: Prawy kraniec domknięty, type: toggle, value: false }
+  - { id: nieskonczonosc, label: W prawo bez końca, type: toggle }
+steps:
+  - title: Przedział ⟨−2; 5)
+    text: 'Zaznaczony odcinek to wszystkie liczby od $-2$ do $5$. Zapis $x \in \langle -2; 5)$ czytamy: „$x$ należy do przedziału od $-2$ włącznie do $5$ bez piątki”.'
+    focus: przedzial
+    state: { tryb: przedzial, lewy: -2, prawy: 5, lewyDomkniety: true, prawyDomkniety: false, nieskonczonosc: false, x: 3 }
+  - title: Kraniec domknięty
+    text: 'Pełna kropka i nawias ostry $\langle$: liczba $-2$ **należy** do przedziału.'
+    focus: lewy-kraniec
+    state: { tryb: przedzial, nieskonczonosc: false, x: -2 }
+  - title: Kraniec otwarty
+    text: 'Pusta kropka i nawias okrągły: sama piątka **nie należy**. Sprawdź – punkt $x = 5$ świeci na różowo.'
+    focus: prawy-kraniec
+    state: { tryb: przedzial, nieskonczonosc: false, x: 5 }
+  - title: Tuż przed piątką
+    text: 'Liczba $4{,}9$ już należy – i $4{,}99$ też. Przedział otwarty nie ma „ostatniej” liczby, tylko granicę, do której się zbliża.'
+    focus: punkt
+    state: { tryb: przedzial, nieskonczonosc: false, x: 4.9 }
+  - title: Bez końca
+    text: 'Gdy przedział biegnie w prawo bez końca, piszemy $+\infty$. Przy nieskończoności nawias jest zawsze okrągły: $\langle -2; +\infty)$.'
+    focus: prawy-kraniec
+    state: { tryb: przedzial, nieskonczonosc: true, x: 7 }
+  - title: Wartość bezwzględna
+    text: '$|x|$ to **odległość** liczby $x$ od zera. Liczby $-7$ i $7$ są tak samo daleko od zera, więc $|-7| = |7| = 7$.'
+    focus: odleglosc
+    state: { tryb: modul, x: -7 }
+parts:
+  - id: przedzial
+    name: Przedział
+    text: Wszystkie liczby między krańcami. Na osi to odcinek albo półprosta.
+  - id: lewy-kraniec
+    name: Lewy kraniec
+    text: 'Pełna kropka i $\langle$ – kraniec należy. Pusta kropka i $($ – nie należy.'
+  - id: prawy-kraniec
+    name: Prawy kraniec
+    text: 'Pełna kropka i $\rangle$ – kraniec należy. Pusta kropka i $)$ – nie należy. Przy $+\infty$ zawsze okrągły nawias.'
+  - id: punkt
+    name: Punkt x
+    text: 'Pod osią widać, czy $x \in$ przedziału (należy), czy $x \notin$ (nie należy).'
+  - id: odleglosc
+    name: Odległość od zera
+    text: 'Wartość bezwzględna $|x|$. Odległość nigdy nie jest ujemna.'
+```
 
 ### 4. Trzy znaki specjalne, które spotkasz w fizyce i matematyce
 
@@ -150,8 +212,8 @@ questions:
         correct: true
       - text: '$-1$'
         feedback: 'Przy $-1$ stoi nawias ostry $\langle$, więc $-1$ jak najbardziej należy do przedziału.'
-      - text: '$2,99$'
-        feedback: 'Liczba $2,99$ jest mniejsza od $3$ i większa od $-1$, więc należy do przedziału.'
+      - text: '$2{,}99$'
+        feedback: 'Liczba $2{,}99$ jest mniejsza od $3$ i większa od $-1$, więc należy do przedziału.'
   - question: 'Ile wynosi $|-6| + |2|$?'
     options:
       - text: '$8$'
