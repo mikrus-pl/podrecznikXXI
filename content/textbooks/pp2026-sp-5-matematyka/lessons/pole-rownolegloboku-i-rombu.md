@@ -20,6 +20,54 @@ Lena ma sto procent racji! Długości dwóch sąsiednich boków nie wystarczą d
 
 ## Równoległobok zamienia się w prostokąt
 
+```scene
+model: matematyka/laboratorium-pol
+title: Nożyczki i równoległobok
+caption: 'Przesuń suwak albo przeciągnij zielony trójkąt. Jedna kratka to 5 cm – tak jak w płytce Leny i Igora.'
+height: 440
+params: { figura: rownoleglobok, a: 6, h: 4, smax: 6, kratka: 5, jedn: cm }
+controls:
+  - { id: ruch, label: Przesuń odcięty trójkąt, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: s, label: Pochylenie (w kratkach), type: slider, min: 0, max: 6, step: 1, value: 3 }
+steps:
+  - title: Płytka w kształcie równoległoboku
+    text: 'Podstawa $a = 30\text{ cm}$ (niebieska), wysokość $h = 20\text{ cm}$ (fioletowa), ukośny bok $25\text{ cm}$.'
+    state: { ruch: 0, s: 3 }
+  - title: Cięcie wzdłuż wysokości
+    text: 'Tniemy dokładnie wzdłuż wysokości. Po lewej odpada **trójkąt prostokątny**.'
+    focus: kawalek
+    state: { ruch: 0, s: 3 }
+  - title: Przesuwamy trójkąt
+    text: 'Trójkąt jedzie w prawo o długość podstawy. Zatrzymaliśmy go w połowie drogi – nic nie ubywa i nic nie przybywa.'
+    state: { ruch: 50, s: 3 }
+  - title: Powstał prostokąt
+    text: 'Trójkąt pasuje do prawego boku co do milimetra. Mamy **prostokąt** $30\text{ cm} \times 20\text{ cm}$, więc $P = a \cdot h = 600\text{ cm}^2$.'
+    state: { ruch: 100, s: 3 }
+  - title: Ukośny bok nie jest potrzebny
+    text: 'Bok $25\text{ cm}$ nie wchodzi do rachunku pola. Przyda się dopiero do obwodu.'
+    focus: bok
+    state: { ruch: 100, s: 3 }
+  - title: Bardziej pochylony
+    text: 'Pochylamy równoległobok mocniej. Ukośny bok się wydłuża, ale podstawa i wysokość zostają – pole nadal wynosi $600\text{ cm}^2$.'
+    state: { ruch: 0, s: 6 }
+parts:
+  - id: podstawa
+    name: Podstawa a
+    text: 'Bok, na który opuszczamy wysokość: $a = 30\text{ cm}$. Po przesunięciu trójkąta to dolny bok prostokąta.'
+  - id: wysokosc
+    name: Wysokość h
+    text: 'Odcinek prostopadły do podstawy: $h = 20\text{ cm}$. Wzdłuż niego tniemy nożyczkami.'
+  - id: kawalek
+    name: Odcięty trójkąt
+    text: 'Trójkąt prostokątny odcięty wzdłuż wysokości. Możesz go przeciągnąć palcem albo myszą.'
+  - id: bok
+    name: Ukośny bok
+    text: 'Bok równoległoboku, który **nie** jest wysokością. Do pola go nie używamy.'
+  - id: wzor
+    name: Rachunek
+    text: 'Pole równoległoboku = pole prostokąta: $P = a \cdot h$.'
+```
+
 ```steps
 title: Wyprowadzamy wzór na pole równoległoboku
 steps:
@@ -76,6 +124,55 @@ Zauważ logiczną kontrolę: na dłuższy bok ($12\text{ cm}$) zawsze spada kró
 $$P = a \cdot h$$
 
 **Sposób 2 (z przekątnych – historia latawca Igora):** Igor buduje latawiec w kształcie rombu. Skrzyżował dwa cienkie patyczki długości $e = 60\text{ cm}$ i $f = 40\text{ cm}$ dokładnie w ich środkach, pod **kątem prostym**, a potem naciągnął papier wzdłuż czterech wierzchołków. Nie zna ani długości boku, ani wysokości rombu! Jak obliczy, ile papieru potrzebuje?
+
+```scene
+model: matematyka/laboratorium-pol
+title: Romb w ramce
+caption: 'Przesuń suwak: narożne trójkąty obracają się i przykrywają romb. Jedna kratka to 10 cm – jak latawiec Igora.'
+height: 440
+params: { figura: romb, e: 6, f: 4, kratka: 10, jedn: cm }
+controls:
+  - { id: ruch, label: Obróć narożniki, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Przekątne latawca
+    text: 'Patyczki latawca to przekątne rombu: $e = 60\text{ cm}$ i $f = 40\text{ cm}$. Przecinają się pod kątem prostym, w połowie długości.'
+    focus: przekatne
+    state: { ruch: 0 }
+  - title: Ramka wokół rombu
+    text: 'Obrysowujemy romb prostokątem. Ramka ma wymiary $e \times f$, więc jej pole to $60 \cdot 40 = 2400\text{ cm}^2$.'
+    focus: ramka
+    state: { ruch: 0 }
+  - title: Cztery narożniki
+    text: 'Poza rombem zostały **cztery trójkąty** w narożnikach ramki.'
+    focus: narozniki
+    state: { ruch: 0 }
+  - title: Obracamy narożniki
+    text: 'Każdy narożnik obraca się wokół środka boku rombu. Zatrzymaliśmy obrót w połowie.'
+    state: { ruch: 50 }
+  - title: Przykryły romb
+    text: 'Cztery narożniki przykryły romb **dokładnie**, bez szpar i bez nakładania. Romb i narożniki mają więc to samo pole.'
+    state: { ruch: 100 }
+  - title: Połowa ramki
+    text: 'Romb to dokładnie połowa ramki: $P = \frac{e \cdot f}{2} = \frac{2400}{2} = 1200\text{ cm}^2$.'
+    focus: wzor
+    state: { ruch: 100 }
+parts:
+  - id: przekatne
+    name: Przekątne e i f
+    text: 'Przekątne rombu są prostopadłe i dzielą się na połowy. Tu $e = 60\text{ cm}$ (niebieska) i $f = 40\text{ cm}$ (fioletowa).'
+  - id: ramka
+    name: Ramka e × f
+    text: 'Prostokąt o bokach równoległych do przekątnych, dotykający wierzchołków rombu. Pole: $e \cdot f$.'
+  - id: romb
+    name: Romb
+    text: 'Romb zajmuje dokładnie połowę ramki.'
+  - id: narozniki
+    name: Narożne trójkąty
+    text: 'Cztery trójkąty poza rombem. Po obrocie przykrywają romb dokładnie.'
+  - id: wzor
+    name: Rachunek
+    text: 'Pole rombu z przekątnych: $P = \frac{e \cdot f}{2}$.'
+```
 
 ```steps
 title: Dlaczego pole rombu to połowa iloczynu przekątnych?

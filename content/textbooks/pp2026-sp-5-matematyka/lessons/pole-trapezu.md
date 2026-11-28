@@ -20,6 +20,54 @@ To dokładnie ten sam pomysł, który daje nam bezbłędny wzór na pole każdeg
 
 ## Dwa identyczne trapezy tworzą równoległobok
 
+```scene
+model: matematyka/laboratorium-pol
+title: Dwie ławki – jeden stół
+caption: 'Obróć kopię trapezu suwakiem. Jedna kratka to 10 cm: blat ławki ma podstawy 100 cm i 60 cm oraz głębokość 50 cm.'
+height: 460
+params: { figura: trapez, a: 10, b: 6, h: 5, d: 2, kratka: 10, jedn: cm }
+controls:
+  - { id: ruch, label: Obróć kopię, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: b, label: Górna podstawa b (w kratkach), type: slider, min: 0, max: 10, step: 1, value: 6 }
+steps:
+  - title: Blat ławki
+    text: 'Trapez o podstawach $a = 100\text{ cm}$ i $b = 60\text{ cm}$ (niebieskie) i wysokości $h = 50\text{ cm}$ (fioletowa).'
+    state: { ruch: 0, b: 6 }
+  - title: Druga ławka
+    text: 'Na blacie leży jego dokładna **kopia** (zielona).'
+    focus: kopia
+    state: { ruch: 0, b: 6 }
+  - title: Obracamy kopię
+    text: 'Kopia obraca się wokół środka prawego ramienia. Zatrzymaliśmy ją po $90^\circ$.'
+    state: { ruch: 50, b: 6 }
+  - title: Równoległobok
+    text: 'Po obrocie o $180^\circ$ dwa trapezy tworzą **równoległobok**. Na dole leżą obok siebie podstawa $a$ i podstawa $b$ kopii.'
+    state: { ruch: 100, b: 6 }
+  - title: Podstawa a + b
+    text: 'Równoległobok ma podstawę $a + b = 160\text{ cm}$ i wysokość $50\text{ cm}$: pole $8000\text{ cm}^2$. Jeden trapez to połowa – $4000\text{ cm}^2$.'
+    focus: podstawa
+    state: { ruch: 100, b: 6 }
+  - title: Gdy b = 0
+    text: 'Skurczmy górną podstawę do punktu. Trapez staje się **trójkątem**, a wzór daje $\frac{a \cdot h}{2}$.'
+    state: { ruch: 100, b: 0 }
+  - title: Gdy b = a
+    text: 'A gdy górna podstawa jest równa dolnej, trapez jest **równoległobokiem** i wzór daje $\frac{2a \cdot h}{2} = a \cdot h$.'
+    state: { ruch: 0, b: 10 }
+parts:
+  - id: podstawa
+    name: Podstawy a i b
+    text: 'Dwa równoległe boki trapezu. Po złożeniu dwóch trapezów leżą obok siebie i tworzą podstawę $a + b$.'
+  - id: wysokosc
+    name: Wysokość h
+    text: 'Odcinek prostopadły do obu podstaw. Równoległobok ma tę samą wysokość co trapez.'
+  - id: kopia
+    name: Kopia trapezu
+    text: 'Identyczny trapez obrócony o $180^\circ$ wokół środka ramienia.'
+  - id: wzor
+    name: Rachunek
+    text: 'Dwa trapezy to $(a + b) \cdot h$, jeden to połowa: $P = \frac{(a + b) \cdot h}{2}$.'
+```
+
 ```steps
 title: Wyprowadzamy wzór na pole trapezu bez wkuwania
 steps:

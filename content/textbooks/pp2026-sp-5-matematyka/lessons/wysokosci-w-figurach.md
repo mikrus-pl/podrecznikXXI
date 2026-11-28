@@ -33,6 +33,55 @@ Każdy trójkąt ma trzy boki. Każdy z tych boków może pełnić rolę podłog
 
 Wyobraź sobie, że stoisz na górnym wierzchołku trójkąta i spuszczasz na sznurku ciężarek pionowo w dół. Gdzie spadnie ciężarek? To zależy od rodzaju trójkąta!
 
+```scene
+model: matematyka/laboratorium-pol
+title: Ciężarek z wierzchołka C
+caption: 'Przeciągnij wierzchołek C po przerywanej prostej (albo przesuń suwak) i patrz, gdzie spada wysokość.'
+height: 440
+params: { figura: wysokosc, a: 6, h: 4, cmin: -4, cmax: 10, pole: false }
+controls:
+  - { id: c, label: Położenie wierzchołka C, type: slider, min: -4, max: 10, step: 0.5, value: 3 }
+  - { id: wszystkie, label: Pokaż wszystkie trzy wysokości, type: toggle, value: false }
+steps:
+  - title: Podstawa i wysokość
+    text: 'Dolny bok $AB$ to **podstawa** (niebieska). Z wierzchołka $C$ spuszczamy pionowo „sznurek z ciężarkiem” – to **wysokość** $h$ (fioletowa). Przy podstawie stoi znaczek kąta prostego.'
+    state: { c: 3, wszystkie: false }
+  - title: Trzy wysokości
+    text: 'Każdy bok może być podstawą, więc trójkąt ma **trzy** wysokości. W trójkącie **ostrokątnym** wszystkie leżą wewnątrz figury.'
+    state: { c: 3, wszystkie: true }
+  - title: Kąt prosty przy A
+    text: 'Wierzchołek $C$ stoi teraz dokładnie nad $A$. Trójkąt jest **prostokątny**: wysokość na podstawę $AB$ pokrywa się z bokiem $AC$ – przyprostokątna jest gotową wysokością.'
+    state: { c: 0, wszystkie: true }
+  - title: Wierzchołek za wierzchołkiem A
+    text: 'Kąt przy $A$ jest teraz rozwarty. Ciężarek spada **obok** trójkąta, więc **przedłużamy podstawę** linią przerywaną. Dwie wysokości leżą na zewnątrz.'
+    state: { c: -3, wszystkie: true }
+  - title: Wysokość się nie zmienia
+    text: '$C$ jeździ po prostej równoległej do podstawy, więc jego odległość od podstawy jest stała: $h = 4\text{ cm}$ – tak samo w trójkącie ostrokątnym, prostokątnym i rozwartokątnym.'
+    state: { c: 8, wszystkie: false }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Bok, na który opuszczamy wysokość. Tu bok $AB$ długości $6\text{ cm}$.'
+  - id: wysokosc
+    name: Wysokość
+    text: 'Odcinek z wierzchołka $C$ **prostopadły** do podstawy albo do jej przedłużenia. Zawsze ma znaczek kąta prostego.'
+  - id: wierzcholek
+    name: Wierzchołek C
+    text: 'Przeciągnij go! Jeździ po prostej równoległej do podstawy, więc jego wysokość nad podstawą się nie zmienia.'
+  - id: prosta
+    name: Prosta równoległa
+    text: 'Przerywana prosta równoległa do podstawy, odległa od niej o $4\text{ cm}$. Po niej jeździ wierzchołek $C$.'
+  - id: przedluzenie
+    name: Przedłużenie podstawy
+    text: 'Pojawia się, gdy wysokość spada poza trójkąt (trójkąt rozwartokątny). Nie jest częścią trójkąta – to tylko linia pomocnicza.'
+  - id: inne-wysokosci
+    name: Pozostałe dwie wysokości
+    text: 'Wysokości opuszczone z wierzchołków $A$ i $B$ na boki $BC$ i $AC$. Widać je po włączeniu przełącznika.'
+  - id: wzor
+    name: Odczyt
+    text: 'Tu widać, gdzie leży wysokość i jaką ma długość.'
+```
+
 | rodzaj trójkąta | gdzie leżą jego trzy wysokości? | na co zwrócić szczególną uwagę? |
 |---|---|---|
 | trójkąt **ostrokątny** | wszystkie trzy wysokości leżą **wewnątrz** trójkąta | każda wysokość trafia bezpośrednio w przeciwległy bok |

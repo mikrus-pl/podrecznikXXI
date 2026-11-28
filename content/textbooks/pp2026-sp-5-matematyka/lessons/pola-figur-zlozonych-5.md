@@ -23,6 +23,64 @@ Na taki kształt nie ma osobnego wzoru w żadnym podręczniku! Ale wcale nie jes
 
 Zobacz, jak obie strategie pięknie współpracują w jednym zadaniu!
 
+```scene
+model: matematyka/figury-zlozone
+title: Ściana domku na trzy sposoby
+caption: 'Wybierz sposób, rozsuń kawałki suwakiem i porównaj rachunek pod rysunkiem. Jedna kratka to 1 m.'
+height: 460
+params: { figura: domek }
+controls:
+  - id: metoda
+    label: Sposób
+    type: choice
+    options: [{ value: poziomo, label: cięcie poziome }, { value: pionowo, label: cięcie pionowe }, { value: dopelnienie, label: dopełnienie }]
+  - { id: rozsun, label: Rozsuń kawałki, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: drzwi, label: Odejmij drzwi, type: toggle, value: true }
+steps:
+  - title: Cięcie poziome
+    text: 'Tniemy ścianę tam, gdzie zaczyna się dach: **prostokąt** $6 \times 3$ i **trójkąt** o podstawie $6$ i wysokości $5 - 3 = 2$.'
+    state: { metoda: poziomo, rozsun: 0, drzwi: false }
+  - title: Dwa kawałki osobno
+    text: 'Rozsuwamy kawałki: $18\text{ m}^2 + 6\text{ m}^2 = 24\text{ m}^2$.'
+    state: { metoda: poziomo, rozsun: 100, drzwi: false }
+  - title: Drzwi odejmujemy
+    text: 'Drzwi $1 \times 2$ to wycięcie: $24 - 2 = 22\text{ m}^2$.'
+    focus: drzwi
+    state: { metoda: poziomo, rozsun: 0, drzwi: true }
+  - title: Inne cięcie – pionowe
+    text: 'Tniemy przez czubek dachu. Powstają dwa **trapezy prostokątne** o podstawach $5$ i $3$ i wysokości $3$: po $12\text{ m}^2$.'
+    state: { metoda: pionowo, rozsun: 100, drzwi: true }
+  - title: Dopełnienie
+    text: 'Albo odwrotnie: dopełniamy ścianę do prostokąta $6 \times 5$ i **odejmujemy** dwa puste narożniki po $3\text{ m}^2$.'
+    state: { metoda: dopelnienie, rozsun: 100, drzwi: true }
+  - title: Ten sam wynik
+    text: 'Każdym sposobem wychodzi $22\text{ m}^2$. Drugi sposób to najlepsze sprawdzenie!'
+    focus: rachunek
+    state: { metoda: dopelnienie, rozsun: 0, drzwi: true }
+parts:
+  - id: kawalki
+    name: Kawałki, które dodajemy
+    text: 'Znane figury (prostokąt, trójkąt, trapez), na które dzielimy ścianę. Ich pola dodajemy.'
+  - id: linia-podzialu
+    name: Linia cięcia
+    text: 'Tędy tniemy figurę. Ta sama ściana pocięta inaczej daje te same metry kwadratowe.'
+  - id: ramka
+    name: Ramka 6 × 5
+    text: 'Prostokąt, do którego dopełniamy ścianę w trzecim sposobie.'
+  - id: narozniki
+    name: Puste narożniki
+    text: 'Trójkąty poza dachem, w rogach ramki. Ich pola odejmujemy.'
+  - id: drzwi
+    name: Drzwi
+    text: 'Wycięcie $1\text{ m} \times 2\text{ m}$ – odejmujemy $2\text{ m}^2$.'
+  - id: wymiary
+    name: Wymiary
+    text: 'Szerokość $6\text{ m}$, cała wysokość $5\text{ m}$, ściana do dachu $3\text{ m}$.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Rachunek dla wybranego sposobu. Wynik zawsze ten sam.'
+```
+
 ```steps
 title: Ile metrów kwadratowych ściany trzeba pomalować?
 steps:
@@ -51,6 +109,46 @@ Prześledźmy dokładny przykład. Narysuj prostokątną ramkę o szerokości $6
 - pierwszy wierzchołek leży dokładnie w lewym dolnym rogu ramki,
 - drugi wierzchołek leży na prawym boku ramki, $1\text{ cm}$ powyżej dolnego rogu,
 - trzeci wierzchołek leży na górnym boku ramki, $2\text{ cm}$ w prawo od lewego górnego rogu.
+
+```scene
+model: matematyka/figury-zlozone
+title: Ukośny trójkąt w ramce
+caption: 'Odsłaniaj narożniki suwakiem i wysuń je z ramki. Jedna kratka to 1 cm.'
+height: 440
+params: { figura: ramka }
+controls:
+  - { id: krok, label: Odsłonięte narożniki, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozsun, label: Wysuń narożniki, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Trójkąt i ramka
+    text: 'Żaden bok trójkąta nie biegnie wzdłuż kratek. Zamykamy go w ramce $6 \times 4$ o polu $24\text{ cm}^2$.'
+    state: { krok: 0, rozsun: 0 }
+  - title: Narożnik 1
+    text: 'Prawy dolny narożnik: trójkąt prostokątny $6 \times 1$, pole $3\text{ cm}^2$.'
+    state: { krok: 1, rozsun: 0 }
+  - title: Narożnik 2
+    text: 'Prawy górny narożnik: przyprostokątne $4$ i $3$, pole $6\text{ cm}^2$.'
+    state: { krok: 2, rozsun: 0 }
+  - title: Narożnik 3
+    text: 'Lewy górny narożnik: przyprostokątne $2$ i $4$, pole $4\text{ cm}^2$.'
+    state: { krok: 3, rozsun: 0 }
+  - title: Wysuwamy narożniki
+    text: 'Gdy narożniki wyjadą z ramki, zostaje sam trójkąt: $24 - 13 = 11\text{ cm}^2$.'
+    state: { krok: 3, rozsun: 100 }
+parts:
+  - id: ramka
+    name: Ramka 6 × 4
+    text: 'Prostokąt dotykający wszystkich trzech wierzchołków trójkąta. Pole $24\text{ cm}^2$.'
+  - id: trojkat
+    name: Ukośny trójkąt
+    text: 'Figura, której pole liczymy. Wychodzi $11\text{ cm}^2$.'
+  - id: narozniki
+    name: Narożne trójkąty
+    text: 'Trójkąty prostokątne o bokach wzdłuż kratek: $3 + 6 + 4 = 13\text{ cm}^2$. Odejmujemy je od ramki.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Ramka minus narożniki.'
+```
 
 ```steps
 title: Obliczamy pole ukośnego trójkąta metodą ramki

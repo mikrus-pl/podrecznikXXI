@@ -20,6 +20,56 @@ Ale Filip woli proporczyki w kształcie zwykłego trójkąta – bez kąta prost
 
 ## Dwa identyczne trójkąty tworzą równoległobok
 
+```scene
+model: matematyka/laboratorium-pol
+title: Dwa trójkąty – jeden równoległobok
+caption: 'Przesuń suwak obrotu. Wierzchołek C możesz przeciągnąć – sprawdź trójkąt prostokątny i rozwartokątny.'
+height: 440
+params: { figura: trojkat, a: 6, h: 4, cmin: -3, cmax: 9 }
+controls:
+  - { id: ruch, label: Obróć kopię, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: c, label: Wierzchołek C, type: slider, min: -3, max: 9, step: 0.5, value: 2 }
+steps:
+  - title: Trójkąt
+    text: 'Trójkąt o podstawie $a = 6\text{ cm}$ (niebieska) i wysokości $h = 4\text{ cm}$ (fioletowa).'
+    state: { ruch: 0, c: 2 }
+  - title: Identyczna kopia
+    text: 'Na trójkącie leży jego dokładna **kopia** (zielona). Za chwilę ją obrócimy.'
+    focus: kopia
+    state: { ruch: 0, c: 2 }
+  - title: Pół obrotu
+    text: 'Kopia obraca się wokół środka boku $BC$. Tu zatrzymaliśmy ją po $90^\circ$.'
+    state: { ruch: 50, c: 2 }
+  - title: Powstał równoległobok
+    text: 'Po obrocie o $180^\circ$ dwa trójkąty tworzą **równoległobok** o podstawie $a$ i wysokości $h$. Jego pole to $6 \cdot 4 = 24\text{ cm}^2$, więc jeden trójkąt ma połowę: $12\text{ cm}^2$.'
+    state: { ruch: 100, c: 2 }
+  - title: Trójkąt rozwartokątny
+    text: 'Wierzchołek $C$ wyjechał za $B$ – wysokość spada na przedłużenie podstawy. Dwa trójkąty i tak składają się w równoległobok o podstawie $6\text{ cm}$: pole wciąż $12\text{ cm}^2$.'
+    state: { ruch: 100, c: 8 }
+  - title: Trójkąt prostokątny
+    text: 'Gdy $C$ stoi nad $A$, dwa trójkąty prostokątne składają się w **prostokąt** – jak pasek brystolu Poli przecięty wzdłuż przekątnej.'
+    state: { ruch: 100, c: 0 }
+parts:
+  - id: podstawa
+    name: Podstawa a
+    text: 'Bok $AB$, na który opuszczamy wysokość. Do wzoru wstawiamy tylko ten bok, bez przedłużenia.'
+  - id: wysokosc
+    name: Wysokość h
+    text: 'Odcinek z $C$ prostopadły do podstawy (albo do jej przedłużenia).'
+  - id: kopia
+    name: Kopia trójkąta
+    text: 'Drugi, identyczny trójkąt obrócony o $180^\circ$. Razem z pierwszym tworzy równoległobok $a \cdot h$.'
+  - id: wierzcholek
+    name: Wierzchołek C
+    text: 'Przeciągnij go po kratce – zobaczysz, że składanie działa dla każdego trójkąta.'
+  - id: przedluzenie
+    name: Przedłużenie podstawy
+    text: 'Linia pomocnicza w trójkącie rozwartokątnym. Nie dodajemy jej do podstawy!'
+  - id: wzor
+    name: Rachunek
+    text: 'Dwa trójkąty to $a \cdot h$, jeden trójkąt to połowa: $P = \frac{a \cdot h}{2}$.'
+```
+
 ```steps
 title: Skąd bierze się wzór na pole dowolnego trójkąta?
 steps:
@@ -73,6 +123,45 @@ text: |
 ```
 
 ## Niesamowity efekt przesuwania wierzchołka
+
+```scene
+model: matematyka/laboratorium-pol
+title: Wierzchołek na szynie
+caption: 'Przeciągnij wierzchołek C po górnej szynie (albo przesuń suwak) i patrz na pole pod rysunkiem.'
+height: 440
+params: { figura: wysokosc, a: 6, h: 4, cmin: -4, cmax: 10 }
+controls:
+  - { id: c, label: Położenie wierzchołka C, type: slider, min: -4, max: 10, step: 0.5, value: 3 }
+steps:
+  - title: Trójkąt równoramienny
+    text: 'Podstawa $AB = 6\text{ cm}$ leży na dolnej szynie, wierzchołek $C$ – na górnej, $4\text{ cm}$ wyżej.'
+    state: { c: 3 }
+  - title: Trójkąt prostokątny
+    text: 'Wózek dojechał nad $B$: trójkąt jest prostokątny. Pole – bez zmian.'
+    state: { c: 6 }
+  - title: Trójkąt rozwartokątny
+    text: 'Wózek jedzie dalej. Wysokość spada na przedłużenie podstawy, a pole wciąż wynosi $12\text{ cm}^2$.'
+    state: { c: 9.5 }
+  - title: W drugą stronę
+    text: 'Za wierzchołkiem $A$ jest tak samo: ta sama podstawa, ta sama odległość szyn, to samo pole.'
+    state: { c: -3.5 }
+parts:
+  - id: prosta
+    name: Górna szyna
+    text: 'Prosta równoległa do podstawy. Każdy jej punkt jest $4\text{ cm}$ nad podstawą.'
+  - id: wierzcholek
+    name: Wierzchołek C
+    text: 'Siedzi na wózku – przeciągnij go w lewo albo w prawo.'
+  - id: podstawa
+    name: Podstawa a
+    text: 'Odcinek $AB$ długości $6\text{ cm}$ – nie zmienia się.'
+  - id: wysokosc
+    name: Wysokość h
+    text: 'Odległość szyn, $4\text{ cm}$ – też się nie zmienia.'
+  - id: wzor
+    name: Pole
+    text: '$P = \frac{6 \cdot 4}{2} = 12\text{ cm}^2$ przy każdym położeniu wózka.'
+```
 
 Wyobraź sobie dwie równoległe szyny kolejowe oddalone od siebie o $4\text{ cm}$. Na dolnej szynie zaznacz odcinek $AB$ długości $6\text{ cm}$ – to nasza podstawa. Trzeci wierzchołek $C$ siedzi na wózku, który jeździ swobodnie w lewo i w prawo po górnej szynie.
 
