@@ -1,11 +1,11 @@
 /**
- * Jak przygotować preparat świeży (mikroskopowy) — animacja krok po kroku.
+ * Jak przygotować preparat świeży (mikroskopowy) – animacja krok po kroku.
  * Na szkiełku podstawowym: kropla wody → materiał (komórki nabłonka z policzka) → szkiełko nakrywkowe
  * opuszczane pod kątem (bez pęcherzyków powietrza) → kropla barwnika przy krawędzi → bibuła wciąga barwnik
  * pod szkiełko → preparat gotowy.
  * Elementy (id → YAML `parts`): szkielko-podstawowe, pipeta, kropla, patyczek, material, szkielko-nakrywkowe,
  * igla, barwnik, bibula.
- * Stan: etap (0…6) — 0 puste szkiełko, 1 kropla wody, 2 materiał, 3 szkiełko nakrywkowe, 4 kropla barwnika,
+ * Stan: etap (0…6) – 0 puste szkiełko, 1 kropla wody, 2 materiał, 3 szkiełko nakrywkowe, 4 kropla barwnika,
  * 5 bibuła wciąga barwnik, 6 preparat gotowy. Narzędzia same podjeżdżają, wykonują ruch i wracają na miejsce.
  */
 import { useMemo, useRef, type ReactNode } from "react";
@@ -267,7 +267,7 @@ function Preparation() {
 
   useFrame((_, dt) => {
     const d = target - stage.current;
-    // ok. 2 s na etap; przy przeskoku o kilka etapów — szybciej
+    // ok. 2 s na etap; przy przeskoku o kilka etapów – szybciej
     const speed = Math.abs(d) > 1.5 ? 1.4 : 0.5;
     stage.current += Math.sign(d) * Math.min(Math.abs(d), speed * Math.min(dt, 0.05));
     const s = stage.current;

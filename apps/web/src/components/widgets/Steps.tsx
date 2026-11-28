@@ -3,7 +3,7 @@ import { MiniMarkdown } from "../MiniMarkdown";
 
 export interface StepsSpec {
   title?: string;
-  /** kolejne „kawałki” wyjaśnienia — tekst albo { text, title?, icon? } */
+  /** kolejne „kawałki” wyjaśnienia – tekst albo { text, title?, icon? } */
   steps: (string | { text: string; title?: string; icon?: string })[];
   /** napis na przycisku na końcu */
   done?: string;
@@ -41,7 +41,11 @@ export function Steps({ spec }: { spec: StepsSpec }) {
           <li key={i} ref={i === shown - 1 ? lastRef : undefined} className={`steps-item${i === shown - 1 ? " is-new" : ""}`}>
             <span className="steps-n">{s.icon ?? i + 1}</span>
             <div className="steps-body">
-              {s.title && <strong className="steps-title">{s.title}</strong>}
+              {s.title && (
+                <strong className="steps-title">
+                  <MiniMarkdown text={s.title} inline />
+                </strong>
+              )}
               <MiniMarkdown text={s.text} />
             </div>
           </li>

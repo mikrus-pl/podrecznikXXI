@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Fizyka",
-  "subtitle": "Klasa VII szkoły podstawowej — podstawa programowa 2026",
-  "version": "0.2.0",
+  "subtitle": "Klasa VII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.2.1",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło — z interaktywnymi laboratoriami 3D i doświadczeniami do domu. Dla dociekliwych: rozdział o tym, czym naprawdę jest światło — pole, fala i foton.",
+  "description": "Jak fizyk bada świat na prostych zjawiskach z codzienności (spadanie, wahadło, stygnięcie herbaty), tabele i wykresy oraz drgania, fale, dźwięk i światło – z interaktywnymi laboratoriami 3D i doświadczeniami do domu. Dla dociekliwych: rozdział o tym, czym naprawdę jest światło – pole, fala i foton.",
   "chapters": [
     {
       "id": "jak-fizyk-bada-swiat",
@@ -147,7 +147,7 @@
         {
           "id": "wykres-z-pomiarow",
           "title": "Rysujemy wykres z pomiarów",
-          "summary": "Osie, skala, punkty pomiarowe i linia — od tabeli do wykresu.",
+          "summary": "Osie, skala, punkty pomiarowe i linia – od tabeli do wykresu.",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -260,7 +260,7 @@
         {
           "id": "dlugosc-i-predkosc-fali",
           "title": "Długość fali i jej prędkość",
-          "summary": "Długość fali, prędkość, okres i częstotliwość — obliczenia dla fal na sznurze, na wodzie i dźwięku.",
+          "summary": "Długość fali, prędkość, okres i częstotliwość – obliczenia dla fal na sznurze, na wodzie i dźwięku.",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -386,7 +386,7 @@
         {
           "id": "zalamanie-swiatla",
           "title": "Złamana łyżeczka: załamanie światła",
-          "summary": "Załamanie światła na granicy powietrza i wody — doświadczenia i jakościowe prawo załamania.",
+          "summary": "Załamanie światła na granicy powietrza i wody – doświadczenia i jakościowe prawo załamania.",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -433,7 +433,7 @@
     {
       "id": "pole-fala-foton",
       "title": "Pole, fala, foton: czym naprawdę jest światło",
-      "summary": "Rozdział dla dociekliwych. Od naelektryzowanego balonu do fotonu: ładunek i jego pole, magnes i prąd, jedno pole elektromagnetyczne, fala, cała rodzina fal — widzialnych i niewidzialnych — oraz światło w porcjach. Wymagania do wyboru 2.p1.1 i 2.p1.3.",
+      "summary": "Rozdział dla dociekliwych. Od naelektryzowanego balonu do fotonu: ładunek i jego pole, magnes i prąd, jedno pole elektromagnetyczne, fala, cała rodzina fal – widzialnych i niewidzialnych – oraz światło w porcjach. Wymagania do wyboru 2.p1.1 i 2.p1.3.",
       "sections": [
         "2",
         "3"
@@ -442,7 +442,7 @@
         {
           "id": "ladunek-i-pole",
           "title": "Siła bez dotyku: ładunek i jego pole",
-          "summary": "Dwa rodzaje ładunku i pole elektryczne — mapa pchnięć w pustej przestrzeni.",
+          "summary": "Dwa rodzaje ładunku i pole elektryczne – mapa pchnięć w pustej przestrzeni.",
           "kind": "lekcja",
           "status": "szkic",
           "minutes": 45,
@@ -464,7 +464,7 @@
         {
           "id": "pole-elektromagnetyczne",
           "title": "Dwa pola czy jedno? Pole elektromagnetyczne",
-          "summary": "Zmienne pole magnetyczne wytwarza elektryczne i odwrotnie — to dwie strony jednego pola.",
+          "summary": "Zmienne pole magnetyczne wytwarza elektryczne i odwrotnie – to dwie strony jednego pola.",
           "kind": "lekcja",
           "status": "szkic",
           "minutes": 45,
@@ -499,7 +499,7 @@
         {
           "id": "foton",
           "title": "Foton: światło w porcjach",
-          "summary": "Energia fali elektromagnetycznej przychodzi w porcjach — fotonach. Im większa częstotliwość, tym większa porcja.",
+          "summary": "Energia fali elektromagnetycznej przychodzi w porcjach – fotonach. Im większa częstotliwość, tym większa porcja.",
           "kind": "lekcja",
           "status": "szkic",
           "minutes": 45,

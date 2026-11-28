@@ -1,5 +1,5 @@
 /**
- * Klocki dziesiątkowe — system pozycyjny w 3D.
+ * Klocki dziesiątkowe – system pozycyjny w 3D.
  *
  * Kostka (1), słupek z 10 kostek (10), płytka z 10 słupków (100), sześcian z 10 płytek (1000).
  * Kolumny ułożone jak cyfry w zapisie: tysiące | setki | dziesiątki | jedności.
@@ -7,9 +7,9 @@
  *
  * Elementy (id → YAML `parts`): jednosci, dziesiatki, setki, tysiace.
  * Stan (`params` / `state` / `controls`):
- *   tysiace, setki, dziesiatki, jednosci — liczba klocków w kolumnach (0–9),
- *   licz — co chwilę dokładaj jedną kostkę (widać wymianę 10 → 1); suwaki cyfr podążają za modelem (setValue),
- *   rozklad — pokaż rozkład liczby na sumę (2000 + 300 + 0 + 5).
+ *   tysiace, setki, dziesiatki, jednosci – liczba klocków w kolumnach (0–9),
+ *   licz – co chwilę dokładaj jedną kostkę (widać wymianę 10 → 1); suwaki cyfr podążają za modelem (setValue),
+ *   rozklad – pokaż rozkład liczby na sumę (2000 + 300 + 0 + 5).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -268,7 +268,7 @@ function Klocki() {
   const countsRef = useRef(counts);
   countsRef.current = counts;
 
-  // suwaki (albo krok przewodnika) ustawiają klocki od nowa — chyba że to tylko echo synchronizacji poniżej
+  // suwaki (albo krok przewodnika) ustawiają klocki od nowa – chyba że to tylko echo synchronizacji poniżej
   useEffect(() => {
     const c = countsRef.current;
     if (c[0] === sJ && c[1] === sD && c[2] === sS && c[3] === sT) return;
@@ -278,7 +278,7 @@ function Klocki() {
   }, [sJ, sD, sS, sT]);
 
   // klocki zmieniły się same (dokładanie kostek, wymiana 10 → 1) → suwaki podążają za modelem.
-  // W trakcie wymiany w kolumnie jest chwilowo 10 klocków — wtedy czekamy na koniec animacji.
+  // W trakcie wymiany w kolumnie jest chwilowo 10 klocków – wtedy czekamy na koniec animacji.
   useEffect(() => {
     if (counts.some((c) => c > 9) || anim.current.merge) return;
     RZEDY.forEach((r, i) => scene.setValue(r.id, counts[i]));

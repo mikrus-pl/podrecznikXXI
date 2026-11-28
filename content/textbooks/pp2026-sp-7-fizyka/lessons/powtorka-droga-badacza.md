@@ -22,7 +22,7 @@ items:
   - hipoteza i przewidywanie
   - plan doświadczenia (co zmieniam, co mierzę, co zostawiam bez zmian)
   - pomiary i tabela wyników
-  - wniosek — odpowiedź na pytanie
+  - wniosek – odpowiedź na pytanie
   - dyskusja wyników i źródeł niedokładności
 ```
 
@@ -43,7 +43,7 @@ Czas na samodzielne badanie w laboratorium spadania. **Pytanie badawcze:** jak c
 
 Zanim zaczniesz, zapisz w zeszycie:
 
-1. **hipotezę** — np. „Z dwa razy większej wysokości kulka spada dwa razy dłużej”,
+1. **hipotezę** – np. „Z dwa razy większej wysokości kulka spada dwa razy dłużej”,
 2. co **zmieniasz**, co **mierzysz**, a co zostawiasz **bez zmian**,
 3. pustą **tabelę** z nagłówkami i jednostkami.
 
@@ -64,45 +64,45 @@ parts:
     text: Żółta kreska pokazuje wysokość, z której puszczamy kulki. Zmieniasz ją suwakiem.
   - id: zaczep
     name: Zaczepy
-    text: Puszczają obie kulki w tej samej chwili. W obu rurach są takie same stalowe kulki — dwa pomiary naraz.
+    text: Puszczają obie kulki w tej samej chwili. W obu rurach są takie same stalowe kulki – dwa pomiary naraz.
   - id: cialo-lewe
     name: Stalowa kulka
-    text: Ma masę 33 g. Przez całe badanie używamy tej samej kulki — to warunek stały.
+    text: Ma masę 33 g. Przez całe badanie używamy tej samej kulki – to warunek stały.
 ```
 
 ```reveal
 title: Sprawdź swoje wyniki i wniosek
-prompt: Jakie czasy spadania udało Ci się odczytać? Czy hipoteza „dwa razy wyżej — dwa razy dłużej” się potwierdziła?
+prompt: Jakie czasy spadania udało Ci się odczytać? Czy hipoteza „dwa razy wyżej – dwa razy dłużej” się potwierdziła?
 hint: Porównaj czas dla 0,5 m i dla 2 m. Wysokość wzrosła 4 razy. Ile razy wzrósł czas?
-answer: 'Wyniki: 0,5 m — 0,32 s; 1 m — 0,45 s; 1,5 m — 0,55 s; 2 m — 0,64 s. Im większa wysokość, tym dłużej kulka spada, ale **nie** proporcjonalnie: z 4 razy większej wysokości kulka spada tylko 2 razy dłużej. Hipoteza się nie potwierdziła — i to ciekawe odkrycie! Kulka coraz bardziej się rozpędza, więc dalszą część drogi pokonuje szybciej. Wyjaśnimy to w klasie VIII.'
+answer: 'Wyniki: 0,5 m – 0,32 s; 1 m – 0,45 s; 1,5 m – 0,55 s; 2 m – 0,64 s. Im większa wysokość, tym dłużej kulka spada, ale **nie** proporcjonalnie: z 4 razy większej wysokości kulka spada tylko 2 razy dłużej. Hipoteza się nie potwierdziła – i to ciekawe odkrycie! Kulka coraz bardziej się rozpędza, więc dalszą część drogi pokonuje szybciej. Wyjaśnimy to w klasie VIII.'
 ```
 
 ## Zadania
 
 ```reveal
-title: Zadanie 1 — zaplanuj badanie
+title: Zadanie 1 – zaplanuj badanie
 prompt: 'Zosia zauważyła, że piłka odbija się wyżej na płytkach niż na dywanie. Zaplanuj badanie: pytanie badawcze, hipoteza, co zmieniasz, co mierzysz, co zostawiasz bez zmian, jakie przyrządy są potrzebne.'
 hint: Zmieniasz rodzaj podłoża. Co jeszcze może wpływać na wysokość odbicia?
 answer: '**Pytanie:** czy wysokość odbicia piłki zależy od rodzaju podłoża? **Hipoteza:** na twardym podłożu piłka odbija się wyżej. **Zmieniasz:** podłoże (płytki, dywan, trawa). **Mierzysz:** wysokość pierwszego odbicia (taśmą mierniczą przyklejoną do ściany; najlepiej nagrać film telefonem). **Bez zmian:** ta sama piłka, ta sama wysokość puszczenia (np. 1 m), puszczanie bez popychania. Dla każdego podłoża wykonaj 5 pomiarów i policz średnią.'
 ```
 
 ```reveal
-title: Zadanie 2 — działka elementarna
+title: Zadanie 2 – działka elementarna
 prompt: 'Na siłomierzu między liczbami 1 N i 2 N jest 10 odstępów. Ile wynosi działka elementarna? Zakres siłomierza to 5 N. Czy można nim zmierzyć siłę 8 N?'
-answer: 'Działka: $(2\ \text{N} - 1\ \text{N}) : 10 = 0{,}1\ \text{N}$. Siły 8 N zmierzyć nie można — jest większa niż zakres (5 N). Można by uszkodzić sprężynę.'
+answer: 'Działka: $(2\ \text{N} - 1\ \text{N}) : 10 = 0{,}1\ \text{N}$. Siły 8 N zmierzyć nie można – jest większa niż zakres (5 N). Można by uszkodzić sprężynę.'
 ```
 
 ```reveal
-title: Zadanie 3 — seria pomiarów
+title: Zadanie 3 – seria pomiarów
 prompt: 'Czas 10 wahnięć wahadła zmierzono 4 razy: 14,1 s; 14,4 s; 14,2 s; 14,3 s. Oblicz średni czas 10 wahnięć i okres wahadła. Oszacuj niepewność czasu 10 wahnięć.'
 hint: Najpierw średnia z czterech wyników, potem podziel ją przez 10.
-answer: 'Średnia: $(14{,}1 + 14{,}4 + 14{,}2 + 14{,}3)\ \text{s} : 4 = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}$. Okres: $14{,}25\ \text{s} : 10 \approx 1{,}43\ \text{s}$. Niepewność czasu 10 wahnięć: $(14{,}4 - 14{,}1)\ \text{s} : 2 = 0{,}15\ \text{s}$, a niepewność okresu — dziesięć razy mniejsza, ok. 0,02 s.'
+answer: 'Średnia: $(14{,}1 + 14{,}4 + 14{,}2 + 14{,}3)\ \text{s} : 4 = 57{,}0\ \text{s} : 4 = 14{,}25\ \text{s}$. Okres: $14{,}25\ \text{s} : 10 \approx 1{,}43\ \text{s}$. Niepewność czasu 10 wahnięć: $(14{,}4 - 14{,}1)\ \text{s} : 2 = 0{,}15\ \text{s}$, a niepewność okresu – dziesięć razy mniejsza, ok. 0,02 s.'
 ```
 
 ```reveal
-title: Zadanie 4 — oceń notatkę
+title: Zadanie 4 – oceń notatkę
 prompt: 'Wniosek w notatce Tymka brzmi: „Wyniki: 82 °C, 75 °C, 69 °C”. Co jest nie tak? Popraw wniosek, jeśli pytanie badawcze brzmiało: „Czy herbata stygnie wolniej z upływem czasu?”.'
-answer: 'Tymek przepisał wyniki zamiast odpowiedzieć na pytanie. Poprawny wniosek: „Tak, herbata stygnie coraz wolniej. W pierwszych 4 minutach jej temperatura spadła o 8 °C (z 90 °C do 82 °C), a między 8. a 12. minutą — tylko o 6 °C (z 75 °C do 69 °C)”.'
+answer: 'Tymek przepisał wyniki zamiast odpowiedzieć na pytanie. Poprawny wniosek: „Tak, herbata stygnie coraz wolniej. W pierwszych 4 minutach jej temperatura spadła o 8 °C (z 90 °C do 82 °C), a między 8. a 12. minutą – tylko o 6 °C (z 75 °C do 69 °C)”.'
 ```
 
 ## Fiszki
@@ -110,7 +110,7 @@ answer: 'Tymek przepisał wyniki zamiast odpowiedzieć na pytanie. Poprawny wnio
 ```flashcards
 title: Słowniczek badacza
 cards:
-  - { front: obserwacja, back: 'uważne oglądanie zjawiska i opisanie, co się dzieje — bez zgadywania przyczyn' }
+  - { front: obserwacja, back: 'uważne oglądanie zjawiska i opisanie, co się dzieje – bez zgadywania przyczyn' }
   - { front: pytanie badawcze, back: 'pytanie, na które odpowie doświadczenie, np. „Od czego zależy…?”' }
   - { front: hipoteza, back: 'przypuszczalna odpowiedź na pytanie badawcze, którą da się sprawdzić' }
   - { front: zmienna niezależna, back: 'to, co w doświadczeniu celowo zmieniasz' }
@@ -123,7 +123,7 @@ cards:
 ## Sprawdź się
 
 ```quiz
-title: Sprawdź się — powtórka
+title: Sprawdź się – powtórka
 questions:
   - question: Które zdanie jest hipotezą?
     options:
@@ -158,7 +158,7 @@ questions:
       - text: 3,2 s
         correct: true
       - text: 9,6 s
-        feedback: To suma — podziel ją przez 3.
+        feedback: To suma – podziel ją przez 3.
       - text: 3,4 s
   - question: Zaznacz wszystkie części notatki z doświadczenia.
     multiple: true
@@ -180,4 +180,4 @@ questions:
 - W doświadczeniu zmieniamy **jedną rzecz naraz**.
 - Przed pomiarem sprawdzamy **zakres** i **działkę elementarną** przyrządu.
 - Mierzymy **wiele razy**, liczymy **średnią** i szacujemy **niepewność**.
-- Wszystko zapisujemy w **notatce** — tak, żeby ktoś inny mógł powtórzyć nasze badanie.
+- Wszystko zapisujemy w **notatce** – tak, żeby ktoś inny mógł powtórzyć nasze badanie.

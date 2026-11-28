@@ -5,7 +5,7 @@ import source from "./pracownia.md?raw";
 import "./Lesson.css";
 import { subjectTint } from "../lib/color";
 
-/** Pracownia widżetów — żywe przykłady widżetów lekcji z zapisem YAML (dla autorów i nauczycieli). */
+/** Pracownia widżetów – żywe przykłady widżetów lekcji z zapisem YAML (dla autorów i nauczycieli). */
 export function WorkshopPage() {
   useDocumentTitle("Pracownia widżetów");
   return (

@@ -2,11 +2,11 @@
  * Oś liczbowa z przybliżaniem (SVG).
  *
  * Oś liczb naturalnych od 0 do 1000. Przybliżanie działa jak lupa: z widoku „co 100” przechodzimy do „co 10”
- * i „co 1” — kreski kolejnych rzędów płynnie się pojawiają. Skoki od zera pokazują, z ilu setek, dziesiątek
+ * i „co 1” – kreski kolejnych rzędów płynnie się pojawiają. Skoki od zera pokazują, z ilu setek, dziesiątek
  * i jedności składa się zaznaczona liczba.
  *
  * Elementy (id → YAML `parts`): zero, strzalka, dzialka, punkt.
- * Stan: liczba (0–1000), zoom (1 | 10 | 100 — ile razy przybliżamy), skoki (bool).
+ * Stan: liczba (0–1000), zoom (1 | 10 | 100 – ile razy przybliżamy), skoki (bool).
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { KOLOR, RZEDY, fmt, smoothstep, useTween } from "./wspolne";
@@ -35,7 +35,7 @@ export default function OsLiczbowa() {
   const hi = center! + vspan / 2;
   const X = (v: number) => X0 + ((v - lo) / (hi - lo)) * (X1 - X0);
 
-  // kreski rzędów 100, 10, 1 — pojawiają się, gdy odstęp między nimi jest dość duży
+  // kreski rzędów 100, 10, 1 – pojawiają się, gdy odstęp między nimi jest dość duży
   const levels = [100, 10, 1].map((L) => {
     const px = (L / (hi - lo)) * (X1 - X0);
     return { L, px, tick: smoothstep((px - 4) / 10), label: smoothstep((px - 44) / 24) };

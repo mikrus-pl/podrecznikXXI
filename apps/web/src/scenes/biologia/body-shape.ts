@@ -86,7 +86,7 @@ export function bodyDistance(x: number, y: number, z: number) {
   return d;
 }
 
-/** zakres siatki: x ∈ ±SX, y ∈ ±SY, z ∈ ±SZ (osobne skale osi — człowiek jest wysoki i płaski) */
+/** zakres siatki: x ∈ ±SX, y ∈ ±SY, z ∈ ±SZ (osobne skale osi – człowiek jest wysoki i płaski) */
 const SX = 0.95;
 const SY = 2.32;
 const SZ = 0.4;

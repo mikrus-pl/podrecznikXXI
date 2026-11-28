@@ -6,7 +6,7 @@
   overflow: hidden;
   container-type: inline-size;
 }
-/* telefon: scena prawie od krawędzi do krawędzi — model potrzebuje każdego piksela */
+/* telefon: scena prawie od krawędzi do krawędzi – model potrzebuje każdego piksela */
 @media (max-width: 560px) {
   .widget.scene-widget {
     padding: 12px;
@@ -61,7 +61,7 @@
 
 .scene-stage {
   position: relative;
-  /* wysokość z YAML-u (`height`), ale na wąskim ekranie nie więcej niż szerokość — bez pustych pasów nad i pod modelem */
+  /* wysokość z YAML-u (`height`), ale na wąskim ekranie nie więcej niż szerokość – bez pustych pasów nad i pod modelem */
   height: min(var(--stage-h, 440px), 104cqi);
   min-height: 280px;
   max-height: 72vh;
@@ -622,7 +622,7 @@
   flex: 1 1 300px;
   min-width: 0;
   display: grid;
-  /* etykieta | suwak | wartość — wartość ma zawsze tyle miejsca, ile potrzebuje */
+  /* etykieta | suwak | wartość – wartość ma zawsze tyle miejsca, ile potrzebuje */
   grid-template-columns: minmax(0, max-content) minmax(80px, 1fr) max-content;
   align-items: center;
   gap: 12px;

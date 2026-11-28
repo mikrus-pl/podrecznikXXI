@@ -1,0 +1,161 @@
+---
+title: "Funkcja i jej wykres: jak czytać zależność jak mapę?"
+requirements: ["III.1", "III.2"]
+minutes: 45
+status: szkic
+goals:
+  - wyjaśnisz pojęcie funkcji jako jednoznacznej zależności jednej wielkości od drugiej,
+  - odczytasz z wykresu dziedzinę, zbiór wartości, miejsca zerowe, przedziały monotoniczności oraz wartości największą i najmniejszą,
+  - zinterpretujesz współczynniki $a$ i $b$ we wzorze funkcji liniowej $f(x) = ax + b$ zarówno na wykresie, jak i w zadaniach praktycznych.
+keywords: [funkcja, argument, wartość funkcji, dziedzina, zbiór wartości, miejsce zerowe, monotoniczność, funkcja liniowa, współczynnik kierunkowy]
+---
+
+## Funkcja to nie tajemniczy wzór, lecz zależność
+
+```callout
+kind: wskazowka
+title: Dziwny zapis $f(x)$, przedziały albo znak $\in$? Zajrzyj do podstaw!
+text: 'W lekcjach o funkcjach regularnie pojawiają się zapisy typu $f(x)$, $\langle 0; 8 \rangle$ i $x \in (3; +\infty)$. Jeśli nie masz pewności, co znaczą te symbole, albo chcesz szybko odświeżyć kolejność działań, kliknij dowolne podkreślone kropkami pojęcie albo otwórz na chwilę [Dziwne znaki i litery we wzorach](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).'
+```
+
+Spójrz na wykres temperatury powietrza w ciągu doby w aplikacji pogodowej. Każdej godzinie w ciągu dnia odpowiada dokładnie jedna temperatura. Podobnie każdemu zużytemu gigabajtowi danych odpowiada konkretna kwota na rachunku, a każdej sekundzie lotu rakiety odpowiada określona wysokość nad ziemią.
+
+Właśnie takie jednoznaczne zależności matematycy nazywają **funkcjami**. Funkcja jest regułą, która każdemu dozwolonemu wejściu (nazywanemu **argumentem** $x$) przyporządkowuje **dokładnie jeden** wynik (nazywany **wartością funkcji** $f(x)$ albo $y$).
+
+Zauważ, jak łatwo sprawdzić, czy dana krzywa w układzie współrzędnych jest wykresem funkcji: każda pionowa prosta może przeciąć wykres funkcji co najwyżej w **jednym** punkcie. Okrąg nie jest wykresem funkcji, ponieważ jednemu argumentowi $x$ odpowiadałyby na nim dwa różne punkty (u góry i u dołu).
+
+## Jak czytać wykres funkcji jak mapę?
+
+Gdy patrzysz na wykres funkcji, nie zgaduj. Każdy z sześciu podstawowych elementów czyta się zawsze z konkretnej osi: albo z **poziomej osi $x$** (oś argumentów), albo z **pionowej osi $y$** (oś wartości).
+
+```steps
+title: Sześć rzeczy, które odczytasz z każdego wykresu
+steps:
+  - icon: ↔️
+    title: Dziedzina ($D$) – czytamy z osi $x$
+    text: To zbiór wszystkich argumentów $x$, dla których funkcja w ogóle istnieje. Wyobraź sobie, że z góry i z dołu świecą lampy rzucające cień całego wykresu na poziomą oś $x$. Ten cień to właśnie dziedzina.
+  - icon: ↕️
+    title: Zbiór wartości ($ZW$) – czytamy z osi $y$
+    text: To zbiór wszystkich wysokości $y$, jakie osiąga wykres. Tym razem rzucamy cień wykresu w bok, na pionową oś $y$.
+  - icon: 🎯
+    title: Miejsca zerowe – punkty przecięcia z osią $x$
+    text: 'To takie argumenty $x$, dla których wartość funkcji wynosi zero: $f(x) = 0$. Zwróć uwagę na bardzo ważny szczegół: **miejscem zerowym jest sama liczba $x$** (na przykład $x = 3$), a nie cały punkt $(3, 0)$.'
+  - icon: 📈
+    title: Monotoniczność – czytamy zawsze od lewej do prawej
+    text: Idziesz po wykresie z lewej strony na prawo (tak jak rośnie $x$). Jeśli wykres wznosi się w górę, funkcja jest **rosnąca**; jeśli opada w dół, funkcja jest **malejąca**; jeśli biegnie poziomo, funkcja jest **stała**. Przedziały monotoniczności podajemy zawsze jako przedziały na osi $x$.
+  - icon: ➕
+    title: Znak funkcji ($f(x) > 0$ lub $f(x) < 0$)
+    text: Funkcja przyjmuje wartości dodatnie ($f(x) > 0$) dla tych argumentów $x$, dla których wykres leży **nad osią $x$**. Wartości ujemne ($f(x) < 0$) przyjmuje tam, gdzie wykres leży **pod osią $x$**.
+  - icon: 🏔️
+    title: Wartość największa i najmniejsza
+    text: Na przedziale domkniętym szukasz najwyższego szczytu i najniższej doliny wykresu. Sama wartość największa to współrzędna $y$ tego szczytu, a pytanie „dla jakiego argumentu jest przyjmowana?” dotyczy jego współrzędnej $x$.
+done: Mapa wykresu jest jasna!
+```
+
+```callout
+kind: zapamietaj
+title: Złota zasada dwóch osi
+text: 'Gdy pytanie dotyczy **kiedy / dla jakich argumentów** (dziedzina, miejsca zerowe, przedziały monotoniczności, przedziały dodatnich wartości), odpowiedź zawsze odczytujesz z **poziomej osi $x$**. Gdy pytanie dotyczy **ile wynosi funkcja** (zbiór wartości, wartość największa i najmniejsza), odpowiedź odczytujesz z **pionowej osi $y$**.'
+```
+
+## Najprostsza i najważniejsza funkcja: funkcja liniowa
+
+Kiedy jedna wielkość zmienia się w **stałym tempie** wraz ze wzrostem drugiej, opisuje ją **funkcja liniowa**:
+
+$$
+f(x) = ax + b
+$$
+
+Wykresem każdej funkcji liniowej jest **linia prosta**, a obie liczby we wzorze ($a$ oraz $b$) mają konkretne, namacalne znaczenie:
+
+- **Współczynnik kierunkowy $a$** mówi, **o ile zmienia się wartość funkcji, gdy argument $x$ wzrośnie o $1$**. To po prostu tempo zmiany i nachylenie prostej:
+  - gdy $a > 0$, prosta wznosi się w górę (funkcja jest **rosnąca**),
+  - gdy $a < 0$, prosta opada w dół (funkcja jest **malejąca**),
+  - gdy $a = 0$, prosta jest pozioma (funkcja jest **stała**, $f(x) = b$).
+- **Wyraz wolny $b$** to wartość początkowa dla $x = 0$, ponieważ $f(0) = a \cdot 0 + b = b$. Na wykresie jest to dokładnie punkt przecięcia prostej z pionową osią $y$: punkt $(0, b)$.
+
+Wyobraź sobie wypożyczalnię hulajnóg: opłata startowa za odblokowanie wynosi $4\text{ zł}$, a każda minuta jazdy kosztuje $0,80\text{ zł}$. Całkowity koszt przejazdu po $x$ minutach wyraża funkcja liniowa:
+
+$$
+K(x) = 0,8x + 4
+$$
+
+Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym starcie (w minucie $x = 0$), a $a = 0,8$ oznacza, że każda kolejna minuta podnosi rachunek o $0,80\text{ zł}$.
+
+```callout
+kind: wskazowka
+title: Jak błyskawicznie znaleźć miejsce zerowe funkcji liniowej?
+text: 'Wystarczy rozwiązać równanie $ax + b = 0$. Dla $a \neq 0$ otrzymujemy dokładnie jedno miejsce zerowe: $$x_0 = -\frac{b}{a}$$ Przykładowo dla funkcji $f(x) = 2x - 6$ rozwiązujemy $2x - 6 = 0$, skąd $x_0 = 3$. Wykres tej prostej przecina oś $y$ w punkcie $(0, -6)$, a oś $x$ w punkcie $(3, 0)$.'
+```
+
+## Dopasuj pojęcia i rozwiąż zadania
+
+```match
+title: Z której osi odczytujesz odpowiedź?
+pairs:
+  - { left: 'dziedzina funkcji', right: 'zbiór wszystkich argumentów na osi x' }
+  - { left: 'zbiór wartości funkcji', right: 'zbiór wszystkich wyników na osi y' }
+  - { left: 'miejsce zerowe', right: 'argument x, dla którego wykres przecina oś x' }
+  - { left: 'wartość największa w przedziale', right: 'największa współrzędna y osiągana przez wykres' }
+```
+
+```reveal
+title: 'Zadanie 1: Wyznaczenie wzoru funkcji liniowej z dwóch punktów'
+prompt: 'Wykres pewnej funkcji liniowej $f(x) = ax + b$ przechodzi przez punkty $A = (0, 5)$ oraz $B = (2, 1)$. Wyznacz wzór tej funkcji, jej miejsce zerowe oraz określ, czy jest rosnąca, czy malejąca.'
+hint: 'Punkt $A = (0, 5)$ od razu daje wyraz wolny $b$. Następnie wstaw współrzędne punktu $B$ do wzoru, aby wyliczyć współczynnik $a$.'
+answer: 'Ponieważ wykres przechodzi przez $(0, 5)$, wiemy od razu, że $b = 5$. Wzór ma postać $f(x) = ax + 5$. Podstawiamy współrzędne punktu $B = (2, 1)$: $1 = 2a + 5$, skąd $2a = -4$, czyli $a = -2$. Szukany wzór to $f(x) = -2x + 5$. Ponieważ $a = -2 < 0$, funkcja jest **malejąca**. Jej miejsce zerowe wyznaczamy z równania $-2x + 5 = 0$, skąd $x_0 = 2,5$.'
+```
+
+```reveal
+title: 'Zadanie 2: Zbiornik z wodą'
+prompt: 'W zbiorniku znajduje się $120\text{ litrów}$ wody. Po otwarciu zaworu co minutę wypływa z niego dokładnie $15\text{ litrów}$ wody. Zapisz wzór funkcji $V(t)$ opisującej objętość wody po $t$ minutach, podaj dziedzinę wynikającą z treści zadania i oblicz, po ilu minutach zbiornik będzie pusty.'
+hint: 'Objętość maleje o $15$ w każdej minucie, więc współczynnik kierunkowy jest ujemny. Pamiętaj, że czas nie może być ujemny, a objętość wody nie może spaść poniżej zera.'
+answer: 'Wzór funkcji to $V(t) = -15t + 120$. Zbiornik będzie pusty, gdy $V(t) = 0$, czyli $-15t + 120 = 0$, skąd $t = 8\text{ minut}$ (jest to miejsce zerowe funkcji). Ponieważ proces trwa od otwarcia zaworu ($t = 0$) aż do opróżnienia zbiornika ($t = 8$), dziedziną funkcji w tym modelu jest przedział domknięty $D = \langle 0; 8 \rangle$, a zbiorem wartości jest przedział $\langle 0; 120 \rangle$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Funkcja liniowa ma wzór $f(x) = -3x + 12$. Które zdanie jest prawdziwe?'
+    options:
+      - text: Funkcja jest malejąca, jej miejsce zerowe wynosi $4$, a wykres przecina oś $y$ w punkcie $(0, 12)$.
+        correct: true
+      - text: Funkcja jest rosnąca, bo wyraz wolny $12$ jest dodatni.
+        feedback: O tym, czy funkcja liniowa rośnie czy maleje, decyduje wyłącznie współczynnik $a$ przy $x$. Tutaj $a = -3 < 0$, więc funkcja jest malejąca.
+      - text: Miejsce zerowe tej funkcji wynosi $12$.
+        feedback: '$12$ to wartość funkcji dla $x = 0$. Miejsce zerowe spełnia równanie $-3x + 12 = 0$, czyli $x = 4$.'
+  - question: 'Dla funkcji $f(x) = 2x - 5$ na przedziale domkniętym $\langle -1; 4 \rangle$ wartość największa wynosi:'
+    options:
+      - text: '$3$ (przyjmowana dla argumentu $x = 4$)'
+        correct: true
+      - text: '$4$'
+        feedback: '$4$ to argument na osi $x$, dla którego funkcja osiąga maksimum. Sama wartość funkcji wynosi $f(4) = 2 \cdot 4 - 5 = 3$.'
+      - text: '$-7$'
+        feedback: '$-7$ to wartość najmniejsza na tym przedziale ($f(-1) = -7$).'
+  - question: 'Dla jakich argumentów funkcja liniowa $f(x) = 2x - 6$ przyjmuje wartości dodatnie ($f(x) > 0$)?'
+    options:
+      - text: 'dla $x \in (3; +\infty)$'
+        correct: true
+      - text: 'dla $x \in (-\infty; 3)$'
+        feedback: 'Funkcja ma dodatni współczynnik $a = 2$, więc rośnie i przekracza oś $x$ w punkcie $x = 3$. Nad osią $x$ leży na prawo od $3$.'
+      - text: 'dla $x \in \langle 3; +\infty)$'
+        feedback: 'Dla samego $x = 3$ wartość funkcji wynosi $0$, a zero nie jest liczbą dodatnią. Przedział musi być otwarty przy $3$.'
+  - question: 'Która zależność **nie jest** funkcją?'
+    options:
+      - text: przyporządkowanie każdej osobie w klasie wszystkich jej znajomych w tej klasie
+        correct: true
+      - text: przyporządkowanie każdej osobie w klasie jej daty urodzenia
+        feedback: Każda osoba ma dokładnie jedną datę urodzenia, więc to przyporządkowanie jest funkcją (nawet jeśli dwie osoby urodziły się tego samego dnia).
+      - text: przyporządkowanie każdej liczbie rzeczywistej jej kwadratu
+        feedback: Każda liczba ma dokładnie jeden kwadrat, więc to jest funkcja.
+    explanation: Warunek funkcji wymaga, aby każdemu argumentowi przyporządkowana była dokładnie jedna wartość. Jedna osoba może mieć wielu znajomych, więc nie jest to funkcja.
+```
+
+## Podsumowanie
+
+- **Funkcja** przyporządkowuje każdemu argumentowi $x$ z dziedziny **dokładnie jedną** wartość $f(x)$.
+- Z poziomej osi $x$ odczytujemy dziedzinę, miejsca zerowe oraz przedziały monotoniczności i znaków; z pionowej osi $y$ odczytujemy zbiór wartości oraz wartości największą i najmniejszą.
+- **Funkcja liniowa** $f(x) = ax + b$ opisuje zależność o stałym tempie zmiany: współczynnik $a$ wyznacza nachylenie i monotoniczność prostej, a wyraz wolny $b$ wskazuje punkt przecięcia z osią $y$.
+- Wykres funkcji liniowej przecina oś $x$ w miejscu zerowym $x_0 = -\frac{b}{a}$ (dla $a \neq 0$).

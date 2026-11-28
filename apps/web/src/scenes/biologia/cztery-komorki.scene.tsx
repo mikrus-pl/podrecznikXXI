@@ -1,12 +1,12 @@
 /**
  * Cztery komórki obok siebie: zwierzęca, roślinna, grzyba (drożdże) i bakterii.
- * Elementy są wspólne dla wszystkich komórek — klik w „jądro” podświetla jądra we wszystkich komórkach naraz,
+ * Elementy są wspólne dla wszystkich komórek – klik w „jądro” podświetla jądra we wszystkich komórkach naraz,
  * więc od razu widać, która komórka danej struktury nie ma.
  * Elementy (id → YAML `parts`): blona, cytoplazma, rybosomy, jadro, mitochondria, sciana, chloroplasty,
  * wakuola, nukleoid, rzeska.
- * Stan: ruch (true) — chloroplasty krążą z cytoplazmą, rzęska bakterii się obraca; etykiety (true) — podpisy komórek.
+ * Stan: ruch (true) – chloroplasty krążą z cytoplazmą, rzęska bakterii się obraca; etykiety (true) – podpisy komórek.
  * Proporcje umowne: komórka bakterii jest w rzeczywistości ok. 10 razy mniejsza od pozostałych.
- * Kamera w krokach (`camera`/`target`) — środki komórek: zwierzęca [-1.75, 1.3, 0], roślinna [1.75, 1.3, 0],
+ * Kamera w krokach (`camera`/`target`) – środki komórek: zwierzęca [-1.75, 1.3, 0], roślinna [1.75, 1.3, 0],
  * grzyba [-1.75, -1.35, 0], bakterii [1.45, -1.35, 0].
  */
 import { useMemo, useRef } from "react";

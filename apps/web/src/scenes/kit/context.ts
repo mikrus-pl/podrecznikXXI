@@ -48,7 +48,7 @@ export interface SceneState {
   /** `params` widżetu nadpisane przez `state` bieżącego kroku i wartości `controls` */
   state: Record<string, unknown>;
   /**
-   * Scena może sama zmienić wartość w stanie — np. gdy klocki „policzyły się” same albo uczeń kliknął koralik.
+   * Scena może sama zmienić wartość w stanie – np. gdy klocki „policzyły się” same albo uczeń kliknął koralik.
    * Jeśli to `id` suwaka/przełącznika z `controls`, kontrolka pod modelem przesunie się razem z modelem.
    */
   setValue(key: string, value: unknown): void;
@@ -58,7 +58,7 @@ export interface SceneState {
   motion: number;
   /** czy rysować numerowane znaczniki elementów */
   showMarkers: boolean;
-  /** kotwice elementów (do ustawiania kamery) — wypełnia <Part> */
+  /** kotwice elementów (do ustawiania kamery) – wypełnia <Part> */
   anchors: Map<string, Object3D>;
   /** przyciski-znaczniki w nakładce widżetu; płótno co klatkę ustawia ich położenie nad kotwicami */
   markerEls: Map<string, HTMLElement>;
@@ -95,7 +95,7 @@ export function useSceneValue<T>(key: string, fallback: T): T {
   return v === undefined || v === null ? fallback : (v as T);
 }
 
-/** Id elementu (<Part>), wewnątrz którego jesteśmy — używa go PartMaterial. */
+/** Id elementu (<Part>), wewnątrz którego jesteśmy – używa go PartMaterial. */
 export const PartIdContext = createContext<string | null>(null);
 
 /** Czy dany element jest wybrany / podświetlony / przygaszony (bo wybrano inny). */

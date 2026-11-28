@@ -1,6 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 
-/** Postęp ucznia trzymamy lokalnie (localStorage) — bez kont i bez wysyłania danych. */
+/** Postęp ucznia trzymamy lokalnie (localStorage) – bez kont i bez wysyłania danych. */
 const KEY = "pxxi:progress:v1";
 type Progress = Record<string, number>; // "<textbookId>/<lessonId>" → timestamp ukończenia
 

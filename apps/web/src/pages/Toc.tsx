@@ -280,7 +280,7 @@ export function TocPage() {
 
       {data.version?.status === "projekt" && (
         <div className="toc-notice">
-          ⚠ {data.version.name}: to <strong>projekt</strong>, a nie obowiązujące rozporządzenie — wymagania mogą się jeszcze zmienić.
+          ⚠ {data.version.name}: to <strong>projekt</strong>, a nie obowiązujące rozporządzenie – wymagania mogą się jeszcze zmienić.
         </div>
       )}
       {data.notice && <div className="toc-notice">{data.notice}</div>}

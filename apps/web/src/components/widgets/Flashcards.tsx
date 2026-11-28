@@ -51,11 +51,11 @@ export function Flashcards({ spec }: { spec: FlashcardsSpec }) {
       >
         <span className="flashcard-face front">
           <span className="flashcard-tag">pojęcie</span>
-          <MiniMarkdown text={card.front} />
+          <MiniMarkdown text={card.front} glossary={false} />
         </span>
         <span className="flashcard-face back">
           <span className="flashcard-tag">wyjaśnienie</span>
-          <MiniMarkdown text={card.back} />
+          <MiniMarkdown text={card.back} glossary={false} />
         </span>
       </button>
       <div className="row" style={{ justifyContent: "center" }}>

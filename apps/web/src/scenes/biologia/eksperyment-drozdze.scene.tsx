@@ -1,14 +1,14 @@
 /**
  * Doświadczenie: czy drożdże potrzebują cukru? Dwie kolby w kąpieli wodnej z balonikami na szyjkach.
  * Kolba A (próba badawcza): drożdże + woda + cukier. Kolba B (próba kontrolna): drożdże + woda.
- * Drożdże rozkładają cukier (fermentacja) i wydzielają dwutlenek węgla — gaz nadmuchuje balonik.
+ * Drożdże rozkładają cukier (fermentacja) i wydzielają dwutlenek węgla – gaz nadmuchuje balonik.
  * Elementy (id → YAML `parts`): proba-badawcza, proba-kontrolna, balony, pecherzyki, termometr, kapiel-wodna.
  * Stan (`state` / `controls`):
- *   czas        (0)  — minuty od początku doświadczenia (0…30),
- *   temperatura (30) — °C wody w kąpieli; najszybciej ok. 30–40 °C, powyżej ok. 55 °C drożdże giną,
- *   cukierB  (false) — gdyby dosypać cukru także do kolby B (wtedy próba przestaje być kontrolna),
- *   etykiety  (true) — podpisy kolb.
- * Tempo jest umowne (kształt zależności — zgodny z biologią drożdży, liczby — przybliżone).
+ *   czas        (0)  – minuty od początku doświadczenia (0…30),
+ *   temperatura (30) – °C wody w kąpieli; najszybciej ok. 30–40 °C, powyżej ok. 55 °C drożdże giną,
+ *   cukierB  (false) – gdyby dosypać cukru także do kolby B (wtedy próba przestaje być kontrolna),
+ *   etykiety  (true) – podpisy kolb.
+ * Tempo jest umowne (kształt zależności – zgodny z biologią drożdży, liczby – przybliżone).
  */
 import { useMemo, useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -70,7 +70,7 @@ function useLiquidGeometry() {
   }, []);
 }
 
-/** Balonik: profil obrotowy — ustnik na szyjce i kulista bańka nad nim. */
+/** Balonik: profil obrotowy – ustnik na szyjce i kulista bańka nad nim. */
 function useBalloonGeometry() {
   return useMemo(() => {
     const pts: Vector2[] = [new Vector2(0.2, 0), new Vector2(0.21, 0.12), new Vector2(0.12, 0.22)];
@@ -91,7 +91,7 @@ function Balloon({ position, volume, color }: { position: V3; volume: number; co
     v.current = damp(v.current, volume, dt, 1.4);
     const g = ref.current;
     if (!g) return;
-    // pusty balonik jest wiotki i lekko przechylony; napełniony — okrągły i sprężysty
+    // pusty balonik jest wiotki i lekko przechylony; napełniony – okrągły i sprężysty
     // guma stawia opór: odrobina gazu tylko wypełnia wiotki balonik, dopiero więcej gazu go nadmuchuje
     const k = Math.pow(Math.max(0, v.current), 0.75);
     const r = 0.28 + 0.75 * k;
@@ -228,7 +228,7 @@ function Experiment() {
   const sugarB = useSceneValue("cukierB", false);
   const labels = useSceneValue("etykiety", true);
   const rate = yeastRate(temperature);
-  // bez cukru drożdże prawie nie mają czego rozkładać — powstaje tylko odrobina gazu
+  // bez cukru drożdże prawie nie mają czego rozkładać – powstaje tylko odrobina gazu
   const volA = Math.min(1, (rate * minutes) / 20);
   const volB = Math.min(1, ((sugarB ? 1 : 0.04) * rate * minutes) / 20);
   const running = minutes > 0 ? 1 : 0;

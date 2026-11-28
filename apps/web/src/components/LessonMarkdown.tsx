@@ -1,10 +1,12 @@
-import { isValidElement, type ReactElement, type ReactNode } from "react";
+import { isValidElement, useMemo, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
+import { Link } from "react-router";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { parse as parseYaml } from "yaml";
 import { slugify } from "@podrecznik/shared";
+import { GlossaryProvider, useGlossaryAnnotator } from "./GlossaryContext";
 import { Callout, type CalloutSpec } from "./widgets/Callout";
 import { Flashcards, type FlashcardsSpec } from "./widgets/Flashcards";
 import { Match, type MatchSpec } from "./widgets/Match";
@@ -62,64 +64,102 @@ function WidgetError({ name, error }: { name: string; error: string }) {
   );
 }
 
-const components: Components = {
-  pre({ children }) {
-    const child = Array.isArray(children) ? children[0] : children;
-    if (isValidElement(child)) {
-      const el = child as ReactElement<{ className?: string; children?: ReactNode }>;
-      const lang = /language-([\w-]+)/.exec(el.props.className ?? "")?.[1];
-      if (lang && WIDGETS[lang]) {
-        try {
-          const spec = parseYaml(textOf(el.props.children)) ?? {};
-          return <>{WIDGETS[lang](spec as never)}</>;
-        } catch (err) {
-          return <WidgetError name={lang} error={(err as Error).message} />;
-        }
-      }
-    }
-    return <pre className="code-block">{children}</pre>;
-  },
-  h2({ children }) {
-    const id = slugify(textOf(children));
-    return (
-      <h2 id={id}>
-        <a href={`#${id}`} className="anchor" aria-hidden="true">
-          #
-        </a>
-        {children}
-      </h2>
-    );
-  },
-  h3({ children }) {
-    return <h3 id={slugify(textOf(children))}>{children}</h3>;
-  },
-  table({ children }) {
-    return (
-      <div className="table-wrap">
-        <table>{children}</table>
-      </div>
-    );
-  },
-  a({ href, children }) {
-    const external = href?.startsWith("http");
-    return (
-      <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
-        {children}
-      </a>
-    );
-  },
-};
-
 const remarkPlugins = [remarkGfm, remarkMath];
 const rehypePlugins = [rehypeKatex];
 
-export function LessonMarkdown({ markdown }: { markdown: string }) {
+function LessonProse({ markdown }: { markdown: string }) {
+  const annotate = useGlossaryAnnotator(true);
+
+  const components = useMemo<Components>(
+    () => ({
+      pre({ children }) {
+        const child = Array.isArray(children) ? children[0] : children;
+        if (isValidElement(child)) {
+          const el = child as ReactElement<{ className?: string; children?: ReactNode }>;
+          const lang = /language-([\w-]+)/.exec(el.props.className ?? "")?.[1];
+          if (lang && WIDGETS[lang]) {
+            try {
+              const spec = parseYaml(textOf(el.props.children)) ?? {};
+              return <>{WIDGETS[lang](spec as never)}</>;
+            } catch (err) {
+              return <WidgetError name={lang} error={(err as Error).message} />;
+            }
+          }
+        }
+        return <pre className="code-block">{children}</pre>;
+      },
+      p({ children }) {
+        return <p>{annotate(children)}</p>;
+      },
+      li({ children }) {
+        return <li>{annotate(children)}</li>;
+      },
+      td({ children }) {
+        return <td>{annotate(children)}</td>;
+      },
+      blockquote({ children }) {
+        return <blockquote>{children}</blockquote>;
+      },
+      h2({ children }) {
+        const id = slugify(textOf(children));
+        return (
+          <h2 id={id}>
+            <a href={`#${id}`} className="anchor" aria-hidden="true">
+              #
+            </a>
+            {children}
+          </h2>
+        );
+      },
+      h3({ children }) {
+        return <h3 id={slugify(textOf(children))}>{children}</h3>;
+      },
+      table({ children }) {
+        return (
+          <div className="table-wrap">
+            <table>{children}</table>
+          </div>
+        );
+      },
+      a({ href, children }) {
+        if (href?.startsWith("/")) {
+          return <Link to={href}>{children}</Link>;
+        }
+        const external = href?.startsWith("http");
+        return (
+          <a href={href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+            {children}
+          </a>
+        );
+      },
+    }),
+    [annotate],
+  );
+
   return (
     <div className="prose">
       <ReactMarkdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>
         {markdown}
       </ReactMarkdown>
     </div>
+  );
+}
+
+export function LessonMarkdown({
+  markdown,
+  subjectId,
+  currentHref,
+  accentColor,
+}: {
+  markdown: string;
+  subjectId?: string;
+  currentHref?: string;
+  accentColor?: string;
+}) {
+  return (
+    <GlossaryProvider subjectId={subjectId} currentHref={currentHref} accentColor={accentColor}>
+      <LessonProse markdown={markdown} />
+    </GlossaryProvider>
   );
 }
 

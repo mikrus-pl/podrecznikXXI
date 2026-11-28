@@ -13,13 +13,13 @@ keywords: [fala elektromagnetyczna, linie pola, prędkość światła, próżnia
 
 ## Osiem minut ze Słońca
 
-Słońce jest 150 milionów kilometrów stąd. Między nim a Ziemią jest prawie idealna **próżnia** — nie ma tam powietrza ani niczego innego.
+Słońce znajduje się 150 milionów kilometrów stąd. Między nim a Ziemią jest prawie idealna **próżnia**, czyli przestrzeń bez powietrza ani żadnej innej substancji.
 
-Wiesz już, że fala na sznurze potrzebuje sznura, a dźwięk potrzebuje powietrza. W próżni dźwięku nie ma.
+Żeby po powierzchni wody mogła rozchodzić się fala, oczywiście potrzebna jest woda. Żeby fala pobiegła po sznurze, musi istnieć sznur, a dźwięk potrzebuje powietrza, żeby dotrzeć do naszych uszu. W próżni nie usłyszysz więc nic.
 
-A jednak światło Słońca do nas dociera. **Co** właściwie leci przez tę pustkę? I w czym się rozchodzi, skoro tam nic nie ma?
+A jednak światło Słońca do nas dociera, i to w zaledwie osiem minut. **Co** właściwie leci przez tę pustkę? I w czym się rozchodzi, skoro w kosmosie nie ma ani wody, ani powietrza?
 
-Odpowiedź znasz z poprzedniej lekcji, tylko jeszcze o tym nie wiesz: w „pustej” przestrzeni jest **pole elektromagnetyczne**. Sprawdźmy, co się z nim dzieje, gdy ładunek się poruszy.
+Odpowiedź masz już niemal w ręku z poprzedniej lekcji: „pusta” przestrzeń wcale nie jest pusta w środku, ponieważ wypełnia ją **pole elektromagnetyczne**. Zobaczmy, co dzieje się z tym polem, gdy nagle poruszymy ładunkiem.
 
 ## Ładunek, który stoi, i ładunek szarpnięty
 
@@ -28,7 +28,7 @@ Przed Tobą jeden ładunek dodatni i jego pole. Tym razem rysujemy je **liniami*
 ```scene
 model: fizyka/drgajacy-ladunek
 title: Ładunek i jego linie pola
-caption: Przejdź przewodnik, a potem złap różowy ładunek i porusz nim w górę i w dół — najpierw powoli, potem gwałtownie.
+caption: Przejdź przewodnik, a potem złap różowy ładunek i porusz nim w górę i w dół – najpierw powoli, potem gwałtownie.
 height: 480
 controls:
   - { id: przesun, label: Ładunek wyżej, type: toggle, value: false }
@@ -41,16 +41,16 @@ steps:
     text: Żółte linie to **linie pola elektrycznego** ładunku. Są proste i nieruchome. Pole jest wszędzie wokół, ale nic w nim nie biegnie.
     state: { przesun: false, drgania: false, odbiornik: false, zwolnij: false }
   - title: Szarpnięcie
-    text: Przesuwamy ładunek w górę (w zwolnionym tempie). Blisko ładunku linie już „wiedzą”, gdzie on teraz jest. Daleko wciąż celują w **stare** miejsce. Pomiędzy powstaje **załamanie**.
+    text: Przesuwamy ładunek w górę (w zwolnionym tempie). Blisko ładunku linie już „wiedzą”, gdzie on teraz jest. Daleko wciąż celują w **stare** miejsce. Pomiędzy nimi powstaje **załamanie**.
     state: { przesun: true, zwolnij: true }
   - title: Wiadomość biegnie
     text: Ładunek wraca i znów wysyła załamanie. Limonkowy pierścień to jego czoło. Poza pierścieniem pole jeszcze „nie wie”, że ładunek się ruszył.
     state: { przesun: false, zwolnij: true }
   - title: Jak garb na sznurze
-    text: Każda linia zachowuje się jak napięty sznurek przyczepiony do ładunku. Szarpnięcie biegnie po niej jak garb po sznurze. Tyle że tu nie ma żadnego sznurka — biegnie sama **zmiana pola**.
+    text: Każda linia zachowuje się jak napięty sznurek przyczepiony do ładunku. Szarpnięcie biegnie po niej jak garb po sznurze. Tyle że tu nie ma żadnego sznurka – biegnie sama **zmiana pola**.
     state: { przesun: true, zwolnij: true }
   - title: Daleki ładunek
-    text: Po prawej czeka drugi ładunek. Może się ruszać tylko w górę i w dół. Drgnie dopiero wtedy, gdy załamanie do niego dotrze. Żółta strzałka pokazuje pole, które nim wtedy szarpie.
+    text: Po prawej czeka drugi ładunek. Może się ruszać tylko w górę i w dół. Drgnie dopiero wtedy, gdy załamanie do niego dotrze – żółta strzałka pokazuje pole, które nim szarpie. Tak fala **przenosi energię** na odległość, bez dotyku.
     state: { odbiornik: true, przesun: false, zwolnij: true }
   - title: Rytmiczne drgania
     text: Teraz ładunek drga bez przerwy. Załamania wychodzą jedno za drugim, jak kręgi na wodzie. To jest **fala elektromagnetyczna**.
@@ -59,30 +59,30 @@ steps:
     text: Szybsze drgania dają gęstsze zmarszczki, czyli krótszą długość fali. Biegną one jednak **dokładnie tak samo szybko** jak przedtem.
     state: { drgania: true, czestotliwosc: 1.6 }
   - title: Twoja kolej
-    text: Złap różowy ładunek i porusz nim. Gdy ruszasz powoli, linie nadążają i prawie nic nie ucieka. Gdy szarpiesz — w świat biegnie fala.
+    text: Złap różowy ładunek i porusz nim. Gdy ruszasz powoli, linie nadążają i prawie nic nie ucieka. Gdy szarpiesz – w świat biegnie fala.
     state: { drgania: false, zwolnij: false, odbiornik: true }
 parts:
   - id: ladunek
     name: Ładunek
-    text: Ładunek dodatni. Złap go i porusz nim w górę albo w dół. Fala powstaje tylko wtedy, gdy ładunek **zmienia** swój ruch — rusza, hamuje albo zawraca.
+    text: Ładunek dodatni. Złap go i porusz nim w górę albo w dół. Fala powstaje tylko wtedy, gdy ładunek **zmienia** swój ruch – rusza, hamuje albo zawraca.
   - id: linie
     name: Linie pola
     text: Linie pola elektrycznego. Narysowaliśmy tylko te, które leżą w jednej płaszczyźnie. Naprawdę rozchodzą się we wszystkie strony.
   - id: odbiornik
     name: Daleki ładunek
-    text: Drugi ładunek, daleko od pierwszego. Pole fali szarpie nim **z opóźnieniem** — tyle czasu fala potrzebuje na drogę.
+    text: Drugi ładunek, daleko od pierwszego. Pole fali szarpie nim **z opóźnieniem** – tyle czasu fala potrzebuje na drogę.
 ```
 
 ```callout
 kind: definicja
 title: Fala elektromagnetyczna
-text: '**Fala elektromagnetyczna** to zmiana pola elektromagnetycznego, która oderwała się od ładunku i biegnie przez przestrzeń. Wysyła ją ładunek, który **zmienia swój ruch** — na przykład drga.'
+text: '**Fala elektromagnetyczna** to zaburzenie (zmiana) pola elektromagnetycznego, które odrywa się od ładunku i biegnie przez przestrzeń. Wysyła ją każdy ładunek, który **zmienia swój ruch** – przyspiesza, hamuje albo drga tam i z powrotem.'
 ```
 
 ```callout
 kind: uwaga
 title: Co jest uproszczone w modelu?
-text: 'W modelu fala biegnie kilka kratek na sekundę, żeby dało się ją śledzić wzrokiem. Prawdziwa jest niewyobrażalnie szybsza. Linie narysowaliśmy tylko w jednej płaszczyźnie. Daleko od ładunku załamania linii są coraz większe — to **nie** znaczy, że fala rośnie. Linia pokazuje tylko kierunek pola, a siła pola fali z odległością maleje.'
+text: 'W modelu fala biegnie powoli przez ekran, żeby dało się ją śledzić wzrokiem – prawdziwa pędzi z prędkością światła. Linie narysowaliśmy tylko w jednej płaszczyźnie. Daleko od ładunku załamania linii są coraz większe – to **nie** znaczy, że fala rośnie. Linia pokazuje tylko kierunek pola, a siła pola fali z odległością maleje.'
 ```
 
 ## Z jaką prędkością biegnie wiadomość?
@@ -95,28 +95,28 @@ steps:
   - icon: 🌍
     text: W ciągu jednej sekundy fala elektromagnetyczna mogłaby okrążyć Ziemię ponad **7 razy**.
   - icon: 🌙
-    text: Z Księżyca na Ziemię leci około **1,3 sekundy**.
+    text: Z Księżyca na Ziemię światło leci około **1,3 sekundy**.
   - icon: ☀️
-    text: Ze Słońca na Ziemię — około **8 minut**. Gdyby Słońce nagle zgasło, przez 8 minut nic byśmy o tym nie wiedzieli.
+    text: Ze Słońca na Ziemię światło leci około **8 minut**. Gdyby Słońce nagle zgasło, przez 8 minut nic byśmy o tym nie wiedzieli.
   - icon: 📱
     text: Sygnał z telefonu do masztu oddalonego o 3 km leci jedną stutysięczną sekundy.
   - title: Wniosek
-    text: 'Pole nie zmienia się wszędzie naraz. Wiadomość o tym, że ładunek się ruszył, **musi dolecieć** — a leci z prędkością światła.'
+    text: 'Pole nie zmienia się wszędzie naraz. Wiadomość o tym, że ładunek się ruszył, **musi dolecieć** – a leci z prędkością światła.'
 done: Rozumiem!
 ```
 
 ## Dwa pola w jednej fali
 
-W scenie wyżej widać tylko pole elektryczne. Z poprzedniej lekcji wiesz jednak, że **zmienne pole elektryczne wytwarza pole magnetyczne**, a zmienne magnetyczne — elektryczne.
+W scenie wyżej widać tylko pole elektryczne. Z poprzedniej lekcji wiesz jednak, że **zmieniające się pole elektryczne wytwarza pole magnetyczne**, a zmieniające się pole magnetyczne z powrotem wytwarza pole elektryczne.
 
-W fali dzieje się to bez przerwy. Jedno pole podtrzymuje drugie i razem biegną naprzód. Dlatego fala elektromagnetyczna nie potrzebuje sznura, wody ani powietrza.
+W fali dzieje się to bez przerwy: oba pola nawzajem się podtrzymują i razem biegną naprzód. Właśnie dlatego fala elektromagnetyczna nie potrzebuje sznura, wody ani powietrza.
 
-Zobacz to z bliska. Zamiast jednego ładunku mamy **antenę**: metalowy pręt, w którym elektrony przelewają się w górę i w dół.
+Zobacz to z bliska. Zamiast jednego ładunku mamy **antenę**, czyli metalowy pręt, w którym elektrony kołyszą się w górę i w dół.
 
 ```scene
 model: fizyka/fala-elektromagnetyczna
 title: "Fala z bliska: antena nadaje, antena odbiera"
-caption: Przejdź kroki, a potem zmieniaj częstotliwość i wyłączaj nadajnik. Żółte strzałki to pole elektryczne, fioletowe — magnetyczne.
+caption: Przejdź kroki, a potem zmieniaj częstotliwość i wyłączaj nadajnik. Żółte strzałki pokazują pole elektryczne, a fioletowe pokazują pole magnetyczne.
 height: 500
 controls:
   - { id: czestotliwosc, label: Częstotliwość drgań, type: slider, min: 0.4, max: 1.6, step: 0.1, value: 0.8 }
@@ -126,41 +126,41 @@ controls:
   - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
 steps:
   - title: Antena nadawcza
-    text: 'W metalowym pręcie są **elektrony**. Nadajnik przepycha je rytmicznie w górę i w dół. To nic innego jak **drgający ładunek** — tylko w wielu egzemplarzach naraz.'
+    text: 'W metalowym pręcie są **elektrony**. Nadajnik przepycha je rytmicznie w górę i w dół. To nic innego jak **drgający ładunek** – tylko w wielu egzemplarzach naraz.'
     camera: [-2.3, 0.7, 5.3]
     target: [-3.5, -0.3, 0]
     state: { pokazE: false, pokazB: false, nadajnik: true, czestotliwosc: 0.8, zwolnij: false }
   - title: Zmarszczka pola elektrycznego
-    text: 'Wokół elektronów jest **pole elektryczne** (żółte strzałki). Gdy elektrony drgają, pole przy antenie zwraca się raz w górę, raz w dół. Ta zmiana nie zostaje na miejscu — **odjeżdża** od anteny.'
+    text: 'Wokół elektronów jest **pole elektryczne** (żółte strzałki). Gdy elektrony drgają, pole przy antenie zwraca się raz w górę, raz w dół. Ta zmiana nie zostaje na miejscu – **odjeżdża** od anteny.'
     state: { pokazE: true, pokazB: false }
   - title: Pole magnetyczne idzie razem
-    text: 'Zmienne pole elektryczne wytwarza **pole magnetyczne** (fioletowe), a zmienne magnetyczne — elektryczne. Jedno podtrzymuje drugie. Dlatego ta fala nie potrzebuje powietrza ani wody: biegnie nawet przez **próżnię**.'
+    text: 'Zmieniające się pole elektryczne wytwarza **pole magnetyczne** (fioletowe), a zmieniające się pole magnetyczne z powrotem wytwarza pole elektryczne. Oba pola podtrzymują się nawzajem, dlatego ta fala nie potrzebuje powietrza ani wody i biegnie nawet przez **próżnię**.'
     camera: [2.4, 4.8, 9.6]
     target: [0, -0.4, 0]
     state: { pokazE: true, pokazB: true }
   - title: Trzy kierunki
-    text: 'Spójrz z ukosa. Pole elektryczne drga **pionowo**, magnetyczne **poziomo**, a fala biegnie **w poprzek obu** — tam, gdzie wskazuje limonkowa strzałka. Oba pola rosną i maleją razem.'
+    text: 'Spójrz z ukosa. Pole elektryczne drga **pionowo**, pole magnetyczne drga **poziomo**, a cała fala biegnie **w poprzek obu kierunków** – tam, gdzie wskazuje limonkowa strzałka. Oba pola rosną i maleją w tym samym rytmie.'
     camera: [8.2, 3.0, 5.2]
     target: [0.4, -0.2, 0]
     state: { pokazE: true, pokazB: true }
   - title: Długość fali
-    text: 'Odległość od jednego grzbietu do następnego to **długość fali**. Klamra jedzie razem z falą i cały czas mieści dokładnie jedną falę.'
+    text: 'Odległość od jednego grzbietu do następnego to **długość fali**. Klamra jedzie razem z falą i cały czas obejmuje dokładnie jedną długość fali.'
     camera: [0, 0.9, 11.8]
     target: [0, -0.3, 0]
     state: { pokazE: true, pokazB: false, czestotliwosc: 0.8, klamra: true }
   - title: Szybsze drgania, krótsza fala
-    text: 'Elektrony drgają teraz prawie dwa razy szybciej. Nowe fale są **krótsze**, ale biegną **tak samo szybko** jak stare — popatrz, jak jadą jedna za drugą. W próżni każda taka fala pędzi około 300 000 km na sekundę.'
+    text: 'Elektrony drgają teraz prawie dwa razy szybciej. Nowe fale są **krótsze**, ale biegną **tak samo szybko** jak stare – popatrz, jak jadą jedna za drugą. W próżni każda taka fala pędzi około 300 000 km na sekundę.'
     camera: [0, 0.9, 11.8]
     target: [0, -0.3, 0]
     state: { pokazE: true, pokazB: false, czestotliwosc: 1.5, klamra: true }
   - title: Antena odbiorcza
-    text: 'Fala dociera do drugiego pręta. Jej pole elektryczne **szarpie elektronami** w górę i w dół — płynie prąd i lampka świeci. Tak odbiera radio, telefon i Wi-Fi. W oku jest podobnie: fala porusza ładunkami w cząsteczkach siatkówki.'
+    text: 'Fala dociera do drugiego pręta. Jej pole elektryczne **szarpie elektronami** w górę i w dół – płynie prąd i lampka świeci. Tak odbiera radio, telefon i Wi-Fi. W oku jest podobnie: fala porusza ładunkami w cząsteczkach siatkówki.'
     focus: odbiornik
     camera: [1.6, 1.4, 6.6]
     target: [2.6, -0.4, 0]
     state: { pokazE: true, pokazB: true, nadajnik: true }
   - title: Wyłącz nadajnik
-    text: 'Nadajnik milknie, elektrony w nim stają. Ale fala, która już wyszła, **biegnie dalej sama**. Lampka gaśnie dopiero wtedy, gdy minie ją ostatnia zmarszczka. **Twoja kolej:** włącz nadajnik i złap chwilę, w której fala dociera do odbiornika.'
+    text: 'Nadajnik milknie i elektrony w nim przestają drgać. Ale fala, która już wyszła, **biegnie dalej sama**. Lampka gaśnie dopiero wtedy, gdy minie ją ostatnia zmarszczka. **Twoja kolej:** włącz nadajnik i złap chwilę, w której fala dociera do odbiornika.'
     state: { nadajnik: false, pokazE: true, pokazB: true, czestotliwosc: 0.8 }
 parts:
   - id: nadajnik
@@ -168,7 +168,7 @@ parts:
     text: Metalowy pręt i nadajnik, który rytmicznie przepycha w nim elektrony. Tak wysyłają fale maszty radiowe, telefony i routery Wi-Fi.
   - id: elektrony
     name: Drgające elektrony
-    text: Ładunki ujemne, które przelewają się w górę i w dół pręta. Każde ich szarpnięcie zmienia pole wokół anteny — i ta zmiana rusza w drogę.
+    text: Ładunki ujemne, które kołyszą się w górę i w dół pręta. Każde ich szarpnięcie zmienia pole wokół anteny – i ta zmiana rusza w drogę.
   - id: pole-e
     name: Pole elektryczne
     text: Żółte strzałki pokazują, w którą stronę i jak mocno pole pchnęłoby ładunek dodatni w danym miejscu. W fali zwrot pola zmienia się raz po raz.
@@ -180,7 +180,7 @@ parts:
     text: Odległość między sąsiednimi grzbietami. Im szybciej drga ładunek, tym krótsza fala.
   - id: kierunek
     name: Kierunek biegu fali
-    text: Fala biegnie od nadajnika, prostopadle do obu pól. Niesie **energię** — to dzięki niej świeci lampka odbiornika.
+    text: Fala biegnie od nadajnika, prostopadle do obu pól. Niesie **energię** – to dzięki niej świeci lampka odbiornika.
   - id: odbiornik
     name: Antena odbiorcza
     text: Drugi pręt z elektronami. Pole fali porusza nimi w rytmie nadajnika, więc w pręcie płynie prąd, który zapala lampkę.
@@ -203,46 +203,48 @@ Ponad dwadzieścia lat później, w 1887 roku, **Heinrich Hertz** wytworzył tak
 ```callout
 kind: ciekawostka
 title: Skąd się bierze światło żarówki, ognia i Słońca?
-text: 'Wszystko składa się z ładunków: elektronów i jąder atomowych. W gorącym ciele ładunki te bezładnie drgają — im wyższa temperatura, tym szybciej. A drgający ładunek wysyła falę elektromagnetyczną. Dlatego rozgrzany żarnik, płomień i Słońce świecą.'
+text: 'Wszystko składa się z ładunków: elektronów i jąder atomowych. W gorącym ciele ładunki te bezładnie drgają – im wyższa temperatura, tym szybciej. A drgający ładunek wysyła falę elektromagnetyczną. Dlatego rozgrzany żarnik, płomień i Słońce świecą.'
 ```
 
-## Pole a fala — to nie to samo
+## Pole a fala – co się właściwie przemieszcza?
 
-To rozróżnienie jest bardzo ważne, więc zatrzymajmy się przy nim.
+To rozróżnienie jest kluczowe dla zrozumienia całej fizyki pola, więc zatrzymajmy się przy nim na chwilę.
 
 ```steps
-title: Kiedy pole, a kiedy fala?
+title: Kiedy pole stoi, a kiedy biegnie fala?
 steps:
   - icon: 🎈
-    text: '**Naelektryzowany balon** ma wokół siebie pole elektryczne. Balon leży spokojnie, więc pole **stoi w miejscu**. Nic z balonu nie wylatuje.'
+    text: '**Naelektryzowany balon** ma wokół siebie pole elektryczne. Gdy balon leży spokojnie, pole **stoi w miejscu**. Nic z balonu nie wylatuje.'
   - icon: 🧲
-    text: '**Magnes na lodówce** ma wokół siebie pole magnetyczne. Też stoi w miejscu. Magnes może tak wisieć sto lat i nie traci energii.'
+    text: '**Magnes na lodówce** ma wokół siebie pole magnetyczne. Ono też stoi w miejscu. Magnes może tak wisieć sto lat – nie świeci i nie traci energii.'
   - icon: 〰️
-    text: '**Drgający ładunek** stale zmienia pole wokół siebie. Zmiana odrywa się i biegnie w świat. To już jest **fala** — i ona zabiera ze sobą energię.'
-  - title: Porównanie
-    text: 'Pole jest jak **powierzchnia jeziora**: jest zawsze, także gdy nic się nie dzieje. Fala elektromagnetyczna jest jak **zmarszczka** biegnąca po tym jeziorze. (Tyle że pole nie jest zrobione z wody ani z niczego innego — po prostu jest.)'
+    text: '**Drgający ładunek** bez przerwy zaburza pole wokół siebie. To zaburzenie odrywa się i biegnie w świat. To właśnie jest **fala elektromagnetyczna** – i ona unosi ze sobą **energię**.'
+  - icon: 🌊
+    text: '**Porównanie z jeziorem:** pole elektromagnetyczne jest jak **tafla jeziora** – istnieje zawsze, także gdy jest idealnie gładka. Fala (a więc i światło) to **zmarszczka**, która po tej tafli biegnie. Gdy zmarszczka mknie przez jezioro, woda nie płynie z brzegu na brzeg – przemieszcza się samo drganie i energia.'
+  - title: Kluczowa różnica
+    text: 'Z jeziorem jest jedna ważna różnica: pole nie jest zrobione z wody ani z żadnej substancji. Po prostu wypełnia przestrzeń – a światło to **biegnąca w nim zmarszczka** energii.'
 done: Jasne!
 ```
 
 ```callout
 kind: zapamietaj
 title: Jedno zdanie do zapamiętania
-text: '**Światło to nie „pole” po prostu — światło to fala w polu elektromagnetycznym**, czyli biegnąca zmiana tego pola.'
+text: '**Światło nie jest „osobną rzeczą” obok pola elektromagnetycznego.** Światło to **fala w polu elektromagnetycznym** – czyli biegnąca przez przestrzeń zmiana tego pola.'
 ```
 
 ## Doświadczenie do domu: trzask w radiu
 
-Potrzebujesz: starego radia z falami AM (albo radia w starym telefonie), baterii 9 V i monety albo kawałka drutu.
+Potrzebujesz: starego radia z zakresem fal średnich lub długich (AM), baterii 9 V i monety albo kawałka drutu.
 
 1. Ustaw radio między stacjami, tak żeby było słychać tylko szum.
-2. Tuż obok radia zewrzyj na **ułamek sekundy** oba bieguny baterii monetą i od razu ją zabierz. (Nie trzymaj dłużej — bateria się grzeje).
+2. Tuż obok radia dotknij monetą na **ułamek sekundy** obu biegunów baterii naraz i od razu ją zabierz. (Nie trzymaj dłużej – bateria szybko się nagrzeje.)
 3. Posłuchaj radia w chwili dotknięcia.
 
 ```reveal
 title: Co słychać i dlaczego?
 prompt: Radio trzeszczy dokładnie w chwili, gdy moneta dotyka baterii albo się od niej odrywa. Dlaczego?
 hint: Co dzieje się z elektronami w monecie, gdy obwód nagle się zamyka albo przerywa?
-answer: 'W chwili zwarcia elektrony w monecie gwałtownie ruszają, a przy rozwarciu gwałtownie się zatrzymują. Ładunek, który **zmienia swój ruch**, wysyła falę elektromagnetyczną — dokładnie jak szarpnięty ładunek w scenie. Antena radia tę falę odbiera i słyszysz trzask. Tak samo, tylko iskrą, wytwarzał swoje fale Hertz.'
+answer: 'W chwili dotknięcia monetą obu biegunów elektrony w metalu gwałtownie ruszają, a w chwili oderwania – gwałtownie hamują. Ładunek, który **zmienia swój ruch**, wysyła falę elektromagnetyczną – dokładnie jak szarpnięty ładunek w scenie. Antena radia tę falę odbiera i słyszysz trzask. Tak samo, tylko za pomocą iskry, wytwarzał swoje fale Hertz.'
 ```
 
 ## Sprawdź się
@@ -260,7 +262,7 @@ questions:
         feedback: Znak ładunku nie ma znaczenia. Liczy się to, czy ładunek zmienia swój ruch.
   - question: Ładunek nagle się przesunął. Co dzieje się z jego polem daleko od niego?
     options:
-      - text: Zmienia się dopiero po chwili — gdy doleci tam załamanie pola.
+      - text: Zmienia się dopiero po chwili – gdy doleci tam załamanie pola.
         correct: true
       - text: Zmienia się natychmiast w całej przestrzeni.
         feedback: Wiadomość o ruchu ładunku biegnie z prędkością światła. To bardzo szybko, ale nie natychmiast.
@@ -295,6 +297,6 @@ questions:
 
 - Ładunek, który **spoczywa**, ma wokół siebie pole, ale to pole stoi w miejscu.
 - Ładunek, który **zmienia swój ruch**, wysyła w pole załamanie. Załamanie biegnie z prędkością światła: około **300 000 km/s**.
-- Drgający ładunek wysyła załamania jedno za drugim — **falę elektromagnetyczną**. Pole elektryczne i magnetyczne drgają w niej razem i podtrzymują się nawzajem, więc fala biegnie także przez **próżnię**.
+- Drgający ładunek wysyła załamania jedno za drugim – **falę elektromagnetyczną**. Pole elektryczne i magnetyczne drgają w niej razem i podtrzymują się nawzajem, więc fala biegnie także przez **próżnię**.
 - **Światło jest falą elektromagnetyczną.** Wysyłają ją drgające ładunki w atomach.
-- Pole to nie fala: pole jest zawsze, a fala to **biegnąca zmiana** pola.
+- Warto wyraźnie odróżniać samo pole od fali: pole elektromagnetyczne jest w przestrzeni cały czas, a fala to dopiero **biegnąca zmiana** tego pola.

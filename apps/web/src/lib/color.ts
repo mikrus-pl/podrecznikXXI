@@ -1,5 +1,5 @@
 /**
- * Kolor przedmiotu w interfejsie — lekko przygaszony.
+ * Kolor przedmiotu w interfejsie – lekko przygaszony.
  *
  * Kolory w katalogu przedmiotów są nasycone (dobre na małe symbole), ale jako kolor przewodni całej
  * strony lekcji męczą oczy. Mieszamy je z jasną szarością, żeby portal był spokojniejszy;

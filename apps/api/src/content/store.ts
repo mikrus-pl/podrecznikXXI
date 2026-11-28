@@ -12,6 +12,7 @@ import {
   countRequirements,
   CurriculumVersionSchema,
   flattenRequirements,
+  GlossaryEntrySchema,
   ImplementationMatrixSchema,
   LessonFrontmatterSchema,
   RequirementSetSchema,
@@ -20,6 +21,7 @@ import {
   SubjectSchema,
   TextbookSchema,
   type CurriculumVersion,
+  type GlossaryEntry,
   type ImplementationMatrix,
   type Level,
   type Offering,
@@ -64,6 +66,7 @@ export class ContentStore {
   versions: CurriculumVersion[] = [];
   schools: School[] = [];
   subjects: Subject[] = [];
+  glossary: GlossaryEntry[] = [];
   matrix: ImplementationMatrix | null = null;
   matrixVerified = false;
   indexes = new Map<string, SchoolIndex>();
@@ -114,6 +117,8 @@ export class ContentStore {
       this.matrix = m;
       this.matrixVerified = Boolean(m?.verified ?? true);
     }
+    const glossaryFile = join(catalog, "glossary.json");
+    this.glossary = existsSync(glossaryFile) ? (parse(z.array(GlossaryEntrySchema), glossaryFile) ?? []) : [];
 
     // podstawy programowe: content/curricula/<wersja>/<szkoła>/…
     const curricula = join(this.root, "curricula");

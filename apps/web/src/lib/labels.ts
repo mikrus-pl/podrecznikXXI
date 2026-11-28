@@ -1,6 +1,6 @@
 import type { LessonStatus, StageId } from "@podrecznik/shared";
 
-/** pp2026 → "2026" — rok do dużych cyfr w interfejsie. */
+/** pp2026 → "2026" – rok do dużych cyfr w interfejsie. */
 export const versionYear = (versionId: string) => versionId.replace(/^pp/, "");
 
 /** Przyjazna nazwa etapu edukacyjnego. */
@@ -19,11 +19,11 @@ export function currentSchoolYear(d = new Date()): string {
 const VARIANTS: Record<string, string> = {
   "II.1": "pierwszy język obcy",
   "II.2": "drugi język obcy",
-  "III.1.P": "kontynuacja — zakres podstawowy",
-  "III.1.R": "kontynuacja — zakres rozszerzony",
+  "III.1.P": "kontynuacja – zakres podstawowy",
+  "III.1.R": "kontynuacja – zakres rozszerzony",
   "III.1.DJ": "oddziały dwujęzyczne",
-  "III.2": "drugi język — kontynuacja",
-  "III.2.0": "drugi język — od podstaw",
+  "III.2": "drugi język – kontynuacja",
+  "III.2.0": "drugi język – od podstaw",
   "II.1.DJ": "oddziały dwujęzyczne",
   "II.2.DJ": "oddziały dwujęzyczne",
   "III.DJ": "oddziały dwujęzyczne",

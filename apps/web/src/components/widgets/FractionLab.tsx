@@ -7,7 +7,7 @@ export interface FractionSpec {
   denominator?: number;
   numerator?: number;
   shape?: "circle" | "bar";
-  /** cel do osiągnięcia, np. { numerator: 3, denominator: 4 } — akceptujemy ułamki równe */
+  /** cel do osiągnięcia, np. { numerator: 3, denominator: 4 } – akceptujemy ułamki równe */
   target?: { numerator: number; denominator: number };
   maxDenominator?: number;
   lockDenominator?: boolean;
@@ -98,7 +98,7 @@ export function FractionLab({ spec }: { spec: FractionSpec }) {
               = <strong>{num / g}/{den / g}</strong> po skróceniu przez {g}
             </p>
           )}
-          {num === den && <p className="muted">To cała figura — ułamek równy 1.</p>}
+          {num === den && <p className="muted">To cała figura – ułamek równy 1.</p>}
           <p className="dim" style={{ fontSize: 13 }}>
             licznik: zamalowane części · mianownik: na ile równych części podzielono całość
           </p>

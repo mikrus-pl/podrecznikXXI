@@ -13,10 +13,10 @@ keywords: [pomiar, wielkość fizyczna, jednostka, przyrząd pomiarowy, układ S
 
 ## „Niedaleko” to nie pomiar
 
-— Daleko masz do szkoły?
-— Niedaleko.
+– Daleko masz do szkoły?
+– Niedaleko.
 
-Dla jednej osoby „niedaleko” to pięć minut spacerem, dla innej — pół godziny rowerem. Fizyk zapyta inaczej: **ile** metrów? **Ile** minut? Odpowiedź „850 metrów” każdy zrozumie tak samo.
+Dla jednej osoby „niedaleko” to pięć minut spacerem, dla innej – pół godziny rowerem. Fizyk zapyta inaczej: **ile** metrów? **Ile** minut? Odpowiedź „850 metrów” każdy zrozumie tak samo.
 
 Na poprzedniej lekcji mierzyliśmy okres wahadła. Dziś przyjrzymy się bliżej samemu mierzeniu.
 
@@ -28,8 +28,8 @@ steps:
   - icon: 📏
     text: 'Mierzysz długość ławki linijką o długości 1 metra. Przykładasz ją raz za razem i liczysz: mieści się **2 razy**, a zostaje jeszcze kawałek.'
   - text: 'Zmierzyć to znaczy **porównać** z umówioną wielkością, czyli z **jednostką**. Tu jednostką jest **metr**.'
-  - text: 'Wynik pomiaru to zawsze **liczba i jednostka**: ławka ma 2,3 m długości. Sama liczba 2,3 nic nie mówi — 2,3 czego: metra, kroku, łokcia?'
-  - text: 'To, co mierzymy — długość, czas, masę, temperaturę — nazywamy **wielkością fizyczną**.'
+  - text: 'Wynik pomiaru to zawsze **liczba i jednostka**: ławka ma 2,3 m długości. Sama liczba 2,3 nic nie mówi – 2,3 czego: metra, kroku, łokcia?'
+  - text: 'To, co mierzymy – długość, czas, masę, temperaturę – nazywamy **wielkością fizyczną**.'
   - title: Przyrząd
     text: 'Do pomiaru służy **przyrząd pomiarowy**: linijka, stoper, waga, termometr… Każdy przyrząd mierzy swoją wielkość.'
 done: Rozumiem
@@ -43,7 +43,7 @@ text: '**Wielkość fizyczna** to cecha ciała lub zjawiska, którą można zmie
 
 ## Wspólne jednostki dla całego świata
 
-Dawniej długość mierzono łokciami, stopami i krokami. Kłopot w tym, że każdy ma inny łokieć — a w różnych miastach obowiązywały różne „łokcie”. Kupcy i budowniczowie ciągle się kłócili.
+Dawniej długość mierzono łokciami, stopami i krokami. Kłopot w tym, że każdy ma inny łokieć – a w różnych miastach obowiązywały różne „łokcie”. Kupcy i budowniczowie ciągle się kłócili.
 
 Dlatego naukowcy ustalili wspólne jednostki. Dziś prawie cały świat używa **układu SI** (Międzynarodowego Układu Jednostek Miar). Należą do niego m.in. **metr**, **kilogram** i **sekunda**.
 
@@ -69,10 +69,10 @@ steps:
     text: 'Mierzy **czas**. Wskazówka robi pełny obrót w 60 sekund. Jednostka czasu: **sekunda (s)**.'
     focus: stoper
   - title: Waga
-    text: 'Mierzy **masę**. Na wadze leży jabłko — wyświetlacz pokazuje **152 g**. Jednostka masy w układzie SI: **kilogram (kg)**.'
+    text: 'Mierzy **masę**. Na wadze leży jabłko – wyświetlacz pokazuje **152 g**. Jednostka masy w układzie SI: **kilogram (kg)**.'
     focus: waga
   - title: Termometr
-    text: 'Mierzy **temperaturę**. Termometr w ciepłej wodzie potrzebuje chwili, zanim pokaże wynik — popatrz, jak czerwony słupek powoli rośnie. Jednostka: **stopień Celsjusza (°C)**.'
+    text: 'Mierzy **temperaturę**. Termometr w ciepłej wodzie potrzebuje chwili, zanim pokaże wynik – popatrz, jak czerwony słupek powoli rośnie. Jednostka: **stopień Celsjusza (°C)**.'
     focus: termometr
   - title: Menzurka
     text: 'Mierzy **objętość** cieczy. Podziałka jest w mililitrach (ml). Jeden mililitr to tyle samo co jeden centymetr sześcienny (cm³).'
@@ -84,7 +84,7 @@ steps:
     text: 'Mierzy m.in. **napięcie elektryczne** i **natężenie prądu**. Tu pokazuje napięcie baterii: 1,50 V. Jednostka napięcia: **wolt (V)**.'
     focus: miernik
   - title: Wielkości i jednostki
-    text: Włączamy podpisy — nad każdym przyrządem widać, jaką wielkość mierzy i w jakich jednostkach. Teraz przełącz się na „Odkrywaj” i sprawdź przyrządy samodzielnie.
+    text: Włączamy podpisy – nad każdym przyrządem widać, jaką wielkość mierzy i w jakich jednostkach. Teraz przełącz się na „Odkrywaj” i sprawdź przyrządy samodzielnie.
     state: { etykiety: true }
 parts:
   - id: linijka
@@ -92,7 +92,7 @@ parts:
     text: 'Mierzy **długość**. Na tej linijce najmniejsza kreska to 1 mm, liczby są co 1 cm. Do dłuższych odległości używamy taśmy mierniczej.'
   - id: stoper
     name: Stoper
-    text: 'Mierzy **czas** w sekundach (s). Stoper w telefonie pokazuje nawet setne części sekundy — ale Twój palec nie jest aż tak szybki.'
+    text: 'Mierzy **czas** w sekundach (s). Stoper w telefonie pokazuje nawet setne części sekundy – ale Twój palec nie jest aż tak szybki.'
   - id: waga
     name: Waga
     text: 'Mierzy **masę** w gramach (g) albo kilogramach (kg). 1 kg = 1000 g. Jabłko na wadze ma masę 152 g.'
@@ -101,10 +101,10 @@ parts:
     text: 'Mierzy **temperaturę** w stopniach Celsjusza (°C). W 0 °C zamarza woda, a w 100 °C wrze (przy zwykłym ciśnieniu powietrza).'
   - id: menzurka
     name: Menzurka (cylinder miarowy)
-    text: 'Mierzy **objętość** cieczy w mililitrach (ml). 1 ml = 1 cm³, a 1000 ml = 1 litr. Jak dokładnie odczytać menzurkę — na następnej lekcji.'
+    text: 'Mierzy **objętość** cieczy w mililitrach (ml). 1 ml = 1 cm³, a 1000 ml = 1 litr. Jak dokładnie odczytać menzurkę – na następnej lekcji.'
   - id: silomierz
     name: Siłomierz
-    text: 'Mierzy **siłę** w niutonach (N). Ciężarek ciągnie sprężynę w dół, a ona się wydłuża — im większa siła, tym bardziej.'
+    text: 'Mierzy **siłę** w niutonach (N). Ciężarek ciągnie sprężynę w dół, a ona się wydłuża – im większa siła, tym bardziej.'
   - id: miernik
     name: Miernik uniwersalny
     text: 'Mierzy **napięcie** w woltach (V) i **natężenie prądu** w amperach (A), a także inne wielkości elektryczne. Bateria „paluszek” ma napięcie około 1,5 V.'
@@ -132,7 +132,7 @@ text: W układzie SI jednostką temperatury jest **kelwin (K)**. Na co dzień i 
 
 ## Przedrostki: kilo, centy, mili
 
-Ten sam metr nie pasuje do wszystkiego. Odległość do innego miasta w metrach to ogromna liczba, a grubość kartki — malutka. Dlatego przed nazwą jednostki dopisujemy **przedrostek**.
+Ten sam metr nie pasuje do wszystkiego. Odległość do innego miasta w metrach to ogromna liczba, a grubość kartki – malutka. Dlatego przed nazwą jednostki dopisujemy **przedrostek**.
 
 | przedrostek | znak | znaczy | przykłady |
 |---|---|---|---|
@@ -168,14 +168,14 @@ pairs:
 Potrzebujesz: taśmy mierniczej albo linijki, kredy lub kartki do zaznaczenia miejsca.
 
 1. Zaznacz punkt startu. Przejdź zwykłym krokiem **10 kroków** i zaznacz miejsce końca.
-2. Zmierz odległość między znakami. Podziel ją przez 10 — to długość Twojego kroku.
+2. Zmierz odległość między znakami. Podziel ją przez 10 – to długość Twojego kroku.
 3. Policz, ile kroków masz od drzwi domu do furtki albo klatki schodowej. Oblicz tę odległość w metrach.
 
 ```reveal
 title: Dlaczego mierzymy 10 kroków, a nie jeden?
 prompt: Czy nie wystarczy zmierzyć jednego kroku?
 hint: Czy każdy Twój krok jest dokładnie taki sam?
-answer: 'Kroki są trochę różne — jeden dłuższy, drugi krótszy. Gdy zmierzysz 10 kroków i podzielisz przez 10, dostaniesz **średnią** długość kroku. To ten sam sposób co przy wahadle: mierzymy wiele razy i dzielimy.'
+answer: 'Kroki są trochę różne – jeden dłuższy, drugi krótszy. Gdy zmierzysz 10 kroków i podzielisz przez 10, dostaniesz **średnią** długość kroku. To ten sam sposób co przy wahadle: mierzymy wiele razy i dzielimy.'
 ```
 
 ## Sprawdź się
@@ -188,7 +188,7 @@ questions:
       - text: 1,45 m
         correct: true
       - text: '1,45'
-        feedback: Brakuje jednostki — 1,45 czego?
+        feedback: Brakuje jednostki – 1,45 czego?
       - text: dość wysoko
         feedback: To opis, a nie wynik pomiaru.
   - question: Jakim przyrządem zmierzysz masę jabłka?
@@ -230,5 +230,5 @@ questions:
 
 - **Zmierzyć** znaczy porównać wielkość z umówioną **jednostką**.
 - **Wynik pomiaru** to liczba z jednostką, np. 152 g, 2,01 s, 38 °C.
-- Każda **wielkość fizyczna** ma swój przyrząd: długość — linijka, czas — stoper, masa — waga, temperatura — termometr, objętość — menzurka, siła — siłomierz, napięcie — miernik.
+- Każda **wielkość fizyczna** ma swój przyrząd: długość – linijka, czas – stoper, masa – waga, temperatura – termometr, objętość – menzurka, siła – siłomierz, napięcie – miernik.
 - Przedrostki: **kilo** = 1000, **centy** = 0,01, **mili** = 0,001.

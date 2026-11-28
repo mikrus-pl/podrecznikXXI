@@ -63,7 +63,7 @@ export function Timeline({ spec }: { spec: TimelineSpec }) {
             key={`${e.year}-${i}`}
             role="tab"
             aria-selected={i === active}
-            aria-label={`${fmtYear(e.year)} — ${e.label}`}
+            aria-label={`${fmtYear(e.year)} – ${e.label}`}
             className={`tl-dot${i === active ? " on" : ""}${i % 2 ? " below" : ""}`}
             style={{ left: `${positions[i]!.toFixed(2)}%` }}
             onClick={() => setActive(i)}
@@ -75,7 +75,7 @@ export function Timeline({ spec }: { spec: TimelineSpec }) {
       {ev && (
         <div className="tl-card" role="tabpanel">
           <strong>
-            {fmtYear(ev.year)} — {ev.label}
+            {fmtYear(ev.year)} – {ev.label}
           </strong>
           {ev.text && <MiniMarkdown text={ev.text} />}
           <div className="row" style={{ gap: 8 }}>

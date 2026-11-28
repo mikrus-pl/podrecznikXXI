@@ -13,7 +13,7 @@ keywords: [tysiąc, milion, rząd, klasa, liczydło, zapis słowny]
 
 ## Od klasy do całego kraju
 
-Liczby wokół nas bywają małe i bardzo duże. Odsłaniaj kolejne kroki — każda liczba jest większa od poprzedniej.
+Liczby wokół nas bywają małe i bardzo duże. Odsłaniaj kolejne kroki – każda liczba jest większa od poprzedniej.
 
 ```steps
 title: Coraz więcej ludzi
@@ -34,12 +34,12 @@ steps:
 
 ## Liczydło: pręty to rzędy
 
-Liczydło ma pręty z koralikami. Każdy pręt to jeden **rząd**. Pręt na lewo jest wart **10 razy więcej** niż pręt obok niego po prawej — tak samo jak kolumny klocków.
+Liczydło ma pręty z koralikami. Każdy pręt to jeden **rząd**. Pręt na lewo jest wart **10 razy więcej** niż pręt obok niego po prawej – tak samo jak kolumny klocków.
 
 ```scene
 model: matematyka/liczydlo
 title: Liczydło z siedmioma prętami
-caption: Kliknij pręt, żeby dołożyć koralik, albo koralik, żeby go zdjąć — suwaki przesuną się same. Możesz też ustawiać pręty suwakami. Dziesiąty koralik zamienia się w jeden na pręcie po lewej.
+caption: Kliknij pręt, żeby dołożyć koralik, albo koralik, żeby go zdjąć – suwaki przesuną się same. Możesz też ustawiać pręty suwakami. Dziesiąty koralik zamienia się w jeden na pręcie po lewej.
 height: 470
 params: { liczba: 7 }
 controls:
@@ -59,7 +59,7 @@ steps:
     focus: jednosci
     state: { liczba: 7, klasy: false, slownie: false, licz: false }
   - title: Dziesiątki i setki
-    text: 'Drugi pręt to **dziesiątki**, trzeci — **setki**. Liczba 352 to 3 koraliki na pręcie setek, 5 na pręcie dziesiątek i 2 na pręcie jedności.'
+    text: 'Drugi pręt to **dziesiątki**, trzeci – **setki**. Liczba 352 to 3 koraliki na pręcie setek, 5 na pręcie dziesiątek i 2 na pręcie jedności.'
     focus: setki
     state: { liczba: 352 }
   - title: Dziesięć za jeden
@@ -74,14 +74,14 @@ steps:
     focus: dziesiatki-tysiecy
     state: { liczba: 52019 }
   - title: Klasy po trzy
-    text: 'Pręty łączymy w grupy po trzy — to **klasy**. Trzy pierwsze od prawej to **klasa jedności**, trzy następne to **klasa tysięcy**. Dlatego w zapisie robimy odstęp: **52 019**.'
+    text: 'Pręty łączymy w grupy po trzy – to **klasy**. Trzy pierwsze od prawej to **klasa jedności**, trzy następne to **klasa tysięcy**. Dlatego w zapisie robimy odstęp: **52 019**.'
     state: { liczba: 52019, klasy: true }
   - title: Czytamy klasami
     text: 'Czytamy od lewej, klasa po klasie. Najpierw liczba z klasy tysięcy i słowo „tysiące”, potem reszta: **pięćdziesiąt dwa tysiące dziewiętnaście**.'
     focus: klasa-tysiecy
     state: { liczba: 52019, klasy: true, slownie: true }
   - title: Miliony
-    text: 'Siódmy pręt to **miliony** — początek **klasy milionów**. Milion to tysiąc tysięcy: 1 000 000. Ta liczba to cztery miliony pięćdziesiąt dwa tysiące dziewiętnaście.'
+    text: 'Siódmy pręt to **miliony** – początek **klasy milionów**. Milion to tysiąc tysięcy: 1 000 000. Ta liczba to cztery miliony pięćdziesiąt dwa tysiące dziewiętnaście.'
     focus: miliony
     state: { liczba: 4052019, klasy: true, slownie: true }
   - title: Prawie milion
@@ -102,13 +102,13 @@ parts:
     text: 'Każdy koralik oznacza **1000**. Od tego pręta zaczyna się klasa tysięcy.'
   - id: dziesiatki-tysiecy
     name: Dziesiątki tysięcy (DT)
-    text: Każdy koralik oznacza **10 000** — dziesięć tysięcy.
+    text: Każdy koralik oznacza **10 000** – dziesięć tysięcy.
   - id: setki-tysiecy
     name: Setki tysięcy (ST)
-    text: Każdy koralik oznacza **100 000** — sto tysięcy.
+    text: Każdy koralik oznacza **100 000** – sto tysięcy.
   - id: miliony
     name: Miliony (M)
-    text: 'Każdy koralik oznacza **1 000 000** — milion, czyli tysiąc tysięcy.'
+    text: 'Każdy koralik oznacza **1 000 000** – milion, czyli tysiąc tysięcy.'
   - id: klasa-jednosci
     name: Klasa jedności
     text: 'Trzy pierwsze rzędy od prawej: jedności, dziesiątki, setki. Czytamy je jak zwykłą liczbę trzycyfrową.'
@@ -125,7 +125,7 @@ parts:
 ```callout
 kind: wskazowka
 title: Przepis na dużą liczbę
-text: "1. Od **prawej** strony podziel cyfry na grupy po trzy — to klasy.  \n2. Czytaj od **lewej**: każdą grupę jak liczbę trzycyfrową i dodaj nazwę klasy (milionów, tysięcy).  \n3. Klasę złożoną z samych zer pomijasz."
+text: "1. Od **prawej** strony podziel cyfry na grupy po trzy – to klasy.  \n2. Czytaj od **lewej**: każdą grupę jak liczbę trzycyfrową i dodaj nazwę klasy (milionów, tysięcy).  \n3. Klasę złożoną z samych zer pomijasz."
 ```
 
 Przykład: **3 405 060** → 3 | 405 | 060 → *trzy miliony czterysta pięć tysięcy sześćdziesiąt*.
@@ -140,17 +140,17 @@ Słowa „tysiąc” i „milion” zmieniają formę:
 
 ```callout
 kind: uwaga
-text: 'Gdy zamieniasz zapis słowny na cyfry, pamiętaj o **zerach**. „Dwa miliony trzysta tysięcy siedem” to 2 300 007 — w klasie jedności stoi 007, a nie samo 7.'
+text: 'Gdy zamieniasz zapis słowny na cyfry, pamiętaj o **zerach**. „Dwa miliony trzysta tysięcy siedem” to 2 300 007 – w klasie jedności stoi 007, a nie samo 7.'
 ```
 
 ## Jak wielki jest milion?
 
-Milion to tysiąc tysięcy. Łatwo to powiedzieć, ale trudno sobie wyobrazić. Zbudujmy milion z kostek — każdy krok to **10 razy** więcej klocków.
+Milion to tysiąc tysięcy. Łatwo to powiedzieć, ale trudno sobie wyobrazić. Zbudujmy milion z kostek – każdy krok to **10 razy** więcej klocków.
 
 ```scene
 model: matematyka/milion
 title: Od kostki do miliona
-caption: Przesuwaj suwak „Ile razy po 10?” — klocki przylatują dziesiątkami, a widok się oddala.
+caption: Przesuwaj suwak „Ile razy po 10?” – klocki przylatują dziesiątkami, a widok się oddala.
 height: 460
 controls:
   - { id: poziom, label: Ile razy po 10?, type: slider, min: 0, max: 6, value: 0 }
@@ -158,10 +158,10 @@ controls:
   - { id: uczen, label: Porównaj z uczniem, type: toggle }
 steps:
   - title: Jedna kostka
-    text: 'Zacznijmy od jednej małej kostki. Niech ma krawędź **1 cm** — jak kostka z zestawu klocków.'
+    text: 'Zacznijmy od jednej małej kostki. Niech ma krawędź **1 cm** – jak kostka z zestawu klocków.'
     state: { poziom: 0, uczen: false }
   - title: Dziesięć
-    text: '10 kostek tworzy słupek długości **10 cm** — tyle, ile pierwsze dziesięć centymetrów na Twojej linijce.'
+    text: '10 kostek tworzy słupek długości **10 cm** – tyle, ile pierwsze dziesięć centymetrów na Twojej linijce.'
     state: { poziom: 1 }
   - title: Sto
     text: '10 słupków to płytka: **100** kostek.'
@@ -170,7 +170,7 @@ steps:
     text: '10 płytek to sześcian: **1000** kostek. Jego krawędź ma 10 cm. Gdyby był pusty w środku, zmieściłby dokładnie **litr** wody.'
     state: { poziom: 3 }
   - title: Dziesięć tysięcy
-    text: '10 takich sześcianów to słupek długości **1 metra** — już **10 000** kostek.'
+    text: '10 takich sześcianów to słupek długości **1 metra** – już **10 000** kostek.'
     state: { poziom: 4, uczen: true }
   - title: Sto tysięcy
     text: '10 metrowych słupków to płytka o boku 1 metra: **100 000** kostek.'
@@ -205,7 +205,7 @@ answer: '2 | 300 | 007, czyli **2 300 007**.'
 ```
 
 ```reveal
-title: Zadanie 2 — wyzwanie
+title: Zadanie 2 – wyzwanie
 prompt: Ile jest wszystkich liczb czterocyfrowych?
 hint: Najmniejsza liczba czterocyfrowa to 1000, a największa to 9999. Ile jest liczb od 1 do 9999? Ile z nich ma mniej niż cztery cyfry?
 answer: 'Od 1 do 9999 jest 9999 liczb. Liczb, które mają mniej niż cztery cyfry (od 1 do 999), jest 999. Zostaje 9999 − 999 = **9000** liczb czterocyfrowych.'
@@ -232,13 +232,13 @@ questions:
       - text: '100'
       - text: '10'
       - text: '10 000'
-    explanation: Milion to tysiąc tysięcy — dlatego zapisujemy go jako 1 000 000, z dwiema grupami zer.
+    explanation: Milion to tysiąc tysięcy – dlatego zapisujemy go jako 1 000 000, z dwiema grupami zer.
   - question: W którym rzędzie stoi cyfra 3 w liczbie 7 384 615?
     options:
       - text: setek tysięcy
         correct: true
       - text: dziesiątek tysięcy
-        feedback: Dziesiątki tysięcy to drugi rząd klasy tysięcy — stoi tam 8.
+        feedback: Dziesiątki tysięcy to drugi rząd klasy tysięcy – stoi tam 8.
       - text: setek
       - text: milionów
         feedback: W rzędzie milionów stoi 7.
@@ -254,7 +254,7 @@ questions:
       - text: '1 000 000'
         correct: true
       - text: '999 1000'
-        feedback: Dziesięć jedności to dziesiątka — trzeba zrobić wymianę na wszystkich prętach.
+        feedback: Dziesięć jedności to dziesiątka – trzeba zrobić wymianę na wszystkich prętach.
       - text: '1 000 999'
       - text: '100 000'
 ```

@@ -1,21 +1,21 @@
 /**
- * Ruch magnesu wytwarza prąd — doświadczenie Faradaya (indukcja elektromagnetyczna).
+ * Ruch magnesu wytwarza prąd – doświadczenie Faradaya (indukcja elektromagnetyczna).
  * Cewka (kilkanaście zwojów miedzianego drutu) połączona z żaróweczką i wskaźnikiem prądu, BEZ baterii.
  * Magnes sztabkowy jeździ po prowadnicy wzdłuż osi cewki: uczeń go przeciąga albo robi to przewodnik.
  *
  * Elementy (id → YAML `parts`): cewka, magnes, zarowka, wskaznik, elektrony, pole-e.
  * Wartości z `controls`/`state`:
- *   ruch        — magnes sam jeździ tam i z powrotem (domyślnie false)
- *   tempo       — jak szybko jeździ, 0,2–2 (domyślnie 1)
- *   biegun      — którym biegunem magnes jest zwrócony w lewo, do cewki: "n" | "s" (domyślnie "n")
- *   pokaz-pole  — żółte strzałki wirowego pola elektrycznego wokół środkowego zwoju (domyślnie false)
- *   scenka      — pokaz ustawiany przez kroki przewodnika (nie ma kontrolki):
+ *   ruch        – magnes sam jeździ tam i z powrotem (domyślnie false)
+ *   tempo       – jak szybko jeździ, 0,2–2 (domyślnie 1)
+ *   biegun      – którym biegunem magnes jest zwrócony w lewo, do cewki: "n" | "s" (domyślnie "n")
+ *   pokaz-pole  – żółte strzałki wirowego pola elektrycznego wokół środkowego zwoju (domyślnie false)
+ *   scenka      – pokaz ustawiany przez kroki przewodnika (nie ma kontrolki):
  *                 "daleko" | "obok" | "wsun" | "w-srodku" | "wysun" | "tam-i-z-powrotem" | "swobodnie"
  *
  * Fizyka (liczona z modelu):
  *   magnes = dwa bieguny ±m na końcach sztabki. Strumień przez zwój o promieniu R od bieguna odległego o d
  *   wzdłuż osi: Φ = 2π·m·sgn(d)·(1 − |d|/√(d²+R²)). Zwój, który obejmuje magnes (leży między biegunami),
- *   dostaje jeszcze strumień wnętrza magnesu 4π·m od S do N — dzięki temu Φ jest ciągły.
+ *   dostaje jeszcze strumień wnętrza magnesu 4π·m od S do N – dzięki temu Φ jest ciągły.
  *   Φ_całk = suma po zwojach, napięcie indukowane ε = −dΦ_całk/dt liczone z RZECZYWISTEGO ruchu magnesu
  *   (szybszy ruch ręką = większe ε). Wskazówka ∝ ε, jasność żarówki ∝ ε², elektrony suną z prędkością ∝ ε,
  *   przeciwnie do prądu. ε > 0 (względem normalnej +x) napędza prąd zgodnie z regułą prawej dłoni wokół +x
@@ -76,7 +76,7 @@ function coilFlux(xm: number, sign: number): number {
   return sum;
 }
 
-/** Stan symulacji — wspólny dla magnesu, wskaźnika, żarówki, elektronów i strzałek pola. */
+/** Stan symulacji – wspólny dla magnesu, wskaźnika, żarówki, elektronów i strzałek pola. */
 interface Sim {
   x: number;
   dragTo: number;
@@ -288,7 +288,7 @@ function Bulb({ sim }: { sim: RefObject<Sim> }) {
   );
 }
 
-/** Linie pola magnesu (model dwóch biegunów) w płaszczyznach pionowej i poziomej — jadą razem z magnesem. */
+/** Linie pola magnesu (model dwóch biegunów) w płaszczyznach pionowej i poziomej – jadą razem z magnesem. */
 function useMagnetLines(): Vec3[][] {
   return useMemo(() => {
     const lines: Vec3[][] = [];
@@ -473,7 +473,7 @@ function Model() {
     s.needle = damp(s.needle, clamp(s.emf, -1.15, 1.15) * 0.84, dt, 14);
     const glowTarget = Math.min(1, s.emf * s.emf);
     s.glow = damp(s.glow, glowTarget, dt, glowTarget > s.glow ? 18 : 5);
-    // prąd płynie zgodnie ze ścieżką dla ε > 0, elektrony — przeciwnie
+    // prąd płynie zgodnie ze ścieżką dla ε > 0, elektrony – przeciwnie
     s.ePhase -= s.emf * 0.035 * dt;
 
     if (magnet.current) {
@@ -571,7 +571,7 @@ function Model() {
             <Glyph text="N" color="#ffffff" size={0.3} position={[-MAG_L / 4, 0, 0]} onTop />
             <Glyph text="S" color={EM.ink} size={0.3} position={[MAG_L / 4, 0, 0]} onTop />
           </group>
-          {/* większy, niewidoczny uchwyt — łatwiej złapać magnes palcem, także wewnątrz cewki */}
+          {/* większy, niewidoczny uchwyt – łatwiej złapać magnes palcem, także wewnątrz cewki */}
           <mesh {...drag}>
             <boxGeometry args={[MAG_L + 0.3, 0.7, 0.7]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} side={DoubleSide} />

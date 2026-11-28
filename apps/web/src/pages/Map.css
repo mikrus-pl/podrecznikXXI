@@ -323,7 +323,7 @@ a.pm-cell:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 1px;
 }
-/* szkic z podstawy: przygaszona kropka — jest spis tematów, nie ma lekcji */
+/* szkic z podstawy: przygaszona kropka – jest spis tematów, nie ma lekcji */
 .pm-cell.is-szkic::after {
   content: "";
   position: absolute;
@@ -378,7 +378,7 @@ a.pm-cell.is-rozklad:hover {
 }
 /* wąsko: bez liczb, sam pasek */
 @media (max-width: 760px) {
-  /* nazwa przedmiotu ma pierwszeństwo (min. 96 px), klasy dzielą resztę — bez przewijania w bok */
+  /* nazwa przedmiotu ma pierwszeństwo (min. 96 px), klasy dzielą resztę – bez przewijania w bok */
   .pm-grid {
     grid-template-columns: minmax(96px, 2fr) repeat(var(--cols), minmax(24px, 1fr));
     font-size: 13px;

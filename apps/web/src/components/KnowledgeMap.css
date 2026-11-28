@@ -75,7 +75,7 @@
   .kmap-legend {
     display: none;
   }
-  /* telefon: opis nad mapą, nie na niej — inaczej zasłania górne rozdziały */
+  /* telefon: opis nad mapą, nie na niej – inaczej zasłania górne rozdziały */
   .kmap-info {
     position: static;
     max-width: none;

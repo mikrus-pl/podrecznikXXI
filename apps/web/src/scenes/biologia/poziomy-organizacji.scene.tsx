@@ -1,9 +1,9 @@
 /**
- * Poziomy organizacji organizmu człowieka — animowany „zoom”:
+ * Poziomy organizacji organizmu człowieka – animowany „zoom”:
  * komórka mięśnia sercowego → tkanka mięśniowa serca → serce (narząd) → układ krwionośny → organizm.
  * Elementy (id → YAML `parts`): komorka, tkanka, narzad, uklad, organizm (wybór elementu = przejście na ten poziom).
- * Stan: poziom (4) — 0 komórka, 1 tkanka, 2 narząd, 3 układ narządów, 4 organizm; bicie (true) — serce bije, krew płynie.
- * Elementy nie mają znaczników — uczeń wybiera poziom z listy, przewodnika albo przełącznika pod modelem.
+ * Stan: poziom (4) – 0 komórka, 1 tkanka, 2 narząd, 3 układ narządów, 4 organizm; bicie (true) – serce bije, krew płynie.
+ * Elementy nie mają znaczników – uczeń wybiera poziom z listy, przewodnika albo przełącznika pod modelem.
  * Skala między poziomami jest umowna (w rzeczywistości komórka mięśnia sercowego jest ok. 1000 razy mniejsza od serca).
  */
 import { createContext, useContext, useMemo, useRef, type ReactNode } from "react";
@@ -122,7 +122,7 @@ function levelTransform(i: number, z: number, centers: Vector3[], out: { pos: Ve
     return out;
   }
   if (z > i + 1) return out;
-  // poziom i jest „wewnątrz” poziomu i+1 — wyłania się z punktu centers[i+1]
+  // poziom i jest „wewnątrz” poziomu i+1 – wyłania się z punktu centers[i+1]
   const t = i + 1 - z;
   const k = K[i]!;
   const c = centers[i + 1]!;
@@ -212,7 +212,7 @@ function MuscleCell() {
         <sphereGeometry args={[1, 32, 20]} />
         <FadeMaterial color="#8b6cff" baseGlow={0.4} />
       </mesh>
-      {/* mitochondria między włókienkami — mięsień serca zużywa dużo energii */}
+      {/* mitochondria między włókienkami – mięsień serca zużywa dużo energii */}
       {mito.map((m, i) => (
         <mesh key={i} position={m.p} rotation={[0, 0, Math.PI / 2]}>
           <capsuleGeometry args={[0.045, 0.14, 4, 10]} />

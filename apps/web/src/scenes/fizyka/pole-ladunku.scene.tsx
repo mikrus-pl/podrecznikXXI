@@ -2,17 +2,17 @@
  * Pole elektryczne: mapa pchnięć. Ładunek zmienia przestrzeń wokół siebie; mały ładunek próbny to ujawnia.
  * Elementy (id → YAML `parts`): zrodlo, drugi, probnik, sila, pole, linie.
  * Wartości z `controls`/`state`:
- *   zrodlo     — znak ładunku źródłowego: "plus" | "minus" (domyślnie plus)
- *   drugi      — drugi ładunek: "brak" | "plus" | "minus" (domyślnie brak); gdy jest, ładunki stoją w x = ∓1,86
- *   probnik    — przeciągany ładunek próbny (dodatni) ze strzałką siły (domyślnie true)
- *   pole       — mapa pola: strzałki w płaszczyźnie stołu (domyślnie false)
- *   probniki   — małe ładunki próbne u nasady strzałek mapy (klucz z kroku przewodnika; domyślnie false)
- *   linie      — linie pola (domyślnie false)
- *   przestrzen — strzałki także nad stołem, w 3D (domyślnie false)
+ *   zrodlo     – znak ładunku źródłowego: "plus" | "minus" (domyślnie plus)
+ *   drugi      – drugi ładunek: "brak" | "plus" | "minus" (domyślnie brak); gdy jest, ładunki stoją w x = ∓1,86
+ *   probnik    – przeciągany ładunek próbny (dodatni) ze strzałką siły (domyślnie true)
+ *   pole       – mapa pola: strzałki w płaszczyźnie stołu (domyślnie false)
+ *   probniki   – małe ładunki próbne u nasady strzałek mapy (klucz z kroku przewodnika; domyślnie false)
+ *   linie      – linie pola (domyślnie false)
+ *   przestrzen – strzałki także nad stołem, w 3D (domyślnie false)
  *
  * Fizyka: ładunki punktowe o jednakowej wartości, E = Σ qᵢ·(r − rᵢ)/|r − rᵢ|³ (prawo Coulomba + dodawanie pól).
  * Jednostki umowne: odległość w kratkach stołu, siła = 1 w odległości 1 kratki od pojedynczego ładunku.
- * Długości strzałek są „ściśnięte” (∝ E^0,4…0,5), bo prawdziwe natężenie zmienia się na stole kilkanaście razy —
+ * Długości strzałek są „ściśnięte” (∝ E^0,4…0,5), bo prawdziwe natężenie zmienia się na stole kilkanaście razy –
  * liczby w odczycie przy próbniku są dokładne (2× dalej → 4× słabiej).
  */
 import { useEffect, useMemo, useRef } from "react";
@@ -52,7 +52,7 @@ const GRID = (() => {
 })();
 const N_GRID = GRID.length / 2;
 
-/** Punkty nad stołem: kopuła z czterech „równoleżników” — uporządkowany jeż zamiast chmury strzałek. */
+/** Punkty nad stołem: kopuła z czterech „równoleżników” – uporządkowany jeż zamiast chmury strzałek. */
 const SHELL = (() => {
   const pts: number[] = [];
   const r = 2.05;
@@ -84,7 +84,7 @@ interface Sim {
   lines: number;
   space: number;
   probe: number;
-  /** numer układu ładunków — linie pola przeliczamy tylko, gdy się zmienił */
+  /** numer układu ładunków – linie pola przeliczamy tylko, gdy się zmienił */
   ver: number;
 }
 
@@ -124,7 +124,7 @@ function nearCharge(s: Sim, x: number, y: number, z: number, d: number) {
   return false;
 }
 
-/** Kula ładunku, która świeci po wybraniu, ale NIE przygasa, gdy wybrano coś innego — pole bez ładunku nic nie znaczy. */
+/** Kula ładunku, która świeci po wybraniu, ale NIE przygasa, gdy wybrano coś innego – pole bez ładunku nic nie znaczy. */
 function Charge({ id, sign, radius, glow }: { id: string; sign: number; radius: number; glow?: number }) {
   const scene = useScene();
   const dimmed = partLook(scene, id).dimmed;
@@ -295,7 +295,7 @@ function Model() {
   };
 
   /**
-   * Etykieta staje pod, nad albo obok próbnika — tam, gdzie nie zasłoni strzałki siły ani pobliskiego ładunku.
+   * Etykieta staje pod, nad albo obok próbnika – tam, gdzie nie zasłoni strzałki siły ani pobliskiego ładunku.
    * Liczymy w układzie ekranu (x w prawo, y w górę), bo kamerę można obracać.
    */
   const placeTag = (m: number) => {
@@ -420,7 +420,7 @@ function Model() {
       }
     }
 
-    // linie pola — przeliczamy tylko po zmianie układu ładunków
+    // linie pola – przeliczamy tylko po zmianie układu ładunków
     seg.object.visible = s.lines > 0.01;
     if (seg.object.visible) {
       seg.object.material.opacity = 0.6 * s.lines * dimLinie;
@@ -516,7 +516,7 @@ function Model() {
       <group ref={probeGroup}>
         <Part id="probnik">
           <Charge id="probnik" sign={1} radius={PROBE_R} glow={0.45} />
-          {/* większy, niewidoczny uchwyt — łatwiej złapać palcem */}
+          {/* większy, niewidoczny uchwyt – łatwiej złapać palcem */}
           <mesh {...drag}>
             <sphereGeometry args={[0.36, 20, 14]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -539,7 +539,7 @@ function Model() {
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />
           </mesh>
         </Part>
-        {/* znaczniki: siły — tuż za grotem strzałki, próbnika — po przeciwnej stronie, żeby na siebie nie nachodziły */}
+        {/* znaczniki: siły – tuż za grotem strzałki, próbnika – po przeciwnej stronie, żeby na siebie nie nachodziły */}
         <group ref={forceTip}>
           <Part id="sila" anchor={[0, 0, 0]} />
         </group>

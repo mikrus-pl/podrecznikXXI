@@ -1,0 +1,221 @@
+{
+  "id": "pp2027-lo-1-biologia-podstawowy",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "biologia",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Biologia",
+  "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-11-28",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Biologia dla pierwszej klasy liceum (rok bazowy). Gotowe są lekcje o powstawaniu gatunków i doborze naturalnym, lekooporności bakterii oraz synapsach, układzie nagrody i sprzężeniu zwrotnym hormonów. Pozostałe tematy roku bazowego są w przygotowaniu.",
+  "chapters": [
+    {
+      "id": "ewolucja-i-dobor",
+      "title": "Ewolucja i dobór naturalny",
+      "summary": "W jaki sposób różnorodność organizmów jest kształtowana przez izolację, losowe mutacje i dobór naturalny.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "gatunek-i-dobor-naturalny",
+          "title": "Skąd się biorą gatunki? Izolacja i dobór naturalny",
+          "summary": "Biologiczna koncepcja gatunku, izolacja geograficzna, dobór naturalny a sztuczny oraz cztery typy doboru.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2"
+          ]
+        },
+        {
+          "id": "lekoopornosc-bakterii",
+          "title": "Lekooporność bakterii: ewolucja na naszych oczach",
+          "summary": "Bakterie a wirusy, dlaczego antybiotyki nie działają na wirusy oraz jak dobór naturalny tworzy szczepy oporne.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.4",
+            "V.1"
+          ]
+        },
+        {
+          "id": "t-i-5",
+          "title": "Kryzys klimatyczny a tempo wymierania gatunków",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "komunikacja-i-regulacja",
+      "title": "Komunikacja i regulacja w organizmie człowieka",
+      "summary": "Jak układ nerwowy i układ hormonalny sterują uczeniem się, nawykami, odruchami i równowagą wewnętrzną organizmu.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "synapsa-uklad-nagrody-hormony",
+          "title": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów",
+          "summary": "Przekazywanie sygnału w synapsie, dopamina i mechanizm uzależnień oraz biologiczny termostat hormonów tarczycy i nadnerczy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "IV.1",
+            "IV.2",
+            "IV.4"
+          ]
+        },
+        {
+          "id": "t-iv-3",
+          "title": "Łuk odruchowy i odruchy w codziennych czynnościach",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.3"
+          ]
+        },
+        {
+          "id": "t-iv-5",
+          "title": "Transport gazów i substancji we krwi oraz limfie",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ekologia-rok-bazowy",
+      "title": "Ekologia i wpływ człowieka na środowisko",
+      "summary": "Wzrost populacji, sieci pokarmowe, bioróżnorodność, gatunki wskaźnikowe i zrównoważony rozwój.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-1",
+          "title": "Model wzrostu wykładniczego populacji",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "t-ii-2",
+          "title": "Struktura troficzna i stabilność ekosystemu",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.2"
+          ]
+        },
+        {
+          "id": "t-ii-3",
+          "title": "Wpływ człowieka na ekosystemy, gatunki wskaźnikowe i zrównoważony rozwój",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.3",
+            "II.4",
+            "II.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "odpornosc-czlowieka",
+      "title": "Odporność człowieka",
+      "summary": "Bariery ochronne, pamięć immunologiczna, szczepienia, alergie i choroby autoimmunologiczne.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "t-v-3",
+          "title": "Naturalne bariery ochronne i pamięć immunologiczna",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "V.3",
+            "V.5"
+          ]
+        },
+        {
+          "id": "t-v-6",
+          "title": "Jak działają szczepionki i odporność populacyjna",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "V.6",
+            "V.7"
+          ]
+        },
+        {
+          "id": "t-v-8",
+          "title": "Alergie i choroby autoimmunologiczne",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "V.8",
+            "V.9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rozmnazanie-czlowieka",
+      "title": "Rozmnażanie i zdrowie reprodukcyjne",
+      "summary": "Cykl menstruacyjny, rozwój płodu, regulacja urodzeń i profilaktyka zdrowotna.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "t-vi-1",
+          "title": "Cykl menstruacyjny i jego regulacja hormonalna",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.1"
+          ]
+        },
+        {
+          "id": "t-vi-2",
+          "title": "Zapłodnienie, ciąża, badania prenatalne i połóg",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.2"
+          ]
+        },
+        {
+          "id": "t-vi-3",
+          "title": "Metody regulacji urodzeń i profilaktyka chorób przenoszonych drogą płciową",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.3",
+            "VI.4"
+          ]
+        }
+      ]
+    }
+  ]
+}

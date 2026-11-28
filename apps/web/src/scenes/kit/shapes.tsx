@@ -16,7 +16,7 @@ export function seeded(seed = 1) {
 }
 
 /**
- * Kula „ulepiona” funkcją deformującą — do brył organicznych (komórki, organelle, narządy).
+ * Kula „ulepiona” funkcją deformującą – do brył organicznych (komórki, organelle, narządy).
  * `deform` dostaje punkt sfery jednostkowej i może go dowolnie przesunąć (zmienia `p` w miejscu).
  */
 export function blobGeometry(deform: (p: Vector3) => void, widthSegments = 96, heightSegments = 64): BufferGeometry {
@@ -109,11 +109,11 @@ export function Arrow({ from, to, color = "#c6ff3d", width = 0.05, head = 0.28, 
 
 /**
  * Skala, przy której model o zadanej szerokości (i opcjonalnie wysokości) mieści się w kadrze kamery
- * oddalonej o `distance`. Płótno bywa wąskie (panel obok sceny, telefon) — szerokie modele trzeba wtedy zmniejszyć.
+ * oddalonej o `distance`. Płótno bywa wąskie (panel obok sceny, telefon) – szerokie modele trzeba wtedy zmniejszyć.
  */
 export function useFitScale(width: number, distance: number, { height, fov = 40, margin = 0.9 }: { height?: number; fov?: number; margin?: number } = {}) {
   const aspect = useThree((s) => s.size.width / Math.max(1, s.size.height));
-  // na wąskim płótnie SceneCanvas sam odsuwa kamerę (portraitDolly) — widać wtedy więcej
+  // na wąskim płótnie SceneCanvas sam odsuwa kamerę (portraitDolly) – widać wtedy więcej
   const visibleH = 2 * distance * portraitDolly(aspect) * Math.tan((fov * Math.PI) / 360);
   const byWidth = (visibleH * aspect * margin) / width;
   const byHeight = height ? (visibleH * margin) / height : Infinity;
@@ -121,9 +121,9 @@ export function useFitScale(width: number, distance: number, { height, fov = 40,
 }
 
 /**
- * Kadr sceny autor ustawia na komputerze — płótno obok panelu kroków ma proporcje ok. FRAME_ASPECT : 1.
+ * Kadr sceny autor ustawia na komputerze – płótno obok panelu kroków ma proporcje ok. FRAME_ASPECT : 1.
  * Na węższym płótnie (telefon w pionie) kamera odsuwa się o ten współczynnik, żeby w poziomie mieściło się
- * tyle samo modelu — inaczej szerokie sceny (kilka komórek obok siebie, pokój) uciekają za brzegi.
+ * tyle samo modelu – inaczej szerokie sceny (kilka komórek obok siebie, pokój) uciekają za brzegi.
  */
 export const FRAME_ASPECT = 1.1;
 export function portraitDolly(aspect: number): number {

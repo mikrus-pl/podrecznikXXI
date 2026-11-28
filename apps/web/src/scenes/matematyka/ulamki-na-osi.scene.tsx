@@ -2,7 +2,7 @@
  * Ułamki na osi liczbowej (SVG): czekolada nad osią.
  *
  * Nad odcinkiem od 0 do 1 leży tabliczka czekolady podzielona na `d` równych kawałków. Cięcia czekolady
- * „spadają” na oś i zostawiają kreski. Od zera robimy `n` skoków po jednym kawałku — lądujemy w punkcie n/d.
+ * „spadają” na oś i zostawiają kreski. Od zera robimy `n` skoków po jednym kawałku – lądujemy w punkcie n/d.
  * Gdy n > d, sięgamy po drugą tabliczkę (od 1 do 2).
  *
  * Elementy (id → YAML `parts`): czekolada, zero, jeden, dzialka, punkt.

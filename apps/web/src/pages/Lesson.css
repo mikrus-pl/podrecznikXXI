@@ -20,7 +20,7 @@
   display: grid;
   grid-template-columns: 264px minmax(0, 1fr);
   gap: 48px;
-  /* kolumna nawigacji ma wysokość całej lekcji — inaczej panel nie zostaje przy przewijaniu (sticky) */
+  /* kolumna nawigacji ma wysokość całej lekcji – inaczej panel nie zostaje przy przewijaniu (sticky) */
   padding-top: clamp(16px, 3vw, 28px);
 }
 @media (max-width: 1020px) {
@@ -424,7 +424,7 @@ a.lnav-lesson:hover {
   }
 }
 
-/* podstawa programowa i słowa kluczowe — na końcu lekcji */
+/* podstawa programowa i słowa kluczowe – na końcu lekcji */
 .lesson-meta {
   width: 100%;
   display: grid;

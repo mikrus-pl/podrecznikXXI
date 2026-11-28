@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { gradeLabel, type Level, type SchoolId, type TextbookChapter } from "@podrecznik/shared";
 import { extractHeadings, LessonMarkdown } from "../components/LessonMarkdown";
+import { MiniMarkdown } from "../components/MiniMarkdown";
 import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
@@ -131,7 +132,7 @@ function LessonNav({
           )}
         </>
       ) : (
-        // spis rozdziałów jeszcze się wczytuje (albo go nie ma) — pokaż przynajmniej części lekcji
+        // spis rozdziałów jeszcze się wczytuje (albo go nie ma) – pokaż przynajmniej części lekcji
         headings.length > 0 && (
           <>
             <p className="lnav-chapter-no" style={{ marginTop: 18 }}>
@@ -170,6 +171,14 @@ export function LessonPage() {
   const [navOpen, setNavOpen] = useState(false);
   const location = useLocation();
   useEffect(() => setNavOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!data || !location.hash) return;
+    const id = location.hash.slice(1);
+    const raf = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [data, location.hash]);
   useEffect(() => {
     if (!navOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setNavOpen(false);
@@ -312,14 +321,21 @@ export function LessonPage() {
                 <p className="eyebrow">na tej lekcji</p>
                 <ul>
                   {fm.goals.map((g) => (
-                    <li key={g}>{g}</li>
+                    <li key={g}>
+                      <MiniMarkdown text={g} inline glossary={false} />
+                    </li>
                   ))}
                 </ul>
               </div>
             )}
           </header>
 
-          <LessonMarkdown markdown={data.markdown} />
+          <LessonMarkdown
+            markdown={data.markdown}
+            subjectId={parts?.subjectId}
+            currentHref={textbookId && lessonId ? `/lekcja/${textbookId}/${lessonId}` : undefined}
+            accentColor={subjectTint(color)}
+          />
 
           <footer className="lesson-footer">
             <div className="row wrap" style={{ gap: 10 }}>
@@ -328,7 +344,7 @@ export function LessonPage() {
                 onClick={() => textbookId && lessonId && toggle(textbookId, lessonId)}
                 aria-pressed={done}
               >
-                {done ? "✓ Ukończona — cofnij" : "Oznacz jako ukończoną"}
+                {done ? "✓ Ukończona – cofnij" : "Oznacz jako ukończoną"}
               </button>
               <Link to={backHref} className="btn btn-ghost">
                 ← Wszystkie tematy

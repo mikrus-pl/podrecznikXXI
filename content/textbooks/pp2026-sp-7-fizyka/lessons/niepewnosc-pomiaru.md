@@ -21,7 +21,7 @@ Pięć osób mierzy stoperami w telefonach okres tego samego wahadła. Każda w�
 
 Wahadło jest jedno, więc okres też jest jeden. Kto ma rację? Czy ktoś się pomylił?
 
-Nikt nie zrobił błędu. **Każdy pomiar jest trochę niedokładny** — i to normalne. Dziś zobaczysz, skąd się to bierze i co z tym zrobić.
+Nikt nie zrobił błędu. **Każdy pomiar jest trochę niedokładny** – i to normalne. Dziś zobaczysz, skąd się to bierze i co z tym zrobić.
 
 ## Skąd biorą się niedokładności?
 
@@ -45,9 +45,9 @@ done: Co z tym zrobić?
 
 ## Seria pomiarów
 
-Jeden pomiar to za mało — może być za duży albo za mały. Dlatego wykonujemy **serię pomiarów**, czyli mierzymy wiele razy to samo.
+Jeden pomiar to za mało – może być za duży albo za mały. Dlatego wykonujemy **serię pomiarów**, czyli mierzymy wiele razy to samo.
 
-W laboratorium poniżej każda kulka to **jeden wynik** pomiaru okresu wahadła stoperem. Kulki spadają na oś czasu i układają się w słupki. Wahadło ma okres 2,00 s — tę wartość znamy, bo to model komputerowy. W prawdziwym doświadczeniu nikt jej nie zna.
+W laboratorium poniżej każda kulka to **jeden wynik** pomiaru okresu wahadła stoperem. Kulki spadają na oś czasu i układają się w słupki. Wahadło ma okres 2,00 s – tę wartość znamy, bo to model komputerowy. W prawdziwym doświadczeniu nikt jej nie zna.
 
 ```scene
 model: fizyka/rozrzut
@@ -65,11 +65,11 @@ steps:
     focus: wahadlo
     state: { pomiary: 1, reakcja: 0.08, dziesiec: false, srednia: false }
   - title: Pięć pomiarów
-    text: Pięć osób, pięć wyników — każdy trochę inny. Żaden nie jest dokładnie równy 2,00 s.
+    text: Pięć osób, pięć wyników – każdy trochę inny. Żaden nie jest dokładnie równy 2,00 s.
     focus: wyniki
     state: { pomiary: 5 }
   - title: Trzydzieści pomiarów
-    text: 'Gdy wyników jest dużo, widać regułę: najwięcej kulek leży **blisko** prawdziwej wartości, a im dalej od niej, tym mniej. Kulki **zielone** są blisko 2,00 s, **różowe** — daleko.'
+    text: 'Gdy wyników jest dużo, widać regułę: najwięcej kulek leży **blisko** prawdziwej wartości, a im dalej od niej, tym mniej. Kulki **zielone** są blisko 2,00 s, **różowe** – daleko.'
     focus: wyniki
     state: { pomiary: 30 }
   - title: Średnia
@@ -77,7 +77,7 @@ steps:
     focus: srednia
     state: { srednia: true }
   - title: Rozrzut
-    text: 'Różowa klamra pokazuje **rozrzut** — od najkrótszego do najdłuższego wyniku. Im większy rozrzut, tym mniej pewny jest pomiar.'
+    text: 'Różowa klamra pokazuje **rozrzut** – od najkrótszego do najdłuższego wyniku. Im większy rozrzut, tym mniej pewny jest pomiar.'
     focus: rozrzut
   - title: Lepszy refleks
     text: 'Osoba z lepszym refleksem myli się mniej. Kulki układają się ciaśniej, a rozrzut maleje.'
@@ -88,18 +88,18 @@ steps:
     focus: wyniki
     state: { reakcja: 0.08, dziesiec: true }
   - title: Prawdziwa wartość
-    text: 'Niebieska przerywana linia to prawdziwy okres: 2,00 s. W modelu ją znamy. W prawdziwym badaniu jej nie znamy — najlepsze, co mamy, to **średnia** z wielu dobrych pomiarów.'
+    text: 'Niebieska przerywana linia to prawdziwy okres: 2,00 s. W modelu ją znamy. W prawdziwym badaniu jej nie znamy – najlepsze, co mamy, to **średnia** z wielu dobrych pomiarów.'
     focus: wartosc
 parts:
   - id: wahadlo
     name: Wahadło sekundowe
-    text: 'Wahadło o długości około 99 cm. Jego okres to 2,00 s — jedno wychylenie w jedną stronę trwa sekundę.'
+    text: 'Wahadło o długości około 99 cm. Jego okres to 2,00 s – jedno wychylenie w jedną stronę trwa sekundę.'
   - id: wyniki
     name: Wyniki pomiarów
     text: Każda kulka to jeden wynik. Kulki o tym samym wyniku (z dokładnością do 0,02 s) układają się w słupek.
   - id: os
     name: Oś czasu
-    text: Pokazuje wyniki od 1,60 s do 2,40 s. Najmniejsza kreska to 0,01 s — tyle pokazuje stoper.
+    text: Pokazuje wyniki od 1,60 s do 2,40 s. Najmniejsza kreska to 0,01 s – tyle pokazuje stoper.
   - id: srednia
     name: Średnia
     text: 'Suma wszystkich wyników podzielona przez ich liczbę. Odczyt nad znacznikiem zmienia się, gdy dodajesz pomiary.'
@@ -114,7 +114,7 @@ parts:
 ```callout
 kind: uwaga
 title: Co jest uproszczone w modelu?
-text: 'Model losuje pomyłki palca tak, jak zdarzają się w prawdziwych pomiarach: małe pomyłki są częste, duże — rzadkie. Nie ma w nim pomyłek, które zawsze przesuwają wynik w tę samą stronę (np. stoper, który się spieszy). Takie pomyłki są groźniejsze, bo średnia ich nie usuwa.'
+text: 'Model losuje pomyłki palca tak, jak zdarzają się w prawdziwych pomiarach: małe pomyłki są częste, duże – rzadkie. Nie ma w nim pomyłek, które zawsze przesuwają wynik w tę samą stronę (np. stoper, który się spieszy). Takie pomyłki są groźniejsze, bo średnia ich nie usuwa.'
 ```
 
 ## Liczymy średnią
@@ -127,7 +127,7 @@ steps:
   - text: 'Dodaj wszystkie wyniki: $1{,}93 + 2{,}08 + 2{,}01 + 1{,}97 + 2{,}11 = 10{,}10\ \text{s}$'
   - text: 'Podziel przez liczbę pomiarów: $10{,}10\ \text{s} : 5 = 2{,}02\ \text{s}$'
   - text: 'Najmniejszy wynik to 1,93 s, a największy 2,11 s. Różnica: $2{,}11\ \text{s} - 1{,}93\ \text{s} = 0{,}18\ \text{s}$'
-  - text: 'Połowa tej różnicy to $0{,}09\ \text{s}$. Tyle mniej więcej może się mylić nasz wynik — to **niepewność pomiaru**.'
+  - text: 'Połowa tej różnicy to $0{,}09\ \text{s}$. Tyle mniej więcej może się mylić nasz wynik – to **niepewność pomiaru**.'
   - title: Zapis wyniku
     text: 'Fizyk zapisze: $T = (2{,}02 \pm 0{,}09)\ \text{s}$. Czytamy: „dwie i dwie setne sekundy, plus minus dziewięć setnych”. Prawdziwy okres leży najpewniej między 1,93 s a 2,11 s.'
 done: Rozumiem
@@ -150,7 +150,7 @@ text: 'Wynik serii pomiarów to **średnia**. Niepewność możesz oszacować ja
 | zadbaj o **stałe warunki** | zamknięte okno, stabilny stół |
 
 ```reveal
-title: Zadanie — kto zmierzył dokładniej?
+title: Zadanie – kto zmierzył dokładniej?
 prompt: 'Ola zmierzyła czas 1 wahnięcia: 2,1 s. Kuba zmierzył czas 10 wahnięć: 20,3 s. Oboje mylą się palcem o mniej więcej 0,1 s. Jaki okres wyszedł Kubie i czyj wynik jest dokładniejszy?'
 hint: Kuba musi podzielić swój czas przez 10. Co dzieje się wtedy z pomyłką 0,1 s?
 answer: 'Kuba: $T = 20{,}3\ \text{s} : 10 = 2{,}03\ \text{s}$. Pomyłka palca (ok. 0,1 s) też dzieli się przez 10 i wynosi ok. 0,01 s. U Oli pomyłka to całe 0,1 s. **Dokładniejszy jest wynik Kuby.**'
@@ -174,7 +174,7 @@ Linijka spada tak samo jak kulki na lekcji o hipotezie, więc z drogi spadania m
 ```callout
 kind: ciekawostka
 title: Refleks a stoper
-text: Czas reakcji większości osób to około 0,2 s. Na szczęście przy pomiarze stoperem spóźniasz się i przy włączaniu, i przy wyłączaniu, więc spóźnienia częściowo się znoszą. Zostaje tylko ich różnica — kilka setnych sekundy.
+text: Czas reakcji większości osób to około 0,2 s. Na szczęście przy pomiarze stoperem spóźniasz się i przy włączaniu, i przy wyłączaniu, więc spóźnienia częściowo się znoszą. Zostaje tylko ich różnica – kilka setnych sekundy.
 ```
 
 ## Sprawdź się
@@ -222,6 +222,6 @@ questions:
 ## Podsumowanie
 
 - Każdy pomiar jest obarczony **niepewnością**. Jej źródła to m.in. refleks, dokładność przyrządu, sposób odczytu i zmieniające się warunki.
-- Wykonujemy **serię pomiarów** i liczymy **średnią** — jest bliżej prawdy niż pojedynczy wynik.
+- Wykonujemy **serię pomiarów** i liczymy **średnią** – jest bliżej prawdy niż pojedynczy wynik.
 - **Rozrzut** wyników pokazuje, jak bardzo się różnią. Niepewność szacujemy jako połowę rozrzutu: $T = (2{,}02 \pm 0{,}09)\ \text{s}$.
 - Mierząc wiele okresów (lub kropli, kartek) naraz, zmniejszamy niepewność.

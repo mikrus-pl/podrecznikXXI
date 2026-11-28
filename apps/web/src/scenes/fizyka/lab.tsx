@@ -1,5 +1,5 @@
 /**
- * Wspólne elementy scen fizyki (plik pomocniczy — nie jest sceną).
+ * Wspólne elementy scen fizyki (plik pomocniczy – nie jest sceną).
  * Odczyty przyrządów (Html), tekstury rysowane w CanvasTexture (skale, podziałki, ekrany),
  * stół laboratoryjny i miękka „podłoga” sceny. Bez zewnętrznych fontów, tekstur i modeli.
  */
@@ -65,7 +65,7 @@ export interface ReadoutProps {
 
 /**
  * true dopiero po dwóch klatkach od zamontowania. Obejście: w trybie deweloperskim (StrictMode) element <Html>
- * z drei, który powstaje razem z płótnem, bywa pusty — tworzymy go więc chwilę później.
+ * z drei, który powstaje razem z płótnem, bywa pusty – tworzymy go więc chwilę później.
  */
 function useSettled() {
   const [ok, setOk] = useState(false);
@@ -79,7 +79,7 @@ function useSettled() {
 }
 
 /**
- * Gdy scena startuje w trybie odkrywania (znaczniki <Part> widoczne od razu), rysuje model dopiero po dwóch klatkach —
+ * Gdy scena startuje w trybie odkrywania (znaczniki <Part> widoczne od razu), rysuje model dopiero po dwóch klatkach –
  * to samo obejście co wyżej, tylko dla znaczników z zestawu. W trybie przewodnika rysuje od razu, żeby kamera
  * mogła od pierwszego kroku polecieć do elementu (`focus`).
  */
@@ -338,11 +338,11 @@ export function bool(v: unknown): boolean {
   return v === true || v === "true" || v === 1;
 }
 
-/** Przyspieszenie ziemskie [m/s²] — wartość używana we wszystkich scenach. */
+/** Przyspieszenie ziemskie [m/s²] – wartość używana we wszystkich scenach. */
 export const G = 9.81;
 
 /**
- * Okres wahadła matematycznego (bez oporu powietrza) dla dowolnego wychylenia — wzór dokładny
+ * Okres wahadła matematycznego (bez oporu powietrza) dla dowolnego wychylenia – wzór dokładny
  * ze średnią arytmetyczno-geometryczną: T = 2π√(L/g) / AGM(1, cos(θ₀/2)).
  */
 export function pendulumPeriod(length: number, amplitudeRad: number): number {
@@ -368,7 +368,7 @@ export function gaussians(rnd: () => number, n: number): number[] {
   return out.slice(0, n);
 }
 
-/** Miękka „chmurka” (tekstura z gradientem) — do pary, dymu, poświaty. */
+/** Miękka „chmurka” (tekstura z gradientem) – do pary, dymu, poświaty. */
 export function usePuffTexture() {
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
@@ -389,7 +389,7 @@ export function usePuffTexture() {
 }
 
 export interface SteamProps {
-  /** ile pary (0–1) — wywoływane w każdej klatce */
+  /** ile pary (0–1) – wywoływane w każdej klatce */
   rate(): number;
   /** wysokość powierzchni cieczy (para startuje tuż nad nią) */
   level: number;

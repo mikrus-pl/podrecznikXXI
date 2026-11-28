@@ -1,5 +1,5 @@
 /**
- * Budowa ułamka — wzorcowa scena 2D (SVG).
+ * Budowa ułamka – wzorcowa scena 2D (SVG).
  * Elementy: licznik, kreska, mianownik, calosc. Stan: `n`, `d` (ułamek do pokazania, domyślnie 3/4).
  */
 import { SvgPart, SvgStage, useSceneValue } from "../kit";

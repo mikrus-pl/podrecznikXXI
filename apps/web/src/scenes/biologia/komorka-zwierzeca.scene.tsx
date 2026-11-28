@@ -2,9 +2,9 @@
  * Komórka zwierzęca (np. komórka człowieka) z organellami.
  * Elementy (id → YAML `parts`): blona, cytozol, jadro, mitochondria, rybosomy, siateczka, golgi.
  * Stan (`state` / `controls`):
- *   ruch      (true)  — ziarnistości cytozolu powoli się przesuwają,
- *   energia   (false) — z mitochondriów „iskrzy” uwalniana energia,
- *   transport (false) — pęcherzyki wędrują: siateczka → aparat Golgiego → błona (wydzielanie).
+ *   ruch      (true)  – ziarnistości cytozolu powoli się przesuwają,
+ *   energia   (false) – z mitochondriów „iskrzy” uwalniana energia,
+ *   transport (false) – pęcherzyki wędrują: siateczka → aparat Golgiego → błona (wydzielanie).
  * Proporcje umowne: organelle są dużo większe niż w prawdziwej komórce.
  */
 import { useMemo, useRef } from "react";

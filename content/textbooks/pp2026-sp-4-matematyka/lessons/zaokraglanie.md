@@ -35,7 +35,7 @@ text: '**Zaokrąglić** liczbę do dziesiątek to zastąpić ją **najbliższą*
 
 ## Kulka w dolince
 
-Wyobraź sobie tor z górkami i dolinkami. W dolinkach leżą pełne dziesiątki: 40, 50, 60… Kulkę kładziemy przy naszej liczbie i puszczamy. Kulka stacza się do **najbliższej** dolinki — tam jest zaokrąglenie.
+Wyobraź sobie tor z górkami i dolinkami. W dolinkach leżą pełne dziesiątki: 40, 50, 60… Kulkę kładziemy przy naszej liczbie i puszczamy. Kulka stacza się do **najbliższej** dolinki – tam jest zaokrąglenie.
 
 ```scene
 model: matematyka/zaokraglanie
@@ -48,14 +48,14 @@ controls:
   - { id: pusc, label: Puść kulkę, type: toggle }
 steps:
   - title: Kulka na zboczu
-    text: 'Kulka leży przy liczbie **47** — na zboczu między dolinkami 40 i 50.'
+    text: 'Kulka leży przy liczbie **47** – na zboczu między dolinkami 40 i 50.'
     focus: kulka
     state: { liczba: 47, pusc: false }
   - title: Dolinki
     text: 'W dolinkach są **pełne dziesiątki**: 40, 50, 60… Każda liczba „chce” stoczyć się do najbliższej z nich.'
     focus: dolina
   - title: Szczyt
-    text: 'Na szczycie górki stoi liczba **45** — dokładnie w połowie drogi między 40 a 50.'
+    text: 'Na szczycie górki stoi liczba **45** – dokładnie w połowie drogi między 40 a 50.'
     focus: szczyt
   - title: Puszczamy!
     text: 'Liczba 47 leży bliżej 50 niż 40. Kulka stacza się w prawo: **47 ≈ 50**.'
@@ -69,13 +69,13 @@ steps:
     state: { liczba: 45, pusc: true }
 parts:
   - id: kulka
-    name: Kulka — nasza liczba
+    name: Kulka – nasza liczba
     text: Kulkę kładziemy w miejscu liczby, którą zaokrąglamy.
   - id: dolina
-    name: Dolinki — pełne dziesiątki
+    name: Dolinki – pełne dziesiątki
     text: 'W dolinkach leżą liczby „okrągłe”: 0, 10, 20, 30… Kulka zawsze stacza się do najbliższej dolinki.'
   - id: szczyt
-    name: Szczyty — połówki
+    name: Szczyty – połówki
     text: 'Na szczytach leżą liczby z piątką na końcu: 5, 15, 25… Z nich zaokrąglamy **w górę** (taka jest umowa).'
 ```
 
@@ -103,13 +103,13 @@ steps:
 
 ## Przepis bez kulki
 
-Zamiast toru wystarczy spojrzeć na **jedną cyfrę** — tę, która stoi zaraz na prawo od rzędu, do którego zaokrąglamy.
+Zamiast toru wystarczy spojrzeć na **jedną cyfrę** – tę, która stoi zaraz na prawo od rzędu, do którego zaokrąglamy.
 
 ```steps
 title: Zaokrąglamy 2683 do setek
 steps:
-  - text: 'Zaokrąglamy do **setek**, więc patrzymy na cyfrę **na prawo od setek** — cyfrę dziesiątek. To **8**.'
-  - text: 'Cyfry 0, 1, 2, 3, 4 — zaokrąglamy **w dół**. Cyfry 5, 6, 7, 8, 9 — **w górę**. 8 to „w górę”.'
+  - text: 'Zaokrąglamy do **setek**, więc patrzymy na cyfrę **na prawo od setek** – cyfrę dziesiątek. To **8**.'
+  - text: 'Cyfry 0, 1, 2, 3, 4 – zaokrąglamy **w dół**. Cyfry 5, 6, 7, 8, 9 – **w górę**. 8 to „w górę”.'
   - text: 'Cyfra setek rośnie o 1: z 6 robi się 7. Wszystkie cyfry na prawo zamieniamy na zera.'
   - title: Wynik
     text: '**2683 ≈ 2700**'
@@ -129,7 +129,7 @@ text: 'Czasem zaokrąglenie „przeskakuje” przez kilka rzędów: 995 zaokrąg
 
 ## Zaokrąglanie w sklepie
 
-Zaokrąglanie pomaga **szacować** — szybko sprawdzić, ile mniej więcej coś wyniesie.
+Zaokrąglanie pomaga **szacować** – szybko sprawdzić, ile mniej więcej coś wyniesie.
 
 ```reveal
 title: Czy wystarczy pieniędzy?
@@ -148,7 +148,7 @@ questions:
       - text: '60'
         correct: true
       - text: '70'
-        feedback: Cyfra jedności to 4 — zaokrąglamy w dół.
+        feedback: Cyfra jedności to 4 – zaokrąglamy w dół.
       - text: '65'
         feedback: 65 to nie jest pełna dziesiątka.
       - text: '100'
@@ -157,7 +157,7 @@ questions:
       - text: '390'
         correct: true
       - text: '380'
-        feedback: 'Piątka na końcu — umowa: w górę.'
+        feedback: 'Piątka na końcu – umowa: w górę.'
       - text: '400'
         feedback: To zaokrąglenie do setek.
   - question: Liczba 7549 zaokrąglona do tysięcy to…
@@ -165,7 +165,7 @@ questions:
       - text: '8000'
         correct: true
       - text: '7000'
-        feedback: Patrzymy na cyfrę setek. To 5 — zaokrąglamy w górę.
+        feedback: Patrzymy na cyfrę setek. To 5 – zaokrąglamy w górę.
       - text: '7500'
         feedback: To zaokrąglenie do setek.
       - text: '7550'
@@ -179,22 +179,22 @@ questions:
       - text: '501'
         correct: true
       - text: '449'
-        feedback: Cyfra dziesiątek to 4 — w dół, do 400.
+        feedback: Cyfra dziesiątek to 4 – w dół, do 400.
       - text: '550'
-        feedback: 'Piątka w rzędzie dziesiątek — w górę, do 600.'
+        feedback: 'Piątka w rzędzie dziesiątek – w górę, do 600.'
     explanation: Do 500 zaokrąglamy wszystkie liczby od 450 do 549.
 ```
 
 ```reveal
-title: Zadanie — wyzwanie
+title: Zadanie – wyzwanie
 prompt: Zosia pomyślała o pewnej liczbie dwucyfrowej. Po zaokrągleniu do dziesiątek wyszło jej 70. Jakie to mogły być liczby? Ile ich jest?
-hint: Wyobraź sobie dolinkę 70 i dwie górki obok niej — przy 65 i przy 75. Które liczby stoczą się do 70?
-answer: 'Do 70 stoczą się liczby od 65 do 74: **65, 66, 67, 68, 69, 70, 71, 72, 73, 74** — razem 10 liczb. Liczba 75 leży na szczycie i według umowy toczy się w górę, do 80.'
+hint: Wyobraź sobie dolinkę 70 i dwie górki obok niej – przy 65 i przy 75. Które liczby stoczą się do 70?
+answer: 'Do 70 stoczą się liczby od 65 do 74: **65, 66, 67, 68, 69, 70, 71, 72, 73, 74** – razem 10 liczb. Liczba 75 leży na szczycie i według umowy toczy się w górę, do 80.'
 ```
 
 ## Podsumowanie
 
 - Zaokrąglić liczbę to zastąpić ją najbliższą liczbą „okrągłą”: pełną dziesiątką, setką albo tysiącem. Piszemy **≈**.
 - Patrzymy na cyfrę **na prawo** od rzędu, do którego zaokrąglamy: 0–4 → w dół, 5–9 → w górę.
-- Liczbę z piątką „w połowie” zaokrąglamy **w górę** — taka jest umowa.
+- Liczbę z piątką „w połowie” zaokrąglamy **w górę** – taka jest umowa.
 - Zaokrąglanie pomaga szacować wyniki, np. koszt zakupów.

@@ -3,10 +3,10 @@
  * Elementy (id → YAML `parts`): okular, tubus, rewolwer, obiektywy, stolik, zaciski, przeslona,
  * oswietlacz, sruba-makro, sruba-mikro, ramie, podstawa.
  * Stan (`state` / `controls`):
- *   swiatlo  (false) — oświetlacz świeci, widać drogę światła przez preparat do obiektywu,
- *   obiektyw (4)     — 4 | 10 | 40: rewolwer obraca się i ustawia wybrany obiektyw nad preparatem,
- *   ostrosc  (50)    — 0…100: śruby obracają się, a stolik podnosi się lub opuszcza,
- *   powiekszenie (true) — etykieta z obliczonym powiększeniem przy okularze.
+ *   swiatlo  (false) – oświetlacz świeci, widać drogę światła przez preparat do obiektywu,
+ *   obiektyw (4)     – 4 | 10 | 40: rewolwer obraca się i ustawia wybrany obiektyw nad preparatem,
+ *   ostrosc  (50)    – 0…100: śruby obracają się, a stolik podnosi się lub opuszcza,
+ *   powiekszenie (true) – etykieta z obliczonym powiększeniem przy okularze.
  */
 import { useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -267,7 +267,7 @@ function Microscope() {
 
       <Revolver />
 
-      {/* stolik, zaciski, kondensor z przesłoną — przesuwają się razem przy ustawianiu ostrości */}
+      {/* stolik, zaciski, kondensor z przesłoną – przesuwają się razem przy ustawianiu ostrości */}
       <group ref={stage}>
         <Part id="stolik" anchor={[-0.55, STAGE_Y + 0.02, ZA + 0.45]}>
           <mesh geometry={plate} position={[0, STAGE_Y, 0]}>

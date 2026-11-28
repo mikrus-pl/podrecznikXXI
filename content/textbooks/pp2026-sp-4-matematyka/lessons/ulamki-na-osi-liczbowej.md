@@ -14,14 +14,14 @@ keywords: [oś liczbowa, ułamek, odcinek jednostkowy]
 
 Na osi liczbowej każda liczba ma swój adres. Liczby naturalne $0, 1, 2, 3, \dots$ leżą w równych odstępach. Odcinek od $0$ do $1$ nazywamy **odcinkiem jednostkowym**.
 
-A co leży **pomiędzy** $0$ i $1$? Ułamki! Żeby je znaleźć, dzielimy odcinek jednostkowy na równe części — dokładnie tak, jak kroiliśmy pizzę.
+A co leży **pomiędzy** $0$ i $1$? Ułamki! Żeby je znaleźć, dzielimy odcinek jednostkowy na równe części – dokładnie tak, jak kroiliśmy pizzę.
 
 ```steps
 title: Od czekolady do osi
 steps:
   - icon: 🍫
     text: 'Nad odcinkiem od $0$ do $1$ kładziemy tabliczkę czekolady. Jest dokładnie tak długa jak odcinek jednostkowy.'
-  - text: 'Łamiemy ją na **4 równe** kawałki. Miejsca złamania przenosimy w dół, na oś — powstają kreski w równych odstępach.'
+  - text: 'Łamiemy ją na **4 równe** kawałki. Miejsca złamania przenosimy w dół, na oś – powstają kreski w równych odstępach.'
   - text: 'Każdy kawałek czekolady to $\frac{1}{4}$ tabliczki. Na osi to jeden **skok** o długości $\frac{1}{4}$.'
   - text: 'Od zera robimy **3** takie skoki i lądujemy w punkcie $\frac{3}{4}$.'
   - title: Wniosek
@@ -54,7 +54,7 @@ steps:
     focus: punkt
     state: { d: 4, n: 1 }
   - title: Trzy czwarte
-    text: 'Trzy skoki od zera — jesteśmy w punkcie $\frac{3}{4}$. Zielone kawałki czekolady pokazują to samo.'
+    text: 'Trzy skoki od zera – jesteśmy w punkcie $\frac{3}{4}$. Zielone kawałki czekolady pokazują to samo.'
     focus: punkt
     state: { d: 4, n: 3 }
   - title: Cztery czwarte
@@ -79,7 +79,7 @@ parts:
     text: 'Koniec odcinka jednostkowego. Ułamki z licznikiem równym mianownikowi leżą właśnie tutaj.'
   - id: dzialka
     name: Działka
-    text: 'Jedna równa część odcinka od 0 do 1. Gdy dzielimy na 4 części, działka ma długość $\frac{1}{4}$; gdy na 3 — $\frac{1}{3}$.'
+    text: 'Jedna równa część odcinka od 0 do 1. Gdy dzielimy na 4 części, działka ma długość $\frac{1}{4}$; gdy na 3 – $\frac{1}{3}$.'
   - id: punkt
     name: Ułamek na osi
     text: 'Punkt, do którego dochodzimy po tylu skokach, ile wynosi **licznik**.'
@@ -88,7 +88,7 @@ parts:
 ```callout
 kind: wskazowka
 title: Przepis na ułamek na osi
-text: "1. Podziel odcinek od 0 do 1 na tyle równych części, ile wskazuje **mianownik**.  \n2. Od zera odlicz tyle części, ile wskazuje **licznik**.  \n3. Gotowe — tu mieszka Twój ułamek."
+text: "1. Podziel odcinek od 0 do 1 na tyle równych części, ile wskazuje **mianownik**.  \n2. Od zera odlicz tyle części, ile wskazuje **licznik**.  \n3. Gotowe – tu mieszka Twój ułamek."
 ```
 
 ## Twoja kolej
@@ -96,7 +96,7 @@ text: "1. Podziel odcinek od 0 do 1 na tyle równych części, ile wskazuje **mi
 Oś poniżej ma odcinek jednostkowy podzielony na 4 równe części. Kliknij albo przeciągnij punkt.
 
 ```numberline
-title: Oś liczbowa — zadanie 1
+title: Oś liczbowa – zadanie 1
 task: 'Zaznacz na osi liczbę $\frac{3}{4}$.'
 min: 0
 max: 1
@@ -108,7 +108,7 @@ tolerance: 0.01
 Teraz trudniej: każda jednostka jest podzielona na 3 części, a oś sięga aż do 2.
 
 ```numberline
-title: Oś liczbowa — zadanie 2
+title: Oś liczbowa – zadanie 2
 task: Zaznacz na osi dwie trzecie.
 min: 0
 max: 2
@@ -122,7 +122,7 @@ tolerance: 0.01
 Co się stanie, gdy odliczymy więcej części, niż ma jedna jednostka? Przejdziemy za $1$! Na przykład $\frac{5}{4}$ to pięć ćwiartek: cztery ćwiartki tworzą całą jedność, a piąta leży już za jedynką.
 
 ```numberline
-title: Oś liczbowa — zadanie 3
+title: Oś liczbowa – zadanie 3
 task: 'Zaznacz na osi $\frac{5}{4}$.'
 min: 0
 max: 2
@@ -133,7 +133,7 @@ tolerance: 0.01
 
 ```callout
 kind: zapamietaj
-text: 'Gdy licznik jest równy mianownikowi, ułamek jest równy jedności: $\frac{4}{4} = \frac{6}{6} = \frac{10}{10} = 1$. Gdy licznik jest większy od mianownika — ułamek jest większy od 1.'
+text: 'Gdy licznik jest równy mianownikowi, ułamek jest równy jedności: $\frac{4}{4} = \frac{6}{6} = \frac{10}{10} = 1$. Gdy licznik jest większy od mianownika – ułamek jest większy od 1.'
 ```
 
 ## Sprawdź się
@@ -146,7 +146,7 @@ questions:
       - text: '$\frac{4}{6}$'
         correct: true
       - text: '$\frac{6}{4}$'
-        feedback: Mianownik to liczba części w odcinku jednostkowym — tu 6.
+        feedback: Mianownik to liczba części w odcinku jednostkowym – tu 6.
       - text: '$\frac{1}{4}$'
       - text: '$\frac{4}{10}$'
   - question: Który ułamek leży na osi dokładnie w tym samym miejscu co 1?

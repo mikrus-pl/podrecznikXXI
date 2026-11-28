@@ -1,11 +1,11 @@
 # Sceny interaktywne (widżet `scene`)
 
-Scena to komponent React, który rysuje model — w **three.js** (przez React Three Fiber + drei) albo w **SVG**.
+Scena to komponent React, który rysuje model – w **three.js** (przez React Three Fiber + drei) albo w **SVG**.
 Lekcja osadza ją widżetem `scene` (opis YAML: `docs/CONTENT_GUIDE.md` §5). Żywe przykłady: portal → `/pracownia`.
 
 ```
 apps/web/src/scenes/
-  kit/                         ← wspólny zestaw (nie zmieniaj bez uzgodnienia — używają go wszystkie przedmioty)
+  kit/                         ← wspólny zestaw (nie zmieniaj bez uzgodnienia – używają go wszystkie przedmioty)
   biologia/pantofelek.scene.tsx    ← wzorzec 3D: organizm z klikalną budową i animowanymi procesami
   matematyka/budowa-ulamka.scene.tsx ← wzorzec 2D (SVG)
   <przedmiot>/<nazwa>.scene.tsx    ← Twoje sceny; w lekcji: model: <przedmiot>/<nazwa>
@@ -13,7 +13,7 @@ apps/web/src/scenes/
 
 - Plik **`*.scene.tsx`** z **domyślnym eksportem** komponentu = scena. Rejestracja jest automatyczna (`registry.ts`).
 - Pliki pomocnicze (wspólne kształty dla kilku scen przedmiotu) nazywaj bez `.scene`, np. `biologia/cell-parts.tsx`.
-- Identyfikatory: `kebab-case`, bez polskich znaków. Każdy przedmiot ma swój katalog — pracuj tylko w swoim.
+- Identyfikatory: `kebab-case`, bez polskich znaków. Każdy przedmiot ma swój katalog – pracuj tylko w swoim.
 - **Treść jest w YAML-u lekcji, nie w kodzie.** Scena zna tylko `id` elementów; nazwy, opisy i kroki pisze autor lekcji.
 
 ## Szablon sceny 3D
@@ -67,42 +67,42 @@ export default function MojaScena() {
 | `<Part id anchor shell layer>` | element do klikania. `anchor` = miejsce numerowanego znacznika i cel kamery. `shell` = skorupa (błona, ściana) wybierana tylko, gdy pod kursorem nie ma nic innego; `layer` = priorytet (domyślnie 10, shell 0). |
 | `<PartMaterial color glow baseGlow opacity glass …>` | materiał, który świeci po wybraniu, przygasa, gdy wybrano inny. `glass` = półprzezroczysta, opalizująca powłoka. Przyjmuje wszystkie propsy `meshPhysicalMaterial`. |
 | `useScene()` | stan: `active`, `hovered`, `focus`, `step`, `state`, `motion`… |
-| `useSceneValue(key, domyślna)` | wartość z `params`/`state` kroku/`controls` — tak scena reaguje na przewodnik i suwaki. |
-| `useScene().setValue(key, v)` | scena sama zmienia wartość (np. klocki policzyły się same, uczeń kliknął koralik) — suwak o tym `id` przesunie się razem z modelem. |
+| `useSceneValue(key, domyślna)` | wartość z `params`/`state` kroku/`controls` – tak scena reaguje na przewodnik i suwaki. |
+| `useScene().setValue(key, v)` | scena sama zmienia wartość (np. klocki policzyły się same, uczeń kliknął koralik) – suwak o tym `id` przesunie się razem z modelem. |
 | `useFitScale(width, distance, { height })`, `<Fit width distance>` | zmniejsza szeroki model, gdy płótno jest wąskie (panel obok, telefon). |
-| `portraitDolly(aspect)`, `FRAME_ASPECT` | ile razy dalej staje kamera na wąskim płótnie — `SceneCanvas` robi to sam, `useFitScale` to uwzględnia. |
+| `portraitDolly(aspect)`, `FRAME_ASPECT` | ile razy dalej staje kamera na wąskim płótnie – `SceneCanvas` robi to sam, `useFitScale` to uwzględnia. |
 | `useSceneClock(speed)` | zegar animacji (ref, sekundy). Wywołaj przed własnym `useFrame`. |
 | `damp(x, cel, dt, λ)`, `smooth(t)` | płynne przejścia. |
 | `blobGeometry(deform)` / `useBlob` | bryły organiczne z deformowanej kuli (komórki, narządy, organelle). |
-| `sampleSurface(geo, n, seed)` | punkty na powierzchni (rzęski, kosmki, receptory) — rysuj je `instancedMesh`. |
+| `sampleSurface(geo, n, seed)` | punkty na powierzchni (rzęski, kosmki, receptory) – rysuj je `instancedMesh`. |
 | `seeded(seed)` | powtarzalne „losowanie” układu. |
 | `alignY(dir)` | kwaternion ustawiający walec/stożek wzdłuż wektora. |
 | `<Arrow from to color width head>` | strzałka 3D: siła, prędkość, kierunek przepływu, promień światła. |
 | `<SvgStage viewBox>`, `<SvgPart id anchor>` | to samo dla rysunków 2D (SVG). |
 
-Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) — wystarczy `anchor` w `<Part>`.
-**Telefon:** kadr (`camera`, `target`, `distance` w krokach) ustawiaj na komputerze — płótno obok panelu kroków ma
+Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) – wystarczy `anchor` w `<Part>`.
+**Telefon:** kadr (`camera`, `target`, `distance` w krokach) ustawiaj na komputerze – płótno obok panelu kroków ma
 proporcje ok. 1,1 : 1. Na węższym płótnie `SceneCanvas` sam odsuwa kamerę tak, żeby w poziomie mieściło się tyle samo
 modelu, a wysokość płótna jest ograniczona do jego szerokości. Sprawdź scenę w podglądzie telefonu (375 px).
 Krok przewodnika może ustawić własną odległość kamery od elementu: `distance` w YAML-u kroku.
 
 Z `@react-three/drei` można używać m.in. `Html`, `Line`, `QuadraticBezierLine`, `RoundedBox`, `Float`, `Instances`.
-**Nie używaj** `Text`/`Text3D` (pobierają fonty z internetu) ani presetów `Environment` (pobierają pliki HDR) —
+**Nie używaj** `Text`/`Text3D` (pobierają fonty z internetu) ani presetów `Environment` (pobierają pliki HDR) –
 podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrznych modeli i tekstur z internetu
-(licencje!) — wszystko budujemy z prymitywów i geometrii proceduralnej; tekstury rysuj w `CanvasTexture`.
+(licencje!) – wszystko budujemy z prymitywów i geometrii proceduralnej; tekstury rysuj w `CanvasTexture`.
 
 ## Zasady
 
 - **Jedna scena = jedna idea.** Lepiej trzy proste sceny niż jedna, która pokazuje wszystko.
 - **Proces = `state`.** Animacje procesu (bicie serca, przepływ prądu, spadanie ciała) włączaj wartością z kroku
   przewodnika (`useSceneValue`), żeby autor lekcji mógł opowiadać proces krok po kroku.
-- **Styl:** ciemne tło (daje widżet), neonowe kolory portalu — `#c6ff3d` lime, `#38e8ff` cyan, `#8b6cff` violet,
-  `#ff4f8b` pink, `#ffcc33` sun, `#2ee59d` mint — oraz kolor przedmiotu. Powłoki i naczynia `glass`, struktury
+- **Styl:** ciemne tło (daje widżet), neonowe kolory portalu – `#c6ff3d` lime, `#38e8ff` cyan, `#8b6cff` violet,
+  `#ff4f8b` pink, `#ffcc33` sun, `#2ee59d` mint – oraz kolor przedmiotu. Powłoki i naczynia `glass`, struktury
   wewnętrzne pełne i nasycone. Kształty miękkie, zaokrąglone, z dużą liczbą segmentów.
 - **Wydajność:** do ~100 tys. trójkątów, rzeczy powtarzalne przez `instancedMesh`, zero `new` w `useFrame`
   (obiekty pomocnicze twórz w `useMemo`), dekoracje (`points`, cząstki) z `raycast={() => null}`.
-- **Ruch:** licz czas z `useSceneClock()` — wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
-- **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów — zgodne z wiedzą.
+- **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
+- **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów – zgodne z wiedzą.
   Umowność warto nazwać w lekcji („model nie zachowuje proporcji”).
 - **Wspólny język w obrębie przedmiotu.** Gdy kilka scen pokazuje to samo pojęcie, te same rzeczy muszą wyglądać
   tak samo. Fizyka: `fizyka/em.tsx` (ładunek dodatni różowy, ujemny niebieski, pole elektryczne żółte, magnetyczne

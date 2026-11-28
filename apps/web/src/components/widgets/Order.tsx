@@ -4,7 +4,7 @@ import { MiniMarkdown } from "../MiniMarkdown";
 export interface OrderSpec {
   title?: string;
   task?: string;
-  /** elementy w POPRAWNEJ kolejności — widżet sam je pomiesza */
+  /** elementy w POPRAWNEJ kolejności – widżet sam je pomiesza */
   items: string[];
 }
 
@@ -13,7 +13,7 @@ export function Order({ spec }: { spec: OrderSpec }) {
   const items = spec.items ?? [];
   const initial = useMemo(() => {
     const idx = items.map((_, i) => i);
-    // deterministyczne mieszanie: odwrócenie par — nigdy nie zostawia poprawnej kolejności (dla n ≥ 2)
+    // deterministyczne mieszanie: odwrócenie par – nigdy nie zostawia poprawnej kolejności (dla n ≥ 2)
     for (let i = 0; i + 1 < idx.length; i += 2) [idx[i], idx[i + 1]] = [idx[i + 1]!, idx[i]!];
     if (idx.length % 2 === 1 && idx.length > 2) [idx[0], idx[idx.length - 1]] = [idx[idx.length - 1]!, idx[0]!];
     return idx;
@@ -48,7 +48,7 @@ export function Order({ spec }: { spec: OrderSpec }) {
           <li key={v} className={`order-item${checked ? (v === pos ? " ok" : " bad") : ""}`}>
             <span className="order-n mono">{pos + 1}</span>
             <span className="grow">
-              <MiniMarkdown text={items[v]!} inline />
+              <MiniMarkdown text={items[v]!} inline glossary={false} />
             </span>
             <button className="btn btn-sm btn-ghost" onClick={() => move(pos, -1)} disabled={pos === 0} aria-label="Przesuń w górę">
               ↑
@@ -79,7 +79,7 @@ export function Order({ spec }: { spec: OrderSpec }) {
             ↺ Od nowa
           </button>
         )}
-        {checked && <strong className={correct ? "ok-text" : "warn-text"}>{correct ? "✓ Idealnie!" : "Jeszcze nie — popraw czerwone pozycje."}</strong>}
+        {checked && <strong className={correct ? "ok-text" : "warn-text"}>{correct ? "✓ Idealnie!" : "Jeszcze nie – popraw czerwone pozycje."}</strong>}
       </div>
     </div>
   );

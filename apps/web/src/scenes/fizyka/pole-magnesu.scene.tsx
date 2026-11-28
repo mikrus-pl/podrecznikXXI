@@ -2,16 +2,16 @@
  * Magnes i kompasy: igła kompasu jest próbnikiem pola magnetycznego, a linie pola łączą kierunki igieł.
  * Elementy (id → YAML `parts`): magnes, biegun-n, biegun-s, kompas, igly, linie.
  * Wartości z `controls`/`state`:
- *   magnes   — czy magnes leży na stole (domyślnie true)
- *   obrot    — obrót magnesu w stopniach, przeciwnie do ruchu wskazówek zegara, patrząc z góry (domyślnie 0)
- *   rozciety — "caly" | "przeciety": dwa krótsze magnesy, każdy z własnym N i S (domyślnie caly)
- *   linie    — linie pola (domyślnie false)
- *   opilki   — opiłki żelaza rozsypane na stole (domyślnie false)
- *   igly     — siatka małych kompasów (klucz z kroku przewodnika; domyślnie true)
+ *   magnes   – czy magnes leży na stole (domyślnie true)
+ *   obrot    – obrót magnesu w stopniach, przeciwnie do ruchu wskazówek zegara, patrząc z góry (domyślnie 0)
+ *   rozciety – "caly" | "przeciety": dwa krótsze magnesy, każdy z własnym N i S (domyślnie caly)
+ *   linie    – linie pola (domyślnie false)
+ *   opilki   – opiłki żelaza rozsypane na stole (domyślnie false)
+ *   igly     – siatka małych kompasów (klucz z kroku przewodnika; domyślnie true)
  *
  * Fizyka: pole na zewnątrz magnesu z modelu dwóch biegunów, B = Σ ±(r − rᵢ)/(|r − rᵢ|² + ε²)^1,5 (ε wygładza pole
  * tuż przy biegunie), plus słabe, stałe pole Ziemi skierowane na północ (−z). Igły ustawiają się wzdłuż SUMY pól
- * i dochodzą do kierunku tłumionymi drganiami — tym szybszymi, im silniejsze pole. Linie pola są śledzone w tym
+ * i dochodzą do kierunku tłumionymi drganiami – tym szybszymi, im silniejsze pole. Linie pola są śledzone w tym
  * samym polu, więc zawsze zgadzają się z igłami. Kolory celowo inne niż ładunków: N fioletowy, S szary.
  * Uproszczenia: model płaski (przekrój na wysokości igieł), pole Ziemi przesadzone względem silnego magnesu,
  * opiłki pokazują pole samego magnesu (prawdziwe opiłki nie reagują na słabe pole Ziemi).
@@ -37,8 +37,8 @@ const GAP = 0.5; // odstęp połówek po przecięciu
 const NEEDLE_Y = 0.2;
 const NEEDLE_L = 0.25; // połowa długości małej igły
 const S_GREY = "#d3d6ea"; // biegun S magnesu
-const NEEDLE_N = "#8a6dff"; // północny koniec igły — nasycony, żeby było go widać z daleka
-const NEEDLE_S = "#5d6078"; // południowy koniec igły — ciemny
+const NEEDLE_N = "#8a6dff"; // północny koniec igły – nasycony, żeby było go widać z daleka
+const NEEDLE_S = "#5d6078"; // południowy koniec igły – ciemny
 
 const LINES = 40;
 const PTS = 170;
@@ -70,7 +70,7 @@ interface Sim {
   lines: number;
   filings: number;
   needles: number;
-  /** numer układu — linie i opiłki przeliczamy tylko, gdy się zmienił */
+  /** numer układu – linie i opiłki przeliczamy tylko, gdy się zmienił */
   ver: number;
 }
 
@@ -375,7 +375,7 @@ function Model() {
     if (before !== s.phi + 10 * s.cut + 100 * s.pres) s.ver++;
     s.lines = go(s.lines, showLines && hasMagnet ? 1 : 0, 7);
     s.filings = go(s.filings, showFilings ? 1 : 0, 7);
-    // opiłki same rysują pole — małe kompasy ustępują im miejsca
+    // opiłki same rysują pole – małe kompasy ustępują im miejsca
     s.needles = go(s.needles, showNeedles && !showFilings ? 1 : 0, 8);
     setPoles();
 
@@ -384,7 +384,7 @@ function Model() {
       const g = magnetGroup.current;
       g.visible = s.pres > 0.02;
       g.rotation.y = s.phi;
-      // schowany magnes wynosimy daleko poza kadr — razem ze znacznikami biegunów
+      // schowany magnes wynosimy daleko poza kadr – razem ze znacznikami biegunów
       g.position.y = s.pres > 0.02 ? MH / 2 + 0.01 + (1 - s.pres) * 2.6 : 400;
       g.scale.setScalar(Math.max(0.001, Math.min(1, s.pres * 1.6)));
     }
@@ -434,7 +434,7 @@ function Model() {
     }
     m.first = false;
 
-    // linie pola — tylko po zmianie układu
+    // linie pola – tylko po zmianie układu
     seg.object.visible = s.lines > 0.01;
     if (seg.object.visible) {
       seg.object.material.opacity = 0.62 * s.lines;
@@ -583,7 +583,7 @@ function Model() {
               </mesh>
             </group>
           </Look>
-          {/* niewidoczny uchwyt do przeciągania — większy od kompasu, wygodny dla palca */}
+          {/* niewidoczny uchwyt do przeciągania – większy od kompasu, wygodny dla palca */}
           <mesh position={[0, 0.14, 0]} {...drag}>
             <cylinderGeometry args={[0.58, 0.58, 0.3, 24]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />

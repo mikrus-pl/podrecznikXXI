@@ -29,7 +29,7 @@ export interface SceneSpec {
   markers?: boolean;
   /** od czego zacząć, gdy są i kroki, i elementy */
   start?: "steps" | "explore";
-  /** suwaki, przełączniki i wybory — ich wartości trafiają do stanu sceny (`useSceneValue(id)`) */
+  /** suwaki, przełączniki i wybory – ich wartości trafiają do stanu sceny (`useSceneValue(id)`) */
   controls?: SceneControl[];
 }
 
@@ -174,7 +174,7 @@ export function Scene({ spec }: { spec: SceneSpec }) {
 
   useEffect(() => markVisited(focus), [focus]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 }) — ale tylko w chwili wejścia w krok.
+  // Krok przewodnika może ustawić suwaki (np. state: { temperatura: 80 }) – ale tylko w chwili wejścia w krok.
   // Zależność od treści stanu, a nie od obiektu kroku: opis sceny bywa parsowany na nowo przy każdym renderze
   // (np. podczas przewijania strony) i wtedy to, co uczeń sam przestawił, wracałoby do ustawień kroku.
   const stepStateKey = stepInfo?.state ? JSON.stringify(stepInfo.state) : "";

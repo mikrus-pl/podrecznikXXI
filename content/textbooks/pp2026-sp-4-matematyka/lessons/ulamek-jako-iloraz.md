@@ -19,7 +19,7 @@ title: Sprawiedliwy podział
 steps:
   - icon: 🍕
     text: 'Są **3** pizze i **4** osoby. Po całej pizzy dla każdego nie wystarczy.'
-  - text: 'Kroimy **każdą** pizzę na **4 równe** kawałki — tyle, ile jest osób.'
+  - text: 'Kroimy **każdą** pizzę na **4 równe** kawałki – tyle, ile jest osób.'
   - text: 'Z każdej pizzy każda osoba dostaje **1** kawałek, czyli $\frac{1}{4}$ pizzy.'
   - text: 'Pizze są trzy, więc każda osoba dostaje **3** takie kawałki: $\frac{3}{4}$ pizzy.'
   - title: Wniosek
@@ -53,15 +53,15 @@ steps:
     text: '2 pizze dla 5 osób: każdą pizzę kroimy na 5 kawałków, każdy dostaje 2 takie kawałki. $2 : 5 = \frac{2}{5}$.'
     state: { pizze: 2, osoby: 5, rozdaj: true }
   - title: Więcej niż cała
-    text: '5 pizz dla 2 osób: każdy dostaje 5 połówek — więcej niż całą pizzę! $5 : 2 = \frac{5}{2}$.'
+    text: '5 pizz dla 2 osób: każdy dostaje 5 połówek – więcej niż całą pizzę! $5 : 2 = \frac{5}{2}$.'
     state: { pizze: 5, osoby: 2, rozdaj: true }
 parts:
   - id: pizze
-    name: Pizze — dzielna
-    text: 'Liczba pizz to **dzielna**. W ułamku trafia **nad kreskę** — do licznika.'
+    name: Pizze – dzielna
+    text: 'Liczba pizz to **dzielna**. W ułamku trafia **nad kreskę** – do licznika.'
   - id: talerze
-    name: Talerze — dzielnik
-    text: 'Liczba osób to **dzielnik**. Na tyle kawałków kroimy każdą pizzę — w ułamku to **mianownik**.'
+    name: Talerze – dzielnik
+    text: 'Liczba osób to **dzielnik**. Na tyle kawałków kroimy każdą pizzę – w ułamku to **mianownik**.'
   - id: porcja
     name: Porcja jednej osoby
     text: 'Wynik dzielenia: tyle pizzy dostaje każda osoba. Przy 3 pizzach i 4 osobach to $\frac{3}{4}$.'
@@ -69,7 +69,7 @@ parts:
 
 ## Liczymy
 
-Zapiszmy to, co widać na talerzach. Z każdej pizzy każda osoba dostaje $\frac{1}{4}$. Z trzech pizz — trzy takie kawałki:
+Zapiszmy to, co widać na talerzach. Z każdej pizzy każda osoba dostaje $\frac{1}{4}$. Z trzech pizz – trzy takie kawałki:
 
 $$
 \frac{1}{4} + \frac{1}{4} + \frac{1}{4} = \frac{3}{4}
@@ -89,17 +89,17 @@ text: 'Iloraz dwóch liczb naturalnych możemy zapisać jako ułamek: $a : b = \
 
 ```callout
 kind: uwaga
-text: Nie dzielimy przez zero — dlatego **mianownik nigdy nie może być zerem**.
+text: Nie dzielimy przez zero – dlatego **mianownik nigdy nie może być zerem**.
 ```
 
 ## Przykłady
 
 | dzielenie | ułamek | komentarz |
 |---|---|---|
-| $1 : 2$ | $\frac{1}{2}$ | jedna pizza dla dwóch osób — po połowie |
+| $1 : 2$ | $\frac{1}{2}$ | jedna pizza dla dwóch osób – po połowie |
 | $5 : 8$ | $\frac{5}{8}$ | pięć czekolad dla ośmiu osób |
-| $7 : 7$ | $\frac{7}{7} = 1$ | siedem jabłek dla siedmiu osób — każdy dostaje całe jabłko |
-| $8 : 4$ | $\frac{8}{4} = 2$ | osiem bułek dla czterech osób — każdy dostaje dwie |
+| $7 : 7$ | $\frac{7}{7} = 1$ | siedem jabłek dla siedmiu osób – każdy dostaje całe jabłko |
+| $8 : 4$ | $\frac{8}{4} = 2$ | osiem bułek dla czterech osób – każdy dostaje dwie |
 
 ## Sprawdź się
 
@@ -111,7 +111,7 @@ questions:
       - text: '$\frac{2}{5}$ tabliczki'
         correct: true
       - text: '$\frac{5}{2}$ tabliczki'
-        feedback: Wtedy każda osoba dostałaby więcej niż dwie tabliczki — a są tylko dwie!
+        feedback: Wtedy każda osoba dostałaby więcej niż dwie tabliczki – a są tylko dwie!
       - text: '$\frac{1}{5}$ tabliczki'
         feedback: Tyle przypada na osobę z jednej tabliczki, a tabliczki są dwie.
       - text: '$\frac{3}{5}$ tabliczki'
@@ -120,10 +120,10 @@ questions:
       - text: '$\frac{9}{3}$'
         correct: true
       - text: '$\frac{3}{9}$'
-        feedback: Odwrotnie — dzielna idzie do licznika.
+        feedback: Odwrotnie – dzielna idzie do licznika.
       - text: '$\frac{1}{3}$'
       - text: '$\frac{9}{12}$'
-    explanation: '$9 : 3 = \frac{9}{3} = 3$ — ten ułamek jest równy liczbie naturalnej 3.'
+    explanation: '$9 : 3 = \frac{9}{3} = 3$ – ten ułamek jest równy liczbie naturalnej 3.'
 ```
 
 ```reveal
@@ -133,7 +133,7 @@ answer: '$4 : 9 = \frac{4}{9}$, $\;11 : 3 = \frac{11}{3}$, $\;10 : 10 = \frac{10
 ```
 
 ```reveal
-title: Zadanie 2 — wyzwanie
+title: Zadanie 2 – wyzwanie
 prompt: Pięć metrów wstążki trzeba pociąć na 6 równych kawałków. Jak długi będzie każdy kawałek? Czy będzie dłuższy, czy krótszy niż metr?
 hint: 'Zapisz dzielenie $5 : 6$ w postaci ułamka.'
 answer: 'Każdy kawałek będzie miał $\frac{5}{6}$ metra. To mniej niż metr, bo licznik jest mniejszy od mianownika.'

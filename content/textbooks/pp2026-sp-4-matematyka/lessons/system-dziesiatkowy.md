@@ -22,7 +22,7 @@ steps:
   - icon: 🛍️
     text: 'Pełna torebka to **dziesiątka**. Zamiast dziesięciu cukierków mamy jedną torebkę.'
   - icon: 📦
-    text: 'Gdy uzbiera się **10 torebek**, wkładamy je do pudełka. W pudełku jest 10 razy po 10, czyli **100** cukierków — **setka**.'
+    text: 'Gdy uzbiera się **10 torebek**, wkładamy je do pudełka. W pudełku jest 10 razy po 10, czyli **100** cukierków – **setka**.'
   - text: 'Na stole zostały 2 pudełka, 4 torebki i 7 luźnych cukierków. Teraz liczenie jest łatwe: to **247** cukierków.'
   - title: Wniosek
     text: 'Dziesięć mniejszych sztuk pakujemy w jedną większą paczkę. Na tym pomyśle opiera się nasz sposób zapisywania liczb.'
@@ -33,7 +33,7 @@ done: Rozumiem!
 
 Do zapisywania liczb używamy tylko dziesięciu znaków. To **cyfry**: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
 
-Z cyfr składamy **liczby** — tak jak z liter składamy słowa. Liczba 7 ma jedną cyfrę, liczba 247 ma trzy cyfry, a liczba 2026 — cztery.
+Z cyfr składamy **liczby** – tak jak z liter składamy słowa. Liczba 7 ma jedną cyfrę, liczba 247 ma trzy cyfry, a liczba 2026 – cztery.
 
 ```callout
 kind: definicja
@@ -59,7 +59,7 @@ controls:
   - { id: rozklad, label: Rozkład na sumę, type: toggle }
 steps:
   - title: Kostka
-    text: 'Ta mała żółta kostka oznacza **1** — jedną **jedność**. Kostki układamy w prawej kolumnie.'
+    text: 'Ta mała żółta kostka oznacza **1** – jedną **jedność**. Kostki układamy w prawej kolumnie.'
     focus: jednosci
     state: { tysiace: 0, setki: 0, dziesiatki: 0, jednosci: 1, licz: false }
   - title: Dokładamy kostki
@@ -67,39 +67,39 @@ steps:
     camera: [3.1, 3.2, 5.4]
     target: [2.6, 0.5, 0]
     state: { tysiace: 0, setki: 0, dziesiatki: 0, jednosci: 7, licz: true }
-  - title: Słupek — dziesiątka
+  - title: Słupek – dziesiątka
     text: 'Dziesięć kostek ustawiło się jedna na drugiej i połączyło w **słupek**. Słupek to **dziesiątka**: 10 jedności = 1 dziesiątka.'
     focus: dziesiatki
     state: { tysiace: 0, setki: 0, dziesiatki: 1, jednosci: 0, licz: false }
   - title: Dziewięćdziesiąt dziewięć i jeszcze jeden
     text: 'Mamy 9 słupków i 9 kostek, czyli 99. Dokładamy jedną kostkę. Najpierw powstanie dziesiąty słupek, a potem…'
     state: { tysiace: 0, setki: 0, dziesiatki: 9, jednosci: 9, licz: true }
-  - title: Płytka — setka
+  - title: Płytka – setka
     text: 'Dziesięć słupków połączyło się w **płytkę**. Płytka to **setka**: 10 dziesiątek = 1 setka. W płytce jest 100 kostek.'
     focus: setki
     state: { tysiace: 0, setki: 1, dziesiatki: 0, jednosci: 0, licz: false }
   - title: Wielka wymiana
     text: '999 to 9 płytek, 9 słupków i 9 kostek. Co się stanie, gdy dołożymy jeszcze jedną kostkę? Patrz do samego końca!'
     state: { tysiace: 0, setki: 9, dziesiatki: 9, jednosci: 9, licz: true }
-  - title: Sześcian — tysiąc
+  - title: Sześcian – tysiąc
     text: 'Dziesięć płytek ułożyło się w **sześcian**. To **tysiąc**: 10 setek = 1 tysiąc. W sześcianie jest aż 1000 małych kostek.'
     focus: tysiace
     state: { tysiace: 1, setki: 0, dziesiatki: 0, jednosci: 0, licz: false }
   - title: Kolumny to cyfry
-    text: 'Klocki leżą w kolumnach: tysiące, setki, dziesiątki, jedności. Liczby klocków w kolumnach to kolejne **cyfry** liczby. Tu: 1 tysiąc, 2 setki, 3 dziesiątki i 5 jedności — liczba **1235**.'
+    text: 'Klocki leżą w kolumnach: tysiące, setki, dziesiątki, jedności. Liczby klocków w kolumnach to kolejne **cyfry** liczby. Tu: 1 tysiąc, 2 setki, 3 dziesiątki i 5 jedności – liczba **1235**.'
     state: { tysiace: 1, setki: 2, dziesiatki: 3, jednosci: 5, licz: false, rozklad: true }
 parts:
   - id: jednosci
-    name: Kostka — jedność
-    text: 'Najmniejszy klocek. Oznacza **1**. Kostki stoją w kolumnie **jedności** — ich liczba to ostatnia cyfra liczby.'
+    name: Kostka – jedność
+    text: 'Najmniejszy klocek. Oznacza **1**. Kostki stoją w kolumnie **jedności** – ich liczba to ostatnia cyfra liczby.'
   - id: dziesiatki
-    name: Słupek — dziesiątka
+    name: Słupek – dziesiątka
     text: 'Słupek to **10 kostek** sklejonych w jeden klocek. Liczba słupków to cyfra **dziesiątek**.'
   - id: setki
-    name: Płytka — setka
+    name: Płytka – setka
     text: 'Płytka to **10 słupków**, czyli **100 kostek**. Liczba płytek to cyfra **setek**.'
   - id: tysiace
-    name: Sześcian — tysiąc
+    name: Sześcian – tysiąc
     text: 'Sześcian to **10 płytek**, czyli **1000 kostek**. Liczba sześcianów to cyfra **tysięcy**.'
 ```
 
@@ -114,18 +114,18 @@ text: '10 jedności = 1 dziesiątka · 10 dziesiątek = 1 setka · 10 setek = 1 
 ```steps
 title: Trzy trójki
 steps:
-  - text: 'Spójrz na liczbę **333**. Wszystkie jej cyfry są takie same — to trójki.'
+  - text: 'Spójrz na liczbę **333**. Wszystkie jej cyfry są takie same – to trójki.'
   - text: 'Ostatnia trójka stoi na miejscu **jedności**. Oznacza 3 kostki, czyli **3**.'
   - text: 'Środkowa trójka stoi na miejscu **dziesiątek**. Oznacza 3 słupki, czyli **30**.'
   - text: 'Pierwsza trójka stoi na miejscu **setek**. Oznacza 3 płytki, czyli **300**.'
   - title: Wniosek
-    text: '333 = 300 + 30 + 3. Ta sama cyfra jest warta tym więcej, im bardziej na lewo stoi. Jedno miejsce w lewo — **10 razy** więcej.'
+    text: '333 = 300 + 30 + 3. Ta sama cyfra jest warta tym więcej, im bardziej na lewo stoi. Jedno miejsce w lewo – **10 razy** więcej.'
 ```
 
 ```callout
 kind: definicja
 title: System dziesiątkowy
-text: 'Nasz sposób zapisywania liczb to **system dziesiątkowy**: 10 jednostek jednego rzędu tworzy 1 jednostkę następnego rzędu. Jest to też system **pozycyjny** — wartość cyfry zależy od miejsca (pozycji), na którym stoi.'
+text: 'Nasz sposób zapisywania liczb to **system dziesiątkowy**: 10 jednostek jednego rzędu tworzy 1 jednostkę następnego rzędu. Jest to też system **pozycyjny** – wartość cyfry zależy od miejsca (pozycji), na którym stoi.'
 ```
 
 Miejsca cyfr nazywamy **rzędami**. Tak wygląda liczba 2305 rozpisana na rzędy:
@@ -141,7 +141,7 @@ Czyli $2305 = 2000 + 300 + 5$. Taki zapis to **rozkład liczby na sumę**. Włą
 
 W liczbie 2305 nie ma żadnych dziesiątek. Kolumna dziesiątek jest pusta, więc piszemy w niej **0**.
 
-Bez zera pomylilibyśmy liczby: 305 i 35 to zupełnie co innego. W 305 są 3 setki, a w 35 — tylko 3 dziesiątki.
+Bez zera pomylilibyśmy liczby: 305 i 35 to zupełnie co innego. W 305 są 3 setki, a w 35 – tylko 3 dziesiątki.
 
 ```callout
 kind: uwaga
@@ -167,10 +167,10 @@ answer: 'Ola zbuduje **7 słupków** (to 70 kostek) i zostaną jej **4 kostki**.
 ```
 
 ```reveal
-title: Zadanie 2 — wyzwanie
+title: Zadanie 2 – wyzwanie
 prompt: Z cyfr 4, 0 i 7 (każdej użyj raz) ułóż największą i najmniejszą liczbę trzycyfrową.
 hint: Największa cyfra powinna stać w rzędzie, który jest wart najwięcej. A czy liczba może zaczynać się od zera?
-answer: 'Największa to **740** — siódemka na miejscu setek. Najmniejsza to **407**. Zapis 047 to tak naprawdę 47, czyli liczba dwucyfrowa — liczby trzycyfrowej nie zaczynamy od zera.'
+answer: 'Największa to **740** – siódemka na miejscu setek. Najmniejsza to **407**. Zapis 047 to tak naprawdę 47, czyli liczba dwucyfrowa – liczby trzycyfrowej nie zaczynamy od zera.'
 ```
 
 ## Sprawdź się
@@ -185,7 +185,7 @@ questions:
       - text: '2'
         feedback: Liczymy wszystkie znaki w zapisie, także zero i powtórzoną dwójkę.
       - text: '3'
-        feedback: Cyfry mogą się powtarzać — dwójka występuje dwa razy.
+        feedback: Cyfry mogą się powtarzać – dwójka występuje dwa razy.
       - text: '2026'
         feedback: To sama liczba, a pytamy o liczbę jej cyfr.
   - question: Ile jest warta cyfra 8 w liczbie 5837?
@@ -223,9 +223,9 @@ questions:
       - text: '1250'
         correct: true
       - text: '5020'
-        feedback: Tu piątka stoi w rzędzie tysięcy — jest warta 5000.
+        feedback: Tu piątka stoi w rzędzie tysięcy – jest warta 5000.
       - text: '125'
-        feedback: Tu piątka stoi w rzędzie jedności — jest warta 5.
+        feedback: Tu piątka stoi w rzędzie jedności – jest warta 5.
     explanation: Cyfra jest warta 50, gdy stoi w rzędzie dziesiątek, czyli na drugim miejscu od prawej.
 ```
 
@@ -233,5 +233,5 @@ questions:
 
 - Liczby zapisujemy za pomocą dziesięciu cyfr: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9.
 - 10 jedności = 1 dziesiątka, 10 dziesiątek = 1 setka, 10 setek = 1 tysiąc.
-- Wartość cyfry zależy od jej miejsca w zapisie. Jedno miejsce w lewo to 10 razy więcej — to **system dziesiątkowy pozycyjny**.
+- Wartość cyfry zależy od jej miejsca w zapisie. Jedno miejsce w lewo to 10 razy więcej – to **system dziesiątkowy pozycyjny**.
 - Zero pilnuje miejsca rzędu, w którym nic nie ma: 305 to nie 35.

@@ -11,19 +11,19 @@ goals:
 keywords: [widmo fal elektromagnetycznych, fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie, promieniowanie gamma, barwa, częstotliwość]
 ---
 
-## Pilot, który świeci na niewidzialnie
+## Niewidzialny błysk z pilota
 
-Weź pilota od telewizora. Skieruj go w oczy i naciśnij dowolny przycisk. Nic nie widać.
+Weź pilota od telewizora. Skieruj go w swoją stronę i naciśnij dowolny przycisk. Nic nie widać.
 
 Teraz włącz w telefonie aparat (najlepiej przedni, ten do selfie), skieruj pilota w obiektyw i naciśnij przycisk jeszcze raz. Na ekranie telefonu dioda pilota **błyska**.
 
-Pilot świeci — tylko takim światłem, którego Twoje oko nie rejestruje, a matryca aparatu tak. Ile jeszcze jest takiego „światła”, którego nie widzimy?
+Pilot naprawdę świeci – tylko takim światłem, którego ludzkie oko nie rejestruje, a matryca aparatu tak. Ile jeszcze jest wokół nas takiego „światła”, którego nie widzimy?
 
 ## Jedno zjawisko, różne częstotliwości
 
 Z poprzedniej lekcji wiesz, że drgający ładunek wysyła falę elektromagnetyczną. Wiesz też, że im szybciej drga, tym krótsza fala.
 
-Nic nie każe ładunkowi drgać akurat tak, żeby wyszło światło widzialne. Może drgać wolniej albo szybciej — **dowolnie**.
+Nic nie każe ładunkowi drgać akurat tak, żeby wyszło światło widzialne. Może drgać wolniej albo szybciej – **dowolnie**.
 
 ```steps
 title: Co się zmienia, a co nie?
@@ -33,16 +33,16 @@ steps:
   - icon: 🔁
     text: '**Częstotliwość** może być dowolna: od kilku drgań na sekundę do tryliardów drgań na sekundę.'
   - icon: 📏
-    text: '**Długość fali** wynika z częstotliwości. Znasz już ten związek: prędkość = długość fali · częstotliwość. Skoro prędkość jest stała, to im większa częstotliwość, tym krótsza fala.'
+    text: '**Długość fali** wynika z częstotliwości. Skoro każda fala biegnie z tą samą prędkością, to szybsze drgania wysyłają grzbiety gęściej, jeden tuż za drugim – więc **im większa częstotliwość, tym krótsza fala**. (Zapisujemy to krótko: prędkość = długość fali · częstotliwość.)'
   - title: Wniosek
-    text: 'Fale elektromagnetyczne tworzą **jedną rodzinę**. Ustawione według częstotliwości tworzą **widmo fal elektromagnetycznych**. Nazwy takie jak „fale radiowe” czy „nadfiolet” to tylko nazwy kolejnych odcinków tego widma.'
+    text: 'Fale elektromagnetyczne tworzą **jedną rodzinę**. Ustawione według częstotliwości tworzą **widmo fal elektromagnetycznych**. Nazwy takie jak „fale radiowe”, „światło” czy „nadfiolet” to tylko etykiety kolejnych odcinków tego samego widma.'
 done: Zobaczmy całość
 ```
 
 ```scene
 model: fizyka/widmo
 title: Rodzina fal elektromagnetycznych
-caption: Przesuwaj suwak jak pokrętło radia — taśma jedzie pod wskaźnikiem, a nad nią zmienia się fala.
+caption: Przesuwaj suwak jak pokrętło radia – taśma jedzie pod wskaźnikiem, a nad nią zmienia się fala.
 height: 520
 controls:
   - { id: miejsce, label: Miejsce w widmie, type: slider, min: 0, max: 100, step: 0.1, value: 61.7 }
@@ -50,12 +50,12 @@ controls:
   - { id: calosc, label: Całe widmo naraz, type: toggle, value: false }
 steps:
   - title: Jedna fala, wiele nazw
-    text: 'Na taśmie leży cała rodzina fal elektromagnetycznych — od radiowych po gamma. To wciąż **to samo zjawisko**: drgające pole, które w próżni biegnie zawsze tak samo szybko. Różni je tylko **częstotliwość** drgań, a więc i długość fali.'
+    text: 'Na taśmie leży cała rodzina fal elektromagnetycznych – od radiowych po gamma. To wciąż **to samo zjawisko**: drgające pole, które w próżni biegnie zawsze tak samo szybko. Różni je tylko **częstotliwość** drgań, a więc i długość fali.'
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: true, lupa: false, miejsce: 61.7 }
   - title: Fale radiowe
-    text: 'Najdłuższe fale: od metra do wielu kilometrów. Ta ma około 3 metrów i drga 100 milionów razy na sekundę — na takich nadaje radio UKF. Oko jej nie widzi.'
+    text: 'Najdłuższe fale: od metra do wielu kilometrów. Ta ma około 3 metrów i drga 100 milionów razy na sekundę – na takich nadaje radio UKF. Oko jej nie widzi.'
     focus: radio
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
@@ -73,25 +73,25 @@ steps:
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 53.3 }
   - title: Światło widzialne
-    text: 'Wąziutki pasek, na który reaguje **oko**. W tym pasku częstotliwość widzimy jako **barwę**: światło czerwone drga najwolniej, fioletowe najszybciej. Przesuń suwak o odrobinę i obserwuj tęczę pod taśmą.'
+    text: 'Wąziutki pasek, na który reaguje **oko**. W tym pasku częstotliwość widzimy jako **barwę**: światło czerwone drga najwolniej, a światło fioletowe drga najszybciej. Przesuń suwak o odrobinę i obserwuj tęczę pod taśmą.'
     focus: widzialne
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: true, miejsce: 61.7 }
   - title: Nadfiolet
-    text: 'Tuż za fioletem oko znów nic nie widzi, choć fala prawie się nie zmieniła. Nadfiolet ze Słońca opala skórę i może ją poparzyć — dlatego latem przydaje się krem z filtrem.'
+    text: 'Tuż za fioletem oko znów nic nie widzi, choć fala prawie się nie zmieniła. Nadfiolet ze Słońca opala skórę i może ją poparzyć – dlatego latem przydaje się krem z filtrem.'
     focus: nadfiolet
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: true, miejsce: 63.6 }
   - title: Rentgenowskie i gamma
-    text: 'Fale krótsze od atomu. Przenikają przez skórę i mięśnie, a kości je zatrzymują — tak powstaje zdjęcie rentgenowskie. Jeszcze krótsze fale **gamma** wysyłają jądra atomów. Lekarze niszczą nimi komórki nowotworu.'
+    text: 'Fale wielkości atomu i jeszcze krótsze. Przenikają przez skórę i mięśnie, a kości je zatrzymują – tak powstaje zdjęcie rentgenowskie. Jeszcze krótsze fale **gamma** wysyłają jądra atomów. Lekarze niszczą nimi komórki nowotworu.'
     focus: rentgen
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 90 }
   - title: Dlaczego akurat ten pasek?
-    text: 'Spójrz jeszcze raz na całość: to, co widzimy, jest drobnym wycinkiem. Słońce świeci najmocniej właśnie w nim, a powietrze dobrze go przepuszcza — oczy zwierząt dopasowały się do tego światła. Pszczoły widzą też nadfiolet, a niektóre węże wyczuwają podczerwień.'
+    text: 'Spójrz jeszcze raz na całość: to, co widzimy, jest maleńkim wycinkiem. Słońce świeci najmocniej właśnie w nim, a ziemska atmosfera dobrze go przepuszcza – dlatego w toku ewolucji oczy zwierząt dopasowały się akurat do tego światła. Pszczoły widzą też nadfiolet, a niektóre węże wyczuwają podczerwień.'
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
     state: { calosc: true, lupa: true, miejsce: 61.7 }
@@ -122,25 +122,27 @@ parts:
     text: Otwiera się tylko dla fal o długości od około 380 do 750 nanometrów. Pozostałych fal nie widzimy, choć cały czas nas otaczają.
   - id: tasma
     name: Taśma widma
-    text: 'Skala długości fal. Każda duża kreska oznacza falę **10 razy krótszą** od poprzedniej — od kilometra do bilionowej części metra.'
+    text: 'Skala długości fal. Każda duża kreska oznacza falę **10 razy krótszą** od poprzedniej – od kilometra do bilionowej części metra.'
 ```
 
 ## Siedmioro rodzeństwa
+
+Na taśmie pojawiają się bardzo małe jednostki długości – warto je rozszyfrować raz, bo będą wracać w całej fizyce: **1 µm** (mikrometr) to tysięczna część milimetra, **1 nm** (nanometr) to milionowa część milimetra, a **1 pm** (pikometr) to tysięczna część nanometra (mniej niż rozmiar atomu).
 
 | rodzaj fali | długość fali | gdzie występuje | do czego służy |
 |---|---|---|---|
 | **fale radiowe** | ponad 1 m | nadajniki, błyskawice, gwiazdy | radio, telewizja, łączność |
 | **mikrofale** | od 1 mm do 1 m | nadajniki, tło całego kosmosu | Wi-Fi, telefony komórkowe, radar, kuchenka mikrofalowa |
-| **podczerwień** | od 0,00075 mm do 1 mm | każde ciepłe ciało, także Ty | pilot, kamera termowizyjna, ogrzewanie |
-| **światło widzialne** | od 0,00038 do 0,00075 mm | Słońce, żarówki, ekrany | widzenie, fotografia, fotosynteza |
-| **nadfiolet** | od 0,00001 do 0,00038 mm | Słońce, lampy UV | wytwarzanie witaminy D w skórze, odkażanie, sprawdzanie banknotów |
-| **promieniowanie rentgenowskie** | podobna do rozmiaru atomu | lampy rentgenowskie, gorący gaz w kosmosie | zdjęcia kości i zębów, kontrola bagażu |
-| **promieniowanie gamma** | mniejsza niż atom | rozpady promieniotwórcze, wybuchy gwiazd | leczenie nowotworów, sterylizacja sprzętu medycznego |
+| **podczerwień** | od 750 nm do 1 mm | każde ciepłe ciało, także Ty | pilot, kamera termowizyjna, ogrzewanie |
+| **światło widzialne** | od 380 nm do 750 nm | Słońce, żarówki, ekrany | widzenie, fotografia, fotosynteza |
+| **nadfiolet** | od 10 nm do 380 nm | Słońce, lampy UV | wytwarzanie witaminy D w skórze, odkażanie, sprawdzanie banknotów |
+| **promieniowanie rentgenowskie** | od 0,01 nm do 10 nm (wielkość atomu) | lampy rentgenowskie, gorący gaz w kosmosie | zdjęcia kości i zębów, kontrola bagażu |
+| **promieniowanie gamma** | poniżej 0,01 nm (mniejsza niż atom) | rozpady promieniotwórcze, wybuchy gwiazd | leczenie nowotworów, sterylizacja sprzętu medycznego |
 
 ```callout
 kind: zapamietaj
 title: To wszystko jest to samo
-text: 'Fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie i gamma to **fale elektromagnetyczne**: drgające pole elektryczne i magnetyczne. W próżni biegną z tą samą prędkością. Różni je tylko **częstotliwość** — a więc i długość fali.'
+text: 'Fale radiowe, mikrofale, podczerwień, światło widzialne, nadfiolet, promieniowanie rentgenowskie i gamma to **dokładnie to samo zjawisko**: fala biegnąca w polu elektromagnetycznym. W próżni wszystkie pędzą z tą samą prędkością. Różnią się wyłącznie **częstotliwością** (a więc długością fali). Potocznie „światłem” nazywamy po prostu ten wąski wycinek, który potrafi wykryć ludzkie oko.'
 ```
 
 ## Barwa to częstotliwość
@@ -157,7 +159,7 @@ steps:
   - icon: 🟣
     text: Światło **fioletowe** ma największą częstotliwość i najkrótszą falę. Jego fala jest prawie dwa razy krótsza niż czerwonego.
   - icon: ⚪
-    text: Światło **białe** nie ma własnej częstotliwości. To mieszanina wszystkich barw naraz — tęcza rozdziela je z powrotem.
+    text: Światło **białe** nie ma własnej częstotliwości. To mieszanina wszystkich barw naraz – tęcza rozdziela je z powrotem.
   - title: Porównanie z dźwiękiem
     text: 'Przy dźwięku częstotliwość słyszysz jako **wysokość** tonu. Przy świetle częstotliwość widzisz jako **barwę**. Nadfiolet i podczerwień są dla oka tym, czym ultradźwięki i infradźwięki dla ucha.'
 done: Rozumiem!
@@ -166,14 +168,14 @@ done: Rozumiem!
 ```callout
 kind: definicja
 title: Barwa a częstotliwość
-text: 'Barwa światła zależy od **częstotliwości** fali świetlnej. Najmniejszą częstotliwość ma światło czerwone, największą — fioletowe. Tuż poniżej czerwieni zaczyna się **podczerwień**, tuż powyżej fioletu — **nadfiolet**. Stąd ich nazwy.'
+text: 'Barwa światła zależy od **częstotliwości** fali świetlnej. Najmniejszą częstotliwość ma światło czerwone, a największą częstotliwość ma światło fioletowe. Tuż poniżej czerwieni zaczyna się **podczerwień**, a tuż powyżej fioletu zaczyna się **nadfiolet** – stąd właśnie wzięły się ich nazwy.'
 ```
 
 ## Skoro to to samo, skąd tyle nazw?
 
-Dobre pytanie. Są trzy powody.
+W codziennym języku mówimy osobno o **świetle**, osobno o **cieple z kaloryfera**, osobno o **falach Wi-Fi** i osobno o **promieniowaniu rentgenowskim** albo **polu elektromagnetycznym**. Tymczasem fizycznie wszystko to są fale tego samego pola. Skąd więc wzięły się te osobne nazwy? Z trzech bardzo ludzkich powodów.
 
-**Po pierwsze — historia.** Każdy rodzaj fal odkryto osobno, innym przyrządem, i długo nikt nie wiedział, że to jedna rodzina.
+**Po pierwsze – historia.** Każdy rodzaj fal odkryto osobno, innym przyrządem, i długo nikt nie wiedział, że to jedna rodzina.
 
 ```timeline
 title: Jak odkrywano niewidzialne światło
@@ -186,25 +188,25 @@ events:
   - { year: 1900, label: Promieniowanie gamma, text: 'Paul Villard wykrył bardzo przenikliwe promieniowanie wysyłane przez rad.' }
 ```
 
-**Po drugie — nasze zmysły.** Oko reaguje tylko na wąziutki pasek widma. Podczerwień czujemy skórą jako ciepło. Pozostałych fal nie wyczuwamy wcale, więc długo nie mieliśmy o nich pojęcia. Słowo „światło” zarezerwowaliśmy dla tego, co widać.
+**Po drugie – nasze zmysły.** Ludzkie oko jest jak odbiornik radiowy nastawiony tylko na jedną, cieniutką stację. Reaguje wyłącznie na fale z wąskiego paska między czerwienią a fioletem – i właśnie ten wycinek od tysięcy lat nazywamy **światłem**. Podczerwień czujemy skórą jako ciepło, a pozostałych fal nie wyczuwamy żadnym zmysłem. Gdyby nasze oczy odbierały mikrofale, widzielibyśmy, jak router Wi-Fi świeci jak mała żarówka!
 
-**Po trzecie — różne zachowanie.** Choć to to samo zjawisko, fale o różnych częstotliwościach różnie traktują to, co napotkają:
+**Po trzecie – różne zachowanie.** Choć to to samo zjawisko, fale o różnych częstotliwościach zupełnie inaczej zachowują się wobec przeszkód:
 
-- fale radiowe przechodzą przez ściany, a światło — nie,
-- światło przechodzi przez szybę, a nadfiolet w dużej części — nie,
+- fale radiowe bez problemu przechodzą przez ściany budynku, podczas gdy światło widzialne zatrzymuje się już na cienkiej kartce,
+- światło widzialne swobodnie przechodzi przez okienną szybę, ale nadfiolet w dużej części zostaje na niej zatrzymany,
 - promieniowanie rentgenowskie przenika przez skórę i mięśnie, ale zatrzymuje się na kościach.
 
-Dlaczego tak jest? Częściowo zależy to od długości fali. Najważniejszy powód poznasz jednak w następnej lekcji — i będzie to jedno z największych odkryć fizyki.
+Dlaczego tak jest? Częściowo zależy to od długości fali. Najważniejszy powód poznasz jednak w następnej lekcji – i będzie to jedno z największych odkryć fizyki.
 
 ```callout
 kind: uwaga
 title: Ostrożnie z dużymi częstotliwościami
-text: 'Nadfiolet uszkadza skórę i oczy — stąd krem z filtrem i okulary przeciwsłoneczne. Promieniowanie rentgenowskie i gamma w dużych dawkach niszczy komórki. Dlatego zdjęcia rentgenowskie robi się tylko wtedy, gdy są potrzebne, a osoba, która je wykonuje, wychodzi z pokoju.'
+text: 'Nadfiolet uszkadza skórę i oczy – stąd krem z filtrem i okulary przeciwsłoneczne. Promieniowanie rentgenowskie i gamma w dużych dawkach niszczy komórki. Dlatego zdjęcia rentgenowskie robi się tylko wtedy, gdy są potrzebne, a osoba, która je wykonuje, wychodzi z pokoju.'
 ```
 
 ## Doświadczenie do domu: gdzie kończy się tęcza?
 
-Potrzebujesz: telefonu z aparatem i pilota od telewizora. Do drugiej części — płyty CD albo DVD i latarki.
+Potrzebujesz: telefonu z aparatem i pilota od telewizora. Do drugiej części – płyty CD albo DVD i latarki.
 
 1. Powtórz doświadczenie z początku lekcji. Sprawdź oba aparaty telefonu: przedni i tylny. Czy oba „widzą” pilota tak samo?
 2. Poświeć latarką na płytę CD pod kątem. Na płycie pojawi się tęcza. Zapisz kolejność barw.
@@ -214,7 +216,7 @@ Potrzebujesz: telefonu z aparatem i pilota od telewizora. Do drugiej części �
 title: Co wyszło?
 prompt: Dlaczego jeden aparat widzi błysk pilota wyraźnie, a drugi słabo albo wcale? I co leży za końcami tęczy?
 hint: Producenci wstawiają przed matrycę filtr, żeby zdjęcia miały naturalne kolory.
-answer: 'Matryca aparatu reaguje na podczerwień, choć oko jej nie widzi. Główny aparat ma zwykle filtr, który podczerwień zatrzymuje, a przedni często ma filtr słabszy — dlatego lepiej widzi pilota. Tęcza na płycie biegnie od czerwieni do fioletu. Za czerwonym końcem jest **podczerwień**, a za fioletowym **nadfiolet** — są tam, tylko oko ich nie rejestruje.'
+answer: 'Matryca aparatu reaguje na podczerwień, choć oko jej nie widzi. Główny aparat ma zwykle filtr, który podczerwień zatrzymuje, a przedni często ma filtr słabszy – dlatego lepiej widzi pilota. Tęcza na płycie biegnie od czerwieni do fioletu. Za czerwonym końcem jest **podczerwień**, a za fioletowym **nadfiolet** – są tam, tylko oko ich nie rejestruje.'
 ```
 
 ## Sprawdź się

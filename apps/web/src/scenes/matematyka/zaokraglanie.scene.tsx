@@ -1,12 +1,12 @@
 /**
  * Zaokrąglanie jako „toczenie się” kulki.
  *
- * Tor ma dołki (doliny) przy pełnych dziesiątkach (albo setkach, tysiącach), a górki — dokładnie w połowie,
- * np. przy 345. Kulka położona przy danej liczbie stacza się do najbliższej doliny — to jest zaokrąglenie.
+ * Tor ma dołki (doliny) przy pełnych dziesiątkach (albo setkach, tysiącach), a górki – dokładnie w połowie,
+ * np. przy 345. Kulka położona przy danej liczbie stacza się do najbliższej doliny – to jest zaokrąglenie.
  * Z samego szczytu (…5) kulka mogłaby stoczyć się w obie strony; umawiamy się, że wtedy toczy się w prawo (w górę).
  *
  * Elementy (id → YAML `parts`): kulka, dolina, szczyt.
- * Stan: liczba, do (10 | 100 | 1000 — do czego zaokrąglamy), pusc (kulka się toczy).
+ * Stan: liczba, do (10 | 100 | 1000 – do czego zaokrąglamy), pusc (kulka się toczy).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -123,7 +123,7 @@ function Rolling() {
         st.v = 0;
       } else if (st.wait > 0) st.wait -= step;
       else {
-        // na samym szczycie kulka stoi w miejscu — umowa: popychamy ją w prawo
+        // na samym szczycie kulka stoi w miejscu – umowa: popychamy ją w prawo
         const onPeak = Math.abs(((st.x / P) % 1) - 0.5) < 1e-6 && Math.abs(st.v) < 1e-6;
         if (onPeak) st.v = 0.12;
         for (let i = 0; i < 4; i++) {
@@ -196,7 +196,7 @@ function Rolling() {
                 <sphereGeometry args={[R_BALL, 48, 32]} />
                 <PartMaterial color={KOLOR.sun} baseGlow={0.3} roughness={0.15} clearcoat={1} />
               </mesh>
-              {/* pasek na kulce — widać, że się toczy */}
+              {/* pasek na kulce – widać, że się toczy */}
               <mesh rotation={[0, Math.PI / 2, 0]}>
                 <torusGeometry args={[R_BALL * 1.005, 0.035, 10, 48]} />
                 <PartMaterial color={KOLOR.pink} baseGlow={0.35} />
@@ -225,7 +225,7 @@ function Rolling() {
         </div>
         <div style={{ fontSize: 13, marginTop: 6, fontFamily: "var(--font-body)", fontWeight: 600, color: KOLOR.muted }}>
           zaokrąglamy do {R === 10 ? "dziesiątek" : R === 100 ? "setek" : "tysięcy"}
-          {liczba % R === R / 2 ? " · kulka na szczycie: umowa — w prawo" : ""}
+          {liczba % R === R / 2 ? " · kulka na szczycie: umowa – w prawo" : ""}
         </div>
       </Label>
     </group>

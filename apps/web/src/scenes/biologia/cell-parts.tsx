@@ -2,8 +2,8 @@
  * Wspólne bryły do scen biologii: błona komórki, jądro, mitochondrium, chloroplast, aparat Golgiego,
  * siateczka śródplazmatyczna, rybosomy, ziarnistości cytozolu.
  *
- * Plik pomocniczy (bez `.scene`) — nie jest sceną. Komponenty rysują tylko geometrię z <PartMaterial>;
- * klikalność i opis daje <Part id="…"> w pliku sceny, a nazwy i teksty — YAML lekcji.
+ * Plik pomocniczy (bez `.scene`) – nie jest sceną. Komponenty rysują tylko geometrię z <PartMaterial>;
+ * klikalność i opis daje <Part id="…"> w pliku sceny, a nazwy i teksty – YAML lekcji.
  * Proporcje są umowne (organelle są w modelu większe niż w prawdziwej komórce).
  */
 import { useLayoutEffect, useMemo, useRef, type RefObject } from "react";
@@ -89,7 +89,7 @@ export interface Placement {
   scale?: number;
 }
 
-/** Ustawia macierze instancji (jednorazowo — dla brył, które się nie ruszają). */
+/** Ustawia macierze instancji (jednorazowo – dla brył, które się nie ruszają). */
 function usePlacements(ref: RefObject<InstancedMesh | null>, items: Placement[]) {
   useLayoutEffect(() => {
     const mesh = ref.current;
@@ -110,7 +110,7 @@ function usePlacements(ref: RefObject<InstancedMesh | null>, items: Placement[])
   }, [ref, items]);
 }
 
-/** Drobne kuleczki (rybosomy, białka błonowe, ziarnistości) jako jedna siatka instancji — klikalne w obrębie <Part>. */
+/** Drobne kuleczki (rybosomy, białka błonowe, ziarnistości) jako jedna siatka instancji – klikalne w obrębie <Part>. */
 export function Beads({
   items,
   radius = 0.03,

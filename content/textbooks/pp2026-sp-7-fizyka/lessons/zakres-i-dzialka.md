@@ -13,7 +13,7 @@ keywords: [zakres, działka elementarna, menzurka, menisk, paralaksa, objętoś�
 
 ## 30 mililitrów oleju
 
-Przepis na naleśniki: „dodaj **30 ml** oleju”. W kuchni jest tylko duży dzbanek z miarką, a na nim kreski: 100, 200, 300… Gdzie jest 30 ml? Między dnem a pierwszą kreską — ale gdzie dokładnie?
+Przepis na naleśniki: „dodaj **30 ml** oleju”. W kuchni jest tylko duży dzbanek z miarką, a na nim kreski: 100, 200, 300… Gdzie jest 30 ml? Między dnem a pierwszą kreską – ale gdzie dokładnie?
 
 Każdy przyrząd ma swoje granice. Zanim zaczniesz mierzyć, sprawdź dwie rzeczy: **ile** przyrząd najwięcej zmierzy i **jak dokładnie**.
 
@@ -23,10 +23,10 @@ Każdy przyrząd ma swoje granice. Zanim zaczniesz mierzyć, sprawdź dwie rzecz
 title: Dwie liczby, które musisz znać
 steps:
   - icon: 🔝
-    text: '**Zakres** to największa wartość, jaką przyrząd może zmierzyć. Linijka szkolna ma zakres 30 cm, a menzurka poniżej — 100 ml.'
+    text: '**Zakres** to największa wartość, jaką przyrząd może zmierzyć. Linijka szkolna ma zakres 30 cm, a menzurka poniżej – 100 ml.'
   - icon: 📐
     text: '**Działka elementarna** to wartość odpowiadająca odstępowi między dwiema **sąsiednimi** kreskami podziałki. Mówi, jak dokładny jest przyrząd.'
-  - text: 'Jak ją obliczyć? Weź dwie kreski z liczbami, np. **10 ml** i **20 ml**. Policz odstępy między nimi — jest ich **5**.'
+  - text: 'Jak ją obliczyć? Weź dwie kreski z liczbami, np. **10 ml** i **20 ml**. Policz odstępy między nimi – jest ich **5**.'
   - text: '$\text{działka} = \dfrac{20\ \text{ml} - 10\ \text{ml}}{5} = \dfrac{10\ \text{ml}}{5} = 2\ \text{ml}$'
   - title: Dokładność
     text: 'Przyrząd nie poda wyniku dokładniej niż jego działka. Na linijce z działką 1 mm nie zmierzysz grubości włosa.'
@@ -61,10 +61,10 @@ steps:
     focus: skala
     state: { woda: 50, oko: 0, kamien: false, dzialka: false, odczyt: true }
   - title: Zakres
-    text: 'Najwyższa liczba na podziałce to **100 ml** — to **zakres** menzurki. Więcej wody nie zmierzysz.'
+    text: 'Najwyższa liczba na podziałce to **100 ml** – to **zakres** menzurki. Więcej wody nie zmierzysz.'
     focus: zakres
   - title: Działka elementarna
-    text: 'Między kreską 10 ml a 20 ml jest 5 odstępów. Jeden odstęp to $10\ \text{ml} : 5 = 2\ \text{ml}$ — to **działka elementarna**. Żółty pasek pokazuje jedną działkę.'
+    text: 'Między kreską 10 ml a 20 ml jest 5 odstępów. Jeden odstęp to $10\ \text{ml} : 5 = 2\ \text{ml}$ – to **działka elementarna**. Żółty pasek pokazuje jedną działkę.'
     focus: dzialka
     state: { dzialka: true }
   - title: Menisk
@@ -72,13 +72,13 @@ steps:
     focus: menisk
     state: { dzialka: false }
   - title: Oko za wysoko
-    text: 'Patrzysz z góry. Linia wzroku przecina podziałkę **powyżej** menisku — odczytujesz za dużo: **56 ml** zamiast 50 ml.'
+    text: 'Patrzysz z góry. Linia wzroku przecina podziałkę **powyżej** menisku – odczytujesz za dużo: **56 ml** zamiast 50 ml.'
     focus: oko
     camera: [-1.3, 1.4, 3.2]
     target: [0.45, 1.0, 0.4]
     state: { oko: 0.9 }
   - title: Oko za nisko
-    text: 'Patrzysz z dołu — odczyt jest za mały: **44 ml**. Ten błąd, który bierze się z patrzenia pod kątem, nazywamy **błędem paralaksy**.'
+    text: 'Patrzysz z dołu – odczyt jest za mały: **44 ml**. Ten błąd, który bierze się z patrzenia pod kątem, nazywamy **błędem paralaksy**.'
     focus: oko
     camera: [-1.3, 1.4, 3.2]
     target: [0.45, 1.0, 0.4]
@@ -113,13 +113,13 @@ parts:
     text: 'Ciało zanurzone w wodzie wypycha tyle wody, ile samo zajmuje. Dlatego objętość kamienia = objętość po wrzuceniu − objętość przed wrzuceniem.'
   - id: oko
     name: Oko i linia wzroku
-    text: 'Oko musi być **na wysokości menisku**. Gdy patrzysz z góry, odczytujesz za dużo, a gdy z dołu — za mało (błąd paralaksy).'
+    text: 'Oko musi być **na wysokości menisku**. Gdy patrzysz z góry, odczytujesz za dużo, a gdy z dołu – za mało (błąd paralaksy).'
 ```
 
 ```callout
 kind: uwaga
 title: Co jest uproszczone w modelu?
-text: Menzurka w modelu jest szersza niż prawdziwa, a oko jest bardzo blisko niej. Dzięki temu błąd paralaksy jest duży i dobrze widoczny. Przy prawdziwej menzurce błąd jest mniejszy — ale wciąż wystarczająco duży, żeby zepsuć pomiar.
+text: Menzurka w modelu jest szersza niż prawdziwa, a oko jest bardzo blisko niej. Dzięki temu błąd paralaksy jest duży i dobrze widoczny. Przy prawdziwej menzurce błąd jest mniejszy – ale wciąż wystarczająco duży, żeby zepsuć pomiar.
 ```
 
 ## Twoja kolej: odczytaj samodzielnie
@@ -144,20 +144,20 @@ controls:
 parts:
   - id: zakres
     name: Zakres dzbanka
-    text: 'Dzbanek ma zakres **500 ml** — pięć razy większy niż menzurka.'
+    text: 'Dzbanek ma zakres **500 ml** – pięć razy większy niż menzurka.'
   - id: dzialka
     name: Działka dzbanka
     text: 'Działka elementarna dzbanka to **50 ml**. To 25 razy więcej niż w menzurce!'
   - id: kamien
     name: Kamień
-    text: 'Kamień ma objętość 6 ml. To dużo mniej niż jedna działka dzbanka — dlatego odczyt się nie zmienia.'
+    text: 'Kamień ma objętość 6 ml. To dużo mniej niż jedna działka dzbanka – dlatego odczyt się nie zmienia.'
 ```
 
 ```reveal
 title: Co się stało?
 prompt: Po wrzuceniu kamienia odczyt w dzbanku się nie zmienił. Czy to znaczy, że kamień nie ma objętości?
 hint: Porównaj objętość kamienia z działką elementarną dzbanka.
-answer: 'Kamień ma objętość 6 ml, a działka dzbanka to 50 ml. Woda podniosła się o mniej niż jedną działkę, więc dzbanek „nie zauważył” zmiany. To nie kamień jest za mały — to **przyrząd jest za mało dokładny**. Do małych objętości wybierz menzurkę z małą działką. Do dużych (np. 2 litry zupy) wystarczy dzbanek.'
+answer: 'Kamień ma objętość 6 ml, a działka dzbanka to 50 ml. Woda podniosła się o mniej niż jedną działkę, więc dzbanek „nie zauważył” zmiany. To nie kamień jest za mały – to **przyrząd jest za mało dokładny**. Do małych objętości wybierz menzurkę z małą działką. Do dużych (np. 2 litry zupy) wystarczy dzbanek.'
 ```
 
 ```callout
@@ -171,13 +171,13 @@ text: 'Wybierz przyrząd, którego **zakres** jest większy niż mierzona warto�
 Kropla wody jest dużo mniejsza niż działka kuchennej miarki. Jak zmierzyć jej objętość? Sposób: zmierz **wiele** kropli naraz.
 
 1. Weź strzykawkę lub miarkę do syropu (np. 5 ml z działką 0,5 ml) i zakraplacz albo słomkę.
-2. Kapnij do miarki **100 kropli** wody. Odczytaj objętość — oko na wysokości menisku!
+2. Kapnij do miarki **100 kropli** wody. Odczytaj objętość – oko na wysokości menisku!
 3. Podziel wynik przez 100. Wyszło Ci zapewne kilka setnych mililitra.
 
 ```callout
 kind: wskazowka
 title: Ten sam pomysł co przy wahadle
-text: 'Gdy coś jest za małe, żeby zmierzyć to raz, mierzymy **wiele** sztuk naraz i dzielimy: 10 wahnięć, 10 kroków, 100 kropli. Tak samo zmierzysz grubość kartki — zmierz grubość ryzy (500 kartek) i podziel przez 500.'
+text: 'Gdy coś jest za małe, żeby zmierzyć to raz, mierzymy **wiele** sztuk naraz i dzielimy: 10 wahnięć, 10 kroków, 100 kropli. Tak samo zmierzysz grubość kartki – zmierz grubość ryzy (500 kartek) i podziel przez 500.'
 ```
 
 ## Sprawdź się
@@ -223,6 +223,6 @@ questions:
 
 - **Zakres** to największa wartość, jaką zmierzy przyrząd.
 - **Działka elementarna** to wartość jednego najmniejszego odstępu na podziałce. Obliczasz ją, dzieląc różnicę dwóch liczb na podziałce przez liczbę odstępów między nimi.
-- Ciecz w menzurce odczytujemy przy **dolnym brzegu menisku**, z oczami na jego wysokości — inaczej popełniamy **błąd paralaksy**.
+- Ciecz w menzurce odczytujemy przy **dolnym brzegu menisku**, z oczami na jego wysokości – inaczej popełniamy **błąd paralaksy**.
 - Objętość bryły mierzymy przez **zanurzenie**: odejmujemy objętość wody przed wrzuceniem od objętości po wrzuceniu.
 - Przyrząd dobieramy tak, żeby zakres był wystarczający, a działka odpowiednio mała.

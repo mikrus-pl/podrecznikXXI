@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Matematyka",
-  "subtitle": "Klasa IV szkoły podstawowej — nowa podstawa programowa 2026",
+  "subtitle": "Klasa IV szkoły podstawowej – nowa podstawa programowa 2026",
   "version": "0.2.2",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Liczby naturalne, cztery działania, czas i pieniądze, figury na płaszczyźnie, pierwsze ułamki zwykłe i dziesiętne oraz bryły — z interaktywnymi modelami klocków, liczydłem, osią liczbową i laboratorium ułamków.",
+  "description": "Liczby naturalne, cztery działania, czas i pieniądze, figury na płaszczyźnie, pierwsze ułamki zwykłe i dziesiętne oraz bryły – z interaktywnymi modelami klocków, liczydłem, osią liczbową i laboratorium ułamków.",
   "chapters": [
     {
       "id": "liczby-naturalne",
@@ -59,7 +59,7 @@
         {
           "id": "os-liczbowa",
           "title": "Liczby naturalne na osi liczbowej",
-          "summary": "Zero, zwrot, jednostka i działka. Przybliżamy oś jak lupą — od tysięcy do jedności.",
+          "summary": "Zero, zwrot, jednostka i działka. Przybliżamy oś jak lupą – od tysięcy do jedności.",
           "status": "szkic",
           "minutes": 45,
           "requirements": [
@@ -80,7 +80,7 @@
         },
         {
           "id": "system-rzymski",
-          "title": "Jak liczyli Rzymianie — system rzymski",
+          "title": "Jak liczyli Rzymianie – system rzymski",
           "summary": "Siedem znaków, reguły dodawania i odejmowania. Liczby od 1 do 3000 na zegarach, w książkach i na budynkach.",
           "status": "szkic",
           "minutes": 45,
@@ -141,7 +141,7 @@
         },
         {
           "id": "dodawanie-pisemne",
-          "title": "Dodawanie pisemne — słupki i wymiana",
+          "title": "Dodawanie pisemne – słupki i wymiana",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -150,7 +150,7 @@
         },
         {
           "id": "odejmowanie-pisemne",
-          "title": "Odejmowanie pisemne — rozmienianie dziesiątki",
+          "title": "Odejmowanie pisemne – rozmienianie dziesiątki",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -177,7 +177,7 @@
         },
         {
           "id": "ukryta-liczba",
-          "title": "Ukryta liczba — działania odwrotne",
+          "title": "Ukryta liczba – działania odwrotne",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -188,7 +188,7 @@
         },
         {
           "id": "szacowanie",
-          "title": "Szacowanie wyników — czy to ma sens?",
+          "title": "Szacowanie wyników – czy to ma sens?",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -362,7 +362,7 @@
         },
         {
           "id": "cena-ilosc-wartosc",
-          "title": "Cena, ilość, wartość — ile zapłacę?",
+          "title": "Cena, ilość, wartość – ile zapłacę?",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -372,7 +372,7 @@
         },
         {
           "id": "rozumowanie-proporcjonalne",
-          "title": "Dwa razy więcej sztuk — dwa razy większy koszt",
+          "title": "Dwa razy więcej sztuk – dwa razy większy koszt",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -407,7 +407,7 @@
     {
       "id": "czas-i-pieniadze",
       "title": "Czas i pieniądze",
-      "summary": "Kalendarz, zegar, rozkład jazdy, złote i grosze — z modułem ekonomiczno-finansowym.",
+      "summary": "Kalendarz, zegar, rozkład jazdy, złote i grosze – z modułem ekonomiczno-finansowym.",
       "sections": [
         "kl4-6.2",
         "kl4-6.1",
@@ -475,7 +475,7 @@
         },
         {
           "id": "kieszonkowe",
-          "title": "Moje kieszonkowe — budżet i oszczędzanie",
+          "title": "Moje kieszonkowe – budżet i oszczędzanie",
           "kind": "projekt",
           "status": "plan",
           "minutes": 45,
@@ -550,7 +550,7 @@
         },
         {
           "id": "kat-jako-obrot",
-          "title": "Kąt pełny, półpełny i wklęsły — kąt jako obrót",
+          "title": "Kąt pełny, półpełny i wklęsły – kąt jako obrót",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -639,14 +639,14 @@
     {
       "id": "ulamki-zwykle",
       "title": "Ułamki zwykłe",
-      "summary": "Część całości, iloraz, oś liczbowa i liczby mieszane — z pizzą, czekoladą i laboratorium ułamków.",
+      "summary": "Część całości, iloraz, oś liczbowa i liczby mieszane – z pizzą, czekoladą i laboratorium ułamków.",
       "sections": [
         "kl4-6.1"
       ],
       "lessons": [
         {
           "id": "ulamek-jako-czesc-calosci",
-          "title": "Ułamek — część całości",
+          "title": "Ułamek – część całości",
           "summary": "Licznik, mianownik i kreska ułamkowa na przykładzie pizzy i czekolady.",
           "status": "szkic",
           "minutes": 45,
@@ -667,7 +667,7 @@
         {
           "id": "ulamek-jako-iloraz",
           "title": "Ułamek jako wynik dzielenia",
-          "summary": "3 pizze na 4 osoby — ile dostanie każdy?",
+          "summary": "3 pizze na 4 osoby – ile dostanie każdy?",
           "status": "szkic",
           "minutes": 45,
           "requirements": [
@@ -694,7 +694,7 @@
         },
         {
           "id": "ulamki-rowne",
-          "title": "Ułamki równe — ta sama część, inny zapis",
+          "title": "Ułamki równe – ta sama część, inny zapis",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -722,7 +722,7 @@
         },
         {
           "id": "ulamek-danej-wielkosci",
-          "title": "Pół godziny, ćwierć kilograma — ułamek danej wielkości",
+          "title": "Pół godziny, ćwierć kilograma – ułamek danej wielkości",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -731,7 +731,7 @@
         },
         {
           "id": "projekt-ulamki-w-kuchni",
-          "title": "Projekt: ułamki w kuchni — przepis na 4 i na 6 osób",
+          "title": "Projekt: ułamki w kuchni – przepis na 4 i na 6 osób",
           "kind": "projekt",
           "status": "plan",
           "minutes": 90,
@@ -769,7 +769,7 @@
     {
       "id": "miary-w-zyciu",
       "title": "Długość i masa",
-      "summary": "Milimetr, metr i kilometr, skala i plan, gramy i kilogramy — w klasie, w kuchni i w sklepie.",
+      "summary": "Milimetr, metr i kilometr, skala i plan, gramy i kilogramy – w klasie, w kuchni i w sklepie.",
       "sections": [
         "kl4-6.2"
       ],
@@ -845,7 +845,7 @@
     },
     {
       "id": "ulamki-dziesietne",
-      "title": "Ułamki dziesiętne — pierwsze kroki",
+      "title": "Ułamki dziesiętne – pierwsze kroki",
       "summary": "Przecinek, który zmienia wszystko: dziesiąte i setne części w pieniądzach, długościach i masach.",
       "sections": [
         "kl4-6.1",
@@ -854,7 +854,7 @@
       "lessons": [
         {
           "id": "zapis-dziesietny",
-          "title": "Dziesiąte i setne części — zapis dziesiętny",
+          "title": "Dziesiąte i setne części – zapis dziesiętny",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -864,7 +864,7 @@
         },
         {
           "id": "ulamki-dziesietne-i-zwykle",
-          "title": "Ułamek dziesiętny i zwykły — dwa zapisy jednej liczby",
+          "title": "Ułamek dziesiętny i zwykły – dwa zapisy jednej liczby",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -993,7 +993,7 @@
         },
         {
           "id": "pole-i-obwod",
-          "title": "Pole a obwód — dwie różne miary",
+          "title": "Pole a obwód – dwie różne miary",
           "status": "plan",
           "minutes": 45,
           "requirements": [
@@ -1050,7 +1050,7 @@
         },
         {
           "id": "siatka-prostopadloscianu",
-          "title": "Siatka prostopadłościanu — model z kartonu",
+          "title": "Siatka prostopadłościanu – model z kartonu",
           "kind": "laboratorium",
           "status": "plan",
           "minutes": 45,
@@ -1060,7 +1060,7 @@
         },
         {
           "id": "budowle-z-szescianow",
-          "title": "Budowle z sześcianów — ćwiczymy wyobraźnię",
+          "title": "Budowle z sześcianów – ćwiczymy wyobraźnię",
           "status": "plan",
           "minutes": 45,
           "requirements": [

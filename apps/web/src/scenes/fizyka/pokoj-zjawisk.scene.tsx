@@ -1,11 +1,11 @@
 /**
- * Pokój pełen zjawisk — scena otwierająca podręcznik („Fizyka wokół nas: patrzę i pytam”).
+ * Pokój pełen zjawisk – scena otwierająca podręcznik („Fizyka wokół nas: patrzę i pytam”).
  * Zwykły pokój, w którym dzieje się mnóstwo fizyki: piłka odbija się coraz niżej, wahadło zegara kołysze się
  * w stałym rytmie, herbata paruje, struna gitary drga, lampa świeci i rzuca cień, lustro odbija światło,
  * magnes trzyma spinacze, prąd płynie z gniazdka, za oknem świeci Księżyc.
  * Elementy (id → YAML `parts`): pilka, zegar, kubek, gitara, lampa, lustro, magnes, gniazdko, okno.
  * Wartości z `controls`/`state`:
- *   swiatlo — lampa włączona (domyślnie true)
+ *   swiatlo – lampa włączona (domyślnie true)
  *
  * Uproszczenia: drgania struny pokazujemy w zwolnionym tempie (prawdziwa struna drga setki razy na sekundę);
  * piłka traci przy każdym odbiciu tę samą część wysokości (współczynnik odbicia 0,75).
@@ -233,7 +233,7 @@ function Guitar() {
     l.frustumCulled = false;
     return l;
   }, [geo]);
-  // pozostałe struny — nieruchome
+  // pozostałe struny – nieruchome
   const others = useMemo(() => {
     const pts: number[] = [];
     for (const dx of [-0.025, -0.015, -0.005, 0.015, 0.025]) pts.push(dx, -0.36, SZ, dx * 0.75, -0.36 + LEN, SZ);
@@ -283,7 +283,7 @@ function Guitar() {
         <boxGeometry args={[0.11, 0.16, 0.04]} />
         <PartMaterial color="#3d2a18" roughness={0.5} />
       </mesh>
-      {/* mostek i siodełko — tu struna jest zamocowana i nie drga */}
+      {/* mostek i siodełko – tu struna jest zamocowana i nie drga */}
       <mesh position={[0, -0.36, 0.125]}>
         <boxGeometry args={[0.1, 0.02, 0.012]} />
         <PartMaterial color="#2a1a10" />

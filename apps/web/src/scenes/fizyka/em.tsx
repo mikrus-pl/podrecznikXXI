@@ -1,9 +1,9 @@
 /**
- * Wspólny język wizualny scen o polu elektromagnetycznym, świetle i prądzie (plik pomocniczy — nie jest sceną).
+ * Wspólny język wizualny scen o polu elektromagnetycznym, świetle i prądzie (plik pomocniczy – nie jest sceną).
  *
- * We WSZYSTKICH scenach tych rozdziałów te same rzeczy wyglądają tak samo — uczeń uczy się kodu raz:
+ * We WSZYSTKICH scenach tych rozdziałów te same rzeczy wyglądają tak samo – uczeń uczy się kodu raz:
  *   ładunek dodatni  = różowa kula z „+”        (EM.plus)
- *   ładunek ujemny   = niebieska kula z „−”     (EM.minus)  — także elektron
+ *   ładunek ujemny   = niebieska kula z „−”     (EM.minus)  – także elektron
  *   pole elektryczne = żółte strzałki           (EM.E)
  *   pole magnetyczne = fioletowe strzałki/igły  (EM.B)
  *   energia, bieg fali, foton bez barwy = limonkowy (EM.energy)
@@ -42,7 +42,7 @@ export function photonEnergyEV(nm: number): number {
 
 /**
  * Barwa światła o danej długości fali (380–750 nm) jako [r, g, b] w zakresie 0–1 (przybliżenie Brutona).
- * Poza zakresem widzialnym zwraca czerń — oko nic nie widzi.
+ * Poza zakresem widzialnym zwraca czerń – oko nic nie widzi.
  */
 export function wavelengthToRgb(nm: number): [number, number, number] {
   let r = 0;
@@ -80,7 +80,7 @@ export function wavelengthToCss(nm: number): string {
   return `rgb(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)})`;
 }
 
-/** Znak zawsze zwrócony do kamery („+”, „−”, „N”, „S”, „e⁻”). Dekoracja — nie przechwytuje kliknięć. */
+/** Znak zawsze zwrócony do kamery („+”, „−”, „N”, „S”, „e⁻”). Dekoracja – nie przechwytuje kliknięć. */
 export function Glyph({
   text,
   color = EM.ink,
@@ -134,7 +134,7 @@ export function ChargeBall({ sign, radius = 0.3, glyph = true, glow = 0.3 }: { s
 
 export interface ArrowWriter {
   /**
-   * Ustawia strzałkę `i`: punkt (x, y, z), kierunek (dx, dy, dz) — nie musi być znormalizowany,
+   * Ustawia strzałkę `i`: punkt (x, y, z), kierunek (dx, dy, dz) – nie musi być znormalizowany,
    * długość w jednostkach sceny i jasność 0–1 (0 = niewidoczna).
    */
   set(i: number, x: number, y: number, z: number, dx: number, dy: number, dz: number, length: number, brightness?: number): void;
@@ -145,7 +145,7 @@ export interface ArrowWriter {
 const UP = new Vector3(0, 1, 0);
 
 /**
- * Pole strzałek rysowane jednym wywołaniem (instancedMesh) — do map pola: setki strzałek bez spadku płynności.
+ * Pole strzałek rysowane jednym wywołaniem (instancedMesh) – do map pola: setki strzałek bez spadku płynności.
  * `update` jest wołane w każdej klatce; ustaw w nim strzałki przez `w.set(...)`. Zero alokacji w pętli.
  *
  *   <ArrowField count={120} color={EM.E} update={(w) => { for (...) w.set(i, x, y, z, ex, ey, ez, len, jasnosc); }} />
@@ -164,7 +164,7 @@ export function ArrowField({
   width?: number;
   /** największa długość grotu (krótkie strzałki mają grot proporcjonalnie mniejszy) */
   head?: number;
-  /** "tail" — strzałka zaczyna się w punkcie; "center" — punkt jest w środku strzałki (igły, mapy pola) */
+  /** "tail" – strzałka zaczyna się w punkcie; "center" – punkt jest w środku strzałki (igły, mapy pola) */
   anchor?: "tail" | "center";
   update(w: ArrowWriter, dt: number): void;
 }) {
@@ -299,7 +299,7 @@ export function useDrag({
     tools.plane.setFromNormalAndCoplanarPoint(tools.n.set(...normal).normalize(), tools.p.set(...point));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, tools]);
-  // gdyby scena zniknęła w trakcie przeciągania — oddaj kamerę
+  // gdyby scena zniknęła w trakcie przeciągania – oddaj kamerę
   useEffect(
     () => () => {
       if (dragging.current && controls) controls.enabled = true;
@@ -342,7 +342,7 @@ export function useDrag({
 }
 
 /**
- * Grube odcinki (w pikselach ekranu) przeliczane w każdej klatce — do linii pola, fal i śladów, które się ruszają.
+ * Grube odcinki (w pikselach ekranu) przeliczane w każdej klatce – do linii pola, fal i śladów, które się ruszają.
  * Jedno wywołanie rysowania dla wszystkich odcinków; współrzędne wpisujesz prosto do tablicy, bez alokacji:
  *
  *   const seg = useFatSegments(200, { color: EM.E, width: 2 });
@@ -380,7 +380,7 @@ export function useFatSegments(
     obj.frustumCulled = false;
     obj.raycast = () => {};
     return obj;
-    // `fade` celowo poza zależnościami — to stały wzór wygaszania
+    // `fade` celowo poza zależnościami – to stały wzór wygaszania
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count, color, width, opacity]);
   useEffect(
@@ -405,11 +405,11 @@ export function useFatSegments(
 /**
  * Foton jako „pakiecik fali”: krótka sinusoida w dzwonowatej obwiedni. Wpisuje `segments` odcinków do tablicy
  * grubych odcinków (zob. useFatSegments), zaczynając od indeksu `o` (w liczbach, nie w odcinkach); zwraca nowy indeks.
- *   from      — skąd foton wyleciał,
- *   dir       — jednostkowy kierunek lotu,
- *   s0        — droga, jaką przebył środek pakiecika; rysujemy tylko część toru [min, max],
- *   lambda    — długość fali w jednostkach sceny (proporcjonalna do prawdziwej),
- *   amp/length/sigma — rozmiary pakiecika.
+ *   from      – skąd foton wyleciał,
+ *   dir       – jednostkowy kierunek lotu,
+ *   s0        – droga, jaką przebył środek pakiecika; rysujemy tylko część toru [min, max],
+ *   lambda    – długość fali w jednostkach sceny (proporcjonalna do prawdziwej),
+ *   amp/length/sigma – rozmiary pakiecika.
  * Pakiecik drga „do góry” (prostopadle do toru). Wszystkie fotony w scenach mają tę samą prędkość.
  */
 export function writeWavePacket(
@@ -466,7 +466,7 @@ export function packetLambda(nm: number): number {
   return (nm / 1000) * 0.62;
 }
 
-/** Światło do wyboru w scenach o fotonach: długość fali [nm] i kolor rysowania (dla niewidzialnego — umowny, jasnoszary). */
+/** Światło do wyboru w scenach o fotonach: długość fali [nm] i kolor rysowania (dla niewidzialnego – umowny, jasnoszary). */
 export const LIGHTS: Record<string, { nm: number; css: string; visible: boolean }> = {
   podczerwien: { nm: 1000, css: "#cfc4c0", visible: false },
   czerwone: { nm: 650, css: wavelengthToCss(650), visible: true },
@@ -474,5 +474,5 @@ export const LIGHTS: Record<string, { nm: number; css: string; visible: boolean 
   niebieskie: { nm: 460, css: wavelengthToCss(460), visible: true },
   nadfiolet: { nm: 300, css: "#cdc8ee", visible: false },
 };
-/** Energia fotonu czerwonego (650 nm) — jednostka odniesienia na wskaźnikach („czerwony = 1”). */
+/** Energia fotonu czerwonego (650 nm) – jednostka odniesienia na wskaźnikach („czerwony = 1”). */
 export const E_RED_EV = photonEnergyEV(650);

@@ -15,7 +15,7 @@ interface Placed {
 }
 
 /**
- * „Mapa wiedzy” — galaktyka podręcznika: rozdziały to gwiazdy na orbicie wokół przedmiotu,
+ * „Mapa wiedzy” – galaktyka podręcznika: rozdziały to gwiazdy na orbicie wokół przedmiotu,
  * tematy to planety ułożone w spiralę słonecznika wokół swojego rozdziału.
  */
 export function KnowledgeMap(props: {

@@ -1,15 +1,15 @@
 /**
- * Światło w porcjach — lampa, lecące fotony i ekran z czujnikami.
+ * Światło w porcjach – lampa, lecące fotony i ekran z czujnikami.
  * Elementy (id → YAML `parts`): lampa, foton, ekran, energia.
  * Wartości z `controls`/`state`:
- *   jasnosc — 0–100: ile fotonów na sekundę wysyła lampa (skala logarytmiczna: ok. 0,6 … 420 na sekundę)
- *   barwa   — podczerwien | czerwone | zielone | niebieskie | nadfiolet
- *   sumuj   — ekran sumuje trafienia (jak długie naświetlanie zdjęcia) zamiast gasnąć po rozbłysku
+ *   jasnosc – 0–100: ile fotonów na sekundę wysyła lampa (skala logarytmiczna: ok. 0,6 … 420 na sekundę)
+ *   barwa   – podczerwien | czerwone | zielone | niebieskie | nadfiolet
+ *   sumuj   – ekran sumuje trafienia (jak długie naświetlanie zdjęcia) zamiast gasnąć po rozbłysku
  *
- * Model: lampa wysyła fotony losowo w czasie (proces Poissona) — jasność zmienia TYLKO ich liczbę na sekundę.
+ * Model: lampa wysyła fotony losowo w czasie (proces Poissona) – jasność zmienia TYLKO ich liczbę na sekundę.
  * Każdy foton leci z tą samą prędkością do wylosowanego czujnika ekranu i oddaje mu całą swoją energię naraz.
  * Prawdopodobieństwo trafienia w dany czujnik wyznacza obrazek (uśmiechnięta buźka): przy dużej liczbie fotonów
- * widać gładki obraz, przy małej — pojedyncze rozbłyski, z których obraz dopiero się składa.
+ * widać gładki obraz, przy małej – pojedyncze rozbłyski, z których obraz dopiero się składa.
  * Energia jednego fotonu zależy tylko od barwy: E = h·c/λ (wskaźnik pokazuje ją względem fotonu czerwonego).
  * Długości fali „pakiecików” w scenie są proporcjonalne do prawdziwych.
  */
@@ -27,7 +27,7 @@ const NX = 20;
 const NY = 14;
 const PIX = 0.185;
 const SCREEN_Y = 0.25;
-const SPEED = 3.3; // prędkość fotonów w scenie [jedn./s] — taka sama dla każdej barwy
+const SPEED = 3.3; // prędkość fotonów w scenie [jedn./s] – taka sama dla każdej barwy
 const POOL = 1024; // fotony w locie (bufor kołowy)
 const DRAWN = 64; // tyle pakiecików rysujemy naraz
 const SEG = 30; // odcinków na pakiecik
@@ -220,7 +220,7 @@ function Model() {
         </mesh>
       </Part>
 
-      {/* snop światła — widoczny dopiero przy wielu fotonach na sekundę */}
+      {/* snop światła – widoczny dopiero przy wielu fotonach na sekundę */}
       <group position={[LAMP[0] + 0.3 + beamLen / 2, LAMP[1], 0]} scale={[1, H / W, 1]}>
         <mesh rotation={[Math.PI / 4, 0, Math.PI / 2]} raycast={noRaycast}>
           <coneGeometry args={[(W / 2) * Math.SQRT2, beamLen, 4, 1, true]} />
@@ -230,7 +230,7 @@ function Model() {
 
       <Part id="foton" anchor={[-0.4, 0.75, 0]} layer={1}>
         <primitive object={packets.object} />
-        {/* niewidoczny walec wzdłuż wiązki — żeby dało się kliknąć „foton” */}
+        {/* niewidoczny walec wzdłuż wiązki – żeby dało się kliknąć „foton” */}
         <mesh position={[(LAMP[0] + SCREEN_X) / 2, LAMP[1], 0]} rotation-z={Math.PI / 2}>
           <cylinderGeometry args={[0.7, 0.7, SCREEN_X - LAMP[0] - 1.4, 12]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -251,7 +251,7 @@ function Model() {
         </mesh>
       </Part>
 
-      {/* wskaźnik energii jednego fotonu — rurka wypełniona tym wyżej, im większa porcja */}
+      {/* wskaźnik energii jednego fotonu – rurka wypełniona tym wyżej, im większa porcja */}
       <Part id="energia" position={[LAMP[0] + 0.1, -1.26, 1.25]} anchor={[0, 1.75, 0]}>
         <mesh position={[0, 0.8, 0]}>
           <cylinderGeometry args={[0.13, 0.13, 1.6, 32, 1, true]} />
@@ -270,7 +270,7 @@ function Model() {
       </Part>
 
       <LiveReadout position={[LAMP[0] + 0.55, LAMP[1] + 1.0, 0]} label="fotonów na sekundę" get={() => `ok. ${rate < 10 ? fmt(rate, 1) : fmt(rate < 100 ? Math.round(rate) : Math.round(rate / 10) * 10, 0)}`} color={EM.metal} small />
-      <LiveReadout position={[LAMP[0] + 0.1, 0.72, 1.25]} label="energia 1 fotonu" get={() => `${fmt(energy, 2)} ×`} color={EM.energy} small />
+      <LiveReadout position={[LAMP[0] + 0.1, 0.72, 1.25]} label="energia fotonu (czerw. = 1)" get={() => `${fmt(energy, 2)} ×`} color={EM.energy} small />
       <LiveReadout position={[SCREEN_X, SCREEN_Y - H / 2 - 0.45, 0]} label="trafienia" get={() => String(hits.current)} color={EM.metal} small />
     </group>
   );

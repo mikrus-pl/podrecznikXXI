@@ -1,8 +1,8 @@
 /**
- * Porównywanie liczb — wieże klocków.
+ * Porównywanie liczb – wieże klocków.
  *
  * Dwie liczby (do 999), każda zbudowana z trzech wież: płytek-setek, słupków-dziesiątek i kostek-jedności.
- * Wysokość wieży = cyfra danego rzędu. Porównujemy od najwyższego rzędu: najpierw wieże setek, a gdy są równe —
+ * Wysokość wieży = cyfra danego rzędu. Porównujemy od najwyższego rzędu: najpierw wieże setek, a gdy są równe –
  * wieże dziesiątek, potem jedności. Między liczbami stoi znak <, > albo =.
  *
  * Elementy (id → YAML `parts`): setki, dziesiatki, jednosci (wieże obu liczb), znak.
@@ -50,7 +50,7 @@ function Item({ p, k, x }: { p: Place; k: number; x: number }) {
   );
 }
 
-/** Szklana „miarka” wokół wieży — podświetla wieże porównywane w danej chwili. */
+/** Szklana „miarka” wokół wieży – podświetla wieże porównywane w danej chwili. */
 function Glass({ x, p, on, win }: { x: number; p: Place; on: boolean; win: boolean }) {
   const mesh = useRef<Mesh>(null);
   const mat = useRef<MeshBasicMaterial>(null);
@@ -72,7 +72,7 @@ function Glass({ x, p, on, win }: { x: number; p: Place; on: boolean; win: boole
 
 type Sign = "<" | ">" | "=" | "?";
 
-/** Znak porównania z dwóch zaokrąglonych belek — płynnie zmienia się między <, > i =. */
+/** Znak porównania z dwóch zaokrąglonych belek – płynnie zmienia się między <, > i =. */
 function SignModel({ sign }: { sign: Sign }) {
   const b1 = useRef<Mesh>(null);
   const b2 = useRef<Mesh>(null);
@@ -211,7 +211,7 @@ function Towers() {
             const other = (who === "a" ? db : da)[p];
             return (
               <group key={who}>
-                {/* podstawka wieży — klikalna także wtedy, gdy wieża jest pusta */}
+                {/* podstawka wieży – klikalna także wtedy, gdy wieża jest pusta */}
                 <mesh position={[x, 0.01, 0]}>
                   <boxGeometry args={[DIMS[p][0] + 0.2, 0.02, DIMS[p][2] + 0.2]} />
                   <PartMaterial color={RZEDY[p].kolor} opacity={0.25} baseGlow={0.2} />
@@ -257,7 +257,7 @@ function Towers() {
           </b>
           <span style={{ color: KOLOR.muted }}>
             {" "}
-            — {a} {SLOWA[result]} {b}
+            – {a} {SLOWA[result]} {b}
           </span>
         </span>
       </Label>

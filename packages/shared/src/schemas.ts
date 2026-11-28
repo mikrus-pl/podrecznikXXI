@@ -269,3 +269,25 @@ export const LessonFrontmatterSchema = z.object({
   keywords: z.array(z.string()).default([]),
 });
 export type LessonFrontmatter = z.infer<typeof LessonFrontmatterSchema>;
+
+// ───────────────────────────── słownik pojęć od podstaw ─────────────────────────────
+
+export const GlossaryEntrySchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id pojęcia w kebab-case bez polskich znaków"),
+  term: z.string(),
+  /** Przedmioty, w których pojęcie jest aktywne (lub "wspolne" dla wszystkich) */
+  subjects: z.array(z.string()).min(1),
+  /** Odmiany i frazy rozpoznawane w tekście lekcji */
+  forms: z.array(z.string().min(2)).min(1),
+  /** Proste, nieokrężne wyjaśnienie po ludzku */
+  short: z.string(),
+  /** Głębsza intuicja dla pojęć elementarnych: „Co to właściwie znaczy?” */
+  deep: z.string().nullish(),
+  /** Krótki przykład z życia albo z zapisu */
+  example: z.string().nullish(),
+  /** Ścieżka do lekcji (lub sekcji z #kotwicą), w której pojęcie jest tłumaczone od podstaw */
+  lessonHref: z.string().nullish(),
+  /** Czytelna nazwa lekcji docelowej */
+  lessonTitle: z.string().nullish(),
+});
+export type GlossaryEntry = z.infer<typeof GlossaryEntrySchema>;

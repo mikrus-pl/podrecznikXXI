@@ -87,6 +87,18 @@ function checkWidget(name: string, spec: Record<string, unknown>): string[] {
   if (name === "steps") {
     if (!Array.isArray(spec.steps) || spec.steps.length === 0) errs.push("steps: oczekiwano niepustej listy kroków");
   }
+  if (name === "match" && Array.isArray(spec.pairs)) {
+    for (const p of spec.pairs as Record<string, unknown>[]) {
+      const extra = Object.keys(p ?? {}).filter((k) => k !== "left" && k !== "right");
+      if (extra.length) errs.push(`match: nieoczekiwane klucze (${extra.join(", ")}) – prawdopodobnie przecinek bez cudzysłowów w zapisie { left, right }`);
+    }
+  }
+  if (name === "flashcards" && Array.isArray(spec.cards)) {
+    for (const c of spec.cards as Record<string, unknown>[]) {
+      const extra = Object.keys(c ?? {}).filter((k) => k !== "front" && k !== "back");
+      if (extra.length) errs.push(`flashcards: nieoczekiwane klucze (${extra.join(", ")}) – prawdopodobnie przecinek bez cudzysłowów w zapisie { front, back }`);
+    }
+  }
   return errs;
 }
 for (const { manifest, dir } of store.textbooks.values()) {
@@ -114,6 +126,27 @@ for (const { manifest, dir } of store.textbooks.values()) {
         issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md`, message: (err as Error).message });
       }
     }
+}
+
+// słownik pojęć: weryfikacja unikalności ID oraz istnienia docelowych lekcji
+const seenTerms = new Set<string>();
+for (const entry of store.glossary) {
+  if (seenTerms.has(entry.id)) {
+    issues.push({ file: "catalog/glossary.json", message: `zduplikowane id pojęcia: ${entry.id}` });
+  }
+  seenTerms.add(entry.id);
+  if (entry.lessonHref) {
+    const m = /^\/lekcja\/([^/#]+)\/([^/#]+)(?:#.*)?$/.exec(entry.lessonHref);
+    if (!m) {
+      issues.push({ file: "catalog/glossary.json", message: `pojęcie ${entry.id}: nieprawidłowy adres lekcji ${entry.lessonHref}` });
+    } else {
+      const tb = store.curatedTextbook(m[1]!);
+      const lesson = tb?.manifest.chapters.flatMap((c) => c.lessons).find((l) => l.id === m[2]!);
+      if (!lesson || !lesson.hasContent) {
+        issues.push({ file: "catalog/glossary.json", message: `pojęcie ${entry.id}: docelowa lekcja ${m[1]}/${m[2]} nie istnieje lub nie ma treści` });
+      }
+    }
+  }
 }
 
 const s = store.stats();

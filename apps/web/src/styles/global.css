@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   Podręcznik XXI — system wizualny „Kosmos wiedzy”
+   Podręcznik XXI – system wizualny „Kosmos wiedzy”
    ciemne, spokojne tło · jeden akcent (limonka) · kolor przedmiotu tylko w detalach
    Zasada: kolor ma coś znaczyć. Tła i ramki są neutralne, poświaty tylko tam,
    gdzie coś jest aktywne (scena, wybrany element).
@@ -18,9 +18,9 @@
   --muted: #aeacc4;
   --dim: #7c7a95;
 
-  /* akcent marki — przyciski główne, zaznaczenie, fokus */
+  /* akcent marki – przyciski główne, zaznaczenie, fokus */
   --lime: #c8f257;
-  /* kolory znaczeniowe (statusy, poprawnie/błędnie) — przygaszone, bez neonu */
+  /* kolory znaczeniowe (statusy, poprawnie/błędnie) – przygaszone, bez neonu */
   --violet: #9d8cf5;
   --pink: #ec7aa2;
   --cyan: #6fcde6;
@@ -124,7 +124,7 @@ h4 {
   line-height: 1.05;
   letter-spacing: -0.02em;
   margin: 0;
-  /* krój nagłówków jest szeroki — długie słowa („prostopadłościany”) nie mogą wypychać kart;
+  /* krój nagłówków jest szeroki – długie słowa („prostopadłościany”) nie mogą wypychać kart;
      łamiemy tylko słowo, które samo nie mieści się w wierszu (bez dzielenia krótkich nagłówków) */
   overflow-wrap: break-word;
 }
@@ -211,7 +211,7 @@ p {
   color: var(--muted);
 }
 
-/* wyróżnione słowo w nagłówku — jeden spokojny kolor akcentu (bez tęczy i animacji) */
+/* wyróżnione słowo w nagłówku – jeden spokojny kolor akcentu (bez tęczy i animacji) */
 .gradient-text {
   color: var(--accent);
 }

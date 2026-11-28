@@ -1,0 +1,341 @@
+import {
+  cloneElement,
+  createContext,
+  Fragment,
+  isValidElement,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
+import { Link } from "react-router";
+import type { GlossaryEntry } from "@podrecznik/shared";
+import { useGlossary } from "../lib/api";
+import "./glossary.css";
+
+interface CompiledGlossary {
+  regex: RegExp;
+  lookup: Map<string, { entry: GlossaryEntry; exactCase: boolean; canonicalForm: string }>;
+}
+
+interface GlossaryContextValue {
+  compiled: CompiledGlossary | null;
+  currentHref?: string;
+  accentColor?: string;
+}
+
+const GlossaryContext = createContext<GlossaryContextValue>({ compiled: null });
+
+const SAFE_INLINE_TAGS = new Set(["strong", "em", "b", "i", "u", "del", "s", "mark", "small"]);
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function isAllCapsAcronym(s: string): boolean {
+  return s === s.toUpperCase() && s !== s.toLowerCase();
+}
+
+function compileGlossary(entries: GlossaryEntry[], subjectId?: string): CompiledGlossary | null {
+  const relevant = entries.filter(
+    (e) => e.subjects.includes("wspolne") || (subjectId ? e.subjects.includes(subjectId) : true),
+  );
+  if (relevant.length === 0) return null;
+
+  const lookup = new Map<string, { entry: GlossaryEntry; exactCase: boolean; canonicalForm: string }>();
+  const forms: string[] = [];
+
+  for (const entry of relevant) {
+    for (const rawForm of entry.forms) {
+      const form = rawForm.trim();
+      if (form.length < 2) continue;
+      const key = form.toLocaleLowerCase("pl");
+      if (!lookup.has(key)) {
+        lookup.set(key, { entry, exactCase: isAllCapsAcronym(form), canonicalForm: form });
+        forms.push(form);
+      }
+    }
+  }
+  if (forms.length === 0) return null;
+
+  // Najdłuższe frazy najpierw – „pole elektromagnetyczne” wygrywa przed „pole elektryczne” i „pole”
+  forms.sort((a, b) => b.length - a.length);
+  const pattern = `(?<![\\p{L}\\p{N}])(?:${forms.map(escapeRegex).join("|")})(?![\\p{L}\\p{N}])`;
+  return { regex: new RegExp(pattern, "giu"), lookup };
+}
+
+function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: ReactNode }) {
+  const { currentHref, accentColor } = useContext(GlossaryContext);
+  const [open, setOpen] = useState(false);
+  const [coords, setCoords] = useState<{ top: number; left: number; below: boolean } | null>(null);
+  const triggerRef = useRef<HTMLSpanElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const openTimer = useRef<number | null>(null);
+  const closeTimer = useRef<number | null>(null);
+  const popoverId = useId();
+
+  const clearTimers = () => {
+    if (openTimer.current !== null) {
+      window.clearTimeout(openTimer.current);
+      openTimer.current = null;
+    }
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const place = useCallback(() => {
+    const el = triggerRef.current;
+    if (!el) return;
+    const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
+    const popW = Math.min(390, window.innerWidth - 24);
+    const popH = popoverRef.current?.offsetHeight ?? 240;
+    const spaceAbove = rect.top - 78; // uwzględnia górny pasek nawigacji
+    const below = spaceAbove < popH + 14;
+    const top = below
+      ? Math.min(window.innerHeight - popH - 12, rect.bottom + 10)
+      : Math.max(12, rect.top - popH - 10);
+    const idealLeft = rect.left + rect.width / 2 - popW / 2;
+    const left = Math.max(12, Math.min(window.innerWidth - popW - 12, idealLeft));
+    setCoords({ top, left, below });
+  }, []);
+
+  const showNow = useCallback(() => {
+    clearTimers();
+    setOpen(true);
+  }, []);
+
+  const scheduleOpen = () => {
+    if (closeTimer.current !== null) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    if (open) return;
+    openTimer.current = window.setTimeout(() => setOpen(true), 60);
+  };
+
+  const scheduleClose = (delay = 180) => {
+    if (openTimer.current !== null) {
+      window.clearTimeout(openTimer.current);
+      openTimer.current = null;
+    }
+    closeTimer.current = window.setTimeout(() => setOpen(false), delay);
+  };
+
+  const closeNow = useCallback(() => {
+    clearTimers();
+    setOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    place();
+    // Po wyrenderowaniu dokładnej wysokości dymku poprawiamy pozycję nad słowem
+    const raf = window.requestAnimationFrame(place);
+    const onScroll = () => closeNow();
+    const onResize = () => place();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeNow();
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (triggerRef.current?.contains(target) || popoverRef.current?.contains(target)) return;
+      closeNow();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, [open, place, closeNow]);
+
+  useEffect(() => () => clearTimers(), []);
+
+  const href = entry.lessonHref ?? null;
+  const [targetPath, targetHash] = href ? href.split("#") : [null, null];
+  const sameLesson = Boolean(targetPath && currentHref && targetPath === currentHref);
+
+  return (
+    <>
+      <span
+        ref={triggerRef}
+        className={`term-ref${open ? " is-open" : ""}`}
+        tabIndex={0}
+        role="button"
+        aria-expanded={open}
+        aria-describedby={open ? popoverId : undefined}
+        onMouseEnter={scheduleOpen}
+        onMouseLeave={() => scheduleClose(180)}
+        onFocus={showNow}
+        onBlur={(e) => {
+          if (popoverRef.current?.contains(e.relatedTarget as Node)) return;
+          scheduleClose(120);
+        }}
+        onClick={(e) => {
+          e.stopPropagation();
+          setOpen((v) => !v);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen((v) => !v);
+          }
+        }}
+      >
+        {children}
+      </span>
+      {open &&
+        createPortal(
+          <div
+            ref={popoverRef}
+            id={popoverId}
+            role="tooltip"
+            className="term-popover"
+            style={
+              {
+                top: coords ? `${coords.top}px` : "-9999px",
+                left: coords ? `${coords.left}px` : "-9999px",
+                visibility: coords ? "visible" : "hidden",
+                "--el": accentColor,
+              } as CSSProperties
+            }
+            onMouseEnter={() => {
+              if (closeTimer.current !== null) {
+                window.clearTimeout(closeTimer.current);
+                closeTimer.current = null;
+              }
+            }}
+            onMouseLeave={() => scheduleClose(140)}
+          >
+            <div className="term-popover-head">
+              <span className="term-popover-title">{entry.term}</span>
+              <span className="term-badge">pojęcie od podstaw</span>
+            </div>
+            <p className="term-short">{entry.short}</p>
+            {entry.deep && (
+              <div className="term-deep">
+                <span className="term-deep-label">Co to właściwie znaczy?</span>
+                <p>{entry.deep}</p>
+              </div>
+            )}
+            {entry.example && (
+              <p className="term-example">
+                <strong>Przykład:</strong> {entry.example}
+              </p>
+            )}
+            {href && (
+              <div className="term-footer">
+                {sameLesson ? (
+                  targetHash ? (
+                    <a href={`#${targetHash}`} className="term-link" onClick={closeNow}>
+                      <span>Przejdź do pełnego wyjaśnienia w tej lekcji</span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  ) : (
+                    <p className="term-here">Właśnie czytasz lekcję, która tłumaczy to pojęcie od podstaw.</p>
+                  )
+                ) : (
+                  <Link to={href} className="term-link" onClick={closeNow}>
+                    <span>Zobacz od podstaw: {entry.lessonTitle ?? "lekcja wprowadzająca"}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
+function annotateString(text: string, compiled: CompiledGlossary): ReactNode {
+  const { regex, lookup } = compiled;
+  regex.lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let lastIndex = 0;
+  let parts: ReactNode[] | null = null;
+
+  while ((match = regex.exec(text)) !== null) {
+    const matched = match[0];
+    const hit = lookup.get(matched.toLocaleLowerCase("pl"));
+    if (!hit) continue;
+    if (hit.exactCase && matched !== hit.canonicalForm) continue;
+
+    if (!parts) parts = [];
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <TermTooltip key={`${hit.entry.id}-${match.index}`} entry={hit.entry}>
+        {matched}
+      </TermTooltip>,
+    );
+    lastIndex = match.index + matched.length;
+  }
+
+  if (!parts) return text;
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+}
+
+function annotateNode(node: ReactNode, compiled: CompiledGlossary): ReactNode {
+  if (typeof node === "string") return annotateString(node, compiled);
+  if (Array.isArray(node)) return node.map((child, idx) => <Fragment key={idx}>{annotateNode(child, compiled)}</Fragment>);
+  if (isValidElement(node)) {
+    if (typeof node.type === "string" && SAFE_INLINE_TAGS.has(node.type)) {
+      const el = node as ReactElement<{ children?: ReactNode }>;
+      return cloneElement(el, undefined, annotateNode(el.props.children, compiled));
+    }
+    return node;
+  }
+  return node;
+}
+
+export function GlossaryProvider({
+  subjectId,
+  currentHref,
+  accentColor,
+  children,
+}: {
+  subjectId?: string;
+  currentHref?: string;
+  accentColor?: string;
+  children: ReactNode;
+}) {
+  const { data } = useGlossary();
+  const compiled = useMemo(
+    () => (data?.entries ? compileGlossary(data.entries, subjectId) : null),
+    [data?.entries, subjectId],
+  );
+  const value = useMemo(
+    () => ({ compiled, currentHref, accentColor }),
+    [compiled, currentHref, accentColor],
+  );
+  return <GlossaryContext.Provider value={value}>{children}</GlossaryContext.Provider>;
+}
+
+export function useGlossaryAnnotator(enabled = true) {
+  const { compiled } = useContext(GlossaryContext);
+  return useCallback(
+    (node: ReactNode): ReactNode => {
+      if (!enabled || !compiled) return node;
+      return annotateNode(node, compiled);
+    },
+    [enabled, compiled],
+  );
+}

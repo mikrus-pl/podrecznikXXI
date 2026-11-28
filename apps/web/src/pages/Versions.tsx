@@ -37,7 +37,7 @@ export function VersionsPage() {
         </h1>
         <p className="muted" style={{ maxWidth: 640 }}>
           Reformy wchodzą rocznikami: w tym samym roku szkolnym różne klasy mogą uczyć się według różnych podstaw. Tu widać, co
-          obowiązuje gdzie — i od kiedy.
+          obowiązuje gdzie – i od kiedy.
         </p>
       </header>
 
@@ -134,7 +134,7 @@ export function VersionsPage() {
                     {(["sp", "lo"] as const).flatMap((s) =>
                       (s === "sp" ? [1, 2, 3, 4, 5, 6, 7, 8] : [1, 2, 3, 4]).map((g) => {
                         const v = impl?.matrix?.[y]?.[s]?.[String(g)];
-                        const label = v ? v.replace("pp", "’").replace("’20", "’") : "—";
+                        const label = v ? v.replace("pp", "’").replace("’20", "’") : "–";
                         const gradeText = s === "sp" ? `SP kl. ${toRoman(g)}` : `LO kl. ${g}`;
                         return (
                           <td key={`${s}${g}`}>
@@ -143,14 +143,14 @@ export function VersionsPage() {
                                 to={`/nauka?v=${v}&s=${s}&g=${g}`}
                                 className="cell cell-link"
                                 style={{ "--v": colorFor(v) } as CSSProperties}
-                                title={`${y}, ${gradeText}: ${v.replace("pp", "PP ")} — kliknij, aby otworzyć przedmioty`}
+                                title={`${y}, ${gradeText}: ${v.replace("pp", "PP ")} – kliknij, aby otworzyć przedmioty`}
                                 aria-label={`${y}, ${gradeText}, ${v.replace("pp", "PP ")}`}
                               >
                                 {label}
                               </Link>
                             ) : (
                               <span className="cell" style={{ "--v": "transparent" } as CSSProperties}>
-                                —
+                                –
                               </span>
                             )}
                           </td>

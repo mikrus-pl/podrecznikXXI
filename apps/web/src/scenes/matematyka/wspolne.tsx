@@ -1,7 +1,7 @@
 /**
- * Wspólne elementy scen matematycznych (plik pomocniczy — bez `.scene`, więc nie jest sceną).
+ * Wspólne elementy scen matematycznych (plik pomocniczy – bez `.scene`, więc nie jest sceną).
  *
- * - kolory rzędów (jedności, dziesiątki, setki, tysiące) — te same we wszystkich scenach i w tekstach lekcji,
+ * - kolory rzędów (jedności, dziesiątki, setki, tysiące) – te same we wszystkich scenach i w tekstach lekcji,
  * - tekstura „kratki” i prostopadłościan z kratką (klocki dziesiątkowe),
  * - podpisy HTML nad modelem 3D,
  * - formatowanie liczb po polsku (grupy po trzy cyfry, zapis słowny).
@@ -11,7 +11,7 @@ import { Html } from "@react-three/drei";
 import { BoxGeometry, CanvasTexture, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
 import type { Vec3 } from "../kit";
 
-/** Kolory rzędów: jedności — żółte, dziesiątki — niebieskie, setki — różowe, tysiące — fioletowe. */
+/** Kolory rzędów: jedności – żółte, dziesiątki – niebieskie, setki – różowe, tysiące – fioletowe. */
 export const RZEDY = [
   { id: "jednosci", nazwa: "jedności", skrot: "J", kolor: "#ffcc33" },
   { id: "dziesiatki", nazwa: "dziesiątki", skrot: "D", kolor: "#38e8ff" },
@@ -72,7 +72,7 @@ export function gridTexture(): Texture {
 
 /**
  * Prostopadłościan, na którego ścianach kratka ma bok `cell` (UV liczone z położenia wierzchołków).
- * Dzięki temu słupek 1×10×1 ma na boku dokładnie 10 kratek, a płytka 10×10 — sto.
+ * Dzięki temu słupek 1×10×1 ma na boku dokładnie 10 kratek, a płytka 10×10 – sto.
  */
 export function gridBox(w: number, h: number, d: number, cell: number) {
   const g = new BoxGeometry(w, h, d);
@@ -120,7 +120,7 @@ export interface LabelProps {
   font?: string;
 }
 
-/** Podpis nad modelem 3D (zwykły HTML — nie pobiera fontów, zawsze ostry). */
+/** Podpis nad modelem 3D (zwykły HTML – nie pobiera fontów, zawsze ostry). */
 export function Label({ position, children, size = 16, color, opacity = 1, style, font }: LabelProps) {
   return (
     <Html position={position} center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
@@ -215,7 +215,7 @@ export const bounceOut = (x: number) => {
 
 /**
  * Płynne przejście liczb w scenach SVG (requestAnimationFrame): zwraca bieżące wartości zmierzające do `target`.
- * `enabled = false` (np. ograniczenie ruchu) — od razu wartości docelowe.
+ * `enabled = false` (np. ograniczenie ruchu) – od razu wartości docelowe.
  */
 export function useTween(target: number[], rate = 6, enabled = true): number[] {
   const [cur, setCur] = useState(target);

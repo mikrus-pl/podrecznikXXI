@@ -1,13 +1,13 @@
 /**
- * Podział komórki (mitoza i podział cytoplazmy) — „każda komórka powstaje z innej komórki”.
- * Model ma 4 chromosomy (u człowieka jest ich 46); kolory chromosomów są umowne — pokazują, że każda
+ * Podział komórki (mitoza i podział cytoplazmy) – „każda komórka powstaje z innej komórki”.
+ * Model ma 4 chromosomy (u człowieka jest ich 46); kolory chromosomów są umowne – pokazują, że każda
  * komórka potomna dostaje komplet tych samych chromosomów.
  * Elementy (id → YAML `parts`): blona, cytoplazma, jadro, chromosomy, wrzeciono.
  * Stan (`state` / `controls`):
- *   postep (0) — 0…100: 0–15 komórka rośnie i podwaja DNA, 15–32 chromosomy stają się widoczne, 32–45 ustawiają się
+ *   postep (0) – 0…100: 0–15 komórka rośnie i podwaja DNA, 15–32 chromosomy stają się widoczne, 32–45 ustawiają się
  *                w środku, 45–62 rozchodzą się do biegunów, 62–80 powstają dwa nowe jądra, 80–100 cytoplazma
  *                przewęża się i powstają dwie komórki potomne,
- *   odtwarzaj (false) — podział odtwarza się sam, w pętli.
+ *   odtwarzaj (false) – podział odtwarza się sam, w pętli.
  */
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -54,7 +54,7 @@ function Membrane({ u }: { u: { current: number } }) {
       const ex = x * s.grow * s.sx;
       const ey = y * s.grow;
       const ez = z * s.grow;
-      // kształt 2: dwie kule potomne — każda połowa sfery „zwija się” w osobną kulę (bruzda podziałowa)
+      // kształt 2: dwie kule potomne – każda połowa sfery „zwija się” w osobną kulę (bruzda podziałowa)
       const side = x >= 0 ? 1 : -1;
       const th = Math.acos(Math.min(1, Math.abs(x))) * 2;
       const ryz = Math.hypot(y, z) || 1;

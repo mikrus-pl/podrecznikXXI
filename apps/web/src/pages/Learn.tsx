@@ -119,7 +119,7 @@ export function LearnPage() {
         </h1>
         <p className="muted">
           Wybierz podstawę programową, szkołę, klasę i przedmiot, aby otworzyć interaktywny spis treści. Każdy wybór zapisuje
-          się w adresie strony — możesz go wysłać uczniom albo rodzicom.
+          się w adresie strony – możesz go wysłać uczniom albo rodzicom.
         </p>
         <p className="learn-map-link">
           Nie wiesz, co już ma lekcje?{" "}
@@ -129,7 +129,7 @@ export function LearnPage() {
         </p>
         {preselectedSubject && !g && (
           <p className="learn-preselected">
-            Wybrany przedmiot: <strong>{preselectedSubject.name}</strong> — wskaż poniżej podstawę, szkołę i klasę.
+            Wybrany przedmiot: <strong>{preselectedSubject.name}</strong> – wskaż poniżej podstawę, szkołę i klasę.
           </p>
         )}
       </header>
@@ -306,7 +306,7 @@ export function LearnPage() {
         )}
       </Step>
 
-      <Step id="krok-zakres" n="05" title="Zakres i wariant" locked={!offer} hint={!needsLevel && !needsVariant && offer ? "Ten przedmiot nie dzieli się na zakresy — możesz startować." : undefined}>
+      <Step id="krok-zakres" n="05" title="Zakres i wariant" locked={!offer} hint={!needsLevel && !needsVariant && offer ? "Ten przedmiot nie dzieli się na zakresy – możesz startować." : undefined}>
         {needsLevel && (
           <div className="levels">
             {(["podstawowy", "rozszerzony"] as const)
@@ -323,7 +323,7 @@ export function LearnPage() {
                   <span>
                     <strong>Zakres {l}</strong>
                     <span className="muted">
-                      {l === "podstawowy" ? "Dla wszystkich uczniów — fundament przedmiotu." : "Pogłębiony — z myślą o maturze rozszerzonej i studiach."}
+                      {l === "podstawowy" ? "Dla wszystkich uczniów – fundament przedmiotu." : "Pogłębiony – z myślą o maturze rozszerzonej i studiach."}
                     </span>
                   </span>
                 </button>

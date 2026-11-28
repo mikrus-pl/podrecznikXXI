@@ -118,13 +118,13 @@ export function CurriculumPage() {
 
       {version?.status === "projekt" && (
         <div className="toc-notice" style={{ marginBottom: 20 }}>
-          ⚠ To <strong>projekt</strong> podstawy programowej, a nie obowiązujące rozporządzenie — treść może się jeszcze zmienić.
+          ⚠ To <strong>projekt</strong> podstawy programowej, a nie obowiązujące rozporządzenie – treść może się jeszcze zmienić.
         </div>
       )}
 
       {d.description && !f && (
         <details className="cur-description">
-          <summary>O przedmiocie — wstęp z podstawy programowej</summary>
+          <summary>O przedmiocie – wstęp z podstawy programowej</summary>
           <p className="muted">{d.description}</p>
         </details>
       )}
@@ -133,7 +133,7 @@ export function CurriculumPage() {
 
       {d.generalGoals.length > 0 && !f && (
         <section className="cur-goals">
-          <h2>Cele kształcenia — wymagania ogólne</h2>
+          <h2>Cele kształcenia – wymagania ogólne</h2>
           <ol>
             {d.generalGoals.map((g) => (
               <li key={g.code}>
@@ -149,7 +149,7 @@ export function CurriculumPage() {
       )}
 
       <section className="cur-sections">
-        <h2>Treści nauczania — wymagania szczegółowe</h2>
+        <h2>Treści nauczania – wymagania szczegółowe</h2>
         {sections.map((s) => (
           <details key={s.code} className="cur-section" open={Boolean(f) || sections.length <= 6 || s.items.some((it) => it.code === focus || focus?.startsWith(`${it.code}.`))}>
             <summary>

@@ -1,19 +1,19 @@
 /**
- * Rodzina fal elektromagnetycznych — taśma widma jak skala starego radia.
+ * Rodzina fal elektromagnetycznych – taśma widma jak skala starego radia.
  * Elementy (id → YAML `parts`): radio, mikrofale, podczerwien, widzialne, nadfiolet, rentgen, gamma, oko, tasma.
  * Wartości z `controls`/`state`:
- *   miejsce — miejsce w widmie 0–100 (skala logarytmiczna: 0 = fala o długości 1 km, 100 = 1 pm), domyślnie 61,7
- *   lupa    — powiększenie pasma widzialnego (szeroka tęcza pod taśmą), domyślnie false
- *   calosc  — całe widmo naraz (taśma zmniejszona do kadru), domyślnie false
+ *   miejsce – miejsce w widmie 0–100 (skala logarytmiczna: 0 = fala o długości 1 km, 100 = 1 pm), domyślnie 61,7
+ *   lupa    – powiększenie pasma widzialnego (szeroka tęcza pod taśmą), domyślnie false
+ *   calosc  – całe widmo naraz (taśma zmniejszona do kadru), domyślnie false
  *
- * Suwak przesuwa TAŚMĘ pod nieruchomym wskaźnikiem (jak skalę radia), więc kamera stoi w miejscu — w krokach
+ * Suwak przesuwa TAŚMĘ pod nieruchomym wskaźnikiem (jak skalę radia), więc kamera stoi w miejscu – w krokach
  * przewodnika podawaj `camera`/`target` równe kadrowi sceny, żeby `focus` tylko podświetlał stację.
  * Kliknięcie stacji przy odkrywaniu samo przewija taśmę do jej pasma.
  *
  * Fizyka: oś jest logarytmiczna (15 rzędów wielkości), pasmo widzialne 380–750 nm ma uczciwą szerokość
  * (0,3 jednego rzędu). Długość fali i częstotliwość (f = c/λ) w odczycie są liczone z położenia wskaźnika.
  * Umowne: długość „żywej” fali na ekranie (kurczy się ok. 27 razy, a nie biliard razy), jej prędkość na ekranie
- * (stała — jak w próżni), ostre granice pasm (naprawdę pasma na siebie zachodzą).
+ * (stała – jak w próżni), ostre granice pasm (naprawdę pasma na siebie zachodzą).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -104,7 +104,7 @@ function sizeLike(m: number): string {
   return "fala mniejsza niż atom";
 }
 
-/** Wspólny stan widoku — liczy go Model, czytają stacje, oko i fala. */
+/** Wspólny stan widoku – liczy go Model, czytają stacje, oko i fala. */
 interface View {
   /** wygładzone miejsce w widmie (0–100) */
   m: number;
@@ -180,7 +180,7 @@ function Tape() {
   );
 }
 
-/** Powiększone pasmo widzialne — szeroka tęcza pod taśmą. */
+/** Powiększone pasmo widzialne – szeroka tęcza pod taśmą. */
 function Lens({ view }: { view: RefObject<View> }) {
   const W = 5.2;
   const H = 1.04;
@@ -647,7 +647,7 @@ function Eye({ view }: { view: RefObject<View> }) {
   return (
     <group position={[X_EYE, Y_WAVE, 0]}>
       <Part id="oko" anchor={[0.06, 0.52, 0.2]}>
-        {/* patrzy w lewo — stamtąd nadbiega fala */}
+        {/* patrzy w lewo – stamtąd nadbiega fala */}
         <group rotation-y={-Math.PI / 2 + 0.5}>
           <mesh>
             <sphereGeometry args={[R, 40, 28]} />
@@ -687,7 +687,7 @@ function useSettled() {
   return ok;
 }
 
-/** Odczyt: pasmo, długość fali, częstotliwość i porównanie rozmiaru — liczone z położenia wskaźnika. */
+/** Odczyt: pasmo, długość fali, częstotliwość i porównanie rozmiaru – liczone z położenia wskaźnika. */
 function Card({ view }: { view: RefObject<View> }) {
   const settled = useSettled();
   const name = useRef<HTMLDivElement>(null);
@@ -710,7 +710,7 @@ function Card({ view }: { view: RefObject<View> }) {
   if (!settled) return null;
   const dim = { color: "#a9a8c4", fontSize: 10, letterSpacing: "0.04em" } as const;
   return (
-    // karta „stoi” dolną krawędzią tuż nad falą i rośnie w górę — na wąskim płótnie nie zasłania fali
+    // karta „stoi” dolną krawędzią tuż nad falą i rośnie w górę – na wąskim płótnie nie zasłania fali
     <Html position={[-0.75, Y_WAVE + 0.5, 0]} zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
       <div
         style={{
@@ -774,7 +774,7 @@ function Model() {
     const lg = logOfPlace(v.m);
     v.band = bandIndex(lg);
     v.nm = 10 ** lg * 1e9;
-    // bez lupy pod taśmą jest pusto — całość zjeżdża wtedy trochę niżej, na środek kadru
+    // bez lupy pod taśmą jest pusto – całość zjeżdża wtedy trochę niżej, na środek kadru
     if (root.current) root.current.position.y = -0.62 * (1 - v.lens);
     const s = S_OVER + (1 - S_OVER) * v.z;
     const u = uOfLog(lg);
@@ -803,7 +803,7 @@ function Model() {
         </group>
       </Part>
 
-      {/* wskaźnik — stoi w miejscu, taśma przesuwa się pod nim */}
+      {/* wskaźnik – stoi w miejscu, taśma przesuwa się pod nim */}
       <group ref={cursor}>
         <mesh position={[0, 0, 0.05]} raycast={noRaycast}>
           <boxGeometry args={[0.03, TH + 0.34, 0.012]} />

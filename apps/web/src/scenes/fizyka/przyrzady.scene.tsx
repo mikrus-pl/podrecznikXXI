@@ -1,8 +1,8 @@
 /**
- * Stół z przyrządami pomiarowymi — scena do lekcji „Pomiar: liczba, jednostka i przyrząd”.
+ * Stół z przyrządami pomiarowymi – scena do lekcji „Pomiar: liczba, jednostka i przyrząd”.
  * Elementy (id → YAML `parts`): linijka, stoper, termometr, waga, menzurka, silomierz, miernik.
  * Wartości z `controls`/`state`:
- *   etykiety — pokaż nad przyrządami mierzoną wielkość i jednostkę (domyślnie false)
+ *   etykiety – pokaż nad przyrządami mierzoną wielkość i jednostkę (domyślnie false)
  * Przyrządy żyją: wskazówka stopera biegnie, termometr powoli się nagrzewa w ciepłej wodzie,
  * ciężarek na siłomierzu lekko się kołysze. Rozmiary przyrządów są umowne (nie w jednej skali).
  */
@@ -125,7 +125,7 @@ function Thermometer() {
   const BOTTOM = 0.12; // −10 °C
   const SPAN = 0.95; // od −10 do 50 °C
   useFrame((_, dt) => {
-    // termometr dochodzi do temperatury wody (38 °C) — wolno, jak prawdziwy
+    // termometr dochodzi do temperatury wody (38 °C) – wolno, jak prawdziwy
     temp.current = damp(temp.current, 38, dt, 0.25);
     const h = ((temp.current + 10) / 60) * SPAN + BOTTOM - 0.02;
     if (column.current) {

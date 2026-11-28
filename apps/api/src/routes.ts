@@ -7,6 +7,7 @@ import {
   StageIdSchema,
   textbookId,
   type CatalogResponse,
+  type GlossaryResponse,
   type ImplementationResponse,
   type Level,
   type LessonResponse,
@@ -89,6 +90,14 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
       matrix: store.matrix?.matrix ?? {},
       notes: store.matrix?.notes ?? null,
       verified: store.matrixVerified,
+    };
+  });
+
+  app.get("/api/glossary", async (): Promise<GlossaryResponse> => {
+    const store = getStore();
+    return {
+      entries: store.glossary,
+      contentRevision: store.revision,
     };
   });
 

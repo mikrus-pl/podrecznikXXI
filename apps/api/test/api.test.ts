@@ -1,7 +1,7 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { LessonResponse, MapResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
+import type { GlossaryResponse, LessonResponse, MapResponse, OfferingsResponse, RequirementSetResponse, SearchResponse, TocResponse } from "@podrecznik/shared";
 import { buildApp } from "../src/app.js";
 import { ContentStore } from "../src/content/store.js";
 import { cleanTitle, generateTextbook, lessonTitleFromRequirement, sectionsForGrade } from "../src/content/toc.js";
@@ -165,6 +165,15 @@ describe("API", () => {
     expect(body.requirements).toEqual([{ code: "II.1", text: "opisuje feudalizm" }]);
     expect(body.next?.id).toBe("rycerze");
     expect((await app.inject("/api/lessons/pp2025-sp-5-historia/..%2F..%2Fsecret")).statusCode).toBe(404);
+  });
+
+  it("GET /api/glossary", async () => {
+    const app = await appP;
+    const res = await app.inject("/api/glossary");
+    expect(res.statusCode).toBe(200);
+    const body = res.json<GlossaryResponse>();
+    expect(Array.isArray(body.entries)).toBe(true);
+    expect(body.contentRevision).toBeTruthy();
   });
 
   it("GET /api/search — bez polskich znaków", async () => {

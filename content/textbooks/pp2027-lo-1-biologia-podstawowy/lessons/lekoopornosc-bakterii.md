@@ -1,0 +1,123 @@
+---
+title: "Lekooporność bakterii: ewolucja na naszych oczach"
+requirements: ["I.4", "V.1"]
+minutes: 45
+status: szkic
+goals:
+  - porównasz budowę i sposób namnażania się bakterii oraz wirusów,
+  - wyjaśnisz, dlaczego antybiotyki leczą zakażenia bakteryjne, a są całkowicie nieskuteczne wobec infekcji wirusowych,
+  - wytłumaczysz mechanizm powstawania lekooporności bakterii jako przykład działania doboru naturalnego,
+  - uzasadnisz, dlaczego przerywanie przepisanej antybiotykoterapii sprzyja powstawaniu szczepów opornych.
+keywords: [bakterie, wirusy, antybiotyk, lekooporność, dobór naturalny, mutacja, infekcja bakteryjna, infekcja wirusowa]
+---
+
+## Dlaczego lekarz odmawia antybiotyku przy przeziębieniu?
+
+Masz wysoką gorączkę, katar i ból gardła. Wiele osób myśli wtedy: „Wezmę antybiotyk, na pewno szybciej przejdzie”. Lekarz po badaniu mówi jednak stanowczo: „To infekcja wirusowa, tutaj antybiotyk nic nie pomoże, a może wręcz zaszkodzić”.
+
+Aby zrozumieć, dlaczego ma rację i dlaczego na całym świecie rośnie problem tak zwanych **superbakterii**, trzeba porównać dwa zupełnie różne obiekty biologiczne: **bakterie** i **wirusy**.
+
+## Bakteria a wirus: dwa zupełnie inne światy
+
+Bakterie to pełnoprawne, żywe **komórki** (choć bez jądra komórkowego), które same przeprowadzają przemianę materii i same się dzielą. Wirusy **nie są komórkami** i w ogóle nie prowadzą własnego metabolizmu. Poza żywą komórką wirus jest bezczynną cząstką zbudowaną z materiału genetycznego (DNA lub RNA) zamkniętego w białkowej otoczce (kapsydzie).
+
+| cecha | bakteria | wirus |
+|---|---|---|
+| budowa | pojedyncza żywa komórka ze ścianą komórkową, błoną, cytozolem, rybosomami i DNA | brak budowy komórkowej: kwas nukleinowy (DNA lub RNA) w otoczce białkowej (czasem z dodatkową osłonką lipidową) |
+| własny metabolizm | tak, sama pobiera substancje i wytwarza białka | nie, nie produkuje własnych białek ani energii |
+| sposób namnażania | samodzielny podział komórki (z jednej powstają dwie) | wnika do żywej komórki gospodarza i przejmuje jej maszynerię, zmuszając ją do produkcji kopii wirusa |
+| przykłady chorób | angina paciorkowcowa, gruźlica, borelioza, salmonelloza | przeziębienie, grypa, COVID-19, ospa wietrzna, odra |
+| czy działają antybiotyki | **tak** (odpowiednio dobrany antybiotyk) | **nie** – antybiotyki w ogóle nie działają na wirusy |
+
+```callout
+kind: zapamietaj
+title: Dlaczego antybiotyk nie działa na wirusa?
+text: 'Antybiotyki są substancjami wycelowanymi w konkretne elementy **komórki bakteryjnej**: na przykład blokują budowę ściany komórkowej bakterii albo zatrzymują pracę bakteryjnych rybosomów wytwarzających białka. Wirus **nie ma ani ściany komórkowej, ani własnych rybosomów**, więc antybiotyk nie ma w nim w co uderzyć. Przyjmowanie antybiotyku na przeziębienie lub grypę nie leczy infekcji, a przy okazji niszczy pożyteczne bakterie w naszych jelitach.'
+```
+
+## Jak powstaje lekooporność bakterii?
+
+Ewolucja kojarzy się zwykle z milionami lat i skamieniałościami dinozaurów. U bakterii możemy ją jednak oglądać na żywo w ciągu kilku dni, ponieważ jedna bakteria potrafi dzielić się co 20–30 minut. W ciągu doby z garstki komórek powstają miliardy potomków.
+
+Tu pojawia się najczęstsze nieporozumienie: wiele osób sądzi, że to antybiotyk „zmusza” bakterie do nauczenia się obrony albo że to ludzki organizm „uodparnia się na lek”. Oba te wyobrażenia są fałszywe. To **bakterie** stają się oporne na lek, a mechanizmem jest czysty **dobór naturalny**.
+
+```steps
+title: Powstawanie lekooporności krok po kroku
+steps:
+  - icon: 🦠
+    title: 1. Zróżnicowana populacja przed podaniem leku
+    text: W organizmie chorej osoby namnażają się miliardy bakterii. Przy tak ogromnej liczbie podziałów stale zachodzą przypadkowe błędy kopiowania DNA (mutacje). Zdecydowana większość bakterii jest wrażliwa na antybiotyk, ale **nieliczne osobniki już wcześniej** – czystym przypadkiem – mają mutację (albo gen przejęty od innej bakterii), który osłabia działanie tego leku.
+  - icon: 💊
+    title: 2. Pojawia się presja selekcyjna (antybiotyk)
+    text: Pacjent przyjmuje antybiotyk. Lek błyskawicznie zabija niemal wszystkie wrażliwe bakterie. Te nieliczne, które miały wcześniej mutację dającą odporność, przeżywają jednak jego działanie.
+  - icon: 📈
+    title: 3. Znikają konkurenci, mnożą się oporne
+    text: Kiedy wrażliwe bakterie zginą, oporne komórki nie muszą już z nikim konkurować o pokarm i przestrzeń. Zaczynają się swobodnie dzielić, a każda komórka potomna dziedziczy gen oporności.
+  - icon: ⚠️
+    title: 4. Cała populacja jest teraz oporna
+    text: Jeśli kuracja zostanie przerwana zbyt wcześnie (gdy objawy ustąpią, bo zginęła większość wrażliwych bakterii, ale oporne przetrwały), namnoży się populacja niemal w całości złożona z bakterii opornych. Ten sam antybiotyk przestaje działać, a oporne bakterie mogą zakazić kolejne osoby.
+done: Zrozumiane!
+```
+
+```callout
+kind: ciekawostka
+title: Bakterie potrafią „wymieniać się notatkami”
+text: 'Bakterie nie muszą przekazywać genów oporności wyłącznie własnemu potomstwu. Wiele z nich potrafi przekazywać małe koliste fragmenty DNA (plazmidy) bezpośrednio sąsiednim bakteriom – czasem nawet należącym do innego gatunku. Dlatego niepotrzebne stosowanie antybiotyków u ludzi i w hodowli zwierząt błyskawicznie przyspiesza rozprzestrzenianie się lekooporności na całym świecie.'
+```
+
+## Uporządkuj etapy i przemyśl problem
+
+```order
+task: Ułóż etapy powstawania lekoopornego szczepu bakterii we właściwej kolejności.
+items:
+  - W populacji bakterii zachodzą losowe mutacje, przez co pojedyncze komórki przypadkowo zyskują odporność na antybiotyk jeszcze przed jego podaniem.
+  - Podanie antybiotyku zabija większość wrażliwych bakterii w populacji.
+  - Bakterie posiadające korzystną mutację przeżywają działanie leku i przestają mieć konkurencję.
+  - Oporne bakterie intensywnie się dzielą i przekazują geny oporności potomstwu.
+  - W populacji dominują bakterie niewrażliwe na dotychczas stosowany antybiotyk.
+```
+
+```reveal
+title: 'Zadanie problemowe: „Po trzech dniach czuję się już świetnie”'
+prompt: 'Lekarz przepisał pacjentowi z bakteryjną anginą antybiotyk na siedem dni. Po trzech dniach gorączka spadła i ból gardła zniknął, więc pacjent odstawił lek, żeby „nie obciążać organizmu”. Wyjaśnij biologicznie, dlaczego taka decyzja była groźna zarówno dla niego, jak i dla innych osób.'
+hint: 'Które bakterie giną w pierwszych dniach kuracji najszybciej, a które potrafią przetrwać niższą lub krótszą dawkę leku?'
+answer: 'W pierwszych dniach giną przede wszystkim najbardziej wrażliwe bakterie, dlatego objawy choroby szybko ustępują. W organizmie mogą jednak wciąż pozostawać bakterie lekko lub średnio oporne, które do pełnego zniszczenia wymagają dłuższego, stałego stężenia leku. Przerwanie terapii w połowie działa jak idealny filtr selekcyjny: pozwala najbardziej wytrzymałym bakteriom przeżyć, odbudować populację, wywołać nawrót choroby trudniejszy do wyleczenia i przenieść oporny szczep na inne osoby.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: Dlaczego antybiotyki nie leczą grypy ani większości przeziębień?
+    options:
+      - text: Ponieważ grypę i przeziębienia wywołują wirusy, które nie mają budowy komórkowej (ściany komórkowej ani własnych rybosomów), w którą celują antybiotyki.
+        correct: true
+      - text: Ponieważ wirusy są znacznie większe od bakterii i antybiotyk nie może ich rozpuścić.
+        feedback: Wirusy są zwykle kilkadziesiąt lub kilkaset razy mniejsze od bakterii, a przede wszystkim nie są komórkami.
+      - text: Ponieważ wirusy zdążyły się już uodpornić na wszystkie antybiotyki.
+        feedback: Antybiotyki nigdy nie działały na wirusy, bo z zasady atakują struktury obecne tylko w komórkach bakteryjnych.
+  - question: Które zdanie poprawnie wyjaśnia, skąd biorą się bakterie oporne na antybiotyk?
+    options:
+      - text: Przypadkowe mutacje dające oporność powstają losowo jeszcze przed użyciem leku, a antybiotyk selekcjonuje te komórki, zabijając wrażliwych konkurentów.
+        correct: true
+      - text: Kontakt z antybiotykiem uczy bakterie, jak przebudować swoje DNA, aby stać się odpornymi.
+        feedback: Antybiotyk nie „uczy” bakterii ani nie wywołuje celowych mutacji; działa jako czynnik doboru naturalnego.
+      - text: To ludzki organizm przyzwyczaja się do antybiotyku i przestaje go wchłaniać.
+        feedback: Oporność jest cechą populacji bakterii, a nie organizmu człowieka.
+  - question: Które zachowania pomagają spowolnić narastanie lekooporności bakterii?
+    multiple: true
+    options:
+      - { text: stosowanie antybiotyków wyłącznie wtedy, gdy lekarz potwierdzi zakażenie bakteryjne, correct: true }
+      - { text: przyjmowanie przepisanej dawki przez pełny zalecany czas, nawet po ustąpieniu objawów, correct: true }
+      - { text: branie antybiotyku „na wszelki wypadek” przy każdym katarze }
+      - { text: oddawanie resztek własnych antybiotyków znajomym }
+    explanation: Każde niepotrzebne lub zbyt krótkie podanie antybiotyku zabija wrażliwe bakterie i daje przewagę ewolucyjną szczepom opornym.
+```
+
+## Podsumowanie
+
+- **Bakterie** są samodzielnymi żywymi komórkami z własnym metabolizmem, natomiast **wirusy** to bezkomórkowe cząstki wymagające żywej komórki gospodarza do powielania się.
+- **Antybiotyki** niszczą struktury i procesy charakterystyczne dla komórek bakteryjnych, dlatego w ogóle nie działają na wirusy.
+- **Lekooporność bakterii** to podręcznikowy przykład **doboru naturalnego**: losowe mutacje dają pojedynczym bakteriom oporność, a antybiotyk usuwa ich wrażliwych konkurentów, pozwalając opornym zdominować populację.
+- Odpowiedzialne stosowanie antybiotyków (wyłącznie przy infekcjach bakteryjnych i przez pełny zalecony czas) ogranicza selekcję groźnych szczepów opornych.

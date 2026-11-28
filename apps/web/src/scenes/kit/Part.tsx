@@ -6,7 +6,7 @@ import { PartIdContext, partLook, useScene, type Vec3 } from "./context";
 type GroupProps = ThreeElements["group"];
 
 export interface PartProps extends Omit<GroupProps, "id"> {
-  /** identyfikator elementu — ten sam co w `parts[].id` w YAML-u lekcji */
+  /** identyfikator elementu – ten sam co w `parts[].id` w YAML-u lekcji */
   id: string;
   /** miejsce znacznika i punkt, na który leci kamera (współrzędne lokalne grupy) */
   anchor?: Vec3;
@@ -14,7 +14,7 @@ export interface PartProps extends Omit<GroupProps, "id"> {
   shell?: boolean;
   /**
    * Priorytet przy klikaniu, gdy promień trafia kilka elementów naraz (domyślnie 10, shell = 0).
-   * Np. błona 0, cytoplazma 1, organelle 10 — klik „w środek” wybierze organellum, a obok niego cytoplazmę.
+   * Np. błona 0, cytoplazma 1, organelle 10 – klik „w środek” wybierze organellum, a obok niego cytoplazmę.
    */
   layer?: number;
   children?: ReactNode;
@@ -63,7 +63,7 @@ export interface PartMaterialProps extends Omit<PhysicalProps, "color" | "emissi
   /** bazowe świecenie, gdy element nie jest wybrany */
   baseGlow?: number;
   opacity?: number;
-  /** półprzezroczysta „szklana” powłoka (błona, ściana, naczynie) — nie zasłania tego, co w środku */
+  /** półprzezroczysta „szklana” powłoka (błona, ściana, naczynie) – nie zasłania tego, co w środku */
   glass?: boolean;
 }
 

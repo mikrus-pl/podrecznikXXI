@@ -1,6 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 
-/** Ustawia --mx/--my (pozycja kursora) na elemencie — do efektu „reflektora”. */
+/** Ustawia --mx/--my (pozycja kursora) na elemencie – do efektu „reflektora”. */
 export function useSpotlight<T extends HTMLElement>(): RefObject<T | null> {
   const ref = useRef<T | null>(null);
   useEffect(() => {

@@ -1,18 +1,18 @@
 /**
- * Stygnięcie herbaty w dwóch kubkach — scena do lekcji o notatce z doświadczenia (i dalej: tabela, wykres, tempo zmiany).
+ * Stygnięcie herbaty w dwóch kubkach – scena do lekcji o notatce z doświadczenia (i dalej: tabela, wykres, tempo zmiany).
  * Kubek A jest wzorcem (250 ml, bez pokrywki). W kubku B uczeń zmienia jedną rzecz: pokrywkę albo ilość herbaty.
  * Za kubkami tablica rysuje wykres temperatury od czasu, z punktami pomiarów co 2 minuty.
  * Elementy (id → YAML `parts`): kubek-a, kubek-b, termometr, pokrywka, para, wykres.
  * Wartości z `controls`/`state`:
- *   pokrywka — kubek B przykryty (domyślnie false)
- *   objetosc — ilość herbaty w kubku B w ml (domyślnie 250)
- *   pokoj    — temperatura w pokoju w °C (domyślnie 20)
- *   tempo    — ile minut doświadczenia trwa 1 s animacji (domyślnie 1)
+ *   pokrywka – kubek B przykryty (domyślnie false)
+ *   objetosc – ilość herbaty w kubku B w ml (domyślnie 250)
+ *   pokoj    – temperatura w pokoju w °C (domyślnie 20)
+ *   tempo    – ile minut doświadczenia trwa 1 s animacji (domyślnie 1)
  *
  * Model (prawo stygnięcia Newtona): tempo spadku temperatury jest proporcjonalne do różnicy temperatur herbaty
  * i pokoju: T(t) = Tp + (T0 − Tp)·e^(−k·t). Dla 250 ml bez pokrywki k = 0,03 1/min (z 90 °C do ok. 60 °C w 20 minut).
  * Pokrywka ogranicza parowanie (k × 0,55), większa ilość herbaty stygnie wolniej (k ∝ V^(−1/3)). Liczby są
- * realistyczne co do rzędu wielkości, ale zależą od kubka — to model, nie pomiar.
+ * realistyczne co do rzędu wielkości, ale zależą od kubka – to model, nie pomiar.
  */
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";

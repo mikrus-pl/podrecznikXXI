@@ -1,15 +1,15 @@
 /**
- * Co potrafi jeden foton — światło wybija elektrony z metalu (zjawisko fotoelektryczne).
+ * Co potrafi jeden foton – światło wybija elektrony z metalu (zjawisko fotoelektryczne).
  * Elementy (id → YAML `parts`): lampa, foton, metal, elektrony, zbieracz, energia, prog.
  * Wartości z `controls`/`state`:
- *   barwa   — podczerwien | czerwone | zielone | niebieskie | nadfiolet
- *   jasnosc — 0–100: ile fotonów na sekundę (skala logarytmiczna: ok. 0,5 … 60 na sekundę)
+ *   barwa   – podczerwien | czerwone | zielone | niebieskie | nadfiolet
+ *   jasnosc – 0–100: ile fotonów na sekundę (skala logarytmiczna: ok. 0,5 … 60 na sekundę)
  *
  * Model: każdy foton trafia w JEDEN elektron i oddaje mu całą energię E = h·c/λ. Żeby elektron opuścił metal,
- * potrzebuje co najmniej W (praca wyjścia; tu W = 2,1 eV, jak dla cezu — próg wypada w świetle żółtym, ok. 590 nm).
+ * potrzebuje co najmniej W (praca wyjścia; tu W = 2,1 eV, jak dla cezu – próg wypada w świetle żółtym, ok. 590 nm).
  *   E < W  → elektron tylko podskakuje i wraca (energia zamienia się w ciepło), niezależnie od jasności,
  *   E ≥ W  → elektron wylatuje, a nadwyżka E − W to jego energia ruchu: prędkość ∝ √(E − W).
- * Jasność zmienia liczbę fotonów, więc i liczbę wybitych elektronów — nie ich prędkość.
+ * Jasność zmienia liczbę fotonów, więc i liczbę wybitych elektronów – nie ich prędkość.
  * Energie na wskaźniku podane względem fotonu czerwonego (650 nm = 1).
  */
 import { useEffect, useMemo, useRef } from "react";
@@ -190,7 +190,7 @@ function Model() {
   const progY = (W_REL / GAUGE_MAX) * GAUGE_H;
 
   return (
-    <group position={[0.35, 0, 0]}>
+    <group position={[0.05, 0, 0]}>
       <Part id="lampa" position={LAMP} anchor={[0, 0.45, 0]}>
         <group rotation-z={-0.72}>
           <mesh rotation-z={Math.PI / 2} position={[-0.35, 0, 0]}>
@@ -206,7 +206,7 @@ function Model() {
 
       <Part id="foton" anchor={[-1.9, 0.95, 0]} layer={1}>
         <primitive object={packets.object} />
-        {/* niewidoczny walec wzdłuż wiązki — żeby dało się kliknąć „foton” */}
+        {/* niewidoczny walec wzdłuż wiązki – żeby dało się kliknąć „foton” */}
         <mesh position={[-1.65, 0.59, 0]} rotation-z={0.85}>
           <cylinderGeometry args={[0.6, 0.6, 2.4, 10]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -233,7 +233,7 @@ function Model() {
       </Part>
 
       {/* wskaźnik energii jednego fotonu z zaznaczonym progiem wyjścia */}
-      <group position={[3.05, TOP - 0.5, 0.9]}>
+      <group position={[2.9, TOP - 0.5, 0.65]}>
         <Part id="energia" anchor={[0, GAUGE_H + 0.15, 0]}>
           <mesh position={[0, GAUGE_H / 2, 0]}>
             <cylinderGeometry args={[0.14, 0.14, GAUGE_H, 32, 1, true]} />
@@ -256,18 +256,18 @@ function Model() {
             <PartMaterial color={EM.text} baseGlow={0.5} />
           </mesh>
         </Part>
-        <Readout position={[0.62, progY, 0]} label="próg" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />
-        <LiveReadout position={[0, GAUGE_H + 0.42, 0]} label="energia 1 fotonu" get={() => `${fmt(energy, 2)} ×`} color={EM.energy} small />
+        <Readout position={[-0.64, progY, 0]} label="próg" value={`${fmt(W_REL, 2)} ×`} color={EM.text} small />
+        <LiveReadout position={[-0.25, GAUGE_H + 0.44, 0]} label="energia fotonu (czerw. = 1)" get={() => `${fmt(energy, 2)} ×`} color={EM.energy} small />
       </group>
 
-      <LiveReadout position={[0.4, COLLECT + 0.55, 0]} label="wybite elektrony" get={() => String(count.current)} color={EM.minus} />
+      <LiveReadout position={[0.25, COLLECT + 0.55, 0]} label="wybite elektrony" get={() => String(count.current)} color={EM.minus} />
     </group>
   );
 }
 
 export default function FotonIElektronScene() {
   return (
-    <SceneCanvas camera={[0.3, 1.9, 11.2]} target={[0.3, 0.45, 0]} fov={40} minDistance={3} maxDistance={20} autoRotate={0.12} swing={0.2} focusDistance={5} maxPolarAngle={Math.PI / 2 + 0.05}>
+    <SceneCanvas camera={[0.15, 1.9, 12.0]} target={[0.15, 0.45, 0]} fov={40} minDistance={3} maxDistance={20} autoRotate={0.12} swing={0.2} focusDistance={5} maxPolarAngle={Math.PI / 2 + 0.05}>
       <Settled>
         <Model />
       </Settled>

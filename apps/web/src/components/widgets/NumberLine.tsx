@@ -13,11 +13,14 @@ export interface NumberLineSpec {
 }
 
 const fmt = (x: number, sub: number) => {
-  const whole = Math.floor(x);
-  const rest = Math.round((x - whole) * sub);
-  if (rest === 0) return String(whole);
-  if (rest === sub) return String(whole + 1);
-  return whole === 0 ? `${rest}/${sub}` : `${whole} ${rest}/${sub}`;
+  if (Math.abs(x) < 1e-9) return "0";
+  const sign = x < 0 ? "−" : "";
+  const abs = Math.abs(x);
+  const whole = Math.floor(abs + 1e-9);
+  const rest = Math.round((abs - whole) * sub);
+  if (rest === 0) return whole === 0 ? "0" : `${sign}${whole}`;
+  if (rest === sub) return `${sign}${whole + 1}`;
+  return whole === 0 ? `${sign}${rest}/${sub}` : `${sign}${whole}\u2002${rest}/${sub}`;
 };
 
 /** Oś liczbowa: kliknij lub przeciągnij punkt w miejsce liczby. */
@@ -110,8 +113,8 @@ export function NumberLine({ spec }: { spec: NumberLineSpec }) {
             : value === null
               ? "Kliknij albo przeciągnij punkt na osi."
               : value < spec.target
-                ? "Jeszcze nie — szukaj trochę bardziej w prawo."
-                : "Jeszcze nie — szukaj trochę bardziej w lewo."}
+                ? "Jeszcze nie – szukaj trochę bardziej w prawo."
+                : "Jeszcze nie – szukaj trochę bardziej w lewo."}
         </p>
       )}
     </div>

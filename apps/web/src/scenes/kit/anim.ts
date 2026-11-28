@@ -4,7 +4,7 @@ import { useScene } from "./context";
 
 /**
  * Zegar animacji sceny (sekundy). Staje, gdy użytkownik ma włączone ograniczenie ruchu
- * (prefers-reduced-motion). Czytaj `clock.current` w useFrame — hook trzeba wywołać przed własnym useFrame.
+ * (prefers-reduced-motion). Czytaj `clock.current` w useFrame – hook trzeba wywołać przed własnym useFrame.
  */
 export function useSceneClock(speed = 1) {
   const scene = useScene();

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type {
   CatalogResponse,
+  GlossaryResponse,
   ImplementationResponse,
   Level,
   LessonResponse,
@@ -45,6 +46,9 @@ const qs = (params: Record<string, string | number | null | undefined>) => {
 
 export const useCatalog = () =>
   useQuery({ queryKey: ["catalog"], queryFn: () => get<CatalogResponse>("/api/catalog"), staleTime: 60_000 });
+
+export const useGlossary = () =>
+  useQuery({ queryKey: ["glossary"], queryFn: () => get<GlossaryResponse>("/api/glossary"), staleTime: 300_000 });
 
 export const useImplementation = () =>
   useQuery({ queryKey: ["implementation"], queryFn: () => get<ImplementationResponse>("/api/implementation") });

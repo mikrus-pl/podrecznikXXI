@@ -1,13 +1,13 @@
 /**
- * Fala elektromagnetyczna z bliska — antena nadaje, antena odbiera.
+ * Fala elektromagnetyczna z bliska – antena nadaje, antena odbiera.
  * Elementy (id → YAML `parts`): nadajnik, elektrony, pole-e, pole-b, dlugosc-fali, kierunek, odbiornik.
  * Wartości z `controls`/`state`:
- *   czestotliwosc — częstotliwość drgań elektronów w nadajniku (jednostki sceny, 0,4–1,6), domyślnie 0,8
- *   pokazE        — czy rysować pole elektryczne (żółte, pionowe), domyślnie true
- *   pokazB        — czy rysować pole magnetyczne (fioletowe, poziome), domyślnie true
- *   nadajnik      — czy nadajnik pracuje, domyślnie true
- *   zwolnij       — zwolniony ruch (×0,3), domyślnie false
- *   klamra        — (tylko `state` kroku) pokaż klamrę długości fali; przy swobodnym odkrywaniu widać ją zawsze
+ *   czestotliwosc – częstotliwość drgań elektronów w nadajniku (jednostki sceny, 0,4–1,6), domyślnie 0,8
+ *   pokazE        – czy rysować pole elektryczne (żółte, pionowe), domyślnie true
+ *   pokazB        – czy rysować pole magnetyczne (fioletowe, poziome), domyślnie true
+ *   nadajnik      – czy nadajnik pracuje, domyślnie true
+ *   zwolnij       – zwolniony ruch (×0,3), domyślnie false
+ *   klamra        – (tylko `state` kroku) pokaż klamrę długości fali; przy swobodnym odkrywaniu widać ją zawsze
  *
  * Fizyka: scena pamięta, co nadajnik wysłał w każdej chwili (bufor historii), a pole w punkcie x to sygnał
  * sprzed czasu (x − x₀)/c. Dzięki temu fala ma czoło, po zmianie częstotliwości stare i nowe fale biegną
@@ -30,7 +30,7 @@ const AMP = 1.0; // największa długość strzałki pola
 const ROD = 2.1; // wysokość pręta anteny
 const FLOOR_Y = -1.78;
 const H = 1 / 120; // krok próbkowania historii [s]
-const NBUF = 1024; // 8,5 s historii — fala przebywa scenę w ok. 4 s
+const NBUF = 1024; // 8,5 s historii – fala przebywa scenę w ok. 4 s
 
 /** Pamięć nadajnika: co wysłał w kolejnych chwilach. */
 class WaveSim {
@@ -85,7 +85,7 @@ class WaveSim {
   }
 }
 
-/** Napędza symulację — pierwszy w drzewie, żeby reszta czytała już bieżącą klatkę. */
+/** Napędza symulację – pierwszy w drzewie, żeby reszta czytała już bieżącą klatkę. */
 function WaveDriver({ sim }: { sim: WaveSim }) {
   const clock = useSceneClock();
   const scene = useScene();
@@ -111,7 +111,7 @@ const ARROW_X0 = X_TX + 0.34;
 const ARROW_DX = (X_RX - 0.34 - ARROW_X0) / (NA - 1);
 const NR = 150; // próbek wstęgi
 
-/** Półprzezroczysta wstęga między osią a grotami strzałek — „żagiel” pola. */
+/** Półprzezroczysta wstęga między osią a grotami strzałek – „żagiel” pola. */
 function Ribbon({ sim, axis, color, shown }: { sim: WaveSim; axis: "y" | "z"; color: string; shown: () => number }) {
   const mat = useRef<MeshBasicMaterial>(null);
   const geo = useMemo(() => {
@@ -181,7 +181,7 @@ function Electrons({ shift }: { shift: () => number }) {
   );
 }
 
-/** Klamra „od grzbietu do grzbietu” — jedzie razem z falą i wraca o jedną długość fali. */
+/** Klamra „od grzbietu do grzbietu” – jedzie razem z falą i wraca o jedną długość fali. */
 function Wavelength({ sim, shown }: { sim: WaveSim; shown: () => number }) {
   const bar = useRef<Mesh>(null);
   const tickA = useRef<Mesh>(null);

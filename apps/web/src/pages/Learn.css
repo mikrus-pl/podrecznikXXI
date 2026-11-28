@@ -156,7 +156,7 @@
 .version-year {
   font-family: var(--font-display);
   font-weight: 800;
-  /* rok zawsze mieści się w karcie — rozmiar liczony od jej szerokości */
+  /* rok zawsze mieści się w karcie – rozmiar liczony od jej szerokości */
   font-size: clamp(24px, 26cqi, 52px);
   letter-spacing: -0.05em;
   line-height: 1;

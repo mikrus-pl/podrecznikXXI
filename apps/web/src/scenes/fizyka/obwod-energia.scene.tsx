@@ -1,24 +1,24 @@
 /**
- * Najprostszy obwód — co krąży, a co dociera: bateria, dwa przewody, wyłącznik i żarówka.
+ * Najprostszy obwód – co krąży, a co dociera: bateria, dwa przewody, wyłącznik i żarówka.
  * Elementy (id → YAML `parts`): bateria, przewody, wylacznik, zarowka, elektrony, wyrozniony, pole-e, pole-b, energia.
  * Wartości z `controls`/`state`:
- *   wlacznik  — obwód zamknięty, domyślnie false
- *   zwolnij   — start obwodu w zwolnionym tempie (włączenie przy zamkniętym obwodzie powtarza start), domyślnie false
- *   elektrony — pokaż elektrony w przewodach, domyślnie false
- *   pole      — pokaż pole elektryczne (żółte) i magnetyczne (fioletowe) wokół przewodów, domyślnie false
- *   energia   — pokaż przepływ energii (limonkowe strzałki), domyślnie false
+ *   wlacznik  – obwód zamknięty, domyślnie false
+ *   zwolnij   – start obwodu w zwolnionym tempie (włączenie przy zamkniętym obwodzie powtarza start), domyślnie false
+ *   elektrony – pokaż elektrony w przewodach, domyślnie false
+ *   pole      – pokaż pole elektryczne (żółte) i magnetyczne (fioletowe) wokół przewodów, domyślnie false
+ *   energia   – pokaż przepływ energii (limonkowe strzałki), domyślnie false
  *
  * W obwodzie poruszają się trzy różne rzeczy:
- *   1) elektrony — powoli, w kółko: od bieguna „−” przez żarówkę do „+” (w baterii od „+” do „−”);
- *   2) „wiadomość o włączeniu” — czoło pola biegnące od wyłącznika wzdłuż przewodów w obie strony;
- *   3) energia — przez pole wokół przewodów, od baterii do żarówki, wzdłuż OBU przewodów.
+ *   1) elektrony – powoli, w kółko: od bieguna „−” przez żarówkę do „+” (w baterii od „+” do „−”);
+ *   2) „wiadomość o włączeniu” – czoło pola biegnące od wyłącznika wzdłuż przewodów w obie strony;
+ *   3) energia – przez pole wokół przewodów, od baterii do żarówki, wzdłuż OBU przewodów.
  *
  * Kierunki (x w prawo, y w górę, z do widza). Biegun „+” jest z tyłu, więc tylny przewód (z < 0) ma wyższy potencjał:
  *   E między przewodami: od tylnego (+) do przedniego (−), czyli +z;
  *   prąd umowny: tylnym przewodem w +x, przednim w −x; z reguły prawej dłoni B między przewodami = −y (od obu);
- *   przepływ energii S ∝ E × B = (+z) × (−y) = +x — od baterii (lewa strona) do żarówki (prawa). Zgadza się.
+ *   przepływ energii S ∝ E × B = (+z) × (−y) = +x – od baterii (lewa strona) do żarówki (prawa). Zgadza się.
  * Uproszczenia: pola rysujemy tylko przy zamkniętym obwodzie; prędkości są umowne (elektrony 40× wolniej niż iskierki
- * energii — naprawdę ok. 10¹² razy); czoło startu trwa 0,25 s (naprawdę miliardowe części sekundy).
+ * energii – naprawdę ok. 10¹² razy); czoło startu trwa 0,25 s (naprawdę miliardowe części sekundy).
  */
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -43,7 +43,7 @@ const OPEN = 0.6; // kąt otwartej dźwigni [rad]
 
 const NE = 72; // elektrony na całej pętli
 const V_E = 0.07; // prędkość elektronów [jedn./s]
-const V_S = 2.8; // prędkość iskierek energii [jedn./s] — 40× szybciej
+const V_S = 2.8; // prędkość iskierek energii [jedn./s] – 40× szybciej
 const FRONT_FAST = 0.25; // czas, w którym czoło startu obiega obwód [s]
 const FRONT_SLOW = 2.2; // to samo w zwolnionym tempie
 const NS = 54; // iskierki energii
@@ -152,7 +152,7 @@ const S_FIL_A = sOf(X1, FIL_Y, POST_Z);
 const S_FIL_B = sOf(X1, FIL_Y, -POST_Z);
 const S_POST_B = sOf(X1, H, -POST_Z);
 const S_BULB = (S_FIL_A + S_FIL_B) / 2;
-const D_BULB = S_BULB - S_SWITCH; // czoło startu dociera do żarówki krótszą drogą — przednim przewodem
+const D_BULB = S_BULB - S_SWITCH; // czoło startu dociera do żarówki krótszą drogą – przednim przewodem
 const HI = Math.round((sOf(0.5, H, ZF) / LOOP.total) * NE) % NE; // wyróżniony elektron: przedni przewód, za wyłącznikiem
 
 function tube(sa: number, sb: number, radius: number) {
@@ -427,7 +427,7 @@ function Model() {
             <PartMaterial color="#2c3157" roughness={0.5} />
           </mesh>
         </group>
-        {/* większy, niewidoczny uchwyt — żeby łatwo było kliknąć wyłącznik */}
+        {/* większy, niewidoczny uchwyt – żeby łatwo było kliknąć wyłącznik */}
         <mesh position={[(GAP_A + GAP_B) / 2, H + 0.15, ZF]}>
           <boxGeometry args={[0.9, 0.5, 0.3]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -481,7 +481,7 @@ function Model() {
         </Part>
       </group>
 
-      {/* czoło startu — „wiadomość o włączeniu” biegnie przewodami w obie strony */}
+      {/* czoło startu – „wiadomość o włączeniu” biegnie przewodami w obie strony */}
       {[frontA, frontB].map((ref, i) => (
         <mesh key={i} ref={ref} visible={false} raycast={noRaycast}>
           <sphereGeometry args={[0.13, 20, 16]} />
@@ -559,7 +559,7 @@ function Model() {
           }}
         />
       </Part>
-      {showEnergy && closed && <Readout position={[-0.2, H + 1.45, 0]} label="energia" value="prawie prędkość światła" color={EM.energy} small />}
+      {showEnergy && closed && <Readout position={[-0.2, H + 1.45, 0]} label="energia w polu" value="prawie prędkość światła" color={EM.energy} small />}
     </>
   );
 }

@@ -1,18 +1,18 @@
 /**
- * Drgający ładunek i jego linie pola — skąd się bierze fala elektromagnetyczna.
+ * Drgający ładunek i jego linie pola – skąd się bierze fala elektromagnetyczna.
  * Elementy (id → YAML `parts`): ladunek, linie, odbiornik, czolo.
  * Wartości z `controls`/`state`:
- *   przesun       — true: ładunek przesuwa się wyżej, false: wraca (każda zmiana to jedno „szarpnięcie”)
- *   drgania       — ładunek drga sam, rytmicznie
- *   czestotliwosc — częstotliwość drgań [Hz, w czasie sceny], 0,5–1,6
- *   odbiornik     — czy pokazać daleki ładunek-odbiornik
- *   zwolnij       — zwolnione tempo (×0,4)
+ *   przesun       – true: ładunek przesuwa się wyżej, false: wraca (każda zmiana to jedno „szarpnięcie”)
+ *   drgania       – ładunek drga sam, rytmicznie
+ *   czestotliwosc – częstotliwość drgań [Hz, w czasie sceny], 0,5–1,6
+ *   odbiornik     – czy pokazać daleki ładunek-odbiornik
+ *   zwolnij       – zwolnione tempo (×0,4)
  * Ładunek można też złapać i poruszać nim w pionie (palcem albo myszą).
  *
  * Fizyka: linia pola to ślad punktów wysyłanych z ładunku w stałym kierunku z prędkością c (w scenie C jednostek/s),
  * z których każdy „pamięta” położenie i prędkość ładunku z chwili wysłania. Punkt w odległości r opuścił ładunek
  * w chwili t − r/c, więc wysokość linii to h(r) = y(t − r/c) + v(t − r/c)·r/c. Daleko linia wskazuje miejsce,
- * w którym ładunek BYŁBY, gdyby dalej poruszał się po staremu — wiadomość o zmianie ruchu jeszcze tam nie dotarła.
+ * w którym ładunek BYŁBY, gdyby dalej poruszał się po staremu – wiadomość o zmianie ruchu jeszcze tam nie dotarła.
  * Załamanie linii to pole poprzeczne fali; jego nachylenie wynosi −a(t − r/c)·r/c², zgodnie ze wzorem na pole
  * promieniowania ładunku (przybliżenie v ≪ c). Odbiornik jest popychany polem poprzecznym ∝ −a(t − r/c)/r.
  */
@@ -106,7 +106,7 @@ function Model() {
     },
   });
 
-  /** stan ładunku w chwili `tr` (interpolacja historii); przed początkiem historii — najstarsza próbka */
+  /** stan ładunku w chwili `tr` (interpolacja historii); przed początkiem historii – najstarsza próbka */
   const sample = (tr: number, start: number, out: { y: number; v: number; a: number; i: number }) => {
     const n = hist.count;
     if (n === 0) {
@@ -166,7 +166,7 @@ function Model() {
         c.target = c.soft = c.y;
       } else {
         wasOsc.current = false;
-        // ruch swobodny: ładunek goni wygładzony cel (sprężyna krytycznie tłumiona) — bez skoków przyspieszenia
+        // ruch swobodny: ładunek goni wygładzony cel (sprężyna krytycznie tłumiona) – bez skoków przyspieszenia
         c.soft = damp(c.soft, c.target, h, 6);
         const k = 6.5;
         c.a = k * k * (c.soft - c.y) - 2 * k * c.v;
@@ -241,7 +241,7 @@ function Model() {
 
       <Part id="linie" shell anchor={[-2.0, 0.05, 1.5]}>
         <primitive object={lines.object} />
-        {/* niewidoczny krążek — żeby dało się kliknąć „linie pola” */}
+        {/* niewidoczny krążek – żeby dało się kliknąć „linie pola” */}
         <mesh rotation-x={-Math.PI / 2}>
           <circleGeometry args={[R, 48]} />
           <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -258,7 +258,7 @@ function Model() {
       <group ref={ballRef}>
         <Part id="ladunek" anchor={[0, 0.55, 0]} layer={20}>
           <ChargeBall sign={1} radius={0.34} />
-          {/* większy, niewidoczny uchwyt — łatwiej złapać palcem */}
+          {/* większy, niewidoczny uchwyt – łatwiej złapać palcem */}
           <mesh {...drag}>
             <sphereGeometry args={[0.8, 16, 12]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />

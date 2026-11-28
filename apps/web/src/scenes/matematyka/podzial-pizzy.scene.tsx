@@ -1,9 +1,9 @@
 /**
- * Podział pizzy — ułamek jako wynik dzielenia (3D).
+ * Podział pizzy – ułamek jako wynik dzielenia (3D).
  *
  * `pizze` pizz dzielimy sprawiedliwie między `osoby` osób: każdą pizzę kroimy na tyle kawałków, ile jest osób,
  * i każdej osobie dajemy po jednym kawałku z każdej pizzy. Na talerzu każdej osoby kawałki układają się
- * obok siebie — razem tworzą ułamek pizzy: 3 : 4 = 3/4.
+ * obok siebie – razem tworzą ułamek pizzy: 3 : 4 = 3/4.
  *
  * Elementy (id → YAML `parts`): pizze (deski z pizzami), talerze, porcja (porcja pierwszej osoby).
  * Stan: pizze (1–5), osoby (2–6), rozdaj (kawałki lecą na talerze).
@@ -36,7 +36,7 @@ function FlyingSlice({ p, k, a, b, rozdaj, toppings, flight }: { p: number; k: n
   const a1 = a0 + (2 * Math.PI) / b;
   const mid = (a0 + a1) / 2;
   const idx = p * b + k;
-  // na talerzu kawałek z p-tej pizzy zajmuje p-te miejsce; gdy kawałków jest więcej niż b — kładziemy je piętro wyżej
+  // na talerzu kawałek z p-tej pizzy zajmuje p-te miejsce; gdy kawałków jest więcej niż b – kładziemy je piętro wyżej
   const turn = ((p % b) - k) * ((2 * Math.PI) / b);
   const layer = Math.floor(p / b);
   const delay = p * 0.75 + k * 0.1;
@@ -167,7 +167,7 @@ function Sharing() {
           </span>
         </div>
         <div style={{ fontSize: 14, marginTop: 8, fontFamily: "var(--font-body)", fontWeight: 600, color: KOLOR.muted }}>
-          {a} {a === 1 ? "pizza" : a < 5 ? "pizze" : "pizz"} dla {b} osób — każda dostaje {ulamekSlownie(a, b)} pizzy
+          {a} {a === 1 ? "pizza" : a < 5 ? "pizze" : "pizz"} dla {b} osób – każda dostaje {ulamekSlownie(a, b)} pizzy
         </div>
       </Label>
     </group>

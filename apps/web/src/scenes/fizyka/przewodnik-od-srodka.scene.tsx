@@ -1,15 +1,15 @@
 /**
- * Metal od środka — odcinek miedzianego przewodu w ogromnym powiększeniu.
+ * Metal od środka – odcinek miedzianego przewodu w ogromnym powiększeniu.
  * Elementy (id → YAML `parts`): przewod, jony, elektrony, sledzony, pole, srednia.
  * Wartości z `controls`/`state`:
- *   napiecie  — napięcie przyłożone do przewodu, 0–100 (%), domyślnie 0
- *   sledz     — wyróżnij jeden elektron i rysuj jego ślad, domyślnie false
- *   zmienny   — prąd zmienny: pole zmienia zwrot (w scenie co 2 s; w gniazdku 100 razy na sekundę), domyślnie false
- *   elektrony — czy rysować swobodne elektrony (krok 1 przewodnika pokazuje samą sieć jonów), domyślnie true
- *   obrecz    — czy rysować obręcz średniego położenia elektronów (pierwsze kroki jej nie pokazują), domyślnie true
+ *   napiecie  – napięcie przyłożone do przewodu, 0–100 (%), domyślnie 0
+ *   sledz     – wyróżnij jeden elektron i rysuj jego ślad, domyślnie false
+ *   zmienny   – prąd zmienny: pole zmienia zwrot (w scenie co 2 s; w gniazdku 100 razy na sekundę), domyślnie false
+ *   elektrony – czy rysować swobodne elektrony (krok 1 przewodnika pokazuje samą sieć jonów), domyślnie true
+ *   obrecz    – czy rysować obręcz średniego położenia elektronów (pierwsze kroki jej nie pokazują), domyślnie true
  *
  * Model (Drudego): elektron leci prosto z dużą prędkością chaotyczną, odbija się od jonów i ścianek, a w pobliżu jonów
- * co losowy czas dostaje nowy, przypadkowy kierunek. Pole elektryczne dokłada do tego małą, stałą prędkość dryfu —
+ * co losowy czas dostaje nowy, przypadkowy kierunek. Pole elektryczne dokłada do tego małą, stałą prędkość dryfu –
  * przeciwnie do strzałek pola (elektron jest ujemny). Brzegi odcinka są periodyczne: przewód jest częścią obwodu.
  * Proporcje są umowne: prawdziwy dryf jest ok. 10¹⁰ razy wolniejszy od ruchu chaotycznego (tu 9 razy).
  */
@@ -34,7 +34,7 @@ const NEAR = 0.4; // „pobliże” jonu: tam elektron bywa odchylany (obejmuje 
 const FRONT_T = 0.35; // czas przejścia czoła pola przez cały odcinek [s]
 const AC_T = 4; // okres prądu zmiennego w scenie [s]
 const AC_BOOST = 2.5; // w prądzie zmiennym dryf jest przesadzony, żeby kołysanie było widać
-const DRIFT_REAL = 0.07; // mm/s — miedziany przewód 1 mm² z prądem 1 A
+const DRIFT_REAL = 0.07; // mm/s – miedziany przewód 1 mm² z prądem 1 A
 const WALL = R - EL_R - 0.02;
 const RC = ION_R + EL_R;
 const TRAIL = 120; // próbki śladu (4 s)
@@ -120,12 +120,12 @@ function Model() {
   const trackedBall = useRef<Group>(null);
   const ring = useRef<Group>(null);
 
-  // stan pola: `on` — czy napięcie jest przyłożone, `edge` — położenie czoła, `level` — ostatnie niezerowe napięcie
+  // stan pola: `on` – czy napięcie jest przyłożone, `edge` – położenie czoła, `level` – ostatnie niezerowe napięcie
   const field = useRef({ on: false, edge: HALF + 1, level: 0, acT: 0, amp: 0, ringX: 0.84, last: 0 });
   const trail = useFatSegments(TRAIL - 1, { color: "#cfe6ff", width: 2.2, opacity: 0.9, fade: (i) => 1 - 0.8 * (i / (TRAIL - 1)) });
   const hist = useMemo(() => ({ p: new Float32Array(TRAIL * 3), brk: new Uint8Array(TRAIL), acc: 0, idx: 0 }), []);
 
-  // Włączenie śledzenia: wybieramy elektron z przodu przewodu, z dala od końców odcinka (pod napięciem — z zapasem
+  // Włączenie śledzenia: wybieramy elektron z przodu przewodu, z dala od końców odcinka (pod napięciem – z zapasem
   // drogi w stronę dryfu), i zaczynamy ślad od nowa.
   useEffect(() => {
     if (track) {
@@ -247,7 +247,7 @@ function Model() {
       const dy = y - sy;
       const dz = z - sz;
       const d2 = dx * dx + dy * dy + dz * dz;
-      // jon odchyla elektron, który przelatuje blisko — zakręty wypadają przy jonach, nie w pustym miejscu
+      // jon odchyla elektron, który przelatuje blisko – zakręty wypadają przy jonach, nie w pustym miejscu
       if (d2 < NEAR * NEAR) {
         timer[i]! -= dt;
         if (timer[i]! <= 0) {
@@ -307,7 +307,7 @@ function Model() {
         brk.copyWithin(1, 0, TRAIL - 1);
         brk[0] = 0;
       }
-      // elektron wrócił drugim końcem odcinka — nie łączymy tych dwóch miejsc kreską
+      // elektron wrócił drugim końcem odcinka – nie łączymy tych dwóch miejsc kreską
       if (wrapped) brk[0] = 1;
       p[0] = pos[tk]!;
       p[1] = pos[tk + 1]!;
@@ -414,7 +414,7 @@ function Model() {
             <torusGeometry args={[R + 0.07, 0.03, 12, 72]} />
             <PartMaterial color={EM.energy} baseGlow={0.5} side={DoubleSide} />
           </mesh>
-          {/* szersza, niewidoczna obręcz — żeby łatwo było trafić palcem */}
+          {/* szersza, niewidoczna obręcz – żeby łatwo było trafić palcem */}
           <mesh rotation-y={Math.PI / 2}>
             <torusGeometry args={[R + 0.07, 0.09, 8, 36]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -423,7 +423,7 @@ function Model() {
       </group>
 
       {showElectrons && <Readout position={[-1.45, R + 0.6, 0]} label="ruch chaotyczny" value="ponad 1000 km/s" color={EM.minus} small />}
-      {voltage > 0 && <Readout position={[1.45, R + 0.6, 0]} label="sygnał" value="ok. 200 000 km/s" color={EM.E} small />}
+      {voltage > 0 && <Readout position={[1.45, R + 0.6, 0]} label="pole (sygnał)" value="ok. 200 000 km/s" color={EM.E} small />}
       {voltage > 0 && showElectrons && <LiveReadout position={[0, -R - 0.55, 0]} label="dryf elektronów" get={driftText} color={EM.energy} small />}
     </>
   );

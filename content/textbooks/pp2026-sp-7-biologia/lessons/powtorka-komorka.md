@@ -13,7 +13,7 @@ keywords: [powtórka, metoda naukowa, mikroskop, preparat, komórka, teoria kom�
 ## Mapa rozdziału
 
 ```steps
-title: Co już wiesz — w siedmiu krokach
+title: Co już wiesz – w siedmiu krokach
 steps:
   - icon: 🧪
     title: Jak pracuje biolog
@@ -26,7 +26,7 @@ steps:
     text: Kropla wody, materiał, szkiełko nakrywkowe pod kątem, barwnik i bibuła. Oglądanie zaczynasz od **najmniejszego powiększenia**.
   - icon: 🟢
     title: Wnętrze komórki
-    text: Błona komórkowa, cytozol, jądro — widać je pod mikroskopem optycznym. Mitochondria, rybosomy, siateczka, aparat Golgiego — pod elektronowym.
+    text: Błona komórkowa, cytozol, jądro – widać je pod mikroskopem optycznym. Mitochondria, rybosomy, siateczka, aparat Golgiego – pod elektronowym.
   - icon: 📜
     title: Teoria komórkowa
     text: Wszystko, co żyje, jest z komórek; komórka to podstawowa jednostka życia; **każda komórka powstaje z komórki**.
@@ -45,7 +45,7 @@ Kliknij każdy element komórki i sprawdź, czy pamiętasz jego zadanie, zanim p
 
 ```scene
 model: biologia/cztery-komorki
-title: Cztery komórki — sprawdź pamięć
+title: Cztery komórki – sprawdź pamięć
 caption: Najpierw powiedz na głos, do czego służy element, a dopiero potem kliknij i sprawdź.
 height: 480
 start: explore
@@ -58,7 +58,7 @@ parts:
   - { id: jadro, name: Jądro komórkowe, text: 'Zwierzęta, rośliny, grzyby. Zawiera DNA i kieruje życiem komórki.' }
   - { id: mitochondria, name: Mitochondria, text: 'Zwierzęta, rośliny, grzyby. Uwalniają energię z pokarmu.' }
   - { id: sciana, name: Ściana komórkowa, text: 'Rośliny (celuloza), grzyby (z chityną), bakterie (mureina).' }
-  - { id: chloroplasty, name: Chloroplasty, text: 'Tylko rośliny. Fotosynteza — wytwarzanie pokarmu w świetle.' }
+  - { id: chloroplasty, name: Chloroplasty, text: 'Tylko rośliny. Fotosynteza – wytwarzanie pokarmu w świetle.' }
   - { id: wakuola, name: Wakuola, text: 'Duża u roślin, mniejsza u grzybów. Zbiornik soku komórkowego.' }
   - { id: nukleoid, name: Nukleoid, text: 'Bakterie. DNA bez otoczki jądrowej.' }
   - { id: rzeska, name: Rzęska bakterii, text: 'Niektóre bakterie. Obraca się i napędza komórkę.' }
@@ -69,18 +69,18 @@ parts:
 ```flashcards
 title: Najważniejsze pojęcia rozdziału
 cards:
-  - { front: hipoteza, back: Przypuszczalna odpowiedź na problem badawczy, którą można sprawdzić. }
-  - { front: próba kontrolna, back: Próba bez badanego czynnika — wynik porównujemy z próbą badawczą. }
-  - { front: zmienna, back: 'Warunek, który może się zmieniać; w eksperymencie zmieniamy tylko jedną.' }
-  - { front: powiększenie mikroskopu, back: Powiększenie okularu × powiększenie obiektywu (np. 10 × 40 = 400×). }
-  - { front: śruba mikrometryczna, back: Małe pokrętło do dokładnego ustawiania ostrości przy dużym powiększeniu. }
-  - { front: cytozol, back: Półpłynna substancja wypełniająca komórkę. }
-  - { front: cytoplazma, back: Cytozol razem z organellami. }
-  - { front: jądro komórkowe, back: Zawiera DNA i kieruje życiem komórki. }
-  - { front: mitochondrium, back: Organellum, w którym z udziałem tlenu uwalnia się energia z pokarmu. }
-  - { front: teoria komórkowa, back: 'Wszystko z komórek; komórka — podstawowa jednostka życia; komórka powstaje z komórki.' }
-  - { front: tkanka, back: Zespół komórek o podobnej budowie, które pełnią to samo zadanie. }
-  - { front: narząd, back: Część ciała zbudowana z kilku tkanek, pełniąca określone zadanie (np. serce). }
+  - { front: 'hipoteza', back: 'Przypuszczalna odpowiedź na problem badawczy, którą można sprawdzić.' }
+  - { front: 'próba kontrolna', back: 'Próba bez badanego czynnika – wynik porównujemy z próbą badawczą.' }
+  - { front: 'zmienna', back: 'Warunek, który może się zmieniać; w eksperymencie zmieniamy tylko jedną.' }
+  - { front: 'powiększenie mikroskopu', back: 'Powiększenie okularu × powiększenie obiektywu (np. 10 × 40 = 400×).' }
+  - { front: 'śruba mikrometryczna', back: 'Małe pokrętło do dokładnego ustawiania ostrości przy dużym powiększeniu.' }
+  - { front: 'cytozol', back: 'Półpłynna substancja wypełniająca komórkę.' }
+  - { front: 'cytoplazma', back: 'Cytozol razem z organellami.' }
+  - { front: 'jądro komórkowe', back: 'Zawiera DNA i kieruje życiem komórki.' }
+  - { front: 'mitochondrium', back: 'Organellum, w którym z udziałem tlenu uwalnia się energia z pokarmu.' }
+  - { front: 'teoria komórkowa', back: 'Wszystko z komórek; komórka – podstawowa jednostka życia; komórka powstaje z komórki.' }
+  - { front: 'tkanka', back: 'Zespół komórek o podobnej budowie, które pełnią to samo zadanie.' }
+  - { front: 'narząd', back: 'Część ciała zbudowana z kilku tkanek, pełniąca określone zadanie (np. serce).' }
 ```
 
 ## Sprawdź się
@@ -88,12 +88,12 @@ cards:
 ```match
 title: Połącz organellum z zadaniem
 pairs:
-  - { left: rybosomy, right: wytwarzają białka }
-  - { left: mitochondria, right: uwalniają energię z pokarmu }
-  - { left: aparat Golgiego, right: pakuje i wysyła substancje }
-  - { left: chloroplasty, right: fotosynteza }
-  - { left: błona komórkowa, right: reguluje, co wnika do komórki }
-  - { left: wakuola, right: zbiornik soku komórkowego }
+  - { left: 'rybosomy', right: 'wytwarzają białka' }
+  - { left: 'mitochondria', right: 'uwalniają energię z pokarmu' }
+  - { left: 'aparat Golgiego', right: 'pakuje i wysyła substancje' }
+  - { left: 'chloroplasty', right: 'fotosynteza' }
+  - { left: 'błona komórkowa', right: 'reguluje, co wnika do komórki' }
+  - { left: 'wakuola', right: 'zbiornik soku komórkowego' }
 ```
 
 ```order
@@ -107,14 +107,14 @@ items:
 ```
 
 ```quiz
-title: Test powtórkowy — osiem pytań
+title: Test powtórkowy – osiem pytań
 questions:
   - question: 'Zosia sprawdza, czy temperatura wpływa na pracę drożdży. Co powinno być **różne** w jej dwóch próbach?'
     options:
       - { text: temperatura, correct: true }
       - { text: ilość drożdży, feedback: To warunek, który musi być stały. }
       - { text: ilość cukru, feedback: To warunek, który musi być stały. }
-    explanation: W eksperymencie zmieniamy tylko badany czynnik — tu temperaturę.
+    explanation: W eksperymencie zmieniamy tylko badany czynnik – tu temperaturę.
   - question: Okular ma powiększenie 10×, a obiektyw 40×. Jakie jest powiększenie mikroskopu?
     options:
       - { text: 400×, correct: true }
@@ -139,7 +139,7 @@ questions:
   - question: Komórki których organizmów **nie** mają jądra?
     options:
       - { text: bakterii, correct: true }
-      - { text: drożdży, feedback: Drożdże to grzyby — ich komórki mają jądro. }
+      - { text: drożdży, feedback: Drożdże to grzyby – ich komórki mają jądro. }
       - { text: roślin }
       - { text: zwierząt }
   - question: Które założenie teorii komórkowej sformułował Rudolf Virchow?
@@ -152,21 +152,21 @@ questions:
       - { text: serce, correct: true }
       - { text: krew, feedback: Krew to tkanka. }
       - { text: układ krwionośny, feedback: To układ narządów. }
-      - { text: komórka mięśniowa, feedback: To komórka — najniższy poziom budowy. }
+      - { text: komórka mięśniowa, feedback: To komórka – najniższy poziom budowy. }
 ```
 
 ```reveal
-title: Zadanie 1 — zaplanuj badanie
+title: Zadanie 1 – zaplanuj badanie
 prompt: 'Zaplanuj doświadczenie, które sprawdzi, czy sól wpływa na pracę drożdży. Podaj problem badawczy, hipotezę, próbę badawczą, próbę kontrolną i warunki stałe.'
 hint: Skorzystaj z doświadczenia z balonikami. Co trzeba dodać tylko do jednej kolby?
 answer: '**Problem:** Czy sól wpływa na wytwarzanie gazu przez drożdże? **Hipoteza:** Dodatek soli zmniejsza ilość gazu wytwarzanego przez drożdże. **Próba badawcza:** drożdże + ciepła woda + cukier + łyżeczka soli, balonik na szyjce. **Próba kontrolna:** drożdże + ciepła woda + cukier, bez soli, balonik na szyjce. **Warunki stałe:** ilość drożdży, wody i cukru, temperatura, czas, wielkość baloników. Doświadczenie warto powtórzyć kilka razy.'
 ```
 
 ```reveal
-title: Zadanie 2 — rozpoznaj komórkę
+title: Zadanie 2 – rozpoznaj komórkę
 prompt: Pod mikroskopem widać komórki ułożone jak cegły w murze, każda otoczona grubą ścianą. Nie ma w nich zielonych ziarenek. Czy to mogą być komórki roślinne? Uzasadnij.
 hint: Pomyśl o tym, czy każda część rośliny jest zielona.
-answer: 'Tak. Ściana komórkowa i ułożenie „jak cegły” wskazują na komórki roślinne. Chloroplasty mają tylko te komórki roślin, które są wystawione na światło — np. komórki liści. Skórka cebuli rośnie pod ziemią i ma bezbarwne komórki bez chloroplastów.'
+answer: 'Tak. Ściana komórkowa i ułożenie „jak cegły” wskazują na komórki roślinne. Chloroplasty mają tylko te komórki roślin, które są wystawione na światło – np. komórki liści. Skórka cebuli rośnie pod ziemią i ma bezbarwne komórki bez chloroplastów.'
 ```
 
 ## Przed sprawdzianem
@@ -185,7 +185,7 @@ text: |
   6. porównać komórki czterech grup organizmów,
   7. ułożyć poziomy budowy organizmu.
 
-  Jeśli któryś punkt sprawia kłopot — wróć na chwilę do tamtej lekcji.
+  Jeśli któryś punkt sprawia kłopot – wróć na chwilę do tamtej lekcji.
 ```
 
 ## Podsumowanie

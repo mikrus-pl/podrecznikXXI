@@ -1,15 +1,15 @@
 /**
- * Wahadło na statywie — scena do planowania doświadczenia („zmieniam jedną rzecz naraz”).
+ * Wahadło na statywie – scena do planowania doświadczenia („zmieniam jedną rzecz naraz”).
  * Elementy (id → YAML `parts`): statyw, nic, ciezarek, katomierz, stoper, wzorzec.
  * Wartości z `controls`/`state`:
- *   dlugosc    — długość wahadła w cm (od punktu zawieszenia do środka ciężarka), domyślnie 100
- *   masa       — masa ciężarka w g, domyślnie 100
- *   wychylenie — wychylenie początkowe w stopniach, domyślnie 10
- *   wzorzec    — czy pokazać obok wahadło wzorcowe (100 cm, 100 g, 10°), domyślnie true
- *   tempo      — mnożnik czasu animacji (1 = czas rzeczywisty), domyślnie 1
+ *   dlugosc    – długość wahadła w cm (od punktu zawieszenia do środka ciężarka), domyślnie 100
+ *   masa       – masa ciężarka w g, domyślnie 100
+ *   wychylenie – wychylenie początkowe w stopniach, domyślnie 10
+ *   wzorzec    – czy pokazać obok wahadło wzorcowe (100 cm, 100 g, 10°), domyślnie true
+ *   tempo      – mnożnik czasu animacji (1 = czas rzeczywisty), domyślnie 1
  *
  * Fizyka: wahadło matematyczne bez oporu powietrza, równanie θ'' = −(g/L)·sin θ całkowane metodą RK4.
- * Okres zależy od długości i (słabo) od wychylenia, nie zależy od masy — scena to pokazuje, bo liczy ruch
+ * Okres zależy od długości i (słabo) od wychylenia, nie zależy od masy – scena to pokazuje, bo liczy ruch
  * z prawdziwego równania, a nie z gotowego wzoru.
  */
 import { useEffect, useMemo, useRef } from "react";
@@ -110,7 +110,7 @@ function Protractor({ radius, amplitude }: { radius: number; amplitude: number }
         <circleGeometry args={[radius * 0.6, 48, 0, amplitude]} />
         <PartMaterial color={C.lime} opacity={0.35} baseGlow={0.35} side={DoubleSide} />
       </mesh>
-      {/* pion — linia odniesienia */}
+      {/* pion – linia odniesienia */}
       <Line points={[[0, 0, -0.006], [0, -radius, -0.006]]} color={C.lime} lineWidth={1.5} transparent opacity={0.8} />
     </group>
   );
@@ -218,7 +218,7 @@ function Model() {
     }
     if (swingGroup.current) swingGroup.current.rotation.z = main.current.theta;
     if (refGroup.current) refGroup.current.rotation.z = ref.current.theta;
-    // masa nie wpływa na ruch — zmienia się tylko wielkość ciężarka (stała gęstość mosiądzu)
+    // masa nie wpływa na ruch – zmienia się tylko wielkość ciężarka (stała gęstość mosiądzu)
     bobScale.current = damp(bobScale.current, Math.cbrt(mass / 100), dt, 8);
     bob.current?.scale.setScalar(bobScale.current);
   });
@@ -234,7 +234,7 @@ function Model() {
 
   const measured = () => {
     const s = main.current;
-    return s.count > 0 ? `${fmt(s.lastCross / s.count, 2)} s` : "—";
+    return s.count > 0 ? `${fmt(s.lastCross / s.count, 2)} s` : "–";
   };
 
   return (
@@ -256,7 +256,7 @@ function Model() {
             <cylinderGeometry args={[0.0035, 0.0035, L, 8]} />
             <PartMaterial color="#f4f2ff" baseGlow={0.35} />
           </mesh>
-          {/* grubsza, niewidoczna otoczka — żeby nić łatwo było kliknąć */}
+          {/* grubsza, niewidoczna otoczka – żeby nić łatwo było kliknąć */}
           <mesh position={[0, -L / 2, 0]}>
             <cylinderGeometry args={[0.03, 0.03, L, 8]} />
             <meshBasicMaterial transparent opacity={0} depthWrite={false} />

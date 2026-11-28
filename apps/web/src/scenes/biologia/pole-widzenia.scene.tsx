@@ -1,11 +1,11 @@
 /**
  * Widok przez okular mikroskopu (2D, SVG): komórki nabłonka z jamy ustnej w polu widzenia.
  * Uczeń zmienia obiektyw (4×, 10×, 40× przy okularze 10×), kręci śrubą (ostrość) i barwi preparat.
- * Elementy (id → YAML `parts`): blona, cytozol, jadro, pecherzyk (pęcherzyk powietrza — częsty „fałszywy trop”).
+ * Elementy (id → YAML `parts`): blona, cytozol, jadro, pecherzyk (pęcherzyk powietrza – częsty „fałszywy trop”).
  * Stan (`state` / `controls`):
- *   obiektyw  (10)    — 4 | 10 | 40,
- *   ostrosc   (30)    — 0…100, obraz ostry przy ok. 62,
- *   barwienie (false) — preparat wybarwiony błękitem metylenowym.
+ *   obiektyw  (10)    – 4 | 10 | 40,
+ *   ostrosc   (30)    – 0…100, obraz ostry przy ok. 62,
+ *   barwienie (false) – preparat wybarwiony błękitem metylenowym.
  * Wielkości są realistyczne: pole widzenia ok. 4,5 mm / 1,8 mm / 0,45 mm, komórka nabłonka ok. 50–70 µm.
  */
 import { useId, useMemo } from "react";
@@ -121,7 +121,7 @@ export default function PoleWidzenia() {
         </filter>
       </defs>
 
-      {/* pole widzenia — jasne koło światła */}
+      {/* pole widzenia – jasne koło światła */}
       <circle cx={CX} cy={CY} r={R + 10} fill="#02020a" />
       <circle cx={CX} cy={CY} r={R} fill={`url(#${uid}-light)`} />
 
@@ -140,7 +140,7 @@ export default function PoleWidzenia() {
         </g>
       </g>
 
-      {/* komórka w środku pola — jej elementy można klikać */}
+      {/* komórka w środku pola – jej elementy można klikać */}
       <SvgPart id="cytozol" anchor={[sx(main.x - 14), sy(main.y + 12) + 22]}>
         <polygon points={poly(main)} fill={fill} clipPath={clip} filter={fl} />
         {k > 0.2 && <path d={fold(main)} fill="none" stroke={stroke} strokeWidth={sw * 0.6} opacity={0.5} clipPath={clip} filter={fl} />}

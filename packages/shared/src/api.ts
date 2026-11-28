@@ -2,6 +2,7 @@
 import type {
   CurriculumVersion,
   GeneralGoal,
+  GlossaryEntry,
   ImplementationMatrix,
   Level,
   LessonFrontmatter,
@@ -210,5 +211,10 @@ export interface MapVersion {
 
 export interface MapResponse {
   versions: MapVersion[];
+  contentRevision: string;
+}
+
+export interface GlossaryResponse {
+  entries: GlossaryEntry[];
   contentRevision: string;
 }

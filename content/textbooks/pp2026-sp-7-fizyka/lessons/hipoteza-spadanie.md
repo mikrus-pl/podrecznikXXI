@@ -18,7 +18,7 @@ Gumka uderza o podłogę od razu, a kartka szybuje, kołysze się i ląduje duż
 
 Tak myślał też Arystoteles, jeden z najsłynniejszych uczonych starożytnej Grecji. Przez prawie dwa tysiące lat mało kto w to wątpił. Sprawdźmy, czy miał rację.
 
-## Hipoteza — przypuszczenie, które można sprawdzić
+## Hipoteza – przypuszczenie, które można sprawdzić
 
 ```steps
 title: Od pytania do hipotezy
@@ -30,16 +30,16 @@ steps:
   - icon: 🔮
     text: '**Przewidywanie** mówi, co zobaczysz w doświadczeniu, jeśli hipoteza jest prawdziwa: „Jeśli puszczę jednocześnie jabłko (150 g) i stalową kulkę (33 g), jabłko spadnie pierwsze”.'
   - icon: 🧪
-    text: '**Doświadczenie** rozstrzyga. Jeśli wynik zgadza się z przewidywaniem, hipoteza się **potwierdza**. Jeśli nie — hipotezę trzeba **odrzucić** albo poprawić.'
+    text: '**Doświadczenie** rozstrzyga. Jeśli wynik zgadza się z przewidywaniem, hipoteza się **potwierdza**. Jeśli nie – hipotezę trzeba **odrzucić** albo poprawić.'
   - title: Odwaga badacza
-    text: 'Najwięcej uczą hipotezy **ryzykowne** — takie, które łatwo mogą okazać się fałszywe. Nie bój się, że Twoja hipoteza nie przejdzie testu. To też jest odkrycie!'
+    text: 'Najwięcej uczą hipotezy **ryzykowne** – takie, które łatwo mogą okazać się fałszywe. Nie bój się, że Twoja hipoteza nie przejdzie testu. To też jest odkrycie!'
 done: Sprawdzamy!
 ```
 
 ```callout
 kind: definicja
 title: Hipoteza
-text: '**Hipoteza** to przypuszczenie, które da się sprawdzić doświadczeniem albo obserwacją. Z hipotezy wynika **przewidywanie** — co powinno się wydarzyć, jeśli hipoteza jest prawdziwa.'
+text: '**Hipoteza** to przypuszczenie, które da się sprawdzić doświadczeniem albo obserwacją. Z hipotezy wynika **przewidywanie** – co powinno się wydarzyć, jeśli hipoteza jest prawdziwa.'
 ```
 
 ## Laboratorium spadania
@@ -80,25 +80,25 @@ controls:
   - { id: slady, label: "Ślady co 0,1 s", type: toggle, value: false }
 steps:
   - title: Dwa ciała, jedna chwila
-    text: Zaczepy puszczają oba ciała w **tej samej chwili**. Po lewej stalowa kulka (33 g), po prawej jabłko (150 g) — prawie pięć razy cięższe. **Przewiduj:** które spadnie pierwsze?
+    text: Zaczepy puszczają oba ciała w **tej samej chwili**. Po lewej stalowa kulka (33 g), po prawej jabłko (150 g) – prawie pięć razy cięższe. **Przewiduj:** które spadnie pierwsze?
     focus: zaczep
     state: { lewe: stal, prawe: jablko, powietrze: true, slady: false }
   - title: Remis!
-    text: 'Oba czasy wynoszą około **0,64 s**. Jabłko wcale nie wyprzedziło kulki. Przewidywanie się nie sprawdziło — hipoteza „cięższe spada szybciej” ma kłopot.'
+    text: 'Oba czasy wynoszą około **0,64 s**. Jabłko wcale nie wyprzedziło kulki. Przewidywanie się nie sprawdziło – hipoteza „cięższe spada szybciej” ma kłopot.'
     focus: miarka
   - title: A jednak kartka przegrywa
-    text: 'Zamieńmy jabłko na płaską kartkę (5 g). Kartka spada około **1,6 s** — dwa i pół raza dłużej. Może jednak chodzi o masę? Kartka jest przecież lekka…'
+    text: 'Zamieńmy jabłko na płaską kartkę (5 g). Kartka spada około **1,6 s** – dwa i pół raza dłużej. Może jednak chodzi o masę? Kartka jest przecież lekka…'
     focus: cialo-prawe
     state: { lewe: stal, prawe: kartka, powietrze: true }
   - title: Ta sama kartka, inny kształt
-    text: 'Najsprytniejsze doświadczenie: po lewej **zgnieciona** kartka, po prawej **płaska** kartka. Masa jest **taka sama** — 5 g. A czasy spadania są zupełnie różne! Skoro masa jest ta sama, to różnicy nie może robić masa.'
+    text: 'Najsprytniejsze doświadczenie: po lewej **zgnieciona** kartka, po prawej **płaska** kartka. Masa jest **taka sama** – 5 g. A czasy spadania są zupełnie różne! Skoro masa jest ta sama, to różnicy nie może robić masa.'
     focus: cialo-lewe
     state: { lewe: papier, prawe: kartka, powietrze: true }
   - title: Winne jest powietrze
     text: 'Spadające ciało musi rozpychać **powietrze**. Płaska kartka ma dużą powierzchnię, więc powietrze mocno ją hamuje. To hamowanie nazywamy **oporem powietrza**.'
     focus: powietrze
   - title: Wypompujmy powietrze
-    text: 'Włączamy pompę. W rurach nie zostaje powietrze — jest **próżnia**. Teraz zgnieciona i płaska kartka lądują **jednocześnie**, po 0,64 s.'
+    text: 'Włączamy pompę. W rurach nie zostaje powietrze – jest **próżnia**. Teraz zgnieciona i płaska kartka lądują **jednocześnie**, po 0,64 s.'
     focus: pompa
     camera: [1.9, 1.5, 3.8]
     target: [0.4, 0.95, 0]
@@ -108,7 +108,7 @@ steps:
     focus: cialo-prawe
     state: { lewe: stal, prawe: piorko, powietrze: false }
   - title: Zdjęcie co 0,1 sekundy
-    text: 'Żółte kropki pokazują, gdzie było ciało co 0,1 s. Odstępy między kropkami **rosną** — spadające ciało coraz bardziej się rozpędza. Włącz powietrze i sprawdź, jak wyglądają kropki płaskiej kartki.'
+    text: 'Żółte kropki pokazują, gdzie było ciało co 0,1 s. Odstępy między kropkami **rosną** – spadające ciało coraz bardziej się rozpędza. Włącz powietrze i sprawdź, jak wyglądają kropki płaskiej kartki.'
     focus: miarka
     state: { lewe: stal, prawe: kartka, powietrze: false, slady: true }
 parts:
@@ -123,7 +123,7 @@ parts:
     text: Wysokie rury o wysokości ponad 2 m. W rurach można zostawić powietrze albo je wypompować.
   - id: powietrze
     name: Powietrze
-    text: Powietrze składa się z drobin, których nie widać. W modelu pokazujemy je jako kropki. Spadające ciało musi je rozpychać — to **opór powietrza**.
+    text: Powietrze składa się z drobin, których nie widać. W modelu pokazujemy je jako kropki. Spadające ciało musi je rozpychać – to **opór powietrza**.
   - id: pompa
     name: Pompa próżniowa
     text: Wypompowuje powietrze z rur. Gdy powietrza nie ma, mówimy, że w rurze jest **próżnia**.
@@ -132,13 +132,13 @@ parts:
     text: Pokazuje wysokość w metrach. Żółta kreska to wysokość, z której puszczamy ciała (2 m).
   - id: zaczep
     name: Zaczepy
-    text: Elektromagnesy trzymają ciała i puszczają je w **tej samej chwili**. Ręką trudno puścić dwa ciała naraz — zaczepy usuwają ten kłopot.
+    text: Elektromagnesy trzymają ciała i puszczają je w **tej samej chwili**. Ręką trudno puścić dwa ciała naraz – zaczepy usuwają ten kłopot.
 ```
 
 ```callout
 kind: uwaga
 title: Co jest uproszczone w modelu?
-text: 'Czasy spadania obliczyliśmy z prawdziwych mas i rozmiarów ciał. Prawdziwa płaska kartka nie spada jednak równo: szybuje na boki i obraca się. W modelu kołysze się tylko dla ozdoby. Kropki powietrza są narysowane umownie — prawdziwych drobin powietrza nie zobaczysz nawet pod mikroskopem.'
+text: 'Czasy spadania obliczyliśmy z prawdziwych mas i rozmiarów ciał. Prawdziwa płaska kartka nie spada jednak równo: szybuje na boki i obraca się. W modelu kołysze się tylko dla ozdoby. Kropki powietrza są narysowane umownie – prawdziwych drobin powietrza nie zobaczysz nawet pod mikroskopem.'
 ```
 
 ## Co wynika z doświadczeń?
@@ -157,10 +157,10 @@ Zbierzmy wyniki (spadanie z wysokości 2 m):
 ```callout
 kind: zapamietaj
 title: Wniosek
-text: 'W **próżni** wszystkie ciała spadają jednakowo szybko, niezależnie od masy. W **powietrzu** spadanie spowalnia **opór powietrza**. Najbardziej hamuje on ciała lekkie i o dużej powierzchni — kartkę, piórko, liść. Hipoteza „cięższe zawsze spada szybciej” okazała się **fałszywa**.'
+text: 'W **próżni** wszystkie ciała spadają jednakowo szybko, niezależnie od masy. W **powietrzu** spadanie spowalnia **opór powietrza**. Najbardziej hamuje on ciała lekkie i o dużej powierzchni – kartkę, piórko, liść. Hipoteza „cięższe zawsze spada szybciej” okazała się **fałszywa**.'
 ```
 
-Zwróć uwagę na piłeczkę pingpongową. Ma ten sam kształt co kulka stalowa, a spada trochę dłużej. W powietrzu masa ma więc pewne znaczenie — ale tylko dlatego, że jest powietrze.
+Zwróć uwagę na piłeczkę pingpongową. Ma ten sam kształt co kulka stalowa, a spada trochę dłużej. W powietrzu masa ma więc pewne znaczenie – ale tylko dlatego, że jest powietrze.
 
 ## Jak to było naprawdę?
 
@@ -171,7 +171,7 @@ W 1971 roku astronauta David Scott z misji Apollo 15 upuścił na Księżycu jed
 ```callout
 kind: ciekawostka
 title: Nauka to rozmowa
-text: Hipoteza Arystotelesa przetrwała wieki, bo zgadzała się z codziennym doświadczeniem — liście naprawdę spadają wolniej niż kamienie. Dopiero staranne doświadczenia i rozumowanie pokazały, że przyczyną jest powietrze, a nie masa. Nauka ciągle się poprawia.
+text: Hipoteza Arystotelesa przetrwała wieki, bo zgadzała się z codziennym doświadczeniem – liście naprawdę spadają wolniej niż kamienie. Dopiero staranne doświadczenia i rozumowanie pokazały, że przyczyną jest powietrze, a nie masa. Nauka ciągle się poprawia.
 ```
 
 ## Doświadczenie do domu: kartka i książka
@@ -186,7 +186,7 @@ Potrzebujesz: książki (twarda okładka) i kartki mniejszej niż okładka.
 title: Co się stanie w kroku 2 i dlaczego?
 prompt: Kartka leży na książce. Czy podczas spadania oddzieli się od książki?
 hint: Pomyśl, co hamuje kartkę, gdy spada sama. Czy na książce to coś nadal działa?
-answer: 'Kartka spada **razem** z książką i się nie oddziela. Książka rozpycha powietrze przed sobą i osłania kartkę, więc opór powietrza prawie na nią nie działa. Bez oporu powietrza kartka spada tak samo szybko jak książka — dokładnie jak w próżni.'
+answer: 'Kartka spada **razem** z książką i się nie oddziela. Książka rozpycha powietrze przed sobą i osłania kartkę, więc opór powietrza prawie na nią nie działa. Bez oporu powietrza kartka spada tak samo szybko jak książka – dokładnie jak w próżni.'
 ```
 
 ## Dyskusja
@@ -214,7 +214,7 @@ questions:
       - text: Czas spadania w powietrzu zależy od kształtu ciała.
         correct: true
       - text: Zgnieciona kartka jest cięższa.
-        feedback: To ta sama kartka — ma tę samą masę.
+        feedback: To ta sama kartka – ma tę samą masę.
       - text: Cięższe ciała spadają szybciej.
         feedback: W tym doświadczeniu masy są równe, więc o masie nic się nie dowiemy.
     explanation: Masa się nie zmieniła, zmienił się kształt. Zmiana kształtu zmieniła opór powietrza.
@@ -232,7 +232,7 @@ questions:
       - text: zmienia wyniki, żeby pasowały do hipotezy
         feedback: Tak nie wolno! Wyniki są ważniejsze od hipotezy.
       - text: przestaje badać
-    explanation: Fałszywa hipoteza to też odkrycie — wiemy już, że świat działa inaczej.
+    explanation: Fałszywa hipoteza to też odkrycie – wiemy już, że świat działa inaczej.
 ```
 
 ## Podsumowanie
@@ -240,4 +240,4 @@ questions:
 - **Hipoteza** to przypuszczalna odpowiedź na pytanie badawcze. Wynika z niej **przewidywanie**, które sprawdzamy doświadczeniem.
 - Doświadczenie może hipotezę **potwierdzić** albo **obalić**. Obalona hipoteza też uczy.
 - W **próżni** wszystkie ciała spadają jednakowo szybko, niezależnie od masy.
-- W powietrzu ciała hamuje **opór powietrza** — najmocniej lekkie ciała o dużej powierzchni.
+- W powietrzu ciała hamuje **opór powietrza** – najmocniej lekkie ciała o dużej powierzchni.

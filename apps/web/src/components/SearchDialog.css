@@ -88,7 +88,7 @@
   flex: none;
   font-size: 11px;
 }
-/* telefon: wyniki bez kolumny z wersją podstawy — tytuł potrzebuje miejsca */
+/* telefon: wyniki bez kolumny z wersją podstawy – tytuł potrzebuje miejsca */
 @media (max-width: 560px) {
   .search-overlay {
     padding: 12px 10px;

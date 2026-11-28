@@ -7,18 +7,18 @@
   "level": null,
   "variant": null,
   "title": "Biologia",
-  "subtitle": "Klasa VII — od komórki do zdrowia człowieka, podstawa programowa 2026",
+  "subtitle": "Klasa VII – od komórki do zdrowia człowieka, podstawa programowa 2026",
   "version": "0.1.1",
   "status": "w-budowie",
   "updated": "2026-11-27",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Od mikroskopu i pojedynczej komórki przez tkanki, narządy i współpracujące układy aż po równowagę organizmu i zdrowie — z modelami 3D, wirtualnym mikroskopem i doświadczeniami.",
+  "description": "Od mikroskopu i pojedynczej komórki przez tkanki, narządy i współpracujące układy aż po równowagę organizmu i zdrowie – z modelami 3D, wirtualnym mikroskopem i doświadczeniami.",
   "chapters": [
     {
       "id": "komorka",
-      "title": "Komórka — cegiełka życia",
+      "title": "Komórka – cegiełka życia",
       "summary": "Jak pracuje biolog, mikroskop i pierwszy preparat, budowa komórki człowieka, teoria komórkowa, komórki różnych organizmów i droga od komórki do organizmu.",
       "sections": [
         "1",
@@ -40,7 +40,7 @@
         },
         {
           "id": "mikroskop",
-          "title": "Mikroskop — okno do niewidzialnego świata",
+          "title": "Mikroskop – okno do niewidzialnego świata",
           "summary": "Budowa mikroskopu optycznego, droga światła, powiększenie; od Leeuwenhoeka do dziś.",
           "kind": "lekcja",
           "status": "szkic",
@@ -150,7 +150,7 @@
       "lessons": [
         {
           "id": "tkanka-nablonkowa",
-          "title": "Nabłonek — żywa powłoka ciała",
+          "title": "Nabłonek – żywa powłoka ciała",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -160,7 +160,7 @@
         },
         {
           "id": "tkanki-miesniowe",
-          "title": "Tkanki mięśniowe — komórki, które się kurczą",
+          "title": "Tkanki mięśniowe – komórki, które się kurczą",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -170,7 +170,7 @@
         },
         {
           "id": "kosc-chrzastka-tluszcz",
-          "title": "Kość, chrząstka i tłuszcz — tkanki łączne",
+          "title": "Kość, chrząstka i tłuszcz – tkanki łączne",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -180,7 +180,7 @@
         },
         {
           "id": "krew",
-          "title": "Krew — tkanka, która płynie",
+          "title": "Krew – tkanka, która płynie",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -190,7 +190,7 @@
         },
         {
           "id": "tkanka-nerwowa",
-          "title": "Tkanka nerwowa — przewody sygnałów",
+          "title": "Tkanka nerwowa – przewody sygnałów",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -232,7 +232,7 @@
         },
         {
           "id": "organizm-jako-calosc",
-          "title": "Organizm — współpraca wszystkich układów",
+          "title": "Organizm – współpraca wszystkich układów",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -309,7 +309,7 @@
         },
         {
           "id": "uklad-oddechowy",
-          "title": "Wdech i wydech — układ oddechowy",
+          "title": "Wdech i wydech – układ oddechowy",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -351,7 +351,7 @@
         },
         {
           "id": "szkielet",
-          "title": "Szkielet — rusztowanie ciała",
+          "title": "Szkielet – rusztowanie ciała",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -362,7 +362,7 @@
         },
         {
           "id": "miesnie-i-stawy",
-          "title": "Mięśnie, ścięgna i stawy — jak się poruszamy",
+          "title": "Mięśnie, ścięgna i stawy – jak się poruszamy",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -421,7 +421,7 @@
       "lessons": [
         {
           "id": "uklad-nerwowy",
-          "title": "Układ nerwowy — sieć sterowania",
+          "title": "Układ nerwowy – sieć sterowania",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -441,7 +441,7 @@
         },
         {
           "id": "odruchy",
-          "title": "Odruchy — szybciej niż myśl",
+          "title": "Odruchy – szybciej niż myśl",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -521,7 +521,7 @@
     },
     {
       "id": "homeostaza",
-      "title": "Homeostaza — sztuka równowagi",
+      "title": "Homeostaza – sztuka równowagi",
       "summary": "Jak organizm utrzymuje stałe warunki: skóra, wydalanie, hormony, poziom cukru, temperatura i woda.",
       "sections": [
         "5"
@@ -560,7 +560,7 @@
         },
         {
           "id": "hormony",
-          "title": "Hormony — chemiczni posłańcy",
+          "title": "Hormony – chemiczni posłańcy",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -641,7 +641,7 @@
         },
         {
           "id": "dojrzewanie",
-          "title": "Dojrzewanie — czas zmian",
+          "title": "Dojrzewanie – czas zmian",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -706,7 +706,7 @@
         },
         {
           "id": "profilaktyka",
-          "title": "Profilaktyka — zdrowie na lata",
+          "title": "Profilaktyka – zdrowie na lata",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -718,7 +718,7 @@
         },
         {
           "id": "zaburzenia-odzywiania",
-          "title": "Zaburzenia odżywiania — jak rozpoznać i jak pomóc",
+          "title": "Zaburzenia odżywiania – jak rozpoznać i jak pomóc",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,
@@ -728,7 +728,7 @@
         },
         {
           "id": "substancje-psychoaktywne",
-          "title": "Alkohol, nikotyna, narkotyki — co robią z organizmem",
+          "title": "Alkohol, nikotyna, narkotyki – co robią z organizmem",
           "kind": "lekcja",
           "status": "plan",
           "minutes": 45,

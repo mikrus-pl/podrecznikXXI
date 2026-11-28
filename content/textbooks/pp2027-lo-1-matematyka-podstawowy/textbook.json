@@ -1,0 +1,219 @@
+{
+  "id": "pp2027-lo-1-matematyka-podstawowy",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "matematyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Matematyka",
+  "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
+  "version": "0.3.0",
+  "status": "w-budowie",
+  "updated": "2026-11-28",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Matematyka dla pierwszej klasy liceum (rok bazowy). Zaczynamy od przyjaznego rozdziału „Absolutne podstawy” (nawiasy, kolejność działań, ułamki, potęgi, pierwiastki i słownik znaków we wzorach), do którego zawsze możesz wrócić bez wstydu. Gotowe są też lekcje o potęgach i pierwiastkach, logarytmach oraz funkcjach i wykresach.",
+  "chapters": [
+    {
+      "id": "absolutne-podstawy",
+      "title": "Absolutne podstawy: działania, nawiasy i znaki we wzorach",
+      "summary": "Powrót bez wstydu do fundamentów, z których korzysta całe liceum: kolejność działań, minus przed nawiasem, ułamki, łączenie potęg i pierwiastków oraz słownik wszystkich symboli we wzorach.",
+      "sections": [
+        "I",
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "podstawy-nawiasy-i-kolejnosc",
+          "title": "Nawiasy, kolejność działań i ułamki bez paniki",
+          "summary": "Skąd wynika kolejność działań, jak działa minus przed nawiasem, ukryty nawias w kresce ułamkowej i cztery działania na ułamkach.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.1",
+            "II.1"
+          ]
+        },
+        {
+          "id": "podstawy-potegi-i-pierwiastki",
+          "title": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze",
+          "summary": "Pułapka (−2)² kontra −2², pierwiastek jako odwrotne pytanie oraz metoda cebuli do spokojnego rozplątywania długich wyrażeń.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.1",
+            "I.2"
+          ]
+        },
+        {
+          "id": "podstawy-znaki-i-wzory",
+          "title": "Dziwne znaki i litery we wzorach: słownik języka matematyki",
+          "summary": "Zmienna a parametr, indeksy dolne, zapis f(x) oraz tłumaczenie wszystkich symboli (∈, ⇔, ⇒, ∀, ∃, |x|, przedziały) na zwykły polski.",
+          "kind": "powtorka",
+          "status": "szkic",
+          "minutes": 40,
+          "requirements": [
+            "I.5",
+            "II.1",
+            "III.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "liczby-rzeczywiste",
+      "title": "Liczby, potęgi i logarytmy",
+      "summary": "Działania w zbiorze liczb rzeczywistych, potęgi o wykładnikach ujemnych i ułamkowych, pierwiastki, logarytmy, przedziały i analiza danych.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "potegi-i-pierwiastki",
+          "title": "Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych",
+          "summary": "Dlaczego a⁰ = 1, a⁻ⁿ = 1/aⁿ oraz a^(m/n) = ⁿ√(aᵐ); pierwiastki stopnia nieparzystego z liczb ujemnych i porównywanie potęg.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.1",
+            "I.2"
+          ]
+        },
+        {
+          "id": "logarytm",
+          "title": "Logarytm: odwrotne pytanie o potęgę",
+          "summary": "Skale logarytmiczne, definicja logarytmu jako szukanego wykładnika, założenia i rachunki na osi liczbowej.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "I.3"
+          ]
+        },
+        {
+          "id": "t-i-5",
+          "title": "Przedziały liczbowe na osi liczbowej",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.5"
+          ]
+        },
+        {
+          "id": "t-i-11",
+          "title": "Średnia, mediana i pułapki w statystyce",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funkcje-podstawy",
+      "title": "Funkcje i ich wykresy",
+      "summary": "Funkcja jako jednoznaczna zależność, odczytywanie własności z wykresu oraz funkcja liniowa w modelowaniu.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "funkcja-i-jej-wykres",
+          "title": "Funkcja i jej wykres: jak czytać zależność jak mapę?",
+          "summary": "Dziedzina, zbiór wartości, miejsca zerowe, monotoniczność i funkcja liniowa f(x) = ax + b.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "III.1",
+            "III.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algebra-rok-bazowy",
+      "title": "Wyrażenia algebraiczne, równania i układy",
+      "summary": "Wzory skróconego mnożenia, wyłączanie wspólnego czynnika, równania drugiego stopnia i układy równań liniowych.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-1",
+          "title": "Wyrażenia algebraiczne i wyłączanie jednomianu poza nawias",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.1",
+            "II.2"
+          ]
+        },
+        {
+          "id": "t-ii-4",
+          "title": "Wzory skróconego mnożenia",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.4"
+          ]
+        },
+        {
+          "id": "t-ii-5",
+          "title": "Równania kwadratowe, nierówności liniowe i układy równań",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.5",
+            "II.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometria-i-trygonometria-rok-bazowy",
+      "title": "Geometria płaska i trygonometria kąta ostrego",
+      "summary": "Podobieństwo trójkątów, sinus, cosinus i tangens w trójkącie prostokątnym oraz geometria okręgu.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "t-iv-1",
+          "title": "Trójkąty podobne w zadaniach",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.1"
+          ]
+        },
+        {
+          "id": "t-iv-2",
+          "title": "Sinus, cosinus i tangens kąta ostrego",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.2"
+          ]
+        },
+        {
+          "id": "t-iv-4",
+          "title": "Okrąg: kąty wpisane, styczne, łuki i wycinki koła",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.4",
+            "IV.5",
+            "IV.6"
+          ]
+        }
+      ]
+    }
+  ]
+}

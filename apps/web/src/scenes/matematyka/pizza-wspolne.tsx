@@ -1,5 +1,5 @@
 /**
- * Pizza z kawałków — wspólne elementy scen `pizza` i `podzial-pizzy` (plik pomocniczy, nie scena).
+ * Pizza z kawałków – wspólne elementy scen `pizza` i `podzial-pizzy` (plik pomocniczy, nie scena).
  * Wszystko z prostych brył: klin ciasta, sos, ser, rant i dodatki rozmieszczone „losowo”, ale powtarzalnie.
  */
 import { useMemo } from "react";
@@ -43,7 +43,7 @@ function wedge(R: number, a0: number, a1: number, depth: number, bevel = 0) {
   return g;
 }
 
-/** Jeden kawałek pizzy (klin od kąta a0 do a1) we współrzędnych pizzy — środek pizzy w (0, 0, 0). */
+/** Jeden kawałek pizzy (klin od kąta a0 do a1) we współrzędnych pizzy – środek pizzy w (0, 0, 0). */
 export function PizzaSlice({ R, a0, a1, toppings, h = 0.12 }: { R: number; a0: number; a1: number; toppings: Topping[]; h?: number }) {
   const geo = useMemo(() => {
     const dough = wedge(R, a0, a1, h, 0.02);
@@ -120,7 +120,7 @@ export function PizzaSlice({ R, a0, a1, toppings, h = 0.12 }: { R: number; a0: n
 const LICZ = ["zero", "jedna", "dwie", "trzy", "cztery", "pięć", "sześć", "siedem", "osiem", "dziewięć", "dziesięć", "jedenaście", "dwanaście"];
 const RDZ = ["", "", "drug", "trzec", "czwart", "piąt", "szóst", "siódm", "ósm", "dziewiąt", "dziesiąt", "jedenast", "dwunast"];
 
-/** „trzy czwarte”, „jedna druga”, „pięć ósmych” — dla liczników i mianowników do 12. */
+/** „trzy czwarte”, „jedna druga”, „pięć ósmych” – dla liczników i mianowników do 12. */
 export function ulamekSlownie(n: number, d: number): string {
   if (d === 1) return n === 1 ? "jedna całość" : `${LICZ[n] ?? n} całych`;
   const r = RDZ[d];

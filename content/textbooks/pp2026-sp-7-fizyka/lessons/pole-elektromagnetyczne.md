@@ -5,7 +5,7 @@ minutes: 45
 status: szkic
 goals:
   - sprawdzisz, czy magnesem można wytworzyć prąd,
-  - dowiesz się, że zmienne pole magnetyczne wytwarza pole elektryczne, a zmienne elektryczne — magnetyczne,
+  - dowiesz się, że zmienne pole magnetyczne wytwarza pole elektryczne, a zmienne elektryczne – magnetyczne,
   - wyjaśnisz, dlaczego mówimy o jednym polu elektromagnetycznym.
 keywords: [pole elektromagnetyczne, indukcja elektromagnetyczna, cewka, prądnica, Faraday, Maxwell]
 ---
@@ -14,9 +14,9 @@ keywords: [pole elektromagnetyczne, indukcja elektromagnetyczna, cewka, prądnic
 
 Po odkryciu Oersteda wszyscy już wiedzieli: **prąd wytwarza pole magnetyczne**.
 
-Angielski badacz **Michael Faraday** zadał wtedy proste pytanie. Skoro elektryczność potrafi dać magnetyzm, to czy da się odwrotnie? Czy **magnesem można wytworzyć prąd**?
+Angielski badacz **Michael Faraday** zadał wtedy proste pytanie. Skoro prąd elektryczny potrafi wytworzyć pole magnetyczne, to czy działa to także w drugą stronę? Czy **magnesem można wytworzyć prąd**?
 
-Szukał odpowiedzi prawie dziesięć lat. Kładł silne magnesy obok przewodów, owijał przewody wokół magnesów — i nic. Żaden prąd nie płynął.
+Szukał odpowiedzi prawie dziesięć lat. Kładł silne magnesy obok przewodów, owijał przewody wokół magnesów – i nic. Żaden prąd nie płynął.
 
 Aż w 1831 roku zauważył coś, co wcześniej mu umykało. Zanim przeczytasz dalej, spróbuj samodzielnie: w scenie jest zwój drutu z żaróweczką i magnes. **Nie ma żadnej baterii.**
 
@@ -42,30 +42,30 @@ controls:
   - { id: pokaz-pole, label: Pole elektryczne, type: toggle, value: false }
 steps:
   - title: Cewka bez baterii
-    text: 'To **cewka** — miedziany drut nawinięty w kilkanaście zwojów. Jej końce łączą się z żaróweczką i ze wskaźnikiem prądu. Baterii **nie ma**, więc nic nie świeci.'
+    text: 'To **cewka** – miedziany drut nawinięty w kilkanaście zwojów. Jej końce łączą się z żaróweczką i ze wskaźnikiem prądu. Baterii **nie ma**, więc nic nie świeci.'
     state: { scenka: daleko, ruch: false, pokaz-pole: false }
   - title: Magnes leży obok
-    text: 'Przysuwamy magnes. Jego pole magnetyczne sięga do cewki, ale wskazówka stoi na zerze. **Sam magnes nie wystarcza.**'
+    text: 'Przysuwamy magnes. Jego pole magnetyczne dociera do cewki, ale wskazówka stoi na zerze i ani drgnie. **Samo położenie magnesu obok drutu nie wystarcza.**'
     state: { scenka: obok, ruch: false, pokaz-pole: false }
   - title: Wsuwamy magnes
     text: 'Magnes wjeżdża do cewki. Wskazówka skacze, żaróweczka błyska, a w drucie ruszają elektrony. **Popłynął prąd!**'
     state: { scenka: wsun, ruch: false, pokaz-pole: false }
   - title: Magnes stoi w środku
-    text: 'Magnes jest w cewce — tam, gdzie jego pole jest najsilniejsze. I znów nic. Prąd płynie tylko wtedy, gdy pole w cewce **się zmienia**.'
+    text: 'Magnes jest w cewce – tam, gdzie jego pole jest najsilniejsze. I znów nic się nie dzieje. Prąd płynie tylko wtedy, gdy pole magnetyczne w cewce **się zmienia**.'
     state: { scenka: w-srodku, ruch: false, pokaz-pole: false }
   - title: Wysuwamy magnes
     text: 'Magnes wyjeżdża z cewki. Wskazówka wychyla się **w drugą stronę**. Prąd płynie przeciwnie niż przy wsuwaniu.'
     state: { scenka: wysun, ruch: false, pokaz-pole: false }
-  - title: Szybciej — mocniej
-    text: 'Magnes jeździ tam i z powrotem. Przesuń suwak tempa. Im **szybciej** zmienia się pole w cewce, tym większy prąd i jaśniejsza żaróweczka.'
+  - title: Im szybciej, tym mocniej
+    text: 'Magnes jeździ tam i z powrotem. Przesuń suwak tempa. Im **szybciej** zmienia się pole w cewce, tym większy prąd płynie i tym jaśniej świeci żaróweczka.'
     state: { scenka: swobodnie, ruch: true, tempo: 1.2, pokaz-pole: false }
   - title: Co popchnęło elektrony?
-    text: 'Baterii nie ma, a elektrony ruszyły. Popchnęło je **pole elektryczne** — żółte strzałki. Powstało dlatego, że zmieniało się pole magnetyczne.'
+    text: 'Baterii nie ma, a elektrony ruszyły. Popchnęło je **pole elektryczne** – żółte strzałki. Powstało dlatego, że zmieniało się pole magnetyczne.'
     camera: [4.5, 2.2, 3.5]
     target: [0.15, 0.8, 0.15]
     state: { scenka: swobodnie, ruch: true, tempo: 1, pokaz-pole: true }
   - title: Twoja kolej
-    text: 'Złap magnes i przesuwaj go palcem albo myszą: raz powoli, raz szybko. Potem odwróć go drugim biegunem i sprawdź, co się zmieni.'
+    text: 'Złap magnes i przesuwaj go palcem albo myszą: raz powoli, raz szybko. Potem przełącz biegun magnesu i sprawdź, co się zmieni.'
     state: { scenka: swobodnie, ruch: false, pokaz-pole: true }
 parts:
   - id: cewka
@@ -73,7 +73,7 @@ parts:
     text: Miedziany drut nawinięty na przezroczystą rurkę. Każdy zwój „łapie” zmianę pola, więc kilkanaście zwojów daje dużo większy efekt niż jeden.
   - id: magnes
     name: Magnes
-    text: 'Magnes sztabkowy z biegunami N i S. Fioletowe linie to jego pole magnetyczne — jadą razem z nim. Możesz go przeciągać.'
+    text: 'Magnes sztabkowy z biegunami N i S. Fioletowe linie to jego pole magnetyczne – jadą razem z nim. Możesz go przeciągać.'
   - id: zarowka
     name: Żaróweczka
     text: Świeci tym jaśniej, im większy prąd przez nią płynie. Tutaj jedynym źródłem prądu jest ruch magnesu.
@@ -82,7 +82,7 @@ parts:
     text: 'Czuły miernik z zerem pośrodku. Wychylenie w prawo albo w lewo pokazuje, **w którą stronę** płynie prąd.'
   - id: elektrony
     name: Elektrony
-    text: Ładunki w drucie. Gdy magnes stoi, stoją i one. Gdy pole w cewce się zmienia, ruszają wszystkie naraz — w całym obwodzie.
+    text: Ładunki ujemne w drucie. Gdy magnes stoi, nie płyną w żadną stronę (brak prądu). Gdy pole w cewce się zmienia, ruszają w jedną stronę wszystkie naraz – w całym obwodzie.
   - id: pole-e
     name: Pole elektryczne
     text: 'Powstaje wokół **zmieniającego się** pola magnetycznego. Układa się w pętlę, tak jak zwoje cewki, i popycha elektrony wzdłuż drutu. Elektrony są ujemne, więc suną **przeciwnie** do strzałek. Włącz przełącznik „Pole elektryczne” i rusz magnesem, żeby je zobaczyć.'
@@ -91,7 +91,7 @@ parts:
 ```callout
 kind: zapamietaj
 title: Odkrycie Faradaya
-text: 'Samo pole magnetyczne nie wytwarza prądu. Prąd płynie tylko wtedy, gdy pole magnetyczne w cewce **się zmienia** — rośnie albo maleje. Im szybsza zmiana, tym silniejszy prąd.'
+text: 'Samo pole magnetyczne nie wytwarza prądu. Prąd płynie tylko wtedy, gdy pole magnetyczne w cewce **się zmienia** – rośnie albo maleje. Im szybsza zmiana, tym silniejszy prąd.'
 ```
 
 ## Co właściwie popchnęło elektrony?
@@ -100,17 +100,17 @@ Zastanów się nad tym, co widać w scenie. W drucie cewki są elektrony. Gdy ma
 
 - nie ma baterii,
 - magnes nie dotyka drutu,
-- a na ładunek, żeby ruszył z miejsca, musi zadziałać **pole elektryczne** — tak było w lekcji o ładunku.
+- a na ładunek, żeby ruszył z miejsca, musi zadziałać **pole elektryczne** – tak było w lekcji o ładunku.
 
 Wniosek jest tylko jeden.
 
 ```callout
 kind: definicja
 title: Indukcja elektromagnetyczna
-text: '**Zmieniające się pole magnetyczne wytwarza pole elektryczne.** To pole elektryczne popycha elektrony w przewodzie — i płynie prąd. Zjawisko nazywamy **indukcją elektromagnetyczną**.'
+text: '**Zmieniające się pole magnetyczne wytwarza pole elektryczne.** To pole elektryczne popycha elektrony w przewodzie – i płynie prąd. Zjawisko nazywamy **indukcją elektromagnetyczną**.'
 ```
 
-To pole elektryczne powstaje zresztą także wtedy, gdy żadnego drutu nie ma. Drut tylko je ujawnia — tak jak ładunek próbny ujawniał pole wokół balonu.
+To pole elektryczne powstaje zresztą także wtedy, gdy żadnego drutu nie ma. Drut tylko je ujawnia – tak jak ładunek próbny ujawniał pole wokół balonu.
 
 ```callout
 kind: ciekawostka
@@ -134,24 +134,27 @@ steps:
   - icon: ❓
     text: Czegoś tu brakuje do pary. Czy **zmienne pole elektryczne** wytwarza pole **magnetyczne**?
   - title: Odpowiedź Maxwella
-    text: 'Tak. Szkocki fizyk **James Clerk Maxwell** około 1865 roku zapisał wszystkie te prawa równaniami i zauważył, że bez tego czwartego prawa równania do siebie nie pasują. Doświadczenia potwierdziły, że miał rację.'
+    text: 'Tak. Szkocki fizyk **James Clerk Maxwell** około 1865 roku zapisał znane prawa elektryczności i magnetyzmu w postaci równań i zauważył, że układance brakuje właśnie tego czwartego elementu – bez niego równania były sprzeczne. Doświadczenia później potwierdziły, że miał rację.'
 done: Komplet!
 ```
 
 ```callout
 kind: zapamietaj
 title: Dwa prawa, które się zazębiają
-text: 'Zmienne pole **magnetyczne** wytwarza pole **elektryczne**. Zmienne pole **elektryczne** wytwarza pole **magnetyczne**. Każde z nich może więc powstać z drugiego — nawet tam, gdzie nie ma żadnych ładunków ani magnesów.'
+text: 'Zmienne pole **magnetyczne** wytwarza pole **elektryczne**. Zmienne pole **elektryczne** wytwarza pole **magnetyczne**. Każde z nich może więc powstać z drugiego – nawet tam, gdzie nie ma żadnych ładunków ani magnesów.'
 ```
 
 ## Jedno pole, dwie strony
 
-Na początku tego rozdziału pole elektryczne i pole magnetyczne wyglądały jak dwie osobne rzeczy. Teraz widać, że są ze sobą splecione:
+Na początku tego rozdziału pole elektryczne i pole magnetyczne wyglądały jak dwie zupełnie osobne rzeczy – jak dwa różne światy: balon osobno, magnes osobno.
 
-- oba mają to samo źródło — **ładunki elektryczne**,
-- zmiana jednego **zawsze** rodzi drugie.
+Teraz widać, że to **dwa oblicza tego samego zjawiska**:
 
-Dlatego fizycy mówią o **jednym polu elektromagnetycznym**. Pole elektryczne i pole magnetyczne to jego dwa składniki — jak dwie strony tej samej monety.
+- oba mają dokładnie to samo źródło – **ładunki elektryczne** (nieruchome wytwarzają część elektryczną, a poruszające się dodatkowo magnetyczną),
+- zmiana jednego **zawsze** rodzi drugie,
+- to, co jedna osoba mierzy jako samo pole elektryczne, ktoś poruszający się obok zmierzy już jako pole elektryczne **i** magnetyczne.
+
+Dlatego fizycy mówią o **jednym polu elektromagnetycznym**. Pole elektryczne i magnetyczne to nie dwie różne substancje – to dwie strony tej samej monety.
 
 ```callout
 kind: definicja
@@ -161,33 +164,33 @@ text: '**Pole elektromagnetyczne** wypełnia całą przestrzeń. W każdym punkc
 
 ```callout
 kind: ciekawostka
-title: Dla dociekliwych — zależy, kto patrzy
-text: 'Wyobraź sobie ładunek, który leży na stole. Ty widzisz tylko pole elektryczne. Koleżanka przejeżdża obok na rowerze — dla niej ten ładunek **się porusza**, więc mierzy także pole magnetyczne. Kto ma rację? Oboje. To jedno i to samo pole elektromagnetyczne, tylko oglądane z różnych miejsc. Na tym spostrzeżeniu Albert Einstein zbudował teorię względności.'
+title: Dla dociekliwych – zależy, kto patrzy
+text: 'Wyobraź sobie ładunek, który leży nieruchomo na stole. Ty widzisz wokół niego tylko pole elektryczne. Koleżanka przejeżdża obok na rowerze – dla niej ten sam ładunek **się porusza**, więc mierzy wokół niego także pole magnetyczne. Kto ma rację? **I Ty, i koleżanka.** To jedno i to samo pole elektromagnetyczne, tylko oglądane w różnym ruchu. Na tym spostrzeżeniu Albert Einstein zbudował teorię względności.'
 ```
 
 ## Pytanie na następną lekcję
 
-Zmienne pole magnetyczne wytwarza elektryczne. Jeśli to nowe pole elektryczne też się zmienia, wytworzy magnetyczne. A to znów elektryczne…
+Zmieniające się pole magnetyczne wytwarza pole elektryczne. Jeśli to nowe pole elektryczne też się zmienia, to samo z kolei wytwarza pole magnetyczne, a tamto znowu elektryczne…
 
 Czy taka zmiana może **oderwać się od ładunków** i powędrować przez pustą przestrzeń zupełnie sama?
 
-Maxwell obliczył, że tak — i że będzie biegła z prędkością około 300 000 kilometrów na sekundę. Tę liczbę fizycy już znali. Skąd? O tym następna lekcja.
+Maxwell obliczył, że tak – i że taka samopodtrzymująca się zmiana pobiegnie przez próżnię z prędkością około 300 000 kilometrów na sekundę. Fizycy od razu rozpoznali tę liczbę. Skąd? O tym w następnej lekcji.
 
 ## Doświadczenie dla chętnych: latarka na potrząsanie
 
-Potrzebujesz: około 30 metrów cienkiego drutu nawojowego (w emalii), mocnego magnesu neodymowego w kształcie walca, diody LED i rurki tylko trochę szerszej od magnesu (na przykład korpusu grubego flamastra). Magnesy neodymowe są bardzo silne — uważaj na palce i trzymaj je z dala od telefonu.
+Potrzebujesz: około 30 metrów cienkiego drutu nawojowego (w emalii), mocnego magnesu neodymowego w kształcie walca, diody LED i rurki tylko trochę szerszej od magnesu (na przykład korpusu grubego flamastra). Magnesy neodymowe są bardzo silne – uważaj na palce i trzymaj je z dala od telefonu.
 
 1. Nawiń na środek rurki **kilkaset zwojów** drutu (około 500). Końce oczyść z emalii papierem ściernym i połącz z nóżkami diody.
 2. Włóż magnes do rurki i zatkaj oba końce.
 3. Zgaś światło i potrząsaj rurką energicznie. Potem potrzymaj ją nieruchomo.
 
-Prostsza wersja: popatrz na lampkę rowerową zasilaną dynamem. Kiedy świeci jaśniej — przy wolnej czy przy szybkiej jeździe?
+Prostsza wersja: popatrz na lampkę rowerową zasilaną dynamem. Kiedy świeci jaśniej – przy wolnej czy przy szybkiej jeździe?
 
 ```reveal
 title: Kiedy dioda błyska?
 prompt: Dioda błyska tylko przy energicznym potrząsaniu, a i to tylko co drugi ruch magnesu. Dlaczego?
-hint: Dioda przewodzi prąd tylko w jedną stronę. A w którą stronę płynie prąd, gdy magnes wpada do cewki, a w którą — gdy z niej wypada?
-answer: 'Prąd płynie tylko wtedy, gdy pole magnetyczne w cewce **się zmienia**, a jest tym silniejszy, im szybsza zmiana — dlatego trzeba potrząsać energicznie. Gdy magnes wpada do cewki, prąd płynie w jedną stronę, a gdy wypada — w przeciwną. Dioda świeci tylko przy jednym kierunku prądu, więc błyska co drugi ruch. Tak samo jest z dynamem: im szybciej jedziesz, tym szybciej zmienia się pole w jego cewce i tym jaśniej świeci lampka.'
+hint: Dioda przewodzi prąd tylko w jedną stronę. A w którą stronę płynie prąd, gdy magnes wpada do cewki, a w którą – gdy z niej wypada?
+answer: 'Prąd płynie tylko wtedy, gdy pole magnetyczne w cewce **się zmienia**, a jest tym silniejszy, im szybsza zmiana – dlatego trzeba potrząsać energicznie. Gdy magnes wpada do cewki, prąd płynie w jedną stronę, a gdy wypada – w przeciwną. Dioda świeci tylko przy jednym kierunku prądu, więc błyska co drugi ruch. Tak samo jest z dynamem: im szybciej jedziesz, tym szybciej zmienia się pole w jego cewce i tym jaśniej świeci lampka.'
 ```
 
 ## Sprawdź się
@@ -197,7 +200,7 @@ title: Sprawdź się
 questions:
   - question: Magnes leży nieruchomo wewnątrz cewki połączonej z żaróweczką. Co się dzieje?
     options:
-      - text: nic — prąd nie płynie, bo pole magnetyczne w cewce się nie zmienia
+      - text: nic – prąd nie płynie, bo pole magnetyczne w cewce się nie zmienia
         correct: true
       - text: żaróweczka świeci stale, bo magnes jest w środku
         feedback: Sama obecność pola magnetycznego nie wystarcza. Potrzebna jest jego zmiana.
@@ -207,7 +210,7 @@ questions:
       - text: poruszać magnesem szybciej
         correct: true
       - text: trzymać magnes dłużej w cewce
-        feedback: Gdy magnes stoi, prąd nie płynie wcale — niezależnie od tego, jak długo.
+        feedback: Gdy magnes stoi, prąd nie płynie wcale – niezależnie od tego, jak długo.
       - text: poruszać magnesem wolniej
     explanation: Im szybciej zmienia się pole magnetyczne w cewce, tym silniejsze pole elektryczne powstaje i tym większy prąd.
   - question: Co popycha elektrony w cewce, gdy zbliża się magnes?
@@ -236,7 +239,7 @@ questions:
 
 ## Podsumowanie
 
-- **Zmienne pole magnetyczne wytwarza pole elektryczne** — to indukcja elektromagnetyczna, odkryta przez Faradaya. Tak powstaje prąd w elektrowniach.
+- **Zmienne pole magnetyczne wytwarza pole elektryczne** – to indukcja elektromagnetyczna, odkryta przez Faradaya. Tak powstaje prąd w elektrowniach.
 - Liczy się **zmiana**: magnes, który stoi, prądu nie wytwarza. Im szybsza zmiana, tym większy efekt.
-- **Zmienne pole elektryczne wytwarza pole magnetyczne** — to dopowiedział Maxwell.
+- **Zmienne pole elektryczne wytwarza pole magnetyczne** – to dopowiedział Maxwell.
 - Pole elektryczne i magnetyczne to dwa składniki jednego **pola elektromagnetycznego**. Jego źródłem są ładunki elektryczne.

@@ -1,5 +1,5 @@
 ---
-title: Jak liczyli Rzymianie — system rzymski
+title: Jak liczyli Rzymianie – system rzymski
 requirements: ["kl4-6.1.2"]
 minutes: 45
 status: szkic
@@ -12,7 +12,7 @@ keywords: [cyfry rzymskie, system rzymski, I, V, X, L, C, D, M, reguła odejmowa
 
 ## Gdzie spotkasz cyfry rzymskie?
 
-Ten podręcznik nazywa się **Podręcznik XXI**. Chodzi o XXI wiek, czyli dwudziesty pierwszy. W szkole klasy też mają rzymskie numery — na przykład klasa **IV**. To zapis, którego używali starożytni Rzymianie ponad dwa tysiące lat temu.
+Ten podręcznik nazywa się **Podręcznik XXI**. Chodzi o XXI wiek, czyli dwudziesty pierwszy. W szkole klasy też mają rzymskie numery – na przykład klasa **IV**. To zapis, którego używali starożytni Rzymianie ponad dwa tysiące lat temu.
 
 ```steps
 title: Cyfry rzymskie wokół nas
@@ -20,7 +20,7 @@ steps:
   - icon: 🕰️
     text: 'Na tarczach wielu zegarów zamiast 1, 2, 3… są znaki **I, II, III…** aż do **XII**.'
   - icon: 📚
-    text: 'W książkach rzymskimi cyframi numeruje się rozdziały i tomy, a w szkole — klasy: I, II, III, **IV**…'
+    text: 'W książkach rzymskimi cyframi numeruje się rozdziały i tomy, a w szkole – klasy: I, II, III, **IV**…'
   - icon: 👑
     text: 'Imiona władców: **Bolesław I Chrobry**, **Kazimierz III Wielki**. Wieki: **XXI** wiek.'
   - title: Pytanie
@@ -36,7 +36,7 @@ steps:
 ```callout
 kind: ciekawostka
 title: Skąd te litery?
-text: 'Dwa znaki łatwo zapamiętać dzięki łacinie, językowi Rzymian: **C** jak *centum* — sto, **M** jak *mille* — tysiąc. Słowo „centymetr” to setna część metra, a „milimetr” — tysięczna.'
+text: 'Dwa znaki łatwo zapamiętać dzięki łacinie, językowi Rzymian: **C** jak *centum* – sto, **M** jak *mille* – tysiąc. Słowo „centymetr” to setna część metra, a „milimetr” – tysięczna.'
 ```
 
 ## Dwie reguły
@@ -71,7 +71,7 @@ controls:
   - { id: wartosci, label: Wartości grup, type: toggle, value: true }
 steps:
   - title: Trzy kreski
-    text: 'Liczba **3** to trzy jedynki obok siebie: **III** — jak trzy kreski. Ich wartości dodajemy: 1 + 1 + 1.'
+    text: 'Liczba **3** to trzy jedynki obok siebie: **III** – jak trzy kreski. Ich wartości dodajemy: 1 + 1 + 1.'
     focus: znak-i
     state: { tysiace: 0, setki: 0, dziesiatki: 0, jednosci: 3 }
   - title: Cztery
@@ -87,7 +87,7 @@ steps:
     focus: zapis
     state: { dziesiatki: 2, jednosci: 4 }
   - title: Pułapka
-    text: '49 to 40 + 9, czyli **XL** + **IX** = **XLIX**. Zapis IL jest błędny — I może stać tylko przed V i X.'
+    text: '49 to 40 + 9, czyli **XL** + **IX** = **XLIX**. Zapis IL jest błędny – I może stać tylko przed V i X.'
     focus: zapis
     state: { dziesiatki: 4, jednosci: 9 }
   - title: Bieżący rok
@@ -99,26 +99,26 @@ steps:
     state: { tysiace: 1, setki: 9, dziesiatki: 8, jednosci: 7 }
 parts:
   - id: znak-i
-    name: I — jeden
+    name: I – jeden
     text: 'Najmniejszy znak. Może stać najwyżej trzy razy z rzędu (III) i **przed V albo X** (IV, IX).'
   - id: znak-v
-    name: V — pięć
+    name: V – pięć
     text: 'Nigdy się nie powtarza i nie stoi przed większym znakiem.'
   - id: znak-x
-    name: X — dziesięć
+    name: X – dziesięć
     text: 'Może stać najwyżej trzy razy z rzędu i **przed L albo C** (XL = 40, XC = 90).'
   - id: znak-l
-    name: L — pięćdziesiąt
+    name: L – pięćdziesiąt
     text: Nigdy się nie powtarza i nie stoi przed większym znakiem.
   - id: znak-c
-    name: C — sto
+    name: C – sto
     text: 'Może stać najwyżej trzy razy z rzędu i **przed D albo M** (CD = 400, CM = 900).'
   - id: znak-d
-    name: D — pięćset
+    name: D – pięćset
     text: Nigdy się nie powtarza i nie stoi przed większym znakiem.
   - id: znak-m
-    name: M — tysiąc
-    text: 'Największy znak. Trzy razy M to **3000** — największa liczba, którą zapiszesz bez dodatkowych oznaczeń, to 3999.'
+    name: M – tysiąc
+    text: 'Największy znak. Trzy razy M to **3000** – największa liczba, którą zapiszesz bez dodatkowych oznaczeń, to 3999.'
   - id: odejmowanie
     name: Pary z odejmowaniem
     text: 'Sześć par, w których mniejszy znak stoi przed większym i **odejmujemy** go: IV, IX, XL, XC, CD, CM.'
@@ -163,15 +163,15 @@ pairs:
 ```reveal
 title: Zadanie 1
 prompt: Uczniowie klas czwartych w roku szkolnym 2026/2027 urodzili się najczęściej w 2016 albo 2017 roku. Zapisz te lata cyframi rzymskimi.
-hint: Zamieniaj cyfra po cyfrze — 2000, 10, 6.
+hint: Zamieniaj cyfra po cyfrze – 2000, 10, 6.
 answer: '2016 = MM + X + VI = **MMXVI**, a 2017 = **MMXVII**.'
 ```
 
 ```reveal
-title: Zadanie 2 — wyzwanie
+title: Zadanie 2 – wyzwanie
 prompt: Która liczba od 1 do 100 ma najdłuższy zapis rzymski?
 hint: Najdłuższe grupy dla jednej cyfry to VIII (8) i LXXX (80).
-answer: 'To **88 = LXXXVIII** — aż 8 znaków. Najdłuższa grupa dziesiątek (LXXX) i najdłuższa grupa jedności (VIII) razem.'
+answer: 'To **88 = LXXXVIII** – aż 8 znaków. Najdłuższa grupa dziesiątek (LXXX) i najdłuższa grupa jedności (VIII) razem.'
 ```
 
 ## Sprawdź się
@@ -194,7 +194,7 @@ questions:
       - text: '1400'
         correct: true
       - text: '1600'
-        feedback: C stoi przed D, więc odejmujemy — CD = 400.
+        feedback: C stoi przed D, więc odejmujemy – CD = 400.
       - text: '1500'
       - text: '900'
   - question: Który zapis jest błędny?
@@ -220,5 +220,5 @@ questions:
 
 - Siedem znaków: I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000.
 - **Reguła dodawania**: znaki od największego do najmniejszego dodajemy (XVI = 16). I, X, C, M stoją obok siebie najwyżej trzy razy.
-- **Reguła odejmowania**: mniejszy znak przed większym odejmujemy — tylko w parach IV, IX, XL, XC, CD, CM.
+- **Reguła odejmowania**: mniejszy znak przed większym odejmujemy – tylko w parach IV, IX, XL, XC, CD, CM.
 - Liczbę rzymską najłatwiej zapisać, zamieniając osobno każdą cyfrę: 1987 = M CM LXXX VII.

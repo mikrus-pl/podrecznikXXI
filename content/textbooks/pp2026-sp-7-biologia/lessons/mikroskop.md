@@ -1,5 +1,5 @@
 ---
-title: Mikroskop — okno do niewidzialnego świata
+title: Mikroskop – okno do niewidzialnego świata
 requirements: ["1.1", "1.p1.2", "2.1"]
 minutes: 45
 status: szkic
@@ -13,7 +13,7 @@ keywords: [mikroskop optyczny, okular, obiektyw, rewolwer, tubus, stolik, przes�
 
 ## Jak małe jest małe?
 
-Spójrz na swój włos. Jest cienki, ale go widzisz. Ludzkie oko rozróżnia szczegóły do około **0,1 mm** — mniej więcej tyle, ile grubość kartki papieru. Wszystko, co mniejsze, zlewa się w jedną plamkę.
+Spójrz na swój włos. Jest cienki, ale go widzisz. Ludzkie oko rozróżnia szczegóły do około **0,1 mm** – mniej więcej tyle, ile grubość kartki papieru. Wszystko, co mniejsze, zlewa się w jedną plamkę.
 
 ```steps
 title: Zejdźmy w dół skali
@@ -32,7 +32,7 @@ steps:
     text: Bakteria. Mikroskop optyczny pokaże ją jako maleńką kropkę albo pałeczkę.
   - icon: ⚛️
     title: 0,0001 mm
-    text: Wirus. Jest za mały dla mikroskopu optycznego — potrzebny jest **mikroskop elektronowy**.
+    text: Wirus. Jest za mały dla mikroskopu optycznego – potrzebny jest **mikroskop elektronowy**.
   - title: Wniosek
     text: Komórki są tysiące razy mniejsze od rzeczy, które oglądasz na co dzień. Dlatego biologia komórki zaczęła się dopiero wtedy, gdy ludzie zbudowali mikroskopy.
 done: Wow, małe!
@@ -42,7 +42,7 @@ Tak małe długości mierzymy w **mikrometrach** (µm). Jeden mikrometr to tysi�
 
 ## Pierwsi łowcy mikrobów
 
-Mikroskop wymyślono około 400 lat temu. Najwięcej zobaczył przy nim człowiek, który nie był naukowcem z wykształcenia — holenderski kupiec sukna **Antoni van Leeuwenhoek**. Sam szlifował maleńkie soczewki i budował z nich proste mikroskopy. Powiększały nawet około 270 razy.
+Mikroskop wymyślono około 400 lat temu. Najwięcej zobaczył przy nim człowiek, który nie był naukowcem z wykształcenia – holenderski kupiec sukna **Antoni van Leeuwenhoek**. Sam szlifował maleńkie soczewki i budował z nich proste mikroskopy. Powiększały nawet około 270 razy.
 
 Leeuwenhoek oglądał wszystko: wodę z kałuży, krople deszczu, osad z zębów. Wszędzie widział ruchliwe „zwierzątka”. Opisywał je w listach do uczonych z Londynu. Tak ludzie dowiedzieli się, że istnieje świat **mikroorganizmów**.
 
@@ -52,17 +52,17 @@ events:
   - { year: 1590, label: Pierwsze mikroskopy złożone, text: 'W Holandii powstają mikroskopy z dwiema soczewkami. Wynalazek przypisuje się m.in. Hansowi i Zachariaszowi Janssenom, ale nie jest to pewne.' }
   - { year: 1665, label: Robert Hooke ogląda korek, text: 'Angielski uczony opisuje w książce „Micrographia” drobne „komórki” w korku. Od niego pochodzi nazwa **komórka**.' }
   - { year: 1674, label: Leeuwenhoek i żyjątka w wodzie, text: 'W kropli wody z jeziora Leeuwenhoek widzi pierwotniaki i drobne glony.' }
-  - { year: 1676, label: Leeuwenhoek widzi bakterie, text: 'Opisuje jeszcze mniejsze organizmy — bakterie. Uczeni długo nie mogą w to uwierzyć.' }
+  - { year: 1676, label: Leeuwenhoek widzi bakterie, text: 'Opisuje jeszcze mniejsze organizmy – bakterie. Uczeni długo nie mogą w to uwierzyć.' }
   - { year: 1931, label: Mikroskop elektronowy, text: 'Ernst Ruska i Max Knoll budują pierwszy mikroskop elektronowy. Zamiast światła używa on wiązki elektronów.' }
 ```
 
 ## Budowa mikroskopu optycznego
 
-Mikroskop w szkolnej pracowni działa dzięki **światłu** i **soczewkom**. Prześledź drogę światła — od lampki na dole do Twojego oka.
+Mikroskop w szkolnej pracowni działa dzięki **światłu** i **soczewkom**. Prześledź drogę światła – od lampki na dole do Twojego oka.
 
 ```scene
 model: biologia/mikroskop
-title: Mikroskop optyczny — części i droga światła
+title: Mikroskop optyczny – części i droga światła
 caption: Przewodnik prowadzi drogą światła. Potem przełącz się na „Odkrywaj” i kliknij każdą część.
 height: 520
 controls:
@@ -72,7 +72,7 @@ controls:
     type: choice
     value: 4
     options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
-  - { id: ostrosc, label: Śruby — wysokość stolika, type: slider, min: 0, max: 100, step: 1, value: 50 }
+  - { id: ostrosc, label: Śruby – wysokość stolika, type: slider, min: 0, max: 100, step: 1, value: 50 }
 steps:
   - title: Narzędzie do oglądania małych rzeczy
     text: Mikroskop optyczny ma części **optyczne** (prowadzą światło i powiększają obraz) i **mechaniczne** (trzymają wszystko i pozwalają ustawić ostrość).
@@ -82,30 +82,30 @@ steps:
     focus: oswietlacz
     state: { swiatlo: true }
   - title: Przesłona
-    text: Pod stolikiem jest **kondensor z przesłoną**. Przesłona reguluje, ile światła przejdzie dalej — trochę jak źrenica w oku.
+    text: Pod stolikiem jest **kondensor z przesłoną**. Przesłona reguluje, ile światła przejdzie dalej – trochę jak źrenica w oku.
     focus: przeslona
   - title: Stolik i preparat
     text: Światło przechodzi przez otwór w **stoliku** i przez cienki **preparat**. Dlatego preparat musi być cienki i przezroczysty. Na stoliku przytrzymują go **zaciski**.
     focus: stolik
   - title: Obiektyw
-    text: Tuż nad preparatem jest **obiektyw** — pierwsza soczewka, która powiększa obraz. Mikroskop ma kilka obiektywów o różnym powiększeniu, np. 4×, 10× i 40×.
+    text: Tuż nad preparatem jest **obiektyw** – pierwsza soczewka, która powiększa obraz. Mikroskop ma kilka obiektywów o różnym powiększeniu, np. 4×, 10× i 40×.
     focus: obiektywy
   - title: Rewolwer
-    text: Obiektywy są przykręcone do **rewolweru** — obrotowej tarczy. Obracasz rewolwer i zmieniasz obiektyw. Popatrz — teraz nad preparatem jest obiektyw 40×.
+    text: Obiektywy są przykręcone do **rewolweru** – obrotowej tarczy. Obracasz rewolwer i zmieniasz obiektyw. Popatrz – teraz nad preparatem jest obiektyw 40×.
     focus: rewolwer
     state: { obiektyw: 40 }
   - title: Tubus
-    text: Światło biegnie dalej przez **tubus** — rurę, która łączy obiektyw z okularem.
+    text: Światło biegnie dalej przez **tubus** – rurę, która łączy obiektyw z okularem.
     focus: tubus
   - title: Okular
-    text: Przez **okular** patrzysz. On też powiększa — zwykle 10 razy. Obraz z obiektywu jest więc powiększany drugi raz.
+    text: Przez **okular** patrzysz. On też powiększa – zwykle 10 razy. Obraz z obiektywu jest więc powiększany drugi raz.
     focus: okular
   - title: Śruba makrometryczna
     text: Duże pokrętło to **śruba makrometryczna**. Szybko podnosi i opuszcza stolik. Ustawiasz nią ostrość przy małym powiększeniu.
     focus: sruba-makro
     state: { obiektyw: 4, ostrosc: 85 }
   - title: Śruba mikrometryczna
-    text: Małe pokrętło to **śruba mikrometryczna**. Przesuwa stolik bardzo powoli — przy dużym powiększeniu ustawiasz nią ostrość dokładnie.
+    text: Małe pokrętło to **śruba mikrometryczna**. Przesuwa stolik bardzo powoli – przy dużym powiększeniu ustawiasz nią ostrość dokładnie.
     focus: sruba-mikro
     state: { ostrosc: 60 }
   - title: Ramię i podstawa
@@ -114,7 +114,7 @@ steps:
 parts:
   - id: okular
     name: Okular
-    text: Soczewka, przez którą patrzysz. Powiększa obraz z obiektywu — najczęściej **10×**. Część optyczna.
+    text: Soczewka, przez którą patrzysz. Powiększa obraz z obiektywu – najczęściej **10×**. Część optyczna.
   - id: tubus
     name: Tubus
     text: Rura, którą światło biegnie od obiektywu do okularu. Część mechaniczna.
@@ -132,7 +132,7 @@ parts:
     text: Sprężynujące blaszki, które przytrzymują preparat na stoliku. Część mechaniczna.
   - id: przeslona
     name: Kondensor z przesłoną
-    text: Skupia światło na preparacie. Przesłona reguluje, ile światła wpada do obiektywu — więcej światła daje jaśniejszy obraz, mniej — lepszy kontrast. Część optyczna.
+    text: Skupia światło na preparacie. Przesłona reguluje, ile światła wpada do obiektywu – więcej światła daje jaśniejszy obraz, mniej – lepszy kontrast. Część optyczna.
   - id: oswietlacz
     name: Oświetlacz
     text: Lampka w podstawie (dawniej lusterko). Jest źródłem światła, które przechodzi przez preparat. Część optyczna.
@@ -141,7 +141,7 @@ parts:
     text: Duże pokrętło. Szybko zmienia odległość między preparatem a obiektywem. Używasz jej przy małym powiększeniu. Część mechaniczna.
   - id: sruba-mikro
     name: Śruba mikrometryczna
-    text: Małe pokrętło. Precyzyjnie ustawia ostrość — przy dużym powiększeniu używasz tylko jej. Część mechaniczna.
+    text: Małe pokrętło. Precyzyjnie ustawia ostrość – przy dużym powiększeniu używasz tylko jej. Część mechaniczna.
   - id: ramie
     name: Ramię (statyw)
     text: Łączy tubus, stolik i podstawę. Za ramię trzymasz mikroskop przy przenoszeniu. Część mechaniczna.
@@ -150,7 +150,7 @@ parts:
     text: Ciężka stopa, dzięki której mikroskop stoi stabilnie. Często jest w niej oświetlacz. Część mechaniczna.
 ```
 
-Model pokazuje typowy szkolny mikroskop. W Twojej pracowni mikroskop może wyglądać trochę inaczej — np. mieć skośny tubus albo dwa okulary. Części i ich zadania są jednak te same.
+Model pokazuje typowy szkolny mikroskop. W Twojej pracowni mikroskop może wyglądać trochę inaczej – np. mieć skośny tubus albo dwa okulary. Części i ich zadania są jednak te same.
 
 ## Ile razy powiększa mikroskop?
 
@@ -182,7 +182,7 @@ options:
     feedback: Powiększeń nie dodajemy, tylko je mnożymy.
   - text: 40×
     feedback: To powiększenie samego obiektywu.
-explanation: 15 · 40 = 600. Obiektyw powiększa obraz 40 razy, a okular ten obraz — jeszcze 15 razy.
+explanation: 15 · 40 = 600. Obiektyw powiększa obraz 40 razy, a okular ten obraz – jeszcze 15 razy.
 ```
 
 ## Części optyczne i mechaniczne
@@ -190,7 +190,7 @@ explanation: 15 · 40 = 600. Obiektyw powiększa obraz 40 razy, a okular ten obr
 ```match
 title: Połącz część mikroskopu z jej zadaniem
 pairs:
-  - { left: okular, right: soczewka, przez którą patrzysz }
+  - { left: 'okular', right: 'soczewka, przez którą patrzysz' }
   - { left: obiektyw, right: soczewka tuż nad preparatem }
   - { left: rewolwer, right: obrotowa tarcza do zmiany obiektywu }
   - { left: przesłona, right: reguluje ilość światła }
@@ -201,7 +201,7 @@ pairs:
 ```callout
 kind: wskazowka
 title: Jak dbać o mikroskop
-text: "Przenoś go **oburącz** — za ramię i pod podstawę. Zaczynaj oglądanie zawsze od **najmniejszego powiększenia**. Gdy zbliżasz obiektyw do preparatu, **patrz z boku**, a nie w okular — tak nie zgnieciesz szkiełka. Przy największym powiększeniu kręć tylko śrubą mikrometryczną. Soczewki czyść wyłącznie specjalną ściereczką."
+text: "Przenoś go **oburącz** – za ramię i pod podstawę. Zaczynaj oglądanie zawsze od **najmniejszego powiększenia**. Gdy zbliżasz obiektyw do preparatu, **patrz z boku**, a nie w okular – tak nie zgnieciesz szkiełka. Przy największym powiększeniu kręć tylko śrubą mikrometryczną. Soczewki czyść wyłącznie specjalną ściereczką."
 ```
 
 W pracowni możesz też spotkać **mikroskop stereoskopowy** (binokular). Powiększa mniej, ale pokazuje obraz przestrzenny. Przydaje się do oglądania całych drobnych zwierząt, nasion czy liści.
@@ -252,7 +252,7 @@ questions:
 
 ## Podsumowanie
 
-- Komórki mają zwykle od kilku do kilkudziesięciu mikrometrów — są za małe dla oka, potrzebny jest **mikroskop**.
+- Komórki mają zwykle od kilku do kilkudziesięciu mikrometrów – są za małe dla oka, potrzebny jest **mikroskop**.
 - Światło biegnie z **oświetlacza** przez **przesłonę**, **preparat**, **obiektyw** i **tubus** do **okularu**.
 - **Powiększenie mikroskopu** = powiększenie okularu × powiększenie obiektywu.
 - Ostrość ustawiamy **śrubą makrometryczną** (szybko) i **mikrometryczną** (dokładnie); zaczynamy od najmniejszego powiększenia.

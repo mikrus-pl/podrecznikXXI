@@ -1,18 +1,18 @@
 /**
- * Prąd odchyla kompas — doświadczenie Oersteda (1820).
+ * Prąd odchyla kompas – doświadczenie Oersteda (1820).
  * Pionowy miedziany przewód przechodzi przez szklaną płytkę, na płytce dwa pierścienie kompasów.
  *
  * Elementy (id → YAML `parts`): przewod, elektrony, kompasy, linie, plytka.
  * Wartości z `controls`/`state`:
- *   prad      — czy prąd płynie (domyślnie false)
- *   natezenie — natężenie prądu w amperach, 0–10 (domyślnie 6)
- *   kierunek  — umowny kierunek prądu: "gora" | "dol" (domyślnie "gora")
- *   linie     — czy rysować linie pola magnetycznego przewodu (domyślnie false)
+ *   prad      – czy prąd płynie (domyślnie false)
+ *   natezenie – natężenie prądu w amperach, 0–10 (domyślnie 6)
+ *   kierunek  – umowny kierunek prądu: "gora" | "dol" (domyślnie "gora")
+ *   linie     – czy rysować linie pola magnetycznego przewodu (domyślnie false)
  *
  * Fizyka (liczona z modelu, nie wpisana na sztywno):
- *   pole przewodu  B = K·I/r · (ŷ × r̂)   — dla prądu „w górę” okrąża przewód przeciwnie do ruchu wskazówek zegara
+ *   pole przewodu  B = K·I/r · (ŷ × r̂)   – dla prądu „w górę” okrąża przewód przeciwnie do ruchu wskazówek zegara
  *                                          (patrząc z góry); w punkcie r̂ = x̂ ma kierunek −ẑ,
- *   pole Ziemi     B_Z = (0, 0, −1)      — „północ” jest w głębi sceny; jednostką pola jest pole Ziemi,
+ *   pole Ziemi     B_Z = (0, 0, −1)      – „północ” jest w głębi sceny; jednostką pola jest pole Ziemi,
  *   igła kompasu ustawia się wzdłuż SUMY obu pól i dochodzi do kierunku z tłumionymi drganiami
  *   (moment siły ∝ |B|·sin kąta), więc w silniejszym polu drga szybciej.
  * Elektrony suną przeciwnie do umownego kierunku prądu. Ich rozmiar i prędkość są umowne.

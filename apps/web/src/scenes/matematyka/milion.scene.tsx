@@ -1,9 +1,9 @@
 /**
- * Jak wielki jest milion? — „potęgi dziesięciu” w 3D.
+ * Jak wielki jest milion? – „potęgi dziesięciu” w 3D.
  *
  * Każdy krok to dziesięć klocków poprzedniego rodzaju: kostka → słupek (10) → płytka (100) → sześcian (1000)
  * → wielki słupek (10 000) → wielka płytka (100 000) → wielki sześcian (1 000 000). Model sam się oddala,
- * żeby zmieścić się w kadrze — jak kamera, która odlatuje coraz dalej.
+ * żeby zmieścić się w kadrze – jak kamera, która odlatuje coraz dalej.
  *
  * Bez elementów do klikania (scena przewodnika i suwaka).
  * Stan: poziom (0–6), centymetry (podpisy: kostka = 1 cm), uczen (sylwetka ucznia dla porównania, od poziomu 4).
@@ -33,7 +33,7 @@ const CM = [
   "kostka 1 cm × 1 cm × 1 cm",
   "słupek długości 10 cm",
   "płytka 10 cm × 10 cm",
-  "sześcian o krawędzi 10 cm — zmieściłby 1 litr wody",
+  "sześcian o krawędzi 10 cm – zmieściłby 1 litr wody",
   "słupek długości 1 metra",
   "płytka 1 m × 1 m",
   "sześcian o krawędzi 1 metra",
@@ -41,7 +41,7 @@ const CM = [
 const KOLORY = [KOLOR.sun, KOLOR.cyan, KOLOR.pink, "#b48cff", KOLOR.mint, KOLOR.lime, "#ff9f43"];
 
 let tex10: Texture | null = null;
-/** Kafelek 10 × 10 kratek z grubszą obwódką — ściana sześcianu-tysiąca. */
+/** Kafelek 10 × 10 kratek z grubszą obwódką – ściana sześcianu-tysiąca. */
 function gridTexture10(): Texture {
   if (tex10) return tex10;
   const S = 256;
@@ -74,7 +74,7 @@ function gridTexture10(): Texture {
 
 const TARGET = 3.2; // największy wymiar modelu po dopasowaniu (jednostki sceny)
 
-/** wymiary „pomiędzy” poziomami (interpolacja logarytmiczna) — do płynnego oddalania */
+/** wymiary „pomiędzy” poziomami (interpolacja logarytmiczna) – do płynnego oddalania */
 function dimsAt(v: number): Vec3 {
   const a = Math.max(0, Math.min(6, Math.floor(v)));
   const b = Math.min(6, a + 1);
@@ -117,7 +117,7 @@ function Piece({ level, index, instant, color }: { level: number; index: number;
   );
 }
 
-/** Umowna sylwetka ucznia (ok. 140 cm) do porównania z klockami — bez szczegółów, tylko skala. */
+/** Umowna sylwetka ucznia (ok. 140 cm) do porównania z klockami – bez szczegółów, tylko skala. */
 function Uczen() {
   return (
     <group>
@@ -143,7 +143,7 @@ function Tower() {
   const time = useRef(0);
   const fast = scene.motion === 0;
 
-  // czas „urodzenia” bieżącego poziomu — od niego liczy się przylot dziewięciu nowych klocków;
+  // czas „urodzenia” bieżącego poziomu – od niego liczy się przylot dziewięciu nowych klocków;
   // przy cofaniu (mniejszy poziom) klocki pojawiają się od razu na miejscu
   const born = useRef({ level, t: 0, down: false });
   if (born.current.level !== level) born.current = { level, t: time.current, down: level < born.current.level };
@@ -157,7 +157,7 @@ function Tower() {
     const goal = level > view.current && wait < 0.5 && !fast ? view.current : level;
     view.current = fast ? level : view.current + (goal - view.current) * Math.min(1, dt * 2.2);
     const dims = dimsAt(view.current);
-    // sylwetka ucznia stoi po lewej stronie klocka — poszerzamy kadr
+    // sylwetka ucznia stoi po lewej stronie klocka – poszerzamy kadr
     const kid = uczen && level >= 4;
     const left = kid ? 48 : 0;
     const box: Vec3 = [dims[0] + left, kid ? Math.max(dims[1], 135) : dims[1], dims[2]];

@@ -18,15 +18,15 @@ steps:
   - icon: 🧱
     text: '**System dziesiątkowy**: 10 jedności = 1 dziesiątka, 10 dziesiątek = 1 setka, 10 setek = 1 tysiąc. Wartość cyfry zależy od jej miejsca.'
   - icon: 🧮
-    text: '**Duże liczby** dzielimy na klasy po trzy cyfry i czytamy klasami: 4 052 019 — cztery miliony pięćdziesiąt dwa tysiące dziewiętnaście.'
+    text: '**Duże liczby** dzielimy na klasy po trzy cyfry i czytamy klasami: 4 052 019 – cztery miliony pięćdziesiąt dwa tysiące dziewiętnaście.'
   - icon: ⚖️
-    text: '**Porównujemy** od najwyższego rzędu. Więcej cyfr — większa liczba.'
+    text: '**Porównujemy** od najwyższego rzędu. Więcej cyfr – większa liczba.'
   - icon: 📏
     text: '**Oś liczbowa**: zero, zwrot, równe działki. Większa liczba leży dalej w prawo.'
   - icon: 🎯
     text: '**Zaokrąglamy**, patrząc na cyfrę na prawo od rzędu: 0–4 w dół, 5–9 w górę.'
   - icon: 🏛️
-    text: '**Liczby rzymskie**: I, V, X, L, C, D, M — reguła dodawania i reguła odejmowania.'
+    text: '**Liczby rzymskie**: I, V, X, L, C, D, M – reguła dodawania i reguła odejmowania.'
 done: Do dzieła!
 ```
 
@@ -36,7 +36,7 @@ Zbuduj klockami kolejne liczby i sprawdź rozkład na sumę: **3047**, **3470**,
 
 ```scene
 model: matematyka/klocki-dziesiatkowe
-title: Klocki — rozgrzewka
+title: Klocki – rozgrzewka
 height: 440
 start: explore
 controls:
@@ -47,16 +47,16 @@ controls:
   - { id: licz, label: Dokładaj po jednej kostce, type: toggle }
   - { id: rozklad, label: Rozkład na sumę, type: toggle, value: true }
 parts:
-  - { id: jednosci, name: Kostka — jedność, text: 'Oznacza **1**.' }
-  - { id: dziesiatki, name: Słupek — dziesiątka, text: 'Oznacza **10**.' }
-  - { id: setki, name: Płytka — setka, text: 'Oznacza **100**.' }
-  - { id: tysiace, name: Sześcian — tysiąc, text: 'Oznacza **1000**.' }
+  - { id: jednosci, name: Kostka – jedność, text: 'Oznacza **1**.' }
+  - { id: dziesiatki, name: Słupek – dziesiątka, text: 'Oznacza **10**.' }
+  - { id: setki, name: Płytka – setka, text: 'Oznacza **100**.' }
+  - { id: tysiace, name: Sześcian – tysiąc, text: 'Oznacza **1000**.' }
 ```
 
 ```reveal
 title: Co zauważasz?
 prompt: Porównaj liczby 3047, 3470 i 3407.
-answer: 'Wszystkie mają te same cyfry i 3 tysiące. Rozstrzygają setki: w 3047 jest 0 setek, a w pozostałych — 4. Potem dziesiątki: 7 > 0. Kolejność: **3047 < 3407 < 3470**.'
+answer: 'Wszystkie mają te same cyfry i 3 tysiące. Rozstrzygają setki: w 3047 jest 0 setek, a w pozostałych – 4. Potem dziesiątki: 7 > 0. Kolejność: **3047 < 3407 < 3470**.'
 ```
 
 ## Słowniczek
@@ -75,7 +75,7 @@ cards:
   - front: 'znak ≈'
     back: Czytamy „w przybliżeniu równa się”, np. 149 ≈ 150.
   - front: XL
-    back: '40 — X stoi przed L, więc odejmujemy: 50 − 10.'
+    back: '40 – X stoi przed L, więc odejmujemy: 50 − 10.'
   - front: milion
     back: Tysiąc tysięcy, czyli 1 000 000.
 ```
@@ -83,7 +83,7 @@ cards:
 ## Zadania mieszane
 
 ```quiz
-title: Powtórka — osiem pytań
+title: Powtórka – osiem pytań
 questions:
   - question: Ile jest warta cyfra 6 w liczbie 46 205?
     options:
@@ -112,7 +112,7 @@ questions:
       - text: '6500'
         correct: true
       - text: '6400'
-        feedback: Cyfra dziesiątek to 5 — zaokrąglamy w górę.
+        feedback: Cyfra dziesiątek to 5 – zaokrąglamy w górę.
       - text: '6000'
         feedback: To zaokrąglenie do tysięcy.
       - text: '6450'
@@ -148,23 +148,23 @@ questions:
       - text: '10 499'
         correct: true
       - text: '9499'
-        feedback: Cyfra setek to 4 — w dół, do 9000.
+        feedback: Cyfra setek to 4 – w dół, do 9000.
       - text: '10 500'
-        feedback: Cyfra setek to 5 — w górę, do 11 000.
+        feedback: Cyfra setek to 5 – w górę, do 11 000.
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 1
 prompt: Ania mówi, że liczba 999 jest większa od 1000, bo ma „większe cyfry”. Wyjaśnij, gdzie jest błąd.
 hint: Ile cyfr ma każda z liczb? Pomyśl o klockach.
-answer: '999 ma trzy cyfry, a 1000 — cztery. Liczba z większą liczbą cyfr jest większa. Na klockach: 999 to 9 płytek, 9 słupków i 9 kostek, a po dołożeniu jeszcze jednej kostki wszystko zamienia się w jeden sześcian-tysiąc. Zatem **999 < 1000**.'
+answer: '999 ma trzy cyfry, a 1000 – cztery. Liczba z większą liczbą cyfr jest większa. Na klockach: 999 to 9 płytek, 9 słupków i 9 kostek, a po dołożeniu jeszcze jednej kostki wszystko zamienia się w jeden sześcian-tysiąc. Zatem **999 < 1000**.'
 ```
 
 ```reveal
 title: Zadanie z rozumowaniem 2
 prompt: Jaka jest największa liczba naturalna, która po zaokrągleniu do setek daje 800? A jaka najmniejsza?
-hint: Pomyśl o kulce, która stacza się do dolinki 800 — gdzie są szczyty po obu stronach?
-answer: 'Najmniejsza to **750** (szczyt — umowa: w górę), największa to **849** (850 zaokrąglamy już do 900).'
+hint: Pomyśl o kulce, która stacza się do dolinki 800 – gdzie są szczyty po obu stronach?
+answer: 'Najmniejsza to **750** (szczyt – umowa: w górę), największa to **849** (850 zaokrąglamy już do 900).'
 ```
 
 ## Podsumowanie

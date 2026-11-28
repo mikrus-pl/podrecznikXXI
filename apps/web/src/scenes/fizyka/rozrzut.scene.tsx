@@ -1,13 +1,13 @@
 /**
- * Seria pomiarów okresu wahadła — scena do lekcji o niedokładności pomiarów.
+ * Seria pomiarów okresu wahadła – scena do lekcji o niedokładności pomiarów.
  * Każda kulka to jeden wynik pomiaru stoperem (zaokrąglony do 0,01 s, jak na wyświetlaczu stopera).
  * Kulki spadają na oś czasu i układają się w słupki (histogram).
  * Elementy (id → YAML `parts`): wahadlo, wyniki, os, srednia, wartosc, rozrzut.
  * Wartości z `controls`/`state`:
- *   pomiary  — liczba pomiarów (1–60), domyślnie 10
- *   reakcja  — rozrzut wynikający z refleksu: odchylenie standardowe w s (np. 0.08)
- *   dziesiec — true: mierzymy czas 10 wahnięć i dzielimy przez 10 (rozrzut maleje 10 razy)
- *   srednia  — czy pokazać średnią (domyślnie true)
+ *   pomiary  – liczba pomiarów (1–60), domyślnie 10
+ *   reakcja  – rozrzut wynikający z refleksu: odchylenie standardowe w s (np. 0.08)
+ *   dziesiec – true: mierzymy czas 10 wahnięć i dzielimy przez 10 (rozrzut maleje 10 razy)
+ *   srednia  – czy pokazać średnią (domyślnie true)
  *
  * Model: wynik = T + błąd przypadkowy (rozkład normalny, powtarzalne losowanie), T = 2,00 s (wahadło sekundowe,
  * długość ok. 99 cm). Przy pomiarze 10 wahnięć błąd ręki rozkłada się na 10 okresów. Błędów systematycznych model nie ma.
@@ -26,7 +26,7 @@ const T_MAX = 2.4;
 const X0 = -1.3; // położenie T_MIN na osi
 const WIDTH = 3.6;
 const BIN = 0.01; // rozdzielczość stopera [s]
-const COLUMN = 0.02; // szerokość słupka histogramu [s] — dwie setne sekundy
+const COLUMN = 0.02; // szerokość słupka histogramu [s] – dwie setne sekundy
 const BALL = (WIDTH / ((T_MAX - T_MIN) / COLUMN)) * 0.46;
 const LAYERS = 10; // ile kulek w słupku, zanim zaczniemy stawiać następny rząd za nim
 const AXIS_Y = 0.05;

@@ -16,7 +16,7 @@ export function AboutPage() {
           Podręcznik <span className="gradient-text">XXI</span>
         </h1>
         <p className="muted">
-          Otwarte, interaktywne podręczniki dla szkoły podstawowej (klasy I–VIII) i liceum ogólnokształcącego (klasy 1–4) —
+          Otwarte, interaktywne podręczniki dla szkoły podstawowej (klasy I–VIII) i liceum ogólnokształcącego (klasy 1–4) –
           zbudowane na polskich podstawach programowych, z modelami 3D, doświadczeniami i zadaniami do samodzielnego odkrywania.
         </p>
       </header>
@@ -28,7 +28,7 @@ export function AboutPage() {
           },
           {
             t: "W pełnej zgodzie z podstawą programową",
-            d: "Rozporządzenia MEN rozkładamy na konkretne cele i wymagania szczegółowe z oficjalną numeracją. Przy każdej lekcji widać dokładnie, które wymagania realizuje — to pomoc dla nauczycieli i rodziców.",
+            d: "Rozporządzenia MEN rozkładamy na konkretne cele i wymagania szczegółowe z oficjalną numeracją. Przy każdej lekcji widać dokładnie, które wymagania realizuje – to pomoc dla nauczycieli i rodziców.",
           },
           {
             t: "Cztery wersje podstawy na jednej osi czasu",

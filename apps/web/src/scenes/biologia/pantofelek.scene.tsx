@@ -1,5 +1,5 @@
 /**
- * Pantofelek (Paramecium) — scena wzorcowa zestawu scen.
+ * Pantofelek (Paramecium) – scena wzorcowa zestawu scen.
  * Elementy (id → YAML `parts`): rzeski, blona, cytoplazma, jadro-duze, jadro-male,
  * wodniczka-tetniaca, wodniczka-pokarmowa, bruzda, cytostom, otwor-odbytowy.
  * Stan z kroków przewodnika (`state`): feeding (pokarm wpływa do otworu gębowego), swim (pantofelek płynie).

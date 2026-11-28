@@ -1,10 +1,10 @@
 /**
- * Pizza — ułamek jako część całości (3D).
+ * Pizza – ułamek jako część całości (3D).
  *
- * Pizzę kroimy na `d` równych kawałków (mianownik), `n` kawałków bierzemy (licznik) — wysuwają się do przodu.
+ * Pizzę kroimy na `d` równych kawałków (mianownik), `n` kawałków bierzemy (licznik) – wysuwają się do przodu.
  * Pizza sama obraca się tak, żeby wzięte kawałki były zawsze z przodu.
  *
- * Elementy (id → YAML `parts`): wziete (wzięte kawałki), reszta (kawałki, które zostały), calosc (deska — cała pizza).
+ * Elementy (id → YAML `parts`): wziete (wzięte kawałki), reszta (kawałki, które zostały), calosc (deska – cała pizza).
  * Stan: d (1–12), n (0–d), slownie (podpis słowny ułamka, domyślnie tak).
  */
 import { useMemo, useRef } from "react";

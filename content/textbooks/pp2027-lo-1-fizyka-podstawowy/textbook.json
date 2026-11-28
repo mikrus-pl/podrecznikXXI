@@ -1,0 +1,260 @@
+{
+  "id": "pp2027-lo-1-fizyka-podstawowy",
+  "versionId": "pp2027",
+  "school": "lo",
+  "grade": 1,
+  "subjectId": "fizyka",
+  "level": "podstawowy",
+  "variant": null,
+  "title": "Fizyka",
+  "subtitle": "Klasa I liceum (rok bazowy) – zakres podstawowy, podstawa 2027",
+  "version": "0.2.0",
+  "status": "w-budowie",
+  "updated": "2026-11-28",
+  "authors": [
+    "Zespół Podręcznik XXI"
+  ],
+  "description": "Fizyka dla pierwszej klasy liceum (rok bazowy). Gotowy jest rozdział o drganiach, falach mechanicznych i elektromagnetycznych oraz efekcie cieplarnianym, ze scenami 3D i zadaniami obliczeniowymi. Pozostałe rozdziały roku bazowego są w przygotowaniu.",
+  "chapters": [
+    {
+      "id": "drgania-fale-i-energia",
+      "title": "Drgania, fale i energia",
+      "summary": "Od ruchu wahadła przez fale mechaniczne i widmo elektromagnetyczne aż po efekt cieplarniany i bilans radiacyjny Ziemi.",
+      "sections": [
+        "V"
+      ],
+      "lessons": [
+        {
+          "id": "drgania-okres-czestotliwosc",
+          "title": "Drgania: amplituda, okres i częstotliwość",
+          "summary": "Opis ruchu drgającego, związek f = 1/T oraz badanie okresu wahadła na modelu 3D.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.1"
+          ]
+        },
+        {
+          "id": "fale-mechaniczne-i-elektromagnetyczne",
+          "title": "Fale mechaniczne i elektromagnetyczne",
+          "summary": "Porównanie fal w ośrodku i fal w polu elektromagnetycznym, wzór v = λ·f oraz widmo fal i ich wpływ na człowieka.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.2",
+            "V.3"
+          ]
+        },
+        {
+          "id": "efekt-cieplarniany",
+          "title": "Efekt cieplarniany i promieniowanie ciał",
+          "summary": "Temperatura a widmo emisji, selektywna przepuszczalność atmosfery, równowaga radiacyjna Ziemi i termometr bezdotykowy.",
+          "kind": "lekcja",
+          "status": "szkic",
+          "minutes": 45,
+          "requirements": [
+            "V.4",
+            "V.G1.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wstep-do-dociekania-naukowego",
+      "title": "Wstęp do dociekania naukowego",
+      "summary": "Metoda naukowa, odróżnianie faktów od opinii oraz szacowanie niepewności pomiarów.",
+      "sections": [
+        "I"
+      ],
+      "lessons": [
+        {
+          "id": "t-i-1",
+          "title": "Badanie naukowe, hipoteza i opinia",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.1"
+          ]
+        },
+        {
+          "id": "t-i-2",
+          "title": "Projektowanie doświadczenia: czynniki istotne i nieistotne",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.2"
+          ]
+        },
+        {
+          "id": "t-i-3",
+          "title": "Niepewności pomiarowe i wiarygodność wyników",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "I.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-i-ruch",
+      "title": "Energia i ruch",
+      "summary": "Zasada zachowania energii, energia kinetyczna i potencjalna, praca oraz moc.",
+      "sections": [
+        "II"
+      ],
+      "lessons": [
+        {
+          "id": "t-ii-1",
+          "title": "Formy energii i zasada jej zachowania",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.1"
+          ]
+        },
+        {
+          "id": "t-ii-2",
+          "title": "Energia kinetyczna i potencjalna grawitacji",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.2",
+            "II.3"
+          ]
+        },
+        {
+          "id": "t-ii-4",
+          "title": "Praca i moc w fizyce",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "II.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-w-zjawiskach-cieplnych",
+      "title": "Energia w zjawiskach cieplnych",
+      "summary": "Energia wewnętrzna, skale temperatur, przekazywanie ciepła, przemiany fazowe i pompy ciepła.",
+      "sections": [
+        "III"
+      ],
+      "lessons": [
+        {
+          "id": "t-iii-1",
+          "title": "Energia wewnętrzna, ciepło i skale temperatur",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "III.1",
+            "III.2"
+          ]
+        },
+        {
+          "id": "t-iii-3",
+          "title": "Ciepło właściwe i przemiany stanów skupienia",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "III.3",
+            "III.4",
+            "III.6"
+          ]
+        },
+        {
+          "id": "t-iii-5",
+          "title": "Wartość energetyczna, lodówka i pompa ciepła",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "III.5",
+            "III.7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia-elektryczna",
+      "title": "Energia elektryczna",
+      "summary": "Obwody prądu stałego, opór, moc, kilowatogodziny i bezpieczeństwo w domowej sieci.",
+      "sections": [
+        "IV"
+      ],
+      "lessons": [
+        {
+          "id": "t-iv-1",
+          "title": "Obwody szeregowe i równoległe, pomiary napięcia i prądu",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.1"
+          ]
+        },
+        {
+          "id": "t-iv-2",
+          "title": "Moc i energia elektryczna: dżule i kilowatogodziny",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.2"
+          ]
+        },
+        {
+          "id": "t-iv-3",
+          "title": "Domowa sieć elektryczna i bezpieczeństwo",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "IV.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wyzwania-energetyczne",
+      "title": "Wyzwania energetyczne i fizyka jądrowa",
+      "summary": "Źródła energii, budowa jądra atomowego, rozpady promieniotwórcze, energetyka jądrowa i synteza w gwiazdach.",
+      "sections": [
+        "VI"
+      ],
+      "lessons": [
+        {
+          "id": "t-vi-1",
+          "title": "Ochrona klimatu oraz odnawialne i nieodnawialne źródła energii",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.1",
+            "VI.2"
+          ]
+        },
+        {
+          "id": "t-vi-3",
+          "title": "Jądro atomowe, izotopy i promieniowanie jądrowe",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.3",
+            "VI.4",
+            "VI.5"
+          ]
+        },
+        {
+          "id": "t-vi-6",
+          "title": "Równoważność masy i energii, elektrownie jądrowe i synteza w gwiazdach",
+          "kind": "lekcja",
+          "status": "plan",
+          "requirements": [
+            "VI.6",
+            "VI.7",
+            "VI.8"
+          ]
+        }
+      ]
+    }
+  ]
+}

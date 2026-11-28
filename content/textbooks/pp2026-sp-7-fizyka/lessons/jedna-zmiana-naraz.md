@@ -12,11 +12,11 @@ keywords: [doświadczenie, zmienna, warunki stałe, wahadło, okres, uczciwe por
 
 ## Huśtawka na placu zabaw
 
-Na dwóch takich samych huśtawkach siedzą tata i jego mała córka. Oboje bujają się spokojnie, bez odpychania nogami. Czyja huśtawka buja się szybciej — ta z cięższym tatą czy ta z lżejszą córką?
+Na dwóch takich samych huśtawkach siedzą tata i jego mała córka. Oboje bujają się spokojnie, bez odpychania nogami. Czyja huśtawka buja się szybciej – ta z cięższym tatą czy ta z lżejszą córką?
 
-Huśtawka to **wahadło**: ciało zawieszone tak, że może się kołysać tam i z powrotem. Zbadajmy, od czego zależy rytm wahadła. Zrobimy to jak prawdziwi badacze — uczciwie.
+Huśtawka to **wahadło**: ciało zawieszone tak, że może się kołysać tam i z powrotem. Zbadajmy, od czego zależy rytm wahadła. Zrobimy to jak prawdziwi badacze – uczciwie.
 
-## Wahadło — nowe słowa
+## Wahadło – nowe słowa
 
 ```steps
 title: Z czego składa się wahadło?
@@ -25,7 +25,7 @@ steps:
     text: 'Najprostsze wahadło to **ciężarek** zawieszony na **nici**. Drugi koniec nici jest przymocowany do **statywu**.'
   - text: '**Długość wahadła** mierzymy od punktu zawieszenia do środka ciężarka.'
   - text: '**Wychylenie** to kąt, o jaki odciągamy nić od pionu, zanim puścimy ciężarek.'
-  - text: 'Ciężarek leci w jedną stronę, potem wraca. Jedno **pełne wahnięcie** to ruch tam i z powrotem — od skrajnego położenia do tego samego skrajnego położenia.'
+  - text: 'Ciężarek leci w jedną stronę, potem wraca. Jedno **pełne wahnięcie** to ruch tam i z powrotem – od skrajnego położenia do tego samego skrajnego położenia.'
   - title: Okres
     text: 'Czas jednego pełnego wahnięcia to **okres wahadła**. Oznaczamy go literą $T$ i mierzymy w sekundach.'
 done: Dalej
@@ -77,13 +77,13 @@ controls:
   - { id: wzorzec, label: Wahadło wzorcowe, type: toggle, value: true }
 steps:
   - title: Wahadło na statywie
-    text: Ciężarek wisi na nici przymocowanej do statywu. Odciągamy go i puszczamy — wahadło zaczyna się kołysać.
+    text: Ciężarek wisi na nici przymocowanej do statywu. Odciągamy go i puszczamy – wahadło zaczyna się kołysać.
     state: { dlugosc: 100, masa: 100, wychylenie: 10, wzorzec: true }
   - title: Długość
     text: '**Długość wahadła** to odległość od punktu zawieszenia do środka ciężarka. Teraz wynosi 100 cm.'
     focus: nic
   - title: Wychylenie
-    text: 'Zielony klin na kątomierzu pokazuje **wychylenie** — o ile stopni odciągnęliśmy nić od pionu. Teraz 10°.'
+    text: 'Zielony klin na kątomierzu pokazuje **wychylenie** – o ile stopni odciągnęliśmy nić od pionu. Teraz 10°.'
     focus: katomierz
   - title: Okres na stoperze
     text: 'Stoper liczy **pełne wahnięcia**. Okres obliczamy, dzieląc czas przez liczbę wahnięć. Dla tego wahadła wychodzi około **2,01 s**.'
@@ -93,7 +93,7 @@ steps:
     focus: ciezarek
     state: { dlugosc: 100, masa: 400, wychylenie: 10 }
   - title: Zmieniam tylko długość
-    text: 'Masa wraca do 100 g, a długość maleje do **40 cm**. Krótkie wahadło kołysze się dużo szybciej — okres to około **1,27 s**. Wahadła rozjeżdżają się już po jednym wahnięciu.'
+    text: 'Masa wraca do 100 g, a długość maleje do **40 cm**. Krótkie wahadło kołysze się dużo szybciej – okres to około **1,27 s**. Wahadła rozjeżdżają się już po jednym wahnięciu.'
     focus: nic
     state: { dlugosc: 40, masa: 100, wychylenie: 10 }
   - title: Zmieniam tylko wychylenie
@@ -108,7 +108,7 @@ parts:
     name: Statyw
     text: Trzyma wahadło nieruchomo. Gdyby punkt zawieszenia się chwiał, pomiary byłyby niepewne.
   - id: nic
-    name: Nić — długość wahadła
+    name: Nić – długość wahadła
     text: Długość wahadła mierzymy od punktu zawieszenia do **środka** ciężarka. Zmieniasz ją pierwszym suwakiem.
   - id: ciezarek
     name: Ciężarek
@@ -150,7 +150,7 @@ text: 'Okres wahadła **zależy od długości**: im dłuższe wahadło, tym dłu
 Wróć do huśtawek: tata i córka bujają się w **tym samym rytmie**, jeśli łańcuchy huśtawek są tak samo długie.
 
 ```reveal
-title: Zadanie — co poszło nie tak?
+title: Zadanie – co poszło nie tak?
 prompt: 'Kuba chciał sprawdzić, czy okres zależy od masy. Do pierwszego pomiaru wziął ciężarek 50 g na nici 30 cm, a do drugiego ciężarek 200 g na nici 80 cm. Okres wyszedł dłuższy dla cięższego ciężarka. Kuba napisał wniosek: „Cięższe wahadło kołysze się wolniej”. Co jest nie tak?'
 hint: Ile rzeczy zmienił Kuba między pomiarami?
 answer: 'Kuba zmienił **dwie rzeczy naraz**: masę i długość. Nie wie więc, która zmiana wydłużyła okres. Z naszego badania wiemy, że winna była długość, a nie masa. Uczciwe doświadczenie: ta sama nić (np. 50 cm), ciężarki 50 g i 200 g, to samo wychylenie.'
@@ -162,13 +162,13 @@ Potrzebujesz: nitki albo sznurka (ok. 1 m), małego ciężarka (klucz, nakrętka
 
 1. Przyklej nitkę do brzegu stołu tak, żeby ciężarek wisiał swobodnie.
 2. Ustaw długość 25 cm. Wychyl ciężarek niewiele (na kilka centymetrów) i puść.
-3. Zmierz czas **10 pełnych wahnięć**. Podziel wynik przez 10 — to okres.
+3. Zmierz czas **10 pełnych wahnięć**. Podziel wynik przez 10 – to okres.
 4. Powtórz dla długości 50 cm i 100 cm. Wyniki zapisz w tabeli.
 
 ```callout
 kind: wskazowka
 title: Dlaczego 10 wahnięć?
-text: Jedno wahnięcie trwa krótko, a stoper uruchamiasz i zatrzymujesz ręką — zawsze trochę za wcześnie albo za późno. Gdy mierzysz 10 wahnięć, ta pomyłka rozkłada się na 10 okresów i wynik jest dokładniejszy. Więcej o tym na lekcji o niedokładności pomiarów.
+text: Jedno wahnięcie trwa krótko, a stoper uruchamiasz i zatrzymujesz ręką – zawsze trochę za wcześnie albo za późno. Gdy mierzysz 10 wahnięć, ta pomyłka rozkłada się na 10 okresów i wynik jest dokładniejszy. Więcej o tym na lekcji o niedokładności pomiarów.
 ```
 
 Zagadka na koniec: ile razy dłuższe musi być wahadło, żeby jego okres był **2 razy** dłuższy? Sprawdź w laboratorium albo w domu (porównaj 25 cm i 100 cm).
@@ -187,7 +187,7 @@ questions:
         correct: true
       - text: długość nici
         feedback: Długość to właśnie to, co zmieniasz.
-    explanation: Zmieniasz tylko długość. Masę i wychylenie zostawiasz takie same — to warunki stałe.
+    explanation: Zmieniasz tylko długość. Masę i wychylenie zostawiasz takie same – to warunki stałe.
   - question: Co to jest okres wahadła?
     options:
       - text: czas jednego pełnego wahnięcia (tam i z powrotem)
@@ -195,7 +195,7 @@ questions:
       - text: największe wychylenie wahadła
         feedback: To jest wychylenie (amplituda), nie okres.
       - text: liczba wahnięć w ciągu minuty
-        feedback: To inna wielkość — o niej będzie mowa w drugim półroczu.
+        feedback: To inna wielkość – o niej będzie mowa w drugim półroczu.
   - question: Wahadło wykonało 10 pełnych wahnięć w 15 s. Ile wynosi jego okres?
     options:
       - text: 1,5 s

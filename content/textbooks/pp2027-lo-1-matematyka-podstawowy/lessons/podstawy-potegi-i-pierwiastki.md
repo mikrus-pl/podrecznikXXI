@@ -1,0 +1,160 @@
+---
+title: "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze"
+requirements: ["I.1", "I.2"]
+minutes: 40
+status: szkic
+goals:
+  - przypomnisz sobie sens potęgowania i odróżnisz raz na zawsze $(-2)^2$ od $-2^2$,
+  - zrozumiesz pierwiastek jako odwrotne pytanie do potęgowania i odczytasz stopień pierwiastka,
+  - opanujesz „metodę cebuli”, czyli spokojne rozplątywanie wyrażeń łączących nawiasy, ułamki, potęgi i pierwiastki,
+  - unikniesz dwóch najsłynniejszych błędów z sumą pod potęgą i pod pierwiastkiem.
+keywords: [potęga, wykładnik, podstawa potęgi, pierwiastek, kolejność działań, wyrażenia złożone]
+---
+
+## Potęgowanie bez zgadywania
+
+Zapis $2^5$ składa się z dwóch liczb o bardzo konkretnych rolach:
+
+- duża liczba na dole ($2$) to **podstawa** – mówi, **co** mnożymy,
+- mała liczba u góry ($5$) to **wykładnik** – dla liczb naturalnych mówi, **ile razy** mnożymy podstawę przez samą siebie.
+
+Zatem $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 32$. Bardzo częsty odruch w pośpiechu to pomnożenie $2 \cdot 5 = 10$ – to najprostszy błąd do wyłapania, jeśli zawsze przeczytasz sobie $2^5$ jako „pięć dwójek pomnożonych przez siebie”.
+
+Warto też mieć pod ręką trzy krótkie zasady, które w liceum pojawiają się bez przerwy (ich pełne wyjaśnienie znajdziesz w lekcji [Potęgi i pierwiastki: od mnożenia do wykładników ułamkowych](/lekcja/pp2027-lo-1-matematyka-podstawowy/potegi-i-pierwiastki)):
+
+- $a^1 = a$ (jedna kopia liczby to po prostu ta liczba),
+- $a^0 = 1$ dla każdego $a \neq 0$ (np. $7^0 = 1$, $1000^0 = 1$),
+- $a^{-1} = \frac{1}{a}$ (minus w wykładniku **odwraca** liczbę, a nie robi z niej liczby ujemnej!).
+
+## Najbardziej podstępna pułapka: (−2)² kontra −2²
+
+Te dwa zapisy wyglądają niemal identycznie, ale dają **przeciwne wyniki**! Dlaczego?
+
+Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.**
+
+- W zapisie **$(-2)^2$** bezpośrednio przed dwójką u góry stoi **cały nawias**. Podnosimy więc do kwadratu całą liczbę ujemną razem z minusem:
+  $$(-2)^2 = (-2) \cdot (-2) = +4$$
+- W zapisie **$-2^2$** bezpośrednio przed dwójką u góry stoi **tylko sama cyfra $2$**, bez minusa! Minus czeka z przodu tak jak w zapisie $-(2^2)$:
+  $$-2^2 = -(2 \cdot 2) = -4$$
+
+```callout
+kind: uwaga
+title: Sprawdź, czy minus siedzi w nawiasie!
+text: 'Jeśli wstawiasz liczbę ujemną (na przykład $x = -3$) do wzoru $x^2$, **zawsze bierz ją w nawias**: $(-3)^2 = 9$. Natomiast zapis $-x^2$ dla $x = -3$ oznacza $-((-3)^2) = -9$. Ten jeden nawias ratuje mnóstwo punktów na każdym sprawdzianie.'
+```
+
+## Pierwiastek: pytanie w odwrotną stronę
+
+Znak pierwiastka $\sqrt{\phantom{a}}$ często wydaje się obcy i groźny, ale oznacza tylko jedno krótkie pytanie po polsku:
+
+- **$\sqrt{25}$** (pierwiastek kwadratowy, czyli drugiego stopnia – dwójki w daszku zwykle nie piszemy): *„Jaka **nieujemna** liczba podniesiona do kwadratu daje $25$?”* Odpowiedź: **$5$**, bo $5^2 = 25$.
+- **$\sqrt[3]{8}$** (pierwiastek sześcienny, czyli trzeciego stopnia): *„Jaka liczba podniesiona do trzeciej potęgi daje $8$?”* Odpowiedź: **$2$**, bo $2^3 = 8$.
+- **$\sqrt[3]{-8}$**: *„Jaka liczba podniesiona do trzeciej potęgi daje $-8$?”* Odpowiedź: **$-2$**, bo $(-2) \cdot (-2) \cdot (-2) = -8$.
+
+Zwróć uwagę na ważną rzecz: **daszek pierwiastka działa jak ukryty nawias!** Jeśli pod daszkiem stoi działanie, jak w $\sqrt{9 + 16}$, najpierw obliczasz całe wnętrze pod daszkiem ($\sqrt{25} = 5$).
+
+## Jak połączyć nawiasy, potęgi, pierwiastki i ułamki w jednym wyrażeniu?
+
+Kiedy widzisz długi, skomplikowany zapis z ułamkiem, nawiasem, potęgą i pierwiastkiem naraz, nie próbuj go „ogarnąć jednym spojrzeniem”. Zastosuj spokojną **metodę cebuli** – obieraj wyrażenie warstwa po warstwie od środka na zewnątrz.
+
+Zobaczmy to na żywo na przykładzie, który na pierwszy rzut oka wygląda groźnie:
+
+$$
+\frac{3 \cdot (5 - 2)^2 - \sqrt{9 + 16}}{-2^2 + 9}
+$$
+
+```steps
+title: 'Metoda cebuli: rozplątujemy złożone wyrażenie krok po kroku'
+steps:
+  - icon: 🧅
+    title: 'Warstwa 1: środki wszystkich „paczek” (nawiasy i wnętrze pierwiastka)'
+    text: 'W nawiasie mamy $5 - 2 = 3$. Pod daszkiem pierwiastka mamy $9 + 16 = 25$. Nasze wyrażenie robi się od razu prostsze: $$\frac{3 \cdot 3^2 - \sqrt{25}}{-2^2 + 9}$$'
+  - icon: ⚡
+    title: 'Warstwa 2: potęgi i pierwiastki (uwaga na znak przy $-2^2$!)'
+    text: 'Liczymy wszystkie potęgi i pierwiastki: $3^2 = 9$, $\sqrt{25} = 5$, a w mianowniku $-2^2 = -4$ (brak nawiasu!). Podstawiamy wyniki: $$\frac{3 \cdot 9 - 5}{-4 + 9}$$'
+  - icon: ✖️
+    title: 'Warstwa 3: mnożenie i dzielenie wewnątrz licznika oraz mianownika'
+    text: 'W liczniku mnożymy przed odejmowaniem: $3 \cdot 9 = 27$. Mamy teraz: $$\frac{27 - 5}{-4 + 9}$$'
+  - icon: ➕
+    title: 'Warstwa 4: dodawanie, odejmowanie i na samym końcu dzielenie przez kreskę'
+    text: 'Licznik daje $27 - 5 = 22$, a mianownik daje $-4 + 9 = 5$. Wynik to $\frac{22}{5} = 4\frac{2}{5} = 4,4$. Bez żadnej paniki!'
+done: Metoda cebuli działa na każdy wzór!
+```
+
+## Dwie rzeczy, których NIE WOLNO rozdzielać
+
+Mnożenie i dzielenie świetnie dogadują się z potęgami i pierwiastkami: $(a \cdot b)^2 = a^2 \cdot b^2$ oraz $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$. Ale **dodawanie i odejmowanie NIE dają się tak rozdzielić!**
+
+Gdy kiedykolwiek zawahasz się na sprawdzianie, czy coś wolno rozdzielić, zrób **3-sekundowy test na liczbach $3$ i $4$**:
+
+| pokusa (BŁĄD!) | test na liczbach $3$ i $4$ | wniosek |
+|---|---|---|
+| $(a + b)^2 \stackrel{?}{=} a^2 + b^2$ | $(3 + 4)^2 = 7^2 = 49$, ale $3^2 + 4^2 = 9 + 16 = 25$ ($49 \neq 25$) | **Nie wolno!** Zawsze policz nawias albo użyj wzoru skróconego mnożenia $(a + b)^2 = a^2 + 2ab + b^2$. |
+| $\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$ | $\sqrt{9 + 16} = \sqrt{25} = 5$, ale $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$ ($5 \neq 7$) | **Nie wolno!** Najpierw dodaj liczby pod pierwiastkiem. |
+
+```callout
+kind: wskazowka
+title: Trik z podstawianiem małych liczb działa zawsze!
+text: 'Jeśli podczas zadania nie masz pewności, czy jakieś przekształcenie ze wzoru jest legalne, podstaw w głowie małe, proste liczby (np. $2$ i $3$ albo $9$ i $16$). Jeśli obie strony dają inny wynik choćby dla jednej pary liczb, to przekształcenie jest na pewno błędne.'
+```
+
+## Fiszki i ćwiczenia
+
+```flashcards
+title: Szybki przegląd podstaw
+cards:
+  - { front: 'Czym różni się $(-3)^2$ od $-3^2$?', back: '$(-3)^2 = (-3) \cdot (-3) = 9$, natomiast $-3^2 = -(3 \cdot 3) = -9$.' }
+  - { front: 'Czy $\sqrt{9 + 16}$ równa się $\sqrt{9} + \sqrt{16}$?', back: 'Nie! $\sqrt{9 + 16} = \sqrt{25} = 5$, a $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$.' }
+  - { front: 'Co robi minus w wykładniku, np. $5^{-1}$?', back: 'Odwraca liczbę: $5^{-1} = \frac{1}{5}$. Nie zmienia znaku wyniku na ujemny!' }
+  - { front: 'W jakiej kolejności liczymy wyrażenie z ułamkiem, nawiasem, potęgą i mnożeniem?', back: 'Od środka na zewnątrz: wnętrza nawiasów i pierwiastków → potęgi i pierwiastki → mnożenie i dzielenie → dodawanie i odejmowanie → na końcu kreska ułamkowa.' }
+```
+
+```reveal
+title: 'Zadanie: Rozplącz metodą cebuli'
+prompt: 'Oblicz wartość wyrażenia $2 \cdot (-3)^2 - 3^2 + \sqrt{100 - 36}$.'
+hint: 'Zwróć uwagę na różnicę między $(-3)^2$ a $-3^2$ oraz policz najpierw odejmowanie pod pierwiastkiem.'
+answer: 'Krok 1 (wnętrze pierwiastka): $100 - 36 = 64$. Krok 2 (potęgi i pierwiastek): $(-3)^2 = 9$, $3^2 = 9$ (minus stoi przed nią), $\sqrt{64} = 8$. Otrzymujemy $2 \cdot 9 - 9 + 8$. Krok 3 (mnożenie): $18 - 9 + 8$. Krok 4 (od lewej do prawej): $9 + 8 = 17$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Ile wynosi $(-5)^2 - 5^2$?'
+    options:
+      - text: '$0$'
+        correct: true
+      - text: '$50$'
+        feedback: 'Pierwszy składnik to $(-5)^2 = 25$. Drugi to odejmowanie $5^2 = 25$. Zatem $25 - 25 = 0$.'
+      - text: '$-50$'
+  - question: 'Ile wynosi $-4^2 + (-4)^2$?'
+    options:
+      - text: '$0$'
+        correct: true
+      - text: '$32$'
+        feedback: '$-4^2$ bez nawiasu daje $-16$, a $(-4)^2$ z nawiasem daje $+16$. Ich suma to $-16 + 16 = 0$.'
+      - text: '$-32$'
+  - question: 'Ile wynosi wartość wyrażenia $\sqrt{3^2 + 4^2}$?'
+    options:
+      - text: '$5$'
+        correct: true
+      - text: '$7$'
+        feedback: 'Nie wolno osobno znosić pierwiastka i kwadratów w dodawaniu! Najpierw liczymy środek: $3^2 + 4^2 = 9 + 16 = 25$, a potem $\sqrt{25} = 5$.'
+      - text: '$25$'
+  - question: 'Ile wynosi $2 + 3 \cdot 2^3$?'
+    options:
+      - text: '$26$'
+        correct: true
+      - text: '$218$'
+        feedback: 'Potęga $2^3$ dotyczy tylko dwójki, a nie iloczynu $3 \cdot 2$! Najpierw $2^3 = 8$, potem $3 \cdot 8 = 24$, i na końcu $2 + 24 = 26$.'
+      - text: '$40$'
+```
+
+## Podsumowanie
+
+- **Wykładnik działa tylko na to, co stoi bezpośrednio przed nim** – dlatego $(-2)^2 = 4$, ale $-2^2 = -4$.
+- **Pierwiastek** zadaje odwrotne pytanie do potęgowania, a jego daszek działa jak ukryty nawias.
+- Złożone wyrażenia rozplątuj **metodą cebuli**: środki nawiasów i pierwiastków → potęgi i pierwiastki → mnożenie i dzielenie → dodawanie i odejmowanie.
+- Nie wolno rozdzielać potęg ani pierwiastków nad dodawaniem i odejmowaniem – w razie wątpliwości zawsze zrób 3-sekundowy test na małych liczbach.
+- W ostatniej lekcji z podstaw przetłumaczymy na ludzki język wszystkie symbole ze wzorów: [Dziwne znaki i litery we wzorach: słownik języka matematyki](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-znaki-i-wzory).

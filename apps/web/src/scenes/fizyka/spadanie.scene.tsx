@@ -1,13 +1,13 @@
 /**
- * Spadanie ciał w powietrzu i w próżni — scena do lekcji o hipotezie („czy cięższe spada szybciej?”).
+ * Spadanie ciał w powietrzu i w próżni – scena do lekcji o hipotezie („czy cięższe spada szybciej?”).
  * Dwie szklane rury, w każdej zaczep (elektromagnes) puszcza ciało w tej samej chwili. Pompa może wypompować powietrze.
  * Elementy (id → YAML `parts`): cialo-lewe, cialo-prawe, rury, powietrze, pompa, miarka, zaczep.
  * Wartości z `controls`/`state`:
- *   lewe, prawe — rodzaj ciała: stal | jablko | pingpong | papier | kartka | piorko
- *   powietrze   — true: rury pełne powietrza, false: próżnia (domyślnie true)
- *   wysokosc    — wysokość spadania w m (domyślnie 2)
- *   tempo       — 1 = czas rzeczywisty, 0.25 = zwolnione 4× (domyślnie 0.25)
- *   slady       — „zdjęcie stroboskopowe”: położenie ciała co 0,1 s (domyślnie false)
+ *   lewe, prawe – rodzaj ciała: stal | jablko | pingpong | papier | kartka | piorko
+ *   powietrze   – true: rury pełne powietrza, false: próżnia (domyślnie true)
+ *   wysokosc    – wysokość spadania w m (domyślnie 2)
+ *   tempo       – 1 = czas rzeczywisty, 0.25 = zwolnione 4× (domyślnie 0.25)
+ *   slady       – „zdjęcie stroboskopowe”: położenie ciała co 0,1 s (domyślnie false)
  *
  * Fizyka: m·a = m·g − k·v², gdzie k = ½·ρ·C·S (opór powietrza rośnie z kwadratem prędkości).
  * Masy i rozmiary są realistyczne (np. kartka A4 5 g, stalowa kulka Ø 2 cm 33 g). Ruch liczymy numerycznie,
@@ -27,7 +27,7 @@ interface Body {
   name: string;
   /** masa [kg] */
   m: number;
-  /** k = ½·ρ·C·S [kg/m] — współczynnik oporu powietrza */
+  /** k = ½·ρ·C·S [kg/m] – współczynnik oporu powietrza */
   k: number;
   /** promień rysunku [m] (do ustawienia na dnie rury) */
   r: number;
@@ -66,7 +66,7 @@ function simulate(b: Body, h: number, air: boolean) {
   let v = 0;
   let t = 0;
   while (y > 0 && t < 30) {
-    // półjawna metoda Eulera z małym krokiem — wystarczająco dokładna (błąd < 1 ms)
+    // półjawna metoda Eulera z małym krokiem – wystarczająco dokładna (błąd < 1 ms)
     const a = G - (k / b.m) * v * v;
     v += a * DT;
     y -= v * DT;
@@ -233,7 +233,7 @@ function AirParticles({ air }: { air: boolean }) {
     if (!mesh) return;
     const t = clock.current;
     seeds.forEach((s, i) => {
-      // drobina znika, gdy jej „numer” przekroczy ilość powietrza — powietrza ubywa stopniowo
+      // drobina znika, gdy jej „numer” przekroczy ilość powietrza – powietrza ubywa stopniowo
       const on = s.out < amount.current ? 1 : 0;
       o.position.set(s.x + 0.04 * Math.sin(t * 1.3 + s.p), s.y + 0.05 * Math.sin(t * 0.9 + s.p * 2), s.z + 0.04 * Math.cos(t * 1.1 + s.p));
       o.scale.setScalar(on);
@@ -475,7 +475,7 @@ function Model() {
       <Readout position={[TUBE_X, TOP + 0.3, 0]} label={BODIES[right].name} value={massText(BODIES[right].m)} color={C.pink} small />
       <LiveReadout position={[-TUBE_X, -0.2, 0.35]} label="czas spadania" get={timeOf(simL)} color={C.cyan} />
       <LiveReadout position={[TUBE_X, -0.2, 0.35]} label="czas spadania" get={timeOf(simR)} color={C.pink} />
-      <Readout position={[0, TOP + 0.62, 0]} value={air ? "w rurach jest powietrze" : "próżnia — brak powietrza"} color={air ? C.cyan : C.sun} small />
+      <Readout position={[0, TOP + 0.62, 0]} value={air ? "w rurach jest powietrze" : "próżnia – brak powietrza"} color={air ? C.cyan : C.sun} small />
     </>
   );
 }

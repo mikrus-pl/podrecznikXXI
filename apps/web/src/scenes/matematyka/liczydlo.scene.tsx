@@ -1,14 +1,14 @@
 /**
- * Liczydło pozycyjne — siedem prętów od jedności do milionów, pogrupowanych w klasy po trzy.
+ * Liczydło pozycyjne – siedem prętów od jedności do milionów, pogrupowanych w klasy po trzy.
  *
- * Uczeń klika pręt, żeby dołożyć koralik, a koralik — żeby go zdjąć. Dziesiąty koralik na pręcie
+ * Uczeń klika pręt, żeby dołożyć koralik, a koralik – żeby go zdjąć. Dziesiąty koralik na pręcie
  * zamienia się w jeden koralik na sąsiednim pręcie po lewej (wymiana 10 → 1).
  *
  * Elementy (id → YAML `parts`): jednosci, dziesiatki, setki, tysiace, dziesiatki-tysiecy, setki-tysiecy, miliony
  *   (pręty) oraz klasa-jednosci, klasa-tysiecy, klasa-milionow (podstawy klas).
  * Stan: liczba (liczba ułożona na starcie i w każdym kroku przewodnika), klasy (podpisy klas),
  *   slownie (zapis słowny), licz (co chwilę dodawaj 1) oraz opcjonalne suwaki prętów o id takich jak elementy
- *   (jednosci … miliony) — ustawiają pręty, a po kliknięciu koralików same się przesuwają (setValue).
+ *   (jednosci … miliony) – ustawiają pręty, a po kliknięciu koralików same się przesuwają (setValue).
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
@@ -74,7 +74,7 @@ function Bead({ place, index, geo, anim }: { place: number; index: number; geo: 
     if (c && c.place === place) {
       const p = Math.min(1, Math.max(0, (a.time - c.start - CARRY_WAIT) / CARRY_FLY));
       if (p > 0) {
-        // dziesięć koralików wzlatuje i znika — w zamian jeden pojawi się na pręcie po lewej
+        // dziesięć koralików wzlatuje i znika – w zamian jeden pojawi się na pręcie po lewej
         target = beadY(index) + p * (1.2 + index * 0.08);
         scale = 1 - p;
         y.current = target;

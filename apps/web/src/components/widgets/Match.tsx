@@ -60,7 +60,7 @@ export function Match({ spec }: { spec: MatchSpec }) {
               onClick={() => !matched.has(i) && setPicked((prev) => (prev === i ? null : i))}
               disabled={matched.has(i)}
             >
-              <MiniMarkdown text={p.left} inline />
+              <MiniMarkdown text={p.left} inline glossary={false} />
             </button>
           ))}
         </div>
@@ -72,7 +72,7 @@ export function Match({ spec }: { spec: MatchSpec }) {
               onClick={() => chooseRight(p.i)}
               disabled={matched.has(p.i)}
             >
-              <MiniMarkdown text={p.right} inline />
+              <MiniMarkdown text={p.right} inline glossary={false} />
             </button>
           ))}
         </div>

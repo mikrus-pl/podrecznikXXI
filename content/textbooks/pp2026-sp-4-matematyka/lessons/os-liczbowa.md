@@ -4,7 +4,7 @@ requirements: ["kl4-6.1.1", "kl4-6.1.8"]
 minutes: 45
 status: szkic
 goals:
-  - poznasz oś liczbową — zero, zwrot i działkę,
+  - poznasz oś liczbową – zero, zwrot i działkę,
   - zaznaczysz i odczytasz liczby naturalne na osi,
   - policzysz, ile liczb naturalnych leży między dwiema liczbami.
 keywords: [oś liczbowa, zero, zwrot, działka, punkt, liczby naturalne]
@@ -19,11 +19,11 @@ title: Od linijki do osi liczbowej
 steps:
   - icon: 📏
     text: 'Na linijce każda liczba ma swoją kreskę. Odstępy między sąsiednimi kreskami są **równe**.'
-  - text: 'Wyobraź sobie linijkę, która **nigdy się nie kończy** — ciągnie się w prawo bez końca.'
+  - text: 'Wyobraź sobie linijkę, która **nigdy się nie kończy** – ciągnie się w prawo bez końca.'
   - text: 'Na jej początku stoi **0**. Strzałka na końcu pokazuje, w którą stronę liczby **rosną**.'
   - text: 'Każda liczba naturalna ma na osi **swój punkt**. Im dalej w prawo, tym liczba jest większa.'
   - title: Wniosek
-    text: 'Oś liczbowa to prosta z zaznaczonym **zerem**, **zwrotem** (strzałką) i **jednostką** — odstępem między 0 a 1.'
+    text: 'Oś liczbowa to prosta z zaznaczonym **zerem**, **zwrotem** (strzałką) i **jednostką** – odstępem między 0 a 1.'
 ```
 
 Przy drodze też spotkasz oś liczbową: słupki z numerami kilometrów stoją co kilometr i rosną w jedną stronę.
@@ -31,7 +31,7 @@ Przy drodze też spotkasz oś liczbową: słupki z numerami kilometrów stoją c
 ```callout
 kind: definicja
 title: Liczby naturalne
-text: 'Liczby 0, 1, 2, 3, 4, … to **liczby naturalne**. Na osi leżą w równych odstępach, od zera w prawo. Nie ma największej liczby naturalnej — do każdej można dodać 1.'
+text: 'Liczby 0, 1, 2, 3, 4, … to **liczby naturalne**. Na osi leżą w równych odstępach, od zera w prawo. Nie ma największej liczby naturalnej – do każdej można dodać 1.'
 ```
 
 ## Oś z lupą
@@ -60,10 +60,10 @@ steps:
     text: '**Strzałka** pokazuje zwrot osi. W prawo liczby są coraz większe.'
     focus: strzalka
   - title: Działka
-    text: 'Podpisane kreski stoją co **100**. Jedna działka oznacza tu 100, a małe kreski między nimi — dziesiątki.'
+    text: 'Podpisane kreski stoją co **100**. Jedna działka oznacza tu 100, a małe kreski między nimi – dziesiątki.'
     focus: dzialka
   - title: Gdzie jest 347?
-    text: 'Liczba **347** leży między 300 a 400 — trochę bliżej 300.'
+    text: 'Liczba **347** leży między 300 a 400 – trochę bliżej 300.'
     focus: punkt
   - title: Przybliżamy
     text: 'Bierzemy lupę! Teraz widzimy tylko odcinek od 300 do 400, a działka to **10**. Liczba 347 leży między 340 a 350.'
@@ -103,7 +103,7 @@ text: 'Z dwóch liczb na osi **większa leży bardziej na prawo**. Odległości 
 Kliknij albo przeciągnij punkt na osi.
 
 ```numberline
-title: Oś — zadanie 1
+title: Oś – zadanie 1
 task: Zaznacz na osi liczbę 13.
 min: 0
 max: 20
@@ -148,14 +148,14 @@ questions:
       - text: '380'
         correct: true
       - text: '430'
-        feedback: 'Od 400 do 430 jest 30, a od 380 do 400 — tylko 20.'
-    explanation: 'Od 380 do 400 jest 20 jednostek, a od 400 do 430 — 30. Bliżej jest 380.'
+        feedback: 'Od 400 do 430 jest 30, a od 380 do 400 – tylko 20.'
+    explanation: 'Od 380 do 400 jest 20 jednostek, a od 400 do 430 – 30. Bliżej jest 380.'
   - question: Ile liczb naturalnych leży między 15 a 21?
     options:
       - text: '5'
         correct: true
       - text: '6'
-        feedback: Pytamy o liczby „między” — bez 15 i bez 21.
+        feedback: Pytamy o liczby „między” – bez 15 i bez 21.
       - text: '7'
         feedback: Tyle jest liczb od 15 do 21, razem z końcami.
       - text: '4'
@@ -168,7 +168,7 @@ questions:
       - text: Odstępy między sąsiednimi kreskami są równe.
         correct: true
       - text: Liczba 0 leży na prawo od liczby 1.
-        feedback: Zero to początek osi — leży na lewo od wszystkich innych liczb naturalnych.
+        feedback: Zero to początek osi – leży na lewo od wszystkich innych liczb naturalnych.
       - text: Istnieje największa liczba naturalna.
         feedback: Do każdej liczby można dodać 1 i dostać większą.
 ```
@@ -177,5 +177,5 @@ questions:
 
 - Oś liczbowa ma **zero**, **zwrot** (strzałkę) i **równe działki**.
 - Każda liczba naturalna ma na osi swój punkt. Większa liczba leży bardziej na prawo.
-- Jedna działka może oznaczać 1, 10 albo 100 — zawsze sprawdź, ile oznacza.
+- Jedna działka może oznaczać 1, 10 albo 100 – zawsze sprawdź, ile oznacza.
 - Między dwiema liczbami naturalnymi liczymy liczby, pamiętając, czy końce się liczą.

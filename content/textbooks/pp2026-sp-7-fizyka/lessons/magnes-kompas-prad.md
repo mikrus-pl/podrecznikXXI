@@ -14,7 +14,7 @@ keywords: [magnes, biegun magnetyczny, kompas, pole magnetyczne, linie pola, pr�
 
 Magnes przyciąga spinacz, zanim go dotknie. Dwa magnesy raz się przyciągają, a raz odpychają tak mocno, że trudno je do siebie docisnąć.
 
-Wygląda to podobnie jak z naładowanym balonem. Ale to **coś innego**: magnes nie przyciąga skrawków papieru, a naelektryzowany balon nie rusza spinacza.
+Wygląda to podobnie jak z naładowanym balonem, ale na pierwszy rzut oka to **dwie różne sprawy**: magnes nie przyciąga skrawków papieru ani suchych włosów, a naładowany balon nie ustawia igły kompasu w stronę północy.
 
 Skoro wokół ładunku jest pole elektryczne, to może wokół magnesu też jest jakieś pole? Do badania pola elektrycznego służył ładunek próbny. Do badania pola magnesu weźmiemy **kompas**.
 
@@ -39,7 +39,7 @@ done: Zbadajmy to
 ```scene
 model: fizyka/pole-magnesu
 title: Magnes i kompasy
-caption: Przeciągaj duży kompas po stole i patrz, dokąd zwraca się fioletowy koniec igły. Suwakiem obrócisz magnes.
+caption: Przeciągaj duży kompas po stole i patrz, dokąd zwraca się fioletowy koniec igły. Możesz też obrócić magnes, przeciąć go albo rozsypać opiłki żelaza.
 height: 500
 controls:
   - { id: magnes, label: Magnes na stole, type: toggle, value: true }
@@ -55,36 +55,36 @@ controls:
   - { id: opilki, label: Opiłki żelaza, type: toggle, value: false }
 steps:
   - title: Kompasy bez magnesu
-    text: Na stole stoją same kompasy. Wszystkie igły pokazują to samo — **północ**. Coś ustawia je w jednym kierunku, choć nic ich nie dotyka. To Ziemia, która jest wielkim magnesem.
+    text: Na stole stoją same kompasy. Wszystkie igły pokazują to samo – **północ**. Coś ustawia je w jednym kierunku, choć nic ich nie dotyka. To Ziemia, która jest wielkim magnesem.
     state: { magnes: false, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
   - title: Kładziemy magnes
     text: Na środku ląduje **magnes**. Igły same się obracają, każda trochę inaczej. Magnes zmienił przestrzeń wokół siebie.
     state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
   - title: Jeden kompas
-    text: Zostaje jeden kompas. Przeciągaj go wokół magnesu. W każdym miejscu igła ustawia się inaczej — to miejsce „mówi” jej, jak ma stanąć. Blisko magnesu obraca się szybko i pewnie, daleko — leniwie.
+    text: Zostaje jeden kompas. Przeciągaj go wokół magnesu. W każdym miejscu igła ustawia się w inną stronę, bo to właśnie pole w tym miejscu „mówi” jej, jak ma stanąć. Blisko magnesu igła obraca się szybko i zdecydowanie, a daleko od niego kręci się znacznie wolniej.
     state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: false }
   - title: Mapa pola
     text: Wszystkie igły razem rysują mapę **pola magnetycznego**. Fioletowy koniec igły pokazuje kierunek pola. Na zewnątrz magnesu prowadzi on od bieguna **N** do bieguna **S**.
     state: { magnes: true, obrot: 0, rozciety: caly, linie: false, opilki: false, igly: true }
   - title: Linie pola
-    text: Połączmy kierunki igieł w ciągłe ścieżki. To **linie pola**. Każda igła leży wzdłuż linii, która przez nią przechodzi. Przy biegunach linie są najgęstsze — tam pole jest najsilniejsze.
+    text: Połączmy kierunki igieł w ciągłe ścieżki. To **linie pola**. Każda igła leży wzdłuż linii, która przez nią przechodzi. Przy biegunach linie są najgęstsze – tam pole jest najsilniejsze.
     state: { magnes: true, obrot: 0, rozciety: caly, linie: true, opilki: false, igly: true }
   - title: Obróć magnes
     text: Obracamy magnes o ćwierć obrotu. Igły i linie idą za nim. Pole należy do magnesu i wędruje razem z nim.
     state: { magnes: true, obrot: 90, rozciety: caly, linie: true, opilki: false, igly: true }
   - title: Przecinamy magnes
-    text: Czy da się odciąć sam biegun N? Nie. Każda połówka od razu ma **oba bieguny**, N i S. Pojedynczych biegunów magnetycznych nikt nigdy nie znalazł — inaczej niż ładunków, które bywają osobno.
+    text: Czy da się odciąć sam biegun N? Nie. Każda połówka od razu ma **oba bieguny**, N i S. Pojedynczych biegunów magnetycznych nikt nigdy nie znalazł – inaczej niż ładunki elektryczne, które mogą występować osobno (sam plus albo sam minus).
     state: { magnes: true, obrot: 0, rozciety: przeciety, linie: true, opilki: false, igly: true }
 parts:
   - id: magnes
     name: Magnes sztabkowy
-    text: Wytwarza wokół siebie **pole magnetyczne**. Pole jest najsilniejsze przy końcach magnesu — biegunach.
+    text: Wytwarza wokół siebie **pole magnetyczne**. Pole jest najsilniejsze przy końcach magnesu – biegunach.
   - id: biegun-n
     name: Biegun północny (N)
-    text: Z tego końca linie pola **wychodzą**. Fioletowe końce igieł odwracają się od niego. Kolor jest umowny.
+    text: Z tego końca linie pola **wychodzą**. Fioletowe (północne) końce igieł odpychają się od niego i odwracają na zewnątrz. Kolor jest umowny.
   - id: biegun-s
     name: Biegun południowy (S)
-    text: Do tego końca linie pola **wchodzą**. Fioletowe końce igieł zwracają się w jego stronę.
+    text: Do tego końca linie pola **wchodzą**. Fioletowe (północne) końce igieł zwracają się właśnie w jego stronę.
   - id: kompas
     name: Kompas
     text: Jego igła to mały, lekki magnes, który może się obracać. Ustawia się wzdłuż pola w miejscu, w którym stoi. Przeciągnij go.
@@ -93,24 +93,24 @@ parts:
     text: Każda igła pokazuje kierunek pola w swoim miejscu. Daleko od magnesu igły skręcają ku północy, bo pole magnesu słabnie, a pole Ziemi działa wszędzie tak samo.
   - id: linie
     name: Linie pola
-    text: Rysunek pola. Linia biegnie tak, jak ustawiają się igły, a strzałka pokazuje kierunek — od N do S. Gdzie linie są gęsto, pole jest silne.
+    text: Rysunek pola. Linia biegnie tak, jak ustawiają się igły, a strzałka pokazuje kierunek – od N do S. Gdzie linie są gęsto, pole jest silne.
 ```
 
 ```callout
 kind: definicja
 title: Pole magnetyczne
-text: '**Pole magnetyczne** to właściwość przestrzeni wokół magnesów. W każdym punkcie ma **kierunek** — ten, który wskazuje północny koniec igły kompasu — i **wartość**: im silniejsze pole, tym pewniej trzyma igłę. Na zewnątrz magnesu linie pola biegną od bieguna N do bieguna S.'
+text: '**Pole magnetyczne** to właściwość przestrzeni wokół magnesów. W każdym punkcie ma **kierunek** – ten, który wskazuje północny koniec igły kompasu – i **wartość**: im silniejsze pole, tym pewniej trzyma igłę. Na zewnątrz magnesu linie pola biegną od bieguna N do bieguna S.'
 ```
 
 ```callout
 kind: uwaga
 title: Bieguny to nie ładunki
-text: 'Ładunek dodatni można oddzielić od ujemnego — tak robi balon potarty o włosy. Bieguna N **nie da się** oddzielić od bieguna S. Każdy kawałek rozciętego magnesu ma oba bieguny. Dlatego w scenach bieguny mają inne kolory niż ładunki.'
+text: 'Ładunek dodatni można oddzielić od ujemnego – tak robi balon potarty o włosy. Bieguna N **nie da się** oddzielić od bieguna S. Każdy kawałek rozciętego magnesu ma oba bieguny. Dlatego w scenach bieguny mają inne kolory niż ładunki.'
 ```
 
 ## Czy elektryczność i magnetyzm coś łączy?
 
-Przez setki lat uważano, że to dwie osobne sprawy. Naelektryzowany balon nie porusza przecież igłą kompasu.
+Przez setki lat uważano, że elektryczność i magnetyzm to dwie zupełnie osobne sprawy. Nieruchomy naładowany balon przecież nie działa jak magnes.
 
 W 1820 roku duński fizyk **Hans Christian Oersted** prowadził wykład. Na stole leżał kompas, a nad nim przewód podłączony do baterii. Gdy Oersted zamknął obwód, igła kompasu **drgnęła**.
 
@@ -134,7 +134,7 @@ controls:
   - { id: linie, label: Linie pola, type: toggle, value: false }
 steps:
   - title: Przewód i kompasy
-    text: 'Miedziany przewód przechodzi przez szklaną płytkę. Dookoła stoją kompasy. Prąd **nie płynie**, więc wszystkie igły wskazują północ — ustawia je pole magnetyczne Ziemi.'
+    text: 'Miedziany przewód przechodzi przez szklaną płytkę. Dookoła stoją kompasy. Prąd **nie płynie**, więc wszystkie igły wskazują północ – ustawia je pole magnetyczne Ziemi.'
     state: { prad: false, natezenie: 6, kierunek: gora, linie: false }
   - title: Włączamy prąd
     text: 'Prąd płynie w górę. Igły **od razu się obracają**, choć nikt ich nie dotknął. Wokół przewodu z prądem pojawiło się **pole magnetyczne**.'
@@ -149,7 +149,7 @@ steps:
     text: 'Teraz prąd płynie w dół. Wszystkie igły obróciły się **w przeciwną stronę**. Kierunek pola magnetycznego zależy od kierunku prądu.'
     state: { prad: true, natezenie: 8, kierunek: dol, linie: true }
   - title: Co płynie w przewodzie?
-    text: 'W metalu poruszają się **elektrony**, czyli maleńkie ładunki ujemne. Ładunek, który stoi, ma wokół siebie tylko pole elektryczne. Ładunek **w ruchu** wytwarza też pole magnetyczne.'
+    text: 'W metalu poruszają się **elektrony**, czyli maleńkie ładunki ujemne. Ładunek, który stoi, ma wokół siebie tylko pole elektryczne. Ładunek **w ruchu** wytwarza też pole magnetyczne. (Zauważ, że niebieskie elektrony suną przeciwnie do strzałki „prąd” – to historyczna umowa fizyków, do której wrócimy w klasie VIII.)'
     focus: elektrony
     distance: 4.8
     state: { prad: true, natezenie: 8, kierunek: dol, linie: false }
@@ -162,7 +162,7 @@ parts:
     text: Miedziany drut. Gdy płynie w nim prąd, wokół powstaje pole magnetyczne. Gdy prąd wyłączysz, pole od razu znika.
   - id: elektrony
     name: Elektrony
-    text: 'Ujemne ładunki, które poruszają się w metalu. Suną w stronę **przeciwną** do umownego kierunku prądu. W modelu są ogromne i szybkie — prawdziwych nie widać i suną bardzo powoli.'
+    text: 'Ujemne ładunki, które poruszają się w metalu. Suną w stronę **przeciwną** do umownego kierunku prądu. W modelu są ogromne i szybkie – prawdziwych nie widać i suną bardzo powoli.'
   - id: kompasy
     name: Kompasy
     text: 'Igła kompasu to mały magnes. Ustawia się wzdłuż pola magnetycznego w miejscu, w którym stoi. Fioletowy koniec to biegun północny igły.'
@@ -177,10 +177,10 @@ parts:
 ```callout
 kind: zapamietaj
 title: Odkrycie Oersteda
-text: 'Ładunek, który **stoi**, wytwarza tylko pole elektryczne. Ładunek, który **się porusza**, wytwarza dodatkowo **pole magnetyczne**. Prąd w przewodzie to właśnie ładunki w ruchu — dlatego wokół przewodu z prądem jest pole magnetyczne.'
+text: 'Ładunek, który **stoi**, wytwarza tylko pole elektryczne. Ładunek, który **się porusza**, wytwarza dodatkowo **pole magnetyczne**. Prąd w przewodzie to właśnie ładunki w ruchu – dlatego wokół przewodu z prądem jest pole magnetyczne.'
 ```
 
-O tym, czym dokładnie jest prąd i jak płynie, dowiesz się w klasie VIII. Na razie wystarczy jedno zdanie: **prąd elektryczny to uporządkowany ruch ładunków**, w metalowym przewodzie — elektronów.
+O tym, czym dokładnie jest prąd i jak płynie, dowiesz się w klasie VIII. Na razie wystarczy zapamiętać jedną rzecz: **prąd elektryczny to uporządkowany ruch ładunków elektrycznych** (w metalowym przewodzie poruszają się elektrony).
 
 ## A skąd pole w zwykłym magnesie?
 
@@ -190,20 +190,20 @@ W magnesie sztabkowym nie ma baterii ani przewodów. Są za to atomy, a w nich e
 title: Magnes od środka
 steps:
   - icon: ⚛️
-    text: Każdy elektron zachowuje się jak **maleńki magnes**. Do tego elektrony krążą w atomach — a ładunek w ruchu wytwarza pole magnetyczne.
+    text: Każdy elektron zachowuje się jak **maleńki magnes** – i jest w ciągłym ruchu wewnątrz atomu.
   - icon: 🔀
-    text: W większości materiałów te maleńkie magnesiki są ustawione bezładnie, każdy w inną stronę. Ich pola się znoszą.
+    text: W większości materiałów (jak drewno, plastik czy miedź) te maleńkie magnesiki są ustawione bezładnie, każdy w inną stronę – więc ich pola wzajemnie się znoszą.
   - icon: ➡️
-    text: W żelazie i kilku innych metalach sąsiednie magnesiki ustawiają się **zgodnie**. Ich pola się dodają — i mamy magnes.
+    text: W żelazie i kilku innych metalach sąsiednie magnesiki potrafią ustawić się **w jedną stronę**. Ich słabiutkie pola dodają się wtedy w jedno silne pole – i mamy magnes.
   - title: Wniosek
-    text: 'Także w zwykłym magnesie źródłem pola magnetycznego są **elektrony**. Nie ma osobnych „magnetycznych cząstek”.'
+    text: 'Także w zwykłym magnesie źródłem pola magnetycznego są **elektrony**. Nie istnieją osobne „magnetyczne cząstki”.'
 done: Ciekawe!
 ```
 
 ```callout
 kind: ciekawostka
 title: Magnes na zawołanie
-text: 'Jeśli przewód zwiniemy w zwój i puścimy przez niego prąd, pola wszystkich zwojów się dodadzą. Powstaje **elektromagnes** — magnes, który można włączać i wyłączać. Elektromagnesy pracują w dzwonkach, głośnikach, silnikach elektrycznych i w dźwigach, które przenoszą złom.'
+text: 'Jeśli przewód zwiniemy w zwój i puścimy przez niego prąd, pola wszystkich zwojów się dodadzą. Powstaje **elektromagnes** – magnes, który można włączać i wyłączać. Elektromagnesy pracują w dzwonkach, głośnikach, silnikach elektrycznych i w dźwigach, które przenoszą złom.'
 ```
 
 ## Doświadczenie do domu: igła na wodzie
@@ -219,7 +219,7 @@ Potrzebujesz: igły do szycia, magnesu (na przykład z lodówki), miseczki z wod
 title: Co zbudowaliśmy?
 prompt: Igła po każdym obróceniu wraca do tego samego kierunku. Dlaczego? I w którą stronę pokazuje?
 hint: Co się stało z maleńkimi magnesikami w stali igły, gdy pocierano ją magnesem?
-answer: 'Pocieranie ustawiło magnesiki w stali igły zgodnie — igła sama stała się magnesem. Pływa swobodnie, więc ustawia się wzdłuż pola magnetycznego Ziemi, w kierunku północ–południe. To prawdziwy **kompas**. Gdy zbliżasz magnes, jego pole jest dużo silniejsze niż pole Ziemi i igła obraca się w jego stronę.'
+answer: 'Pocieranie magnesem zawsze w jedną stronę uporządkowało maleńkie magnesiki w stali igły – ustawiły się zgodnie i sama igła stała się magnesem. Pływa swobodnie, więc ustawia się wzdłuż pola magnetycznego Ziemi, w kierunku północ–południe. To prawdziwy **kompas**. Gdy zbliżasz magnes, jego pole jest dużo silniejsze niż pole Ziemi i igła obraca się w jego stronę.'
 ```
 
 ## Sprawdź się
@@ -256,7 +256,7 @@ questions:
       - text: wszystkie wskazują na przewód
         feedback: Pole magnetyczne nie biegnie do przewodu, tylko go owija.
       - text: wszystkie wzdłuż przewodu
-  - question: Co jest źródłem pola magnetycznego — zarówno przewodu z prądem, jak i magnesu?
+  - question: Co jest źródłem pola magnetycznego – zarówno przewodu z prądem, jak i magnesu?
     options:
       - text: ładunki elektryczne w ruchu (i elektrony, które same są maleńkimi magnesami)
         correct: true
@@ -271,4 +271,4 @@ questions:
 - Magnes ma zawsze **dwa bieguny**: N i S. Nie da się ich rozdzielić.
 - **Ładunki w ruchu wytwarzają pole magnetyczne.** Wokół przewodu z prądem linie pola są okręgami.
 - Im silniejszy prąd i im bliżej przewodu, tym silniejsze pole. Zmiana kierunku prądu odwraca kierunek pola.
-- W zwykłym magnesie polem „zarządzają” elektrony w atomach. Elektryczność i magnetyzm mają wspólne źródło: **ładunek elektryczny**.
+- Także w zwykłym magnesie pole magnetyczne wytwarzają elektrony w atomach. Elektryczność i magnetyzm mają więc wspólne źródło: **ładunek elektryczny**.

@@ -5,7 +5,7 @@ import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 
 const NAV = [
-  // spis treści i lekcje należą do „Nauki” — zakładka świeci się, żeby było wiadomo, gdzie jesteś
+  // spis treści i lekcje należą do „Nauki” – zakładka świeci się, żeby było wiadomo, gdzie jesteś
   { to: "/nauka", label: "Nauka", short: "Nauka", also: ["/podrecznik/", "/lekcja/"] },
   { to: "/mapa", label: "Mapa", short: "Mapa", also: [] as string[] },
   { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", also: ["/podstawa/"] },

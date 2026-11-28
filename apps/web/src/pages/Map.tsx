@@ -11,7 +11,7 @@ import "./Map.css";
 const STATUS_TEXT: Record<MapCell["status"], string> = {
   lekcje: "ma lekcje",
   rozklad: "rozkład materiału gotowy, lekcje w przygotowaniu",
-  szkic: "spis tematów wygenerowany z podstawy — lekcji jeszcze nie ma",
+  szkic: "spis tematów wygenerowany z podstawy – lekcji jeszcze nie ma",
   "brak-danych": "wymagania podstawy w przygotowaniu",
 };
 
@@ -75,7 +75,7 @@ function Legend() {
       </li>
       <li>
         <span className="pm-cell is-szkic pm-sample" aria-hidden="true" />
-        szkic z podstawy — można zajrzeć do spisu tematów
+        szkic z podstawy – można zajrzeć do spisu tematów
       </li>
       <li>
         <span className="pm-cell is-brak-danych pm-sample" aria-hidden="true" />
@@ -93,12 +93,12 @@ function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyConten
     return (
       <p className="empty">
         W tej podstawie i tej szkole nie ma jeszcze żadnych lekcji. Wszystkie przedmioty mają na razie tylko szkic spisu
-        tematów wygenerowany z podstawy — wyłącz filtr, żeby je zobaczyć.
+        tematów wygenerowany z podstawy – wyłącz filtr, żeby je zobaczyć.
       </p>
     );
   return (
     <div className="pm-scroll">
-      <div className="pm-grid" style={{ "--cols": school.grades.length } as CSSProperties} role="table" aria-label={`Przedmioty i klasy — ${school.name}`}>
+      <div className="pm-grid" style={{ "--cols": school.grades.length } as CSSProperties} role="table" aria-label={`Przedmioty i klasy – ${school.name}`}>
         <div className="pm-row pm-head" role="row">
           <span className="pm-name" role="columnheader">
             przedmiot
@@ -138,7 +138,7 @@ function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyConten
   );
 }
 
-/** Podręczniki, które mają już lekcje — najkrótsza droga do tego, co w projekcie naprawdę jest. */
+/** Podręczniki, które mają już lekcje – najkrótsza droga do tego, co w projekcie naprawdę jest. */
 function Ready({ versions, subjects }: { versions: MapVersion[]; subjects: Map<string, Subject> }) {
   const items = versions.flatMap((v) =>
     v.schools.flatMap((s) =>
@@ -201,7 +201,7 @@ export function MapPage() {
   const subjects = useMemo(() => new Map((catalog?.subjects ?? []).map((s) => [s.id, s])), [catalog]);
 
   const versions = data?.versions ?? [];
-  // domyślnie: podstawa, w której jest najwięcej treści (a gdy nigdzie nic — obowiązująca)
+  // domyślnie: podstawa, w której jest najwięcej treści (a gdy nigdzie nic – obowiązująca)
   const defaultVersion = useMemo(() => {
     const best = [...versions].sort((a, b) => b.totals.withLessons - a.totals.withLessons)[0];
     if (best && best.totals.withLessons > 0) return best.versionId;
@@ -305,7 +305,7 @@ export function MapPage() {
                 <span className="dim pmap-version-count">
                   {version.totals.withLessons > 0
                     ? `${version.totals.withLessons} z ${version.totals.cells} pól ma lekcje`
-                    : `${version.totals.cells} pól — na razie same szkice z podstawy`}
+                    : `${version.totals.cells} pól – na razie same szkice z podstawy`}
                 </span>
               </div>
             )}

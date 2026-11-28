@@ -2,7 +2,7 @@ import type { ReactNode, SVGProps } from "react";
 import { partLook, useScene } from "./context";
 
 /**
- * Sceny 2D (SVG) — ten sam widżet `scene`, te same `parts` i `steps` w YAML-u, tylko rysunek wektorowy
+ * Sceny 2D (SVG) – ten sam widżet `scene`, te same `parts` i `steps` w YAML-u, tylko rysunek wektorowy
  * zamiast three.js. Dobre do schematów, wykresów, geometrii płaskiej.
  */
 

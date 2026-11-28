@@ -78,7 +78,7 @@ export function HomePage() {
             </span>
           </h1>
           <p className="hero-lead">
-            Polskie podręczniki szkolne na nowo — z <strong>modelami 3D, doświadczeniami i zadaniami</strong>, które od razu
+            Polskie podręczniki szkolne na nowo – z <strong>modelami 3D, doświadczeniami i zadaniami</strong>, które od razu
             odpowiadają. Wybierz klasę i przedmiot, a dostaniesz przejrzysty spis treści i żywe lekcje zgodne z podstawą programową.
           </p>
           <div className="row wrap" style={{ gap: 12 }}>
@@ -173,7 +173,7 @@ export function HomePage() {
             Od paragrafu do <span className="gradient-text">przygody</span>
           </h2>
           <p className="muted" style={{ maxWidth: 420 }}>
-            Każdy temat wyrasta z konkretnego wymagania podstawy programowej — ale w środku czekają proste wyjaśnienia, modele
+            Każdy temat wyrasta z konkretnego wymagania podstawy programowej – ale w środku czekają proste wyjaśnienia, modele
             i zadania zamiast szkolnego żargonu.
           </p>
         </div>
@@ -182,7 +182,7 @@ export function HomePage() {
             n="01"
             accent="var(--lime)"
             title="Podstawa programowa"
-            text="Rozporządzenia MEN 2024–2027 rozpisane na czytelne cele i wymagania szczegółowe — zawsze wiadomo, czego dotyczy dana lekcja."
+            text="Rozporządzenia MEN 2024–2027 rozpisane na czytelne cele i wymagania szczegółowe – zawsze wiadomo, czego dotyczy dana lekcja."
           />
           <StepCard
             n="02"

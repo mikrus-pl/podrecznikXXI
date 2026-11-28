@@ -1,21 +1,31 @@
-# Fizyka — pp2026-sp-8-fizyka
+# Fizyka – pp2026-sp-8-fizyka
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
-## [0.1.0] — 2026-11-28
+## [0.1.1] – 2026-11-28
+
+### Zmieniono
+
+- Redakcja językowa i dydaktyczna 3 lekcji rozdziału „Prąd elektryczny”:
+  - wyjaśniono różnicę między 50 pełnymi cyklami na sekundę a 100 zmianami zwrotu przy prądzie zmiennym oraz dlaczego sygnał w przewodzie w izolacji biegnie ok. 200 000 km/s (a nie 300 000 km/s jak w próżni),
+  - dopisano krok domykający obieg energii (wnikanie energii pola w żarnik) oraz rozszerzono wielką tabelę podsumowującą do czterech stanów ładunku (spoczynek → prąd stały → prąd zmienny 50 Hz w sieci → drgania w antenie/atomach wysyłające falę),
+  - usunięto drobne rozbieżności między tekstem a scenami 3D („iskierki” vs limonkowe strzałki energii, proporcja prędkości w modelu Drudego, dokładniejsze etykiety odczytów „pole (sygnał)” i „energia w polu”),
+  - uproszczono opis podręcznika w spisie treści (usunięto redakcyjną wzmiankę o „szkielecie z podstawy programowej”).
+
+## [0.1.0] – 2026-11-28
 
 ### Dodano
 
-- Szkielet spisu treści wygenerowany z podstawy programowej (działy 3, 4, 5 i doświadczenia edukacyjne) —
+- Szkielet spisu treści wygenerowany z podstawy programowej (działy 3, 4, 5 i doświadczenia edukacyjne) –
   **do przeredagowania** przez zespół przedmiotowy: tytuły tematów w rozdziałach innych niż „Prąd elektryczny”
   to na razie treść wymagań.
 - **Trzy pierwsze lekcje rozdziału „Prąd elektryczny”** (status `szkic`), kontynuacja rozdziału „Pole, fala, foton”
   z klasy VII:
-  1. *Co płynie w przewodzie? Metal od środka* (4.1) — jony, elektrony swobodne, pole w przewodzie; trzy prędkości:
+  1. *Co płynie w przewodzie? Metal od środka* (4.1) – jony, elektrony swobodne, pole w przewodzie; trzy prędkości:
      ruch chaotyczny, dryf, sygnał,
-  2. *Obwód: elektrony krążą, a energia?* (4.1, 4.2, 3.9) — elektrony się nie zużywają; energię niesie pole
+  2. *Obwód: elektrony krążą, a energia?* (4.1, 4.2, 3.9) – elektrony się nie zużywają; energię niesie pole
      wokół przewodów; skutki przepływu prądu,
-  3. *Prąd zmienny i antena: z przewodu w przestrzeń* (4.1, 2.p1.3) — elektrony drgają w miejscu, drgające ładunki
+  3. *Prąd zmienny i antena: z przewodu w przestrzeń* (4.1, 2.p1.3) – elektrony drgają w miejscu, drgające ładunki
      wysyłają falę; wspólne podsumowanie tematów światła i prądu.
 - **2 sceny three.js**: `fizyka/przewodnik-od-srodka` (sieć jonów, elektrony w modelu Drudego, dryf, prąd zmienny)
   i `fizyka/obwod-energia` (elektrony w pętli, pole między przewodami i wokół nich, przepływ energii zgodny
@@ -24,16 +34,16 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ### Wątpliwości merytoryczne (do recenzji nauczyciela)
 
 - **Przepływ energii przez pole wokół przewodów** (wektor Poyntinga, jakościowo) wykracza poza wymaganie 4.1.
-  Wprowadzony świadomie — odpowiada na pytanie, co zużywa żarówka i którędy to dociera. Do decyzji, czy zostawić
+  Wprowadzony świadomie – odpowiada na pytanie, co zużywa żarówka i którędy to dociera. Do decyzji, czy zostawić
   w lekcji podstawowej, czy przenieść do materiału dla dociekliwych.
 - **Liczby**: dryf ok. 0,07 mm/s (przewód miedziany 1 mm², prąd 1 A), prędkość chaotyczna elektronów ponad 1000 km/s
   (prędkość Fermiego w miedzi ok. 1600 km/s), sygnał ok. 200 000 km/s, przesunięcie elektronów przy 50 Hz poniżej
-  0,001 mm, długość fali 50 Hz — 6000 km.
+  0,001 mm, długość fali 50 Hz – 6000 km.
 - **Scena `przewodnik-od-srodka`**: elektrony jako kulki odbijające się od jonów; dryf tylko 9 razy wolniejszy
   od ruchu chaotycznego (naprawdę ok. 10¹⁰ razy); w prądzie zmiennym okres 4 s.
 - **Scena `obwod-energia`**: pola rysowane tylko przy zamkniętym obwodzie; iskierki energii to rysunek kierunku
   przepływu; elektrony 40 razy wolniejsze od iskierek.
-- **Porównania** (wąż z wodą, łańcuch rowerowy, kolejka, przewody jak szyny) — każde opisane razem z miejscem,
+- **Porównania** (wąż z wodą, łańcuch rowerowy, kolejka, przewody jak szyny) – każde opisane razem z miejscem,
   w którym zawodzi.
 
 ### Do zrobienia

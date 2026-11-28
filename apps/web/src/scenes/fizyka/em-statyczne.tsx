@@ -1,8 +1,8 @@
 /**
- * Klocki scen o polach statycznych (`pole-ladunku`, `pole-magnesu`) — plik pomocniczy, nie scena.
- *   SegmentField — setki cienkich odcinków jednym wywołaniem (linie pola, opiłki żelaza),
- *   traceLine    — śledzenie linii pola na płaszczyźnie stołu,
- *   TableFloor   — stół z kratką o znanym boku (odległości liczymy w kratkach).
+ * Klocki scen o polach statycznych (`pole-ladunku`, `pole-magnesu`) – plik pomocniczy, nie scena.
+ *   SegmentField – setki cienkich odcinków jednym wywołaniem (linie pola, opiłki żelaza),
+ *   traceLine    – śledzenie linii pola na płaszczyźnie stołu,
+ *   TableFloor   – stół z kratką o znanym boku (odległości liczymy w kratkach).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { useFrame } from "@react-three/fiber";
@@ -106,7 +106,7 @@ export function SegmentField({
 /** Pole na płaszczyźnie stołu: wpisuje składowe (x, z) do `out[0]`, `out[1]`. */
 export type Field2 = (x: number, z: number, out: number[]) => void;
 
-/** Wynik ostatniego wywołania `traceLine` (jeden wspólny obiekt — bez alokacji w pętli animacji). */
+/** Wynik ostatniego wywołania `traceLine` (jeden wspólny obiekt – bez alokacji w pętli animacji). */
 export const TRACE = { n: 0, end: 0 };
 
 const f2 = [0, 0];
@@ -231,7 +231,7 @@ export function TableFloor({
   );
 }
 
-/** Wywołuje `step(dt)` co klatkę. Wstaw jako PIERWSZE dziecko modelu — wtedy symulacja liczy się przed rysowaniem pól. */
+/** Wywołuje `step(dt)` co klatkę. Wstaw jako PIERWSZE dziecko modelu – wtedy symulacja liczy się przed rysowaniem pól. */
 export function Driver({ step }: { step(dt: number): void }) {
   useFrame((_, dt) => step(Math.min(dt, 0.05)));
   return null;
@@ -239,7 +239,7 @@ export function Driver({ step }: { step(dt: number): void }) {
 
 /**
  * Mała etykieta HTML przypięta do środka grupy, w której stoi (np. liczby przy przeciąganym elemencie).
- * `ref` wskazuje ramkę — scena może ją przesuwać stylem `transform` (np. pod albo nad element).
+ * `ref` wskazuje ramkę – scena może ją przesuwać stylem `transform` (np. pod albo nad element).
  * Powstaje dwie klatki po zamontowaniu (to samo obejście co w `Readout` z lab.tsx).
  */
 export function Tag({ children, color, ref }: { children: ReactNode; color: string; ref?: Ref<HTMLDivElement> }) {

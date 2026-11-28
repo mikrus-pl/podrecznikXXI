@@ -57,7 +57,7 @@ function Question({
         </span>
       )}
       <div className="quiz-question">
-        <MiniMarkdown text={q.question} />
+        <MiniMarkdown text={q.question} glossary={false} />
       </div>
       {multiple && <p className="dim" style={{ fontSize: 13 }}>Zaznacz wszystkie poprawne odpowiedzi.</p>}
       <div className="quiz-options">
@@ -68,11 +68,11 @@ function Question({
             <button key={i} type="button" className={`quiz-option ${state}`} onClick={() => pick(i)} aria-pressed={sel}>
               <span className="quiz-letter">{String.fromCharCode(65 + i)}</span>
               <span className="grow">
-                <MiniMarkdown text={o.text} inline />
+                <MiniMarkdown text={o.text} inline glossary={false} />
               </span>
               {checked && sel && o.feedback && (
                 <span className="quiz-feedback">
-                  <MiniMarkdown text={o.feedback} inline />
+                  <MiniMarkdown text={o.feedback} inline glossary={false} />
                 </span>
               )}
             </button>

@@ -12,7 +12,7 @@
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
   color: var(--text);
   transition: transform 0.35s var(--ease-spring), border-color 0.25s, background 0.3s;
-  /* bez overflow: hidden — kafelek z długą nazwą przedmiotu rośnie, zamiast ją ucinać */
+  /* bez overflow: hidden – kafelek z długą nazwą przedmiotu rośnie, zamiast ją ucinać */
 }
 button.element:hover {
   transform: translateY(-3px);
@@ -59,7 +59,7 @@ button.element:hover {
   font-weight: 800;
   font-size: clamp(26px, 3.2vw, 44px);
   letter-spacing: -0.04em;
-  /* kolor przedmiotu lekko przygaszony bielą — 50 kafelków obok siebie nie może krzyczeć */
+  /* kolor przedmiotu lekko przygaszony bielą – 50 kafelków obok siebie nie może krzyczeć */
   color: color-mix(in oklab, var(--el) 64%, #cfcde0);
   line-height: 1;
 }

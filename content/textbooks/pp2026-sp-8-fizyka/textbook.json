@@ -7,14 +7,14 @@
   "level": null,
   "variant": null,
   "title": "Fizyka",
-  "subtitle": "Klasa VIII szkoły podstawowej — podstawa programowa 2026",
-  "version": "0.1.0",
+  "subtitle": "Klasa VIII szkoły podstawowej – podstawa programowa 2026",
+  "version": "0.1.1",
   "status": "w-budowie",
   "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Podręcznik w budowie. Gotowy jest początek rozdziału o prądzie: co naprawdę płynie w przewodzie, którędy wędruje energia i jak z prądu zmiennego powstaje fala elektromagnetyczna — ze scenami 3D. Pozostałe rozdziały to na razie szkielet wygenerowany z podstawy programowej.",
+  "description": "Początek rozdziału o prądzie elektrycznym ze scenami 3D: co naprawdę dzieje się w przewodzie, którędy płynie energia z baterii do żarówki i jak z prądu zmiennego powstaje fala elektromagnetyczna. Kolejne rozdziały (siły i energia, pomiary w obwodach, Kosmos) są w przygotowaniu.",
   "chapters": [
     {
       "id": "r-3-sily-ruch-i-energia",

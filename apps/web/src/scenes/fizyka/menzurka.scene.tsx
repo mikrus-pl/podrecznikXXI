@@ -1,14 +1,14 @@
 /**
- * Menzurka (cylinder miarowy) albo kuchenny dzbanek z miarką — scena do lekcji o odczytywaniu przyrządów.
+ * Menzurka (cylinder miarowy) albo kuchenny dzbanek z miarką – scena do lekcji o odczytywaniu przyrządów.
  * Pokazuje zakres, działkę elementarną, menisk, pomiar objętości kamienia (zanurzenie) i błąd paralaksy.
  * Elementy (id → YAML `parts`): skala, zakres, dzialka, menisk, kamien, oko.
  * Wartości z `params`/`controls`/`state`:
- *   naczynie — cylinder (zakres 100 ml, działka 2 ml) | dzbanek (zakres 500 ml, działka 50 ml)
- *   woda     — objętość wody w ml (bez kamienia)
- *   kamien   — true: kamień leży w wodzie (objętość kamienia: 6 ml)
- *   oko      — wysokość oka względem menisku: −1 (niżej) … 0 (na wysokości) … 1 (wyżej)
- *   dzialka  — podświetl jedną działkę elementarną
- *   odczyt   — pokaż odczyt (wyłącz, gdy uczeń ma odczytać sam), domyślnie true
+ *   naczynie – cylinder (zakres 100 ml, działka 2 ml) | dzbanek (zakres 500 ml, działka 50 ml)
+ *   woda     – objętość wody w ml (bez kamienia)
+ *   kamien   – true: kamień leży w wodzie (objętość kamienia: 6 ml)
+ *   oko      – wysokość oka względem menisku: −1 (niżej) … 0 (na wysokości) … 1 (wyżej)
+ *   dzialka  – podświetl jedną działkę elementarną
+ *   odczyt   – pokaż odczyt (wyłącz, gdy uczeń ma odczytać sam), domyślnie true
  *
  * Paralaksa: podziałka jest na zewnętrznej ściance, a dno menisku na osi naczynia. Kreska, która „zgadza się”
  * z meniskiem, leży na prostej oko → dno menisku. Model przesadza z odległościami, żeby błąd był dobrze widoczny.
@@ -48,7 +48,7 @@ const EYE_D = 1.45; // odległość oka od osi naczynia (poziomo)
 const EYE_ANGLE = 0.85; // oko patrzy z prawej strony z przodu (rad, wokół osi Y)
 const MENISCUS = 0.07;
 
-/** Podziałka na zewnętrznej ściance (fragment walca) — rysunek na płótnie. */
+/** Podziałka na zewnętrznej ściance (fragment walca) – rysunek na płótnie. */
 function useScaleTexture(v: Vessel, highlight: number | null) {
   return useCanvasTexture(
     1024,
@@ -273,7 +273,7 @@ function Model() {
         <mesh ref={waterMesh} geometry={initialGeo}>
           <PartMaterial color="#38c8ff" opacity={0.5} baseGlow={0.15} roughness={0.1} side={DoubleSide} />
         </mesh>
-        {/* dno menisku — tu odczytujemy wynik */}
+        {/* dno menisku – tu odczytujemy wynik */}
         <mesh position={[0, targetLevel, 0]} raycast={noRaycast}>
           <sphereGeometry args={[0.018, 16, 12]} />
           <meshBasicMaterial color={C.sun} />

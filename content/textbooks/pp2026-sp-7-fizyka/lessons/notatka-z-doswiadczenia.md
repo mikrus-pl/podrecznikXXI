@@ -13,9 +13,9 @@ keywords: [notatka z doświadczenia, tabela wyników, wniosek, stygnięcie, dysk
 
 ## Herbata pod spodkiem
 
-Babcia zawsze przykrywa kubek herbaty spodkiem. — Żeby nie wystygła — mówi. Czy to działa? A może to tylko przyzwyczajenie?
+Babcia zawsze przykrywa kubek herbaty spodkiem. – Żeby nie wystygła – mówi. Czy to działa? A może to tylko przyzwyczajenie?
 
-To dobre pytanie badawcze. Dziś przeprowadzimy całe badanie — od pytania do wniosku — i nauczymy się je **zapisywać**. Dobra notatka pozwala innym powtórzyć Twoje doświadczenie i sprawdzić, czy dojdą do tego samego.
+To dobre pytanie badawcze. Dziś przeprowadzimy całe badanie – od pytania do wniosku – i nauczymy się je **zapisywać**. Dobra notatka pozwala innym powtórzyć Twoje doświadczenie i sprawdzić, czy dojdą do tego samego.
 
 ## Plan notatki
 
@@ -36,7 +36,7 @@ steps:
     text: 'Co robisz krok po kroku. Wypisz: co **zmieniasz** (pokrywka), co **mierzysz** (temperatura co 4 minuty), co zostawiasz **bez zmian** (ilość herbaty, temperatura początkowa, kubki, miejsce).'
   - icon: 📊
     title: 5. Wyniki
-    text: 'Pomiary zapisane w **tabeli** — z jednostkami w nagłówkach.'
+    text: 'Pomiary zapisane w **tabeli** – z jednostkami w nagłówkach.'
   - icon: ✅
     title: 6. Wnioski
     text: 'Odpowiedź na pytanie badawcze. Czy hipoteza się potwierdziła?'
@@ -86,10 +86,10 @@ steps:
 parts:
   - id: kubek-a
     name: Kubek A (wzorzec)
-    text: 250 ml herbaty, bez pokrywki. Jego warunków nie zmieniamy — porównujemy z nim kubek B.
+    text: 250 ml herbaty, bez pokrywki. Jego warunków nie zmieniamy – porównujemy z nim kubek B.
   - id: kubek-b
     name: Kubek B
-    text: W tym kubku zmieniamy **jedną** rzecz naraz — pokrywkę albo ilość herbaty.
+    text: W tym kubku zmieniamy **jedną** rzecz naraz – pokrywkę albo ilość herbaty.
   - id: termometr
     name: Termometry
     text: Sondy termometrów elektronicznych zanurzone w herbacie. Odczyt co 0,1 °C.
@@ -98,7 +98,7 @@ parts:
     text: Ogranicza parowanie i ucieczkę ciepłego powietrza znad herbaty.
   - id: para
     name: Para nad kubkiem
-    text: Im gorętsza herbata, tym więcej pary. Parowanie zabiera ciepło — dlatego otwarta herbata stygnie szybciej.
+    text: Im gorętsza herbata, tym więcej pary. Parowanie zabiera ciepło – dlatego otwarta herbata stygnie szybciej.
   - id: wykres
     name: Wykres temperatury
     text: Na osi poziomej jest czas (w minutach), na osi pionowej temperatura (w °C). Każdy punkt to jeden pomiar.
@@ -137,7 +137,7 @@ Tabela wyników do tej notatki:
 ```callout
 kind: wskazowka
 title: Dobra tabela
-text: 'W nagłówku każdego wiersza (albo kolumny) zapisz **nazwę wielkości i jednostkę** w nawiasie kwadratowym, np. „czas [min]”. W komórkach są wtedy same liczby. Czas — to, co ustalasz z góry — wpisz w pierwszym wierszu.'
+text: 'W nagłówku każdego wiersza (albo kolumny) zapisz **nazwę wielkości i jednostkę** w nawiasie kwadratowym, np. „czas [min]”. W komórkach są wtedy same liczby. Czas – to, co ustalasz z góry – wpisz w pierwszym wierszu.'
 ```
 
 ## Wniosek to odpowiedź na pytanie
@@ -145,10 +145,10 @@ text: 'W nagłówku każdego wiersza (albo kolumny) zapisz **nazwę wielkości i
 Wniosek nie jest powtórzeniem wyników. To **odpowiedź na pytanie badawcze**, poparta wynikami.
 
 ```reveal
-title: Zadanie — napisz wniosek
-prompt: 'Pytanie badawcze: „Czy w mniejszej ilości herbata stygnie szybciej?”. Wyniki po 20 minutach: 100 ml — 51 °C, 250 ml — 58 °C, 400 ml — 62 °C (wszystkie kubki otwarte, temperatura początkowa 90 °C). Napisz wniosek.'
+title: Zadanie – napisz wniosek
+prompt: 'Pytanie badawcze: „Czy w mniejszej ilości herbata stygnie szybciej?”. Wyniki po 20 minutach: 100 ml – 51 °C, 250 ml – 58 °C, 400 ml – 62 °C (wszystkie kubki otwarte, temperatura początkowa 90 °C). Napisz wniosek.'
 hint: Zacznij od odpowiedzi „tak” albo „nie”, a potem podaj dowód z wyników.
-answer: 'Tak — **im mniej herbaty w kubku, tym szybciej stygnie**. Po 20 minutach 100 ml herbaty ostygło do 51 °C, a 400 ml — tylko do 62 °C. Hipoteza, że mała ilość stygnie szybciej, się potwierdziła. (Te liczby możesz sprawdzić w laboratorium, przesuwając suwak ilości herbaty).'
+answer: 'Tak – **im mniej herbaty w kubku, tym szybciej stygnie**. Po 20 minutach 100 ml herbaty ostygło do 51 °C, a 400 ml – tylko do 62 °C. Hipoteza, że mała ilość stygnie szybciej, się potwierdziła. (Te liczby możesz sprawdzić w laboratorium, przesuwając suwak ilości herbaty).'
 ```
 
 ## Dyskusja: dlaczego wyniki się różnią?
@@ -162,7 +162,7 @@ Ola i Kuba wykonali w domach to samo doświadczenie z pokrywką. Ola dostała r�
 ```callout
 kind: wskazowka
 title: Jak rozmawiać o wynikach?
-text: 'Porównuj **wyniki**, a nie osoby. Pytaj: „Jak wyglądał Twój pomiar?”, „Co było u Ciebie inne?”. Jeśli wyniki się różnią, ale oba potwierdzają tę samą regułę — to dobra wiadomość: reguła jest mocna.'
+text: 'Porównuj **wyniki**, a nie osoby. Pytaj: „Jak wyglądał Twój pomiar?”, „Co było u Ciebie inne?”. Jeśli wyniki się różnią, ale oba potwierdzają tę samą regułę – to dobra wiadomość: reguła jest mocna.'
 ```
 
 ## Doświadczenie do domu: Twoja notatka
@@ -214,7 +214,7 @@ questions:
         feedback: To jest właśnie to, co zmieniamy.
   - question: Co jest wnioskiem z badania?
     options:
-      - text: Przykryta herbata stygnie wolniej — po 20 minutach była o 12 °C cieplejsza.
+      - text: Przykryta herbata stygnie wolniej – po 20 minutach była o 12 °C cieplejsza.
         correct: true
       - text: Po 20 minutach herbata miała 58 °C i 70 °C.
         feedback: To są wyniki. Wniosek odpowiada na pytanie badawcze.
