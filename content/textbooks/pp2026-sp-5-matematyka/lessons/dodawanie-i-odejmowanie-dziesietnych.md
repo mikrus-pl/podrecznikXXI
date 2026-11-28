@@ -27,6 +27,77 @@ Gdy dodajemy lub odejmujemy liczby, wolno nam łączyć tylko **takie same rzęd
 
 Gdyby ktoś wyrównał liczby $4,35$ i $3,875$ do prawej krawędzi, dodałby $5$ setnych ($50\text{ g}$) do $5$ tysięcznych ($5\text{ g}$) i wyszłaby kompletna bzdura. Ustawienie **przecinka pod przecinkiem** automatycznie pilnuje, by każda cyfra trafiła do swojej kolumny!
 
+```scene
+model: matematyka/pas-rzedow
+title: 'Słupek w tabeli rzędów: 4,35 + 3,875'
+caption: Kolumny rzędów stoją w miejscu. Przesuwaj suwak „Policzone kolumny” i licz od prawej – niebieskie zera są dopisane, fioletowe cyfry to przeniesienia i pożyczki.
+height: 440
+params: { tryb: slupek, a: 4.35, b: 3.875, dzialanie: '+', krok: 0, zera: false, uklad: przecinek }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: '+'
+    options: [{ value: '+', label: dodawanie }, { value: '-', label: odejmowanie }]
+  - id: uklad
+    label: Ustawienie
+    type: choice
+    value: przecinek
+    options: [{ value: przecinek, label: przecinek pod przecinkiem }, { value: prawo, label: do prawej (błąd) }]
+  - { id: zera, label: Dopisz zera, type: toggle, value: false }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Pułapka – do prawej
+    text: 'Liczby wyrównane do prawej krawędzi: cyfra $5$ z $3{,}875$ (tysięczne) stoi pod $5$ z $4{,}35$ (setne). Różne rzędy w jednej kolumnie – taki rachunek nie ma sensu.'
+    focus: druga
+    state: { a: 4.35, b: 3.875, dzialanie: '+', uklad: prawo, krok: 0, zera: false }
+  - title: Przecinek pod przecinkiem
+    text: 'Teraz przecinki stoją jeden pod drugim, więc jedności są pod jednościami, a tysięczne pod tysięcznymi.'
+    focus: przecinek
+    state: { uklad: przecinek, krok: 0, zera: false }
+  - title: Dopisane zero
+    text: 'W $4{,}35$ brakuje cyfry tysięcznych. Dopisujemy $0$: $4{,}35 = 4{,}350$ – to ta sama liczba.'
+    state: { uklad: przecinek, zera: true, krok: 0 }
+  - title: Najpierw tysięczne
+    text: 'Zaczynamy od prawej kolumny: $0 + 5 = 5$ tysięcznych.'
+    focus: kolumna
+    state: { uklad: przecinek, zera: true, krok: 1 }
+  - title: Setne i dziesiąte
+    text: 'Setne: $5 + 7 = 12$ – piszemy $2$, a $1$ przechodzi do dziesiątych. Dziesiąte: $1 + 3 + 8 = 12$ – znów $2$ i $1$ dalej.'
+    focus: przeniesienie
+    state: { uklad: przecinek, zera: true, krok: 3 }
+  - title: Jedności – wynik
+    text: 'Jedności: $1 + 4 + 3 = 8$. Przecinek wyniku stoi pod przecinkami: plecaki ważą razem $8{,}225\text{ kg}$.'
+    focus: wynik
+    state: { uklad: przecinek, zera: true, krok: 4 }
+  - title: Odejmowanie z pożyczaniem
+    text: 'Ten sam słupek dla $4{,}35 - 3{,}875$. Fioletowe cyfry nad liczbą pokazują, co zostało po pożyczeniu: wynik $0{,}475\text{ kg}$.'
+    focus: przeniesienie
+    state: { a: 4.35, b: 3.875, dzialanie: '-', uklad: przecinek, krok: 4 }
+  - title: 6 − 2,345 – pożyczka przez trzy zera
+    text: 'Z $6$ jedności bierzemy jedną całość: zostaje $5$, a dopisane zera zamieniają się w $9$, $9$ i $10$. Przesuń suwak i odejmuj kolumna po kolumnie.'
+    state: { a: 6, b: 2.345, dzialanie: '-', uklad: przecinek, krok: 1 }
+parts:
+  - id: kolumny
+    name: Kolumny rzędów
+    text: 'Nad każdą kolumną jej wartość. Kolumna na lewo jest zawsze 10 razy większa od sąsiadki z prawej.'
+  - id: przecinek
+    name: Przecinek
+    text: Stoi w jednej kolumnie we wszystkich wierszach – dzięki temu każda cyfra trafia do swojego rzędu.
+  - id: liczba
+    name: Pierwsza liczba
+    text: Górna liczba słupka. Niebieskie zera są dopisane – nie zmieniają jej wartości.
+  - id: druga
+    name: Druga liczba
+    text: Dolna liczba słupka, ustawiona przecinkiem pod przecinkiem.
+  - id: przeniesienie
+    name: Przeniesienia i pożyczki
+    text: 'W dodawaniu: dziesiątka przechodzi do kolumny na lewo. W odejmowaniu: cyfra po pożyczeniu (np. $10$ zamiast $0$).'
+  - id: wynik
+    name: Wynik
+    text: Liczymy od prawej, kolumna po kolumnie. Przecinek wyniku stoi pod przecinkami.
+```
+
 ```steps
 title: 'Dodawanie z częściami tysięcznymi: 4,35 + 3,875'
 steps:

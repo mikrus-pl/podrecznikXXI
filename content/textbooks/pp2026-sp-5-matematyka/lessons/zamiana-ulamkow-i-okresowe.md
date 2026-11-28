@@ -48,6 +48,60 @@ $$\frac{3}{8} = 3 : 8 = 3,000 : 8 = 0,375$$
 
 Spróbujmy teraz podzielić licznik przez mianownik w ułamku $\frac{1}{3}$ oraz w ułamku $\frac{5}{6}$:
 
+```scene
+model: matematyka/petla-reszt
+title: Pętla reszt
+caption: Klikaj „dalej” albo przesuwaj suwak kroków. Na kole są wszystkie możliwe reszty z dzielenia przez mianownik – strzałka prowadzi od starej reszty do nowej, a przy niej stoi cyfra wyniku.
+height: 480
+params: { l: 1, m: 4, krok: 0 }
+controls:
+  - { id: l, label: Licznik, type: slider, min: 1, max: 12, step: 1, value: 1 }
+  - { id: m, label: Mianownik, type: slider, min: 2, max: 12, step: 1, value: 4 }
+  - { id: krok, label: Cyfry po przecinku, type: slider, min: 0, max: 12, step: 1, value: 0 }
+steps:
+  - title: 1 przez 4 – reszty na kole
+    text: 'Dzielimy przez $4$, więc reszta może być tylko $0$, $1$, $2$ albo $3$. Na start: $1 : 4 = 0$, reszta $1$.'
+    focus: kolo
+    state: { l: 1, m: 4, krok: 0 }
+  - title: Reszta 0 – koniec
+    text: '$10 : 4 = 2$ reszty $2$, potem $20 : 4 = 5$ reszty $0$. Strzałka wpada do środka – dzielenie się kończy: $\frac{1}{4} = 0{,}25$.'
+    state: { l: 1, m: 4, krok: 2 }
+  - title: 1 przez 3 – reszta wraca
+    text: '$10 : 3 = 3$ reszty $1$ – znowu $1$! Strzałka wraca do tej samej reszty, więc trójka będzie się powtarzać bez końca: $\frac{1}{3} = 0{,}(3)$.'
+    state: { l: 1, m: 3, krok: 1 }
+  - title: 5 przez 6 – pętla nie od razu
+    text: 'Pierwsza reszta to $5$, potem $2$, potem znów $2$. Cyfra $8$ jest przed pętlą (fioletowa), a w pętli kręci się tylko $3$: $\frac{5}{6} = 0{,}8(3)$.'
+    state: { l: 5, m: 6, krok: 2 }
+  - title: 1 przez 7 – długa droga
+    text: 'Reszty: $1 \to 3 \to 2 \to 6 \to \ldots$ Przy siódemce reszt jest aż sześć, więc droga może być długa. Jak na razie: $0{,}142\ldots$'
+    state: { l: 1, m: 7, krok: 3 }
+  - title: Okres z 6 cyfr
+    text: 'Po sześciu krokach wraca reszta $1$ – obeszliśmy całe koło. Okres ma $6$ cyfr: $\frac{1}{7} = 0{,}(142857)$.'
+    state: { l: 1, m: 7, krok: 6 }
+  - title: Twoja kolej
+    text: 'Ustaw $\frac{2}{11}$ i $\frac{7}{12}$. Ile kroków minie, zanim reszta się powtórzy? Sprawdź z ramką o okresie poniżej.'
+    state: { l: 2, m: 11, krok: 0 }
+parts:
+  - id: kolo
+    name: Koło reszt
+    text: 'Wszystkie reszty, jakie mogą wyjść z dzielenia przez mianownik $m$: od $1$ do $m - 1$ na obwodzie i $0$ w środku.'
+  - id: reszta-zero
+    name: Reszta 0
+    text: 'Gdy wyjdzie reszta $0$, dzielenie się kończy – rozwinięcie jest **skończone**.'
+  - id: petla
+    name: Pętla
+    text: 'Gdy reszta się powtórzy, kolejne kroki będą identyczne jak poprzednio. Cyfry w pętli (zielone) to **okres**.'
+  - id: dzielenie
+    name: Dzielenie krok po kroku
+    text: 'Każdy krok: reszta razy $10$ (dopisujemy zero), dzielimy przez mianownik – dostajemy cyfrę i nową resztę.'
+  - id: wynik
+    name: Wynik
+    text: Rozwinięcie dziesiętne. Okres zapisujemy w nawiasie.
+  - id: dalej
+    name: Przycisk „dalej”
+    text: Wykonuje jeden krok dzielenia.
+```
+
 ```steps
 title: 'Dlaczego 1 : 3 oraz 5 : 6 nigdy się nie kończą?'
 steps:

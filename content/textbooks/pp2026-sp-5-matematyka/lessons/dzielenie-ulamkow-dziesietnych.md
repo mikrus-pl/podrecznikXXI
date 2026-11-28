@@ -63,6 +63,77 @@ $$4,5 : 0,5 = 45 : 5 = \mathbf{9}$$
 
 Ale zatrzymaj się na chwilę! **Dlaczego w ogóle wolno tak zrobić?!**
 
+```scene
+model: matematyka/pas-rzedow
+title: Dzielna i dzielnik jadą razem
+caption: Wybierz dzielenie i przesuwaj obie liczby o tyle samo kolumn w lewo. Patrz na wynik pod tabelą – iloraz się nie zmienia.
+height: 440
+params: { tryb: dzielenie, para: '4.5:0.5', przesun: 0 }
+controls:
+  - id: para
+    label: Dzielenie
+    type: choice
+    value: '4.5:0.5'
+    options:
+      - { value: '4.5:0.5', label: '4,5 : 0,5' }
+      - { value: '1.35:0.5', label: '1,35 : 0,5' }
+      - { value: '6:0.25', label: '6 : 0,25' }
+      - { value: '9.6:0.4', label: '9,6 : 0,4' }
+      - { value: '30:1.2', label: '30 : 1,2' }
+  - id: przesun
+    label: Obie liczby
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: bez zmian }
+      - { value: 1, label: '· 10' }
+      - { value: 2, label: '· 100' }
+      - { value: 3, label: '· 1000' }
+steps:
+  - title: 'Lemoniada – 4,5 : 0,5'
+    text: 'Dzielnik $0{,}5$ ma jedną cyfrę po przecinku. Przez taką liczbę trudno dzielić w pamięci.'
+    focus: dzielnik
+    state: { para: '4.5:0.5', przesun: 0 }
+  - title: Obie liczby · 10
+    text: 'Obie liczby jadą o jedną kolumnę w lewo. Teraz mamy $45 : 5 = 9$ – dzielnik jest liczbą naturalną.'
+    focus: iloraz
+    state: { para: '4.5:0.5', przesun: 1 }
+  - title: A gdyby · 100?
+    text: '$450 : 50$ to też $9$. Ile razy powiększymy obie liczby, nie ma znaczenia – iloraz zostaje ten sam. Wystarczy, że dzielnik straci przecinek.'
+    state: { para: '4.5:0.5', przesun: 2 }
+  - title: 'Dzielna z przecinkiem – 1,35 : 0,5'
+    text: 'Patrzymy tylko na dzielnik: $0{,}5$ – jedna cyfra po przecinku. Po przesunięciu $13{,}5 : 5 = 2{,}7$. Przecinek w dzielnej może zostać.'
+    focus: dzielna
+    state: { para: '1.35:0.5', przesun: 1 }
+  - title: '6 : 0,25 – za mało'
+    text: 'Po jednym przesunięciu dzielnik to $2{,}5$ – nadal ma przecinek. Trzeba przesunąć dalej.'
+    focus: dzielnik
+    state: { para: '6:0.25', przesun: 1 }
+  - title: '600 : 25 = 24'
+    text: 'Po dwóch przesunięciach: $600 : 25 = 24$. W puste kolumny dzielnej weszły zera.'
+    focus: zera
+    state: { para: '6:0.25', przesun: 2 }
+  - title: Twoja kolej
+    text: 'Wybierz $9{,}6 : 0{,}4$ i $30 : 1{,}2$. O ile kolumn trzeba przesunąć obie liczby? Jaki wyjdzie iloraz?'
+    state: { para: '9.6:0.4', przesun: 0 }
+parts:
+  - id: dzielna
+    name: Dzielna
+    text: Liczba, którą dzielimy. Przesuwa się razem z dzielnikiem.
+  - id: dzielnik
+    name: Dzielnik
+    text: Liczba, przez którą dzielimy. Przesuwamy obie liczby, aż dzielnik nie będzie miał przecinka.
+  - id: przecinek
+    name: Przecinek
+    text: Stoi w miejscu. Obie liczby przesuwają się o tyle samo kolumn – czyli obie mnożymy przez $10$, $100$ albo $1000$.
+  - id: zera
+    name: Dopisane zera
+    text: 'Gdy dzielnej brakuje cyfr, puste kolumny wypełniamy zerami: $6 = 6{,}00$, więc $6 \cdot 100 = 600$.'
+  - id: iloraz
+    name: Iloraz
+    text: 'Wynik dzielenia. Zostaje ten sam – tak jak wartość ułamka po rozszerzeniu: $\frac{4{,}5}{0{,}5} = \frac{45}{5}$.'
+```
+
 Wyjaśniają to jednocześnie dwie bardzo proste obserwacje:
 1. **Rozszerzanie ułamka!** Kreska ułamkowa oznacza dzielenie, więc zapis $4,5 : 0,5$ to dokładnie to samo co ułamek $\frac{4,5}{0,5}$. Gdy mnożymy licznik i mianownik przez tę samą liczbę ($10$), wartość ułamka ani drgnie:
    $$4,5 : 0,5 = \frac{4,5}{0,5} = \frac{4,5 \cdot 10}{0,5 \cdot 10} = \frac{45}{5} = \mathbf{9}$$

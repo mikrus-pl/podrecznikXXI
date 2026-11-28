@@ -21,6 +21,65 @@ W obu sytuacjach musimy **pomnożyć dwa ułamki dziesiętne**. Zanim poznasz sz
 
 Wiele osób w pierwszej chwili zgaduje, że $0,4 \cdot 0,3$ to $1,2$. Ale zatrzymaj się na sekundę! Przecież $0,4$ to mniej niż połowa jedynki, a $0,3$ to nawet mniej niż jedna trzecia. Czy część mniejsza od połowy, wzięta trzy dziesiąte raza, może dać wynik większy od całej jedynki?!
 
+```scene
+model: matematyka/siatka-dziesietnych
+title: 'Mozaika na kratkach: 0,4 · 0,3'
+caption: Kwadrat 1 m × 1 m pocięty na 100 kratek. Przeciągnij zielony róg albo przesuń suwaki – niebieski bok to pierwszy czynnik, fioletowy – drugi.
+height: 460
+params: { a: 0.4, b: 0.3, etap: 3, amax: 1, bmax: 1 }
+controls:
+  - { id: a, label: Pierwszy czynnik, type: slider, min: 0.1, max: 2, step: 0.1, value: 0.4 }
+  - { id: b, label: Drugi czynnik, type: slider, min: 0.1, max: 2, step: 0.1, value: 0.3 }
+steps:
+  - title: 0,4 to 4 paski z 10
+    text: 'Cały kwadrat to $1\text{ m}^2$. Bok $0{,}4\text{ m}$ zajmuje $4$ z $10$ pasków – to **4 dziesiąte** szerokości.'
+    focus: pierwszy
+    state: { a: 0.4, b: 0.3, etap: 1, amax: 1, bmax: 1 }
+  - title: 0,3 to 3 paski w poprzek
+    text: 'Drugi bok, $0{,}3\text{ m}$, to $3$ z $10$ pasków poziomych. Mozaika to część wspólna obu pasów.'
+    focus: drugi
+    state: { a: 0.4, b: 0.3, etap: 2, amax: 1, bmax: 1 }
+  - title: 12 kratek ze 100
+    text: 'W części wspólnej jest $4 \cdot 3 = 12$ kratek. Jedna kratka to setna kwadratu, więc $0{,}4 \cdot 0{,}3 = 0{,}12$ – dziesiąte razy dziesiąte dają **setne**.'
+    focus: iloczyn
+    state: { a: 0.4, b: 0.3, etap: 3, amax: 1, bmax: 1 }
+  - title: 'Pułapka: 0,4 · 0,5'
+    text: '$4 \cdot 5 = 20$ kratek, czyli $20$ setnych $= 0{,}20 = 0{,}2$. Zero skreślamy dopiero **po** postawieniu przecinka.'
+    focus: odczyt
+    state: { a: 0.4, b: 0.5, etap: 3, amax: 1, bmax: 1 }
+  - title: 0,3² – kwadrat w kwadracie
+    text: '$0{,}3 \cdot 0{,}3$ to kwadracik $3 \times 3$, czyli $9$ kratek: $0{,}3^2 = 0{,}09$, a nie $0{,}9$.'
+    state: { a: 0.3, b: 0.3, etap: 3, amax: 1, bmax: 1 }
+  - title: Czynnik większy od 1
+    text: 'Dla $1{,}2 \cdot 0{,}5$ jeden kwadrat nie wystarcza – obok staje drugi. W prostokącie jest $12 \cdot 5 = 60$ kratek: $1{,}2 \cdot 0{,}5 = 0{,}60 = 0{,}6$.'
+    state: { a: 1.2, b: 0.5, etap: 3, amax: 2, bmax: 1 }
+  - title: 1,2² = 1,44
+    text: '$12 \cdot 12 = 144$ kratki. $100$ kratek to cały kwadrat, więc $1{,}2^2 = 1{,}44$ – więcej niż $1$, bo $1{,}2 > 1$.'
+    state: { a: 1.2, b: 1.2, etap: 3, amax: 2, bmax: 2 }
+parts:
+  - id: kwadrat
+    name: Kwadrat jednostkowy
+    text: 'Kwadrat o boku $1$ podzielony na $10 \times 10$ kratek. Grubsze linie oddzielają całe kwadraty.'
+  - id: kratka
+    name: Jedna kratka
+    text: 'To $\frac{1}{100}$ kwadratu, czyli $0{,}01$. Dziesiąta część boku razy dziesiąta część boku.'
+  - id: pierwszy
+    name: Pierwszy czynnik
+    text: Szerokość prostokąta – tyle pionowych pasków po $0{,}1$.
+  - id: drugi
+    name: Drugi czynnik
+    text: Wysokość prostokąta – tyle poziomych pasków po $0{,}1$.
+  - id: iloczyn
+    name: Iloczyn
+    text: Część wspólna pasów. Liczba kratek to iloczyn liczb bez przecinków, a każda kratka to setna.
+  - id: rog
+    name: Róg prostokąta
+    text: Przeciągnij go, żeby zmienić oba czynniki naraz.
+  - id: odczyt
+    name: Rachunek
+    text: Od pasków do kratek, od kratek do setnych – i wynik z przecinkiem.
+```
+
 Zobacz to na **dwa proste sposoby**:
 
 1. **Przez ułamki zwykłe** (tu wszystko widać natychmiast!):

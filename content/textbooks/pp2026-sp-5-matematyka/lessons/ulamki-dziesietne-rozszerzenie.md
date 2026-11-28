@@ -52,6 +52,62 @@ Bo $\frac{4}{10} = \frac{40}{100} = \frac{400}{1000}$. Natomiast zera stojącego
 
 Na osi liczbowej większa liczba zawsze leży **bardziej na prawo**. Jak jednak znaleźć dokładny adres liczby z częściami tysięcznymi, na przykład **$0,375$**?
 
+```scene
+model: matematyka/lupa-tysiecznych
+title: 'Potrójna lupa – gdzie leży 0,375?'
+caption: Przeciągnij zielony punkt na dowolnej osi albo przesuń suwak. Każda lupa bierze jeden odcinek i dzieli go na 10 równych części.
+height: 470
+params: { t: 375, poziom: 3 }
+controls:
+  - { id: t, label: 'Liczba 0,… (w tysięcznych)', type: slider, min: 0, max: 999, step: 1, value: 375 }
+  - id: poziom
+    label: Osie
+    type: choice
+    value: 3
+    options: [{ value: 1, label: dziesiąte }, { value: 2, label: '+ setne' }, { value: 3, label: '+ tysięczne' }]
+steps:
+  - title: Jedność na 10 części
+    text: 'Odcinek od $0$ do $1$ dzielimy na 10 równych części – każda to **jedna dziesiąta**. Liczba $0{,}375$ leży między $0{,}3$ a $0{,}4$.'
+    focus: os-dziesiatych
+    state: { t: 375, poziom: 1 }
+  - title: Pierwsza lupa – setne
+    text: 'Lupa rozciąga odcinek od $0{,}3$ do $0{,}4$ na całą szerokość i znów dzieli go na 10 części. To **setne**: $0{,}375$ leży między $0{,}37$ a $0{,}38$.'
+    focus: os-setnych
+    state: { t: 375, poziom: 2 }
+  - title: Druga lupa – tysięczne
+    text: 'Odcinek od $0{,}370$ do $0{,}380$ dzielimy jeszcze raz na 10. Każda działka to **jedna tysięczna**, a $0{,}375$ to piąta kreska – dokładnie w połowie.'
+    focus: os-tysiecznych
+    state: { t: 375, poziom: 3 }
+  - title: Miseczka z sezamem – 0,075 kg
+    text: 'Liczba $0{,}075$ ma $0$ dziesiątych – leży w pierwszej działce górnej osi. Dopiero lupy pokazują jej $7$ setnych i $5$ tysięcznych.'
+    state: { t: 75, poziom: 3 }
+  - title: 0,4 = 0,40 = 0,400
+    text: 'Pod osiami czytasz: $4$ dziesiąte, $40$ setnych, $400$ tysięcznych. To wciąż **ten sam punkt** – zera dopisane na końcu niczego nie przesuwają.'
+    state: { t: 400, poziom: 3 }
+  - title: Twoja kolej
+    text: 'Przeciągnij punkt i znajdź $0{,}625$. Najpierw dziesiąte na górnej osi, potem setne, na końcu tysięczne na dolnej.'
+    state: { t: 600, poziom: 3 }
+parts:
+  - id: os-dziesiatych
+    name: Oś z dziesiątymi
+    text: 'Jedność podzielona na 10 równych części. Jedna działka to $0{,}1$.'
+  - id: lupa
+    name: Lupa
+    text: 'Bierze jedną działkę i rozciąga ją na całą szerokość następnej osi. Każde powiększenie dzieli działkę znowu na 10.'
+  - id: os-setnych
+    name: Oś z setnymi
+    text: 'Jedna dziesiąta podzielona na 10 części. Jedna działka to $0{,}01$.'
+  - id: os-tysiecznych
+    name: Oś z tysięcznymi
+    text: 'Jedna setna podzielona na 10 części. Jedna działka to $0{,}001$ – jak milimetr w metrze.'
+  - id: punkt
+    name: Punkt
+    text: 'Ta sama liczba na wszystkich osiach. Możesz go przeciągać na każdej z nich.'
+  - id: odczyt
+    name: Rozkład na rzędy
+    text: 'Liczba rozpisana na dziesiąte, setne i tysięczne, np. $0{,}375$ = 3 dziesiąte + 7 setnych + 5 tysięcznych.'
+```
+
 ```steps
 title: 'Potrójna lupa na osi – szukamy liczby 0,375'
 steps:
@@ -93,6 +149,49 @@ tolerance: 0.005
 ## Porównywanie ułamków – dlaczego 0,4 wygrywa z 0,399?
 
 Kacper porównywał dwie liczby: **$0,4$** i **$0,399$**. Na pierwszy rzut oka $399$ wygląda na dużo większe niż $4$. To jedna z najbardziej zdradliwych pułapek w całej matematyce!
+
+```scene
+model: matematyka/lupa-tysiecznych
+title: 'Która liczba leży dalej na prawo?'
+caption: Zielony punkt to pierwsza liczba, fioletowy znacznik – druga. Przeciągnij zielony punkt albo zmień suwaki i patrz, kiedy zmienia się znak.
+height: 470
+params: { t: 399, b: 400, poziom: 3 }
+controls:
+  - { id: t, label: 'Zielona: 0,… (w tysięcznych)', type: slider, min: 0, max: 999, step: 1, value: 399 }
+  - { id: b, label: 'Fioletowa: 0,… (w tysięcznych)', type: slider, min: 0, max: 999, step: 1, value: 400 }
+steps:
+  - title: 0,399 czy 0,4?
+    text: 'Na górnej osi oba znaczniki prawie się pokrywają. Ale $0{,}399$ leży tuż **przed** kreską $0{,}4$ – w działce od $0{,}3$ do $0{,}4$.'
+    state: { t: 399, b: 400 }
+  - title: Lupa rozstrzyga
+    text: 'Na dolnej osi $0{,}4 = 0{,}400$ stoi na samym końcu, a $0{,}399$ o jedną kreskę wcześniej. Brakuje mu jednej tysięcznej: $0{,}399 < 0{,}4$.'
+    state: { t: 399, b: 400 }
+  - title: 0,125 czy 0,2?
+    text: '$125$ wygląda na więcej niż $2$, ale wyrównaj zerami: $0{,}2 = 0{,}200$. Na górnej osi $0{,}125$ leży między $0{,}1$ a $0{,}2$, więc $0{,}125 < 0{,}2$.'
+    state: { t: 125, b: 200 }
+  - title: Najpierw dziesiąte
+    text: 'W $0{,}089$ jest $0$ dziesiątych, w $0{,}45$ – aż $4$. Już górna oś rozstrzyga: $0{,}089 < 0{,}45$.'
+    state: { t: 89, b: 450 }
+  - title: Twoja kolej
+    text: 'Fioletowy znacznik to $0{,}405$. Przeciągnij zielony punkt tak, żeby leżał między $0{,}4$ a $0{,}405$.'
+    state: { t: 300, b: 405 }
+parts:
+  - id: punkt
+    name: Pierwsza liczba
+    text: Zielony punkt. Przeciągnij go na dowolnej osi.
+  - id: porownanie
+    name: Druga liczba
+    text: 'Fioletowy znacznik. Gdy nie mieści się na powiększonej osi, strzałka pokazuje, w którą stronę leży.'
+  - id: os-dziesiatych
+    name: Oś z dziesiątymi
+    text: Porównanie zaczynamy od dziesiątych – tak jak od pierwszej cyfry po przecinku.
+  - id: os-tysiecznych
+    name: Oś z tysięcznymi
+    text: Najdokładniejsza lupa. Tu widać różnicę nawet jednej tysięcznej.
+  - id: odczyt
+    name: Wyrównanie zerami
+    text: 'Obie liczby zapisane z trzema cyframi po przecinku – teraz porównujesz zwykłe liczby tysięcznych.'
+```
 
 Żeby nigdy nie dać się nabrać, zastosuj **zasadę wyrównywania zerami**:
 1. Najpierw porównaj **całości** (część przed przecinkiem). Kto ma więcej całości, od razu wygrywa ($2,01 > 1,999$).

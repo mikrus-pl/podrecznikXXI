@@ -23,6 +23,69 @@ Na tej lekcji nauczysz się czterech praktycznych umiejętności, które przydaj
 
 Gdy na kalkulatorze wyjdzie wynik $4,66666\ldots\text{ zł}$, w sklepie nie zapłacisz ułamka grosza – kwotę trzeba **zaokrąglić** do części setnych (do groszy), czyli do **$4,67\text{ zł}$**.
 
+```scene
+model: matematyka/lupa-tysiecznych
+title: Najbliższy sąsiad na osi
+caption: 'Wybierz, do czego zaokrąglasz, i przeciągnij punkt. Zielona strzałka wskazuje bliższego sąsiada; przerywana kreska to połowa odcinka – od niej w górę zaokrąglamy w górę.'
+height: 470
+params: { cale: 3, t: 470, do: 2, poziom: 2 }
+controls:
+  - { id: cale, label: Całości, type: slider, min: 0, max: 9, step: 1, value: 3 }
+  - { id: t, label: 'Po przecinku (w tysięcznych)', type: slider, min: 0, max: 999, step: 1, value: 470 }
+  - id: do
+    label: Zaokrąglij
+    type: choice
+    value: 2
+    options: [{ value: 1, label: do całości }, { value: 2, label: do dziesiątych }, { value: 3, label: do setnych }]
+steps:
+  - title: 3,47 – bliżej 3,4 czy 3,5?
+    text: 'Liczba $3{,}47$ leży w odcinku od $3{,}4$ do $3{,}5$. Połowa to $3{,}45$, a $3{,}47$ już ją minęło – bliżej jest $3{,}5$.'
+    state: { cale: 3, t: 470, do: 2, poziom: 2, jedn: '' }
+  - title: 7,348 do całości
+    text: 'Na górnej osi $7{,}348$ leży między $7$ a $8$, przed połową $7{,}5$. Bliżej jest $7$: $7{,}348 \approx 7$.'
+    state: { cale: 7, t: 348, do: 1, poziom: 1, jedn: '' }
+  - title: 7,348 do dziesiątych
+    text: 'Lupa: odcinek od $7{,}3$ do $7{,}4$, połowa $7{,}35$. Nasza liczba jej nie dosięgła: $7{,}348 \approx 7{,}3$.'
+    state: { cale: 7, t: 348, do: 2, poziom: 2, jedn: '' }
+  - title: 7,348 do setnych
+    text: 'Druga lupa: od $7{,}34$ do $7{,}35$, połowa $7{,}345$. Teraz $7{,}348$ jest za połową: $7{,}348 \approx 7{,}35$.'
+    state: { cale: 7, t: 348, do: 3, poziom: 3, jedn: '' }
+  - title: Efekt domina – 2,983
+    text: 'Do dziesiątych: odcinek od $2{,}9$ do $3{,}0$. Liczba $2{,}983$ jest za połową, więc sąsiadem jest $3{,}0$ – dziewiątka „przeskoczyła” do jedności.'
+    state: { cale: 2, t: 983, do: 2, poziom: 2, jedn: '' }
+  - title: Cena do pełnych złotych
+    text: 'Sok za $6{,}49\text{ zł}$ leży bliżej $6\text{ zł}$ niż $7\text{ zł}$. (Przy szacowaniu „z górą” celowo bierzemy $7\text{ zł}$ – wtedy pieniędzy na pewno wystarczy.)'
+    state: { cale: 6, t: 490, do: 1, poziom: 1, jedn: zł }
+  - title: Do dziesiątek groszy
+    text: 'Ta sama cena zaokrąglona do części dziesiątych (dziesiątek groszy): $6{,}49\text{ zł} \approx 6{,}5\text{ zł}$.'
+    state: { cale: 6, t: 490, do: 2, poziom: 2, jedn: zł }
+  - title: Do groszy – 4,666… zł
+    text: 'Odcinek od $4{,}66$ do $4{,}67$, połowa $4{,}665$. Kwota $4{,}666\ldots\text{ zł}$ jest za połową: płacisz $4{,}67\text{ zł}$.'
+    state: { cale: 4, t: 666, do: 3, poziom: 3, jedn: zł }
+parts:
+  - id: punkt
+    name: Liczba
+    text: Liczba, którą zaokrąglamy. Przeciągnij ją po osi.
+  - id: sasiad
+    name: Najbliższy sąsiad
+    text: 'Kreska rzędu, do którego zaokrąglamy, leżąca najbliżej liczby. To jest wynik zaokrąglenia.'
+  - id: polowa
+    name: Połowa odcinka
+    text: 'Od połowy (cyfra $5$ na następnym miejscu) zaokrąglamy w górę, przed połową – w dół.'
+  - id: os-dziesiatych
+    name: Oś z dziesiątymi
+    text: Tu zaokrąglamy do całości – sąsiadami są dwie liczby całkowite.
+  - id: os-setnych
+    name: Oś z setnymi
+    text: Tu zaokrąglamy do części dziesiątych.
+  - id: os-tysiecznych
+    name: Oś z tysięcznymi
+    text: Tu zaokrąglamy do części setnych (do groszy).
+  - id: odczyt
+    name: Zapis zaokrąglenia
+    text: 'Po zaokrągleniu piszemy znak $\approx$ („w przybliżeniu równe”), a nie $=$.'
+```
+
 Jak działa zaokrąglanie? Wyobraź sobie oś liczbową! Zaokrąglając liczbę **$3,47$** do części dziesiątych, pytasz po prostu: *czy $3,47$ leży bliżej $3,4$, czy bliżej $3,5$?* Ponieważ $3,47$ przekroczyło połowę ($3,45$), leży bliżej **$3,5$**!
 
 ```steps

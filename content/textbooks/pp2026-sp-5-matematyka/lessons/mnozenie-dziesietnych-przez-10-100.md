@@ -29,6 +29,89 @@ W naszej tabeli rzędów każda kolumna na lewo jest dokładnie **$10$ razy wię
 - dziesięć dziesiątych daje $1$ jedność,
 - dziesięć jedności daje $1$ dziesiątkę!
 
+```scene
+model: matematyka/pas-rzedow
+title: Przecinek stoi, cyfry jadą
+caption: Wybierz liczbę i działanie. Pas z cyframi przesuwa się po kolumnach rzędów, a przecinek zostaje na miejscu. Niebieskie zera trzeba dopisać, przekreślone – są zbędne.
+height: 440
+params: { tryb: przesun, liczba: 3.45, ruch: 0 }
+controls:
+  - id: liczba
+    label: Liczba
+    type: choice
+    value: 3.45
+    options:
+      - { value: 3.45, label: '3,45' }
+      - { value: 2.78, label: '2,78' }
+      - { value: 3.4, label: '3,4' }
+      - { value: 0.05, label: '0,05' }
+      - { value: 12.5, label: '12,5' }
+      - { value: 4.7, label: '4,7' }
+      - { value: 48, label: '48' }
+      - { value: 6, label: '6' }
+  - id: ruch
+    label: Działanie
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: start }
+      - { value: 1, label: '· 10' }
+      - { value: 2, label: '· 100' }
+      - { value: 3, label: '· 1000' }
+      - { value: -1, label: ': 10' }
+      - { value: -2, label: ': 100' }
+      - { value: -3, label: ': 1000' }
+steps:
+  - title: Cena babeczki w tabeli
+    text: '$3{,}45$ to $3$ jedności, $4$ dziesiąte i $5$ setnych. Każda cyfra stoi w swojej kolumnie, a przecinek – między jednościami a dziesiątymi.'
+    focus: kolumny
+    state: { liczba: 3.45, ruch: 0 }
+  - title: · 10 – wszystko w lewo
+    text: 'Każda część staje się 10 razy większa, więc każda cyfra przeskakuje o **jedną kolumnę w lewo**: $3{,}45 \cdot 10 = 34{,}5$. Przecinek nie drgnął.'
+    focus: pas
+    state: { liczba: 3.45, ruch: 1 }
+  - title: · 100 – dwie kolumny
+    text: 'Przy $\cdot 100$ cyfry jadą o **dwie kolumny w lewo**: $3{,}45 \cdot 100 = 345$ – tyle zarobią za 100 babeczek.'
+    state: { liczba: 3.45, ruch: 2 }
+  - title: ': 10 – w prawo'
+    text: 'Dzielenie to ruch w drugą stronę – cyfry jadą **w prawo**: $3{,}45 : 10 = 0{,}345$. Puste jedności wypełnia zero.'
+    focus: zera
+    state: { liczba: 3.45, ruch: -1 }
+  - title: Brakuje cyfr – 3,4 · 1000
+    text: 'Cyfry jadą o trzy kolumny w lewo, a w dziesiątkach i jednościach robi się pusto. Wypełniamy je zerami: $3{,}4 \cdot 1000 = 3400$.'
+    focus: zera
+    state: { liczba: 3.4, ruch: 3 }
+  - title: Zera z przodu – 0,05 · 1000
+    text: 'Po przesunięciu przed piątką stoją dwa zera – są zbędne, skreślamy je. Puste jedności wypełnia zero: $0{,}05 \cdot 1000 = 50$.'
+    state: { liczba: 0.05, ruch: 3 }
+  - title: '4,7 : 100'
+    text: 'Cyfry jadą o dwie kolumny w prawo. Przed nimi brakuje cyfr, więc dopisujemy zera: $4{,}7 : 100 = 0{,}047$.'
+    focus: zera
+    state: { liczba: 4.7, ruch: -2 }
+  - title: Twoja kolej
+    text: 'Wybierz liczbę $6$ i działanie $: 1000$. Ile zer trzeba dopisać? Sprawdź też wstążkę Leny i Antka: $12{,}5 : 10$.'
+    state: { liczba: 6, ruch: 0 }
+parts:
+  - id: kolumny
+    name: Kolumny rzędów
+    text: 'Nad każdą kolumną jej wartość: $1000$, $100$, $10$, $1$, $0{,}1$… Kolumna na lewo jest 10 razy większa.'
+  - id: przecinek
+    name: Przecinek
+    text: Stoi zawsze między jednościami a dziesiątymi. To cyfry zmieniają kolumny, nie przecinek.
+  - id: liczba
+    name: Liczba na starcie
+    text: Liczba przed działaniem – dla porównania.
+  - id: pas
+    name: Pas z cyframi
+    text: 'Przy $\cdot 10$ jedzie o jedną kolumnę w lewo, przy $: 10$ – o jedną w prawo. Liczba zer w $10$, $100$, $1000$ mówi, o ile kolumn.'
+  - id: zera
+    name: Dopisane zera
+    text: 'Puste miejsca między cyframi a przecinkiem wypełniamy zerami – inaczej cyfry wróciłyby na złe miejsca.'
+  - id: zapis
+    name: Zapis rachunku
+    text: Działanie i wynik oraz to, o ile kolumn i w którą stronę przesunęły się cyfry.
+```
+
 Co się więc dzieje, gdy mnożymy cenę jednej babeczki **$3,45$** przez **$10$**? Każda jej część staje się $10$ razy większa:
 - $3$ jedności zamieniają się w $3$ dziesiątki ($30$),
 - $4$ dziesiąte zamieniają się w $4$ jedności ($4$),
