@@ -39,6 +39,63 @@ Skąd bierze się ta niepewność? Najważniejsze źródła dzielimy na dwie zup
 1. **Rozrzut losowy (niepewności przypadkowe)** – drobne, nieprzewidywalne wahania raz w górę, raz w dół. Należą do nich zmienny czas reakcji człowieka (zwykle $0{,}15\text{–}0{,}25\ \text{s}$), lekkie podmuchy powietrza, drgania stołu albo minimalnie inny sposób puszczenia kulki. Ponieważ odchylenia losowe raz zawyżają, a raz zaniżają pomiar, **można je zmniejszyć przez wielokrotne powtarzanie pomiaru i obliczenie średniej**.
 2. **Błąd systematyczny** – stałe przesunięcie wszystkich wyników w jedną stronę. Powstaje na przykład wtedy, gdy waga bez obciążenia pokazuje $+12\ \text{g}$, linijka ma ułamany początek skali, termometr jest źle skalibrowany albo zawsze patrzymy na skalę pod skosem (tzw. **błąd paralaksy**). Uwaga: **powtarzanie pomiaru sto razy w ogóle nie usuwa błędu systematycznego!** Trzeba wykryć jego przyczynę (np. wyzerować wagę, patrzeć na wprost podziałki) i poprawić układ.
 
+Działkę przyrządu i błąd systematyczny łatwo zobaczyć na menzurce:
+
+```scene
+model: fizyka/menzurka
+title: Działka, odczyt i błąd paralaksy
+caption: Zmieniaj ilość wody i wysokość oka. Żółta przerywana linia pokazuje, jak biegnie wzrok. Model przesadza z odległościami, żeby błąd paralaksy był dobrze widoczny.
+height: 460
+params: { naczynie: cylinder }
+controls:
+  - { id: woda, label: Woda, type: slider, min: 10, max: 90, step: 2, value: 50, unit: ml }
+  - { id: oko, label: "Oko: niżej ↔ wyżej", type: slider, min: -1, max: 1, step: 0.1, value: 0 }
+  - { id: dzialka, label: Pokaż działkę, type: toggle, value: true }
+steps:
+  - title: Działka elementarna
+    text: 'Między kreskami 10 ml i 20 ml jest pięć odstępów, więc jeden odstęp to $2\ \text{ml}$. To **działka elementarna** tej menzurki – żółty pasek.'
+    focus: dzialka
+    state: { woda: 50, oko: 0, dzialka: true, odczyt: true, kamien: false }
+  - title: Wynik pojedynczego odczytu
+    text: 'Oko jest na wysokości dna menisku, odczyt to $50\ \text{ml}$. Dokładniej niż co jedną działkę go nie podamy, więc zapisujemy $V = (50 \pm 2)\ \text{ml}$.'
+    focus: menisk
+    state: { woda: 50, oko: 0, dzialka: false }
+  - title: Oko za wysoko
+    text: 'Patrzymy z góry. Linia wzroku trafia w podziałkę powyżej menisku i odczyt rośnie do $56\ \text{ml}$ – o $6\ \text{ml}$ za dużo. To **błąd paralaksy**.'
+    focus: oko
+    camera: [-1.3, 1.4, 3.2]
+    target: [0.45, 1.0, 0.4]
+    state: { woda: 50, oko: 0.9 }
+  - title: Ten sam błąd w innym pomiarze
+    text: 'Dolewamy wody do $70\ \text{ml}$ i znów patrzymy z tej samej, za wysokiej pozycji. Odczyt: $76\ \text{ml}$ – znowu o $6\ \text{ml}$ za dużo. Błąd ma **zawsze ten sam znak**, więc średnia z wielu takich odczytów też byłaby zawyżona.'
+    focus: oko
+    camera: [-1.3, 1.4, 3.2]
+    target: [0.45, 1.0, 0.4]
+    state: { woda: 70, oko: 0.9 }
+  - title: Usuwamy przyczynę
+    text: 'Błędu systematycznego nie usuwa powtarzanie, tylko poprawa metody: oko na wysokości menisku. Teraz odczyt to poprawne $70\ \text{ml}$.'
+    focus: oko
+    camera: [-1.3, 1.4, 3.2]
+    target: [0.45, 1.0, 0.4]
+    state: { woda: 70, oko: 0 }
+parts:
+  - id: skala
+    name: Podziałka
+    text: Liczby co 10 ml, najkrótsze kreski co 2 ml.
+  - id: zakres
+    name: Zakres
+    text: 'Największa wartość na podziałce: 100 ml.'
+  - id: dzialka
+    name: Działka elementarna
+    text: 'Najmniejszy odstęp skali: 2 ml. Przy pojedynczym odczycie przyjmujemy ją jako niepewność.'
+  - id: menisk
+    name: Menisk
+    text: Wklęsła powierzchnia wody. Odczytujemy przy jej dolnym brzegu.
+  - id: oko
+    name: Oko i linia wzroku
+    text: 'Oko powyżej menisku zawyża odczyt, poniżej – zaniża. Ten błąd ma stały kierunek, dopóki nie zmienimy sposobu patrzenia.'
+```
+
 Nie możemy też zapominać o ograniczeniu samego narzędzia – każdy przyrząd ma **działkę elementarną**, czyli najmniejszy odstęp na skali (na zwykłej linijce $1\ \text{mm}$, na termometrze cieczowym często $1\ ^\circ\text{C}$, na wadze kuchennej $1\ \text{g}$).
 
 ## Jak prosto oszacować niepewność w praktyce?
@@ -58,6 +115,67 @@ text: 'Jak zmierzyć okres drgań wahadła ręcznym stoperem z dokładnością d
 ```
 
 ### 2. Seria pomiarów – średnia i połowa rozstępu
+
+Zanim przejdziemy do wzoru, zobacz, jak wygląda seria pomiarów okresu wahadła wykonanych stoperem:
+
+```scene
+model: fizyka/rozrzut
+title: Seria pomiarów, średnia i połowa rozstępu
+caption: Każda kulka to jeden wynik pomiaru okresu wahadła stoperem. Wahadło w modelu ma okres 2,00 s – w prawdziwym doświadczeniu tej wartości nie znamy. Pomyłki palca są losowane (zawsze tak samo), błędu systematycznego model nie ma.
+height: 480
+controls:
+  - { id: pomiary, label: Liczba pomiarów, type: slider, min: 1, max: 60, step: 1, value: 5 }
+  - { id: reakcja, label: Niedokładność refleksu, type: slider, min: 0.02, max: 0.2, step: 0.01, value: 0.08, unit: s }
+  - { id: dziesiec, label: Mierzę 10 drgań i dzielę przez 10, type: toggle, value: false }
+  - { id: srednia, label: Pokaż średnią, type: toggle, value: true }
+steps:
+  - title: Jeden pomiar
+    text: 'Pierwszy pomiar okresu daje $1{,}90\ \text{s}$. Z jednego wyniku nie wiadomo, czy to za dużo, czy za mało – ani o ile.'
+    focus: wyniki
+    state: { pomiary: 1, reakcja: 0.08, dziesiec: false, srednia: false }
+  - title: Seria pięciu pomiarów
+    text: 'Pięć prób: $1{,}90$; $1{,}99$; $2{,}13$; $2{,}20$; $2{,}03\ \text{s}$. Każdy wynik jest trochę inny – to **rozrzut losowy** (refleks palca raz spóźnia się bardziej, raz mniej).'
+    focus: wyniki
+    state: { pomiary: 5 }
+  - title: Średnia
+    text: 'Średnia: $\bar{T} = \frac{10{,}25\ \text{s}}{5} = 2{,}05\ \text{s}$. Żółty znacznik pokazuje ją na osi.'
+    focus: srednia
+    state: { pomiary: 5, srednia: true }
+  - title: Połowa rozstępu
+    text: 'Różowa klamra sięga od $1{,}90$ do $2{,}20\ \text{s}$. Połowa rozstępu: $\Delta T = \frac{2{,}20 - 1{,}90}{2} = 0{,}15\ \text{s}$.'
+    focus: rozrzut
+  - title: Spójny zapis wyniku
+    text: 'Niepewność zaokrąglamy w górę do jednej cyfry znaczącej: $0{,}15 \to 0{,}2\ \text{s}$. Średnią – do tego samego miejsca: $2{,}05 \to 2{,}1\ \text{s}$. Wynik: $T = (2{,}1 \pm 0{,}2)\ \text{s}$, czyli od $1{,}9$ do $2{,}3\ \text{s}$. Niebieska linia (prawdziwe $2{,}00\ \text{s}$) leży w tym przedziale.'
+  - title: Więcej pomiarów
+    text: 'Dziesięć prób: średnia $2{,}03\ \text{s}$, klamra od $1{,}88$ do $2{,}20\ \text{s}$, więc $\Delta T = 0{,}16 \to 0{,}2\ \text{s}$ i $T = (2{,}0 \pm 0{,}2)\ \text{s}$. Klamra się nie skurczyła, ale średnia leży bliżej prawdziwej wartości – losowe pomyłki w górę i w dół częściowo się znoszą.'
+    state: { pomiary: 10 }
+  - title: Trik z dziesięcioma drganiami
+    text: 'Mierzymy czas **10 drgań** i dzielimy przez 10. Pięć wyników: od $1{,}99$ do $2{,}02\ \text{s}$, średnia $2{,}00\ \text{s}$. $\Delta T = 0{,}015 \to 0{,}02\ \text{s}$, więc $T = (2{,}00 \pm 0{,}02)\ \text{s}$ – dziesięć razy dokładniej, jak w ramce wyżej.'
+    focus: wyniki
+    state: { pomiary: 5, dziesiec: true }
+  - title: Twoja kolej
+    text: 'Gorszy refleks: pięć wyników od $1{,}81$ do $2{,}37\ \text{s}$, średnia $2{,}09\ \text{s}$. Policz połowę rozstępu, zaokrąglij i zapisz wynik. (Odpowiedź: $\Delta T = 0{,}28 \to 0{,}3\ \text{s}$, $T = (2{,}1 \pm 0{,}3)\ \text{s}$ – przedział jest szerszy, wiemy mniej.)'
+    state: { pomiary: 5, reakcja: 0.15, dziesiec: false }
+parts:
+  - id: wahadlo
+    name: Wahadło
+    text: 'Wahadło o długości ok. 99 cm i okresie 2,00 s. Jego okres mierzymy stoperem.'
+  - id: wyniki
+    name: Wyniki pomiarów
+    text: 'Każda kulka to jeden wynik (stoper pokazuje setne części sekundy). Kulki zielone leżą blisko 2,00 s, różowe – daleko.'
+  - id: os
+    name: Oś czasu
+    text: Wyniki od 1,60 s do 2,40 s, najmniejsza kreska to 0,01 s.
+  - id: srednia
+    name: Średnia
+    text: 'Suma wyników podzielona przez ich liczbę – w zapisie wyniku to wartość $\bar{x}$.'
+  - id: rozrzut
+    name: Rozstęp
+    text: 'Od najmniejszego do największego wyniku. Połowa tej odległości to prosta miara niepewności: $\Delta x = \frac{x_{\max} - x_{\min}}{2}$.'
+  - id: wartosc
+    name: Prawdziwa wartość
+    text: Okres wahadła w modelu (2,00 s). W prawdziwym badaniu jej nie znamy – sprawdzamy tylko, czy wynik jest z nią zgodny w granicach niepewności.
+```
 
 Gdy powtarzamy pomiar kilka razy (np. 4–6 powtórzeń), obliczamy **średnią arytmetyczną** $\bar{x}$, a jako prostą miarę rozrzutu wyznaczamy **połowę rozstępu**, czyli połowę różnicy między największym a najmniejszym wynikiem w serii:
 

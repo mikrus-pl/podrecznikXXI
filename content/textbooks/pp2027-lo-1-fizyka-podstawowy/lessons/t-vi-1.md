@@ -17,6 +17,75 @@ W lekcji o efekcie cieplarnianym widzieliśmy, że naturalna ilość gazów ciep
 
 Skoro ten obieg działa od zawsze, dlaczego współczesne spalanie węgla, ropy i gazu ziemnego budzi tak poważny niepokój klimatologów i fizyków? Kluczem jest **skala czasu**. Paliwa kopalne to pozostałości prehistorycznych roślin i mikroorganizmów, które przyroda wycofywała z atmosfery i zamykała głęboko pod ziemią przez **setki milionów lat**. Wydobywając i spalając te złoża w ciągu zaledwie dwóch stuleci, wprowadzamy do atmosfery miliardy ton dodatkowego $\text{CO}_2$, którego naturalne oceany i lasy nie nadążają pochłaniać.
 
+Jak dodatkowy dwutlenek węgla zmienia bilans energii planety, pokazuje model z lekcji o efekcie cieplarnianym:
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: Więcej CO₂ – bilans energii Ziemi
+caption: Zmieniaj ilość gazów cieplarnianych i patrz na termometr oraz bilans energii. Model jest uproszczony – jedna warstwa atmosfery, fale nie w skali, a sekunda w modelu to wiele lat. Liczby są orientacyjne.
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż podczerwień, type: toggle, value: true }
+steps:
+  - title: Naturalna równowaga
+    text: 'Przy naturalnej ilości pary wodnej i $\text{CO}_2$ Ziemia oddaje w kosmos tyle energii, ile dostaje od Słońca. **Bilans** wynosi zero, a średnia temperatura to ok. $+15\ ^\circ\text{C}$.'
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Gazy zatrzymują podczerwień
+    text: 'Cząsteczki gazów cieplarnianych pochłaniają podczerwień wysyłaną przez powierzchnię i oddają ją w losową stronę – część wraca w dół. Azot i tlen jej nie zatrzymują.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Spalamy paliwa kopalne
+    text: 'Węgiel zamknięty pod ziemią przez miliony lat wraca do powietrza jako $\text{CO}_2$ w ciągu dwóch stuleci. W modelu – mniej więcej dwa razy więcej $\text{CO}_2$. Mniej podczerwieni ucieka, więc bilans staje się chwilowo **dodatni**: planeta dostaje więcej energii, niż oddaje.'
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: wiecej, podczerwien: true }
+  - title: Nowa, cieplejsza równowaga
+    text: 'Powierzchnia się nagrzewa i wysyła coraz więcej podczerwieni, aż bilans znów wynosi zero – ale przy wyższej temperaturze (w modelu ok. $+18\ ^\circ\text{C}$). Dlatego tak ważne jest, **skąd bierzemy energię**.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Źródło energii dla Ziemi – głównie światło widzialne.
+  - id: swiatlo
+    name: Światło widzialne
+    text: Przechodzi przez atmosferę i ogrzewa powierzchnię. Część odbija się i wraca w kosmos.
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: Pochłania światło i wysyła podczerwień – tym więcej, im jest cieplejsza.
+  - id: podczerwien
+    name: Podczerwień
+    text: Promieniowanie cieplne Ziemi. Oko go nie widzi – kolor w modelu jest umowny.
+  - id: atmosfera
+    name: Atmosfera
+    text: W modelu gruba na pół sceny – naprawdę to cienka powłoka wokół Ziemi.
+  - id: azot-tlen
+    name: Azot i tlen
+    text: Ok. 99% powietrza. Podczerwieni prawie nie pochłaniają.
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, $\text{CO}_2$, metan. Pochłaniają podczerwień i część oddają z powrotem w dół.'
+  - id: termometr
+    name: Termometr
+    text: Średnia temperatura powierzchni. Zmienia się stopniowo, aż ustali się nowa równowaga.
+  - id: bilans
+    name: Bilans energii
+    text: 'Dopływ energii od Słońca minus odpływ w kosmos. Dodatni – planeta się ogrzewa; zero – temperatura stoi.'
+```
+
 Większe stężenie $\text{CO}_2$ utrudnia ucieczkę podczerwieni z Ziemi w kosmos. Równowaga radiacyjna planety staje się chwilowo dodatnia i średnia temperatura powierzchni rośnie – a ponieważ energetyka, ogrzewanie i transport odpowiadają za największą część światowych emisji, przyszłość klimatu zależy w ogromnej mierze od tego, **skąd bierzemy energię**.
 
 ## Źródła nieodnawialne i odnawialne – ważne rozróżnienie
@@ -38,6 +107,78 @@ Gdy spojrzymy na cały cykl życia, okazuje się, że żadne źródło nie ma do
 
 Gdyby jedynym kryterium była niska emisja i niski koszt wytwarzania pojedynczej kilowatogodziny, wybór byłby błyskawiczny. W fizyce sieci elektroenergetycznej obowiązuje jednak bezlitosna zasada: **w każdej sekundzie ilość energii elektrycznej produkowanej w sieci musi być dokładnie równa ilości energii pobieranej przez odbiorców**. Jeśli równowaga zostanie poważnie zachwiana, spada lub rośnie częstotliwość prądu ($50\ \text{Hz}$) i grozi nam rozległa awaria zasilania (*blackout*).
 
+Zobacz, co to oznacza w ciągu jednej doby:
+
+```scene
+model: fizyka/zrodla-energii
+title: Doba w sieci – kiedy produkcja nie nadąża?
+caption: Biała linia to zapotrzebowanie, pola pod nią – produkcja. Widok jest jakościowy – kształty krzywych są umowne, a oś mocy nie ma liczb. Prawdziwe są zależności, o których mówi lekcja.
+height: 460
+params: { widok: doba }
+controls:
+  - id: pora
+    label: Pora roku
+    type: choice
+    options: [{ value: zima, label: zima }, { value: lato, label: lato }]
+    value: zima
+  - { id: wieje, label: Wieje wiatr, type: toggle, value: true }
+  - { id: magazyn, label: Magazyn energii, type: toggle, value: false }
+steps:
+  - title: Zapotrzebowanie w ciągu doby
+    text: 'Biała linia pokazuje, ile energii pobierają odbiorcy. Zimą najwięcej wieczorem, gdy włączamy światło i ogrzewanie. Pod linią: elektrownia jądrowa (stała moc), wiatr i słońce.'
+    focus: zapotrzebowanie
+    state: { widok: doba, pora: zima, wieje: true, magazyn: false }
+  - title: Słońce zimą
+    text: 'Zimą panele produkują tylko w środku dnia i niewiele. O 19:00 – zero, choć zapotrzebowanie jest wtedy największe.'
+    focus: slonce
+    state: { pora: zima, wieje: true, magazyn: false }
+  - title: Wieczorna luka
+    text: 'Gdy produkcja jest mniejsza niż pobór, powstaje **luka** (różowe kreski). Ktoś musi ją pokryć **w tej samej chwili** – źródło sterowalne (gaz, woda, geotermia) albo magazyn.'
+    focus: luka
+    state: { pora: zima, wieje: true, magazyn: false }
+  - title: Mroźny wyż – cisza
+    text: 'Podczas bezwietrznego wyżu wiatraki stoją. Luka obejmuje prawie całą dobę – bez źródeł sterowalnych sieć nie utrzymałaby dostaw.'
+    focus: luka
+    state: { pora: zima, wieje: false, magazyn: false }
+  - title: Letnie południe
+    text: 'Latem, gdy wieje i świeci słońce, w południe produkcja przewyższa pobór – to **nadwyżka**. Właśnie wtedy hurtowa cena prądu potrafi spaść do zera.'
+    focus: nadwyzka
+    state: { pora: lato, wieje: true, magazyn: false }
+  - title: Magazyn przesuwa energię w czasie
+    text: 'Nadwyżka ładuje magazyn (np. elektrownię szczytowo-pompową), a wieczorem magazyn oddaje energię do sieci – ok. 75–80% tego, co przyjął. Magazyn nie wytwarza energii, tylko ją przechowuje.'
+    focus: magazyn
+    state: { pora: lato, wieje: true, magazyn: true }
+  - title: Zimą w ciszy magazyn nie wystarczy
+    text: 'Zimą, w bezwietrzny dzień, nadwyżki nie ma – magazyn nie ma czego oddać. Dlatego system potrzebuje też **niskoemisyjnych źródeł sterowalnych** i połączeń z innymi regionami.'
+    focus: magazyn
+    state: { pora: zima, wieje: false, magazyn: true }
+parts:
+  - id: zapotrzebowanie
+    name: Zapotrzebowanie
+    text: Moc pobierana przez odbiorców w każdej chwili. Produkcja musi jej dokładnie odpowiadać, inaczej zmienia się częstotliwość 50 Hz.
+  - id: baza
+    name: Elektrownia jądrowa
+    text: Źródło sterowalne – daje stałą moc niezależnie od pogody i pory dnia (nieodnawialne, ale niskoemisyjne).
+  - id: wiatr
+    name: Wiatr
+    text: Odnawialne, zależne od pogody. Czasem wieje przez cały tydzień, czasem nie wieje wcale.
+  - id: slonce
+    name: Słońce (fotowoltaika)
+    text: Odnawialne, zależne od pory dnia i roku. Nocą nie produkuje, zimą – niewiele.
+  - id: luka
+    name: Luka
+    text: Produkcja mniejsza niż pobór. Trzeba ją pokryć źródłem sterowalnym, magazynem albo energią z innego regionu.
+  - id: nadwyzka
+    name: Nadwyżka
+    text: Produkcja większa niż pobór. Można ją zmagazynować albo ograniczyć produkcję.
+  - id: magazyn
+    name: Magazyn energii
+    text: 'Przyjmuje nadwyżkę i oddaje ją później, ze stratami: oddaje ok. 75–80% przyjętej energii (w modelu 78%).'
+  - id: godzina
+    name: Oś czasu
+    text: Doba od północy do północy. Przerywana linia to 19:00.
+```
+
 Tu pojawia się kluczowe pojęcie: **sterowalność (dyspozycyjność)** źródła energii.
 
 - **Fotowoltaika i energetyka wiatrowa** są źródłami **zależnymi od pogody**. W słoneczne letnie południe panele produkują potężne ilości bardzo taniej energii, ale zimą o godzinie 19:00 nie wytwarzają jej wcale. Wiatraki mogą pracować świetnie przez tydzień, po czym podczas mroźnego wyżu atmosferycznego następuje kilkudniowa bezwietrzna cisza.
@@ -48,6 +189,87 @@ Tu pojawia się kluczowe pojęcie: **sterowalność (dyspozycyjność)** źród�
   4. **niskoemisyjnych źródeł sterowalnych**, które pracują niezależnie od pogody (hydroenergia, geotermia, energetyka jądrowa).
 
 ## Rzetelne porównanie źródeł energii
+
+Zacznij od obrazu – te same dane co w tabeli niżej, na wspólnej osi:
+
+```scene
+model: fizyka/zrodla-energii
+title: Emisja CO₂ i miks energetyczny
+caption: Liczby emisji pochodzą z tabeli w lekcji (g CO₂ na 1 kWh w całym cyklu życia). W widoku „miks” suwaki ustawiają proporcje, a scena przelicza je na procenty; fotowoltaikę liczy jako 44 g/kWh (środek przedziału 40–48), wiatr jako 12 g/kWh.
+height: 460
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: emisje, label: emisje źródeł }, { value: miks, label: miks }]
+    value: emisje
+  - { id: pogoda, label: Zaznacz zależne od pogody, type: toggle, value: false }
+  - { id: wegiel, label: "Miks: węgiel", type: slider, min: 0, max: 100, step: 5, value: 70 }
+  - { id: gaz, label: "Miks: gaz", type: slider, min: 0, max: 100, step: 5, value: 10 }
+  - { id: atom, label: "Miks: atom", type: slider, min: 0, max: 100, step: 5, value: 0 }
+  - { id: wiatr, label: "Miks: wiatr", type: slider, min: 0, max: 100, step: 5, value: 15 }
+  - { id: slonce, label: "Miks: słońce", type: slider, min: 0, max: 100, step: 5, value: 5 }
+steps:
+  - title: Jedna oś dla wszystkich
+    text: 'Długość paska to emisja $\text{CO}_2$ na każdą kilowatogodzinę – od wydobycia surowców po rozbiórkę. Zielone paski to źródła odnawialne, fioletowe – nieodnawialne.'
+    state: { widok: emisje, wybor: '', pogoda: false }
+  - title: Paliwa kopalne
+    text: 'Węgiel: ok. $820\ \text{g}$, gaz: ok. $490\ \text{g}$ na $1\ \text{kWh}$. To dwa najdłuższe paski – spalanie uwalnia węgiel zamknięty pod ziemią.'
+    focus: slupki
+    state: { widok: emisje, wybor: wegiel, pogoda: false }
+  - title: Wiatr
+    text: 'Wiatr: $11\text{–}12\ \text{g/kWh}$, czyli **68–75 razy mniej** niż węgiel. Kliknij inne wiersze, żeby porównać je z węglem.'
+    state: { widok: emisje, wybor: wiatr }
+  - title: Atom – nieodnawialny, ale niskoemisyjny
+    text: 'Energetyka jądrowa (fioletowa, bo uran się nie odnawia) ma emisję ok. $12\ \text{g/kWh}$ – tak niską jak wiatr. Typ źródła i jego emisja to dwie różne cechy.'
+    state: { widok: emisje, wybor: atom }
+  - title: Haczyk – pogoda
+    text: 'Dwa źródła o najniższych emisjach wśród OZE, słońce i wiatr, zależą od pogody – mają niską sterowalność. Sam pasek emisji nie mówi wszystkiego.'
+    focus: pogoda
+    state: { widok: emisje, wybor: '', pogoda: true }
+  - title: Miks z przewagą węgla
+    text: 'Widok „miks”: 70% węgla, 10% gazu, 15% wiatru, 5% słońca. Średnia emisja to ok. $627\ \text{g/kWh}$, więc mieszkanie z zadania ($1000\ \text{kWh}$) odpowiada za ok. $627\ \text{kg CO}_2$. Węgiel daje aż 92% tej emisji.'
+    focus: licznik
+    state: { widok: miks, wegiel: 70, gaz: 10, atom: 0, wiatr: 15, slonce: 5 }
+  - title: Więcej słońca i wiatru
+    text: '20% węgla, 10% gazu, 40% wiatru, 30% słońca: średnio ok. $231\ \text{g/kWh}$. Węgiel to już tylko 20% produkcji, ale wciąż 71% emisji. Za to aż 70% energii zależy od pogody.'
+    focus: udzialy-emisji
+    state: { widok: miks, wegiel: 20, gaz: 10, atom: 0, wiatr: 40, slonce: 30 }
+  - title: Bez węgla, z atomem
+    text: '10% gazu, 30% atomu, 40% wiatru, 20% słońca: ok. $66\ \text{g/kWh}$, czyli ok. $66\ \text{kg CO}_2$ dla mieszkania. Teraz to 10% gazu daje trzy czwarte emisji. Ustaw własny miks suwakami.'
+    state: { widok: miks, wegiel: 0, gaz: 10, atom: 30, wiatr: 40, slonce: 20 }
+parts:
+  - id: typy
+    name: Typ źródła
+    text: 'Zielony – odnawialne (słońce, wiatr, woda, geotermia, biomasa). Fioletowy – nieodnawialne (węgiel, gaz, uran).'
+  - id: slupki
+    name: Emisja w cyklu życia
+    text: 'Gramy $\text{CO}_2$ na $1\ \text{kWh}$ energii. Jaśniejsza końcówka paska to przedział z tabeli (np. fotowoltaika 40–48).'
+  - id: os
+    name: Oś emisji
+    text: Od 0 do 900 g CO₂ na kilowatogodzinę – jedna skala dla wszystkich źródeł.
+  - id: porownanie
+    name: Porównanie z węglem
+    text: Ile razy mniej CO₂ niż węgiel wytwarza wybrane źródło na każdą kilowatogodzinę.
+  - id: pogoda
+    name: Zależne od pogody
+    text: Fotowoltaika i wiatr – sterowalność niska. Potrzebują magazynów i źródeł sterowalnych.
+  - id: udzialy
+    name: Udział w produkcji
+    text: Jaką część energii daje każde źródło. Suwaki ustawiają proporcje, scena przelicza je na procenty.
+  - id: udzialy-emisji
+    name: Udział w emisji
+    text: Jaką część CO₂ całego miksu daje każde źródło. Mały udział węgla w produkcji może oznaczać duży udział w emisji.
+  - id: emisja-miksu
+    name: Średnia emisja miksu
+    text: 'Średnia ważona: suma (udział źródła × jego emisja). Kreski na osi: sam wiatr (12) i sam węgiel (820).'
+  - id: licznik
+    name: Licznik dla mieszkania
+    text: 'Emisja dla 1000 kWh, jak w zadaniu 1: średnia emisja w g/kWh × 1000 kWh, zamieniona na kilogramy.'
+  - id: zalezne
+    name: Zależne od pogody
+    text: Jaka część energii miksu pochodzi ze słońca i wiatru. Im większa, tym więcej magazynów i źródeł sterowalnych potrzeba.
+```
 
 W poniższej tabeli zestawiono orientacyjne, uśrednione dane naukowe (m.in. z raportów Międzyrządowego Zespołu ds. Zmian Klimatu – IPCC) dotyczące najważniejszych źródeł energii elektrycznej:
 

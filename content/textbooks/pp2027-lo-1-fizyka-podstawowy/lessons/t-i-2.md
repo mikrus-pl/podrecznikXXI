@@ -23,6 +23,66 @@ Dobre doświadczenie fizyczne przypomina precyzyjne śledztwo. Zanim w ogóle do
 
 Każde zjawisko w przyrodzie zachodzi w otoczeniu dziesiątek szczegółów: temperatury, oświetlenia, koloru przedmiotów, ich masy, kształtu czy pory dnia. Gdyby fizyka musiała uwzględniać wszystkie z nich jednocześnie, nie powstałby żaden użyteczny wzór. Sztuka polega na wyłowieniu **czynników istotnych** (takich, których zmiana wyraźnie wpływa na wynik) i odrzuceniu **czynników nieistotnych** (których wpływ jest zerowy albo pomijalnie mały w danych warunkach).
 
+Najpierw sprawdź to sam na wahadle – zmieniaj jedną rzecz naraz:
+
+```scene
+model: fizyka/wahadlo
+title: Które czynniki są istotne dla okresu wahadła?
+caption: Zmieniaj suwakami długość, masę albo wychylenie i porównuj swoje wahadło z wzorcowym (100 cm, 100 g, 10°). Model liczy ruch z równania wahadła bez oporu powietrza.
+height: 480
+controls:
+  - { id: dlugosc, label: Długość wahadła, type: slider, min: 20, max: 150, step: 5, value: 100, unit: cm }
+  - { id: masa, label: Masa ciężarka, type: slider, min: 20, max: 500, step: 10, value: 100, unit: g }
+  - { id: wychylenie, label: Wychylenie, type: slider, min: 5, max: 45, step: 1, value: 10, unit: "°" }
+  - { id: wzorzec, label: Wahadło wzorcowe, type: toggle, value: true }
+steps:
+  - title: Pytanie badawcze
+    text: 'Od czego zależy okres wahadła? Punkt odniesienia: 100 cm, 100 g, wychylenie 10°. Stoper liczy pełne wahnięcia i pokazuje okres – ok. $2{,}01\ \text{s}$.'
+    focus: stoper
+    state: { dlugosc: 100, masa: 100, wychylenie: 10, wzorzec: true }
+  - title: Pułapka – dwie zmiany naraz
+    text: 'Skracamy nić do 40 cm **i** zwiększamy masę do 200 g. Wahadło kołysze się dużo szybciej (ok. $1{,}27\ \text{s}$). Ale co to spowodowało – długość czy masa? Z tej próby nie da się tego rozstrzygnąć.'
+    state: { dlugosc: 40, masa: 200, wychylenie: 10 }
+  - title: Zmieniam tylko masę
+    text: 'Długość wraca do 100 cm, masa rośnie do 400 g, wychylenie zostaje 10°. Wahadło kołysze się **razem** z wzorcowym – masa zwartego ciężarka jest czynnikiem **nieistotnym**.'
+    focus: ciezarek
+    state: { dlugosc: 100, masa: 400, wychylenie: 10 }
+  - title: Zmieniam tylko długość
+    text: 'Masa wraca do 100 g, długość maleje do 40 cm: okres ok. $1{,}27\ \text{s}$. Dla 70 cm wyszłoby ok. $1{,}68\ \text{s}$, dla 100 cm – $2{,}01\ \text{s}$. Długość jest czynnikiem **istotnym**.'
+    focus: nic
+    state: { dlugosc: 40, masa: 100, wychylenie: 10 }
+  - title: Zmieniam tylko wychylenie
+    text: 'Długość 100 cm, wychylenie 30°: okres rośnie z $2{,}01$ do ok. $2{,}04\ \text{s}$. Przy ręcznym stoperze (niepewność ok. $0{,}2\ \text{s}$) tej różnicy nie zauważysz – przy małych wychyleniach czynnik jest **pomijalny**.'
+    focus: katomierz
+    state: { dlugosc: 100, masa: 100, wychylenie: 30 }
+  - title: Role w doświadczeniu
+    text: 'Plan badania wpływu długości: **zmienna niezależna** – długość nici; **zmienna zależna** – okres; **zmienne kontrolne** – masa ciężarka i wychylenie (stałe). Kolor nici czy materiał statywu możemy pominąć.'
+    focus: nic
+    state: { dlugosc: 100, masa: 100, wychylenie: 10 }
+  - title: Twoja kolej
+    text: 'Przełącz się na „Odkrywaj” i zaplanuj sprawdzenie wpływu wychylenia (5°, 25°, 45°). Co jest teraz zmienną niezależną, a co zmiennymi kontrolnymi?'
+    state: { dlugosc: 100, masa: 100, wychylenie: 10 }
+parts:
+  - id: statyw
+    name: Statyw
+    text: Trzyma nieruchomo punkt zawieszenia. Jego materiał nie wpływa na okres.
+  - id: nic
+    name: Nić – długość wahadła
+    text: 'Długość mierzymy od punktu zawieszenia do środka ciężarka. To czynnik istotny: im dłuższe wahadło, tym dłuższy okres.'
+  - id: ciezarek
+    name: Ciężarek
+    text: Jego masę zmieniasz drugim suwakiem. Masa zwartego ciężarka nie zmienia okresu (opór powietrza jest tu mały).
+  - id: katomierz
+    name: Kątomierz i wychylenie
+    text: Zielony klin pokazuje wychylenie początkowe. Przy małych wychyleniach jego wpływ na okres jest pomijalny.
+  - id: stoper
+    name: Stoper
+    text: 'Liczy pełne wahnięcia i czas. Okres: $T = \dfrac{\text{czas}}{\text{liczba wahnięć}}$ – to zmienna zależna.'
+  - id: wzorzec
+    name: Wahadło wzorcowe
+    text: 'Zawsze 100 cm, 100 g, 10°. Porównanie z nim od razu pokazuje, czy zmiana jednego czynnika wpłynęła na okres.'
+```
+
 Spójrz na trzy klasyczne przykłady:
 
 - **Wahadło proste**: chcesz zmierzyć czas jednego pełnego wahnięcia (okres drgań). **Istotna** jest długość nici oraz przyciąganie grawitacyjne (na Księżycu wahadło kołysze się wolniej niż na Ziemi). Zaskakująco **nieistotna** okazuje się masa ciężarka (pod warunkiem, że ciężarek jest zwarty i opór powietrza jest mały), a całkowicie nieistotny jest kolor nici czy materiał statywu.
@@ -35,6 +95,80 @@ Spójrz na trzy klasyczne przykłady:
 | Spadanie w powietrzu | Wysokość zrzutu, kształt i powierzchnia czołowa, masa (względem oporu powietrza) | Kolor obiektu, temperatura pokoju (w zwykłym zakresie) |
 | Spadanie w próżni | Wysokość zrzutu, przyspieszenie grawitacyjne | Kształt, rozmiar, masa ciała |
 | Szybkość stygnięcia wody w kubku | Temperatura początkowa i otoczenia, przykrycie, materiał i kształt naczynia, ruch powietrza | Kolor stołu, rodzaj rozpuszczonej herbaty (w małej ilości) |
+
+Jak bardzo istotność czynnika zależy od warunków, widać na spadaniu tej samej kartki papieru:
+
+```scene
+model: fizyka/spadanie
+title: Kształt kartki – istotny w powietrzu, nieistotny w próżni
+caption: Wybierz ciała w obu rurach („zgnieciona” i „płaska” to ta sama kartka papieru, 5 g). Ruch jest zwolniony 4 razy, ale stopery pokazują prawdziwy czas spadania. Czasy liczy model z oporem powietrza rosnącym z kwadratem prędkości.
+height: 500
+controls:
+  - id: lewe
+    label: Lewa rura
+    type: choice
+    value: papier
+    options:
+      - { value: stal, label: stal }
+      - { value: jablko, label: jabłko }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
+      - { value: piorko, label: piórko }
+  - id: prawe
+    label: Prawa rura
+    type: choice
+    value: kartka
+    options:
+      - { value: stal, label: stal }
+      - { value: jablko, label: jabłko }
+      - { value: papier, label: zgnieciona }
+      - { value: kartka, label: płaska }
+      - { value: piorko, label: piórko }
+  - { id: powietrze, label: Powietrze w rurach, type: toggle, value: true }
+steps:
+  - title: Jedna kartka, dwa kształty
+    text: 'Z wysokości 2 m puszczamy w tej samej chwili kartkę zgniecioną w kulkę i taką samą kartkę płaską. Masa obu – 5 g. Zmieniamy **tylko kształt**.'
+    focus: zaczep
+    state: { lewe: papier, prawe: kartka, powietrze: true, wysokosc: 2 }
+  - title: Kształt jest istotny
+    text: 'Kulka spada ok. $0{,}68\ \text{s}$, płaska kartka – ok. $1{,}6\ \text{s}$. Masa jest ta sama, więc różnicę robi kształt i powierzchnia czołowa, czyli to, jak mocno hamuje powietrze.'
+    state: { lewe: papier, prawe: kartka, powietrze: true, wysokosc: 2 }
+  - title: Zmieniamy warunki – próżnia
+    text: 'Wypompowujemy powietrze. Obie kartki lądują jednocześnie, po ok. $0{,}64\ \text{s}$. Bez oporu powietrza kształt przestaje być czynnikiem istotnym.'
+    focus: pompa
+    camera: [1.9, 1.5, 3.8]
+    target: [0.4, 0.95, 0]
+    state: { lewe: papier, prawe: kartka, powietrze: false, wysokosc: 2 }
+  - title: Masa w próżni
+    text: 'Piórko jest ponad sto razy lżejsze od stalowej kulki, a w próżni spada tak samo: ok. $0{,}64\ \text{s}$. W próżni nieistotne są kształt, rozmiar i masa – zostaje wysokość i przyspieszenie grawitacyjne.'
+    state: { lewe: stal, prawe: piorko, powietrze: false, wysokosc: 2 }
+  - title: Kiedy powietrze można pominąć?
+    text: 'Stalowa kulka i jabłko z wysokości 1 m **w powietrzu**: oba ok. $0{,}45\ \text{s}$ – tyle samo co w próżni. Dla zwartych, ciężkich ciał na małej wysokości opór powietrza jest pomijalny; dla kartki czy piórka – decydujący.'
+    focus: miarka
+    state: { lewe: stal, prawe: jablko, powietrze: true, wysokosc: 1 }
+parts:
+  - id: cialo-lewe
+    name: Ciało w lewej rurze
+    text: Wybierasz je pierwszym wyborem pod modelem. Masa jest podana nad rurą.
+  - id: cialo-prawe
+    name: Ciało w prawej rurze
+    text: Wybierasz je drugim wyborem. Porównuj ciała parami, zmieniając jedną cechę naraz.
+  - id: rury
+    name: Szklane rury
+    text: Identyczne rury – to zmienna kontrolna. W obu jest powietrze albo w obu próżnia.
+  - id: powietrze
+    name: Powietrze
+    text: Drobiny powietrza, które spadające ciało musi rozpychać. To one dają opór powietrza.
+  - id: pompa
+    name: Pompa próżniowa
+    text: Wypompowuje powietrze z rur. W próżni opór powietrza znika.
+  - id: miarka
+    name: Miarka
+    text: Pokazuje wysokość w metrach. Wysokość zrzutu to czynnik istotny w powietrzu i w próżni.
+  - id: zaczep
+    name: Zaczepy
+    text: Elektromagnesy puszczają oba ciała w tej samej chwili – ręka nie zrobiłaby tego równo.
+```
 
 ```callout
 kind: uwaga

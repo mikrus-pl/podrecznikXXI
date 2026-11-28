@@ -46,6 +46,63 @@ text: 'Hipoteza jest **falsyfikowalna**, jeśli można zaprojektować doświadcz
 
 Nauka nie jest książką z gotowymi, niezmiennymi odpowiedziami wyrytymi w kamieniu. To **metoda sprawdzania pomysłów o rzeczywistości**, która sama poprawia własne błędy. Kiedy fizycy badają nowe zjawisko – albo gdy szkolny zespół sprawdza, jak ograniczyć straty ciepła w budynku – proces przebiega w podobnym rytmie.
 
+Zobacz ten rytm na prostym doświadczeniu: przewidź, sprawdź, popraw.
+
+```scene
+model: fizyka/stygniecie
+title: 'Przewidź – sprawdź – popraw: stygnięcie herbaty'
+caption: Kubek A to próba kontrolna (250 ml, bez pokrywki). W kubku B zmieniaj jedną rzecz i porównuj termometry oraz wykres. Liczby pochodzą z modelu stygnięcia (prawo Newtona), nie z prawdziwego pomiaru; po 30 minutach doświadczenie zaczyna się od nowa.
+height: 480
+controls:
+  - { id: pokrywka, label: Pokrywka na kubku B, type: toggle, value: false }
+  - { id: objetosc, label: Herbata w kubku B, type: slider, min: 100, max: 400, step: 50, value: 250, unit: ml }
+steps:
+  - title: Opinia czy hipoteza?
+    text: '„Herbata z kubka z pokrywką jest smaczniejsza” – to **opinia**, smaku nie zmierzy termometr. „Pokrywka spowalnia stygnięcie, bo zatrzymuje parę” – to **hipoteza**: przewiduje wynik, który da się zmierzyć.'
+    state: { pokrywka: false, objetosc: 250, pokoj: 20 }
+  - title: Próba kontrolna
+    text: 'Dwa jednakowe kubki, po 250 ml herbaty o temperaturze 90 °C, pokój 20 °C. Kubek A zostaje bez zmian – to **próba kontrolna**. Z nim porównamy kubek B.'
+    focus: kubek-a
+    state: { pokrywka: false, objetosc: 250, pokoj: 20 }
+  - title: Przewidź
+    text: '**Przewidywanie** z hipotezy: po 15 minutach przykryta herbata w kubku B będzie cieplejsza niż w A. Hipotezę **obaliłby** wynik, w którym B jest tak samo ciepły jak A albo chłodniejszy.'
+    focus: pokrywka
+    state: { pokrywka: true, objetosc: 250 }
+  - title: Sprawdź
+    text: 'Po 15 minutach: kubek A ok. $64{,}6\ ^\circ\text{C}$, kubek B ok. $74{,}7\ ^\circ\text{C}$. Przewidywanie się sprawdziło – hipoteza **przetrwała test**. Nie jest „udowodniona na zawsze”: kolejne próby mogą ją jeszcze podważyć.'
+    state: { pokrywka: true, objetosc: 250 }
+  - title: Nowa hipoteza
+    text: '„Im więcej herbaty, tym szybciej stygnie, bo ma więcej ciepła do oddania.” Przewidywanie: 400 ml w kubku B po 15 minutach będzie **chłodniejsze** niż 250 ml w kubku A. Pokrywkę zdejmujemy – zmieniamy tylko ilość.'
+    focus: kubek-b
+    state: { pokrywka: false, objetosc: 400 }
+  - title: Hipoteza obalona
+    text: 'Wynik: kubek B (400 ml) ok. $67{,}6\ ^\circ\text{C}$, kubek A ok. $64{,}6\ ^\circ\text{C}$. Większa porcja stygnie **wolniej** – przewidywanie się nie sprawdziło. To nie porażka: dowiedzieliśmy się, jak jest naprawdę.'
+    state: { pokrywka: false, objetosc: 400 }
+  - title: Popraw i sprawdź jeszcze raz
+    text: 'Poprawiona hipoteza: „mniejsza porcja stygnie szybciej”. Nowe przewidywanie dla 100 ml: chłodniej niż w A. Wynik: ok. $58\ ^\circ\text{C}$ wobec $64{,}6\ ^\circ\text{C}$ – zgodnie z przewidywaniem. W prawdziwym badaniu każdą próbę trzeba jeszcze **powtórzyć** kilka razy.'
+    focus: kubek-b
+    state: { pokrywka: false, objetosc: 100 }
+parts:
+  - id: kubek-a
+    name: Kubek A – próba kontrolna
+    text: '250 ml herbaty, bez pokrywki. Jego warunków nie zmieniamy – dopiero różnica między A i B mówi, czy badany czynnik zadziałał.'
+  - id: kubek-b
+    name: Kubek B – układ badany
+    text: W tym kubku zmieniamy jedną rzecz naraz – pokrywkę albo ilość herbaty.
+  - id: termometr
+    name: Termometry
+    text: Sondy termometrów elektronicznych w obu kubkach. Mierzą to samo w tym samym czasie.
+  - id: pokrywka
+    name: Pokrywka
+    text: Ogranicza parowanie i ucieczkę ciepłego powietrza znad herbaty.
+  - id: para
+    name: Para nad kubkiem
+    text: Parowanie zabiera energię – dlatego otwarta herbata stygnie szybciej.
+  - id: wykres
+    name: Wykres temperatury
+    text: 'Temperatura w czasie dla obu kubków (punkty co 2 minuty): niebieski – kubek A, różowy – kubek B. Wynik porównujemy z przewidywaniem.'
+```
+
 ```steps
 title: Pętla dociekania naukowego
 steps:
