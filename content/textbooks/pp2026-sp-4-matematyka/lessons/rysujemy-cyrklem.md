@@ -16,6 +16,49 @@ Na boisku do narysowania okręgu wystarczył sznurek i kreda. W zeszycie rolę r
 
 Początkowo cyrkiel potrafi się ślizgać po kartce albo rozjeżdżać w połowie kółka. Zobacz pięć prostych zasad, dzięki którym Twoje okręgi wyjdą idealnie równe już od pierwszej próby.
 
+```scene
+model: matematyka/kolo-i-okrag
+title: Cyrkiel z góry
+caption: Ustaw rozwartość cyrkla na linijce, a potem obróć cyrkiel wokół igły (suwakiem albo przeciągając grafit).
+height: 440
+params: { tryb: cyrkiel }
+controls:
+  - { id: rozwartosc, label: Rozwartość cyrkla, type: slider, min: 1, max: 4.5, step: 0.5, value: 3, unit: cm }
+  - { id: obrot, label: Obrót cyrkla, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+steps:
+  - title: Igła w punkcie S
+    text: 'Igła cyrkla stoi w punkcie $S$ – to będzie **środek** okręgu.'
+    focus: srodek
+    state: { rozwartosc: 3, obrot: 0 }
+  - title: Rozwartość na linijce
+    text: 'Igła przy **zerze** linijki, grafit przy kresce **3**. Rozwartość cyrkla to **promień**: $r = 3\text{ cm}$.'
+    focus: linijka
+    state: { rozwartosc: 3, obrot: 0 }
+  - title: Obracamy za główkę
+    text: 'Trzymamy cyrkiel za główkę i obracamy go wokół igły. Rozwartość się nie zmienia.'
+    focus: cyrkiel
+    state: { rozwartosc: 3, obrot: 200 }
+  - title: Pełny obrót
+    text: 'Po pełnym obrocie mamy okrąg o promieniu 3 cm. Każdy jego punkt jest 3 cm od $S$.'
+    state: { rozwartosc: 3, obrot: 360 }
+  - title: Większa rozwartość
+    text: 'Szerzej rozstawione nóżki – większy promień, większy okrąg. Ustaw suwak sam i narysuj swój okrąg.'
+    state: { rozwartosc: 4.5, obrot: 360 }
+parts:
+  - id: cyrkiel
+    name: Cyrkiel
+    text: 'Igła trzyma środek, grafit rysuje. Odległość między nimi to promień.'
+  - id: linijka
+    name: Linijka
+    text: 'Igłę przykładamy do **zera**, grafit do kreski z długością promienia.'
+  - id: srodek
+    name: Środek S
+    text: 'Miejsce wbicia igły.'
+  - id: okrag
+    name: Okrąg
+    text: 'Linia narysowana grafitem – wszystkie jej punkty są tak samo daleko od $S$.'
+```
+
 ```steps
 title: Rysujemy dokładny okrąg cyrklem
 steps:
@@ -49,6 +92,52 @@ text: '**Promień** to odcinek łączący środek okręgu z punktem na okręgu. 
 
 ## Dlaczego średnica jest najdłuższą cięciwą i równa się dwóm promieniom?
 
+```scene
+model: matematyka/kolo-i-okrag
+title: Przesuwana cięciwa
+caption: Przeciągnij zieloną cięciwę w górę albo w dół (albo użyj suwaka). Patrz, jak zmienia się jej długość.
+height: 440
+params: { tryb: cieciwa, r: 4 }
+controls:
+  - { id: h, label: Odległość cięciwy od środka, type: slider, min: 0, max: 3.8, step: 0.2, value: 3.2, unit: cm }
+  - { id: promienie, label: Promienie do końców, type: toggle, value: false }
+steps:
+  - title: Krótka cięciwa
+    text: 'Cięciwa $AB$ blisko brzegu jest krótka. Jej oba końce leżą na okręgu.'
+    focus: cieciwa
+    state: { h: 3.6, promienie: false }
+  - title: Bliżej środka
+    text: 'Przesuwamy cięciwę w stronę środka $S$ – robi się coraz dłuższa. Przerywana linia to średnica, z którą ją porównujemy.'
+    state: { h: 2.4, promienie: false }
+  - title: Jeszcze bliżej
+    text: 'Cięciwa prawie dogania średnicę, ale nadal jest krótsza.'
+    state: { h: 1.2, promienie: false }
+  - title: Przez środek
+    text: 'Cięciwa przechodzi przez $S$ – to **średnica**. Dłuższej cięciwy nie ma!'
+    focus: cieciwa
+    state: { h: 0, promienie: false }
+  - title: Dwa promienie
+    text: 'Średnica to dwa promienie w jednej linii: $d = r + r = 2 \cdot r = 8\text{ cm}$.'
+    focus: promien
+    state: { h: 0, promienie: true }
+  - title: Ominąć środek
+    text: 'Każda inna cięciwa omija środek bokiem. Promienie $SA$ i $SB$ tworzą wtedy „daszek”, a cięciwa jest krótsza niż $r + r$.'
+    state: { h: 2, promienie: true }
+parts:
+  - id: cieciwa
+    name: Cięciwa AB
+    text: 'Odcinek łączący dwa punkty okręgu. Najdłuższa jest wtedy, gdy przechodzi przez środek.'
+  - id: srednica
+    name: Średnica dla porównania
+    text: 'Przerywana linia przez środek. Rzut cięciwy na nią jest zawsze krótszy.'
+  - id: promien
+    name: Promienie
+    text: 'Odcinki od środka do końców cięciwy – każdy ma długość $r$.'
+  - id: srodek
+    name: Środek S
+    text: 'Gdy cięciwa przez niego przechodzi, jest średnicą.'
+```
+
 Spójrz na średnicę $AB$ przechodzącą przez środek $S$. Podziel ją wzrokiem dokładnie w punkcie $S$:
 
 - od brzegu $A$ do środka $S$ biegnie jeden promień (długość $r$),
@@ -69,6 +158,41 @@ text: '**Średnica to najdłuższa cięciwa okręgu** i zawsze ma długość ró
 ## Pułapka z rozstawem cyrkla!
 
 Dawid dostał polecenie: *Narysuj okrąg o średnicy 8 cm*. Rozstawił nóżki cyrkla na 8 cm i narysował wielki okrąg, który prawie nie zmieścił się w zeszycie! Gdzie popełnił błąd?
+
+```scene
+model: matematyka/kolo-i-okrag
+title: Pułapka Dawida
+caption: Zadanie – okrąg o średnicy 8 cm. Ustaw rozwartość cyrkla i obróć go.
+height: 440
+params: { tryb: cyrkiel, srednica: 8 }
+controls:
+  - { id: rozwartosc, label: Rozwartość cyrkla, type: slider, min: 1, max: 8, step: 0.5, value: 8, unit: cm }
+  - { id: obrot, label: Obrót cyrkla, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+steps:
+  - title: Rozwartość 8 cm
+    text: 'Dawid rozstawił cyrkiel na **8 cm**. Grafit wylądował daleko poza kartką!'
+    state: { rozwartosc: 8, obrot: 0 }
+  - title: Za duży okrąg
+    text: 'Rozwartość to **promień**. Okrąg o promieniu 8 cm ma średnicę aż **16 cm**.'
+    state: { rozwartosc: 8, obrot: 360 }
+  - title: Dzielimy przez 2
+    text: 'Średnica 8 cm, więc promień $8\text{ cm} : 2 = 4\text{ cm}$. Tyle ustawiamy na linijce.'
+    focus: linijka
+    state: { rozwartosc: 4, obrot: 0 }
+  - title: Dobry okrąg
+    text: 'Okrąg o promieniu 4 cm ma średnicę $2 \cdot 4\text{ cm} = 8\text{ cm}$ – dokładnie tyle, ile w poleceniu.'
+    state: { rozwartosc: 4, obrot: 360 }
+parts:
+  - id: linijka
+    name: Linijka
+    text: 'Odmierzamy na niej **promień**, nie średnicę.'
+  - id: cyrkiel
+    name: Cyrkiel
+    text: 'Odległość igły od grafitu to promień rysowanego okręgu.'
+  - id: okrag
+    name: Okrąg
+    text: 'Różowy, gdy rozwartość równa się średnicy z polecenia – wtedy okrąg jest dwa razy za duży.'
+```
 
 ```callout
 kind: uwaga

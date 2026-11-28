@@ -26,6 +26,57 @@ title: Prostokąt
 text: '**Prostokąt** to czworokąt, który ma **wszystkie cztery kąty proste**.'
 ```
 
+```scene
+model: matematyka/wielokaty
+title: Własności prostokąta
+caption: Wybierz własność, a scena ją podświetli. Suwakami zmienisz długości boków.
+height: 440
+params: { tryb: prostokat }
+controls:
+  - { id: a, label: Bok AB, type: slider, min: 1, max: 8, step: 1, value: 5, unit: cm }
+  - { id: b, label: Bok AD, type: slider, min: 1, max: 6, step: 1, value: 3, unit: cm }
+  - id: wlasnosc
+    label: Pokaż
+    type: choice
+    options: [{ value: katy-proste, label: kąty }, { value: boki-rownolegle, label: równoległe }, { value: boki-rowne, label: równe }, { value: przekatne, label: przekątne }]
+steps:
+  - title: Cztery kąty proste
+    text: 'Prostokąt to czworokąt, który ma **wszystkie cztery kąty proste**. Tu ma boki 5 cm i 3 cm.'
+    focus: katy-proste
+    state: { a: 5, b: 3, wlasnosc: katy-proste }
+  - title: Boki przeciwległe są równoległe
+    text: 'Niebieskie boki $AB$ i $DC$ leżą naprzeciw siebie – są **równoległe**. Fioletowe $AD$ i $BC$ także.'
+    focus: boki-rownolegle
+    state: { a: 5, b: 3, wlasnosc: boki-rownolegle }
+  - title: I mają równe długości
+    text: 'Kreski na bokach oznaczają równe długości: $AB = DC = 5\text{ cm}$, $AD = BC = 3\text{ cm}$.'
+    focus: boki-rowne
+    state: { a: 5, b: 3, wlasnosc: boki-rowne }
+  - title: Przekątne
+    text: 'Przekątne $AC$ i $BD$ są **równe** i przecinają się w punkcie $S$ dokładnie **w połowie**.'
+    focus: przekatne
+    state: { a: 5, b: 3, wlasnosc: przekatne }
+  - title: Inny prostokąt
+    text: 'Zmieniamy boki na 8 cm i 2 cm. Własności zostają te same – mają je wszystkie prostokąty.'
+    state: { a: 8, b: 2, wlasnosc: przekatne }
+parts:
+  - id: katy-proste
+    name: Kąty proste
+    text: 'Wszystkie cztery kąty prostokąta są proste – to jego definicja.'
+  - id: boki-rownolegle
+    name: Boki równoległe
+    text: 'Boki przeciwległe są równoległe, a boki sąsiednie – prostopadłe.'
+  - id: boki-rowne
+    name: Boki równe
+    text: 'Boki przeciwległe mają jednakową długość.'
+  - id: przekatne
+    name: Przekątne
+    text: 'Są równe i dzielą się na połowy.'
+  - id: srodek
+    name: Punkt S
+    text: 'Punkt przecięcia przekątnych – środek prostokąta.'
+```
+
 Z tego jednego warunku – czterech kątów prostych – od razu wynikają bardzo przydatne własności prostokąta:
 
 - **Boki przeciwległe** (leżące naprzeciwko siebie) są **równoległe** i mają **jednakową długość**.
@@ -35,6 +86,57 @@ Z tego jednego warunku – czterech kątów prostych – od razu wynikają bardz
 Wyobraź sobie prostokątną kopertę o wymiarach 16 cm na 10 cm. Górna i dolna krawędź mają po 16 cm i biegną równolegle do siebie. Lewa i prawa krawędź mają po 10 cm i również są równoległe. Jeśli narysujesz obie przekątne z rogu do rogu, przetną się dokładnie na środku koperty, tworząc cztery równe połówki!
 
 ## A czym wyróżnia się kwadrat?
+
+```scene
+model: matematyka/wielokaty
+title: Od prostokąta do kwadratu
+caption: Skracaj bok AB suwakiem, aż zrówna się z bokiem AD. Przełącznikami obrócisz figurę i pochylisz jej boki.
+height: 440
+params: { tryb: prostokat }
+controls:
+  - { id: a, label: Bok AB, type: slider, min: 1, max: 8, step: 1, value: 7, unit: cm }
+  - { id: b, label: Bok AD, type: slider, min: 1, max: 6, step: 1, value: 3, unit: cm }
+  - id: wlasnosc
+    label: Pokaż
+    type: choice
+    options: [{ value: boki-rowne, label: równe boki }, { value: katy-proste, label: kąty }, { value: przekatne, label: przekątne }]
+  - { id: obroc, label: Postaw na rogu, type: toggle, value: false }
+  - { id: przechyl, label: Pochyl boki, type: slider, min: 0, max: 30, step: 5, value: 0, unit: "°" }
+steps:
+  - title: Długi prostokąt
+    text: 'Prostokąt 7 cm na 3 cm. Dwie pary równych boków – ale pary są różne.'
+    state: { a: 7, b: 3, wlasnosc: boki-rowne, obroc: false, przechyl: 0 }
+  - title: Skracamy
+    text: 'Skracamy boki $AB$ i $DC$. Kąty cały czas są proste – to nadal prostokąt.'
+    state: { a: 5, b: 3, wlasnosc: boki-rowne, obroc: false, przechyl: 0 }
+  - title: Kwadrat
+    text: 'Przy 3 cm wszystkie cztery boki są równe – to **kwadrat**. Wciąż ma cztery kąty proste, więc jest też **prostokątem**.'
+    focus: boki-rowne
+    state: { a: 3, b: 3, wlasnosc: boki-rowne, obroc: false, przechyl: 0 }
+  - title: Przekątne kwadratu
+    text: 'Przekątne kwadratu są równe, dzielą się na połowy i przecinają się **pod kątem prostym**.'
+    focus: przekatne
+    state: { a: 3, b: 3, wlasnosc: przekatne, obroc: false, przechyl: 0 }
+  - title: Kwadrat na rogu
+    text: 'Obracamy kwadrat – stoi „na rogu” jak znak drogowy. Boki i kąty się nie zmieniły: to nadal **kwadrat**.'
+    state: { a: 3, b: 3, wlasnosc: katy-proste, obroc: true, przechyl: 0 }
+  - title: Pochylone boki
+    text: 'Te same cztery boki po 3 cm, ale pochylone. Kąty przestały być proste (dwa ostre, dwa rozwarte) – to **romb**, a nie kwadrat.'
+    state: { a: 3, b: 3, wlasnosc: katy-proste, obroc: false, przechyl: 25 }
+parts:
+  - id: boki-rowne
+    name: Równe boki
+    text: 'Te same kreski = te same długości. W kwadracie wszystkie cztery boki mają jedną kreskę.'
+  - id: katy-proste
+    name: Kąty
+    text: 'Kwadrat i każdy prostokąt mają cztery kąty proste. Różowe łuki – kąty, które nie są proste.'
+  - id: przekatne
+    name: Przekątne
+    text: 'W kwadracie przecinają się pod kątem prostym, w podłużnym prostokącie – nie.'
+  - id: srodek
+    name: Punkt S
+    text: 'Punkt przecięcia przekątnych.'
+```
 
 Teraz wyobraź sobie, że skracasz dłuższe boki prostokąta aż do chwili, gdy wszystkie cztery krawędzie staną się dokładnie równe. Właśnie powstaje **kwadrat**.
 

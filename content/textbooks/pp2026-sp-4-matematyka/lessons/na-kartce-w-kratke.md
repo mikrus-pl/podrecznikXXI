@@ -34,6 +34,50 @@ Wyobraź sobie małego robota chodzącego tylko po liniach kratek – w prawo, w
 
 Jeśli teraz postawisz drugiego robota w innym punkcie $C$ i wydasz mu **dokładnie takie samo polecenie** – 3 kratki w prawo i 2 kratki w górę – to dotrze do punktu $D$. Odcinki $AB$ i $CD$ mają identyczne nachylenie. Są więc **równoległe** (a przy okazji mają też taką samą długość)!
 
+```scene
+model: matematyka/ekierka-i-linijka
+title: Schodki po kratkach
+caption: Ustaw kroki suwakami. Niebieski krok idzie w bok, fioletowy w górę albo w dół. Włącz „Drugi robot”, żeby powtórzyć te same kroki z punktu C.
+height: 460
+params: { tryb: kratka, prostokat: false }
+controls:
+  - { id: dx, label: W prawo, type: slider, min: 0, max: 5, step: 1, value: 1 }
+  - { id: dy, label: W górę (minus = w dół), type: slider, min: -3, max: 3, step: 1, value: 1 }
+  - { id: rownolegly, label: Drugi robot z punktu C, type: toggle, value: false }
+steps:
+  - title: Przekątna kratki
+    text: 'Odcinek $AB$ idzie **1 w prawo i 1 w górę** – po przekątnej jednej kratki.'
+    focus: odcinek-ab
+    state: { dx: 1, dy: 1, rownolegly: false }
+  - title: Liczymy schodek
+    text: 'Teraz $AB$ idzie **3 w prawo** (niebieski krok) i **2 w górę** (fioletowy krok). Tak zapisujemy każdy odcinek po kratkach.'
+    focus: schodek
+    state: { dx: 3, dy: 2, rownolegly: false }
+  - title: Drugi robot
+    text: 'Z punktu $C$ wykonujemy **dokładnie te same kroki**: 3 w prawo i 2 w górę. Dochodzimy do $D$.'
+    state: { dx: 3, dy: 2, rownolegly: true }
+  - title: Te same kroki – równoległe
+    text: 'Odcinki $AB$ i $CD$ mają takie samo nachylenie: $AB \parallel CD$. Mają też tę samą długość.'
+    focus: rownolegly
+    state: { dx: 3, dy: 2, rownolegly: true }
+  - title: Schodek w dół
+    text: 'Kroki mogą prowadzić w dół: **3 w prawo, 1 w dół**. Drugi robot znów robi to samo – i znów wychodzi odcinek równoległy.'
+    state: { dx: 3, dy: -1, rownolegly: true }
+parts:
+  - id: odcinek-ab
+    name: Odcinek AB
+    text: 'Łączy narożniki kratek, więc da się go opisać krokami.'
+  - id: schodek
+    name: Schodek
+    text: 'Niebieski krok – ile kratek w bok, fioletowy – ile w górę albo w dół.'
+  - id: rownolegly
+    name: Odcinek CD
+    text: 'Te same kroki z innego punktu – odcinek równoległy do $AB$.'
+  - id: kratki
+    name: Kratki
+    text: 'Bok kratki w zeszycie ma 5 mm. Linie kratek są poziome i pionowe – prostopadłe do siebie.'
+```
+
 ```steps
 title: Jak narysować odcinek równoległy na kartce w kratkę?
 steps:
@@ -54,6 +98,58 @@ done: Proste jak schodki!
 A jak bez ekierki narysować odcinek **prostopadły** do ukośnego odcinka, na przykład idącego **3 kratki w prawo i 1 kratkę w górę**? Zobacz, dlaczego ta sztuczka działa za każdym razem!
 
 Wyobraź sobie leżący płasko prostokąt zbudowany z kratek o szerokości **3** i wysokości **1**. Nasz odcinek $AB$ jest jego przekątną (idzie z lewego dolnego rogu do prawego górnego).
+
+```scene
+model: matematyka/ekierka-i-linijka
+title: Obracamy prostokąt o ćwierć obrotu
+caption: Suwak „Obrót” kręci prostokątem wokół punktu A. Zobacz, w co zamieniają się kroki odcinka.
+height: 460
+params: { tryb: kratka, prostokat: true }
+controls:
+  - { id: obrot, label: Obrót, type: slider, min: 0, max: 90, step: 5, value: 0, unit: "°" }
+  - { id: dx, label: W prawo, type: slider, min: 0, max: 5, step: 1, value: 3 }
+  - { id: dy, label: W górę (minus = w dół), type: slider, min: -3, max: 3, step: 1, value: 1 }
+  - { id: pulapka, label: Pułapka – tylko zamiana liczb, type: toggle, value: false }
+steps:
+  - title: Prostokąt 3 na 1
+    text: 'Odcinek $AB$ idzie **3 w prawo i 1 w górę**. Jest przekątną leżącego prostokąta 3 na 1.'
+    focus: prostokat
+    state: { obrot: 0, dx: 3, dy: 1, pulapka: false }
+  - title: Obracamy
+    text: 'Obracamy cały prostokąt wokół punktu $A$ – razem z przekątną i schodkiem.'
+    state: { obrot: 45, dx: 3, dy: 1, pulapka: false }
+  - title: Ćwierć obrotu
+    text: 'Po ćwierci obrotu prostokąt stoi na sztorc. Niebieski bok 3 jest teraz **pionowy**, a fioletowy bok 1 – **poziomy**.'
+    focus: schodek
+    state: { obrot: 90, dx: 3, dy: 1, pulapka: false }
+  - title: Nowe kroki
+    text: 'Obrócony odcinek $AB′$ idzie **1 w lewo i 3 w górę**. Obrócił się o kąt prosty, więc $AB′ \perp AB$.'
+    focus: obrocony
+    state: { obrot: 90, dx: 3, dy: 1, pulapka: false }
+  - title: Pułapka
+    text: 'Same zamienione liczby – **1 w prawo, 3 w górę** – nie wystarczą. Ten odcinek tworzy z $AB$ kąt ostry. Trzeba też odwrócić jeden kierunek.'
+    focus: pulapka
+    state: { obrot: 0, dx: 3, dy: 1, pulapka: true }
+  - title: Twoja kolej
+    text: 'Ustaw inne kroki suwakami (np. **3 w prawo, 2 w górę**) i obróć prostokąt. Zawsze: zamień liczby i odwróć jeden kierunek.'
+    state: { obrot: 90, dx: 3, dy: 2, pulapka: false }
+parts:
+  - id: prostokat
+    name: Prostokąt z kratek
+    text: 'Odcinek $AB$ jest jego przekątną. Obracamy cały prostokąt o ćwierć obrotu.'
+  - id: schodek
+    name: Boki schodka
+    text: 'Niebieski i fioletowy bok obracają się razem z prostokątem – poziomy staje się pionowy.'
+  - id: odcinek-ab
+    name: Odcinek AB
+    text: 'Odcinek wyjściowy – nie rusza się.'
+  - id: obrocony
+    name: Odcinek AB′
+    text: 'Obrócony o kąt prosty, więc prostopadły do $AB$.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Zamiana liczb bez odwrócenia kierunku daje kąt ostry, nie prosty.'
+```
 
 ```steps
 title: Sztuczka z obróconym prostokątem

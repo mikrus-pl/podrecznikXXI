@@ -16,9 +16,100 @@ Staś i Zuzia ćwiczą zbiórkę na WF-ie. Nauczyciel woła: „W prawo zwrot!�
 
 To najprostszy i najgłębszy sposób patrzenia na kąt: **kąt opisuje wielkość obrotu** jednego ramienia wokół wierzchołka. A skoro można się obrócić mocniej niż o kąt rozwarty, poznajmy kąty, które powstają przy jeszcze większych obrotach!
 
+```scene
+model: matematyka/kat-obrot
+title: W prawo zwrot!
+caption: Widok z góry na Stasia. Przerywana linia to kierunek, w którym patrzył na początku. Obracaj go suwakiem albo przeciągnij zieloną linię.
+height: 440
+params: { widok: zwrot }
+controls:
+  - { id: kat, label: Obrót w prawo, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+  - { id: cwiartki, label: Ćwiartki obrotu, type: toggle, value: false }
+steps:
+  - title: Na zbiórce
+    text: 'Staś stoi twarzą na **północ**. Przerywana linia pokazuje kierunek startowy – to nieruchome ramię kąta.'
+    focus: uczen
+    state: { kat: 0, cwiartki: false }
+  - title: „W prawo zwrot!”
+    text: 'Staś obraca się o **ćwierć obrotu** w prawo i patrzy na wschód. Kierunek startowy i nowy kierunek tworzą **kąt prosty**.'
+    state: { kat: 90, cwiartki: false }
+  - title: „W tył zwrot!”
+    text: 'Pół obrotu: Staś patrzy dokładnie w przeciwną stronę, na południe. Oba ramiona leżą na jednej prostej.'
+    state: { kat: 180, cwiartki: false }
+  - title: Dwa razy w prawo
+    text: 'Dwa zwroty w prawo to dwie ćwiartki obrotu. Razem dają **pół obrotu** – tyle samo co „w tył zwrot”.'
+    state: { kat: 180, cwiartki: true }
+  - title: Trzy czwarte
+    text: 'Trzeci zwrot w prawo: Staś patrzy na zachód. Obrót jest większy niż pół, ale mniejszy niż cały.'
+    state: { kat: 270, cwiartki: true }
+  - title: Skok „trzysta sześćdziesiąt”
+    text: 'Pełny obrót – cztery ćwiartki. Staś znów patrzy na północ, a łuk zamknął się w całe kółko.'
+    state: { kat: 360, cwiartki: true }
+parts:
+  - id: uczen
+    name: Staś z góry
+    text: 'Zielony trójkącik to nos – pokazuje, w którą stronę Staś patrzy.'
+  - id: ramie-stale
+    name: Kierunek startowy
+    text: 'Tam Staś patrzył przed obrotem. To nieruchome ramię kąta.'
+  - id: ramie-ruchome
+    name: Kierunek po obrocie
+    text: 'Obraca się razem ze Stasiem – to drugie ramię kąta.'
+  - id: luk
+    name: Łuk obrotu
+    text: 'Pokazuje, o ile Staś się obrócił: ćwierć, pół albo cały obrót.'
+```
+
 ## Podróż wskazówki wokół tarczy zegara
 
 Wyobraź sobie zegar, na którym jedna wskazówka stoi nieruchomo na liczbie 12, a druga zaczyna od 12 i powoli obraca się zgodnie z ruchem zegara. Śledź kolejne etapy jej drogi!
+
+```scene
+model: matematyka/kat-obrot
+title: Wskazówka wokół tarczy
+caption: Niebieska wskazówka stoi na 12, zielona obraca się zgodnie z ruchem wskazówek zegara. Przeciągnij ją albo użyj suwaka.
+height: 460
+params: { widok: zegar }
+controls:
+  - { id: kat, label: Obrót wskazówki, type: slider, min: 0, max: 360, step: 6, value: 30, unit: "°" }
+  - { id: cwiartki, label: Ćwiartki obrotu, type: toggle, value: false }
+  - { id: stopnie, label: Stopnie, type: toggle, value: false }
+steps:
+  - title: Małe drgnięcie
+    text: 'Wskazówka przeszła z 12 na 1. To mniej niż ćwierć obrotu – **kąt ostry**.'
+    state: { kat: 30, cwiartki: false, stopnie: false }
+  - title: Ćwierć obrotu
+    text: 'Wskazówka na 3: ćwierć tarczy, 15 minut. To **kąt prosty**.'
+    state: { kat: 90, cwiartki: true, stopnie: false }
+  - title: Między 3 a 6
+    text: 'Wskazówka na 5: więcej niż ćwierć, mniej niż pół obrotu – **kąt rozwarty**.'
+    state: { kat: 150, cwiartki: true, stopnie: false }
+  - title: Pół obrotu
+    text: 'Wskazówka na 6. Obie wskazówki leżą na jednej prostej – to **kąt półpełny**, czyli **2 kąty proste**.'
+    state: { kat: 180, cwiartki: true, stopnie: false }
+  - title: Dalej niż połowa
+    text: 'Wskazówka na 9: trzy czwarte tarczy, 45 minut. Łuk zajmuje już więcej niż pół koła – to **kąt wklęsły**.'
+    state: { kat: 270, cwiartki: true, stopnie: false }
+  - title: Pełny obrót
+    text: 'Wskazówka wróciła na 12 po 60 minutach. Łuk otacza wierzchołek dookoła – **kąt pełny**, czyli **4 kąty proste**.'
+    state: { kat: 360, cwiartki: true, stopnie: false }
+  - title: Stopnie
+    text: 'Pełny obrót podzielono na **360 stopni**. Ćwierć obrotu to $90°$, pół obrotu to $180°$. Przesuwaj wskazówkę i patrz na miarę.'
+    state: { kat: 90, cwiartki: true, stopnie: true }
+parts:
+  - id: tarcza
+    name: Tarcza zegara
+    text: 'Dwanaście liczb dzieli pełny obrót na 12 równych części. Co trzy liczby – ćwierć obrotu.'
+  - id: ramie-stale
+    name: Wskazówka na 12
+    text: 'Stoi w miejscu – to nieruchome ramię kąta.'
+  - id: ramie-ruchome
+    name: Wskazówka obracana
+    text: 'Obraca się zgodnie z ruchem zegara. Jej obrót to wielkość kąta.'
+  - id: luk
+    name: Łuk
+    text: 'Zawsze patrz na łuk: przy kącie wklęsłym zajmuje więcej niż pół koła, przy kącie pełnym – całe kółko.'
+```
 
 ```steps
 title: Od małego drgnięcia do pełnego obrotu

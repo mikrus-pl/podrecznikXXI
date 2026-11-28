@@ -30,6 +30,60 @@ title: Wielokąt i jego elementy
 text: '**Wielokąt** to figura ograniczona łamaną zamkniętą, której odcinki się nie przecinają – **razem z jej wnętrzem**. Odcinki brzegu to **boki**, punkty ich spotkania to **wierzchołki**, a kąty wewnątrz figury przy wierzchołkach to **kąty wielokąta**.'
 ```
 
+Zbuduj własny wielokąt: zmieniaj liczbę wierzchołków i przeciągaj je palcem albo myszą.
+
+```scene
+model: matematyka/wielokaty
+title: Pinezki i sznurek
+caption: Suwak zmienia liczbę pinezek. Przeciągaj wierzchołki – i spróbuj skrzyżować boki, żeby zobaczyć, co się stanie.
+height: 440
+params: { tryb: wielokat }
+controls:
+  - { id: n, label: Liczba wierzchołków, type: slider, min: 3, max: 8, step: 1, value: 3 }
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    options: [{ value: nic, label: nic }, { value: boki, label: boki }, { value: wierzcholki, label: wierzchołki }, { value: katy, label: kąty }]
+steps:
+  - title: Trzy pinezki
+    text: 'Trzy pinezki i sznurek dookoła – powstał **trójkąt**. Brzeg to zamknięta łamana z trzech odcinków.'
+    state: { n: 3, pokaz: nic }
+  - title: Boki
+    text: 'Odcinki brzegu to **boki**. Trójkąt ma 3 boki.'
+    focus: boki
+    state: { n: 3, pokaz: boki }
+  - title: Pięć pinezek
+    text: 'Dokładamy pinezki: teraz jest ich 5. Policz boki – też 5. To **pięciokąt**.'
+    state: { n: 5, pokaz: boki }
+  - title: Wierzchołki
+    text: 'Punkty, w których spotykają się boki, to **wierzchołki**. Pięciokąt ma 5 wierzchołków: $A$, $B$, $C$, $D$, $E$ – po kolei wzdłuż brzegu.'
+    focus: wierzcholki
+    state: { n: 5, pokaz: wierzcholki }
+  - title: Kąty
+    text: 'Przy każdym wierzchołku, po stronie wnętrza, jest **kąt wielokąta**. Boków, wierzchołków i kątów jest zawsze tyle samo.'
+    focus: katy
+    state: { n: 5, pokaz: katy }
+  - title: Wgniecenie
+    text: 'Przeciągnij jeden wierzchołek do środka figury. Kąt przy nim zrobi się różowy – to **kąt wklęsły**. Figura nadal jest pięciokątem!'
+    state: { n: 5, pokaz: katy }
+  - title: Ośmiokąt
+    text: 'Osiem wierzchołków – **ośmiokąt**, jak znak STOP. Spróbuj przeciągnąć wierzchołek tak, żeby boki się skrzyżowały: wtedy figura przestaje być wielokątem.'
+    state: { n: 8, pokaz: nic }
+parts:
+  - id: boki
+    name: Boki
+    text: 'Odcinki tworzące brzeg wielokąta. Nie mogą się krzyżować.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Punkty spotkania sąsiednich boków. Czytamy je po kolei wzdłuż brzegu: $ABCDE$, nie $ACBDE$.'
+  - id: katy
+    name: Kąty wielokąta
+    text: 'Kąty przy wierzchołkach, od strony wnętrza. Różowy łuk to kąt wklęsły – „wgniecenie”.'
+  - id: wnetrze
+    name: Wnętrze
+    text: 'Wielokąt to brzeg **razem z wnętrzem**.'
+```
+
 ## Jak nazywamy wielokąty?
 
 Zauważ niezwykłą prawidłowość: w każdym wielokącie **liczba boków, liczba wierzchołków i liczba kątów są zawsze sobie równe**! Od tej liczby pochodzi nazwa figury:
@@ -63,6 +117,50 @@ text: '**Przekątna wielokąta** to odcinek łączący dwa **niesąsiednie** wie
 ```
 
 Sprawdźmy razem, ile przekątnych mają pierwsze cztery wielokąty! Odsłaniaj kolejne kroki, a odkryjesz sprytny wzór ukryty w liczbach.
+
+```scene
+model: matematyka/wielokaty
+title: Skróty przez podwórko
+caption: Wybierz „przekątne z A”, żeby zobaczyć skróty z jednej furtki, albo „wszystkie przekątne”. Zmieniaj liczbę wierzchołków.
+height: 440
+params: { tryb: wielokat }
+controls:
+  - { id: n, label: Liczba wierzchołków, type: slider, min: 3, max: 8, step: 1, value: 4 }
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    options: [{ value: z-jednego, label: przekątne z A }, { value: przekatne, label: wszystkie przekątne }]
+steps:
+  - title: Trójkąt
+    text: 'Z wierzchołka $A$ prowadzą tylko boki – do sąsiadów $B$ i $C$. Skrótu nie ma: **0 przekątnych**.'
+    state: { n: 3, pokaz: z-jednego }
+  - title: Czworokąt – z jednej furtki
+    text: 'Z $A$ pomijamy samo $A$ i dwóch sąsiadów (niebieskie boki). Zostaje **1 przekątna**: $AC$.'
+    focus: przekatne
+    state: { n: 4, pokaz: z-jednego }
+  - title: Czworokąt – wszystkie
+    text: 'Druga przekątna łączy $B$ i $D$. Razem **2 przekątne**.'
+    state: { n: 4, pokaz: przekatne }
+  - title: Pięciokąt
+    text: 'Z każdego wierzchołka wychodzą $5 - 3 = 2$ przekątne. Razem $5 \cdot 2 : 2 = 5$ – w środku powstaje gwiazda.'
+    state: { n: 5, pokaz: przekatne }
+  - title: Sześciokąt
+    text: 'Z jednego wierzchołka: $6 - 3 = 3$ przekątne.'
+    state: { n: 6, pokaz: z-jednego }
+  - title: Wszystkie w sześciokącie
+    text: 'Każdą przekątną liczymy z obu końców, więc dzielimy przez 2: $6 \cdot 3 : 2 = 9$.'
+    state: { n: 6, pokaz: przekatne }
+parts:
+  - id: przekatne
+    name: Przekątne
+    text: 'Odcinki łączące **niesąsiednie** wierzchołki – skróty przez środek.'
+  - id: boki
+    name: Boki
+    text: 'Łączą sąsiednie wierzchołki. Niebieskie boki prowadzą od $A$ do jego sąsiadów – tam przekątnych nie ma.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Przeciągnij je – liczba przekątnych się nie zmienia, dopóki figura jest wielokątem.'
+```
 
 ```steps
 title: Liczymy przekątne krok po kroku

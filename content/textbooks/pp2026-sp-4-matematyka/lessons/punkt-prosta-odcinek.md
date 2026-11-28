@@ -16,6 +16,47 @@ Maja i Kacper układają grę terenową w parku. Rozkładają mapę na gładkim 
 
 W matematyce wszystko zaczyna się właśnie od takich prostych kształtów na **płaszczyźnie**. Wyobraź sobie gładką kartkę, która nie ma brzegów i ciągnie się w każdą stronę bez końca – to właśnie jest płaszczyzna. Na niej leżą cztery podstawowe figury geometryczne: punkt, odcinek, półprosta i prosta.
 
+```scene
+model: matematyka/punkty-i-odcinki
+title: Pinezki, sznurek i latarka
+caption: Wybierz figurę i przeciągaj punkty A i B. Patrz, ile końców ma każda figura.
+height: 420
+params: { tryb: figury }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    options: [{ value: punkt, label: punkty }, { value: odcinek, label: odcinek AB }, { value: polprosta-ab, label: półprosta AB }, { value: polprosta-ba, label: półprosta BA }, { value: prosta, label: prosta AB }]
+steps:
+  - title: Punkty
+    text: 'Dwie pinezki na mapie to dwa **punkty**: $A$ i $B$. Punkt to samo położenie – nie ma długości ani grubości.'
+    focus: punkt-a
+    state: { figura: punkt }
+  - title: Odcinek
+    text: 'Napięty sznurek między pinezkami to **odcinek $AB$**. Ma **dwa końce** i można go zmierzyć.'
+    focus: figura
+    state: { figura: odcinek }
+  - title: Półprosta AB
+    text: 'Maja w punkcie $A$ świeci latarką w stronę $B$. Światło zaczyna się w $A$ i biegnie przez $B$ dalej bez końca – to **półprosta $AB$**.'
+    state: { figura: polprosta-ab }
+  - title: Półprosta BA
+    text: 'Teraz świeci Kacper z punktu $B$ w stronę $A$. To **półprosta $BA$** – inna figura, bo ma inny początek.'
+    state: { figura: polprosta-ba }
+  - title: Prosta
+    text: '**Prosta $AB$** biegnie w obie strony bez końca. Strzałki pokazują, że na rysunku widać tylko jej kawałek.'
+    state: { figura: prosta }
+parts:
+  - id: punkt-a
+    name: Punkt A
+    text: 'Punkty oznaczamy wielkimi literami. Przeciągnij go – figura pójdzie za nim.'
+  - id: punkt-b
+    name: Punkt B
+    text: 'Drugi punkt. Odcinek $AB$ i $BA$ to ta sama figura, ale półproste $AB$ i $BA$ – nie.'
+  - id: figura
+    name: Figura
+    text: 'Odcinek – 2 końce, półprosta – 1 początek, prosta – brak końców.'
+```
+
 ```steps
 title: Cztery podstawowe figury na płaszczyźnie
 steps:
@@ -65,6 +106,44 @@ Porównaj wszystkie cztery figury w jednej tabeli:
 | prosta | 0 (brak końców) | nie (nieskończona w obie strony) | $k$, $l$ lub $AB$ | idealnie prosta linia bez końca |
 
 ## Ile prostych przechodzi przez punkty?
+
+```scene
+model: matematyka/punkty-i-odcinki
+title: Ile prostych przez punkty?
+caption: Suwak dokłada proste przez punkt P. Przełącznikami dodasz drugi i trzeci punkt – trzeci możesz przeciągać.
+height: 420
+params: { tryb: przez-punkt }
+controls:
+  - { id: ile, label: Liczba prostych, type: slider, min: 1, max: 12, step: 1, value: 1 }
+  - { id: drugi, label: Drugi punkt, type: toggle, value: false }
+  - { id: trzeci, label: Trzeci punkt, type: toggle, value: false }
+steps:
+  - title: Jedna prosta przez P
+    text: 'Przykładamy linijkę do punktu $P$ i rysujemy prostą.'
+    state: { ile: 1, drugi: false, trzeci: false }
+  - title: Kręcimy linijką
+    text: 'Obracamy linijkę wokół $P$ i rysujemy kolejne proste. Możemy tak bez końca: przez jeden punkt przechodzi **nieskończenie wiele** prostych.'
+    focus: wachlarz
+    state: { ile: 12, drugi: false, trzeci: false }
+  - title: Dwa punkty
+    text: 'Stawiamy drugi punkt. Linijka przyłożona do $A$ i do $B$ jest „zablokowana”: przez dwa punkty przechodzi **dokładnie jedna** prosta.'
+    focus: jedyna-prosta
+    state: { ile: 12, drugi: true, trzeci: false }
+  - title: Trzy pachołki
+    text: 'Trzeci punkt $C$ stoi obok prostej. Przeciągnij go na zieloną prostą – przyklei się, a trzy punkty będą leżeć w jednym rzędzie.'
+    focus: punkt-c
+    state: { ile: 1, drugi: true, trzeci: true }
+parts:
+  - id: wachlarz
+    name: Proste przez jeden punkt
+    text: 'Wyglądają jak szprychy koła. Można ich narysować nieskończenie wiele.'
+  - id: jedyna-prosta
+    name: Prosta przez A i B
+    text: 'Przez dwa różne punkty przechodzi dokładnie jedna prosta.'
+  - id: punkt-c
+    name: Trzeci punkt
+    text: 'Zielony – leży na prostej $AB$. Różowy – żadna prosta nie przejdzie przez wszystkie trzy punkty.'
+```
 
 Postaw w zeszycie jeden punkt $P$. Przyłóż linijkę do tego punktu i narysuj prostą. Teraz lekko przekręć linijkę wokół punktu $P$ i narysuj kolejną. Możesz tak kręcić linijką jak wskazówką zegara bez końca!
 

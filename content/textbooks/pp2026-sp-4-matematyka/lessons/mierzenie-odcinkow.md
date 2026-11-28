@@ -16,6 +16,46 @@ Lena i Filip budują karmnik dla ptaków. Muszą przyciąć małą listewkę o d
 
 Spójrz na swoją linijkę. Prawie każda linijka ma przed kreską **0** pusty margines o szerokości kilku milimetrów. Ten zapas chroni początek podziałki przed ścieraniem i wyszczerbieniem. Jeśli przyłożysz do odcinka sam brzeg linijki zamiast kreski **0**, wynik będzie fałszywy – odcinek wyjdzie za długi o szerokość tego marginesu!
 
+```scene
+model: matematyka/punkty-i-odcinki
+title: Przykładamy linijkę
+caption: Przesuwaj linijkę (suwakiem albo przeciągając ją). Różowy pasek to margines przed zerem.
+height: 420
+params: { tryb: linijka, dlugosc: 43 }
+controls:
+  - { id: przesun, label: Kreska przy punkcie A, type: slider, min: -5, max: 40, step: 1, value: -5, unit: mm }
+  - { id: lupa, label: Lupa przy B, type: toggle, value: false }
+steps:
+  - title: Brzeg zamiast zera
+    text: 'Przyłożyliśmy do punktu $A$ sam **brzeg** linijki. Przed zerem jest różowy margines – odczyt przy $B$ wychodzi o 5 mm za mały!'
+    focus: margines
+    state: { przesun: -5, lupa: false }
+  - title: Zero przy A
+    text: 'Przesuwamy linijkę tak, żeby kreska **0** stała dokładnie przy punkcie $A$.'
+    focus: zero
+    state: { przesun: 0, lupa: false }
+  - title: Odczyt przy B
+    text: 'Patrzymy na $B$ prosto z góry. Najpierw pełne centymetry: 4. Potem małe kreski: 3 milimetry. $|AB| = 4\text{ cm } 3\text{ mm}$.'
+    focus: lupa
+    state: { przesun: 0, lupa: true }
+  - title: Inne przyłożenie
+    text: 'A gdy $A$ stoi przy kresce 2? Odczyt przy $B$ to 6 cm 3 mm. Długość to **różnica**: $6\text{ cm } 3\text{ mm} - 2\text{ cm} = 4\text{ cm } 3\text{ mm}$.'
+    state: { przesun: 20, lupa: true }
+parts:
+  - id: margines
+    name: Margines przed zerem
+    text: 'Pusty pasek plastiku przed kreską 0. Nie mierzymy od niego!'
+  - id: zero
+    name: Kreska 0
+    text: 'Od niej zaczynamy – przykładamy ją do pierwszego końca odcinka.'
+  - id: linijka
+    name: Linijka
+    text: 'Duże kreski z liczbami to centymetry, małe – milimetry. Dłuższa kreska w połowie to 5 mm.'
+  - id: lupa
+    name: Lupa
+    text: 'Powiększona podziałka przy punkcie $B$ – tak patrzymy „prosto z góry”.'
+```
+
 ```steps
 title: Jak dokładnie zmierzyć odcinek linijką?
 steps:
@@ -39,6 +79,35 @@ text: 'Długość odcinka $AB$ zapisujemy w pionowych kreskach: $\lvert AB \rver
 ## A co, jeśli linijka jest złamana?
 
 Wyobraź sobie, że ułamał się początek Twojej linijki i podziałka zaczyna się dopiero od **3 cm**. Czy taka linijka nadaje się już tylko do wyrzucenia? Wcale nie!
+
+```scene
+model: matematyka/punkty-i-odcinki
+title: Złamana linijka
+caption: Ta linijka zaczyna się dopiero od 3 cm. Przesuwaj ją i patrz, jak liczymy długość odcinka.
+height: 420
+params: { tryb: linijka, dlugosc: 60, zlamana: true }
+controls:
+  - { id: przesun, label: Kreska przy punkcie A, type: slider, min: 30, max: 40, step: 1, value: 30, unit: mm }
+  - { id: lupa, label: Lupa przy B, type: toggle, value: false }
+steps:
+  - title: Początek przy 3
+    text: 'Punkt $A$ stoi przy kresce **3**, a punkt $B$ przy kresce **9**.'
+    state: { przesun: 30, lupa: false }
+  - title: Liczymy skoki
+    text: 'Między 3 a 9 jest 6 centymetrowych skoków: $9 - 3 = 6\text{ cm}$.'
+    focus: linijka
+    state: { przesun: 30, lupa: false }
+  - title: Inne miejsce, ta sama długość
+    text: 'Przesuwamy linijkę: $A$ przy 3 cm 5 mm, $B$ przy 9 cm 5 mm. Różnica znów wynosi **6 cm** – długość to odległość, a nie numer kreski.'
+    state: { przesun: 35, lupa: true }
+parts:
+  - id: linijka
+    name: Złamana linijka
+    text: 'Podziałka zaczyna się od 3 cm. Nadal można nią mierzyć – odejmując odczyty.'
+  - id: punkt-a
+    name: Początek odcinka
+    text: 'Odczyt przy $A$ odejmujemy od odczytu przy $B$.'
+```
 
 Przyłóż początek odcinka na przykład dokładnie do kreski **3**. Jeśli drugi koniec odcinka wypada przy kresce **9**, wystarczy policzyć, ile centymetrowych „skoków” dzieli 3 od 9:
 

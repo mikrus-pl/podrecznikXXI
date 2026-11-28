@@ -60,6 +60,56 @@ text: 'Dwa krótkie odcinki na kartce mogą się nie stykać, a mimo to **nie by
 
 Każda ekierka ma jeden róg z **kątem prostym** (ten przy dwóch najkrótszych bokach, między którymi stoi znak kąta prostego lub liczby zaczynają się przy narożniku). Zobacz, jak użyć jej do rysowania prostych prostopadłych i równoległych.
 
+```scene
+model: matematyka/ekierka-i-linijka
+title: Ekierka przy prostej k
+caption: Przesuwaj ekierkę wzdłuż prostej k (suwakiem albo palcem), aż jej bok dotknie punktu P. Potem włącz „Rysuj prostą”.
+height: 440
+params: { tryb: prostopadla }
+controls:
+  - { id: ekierka, label: Przesuń ekierkę, type: slider, min: 0, max: 100, step: 1, value: 15 }
+  - { id: rysuj, label: Rysuj prostą, type: toggle, value: false }
+  - { id: odleglosc, label: Najkrótsza droga, type: toggle, value: false }
+steps:
+  - title: Kąt prosty ekierki
+    text: 'Fioletowa ekierka ma jeden róg z **kątem prostym**. Jeden bok tego kąta leży dokładnie na prostej $k$.'
+    focus: ekierka
+    state: { ekierka: 15, rysuj: false, odleglosc: false }
+  - title: Przesuwamy wzdłuż k
+    text: 'Przesuwamy ekierkę po prostej $k$. Dolny bok cały czas leży na $k$ – nie odrywamy go!'
+    state: { ekierka: 40, rysuj: false, odleglosc: false }
+  - title: Bok dotyka P
+    text: 'Stop! Drugi bok kąta prostego dotknął punktu $P$. Punkt świeci na zielono.'
+    focus: punkt-p
+    state: { ekierka: 60, rysuj: false, odleglosc: false }
+  - title: Rysujemy l
+    text: 'Ołówkiem wzdłuż boku ekierki: prosta $l$ przechodzi przez $P$ i tworzy z $k$ **kąt prosty**. Zapisujemy $l \perp k$.'
+    state: { ekierka: 60, rysuj: true, odleglosc: false }
+  - title: Za wcześnie?
+    text: 'Gdy ekierka nie dojedzie do $P$, prosta też będzie prostopadła do $k$, ale **minie punkt $P$**. Dlatego najpierw dosuwamy, potem rysujemy.'
+    state: { ekierka: 45, rysuj: true, odleglosc: false }
+  - title: Najkrótsza droga
+    text: 'Z $P$ do prostej $k$ najkrócej jest wzdłuż $l$: **3 cm**. Ukośny odcinek ma aż **5 cm**. Długość odcinka prostopadłego to **odległość punktu od prostej**.'
+    focus: odleglosc
+    state: { ekierka: 60, rysuj: true, odleglosc: true }
+parts:
+  - id: prosta-k
+    name: Prosta k
+    text: 'Prosta, do której rysujemy prostopadłą. Ciągnie się bez końca w obie strony.'
+  - id: ekierka
+    name: Ekierka
+    text: 'Ma jeden **kąt prosty**. Jeden bok kąta prostego leży na $k$, drugim prowadzimy prostą.'
+  - id: punkt-p
+    name: Punkt P
+    text: 'Przez ten punkt ma przejść nowa prosta. Przez $P$ przechodzi **dokładnie jedna** prosta prostopadła do $k$.'
+  - id: prosta-l
+    name: Prosta l
+    text: 'Prosta prostopadła: $l \perp k$. W miejscu przecięcia rysujemy znak kąta prostego.'
+  - id: odleglosc
+    name: Odległość punktu od prostej
+    text: 'Najkrótszy odcinek z $P$ do $k$ jest prostopadły do $k$. Każdy ukośny jest dłuższy.'
+```
+
 ```steps
 title: Rysujemy prostą prostopadłą do prostej k przez punkt P
 steps:
@@ -75,6 +125,60 @@ done: Umiem narysować prostopadłą!
 ```
 
 A jak narysować prostą równoległą? Wystarczy świetna metoda „szyny i wagonika”, w której ekierka jedzie po nieruchomej linijce!
+
+```scene
+model: matematyka/ekierka-i-linijka
+title: Ekierka jedzie po szynie
+caption: Niebieska linijka leży nieruchomo. Przesuwaj ekierkę po linijce, aż jej dolna krawędź dotrze do punktu P.
+height: 460
+params: { tryb: rownolegla }
+controls:
+  - { id: ekierka, label: Przesuń ekierkę po linijce, type: slider, min: 0, max: 100, step: 1, value: 0 }
+  - { id: rysuj, label: Rysuj prostą, type: toggle, value: false }
+  - { id: odleglosc, label: Mostki między prostymi, type: toggle, value: false }
+steps:
+  - title: Ekierka na prostej a
+    text: 'Jeden bok kąta prostego ekierki leży na prostej $a$.'
+    focus: ekierka
+    state: { ekierka: 0, rysuj: false, odleglosc: false }
+  - title: Linijka – szyna
+    text: 'Do **drugiego** boku kąta prostego dociskamy linijkę. Linijka jest prostopadła do $a$ i odtąd się nie rusza.'
+    focus: linijka
+    state: { ekierka: 0, rysuj: false, odleglosc: false }
+  - title: Wagonik jedzie
+    text: 'Przesuwamy ekierkę wzdłuż linijki. Jej kąt prosty cały czas przylega do linijki – nie odrywamy jej!'
+    state: { ekierka: 35, rysuj: false, odleglosc: false }
+  - title: Krawędź w punkcie P
+    text: 'Krawędź ekierki dotarła do punktu $P$. Trzymamy ekierkę i linijkę nieruchomo.'
+    focus: punkt-p
+    state: { ekierka: 60, rysuj: false, odleglosc: false }
+  - title: Rysujemy b
+    text: 'Prowadzimy prostą $b$ wzdłuż krawędzi. Prosta $a$ i prosta $b$ są **prostopadłe do tej samej linijki**, więc $a \parallel b$.'
+    state: { ekierka: 60, rysuj: true, odleglosc: false }
+  - title: Wszędzie tak samo daleko
+    text: 'Mostki prostopadłe między $a$ i $b$ mają wszędzie **3 cm** – to odległość między prostymi równoległymi.'
+    focus: odleglosc
+    state: { ekierka: 60, rysuj: true, odleglosc: true }
+parts:
+  - id: prosta-a
+    name: Prosta a
+    text: 'Prosta, do której rysujemy równoległą. Znak kąta prostego: $a$ jest prostopadła do linijki.'
+  - id: linijka
+    name: Linijka – szyna
+    text: 'Leży nieruchomo przy drugim boku kąta prostego. Po niej jedzie ekierka.'
+  - id: ekierka
+    name: Ekierka – wagonik
+    text: 'Jedzie po szynie i cały czas tworzy z nią **kąt prosty**.'
+  - id: punkt-p
+    name: Punkt P
+    text: 'Przez ten punkt ma przejść prosta równoległa do $a$.'
+  - id: prosta-b
+    name: Prosta b
+    text: 'Nowa prosta: $b \parallel a$. Nigdy nie przetnie prostej $a$.'
+  - id: odleglosc
+    name: Mostki
+    text: 'Odcinki prostopadłe do obu prostych. Wszystkie mają tę samą długość.'
+```
 
 ```steps
 title: Rysujemy prostą równoległą do prostej a – metoda „szyny”

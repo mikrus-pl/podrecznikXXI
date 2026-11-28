@@ -22,6 +22,54 @@ W matematyce ta różnica jest niezwykle ważna: **hula-hop** przypomina **okrą
 
 Jak bez wielkiego cyrkla narysować na szkolnym asfalcie idealnie równą okrągłą linię do gry? Zobacz, jak poradzili sobie Hania i Antek, mając tylko sznurek i kawałek kredy.
 
+```scene
+model: matematyka/kolo-i-okrag
+title: Sznurek i kreda
+caption: Widok z góry na boisko. Przeciągnij kredę dookoła środka albo użyj suwaka – sznurek cały czas jest napięty.
+height: 440
+params: { tryb: sznurek, r: 2, jedn: m }
+controls:
+  - { id: obrot, label: Obchodzimy środek, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+  - { id: promienie, label: Ślady sznurka, type: toggle, value: false }
+  - { id: kolo, label: Zamaluj wnętrze, type: toggle, value: false }
+steps:
+  - title: Środek S
+    text: 'Hania przytrzymuje koniec sznurka w jednym miejscu. Ten nieruchomy punkt to **środek** $S$.'
+    focus: srodek
+    state: { obrot: 0, promienie: false, kolo: false }
+  - title: Napięty sznurek
+    text: 'Antek naciąga sznurek długości **2 m** i przykłada kredę do jego końca.'
+    focus: promien
+    state: { obrot: 0, promienie: false, kolo: false }
+  - title: Obchodzimy środek
+    text: 'Antek idzie dookoła, a sznurek cały czas jest napięty. Kreda zostawia linię.'
+    state: { obrot: 150, promienie: false, kolo: false }
+  - title: Okrąg
+    text: 'Antek wrócił na start. Linia się zamknęła – to **okrąg**. Długość sznurka to jego **promień**.'
+    focus: okrag
+    state: { obrot: 360, promienie: false, kolo: false }
+  - title: Zawsze 2 metry
+    text: 'Przerywane linie to sznurek w różnych chwilach. Każdy punkt okręgu leży **dokładnie 2 m** od $S$.'
+    state: { obrot: 360, promienie: true, kolo: false }
+  - title: A gdzie jest koło?
+    text: 'Zamalowujemy całe wnętrze razem z brzegiem – powstaje **koło**.'
+    focus: kolo
+    state: { obrot: 360, promienie: false, kolo: true }
+parts:
+  - id: srodek
+    name: Środek S
+    text: 'Nieruchomy koniec sznurka. Od niego mierzymy odległości.'
+  - id: promien
+    name: Promień
+    text: 'Napięty sznurek – odcinek od środka do punktu na okręgu. Zawsze ma tę samą długość.'
+  - id: okrag
+    name: Okrąg
+    text: 'Sama linia: wszystkie punkty w odległości **dokładnie** $r$ od $S$.'
+  - id: kolo
+    name: Koło
+    text: 'Okrąg razem z wnętrzem: punkty w odległości **mniejszej lub równej** $r$ od $S$.'
+```
+
 ```steps
 title: Eksperyment ze sznurkiem na boisku
 steps:
@@ -57,6 +105,56 @@ W języku codziennym często mówimy „koło ratunkowe” albo „koło rowerow
 ## Gdzie mieszka punkt? Sprawdzamy odległość od środka
 
 Wyobraź sobie, że na kartce narysowano koło i jego brzeg (okrąg) o środku $S$ i promieniu $r = 4\text{ cm}$. Zbadamy cztery punkty, mierząc linijką, jak daleko leżą od środka $S$:
+
+```scene
+model: matematyka/kolo-i-okrag
+title: Detektor punktu
+caption: Przeciągnij zielony punkt. Scena mierzy jego odległość od środka S i porównuje ją z promieniem r = 4 cm.
+height: 460
+params: { tryb: punkt, r: 4 }
+controls:
+  - { id: kolo, label: Wnętrze (koło), type: toggle, value: true }
+  - { id: okrag, label: Brzeg (okrąg), type: toggle, value: true }
+  - { id: promienie, label: Pokaż promień, type: toggle, value: true }
+steps:
+  - title: Punkt A
+    text: '$|SA| = 4\text{ cm}$ – tyle, ile promień. $A$ leży na brzegu: należy do **okręgu** i do **koła**.'
+    state: { odl: 4, kier: 40, litera: A, kolo: true, okrag: true, promienie: true }
+  - title: Punkt B
+    text: '$|SB| = 2\text{ cm}$, a $2\text{ cm} < 4\text{ cm}$. $B$ jest w środku placka: należy do koła, ale **nie** do okręgu.'
+    state: { odl: 2, kier: 120, litera: B, kolo: true, okrag: true, promienie: true }
+  - title: Punkt C
+    text: '$|SC| = 5\text{ cm}$, a $5\text{ cm} > 4\text{ cm}$. $C$ uciekł na zewnątrz – nie należy ani do koła, ani do okręgu.'
+    state: { odl: 5, kier: 330, litera: C, kolo: true, okrag: true, promienie: true }
+  - title: Sam środek
+    text: 'Odległość $S$ od środka to $0\text{ cm}$. Środek należy do **koła**, ale nie leży na okręgu!'
+    focus: srodek
+    state: { odl: 0, kier: 0, litera: S, kolo: true, okrag: true, promienie: true }
+  - title: Hula-hop
+    text: 'Zostawiamy sam brzeg, bez wnętrza – jak hula-hop. Do **okręgu** należą tylko punkty dokładnie 4 cm od $S$. Przeciągnij punkt na obręcz.'
+    focus: okrag
+    state: { odl: 2.5, kier: 150, litera: X, kolo: false, okrag: true, promienie: false }
+  - title: Moneta
+    text: 'Brzeg z wnętrzem – jak moneta. Do **koła** należy każdy punkt, który jest najwyżej 4 cm od $S$.'
+    focus: kolo
+    state: { odl: 3, kier: 230, litera: X, kolo: true, okrag: true, promienie: false }
+parts:
+  - id: srodek
+    name: Środek S
+    text: 'Należy do koła, ale nie do okręgu.'
+  - id: okrag
+    name: Okrąg
+    text: 'Punkty w odległości **dokładnie** $r$ od środka.'
+  - id: kolo
+    name: Koło
+    text: 'Okrąg z wnętrzem: odległość od środka **mniejsza lub równa** $r$.'
+  - id: punkt
+    name: Badany punkt
+    text: 'Przeciągnij go. Gdy trafisz na okrąg, punkt sam się do niego przyklei.'
+  - id: odleglosc
+    name: Odległość od środka
+    text: 'Tę liczbę porównujemy z promieniem: mniejsza, równa czy większa?'
+```
 
 - **Punkt $A$** leży w odległości **4 cm** od środka $S$. Leży więc dokładnie na brzegu: należy do **okręgu** i jednocześnie należy do **koła**!
 - **Punkt $B$** leży w odległości **2 cm** od środka $S$. Ponieważ $2\text{ cm} < 4\text{ cm}$, punkt $B$ znajduje się w środku placka: należy do **koła**, ale **nie należy do okręgu**.

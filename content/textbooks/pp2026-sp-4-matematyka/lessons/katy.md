@@ -26,6 +26,62 @@ title: Co to jest kąt?
 text: 'Dwie półproste wychodzące z jednego punktu dzielą płaszczyznę na dwie części. Każda z tych części razem z półprostymi to **kąt**. Wspólny początek nazywamy **wierzchołkiem kąta**, a obie półproste – **ramionami kąta**. Część, o którą nam chodzi, zaznaczamy na rysunku małym **łukiem**.'
 ```
 
+Zbuduj kąt na ekranie: jedno ramię leży nieruchomo, a drugie możesz obracać palcem albo myszą.
+
+```scene
+model: matematyka/kat-obrot
+title: Kąt z dwóch ramion
+caption: Przeciągnij zielone ramię. Suwak „Długość ramion” zmienia tylko długość kresek – zobacz, czy zmienia się kąt.
+height: 440
+params: { widok: kat }
+controls:
+  - { id: kat, label: Obrót ramienia, type: slider, min: 0, max: 180, step: 5, value: 50, unit: "°" }
+  - { id: ramiona, label: Długość ramion, type: slider, min: 3, max: 10, step: 1, value: 8 }
+  - { id: zapalki, label: Krótkie patyczki, type: toggle, value: false }
+  - { id: litery, label: Litery A, B, C, type: toggle, value: false }
+steps:
+  - title: Wierzchołek
+    text: 'Biała kropka to **wierzchołek** kąta. Z niego wychodzą dwie półproste – **ramiona kąta**.'
+    focus: wierzcholek
+    state: { kat: 50, ramiona: 8, zapalki: false, litery: false }
+  - title: Dwa ramiona
+    text: 'Niebieskie ramię stoi w miejscu. Zielone ramię możesz obracać wokół wierzchołka. Strzałki na końcach przypominają, że półprosta biegnie dalej bez końca.'
+    state: { kat: 50, ramiona: 8, zapalki: false, litery: false }
+  - title: Łuk pokazuje kąt
+    text: 'Mały **łuk** zaznacza część płaszczyzny między ramionami – to jest nasz kąt. Im szerzej rozchylisz ramiona, tym większy łuk.'
+    focus: luk
+    state: { kat: 110, ramiona: 8, zapalki: false, litery: false }
+  - title: Kąt ABC
+    text: 'Na ramionach stawiamy punkty $A$ i $C$, a wierzchołek nazywamy $B$. Piszemy $\angle ABC$ – litera wierzchołka stoi **w środku**.'
+    state: { kat: 60, ramiona: 8, zapalki: false, litery: true }
+  - title: Krótsze ramiona
+    text: 'Skracamy narysowane ramiona. Łuk i nazwa kąta zostają **takie same** – ramiona nadal rozchodzą się tak samo szeroko.'
+    state: { kat: 60, ramiona: 3, zapalki: false, litery: false }
+  - title: Patyczki na kredkach
+    text: 'Długie ramiona i dwa krótkie patyczki przyłożone do wierzchołka. Patyczki leżą dokładnie na ramionach: **wielkość kąta nie zależy od długości ramion**.'
+    focus: zapalki
+    state: { kat: 60, ramiona: 10, zapalki: true, litery: false }
+  - title: Zakład Igora i Poli
+    text: 'Igor: kąt ostry, ramiona długie. Pola: kąt rozwarty, ramiona krótkie. Przesuń suwak „Długość ramion” – kąt Poli i tak jest większy!'
+    state: { kat: 130, ramiona: 3, zapalki: false, litery: false }
+parts:
+  - id: wierzcholek
+    name: Wierzchołek
+    text: 'Wspólny początek obu ramion. W nazwie $\angle ABC$ to litera **środkowa**.'
+  - id: ramie-stale
+    name: Ramię nieruchome
+    text: 'Pierwsze ramię kąta – **półprosta**. Na rysunku widać tylko jej kawałek.'
+  - id: ramie-ruchome
+    name: Ramię obracane
+    text: 'Drugie ramię. Przeciągnij jego koniec – kąt się zmienia, gdy ramię się **obraca**, a nie gdy się wydłuża.'
+  - id: luk
+    name: Łuk
+    text: 'Zaznacza, o którą część płaszczyzny chodzi. Łuk z kropką oznacza **kąt prosty**.'
+  - id: zapalki
+    name: Krótkie patyczki
+    text: 'Krótkie patyczki przyłożone do wierzchołka rozchodzą się tak samo jak długie ramiona – to ten sam kąt.'
+```
+
 ## Jak nazywamy i zapisujemy kąty?
 
 Wyobraź sobie kąt o wierzchołku $B$, którego ramiona przechodzą przez punkty $A$ i $C$. Zapisujemy go za pomocą znaku kąta i trzech liter:
@@ -64,6 +120,44 @@ text: 'Mały kąt narysowany z długimi ramionami po 10 cm nadal może być mnie
 ## Doświadczenie 2: sortujemy kąty wzorcem z kartki
 
 Weź ekierkę albo złóż kartkę papieru dwa razy (tak jak w poprzedniej lekcji), żeby otrzymać wzorzec **kąta prostego**. Teraz sprawdź nim różne kąty w pokoju i na rysunkach!
+
+```scene
+model: matematyka/kat-obrot
+title: Wzorzec kąta prostego
+caption: Fioletowy róg kartki leży przy nieruchomym ramieniu. Obracaj zielone ramię i patrz, gdzie wypada względem wzorca.
+height: 440
+params: { widok: kat, ramiona: 9 }
+controls:
+  - { id: kat, label: Obrót ramienia, type: slider, min: 0, max: 180, step: 5, value: 40, unit: "°" }
+  - { id: wzorzec, label: Wzorzec kąta prostego, type: toggle, value: true }
+steps:
+  - title: Przykładamy wzorzec
+    text: 'Róg złożonej kartki to **kąt prosty**. Jego wierzchołek kładziemy na wierzchołku kąta, a jeden brzeg – wzdłuż nieruchomego ramienia.'
+    focus: wzorzec
+    state: { kat: 40, wzorzec: true }
+  - title: Kąt ostry
+    text: 'Drugie ramię **chowa się pod wzorcem**. Kąt jest mniejszy od prostego – to **kąt ostry**.'
+    state: { kat: 40, wzorzec: true }
+  - title: Kąt prosty
+    text: 'Drugie ramię **pokrywa się** z brzegiem wzorca. To **kąt prosty** – zaznaczamy go łukiem z kropką.'
+    state: { kat: 90, wzorzec: true }
+  - title: Kąt rozwarty
+    text: 'Drugie ramię **wystaje poza wzorzec**, ale ramiona nie tworzą jeszcze jednej prostej. To **kąt rozwarty**.'
+    state: { kat: 135, wzorzec: true }
+  - title: Prawie płasko
+    text: 'Obracamy dalej. Gdy ramiona ułożą się w jedną prostą, kąt nie jest już rozwarty – takim kątem zajmiemy się w następnej lekcji.'
+    state: { kat: 180, wzorzec: true }
+parts:
+  - id: wzorzec
+    name: Wzorzec kąta prostego
+    text: 'Róg kartki złożonej dwa razy (albo róg ekierki). Porównujemy z nim każdy kąt.'
+  - id: ramie-ruchome
+    name: Drugie ramię
+    text: 'Pod wzorcem – **ostry**, na brzegu wzorca – **prosty**, poza wzorcem – **rozwarty**.'
+  - id: luk
+    name: Łuk
+    text: 'Pokazuje, który kąt badamy. Przy kącie prostym ma w środku kropkę.'
+```
 
 Przyłóż wierzchołek wzorca do wierzchołka badanego kąta i wyrównaj jedną krawędź wzorca wzdłuż pierwszego ramienia. Zobacz, gdzie znajdzie się drugie ramię:
 
