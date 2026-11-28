@@ -28,6 +28,53 @@ Wiktor zapisywał przez pięć miesięcy swoje wydatki na drobne przyjemności (
 | Kwiecień | ██████ | 30 zł |
 | Maj | ██████████ | 50 zł |
 
+```scene
+model: matematyka/uczciwa-os
+title: Uczciwa i ucięta oś
+caption: Kliknij słupek, żeby odczytać wartość na osi. Suwak przesuwa początek osi – patrz, co dzieje się z wysokościami słupków.
+height: 450
+params: { dane: wydatki, start: 0, porownaj: '4,1' }
+controls:
+  - { id: start, label: Oś zaczyna się od, type: slider, min: 0, max: 30, step: 5, value: 0, unit: zł }
+steps:
+  - title: Odczyt z osi
+    text: 'Najwyższy słupek to **maj**. Przenosimy wzrok z jego wierzchołka poziomo na oś: **50 zł**.'
+    focus: odczyt
+    state: { start: 0, wybor: '4', porownaj: '4,1' }
+  - title: Najniższy słupek
+    text: 'Najmniej Wiktor wydał w **lutym** – 20 zł. Jedna kratka na osi to 5 zł.'
+    focus: odczyt
+    state: { start: 0, wybor: '1', porownaj: '4,1' }
+  - title: Oś od zera – uczciwie
+    text: 'Maj : luty to $50 : 20 = 2{,}5$. Słupek maja jest też dokładnie **2,5 raza** wyższy. Oś od zera mówi prawdę.'
+    focus: porownanie
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+  - title: Ucinamy oś
+    text: 'Teraz oś zaczyna się od 15 zł. Słupek maja ma wysokość $50 - 15 = 35$, a lutego tylko $20 - 15 = 5$ – wygląda na **7 razy** wyższy!'
+    focus: porownanie
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+  - title: Oś od 30
+    text: 'Od 30 zł słupek stycznia (35 zł) ma wysokość 5, a maja (50 zł) – 20. Wygląda na **4 razy** krótszy, choć naprawdę różnica jest mała. Luty i kwiecień w ogóle zniknęły!'
+    focus: os
+    state: { start: 30, wybor: '', porownaj: '4,0' }
+  - title: Zawsze sprawdź początek osi
+    text: 'Wróćmy do zera. Zanim porównasz słupki, sprawdź, od jakiej liczby zaczyna się oś. Przesuń suwak sam i porównaj.'
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+parts:
+  - id: os
+    name: Oś pionowa
+    text: 'Podziałka co 5 zł. Uczciwy diagram słupkowy zaczyna się od **0**; ucięta oś ma zygzak i inny pierwszy numer.'
+  - id: slupek
+    name: Słupki
+    text: 'Każdy miesiąc ma słupek tej samej szerokości. Wysokość słupka odpowiada kwocie. Kliknij słupek, żeby odczytać wartość.'
+  - id: odczyt
+    name: Odczyt wartości
+    text: 'Od wierzchołka słupka idziemy poziomo do osi – tam czytamy liczbę.'
+  - id: porownanie
+    name: Porównanie
+    text: 'Ile razy więcej naprawdę, a ile razy wyższy słupek na rysunku. Przy osi od zera te liczby są równe.'
+```
+
 Spójrz, jak łatwo odczytać wnioski:
 - Najwięcej Wiktor wydał w **maju** (`50 zł`), a najmniej w **lutym** (`20 zł`).
 - W maju wydał o $50 - 20 = \mathbf{30\text{ zł}}$ więcej niż w lutym (dwa i pół razy tyle!).
@@ -42,7 +89,7 @@ text: 'Na **diagramie słupkowym** każda kategoria ma swój słupek o jednakowe
 ```callout
 kind: uwaga
 title: Pułapka „uciętej osi”!
-text: 'Zawsze sprawdź, od jakiej liczby zaczyna się oś liczbowa na diagramie! Jeśli oś zaczyna się od 30 zamiast od 0, słupek o wartości 35 wygląda jak pięć razy krótszy od słupka o wartości 50, choć w rzeczywistości wcale tak nie jest. Uczciwy diagram słupkowy **zaczyna się od zera**!'
+text: 'Zawsze sprawdź, od jakiej liczby zaczyna się oś liczbowa na diagramie! Jeśli oś zaczyna się od 30 zamiast od 0, słupek o wartości 35 wygląda jak cztery razy krótszy od słupka o wartości 50, choć w rzeczywistości wcale tak nie jest. Uczciwy diagram słupkowy **zaczyna się od zera**!'
 ```
 
 ## Piktogram – uwaga na legendę!

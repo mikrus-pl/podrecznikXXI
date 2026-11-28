@@ -55,6 +55,69 @@ text: 'Skala **1 : 2** i skala **2 : 1** to dwie zupełnie różne rzeczy. W ska
 
 Mając skalę, potrafimy odpowiedzieć na dwa pytania: „Jakie to jest w rzeczywistości?” oraz „Jakie to będzie na planie?”.
 
+```scene
+model: matematyka/skala-planu
+title: Pokój Hani w skali
+caption: Zmień skalę i patrz, jak ten sam pokój maleje na kartce. Kliknij ścianę, łóżko albo biurko, żeby przyłożyć linijkę.
+height: 450
+params: { skala: 100, mierz: dlugosc, kierunek: plan }
+controls:
+  - id: skala
+    label: Skala
+    type: choice
+    value: 100
+    options: [{ value: 50, label: '1 : 50' }, { value: 100, label: '1 : 100' }, { value: 200, label: '1 : 200' }]
+  - id: mierz
+    label: Mierzymy
+    type: choice
+    value: dlugosc
+    options: [{ value: dlugosc, label: długość }, { value: szerokosc, label: szerokość }, { value: lozko, label: łóżko }, { value: biurko, label: biurko }]
+  - id: kierunek
+    label: Liczymy
+    type: choice
+    value: plan
+    options: [{ value: plan, label: z planu → naprawdę }, { value: rzecz, label: naprawdę → na plan }]
+steps:
+  - title: Pokój na kartce
+    text: 'Pokój Hani ma 4 m na 3 m. W skali **1 : 100** rysujemy go jako prostokąt **4 cm na 3 cm** – jedna kratka to 1 cm.'
+    focus: pokoj
+    state: { skala: 100, mierz: dlugosc, kierunek: plan }
+  - title: 1 cm na planie = 1 m
+    text: 'W skali 1 : 100 każdy centymetr na planie to 100 cm, czyli 1 m w pokoju. Linijka pokazuje 4 cm, więc ściana ma $4 \cdot 100 = 400$ cm = 4 m.'
+    focus: legenda
+    state: { skala: 100, mierz: dlugosc, kierunek: plan }
+  - title: 'Skala 1 : 50 – większy rysunek'
+    text: 'W skali **1 : 50** ten sam pokój jest dwa razy większy: $400 : 50 = 8$ cm na $300 : 50 = 6$ cm.'
+    state: { skala: 50, mierz: szerokosc, kierunek: rzecz }
+  - title: Łóżko na planie
+    text: 'Łóżko ma 2 m, czyli 200 cm. W skali 1 : 50 dzielimy: $200 : 50 = 4$ cm na planie.'
+    focus: lozko
+    state: { skala: 50, mierz: lozko, kierunek: rzecz }
+  - title: 'Skala 1 : 200 – jeszcze mniejszy'
+    text: 'Im większa druga liczba skali, tym mniejszy rysunek. W skali 1 : 200 ściana 4 m to tylko $400 : 200 = 2$ cm.'
+    state: { skala: 200, mierz: dlugosc, kierunek: rzecz }
+  - title: Z planu do pokoju
+    text: 'Na planie 1 : 100 biurko ma 1,2 cm. Prawdziwe biurko: $1{,}2 \cdot 100 = 120$ cm. Teraz sam zmieniaj skalę i mierz!'
+    focus: biurko
+    state: { skala: 100, mierz: biurko, kierunek: plan }
+parts:
+  - id: pokoj
+    name: Plan pokoju
+    text: 'Ściany pokoju 4 m × 3 m narysowane w skali. Kliknij ścianę, żeby przyłożyć do niej linijkę.'
+  - id: lozko
+    name: Łóżko
+    text: Prawdziwe łóżko ma 2 m długości i 90 cm szerokości.
+  - id: biurko
+    name: Biurko
+    text: Prawdziwe biurko ma 120 cm długości i 60 cm szerokości.
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy na planie, w centymetrach. Wynik mnożymy przez drugą liczbę skali – to długość naprawdę.'
+  - id: legenda
+    name: Co znaczy skala
+    text: 'Skala 1 : 100 mówi: 1 cm na planie to 100 cm naprawdę. Pierwsza liczba – plan, druga – rzeczywistość.'
+```
+
 ```steps
 title: Jak obliczać długości w skali?
 steps:

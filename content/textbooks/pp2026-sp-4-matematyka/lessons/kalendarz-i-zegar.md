@@ -21,6 +21,58 @@ Do długich odcinków czasu używamy **kalendarza** (dni, tygodnie, miesiące, l
 
 Jeden rok ma **12 miesięcy**. Prawie wszystkie mają po **30** albo **31 dni**, a tylko luty jest krótszy – ma **28 dni** (a raz na cztery lata **29 dni**). Łatwo to zapamiętać bez żadnej ściągawki, bo najlepszą ściągawkę nosisz zawsze przy sobie – na własnych dłoniach!
 
+```scene
+model: matematyka/kalendarz-piesci
+title: Miesiące na kostkach
+caption: Suwak przesuwa licznik po kostkach i dołkach. Możesz też kliknąć miesiąc na pasku roku.
+height: 440
+params: { tryb: piesci, miesiac: 12 }
+controls:
+  - { id: miesiac, label: Liczymy do miesiąca, type: slider, min: 1, max: 12, step: 1, value: 12 }
+  - { id: przestepny, label: Rok przestępny, type: toggle }
+steps:
+  - title: Pierwsza kostka – styczeń
+    text: 'Zaczynamy od skrajnej kostki po lewej. To **styczeń** – leży na kostce, więc ma **31 dni**.'
+    focus: kostka
+    state: { miesiac: 1, przestepny: false }
+  - title: Pierwszy dołek – luty
+    text: 'Następny jest dołek: **luty**. To wyjątek – ma tylko 28 dni (w roku przestępnym 29).'
+    focus: luty
+    state: { miesiac: 2, przestepny: false }
+  - title: Kostka – dołek – kostka…
+    text: 'Marzec na kostce (31), kwiecień w dołku (30), maj na kostce (31), czerwiec w dołku (30).'
+    focus: dolek
+    state: { miesiac: 6 }
+  - title: Lipiec i sierpień
+    text: 'Lipiec to ostatnia kostka lewej dłoni. Przeskakujemy na pierwszą kostkę prawej – **sierpień**. Dwie kostki z rzędu: lipiec i sierpień mają po 31 dni!'
+    focus: lipiec-sierpien
+    state: { miesiac: 8 }
+  - title: Cały rok
+    text: 'Wrzesień w dołku, październik na kostce, listopad w dołku, grudzień na kostce. Na pasku roku widać: 7 miesięcy po 31 dni, 4 po 30 i luty.'
+    focus: pasek-roku
+    state: { miesiac: 12, przestepny: false }
+  - title: Rok przestępny
+    text: 'W roku przestępnym luty ma 29 dni, a cały rok – **366 dni**.'
+    focus: pasek-roku
+    state: { miesiac: 12, przestepny: true }
+parts:
+  - id: kostka
+    name: Kostka – 31 dni
+    text: 'Każdy miesiąc, który wypada na wystającej kostce, ma 31 dni.'
+  - id: dolek
+    name: Dołek – 30 dni
+    text: 'Miesiąc w dołku między kostkami ma 30 dni (kwiecień, czerwiec, wrzesień, listopad).'
+  - id: luty
+    name: Luty – wyjątek
+    text: 'Luty też leży w dołku, ale ma tylko 28 dni, a w roku przestępnym 29.'
+  - id: lipiec-sierpien
+    name: Lipiec i sierpień
+    text: 'Ostatnia kostka lewej dłoni i pierwsza kostka prawej – dlatego dwa miesiące z rzędu mają po 31 dni.'
+  - id: pasek-roku
+    name: Pasek roku
+    text: 'Długość odcinka to liczba dni miesiąca. Razem 365 dni (w roku przestępnym 366).'
+```
+
 ```steps
 title: Sztuczka z kostkami dłoni
 steps:
@@ -84,6 +136,46 @@ Doba trwa **24 godziny**, ale na tarczy tradycyjnego zegara widzisz tylko liczby
 - drugie okrążenie – od południa (**12:00**) do kolejnej północy (**24:00**, czyli znów **0:00**).
 
 Gdy Kacper mówi: „Spotkamy się o trzeciej”, to w rozmowie zwykle wiadomo, czy chodzi o trzecią po południu, czy w nocy. Ale na bilecie kolejowym albo w rozkładzie jazdy nie może być żadnej wątpliwości – tam używamy **zapisu 24-godzinnego**.
+
+```scene
+model: matematyka/zegar-skoki
+title: Zegar 12- i 24-godzinny
+caption: Przeciągnij wskazówki. Gdy minutowa przejdzie przez 12, godzina zmieni się sama. Wewnętrzny pierścień pokazuje godziny po południu.
+height: 440
+params: { tryb: zegar, czas: '8:00', doba24: true }
+controls:
+  - { id: doba24, label: Godziny 13–24 na tarczy, type: toggle, value: true }
+steps:
+  - title: Przed południem
+    text: 'Ósma rano: krótka wskazówka na 8, długa na 12. Przed południem zapis się nie zmienia – **8:00**.'
+    focus: wskazowka-godzinowa
+    state: { czas: '8:00', doba24: true }
+  - title: Po południu dodajemy 12
+    text: 'Ta sama tarcza, ale po południu: 3:20 po południu to $3 + 12 = 15$, czyli **15:20**. Wewnętrzny pierścień podpowiada: obok 3 stoi 15.'
+    focus: doba
+    state: { czas: '15:20', doba24: true }
+  - title: Odwrotnie
+    text: 'Na zegarze cyfrowym **19:45**. Odejmujemy 12: $19 - 12 = 7$. To 7:45 wieczorem – za kwadrans ósma.'
+    focus: wynik
+    state: { czas: '19:45', doba24: true }
+  - title: Kwadrans po północy
+    text: 'Północ to **0:00** (albo 24:00). Kwadrans po północy – **0:15**. Przeciągnij długą wskazówkę i sprawdź inne godziny!'
+    focus: wskazowka-minutowa
+    state: { czas: '0:15', doba24: true }
+parts:
+  - id: wskazowka-godzinowa
+    name: Krótka wskazówka – godziny
+    text: 'W ciągu doby robi **dwa** pełne okrążenia: od północy do południa i od południa do północy.'
+  - id: wskazowka-minutowa
+    name: Długa wskazówka – minuty
+    text: 'Jedno okrążenie to 60 minut. Kreska co 5 minut, więc „na 4” to 20 minut.'
+  - id: doba
+    name: Godziny po południu
+    text: 'Po południu do liczby z tarczy dodajemy 12: 1 → 13, 2 → 14, …, 11 → 23.'
+  - id: wynik
+    name: Dwa zapisy
+    text: 'Zapis 24-godzinny (rozkłady jazdy, bilety) i 12-godzinny z porą dnia (rozmowa).'
+```
 
 ```steps
 title: Jak zamieniać zapis 12-godzinny na 24-godzinny?

@@ -64,6 +64,50 @@ W weekend Antek jedzie z mamą pociągiem z Warszawy do Krakowa. Na tablicy odja
 | Ekspres „Tatry” | 10:25 | 12:50 | bez przesiadek |
 | InterCity „Lajkonik” | 13:50 | 16:25 | bez przesiadek |
 
+```scene
+model: matematyka/zegar-skoki
+title: Pociągi na osi czasu
+caption: Każdy pasek to jeden pociąg – od odjazdu do przyjazdu. Kliknij pasek albo wybierz pociąg, żeby zobaczyć skoki do pełnej godziny.
+height: 440
+params: { tryb: rozklad, pociag: smok }
+controls:
+  - id: pociag
+    label: Pociąg
+    type: choice
+    value: smok
+    options: [{ value: smok, label: Smok }, { value: wisla, label: Wisła }, { value: tatry, label: Tatry }, { value: lajkonik, label: Lajkonik }]
+steps:
+  - title: Tablica na osi
+    text: 'Cztery pociągi z tablicy odjazdów. Początek paska to **odjazd** z Warszawy, koniec – **przyjazd** do Krakowa.'
+    focus: os
+    state: { pociag: smok }
+  - title: Najdłuższy pasek
+    text: 'Regio „Wisła”: 20 min do 9:00, 3 h do 12:00 i 15 min – razem **3 h 35 min**. Najdłuższy pasek to najdłuższa jazda.'
+    focus: pociag
+    state: { pociag: wisla }
+  - title: Najkrótszy pasek
+    text: 'Ekspres „Tatry”: 2 h do 12:25 i jeszcze 25 min – **2 h 25 min**. To najszybszy pociąg.'
+    focus: pociag
+    state: { pociag: tatry }
+  - title: Liczy się też godzina przyjazdu
+    text: 'Antek i mama muszą być w Krakowie najpóźniej o 11:00. Przed kreską kończy się tylko pasek „Smoka” (przyjazd 10:45) – to on wygrywa, choć nie jest najszybszy.'
+    focus: termin
+    state: { pociag: smok, termin: '11:00' }
+parts:
+  - id: os
+    name: Oś godzin
+    text: Pełne godziny od 8:00 do 17:00 – na nich robimy skoki.
+  - id: pociag
+    name: Wybrany pociąg
+    text: 'Długość paska to czas przejazdu. Napis w środku: ile trwa jazda.'
+  - id: termin
+    name: Najpóźniejsza godzina
+    text: 'Kreska „najpóźniej” – pociąg musi przyjechać przed nią, nawet jeśli jest wolniejszy.'
+  - id: wynik
+    name: Skoki dla pociągu
+    text: Rozkład czasu przejazdu na skok do pełnej godziny, pełne godziny i ogonek minut.
+```
+
 Sprawdźmy czas przejazdu każdego z pociągów metodą skoku do pełnej godziny:
 - **„Smok”**: $08:15 \to 10:45$ trwa **2 h 30 min**.
 - **„Wisła”**: $08:40 \to 09:00$ (20 min) + $09:00 \to 12:00$ (3 h) + $12:00 \to 12:15$ (15 min) = **3 h 35 min**.

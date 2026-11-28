@@ -31,6 +31,60 @@ $$
 
 A **potęga** jest jeszcze ściślejszą paczką, bo to skrócony zapis powtarzanego mnożenia! Na przykład $2 \cdot 3^2$ oznacza $2 \cdot (3 \cdot 3) = 2 \cdot 9 = 18$, a nie $(2 \cdot 3)^2 = 36$.
 
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Paczki w paczkach
+caption: Kliknij podświetlone pudełko albo przesuń suwak, żeby policzyć kolejne działanie. Przełącznik „Rozpakuj” pokazuje, co kryje się w paczce.
+height: 420
+params: { wyrazenie: piekarnia }
+controls:
+  - id: wyrazenie
+    label: Rachunek
+    type: choice
+    value: piekarnia
+    options: [{ value: piekarnia, label: '6 + 3 · 4' }, { value: potega, label: '2 · 3²' }, { value: zestawy, label: '(6 + 4) · 4' }]
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 2, step: 1, value: 0 }
+  - { id: rozpakuj, label: Rozpakuj, type: toggle }
+steps:
+  - title: Paczka w paczce
+    text: 'Rachunek z piekarni $6 + 3 \cdot 4$. Mnożenie $3 \cdot 4$ leży w osobnym, mniejszym pudełku – w środku dużego pudełka z dodawaniem.'
+    focus: paczka
+    state: { wyrazenie: piekarnia, krok: 0, rozpakuj: false }
+  - title: Co jest w paczce?
+    text: 'Paczka $3 \cdot 4$ to trzy drożdżówki po 4 zł, czyli $4 + 4 + 4$. Najpierw trzeba ją rozpakować.'
+    focus: nastepne
+    state: { wyrazenie: piekarnia, krok: 0, rozpakuj: true }
+  - title: Najpierw mnożenie
+    text: '$3 \cdot 4 = 12$ – paczka zamienia się w zwykłą liczbę. Zostaje $6 + 12 = 18$ zł.'
+    focus: wynik
+    state: { wyrazenie: piekarnia, krok: 2, rozpakuj: false }
+  - title: Potęga – jeszcze ściślejsza paczka
+    text: 'W $2 \cdot 3^2$ potęga $3^2 = 3 \cdot 3$ siedzi w najmniejszym pudełku. Liczymy ją pierwszą: $2 \cdot 9 = 18$.'
+    focus: nastepne
+    state: { wyrazenie: potega, krok: 0, rozpakuj: true }
+  - title: Nawias zmienia paczki
+    text: 'Cztery zestawy po $6 + 4$ zł: nawias pakuje dodawanie w osobne pudełko. Najpierw $6 + 4 = 10$, potem $10 \cdot 4 = 40$ zł.'
+    focus: nawias
+    state: { wyrazenie: zestawy, krok: 0, rozpakuj: false }
+  - title: Wynik
+    text: 'Z nawiasem: **40 zł**. Przełącz rachunki i sprawdź każdy krok sam.'
+    focus: wynik
+    state: { wyrazenie: zestawy, krok: 2 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: 'Największe pudełko to całe wyrażenie. Jego wynik poznasz dopiero wtedy, gdy wszystkie mniejsze pudełka zamienią się w liczby.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Podświetlone pudełko zawiera same liczby i stoi najwyżej na drabinie pierwszeństwa. Kliknij je, żeby je policzyć.'
+  - id: nawias
+    name: Nawias
+    text: 'Nawias to znak „policz mnie najpierw!” – pakuje działanie w osobne pudełko.'
+  - id: wynik
+    name: Co już policzono
+    text: Pod rysunkiem widać ostatni krok i to, co liczymy teraz – razem z powodem.
+```
+
 ```steps
 title: Drabina pierwszeństwa działań
 steps:
@@ -73,6 +127,48 @@ Nawias działa jak znak „stop, to policz najpierw!”. Ten sam komplet liczb i
 
 Bardzo łatwo pomylić się tam, gdzie obok siebie stoją działania z **tego samego szczebla**. Zobacz oba przypadki na żywych przykładach!
 
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Ten sam szczebel – od lewej
+caption: Wybierz pułapkę i licz krok po kroku – suwakiem albo klikając podświetlone pudełko.
+height: 400
+params: { wyrazenie: portfel }
+controls:
+  - id: wyrazenie
+    label: Pułapka
+    type: choice
+    value: portfel
+    options: [{ value: portfel, label: '20 − 8 + 3' }, { value: dzielenie-mnozenie, label: '24 : 6 · 2' }]
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Odejmowanie i dodawanie
+    text: 'W $20 - 8 + 3$ odejmowanie stoi po lewej, więc to ono leży w mniejszym pudełku. Liczymy od lewej: $20 - 8 = 12$.'
+    focus: nastepne
+    state: { wyrazenie: portfel, krok: 0 }
+  - title: Dopiero potem dodawanie
+    text: '$12 + 3 = 15$ zł. Gdyby najpierw dodać $8 + 3$, wyszłoby błędne 9 zł.'
+    focus: wynik
+    state: { wyrazenie: portfel, krok: 2 }
+  - title: Dzielenie i mnożenie
+    text: 'W $24 : 6 \cdot 2$ pierwsze od lewej jest dzielenie: $24 : 6 = 4$.'
+    focus: nastepne
+    state: { wyrazenie: dzielenie-mnozenie, krok: 0 }
+  - title: Wynik 8, nie 2
+    text: 'Potem $4 \cdot 2 = 8$. Wynik 2 dałby inny zapis: $24 : (6 \cdot 2)$.'
+    focus: wynik
+    state: { wyrazenie: dzielenie-mnozenie, krok: 2 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: Działania z tego samego szczebla tworzą schodki pudełek – od lewej do prawej.
+  - id: nastepne
+    name: Następne działanie
+    text: Podświetlone pudełko to działanie stojące najbardziej po lewej. Kliknij je, żeby je policzyć.
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok i to, co liczymy teraz.
+```
+
 ### Pułapka 1: odejmowanie przed dodawaniem
 
 Masz w portfelu **20 zł**. Wydajesz **8 zł** na bilet, a potem dostajesz **3 zł** reszty od znajomego. Ile masz pieniędzy?
@@ -111,6 +207,57 @@ text: |
 ## Jak liczyć długie wyrażenia bez pomyłek?
 
 Kiedy wyrażenie jest długie, nie próbuj trzymać wszystkiego w głowie! Zastosuj **metodę schodków**: w każdej linijce wykonuj kolejne dozwolone działanie, a całą nieużytą jeszcze resztę **przepisuj dokładnie tak samo** poniżej.
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Schodki krok po kroku
+caption: Każdy ruch suwaka to jedna linijka schodków. Pudełko w pudełku pokazuje, co trzeba policzyć najpierw.
+height: 420
+params: { wyrazenie: schodki }
+controls:
+  - id: wyrazenie
+    label: Wyrażenie
+    type: choice
+    value: schodki
+    options: [{ value: schodki, label: '50 − (4 + 2³) · 3 + 12 : 4' }, { value: nawias-w-nawiasie, label: '60 − (2 · (10 − 4) + 3²)' }]
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Najgłębsze pudełko
+    text: 'W nawiasie leży jeszcze mniejsze pudełko – potęga $2^3$. Ona idzie pierwsza: $2^3 = 8$.'
+    focus: nastepne
+    state: { wyrazenie: schodki, krok: 0 }
+  - title: Kończymy nawias
+    text: 'W nawiasie zostało $4 + 8 = 12$.'
+    focus: nastepne
+    state: { wyrazenie: schodki, krok: 1 }
+  - title: Mnożenie i dzielenie
+    text: 'Bez nawiasów i potęg zostaje $50 - 12 \cdot 3 + 12 : 4$. Od lewej: $12 \cdot 3 = 36$, potem $12 : 4 = 3$.'
+    state: { wyrazenie: schodki, krok: 3 }
+  - title: Od lewej do końca
+    text: '$50 - 36 + 3$: najpierw $50 - 36 = 14$, potem $14 + 3 = 17$.'
+    focus: wynik
+    state: { wyrazenie: schodki, krok: 6 }
+  - title: Nawias w nawiasie
+    text: 'W $60 - (2 \cdot (10 - 4) + 3^2)$ zaczynamy od najbardziej wewnętrznego pudełka: $10 - 4 = 6$. Przesuń suwak i rozpakuj resztę.'
+    focus: nastepne
+    state: { wyrazenie: nawias-w-nawiasie, krok: 0 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: Największe pudełko. Jego wynik poznasz na samym końcu.
+  - id: nastepne
+    name: Następne działanie
+    text: Pudełko z samymi liczbami, które stoi najwyżej na drabinie pierwszeństwa. Kliknij je, żeby je policzyć.
+  - id: nawias
+    name: Nawias
+    text: 'Strefa pierwszeństwa – najpierw liczymy to, co w środku (a w środku znowu obowiązuje kolejność działań).'
+  - id: wykladnik
+    name: Wykładnik
+    text: 'Mała liczba u góry mówi, ile razy mnożymy podstawę przez siebie: $2^3 = 2 \cdot 2 \cdot 2$.'
+  - id: wynik
+    name: Co już policzono
+    text: Ostatni krok i to, co liczymy teraz – jak kolejna linijka schodków.
+```
 
 ```steps
 title: 'Przykład krok po kroku: $50 - (4 + 2^3) \cdot 3 + 12 : 4$'

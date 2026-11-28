@@ -36,6 +36,55 @@ title: Wiersz, kolumna, nagłówek i komórka
 text: '**Wiersz** to poziomy pas tabeli (od lewej do prawej). **Kolumna** to pionowy pas tabeli (od góry do dołu). **Nagłówki** opisują, co znajduje się w danej kolumnie lub wierszu. Miejsce przecięcia wiersza z kolumną nazywamy **komórką**.'
 ```
 
+```scene
+model: matematyka/uczciwa-os
+title: Tabela i diagram – te same liczby
+caption: Kliknij komórkę tabeli – zaświeci się jej słupek. Kliknij słupek – zaświeci się komórka.
+height: 460
+params: { dane: bilety, tryb: tabela, start: 0 }
+controls:
+  - id: dane
+    label: Dane
+    type: choice
+    value: bilety
+    options: [{ value: bilety, label: bilety }, { value: sklepy, label: sklepy }]
+steps:
+  - title: Te same dane, dwa obrazy
+    text: 'Po lewej tabela cen biletów, po prawej diagram z tych samych liczb. Każda **komórka** tabeli to jeden **słupek**.'
+    focus: tabela
+    state: { dane: bilety, wybor: '' }
+  - title: Wiersz i kolumna
+    text: 'Wiersz „ulgowy”, kolumna „weekend” – w komórce na ich skrzyżowaniu stoi **29,00 zł**. Na diagramie to drugi słupek w grupie „ulgowy”.'
+    focus: komorka
+    state: { dane: bilety, wybor: '1,1' }
+  - title: Największa liczba
+    text: 'Najwyższy słupek to bilet rodzinny w weekend – **118,00 zł**. Na diagramie widać to od razu, w tabeli trzeba porównać liczby.'
+    focus: odczyt
+    state: { dane: bilety, wybor: '2,1' }
+  - title: O ile drożej?
+    text: 'Bilet normalny: 34 zł w tygodniu i 42 zł w weekend. Różnica: $42 - 34 = 8$ zł – słupek weekendowy jest wyższy o 8 zł.'
+    state: { dane: bilety, wybor: '0,1' }
+  - title: Cennik dwóch sklepów
+    text: 'Kredki kosztują w „Kredce” 18,50 zł, a w „Plastusiu” 15,00 zł. Kliknij inne komórki i porównaj słupki obu sklepów.'
+    state: { dane: sklepy, wybor: '3,0' }
+parts:
+  - id: tabela
+    name: Tabela
+    text: 'Wiersze to rodzaje biletów (albo produkty), kolumny – dni lub sklepy. Nagłówki mówią, co jest w środku.'
+  - id: komorka
+    name: Komórka
+    text: Skrzyżowanie jednego wiersza i jednej kolumny – jedna liczba.
+  - id: slupek
+    name: Słupki
+    text: 'Kolor słupka to kolumna tabeli (dni powszednie albo weekend), grupa słupków – wiersz.'
+  - id: odczyt
+    name: Odczyt
+    text: Wartość wybranego słupka – ta sama liczba, która stoi w komórce.
+  - id: os
+    name: Oś
+    text: Podziałka zaczyna się od zera, więc wysokości słupków uczciwie pokazują ceny.
+```
+
 ```steps
 title: Cztery kroki czytania każdej tabeli
 steps:

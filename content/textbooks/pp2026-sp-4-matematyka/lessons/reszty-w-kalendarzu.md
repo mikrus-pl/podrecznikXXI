@@ -17,6 +17,56 @@ Maja sprawdza w kalendarzu, kiedy ma urodziny. Dziś jest **środa**, a do przyj
 
 Tak! Wystarczy zauważyć, że dni tygodnia kręcą się w kółko co **7 dni**. Po 7 dniach od środy znowu jest środa. Po 14 dniach – też środa. Po 21 dniach – nadal środa! Pełne tygodnie nic nie zmieniają. Liczy się tylko to, co **zostaje jako reszta** z dzielenia przez 7.
 
+```scene
+model: matematyka/kolo-tygodnia
+title: Koło dni tygodnia
+caption: Ustaw suwakiem liczbę dni i patrz, jak kropka okrąża tarczę. Kliknij dzień na tarczy, żeby zacząć od innego dnia.
+height: 440
+params: { cykl: tydzien, start: 2, dni: 25, etap: 2 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 100, step: 1, value: 25 }
+  - { id: wstecz, label: Cofaj się (dni temu), type: toggle }
+steps:
+  - title: Dziś środa
+    text: 'Dziś jest **środa** – to dzień startu. Urodziny Mai będą za **25 dni**.'
+    focus: start
+    state: { start: 2, dni: 25, wstecz: false, etap: 0 }
+  - title: Pełne tygodnie
+    text: 'Dzielimy przez 7: $25 = 3 \cdot 7 + 4$. Kropka robi **3 pełne okrążenia** (21 dni) i wraca na środę. Pełne tygodnie nic nie zmieniają.'
+    focus: tygodnie
+    state: { start: 2, dni: 25, wstecz: false, etap: 1 }
+  - title: Liczy się reszta
+    text: 'Zostaje reszta **4**: czwartek, piątek, sobota, **niedziela**. Za 25 dni będzie niedziela!'
+    focus: reszta
+    state: { start: 2, dni: 25, wstecz: false, etap: 2 }
+  - title: Reszta zero
+    text: 'Za 14 dni: $14 = 2 \cdot 7 + 0$. Reszta 0 – trafiamy w **ten sam dzień**, środę.'
+    state: { start: 2, dni: 14, wstecz: false, etap: 2 }
+  - title: Dwa dni dalej
+    text: 'Dziś poniedziałek, a my pytamy o dzień za 30 dni: $30 = 4 \cdot 7 + 2$ → dwa dni dalej, czyli **środa**.'
+    focus: wynik
+    state: { start: 0, dni: 30, wstecz: false, etap: 2 }
+  - title: W drugą stronę
+    text: 'Dziś wtorek. Co było **16 dni temu**? $16 = 2 \cdot 7 + 2$ – cofamy się o 2 dni: poniedziałek, **niedziela**.'
+    state: { start: 1, dni: 16, wstecz: true, etap: 2 }
+parts:
+  - id: tarcza
+    name: Tarcza tygodnia
+    text: 'Siedem dni ułożonych w koło. Po niedzieli znów jest poniedziałek – dni kręcą się w kółko co 7.'
+  - id: start
+    name: Dzień startu
+    text: 'Od tego dnia liczymy. Kliknij inny dzień na tarczy, żeby go zmienić.'
+  - id: tygodnie
+    name: Pełne okrążenia
+    text: 'Każde pełne okrążenie to 7 dni – tydzień. Po nim jesteśmy znowu w dniu startu, więc pełne tygodnie można pominąć.'
+  - id: reszta
+    name: Skoki reszty
+    text: 'Reszta z dzielenia przez 7 mówi, o ile dni trzeba się jeszcze przesunąć. Może wynosić tylko 0, 1, 2, 3, 4, 5 albo 6.'
+  - id: wynik
+    name: Zapis z resztą
+    text: 'Liczba dni = pełne tygodnie · 7 + reszta. Wynik to dzień startu przesunięty o resztę.'
+```
+
 ```steps
 title: Jak reszta podpowiada dzień tygodnia?
 steps:
@@ -78,6 +128,38 @@ text: 'Tak! $0 : 2 = 0\text{ r. }0$. Zero daje resztę 0 przy dzieleniu przez 2 
 ## Kalendarzowe koło – tygodnie i miesiące
 
 W kalendarzu mamy nie tylko 7-dniowe tygodnie, ale też **12 miesięcy** w roku. Zatem po 12, 24 czy 36 miesiącach wracamy do tego samego miesiąca! Jeśli Pola zapisała się na kółko szachowe w **marcu**, to jaki miesiąc będzie za **20 miesięcy**?
+
+```scene
+model: matematyka/kolo-tygodnia
+title: Koło miesięcy
+caption: Ta sama sztuczka dla 12 miesięcy. Zmień liczbę miesięcy suwakiem albo kliknij inny miesiąc startu.
+height: 440
+params: { cykl: miesiace, start: 2, dni: 20, etap: 2 }
+controls:
+  - { id: dni, label: Liczba miesięcy, type: slider, min: 0, max: 40, step: 1, value: 20 }
+steps:
+  - title: Start w marcu
+    text: 'Pola zapisała się na kółko szachowe w **marcu**. Jaki miesiąc będzie za **20 miesięcy**?'
+    focus: start
+    state: { start: 2, dni: 20, etap: 0 }
+  - title: Pełny rok
+    text: '$20 = 1 \cdot 12 + 8$. Po 12 miesiącach (pełnym roku) znów jest marzec.'
+    focus: tygodnie
+    state: { start: 2, dni: 20, etap: 1 }
+  - title: Reszta 8
+    text: 'Zostaje 8 miesięcy: kwiecień, maj, …, **listopad**.'
+    state: { start: 2, dni: 20, etap: 2 }
+parts:
+  - id: tarcza
+    name: Koło roku
+    text: Dwanaście miesięcy ułożonych w koło. Po grudniu znów jest styczeń.
+  - id: tygodnie
+    name: Pełne lata
+    text: Każde pełne okrążenie to 12 miesięcy. Po nim wracamy do miesiąca startu.
+  - id: reszta
+    name: Skoki reszty
+    text: Reszta z dzielenia przez 12 mówi, o ile miesięcy trzeba się jeszcze przesunąć.
+```
 
 Dzielimy 20 przez 12:
 

@@ -19,6 +19,53 @@ Na biurku Kacpra stoi kostka Rubika. Ma 3 warstwy, a każda warstwa składa się
 
 Zauważ, że w obu sytuacjach **mnożymy tę samą liczbę przez siebie**. Matematycy wymyślili na to krótki, wygodny zapis – **potęgę**.
 
+Zobacz to na kostkach: najpierw jeden rząd, potem kwadrat, potem sześcian.
+
+```scene
+model: matematyka/kwadrat-i-szescian
+title: Od rzędu do kwadratu, od kwadratu do sześcianu
+caption: Przejdź przewodnik albo sam zmieniaj bok suwakiem i przełączaj, co budujesz. Każda kostka to jedna płytka (albo jedna kosteczka Rubika).
+height: 460
+params: { n: 3, etap: rzad }
+controls:
+  - { id: n, label: Bok, type: slider, min: 1, max: 5, step: 1, value: 3 }
+  - id: etap
+    label: Buduj
+    type: choice
+    value: rzad
+    options: [{ value: rzad, label: rząd }, { value: kwadrat, label: kwadrat }, { value: szescian, label: sześcian }]
+steps:
+  - title: Jeden rząd
+    text: 'Kacper kładzie w rzędzie **3 płytki**. Jeden rząd to po prostu 3 kostki.'
+    focus: rzad
+    state: { n: 3, etap: rzad }
+  - title: Trzy rzędy – kwadrat
+    text: 'Dokładamy jeszcze dwa takie rzędy. Są **3 rzędy po 3** – powstał **kwadrat**: $3 \cdot 3 = 9$, krótko $3^2$, czyli „trzy do kwadratu”.'
+    state: { n: 3, etap: kwadrat }
+  - title: Trzy warstwy – sześcian
+    text: 'Na kwadrat kładziemy jeszcze dwie takie warstwy. Są **3 warstwy po 9** kostek – jak kostka Rubika: $3 \cdot 3 \cdot 3 = 27$, krótko $3^3$, czyli „trzy do sześcianu”.'
+    state: { n: 3, etap: szescian }
+  - title: Inny bok
+    text: 'Kwadrat o boku 4 płytek: 4 rzędy po 4, czyli $4^2 = 4 \cdot 4 = 16$ płytek.'
+    state: { n: 4, etap: kwadrat }
+  - title: Mały sześcian
+    text: 'Sześcian z kostek $2 \times 2 \times 2$ to dwie warstwy po 4 kostki: $2^3 = 2 \cdot 2 \cdot 2 = 8$.'
+    state: { n: 2, etap: szescian }
+  - title: Wielki sześcian
+    text: 'Krawędź ma 5 kostek. Dolna warstwa to $5^2 = 25$ kostek, a cały sześcian – 5 takich warstw, czyli $5^3 = 125$. Suwakiem sprawdź inne boki!'
+    state: { n: 5, etap: szescian }
+parts:
+  - id: rzad
+    name: Rząd
+    text: 'Pierwszy rząd ma tyle kostek, ile wynosi bok. Od niego zaczyna się budowa.'
+  - id: kwadrat
+    name: Kwadrat – druga potęga
+    text: 'Tyle rzędów, ile kostek w rzędzie, tworzy kwadrat. Liczba kostek to $a \cdot a = a^2$ – stąd nazwa „do kwadratu”.'
+  - id: szescian
+    name: Sześcian – trzecia potęga
+    text: 'Tyle kwadratowych warstw, ile kostek w rzędzie, tworzy sześcian: $a \cdot a \cdot a = a^3$ – stąd nazwa „do sześcianu”.'
+```
+
 ```steps
 title: Skąd nazwy „kwadrat” i „sześcian”?
 steps:

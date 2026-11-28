@@ -7,7 +7,8 @@
  * i odejmowanie (w każdej grupie od lewej). Policzone pudełko zamienia się w liczbę, a reszta się rozsuwa.
  *
  * Elementy (id → YAML `parts`): paczka, nastepne, nawias, kreska, wykladnik, minus, wynik.
- * Stan: wyrazenie ("podstawa" | "kolejnosc" | "minus" | "ulamek" | "pulapka" | "cebula"), krok (ile działań już
+ * Stan: wyrazenie ("podstawa" | "kolejnosc" | "minus" | "ulamek" | "pulapka" | "cebula"; klasa IV: "piekarnia",
+ * "zestawy", "portfel", "dzielenie-mnozenie", "potega", "schodki", "nawias-w-nawiasie"), krok (ile działań już
  * policzono), rozpakuj (mnożenie jako dodawanie, potęga jako mnożenie), nawiasy (ukryte nawiasy kreski ułamkowej
  * i pierwiastka), opusc (minus przed nawiasem: nawias opuszczony, znaki w środku zmienione).
  */
@@ -39,6 +40,30 @@ const WYRAZENIA: Record<string, Node[]> = {
   minus: [bin("m1", "−", num("n10", 10), bin("m2", "−", num("n4", 4), num("n1", 1), true))],
   // 10 − 4 + 1 – ten sam zapis po opuszczeniu nawiasu (te same id liczb i znaków: płynne przejście)
   "minus-opuszczony": [bin("m2", "+", bin("m1", "−", num("n10", 10), num("n4", 4), false, true), num("n1", 1), false, true)],
+  /* ── klasa IV (lekcja „Kolejność wykonywania działań”, SP 4) ── */
+  // 6 + 3 · 4 (chleb i trzy drożdżówki)
+  piekarnia: [bin("s", "+", num("n6", 6), bin("m", "·", num("n3", 3), num("n4", 4)))],
+  // (6 + 4) · 4 (cztery zestawy)
+  zestawy: [bin("m", "·", bin("s", "+", num("n6", 6), num("n4", 4), true), num("n4b", 4))],
+  // 20 − 8 + 3 (odejmowanie i dodawanie od lewej)
+  portfel: [bin("s", "+", bin("r", "−", num("n20", 20), num("n8", 8)), num("n3", 3))],
+  // 24 : 6 · 2 (dzielenie i mnożenie od lewej)
+  "dzielenie-mnozenie": [bin("m", "·", bin("d", ":", num("n24", 24), num("n6", 6)), num("n2", 2))],
+  // 2 · 3² (potęga przed mnożeniem)
+  potega: [bin("m", "·", num("n2", 2), pow("p", num("n3", 3), num("e", 2)))],
+  // 50 − (4 + 2³) · 3 + 12 : 4 (metoda schodków)
+  schodki: [
+    bin(
+      "s",
+      "+",
+      bin("r", "−", num("n50", 50), bin("m", "·", bin("w", "+", num("n4", 4), pow("p", num("n2", 2), num("e", 3)), true), num("n3", 3))),
+      bin("d", ":", num("n12", 12), num("n4b", 4)),
+    ),
+  ],
+  // 60 − (2 · (10 − 4) + 3²) (nawias w nawiasie)
+  "nawias-w-nawiasie": [
+    bin("r", "−", num("n60", 60), bin("w", "+", bin("m", "·", num("n2", 2), bin("q", "−", num("n10", 10), num("n4", 4), true)), pow("p", num("n3", 3), num("e", 2)), true)),
+  ],
   // (6 + 4) / 2
   ulamek: [{ k: "frac", id: "f", a: bin("s", "+", num("n6", 6), num("n4", 4)), b: num("n2", 2) }],
   // (−2)²  oraz  −2²
@@ -58,6 +83,9 @@ const WYRAZENIA: Record<string, Node[]> = {
     },
   ],
 };
+
+/** Wyrażenia z lekcji klasy IV – przy dodawaniu i odejmowaniu podpowiedź „od lewej do prawej”. */
+const KLASA4 = new Set(["piekarnia", "zestawy", "portfel", "dzielenie-mnozenie", "potega", "schodki", "nawias-w-nawiasie"]);
 
 const kids = (n: Node): Node[] =>
   n.k === "num" ? [] : n.k === "bin" || n.k === "frac" ? [n.a, n.b] : n.k === "pow" ? [n.a, n.e] : [n.a];
@@ -100,7 +128,7 @@ const POWOD: Record<number, string> = {
 };
 
 /** Następne działanie do policzenia (albo null, gdy zostały same liczby). */
-function nastepne(roots: Node[]): { node: Node; g: number; why: string } | null {
+function nastepne(roots: Node[], klasa4 = false): { node: Node; g: number; why: string } | null {
   let best: { node: Node; g: number; order: number; why: string } | null = null;
   let order = 0;
   const walk = (n: Node, parent: Node | null) => {
@@ -115,7 +143,11 @@ function nastepne(roots: Node[]): { node: Node; g: number; why: string } | null 
             ? "daszek pierwiastka to ukryty nawias: najpierw to, co pod nim"
             : n.k === "neg"
               ? "minus przed potęgą działa dopiero na jej wynik"
-              : POWOD[g]!;
+              : klasa4 && g === 4 && parent?.k === "bin" && (parent.op === "+" || parent.op === "−")
+                ? "dodawanie i odejmowanie – od lewej do prawej"
+                : klasa4 && g === 2
+                  ? "potęga przed mnożeniem i dodawaniem"
+                  : POWOD[g]!;
       if (!best || g < best.g || (g === best.g && order < best.order)) best = { node: n, g, order, why };
     }
   };
@@ -329,8 +361,8 @@ export default function KolejnoscDzialan() {
       lastDone = { text: `${zapis({ ...nx.node, ...(nx.node.k === "bin" ? { paren: false } : {}) } as Node)} = ${liczba(value(nx.node), 3)}`, id: nx.node.id };
       r = r.map((t) => zamien(t, nx.node.id));
     }
-    return { roots: r, last: lastDone, next: nastepne(r), total };
-  }, [start, krok]);
+    return { roots: r, last: lastDone, next: nastepne(r, KLASA4.has(klucz)), total };
+  }, [start, krok, klucz]);
 
   // układ: kilka wyrażeń obok siebie (pułapka), wyśrodkowane, przeskalowane do szerokości
   const lays = roots.map((r) => lay(r, FS, 0));

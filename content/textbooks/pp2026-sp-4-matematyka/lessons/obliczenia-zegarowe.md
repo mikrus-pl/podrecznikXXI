@@ -21,6 +21,68 @@ Oczywiście nie! Godzina nie ma 100 minut, tylko **60 minut**. Dlatego w oblicze
 
 Wyobraź sobie oś czasu z zaznaczonymi pełnymi godzinami: **14:00**, **15:00**, **16:00**, **17:00**. Zamiast męczyć się z pożyczaniem minut, po prostu **doskakujesz do najbliższej pełnej godziny**, potem liczysz pełne godziny, a na końcu dodajesz brakujące minuty!
 
+```scene
+model: matematyka/zegar-skoki
+title: Skoki do pełnej godziny
+caption: Suwak „Skoki” odsłania kolejne skoki, a zegar pokazuje, gdzie właśnie jesteśmy. Trójkąty pod osią (start i koniec) możesz przeciągać.
+height: 440
+params: { tryb: czas, przyklad: film, etap: 3 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: film
+    options: [{ value: film, label: film }, { value: trening, label: trening }, { value: mecz, label: mecz }, { value: nocny, label: nocny pociąg }]
+  - { id: etap, label: Skoki, type: slider, min: 0, max: 3, step: 1, value: 3 }
+steps:
+  - title: Start i koniec
+    text: 'Film zaczyna się o **14:40**, a kończy o **16:15**. Na osi zaznaczone są pełne godziny.'
+    state: { przyklad: film, etap: 0 }
+  - title: Skok do pełnej godziny
+    text: 'Od 14:40 do 15:00 brakuje $60 - 40 = 20$ minut. Długa wskazówka dochodzi do dwunastki.'
+    focus: skok-do-pelnej
+    state: { przyklad: film, etap: 1 }
+  - title: Pełne godziny
+    text: 'Od 15:00 do 16:00 mija dokładnie **1 godzina** – długa wskazówka robi całe okrążenie.'
+    focus: pelne-godziny
+    state: { przyklad: film, etap: 2 }
+  - title: Ogonek minut
+    text: 'Od 16:00 do 16:15 – jeszcze **15 minut**. Razem: $1\text{ h} + (20 + 15)\text{ min} = 1\text{ h } 35\text{ min}$.'
+    focus: wynik
+    state: { przyklad: film, etap: 3 }
+  - title: Do przodu
+    text: 'Trening od 16:35 trwa 1 h 45 min. Skoki: 25 min do 17:00, 1 h do 18:00 i 20 min – koniec o **18:20**.'
+    state: { przyklad: trening, etap: 3 }
+  - title: Do tyłu
+    text: 'Mecz o 18:10, dojście 35 minut. Cofamy się: 10 minut do 18:00, potem jeszcze 25 minut – wyjście o **17:35**.'
+    state: { przyklad: mecz, etap: 2 }
+  - title: Przez północ
+    text: 'Pociąg rusza o 22:45 i jedzie 3 h 30 min. Po 24:00 zegar zaczyna od 0:00 – przyjazd o **2:15** w nocy.'
+    state: { przyklad: nocny, etap: 3 }
+parts:
+  - id: start
+    name: Start
+    text: Początek wydarzenia. Przeciągnij trójkąt, żeby zmienić godzinę (co 5 minut).
+  - id: koniec
+    name: Koniec
+    text: Koniec wydarzenia. Też możesz go przeciągać.
+  - id: skok-do-pelnej
+    name: Skok do pełnej godziny
+    text: 'Najpierw doskakujemy do najbliższej pełnej godziny: tyle minut, ile brakuje do 60.'
+  - id: pelne-godziny
+    name: Pełne godziny
+    text: Potem liczymy całe godziny – to najłatwiejsza część.
+  - id: ogonek
+    name: Ogonek minut
+    text: Na końcu minuty za ostatnią pełną godziną.
+  - id: zegar
+    name: Zegar
+    text: Pokazuje godzinę po kolejnych skokach – przy skoku o pełną godzinę długa wskazówka robi całe okrążenie.
+  - id: wynik
+    name: Suma skoków
+    text: 'Godziny dodajemy osobno, minuty osobno. Gdy minut jest 60 lub więcej, zamieniamy 60 min na 1 h.'
+```
+
 ```steps
 title: 'Ile trwa film od 14:40 do 16:15?'
 steps:

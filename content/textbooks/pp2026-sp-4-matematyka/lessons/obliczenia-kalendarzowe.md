@@ -23,6 +23,46 @@ Tydzień ma **7 dni**. To oznacza, że za **7 dni**, za **14 dni**, za **21 dni*
 
 Co zrobić, jeśli liczba dni nie jest wielokrotnością siódemki? Rozbij ją na pełne tygodnie i małą resztę.
 
+```scene
+model: matematyka/kolo-tygodnia
+title: Skoki po siedem
+caption: Suwak ustawia, o ile dni skaczemy. Kliknij dzień na tarczy, żeby zacząć od innego.
+height: 440
+params: { cykl: tydzien, start: 6, dni: 10, etap: 2 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 60, step: 1, value: 10 }
+steps:
+  - title: 3 maja – niedziela
+    text: 'Startujemy w **niedzielę 3 maja**. Do 13 maja mija $13 - 3 = 10$ dni.'
+    focus: start
+    state: { start: 6, dni: 10, etap: 0 }
+  - title: Skok o tydzień
+    text: '$10 = 7 + 3$. Skok o 7 dni to jedno pełne okrążenie – znowu niedziela (10 maja).'
+    focus: tygodnie
+    state: { start: 6, dni: 10, etap: 1 }
+  - title: Jeszcze 3 dni
+    text: 'Poniedziałek (11), wtorek (12), **środa (13 maja)**.'
+    focus: reszta
+    state: { start: 6, dni: 10, etap: 2 }
+  - title: Duży odstęp
+    text: 'Dziś czwartek, a pytamy o dzień za 30 dni: $30 = 4 \cdot 7 + 2$. Cztery pełne tygodnie i 2 dni – **sobota**.'
+    focus: wynik
+    state: { start: 3, dni: 30, etap: 2 }
+parts:
+  - id: start
+    name: Dzień startu
+    text: 'Od tego dnia liczymy. Kliknij inny dzień na tarczy, żeby go zmienić.'
+  - id: tygodnie
+    name: Pełne tygodnie
+    text: 'Za 7, 14, 21 czy 28 dni wypada ten sam dzień tygodnia – pełne okrążenia pomijamy.'
+  - id: reszta
+    name: Reszta
+    text: 'O tyle dni przesuwamy się od dnia startu.'
+  - id: wynik
+    name: Rozkład na tygodnie i resztę
+    text: 'Liczba dni = pełne tygodnie · 7 + reszta.'
+```
+
 ```steps
 title: Jeśli 3 maja to niedziela, jaki dzień tygodnia wypada 13 maja?
 steps:
@@ -40,6 +80,57 @@ Ta sama sztuczka działa przy dużych odstępach. Jeśli dzisiaj jest czwartek, 
 ## Przeskakiwanie przez koniec miesiąca
 
 W obrębie jednego miesiąca dodawanie dni jest proste. Schody zaczynają się wtedy, gdy data „przechodzi” do kolejnego miesiąca. Wtedy najlepiej użyć **skoku do końca miesiąca**!
+
+```scene
+model: matematyka/kalendarz-piesci
+title: Skok do końca miesiąca
+caption: Każda kratka to jeden dzień. Suwak ustawia, ile dni dodajemy; przełączniki – rok przestępny i liczenie „włącznie”.
+height: 440
+params: { tryb: skok, m: 4, d: 25, n: 14, etap: 2 }
+controls:
+  - { id: n, label: Dodaj dni, type: slider, min: 0, max: 20, step: 1, value: 14 }
+  - { id: przestepny, label: Rok przestępny, type: toggle }
+  - { id: wlacznie, label: Ile dni trwa (włącznie), type: toggle }
+steps:
+  - title: 25 kwietnia + 14 dni
+    text: 'Bartek pożyczył książkę **25 kwietnia** na **14 dni**. Kwiecień leży na pięści w dołku, więc ma **30 dni**.'
+    focus: start
+    state: { m: 4, d: 25, n: 14, etap: 0, przestepny: false, wlacznie: false }
+  - title: Skok do końca kwietnia
+    text: 'Do końca kwietnia zostaje $30 - 25 = 5$ dni.'
+    focus: koniec-miesiaca
+    state: { m: 4, d: 25, n: 14, etap: 1, przestepny: false, wlacznie: false }
+  - title: Reszta w maju
+    text: 'Z 14 dni zostaje $14 - 5 = 9$ – liczymy je już w maju. Książkę trzeba oddać **9 maja**.'
+    focus: reszta-dni
+    state: { m: 4, d: 25, n: 14, etap: 2, przestepny: false, wlacznie: false }
+  - title: Luty w zwykłym roku
+    text: '28 lutego + 5 dni. W zwykłym roku luty kończy się 28 dnia, więc wszystkie 5 dni wypada w marcu – **5 marca**.'
+    state: { m: 2, d: 28, n: 5, etap: 2, przestepny: false, wlacznie: false }
+  - title: Luty w roku przestępnym
+    text: 'W roku przestępnym luty ma 29 dni: 1 dzień mija jeszcze w lutym, 4 w marcu – paczka dotrze **4 marca**.'
+    state: { m: 2, d: 28, n: 5, etap: 2, przestepny: true, wlacznie: false }
+  - title: Ile dni trwa wycieczka?
+    text: 'Od 29 maja do 3 czerwca **włącznie** liczymy każdą kratkę: w maju $31 - 29 + 1 = 3$, w czerwcu 3, razem **6 dni**.'
+    focus: wynik
+    state: { m: 5, d: 29, n: 5, etap: 2, przestepny: false, wlacznie: true }
+parts:
+  - id: start
+    name: Dzień startu
+    text: Od tej kratki zaczynamy liczyć.
+  - id: koniec-miesiaca
+    name: Do końca miesiąca
+    text: 'Najpierw skaczemy do ostatniego dnia miesiąca: liczba dni miesiąca minus dzień startu.'
+  - id: reszta-dni
+    name: Reszta w nowym miesiącu
+    text: Pozostałe dni odliczamy od początku następnego miesiąca – ich liczba to od razu numer dnia.
+  - id: pasek-roku
+    name: Pasek roku
+    text: 'Długość każdego odcinka to liczba dni miesiąca: 31 (kostka), 30 (dołek) albo luty.'
+  - id: wynik
+    name: Wynik
+    text: '„Za ile dni” liczy skoki, a „ile dni trwa” – kratki razem z pierwszą i ostatnią (o 1 więcej).'
+```
 
 ```steps
 title: Kiedy Bartek odda książkę pożyczoną 25 kwietnia na 14 dni?
