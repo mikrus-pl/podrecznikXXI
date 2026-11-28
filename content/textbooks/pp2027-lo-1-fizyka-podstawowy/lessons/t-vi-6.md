@@ -27,6 +27,57 @@ gdzie $c \approx 3 \cdot 10^8\ \text{m/s}$ to prędkość światła w próżni. 
 
 $$c^2 \approx 9 \cdot 10^{16}\ \frac{\text{m}^2}{\text{s}^2}$$
 
+Zobacz to na reakcji, do której wrócimy pod koniec lekcji: połączeniu dwóch lekkich jąder wodoru.
+
+```scene
+model: fizyka/synteza-jadrowa
+title: Te same nukleony, a masa mniejsza
+caption: 'Masy jąder podano w jednostkach masy atomowej u. Przechył wagi jest mocno przesadzony – prawdziwa różnica mas to mniej niż pół procenta.'
+height: 440
+params: { widok: bilans, ubytek: 1 }
+controls:
+  - { id: ubytek, label: Ubytek masy Δm, type: slider, min: 0.1, max: 1, step: 0.1, value: 1, unit: g }
+steps:
+  - title: Dwa lekkie jądra na wadze
+    text: 'Na lewej szalce leżą dwa jądra wodoru: **deuter** (proton i neutron) oraz **tryt** (proton i dwa neutrony). Razem to $2$ protony i $3$ neutrony.'
+    focus: substraty
+    state: { ubytek: 1 }
+  - title: Te same nukleony po reakcji
+    text: 'Po połączeniu powstają jądro helu-4 i wolny neutron. Policz kulki na prawej szalce: znów $2$ protony i $3$ neutrony. Żaden nukleon nie zniknął.'
+    focus: wynik
+    state: { ubytek: 1 }
+  - title: A jednak lżej
+    text: 'Masy podano w jednostkach $\text{u}$, znanych Ci z chemii. Lewa strona waży $5{,}0301\ \text{u}$, prawa $5{,}0113\ \text{u}$. Waga przechyla się w lewo.'
+    state: { ubytek: 1 }
+  - title: Deficyt masy
+    text: 'Różnica $\Delta m = 0{,}0188\ \text{u}$ to **deficyt masy** – około $0{,}37\%$ masy paliwa. Ta masa nie przepadła: stała się energią ruchu helu i neutronu.'
+    focus: ubytek
+    state: { ubytek: 1 }
+  - title: Przelicznik c²
+    text: 'Gdy takich reakcji zajdzie tyle, że ubędzie $1\ \text{g}$ masy, wydzieli się $\Delta E = 0{,}001\ \text{kg} \cdot (3 \cdot 10^8\ \text{m/s})^2 = 9 \cdot 10^{13}\ \text{J}$.'
+    focus: energia
+    state: { ubytek: 1 }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $\Delta m = 0{,}5\ \text{g}$. Zanim spojrzysz na wynik, przewidź: ile razy mniej energii się wydzieli? Dla ilu mieszkań jej wystarczy?'
+    state: { ubytek: 1 }
+parts:
+  - id: substraty
+    name: Deuter i tryt
+    text: 'Dwa izotopy wodoru przed reakcją: ${}^2_1\text{H}$ o masie $2{,}0141\ \text{u}$ i ${}^3_1\text{H}$ o masie $3{,}0160\ \text{u}$.'
+  - id: wynik
+    name: Hel-4 i neutron
+    text: 'Produkty reakcji: ${}^4_2\text{He}$ o masie $4{,}0026\ \text{u}$ i neutron o masie $1{,}0087\ \text{u}$. Nukleony są te same, tylko inaczej połączone.'
+  - id: waga
+    name: Waga
+    text: 'Porównuje łączną masę przed reakcją i po niej. Przechył narysowano z dużą przesadą.'
+  - id: ubytek
+    name: Deficyt masy
+    text: 'Różnica mas $\Delta m$ między substratami a produktami. W reakcji deuteru z trytem to ok. $0{,}37\%$, a w Słońcu, gdzie z wodoru powstaje hel, ok. $0{,}7\%$.'
+  - id: energia
+    name: Energia z ubytku masy
+    text: 'Wzór $\Delta E = \Delta m \cdot c^2$ z przeliczeniem na kilowatogodziny. Przyjęto, że mieszkanie zużywa $2500\ \text{kWh}$ rocznie.'
+```
+
 Co to oznacza w reakcjach jądrowych? Jeśli po rozszczepieniu ciężkiego jądra albo po połączeniu dwóch lekkich jąder zmierzymy z ogromną precyzją łączną masę wszystkich produktów, okaże się, że jest ona **nieznacznie mniejsza** od łącznej masy składników sprzed reakcji! Tę różnicę nazywamy **deficytem (ubytkiem) masy $\Delta m$**. Brakująca masa nie ginie bez śladu – zamienia się w energię kinetyczną produktów oraz energię promieniowania:
 
 $$\Delta E = \Delta m \cdot c^2$$
@@ -45,6 +96,71 @@ To wystarczyłoby na zasilenie prądem około **dziesięciu tysięcy mieszkań p
 
 ## Rozszczepienie jąder i jak naprawdę działa elektrownia jądrowa
 
+```scene
+model: fizyka/reaktor-jadrowy
+title: Od jednego rozszczepienia do reakcji łańcuchowej
+caption: 'Model jest umowny: pokazuje cztery rozszczepienia i dziesięć neutronów. W prawdziwym rdzeniu jąder jest niewyobrażalnie wiele, a reaktor odchodzi od stanu „dokładnie jeden następny” o ułamki procenta.'
+height: 440
+params: { widok: rdzen, prety: 50, moderator: true }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: rozszczepienie
+    options:
+      - { value: rozszczepienie, label: jedno jądro }
+      - { value: rdzen, label: rdzeń reaktora }
+  - { id: prety, label: Zanurzenie prętów, type: slider, min: 0, max: 100, step: 25, value: 50, unit: '%' }
+  - { id: moderator, label: Woda w rdzeniu, type: toggle, value: true }
+steps:
+  - title: Neutron leci w stronę jądra
+    text: 'To jądro uranu-235: $92$ protony i $143$ neutrony. Z lewej nadlatuje powolny neutron. Kliknij **wyślij neutron** albo przejdź dalej.'
+    state: { widok: rozszczepienie, etap: przed, produkty: 3n }
+  - title: Jądro pęka
+    text: 'Jądro pochłania neutron i na chwilę staje się uranem-236. Wydłuża się i pęka na dwa lżejsze jądra – tu bar i krypton – oraz $3$ nowe neutrony. Sprawdź sumy pod równaniem.'
+    state: { widok: rozszczepienie, etap: po, produkty: 3n }
+  - title: Nie zawsze tak samo
+    text: 'Inne jądro uranu może pęknąć inaczej, na przykład na bar-144, krypton-90 i $2$ neutrony. Liczba nukleonów i ładunek zawsze się zgadzają.'
+    state: { widok: rozszczepienie, etap: po, produkty: 2n }
+  - title: Cztery rozszczepienia w rdzeniu
+    text: 'W prętach paliwowych pękły $4$ jądra (rozdzielone, w obwódkach) i wyrzuciły razem $10$ neutronów. Śledź ich tory. Zygzak to zderzenia z cząsteczkami wody, które spowalniają neutron.'
+    state: { widok: rdzen, prety: 50, moderator: true }
+  - title: Reakcja stała
+    text: 'Dwa neutrony pochłonęły **pręty regulacyjne**, cztery przepadły, a cztery rozszczepiły kolejne jądra. Z $4$ rozszczepień są $4$ następne, więc moc reaktora się nie zmienia.'
+    state: { widok: rdzen, prety: 50, moderator: true }
+  - title: Pręty głębiej
+    text: 'Wsuwamy pręty do końca. Przecinają tory kolejnych neutronów i z $4$ rozszczepień zostają $2$ następne, potem $1$. Reakcja **wygasa** – tak wyłącza się reaktor.'
+    state: { widok: rdzen, prety: 100, moderator: true }
+  - title: Pręty wyżej
+    text: 'Wyciągnięte pręty nie pochłaniają nic: $4$ rozszczepienia dają $6$ następnych i każde pokolenie jest liczniejsze. Reakcja **narasta**.'
+    state: { widok: rdzen, prety: 0, moderator: true }
+  - title: Gdy woda zamienia się w parę
+    text: 'Bez ciekłej wody neutrony nie mają o co się zderzać i zostają szybkie. Takich jądra uranu-235 prawie nie wychwytują, więc reakcja sama słabnie.'
+    state: { widok: rdzen, prety: 50, moderator: false }
+parts:
+  - id: paliwo
+    name: Jądra uranu-235
+    text: 'W widoku jednego jądra widać wszystkie nukleony. W rdzeniu każde małe grono kulek to jedno jądro w pręcie paliwowym; rozdzielone grona w obwódce to jądra, które właśnie pękły.'
+  - id: neutrony
+    name: Neutrony
+    text: 'Każde rozszczepienie uwalnia $2$ albo $3$ neutrony. Obwódka wokół jądra na końcu toru oznacza, że ten neutron wywoła następne rozszczepienie.'
+  - id: prety
+    name: Pręty regulacyjne
+    text: 'Zawierają bor albo kadm, które silnie pochłaniają neutrony. Im głębiej są wsunięte, tym więcej torów przecinają.'
+  - id: moderator
+    name: Woda – moderator i chłodziwo
+    text: 'Neutrony z rozszczepienia są bardzo szybkie. W zderzeniach z cząsteczkami wody zwalniają, a powolne neutrony jądra uranu-235 wychwytują najłatwiej. Ta sama woda odbiera ciepło z prętów.'
+  - id: straty
+    name: Neutrony stracone
+    text: 'Część neutronów ucieka z rdzenia, a część pochłaniają woda i materiały konstrukcyjne (krzyżyk). W modelu to zawsze $4$ z $10$.'
+  - id: bilans
+    name: Bilans
+    text: 'W widoku jednego jądra: równanie reakcji z sumami indeksów. W rdzeniu: ile z $10$ neutronów pochłonęły pręty, ile przepadło i ile wywoła kolejne rozszczepienia.'
+  - id: pokolenia
+    name: Kolejne pokolenia
+    text: 'Liczba rozszczepień w następnych pokoleniach neutronów, gdy w pierwszym było ich $100$. Słupki równe – reakcja stała, coraz niższe – wygasa, coraz wyższe – narasta.'
+```
+
 Współczesne elektrownie jądrowe wykorzystują zjawisko **rozszczepienia ciężkich jąder** – przede wszystkim izotopu uranu-235 (${}^{235}_{\ 92}\text{U}$). Kiedy powolny neutron trafia w jądro uranu-235, zostaje przez nie pochłonięty. Powstaje skrajnie niestabilne jądro uranu-236, które niemal natychmiast pęka na dwa lżejsze jądra (np. bar i krypton) oraz **dwa lub trzy nowe neutrony**, uwalniając dużą porcję energii.
 
 Jeśli te nowe neutrony trafią w kolejne jądra uranu-235, uruchamia się **reakcja łańcuchowa**. W reaktorze energetycznym reakcja musi przebiegać w sposób spokojny i idealnie kontrolowany – chcemy, aby średnio dokładnie **jeden neutron** z każdego rozszczepienia wywoływał następne. Utrzymują to w ryzach dwa kluczowe elementy:
@@ -53,6 +169,75 @@ Jeśli te nowe neutrony trafią w kolejne jądra uranu-235, uruchamia się **rea
 - **Pręty regulacyjne (sterujące)** (wykonane z materiałów silnie pochłaniających neutrony, np. boru lub kadmu) – działają jak hamulec reaktora. Wsuwanie prętów między paliwo wyłapuje nadmiar neutronów i zmniejsza moc (lub całkowicie zatrzymuje reaktor); wysuwanie pozwala utrzymać zadaną moc.
 
 A jak energia z rozszczepienia staje się prądem w naszym gniazdku? W gruncie rzeczy elektrownia jądrowa to niezwykle zaawansowany, bezemisyjny „czajnik” produkujący parę dla turbiny – z trzema całkowicie rozdzielonymi obiegami wody:
+
+```scene
+model: fizyka/reaktor-jadrowy
+title: Trzy obiegi wody w elektrowni jądrowej
+caption: 'Schemat bloku z reaktorem wodnym ciśnieniowym – bez zachowania skali. Każdy obieg ma swój kolor; liczby dotyczą typowego dużego bloku.'
+height: 440
+params: { widok: elektrownia, moc: 100 }
+controls:
+  - { id: moc, label: Moc reaktora, type: slider, min: 0, max: 100, step: 10, value: 100, unit: '%' }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Cały blok na jednym rysunku
+    text: 'Po lewej reaktor w grubej obudowie, u góry turbina z generatorem, po prawej chłodnia kominowa. Woda krąży w trzech osobnych obiegach.'
+    state: { moc: 100 }
+  - title: Obieg pierwszy
+    text: 'Pompa tłoczy wodę przez rdzeń. Woda nagrzewa się do około $300\ ^\circ\text{C}$, ale nie wrze, bo jest pod wysokim ciśnieniem. Ten obieg nie opuszcza obudowy bezpieczeństwa.'
+    focus: obieg-1
+    state: { moc: 100 }
+  - title: Wytwornica pary
+    text: 'Gorąca woda płynie rurkami przez wytwornicę i oddaje ciepło wodzie drugiego obiegu, która zamienia się w parę. Ścianki rurek rozdzielają obie wody – nic się nie miesza.'
+    focus: wytwornica
+    state: { moc: 100 }
+  - title: Obieg drugi
+    text: 'Para pędzi do turbiny i ją obraca. Potem trafia do skraplacza, znów staje się wodą, a pompa tłoczy ją z powrotem do wytwornicy.'
+    focus: obieg-2
+    state: { moc: 100 }
+  - title: Turbina i generator
+    text: 'Turbina obraca wał generatora, który wytwarza prąd. Z około $3400\ \text{MW}$ ciepła z rdzenia powstaje około $1100\ \text{MW}$ mocy elektrycznej.'
+    focus: generator
+    state: { moc: 100 }
+  - title: Obieg trzeci
+    text: 'Parę w skraplaczu chłodzi woda trzeciego obiegu. Ogrzana, oddaje ciepło powietrzu w chłodni kominowej. Obłok nad chłodnią to czysta para wodna.'
+    focus: obieg-3
+    state: { moc: 100 }
+  - title: Twoja kolej
+    text: 'Zmniejsz moc reaktora suwakiem. Co dzieje się z prętami regulacyjnymi, z obłokiem nad chłodnią i z mocą generatora? Włącz **Odtwarzaj przepływ** i prześledź każdy obieg.'
+    state: { moc: 100 }
+parts:
+  - id: reaktor
+    name: Reaktor
+    text: 'Stalowy zbiornik z rdzeniem: pręty paliwowe i wsuwane od góry pręty regulacyjne. Tu energia rozszczepień staje się ciepłem.'
+  - id: obudowa
+    name: Obudowa bezpieczeństwa
+    text: 'Gruba, szczelna powłoka z żelbetu. Zamyka reaktor, wytwornicę pary i cały pierwszy obieg.'
+  - id: obieg-1
+    name: Obieg pierwszy
+    text: 'Woda pod wysokim ciśnieniem krąży między rdzeniem a wytwornicą pary. Ma około $300\ ^\circ\text{C}$ i nie wrze. Tylko ta woda styka się z paliwem.'
+  - id: wytwornica
+    name: Wytwornica pary
+    text: 'Wymiennik ciepła. Woda pierwszego obiegu płynie w rurkach, woda drugiego obiegu omywa je z zewnątrz i wrze.'
+  - id: obieg-2
+    name: Obieg drugi
+    text: 'Para z wytwornicy napędza turbinę, skrapla się w skraplaczu i wraca jako woda.'
+  - id: turbina
+    name: Turbina
+    text: 'Para uderza w łopatki i obraca wał – tak samo jak w elektrowni węglowej czy gazowej.'
+  - id: generator
+    name: Generator
+    text: 'Zamienia energię obracającego się wału na energię elektryczną. W prąd przechodzi mniej więcej jedna trzecia ciepła z rdzenia.'
+  - id: skraplacz
+    name: Skraplacz
+    text: 'Para z turbiny oddaje tu ciepło zimnym rurkom trzeciego obiegu i zamienia się w wodę.'
+  - id: obieg-3
+    name: Obieg trzeci
+    text: 'Woda chłodząca krąży między skraplaczem a chłodnią kominową (albo płynie z rzeki lub morza). Nie styka się ani z parą turbiny, ani z wodą z rdzenia.'
+  - id: chlodnia
+    name: Chłodnia kominowa
+    text: 'Ogrzana woda ochładza się tu w strumieniu powietrza. Z komina unosi się wyłącznie para wodna.'
+```
 
 ```steps
 title: Od rozszczepienia uranu do prądu w gniazdku
@@ -95,6 +280,58 @@ W gorącym wnętrzu Słońca jądra wodoru łączą się w wieloetapowym cyklu w
 W badaniach nad przyszłymi elektrowniami termojądrowymi na Ziemi najczęściej łączy się dwa izotopy wodoru – **deuter** (${}^2_1\text{H}$) i **tryt** (${}^3_1\text{H}$):
 
 $${}^2_1\text{H} + {}^3_1\text{H} \longrightarrow {}^4_2\text{He} + {}^1_0\text{n} + \text{energia}$$
+
+```scene
+model: fizyka/synteza-jadrowa
+title: Zderzenie deuteru z trytem
+caption: 'Model uproszczony: tryt stoi w miejscu, skala energii jest umowna, a próg 100 mln °C – ostry. W prawdziwej plazmie łączą się tylko najszybsze jądra i pomagają im w tym zjawiska kwantowe.'
+height: 440
+params: { widok: zderzenie, temperatura: 20 }
+controls:
+  - { id: temperatura, label: Temperatura plazmy, type: slider, min: 1, max: 150, step: 1, value: 20, unit: mln °C }
+steps:
+  - title: Dwa dodatnie jądra
+    text: '**Deuter** (proton i neutron) leci w stronę **trytu** (proton i dwa neutrony). Oba jądra są dodatnie, więc się odpychają – różowe strzałki rosną, gdy jądra się zbliżają.'
+    state: { temperatura: 20 }
+  - title: Górka odpychania
+    text: 'Różowa krzywa to energia odpychania: im bliżej, tym stromiej rośnie. Limonkowa kreska to energia ruchu jąder. Tam, gdzie kreska dotyka górki, jądra zawracają.'
+    state: { temperatura: 20 }
+  - title: Temperatura wnętrza Słońca
+    text: 'Przy $15\ \text{mln }^\circ\text{C}$ jądra zawracają daleko od siebie. Słońcu pomaga ogromne ciśnienie: jądra są tam ściśnięte i zderzają się niezwykle często, choć łączy się znikoma ich część.'
+    state: { temperatura: 15 }
+  - title: Goręcej, czyli bliżej
+    text: 'Wyższa temperatura to szybsze jądra. Przy $50\ \text{mln }^\circ\text{C}$ dochodzą na dwa zasięgi sił jądrowych – ale tu górka jest najbardziej stroma.'
+    state: { temperatura: 50 }
+  - title: Dołek za szczytem
+    text: 'Tam, gdzie jądra prawie się stykają, zaczynają działać przyciągające **siły jądrowe**. Na wykresie to głęboki dołek. Narysowano go spłaszczony – naprawdę jest kilkadziesiąt razy głębszy, niż górka jest wysoka.'
+    focus: dolek
+    state: { temperatura: 50 }
+  - title: Synteza
+    text: 'Powyżej około $100\ \text{mln }^\circ\text{C}$ jądra pokonują górkę i wpadają do dołka. Powstają hel-4 i neutron, a uwolniona energia staje się energią ich ruchu. Neutron odlatuje cztery razy szybciej niż hel.'
+    state: { temperatura: 120 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak i klikaj **zderz**. Od jakiej temperatury jądra w tym modelu się łączą? Ile razy jest ona wyższa od temperatury wnętrza Słońca?'
+    state: { temperatura: 60 }
+parts:
+  - id: deuter
+    name: Deuter
+    text: 'Jądro wodoru ${}^2_1\text{H}$: proton i neutron. Ładunek $+e$.'
+  - id: tryt
+    name: Tryt
+    text: 'Jądro wodoru ${}^3_1\text{H}$: proton i dwa neutrony. Ładunek $+e$. W modelu stoi w miejscu, bo liczy się tylko to, jak szybko jądra zbliżają się do siebie.'
+  - id: gorka
+    name: Energia odpychania
+    text: 'Dwa dodatnie ładunki odpychają się tym silniej, im są bliżej. Żeby się zbliżyć, jądra muszą „wtoczyć się” na tę górkę kosztem energii ruchu.'
+  - id: energia-ruchu
+    name: Energia ruchu jąder
+    text: 'Rośnie razem z temperaturą plazmy. Kulka pokazuje, jak wysoko na górkę jądra zdołały się wspiąć.'
+  - id: dolek
+    name: Dołek sił jądrowych
+    text: 'Siły jądrowe przyciągają bardzo mocno, ale tylko z bliska. Gdy jądra wpadną do dołka, zostają razem i oddają energię.'
+  - id: produkty
+    name: Hel-4 i neutron
+    text: 'Po syntezie: ${}^4_2\text{He}$ i szybki neutron. Neutron unosi około czterech piątych uwolnionej energii.'
+```
 
 Dlaczego mimo dziesięcioleci badań wciąż nie mamy na Ziemi komercyjnych elektrowni termojądrowych? Przeszkody fizyczne i inżynierskie są niezwykłe:
 

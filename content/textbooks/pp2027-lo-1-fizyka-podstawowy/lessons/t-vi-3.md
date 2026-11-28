@@ -19,6 +19,61 @@ A teraz najbardziej zaskakujący fakt: w tym drobnym ziarnku grochu skupione jes
 
 ## Z czego zbudowane jest jądro? Liczby Z, A oraz izotopy
 
+```scene
+model: fizyka/rozpad-jadra
+title: Policz nukleony w jądrze
+caption: 'Nukleony ułożyliśmy płasko, żeby każdy było widać: protony są różowe, neutrony szare. Model nie zachowuje skali – w dużych jądrach kulki są narysowane mniejsze.'
+height: 440
+params: { widok: izotopy, pierwiastek: wegiel, izotop: 0 }
+controls:
+  - id: pierwiastek
+    label: Pierwiastek
+    type: choice
+    value: wegiel
+    options:
+      - { value: wodor, label: wodór }
+      - { value: wegiel, label: węgiel }
+      - { value: uran, label: uran }
+steps:
+  - title: Jądro węgla z bliska
+    text: 'To jądro atomu węgla. Składa się z kulek dwóch rodzajów – razem nazywamy je **nukleonami**. Policz, ile ich jest.'
+    state: { pierwiastek: wegiel, izotop: 0, podswietl: '' }
+  - title: Protony, czyli liczba atomowa Z
+    text: 'Różowe kulki z plusem to **protony** – mają ładunek dodatni. Jest ich $6$, więc **liczba atomowa** $Z = 6$. To ona decyduje, że patrzysz na węgiel.'
+    state: { pierwiastek: wegiel, izotop: 0, podswietl: 'p' }
+  - title: Neutrony, czyli liczba N
+    text: 'Szare kulki to **neutrony** – nie mają ładunku. W tym jądrze też jest ich $6$, czyli $N = 6$.'
+    state: { pierwiastek: wegiel, izotop: 0, podswietl: 'n' }
+  - title: Razem, czyli liczba masowa A
+    text: 'Wszystkich nukleonów jest $A = Z + N = 6 + 6 = 12$. Zapis ${}^{12}_{\ 6}\text{C}$ mówi to samo: u góry liczba masowa, u dołu liczba atomowa.'
+    state: { pierwiastek: wegiel, izotop: 0, podswietl: '' }
+  - title: Dwa neutrony więcej
+    text: 'To nadal węgiel, bo protonów jest $6$. Neutronów jest jednak $8$, więc $A = 14$. Takie odmiany jednego pierwiastka to **izotopy**. Węgiel-14 jest nietrwały.'
+    state: { pierwiastek: wegiel, izotop: 2, podswietl: '' }
+  - title: Trzy izotopy wodoru
+    text: 'Wodór ma zawsze jeden proton. Prot nie ma neutronów, **deuter** ma jeden, a promieniotwórczy **tryt** dwa. Klikaj izotopy pod jądrem i patrz, który licznik się zmienia.'
+    state: { pierwiastek: wodor, izotop: 0, podswietl: '' }
+  - title: Tłum nukleonów w uranie
+    text: 'W jądrze uranu-235 są $92$ protony i $235 - 92 = 143$ neutrony. Tu liczenie kulek nie ma sensu – skład odczytasz z zapisu ${}^{235}_{\ 92}\text{U}$.'
+    state: { pierwiastek: uran, izotop: 0, podswietl: '' }
+parts:
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki z plusem. Każdy proton ma ładunek $+e$. Ich liczba to **liczba atomowa $Z$** – numer pierwiastka w układzie okresowym.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki bez ładunku. Dokładają przyciągające oddziaływanie silne, dzięki któremu odpychające się protony trzymają się razem. Ich liczbę oznaczamy $N$.'
+  - id: liczniki
+    name: Liczniki Z, N, A
+    text: 'Scena liczy kulki za Ciebie: $Z$ – protony, $N$ – neutrony, $A = Z + N$ – wszystkie nukleony.'
+  - id: zapis
+    name: Zapis jądra
+    text: 'Symbol ${}^A_Z\text{X}$: u góry liczba masowa $A$, u dołu liczba atomowa $Z$, obok symbol pierwiastka. Liczbę neutronów obliczysz jako $N = A - Z$.'
+  - id: izotopy
+    name: Izotopy pierwiastka
+    text: 'Jądra o tej samej liczbie protonów i różnej liczbie neutronów. Kliknij jedno z nich. Węgiel-13 to rzadki, trwały izotop – stanowi ok. $1{,}1\%$ węgla w przyrodzie.'
+```
+
 Jądro atomowe składa się z cząstek nazywanych wspólnie **nukleonami**. Należą do nich dwa rodzaje cząstek o bardzo zbliżonej masie:
 
 - **Protony** – mają elementarny ładunek elektryczny dodatni ($+e$). Ich liczba w jądrze to **liczba atomowa $Z$**. Liczba $Z$ działa jak numer identyfikacyjny pierwiastka: każdy atom z $6$ protonami w jądrze to węgiel, każdy z $2$ protonami to hel, a każdy z $92$ protonami to uran. Jeśli zmieni się $Z$, zmienia się sam pierwiastek!
@@ -48,6 +103,62 @@ text: '**Izotopy** to atomy tego samego pierwiastka chemicznego, których jądra
 
 Nie każda kombinacja protonów i neutronów tworzy trwałe jądro. Gdy jądro jest bardzo ciężkie (wszystkie pierwiastki powyżej ołowiu, $Z > 82$) albo gdy stosunek liczby neutronów do protonów jest niekorzystny, jądro staje się **nietrwałe (promieniotwórcze)**. Dąży wtedy samoistnie do stabilniejszego stanu, wyrzucając z siebie cząstkę albo nadmiar energii. Proces ten nazywamy **rozpadem promieniotwórczym**, a wysyłane cząstki lub fale to **promieniowanie jądrowe**.
 
+```scene
+model: fizyka/przenikliwosc-promieniowania
+title: Co zatrzyma promieniowanie α, β⁻ i γ?
+caption: 'Każda kreska to tor grupy cząstek – kończy się tam, gdzie zostały pochłonięte. Rysunek nie zachowuje skali: źródło i licznik stoją blisko siebie, a grubości osłon są umowne.'
+height: 440
+params: { tryb: oslony }
+controls:
+  - { id: papier, label: Kartka papieru, type: toggle, value: true }
+  - { id: aluminium, label: Blacha aluminiowa, type: toggle, value: true }
+  - { id: olow, label: Grubość ołowiu, type: slider, min: 0, max: 5, step: 0.5, value: 3, unit: cm }
+steps:
+  - title: Trzy wiązki z jednego źródła
+    text: 'Źródło wysyła trzy rodzaje promieniowania: **α** (jądra helu), **β⁻** (elektrony) i **γ** (fotony). Nic nie stoi im na drodze, więc wszystkie docierają do licznika.'
+    state: { papier: false, aluminium: false, olow: 0, wiazka: wszystkie }
+  - title: Kartka papieru
+    text: 'Wstawiamy zwykłą kartkę. Ciężkie cząstki α grzęzną w niej od razu – do licznika nie dociera żadna. Elektrony i fotony lecą dalej.'
+    state: { papier: true, aluminium: false, olow: 0, wiazka: alfa }
+  - title: Blacha aluminiowa
+    text: 'Kilka milimetrów aluminium zatrzymuje elektrony β⁻: ich tory kończą się wewnątrz blachy. Fotonów γ ubywa tylko trochę.'
+    state: { papier: true, aluminium: true, olow: 0, wiazka: beta }
+  - title: Ołów osłabia, ale nie zatrzymuje
+    text: 'Fotony γ nie mają określonego zasięgu. Każdy centymetr ołowiu pochłania część z nich, więc tory kończą się na różnych głębokościach. Po $2\ \text{cm}$ zostaje jeszcze kilka procent.'
+    state: { papier: true, aluminium: true, olow: 2, wiazka: gamma }
+  - title: Grubszy ołów
+    text: 'Przy $5\ \text{cm}$ ołowiu do licznika dociera już tylko ułamek procenta fotonów. To wciąż nie jest zero – promieniowanie γ można jedynie **osłabić**.'
+    state: { papier: true, aluminium: true, olow: 5, wiazka: gamma }
+  - title: Twoja kolej
+    text: 'Zdejmij kartkę i blachę, zostaw sam ołów. Która wiązka zatrzymuje się w nim od razu, a która wnika najgłębiej? Ile centymetrów ołowiu trzeba, żeby do licznika docierało mniej niż $1\%$ fotonów γ?'
+    state: { papier: true, aluminium: true, olow: 3, wiazka: wszystkie }
+parts:
+  - id: zrodlo
+    name: Źródło promieniowania
+    text: 'Próbka z nietrwałymi jądrami. W tej scenie wysyła naraz wszystkie trzy rodzaje promieniowania, żeby dało się je porównać.'
+  - id: alfa
+    name: Wiązka α
+    text: 'Jądra helu: $2$ protony i $2$ neutrony, ładunek $+2e$. Są ciężkie i silnie jonizują, więc szybko tracą energię. W powietrzu przelatują zaledwie kilka centymetrów.'
+  - id: beta
+    name: Wiązka β⁻
+    text: 'Bardzo szybkie elektrony o ładunku $-e$. Przenikają przez papier, ale zatrzymuje je kilka milimetrów aluminium.'
+  - id: gamma
+    name: Wiązka γ
+    text: 'Fotony, czyli fala elektromagnetyczna o bardzo dużej energii, bez ładunku. W modelu mają energię fotonów z cezu-137: połowa z nich przechodzi przez około $0{,}55\ \text{cm}$ ołowiu.'
+  - id: papier
+    name: Kartka papieru
+    text: 'Zatrzymuje wszystkie cząstki α. Podobnie działa naskórek – dlatego źródło α jest groźne dopiero wtedy, gdy dostanie się do wnętrza ciała.'
+  - id: aluminium
+    name: Blacha aluminiowa
+    text: 'Blacha o grubości $5\ \text{mm}$ zatrzymuje elektrony β⁻. Fotonów γ pochłania tylko około $10\%$.'
+  - id: olow
+    name: Blok ołowiu
+    text: 'Gęsty metal o ciężkich atomach. Każda kolejna warstwa pochłania tę samą część fotonów γ, więc wiązka słabnie coraz bardziej, ale nigdy do zera.'
+  - id: licznik
+    name: Licznik
+    text: 'Pokazuje, jaka część każdej wiązki dociera za osłony.'
+```
+
 Wyróżniamy trzy podstawowe rodzaje promieniowania jądrowego – różnią się one drastycznie budową, zdolnością do wybijania elektronów z atomów (jonizacji) oraz tym, jak łatwo je zatrzymać:
 
 | Rodzaj promieniowania | Czym jest fizycznie? | Zapis | Ładunek | Jonizacja materii | Przenikliwość i skuteczna osłona |
@@ -64,6 +175,69 @@ Zapisywanie przemian jądrowych nie wymaga zgadywania ani pamięciowego uczenia 
 
 1. **Zasada zachowania liczby nukleonów ($A$):** suma górnych indeksów po lewej stronie strzałki musi być równa sumie górnych indeksów po prawej stronie.
 2. **Zasada zachowania ładunku elektrycznego ($Z$):** suma dolnych indeksów po lewej stronie musi być równa sumie dolnych indeksów po prawej stronie.
+
+```scene
+model: fizyka/rozpad-jadra
+title: Rozpad α, rozpad β⁻ i emisja γ
+caption: 'Przyciski pod jądrem wykonują przemianę, której to jądro naprawdę ulega. Cząstka α, elektron i foton są powiększone; antyneutrina z rozpadu β⁻ nie rysujemy.'
+height: 440
+params: { widok: rozpad, jadro: Ra-226, wykonane: 0 }
+controls:
+  - id: jadro
+    label: Jądro
+    type: choice
+    value: Ra-226
+    options:
+      - { value: Ra-226, label: rad-226 }
+      - { value: C-14, label: węgiel-14 }
+      - { value: Cs-137, label: cez-137 }
+      - { value: H-3, label: tryt }
+steps:
+  - title: Rad-226 przed rozpadem
+    text: 'Jądro radu-226 ma $88$ protonów i $138$ neutronów. Tak ciężkie jądro nie jest trwałe – prędzej czy później coś z siebie wyrzuci.'
+    state: { jadro: Ra-226, wykonane: 0 }
+  - title: Rozpad α
+    text: 'Z brzegu jądra odlatuje **cząstka α**: $2$ protony i $2$ neutrony, czyli jądro helu ${}^4_2\text{He}$. W jądrze zostaje $86$ protonów, więc to już inny pierwiastek – radon.'
+    state: { jadro: Ra-226, wykonane: 1 }
+  - title: Sprawdź sumy indeksów
+    text: 'Górne indeksy: $226 = 222 + 4$. Dolne indeksy: $88 = 86 + 2$. Nukleonów i ładunku jest po przemianie tyle samo, co przed nią.'
+    focus: zapis
+    state: { jadro: Ra-226, wykonane: 1 }
+  - title: Węgiel-14 przed rozpadem
+    text: 'W jądrze węgla-14 jest $6$ protonów i $8$ neutronów. Nie ma w nim żadnego elektronu. Skąd więc elektron w promieniowaniu $\beta^-$?'
+    state: { jadro: C-14, wykonane: 0 }
+  - title: Rozpad β⁻
+    text: 'Jeden neutron (w obwódce) zmienił się w proton, a z jądra wyleciał elektron. Nukleonów jest nadal $14$, ale protonów już $7$ – powstał azot ${}^{14}_{\ 7}\text{N}$.'
+    state: { jadro: C-14, wykonane: 1 }
+  - title: Jądro z nadmiarem energii
+    text: 'Cez-137 też ulega rozpadowi $\beta^-$. Powstałe jądro baru jest jednak **wzbudzone** – ma za dużo energii. W zapisie oznacza to gwiazdka, na rysunku przerywany okrąg.'
+    state: { jadro: Cs-137, wykonane: 1 }
+  - title: Emisja γ
+    text: 'Wzbudzone jądro oddaje nadmiar energii jako **foton γ**. Żaden nukleon nie ubywa i żaden się nie zmienia, więc $A$ i $Z$ zostają takie same.'
+    state: { jadro: Cs-137, wykonane: 2 }
+  - title: 'Twoja kolej: od radu do ołowiu'
+    text: 'Radon też jest nietrwały. Klikaj kolejne przemiany, aż dojdziesz do trwałego ołowiu-206. Przed każdym kliknięciem przewidź nowe $A$ i $Z$. Ile było rozpadów $\alpha$, a ile $\beta^-$?'
+    state: { jadro: Ra-226, wykonane: 0 }
+parts:
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki. W rozpadzie $\alpha$ ubywają dwa protony, w rozpadzie $\beta^-$ przybywa jeden.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki. W rozpadzie $\alpha$ ubywają dwa, a w rozpadzie $\beta^-$ jeden neutron zmienia się w proton.'
+  - id: liczniki
+    name: Liczniki Z, N, A
+    text: 'Po każdej przemianie pokazują nowy skład jądra i zmianę: w rozpadzie $\alpha$ jest to $-2$, $-2$, $-4$, w rozpadzie $\beta^-$: $+1$, $-1$, $\pm 0$.'
+  - id: zapis
+    name: Równanie przemiany
+    text: 'Po lewej jądro przed przemianą, po prawej jądro pochodne i wyrzucona cząstka. Sumy górnych indeksów i sumy dolnych indeksów po obu stronach strzałki są równe.'
+  - id: czastka
+    name: Wyrzucona cząstka
+    text: 'Cząstka $\alpha$ to jądro helu ${}^4_2\text{He}$, promieniowanie $\beta^-$ to elektron ${}^{\ 0}_{-1}\text{e}$, a $\gamma$ to foton – porcja fali elektromagnetycznej bez ładunku i bez nukleonów.'
+  - id: przemiany
+    name: Przyciski przemian
+    text: 'Jaśniejszy przycisk to przemiana, której ulega bieżące jądro. Pozostałe nie zadziałają, bo scena trzyma się prawdziwych rozpadów.'
+```
 
 ### Rozpad alfa (α)
 
@@ -107,6 +281,56 @@ Organizmy żywe przez miliardy lat ewolucji wykształciły skuteczne mechanizmy 
 
 Dlatego w pracowniach naukowych, szpitalach (np. przy badaniach RTG i tomografii) oraz w przemyśle obowiązują **trzy złote zasady ochrony radiologicznej**:
 
+```scene
+model: fizyka/przenikliwosc-promieniowania
+title: Czas, odległość, osłona
+caption: 'Źródło wysyła fotony γ równomiernie we wszystkie strony. Rysunek pokazuje 144 z nich – te, które lecą w stronę licznika. Liczby impulsów są umowne, a naturalne tło pominięto.'
+height: 440
+params: { tryb: odleglosc }
+controls:
+  - { id: odleglosc, label: Odległość od źródła, type: slider, min: 1, max: 6, step: 1, value: 1, unit: m }
+  - { id: czas, label: Czas pomiaru, type: slider, min: 1, max: 10, step: 1, value: 1, unit: min }
+  - { id: oslona, label: Osłona z ołowiu (2 cm), type: toggle, value: false }
+steps:
+  - title: Licznik metr od źródła
+    text: 'Okienko licznika stoi $1\ \text{m}$ od źródła. Trafiają w nie wszystkie narysowane fotony – licznik pokazuje $3600$ impulsów na minutę.'
+    state: { odleglosc: 1, czas: 1, oslona: false }
+  - title: Dwa razy dalej
+    text: 'Odsuwamy licznik na $2\ \text{m}$. Te same fotony rozchodzą się teraz na kwadrat o dwa razy dłuższym boku, czyli na $4$ okienka. Licznik łapie jedną czwartą: $900$ impulsów na minutę.'
+    state: { odleglosc: 2, czas: 1, oslona: false }
+  - title: Trzy razy dalej
+    text: 'W odległości $3\ \text{m}$ wiązka pada na $3 \cdot 3 = 9$ okienek, więc licznik pokazuje $3600 : 9 = 400$. Natężenie maleje z **kwadratem odległości**.'
+    state: { odleglosc: 3, czas: 1, oslona: false }
+  - title: Czas
+    text: 'Liczba pochłoniętych fotonów rośnie razem z czasem. W ciągu $5$ minut licznik zarejestruje pięć razy więcej impulsów niż w ciągu jednej.'
+    state: { odleglosc: 3, czas: 5, oslona: false }
+  - title: Osłona
+    text: 'Dwa centymetry ołowiu przepuszczają tylko około $8\%$ fotonów γ. Reszta zostaje w osłonie.'
+    state: { odleglosc: 3, czas: 5, oslona: true }
+  - title: Twoja kolej
+    text: 'Masz spędzić przy źródle $10$ minut. Ustaw suwaki tak, żeby licznik zarejestrował jak najmniej impulsów. Co pomaga bardziej: odejście z $1\ \text{m}$ na $3\ \text{m}$ czy osłona z ołowiu?'
+    state: { odleglosc: 1, czas: 10, oslona: false }
+parts:
+  - id: zrodlo
+    name: Źródło punktowe
+    text: 'Mała próbka wysyłająca fotony γ jednakowo we wszystkie strony.'
+  - id: wiazka
+    name: Wiązka fotonów
+    text: 'Fotony lecą po prostych, więc wiązka się rozszerza. Dwa razy dalej pada na kwadrat o dwa razy dłuższym boku, czyli na cztery razy większą powierzchnię.'
+  - id: okienko
+    name: Okienko licznika
+    text: 'Ma zawsze tę samą wielkość. Im dalej od źródła, tym mniejszą część wiązki obejmuje.'
+  - id: licznik
+    name: Wskazanie licznika
+    text: 'Tempo zliczeń w impulsach na minutę: $3600$ podzielone przez kwadrat odległości w metrach. Niżej łączna liczba impulsów w czasie pomiaru.'
+  - id: oslona
+    name: Osłona z ołowiu
+    text: 'Blok o grubości $2\ \text{cm}$ pochłania około $92\%$ fotonów γ z tego źródła.'
+  - id: podzialka
+    name: Podziałka
+    text: 'Odległość okienka licznika od źródła w metrach.'
+```
+
 ```steps
 title: Trzy zasady ochrony radiologicznej
 steps:
@@ -115,7 +339,7 @@ steps:
     text: 'Pochłonięta dawka jest proporcjonalna do czasu przebywania przy źródle. Im krótsza ekspozycja, tym mniejsze ryzyko.'
   - icon: 📏
     title: Odległość – jak najdalej
-    text: 'Natężenie promieniowania ze źródła punktowego maleje proporcjonalnie do kwadratu odległości: dwa razy większa odległość oznacza cztery razy słabsze promieniowanie!'
+    text: 'Natężenie promieniowania ze źródła punktowego maleje odwrotnie proporcjonalnie do kwadratu odległości: dwa razy większa odległość oznacza cztery razy słabsze promieniowanie!'
   - icon: 🛡️
     title: Osłona – dopasowana do promieniowania
     text: 'Między człowiekiem a źródłem umieszcza się barierę pochłaniającą dany rodzaj promieniowania – na przykład ołowiany fartuch podczas prześwietlenia zęba albo gruby beton wokół reaktora.'
