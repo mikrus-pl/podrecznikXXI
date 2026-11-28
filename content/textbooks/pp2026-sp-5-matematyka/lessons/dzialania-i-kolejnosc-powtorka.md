@@ -95,6 +95,51 @@ text: |
 
 Pamiętasz, dlaczego w wyrażeniu $6 + 3 \cdot 4$ mnożenie wygrywa z dodawaniem? Bo mnożenie to skrócony zapis powtarzanego dodawania ($3 \cdot 4 = 4 + 4 + 4$), a potęgowanie to jeszcze ciaśniejszy skrót powtarzanego mnożenia.
 
+```scene
+model: matematyka/kolejnosc-dzialan
+title: Paczki w paczkach
+caption: Kliknij podświetlone pudełko albo przesuń suwak, żeby policzyć kolejne działanie. Przełącznik „Rozpakuj mnożenie” pokazuje, co kryje się w paczce.
+height: 440
+params: { wyrazenie: podstawa }
+controls:
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozpakuj, label: Rozpakuj mnożenie, type: toggle }
+steps:
+  - title: Paczka w paczce
+    text: 'Ten sam pomysł co w $6 + 3 \cdot 4$, tylko z dwójką na początku: w $2 + 3 \cdot 4$ mnożenie siedzi w osobnym, mniejszym pudełku.'
+    focus: paczka
+    state: { wyrazenie: podstawa, krok: 0, rozpakuj: false }
+  - title: Co jest w paczce?
+    text: 'Paczka $3 \cdot 4$ to skrót dodawania $4 + 4 + 4$. Dopóki jej nie rozpakujesz, nie wiesz, ile naprawdę dodajesz.'
+    focus: nastepne
+    state: { wyrazenie: podstawa, krok: 0, rozpakuj: true }
+  - title: Najpierw wnętrze
+    text: 'Liczymy pudełko, w którym są same liczby: $3 \cdot 4 = 12$. Paczka zamienia się w zwykłą liczbę.'
+    state: { wyrazenie: podstawa, krok: 1, rozpakuj: false }
+  - title: Na końcu dodawanie
+    text: 'Zostaje $2 + 12 = 14$. Gdyby liczyć po kolei od lewej, wyszłoby błędne $20$.'
+    focus: wynik
+    state: { wyrazenie: podstawa, krok: 2 }
+  - title: Dzielenie i mnożenie – od lewej
+    text: 'W $2 + 18 : 3 \cdot 2$ dzielenie i mnożenie są równouprawnione – jak w $48 : 6 \cdot 2$. Najpierw to z lewej: $18 : 3$.'
+    focus: nastepne
+    state: { wyrazenie: kolejnosc, krok: 0 }
+  - title: Krok po kroku
+    text: 'Potem $6 \cdot 2 = 12$, a na końcu $2 + 12 = 14$. Przesuń suwak albo klikaj pudełka i sprawdź każdy krok.'
+    focus: wynik
+    state: { wyrazenie: kolejnosc, krok: 3 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: 'Największe pudełko to całe wyrażenie. Jego wynik poznasz dopiero wtedy, gdy wszystkie mniejsze pudełka zamienią się w liczby.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Podświetlone pudełko zawiera same liczby i jest pierwsze w kolejności działań. Kliknij je, żeby je policzyć.'
+  - id: wynik
+    name: Co już policzono
+    text: Pod rysunkiem widać ostatni krok i to, co liczymy teraz – razem z powodem.
+```
+
 Dlatego obowiązuje stała kolejność:
 1. **Nawiasy** (od najbardziej wewnętrznego).
 2. **Potęgowanie**.

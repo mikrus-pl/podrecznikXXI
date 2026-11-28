@@ -15,6 +15,52 @@ keywords: [liczba pierwsza, liczba złożona, sito Eratostenesa, dzielniki, licz
 
 Igor układa kwadratowe kafelki w prostokąty, ale stawia jeden warunek: prostokąt ma być „prawdziwy”, czyli mieć co najmniej **2 rzędy** i co najmniej **2 kolumny** (cienki pasek o szerokości $1$ się nie liczy!).
 
+```scene
+model: matematyka/prostokaty-dzielnikow
+title: Prostokąty z kafelków
+caption: Zmieniaj liczbę kafelków i liczbę rzędów. Liczba pierwsza daje tylko cienki pasek.
+height: 440
+params: { widok: prostokaty, n: 12, rzedy: 2 }
+controls:
+  - { id: n, label: Liczba kafelków, type: slider, min: 1, max: 60, step: 1, value: 12 }
+  - { id: rzedy, label: Rzędy, type: slider, min: 1, max: 30, step: 1, value: 2 }
+steps:
+  - title: Dwanaście kafelków
+    text: 'Z $12$ kafelków powstaje prawdziwy prostokąt $2 \times 6$ – ma co najmniej $2$ rzędy i $2$ kolumny.'
+    focus: prostokat
+    state: { n: 12, rzedy: 2 }
+  - title: I jeszcze jeden
+    text: 'Drugi kształt to $3 \times 4$. Liczba $12$ daje się „złożyć” z mniejszych czynników.'
+    state: { n: 12, rzedy: 3 }
+  - title: Piętnaście i dziewięć
+    text: '$15$ kafelków układa się w $3 \times 5$, a $9$ – w kwadrat $3 \times 3$. To też liczby złożone.'
+    state: { n: 15, rzedy: 3 }
+  - title: Uparta siedemnastka
+    text: '$17$ w $2$ rzędach: jeden kafelek wystaje. Spróbuj suwakiem $3$ i $4$ rzędów – zawsze coś zostaje luzem.'
+    focus: reszta
+    state: { n: 17, rzedy: 2 }
+  - title: Tylko pasek
+    text: 'Jedyny pełny prostokąt to pasek $1 \times 17$. Liczba $17$ ma dokładnie dwa dzielniki: $1$ i $17$ – jest **liczbą pierwszą**.'
+    focus: pary
+    state: { n: 17, rzedy: 1 }
+  - title: Twoja kolej
+    text: 'Sprawdź $1$: jeden kafelek i tylko jeden dzielnik. Potem znajdź suwakiem inną liczbę, która daje tylko pasek.'
+    state: { n: 1, rzedy: 1 }
+parts:
+  - id: prostokat
+    name: Prostokąt z kafelków
+    text: Pełny prostokąt bez dziur. Jego boki to para dzielników.
+  - id: reszta
+    name: Kafelki luzem
+    text: Zostają, gdy liczba kafelków nie dzieli się przez liczbę rzędów.
+  - id: pary
+    name: Dzielniki w parach
+    text: Liczba pierwsza ma tu tylko jedną parę – $1$ i samą siebie.
+  - id: nastepny
+    name: Następny prostokąt
+    text: Szuka następnej liczby rzędów, która domyka prostokąt.
+```
+
 - Z **12 kafelków** bez trudu buduje prostokąt $2 \times 6$ albo $3 \times 4$.
 - Z **15 kafelków** układa prostokąt $3 \times 5$.
 - Z **9 kafelków** robi kwadrat $3 \times 3$.
@@ -54,6 +100,65 @@ text: |
 ## Sito Eratostenesa – jak wyłowić wszystkie liczby pierwsze?
 
 Ponad 2200 lat temu grecki matematyk **Eratostenes** wymyślił błyskotliwy sposób znajdowania liczb pierwszych bez mozolnego sprawdzania każdej z nich z osobna. Działa jak przesiewanie piasku przez sito: liczby złożone „wypadają” (wykreślamy je), a w sicie zostają czyste liczby pierwsze!
+
+```scene
+model: matematyka/sito-eratostenesa
+title: Sito Eratostenesa
+caption: Klikaj podświetloną liczbę – jej wielokrotności wypadają z tablicy. Przełącz zakres na 1–100, żeby przesiać całą setkę.
+height: 480
+params: { do: 50, etap: 0 }
+controls:
+  - id: do
+    label: Zakres
+    type: choice
+    options: [{ value: 50, label: 1–50 }, { value: 100, label: 1–100 }]
+  - { id: etap, label: Krok sita, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Jedynka osobno
+    text: 'Jedynka ma tylko jeden dzielnik, więc nie jest ani pierwsza, ani złożona. Odkładamy ją na bok.'
+    focus: jedynka
+    state: { do: 50, etap: 1 }
+  - title: Dwójka i jej skoki
+    text: '$2$ zostaje – to liczba pierwsza. Skaczemy co $2$ i wykreślamy $4, 6, 8, \dots, 50$. Znika połowa tablicy!'
+    focus: skoki
+    state: { do: 50, etap: 2 }
+  - title: Trójka
+    text: 'Następna wolna to $3$. Skaczemy co $3$: $6$ i $12$ już zniknęły, nowe są $9, 15, 21, \dots$'
+    state: { do: 50, etap: 3 }
+  - title: Piątka
+    text: 'Czwórka wypadła, więc następna jest $5$. Dochodzą tylko $25$ i $35$ – reszta jej wielokrotności już zniknęła.'
+    state: { do: 50, etap: 4 }
+  - title: Siódemka i koniec
+    text: 'Po $7$ wypada jeszcze tylko $49 = 7 \cdot 7$. Następna wolna to $11$, a $11 \cdot 11 = 121$ – daleko poza tablicą.'
+    state: { do: 50, etap: 5 }
+  - title: Zostały liczby pierwsze
+    text: 'Wszystko, co zostało, jest pierwsze: $15$ liczb mniejszych od $50$. Licznik pod tablicą to potwierdza.'
+    focus: licznik
+    state: { do: 50, etap: 6 }
+  - title: Cała setka i przebierańcy
+    text: 'Do $100$ też wystarczą $2, 3, 5$ i $7$ – zostaje $25$ liczb pierwszych. Obwiedzione $51, 57, 87, 91$ wypadły przy $3$ albo przy $7$.'
+    focus: przebierancy
+    state: { do: 100, etap: 6, zaznacz: [51, 57, 87, 91] }
+parts:
+  - id: jedynka
+    name: Jedynka
+    text: Ani pierwsza, ani złożona – ma tylko jeden dzielnik.
+  - id: nastepna
+    name: Następna do kliknięcia
+    text: 'Najmniejsza liczba, której jeszcze nikt nie skreślił. Na pewno jest pierwsza – kliknij ją.'
+  - id: pierwsze
+    name: Liczby pierwsze
+    text: Zakreślone w kółko. Mają dokładnie dwa dzielniki.
+  - id: skreslone
+    name: Liczby złożone
+    text: Wykreślone, bo są wielokrotnością mniejszej liczby pierwszej.
+  - id: skoki
+    name: Skoki
+    text: Łuki pokazują, jak skaczemy co $p$ po tablicy i wykreślamy każde lądowanie.
+  - id: licznik
+    name: Licznik
+    text: Ile liczb pierwszych, ile skreślonych i ile jeszcze nie sprawdzono.
+```
 
 Zastosujmy sito Eratostenesa do liczb od **$1$ do $50$**:
 

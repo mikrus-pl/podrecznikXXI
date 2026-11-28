@@ -15,6 +15,63 @@ keywords: [dzielnik, wielokrotność, podzielność bez reszty, metoda par, zbi�
 
 Hania upiekła **24 babeczki** na klasowy kiermasz i chce ustawić je na prostokątnej tacy w równych rzędach, tak aby żaden rząd nie był krótszy i żadna babeczka nie została luzem. Jakie prostokąty może ułożyć?
 
+```scene
+model: matematyka/prostokaty-dzielnikow
+title: Babeczki w równych rzędach
+caption: Przesuń suwak „Rzędy” albo kliknij „następny prostokąt”. Pełny prostokąt to para dzielników; kafelki luzem oznaczają resztę.
+height: 440
+params: { widok: prostokaty, n: 24, rzedy: 1 }
+controls:
+  - { id: n, label: Liczba babeczek, type: slider, min: 1, max: 60, step: 1, value: 24 }
+  - { id: rzedy, label: Rzędy, type: slider, min: 1, max: 30, step: 1, value: 1 }
+steps:
+  - title: Jeden długi rząd
+    text: 'Wszystkie $24$ babeczki w **jednym rzędzie**: $1 \cdot 24 = 24$. Pasuje, więc $1$ i $24$ to pierwsza para dzielników.'
+    focus: prostokat
+    state: { n: 24, rzedy: 1 }
+  - title: Dwa rzędy
+    text: '$2$ rzędy po $12$: $2 \cdot 12 = 24$. Odkrywamy drugą parę – zobacz łuki pod spodem.'
+    focus: pary
+    state: { n: 24, rzedy: 2 }
+  - title: Trzy i cztery rzędy
+    text: '$4$ rzędy po $6$ też domykają prostokąt. Wcześniej pasowały $3$ rzędy po $8$ – cofnij suwak i sprawdź.'
+    state: { n: 24, rzedy: 4 }
+  - title: Pięć rzędów się nie domyka
+    text: '$24 : 5 = 4$ r. $4$. Cztery babeczki zostają luzem, a w ostatniej kolumnie brakuje miejsca – $5$ nie jest dzielnikiem $24$.'
+    focus: reszta
+    state: { n: 24, rzedy: 5 }
+  - title: Dalej tylko obroty
+    text: '$6$ rzędów po $4$ to ten sam prostokąt co $4 \cdot 6$, tylko obrócony. Wszystkie pary są już odkryte: $1, 2, 3, 4, 6, 8, 12, 24$.'
+    focus: pary
+    state: { n: 24, rzedy: 6 }
+  - title: Kwadrat ma parę sam ze sobą
+    text: 'Dla $36$ kafelków $6$ rzędów po $6$ daje kwadrat. Dzielnik $6$ tworzy parę sam ze sobą, więc $36$ ma nieparzystą liczbę dzielników.'
+    focus: pary
+    state: { n: 36, rzedy: 6 }
+  - title: Twoja kolej
+    text: 'Ustaw $48$ babeczek i klikaj „następny prostokąt”. Ile par znajdziesz, zanim prostokąty zaczną się tylko obracać?'
+    state: { n: 48, rzedy: 1 }
+parts:
+  - id: prostokat
+    name: Pełny prostokąt
+    text: 'Równe rzędy bez dziur. Liczba rzędów i liczba kolumn to para dzielników.'
+  - id: rzedy
+    name: Liczba rzędów
+    text: Pierwsza liczba z pary. Zmieniasz ją suwakiem.
+  - id: kolumny
+    name: Liczba kolumn
+    text: 'Tyle babeczek mieści się w jednym rzędzie: wynik dzielenia bez reszty.'
+  - id: reszta
+    name: Kafelki luzem
+    text: 'Reszta z dzielenia. Gdy są, prostokąt się nie domyka i liczba rzędów **nie jest** dzielnikiem.'
+  - id: pary
+    name: Dzielniki w parach
+    text: 'Łuk łączy dwie liczby, które razem dają $n$. „?” oznacza parę jeszcze nieodkrytą.'
+  - id: nastepny
+    name: Następny prostokąt
+    text: Przeskakuje do najbliższej liczby rzędów, która daje pełny prostokąt.
+```
+
 Sprawdźmy po kolei różne liczby rzędów:
 - **1 rząd** po **24** babeczki ($1 \cdot 24 = 24$) – pasuje!
 - **2 rzędy** po **12** babeczek ($2 \cdot 12 = 24$) – pasuje!
@@ -91,6 +148,47 @@ text: |
 ## Paczki po 6 sztuk – czym są wielokrotności?
 
 Teraz odwróćmy sytuację. W piekarni bułki są pakowane wyłącznie w zgrzewki po **6 sztuk**. Jeśli kupujesz całe zgrzewki, ile bułek możesz przynieść do domu?
+
+```scene
+model: matematyka/prostokaty-dzielnikow
+title: Skoki co 6
+caption: Żabka skacze od zera i ląduje na wielokrotnościach. Ustaw drugą żabkę (suwak „Skok drugiej żabki”) i szukaj wspólnych lądowań.
+height: 420
+params: { widok: skoki, a: 6, b: 0, zakres: 36 }
+controls:
+  - { id: a, label: Skok pierwszej żabki, type: slider, min: 1, max: 12, step: 1, value: 6 }
+  - { id: b, label: Skok drugiej żabki (0 – brak), type: slider, min: 0, max: 12, step: 1, value: 0 }
+  - { id: zakres, label: Koniec osi, type: slider, min: 12, max: 60, step: 1, value: 36 }
+steps:
+  - title: Jedna zgrzewka, dwie, trzy…
+    text: 'Każdy skok to jedna zgrzewka po $6$ bułek. Żabka ląduje na $6, 12, 18, 24, 30, 36$ – to wielokrotności liczby $6$.'
+    focus: skoki-a
+    state: { a: 6, b: 0, zakres: 36 }
+  - title: Bez końca
+    text: 'Wydłuż oś do $60$: żabka skacze dalej i dalej. Wielokrotności nigdy się nie kończą.'
+    state: { a: 6, b: 0, zakres: 60 }
+  - title: Czwarte lądowanie
+    text: '$24$ to czwarte lądowanie: $4 \cdot 6 = 24$. Dlatego $24$ jest wielokrotnością $6$, a $6$ – dzielnikiem $24$.'
+    focus: skoki-a
+    state: { a: 6, b: 0, zakres: 24 }
+  - title: Dwie żabki
+    text: 'Żabki skaczą co $3$ i co $4$. Razem lądują na $12$ i $24$ – to **wspólne wielokrotności** liczb $3$ i $4$.'
+    focus: wspolne
+    state: { a: 3, b: 4, zakres: 24 }
+  - title: Twoja kolej
+    text: 'Ustaw skoki co $7$. Sprawdź cztery pierwsze lądowania z dopasowanki: $7, 14, 21, 28$.'
+    state: { a: 7, b: 0, zakres: 28 }
+parts:
+  - id: skoki-a
+    name: Skoki pierwszej żabki
+    text: 'Każde lądowanie to kolejna wielokrotność: $1 \cdot a$, $2 \cdot a$, $3 \cdot a$…'
+  - id: skoki-b
+    name: Skoki drugiej żabki
+    text: Druga żabka skacze pod osią. Ustaw jej skok suwakiem.
+  - id: wspolne
+    name: Wspólne lądowania
+    text: Liczby, na których lądują obie żabki – wielokrotności obu liczb naraz.
+```
 
 - $1$ zgrzewka: $1 \cdot 6 = 6$
 - $2$ zgrzewki: $2 \cdot 6 = 12$

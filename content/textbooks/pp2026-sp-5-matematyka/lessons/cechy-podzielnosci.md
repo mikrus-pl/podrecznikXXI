@@ -19,6 +19,56 @@ Można by wykonać sześć długich dzieleń pisemnych. Ale matematycy mają „
 
 ## Grupa pierwsza: ostatnia cyfra (przez 2, 5 i 10)
 
+```scene
+model: matematyka/skrzynie-99
+title: Pełne dziesiątki i ostatnia cyfra
+caption: Strzałki ▲▼ przy cyfrach zmieniają liczbę. Wybierz dzielnik i patrz tylko na końcówkę.
+height: 470
+params: { liczba: 47358, cecha: '10' }
+controls:
+  - id: cecha
+    label: Dzielimy przez
+    type: choice
+    options: [{ value: '2', label: '2' }, { value: '5', label: '5' }, { value: '10', label: '10' }]
+    value: '10'
+steps:
+  - title: Pełne dziesiątki
+    text: '$47\,358$ to $4735$ pełnych dziesiątek i $8$ jedności. Każda dziesiątka rozdzieli się po równo – na $2$, na $5$ i na $10$.'
+    focus: pelne
+    state: { liczba: 47358, cecha: '10' }
+  - title: Decyduje końcówka
+    text: 'Resztę może zostawić tylko ostatnia cyfra. $8$ to nie $0$, więc $47\,358$ **nie** dzieli się przez $10$.'
+    focus: koncowka
+    state: { liczba: 47358, cecha: '10' }
+  - title: Przez 5
+    text: '$8$ to ani $0$, ani $5$: jedna piątka i $3$ monety zostają. $47\,358$ nie dzieli się przez $5$.'
+    focus: stol
+    state: { liczba: 47358, cecha: '5' }
+  - title: Przez 2
+    text: '$8$ monet to $4$ pary – nic nie zostaje. $47\,358$ jest **parzysta**, dzieli się przez $2$.'
+    focus: reszta
+    state: { liczba: 47358, cecha: '2' }
+  - title: Twoja kolej
+    text: 'Strzałką przy ostatniej cyfrze zmień $385$ na $380$, a potem na $381$. Przez co dzieli się każda z nich?'
+    state: { liczba: 385, cecha: '5' }
+parts:
+  - id: liczba
+    name: Liczba
+    text: Strzałki nad i pod cyfrą zmieniają tylko tę jedną cyfrę. Kreska oddziela końcówkę.
+  - id: pelne
+    name: Pełne dziesiątki
+    text: '$10 = 2 \cdot 5$, więc każda pełna dziesiątka zawsze dzieli się przez $2$, $5$ i $10$.'
+  - id: koncowka
+    name: Ostatnia cyfra
+    text: Tylko ona może zostawić resztę.
+  - id: stol
+    name: Monety z końcówki
+    text: Końcówka jako monety w grupach. Różowe monety to reszta.
+  - id: reszta
+    name: Werdykt
+    text: Dzielenie samej końcówki mówi, czy cała liczba się dzieli.
+```
+
 Rozbijmy dowolną dużą liczbę na **pełne dziesiątki** i **jedności**, na przykład:
 
 $$47\,358 = 4735 \cdot 10 + 8$$
@@ -34,6 +84,56 @@ Dla naszej liczby $47\,358$ odpowiedź z pierwszej grupy mamy błyskawicznie: ko
 ## Grupa druga: dwie ostatnie cyfry (przez 4)
 
 A czy przy dzieleniu przez **$4$** wystarczy spojrzeć na ostatnią cyfrę? Sprawdź liczbę **$14$**! Kończy się na $4$, a jednak $14 : 4 = 3\text{ r. }2$ – nie dzieli się! Dlaczego? Bo $10$ **nie** dzieli się przez $4$ ($10 : 4 = 2\text{ r. }2$), więc dziesiątki zostawiają resztę!
+
+```scene
+model: matematyka/skrzynie-99
+title: Pełne setki i dwie ostatnie cyfry
+caption: Przy dzieleniu przez 4 kreska stoi przed dwiema ostatnimi cyframi. Zmieniaj cyfry strzałkami ▲▼.
+height: 470
+params: { liczba: 14, cecha: '4' }
+controls:
+  - id: cecha
+    label: Dzielimy przez
+    type: choice
+    options: [{ value: '4', label: '4 (dwie cyfry)' }, { value: '2', label: '2 (jedna cyfra)' }]
+    value: '4'
+steps:
+  - title: Pułapka z 14
+    text: '$14$ kończy się na $4$, a jednak $14 : 4 = 3$ r. $2$. Sama ostatnia cyfra nie wystarcza – dziesiątki zostawiają resztę.'
+    focus: reszta
+    state: { liczba: 14, cecha: '4' }
+  - title: Setka dzieli się przez 4
+    text: '$100 = 4 \cdot 25$. W $47\,358$ jest $473$ pełnych setek – one zawsze rozdzielą się na $4$.'
+    focus: pelne
+    state: { liczba: 47358, cecha: '4' }
+  - title: Końcówka 58
+    text: 'Zostaje końcówka $58$: $14$ czwórek i $2$ monety reszty. $47\,358$ nie dzieli się przez $4$.'
+    focus: stol
+    state: { liczba: 47358, cecha: '4' }
+  - title: Końcówka 36
+    text: 'W $9136$ końcówka to $36 = 9 \cdot 4$. Wszystkie monety układają się w czwórki – $9136$ dzieli się przez $4$.'
+    state: { liczba: 9136, cecha: '4' }
+  - title: Dwa zera
+    text: 'W $5700$ końcówka to $00$: nie zostaje nic. Każda liczba z dwoma zerami na końcu dzieli się przez $4$.'
+    focus: koncowka
+    state: { liczba: 5700, cecha: '4' }
+parts:
+  - id: liczba
+    name: Liczba
+    text: Kreska oddziela dwie ostatnie cyfry.
+  - id: pelne
+    name: Pełne setki
+    text: '$100 = 4 \cdot 25$, więc pełne setki zawsze dzielą się przez $4$.'
+  - id: koncowka
+    name: Dwie ostatnie cyfry
+    text: Liczba dwucyfrowa z końca – tylko ją sprawdzamy.
+  - id: stol
+    name: Końcówka w czwórkach
+    text: Monety z końcówki ułożone po $4$. Różowe to reszta.
+  - id: reszta
+    name: Werdykt
+    text: Reszta z końcówki to reszta całej liczby z dzielenia przez $4$.
+```
 
 Co innego **setka**! Liczba **$100$** dzieli się przez $4$ bez reszty:
 
@@ -59,6 +159,63 @@ text: 'Liczba naturalna dzieli się przez $4$ wtedy i tylko wtedy, gdy liczba ut
 Być może słyszało się już w szkole zasadę: „aby sprawdzić podzielność przez $9$ lub przez $3$, dodaj wszystkie cyfry liczby”. Na pierwszy rzut oka brzmi to jak magiczna sztuczka! Dlaczego dodawanie cyfr z różnych rzędów (setek, dziesiątek i jedności!) miałoby dawać odpowiedź?
 
 Wyobraź sobie **342 złote monety**, które trzeba podzielić równo między **9 piratów**. Monety są zapakowane dokładnie tak, jak mówi system dziesiątkowy: **3 skrzynie po 100 monet**, **4 worki po 10 monet** i **2 luźne monety**.
+
+```scene
+model: matematyka/skrzynie-99
+title: Skrzynie 99 + 1
+caption: Kliknij skrzynie albo przesuń suwak „Etap”. Strzałki ▲▼ zmieniają cyfry – na stole zawsze zostaje suma cyfr.
+height: 470
+params: { liczba: 342, cecha: '9', etap: 0 }
+controls:
+  - id: cecha
+    label: Dzielimy przez
+    type: choice
+    options: [{ value: '9', label: '9 piratów' }, { value: '3', label: '3 piratów' }]
+    value: '9'
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Spakowane monety
+    text: '$342$ monety: $3$ skrzynie po $100$, $4$ worki po $10$ i $2$ luźne monety.'
+    focus: skrzynie
+    state: { liczba: 342, cecha: '9', etap: 0 }
+  - title: 99 + 1 i 9 + 1
+    text: 'Każdą skrzynię rozbijamy na $99 + 1$, każdy worek na $9 + 1$. $99$ i $9$ od razu rozdajemy równo dziewięciu piratom.'
+    focus: rozklad
+    state: { liczba: 342, cecha: '9', etap: 1 }
+  - title: Co zostało na stole?
+    text: 'Z każdej skrzyni i z każdego worka zostaje po $1$ monecie, do tego $2$ luźne. Na stole leży $3 + 4 + 2 = 9$ – **suma cyfr**.'
+    focus: stol
+    state: { liczba: 342, cecha: '9', etap: 1 }
+  - title: Rozdajemy resztę
+    text: '$9$ monet to jedna pełna dziewiątka, nic nie zostaje. Więc $342$ dzieli się przez $9$.'
+    focus: reszta
+    state: { liczba: 342, cecha: '9', etap: 2 }
+  - title: Trzech piratów
+    text: '$99 = 3 \cdot 33$ i $9 = 3 \cdot 3$ dzielą się też przez $3$. Znów decyduje suma cyfr: $9$ monet to trzy trójki.'
+    state: { liczba: 342, cecha: '3', etap: 2 }
+  - title: Naklejki Bartka i Leny
+    text: 'W $47\,358$ większe rzędy to większe skrzynie ($1000 = 999 + 1$). Na stole: $4 + 7 + 3 + 5 + 8 = 27$ – trzy dziewiątki.'
+    state: { liczba: 47358, cecha: '9', etap: 2 }
+  - title: Przez 3, ale nie przez 9
+    text: 'Dla $51$ na stole leży $5 + 1 = 6$ monet: dwie trójki, ale ani jednej pełnej dziewiątki. Przełącz piratów i sprawdź.'
+    state: { liczba: 51, cecha: '9', etap: 2 }
+parts:
+  - id: liczba
+    name: Liczba
+    text: Kolory cyfr to rzędy – te same co kolory skrzyń i worków.
+  - id: skrzynie
+    name: Skrzynie i worki
+    text: Setki to skrzynie po $100$, dziesiątki – worki po $10$. Kliknij, żeby przejść do następnego etapu.
+  - id: rozklad
+    name: 99 + 1
+    text: 'Każdy pełny rząd to „dziewiątki” i jedna moneta: $10 = 9 + 1$, $100 = 99 + 1$, $1000 = 999 + 1$.'
+  - id: stol
+    name: Stół
+    text: Monety, których nie dało się rozdać od razu – zawsze tyle, ile wynosi suma cyfr.
+  - id: reszta
+    name: Werdykt
+    text: Reszta ze stołu to reszta całej liczby z dzielenia przez $9$ (albo przez $3$).
+```
 
 ```steps
 title: Dlaczego suma cyfr naprawdę działa dla 9 i 3?

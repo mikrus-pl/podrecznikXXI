@@ -15,6 +15,60 @@ keywords: [rozkład na czynniki pierwsze, czynnik pierwszy, drzewko rozkładu, p
 
 Wyobraź sobie, że każda liczba złożona jest budowlą z klocków, a **liczby pierwsze** ($2, 3, 5, 7, 11, \dots$) to pojedyncze, niepodzielne klocki, których nie da się już rozłożyć na mniejsze. Spróbujmy rozebrać liczbę **60** na takie klocki na trzy zupełnie różne sposoby!
 
+```scene
+model: matematyka/drzewko-czynnikow
+title: Drzewko liczby 60
+caption: Kliknij liczbę w przerywanym kółku, żeby ją rozłożyć. Wybierz inną drogę pierwszego podziału i porównaj liście.
+height: 460
+params: { liczba: 60, pierwszy: 6, rozwin: 0, widok: drzewko }
+controls:
+  - id: pierwszy
+    label: Pierwszy podział
+    type: choice
+    options: [{ value: 6, label: '6 · 10' }, { value: 4, label: '4 · 15' }, { value: 3, label: '3 · 20' }]
+  - { id: rozwin, label: Rozłożone liczby, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Liczba złożona
+    text: 'Przerywane kółko to liczba złożona – da się ją rozłożyć na dwa mniejsze czynniki. Zaczynamy od $60$.'
+    focus: zlozona
+    state: { liczba: 60, pierwszy: 6, rozwin: 0 }
+  - title: Droga Stasia
+    text: 'Staś zaczyna od pary $60 = 6 \cdot 10$. Obie gałęzie wciąż są złożone.'
+    focus: galaz
+    state: { liczba: 60, pierwszy: 6, rozwin: 1 }
+  - title: Same liście
+    text: '$6 = 2 \cdot 3$ i $10 = 2 \cdot 5$. Na końcach zostały same liczby pierwsze – liście drzewka.'
+    focus: lisc
+    state: { liczba: 60, pierwszy: 6, rozwin: 3 }
+  - title: Droga Poli
+    text: 'Pola zaczyna od $4 \cdot 15$. Drzewko wygląda inaczej, ale liście są te same: $2, 2, 3, 5$.'
+    focus: iloczyn
+    state: { liczba: 60, pierwszy: 4, rozwin: 3 }
+  - title: Droga Zosi
+    text: 'Zosia dzieli najpierw przez $3$: $60 = 3 \cdot 20$, potem $20 = 2 \cdot 10$, $10 = 2 \cdot 5$. Znów $2^2 \cdot 3 \cdot 5$.'
+    focus: iloczyn
+    state: { liczba: 60, pierwszy: 3, rozwin: 3 }
+  - title: Drzewko liczby 72
+    text: '$72 = 8 \cdot 9$. Gałąź $8$ daje trzy dwójki, gałąź $9$ – dwie trójki: $72 = 2^3 \cdot 3^2$.'
+    state: { liczba: 72, pierwszy: 8, rozwin: 4 }
+parts:
+  - id: korzen
+    name: Liczba na górze
+    text: Liczba, którą rozkładamy. Od niej rośnie całe drzewko.
+  - id: galaz
+    name: Gałąź
+    text: 'Dwie kreski w dół to jeden podział: liczba = lewy czynnik · prawy czynnik.'
+  - id: zlozona
+    name: Liczba złożona
+    text: Przerywane kółko. Da się ją rozłożyć dalej – kliknij ją.
+  - id: lisc
+    name: Liść
+    text: 'Liczba pierwsza w pełnym kółku. Nie rozgałęzia się już dalej.'
+  - id: iloczyn
+    name: Zapis rozkładu
+    text: Iloczyn wszystkich liści, na końcu krótko – z potęgami.
+```
+
 - **Staś** zaczyna od najwygodniejszej pary $60 = 6 \cdot 10$. Rozkłada dalej: $6 = 2 \cdot 3$ oraz $10 = 2 \cdot 5$. Dostaje zestaw klocków: **$2 \cdot 2 \cdot 3 \cdot 5$**.
 - **Pola** zaczyna inaczej: $60 = 4 \cdot 15$. Dalej $4 = 2 \cdot 2$ oraz $15 = 3 \cdot 5$. Dostaje: **$2 \cdot 2 \cdot 3 \cdot 5$**!
 - **Zosia** dzieli najpierw przez trzy: $60 = 3 \cdot 20 = 3 \cdot 2 \cdot 10 = 3 \cdot 2 \cdot 2 \cdot 5$. Po uporządkowaniu znów ma: **$2 \cdot 2 \cdot 3 \cdot 5$**!
@@ -50,6 +104,61 @@ $$72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2$$
 Drzewko jest świetne dla liczb, których czynniki od razu widzisz (jak $72 = 8 \cdot 9$ albo $45 = 5 \cdot 9$). A co, gdy trafisz na większą albo mniej oczywistą liczbę, taką jak $180$ czy $252$? Wtedy niezawodna jest **pionowa kreska**!
 
 ## Metoda 2: Pionowa kreska
+
+```scene
+model: matematyka/drzewko-czynnikow
+title: Pionowa kreska
+caption: Kliknij słupek, żeby wykonać następne dzielenie. Po lewej ilorazy, po prawej tylko liczby pierwsze.
+height: 460
+params: { liczba: 180, widok: oba, krok: 99, rozwin: 99 }
+controls:
+  - id: liczba
+    label: Liczba
+    type: choice
+    options: [{ value: 180, label: '180' }, { value: 84, label: '84' }, { value: 360, label: '360' }, { value: 700, label: '700' }]
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: kreska, label: kreska }, { value: oba, label: kreska i drzewko }]
+    value: oba
+  - { id: krok, label: Wykonane dzielenia, type: slider, min: 0, max: 6, step: 1, value: 6 }
+steps:
+  - title: Start
+    text: '$180$ zapisujemy po lewej stronie kreski. Jest parzysta, więc spróbujemy podzielić przez $2$.'
+    focus: kreska
+    state: { liczba: 180, widok: kreska, krok: 0 }
+  - title: Przez 2
+    text: '$180 : 2 = 90$. Po prawej wpisujemy $2$, pod spodem po lewej – iloraz $90$.'
+    state: { liczba: 180, widok: kreska, krok: 1 }
+  - title: Jeszcze raz przez 2
+    text: '$90$ jest parzysta: $90 : 2 = 45$.'
+    state: { liczba: 180, widok: kreska, krok: 2 }
+  - title: Przez 3
+    text: '$45$ jest nieparzysta, ale suma cyfr $4 + 5 = 9$ dzieli się przez $3$: $45 : 3 = 15$.'
+    state: { liczba: 180, widok: kreska, krok: 3 }
+  - title: Aż do jedynki
+    text: '$15 : 3 = 5$, a $5 : 5 = 1$. Gdy po lewej stoi $1$, koniec. Czynniki czytamy z prawej kolumny.'
+    state: { liczba: 180, widok: kreska, krok: 5 }
+  - title: Kreska i drzewko
+    text: 'Drzewko, w którym zawsze odcinamy najmniejszą liczbę pierwszą, daje te same liście co kreska: $180 = 2^2 \cdot 3^2 \cdot 5$.'
+    state: { liczba: 180, widok: oba, krok: 6, rozwin: 99 }
+  - title: Twoja kolej – 84
+    text: 'Wybierz $84$ i klikaj słupek. Czy wyjdzie $2 \cdot 2 \cdot 3 \cdot 7$, tak jak w tabeli?'
+    state: { liczba: 84, widok: kreska, krok: 0 }
+parts:
+  - id: kreska
+    name: Pionowa kreska
+    text: 'Lewa strona: liczba i kolejne ilorazy. Prawa strona: wyłącznie liczby pierwsze, przez które dzielimy.'
+  - id: korzen
+    name: Liczba na górze drzewka
+    text: Ta sama liczba co na górze kreski.
+  - id: lisc
+    name: Liść drzewka
+    text: Liczba pierwsza – każdy liść odpowiada jednej liczbie z prawej strony kreski.
+  - id: iloczyn
+    name: Zapis rozkładu
+    text: Iloczyn liści – ten sam co iloczyn prawej kolumny kreski.
+```
 
 Rysujesz pionową kreskę: po jej **lewej** stronie wpisujesz dzieloną liczbę i kolejne ilorazy, a po **prawej** – wyłącznie **czynniki pierwsze**, przez które dzielisz. Korzystaj z cech podzielności z poprzedniej lekcji: najpierw próbuj $2$, potem $3$, potem $5$, $7$, $11\dots$
 

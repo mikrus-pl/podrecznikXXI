@@ -19,6 +19,50 @@ Matematyka potrafi rozwiązać dwie bardzo częste, ale zupełnie różne sytuac
 
 Nina przygotowuje dekoracje na szkolny festyn. Ma dwie wstążki: niebieską o długości **36 cm** i żółtą o długości **48 cm**. Chce pociąć obie wstążki na **równe, możliwie najdłuższe kawałki**, tak aby nie wyrzucić ani centymetra na ścinki. Jaką długość musi mieć każdy kawałek?
 
+```scene
+model: matematyka/nwd-nww
+title: Cięcie wstążek
+caption: Zmieniaj długość kawałka suwakiem albo kliknij wspólny dzielnik. Różowe pola to ścinki.
+height: 440
+params: { tryb: nwd, a: 36, b: 48, kawalek: 4 }
+controls:
+  - { id: kawalek, label: Długość kawałka, type: slider, min: 1, max: 30, step: 1, value: 4, unit: ' cm' }
+  - { id: a, label: Niebieska wstążka, type: slider, min: 2, max: 60, step: 1, value: 36, unit: ' cm' }
+  - { id: b, label: Żółta wstążka, type: slider, min: 2, max: 60, step: 1, value: 48, unit: ' cm' }
+steps:
+  - title: Po 4 cm
+    text: 'Kawałki po $4$ cm pasują do obu wstążek: $36 : 4 = 9$ i $48 : 4 = 12$. Bez ścinków – ale są krótkie.'
+    state: { a: 36, b: 48, kawalek: 4 }
+  - title: Po 8 cm
+    text: '$48 : 8 = 6$, ale $36 : 8 = 4$ r. $4$. Z niebieskiej wstążki zostaje ścinek $4$ cm.'
+    focus: scinek
+    state: { a: 36, b: 48, kawalek: 8 }
+  - title: Po 18 cm
+    text: 'Teraz kłopot ma żółta: $48 : 18 = 2$ r. $12$. Kawałek musi dzielić **obie** długości.'
+    focus: scinek
+    state: { a: 36, b: 48, kawalek: 18 }
+  - title: Wspólne dzielniki
+    text: 'Bez ścinków tną tylko wspólne dzielniki $36$ i $48$: $1, 2, 3, 4, 6, 12$. Kliknij każdy i sprawdź.'
+    focus: dzielniki
+    state: { a: 36, b: 48, kawalek: 6 }
+  - title: Najdłuższy kawałek
+    text: 'Największy wspólny dzielnik to $12$: $3$ niebieskie i $4$ żółte kawałki, razem $7$. $\text{NWD}(36, 48) = 12$.'
+    state: { a: 36, b: 48, kawalek: 12 }
+parts:
+  - id: wstazka-a
+    name: Niebieska wstążka
+    text: Ma $36$ cm. Kreski pokazują, gdzie tniemy.
+  - id: wstazka-b
+    name: Żółta wstążka
+    text: Ma $48$ cm. Tniemy ją na kawałki tej samej długości.
+  - id: scinek
+    name: Ścinek
+    text: Zostaje, gdy długość kawałka nie dzieli długości wstążki.
+  - id: dzielniki
+    name: Wspólne dzielniki
+    text: Długości, które tną obie wstążki bez ścinków. Największa z nich to NWD.
+```
+
 Szukamy długości, która dzieli bez reszty zarówno $36$, jak i $48$ – czyli **wspólnego dzielnika**! Wypiszmy wszystkie dzielniki obu liczb:
 - $D_{36} = \{\mathbf{1}, \mathbf{2}, \mathbf{3}, \mathbf{4}, \mathbf{6}, 9, \mathbf{12}, 18, 36\}$
 - $D_{48} = \{\mathbf{1}, \mathbf{2}, \mathbf{3}, \mathbf{4}, \mathbf{6}, 8, \mathbf{12}, 16, 24, 48\}$
@@ -31,6 +75,56 @@ $$\text{NWD}(36, 48) = 12$$
 ### Zagadka 2: Dwa autobusy na przystanku (NWW)
 
 O godzinie **8:00** z przystanku pod szkołą odjeżdżają jednocześnie dwa autobusy. Linia A kursuje co **12 minut**, a linia B co **18 minut**. O której godzinie oba autobusy znów spotkają się na przystanku i odjadą razem?
+
+```scene
+model: matematyka/nwd-nww
+title: Dwa autobusy
+caption: Przesuń suwak czasu albo kliknij „jedź do wspólnego”. Podświetlone pasy to wspólne odjazdy.
+height: 440
+params: { tryb: nww, a: 12, b: 18, t: 0, godzina: 8 }
+controls:
+  - { id: t, label: Minuty po 8:00, type: slider, min: 0, max: 120, step: 1, value: 0 }
+  - { id: a, label: Linia A co, type: slider, min: 2, max: 30, step: 1, value: 12, unit: ' min' }
+  - { id: b, label: Linia B co, type: slider, min: 2, max: 30, step: 1, value: 18, unit: ' min' }
+steps:
+  - title: Razem o 8:00
+    text: 'O $8{:}00$ oba autobusy ruszają razem. Linia A wraca co $12$ minut, linia B – co $18$.'
+    focus: zegar
+    state: { a: 12, b: 18, t: 0 }
+  - title: Mijają się
+    text: 'Po $24$ minutach linia A odjechała już dwa razy ($12, 24$), linia B raz ($18$). Jeszcze ani razu razem.'
+    focus: linia-a
+    state: { a: 12, b: 18, t: 24 }
+  - title: Pierwsze spotkanie
+    text: 'Po $36$ minutach odjeżdżają razem – o $8{:}36$. $36$ to najmniejsza wspólna wielokrotność: $\text{NWW}(12, 18) = 36$.'
+    focus: wspolny
+    state: { a: 12, b: 18, t: 36 }
+  - title: I znowu co 36 minut
+    text: 'Następne wspólne odjazdy są po $72$ minutach ($9{:}12$), potem $9{:}48$ – co $36$ minut.'
+    state: { a: 12, b: 18, t: 72 }
+  - title: Gdy jedna liczba dzieli drugą
+    text: 'Co $6$ i co $24$ minuty: każdy odjazd linii B jest też odjazdem linii A. NWW to większa liczba – $24$.'
+    state: { a: 6, b: 24, t: 24 }
+  - title: Bez wspólnych czynników
+    text: 'Co $8$ i co $15$ minut: spotkanie dopiero po $8 \cdot 15 = 120$ minutach, o $10{:}00$.'
+    state: { a: 8, b: 15, t: 120 }
+parts:
+  - id: linia-a
+    name: Linia A
+    text: Odjazdy co $a$ minut – kolejne wielokrotności $a$. Wypełniony autobus już odjechał.
+  - id: linia-b
+    name: Linia B
+    text: Odjazdy co $b$ minut – kolejne wielokrotności $b$.
+  - id: wspolny
+    name: Wspólny odjazd
+    text: Minuty, które są wielokrotnością obu liczb. Pierwszy taki pas (po starcie) to NWW.
+  - id: zegar
+    name: Teraz
+    text: Biała kreska to bieżąca chwila. Przesuwa ją suwak czasu.
+  - id: przycisk
+    name: Jedź do wspólnego
+    text: Przesuwa czas do najbliższego wspólnego odjazdu.
+```
 
 Wypiszmy minuty po godzinie 8:00, w których odjeżdża każda linia (to nic innego jak dodatnie wielokrotności!):
 - Linia A (co $12$ min): $12, \ 24, \ \mathbf{36}, \ 48, \ 60, \ \mathbf{72}, \ 84, \dots$
@@ -52,6 +146,56 @@ text: |
 ## Jak liczyć NWD i NWW z rozkładu na czynniki pierwsze?
 
 Dla małych liczb łatwo wypisać dzielniki albo wielokrotności. Ale co zrobić dla liczb takich jak **$72$ i $120$** albo **$42$ i $60$**? Tu właśnie błyszczy **rozkład na czynniki pierwsze** z poprzedniej lekcji!
+
+```scene
+model: matematyka/nwd-nww
+title: Klocki pierwsze w kolumnach
+caption: Te same czynniki stoją jeden nad drugim. Przesuń suwak „Etap” albo kliknij pod rysunkiem.
+height: 440
+params: { tryb: czynniki, a: 36, b: 48, etap: 0 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: a, label: Pierwsza liczba, type: slider, min: 2, max: 60, step: 1, value: 36 }
+  - { id: b, label: Druga liczba, type: slider, min: 2, max: 60, step: 1, value: 48 }
+steps:
+  - title: Dwa rozkłady
+    text: '$36 = 2 \cdot 2 \cdot 3 \cdot 3$ i $48 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3$. Ustawiamy klocki tak, żeby te same liczby stały w jednej kolumnie.'
+    state: { a: 36, b: 48, etap: 0 }
+  - title: Wspólne klocki
+    text: 'W obu rozkładach są dwie dwójki i jedna trójka – zakreślone kolumny.'
+    focus: pary
+    state: { a: 36, b: 48, etap: 1 }
+  - title: NWD
+    text: 'Wspólny dzielnik może używać tylko wspólnych klocków: $\text{NWD}(36, 48) = 2 \cdot 2 \cdot 3 = 12$.'
+    focus: nwd
+    state: { a: 36, b: 48, etap: 2 }
+  - title: NWW
+    text: 'Dla $12$ i $18$: bierzemy całą dwunastkę $2 \cdot 2 \cdot 3$ i dokładamy brakującą trójkę z $18$. $\text{NWW}(12, 18) = 36$.'
+    focus: nww
+    state: { a: 12, b: 18, etap: 3 }
+  - title: 24 i 36
+    text: 'Wspólne są $2, 2, 3$, a NWW to wszystkie kolumny: $\text{NWD}(24, 36) = 12$, $\text{NWW}(24, 36) = 72$. Sprawdzenie na dole.'
+    state: { a: 24, b: 36, etap: 3 }
+  - title: Względnie pierwsze
+    text: '$8 = 2^3$ i $15 = 3 \cdot 5$ nie mają wspólnego klocka. $\text{NWD}(8, 15) = 1$, a NWW to iloczyn: $120$.'
+    state: { a: 8, b: 15, etap: 3 }
+parts:
+  - id: rozklad-a
+    name: Rozkład pierwszej liczby
+    text: Klocki pierwsze, z których zbudowana jest pierwsza liczba.
+  - id: rozklad-b
+    name: Rozkład drugiej liczby
+    text: Klocki drugiej liczby – te same czynniki stoją pod spodem.
+  - id: pary
+    name: Wspólne kolumny
+    text: Klocek, który występuje w obu rozkładach.
+  - id: nwd
+    name: NWD
+    text: Iloczyn tylko wspólnych klocków.
+  - id: nww
+    name: NWW
+    text: Iloczyn wszystkich kolumn – najmniejszy zestaw, który mieści oba rozkłady.
+```
 
 Zrozum, **dlaczego** ten sposób działa na klockach pierwszych:
 
