@@ -43,6 +43,56 @@ text: 'Zanim napiszesz ułamek $\frac{a_2}{a_1} = \frac{b_2}{b_1}$, upewnij się
 
 ## Pułapka z polami: dlaczego pole rośnie k² razy, a nie k razy?
 
+```scene
+model: matematyka/podobienstwo-i-skala
+title: Ile kopii oryginału mieści powiększenie?
+caption: 'Suwak k powiększa figurę: każdy bok rośnie k razy. Powiększenie wykłada się kopiami oryginału (w trójkącie część kopii jest obrócona). Przycisk „Ułóż od nowa” powtarza układanie.'
+height: 440
+params: { tryb: kafelki }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: kwadrat
+    options:
+      - { value: kwadrat, label: kwadrat }
+      - { value: trojkat, label: trójkąt }
+  - { id: k, label: Skala k, type: slider, min: 1, max: 4, step: 1, value: 2 }
+steps:
+  - title: Kafelek 1 m × 1 m
+    text: 'Oryginał to kwadratowy kafelek o boku $1\ \text{m}$. W skali $k = 1$ powiększenie jest po prostu tym samym kafelkiem.'
+    state: { figura: kwadrat, k: 1 }
+  - title: Podwój bok
+    text: 'Skala $k = 2$: bok i obwód rosną dwa razy. A ile kafelków się zmieści? Nie dwa, tylko $2 \cdot 2 = 4$.'
+    state: { figura: kwadrat, k: 2 }
+  - title: Potrój bok
+    text: 'Skala $k = 3$: obwód rośnie $3$ razy, a pole aż $3^2 = 9$ razy – tyle kopii oryginału wypełnia powiększenie.'
+    state: { figura: kwadrat, k: 3 }
+  - title: Trójkąt też
+    text: 'Trójkąt równoboczny o boku $1\ \text{m}$ w skali $k = 2$ to $4$ takie same trójkąty – jeden z nich jest obrócony „do góry nogami”.'
+    state: { figura: trojkat, k: 2 }
+  - title: Pole rośnie k² razy
+    text: 'W skali $k = 3$ mieszczą się $9$ trójkąty. Długości rosną $k$ razy, pola – $k^2$ razy. Sprawdź $k = 4$ suwakiem.'
+    focus: pole
+    state: { figura: trojkat, k: 3 }
+parts:
+  - id: oryginal
+    name: Oryginał
+    text: 'Figura o boku $1\ \text{m}$ – to nią wykładamy powiększenie.'
+  - id: powiekszenie
+    name: Powiększenie w skali k
+    text: 'Każdy bok jest $k$ razy dłuższy, kąty się nie zmieniły – figura podobna do oryginału.'
+  - id: kopie
+    name: Kopie oryginału
+    text: 'Układane jedna po drugiej. Ich liczba to stosunek pól: $k \cdot k = k^2$.'
+  - id: obwod
+    name: Bok i obwód
+    text: 'Długości rosną dokładnie $k$ razy – także obwód.'
+  - id: pole
+    name: Pole
+    text: 'Pole rośnie $k^2$ razy. Pułapka: przy $k = 3$ pole rośnie $9$ razy, a nie $3$.'
+```
+
 To jeden z ulubionych tematów zadań maturalnych – i zarazem jedno z najważniejszych praw geometrii. Wyobraź sobie kwadratowy kafelek o boku $1\ \text{m}$ i polu $1\ \text{m}^2$.
 - Jeśli **podwoisz** bok ($k = 2$), nowy kwadrat ma bok $2\ \text{m}$. Ile małych kafelków zmieści się w środku? Nie dwa, lecz **$2 \cdot 2 = 4$**!
 - Jeśli **potroisz** bok ($k = 3$), w nowym kwadracie zmieści się aż **$3 \cdot 3 = 9$** małych kafelków!
@@ -66,6 +116,64 @@ text: 'Pizzeria sprzedaje pizzę o średnicy $20\ \text{cm}$ za $25\ \text{zł}$
 ## Trzy klasyczne sytuacje z zadań
 
 ### 1. Mierzenie wysokości drzewa lub wieży z cienia (metoda Talesa)
+```scene
+model: matematyka/podobienstwo-i-skala
+title: Cień Talesa
+caption: 'Słońce jest tak daleko, że jego promienie padają równolegle. Rysunek w skali (metry). Suwak „Etap” odsłania kolejne kroki rozwiązania.'
+height: 440
+params: { tryb: cien }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: drzewo
+    options:
+      - { value: drzewo, label: kij i drzewo }
+      - { value: latarnia, label: osoba i latarnia }
+  - { id: etap, label: Etap rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Dwa cienie w tej samej chwili
+    text: 'Słupek o wysokości $1{,}5\ \text{m}$ rzuca cień $2\ \text{m}$, a drzewo – cień $12\ \text{m}$. Wysokości drzewa nie da się zmierzyć taśmą.'
+    state: { przyklad: drzewo, etap: 0 }
+  - title: Dwa trójkąty prostokątne
+    text: 'Wysokość, cień i promień tworzą trójkąt prostokątny. Promienie są równoległe, więc kąt $\alpha$ przy końcu cienia jest w obu trójkątach ten sam. Kąt prosty i kąt $\alpha$ – to cecha **KK**.'
+    state: { przyklad: drzewo, etap: 1 }
+  - title: Skala z cieni
+    text: 'Cień drzewa jest $\frac{12}{2} = 6$ razy dłuższy, więc skala podobieństwa to $k = 6$. Mały trójkąt powiększony $6$ razy nakrywa duży.'
+    state: { przyklad: drzewo, etap: 2 }
+  - title: Wysokość drzewa
+    text: 'Wysokość też rośnie $6$ razy: $H = 1{,}5 \cdot 6 = 9\ \text{m}$.'
+    state: { przyklad: drzewo, etap: 3 }
+  - title: Twoja kolej
+    text: 'Osoba o wzroście $1{,}8\ \text{m}$ rzuca cień $2{,}4\ \text{m}$, a latarnia – $10\ \text{m}$ (Zadanie 1 niżej). Policz wysokość latarni, a potem sprawdź wynik suwakiem „Etap”.'
+    state: { przyklad: latarnia, etap: 0 }
+parts:
+  - id: slonce
+    name: Słońce i promienie
+    text: 'Słońce jest bardzo daleko, więc promienie (przerywane linie) są do siebie równoległe.'
+  - id: kij
+    name: Słupek (osoba)
+    text: 'Znana wysokość – mały trójkąt.'
+  - id: cien-kija
+    name: Cień słupka
+    text: 'Długość zmierzona taśmą.'
+  - id: drzewo
+    name: Drzewo (latarnia)
+    text: 'Szukana wysokość $H$ – duży trójkąt.'
+  - id: cien-drzewa
+    name: Cień drzewa
+    text: 'Też do zmierzenia taśmą. Stosunek cieni to skala podobieństwa.'
+  - id: katy
+    name: Równe kąty
+    text: 'Kąt prosty przy ziemi i ten sam kąt padania promieni – cecha KK.'
+  - id: skala
+    name: Mały trójkąt powiększony k razy
+    text: 'Skala $k$ = cień drzewa : cień słupka. Powiększony mały trójkąt pokrywa się z dużym.'
+  - id: wynik
+    name: Proporcja i wynik
+    text: '$\frac{H}{h} = \frac{S}{s} = k$, więc $H = h \cdot k$.'
+```
+
 Według przekazu historycznego grecki uczony Tales z Miletu zmierzył wysokość wielkiej piramidy Cheopsa bez wspinania się na nią – wystarczył zwykły kij i słońce!
 
 Ponieważ Słońce jest niezwykle daleko, jego promienie padają na Ziemię równolegle. Dlatego słupek i jego cień tworzą z promieniem słonecznym trójkąt prostokątny **podobny (cecha KK!)** do trójkąta utworzonego przez drzewo i cień drzewa.

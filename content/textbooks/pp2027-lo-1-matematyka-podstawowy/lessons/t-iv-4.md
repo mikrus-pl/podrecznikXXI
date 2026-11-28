@@ -31,6 +31,59 @@ Na okręgu o środku $O$ zaznacz dwa punkty $A$ i $B$ – wyznaczają one łuk $
 - **Kąt środkowy** ($\angle AOB$): jego wierzchołek leży dokładnie w **środku okręgu $O$**, a ramiona to dwa promienie $OA$ i $OB$.
 - **Kąt wpisany** ($\angle ACB$): jego wierzchołek $C$ leży **na samym okręgu**, a ramiona to dwie cięciwy $CA$ i $CB$.
 
+```scene
+model: matematyka/kat-wpisany
+title: Kąt wpisany i kąt środkowy
+caption: 'Przeciągaj punkty A, B i C po okręgu. Łuk AB (gruby) to łuk, na którym nie leży C – na nim opierają się oba kąty. Miary liczone z rysunku.'
+height: 460
+params: { tryb: katy }
+controls:
+  - { id: srodkowy, label: Pokaż kąt środkowy, type: toggle, value: true }
+steps:
+  - title: Kąt wpisany
+    text: 'Punkty $A$ i $B$ wyznaczają łuk $AB$. Kąt $ACB$ ma wierzchołek **na okręgu**, a ramiona to cięciwy $CA$ i $CB$ – to kąt wpisany.'
+    state: { a: 210, b: 330, c: 100, srodkowy: false }
+  - title: Kąt środkowy na tym samym łuku
+    text: 'Kąt $AOB$ ma wierzchołek w środku $O$, ramiona to promienie. Oparty na tym samym łuku jest **dwa razy większy**: $120^\circ = 2 \cdot 60^\circ$.'
+    focus: kat-srodkowy
+    state: { a: 210, b: 330, c: 100, srodkowy: true }
+  - title: Przesuń wierzchołek C
+    text: 'Przeciągnij $C$ po okręgu. Dopóki nie wejdzie na łuk $AB$, kąt wpisany ma ciągle $60^\circ$ – wszystkie kąty wpisane oparte na tym łuku są równe.'
+    state: { a: 210, b: 330, c: 150, srodkowy: true }
+  - title: Inny łuk
+    text: 'Przesuń $A$ albo $B$, a zmienią się oba kąty – ale środkowy zawsze pozostaje dwa razy większy od wpisanego.'
+    state: { a: 240, b: 340, c: 120, srodkowy: true }
+  - title: Łuk to półokrąg
+    text: 'Gdy $AB$ jest średnicą, kąt środkowy to kąt półpełny $180^\circ$, więc kąt wpisany ma $90^\circ$.'
+    focus: kat-wpisany
+    state: { a: 180, b: 0, c: 120, srodkowy: true }
+  - title: Tajemnica stolarza
+    text: 'Przesuń $C$ gdziekolwiek na okręgu – kąt oparty na średnicy zawsze jest prosty. Przycisk „AB = średnica” ustawia średnicę z każdego położenia.'
+    state: { a: 180, b: 0, c: 40, srodkowy: true }
+parts:
+  - id: okrag
+    name: Okrąg
+    text: 'Punkty $A$, $B$, $C$ leżą na okręgu o środku $O$.'
+  - id: srodek
+    name: Środek O
+    text: 'Wierzchołek kąta środkowego.'
+  - id: luk
+    name: Łuk AB
+    text: 'Łuk, na którym **nie** leży wierzchołek $C$. Na nim opierają się oba kąty.'
+  - id: kat-wpisany
+    name: Kąt wpisany ACB
+    text: 'Wierzchołek na okręgu, ramiona – cięciwy. Jest połową kąta środkowego opartego na tym samym łuku.'
+  - id: kat-srodkowy
+    name: Kąt środkowy AOB
+    text: 'Wierzchołek w środku okręgu, ramiona – promienie. Może mieć więcej niż $180^\circ$, gdy łuk $AB$ jest dłuższy od półokręgu.'
+  - id: punkty
+    name: Punkty A, B, C
+    text: 'Przeciągaj je po okręgu (co $2^\circ$). Przy końcu średnicy punkt sam się „przykleja”.'
+  - id: srednica
+    name: Średnica AB
+    text: 'Gdy łuk $AB$ jest półokręgiem, $AB$ przechodzi przez środek $O$, a kąt wpisany ma $90^\circ$.'
+```
+
 ```callout
 kind: definicja
 title: Twierdzenie o kącie środkowym i kącie wpisanym
@@ -40,6 +93,51 @@ text: 'Miara **kąta środkowego** jest **dwa razy większa** od miary **kąta w
 Oto tajemnica stolarza ze wstępu! Gdy w zadaniu widzisz trójkąt wpisany w okrąg, którego jeden bok jest **średnicą**, od razu zaznaczaj przy trzecim wierzchołku kąt prosty $90^\circ$ – w jednej sekundzie otwiera to drogę do twierdzenia Pitagorasa i trygonometrii.
 
 ## Styczna do okręgu – koło dotykające asfaltu
+
+```scene
+model: matematyka/kat-wpisany
+title: Styczna i promień
+caption: 'Przeciągnij punkt styczności A po okręgu. Przełącznik dodaje punkt P i dwie styczne poprowadzone z niego do okręgu o promieniu $5$.'
+height: 440
+params: { tryb: styczna }
+controls:
+  - { id: p, label: Punkt P i dwie styczne, type: toggle, value: false }
+  - { id: d, label: 'Odległość |OP|', type: slider, min: 6, max: 15, step: 0.5, value: 13 }
+steps:
+  - title: Jeden punkt wspólny
+    text: 'Styczna dotyka okręgu dokładnie w jednym punkcie $A$ – jak koło stojące na asfalcie.'
+    state: { p: false, a: 60 }
+  - title: Zawsze kąt prosty
+    text: 'Promień $OA$ jest prostopadły do stycznej. Przeciągnij $A$ – kąt prosty idzie razem z nim.'
+    focus: kat-prosty
+    state: { p: false, a: 150 }
+  - title: Dwie styczne z jednego punktu
+    text: 'Z punktu $P$ poza okręgiem prowadzimy dwie styczne. Odcinki $PA$ i $PB$ mają równe długości.'
+    state: { p: true, d: 13 }
+  - title: Trójkąt prostokątny OAP
+    text: 'Kąt przy $A$ jest prosty, więc z twierdzenia Pitagorasa: $|PA|^2 = 13^2 - 5^2 = 144$, czyli $|PA| = 12$.'
+    focus: odcinki-stycznych
+    state: { p: true, d: 13 }
+  - title: Inna odległość
+    text: 'Przesuń suwak $|OP|$. Dla $|OP| = 8$ wychodzi $|PA| = \sqrt{64 - 25} = \sqrt{39} \approx 6{,}24$ – i znowu $|PA| = |PB|$.'
+    state: { p: true, d: 8 }
+parts:
+  - id: styczna
+    name: Styczna
+    text: 'Prosta, która ma z okręgiem dokładnie jeden punkt wspólny.'
+  - id: promien
+    name: Promień do punktu styczności
+    text: 'Zawsze prostopadły do stycznej.'
+  - id: kat-prosty
+    name: Kąt prosty
+    text: 'Między promieniem a styczną – $90^\circ$. Dzięki niemu powstaje trójkąt prostokątny.'
+  - id: punkt-p
+    name: Punkt P
+    text: 'Punkt poza okręgiem, z którego prowadzimy dwie styczne.'
+  - id: odcinki-stycznych
+    name: Odcinki stycznych
+    text: '$|PA| = |PB| = \sqrt{|OP|^2 - r^2}$ – trójkąty $OAP$ i $OBP$ są przystające.'
+```
 
 Wyobraź sobie koło samochodu jadącego po płaskiej drodze. Okrąg koła dotyka linii asfaltu dokładnie w **jednym punkcie** – ta prosta to **styczna do okręgu**. Z tą figurą wiążą się dwie żelazne własności:
 
@@ -71,6 +169,52 @@ Dla czterech najważniejszych figur geometrycznych promienie $r$ i $R$ wynikają
 
 ## Długość łuku okręgu i pole wycinka koła
 
+```scene
+model: matematyka/kat-wpisany
+title: Kawałek pizzy – łuk i wycinek
+caption: 'Suwak α ustawia kąt środkowy wycinka, suwak r – promień. Gdy kawałek mieści się w kole całkowitą liczbę razy, przerywane linie dzielą pizzę na równe części.'
+height: 440
+params: { tryb: wycinek }
+controls:
+  - { id: alfa, label: 'Kąt α', type: slider, min: 5, max: 360, step: 5, value: 60, unit: '°' }
+  - { id: r, label: Promień r (cm), type: slider, min: 1, max: 20, step: 1, value: 6 }
+steps:
+  - title: Cała pizza
+    text: 'Pełny kąt $360^\circ$: łuk to cały obwód $2\pi r = 12\pi$, a wycinek to całe koło $\pi r^2 = 36\pi$.'
+    state: { alfa: 360, r: 6 }
+  - title: Kawałek 60°
+    text: '$60^\circ$ to $\frac{60}{360} = \frac{1}{6}$ pełnego kąta – sześć takich kawałków składa się na pizzę. Łuk to $\frac{1}{6}$ obwodu, a pole – $\frac{1}{6}$ pola koła.'
+    focus: wycinek
+    state: { alfa: 60, r: 6 }
+  - title: Długość łuku
+    text: '$l = \frac{1}{6} \cdot 2\pi \cdot 6 = 2\pi \approx 6{,}28\ \text{cm}$.'
+    focus: dlugosc-luku
+    state: { alfa: 60, r: 6 }
+  - title: Pole wycinka
+    text: '$P_w = \frac{1}{6} \cdot \pi \cdot 6^2 = 6\pi \approx 18{,}85\ \text{cm}^2$.'
+    focus: pole-wycinka
+    state: { alfa: 60, r: 6 }
+  - title: Ćwiartka większej pizzy
+    text: 'Kąt $90^\circ$ to $\frac{1}{4}$ koła. Dla $r = 10$: łuk $5\pi$, pole $25\pi$. Zmień suwaki i sprawdź inne kawałki.'
+    state: { alfa: 90, r: 10 }
+parts:
+  - id: wycinek
+    name: Wycinek koła
+    text: 'Część koła między dwoma promieniami – kawałek pizzy.'
+  - id: luk-wycinka
+    name: Łuk
+    text: 'Brzeg wycinka – część okręgu.'
+  - id: ulamek
+    name: Ułamek koła
+    text: '$\frac{\alpha}{360^\circ}$ – jaką częścią pełnego kąta jest kąt wycinka.'
+  - id: dlugosc-luku
+    name: Długość łuku
+    text: '$l = \frac{\alpha}{360^\circ} \cdot 2\pi r$ – ta sama część obwodu.'
+  - id: pole-wycinka
+    name: Pole wycinka
+    text: '$P_w = \frac{\alpha}{360^\circ} \cdot \pi r^2$ – ta sama część pola koła.'
+```
+
 Cały okrąg o promieniu $r$ ma długość $L = 2\pi r$, a całe koło ma pole $P = \pi r^2$. Cały pełny obrót wokół środka to $360^\circ$. Jeśli więc wycinamy z koła kawałek (wycinek) o kącie środkowym $\alpha$, to stanowi on dokładnie część $\frac{\alpha}{360^\circ}$ całego koła!
 
 ```callout
@@ -85,10 +229,104 @@ Zobacz, jak błyskawicznie działa ten wzór: dla kąta $\alpha = 60^\circ$ mamy
 
 ## Wzajemne położenie prostej i okręgu oraz dwóch okręgów
 
+```scene
+model: matematyka/dwa-okregi
+title: Prosta zbliża się do okręgu
+caption: 'Suwak d to odległość prostej od środka okręgu, suwak r – promień. Porównaj d z r.'
+height: 420
+params: { tryb: prosta }
+controls:
+  - { id: d, label: Odległość d, type: slider, min: 0, max: 8, step: 0.5, value: 6 }
+  - { id: r, label: Promień r, type: slider, min: 1, max: 6, step: 0.5, value: 4 }
+steps:
+  - title: Daleko od okręgu
+    text: '$d = 6 > r = 4$: prosta i okrąg nie mają punktów wspólnych.'
+    state: { d: 6, r: 4 }
+  - title: Dotyk
+    text: '$d = r = 4$: prosta jest styczna – jeden punkt wspólny.'
+    state: { d: 4, r: 4 }
+  - title: Przecięcie
+    text: '$d = 2 < r$: prosta jest sieczną – dwa punkty wspólne.'
+    state: { d: 2, r: 4 }
+  - title: Przez środek
+    text: '$d = 0$: prosta przechodzi przez środek i przecina okrąg na końcach średnicy.'
+    state: { d: 0, r: 4 }
+parts:
+  - id: okrag-1
+    name: Okrąg
+    text: 'Okrąg o promieniu $r$.'
+  - id: prosta
+    name: Prosta
+    text: 'Przesuwa się równolegle, gdy zmieniasz $d$.'
+  - id: odleglosc
+    name: Odległość d
+    text: 'Najkrótszy odcinek od środka do prostej – prostopadły do niej.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: '$0$, $1$ albo $2$ – zależnie od tego, czy $d > r$, $d = r$, czy $d < r$.'
+  - id: polozenie
+    name: Położenie
+    text: 'Nazwa położenia i porównanie $d$ z $r$.'
+```
+
 Wyobraź sobie prostą, która powoli zbliża się do okręgu o promieniu $r$. Oznaczmy przez $d$ odległość środka okręgu $O$ od tej prostej:
 - gdy $d > r$: prosta i okrąg są **rozłączne** ($0$ punktów wspólnych),
 - gdy $d = r$: prosta jest **styczna** do okręgu ($1$ punkt wspólny),
 - gdy $d < r$: prosta jest **sieczną** okręgu ($2$ punkty wspólne).
+
+```scene
+model: matematyka/dwa-okregi
+title: Dwa okręgi i dwie liczby graniczne
+caption: 'Okręgi o promieniach $r_1$ i $r_2$, środki w odległości $d$. Na osi pod rysunkiem: liczby graniczne $|r_1 - r_2|$ i $r_1 + r_2$ dzielą ją na pięć położeń.'
+height: 460
+params: { tryb: okregi, dmax: 14 }
+controls:
+  - { id: d, label: Odległość środków d, type: slider, min: 0, max: 14, step: 0.5, value: 12 }
+  - { id: r1, label: Promień r₁, type: slider, min: 1, max: 7, step: 0.5, value: 7 }
+  - { id: r2, label: Promień r₂, type: slider, min: 1, max: 7, step: 0.5, value: 3 }
+steps:
+  - title: Osobno
+    text: 'Promienie $7$ i $3$, odległość środków $d = 12$. Suma promieni to $10$, a $12 > 10$ – okręgi są rozłączne zewnętrznie.'
+    state: { r1: 7, r2: 3, d: 12 }
+  - title: Pierwszy dotyk
+    text: '$d = r_1 + r_2 = 10$: okręgi są styczne zewnętrznie – jeden punkt wspólny.'
+    state: { r1: 7, r2: 3, d: 10 }
+  - title: Dwa punkty wspólne
+    text: '$4 < d = 7 < 10$: okręgi przecinają się w dwóch punktach.'
+    state: { r1: 7, r2: 3, d: 7 }
+  - title: Dotyk od środka
+    text: '$d = |r_1 - r_2| = 4$: mały okrąg dotyka dużego od wewnątrz – styczne wewnętrznie.'
+    state: { r1: 7, r2: 3, d: 4 }
+  - title: Jeden w drugim
+    text: '$d = 2 < 4$: mały okrąg leży w dużym bez punktów wspólnych – rozłączne wewnętrznie.'
+    state: { r1: 7, r2: 3, d: 2 }
+  - title: Współśrodkowe
+    text: '$d = 0$: wspólny środek. Teraz zmień promienie – liczby graniczne na osi przesuną się razem z nimi.'
+    focus: os-d
+    state: { r1: 7, r2: 3, d: 0 }
+parts:
+  - id: okrag-1
+    name: Okrąg o promieniu r₁
+    text: 'Pierwszy okrąg.'
+  - id: okrag-2
+    name: Okrąg o promieniu r₂
+    text: 'Drugi okrąg – jego środek przesuwa się, gdy zmieniasz $d$.'
+  - id: odleglosc
+    name: Odległość środków d
+    text: 'To ją porównujemy z liczbami granicznymi.'
+  - id: punkty-wspolne
+    name: Punkty wspólne
+    text: 'Policzone z rysunku: $0$, $1$ albo $2$.'
+  - id: os-d
+    name: Oś odległości d
+    text: 'Trójkąt pod osią pokazuje bieżące $d$, podświetlony odcinek – bieżące położenie.'
+  - id: progi
+    name: Liczby graniczne
+    text: '$|r_1 - r_2|$ i $r_1 + r_2$. Dokładnie w nich okręgi są styczne.'
+  - id: polozenie
+    name: Położenie
+    text: 'Nazwa położenia i liczba punktów wspólnych.'
+```
 
 A co z **dwoma okręgami** o promieniach $r_1$ i $r_2$, których środki są oddalone od siebie o $d$? Wystarczy porównać odległość środków $d$ z dwiema liczbami granicznymi: **sumą promieni** ($r_1 + r_2$) oraz **dodatnią różnicą promieni** ($\lvert r_1 - r_2 \rvert$)!
 
