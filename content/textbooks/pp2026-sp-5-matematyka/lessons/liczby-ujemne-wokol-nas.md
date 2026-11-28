@@ -35,6 +35,58 @@ Przy liczbach ujemnych znak minus (`−`) piszemy **zawsze**. Przy liczbach doda
 
 ## Oś liczbowa rozciąga się w lewo
 
+```scene
+model: matematyka/termometr-i-os
+title: Termometr, który staje się osią
+caption: Przeciągnij punkt albo przesuń suwak. Przełącznik „Połóż termometr” obraca go o 90° w oś liczbową.
+height: 440
+params: { min: -10, max: 10 }
+controls:
+  - { id: a, label: Temperatura / liczba, type: slider, min: -10, max: 10, step: 1, value: -6 }
+  - { id: poziomo, label: Połóż termometr, type: toggle, value: false }
+steps:
+  - title: Mroźny poranek
+    text: 'Termometr za oknem pokazuje $-6\text{ }^\circ\text{C}$ – sześć kresek **pod** zerem.'
+    state: { a: -6, poziomo: false, tryb: odczyt }
+  - title: Robi się cieplej
+    text: 'Słupek rośnie aż do $3\text{ }^\circ\text{C}$ – trzy kreski **nad** zerem. Przeciągnij punkt i sprawdź inne temperatury.'
+    state: { a: 3, poziomo: false, tryb: odczyt }
+  - title: Zero to tylko poziom
+    text: 'Przy $0\text{ }^\circ\text{C}$ woda zamarza. Zero nie jest ani ciepłem, ani mrozem – to **poziom odniesienia**.'
+    focus: zero
+    state: { a: 0, poziomo: false, tryb: odczyt }
+  - title: Kładziemy termometr
+    text: 'Obracamy termometr o $90^\circ$ w prawo. Góra staje się **prawą stroną**, dół – **lewą**. Tak powstaje oś liczbowa.'
+    state: { a: -6, poziomo: true, tryb: odczyt }
+  - title: W prawo rośnie
+    text: 'Strzałka pokazuje zwrot osi: w prawo liczby rosną. Na prawo od zera leżą liczby **dodatnie**.'
+    focus: zwrot
+    state: { a: 4, poziomo: true, tryb: odczyt }
+  - title: Na lewo od zera
+    text: 'Na lewo od zera leżą liczby **ujemne**. Liczba $-4$ to cztery kratki w lewo od zera – jak $4$ stopnie mrozu.'
+    focus: ujemne
+    state: { a: -4, poziomo: true, tryb: odczyt }
+parts:
+  - id: zero
+    name: Zero
+    text: 'Poziom odniesienia: $0\text{ }^\circ\text{C}$ na termometrze, punkt $0$ na osi. Zero nie jest ani dodatnie, ani ujemne.'
+  - id: dodatnie
+    name: Liczby dodatnie
+    text: 'Na termometrze **nad** zerem, na osi **na prawo** od zera: $1, 2, 3, \ldots$'
+  - id: ujemne
+    name: Liczby ujemne
+    text: 'Na termometrze **pod** zerem, na osi **na lewo** od zera: $-1, -2, -3, \ldots$ Im dalej od zera, tym mniejsza liczba.'
+  - id: zwrot
+    name: Strzałka – zwrot osi
+    text: 'Pokazuje, w którą stronę liczby **rosną**. Na termometrze w górę, na osi w prawo.'
+  - id: podzialka
+    name: Podziałka
+    text: 'Kreski w równych odstępach – jedna działka to tu $1$. Co piąta kreska jest dłuższa.'
+  - id: punkt
+    name: Punkt do przeciągania
+    text: 'Przeciągnij go wzdłuż termometru albo osi – dymek pokazuje, jaką liczbę wskazuje.'
+```
+
 Znasz już oś liczb naturalnych, która zaczynała się od zera i biegła w prawo. Teraz wystarczy odwrócić wzrok i przedłużyć tę samą prostą bez końca **w lewo od zera** – zupełnie jak termometr położony poziomo.
 
 ```steps
@@ -72,6 +124,41 @@ tolerance: 0.01
 ```
 
 ## Liczby przeciwne – lustrzane bliźniaki
+
+```scene
+model: matematyka/termometr-i-os
+title: Lusterko na zerze
+caption: Przeciągnij jasny punkt – jego lustrzane odbicie po drugiej stronie zera przesuwa się razem z nim.
+height: 420
+params: { min: -10, max: 10, tryb: lustro, poziomo: true }
+controls:
+  - { id: a, label: Liczba, type: slider, min: -10, max: 10, step: 1, value: 3 }
+steps:
+  - title: Liczba 3
+    text: 'Punkt $3$ leży trzy kratki **na prawo** od zera.'
+    state: { a: 3 }
+  - title: Odbicie w lusterku
+    text: 'Lusterko na zerze pokazuje po drugiej stronie punkt $-3$ – też trzy kratki od zera, ale **na lewo**.'
+    focus: lustro
+    state: { a: 3 }
+  - title: Liczby przeciwne
+    text: '$5$ i $-5$, $8$ i $-8$ – zawsze ta sama odległość od zera i przeciwne strony. To **liczby przeciwne**.'
+    state: { a: -5 }
+  - title: A zero?
+    text: 'Zero leży dokładnie na lusterku – jego odbiciem jest ono samo.'
+    focus: zero
+    state: { a: 0 }
+parts:
+  - id: lustro
+    name: Lusterko na zerze
+    text: 'Przerywana kreska przez zero. Klamry pokazują, że liczba i jej odbicie leżą **tak samo daleko** od zera.'
+  - id: punkt
+    name: Liczba
+    text: 'Przeciągnij ją – odbicie (liczba przeciwna) przesuwa się samo.'
+  - id: zero
+    name: Zero
+    text: 'Środek symetrii osi. Liczbą przeciwną do $0$ jest $0$.'
+```
 
 Wyobraź sobie małe lusterko ustawione pionowo dokładnie na zerze naszej osi liczbowej. Jeśli spojrzysz na liczbę $3$, to po drugiej stronie zera zobaczysz jej idealne lustrzane odbicie: **$-3$**.
 

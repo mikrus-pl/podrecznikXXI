@@ -19,6 +19,54 @@ $$A = (-3, 1), \quad B = (4, 1), \quad C = (4, 5), \quad D = (-3, 5)$$
 
 Czy da się policzyć długość płotu i powierzchnię placu zabaw **bez wyciągania linijki**, patrząc na same współrzędne? Jak najbardziej!
 
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Płot placu zabaw
+caption: Przeciągaj końce odcinka – drugi koniec porusza się tylko po swojej prostej. Licznik kratek liczy długość.
+height: 460
+params: { tryb: odleglosc, x1: -3, y1: 1, x2: 4, y2: 5 }
+controls:
+  - id: kierunek
+    label: Odcinek
+    type: choice
+    options: [{ value: poziomo, label: poziomy }, { value: pionowo, label: pionowy }]
+  - { id: pole, label: Pokaż kratki pola, type: toggle, value: false }
+steps:
+  - title: Ta sama wysokość
+    text: '$A = (-3, 1)$ i $B = (4, 1)$ mają to samo $y = 1$, więc odcinek $AB$ jest **poziomy**.'
+    focus: odcinek
+    state: { tryb: odleglosc, kierunek: poziomo, ax: -3, ay: 1, bx: 4, nazwy: AB }
+  - title: Liczymy przez oś
+    text: 'Od $x = -3$ do $x = 4$ przechodzimy przez oś Y: $3 + 4 = 7$ kratek.'
+    state: { tryb: odleglosc, kierunek: poziomo, ax: -3, ay: 1, bx: 4, nazwy: AB }
+  - title: Ta sama kolumna
+    text: '$B = (4, 1)$ i $C = (4, 5)$ mają to samo $x = 4$ – odcinek $BC$ jest **pionowy**: $5 - 1 = 4$.'
+    state: { tryb: odleglosc, kierunek: pionowo, ax: 4, ay: 1, by: 5, nazwy: BC }
+  - title: Cały płot
+    text: 'Prostokąt $ABCD$ ma boki $7$ i $4$. Płot to obwód: $2 \cdot 7 + 2 \cdot 4 = 22\text{ m}$.'
+    focus: prostokat
+    state: { tryb: prostokat, nazwy: ABCD, pole: false }
+  - title: Powierzchnia
+    text: 'W środku mieści się $7 \cdot 4 = 28$ kratek – pole placu to $28\text{ m}^2$.'
+    state: { tryb: prostokat, nazwy: ABCD, pole: true }
+parts:
+  - id: odcinek
+    name: Odcinek
+    text: 'Łuki to kratki. Gdy odcinek przecina oś, licznik dzieli go na dwie części i je dodaje.'
+  - id: punkt
+    name: Pierwszy koniec
+    text: 'Przeciągnij go w dowolne miejsce – drugi koniec pójdzie za nim po tej samej prostej.'
+  - id: drugi
+    name: Drugi koniec
+    text: 'Porusza się tylko w poziomie (odcinek poziomy) albo tylko w pionie (odcinek pionowy).'
+  - id: os-x
+    name: Oś X
+    text: 'Odcinek poziomy jest do niej równoległy – jego końce mają tę samą drugą współrzędną $y$.'
+  - id: os-y
+    name: Oś Y
+    text: 'Odcinek pionowy jest do niej równoległy – jego końce mają tę samą pierwszą współrzędną $x$.'
+```
+
 Spójrz na punkty $A = (-3, 1)$ i $B = (4, 1)$. Oba leżą na **tej samej wysokości** ($y = 1$). Skoro wysokość się nie zmienia, to odcinek $AB$ jest idealnie **poziomy** (równoległy do osi X). Żeby poznać jego długość, wystarczy policzyć odległość między współrzędnymi $x$, czyli między $-3$ a $4$:
 
 $$3 + 4 = 7\text{ jednostek}$$
@@ -65,6 +113,41 @@ pairs:
 Załóżmy, że znasz tylko **trzy** wierzchołki prostokąta o bokach równoległych do osi:
 
 $$K = (-2, -1), \quad L = (3, -1), \quad M = (3, 4)$$
+
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Brakujący wierzchołek
+caption: Krok po kroku – od trzech wierzchołków do kwadratu KLMN.
+height: 440
+params: { tryb: prostokat, x1: -2, y1: -1, x2: 3, y2: 4, nazwy: KLMN }
+controls:
+  - { id: czwarty, label: Pokaż N, type: toggle, value: false }
+  - { id: pole, label: Pokaż kratki pola, type: toggle, value: false }
+steps:
+  - title: Trzy wierzchołki
+    text: 'Znamy $K = (-2, -1)$, $L = (3, -1)$ i $M = (3, 4)$. Czwarty wierzchołek $N$ jest na razie zagadką.'
+    state: { czwarty: false, pole: false }
+  - title: Kolumna i wysokość
+    text: '$N$ stoi w tej samej kolumnie co $K$ ($x = -2$) i na tej samej wysokości co $M$ ($y = 4$).'
+    state: { czwarty: true, pole: false }
+  - title: Boki
+    text: 'Bok poziomy: $2 + 3 = 5$, bok pionowy: $1 + 4 = 5$. To kwadrat o obwodzie $20$.'
+    focus: prostokat
+    state: { czwarty: true, pole: false }
+  - title: Pole
+    text: 'W środku mieści się $5 \cdot 5 = 25$ kratek.'
+    state: { czwarty: true, pole: true }
+parts:
+  - id: prostokat
+    name: Prostokąt KLMN
+    text: 'Boki są równoległe do osi, więc każde $x$ i każde $y$ wierzchołków powtarza się dwa razy.'
+  - id: os-x
+    name: Oś X
+    text: 'Boki $KL$ i $MN$ są do niej równoległe.'
+  - id: os-y
+    name: Oś Y
+    text: 'Boki $LM$ i $NK$ są do niej równoległe.'
+```
 
 Jakie współrzędne ma czwarty wierzchołek $N$? Sprawdź, które ściany prostokąta już widać:
 

@@ -25,6 +25,66 @@ text: '**Układ współrzędnych** tworzą dwie prostopadłe osie liczbowe przec
 
 ## Złota zasada: najpierw korytarz (x), potem winda (y)
 
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Korytarz x, potem winda y
+caption: Przeciągnij punkt albo przesuń suwaki. Droga rysuje się zawsze w tej samej kolejności – najpierw poziomo, potem pionowo.
+height: 460
+controls:
+  - { id: x, label: 'x (korytarz)', type: slider, min: -7, max: 7, step: 1, value: -4 }
+  - { id: y, label: 'y (winda)', type: slider, min: -5, max: 6, step: 1, value: 2 }
+  - id: tryb
+    label: Pokaż
+    type: choice
+    options: [{ value: adres, label: adres punktu }, { value: zamiana, label: '(a, b) i (b, a)' }, { value: cwiartki, label: ćwiartki }]
+steps:
+  - title: Start w początku układu
+    text: 'Każda droga zaczyna się w punkcie $O = (0, 0)$, na skrzyżowaniu osi.'
+    focus: poczatek
+    state: { x: 0, y: 0, tryb: adres }
+  - title: Najpierw korytarz
+    text: 'Punkt $P = (-4, 2)$. Pierwsza liczba, $x = -4$: idziemy **korytarzem 4 kratki w lewo**, wzdłuż osi X.'
+    focus: korytarz
+    state: { x: -4, y: 2, tryb: adres }
+  - title: Potem winda
+    text: 'Druga liczba, $y = 2$: wsiadamy do **windy i jedziemy 2 kratki w górę**. Tu stoi punkt $P$.'
+    focus: winda
+    state: { x: -4, y: 2, tryb: adres }
+  - title: W prawo i w dół
+    text: '$A = (3, -2)$: korytarzem $3$ w prawo, windą $2$ w dół.'
+    state: { x: 3, y: -2, tryb: adres }
+  - title: Zamień liczby miejscami
+    text: '$A = (3, -2)$ i $B = (-2, 3)$ to te same liczby, ale w innej kolejności – i zupełnie inne miejsca!'
+    focus: zamieniony
+    state: { x: 3, y: -2, tryb: zamiana }
+  - title: Cztery ćwiartki
+    text: 'Osie dzielą kratę na ćwiartki I–IV. $P = (-4, 2)$: $x$ ujemne, $y$ dodatnie – to **II ćwiartka**.'
+    focus: cwiartka
+    state: { x: -4, y: 2, tryb: cwiartki }
+  - title: Bez windy
+    text: 'Punkt $(4, 0)$: idziemy korytarzem, ale windą nie jedziemy. Leży **na osi X** – w żadnej ćwiartce.'
+    state: { x: 4, y: 0, tryb: cwiartki }
+parts:
+  - id: os-x
+    name: Oś X
+    text: 'Pozioma oś – „korytarz”. Na niej odczytujemy **pierwszą** współrzędną, $x$.'
+  - id: os-y
+    name: Oś Y
+    text: 'Pionowa oś – „winda”. Wzdłuż niej odczytujemy **drugą** współrzędną, $y$.'
+  - id: poczatek
+    name: Początek układu O
+    text: 'Punkt $O = (0, 0)$, w którym przecinają się osie. Stąd zaczyna się każda droga.'
+  - id: korytarz
+    name: Korytarz
+    text: 'Pierwszy odcinek drogi: tyle kratek w prawo (dodatnie $x$) albo w lewo (ujemne $x$).'
+  - id: winda
+    name: Winda
+    text: 'Drugi odcinek drogi: tyle kratek w górę (dodatnie $y$) albo w dół (ujemne $y$).'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go – pod rysunkiem zobaczysz jego adres $(x, y)$.'
+```
+
 Adres każdego punktu zapisujemy w nawiasie w postaci pary liczb oddzielonych przecinkiem, na przykład $A = (3, -2)$. Pierwsza liczba to współrzędna **$x$**, a druga to współrzędna **$y$**.
 
 Żeby nigdy nie pomylić kolejności, zapamiętaj obraz z budynku: **zanim pojedziesz windą, musisz najpierw do niej dojść korytarzem!**

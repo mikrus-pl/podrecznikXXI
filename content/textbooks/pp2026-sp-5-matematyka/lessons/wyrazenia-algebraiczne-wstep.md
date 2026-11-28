@@ -42,6 +42,47 @@ done: Rozumiem, po co są litery!
 
 ## Czym jest wyrażenie algebraiczne?
 
+```scene
+model: matematyka/waga-rownan
+title: Pudełko o nieznanej zawartości
+caption: Przesuń suwak x i zajrzyj do pudełek. Prawa szalka pokazuje, ile waży lewa, czyli wartość wyrażenia 2x + 5.
+height: 440
+params: { tryb: wyrazenie, a: 2, b: 5 }
+controls:
+  - { id: x, label: 'x – ile kostek w pudełku', type: slider, min: 0, max: 10, step: 1, value: 3 }
+  - { id: zajrzyj, label: Zajrzyj do pudełek, type: toggle, value: false }
+steps:
+  - title: Zamknięte pudełka
+    text: 'Na szalce leżą dwa jednakowe pudełka $x$ i $5$ kostek. Ile to waży? Nie wiadomo – zapisujemy $2x + 5$.'
+    focus: pudelko
+    state: { x: 3, zajrzyj: false }
+  - title: W pudełku 1 kostka
+    text: 'Gdy $x = 1$: $2 \cdot 1 + 5 = 7$.'
+    state: { x: 1, zajrzyj: true }
+  - title: W pudełku 3 kostki
+    text: 'Gdy $x = 3$: $2 \cdot 3 + 5 = 11$. Każda kostka więcej w pudełku to $2$ kostki więcej na szalce – bo pudełka są dwa.'
+    state: { x: 3, zajrzyj: true }
+  - title: W pudełku 6 kostek
+    text: 'Gdy $x = 6$: $2 \cdot 6 + 5 = 17$. To samo wyrażenie, inna liczba w pudełku – inna wartość.'
+    state: { x: 6, zajrzyj: true }
+  - title: Puste pudełka
+    text: 'Gdy $x = 0$, zostaje samo $5$. Litera to miejsce na liczbę, także na zero.'
+    state: { x: 0, zajrzyj: true }
+parts:
+  - id: pudelko
+    name: Pudełko x
+    text: 'Zmienna – pudełko na liczbę. Oba pudełka mają w środku tyle samo kostek.'
+  - id: odwaznik
+    name: Kostka
+    text: 'Jedna kostka to $1$. Pięć luźnych kostek to część $+ 5$ wyrażenia.'
+  - id: prawa
+    name: Prawa szalka
+    text: 'Po zajrzeniu do pudełek leży na niej tyle kostek, ile waży lewa szalka – to **wartość wyrażenia**.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie z liczbą wstawioną w miejsce litery i obliczony wynik.'
+```
+
 Litera w matematyce (taka jak $x$, $a$, $n$, $t$) nie jest tajemniczym szyfrem. To po prostu **pudełko na liczbę**, do którego w każdej chwili możesz włożyć dowolną pasującą wartość. Taką literę nazywamy **zmienną**.
 
 ```callout

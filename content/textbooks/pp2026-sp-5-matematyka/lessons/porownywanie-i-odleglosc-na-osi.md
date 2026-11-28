@@ -15,6 +15,48 @@ keywords: [porównywanie liczb całkowitych, odległość na osi, różnica temp
 
 Podczas ferii zimowych Maja sprawdza prognozę pogody. W Gdańsku termometr pokazuje **$-2\text{ }^\circ\text{C}$**, a w Zakopanem **$-10\text{ }^\circ\text{C}$**. W którym mieście jest cieplej?
 
+```scene
+model: matematyka/termometr-i-os
+title: Dwa termometry, jedna oś
+caption: Przeciągaj oba punkty. Na termometrze większa liczba jest wyżej, na osi – dalej w prawo.
+height: 460
+params: { min: -16, max: 6, tryb: porownaj }
+controls:
+  - { id: a, label: Pierwsza liczba, type: slider, min: -16, max: 6, step: 1, value: -10 }
+  - { id: b, label: Druga liczba, type: slider, min: -16, max: 6, step: 1, value: -2 }
+  - { id: poziomo, label: Połóż termometr, type: toggle, value: false }
+steps:
+  - title: Gdzie cieplej?
+    text: 'Zakopane: $-10\text{ }^\circ\text{C}$, Gdańsk: $-2\text{ }^\circ\text{C}$. Na termometrze $-2$ stoi **wyżej** – tam jest cieplej.'
+    state: { a: -10, b: -2, poziomo: false }
+  - title: Kładziemy termometr
+    text: 'Po obrocie „wyżej” zmienia się w „dalej w prawo”. Liczba $-2$ leży na prawo od $-10$, więc $-2 > -10$.'
+    state: { a: -10, b: -2, poziomo: true }
+  - title: Dwie liczby ujemne
+    text: 'Która większa: $-15$ czy $-8$? Bliżej zera, czyli dalej w prawo, leży $-8$. Zatem $-15 < -8$.'
+    state: { a: -15, b: -8, poziomo: true }
+  - title: Zero i mróz
+    text: 'Zero leży na prawo od każdej liczby ujemnej: $0 > -4$.'
+    focus: zero
+    state: { a: -4, b: 0, poziomo: true }
+  - title: Dodatnia wygrywa zawsze
+    text: 'Każda liczba dodatnia leży na prawo od zera, a więc i od wszystkich ujemnych: $1 > -12$.'
+    state: { a: -12, b: 1, poziomo: true }
+parts:
+  - id: punkt
+    name: Pierwsza liczba
+    text: 'Przeciągnij ją i patrz, jak zmienia się znak $<$ albo $>$ pod rysunkiem.'
+  - id: drugi
+    name: Druga liczba
+    text: 'Też da się ją przeciągać. Większa z dwóch liczb zawsze leży dalej w prawo.'
+  - id: zero
+    name: Zero
+    text: 'Granica między liczbami ujemnymi i dodatnimi. Jest większe od każdej liczby ujemnej.'
+  - id: zwrot
+    name: Zwrot osi
+    text: 'W tę stronę liczby rosną: na termometrze w górę, na osi w prawo.'
+```
+
 Oczywiście w Gdańsku! Choć $10$ jest większe od $2$, to **dziesięć stopni mrozu to znacznie zimniej** niż dwa stopnie mrozu. Zapisujemy więc:
 
 $$-2 > -10$$
@@ -69,6 +111,47 @@ items:
 ## Odległość na osi – ile stopni się zmieniło?
 
 Rano w Białymstoku było **$-7\text{ }^\circ\text{C}$**, a po południu słońce ogrzało powietrze do **$+5\text{ }^\circ\text{C}$**. O ile stopni wzrosła temperatura?
+
+```scene
+model: matematyka/termometr-i-os
+title: Licznik kratek
+caption: Przeciągnij oba punkty. Łuki to kroki po jednej kratce, klamry dzielą drogę na część do zera i od zera.
+height: 440
+params: { min: -16, max: 6, tryb: odleglosc, poziomo: true }
+controls:
+  - { id: a, label: Start, type: slider, min: -16, max: 6, step: 1, value: -7 }
+  - { id: b, label: Koniec, type: slider, min: -16, max: 6, step: 1, value: 5 }
+steps:
+  - title: Do stacji Zero
+    text: 'Od $-7$ do $0$ jest $7$ kratek – tyle stopni trzeba, żeby mróz ustąpił.'
+    state: { a: -7, b: 0 }
+  - title: I dalej
+    text: 'Od $0$ do $5$ jest jeszcze $5$ kratek.'
+    state: { a: 0, b: 5 }
+  - title: Razem przez zero
+    text: 'Od $-7$ do $5$: $7 + 5 = 12$ kratek. Temperatura wzrosła o $12$ stopni.'
+    focus: odleglosc
+    state: { a: -7, b: 5 }
+  - title: Po jednej stronie zera
+    text: 'Od $-11$ do $-4$ nie mijamy zera. Liczymy różnicę: $11 - 4 = 7$ kratek.'
+    state: { a: -11, b: -4 }
+  - title: W drugą stronę tak samo
+    text: 'Od $5$ do $-7$ jest tyle samo kratek co od $-7$ do $5$. Odległość nigdy nie jest ujemna.'
+    state: { a: 5, b: -7 }
+parts:
+  - id: odleglosc
+    name: Kratki i klamry
+    text: 'Każdy łuk to jedna kratka. Gdy po drodze jest zero, klamry pokazują dwie części drogi – dodajemy je.'
+  - id: punkt
+    name: Start
+    text: 'Przeciągnij – licznik kratek pod rysunkiem zmieni się od razu.'
+  - id: drugi
+    name: Koniec
+    text: 'Drugi koniec odcinka. Też da się go przeciągać.'
+  - id: zero
+    name: Stacja Zero
+    text: 'Gdy liczby leżą po dwóch stronach zera, drogę liczymy w dwóch kawałkach: do zera i od zera.'
+```
 
 Wyobraź sobie podróż po osi liczbowej z punktu $-7$ do punktu $5$. Po drodze mijasz **zero**, które działa jak stacja przesiadkowa:
 

@@ -15,6 +15,62 @@ keywords: [równanie, niewiadoma, waga szalkowa, rozwiązanie równania, sprawdz
 
 Wyobraź sobie starą wagę szalkową z dwiema miskami zawieszonymi na końcach belki. Gdy po obu stronach leży dokładnie taka sama masa, belka ustawia się idealnie poziomo – panuje **równowaga**.
 
+```scene
+model: matematyka/waga-rownan
+title: Waga szalkowa
+caption: Klikaj ruchy pod wagą. Spróbuj też zdjąć odważniki tylko z jednej strony i zobacz, co się stanie.
+height: 460
+params: { tryb: rownanie }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options: [{ value: 'x+7=15', label: 'x + 7 = 15' }, { value: '3x=24', label: '3x = 24' }]
+  - { id: zajrzyj, label: Zajrzyj do pudełek, type: toggle, value: false }
+steps:
+  - title: Równowaga
+    text: 'Pudełko $x$ i $7$ odważników po lewej, $15$ po prawej. Belka jest pozioma: $x + 7 = 15$.'
+    focus: belka
+    state: { rownanie: 'x+7=15', krok: 0, blad: false, zajrzyj: false }
+  - title: Tylko z jednej strony?
+    text: 'Zdejmujemy $7$ odważników tylko z lewej szalki. Prawa jest teraz cięższa – waga się przechyla.'
+    state: { rownanie: 'x+7=15', krok: 0, blad: true, zajrzyj: false }
+  - title: Z obu szalek naraz
+    text: 'Zdejmujemy po $7$ z **obu** stron. Równowaga zostaje, a po lewej stoi samo pudełko: $x = 8$.'
+    state: { rownanie: 'x+7=15', krok: 1, blad: false, zajrzyj: false }
+  - title: Zajrzyj do pudełka
+    text: 'W pudełku jest $8$ kostek. Sprawdzenie: $8 + 7 = 15$ – lewa strona równa prawej.'
+    state: { rownanie: 'x+7=15', krok: 0, blad: false, zajrzyj: true }
+  - title: Trzy pudełka
+    text: '$3x = 24$: trzy jednakowe pudełka ważą $24\text{ dag}$. Kreski dzielą obie szalki na $3$ równe części.'
+    state: { rownanie: '3x=24', krok: 0, blad: false, zajrzyj: false }
+  - title: Dzielimy na 3
+    text: 'Zostawiamy po jednej części z każdej strony: $x = 24 : 3 = 8$.'
+    state: { rownanie: '3x=24', krok: 1, blad: false, zajrzyj: false }
+parts:
+  - id: belka
+    name: Belka i wskazówka
+    text: 'Gdy obie szalki ważą tyle samo, belka jest pozioma, a wskazówka stoi pionowo – **równowaga**.'
+  - id: lewa
+    name: Lewa szalka
+    text: 'Lewa strona równania.'
+  - id: prawa
+    name: Prawa szalka
+    text: 'Prawa strona równania.'
+  - id: pudelko
+    name: Pudełko x
+    text: 'Pudełko o nieznanej masie – to **niewiadoma** $x$. Wszystkie pudełka ważą tyle samo.'
+  - id: odwaznik
+    name: Odważnik
+    text: 'Każda kostka to $1\text{ dag}$. Kostki stoją w wieżyczkach po $5$, żeby łatwo je policzyć.'
+  - id: zapis
+    name: Zapis równania
+    text: 'Zmienia się razem z szalkami. Nad nim – poprzednie równanie i wykonany ruch.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch na **obu** szalkach zachowuje równowagę. Ruch tylko z jednej strony przechyla wagę.'
+```
+
 Na lewej szalce stoi zamknięte pudełko o nieznanej masie $x$ (w dekagramach) oraz odważnik $7\text{ dag}$. Na prawej szalce leży odważnik $15\text{ dag}$. Waga stoi równo! Matematycy zapisują tę sytuację jednym równaniem:
 
 $$x + 7 = 15$$
@@ -67,6 +123,54 @@ A co z równaniem takim jak $30 - x = 12$? Pomyśl zwyczajnie po ludzku: ile trz
 Tym razem na lewej szalce stoją **dwa jednakowe pudełka** ($2x$) i jeszcze luzem odważnik **$5\text{ dag}$**. Na prawej szalce leży **$17\text{ dag}$**.
 
 Od czego zacząć? Czy najpierw dzielić wszystko na pół, czy najpierw zdjąć luzem leżący odważnik $5\text{ dag}$? Zdecydowanie łatwiej najpierw sprzątnąć luźny odważnik! Zobacz krok po kroku.
+
+```scene
+model: matematyka/waga-rownan
+title: 'Waga: 2x + 5 = 17'
+caption: Najpierw zdejmij luźne odważniki, potem podziel szalki na pół. Każdy ruch rób na obu szalkach naraz.
+height: 460
+params: { tryb: rownanie, rownanie: '2x+5=17' }
+controls:
+  - { id: zajrzyj, label: Zajrzyj do pudełek, type: toggle, value: false }
+steps:
+  - title: Równanie startowe
+    text: 'Dwa pudełka i $5$ odważników po lewej, $17$ po prawej: $2x + 5 = 17$.'
+    state: { krok: 0, blad: false, zajrzyj: false }
+  - title: Najpierw luźne odważniki
+    text: 'Zdejmujemy po $5$ z obu szalek: $2x = 12$. Kreska dzieli już obie szalki na dwie równe części.'
+    state: { krok: 1, blad: false, zajrzyj: false }
+  - title: Połowa tylko z lewej?
+    text: 'Gdyby podzielić na pół tylko lewą szalkę, zostałoby jedno pudełko przeciw $12$ – waga by się przechyliła.'
+    state: { krok: 1, blad: true, zajrzyj: false }
+  - title: Połowa z obu stron
+    text: 'Dzielimy **obie** szalki na pół: zostaje jedno pudełko i $6$ odważników. $x = 6$.'
+    state: { krok: 2, blad: false, zajrzyj: false }
+  - title: Sprawdzenie L = P
+    text: 'Wracamy do początku i zaglądamy do pudełek: po $6$ kostek. $L = 2 \cdot 6 + 5 = 17 = P$.'
+    state: { krok: 0, blad: false, zajrzyj: true }
+parts:
+  - id: belka
+    name: Belka i wskazówka
+    text: 'Gdy obie szalki ważą tyle samo, belka jest pozioma, a wskazówka stoi pionowo – **równowaga**.'
+  - id: lewa
+    name: Lewa szalka
+    text: 'Lewa strona równania.'
+  - id: prawa
+    name: Prawa szalka
+    text: 'Prawa strona równania.'
+  - id: pudelko
+    name: Pudełko x
+    text: 'Pudełko o nieznanej masie – to **niewiadoma** $x$. Wszystkie pudełka ważą tyle samo.'
+  - id: odwaznik
+    name: Odważnik
+    text: 'Każda kostka to $1\text{ dag}$. Kostki stoją w wieżyczkach po $5$, żeby łatwo je policzyć.'
+  - id: zapis
+    name: Zapis równania
+    text: 'Zmienia się razem z szalkami. Nad nim – poprzednie równanie i wykonany ruch.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch na **obu** szalkach zachowuje równowagę. Ruch tylko z jednej strony przechyla wagę.'
+```
 
 ```steps
 title: Rozwiązujemy 2x + 5 = 17 na wadze szalkowej

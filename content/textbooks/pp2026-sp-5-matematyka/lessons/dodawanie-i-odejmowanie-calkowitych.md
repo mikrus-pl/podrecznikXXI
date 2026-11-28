@@ -57,6 +57,55 @@ Czasem w działaniu pojawia się nawias z liczbą ujemną, na przykład $6 + (-9
 - każdy **czerwony żeton ($-1$)** to $1\text{ zł}$ długu,
 - jeden zielony i jeden czerwony żeton **znoszą się do zera** (spłacasz złotówkę długu złotówką gotówki i zostaje $0$).
 
+Te same żetony to baloniki ($+1$) i worki piasku ($-1$) przy koszu balonu – przetestuj je na scenie.
+
+```scene
+model: matematyka/balon-i-worki
+title: Baloniki i worki piasku
+caption: Klikaj przyciski-ruchy. Przełącznik „Pary” pokazuje, które balonik i worek znoszą się do zera.
+height: 460
+params: { min: -8, max: 10 }
+controls:
+  - { id: pary, label: Pary +1 i −1, type: toggle, value: false }
+steps:
+  - title: Kosz na zerze
+    text: 'Pusty kosz stoi na poziomie $0$. Balonik to $+1$ (jak złotówka w portfelu), worek to $-1$ (jak złotówka długu).'
+    state: { p: 0, n: 0, ruch: '', ile: 0, pary: false }
+  - title: Cztery worki
+    text: 'Przywiązujemy $4$ worki: kosz opada na $-4$.'
+    focus: worek
+    state: { p: 0, n: 4, ruch: '', ile: 0, pary: false }
+  - title: 'Dodaj jeszcze trzy worki'
+    text: 'Dokładamy $3$ worki, czyli dodajemy $-3$: $-4 + (-3) = -7$. Kosz opada jeszcze niżej.'
+    state: { p: 0, n: 4, ruch: '+w', ile: 3, pary: false }
+  - title: '6 + (−9)'
+    text: 'Sześć baloników i dziewięć worków. Każdy balonik znosi się z jednym workiem – zostają $3$ worki, czyli $-3$.'
+    state: { p: 6, n: 0, ruch: '+w', ile: 9, pary: true }
+  - title: Liczby przeciwne dają zero
+    text: '$5$ worków i $5$ baloników: same pary, kosz wraca na zero. $-5 + 5 = 0$.'
+    focus: zero
+    state: { p: 0, n: 5, ruch: '+b', ile: 5, pary: true }
+parts:
+  - id: balonik
+    name: Balonik z helem
+    text: 'Każdy balonik to $+1$: ciągnie kosz $1\text{ m}$ w górę.'
+  - id: worek
+    name: Worek piasku
+    text: 'Każdy worek to $-1$: ciągnie kosz $1\text{ m}$ w dół.'
+  - id: kosz
+    name: Kosz
+    text: 'Wisi na wysokości: liczba baloników minus liczba worków. Odczyt widać na osi po lewej.'
+  - id: zero
+    name: Poziom zero
+    text: 'Przerywana linia. Balonik i worek razem dają $+1 + (-1) = 0$ – para nie zmienia wysokości.'
+  - id: ruchy
+    name: Cztery ruchy
+    text: 'Dodać można balonik albo worek; odczepić też balonik albo worek. Każdy ruch to inne działanie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Zapis tego, co zrobiono z balonem. Kolejne kliknięcia tego samego ruchu zbierają się w jedną liczbę.'
+```
+
 Sprawdź, jak łatwo liczy się wtedy dodawanie:
 
 - **$-4 + (-3)$**: masz $4\text{ zł}$ długu i dokładasz jeszcze $3\text{ zł}$ długu. Razem masz $7\text{ zł}$ długu, czyli **$-7$**.
@@ -90,6 +139,57 @@ W dzień urodzin brat mówi: „Dobra, **daruję Ci ten dług**!” i zabiera ka
 $$5 - (-3) = 5 + 3 = 8$$
 
 Możesz też pomyśleć o **balonie unoszącym się w powietrzu**, do którego przywiązano worki z piaskiem. Każdy worek ciągnie balon o $1\text{ m}$ w dół (to $-1$). Gdy **odczepiasz (odejmujesz)** $3$ worki piasku, balon leci o $3\text{ m}$ **w górę** ($+3$)!
+
+```scene
+model: matematyka/balon-i-worki
+title: 'Odczep worki: 5 − (−3)'
+caption: Kliknij trzy razy „− (−1)”, czyli odczep worek, i patrz na rachunek. Potem porównaj z doczepianiem baloników.
+height: 460
+params: { min: -8, max: 12 }
+controls:
+  - { id: pary, label: Pary +1 i −1, type: toggle, value: false }
+steps:
+  - title: Balon na 5 m
+    text: '$8$ baloników i $3$ worki: $8 + (-3) = 5$. Kosz wisi na wysokości $5\text{ m}$.'
+    focus: kosz
+    state: { p: 8, n: 3, ruch: '', ile: 0, pary: false }
+  - title: Worek to −1
+    text: 'Każdy worek ciągnie w dół o $1$, więc trzy worki to razem $-3$.'
+    focus: worek
+    state: { p: 8, n: 3, ruch: '', ile: 0, pary: false }
+  - title: Odczepiamy jeden worek
+    text: 'Odjąć worek to zapisać $5 - (-1)$. Kosz idzie **w górę** na $6$.'
+    state: { p: 8, n: 3, ruch: '-w', ile: 1, pary: false }
+  - title: Wszystkie trzy
+    text: 'Odczepiamy trzy worki: $5 - (-3) = 5 + 3 = 8$. Odjęcie liczby ujemnej podnosi balon.'
+    focus: rachunek
+    state: { p: 8, n: 3, ruch: '-w', ile: 3, pary: false }
+  - title: Tak samo jak trzy baloniki
+    text: 'Gdyby zamiast tego doczepić $3$ baloniki: $5 + 3 = 8$. Ta sama wysokość – $5 - (-3)$ to $5 + 3$.'
+    state: { p: 8, n: 3, ruch: '+b', ile: 3, pary: false }
+  - title: 'Jeszcze raz: −4 − (−6)'
+    text: '$2$ baloniki i $6$ worków to $-4$. Odczepiamy $6$ worków: $-4 - (-6) = -4 + 6 = 2$.'
+    state: { p: 2, n: 6, ruch: '-w', ile: 6, pary: false }
+parts:
+  - id: balonik
+    name: Balonik z helem
+    text: 'Każdy balonik to $+1$: ciągnie kosz $1\text{ m}$ w górę.'
+  - id: worek
+    name: Worek piasku
+    text: 'Każdy worek to $-1$: ciągnie kosz $1\text{ m}$ w dół.'
+  - id: kosz
+    name: Kosz
+    text: 'Wisi na wysokości: liczba baloników minus liczba worków. Odczyt widać na osi po lewej.'
+  - id: zero
+    name: Poziom zero
+    text: 'Przerywana linia. Balonik i worek razem dają $+1 + (-1) = 0$ – para nie zmienia wysokości.'
+  - id: ruchy
+    name: Cztery ruchy
+    text: 'Dodać można balonik albo worek; odczepić też balonik albo worek. Każdy ruch to inne działanie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Zapis tego, co zrobiono z balonem. Kolejne kliknięcia tego samego ruchu zbierają się w jedną liczbę.'
+```
 
 ```steps
 title: 'Sekret dwóch minusów: 5 − (−3)'
