@@ -54,8 +54,9 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
 
   app.get("/api/catalog", async (): Promise<CatalogResponse> => {
     const store = getStore();
+    const schoolOrder = new Map(store.schools.map((x, i) => [x.id, i]));
     const textbooks = [...store.textbooks.values()]
-      .map(({ manifest: m }) => {
+      .map(({ manifest: m, sceneLessons }) => {
         const lessons = m.chapters.flatMap((c) => c.lessons);
         return {
           id: m.id,
@@ -70,9 +71,16 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
           chapters: m.chapters.length,
           totalLessons: lessons.length,
           lessonsWithContent: lessons.filter((l) => l.hasContent).length,
+          lessonsWithScene: sceneLessons.size,
         };
       })
-      .sort((a, b) => a.grade - b.grade || a.title.localeCompare(b.title, "pl"));
+      // najpierw szkoła podstawowa, potem liceum; w szkole klasami, potem tytułem
+      .sort(
+        (a, b) =>
+          (schoolOrder.get(a.school) ?? 9) - (schoolOrder.get(b.school) ?? 9) ||
+          a.grade - b.grade ||
+          a.title.localeCompare(b.title, "pl"),
+      );
     return {
       versions: store.versions,
       schools: store.schools,
@@ -116,7 +124,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
     };
     const order = new Map(store.subjects.map((x, i) => [x.id, i]));
     const versions = store.versions.map((ver) => {
-      const totals = { cells: 0, withLessons: 0, withPlan: 0, sketches: 0, missing: 0, lessonsWithContent: 0 };
+      const totals = { cells: 0, withLessons: 0, withPlan: 0, sketches: 0, missing: 0, lessonsWithContent: 0, lessonsWithScene: 0, textbooks: 0 };
       const schools = store.schools.map((sch) => {
         const hasData = Boolean(store.index(ver.versionId, sch.id));
         const rows = new Map<string, MapRow>();
@@ -145,6 +153,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
                   chapters: tb.manifest.chapters.length,
                   totalLessons: lessons.length,
                   lessonsWithContent: lessons.filter((l) => l.hasContent).length,
+                  lessonsWithScene: tb.sceneLessons.size,
                   href,
                 });
               }
@@ -155,6 +164,7 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
             }
             const lessonsWithContent = textbooks.reduce((a, t) => a + t.lessonsWithContent, 0);
             const totalLessons = textbooks.reduce((a, t) => a + t.totalLessons, 0);
+            const lessonsWithScene = textbooks.reduce((a, t) => a + t.lessonsWithScene, 0);
             const status: MapCell["status"] =
               lessonsWithContent > 0 ? "lekcje" : textbooks.length > 0 ? "rozklad" : hasRequirements ? "szkic" : "brak-danych";
             const best = [...textbooks].sort((a, b) => b.lessonsWithContent - a.lessonsWithContent)[0];
@@ -164,12 +174,15 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
               href: best?.href ?? sketchHref,
               totalLessons,
               lessonsWithContent,
+              lessonsWithScene,
               textbooks,
               levels: [...new Set(group.map((o) => o.level ?? null))],
               variants: new Set(group.map((o) => o.variant ?? null)).size,
             };
             totals.cells++;
             totals.lessonsWithContent += lessonsWithContent;
+            totals.lessonsWithScene += lessonsWithScene;
+            totals.textbooks += textbooks.length;
             if (status === "lekcje") totals.withLessons++;
             else if (status === "rozklad") totals.withPlan++;
             else if (status === "szkic") totals.sketches++;

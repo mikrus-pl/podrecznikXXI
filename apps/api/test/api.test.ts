@@ -98,6 +98,8 @@ describe("API", () => {
     const res = await app.inject("/api/catalog");
     expect(res.statusCode).toBe(200);
     expect(res.json().stats.requirementSets).toBe(4);
+    expect(res.json().stats.lessonsWithScene).toBe(1);
+    expect(res.json().textbooks[0].lessonsWithScene).toBe(1);
   });
 
   it("GET /api/map — stan przedmiotów w klasach", async () => {
@@ -111,8 +113,13 @@ describe("API", () => {
     expect(historia5.status).toBe("lekcje");
     expect(historia5.lessonsWithContent).toBeGreaterThan(0);
     expect(historia5.href).toBe("/podrecznik/pp2025/sp/5/historia");
+    // lekcja „feudalizm” ma blok ```scene, „rycerze” nie ma treści
+    expect(historia5.lessonsWithScene).toBe(1);
+    expect(historia5.textbooks[0]!.lessonsWithScene).toBe(1);
     const totals = body.versions.find((v) => v.versionId === "pp2025")!.totals;
     expect(totals.withLessons).toBe(1);
+    expect(totals.textbooks).toBe(1);
+    expect(totals.lessonsWithScene).toBe(1);
     expect(totals.cells).toBe(totals.withLessons + totals.withPlan + totals.sketches + totals.missing);
   });
 

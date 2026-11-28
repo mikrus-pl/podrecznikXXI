@@ -5,9 +5,28 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 - **Moduł nauczania** — wybór wersji podstawy → szkoły → klasy → przedmiotu → zakresu (podstawowy/rozszerzony) i wariantu.
 - **Interaktywny spis treści** — lista z filtrami i podglądem wymagań każdej lekcji oraz „mapa wiedzy” (galaktyka tematów).
-- **Lekcje** w Markdownie z widżetami: quizy, laboratorium ułamków, oś liczbowa, fiszki, zadania z rozwiązaniem.
+- **Lekcje** w Markdownie z widżetami: sceny interaktywne (three.js/SVG), przewodniki krok po kroku, quizy, laboratorium ułamków, oś liczbowa, fiszki, zadania z rozwiązaniem.
+- **Mapa projektu** (`/mapa`) — co już jest (podręczniki, lekcje, lekcje ze sceną), a co w przygotowaniu, dla każdej podstawy, klasy i przedmiotu.
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
+
+## Stan (2026-11-28)
+
+**8 podręczników, 200 lekcji, 153 z nich ze sceną interaktywną** (113 scen w `apps/web/src/scenes/`):
+
+| podręcznik | lekcje | ze sceną |
+|---|---|---|
+| Matematyka, SP kl. IV (PP 2026) | 106 – komplet | 68 |
+| Matematyka, SP kl. V (PP 2026) | 56 – komplet | 47 |
+| Fizyka, SP kl. VII (PP 2026) | 15 z 37 tematów | 15 |
+| Biologia, SP kl. VII (PP 2026) | 8 z 62 tematów | 8 |
+| Fizyka, SP kl. VIII (PP 2026) | 3 z 40 tematów | 3 |
+| Matematyka, LO kl. 1, podstawa (PP 2027, projekt) | 6 z 14 tematów | 6 |
+| Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 3 z 18 tematów | 3 |
+| Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 3 z 15 tematów | 3 |
+
+Pozostałe przedmioty i klasy mają na razie szkic spisu tematów wygenerowany z podstawy. Aktualny stan na żywo: strona
+`/mapa` w portalu; plan i „co dalej” dla każdego podręcznika: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Szybki start
 
@@ -67,6 +86,7 @@ docs/           ARCHITECTURE.md, CONTENT_GUIDE.md, ROADMAP.md, FEEDBACK.md, dzie
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architektura, model danych, API
 - [docs/CONTENT_GUIDE.md](docs/CONTENT_GUIDE.md) — jak pisać podręczniki i lekcje (dla ludzi i agentów)
+- [docs/ROADMAP.md](docs/ROADMAP.md) — stan podręczników, priorytety i plan prac
 - [docs/FEEDBACK.md](docs/FEEDBACK.md) — przegląd portalu oczami ucznia, rodzica i nauczyciela; kierunki dalszych zmian
 - [docs/dzienniki/](docs/dzienniki/) — dzienniki prac poszczególnych sesji (np. Gemini 3.1 Pro, 2026-11-28)
 - [knowledge/README.md](knowledge/README.md) — konwencje bazy wiedzy

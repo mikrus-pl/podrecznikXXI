@@ -47,9 +47,9 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 |---|---|
 | `GET /api/health` | status, rewizja treści, liczba problemów |
 | `GET /api/content/issues` | problemy walidacji treści |
-| `GET /api/catalog` | wersje podstawy, szkoły, przedmioty, statystyki |
+| `GET /api/catalog` | wersje podstawy, szkoły, przedmioty, opracowane podręczniki (z liczbą lekcji i lekcji ze sceną), statystyki |
 | `GET /api/implementation` | macierz wdrażania reform |
-| `GET /api/map` | mapa projektu: każda podstawa × szkoła × klasa × przedmiot ze stanem (lekcje / rozkład / szkic z podstawy / brak danych) i liczbą lekcji |
+| `GET /api/map` | mapa projektu: każda podstawa × szkoła × klasa × przedmiot ze stanem (lekcje / rozkład / szkic z podstawy / brak danych), liczbą lekcji i lekcji ze sceną (`lessonsWithScene` – treść lekcji zawiera blok ` ```scene `); w `totals` także liczba podręczników |
 | `GET /api/offerings?versionId&school&grade` | przedmioty dostępne w konfiguracji (poziomy, warianty, liczba wymagań) |
 | `GET /api/curricula/:versionId/:school/:subjectId?level&variant` | zestaw wymagań (z rozwiązanym dziedziczeniem) |
 | `GET /api/toc/:versionId/:school/:grade/:subjectId?level&variant` | spis treści: podręcznik opracowany albo szkic z podstawy + indeks wymagań + pokrycie |

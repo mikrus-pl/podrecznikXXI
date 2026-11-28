@@ -1,8 +1,33 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
-Stan na 2026-11-27: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest jeden podręcznik wzorcowy:
-`pp2026-sp-4-matematyka`, z trzema lekcjami o ułamkach.
+Stan na 2026-11-28: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **200 lekcji**, z czego **153** mają
+scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 113 scen (matematyka 76, fizyka 23, biologia 14).
+Na żywo ten sam stan pokazuje strona `/mapa` w portalu.
+
+| podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
+|---|---|---|---|---|
+| `pp2026-sp-4-matematyka` | 0.4.0 | 106 / 106 | 68 | wszystkie 12 rozdziałów mają lekcje; recenzja i sceny dla pozostałych 38 lekcji |
+| `pp2026-sp-5-matematyka` | 0.2.0 | 56 / 56 | 47 | wszystkie 8 rozdziałów mają lekcje; recenzja |
+| `pp2026-sp-7-biologia` | 0.1.1 | 8 / 62 | 8 | ostatni temat „Komórki” (8/9), potem rozdziały 2–6 (od „Tkanki, narządy, układy”) |
+| `pp2026-sp-7-fizyka` | 0.3.0 | 15 / 37 | 15 | gotowe rozdziały 1 i 5; brakuje „Dane mówią”, „Drgania, fale i dźwięk”, „Światło: cienie, lustra…” |
+| `pp2026-sp-8-fizyka` | 0.1.1 | 3 / 40 | 3 | „Prąd elektryczny” (3/8), potem przeredagowanie szkieletu pozostałych rozdziałów |
+| `pp2027-lo-1-matematyka-podstawowy` | 0.4.0 | 6 / 14 | 6 | „Liczby, potęgi i logarytmy” (2/4), potem algebra i geometria |
+| `pp2027-lo-1-fizyka-podstawowy` | 0.3.0 | 3 / 18 | 3 | gotowy rozdział „Drgania, fale i energia”; kolejne pięć rozdziałów |
+| `pp2027-lo-1-biologia-podstawowy` | 0.4.0 | 3 / 15 | 3 | „Ewolucja” (2/3) i „Komunikacja i regulacja” (1/3), potem ekologia, odporność, rozmnażanie |
+
+W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
+edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
+na projektach IBE, więc mogą wymagać zmian po wydaniu rozporządzenia.
+
+Liczby policzono z plików (z katalogu repozytorium):
+
+```bash
+for d in content/textbooks/*/; do
+  echo "$(basename $d) $(node -p "require('./$d/textbook.json').version") \
+    $(ls $d/lessons/*.md | wc -l) $(grep -l '^```scene' $d/lessons/*.md | wc -l)"
+done
+```
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

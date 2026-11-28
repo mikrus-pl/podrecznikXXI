@@ -28,6 +28,8 @@ export interface CuratedTextbookSummary {
   chapters: number;
   totalLessons: number;
   lessonsWithContent: number;
+  /** lekcje z treścią, które mają scenę interaktywną (blok ```scene) */
+  lessonsWithScene: number;
 }
 
 export interface CatalogResponse {
@@ -40,6 +42,7 @@ export interface CatalogResponse {
     requirements: number;
     curatedTextbooks: number;
     lessonsWithContent: number;
+    lessonsWithScene: number;
   };
   contentRevision: string;
 }
@@ -162,6 +165,8 @@ export interface MapTextbookRef {
   chapters: number;
   totalLessons: number;
   lessonsWithContent: number;
+  /** lekcje z treścią, które mają scenę interaktywną (blok ```scene) */
+  lessonsWithScene: number;
   href: string;
 }
 
@@ -172,6 +177,7 @@ export interface MapCell {
   href: string | null;
   totalLessons: number;
   lessonsWithContent: number;
+  lessonsWithScene: number;
   textbooks: MapTextbookRef[];
   levels: (Level | null)[];
   variants: number;
@@ -206,6 +212,9 @@ export interface MapVersion {
     sketches: number;
     missing: number;
     lessonsWithContent: number;
+    lessonsWithScene: number;
+    /** opracowane podręczniki (z textbook.json) w tej podstawie */
+    textbooks: number;
   };
 }
 

@@ -43,7 +43,12 @@ export interface LoadIssue {
 interface TextbookEntry {
   manifest: Textbook;
   dir: string;
+  /** id lekcji, których treść zawiera blok ```scene (scena interaktywna) */
+  sceneLessons: Set<string>;
 }
+
+/** Lekcja „ma scenę”, gdy jej treść zawiera blok widżetu ```scene. */
+const SCENE_BLOCK = /^```scene\b/m;
 
 export interface ResolvedSet {
   set: RequirementSet;
@@ -149,14 +154,18 @@ export class ContentStore {
       if (manifest.id !== id) {
         this.issues.push({ file: relative(this.root, file), message: `id "${manifest.id}" ≠ nazwa katalogu "${id}"` });
       }
+      const sceneLessons = new Set<string>();
       for (const ch of manifest.chapters) {
         for (const lesson of ch.lessons) {
           const lf = join(dir, "lessons", `${lesson.id}.md`);
           lesson.hasContent = existsSync(lf);
-          if (lesson.hasContent) hash.update(readFileSync(lf));
+          if (!lesson.hasContent) continue;
+          const text = readFileSync(lf);
+          hash.update(text);
+          if (SCENE_BLOCK.test(text.toString("utf8"))) sceneLessons.add(lesson.id);
         }
       }
-      this.textbooks.set(manifest.id, { manifest, dir });
+      this.textbooks.set(manifest.id, { manifest, dir, sceneLessons });
     }
 
     this.revision = hash.digest("hex").slice(0, 10);
@@ -251,13 +260,17 @@ export class ContentStore {
     let requirements = 0;
     for (const s of this.sets.values()) requirements += countRequirements(s.sections);
     let lessonsWithContent = 0;
-    for (const t of this.textbooks.values())
+    let lessonsWithScene = 0;
+    for (const t of this.textbooks.values()) {
       for (const c of t.manifest.chapters) for (const l of c.lessons) if (l.hasContent) lessonsWithContent++;
+      lessonsWithScene += t.sceneLessons.size;
+    }
     return {
       requirementSets: this.sets.size,
       requirements,
       curatedTextbooks: this.textbooks.size,
       lessonsWithContent,
+      lessonsWithScene,
     };
   }
 

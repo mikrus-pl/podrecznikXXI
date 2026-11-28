@@ -50,6 +50,7 @@ export function AboutPage() {
             {plural(data.stats.curatedTextbooks, "opracowany podręcznik", "opracowane podręczniki", "opracowanych podręczników")} ·{" "}
             {data.stats.lessonsWithContent}{" "}
             {plural(data.stats.lessonsWithContent, "interaktywna lekcja", "interaktywne lekcje", "interaktywnych lekcji")} ·{" "}
+            {data.stats.lessonsWithScene} ze sceną 3D/SVG ·{" "}
             {data.stats.requirements.toLocaleString("pl-PL")}{" "}
             {plural(data.stats.requirements, "wymaganie podstawy", "wymagania podstawy", "wymagań podstawy")}
           </p>

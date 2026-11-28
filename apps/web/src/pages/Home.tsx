@@ -155,6 +155,7 @@ export function HomePage() {
                     <span className="pill lime">
                       {tb.lessonsWithContent}{" "}
                       {plural(tb.lessonsWithContent, "gotowa lekcja", "gotowe lekcje", "gotowych lekcji")}
+                      {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} ze sceną`}
                     </span>
                     <span className="book-go">
                       Otwórz <span className="arrow">→</span>

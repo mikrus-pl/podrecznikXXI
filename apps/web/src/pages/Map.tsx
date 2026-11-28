@@ -21,7 +21,10 @@ function gradeName(school: SchoolId, grade: number) {
 
 function cellLabel(subject: string, school: SchoolId, c: MapCell) {
   const base = `${subject}, ${gradeLabel(school, c.grade)}`;
-  if (c.status === "lekcje") return `${base}: ${c.lessonsWithContent} z ${c.totalLessons} tematów ma lekcje`;
+  if (c.status === "lekcje") {
+    const scenes = c.lessonsWithScene > 0 ? `, ${c.lessonsWithScene} ze sceną interaktywną` : "";
+    return `${base}: ${c.lessonsWithContent} z ${c.totalLessons} tematów ma lekcje${scenes}`;
+  }
   return `${base}: ${STATUS_TEXT[c.status]}`;
 }
 
@@ -58,7 +61,8 @@ function Cell({ cell, subject, school }: { cell: MapCell; subject: string; schoo
   );
 }
 
-function Legend() {
+/** Legenda pokazuje tylko te stany, które naprawdę występują na widocznej siatce. */
+function Legend({ present }: { present: Set<MapCell["status"]> }) {
   return (
     <ul className="pm-legend" aria-label="Legenda mapy">
       <li>
@@ -67,20 +71,26 @@ function Legend() {
             <span style={{ width: "40%" }} />
           </span>
         </span>
-        ma lekcje (pasek: ile tematów gotowych)
+        ma lekcje (pasek: ile tematów jest gotowych)
       </li>
-      <li>
-        <span className="pm-cell is-rozklad pm-sample" aria-hidden="true" />
-        rozkład materiału, lekcje w przygotowaniu
-      </li>
-      <li>
-        <span className="pm-cell is-szkic pm-sample" aria-hidden="true" />
-        szkic z podstawy – można zajrzeć do spisu tematów
-      </li>
-      <li>
-        <span className="pm-cell is-brak-danych pm-sample" aria-hidden="true" />
-        wymagania podstawy w przygotowaniu
-      </li>
+      {present.has("rozklad") && (
+        <li>
+          <span className="pm-cell is-rozklad pm-sample" aria-hidden="true" />
+          rozkład materiału gotowy, lekcje w przygotowaniu
+        </li>
+      )}
+      {present.has("szkic") && (
+        <li>
+          <span className="pm-cell is-szkic pm-sample" aria-hidden="true" />
+          w przygotowaniu – na razie szkic spisu tematów z podstawy
+        </li>
+      )}
+      {present.has("brak-danych") && (
+        <li>
+          <span className="pm-cell is-brak-danych pm-sample" aria-hidden="true" />
+          wymagania podstawy w przygotowaniu
+        </li>
+      )}
     </ul>
   );
 }
@@ -139,7 +149,7 @@ function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyConten
 }
 
 /** Podręczniki, które mają już lekcje – najkrótsza droga do tego, co w projekcie naprawdę jest. */
-function Ready({ versions, subjects }: { versions: MapVersion[]; subjects: Map<string, Subject> }) {
+function Ready({ versions, subjects, subjectOrder }: { versions: MapVersion[]; subjects: Map<string, Subject>; subjectOrder: Map<string, number> }) {
   const items = versions.flatMap((v) =>
     v.schools.flatMap((s) =>
       s.rows.flatMap((r) =>
@@ -151,7 +161,13 @@ function Ready({ versions, subjects }: { versions: MapVersion[]; subjects: Map<s
       ),
     ),
   );
-  items.sort((a, b) => b.t.lessonsWithContent - a.t.lessonsWithContent);
+  // jak w szkole: najpierw podstawówka, potem liceum; klasami; w klasie w kolejności katalogu przedmiotów
+  items.sort(
+    (a, b) =>
+      (a.school === b.school ? 0 : a.school === "sp" ? -1 : 1) ||
+      a.grade - b.grade ||
+      (subjectOrder.get(a.subjectId) ?? 999) - (subjectOrder.get(b.subjectId) ?? 999),
+  );
   if (items.length === 0) return <p className="empty">Jeszcze żaden podręcznik nie ma lekcji.</p>;
   return (
     <ul className="pm-ready">
@@ -181,7 +197,18 @@ function Ready({ versions, subjects }: { versions: MapVersion[]; subjects: Map<s
                   <span style={{ width: `${Math.max(4, ratio * 100)}%` }} />
                 </span>
                 <span>
-                  <strong>{t.lessonsWithContent}</strong> z {t.totalLessons} {plural(t.totalLessons, "tematu", "tematów", "tematów")} ma lekcje
+                  {t.lessonsWithContent === t.totalLessons ? (
+                    <>
+                      <strong>{t.lessonsWithContent}</strong> {plural(t.lessonsWithContent, "lekcja", "lekcje", "lekcji")}
+                    </>
+                  ) : (
+                    <>
+                      <strong>{t.lessonsWithContent}</strong> z {t.totalLessons} {plural(t.totalLessons, "tematu", "tematów", "tematów")} ma lekcje
+                    </>
+                  )}
+                  {t.lessonsWithScene > 0 && (
+                    <span className="pm-card-scenes"> · {t.lessonsWithScene} ze sceną</span>
+                  )}
                 </span>
               </span>
               <span className="pm-card-go">Spis tematów →</span>
@@ -199,6 +226,7 @@ export function MapPage() {
   const { data: catalog } = useCatalog();
   const [params, setParams] = useSearchParams();
   const subjects = useMemo(() => new Map((catalog?.subjects ?? []).map((s) => [s.id, s])), [catalog]);
+  const subjectOrder = useMemo(() => new Map((catalog?.subjects ?? []).map((s, i) => [s.id, i])), [catalog]);
 
   const versions = data?.versions ?? [];
   // domyślnie: podstawa, w której jest najwięcej treści (a gdy nigdzie nic – obowiązująca)
@@ -209,7 +237,13 @@ export function MapPage() {
   }, [versions]);
   const vId = params.get("v") ?? defaultVersion;
   const version = versions.find((v) => v.versionId === vId) ?? versions[0];
-  const schoolId = (params.get("s") as SchoolId | null) ?? "sp";
+  // domyślnie: szkoła, w której ta podstawa ma lekcje (PP 2027 ma na razie lekcje tylko w liceum)
+  const schoolWithLessons = (v: MapVersion | undefined) => {
+    const withLessons = (s: MapSchool) => s.rows.reduce((a, r) => a + r.cells.filter((c) => c.status === "lekcje").length, 0);
+    const best = [...(v?.schools ?? [])].sort((a, b) => withLessons(b) - withLessons(a))[0];
+    return best && withLessons(best) > 0 ? best.school : "sp";
+  };
+  const schoolId = (params.get("s") as SchoolId | null) ?? schoolWithLessons(version);
   const school = version?.schools.find((s) => s.school === schoolId) ?? version?.schools[0];
   const onlyContent = params.get("tylko") === "1";
 
@@ -227,7 +261,9 @@ export function MapPage() {
     );
 
   const allLessons = versions.reduce((a, v) => a + v.totals.lessonsWithContent, 0);
-  const allTextbooks = versions.reduce((a, v) => a + v.totals.withLessons + v.totals.withPlan, 0);
+  const allScenes = versions.reduce((a, v) => a + v.totals.lessonsWithScene, 0);
+  const allTextbooks = versions.reduce((a, v) => a + v.totals.textbooks, 0);
+  const present = new Set((school?.rows ?? []).flatMap((r) => r.cells.map((c) => c.status)));
 
   return (
     <div className="page pmap">
@@ -246,6 +282,9 @@ export function MapPage() {
             <span>
               <strong>{allLessons}</strong> {plural(allLessons, "lekcja", "lekcje", "lekcji")} z treścią
             </span>
+            <span>
+              <strong>{allScenes}</strong> ze sceną interaktywną
+            </span>
           </p>
         )}
       </header>
@@ -258,7 +297,7 @@ export function MapPage() {
           <section className="pmap-section" aria-labelledby="pm-gotowe">
             <h2 id="pm-gotowe">Gotowe do nauki</h2>
             <p className="muted pmap-lead">Podręczniki, które mają już lekcje z treścią, scenami i ćwiczeniami.</p>
-            <Ready versions={versions} subjects={subjects} />
+            <Ready versions={versions} subjects={subjects} subjectOrder={subjectOrder} />
           </section>
 
           <section className="pmap-section" aria-labelledby="pm-mapa">
@@ -269,7 +308,7 @@ export function MapPage() {
                   <button
                     key={v.versionId}
                     aria-pressed={v.versionId === version?.versionId}
-                    onClick={() => set({ v: v.versionId })}
+                    onClick={() => set({ v: v.versionId, s: null })}
                     aria-label={`Podstawa ${versionYear(v.versionId)}${v.totals.withLessons ? `, ${v.totals.withLessons} z lekcjami` : ""}`}
                   >
                     <span className="pp-prefix">PP </span>
@@ -311,7 +350,7 @@ export function MapPage() {
             )}
 
             {school && <Grid school={school} onlyContent={onlyContent} subjects={subjects} />}
-            <Legend />
+            <Legend present={present} />
           </section>
         </>
       )}

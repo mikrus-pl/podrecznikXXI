@@ -448,3 +448,7 @@ a.pm-cell.is-rozklad:hover {
     display: none;
   }
 }
+.pm-card-scenes {
+  color: var(--muted);
+  white-space: nowrap;
+}

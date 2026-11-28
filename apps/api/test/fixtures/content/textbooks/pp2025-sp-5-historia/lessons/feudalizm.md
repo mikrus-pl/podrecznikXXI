@@ -16,3 +16,8 @@ options:
     correct: true
   - text: wasal
 ```
+
+```scene
+model: historia/drabina-feudalna
+title: Drabina feudalna
+```
