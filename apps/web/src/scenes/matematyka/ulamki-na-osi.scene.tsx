@@ -9,7 +9,7 @@
  * Stan: d (1–10), n (0–2d), pasek (czekolada nad osią, domyślnie tak).
  */
 import { SvgPart, SvgStage, useSceneValue } from "../kit";
-import { KOLOR } from "./wspolne";
+import { KOLOR } from "./wspolne-2d";
 
 const W = 900;
 const H = 390;

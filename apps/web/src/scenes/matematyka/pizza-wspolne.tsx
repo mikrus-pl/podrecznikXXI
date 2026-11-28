@@ -5,7 +5,7 @@
 import { useMemo } from "react";
 import { ExtrudeGeometry, Shape, TorusGeometry } from "three";
 import { PartMaterial, seeded } from "../kit";
-import { noRaycast } from "./wspolne";
+import { noRaycast } from "./wspolne-2d";
 
 export interface Topping {
   r: number;

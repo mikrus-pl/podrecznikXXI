@@ -7,7 +7,7 @@
  * Stan: tysiace (0–3), setki, dziesiatki, jednosci (0–9), wartosci (podpisy wartości grup).
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
-import { KOLOR, RZEDY } from "./wspolne";
+import { KOLOR, RZEDY } from "./wspolne-2d";
 
 const ROMAN: string[][] = [
   ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"],

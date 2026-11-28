@@ -19,7 +19,7 @@
 import { useEffect, useState } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, useElementSize, viewWidth } from "./plansza";
-import { useTween } from "./wspolne";
+import { useTween } from "./wspolne-2d";
 
 const H = 440;
 const DARK = "#0b0a17";

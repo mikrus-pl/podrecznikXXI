@@ -105,6 +105,8 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   niczego z `three` ani `@react-three` – z `../kit` bierz `SvgStage`, `SvgPart`, `useScene`, `useSceneValue`,
   `seeded`, `smooth`. Wspólny plik przedmiotu z pomocnikami i dla SVG, i dla 3D rozbij na dwa (czyste funkcje
   osobno), inaczej każda scena SVG ściąga three.js (~200 KB). Sprawdza to `npm run build && npm run check:bundle`.
+  W matematyce: sceny SVG importują z `matematyka/wspolne-2d.ts` (kolory rzędów, liczby po polsku, `useTween`),
+  sceny 3D z `matematyka/wspolne.tsx` (to samo plus kratka klocków i podpisy nad modelem).
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów – zgodne z wiedzą.
   Umowność warto nazwać w lekcji („model nie zachowuje proporcji”).

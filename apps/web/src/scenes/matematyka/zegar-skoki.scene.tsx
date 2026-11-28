@@ -21,7 +21,7 @@
 import { useMemo, useRef } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, useElementSize, viewWidth } from "./plansza";
-import { useTween } from "./wspolne";
+import { useTween } from "./wspolne-2d";
 import { Pill, godzina, minuty, trwanie, useDrag, useStepLocal } from "./zegar-skoki-wspolne";
 
 const H = 440;

@@ -12,7 +12,7 @@
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, liczba, useElementSize, viewWidth } from "./plansza";
-import { useTween } from "./wspolne";
+import { useTween } from "./wspolne-2d";
 
 const H = 520;
 const ULAMKI: Record<number, string> = { 2: "½", 3: "⅓", 4: "¼", 8: "⅛", 9: "⅑" };

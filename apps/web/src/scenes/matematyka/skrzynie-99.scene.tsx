@@ -17,7 +17,7 @@
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { P, useElementSize, viewWidth } from "./plansza";
-import { RZEDY, fmt } from "./wspolne";
+import { RZEDY, fmt } from "./wspolne-2d";
 import { T, clampInt } from "./prostokaty-dzielnikow-wspolne";
 
 const H = 470;

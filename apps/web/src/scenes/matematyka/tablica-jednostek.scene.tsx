@@ -15,7 +15,7 @@
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { useElementSize, viewWidth } from "./plansza";
-import { fmt } from "./wspolne";
+import { fmt } from "./wspolne-2d";
 import { FONT, FONT_NUM, KD, P, textW } from "./setka-dziesietna-wspolne";
 
 const H = 450;

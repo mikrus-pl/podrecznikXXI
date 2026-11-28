@@ -7,7 +7,7 @@
  * - definicje gradientów i kreskowania (z unikalnymi id – na stronie może być kilka scen naraz).
  */
 import { useId, type ReactNode } from "react";
-import { KOLOR } from "./wspolne";
+import { KOLOR } from "./wspolne-2d";
 
 export const FONT_NUM = "Unbounded, Inter, sans-serif";
 export const FONT_TXT = "Inter, system-ui, sans-serif";

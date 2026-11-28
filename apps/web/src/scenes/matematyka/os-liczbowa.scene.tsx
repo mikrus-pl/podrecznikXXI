@@ -9,7 +9,7 @@
  * Stan: liczba (0–1000), zoom (1 | 10 | 100 – ile razy przybliżamy), skoki (bool).
  */
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
-import { KOLOR, RZEDY, fmt, smoothstep, useTween } from "./wspolne";
+import { KOLOR, RZEDY, fmt, smoothstep, useTween } from "./wspolne-2d";
 
 const W = 900;
 const H = 440;

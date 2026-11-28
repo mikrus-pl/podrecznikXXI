@@ -8,7 +8,7 @@
  * - ułamek zwykły rysowany piętrowo w SVG,
  * - odmiana rzeczowników po liczebnikach (1 pasek, 2 paski, 5 pasków).
  */
-import { RZEDY } from "./wspolne";
+import { RZEDY } from "./wspolne-2d";
 import { FONT, P } from "./plansza";
 
 export const KD = {

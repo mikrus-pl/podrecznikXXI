@@ -24,7 +24,7 @@
 import type { ReactNode, RefObject } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, liczba, useElementSize, viewWidth } from "./plansza";
-import { useTween } from "./wspolne";
+import { useTween } from "./wspolne-2d";
 
 const H = 440;
 const PLACES = [3, 2, 1, 0, -1, -2, -3];

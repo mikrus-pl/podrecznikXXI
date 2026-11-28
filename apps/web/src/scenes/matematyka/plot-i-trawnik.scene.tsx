@@ -17,7 +17,7 @@
 import type { ReactNode } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
 import { FONT, P, useElementSize, viewWidth } from "./plansza";
-import { useTween } from "./wspolne";
+import { useTween } from "./wspolne-2d";
 import { OBWOD, POLE, STYL, TLO, UBYTEK, useLinear, useWidziane } from "./plot-i-trawnik-wspolne";
 
 const H = 440;
