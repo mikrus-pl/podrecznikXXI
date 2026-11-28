@@ -107,6 +107,8 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   osobno), inaczej każda scena SVG ściąga three.js (~200 KB). Sprawdza to `npm run build && npm run check:bundle`.
   W matematyce: sceny SVG importują z `matematyka/wspolne-2d.ts` (kolory rzędów, liczby po polsku, `useTween`),
   sceny 3D z `matematyka/wspolne.tsx` (to samo plus kratka klocków i podpisy nad modelem).
+  W fizyce: sceny SVG importują z `fizyka/svg-wspolne.ts` (paleta `F` zgodna z kolorami scen 3D, bez three.js),
+  a nie z `fizyka/lab` ani `fizyka/em`, które ciągną R3F.
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Przygaszanie robi zestaw.** `SvgPart` sam przygasza elementy poza fokusem i wyborem (klasa `is-dimmed`).
   Nie dokładaj wewnątrz `SvgPart` własnego `opacity` zależnego od `scene.active`/`scene.focus` – oba przyciemnienia

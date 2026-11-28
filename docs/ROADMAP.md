@@ -1,20 +1,22 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
 Stan na 2026-11-28: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **200 lekcji**, z czego **192** mają
-scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 129 scen (matematyka 92, fizyka 23, biologia 14).
-Na żywo ten sam stan pokazuje strona `/mapa` w portalu.
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **257 lekcji**, z czego **247**
+mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 176 scen (matematyka 101, fizyka 48,
+biologia 27). Komplet lekcji z rozkładu tematów mają matematyka kl. IV i V, fizyka kl. VII oraz matematyka, fizyka
+i biologia kl. I LO (rok bazowy). Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona `/mapa`
+w portalu.
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
 | `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | sceny we wszystkich lekcjach poza 8 sprawdzianami (celowo); przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
 | `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | sceny we wszystkich lekcjach; przegląd dydaktyczny z nauczycielem, test przeciągania na telefonie, potem matematyka kl. VI |
 | `pp2026-sp-7-biologia` | 0.1.1 | 8 / 62 | 8 | ostatni temat „Komórki” (8/9), potem rozdziały 2–6 (od „Tkanki, narządy, układy”) |
-| `pp2026-sp-7-fizyka` | 0.3.0 | 15 / 37 | 15 | gotowe rozdziały 1 i 5; brakuje „Dane mówią”, „Drgania, fale i dźwięk”, „Światło: cienie, lustra…” |
+| `pp2026-sp-7-fizyka` | 0.5.0 | 37 / 37 | 35 | sceny we wszystkich lekcjach poza 2 sprawdzianami (celowo); recenzja merytoryczna i dydaktyczna 22 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie, odsłuch opcjonalnego dźwięku w scenach `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
 | `pp2026-sp-8-fizyka` | 0.1.1 | 3 / 40 | 3 | „Prąd elektryczny” (3/8), potem przeredagowanie szkieletu pozostałych rozdziałów |
-| `pp2027-lo-1-matematyka-podstawowy` | 0.4.0 | 6 / 14 | 6 | „Liczby, potęgi i logarytmy” (2/4), potem algebra i geometria |
-| `pp2027-lo-1-fizyka-podstawowy` | 0.3.0 | 3 / 18 | 3 | gotowy rozdział „Drgania, fale i energia”; kolejne pięć rozdziałów |
-| `pp2027-lo-1-biologia-podstawowy` | 0.4.0 | 3 / 15 | 3 | „Ewolucja” (2/3) i „Komunikacja i regulacja” (1/3), potem ekologia, odporność, rozmnażanie |
+| `pp2027-lo-1-matematyka-podstawowy` | 0.6.0 | 14 / 14 | 14 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 8 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-fizyka-podstawowy` | 0.5.0 | 18 / 18 | 18 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 15 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-biologia-podstawowy` | 0.6.0 | 15 / 15 | 15 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 12 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
 
 W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
 edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
@@ -49,7 +51,7 @@ Dla LO wersja **pp2027 to na razie wyłącznie projekty IBE** — rozporządzeni
    - Klasa IV: język polski, matematyka (kontynuacja wzorca), język obcy (A2/B1), przyroda, historia, informatyka, muzyka, plastyka, zajęcia praktyczno-techniczne, edukacja zdrowotna, wychowanie fizyczne.
 2. **SP kl. II i V — pp2026.** Klasy II i V przechodzą na nową podstawę od 2027/28. Podręczniki muszą być gotowe przed wrześniem 2027.
 3. **SP kl. VII–VIII — pp2025.** Ten rocznik zostaje na starej podstawie do 2029/30, a uczniowie zdają w tym czasie egzamin ósmoklasisty. Warto zrobić matematykę, język polski i język obcy pod egzamin (`knowledge/notes/egzaminy.md`).
-4. **LO kl. 1 — pp2027.** Najpierw trzeba poczekać na rozporządzenie. Na projektach IBE warto zrobić tylko szkielety i jedną lekcję wzorcową na przedmiot, bo wymagania mogą się zmienić.
+4. **LO kl. 1 — pp2027.** Najpierw trzeba poczekać na rozporządzenie. Na projektach IBE warto zrobić tylko szkielety i jedną lekcję wzorcową na przedmiot, bo wymagania mogą się zmienić. Matematyka, fizyka i biologia (zakres podstawowy, rok bazowy) mają już komplet lekcji w statusie `szkic` – po wydaniu rozporządzenia trzeba je porównać z ostatecznym tekstem.
 5. **LO kl. 2–4 — pp2026 (= pp2024 + zmiany 2025/26).** Podstawa wygasa rocznikami do 2030/31. Zakres rozszerzony z myślą o maturze.
 
 ## Jak pracuje agent przedmiotowy

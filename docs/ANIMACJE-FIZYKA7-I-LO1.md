@@ -1,5 +1,7 @@
 # Brief dla agenta od animacji (Opus / Fable) – Fizyka kl. VII SP oraz rok bazowy kl. I LO (PP 2026 / PP 2027)
 
+> **Stan 2026-11-28:** sceny są już dopięte do 55 z 57 nowych lekcji (bez sceny zostały 2 sprawdziany fizyki kl. VII – celowo). Akapit „Celowo nie umieszczono w nowych lekcjach bloków `scene`…” poniżej opisuje stan sprzed dopinania scen.
+
 Wszystkie **57 nowych lekcji** domykających cztery pełne podręczniki do **100%** są napisane z kompletnym tekstem, intuicyjnymi wyprowadzeniami i widżetami (`steps`, `callout`, `quiz`, `reveal`, `match`, `order`, `flashcards`, `numberline`, `timeline`):
 
 - **Fizyka kl. VII SP (`pp2026-sp-7-fizyka`)**: +22 lekcje → **37/37 (100%)**

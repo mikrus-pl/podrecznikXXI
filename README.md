@@ -12,18 +12,20 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 ## Stan (2026-11-28)
 
-**8 podręczników, 200 lekcji, 192 z nich ze sceną interaktywną** (129 scen w `apps/web/src/scenes/`):
+**8 podręczników, 257 lekcji, 247 z nich ze sceną interaktywną** (176 scen w `apps/web/src/scenes/`):
 
 | podręcznik | lekcje | ze sceną |
 |---|---|---|
 | Matematyka, SP kl. IV (PP 2026) | 106 – komplet | 98 (bez sceny tylko 8 sprawdzianów) |
 | Matematyka, SP kl. V (PP 2026) | 56 – komplet | 56 |
-| Fizyka, SP kl. VII (PP 2026) | 15 z 37 tematów | 15 |
+| Fizyka, SP kl. VII (PP 2026) | 37 – komplet | 35 (bez sceny tylko 2 sprawdziany) |
 | Biologia, SP kl. VII (PP 2026) | 8 z 62 tematów | 8 |
 | Fizyka, SP kl. VIII (PP 2026) | 3 z 40 tematów | 3 |
-| Matematyka, LO kl. 1, podstawa (PP 2027, projekt) | 6 z 14 tematów | 6 |
-| Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 3 z 18 tematów | 3 |
-| Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 3 z 15 tematów | 3 |
+| Matematyka, LO kl. 1, podstawa (PP 2027, projekt) | 14 – komplet roku bazowego | 14 |
+| Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 18 – komplet roku bazowego | 18 |
+| Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 15 – komplet roku bazowego | 15 |
+
+Wszystkie lekcje mają na razie status `szkic` – czekają na recenzję merytoryczną i dydaktyczną z nauczycielem.
 
 Pozostałe przedmioty i klasy mają na razie szkic spisu tematów wygenerowany z podstawy. Aktualny stan na żywo: strona
 `/mapa` w portalu; plan i „co dalej” dla każdego podręcznika: [docs/ROADMAP.md](docs/ROADMAP.md).
