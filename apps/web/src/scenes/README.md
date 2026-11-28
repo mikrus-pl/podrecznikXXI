@@ -108,6 +108,11 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   W matematyce: sceny SVG importują z `matematyka/wspolne-2d.ts` (kolory rzędów, liczby po polsku, `useTween`),
   sceny 3D z `matematyka/wspolne.tsx` (to samo plus kratka klocków i podpisy nad modelem).
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
+- **Przygaszanie robi zestaw.** `SvgPart` sam przygasza elementy poza fokusem i wyborem (klasa `is-dimmed`).
+  Nie dokładaj wewnątrz `SvgPart` własnego `opacity` zależnego od `scene.active`/`scene.focus` – oba przyciemnienia
+  się mnożą i liczby poza fokusem znikają.
+- **Kontrolka nie może zdradzać odpowiedzi.** Gdy scena coś zakrywa (zagadka „oblicz trzecią liczbę”), osadź ją
+  bez suwaka zakrytej wartości – wartości ustaw w `state` kroków (klucze spoza `controls` też działają).
 - **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów – zgodne z wiedzą.
   Umowność warto nazwać w lekcji („model nie zachowuje proporcji”).
 - **Wspólny język w obrębie przedmiotu.** Gdy kilka scen pokazuje to samo pojęcie, te same rzeczy muszą wyglądać
