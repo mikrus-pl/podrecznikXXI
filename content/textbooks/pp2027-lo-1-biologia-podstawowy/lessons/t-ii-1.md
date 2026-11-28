@@ -26,6 +26,60 @@ subdivisions: 1
 target: 13
 ```
 
+```scene
+model: biologia/wzrost-populacji
+title: Staw zarastający rzęsą
+caption: 'Zielone listki to rzęsa wodna. Każdego dnia zajęta powierzchnia podwaja się, a cały staw zarasta 14. dnia. Wykres pokazuje pokrycie stawu w procentach. Model jest uproszczony – w prawdziwym stawie rzęsa rośnie nierówno.'
+height: 460
+start: steps
+params: { dni: 14, dzien: 0, liniowy: false, odtwarzaj: false }
+steps:
+  - title: Dzień 0 – jedna kępka
+    text: 'Na tafli pojawia się pierwsza kępka rzęsy. Zajmuje zaledwie $\frac{1}{16\,384}$ stawu, czyli ok. $0{,}006\%$ – prawie jej nie widać.'
+    state: { dzien: 0, liniowy: false, odtwarzaj: false }
+  - title: 'Pułapka intuicji: 7. dzień'
+    text: 'Gdyby rzęsy przybywało **po równo** (1/14 stawu dziennie, niebieska linia), połowa stawu zarosłaby 7. dnia. Tymczasem przy podwajaniu 7. dnia rzęsa zajmuje niecały $1\%$ tafli.'
+    state: { dzien: 7, liniowy: true, odtwarzaj: false }
+  - title: Dzień 10 – wciąż prawie czysta woda
+    text: 'Rzęsa pokrywa $6{,}25\%$ stawu. Patrząc na staw, trudno uwierzyć, że za cztery dni zarośnie cały. Krzywa na wykresie dopiero zaczyna się podnosić.'
+    state: { dzien: 10, liniowy: false, odtwarzaj: false }
+  - title: Dzień 13 – połowa
+    text: 'Połowa stawu zarasta dopiero **13. dnia**, dzień przed końcem. W ciągu tego jednego dnia przybyło $25\%$ stawu – prawie tyle, ile rzęsa zdołała zająć przez wszystkie poprzednie dni razem.'
+    state: { dzien: 13, liniowy: false, odtwarzaj: false }
+  - title: Dzień 14 – cały staw
+    text: 'Z połowy robi się całość. Tempo rozmnażania rzęsy się nie zmieniło (nadal ×2 na dzień) – po prostu podwaja się coraz większa powierzchnia. Wykres ma kształt litery **J**.'
+    state: { dzien: 14, liniowy: false, odtwarzaj: false }
+  - title: Wykładniczo kontra liniowo
+    text: 'Porównaj obie linie. Wzrost liniowy przez prawie dwa tygodnie wyprzedza wykładniczy, a ten dogania go dopiero w ostatnim dniu.'
+    state: { dzien: 14, liniowy: true, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Kliknij **Odtwarzaj** albo przesuwaj suwak dnia. Którego dnia rzęsa zajmowała ćwierć stawu? A którego – jedną ósmą?'
+    state: { dzien: 0, liniowy: true, odtwarzaj: false }
+parts:
+  - id: staw
+    name: Staw z rzęsą wodną
+    text: Widok z góry. Każdy zielony listek to kawałek tafli zajętej przez rzęsę. Nowe listki pojawiają się na brzegu zielonej plamy.
+  - id: odczyt
+    name: Odczyt dnia
+    text: Ile stawu zajmuje rzęsa i ile przybyło w ciągu ostatniego dnia. Przy podwajaniu dzienny przyrost jest równy temu, co już było.
+  - id: wykres
+    name: Wykres N(t)
+    text: Na osi poziomej dni, na pionowej – pokrycie stawu w procentach (liczebność populacji rzęsy).
+  - id: krzywa-j
+    name: Krzywa J
+    text: 'Wzrost wykładniczy: $N_t = N_0 \cdot 2^t$. Długo biegnie tuż nad osią, a na końcu wystrzela niemal pionowo w górę.'
+  - id: liniowy
+    name: Wzrost liniowy
+    text: Każdego dnia przybywa tyle samo – 1/14 stawu (ok. 7,1%). Wykres to linia prosta.
+  - id: polowa
+    name: Połowa stawu
+    text: Linia 50%. Krzywa J przecina ją dopiero 13. dnia, linia prosta – już 7. dnia.
+controls:
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 14, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+  - { id: liniowy, label: Porównaj ze wzrostem liniowym, type: toggle, value: true }
+```
+
 Większość ludzi w pierwszym odruchu wskazuje środek okresu – 7. dzień (albo w słynnej wersji 30-dniowej: 15. dzień). Tymczasem skoro powierzchnia podwaja się **każdego dnia**, to dokładnie w połowie staw musiał być zarośnięty **dzień przed końcem** – czyli **13. dnia** (w wersji 30-dniowej – **29. dnia**)!
 
 Spójrz wstecz jeszcze o kilka dni:
@@ -97,6 +151,51 @@ W przyrodzie **wzrost wykładniczy trwa zawsze tylko przez pewien czas** – wte
 Prędzej czy później każda realna populacja zderza się ze ścianą nazywaną **oporem środowiska** – zespołem wszystkich czynników hamujących dalszy wzrost:
 - **czynniki abiotyczne (nieożywione):** wyczerpanie przestrzeni, wody, światła, soli mineralnych, gromadzenie się toksycznych produktów metabolizmu, mrozy lub susze;
 - **czynniki biotyczne (oddziaływania z innymi organizmami):** brak pokarmu, nasilona konkurencja wewnątrz- i międzygatunkowa, błyskawiczne szerzenie się chorób zakaźnych i pasożytów w gęstym skupisku oraz wzrost liczby drapieżników.
+
+```scene
+model: biologia/wzrost-populacji
+title: Staw z oporem środowiska
+caption: 'Ten sam staw, tym razem na 20 dni. Bez oporu środowiska rzęsa musiałaby po 14. dniu zająć więcej niż cały staw. Z oporem środowiska (żółta krzywa) na początku też podwaja się co dzień, ale im mniej wolnej wody, tym wolniej przybywa. Model jest uproszczony.'
+height: 460
+start: steps
+params: { dni: 20, dzien: 0, opor: false, odtwarzaj: false }
+steps:
+  - title: Bez hamulców do 14. dnia
+    text: 'Bez oporu środowiska rzęsa podwaja się co dzień i 14. dnia zakrywa cały staw – krzywa J.'
+    state: { dzien: 14, opor: false, odtwarzaj: false }
+  - title: Dzień 15 – brak miejsca
+    text: 'Model wykładniczy każe podwoić powierzchnię jeszcze raz: $200\%$ stawu. Tyle miejsca nie ma. Wzrost wykładniczy nie może trwać w nieskończoność.'
+    state: { dzien: 15, opor: false, odtwarzaj: false }
+  - title: Włączamy opór środowiska
+    text: 'Teraz rzęsa rośnie w stawie, który ma granicę: **pojemność środowiska $K$** – cały staw. Przez pierwsze dni wzrost wygląda prawie tak samo jak bez oporu.'
+    state: { dzien: 8, opor: true, odtwarzaj: false }
+  - title: Wzrost zwalnia
+    text: 'Im mniej wolnej wody, tym mniej miejsca na nowe rośliny. 14. dnia rzęsa zajmuje mniej więcej połowę stawu, a nie cały.'
+    state: { dzien: 14, opor: true, odtwarzaj: false }
+  - title: Krzywa S
+    text: 'Pod koniec przyrosty są coraz mniejsze i krzywa wypłaszcza się tuż pod linią $K$. Tak krzywa J przechodzi w **krzywą S** (wzrost logistyczny).'
+    state: { dzien: 20, opor: true, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Kliknij **Odtwarzaj** z oporem i bez oporu. W którym okresie obie krzywe prawie się pokrywają, a od którego dnia wyraźnie się rozchodzą?'
+    state: { dzien: 0, opor: true, odtwarzaj: false }
+parts:
+  - id: staw
+    name: Staw z rzęsą wodną
+    text: Z oporem środowiska rzęsa zarasta staw wolniej, gdy zostaje mało wolnej wody.
+  - id: krzywa-j
+    name: Krzywa J
+    text: Wzrost wykładniczy bez oporu środowiska. Po 14. dniu wychodzi ponad 100% – w skończonym stawie to niemożliwe.
+  - id: pojemnosc
+    name: Pojemność środowiska K
+    text: Największa liczebność, jaką środowisko może trwale utrzymać – tu cały staw. Krzywa S zbliża się do niej, ale jej nie przekracza.
+  - id: odczyt
+    name: Odczyt dnia
+    text: Pokrycie stawu i przyrost w ciągu ostatniego dnia. Z oporem środowiska przyrosty pod koniec maleją.
+controls:
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 20, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+  - { id: opor, label: Opór środowiska, type: toggle, value: true }
+```
 
 Każde środowisko ma swoją **pojemność środowiska ($K$)** – maksymalną liczebność populacji, jaką dany teren może trwale wyżywić bez degradacji zasobów. Kiedy populacja zbliża się do tej granicy, jej wzrost w naturze zwykle zwalnia (krzywa J przechodzi w spłaszczoną u góry **krzywą S**, czyli wzrost logistyczny) albo – jeśli populacja drastycznie przekroczy pojemność środowiska – dochodzi do gwałtownego załamania liczebności.
 

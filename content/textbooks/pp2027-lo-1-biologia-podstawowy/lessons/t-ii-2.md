@@ -45,6 +45,58 @@ Kiedy zając zjada kilogram koniczyny, jego masa ciała wcale nie rośnie o kilo
 
 Tylko niewielki ułamek – średnio **około 10%** energii zgromadzonej na jednym poziomie troficznym – zostaje wbudowany w nowe tkanki (biomasę) i staje się dostępny dla drapieżnika z kolejnego poziomu!
 
+```scene
+model: biologia/siec-pokarmowa
+title: Piramida energii łąki
+caption: 'Liczby z lekcji: 10 000 kJ w roślinach łąki. Szerokości stopni są w skali logarytmicznej – inaczej szczyt byłby niewidoczny. To, co nie przechodzi wyżej, w większości ucieka jako ciepło z oddychania komórkowego, a część trafia do destruentów.'
+height: 470
+start: steps
+params: { widok: piramida, procent: 10, energia: 10000 }
+steps:
+  - title: Producenci
+    text: 'Trawy i zioła łąki zgromadziły w swoich tkankach $10\,000\ \text{kJ}$ energii ze Słońca. To podstawa piramidy.'
+    focus: poziom-0
+    state: { procent: 10 }
+  - title: Jeden poziom wyżej
+    text: 'Owady roślinożerne zjadają rośliny, ale w ich ciałach zostaje tylko ok. $10\%$ tej energii: $1\,000\ \text{kJ}$.'
+    focus: poziom-1
+    state: { procent: 10 }
+  - title: Gdzie jest reszta?
+    text: 'Pozostałe $9\,000\ \text{kJ}$ owady zużyły w oddychaniu komórkowym (ucieka jako ciepło) albo wydaliły w niestrawionym pokarmie dla destruentów. Ta strata powtarza się na każdym poziomie.'
+    focus: cieplo
+    state: { procent: 10 }
+  - title: Szczyt piramidy
+    text: 'Żaby mają $100\ \text{kJ}$, zaskrońce $10\ \text{kJ}$, a myszołów lub bocian – zaledwie ok. $1\ \text{kJ}$. Dla kolejnego drapieżnika zostałoby $0{,}1\ \text{kJ}$ – za mało, by utrzymać populację. Dlatego łańcuchy są krótkie.'
+    state: { procent: 10 }
+  - title: Twoja kolej
+    text: 'Przesuń suwak. Ile energii dotarłoby do myszołowa, gdyby na każdy poziom przechodziło $20\%$? A ile przy $5\%$?'
+    state: { procent: 10 }
+parts:
+  - id: poziom-0
+    name: Producenci
+    text: Rośliny wiążą energię światła w fotosyntezie. Tylko przez nie energia wchodzi do ekosystemu.
+  - id: poziom-1
+    name: Konsumenci I rzędu
+    text: Roślinożercy – tu owady roślinożerne. Dostają ok. 10% energii producentów.
+  - id: poziom-2
+    name: Konsumenci II rzędu
+    text: Drapieżniki zjadające roślinożerców – tu żaby.
+  - id: poziom-3
+    name: Konsumenci III rzędu
+    text: Drapieżniki polujące na inne drapieżniki – tu zaskrońce.
+  - id: poziom-4
+    name: Konsumenci IV rzędu
+    text: Drapieżnik szczytowy łąki – myszołów albo bocian. Zostaje mu zaledwie dziesięciotysięczna część energii roślin.
+  - id: poziom-5
+    name: Kolejny poziom?
+    text: Następny drapieżnik miałby do dyspozycji ułamek kilodżula – za mało, by przeżyła cała populacja.
+  - id: cieplo
+    name: Energia, która nie przechodzi wyżej
+    text: Głównie ciepło z oddychania komórkowego, częściowo martwa materia i odchody dla destruentów. Energia płynie w jedną stronę – ta część już nie wraca.
+controls:
+  - { id: procent, label: Na kolejny poziom przechodzi, type: slider, min: 5, max: 20, step: 1, value: 10, unit: "%" }
+```
+
 Sprawdźmy ten rachunek na konkretnej **piramidzie energii** łąki:
 - **Producenci (trawy i zioła):** $10\,000\ \text{kJ}$
 - **Konsumenci I rzędu (owady roślinożerne):** ok. $1\,000\ \text{kJ}$ ($10\%$ z $10\,000$)
@@ -64,6 +116,53 @@ $$\text{trawa} \longrightarrow \text{mysz polna} \longrightarrow \text{lis}$$
 
 W rzeczywistości żaden z tych gatunków nie jest przywiązany wyłącznie do jednej strzałki. Mysz je nasiona traw, ziół i drobne owady. Lis poluje na myszy, norniki, zające, chrząszcze, a latem chętnie zjada borówki i jeżyny. Na tę samą mysz polują zaś lis, puszczyk, myszołów, łasica i żmija. W efekcie łańcuchy splatają się w gęstą **sieć pokarmową**.
 
+```scene
+model: biologia/siec-pokarmowa
+title: Łańcuch czy sieć?
+caption: 'Strzałka biegnie od pokarmu do tego, kto go zjada. Słupek w ramce to liczebność gatunku, biała kreska – stan przed chorobą. Liczby są umowne, kierunki zmian zgodne z lekcją.'
+height: 460
+start: steps
+params: { widok: siec, siec: lancuch, choroba: false }
+steps:
+  - title: Ubogi łańcuch w tundrze
+    text: 'Rośliny tundry → **lemingi** → lisy polarne i sowy śnieżne. Oba drapieżniki zależą od jednego gatunku ofiary.'
+    state: { siec: lancuch, choroba: false }
+  - title: Choroba lemingów
+    text: 'Choroba dziesiątkuje lemingi. Lisy polarne i sowy śnieżne nie mają innego pokarmu, więc ich liczebność natychmiast się załamuje.'
+    state: { siec: lancuch, choroba: true }
+  - title: Rozbudowana sieć w lesie
+    text: 'W lesie liściastym strzałek jest dużo więcej. Lis je myszy, norniki, zające, chrząszcze i borówki, a na myszy poluje kilka drapieżników naraz.'
+    state: { siec: siec, choroba: false }
+  - title: Ta sama choroba w sieci
+    text: 'Choroba dziesiątkuje myszy. Drapieżniki **przełączają się** na inne ofiary, a norniki przejmują część roli myszy. Liczebność drapieżników spada tylko trochę – najmocniej tracą łasice, które mają najmniej ofiar.'
+    state: { siec: siec, choroba: true }
+  - title: Twoja kolej
+    text: 'Przełączaj chorobę przyciskiem w scenie w obu ekosystemach. Który drapieżnik w lesie jest najbardziej narażony i dlaczego?'
+    state: { siec: siec, choroba: false }
+parts:
+  - id: producenci
+    name: Producenci
+    text: Rośliny – podstawa każdej sieci pokarmowej.
+  - id: roslinozercy
+    name: Roślinożercy (konsumenci I rzędu)
+    text: W tundrze jeden gatunek gryzonia, w lesie kilka gatunków o podobnej roli.
+  - id: drapiezniki
+    name: Drapieżniki (konsumenci II rzędu)
+    text: Im więcej różnych ofiar ma drapieżnik, tym łatwiej przetrwa zniknięcie jednej z nich.
+  - id: zaleznosci
+    name: Kto kogo zjada
+    text: Każda strzałka to jedno „zapasowe połączenie”. Po chorobie strzałki od dziesiątkowanego gatunku słabną.
+controls:
+  - id: siec
+    label: Ekosystem
+    type: choice
+    value: lancuch
+    options:
+      - { value: lancuch, label: ubogi łańcuch }
+      - { value: siec, label: rozbudowana sieć }
+  - { id: choroba, label: Choroba gryzoni, type: toggle, value: false }
+```
+
 Dlaczego stopień rozbudowania sieci pokarmowej decyduje o **stabilności ekosystemu** (czyli jego zdolności do przetrwania zaburzeń, takich jak choroba, susza czy mroźna zima)?
 
 - W **ubogim ekosystemie** o małej liczbie gatunków (np. w arktycznej tundrze albo w sadzonej przez człowieka jednorodnej monokulturze sosnowej) wiele drapieżników zależy od jednego lub dwóch gatunków ofiar. Gdy choroba zdziesiątkuje populację lemingów w tundrze, natychmiast załamuje się liczebność lisów polarnych i sów śnieżnych. Gdy pojawi się szkodnik sosny (np. brudnica mniszka), w monokulturze brakuje różnorodnych ptaków i owadów drapieżnych, które mogłyby go powstrzymać.
@@ -79,6 +178,60 @@ title: 'Gatunek kluczowy i kaskada troficzna'
 text: '**Gatunek kluczowy** (ang. *keystone species*) to gatunek, którego wpływ na strukturę i funkcjonowanie ekosystemu jest nieproporcjonalnie duży w stosunku do jego liczebności lub biomasy. Zmiana liczebności gatunku kluczowego uruchamia **kaskadę troficzną** – łańcuchową reakcję (efekt domina), która rozchodzi się w dół lub w górę przez kolejne poziomy pokarmowe.'
 ```
 
+```scene
+model: biologia/siec-pokarmowa
+title: Kaskada troficzna
+caption: 'Przycisk w scenie usuwa albo przywraca gatunek kluczowy. Słupki to liczebność (umowna), biała kreska – stan z gatunkiem kluczowym. Zmiany idą poziom po poziomie, jak domino. W przyrodzie trwają lata, a nie sekundy.'
+height: 470
+start: steps
+params: { widok: kaskada, ekosystem: yellowstone, kluczowy: false }
+steps:
+  - title: Yellowstone bez wilków
+    text: 'Przez prawie 70 lat w parku nie było wilków. Jelenie wapiti bez obaw pasły się nad rzekami i zgryzały młode wierzby i osiki. Bobrów i ptaków śpiewających prawie nie było.'
+    state: { ekosystem: yellowstone, kluczowy: false }
+  - title: Powrót wilków
+    text: 'W 1995 roku przywrócono wilki. Patrz, jak zmiana schodzi w dół: mniej jeleni nad rzekami, więcej wierzb, a w zaroślach wracają bobry i ptaki.'
+    state: { ekosystem: yellowstone, kluczowy: true }
+  - title: Liczba i zachowanie
+    text: 'Jeleni ubyło, ale ważniejsze było to, że zaczęły **unikać dolin rzek**, gdzie łatwo wpaść w zasadzkę. Dlatego nadrzeczne wierzby mogły odrosnąć.'
+    focus: roslinozerca
+    state: { ekosystem: yellowstone, kluczowy: true }
+  - title: Las wodorostów z wydrami
+    text: 'U wybrzeży Pacyfiku wydry morskie polują na jeżowce. Jeżowców jest mało, więc brunatnice tworzą wysoki las – dom ryb, krabów i ślimaków.'
+    state: { ekosystem: kelp, kluczowy: true }
+  - title: Wydry znikają
+    text: 'Bez wydr jeżowce mnożą się masowo, zgryzają brunatnice do gołej skały, a z „jeżowcowej pustyni” znikają ryby i bezkręgowce.'
+    state: { ekosystem: kelp, kluczowy: false }
+  - title: Twoja kolej
+    text: 'Usuwaj i przywracaj gatunek kluczowy w obu ekosystemach. Zauważ, że poziomy zmieniają się **na przemian**: drapieżnik w dół, roślinożerca w górę, producent w dół.'
+    state: { ekosystem: kelp, kluczowy: true }
+parts:
+  - id: drapieznik
+    name: Gatunek kluczowy (drapieżnik)
+    text: 'Wydry morskie albo wilki. Jest ich niewiele, ale ich obecność decyduje o wyglądzie całego ekosystemu.'
+  - id: roslinozerca
+    name: Roślinożercy
+    text: Jeżowce albo jelenie wapiti. Bez drapieżnika ich liczba rośnie, a jelenie przestają unikać dolin rzek.
+  - id: producent
+    name: Producenci
+    text: Brunatnice (kelp) albo nadrzeczne wierzby i osiki. Zgryzane przez zbyt wielu roślinożerców – znikają.
+  - id: zalezne
+    name: Gatunki zależne od producentów
+    text: Ryby, kraby i ślimaki żyją w lesie wodorostów; bobry jedzą wierzby i budują z nich tamy, ptaki zakładają w zaroślach gniazda.
+  - id: strzalki
+    name: Kto kogo zjada
+    text: Strzałka biegnie od pokarmu do zjadającego. Przerywana linia na dole to zależność od schronienia i budulca, nie od pokarmu.
+controls:
+  - id: ekosystem
+    label: Ekosystem
+    type: choice
+    value: kelp
+    options:
+      - { value: kelp, label: las wodorostów }
+      - { value: yellowstone, label: Yellowstone }
+  - { id: kluczowy, label: Gatunek kluczowy obecny, type: toggle, value: true }
+```
+
 Poza wilkami z Yellowstone jednym z najlepiej udokumentowanych dowodów istnienia gatunków kluczowych jest historia **wydr morskich** i podwodnych lasów brunatnic (wodorostów zwanych kelpem) u wybrzeży Pacyfiku w Ameryce Północnej:
 
 ```steps
@@ -90,7 +243,7 @@ steps:
   - icon: 📉
     title: '2. Człowiek wybija gatunek kluczowy'
     text: 'W XVIII i XIX wieku intensywne polowania na cenne futra niemal całkowicie wytępiły wydry morskie na ogromnych odcinkach wybrzeża.'
-  - icon: 🦔
+  - icon: 📈
     title: '3. Eksplozja populacji jeżowców'
     text: 'Pozbawione głównego drapieżnika jeżowce rozmnożyły się masowo i pokryły dno gęstym dywanem.'
   - icon: 🏜️
