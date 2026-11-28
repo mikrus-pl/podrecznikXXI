@@ -45,6 +45,57 @@ done: Zobaczmy, co się dzieje w powiększeniu!
 
 Dlaczego pogniecenie folii albo zamiana lustra na papier tak drastycznie zmienia bieg światła? Zajrzyjmy na obie powierzchnie pod silnym mikroskopem!
 
+```scene
+model: fizyka/prawo-odbicia
+title: Wiązka światła pod mikroskopem
+caption: Przesuwaj suwak gładkości od lustra do kartki. Kropki na przerywanym łuku (ekranie) pokazują, gdzie trafiły odbite promienie. Nierówności są w modelu ogromnie powiększone.
+height: 460
+params: { tryb: chropowata, alfa: 40 }
+controls:
+  - { id: chropowatosc, label: Chropowatość, type: slider, min: 0, max: 1, step: 0.05, value: 0 }
+  - { id: alfa, label: Kąt padania wiązki, type: slider, min: 0, max: 80, step: 1, value: 40, unit: "°" }
+  - { id: normalna, label: Pokaż normalne, type: toggle, value: true }
+  - { id: lupa, label: Zmierz jeden promień, type: toggle, value: false }
+steps:
+  - title: Gładkie lustro
+    text: Na gładkie lustro pada równoległa wiązka siedmiu promieni. Wszystkie normalne stoją **równolegle**, więc odbite promienie też biegną równolegle i trafiają w jedno miejsce ekranu – to „zajączek”.
+    state: { chropowatosc: 0, alfa: 40, normalna: true, lupa: false }
+  - title: Trochę nierówności
+    text: Gnieciemy folię. Powierzchnia składa się teraz z małych **mikrościanek** pochylonych w różne strony. Normalne się rozchodzą – i odbite promienie też.
+    state: { chropowatosc: 0.4, normalna: true, lupa: false }
+  - title: Kartka papieru
+    text: Kartka pod mikroskopem to plątanina włókien. Odbite promienie lecą we wszystkie strony i trafiają w cały ekran. Jasną kartkę widać z każdego miejsca pokoju.
+    state: { chropowatosc: 1, normalna: false, lupa: false }
+  - title: Czy prawo odbicia przestało działać?
+    text: Zmierzmy jeden promień. Jego kąt padania i kąt odbicia liczymy od **normalnej jego mikrościanki**. Są równe! Prawo odbicia działa w każdym punkcie.
+    state: { chropowatosc: 1, normalna: true, lupa: true }
+  - title: Odbicie rozproszone
+    text: Każdy promień odbił się zgodnie z prawem odbicia. Rozbiegły się tylko dlatego, że mikrościanki są różnie pochylone. To jest **odbicie rozproszone**.
+    state: { chropowatosc: 1, normalna: true, lupa: false }
+  - title: Twoja kolej
+    text: Ustaw dowolną chropowatość i kąt padania, a potem włącz pomiar jednego promienia. Sprawdź, czy kiedyś α i β się różnią.
+    state: { chropowatosc: 0.6, lupa: true }
+parts:
+  - id: powierzchnia
+    name: Powierzchnia w powiększeniu
+    text: Lustro jest gładkie. Kartka i pognieciona folia składają się z mikrościanek pochylonych pod różnymi kątami.
+  - id: wiazka
+    name: Wiązka równoległa
+    text: Siedem równoległych promieni z jednej latarki. Wszystkie padają pod tym samym kątem.
+  - id: normalne
+    name: Lokalne normalne
+    text: W każdym punkcie padania normalna jest prostopadła do **tej mikrościanki**, w którą trafił promień.
+  - id: promienie-odbite
+    name: Promienie odbite
+    text: Na gładkiej powierzchni zostają równoległe. Na chropowatej rozbiegają się w różne strony.
+  - id: ekran
+    name: Ekran
+    text: Ściana, na którą padają odbite promienie. Kropki pokazują, gdzie trafił każdy promień.
+  - id: lupa
+    name: Pomiar jednego promienia
+    text: Kąt padania i kąt odbicia jednego promienia, zmierzone od normalnej jego mikrościanki. Zawsze są równe.
+```
+
 - **Powierzchnia lustra** jest idealnie równa i wypolerowana – jej nierówności są tysiące razy mniejsze od grubości ludzkiego włosa. Wszystkie normalne w kolejnych punktach padania stoją **równolegle** do siebie, jak szeregi żołnierzy na baczność. Dlatego gdy na lustro pada równoległa wiązka światła, wszystkie promienie odbijają się w **jednym, wspólnym kierunku** i dalej biegną równolegle. To jest **odbicie zwierciadlane** (kierunkowe).
 - **Powierzchnia kartki papieru** pod mikroskopem wcale nie jest płaska! Wygląda jak gęsta plątanina włókien drewna, pagórków i dolinek – składa się z milionów malutkich mikrościanek pochylonych pod najróżniejszymi kątami.
 
@@ -81,6 +132,37 @@ Gdyby strony podręcznika odbijały światło zwierciadlanie, z jednego jedynego
 - tablice szkolne i matowe monitory nie męczą oczu ostrymi odblaskami.
 
 A teraz rozwiążmy codzienną zagadkę drogową: **dlaczego w deszczową noc asfalt potrafi oślepiać kierowców jak wielkie lustro?**
+
+```scene
+model: fizyka/prawo-odbicia
+title: Asfalt suchy i mokry
+caption: Włącz i wyłącz wodę. Pokazujemy tylko światło odbite od wierzchu – część światła wnika w wodę i odbija się od kamyczków.
+height: 440
+params: { tryb: chropowata, alfa: 70, chropowatosc: 1 }
+controls:
+  - { id: woda, label: Deszcz – woda w szczelinach, type: toggle, value: false }
+  - { id: alfa, label: Kąt padania światła, type: slider, min: 0, max: 80, step: 1, value: 70, unit: "°" }
+steps:
+  - title: Suchy asfalt
+    text: Światło reflektorów pada nisko, pod dużym kątem. Kamyczki asfaltu rozpraszają je na wszystkie strony – droga jest łagodnie oświetlona.
+    state: { woda: false, alfa: 70, normalna: false }
+  - title: Spada deszcz
+    text: Woda wypełnia szczeliny między kamyczkami. Na wierzchu powstaje **gładka tafla** – i wszystkie promienie odbijają się w jedną stronę, jak od lustra.
+    state: { woda: true, alfa: 70, normalna: true }
+  - title: Oślepiający blask
+    text: Ta skupiona wiązka trafia prosto w oczy kierowcy jadącego z naprzeciwka. Za to do własnych oczu kierowcy wraca od drogi mniej światła.
+    state: { woda: true, alfa: 70, normalna: false }
+parts:
+  - id: powierzchnia
+    name: Asfalt
+    text: Kamyczki i smoła tworzą bardzo chropowatą powierzchnię.
+  - id: woda
+    name: Warstewka wody
+    text: Wypełnia zagłębienia i tworzy gładką powierzchnię, która odbija światło zwierciadlanie.
+  - id: promienie-odbite
+    name: Światło odbite
+    text: Od suchego asfaltu – rozproszone. Od mokrego – skupione w jednym kierunku.
+```
 
 Suchy asfalt to mieszanka drobnych kamyczków i smoły – jest bardzo chropowaty. Światło reflektorów nadjeżdżającego auta odbija się od niego w sposób **rozproszony**: rozchodzi się na boki, więc droga jest łagodnie oświetlona i widać pasy oraz krawężnik.
 

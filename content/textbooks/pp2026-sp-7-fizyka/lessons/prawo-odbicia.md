@@ -39,6 +39,70 @@ steps:
 done: Zobaczmy wyniki pomiarów!
 ```
 
+Powtórz to doświadczenie na wirtualnej ławie optycznej.
+
+```scene
+model: fizyka/prawo-odbicia
+title: Ława optyczna – lustro i jeden promień
+caption: Przejdź kroki, a potem przeciągnij latarkę albo przesuń suwak. Kąt zawsze odczytuj od normalnej – przerywanej linii prostopadłej do lustra.
+height: 440
+params: { tryb: lustro }
+controls:
+  - { id: alfa, label: Kąt padania α, type: slider, min: 0, max: 85, step: 1, value: 30, unit: "°" }
+  - { id: normalna, label: Pokaż normalną i kątomierz, type: toggle, value: false }
+  - { id: odLustra, label: Pokaż kąt do lustra, type: toggle, value: false }
+steps:
+  - title: Promień i lustro
+    text: Latarka świeci wąską wiązką na płaskie lustro. Wiązka uderza w lustro w jednym punkcie – **punkcie padania** – i odbija się. Żółta strzałka pokazuje, dokąd biegnie światło.
+    state: { alfa: 30, normalna: false, odLustra: false }
+  - title: Normalna
+    text: 'W punkcie padania stawiamy linię **prostopadłą** do lustra (kąt $90^\circ$). To **normalna**. Zero kątomierza leży właśnie na niej.'
+    state: { alfa: 30, normalna: true, odLustra: false }
+  - title: Dwa równe kąty
+    text: 'Kąt między promieniem padającym a normalną to **kąt padania** $\alpha$. Kąt między promieniem odbitym a normalną to **kąt odbicia** $\beta$. Tu oba mają $30^\circ$.'
+    state: { alfa: 30, normalna: true }
+  - title: Większy kąt
+    text: 'Przechylamy latarkę: $\alpha = 60^\circ$. Promień odbity odchyla się po drugiej stronie normalnej dokładnie tak samo: $\beta = 60^\circ$.'
+    state: { alfa: 60, normalna: true }
+  - title: Prosto na lustro
+    text: 'Latarka świeci wzdłuż normalnej. Wtedy $\alpha = 0^\circ$ – i promień wraca po własnym śladzie, bo $\beta = 0^\circ$.'
+    state: { alfa: 0, normalna: true }
+  - title: Pułapka – kąt od lustra
+    text: 'Promień tworzy z **powierzchnią lustra** kąt $20^\circ$ (różowy łuk). To nie jest kąt padania! Od normalnej mamy $\alpha = 90^\circ - 20^\circ = 70^\circ$.'
+    state: { alfa: 70, normalna: true, odLustra: true }
+  - title: Twoja kolej
+    text: Przeciągnij latarkę (kółko przy latarce) w różne miejsca. Sprawdź, czy kiedykolwiek kąt odbicia różni się od kąta padania.
+    state: { normalna: true, odLustra: false }
+parts:
+  - id: latarka
+    name: Latarka
+    text: Źródło wąskiej wiązki światła. Złap kółko wokół latarki i przeciągnij – zmienisz kąt padania.
+  - id: lustro
+    name: Lustro
+    text: Płaska, gładka powierzchnia odbijająca światło. Kreski pod spodem oznaczają tył lustra.
+  - id: promien-padajacy
+    name: Promień padający
+    text: Promień biegnący od latarki do lustra.
+  - id: promien-odbity
+    name: Promień odbity
+    text: Promień, który wraca od lustra. Leży na kartce razem z promieniem padającym i normalną.
+  - id: normalna
+    name: Normalna
+    text: 'Pomocnicza linia prostopadła do lustra w punkcie padania. Od niej mierzymy oba kąty.'
+  - id: katomierz
+    name: Kątomierz
+    text: 'Zero kątomierza leży na normalnej. Dlatego kąt odczytany z kątomierza to od razu kąt padania albo odbicia.'
+  - id: kat-padania
+    name: Kąt padania α
+    text: Kąt między promieniem padającym a normalną.
+  - id: kat-odbicia
+    name: Kąt odbicia β
+    text: 'Kąt między promieniem odbitym a normalną. Zawsze $\beta = \alpha$.'
+  - id: kat-do-lustra
+    name: Kąt do lustra
+    text: 'Kąt między promieniem a powierzchnią lustra. Razem z kątem padania daje $90^\circ$. To **nie** jest kąt padania.'
+```
+
 Oto typowa tabela z takiego doświadczenia:
 
 | Numer próby | Kąt padania $\alpha$ (od normalnej) | Kąt odbicia $\beta$ (od normalnej) |
@@ -91,6 +155,49 @@ Prawo odbicia wygląda skromnie, ale kryją się w nim zaskakująco pomysłowe u
 - Na dole trafia w drugie lusterko (również pod kątem $45^\circ$), znów skręca o $90^\circ$ i biegnie poziomo prosto do oka.
 
 **2. Odblask rowerowy (zwierciadło kątowe)** to prawdziwy majstersztyk geometrii! Wyobraź sobie dwa płaskie lusterka sklejone ze sobą dokładnie pod **kątem prostym** ($90^\circ$), jak narożnik pokoju.
+
+```scene
+model: fizyka/prawo-odbicia
+title: Odblask rowerowy – dwa lustra pod kątem prostym
+caption: Zmieniaj kąt padania α₁ i patrz na promień, który wraca. Rysunek pokazuje narożnik z boku – w prawdziwym odblasku są trzy ścianki.
+height: 440
+params: { tryb: odblask, normalna: true }
+controls:
+  - { id: alfa, label: Kąt padania α₁, type: slider, min: 0, max: 85, step: 1, value: 30, unit: "°" }
+  - { id: normalna, label: Pokaż normalne i kąty, type: toggle, value: true }
+steps:
+  - title: Narożnik z luster
+    text: Dwa płaskie lusterka stykają się pod kątem prostym. Promień z reflektora wpada w narożnik i trafia w dolne lusterko pod kątem padania $\alpha_1 = 30^\circ$.
+    state: { alfa: 30, odbicia: 1, normalna: true }
+  - title: Drugie odbicie
+    text: 'Po pierwszym odbiciu promień leci do drugiego lusterka. Jego normalna jest pozioma, więc kąt padania wynosi $\alpha_2 = 90^\circ - 30^\circ = 60^\circ$.'
+    state: { alfa: 30, odbicia: 2 }
+  - title: Powrót do kierowcy
+    text: 'Razem promień skręcił o $60^\circ + 120^\circ = 180^\circ$. Wraca **równolegle** do promienia, który wpadł – prosto w stronę reflektora.'
+    state: { alfa: 30, odbicia: 2 }
+  - title: Inny kąt, ten sam wynik
+    text: 'Samochód podjeżdża z innej strony: $\alpha_1 = 65^\circ$. Wtedy $\alpha_2 = 25^\circ$, a skręt to znów $130^\circ + 50^\circ = 180^\circ$.'
+    state: { alfa: 65, odbicia: 2 }
+  - title: Twoja kolej
+    text: Przesuwaj suwak. Znajdź kąt, dla którego promień **nie** wraca do źródła. Uda się?
+    state: { odbicia: 2 }
+parts:
+  - id: lustro-1
+    name: Pierwsze lusterko
+    text: Na nie pada światło reflektora. Kąt padania α₁ mierzymy od jego normalnej.
+  - id: lustro-2
+    name: Drugie lusterko
+    text: 'Prostopadłe do pierwszego. Dlatego kąt padania na nim to $90^\circ - \alpha_1$.'
+  - id: promien-padajacy
+    name: Promień z reflektora
+    text: Wpada w narożnik i odbija się kolejno od obu lusterek.
+  - id: promien-powrotny
+    name: Promień powrotny
+    text: Po dwóch odbiciach biegnie równolegle do promienia padającego, tylko w przeciwną stronę.
+  - id: normalna
+    name: Normalne
+    text: Linie prostopadłe do lusterek w punktach padania. Od nich mierzymy wszystkie kąty.
+```
 
 Co się stanie, gdy światło reflektorów samochodu wpadnie w taki narożnik pod dowolnym kątem, na przykład $\alpha_1 = 30^\circ$ do normalnej pierwszego lusterka?
 - Po pierwszym odbiciu promień leci dalej pod kątem $\beta_1 = 30^\circ$ i trafia w drugie, prostopadłe lusterko.

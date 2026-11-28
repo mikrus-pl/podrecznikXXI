@@ -21,9 +21,67 @@ A przecież dobrze wiesz, że za lustrem w łazience jest tylko twarda ściana z
 
 Tajemnica obrazu w **zwierciadle płaskim** (czyli zwykłym płaskim lustrze) opiera się na dwóch faktach:
 1. Światło odbija się od lustra zgodnie z prawem odbicia ($\beta = \alpha$).
-2. Nasz mózg od narodzin przyzwyczaił się, że światło biegnie **po linii prostej**. Gdy do oka wpadają promienie odbite od lustra, mózg nie wie, że po drodze się załamały na lustrze – **przedłuża je po liniach prostych w głąb lustra** i „widzi” przedmiot tam, gdzie te przedłużenia się spotykają!
+2. Nasz mózg od narodzin przyzwyczaił się, że światło biegnie **po linii prostej**. Gdy do oka wpadają promienie odbite od lustra, mózg nie wie, że po drodze odbiły się od lustra – **przedłuża je po liniach prostych w głąb lustra** i „widzi” przedmiot tam, gdzie te przedłużenia się spotykają!
 
 Prześledźmy konstrukcję obrazu jednego świecącego punktu $A$ (na przykład czubka płomienia świeczki) postawionego przed pionowym lustrem.
+
+```scene
+model: fizyka/obraz-w-lustrze
+title: Skąd się bierze obraz za lustrem?
+caption: Przejdź kroki konstrukcji, a potem przesuń świeczkę (przeciągnij ją albo użyj suwaka). Oko narysowaliśmy w powiększeniu.
+height: 460
+params: { tryb: swieczka }
+controls:
+  - { id: d, label: Odległość świeczki od lustra d, type: slider, min: 10, max: 40, step: 1, value: 30, unit: cm }
+  - { id: wiecej, label: Więcej promieni z A, type: toggle, value: false }
+steps:
+  - title: Dwa promienie z płomienia
+    text: Czubek płomienia $A$ świeci we wszystkie strony. Wybieramy dwa promienie, które trafiają w lustro w dwóch różnych punktach.
+    state: { pokaz: 1, d: 30, wiecej: false }
+  - title: Prawo odbicia
+    text: 'W obu punktach normalna jest pozioma, bo lustro stoi pionowo. Każdy promień odbija się tak, że $\beta = \alpha$ (zielone łuki), i oba wpadają do oka – lekko się rozchodząc.'
+    state: { pokaz: 2, d: 30 }
+  - title: Przedłużenia za lustro
+    text: Oko nie wie, że światło się odbiło. Przedłużamy odbite promienie prosto, w głąb lustra – **linią przerywaną**, bo tam światło naprawdę nie biegnie.
+    state: { pokaz: 3, d: 30 }
+  - title: Obraz A′
+    text: 'Przedłużenia przecinają się w punkcie $A''$. Leży on dokładnie naprzeciwko $A$, tak samo daleko za lustrem: $30\ \text{cm}$ przed i $30\ \text{cm}$ za.'
+    state: { pokaz: 4, d: 30 }
+  - title: Więcej promieni, ten sam punkt
+    text: Weźmy pięć promieni z $A$. Każdy odbija się w inną stronę, ale przedłużenia wszystkich spotykają się w tym samym punkcie $A'$.
+    state: { pokaz: 4, d: 30, wiecej: true }
+  - title: Cała świeczka
+    text: Tak samo konstruujemy obraz podstawy $B$. Obraz całej świeczki stoi prosto, ma tę samą wysokość i jest tak samo daleko za lustrem.
+    state: { pokaz: 5, d: 30, wiecej: false }
+  - title: Twoja kolej
+    text: Przesuń świeczkę bliżej lustra i dalej. Obserwuj obraz – zawsze jest w odległości $d$ za lustrem, więc od świeczki dzieli go $2d$.
+    state: { pokaz: 5 }
+parts:
+  - id: swieczka
+    name: Świeczka
+    text: Przedmiot. Punkt $A$ to czubek płomienia, $B$ – podstawa. Możesz ją przeciągać.
+  - id: lustro
+    name: Lustro płaskie
+    text: Stoi pionowo. Kreski z prawej strony oznaczają jego tył – tam nie dociera światło od świeczki.
+  - id: oko
+    name: Oko
+    text: Patrzy w lustro. Widzi świeczkę w kierunku, z którego wpadają do niego odbite promienie.
+  - id: promienie
+    name: Promienie
+    text: Prawdziwa droga światła – od płomienia do lustra i od lustra do oka.
+  - id: normalne
+    name: Normalne
+    text: 'Linie prostopadłe do lustra w punktach padania. Kąt odbicia jest równy kątowi padania.'
+  - id: przedluzenia
+    name: Przedłużenia promieni
+    text: Linie przerywane za lustrem. Pokazują, skąd – według oka – przychodzi światło.
+  - id: obraz
+    name: Obraz pozorny
+    text: Powstaje na przecięciu przedłużeń, nie samych promieni. Nie da się go złapać na kartce za lustrem.
+  - id: odleglosci
+    name: Odległości
+    text: Przedmiot jest $d$ przed lustrem, obraz – $d$ za lustrem.
+```
 
 ```steps
 title: Konstrukcja obrazu w zwierciadle płaskim
@@ -87,6 +145,58 @@ Z tej samej symetrii przód–tył bierze się lustrzany napis na masce niektór
 Załóżmy, że chcesz powiesić w przedpokoju płaskie lustro, w którym zobaczysz całą swoją sylwetkę – od czubka głowy aż po same czubki butów. Czy lustro musi być wysokie jak Ty? A może wystarczy odejść daleko do tyłu, żeby zmieścić się w malutkim lusterku?
 
 Sprawdźmy to za pomocą prawa odbicia – wynik potrafi zadziwić nawet dorosłych!
+
+```scene
+model: fizyka/obraz-w-lustrze
+title: Ile lustra potrzeba na całą sylwetkę?
+caption: Zmieniaj wzrost i odległość od lustra. Zielony odcinek to część lustra, której naprawdę używasz. Proporcje sylwetki są umowne.
+height: 460
+params: { tryb: sylwetka }
+controls:
+  - { id: wzrost, label: Wzrost, type: slider, min: 120, max: 190, step: 1, value: 180, unit: cm }
+  - { id: d, label: Odległość od lustra, type: slider, min: 50, max: 200, step: 5, value: 120, unit: cm }
+steps:
+  - title: Promień od czubka głowy
+    text: 'Osoba o wzroście $180\ \text{cm}$ ma oczy na wysokości $170\ \text{cm}$. Promień z czubka głowy odbija się od lustra i trafia do oczu – w połowie wysokości między głową a oczami.'
+    state: { pokaz: 1, wzrost: 180, d: 120 }
+  - title: Promień od stóp
+    text: Promień ze stóp odbija się w połowie wysokości między podłogą a oczami i też wpada do oczu.
+    state: { pokaz: 2, wzrost: 180, d: 120 }
+  - title: Potrzebny kawałek lustra
+    text: 'Lustro jest potrzebne tylko między tymi dwoma punktami. Wychodzi $175 - 85 = 90\ \text{cm}$, czyli **połowa wzrostu**.'
+    state: { pokaz: 3, wzrost: 180, d: 120 }
+  - title: Obraz za lustrem
+    text: Przedłużenia promieni prowadzą do głowy i stóp obrazu, który stoi tak samo daleko za lustrem.
+    state: { pokaz: 4, wzrost: 180, d: 120 }
+  - title: Odsuń się
+    text: 'Stajemy dwa razy dalej. Promienie są bardziej płaskie, ale trafiają w lustro w tych samych miejscach: nadal $90\ \text{cm}$.'
+    state: { pokaz: 4, wzrost: 180, d: 200 }
+  - title: Twoja kolej
+    text: Ustaw swój wzrost i różne odległości. Czy potrzebny kawałek lustra kiedykolwiek się zmienia?
+    state: { pokaz: 4 }
+parts:
+  - id: postac
+    name: Osoba przed lustrem
+    text: Oczy ma 10 cm poniżej czubka głowy.
+  - id: oko
+    name: Oczy
+    text: Tu kończą się oba promienie – od głowy i od stóp.
+  - id: promien-glowa
+    name: Promień od czubka głowy
+    text: Odbija się w połowie wysokości między czubkiem głowy a oczami.
+  - id: promien-stopy
+    name: Promień od stóp
+    text: Odbija się w połowie wysokości między podłogą a oczami.
+  - id: potrzebne-lustro
+    name: Potrzebny kawałek lustra
+    text: Ma wysokość równą połowie wzrostu – niezależnie od odległości od lustra.
+  - id: obraz
+    name: Obraz osoby
+    text: Pozorny, prosty, tej samej wysokości, tak samo daleko za lustrem.
+  - id: lustro
+    name: Lustro na ścianie
+    text: Część powyżej i poniżej zielonego odcinka nie jest potrzebna, żeby zobaczyć całą sylwetkę.
+```
 - Żeby zobaczyć **czubek głowy**, promień z czubka głowy musi odbić się od lustra i trafić do oczu. Z prawa odbicia punkt odbicia leży dokładnie w **połowie wysokości** między czubkiem głowy a oczami. Wszystko powyżej tej linii jest zupełnie niepotrzebne!
 - Żeby zobaczyć **stopy**, promień ze stóp musi odbić się od lustra i wpaść do oczu. Punkt odbicia leży dokładnie w **połowie wysokości** między oczami a podłogą. Wszystko poniżej tej linii również nie służy do oglądania własnej sylwetki!
 
