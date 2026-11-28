@@ -23,6 +23,67 @@ Sekret szybkiego liczenia procentów polega na rozłożeniu trudniejszego procen
 
 Zobacz, jak Kacper składa $15\%$ z dwóch kawałków: **$10\% + 5\%$**!
 
+```scene
+model: matematyka/klocki-rabatu
+title: Cena z klocków po 10%
+caption: Ustaw cenę i procent. Wybrane klocki świecą od prawego końca paska, a przełącznik odcina je jako rabat.
+height: 440
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 240, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 15, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: Cena to 10 klocków
+    text: 'Rolki kosztują $240\text{ zł}$ – to cały pasek, czyli $100\%$. Tniemy go na $10$ równych klocków: każdy to $10\%$, czyli $240 : 10 = 24\text{ zł}$.'
+    focus: pasek
+    state: { cena: 240, p: 0, rabat: false }
+  - title: 10% to jeden klocek
+    text: 'Bierzemy jeden klocek: $10\%\text{ z } 240\text{ zł} = 24\text{ zł}$.'
+    focus: klocek-10
+    state: { cena: 240, p: 10, rabat: false }
+  - title: 5% to pół klocka
+    text: 'Pod paskiem ten sam klocek w powiększeniu. Jego połowa to $5\%$: $24 : 2 = 12\text{ zł}$. Razem $15\% = 24 + 12 = 36\text{ zł}$.'
+    focus: lupa
+    state: { cena: 240, p: 15, rabat: false }
+  - title: Odcinamy rabat
+    text: 'Odcięte klocki ($36\text{ zł}$) to rabat. Na pasku zostaje $240 - 36 = 204\text{ zł}$, czyli $85\%$ ceny.'
+    focus: zostaje
+    state: { cena: 240, p: 15, rabat: true }
+  - title: 35% z 80 zł
+    text: 'Klocek ma teraz $8\text{ zł}$. Trzy klocki i połówka: $35\% = 3 \cdot 10\% + 5\%$, więc $3 \cdot 8 + 4 = 28\text{ zł}$.'
+    focus: rachunek
+    state: { cena: 80, p: 35, rabat: false }
+  - title: 1% to cienki pasek
+    text: '$12\%$ z $200\text{ zł}$: jeden klocek ($20\text{ zł}$) i dwa cienkie paski po $1\%$ ($2\text{ zł}$). Razem $20 + 2 \cdot 2 = 24\text{ zł}$.'
+    focus: klocek-1
+    state: { cena: 200, p: 12, rabat: false }
+parts:
+  - id: pasek
+    name: Cena = 100%
+    text: 'Cały pasek to cała cena, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta ceny: dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$: wartość klocka dzielimy przez $2$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli cena podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach. Kolory klocków i liczb się zgadzają.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki to **rabat** – kwota, o którą spada cena.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
+```
+
 ```steps
 title: Ile kosztują rolki za 240 zł po rabacie 15%?
 steps:
@@ -88,6 +149,58 @@ text: 'Aby obliczyć $p\%$ danej liczby, można zamienić procent na ułamek $\f
 ## Rabaty, promocje i budżet – nie daj się złapać w pułapkę!
 
 W sklepach często widzisz napisy typu **„Rabat 20%”**, **„−30% na drugą rzecz”** albo **„Obniżka o 25%”**. Tu kryje się najczęstsza pomyłka, na którą warto uważać.
+
+```scene
+model: matematyka/klocki-rabatu
+title: Rabat – odetnij klocki, zostaje cena po obniżce
+caption: Włącz „Odetnij rabat” i obserwuj, ile zostaje na pasku. Rabat to odcięte klocki, cena po obniżce – to, co zostało.
+height: 440
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 150, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 20, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: true }
+steps:
+  - title: Bluza za 150 zł, rabat 20%
+    text: 'Klocek to $15\text{ zł}$, dwa klocki to $30\text{ zł}$ – tyle wynosi **rabat**.'
+    focus: rabat
+    state: { cena: 150, p: 20, rabat: true }
+  - title: Płacisz to, co zostało
+    text: 'Na pasku zostało $8$ klocków: $150 - 30 = 120\text{ zł}$, czyli $80\%$ ceny, a nie $20\%$!'
+    focus: zostaje
+    state: { cena: 150, p: 20, rabat: true }
+  - title: Plecak Leny
+    text: 'Plecak za $160\text{ zł}$, rabat $20\%$: dwa klocki po $16\text{ zł}$ to $32\text{ zł}$. Zostaje $128\text{ zł}$ – taniej niż $130\text{ zł}$ po rabacie $-30\text{ zł}$.'
+    focus: rachunek
+    state: { cena: 160, p: 20, rabat: true }
+  - title: Twoja kolej
+    text: 'Kurtka kosztuje $300\text{ zł}$, rabat wynosi $35\%$. Policz w pamięci obniżkę i nową cenę, a potem ustaw suwak procentu i sprawdź.'
+    state: { cena: 300, p: 0, rabat: true }
+parts:
+  - id: pasek
+    name: Cena = 100%
+    text: 'Cały pasek to cała cena, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta ceny: dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$: wartość klocka dzielimy przez $2$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli cena podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach. Kolory klocków i liczb się zgadzają.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki to **rabat** – kwota, o którą spada cena.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
+```
 
 ```callout
 kind: uwaga

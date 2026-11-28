@@ -12,6 +12,62 @@ keywords: [średnia arytmetyczna, wyrównywanie słupków, wykres liniowy, wydat
 
 ## Wyrównywanie wież z klocków
 
+```scene
+model: matematyka/wyrownywanie-wiez
+title: Wyrównywanie wież z klocków
+caption: Przesuwaj suwak wyrównywania – klocki przechodzą z wyższych wież na niższe. Przełączniki dodają bardzo wysoką wieżę i ustawiają wieże po kolei.
+height: 460
+params: { zestaw: wieze }
+controls:
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: odstajaca, label: Jedna bardzo wysoka wieża, type: toggle, value: false }
+  - { id: srodkowa, label: Ustaw po kolei (środkowa), type: toggle, value: false }
+steps:
+  - title: Cztery wieże
+    text: 'Antek ma $2$ klocki, Maja $5$, Kacper $3$, a Oliwia $6$. Wieże są różnej wysokości.'
+    focus: wieze
+    state: { postep: 0, odstajaca: false, srodkowa: false }
+  - title: Przenosimy klocki
+    text: 'Zdejmujemy klocki z najwyższych wież (Oliwii i Mai) i kładziemy na najniższe (Antka i Kacpra).'
+    focus: klocek
+    state: { postep: 50, odstajaca: false, srodkowa: false }
+  - title: Równy poziom
+    text: 'Wszystkie wieże mają teraz po $4$ klocki. Ten wspólny poziom to **średnia arytmetyczna**.'
+    focus: poziom
+    state: { postep: 100, odstajaca: false, srodkowa: false }
+  - title: Suma się nie zmienia
+    text: 'Klocków jest wciąż $2 + 5 + 3 + 6 = 16$. Rozdzielone po równo na $4$ wieże dają $16 : 4 = 4$.'
+    focus: suma
+    state: { postep: 100, odstajaca: false, srodkowa: false }
+  - title: Jedna bardzo wysoka wieża
+    text: 'Gdyby Oliwia miała aż $14$ klocków, suma wynosiłaby $24$, a średnia $24 : 4 = 6$ – więcej niż mają trzy z czterech wież!'
+    focus: odstajaca
+    state: { postep: 100, odstajaca: true, srodkowa: false }
+  - title: Środkowa wartość
+    text: 'Ustawmy wieże po kolei: $2, 3, 5, 14$. W środku stoją wieże $3$ i $5$ – wysoka wieża Oliwii prawie ich nie rusza, a średnią podniosła do $6$.'
+    focus: srodkowa
+    state: { postep: 0, odstajaca: true, srodkowa: true }
+parts:
+  - id: wieze
+    name: Wieże
+    text: 'Każda wieża to jedna liczba z zestawu – tyle klocków, ile wynosi ta liczba.'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Klocki wędrują z wyższych wież na niższe. Żadnego nie dokładamy i żadnego nie wyrzucamy.'
+  - id: poziom
+    name: Poziom średniej
+    text: 'Wysokość, na której wszystkie wieże się zrównały. To **średnia arytmetyczna**: suma podzielona przez liczbę wież.'
+  - id: suma
+    name: Suma
+    text: 'Łączna liczba klocków. Przenoszenie jej nie zmienia – dlatego średnią liczymy jako sumę podzieloną przez liczbę wież.'
+  - id: odstajaca
+    name: Wartość odstająca
+    text: 'Jedna wieża dużo wyższa od pozostałych. Jej klocki rozchodzą się po wszystkich wieżach i mocno podnoszą średnią.'
+  - id: srodkowa
+    name: Środkowa wartość
+    text: 'Po ustawieniu wież od najniższej do najwyższej – wieża (albo dwie wieże) w samym środku. Jedna bardzo wysoka wieża prawie jej nie zmienia.'
+```
+
 Antek, Maja, Kacper i Oliwia zbudowali cztery wieże z jednakowych klocków. Wieża Antka ma **$2$** klocki, Mai **$5$**, Kacpra **$3$**, a Oliwii **$6$** klocków. Przyjaciele chcą, aby wszystkie cztery wieże były **idealnie równej wysokości**, ale nie wolno dokładać ani wyrzucać żadnego klocka!
 
 Co robią? Zdejmują klocki z najwyższych wież (Oliwii i Mai) i przekładają je na najniższe (Antka i Kacpra). Kiedy wszystkie cztery wieże zrównają się na jednym poziomie, każda ma dokładnie **$4$ klocki**!
@@ -85,6 +141,54 @@ done: Rozumiem, jak liczyć opłacalność!
 ```
 
 ## Uwaga! Kiedy średnia potrafi zmylić?
+
+```scene
+model: matematyka/wyrownywanie-wiez
+title: Wydatki Oliwii – jeden klocek to 5 zł
+caption: Włącz piątkowy prezent i wyrównaj wieże. Porównaj poziom średniej z tym, ile Oliwia wydawała w zwykły dzień.
+height: 460
+params: { zestaw: oliwia }
+controls:
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: odstajaca, label: Jedna bardzo wysoka wieża, type: toggle, value: false }
+  - { id: srodkowa, label: Ustaw po kolei (środkowa), type: toggle, value: false }
+steps:
+  - title: Zwykłe dni
+    text: 'Gdyby w piątek też była tylko bułka, każdy dzień miałby jeden klocek po $5\text{ zł}$. Średnia: $5\text{ zł}$.'
+    focus: wieze
+    state: { postep: 0, odstajaca: false, srodkowa: false }
+  - title: Piątek z prezentem
+    text: 'W piątek Oliwia wydała $80\text{ zł}$ – to aż $16$ klocków po $5\text{ zł}$. Jedna wieża wystrzeliła w górę.'
+    focus: odstajaca
+    state: { postep: 0, odstajaca: true, srodkowa: false }
+  - title: Wyrównujemy
+    text: 'Różowe klocki z piątku rozchodzą się po całym tygodniu. Każdy dzień dostaje po $4$ klocki: $100 : 5 = 20\text{ zł}$.'
+    focus: poziom
+    state: { postep: 100, odstajaca: true, srodkowa: false }
+  - title: A typowy dzień?
+    text: 'Po ustawieniu dni po kolei w środku stoi wieża z jednym klockiem – $5\text{ zł}$. Średnia $20\text{ zł}$ nie opisuje typowego dnia Oliwii.'
+    focus: srodkowa
+    state: { postep: 0, odstajaca: true, srodkowa: true }
+parts:
+  - id: wieze
+    name: Wieże
+    text: 'Każda wieża to jedna liczba z zestawu – tyle klocków, ile wynosi ta liczba.'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Klocki wędrują z wyższych wież na niższe. Żadnego nie dokładamy i żadnego nie wyrzucamy.'
+  - id: poziom
+    name: Poziom średniej
+    text: 'Wysokość, na której wszystkie wieże się zrównały. To **średnia arytmetyczna**: suma podzielona przez liczbę wież.'
+  - id: suma
+    name: Suma
+    text: 'Łączna liczba klocków. Przenoszenie jej nie zmienia – dlatego średnią liczymy jako sumę podzieloną przez liczbę wież.'
+  - id: odstajaca
+    name: Wartość odstająca
+    text: 'Jedna wieża dużo wyższa od pozostałych. Jej klocki rozchodzą się po wszystkich wieżach i mocno podnoszą średnią.'
+  - id: srodkowa
+    name: Środkowa wartość
+    text: 'Po ustawieniu wież od najniższej do najwyższej – wieża (albo dwie wieże) w samym środku. Jedna bardzo wysoka wieża prawie jej nie zmienia.'
+```
 
 Oliwia przez cztery pierwsze dni tygodnia kupowała w piekarni tylko bułkę z serem za **$5\text{ zł}$**. W piątek poszła dodatkowo do sklepu i kupiła tacie prezent urodzinowy za **$80\text{ zł}$**.
 

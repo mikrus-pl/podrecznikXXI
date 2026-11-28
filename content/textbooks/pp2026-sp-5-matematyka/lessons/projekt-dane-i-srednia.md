@@ -65,6 +65,61 @@ Zobacz tabelę, którą przygotował Staś z rodzicami. W **Tygodniu 1** rodzina
 | **Średnia dzienna (rodzina)** | **$510\text{ l}$** | **$420\text{ l}$** | **$90\text{ l}$** |
 | **Średnia dzienna na 1 osobę** | **$127,5\text{ l}$** | **$105\text{ l}$** | **$22,5\text{ l}$** |
 
+```scene
+model: matematyka/wyrownywanie-wiez
+title: Woda rodziny Stasia – wyrównanie tygodnia
+caption: Jeden klocek to 10 litrów. Wybierz tydzień i przesuń suwak – dni wyrównują się do średniej, a suma tygodnia się nie zmienia.
+height: 460
+params: { zestaw: woda1 }
+controls:
+  - id: zestaw
+    label: Tydzień
+    type: choice
+    value: woda1
+    options:
+      - { value: woda1, label: 1 – zwykły }
+      - { value: woda2, label: 2 – EKO }
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: srodkowa, label: Ustaw po kolei (środkowa), type: toggle, value: false }
+steps:
+  - title: Siedem dni, siedem wież
+    text: 'Każdy dzień Tygodnia 1 to wieża z klocków po $10\text{ l}$. Najwyższa jest sobota ($620\text{ l}$) – dzień prania i sprzątania.'
+    focus: wieze
+    state: { zestaw: woda1, postep: 0, srodkowa: false }
+  - title: Wyrównujemy tydzień
+    text: 'Nadwyżki z soboty i niedzieli przechodzą na skromniejsze dni. Wszystkie dni stają na poziomie $510\text{ l}$.'
+    focus: poziom
+    state: { zestaw: woda1, postep: 100, srodkowa: false }
+  - title: Suma bez zmian
+    text: 'Przez cały czas suma tygodnia to $3570\text{ l}$. Dlatego średnia to $3570 : 7 = 510\text{ l}$.'
+    focus: suma
+    state: { zestaw: woda1, postep: 100, srodkowa: false }
+  - title: Tydzień EKO
+    text: 'Po wprowadzeniu trzech nawyków poziom spada do $2940 : 7 = 420\text{ l}$ – średnio o $90\text{ l}$ mniej każdego dnia.'
+    focus: poziom
+    state: { zestaw: woda2, postep: 100, srodkowa: false }
+  - title: Średnia a środkowy dzień
+    text: 'Ustaw dni Tygodnia 1 po kolei. Środkowy dzień ma $490\text{ l}$ – mniej niż średnia $510\text{ l}$, bo wysoka sobota ciągnie średnią w górę.'
+    focus: srodkowa
+    state: { zestaw: woda1, postep: 0, srodkowa: true }
+parts:
+  - id: wieze
+    name: Dni tygodnia
+    text: 'Wysokość wieży to zużycie wody w danym dniu (jeden klocek = $10\text{ l}$).'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Litry z dni „rekordowych” przechodzą na dni oszczędniejsze – tak działa liczenie średniej.'
+  - id: poziom
+    name: Średnia dzienna
+    text: 'Wspólny poziom po wyrównaniu: suma tygodnia podzielona przez $7$ dni.'
+  - id: suma
+    name: Suma tygodnia
+    text: 'Łączne zużycie wody w tygodniu. Wyrównywanie jej nie zmienia.'
+  - id: srodkowa
+    name: Środkowy dzień
+    text: 'Dzień w samym środku po ustawieniu od najmniejszego do największego zużycia.'
+```
+
 Sprawdź, co od razu widać z uporządkowanej tabeli:
 1. Najwięcej wody rodzina zużywa w **soboty** (dzień prania i porządków) oraz w **niedziele** (wspólne gotowanie i kąpiele).
 2. Trzy drobne zmiany bez żadnej straty wygody obniżyły średnie dzienne zużycie rodziny aż o **$90\text{ litrów}$** (czyli o $22,5\text{ l}$ na osobę – to ponad dwa pełne wiadra wody dziennie na każdego domownika!).

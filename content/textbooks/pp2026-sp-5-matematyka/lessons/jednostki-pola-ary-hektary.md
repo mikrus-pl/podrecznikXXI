@@ -20,6 +20,66 @@ Z klasy czwartej znasz już $\text{mm}^2$, $\text{cm}^2$, $\text{dm}^2$ oraz $\t
 
 W jednostkach **długości** jeden metr to sto centymetrów ($1\text{ m} = 100\text{ cm}$). Dlaczego więc w jednostkach **pola** nie mnożymy przez $100$, tylko przez aż **$10\,000$**? Zobacz to oczami wyobraźni!
 
+```scene
+model: matematyka/drabinka-jednostek-pola
+title: Od centymetra do metra kwadratowego
+caption: Wybieraj kolejne jednostki albo klikaj szczeble drabinki. Poprzedni kwadrat zawsze zostaje jako mała kratka w rogu nowego.
+height: 460
+controls:
+  - id: szczebel
+    label: Jednostka
+    type: choice
+    value: 1
+    options:
+      - { value: 0, label: mm² }
+      - { value: 1, label: cm² }
+      - { value: 2, label: dm² }
+      - { value: 3, label: m² }
+      - { value: 4, label: a }
+      - { value: 5, label: ha }
+      - { value: 6, label: km² }
+  - { id: gesta, label: Kratki o dwa szczeble mniejsze, type: toggle, value: false }
+steps:
+  - title: 1 cm²
+    text: 'Kwadrat o boku $1\text{ cm}$ – mniej więcej paznokieć kciuka. W środku mieści się $10 \cdot 10 = 100$ kwadracików $1\text{ mm}^2$.'
+    focus: kwadrat
+    state: { szczebel: 1, gesta: false }
+  - title: 1 dm²
+    text: 'Bok rośnie $10$ razy: $1\text{ dm} = 10\text{ cm}$. Dawny centymetr kwadratowy to teraz mała kratka w rogu, a takich kratek jest $100$.'
+    focus: mala-kratka
+    state: { szczebel: 2, gesta: false }
+  - title: 1 m²
+    text: 'Znów bok $10$ razy dłuższy: $1\text{ m} = 10\text{ dm}$. W metrze kwadratowym mieści się $100$ kratek $1\text{ dm}^2$.'
+    focus: siatka
+    state: { szczebel: 3, gesta: false }
+  - title: 10 000 cm²
+    text: 'Włączamy kratki centymetrowe: $100$ rzędów po $100$ kwadracików, czyli $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+    focus: rownosc
+    state: { szczebel: 3, gesta: true }
+parts:
+  - id: kwadrat
+    name: Kwadrat jednostkowy
+    text: 'Kwadrat, którego pole to $1$ wybrana jednostka, np. $1\text{ m}^2$ to kwadrat o boku $1\text{ m}$.'
+  - id: mala-kratka
+    name: Poprzednia jednostka
+    text: 'Kwadrat z poprzedniego szczebla – teraz to jedna mała kratka w rogu.'
+  - id: siatka
+    name: Siatka 10 × 10
+    text: 'Bok jest $10$ razy dłuższy, więc mieści się $10$ rzędów po $10$ kratek – razem $100$.'
+  - id: bok
+    name: Bok kwadratu
+    text: 'Długość boku. Na każdym szczeblu jest $10$ razy dłuższa niż na poprzednim.'
+  - id: drabinka
+    name: Drabinka jednostek
+    text: 'Każdy szczebel w górę to pole $100$ razy większe. Kliknij szczebel, żeby na niego przejść.'
+  - id: rownosc
+    name: Ile mniejszych kratek?
+    text: 'Jeden szczebel w dół: razy $100$. Dwa szczeble w dół: razy $10\,000$.'
+  - id: przyklad
+    name: Przykład z życia
+    text: 'Co mniej więcej ma takie pole – żeby jednostkę sobie wyobrazić.'
+```
+
 ```steps
 title: Ile kwadratów 1 cm² zmieści się w kwadracie 1 m²?
 steps:
@@ -43,6 +103,70 @@ $$1\text{ km}^2 = 1000\text{ m} \cdot 1000\text{ m} = 1\,000\,000\text{ m}^2$$
 Cały **milion** metrów kwadratowych! Właśnie dlatego między $1\text{ m}^2$ a $1\text{ km}^2$ przepaść była za duża – i matematycy wstawili pomiędzy nie dokładnie dwa schodki pośrednie: **ar** oraz **hektar**!
 
 ## Poznaj ar (a) i hektar (ha)
+
+```scene
+model: matematyka/drabinka-jednostek-pola
+title: Ar, hektar i kilometr kwadratowy
+caption: Wspinaj się po drabince od metra kwadratowego w górę. Każdy szczebel to kwadrat o boku 10 razy dłuższym, czyli o polu 100 razy większym.
+height: 460
+controls:
+  - id: szczebel
+    label: Jednostka
+    type: choice
+    value: 3
+    options:
+      - { value: 0, label: mm² }
+      - { value: 1, label: cm² }
+      - { value: 2, label: dm² }
+      - { value: 3, label: m² }
+      - { value: 4, label: a }
+      - { value: 5, label: ha }
+      - { value: 6, label: km² }
+  - { id: gesta, label: Kratki o dwa szczeble mniejsze, type: toggle, value: false }
+steps:
+  - title: Zaczynamy od 1 m²
+    text: 'Kwadrat o boku $1\text{ m}$ – blat stołu albo mały dywanik.'
+    focus: kwadrat
+    state: { szczebel: 3, gesta: false }
+  - title: 1 ar – bok 10 m
+    text: 'Bok $10\text{ m}$, więc $10 \cdot 10 = 100$ kratek po $1\text{ m}^2$: $1\text{ a} = 100\text{ m}^2$. Tyle mają mniej więcej dwie klasy lekcyjne.'
+    focus: mala-kratka
+    state: { szczebel: 4, gesta: false }
+  - title: 1 hektar – bok 100 m
+    text: 'Bok $100\text{ m}$: w środku $100$ arów, czyli $10\,000\text{ m}^2$. To boisko piłkarskie razem z bieżnią dookoła.'
+    focus: rownosc
+    state: { szczebel: 5, gesta: false }
+  - title: 1 km² – bok 1000 m
+    text: 'Bok $1\text{ km} = 1000\text{ m}$: w środku $100$ hektarów. Tyle ma mała dzielnica miasta.'
+    focus: przyklad
+    state: { szczebel: 6, gesta: false }
+  - title: Twoja kolej
+    text: 'Kliknij na drabince szczebel $\text{m}^2$, a potem wróć do $\text{ha}$. Ile szczebli je dzieli i ile razy większy jest hektar?'
+    focus: drabinka
+    state: { szczebel: 5, gesta: false }
+parts:
+  - id: kwadrat
+    name: Kwadrat jednostkowy
+    text: 'Kwadrat, którego pole to $1$ wybrana jednostka, np. $1\text{ m}^2$ to kwadrat o boku $1\text{ m}$.'
+  - id: mala-kratka
+    name: Poprzednia jednostka
+    text: 'Kwadrat z poprzedniego szczebla – teraz to jedna mała kratka w rogu.'
+  - id: siatka
+    name: Siatka 10 × 10
+    text: 'Bok jest $10$ razy dłuższy, więc mieści się $10$ rzędów po $10$ kratek – razem $100$.'
+  - id: bok
+    name: Bok kwadratu
+    text: 'Długość boku. Na każdym szczeblu jest $10$ razy dłuższa niż na poprzednim.'
+  - id: drabinka
+    name: Drabinka jednostek
+    text: 'Każdy szczebel w górę to pole $100$ razy większe. Kliknij szczebel, żeby na niego przejść.'
+  - id: rownosc
+    name: Ile mniejszych kratek?
+    text: 'Jeden szczebel w dół: razy $100$. Dwa szczeble w dół: razy $10\,000$.'
+  - id: przyklad
+    name: Przykład z życia
+    text: 'Co mniej więcej ma takie pole – żeby jednostkę sobie wyobrazić.'
+```
 
 - **$1\text{ ar}$ ($1\text{ a}$)** to pole kwadratu o boku **$10\text{ m}$**:
   $$1\text{ a} = 10\text{ m} \cdot 10\text{ m} = 100\text{ m}^2$$

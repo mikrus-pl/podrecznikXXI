@@ -30,6 +30,56 @@ text: |-
 
 ## Wyobraź sobie siatkę 10 na 10
 
+```scene
+model: matematyka/setka-procentow
+title: Siatka 10 na 10 – jedna kratka to 1%
+caption: Przesuń suwak albo kliknij kratkę. Grube linie dzielą całość na równe części, a pod siatką ten sam obszar zapisany na trzy sposoby.
+height: 440
+controls:
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 25, unit: "%" }
+  - { id: czesci, label: Pokaż równe części, type: toggle, value: true }
+steps:
+  - title: 100% to całość
+    text: 'Zamalowany jest cały kwadrat – $100$ kratek ze $100$. To **całość**: $100\% = \frac{100}{100} = 1$.'
+    focus: siatka
+    state: { p: 100, czesci: true }
+  - title: Jedna kratka to 1%
+    text: 'Teraz zamalowana jest tylko **jedna** kratka ze $100$. To jedna setna całości: $1\% = \frac{1}{100} = 0{,}01$.'
+    focus: kratka
+    state: { p: 1, czesci: true }
+  - title: 10% to jeden wiersz
+    text: 'Dziesięć kratek to pełny wiersz. Grube linie pokazują, że w kwadracie mieści się $10$ takich wierszy: $10\% = \frac{1}{10} = 0{,}1$.'
+    focus: czesci
+    state: { p: 10, czesci: true }
+  - title: 50% to połowa
+    text: 'Pięć wierszy to górna połowa kwadratu. Jedna gruba linia dzieli całość na $2$ równe części: $50\% = \frac{1}{2} = 0{,}5$.'
+    focus: zamalowane
+    state: { p: 50, czesci: true }
+  - title: 25% to ćwiartka
+    text: 'Kwadrat $5 \times 5$ w rogu. Całość mieści cztery takie ćwiartki: $25\% = \frac{25}{100} = \frac{1}{4} = 0{,}25$.'
+    focus: zapis
+    state: { p: 25, czesci: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $75\%$, a potem $20\%$. Na ile równych części dzieli się wtedy kwadrat i ile z nich jest zamalowanych?'
+    state: { p: 75, czesci: true }
+parts:
+  - id: siatka
+    name: Całość – 100 kratek
+    text: 'Cały kwadrat to **całość**, czyli $100\%$. Ma $10$ wierszy po $10$ jednakowych kratek.'
+  - id: kratka
+    name: Jedna kratka = 1%
+    text: 'Jedna kratka to jedna setna całości: $1\% = \frac{1}{100} = 0{,}01$. Tyle co $1$ grosz w złotówce.'
+  - id: zamalowane
+    name: Zamalowana część
+    text: 'Ile kratek zamalowano, tyle procent całości. Kliknij dowolną kratkę – suwak przesunie się sam.'
+  - id: czesci
+    name: Równe części
+    text: 'Grube linie dzielą całość na tyle równych części, ile ma mianownik skróconego ułamka: $50\%$ – na $2$, $25\%$ – na $4$, $10\%$ – na $10$.'
+  - id: zapis
+    name: Trzy zapisy
+    text: 'Ten sam obszar jako procent, ułamek zwykły i ułamek dziesiętny, np. $25\% = \frac{25}{100} = \frac{1}{4} = 0{,}25$.'
+```
+
 Najlepszy sposób, żeby poczuć procenty bez uczenia się tabelek na pamięć, to duży kwadrat podzielony na **10 wierszy po 10 małych kratek**. Taka siatka ma łącznie dokładnie $10 \cdot 10 = 100$ jednakowych kratek. Cały kwadrat to nasza **całość**, a każda pojedyncza kratka to dokładnie **$1\%$**.
 
 Przejdź krok po kroku przez pięć najważniejszych procentów, które warto widzieć oczami wyobraźni od razu!
@@ -56,6 +106,49 @@ done: Widzę wszystkie pięć procentów!
 ```
 
 ## Procenty, ułamki zwykłe i dziesiętne – trzy zapisy tej samej części
+
+```scene
+model: matematyka/setka-procentow
+title: Procent, ułamek zwykły i ułamek dziesiętny
+caption: Ustaw dowolny procent – pod siatką od razu widać ułamek o mianowniku 100, ułamek skrócony i ułamek dziesiętny.
+height: 440
+controls:
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 25, unit: "%" }
+  - { id: czesci, label: Pokaż równe części, type: toggle, value: true }
+steps:
+  - title: 37% – wiersz po wierszu
+    text: 'Trzy pełne wiersze i jeszcze $7$ kratek: $37\% = \frac{37}{100} = 0{,}37$. Tego ułamka nie da się skrócić.'
+    focus: zapis
+    state: { p: 37, czesci: true }
+  - title: 5% to pół wiersza
+    text: 'Pięć kratek to połowa wiersza: $5\% = \frac{5}{100} = \frac{1}{20} = 0{,}05$. Uwaga: $0{,}5$ to aż pięć wierszy, czyli $50\%$!'
+    focus: zamalowane
+    state: { p: 5, czesci: true }
+  - title: 20% to dwa wiersze
+    text: 'Dwa wiersze to jedna z $5$ równych części kwadratu: $20\% = \frac{1}{5} = 0{,}2$.'
+    focus: czesci
+    state: { p: 20, czesci: true }
+  - title: 75% to trzy ćwiartki
+    text: 'Trzy ćwiartki po $25$ kratek: $75\% = \frac{3}{4} = 0{,}75$. Wolna została jedna ćwiartka, czyli $25\%$.'
+    focus: zapis
+    state: { p: 75, czesci: true }
+parts:
+  - id: siatka
+    name: Całość – 100 kratek
+    text: 'Cały kwadrat to **całość**, czyli $100\%$. Ma $10$ wierszy po $10$ jednakowych kratek.'
+  - id: kratka
+    name: Jedna kratka = 1%
+    text: 'Jedna kratka to jedna setna całości: $1\% = \frac{1}{100} = 0{,}01$. Tyle co $1$ grosz w złotówce.'
+  - id: zamalowane
+    name: Zamalowana część
+    text: 'Ile kratek zamalowano, tyle procent całości. Kliknij dowolną kratkę – suwak przesunie się sam.'
+  - id: czesci
+    name: Równe części
+    text: 'Grube linie dzielą całość na tyle równych części, ile ma mianownik skróconego ułamka: $50\%$ – na $2$, $25\%$ – na $4$, $10\%$ – na $10$.'
+  - id: zapis
+    name: Trzy zapisy
+    text: 'Ten sam obszar jako procent, ułamek zwykły i ułamek dziesiętny, np. $25\% = \frac{25}{100} = \frac{1}{4} = 0{,}25$.'
+```
 
 Procent nie jest żadnym nowym gatunkiem liczby. To po prostu inny, wygodny w codziennym życiu sposób zapisu ułamka o mianowniku $100$. Spójrz na tabelę – zobaczysz też dwa dodatkowe procenty ($20\%$ i $75\%$), które naturalnie wynikają z naszej podstawowej piątki!
 
