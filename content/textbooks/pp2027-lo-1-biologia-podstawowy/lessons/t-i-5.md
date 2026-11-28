@@ -23,6 +23,64 @@ Wyobraź sobie zjazd ze stromej góry. Jeśli ścieżka opada łagodnie przez dz
 
 Żeby populacja przystosowała się ewolucyjnie do wyższej temperatury, suszy albo nowego składu chemicznego wody, musi zadziałać **dobór naturalny**: w puli genowej muszą istnieć lub pojawić się przez losowe mutacje korzystne warianty genów, a następnie osobniki z tymi cechami muszą przeżyć i przekazać je potomstwu w kolejnych pokoleniach.
 
+Zanim przeczytasz liczby, zobacz ten wyścig na wykresie.
+
+```scene
+model: biologia/tempo-zmian-klimatu
+title: Wyścig klimatu z pokoleniami
+caption: 'Model upraszcza: ocieplenie o 2 °C rośnie równo, a populacja może przesunąć swoją tolerancję na ciepło tylko raz na pokolenie i najwyżej o 0,04 °C (umownie: ok. 50 pokoleń na całe 2 °C). Czasy pokoleń są z lekcji (dla dębu przyjęto 40 lat). Migracji model nie liczy.'
+height: 460
+start: steps
+params: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+controls:
+  - id: gatunek
+    label: Gatunek
+    type: choice
+    value: dab
+    options:
+      - { value: owad, label: owad (2 pokolenia w roku) }
+      - { value: bylina, label: bylina górska (12 lat) }
+      - { value: dab, label: dąb (ok. 40 lat) }
+  - { id: tempo, label: Tempo ocieplenia, type: slider, min: 0.1, max: 2, step: 0.1, value: 0.1, unit: " °C / 100 lat" }
+  - { id: postep, label: Upływ czasu, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Powolna zmiana klimatu
+    text: 'Żółta linia to klimat: ocieplenie o **2 °C** rozłożone na **2000 lat**. Mniej więcej w takim tempie (ok. 0,1 °C na stulecie) ocieplało się po ostatniej epoce lodowcowej.'
+    state: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+  - title: Dąb idzie krok w krok
+    text: 'Zielone schody to przystosowanie populacji dębów. Dobór naturalny działa z pokolenia na pokolenie, więc schodek pojawia się raz na ok. 40 lat. W 2000 lat to **50 pokoleń** – wystarczy, żeby nadążyć za klimatem.'
+    state: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+  - title: Te same 2 °C w 100 lat
+    text: 'Teraz to samo ocieplenie trwa **100 lat** – to tempo ok. 0,2 °C na dekadę, jak w ostatnich dekadach. Patrz, ile schodków zdąży zrobić dąb.'
+    state: { gatunek: dab, tempo: 2, postep: 0, odtwarzaj: true }
+  - title: Rozbieżność tempa
+    text: 'Dąb przeszedł tylko **2–3 pokolenia**. Klimat ocieplił się o 2 °C, a populacja przystosowała się o mniej niż 0,1 °C. Różowy odcinek to **rozbieżność** – groźna jest właśnie ona, a nie sama temperatura.'
+    state: { gatunek: dab, tempo: 2, postep: 100, odtwarzaj: false }
+  - title: Owad nadąża
+    text: 'Owad ma dwa pokolenia w roku. W tych samych 100 latach to **200 pokoleń** – jego schody zlewają się z linią klimatu. Krótkie pokolenie daje doborowi wiele okazji.'
+    state: { gatunek: owad, tempo: 2, postep: 100, odtwarzaj: false }
+  - title: Bylina górska
+    text: 'Bylina, która kwitnie po raz pierwszy po 12 latach, ma w 100 lat nieco ponad **8 pokoleń** i też zostaje w tyle. Ucieczka wyżej jej nie uratuje: na szczycie kończy się góra.'
+    state: { gatunek: bylina, tempo: 2, postep: 100, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak tempa. Przy jakim tempie dąb przestaje nadążać, a przy jakim bylina? Sprawdź też, czy owad zostaje w tyle przy jakimkolwiek ustawieniu.'
+    state: { gatunek: dab, tempo: 1, postep: 100, odtwarzaj: false }
+parts:
+  - id: klimat
+    name: Klimat
+    text: 'Ocieplenie o 2 °C. Suwak tempa zmienia tylko to, w ilu latach się dokona: od 2000 lat (0,1 °C na stulecie) do 100 lat (2 °C na stulecie).'
+  - id: populacja
+    name: Przystosowanie populacji
+    text: 'Do jakiej temperatury populacja jest już przystosowana. Zmienia się skokami, raz na pokolenie – bo dobór naturalny działa przez rozmnażanie osobników, które przeżyły.'
+  - id: rozbieznosc
+    name: Rozbieżność
+    text: 'Różnica między klimatem a przystosowaniem populacji. Im większa, tym więcej osobników żyje w warunkach, do których nie są przystosowane.'
+  - id: pokolenia
+    name: Licznik pokoleń
+    text: 'Ile pokoleń każdego z trzech gatunków zmieściło się w czasie zmiany. Ewolucja liczy czas w pokoleniach, nie w latach.'
+```
+
 Kluczowe jest to, że ewolucja liczy czas nie w latach, lecz w **pokoleniach**:
 
 - **Bakterie** potrafią dzielić się co 20–30 minut – w ciągu zaledwie roku przechodzą kilkanaście tysięcy pokoleń. Dlatego w poprzedniej lekcji widać było, że lekooporność powstaje wręcz na naszych oczach.

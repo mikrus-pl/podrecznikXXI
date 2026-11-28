@@ -60,6 +60,55 @@ text: '**Bioindykacja** to ocena stanu środowiska (czystości powietrza, wody, 
 
 ### Skala porostowa – żywy miernik czystości powietrza
 
+```scene
+model: biologia/porosty-i-miasto
+title: Porosty na korze a SO₂
+caption: 'Stężenie SO₂ na suwaku jest w umownej skali, bez jednostek. Skala porostowa uproszczona jak w tabeli poniżej; liczba plech na korze jest przykładowa.'
+height: 460
+start: steps
+params: { widok: porosty, so2: 5 }
+controls:
+  - { id: so2, label: Stężenie SO₂ w powietrzu, type: slider, min: 0, max: 100, step: 1, value: 5 }
+steps:
+  - title: Kora w czystym lesie
+    text: 'Kora drzewa z dala od dróg i kotłowni. Z gałązki zwisają puszyste **porosty krzaczkowate**, na pniu rosną też **listkowate** i płaskie **skorupiaste**. To strefa VII – powietrze bardzo czyste.'
+    state: { widok: porosty, so2: 5 }
+  - title: Krzaczkowate giną pierwsze
+    text: 'Trochę więcej SO₂ i krzaczkowate znikają. Mają najbardziej rozgałęzioną plechę, czyli największą powierzchnię, którą chłoną wodę deszczową razem z rozpuszczonym gazem.'
+    state: { widok: porosty, so2: 30 }
+  - title: Ubywa listkowatych
+    text: 'W strefie IV zostają już tylko nieliczne **listkowate** o odstających, płatowatych brzegach (pomarańczowy to złotorost ścienny). Ich plecha też ma sporą powierzchnię, więc przy wyższym SO₂ i one znikną.'
+    state: { widok: porosty, so2: 50 }
+  - title: Zostają skorupiaste
+    text: 'Strefy II–III: na korze trzymają się tylko **skorupiaste** – płaskie, ściśle przylegające do kory. Powietrze jest silnie lub średnio zanieczyszczone.'
+    state: { widok: porosty, so2: 65 }
+  - title: Pustynia porostowa
+    text: 'Przy bardzo wysokim SO₂ nie ma żadnych porostów, co najwyżej zielony nalot glonów. Tak wygląda kora przy ruchliwym skrzyżowaniu w centrum dużego miasta.'
+    state: { widok: porosty, so2: 95 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak powoli od lewej do prawej i obserwuj kolejność znikania plech. Zastanów się, dlaczego porost mówi o powietrzu z wielu miesięcy, a czujnik – z jednej chwili.'
+    state: { widok: porosty, so2: 40 }
+parts:
+  - id: kora
+    name: Kora drzewa liściastego
+    text: 'Podłoże, na którym rosną porosty nadrzewne. Wodę i rozpuszczone gazy porost bierze z deszczu i powietrza, nie z drzewa.'
+  - id: krzaczkowate
+    name: Porosty krzaczkowate
+    text: 'Delikatne, rozgałęzione, często zwisające (mąklik otrębiasty, brodaczki, włostki). Największa powierzchnia styku z powietrzem – giną pierwsze. Ich obecność oznacza bardzo czyste powietrze (strefy VI–VII).'
+  - id: listkowate
+    name: Porosty listkowate
+    text: 'Plecha z płatów o odstających brzegach (złotorost ścienny, pustułka pęcherzykowata, tarczownice). Wskazują strefy IV–V: powietrze umiarkowanie zanieczyszczone lub dość czyste.'
+  - id: skorupiaste
+    name: Porosty skorupiaste
+    text: 'Płaskie skorupki ściśle przylegające do kory (liszajec, misecznica). Najmniejsza powierzchnia styku z powietrzem – wytrzymują najdłużej (strefy II–III).'
+  - id: glony
+    name: Nalot glonów
+    text: 'Zielonkawy nalot na korze. Gdy nie ma przy nim żadnych porostów, to strefa I – pustynia porostowa.'
+  - id: skala
+    name: Skala porostowa
+    text: 'Strefy od VII (bardzo czyste powietrze) do I (pustynia porostowa). W czystszym powietrzu rosną też formy odporniejsze – o strefie decyduje najbardziej wrażliwa forma, która jeszcze jest.'
+```
+
 **Porosty** (symbiotyczne organizmy złożone z grzyba i glonu lub sinicy) są mistrzami bioindykacji zanieczyszczeń powietrza, zwłaszcza **dwutlenku siarki ($\text{SO}_2$)**. Nie mają korzeni ani ochronnej warstwy wosku – chłoną wodę deszczową i rozpuszczone w niej gazy całą powierzchnią plechy. Im bardziej rozgałęziona i puszysta plecha porostu, tym większą powierzchnią styka się z powietrzem i tym szybciej ginie w zanieczyszczonym środowisku. Na tej zasadzie opiera się **skala porostowa** (uproszczona do czterech głównych etapów):
 
 | stan powietrza i stężenie SO₂ | jakie porosty spotkasz na korze drzew liściastych | strefa skali porostowej |
@@ -84,6 +133,52 @@ Metodę wskaźnikową stosuje się równie skutecznie w badaniu rzek i gleb:
 ## Zrównoważony rozwój w praktyce – od Twojej szkoły po miasto
 
 **Zrównoważony rozwój** polega na zaspokajaniu dzisiejszych potrzeb ludzi w taki sposób, aby nie niszczyć zasobów przyrodniczych i nie odbierać przyszłym pokoleniom bezpiecznego klimatu oraz zdrowego środowiska. Nie wymaga czekania wyłącznie na wielkie szczyty międzynarodowe – bardzo dużo dzieje się w **skali lokalnej**, na podwórku szkoły, na osiedlu i w gminie!
+
+```scene
+model: biologia/porosty-i-miasto
+title: Gorące podwórko do przeprojektowania
+caption: 'Kliknij kafelek, żeby go zamienić: kostka → ogród deszczowy → drzewo, trawnik → łąka kwietna → drzewo. Paski porównują ustawienia umownie – pokazują kierunek zmian opisany w lekcji, a nie pomiar.'
+height: 480
+start: steps
+params: { widok: podworko, kafle: kkkkkkkkkkkkkkkktttt, termo: false }
+controls:
+  - { id: termo, label: Mapa nagrzewania w upał, type: toggle, value: false }
+steps:
+  - title: Podwórko na start
+    text: 'Szkolne podwórko: **80%** zajmuje ciemna kostka, resztę krótko koszony trawnik bez drzew. Po letniej burzy przy wejściu stoją kałuże – woda nie ma gdzie wsiąknąć.'
+    state: { widok: podworko, kafle: kkkkkkkkkkkkkkkktttt, termo: false }
+  - title: Upalny dzień
+    text: 'Ta sama kostka w upał nagrzewa się do ponad **45 °C**. Wiele takich powierzchni obok siebie to **miejska wyspa ciepła**.'
+    state: { widok: podworko, kafle: kkkkkkkkkkkkkkkktttt, termo: true }
+  - title: Łąka zamiast trawnika
+    text: 'Krótki trawnik zamieniamy na **łąkę kwietną**. Rośliny łąkowe mają głębsze korzenie, lepiej trzymają wodę, grunt mniej się nagrzewa, a zapylacze dostają pokarm.'
+    state: { widok: podworko, kafle: kkkkkkkkkkkkkkkkllll, termo: true }
+  - title: Ogrody deszczowe przy wejściu
+    text: 'Przy wejściu zdejmujemy część kostki i robimy **ogrody deszczowe** – płytkie niecki z roślinami, do których spływa woda z rynien i z placu. Kałuże znikają, bo woda wsiąka na miejscu.'
+    state: { widok: podworko, kafle: kokokkkkkkkkkkkkllll, termo: false }
+  - title: Drzewa dają cień
+    text: 'Kilka rodzimych **drzew liściastych** daje cień i pochłania część CO₂. Porównaj mapę nagrzewania i udział szczelnej nawierzchni z początkiem.'
+    state: { widok: podworko, kafle: kokokkpkpkkkkkkkdldl, termo: true }
+  - title: Twoja kolej
+    text: 'Zaprojektuj własne podwórko: klikaj kafelki i obserwuj trzy paski. Które działanie najbardziej pomaga zapylaczom, a które – wodzie po burzy?'
+    state: { widok: podworko, kafle: kkkkkkkkkkkkkkkktttt, termo: false }
+parts:
+  - id: podworko
+    name: Podwórko z kafelków
+    text: 'Każdy kafelek to kawałek podwórka. Kliknięcie go zamienia – szczelną kostkę na ogród deszczowy albo drzewo, trawnik na łąkę kwietną albo drzewo.'
+  - id: kaluze
+    name: Kałuże przy wejściu
+    text: 'Z kostki i z dachu woda spływa, a nie wsiąka. Po nawalnym deszczu zbiera się w kałużach i obciąża kanalizację.'
+  - id: cieplo
+    name: Nagrzewanie w upał
+    text: 'Ciemna kostka nagrzewa się najmocniej. Roślinność, parująca woda i cień drzew obniżają temperaturę – to sposób na miejską wyspę ciepła.'
+  - id: woda
+    name: Wsiąkanie wody
+    text: 'Mała retencja: woda zostaje tam, gdzie spadła. Najwięcej przyjmuje ogród deszczowy, do którego spływa też woda z rynien i z placu.'
+  - id: zapylacze
+    name: Pokarm dla zapylaczy
+    text: 'Krótko koszony trawnik prawie nic nie daje owadom. Łąka kwietna to dla nich stołówka i schronienie, drzewa i ogrody deszczowe też pomagają.'
+```
 
 ```steps
 title: 'Cztery konkretne działania lokalne i ich podwójna korzyść'
