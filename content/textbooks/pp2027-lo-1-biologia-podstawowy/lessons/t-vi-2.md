@@ -29,6 +29,59 @@ W pierwszych tygodniach wykształcają się kluczowe struktury chroniące i odż
 - **Łożysko** – przejściowy narząd łączący organizm matki i płodu za pośrednictwem pępowiny. Dostarcza płodowi tlen, glukozę, aminokwasy i przeciwciała IgG, odprowadza dwutlenek węgla ($\text{CO}_2$) i zbędne produkty przemiany materii oraz przejmuje później produkcję progesteronu i estrogenów.
 - **Owodnia** – worek wypełniony płynem owodniowym, który amortyzuje wstrząsy, utrzymuje stałą temperaturę i daje płodowi przestrzeń do swobodnych ruchów niezbędnych do rozwoju mięśni i kości.
 
+Zobacz na schemacie, co dzieje się w łożysku między krwią matki a krwią płodu.
+
+```scene
+model: biologia/ciaza-i-lozysko
+title: Bariera łożyskowa
+caption: 'Schemat bez zachowania skali: naczynie matki u góry, naczynie płodu u dołu. Kropki i znaczki to cząsteczki (lub bakterie), nie ich prawdziwe rozmiary. Przełączniki pod schematem włączają kolejne substancje.'
+height: 480
+start: steps
+params: { widok: lozysko, tlen: false, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+steps:
+  - title: Dwie osobne krwi
+    text: 'Górne naczynie to **krew matki**, dolne – **krew płodu**, która pępowiną płynie do płodu. Krwinki płyną każde swoim naczyniem – przez cienką **barierę łożyskową** nie przechodzą, więc krew się **nie miesza**.'
+    state: { widok: lozysko, tlen: false, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Tlen w jedną stronę, CO₂ w drugą
+    text: '**Tlen** przenika z krwi matki do krwi płodu, a **dwutlenek węgla** płodu – w odwrotną stronę. Płód nie oddycha płucami: tlen dostaje przez łożysko.'
+    state: { widok: lozysko, tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Glukoza i aminokwasy
+    text: 'Tą samą drogą płód dostaje **glukozę** (i aminokwasy) – materiał do budowy ciała i źródło energii.'
+    state: { widok: lozysko, tlen: false, glukoza: true, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Przeciwciała IgG
+    text: 'Przez barierę przechodzą też **przeciwciała IgG** matki. Chronią noworodka przez pierwsze miesiące życia.'
+    state: { widok: lozysko, tlen: false, glukoza: false, igg: true, etanol: false, nikotyna: false, bakterie: false }
+  - title: Bakterie zostają po stronie matki
+    text: 'Bariera zatrzymuje **większość bakterii** – zielone pałeczki nie przechodzą do krwi płodu.'
+    state: { widok: lozysko, tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: true }
+  - title: Etanol przenika bez przeszkód
+    text: 'Małe cząsteczki **etanolu** (alkoholu) przechodzą przez barierę łatwo i szybko. Bariera nie chroni przed nimi płodu.'
+    state: { widok: lozysko, tlen: true, glukoza: false, igg: false, etanol: true, nikotyna: false, bakterie: false }
+  - title: Nikotyna – podwójny kłopot
+    text: '**Nikotyna** także przenika do krwi płodu, a dym tytoniowy **zwęża naczynia** łożyska. W węższym naczyniu płynie mniej krwi, więc płód dostaje mniej tlenu.'
+    state: { widok: lozysko, tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: true, bakterie: false }
+parts:
+  - id: krew-matki
+    name: Krew matki
+    text: Doprowadza do łożyska tlen i składniki odżywcze. Krwinki matki zostają w jej naczyniach.
+  - id: bariera
+    name: Bariera łożyskowa
+    text: 'Cienka warstwa komórek między krwią matki a krwią płodu. Przez nią zachodzi wymiana (dyfuzja i transport czynny), ale krew się nie miesza.'
+  - id: krew-plodu
+    name: Krew płodu
+    text: Płynie naczyniami pępowiny do płodu i z powrotem. Płód może mieć inną grupę krwi niż matka.
+  - id: substancje
+    name: Co przechodzi przez barierę
+    text: 'Lista włączonych substancji. Przechodzą tlen, CO₂, glukoza, przeciwciała IgG – ale także etanol, nikotyna, część leków i niektóre wirusy. Większość bakterii zostaje zatrzymana.'
+controls:
+  - { id: tlen, label: 'Tlen i CO₂', type: toggle, value: false }
+  - { id: glukoza, label: Glukoza, type: toggle, value: false }
+  - { id: igg, label: Przeciwciała IgG, type: toggle, value: false }
+  - { id: bakterie, label: Bakterie, type: toggle, value: false }
+  - { id: etanol, label: Etanol, type: toggle, value: false }
+  - { id: nikotyna, label: Nikotyna, type: toggle, value: false }
+```
+
 ```callout
 kind: definicja
 title: 'Bariera łożyskowa: krew matki i krew płodu NIE mieszają się'
@@ -44,6 +97,60 @@ text: 'Etanol błyskawicznie przenika przez łożysko do krwiobiegu płodu, któ
 ## Trzy trymestry: rozwój płodu i zmiany w organizmie kobiety
 
 Prawidłowa ciąża trwa średnio około **40 tygodni** (licząc od pierwszego dnia ostatniej miesiączki, czyli ok. 38 tygodni od zapłodnienia) i dzieli się na trzy etapy – **trymestry**.
+
+Przesuń tydzień ciąży i zobacz, co dzieje się w danym trymestrze.
+
+```scene
+model: biologia/ciaza-i-lozysko
+title: 40 tygodni ciąży
+caption: 'Rysunek macicy i płodu jest schematyczny – nie zachowuje skali. Tygodnie liczymy od 1. dnia ostatniej miesiączki. Terminy USG są orientacyjne.'
+height: 480
+start: steps
+params: { widok: os, tydzien: 1 }
+steps:
+  - title: Liczymy od ostatniej miesiączki
+    text: 'Ciąża trwa średnio ok. **40 tygodni**, licząc od 1. dnia ostatniej miesiączki. Do zapłodnienia dochodzi więc dopiero ok. 2. tygodnia – stąd ok. 38 tygodni od zapłodnienia.'
+    state: { widok: os, tydzien: 2 }
+  - title: Implantacja i hCG
+    text: 'Zarodek zagnieżdża się w endometrium ok. 6.–7. dnia po zapłodnieniu. Komórki przyszłego łożyska zaczynają wydzielać **hCG** – to ten hormon wykrywa test ciążowy.'
+    state: { widok: os, tydzien: 3 }
+  - title: Organogeneza
+    text: 'W okresie zarodkowym zawiązują się wszystkie kluczowe narządy: układ nerwowy, bijące serce, kończyny. To czas **największej wrażliwości na teratogeny** – alkohol, niektóre leki, infekcje.'
+    state: { widok: os, tydzien: 7 }
+  - title: Koniec I trymestru
+    text: 'Zarodek staje się **płodem**. W tym czasie wykonuje się USG I trymestru i przesiewowe badania krwi matki (np. test podwójny albo NIPT) – to badania **nieinwazyjne**.'
+    state: { widok: os, tydzien: 12 }
+  - title: II trymestr – ruchy płodu
+    text: 'Płód szybko rośnie, odbiera dźwięki i połyka płyn owodniowy. Ok. 18.–22. tygodnia kobieta zaczyna czuć jego ruchy. USG II trymestru pozwala dokładnie obejrzeć budowę narządów.'
+    state: { widok: os, tydzien: 20 }
+  - title: III trymestr – płuca dojrzewają
+    text: 'Płód szybko przybiera na masie i odkłada tkankę tłuszczową, a w płucach powstaje **surfaktant**. Powiększona macica uciska przeponę i pęcherz.'
+    state: { widok: os, tydzien: 32 }
+  - title: Gotowość do porodu
+    text: Płód najczęściej układa się główką w dół. Poród następuje średnio ok. 40. tygodnia.
+    state: { widok: os, tydzien: 40 }
+parts:
+  - id: macica
+    name: Macica, owodnia i łożysko
+    text: 'Schemat: macica (rośnie z tygodniami), owodnia z płynem (niebieska), łożysko na ścianie macicy (czerwone) i pępowina (żółta).'
+  - id: opis
+    name: Co dzieje się w tym tygodniu
+    text: Opis zarodka lub płodu, zmian w organizmie kobiety i badań – na podstawie tabeli i opisu badań w lekcji.
+  - id: trymestry
+    name: Trzy trymestry
+    text: 'I trymestr – tygodnie 1–13, II – 14–27, III – 28–40.'
+  - id: okresy
+    name: Okres zarodkowy i płodowy
+    text: Do ok. 8. tygodnia od zapłodnienia (ok. 10. tygodnia ciąży) mówimy o zarodku, potem o płodzie.
+  - id: teratogeny
+    name: Wrażliwość na teratogeny
+    text: 'Najwyższa w I trymestrze, gdy powstają narządy. Alkohol szkodzi jednak na każdym etapie ciąży – nie ma bezpiecznej dawki.'
+  - id: badania
+    name: Badania USG
+    text: Nieinwazyjne i bezpieczne. Pozwalają ocenić wzrastanie płodu, budowę jego narządów i położenie łożyska.
+controls:
+  - { id: tydzien, label: Tydzień ciąży, type: slider, min: 1, max: 40, step: 1, value: 1 }
+```
 
 | trymestr | główne etapy rozwoju zarodka i płodu | główne zmiany fizjologiczne u kobiety |
 |---|---|---|

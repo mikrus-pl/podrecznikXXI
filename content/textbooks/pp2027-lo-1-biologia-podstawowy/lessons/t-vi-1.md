@@ -45,6 +45,72 @@ pairs:
 
 ## Cztery fazy cyklu: co dzieje się jednocześnie w jajniku i w macicy?
 
+Zanim przeczytasz tabelę, przesuń dzień cyklu i zobacz, jak wszystkie cztery pasma zmieniają się naraz.
+
+```scene
+model: biologia/cykl-menstruacyjny
+title: Cykl dzień po dniu – przysadka, jajnik i macica
+caption: 'Krzywe są schematyczne (bez jednostek) – pokazują kolejność i kierunek zmian, a nie dokładne stężenia. Model zakłada fazę lutealną o stałej długości 14 dni; w rzeczywistości trwa ona zwykle 12–14 dni.'
+height: 480
+start: steps
+params: { dzien: 1, dlugosc: 28, sprzezenie: false, odtwarzaj: false }
+steps:
+  - title: Dzień 1 to pierwszy dzień krwawienia
+    text: 'Oś to dni cyklu 28-dniowego. W macicy gruba **warstwa czynnościowa endometrium** złuszcza się i zostaje wydalona z krwią – to **menstruacja** (czerwone dni 1–5).'
+    state: { dzien: 1, dlugosc: 28, sprzezenie: false, odtwarzaj: false }
+  - title: FSH budzi pęcherzyki
+    text: 'Estrogenów i progesteronu jest mało, więc przysadka nie jest hamowana i wydziela więcej **FSH**. W jajniku rośnie grupa **pęcherzyków** (zielone kółka).'
+    state: { dzien: 3, dlugosc: 28, sprzezenie: false }
+  - title: Estrogeny odbudowują endometrium
+    text: 'Jeden pęcherzyk staje się **dominujący** i wydziela coraz więcej **estrogenów**. Pod ich wpływem błona śluzowa macicy odbudowuje się i grubieje. Jednocześnie estrogeny hamują przysadkę – FSH spada (**ujemne sprzężenie zwrotne**, różowa przerywana linia).'
+    state: { dzien: 10, dlugosc: 28, sprzezenie: true }
+  - title: Szczyt estrogenów i wyrzut LH
+    text: 'Przez kilkadziesiąt godzin estrogenów jest bardzo dużo. Przysadka reaguje wtedy odwrotnie – uwalnia falę **LH** (i mniejszą FSH). To **dodatnie sprzężenie zwrotne** (zielona ciągła linia).'
+    state: { dzien: 13, dlugosc: 28, sprzezenie: true }
+  - title: Owulacja
+    text: 'Wyrzut LH powoduje pęknięcie dojrzałego pęcherzyka: komórka jajowa wychodzi do jajowodu. W cyklu 28-dniowym dzieje się to ok. **14. dnia**.'
+    state: { dzien: 14, dlugosc: 28, sprzezenie: true }
+  - title: Ciałko żółte i progesteron
+    text: 'Pęknięty pęcherzyk zmienia się w **ciałko żółte**, które wydziela **progesteron**. Endometrium jest pulchne i ukrwione – gotowe na zarodek. Progesteron i estrogeny hamują przysadkę, więc FSH i LH są niskie.'
+    state: { dzien: 21, dlugosc: 28, sprzezenie: true }
+  - title: Bez zapłodnienia – spadek i nowa miesiączka
+    text: 'Po kilkunastu dniach ciałko żółte zanika. Progesteron i estrogeny gwałtownie spadają, przysadka przestaje być hamowana (FSH znów rośnie), a endometrium złuszcza się – zaczyna się kolejny cykl.'
+    state: { dzien: 28, dlugosc: 28, sprzezenie: true }
+  - title: Dłuższy cykl – owulacja później
+    text: 'Ten sam przebieg w cyklu **35-dniowym**. Faza po owulacji nadal trwa 14 dni, a wydłużyła się faza **przed** owulacją – owulacja wypada dopiero ok. 21. dnia.'
+    state: { dzien: 21, dlugosc: 35, sprzezenie: false }
+  - title: Twoja kolej
+    text: 'Ustaw długość cyklu na **21 dni**, a potem na **30 dni**. Który dzień pokazuje model jako dzień owulacji? Która część cyklu zmienia długość?'
+    state: { dzien: 1, dlugosc: 24, sprzezenie: false }
+parts:
+  - id: fazy
+    name: Fazy cyklu
+    text: 'Menstruacja, faza folikularna, owulacja i faza lutealna. Nawiasy nad paskiem pokazują, ile dni trwa część **przed** owulacją, a ile **po** niej.'
+  - id: owulacja
+    name: Dzień owulacji
+    text: 'Biała kropka i przerywana linia. Owulacja wypada mniej więcej **14 dni przed** kolejną miesiączką, więc w dłuższym cyklu – później niż 14. dnia.'
+  - id: fsh-lh
+    name: FSH i LH (przysadka)
+    text: '**FSH** pobudza wzrost pęcherzyków. **LH** ma jeden ostry szczyt tuż przed owulacją – to on wywołuje pęknięcie pęcherzyka i powstanie ciałka żółtego.'
+  - id: sprzezenie
+    name: Sprzężenie zwrotne
+    text: 'Różowa przerywana linia: hormony jajnika **hamują** przysadkę (ujemne sprzężenie zwrotne). Zielony odcinek tuż przed owulacją: bardzo dużo estrogenów **pobudza** wyrzut LH (dodatnie). Ten sam mechanizm hamowania poznajesz w lekcji o osi podwzgórze–przysadka.'
+  - id: estrogeny-progesteron
+    name: Estrogeny i progesteron (jajnik)
+    text: '**Estrogeny** wydziela rosnący pęcherzyk – ich szczyt poprzedza owulację. **Progesteron** wydziela ciałko żółte po owulacji; jego spadek pod koniec cyklu uruchamia menstruację.'
+  - id: jajnik
+    name: Pęcherzyk i ciałko żółte
+    text: 'Zielone kółka to pęcherzyki (wydzielają estrogeny), żółte – ciałko żółte (wydziela progesteron). Bez zapłodnienia ciałko żółte zanika po kilkunastu dniach.'
+  - id: endometrium
+    name: Błona śluzowa macicy (endometrium)
+    text: 'Wysokość pola to grubość błony śluzowej. Ciemny pasek u dołu to warstwa podstawna – z niej po każdej menstruacji odbudowuje się warstwa czynnościowa.'
+controls:
+  - { id: dzien, label: Dzień cyklu, type: slider, min: 1, max: 35, step: 1, value: 1 }
+  - { id: dlugosc, label: Długość cyklu, type: slider, min: 21, max: 35, step: 1, value: 28, unit: dni }
+  - { id: sprzezenie, label: Pokaż sprzężenie zwrotne, type: toggle, value: false }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 Najłatwiej zrozumieć cykl, śledząc równolegle to, co dzieje się w **jajniku** (dojrzewanie pęcherzyka i komórki jajowej) oraz w **macicy** (przebudowa jej wewnętrznej wyściółki – **endometrium**). Orientacyjne dni poniżej podano dla modelowego cyklu 28-dniowego:
 
 | faza cyklu | orientacyjne dni (model 28-dniowy) | główne hormony | zmiany w jajniku | zmiany w endometrium (macicy) |

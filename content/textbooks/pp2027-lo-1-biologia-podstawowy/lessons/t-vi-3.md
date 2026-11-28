@@ -23,6 +23,72 @@ Oceniając skuteczność dowolnej metody zapobiegania ciąży, medycyna zawsze p
 
 W codziennym życiu to właśnie **skuteczność w użyciu typowym** pokazuje realny poziom ochrony. Im mniej metoda wymaga codziennego pamiętania i precyzyjnych czynności przed samym zbliżeniem, tym mniejsza różnica między użyciem idealnym a typowym.
 
+Zanim przeczytasz tabelę, zobacz te liczby na 100 parach.
+
+```scene
+model: biologia/skutecznosc-metod
+title: Skuteczność metod na 100 parach
+caption: 'Liczby z tabeli w tej lekcji (w przybliżeniu). Przerywany obrys = górna granica przedziału albo „mniej niż 1”. Antykoncepcji awaryjnej nie ma w zestawieniu – to nie metoda stosowana przez cały rok i lekcja nie podaje dla niej takiej liczby. Wiersze zestawienia można klikać.'
+height: 480
+start: steps
+params: { metoda: prezerwatywa, uzycie: idealne }
+steps:
+  - title: Sto par, jeden rok
+    text: 'Każde kółko to **jedna para**, która przez rok stosuje prezerwatywę bezbłędnie (**użycie idealne**). Żółte kółka to pary, u których mimo to doszło do ciąży: ok. **2 na 100**.'
+    state: { metoda: prezerwatywa, uzycie: idealne }
+  - title: Ta sama metoda w prawdziwym życiu
+    text: 'W **użyciu typowym** – ze złym rozmiarem, uszkodzeniem czy zbyt późnym założeniem – ciąż jest ok. **13 na 100**. Właśnie ta liczba pokazuje realną ochronę.'
+    state: { metoda: prezerwatywa, uzycie: typowe }
+  - title: Tabletki – pamięć ma znaczenie
+    text: 'Przy bezbłędnym przyjmowaniu: mniej niż 1 ciąża na 100 par. W użyciu typowym (pominięta lub spóźniona tabletka) – ok. **7–9 na 100**.'
+    state: { metoda: tabletki, uzycie: typowe }
+  - title: Implant i wkładka
+    text: 'Te metody nie wymagają codziennego pamiętania, więc użycie typowe prawie nie różni się od idealnego: **mniej niż 1 na 100**.'
+    state: { metoda: implant, uzycie: typowe }
+  - title: Obserwacja cyklu
+    text: 'Metoda objawowo-termiczna w użyciu typowym: ok. **12–24 na 100**. Zakłócają ją stres, infekcja, brak snu i nieregularne cykle.'
+    state: { metoda: objawowo, uzycie: typowe }
+  - title: Stosunek przerywany to nie metoda
+    text: 'W użyciu typowym ok. **20 na 100** par – co piąta – w ciągu roku spodziewa się dziecka.'
+    state: { metoda: przerywany, uzycie: typowe }
+  - title: Ciąża to nie wszystko
+    text: 'Spójrz na kolumnę **STI** w zestawieniu: tylko **prezerwatywa** chroni też przed większością zakażeń przenoszonych drogą płciową. Pozostałe metody – nie.'
+    state: { metoda: prezerwatywa, uzycie: typowe }
+    focus: tabela
+parts:
+  - id: pole
+    name: Pole 100 par
+    text: 'Jedno kółko = jedna para stosująca metodę przez rok. Żółte – doszło do ciąży; przerywany obrys – górna granica przedziału podanego w lekcji.'
+  - id: wynik
+    name: Wynik dla wybranej metody
+    text: 'Liczba ciąż na 100 par w ciągu roku i skuteczność w procentach (100 minus ta liczba).'
+  - id: sti
+    name: Ochrona przed STI
+    text: Czy metoda chroni także przed zakażeniami przenoszonymi drogą płciową. Chroni tylko prezerwatywa (przed większością z nich, w tym HIV).
+  - id: tabela
+    name: Zestawienie metod
+    text: 'Wszystkie metody z tabeli lekcji: pasek to ciąże na 100 par w roku (skala do 25). Kliknij wiersz, żeby zobaczyć metodę na polu 100 par.'
+controls:
+  - id: metoda
+    label: Metoda
+    type: choice
+    value: prezerwatywa
+    options:
+      - { value: prezerwatywa, label: prezerwatywa }
+      - { value: tabletki, label: 'tabletki, plastry, krążki' }
+      - { value: implant, label: implant }
+      - { value: wkladka, label: wkładka }
+      - { value: objawowo, label: objawowo-termiczna }
+      - { value: przerywany, label: stosunek przerywany }
+  - id: uzycie
+    label: Użycie
+    type: choice
+    value: idealne
+    options:
+      - { value: idealne, label: idealne }
+      - { value: typowe, label: typowe }
+```
+
 | grupa metod | przykłady i mechanizm działania | przybliżona skuteczność (idealne / typowe użycie, 1 rok) | ochrona przed STI | kluczowe uwagi, działania niepożądane i przeciwwskazania |
 |---|---|---|---|---|
 | **metody barierowe** | prezerwatywa zewnętrzna (męska) i wewnętrzna (żeńska); fizyczna bariera zatrzymująca plemniki i wydzieliny | ok. $98\%$ / ok. $87\%$ (błędy wynikają głównie ze złego rozmiaru, uszkodzenia paznokciem lub założenia zbyt późno) | **TAK** – jedyna metoda chroniąca przed większością STI (w tym HIV) | bez wpływu na gospodarkę hormonalną; przy alergii na lateks dostępne są wersje bezlateksowe; należy używać wyłącznie lubrykantów na bazie wody lub silikonu (tłuszcze niszczą lateks) |
