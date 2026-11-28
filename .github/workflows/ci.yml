@@ -22,3 +22,5 @@ jobs:
       - name: Walidacja treści
         run: npm run content:validate
       - run: npm run build
+      - name: Sceny SVG i strona startowa bez three.js
+        run: npm run check:bundle
