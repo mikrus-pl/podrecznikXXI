@@ -2,6 +2,19 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.2.0] – 2026-11-28
+
+### Dodano
+- **Sceny interaktywne w 47 z 56 lekcji**, według `docs/ANIMACJE-MATEMATYKA-4-5.md`. Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty.
+  - *Podzielność:* `prostokaty-dzielnikow`, `sito-eratostenesa`, `skrzynie-99` (cechy podzielności), `drzewko-czynnikow`, `nwd-nww`; w powtórce scena `kolejnosc-dzialan`.
+  - *Ułamki zwykłe:* `wspolny-mianownik`, `siatka-mnozenia-ulamkow`, `nalewanie-kubkow` (dzielenie przez ułamek).
+  - *Ułamki dziesiętne:* `lupa-tysiecznych`, `pas-rzedow` (· i : 10, 100, 1000; słupek; dzielenie), `siatka-dziesietnych`, `petla-reszt` (ułamki okresowe).
+  - *Kąty, trójkąty i czworokąty:* `katomierz`, `trzy-patyki`, `rogi-trojkata`, `skladanie-kartki` (3D, osie symetrii).
+  - *Pola wielokątów:* `laboratorium-pol` (cięcie i podwajanie), `figury-zlozone`, `drabinka-jednostek-pola`.
+  - *Liczby całkowite i układ współrzędnych:* `termometr-i-os`, `balon-i-worki`, `uklad-wspolrzednych`.
+  - *Procenty, równania, prędkość:* `setka-procentow`, `klocki-rabatu`, `waga-rownan`, `tor-predkosci`.
+  - *Bryły i średnia (3D):* `pudelko-powierzchnia`, `kostki-objetosci`, `graniastoslup-czy-ostroslup`, `bryly-obrotowe`, `wyrownywanie-wiez`.
+
 ## [0.1.0] – 2026-11-28
 
 ### Dodano

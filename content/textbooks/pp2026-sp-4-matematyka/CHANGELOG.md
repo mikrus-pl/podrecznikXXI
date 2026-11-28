@@ -6,6 +6,25 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-11-28
+
+### Dodano
+- **Sceny interaktywne w 58 kolejnych lekcjach** (razem 68 ze 106 lekcji ma scenę), według `docs/ANIMACJE-MATEMATYKA-4-5.md`. Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty.
+  - *Dodawanie i odejmowanie, dzielenie pisemne:* `slupek-z-klockami` (klocki dziesiątkowe zsynchronizowane ze słupkiem: wymiana 10 → 1, rozmienianie, sztafeta przez zera), `dzielenie-banknoty` (podział banknotów obok zapisu pisemnego).
+  - *Mnożenie i dzielenie:* `prostokat-mnozenia` (obrót, cięcie, pokoje 23 · 14 ze słupkiem), `podzial-i-mieszczenie`, `kwadrat-i-szescian`, `kolo-tygodnia`, istniejąca scena `kolejnosc-dzialan` z siedmioma nowymi wyrażeniami.
+  - *Czas:* `zegar-skoki` (skoki po osi czasu, zapis 24-godzinny, rozkład jazdy), `kalendarz-piesci`.
+  - *Figury na płaszczyźnie:* `kat-obrot`, `ekierka-i-linijka`, `punkty-i-odcinki`, `kolo-i-okrag`, `wielokaty`.
+  - *Ułamki zwykłe:* `paski-ulamkow` (porównywanie, ułamki równe, dodawanie, ułamek wielkości), `rozmienianie-calosci` (liczby mieszane, odejmowanie z rozmienianiem).
+  - *Długość, masa, ułamki dziesiętne:* `setka-dziesietna`, `lupa-na-osi`, `szyna-przecinka`, `tablica-jednostek`, `skala-planu`.
+  - *Pole i obwód:* `kratki-pola`, `plot-i-trawnik`, `metr-kwadratowy`, `pokoj-l`.
+  - *Bryły (3D):* `skladana-siatka` (11 siatek sześcianu i 3 pułapki, siatka prostopadłościanu), `prostopadloscian-elementy`, `budowla-z-szescianow` (plan z góry, rentgen), `rodziny-bryl`.
+  - *Dane:* `uczciwa-os` (oś od zera kontra ucięta, tabela ↔ diagram).
+
+### Poprawiono
+- „Budowle z sześcianów”: przy planie 3-2-1 / 2-1-1 z przodu widać 7 kostek z 10, a ukryte są 3 (było: 9 i 1).
+- „Diagramy”: przy osi od 30 słupek 35 jest cztery razy krótszy od słupka 50 (było: pięć razy).
+- „Pola figur z prostokątów”: zapowiedź „dwa sposoby” poprawiona na „trzy sposoby”, zgodnie z krokami lekcji.
+
 ## [0.3.0] – 2026-11-28
 
 ### Dodano
