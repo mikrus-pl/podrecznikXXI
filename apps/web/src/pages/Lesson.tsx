@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { gradeLabel, type Level, type SchoolId, type TextbookChapter } from "@podrecznik/shared";
 import { extractHeadings, LessonMarkdown } from "../components/LessonMarkdown";
@@ -151,7 +151,7 @@ export function LessonPage() {
   const lesson = useLesson(textbookId, lessonId);
   const { data: catalog } = useCatalog();
   const { isDone, toggle } = useProgress();
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [activeHeading, setActiveHeading] = useState<string | null>(null);
   const parts = textbookId ? parseTextbookId(textbookId) : null;
   const subject = catalog?.subjects.find((s) => s.id === parts?.subjectId);
@@ -175,7 +175,7 @@ export function LessonPage() {
     if (!data || !location.hash) return;
     const id = location.hash.slice(1);
     const raf = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
     });
     return () => window.cancelAnimationFrame(raf);
   }, [data, location.hash]);
@@ -187,10 +187,14 @@ export function LessonPage() {
   }, [navOpen]);
 
   useEffect(() => {
-    const onScroll = () => {
+    // Pasek postępu ustawiamy wprost w DOM, a stan Reacta zmieniamy tylko, gdy zmienia się bieżąca część lekcji —
+    // inaczej każde zdarzenie przewijania renderowałoby całą lekcję od nowa (Markdown, wzory, słownik).
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const h = document.documentElement;
       const max = h.scrollHeight - h.clientHeight;
-      setProgress(max > 0 ? h.scrollTop / max : 0);
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
       let current: string | null = headings[0]?.id ?? null;
       for (const item of headings) {
         const el = document.getElementById(item.id);
@@ -198,9 +202,15 @@ export function LessonPage() {
       }
       setActiveHeading(current);
     };
-    onScroll();
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, [data, headings]);
 
   const tocHref = parts
@@ -257,7 +267,7 @@ export function LessonPage() {
 
   return (
     <div className="lesson-page" style={{ "--el": subjectTint(color) } as CSSProperties}>
-      <div className="reading-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+      <div className="reading-progress" ref={progressRef} style={{ transform: "scaleX(0)" }} aria-hidden="true" />
 
       {/* telefon i tablet: pasek z położeniem w podręczniku, otwiera spis tematów */}
       <div className="lesson-bar">

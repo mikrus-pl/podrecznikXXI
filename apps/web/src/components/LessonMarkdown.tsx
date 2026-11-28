@@ -1,4 +1,4 @@
-import { isValidElement, useMemo, type ReactElement, type ReactNode } from "react";
+import { isValidElement, memo, useMemo, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { Link } from "react-router";
 import rehypeKatex from "rehype-katex";
@@ -145,7 +145,8 @@ function LessonProse({ markdown }: { markdown: string }) {
   );
 }
 
-export function LessonMarkdown({
+/** Treść lekcji. Zapamiętana (memo): strona lekcji renderuje się przy przewijaniu, a treść tylko przy zmianie lekcji. */
+export const LessonMarkdown = memo(function LessonMarkdown({
   markdown,
   subjectId,
   currentHref,
@@ -161,7 +162,7 @@ export function LessonMarkdown({
       <LessonProse markdown={markdown} />
     </GlossaryProvider>
   );
-}
+});
 
 /** Nagłówki h2 do bocznego spisu lekcji. */
 export function extractHeadings(markdown: string): { id: string; text: string }[] {

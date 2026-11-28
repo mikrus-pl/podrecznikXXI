@@ -291,7 +291,8 @@ export function SceneCanvas({
     <div ref={ref} className="scene-canvas">
       {mounted && (
         <Canvas
-          dpr={[1, 2]}
+          // na ekranach retina 1,5 zamiast 2: ok. 45% mniej pikseli do policzenia, różnica ledwo widoczna
+          dpr={[1, 1.5]}
           frameloop={visible ? "always" : "never"}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           camera={{ position: camera, fov, near: 0.05, far: 200 }}

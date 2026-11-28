@@ -74,7 +74,7 @@ function compileGlossary(entries: GlossaryEntry[], subjectId?: string): Compiled
 function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: ReactNode }) {
   const { currentHref, accentColor } = useContext(GlossaryContext);
   const [open, setOpen] = useState(false);
-  const [coords, setCoords] = useState<{ top: number; left: number; below: boolean } | null>(null);
+  const [coords, setCoords] = useState<{ top: number; left: number; below: boolean; maxH: number } | null>(null);
   const triggerRef = useRef<HTMLSpanElement>(null);
   const popoverRef = useRef<HTMLDivElement>(null);
   const openTimer = useRef<number | null>(null);
@@ -97,15 +97,26 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
     if (!el) return;
     const rect = el.getClientRects()[0] ?? el.getBoundingClientRect();
     const popW = Math.min(390, window.innerWidth - 24);
-    const popH = popoverRef.current?.offsetHeight ?? 240;
-    const spaceAbove = rect.top - 78; // uwzględnia górny pasek nawigacji
-    const below = spaceAbove < popH + 14;
-    const top = below
-      ? Math.min(window.innerHeight - popH - 12, rect.bottom + 10)
-      : Math.max(12, rect.top - popH - 10);
+    const popH = popoverRef.current?.scrollHeight ?? 240;
+    // górna krawędź wolnego miejsca: pod górnym paskiem i — na telefonie — pod przyklejonym paskiem lekcji
+    const bars = [".topbar", ".lesson-bar"]
+      .map((sel) => document.querySelector(sel)?.getBoundingClientRect())
+      .filter((r): r is DOMRect => Boolean(r && r.height > 0 && r.bottom > 0))
+      .map((r) => r.bottom);
+    const minTop = Math.max(12, ...bars) + 8;
+    // dolny pasek nawigacji na telefonie
+    const nav = document.querySelector(".mobile-nav")?.getBoundingClientRect();
+    const maxBottom = (nav && nav.height > 0 ? nav.top : window.innerHeight) - 8;
+    const spaceAbove = rect.top - 10 - minTop;
+    const spaceBelow = maxBottom - (rect.bottom + 10);
+    // nad słowem, jeśli się mieści; inaczej tam, gdzie więcej miejsca — nigdy na samym słowie
+    const below = spaceAbove < popH && spaceBelow > spaceAbove;
+    const maxH = Math.max(140, below ? spaceBelow : spaceAbove);
+    const h = Math.min(popH, maxH);
+    const top = below ? rect.bottom + 10 : Math.max(minTop, rect.top - 10 - h);
     const idealLeft = rect.left + rect.width / 2 - popW / 2;
     const left = Math.max(12, Math.min(window.innerWidth - popW - 12, idealLeft));
-    setCoords({ top, left, below });
+    setCoords({ top, left, below, maxH });
   }, []);
 
   const showNow = useCallback(() => {
@@ -210,6 +221,8 @@ function TermTooltip({ entry, children }: { entry: GlossaryEntry; children: Reac
                 top: coords ? `${coords.top}px` : "-9999px",
                 left: coords ? `${coords.left}px` : "-9999px",
                 visibility: coords ? "visible" : "hidden",
+                maxHeight: coords ? `${coords.maxH}px` : undefined,
+                overflowY: "auto",
                 "--el": accentColor,
               } as CSSProperties
             }

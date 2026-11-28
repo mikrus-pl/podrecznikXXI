@@ -115,7 +115,7 @@ export function PartMaterial({ color, glow, baseGlow = 0.06, opacity = 1, glass 
       depthWrite={!(glass || opacity < 1)}
       opacity={opacity}
       side={glass ? DoubleSide : FrontSide}
-      {...(glass ? { iridescence: 0.6, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 420] as [number, number] } : {})}
+      {...(glass ? { iridescence: 0.6, iridescenceIOR: 1.3, iridescenceThicknessMinimum: 120, iridescenceThicknessMaximum: 420 } : {})}
       {...rest}
     />
   );
