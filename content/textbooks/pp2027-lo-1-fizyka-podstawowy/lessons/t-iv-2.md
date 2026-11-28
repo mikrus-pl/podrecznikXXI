@@ -24,6 +24,52 @@ Ta prosta zagadka natychmiast odsłania najważniejsze rozróżnienie tej lekcji
 
 ## Skąd biorą się wzory P = U · I oraz E = P · t?
 
+Zacznij od obwodu z poprzedniej lekcji – tym razem scena liczy także moc żarówki.
+
+```scene
+model: fizyka/laboratorium-obwodow
+title: Od napięcia i prądu do mocy i energii
+caption: 'Jasność żarówki zależy od jej mocy. Stoper pod tabelą liczy energię przez 20 sekund od ostatniej zmiany. Model: przewody i źródło bez oporu, żarówka o stałym oporze; tempo kropek i skala jasności są umowne.'
+height: 440
+params: { uklad: jedna, moc: true }
+controls:
+  - { id: napiecie, label: Napięcie źródła U, type: slider, min: 3, max: 12, step: 0.5, value: 9, unit: V }
+  - { id: opor1, label: Opór żarówki R, type: slider, min: 4, max: 30, step: 0.5, value: 4.5, unit: Ω }
+  - { id: ruch, label: Ruch elektronów i stoper, type: toggle, value: true }
+steps:
+  - title: Znany obwód, nowe pytanie
+    text: 'Źródło $9\ \text{V}$ i żarówka o oporze $4{,}5\ \Omega$: płynie prąd $2\ \text{A}$. Każdy kulomb ładunku oddaje w żarówce $9\ \text{J}$ energii, a w każdej sekundzie przepływają przez nią $2$ kulomby. Ile energii żarówka dostaje w ciągu sekundy?'
+    state: { napiecie: 9, opor1: 4.5 }
+  - title: Wolt razy amper
+    text: '$9$ dżuli na kulomb razy $2$ kulomby na sekundę to $18$ dżuli na sekundę. To właśnie **moc**: $P = U \cdot I = 18\ \text{W}$. Znajdziesz ją w drugim wierszu nad schematem i w ostatniej kolumnie tabeli.'
+    state: { napiecie: 9, opor1: 4.5 }
+  - title: Energia rośnie z czasem
+    text: 'Pod tabelą biegnie stoper. Żarówka o mocy $18\ \text{W}$ zamienia w światło i ciepło $18\ \text{J}$ w każdej sekundzie, więc po $10\ \text{s}$ jest to $180\ \text{J}$, a po $20\ \text{s}$ już $360\ \text{J}$. Energia to moc razy czas: $E = P \cdot t$.'
+    state: { napiecie: 9, opor1: 4.5 }
+  - title: Połowa napięcia, ćwierć mocy
+    text: 'Napięcie spada o połowę. Prąd też spada o połowę, bo $I = \frac{U}{R}$. Moc maleje więc **czterokrotnie**: $4{,}5\ \text{V} \cdot 1\ \text{A} = 4{,}5\ \text{W}$. Żarówka wyraźnie przygasa, a stoper nalicza energię cztery razy wolniej.'
+    state: { napiecie: 4.5, opor1: 4.5 }
+  - title: Twoja kolej
+    text: 'Moc $9\ \text{W}$ da się uzyskać na kilka sposobów, na przykład przy $9\ \text{V}$ i $9\ \Omega$. Znajdź suwakami jeszcze dwa takie ustawienia. Co mają wspólnego iloczyny $U \cdot I$ we wszystkich trzech?'
+    state: { napiecie: 9, opor1: 9 }
+parts:
+  - id: bateria
+    name: Źródło napięcia
+    text: 'Napięcie $U$ mówi, ile dżuli energii dostaje każdy kulomb ładunku: $1\ \text{V} = 1\ \frac{\text{J}}{\text{C}}$.'
+  - id: ladunki
+    name: Elektrony
+    text: 'Tempo kropek jest proporcjonalne do natężenia prądu $I$, czyli do liczby kulombów przepływających w każdej sekundzie: $1\ \text{A} = 1\ \frac{\text{C}}{\text{s}}$.'
+  - id: zarowka-1
+    name: Żarówka
+    text: 'Zamienia energię elektryczną w światło i ciepło. Im większa moc $P = U \cdot I$, tym jaśniej świeci.'
+  - id: bilans
+    name: Rachunek mocy
+    text: 'Najpierw prąd z napięcia i oporu, potem moc: $P = U \cdot I$. Jednostką jest wat: $1\ \text{W} = 1\ \text{V} \cdot 1\ \text{A} = 1\ \frac{\text{J}}{\text{s}}$.'
+  - id: tabela
+    name: Tabela i stoper energii
+    text: 'W ostatniej kolumnie moc żarówki. Pod tabelą energia zamieniona od ostatniej zmiany ustawień: $E = P \cdot t$, w dżulach.'
+```
+
 Wzór na moc elektryczną wcale nie wymaga wkuwania na pamięć – wystarczy przypomnieć sobie fizyczny sens wolta i ampera z poprzedniej lekcji:
 
 - **Napięcie $U$** informuje, ile dżuli energii elektrycznej pole przekazuje każdemu kulombowi ładunku ($1\ \text{V} = 1\ \frac{\text{J}}{\text{C}}$).
@@ -73,6 +119,67 @@ text: 'W języku potocznym zdarza się słyszeć błędne określenie „kilowat
 Na obudowie każdego sprzętu elektrycznego (z tyłu telewizora, pod czajnikiem, na ładowarce) znajdziesz **tabliczkę znamionową**. Producent podaje na niej między innymi napięcie zasilania (w Polsce zwykle $230\ \text{V}$, $50\ \text{Hz}$) oraz **moc znamionową** w watach lub kilowatach.
 
 Warto zwrócić uwagę na ważny szczegół: **moc znamionowa to moc maksymalna podczas pełnej pracy elementu grzejnego lub silnika**. Urządzenia wyposażone w termostat – takie jak **lodówka**, żelazko czy piekarnik – włączają się okresowo. Lodówka o mocy znamionowej $150\ \text{W}$ nie pobiera $150\ \text{W}$ przez 24 godziny na dobę; jej sprężarka pracuje łącznie przez kilka godzin dziennie, a przez resztę czasu utrzymuje chłód dzięki izolacji termicznej.
+
+Sprawdź na kalkulatorze, jak z mocy i czasu pracy powstaje rachunek.
+
+```scene
+model: fizyka/rachunek-za-prad
+title: Od tabliczki znamionowej do rachunku
+caption: 'Kliknij urządzenie, a przyciskami − i + zmieniaj czas jego pracy w ciągu doby. Scena liczy energię dla 30 dni; jedna zielona kratka to 1 kWh. Cena 1 zł za kWh jest uproszczona, jak w tabeli poniżej.'
+height: 440
+params: { zestaw: zagadka, dni: 30 }
+controls:
+  - id: zestaw
+    label: Urządzenia
+    type: choice
+    value: zagadka
+    options:
+      - { value: zagadka, label: czajnik i router }
+      - { value: zarowki, label: żarówka i LED }
+      - { value: dom, label: cały dom }
+  - { id: cena, label: Cena 1 kWh, type: slider, min: 0.5, max: 2, step: 0.05, value: 1, unit: zł }
+steps:
+  - title: Moc z tabliczki, czas z życia
+    text: 'Czajnik ma na tabliczce znamionowej $2200\ \text{W}$, ale pracuje tylko $5$ minut dziennie. W miesiącu to $30 \cdot 5\ \text{min} = 2{,}5\ \text{h}$. Energia: $E = P \cdot t = 2{,}2\ \text{kW} \cdot 2{,}5\ \text{h} = 5{,}5\ \text{kWh}$. Każda zielona kratka to $1\ \text{kWh}$.'
+    state: { zestaw: zagadka, cena: 1, wybrane: czajnik }
+  - title: Słaby, ale wytrwały
+    text: 'Router pobiera tylko $10\ \text{W}$, za to bez przerwy: $30 \cdot 24\ \text{h} = 720\ \text{h}$. Wychodzi $0{,}01\ \text{kW} \cdot 720\ \text{h} = 7{,}2\ \text{kWh}$ – więcej niż czajnik! O rachunku decyduje iloczyn mocy i czasu, a nie sama moc.'
+    state: { zestaw: zagadka, cena: 1, wybrane: router }
+  - title: Kilowatogodziny i megadżule
+    text: 'Ta sama energia w dwóch jednostkach: $5{,}5\ \text{kWh} = 5{,}5 \cdot 3{,}6\ \text{MJ} = 19{,}8\ \text{MJ}$, czyli prawie $20$ milionów dżuli. Dlatego domowy licznik liczy w kilowatogodzinach.'
+    state: { zestaw: zagadka, cena: 1, wybrane: czajnik }
+  - title: Stara żarówka kontra LED
+    text: 'Obie dają tyle samo światła i świecą po $4$ godziny dziennie. Żarówka żarowa $60\ \text{W}$ zużywa $7{,}2\ \text{kWh}$, a LED $9\ \text{W}$ tylko $1{,}08\ \text{kWh}$, czyli o $85\%$ mniej.'
+    state: { zestaw: zarowki, cena: 1, wybrane: zarowka }
+  - title: Cały dom
+    text: 'Sześć urządzeń z tabeli poniżej. Długie paski mają nie tylko lodówka i czajnik, ale też sprzęty w trybie czuwania, które przez całą dobę „nic nie robią”. Razem $53{,}48\ \text{kWh}$, czyli przy cenie $1\ \text{zł}$ za kilowatogodzinę $53{,}48\ \text{zł}$ miesięcznie.'
+    state: { zestaw: dom, cena: 1, wybrane: lodowka }
+  - title: Cena kilowatogodziny
+    text: 'Zużycie energii zostało takie samo, zmieniła się tylko cena: $53{,}48\ \text{kWh} \cdot 1{,}20\ \text{zł} \approx 64{,}18\ \text{zł}$. Fizyka liczy kilowatogodziny, a rachunek przelicza je na złotówki.'
+    state: { zestaw: dom, cena: 1.2, wybrane: lodowka }
+  - title: Twoja kolej
+    text: 'Wybierz urządzenie i przyciskami − i + zmieniaj czas jego pracy. O ile spadnie rachunek, gdy sprzęty w trybie czuwania będą wyłączane na noc ($16\ \text{h}$ zamiast $24\ \text{h}$)? A ile kosztowałby czajnik włączany na $20$ minut dziennie?'
+    state: { zestaw: dom, cena: 1, wybrane: czuwanie }
+parts:
+  - id: tabliczka
+    name: Moc z tabliczki znamionowej
+    text: 'Moc urządzenia podczas pełnej pracy, w watach. Mówi, **jak szybko** urządzenie pobiera energię, a nie ile jej zużyje.'
+  - id: czas
+    name: Czas pracy
+    text: 'Ile urządzenie pracuje w ciągu doby. Przyciski − i + zmieniają czas wybranego urządzenia. Dla lodówki liczy się tylko czas pracy sprężarki, nie cała doba.'
+  - id: slupek
+    name: Energia w kilowatogodzinach
+    text: 'Długość paska to energia zużyta w miesiącu: $E = P \cdot t$. Małe urządzenie pracujące całą dobę może mieć dłuższy pasek niż mocne, ale włączane na chwilę.'
+  - id: kratka
+    name: Jedna kilowatogodzina
+    text: 'Kratka to $1\ \text{kWh} = 1000\ \text{W} \cdot 3600\ \text{s} = 3{,}6\ \text{MJ}$. Przy bardzo dużym zużyciu scena przechodzi na kratki po $10$ albo $100\ \text{kWh}$ i zapisuje to w tym miejscu.'
+  - id: rachunek
+    name: Rachunek krok po kroku
+    text: 'Dla wybranego urządzenia: czas pracy w miesiącu w godzinach, potem energia w kilowatogodzinach i w megadżulach.'
+  - id: razem
+    name: Suma
+    text: 'Energia wszystkich urządzeń razem i jej koszt: liczba kilowatogodzin razy cena jednej kilowatogodziny.'
+```
 
 Porównajmy miesięczne zużycie energii i orientacyjny koszt (przy uproszczonej cenie **$1\ \text{zł}$ za $1\ \text{kWh}$**) dla popularnych urządzeń domowych przez 30 dni:
 

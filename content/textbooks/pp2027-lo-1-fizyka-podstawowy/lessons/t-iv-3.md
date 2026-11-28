@@ -26,6 +26,62 @@ Wszystkie gniazdka w obwodzie domowym są podłączone **równolegle** do przewo
 - każde wpięte urządzenie dostaje dokładnie $230\ \text{V}$,
 - włączenie lub wyłączenie telewizora nie wpływa na pracę lampki ani komputera.
 
+Zobacz na modelu jednego obwodu, co się dzieje, gdy włączasz kolejne urządzenia.
+
+```scene
+model: fizyka/rozdzielnica-domowa
+title: Jeden obwód gniazdek, kilka urządzeń
+caption: 'Klikaj urządzenia i patrz na prąd w przewodzie fazowym L. To model na ekranie: czas zadziałania wyłącznika jest skrócony do kilku sekund, a jasne kreski pokazują w zwolnieniu drgania ładunków w prądzie przemiennym. W prawdziwej rozdzielnicy niczego nie sprawdzaj i nie naprawiaj – to praca dla elektryka.'
+height: 440
+params: { widok: obciazenie }
+controls:
+  - { id: czajnik, label: Czajnik 2300 W, type: toggle, value: false }
+  - { id: toster, label: Toster 1150 W, type: toggle, value: false }
+  - { id: mikrofalowka, label: Mikrofalówka 920 W, type: toggle, value: false }
+  - { id: pralka, label: Pralka 2100 W, type: toggle, value: false }
+steps:
+  - title: Jeden obwód, wspólne przewody
+    text: 'Z rozdzielnicy wychodzą trzy żyły: brązowa **L**, niebieska **N** i żółto-zielona **PE**. Każde urządzenie jest wpięte między L i N **równolegle**, więc każde dostaje pełne $230\ \text{V}$. Na razie wszystko jest wyłączone.'
+    state: { czajnik: false, toster: false, mikrofalowka: false, pralka: false }
+  - title: Czajnik
+    text: 'Czajnik o mocy $2300\ \text{W}$ pobiera prąd $I = \frac{P}{U} = \frac{2300\ \text{W}}{230\ \text{V}} = 10\ \text{A}$. Ten prąd płynie przewodem L do czajnika i wraca przewodem N. W przewodzie PE prądu nie ma.'
+    state: { czajnik: true, toster: false, mikrofalowka: false, pralka: false }
+  - title: Prądy się sumują
+    text: 'Dochodzi toster ($5\ \text{A}$). Czajnik pracuje jak przedtem, ale w odcinku przewodu przy rozdzielnicy płyną teraz oba prądy naraz: $10\ \text{A} + 5\ \text{A} = 15\ \text{A}$. Wyzwalacz wyłącznika jest już mocno nagrzany, choć jeszcze mieści się w granicy $16\ \text{A}$.'
+    state: { czajnik: true, toster: true, mikrofalowka: false, pralka: false }
+  - title: Przeciążenie
+    text: 'Ktoś włącza mikrofalówkę ($4\ \text{A}$). Razem $19\ \text{A}$ – więcej, niż wolno przewodom tego obwodu. Wyzwalacz termiczny nagrzewa się i po chwili **wyłącznik nadprądowy** rozłącza obwód. W scenie trwa to kilka sekund, naprawdę nawet kilka minut.'
+    state: { czajnik: true, toster: true, mikrofalowka: true, pralka: false }
+  - title: Najpierw przyczyna
+    text: 'Po wyłączeniu mikrofalówki obwód znów mieści się w granicy. Gdyby tylko podnieść dźwignię, nie zmniejszając obciążenia, wyłącznik za chwilę zadziałałby ponownie – i dobrze, bo chroni przewody w ścianie przed przegrzaniem.'
+    state: { czajnik: true, toster: true, mikrofalowka: false, pralka: false }
+  - title: Twoja kolej
+    text: 'Sprawdź na modelu, które pary urządzeń mogą pracować jednocześnie na tym obwodzie, a które nie. Ile wynosi największa łączna moc, przy której prąd nie przekracza $16\ \text{A}$?'
+    state: { czajnik: false, toster: false, mikrofalowka: false, pralka: false }
+parts:
+  - id: przewod-l
+    name: Przewód fazowy L
+    text: 'Brązowa żyła pod napięciem $230\ \text{V}$ względem ziemi. Płynie nią **suma** prądów wszystkich włączonych urządzeń – najwięcej w odcinku przy rozdzielnicy.'
+  - id: przewod-n
+    name: Przewód neutralny N
+    text: 'Niebieska żyła, którą prąd wraca. W sprawnym obwodzie płynie nią dokładnie taki sam prąd jak przewodem L.'
+  - id: przewod-pe
+    name: Przewód ochronny PE
+    text: 'Żółto-zielona żyła połączona z bolcem gniazdka i metalowymi obudowami. Podczas normalnej pracy **nie płynie nią prąd**.'
+  - id: urzadzenia
+    name: Urządzenia
+    text: 'Każde jest wpięte równolegle i pobiera prąd $I = \frac{P}{U}$. Włączenie kolejnego nie zmienia prądu pozostałych, ale zwiększa prąd w przewodach zasilających.'
+  - id: nadpradowy
+    name: Wyłącznik nadprądowy B16
+    text: 'Pilnuje, żeby prąd w obwodzie nie przekraczał $16\ \text{A}$. Przy przeciążeniu reaguje z opóźnieniem (element termiczny), przy zwarciu natychmiast (elektromagnes). Chroni **przewody**, nie człowieka.'
+  - id: rcd
+    name: Wyłącznik różnicowoprądowy
+    text: 'Porównuje prąd w przewodach L i N. Tutaj oba są równe, więc różnica wynosi zero. Jego rolę pokazuje następna scena.'
+  - id: komunikat
+    name: Bilans obwodu
+    text: 'Łączna moc włączonych urządzeń, prąd w przewodzie L i zapas do granicy $16\ \text{A}$, czyli do mocy $230\ \text{V} \cdot 16\ \text{A} = 3680\ \text{W}$.'
+```
+
 To właśnie z połączenia równoległego wynika jednak ważne ograniczenie. Pamiętasz, że w obwodzie równoległym prądy wszystkich gałęzi się **sumują** ($I = I_1 + I_2 + I_3$)? Policzmy, co wydarzyło się w naszej kuchennej scenie:
 
 - czajnik $2300\ \text{W}$ pobiera prąd $I_1 = \frac{2300\ \text{W}}{230\ \text{V}} = 10\ \text{A}$,
@@ -55,6 +111,60 @@ Jeśli przyjrzysz się polskiemu gniazdku elektrycznemu (typu E), zobaczysz dwa 
 | **Ochronny** | PE (*Protective Earth*) | żółto-zielony | Połączony z bolcem i uziemieniem – chroni przed porażeniem w razie awarii urządzenia | **Nie** (płynie tylko podczas awarii!) |
 
 Wiele osób zastanawia się: skoro prąd wraca przewodem neutralnym, to po co w ogóle ten trzeci przewód i metalowy bolec? Zobacz krok po kroku, jak bolec ratuje życie w przypadku uszkodzenia pralki, lodówki albo tostera z metalową obudową.
+
+```scene
+model: fizyka/rozdzielnica-domowa
+title: Przebicie na obudowę pralki
+caption: 'Model pokazuje w zwolnieniu to, co w instalacji trwa krócej niż 0,04 s. Liczby są przykładowe: opór ciała 2875 Ω, opór drogi zwarcia 1,15 Ω. To wyłącznie symulacja – uszkodzonego urządzenia nie dotykaj, odłącz zasilanie w rozdzielnicy i wezwij fachowca.'
+height: 440
+params: { widok: przebicie }
+controls:
+  - { id: przebicie, label: Przebicie na obudowę, type: toggle, value: false }
+  - { id: pe, label: Przewód ochronny PE, type: toggle, value: true }
+  - { id: rcd, label: Wyłącznik RCD, type: toggle, value: true }
+  - { id: dotyk, label: Dotknięcie obudowy, type: toggle, value: false }
+steps:
+  - title: Sprawna pralka
+    text: 'Grzałka pralki jest włączona między przewody L i N. Prąd w obu jest taki sam ($I_L = I_N \approx 9{,}13\ \text{A}$), więc **wyłącznik różnicowoprądowy (RCD)**, który stale porównuje te dwa prądy, pokazuje różnicę zero. Metalowa obudowa łączy się z przewodem **PE**, w którym prąd nie płynie.'
+    state: { przebicie: false, pe: true, rcd: true, dotyk: false }
+  - title: Przebicie w starej instalacji
+    text: 'Przetarty przewód L dotknął obudowy. W tej instalacji nie ma ani przewodu PE, ani RCD. Obudowa znalazła się pod napięciem $230\ \text{V}$, a pralka pracuje jak gdyby nigdy nic: prądy L i N nadal są równe i żadne zabezpieczenie nie ma powodu zadziałać.'
+    state: { przebicie: true, pe: false, rcd: false, dotyk: false }
+  - title: Dotknięcie obudowy
+    text: 'Dopiero człowiek zamyka obwód: prąd płynie z obudowy przez ciało do ziemi. W modelu to $\frac{230\ \text{V}}{2875\ \Omega} = 80\ \text{mA}$ – dość, by zatrzymać serce. Wyłącznik B16 „widzi” tylko $9{,}21\ \text{A}$ i nie reaguje.'
+    state: { przebicie: true, pe: false, rcd: false, dotyk: true }
+  - title: Co zmienia przewód PE
+    text: 'Ta sama awaria, ale obudowa jest połączona z przewodem ochronnym. Prąd od razu ma łatwą drogę do ziemi – robi się zwarcie o natężeniu około $200\ \text{A}$ i wyłącznik nadprądowy natychmiast odcina zasilanie. Nikt nie musi dotknąć pralki, żeby awaria wyszła na jaw.'
+    state: { przebicie: true, pe: true, rcd: false, dotyk: false }
+  - title: Co zmienia RCD
+    text: 'Znów instalacja bez PE, ale z wyłącznikiem różnicowoprądowym. Gdy ktoś dotyka obudowy, przewodem L wpływa o $80\ \text{mA}$ więcej, niż wraca przewodem N. Różnica przekracza $30\ \text{mA}$, więc RCD odcina zasilanie w czasie krótszym niż $0{,}04\ \text{s}$.'
+    state: { przebicie: true, pe: false, rcd: true, dotyk: true }
+  - title: PE i RCD razem
+    text: 'Nowoczesna instalacja ma oba zabezpieczenia. Prąd ucieka przewodem PE, bilans $I_L \neq I_N$ wykrywa RCD i zasilanie znika, zanim ktokolwiek zdąży dotknąć obudowy. Dlatego urządzeń z metalową obudową nie wolno podłączać do gniazdka bez bolca ani przez przedłużacz bez żyły ochronnej.'
+    state: { przebicie: true, pe: true, rcd: true, dotyk: false }
+parts:
+  - id: pralka
+    name: Metalowa obudowa
+    text: 'Dobrze przewodzi prąd, więc po przebiciu cała znajduje się pod napięciem. Dlatego urządzenia z metalową obudową muszą być podłączone do gniazdka z bolcem.'
+  - id: przebicie
+    name: Przebicie
+    text: 'Uszkodzona izolacja: przewód fazowy L dotyka metalowej obudowy. Z zewnątrz niczego nie widać, urządzenie może nawet działać.'
+  - id: przewod-pe
+    name: Przewód ochronny PE
+    text: 'Łączy obudowę z uziemieniem. Prąd płynie nim **tylko podczas awarii** – i wtedy wymusza zadziałanie zabezpieczeń.'
+  - id: uziemienie
+    name: Uziemienie
+    text: 'Połączenie przewodu PE z ziemią. Potencjał ziemi przyjmujemy za zero; względem niej przewód L ma $230\ \text{V}$.'
+  - id: rcd
+    name: Wyłącznik różnicowoprądowy
+    text: 'Bez przerwy porównuje $I_L$ i $I_N$. Gdy różnica przekroczy $30\ \text{mA}$, odcina zasilanie w czasie krótszym niż $0{,}04\ \text{s}$. Chroni **życie**. W domu warto co kilka miesięcy wcisnąć jego przycisk TEST.'
+  - id: nadpradowy
+    name: Wyłącznik nadprądowy B16
+    text: 'Reaguje dopiero na prąd większy niż $16\ \text{A}$. Prądu $80\ \text{mA}$ płynącego przez człowieka w ogóle nie zauważa.'
+  - id: osoba
+    name: Człowiek
+    text: 'Stoi na podłodze, czyli ma kontakt z ziemią. Dotykając obudowy pod napięciem, zamyka obwód własnym ciałem. Mokra skóra ma dużo mniejszy opór, więc prąd byłby jeszcze większy.'
+```
 
 ```steps
 title: Jak przewód ochronny (PE) ratuje życie przy przebiciu na obudowę
