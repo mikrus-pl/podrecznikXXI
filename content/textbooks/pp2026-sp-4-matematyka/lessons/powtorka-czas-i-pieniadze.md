@@ -30,6 +30,55 @@ steps:
 done: Czas na rozgrzewkę!
 ```
 
+Najwięcej pułapek kryje się w rachunkach zegarowych, bo godzina ma 60, a nie 100 minut. Przypomnij sobie skoki na osi czasu.
+
+```scene
+model: matematyka/zegar-skoki
+title: 'Przypomnij sobie w obrazie: skoki przez pełną godzinę'
+caption: Suwak „Skoki” odsłania kolejne skoki, a zegar pokazuje, gdzie właśnie jesteśmy. Trójkąty pod osią (start i koniec) możesz przeciągać.
+height: 440
+params: { tryb: czas, od: '17:35', do: '19:20', wstecz: false, etap: 0 }
+controls:
+  - { id: etap, label: Skoki, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: wstecz, label: Cofaj od końca, type: toggle }
+steps:
+  - title: Spektakl na osi
+    text: 'Spektakl zaczyna się o **17:35**, a kończy o **19:20**. Ile trwa? Nie odejmujemy „na skróty” – skaczemy po osi.'
+    state: { od: '17:35', do: '19:20', wstecz: false, etap: 0 }
+  - title: Do pełnej godziny
+    text: 'Od 17:35 do 18:00 brakuje $60 - 35 = 25$ minut.'
+    state: { od: '17:35', do: '19:20', wstecz: false, etap: 1 }
+    focus: skok-do-pelnej
+  - title: Godzina i ogonek
+    text: 'Od 18:00 do 19:00 – **1 h**, od 19:00 do 19:20 – **20 min**. Razem $25 + 20 = 45$ minut i godzina: **1 h 45 min**, a nie „1 h 85 min”.'
+    state: { od: '17:35', do: '19:20', wstecz: false, etap: 3 }
+  - title: Cofamy czas
+    text: 'Pociąg odjeżdża o **14:15**, dojście trwa 35 minut. Skaczemy wstecz: 15 minut do 14:00, potem jeszcze 20 minut. Wyjście najpóźniej o **13:40**.'
+    state: { od: '13:40', do: '14:15', wstecz: true, etap: 3 }
+parts:
+  - id: start
+    name: Start
+    text: Początek wydarzenia. Przeciągnij trójkąt, żeby zmienić godzinę (co 5 minut).
+  - id: koniec
+    name: Koniec
+    text: Koniec wydarzenia. Też możesz go przeciągać.
+  - id: skok-do-pelnej
+    name: Skok do pełnej godziny
+    text: Tyle minut, ile brakuje do 60 – po nim zegar pokazuje pełną godzinę.
+  - id: pelne-godziny
+    name: Pełne godziny
+    text: Całe godziny liczymy osobno – to najłatwiejszy skok.
+  - id: ogonek
+    name: Ogonek minut
+    text: Minuty za ostatnią pełną godziną.
+  - id: zegar
+    name: Zegar
+    text: Pokazuje, która jest godzina po kolejnych skokach.
+  - id: wynik
+    name: Suma skoków
+    text: 'Godziny dodajemy osobno, minuty osobno. 60 minut zamieniamy na 1 h.'
+```
+
 ## Słowniczek i przeliczniki
 
 ```flashcards

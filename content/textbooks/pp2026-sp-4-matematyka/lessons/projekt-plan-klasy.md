@@ -16,6 +16,63 @@ Klasa IVb dostała od rady rodziców miękki dywan i pufy do **kącika czytelnic
 
 Zamiast przesuwać ciężkie ławki na ślepo, czwórka przyjaciół postanowiła najpierw **zmierzyć salę i zrobić jej plan w skali**. Teraz pora na taki sam projekt w Waszej klasie – albo w pokoju w domu!
 
+Zanim zmierzycie klasę, przypomnijcie sobie, jak działa skala – na planie pokoju Hani, który jest dokładnie dwa razy krótszy od sali IVb (4 m zamiast 8 m).
+
+```scene
+model: matematyka/skala-planu
+title: 'Przypomnij sobie w obrazie: skala 1 : 50 i 1 : 100'
+caption: Zmień skalę i patrz, jak ten sam pokój maleje na kartce. Kliknij ścianę, łóżko albo biurko, żeby przyłożyć linijkę.
+height: 450
+params: { skala: 50, mierz: dlugosc, kierunek: rzecz }
+controls:
+  - id: skala
+    label: Skala
+    type: choice
+    value: 50
+    options: [{ value: 50, label: '1 : 50' }, { value: 100, label: '1 : 100' }, { value: 200, label: '1 : 200' }]
+  - id: mierz
+    label: Mierzymy
+    type: choice
+    value: dlugosc
+    options: [{ value: dlugosc, label: długość }, { value: szerokosc, label: szerokość }, { value: lozko, label: łóżko }, { value: biurko, label: biurko }]
+  - id: kierunek
+    label: Liczymy
+    type: choice
+    value: rzecz
+    options: [{ value: rzecz, label: naprawdę → na plan }, { value: plan, label: z planu → naprawdę }]
+steps:
+  - title: 'Skala 1 : 50'
+    text: 'Ściana pokoju ma **400 cm**. W skali 1 : 50 dzielimy przez 50: $400 : 50 = 8$ cm na planie. Sala IVb jest dwa razy dłuższa (800 cm), więc na jej planie wyjdzie $16$ cm.'
+    state: { skala: 50, mierz: dlugosc, kierunek: rzecz }
+  - title: 'Skala 1 : 100 – dwa razy mniej'
+    text: 'Ta sama ściana w skali 1 : 100: $400 : 100 = 4$ cm. Druga liczba skali jest dwa razy większa, więc rysunek jest dwa razy mniejszy – sala IVb miałaby tylko 8 cm.'
+    state: { skala: 100, mierz: dlugosc, kierunek: rzecz }
+  - title: Dokładność do 1 mm
+    text: 'Biurko ma **120 cm**, czyli 1200 mm. W skali 1 : 50: $1200 : 50 = 24$ mm, czyli 2,4 cm – tyle samo co ławka 120 cm w tabeli klasy IVb.'
+    state: { skala: 50, mierz: biurko, kierunek: rzecz }
+    focus: biurko
+  - title: Z planu do pokoju
+    text: 'Teraz odwrotnie: łóżko na planie 1 : 50 ma 4 cm. Mnożymy: $4 \cdot 50 = 200$ cm = 2 m. Tak samo Klara sprawdza szerokość przejścia na swoim planie.'
+    state: { skala: 50, mierz: lozko, kierunek: plan }
+    focus: lozko
+parts:
+  - id: pokoj
+    name: Plan pokoju
+    text: 'Ściany pokoju 4 m × 3 m narysowane w skali. Kliknij ścianę, żeby przyłożyć do niej linijkę.'
+  - id: lozko
+    name: Łóżko
+    text: Łóżko ma naprawdę 2 m długości.
+  - id: biurko
+    name: Biurko
+    text: Biurko ma naprawdę 120 cm długości.
+  - id: linijka
+    name: Linijka
+    text: Mierzy wybrany element na planie – jedna kratka to 1 cm.
+  - id: legenda
+    name: Przeliczenie
+    text: 'Z planu do rzeczywistości mnożymy przez drugą liczbę skali, z rzeczywistości na plan – dzielimy.'
+```
+
 ## Pięć etapów projektu grupowego
 
 Podzielcie się w grupie (3–4 osoby) rolami:

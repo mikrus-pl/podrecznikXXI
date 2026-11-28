@@ -28,6 +28,96 @@ steps:
 done: Wszystko jasne – zaczynamy!
 ```
 
+Dwie zasady wracają w tej powtórce najczęściej: kolejność działań i reszta z dzielenia. Zobacz je najpierw w obrazie.
+
+```scene
+model: matematyka/kolejnosc-dzialan
+title: 'Przypomnij sobie w obrazie: kolejność działań'
+caption: Każde działanie to pudełko. Policzyć można tylko pudełko z samymi liczbami – kliknij podświetlone albo przesuń suwak.
+height: 420
+params: { wyrazenie: piekarnia, krok: 0 }
+controls:
+  - id: wyrazenie
+    label: Wyrażenie
+    type: choice
+    value: piekarnia
+    options:
+      - { value: piekarnia, label: '6 + 3 · 4' }
+      - { value: zestawy, label: '(6 + 4) · 4' }
+      - { value: potega, label: '2 · 3²' }
+      - { value: portfel, label: '20 − 8 + 3' }
+  - { id: krok, label: Policzone działania, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Mnożenie przed dodawaniem
+    text: 'W $6 + 3 \cdot 4$ mnożenie leży w osobnym pudełku – podświetlone, bo idzie pierwsze: $3 \cdot 4 = 12$. Potem $6 + 12 = 18$, tak jak $3 + 4 \cdot 5 = 23$.'
+    state: { wyrazenie: piekarnia, krok: 0 }
+  - title: Nawias zmienia wszystko
+    text: 'Z nawiasem pierwsze jest dodawanie w nawiasie: $6 + 4 = 10$, zostaje $10 \cdot 4 = 40$. Nawias to pudełko, które otwieramy najpierw – jak w $(3 + 4) \cdot 5 = 35$.'
+    state: { wyrazenie: zestawy, krok: 1 }
+  - title: Potęga przed mnożeniem
+    text: 'W $2 \cdot 3^2$ najpierw potęga: $3^2 = 3 \cdot 3 = 9$ (nie $3 \cdot 2$!). Dopiero potem $2 \cdot 9 = 18$.'
+    state: { wyrazenie: potega, krok: 1 }
+  - title: 'Pułapka: od lewej do prawej'
+    text: 'W $20 - 8 + 3$ dodawanie nie ma pierwszeństwa. Liczymy od lewej: $20 - 8 = 12$, zostaje $12 + 3 = 15$ (a nie $20 - 11 = 9$). Tak samo w quizie: $40 - 6 + 8 = 42$.'
+    state: { wyrazenie: portfel, krok: 1 }
+parts:
+  - id: paczka
+    name: Całe wyrażenie
+    text: Największe pudełko. Jego wynik poznasz na samym końcu.
+  - id: nastepne
+    name: Następne działanie
+    text: Pudełko z samymi liczbami, które teraz ma pierwszeństwo. Kliknij je, żeby je policzyć.
+  - id: nawias
+    name: Nawias
+    text: 'Strefa pierwszeństwa – to, co w nawiasie, liczymy najpierw.'
+  - id: wykladnik
+    name: Wykładnik
+    text: 'Mówi, ile razy mnożymy podstawę przez siebie: $3^2 = 3 \cdot 3$.'
+  - id: wynik
+    name: Ostatni krok
+    text: Działanie policzone przed chwilą i jego wynik.
+```
+
+Reszta z dzielenia przydaje się w kalendarzu – tak rozwiążesz Wyzwanie 1.
+
+```scene
+model: matematyka/kolo-tygodnia
+title: 'Przypomnij sobie w obrazie: reszta wskazuje dzień tygodnia'
+caption: Ustaw suwakiem liczbę dni i patrz, jak kropka okrąża tarczę. Kliknij dzień na tarczy, żeby zacząć od innego dnia.
+height: 440
+params: { cykl: tydzien, start: 3, dni: 30, etap: 0 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 60, step: 1, value: 30 }
+steps:
+  - title: Start w czwartek
+    text: 'Dziś **czwartek**. Jaki dzień będzie za **30 dni**? Nie liczymy dzień po dniu – dzielimy przez 7.'
+    state: { start: 3, dni: 30, etap: 0 }
+    focus: start
+  - title: Pełne tygodnie nic nie zmieniają
+    text: '$30 : 7 = 4\text{ r. }2$. Cztery pełne okrążenia to $4 \cdot 7 = 28$ dni – kropka wraca na czwartek.'
+    state: { start: 3, dni: 30, etap: 1 }
+    focus: tygodnie
+  - title: Decyduje reszta
+    text: 'Zostają **2 dni**: piątek, **sobota**. Sprawdzenie: $4 \cdot 7 + 2 = 30$.'
+    state: { start: 3, dni: 30, etap: 2 }
+parts:
+  - id: tarcza
+    name: Tarcza tygodnia
+    text: Siedem dni w kółko – po niedzieli znów jest poniedziałek.
+  - id: start
+    name: Dzień startu
+    text: Od niego zaczynamy liczyć. Kliknij inny dzień, żeby go zmienić.
+  - id: tygodnie
+    name: Pełne tygodnie
+    text: Każde pełne okrążenie to 7 dni i powrót do dnia startu.
+  - id: reszta
+    name: Reszta
+    text: 'Reszta z dzielenia przez 7 jest zawsze mniejsza od 7 – to liczba dni „ponad” pełne tygodnie.'
+  - id: wynik
+    name: Wynik
+    text: Dzień tygodnia, na którym kończy się droga.
+```
+
 ## Fiszki: najczęstsze pułapki i zasady
 
 ```flashcards

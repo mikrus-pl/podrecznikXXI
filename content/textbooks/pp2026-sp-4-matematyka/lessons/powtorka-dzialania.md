@@ -34,6 +34,55 @@ steps:
 done: Zaczynamy trening!
 ```
 
+Mnożenie to prostokąt z kratek – a rozdzielność to po prostu jego rozcięcie. Zobacz to jeszcze raz na przykładzie z quizu.
+
+```scene
+model: matematyka/prostokat-mnozenia
+title: 'Przypomnij sobie w obrazie: rozcinamy prostokąt 7 · 28'
+caption: Przeciągnij przerywaną linię albo przesuń suwak. Gdziekolwiek przetniesz, obie części mają tyle samo rzędów co cały prostokąt.
+height: 440
+params: { tryb: ciecie }
+controls:
+  - { id: rzedy, label: Rzędy, type: slider, min: 1, max: 10, value: 7 }
+  - { id: kolumny, label: Kratek w rzędzie, type: slider, min: 2, max: 30, value: 28 }
+  - { id: ciecie, label: Linia cięcia, type: slider, min: 0, max: 29, value: 20 }
+  - { id: blad, label: 'Błąd: mnożę tylko jedną część', type: toggle }
+steps:
+  - title: 7 rzędów po 28
+    text: 'Iloczyn $7 \cdot 28$ to prostokąt: **7 rzędów**, w każdym **28 kratek**. Liczenie wszystkich kratek po kolei trwałoby długo.'
+    state: { rzedy: 7, kolumny: 28, ciecie: 0, blad: false }
+  - title: Tniemy 28 na 20 i 8
+    text: 'Pionowa linia dzieli każdy rząd na **20** i **8** kratek. Lewa część: $7 \cdot 20 = 140$.'
+    state: { rzedy: 7, kolumny: 28, ciecie: 20, blad: false }
+    focus: lewa
+  - title: Prawa część też ma 7 rzędów
+    text: 'Prawa część: $7 \cdot 8 = 56$. Razem $140 + 56 = 196$, czyli $7 \cdot 28 = 196$.'
+    state: { rzedy: 7, kolumny: 28, ciecie: 20, blad: false }
+    focus: prawa
+  - title: 'Pułapka: 7 · 20 + 8'
+    text: 'Częsty błąd to $7 \cdot 20 + 8 = 148$. Na rysunku widać, co się wtedy dzieje: z prawej części zostaje **tylko jeden rząd**, a pozostałe 6 rzędów po 8 kratek znika.'
+    state: { rzedy: 7, kolumny: 28, ciecie: 20, blad: true }
+  - title: Twoja kolej
+    text: 'Ustaw $6 \cdot 24$ i przetnij na $20 + 4$. Czy wychodzi $120 + 24 = 144$, jak na fiszce?'
+    state: { rzedy: 6, kolumny: 24, ciecie: 20, blad: false }
+parts:
+  - id: kratka
+    name: Kratka
+    text: Jedna kratka to jedna sztuka. Iloczyn to liczba wszystkich kratek.
+  - id: ciecie
+    name: Linia cięcia
+    text: 'Dzieli każdy rząd na dwie części. Przeciągnij ją albo przesuń suwak **Linia cięcia**.'
+  - id: lewa
+    name: Lewa część
+    text: 'Tyle samo rzędów co cały prostokąt, tylko krótsze rzędy – tu pełne dziesiątki.'
+  - id: prawa
+    name: Prawa część
+    text: 'Też ma **wszystkie** rzędy. Dlatego przez liczbę rzędów mnożymy obie części.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Rozdzielność: $a \cdot (b + c) = a \cdot b + a \cdot c$.'
+```
+
 ## Słowniczek
 
 Odwracaj fiszki i sprawdzaj, czy potrafisz wytłumaczyć każde pojęcie własnymi słowami.

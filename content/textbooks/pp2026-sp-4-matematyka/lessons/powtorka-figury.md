@@ -34,6 +34,54 @@ steps:
 done: Do powtórki!
 ```
 
+Wiele pojęć z rozdziału – proste prostopadłe i równoległe, kąt prosty, przekątne, obwód – spotyka się w jednej figurze: w prostokącie. Przypomnij je sobie na prostokątach o obwodzie 20 cm z zadania Igora.
+
+```scene
+model: matematyka/wielokaty
+title: 'Przypomnij sobie w obrazie: prostokąt i kwadrat'
+caption: Wybierz własność, a scena ją podświetli. Suwakami zmienisz długości boków, a ostatnim suwakiem pochylisz boki.
+height: 440
+params: { tryb: prostokat }
+controls:
+  - { id: a, label: Bok AB, type: slider, min: 1, max: 8, step: 1, value: 8, unit: cm }
+  - { id: b, label: Bok AD, type: slider, min: 1, max: 6, step: 1, value: 2, unit: cm }
+  - id: wlasnosc
+    label: Pokaż
+    type: choice
+    options: [{ value: katy-proste, label: kąty }, { value: boki-rownolegle, label: równoległe }, { value: boki-rowne, label: równe }, { value: przekatne, label: przekątne }]
+  - { id: przechyl, label: Pochyl boki, type: slider, min: 0, max: 30, step: 5, value: 0, unit: "°" }
+steps:
+  - title: Sąsiednie boki – prostopadłe
+    text: 'Prostokąt **8 cm na 2 cm**. Sąsiednie boki spotykają się pod **kątem prostym** – są prostopadłe. Kąty proste są wszystkie cztery.'
+    state: { a: 8, b: 2, wlasnosc: katy-proste, przechyl: 0 }
+    focus: katy-proste
+  - title: Przeciwległe – równoległe i równe
+    text: 'Prostokąt **7 cm na 3 cm**. Boki naprzeciw siebie są równoległe i równe, więc obwód to $2 \cdot (7 + 3) = 20$ cm – tyle samo co przy 8 cm na 2 cm.'
+    state: { a: 7, b: 3, wlasnosc: boki-rowne, przechyl: 0 }
+  - title: Kwadrat to też prostokąt
+    text: '**5 cm na 5 cm** – wszystkie boki równe, kąty nadal proste. Obwód $4 \cdot 5 = 20$ cm. Przekątne są równe, dzielą się na połowy i w kwadracie przecinają się **pod kątem prostym**.'
+    state: { a: 5, b: 5, wlasnosc: przekatne, przechyl: 0 }
+  - title: 'Pułapka: równe boki to za mało'
+    text: 'Pochylamy boki. Każdy nadal ma 5 cm i obwód wciąż wynosi 20 cm, ale kąty **przestały być proste** – to już nie kwadrat ani prostokąt.'
+    state: { a: 5, b: 5, wlasnosc: katy-proste, przechyl: 25 }
+parts:
+  - id: katy-proste
+    name: Kąty proste
+    text: 'Wszystkie cztery kąty prostokąta są proste – sąsiednie boki są prostopadłe.'
+  - id: boki-rownolegle
+    name: Boki równoległe
+    text: 'Boki przeciwległe są równoległe – nigdy się nie przetną.'
+  - id: boki-rowne
+    name: Boki równe
+    text: 'Boki przeciwległe mają tę samą długość, dlatego obwód to $2 \cdot (a + b)$.'
+  - id: przekatne
+    name: Przekątne
+    text: 'Łączą niesąsiednie wierzchołki. W prostokącie są równe i dzielą się na połowy.'
+  - id: srodek
+    name: Punkt S
+    text: 'Punkt przecięcia przekątnych – środek prostokąta.'
+```
+
 ## Słowniczek pojęć
 
 Kliknij fiszkę, aby sprawdzić, czy pamiętasz dokładne znaczenie każdego pojęcia.

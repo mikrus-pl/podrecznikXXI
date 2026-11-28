@@ -28,6 +28,47 @@ steps:
 done: Czas na rozgrzewkę!
 ```
 
+Wszystkie przeliczenia z tego rozdziału działają tak samo: wielkość leży w tablicy jednostek, a przesuwa się tylko przecinek. Przypomnij to sobie na przykładach z tej powtórki.
+
+```scene
+model: matematyka/tablica-jednostek
+title: 'Przypomnij sobie w obrazie: tablica jednostek'
+caption: Cyfry stoją w miejscu – to ciągle ta sama długość albo masa. Kliknij nazwę innej jednostki, a przecinek przeskoczy, puste miejsca wypełnią zera.
+height: 450
+params: { uklad: dlugosc }
+controls:
+  - { id: miarka, label: Pasek-linijka, type: toggle, value: true }
+steps:
+  - title: Na mniejszą – mnożymy
+    text: '**3 dm** w milimetrach: przecinek skacze o dwie kolumny w prawo, dochodzą dwa zera. $3\text{ dm} = 30\text{ cm} = 300\text{ mm}$.'
+    state: { uklad: dlugosc, zakres: dm-mm, wartosc: 3, w: dm, jednostka: mm, para: "" }
+  - title: Zero w środku
+    text: '$4\text{ m }6\text{ cm}$: szóstka stoi w kolumnie cm, a w kolumnie dm jest zero. To **406 cm**, nie 46 cm.'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 406, w: cm, jednostka: cm, para: m-cm }
+  - title: Kilometry i metry
+    text: '$2\text{ km }80\text{ m}$: między km a m są jeszcze kolumny setek i dziesiątek metrów. Setki metrów to zero – razem **2080 m**.'
+    state: { uklad: dlugosc, zakres: km-m, wartosc: 2080, w: m, jednostka: m, para: km-m }
+  - title: 'Pułapka w masie: dekagramy'
+    text: '$3\text{ kg }4\text{ dag}$ w gramach: trójka stoi w kolumnie kg, czwórka – w kolumnie dag, czyli to 40 g, a nie 4 g. Razem **3040 g**.'
+    state: { uklad: masa, zakres: kg-g, wartosc: 3040, w: g, jednostka: g, para: "" }
+parts:
+  - id: tablica
+    name: Tablica jednostek
+    text: 'Każda kolumna jest 10 razy większa od kolumny po prawej: skok o jedną kolumnę to $\cdot 10$ albo $: 10$.'
+  - id: jednostka
+    name: Jednostka odczytu
+    text: Kliknij nazwę jednostki nad kolumną, żeby odczytać tę samą wielkość w innej jednostce.
+  - id: przecinek
+    name: Przecinek
+    text: 'Na mniejszą jednostkę przecinek idzie w prawo (liczba rośnie), na większą – w lewo (liczba maleje).'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wyrażenie dwumianowane i ta sama wielkość w jednej jednostce.'
+  - id: miarka
+    name: Pasek-linijka
+    text: Pokazuje wielkość jako całe jednostki i kawałek następnej podzielony na 10 części.
+```
+
 ## Słowniczek
 
 ```flashcards

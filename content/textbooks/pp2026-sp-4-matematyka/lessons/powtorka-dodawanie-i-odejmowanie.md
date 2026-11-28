@@ -34,6 +34,56 @@ steps:
 done: Czas na rozgrzewkę!
 ```
 
+Zanim sięgniesz po fiszki, zobacz jeszcze raz, co dzieje się w słupku pisemnym – na liczbach z zadań tej powtórki.
+
+```scene
+model: matematyka/slupek-z-klockami
+title: 'Przypomnij sobie w obrazie: wymiana i rozmienianie w słupku'
+caption: Kliknij podświetloną kolumnę albo przycisk pod słupkiem. W dodawaniu 10 klocków zamienia się na 1 większy, w odejmowaniu 1 większy rozmienia się na 10 mniejszych.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "3786+1497"
+    options:
+      - { value: "3786+1497", label: "3786 + 1497" }
+      - { value: "5003-2468", label: "5003 − 2468" }
+  - { id: krok, label: Wykonane kroki, type: slider, min: 0, max: 7, step: 1, value: 0 }
+steps:
+  - title: Rząd pod rzędem
+    text: 'Dodajemy **3786 + 1497**. Klocki obu liczb stoją w tych samych kolumnach co cyfry: jedności pod jednościami, tysiące pod tysiącami. Liczymy od prawej.'
+    state: { zadanie: "3786+1497", krok: 0 }
+  - title: Dziesięć kostek to jeden słupek
+    text: 'Jedności: $6 + 7 = 13$. Dziesięć kostek łączy się w słupek i wędruje do dziesiątek – pod kreską zostaje **3**, nad słupkiem mała jedynka.'
+    state: { zadanie: "3786+1497", krok: 1 }
+  - title: Wymiana za wymianą
+    text: 'Tak samo dalej: dziesiątki $8 + 9 + 1 = 18$, setki $7 + 4 + 1 = 12$, tysiące $3 + 1 + 1 = 5$. Wynik: **5283**.'
+    state: { zadanie: "3786+1497", krok: 4 }
+  - title: 'Pułapka: zera w odjemnej'
+    text: 'Teraz **5003 − 2468**. Od 3 kostek nie zabierzemy 8, a setki i dziesiątki są puste. Kolumn nie odwracamy ($8 - 3$ to błąd!) – rozmieniamy sztafetą od tysięcy.'
+    state: { zadanie: "5003-2468", krok: 0 }
+  - title: Po sztafecie
+    text: 'Tysiąc rozmienia się na setki, setka na dziesiątki, dziesiątka na jedności: **4 T, 9 S, 9 D, 13 J**. Teraz w każdej kolumnie wystarczy klocków – wynik **2535**.'
+    state: { zadanie: "5003-2468", krok: 7 }
+parts:
+  - id: klocki
+    name: Mata z klockami
+    text: 'Kostka = 1, słupek = 10, płytka = 100, sześcian = 1000. Kolumna klocków to rząd w zapisie liczby.'
+  - id: slupek
+    name: Słupek pisemny
+    text: Cyfry stoją dokładnie pod swoimi kolumnami klocków – dlatego liczby wyrównujemy do prawej.
+  - id: kolumna
+    name: Bieżąca kolumna
+    text: Zawsze zaczynamy od jedności i idziemy w lewo. Kliknij podświetloną kolumnę, żeby wykonać następny krok.
+  - id: wymiana
+    name: Małe cyfry nad słupkiem
+    text: 'W dodawaniu – klocek przeniesiony z kolumny po prawej. W odejmowaniu – ile klocków leży w kolumnie po rozmienieniu.'
+  - id: wynik
+    name: Wynik
+    text: 'Wynik sprawdzamy działaniem odwrotnym: $2535 + 2468 = 5003$.'
+```
+
 ## Słowniczek i szybkie dopasowania
 
 ```flashcards
