@@ -16,6 +16,51 @@ Staś przygotowuje sok na klasowy piknik. W jednym dzbanku ma $1\frac{3}{4}$ lit
 
 Przy dodawaniu liczb mieszanych postępujemy bardzo naturalnie: **całości dodajemy do całości, a ułamki do ułamków**. Gdy części ułamkowe razem przekroczą jedną całość, po prostu pakujemy pełną całość i dokładamy ją do całości!
 
+```scene
+model: matematyka/rozmienianie-calosci
+title: Osobno całe, osobno ćwiartki
+caption: Przełączaj etapy. Na górze zbierają się całe, na dole kawałki – a gdy kawałki dopełnią talerz, składają się w nową całą.
+height: 460
+params: { tryb: dodawanie, d: 4, c1: 1, n1: 3, c2: 2, n2: 2 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: składniki }, { value: 1, label: osobno }, { value: 2, label: nowa całość }]
+steps:
+  - title: Dwa dzbanki
+    text: 'W górnym rzędzie $1\frac{3}{4}$, w dolnym $2\frac{2}{4}$. Zamiast litrów soku – pizze i ćwiartki.'
+    state: { d: 4, c1: 1, n1: 3, c2: 2, n2: 2, etap: 0 }
+  - title: Całe do całych
+    text: 'Wszystkie całe idą na górę: $1 + 2 = 3$.'
+    state: { d: 4, c1: 1, n1: 3, c2: 2, n2: 2, etap: 1 }
+    focus: calosci
+  - title: Ćwiartki do ćwiartek
+    text: 'Na dole zostały same ćwiartki: $\frac{3}{4} + \frac{2}{4} = \frac{5}{4}$. Razem $3\frac{5}{4}$.'
+    state: { d: 4, c1: 1, n1: 3, c2: 2, n2: 2, etap: 1 }
+    focus: czesci
+  - title: Nowa cała
+    text: 'Cztery ćwiartki dopełniają talerz i wędrują na górę jako **nowa cała**: $3\frac{5}{4} = 4\frac{1}{4}$.'
+    state: { d: 4, c1: 1, n1: 3, c2: 2, n2: 2, etap: 2 }
+    focus: nowa-calosc
+  - title: Twoja kolej
+    text: 'Policz $1\frac{2}{5} + 1\frac{4}{5}$. Przełączaj etapy i sprawdź, czy piąte części złożą się w całą.'
+    state: { d: 5, c1: 1, n1: 2, c2: 1, n2: 4, etap: 0 }
+parts:
+  - id: calosci
+    name: Całe
+    text: 'Całe pizze dodajemy do całych.'
+  - id: czesci
+    name: Kawałki
+    text: 'Ćwiartki dodajemy do ćwiartek – jak ułamki o tym samym mianowniku.'
+  - id: nowa-calosc
+    name: Nowa całość
+    text: 'Gdy kawałków jest tyle, ile wynosi mianownik, składają się w **jedną całą**.'
+  - id: zapis
+    name: Zapis
+    text: 'Gdy część ułamkowa wyjdzie niewłaściwa, wyłączamy z niej całości.'
+```
+
 ```steps
 title: Dodawanie z przekroczeniem jedności
 steps:
@@ -70,6 +115,50 @@ $$
 $$
 
 Wyobraź sobie, że Antek ma na stole **3 całe pizze i 1 ćwiartkę**, a obiecał oddać kolegom **1 całą pizzę i 3 ćwiartki**. Z jednej ćwiartki nie da się odjąć trzech ćwiartek! Jak Antek sobie poradzi?
+
+```scene
+model: matematyka/rozmienianie-calosci
+title: Rozmieniamy jedną całą pizzę
+caption: Przełączaj etapy – kroimy tylko jedną całą pizzę, potem zabieramy i patrzymy, co zostało.
+height: 440
+params: { tryb: odejmowanie, d: 4, c1: 3, n1: 1, c2: 1, n2: 3 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: start }, { value: 1, label: rozmień }, { value: 2, label: zabierz }, { value: 3, label: zostało }]
+steps:
+  - title: Trzy całe i ćwiartka
+    text: 'Antek ma $3\frac{1}{4}$ pizzy. Ma oddać $1\frac{3}{4}$, a z **1** ćwiartki nie zabierze **3**.'
+    state: { d: 4, c1: 3, n1: 1, c2: 1, n2: 3, etap: 0 }
+  - title: Kroimy jedną całą
+    text: 'Jedną całą pizzę kroimy na **4 ćwiartki**. Całych są teraz **2**, a ćwiartek $4 + 1 = 5$: $3\frac{1}{4} = 2\frac{5}{4}$.'
+    state: { d: 4, c1: 3, n1: 1, c2: 1, n2: 3, etap: 1 }
+    focus: rozmieniona
+  - title: Zabieramy
+    text: 'Teraz bez trudu: zabieramy **1 całą** i **3 ćwiartki**.'
+    state: { d: 4, c1: 3, n1: 1, c2: 1, n2: 3, etap: 2 }
+  - title: Zostało
+    text: 'Ćwiartki zsuwają się na jeden talerz: zostało $1\frac{2}{4} = 1\frac{1}{2}$ pizzy.'
+    state: { d: 4, c1: 3, n1: 1, c2: 1, n2: 3, etap: 3 }
+    focus: zapis
+  - title: Gdy kawałków nie ma wcale
+    text: 'Wstążka Mai: $4 - 1\frac{2}{5}$. Rozmieniamy jedną całość na $\frac{5}{5}$: $4 = 3\frac{5}{5}$. Przełączaj etapy.'
+    state: { d: 5, c1: 4, n1: 0, c2: 1, n2: 2, etap: 0 }
+parts:
+  - id: calosci
+    name: Całe pizze
+    text: 'Całości, których nie trzeba kroić.'
+  - id: rozmieniona
+    name: Rozmieniona pizza
+    text: 'Jedna cała pokrojona na tyle kawałków, ile wynosi mianownik. Ilość pizzy się nie zmieniła – zmienił się tylko zapis.'
+  - id: czesci
+    name: Ćwiartka z początku
+    text: 'Ten kawałek był od początku. Razem z ćwiartkami z rozmienionej pizzy daje $\frac{5}{4}$.'
+  - id: zapis
+    name: Zapis
+    text: 'Całych o $1$ mniej, a do licznika dodajemy mianownik.'
+```
 
 ```steps
 title: Kroimy jedną z całych pizz!

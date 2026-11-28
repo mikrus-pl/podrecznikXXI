@@ -20,6 +20,56 @@ Słyszysz je codziennie, nawet jeśli nikt nie wypowiada słowa „matematyka”
 
 Ile to dokładnie minut, gramów albo metrów? Żeby to policzyć, wcale nie potrzebujesz skomplikowanych wzorów – wystarczą dwa proste kroki!
 
+```scene
+model: matematyka/paski-ulamkow
+title: Trzy czwarte z 60 minut
+caption: Pasek to cała godzina, kropki pod nim – jej 60 minut. Przełączaj etapy albo zmieniaj ułamek.
+height: 460
+params: { tryb: czesc, ile: 60, jednostka: min, nazwa: 1 godzina }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: całość }, { value: 1, label: dzielimy }, { value: 2, label: jedna część }, { value: 3, label: licznik }]
+  - { id: n, label: Licznik, type: slider, min: 0, max: 6, value: 3 }
+  - id: d
+    label: Mianownik
+    type: choice
+    options: [{ value: 2, label: "2" }, { value: 3, label: "3" }, { value: 4, label: "4" }, { value: 5, label: "5" }, { value: 6, label: "6" }]
+steps:
+  - title: Całość – 60 minut
+    text: 'Pasek to **1 godzina**. Pod nim ta sama długość wypełniona **60** kropkami – po jednej na minutę.'
+    state: { etap: 0, n: 3, d: 4 }
+    focus: elementy
+  - title: Dzielimy na 4
+    text: 'Tniemy pasek na **4** równe części. Minuty układają się w 4 równe grupy.'
+    state: { etap: 1, n: 3, d: 4 }
+  - title: Jedna czwarta
+    text: 'W każdej grupie jest $60 : 4 = 15$ minut. $\frac{1}{4}$ godziny to **15 minut** – jeden kwadrans.'
+    state: { etap: 2, n: 3, d: 4 }
+    focus: jedna-czesc
+  - title: Trzy czwarte
+    text: 'Bierzemy **3** takie grupy: $3 \cdot 15 = 45$ minut.'
+    state: { etap: 3, n: 3, d: 4 }
+    focus: zapis
+  - title: Twoja kolej
+    text: 'Ile minut to $\frac{2}{3}$ godziny? Ustaw mianownik 3 i licznik 2.'
+    state: { etap: 3, n: 1, d: 4 }
+parts:
+  - id: calosc
+    name: Pasek – całość
+    text: 'Cała wielkość, z której liczymy ułamek. Mianownik mówi, na ile równych części ją dzielimy.'
+  - id: elementy
+    name: Minuty
+    text: 'Tyle samo długości co pasek, ale policzone w minutach.'
+  - id: jedna-czesc
+    name: Jedna część
+    text: 'Dzielimy całość przez **mianownik** – tyle wynosi jedna część.'
+  - id: zapis
+    name: Rachunek
+    text: 'Jedną część mnożymy przez **licznik**.'
+```
+
 ```steps
 title: Ile minut to trzy czwarte godziny?
 steps:
@@ -90,6 +140,47 @@ pairs:
 ## Ułamek grupy i liczby
 
 Ta sama metoda działa dla dowolnej liczby: pieniędzy, uczniów w klasie, stron w książce czy kilometrów trasy!
+
+```scene
+model: matematyka/paski-ulamkow
+title: Ułamek kwoty i ułamek klasy
+caption: Kropki to złotówki albo uczniowie. Przełączaj etapy – najpierw dzielimy przez mianownik, potem mnożymy przez licznik.
+height: 460
+params: { tryb: czesc, ile: 40, n: 2, d: 5, jednostka: zł, nazwa: kieszonkowe }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: całość }, { value: 1, label: dzielimy }, { value: 2, label: jedna część }, { value: 3, label: licznik }]
+steps:
+  - title: Kieszonkowe Igora
+    text: 'Igor ma **40 zł** – 40 kropek, po jednej na złotówkę. Odkłada $\frac{2}{5}$.'
+    state: { ile: 40, n: 2, d: 5, jednostka: zł, nazwa: kieszonkowe, etap: 0 }
+  - title: Jedna piąta
+    text: 'Dzielimy na **5** równych grup: $40 : 5 = 8$ zł w każdej.'
+    state: { ile: 40, n: 2, d: 5, jednostka: zł, nazwa: kieszonkowe, etap: 2 }
+    focus: jedna-czesc
+  - title: Dwie piąte
+    text: 'Dwie grupy to $2 \cdot 8 = 16$ zł. Niezamalowane 3 grupy – $24$ zł – zostają Igorowi.'
+    state: { ile: 40, n: 2, d: 5, jednostka: zł, nazwa: kieszonkowe, etap: 3 }
+    focus: zapis
+  - title: Klasa na kółku
+    text: 'W klasie jest **24** uczniów, $\frac{5}{8}$ chodzi na kółko. Jedna ósma to $24 : 8 = 3$, pięć ósmych to $5 \cdot 3 = 15$ osób.'
+    state: { ile: 24, n: 5, d: 8, jednostka: "", nazwa: klasa, etap: 3 }
+parts:
+  - id: calosc
+    name: Całość
+    text: 'Cała kwota albo cała klasa.'
+  - id: elementy
+    name: Pojedyncze sztuki
+    text: 'Złotówki albo uczniowie – ułożeni na tej samej długości co pasek.'
+  - id: jedna-czesc
+    name: Jedna część
+    text: 'Całość podzielona przez mianownik.'
+  - id: zapis
+    name: Rachunek
+    text: 'Najpierw dzielimy przez mianownik, potem mnożymy przez licznik.'
+```
 
 - **Igor ma $40$ zł kieszonkowego i odłożył $\frac{2}{5}$ tej kwoty do skarbonki.**
   1. Jedna piąta: $40 : 5 = 8$ zł.

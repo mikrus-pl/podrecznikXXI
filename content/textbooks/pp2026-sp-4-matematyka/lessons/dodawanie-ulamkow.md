@@ -16,6 +16,47 @@ Filip otworzył tabliczkę czekolady podzieloną na **8 równych** pasków. Po o
 
 Zauważ, jak prosto to policzyć, gdy wypowiesz nazwy części na głos!
 
+```scene
+model: matematyka/paski-ulamkow
+title: Dosuwamy kawałki na pasek
+caption: Przełącznik „Dosuń” przesuwa kreskowane kawałki na pasek. Suwakami zmienisz, ile kawałków jest na pasku i ile dokładamy.
+height: 440
+params: { tryb: dodaj, d: 8, dzialanie: "+" }
+controls:
+  - { id: a, label: Na pasku, type: slider, min: 0, max: 8, value: 2 }
+  - { id: b, label: Dokładamy, type: slider, min: 0, max: 8, value: 3 }
+  - { id: ruch, label: Dosuń, type: toggle, value: false }
+steps:
+  - title: Dwie ósme
+    text: 'Pasek to cała tabliczka podzielona na **8** pasków. Po obiedzie Filip zjadł **2**: $\frac{2}{8}$.'
+    state: { a: 2, b: 3, ruch: false }
+    focus: pierwszy
+  - title: Trzy ósme czekają
+    text: 'Po treningu zjadł jeszcze **3** paski – kreskowane kawałki na dole to $\frac{3}{8}$.'
+    state: { a: 2, b: 3, ruch: false }
+    focus: dokladane
+  - title: Dosuwamy
+    text: 'Kawałki dosuwają się na pasek. Są **tej samej wielkości** – to wciąż ósme części, tylko jest ich więcej: 5.'
+    state: { a: 2, b: 3, ruch: true }
+  - title: Mianownik bez zmian
+    text: '$\frac{2}{8} + \frac{3}{8} = \frac{2 + 3}{8} = \frac{5}{8}$ – dodajemy liczniki, a nazwa kawałka (ósme) zostaje.'
+    state: { a: 2, b: 3, ruch: true }
+    focus: zapis
+  - title: Dwie połówki
+    text: 'Pasek z 2 części: $\frac{1}{2} + \frac{1}{2} = \frac{2}{2} = 1$ – cały pasek, a nie $\frac{2}{4}$!'
+    state: { d: 2, a: 1, b: 1, ruch: true }
+parts:
+  - id: pierwszy
+    name: Pierwszy ułamek
+    text: 'Kawałki, które już leżą na pasku.'
+  - id: dokladane
+    name: Dokładane kawałki
+    text: 'Mają tę samą wielkość co kawałki na pasku – dlatego mianownik się nie zmienia.'
+  - id: zapis
+    name: Zapis dodawania
+    text: 'Dodajemy **liczniki**, mianownik przepisujemy.'
+```
+
 ```steps
 title: Dlaczego mianownik zostaje bez zmian?
 steps:
@@ -66,6 +107,53 @@ text: 'Aby dodać lub odjąć ułamki o **jednakowych mianownikach**, dodajemy l
 ```
 
 A co zrobić, gdy odejmujemy ułamek od **całej jedności**, na przykład $1 - \frac{3}{7}$? Albo gdy w dodawaniu przekroczymy jedność, na przykład $\frac{5}{6} + \frac{4}{6}$? Odsłoń kolejne kroki!
+
+```scene
+model: matematyka/paski-ulamkow
+title: Od całości i przez całość
+caption: Wybierz działanie i przełącz „Dosuń / zabierz”. Gdy kawałki nie mieszczą się na pasku, przechodzą na następny – to kolejna całość.
+height: 440
+params: { tryb: dodaj, d: 7, dzialanie: "−", a: 7, b: 3 }
+controls:
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    options: [{ value: "+", label: dodawanie }, { value: "−", label: odejmowanie }]
+  - { id: a, label: Na pasku, type: slider, min: 0, max: 9, value: 7 }
+  - { id: b, label: Dokładamy / zabieramy, type: slider, min: 0, max: 9, value: 3 }
+  - { id: ruch, label: Dosuń / zabierz, type: toggle, value: false }
+steps:
+  - title: Cała jedność
+    text: 'Cały pasek pocięty na **7** kawałków, wszystkie zamalowane: $1 = \frac{7}{7}$.'
+    state: { d: 7, dzialanie: "−", a: 7, b: 3, ruch: false }
+  - title: Zabieramy trzy siódme
+    text: 'Trzy kawałki zjeżdżają z paska. Zostały 4: $1 - \frac{3}{7} = \frac{7}{7} - \frac{3}{7} = \frac{4}{7}$.'
+    state: { d: 7, dzialanie: "−", a: 7, b: 3, ruch: true }
+    focus: zapis
+  - title: Pięć szóstych i cztery szóste
+    text: 'Na pasku z 6 kawałków jest $\frac{5}{6}$, dokładamy $\frac{4}{6}$. Zmieszczą się?'
+    state: { d: 6, dzialanie: "+", a: 5, b: 4, ruch: false }
+  - title: Przez całość
+    text: 'Jeden kawałek domyka pasek – mamy **1 całość**. Pozostałe 3 przechodzą na następny pasek: $\frac{9}{6} = 1\frac{3}{6} = 1\frac{1}{2}$.'
+    state: { d: 6, dzialanie: "+", a: 5, b: 4, ruch: true }
+    focus: druga-calosc
+  - title: Twoja kolej
+    text: 'Ustaw $\frac{7}{9} - \frac{4}{9}$ i zabierz kawałki. Czy wynik da się skrócić?'
+    state: { d: 9, dzialanie: "−", a: 7, b: 4, ruch: false }
+parts:
+  - id: pierwszy
+    name: Kawałki na pasku
+    text: 'Pierwszy ułamek. Cały zamalowany pasek to $1$.'
+  - id: dokladane
+    name: Dokładane lub zabrane kawałki
+    text: 'Przy dodawaniu dosuwamy je na pasek, przy odejmowaniu zjeżdżają z paska.'
+  - id: druga-calosc
+    name: Następna całość
+    text: 'Gdy pierwszy pasek jest pełny, kolejne kawałki trafiają na **drugą całość** – wynik jest większy od $1$.'
+  - id: zapis
+    name: Zapis
+    text: 'Działamy na licznikach, mianownik zostaje. Na końcu wyłączamy całości i skracamy.'
+```
 
 ```steps
 title: Jedność w przebraniu i wynik większy od 1

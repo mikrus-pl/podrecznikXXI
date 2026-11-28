@@ -19,6 +19,52 @@ Nina, Bartek i Igor upiekli w jednakowych foremkach trzy takie same blachy czeko
 
 Kto zjadł najwięcej? Nikt! Każdy zjadł dokładnie **połowę** swojej blachy, tylko inaczej pokrojoną.
 
+```scene
+model: matematyka/paski-ulamkow
+title: Dokładamy cięcia
+caption: Suwak „Ile razy drobniej” przecina każdy kawałek dolnego paska na mniejsze. Zamalowana długość zostaje ta sama.
+height: 440
+params: { tryb: rowne, n: 1, d: 2 }
+controls:
+  - { id: razy, label: Ile razy drobniej, type: slider, min: 1, max: 6, value: 1 }
+  - { id: n, label: Licznik, type: slider, min: 0, max: 6, value: 1 }
+  - { id: d, label: Mianownik, type: slider, min: 1, max: 6, value: 2 }
+steps:
+  - title: Połowa
+    text: 'Pasek pocięty na **2** równe części, zamalowana **1**: to $\frac{1}{2}$. Dolny pasek jest na razie taki sam.'
+    state: { n: 1, d: 2, razy: 1 }
+  - title: Każdy kawałek na dwa
+    text: 'Każdą część dolnego paska przecinamy na **2**. Kawałków jest 4, zamalowane 2: $\frac{2}{4}$.'
+    state: { n: 1, d: 2, razy: 2 }
+    focus: ciecia
+  - title: Każdy kawałek na trzy
+    text: 'Teraz każdą z 2 części tniemy na **3**: kawałków $2 \cdot 3 = 6$, zamalowanych $1 \cdot 3 = 3$. Mamy $\frac{3}{6}$.'
+    state: { n: 1, d: 2, razy: 3 }
+  - title: Ta sama długość
+    text: 'Przerywana linia się nie przesunęła: $\frac{1}{2} = \frac{2}{4} = \frac{3}{6}$. Zmieniły się tylko cięcia.'
+    state: { n: 1, d: 2, razy: 3 }
+    focus: zapis
+  - title: Dwie trzecie w dwunastych
+    text: 'Każdą trzecią część tniemy na **4**: $\frac{2}{3} = \frac{2 \cdot 4}{3 \cdot 4} = \frac{8}{12}$.'
+    state: { n: 2, d: 3, razy: 4 }
+  - title: Twoja kolej
+    text: 'Ustaw $\frac{3}{4}$ i znajdź suwakiem ułamek o mianowniku 8. Czytaj od dołu do góry – to **skracanie**: $\frac{6}{8} = \frac{3}{4}$.'
+    state: { n: 3, d: 4, razy: 1 }
+parts:
+  - id: przed
+    name: Pasek przed cięciem
+    text: 'Ułamek, od którego zaczynamy.'
+  - id: po
+    name: Pasek po cięciu
+    text: 'Ta sama zamalowana długość, ale **więcej i mniejszych** kawałków.'
+  - id: ciecia
+    name: Nowe cięcia
+    text: 'Każdą część przecinamy na tyle samo kawałków – dlatego licznik i mianownik mnożymy przez **tę samą** liczbę.'
+  - id: zapis
+    name: Rozszerzanie
+    text: 'Licznik i mianownik pomnożone przez tę samą liczbę – wartość ułamka się nie zmienia.'
+```
+
 ```steps
 title: Skąd biorą się ułamki równe?
 steps:

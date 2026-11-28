@@ -17,6 +17,47 @@ Na urodzinach Mai na stole zostały kawałki pizzy – każda pizza była pokroj
 
 Jak zapisać, ile pizzy zostało? Siedem ćwiartek to $\frac{7}{4}$ pizzy. Zauważ, że licznik ($7$) jest większy od mianownika ($4$). To znaczy, że pizzy jest **więcej niż jedna cała**!
 
+```scene
+model: matematyka/rozmienianie-calosci
+title: Siedem ćwiartek i jedna cała pizza
+caption: Przełącznik „Pokrój całe” kroi każdą całą pizzę na ćwiartki albo składa ćwiartki z powrotem w całe. Suwakami zmienisz liczbę całych i kawałków.
+height: 440
+params: { tryb: zamiana, d: 4, c: 1, n: 3, ksztalt: kolo }
+controls:
+  - { id: c, label: Całe pizze, type: slider, min: 0, max: 4, value: 1 }
+  - { id: n, label: Ćwiartki, type: slider, min: 0, max: 3, value: 3 }
+  - { id: pokroj, label: Pokrój całe, type: toggle, value: true }
+  - { id: rachunek, label: Pokaż rachunek, type: toggle, value: false }
+steps:
+  - title: Siedem ćwiartek
+    text: 'Na talerzach leży **7 ćwiartek** – policz numerki. Każdy kawałek to $\frac{1}{4}$ pizzy, więc razem $\frac{7}{4}$.'
+    state: { c: 1, n: 3, pokroj: true, rachunek: false }
+  - title: Składamy całą
+    text: 'Cztery ćwiartki zsuwają się na jeden talerz i tworzą **1 całą** pizzę, bo $\frac{4}{4} = 1$.'
+    state: { c: 1, n: 3, pokroj: false, rachunek: false }
+    focus: calosci
+  - title: Reszta
+    text: 'Zostały jeszcze **3 ćwiartki** – na drugim talerzu brakuje jednej do pełnej pizzy.'
+    state: { c: 1, n: 3, pokroj: false, rachunek: false }
+    focus: czesci
+  - title: Ten sam stos, dwa zapisy
+    text: 'Pod rysunkiem: $7 : 4 = 1$ reszty $3$, więc $\frac{7}{4} = 1\frac{3}{4}$.'
+    state: { c: 1, n: 3, pokroj: false, rachunek: true }
+  - title: Szarlotka Hani
+    text: 'Teraz **11 ćwiartek**. Przełącz „Pokrój całe” i sprawdź, ile całych da się złożyć: $\frac{11}{4} = 2\frac{3}{4}$.'
+    state: { c: 2, n: 3, pokroj: true, rachunek: true }
+parts:
+  - id: calosci
+    name: Całe pizze
+    text: 'Cała pizza to **4 ćwiartki** złożone razem: $\frac{4}{4} = 1$. Po pokrojeniu jej kawałki dostają numerki.'
+  - id: czesci
+    name: Ćwiartki, które zostały
+    text: 'Za mało, żeby złożyć całą – to część ułamkowa liczby mieszanej, np. $\frac{3}{4}$.'
+  - id: zapis
+    name: Zapis
+    text: 'Ułamek niewłaściwy i liczba mieszana opisują **tę samą** ilość pizzy.'
+```
+
 ```steps
 title: Z siedmiu ćwiartek składamy całą pizzę
 steps:
@@ -111,6 +152,44 @@ tolerance: 0.01
 ## Zamiana liczby mieszanej na ułamek niewłaściwy
 
 Czasem potrzebujemy zrobić dokładnie odwrotną rzecz: zamienić liczbę mieszaną na jeden ułamek niewłaściwy. Na przykład Filip kupił $2\frac{3}{5}$ czekolady (dwie całe tabliczki i trzy piąte trzeciej). Każda tabliczka dzieli się na **5** równych pasków. Ile pojedynczych pasków ma razem Filip?
+
+```scene
+model: matematyka/rozmienianie-calosci
+title: Łamiemy całe tabliczki
+caption: Włącz „Połam całe”, żeby każdą całą tabliczkę połamać na paski. Numerki pokazują, ile pasków jest razem.
+height: 440
+params: { tryb: zamiana, d: 5, c: 2, n: 3, ksztalt: pasek }
+controls:
+  - { id: c, label: Całe tabliczki, type: slider, min: 0, max: 3, value: 2 }
+  - { id: n, label: Paski, type: slider, min: 0, max: 4, value: 3 }
+  - { id: pokroj, label: Połam całe, type: toggle, value: false }
+  - { id: rachunek, label: Pokaż rachunek, type: toggle, value: false }
+steps:
+  - title: Dwie całe i trzy paski
+    text: 'Filip ma **2 całe** tabliczki i **3 paski** trzeciej: $2\frac{3}{5}$ tabliczki.'
+    state: { d: 5, c: 2, n: 3, pokroj: false, rachunek: false }
+  - title: Łamiemy całe
+    text: 'Każdą całą tabliczkę łamiemy na **5** pasków. Policz numerki – pasków jest razem **13**.'
+    state: { d: 5, c: 2, n: 3, pokroj: true, rachunek: false }
+    focus: calosci
+  - title: Rachunek
+    text: 'Z 2 całych mamy $2 \cdot 5 = 10$ pasków, do tego 3: $2\frac{3}{5} = \frac{2 \cdot 5 + 3}{5} = \frac{13}{5}$.'
+    state: { d: 5, c: 2, n: 3, pokroj: true, rachunek: true }
+    focus: zapis
+  - title: Twoja kolej
+    text: 'Tabliczki po **7** pasków: ile pasków to $3\frac{2}{7}$? Najpierw zgadnij, potem przełącz „Połam całe”.'
+    state: { d: 7, c: 3, n: 2, pokroj: false, rachunek: false }
+parts:
+  - id: calosci
+    name: Całe tabliczki
+    text: 'Jedna cała tabliczka to tyle pasków, ile wynosi **mianownik**.'
+  - id: czesci
+    name: Paski trzeciej tabliczki
+    text: 'Te paski zapisujemy w **liczniku** części ułamkowej.'
+  - id: zapis
+    name: Zapis
+    text: 'Całe razy mianownik plus licznik – to nowy licznik. Mianownik się nie zmienia.'
+```
 
 ```steps
 title: Kroimy całości na równe części

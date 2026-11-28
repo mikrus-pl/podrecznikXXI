@@ -22,6 +22,53 @@ $$
 
 **Sytuacja 2 – tyle samo kawałków, ale inna wielkość!** Pola dzieli jedną pizzę po równo na **3 osoby** – każda dostaje $\frac{1}{3}$ pizzy. Przy stoliku obok Staś dzieli taką samą pizzę po równo na **5 osób** – każda dostaje $\frac{1}{5}$ pizzy. Kto ma na talerzu większy kawałek?
 
+```scene
+model: matematyka/paski-ulamkow
+title: Dwa paski tej samej długości
+caption: Oba paski to ta sama całość. Przerywane linie pokazują, gdzie kończy się zamalowana część. Zmieniaj liczniki i mianowniki suwakami.
+height: 460
+params: { tryb: porownaj }
+controls:
+  - { id: n1, label: Licznik u góry, type: slider, min: 0, max: 12, value: 3 }
+  - { id: d1, label: Mianownik u góry, type: slider, min: 1, max: 12, value: 8 }
+  - { id: n2, label: Licznik na dole, type: slider, min: 0, max: 12, value: 5 }
+  - { id: d2, label: Mianownik na dole, type: slider, min: 1, max: 12, value: 8 }
+steps:
+  - title: Jednakowe kawałki
+    text: 'Oba paski pocięto na **8** równych kawałków. Lena ma 3 kawałki, Antek 5 – kawałki są takie same, więc $\frac{3}{8} < \frac{5}{8}$.'
+    state: { n1: 3, d1: 8, n2: 5, d2: 8, polowa: false }
+  - title: Ten sam licznik
+    text: 'Teraz po **1** kawałku. Górny pasek pocięto na 3, dolny na 5. Spójrz na klamry: kawałek z trzech jest dłuższy.'
+    state: { n1: 1, d1: 3, n2: 1, d2: 5, polowa: false }
+    focus: kawalek
+  - title: Więcej części – mniejszy kawałek
+    text: 'Tę samą całość podzielono między więcej osób, więc każdy kawałek jest mniejszy: $\frac{1}{3} > \frac{1}{5}$.'
+    state: { n1: 1, d1: 3, n2: 1, d2: 5, polowa: false }
+    focus: znak
+  - title: Po dwa kawałki
+    text: 'Dwa duże kawałki to więcej niż dwa małe: $\frac{2}{3} > \frac{2}{5}$.'
+    state: { n1: 2, d1: 3, n2: 2, d2: 5, polowa: false }
+  - title: Trzy czwarte i trzy siódme
+    text: 'Liczniki równe (3), mianowniki różne. Mniejszy mianownik – większe kawałki: $\frac{3}{4} > \frac{3}{7}$.'
+    state: { n1: 3, d1: 4, n2: 3, d2: 7, polowa: false }
+  - title: Twoja kolej
+    text: 'Ustaw u góry $\frac{5}{8}$, a na dole $\frac{2}{5}$. Który pasek sięga dalej niż do połowy?'
+    state: { n1: 5, d1: 8, n2: 2, d2: 5, polowa: true }
+parts:
+  - id: pasek-gorny
+    name: Górny pasek
+    text: 'Cały pasek to **jedna całość**. Mianownik mówi, na ile równych kawałków go pocięto, licznik – ile zamalowano.'
+  - id: pasek-dolny
+    name: Dolny pasek
+    text: 'Ma **tę samą długość** co górny – porównujemy części tej samej całości.'
+  - id: kawalek
+    name: Jeden kawałek
+    text: 'Im więcej kawałków w pasku, tym **krótszy** każdy z nich.'
+  - id: znak
+    name: Znak porównania
+    text: 'Większy jest ten ułamek, którego zamalowana część sięga **dalej w prawo**.'
+```
+
 ```steps
 title: Dlaczego 1/3 jest większa od 1/5?
 steps:
