@@ -6,6 +6,18 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-28
+
+### Dodano
+
+- **Domknięcie całego podręcznika biologii dla klasy VII (62/62 lekcji, 100%)** – dopisano wszystkie 54 brakujące jednostki (status `szkic`), nie modyfikując ośmiu istniejących lekcji rozdziału 1:
+  - **Komórka – cegiełka życia (+1 jednostka → 9/9):** *Sprawdzian: komórka*.
+  - **Tkanki, narządy, układy (11 jednostek):** nabłonek, tkanki mięśniowe, kość/chrząstka/tłuszcz, krew, tkanka nerwowa, laboratorium rozpoznawania tkanek pod mikroskopem, mapa 13 narządów człowieka, komórki macierzyste i rozrodcze, organizm jako całość, powtórka i sprawdzian.
+  - **Pokarm, tlen i ruch (12 jednostek):** składniki pokarmu i etykiety napojów, droga pokarmu, trawienie, wchłanianie i mikrobiota jelitowa, układ oddechowy, serce i naczynia, droga tlenu i oddychanie komórkowe, laboratorium wysiłku, tętna i oddechu, szkielet, mięśnie i stawy, weryfikacja mitów o jedzeniu i ruchu, powtórka i sprawdzian.
+  - **Sterowanie i zmysły (9 jednostek):** układ nerwowy, mózg/móżdżek/pień/rdzeń, odruchy, oko, ucho, laboratorium współpracy zmysłów (wzrok + równowaga, smak + węch), światło, ekrany i sen (z 7-dniowym planem obserwacji czasu ekranowego), powtórka i sprawdzian.
+  - **Homeostaza – sztuka równowagi (8 jednostek):** homeostaza i skóra, laboratorium czułości dotyku, nerki i wydalanie, hormony, insulina i glukagon (oraz profilaktyka cukrzycy typu 2), termoregulacja i gospodarka wodna, powtórka i sprawdzian.
+  - **Rozmnażanie, dojrzewanie i zdrowie (13 jednostek):** narządy rozrodcze i hormony płciowe, dojrzewanie i higiena, cykl miesiączkowy, zapłodnienie i ciąża, definicja zdrowia WHO i wyzwania młodzieży, 5 dróg zakażenia i profilaktyka STI, epidemie i szczepienia, profilaktyka (UV i wczesna diagnostyka), zaburzenia odżywiania i mądre wsparcie, substancje psychoaktywne, stres, odpoczynek i kontakt z przyrodą, projekt prozdrowotny oraz sprawdzian.
+
 ## [0.1.1] – 2026-11-27
 
 ### Zmieniono

@@ -8,13 +8,13 @@
   "variant": null,
   "title": "Biologia",
   "subtitle": "Klasa VII – od komórki do zdrowia człowieka, podstawa programowa 2026",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "w-budowie",
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "authors": [
     "Zespół Podręcznik XXI"
   ],
-  "description": "Od mikroskopu i pojedynczej komórki przez tkanki, narządy i współpracujące układy aż po równowagę organizmu i zdrowie – z modelami 3D, wirtualnym mikroskopem i doświadczeniami.",
+  "description": "Kompletny podręcznik biologii dla klasy VII (6 rozdziałów, 62 gotowe jednostki): od mikroskopu i pojedynczej komórki przez tkanki, narządy, odżywianie, oddychanie, krążenie i ruch, układ nerwowy i zmysły, homeostazę i hormony aż po dojrzewanie, profilaktykę i zdrowie człowieka.",
   "chapters": [
     {
       "id": "komorka",
@@ -122,13 +122,14 @@
             "1.2",
             "2.1",
             "9.1"
-          ]
+          ],
+          "summary": "Zebranie wiadomości o mikroskopie, budowie komórek, teorii komórkowej i poziomach organizacji przed sprawdzianem."
         },
         {
           "id": "sprawdzian-komorka",
           "title": "Sprawdzian: komórka",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "1.1",
@@ -136,7 +137,8 @@
             "2.1",
             "9.1",
             "2.4"
-          ]
+          ],
+          "summary": "Sprawdzian przekrojowy z rozdziału o metodzie naukowej, mikroskopie, budowie czterech typów komórek i poziomach organizacji."
         }
       ]
     },
@@ -152,118 +154,129 @@
           "id": "tkanka-nablonkowa",
           "title": "Nabłonek – żywa powłoka ciała",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
-          ]
+          ],
+          "summary": "Ściśle ułożone komórki nabłonka jednowarstwowego i wielowarstwowego oraz ich funkcje ochronne, transportowe i wydzielnicze."
         },
         {
           "id": "tkanki-miesniowe",
           "title": "Tkanki mięśniowe – komórki, które się kurczą",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
-          ]
+          ],
+          "summary": "Jak kurczą się włókna mięśniowe i czym różnią się tkanki: szkieletowa, gładka oraz poprzecznie prążkowana serca."
         },
         {
           "id": "kosc-chrzastka-tluszcz",
           "title": "Kość, chrząstka i tłuszcz – tkanki łączne",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
-          ]
+          ],
+          "summary": "Rola substancji międzykomórkowej w tkankach łącznych: twarda kość, sprężysta chrząstka i zapasowa tkanka tłuszczowa."
         },
         {
           "id": "krew",
           "title": "Krew – tkanka, która płynie",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
-          ]
+          ],
+          "summary": "Płynna tkanka łączna pod mikroskopem: osocze, erytrocyty, leukocyty, płytki krwi i mechanizm krzepnięcia."
         },
         {
           "id": "tkanka-nerwowa",
           "title": "Tkanka nerwowa – przewody sygnałów",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2"
-          ]
+          ],
+          "summary": "Budowa neuronu (dendryty, ciało, akson z osłonką mielinową, synapsa), droga impulsu i rola komórek glejowych."
         },
         {
           "id": "tkanki-pod-mikroskopem",
           "title": "Laboratorium: rozpoznaj tkankę pod mikroskopem",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2",
             "1.2"
-          ]
+          ],
+          "summary": "Klucz detektywistyczny do rozpoznawania siedmiu tkanek człowieka pod mikroskopem i zasady dokumentowania obserwacji."
         },
         {
           "id": "narzady-czlowieka",
           "title": "Mapa narządów człowieka",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.3"
-          ]
+          ],
+          "summary": "Położenie i funkcje trzynastu kluczowych narządów człowieka oraz najczęstsze pułapki lokalizacyjne."
         },
         {
           "id": "komorki-macierzyste-i-rozrodcze",
           "title": "Komórki macierzyste i komórki rozrodcze",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.p1.1",
             "2.p1.2"
-          ]
+          ],
+          "summary": "Rola komórek macierzystych w wzroście i regeneracji oraz porównanie komórek somatycznych (46) i gamet (23)."
         },
         {
           "id": "organizm-jako-calosc",
           "title": "Organizm – współpraca wszystkich układów",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.4",
             "2.3"
-          ]
+          ],
+          "summary": "Hierarchia budowy od komórki do organizmu i jednoczesna współpraca wszystkich układów w codziennych sytuacjach."
         },
         {
           "id": "powtorka-tkanki",
           "title": "Powtórka: od tkanki do układu narządów",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2",
             "2.3",
             "2.4"
-          ]
+          ],
+          "summary": "Porównanie siedmiu tkanek, przegląd trzynastu narządów, fiszki i ćwiczenia przed sprawdzianem."
         },
         {
           "id": "sprawdzian-tkanki",
           "title": "Sprawdzian: tkanki i narządy",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "2.2",
             "2.3",
             "2.4"
-          ]
+          ],
+          "summary": "Sprawdzian działu 2: rozpoznawanie tkanek, mapa narządów oraz współpraca układów narządów."
         }
       ]
     },
@@ -279,135 +292,147 @@
           "id": "skladniki-pokarmu",
           "title": "Co jest w jedzeniu? Składniki pokarmu",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.p1.1",
             "7.p1.1"
-          ]
+          ],
+          "summary": "Węglowodany, błonnik, białka, tłuszcze, woda, wybrane minerały i witaminy oraz analiza etykiet napojów."
         },
         {
           "id": "droga-pokarmu",
           "title": "Podróż kanapki przez przewód pokarmowy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.1"
-          ]
+          ],
+          "summary": "Podróż kęsa przez przewód pokarmowy od jamy ustnej po jelito grube oraz rola wątroby i trzustki."
         },
         {
           "id": "trawienie-i-wchlanianie",
           "title": "Trawienie, wchłanianie i bakterie jelitowe",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.1",
             "3.p1.2"
-          ]
+          ],
+          "summary": "Enzymy trawienne, kosmki jelitowe oraz znaczenie mikrobioty jelitowej w wytwarzaniu witaminy K i witamin z grupy B."
         },
         {
           "id": "uklad-oddechowy",
           "title": "Wdech i wydech – układ oddechowy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.2"
-          ]
+          ],
+          "summary": "Droga powietrza do pęcherzyków płucnych, mechanizm pracy przepony podczas wdechu i wydechu oraz wymiana gazowa."
         },
         {
           "id": "serce-i-naczynia",
           "title": "Serce i naczynia krwionośne",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.2"
-          ]
+          ],
+          "summary": "Budowa serca z zastawkami, tętnice, żyły i naczynia włosowate oraz obieg płucny i ustrojowy."
         },
         {
           "id": "droga-tlenu",
           "title": "Droga tlenu i energia z pokarmu",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.2"
-          ]
+          ],
+          "summary": "Spotkanie glukozy i tlenu w mitochondriach, oddychanie komórkowe jako źródło energii i powrotna droga CO₂."
         },
         {
           "id": "wysilek-tetno-oddech",
           "title": "Laboratorium: wysiłek, tętno i oddechy",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.3",
             "5.p1.3",
             "1.2"
-          ]
+          ],
+          "summary": "Badanie zmian tętna, częstości oddechów i wysycenia krwi tlenem pod wpływem aktywności fizycznej."
         },
         {
           "id": "szkielet",
           "title": "Szkielet – rusztowanie ciała",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.4",
             "3.p1.3"
-          ]
+          ],
+          "summary": "Funkcje i podział szkieletu, skład chemiczny kości (wapń a kolagen), wzrost kości i profilaktyka wad postawy."
         },
         {
           "id": "miesnie-i-stawy",
           "title": "Mięśnie, ścięgna i stawy – jak się poruszamy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.4",
             "3.p1.4"
-          ]
+          ],
+          "summary": "Budowa stawów, ścięgna, antagonistyczna praca mięśni (biceps–triceps) oraz uwalnianie ciepła podczas skurczu."
         },
         {
           "id": "mity-o-jedzeniu",
           "title": "Mity o jedzeniu i ruchu: jak sprawdzać informacje",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.p1.5",
             "1.p1.3",
             "3.4"
-          ]
+          ],
+          "summary": "Pięć zasad krytycznego sprawdzania medialnych porad i reklam dotyczących diet, suplementów i aktywności."
         },
         {
           "id": "powtorka-pokarm-tlen-ruch",
           "title": "Powtórka: materia i energia w organizmie",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.1",
             "3.2",
             "3.3",
             "3.4"
-          ]
+          ],
+          "summary": "Zintegrowane podsumowanie trawienia, oddychania, krążenia, oddychania komórkowego oraz układu ruchu."
         },
         {
           "id": "sprawdzian-pokarm-tlen-ruch",
           "title": "Sprawdzian: pokarm, tlen i ruch",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "3.1",
             "3.2",
             "3.3",
             "3.4"
-          ]
+          ],
+          "summary": "Sprawdzian działu 3 z układów pokarmowego, oddechowego, krwionośnego i ruchu."
         }
       ]
     },
@@ -423,99 +448,108 @@
           "id": "uklad-nerwowy",
           "title": "Układ nerwowy – sieć sterowania",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.1"
-          ]
+          ],
+          "summary": "Podział na ośrodkowy i obwodowy układ nerwowy oraz działanie układu somatycznego i autonomicznego."
         },
         {
           "id": "mozg-i-rdzen",
           "title": "Mózg, móżdżek, pień mózgu i rdzeń kręgowy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.1"
-          ]
+          ],
+          "summary": "Zadania płatów kory mózgowej, móżdżku, pnia mózgu i rdzenia kręgowego oraz struktury chroniące OUN."
         },
         {
           "id": "odruchy",
           "title": "Odruchy – szybciej niż myśl",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.2"
-          ]
+          ],
+          "summary": "Droga impulsu w łuku odruchowym oraz porównanie wrodzonych odruchów bezwarunkowych i wyuczonych warunkowych."
         },
         {
           "id": "oko",
           "title": "Jak powstaje obraz? Oko",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.3"
-          ]
+          ],
+          "summary": "Budowa gałki ocznej, akomodacja soczewki, czopki i pręciki, powstawanie obrazu na siatkówce oraz wady wzroku."
         },
         {
           "id": "ucho",
           "title": "Jak słyszymy? Ucho",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.3"
-          ]
+          ],
+          "summary": "Droga fali dźwiękowej przez ucho zewnętrzne, środkowe i ślimak, narząd równowagi oraz ochrona słuchu przed hałasem."
         },
         {
           "id": "zmysly-pracuja-razem",
           "title": "Laboratorium: zmysły pracują razem",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.4",
             "1.2"
-          ]
+          ],
+          "summary": "Eksperymenty badające rolę wzroku w równowadze oraz współdziałanie smaku i węchu."
         },
         {
           "id": "swiatlo-ekrany-sen",
           "title": "Światło, ekrany i sen",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.p1.1",
             "p1.5"
-          ]
+          ],
+          "summary": "Rytm dobowy, melatonina, wpływ niebieskiego światła ekranów na sen oraz 7-dniowy plan higieny cyfrowej."
         },
         {
           "id": "powtorka-nerwy-i-zmysly",
           "title": "Powtórka: sterowanie i zmysły",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.1",
             "4.2",
             "4.3",
             "4.4"
-          ]
+          ],
+          "summary": "Powtórzenie budowy układu nerwowego, odruchów, oka, ucha i współpracy zmysłów."
         },
         {
           "id": "sprawdzian-nerwy-i-zmysly",
           "title": "Sprawdzian: sterowanie i zmysły",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "4.1",
             "4.2",
             "4.3",
             "4.4"
-          ]
+          ],
+          "summary": "Sprawdzian działu 4 ze sterowania nerwowego, odruchów i narządów zmysłów."
         }
       ]
     },
@@ -531,70 +565,76 @@
           "id": "homeostaza-i-skora",
           "title": "Homeostaza i skóra",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.1"
-          ]
+          ],
+          "summary": "Czym jest homeostaza oraz jak warstwowa budowa skóry realizuje funkcje ochronną, zmysłową, termoregulacyjną i wydalniczą."
         },
         {
           "id": "receptory-dotyku",
           "title": "Laboratorium: gdzie dotyk jest najczulszy?",
           "kind": "laboratorium",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.2",
             "1.2"
-          ]
+          ],
+          "summary": "Doświadczalne badanie zagęszczenia receptorów dotyku na kończynie górnej metodą dwóch punktów."
         },
         {
           "id": "nerki-i-wydalanie",
           "title": "Nerki i wydalanie",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.3"
-          ]
+          ],
+          "summary": "Wydalanie a defekacja, narządy układu wydalniczego oraz filtracja i odzyskiwanie wody i glukozy w nefronach."
         },
         {
           "id": "hormony",
           "title": "Hormony – chemiczni posłańcy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.4"
-          ]
+          ],
+          "summary": "Współpraca układu hormonalnego z krwią oraz funkcje tyroksyny, insuliny, glukagonu i adrenaliny."
         },
         {
           "id": "insulina-i-glukagon",
           "title": "Insulina i glukagon pilnują cukru we krwi",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.5",
             "5.p1.2"
-          ]
+          ],
+          "summary": "Antagonistyczna regulacja poziomu glukozy we krwi oraz rola stylu życia w zapobieganiu cukrzycy typu 2."
         },
         {
           "id": "temperatura-i-woda",
           "title": "Stała temperatura i woda w organizmie",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.6",
             "5.p1.1"
-          ]
+          ],
+          "summary": "Współdziałanie skóry i układów narządów w termoregulacji i bilansie wodnym oraz fizjologia środków przeciw poceniu."
         },
         {
           "id": "powtorka-homeostaza",
           "title": "Powtórka: homeostaza",
           "kind": "powtorka",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.1",
@@ -602,13 +642,14 @@
             "5.4",
             "5.5",
             "5.6"
-          ]
+          ],
+          "summary": "Zebranie mechanizmów równowagi wewnętrznej: skóra, nerki, hormony, cukier we krwi, temperatura i woda."
         },
         {
           "id": "sprawdzian-homeostaza",
           "title": "Sprawdzian: homeostaza",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "5.1",
@@ -616,7 +657,8 @@
             "5.4",
             "5.5",
             "5.6"
-          ]
+          ],
+          "summary": "Sprawdzian działu 5 z homeostazy, skóry, wydalania i regulacji hormonalnej."
         }
       ]
     },
@@ -633,137 +675,149 @@
           "id": "narzady-rozrodcze",
           "title": "Narządy rozrodcze i hormony płciowe",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "6.1"
-          ]
+          ],
+          "summary": "Budowa i funkcje żeńskich oraz męskich narządów rozrodczych i rola estrogenów, progesteronu oraz testosteronu."
         },
         {
           "id": "dojrzewanie",
           "title": "Dojrzewanie – czas zmian",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "6.p1.1",
             "6.p1.4"
-          ]
+          ],
+          "summary": "Zmiany fizyczne, psychiczne i społeczne okresu dojrzewania oraz codzienne zasady higieny osobistej."
         },
         {
           "id": "cykl-miesiaczkowy",
           "title": "Cykl miesiączkowy",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "6.2"
-          ]
+          ],
+          "summary": "Cztery fazy cyklu miesiączkowego, fizjologiczna zmienność jego długości oraz czynniki wpływające na przebieg cyklu."
         },
         {
           "id": "zaplodnienie-i-ciaza",
           "title": "Od zapłodnienia do narodzin",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "6.3",
             "6.p1.2"
-          ]
+          ],
+          "summary": "Rola gamet w zapłodnieniu, łożysko i błony płodowe, czynniki wpływające na ciążę oraz znaczenie badań kontrolnych."
         },
         {
           "id": "czym-jest-zdrowie",
           "title": "Czym jest zdrowie?",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.1",
             "7.p1.2"
-          ]
+          ],
+          "summary": "Definicja zdrowia WHO, wpływ stylu życia oraz świadomość wyzwań zdrowotnych fizycznych i psychicznych młodzieży."
         },
         {
           "id": "drogi-zakazenia",
           "title": "Jak szerzą się choroby zakaźne",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.2",
             "6.p1.3"
-          ]
+          ],
+          "summary": "Czynniki chorobotwórcze, pięć dróg zakażenia z przykładami chorób oraz zasady profilaktyki chorób przenoszonych drogą płciową."
         },
         {
           "id": "epidemie-i-szczepienia",
           "title": "Epidemie i szczepienia",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.5",
             "1.p1.1"
-          ]
+          ],
+          "summary": "Zagrożenia epidemiczne (grypa, COVID-19), rola szczepień, izolacji i badań naukowych w zdrowiu publicznym."
         },
         {
           "id": "profilaktyka",
           "title": "Profilaktyka – zdrowie na lata",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.3",
             "7.p1.4",
             "7.p1.5"
-          ]
+          ],
+          "summary": "Badania profilaktyczne, ochrona skóry przed promieniowaniem UV oraz znaczenie wczesnej diagnostyki nowotworów."
         },
         {
           "id": "zaburzenia-odzywiania",
           "title": "Zaburzenia odżywiania – jak rozpoznać i jak pomóc",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.4"
-          ]
+          ],
+          "summary": "Przyczyny, objawy i skutki anoreksji, bulimii i ortoreksji oraz mądre wspieranie i szukanie pomocy specjalistycznej."
         },
         {
           "id": "substancje-psychoaktywne",
           "title": "Alkohol, nikotyna, narkotyki – co robią z organizmem",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.p1.6"
-          ]
+          ],
+          "summary": "Wpływ alkoholu, nikotyny (w tym z e-papierosów), narkotyków, dopalaczy i kofeiny na dojrzewający organizm."
         },
         {
           "id": "stres-i-przyroda",
           "title": "Stres, odpoczynek i kontakt z przyrodą",
           "kind": "lekcja",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "7.p1.3",
             "4.p1.2",
             "7.p1.7"
-          ]
+          ],
+          "summary": "Pobudzenie i relaksacja w autonomicznym układzie nerwowym, radzenie sobie ze stresem i udokumentowane korzyści z kontaktu z przyrodą."
         },
         {
           "id": "projekt-zdrowie",
           "title": "Projekt: zdrowie moje i innych",
           "kind": "projekt",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "p1.1",
             "p1.1.b"
-          ]
+          ],
+          "summary": "Przewodnik realizacji projektu prozdrowotnego dla klasy lub społeczności lokalnej z oceną jego efektów."
         },
         {
           "id": "sprawdzian-rozwoj-i-zdrowie",
           "title": "Sprawdzian: rozmnażanie i zdrowie",
           "kind": "sprawdzian",
-          "status": "plan",
+          "status": "szkic",
           "minutes": 45,
           "requirements": [
             "6.1",
@@ -773,7 +827,8 @@
             "7.2",
             "7.3",
             "7.5"
-          ]
+          ],
+          "summary": "Sprawdzian działu 6 z rozmnażania, cyklu miesiączkowego, ciąży, definicji zdrowia, dróg zakażenia, profilaktyki i szczepień."
         }
       ]
     }
