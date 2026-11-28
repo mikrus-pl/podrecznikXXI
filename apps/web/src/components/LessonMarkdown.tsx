@@ -1,4 +1,4 @@
-import { isValidElement, memo, useMemo, type ReactElement, type ReactNode } from "react";
+import { isValidElement, memo, useMemo, useRef, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import { Link } from "react-router";
 import rehypeKatex from "rehype-katex";
@@ -69,6 +69,11 @@ const rehypePlugins = [rehypeKatex];
 
 function LessonProse({ markdown }: { markdown: string }) {
   const annotate = useGlossaryAnnotator(true);
+  // Renderery muszą mieć STAŁĄ tożsamość: gdyby powstawały na nowo po doładowaniu słownika pojęć, React uznałby
+  // każdy blok widżetu za inny komponent i zamontował go od nowa – scena, quiz czy kroki traciłyby stan
+  // (np. przesunięte suwaki albo policzone kroki). Aktualną funkcję podkreślającą pojęcia czytamy więc przez ref.
+  const annotateRef = useRef(annotate);
+  annotateRef.current = annotate;
 
   const components = useMemo<Components>(
     () => ({
@@ -89,13 +94,13 @@ function LessonProse({ markdown }: { markdown: string }) {
         return <pre className="code-block">{children}</pre>;
       },
       p({ children }) {
-        return <p>{annotate(children)}</p>;
+        return <p>{annotateRef.current(children)}</p>;
       },
       li({ children }) {
-        return <li>{annotate(children)}</li>;
+        return <li>{annotateRef.current(children)}</li>;
       },
       td({ children }) {
-        return <td>{annotate(children)}</td>;
+        return <td>{annotateRef.current(children)}</td>;
       },
       blockquote({ children }) {
         return <blockquote>{children}</blockquote>;
@@ -133,7 +138,7 @@ function LessonProse({ markdown }: { markdown: string }) {
         );
       },
     }),
-    [annotate],
+    [],
   );
 
   return (
