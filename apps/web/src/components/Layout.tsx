@@ -5,9 +5,10 @@ import { Logo } from "./Logo";
 import { SearchDialog } from "./SearchDialog";
 
 const NAV = [
-  { to: "/nauka", label: "Nauka", short: "Nauka" },
-  { to: "/wersje", label: "Podstawy programowe", short: "Podstawy" },
-  { to: "/o-projekcie", label: "O projekcie", short: "Info" },
+  // spis treści i lekcje należą do „Nauki” — zakładka świeci się, żeby było wiadomo, gdzie jesteś
+  { to: "/nauka", label: "Nauka", short: "Nauka", also: ["/podrecznik/", "/lekcja/"] },
+  { to: "/wersje", label: "Podstawy programowe", short: "Podstawy", also: ["/podstawa/"] },
+  { to: "/o-projekcie", label: "O projekcie", short: "Info", also: [] as string[] },
 ];
 
 export function Layout() {
@@ -30,6 +31,7 @@ export function Layout() {
   }, []);
 
   useEffect(() => setSearchOpen(false), [location.pathname]);
+  const inSection = (prefixes: string[]) => prefixes.some((p) => location.pathname.startsWith(p));
 
   return (
     <>
@@ -42,7 +44,7 @@ export function Layout() {
           <Logo />
           <nav className="nav" aria-label="Główna nawigacja">
             {NAV.map((n) => (
-              <NavLink key={n.to} to={n.to}>
+              <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive || inSection(n.also) ? "active" : undefined)}>
                 {n.label}
               </NavLink>
             ))}
@@ -62,7 +64,7 @@ export function Layout() {
           Start
         </NavLink>
         {NAV.map((n) => (
-          <NavLink key={n.to} to={n.to}>
+          <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive || inSection(n.also) ? "active" : undefined)}>
             {n.short}
           </NavLink>
         ))}

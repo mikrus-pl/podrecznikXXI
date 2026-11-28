@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { Link, useParams } from "react-router";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { Link, useLocation, useParams } from "react-router";
+import { gradeLabel, type Level, type SchoolId, type TextbookChapter } from "@podrecznik/shared";
 import { extractHeadings, LessonMarkdown } from "../components/LessonMarkdown";
-import { ApiError, useCatalog, useLesson } from "../lib/api";
+import { ApiError, useCatalog, useLesson, useToc } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
 import { LESSON_STATUS } from "../lib/labels";
 import { useProgress } from "../lib/progress";
@@ -15,35 +16,133 @@ function parseTextbookId(id: string) {
   return { versionId: m[1]!, school: m[2]!, grade: m[3]!, subjectId: m[4]!, level: m[5] ?? null };
 }
 
-/** Kolejne fragmenty lekcji wpływają na ekran przy przewijaniu (bez animacji przy prefers-reduced-motion). */
-function useRevealOnScroll(container: RefObject<HTMLElement | null>, key: unknown) {
-  useEffect(() => {
-    const root = container.current?.querySelector(".prose");
-    if (!root || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const els = Array.from(root.children) as HTMLElement[];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          el.dataset.reveal = "in";
-          io.unobserve(el);
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.01 },
-    );
-    for (const el of els) {
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92) continue; // już widoczne — bez animacji
-      el.dataset.reveal = "pending";
-      io.observe(el);
-    }
-    return () => {
-      io.disconnect();
-      for (const el of els) delete el.dataset.reveal;
-    };
-  }, [container, key]);
+interface Heading {
+  id: string;
+  text: string;
+}
+
+/**
+ * Nawigacja lekcji: powrót do spisu, tematy bieżącego rozdziału (bieżący rozwinięty do swoich części)
+ * i pozostałe rozdziały. Na komputerze stoi po lewej, na telefonie otwiera się jako szuflada.
+ */
+function LessonNav({
+  textbookId,
+  lessonId,
+  chapters,
+  headings,
+  activeHeading,
+  tocHref,
+  bookLabel,
+  isDone,
+  onNavigate,
+}: {
+  textbookId: string;
+  lessonId: string;
+  chapters: TextbookChapter[] | null;
+  headings: Heading[];
+  activeHeading: string | null;
+  tocHref: string;
+  bookLabel: string;
+  isDone(textbookId: string, lessonId: string): boolean;
+  onNavigate?(): void;
+}) {
+  const ci = chapters ? chapters.findIndex((c) => c.lessons.some((l) => l.id === lessonId)) : -1;
+  const chapter = ci >= 0 ? chapters![ci]! : null;
+  const others = chapters ? chapters.filter((_, i) => i !== ci) : [];
+
+  const sections = headings.length > 0 && (
+    <ol className="lnav-headings">
+      {headings.map((h) => (
+        <li key={h.id}>
+          <a href={`#${h.id}`} className={activeHeading === h.id ? "is-active" : undefined} onClick={onNavigate}>
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
+  return (
+    <nav className="lnav" aria-label="Tematy i części lekcji">
+      <Link className="lnav-back" to={`${tocHref}#${lessonId}`} onClick={onNavigate}>
+        <span aria-hidden="true">←</span> Wszystkie tematy
+      </Link>
+      <p className="lnav-book">{bookLabel}</p>
+
+      {chapter ? (
+        <>
+          <div className="lnav-chapter">
+            <span className="lnav-chapter-no">rozdział {ci + 1}</span>
+            <strong>{chapter.title}</strong>
+          </div>
+          <ol className="lnav-lessons">
+            {chapter.lessons.map((l, i) => {
+              const current = l.id === lessonId;
+              const done = isDone(textbookId, l.id);
+              const mark = (
+                <span className={`lnav-no${done ? " is-done" : ""}`} aria-hidden="true">
+                  {done ? "✓" : i + 1}
+                </span>
+              );
+              if (current)
+                return (
+                  <li key={l.id} className="is-current">
+                    <span className="lnav-lesson" aria-current="page">
+                      {mark}
+                      <span>{l.title}</span>
+                    </span>
+                    {sections}
+                  </li>
+                );
+              if (!l.hasContent)
+                return (
+                  <li key={l.id}>
+                    <span className="lnav-lesson is-upcoming" title="Temat w przygotowaniu">
+                      {mark}
+                      <span>{l.title}</span>
+                    </span>
+                  </li>
+                );
+              return (
+                <li key={l.id}>
+                  <Link className="lnav-lesson" to={`/lekcja/${textbookId}/${l.id}`} onClick={onNavigate}>
+                    {mark}
+                    <span>{l.title}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          {others.length > 0 && (
+            <details className="lnav-others">
+              <summary>Inne rozdziały ({others.length})</summary>
+              <ol>
+                {chapters!.map((c, i) =>
+                  i === ci ? null : (
+                    <li key={c.id}>
+                      <Link to={`${tocHref}#${c.lessons[0]?.id ?? ""}`} onClick={onNavigate}>
+                        <span className="lnav-chapter-no">{i + 1}</span> {c.title}
+                      </Link>
+                    </li>
+                  ),
+                )}
+              </ol>
+            </details>
+          )}
+        </>
+      ) : (
+        // spis rozdziałów jeszcze się wczytuje (albo go nie ma) — pokaż przynajmniej części lekcji
+        headings.length > 0 && (
+          <>
+            <p className="lnav-chapter-no" style={{ marginTop: 18 }}>
+              w tej lekcji
+            </p>
+            {sections}
+          </>
+        )
+      )}
+    </nav>
+  );
 }
 
 export function LessonPage() {
@@ -60,8 +159,23 @@ export function LessonPage() {
   useDocumentTitle(data?.frontmatter.title);
 
   const headings = useMemo(() => (data ? extractHeadings(data.markdown) : []), [data]);
-  const articleRef = useRef<HTMLElement>(null);
-  useRevealOnScroll(articleRef, data?.markdown);
+  const toc = useToc({
+    versionId: parts?.versionId,
+    school: parts?.school as SchoolId | undefined,
+    grade: parts ? Number(parts.grade) : undefined,
+    subjectId: parts?.subjectId,
+    level: (parts?.level as Level | null) ?? null,
+  });
+  const chapters = toc.data?.textbook.chapters ?? null;
+  const [navOpen, setNavOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setNavOpen(false), [location.pathname]);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setNavOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navOpen]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -71,7 +185,7 @@ export function LessonPage() {
       let current: string | null = headings[0]?.id ?? null;
       for (const item of headings) {
         const el = document.getElementById(item.id);
-        if (el && el.getBoundingClientRect().top <= 140) current = item.id;
+        if (el && el.getBoundingClientRect().top <= 170) current = item.id;
       }
       setActiveHeading(current);
     };
@@ -112,13 +226,73 @@ export function LessonPage() {
   const done = textbookId && lessonId ? isDone(textbookId, lessonId) : false;
   const st = LESSON_STATUS[fm.status];
 
+  const bookLabel = `${subject?.name ?? "Podręcznik"}${parts ? ` · ${gradeLabel(parts.school as SchoolId, Number(parts.grade))}` : ""}`;
+  const chapterIndex = chapters ? chapters.findIndex((c) => c.lessons.some((l) => l.id === lessonId)) : -1;
+  const chapter = chapterIndex >= 0 ? chapters![chapterIndex]! : null;
+  const lessonNo = chapter ? chapter.lessons.findIndex((l) => l.id === lessonId) + 1 : 0;
+  const activeText = headings.find((h) => h.id === activeHeading)?.text;
+  const backHref = `${tocHref}#${lessonId ?? ""}`;
+  const nav = (onNavigate?: () => void) => (
+    <LessonNav
+      textbookId={textbookId!}
+      lessonId={lessonId!}
+      chapters={chapters}
+      headings={headings}
+      activeHeading={activeHeading}
+      tocHref={tocHref}
+      bookLabel={bookLabel}
+      isDone={isDone}
+      onNavigate={onNavigate}
+    />
+  );
+
   return (
     <div className="lesson-page" style={{ "--el": subjectTint(color) } as CSSProperties}>
       <div className="reading-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden="true" />
+
+      {/* telefon i tablet: pasek z położeniem w podręczniku, otwiera spis tematów */}
+      <div className="lesson-bar">
+        <button className="lesson-bar-btn" onClick={() => setNavOpen(true)} aria-expanded={navOpen} aria-haspopup="dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          <span className="lesson-bar-text">
+            <span className="lesson-bar-where">
+              {chapter ? `rozdział ${chapterIndex + 1} · temat ${lessonNo} z ${chapter.lessons.length}` : "spis tematów"}
+            </span>
+            <span className="lesson-bar-now">{activeText ?? fm.title}</span>
+          </span>
+        </button>
+      </div>
+      {navOpen && (
+        <div className="lnav-overlay" onClick={() => setNavOpen(false)}>
+          <div className="lnav-sheet" role="dialog" aria-modal="true" aria-label="Spis tematów" onClick={(e) => e.stopPropagation()}>
+            <button className="lnav-close" onClick={() => setNavOpen(false)} aria-label="Zamknij spis tematów">
+              ✕
+            </button>
+            {nav(() => setNavOpen(false))}
+          </div>
+        </div>
+      )}
+
       <div className="page lesson-grid">
-        <article className="lesson-article" ref={articleRef}>
+        <aside className="lesson-side">
+          <div className="lesson-side-inner">{nav()}</div>
+        </aside>
+
+        <article className="lesson-article">
           <nav className="crumbs" aria-label="Ścieżka nawigacji">
-            <Link to={tocHref}>← {subject?.name ?? "Spis treści"}</Link>
+            <Link to="/nauka">Nauka</Link>
+            <span aria-hidden="true">/</span>
+            <Link to={backHref}>{bookLabel}</Link>
+            {chapter && (
+              <>
+                <span aria-hidden="true">/</span>
+                <Link to={backHref}>
+                  {chapterIndex + 1}. {chapter.title}
+                </Link>
+              </>
+            )}
           </nav>
           <header className="lesson-hero">
             <div className="row wrap" style={{ gap: 8 }}>
@@ -156,8 +330,8 @@ export function LessonPage() {
               >
                 {done ? "✓ Ukończona — cofnij" : "Oznacz jako ukończoną"}
               </button>
-              <Link to={tocHref} className="btn btn-ghost">
-                ← Spis treści
+              <Link to={backHref} className="btn btn-ghost">
+                ← Wszystkie tematy
               </Link>
             </div>
             {(data.prev || data.next) && (
@@ -188,54 +362,39 @@ export function LessonPage() {
                   ))}
               </div>
             )}
+            {(data.requirements.length > 0 || fm.keywords.length > 0) && (
+              <div className="lesson-meta">
+                {data.requirements.length > 0 && (
+                  <div className="side-box">
+                    <p className="eyebrow">podstawa programowa</p>
+                    <ul className="side-reqs">
+                      {data.requirements.map((r) => (
+                        <li key={r.code}>
+                          <span className="code-chip" style={{ "--chip": color } as CSSProperties}>
+                            {r.code}
+                          </span>
+                          <span>{r.text || <span className="dim">treść po imporcie podstawy</span>}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {fm.keywords.length > 0 && (
+                  <div className="side-box">
+                    <p className="eyebrow">słowa kluczowe</p>
+                    <div className="row wrap" style={{ gap: 6 }}>
+                      {fm.keywords.map((k) => (
+                        <span key={k} className="pill">
+                          {k}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
           </footer>
         </article>
-
-        <aside className="lesson-side">
-          <div className="lesson-side-inner">
-            {headings.length > 0 && (
-              <div className="side-box side-box-toc">
-                <p className="eyebrow">w tej lekcji</p>
-                <ol className="side-toc">
-                  {headings.map((h) => (
-                    <li key={h.id}>
-                      <a href={`#${h.id}`} className={activeHeading === h.id ? "is-active" : undefined}>
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-            {data.requirements.length > 0 && (
-              <div className="side-box">
-                <p className="eyebrow">podstawa programowa</p>
-                <ul className="side-reqs">
-                  {data.requirements.map((r) => (
-                    <li key={r.code}>
-                      <span className="code-chip" style={{ "--chip": color } as CSSProperties}>
-                        {r.code}
-                      </span>
-                      <span>{r.text || <span className="dim">treść po imporcie podstawy</span>}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            {fm.keywords.length > 0 && (
-              <div className="side-box">
-                <p className="eyebrow">słowa kluczowe</p>
-                <div className="row wrap" style={{ gap: 6 }}>
-                  {fm.keywords.map((k) => (
-                    <span key={k} className="pill">
-                      {k}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </aside>
       </div>
     </div>
   );

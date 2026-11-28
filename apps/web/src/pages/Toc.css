@@ -268,13 +268,6 @@
   padding: 8px 10px;
   border-radius: 14px;
   transition: background 0.2s;
-  animation: rowIn 0.35s var(--ease-out) both;
-}
-@keyframes rowIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
 }
 .lesson-row:hover {
   background: var(--surface-2);

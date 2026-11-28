@@ -18,16 +18,17 @@
 }
 .lesson-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 56px;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 48px;
+  /* kolumna nawigacji ma wysokość całej lekcji — inaczej panel nie zostaje przy przewijaniu (sticky) */
   padding-top: clamp(16px, 3vw, 28px);
 }
 @media (max-width: 1020px) {
   .lesson-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
-  .lesson-side .side-box-toc {
+  .lesson-side {
     display: none;
   }
 }
@@ -134,10 +135,13 @@
 }
 .lesson-side-inner {
   position: sticky;
-  top: 96px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  top: 92px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 4px 4px 24px 0;
 }
 .side-box {
   padding: 18px;
@@ -147,25 +151,6 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.side-toc {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.side-toc a {
-  color: var(--muted);
-  transition: color 0.2s;
-}
-.side-toc a:hover,
-.side-toc a.is-active {
-  color: var(--el);
-}
-.side-toc a.is-active {
-  font-weight: 600;
 }
 .side-reqs {
   list-style: none;
@@ -186,21 +171,263 @@
   flex: none;
 }
 
-/* fragmenty lekcji wpływają przy przewijaniu */
-.prose > [data-reveal] {
-  transition:
-    opacity 0.7s var(--ease-out),
-    transform 0.7s var(--ease-out),
-    filter 0.7s var(--ease-out);
+/* ───── nawigacja lekcji (po lewej; na telefonie w szufladzie) ───── */
+
+.lnav {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 1.4;
 }
-.prose > [data-reveal="pending"] {
-  opacity: 0;
-  transform: translateY(14px);
+.lnav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 7px 12px 7px 8px;
+  border-radius: 10px;
+  color: var(--text);
+  font-weight: 600;
+  transition: background 0.2s;
 }
-@media print {
-  .prose > [data-reveal="pending"] {
-    opacity: 1;
-    transform: none;
-    filter: none;
+.lnav-back:hover {
+  background: var(--surface-2);
+}
+.lnav-book {
+  margin: 2px 0 0 8px;
+  font-size: 12.5px;
+  color: var(--dim);
+}
+.lnav-chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 20px 0 8px;
+  padding: 16px 8px 0;
+  border-top: 1px solid var(--border);
+}
+.lnav-chapter strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.lnav-chapter-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.lnav-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lnav-lesson {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 7px 8px;
+  border-radius: 10px;
+  color: var(--muted);
+  transition: background 0.15s, color 0.15s;
+}
+a.lnav-lesson:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.lnav-lesson.is-upcoming {
+  opacity: 0.5;
+  cursor: default;
+}
+.lnav-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--dim);
+  text-align: right;
+}
+.lnav-no.is-done {
+  color: var(--el);
+}
+.is-current > .lnav-lesson {
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--el);
+}
+.is-current > .lnav-lesson .lnav-no {
+  color: var(--text);
+}
+.lnav-headings {
+  list-style: none;
+  margin: 4px 0 8px 30px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 13.5px;
+}
+.lnav-headings a {
+  display: block;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s;
+}
+.lnav-headings a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+.lnav-headings a.is-active {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface);
+}
+.lnav-others {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.lnav-others summary {
+  cursor: pointer;
+  padding: 6px 8px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.lnav-others summary:hover {
+  color: var(--text);
+}
+.lnav-others ol {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.lnav-others a {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.lnav-others a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.lnav-others .lnav-chapter-no {
+  margin-right: 4px;
+}
+
+/* pasek na telefonie i tablecie: gdzie jestem + otwarcie spisu */
+.lesson-bar {
+  display: none;
+}
+@media (max-width: 1020px) {
+  .lesson-bar {
+    display: block;
+    position: sticky;
+    top: 68px;
+    z-index: 40;
+    background: rgba(8, 8, 14, 0.9);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
+}
+@media (max-width: 760px) {
+  .lesson-bar {
+    top: 60px;
+  }
+}
+.lesson-bar-btn {
+  width: min(var(--page-w), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  text-align: left;
+  color: var(--text);
+}
+.lesson-bar-btn svg {
+  flex: none;
+  color: var(--muted);
+}
+.lesson-bar-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.lesson-bar-where {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.lesson-bar-now {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* szuflada ze spisem (telefon, tablet) */
+.lnav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(3, 3, 8, 0.55);
+}
+.lnav-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(380px, 88vw);
+  padding: calc(20px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #101019;
+  border-right: 1px solid var(--border);
+}
+.lnav-close {
+  position: absolute;
+  top: calc(14px + env(safe-area-inset-top));
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+}
+.lnav-sheet .lnav-back {
+  margin-right: 48px;
+}
+
+/* kotwice części lekcji nie chowają się pod paskami (html ma już scroll-padding-top: 96px na górny pasek) */
+@media (max-width: 1020px) {
+  .lesson-page .prose :is(h2, h3) {
+    scroll-margin-top: 40px;
+  }
+}
+
+/* podstawa programowa i słowa kluczowe — na końcu lekcji */
+.lesson-meta {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 12px;
 }
