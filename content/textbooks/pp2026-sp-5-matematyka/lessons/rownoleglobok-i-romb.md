@@ -16,6 +16,63 @@ Staś i Pola połączyli cztery słomki w rogach małymi pinezkami, budując ram
 
 Boki ramki w ogóle się nie skróciły ani nie wydłużyły. Górny bok nadal pozostał równoległy do dolnego, a lewy do prawego. Tylko kąty w rogach przestały być proste: dwa zrobiły się ostre, a dwa rozwarte. Tak właśnie z prostokąta powstał **równoległobok**!
 
+```scene
+model: matematyka/rogi-trojkata
+title: Ramka ze słomek
+caption: Złap górny bok i pochyl ramkę. Suwaki zmieniają długości słomek.
+height: 440
+params: { figura: ramka }
+controls:
+  - { id: pochyl, label: Kąt w lewym dolnym rogu, type: slider, min: 30, max: 150, step: 1, value: 90, unit: "°" }
+  - { id: a, label: Słomki poziome, type: slider, min: 3, max: 8, step: 1, value: 6, unit: cm }
+  - { id: b, label: Słomki boczne, type: slider, min: 2, max: 6, step: 1, value: 4, unit: cm }
+  - { id: przekatne, label: Przekątne, type: toggle, value: false }
+steps:
+  - title: Ramka Stasia
+    text: Cztery słomki spięte pinezkami tworzą prostokąt. Wszystkie kąty są proste.
+    state: { a: 6, b: 4, pochyl: 90, przekatne: false }
+  - title: Popychamy górny bok
+    text: 'Ramka się pochyla. Słomki mają te same długości i dalej są parami równoległe, ale kąty się zmieniły – dwa ostre po $60^\circ$ i dwa rozwarte po $120^\circ$. To **równoległobok**.'
+    state: { a: 6, b: 4, pochyl: 60, przekatne: false }
+  - title: Kąty przy jednym boku
+    text: 'Kąt ostry i rozwarty przy tym samym boku dają razem $180^\circ$. Kąty naprzeciwko siebie są równe. Pochylaj ramkę dalej i sprawdzaj.'
+    state: { a: 6, b: 4, pochyl: 50, przekatne: false }
+  - title: Przekątne
+    text: Jedna przekątna jest dłuższa, druga krótsza. Punkt przecięcia dzieli jednak **każdą** z nich dokładnie na pół – pokazują to kreski.
+    state: { a: 6, b: 4, pochyl: 60, przekatne: true }
+  - title: Romb
+    text: 'Cztery jednakowe słomki po $5\text{ cm}$. Pochylony kwadrat to **romb** – jego przekątne przecinają się pod kątem prostym.'
+    state: { a: 5, b: 5, pochyl: 60, przekatne: true }
+  - title: Kwadrat
+    text: Prostujemy ramkę. Przekątne są teraz prostopadłe **i** równej długości – kwadrat ma własności rombu i prostokąta naraz.
+    state: { a: 5, b: 5, pochyl: 90, przekatne: true }
+  - title: Twoja kolej
+    text: Zrób z ramki prostokąt, który nie jest kwadratem, i sprawdź jego przekątne. Kiedy są równe? Kiedy prostopadłe?
+    state: { a: 7, b: 3, pochyl: 90, przekatne: true }
+parts:
+  - id: boki
+    name: Słomki
+    text: Boki ramki. Pochylanie nie zmienia ich długości – boki naprzeciwko siebie zawsze są równe i równoległe.
+  - id: kat-alfa
+    name: Kąt w lewym dolnym rogu
+    text: Zmieniasz go, pochylając ramkę.
+  - id: kat-beta
+    name: Kąt w prawym dolnym rogu
+    text: Leży przy tym samym boku co poprzedni – razem dają 180°.
+  - id: kat-gamma
+    name: Kąt w prawym górnym rogu
+    text: Leży naprzeciwko lewego dolnego i ma tę samą miarę.
+  - id: kat-delta
+    name: Kąt w lewym górnym rogu
+    text: Leży naprzeciwko prawego dolnego i ma tę samą miarę.
+  - id: przekatne
+    name: Przekątne
+    text: Łączą przeciwległe wierzchołki. Dzielą się na połowy w każdym równoległoboku, w rombie są też prostopadłe, a w prostokącie – równe.
+  - id: nazwa
+    name: Nazwa figury
+    text: Zmienia się razem z ramką – równoległobok, prostokąt, romb albo kwadrat.
+```
+
 ## Równoległobok i jego własności
 
 Nazwa mówi właściwie wszystko: **równo-legło-bok** to czworokąt o równoległych parach boków.

@@ -28,6 +28,74 @@ Jak to wygląda dla pojedynczego punktu? Jeśli punkt $A$ leży np. $3$ kratki w
 
 Na sprawdzianach z geometrii istnieje jedna pułapka, w którą wpada prawie każdy, kto nie sprawdzi jej z kartką w ręku. Sprawdźmy ją raz na zawsze!
 
+```scene
+model: matematyka/skladanie-kartki
+title: Zginamy papierową figurę
+caption: Wybierz figurę i prostą, a potem zegnij kartkę suwakiem. Różowy kolor pokazuje to, co wystaje albo zostało odsłonięte.
+height: 460
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: prostokat
+    options:
+      - { value: prostokat, label: prostokąt }
+      - { value: rownoleglobok, label: równoległobok }
+      - { value: romb, label: romb }
+      - { value: kwadrat, label: kwadrat }
+  - id: linia
+    label: Prosta zgięcia
+    type: choice
+    value: "1"
+    options:
+      - { value: "1", label: przez środki boków }
+      - { value: "2", label: przez środki drugiej pary }
+      - { value: "3", label: przekątna }
+      - { value: "4", label: druga przekątna }
+  - { id: zgiecie, label: Zegnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Prostokątna kartka
+    text: Na kartce widać cztery proste do sprawdzenia – dwie przez środki boków i dwie przekątne. Zaczynamy od wyróżnionej, przez środki dłuższych boków.
+    state: { figura: prostokat, linia: "1", zgiecie: 0 }
+  - title: Zginamy
+    text: Połowa kartki obraca się i kładzie na drugiej. Brzegi pokrywają się dokładnie – ta prosta jest **osią symetrii**.
+    state: { figura: prostokat, linia: "1", zgiecie: 100 }
+  - title: Druga prosta przez środki
+    text: Też pasuje. Prostokąt ma więc na pewno **2 osie symetrii**.
+    state: { figura: prostokat, linia: "2", zgiecie: 100 }
+  - title: A przekątna?
+    text: Przekątna dzieli prostokąt na dwa identyczne trójkąty. Wygląda na oś symetrii. Jak myślisz – połówki się pokryją?
+    state: { figura: prostokat, linia: "3", zgiecie: 0 }
+  - title: Rogi wystają!
+    text: Krótszy bok położył się wzdłuż dłuższego. Jeden róg wystaje, a kawałek dolnej połowy został odsłonięty. Przekątna prostokąta **nie jest** osią symetrii.
+    state: { figura: prostokat, linia: "3", zgiecie: 100 }
+  - title: Równoległobok po przekątnej
+    text: To samo – połówki się nie pokrywają.
+    state: { figura: rownoleglobok, linia: "3", zgiecie: 100 }
+  - title: Równoległobok przez środki boków
+    text: Pochylony róg leci w jedną stronę, drugi w drugą. Żadna z czterech prostych nie pasuje – zwykły równoległobok ma **0 osi symetrii**.
+    state: { figura: rownoleglobok, linia: "1", zgiecie: 100 }
+  - title: Romb po przekątnej
+    text: W rombie wszystkie boki są równe, więc bok pada dokładnie na bok. Tutaj przekątna **jest** osią symetrii.
+    state: { figura: romb, linia: "3", zgiecie: 100 }
+  - title: Twoja kolej
+    text: Sprawdź wszystkie cztery proste w kwadracie. Pod kartką zobaczysz, ile osi symetrii udało Ci się znaleźć.
+    state: { figura: kwadrat, linia: "1", zgiecie: 0 }
+parts:
+  - id: kartka
+    name: Połowa, która leży
+    text: Ta część kartki zostaje na stole.
+  - id: polowa
+    name: Połowa, którą zginamy
+    text: Obraca się wokół prostej zgięcia jak okładka książki. Spód kartki jest ciemniejszy.
+  - id: zgiecie
+    name: Prosta zgięcia
+    text: Kandydatka na oś symetrii. Jest nią tylko wtedy, gdy po zgięciu połówki pokrywają się dokładnie.
+  - id: wystaje
+    name: Wynik zgięcia
+    text: Różowe pola to rogi, które wystają, i kawałki, które zostały odsłonięte. Gdy ich nie ma, prosta jest osią symetrii.
+```
+
 ```steps
 title: Test składania kartki – pułapka przekątnej!
 steps:
@@ -55,6 +123,59 @@ text: 'Przekątna dzieli równoległobok na dwa identyczne trójkąty – to pra
 ## Ile osi symetrii mają znane figury?
 
 Nie wkuwaj tej tabeli na pamięć – przy każdym wierszu po prostu wyobraź sobie składanie figury z papieru!
+
+```scene
+model: matematyka/skladanie-kartki
+title: Trójkąty i trapez pod zgięciem
+caption: Sprawdź po kolei wszystkie proste. Licznik pod kartką pamięta, które już zgięto.
+height: 460
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: trojkat-rownoramienny
+    options:
+      - { value: trojkat-rownoramienny, label: trójkąt równoramienny }
+      - { value: trojkat-rownoboczny, label: trójkąt równoboczny }
+      - { value: trapez-rownoramienny, label: trapez równoramienny }
+  - { id: linia, label: Numer prostej, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: zgiecie, label: Zegnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Trójkąt równoramienny
+    text: Zginamy wzdłuż prostej przez wierzchołek między ramionami i środek podstawy. Ramię pada na ramię – to oś symetrii.
+    state: { figura: trojkat-rownoramienny, linia: 1, zgiecie: 100 }
+  - title: Inna prosta
+    text: Prosta przez inny wierzchołek już nie pasuje – krótsza podstawa nie pokryje dłuższego ramienia. Ten trójkąt ma tylko **1 oś symetrii**.
+    state: { figura: trojkat-rownoramienny, linia: 2, zgiecie: 100 }
+  - title: Trójkąt równoboczny
+    text: Tutaj wszystkie boki są równe. Pasuje pierwsza prosta…
+    state: { figura: trojkat-rownoboczny, linia: 1, zgiecie: 100 }
+  - title: …i każda następna
+    text: Druga i trzecia też. Trójkąt równoboczny ma **3 osie symetrii** – po jednej przez każdy wierzchołek.
+    state: { figura: trojkat-rownoboczny, linia: 2, zgiecie: 100 }
+  - title: Trapez równoramienny
+    text: Prosta przez środki obu podstaw jest osią symetrii – ramię pada na ramię.
+    state: { figura: trapez-rownoramienny, linia: 1, zgiecie: 100 }
+  - title: Przez środki ramion
+    text: Krótsza podstawa ląduje na dłuższej i nie może jej pokryć. Trapez równoramienny ma **1 oś symetrii**.
+    state: { figura: trapez-rownoramienny, linia: 2, zgiecie: 100 }
+  - title: Twoja kolej
+    text: Sprawdź jeszcze przekątne trapezu (proste 3 i 4) i trzecią prostą w obu trójkątach.
+    state: { figura: trapez-rownoramienny, linia: 3, zgiecie: 0 }
+parts:
+  - id: kartka
+    name: Połowa, która leży
+    text: Ta część figury zostaje na stole.
+  - id: polowa
+    name: Połowa, którą zginamy
+    text: Obraca się wokół prostej zgięcia. W trójkątach prosta numer 4 jest taka sama jak numer 3 – trójkąt ma tylko trzy takie proste.
+  - id: zgiecie
+    name: Prosta zgięcia
+    text: W trójkącie biegnie przez wierzchołek i środek przeciwległego boku. W trapezie – przez środki podstaw, środki ramion albo po przekątnej.
+  - id: wystaje
+    name: Wynik zgięcia
+    text: Różowe pola pokazują, że połówki się nie pokryły.
+```
 
 | figura | liczba osi symetrii | gdzie przebiegają osie symetrii? |
 |---|---|---|

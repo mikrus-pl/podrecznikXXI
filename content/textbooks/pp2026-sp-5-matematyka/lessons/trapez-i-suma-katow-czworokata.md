@@ -35,6 +35,70 @@ Wśród trapezów wyróżniamy dwa szczególnie ważne rodzaje:
 
 Spójrz na dowolny trapez: jego dolna i górna podstawa są **równoległe**, a każde ramię to po prostu trzecia prosta, która je przecina! Z lekcji o prostych równoległych wiemy od razu, że dwa kąty leżące przy **tym samym ramieniu** trapezu dają zawsze razem **$180^\circ$**.
 
+```scene
+model: matematyka/rogi-trojkata
+title: Kąty w trapezie
+caption: Przeciągaj wierzchołki – podstawy zostają równoległe. Wybierz, którą parę kątów podświetlić.
+height: 450
+params: { figura: czworokat }
+controls:
+  - id: ksztalt
+    label: Trapez
+    type: choice
+    value: trapez-prostokatny
+    options:
+      - { value: trapez-prostokatny, label: prostokątny }
+      - { value: trapez-rownoramienny, label: równoramienny }
+      - { value: trapez, label: różnoboczny }
+  - id: para
+    label: Podświetl kąty
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: wszystkie }
+      - { value: ramie-prawe, label: przy prawym ramieniu }
+      - { value: ramie-lewe, label: przy lewym ramieniu }
+      - { value: podstawa, label: przy dolnej podstawie }
+steps:
+  - title: Trapez prostokątny
+    text: Dwa wyróżnione, jaśniejsze boki to **podstawy** – są równoległe. Dwa pozostałe boki to **ramiona**. Lewe ramię jest prostopadłe do podstaw.
+    state: { ksztalt: trapez-prostokatny, para: brak, oderwij: 0 }
+  - title: Przy prostym ramieniu
+    text: 'Przy lewym ramieniu stoją dwa kąty proste: $90^\circ + 90^\circ = 180^\circ$.'
+    state: { ksztalt: trapez-prostokatny, para: ramie-lewe, oderwij: 0 }
+  - title: Przy drugim ramieniu
+    text: 'Przy prawym ramieniu kąt ostry ma $55^\circ$, a rozwarty nad nim $125^\circ$. Razem znowu $180^\circ$.'
+    state: { ksztalt: trapez-prostokatny, para: ramie-prawe, oderwij: 0 }
+  - title: Trapez równoramienny
+    text: 'Ramiona są równej długości. Kąty przy **tym samym ramieniu** dalej dają $180^\circ$: $72^\circ + 108^\circ$.'
+    state: { ksztalt: trapez-rownoramienny, para: ramie-prawe, oderwij: 0 }
+  - title: Przy podstawie – inaczej!
+    text: 'Kąty przy tej samej **podstawie** trapezu równoramiennego są **równe**: $72^\circ$ i $72^\circ$. To razem $144^\circ$, a nie $180^\circ$.'
+    state: { ksztalt: trapez-rownoramienny, para: podstawa, oderwij: 0 }
+  - title: Twoja kolej
+    text: Przeciągaj wierzchołki trapezu różnobocznego. Podstawy zostają równoległe. Sprawdź oba ramiona – czy suma kiedykolwiek jest inna?
+    state: { ksztalt: trapez, para: ramie-lewe, oderwij: 0 }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: Dwa boki równoległe. W trapezie wystarczy jedna taka para.
+  - id: kat-alfa
+    name: Kąt przy wierzchołku A
+    text: Leży przy dolnej podstawie i przy lewym ramieniu.
+  - id: kat-beta
+    name: Kąt przy wierzchołku B
+    text: Leży przy dolnej podstawie i przy prawym ramieniu.
+  - id: kat-gamma
+    name: Kąt przy wierzchołku C
+    text: Leży przy górnej podstawie i przy prawym ramieniu – z kątem przy B daje 180°.
+  - id: kat-delta
+    name: Kąt przy wierzchołku D
+    text: Leży przy górnej podstawie i przy lewym ramieniu – z kątem przy A daje 180°.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Możesz je przeciągać. Podstawy pozostają równoległe.
+```
+
 ```callout
 kind: uwaga
 title: Przy RAMIENIU, a nie przy podstawie!
@@ -50,6 +114,51 @@ Sprawdź to na liczbach:
 W prostokącie cztery kąty proste dają oczywiście $4 \cdot 90^\circ = 360^\circ$. W trapezie dwie pary przy ramionach dają $180^\circ + 180^\circ = 360^\circ$. Ale czy to działa również w zupełnie krzywym czworokącie, który nie ma **żadnych** boków równoległych ani równych?
 
 Okazuje się, że odpowiedź mieści się w jednym genialnym ruchu ołówkiem!
+
+```scene
+model: matematyka/rogi-trojkata
+title: Jedna przekątna, dwa trójkąty
+caption: Przeciągaj wierzchołki, a potem przetnij czworokąt przekątną.
+height: 450
+params: { figura: czworokat, ksztalt: dowolny }
+controls:
+  - { id: oderwij, label: Przetnij przekątną, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Krzywy czworokąt
+    text: Żadnych boków równoległych, żadnych kątów prostych. Cztery kąty w czterech kolorach – ile dadzą razem?
+    state: { oderwij: 0, suma: false }
+  - title: Jedna kreska
+    text: 'Łączymy wierzchołki $A$ i $C$ przekątną.'
+    state: { oderwij: 35, suma: false }
+  - title: Dwa trójkąty
+    text: 'Przekątna rozcina czworokąt na dwa trójkąty. Kąty przy $A$ i przy $C$ zostały przecięte na dwie części, ale nic nie zginęło – kąty obu trójkątów to razem cztery kąty czworokąta.'
+    state: { oderwij: 100, suma: true }
+  - title: Dwa razy po 180°
+    text: 'W każdym trójkącie suma kątów to $180^\circ$. Razem $180^\circ + 180^\circ = 360^\circ$.'
+    state: { oderwij: 100, suma: true }
+  - title: Zawsze 360°
+    text: Wracamy do całego czworokąta. Przeciągaj wierzchołki – cztery liczby się zmieniają, suma nie.
+    state: { oderwij: 0, suma: true }
+parts:
+  - id: kat-alfa
+    name: Kąt przy wierzchołku A
+    text: Przekątna dzieli go na dwie części – po jednej dla każdego trójkąta.
+  - id: kat-beta
+    name: Kąt przy wierzchołku B
+    text: Należy w całości do pierwszego trójkąta.
+  - id: kat-gamma
+    name: Kąt przy wierzchołku C
+    text: Przekątna dzieli go na dwie części, tak jak kąt przy A.
+  - id: kat-delta
+    name: Kąt przy wierzchołku D
+    text: Należy w całości do drugiego trójkąta.
+  - id: przekatna
+    name: Przekątna AC
+    text: Odcinek łączący dwa przeciwległe wierzchołki. Tnie czworokąt na dwa trójkąty.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Każdy możesz złapać i przesunąć.
+```
 
 ```steps
 title: Jedna przekątna i tajemnica 360° rozwiązana!

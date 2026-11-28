@@ -55,6 +55,67 @@ Weź do ręki zwykły półokrągły kątomierz. Zobaczysz na nim dwa ważne mie
 
 Na łuku kątomierza biegną **dwie skale**: zewnętrzna i wewnętrzna. Na jednej liczby rosną od zera z prawej strony do $180$ po lewej, a na drugiej odwrotnie – od zera z lewej strony do $180$ po prawej. I tu czyha najczęstszy błąd piątoklasistów: przy tej samej kresce stoją jednocześnie $60^\circ$ i $120^\circ$! Którą liczbę odczytać?
 
+Zobacz to najpierw na modelu kątomierza.
+
+```scene
+model: matematyka/katomierz
+title: Kątomierz z dwiema skalami
+caption: Złap kropkę na końcu ramienia i obracaj. Podświetlona skala to ta, która przy nieruchomym ramieniu ma 0.
+height: 440
+params: { tryb: pomiar }
+controls:
+  - { id: kat, label: Miara kąta, type: slider, min: 0, max: 180, step: 1, value: 60, unit: "°" }
+  - id: strona
+    label: Nieruchome ramię
+    type: choice
+    value: prawo
+    options:
+      - { value: prawo, label: w prawo }
+      - { value: lewo, label: w lewo }
+  - { id: katomierz, label: Kątomierz, type: toggle, value: true }
+steps:
+  - title: Najpierw na oko
+    text: 'Zanim przyłożysz kątomierz, porównaj kąt z kątem prostym (linia przerywana). Ten jest wyraźnie **mniejszy** – to kąt **ostry**, więc wynik musi wyjść poniżej $90^\circ$.'
+    state: { kat: 60, strona: prawo, katomierz: false, skala: obie }
+  - title: Przyłóż kątomierz
+    text: Środek kątomierza leży dokładnie na **wierzchołku** kąta, a linia zerowa pokrywa się z nieruchomym ramieniem.
+    state: { kat: 60, strona: prawo, katomierz: true, skala: obie }
+  - title: Dwie liczby przy jednej kresce
+    text: 'Drugie ramię przecina podziałkę tam, gdzie stoją **dwie** liczby – $60$ i $120$. Którą wybrać?'
+    state: { kat: 60, strona: prawo, katomierz: true, skala: obie }
+  - title: Szukaj zera
+    text: 'Popatrz na nieruchome ramię. Jedna skala ma przy nim **0**, druga $180$. Czytaj z tej, która zaczyna od zera – jest podświetlona. Wynik to $60^\circ$ i zgadza się z oceną na oko.'
+    state: { kat: 60, strona: prawo, katomierz: true, skala: wlasciwa }
+  - title: Ten sam kąt w drugą stronę
+    text: 'Teraz nieruchome ramię leży po lewej. Zero ma przy nim **druga** skala – i to ona się podświetliła. Miara kąta dalej wynosi $60^\circ$.'
+    state: { kat: 60, strona: lewo, katomierz: true, skala: wlasciwa }
+  - title: Kąt rozwarty
+    text: 'Otwieramy kąt szerzej niż kąt prosty. Idziemy po podświetlonej skali – mijamy $90^\circ$, potem $130^\circ$ i stajemy na $135^\circ$. Druga skala pokazuje przy tej kresce $45^\circ$ – to pułapka, w którą łatwo wpaść.'
+    state: { kat: 135, strona: prawo, katomierz: true, skala: wlasciwa }
+  - title: Twoja kolej
+    text: 'Ustaw kąt $38^\circ$, a potem $142^\circ$. Za każdym razem powiedz najpierw, czy kąt jest ostry, czy rozwarty. Na koniec przełóż nieruchome ramię na drugą stronę.'
+    state: { kat: 90, strona: prawo, katomierz: true, skala: wlasciwa }
+parts:
+  - id: wierzcholek
+    name: Wierzchołek kąta
+    text: Tu przykładamy środek kątomierza.
+  - id: ramie-nieruchome
+    name: Ramię przy linii zerowej
+    text: Na tym ramieniu leży linia zerowa kątomierza. Skala, która ma przy nim **0**, jest właściwa.
+  - id: ramie-ruchome
+    name: Drugie ramię
+    text: Pokazuje kreskę, przy której odczytujemy miarę. Możesz je obracać.
+  - id: skala-wlasciwa
+    name: Właściwa skala
+    text: Zaczyna się od zera przy nieruchomym ramieniu – z niej czytamy wynik.
+  - id: skala-druga
+    name: Druga skala
+    text: Biegnie w przeciwną stronę. Przy tej samej kresce pokazuje dopełnienie do 180°.
+  - id: odczyt
+    name: Wynik
+    text: Miara kąta i jego rodzaj. Sprawdź, czy rodzaj zgadza się z tym, co widać na oko.
+```
+
 ```steps
 title: Cztery kroki bezbłędnego pomiaru kątomierzem
 steps:
@@ -84,6 +145,33 @@ text: 'Jeśli kąt jest wyraźnie spiczasty (ostry), jego miara **nie może** wy
 Zwykły kątomierz jest półkolem i ma podziałkę tylko do $180^\circ$. Jak więc zmierzyć kąt wklęsły – na przykład duży kąt oznaczony łukiem na zewnątrz narożnika?
 
 Są na to dwa bardzo proste sposoby. Najwygodniejszy korzysta z tego, że oba kąty dookoła jednego wierzchołka składają się na **kąt pełny $360^\circ$**:
+
+```scene
+model: matematyka/katomierz
+title: Kąt wklęsły – reszta pełnego obrotu
+caption: Fioletowy łuk to kąt wklęsły. Zmieniaj mniejszy kąt i sprawdzaj rachunek.
+height: 440
+params: { tryb: pomiar, wklesly: true }
+controls:
+  - { id: kat, label: Mniejszy kąt, type: slider, min: 1, max: 179, step: 1, value: 115, unit: "°" }
+steps:
+  - title: Mierzymy mniejszy kąt
+    text: 'Kątomierz sięga tylko do $180^\circ$, więc mierzymy kąt „w środku”. Ma $115^\circ$.'
+    state: { kat: 115, wklesly: false }
+  - title: Reszta pełnego obrotu
+    text: 'Oba kąty wokół wierzchołka dają razem $360^\circ$. Fioletowy łuk to kąt wklęsły – ma $360^\circ - 115^\circ = 245^\circ$.'
+    state: { kat: 115, wklesly: true }
+  - title: Pizza bez jednego kawałka
+    text: 'Wycięty kawałek ma $50^\circ$. Reszta pizzy to kąt wklęsły $310^\circ$.'
+    state: { kat: 50, wklesly: true }
+parts:
+  - id: ramie-ruchome
+    name: Ramię kąta
+    text: Obracaj nim, żeby zmienić mniejszy kąt.
+  - id: odczyt
+    name: Mniejszy kąt
+    text: Ten kąt mierzymy kątomierzem. Kąt wklęsły dostajemy z odejmowania od 360°.
+```
 
 1. Zmierz kątomierzem **mniejszy** kąt (ten „w środku”), na przykład otrzymasz $115^\circ$.
 2. Odejmij wynik od $360^\circ$:

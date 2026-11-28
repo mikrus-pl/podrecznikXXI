@@ -20,6 +20,72 @@ Odpowiedź zaskakuje każdego, kto widzi to doświadczenie pierwszy raz: **w obu
 
 Najpierw przekonaj się naocznie przez odrywanie rogów, a potem zobacz króciutki, elegancki dowód z użyciem kątów naprzemianległych!
 
+```scene
+model: matematyka/rogi-trojkata
+title: Odrywamy rogi trójkąta
+caption: Przeciągaj wierzchołki A, B i C. Suwak odrywa rogi i zsuwa je w jedno miejsce.
+height: 450
+params: { figura: trojkat }
+controls:
+  - id: ksztalt
+    label: Trójkąt
+    type: choice
+    value: prostokatny
+    options:
+      - { value: prostokatny, label: prostokątny }
+      - { value: rozwartokatny, label: rozwartokątny }
+      - { value: ostrokatny, label: ostrokątny }
+  - { id: oderwij, label: Oderwij rogi, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: pokaz
+    label: Sposób
+    type: choice
+    value: rogi
+    options:
+      - { value: rogi, label: odrywanie rogów }
+      - { value: rownolegla, label: prosta równoległa }
+steps:
+  - title: Trójkąt Leny
+    text: Duży trójkąt prostokątny. Każdy róg ma swój kolor. Jak myślisz – ile wyjdzie, gdy dodasz trzy kąty?
+    state: { ksztalt: prostokatny, oderwij: 0, pokaz: rogi, suma: false }
+  - title: Odrywamy rogi
+    text: 'Trzy rogi zsuwają się wierzchołkami w jeden punkt, bok przy boku. Ich zewnętrzne krawędzie tworzą **linię prostą** – kąt półpełny, czyli $180^\circ$.'
+    state: { ksztalt: prostokatny, oderwij: 100, pokaz: rogi, suma: true }
+  - title: Trójkąt Filipa
+    text: Długi, chudy trójkąt rozwartokątny. Jeden kąt jest ogromny, dwa pozostałe malutkie. Czy suma będzie większa?
+    state: { ksztalt: rozwartokatny, oderwij: 0, pokaz: rogi, suma: false }
+  - title: Znowu linia prosta
+    text: 'Rogi ułożyły się dokładnie tak samo – w kąt półpełny. Suma to znowu $180^\circ$.'
+    state: { ksztalt: rozwartokatny, oderwij: 100, pokaz: rogi, suma: true }
+  - title: Dowolny trójkąt
+    text: Przeciągaj wierzchołki. Trzy liczby się zmieniają, a suma stoi w miejscu. Ale skąd pewność, że tak będzie w **każdym** trójkącie?
+    state: { ksztalt: ostrokatny, oderwij: 0, pokaz: rogi, suma: true }
+  - title: Prosta równoległa
+    text: 'Przez wierzchołek $C$ prowadzimy prostą **równoległą** do boku $AB$.'
+    state: { ksztalt: ostrokatny, oderwij: 0, pokaz: rownolegla, suma: true }
+  - title: Kąty naprzemianległe
+    text: 'Róg przy $A$ obraca się o pół obrotu wokół środka boku $AC$ i staje przy $C$ – to kąt naprzemianległy, więc pasuje dokładnie. Tak samo róg przy $B$. Trzy kąty stoją teraz wzdłuż jednej prostej: razem $180^\circ$. I tak będzie w każdym trójkącie.'
+    state: { ksztalt: ostrokatny, oderwij: 100, pokaz: rownolegla, suma: true }
+parts:
+  - id: kat-alfa
+    name: Kąt przy wierzchołku A
+    text: Pierwszy z trzech kątów wewnętrznych trójkąta.
+  - id: kat-beta
+    name: Kąt przy wierzchołku B
+    text: Drugi kąt wewnętrzny.
+  - id: kat-gamma
+    name: Kąt przy wierzchołku C
+    text: Trzeci kąt wewnętrzny. Gdy dwa pozostałe rosną, ten maleje.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Każdy z nich możesz złapać i przesunąć – trójkąt zmienia kształt, suma kątów nie.
+  - id: polpelny
+    name: Kąt półpełny
+    text: Linia, przy której spotykają się oderwane rogi. Trzy rogi wypełniają dokładnie pół obrotu.
+  - id: rownolegla
+    name: Prosta równoległa do AB
+    text: Pojawia się w drugim sposobie. Dzięki niej rogi A i B można przenieść do wierzchołka C jako kąty naprzemianległe.
+```
+
 ```steps
 title: Od eksperymentu z papierem do prawdziwego dowodu
 steps:
@@ -62,6 +128,45 @@ text: 'W każdym trójkącie równoramiennym **kąty leżące przy podstawie maj
 ```
 
 Przy obliczaniu kątów w trójkącie równoramiennym spotkasz dwa typowe przypadki – naucz się je pewnie odróżniać!
+
+```scene
+model: matematyka/rogi-trojkata
+title: Trójkąt równoramienny – jeden kąt wystarczy
+caption: Zmieniaj kąt między ramionami. Oba kąty przy podstawie zmieniają się razem i zawsze są równe.
+height: 440
+params: { figura: trojkat, ksztalt: rownoramienny }
+controls:
+  - { id: kat, label: Kąt między ramionami, type: slider, min: 10, max: 170, step: 1, value: 40, unit: "°" }
+steps:
+  - title: Przypadek A
+    text: 'Znasz kąt między ramionami: $40^\circ$. Na dwa równe kąty przy podstawie zostaje $180^\circ - 40^\circ = 140^\circ$, czyli po $70^\circ$.'
+    state: { kat: 40 }
+  - title: Przypadek B
+    text: 'Znasz kąt przy podstawie: $65^\circ$. Drugi jest taki sam, więc między ramionami zostaje $180^\circ - 130^\circ = 50^\circ$.'
+    state: { kat: 50 }
+  - title: Pułapka – dwa rozwiązania
+    text: 'Jeden z kątów ma $70^\circ$. Jeśli leży między ramionami, pozostałe mają po $55^\circ$. Przesuń suwak na $40^\circ$ – wtedy $70^\circ$ mają kąty przy podstawie. Oba trójkąty pasują do zadania.'
+    state: { kat: 70 }
+  - title: Kąt rozwarty – jedno rozwiązanie
+    text: 'Kąt $110^\circ$ może leżeć tylko między ramionami. Dwa takie kąty przy podstawie dałyby już $220^\circ$ – za dużo. Zostaje $35^\circ$ i $35^\circ$.'
+    state: { kat: 110 }
+  - title: Trójkąt równoboczny
+    text: 'Ustaw $60^\circ$. Wszystkie trzy kąty są równe – to trójkąt równoboczny.'
+    state: { kat: 60 }
+parts:
+  - id: kat-gamma
+    name: Kąt między ramionami
+    text: Leży naprzeciwko podstawy. Suwak zmienia właśnie ten kąt.
+  - id: kat-alfa
+    name: Kąt przy podstawie
+    text: Jeden z dwóch równych kątów przy podstawie.
+  - id: kat-beta
+    name: Drugi kąt przy podstawie
+    text: Ma zawsze tę samą miarę co pierwszy.
+  - id: wierzcholki
+    name: Ramiona
+    text: Kreski w poprzek boków oznaczają, że oba ramiona mają tę samą długość.
+```
 
 ```steps
 title: Jak obliczyć kąty w trójkącie równoramiennym?

@@ -20,6 +20,60 @@ Jak to możliwe? Bo kąty przy przecinających się prostych nie są przypadkowe
 
 Kiedy dwie proste przecinają się w jednym punkcie (wyobraź sobie rozchylone nożyczki albo skrzyżowane patyczki), powstają wokół punktu przecięcia cztery kąty. Dwa z nich, które stoją **obok siebie**, to **kąty przyległe**, a dwa stojące dokładnie **naprzeciwko siebie**, to **kąty wierzchołkowe**.
 
+```scene
+model: matematyka/katomierz
+title: Kąty przyległe i wierzchołkowe
+caption: Złap kropkę i obracaj. Liczby przy kątach zmieniają się razem z rysunkiem.
+height: 430
+controls:
+  - id: tryb
+    label: Rysunek
+    type: choice
+    value: przylegle
+    options:
+      - { value: przylegle, label: prosta i ramię }
+      - { value: wierzcholkowe, label: dwie proste }
+  - { id: kat, label: Kąt, type: slider, min: 10, max: 170, step: 1, value: 52, unit: "°" }
+steps:
+  - title: Dwa kąty obok siebie
+    text: 'Na prostej stoi jedno ramię. Dzieli ono kąt półpełny na dwa kąty, które leżą **obok siebie** – to **kąty przyległe**. Razem dają $52^\circ + 128^\circ = 180^\circ$.'
+    state: { tryb: przylegle, kat: 52 }
+  - title: Obróć wspólne ramię
+    text: 'Obracaj ramię. Jeden kąt rośnie, drugi maleje dokładnie o tyle samo – suma zawsze wynosi $180^\circ$.'
+    state: { tryb: przylegle, kat: 138 }
+  - title: Dwie proste, cztery kąty
+    text: 'Przedłużamy ramię w drugą stronę. Dwie proste tworzą teraz **cztery** kąty. Te naprzeciwko siebie to **kąty wierzchołkowe** – mają równe miary.'
+    state: { tryb: wierzcholkowe, kat: 52, podswietl: wszystkie }
+  - title: Lewy i górny
+    text: 'Kąty $\alpha$ i $\gamma$ leżą wzdłuż jednej prostej, więc są przyległe: $\alpha + \gamma = 180^\circ$.'
+    state: { tryb: wierzcholkowe, kat: 52, podswietl: alfa-gamma }
+  - title: Prawy i górny
+    text: 'Kąty $\beta$ i $\gamma$ też leżą wzdłuż jednej prostej: $\beta + \gamma = 180^\circ$.'
+    state: { tryb: wierzcholkowe, kat: 52, podswietl: beta-gamma }
+  - title: Dlatego są równe
+    text: 'Zarówno $\alpha$, jak i $\beta$ dopełniają ten sam kąt $\gamma$ do $180^\circ$. Muszą więc być równe: $\alpha = \beta = 52^\circ$.'
+    state: { tryb: wierzcholkowe, kat: 52, podswietl: alfa-beta }
+  - title: Jeden pomiar, cztery wyniki
+    text: 'Obracaj prostą. Wystarczy znać jeden kąt, żeby podać pozostałe trzy. Sprawdź dla $138^\circ$ – zobaczysz $42^\circ$, $138^\circ$ i $42^\circ$.'
+    state: { tryb: wierzcholkowe, kat: 138, podswietl: wszystkie }
+parts:
+  - id: kat-alfa
+    name: Kąt α
+    text: Na rysunku z dwiema prostymi to kąt po lewej stronie.
+  - id: kat-beta
+    name: Kąt β
+    text: Na rysunku z dwiema prostymi leży naprzeciwko α – jest do niego wierzchołkowy, więc ma tę samą miarę.
+  - id: kat-gamma
+    name: Kąt γ
+    text: Przyległy do α i do β. Z każdym z nich daje 180°.
+  - id: kat-delta
+    name: Kąt δ
+    text: Wierzchołkowy do γ – ma tę samą miarę.
+  - id: wspolne-ramie
+    name: Wspólne ramię
+    text: Ramię, które należy do obu kątów przyległych naraz.
+```
+
 ```callout
 kind: definicja
 title: Kąty przyległe i kąty wierzchołkowe
@@ -56,6 +110,55 @@ text: 'Cztery kąty dookoła punktu przecięcia dwóch prostych tworzą razem k�
 Teraz wyobraź sobie dwa **równoległe** tory kolejowe (proste $a \parallel b$), przez które ukośnie biegnie prosta ścieżka (prosta $c$, zwana czasem **sieczną**). Ścieżka tworzy dwa skrzyżowania: górne i dolne – łącznie **osiem kątów**.
 
 Co się stanie, gdy w wyobraźni chwycisz całe górne skrzyżowanie i zjedziesz nim prosto w dół wzdłuż ścieżki (bez obracania)? Ponieważ tory $a$ i $b$ są równoległe, górna prosta nałoży się **idealnie** na dolną! Wszystkie cztery kąty z górnego skrzyżowania przykryją dokładnie odpowiadające im kąty z dolnego skrzyżowania.
+
+```scene
+model: matematyka/katomierz
+title: Dwie proste równoległe i sieczna
+caption: Obracaj sieczną za kropkę. Suwak zsuwa kopię górnego skrzyżowania na dolne.
+height: 440
+params: { tryb: rownolegle }
+controls:
+  - { id: kat, label: Kąt siecznej, type: slider, min: 30, max: 150, step: 1, value: 70, unit: "°" }
+  - id: para
+    label: Pokaż
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie kąty }
+      - { value: odpowiadajace, label: odpowiadające }
+      - { value: naprzemianlegle, label: naprzemianległe }
+  - { id: zsun, label: Zsuń górne skrzyżowanie, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: rownolegle, label: Proste równoległe, type: toggle, value: true }
+steps:
+  - title: Dwa skrzyżowania
+    text: 'Sieczna $c$ przecina dwie proste równoległe $a$ i $b$. Powstaje osiem kątów – ale popatrz na liczby: są tylko **dwie** różne miary, $70^\circ$ i $110^\circ$.'
+    state: { kat: 70, para: wszystkie, zsun: 0, rownolegle: true }
+  - title: Zjeżdżamy w dół
+    text: Kopia górnego skrzyżowania zjeżdża wzdłuż siecznej, bez obracania. Na dole pokrywa dolne skrzyżowanie **dokładnie** – prosta trafia na prostą, kąt na kąt.
+    state: { kat: 70, para: wszystkie, zsun: 100, rownolegle: true }
+  - title: Kąty odpowiadające
+    text: 'Kąt w prawym górnym narożniku górnego skrzyżowania i kąt w **tym samym narożniku** dolnego to kąty odpowiadające. Przy prostych równoległych są równe.'
+    state: { kat: 70, para: odpowiadajace, zsun: 0, rownolegle: true }
+  - title: Kąty naprzemianległe
+    text: 'Te dwa kąty leżą między prostymi, po **przeciwnych** stronach siecznej. Łączy je litera Z. Też są równe.'
+    state: { kat: 70, para: naprzemianlegle, zsun: 0, rownolegle: true }
+  - title: A gdy proste nie są równoległe?
+    text: 'Dolna prosta się odchyliła. Zsunięta kopia już do niej nie pasuje, a kąty odpowiadające mają różne miary. Równość działa **tylko** dla prostych równoległych.'
+    state: { kat: 70, para: odpowiadajace, zsun: 100, rownolegle: false }
+  - title: Twoja kolej
+    text: 'Przywróć proste równoległe i obracaj sieczną. Czy kiedykolwiek pojawia się trzecia miara? A co się dzieje przy $90^\circ$?'
+    state: { kat: 110, para: wszystkie, zsun: 0, rownolegle: true }
+parts:
+  - id: proste-rownolegle
+    name: Proste a i b
+    text: Dwie proste równoległe – jak tory. Przełącznik pod rysunkiem pozwala je „zepsuć”.
+  - id: sieczna
+    name: Sieczna c
+    text: Trzecia prosta, która przecina obie. Obracaj nią za kropkę.
+  - id: para-katow
+    name: Kąty przy skrzyżowaniach
+    text: Osiem kątów. Przy prostych równoległych kąty odpowiadające i naprzemianległe mają równe miary.
+```
 
 ```steps
 title: Dwie ważne pary przy prostych równoległych

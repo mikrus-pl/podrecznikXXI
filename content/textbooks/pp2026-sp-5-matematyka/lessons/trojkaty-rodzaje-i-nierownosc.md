@@ -39,6 +39,44 @@ Wyobraź sobie, że rysujesz poziomą podstawę, a na obu jej końcach stawiasz 
 
 Każdy trójkąt ma zarówno „nazwę bokową”, jak i „nazwę kątową”. Na przykład szkolna duża ekierka z dwoma równymi ramionami to **trójkąt prostokątny równoramienny**! Sprawdź w tabeli, które pary istnieją, a które są niemożliwe:
 
+```scene
+model: matematyka/trzy-patyki
+title: Dwie nazwy jednego trójkąta
+caption: Ustaw trzy boki. Pod rysunkiem zobaczysz nazwę trójkąta ze względu na kąty i ze względu na boki.
+height: 430
+params: { luki: false, zloz: 100 }
+controls:
+  - { id: a, label: Bok pierwszy, type: slider, min: 1, max: 10, step: 1, value: 4, unit: cm }
+  - { id: b, label: Bok drugi, type: slider, min: 1, max: 10, step: 1, value: 5, unit: cm }
+  - { id: c, label: Bok trzeci, type: slider, min: 1, max: 10, step: 1, value: 6, unit: cm }
+steps:
+  - title: Różnoboczny ostrokątny
+    text: 'Boki $4$, $5$ i $6\text{ cm}$ – każdy inny, a wszystkie kąty są ostre.'
+    state: { a: 4, b: 5, c: 6, zloz: 100 }
+  - title: Różnoboczny prostokątny
+    text: 'Boki $3$, $4$ i $5\text{ cm}$. Jeden kąt ma dokładnie $90^\circ$ – leży naprzeciwko najdłuższego boku, czyli przeciwprostokątnej.'
+    state: { a: 3, b: 4, c: 5, zloz: 100 }
+  - title: Różnoboczny rozwartokątny
+    text: 'Boki $4$, $5$ i $8\text{ cm}$. Najdłuższy bok jest tak długi, że kąt naprzeciwko niego musiał się rozewrzeć ponad $90^\circ$.'
+    state: { a: 4, b: 5, c: 8, zloz: 100 }
+  - title: Równoramienny
+    text: 'Boki $5$, $5$ i $4\text{ cm}$ – dwa ramiona równe. Zmień podstawę na $7\text{ cm}$ i $9\text{ cm}$: trójkąt zostaje równoramienny, a z ostrokątnego robi się rozwartokątny.'
+    state: { a: 5, b: 5, c: 4, zloz: 100 }
+  - title: Równoboczny
+    text: 'Trzy boki po $5\text{ cm}$. Wszystkie kąty są równe, więc zawsze ostre – trójkąt równoboczny nie może być prostokątny ani rozwartokątny.'
+    state: { a: 5, b: 5, c: 5, zloz: 100 }
+parts:
+  - id: najdluzszy
+    name: Najdłuższy bok
+    text: Naprzeciwko niego leży największy kąt trójkąta.
+  - id: krotsze
+    name: Dwa pozostałe boki
+    text: Gdy są równe, trójkąt jest równoramienny.
+  - id: rachunek
+    name: Nazwa trójkąta
+    text: Najpierw nazwa ze względu na kąty, potem ze względu na boki – oraz miary kątów zaokrąglone do całych stopni.
+```
+
 | boki / kąty | ostrokątny | prostokątny | rozwartokątny |
 |---|---|---|---|
 | **różnoboczny** | tak (np. boki 4, 5, 6 cm) | tak (np. boki 3, 4, 5 cm) | tak (np. boki 4, 5, 8 cm) |
@@ -48,6 +86,56 @@ Każdy trójkąt ma zarówno „nazwę bokową”, jak i „nazwę kątową”. 
 ## Sekret słomek Antka: nierówność trójkąta
 
 Wróćmy do słomek Antka o długościach **2 cm, 3 cm i 6 cm**. Dlaczego nie mógł zamknąć trójkąta? Prześledź jego próbę krok po kroku!
+
+```scene
+model: matematyka/trzy-patyki
+title: Trzy słomki na zawiasach
+caption: Najdłuższa słomka zawsze leży na stole. Złap koniec krótszej słomki albo przesuń suwak „Złóż”.
+height: 430
+controls:
+  - { id: a, label: Słomka pierwsza, type: slider, min: 1, max: 10, step: 1, value: 2, unit: cm }
+  - { id: b, label: Słomka druga, type: slider, min: 1, max: 10, step: 1, value: 3, unit: cm }
+  - { id: c, label: Słomka trzecia, type: slider, min: 1, max: 10, step: 1, value: 6, unit: cm }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Słomki Antka
+    text: 'Najdłuższa słomka ($6\text{ cm}$) leży na stole. Dwie krótsze – $2\text{ cm}$ i $3\text{ cm}$ – stoją przy jej końcach jak ramiona na zawiasach. Przerywane łuki pokazują, dokąd sięga koniec każdej z nich.'
+    state: { a: 2, b: 3, c: 6, zloz: 0 }
+  - title: Składamy ku sobie
+    text: 'Pochylamy obie słomki, aż położą się płasko. Sięgają razem tylko $2 + 3 = 5\text{ cm}$. Zostaje luka $1\text{ cm}$ – trójkąta nie będzie.'
+    state: { a: 2, b: 3, c: 6, zloz: 100 }
+  - title: Słomka dłuższa o centymetr
+    text: 'Teraz $2 + 4 = 6\text{ cm}$. Końce się dotykają, ale dopiero wtedy, gdy obie słomki **leżą płasko**. To odcinek, a nie trójkąt.'
+    state: { a: 2, b: 4, c: 6, zloz: 100 }
+  - title: Jest nadwyżka
+    text: 'Słomki $3\text{ cm}$ i $4\text{ cm}$ dają razem $7\text{ cm}$ – więcej niż $6\text{ cm}$. Popatrz na łuki: tym razem się **przecinają** nad podstawą.'
+    state: { a: 3, b: 4, c: 6, zloz: 0 }
+  - title: Trójkąt!
+    text: Składamy. Końce spotykają się w górze, dokładnie tam, gdzie przecinają się łuki. Dzięki nadwyżce powstał trójkąt.
+    state: { a: 3, b: 4, c: 6, zloz: 100 }
+  - title: Słomki Hani
+    text: 'Zestaw $3$, $4$ i $5\text{ cm}$ też się zamyka: $3 + 4 = 7 > 5$. Pod rysunkiem widać nazwę trójkąta i jego kąty.'
+    state: { a: 3, b: 4, c: 5, zloz: 100 }
+  - title: Twoja kolej
+    text: Wymyśl trzy długości, z których **nie da się** zbudować trójkąta, i trzy, z których się da. Za każdym razem najpierw przewidź wynik, potem złóż słomki.
+    state: { a: 7, b: 3, c: 9, zloz: 0 }
+parts:
+  - id: najdluzszy
+    name: Najdłuższa słomka
+    text: Leży na stole jako podstawa. Z nią porównujemy sumę dwóch pozostałych.
+  - id: krotsze
+    name: Dwie krótsze słomki
+    text: Obracają się na zawiasach. Ich końce możesz złapać i pochylić.
+  - id: zawias
+    name: Zawiasy
+    text: Końce najdłuższej słomki. Krótsze słomki są do nich przypięte, więc ich końce poruszają się po łukach.
+  - id: luka
+    name: Luka albo styk
+    text: Gdy suma krótszych słomek jest za mała, zostaje luka. Gdy jest równa najdłuższej, końce stykają się na płasko.
+  - id: rachunek
+    name: Porównanie
+    text: Suma dwóch krótszych słomek obok długości najdłuższej. Trójkąt powstaje tylko przy znaku „większe”.
+```
 
 ```steps
 title: Dlaczego nie z każdych trzech odcinków powstanie trójkąt?
