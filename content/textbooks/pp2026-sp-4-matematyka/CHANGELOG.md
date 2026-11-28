@@ -6,6 +6,21 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.0] – 2026-11-28
+
+### Dodano
+- **Sceny interaktywne w 30 kolejnych lekcjach** (razem 98 ze 106 lekcji ma scenę; bez scen zostają tylko sprawdziany). Teksty lekcji zostały bez zmian – doszły bloki `scene` i pojedyncze zdania-pomosty.
+  - *Rachunek pamięciowy i obliczenia pośrednie:* `skoki-na-osi` (dopełnianie do dziesiątki, metoda kasjerki, liczba prawie okrągła – skok za daleko i poprawka), `szacowanie-kwot` (w górę, w dół, do najbliższej; czy oszacowanie rozstrzyga), `przyjazne-pary` (przemienność i łączność na paskach, schodki Gaussa, odejmowanie kilku wydatków), `rozklad-na-rzedy` (rozkład na setki, dziesiątki i jedności, znak równości jako waga, odejmowanie z rozkładem).
+  - *Porównywanie i zadania tekstowe:* `paski-porownania` („o ile?” i „ile razy?” na tym samym obrazku, zdania odwrócone, pułapka słów „więcej” i „mniej”), `rysunek-do-zadania` (cztery kroki: dane, rysunek, plan, sprawdzenie; dana zbędna i pomyłka, którą rysunek zdradza).
+  - *Działania odwrotne i mnożenie przez 10, 100, 1000:* `maszyna-liczbowa` (całość i dwie części z zakrytym okienkiem, cofanie maszyny), `przesuwanie-cyfr` (cyfry w tabeli rzędów, pułapka ukrytego zera, skreślanie zer parami).
+  - *Zakupy, masa i budżet:* `cena-ilosc-wartosc` (zgrana trójka, zakryta liczba, porównanie ofert), `paragon` (czytanie paragonu, szacowanie w kolejce, cena za litr i kilogram), `tabela-proporcji` (dwie spięte osie, podwajanie i połowienie, kontrprzykład), `waga-sklepowa` (porcja jako część kilograma, dwie paczki, przepis i spiżarnia), `budzet-slupki` (cztery tygodnie Amelii, efekt drobiazgów; koszt wycieczki na ucznia i test choroby).
+  - *Dane i łamigłówki:* `plotki-i-diagram` (od karteczek przez płotki po 5 do diagramu, kontrola sumy), `kwadrat-magiczny`, `gra-21` (strategia od końca).
+  - *Powtórki i projekty:* jedenaście powtórek oraz projekty „Plan naszej klasy” i „Ułamki w kuchni” zaczynają się od „Przypomnij sobie w obrazie” – istniejącej sceny z nowymi krokami na liczbach z danej lekcji.
+
+### Poprawiono
+- „Szacowanie wyników”: w quizie zaokrąglenie 14 zł w górę do pełnej dziesiątki to 20 zł, a suma 60 zł (było: 15 zł i 55 zł).
+- Scena `rozmienianie-calosci`: dwuwierszowy podpis pod działaniem nie wychodzi poza kadr na szerokim ekranie.
+
 ## [0.4.0] – 2026-11-28
 
 ### Dodano

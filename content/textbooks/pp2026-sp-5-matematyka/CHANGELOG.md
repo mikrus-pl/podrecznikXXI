@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.3.0] – 2026-11-28
+
+### Dodano
+- **Sceny interaktywne w pozostałych 9 lekcjach** – scenę ma teraz każda z 56 lekcji.
+  - *Powtórki:* osiem lekcji powtórkowych zaczyna się od „Przypomnij sobie w obrazie” – istniejącej sceny z nowymi krokami na liczbach z danej powtórki (`nwd-nww`, `wspolny-mianownik`, `pas-rzedow`, `rogi-trojkata`, `laboratorium-pol`, `termometr-i-os`, `klocki-rabatu`, `uklad-wspolrzednych`).
+  - *Zadania tekstowe z ułamkami zwykłymi:* `rysunek-do-zadania` – ułamek z reszty to nie ten sam ułamek całości (trasa Hani i Filipa) oraz zadanie od końca (zbiornik).
+
 ## [0.2.0] – 2026-11-28
 
 ### Dodano
