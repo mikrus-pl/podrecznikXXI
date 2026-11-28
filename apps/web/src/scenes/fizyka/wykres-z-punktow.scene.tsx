@@ -164,7 +164,7 @@ export default function WykresZPunktow() {
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const p = (now - t0) / PHASE;
+      const p = Math.max(0, now - t0) / PHASE;
       if (p >= n - a) {
         setAnim(null);
         return;

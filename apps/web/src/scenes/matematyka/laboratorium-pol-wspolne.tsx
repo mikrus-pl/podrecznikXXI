@@ -119,7 +119,7 @@ export function useTween(
     const t0 = performance.now();
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - t0) / dur);
+      const p = Math.min(1, Math.max(0, now - t0) / dur);
       const e = p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
       const x = from + (target - from) * e;
       cur.current = x;

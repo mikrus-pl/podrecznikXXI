@@ -36,7 +36,7 @@ function useReplay(key: string, enabled: boolean, paused: boolean) {
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const v = Math.min(1, (now - t0) / DUR);
+      const v = Math.min(1, Math.max(0, now - t0) / DUR);
       setT(v);
       if (v < 1) raf = requestAnimationFrame(tick);
     };

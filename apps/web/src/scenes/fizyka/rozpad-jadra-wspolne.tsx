@@ -469,7 +469,7 @@ export function useRun(key: string, seconds: number, enabled: boolean, visible =
     ruszyla.current = key;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const s = (now - t0) / 1000;
+      const s = Math.max(0, now - t0) / 1000;
       if (s >= seconds) {
         setSt({ key, t: seconds });
         return;

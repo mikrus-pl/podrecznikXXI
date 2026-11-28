@@ -190,7 +190,7 @@ export function useReveal(target: number, from: number, ms: number, animate: boo
     nRef.current = from;
     setN(from);
     const tick = (now: number) => {
-      const v = Math.min(target, from + Math.floor(((now - t0) / ms) * (target - from + 1)));
+      const v = Math.min(target, from + Math.floor((Math.max(0, now - t0) / ms) * (target - from + 1)));
       if (v !== nRef.current) {
         nRef.current = v;
         setN(v);

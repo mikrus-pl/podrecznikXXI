@@ -351,7 +351,7 @@ function Lozysko({ W, H, wide }: { W: number; H: number; wide: boolean }) {
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const el = now - start;
+      const el = Math.max(0, now - start);
       setTime(el / 1000);
       if (el < RUN_MS) raf = requestAnimationFrame(tick);
     };

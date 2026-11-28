@@ -340,7 +340,7 @@ function Porownaj({ W }: { W: number }) {
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const tt = Math.min(czas, ((now - t0) / 1000) * 2);
+      const tt = Math.min(czas, (Math.max(0, now - t0) / 1000) * 2);
       setTime(tt);
       if (tt < czas) raf = requestAnimationFrame(tick);
     };

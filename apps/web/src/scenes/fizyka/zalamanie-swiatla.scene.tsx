@@ -136,7 +136,7 @@ function useRun(key: string, dur: number, enabled: boolean): [number, () => void
     let raf = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const e = (now - t0) / 1000;
+      const e = Math.max(0, now - t0) / 1000;
       if (e >= dur) {
         setT(dur);
         return;
@@ -424,7 +424,8 @@ function Wozek({ W }: { W: number }) {
 
   const dur = (sim.poses.length - 1) * sim.dt;
   const [t, replay] = useRun(`${alfa}|${wjazd}|${W}|${scene.step}`, dur, motion);
-  const idx = Math.min(sim.poses.length - 1, Math.round(t / sim.dt));
+  // czas pierwszej klatki bywa minimalnie wcześniejszy od startu efektu – indeks trzymamy w tablicy
+  const idx = Math.max(0, Math.min(sim.poses.length - 1, Math.round(t / sim.dt) || 0));
   const pose = sim.poses[idx]!;
   const { R, L } = sim.wheels(pose);
   const inR = R.y >= by;

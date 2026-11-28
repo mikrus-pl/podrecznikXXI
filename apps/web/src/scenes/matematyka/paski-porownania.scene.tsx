@@ -74,7 +74,7 @@ function useRamp(target: number, perSec: number, enabled: boolean, resetKey: str
     const start = performance.now();
     setP(0);
     const tick = (now: number) => {
-      const v = Math.min(target, ((now - start) / 1000) * perSec);
+      const v = Math.min(target, (Math.max(0, now - start) / 1000) * perSec);
       setP(v);
       if (v < target) raf = requestAnimationFrame(tick);
     };
