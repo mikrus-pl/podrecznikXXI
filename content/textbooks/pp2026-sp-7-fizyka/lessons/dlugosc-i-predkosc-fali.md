@@ -21,6 +21,51 @@ Fala biegnąca po sznurze, po jeziorze albo w powietrzu porusza się w dokładni
 
 Wyobraź sobie, że robisz błyskawiczne zdjęcie fali biegnącej po długim sznurze (albo kręgom rozchodzącym się po wodzie). Na zdjęciu fala zastyga w miejscu i widać wyraźny ciąg powtarzających się grzbietów i dolin.
 
+```scene
+model: fizyka/fala-na-linie
+title: Zdjęcie fali na sznurze
+caption: 'Fala na napiętym sznurze biegnie z prędkością 4 m/s, a ręka drga z częstotliwością 2 Hz. Klamra mierzy odległość od grzbietu do grzbietu. Sznur ciągnie się dalej poza kadr.'
+height: 440
+params: { sznur: true, predkosc: 4 }
+controls:
+  - { id: zdjecie, label: Zdjęcie (stop), type: toggle, value: true }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Zastygła fala
+    text: 'Robimy „błyskawiczne zdjęcie”: fala stoi. Widać powtarzające się **grzbiety** (najwyżej) i **doliny** (najniżej).'
+    focus: sprezyna
+    state: { rodzaj: poprzeczna, czestotliwosc: 2, amplituda: 30, osrodek: true, zdjecie: true, zwolnij: false, zapis: lf }
+  - title: Od grzbietu do grzbietu
+    text: 'Klamra łączy dwa **sąsiednie grzbiety**. Ta odległość to **długość fali** $\lambda$ – tu $2\ \text{m}$. Od grzbietu do najbliższej doliny jest tylko połowa, $1\ \text{m}$.'
+    focus: dlugosc-fali
+    state: { czestotliwosc: 2, zdjecie: true }
+  - title: Fala rusza
+    text: 'Puszczamy falę w ruch, zwolniony. Klamra jedzie razem z grzbietami w prawo: przesuwa się o jedną długość fali, wraca i znów jedzie.'
+    focus: dlugosc-fali
+    state: { czestotliwosc: 2, zdjecie: false, zwolnij: true }
+  - title: Jeden okres – jeden krok fali
+    text: 'Patrz na wstążkę. W czasie, gdy wykona **jedno pełne drganie** (jeden okres $T = 0{,}5\ \text{s}$), grzbiet przesuwa się dokładnie o $\lambda = 2\ \text{m}$.'
+    focus: zwoj
+    distance: 4.6
+    state: { czestotliwosc: 2, zdjecie: false, zwolnij: true }
+parts:
+  - id: zrodlo
+    name: Ręka – źródło drgań
+    text: Drga z częstotliwością f. Każde jej pełne drganie dokłada na sznurze jeden grzbiet i jedną dolinę.
+  - id: sprezyna
+    name: Sznur
+    text: 'Napięty sznur to ośrodek: od niego zależy prędkość fali (tu 4 m/s).'
+  - id: dlugosc-fali
+    name: Długość fali λ
+    text: Odległość między dwoma sąsiednimi grzbietami (albo dolinami).
+  - id: zwoj
+    name: Wstążka
+    text: Drga w górę i w dół w miejscu. Jedno jej pełne drganie trwa jeden okres T.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Fala biegnie od ręki w prawo z prędkością v.
+```
+
 Weź linijkę i zmierz odległość między **dwoma sąsiednimi grzbietami**. Ta odległość to właśnie **długość fali**. Oznaczamy ją grecką literą **lambda**: $\lambda$, a ponieważ jest to zwykła odległość, jej podstawową jednostką jest **metr** ($\text{m}$).
 
 Można ją zmierzyć równie dobrze między dwoma sąsiednimi **dolinami** albo – w fali podłużnej na sprężynie czy w powietrzu – między środkami dwóch sąsiednich **zagęszczeń**. Zawsze dostaniesz dokładnie tę samą liczbę!
@@ -76,6 +121,57 @@ text: 'Prędkość fali obliczysz ze wzoru $v = \frac{\lambda}{T}$ albo $v = \la
 ## Wyższa częstotliwość oznacza krótszą falę!
 
 Tu kryje się bardzo ciekawa i ważna obserwacja. Od czego zależy prędkość fali na sznurze? Okazuje się, że **nie zależy** od tego, jak szybko machasz ręką! Prędkość fali wyznacza sam **ośrodek** – w przypadku sznura to, jak mocno jest napięty i jak ciężki jest sam sznur; w przypadku dźwięku – czy biegnie w powietrzu ($v \approx 340\ \text{m/s}$), czy w wodzie ($v \approx 1500\ \text{m/s}$).
+
+```scene
+model: fizyka/fala-na-linie
+title: Szybciej machasz – krótsza fala
+caption: 'Zmieniaj częstotliwość ręki i napięcie sznura. Klamra mierzy długość fali, a odczyt u góry mnoży ją przez częstotliwość. Zwolnij ruch, jeśli klamra miga.'
+height: 460
+params: { sznur: true }
+controls:
+  - { id: czestotliwosc, label: Częstotliwość ręki, type: slider, min: 1.5, max: 4, step: 0.5, value: 2, unit: Hz }
+  - id: predkosc
+    label: Sznur
+    type: choice
+    options: [{ value: 4, label: 'mocno napięty (4 m/s)' }, { value: 2, label: 'słabiej napięty (2 m/s)' }]
+    value: 4
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: true }
+steps:
+  - title: Prędkość z długości i częstotliwości
+    text: 'Ręka drga z częstotliwością $2\ \text{Hz}$, a długość fali to $2\ \text{m}$. W każdej sekundzie fala robi $2$ „kroki” po $2\ \text{m}$: $v = \lambda \cdot f = 4\ \text{m/s}$.'
+    focus: dlugosc-fali
+    state: { rodzaj: poprzeczna, czestotliwosc: 2, predkosc: 4, amplituda: 30, osrodek: true, zdjecie: false, zwolnij: true, zapis: lf }
+  - title: To samo przez okres
+    text: 'Jedno drganie trwa $T = \frac{1}{2\ \text{Hz}} = 0{,}5\ \text{s}$, a w tym czasie fala przesuwa się o $\lambda$. Odczyt liczy teraz $v = \frac{\lambda}{T}$ – wynik jest ten sam.'
+    state: { czestotliwosc: 2, predkosc: 4, zapis: lT }
+  - title: Dwa razy szybciej
+    text: 'Ręka drga z częstotliwością $4\ \text{Hz}$. Sznur jest ten sam, więc fala biegnie dalej $4\ \text{m/s}$ – grzbiety muszą się ścieśnić: $\lambda = \frac{4\ \text{m/s}}{4\ \text{Hz}} = 1\ \text{m}$.'
+    focus: dlugosc-fali
+    state: { czestotliwosc: 4, predkosc: 4, zapis: lf }
+  - title: Ręka nie zmienia prędkości
+    text: 'Teraz $3\ \text{Hz}$: fala ma około $1{,}33\ \text{m}$. Przy każdej częstotliwości długość fali jest inna, a iloczyn $\lambda \cdot f$ zostaje równy $4\ \text{m/s}$. Prędkość wyznacza **sznur**, nie ręka.'
+    state: { czestotliwosc: 3, predkosc: 4, zapis: lf }
+  - title: Słabiej napięty sznur
+    text: 'Luzujemy sznur – fala biegnie wolniej, $2\ \text{m/s}$. Ręka drga jak na początku, z częstotliwością $2\ \text{Hz}$, a fala jest krótsza: $\lambda = \frac{2\ \text{m/s}}{2\ \text{Hz}} = 1\ \text{m}$.'
+    focus: dlugosc-fali
+    state: { czestotliwosc: 2, predkosc: 2, zapis: lf }
+parts:
+  - id: zrodlo
+    name: Ręka – źródło drgań
+    text: Narzuca częstotliwość f. Nie zmienia prędkości fali – tę wyznacza sznur.
+  - id: sprezyna
+    name: Sznur – ośrodek
+    text: Od jego napięcia zależy prędkość fali v.
+  - id: dlugosc-fali
+    name: Długość fali λ
+    text: Odległość od grzbietu do grzbietu. Przy stałej prędkości im większa częstotliwość, tym krótsza fala.
+  - id: zwoj
+    name: Wstążka
+    text: Drga z tą samą częstotliwością co ręka.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Fala biegnie od ręki w prawo – w każdej sekundzie o v metrów.
+```
 
 Wyobraź sobie zatem napięty sznur, po którym fala biegnie zawsze ze stałą prędkością $v = 4\ \text{m/s}$.
 - Jeśli machasz końcem sznura z częstotliwością $f = 2\ \text{Hz}$ (dwa pełne drgania w sekundę), to na $4\ \text{m}$ sznura mieszczą się $2$ fale. Każda ma długość $\lambda = \frac{4\ \text{m/s}}{2\ \text{Hz}} = 2\ \text{m}$.

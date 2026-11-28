@@ -36,6 +36,58 @@ title: Położenie równowagi i amplituda
 text: '**Położenie równowagi** to miejsce, w którym ciało spoczywa, gdy nie drga. **Amplituda drgań ($A$)** to największe wychylenie drgającego ciała z położenia równowagi. Mierzymy ją w jednostkach długości (np. w metrach $\text{m}$ lub centymetrach $\text{cm}$).'
 ```
 
+Zobacz to najpierw na wahadle – odczyt nad nim liczy, jaką część drgania ciężarek ma już za sobą.
+
+```scene
+model: fizyka/wahadlo
+title: Jedno pełne drganie wahadła
+caption: 'Ciężarek rusza ze skrajnego lewego położenia. Odczyt „ile drgania za nami” liczy ćwiartki, stoper mierzy czas. Kreska na kątomierzu to pion – położenie równowagi.'
+height: 460
+params: { cwiartki: true, wzorzec: false, start: lewo, masa: 100 }
+controls:
+  - { id: dlugosc, label: Długość nici, type: slider, min: 25, max: 140, step: 1, value: 99, unit: cm }
+  - { id: tempo, label: Tempo, type: slider, min: 0.25, max: 2, step: 0.25, value: 0.5, unit: "×" }
+steps:
+  - title: Start na skraju
+    text: 'Odchylamy ciężarek w lewo i puszczamy. Zwolniony ruch pozwala śledzić, jak odczyt nad wahadłem rośnie co ćwierć drgania, a stoper odmierza czas.'
+    state: { dlugosc: 99, wychylenie: 10, tempo: 0.5, pauza: 0, liczDo: 0, proba: 1 }
+  - title: Ćwierć – mija środek
+    text: 'Stop-klatka: ciężarek właśnie mija pion, czyli **położenie równowagi**, pędząc w prawo. Za nami dopiero **ćwierć** drgania, a stoper pokazuje około $0{,}5\ \text{s}$.'
+    state: { dlugosc: 99, wychylenie: 10, tempo: 0.5, pauza: 1, liczDo: 0 }
+  - title: Połowa – drugi skraj
+    text: 'Ciężarek doleciał do skrajnego prawego położenia i na chwilę stanął. Dotarł „tam”, ale jeszcze nie wrócił – to **połowa** drgania, około $1\ \text{s}$.'
+    state: { dlugosc: 99, wychylenie: 10, tempo: 0.5, pauza: 2, liczDo: 0 }
+  - title: Trzy czwarte – znów środek
+    text: 'Ciężarek drugi raz mija pion, tym razem w lewo. Uwaga, pułapka – to jeszcze **nie** koniec drgania, tylko **trzy czwarte**.'
+    state: { dlugosc: 99, wychylenie: 10, tempo: 0.5, pauza: 3, liczDo: 0 }
+  - title: Pełne drganie
+    text: 'Ciężarek wrócił na lewy skraj i znów rusza w prawo. Dopiero teraz minęło **jedno pełne drganie**. Stoper pokazuje około $2\ \text{s}$ – to **okres** tego wahadła.'
+    state: { dlugosc: 99, wychylenie: 10, tempo: 0.5, pauza: 4, liczDo: 0 }
+  - title: Mierzymy 20 drgań naraz
+    text: 'Puszczamy wahadło dwa razy szybciej niż w rzeczywistości i liczymy $N = 20$ pełnych wahnięć – potem stoper staje. Wyjdzie $t \approx 40\ \text{s}$, więc $T = \frac{t}{N} = \frac{40\ \text{s}}{20} = 2\ \text{s}$, a $f = \frac{1}{T} = 0{,}5\ \text{Hz}$.'
+    focus: stoper
+    state: { dlugosc: 99, wychylenie: 10, tempo: 2, pauza: 0, liczDo: 20 }
+  - title: Krótsza nić – szybsze drgania
+    text: 'Skracamy nić do $25\ \text{cm}$ i znów liczymy, tym razem $10$ wahnięć. Jedno drganie trwa teraz około $1\ \text{s}$, więc w każdej sekundzie mieści się jedno drganie: $f = 1\ \text{Hz}$.'
+    state: { dlugosc: 25, wychylenie: 10, tempo: 1, pauza: 0, liczDo: 10 }
+parts:
+  - id: ciezarek
+    name: Ciężarek
+    text: Ciało, które drga. Pełne drganie kończy się dopiero wtedy, gdy wraca na start i znów rusza w tę samą stronę.
+  - id: nic
+    name: Nić
+    text: Im dłuższa, tym wolniej wahadło drga – tym dłuższy okres.
+  - id: katomierz
+    name: Kątomierz
+    text: Kreska w środku to pion – położenie równowagi. Zielony klin pokazuje, jak daleko odchyliliśmy ciężarek na starcie.
+  - id: stoper
+    name: Stoper
+    text: Mierzy łączny czas t i liczy pełne wahnięcia N. Okres to T = t / N.
+  - id: statyw
+    name: Statyw
+    text: Trzyma punkt zawieszenia nieruchomo – drga tylko ciężarek na nici.
+```
+
 A co to dokładnie znaczy **jedno pełne drganie**? Tutaj kryje się pułapka, w którą łatwo wpaść przy mierzeniu czasu stoperem. Prześledź drogę huśtawki krok po kroku.
 
 ```steps
@@ -77,6 +129,64 @@ Gdy ruch jest bardzo szybki, pytanie o czas jednego drgania daje ułamki sekundy
 kind: definicja
 title: Okres drgań i częstotliwość
 text: '**Okres drgań ($T$)** to czas trwania jednego pełnego drgania. Jego podstawową jednostką jest **sekunda ($\text{s}$)**. **Częstotliwość ($f$)** to liczba pełnych drgań wykonanych w czasie $1\ \text{s}$. Jej jednostką jest **herc ($\text{Hz}$)**, przy czym $1\ \text{Hz} = \frac{1}{\text{s}}$.'
+```
+
+Okres i częstotliwość najłatwiej odczytać z wykresu, który drgający ciężarek rysuje sam.
+
+```scene
+model: fizyka/drgania-wykres
+title: Odczytaj okres z wykresu
+caption: 'Pisak przy ciężarku rysuje jego położenie na przesuwającym się papierze. Jedna kratka to 0,5 s. Wybierz okres i sprawdź, ile drgań mieści się w sekundzie.'
+height: 440
+params: { okres: 2, kratki: true }
+controls:
+  - id: okres
+    label: Okres drgań
+    type: choice
+    options: [{ value: 2, label: 2 s }, { value: 1, label: 1 s }, { value: 0.5, label: '0,5 s' }]
+    value: 2
+  - { id: amplituda, label: Amplituda, type: slider, min: 10, max: 50, step: 5, value: 30, unit: cm }
+steps:
+  - title: Ciężarek rysuje swój ruch
+    text: 'Ciężarek drga w górę i w dół, a pisak zapisuje, gdzie był w każdej chwili. Papier odjeżdża w prawo – najnowszy ślad jest przy pisaku.'
+    focus: wykres
+    state: { klamry: brak, okres: 2, amplituda: 30 }
+  - title: Amplituda – od środka do grzbietu
+    text: 'Przerywana linia to położenie równowagi. **Amplituda** to wysokość grzbietu nad tą linią – tu $30\ \text{cm}$. Odległość od doliny do grzbietu jest dwa razy większa i amplitudą nie jest.'
+    focus: amplituda
+    state: { klamry: amplituda, okres: 2, amplituda: 30 }
+  - title: Jedno drganie – od grzbietu do grzbietu
+    text: 'Od jednego grzbietu do następnego ciężarek wykonuje **jedno pełne drganie**. Na papierze to $4$ kratki po $0{,}5\ \text{s}$, czyli okres $T = 2\ \text{s}$.'
+    focus: okres
+    state: { klamry: okres, okres: 2 }
+  - title: Ile drgań w sekundzie?
+    text: 'Jedna sekunda to tylko $2$ kratki – połowa drgania. Częstotliwość wynosi więc $f = \frac{1}{T} = \frac{1}{2\ \text{s}} = 0{,}5\ \text{Hz}$. Odczyt nad papierem liczy to samo.'
+    state: { klamry: obie, okres: 2 }
+  - title: Okres 1 s
+    text: 'Teraz jedno drganie trwa $1\ \text{s}$ – grzbiety leżą co $2$ kratki. W każdej sekundzie mieści się dokładnie jedno drganie: $f = 1\ \text{Hz}$.'
+    state: { klamry: okres, okres: 1 }
+  - title: Okres pół sekundy
+    text: 'Grzbiety co jedną kratkę: $T = 0{,}5\ \text{s}$. W sekundzie mieszczą się $2$ drgania, czyli $f = 2\ \text{Hz}$. Krótszy okres – większa częstotliwość.'
+    state: { klamry: okres, okres: 0.5 }
+parts:
+  - id: ciezarek
+    name: Ciężarek
+    text: Drgające ciało. Porusza się w górę i w dół wokół położenia równowagi.
+  - id: sprezyna
+    name: Sprężyna
+    text: Ciągnie ciężarek z powrotem, gdy ten oddala się od położenia równowagi.
+  - id: rownowaga
+    name: Położenie równowagi
+    text: Tu ciężarek wisiałby w spoczynku. Wychylenia liczymy od tej linii.
+  - id: wykres
+    name: Wykres położenia
+    text: Każdy punkt to położenie ciężarka w jakiejś chwili. Jedna kratka papieru to 0,5 s.
+  - id: amplituda
+    name: Amplituda (A)
+    text: Największe wychylenie od położenia równowagi – od linii do grzbietu.
+  - id: okres
+    name: Okres (T)
+    text: Czas jednego pełnego drgania – na wykresie odległość między sąsiednimi grzbietami.
 ```
 
 ### Jak łączą się okres i częstotliwość?

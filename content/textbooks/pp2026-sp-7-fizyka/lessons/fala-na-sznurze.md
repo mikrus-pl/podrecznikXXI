@@ -26,6 +26,57 @@ Wyobraź sobie długi sznur (albo skakankę) rozłożony na podłodze. Jeden kon
 
 Po sznurze natychmiast biegnie garbek – aż do samej klamki! Dlaczego tak się dzieje? Prześledźmy to kawałek po kawałku.
 
+```scene
+model: fizyka/fala-na-linie
+title: Garbek biegnie, wstążka zostaje
+caption: 'Ręka szarpie końcem długiego sznura. Czerwona wstążka jest zawiązana w połowie widocznego sznura, a niebieska kreska pod nią pokazuje jej miejsce. Sznur ciągnie się dalej poza kadr.'
+height: 440
+params: { liczby: false, sznur: true }
+controls:
+  - { id: impuls, label: Jedno szarpnięcie, type: toggle, value: true }
+  - { id: czestotliwosc, label: Tempo ręki, type: slider, min: 0.5, max: 2, step: 0.25, value: 1, unit: Hz }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Jedno szarpnięcie
+    text: 'Ręka wykonuje jeden szybki ruch: w górę i z powrotem w dół. Po sznurze biegnie **garbek**, a za nim sznur znów leży spokojnie. Po chwili ręka szarpie jeszcze raz.'
+    focus: zrodlo
+    state: { rodzaj: poprzeczna, impuls: true, czestotliwosc: 1, amplituda: 40, osrodek: true, zwolnij: false }
+  - title: Sąsiad ciągnie sąsiada
+    text: 'Zwolnijmy. Każdy kawałek sznura idzie w górę dopiero wtedy, gdy pociągnie go kawałek bliżej ręki. Dlatego garbek przesuwa się dalej i dalej.'
+    focus: sprezyna
+    state: { impuls: true, zwolnij: true }
+  - title: Wstążka podskakuje w miejscu
+    text: 'Patrz na wstążkę. Gdy dobiega do niej garbek, unosi się i opada – i znów wisi nad swoją kreską. **Nie** jedzie razem z garbkiem w prawo.'
+    focus: zwoj
+    distance: 4.2
+    state: { impuls: true, zwolnij: true }
+  - title: Co biegnie dalej?
+    text: 'Za wstążkę biegnie tylko **zaburzenie kształtu** i niesiona przez nie **energia** – strzałka pokazuje jej kierunek. Kawałek sznura z ręki zostaje przy ręce.'
+    focus: kierunek
+    state: { impuls: true, zwolnij: false }
+  - title: Ręka drga bez przerwy
+    text: 'Teraz ręka porusza się rytmicznie w górę i w dół. Po sznurze biegną na zmianę **grzbiety** i **doliny**. Wstążka drga wokół swojej kreski – tak samo jak ręka, tylko trochę później.'
+    state: { impuls: false, czestotliwosc: 1, zwolnij: false }
+  - title: Szybsze drgania ręki
+    text: 'Ręka drga dwa razy częściej. Grzbiety leżą gęściej, a wstążka podskakuje częściej – ale dalej **na swoim miejscu**.'
+    focus: zwoj
+    distance: 4.6
+    state: { impuls: false, czestotliwosc: 2, zwolnij: false }
+parts:
+  - id: zrodlo
+    name: Ręka – źródło drgań
+    text: Porusza końcem sznura. To ona wprowadza zaburzenie i dostarcza energii.
+  - id: sprezyna
+    name: Sznur – ośrodek
+    text: Jego kawałki są połączone i ciągną się nawzajem – dlatego zaburzenie może po nim wędrować.
+  - id: zwoj
+    name: Wstążka
+    text: Zawiązana na środku widocznego sznura. Podskakuje i opada, ale zawsze wraca nad swoją kreskę.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Pokazuje, dokąd fala niesie zaburzenie i energię – od ręki w głąb sznura.
+```
+
 ```steps
 title: Jak drganie wędruje po sznurze?
 steps:
@@ -61,6 +112,62 @@ text: 'Na co dzień mówimy „fala płynie”, więc łatwo pomyśleć, że wod
 ## Dwa rodzaje fal: poprzeczna i podłużna
 
 Czy drgania w fali zawsze odbywają się w górę i w dół, tak jak na sznurze? Sprawdźmy to na długiej, miękkiej sprężynie (np. zabawkowej sprężynie Slinky położonej na gładkim stole).
+
+```scene
+model: fizyka/fala-na-linie
+title: Sprężyna – w poprzek i wzdłuż
+caption: 'Ręka porusza końcem długiej sprężyny w poprzek albo wzdłuż. Śledź niebieski zwój i niebieską kreskę pod nim – to jego stałe miejsce.'
+height: 440
+params: { liczby: false }
+controls:
+  - id: rodzaj
+    label: Ruch ręki
+    type: choice
+    options: [{ value: poprzeczna, label: w bok }, { value: podluzna, label: wzdłuż }]
+    value: poprzeczna
+  - { id: impuls, label: Jedno pchnięcie, type: toggle, value: false }
+  - { id: osrodek, label: Sprężyna (ośrodek), type: toggle, value: true }
+  - { id: zwolnij, label: Zwolnij ruch, type: toggle, value: false }
+steps:
+  - title: Machamy w bok
+    text: 'Ręka macha końcem sprężyny w bok. Wzdłuż sprężyny biegną grzbiety i doliny – to **fala poprzeczna**.'
+    focus: zrodlo
+    state: { rodzaj: poprzeczna, impuls: false, czestotliwosc: 1, amplituda: 30, osrodek: true, zwolnij: false }
+  - title: Zwój drga prostopadle
+    text: 'Zwolnijmy. Niebieski zwój porusza się w poprzek, a fala biegnie wzdłuż sprężyny. Kierunki są do siebie **prostopadłe**.'
+    focus: zwoj
+    distance: 4.2
+    state: { rodzaj: poprzeczna, impuls: false, zwolnij: true }
+  - title: Jedno pchnięcie wzdłuż
+    text: 'Ręka raz pcha koniec sprężyny do przodu i cofa. Zwoje ściskają się w **zagęszczenie**, które biegnie w prawo, a tuż za nim – **rozrzedzenie**.'
+    focus: sprezyna
+    state: { rodzaj: podluzna, impuls: true, zwolnij: true }
+  - title: Pchamy rytmicznie
+    text: 'Gdy ręka pcha i ciągnie bez przerwy, zagęszczenia i rozrzedzenia biegną jedno za drugim. To **fala podłużna** – tak biegnie dźwięk w powietrzu.'
+    state: { rodzaj: podluzna, impuls: false, zwolnij: false }
+  - title: Zwój drga równolegle
+    text: 'Niebieski zwój przesuwa się teraz trochę w przód i w tył – wzdłuż tej samej linii, po której biegnie fala, czyli **równolegle**. I znów wraca nad swoją kreskę.'
+    focus: zwoj
+    distance: 4.2
+    state: { rodzaj: podluzna, impuls: false, zwolnij: true }
+  - title: Bez sprężyny
+    text: 'Zabieramy sprężynę. Ręka dalej drga, ale nic nie przekazuje drgań dalej – fali nie ma. Fala mechaniczna potrzebuje **ośrodka**.'
+    focus: zrodlo
+    state: { rodzaj: poprzeczna, impuls: false, osrodek: false, zwolnij: false }
+parts:
+  - id: zrodlo
+    name: Ręka – źródło drgań
+    text: Porusza końcem sprężyny w bok albo wzdłuż. Od kierunku tego ruchu zależy rodzaj fali.
+  - id: sprezyna
+    name: Sprężyna – ośrodek
+    text: Zwoje są połączone i popychają albo ciągną sąsiadów. W fali podłużnej widać na niej zagęszczenia i rozrzedzenia.
+  - id: zwoj
+    name: Wyróżniony zwój
+    text: Drga wokół jednego miejsca – w poprzek (fala poprzeczna) albo wzdłuż (fala podłużna). Nie wędruje z falą.
+  - id: kierunek
+    name: Kierunek biegu fali
+    text: Fala biegnie wzdłuż sprężyny, od ręki w prawo – w obu rodzajach fali.
+```
 
 Można wprawić ją w drgania na dwa zupełnie różne sposoby:
 

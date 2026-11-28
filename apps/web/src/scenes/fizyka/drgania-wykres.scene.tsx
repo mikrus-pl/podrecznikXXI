@@ -4,6 +4,9 @@
  * Wartości z `controls`/`state`:
  *   amplituda – największe wychylenie [cm], 10–50, domyślnie 30
  *   twardosc  – twardość sprężyny (1–4 razy twardsza niż najmiększa), domyślnie 1; okres T = 2 s / √twardość
+ *   okres     – (opcjonalnie) okres drgań wprost w sekundach (0,5–2,5; dłuższy nie mieści dwóch grzbietów na papierze); gdy podany, zastępuje `twardosc`
+ *               (dla klas, które nie mówią o twardości sprężyny); domyślnie brak
+ *   kratki    – (opcjonalnie) wyraźniejsze kratki papieru (co 0,5 s) – do liczenia kratek; domyślnie false
  *   klamry    – (tylko `state` kroku) które oznaczenia pokazać: "amplituda", "okres", "obie"; przy odkrywaniu – obie
  *
  * Fizyka: drgania harmoniczne bez tłumienia, x(t) = A·cos(2πt/T). Okres nie zależy od amplitudy.
@@ -16,7 +19,7 @@ import { RoundedBox } from "@react-three/drei";
 import type { Group, Mesh, MeshBasicMaterial } from "three";
 import { Part, PartMaterial, SceneCanvas, damp, useScene, useSceneValue } from "../kit";
 import { EM, useFatSegments } from "./em";
-import { C, GlowFloor, LiveReadout, Readout, Settled, fmt, noRaycast, num } from "./lab";
+import { C, GlowFloor, LiveReadout, Readout, Settled, bool, fmt, noRaycast, num } from "./lab";
 
 const MX = -2.75; // oś ciężarka
 const TOP_Y = 2.15; // belka, na której wisi sprężyna
@@ -96,10 +99,13 @@ function Model() {
   const ampCm = num(useSceneValue<unknown>("amplituda", 30), 30);
   const twardosc = Math.max(0.25, num(useSceneValue<unknown>("twardosc", 1), 1));
   const klamry = String(useSceneValue<unknown>("klamry", "obie"));
+  const kratki = bool(useSceneValue<unknown>("kratki", false));
   const explore = scene.step < 0;
   const showA = explore || klamry === "obie" || klamry === "amplituda";
   const showT = explore || klamry === "obie" || klamry === "okres";
-  const period = 2 / Math.sqrt(twardosc);
+  const okres = num(useSceneValue<unknown>("okres", 0), 0);
+  // okres podany wprost (0,5–2,5 s) ma pierwszeństwo przed twardością sprężyny
+  const period = okres > 0 ? Math.min(2.5, Math.max(0.5, okres)) : 2 / Math.sqrt(twardosc);
   const a = (ampCm / 100) * SCALE;
   const selected = scene.active ?? scene.focus;
 
@@ -107,7 +113,7 @@ function Model() {
   const warmed = useRef(false);
   const trace = useFatSegments(NTRACE, { color: C.cyan, width: 2.6, opacity: 0.99, fade: (i) => Math.max(0.25, 1 - i / NTRACE) });
   const spring = useFatSegments(SPRING_COILS * SPRING_PER, { color: EM.metal, width: 1.8 });
-  const grid = useFatSegments(16, { color: "#33365c", width: 1 });
+  const grid = useFatSegments(16, kratki ? { color: "#6a71ab", width: 1.6 } : { color: "#33365c", width: 1 });
 
   const mass = useRef<Group>(null);
   const arm = useRef<Mesh>(null);

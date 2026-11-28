@@ -7,6 +7,13 @@
  *   wychylenie – wychylenie początkowe w stopniach, domyślnie 10
  *   wzorzec    – czy pokazać obok wahadło wzorcowe (100 cm, 100 g, 10°), domyślnie true
  *   tempo      – mnożnik czasu animacji (1 = czas rzeczywisty), domyślnie 1
+ *   start      – (opcjonalnie) "prawo" | "lewo": z której strony puszczamy ciężarek, domyślnie "prawo"
+ *   cwiartki   – (opcjonalnie) odczyt „ile drgania za nami” w ćwiartkach (¼, ½, ¾, 1…) i gdzie jest ciężarek,
+ *                domyślnie false
+ *   liczDo     – (opcjonalnie) po tylu pełnych wahnięciach oba wahadła i stoper się zatrzymują (0 = bez końca), domyślnie 0
+ *   pauza      – (opcjonalnie) po tylu ćwiartkach drgania (1 = mija środek, 2 = drugi skraj, 4 = pełne drganie)
+ *                ruch zamiera jak stop-klatka (0 = bez pauzy), domyślnie 0
+ *   proba      – (opcjonalnie) dowolna liczba; jej zmiana puszcza wahadło od nowa (np. inny krok przewodnika), domyślnie 0
  *
  * Fizyka: wahadło matematyczne bez oporu powietrza, równanie θ'' = −(g/L)·sin θ całkowane metodą RK4.
  * Okres zależy od długości i (słabo) od wychylenia, nie zależy od masy – scena to pokazuje, bo liczy ruch
@@ -31,14 +38,25 @@ interface Swing {
   t: number;
   count: number;
   lastCross: number;
+  /** liczba przebytych ćwiartek drgania (mijanie pionu albo skrajnego położenia) */
+  quarters: number;
 }
 
 function fresh(a: number): Swing {
-  return { theta: a, omega: 0, t: 0, count: 0, lastCross: 0 };
+  return { theta: a, omega: 0, t: 0, count: 0, lastCross: 0, quarters: 0 };
 }
 
-/** Jeden krok RK4 dla θ'' = −(g/L) sin θ. */
-function step(s: Swing, L: number, h: number) {
+const QUARTER = ["", "¼", "½", "¾"];
+/** „1 ¾” – liczba drgań zapisana w ćwiartkach */
+function quartersText(q: number) {
+  const whole = Math.floor(q / 4);
+  const r = q % 4;
+  if (whole === 0) return r === 0 ? "0" : QUARTER[r]!;
+  return r === 0 ? String(whole) : `${whole} ${QUARTER[r]}`;
+}
+
+/** Jeden krok RK4 dla θ'' = −(g/L) sin θ. `side` = +1, gdy start po prawej, −1 – po lewej. */
+function step(s: Swing, L: number, h: number, side = 1) {
   const k = G / L;
   const f = (th: number) => -k * Math.sin(th);
   const k1t = s.omega;
@@ -50,10 +68,15 @@ function step(s: Swing, L: number, h: number) {
   const k4t = s.omega + h * k3w;
   const k4w = f(s.theta + h * k3t);
   const prevW = s.omega;
+  const prevT = s.theta;
   s.theta += (h / 6) * (k1t + 2 * k2t + 2 * k3t + k4t);
   s.omega += (h / 6) * (k1w + 2 * k2w + 2 * k3w + k4w);
-  // pełne wahnięcie: ciężarek wraca do skrajnego położenia po prawej (ω zmienia znak z + na −)
-  if (prevW > 0 && s.omega <= 0) {
+  // ćwiartki: mijanie pionu (θ zmienia znak) albo skrajne położenie (ω zmienia znak)
+  if ((prevT > 0) !== (s.theta > 0) && prevT !== 0) s.quarters += 1;
+  if (prevW !== 0 && (prevW > 0) !== (s.omega > 0)) s.quarters += 1;
+  // pełne wahnięcie: ciężarek wraca do skrajnego położenia, z którego ruszył
+  // (start po prawej: ω zmienia znak z + na −; po lewej – z − na +)
+  if (side * prevW > 0 && side * s.omega <= 0) {
     s.count += 1;
     s.lastCross = s.t + (h * prevW) / (prevW - s.omega);
   }
@@ -61,7 +84,7 @@ function step(s: Swing, L: number, h: number) {
 }
 
 /** Kątomierz za nicią: podziałka co 1°, liczby co 10°. */
-function Protractor({ radius, amplitude }: { radius: number; amplitude: number }) {
+function Protractor({ radius, amplitude, side = 1 }: { radius: number; amplitude: number; side?: number }) {
   const tex = useCanvasTexture(
     1024,
     560,
@@ -106,7 +129,7 @@ function Protractor({ radius, amplitude }: { radius: number; amplitude: number }
         <meshBasicMaterial map={tex} transparent depthWrite={false} side={DoubleSide} />
       </mesh>
       {/* klin pokazujący wychylenie początkowe */}
-      <mesh position={[0, 0, -0.008]} rotation-z={-Math.PI / 2}>
+      <mesh position={[0, 0, -0.008]} rotation-z={-Math.PI / 2} scale-y={side}>
         <circleGeometry args={[radius * 0.6, 48, 0, amplitude]} />
         <PartMaterial color={C.lime} opacity={0.35} baseGlow={0.35} side={DoubleSide} />
       </mesh>
@@ -190,10 +213,15 @@ function Model() {
   const ampDeg = num(useSceneValue<unknown>("wychylenie", 10), 10);
   const showRef = bool(useSceneValue<unknown>("wzorzec", true));
   const speed = num(useSceneValue<unknown>("tempo", 1), 1);
+  const side = String(useSceneValue<unknown>("start", "prawo")) === "lewo" ? -1 : 1;
+  const showQuarters = bool(useSceneValue<unknown>("cwiartki", false));
+  const stopAt = Math.max(0, Math.round(num(useSceneValue<unknown>("liczDo", 0), 0)));
+  const pauseQ = Math.max(0, Math.round(num(useSceneValue<unknown>("pauza", 0), 0)));
+  const trial = num(useSceneValue<unknown>("proba", 0), 0);
   const amp = (ampDeg * Math.PI) / 180;
 
-  const main = useRef<Swing>(fresh(amp));
-  const ref = useRef<Swing>(fresh(REF_A));
+  const main = useRef<Swing>(fresh(side * amp));
+  const ref = useRef<Swing>(fresh(side * REF_A));
   const last = useRef(0);
   const swingGroup = useRef<Group>(null);
   const refGroup = useRef<Group>(null);
@@ -202,9 +230,9 @@ function Model() {
 
   // nowa długość lub wychylenie → puszczamy oba wahadła od nowa, jednocześnie
   useEffect(() => {
-    main.current = fresh(amp);
-    ref.current = fresh(REF_A);
-  }, [L, amp]);
+    main.current = fresh(side * amp);
+    ref.current = fresh(side * REF_A);
+  }, [L, amp, side, stopAt, pauseQ, trial]);
 
   useFrame((_, dt) => {
     const now = clock.current;
@@ -212,9 +240,12 @@ function Model() {
     last.current = now;
     elapsed = Math.min(elapsed, 0.1);
     for (let t = 0; t < elapsed - 1e-9; t += H) {
+      // po `liczDo` pełnych wahnięciach – stop (ciężarek zostaje w położeniu startowym, stoper staje)
+      if (stopAt > 0 && main.current.count >= stopAt) break;
+      if (pauseQ > 0 && main.current.quarters >= pauseQ) break;
       const h = Math.min(H, elapsed - t);
-      step(main.current, L, h);
-      step(ref.current, REF_L, h);
+      step(main.current, L, h, side);
+      step(ref.current, REF_L, h, side);
     }
     if (swingGroup.current) swingGroup.current.rotation.z = main.current.theta;
     if (refGroup.current) refGroup.current.rotation.z = ref.current.theta;
@@ -222,6 +253,18 @@ function Model() {
     bobScale.current = damp(bobScale.current, Math.cbrt(mass / 100), dt, 8);
     bob.current?.scale.setScalar(bobScale.current);
   });
+
+  const where = () => {
+    const s = main.current;
+    if (stopAt > 0 && s.count >= stopAt) return "koniec pomiaru";
+    if (pauseQ > 0 && s.quarters >= pauseQ) return ["na starcie", "mija środek", "na drugim skraju", "mija środek"][s.quarters % 4]!;
+    const q = s.quarters % 4;
+    // ćwiartki liczone od skrajnego położenia startowego
+    if (q === 0) return s.quarters === 0 ? "start ze skraju" : "znów na starcie";
+    if (q === 1) return "minął środek";
+    if (q === 2) return "zawrócił na skraju";
+    return "minął środek";
+  };
 
   const arc = useMemo(() => {
     const pts: [number, number, number][] = [];
@@ -244,7 +287,7 @@ function Model() {
       </Part>
 
       <Part id="katomierz" position={[0, PIVOT_Y, 0]} anchor={[-0.3, -0.36, 0.02]}>
-        <Protractor radius={0.48} amplitude={amp} />
+        <Protractor radius={0.48} amplitude={amp} side={side} />
       </Part>
 
       {/* tor ciężarka */}
@@ -291,6 +334,15 @@ function Model() {
 
       <LiveReadout position={[0.78, 0.36, 0.42]} label="stoper" get={() => `${fmt(main.current.t, 1)} s`} color={C.lime} />
       <LiveReadout position={[0.78, 0.62, 0.42]} label="pełne wahnięcia" get={() => String(main.current.count)} color={C.sun} small />
+      {showQuarters && (
+        <LiveReadout
+          position={[-0.4, PIVOT_Y + 0.36, 0]}
+          label="ile drgania za nami"
+          get={() => `${quartersText(main.current.quarters)} · ${where()}`}
+          color={C.sun}
+          small
+        />
+      )}
       <LiveReadout position={[0.95, PIVOT_Y + 0.1, 0]} label="okres T = czas ÷ wahnięcia" get={measured} color={C.lime} />
       <Readout position={[-0.25, 0.08, 0.5]} label="długość · masa" value={`${fmt(L * 100, 0)} cm · ${fmt(mass, 0)} g`} color={C.blue} small />
       {showRef && <Readout position={[0.55, PIVOT_Y - 0.55, REF_Z]} label="wzorzec" value={`T = ${fmt(pendulumPeriod(REF_L, REF_A), 2)} s`} color={C.cyan} small dim />}
