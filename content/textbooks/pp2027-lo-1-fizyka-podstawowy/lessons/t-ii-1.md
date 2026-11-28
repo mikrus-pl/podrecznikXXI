@@ -68,6 +68,67 @@ steps:
 done: Widzę ciągły łańcuch przemian energii
 ```
 
+Ten sam bilans możesz sprawdzić co do kilodżula na torze kolejki górskiej – puść wagonik i patrz na słupki.
+
+```scene
+model: fizyka/kolejka-energii
+title: Księgowość energii na torze kolejki górskiej
+caption: 'Wagonik ma masę 500 kg i rusza bez prędkości ($g = 10\ \text{m/s}^2$). Opory ruchu to w tym modelu stała siła równa wybranemu procentowi ciężaru. Tor jest w skali, wagonik powiększony, film przyspieszony.'
+height: 460
+params: { masa: 500, poziom: 0 }
+controls:
+  - { id: h, label: Wysokość startu, type: slider, min: 5, max: 20, step: 1, value: 20, unit: m }
+  - { id: tarcie, label: Opory ruchu, type: slider, min: 0, max: 20, step: 1, value: 0, unit: '% ciężaru' }
+  - { id: jazda, label: Jazda, type: toggle, value: false }
+steps:
+  - title: Zapas energii na górze
+    text: 'Łańcuch wciągnął wagonik na wysokość **20 m**. Wagonik stoi, więc cała jego energia to **energia potencjalna grawitacji** – fioletowy słupek pokazuje 100 kJ. Energii kinetycznej jeszcze nie ma.'
+    state: { h: 20, tarcie: 0, jazda: false }
+  - title: 'Zjazd: wysokość zamienia się w ruch'
+    text: 'Wagonik zjeżdża. Fioletowy słupek maleje, a błękitny – **energia kinetyczna** – rośnie dokładnie o tyle samo. Na dnie doliny cały zapas zamienił się w ruch: 100 kJ, czyli 20 m/s (72 km/h).'
+    state: { h: 20, tarcie: 0, jazda: true, do: dolina }
+  - title: 'Pod górę: ruch zamienia się w wysokość'
+    text: 'Na szczycie 12-metrowego wzniesienia wagonik jedzie już wolniej: 60 kJ wróciło do postaci potencjalnej, 40 kJ zostało w ruchu. Energia przelewa się między dwiema formami jak pieniądze między dwoma kontami.'
+    state: { h: 20, tarcie: 0, jazda: true, do: szczyt }
+  - title: Suma się nie zmienia
+    text: 'Po drugiej stronie wagonik zatrzymuje się na chwilę dokładnie na **poziomie startu**. Przez całą drogę limonkowy słupek ani drgnął: potencjalna + kinetyczna = 100 kJ. Tak działa **zasada zachowania energii**.'
+    state: { h: 20, tarcie: 0, jazda: true, do: zwrot }
+  - title: Włączamy opory ruchu
+    text: 'Teraz na wagonik działają opory (tarcie, powietrze) równe 10% jego ciężaru. Na dole ma tylko 81 kJ energii kinetycznej. Brakujące **19 kJ nie zniknęło**: pomarańczowy słupek pokazuje energię **rozproszoną**, która ogrzała tor, koła i powietrze. Tor w miejscach przejazdu robi się pomarańczowy.'
+    state: { h: 20, tarcie: 10, jazda: true, do: dolina }
+  - title: Coraz niżej, aż do zatrzymania
+    text: 'Z oporami każde wahnięcie jest niższe od poprzedniego – jak kolejne odbicia piłki. W końcu wagonik staje w drugiej dolinie. Bilans nadal się zgadza: 20 kJ zostało jako energia potencjalna (ta dolina leży 4 m wyżej), a 80 kJ rozproszyło się jako ciepło.'
+    state: { h: 20, tarcie: 10, jazda: true, do: koniec, tempo: 2 }
+  - title: A gdyby oporów nie było?
+    text: 'Bez oporów wagonik wracałby na poziom startu i jeździł tam i z powrotem bez końca. Nie dałoby się jednak pobierać z niego energii: każdy odebrany dżul ubywałby z jego ruchu i wysokości, aż wagonik by stanął. A prawdziwych oporów nie da się wyłączyć. Teraz Ty: zmień wysokość startu i opory.'
+    state: { h: 20, tarcie: 0, jazda: true, do: koniec }
+parts:
+  - id: wagonik
+    name: Wagonik
+    text: 'Ma masę 500 kg i rusza bez prędkości. Błękitna strzałka pokazuje jego prędkość: im dłuższa, tym szybciej jedzie. Gdy wagonik stoi na starcie, możesz go przeciągnąć po torze wyżej albo niżej.'
+  - id: tor
+    name: Tor
+    text: 'Dolina, wzniesienie o wysokości 12 m, druga dolina (4 m nad pierwszą) i stroma ściana. Gdy włączysz opory ruchu, tor w miejscach przejazdu robi się pomarańczowy: tam energia mechaniczna zamienia się w ciepło.'
+  - id: poziom-startu
+    name: Poziom startu
+    text: 'Bez oporów wagonik po drugiej stronie doliny dojeżdża dokładnie do tej linii – ani wyżej, ani niżej. Z oporami za każdym razem zatrzymuje się pod nią.'
+  - id: energia-potencjalna
+    name: Energia potencjalna grawitacji
+    text: 'Zależy od wysokości wagonika nad dnem pierwszej doliny (fioletowa linia $h = 0$). Im wyżej wagonik, tym wyższy słupek.'
+  - id: energia-kinetyczna
+    name: Energia kinetyczna
+    text: 'Energia ruchu. Największa jest w najniższym punkcie toru, a równa zero, gdy wagonik na chwilę staje.'
+  - id: energia-rozproszona
+    name: Energia rozproszona
+    text: 'Energia, którą opory ruchu zamieniły w chaotyczny ruch cząsteczek toru, kół i powietrza, czyli w energię wewnętrzną (ciepło). Ten słupek może tylko rosnąć – rozproszonej energii nie da się łatwo zebrać z powrotem.'
+  - id: energia-calkowita
+    name: Suma energii
+    text: 'Potencjalna + kinetyczna + rozproszona. Nie zmienia się w żadnej chwili: energia nie powstaje z niczego i nie ginie, tylko zmienia formę.'
+  - id: bilans
+    name: Bilans w liczbach
+    text: 'Te same trzy energie zapisane w kilodżulach, w kolorach słupków. Zatrzymaj wagonik w dowolnej chwili i sprawdź, czy suma się zgadza.'
+```
+
 ## Rozpraszanie energii i dlaczego nie istnieje perpetuum mobile
 
 Skoro energia nigdy nie ginie, dlaczego wciąż musimy ładować telefony, tankować samochody i jeść posiłki? Odpowiedzią jest zjawisko **rozpraszania energii**.
@@ -117,7 +178,7 @@ pairs:
 ```
 
 ```reveal
-title: 'Zadanie 1: Sprawność żarówki i czajnika'
+title: 'Zadanie 1: Sprawność silnika windy'
 prompt: 'Silnik elektryczny windy pobiera z sieci $40\ \text{kJ}$ energii elektrycznej, ale tylko $34\ \text{kJ}$ zamienia na wzrost energii potencjalnej kabiny z pasażerami. Oblicz sprawność tego napędu oraz podaj, ile energii rozproszyło się w postaci ciepła i dźwięku.'
 hint: 'Użyj wzoru $\eta = \frac{E_{\text{użyteczna}}}{E_{\text{dostarczona}}} \cdot 100\%$, a energię rozproszoną znajdź jako różnicę.'
 answer: 'Sprawność wynosi: $\eta = \frac{34\ \text{kJ}}{40\ \text{kJ}} \cdot 100\% = 0{,}85 \cdot 100\% = 85\%$. Pozostała część energii nie zniknęła, lecz rozproszyła się jako ciepło (w uzwojeniach silnika, łożyskach i prowadnicach) oraz dźwięk: $E_{\text{rozpr}} = 40\ \text{kJ} - 34\ \text{kJ} = 6\ \text{kJ}$.'

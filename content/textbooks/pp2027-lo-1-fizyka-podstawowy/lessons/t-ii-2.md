@@ -68,6 +68,56 @@ text: |
 
 Tu pojawia się ważna i ciekawa kwestia: **od czego właściwie mierzymy wysokość $h$?**
 
+```scene
+model: fizyka/kolejka-energii
+title: Gdzie jest h = 0? Poziom odniesienia na torze kolejki
+caption: 'Wagonik ma masę 500 kg, $g = 10\ \text{m/s}^2$, opory ruchu pomijamy. Fioletową linię $h = 0$ możesz przesuwać suwakiem albo złapać za uchwyt po prawej stronie. Tor jest w skali, wagonik powiększony.'
+height: 460
+params: { masa: 500, tarcie: 0, wzory: true, odniesienie: true }
+controls:
+  - { id: poziom, label: 'Poziom odniesienia (h = 0)', type: slider, min: 0, max: 20, step: 1, value: 0, unit: m }
+  - { id: h, label: Wysokość startu nad doliną, type: slider, min: 5, max: 20, step: 1, value: 20, unit: m }
+  - { id: jazda, label: Jazda, type: toggle, value: false }
+steps:
+  - title: Wysokość liczona od dna doliny
+    text: 'Wagonik stoi **20 m** nad dnem doliny. Fioletowa przerywana linia to **poziom odniesienia** – miejsce, w którym umawiamy się na $h = 0$. Wtedy $E_p = mgh = 500 \cdot 10 \cdot 20 = 100\ 000\ \text{J} = 100\ \text{kJ}$.'
+    state: { poziom: 0, h: 20, jazda: false }
+  - title: Ta sama góra, inne zero
+    text: 'Przesuwamy poziom odniesienia na wysokość środkowego wzniesienia. Wagonik nie drgnął, ale teraz jest tylko **8 m** nad zerem: $E_p = 500 \cdot 10 \cdot 8 = 40\ \text{kJ}$.'
+    state: { poziom: 12, h: 20, jazda: false }
+  - title: Zero na starcie
+    text: 'Poziom odniesienia na wysokości startu: $h = 0$, więc $E_p = 0$. Trzy wyniki – 100 kJ, 40 kJ i 0 kJ – i każdy jest poprawny. Żeby sprawdzić, co z nich wynika, puśćmy wagonik.'
+    state: { poziom: 20, h: 20, jazda: false }
+  - title: Pod poziomem odniesienia
+    text: 'Na dnie doliny wagonik jest 20 m **poniżej** zera, więc $h = -20\ \text{m}$ i $E_p = -100\ \text{kJ}$. Energia potencjalna zmalała o 100 kJ i dokładnie tyle przybyło energii kinetycznej.'
+    state: { poziom: 20, h: 20, jazda: true, do: dolina }
+  - title: Liczy się zmiana
+    text: 'Wracamy z zerem na dno doliny, a wagonik zostaje na miejscu. Teraz $E_p$ spadła od startu ze 100 kJ do 0 – znów **o 100 kJ**. Energia kinetyczna i prędkość (20 m/s) są takie same jak przed chwilą. O ruchu decyduje **zmiana** $\Delta E_p = mg\,\Delta h$, a nie miejsce, w którym ustawisz zero.'
+    state: { poziom: 0, h: 20, jazda: false, do: dolina, odrazu: true }
+  - title: Teraz Ty
+    text: 'Puść wagonik i w czasie jazdy przesuwaj poziom odniesienia. Słupek $E_p$ i suma zmieniają się, ale słupek $E_k$ i sam ruch – ani trochę.'
+    state: { poziom: 0, h: 20, jazda: true, do: koniec }
+parts:
+  - id: poziom-odniesienia
+    name: Poziom odniesienia
+    text: 'Miejsce, od którego mierzymy wysokość: tutaj $h = 0$ i $E_p = 0$. Wybierasz je dowolnie, zwykle w najniższym punkcie ruchu. Uchwyt po prawej stronie linii można przeciągać.'
+  - id: wagonik
+    name: Wagonik
+    text: 'Fioletowa pionowa kreska pokazuje jego wysokość $h$ nad poziomem odniesienia (pod poziomem $h$ jest ujemne). Błękitna strzałka to prędkość. Wagonik stojący na starcie możesz przeciągnąć po torze.'
+  - id: energia-potencjalna
+    name: Energia potencjalna
+    text: '$E_p = mgh$. Zależy od wybranego poziomu odniesienia: nad nim jest dodatnia, pod nim ujemna.'
+  - id: energia-kinetyczna
+    name: Energia kinetyczna
+    text: '$E_k = \frac{mv^2}{2}$. Nie zależy od poziomu odniesienia – tylko od tego, o ile wagonik zjechał w dół od startu.'
+  - id: energia-calkowita
+    name: Suma energii
+    text: 'Podczas jazdy się nie zmienia. Jej wartość też zależy od wybranego zera – ale to nie przeszkadza, bo liczą się tylko zmiany energii.'
+  - id: bilans
+    name: Bilans w liczbach
+    text: '$E_p + E_k + E_{\text{rozpr}}$ = suma (w kilodżulach). Przesuń poziom odniesienia: pierwsza liczba i suma zmienią się o tyle samo.'
+```
+
 Wyobraź sobie doniczkę o masie $2\ \text{kg}$ stojącą na parapecie na trzecim piętrze ($1\ \text{m}$ nad podłogą pokoju i $10\ \text{m}$ nad trawnikiem przed blokiem). Przyjmując dla prostoty $g = 10\ \text{m/s}^2$:
 - względem samego parapetu ($h = 0\ \text{m}$): $E_p = 0\ \text{J}$,
 - względem podłogi w pokoju ($h = 1\ \text{m}$): $E_p = 2\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 1\ \text{m} = 20\ \text{J}$,
@@ -91,6 +141,63 @@ W wielu zjawiskach z życia, techniki i sportu energia mechaniczna ($E_m = E_p +
 - **Elektrownia wodna**: woda spiętrzona za zaporą ma ogromną $E_p$, spadając kanałami, rozpędza się ($E_k$), napędza turbiny i generatory (energia elektryczna).
 
 ### Jak szybko spadnie ciało bez oporów ruchu?
+
+```scene
+model: fizyka/kolejka-energii
+title: Z jaką prędkością wagonik dojedzie na dół?
+caption: 'W modelu $g = 10\ \text{m/s}^2$, a opory ruchu to stała siła równa wybranemu procentowi ciężaru wagonika. Wysokości liczymy od dna pierwszej doliny. Tor jest w skali, wagonik powiększony, film przyspieszony.'
+height: 460
+params: { poziom: 0, wzory: true }
+controls:
+  - { id: h, label: Wysokość startu, type: slider, min: 5, max: 20, step: 1, value: 20, unit: m }
+  - { id: masa, label: Masa wagonika, type: slider, min: 250, max: 750, step: 50, value: 500, unit: kg }
+  - { id: tarcie, label: Opory ruchu, type: slider, min: 0, max: 20, step: 1, value: 0, unit: '% ciężaru' }
+  - { id: jazda, label: Jazda, type: toggle, value: false }
+steps:
+  - title: 'Na górze: tylko energia potencjalna'
+    text: 'Wagonik o masie 500 kg stoi 20 m nad dnem doliny i ma $E_p = mgh = 100\ \text{kJ}$. Nie porusza się, więc $E_k = 0$.'
+    state: { h: 20, masa: 500, tarcie: 0, jazda: false }
+  - title: 'Na dole: tylko energia kinetyczna'
+    text: 'Bez oporów cała energia potencjalna zamieniła się w kinetyczną: $\frac{mv^2}{2} = 100\ \text{kJ}$. Dla 500 kg oznacza to $v = 20\ \text{m/s}$, czyli 72 km/h.'
+    state: { h: 20, masa: 500, tarcie: 0, jazda: true, do: dolina }
+  - title: Pusty wagonik
+    text: 'Zmniejszamy masę o połowę. Słupki energii są dwa razy niższe (50 kJ), ale prędkość na dole się nie zmieniła: nadal 20 m/s.'
+    state: { h: 20, masa: 250, tarcie: 0, jazda: true, do: dolina }
+  - title: Pełny wagonik
+    text: 'Przy 750 kg energia kinetyczna na dole to aż 150 kJ, a prędkość – znów 20 m/s. W równaniu $mgh = \frac{mv^2}{2}$ masa stoi po obu stronach, więc się skraca.'
+    state: { h: 20, masa: 750, tarcie: 0, jazda: true, do: dolina }
+  - title: Liczy się wysokość
+    text: 'Start z 5 m, czyli cztery razy niżej. Prędkość na dole wynosi 10 m/s – jest tylko **dwa** razy mniejsza, bo $v = \sqrt{2gh} = \sqrt{2 \cdot 10 \cdot 5} = 10\ \text{m/s}$.'
+    state: { h: 5, masa: 500, tarcie: 0, jazda: true, do: dolina }
+  - title: 'Prawdziwy tor: opory ruchu'
+    text: 'Z oporami wagonik ma na dole 18 m/s zamiast 20. Jego energia kinetyczna to 81 kJ, a brakujące 19 kJ rozproszyło się jako ciepło: $E_{p,\text{pocz}} = E_{k,\text{końc}} + E_{\text{rozpr}}$.'
+    state: { h: 20, masa: 500, tarcie: 10, jazda: true, do: dolina }
+  - title: Następne wzniesienie musi być niższe
+    text: 'Po drugiej stronie wagonik nie dojeżdża już do poziomu startu: zatrzymuje się około 11 m nad doliną. Teraz Ty: z jakiej najmniejszej wysokości trzeba ruszyć przy oporach 10%, żeby przejechać 12-metrowe wzniesienie?'
+    state: { h: 20, masa: 500, tarcie: 10, jazda: true, do: zwrot }
+parts:
+  - id: wagonik
+    name: Wagonik
+    text: 'Rusza bez prędkości. Masę zmieniasz suwakiem od 250 kg (pusty) do 750 kg (pełny pasażerów). Błękitna strzałka pokazuje prędkość. Wagonik stojący na starcie możesz przeciągnąć po torze wyżej albo niżej.'
+  - id: tor
+    name: Tor
+    text: 'Dolina, wzniesienie 12 m, druga dolina (4 m) i stroma ściana. Z oporami tor w miejscach przejazdu robi się pomarańczowy – tam energia mechaniczna zamienia się w ciepło.'
+  - id: poziom-startu
+    name: Poziom startu
+    text: 'Bez oporów wagonik po drugiej stronie dojeżdża dokładnie do tej linii. Z oporami zatrzymuje się niżej.'
+  - id: energia-potencjalna
+    name: Energia potencjalna
+    text: '$E_p = mgh$, gdzie $h$ liczymy od dna pierwszej doliny (linia $h = 0$).'
+  - id: energia-kinetyczna
+    name: Energia kinetyczna
+    text: '$E_k = \frac{mv^2}{2}$. Dwa razy większa prędkość to cztery razy większa energia kinetyczna.'
+  - id: energia-rozproszona
+    name: Energia rozproszona
+    text: 'Część energii mechanicznej, którą opory ruchu zamieniły w ciepło. W tym modelu opory to stała siła, więc $E_{\text{rozpr}}$ rośnie równo z przebytą drogą: przy 10% ciężaru wagonika 500 kg siła wynosi 500 N i na 38 m zjazdu rozprasza 19 kJ.'
+  - id: energia-calkowita
+    name: Suma energii
+    text: '$E_p + E_k + E_{\text{rozpr}}$. Nie zmienia się w czasie jazdy.'
+```
 
 Sprawdźmy, co wynika z zasady zachowania energii, gdy opory powietrza i tarcie są pomijalnie małe. Załóżmy, że wagonik lub kamień startuje z bezruchu z wysokości $h$. Na górze ma wyłącznie energię potencjalną $mgh$, a na dole ($h = 0$) wyłącznie energię kinetyczną $\frac{mv^2}{2}$. Zapiszmy równość:
 

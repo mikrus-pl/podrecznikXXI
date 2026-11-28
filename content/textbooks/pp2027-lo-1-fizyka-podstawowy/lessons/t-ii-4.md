@@ -36,6 +36,67 @@ text: |
   $$W = \Delta E$$
 ```
 
+Zobacz najpierw na modelu, kiedy siła ręki naprawdę przekazuje plecakowi energię.
+
+```scene
+model: fizyka/praca-i-moc
+title: Kiedy siła wykonuje pracę?
+caption: 'Plecak ma masę 10 kg, więc jego ciężar to ok. 100 N ($g = 10\ \text{m/s}^2$). Żółta strzałka to siła ręki, jasna – przesunięcie plecaka. Pasek „ciepło w mięśniach” nie ma skali: pokazuje tylko, że ciepła przybywa.'
+height: 460
+params: { tryb: praca }
+controls:
+  - id: sytuacja
+    label: Co robisz z plecakiem?
+    type: choice
+    value: podnoszenie
+    options:
+      - { value: podnoszenie, label: podnoszę }
+      - { value: trzymanie, label: trzymam }
+      - { value: niesienie, label: niosę }
+      - { value: opuszczanie, label: opuszczam }
+  - { id: masa, label: Masa plecaka, type: slider, min: 5, max: 15, step: 1, value: 10, unit: kg }
+  - { id: start, label: Start, type: toggle, value: false }
+steps:
+  - title: Siła ręki
+    text: 'Plecak stoi na podłodze. Łapiesz za uchwyt i ciągniesz w górę siłą równą jego ciężarowi: **100 N** (żółta strzałka). Plecak jeszcze się nie przesunął, więc $s = 0$ i praca też wynosi zero.'
+    state: { sytuacja: podnoszenie, masa: 10, start: false }
+  - title: 'Podnoszenie: siła zgodna z ruchem'
+    text: 'Plecak jedzie w górę o **1 m**. Siła działa w tę samą stronę co ruch, więc wykonuje pracę $W = F \cdot s = 100\ \text{N} \cdot 1\ \text{m} = 100\ \text{J}$. Dokładnie o tyle rośnie energia plecaka – fioletowy pasek.'
+    state: { sytuacja: podnoszenie, masa: 10, start: true }
+  - title: 'Trzymanie: siła jest, drogi nie ma'
+    text: 'Stoisz z plecakiem dziesięć minut. Siła wciąż wynosi 100 N, ale plecak nie przesuwa się ani o milimetr: $W = 100\ \text{N} \cdot 0\ \text{m} = 0\ \text{J}$. Energia plecaka się nie zmienia.'
+    state: { sytuacja: trzymanie, masa: 10, start: true }
+  - title: 'Niesienie: siła prostopadła do ruchu'
+    text: 'Idziesz równym krokiem po poziomym chodniku. Siła ręki działa **w górę**, a plecak przesuwa się **w bok** – pod kątem prostym. Plecak nie zyskuje ani wysokości, ani prędkości, więc praca znów wynosi $0\ \text{J}$.'
+    state: { sytuacja: niesienie, masa: 10, start: true }
+  - title: To dlaczego ręka się męczy?
+    text: 'Spójrz na pomarańczowy pasek: rośnie w każdej sytuacji. Żeby utrzymać napięcie, mięśnie zużywają energię chemiczną i zamieniają ją w ciepło w Twoim ciele. Plecak nic z tej energii nie dostaje.'
+    focus: cieplo-miesni
+    state: { sytuacja: trzymanie, masa: 10, start: true }
+  - title: 'Opuszczanie: siła przeciwna do ruchu'
+    text: 'Powoli odstawiasz plecak na podłogę. Ręka nadal ciągnie w górę, a plecak jedzie w dół. Siła przeciwna do ruchu **odbiera** ciału energię: $W = -100\ \text{J}$. Tak samo działają tarcie i hamulce. Teraz Ty: zmień masę plecaka.'
+    state: { sytuacja: opuszczanie, masa: 10, start: true }
+parts:
+  - id: plecak
+    name: Plecak
+    text: 'Ma masę 10 kg, więc Ziemia przyciąga go siłą ok. 100 N. To jego energię śledzimy: rośnie tylko wtedy, gdy siła ręki przesuwa go w górę.'
+  - id: sila
+    name: Siła ręki
+    text: 'Żółta strzałka. Jest skierowana pionowo w górę i równoważy ciężar plecaka (plecak porusza się ruchem jednostajnym albo stoi). Im cięższy plecak, tym dłuższa strzałka.'
+  - id: przesuniecie
+    name: Przesunięcie
+    text: 'Jasna strzałka: droga $s$, o którą przesunął się plecak. Do pracy liczy się tylko przesunięcie wzdłuż kierunku działania siły.'
+  - id: wzor-pracy
+    name: Praca
+    text: 'Siła zgodna z ruchem: $W = F \cdot s$. Brak przesunięcia albo siła prostopadła do ruchu: $W = 0$. Siła przeciwna do ruchu: $W = -F \cdot s$.'
+  - id: energia-plecaka
+    name: Zmiana energii plecaka
+    text: 'Praca to przekaz energii: $W = \Delta E$. Pasek w prawo – plecak zyskał energię potencjalną. Pasek w lewo – stracił ją. Pusty pasek – energia plecaka się nie zmieniła.'
+  - id: cieplo-miesni
+    name: Ciepło w mięśniach
+    text: 'Włókna napiętego mięśnia bez przerwy kurczą się i rozluźniają. Zużywają energię chemiczną z pożywienia i zamieniają ją w ciepło – także wtedy, gdy praca mechaniczna nad plecakiem jest równa zero.'
+```
+
 Teraz zagadka z plecakiem staje się krystalicznie przejrzysta! Sprawdźmy trzy zupełnie różne sytuacje z tym samym plecakiem o ciężarze $F_g \approx 100\ \text{N}$:
 
 1. **Podnoszenie plecaka z podłogi na wysokość $1\ \text{m}$**: działasz siłą w górę i plecak przemieszcza się w górę. Rośnie jego energia potencjalna o $\Delta E_p = 100\ \text{N} \cdot 1\ \text{m} = 100\ \text{J}$. Wykonana praca mechaniczna: **$W = 100\ \text{J}$**.
@@ -63,6 +124,64 @@ text: 'Jeśli siła działa **przeciwnie do kierunku ruchu** – tak jak siła t
 Wyobraź sobie dwie osoby o identycznej masie $60\ \text{kg}$, które muszą dostać się z parteru na czwarte piętro (różnica wysokości $h = 12\ \text{m}$).
 - Pierwsza wchodzi spokojnym, spacerowym krokiem w czasie $30\ \text{s}$.
 - Druga wbiega po dwa stopnie naraz w zaledwie $6\ \text{s}$ i na górze ledwo łapie oddech.
+
+```scene
+model: fizyka/praca-i-moc
+title: Te same schody, inny czas
+caption: 'Obie osoby mają masę 60 kg i wchodzą 12 m w górę ($g = 10\ \text{m/s}^2$). Stopery pokazują prawdziwy czas, ale film biegnie szybciej.'
+height: 460
+params: { tryb: moc, wysokosc: 12 }
+controls:
+  - { id: czas1, label: Czas osoby A, type: slider, min: 10, max: 60, step: 1, value: 30, unit: s }
+  - { id: czas2, label: Czas osoby B, type: slider, min: 3, max: 30, step: 1, value: 6, unit: s }
+  - { id: masa, label: Masa każdej osoby, type: slider, min: 40, max: 100, step: 5, value: 60, unit: kg }
+  - { id: start, label: Start, type: toggle, value: false }
+steps:
+  - title: Dwie osoby, te same schody
+    text: 'Osoba A i osoba B mają po **60 kg** i wchodzą z parteru na czwarte piętro, **12 m** wyżej. A idzie spokojnie, B wbiega po dwa stopnie.'
+    state: { czas1: 30, czas2: 6, masa: 60, start: false, pokaz: 0 }
+  - title: Start!
+    text: 'B jest na górze po **6 s**, A dopiero po **30 s**. Która osoba wykonała większą pracę przeciwko grawitacji? Zastanów się, zanim przejdziesz dalej.'
+    state: { czas1: 30, czas2: 6, masa: 60, start: true, pokaz: 0 }
+  - title: Ta sama praca
+    text: 'Fioletowe słupki to energia potencjalna zyskana przez każdą osobę. Rosną razem z wysokością i kończą na tej samej wartości: $W = mgh = 60 \cdot 10 \cdot 12 = 7200\ \text{J}$. Ta sama masa i ta sama wysokość – **ta sama praca**.'
+    state: { czas1: 30, czas2: 6, masa: 60, start: true, pokaz: 1 }
+  - title: Ile dżuli w każdej sekundzie?
+    text: 'Teraz słupki są pokrojone na plasterki: każdy to energia zyskana w ciągu **jednej sekundy**. U osoby A powstaje 30 cienkich plasterków po 240 J. U osoby B tylko 6, ale każdy ma aż 1200 J.'
+    state: { czas1: 30, czas2: 6, masa: 60, start: true, pokaz: 2 }
+  - title: Moc to tempo przekazywania energii
+    text: 'Grubość plasterka to **moc**: $P = \frac{W}{t}$. Osoba A: $\frac{7200\ \text{J}}{30\ \text{s}} = 240\ \text{W}$. Osoba B: $\frac{7200\ \text{J}}{6\ \text{s}} = 1200\ \text{W}$. Jeden wat to jeden dżul w każdej sekundzie.'
+    focus: odczyty
+    state: { czas1: 30, czas2: 6, masa: 60, start: false, pokaz: 2, odrazu: true }
+  - title: Kilowaty i konie mechaniczne
+    text: 'Ta sama praca w pięć razy krótszym czasie to pięć razy większa moc. $1200\ \text{W} = 1{,}2\ \text{kW}$, czyli ponad półtora konia mechanicznego. Teraz Ty: zmień czasy i masę, a potem naciśnij start.'
+    state: { czas1: 30, czas2: 6, masa: 60, start: false, pokaz: 3, odrazu: true }
+parts:
+  - id: schody
+    name: Klatka schodowa
+    text: 'Cztery piętra po 3 m, razem 12 m w górę. Obie osoby pokonują dokładnie tę samą wysokość.'
+  - id: osoba-a
+    name: Osoba A
+    text: 'Wchodzi spokojnym krokiem. Jej czas ustawiasz pierwszym suwakiem.'
+  - id: osoba-b
+    name: Osoba B
+    text: 'Wbiega po schodach. Jej czas ustawiasz drugim suwakiem. Ma taką samą masę jak osoba A.'
+  - id: energia-a
+    name: Energia zyskana przez osobę A
+    text: 'Słupek rośnie razem z wysokością: to energia potencjalna zyskana od startu, czyli praca wykonana przeciwko grawitacji, $W = mgh$.'
+  - id: energia-b
+    name: Energia zyskana przez osobę B
+    text: 'Na górze jest dokładnie taka sama jak u osoby A. Słupek zapełnił się tylko szybciej.'
+  - id: sekunda
+    name: Plasterek jednej sekundy
+    text: 'Energia zyskana w ciągu jednej sekundy. Im grubszy plasterek, tym większa moc.'
+  - id: odczyty
+    name: Czas, praca i moc
+    text: 'Stoper $t$, praca $W$ wykonana do tej chwili i moc $P = \frac{W}{t}$. Gdy tempo wchodzenia jest równe, moc jest taka sama przez całą drogę.'
+  - id: porownanie
+    name: Porównanie mocy
+    text: 'Gdy obie osoby są już na górze: ile razy różnią się moce i ile to kilowatów oraz koni mechanicznych ($1\ \text{KM} \approx 735{,}5\ \text{W}$).'
+```
 
 Która z nich wykonała większą **pracę mechaniczną** przeciwko grawitacji? **Obie wykonały dokładnie taką samą pracę!** Podniosły tę samą masę na tę samą wysokość:
 
