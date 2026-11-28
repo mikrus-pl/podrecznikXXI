@@ -19,7 +19,61 @@ Nina pomaga rodzicom zaplanować remont swojego pokoju. Trzeba policzyć, ile me
 - górna ściana (po lewej stronie) ma długość **$3\text{ m}$**,
 - prawa ściana (w dolnej części) ma wysokość **$2\text{ m}$**.
 
-Jak policzyć pole takiego pokoju? Znamy już wzór na pole prostokąta! Wystarczy zamienić trudny kształt w prostokąty, które umiemy policzyć. Możesz to zrobić na **dwa różne sposoby** – a oba dadzą dokładnie ten sam wynik!
+Jak policzyć pole takiego pokoju? Znamy już wzór na pole prostokąta! Wystarczy zamienić trudny kształt w prostokąty, które umiemy policzyć. Możesz to zrobić na **trzy różne sposoby** – a wszystkie dadzą dokładnie ten sam wynik!
+
+```scene
+model: matematyka/pokoj-l
+title: Pokój Niny na trzy sposoby
+caption: Przełączaj sposoby liczenia. Kawałki się rozsuwają, a rachunek pod rysunkiem za każdym razem daje ten sam wynik.
+height: 440
+controls:
+  - id: metoda
+    label: Sposób
+    type: choice
+    options: [{ value: brakujace, label: brakujące boki }, { value: pionowe, label: cięcie pionowe }, { value: poziome, label: cięcie poziome }, { value: dopelnienie, label: dopełnienie }]
+steps:
+  - title: Plan pokoju
+    text: 'Jedna kratka to $1\text{ m}$. Na planie są cztery ściany: $8\text{ m}$, $6\text{ m}$, $3\text{ m}$ i $2\text{ m}$. W prawym górnym rogu jest wnęka.'
+    state: { metoda: brakujace }
+  - title: Krok zero – brakujące boki
+    text: 'Szerokość wnęki: $8 - 3 = 5\text{ m}$. Wysokość wnęki: $6 - 2 = 4\text{ m}$.'
+    focus: brakujace
+    state: { metoda: brakujace }
+  - title: Cięcie pionowe
+    text: 'Tniemy pionowo: prostokąty $3 \times 6$ i $5 \times 2$. Pole: $18 + 10 = 28\text{ m}^2$.'
+    state: { metoda: pionowe }
+  - title: Cięcie poziome
+    text: 'Tniemy poziomo: prostokąty $3 \times 4$ i $8 \times 2$. Pole: $12 + 16 = 28\text{ m}^2$.'
+    state: { metoda: poziome }
+  - title: Dopełnienie
+    text: 'Dorysowujemy wnękę do dużego prostokąta $8 \times 6$ i ją odejmujemy: $48 - 20 = 28\text{ m}^2$.'
+    state: { metoda: dopelnienie }
+  - title: Zawsze 28
+    text: 'Trzy różne drogi, **ten sam wynik**: $28\text{ m}^2$. Jednym sposobem liczysz, drugim sprawdzasz.'
+    state: { metoda: dopelnienie }
+parts:
+  - id: pokoj
+    name: Pokój w kształcie L
+    text: 'Podłoga pokoju – jej pole liczymy. Kratka to $1\text{ m}^2$.'
+  - id: wneka
+    name: Wnęka
+    text: 'Prostokąt $5 \times 4$, który nie należy do pokoju.'
+  - id: brakujace
+    name: Brakujące boki
+    text: 'Wyliczone z boków naprzeciwko: $8 - 3 = 5$ i $6 - 2 = 4$.'
+  - id: kawalek-a
+    name: Pierwszy prostokąt
+    text: 'Przy cięciu – jeden z dwóch kawałków; przy dopełnieniu – cały duży prostokąt $8 \times 6$.'
+  - id: kawalek-b
+    name: Drugi prostokąt
+    text: 'Przy cięciu – drugi kawałek; przy dopełnieniu – wnęka, którą **odejmujemy**.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Pole każdego kawałka to iloczyn boków; kawałki dodajemy (albo wnękę odejmujemy).'
+  - id: wyniki
+    name: Wyniki sposobów
+    text: 'Lista obejrzanych sposobów – każdy daje $28\text{ m}^2$.'
+```
 
 ```steps
 title: Ten sam pokój policzony na trzy sposoby!

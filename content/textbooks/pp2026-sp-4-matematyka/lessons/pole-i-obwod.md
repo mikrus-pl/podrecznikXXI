@@ -32,6 +32,49 @@ Płot i trawnik opisują ten sam ogródek, ale mierzą **dwie zupełnie różne 
 
 Wyobraź sobie, że masz dokładnie **$16\text{ m}$ siatki** i chcesz zbudować prostokątny wybieg dla królików (o bokach wyrażonych w pełnych metrach). Każdy wybieg ma dokładnie taki sam obwód ($16\text{ m}$), więc suma dwóch sąsiednich boków (długości i szerokości) musi wynosić połowę obwodu, czyli **$8\text{ m}$**. Sprawdź, ile miejsca do biegania dostaną króliki przy różnych kształtach!
 
+```scene
+model: matematyka/plot-i-trawnik
+title: Ten sam płot, inny trawnik
+caption: Zmieniaj długość wybiegu. Płot (błękitny) ma zawsze 16 m – policz słupki. Trawnik (zielony) się zmienia.
+height: 440
+params: { tryb: staly-obwod, obw: 16, jedn: m }
+controls:
+  - { id: a, label: Długość wybiegu, type: slider, min: 1, max: 7, value: 7, unit: m }
+steps:
+  - title: Wąski korytarz 7 × 1
+    text: 'Płot ma $16\text{ m}$ – słupki stoją co metr, jest ich 16. Trawnik: $7 \cdot 1 = 7\text{ m}^2$.'
+    state: { a: 7 }
+  - title: 6 × 2
+    text: 'Płot nadal $16\text{ m}$, a trawnik rośnie do $6 \cdot 2 = 12\text{ m}^2$.'
+    state: { a: 6 }
+  - title: 5 × 3
+    text: 'Ten sam płot, trawnik $5 \cdot 3 = 15\text{ m}^2$.'
+    state: { a: 5 }
+  - title: Kwadrat 4 × 4
+    text: 'Płot wciąż $16\text{ m}$, a trawnik aż $4 \cdot 4 = 16\text{ m}^2$ – ponad dwa razy więcej niż w korytarzu.'
+    state: { a: 4 }
+  - title: Dalej pole maleje
+    text: 'Przesuń suwak dalej: $3 \times 5$, $2 \times 6$… Słupki pól znowu maleją. Największy trawnik za ten sam płot daje **kwadrat**.'
+    focus: wykres
+    state: { a: 3 }
+parts:
+  - id: plot
+    name: Płot – obwód
+    text: 'Biegnie po **brzegu**. Jego długość to obwód: $a + b + a + b$. Mierzymy go w metrach.'
+  - id: slupek
+    name: Słupki co metr
+    text: 'Słupek stoi co $1\text{ m}$ płotu. Policz je – zawsze jest ich **16**, jakkolwiek ustawisz wybieg.'
+  - id: trawnik
+    name: Trawnik – pole
+    text: 'Wypełnia **wnętrze**. Każda kratka to $1\text{ m}^2$, razem $a \cdot b$ metrów kwadratowych.'
+  - id: suma
+    name: Rachunek
+    text: 'Połowa płotu to zawsze $8\text{ m}$: długość + szerokość = 8.'
+  - id: wykres
+    name: Słupki pól
+    text: 'Pole każdego obejrzanego kształtu. Najwyższy słupek – kwadrat $4 \times 4$.'
+```
+
 ```steps
 title: 16 metrów płotu – cztery różne wybiegi
 steps:
@@ -52,6 +95,46 @@ done: Króliki wybierają kwadrat!
 
 A teraz odwróćmy sytuację! Pola kupiła dokładnie **$12$ kwadratowych płytek** po $1\text{ m}^2$ każda i chce ułożyć z nich prostokątny placyk, a potem ogrodzić go niskim płotkiem. Pole zawsze będzie równe **$12\text{ m}^2$**, ale ile płotka zużyje Pola?
 
+```scene
+model: matematyka/plot-i-trawnik
+title: Ten sam trawnik, inny płot
+caption: Przełóż 12 płytek po 1 m² w inny prostokąt i patrz na długość płotka.
+height: 420
+params: { tryb: stale-pole, jedn: m }
+controls:
+  - id: wymiary
+    label: Prostokąt
+    type: choice
+    options: [{ value: 12x1, label: 12 × 1 }, { value: 6x2, label: 6 × 2 }, { value: 4x3, label: 4 × 3 }]
+steps:
+  - title: Pasek 12 × 1
+    text: 'Dwanaście płytek w jednym rzędzie. Płotek: $2 \cdot 12 + 2 \cdot 1 = 26\text{ m}$.'
+    state: { wymiary: 12x1 }
+  - title: Przekładamy w 6 × 2
+    text: 'Te same płytki, więc pole nadal $12\text{ m}^2$. Płotek: tylko $2 \cdot 6 + 2 \cdot 2 = 16\text{ m}$.'
+    state: { wymiary: 6x2 }
+  - title: Prawie kwadrat 4 × 3
+    text: 'Najbardziej zwarty prostokąt z 12 płytek. Płotek: $2 \cdot 4 + 2 \cdot 3 = 14\text{ m}$.'
+    state: { wymiary: 4x3 }
+  - title: Porównanie
+    text: 'To samo pole, a płotek od $26\text{ m}$ do $14\text{ m}$. Im bardziej zwarty kształt, tym krótszy płot.'
+    focus: wykres
+    state: { wymiary: 4x3 }
+parts:
+  - id: trawnik
+    name: 12 płytek – pole
+    text: 'Zawsze te same 12 płytek po $1\text{ m}^2$, więc pole się nie zmienia: $12\text{ m}^2$.'
+  - id: plot
+    name: Płotek – obwód
+    text: 'Słupek co metr. Wąski pasek potrzebuje dużo więcej płotka niż zwarty prostokąt.'
+  - id: suma
+    name: Rachunek
+    text: 'Pole: liczba płytek. Obwód: $2 \cdot a + 2 \cdot b$.'
+  - id: wykres
+    name: Obejrzane prostokąty
+    text: 'Długości płotka dla prostokątów, które już ułożono.'
+```
+
 | wymiary prostokąta | pole | obwód (długość płotka) |
 |---|---|---|
 | $12\text{ m} \times 1\text{ m}$ (bardzo wąski pasek) | $12\text{ m}^2$ | $2 \cdot 12 + 2 \cdot 1 = \mathbf{26\text{ m}}$ |
@@ -67,6 +150,48 @@ text: '**Większy obwód wcale nie oznacza większego pola!** Na przykład prost
 ```
 
 ## Zagadka wyciętego narożnika
+
+```scene
+model: matematyka/plot-i-trawnik
+title: Wycinamy róg kartki
+caption: Włącz „Wytnij róg” i patrz na brzeg – dwa odcięte kawałki nie znikają, tylko przesuwają się do wnęki.
+height: 440
+params: { tryb: naroznik, bok: 5, rog: 2, jedn: cm }
+controls:
+  - { id: wytnij, label: Wytnij róg 2 × 2, type: toggle }
+steps:
+  - title: Kwadratowa kartka
+    text: 'Kartka $5 \times 5\text{ cm}$: pole $25\text{ cm}^2$, obwód $4 \cdot 5 = 20\text{ cm}$.'
+    state: { wytnij: false }
+  - title: Wycinamy róg
+    text: 'Wycinamy w prawym górnym rogu kwadracik $2 \times 2$. Pole maleje o $4\text{ cm}^2$. A brzeg? Patrz uważnie!'
+    state: { wytnij: true }
+  - title: Kawałki brzegu się przesunęły
+    text: 'Górny i prawy kawałek brzegu (po $2\text{ cm}$) nie zniknęły – przesunęły się do środka wnęki.'
+    focus: przeniesione
+    state: { wytnij: true }
+  - title: Liczymy boki
+    text: '$5 + 5 + 3 + 2 + 2 + 3 = 20\text{ cm}$. Pole zmalało do $21\text{ cm}^2$, a obwód **się nie zmienił**.'
+    focus: suma
+    state: { wytnij: true }
+parts:
+  - id: trawnik
+    name: Wnętrze – pole
+    text: 'Zielone wnętrze kartki. Po wycięciu rogu jest go mniej: $25 - 4 = 21\text{ cm}^2$.'
+  - id: plot
+    name: Brzeg – obwód
+    text: 'Niebieska linia dookoła kartki. Jej długość to obwód.'
+  - id: wyciety-rog
+    name: Wycięty róg
+    text: 'Kwadracik $2 \times 2$, czyli $4\text{ cm}^2$ mniej pola.'
+  - id: przeniesione
+    name: Przeniesione kawałki brzegu
+    text: 'Dwa odcinki po $2\text{ cm}$: wcześniej na zewnątrz, teraz w środku wnęki. Długość brzegu ta sama.'
+  - id: suma
+    name: Rachunek
+    text: 'Sześć boków po wycięciu: $5 + 5 + 3 + 2 + 2 + 3 = 20$.'
+```
+
 
 Wyobraź sobie kwadratową kartkę o boku $5\text{ cm}$. Jej pole wynosi $25\text{ cm}^2$, a obwód $20\text{ cm}$. Teraz wytnij nożyczkami w prawym górnym rogu mały kwadracik o boku $2\text{ cm}$.
 

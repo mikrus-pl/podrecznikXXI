@@ -14,6 +14,53 @@ keywords: [obwód, wielokąt, obwód prostokąta, obwód kwadratu, zamiana jedno
 
 Kacper pomaga dziadkowi ogrodzić warzywnik siatką. Działka ma kształt czworokąta, ale żaden z boków nie jest taki sam: kolejno 5 m, 4 m, 6 m i 3 m. Ile metrów siatki trzeba kupić?
 
+```scene
+model: matematyka/plot-i-trawnik
+title: Spacer dookoła figury
+caption: Włącz „Obejdź dookoła” – każdy przebyty bok dopisuje się do sumy. Przełączaj figury i sposoby liczenia.
+height: 440
+params: { tryb: obwod }
+controls:
+  - { id: obejdz, label: Obejdź dookoła, type: toggle }
+  - id: figura
+    label: Figura
+    type: choice
+    options: [{ value: czworokat, label: warzywnik }, { value: prostokat, label: boisko }, { value: kwadrat, label: chustka }]
+  - id: sposob
+    label: Boisko liczone
+    type: choice
+    options: [{ value: kolejno, label: bok po boku }, { value: parami, label: parami }, { value: polowa, label: pół drogi · 2 }]
+steps:
+  - title: Warzywnik dziadka
+    text: 'Cztery różne boki: $5\text{ m}$, $4\text{ m}$, $6\text{ m}$ i $3\text{ m}$. Ile siatki trzeba na płot?'
+    state: { figura: czworokat, obejdz: false, sposob: kolejno }
+  - title: Idziemy dookoła
+    text: 'Obchodzimy płot. Każdy przebyty bok dopisuje się do sumy: $5 + 4 + 6 + 3 = 18\text{ m}$.'
+    state: { figura: czworokat, obejdz: true, sposob: kolejno }
+  - title: Boisko bok po boku
+    text: 'Boisko $18\text{ m} \times 10\text{ m}$. Idziemy dookoła: $18 + 10 + 18 + 10 = 56\text{ m}$.'
+    state: { figura: prostokat, obejdz: true, sposob: kolejno }
+  - title: Parami
+    text: 'Dwa dłuższe boki (linia ciągła) i dwa krótsze (przerywana): $2 \cdot 18 + 2 \cdot 10 = 56\text{ m}$.'
+    state: { figura: prostokat, obejdz: false, sposob: parami }
+  - title: Pół drogi razy dwa
+    text: 'Jasna jest połowa spaceru: $18 + 10 = 28\text{ m}$. Druga połowa jest taka sama: $2 \cdot 28 = 56\text{ m}$.'
+    state: { figura: prostokat, obejdz: false, sposob: polowa }
+  - title: Kwadrat
+    text: 'Chustka o boku $25\text{ cm}$ ma cztery równe boki: $4 \cdot 25 = 100\text{ cm}$.'
+    state: { figura: kwadrat, obejdz: false, sposob: kolejno }
+parts:
+  - id: plot
+    name: Brzeg figury
+    text: 'Wszystkie boki razem tworzą brzeg. Jego długość to **obwód**.'
+  - id: spacer
+    name: Spacerowicz
+    text: 'Startuje w jednym wierzchołku i idzie wzdłuż brzegu, aż wróci do startu.'
+  - id: suma
+    name: Suma boków
+    text: 'Obwód = suma długości wszystkich boków.'
+```
+
 Wystarczy przejść w myślach **dookoła całego ogródka**, dotykając każdego odcinka płotu, i dodać ich długości:
 
 $$5\text{ m} + 4\text{ m} + 6\text{ m} + 3\text{ m} = 18\text{ m}$$
@@ -107,6 +154,38 @@ Możesz też najpierw odjąć od całego obwodu oba znane boki ($26 - 8 - 8 = 10
 ## Uwaga na sklejone figury
 
 Lena ułożyła obok siebie dwa jednakowe kwadratowe kafelki o boku 4 cm, stykając je jedną krawędzią. Powstał prostokąt. Jaki jest jego obwód?
+
+```scene
+model: matematyka/plot-i-trawnik
+title: Dwa kafelki sklejone bokiem
+caption: Sklej kafelki i obejdź nową figurę dookoła. Wspólne boki chowają się w środku.
+height: 400
+params: { tryb: obwod, figura: kafelki }
+controls:
+  - { id: sklej, label: Sklej kafelki, type: toggle }
+  - { id: obejdz, label: Obejdź dookoła, type: toggle }
+steps:
+  - title: Dwa osobne kafelki
+    text: 'Każdy kafelek $4 \times 4\text{ cm}$ ma obwód $16\text{ cm}$. Razem $16 + 16 = 32\text{ cm}$.'
+    state: { sklej: false, obejdz: false }
+  - title: Sklejamy
+    text: 'Przysuwamy kafelki, aż stykają się bokiem. Dwa stykające się boki są teraz **w środku** (linia przerywana).'
+    focus: schowane
+    state: { sklej: true, obejdz: false }
+  - title: Obchodzimy nową figurę
+    text: 'Idziemy dookoła prostokąta: $8 + 4 + 8 + 4 = 24\text{ cm}$ – o $8\text{ cm}$ mniej niż $32\text{ cm}$.'
+    state: { sklej: true, obejdz: true }
+parts:
+  - id: plot
+    name: Brzeg
+    text: 'Zewnętrzna droga dookoła figury – tylko ona liczy się do obwodu.'
+  - id: schowane
+    name: Schowane boki
+    text: 'Dwa boki po $4\text{ cm}$, które się zetknęły. Leżą w środku, więc nie należą do obwodu.'
+  - id: suma
+    name: Rachunek
+    text: 'Obwód sklejonej figury: $2 \cdot (8 + 4) = 24\text{ cm}$.'
+```
 
 Obwód jednego kafelka to $4 \cdot 4 = 16\text{ cm}$. Bardzo kusi, żeby dodać $16 + 16 = 32\text{ cm}$ – ale to byłby **błąd**! Kiedy dwa kafelki stykają się bokiem, te dwie przylegające krawędzie chowają się **w środku** nowej figury i nie są już częścią zewnętrznego płotu.
 

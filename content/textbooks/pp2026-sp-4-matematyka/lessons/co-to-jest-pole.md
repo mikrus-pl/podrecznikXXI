@@ -18,6 +18,48 @@ Kiedy pytamy, **ile miejsca zajmuje wnętrze figury** (ile farby trzeba na zamal
 
 Jak porównać pola dwóch kartek? Jeśli jedną kartkę da się w całości położyć na drugiej i jeszcze zostanie kawałek pod spodem, sprawa jest prosta – większa jest ta spodnia. A co zrobić, gdy kartka Mai jest dłuższa, ale węższa niż kwadrat Kacpra i obie wystają poza siebie?
 
+```scene
+model: matematyka/kratki-pola
+title: Kartka Mai i kartka Kacpra
+caption: Nałóż kartki na siebie, a potem suwakiem układaj na nich jednakowe kwadraty.
+height: 440
+params: { tryb: kartki }
+controls:
+  - { id: naloz, label: Nałóż kartki, type: toggle }
+  - { id: ile, label: Ułożone kwadraty, type: slider, min: 0, max: 16, value: 0 }
+steps:
+  - title: Dwie kartki
+    text: 'Kartka Mai jest **dłuższa**, ale **węższa**. Kartka Kacpra jest kwadratem. Która ma większe pole?'
+    state: { naloz: false, ile: 0 }
+  - title: Nakładamy
+    text: 'Kładziemy kartkę Mai na kartce Kacpra. Obie **wystają** poza siebie – tak nie rozstrzygniemy, która jest większa.'
+    state: { naloz: true, ile: 0 }
+  - title: Jednostka pola
+    text: 'Bierzemy jeden mały **kwadrat** – to nasza **jednostka pola**. Takimi samymi kwadratami zmierzymy obie kartki.'
+    focus: jednostka
+    state: { naloz: false, ile: 0 }
+  - title: Układamy kwadraty
+    text: 'Kładziemy kwadraty na obu kartkach naraz, jeden przy drugim, **bez szpar i bez nakładania**. Patrz na liczniki.'
+    state: { naloz: false, ile: 16 }
+  - title: Porównujemy liczby
+    text: 'Na kartce Mai zmieściło się **12** kwadratów, a na kartce Kacpra **16**. Kartka Kacpra ma większe pole: $16 > 12$.'
+    focus: licznik
+    state: { naloz: false, ile: 16 }
+parts:
+  - id: jednostka
+    name: Kwadrat jednostkowy
+    text: 'Jedna jednakowa płytka, którą mierzymy pole. Obie kartki mierzymy **tym samym** kwadratem.'
+  - id: figura-a
+    name: Kartka Mai
+    text: 'Prostokąt **6** kwadratów długi i **2** szeroki: 2 rzędy po 6, razem **12** kwadratów.'
+  - id: figura-b
+    name: Kartka Kacpra
+    text: 'Kwadrat **4** na **4**: 4 rzędy po 4, razem **16** kwadratów.'
+  - id: licznik
+    name: Licznik kwadratów
+    text: 'Liczba kwadratów, które zmieściły się w kartce, to jej **pole**.'
+```
+
 ```steps
 title: Jak zmierzyć pole, gdy nie da się nałożyć figur?
 steps:
@@ -54,6 +96,49 @@ text: 'Jeśli podłogę w pokoju zmierzysz dużymi płytkami (wyszło $20$ płyt
 
 ## Inny kształt, a takie samo pole
 
+```scene
+model: matematyka/kratki-pola
+title: Cztery kwadraty, pięć kształtów
+caption: Suwakiem kładź kwadraty po kolei w każdej figurze i porównaj liczniki.
+height: 420
+params: { tryb: czworki }
+controls:
+  - { id: ile, label: Ułożone kwadraty, type: slider, min: 0, max: 4, value: 0 }
+steps:
+  - title: Pięć figur
+    text: 'Pasek, kwadrat, litera L, litera T i schodek – zupełnie różne kształty.'
+    state: { ile: 0 }
+  - title: Wypełniamy
+    text: 'W każdą figurę kładziemy jednakowe kwadraty, po jednym naraz. Ile się zmieści?'
+    state: { ile: 4 }
+  - title: Pasek i kwadrat
+    text: 'Pasek jest długi i chudy, kwadrat – zwarty. A jednak w obu leżą dokładnie **4** kwadraty.'
+    focus: pasek
+    state: { ile: 4 }
+  - title: To samo pole
+    text: 'Każda figura ma **pole 4 kwadratów**. Kształt jest inny, pole – takie samo.'
+    state: { ile: 4 }
+parts:
+  - id: pasek
+    name: Pasek 4 na 1
+    text: 'Cztery kwadraty w jednym rzędzie (tu ustawiony pionowo).'
+  - id: kwadrat
+    name: Kwadrat 2 na 2
+    text: '2 rzędy po 2 kwadraty – razem 4.'
+  - id: litera-l
+    name: Litera L
+    text: 'Trzy kwadraty w pionie i jeden z boku.'
+  - id: litera-t
+    name: Litera T
+    text: 'Trzy kwadraty w rzędzie i jeden na środku pod spodem.'
+  - id: schodek
+    name: Schodek
+    text: 'Dwa kwadraty u góry i dwa przesunięte u dołu.'
+  - id: licznik
+    name: Ten sam licznik
+    text: 'Wszystkie figury zbudowano z **4** jednakowych kwadratów, więc mają **takie samo pole**.'
+```
+
 Wyobraź sobie, że masz $4$ jednakowe kwadratowe klocki (jak w grze Tetris). Możesz ułożyć z nich:
 
 - długi pasek $4$ na $1$,
@@ -69,6 +154,42 @@ To samo działa w drugą stronę: jeśli przetniesz papierowy prostokąt na dwa 
 ## A co, gdy figura ma skośne boki?
 
 Nie każda figura kończy się równo na liniach kratek. Czasem brzeg biegnie po przekątnej kratki i odcina dokładnie **połowę kwadratu** (trójkąt).
+
+```scene
+model: matematyka/kratki-pola
+title: Łódka z połówek kratki
+caption: Suwakiem dokładaj kratki – najpierw całe, potem połówki.
+height: 420
+params: { tryb: polowki }
+controls:
+  - { id: ile, label: Policzone kratki, type: slider, min: 0, max: 11, value: 0 }
+steps:
+  - title: Skośny brzeg
+    text: 'Brzeg łódki miejscami biegnie **po przekątnej** kratki i tnie ją na dwie połowy.'
+    state: { ile: 0 }
+  - title: Całe kratki
+    text: 'Najpierw liczymy **całe** kratki wewnątrz łódki. Jest ich **7**.'
+    focus: cala
+    state: { ile: 7 }
+  - title: Połówki
+    text: 'Teraz **połówki** kratek (trójkąty). Są **4**.'
+    focus: polowka
+    state: { ile: 11 }
+  - title: Dwie połówki to jedna kratka
+    text: 'Cztery połówki składają się w **2** całe kratki. Pole łódki: $7 + 2 = 9$ kratek.'
+    focus: licznik
+    state: { ile: 11 }
+parts:
+  - id: cala
+    name: Całe kratki
+    text: 'Kratki w całości wewnątrz figury – każda to 1.'
+  - id: polowka
+    name: Połówka kratki
+    text: 'Brzeg po przekątnej odcina **pół** kratki: $\frac{1}{2} + \frac{1}{2} = 1$.'
+  - id: licznik
+    name: Rachunek
+    text: 'Całe kratki plus połowa liczby połówek.'
+```
 
 Wtedy liczenie pola jest jak układanie puzzli:
 

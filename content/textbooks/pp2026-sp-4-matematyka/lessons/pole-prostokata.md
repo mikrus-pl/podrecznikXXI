@@ -20,6 +20,53 @@ $$6 \cdot 4 = 24\text{ kawałki}$$
 
 Dokładnie tak samo działa obliczanie pola każdego prostokąta!
 
+```scene
+model: matematyka/kratki-pola
+title: Prostokąt liczony rzędami
+caption: Ustaw boki, a potem dokładaj rzędy kwadratów 1 cm².
+height: 440
+params: { tryb: prostokat, jedn: cm, amax: 8, bmax: 7 }
+controls:
+  - { id: a, label: Długość a, type: slider, min: 1, max: 8, value: 6, unit: cm }
+  - { id: b, label: Szerokość b, type: slider, min: 1, max: 7, value: 4, unit: cm }
+  - { id: rzedy, label: Ułożone rzędy, type: slider, min: 0, max: 7, value: 0 }
+  - { id: wzor, label: Pokaż wzór, type: toggle }
+steps:
+  - title: Pusty prostokąt
+    text: 'Prostokąt ma długość $6\text{ cm}$ i szerokość $4\text{ cm}$. Ile kwadratów $1\text{ cm}^2$ zmieści się w środku?'
+    state: { a: 6, b: 4, rzedy: 0, wzor: false }
+  - title: Jeden rząd
+    text: 'Wzdłuż dłuższego boku kładziemy pierwszy rząd. Mieści się w nim **6** kwadratów.'
+    focus: rzad
+    state: { a: 6, b: 4, rzedy: 1, wzor: false }
+  - title: Rząd nad rzędem
+    text: 'Kładziemy kolejne rzędy, jeden nad drugim: $6 + 6 + 6 + 6$. Wszystkie rzędy są jednakowe!'
+    state: { a: 6, b: 4, rzedy: 4, wzor: false }
+  - title: Zamiast dodawania – mnożenie
+    text: '**4** rzędy po **6** kwadratów to $6 \cdot 4 = 24$. Pole prostokąta wynosi $24\text{ cm}^2$.'
+    focus: wzor
+    state: { a: 6, b: 4, rzedy: 4, wzor: false }
+  - title: Dowolny prostokąt
+    text: 'Dla boków $a$ i $b$: $b$ rzędów po $a$ kwadratów, czyli $P = a \cdot b$. Zmień suwakami boki i sprawdź.'
+    state: { a: 8, b: 3, rzedy: 3, wzor: true }
+  - title: Kwadrat
+    text: 'Gdy oba boki są równe, prostokąt jest kwadratem: $P = a \cdot a$. Kwadrat o boku $7\text{ cm}$ ma pole $7 \cdot 7 = 49\text{ cm}^2$.'
+    state: { a: 7, b: 7, rzedy: 7, wzor: true }
+parts:
+  - id: rzad
+    name: Jeden rząd
+    text: 'W rzędzie leży tyle kwadratów $1\text{ cm}^2$, ile centymetrów ma bok $a$.'
+  - id: bok-a
+    name: Bok a
+    text: 'Długość prostokąta – mówi, ile kwadratów mieści się w **jednym rzędzie**.'
+  - id: bok-b
+    name: Bok b
+    text: 'Szerokość prostokąta – mówi, **ile jest rzędów**.'
+  - id: wzor
+    name: Rachunek
+    text: '$b$ rzędów po $a$ kwadratów: $P = a \cdot b$. Wynik w $\text{cm}^2$, bo liczymy kwadraty o boku $1\text{ cm}$.'
+```
+
 ```steps
 title: Skąd się bierze wzór na pole prostokąta?
 steps:

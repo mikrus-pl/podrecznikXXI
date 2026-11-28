@@ -41,6 +41,65 @@ A czym mierzy się bardzo duże powierzchnie, na przykład pola uprawne, lasy al
 
 Tu kryje się najczęstsza pułapka w całej geometrii! Wiele osób myśli: „Skoro $1\text{ m} = 100\text{ cm}$, to pewnie $1\text{ m}^2 = 100\text{ cm}^2$”. Sprawdźmy na wyobraźni, czy to prawda!
 
+```scene
+model: matematyka/metr-kwadratowy
+title: Ile cm² mieści się w 1 m²?
+caption: Dokładaj paski po 100 cm², zajrzyj pod lupę i przełącz kratkę na decymetry.
+height: 460
+controls:
+  - { id: paski, label: Ułożone paski, type: slider, min: 0, max: 100, value: 0 }
+  - id: jednostka
+    label: Kratka
+    type: choice
+    options: [{ value: cm, label: 1 cm² }, { value: dm, label: 1 dm² }]
+  - { id: lupa, label: Lupa, type: toggle }
+steps:
+  - title: Metr na metr
+    text: 'To kwadrat o boku $1\text{ m}$, czyli $100\text{ cm}$ szerokości i $100\text{ cm}$ wysokości. Cienkie linie dzielą go na kratki $1\text{ cm}^2$.'
+    state: { paski: 0, jednostka: cm, lupa: false, decymetr: false, mm: false }
+  - title: Pod lupą
+    text: 'Lupa powiększa róg kwadratu. Każdy kwadracik ma bok $1\text{ cm}$, czyli pole $1\text{ cm}^2$.'
+    state: { paski: 0, jednostka: cm, lupa: true, decymetr: false, mm: false }
+  - title: Pierwszy pasek
+    text: 'Wzdłuż dolnego boku układamy pierwszy pasek. Mieści się w nim **100** kwadracików, czyli $100\text{ cm}^2$.'
+    state: { paski: 1, jednostka: cm, lupa: true, decymetr: false, mm: false }
+  - title: Dziesięć pasków
+    text: 'Dziesięć pasków to $10 \cdot 100 = 1000\text{ cm}^2$. Fioletowy kwadrat $10\text{ cm} \times 10\text{ cm}$ to $1\text{ dm}^2 = 100\text{ cm}^2$.'
+    state: { paski: 10, jednostka: cm, lupa: false, decymetr: true, mm: false }
+  - title: Aż do górnej krawędzi
+    text: 'Wysokość też ma $100\text{ cm}$, więc zmieści się **100 pasków**. Patrz, jak rośnie licznik.'
+    state: { paski: 100, jednostka: cm, lupa: false, decymetr: false, mm: false }
+  - title: Dziesięć tysięcy
+    text: '$100$ pasków po $100$ kwadracików: $100 \cdot 100 = 10\,000$. Zatem $1\text{ m}^2 = 10\,000\text{ cm}^2$.'
+    focus: licznik
+    state: { paski: 100, jednostka: cm, lupa: false, decymetr: false, mm: false }
+  - title: Kratka decymetrowa
+    text: 'Zmieniamy kratkę na $1\text{ dm}^2$. W metrze mieści się $10 \cdot 10 = 100$ takich kratek: $1\text{ m}^2 = 100\text{ dm}^2$.'
+    state: { paski: 100, jednostka: dm, lupa: false, decymetr: false, mm: false }
+  - title: Jeszcze mniejsze kratki
+    text: 'W lupie kwadracik $1\text{ cm}^2$ dzielimy na milimetry: $10 \cdot 10 = 100$, więc $1\text{ cm}^2 = 100\text{ mm}^2$.'
+    state: { paski: 2, jednostka: cm, lupa: true, decymetr: false, mm: true }
+parts:
+  - id: kwadrat-metr
+    name: Metr kwadratowy
+    text: 'Kwadrat o boku $1\text{ m}$. Jego pole to $1\text{ m}^2$.'
+  - id: bok
+    name: Bok 1 m
+    text: '$1\text{ m} = 10\text{ dm} = 100\text{ cm}$ – tyle kratek mieści się wzdłuż każdego boku.'
+  - id: pasek
+    name: Pasek 1 cm × 100 cm
+    text: 'Jeden rząd kwadracików wzdłuż boku: **100** kratek, czyli $100\text{ cm}^2$.'
+  - id: decymetr
+    name: Decymetr kwadratowy
+    text: 'Kwadrat $10\text{ cm} \times 10\text{ cm}$: $10 \cdot 10 = 100\text{ cm}^2$.'
+  - id: licznik
+    name: Licznik
+    text: 'Paski razy 100 – tyle centymetrów kwadratowych już ułożono.'
+  - id: lupa
+    name: Lupa
+    text: 'Powiększony róg: pojedynczy kwadracik ma bok $1\text{ cm}$ i pole $1\text{ cm}^2$.'
+```
+
 ```steps
 title: Wypełniamy kwadrat 1 m × 1 m centymetrami kwadratowymi
 steps:
