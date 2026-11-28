@@ -16,6 +16,54 @@ Hania i Antek przygotowywali na lekcji WF-u stanowisko do skoku w dal. Obok pias
 
 Taśma miernicza, zwykła szkolna linijka i termometr działają dokładnie tak samo jak **oś liczbowa z ułamkami dziesiętnymi**.
 
+```scene
+model: matematyka/lupa-na-osi
+title: Oś z lupą
+caption: Przeciągnij zielony punkt po osi. Lupa jedzie razem z nim i pokazuje w powiększeniu jeden odcinek 0,1 podzielony na setne.
+height: 440
+controls:
+  - { id: lupa, label: Lupa, type: toggle }
+  - { id: skoki, label: Pokaż skoki, type: toggle, value: true }
+steps:
+  - title: Jedna mała działka
+    text: 'Odcinek od $0$ do $1$ podzielono na **10 równych części**. Jedna działka ma długość $\frac{1}{10}$, czyli **0,1**.'
+    state: { od: 0, do: 1, podzial: 10, lupa: false, punkt: 0, drugi: -1, skoki: false, wskaz: dzialka }
+  - title: Siedem skoków
+    text: 'Żeby zaznaczyć **0,7**, startujemy od zera i robimy 7 skoków po $0{,}1$.'
+    state: { od: 0, do: 1, podzial: 10, lupa: false, punkt: 0.7, drugi: -1, skoki: true, wskaz: "" }
+  - title: Od jedynki dalej
+    text: 'Na osi od 0 do 2: stajemy na jedynce i robimy 4 skoki po $0{,}1$. To punkt **1,4**.'
+    state: { od: 0, do: 2, podzial: 10, lupa: false, punkt: 1.4, drugi: -1, skoki: true, wskaz: "" }
+  - title: Lupa – setne
+    text: 'Lupa powiększa odcinek od $0{,}3$ do $0{,}4$ i dzieli go na 10 części po $0{,}01$. Czwarta kreska za $0{,}30$ to **0,34**.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.3, punkt: 0.34, drugi: -1, skoki: true, wskaz: setna }
+  - title: W połowie drogi
+    text: '**0,25** leży w lupie dokładnie w połowie między $0{,}20$ a $0{,}30$ – pięć setnych od każdego końca.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.2, punkt: 0.25, drugi: -1, skoki: false, wskaz: "" }
+  - title: Inna podziałka
+    text: 'Tu odcinek od 2 do 3 ma tylko **5 części**, więc jedna działka to $0{,}2$. Trzy skoki od dwójki dają **2,6**.'
+    state: { od: 2, do: 3, podzial: 5, lupa: false, punkt: 2.6, drugi: -1, skoki: true, wskaz: dzialka }
+  - title: Twoja kolej
+    text: 'Włącz lupę i przeciągnij punkt na **0,68**. Najpierw znajdź właściwą dziesiątą, potem setne w lupie.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: -1, punkt: 0.5, drugi: -1, skoki: false, wskaz: "" }
+parts:
+  - id: os
+    name: Oś liczbowa
+    text: 'Grube kreski to liczby naturalne, cieńsze (zielone) – kolejne dziesiąte.'
+  - id: dzialka
+    name: Działka
+    text: 'Odstęp między sąsiednimi kreskami. Przy 10 częściach to $0{,}1$, przy 5 częściach – $0{,}2$.'
+  - id: lupa
+    name: Lupa
+    text: 'Powiększa jeden odcinek długości $0{,}1$. W środku mieści się 10 setnych.'
+  - id: setna
+    name: Jedna setna
+    text: 'Najmniejsza działka w lupie: $0{,}01$. Dziesięć takich działek to $0{,}1$.'
+  - id: punkt
+    name: Punkt
+    text: 'Przeciągnij go. W dymku widać, w jakim miejscu osi stoi.'
+```
+
 ```steps
 title: Jak znaleźć adres ułamka dziesiętnego na osi?
 steps:

@@ -16,6 +16,47 @@ Na zajęciach modelarskich Igor i Pola testowali małe papierowe szybowce. Szybo
 
 Chwileczkę! Czy na pewno szybowiec Igora poleciał dalej? Sprawdźmy to na trzy różne sposoby – na centymetrach, na pieniądzach i na osi liczbowej!
 
+```scene
+model: matematyka/setka-dziesietna
+title: Dwie tabliczki – 0,3 i 0,25
+caption: Porównaj, ile kostek zamalowano na każdej tabliczce. Przeciągnij palcem po tabliczce, żeby ustawić własne liczby.
+height: 460
+controls:
+  - { id: dziesiate, label: Lewa – paski, type: slider, min: 0, max: 10, value: 3 }
+  - { id: setne, label: Lewa – kostki, type: slider, min: 0, max: 9, value: 0 }
+  - { id: dziesiate2, label: Prawa – paski, type: slider, min: 0, max: 10, value: 2 }
+  - { id: setne2, label: Prawa – kostki, type: slider, min: 0, max: 9, value: 5 }
+  - { id: zero, label: Licz w setnych (dopisz zero), type: toggle }
+  - { id: pieniadze, label: Pieniądze, type: toggle }
+params: { porownaj: true }
+steps:
+  - title: Lot Poli i lot Igora
+    text: 'Z lewej **0,3** – trzy pełne paski. Z prawej **0,25** – dwa paski i pięć kostek. Która tabliczka jest bardziej zamalowana?'
+    state: { porownaj: true, dziesiate: 3, setne: 0, dziesiate2: 2, setne2: 5, calosci: 0, calosci2: 0, zero: false, zero2: false, pieniadze: false }
+  - title: Policz kostki
+    text: 'Rozsyp paski na kostki: 3 paski to **30 kostek**, a z prawej jest tylko **25 kostek**. Dlatego $0{,}30 > 0{,}25$.'
+    state: { zero: true, zero2: true, pieniadze: false }
+  - title: Na pieniądzach
+    text: 'Tabliczka to 1 zł, kostka to 1 grosz. $0{,}30$ zł to 30 gr, a $0{,}25$ zł to 25 gr. Trzydzieści groszy to więcej.'
+    state: { zero: true, zero2: true, pieniadze: true }
+  - title: Więcej cyfr to nie więcej
+    text: '**0,8** ma mniej cyfr niż **0,79**, a jednak zamalowano więcej: 80 kostek wobec 79.'
+    state: { dziesiate: 8, setne: 0, dziesiate2: 7, setne2: 9, zero: false, zero2: false, pieniadze: false }
+  - title: Rząd po rzędzie
+    text: '$2{,}51$ i $2{,}49$: całości są równe (żółte kwadraty), więc rozstrzygają paski – 5 pasków to więcej niż 4.'
+    state: { dziesiate: 5, setne: 1, dziesiate2: 4, setne2: 9, calosci: 2, calosci2: 2, zero: false, zero2: false, pieniadze: false }
+parts:
+  - id: calosc
+    name: Lewa tabliczka
+    text: 'Cała tabliczka to 1. Pasek to **0,1**, kostka to **0,01**.'
+  - id: druga
+    name: Prawa tabliczka
+    text: 'Ta sama wielkość całości – dlatego można porównywać zamalowane części.'
+  - id: zapis
+    name: Zapis z przecinkiem
+    text: 'Po dopisaniu zera obie liczby mają po dwie cyfry po przecinku: wtedy porównujemy liczby kostek.'
+```
+
 ```steps
 title: Dlaczego 0,3 jest WIĘKSZE od 0,25?
 steps:
@@ -39,6 +80,42 @@ text: 'W liczbach naturalnych więcej cyfr zawsze oznaczało większą liczbę (
 ```
 
 ## Sprawdź to na osi liczbowej!
+
+```scene
+model: matematyka/lupa-na-osi
+title: Dwa punkty pod lupą
+caption: Biały punkt stoi w miejscu, zielony możesz przeciągać po osi albo po powiększeniu. Większa liczba leży bardziej w prawo.
+height: 440
+controls:
+  - { id: lupa, label: Lupa, type: toggle, value: true }
+  - { id: skoki, label: Pokaż skoki, type: toggle }
+steps:
+  - title: Gdzie leży 0,25?
+    text: 'Lupa powiększa odcinek od $0{,}2$ do $0{,}3$ i dzieli go na 10 setnych. Punkt **0,25** stoi dokładnie w połowie.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.2, punkt: 0.25, drugi: -1, skoki: true }
+  - title: A gdzie 0,3?
+    text: 'Biały punkt to **0,3**, czyli $0{,}30$ – koniec odcinka w lupie. Leży na prawo od $0{,}25$, więc $0{,}25 < 0{,}3$.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.2, punkt: 0.25, drugi: 0.3, skoki: false }
+  - title: 0,8 i 0,79
+    text: '$0{,}79$ leży tuż przed $0{,}8$ – brakuje mu jednej setnej. Liczba z mniejszą liczbą cyfr leży tu dalej w prawo.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.7, punkt: 0.79, drugi: 0.8, skoki: false }
+  - title: 1,9 czy 2,1?
+    text: 'Na osi od 1 do 3 punkt **2,1** leży za dwójką, a **1,9** – przed nią. Większa jest $2{,}1$.'
+    state: { od: 1, do: 3, podzial: 10, lupa: false, punkt: 2.1, drugi: 1.9, skoki: false }
+  - title: Twoja kolej
+    text: 'Przeciągnij zielony punkt tak, żeby był **większy** od $0{,}25$, ale **mniejszy** od $0{,}3$.'
+    state: { od: 0, do: 1, podzial: 10, lupa: true, lupaOd: 0.2, punkt: 0.2, drugi: 0.25, skoki: false }
+parts:
+  - id: lupa
+    name: Lupa
+    text: 'Powiększa jeden odcinek długości $0{,}1$ i dzieli go na 10 setnych ($0{,}01$).'
+  - id: punkt
+    name: Twój punkt
+    text: 'Przeciągnij go – w dymku widać jego liczbę.'
+  - id: drugi
+    name: Punkt do porównania
+    text: 'Ta liczba, z którą porównujemy. Co leży bardziej w prawo, jest większe.'
+```
 
 Odcinek od $0$ do $1$ podzielono na 20 małych działek po $0,05$ (co druga kreska to kolejna dziesiąta: $0,1$, $0,2$, $0,3\dots$). Najpierw znajdź punkt $0,25$, a potem na drugiej osi punkt $0,3$ (czyli $0,30$). Który z nich leży bardziej w prawo?
 

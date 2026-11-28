@@ -35,6 +35,61 @@ text: '1. **$0,7 + 0,5 = 1,2$**, a NIE $0,12$! Siedemdziesiąt groszy i pięćdz
 
 ## Dlaczego w słupku piszemy przecinek pod przecinkiem?
 
+```scene
+model: matematyka/szyna-przecinka
+title: Szyna przecinka – dodawanie
+caption: Każda kolumna to jeden rząd. Przeciągnij górną liczbę po szynie albo przełącz ustawienie, a potem licz słupek przyciskiem pod spodem.
+height: 430
+params: { a: 3.4, b: 2.75, dzialanie: "+" }
+controls:
+  - id: ustaw
+    label: Ustawienie
+    type: choice
+    options: [{ value: prawo, label: do prawej }, { value: przecinek, label: przecinek pod przecinkiem }]
+    value: przecinek
+  - { id: zera, label: Dopisz zera, type: toggle }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 3, value: 0 }
+steps:
+  - title: Do prawej? Błąd!
+    text: 'Gdy ustawimy $3{,}4$ i $2{,}75$ do prawej krawędzi, czwórka (**dziesiąte**) wskakuje pod piątkę (**setne**). Dodawalibyśmy różne rzędy.'
+    state: { a: 3.4, b: 2.75, dzialanie: "+", ustaw: prawo, zera: false, krok: 0 }
+  - title: Przecinek pod przecinkiem
+    text: 'Przesuwamy $3{,}4$ tak, żeby przecinki stały na jednej szynie. Teraz jedności są pod jednościami, a dziesiąte pod dziesiątymi.'
+    focus: przecinek
+    state: { ustaw: przecinek, zera: false, krok: 0 }
+  - title: Zero pomocnicze
+    text: 'W kolumnie setnych liczba $3{,}4$ ma puste miejsce. Dopisujemy **0**: $3{,}4 = 3{,}40$.'
+    state: { ustaw: przecinek, zera: true, krok: 0 }
+  - title: Setne
+    text: 'Zaczynamy od prawej: $0 + 5 = 5$ setnych.'
+    state: { ustaw: przecinek, zera: true, krok: 1 }
+  - title: Dziesiąte i przeniesienie
+    text: '$4 + 7 = 11$ dziesiątych. 10 dziesiątych to **1 całość** – jedynka przeskakuje przez przecinek do jedności.'
+    state: { ustaw: przecinek, zera: true, krok: 2 }
+  - title: Jedności i wynik
+    text: '$3 + 2 + 1 = 6$. Przecinek w wyniku stoi pod przecinkami: **6,15 km**.'
+    state: { ustaw: przecinek, zera: true, krok: 3 }
+parts:
+  - id: przecinek
+    name: Szyna przecinka
+    text: 'Wszystkie przecinki stoją jeden pod drugim. Dzięki temu każda cyfra trafia do swojego rzędu.'
+  - id: dziesiate
+    name: Kolumna części dziesiątych
+    text: 'Pierwsze miejsce po przecinku. 10 dziesiątych tworzy 1 całość.'
+  - id: setne
+    name: Kolumna części setnych
+    text: 'Drugie miejsce po przecinku. 10 setnych tworzy 1 dziesiątą.'
+  - id: zero
+    name: Dopisane zero
+    text: 'Zero na końcu po przecinku nie zmienia liczby: $3{,}4 = 3{,}40$. Wyrównuje tylko kolumny.'
+  - id: przeniesienie
+    name: Przeniesienie
+    text: 'Gdy w kolumnie wyjdzie 10 lub więcej, jedynka idzie do kolumny na lewo – także przez przecinek.'
+  - id: wynik
+    name: Wynik
+    text: 'Przecinek w wyniku stawiamy dokładnie pod przecinkami liczb.'
+```
+
 Wróćmy do trasy rowerowej Stasia i Weroniki: **$3,4\text{ km} + 2,75\text{ km}$**.
 
 Dlaczego nie wolno zapisać czwórki nad piątką? Bo w liczbie $3,4$ cyfra **4** stoi w rzędzie **części dziesiątych** (cztery dziesiąte kilometra $= 400\text{ m}$), a w liczbie $2,75$ cyfra **5** stoi w rzędzie **części setnych** (pięć setnych kilometra $= 50\text{ m}$). Nie wolno dodawać różnych rzędów w jednej kolumnie – tak samo jak nie dodajesz dziesiątek do jedności!
@@ -80,6 +135,46 @@ Najtrudniejsze i najważniejsze sytuacje to te, w których trzeba **pożyczyć p
 $$5 - 1,35$$
 
 Gdzie jest przecinek w liczbie $5$? Niewidzialny przecinek stoi zawsze **tuż za cyfrą jedności**! Pięć całych złotych to dokładnie tyle samo, co **$5,00\text{ zł}$**.
+
+```scene
+model: matematyka/szyna-przecinka
+title: Szyna przecinka – odejmowanie
+caption: Niewidzialny przecinek liczby 5 stoi tuż za jednościami. Licz kolumny od prawej i patrz, jak rozmieniamy całość na dziesiąte i setne.
+height: 430
+params: { a: 5, b: 1.35, dzialanie: "−" }
+controls:
+  - { id: zera, label: Dopisz zera, type: toggle, value: true }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 3, value: 0 }
+steps:
+  - title: Gdzie jest przecinek?
+    text: 'Ustawiona do prawej piątka stoi w kolumnie setnych – a to przecież **5 całych**! Jej przecinek stoi tuż za jednościami.'
+    state: { a: 5, b: 1.35, dzialanie: "−", ustaw: prawo, zera: false, krok: 0 }
+  - title: 5 = 5,00
+    text: 'Stawiamy przecinek pod przecinkiem i dopisujemy dwa zera: $5 = 5{,}00$.'
+    state: { a: 5, b: 1.35, dzialanie: "−", ustaw: przecinek, zera: true, krok: 0 }
+  - title: Rozmieniamy
+    text: '$0 - 5$ się nie da. Z 5 jedności bierzemy 1 (zostają 4), rozmieniamy na 10 dziesiątych, z nich 1 na 10 setnych. Teraz $10 - 5 = 5$.'
+    state: { ustaw: przecinek, zera: true, krok: 1 }
+  - title: Dziesiąte
+    text: 'Po rozmienieniu zostało 9 dziesiątych: $9 - 3 = 6$.'
+    state: { ustaw: przecinek, zera: true, krok: 2 }
+  - title: Jedności i wynik
+    text: '$4 - 1 = 3$. Wynik: **3,65**. Sprawdzenie: $3{,}65 + 1{,}35 = 5{,}00$.'
+    state: { ustaw: przecinek, zera: true, krok: 3 }
+  - title: Drugi przykład
+    text: '$4{,}2 - 1{,}68$: dopisz zero ($4{,}20$) i policz kolumny przyciskiem. Wynik powinien wyjść $2{,}52$.'
+    state: { a: 4.2, b: 1.68, dzialanie: "−", ustaw: przecinek, zera: true, krok: 0 }
+parts:
+  - id: przecinek
+    name: Szyna przecinka
+    text: 'W liczbie naturalnej przecinek stoi tuż za cyfrą jedności: $5 = 5{,}00$.'
+  - id: przeniesienie
+    name: Rozmienione cyfry
+    text: 'Nad kolumnami widać, ile zostało po rozmienieniu: 1 jedność = 10 dziesiątych, 1 dziesiąta = 10 setnych.'
+  - id: wynik
+    name: Wynik
+    text: 'Sprawdź go dodawaniem: wynik + odjemnik = odjemna.'
+```
 
 ```steps
 title: 'Jak odjąć ułamek od liczby całkowitej: 5 − 1,35?'

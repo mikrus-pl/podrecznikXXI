@@ -16,6 +16,52 @@ Lena i Filip nalewali sok jabłkowy do identycznych dzbanków o pojemności 1 li
 
 Czy któreś z nich ma więcej soku? Oczywiście, że nie! Liczby $\frac{1}{2}$ i $0,5$ to **ta sama liczba**, tylko ubrana w dwa różne stroje: raz z kreską ułamkową, a raz z przecinkiem.
 
+Najpierw zobacz oba „stroje” liczby na tabliczce ze 100 kostek.
+
+```scene
+model: matematyka/setka-dziesietna
+title: Dwa zapisy na jednej tabliczce
+caption: Zamaluj kawałek tabliczki – pod spodem pojawi się ułamek zwykły i ten sam ułamek z przecinkiem. Tryb pieniędzy zamienia całość na 1 zł.
+height: 460
+controls:
+  - { id: dziesiate, label: Paski (dziesiąte), type: slider, min: 0, max: 10, value: 3 }
+  - { id: setne, label: Kostki (setne), type: slider, min: 0, max: 9, value: 0 }
+  - { id: calosci, label: Całości, type: slider, min: 0, max: 4, value: 0 }
+  - { id: pieniadze, label: Pieniądze (1 zł = 100 gr), type: toggle }
+steps:
+  - title: Trzy dziesiąte
+    text: '3 paski to $\frac{3}{10}$ tabliczki. Mianownik $10$ ma jedno zero – po przecinku jest jedna cyfra: **0,3**.'
+    state: { dziesiate: 3, setne: 0, calosci: 0, pieniadze: false, zero: false }
+  - title: Czterdzieści siedem setnych
+    text: '4 paski i 7 kostek to 47 kostek ze 100: $\frac{47}{100}$. Mianownik $100$ ma dwa zera – po przecinku dwie cyfry: **0,47**.'
+    state: { dziesiate: 4, setne: 7, calosci: 0, pieniadze: false, zero: false }
+  - title: Zero pomocnicze
+    text: '6 kostek to $\frac{6}{100}$. Pasków nie ma, więc na miejscu dziesiątych stoi zero: **0,06**.'
+    state: { dziesiate: 0, setne: 6, calosci: 0, pieniadze: false, zero: false }
+  - title: Połowa
+    text: 'Połowa tabliczki to 5 pasków z 10: $\frac{1}{2} = \frac{5}{10} = 0{,}5$. Pod tabliczką widać też $\frac{50}{100}$.'
+    state: { dziesiate: 5, setne: 0, calosci: 0, pieniadze: false, zero: false }
+  - title: Ćwierć złotówki
+    text: 'Teraz tabliczka to **1 zł**, a kostka to 1 grosz. Ćwierć złotówki to 25 gr: $\frac{1}{4} = \frac{25}{100} = 0{,}25$ zł.'
+    state: { dziesiate: 2, setne: 5, calosci: 0, pieniadze: true }
+  - title: Trzy czwarte
+    text: 'Trzy takie kupki po 25 gr to 75 gr: $\frac{3}{4} = \frac{75}{100} = 0{,}75$ zł.'
+    state: { dziesiate: 7, setne: 5, calosci: 0, pieniadze: true }
+  - title: Więcej niż całość
+    text: '$\frac{17}{10}$ to 17 pasków: 10 pasków tworzy **1 całość**, a 7 zostaje. Zatem $\frac{17}{10} = 1\frac{7}{10} = 1{,}7$.'
+    state: { dziesiate: 7, setne: 0, calosci: 1, pieniadze: false, zero: false }
+parts:
+  - id: calosc
+    name: Tabliczka – całość
+    text: 'Cała tabliczka to 1 (albo 1 zł w trybie pieniędzy). Pasek to $\frac{1}{10}$, kostka to $\frac{1}{100}$.'
+  - id: zapis
+    name: Zapis dziesiętny
+    text: 'Ile zer w mianowniku ($10$ albo $100$), tyle cyfr po przecinku.'
+  - id: ulamek
+    name: Ułamek zwykły
+    text: 'Pełne paski liczymy w dziesiątych, a gdy są też pojedyncze kostki – w setnych. Obok widać ułamek rozszerzony do setnych.'
+```
+
 ```steps
 title: Jak zamienić ułamek o mianowniku 10 lub 100 na dziesiętny?
 steps:

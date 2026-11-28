@@ -24,6 +24,45 @@ Wyobraź sobie, że wymieniasz jeden banknot **100 zł** na monety po **1 zł**.
 
 Z jednostkami długości jest identycznie!
 
+```scene
+model: matematyka/tablica-jednostek
+title: Przeliczamy w tablicy jednostek
+caption: Długość leży w tablicy i się nie zmienia. Kliknij nazwę innej jednostki – przecinek przeskoczy, a puste miejsca wypełnią zera.
+height: 450
+params: { uklad: dlugosc }
+controls:
+  - { id: miarka, label: Pasek-linijka, type: toggle, value: true }
+steps:
+  - title: Skok Kacpra
+    text: '$2\text{ m }15\text{ cm}$: dwójka stoi w kolumnie m, piętnastka – w kolumnach dm i cm. Czytamy w centymetrach: **215 cm**.'
+    state: { zakres: m-cm, wartosc: 215, w: cm, jednostka: cm, para: m-cm }
+  - title: Skok Poli
+    text: '**208 cm** to $2\text{ m }8\text{ cm}$ – w kolumnie dm jest zero. $208 < 215$, więc Kacper skoczył dalej.'
+    state: { zakres: m-cm, wartosc: 208, w: cm, jednostka: cm, para: m-cm }
+  - title: Na mniejszą – mnożymy
+    text: '**4 m** czytane w centymetrach: przecinek przeskakuje o dwie kolumny w prawo, dochodzą dwa zera – $4 \cdot 100 = 400$ cm.'
+    state: { zakres: m-mm, wartosc: 4, w: m, jednostka: cm, para: "" }
+  - title: Na większą – dzielimy
+    text: '**70 mm** czytane w centymetrach: przecinek przeskakuje o jedną kolumnę w lewo – $70 : 10 = 7$ cm.'
+    state: { zakres: cm-mm, wartosc: 70, w: mm, jednostka: cm, para: "" }
+  - title: Ukryte zero
+    text: '$3\text{ m }5\text{ cm}$: piątka stoi w kolumnie cm, a w dm – zero. To **305 cm**, nie 35 cm.'
+    state: { zakres: m-cm, wartosc: 305, w: cm, jednostka: cm, para: m-cm }
+  - title: Kilometry i metry
+    text: '$2\text{ km }70\text{ m}$: między km a m są dwie kolumny – setki metrów to zero. Razem **2070 m**.'
+    state: { zakres: km-m, wartosc: 2070, w: m, jednostka: m, para: km-m }
+parts:
+  - id: tablica
+    name: Tablica jednostek
+    text: 'Każda kolumna jest 10 razy większa od kolumny po prawej: skok o jedną kolumnę to $\cdot 10$ albo $: 10$.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Na mniejszą jednostkę przecinek idzie w prawo (liczba rośnie), na większą – w lewo (liczba maleje).'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wyrażenie dwumianowane i ta sama długość w jednej jednostce.'
+```
+
 ```steps
 title: Kiedy mnożymy, a kiedy dzielimy?
 steps:

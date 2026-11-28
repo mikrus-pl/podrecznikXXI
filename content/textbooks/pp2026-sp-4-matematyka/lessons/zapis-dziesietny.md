@@ -42,6 +42,56 @@ text: '**Ułamek dziesiętny** to zapis liczby z przecinkiem, który jest przed�
 
 ## Tabela rzędów – gdzie mieszka każda cyfra?
 
+```scene
+model: matematyka/setka-dziesietna
+title: Tabliczka ze 100 kostek
+caption: Przejdź przewodnik, a potem przeciągnij palcem po tabliczce albo przesuń suwaki. Pod tabliczką razem zmieniają się zapis z przecinkiem i ułamek zwykły.
+height: 460
+controls:
+  - { id: dziesiate, label: Paski (dziesiąte), type: slider, min: 0, max: 10, value: 4 }
+  - { id: setne, label: Kostki (setne), type: slider, min: 0, max: 9, value: 7 }
+  - { id: zero, label: Licz w setnych (dopisz zero), type: toggle }
+  - { id: porownaj, label: Druga tabliczka, type: toggle }
+steps:
+  - title: Cała tabliczka
+    text: 'Kwadrat ma $10 \cdot 10 = 100$ kostek. Cały zamalowany kwadrat to **1 całość**.'
+    state: { dziesiate: 10, setne: 0, zero: false, zero2: false, porownaj: false, wskaz: "" }
+  - title: Pasek – jedna dziesiąta
+    text: 'Jeden pionowy pasek to 10 kostek, czyli $\frac{1}{10}$ całości. Z przecinkiem zapisujemy go krótko: **0,1**.'
+    state: { dziesiate: 1, setne: 0, zero: false, porownaj: false, wskaz: pasek }
+  - title: Kostka – jedna setna
+    text: 'Jedna mała kostka to $\frac{1}{100}$ całości, czyli **0,01**. Pierwsza cyfra po przecinku liczy paski, druga – kostki.'
+    state: { dziesiate: 0, setne: 1, zero: false, porownaj: false, wskaz: kostka }
+  - title: Paski i kostki razem
+    text: '4 paski i 7 kostek to **0,47** – czterdzieści siedem setnych. Tak samo czytamy część po przecinku w liczbie $23{,}47$.'
+    state: { dziesiate: 4, setne: 7, zero: false, porownaj: false, wskaz: "" }
+  - title: 0,5 czy 0,05?
+    text: 'Z lewej 5 pasków (**0,5**), z prawej 5 kostek (**0,05**). Zero w $0{,}05$ pilnuje miejsca: mówi, że pasków nie ma.'
+    state: { porownaj: true, dziesiate: 5, setne: 0, dziesiate2: 0, setne2: 5, zero: false, zero2: false, wskaz: "" }
+  - title: Maja i Kacper
+    text: 'Maja wzięła 4 paski (**0,4**), Kacper – 40 kostek (**0,40**). To ta sama część tabliczki: $0{,}4 = 0{,}40$.'
+    state: { porownaj: true, dziesiate: 4, setne: 0, dziesiate2: 4, setne2: 0, zero: false, zero2: true, wskaz: "" }
+  - title: Twoja kolej
+    text: 'Przeciągnij palcem po tabliczce i zamaluj **0,23**. Ile to pasków, a ile kostek?'
+    state: { porownaj: false, dziesiate: 0, setne: 0, zero: false, wskaz: "" }
+parts:
+  - id: calosc
+    name: Całość
+    text: 'Cały kwadrat – **100 kostek** – to jedna całość, czyli **1**.'
+  - id: pasek
+    name: Pasek
+    text: 'Pasek ma 10 kostek. To **jedna dziesiąta**: $\frac{1}{10} = 0{,}1$. Liczbę pasków piszemy na **pierwszym** miejscu po przecinku.'
+  - id: kostka
+    name: Kostka
+    text: 'Najmniejszy kawałek. To **jedna setna**: $\frac{1}{100} = 0{,}01$. Pojedyncze kostki piszemy na **drugim** miejscu po przecinku.'
+  - id: zapis
+    name: Zapis z przecinkiem
+    text: 'Przed przecinkiem stoją całości, po przecinku – najpierw paski (dziesiąte), potem kostki (setne).'
+  - id: ulamek
+    name: Ułamek zwykły
+    text: 'Ta sama liczba zapisana z kreską ułamkową: paski liczymy w dziesiątych, kostki w setnych.'
+```
+
 Wyobraź sobie dużą czekoladę w kształcie kwadratu podzielonego na $10 \cdot 10 = 100$ małych kostek. Cała kwadratowa tabliczka to **1 całość**. Jeden długi pasek z 10 kostek to **1 część dziesiąta** ($0,1$). Jedna pojedyncza kosteczka to **1 część setna** ($0,01$).
 
 Popatrz, jak w tabeli rzędów zapisujemy liczbę **$23,47$**:

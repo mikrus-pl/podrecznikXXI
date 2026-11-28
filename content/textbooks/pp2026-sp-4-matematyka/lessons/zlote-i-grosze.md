@@ -44,6 +44,51 @@ Na metkach w sklepach zamiast „26 zł 55 gr” widzisz zapis z przecinkiem: **
 
 Właśnie tu kryje się najczęstsza pułapka! Zobacz, jak wielka jest różnica między **2,05 zł** a **2,50 zł**.
 
+```scene
+model: matematyka/setka-dziesietna
+title: Złotówka ze 100 groszy
+caption: Tabliczka to 1 zł, pasek to 10 gr, kostka to 1 gr. Przeciągnij palcem po tabliczce, żeby ułożyć inną kwotę.
+height: 460
+params: { pieniadze: true }
+controls:
+  - { id: calosci, label: Złote, type: slider, min: 0, max: 4, value: 0 }
+  - { id: dziesiate, label: Dziesięciogroszówki, type: slider, min: 0, max: 10, value: 10 }
+  - { id: setne, label: Grosze, type: slider, min: 0, max: 9, value: 0 }
+  - { id: porownaj, label: Druga kwota, type: toggle }
+steps:
+  - title: 1 zł = 100 gr
+    text: 'Cała tabliczka to **1 zł**. Mieści 100 kostek po 1 gr – albo 10 pasków po 10 gr.'
+    state: { porownaj: false, calosci: 0, dziesiate: 10, setne: 0, pieniadze: true, zero: false }
+  - title: Pół złotówki
+    text: '5 pasków po 10 gr to **50 gr**. Dwie takie połówki to 1 zł: $1\text{ zł} = 2 \cdot 50\text{ gr}$.'
+    state: { porownaj: false, calosci: 0, dziesiate: 5, setne: 0, pieniadze: true, zero: false }
+  - title: 4,50 zł
+    text: '4 złote (żółte kwadraty) i 50 groszy: 5 dziesiątek groszy i 0 pojedynczych groszy – **4,50 zł**.'
+    state: { porownaj: false, calosci: 4, dziesiate: 5, setne: 0, pieniadze: true, zero: false }
+  - title: 4,05 zł
+    text: '4 złote i tylko 5 groszy: pasków nie ma, więc zaraz po przecinku stoi **0** – **4,05 zł**.'
+    state: { porownaj: false, calosci: 4, dziesiate: 0, setne: 5, pieniadze: true, zero: false }
+  - title: Obok siebie
+    text: 'Z lewej $4{,}05$ zł, z prawej $4{,}50$ zł. Złote są równe, ale 50 gr to dziesięć razy więcej niż 5 gr.'
+    state: { porownaj: true, calosci: 4, dziesiate: 0, setne: 5, calosci2: 4, dziesiate2: 5, setne2: 0, pieniadze: true, zero: false, zero2: false }
+  - title: 0,05 zł i 0,50 zł
+    text: 'Bez złotówek widać to jeszcze lepiej: 5 kostek wobec 5 pasków.'
+    state: { porownaj: true, calosci: 0, dziesiate: 0, setne: 5, calosci2: 0, dziesiate2: 5, setne2: 0, pieniadze: true, zero: false, zero2: false }
+parts:
+  - id: calosc
+    name: Złotówka
+    text: 'Cała tabliczka to **1 zł = 100 gr**.'
+  - id: pasek
+    name: Pasek – 10 gr
+    text: 'Dziesięć kostek, czyli 10 groszy. Liczbę pasków piszemy zaraz po przecinku.'
+  - id: kostka
+    name: Kostka – 1 gr
+    text: 'Jeden grosz, czyli $0{,}01$ zł. Pojedyncze grosze piszemy na drugim miejscu po przecinku.'
+  - id: zapis
+    name: Cena z przecinkiem
+    text: 'Przed przecinkiem złote, po przecinku zawsze dwie cyfry groszy.'
+```
+
 ```steps
 title: 'Pułapka zera: 4,05 zł a 4,50 zł'
 steps:

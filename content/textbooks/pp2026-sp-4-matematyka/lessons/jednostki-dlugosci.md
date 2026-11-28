@@ -28,6 +28,50 @@ text: 'Zanim wymyślono metr, używano stopy (długości ludzkiej stopy), cala (
 
 Gdy mierzysz grubość monety, metr jest stanowczo za duży. Gdy mierzysz drogę z domu do parku w sąsiednim mieście, metr jest o wiele za mały. Zamiast wymyślać zupełnie nowe nazwy, dokładamy do słowa **metr** krótkie cząstki na początku – **przedrostki**. Każdy przedrostek ma stałe znaczenie.
 
+Wszystkie jednostki długości mieszczą się w jednej tablicy – każda kolumna jest 10 razy większa od sąsiadki z prawej.
+
+```scene
+model: matematyka/tablica-jednostek
+title: Tablica jednostek długości
+caption: Kliknij nazwę jednostki nad kolumną, żeby przeczytać tę samą długość w innej jednostce. Strzałki dokładają i zabierają po jednej jednostce.
+height: 450
+params: { uklad: dlugosc, zakres: km-mm }
+controls:
+  - { id: miarka, label: Pasek-linijka, type: toggle, value: true }
+steps:
+  - title: Milimetr
+    text: 'Najmniejsza kolumna to **milimetry**. Tu leży **1 mm**.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 1, w: mm, jednostka: mm, para: "" }
+  - title: Centymetr
+    text: '**1 cm** zajmuje kolumnę cm. Czytany w milimetrach daje zero w kolumnie mm: $1\text{ cm} = 10\text{ mm}$.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 1, w: cm, jednostka: mm, para: "" }
+  - title: Decymetr
+    text: '**1 dm** to 10 cm – o jedną kolumnę dalej w lewo.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 1, w: dm, jednostka: cm, para: "" }
+  - title: Metr
+    text: '**1 m** = 10 dm = 100 cm = 1000 mm. Kliknij „mm” – przecinek przeskoczy, a do niego dojdą zera.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 1, w: m, jednostka: cm, para: "" }
+  - title: Kilometr
+    text: 'Między kolumną m a kolumną km są jeszcze dwie kolumny bez nazwy. Dlatego $1\text{ km} = 1000\text{ m}$.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 1, w: km, jednostka: m, para: "" }
+  - title: Twoja kolej
+    text: 'Ustaw strzałkami **35 cm** i przeczytaj tę długość w milimetrach i w decymetrach.'
+    state: { uklad: dlugosc, zakres: km-mm, wartosc: 0, w: cm, jednostka: cm, para: "" }
+parts:
+  - id: tablica
+    name: Tablica jednostek
+    text: 'Kolumny od kilometrów do milimetrów. Każda jest 10 razy większa od kolumny po prawej.'
+  - id: jednostka
+    name: Wybrana jednostka
+    text: 'W tej jednostce czytamy długość. Kliknij inną nazwę nad kolumną, żeby ją zmienić.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Ta sama długość w wybranej jednostce i w pozostałych.'
+  - id: miarka
+    name: Pasek-linijka
+    text: 'Obraz długości: żółte pole to jedna cała jednostka.'
+```
+
 ```steps
 title: Rodzina metra – od najmniejszej do największej jednostki
 steps:

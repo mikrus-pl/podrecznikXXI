@@ -56,6 +56,46 @@ Możemy to dodać w dwóch wygodnych parach:
 
 Franek podaje banknot **$20\text{ zł}$**. Ile reszty powinna wydać kasjerka? Masz na to dwa świetne sposoby!
 
+```scene
+model: matematyka/szyna-przecinka
+title: Paragon i reszta na szynie przecinka
+caption: Grosze zawsze zajmują dwie kolumny po przecinku. Licz słupek przyciskiem „Następna kolumna”.
+height: 430
+params: { a: 2.49, b: 5.85, dzialanie: "+" }
+controls:
+  - { id: zera, label: Dopisz zera, type: toggle, value: true }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 4, value: 0 }
+steps:
+  - title: Woda i kabanosy
+    text: '$2{,}49 + 5{,}85$: setne $9 + 5 = 14$, dziesiąte $4 + 8 + 1 = 13$, jedności $2 + 5 + 1 = 8$. Razem **8,34 zł**.'
+    state: { a: 2.49, b: 5.85, dzialanie: "+", ustaw: przecinek, zera: true, krok: 3 }
+  - title: Banknot 20 zł
+    text: 'Reszta to $20 - 16{,}14$. Do prawej? Wtedy dwudziestka stanęłaby pod groszami – to błąd!'
+    state: { a: 20, b: 16.14, dzialanie: "−", ustaw: prawo, zera: false, krok: 0 }
+  - title: 20 zł = 20,00 zł
+    text: 'Przecinek pod przecinkiem i dwa zera na grosze: $20 = 20{,}00$.'
+    state: { a: 20, b: 16.14, dzialanie: "−", ustaw: przecinek, zera: true, krok: 0 }
+  - title: Rozmieniamy dziesiątkę
+    text: '$0 - 4$ się nie da, a w jednościach i dziesiątych są zera. Rozmieniamy aż od dziesiątek: 1 dziesiątka, 9 jedności, 9 dziesiątych, 10 setnych.'
+    state: { a: 20, b: 16.14, dzialanie: "−", ustaw: przecinek, zera: true, krok: 1 }
+  - title: Reszta
+    text: 'Kolejne kolumny: $9 - 1 = 8$, $9 - 6 = 3$, $1 - 1 = 0$. Reszta: **3,86 zł** – tyle samo co doliczaniem.'
+    state: { a: 20, b: 16.14, dzialanie: "−", ustaw: przecinek, zera: true, krok: 4 }
+parts:
+  - id: przecinek
+    name: Szyna przecinka
+    text: 'Złote przed przecinkiem, grosze po nim – zawsze w dwóch kolumnach.'
+  - id: zero
+    name: Dopisane zera
+    text: '$20$ zł to $20{,}00$ zł: zero groszy w każdej kolumnie.'
+  - id: przeniesienie
+    name: Rozmienione cyfry
+    text: 'Gdy brakuje groszy, rozmieniamy większy nominał – jak dziesięciozłotówkę na drobne.'
+  - id: wynik
+    name: Wynik
+    text: 'Sprawdź: cena + reszta = zapłacona kwota.'
+```
+
 **Sposób 1 – odejmowanie pisemne:**
 Zapisujemy $20$ jako $20,00$ i odejmujemy $16,14$:
 $$20,00 - 16,14 = \mathbf{3,86\text{ zł}}$$

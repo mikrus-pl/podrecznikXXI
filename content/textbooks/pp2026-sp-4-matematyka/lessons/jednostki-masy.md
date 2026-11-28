@@ -65,6 +65,45 @@ text: 'Słowo „deko” to potoczny skrót od **dekagrama**. W wielu krajach (n
 
 ## Przeliczanie masy – ta sama zasada co w długości
 
+```scene
+model: matematyka/tablica-jednostek
+title: Tablica jednostek masy
+caption: Kliknij nazwę jednostki nad kolumną, żeby przeczytać tę samą masę w innej jednostce. Strzałkami zmieniasz masę.
+height: 450
+params: { uklad: masa, zakres: t-g }
+controls:
+  - { id: miarka, label: Pasek, type: toggle, value: true }
+steps:
+  - title: Dekagram
+    text: '**1 dag** stoi o jedną kolumnę na lewo od gramów: $1\text{ dag} = 10\text{ g}$.'
+    state: { zakres: kg-g, wartosc: 1, w: dag, jednostka: g, para: "" }
+  - title: Kilogram
+    text: 'Od kolumny dag do kolumny kg są dwa skoki: $1\text{ kg} = 100\text{ dag}$. A w gramach – $1000\text{ g}$.'
+    state: { zakres: kg-g, wartosc: 1, w: kg, jednostka: dag, para: "" }
+  - title: Ser na wagę
+    text: '**25 dag** sera czytane w gramach: przecinek idzie o kolumnę w prawo, dochodzi zero – **250 g**.'
+    state: { zakres: kg-g, wartosc: 25, w: dag, jednostka: g, para: "" }
+  - title: 2 kg 35 dag
+    text: 'Dwójka w kolumnie kg, 35 w kolumnach dag. W dekagramach: **235 dag**, w kilogramach: $2{,}35\text{ kg}$.'
+    state: { zakres: kg-g, wartosc: 235, w: dag, jednostka: dag, para: kg-dag }
+  - title: Znowu pilnuj zera
+    text: '$1\text{ kg }5\text{ dag}$: w kolumnie dziesiątek dekagramów stoi zero. To **105 dag**, nie 15 dag.'
+    state: { zakres: kg-g, wartosc: 105, w: dag, jednostka: dag, para: kg-dag }
+  - title: Tony
+    text: '**4 t** czytane w kilogramach: trzy kolumny w prawo, trzy zera – $4000\text{ kg}$.'
+    state: { zakres: t-kg, wartosc: 4, w: t, jednostka: kg, para: "" }
+parts:
+  - id: tablica
+    name: Tablica jednostek masy
+    text: 'Kolumny od ton do gramów. Między t a kg oraz między kg a dag są kolumny bez nazwy.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Stoi tuż za kolumną jednostki, w której czytamy masę.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Ta sama masa zapisana w różnych jednostkach.'
+```
+
 Pamiętasz zasadę banknotu i monet? Tutaj działa identycznie!
 - **Z większej jednostki na mniejszą → mnożymy** (bo drobnych sztuk jest więcej):
   $$3\text{ kg} = 3 \cdot 100\text{ dag} = 300\text{ dag} = 3000\text{ g}$$

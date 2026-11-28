@@ -16,6 +16,53 @@ Nina i Bartek robili notatki przed rodzinnym wyjazdem. Mama poprosiła, żeby zm
 
 Zapis z dwiema jednostkami (np. $1\text{ m }42\text{ cm}$ albo $7\text{ zł }5\text{ gr}$) nazywamy **wyrażeniem dwumianowanym**. Dzięki ułamkom dziesiętnym możemy zapisać taką samą wielkość z użyciem tylko **jednej** jednostki!
 
+```scene
+model: matematyka/tablica-jednostek
+title: Tablica jednostek – dwa zapisy jednej wielkości
+caption: Kliknij nazwę jednostki nad kolumną – przecinek przeskoczy za tę kolumnę. Strzałkami dokładasz i zabierasz po jednej jednostce.
+height: 450
+controls:
+  - { id: miarka, label: Pasek-linijka, type: toggle, value: true }
+steps:
+  - title: 7 zł 5 gr
+    text: '1 zł to 100 gr, więc grosze zajmują **dwie** kolumny. 5 groszy stoi w drugiej, a w pierwszej – zero: **7,05 zł**.'
+    state: { uklad: pieniadze, zakres: zł-gr, wartosc: 705, w: gr, jednostka: zł, para: zł-gr }
+  - title: 1 m 42 cm
+    text: '1 m to 100 cm. Cyfry centymetrów zajmują dwie kolumny za metrami: $1\text{ m }42\text{ cm} = 1{,}42\text{ m}$.'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 142, w: cm, jednostka: m, para: m-cm }
+  - title: 1 m 5 cm – pułapka
+    text: 'Pięć centymetrów stoi w kolumnie **cm**, a w kolumnie dm zostaje zero. Dlatego $1\text{ m }5\text{ cm} = 1{,}05\text{ m}$, a nie $1{,}5\text{ m}$.'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 105, w: cm, jednostka: m, para: m-cm }
+  - title: A to jest 1,5 m
+    text: '$1{,}5\text{ m} = 1{,}50\text{ m}$ – piątka stoi w kolumnie dm. To 1 m i **50 cm**, półtora metra. Porównaj paski-linijki.'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 150, w: cm, jednostka: m, para: m-cm }
+  - title: Centymetry i milimetry
+    text: '1 cm to 10 mm – milimetry zajmują jedną kolumnę: $7\text{ cm }3\text{ mm} = 7{,}3\text{ cm}$.'
+    state: { uklad: dlugosc, zakres: cm-mm, wartosc: 73, w: mm, jednostka: cm, para: cm-mm }
+  - title: Kilogramy i dekagramy
+    text: '1 kg to 100 dag – znowu dwie kolumny: $1\text{ kg }25\text{ dag} = 1{,}25\text{ kg}$.'
+    state: { uklad: masa, zakres: kg-dag, wartosc: 125, w: dag, jednostka: kg, para: kg-dag }
+  - title: Twoja kolej
+    text: 'Ustaw strzałkami **2 m 6 cm** i kliknij „m” nad kolumną. Czy wyszło $2{,}06\text{ m}$?'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 0, w: cm, jednostka: cm, para: m-cm }
+parts:
+  - id: tablica
+    name: Tablica rzędów
+    text: 'Każda kolumna jest 10 razy większa od kolumny po prawej. Nad niektórymi stoją nazwy jednostek.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Stoi zawsze tuż za kolumną jednostki, w której czytamy wynik.'
+  - id: jednostka
+    name: Wybrana jednostka
+    text: 'Ta kolumna to całości. Kolumna na prawo od niej to dziesiąte, następna – setne.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Ta sama wielkość zapisana na kilka sposobów: w dwóch jednostkach i w jednej z przecinkiem.'
+  - id: miarka
+    name: Pasek-linijka
+    text: 'Żółte pola to całe jednostki, ostatnie pole jest podzielone na 10 części.'
+```
+
 ```steps
 title: Dlaczego pieniądze i metry tak bardzo lubią przecinek?
 steps:
