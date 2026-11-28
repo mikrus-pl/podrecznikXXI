@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podręcznik XXI — Czytelnia (koncepcja 1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Koncepcja 01 „Czytelnia” — nowoczesne czasopismo do czytania
+   papier · atrament · jedna butelkowa zieleń · Fraunces / Literata / Figtree
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --paper:#FAF8F3; --surface:#FFFFFF; --ink:#1B1C1A; --muted:#6A6C64; --line:#DAD7CC; --line-2:#BDBAAE;
+  --accent:#17614A; --accent-deep:#0F4A38; --accent-soft:#E4EFE9; --bad:#A6442E; --bad-soft:#F6E9E4;
+  --f-display:"Fraunces","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-text:"Literata","Iowan Old Style","Charter",Georgia,"Times New Roman",serif;
+  --f-ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --page:1180px; --gut:clamp(20px,4vw,40px); --bar-h:52px; --read:40rem;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--f-ui);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+img,svg{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--accent-soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+[tabindex="-1"]:focus{outline:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+
+/* pasek makiety — wspólny dla wszystkich koncepcji */
+.mk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 12px;background:#111;color:#eee;border-bottom:1px solid #333;font:500 12px/1 system-ui,sans-serif;position:relative;z-index:1000}
+.mk-bar a{color:#eee;text-decoration:none;padding:8px 6px}
+.mk-bar a:hover{text-decoration:underline}
+.mk-bar .mk-nav{display:flex;gap:2px}
+.mk-bar .mk-nav a{padding:6px 10px;font-size:16px}
+.mk-bar a,.mk-bar span{white-space:nowrap}
+@media (max-width:380px){.mk-bar{gap:4px;padding:0 4px;font-size:11px}.mk-bar .mk-nav a{padding:6px 8px}}
+
+/* ───── elementy wspólne ───── */
+.wrap{width:100%;max-width:calc(var(--page) + 2 * var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.label{font:600 .75rem/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label--accent{color:var(--accent)}
+.u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .32s var(--ease);padding-bottom:2px}
+.u:hover,.u:focus-visible{background-size:100% 1px}
+.skip{position:absolute;left:12px;top:-60px;z-index:1100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:4px;font:600 .875rem var(--f-ui);text-decoration:none}
+.skip:focus{top:40px}
+.btn{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:12px 22px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#fff;font:600 .9375rem/1.2 var(--f-ui);text-decoration:none;cursor:pointer;transition:background-color .2s,border-color .2s,transform .12s}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep)}
+.btn:active{transform:translateY(1px)}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep)}
+.btn--sm{min-height:44px;padding:9px 16px;font-size:.875rem}
+.btn:disabled{opacity:.4;cursor:default}
+.textlink{display:inline-flex;align-items:center;min-height:44px;font:600 .9375rem var(--f-ui);color:var(--accent);text-decoration:none}
+.textlink span{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px}
+.textlink .arr{margin-left:.45em;transition:transform .25s var(--ease)}
+.textlink:hover .arr{transform:translateX(4px)}
+
+/* ułamek piętrowy */
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:var(--f-display);font-variant-numeric:lining-nums tabular-nums;line-height:1;vertical-align:middle;font-style:normal}
+.frac-bar{display:block;align-self:stretch;min-width:.9em;height:max(1px,.055em);margin:.13em 0 .1em;background:currentColor}
+.frac--in{font-size:.76em;margin:0 .12em}
+.frac--lg{font-size:2.75rem}
+.frac--xl{font-size:clamp(3.5rem,9vw,5rem);font-weight:380}
+
+/* ───── winieta ───── */
+.mast-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-block:22px 18px;border-bottom:1px solid var(--line)}
+.wordmark{font:400 clamp(1.9rem,3.2vw,2.6rem)/1 var(--f-display);letter-spacing:-.015em;text-decoration:none;white-space:nowrap}
+.wordmark em,.bar-mark em{font-style:italic;color:var(--accent)}
+.mast-search{justify-self:end;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;border:0;background:none;cursor:pointer;font:600 .75rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.mast-search svg,.bar-search svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.mast-search:hover{color:var(--accent)}
+
+.bar{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;height:var(--bar-h)}
+.bar-mark{font:400 1.25rem/1 var(--f-display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;overflow:hidden;max-width:0;opacity:0;visibility:hidden;transition:max-width .42s var(--ease),opacity .25s,visibility 0s .42s}
+.bar-sp{flex:1 1 0;min-width:0;transition:flex-grow .42s var(--ease)}
+.bar-nav{display:flex;align-items:stretch;gap:clamp(16px,2.4vw,32px);height:100%}
+.nav-l{position:relative;display:inline-flex;align-items:center;height:100%;padding:0;border:0;background:none;cursor:pointer;white-space:nowrap;text-decoration:none;font:600 .78rem/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.nav-l::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s var(--ease)}
+.nav-l:hover{color:var(--accent)}
+.nav-l:hover::after,.nav-l[aria-current="page"]::after{transform:scaleX(1)}
+.nav-l[aria-current="page"]{color:var(--accent)}
+.bar-search{display:grid;place-items:center;width:0;height:44px;padding:0;border:0;background:none;cursor:pointer;overflow:hidden;opacity:0;visibility:hidden;transition:width .42s var(--ease),opacity .25s,visibility 0s .42s}
+.bar-search:hover{color:var(--accent)}
+.bar.is-stuck .bar-mark{max-width:12rem;opacity:1;visibility:visible;transition-delay:0s}
+.bar.is-stuck .bar-sp--r{flex-grow:.0001}
+.bar.is-stuck .bar-search{width:44px;margin-left:12px;opacity:1;visibility:visible;transition-delay:0s}
+.bar-menu{display:none;min-height:44px;padding:0 2px;border:0;background:none;cursor:pointer;font:600 .78rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.bar-menu i{display:inline-block;width:14px;height:8px;margin-left:8px;border-block:1.5px solid currentColor;transition:height .2s,transform .2s}
+.bar-menu[aria-expanded="true"] i{height:0;border-bottom:0}
+.menu-panel{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;background:var(--paper);transition:grid-template-rows .28s var(--ease)}
+.menu-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .28s}
+.menu-panel.is-open{grid-template-rows:1fr;border-bottom:1px solid var(--ink)}
+.menu-panel.is-open .menu-in{visibility:visible;transition-delay:0s}
+.menu-list{padding-block:4px 12px}
+.menu-list > *{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;padding:0;border:0;border-top:1px solid var(--line);background:none;text-align:left;text-decoration:none;cursor:pointer;font:400 1.375rem/1.2 var(--f-display)}
+.menu-list > *:first-child{border-top:0}
+.menu-list [aria-current="page"]{color:var(--accent);font-style:italic}
+.read-line{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--read-p,0));opacity:0;pointer-events:none}
+body[data-view="lekcja"] .read-line{opacity:1}
+
+.crumbs{border-bottom:1px solid var(--line)}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;padding-block:10px;font:500 .8125rem/1.4 var(--f-ui);color:var(--muted)}
+.crumbs li{display:inline-flex;align-items:center}
+.crumbs li + li::before{content:"›";margin:0 .6em;color:var(--line-2)}
+.crumbs a{text-decoration:none;display:inline-block;padding-block:6px}
+.crumbs a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.crumbs [aria-current]{color:var(--ink)}
+
+/* ───── start ───── */
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;row-gap:40px;align-items:end;padding-block:clamp(40px,7vw,104px) clamp(48px,7vw,96px)}
+.hero-text{grid-column:1/span 7}
+.hero-fig{grid-column:8/span 5;justify-self:end;width:100%;max-width:380px}
+.hero h1{font:400 clamp(2.5rem,6vw,4.75rem)/1.03 var(--f-display);letter-spacing:-.022em;margin:.4em 0 .42em;text-wrap:balance}
+.hero h1 em,.sec-h em,.l-head h1 em{font-style:italic;color:var(--accent)}
+.lead{font:400 clamp(1.125rem,1.5vw,1.3125rem)/1.55 var(--f-text);color:#3A3C37;max-width:34em;text-wrap:pretty}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:32px}
+.hero-meta{margin-top:20px;font-size:.875rem;color:var(--muted)}
+
+.plate-in{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:20px 20px 10px}
+.plate figcaption,.model figcaption{margin-top:12px;font:italic 400 .9375rem/1.45 var(--f-text);color:var(--muted)}
+.ryc{font:600 .6875rem var(--f-ui);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:.5em}
+.pie-svg{width:100%;height:auto;max-width:300px;margin-inline:auto;overflow:visible}
+.pie-plate{fill:none;stroke:var(--line);stroke-width:1}
+.pie{transform-origin:120px 120px}
+.pie.is-cut{animation:cut .34s var(--ease)}
+@keyframes cut{from{transform:rotate(-16deg);opacity:.3}to{transform:rotate(0);opacity:1}}
+.sl-in{transition:transform .32s var(--ease)}
+.sl-shape{fill:var(--surface);stroke:var(--ink);stroke-width:1.2;stroke-linejoin:round;transition:fill .32s var(--ease)}
+.sl-crust{fill:none;stroke:var(--ink);stroke-width:.7;stroke-linecap:round;opacity:.4;transition:stroke .32s var(--ease),opacity .32s}
+.sl.is-on .sl-in{transform:translateY(-7px)}
+.sl.is-on .sl-shape{fill:var(--accent)}
+.sl.is-on .sl-crust{stroke:#fff;opacity:.6}
+.pie.is-all .sl.is-on .sl-in{transform:none}
+.plate-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.plate-read{flex:1 1 0;display:flex;align-items:center;gap:14px;min-width:0}
+.plate-words{min-width:0;font:italic 400 1.125rem/1.2 var(--f-display);color:var(--muted)}
+.plate-marks{flex:none;display:flex}
+.plate-marks button{display:grid;place-items:center;width:32px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.plate-marks i{display:block;width:9px;height:9px;border:1px solid var(--ink);border-radius:50%;transition:background-color .25s,border-color .25s,transform .25s var(--ease)}
+.plate-marks button:hover i{border-color:var(--accent);transform:scale(1.25)}
+.plate-marks button[aria-pressed="true"] i{background:var(--accent);border-color:var(--accent)}
+
+.sec{padding-block:clamp(48px,7vw,96px);border-top:1px solid var(--line);scroll-margin-top:var(--bar-h)}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.sec-h{font:400 clamp(1.75rem,3.6vw,2.75rem)/1.1 var(--f-display);letter-spacing:-.018em;margin-top:.45em;text-wrap:balance}
+.sec-aside{font:400 1.0625rem/1.55 var(--f-text);color:var(--muted);max-width:28em}
+
+.shelf-group{display:flex;align-items:center;gap:16px;margin:32px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.shelf-group:first-of-type{margin-top:0}
+.book{display:flex;align-items:baseline;gap:0 clamp(12px,2vw,24px);min-height:76px;padding:16px 12px 16px 8px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;text-decoration:none;cursor:pointer;transition:background-color .25s}
+.book-no{flex:0 0 4.6rem;font:300 2.25rem/1 var(--f-display);font-variant-numeric:lining-nums;letter-spacing:-.01em;color:var(--accent)}
+.book-main{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.book-title{font:400 clamp(1.375rem,2.4vw,1.75rem)/1.1 var(--f-display);letter-spacing:-.012em}
+.book-meta{font:500 .8125rem/1.3 var(--f-ui);color:var(--muted)}
+.leader{flex:1 1 1.5rem;min-width:1.5rem;border-bottom:1px dotted #A5A398;transform:translateY(-.28em)}
+.book-count{flex:none;font:500 .9375rem var(--f-ui);font-variant-numeric:tabular-nums;white-space:nowrap}
+.book-arr{flex:none;font-size:1.125rem;color:var(--accent);transition:transform .28s var(--ease)}
+.book:hover,.book:focus-visible{background:var(--accent-soft)}
+.book:hover .book-arr,.book:focus-visible .book-arr{transform:translateX(6px)}
+.book--none{cursor:default;color:var(--muted)}
+.book--none .book-no{color:var(--line-2)}
+.book--none .book-title{font-style:italic;font-size:1.125rem;color:var(--muted)}
+.book--none:hover{background:none}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.how li{padding:4px clamp(20px,3vw,40px) 4px;border-left:1px solid var(--line)}
+.how li:first-child{padding-left:0;border-left:0}
+.how-no{font:300 clamp(3.5rem,7vw,5.5rem)/.9 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent)}
+.how h3{font:400 1.625rem/1.15 var(--f-display);margin:20px 0 10px}
+.how p{font:400 1.0625rem/1.6 var(--f-text);color:#3A3C37}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--ink);margin-bottom:clamp(48px,7vw,96px)}
+.stats li{display:flex;align-items:baseline;gap:14px;padding:22px clamp(16px,3vw,40px);border-left:1px solid var(--line)}
+.stats li:first-child{padding-left:0;border-left:0}
+.stats b{font:300 clamp(2.25rem,5vw,3.5rem)/1 var(--f-display);font-variant-numeric:lining-nums;letter-spacing:-.02em}
+
+/* ───── spis treści ───── */
+.toc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,5.5vw,80px);align-items:start;padding-block:clamp(32px,5vw,64px) clamp(56px,8vw,112px)}
+.cover-col{position:sticky;top:calc(var(--bar-h) + 28px)}
+.cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:3/4;padding:24px;border-radius:4px;background:var(--accent);color:#fff;overflow:hidden}
+.cover .label{color:rgba(255,255,255,.78)}
+.cover-title{font:400 clamp(2.25rem,3.4vw,2.75rem)/1 var(--f-display);letter-spacing:-.02em;margin-top:14px}
+.cover-sub{font:italic 400 1.25rem/1.2 var(--f-display);margin-top:8px;color:rgba(255,255,255,.88)}
+.cover-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font:500 .8125rem var(--f-ui);color:rgba(255,255,255,.82)}
+.cover-pie{position:absolute;right:-34px;bottom:44px;width:190px;height:190px;overflow:visible;pointer-events:none}
+.cover-pie .pie-plate{stroke:rgba(255,255,255,.28)}
+.cover-pie .sl-shape{fill:none;stroke:rgba(255,255,255,.7);stroke-width:1}
+.cover-pie .sl.is-on .sl-shape{fill:rgba(255,255,255,.14)}
+.cover-pie .sl-crust{stroke:rgba(255,255,255,.7);opacity:.5}
+.prog{margin-top:24px}
+.prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:500 .875rem var(--f-ui)}
+.prog-row b{font:400 1.375rem/1 var(--f-display);font-variant-numeric:lining-nums}
+.prog-bar{height:3px;margin-top:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:var(--v,0%);background:var(--accent)}
+.cover-col .btn{width:100%;margin-top:20px;justify-content:space-between;text-align:left}
+.btn small{display:block;font:500 .6875rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:3px}
+.cover-note{margin-top:14px;font-size:.8125rem;color:var(--muted)}
+
+.toc-head h1{font:400 clamp(2.25rem,5vw,3.75rem)/1.02 var(--f-display);letter-spacing:-.022em;margin:.3em 0 .35em}
+.toc-head .lead{font-size:1.0625rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:500 .8125rem var(--f-ui);color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.st{flex:none;display:inline-grid;place-items:center;width:14px;height:14px;border:1px solid var(--line-2);border-radius:50%}
+.st svg{width:8px;height:8px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:none}
+.st--done{background:var(--accent);border-color:var(--accent)}
+.st--done svg{display:block}
+.st--now{border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface);background:var(--accent)}
+
+.chapters{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--ink)}
+.ch{border-bottom:1px solid var(--line)}
+.ch-h{font:inherit}
+.ch-btn{display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto 20px;column-gap:16px;align-items:start;width:100%;padding:20px 8px 20px 0;border:0;background:none;text-align:left;cursor:pointer;transition:background-color .25s}
+.ch-btn:hover{background:var(--accent-soft)}
+.ch-no{font:300 1.75rem/1.1 var(--f-display);font-variant-numeric:lining-nums;color:var(--line-2);padding-left:8px;transition:color .25s}
+.ch.is-done .ch-no,.ch.is-now .ch-no,.ch-btn:hover .ch-no{color:var(--accent)}
+.ch-main{min-width:0}
+.ch-title{display:block;font:400 clamp(1.25rem,2.2vw,1.5rem)/1.2 var(--f-display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.ch-sum{display:block;margin-top:6px;font:italic 400 .9688rem/1.5 var(--f-text);color:var(--muted);max-width:38em}
+.ch-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:5px;white-space:nowrap;font:500 .875rem var(--f-ui);font-variant-numeric:tabular-nums}
+.ch-state{display:inline-flex;align-items:center;gap:7px;font:600 .6875rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.ch-chev{width:20px;height:20px;margin-top:5px;fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .36s var(--ease)}
+.ch.is-open .ch-chev{transform:rotate(180deg)}
+.ch-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s var(--ease)}
+.ch-panel-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .36s}
+.ch.is-open .ch-panel{grid-template-rows:1fr}
+.ch.is-open .ch-panel-in{visibility:visible;transition-delay:0s}
+.lessons{padding:0 0 20px calc(3.5rem + 16px)}
+.ls{display:flex;align-items:baseline;align-items:last baseline;gap:0 10px;width:100%;min-height:46px;padding:9px 8px 9px 6px;border:0;border-top:1px solid var(--line);background:none;text-align:left;text-decoration:none;cursor:pointer;font:400 1.0313rem/1.4 var(--f-text);transition:background-color .2s}
+.ls:hover,.ls:focus-visible{background:var(--accent-soft)}
+.ls .st{align-self:center;margin-right:2px}
+.ls-no{flex:0 0 2.3rem;font:500 .8125rem var(--f-ui);font-variant-numeric:tabular-nums;color:var(--muted)}
+.ls-t{flex:0 1 auto;min-width:0}
+.ls.is-now .ls-t{font-weight:600}
+.tag{margin-left:.7em;font:600 .6563rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.ls-min{flex:none;font:500 .8125rem var(--f-ui);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ch-empty{padding:0 8px 22px calc(3.5rem + 16px);font:italic 400 .9688rem var(--f-text);color:var(--muted)}
+
+/* ───── lekcja ───── */
+.lesson{padding-block:0 clamp(56px,8vw,112px)}
+.agenda{position:sticky;top:var(--bar-h);z-index:40;margin-inline:calc(var(--gut) * -1);background:var(--paper);border-bottom:1px solid var(--line)}
+.agenda-back,.agenda > .label{display:none}
+.agenda-track{position:relative;overflow-x:auto;scrollbar-width:none;padding-inline:var(--gut)}
+.agenda-track::-webkit-scrollbar{display:none}
+.agenda-list{display:flex;gap:24px;width:max-content}
+.agenda-list a{display:inline-flex;align-items:center;gap:8px;min-height:46px;text-decoration:none;white-space:nowrap;font:500 .875rem var(--f-ui);color:var(--muted);transition:color .25s}
+.agenda-list a:hover{color:var(--ink)}
+.agenda-list a[aria-current="true"]{color:var(--accent);font-weight:600}
+.ag-no{font:400 1rem/1 var(--f-display);font-variant-numeric:lining-nums}
+.agenda-marker{position:absolute;left:0;bottom:0;height:2px;width:var(--m-w,0);background:var(--accent);transform:translateX(var(--m-x,0));transition:transform .32s var(--ease),width .32s var(--ease),height .32s var(--ease)}
+
+.article{min-width:0;padding-top:clamp(28px,5vw,56px)}
+.l-head{max-width:var(--read)}
+.l-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;font:600 .875rem var(--f-ui);color:var(--accent);text-decoration:none}
+.l-back:hover{text-decoration:underline;text-underline-offset:3px}
+.l-head h1{font:400 clamp(2.375rem,6vw,4rem)/1.03 var(--f-display);letter-spacing:-.022em;margin:.3em 0 .35em;text-wrap:balance}
+.goals{margin-top:28px;padding:18px 0 6px;border-block:1px solid var(--line)}
+.goals ul{margin-top:10px}
+.goals li{position:relative;padding:0 0 12px 1.6em;font:400 1.0625rem/1.5 var(--f-text)}
+.goals li::before{content:"";position:absolute;left:0;top:.72em;width:.9em;height:1px;background:var(--accent)}
+.teacher{margin-top:12px;font-size:.8125rem;color:var(--muted)}
+.teacher summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font:600 .75rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.teacher code{font:500 .8125rem ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:var(--accent-soft);padding:2px 6px;border-radius:3px}
+
+.part{padding-top:clamp(40px,6vw,72px);scroll-margin-top:calc(var(--bar-h) + 56px)}
+.part > h2{display:flex;align-items:baseline;gap:.5em;max-width:var(--read);font:400 clamp(1.75rem,3.6vw,2.375rem)/1.12 var(--f-display);letter-spacing:-.018em;margin-bottom:.7em}
+.h-no{font:300 1.25em/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent)}
+.prose{max-width:var(--read);font:400 1.125rem/1.65 var(--f-text);text-wrap:pretty}
+.prose + .prose,.prose + .tbl-wrap,.tbl-wrap + .prose{margin-top:1.1em}
+.prose strong{font-weight:650}
+.dropcap::first-letter{float:left;font:400 3.7em/.82 var(--f-display);padding:.07em .1em 0 0;color:var(--accent)}
+
+.sn{max-width:var(--read);margin:22px 0;padding:12px 0 14px;border-block:1px solid var(--line);font:400 .9688rem/1.5 var(--f-text);color:#3A3C37}
+.sn .label{display:block;margin-bottom:5px;color:var(--accent)}
+.sn b{font-weight:650;color:var(--ink)}
+
+.reveal{max-width:var(--read);margin-top:26px;border-top:1px solid var(--ink);counter-reset:rv}
+.reveal li{counter-increment:rv;position:relative;padding:14px 0 14px 2.6rem;border-bottom:1px solid var(--line);font:400 1.125rem/1.6 var(--f-text)}
+.reveal li::before{content:counter(rv);position:absolute;left:0;top:14px;font:300 1.625rem/1.12 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent)}
+.is-new{animation:newIn .28s var(--ease)}
+@keyframes newIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.reveal-ctl{display:flex;align-items:center;gap:18px;max-width:var(--read);margin-top:18px}
+.reveal-ctl .label{font-variant-numeric:tabular-nums}
+.wniosek{max-width:var(--read);margin-top:22px;padding:18px 22px;border-radius:6px;background:var(--accent-soft);font:400 1.0938rem/1.6 var(--f-text)}
+.wniosek .label{display:block;margin-bottom:6px;color:var(--accent)}
+
+.model{max-width:var(--read);margin:28px 0 0}
+.model-in{border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:8px 24px;align-items:center;padding:24px 24px 12px}
+.model-read{min-width:0;text-align:center}
+.model-fracrow{display:flex;justify-content:center;align-items:center;gap:.6rem;margin-top:10px}
+.model-eq{font:300 clamp(2rem,5vw,2.75rem)/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent);white-space:nowrap}
+.model-words{margin-top:10px;font:italic 400 1.375rem/1.25 var(--f-display);min-height:1.25em}
+.model-rest{margin-top:6px;font:500 .9375rem/1.6 var(--f-ui);color:var(--muted);min-height:2.7em}
+.model-rest .frac{font-size:1.05em}
+.model-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px;padding:12px 24px 8px;border-top:1px solid var(--line)}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center}
+.rng label{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding-top:8px;font:600 .75rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.rng label small{font:400 .8125rem var(--f-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+.rng output{min-width:1.4em;text-align:right;font:400 1.625rem/1 var(--f-display);font-variant-numeric:lining-nums tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent)) 0 0/var(--p,50%) 100% no-repeat,var(--line-2)}
+input[type=range]::-moz-range-track{height:2px;border-radius:2px;background:var(--line-2)}
+input[type=range]::-moz-range-progress{height:2px;border-radius:2px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;border:1.5px solid var(--ink);border-radius:50%;background:var(--surface);transition:transform .15s,border-color .15s,background-color .15s}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border:1.5px solid var(--ink);border-radius:50%;background:var(--surface)}
+input[type=range]:hover::-webkit-slider-thumb{border-color:var(--accent)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15);border-color:var(--accent);background:var(--accent-soft)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--accent);outline-offset:3px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--accent);outline-offset:3px}
+.guide{padding:14px 24px 20px;border-top:1px solid var(--line);background:#FDFCF9;border-radius:0 0 6px 6px}
+.guide-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.guide-steps{display:flex;margin-left:-8px}
+.g-step{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.g-step i{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line-2);border-radius:50%;font:400 1rem/1 var(--f-display);font-style:normal;font-variant-numeric:lining-nums;transition:background-color .25s,border-color .25s,color .25s}
+.g-step:hover i{border-color:var(--accent);color:var(--accent)}
+.g-step[aria-current="step"] i{background:var(--accent);border-color:var(--accent);color:#fff}
+.guide-body{margin-top:8px;min-height:5.2em}
+.guide-title{font:400 1.25rem/1.25 var(--f-display)}
+.guide-text{margin-top:4px;font:400 1.0313rem/1.55 var(--f-text);color:#3A3C37}
+.guide-nav{display:flex;gap:10px;margin-top:14px}
+
+.callout{max-width:var(--read);margin:32px 0 0;padding:2px 0 4px 22px;border-left:2px solid var(--accent)}
+.callout .label{color:var(--accent)}
+.callout h3{font:400 1.375rem/1.2 var(--f-display);margin:6px 0 8px}
+.callout p{font:400 1.0938rem/1.6 var(--f-text)}
+.callout--soft{padding:20px 24px 22px;border-left:0;border-radius:6px;background:var(--accent-soft)}
+
+.tbl-wrap{max-width:var(--read);overflow-x:auto;margin-top:20px}
+.tbl{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font:400 1.0313rem/1.5 var(--f-text)}
+.tbl th{padding:10px 16px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:bottom;font:600 .6875rem/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tbl td{padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:nth-child(2){font:400 1.375rem/1.1 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent);white-space:nowrap}
+.tbl small{display:block;font:400 .875rem/1.4 var(--f-ui);color:var(--muted)}
+.read-grid{max-width:var(--read);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--ink)}
+.read-grid li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 8px 18px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);text-align:center}
+.read-grid li:nth-child(3n+1){border-left:0}
+.read-grid .frac{font-size:2.25rem;color:var(--accent)}
+.read-grid span.w{font:italic 400 1rem/1.3 var(--f-text)}
+.read-grid small{display:block;font:500 .75rem var(--f-ui);font-style:normal;color:var(--muted)}
+
+.quiz{max-width:var(--read)}
+.q{margin-top:28px}
+.q-text{display:grid;grid-template-columns:2.2rem minmax(0,1fr);align-items:baseline;font:400 1.1875rem/1.45 var(--f-text);padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.q-no{font:300 1.75rem/1 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent)}
+.opt{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:64px;padding:8px 8px 8px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .2s,opacity .25s}
+.opt:hover:not(:disabled){background:var(--accent-soft)}
+.opt:disabled{cursor:default}
+.opt-key{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--ink);border-radius:50%;font:600 .75rem var(--f-ui);transition:background-color .25s,border-color .25s,color .25s}
+.opt-val .frac{font-size:1.75rem;margin:0}
+.opt-mark{color:var(--accent)}
+.opt.is-ok .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.is-ok .opt-val{color:var(--accent)}
+.opt.is-bad .opt-key{border-color:var(--bad);color:var(--bad)}
+.opt.is-bad .opt-val,.opt.is-bad .opt-mark{color:var(--bad)}
+.q.is-solved .opt:not(.is-ok){opacity:.5}
+.q-fb{margin-top:12px;min-height:1.6em;font:400 1.0313rem/1.55 var(--f-text)}
+.q-fb.is-ok,.q-fb.is-bad{padding:12px 16px;border-radius:5px}
+.q-fb.is-ok{background:var(--accent-soft)}
+.q-fb.is-bad{background:var(--bad-soft)}
+.q-fb.is-ok strong{color:var(--accent)}
+.q-fb.is-bad strong{color:var(--bad)}
+.quiz-score{margin-top:20px}
+
+.sum{max-width:var(--read);border-top:1px solid var(--ink);counter-reset:sm}
+.sum li{counter-increment:sm;position:relative;padding:14px 0 14px 2.6rem;border-bottom:1px solid var(--line);font:400 1.125rem/1.55 var(--f-text)}
+.sum li::before{content:counter(sm);position:absolute;left:0;top:14px;font:300 1.625rem/1.08 var(--f-display);font-variant-numeric:lining-nums;color:var(--accent)}
+.next{display:block;width:100%;max-width:var(--read);margin-top:clamp(40px,6vw,64px);padding:22px 0 26px;border:0;border-block:1px solid var(--ink);background:none;text-align:left;cursor:pointer}
+.next-t{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-top:8px;font:400 clamp(1.625rem,4vw,2.375rem)/1.1 var(--f-display);letter-spacing:-.018em}
+.next-t span:first-child{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.next:hover .next-t span:first-child,.next:focus-visible .next-t span:first-child{background-size:100% 1px}
+.next .arr{color:var(--accent);transition:transform .3s var(--ease)}
+.next:hover .arr{transform:translateX(8px)}
+.l-up{margin-top:14px}
+
+/* ───── stopka, notka ───── */
+.colophon{border-top:1px solid var(--ink);padding-block:36px 44px;font-size:.875rem;color:var(--muted)}
+.colophon-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:24px 48px}
+.colophon .wordmark{font-size:1.5rem;color:var(--ink)}
+.colophon p{margin-top:10px;max-width:30em;line-height:1.6}
+.colophon ul{display:grid;gap:2px;margin-top:6px}
+.colophon li > *{display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);font:500 .875rem var(--f-ui)}
+.note{position:fixed;left:50%;bottom:24px;z-index:200;width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:5px;background:var(--ink);color:var(--paper);font:500 .875rem/1.4 var(--f-ui);opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .22s,transform .22s var(--ease)}
+.note.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* przejście między widokami: krótkie przenikanie */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.16s;animation-timing-function:ease}
+
+/* ───── szerokie ekrany: agenda po lewej, przypisy na marginesie ───── */
+@media (min-width:1000px){
+  .lesson{display:grid;grid-template-columns:196px minmax(0,1fr);column-gap:48px;align-items:start}
+  .agenda{top:calc(var(--bar-h) + 32px);z-index:1;margin:0;margin-top:clamp(28px,5vw,56px);background:none;border:0}
+  .agenda-back{display:inline-flex;align-items:center;min-height:44px;font:600 .875rem var(--f-ui);color:var(--accent);text-decoration:none}
+  .agenda-back:hover{text-decoration:underline;text-underline-offset:3px}
+  .agenda > .label{display:block;margin:20px 0 12px}
+  .agenda-track{overflow:visible;padding:0;border-left:1px solid var(--line)}
+  .agenda-list{display:block;width:auto}
+  .agenda-list a{display:grid;grid-template-columns:1.25rem minmax(0,1fr);align-items:baseline;gap:6px;min-height:44px;padding:9px 0 9px 16px;white-space:normal;line-height:1.35}
+  .agenda-marker{left:-1px;top:0;bottom:auto;width:2px;height:var(--m-h,0);transform:translateY(var(--m-y,0))}
+  .l-back{display:none}
+  .part{scroll-margin-top:calc(var(--bar-h) + 20px)}
+}
+@media (min-width:1200px){
+  .article{max-width:calc(var(--read) + 264px);padding-right:264px}
+  .sn{float:right;clear:right;width:224px;margin:.35rem -264px 20px 0;padding:10px 0 0;border-bottom:0;border-top:1px solid var(--accent);font-size:.9063rem}
+}
+@media (min-width:760px){
+  .prose,.reveal li,.sum li{font-size:1.1875rem}
+}
+
+/* ───── węższe ekrany ───── */
+@media (max-width:899.98px){
+  .hero{align-items:start;grid-template-columns:minmax(0,1fr);column-gap:0}
+  .hero-text,.hero-fig{grid-column:1/-1}
+  .hero-fig{justify-self:start;max-width:360px}
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .toc{grid-template-columns:minmax(0,1fr)}
+  .cover-col{position:static}
+  .cover{aspect-ratio:auto;min-height:190px}
+  .cover-pie{bottom:-40px;right:-24px;width:170px;height:170px}
+  .how{grid-template-columns:minmax(0,1fr)}
+  .how li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);column-gap:8px;padding:24px 0;border-left:0;border-top:1px solid var(--line)}
+  .how li:first-child{border-top:0;padding-top:0}
+  .how-no{grid-row:1/span 2;font-size:3.5rem}
+  .how h3{margin:4px 0 8px}
+  .colophon-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:719.98px){
+  .mast{display:none}
+  .bar-nav,.bar-search,.bar-sp--r{display:none}
+  .bar-mark{max-width:none;opacity:1;visibility:visible;font-size:1.375rem}
+  .bar-menu{display:inline-flex;align-items:center}
+  .crumbs--long li:nth-child(-n+3){display:none}
+  .crumbs--long li:nth-child(4)::before{content:"… ›";margin-left:0}
+  .ch-btn{grid-template-columns:2.6rem minmax(0,1fr) 20px;column-gap:10px}
+  .ch-no{font-size:1.375rem;padding-left:2px}
+  .ch-meta{grid-column:2;grid-row:2;flex-direction:row;align-items:center;gap:14px;padding-top:8px}
+  .ch-chev{grid-column:3;grid-row:1}
+  .lessons{padding-left:0}
+  .ch-empty{padding-left:calc(2.6rem + 10px)}
+  .model-grid,.model-ctl{grid-template-columns:minmax(0,1fr)}
+  .model-grid{padding:18px 16px 8px}
+  .model-ctl{padding-inline:16px}
+  .guide{padding-inline:16px}
+  .model-fracrow{min-height:0}
+  .model .pie-svg{max-width:250px}
+}
+@media (max-width:519.98px){
+  .book{flex-wrap:wrap;padding-inline:4px}
+  .book-no{flex-basis:3.4rem;font-size:1.75rem}
+  .book-main{flex:1 1 0}
+  .book .leader{display:none}
+  .book-arr{display:none}
+  .book-count{flex-basis:100%;padding-left:calc(3.4rem + 12px);margin-top:4px;font-size:.8125rem;color:var(--accent)}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stats li{padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+  .stats li:first-child{border-top:0}
+  .stats b{flex:0 0 5.2rem}
+  .ls .leader{display:none}
+  .ls-t{flex:1 1 0}
+  .tag{display:block;margin:2px 0 0}
+  .read-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .read-grid li:nth-child(3n+1){border-left:1px solid var(--line)}
+  .read-grid li:nth-child(2n+1){border-left:0}
+  .tbl td,.tbl th{padding-right:10px}
+  .opt{gap:12px}
+  .reveal-ctl{flex-wrap:wrap}
+  .guide-nav .btn{justify-content:center;text-align:center}
+  .guide-nav .btn:last-child{flex:1 1 0}
+  .g-step{width:40px}
+  .plate-in{padding:16px 14px 8px}
+  .plate-marks button{width:28px}
+  .plate-words{font-size:1rem}
+  .frac--lg{font-size:2.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+</style>
+</head>
+<body data-view="start">
+
+<div class="mk-bar" role="navigation" aria-label="Koncepcje wizualne">
+  <a href="index.html">← Wszystkie koncepcje</a>
+  <span class="mk-name">1/5 · Czytelnia</span>
+  <span class="mk-nav"><a href="05-scena.html" aria-label="Poprzednia koncepcja">‹</a><a href="02-klocki.html" aria-label="Następna koncepcja">›</a></span>
+</div>
+
+<a class="skip" href="#/" id="skip">Przejdź do treści</a>
+
+<header class="mast" id="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <span class="label">Rok szkolny 2026/27</span>
+      <a class="wordmark" href="#/" aria-label="Podręcznik XXI – strona startowa">Podręcznik <em>XXI</em></a>
+      <button type="button" class="mast-search" data-note="To makieta – wyszukiwarka nie jest narysowana.">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>Szukaj
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="bar-mark" href="#/" aria-label="Podręcznik XXI – strona startowa">Podręcznik <em>XXI</em></a>
+    <span class="bar-sp bar-sp--l"></span>
+    <nav class="bar-nav" aria-label="Główna">
+      <a class="nav-l" href="#/nauka" data-nav="nauka">Nauka</a>
+      <button type="button" class="nav-l" data-note>Mapa</button>
+      <button type="button" class="nav-l" data-note>Podstawy programowe</button>
+      <button type="button" class="nav-l" data-note>O projekcie</button>
+    </nav>
+    <span class="bar-sp bar-sp--r"></span>
+    <button type="button" class="bar-search" aria-label="Szukaj" data-note="To makieta – wyszukiwarka nie jest narysowana.">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.6 10.6 14 14"/></svg>
+    </button>
+    <button type="button" class="bar-menu" id="menu-btn" aria-expanded="false" aria-controls="menu-panel">Menu<i aria-hidden="true"></i></button>
+  </div>
+  <div class="menu-panel" id="menu-panel">
+    <div class="menu-in">
+      <div class="wrap menu-list">
+        <a href="#/nauka" data-nav="nauka">Nauka <span aria-hidden="true">→</span></a>
+        <button type="button" data-note>Mapa</button>
+        <button type="button" data-note>Podstawy programowe</button>
+        <button type="button" data-note>O projekcie</button>
+        <button type="button" data-note="To makieta – wyszukiwarka nie jest narysowana.">Szukaj</button>
+      </div>
+    </div>
+  </div>
+  <span class="read-line" aria-hidden="true"></span>
+</div>
+
+<nav class="crumbs" id="crumbs-nav" aria-label="Ścieżka" hidden>
+  <div class="wrap"><ol id="crumbs"></ol></div>
+</nav>
+
+<main id="tresc">
+
+  <!-- ═════════ START ═════════ -->
+  <section data-view="start" aria-labelledby="h-start">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="label">Interaktywne podręczniki · klasy IV–VIII i liceum</p>
+          <h1 id="h-start" tabindex="-1">Podręcznik, w&nbsp;którym można <em>pokroić pizzę</em>, żeby zrozumieć ułamek.</h1>
+          <p class="lead">Lekcje dla szkoły podstawowej i liceum, zgodne z podstawą programową. Najpierw obraz i&nbsp;model, który można poruszyć, potem nazwa i&nbsp;krótkie zadanie z&nbsp;wyjaśnieniem.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#/podrecznik">Wybierz klasę <span class="arr" aria-hidden="true">→</span></a>
+            <a class="textlink" href="#/lekcja"><span>Zobacz przykładową lekcję</span><i class="arr" aria-hidden="true">→</i></a>
+          </div>
+          <p class="hero-meta">Bez konta i logowania. Postęp zapisuje się w tej przeglądarce.</p>
+        </div>
+
+        <figure class="plate hero-fig" id="hero-fig" aria-label="Koło podzielone na cztery równe części; po kolei zaznaczane są jedna, dwie, trzy i cztery czwarte.">
+          <div class="plate-in">
+            <svg class="pie-svg" id="hero-pie" viewBox="0 0 240 240" aria-hidden="true"></svg>
+            <div class="plate-foot">
+              <div class="plate-read" aria-hidden="true">
+                <span class="frac frac--lg"><span id="hero-n">3</span><span class="frac-bar"></span><span>4</span></span>
+                <span class="plate-words" id="hero-words">trzy czwarte</span>
+              </div>
+              <div class="plate-marks" id="hero-marks" role="group" aria-label="Pokaż ułamek">
+                <button type="button" data-n="1" aria-pressed="false" aria-label="Jedna czwarta"><i></i></button>
+                <button type="button" data-n="2" aria-pressed="false" aria-label="Dwie czwarte"><i></i></button>
+                <button type="button" data-n="3" aria-pressed="true" aria-label="Trzy czwarte"><i></i></button>
+                <button type="button" data-n="4" aria-pressed="false" aria-label="Cztery czwarte"><i></i></button>
+              </div>
+            </div>
+          </div>
+          <figcaption><span class="ryc">Ryc. 1.</span><span id="hero-cap">Trzy czwarte – trzy kawałki z czterech.</span></figcaption>
+        </figure>
+      </div>
+
+      <section class="sec" id="polka" aria-labelledby="h-polka">
+        <div class="sec-head">
+          <div>
+            <p class="label">Półka</p>
+            <h2 class="sec-h" id="h-polka" tabindex="-1">Osiem podręczników, <em>od czwartej klasy po liceum</em>.</h2>
+          </div>
+          <p class="sec-aside">Każdy prowadzi przez wymagania podstawy programowej rozdział po rozdziale. Wybierz swój i&nbsp;zacznij od pierwszej lekcji albo od miejsca, w&nbsp;którym jesteście w&nbsp;szkole.</p>
+        </div>
+        <h3 class="label shelf-group">Szkoła podstawowa</h3>
+        <ul id="shelf-sp"></ul>
+        <h3 class="label shelf-group">Liceum</h3>
+        <ul id="shelf-lo"></ul>
+      </section>
+
+      <section class="sec" aria-labelledby="h-how">
+        <div class="sec-head">
+          <div>
+            <p class="label">Jak to działa</p>
+            <h2 class="sec-h" id="h-how">Każda lekcja ma <em>trzy ruchy</em>.</h2>
+          </div>
+        </div>
+        <ol class="how">
+          <li><p class="how-no" aria-hidden="true">1</p><h3>Zobacz</h3><p>Najpierw obraz: model, który można obracać i&nbsp;rozkładać na części. Słowa przychodzą dopiero potem.</p></li>
+          <li><p class="how-no" aria-hidden="true">2</p><h3>Porusz</h3><p>Zmień suwak i&nbsp;sprawdź, co się stanie. Pizza kroi się na Twoich oczach, a&nbsp;ułamek zmienia się razem z&nbsp;nią.</p></li>
+          <li><p class="how-no" aria-hidden="true">3</p><h3>Sprawdź</h3><p>Krótkie zadania z&nbsp;wyjaśnieniem od razu. Błąd to wskazówka, a&nbsp;nie ocena.</p></li>
+        </ol>
+      </section>
+
+      <ul class="stats" aria-label="Portal w liczbach">
+        <li><b>8</b><span class="label">podręczników</span></li>
+        <li><b>257</b><span class="label">lekcji</span></li>
+        <li><b>176</b><span class="label">scen interaktywnych</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ SPIS TREŚCI ═════════ -->
+  <section data-view="podrecznik" aria-labelledby="h-toc" hidden>
+    <div class="wrap toc">
+      <aside class="cover-col" aria-label="Podręcznik">
+        <div class="cover">
+          <div>
+            <p class="label">Podręcznik XXI</p>
+            <p class="cover-title">Matematyka</p>
+            <p class="cover-sub">Klasa IV</p>
+          </div>
+          <svg class="cover-pie" id="cover-pie" viewBox="0 0 240 240" aria-hidden="true"></svg>
+          <div class="cover-foot"><span>szkoła podstawowa</span><span>wersja 0.5.0</span></div>
+        </div>
+        <div class="prog">
+          <div class="prog-row"><span>Przeczytane lekcje</span><span><b>58</b> z 106</span></div>
+          <div class="prog-bar" role="progressbar" aria-label="Postęp w podręczniku" aria-valuemin="0" aria-valuemax="106" aria-valuenow="58"><i style="--v:54.7%"></i></div>
+        </div>
+        <a class="btn" href="#/lekcja"><span><small>Czytaj dalej · 6.1</small>Ułamek – część całości</span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="cover-note">12 rozdziałów · 106 lekcji · aktualizacja 28.11.2026</p>
+      </aside>
+
+      <div>
+        <header class="toc-head">
+          <p class="label">Matematyka · klasa IV szkoły podstawowej</p>
+          <h1 id="h-toc" tabindex="-1">Spis treści</h1>
+          <p class="lead">Liczby naturalne, cztery działania, czas i&nbsp;pieniądze, figury, ułamki zwykłe i&nbsp;dziesiętne, miary, pole, bryły i&nbsp;dane – dwanaście rozdziałów na cały rok.</p>
+          <p class="legend">
+            <span><i class="st st--done"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 4.2 3.2 6.4 7 1.8"/></svg></i>przeczytana</span>
+            <span><i class="st st--now"></i>w toku</span>
+            <span><i class="st"></i>przed Tobą</span>
+          </p>
+        </header>
+        <ol class="chapters" id="chapters"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ LEKCJA ═════════ -->
+  <section data-view="lekcja" aria-labelledby="h-lesson" hidden>
+    <div class="wrap lesson">
+      <aside class="agenda" id="agenda" aria-label="Części lekcji">
+        <a class="agenda-back" href="#/podrecznik">←&nbsp;Ułamki zwykłe</a>
+        <p class="label">W tej lekcji</p>
+        <div class="agenda-track" id="agenda-track">
+          <ol class="agenda-list">
+            <li><a href="#/lekcja" data-goto="cz-1" aria-current="true"><span class="ag-no">1</span><span>Pizza dla czterech osób</span></a></li>
+            <li><a href="#/lekcja" data-goto="cz-2"><span class="ag-no">2</span><span>Kroimy pizzę</span></a></li>
+            <li><a href="#/lekcja" data-goto="cz-3"><span class="ag-no">3</span><span>Jak zapisujemy ułamek</span></a></li>
+            <li><a href="#/lekcja" data-goto="cz-4"><span class="ag-no">4</span><span>Sprawdź się</span></a></li>
+            <li><a href="#/lekcja" data-goto="cz-5"><span class="ag-no">5</span><span>Podsumowanie</span></a></li>
+          </ol>
+          <span class="agenda-marker" aria-hidden="true"></span>
+        </div>
+      </aside>
+
+      <article class="article" id="article">
+        <header class="l-head">
+          <a class="l-back" href="#/podrecznik">←&nbsp;Ułamki zwykłe</a>
+          <p class="label">Rozdział VI · Lekcja 1 · 45 min</p>
+          <h1 id="h-lesson" tabindex="-1">Ułamek – <em>część całości</em></h1>
+          <p class="lead">Czym jest ułamek, jak go zapisać i&nbsp;jak pokazać na rysunku – na przykładzie jednej pizzy.</p>
+          <div class="goals">
+            <p class="label">Po tej lekcji</p>
+            <ul>
+              <li>dowiesz się, czym jest ułamek i&nbsp;jak go zapisać,</li>
+              <li>nazwiesz licznik, mianownik i&nbsp;kreskę ułamkową,</li>
+              <li>pokażesz ułamek na rysunku.</li>
+            </ul>
+          </div>
+          <details class="teacher">
+            <summary>Dla nauczyciela</summary>
+            <p>Wymaganie podstawy programowej: <code>kl4-6.1.17</code>. Lekcja otwiera rozdział „Ułamki zwykłe”.</p>
+          </details>
+        </header>
+
+        <section class="part" id="cz-1" data-part aria-labelledby="h-cz-1">
+          <h2 id="h-cz-1" tabindex="-1"><span class="h-no" aria-hidden="true">1</span>Pizza dla czterech osób</h2>
+          <p class="prose dropcap">Ola, Kuba, Zosia i&nbsp;Tymek zamówili jedną dużą pizzę. Jak ją sprawiedliwie podzielić? Odsłaniaj kolejne kroki i&nbsp;patrz, skąd bierze się ułamek.</p>
+          <aside class="sn" role="note"><span class="label">Przypis</span><b>Całość</b> to rzecz, którą dzielimy: jedna pizza, jedna tabliczka czekolady, jeden odcinek.</aside>
+          <ol class="reveal" id="reveal">
+            <li>Na stole leży <strong>jedna</strong> cała pizza. To nasza <strong>całość</strong>.</li>
+            <li hidden>Kroją ją na <strong>4 równe</strong> kawałki – tak, żeby żaden nie był większy od innych.</li>
+            <li hidden>Ola bierze <strong>1</strong> kawałek z&nbsp;<strong>4</strong>. To <strong>jedna czwarta</strong> pizzy. Zapisujemy: <span class="fr">1/4</span>.</li>
+            <li hidden>Tymek oddaje Oli swój kawałek. Ola ma już <strong>2</strong> kawałki z&nbsp;4, czyli <strong>dwie czwarte</strong>: <span class="fr">2/4</span>.</li>
+            <li hidden>Gdy wszyscy zjedzą swoje kawałki, znikną <strong>cztery czwarte</strong> pizzy – cała pizza: <span class="fr">4/4</span> = 1.</li>
+          </ol>
+          <div class="reveal-ctl">
+            <button type="button" class="btn btn--sm" id="reveal-btn">Dalej <span class="arr" aria-hidden="true">→</span></button>
+            <span class="label" id="reveal-count" aria-live="polite">Krok 1 z 5</span>
+          </div>
+          <p class="wniosek" id="wniosek" hidden><span class="label">Wniosek</span>Liczba <strong>pod kreską</strong> mówi, na ile równych części pokrojono całość. Liczba <strong>nad kreską</strong> mówi, ile części wzięto.</p>
+        </section>
+
+        <section class="part" id="cz-2" data-part aria-labelledby="h-cz-2">
+          <h2 id="h-cz-2" tabindex="-1"><span class="h-no" aria-hidden="true">2</span>Kroimy pizzę</h2>
+          <p class="prose">Teraz Twoja kolej przy desce do krojenia. Przejdź przewodnik, a&nbsp;potem krój pizzę suwakiem „Mianownik” i&nbsp;wybieraj kawałki suwakiem „Licznik”.</p>
+          <aside class="sn" role="note"><span class="label">Przypis</span><b>Licznik</b> – liczba nad kreską. Mówi, ile części bierzemy.</aside>
+          <aside class="sn" role="note"><span class="label">Przypis</span><b>Mianownik</b> – liczba pod kreską. Mówi, na ile równych części podzielono całość.</aside>
+
+          <figure class="model" aria-labelledby="model-cap">
+            <div class="model-in">
+              <div class="model-grid">
+                <svg class="pie-svg" id="model-pie" viewBox="0 0 240 240" role="img" aria-label="Pizza pokrojona na równe kawałki; wzięte kawałki są zielone."></svg>
+                <div class="model-read">
+                  <p class="label">Wzięta część</p>
+                  <div class="model-fracrow">
+                    <span class="frac frac--xl" aria-hidden="true"><span id="m-n">3</span><span class="frac-bar"></span><span id="m-d">4</span></span>
+                    <span class="model-eq" id="m-eq" aria-hidden="true" hidden>= 1</span>
+                  </div>
+                  <p class="model-words" id="m-words" aria-live="polite">trzy czwarte</p>
+                  <p class="model-rest" id="m-rest"></p>
+                </div>
+              </div>
+              <div class="model-ctl">
+                <div class="rng">
+                  <label for="rng-d">Mianownik <small>na ile kawałków kroimy</small></label>
+                  <input type="range" id="rng-d" min="1" max="12" step="1" value="4">
+                  <output for="rng-d" id="out-d">4</output>
+                </div>
+                <div class="rng">
+                  <label for="rng-n">Licznik <small>ile kawałków bierzemy</small></label>
+                  <input type="range" id="rng-n" min="0" max="4" step="1" value="3">
+                  <output for="rng-n" id="out-n">3</output>
+                </div>
+              </div>
+              <div class="guide">
+                <div class="guide-top">
+                  <p class="label" id="guide-label">Przewodnik</p>
+                  <div class="guide-steps" id="guide-steps" role="group" aria-label="Kroki przewodnika"></div>
+                </div>
+                <div class="guide-body" aria-live="polite">
+                  <p class="guide-title" id="guide-title">Twoje krojenie</p>
+                  <p class="guide-text" id="guide-text">Zmieniaj suwaki i patrz, jak zmienia się ułamek.</p>
+                </div>
+                <div class="guide-nav">
+                  <button type="button" class="btn btn--sm btn--ghost" id="guide-prev"><span aria-hidden="true">←</span> Wstecz</button>
+                  <button type="button" class="btn btn--sm" id="guide-next">Zacznij przewodnik <span class="arr" aria-hidden="true">→</span></button>
+                </div>
+              </div>
+            </div>
+            <figcaption id="model-cap"><span class="ryc">Ryc. 2.</span>Mianownik – na ile równych kawałków kroimy. Licznik – ile kawałków bierzemy. Wzięte kawałki wysuwają się z&nbsp;koła.</figcaption>
+          </figure>
+
+          <div class="callout">
+            <p class="label">Uwaga</p>
+            <h3>Równe części to podstawa</h3>
+            <p>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części. Jeśli Kuba ukroi sobie wielki kawał, a&nbsp;Zosi zostawi okruszek, to nie są już „czwarte części” pizzy.</p>
+          </div>
+        </section>
+
+        <section class="part" id="cz-3" data-part aria-labelledby="h-cz-3">
+          <h2 id="h-cz-3" tabindex="-1"><span class="h-no" aria-hidden="true">3</span>Jak zapisujemy ułamek</h2>
+          <p class="prose">Każdy ułamek ma trzy elementy. Popatrz na <span class="fr">3/4</span>:</p>
+          <aside class="sn" role="note"><span class="label">Przypis</span><b>Kreska ułamkowa</b> oddziela licznik od mianownika. Czytając ułamek, zaczynamy od góry.</aside>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th scope="col">Element</th><th scope="col">W&nbsp;3/4</th><th scope="col">Co oznacza</th></tr></thead>
+              <tbody>
+                <tr><td><strong>licznik</strong><small>liczba nad kreską</small></td><td>3</td><td>ile części bierzemy</td></tr>
+                <tr><td><strong>kreska ułamkowa</strong></td><td>—</td><td>oddziela licznik od mianownika</td></tr>
+                <tr><td><strong>mianownik</strong><small>liczba pod kreską</small></td><td>4</td><td>na ile równych części podzielono całość</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout callout--soft">
+            <p class="label">Zapamiętaj</p>
+            <h3>Sposób na zapamiętanie</h3>
+            <p><strong>Mianownik</strong> mianuje, czyli nazywa części: czwarte, piąte, ósme. <strong>Licznik</strong> je liczy: jedna, dwie, trzy…</p>
+          </div>
+
+          <p class="prose" style="margin-top:32px">Tak czytamy ułamki:</p>
+          <ul class="read-grid">
+            <li><span class="fr">1/2</span><span class="w">jedna druga<small>połowa</small></span></li>
+            <li><span class="fr">1/4</span><span class="w">jedna czwarta<small>ćwierć</small></span></li>
+            <li><span class="fr">3/4</span><span class="w">trzy czwarte</span></li>
+            <li><span class="fr">2/5</span><span class="w">dwie piąte</span></li>
+            <li><span class="fr">5/8</span><span class="w">pięć ósmych</span></li>
+            <li><span class="fr">7/10</span><span class="w">siedem dziesiątych</span></li>
+          </ul>
+        </section>
+
+        <section class="part" id="cz-4" data-part aria-labelledby="h-cz-4">
+          <h2 id="h-cz-4" tabindex="-1"><span class="h-no" aria-hidden="true">4</span>Sprawdź się</h2>
+          <p class="prose">Dwa krótkie zadania. Wyjaśnienie pojawia się od razu – jeśli odpowiedź nie pasuje, spróbuj jeszcze raz.</p>
+          <div class="quiz" id="quiz"></div>
+          <p class="label quiz-score" id="quiz-score" aria-live="polite">Rozwiązane: 0 z 2</p>
+        </section>
+
+        <section class="part" id="cz-5" data-part aria-labelledby="h-cz-5">
+          <h2 id="h-cz-5" tabindex="-1"><span class="h-no" aria-hidden="true">5</span>Podsumowanie</h2>
+          <ol class="sum">
+            <li>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części.</li>
+            <li><strong>Mianownik</strong> mówi, na ile części podzielono całość, a&nbsp;<strong>licznik</strong> – ile części bierzemy.</li>
+            <li>Gdy licznik jest równy mianownikowi, ułamek jest równy <strong>1</strong>.</li>
+          </ol>
+          <button type="button" class="next" data-note="To makieta – ta lekcja nie jest narysowana.">
+            <span class="label">Następna lekcja · 6.2</span>
+            <span class="next-t"><span>Dalej: Ułamki na osi liczbowej</span><span class="arr" aria-hidden="true">→</span></span>
+          </button>
+          <p class="l-up"><a class="textlink" href="#/podrecznik"><i class="arr" aria-hidden="true" style="margin:0 .45em 0 0">←</i><span>Wróć do spisu treści</span></a></p>
+        </section>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <div>
+      <a class="wordmark" href="#/">Podręcznik <em>XXI</em></a>
+      <p>Interaktywne podręczniki dla szkoły podstawowej i&nbsp;liceum, zgodne z&nbsp;polskimi podstawami programowymi 2024–2027. Treść jest wersjonowana – każda zmiana ma swój numer i&nbsp;opis.</p>
+    </div>
+    <div>
+      <p class="label">Kolofon</p>
+      <p>Złożono krojami Fraunces, Literata i&nbsp;Figtree. Ryciny rysowane wektorowo, bez fotografii. Makieta koncepcji wizualnej 01 „Czytelnia”.</p>
+    </div>
+    <div>
+      <p class="label">Działy</p>
+      <ul>
+        <li><a class="u" href="#/nauka">Nauka</a></li>
+        <li><button type="button" class="u" data-note>Mapa</button></li>
+        <li><button type="button" class="u" data-note>Podstawy programowe</button></li>
+        <li><button type="button" class="u" data-note>O projekcie</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<div class="note" id="note" role="status" aria-live="polite"></div>
+
+<script>
+/* przerwane przejście widoku (np. zmiana rozmiaru okna w trakcie) nie jest błędem */
+window.__vt = function (t) { if (t && t.ready) t.ready.catch(function () {}); if (t && t.finished) t.finished.catch(function () {}); return t; };
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mqStrip = window.matchMedia('(max-width: 999.98px)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const smooth = () => (mqReduce.matches ? 'auto' : 'smooth');
+
+  /* ── zapis słowny ułamka ── */
+  const L = ['zero', 'jedna', 'dwie', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć', 'jedenaście', 'dwanaście'];
+  const M1 = [, , 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta', 'jedenasta', 'dwunasta'];
+  const M2 = [, , 'drugie', 'trzecie', 'czwarte', 'piąte', 'szóste', 'siódme', 'ósme', 'dziewiąte', 'dziesiąte', 'jedenaste', 'dwunaste'];
+  const M5 = [, , 'drugich', 'trzecich', 'czwartych', 'piątych', 'szóstych', 'siódmych', 'ósmych', 'dziewiątych', 'dziesiątych', 'jedenastych', 'dwunastych'];
+  function words(n, d) {
+    if (d === 1) return n === 0 ? 'zero' : 'jedna cała';
+    const m = n === 1 ? M1[d] : (n >= 2 && n <= 4 ? M2[d] : M5[d]);
+    return L[n] + ' ' + m;
+  }
+  const fracLabel = (n, d) => (d >= 2 && d <= 12 && n >= 0 && n <= 12 ? words(n, d) : n + ' nad ' + d);
+  const frac = (n, d, cls = 'frac--in') =>
+    `<span class="frac ${cls}" role="img" aria-label="${fracLabel(n, d)}"><span aria-hidden="true">${n}</span><span class="frac-bar" aria-hidden="true"></span><span aria-hidden="true">${d}</span></span>`;
+  const withFracs = (html) => html.replace(/\[(\d+)\/(\d+)\]/g, (_, n, d) => frac(+n, +d));
+  function upgradeFracs(root) {
+    $$('.fr', root).forEach((el) => {
+      const [n, d] = el.textContent.trim().split('/').map(Number);
+      el.outerHTML = frac(n, d);
+    });
+  }
+  const lekcje = (n) => {
+    const a = n % 10, b = n % 100;
+    return n + ' ' + (n === 1 ? 'lekcja' : a >= 2 && a <= 4 && !(b >= 12 && b <= 14) ? 'lekcje' : 'lekcji');
+  };
+
+  /* ── rycina: koło krojone na równe części ── */
+  const C = 120;
+  const fx = (v) => Math.round(v * 100) / 100;
+  const pt = (r, deg) => { const a = (deg * Math.PI) / 180; return fx(C + r * Math.cos(a)) + ' ' + fx(C + r * Math.sin(a)); };
+  const wedge = (r, s) => `M${C} ${C}L${pt(r, -90 - s / 2)}A${r} ${r} 0 ${s > 180 ? 1 : 0} 1 ${pt(r, -90 + s / 2)}Z`;
+  const crust = (r, s) => { const p = Math.min(4, s * 0.12); return `M${pt(r, -90 - s / 2 + p)}A${r} ${r} 0 ${s - 2 * p > 180 ? 1 : 0} 1 ${pt(r, -90 + s / 2 - p)}`; };
+
+  class Pie {
+    constructor(svg, r = 92) {
+      this.svg = svg; this.r = r; this.d = 0; this.n = -1;
+      svg.insertAdjacentHTML('beforeend', `<circle class="pie-plate" cx="${C}" cy="${C}" r="${r + 18}"/><g class="pie"></g>`);
+      this.g = $('.pie', svg);
+    }
+    set(d, n) {
+      if (d !== this.d) {
+        const first = this.d === 0;
+        const r = this.r, s = 360 / d;
+        let h = '';
+        if (d === 1) {
+          h = `<g class="sl"><g class="sl-in"><circle class="sl-shape" cx="${C}" cy="${C}" r="${r}"/><circle class="sl-crust" cx="${C}" cy="${C}" r="${r - 10}"/></g></g>`;
+        } else {
+          for (let i = 0; i < d; i++) {
+            h += `<g class="sl" transform="rotate(${fx((i + 0.5) * s)} ${C} ${C})"><g class="sl-in"><path class="sl-shape" d="${wedge(r, s)}"/><path class="sl-crust" d="${crust(r - 10, s)}"/></g></g>`;
+          }
+        }
+        this.g.innerHTML = h;
+        this.slices = Array.from(this.g.children);
+        this.d = d;
+        if (!first && !mqReduce.matches) {
+          this.g.classList.remove('is-cut');
+          void this.g.getBoundingClientRect();
+          this.g.classList.add('is-cut');
+        }
+      }
+      this.n = n;
+      this.slices.forEach((el, i) => el.classList.toggle('is-on', i < n));
+      this.g.classList.toggle('is-all', n === d);
+    }
+  }
+
+  /* ── notka makiety ── */
+  const noteEl = $('#note');
+  let noteTimer = 0;
+  function note(msg) {
+    noteEl.textContent = msg || 'To makieta – ten widok nie jest narysowany.';
+    noteEl.classList.add('is-on');
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(() => noteEl.classList.remove('is-on'), 3200);
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-note]');
+    if (!t) return;
+    e.preventDefault();
+    note(t.dataset.note);
+    closeMenu();
+  });
+
+  /* ── półka ── */
+  const BOOKS = [
+    { g: 'sp', no: 'IV', t: 'Matematyka', m: 'klasa IV · 12 rozdziałów · wersja 0.5.0', c: 106, href: '#/podrecznik' },
+    { g: 'sp', no: 'V', t: 'Matematyka', m: 'klasa V · 8 rozdziałów · wersja 0.3.0', c: 56 },
+    { g: 'sp', no: 'VI', none: true },
+    { g: 'sp', no: 'VII', t: 'Biologia', m: 'klasa VII · 6 rozdziałów · wersja 0.1.1', c: 62 },
+    { g: 'sp', no: 'VII', t: 'Fizyka', m: 'klasa VII · 5 rozdziałów · wersja 0.5.0', c: 37 },
+    { g: 'sp', no: 'VIII', t: 'Fizyka', m: 'klasa VIII · 4 rozdziały · wersja 0.1.1', c: 40 },
+    { g: 'lo', no: 'I', t: 'Biologia', m: 'klasa 1 · zakres podstawowy · wersja 0.6.0', c: 15 },
+    { g: 'lo', no: 'I', t: 'Fizyka', m: 'klasa 1 · zakres podstawowy · wersja 0.5.0', c: 18 },
+    { g: 'lo', no: 'I', t: 'Matematyka', m: 'klasa 1 · zakres podstawowy · wersja 0.6.0', c: 14 },
+  ];
+  function bookHTML(b) {
+    if (b.none) {
+      return `<li><div class="book book--none"><span class="book-no" aria-hidden="true">${b.no}</span><span class="book-main"><span class="book-title">Klasa VI – podręczniki w przygotowaniu</span></span></div></li>`;
+    }
+    const inner = `<span class="book-no" aria-hidden="true">${b.no}</span><span class="book-main"><span class="book-title">${b.t}</span><span class="book-meta">${b.m}</span></span><span class="leader" aria-hidden="true"></span><span class="book-count">${lekcje(b.c)}</span><span class="book-arr" aria-hidden="true">→</span>`;
+    return b.href
+      ? `<li><a class="book" href="${b.href}">${inner}</a></li>`
+      : `<li><button type="button" class="book" data-note="To makieta – ten podręcznik nie jest narysowany.">${inner}</button></li>`;
+  }
+  $('#shelf-sp').innerHTML = BOOKS.filter((b) => b.g === 'sp').map(bookHTML).join('');
+  $('#shelf-lo').innerHTML = BOOKS.filter((b) => b.g === 'lo').map(bookHTML).join('');
+
+  /* ── spis treści ── */
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+  const CHAPTERS = [
+    ['Liczby naturalne bez tajemnic', 8, 'Klocki, liczydło i oś liczbowa: jak dziesięć cyfr wystarcza do zapisania każdej liczby.'],
+    ['Dodawanie i odejmowanie', 11, 'Rachunek w pamięci, sprytne strategie, szacowanie i zadania tekstowe krok po kroku.'],
+    ['Mnożenie i dzielenie', 17, 'Równe grupy, prostokąty i sprytne rozkłady. Reszty, potęgi, kolejność działań.'],
+    ['Czas i pieniądze', 8, 'Kalendarz, zegar, rozkład jazdy, złote i grosze.'],
+    ['Figury na płaszczyźnie', 14, 'Od punktu do koła: proste, odcinki, kąty, wielokąty, prostokąt, kwadrat i obwody.'],
+    ['Ułamki zwykłe', 12, 'Część całości, iloraz, oś liczbowa i liczby mieszane – z pizzą, czekoladą i laboratorium ułamków.'],
+    ['Długość i masa', 7, 'Milimetr, metr i kilometr, skala i plan, gramy i kilogramy.'],
+    ['Ułamki dziesiętne – pierwsze kroki', 9, 'Przecinek, który zmienia wszystko: dziesiąte i setne części.'],
+    ['Pole prostokąta i kwadratu', 6, 'Ile kwadracików zmieści się w środku? Jednostki pola.'],
+    ['Prostopadłościany i sześciany', 6, 'Bryły wokół nas: ściany, krawędzie, wierzchołki, siatki.'],
+    ['Dane wokół nas', 4, 'Tabele, diagramy i własne badanie w klasie.'],
+    ['Na koniec roku', 4, 'Wielka powtórka, sprawdzian roczny i łamigłówki na wakacje.'],
+  ];
+  const LESSONS = {
+    1: [
+      ['Dziesięć cyfr i system dziesiątkowy', 45], ['Duże liczby: tysiące i miliony', 45], ['Porównywanie liczb naturalnych', 45],
+      ['Liczby naturalne na osi liczbowej', 45], ['Zaokrąglanie liczb naturalnych', 45], ['Jak liczyli Rzymianie – system rzymski', 45],
+      ['Powtórka: liczby naturalne', 45, 'powtórka'], ['Sprawdzian: liczby naturalne', 45, 'sprawdzian'],
+    ],
+    6: [
+      ['Ułamek – część całości', 45], ['Ułamki na osi liczbowej', 45], ['Ułamek jako wynik dzielenia', 45],
+      ['Ułamki niewłaściwe i liczby mieszane', 90], ['Porównywanie ułamków o jednakowych licznikach lub mianownikach', 45],
+      ['Ułamki równe – ta sama część, inny zapis', 45], ['Dodawanie i odejmowanie ułamków o jednakowych mianownikach', 45],
+      ['Dodawanie i odejmowanie liczb mieszanych', 45], ['Pół godziny, ćwierć kilograma – ułamek danej wielkości', 45],
+      ['Projekt: ułamki w kuchni', 90, 'projekt'], ['Powtórka: ułamki zwykłe', 45, 'powtórka'], ['Sprawdzian: ułamki zwykłe', 45, 'sprawdzian'],
+    ],
+  };
+  const CHECK = '<svg viewBox="0 0 8 8" aria-hidden="true"><path d="M1 4.2 3.2 6.4 7 1.8"/></svg>';
+  function lessonHTML(ch, l, i) {
+    const done = ch < 6, now = ch === 6 && i === 0;
+    const st = done ? `<i class="st st--done">${CHECK}</i><span class="vh">przeczytana: </span>`
+      : now ? '<i class="st st--now"></i><span class="vh">w toku: </span>'
+      : '<i class="st"></i>';
+    const tag = (now ? '<span class="tag">w toku</span>' : '') + (l[2] ? `<span class="tag">${l[2]}</span>` : '');
+    const inner = `${st}<span class="ls-no">${ch}.${i + 1}</span><span class="ls-t">${l[0].replace(/^(Projekt|Powtórka|Sprawdzian): /, (m) => (l[2] ? '' : m)).replace(/^./, (c) => c.toUpperCase())}${tag}</span><span class="leader" aria-hidden="true"></span><span class="ls-min">${l[1]} min</span>`;
+    return now
+      ? `<li><a class="ls is-now" href="#/lekcja">${inner}</a></li>`
+      : `<li><button type="button" class="ls" data-note="To makieta – ta lekcja nie jest narysowana.">${inner}</button></li>`;
+  }
+  $('#chapters').innerHTML = CHAPTERS.map((c, i) => {
+    const no = i + 1, done = no < 6, now = no === 6, open = now;
+    const state = done ? `<span class="ch-state"><i class="st st--done">${CHECK}</i>ukończony</span>`
+      : now ? '<span class="ch-state"><i class="st st--now"></i>w toku</span>' : '';
+    const panel = LESSONS[no]
+      ? `<ol class="lessons">${LESSONS[no].map((l, j) => lessonHTML(no, l, j)).join('')}</ol>`
+      : '<p class="ch-empty">W makiecie rozpisane są lekcje rozdziałów I i VI.</p>';
+    return `<li class="ch${done ? ' is-done' : ''}${now ? ' is-now' : ''}${open ? ' is-open' : ''}">
+      <h2 class="ch-h"><button type="button" class="ch-btn" aria-expanded="${open}" aria-controls="ch-p-${no}">
+        <span class="ch-no" aria-hidden="true">${ROMAN[i]}</span>
+        <span class="ch-main"><span class="vh">Rozdział ${no}. </span><span class="ch-title">${c[0]}</span><span class="ch-sum">${c[2]}</span></span>
+        <span class="ch-meta"><span>${lekcje(c[1])}</span>${state}</span>
+        <svg class="ch-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5"/></svg>
+      </button></h2>
+      <div class="ch-panel" id="ch-p-${no}"><div class="ch-panel-in">${panel}</div></div>
+    </li>`;
+  }).join('');
+  $('#chapters').addEventListener('click', (e) => {
+    const b = e.target.closest('.ch-btn');
+    if (!b) return;
+    const open = b.closest('.ch').classList.toggle('is-open');
+    b.setAttribute('aria-expanded', String(open));
+  });
+  new Pie($('#cover-pie')).set(4, 3);
+
+  /* ── rycina na stronie startowej ── */
+  const HERO_CAP = ['', 'Jedna czwarta – jeden kawałek z czterech.', 'Dwie czwarte – dwa kawałki z czterech.', 'Trzy czwarte – trzy kawałki z czterech.', 'Cztery czwarte – cała pizza.'];
+  const heroPie = new Pie($('#hero-pie'));
+  const heroFig = $('#hero-fig');
+  const heroMarks = $$('#hero-marks button');
+  let heroN = 3, heroPaused = false;
+  function heroSet(n) {
+    heroN = n;
+    heroPie.set(4, n);
+    $('#hero-n').textContent = n;
+    $('#hero-words').textContent = words(n, 4);
+    $('#hero-cap').textContent = HERO_CAP[n];
+    heroMarks.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n === n)));
+  }
+  heroSet(3);
+  $('#hero-marks').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) heroSet(+b.dataset.n); });
+  heroFig.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') heroPaused = true; });
+  heroFig.addEventListener('pointerleave', () => { heroPaused = false; });
+  heroFig.addEventListener('focusin', () => { heroPaused = true; });
+  heroFig.addEventListener('focusout', () => { heroPaused = false; });
+  setInterval(() => {
+    if (mqReduce.matches || heroPaused || current !== 'start' || document.hidden) return;
+    heroSet((heroN % 4) + 1);
+  }, 2400);
+
+  /* ── lekcja: odsłanianie kroków ── */
+  const revItems = $$('#reveal > li');
+  const revBtn = $('#reveal-btn'), revCount = $('#reveal-count'), wniosek = $('#wniosek');
+  let revI = 1;
+  revBtn.addEventListener('click', () => {
+    if (revI < revItems.length) {
+      const li = revItems[revI++];
+      li.hidden = false;
+      li.classList.add('is-new');
+      revCount.textContent = `Krok ${revI} z ${revItems.length}`;
+      if (revI === revItems.length) revBtn.firstChild.textContent = 'Rozumiem! ';
+    } else {
+      wniosek.hidden = false;
+      wniosek.classList.add('is-new');
+      revBtn.hidden = true;
+      revCount.textContent = 'Wszystkie kroki odsłonięte';
+    }
+    updateScroll();
+  });
+
+  /* ── lekcja: model „pizza” ── */
+  const STEPS = [
+    { t: 'Całość', d: 1, n: 0, h: 'Cała, niepokrojona pizza – to <strong>całość</strong>. Zapisujemy ją jako 1.' },
+    { t: 'Mianownik', d: 4, n: 0, h: 'Kroimy pizzę na <strong>4 równe</strong> kawałki. Liczba kawałków trafia <strong>pod kreskę</strong> – to <strong>mianownik</strong>.' },
+    { t: 'Licznik', d: 4, n: 1, h: 'Ola bierze <strong>1</strong> kawałek. Liczba wziętych kawałków trafia <strong>nad kreskę</strong> – to <strong>licznik</strong>: [1/4].' },
+    { t: 'Trzy czwarte', d: 4, n: 3, h: 'Trzy kawałki z czterech to [3/4]. Został jeden kawałek, czyli [1/4].' },
+    { t: 'Cała pizza', d: 4, n: 4, h: 'Wszystkie 4 kawałki to [4/4] – cała pizza. Gdy licznik jest równy mianownikowi, ułamek to <strong>1</strong>.' },
+    { t: 'Inne krojenie', d: 8, n: 6, h: 'Kroimy na <strong>8</strong> kawałków i bierzemy <strong>6</strong>. To [6/8] – tyle samo co [3/4]!' },
+  ];
+  const FREE = { t: 'Twoje krojenie', h: 'Zmieniaj suwaki i patrz, jak zmienia się ułamek. Przewodnik w sześciu krokach prowadzi od całej pizzy do sześciu ósmych – wybierz numer kroku.' };
+  const modelPie = new Pie($('#model-pie'));
+  const rngD = $('#rng-d'), rngN = $('#rng-n');
+  const gSteps = $('#guide-steps'), gPrev = $('#guide-prev'), gNext = $('#guide-next');
+  const model = { d: 4, n: 3, step: -1 };
+  gSteps.innerHTML = STEPS.map((s, i) => `<button type="button" class="g-step" data-step="${i}" aria-label="Krok ${i + 1}: ${s.t}"><i>${i + 1}</i></button>`).join('');
+  const gBtns = $$('.g-step', gSteps);
+  const fill = (el) => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min || 1)) * 100 + '%');
+
+  function setModel(d, n, step) {
+    d = clamp(d, 1, 12); n = clamp(n, 0, d);
+    Object.assign(model, { d, n, step });
+    modelPie.set(d, n);
+    rngD.value = d; rngN.max = d; rngN.value = n;
+    fill(rngD); fill(rngN);
+    $('#out-d').textContent = d; $('#out-n').textContent = n;
+    $('#m-n').textContent = n; $('#m-d').textContent = d;
+    $('#m-eq').hidden = !(n === d && d > 1);
+    $('#m-words').textContent = words(n, d) + (n === d && d > 1 ? ' = 1' : '');
+    $('#m-rest').innerHTML = n === d ? 'Na desce nic nie zostaje.'
+      : d === 1 ? 'Cała pizza leży na desce.'
+      : 'Na desce zostaje ' + frac(d - n, d) + '.';
+    $('#model-pie').setAttribute('aria-label', d === 1 ? `Cała, niepokrojona pizza; wzięto ${n}.` : `Pizza pokrojona na ${d} ${d <= 4 ? 'równe' : 'równych'} części; wzięte kawałki: ${n}.`);
+    if (step !== model.shown) {
+      model.shown = step;
+      const s = step >= 0 ? STEPS[step] : FREE;
+      $('#guide-label').textContent = step >= 0 ? `Przewodnik · krok ${step + 1} z ${STEPS.length}` : 'Przewodnik';
+      $('#guide-title').textContent = s.t;
+      $('#guide-text').innerHTML = withFracs(s.h);
+      gBtns.forEach((b, i) => { if (i === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      gPrev.disabled = step <= 0;
+      gNext.disabled = step === STEPS.length - 1;
+      gNext.firstChild.textContent = step < 0 ? 'Zacznij przewodnik ' : 'Dalej ';
+    }
+  }
+  const goStep = (i) => { const s = STEPS[clamp(i, 0, STEPS.length - 1)]; setModel(s.d, s.n, clamp(i, 0, STEPS.length - 1)); };
+  gSteps.addEventListener('click', (e) => { const b = e.target.closest('.g-step'); if (b) goStep(+b.dataset.step); });
+  gPrev.addEventListener('click', () => goStep(model.step - 1));
+  gNext.addEventListener('click', () => goStep(model.step + 1));
+  rngD.addEventListener('input', () => setModel(+rngD.value, model.n, -1));
+  rngN.addEventListener('input', () => setModel(model.d, +rngN.value, -1));
+  setModel(4, 3, -1);
+
+  /* ── lekcja: quiz ── */
+  const QUIZ = [
+    { q: 'Pizzę pokrojono na 8 równych kawałków. Zjedzono 3. Jaki ułamek pizzy zjedzono?', a: [
+      { t: '[8/3]', e: 'Tu liczby zamieniły się miejscami: pod kreską ma być liczba wszystkich kawałków.' },
+      { t: '[3/8]', ok: true, e: 'Mianownik 8 – na tyle równych części pokrojono pizzę. Licznik 3 – tyle zjedzono.' },
+      { t: '[3/5]', e: '5 to kawałki, które zostały. Pod kreską zapisujemy wszystkie równe części – 8.' },
+    ] },
+    { q: 'Który zapis oznacza całą pizzę pokrojoną na 4 kawałki?', a: [
+      { t: '[1/4]', e: 'To jeden kawałek z czterech, czyli ćwierć pizzy.' },
+      { t: '[4/1]', e: 'Pod kreską jest 1, więc pizzy nie pokrojono – a nad kreską 4, czyli to aż cztery całe pizze.' },
+      { t: '[4/4]', ok: true, e: 'Cztery kawałki z czterech: licznik jest równy mianownikowi, więc ułamek to 1 – cała pizza.' },
+    ] },
+  ];
+  const quizEl = $('#quiz');
+  quizEl.innerHTML = QUIZ.map((q, qi) => `
+    <div class="q" data-q="${qi}" role="group" aria-labelledby="q-t-${qi}">
+      <p class="q-text" id="q-t-${qi}"><span class="q-no" aria-hidden="true">${qi + 1}</span><span>${q.q}</span></p>
+      ${q.a.map((a, ai) => `<button type="button" class="opt" data-a="${ai}"><span class="opt-key" aria-hidden="true">${'ABC'[ai]}</span><span class="opt-val">${withFracs(a.t)}</span><span class="opt-mark label"></span></button>`).join('')}
+      <p class="q-fb" aria-live="polite"></p>
+    </div>`).join('');
+  quizEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.opt');
+    if (!b || b.disabled) return;
+    const qEl = b.closest('.q');
+    const a = QUIZ[+qEl.dataset.q].a[+b.dataset.a];
+    const fb = $('.q-fb', qEl);
+    b.classList.add(a.ok ? 'is-ok' : 'is-bad');
+    $('.opt-mark', b).textContent = a.ok ? 'Dobrze' : 'Jeszcze nie';
+    fb.className = 'q-fb ' + (a.ok ? 'is-ok' : 'is-bad');
+    fb.innerHTML = `<strong>${a.ok ? 'Dobrze.' : 'Jeszcze nie.'}</strong> ${a.e}`;
+    if (a.ok) {
+      $$('.opt', qEl).forEach((o) => { o.disabled = true; });
+      qEl.classList.add('is-solved');
+      const solved = $$('.q.is-solved', quizEl).length;
+      $('#quiz-score').textContent = solved === QUIZ.length ? 'Oba zadania rozwiązane – czas na podsumowanie.' : `Rozwiązane: ${solved} z ${QUIZ.length}`;
+    } else {
+      b.disabled = true;
+    }
+  });
+
+  upgradeFracs(document);
+
+  /* ── menu na telefonie ── */
+  const menuBtn = $('#menu-btn'), menuPanel = $('#menu-panel');
+  function closeMenu() { menuPanel.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', () => {
+    const open = menuPanel.classList.toggle('is-open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuPanel.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#bar')) closeMenu(); });
+
+  /* ── przewijanie: winieta, postęp czytania, agenda ── */
+  const bar = $('#bar'), mast = $('#mast'), article = $('#article');
+  const track = $('#agenda-track');
+  const agLinks = $$('.agenda-list a', track);
+  const parts = $$('[data-part]', article);
+  let current = 'start', active = -1, ticking = false;
+
+  function setActive(i, force) {
+    if (i === active && !force) return;
+    active = i;
+    const a = agLinks[i];
+    agLinks.forEach((l, j) => { if (j === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    track.style.setProperty('--m-y', a.offsetTop + 'px');
+    track.style.setProperty('--m-h', a.offsetHeight + 'px');
+    track.style.setProperty('--m-x', a.offsetLeft + 'px');
+    track.style.setProperty('--m-w', a.offsetWidth + 'px');
+    if (mqStrip.matches) {
+      const left = clamp(a.offsetLeft - 24, 0, track.scrollWidth);
+      track.scrollTo({ left, behavior: force ? 'auto' : smooth() });
+    }
+  }
+  function updateScroll() {
+    const y = window.scrollY;
+    bar.classList.toggle('is-stuck', y >= mast.offsetTop + mast.offsetHeight - 1);
+    if (current !== 'lekcja') return;
+    const r = article.getBoundingClientRect();
+    const span = r.height - window.innerHeight + bar.offsetHeight;
+    bar.style.setProperty('--read-p', span > 0 ? clamp((bar.offsetHeight - r.top) / span, 0, 1).toFixed(4) : 1);
+    const probe = window.innerHeight * 0.36;
+    let idx = 0;
+    parts.forEach((s, i) => { if (s.getBoundingClientRect().top <= probe) idx = i; });
+    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) idx = parts.length - 1;
+    setActive(idx);
+  }
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; updateScroll(); });
+  }, { passive: true });
+  window.addEventListener('resize', () => { if (window.innerWidth >= 720) closeMenu(); updateScroll(); if (current === 'lekcja') setActive(Math.max(active, 0), true); });
+  track.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-goto]');
+    if (!a) return;
+    e.preventDefault();
+    const part = document.getElementById(a.dataset.goto);
+    part.scrollIntoView({ behavior: smooth(), block: 'start' });
+    $('h2', part).focus({ preventScroll: true });
+  });
+
+  /* ── router ── */
+  const ROUTES = { '': 'start', nauka: 'start', podrecznik: 'podrecznik', lekcja: 'lekcja' };
+  const TITLES = {
+    '': 'Podręcznik XXI — Czytelnia (koncepcja 1)',
+    nauka: 'Nauka: półka z podręcznikami · Podręcznik XXI',
+    podrecznik: 'Matematyka, klasa IV — spis treści · Podręcznik XXI',
+    lekcja: 'Ułamek – część całości · Podręcznik XXI',
+  };
+  const CRUMBS = {
+    podrecznik: [['Nauka', '#/nauka'], ['Szkoła podstawowa', '#/nauka'], ['Klasa IV', '#/nauka'], ['Matematyka']],
+    lekcja: [['Nauka', '#/nauka'], ['Szkoła podstawowa', '#/nauka'], ['Klasa IV', '#/nauka'], ['Matematyka', '#/podrecznik'], ['Ułamki zwykłe', '#/podrecznik'], ['Ułamek – część całości']],
+  };
+  const views = $$('main > [data-view]');
+  const crumbsNav = $('#crumbs-nav'), crumbsOl = $('#crumbs');
+  const routeKey = () => { const k = location.hash.replace(/^#\/?/, ''); return k in ROUTES ? k : ''; };
+
+  function show(key, first) {
+    const view = ROUTES[key];
+    current = view;
+    document.body.dataset.view = view;
+    views.forEach((v) => { v.hidden = v.dataset.view !== view; });
+    document.title = TITLES[key];
+    const inNauka = key !== '';
+    $$('[data-nav="nauka"]').forEach((a) => { if (inNauka) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    const c = CRUMBS[key];
+    crumbsNav.hidden = !c;
+    crumbsNav.classList.toggle('crumbs--long', !!c && c.length > 4);
+    crumbsOl.innerHTML = c ? c.map(([t, h]) => `<li>${h ? `<a href="${h}">${t}</a>` : `<span aria-current="page">${t}</span>`}</li>`).join('') : '';
+    closeMenu();
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    let target = $('h1', views.find((v) => !v.hidden));
+    if (key === 'nauka') {
+      $('#polka').scrollIntoView({ behavior: 'instant', block: 'start' });
+      target = $('#h-polka');
+    }
+    if (!first || key === 'nauka') target.focus({ preventScroll: true });
+    active = -1;
+    bar.style.setProperty('--read-p', 0);
+    updateScroll();
+    if (view === 'lekcja') setActive(Math.max(active, 0), true);
+  }
+  function route(first) {
+    const key = routeKey();
+    if (!first && document.startViewTransition && !mqReduce.matches) window.__vt(document.startViewTransition(() => show(key, false)));
+    else show(key, first);
+  }
+  window.addEventListener('hashchange', () => route(false));
+  $('#skip').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('h1', views.find((v) => !v.hidden)).focus();
+  });
+  route(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { updateScroll(); if (current === 'lekcja') setActive(Math.max(active, 0), true); });
+})();
+</script>
+</body>
+</html>

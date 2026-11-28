@@ -18,6 +18,12 @@
       "runtimeExecutable": "env",
       "runtimeArgs": ["NODE_ENV=production", "PORT=4180", "node", "apps/api/dist/server.js"],
       "port": 4180
+    },
+    {
+      "name": "makiety",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4310", "--bind", "127.0.0.1", "--directory", "docs/koncepcje-wizualne/makiety"],
+      "port": 4310
     }
   ]
 }

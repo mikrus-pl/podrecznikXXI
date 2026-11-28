@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0F1013">
+<title>Podręcznik XXI — koncepcja „Scena”</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────────────────────
+   Koncepcja 05 „Scena” — ciemna, kinowa; model w plamie światła
+   grafit · ciepła biel · jeden akcent (bursztyn)
+   ───────────────────────────────────────────────────────────── */
+
+/* pasek makiety — wspólny dla wszystkich koncepcji, poza projektem */
+.mk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 12px;background:#111;color:#eee;border-bottom:1px solid #333;font:500 12px/1 system-ui,sans-serif;position:relative;z-index:1000}
+.mk-bar a{color:#eee;text-decoration:none;padding:8px 6px}
+.mk-bar a:hover{text-decoration:underline}
+.mk-bar .mk-nav{display:flex;gap:2px}
+.mk-bar .mk-nav a{padding:6px 10px;font-size:16px}
+.mk-bar a,.mk-bar span{white-space:nowrap}
+@media (max-width:380px){.mk-bar{gap:4px;padding:0 4px;font-size:11px}.mk-bar .mk-nav a{padding:6px 8px}}
+
+:root{
+  --bg:#0F1013; --s1:#17181D; --s2:#1F2127; --line:#2B2D35; --line-2:#3D404A;
+  --text:#F2EFE9; --muted:#A3A199; --amber:#FFB23E; --amber-ink:#1A1205;
+  --ok:#7CC79A; --bad:#E0877A; --stage:#131418;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --gut:clamp(16px,4vw,40px);
+  --top-h:56px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:400}
+h1 em,h2 em{font-style:italic}
+a{color:inherit}
+strong{font-weight:650}
+svg{display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+h1[tabindex="-1"]:focus{outline:none}
+::selection{background:var(--amber);color:var(--amber-ink)}
+
+.page{max-width:1180px;margin-inline:auto;padding-inline:var(--gut)}
+.eyebrow{margin:0 0 14px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;line-height:1.4}
+.eyebrow a{text-underline-offset:3px;text-decoration-color:var(--line-2)}
+.eyebrow a:hover{color:var(--text);text-decoration-color:currentColor}
+.muted{color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* przyciski */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:999px;font:600 16px/1.1 var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:transform .2s var(--ease),background-color .2s,border-color .2s}
+.btn:active{transform:scale(.98)}
+.btn-amber{background:var(--amber);color:var(--amber-ink)}
+.btn-amber:hover{background:#FFC466}
+.btn-line{border-color:var(--line-2);background:transparent;color:var(--text)}
+.btn-line:hover{border-color:var(--text)}
+.iconbtn{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer;transition:border-color .2s,background-color .2s}
+.iconbtn:hover{border-color:var(--line-2);background:var(--s1)}
+.iconbtn svg{width:18px;height:18px}
+
+/* ułamek piętrowy */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .14em;font-size:.84em;line-height:1;font-variant-numeric:lining-nums tabular-nums;font-style:normal}
+.frac>span{padding:0 .2em}
+.frac>i{display:block;align-self:stretch;height:.09em;min-height:1.5px;margin:.16em 0;border-radius:1px;background:currentColor}
+
+/* ── górny pasek: znak, droga w górę, podpowiedź klawisza ── */
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;height:var(--top-h);padding:0 var(--gut);background:rgba(15,16,19,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(43,45,53,.75);view-transition-name:topbar}
+.brand{display:inline-flex;align-items:center;gap:9px;min-height:44px;flex:none;color:var(--text);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.brand .mark{width:22px;height:22px;flex:none}
+.brand i{font:italic 400 20px/1 var(--serif);letter-spacing:0}
+.crumb{display:inline-flex;align-items:center;min-width:0;min-height:44px;padding:0 4px 0 14px;border-left:1px solid var(--line);color:var(--muted);font-size:14.5px;text-decoration:none;white-space:nowrap}
+.crumb span{overflow:hidden;text-overflow:ellipsis}
+.crumb:hover{color:var(--text)}
+.kbd{display:inline-flex;align-items:center;gap:10px;min-height:38px;margin-left:auto;padding:0 8px 0 14px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.kbd:hover{color:var(--text);border-color:var(--line-2)}
+kbd{display:inline-block;padding:3px 7px;border:1px solid var(--line-2);border-radius:7px;background:var(--s2);color:var(--text);font:500 12px/1.2 var(--sans);white-space:nowrap}
+
+main{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+body[data-view="lekcja"] main{padding-bottom:calc(186px + env(safe-area-inset-bottom))}
+
+/* ── START: bohater-scena ── */
+.hero{--stage:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,44px);align-items:end;min-height:86vh;max-width:1320px;margin-inline:auto;padding:clamp(16px,3vw,32px) var(--gut) clamp(28px,5vw,56px)}
+.hero-text{min-width:0;padding-bottom:clamp(0px,4vh,44px)}
+.hero h1{font:400 clamp(38px,6vw,88px)/.98 var(--serif);letter-spacing:-.012em}
+.hero h1 em{color:var(--amber)}
+.lead{margin-top:20px;max-width:46ch;color:var(--muted);font-size:clamp(17px,1.5vw,19px);line-height:1.6}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-stage{display:flex;flex-direction:column;align-self:stretch;min-width:0;min-height:clamp(340px,64vh,660px)}
+.onstage{display:flex;align-items:center;justify-content:center;gap:10px}
+.onstage-l{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.seg{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px}
+.seg button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;cursor:pointer;transition:background-color .2s,color .2s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--s2);color:var(--text)}
+.models{position:relative;flex:1;min-height:240px}
+.model{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+.model.is-on{opacity:1;visibility:visible;transition:opacity .3s ease}
+.subs{display:flex;align-items:center;justify-content:center;gap:10px;min-height:2.7em;padding:0 8px;text-align:center;font:italic 400 clamp(19px,2.2vw,26px)/1.25 var(--serif);color:var(--text)}
+
+/* model: kawałki pizzy */
+.sl{transition:transform .42s var(--ease)}
+.sl path,.sl circle{stroke:var(--stage);stroke-width:2.5;stroke-linejoin:round;transition:fill .3s ease}
+.sl .cr{fill:#484B56}
+.sl .tp{fill:#32343D}
+.sl.on .cr{fill:#D48B1A}
+.sl.on .tp{fill:var(--amber)}
+.sl.out{transform:translate(var(--tx),var(--ty))}
+
+/* ── sekcje startu ── */
+.sec{padding-top:clamp(56px,9vw,112px)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.sec h2{font:400 clamp(32px,4.8vw,56px)/1.02 var(--serif);letter-spacing:-.008em}
+.arrows{display:flex;gap:8px;flex:none}
+
+/* taśma filmowa */
+.perf{height:7px;margin:0 var(--gut);border-radius:2px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 30px)}
+.film{display:flex;gap:16px;margin:0;padding:14px var(--gut) 14px;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film li{flex:none;width:clamp(184px,23vw,248px);scroll-snap-align:start}
+.card{position:relative;display:flex;flex-direction:column;width:100%;aspect-ratio:3/4;padding:18px 18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--s1);color:var(--text);text-align:left;text-decoration:none;cursor:pointer;transition:transform .3s var(--ease),border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--line-2)}
+.card .glyph{width:54px;height:54px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.card-sch{margin-top:auto;color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.card-s{position:relative;margin-top:6px;padding-bottom:10px;font:italic 400 clamp(30px,3.4vw,40px)/1 var(--serif)}
+.card-s::after{content:"";position:absolute;left:0;bottom:0;width:44px;height:2px;border-radius:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.card:hover .card-s::after,.card:focus-visible .card-s::after{transform:scaleX(1)}
+.card-k{margin-top:8px;font-size:16px;font-weight:600}
+.card-n{margin-top:2px;color:var(--muted);font-size:13.5px}
+
+/* trzy akty + liczby */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin:0;padding:0;list-style:none}
+.acts li{padding-top:18px;border-top:1px solid var(--line)}
+.acts .rn{display:block;font:italic 400 clamp(40px,5vw,60px)/1 var(--serif);color:var(--muted)}
+.acts h3{margin-top:14px;font:400 clamp(26px,3vw,34px)/1.1 var(--serif)}
+.acts p{margin-top:8px;color:var(--muted);font-size:16px;line-height:1.6}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,7vw,80px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:22px 4px;text-align:center}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font:400 clamp(40px,7vw,84px)/1 var(--serif);font-variant-numeric:lining-nums}
+.nums span{display:block;margin-top:6px;color:var(--muted);font-size:clamp(12px,1.4vw,15px);line-height:1.35;overflow-wrap:anywhere}
+.foot{margin-top:clamp(40px,6vw,72px);color:var(--muted);font-size:13.5px}
+.foot button{padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* ── SPIS TREŚCI ── */
+.book-head{padding-top:clamp(28px,5vw,64px)}
+.book-head h1{font:400 clamp(52px,9vw,112px)/.94 var(--serif);letter-spacing:-.015em}
+.book-prog{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.bar{flex:1 1 200px;max-width:420px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;border-radius:2px;background:var(--amber)}
+.book-prog p{font-size:15px;color:var(--muted)}
+.book-prog p strong{color:var(--text)}
+.toc{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-top:clamp(28px,5vw,56px)}
+.axis-wrap{position:sticky;top:calc(var(--top-h) + 16px);min-width:0;max-height:calc(100vh - var(--top-h) - 150px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.axis{position:relative;margin:0;padding:0;list-style:none}
+.axis::before{content:"";position:absolute;left:15.5px;top:22px;bottom:22px;width:1px;background:var(--line)}
+.ax{position:relative;display:grid;grid-template-columns:32px 22px minmax(0,1fr) auto;align-items:center;width:100%;min-height:44px;padding:6px 12px 6px 0;border:0;border-radius:12px;background:none;color:var(--muted);font-size:15px;line-height:1.25;text-align:left;cursor:pointer;transition:background-color .2s,color .2s}
+.ax:hover{color:var(--text)}
+.ax[aria-pressed="true"]{background:var(--s1);color:var(--text)}
+.ax-dot{justify-self:center;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--bg)}
+.ax.done .ax-dot{background:#CFCBC2;border-color:#CFCBC2}
+.ax.cur .ax-dot{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--amber)}
+.ax-n{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ax-t{min-width:0;overflow-wrap:anywhere}
+.ax-c{padding-left:10px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chap{min-width:0}
+.chap-head h2{font:400 clamp(32px,4.6vw,54px)/1.02 var(--serif)}
+.chap-head .sum{margin-top:12px;max-width:58ch;color:var(--muted)}
+.chap-note{margin-top:10px;color:var(--muted);font-size:13.5px}
+.rows{margin:22px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:12px 8px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--text);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .2s}
+.row:hover{background:var(--s1)}
+.row.cur{background:var(--s1)}
+.th{display:block;flex:none;width:72px;height:54px;border-radius:9px}
+.row-t{display:block;font-size:16.5px;line-height:1.3;overflow-wrap:anywhere}
+.row-n{margin-right:8px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row-m{display:block;margin-top:3px;color:var(--muted);font-size:13.5px}
+.row-s{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.row-s svg{width:16px;height:16px}
+.pill{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:var(--amber);color:var(--amber-ink);font-size:14px;font-weight:600}
+
+/* ── LEKCJA ── */
+.lesson-head{padding-top:clamp(28px,5vw,64px)}
+.lesson-head h1{font:400 clamp(42px,7vw,92px)/.98 var(--serif);letter-spacing:-.012em}
+.goals{margin-top:24px;max-width:60ch}
+.goals h2{font:500 13px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.goals ul{margin:10px 0 0;padding:0;list-style:none}
+.goals li{position:relative;padding:5px 0 5px 22px}
+.goals li::before{content:"";position:absolute;left:2px;top:.95em;width:8px;height:1.5px;background:var(--amber)}
+.req{margin-top:12px;color:var(--muted);font-size:13px}
+.req code{font:inherit;padding:1px 6px;border:1px solid var(--line);border-radius:6px}
+.agenda{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0;padding:0;list-style:none}
+.agenda button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 13px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.2;text-align:left;cursor:pointer;transition:border-color .2s,color .2s}
+.agenda button b{font:italic 400 19px/1 var(--serif);color:var(--text)}
+.agenda button:hover{color:var(--text);border-color:var(--line-2)}
+.agenda button[aria-current="true"]{color:var(--text);border-color:var(--text)}
+.part{padding-top:clamp(44px,7vw,88px);scroll-margin-top:calc(var(--top-h) - 12px)}
+.part-h{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;font:400 clamp(30px,4.4vw,48px)/1.05 var(--serif)}
+.part-h .pn{font-style:italic;color:var(--muted)}
+.prose{max-width:66ch}
+.prose p+p{margin-top:1em}
+.prose h3{margin:1.6em 0 .5em;font:400 26px/1.15 var(--serif)}
+
+/* przyklejona scena + kroki */
+.scrolly{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:28px}
+.steps-col{grid-column:1;grid-row:1;min-width:0}
+.stage-wrap{grid-column:2;grid-row:1;position:sticky;top:calc(var(--top-h) + 16px);min-width:0}
+.stage{--stage:#131418;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(70vh,620px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(80% 60% at 50% 0%,rgba(255,238,210,.065),transparent 70%),var(--stage);overflow:hidden}
+.stage-label{padding:14px 18px 0;color:var(--muted);font-size:13.5px;letter-spacing:.03em}
+.stage-mid{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;gap:clamp(6px,2vw,24px);min-height:0;padding:0 clamp(12px,3vw,36px);overflow:hidden}
+.stage-mid svg{width:100%;height:100%;min-height:0}
+.bigfrac{display:inline-flex;flex-direction:column;align-items:center;min-width:1.25em;font:400 clamp(40px,7vw,92px)/.95 var(--serif);font-variant-numeric:lining-nums}
+.bigfrac i{align-self:stretch;height:3px;margin:.1em 0 .12em;border-radius:2px;background:var(--text)}
+.bigfrac #st-n{color:var(--amber)}
+.stage .subs{padding:4px 12px 16px}
+.steps{display:grid;gap:clamp(14px,5vh,44px);margin:0;padding:0;list-style:none}
+.step{display:block;width:100%;padding:16px 18px 18px 20px;border:1px solid var(--line);border-left:3px solid var(--line-2);border-radius:16px;background:none;color:var(--text);text-align:left;cursor:pointer;transition:background-color .25s,border-color .25s}
+.step:hover{background:var(--s1)}
+.step[aria-current="step"]{background:var(--s2);border-left-color:var(--amber)}
+.step-k{display:block;margin-bottom:6px;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.step[aria-current="step"] .step-k{color:var(--amber)}
+.step-x{display:block;font-size:17px;line-height:1.6}
+.play{margin-top:clamp(14px,5vh,44px);padding:20px 20px 12px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.play h3{font:400 28px/1.1 var(--serif)}
+.play>p{margin-top:6px;color:var(--muted);font-size:15px;line-height:1.55}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px;margin-top:12px}
+.ctl label{font-size:15px;font-weight:500}
+.ctl output{font:400 26px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;min-width:1.4em;text-align:right}
+.rng{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;--p:0%}
+.rng::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--amber) var(--p),var(--line-2) var(--p))}
+.rng::-moz-range-track{height:4px;border-radius:2px;background:var(--line-2)}
+.rng::-moz-range-progress{height:4px;border-radius:2px;background:var(--amber)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-10px;border:3px solid var(--s1);border-radius:50%;background:var(--text);box-shadow:0 0 0 1px var(--line-2)}
+.rng::-moz-range-thumb{width:18px;height:18px;border:3px solid var(--s1);border-radius:50%;background:var(--text);box-shadow:0 0 0 1px var(--line-2)}
+.rng:focus-visible{outline:none}
+.rng:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px var(--amber)}
+.rng:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px var(--amber)}
+
+/* uwagi, tabele, czytanie */
+.callout{max-width:66ch;margin-top:28px;padding:20px 22px 22px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--amber);font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.callout h3{margin-top:8px;font:400 27px/1.15 var(--serif)}
+.callout p:last-child{margin-top:8px;color:#DAD6CE}
+.tablewrap{max-width:760px;margin-top:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+th{padding:10px 14px 10px 0;color:var(--muted);font-size:12.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;text-align:left;vertical-align:bottom}
+td{padding:14px 14px 14px 0;border-top:1px solid var(--line);vertical-align:top}
+td:last-child,th:last-child{padding-right:0}
+td.c{font:400 26px/1 var(--serif);white-space:nowrap}
+.reads{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;max-width:760px;margin:14px 0 0;padding:0;list-style:none}
+.reads li{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+.reads .frac{margin:0;font:400 28px/1 var(--serif)}
+.reads span.w{font-size:14.5px;line-height:1.3;color:#DAD6CE}
+
+/* quiz */
+.q{max-width:760px;padding:22px 0 26px;border-top:1px solid var(--line)}
+.q:last-child{border-bottom:1px solid var(--line)}
+.q-n{color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.q-t{margin-top:8px;font-size:clamp(18px,2vw,21px);line-height:1.45}
+.q-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:116px;padding:26px 8px 16px;border:1px solid var(--line);border-radius:16px;background:var(--s1);color:var(--text);cursor:pointer;transition:border-color .2s,background-color .2s,transform .25s var(--ease)}
+.opt:hover:not(:disabled){border-color:var(--line-2);transform:translateY(-2px)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt .frac{margin:0;font:400 38px/1 var(--serif)}
+.opt-k{position:absolute;left:12px;top:10px;color:var(--muted);font-size:12.5px;font-weight:600}
+.opt-m{position:absolute;right:10px;top:9px;width:20px;height:20px}
+.opt-m svg{width:20px;height:20px}
+.opt.ok{border-color:var(--ok);opacity:1}
+.opt.ok .opt-m{color:var(--ok)}
+.opt.bad{border-color:var(--bad)}
+.opt.bad .opt-m{color:var(--bad)}
+.q-f{min-height:1.6em;margin-top:14px;font-size:16px;line-height:1.55}
+.q-f.ok b{color:var(--ok)}
+.q-f.bad b{color:var(--bad)}
+
+/* podsumowanie */
+.sumlist{max-width:66ch;margin:0;padding:0;list-style:none;counter-reset:s}
+.sumlist li{display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:14px 0;border-top:1px solid var(--line);counter-increment:s}
+.sumlist li::before{content:counter(s,upper-roman);font:italic 400 22px/1.3 var(--serif);color:var(--muted)}
+.nextcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,3vw,28px);width:100%;max-width:760px;margin-top:36px;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:20px;background:var(--s1);color:var(--text);text-align:left;cursor:pointer;transition:border-color .2s,transform .3s var(--ease)}
+.nextcard:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.nextcard .th{width:96px;height:72px}
+.nextcard .eyebrow{display:block;margin-bottom:6px}
+.nextcard-t{display:block;font:400 clamp(26px,3.6vw,40px)/1.05 var(--serif)}
+.nextcard-a{font-size:26px;color:var(--amber);transition:transform .3s var(--ease)}
+.nextcard:hover .nextcard-a{transform:translateX(4px)}
+.backlink{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;color:var(--muted);font-size:15px;text-underline-offset:3px}
+.backlink:hover{color:var(--text)}
+
+/* ── dolny dok + pasek części lekcji ── */
+.dockwrap{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;flex-direction:column;gap:6px;width:max-content;max-width:calc(100vw - 20px);transform:translateX(-50%);view-transition-name:dockbar}
+.dock{display:flex;gap:2px;padding:5px;border:1px solid var(--line);border-radius:999px;background:rgba(23,24,29,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.dock a,.dock button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:74px;min-height:52px;padding:6px 6px 10px;border:0;border-radius:999px;background:none;color:var(--muted);font:500 11.5px/1 var(--sans);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .2s}
+.dock svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.dock a:hover,.dock button:hover{color:var(--text)}
+.dock a:hover svg,.dock button:hover svg{transform:translateY(-2px)}
+.dock [aria-current="page"]{color:var(--text)}
+.dock [aria-current="page"]::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--amber)}
+.partbar{position:relative;display:flex;align-items:center;gap:2px;padding:0 3px;border:1px solid var(--line);border-radius:999px;background:rgba(23,24,29,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+.partbar button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}
+.partbar button:hover:not(:disabled){color:var(--text)}
+.partbar button:disabled{opacity:.35;cursor:default}
+.partbar button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.partbar-l{flex:1;min-width:0;font-size:13.5px;font-weight:500;line-height:1.2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.partbar-p{position:absolute;left:22px;right:22px;bottom:0;height:2px}
+.partbar-p i{display:block;width:0;height:100%;border-radius:1px;background:var(--amber)}
+
+/* notka makiety */
+.note{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;width:max-content;max-width:calc(100vw - 24px);padding:10px 18px;border:1px solid var(--line-2);border-radius:999px;background:var(--s2);color:var(--text);font-size:14px;line-height:1.35;text-align:center;opacity:0;pointer-events:none;transform:translate(-50%,8px);transition:opacity .2s,transform .2s var(--ease)}
+.note.on{opacity:1;transform:translate(-50%,0)}
+body[data-view="lekcja"] .note{bottom:calc(142px + env(safe-area-inset-bottom))}
+
+/* ── paleta poleceń ── */
+.pal{position:fixed;inset:0;z-index:1100;display:grid;place-items:start center;padding:12vh 14px 14px;background:rgba(8,8,10,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.pal-box{display:flex;flex-direction:column;width:min(620px,100%);max-height:min(72vh,580px);border:1px solid var(--line-2);border-radius:18px;background:var(--s1);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;animation:pal-in .14s ease-out both}
+@keyframes pal-in{from{opacity:0;transform:scale(.98)}}
+.pal-top{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 16px;border-bottom:1px solid var(--line)}
+.pal-top svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+.pal-top input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;color:var(--text);font:400 17px/1.2 var(--sans);outline:none}
+.pal-top input::placeholder{color:var(--muted)}
+.pal-top button{min-width:44px;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+.pal-list{flex:1;margin:0;padding:6px;list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.pal-g{padding:12px 12px 6px;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase}
+.pal-o{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:11px;cursor:pointer}
+.pal-o[aria-selected="true"]{background:var(--s2)}
+.pal-t{min-width:0;font-size:15.5px;line-height:1.3;overflow-wrap:anywhere}
+.pal-h{color:var(--muted);font-size:13px;white-space:nowrap}
+.pal-go{width:22px;color:var(--amber);font-size:15px;text-align:center}
+.pal-mk{padding:2px 8px;border:1px solid var(--line-2);border-radius:999px;color:var(--muted);font-size:11.5px}
+.pal-none{padding:22px 14px;color:var(--muted);font-size:15px}
+.pal-foot{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+
+/* ── przejścia widoków: przenikanie z lekką skalą ── */
+@keyframes vt-out{to{opacity:0;transform:scale(1.012)}}
+@keyframes vt-in{from{opacity:0;transform:scale(.988)}}
+::view-transition-old(root){animation:vt-out .24s ease both}
+::view-transition-new(root){animation:vt-in .24s ease both}
+
+/* ── responsywność ── */
+@media (max-width:899px){
+  .hero{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0}
+  .hero-stage{order:-1;min-height:0}
+  .models{flex:none;height:clamp(230px,42vh,360px)}
+  .hero-text{padding-bottom:0}
+  .acts{grid-template-columns:minmax(0,1fr);gap:22px}
+  .toc{grid-template-columns:minmax(0,1fr);gap:18px}
+  .axis-wrap{position:static;max-height:none;overflow:visible;margin-inline:calc(-1 * var(--gut))}
+  .axis{display:flex;gap:8px;padding:4px var(--gut) 10px;overflow-x:auto;scrollbar-width:none}
+  .axis::-webkit-scrollbar{display:none}
+  .axis::before{display:none}
+  .axis li{flex:none}
+  .ax{grid-template-columns:repeat(3,auto);gap:8px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+  .ax-c{display:none}
+  .ax[aria-pressed="true"]{border-color:var(--text)}
+  .scrolly{display:block}
+  .stage-wrap{top:var(--top-h);z-index:5;margin-inline:calc(-1 * var(--gut));padding:6px var(--gut) 10px;background:var(--bg)}
+  .stage{height:min(40vh,290px);border-radius:16px}
+  .stage-label{padding:9px 14px 0;font-size:12.5px}
+  .stage .subs{min-height:0;padding:2px 10px 10px;font-size:18px}
+  .bigfrac{font-size:clamp(34px,11vw,56px)}
+  .steps{gap:12px;margin-top:8px}
+  .play{margin-top:12px}
+}
+@media (max-width:640px){
+  :root{--top-h:48px}
+  body{font-size:16.5px}
+  .kbd{display:none}
+  .th{width:56px;height:42px}
+  .row{gap:12px;padding-inline:2px}
+  .row-s .lbl{display:none}
+  .nextcard{grid-template-columns:minmax(0,1fr) auto}
+  .nextcard-th{display:none}
+  .pal{padding-top:8vh}
+  .pal-h{display:none}
+  .pal-o{grid-template-columns:minmax(0,1fr) auto}
+  .pal-foot{display:none}
+  td.c{font-size:22px}
+}
+@media (max-width:480px){
+  .dockwrap{left:10px;right:10px;width:auto;max-width:none;transform:none}
+  .dock a,.dock button{flex:1;min-width:0;font-size:10.5px}
+  .onstage-l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cta .btn{flex:1 1 100%}
+  .sec-head .arrows{display:none}
+  .opt .frac{font-size:32px}
+}
+@media (max-width:380px){
+  body:not([data-view="start"]) .brand-t{display:none}
+  .seg button{padding:0 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
+</style>
+</head>
+<body>
+<!-- pasek makiety: poza projektem, wspólny dla wszystkich koncepcji -->
+<div class="mk-bar" role="navigation" aria-label="Koncepcje wizualne">
+  <a href="index.html">← Wszystkie koncepcje</a>
+  <span class="mk-name">5/5 · Scena</span>
+  <span class="mk-nav"><a href="04-afisz.html" aria-label="Poprzednia koncepcja">‹</a><a href="01-czytelnia.html" aria-label="Następna koncepcja">›</a></span>
+</div>
+
+<!-- wspólne gradienty światła sceny i glify przedmiotów -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gPool"><stop offset="0" stop-color="#FFEED2" stop-opacity=".13"/><stop offset=".6" stop-color="#FFEED2" stop-opacity=".04"/><stop offset="1" stop-color="#FFEED2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEED2" stop-opacity=".055"/><stop offset="1" stop-color="#FFEED2" stop-opacity=".012"/></linearGradient>
+    <radialGradient id="gShadow"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <symbol id="g-mat" viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><path d="M24 24V7M24 24h17M24 24 12 36"/></symbol>
+    <symbol id="g-bio" viewBox="0 0 48 48"><ellipse cx="24" cy="24" rx="18" ry="14"/><circle cx="20" cy="23" r="5.5"/><circle cx="20" cy="23" r="1.2"/><path d="M31 17.5c2 1 3.2 3 3.4 5M30.5 30.5c1.6-.6 2.8-1.8 3.4-3.4"/></symbol>
+    <symbol id="g-fiz" viewBox="0 0 48 48"><path d="M12 8h24M24 8l8.6 24.4"/><circle cx="34" cy="36.5" r="4.6"/><path d="M10 35.5c3 4 7.4 6.2 12 6.6" stroke-dasharray="2 3.2"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="brand" href="#/" aria-label="Podręcznik XXI – start">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 12V2.5A9.5 9.5 0 0 1 21.5 12Z" fill="#FFB23E"/></svg>
+    <span class="brand-t">Podręcznik <i>XXI</i></span>
+  </a>
+  <a class="crumb" id="crumb" href="#/" hidden><span>← Start</span></a>
+  <button class="kbd" id="kbd-open" type="button" aria-label="Szukaj – otwórz paletę poleceń"><span>Szukaj</span><kbd id="kbd-key">⌘K</kbd></button>
+</header>
+
+<main>
+  <!-- ═════════ START ═════════ -->
+  <section class="view" data-view="start" id="v-start">
+    <div class="hero" id="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Interaktywne podręczniki · klasy IV–VIII i liceum</p>
+        <h1 tabindex="-1">Najpierw <em>zobacz</em>.<br>Potem nazwij.</h1>
+        <p class="lead">Każda lekcja zaczyna się od modelu, który można poruszyć. Dopiero potem przychodzą nazwa, wzór i zadanie – dokładnie według podstawy programowej.</p>
+        <div class="cta">
+          <a class="btn btn-amber" href="#/lekcja">Otwórz przykładową lekcję</a>
+          <a class="btn btn-line" href="#/podrecznik">Wybierz klasę</a>
+        </div>
+      </div>
+      <figure class="hero-stage">
+        <div class="onstage">
+          <span class="onstage-l" id="onstage-l">Na scenie</span>
+          <div class="seg" role="group" aria-labelledby="onstage-l">
+            <button type="button" data-model="ulamek" aria-pressed="true">Ułamek</button>
+            <button type="button" data-model="wahadlo" aria-pressed="false">Wahadło</button>
+          </div>
+          <button class="iconbtn" id="hero-pause" type="button" aria-label="Wstrzymaj ruch"></button>
+        </div>
+        <div class="models">
+          <svg class="model is-on" id="m-ulamek" viewBox="-170 -150 340 330" role="img" aria-label="Pizza pokrojona na cztery równe kawałki. Wzięte kawałki są bursztynowe i wysunięte.">
+            <path d="M-16-150H16L150 152H-150Z" fill="url(#gCone)"/>
+            <ellipse cx="0" cy="152" rx="150" ry="22" fill="url(#gPool)"/>
+            <ellipse cx="0" cy="154" rx="92" ry="10" fill="url(#gShadow)"/>
+            <g id="hero-slices"></g>
+          </svg>
+          <svg class="model" id="m-wahadlo" viewBox="-170 -150 340 330" role="img" aria-label="Wahadło: bursztynowy ciężarek na nici.">
+            <path d="M-16-150H16L150 152H-150Z" fill="url(#gCone)"/>
+            <ellipse cx="0" cy="152" rx="150" ry="22" fill="url(#gPool)"/>
+            <ellipse class="p-sh" cx="0" cy="154" rx="36" ry="6" fill="url(#gShadow)"/>
+            <path d="M-79.8 71.7A215 215 0 0 0 79.8 71.7" fill="none" stroke="#3D404A" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
+            <path d="M-38-128H38" stroke="#5E616C" stroke-width="3" stroke-linecap="round"/>
+            <line class="p-rod" x1="0" y1="-128" x2="0" y2="87" stroke="#A3A199" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="0" cy="-128" r="3.6" fill="#A3A199"/>
+            <circle class="p-bob" cx="0" cy="87" r="17" fill="#FFB23E"/>
+          </svg>
+        </div>
+        <figcaption class="subs" id="hero-subs">trzy czwarte</figcaption>
+      </figure>
+    </div>
+
+    <section class="sec" aria-labelledby="h-rep">
+      <div class="page sec-head">
+        <div>
+          <p class="eyebrow">Repertuar</p>
+          <h2 id="h-rep">Osiem podręczników <em>w programie</em></h2>
+        </div>
+        <div class="arrows">
+          <button class="iconbtn" id="film-prev" type="button" aria-label="Przewiń taśmę w lewo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+          <button class="iconbtn" id="film-next" type="button" aria-label="Przewiń taśmę w prawo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <ul class="film" id="film" aria-label="Podręczniki"></ul>
+      <div class="perf" aria-hidden="true"></div>
+    </section>
+
+    <section class="sec page" aria-labelledby="h-akty">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Jak wygląda lekcja</p>
+          <h2 id="h-akty">Trzy akty <em>lekcji</em></h2>
+        </div>
+      </div>
+      <ol class="acts">
+        <li><span class="rn" aria-hidden="true">I</span><h3>Zobacz</h3><p>Najpierw obraz: model, który można obracać i rozkładać na części. Bez definicji na wejściu.</p></li>
+        <li><span class="rn" aria-hidden="true">II</span><h3>Porusz</h3><p>Zmień suwak i sprawdź, co się stanie. Scena odpowiada od razu – to Twoje doświadczenie.</p></li>
+        <li><span class="rn" aria-hidden="true">III</span><h3>Sprawdź</h3><p>Krótkie zadania z wyjaśnieniem od razu. Postęp zapisuje się w przeglądarce.</p></li>
+      </ol>
+      <div class="nums">
+        <div><b>8</b><span>podręczników</span></div>
+        <div><b>257</b><span>lekcji</span></div>
+        <div><b>176</b><span>scen interaktywnych</span></div>
+      </div>
+      <p class="foot">Podręcznik XXI — makieta koncepcji „Scena”. Treść przykładowa: Matematyka, klasa IV. <button type="button" data-note>O projekcie</button></p>
+    </section>
+  </section>
+
+  <!-- ═════════ SPIS TREŚCI ═════════ -->
+  <section class="view" data-view="podrecznik" id="v-podrecznik" hidden>
+    <header class="book-head page">
+      <p class="eyebrow">Szkoła podstawowa · klasa IV · wersja 0.5.0</p>
+      <h1 tabindex="-1"><em>Matematyka</em></h1>
+      <p class="lead">Dwanaście rozdziałów i 106 lekcji: od liczb naturalnych, przez ułamki, po bryły i dane. Każda lekcja ma swoją scenę.</p>
+      <div class="book-prog">
+        <div class="bar" role="progressbar" aria-label="Postęp w podręczniku" aria-valuemin="0" aria-valuemax="106" aria-valuenow="58"><span style="width:54.7%"></span></div>
+        <p><strong>58</strong> z 106 lekcji · rozdział 6 w toku</p>
+        <a class="btn btn-amber" href="#/lekcja">Wznów lekcję</a>
+      </div>
+    </header>
+    <div class="toc page">
+      <nav class="axis-wrap" aria-label="Rozdziały">
+        <ol class="axis" id="axis"></ol>
+      </nav>
+      <div class="chap" id="chap"></div>
+    </div>
+  </section>
+
+  <!-- ═════════ LEKCJA ═════════ -->
+  <section class="view" data-view="lekcja" id="v-lekcja" hidden>
+    <article class="page" id="lesson">
+      <header class="lesson-head">
+        <p class="eyebrow"><a href="#/podrecznik">Matematyka, klasa IV</a> · Rozdział 6 · Lekcja 6.1 · 45 min</p>
+        <h1 tabindex="-1">Ułamek – <em>część całości</em></h1>
+        <div class="goals">
+          <h2>Po tej lekcji</h2>
+          <ul>
+            <li>dowiesz się, czym jest ułamek i jak go zapisać,</li>
+            <li>nazwiesz licznik, mianownik i kreskę ułamkową,</li>
+            <li>pokażesz ułamek na rysunku.</li>
+          </ul>
+          <p class="req">Dla nauczyciela: wymaganie <code>kl4-6.1.17</code></p>
+        </div>
+        <nav aria-label="Części lekcji">
+          <ol class="agenda" id="agenda">
+            <li><button type="button" data-part="0"><b>1</b>Pizza dla czterech osób</button></li>
+            <li><button type="button" data-part="1"><b>2</b>Kroimy pizzę</button></li>
+            <li><button type="button" data-part="2"><b>3</b>Jak zapisujemy ułamek</button></li>
+            <li><button type="button" data-part="3"><b>4</b>Sprawdź się</button></li>
+            <li><button type="button" data-part="4"><b>5</b>Podsumowanie</button></li>
+          </ol>
+        </nav>
+      </header>
+
+      <section class="part" data-title="Pizza dla czterech osób" aria-labelledby="p1">
+        <h2 class="part-h" id="p1"><span class="pn" aria-hidden="true">1</span>Pizza dla czterech osób</h2>
+        <div class="prose">
+          <p>Ola, Kuba, Zosia i Tymek zamówili jedną dużą pizzę. Jak ją sprawiedliwie podzielić?</p>
+          <p>Na stole leży jedna cała pizza – to nasza <strong>całość</strong>. Kroją ją na <strong>4 równe</strong> kawałki, tak żeby żaden nie był większy od pozostałych. Ola bierze 1 kawałek z 4. To <strong>jedna czwarta</strong> pizzy. Zapisujemy: <span data-f="1/4">1/4</span>.</p>
+        </div>
+      </section>
+
+      <section class="part" data-title="Kroimy pizzę" aria-labelledby="p2">
+        <h2 class="part-h" id="p2"><span class="pn" aria-hidden="true">2</span>Kroimy pizzę</h2>
+        <div class="prose">
+          <p>Teraz Twoja kolej przy desce do krojenia. Czytaj kolejne kroki – scena pokazuje to, o czym właśnie mowa. Kliknij krok, żeby do niego wrócić.</p>
+        </div>
+        <div class="scrolly">
+          <div class="stage-wrap">
+            <figure class="stage" aria-label="Scena: model pizzy">
+              <p class="stage-label" id="st-label">Krok 1 z 6 · Całość</p>
+              <div class="stage-mid">
+                <svg viewBox="-125 -122 250 262" role="img" aria-label="Pizza pokrojona zgodnie z bieżącym krokiem">
+                  <ellipse cx="0" cy="128" rx="120" ry="14" fill="url(#gPool)"/>
+                  <ellipse cx="0" cy="129" rx="86" ry="8" fill="url(#gShadow)"/>
+                  <g id="st-slices"></g>
+                </svg>
+                <div class="bigfrac" id="st-frac" role="img" aria-label="0 nad kreską, 1 pod kreską"><span id="st-n">0</span><i aria-hidden="true"></i><span id="st-d">1</span></div>
+              </div>
+              <figcaption class="subs" id="st-subs">zero</figcaption>
+            </figure>
+          </div>
+          <div class="steps-col">
+            <ol class="steps" id="steps"></ol>
+            <div class="play">
+              <h3>Teraz Ty</h3>
+              <p>Pokrój pizzę po swojemu. Scena pokazuje Twoje ustawienie, dopóki nie wybierzesz innego kroku.</p>
+              <div class="ctl">
+                <label for="r-d">Mianownik – na ile kawałków kroimy</label><output id="o-d" for="r-d">1</output>
+                <input class="rng" id="r-d" type="range" min="1" max="12" step="1" value="1">
+              </div>
+              <div class="ctl">
+                <label for="r-n">Licznik – ile kawałków bierzemy</label><output id="o-n" for="r-n">0</output>
+                <input class="rng" id="r-n" type="range" min="0" max="1" step="1" value="0">
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="callout">
+          <p class="tag">Uwaga</p>
+          <h3>Równe części to podstawa</h3>
+          <p>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części. Jeśli Kuba ukroi sobie wielki kawał, a Zosi zostawi okruszek, to nie są już „czwarte części” pizzy.</p>
+        </aside>
+      </section>
+
+      <section class="part" data-title="Jak zapisujemy ułamek" aria-labelledby="p3">
+        <h2 class="part-h" id="p3"><span class="pn" aria-hidden="true">3</span>Jak zapisujemy ułamek</h2>
+        <div class="prose"><p>Każdy ułamek ma trzy elementy. Zobacz je na przykładzie <span data-f="3/4">3/4</span>.</p></div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th scope="col">Element</th><th scope="col">W&nbsp;3/4</th><th scope="col">Co oznacza</th></tr></thead>
+            <tbody>
+              <tr><td><strong>licznik</strong><br><span class="muted">liczba nad kreską</span></td><td class="c">3</td><td>ile części bierzemy</td></tr>
+              <tr><td><strong>kreska ułamkowa</strong></td><td class="c">—</td><td>oddziela licznik od mianownika</td></tr>
+              <tr><td><strong>mianownik</strong><br><span class="muted">liczba pod kreską</span></td><td class="c">4</td><td>na ile równych części podzielono całość</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="callout">
+          <p class="tag">Zapamiętaj</p>
+          <h3>Sposób na zapamiętanie</h3>
+          <p><strong>Mianownik</strong> mianuje, czyli nazywa części: czwarte, piąte, ósme. <strong>Licznik</strong> je liczy: jedna, dwie, trzy…</p>
+        </aside>
+        <div class="prose"><h3>Tak czytamy ułamki</h3></div>
+        <ul class="reads">
+          <li><span data-f="1/2">1/2</span><span class="w">jedna druga (połowa)</span></li>
+          <li><span data-f="1/4">1/4</span><span class="w">jedna czwarta (ćwierć)</span></li>
+          <li><span data-f="3/4">3/4</span><span class="w">trzy czwarte</span></li>
+          <li><span data-f="2/5">2/5</span><span class="w">dwie piąte</span></li>
+          <li><span data-f="5/8">5/8</span><span class="w">pięć ósmych</span></li>
+          <li><span data-f="7/10">7/10</span><span class="w">siedem dziesiątych</span></li>
+        </ul>
+      </section>
+
+      <section class="part" data-title="Sprawdź się" aria-labelledby="p4">
+        <h2 class="part-h" id="p4"><span class="pn" aria-hidden="true">4</span>Sprawdź się</h2>
+        <div id="quiz"></div>
+      </section>
+
+      <section class="part" data-title="Podsumowanie" aria-labelledby="p5">
+        <h2 class="part-h" id="p5"><span class="pn" aria-hidden="true">5</span>Podsumowanie</h2>
+        <ol class="sumlist">
+          <li>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części.</li>
+          <li><strong>Mianownik</strong> mówi, na ile części podzielono całość, a <strong>licznik</strong> – ile części bierzemy.</li>
+          <li>Gdy licznik jest równy mianownikowi, ułamek jest równy <strong>1</strong>.</li>
+        </ol>
+        <button class="nextcard" type="button" data-note="To makieta – następna lekcja nie jest narysowana.">
+          <span class="nextcard-th" id="next-th" aria-hidden="true"></span>
+          <span><span class="eyebrow">Następna scena · lekcja 6.2</span><span class="nextcard-t">Ułamki na osi liczbowej</span></span>
+          <span class="nextcard-a" aria-hidden="true">→</span>
+        </button>
+        <a class="backlink" href="#/podrecznik">← Wróć do rozdziału „Ułamki zwykłe”</a>
+      </section>
+    </article>
+  </section>
+</main>
+
+<!-- dok + pasek części lekcji -->
+<div class="dockwrap">
+  <div class="partbar" id="partbar" role="group" aria-label="Części lekcji" hidden>
+    <button type="button" id="part-prev" aria-label="Poprzednia część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+    <span class="partbar-l" id="part-l">1/5 · Pizza dla czterech osób</span>
+    <button type="button" id="part-next" aria-label="Następna część"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    <span class="partbar-p" aria-hidden="true"><i id="part-p"></i></span>
+  </div>
+  <nav class="dock" aria-label="Główna">
+    <a href="#/" data-nav="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/></svg>Start</a>
+    <a href="#/podrecznik" data-nav="nauka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>Nauka</a>
+    <button type="button" data-note><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="9" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 7.4 7.6 1.2M6.7 9.1l2.6 6.8M16.5 10.7l-5 5.7"/></svg>Mapa</button>
+    <button type="button" data-note><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7zM14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg>Podstawy</button>
+    <button type="button" id="dock-search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>Szukaj</button>
+  </nav>
+</div>
+
+<p class="note" id="note" role="status" aria-live="polite"></p>
+
+<!-- paleta poleceń -->
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Szukaj w podręcznikach" hidden>
+  <div class="pal-box">
+    <div class="pal-top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>
+      <input id="pal-in" type="text" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Szukaj lekcji, rozdziału, podręcznika…" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-label="Szukaj">
+      <button type="button" id="pal-close" aria-label="Zamknij"><kbd>Esc</kbd></button>
+    </div>
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="Wyniki"></ul>
+    <div class="pal-foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> wybierz</span><span><kbd>Enter</kbd> otwórz</span><span><kbd>Esc</kbd> zamknij</span></div>
+  </div>
+</div>
+
+<script>
+/* przerwane przejście widoku (np. zmiana rozmiaru okna w trakcie) nie jest błędem */
+window.__vt = function (t) { if (t && t.ready) t.ready.catch(function () {}); if (t && t.finished) t.finished.catch(function () {}); return t; };
+</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var NS = 'http://www.w3.org/2000/svg';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var view = '';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function lekcji(n) { var a = n % 10, b = n % 100; return n + ' ' + (n === 1 ? 'lekcja' : (a >= 2 && a <= 4 && (b < 12 || b > 14)) ? 'lekcje' : 'lekcji'); }
+
+  /* ───────── dane ───────── */
+  var BOOKS = [
+    { s: 'Matematyka', k: 'klasa IV', sch: 'Szkoła podstawowa', n: 106, v: '0.5.0', g: 'mat', real: true },
+    { s: 'Matematyka', k: 'klasa V', sch: 'Szkoła podstawowa', n: 56, v: '0.3.0', g: 'mat' },
+    { s: 'Biologia', k: 'klasa VII', sch: 'Szkoła podstawowa', n: 62, v: '0.1.1', g: 'bio' },
+    { s: 'Fizyka', k: 'klasa VII', sch: 'Szkoła podstawowa', n: 37, v: '0.5.0', g: 'fiz' },
+    { s: 'Fizyka', k: 'klasa VIII', sch: 'Szkoła podstawowa', n: 40, v: '0.1.1', g: 'fiz' },
+    { s: 'Biologia', k: 'klasa 1', sch: 'Liceum · zakres podstawowy', n: 15, v: '0.6.0', g: 'bio' },
+    { s: 'Fizyka', k: 'klasa 1', sch: 'Liceum · zakres podstawowy', n: 18, v: '0.5.0', g: 'fiz' },
+    { s: 'Matematyka', k: 'klasa 1', sch: 'Liceum · zakres podstawowy', n: 14, v: '0.6.0', g: 'mat' }
+  ];
+  var CHAPTERS = [
+    { t: 'Liczby naturalne bez tajemnic', n: 8, s: 'Klocki, liczydło i oś liczbowa: jak dziesięć cyfr wystarcza do zapisania każdej liczby.' },
+    { t: 'Dodawanie i odejmowanie', n: 11, s: 'Rachunek w pamięci, sprytne strategie, szacowanie i zadania tekstowe krok po kroku.' },
+    { t: 'Mnożenie i dzielenie', n: 17, s: 'Równe grupy, prostokąty i sprytne rozkłady. Reszty, potęgi, kolejność działań.' },
+    { t: 'Czas i pieniądze', n: 8, s: 'Kalendarz, zegar, rozkład jazdy, złote i grosze.' },
+    { t: 'Figury na płaszczyźnie', n: 14, s: 'Od punktu do koła: proste, odcinki, kąty, wielokąty, prostokąt, kwadrat i obwody.' },
+    { t: 'Ułamki zwykłe', n: 12, s: 'Część całości, iloraz, oś liczbowa i liczby mieszane – z pizzą, czekoladą i laboratorium ułamków.' },
+    { t: 'Długość i masa', n: 7, s: 'Milimetr, metr i kilometr, skala i plan, gramy i kilogramy.' },
+    { t: 'Ułamki dziesiętne – pierwsze kroki', n: 9, s: 'Przecinek, który zmienia wszystko: dziesiąte i setne części.' },
+    { t: 'Pole prostokąta i kwadratu', n: 6, s: 'Ile kwadracików zmieści się w środku? Jednostki pola.' },
+    { t: 'Prostopadłościany i sześciany', n: 6, s: 'Bryły wokół nas: ściany, krawędzie, wierzchołki, siatki.' },
+    { t: 'Dane wokół nas', n: 4, s: 'Tabele, diagramy i własne badanie w klasie.' },
+    { t: 'Na koniec roku', n: 4, s: 'Wielka powtórka, sprawdzian roczny i łamigłówki na wakacje.' }
+  ];
+  var L1 = [
+    { t: 'Dziesięć cyfr i system dziesiątkowy', m: 45, th: ['bar', 10, 3] },
+    { t: 'Duże liczby: tysiące i miliony', m: 45, th: ['bar', 7, 4] },
+    { t: 'Porównywanie liczb naturalnych', m: 45, th: ['bars2', 6, 4, 6, 5] },
+    { t: 'Liczby naturalne na osi liczbowej', m: 45, th: ['axis', 5, 3] },
+    { t: 'Zaokrąglanie liczb naturalnych', m: 45, th: ['axis', 10, 7] },
+    { t: 'Jak liczyli Rzymianie – system rzymski', m: 45, th: ['bar', 3, 1] },
+    { t: 'Powtórka: liczby naturalne', m: 45, k: 'powtórka', th: ['dots'] },
+    { t: 'Sprawdzian: liczby naturalne', m: 45, k: 'sprawdzian', th: ['list'] }
+  ];
+  var L6 = [
+    { t: 'Ułamek – część całości', m: 45, th: ['pie', 4, 3] },
+    { t: 'Ułamki na osi liczbowej', m: 45, th: ['axis', 4, 3] },
+    { t: 'Ułamek jako wynik dzielenia', m: 45, th: ['dots'] },
+    { t: 'Ułamki niewłaściwe i liczby mieszane', m: 90, th: ['two', 2, 1] },
+    { t: 'Porównywanie ułamków o jednakowych licznikach lub mianownikach', m: 45, th: ['bars2', 4, 1, 4, 3] },
+    { t: 'Ułamki równe – ta sama część, inny zapis', m: 45, th: ['bars2', 2, 1, 4, 2] },
+    { t: 'Dodawanie i odejmowanie ułamków o jednakowych mianownikach', m: 45, th: ['bar', 5, 3] },
+    { t: 'Dodawanie i odejmowanie liczb mieszanych', m: 45, th: ['two', 4, 3] },
+    { t: 'Pół godziny, ćwierć kilograma – ułamek danej wielkości', m: 45, th: ['pie', 2, 1] },
+    { t: 'Projekt: ułamki w kuchni', m: 90, k: 'projekt', th: ['bar', 6, 4] },
+    { t: 'Powtórka: ułamki zwykłe', m: 45, k: 'powtórka', th: ['dots'] },
+    { t: 'Sprawdzian: ułamki zwykłe', m: 45, k: 'sprawdzian', th: ['list'] }
+  ];
+  var STEPS = [
+    { t: 'Całość', d: 1, n: 0, x: 'Cała, niepokrojona pizza – to <strong>całość</strong>. Zapisujemy ją jako 1.' },
+    { t: 'Mianownik', d: 4, n: 0, x: 'Kroimy pizzę na <strong>4 równe</strong> kawałki. Liczba kawałków trafia <strong>pod kreskę</strong> – to <strong>mianownik</strong>.' },
+    { t: 'Licznik', d: 4, n: 1, x: 'Ola bierze <strong>1</strong> kawałek. Liczba wziętych kawałków trafia <strong>nad kreskę</strong> – to <strong>licznik</strong>: {1/4}.' },
+    { t: 'Trzy czwarte', d: 4, n: 3, x: 'Trzy kawałki z czterech to {3/4}. Został jeden kawałek, czyli {1/4}.' },
+    { t: 'Cała pizza', d: 4, n: 4, x: 'Wszystkie 4 kawałki to {4/4} – cała pizza. Gdy licznik jest równy mianownikowi, ułamek to <strong>1</strong>.' },
+    { t: 'Inne krojenie', d: 8, n: 6, x: 'Kroimy na <strong>8</strong> kawałków i bierzemy <strong>6</strong>. To {6/8} – tyle samo co {3/4}!' }
+  ];
+  var QUIZ = [
+    { q: 'Pizzę pokrojono na 8 równych kawałków. Zjedzono 3. Jaki ułamek pizzy zjedzono?', o: [
+      [3, 8, true, 'Mianownik 8 – na tyle równych części pokrojono pizzę. Licznik 3 – tyle zjedzono.'],
+      [8, 3, false, 'Tu liczby zamieniły się miejscami: pod kreską ma być liczba wszystkich kawałków.'],
+      [3, 5, false, '5 to kawałki, które zostały. Pod kreską zapisujemy wszystkie równe części – 8.']
+    ] },
+    { q: 'Który zapis oznacza całą pizzę pokrojoną na 4 kawałki?', o: [
+      [1, 4, false, 'To jeden kawałek z czterech, czyli ćwierć pizzy.'],
+      [4, 4, true, 'Cztery kawałki z czterech: licznik jest równy mianownikowi, więc to cała pizza – 1.'],
+      [4, 1, false, 'Pod kreską jest 1, czyli pizza nie została pokrojona. Taki zapis oznaczałby cztery całe pizze.']
+    ] }
+  ];
+
+  /* ───────── zapis słowny i ułamki piętrowe ───────── */
+  var NUM = ['zero', 'jedna', 'dwie', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć', 'jedenaście', 'dwanaście'];
+  var D1 = ['druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta', 'jedenasta', 'dwunasta'];
+  var D2 = ['drugie', 'trzecie', 'czwarte', 'piąte', 'szóste', 'siódme', 'ósme', 'dziewiąte', 'dziesiąte', 'jedenaste', 'dwunaste'];
+  var D5 = ['drugich', 'trzecich', 'czwartych', 'piątych', 'szóstych', 'siódmych', 'ósmych', 'dziewiątych', 'dziesiątych', 'jedenastych', 'dwunastych'];
+  function words(n, d) {
+    if (d === 1) return n === 0 ? 'zero' : 'jedna cała';
+    var f = n === 1 ? D1 : (n >= 2 && n <= 4) ? D2 : D5;
+    return NUM[n] + ' ' + f[d - 2] + (n === d ? ' = 1' : '');
+  }
+  function fracLabel(n, d) { return n + ' nad kreską, ' + d + ' pod kreską'; }
+  function fracInner(n, d) { return '<span>' + n + '</span><i aria-hidden="true"></i><span>' + d + '</span>'; }
+  function F(n, d) { return '<span class="frac" role="img" aria-label="' + fracLabel(n, d) + '">' + fracInner(n, d) + '</span>'; }
+  function withFracs(s) { return s.replace(/\{(\d+)\/(\d+)\}/g, function (_, n, d) { return F(n, d); }); }
+  $$('[data-f]').forEach(function (el) {
+    var p = el.getAttribute('data-f').split('/');
+    el.classList.add('frac'); el.setAttribute('role', 'img'); el.setAttribute('aria-label', fracLabel(p[0], p[1]));
+    el.innerHTML = fracInner(p[0], p[1]);
+  });
+
+  /* ───────── notka makiety ───────── */
+  var noteEl = $('#note'), noteT = 0;
+  function note(msg) {
+    noteEl.textContent = msg || 'To makieta – ten widok nie jest narysowany.';
+    noteEl.classList.add('on');
+    clearTimeout(noteT);
+    noteT = setTimeout(function () { noteEl.classList.remove('on'); }, 2800);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-note]') : null;
+    if (t) { e.preventDefault(); note(t.getAttribute('data-note')); }
+  });
+
+  /* ───────── model: pizza ───────── */
+  function pt(r, a) { return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+  function wedge(r, a0, a1) { return 'M0 0L' + pt(r, a0) + 'A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > Math.PI ? 1 : 0) + ' 1 ' + pt(r, a1) + 'Z'; }
+  function makePizza(g) {
+    var R = 96, r = 84, OFF = 13, d = 0;
+    function build(dd) {
+      d = dd;
+      while (g.firstChild) g.removeChild(g.firstChild);
+      for (var i = 0; i < d; i++) {
+        var s = document.createElementNS(NS, 'g');
+        s.setAttribute('class', 'sl');
+        if (d === 1) {
+          s.innerHTML = '<circle class="cr" r="' + R + '"/><circle class="tp" r="' + r + '"/>';
+          s.style.setProperty('--tx', '0px'); s.style.setProperty('--ty', '0px');
+        } else {
+          var a0 = -Math.PI / 2 + i * 2 * Math.PI / d, a1 = a0 + 2 * Math.PI / d, m = (a0 + a1) / 2;
+          s.innerHTML = '<path class="cr" d="' + wedge(R, a0, a1) + '"/><path class="tp" d="' + wedge(r, a0, a1) + '"/>';
+          s.style.setProperty('--tx', (OFF * Math.cos(m)).toFixed(2) + 'px');
+          s.style.setProperty('--ty', (OFF * Math.sin(m)).toFixed(2) + 'px');
+        }
+        g.appendChild(s);
+      }
+    }
+    return {
+      set: function (dd, n) {
+        if (dd !== d) { build(dd); if (g.firstChild) void window.getComputedStyle(g.firstChild).transform; }
+        var whole = n === d;
+        for (var i = 0; i < g.childNodes.length; i++) {
+          var c = g.childNodes[i].classList;
+          c.toggle('on', i < n);
+          c.toggle('out', i < n && !whole && d > 1);   /* cała pizza wraca do środka */
+        }
+      }
+    };
+  }
+
+  /* ───────── START: scena bohatera ───────── */
+  var heroPizza = makePizza($('#hero-slices'));
+  var heroSubs = $('#hero-subs'), heroPauseBtn = $('#hero-pause');
+  var heroModel = 'ulamek', heroPaused = reduce.matches, heroVisible = true, heroN = 3, heroTimer = 0;
+  var ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg>';
+
+  var pend = (function () {
+    var svg = $('#m-wahadlo'), rod = $('.p-rod', svg), bob = $('.p-bob', svg), sh = $('.p-sh', svg);
+    var L = 215, PY = -128, W2 = Math.pow(2 * Math.PI / 2.5, 2);
+    var th = 0.38, om = 0, last = 0, raf = 0, run = false;
+    function draw() {
+      var x = L * Math.sin(th), y = PY + L * Math.cos(th);
+      rod.setAttribute('x2', x.toFixed(1)); rod.setAttribute('y2', y.toFixed(1));
+      bob.setAttribute('cx', x.toFixed(1)); bob.setAttribute('cy', y.toFixed(1));
+      sh.setAttribute('cx', (x * 0.94).toFixed(1));
+    }
+    function tick(t) {
+      if (!run) return;
+      var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+      for (var i = 0; i < 4; i++) { om += -W2 * Math.sin(th) * (dt / 4); th += om * (dt / 4); }
+      draw();
+      raf = requestAnimationFrame(tick);
+    }
+    draw();
+    return {
+      start: function () { if (run) return; run = true; last = performance.now(); raf = requestAnimationFrame(tick); },
+      stop: function () { run = false; cancelAnimationFrame(raf); }
+    };
+  })();
+
+  function heroCaption() {
+    if (heroModel === 'ulamek') heroSubs.innerHTML = F(heroN, 4) + '<span>' + words(heroN, 4) + '</span>';
+    else heroSubs.textContent = 'Wahadło. Im dłuższa nić, tym wolniejszy ruch.';
+  }
+  function heroSync() {
+    clearInterval(heroTimer); pend.stop();
+    heroPauseBtn.innerHTML = heroPaused ? ICON_PLAY : ICON_PAUSE;
+    heroPauseBtn.setAttribute('aria-label', heroPaused ? 'Wznów ruch' : 'Wstrzymaj ruch');
+    if (view !== 'start' || heroPaused || !heroVisible || document.hidden) return;
+    if (heroModel === 'ulamek') {
+      heroTimer = setInterval(function () { heroN = heroN % 4 + 1; heroPizza.set(4, heroN); heroCaption(); }, 2400);
+    } else pend.start();
+  }
+  $$('.seg [data-model]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      heroModel = b.getAttribute('data-model');
+      $$('.seg [data-model]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      $('#m-ulamek').classList.toggle('is-on', heroModel === 'ulamek');
+      $('#m-wahadlo').classList.toggle('is-on', heroModel === 'wahadlo');
+      heroCaption(); heroSync();
+    });
+  });
+  heroPauseBtn.addEventListener('click', function () { heroPaused = !heroPaused; heroSync(); });
+  document.addEventListener('visibilitychange', heroSync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { heroVisible = es[es.length - 1].isIntersecting; heroSync(); }).observe($('#hero'));
+  }
+  heroPizza.set(4, heroN); heroCaption();
+
+  /* taśma filmowa */
+  var film = $('#film');
+  film.innerHTML = BOOKS.map(function (b) {
+    var inner = '<svg class="glyph" aria-hidden="true"><use href="#g-' + b.g + '"/></svg>' +
+      '<span class="card-sch">' + esc(b.sch) + '</span><span class="card-s">' + esc(b.s) + '</span>' +
+      '<span class="card-k">' + esc(b.k) + '</span><span class="card-n">' + lekcji(b.n) + ' · wersja ' + b.v + '</span>';
+    return '<li>' + (b.real ? '<a class="card" href="#/podrecznik">' + inner + '</a>'
+      : '<button class="card" type="button" data-note="To makieta – narysowany jest tylko podręcznik „Matematyka, klasa IV”.">' + inner + '</button>') + '</li>';
+  }).join('');
+  function filmBy(dir) {
+    var c = $('li', film), w = c ? c.getBoundingClientRect().width + 16 : 240;
+    film.scrollBy({ left: dir * w * 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+  }
+  $('#film-prev').addEventListener('click', function () { filmBy(-1); });
+  $('#film-next').addEventListener('click', function () { filmBy(1); });
+
+  /* ───────── miniatury scen ───────── */
+  var A = '#FFB23E', G = '#484B56', T = '#8E8C85', SBG = '#131418';
+  function pieMini(cx, cy, r, d, n) {
+    if (d === 1) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (n ? A : G) + '"/>';
+    var out = '';
+    for (var i = 0; i < d; i++) {
+      var a0 = -Math.PI / 2 + i * 2 * Math.PI / d, a1 = a0 + 2 * Math.PI / d;
+      out += '<path d="M' + cx + ' ' + cy + 'L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) +
+        'A' + r + ' ' + r + ' 0 ' + ((a1 - a0) > Math.PI ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) +
+        'Z" fill="' + (i < n ? A : G) + '" stroke="' + SBG + '" stroke-width="1"/>';
+    }
+    return out;
+  }
+  function barMini(y, h, d, n) {
+    var w = 46 / d, out = '';
+    for (var i = 0; i < d; i++) out += '<rect x="' + (13 + i * w).toFixed(1) + '" y="' + y + '" width="' + Math.max(1.5, w - 1.5).toFixed(1) + '" height="' + h + '" rx="1.5" fill="' + (i < n ? A : G) + '"/>';
+    return out;
+  }
+  function thumb(k) {
+    var m = '', a = k[1], b = k[2], i;
+    if (k[0] === 'pie') m = pieMini(36, 24, 15, a, b);
+    else if (k[0] === 'axis') {
+      m = '<path d="M11 26H61" stroke="' + T + '" stroke-width="1.5" stroke-linecap="round"/>';
+      for (i = 0; i <= a; i++) m += '<path d="M' + (14 + i * 44 / a).toFixed(1) + ' 22v8" stroke="' + T + '" stroke-width="1.2" stroke-linecap="round"/>';
+      m += '<circle cx="' + (14 + b * 44 / a).toFixed(1) + '" cy="26" r="3.8" fill="' + A + '"/>';
+    }
+    else if (k[0] === 'bar') m = barMini(18, 13, a, b);
+    else if (k[0] === 'bars2') m = barMini(13, 9, a, b) + barMini(27, 9, k[3], k[4]);
+    else if (k[0] === 'two') m = pieMini(24, 24, 11, 1, 1) + pieMini(49, 24, 11, a, b);
+    else if (k[0] === 'dots') m = pieMini(17, 24, 8, 4, 3) + pieMini(36, 24, 8, 4, 3) + pieMini(55, 24, 8, 4, 3);
+    else for (i = 0; i < 3; i++) m += '<path d="M15 ' + (15 + i * 9) + 'l2.4 2.4 4.2-4.6" fill="none" stroke="' + (i < 2 ? A : T) + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 ' + (15.5 + i * 9) + 'h' + (28 - i * 6) + '" stroke="' + G + '" stroke-width="3" stroke-linecap="round"/>';
+    return '<svg class="th" viewBox="0 0 72 54" aria-hidden="true"><rect width="72" height="54" rx="9" fill="' + SBG + '"/><ellipse cx="36" cy="45" rx="27" ry="5" fill="#FFEED2" opacity=".07"/>' + m + '</svg>';
+  }
+  $('#next-th').innerHTML = thumb(['axis', 4, 3]);
+
+  /* ───────── SPIS TREŚCI ───────── */
+  var axis = $('#axis'), chap = $('#chap'), chSel = 5;
+  var CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8.3 3 3 6-6.6"/></svg>';
+  function chState(i) { return i < 5 ? 'done' : i === 5 ? 'cur' : 'todo'; }
+  function renderAxis() {
+    axis.innerHTML = CHAPTERS.map(function (c, i) {
+      var st = chState(i), sr = st === 'done' ? ' (ukończony)' : st === 'cur' ? ' (w toku)' : '';
+      return '<li><button type="button" class="ax ' + st + '" data-i="' + i + '" aria-pressed="' + (i === chSel) + '">' +
+        '<span class="ax-dot" aria-hidden="true"></span><span class="ax-n">' + (i + 1) + '</span>' +
+        '<span class="ax-t">' + esc(c.t) + '<span class="vh">' + sr + '</span></span><span class="ax-c" aria-hidden="true">' + c.n + '</span></button></li>';
+    }).join('');
+    var on = $('.ax[aria-pressed="true"]', axis);
+    if (on && axis.scrollWidth > axis.clientWidth) axis.scrollLeft = on.offsetLeft - (axis.clientWidth - on.offsetWidth) / 2;
+  }
+  function lessonsOf(i) {
+    if (i === 5) return L6;
+    if (i === 0) return L1;
+    var kinds = [['bar', 5, 2], ['axis', 4, 1], ['pie', 3, 1], ['bars2', 5, 2, 5, 4], ['axis', 6, 4], ['pie', 6, 5]], out = [];
+    for (var j = 0; j < CHAPTERS[i].n; j++) out.push({ t: 'Temat ' + (i + 1) + '.' + (j + 1), m: 45, th: kinds[(i + j) % kinds.length], ph: true });
+    return out;
+  }
+  function renderChapter() {
+    var c = CHAPTERS[chSel], st = chState(chSel), list = lessonsOf(chSel);
+    var label = st === 'done' ? 'ukończony' : st === 'cur' ? 'w toku' : 'przed Tobą';
+    var html = '<header class="chap-head"><p class="eyebrow">Rozdział ' + (chSel + 1) + ' · ' + label + ' · ' + lekcji(c.n) + '</p>' +
+      '<h2>' + esc(c.t) + '</h2><p class="sum">' + esc(c.s) + '</p>' +
+      (list[0].ph ? '<p class="chap-note">W makiecie pełne tytuły lekcji mają rozdziały 1 i 6.</p>' : '') + '</header><ol class="rows">';
+    list.forEach(function (l, j) {
+      var cur = chSel === 5 && j === 0, done = st === 'done';
+      var body = thumb(l.th) + '<span><span class="row-t"><span class="row-n">' + (chSel + 1) + '.' + (j + 1) + '</span>' + esc(l.t) + '</span>' +
+        '<span class="row-m">' + l.m + ' min · ' + (l.k || 'lekcja') + '</span></span>' +
+        '<span class="row-s">' + (cur ? '<span class="pill">Wznów</span>' : done ? CHECK + '<span class="lbl">ukończona</span>' : '') + '</span>';
+      html += '<li>' + (cur ? '<a class="row cur" href="#/lekcja">' + body + '</a>'
+        : '<button type="button" class="row" data-note="To makieta – narysowana jest tylko lekcja 6.1.">' + body + '</button>') + '</li>';
+    });
+    chap.innerHTML = html + '</ol>';
+  }
+  axis.addEventListener('click', function (e) {
+    var b = e.target.closest('.ax'); if (!b) return;
+    chSel = +b.getAttribute('data-i');
+    $$('.ax', axis).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    renderChapter();
+  });
+
+  /* ───────── LEKCJA: przyklejona scena ───────── */
+  var lessonPizza = makePizza($('#st-slices'));
+  var stepsEl = $('#steps'), stLabel = $('#st-label'), stFrac = $('#st-frac'), stN = $('#st-n'), stD = $('#st-d'), stSubs = $('#st-subs');
+  var rD = $('#r-d'), rN = $('#r-n'), oD = $('#o-d'), oN = $('#o-n'), stepIdx = -1;
+  stepsEl.innerHTML = STEPS.map(function (s, i) {
+    return '<li><button type="button" class="step" data-i="' + i + '"><span class="step-k">Krok ' + (i + 1) + ' · ' + s.t + '</span><span class="step-x">' + withFracs(s.x) + '</span></button></li>';
+  }).join('');
+  var stepBtns = $$('.step', stepsEl);
+
+  function rangeFill() {
+    [rD, rN].forEach(function (r) {
+      var min = +r.min, max = +r.max;
+      r.style.setProperty('--p', (max > min ? (r.value - min) / (max - min) * 100 : 0) + '%');
+    });
+    oD.textContent = rD.value; oN.textContent = rN.value;
+    var w = words(+rN.value, +rD.value);
+    rD.setAttribute('aria-valuetext', rD.value + ' – ułamek: ' + w);
+    rN.setAttribute('aria-valuetext', rN.value + ' – ułamek: ' + w);
+  }
+  function stageSet(d, n, label) {
+    lessonPizza.set(d, n);
+    stN.textContent = n; stD.textContent = d;
+    stFrac.setAttribute('aria-label', fracLabel(n, d));
+    stSubs.textContent = words(n, d);
+    stLabel.textContent = label;
+  }
+  function stepGo(i) {
+    var s = STEPS[i]; stepIdx = i;
+    stepBtns.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    rD.value = s.d; rN.max = s.d; rN.value = s.n; rangeFill();
+    stageSet(s.d, s.n, 'Krok ' + (i + 1) + ' z ' + STEPS.length + ' · ' + s.t);
+  }
+  function fromSliders() {
+    var d = +rD.value; rN.max = d; if (+rN.value > d) rN.value = d;
+    stepIdx = -1;
+    stepBtns.forEach(function (b) { b.removeAttribute('aria-current'); });
+    rangeFill();
+    stageSet(d, +rN.value, 'Twoje ustawienie');
+  }
+  stepsEl.addEventListener('click', function (e) { var b = e.target.closest('.step'); if (b) stepGo(+b.getAttribute('data-i')); });
+  rD.addEventListener('input', fromSliders);
+  rN.addEventListener('input', fromSliders);
+
+  /* scena przyjmuje stan kroku, który jest w środku czytanego obszaru */
+  var stepIO = null, mqMobile = window.matchMedia('(max-width: 899px)');
+  function makeStepIO() {
+    if (stepIO) stepIO.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    stepIO = new IntersectionObserver(function (es) {
+      var pick = -1;
+      es.forEach(function (e) { if (e.isIntersecting) pick = Math.max(pick, +e.target.getAttribute('data-i')); });
+      if (pick >= 0 && pick !== stepIdx && view === 'lekcja') stepGo(pick);
+    }, { rootMargin: mqMobile.matches ? '-62% 0px -30% 0px' : '-45% 0px -45% 0px', threshold: 0 });
+    stepBtns.forEach(function (b) { stepIO.observe(b); });
+  }
+  if (mqMobile.addEventListener) mqMobile.addEventListener('change', makeStepIO);
+  makeStepIO();
+  stepGo(0);
+
+  /* quiz */
+  var quizEl = $('#quiz');
+  var MARK_OK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.4 3.6 3.6 7.4-8"/></svg>';
+  var MARK_BAD = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></svg>';
+  quizEl.innerHTML = QUIZ.map(function (q, qi) {
+    return '<div class="q" data-q="' + qi + '"><p class="q-n">Pytanie ' + (qi + 1) + ' z ' + QUIZ.length + '</p><p class="q-t" id="q-' + qi + '">' + esc(q.q) + '</p>' +
+      '<div class="q-o" role="group" aria-labelledby="q-' + qi + '">' + q.o.map(function (o, oi) {
+        return '<button type="button" class="opt" data-o="' + oi + '"><span class="opt-k" aria-hidden="true">' + 'ABC'.charAt(oi) + '</span>' + F(o[0], o[1]) + '<span class="opt-m" aria-hidden="true"></span></button>';
+      }).join('') + '</div><p class="q-f" role="status" aria-live="polite"></p></div>';
+  }).join('');
+  quizEl.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt'); if (!b || b.disabled) return;
+    var box = b.closest('.q'), q = QUIZ[+box.getAttribute('data-q')], o = q.o[+b.getAttribute('data-o')], fb = $('.q-f', box);
+    if (box.getAttribute('data-done')) return;
+    b.classList.add(o[2] ? 'ok' : 'bad');
+    $('.opt-m', b).innerHTML = o[2] ? MARK_OK : MARK_BAD;
+    fb.className = 'q-f ' + (o[2] ? 'ok' : 'bad');
+    fb.innerHTML = '<b>' + (o[2] ? 'Dobrze.' : 'Jeszcze nie.') + '</b> ' + esc(o[3]) + (o[2] ? '' : ' Spróbuj jeszcze raz.');
+    if (o[2]) {
+      box.setAttribute('data-done', '1');
+      $$('.opt', box).forEach(function (x) { if (x !== b) x.disabled = true; });
+    }
+  });
+
+  /* części lekcji: pasek nad dokiem + spis-kotwice u góry */
+  var lesson = $('#lesson'), parts = $$('.part', lesson), partbar = $('#partbar');
+  var partL = $('#part-l'), partP = $('#part-p'), partPrev = $('#part-prev'), partNext = $('#part-next');
+  var agendaBtns = $$('#agenda button'), partIdx = 0, partTick = 0;
+  function trackParts() {
+    partTick = 0;
+    if (view !== 'lekcja') return;
+    var y = window.innerHeight * 0.42, cur = 0;
+    parts.forEach(function (p, i) { if (p.getBoundingClientRect().top <= y) cur = i; });
+    partIdx = cur;
+    partL.textContent = (cur + 1) + '/' + parts.length + ' · ' + parts[cur].getAttribute('data-title');
+    partPrev.disabled = cur === 0; partNext.disabled = cur === parts.length - 1;
+    agendaBtns.forEach(function (b, i) { if (i === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var r = lesson.getBoundingClientRect(), span = r.height - window.innerHeight;
+    partP.style.width = (span > 0 ? Math.min(1, Math.max(0, -r.top / span)) * 100 : 0).toFixed(1) + '%';
+  }
+  function partsLater() { if (!partTick) partTick = requestAnimationFrame(trackParts); }
+  function partGo(i) {
+    i = Math.max(0, Math.min(parts.length - 1, i));
+    parts[i].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  }
+  window.addEventListener('scroll', partsLater, { passive: true });
+  window.addEventListener('resize', partsLater);
+  partPrev.addEventListener('click', function () { partGo(partIdx - 1); });
+  partNext.addEventListener('click', function () { partGo(partIdx + 1); });
+  agendaBtns.forEach(function (b) { b.addEventListener('click', function () { partGo(+b.getAttribute('data-part')); }); });
+
+  /* ───────── paleta poleceń ───────── */
+  var pal = $('#pal'), palIn = $('#pal-in'), palList = $('#pal-list');
+  var palOpen = false, palItems = [], palAct = 0, palBack = null, INDEX = [];
+  function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l'); }
+  function go(h) { if (location.hash === h || (h === '#/' && (!location.hash || location.hash === '#'))) return; location.hash = h; }
+  function add(g, t, h, fn) { INDEX.push({ g: g, t: t, h: h, fn: fn, key: norm(g + ' ' + t + ' ' + h) }); }
+  add('Widoki', 'Start', 'strona główna', function () { go('#/'); });
+  add('Widoki', 'Spis treści – Matematyka, klasa IV', 'podręcznik', function () { go('#/podrecznik'); });
+  add('Widoki', 'Lekcja 6.1 – Ułamek – część całości', 'lekcja z modelem', function () { go('#/lekcja'); });
+  add('Widoki', 'Mapa', 'mapa wiedzy', null);
+  add('Widoki', 'Podstawy programowe', 'wymagania', null);
+  add('Widoki', 'O projekcie', 'informacje', null);
+  BOOKS.forEach(function (b) { add('Podręczniki', b.s + ' · ' + b.k, b.sch.split(' · ')[0] + ' · ' + lekcji(b.n), b.real ? function () { go('#/podrecznik'); } : null); });
+  CHAPTERS.forEach(function (c, i) {
+    add('Rozdziały · Matematyka IV', 'Rozdział ' + (i + 1) + ' · ' + c.t, lekcji(c.n), function () {
+      chSel = i;
+      if (view === 'podrecznik') { renderAxis(); renderChapter(); window.scrollTo(0, 0); }
+      go('#/podrecznik');
+    });
+  });
+  L6.forEach(function (l, i) { add('Lekcje · Ułamki zwykłe', '6.' + (i + 1) + ' ' + l.t, l.m + ' min', i === 0 ? function () { go('#/lekcja'); } : null); });
+
+  function palMark() {
+    $$('.pal-o', palList).forEach(function (li) {
+      var on = +li.getAttribute('data-i') === palAct;
+      li.setAttribute('aria-selected', String(on));
+      if (on) li.scrollIntoView({ block: 'nearest' });
+    });
+    if (palItems.length) palIn.setAttribute('aria-activedescendant', 'pal-o-' + palAct); else palIn.removeAttribute('aria-activedescendant');
+  }
+  function palRender() {
+    var q = norm(palIn.value.trim()), toks = q ? q.split(/\s+/) : [], html = '', g = '';
+    palItems = INDEX.filter(function (it) { return toks.every(function (t) { return it.key.indexOf(t) >= 0; }); });
+    palItems.forEach(function (it, i) {
+      if (it.g !== g) { g = it.g; html += '<li class="pal-g" role="presentation">' + esc(g) + '</li>'; }
+      html += '<li class="pal-o" role="option" id="pal-o-' + i + '" data-i="' + i + '" aria-selected="false"><span class="pal-t">' + esc(it.t) + '</span>' +
+        '<span class="pal-h">' + esc(it.h) + '</span>' + (it.fn ? '<span class="pal-go" aria-hidden="true">↵</span>' : '<span class="pal-mk">makieta</span>') + '</li>';
+    });
+    if (!palItems.length) html = '<li class="pal-none" role="presentation">Nic nie znaleziono. Spróbuj: „ułamki”, „fizyka”, „rozdział 6”.</li>';
+    palList.innerHTML = html; palList.scrollTop = 0;
+    palAct = 0; palMark();
+  }
+  function palShow() {
+    if (palOpen) return;
+    palBack = document.activeElement; palOpen = true;
+    pal.hidden = false; document.documentElement.classList.add('lock');
+    palIn.value = ''; palRender(); palIn.focus();
+  }
+  function palClose(restore) {
+    if (!palOpen) return;
+    palOpen = false; pal.hidden = true; document.documentElement.classList.remove('lock');
+    if (restore !== false && palBack && palBack.focus) palBack.focus();
+  }
+  function palRun(it) {
+    if (!it) return;
+    var before = location.hash, back = palBack;
+    palClose(false);
+    if (it.fn) it.fn(); else note();
+    if (location.hash === before && back && back.focus) back.focus();   /* widok bez zmiany: fokus wraca */
+  }
+  palIn.addEventListener('input', palRender);
+  pal.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); palClose(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); if (palItems.length) { palAct = (palAct + 1) % palItems.length; palMark(); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (palItems.length) { palAct = (palAct - 1 + palItems.length) % palItems.length; palMark(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); palRun(palItems[palAct]); }
+    else if (e.key === 'Tab') { e.preventDefault(); palIn.focus(); }   /* pułapka fokusu: jedyne pole to wyszukiwarka */
+  });
+  pal.addEventListener('mousedown', function (e) { if (e.target === pal) palClose(); });
+  palList.addEventListener('click', function (e) { var li = e.target.closest('.pal-o'); if (li) palRun(palItems[+li.getAttribute('data-i')]); });
+  palList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('.pal-o'); if (!li) return;
+    var i = +li.getAttribute('data-i');
+    if (i !== palAct) { palAct = i; $$('.pal-o', palList).forEach(function (x) { x.setAttribute('aria-selected', String(x === li)); }); palIn.setAttribute('aria-activedescendant', 'pal-o-' + i); }
+  });
+  $('#pal-close').addEventListener('click', function () { palClose(); });
+  $('#dock-search').addEventListener('click', palShow);
+  $('#kbd-open').addEventListener('click', palShow);
+  if (!/Mac|iPhone|iPad/.test(navigator.platform || '')) $('#kbd-key').textContent = 'Ctrl K';
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (palOpen) palClose(); else palShow(); return; }
+    var tag = document.activeElement ? document.activeElement.tagName : '';
+    if (e.key === '/' && !palOpen && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) { e.preventDefault(); palShow(); }
+  });
+
+  /* ───────── router ───────── */
+  var VIEWS = { '': 'start', 'podrecznik': 'podrecznik', 'lekcja': 'lekcja' };
+  var TITLES = {
+    start: 'Podręcznik XXI — koncepcja „Scena”',
+    podrecznik: 'Matematyka, klasa IV — spis treści · Podręcznik XXI',
+    lekcja: 'Ułamek – część całości · Matematyka, klasa IV · Podręcznik XXI'
+  };
+  var crumb = $('#crumb');
+  function parse() { return VIEWS[location.hash.replace(/^#\/?/, '')] || 'start'; }
+  function show(name, first) {
+    view = name;
+    document.body.setAttribute('data-view', name);
+    $$('.view').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== name; });
+    document.title = TITLES[name];
+    $$('.dock [data-nav]').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === 'start' ? name === 'start' : name !== 'start';   /* „Nauka” świeci też w lekcji */
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    crumb.hidden = name === 'start';
+    if (name === 'lekcja') { crumb.firstChild.textContent = '← Ułamki zwykłe'; crumb.setAttribute('href', '#/podrecznik'); crumb.setAttribute('aria-label', 'Wróć do rozdziału „Ułamki zwykłe”'); }
+    else if (name === 'podrecznik') { crumb.firstChild.textContent = '← Start'; crumb.setAttribute('href', '#/'); crumb.setAttribute('aria-label', 'Wróć na start'); }
+    partbar.hidden = name !== 'lekcja';
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (err) { window.scrollTo(0, 0); }
+    if (name === 'podrecznik') { renderAxis(); renderChapter(); }
+    if (name === 'lekcja') { stepGo(0); trackParts(); }
+    heroSync();
+    if (!first) { var h = $('.view[data-view="' + name + '"] h1'); if (h) h.focus({ preventScroll: true }); }
+  }
+  function route(first) {
+    var name = parse();
+    if (palOpen) palClose(false);
+    if (name === view) return;
+    if (!first && document.startViewTransition && !reduce.matches) window.__vt(document.startViewTransition(function () { show(name, false); }));
+    else show(name, first);
+  }
+  crumb.addEventListener('click', function () { if (view === 'lekcja') chSel = 5; });
+  $$('a[href="#/podrecznik"]', lesson).forEach(function (a) { a.addEventListener('click', function () { chSel = 5; }); });
+  window.addEventListener('hashchange', function () { route(false); });
+  route(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podręcznik XXI — Kreślarnia</title>
+<meta name="description" content="Koncepcja wizualna 03 „Kreślarnia”: portal Podręcznik XXI jako rysunek techniczny na papierze milimetrowym.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── pasek makiety (wspólny dla wszystkich koncepcji, poza projektem) ── */
+.mk-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 12px;background:#111;color:#eee;border-bottom:1px solid #333;font:500 12px/1 system-ui,sans-serif;position:relative;z-index:1000}
+.mk-bar a{color:#eee;text-decoration:none;padding:8px 6px}
+.mk-bar a:hover{text-decoration:underline}
+.mk-bar .mk-nav{display:flex;gap:2px}
+.mk-bar .mk-nav a{padding:6px 10px;font-size:16px}
+.mk-bar a,.mk-bar span{white-space:nowrap}
+@media (max-width:380px){.mk-bar{gap:4px;padding:0 4px;font-size:11px}.mk-bar .mk-nav a{padding:6px 8px}}
+
+/* ── Kreślarnia: papier milimetrowy, jeden akcent (kobalt), promień 0 ── */
+:root{
+  --paper:#F5F7FB;--sheet:#FCFDFF;--ink:#0D1B3E;--muted:#56648A;--line:#C5CFE6;--line-2:#9FAED3;
+  --cobalt:#1740D9;--cobalt-d:#0F2FA8;--bp:#1438C7;--tint:rgba(23,64,217,.07);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,40px);--page:1240px;--sp:clamp(14px,3.4vw,44px);
+  --sticky-plate:52px;--crumbs-h:36px;--strip-h:0px;
+  --ease:cubic-bezier(.3,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;overflow-x:clip;color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(23,64,217,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(23,64,217,.07) 1px,transparent 1px),
+    linear-gradient(rgba(23,64,217,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(23,64,217,.07) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--cobalt)}
+button{font:inherit;color:inherit}
+svg{display:block}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+h1:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page{max-width:var(--page);margin-inline:auto;padding-inline:var(--gutter)}
+.label{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sheet{background:var(--sheet);border:1px solid var(--line)}
+
+/* znaczniki cięcia w narożnikach */
+.crop{position:relative}
+.crop::before{
+  content:"";position:absolute;inset:-12px;pointer-events:none;
+  background:
+    linear-gradient(var(--ink),var(--ink)) left 0 top 12px/8px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) left 12px top 0/1px 8px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) right 0 top 12px/8px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) right 12px top 0/1px 8px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) left 0 bottom 12px/8px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) left 12px bottom 0/1px 8px no-repeat,
+    linear-gradient(var(--ink),var(--ink)) right 0 bottom 12px/8px 1px no-repeat,linear-gradient(var(--ink),var(--ink)) right 12px bottom 0/1px 8px no-repeat;
+}
+/* linia wymiarowa: kreska z poprzeczkami i opisem na środku */
+.dim{display:flex;align-items:center;gap:8px;font:500 11px/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dim>span{text-align:center}
+.dim::before,.dim::after{content:"";flex:1;min-width:12px;height:9px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat}
+.dim::before{border-left:1px solid currentColor}
+.dim::after{border-right:1px solid currentColor}
+/* tabelka rysunkowa */
+.tb{display:grid;gap:1px;background:var(--ink);border:1px solid var(--ink);font-family:var(--mono)}
+.tb>*{background:var(--sheet);padding:9px 12px;min-width:0;overflow-wrap:anywhere}
+.tb .label{display:block;margin-bottom:4px;font-size:10px}
+.tb b{font-weight:500;font-size:13px}
+/* ułamek piętrowy */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .18em;font:500 .86em/1.12 var(--mono);font-variant-numeric:tabular-nums}
+.frac .bar{align-self:stretch;height:max(1px,.07em);margin:.09em -.12em;background:currentColor}
+/* przyciski */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--cobalt);border-radius:0;font:500 15px/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.btn .arr{transition:transform .18s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-solid{background:var(--cobalt);color:#fff}
+.btn-solid:hover{background:var(--cobalt-d)}
+.btn-line{background:var(--sheet);color:var(--cobalt)}
+.btn-line:hover{background:#E9EEFC}
+
+/* ── tabliczka rysunkowa (nawigacja) ── */
+.plate{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto;height:52px;background:var(--paper);border-bottom:1px solid var(--ink)}
+.plate-brand{display:flex;align-items:center;gap:10px;padding:0 18px;border-right:1px solid var(--ink);font:500 13px/1 var(--mono);letter-spacing:.08em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.plate-brand svg{width:18px;height:18px;color:var(--cobalt)}
+.plate-brand b{margin-left:7px;padding:3px 5px;border:1px solid var(--cobalt);font-weight:500;color:var(--cobalt)}
+.plate-tabs{position:relative;display:flex;min-width:0;overflow-x:auto;scrollbar-width:none}
+.plate-tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;z-index:1;flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;height:100%;padding:0 18px;border:0;border-right:1px solid var(--line);background:none;font:500 14px/1 var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .18s}
+.tab:focus-visible{outline-offset:-3px}
+.tab-no{font:400 11px/1 var(--mono);color:var(--muted);transition:color .18s}
+.tab[aria-current="page"],.tab[aria-current="page"] .tab-no{color:#fff}
+.tab[aria-current="page"]:focus-visible{outline-color:#fff}
+.tab-ink,.tab-hov{position:absolute;top:0;bottom:0;left:0;width:0;opacity:0;pointer-events:none;transition:transform .22s var(--ease),width .22s var(--ease),opacity .15s}
+.tab-ink{background:var(--cobalt)}
+.tab-hov{background:rgba(23,64,217,.1)}
+.plate-tools{display:flex;border-left:1px solid var(--ink)}
+.search{display:flex;align-items:center;gap:8px;width:250px;height:100%;padding:0 14px;color:var(--muted)}
+.search:focus-within{outline:2px solid var(--cobalt);outline-offset:-2px}
+.search svg{flex:none;width:16px;height:16px}
+.search input{flex:1;min-width:0;height:100%;border:0;padding:0;background:none;font:400 13px/1 var(--mono);color:var(--ink);outline:none}
+.search input::placeholder{color:var(--muted)}
+.search kbd{flex:none;padding:3px 7px;border:1px solid var(--line-2);font:400 11px/1 var(--mono);color:var(--muted)}
+.search-btn{display:none;place-items:center;width:52px;height:100%;border:0;background:none;cursor:pointer}
+.search-btn svg{width:18px;height:18px}
+
+/* okruszki jako ścieżka */
+.crumbs{position:sticky;top:var(--sticky-plate);z-index:50;display:flex;align-items:center;gap:16px;height:var(--crumbs-h);padding:0 var(--gutter);background:var(--paper);border-bottom:1px solid var(--line);font:400 12px/1 var(--mono)}
+.crumbs-scroll{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.crumbs-scroll::-webkit-scrollbar{display:none}
+.crumbs ol{display:flex;align-items:center;white-space:nowrap}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin:0 5px;color:var(--line-2)}
+.crumbs a,.crumbs span[aria-current]{display:inline-flex;align-items:center;min-height:var(--crumbs-h);padding:0 3px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px}
+.crumbs a:focus-visible{outline-offset:-3px}
+.crumbs span[aria-current]{color:var(--ink);font-weight:500}
+.crumbs-sheet{flex:none;color:var(--muted);letter-spacing:.08em}
+
+/* ── widoki ── */
+.view{padding-bottom:clamp(56px,8vw,96px)}
+.block{margin-top:clamp(56px,8vw,104px)}
+.sec-head{max-width:760px;margin-bottom:28px}
+.sec-head h2{margin:10px 0 10px;font:600 clamp(28px,3.6vw,40px)/1.08 var(--cond)}
+.sec-head p:last-child{color:var(--muted);font-size:17px}
+
+/* start: bohater */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,64px)}
+.hero h1{margin:14px 0 18px;font:600 clamp(40px,6.4vw,76px)/1.02 var(--cond);letter-spacing:-.01em;text-wrap:balance}
+.lead{max-width:34em;font-size:clamp(17px,1.5vw,19px);line-height:1.55;color:#24345E}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;margin-top:36px;border-top:1px solid var(--ink);font-size:14px}
+.hero-spec dt,.hero-spec dd{padding:9px 0;border-bottom:1px solid var(--line)}
+.hero-spec dt{font:500 11px/1.9 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* światłokopia (blueprint) */
+.bp{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.bp :focus-visible{outline-color:#fff}
+.bp .label{color:rgba(255,255,255,.8)}
+.bp-head{display:flex;justify-content:space-between;gap:12px;padding:12px 14px 0}
+.bp svg{width:100%;height:auto}
+.bp .ln{fill:none;stroke:#fff;stroke-opacity:.92;stroke-width:1.5;stroke-linejoin:round}
+.bp .thin{stroke-width:1}
+.bp .cl{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:1;stroke-dasharray:16 4 3 4}
+.bp .wfill{fill:rgba(255,255,255,.9);stroke:none}
+.bp .t{font:500 14px/1 var(--mono);letter-spacing:.08em;fill:#fff}
+.bp .tnum{font:500 15px/1 var(--mono);fill:var(--bp);text-anchor:middle}
+.bp .tbig{font:500 88px/1 var(--mono);fill:#fff;text-anchor:middle}
+.bp .mid{text-anchor:middle}
+.bp .tb{border:0;border-top:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.55)}
+.bp .tb>*{background:var(--bp);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tb-fig{grid-template-columns:auto minmax(0,1fr) auto}
+/* rysowanie linii – raz, przy pierwszym wejściu na start */
+.play .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s cubic-bezier(.45,0,.2,1) var(--d,0ms) forwards}
+.play .pop{opacity:0;animation:pop .35s ease-out var(--d,0ms) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+
+/* start: macierz podręczników */
+.scroll-x{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.matrix-box{padding:0}
+.matrix{width:100%;min-width:680px;border-collapse:separate;border-spacing:0}
+.matrix th,.matrix td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
+.matrix tr>:last-child{border-right:0}
+.matrix tbody tr:last-child>*{border-bottom:0}
+.matrix thead th{padding:9px 12px;font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;background:var(--sheet)}
+.matrix thead tr:last-child th{border-bottom-color:var(--ink);font-size:15px;color:var(--ink)}
+.matrix th[scope="row"]{position:sticky;left:0;z-index:1;width:150px;padding:0 14px;background:var(--sheet);font:600 19px/1.2 var(--cond);text-align:left;border-right-color:var(--ink)}
+.matrix thead th[rowspan]{position:sticky;left:0;z-index:1;border-right-color:var(--ink);border-bottom-color:var(--ink)}
+.matrix td{height:84px;padding:5px;vertical-align:middle;text-align:center}
+.cell{display:grid;align-content:center;justify-items:start;gap:1px;width:100%;height:100%;min-height:72px;padding:6px 10px;text-align:left}
+.cell.has{border:1px solid var(--cobalt);background:var(--sheet);color:var(--cobalt);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s}
+.cell.has b{font:600 28px/1 var(--cond);color:var(--ink);transition:color .15s}
+.cell.has span,.cell.has i{font:400 11px/1.3 var(--mono);font-style:normal}
+.cell.has i{color:var(--muted);transition:color .15s}
+.cell.has:hover,.cell.has:focus-visible{background:var(--cobalt);color:#fff}
+.cell.has:hover b,.cell.has:hover i,.cell.has:focus-visible b,.cell.has:focus-visible i{color:#fff}
+.cell.plan,.key-plan{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(23,64,217,.24) 6px 7px)}
+.cell.none{justify-items:center;color:var(--line-2);font-family:var(--mono)}
+.keys{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font-size:14px;color:var(--muted)}
+.keys li{display:flex;align-items:center;gap:10px}
+.keys i{flex:none;display:grid;place-items:center;width:28px;height:18px;font:400 12px/1 var(--mono);font-style:normal;color:var(--line-2)}
+.key-has{border:1px solid var(--cobalt)}
+.key-plan{border:1px solid var(--line)}
+
+/* start: legenda A/B/C i liczby */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,4vw,56px);margin-top:44px}
+.legend li{position:relative;padding-top:34px;border-top:1px solid var(--ink)}
+.balloon{position:absolute;top:-21px;left:0;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--ink);border-radius:50%;background:var(--paper);font:500 15px/1 var(--mono)}
+.legend svg{position:absolute;top:14px;right:0;width:34px;height:34px;color:var(--cobalt)}
+.legend h3{margin-bottom:8px;font:600 26px/1.1 var(--cond)}
+.legend p{color:#24345E}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.stat{padding:22px 20px 18px;background:var(--sheet);min-width:0}
+.stat b{display:block;margin-bottom:12px;font:600 clamp(44px,7vw,84px)/1 var(--cond)}
+
+/* ── spis treści ── */
+.book-head{padding-top:clamp(24px,4vw,44px);margin-bottom:28px}
+.book-head h1{margin:10px 0 20px;font:600 clamp(34px,5vw,56px)/1.04 var(--cond)}
+.tb-book{grid-template-columns:repeat(4,auto) minmax(0,1fr)}
+.bookscale{display:flex;gap:2px;height:14px;margin-top:2px}
+.bookscale i{background:var(--line);min-width:2px}
+.bookscale i.on{background:var(--ink)}
+.bookscale i.now{background:repeating-linear-gradient(135deg,var(--cobalt) 0 2px,transparent 2px 5px);outline:1px solid var(--cobalt);outline-offset:-1px}
+.toc{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
+.ix-box{position:sticky;top:calc(var(--sticky-plate) + var(--crumbs-h) + 24px)}
+.ix-h{padding:12px 14px;border-bottom:1px solid var(--ink)}
+.ix-list{position:relative;max-height:calc(100vh - var(--sticky-plate) - var(--crumbs-h) - 110px);overflow-y:auto}
+.ix{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:5px 10px;align-items:baseline;width:100%;min-height:54px;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .15s}
+.ix-list li:last-child .ix{border-bottom:0}
+.ix:hover{background:var(--tint)}
+.ix:focus-visible{outline-offset:-3px}
+.ix-no,.ix-c{font:400 12px/1.3 var(--mono);color:var(--muted)}
+.ix-t{font-weight:500;font-size:15px;line-height:1.3}
+.ix-r{grid-column:2/-1;display:flex;gap:3px;height:8px}
+.ix-r i{width:2px;background:var(--line-2)}
+.ix-r i.on{background:var(--ink)}
+.ix-r i.now{background:var(--cobalt)}
+.ix[aria-pressed="true"]{background:var(--cobalt);color:#fff}
+.ix[aria-pressed="true"]:focus-visible{outline-color:#fff}
+.ix[aria-pressed="true"] .ix-no,.ix[aria-pressed="true"] .ix-c{color:rgba(255,255,255,.8)}
+.ix[aria-pressed="true"] .ix-r i{background:rgba(255,255,255,.35)}
+.ix[aria-pressed="true"] .ix-r i.on,.ix[aria-pressed="true"] .ix-r i.now{background:#fff}
+.ark-head{padding:var(--sp) var(--sp) 22px}
+.ark-head h2{margin:10px 0 8px;font:600 clamp(28px,3.6vw,42px)/1.06 var(--cond)}
+.ark-head>p:not(.label){max-width:62ch;color:#24345E;font-size:17px}
+.scale-top{display:flex;justify-content:space-between;gap:12px;margin:24px 0 8px}
+.scale{display:flex;height:22px;border-bottom:1px solid var(--ink)}
+.scale i{flex:1;border-left:1px solid var(--ink)}
+.scale i:last-child{border-right:1px solid var(--ink)}
+.scale i.on{background:var(--cobalt)}
+.scale i.now{background:repeating-linear-gradient(135deg,var(--cobalt) 0 2px,transparent 2px 6px)}
+.scale-lbl{display:flex;justify-content:space-between;margin-top:5px;font:400 11px/1 var(--mono);color:var(--muted)}
+.ark-note{margin:0 var(--sp) 14px;padding:8px 12px;border:1px dashed var(--line-2);font:400 12px/1.5 var(--mono);color:var(--muted)}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{padding:10px 12px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;white-space:nowrap}
+.spec td{padding:12px;border-bottom:1px solid var(--line);vertical-align:baseline}
+.spec th+th,.spec td+td{border-left:1px solid var(--line)}
+.spec tr:last-child td{border-bottom:0}
+.spec th:first-child,.spec td:first-child{padding-left:var(--sp)}
+.spec .nr,.spec .czas,.spec .typ{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.spec .nr{width:1%}
+.spec .temat{font-weight:500}
+.spec .temat a,.linkish{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+.linkish{padding:0;border:0;background:none;font-weight:500;text-align:left;cursor:pointer}
+.spec .temat a:hover,.linkish:hover{color:var(--cobalt);text-decoration-color:var(--cobalt)}
+.spec tbody tr{transition:background-color .12s}
+.spec tbody tr:not(.is-dim):hover{background:var(--tint)}
+.spec tr.is-now{background:rgba(23,64,217,.08)}
+.spec tr.is-now .nr,.spec tr.is-now .temat a{color:var(--cobalt)}
+.spec tr.is-dim{color:var(--muted)}
+.spec tr.is-dim .temat{font-weight:400}
+.tag{display:inline-block;padding:1px 6px;border:1px solid currentColor}
+.st{display:inline-flex;align-items:center;gap:8px;font:400 13px/1.3 var(--mono);white-space:nowrap}
+.st::before{content:"";flex:none;width:9px;height:9px;border:1px solid currentColor}
+.st.done::before{background:currentColor}
+.st.now{color:var(--cobalt);font-weight:500}
+.st.now::before{width:0;height:0;border:5px solid transparent;border-left:9px solid var(--cobalt);border-right:0}
+
+/* ── lekcja ── */
+.lesson{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;padding-top:clamp(24px,4vw,44px)}
+.agenda{position:sticky;top:calc(var(--sticky-plate) + var(--crumbs-h) + 24px)}
+.ag-up{display:inline-flex;align-items:center;min-height:44px;font:500 12px/1.3 var(--mono);color:var(--cobalt);text-decoration:none}
+.ag-up:hover{text-decoration:underline;text-underline-offset:3px}
+.ag-h{margin:10px 0 10px}
+.ag-list{position:relative;border-left:1px solid var(--ink);background:repeating-linear-gradient(to bottom,var(--line-2) 0 1px,transparent 1px 8px) left top/5px 100% no-repeat}
+.ag-list::before{content:"";position:absolute;left:-1px;top:0;width:3px;height:var(--mh,0px);transform:translateY(var(--my,0px));background:var(--cobalt);transition:transform .22s var(--ease),height .22s var(--ease)}
+.ag-list li{position:relative}
+.ag-list li::before{content:"";position:absolute;left:0;top:50%;width:11px;height:1px;background:var(--ink)}
+.ag-list a{display:grid;gap:2px;min-height:52px;align-content:center;padding:6px 8px 6px 22px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3;transition:color .15s}
+.ag-list a:hover{color:var(--cobalt)}
+.ag-no{font:400 11px/1.2 var(--mono);color:var(--muted)}
+.ag-list .is-active a{color:var(--cobalt);font-weight:500}
+.ag-list .is-active .ag-no{color:var(--cobalt)}
+.lesson-main{padding:var(--sp);min-width:0}
+.tb-lesson{grid-template-columns:repeat(4,minmax(0,auto));justify-content:start}
+.lesson-main h1{margin:22px 0 22px;font:600 clamp(34px,5.2vw,58px)/1.03 var(--cond);letter-spacing:-.005em}
+.goals{max-width:68ch;padding:14px 0 6px;border-top:1px solid var(--ink)}
+.goals ul{margin-top:8px}
+.goals li{position:relative;padding:7px 0 7px 26px;border-bottom:1px solid var(--line);font-size:16px}
+.goals li::before{content:"";position:absolute;left:2px;top:.82em;width:10px;height:10px;border:1px solid var(--ink)}
+.sec{margin-top:clamp(40px,6vw,64px);scroll-margin-top:calc(var(--sticky-plate) + var(--crumbs-h) + var(--strip-h) + 20px)}
+#zestawienie{scroll-margin-top:calc(var(--sticky-plate) + var(--crumbs-h) + 24px)}
+.sec>h2{margin:8px 0 16px;font:600 clamp(25px,3vw,34px)/1.1 var(--cond)}
+.sec-no{color:var(--cobalt)}
+.prose{font-size:17px;line-height:1.65}
+.prose>p,.prose>ol,.prose>ul{max-width:68ch}
+.prose>p+p{margin-top:14px}
+.micro{margin:18px 0 0;counter-reset:m;border-bottom:1px solid var(--line)}
+.micro li{counter-increment:m;display:grid;grid-template-columns:44px minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.micro li::before{content:"0" counter(m);font:500 12px/2.3 var(--mono);color:var(--cobalt)}
+
+/* model: pizza jako rysunek techniczny */
+.model{margin:26px 0 8px}
+.model-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.model-draw{padding:4px 10px 10px}
+.model-draw svg{max-width:470px;margin-inline:auto;cursor:crosshair;touch-action:pan-y}
+.model .t{font-size:13px}
+#gW .wedge{transition:transform .22s var(--ease)}
+#gW .wedge.on,#gA.on{transform:translate(var(--dx,0px),var(--dy,0px))}
+#gA{transition:transform .22s var(--ease)}
+#gW path{fill:rgba(255,255,255,0);stroke:#fff;stroke-opacity:.92;stroke-width:1.5;stroke-linejoin:round;transition:fill .2s}
+#gW .on path{fill:rgba(255,255,255,.9)}
+#gW text{font:500 13px/1 var(--mono);fill:var(--bp);text-anchor:middle;opacity:0;transition:opacity .15s}
+#gW .on text{opacity:1}
+#gW path.fresh,#gA .fresh{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .24s ease-out forwards}
+#gL{transition:opacity .15s}
+#gL.off{opacity:0}
+.cross{opacity:0}
+.cross.on{opacity:1}
+.cross line{stroke:#fff;stroke-opacity:.6;stroke-width:1;stroke-dasharray:3 3}
+#xy{font-variant-numeric:tabular-nums;white-space:nowrap}
+.model-read{display:flex;flex-direction:column;padding:18px 20px 16px;border-left:1px solid rgba(255,255,255,.5);min-width:0}
+.read-frac{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.frac.big{margin:0;font-size:clamp(60px,8vw,88px);line-height:1.02}
+.frac.big .bar{height:4px;margin:6px -8px}
+.frac.big span:not(.bar){display:inline-block;min-width:1.2em;text-align:center}
+.tick{animation:tick .18s ease-out}
+@keyframes tick{from{transform:translateY(-.16em);opacity:.3}}
+.words{font:500 15px/1.4 var(--mono);min-height:2.8em;flex:1 1 7em}
+.formula{display:grid;gap:4px;margin-top:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);font:500 16px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.ruler{margin-top:14px}
+.ruler-top{display:flex;justify-content:space-between;align-items:baseline}
+.ruler label{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.ruler output{font:500 16px/1 var(--mono)}
+.ruler input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;background:transparent;cursor:ew-resize}
+.ruler input:focus-visible{outline-offset:-2px}
+.ruler input::-webkit-slider-runnable-track{height:1px;background:rgba(255,255,255,.9)}
+.ruler input::-moz-range-track{height:1px;background:rgba(255,255,255,.9)}
+.ruler input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:26px;margin-top:-13px;border:0;border-radius:0;background:linear-gradient(90deg,#fff 0 6px,var(--bp) 6px 8px,#fff 8px)}
+.ruler input::-moz-range-thumb{width:14px;height:26px;border:0;border-radius:0;background:linear-gradient(90deg,#fff 0 6px,var(--bp) 6px 8px,#fff 8px)}
+.ticks{display:flex;justify-content:space-between;height:26px;margin-top:-22px;padding:0 6.5px;pointer-events:none}
+.ticks span{position:relative;width:1px;height:7px;background:rgba(255,255,255,.45)}
+.ticks span.on{height:10px;background:#fff}
+.ticks span::after{content:attr(data-v);position:absolute;top:14px;left:50%;transform:translateX(-50%);font:400 10px/1 var(--mono);color:rgba(255,255,255,.6)}
+.ticks span.on::after{color:#fff}
+.guide{border-top:1px solid rgba(255,255,255,.55)}
+.guide-tabs{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.guide-tabs::-webkit-scrollbar{display:none}
+.gtab{flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-right:1px solid rgba(255,255,255,.3);background:none;font:500 13px/1 var(--sans);color:#fff;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s}
+.gtab:last-child{border-right:0}
+.gtab i{font:400 11px/1 var(--mono);font-style:normal;opacity:.75}
+.gtab:hover{background:rgba(255,255,255,.13)}
+.gtab:focus-visible{outline-offset:-3px}
+.gtab[aria-current="step"]{background:#fff;color:var(--bp)}
+.gtab[aria-current="step"]:focus-visible{outline-color:var(--bp)}
+.guide-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;min-height:84px;padding:14px 16px}
+.guide-text{font-size:16px;line-height:1.5}
+.guide-text b{font-weight:600}
+.guide-next{min-height:44px;padding:0 16px;border:1px solid #fff;background:none;font:500 14px/1 var(--sans);color:#fff;white-space:nowrap;cursor:pointer;transition:background-color .15s,color .15s}
+.guide-next:hover{background:#fff;color:var(--bp)}
+
+/* uwagi */
+.memo{position:relative;max-width:68ch;margin:36px 0 8px;padding:24px 20px 18px;border:1px solid var(--ink);background:var(--sheet)}
+.memo-l{position:absolute;top:-8px;left:14px;padding:0 8px;background:var(--sheet);font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt)}
+.memo h3{margin-bottom:6px;font:600 21px/1.2 var(--cond)}
+.memo p{font-size:16px;line-height:1.6}
+/* tabele z siatką włosową */
+.anat{width:100%;max-width:760px;margin:18px 0 6px;border-collapse:collapse;font-size:16px}
+.anat th,.anat td{padding:10px 14px;border:1px solid var(--line);text-align:left;vertical-align:middle}
+.anat thead th{border-top-color:var(--ink);border-bottom-color:var(--ink);font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.anat .sym{width:76px;text-align:center;font:500 40px/1 var(--mono);color:var(--cobalt)}
+.anat .sym i{display:block;width:44px;height:3px;margin:8px auto;background:var(--cobalt)}
+.anat th[scope="row"]{font-weight:600;white-space:nowrap}
+.anat .ex{font-family:var(--mono);white-space:nowrap}
+.readgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));max-width:760px;margin-top:16px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.readgrid li{display:grid;justify-items:center;gap:8px;padding:16px 8px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;font-size:14px;line-height:1.35}
+.readgrid .frac{font-size:28px;color:var(--cobalt)}
+/* quiz */
+.q{max-width:760px;margin-top:22px;border:1px solid var(--ink);background:var(--sheet)}
+.q-t{padding:14px 16px;font-size:17px;font-weight:500;line-height:1.45}
+.q-t .label{display:block;margin-bottom:6px;color:var(--cobalt)}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:62px;padding:8px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;transition:background-color .15s,color .15s}
+.opt:hover:not(:disabled){background:var(--tint)}
+.opt:focus-visible{outline-offset:-3px}
+.opt kbd{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ink);font:500 13px/1 var(--mono)}
+.opt .frac{justify-self:start;font-size:22px;margin:0}
+.opt-st{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.opt:disabled{cursor:default;color:var(--muted)}
+.opt:disabled kbd{border-color:var(--line-2)}
+.opt.is-ok{background:var(--cobalt);color:#fff}
+.opt.is-ok kbd{border-color:#fff}
+.opt.is-no .frac{position:relative}
+.opt.is-no .frac::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:2px;background:var(--ink);transform:rotate(-24deg)}
+.why{padding:0 16px;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.why:empty{display:none}
+.why span{display:block;padding:12px 0}
+.why b{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cobalt);margin-right:8px}
+.score{display:inline-block;margin-top:18px}
+/* koniec lekcji */
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-items:stretch;margin-top:clamp(40px,6vw,64px);padding-top:20px;border-top:1px solid var(--ink)}
+.next-up{display:inline-flex;align-items:center;min-height:48px;font:500 13px/1.3 var(--mono);color:var(--cobalt);text-decoration:none}
+.next-up:hover{text-decoration:underline;text-underline-offset:3px}
+.next-go{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:14px 18px;border:1px solid var(--cobalt);background:var(--cobalt);color:#fff;text-align:left;cursor:pointer;transition:background-color .15s}
+.next-go:hover{background:var(--cobalt-d)}
+.next-go .label{color:rgba(255,255,255,.8)}
+.next-go .next-t{grid-column:1;font:600 clamp(20px,2.4vw,26px)/1.15 var(--cond)}
+.next-go .arr{grid-column:2;grid-row:1/3;font-size:24px;transition:transform .18s var(--ease)}
+.next-go:hover .arr{transform:translateX(5px)}
+
+/* stopka i notka makiety */
+.foot{margin-top:24px;padding-bottom:40px}
+.tb-foot{grid-template-columns:auto minmax(0,1fr) auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{position:fixed;left:var(--gutter);bottom:20px;z-index:200;max-width:min(440px,calc(100vw - 2*var(--gutter)));padding:12px 14px;border:1px solid var(--ink);background:var(--sheet);font:400 13px/1.45 var(--mono);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .16s,transform .16s var(--ease)}
+.note::before{content:"UWAGA / ";font-weight:500;color:var(--cobalt)}
+.note.show{opacity:1;transform:none}
+
+/* przejście widoków: kobaltowa linia odsłania nowy arkusz od lewej */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:cubic-bezier(.5,0,.2,1);animation-fill-mode:both;mix-blend-mode:normal}
+  ::view-transition-old(root){animation-name:vt-old}
+  ::view-transition-new(root){animation-name:vt-new}
+  ::view-transition-group(root){background:#1740D9}
+}
+@keyframes vt-new{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vt-old{from{clip-path:inset(0 0 0 3px)}to{clip-path:inset(0 0 0 calc(100% + 3px))}}
+
+/* ── responsywność ── */
+@media (max-width:999px){
+  .search{display:none;position:absolute;top:100%;right:0;width:min(360px,100%);height:48px;border:1px solid var(--ink);border-top:0;background:var(--paper)}
+  .plate.is-search .search{display:flex}
+  .search-btn{display:grid}
+}
+@media (max-width:959px){
+  :root{--strip-h:46px}
+  .toc,.lesson{grid-template-columns:minmax(0,1fr);gap:20px}
+  .ix-box{position:relative;top:auto}
+  .ix-list{display:flex;max-height:none;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin}
+  .ix-list li{flex:0 0 auto;scroll-snap-align:start}
+  .ix{width:auto;min-width:150px;max-width:230px;height:100%;border-bottom:0;border-right:1px solid var(--line)}
+  .ix-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ix-r{overflow:hidden}
+  .lesson{padding-top:0}
+  .agenda{top:calc(var(--sticky-plate) + var(--crumbs-h));z-index:40;margin-inline:calc(-1*var(--gutter));background:var(--paper);border-bottom:1px solid var(--ink)}
+  .ag-up,.ag-h{display:none}
+  .ag-list{display:flex;overflow-x:auto;scrollbar-width:none;border-left:0;background:none}
+  .ag-list::-webkit-scrollbar{display:none}
+  .ag-list::before,.ag-list li::before{display:none}
+  .ag-list li{flex:0 0 auto;border-right:1px solid var(--line)}
+  .ag-list a{display:flex;align-items:center;gap:8px;min-height:45px;padding:0 14px;white-space:nowrap}
+  .ag-list li:first-child a{padding-left:var(--gutter)}
+  .ag-list .is-active a,.ag-list .is-active .ag-no{background:var(--cobalt);color:#fff}
+  .lesson-main{margin-top:8px}
+}
+@media (max-width:899px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .legend{grid-template-columns:minmax(0,1fr)}
+  .tb-book{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tb-book .tb-wide{grid-column:1/-1}
+}
+@media (max-width:819px){
+  .model-grid{grid-template-columns:minmax(0,1fr)}
+  .model-read{border-left:0;border-top:1px solid rgba(255,255,255,.5)}
+  .guide-body{grid-template-columns:minmax(0,1fr)}
+  .guide-next{justify-self:start}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat{display:grid;grid-template-columns:minmax(72px,auto) minmax(0,1fr);gap:16px;align-items:center;padding:14px 16px}
+  .stat b{margin:0}
+}
+@media (max-width:759px){
+  :root{--sticky-plate:0px;--crumbs-h:44px}
+  .plate{position:relative;height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:48px 44px}
+  .plate-brand{grid-column:1;grid-row:1;border-right:0;padding:0 var(--gutter)}
+  .plate-tools{grid-column:2;grid-row:1}
+  .plate-tabs{grid-column:1/-1;grid-row:2;border-top:1px solid var(--ink);scroll-snap-type:x proximity}
+  .tab{scroll-snap-align:start}
+  .search{top:48px}
+  .crumbs-sheet{display:none}
+  .tb-lesson{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+  .next{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:639px){
+  .model{margin-inline:calc(-1*var(--sp))}
+  .model.crop::before{display:none}
+  .model .t{font-size:15.5px;letter-spacing:.04em}
+  .hero-bp .t{font-size:18px;letter-spacing:.04em}
+  .spec thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .spec,.spec tbody{display:block}
+  .spec tr{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:12px var(--sp);border-bottom:1px solid var(--line)}
+  .spec tr:last-child{border-bottom:0}
+  .spec td,.spec td+td,.spec td:first-child{padding:0;border:0}
+  .spec .nr{flex:0 0 40px;width:auto}
+  .spec .temat{flex:1 1 calc(100% - 60px)}
+  .spec .typ{margin-left:54px}
+  .anat thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .anat,.anat tbody{display:block}
+  .anat tr{display:grid;grid-template-columns:64px minmax(0,1fr);border:1px solid var(--line);border-bottom:0}
+  .anat tr:last-child{border-bottom:1px solid var(--line)}
+  .anat th,.anat td{border:0;padding:4px 12px 4px 0}
+  .anat .sym{grid-row:1/3;width:auto;align-self:center;padding:8px 0;font-size:32px}
+  .anat .ex{display:none}
+  .anat th[scope="row"]{padding-top:12px;white-space:normal}
+  .anat .mean{padding-bottom:12px}
+  .opt{gap:12px;padding-inline:12px}
+  .tb-fig,.tb-foot{grid-template-columns:minmax(0,1fr) auto}
+  .tb-fig>:nth-child(2),.tb-foot>:nth-child(2){grid-column:1/-1;grid-row:2}
+}
+@media (hover:none){#xy{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  #gW path.fresh,#gA .fresh{stroke-dasharray:none;stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="mk-bar" role="navigation" aria-label="Koncepcje wizualne">
+  <a href="index.html">← Wszystkie koncepcje</a>
+  <span class="mk-name">3/5 · Kreślarnia</span>
+  <span class="mk-nav"><a href="02-klocki.html" aria-label="Poprzednia koncepcja">‹</a><a href="04-afisz.html" aria-label="Następna koncepcja">›</a></span>
+</div>
+
+<!-- tabliczka rysunkowa: nawigacja główna -->
+<header class="plate" id="plate">
+  <a class="plate-brand" href="#/" aria-label="Podręcznik XXI – start">
+    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M9 0v18M0 9h18"/></svg>
+    <span>PODRĘCZNIK<b>XXI</b></span>
+  </a>
+  <nav class="plate-tabs" id="tabs" aria-label="Główna">
+    <span class="tab-hov" id="tabHov" aria-hidden="true"></span>
+    <span class="tab-ink" id="tabInk" aria-hidden="true"></span>
+    <a class="tab" href="#/podrecznik" data-tab="nauka"><span class="tab-no">01</span>Nauka</a>
+    <button class="tab" type="button" data-stub="Mapa"><span class="tab-no">02</span>Mapa</button>
+    <button class="tab" type="button" data-stub="Podstawy programowe"><span class="tab-no">03</span>Podstawy programowe</button>
+    <button class="tab" type="button" data-stub="O projekcie"><span class="tab-no">04</span>O projekcie</button>
+  </nav>
+  <div class="plate-tools">
+    <button class="search-btn" id="searchBtn" type="button" aria-label="Szukaj" aria-expanded="false" aria-controls="searchBox">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.2 11.2 16 16"/></svg>
+    </button>
+    <form class="search" id="searchBox" role="search">
+      <label class="sr" for="q">Szukaj w podręcznikach</label>
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5"/><path d="M11.2 11.2 16 16"/></svg>
+      <input id="q" type="search" placeholder="szukaj…" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+  </div>
+</header>
+<nav class="crumbs" aria-label="Ścieżka">
+  <div class="crumbs-scroll" id="crumbsScroll"><ol id="crumbs"></ol></div>
+  <span class="crumbs-sheet" id="sheetNo" aria-hidden="true">ARK. 00 / 02</span>
+</nav>
+
+<main>
+<!-- ═════════ ARK. 00 · START ═════════ -->
+<section class="view" data-view="start">
+  <div class="page hero">
+    <div>
+      <p class="label">Ark. 00 / Start</p>
+      <h1 tabindex="-1">Zobacz, jak to jest zbudowane.</h1>
+      <p class="lead">Interaktywne podręczniki dla klas IV–VIII i liceum. Każda lekcja zaczyna się od modelu, który można rozłożyć na części – nazwa i wzór przychodzą dopiero potem.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#/lekcja">Otwórz lekcję wzorcową <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="#/" data-scroll="zestawienie">Wybierz klasę</a>
+      </div>
+      <dl class="hero-spec">
+        <dt>Zakres</dt><dd>szkoła podstawowa (kl. IV–VIII) i liceum, zgodnie z podstawą programową</dd>
+        <dt>Lekcja</dt><dd>scena 3D, przewodnik krok po kroku, laboratorium, quiz i fiszki</dd>
+        <dt>Postęp</dt><dd>zapisuje się w Twojej przeglądarce – bez konta</dd>
+      </dl>
+    </div>
+
+    <figure class="bp crop hero-bp" id="heroBp">
+      <div class="bp-head"><span class="label">Rzut z góry</span><span class="label">Podział na 4 równe części</span></div>
+      <svg viewBox="0 0 560 420" role="img" aria-labelledby="heroT heroD">
+        <title id="heroT">Rysunek techniczny ułamka trzy czwarte</title>
+        <desc id="heroD">Koło podzielone na cztery równe części, trzy z nich są wypełnione. Licznik 3 wskazuje wzięte części, mianownik 4 – wszystkie części. Kąt jednego wycinka to 90 stopni.</desc>
+        <defs><marker id="arrH" viewBox="0 0 9 7" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 .6 9 3.5 0 6.4z" fill="#fff"/></marker></defs>
+        <path class="cl pop" d="M48 205H352M200 53V349"/>
+        <g class="pop" style="--d:1150ms">
+          <path class="wfill" d="M206.4 198.6V78.6A120 120 0 0 1 326.4 198.6Z"/>
+          <path class="wfill" d="M206.4 211.4H326.4A120 120 0 0 1 206.4 331.4Z"/>
+          <path class="wfill" d="M193.6 211.4V331.4A120 120 0 0 1 73.6 211.4Z"/>
+          <text class="tnum" x="248.8" y="156.2" dy=".35em">1</text>
+          <text class="tnum" x="248.8" y="253.8" dy=".35em">2</text>
+          <text class="tnum" x="151.2" y="253.8" dy=".35em">3</text>
+        </g>
+        <path class="ln draw" pathLength="1" style="--d:100ms" d="M200 205H80A120 120 0 0 1 200 85Z"/>
+        <path class="ln draw" pathLength="1" style="--d:220ms" d="M206.4 198.6V78.6A120 120 0 0 1 326.4 198.6Z"/>
+        <path class="ln draw" pathLength="1" style="--d:340ms" d="M206.4 211.4H326.4A120 120 0 0 1 206.4 331.4Z"/>
+        <path class="ln draw" pathLength="1" style="--d:460ms" d="M193.6 211.4V331.4A120 120 0 0 1 73.6 211.4Z"/>
+        <!-- wymiar kąta wolnego wycinka -->
+        <g class="pop" style="--d:1350ms">
+          <path class="ln thin" d="M72 205H42M200 77V47"/>
+          <path class="ln thin" d="M54 205A146 146 0 0 1 200 59" marker-start="url(#arrH)" marker-end="url(#arrH)"/>
+          <text class="t mid" x="80" y="92">90°</text>
+        </g>
+        <!-- wymiar całości -->
+        <g class="pop" style="--d:1500ms">
+          <path class="ln thin" d="M73.6 224V384M326.4 224V384"/>
+          <path class="ln thin" d="M73.6 376H326.4" marker-start="url(#arrH)" marker-end="url(#arrH)"/>
+          <text class="t mid" x="200" y="368">CAŁOŚĆ = 1</text>
+        </g>
+        <!-- odniesienia: rysunek → zapis -->
+        <g class="pop" style="--d:1650ms">
+          <circle cx="282" cy="133" r="3" fill="#fff"/>
+          <path class="ln thin" d="M282 133L346 146H446" marker-end="url(#arrH)"/>
+          <text class="t" x="352" y="138">LICZNIK</text>
+          <path class="ln thin" d="M294 299L346 246H446" marker-start="url(#arrH)" marker-end="url(#arrH)"/>
+          <text class="t" x="352" y="238">MIANOWNIK</text>
+        </g>
+        <g class="pop" style="--d:1800ms">
+          <text class="tbig" x="490" y="172">3</text>
+          <path d="M450 192H530" stroke="#fff" stroke-width="4"/>
+          <text class="tbig" x="490" y="272">4</text>
+          <text class="t mid" x="490" y="308">trzy czwarte</text>
+        </g>
+      </svg>
+      <figcaption class="tb tb-fig"><span>Rys. 6.1</span><span>Ułamek – część całości</span><span>Skala 1:1</span></figcaption>
+    </figure>
+  </div>
+
+  <section class="page block" id="zestawienie" aria-labelledby="h-zest">
+    <header class="sec-head">
+      <p class="label">Ark. 00 / Zestawienie</p>
+      <h2 id="h-zest">Zestawienie podręczników</h2>
+      <p>Znajdź swoją klasę w kolumnie i przedmiot w wierszu. Pole z liczbą to gotowy podręcznik – liczba mówi, ile lekcji w nim czeka.</p>
+    </header>
+    <div class="sheet crop matrix-box">
+      <div class="scroll-x" tabindex="0" role="region" aria-label="Zestawienie podręczników – tabela przewijana w poziomie">
+        <table class="matrix">
+          <thead>
+            <tr><th rowspan="2" scope="col">Przedmiot / klasa</th><th colspan="5" scope="colgroup">Szkoła podstawowa</th><th scope="colgroup">Liceum</th></tr>
+            <tr><th scope="col">IV</th><th scope="col">V</th><th scope="col">VI</th><th scope="col">VII</th><th scope="col">VIII</th><th scope="col">1</th></tr>
+          </thead>
+          <tbody id="mxBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <ul class="keys" aria-label="Legenda zestawienia">
+      <li><i class="key-has" aria-hidden="true"></i>gotowy podręcznik (liczba lekcji, wersja)</li>
+      <li><i class="key-plan" aria-hidden="true"></i>w planie</li>
+      <li><i aria-hidden="true">—</i>tego przedmiotu nie ma w tej klasie</li>
+    </ul>
+  </section>
+
+  <section class="page block" aria-labelledby="h-leg">
+    <header class="sec-head">
+      <p class="label">Ark. 00 / Legenda</p>
+      <h2 id="h-leg">Jak czytać każdą lekcję</h2>
+    </header>
+    <ol class="legend">
+      <li><span class="balloon" aria-hidden="true">A</span>
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M17 3 30 10v14L17 31 4 24V10zM4 10l13 7 13-7M17 17v14"/></svg>
+        <h3>Zobacz</h3><p>Najpierw obraz: model, który można obracać i rozkładać na części.</p></li>
+      <li><span class="balloon" aria-hidden="true">B</span>
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 17h30M6 13v8M12 15v4M18 15v4M24 15v4M30 13v8"/><rect x="14" y="8" width="5" height="18" fill="#F5F7FB"/></svg>
+        <h3>Porusz</h3><p>Zmień suwak i sprawdź, co się stanie. Rysunek odpowiada od razu.</p></li>
+      <li><span class="balloon" aria-hidden="true">C</span>
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5" y="5" width="24" height="24"/><path d="m11 17 4.5 5L24 12"/></svg>
+        <h3>Sprawdź</h3><p>Krótkie zadania z wyjaśnieniem od razu – wiesz, co już umiesz.</p></li>
+    </ol>
+  </section>
+
+  <section class="page block" aria-label="Projekt w liczbach">
+    <div class="stats">
+      <div class="stat"><b>8</b><span class="dim"><span>podręczników</span></span></div>
+      <div class="stat"><b>257</b><span class="dim"><span>lekcji</span></span></div>
+      <div class="stat"><b>176</b><span class="dim"><span>scen interaktywnych</span></span></div>
+    </div>
+  </section>
+</section>
+
+<!-- ═════════ ARK. 01 · SPIS TREŚCI ═════════ -->
+<section class="view" data-view="podrecznik" hidden>
+  <div class="page">
+    <header class="book-head">
+      <p class="label">Ark. 01 / Spis treści</p>
+      <h1 tabindex="-1">Matematyka, klasa IV</h1>
+      <div class="tb tb-book">
+        <div><span class="label">Szkoła</span><b>podstawowa</b></div>
+        <div><span class="label">Rozdziały</span><b>12</b></div>
+        <div><span class="label">Lekcje</span><b>106</b></div>
+        <div><span class="label">Wersja</span><b>0.5.0</b></div>
+        <div class="tb-wide"><span class="label">Twój postęp · 58 / 106 lekcji</span><div class="bookscale" id="bookScale" role="img" aria-label="Zrobione 58 ze 106 lekcji: rozdziały 1–5 ukończone, rozdział 6 w toku"></div></div>
+      </div>
+    </header>
+    <div class="toc">
+      <nav class="sheet crop ix-box" aria-label="Rozdziały">
+        <p class="label ix-h">Indeks rozdziałów</p>
+        <ol class="ix-list" id="ixList"></ol>
+      </nav>
+      <article class="sheet crop" id="ark"></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ ARK. 02 · LEKCJA ═════════ -->
+<section class="view" data-view="lekcja" hidden>
+  <div class="page lesson">
+    <aside class="agenda" aria-label="Części lekcji">
+      <a class="ag-up" href="#/podrecznik" data-ch="5">↑ Rozdz. 06 · Ułamki zwykłe</a>
+      <p class="label ag-h">Lekcja 6.1 – części</p>
+      <ol class="ag-list" id="agList">
+        <li data-sec="s1"><a href="#/lekcja" data-goto="s1"><span class="ag-no">6.1.1</span><span>Pizza dla czterech osób</span></a></li>
+        <li data-sec="s2"><a href="#/lekcja" data-goto="s2"><span class="ag-no">6.1.2</span><span>Kroimy pizzę</span></a></li>
+        <li data-sec="s3"><a href="#/lekcja" data-goto="s3"><span class="ag-no">6.1.3</span><span>Jak zapisujemy ułamek</span></a></li>
+        <li data-sec="s4"><a href="#/lekcja" data-goto="s4"><span class="ag-no">6.1.4</span><span>Sprawdź się</span></a></li>
+        <li data-sec="s5"><a href="#/lekcja" data-goto="s5"><span class="ag-no">6.1.5</span><span>Podsumowanie</span></a></li>
+      </ol>
+    </aside>
+
+    <article class="sheet crop lesson-main">
+      <div class="tb tb-lesson">
+        <div><span class="label">Lekcja</span><b>6.1</b></div>
+        <div><span class="label">Czas</span><b>45 min</b></div>
+        <div><span class="label">Wymaganie · dla nauczyciela</span><b>kl4-6.1.17</b></div>
+        <div><span class="label">Stan</span><b>szkic</b></div>
+      </div>
+      <h1 tabindex="-1">Ułamek – część całości</h1>
+      <div class="goals">
+        <p class="label">Po tej lekcji</p>
+        <ul>
+          <li>dowiesz się, czym jest ułamek i jak go zapisać,</li>
+          <li>nazwiesz licznik, mianownik i kreskę ułamkową,</li>
+          <li>pokażesz ułamek na rysunku.</li>
+        </ul>
+      </div>
+
+      <section class="sec prose" id="s1" data-sec>
+        <p class="label sec-no">6.1.1</p>
+        <h2>Pizza dla czterech osób</h2>
+        <p>Ola, Kuba, Zosia i Tymek zamówili jedną dużą pizzę. Jak ją sprawiedliwie podzielić?</p>
+        <ol class="micro">
+          <li><span>Na stole leży jedna cała pizza – to nasza <strong>całość</strong>.</span></li>
+          <li><span>Kroją ją na <strong>4 równe</strong> kawałki.</span></li>
+          <li><span>Ola bierze 1 kawałek z 4 – to <strong>jedna czwarta</strong> pizzy. Zapisujemy: <span class="fr">1/4</span>.</span></li>
+        </ol>
+      </section>
+
+      <section class="sec prose" id="s2" data-sec>
+        <p class="label sec-no">6.1.2</p>
+        <h2>Kroimy pizzę</h2>
+        <p>Teraz Twoja kolej przy desce do krojenia. Przejdź sześć kroków pod rysunkiem, a potem zmieniaj mianownik i licznik suwakami.</p>
+
+        <figure class="bp crop model" id="model">
+          <div class="bp-head"><span class="label">Rys. 6.1-A · rzut z góry</span><span class="label" id="xy" aria-hidden="true">X ···· · Y ····</span></div>
+          <div class="model-grid">
+            <div class="model-draw">
+              <svg id="pizza" viewBox="0 0 380 350" role="img" aria-labelledby="pzT">
+                <title id="pzT">Pizza jako rysunek techniczny</title>
+                <defs><marker id="arrM" viewBox="0 0 9 7" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 .6 9 3.5 0 6.4z" fill="#fff"/></marker></defs>
+                <path class="cl" d="M40 180H320M180 40V320"/>
+                <g id="gW"></g>
+                <g id="gA"></g>
+                <g id="gL"><line id="lnL" class="ln thin" x1="272" y1="56" x2="247" y2="113"/><circle id="dotL" r="2.8" cx="247" cy="113" fill="#fff"/></g>
+                <path class="ln thin" d="M272 56H372"/>
+                <text id="tL" class="t" x="272" y="48">LICZNIK 0</text>
+                <path class="ln thin" d="M234 281.5L258 332H373" marker-start="url(#arrM)"/>
+                <text id="tM" class="t" x="258" y="324">MIANOWNIK 1</text>
+                <g class="cross" id="gX" aria-hidden="true"><line id="chX" y1="0" y2="350"/><line id="chY" x1="0" x2="380"/></g>
+              </svg>
+            </div>
+            <div class="model-read">
+              <div class="read-frac">
+                <span class="frac big" aria-hidden="true"><span id="rN">0</span><span class="bar"></span><span id="rD">1</span></span>
+                <p class="words" id="rWords">zero</p>
+              </div>
+              <p class="formula"><span class="label">Kąt jednego wycinka</span><span id="rAngle">360° ÷ 1 = 360°</span></p>
+              <div class="ruler">
+                <div class="ruler-top"><label for="sD">Mianownik</label><output id="oD" for="sD">1</output></div>
+                <input id="sD" type="range" min="1" max="12" step="1" value="1">
+                <div class="ticks" id="tD" aria-hidden="true"></div>
+              </div>
+              <div class="ruler">
+                <div class="ruler-top"><label for="sN">Licznik</label><output id="oN" for="sN">0</output></div>
+                <input id="sN" type="range" min="0" max="1" step="1" value="0">
+                <div class="ticks" id="tN" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="guide">
+            <div class="guide-tabs" id="gTabs" role="group" aria-label="Kroki przewodnika"></div>
+            <div class="guide-body">
+              <p class="guide-text" id="gText" aria-live="polite"></p>
+              <button class="guide-next" id="gNext" type="button">Następny krok →</button>
+            </div>
+          </div>
+          <figcaption class="tb tb-fig"><span>Rys. 6.1-A</span><span>Model: pizza – ułamek jako część całości</span><span>Skala 1:1</span></figcaption>
+        </figure>
+
+        <aside class="memo crop">
+          <p class="memo-l">Uwaga</p>
+          <h3>Równe części to podstawa</h3>
+          <p>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części. Jeśli Kuba ukroi sobie wielki kawał, a Zosi zostawi okruszek, to nie są już „czwarte części” pizzy.</p>
+        </aside>
+      </section>
+
+      <section class="sec prose" id="s3" data-sec>
+        <p class="label sec-no">6.1.3</p>
+        <h2>Jak zapisujemy ułamek</h2>
+        <p>Każdy ułamek ma trzy elementy. Przeczytaj je od góry do dołu – tak, jak są zapisane.</p>
+        <table class="anat">
+          <thead><tr><th scope="col">Zapis</th><th scope="col">Element</th><th scope="col">W naszym przykładzie</th><th scope="col">Co oznacza</th></tr></thead>
+          <tbody>
+            <tr><td class="sym" aria-hidden="true">3</td><th scope="row">licznik</th><td class="ex">3</td><td class="mean">Liczba nad kreską: ile części bierzemy.</td></tr>
+            <tr><td class="sym" aria-hidden="true"><i></i></td><th scope="row">kreska ułamkowa</th><td class="ex">—</td><td class="mean">Oddziela licznik od mianownika.</td></tr>
+            <tr><td class="sym" aria-hidden="true">4</td><th scope="row">mianownik</th><td class="ex">4</td><td class="mean">Liczba pod kreską: na ile równych części podzielono całość.</td></tr>
+          </tbody>
+        </table>
+        <aside class="memo crop">
+          <p class="memo-l">Zapamiętaj</p>
+          <h3>Sposób na zapamiętanie</h3>
+          <p><strong>Mianownik</strong> mianuje, czyli nazywa części: czwarte, piąte, ósme. <strong>Licznik</strong> je liczy: jedna, dwie, trzy…</p>
+        </aside>
+        <p style="margin-top:32px">Tak czytamy ułamki:</p>
+        <ul class="readgrid">
+          <li><span class="fr">1/2</span>jedna druga (połowa)</li>
+          <li><span class="fr">1/4</span>jedna czwarta (ćwierć)</li>
+          <li><span class="fr">3/4</span>trzy czwarte</li>
+          <li><span class="fr">2/5</span>dwie piąte</li>
+          <li><span class="fr">5/8</span>pięć ósmych</li>
+          <li><span class="fr">7/10</span>siedem dziesiątych</li>
+        </ul>
+      </section>
+
+      <section class="sec prose" id="s4" data-sec>
+        <p class="label sec-no">6.1.4</p>
+        <h2>Sprawdź się</h2>
+        <p>Dwa krótkie zadania. Wyjaśnienie pojawia się od razu po wyborze odpowiedzi.</p>
+        <div id="quiz"></div>
+        <p class="label score" id="score" aria-live="polite">Wynik 0 / 2</p>
+      </section>
+
+      <section class="sec prose" id="s5" data-sec>
+        <p class="label sec-no">6.1.5</p>
+        <h2>Podsumowanie</h2>
+        <ol class="micro">
+          <li><span>Ułamek opisuje część całości podzielonej na <strong>równe</strong> części.</span></li>
+          <li><span><strong>Mianownik</strong> mówi, na ile części podzielono całość, a <strong>licznik</strong> – ile części bierzemy.</span></li>
+          <li><span>Gdy licznik jest równy mianownikowi, ułamek jest równy 1 – na przykład <span class="fr">4/4</span> = 1.</span></li>
+        </ol>
+        <nav class="next" aria-label="Dalej">
+          <a class="next-up" href="#/podrecznik" data-ch="5">↑ Rozdz. 06 · Ułamki zwykłe</a>
+          <button class="next-go" type="button" data-stub="Lekcja 6.2">
+            <span class="label">Następny arkusz</span>
+            <span class="next-t">6.2 Ułamki na osi liczbowej</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </section>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer class="page foot">
+  <div class="tb tb-foot"><span>Podręcznik XXI</span><span>Makieta 03 · Kreślarnia · modele SVG zastępują sceny 3D</span><span>2026</span></div>
+</footer>
+<div class="note" id="note" role="status" aria-live="polite"></div>
+
+<script>
+/* przerwane przejście widoku (np. zmiana rozmiaru okna w trakcie) nie jest błędem */
+window.__vt = function (t) { if (t && t.ready) t.ready.catch(function () {}); if (t && t.finished) t.finished.catch(function () {}); return t; };
+</script>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const smooth = () => (reduced.matches ? 'instant' : 'smooth');
+const pad = n => String(n).padStart(2, '0');
+
+/* ── ułamki: zapis słowny i piętrowy ── */
+const NUM = ['zero', 'jedna', 'dwie', 'trzy', 'cztery', 'pięć', 'sześć', 'siedem', 'osiem', 'dziewięć', 'dziesięć', 'jedenaście', 'dwanaście'];
+const DEN1 = ['', '', 'druga', 'trzecia', 'czwarta', 'piąta', 'szósta', 'siódma', 'ósma', 'dziewiąta', 'dziesiąta', 'jedenasta', 'dwunasta'];
+const DEN2 = ['', '', 'drugie', 'trzecie', 'czwarte', 'piąte', 'szóste', 'siódme', 'ósme', 'dziewiąte', 'dziesiąte', 'jedenaste', 'dwunaste'];
+const DEN5 = ['', '', 'drugich', 'trzecich', 'czwartych', 'piątych', 'szóstych', 'siódmych', 'ósmych', 'dziewiątych', 'dziesiątych', 'jedenastych', 'dwunastych'];
+function wordsBase(n, d) {
+  if (d === 1) return n === 0 ? 'zero' : 'jedna cała';
+  const den = n === 1 ? DEN1[d] : (n >= 2 && n <= 4) ? DEN2[d] : DEN5[d];
+  return (NUM[n] || n) + ' ' + den;
+}
+const words = (n, d) => wordsBase(n, d) + (d > 1 && n === d ? ' = 1' : '');
+const frac = (n, d, label) =>
+  `<span class="frac" role="img" aria-label="${label}"><span aria-hidden="true">${n}</span><span class="bar" aria-hidden="true"></span><span aria-hidden="true">${d}</span></span>`;
+function fractions(root) {
+  $$('.fr', root).forEach(el => {
+    const [n, d] = el.textContent.trim().split('/').map(Number);
+    el.outerHTML = frac(n, d, el.dataset.l || wordsBase(n, d));
+  });
+}
+
+/* ── notka makiety ── */
+const noteEl = $('#note');
+let noteT = 0;
+function note(msg) {
+  noteEl.textContent = msg;
+  noteEl.classList.add('show');
+  clearTimeout(noteT);
+  noteT = setTimeout(() => noteEl.classList.remove('show'), 3600);
+}
+
+/* ── dane spisu treści ── */
+const CH = [
+  ['Liczby naturalne bez tajemnic', 8, 'Klocki, liczydło i oś liczbowa: jak dziesięć cyfr wystarcza do zapisania każdej liczby.', 'liczby-naturalne'],
+  ['Dodawanie i odejmowanie', 11, 'Rachunek w pamięci, sprytne strategie, szacowanie i zadania tekstowe krok po kroku.', 'dodawanie-i-odejmowanie'],
+  ['Mnożenie i dzielenie', 17, 'Równe grupy, prostokąty i sprytne rozkłady. Reszty, potęgi, kolejność działań.', 'mnozenie-i-dzielenie'],
+  ['Czas i pieniądze', 8, 'Kalendarz, zegar, rozkład jazdy, złote i grosze.', 'czas-i-pieniadze'],
+  ['Figury na płaszczyźnie', 14, 'Od punktu do koła: proste, odcinki, kąty, wielokąty, prostokąt, kwadrat i obwody.', 'figury-na-plaszczyznie'],
+  ['Ułamki zwykłe', 12, 'Część całości, iloraz, oś liczbowa i liczby mieszane – z pizzą, czekoladą i laboratorium ułamków.', 'ulamki-zwykle'],
+  ['Długość i masa', 7, 'Milimetr, metr i kilometr, skala i plan, gramy i kilogramy.', 'dlugosc-i-masa'],
+  ['Ułamki dziesiętne – pierwsze kroki', 9, 'Przecinek, który zmienia wszystko: dziesiąte i setne części.', 'ulamki-dziesietne'],
+  ['Pole prostokąta i kwadratu', 6, 'Ile kwadracików zmieści się w środku? Jednostki pola.', 'pole-prostokata'],
+  ['Prostopadłościany i sześciany', 6, 'Bryły wokół nas: ściany, krawędzie, wierzchołki, siatki.', 'prostopadlosciany'],
+  ['Dane wokół nas', 4, 'Tabele, diagramy i własne badanie w klasie.', 'dane-wokol-nas'],
+  ['Na koniec roku', 4, 'Wielka powtórka, sprawdzian roczny i łamigłówki na wakacje.', 'na-koniec-roku']
+];
+const L6 = [
+  ['Ułamek – część całości', 45, 'lekcja'], ['Ułamki na osi liczbowej', 45, 'lekcja'], ['Ułamek jako wynik dzielenia', 45, 'lekcja'],
+  ['Ułamki niewłaściwe i liczby mieszane', 90, 'lekcja'], ['Porównywanie ułamków o jednakowych licznikach lub mianownikach', 45, 'lekcja'],
+  ['Ułamki równe – ta sama część, inny zapis', 45, 'lekcja'], ['Dodawanie i odejmowanie ułamków o jednakowych mianownikach', 45, 'lekcja'],
+  ['Dodawanie i odejmowanie liczb mieszanych', 45, 'lekcja'], ['Pół godziny, ćwierć kilograma – ułamek danej wielkości', 45, 'lekcja'],
+  ['Projekt: ułamki w kuchni', 90, 'projekt'], ['Powtórka: ułamki zwykłe', 45, 'powtórka'], ['Sprawdzian: ułamki zwykłe', 45, 'sprawdzian']
+];
+const NOW = 5;                                   // rozdział w toku (indeks)
+const doneOf = i => (i < NOW ? CH[i][1] : 0);    // rozdziały 1–5 ukończone
+let sel = NOW;
+
+/* ── router ── */
+const ROUTES = { '/': 'start', '/podrecznik': 'podrecznik', '/lekcja': 'lekcja' };
+const TITLES = {
+  start: 'Podręcznik XXI — Kreślarnia',
+  podrecznik: 'Matematyka, klasa IV – spis treści · Podręcznik XXI',
+  lekcja: 'Ułamek – część całości · Matematyka, klasa IV · Podręcznik XXI'
+};
+const SHEET = { start: '00', podrecznik: '01', lekcja: '02' };
+let view = null;
+let pendingScroll = null;
+const viewFromHash = () => ROUTES[location.hash.replace(/^#/, '')] || 'start';
+
+function renderCrumbs() {
+  const up = { h: '#/', scroll: 'zestawienie' };
+  const segs = [{ t: '~', h: '#/', l: 'Start' }];
+  if (view !== 'start') {
+    segs.push({ t: 'nauka', ...up }, { t: 'sp', ...up }, { t: 'klasa-4', ...up }, { t: 'matematyka', h: '#/podrecznik' });
+    if (view === 'podrecznik') segs.push({ t: pad(sel + 1) + '-' + CH[sel][3] });
+    else segs.push({ t: '06-ulamki-zwykle', h: '#/podrecznik', ch: NOW }, { t: '01-czesc-calosci' });
+  }
+  $('#crumbs').innerHTML = segs.map((s, i) => {
+    const aria = s.l ? ` aria-label="${s.l}"` : '';
+    if (i === segs.length - 1) return `<li><span aria-current="page"${aria}>${s.t}</span></li>`;
+    return `<li><a href="${s.h}"${aria}${s.scroll ? ` data-scroll="${s.scroll}"` : ''}${s.ch != null ? ` data-ch="${s.ch}"` : ''}>${s.t}</a></li>`;
+  }).join('');
+  const sc = $('#crumbsScroll');
+  sc.scrollLeft = sc.scrollWidth;
+}
+
+function render(v) {
+  view = v;
+  $$('.view').forEach(s => { s.hidden = s.dataset.view !== v; });
+  document.title = TITLES[v];
+  const nauka = $('.tab[data-tab="nauka"]');
+  if (v === 'start') nauka.removeAttribute('aria-current'); else nauka.setAttribute('aria-current', 'page');
+  renderCrumbs();
+  $('#sheetNo').textContent = 'ARK. ' + SHEET[v] + ' / 02';
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  placeInk();
+  if (v === 'start') playHero();
+  if (v === 'podrecznik') revealIx('instant');
+  if (v === 'lekcja') setSec('s1');
+  if (pendingScroll) {
+    const t = document.getElementById(pendingScroll);
+    pendingScroll = null;
+    if (t) t.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+}
+function go(first) {
+  const v = viewFromHash();
+  if (v === view) return;
+  const run = () => {
+    render(v);
+    if (!first) { const h = $('.view[data-view="' + v + '"] h1'); if (h) h.focus({ preventScroll: true }); }
+  };
+  if (!first && document.startViewTransition && !reduced.matches) window.__vt(document.startViewTransition(run));
+  else run();
+}
+addEventListener('hashchange', () => go(false));
+
+/* kliknięcia: notki makiety, przewijanie do części, linki w górę hierarchii */
+document.addEventListener('click', e => {
+  const stub = e.target.closest('[data-stub]');
+  if (stub) { e.preventDefault(); note('To makieta – widok „' + stub.dataset.stub + '” nie jest narysowany.'); return; }
+  const g = e.target.closest('[data-goto]');
+  if (g) {
+    e.preventDefault();
+    const t = document.getElementById(g.dataset.goto);
+    if (t) t.scrollIntoView({ behavior: smooth(), block: 'start' });
+    return;
+  }
+  const a = e.target.closest('a[href^="#/"]');
+  if (!a) return;
+  if (a.dataset.ch != null) selectChapter(+a.dataset.ch, true);
+  const target = ROUTES[a.getAttribute('href').slice(1)] || 'start';
+  if (a.dataset.scroll) {
+    if (target === view) {
+      e.preventDefault();
+      const t = document.getElementById(a.dataset.scroll);
+      if (t) t.scrollIntoView({ behavior: smooth(), block: 'start' });
+    } else pendingScroll = a.dataset.scroll;
+    return;
+  }
+  if (target === view) { e.preventDefault(); window.scrollTo({ top: 0, behavior: smooth() }); }
+});
+
+/* ── zakładki: przesuwane tło aktywnej i najechanej ── */
+const tabsEl = $('#tabs'), ink = $('#tabInk'), hov = $('#tabHov');
+function slideTo(el, a) {
+  const was = el.style.opacity === '1';
+  if (!was) el.style.transition = 'none';
+  el.style.width = a.offsetWidth + 'px';
+  el.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  el.style.opacity = '1';
+  if (!was) { void el.offsetWidth; el.style.transition = ''; }
+}
+function placeInk() {
+  const a = $('.tab[aria-current="page"]', tabsEl);
+  if (a) slideTo(ink, a); else ink.style.opacity = '0';
+}
+$$('.tab', tabsEl).forEach(t => t.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') slideTo(hov, t); }));
+tabsEl.addEventListener('pointerleave', () => { hov.style.opacity = '0'; });
+
+/* ── szukanie ── */
+const plate = $('#plate'), sBtn = $('#searchBtn'), sBox = $('#searchBox'), q = $('#q');
+function toggleSearch(open) {
+  plate.classList.toggle('is-search', open);
+  sBtn.setAttribute('aria-expanded', String(open));
+  if (open) q.focus();
+}
+sBtn.addEventListener('click', () => toggleSearch(!plate.classList.contains('is-search')));
+sBox.addEventListener('submit', e => { e.preventDefault(); note('To makieta – wyszukiwarka nie jest podłączona.'); });
+addEventListener('keydown', e => {
+  const ae = document.activeElement;
+  const typing = !!ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    if (getComputedStyle(sBox).display === 'none') toggleSearch(true); else q.focus();
+  }
+  if (e.key === 'Escape' && plate.classList.contains('is-search')) { toggleSearch(false); sBtn.focus(); }
+});
+
+/* ── start: rysowanie linii (raz) i macierz podręczników ── */
+let heroPlayed = false;
+function playHero() {
+  if (heroPlayed || reduced.matches) return;
+  heroPlayed = true;
+  const el = $('#heroBp');
+  el.classList.add('play');
+  setTimeout(() => el.classList.remove('play'), 3200);
+}
+const COLS = ['IV', 'V', 'VI', 'VII', 'VIII', '1 liceum'];
+const MX = [
+  ['Matematyka', [[106, '0.5.0', true], [56, '0.3.0'], 'p', 'p', 'p', [14, '0.6.0']]],
+  ['Biologia', ['-', 'p', 'p', [62, '0.1.1'], 'p', [15, '0.6.0']]],
+  ['Fizyka', ['-', '-', '-', [37, '0.5.0'], [40, '0.1.1'], [18, '0.5.0']]],
+  ['Chemia', ['-', '-', '-', 'p', 'p', 'p']],
+  ['Geografia', ['-', 'p', 'p', 'p', 'p', 'p']]
+];
+$('#mxBody').innerHTML = MX.map(([subj, cells]) => '<tr><th scope="row">' + subj + '</th>' + cells.map((c, i) => {
+  if (c === '-') return '<td><span class="cell none"><span aria-hidden="true">—</span><span class="sr">nie dotyczy</span></span></td>';
+  if (c === 'p') return '<td><span class="cell plan"><span class="sr">w planie</span></span></td>';
+  const name = subj + ', klasa ' + COLS[i];
+  const inner = `<b>${c[0]}</b><span>lekcji</span><i>v${c[1]}</i>`;
+  const aria = `${name}: ${c[0]} lekcji, wersja ${c[1]}`;
+  return c[2]
+    ? `<td><a class="cell has" href="#/podrecznik" aria-label="${aria}">${inner}</a></td>`
+    : `<td><button type="button" class="cell has" data-stub="${name}" aria-label="${aria}">${inner}</button></td>`;
+}).join('') + '</tr>').join('');
+
+/* ── spis treści ── */
+const ixList = $('#ixList'), ark = $('#ark');
+$('#bookScale').innerHTML = CH.map((c, i) => `<i style="flex:${c[1]}" class="${i < NOW ? 'on' : i === NOW ? 'now' : ''}"></i>`).join('');
+ixList.innerHTML = CH.map((c, i) => {
+  const done = doneOf(i);
+  let ticks = '';
+  for (let k = 0; k < c[1]; k++) ticks += `<i class="${k < done ? 'on' : (i === NOW && k === 0 ? 'now' : '')}"></i>`;
+  return `<li><button type="button" class="ix" data-ch="${i}" aria-pressed="${i === sel}">
+    <span class="ix-no">${pad(i + 1)}</span><span class="ix-t">${c[0]}</span><span class="ix-c">${done}/${c[1]}</span>
+    <span class="ix-r" aria-hidden="true">${ticks}</span></button></li>`;
+}).join('');
+ixList.addEventListener('click', e => { const b = e.target.closest('.ix'); if (b) selectChapter(+b.dataset.ch); });
+
+function renderArk() {
+  const [title, n, summary] = CH[sel];
+  const done = doneOf(sel), full = sel === NOW;
+  let scale = '', rows = '';
+  for (let k = 0; k < n; k++) {
+    const st = k < done ? 'done' : (full && k === 0 ? 'now' : 'todo');
+    scale += `<i class="${st === 'done' ? 'on' : st === 'now' ? 'now' : ''}"></i>`;
+    const nr = (sel + 1) + '.' + (k + 1);
+    const t = full ? L6[k][0] : 'Lekcja ' + nr;
+    const typ = full ? L6[k][2] : 'lekcja';
+    const min = full ? L6[k][1] : 45;
+    const temat = !full ? t : k === 0 ? `<a href="#/lekcja">${t}</a>` : `<button type="button" class="linkish" data-stub="Lekcja ${nr}">${t}</button>`;
+    const stTxt = st === 'done' ? 'zrobione' : st === 'now' ? 'w toku' : 'do zrobienia';
+    rows += `<tr class="${st === 'now' ? 'is-now' : ''}${full ? '' : ' is-dim'}">
+      <td class="nr">${nr}</td><td class="temat">${temat}</td>
+      <td class="typ">${typ === 'lekcja' ? typ : '<span class="tag">' + typ + '</span>'}</td>
+      <td class="czas">${min} min</td><td><span class="st ${st}">${stTxt}</span></td></tr>`;
+  }
+  const state = done === n ? 'rozdział ukończony' : full ? 'w toku: lekcja 6.1' : 'jeszcze nie zaczęty';
+  ark.innerHTML = `
+    <header class="ark-head">
+      <p class="label">Rozdz. ${pad(sel + 1)} / 12</p>
+      <h2>${title}</h2>
+      <p>${summary}</p>
+      <div class="scale-top"><span class="label">Zrobione ${done} / ${n}</span><span class="label">${state}</span></div>
+      <div class="scale" role="img" aria-label="Zrobione ${done} z ${n} lekcji">${scale}</div>
+      <div class="scale-lbl" aria-hidden="true"><span>0</span><span>${n}</span></div>
+    </header>
+    ${full ? '' : '<p class="ark-note">W makiecie pełną listę tematów ma rozdział 06 – tutaj widać sam układ arkusza.</p>'}
+    <table class="spec">
+      <thead><tr><th scope="col">Nr</th><th scope="col">Temat</th><th scope="col">Typ</th><th scope="col">Czas</th><th scope="col">Stan</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+function revealIx(behavior) {
+  const b = $('.ix[data-ch="' + sel + '"]', ixList);
+  if (b && ixList.scrollWidth > ixList.clientWidth) ixList.scrollTo({ left: b.parentElement.offsetLeft - 16, behavior });
+}
+function selectChapter(i, silent) {
+  sel = i;
+  $$('.ix', ixList).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.ch === i)));
+  renderArk();
+  if (view === 'podrecznik') { renderCrumbs(); if (!silent) revealIx(smooth()); }
+}
+renderArk();
+
+/* ── lekcja: model „pizza” jako rysunek techniczny ── */
+const C = { x: 180, y: 180 }, R = 100, OFF = 9;
+const rad = a => a * Math.PI / 180;
+const pt = (a, r) => [C.x + r * Math.cos(rad(a)), C.y + r * Math.sin(rad(a))];
+const f = v => Math.round(v * 100) / 100;
+const model = { d: 1, n: 0, lastD: null, lastN: null };
+const svg = $('#pizza'), gW = $('#gW'), gA = $('#gA'), gL = $('#gL');
+const sD = $('#sD'), sN = $('#sN'), tD = $('#tD'), tN = $('#tN');
+const rN = $('#rN'), rD = $('#rD'), rAngle = $('#rAngle');
+
+function buildTicks(el, min, max) {
+  let h = '';
+  for (let v = min; v <= max; v++) h += `<span data-v="${v}"></span>`;
+  el.innerHTML = h;
+}
+const markTicks = (el, min, val) => Array.from(el.children).forEach((s, i) => s.classList.toggle('on', i + min <= val));
+
+function buildWedges() {
+  const d = model.d, step = 360 / d;
+  let h = '';
+  for (let i = 0; i < d; i++) {
+    const a0 = -90 + i * step, a1 = a0 + step, mid = a0 + step / 2;
+    let path, dx = 0, dy = 0, nx = C.x, ny = C.y;
+    if (d === 1) {
+      path = `M${C.x} ${C.y - R}A${R} ${R} 0 1 1 ${C.x} ${C.y + R}A${R} ${R} 0 1 1 ${C.x} ${C.y - R}Z`;
+    } else {
+      const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+      path = `M${C.x} ${C.y}L${f(x0)} ${f(y0)}A${R} ${R} 0 ${step > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}Z`;
+      dx = OFF * Math.cos(rad(mid)); dy = OFF * Math.sin(rad(mid));
+      [nx, ny] = pt(mid, R * 0.66);
+    }
+    h += `<g class="wedge" style="--dx:${f(dx)}px;--dy:${f(dy)}px"><path class="fresh" pathLength="1" d="${path}"/><text x="${f(nx)}" y="${f(ny)}" dy=".35em">${i + 1}</text></g>`;
+  }
+  gW.innerHTML = h;
+}
+const angleVal = d => { const a = 360 / d; return Number.isInteger(a) ? String(a) : a.toFixed(1).replace('.', ','); };
+function buildAngleDim() {
+  const d = model.d;
+  if (d === 1) { gA.innerHTML = ''; return; }
+  const step = 360 / d, a0 = -90 - step, a1 = -90, mid = -90 - step / 2, RA = R + 24;
+  const e0 = [pt(a0, R + 6), pt(a0, RA + 8)], e1 = [pt(a1, R + 6), pt(a1, RA + 8)];
+  const s0 = pt(a0, RA), s1 = pt(a1, RA), lb = pt(mid, RA + 18);
+  gA.style.setProperty('--dx', f(OFF * Math.cos(rad(mid))) + 'px');
+  gA.style.setProperty('--dy', f(OFF * Math.sin(rad(mid))) + 'px');
+  gA.innerHTML =
+    `<line class="ln thin" x1="${f(e0[0][0])}" y1="${f(e0[0][1])}" x2="${f(e0[1][0])}" y2="${f(e0[1][1])}"/>` +
+    `<line class="ln thin" x1="${f(e1[0][0])}" y1="${f(e1[0][1])}" x2="${f(e1[1][0])}" y2="${f(e1[1][1])}"/>` +
+    `<path class="ln thin fresh" pathLength="1" d="M${f(s0[0])} ${f(s0[1])}A${RA} ${RA} 0 ${step > 180 ? 1 : 0} 1 ${f(s1[0])} ${f(s1[1])}" marker-start="url(#arrM)" marker-end="url(#arrM)"/>` +
+    `<text class="t mid" x="${f(lb[0])}" y="${f(lb[1])}" dy=".35em">${Number.isInteger(step) ? '' : '≈'}${angleVal(d)}°</text>`;
+}
+let angPrev = 360, angRaf = 0;
+function setAngle(d) {
+  const to = 360 / d, from = angPrev, int = Number.isInteger(to);
+  angPrev = to;
+  const put = v => { rAngle.textContent = `360° ÷ ${d} ${int ? '=' : '≈'} ${int ? Math.round(v) : v.toFixed(1).replace('.', ',')}°`; };
+  cancelAnimationFrame(angRaf);
+  if (reduced.matches || from === to) { put(to); return; }
+  const t0 = performance.now();
+  const frame = t => {
+    const k = Math.min(1, (t - t0) / 220);
+    put(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) angRaf = requestAnimationFrame(frame);
+  };
+  angRaf = requestAnimationFrame(frame);
+}
+function tick(el, val) {
+  if (el.textContent === String(val)) return;
+  el.textContent = val;
+  el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+}
+function updateModel() {
+  const { d, n } = model;
+  if (d !== model.lastD) {
+    buildWedges(); buildAngleDim(); buildTicks(tN, 0, d); setAngle(d);
+    model.lastD = d;
+  }
+  Array.from(gW.children).forEach((g, i) => g.classList.toggle('on', i < n));
+  gA.classList.toggle('on', d > 1 && n === d);
+  // odniesienie „licznik” wskazuje pierwszy wzięty wycinek
+  const T = d === 1 ? [C.x + 50, C.y - 50] : pt(-90 + 180 / d, R * 0.86 + OFF);
+  $('#lnL').setAttribute('x2', f(T[0])); $('#lnL').setAttribute('y2', f(T[1]));
+  $('#dotL').setAttribute('cx', f(T[0])); $('#dotL').setAttribute('cy', f(T[1]));
+  gL.classList.toggle('off', n === 0);
+  $('#tL').textContent = 'LICZNIK ' + n;
+  $('#tM').textContent = 'MIANOWNIK ' + d;
+  // odczyty i suwaki
+  tick(rN, n); tick(rD, d);
+  const w = words(n, d);
+  $('#rWords').textContent = w;
+  $('#pzT').textContent = d === 1
+    ? (n ? 'Cała pizza wzięta – jedna cała.' : 'Cała, niepokrojona pizza.')
+    : `Pizza pokrojona na ${d} równych kawałków, wzięto ${n} – ${w}.`;
+  sD.value = d; sN.max = d; sN.value = n;
+  $('#oD').textContent = d; $('#oN').textContent = n;
+  sD.setAttribute('aria-valuetext', d === 1 ? 'całość, bez krojenia' : d + ' równych kawałków');
+  sN.setAttribute('aria-valuetext', w);
+  markTicks(tD, 1, d); markTicks(tN, 0, n);
+}
+
+/* przewodnik: 6 kroków ustawiających stan modelu */
+const STEPS = [
+  { t: 'Całość', d: 1, n: 0, x: 'Cała, niepokrojona pizza – to <b>całość</b>. Zapisujemy ją jako 1.' },
+  { t: 'Mianownik', d: 4, n: 0, x: 'Kroimy pizzę na <b>4 równe</b> kawałki. Liczba kawałków trafia <b>pod kreskę</b> – to <b>mianownik</b>.' },
+  { t: 'Licznik', d: 4, n: 1, x: 'Ola bierze <b>1</b> kawałek. Liczba wziętych kawałków trafia <b>nad kreskę</b> – to <b>licznik</b>: <span class="fr">1/4</span>.' },
+  { t: 'Trzy czwarte', d: 4, n: 3, x: 'Trzy kawałki z czterech to <span class="fr">3/4</span>. Został jeden kawałek, czyli <span class="fr">1/4</span>.' },
+  { t: 'Cała pizza', d: 4, n: 4, x: 'Wszystkie 4 kawałki to <span class="fr">4/4</span> – cała pizza. Gdy licznik jest równy mianownikowi, ułamek to <b>1</b>.' },
+  { t: 'Inne krojenie', d: 8, n: 6, x: 'Kroimy na <b>8</b> kawałków i bierzemy <b>6</b>. To <span class="fr">6/8</span> – tyle samo co <span class="fr">3/4</span>!' }
+];
+const gTabs = $('#gTabs'), gText = $('#gText'), gNext = $('#gNext');
+let stepIdx = 0;
+gTabs.innerHTML = STEPS.map((s, i) => `<button type="button" class="gtab" data-step="${i}"><i>${pad(i + 1)}</i>${s.t}</button>`).join('');
+function showStep() {
+  $$('.gtab', gTabs).forEach((b, i) => { if (i === stepIdx) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  gText.innerHTML = stepIdx < 0 ? 'Twoja kolej: zmieniaj suwaki i obserwuj, jak zmienia się rysunek i zapis ułamka.' : STEPS[stepIdx].x;
+  fractions(gText);
+  gNext.textContent = stepIdx === STEPS.length - 1 ? 'Od początku' : 'Następny krok →';
+  const cur = $('.gtab[aria-current]', gTabs);
+  if (cur && gTabs.scrollWidth > gTabs.clientWidth) gTabs.scrollTo({ left: cur.offsetLeft - 24, behavior: smooth() });
+}
+function setStep(i) {
+  stepIdx = i;
+  model.d = STEPS[i].d; model.n = STEPS[i].n;
+  updateModel(); showStep();
+}
+gTabs.addEventListener('click', e => { const b = e.target.closest('.gtab'); if (b) setStep(+b.dataset.step); });
+gNext.addEventListener('click', () => setStep(stepIdx < 0 ? 0 : (stepIdx + 1) % STEPS.length));
+function fromSliders() {
+  model.d = +sD.value;
+  model.n = Math.min(+sN.value, model.d);
+  stepIdx = STEPS.findIndex(s => s.d === model.d && s.n === model.n);
+  updateModel(); showStep();
+}
+sD.addEventListener('input', fromSliders);
+sN.addEventListener('input', fromSliders);
+buildTicks(tD, 1, 12);
+setStep(0);
+
+/* krzyż nitek z odczytem współrzędnych – tylko mysz */
+const gX = $('#gX'), xy = $('#xy');
+const sgn = v => (v < 0 ? '−' : '+') + String(Math.abs(Math.round(v))).padStart(3, '0');
+svg.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse') return;
+  const m = svg.getScreenCTM();
+  if (!m) return;
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  $('#chX').setAttribute('x1', f(p.x)); $('#chX').setAttribute('x2', f(p.x));
+  $('#chY').setAttribute('y1', f(p.y)); $('#chY').setAttribute('y2', f(p.y));
+  gX.classList.add('on');
+  xy.textContent = 'X ' + sgn(p.x - C.x) + ' · Y ' + sgn(C.y - p.y);
+});
+svg.addEventListener('pointerleave', () => { gX.classList.remove('on'); xy.textContent = 'X ···· · Y ····'; });
+
+/* ── lekcja: agenda z kobaltowym znacznikiem ── */
+const agList = $('#agList'), agItems = $$('li', agList), secs = $$('.view[data-view="lekcja"] [data-sec]');
+let curSec = null;
+function setSec(id) {
+  curSec = id;
+  agItems.forEach(li => {
+    const on = li.dataset.sec === id, a = li.firstElementChild;
+    li.classList.toggle('is-active', on);
+    if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    if (!on) return;
+    agList.style.setProperty('--my', li.offsetTop + 'px');
+    agList.style.setProperty('--mh', li.offsetHeight + 'px');
+    if (agList.scrollWidth > agList.clientWidth) agList.scrollTo({ left: li.offsetLeft - 16, behavior: smooth() });
+  });
+}
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => {
+    es.forEach(en => { if (en.isIntersecting && view === 'lekcja') setSec(en.target.id); });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  secs.forEach(s => io.observe(s));
+}
+addEventListener('scroll', () => {
+  if (view !== 'lekcja') return;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) setSec(secs[secs.length - 1].id);
+}, { passive: true });
+
+/* ── quiz z natychmiastowym wyjaśnieniem ── */
+const QUIZ = [
+  { q: 'Pizzę pokrojono na 8 równych kawałków. Zjedzono 3. Jaki ułamek pizzy zjedzono?', o: [
+    [3, 8, true, 'Mianownik 8 – na tyle równych części pokrojono pizzę. Licznik 3 – tyle zjedzono.', 'trzy ósme'],
+    [8, 3, false, 'Tu liczby zamieniły się miejscami: pod kreską ma być liczba wszystkich kawałków.', 'osiem nad kreską, trzy pod kreską'],
+    [3, 5, false, '5 to kawałki, które zostały. Pod kreską zapisujemy wszystkie równe części – 8.', 'trzy piąte']] },
+  { q: 'Który zapis oznacza całą pizzę pokrojoną na 4 kawałki?', o: [
+    [1, 4, false, 'To tylko jeden kawałek z czterech – ćwierć pizzy.', 'jedna czwarta'],
+    [4, 4, true, 'Wzięto wszystkie 4 kawałki z 4, czyli całą pizzę. Gdy licznik jest równy mianownikowi, ułamek to 1.', 'cztery czwarte'],
+    [4, 1, false, 'Pod kreską ma być liczba kawałków, na które pokrojono pizzę – czyli 4, a nie 1.', 'cztery nad kreską, jeden pod kreską']] }
+];
+const quizEl = $('#quiz'), scoreEl = $('#score');
+let score = 0;
+quizEl.innerHTML = QUIZ.map((z, qi) => `
+  <div class="q" role="group" aria-labelledby="q${qi}t">
+    <p class="q-t" id="q${qi}t"><span class="label">Zadanie ${qi + 1}</span>${z.q}</p>
+    ${z.o.map((o, oi) => `<button type="button" class="opt" data-q="${qi}" data-o="${oi}"><kbd aria-hidden="true">${'ABC'[oi]}</kbd>${frac(o[0], o[1], o[4])}<span class="opt-st"></span></button>`).join('')}
+    <p class="why" aria-live="polite"></p>
+  </div>`).join('');
+quizEl.addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (!b || b.disabled) return;
+  const box = b.closest('.q'), o = QUIZ[+b.dataset.q].o[+b.dataset.o], why = $('.why', box);
+  if (o[2]) {
+    b.classList.add('is-ok');
+    $('.opt-st', b).textContent = 'dobrze';
+    $$('.opt', box).forEach(x => { x.disabled = true; });
+    why.innerHTML = '<span><b>Dobrze</b>' + o[3] + '</span>';
+    score++;
+    scoreEl.textContent = 'Wynik ' + score + ' / ' + QUIZ.length;
+  } else {
+    b.classList.add('is-no');
+    b.disabled = true;
+    $('.opt-st', b).textContent = 'nie ten zapis';
+    why.innerHTML = '<span><b>Spróbuj jeszcze raz</b>' + o[3] + '</span>';
+  }
+});
+
+/* ── uruchomienie ── */
+fractions(document);
+go(true);
+addEventListener('resize', () => { placeInk(); if (view === 'lekcja' && curSec) setSec(curSec); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { placeInk(); if (view === 'lekcja' && curSec) setSec(curSec); });
+})();
+</script>
+</body>
+</html>
