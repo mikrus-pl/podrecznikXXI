@@ -26,6 +26,60 @@ Dlatego w słupku **zawsze wyrównujemy liczby do prawej strony**: jedności pod
 
 Kiedy w kolumnie jedności zsumujesz kostki i dostaniesz 10 albo więcej, w rzędzie jedności nie zmieści się dwucyfrowa liczba! Robimy więc dokładnie tę samą **wymianę 10 za 1**, którą znasz z systemu dziesiątkowego: 10 kostek skleja się w 1 słupek-dziesiątkę i przechodzi do kolumny po lewej.
 
+Najpierw zobacz tę wymianę na klockach. Słupek pod matą zapisuje dokładnie to samo, co dzieje się z klockami.
+
+```scene
+model: matematyka/slupek-z-klockami
+title: 'Klocki i słupek: 3687 + 2548'
+caption: Kliknij podświetloną kolumnę albo przycisk pod słupkiem. Każdy ruch klocków od razu zapisuje się w słupku.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "3687+2548"
+    options:
+      - { value: "3687+2548", label: "3687 + 2548" }
+      - { value: "2846+1579", label: "2846 + 1579" }
+      - { value: "4678+2545", label: "4678 + 2545" }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Dwie liczby, cztery kolumny
+    text: 'Górny rząd klocków to **3687**, dolny to **2548**. Kostki leżą pod kostkami, słupki pod słupkami, płytki pod płytkami – tak samo jak cyfry w słupku pod spodem.'
+    state: { zadanie: "3687+2548", krok: 0 }
+  - title: Jedności
+    text: 'Zsypujemy kostki: $7 + 8 = 15$. Dziesięć kostek łączy się w jeden **słupek** i leci do kolumny dziesiątek – to jest „mała jedynka”. W kolumnie jedności zostaje **5**.'
+    state: { zadanie: "3687+2548", krok: 1 }
+  - title: Dziesiątki
+    text: 'Słupków jest teraz $8 + 4 + 1 = 13$. Dziesięć słupków łączy się w **płytkę** i leci do setek. Zostają **3**.'
+    state: { zadanie: "3687+2548", krok: 2 }
+  - title: Setki
+    text: 'Płytek jest $6 + 5 + 1 = 12$. Dziesięć płytek to jeden **sześcian** – leci do tysięcy. Zostają **2**.'
+    state: { zadanie: "3687+2548", krok: 3 }
+  - title: Tysiące
+    text: 'Sześcianów jest $3 + 2 + 1 = 6$. Mniej niż dziesięć, więc nic nie wymieniamy. Wynik: **6235**.'
+    state: { zadanie: "3687+2548", krok: 4 }
+  - title: Twoja kolej
+    text: 'Wybierz pod modelem inny przykład i policz go kolumna po kolumnie. Zanim klikniesz, powiedz na głos, czy w tej kolumnie będzie wymiana.'
+    state: { zadanie: "2846+1579", krok: 0 }
+parts:
+  - id: klocki
+    name: Mata z klockami
+    text: 'Dwa górne rzędy to dodawane liczby, dolny rząd to suma. Kostka to 1, słupek to 10, płytka to 100, sześcian to 1000.'
+  - id: slupek
+    name: Słupek pisemny
+    text: Cyfry stoją dokładnie pod kolumnami klocków. Cyfra mówi, ile klocków danego rodzaju leży w kolumnie.
+  - id: kolumna
+    name: Bieżąca kolumna
+    text: Liczymy kolumnami od prawej. Kliknij podświetloną kolumnę, żeby ją policzyć.
+  - id: wymiana
+    name: Mała cyferka
+    text: 'Gdy w kolumnie zbierze się 10 klocków, łączą się w jeden większy i przechodzą do kolumny po lewej. W słupku zapisujemy to małą jedynką nad tą kolumną.'
+  - id: wynik
+    name: Suma
+    text: Pod kreską zostaje to, co leży w dolnym rzędzie maty – w każdej kolumnie mniej niż 10 klocków.
+```
+
 Zobacz krok po kroku, jak dodajemy $3687 + 2548$:
 
 | | Tysiące | Setki | Dziesiątki | Jedności |
@@ -63,6 +117,55 @@ text: |
 ## Różna liczba cyfr i trzy składniki
 
 Najczęstsza pułapka w dodawaniu pisemnym pojawia się wtedy, gdy jedna liczba ma cztery cyfry, a druga tylko trzy – na przykład $4785 + 639$.
+
+```scene
+model: matematyka/slupek-z-klockami
+title: 'Do lewej czy do prawej? 4785 + 639'
+caption: Przełącz wyrównanie i popatrz, w których kolumnach lądują klocki drugiej liczby.
+height: 480
+params: { zadanie: "4785+639" }
+controls:
+  - id: wyrownanie
+    label: Wyrównanie
+    type: choice
+    value: lewo
+    options:
+      - { value: lewo, label: do lewej }
+      - { value: prawo, label: do prawej }
+  - { id: krok, label: Policzone kolumny, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Podpisane od lewej
+    text: 'Ktoś podpisał 639 pod 4785, zaczynając od lewej strony. Spójrz na klocki: różowe **płytki-setki** leżą w kolumnie tysięcy, a żółte **kostki** w kolumnie dziesiątek. Takich klocków nie wolno zsypywać razem!'
+    state: { wyrownanie: lewo, krok: 0 }
+  - title: Wyrównujemy do prawej
+    text: 'Przesuwamy 639 w prawo. Teraz każda cyfra stoi w swoim rzędzie, a w kolumnie tysięcy druga liczba ma **puste miejsce**.'
+    state: { wyrownanie: prawo, krok: 0 }
+  - title: Jedności
+    text: '$5 + 9 = 14$. Dziesięć kostek wymieniamy na słupek, zostają **4**.'
+    state: { wyrownanie: prawo, krok: 1 }
+  - title: Dziesiątki i setki
+    text: 'Dziesiątki: $8 + 3 + 1 = 12$, zostają **2**. Setki: $7 + 6 + 1 = 14$, zostają **4**. W obu kolumnach była wymiana.'
+    state: { wyrownanie: prawo, krok: 3 }
+  - title: Tysiące
+    text: 'W tysiącach jest tylko $4 + 1 = 5$ – druga liczba nie ma tu żadnego klocka. Wynik: **5424**.'
+    state: { wyrownanie: prawo, krok: 4 }
+parts:
+  - id: klocki
+    name: Mata z klockami
+    text: Kolor klocka mówi, jaki to rząd. Klocek w kolumnie o innym kolorze nagłówka to znak, że liczba jest źle podpisana.
+  - id: slupek
+    name: Słupek pisemny
+    text: Liczby wyrównujemy do prawej – jedności pod jednościami.
+  - id: kolumna
+    name: Bieżąca kolumna
+    text: Kliknij podświetloną kolumnę, żeby ją policzyć.
+  - id: wymiana
+    name: Mała cyferka
+    text: Dziesięć klocków wymienionych na jeden większy – zapisane nad kolumną po lewej.
+  - id: wynik
+    name: Suma
+    text: Wynik pod kreską.
+```
 
 ```callout
 kind: uwaga

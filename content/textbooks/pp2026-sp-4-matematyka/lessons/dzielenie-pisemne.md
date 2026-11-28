@@ -14,6 +14,60 @@ keywords: [dzielenie pisemne, sposób kreskowy, rozmienianie, zero w ilorazie, s
 
 Nadia, Leon i Blanka wygrali zespołowo **738 zł** w szkolnym konkursie programistycznym. Nagrodę odebrali w kopercie: **7 banknotów po 100 zł**, **3 banknoty po 10 zł** i **8 monet po 1 zł**. Jak podzielą pieniądze sprawiedliwie między 3 osoby?
 
+Spróbuj rozdać te pieniądze w modelu. Po prawej ten sam podział zapisuje się w zeszycie.
+
+```scene
+model: matematyka/dzielenie-banknoty
+title: 'Dzielimy 738 zł na 3 osoby'
+caption: Kliknij kopertę albo przycisk pod spodem. Kolory jak w klockach – setki różowe, dziesiątki niebieskie, jedności żółte.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "738:3"
+    options:
+      - { value: "738:3", label: "738 : 3" }
+      - { value: "648:4", label: "648 : 4" }
+      - { value: "917:7", label: "917 : 7" }
+  - { id: krok, label: Wykonane kroki, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: Koperta z nagrodą
+    text: 'W kopercie jest **738 zł**: 7 banknotów po 100 zł, 3 banknoty po 10 zł i 8 monet po 1 zł. Trzy osoby czekają na równy podział.'
+    state: { zadanie: "738:3", krok: 0 }
+  - title: Najpierw setki
+    text: 'Zaczynamy od największych banknotów. 7 setek dla 3 osób: każda dostaje po **2**, bo $2 \cdot 3 = 6$. Jedna setka zostaje w kopercie. W zeszycie nad setkami wpisujemy 2.'
+    state: { zadanie: "738:3", krok: 1 }
+  - title: Rozmieniamy setkę
+    text: 'Banknotu nie da się przeciąć. **Rozmieniamy** go na 10 banknotów po 10 zł. Razem z trzema z koperty mamy **13 dziesiątek** – w zeszycie obok reszty 1 spisujemy 3.'
+    state: { zadanie: "738:3", krok: 2 }
+  - title: Teraz dziesiątki
+    text: '13 dziesiątek dla 3 osób: po **4**, bo $4 \cdot 3 = 12$. Jedna dziesiątka zostaje.'
+    state: { zadanie: "738:3", krok: 3 }
+  - title: Rozmieniamy dziesiątkę
+    text: 'Dziesiątkę zamieniamy na 10 monet po 1 zł. Razem z ośmioma z koperty mamy **18 jedności**.'
+    state: { zadanie: "738:3", krok: 4 }
+  - title: Na koniec jedności
+    text: '18 monet dla 3 osób: po **6**, nic nie zostaje. Każda osoba ma **246 zł**. Sprawdzenie: $246 \cdot 3 = 738$.'
+    state: { zadanie: "738:3", krok: 5 }
+parts:
+  - id: koperta
+    name: Koperta
+    text: Pieniądze, które jeszcze czekają na podział. Zawsze zaczynamy od największych banknotów.
+  - id: osoby
+    name: Kupki osób
+    text: Każda osoba dostaje tyle samo. Pod kupką widać, ile złotych już na niej leży.
+  - id: reszta
+    name: Reszta do rozmienienia
+    text: 'To, czego nie dało się rozdać po równo. Banknot 100 zł rozmieniamy na 10 banknotów po 10 zł, a banknot 10 zł – na 10 monet po 1 zł.'
+  - id: zapis
+    name: Zapis w zeszycie
+    text: 'Ten sam podział sposobem kreskowym: pod dzielną odejmujemy to, co rozdane, i spisujemy następną cyfrę.'
+  - id: iloraz
+    name: Iloraz
+    text: Cyfry nad kreską mówią, ile setek, dziesiątek i jedności dostała każda osoba.
+```
+
 Zauważ ważną rzecz! Dodawanie, odejmowanie i mnożenie pisemne zaczynaliśmy od prawej strony (od jedności). W dzieleniu jest **odwrotnie** – zaczynamy od **lewej strony**, czyli od największych banknotów! Dlaczego? Bo niepodzieloną setkę można rozmienić na dziesiątki, a potem niepodzieloną dziesiątkę na jedności!
 
 ```steps
@@ -59,6 +113,64 @@ text: 'W każdej kolumnie od lewej do prawej: **1. Podziel** (ile razy mieści s
 ## Dwie wielkie pułapki w dzieleniu pisemnym
 
 Gdy opanujesz cztery kroki, uważaj na dwie sytuacje, w których najczęściej zdarzają się pomyłki. Obie są bardzo proste, jeśli pamiętasz o banknotach!
+
+```scene
+model: matematyka/dzielenie-banknoty
+title: 'Dwie pułapki na banknotach'
+caption: Przejdź przewodnik, a potem wybierz przykład i rozdawaj po swojemu. Patrz, co pojawia się nad kreską.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "256:4"
+    options:
+      - { value: "256:4", label: "256 : 4" }
+      - { value: "832:4", label: "832 : 4" }
+      - { value: "920:4", label: "920 : 4" }
+  - { id: krok, label: Wykonane kroki, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: 'Pułapka 1: za mało setek'
+    text: '**256 zł** dla 4 osób. W kopercie są tylko 2 banknoty po 100 zł. Czy każda z 4 osób dostanie całą setkę?'
+    state: { zadanie: "256:4", krok: 0 }
+  - title: Nic nad setkami
+    text: 'Nie wystarczy. Nikt nie dostaje setki, więc nad setkami **nic nie piszemy** – wynik będzie miał tylko dwie cyfry.'
+    state: { zadanie: "256:4", krok: 1 }
+  - title: Od razu rozmieniamy
+    text: 'Obie setki rozmieniamy na 20 dziesiątek. Razem z pięcioma z koperty to **25 dziesiątek** – dlatego w zeszycie dzielimy od razu liczbę 25.'
+    state: { zadanie: "256:4", krok: 2 }
+  - title: Wynik dwucyfrowy
+    text: '$25 : 4 = 6$ (zostaje 1 dziesiątka), potem $16 : 4 = 4$. Wynik: **64**. Sprawdzenie: $64 \cdot 4 = 256$.'
+    state: { zadanie: "256:4", krok: 5 }
+  - title: 'Pułapka 2: zero w środku'
+    text: 'Teraz **832 zł** dla 4 osób. Setki dzielą się równo: po 2, nic nie zostaje.'
+    state: { zadanie: "832:4", krok: 1 }
+  - title: Trzy dziesiątki dla czterech osób
+    text: 'Spisujemy 3 dziesiątki. Dla 4 osób to za mało – każda dostaje **0 dziesiątek**. To zero **trzeba zapisać** nad kreską. Bez niego wyszłoby 28 zamiast 208!'
+    state: { zadanie: "832:4", krok: 3 }
+  - title: Rozmieniamy trzy dziesiątki
+    text: 'Trzy dziesiątki zamieniamy na 30 monet. Razem z dwiema z koperty mamy **32 jedności**.'
+    state: { zadanie: "832:4", krok: 4 }
+  - title: Wynik z zerem
+    text: '$32 : 4 = 8$. Każda osoba ma **208 zł**: 2 setki, 0 dziesiątek i 8 jedności. Sprawdzenie: $208 \cdot 4 = 832$.'
+    state: { zadanie: "832:4", krok: 5 }
+parts:
+  - id: koperta
+    name: Koperta
+    text: Pieniądze, które jeszcze czekają na podział.
+  - id: osoby
+    name: Kupki osób
+    text: Jeśli w jakimś rzędzie nikt nic nie dostał, na kupkach nie przybywa ani jedna sztuka – a w wyniku stoi zero.
+  - id: reszta
+    name: Reszta do rozmienienia
+    text: Gdy banknotów jest mniej niż osób, wszystkie zostają i idą do rozmienienia.
+  - id: zapis
+    name: Zapis w zeszycie
+    text: 'Każda spisana cyfra daje jedną cyfrę nad kreską – choćby zero.'
+  - id: iloraz
+    name: Iloraz
+    text: 'Na samym początku zera nie piszemy (64, a nie 064). W środku i na końcu wyniku zero musi stać (208, 230).'
+```
 
 ```steps
 title: 'Pułapka 1 – pierwsza cyfra jest mniejsza od dzielnika (256 : 4)'

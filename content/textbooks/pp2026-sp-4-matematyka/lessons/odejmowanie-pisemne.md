@@ -22,6 +22,57 @@ Dokładnie tak samo działa **odejmowanie pisemne**!
 
 Czasem mówi się o „pożyczaniu”, ale przecież nikomu tych dziesiątek nie oddajemy! O wiele lepiej myśleć o **rozmienianiu** – zamieniamy 1 słupek-dziesiątkę na 10 kostek-jedności albo 1 płytkę-setkę na 10 słupków-dziesiątek.
 
+Zobacz to rozmienianie na klockach. Małe liczby nad słupkiem pokazują, ile klocków leży w kolumnie po rozmienieniu.
+
+```scene
+model: matematyka/slupek-z-klockami
+title: 'Rozmienianie na klockach: 542 − 167'
+caption: Kliknij podświetloną kolumnę albo przycisk pod słupkiem. Najpierw rozmieniamy, potem zabieramy.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "542-167"
+    options:
+      - { value: "542-167", label: "542 − 167" }
+      - { value: "734-289", label: "734 − 289" }
+      - { value: "621-275", label: "621 − 275" }
+  - { id: krok, label: Wykonane kroki, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: 542 z klocków
+    text: 'Na macie leży **542**: 5 płytek, 4 słupki i 2 kostki. Mamy zabrać 167 i zaczynamy od jedności. Kostki są tylko 2, a zabrać trzeba 7.'
+    state: { zadanie: "542-167", krok: 0 }
+  - title: Rozmieniamy dziesiątkę
+    text: 'Jeden słupek rozpada się na 10 kostek. Słupków zostają **3**, kostek jest **12**. Klocków jest tyle samo co przedtem – to wciąż 542, tylko w drobniejszych klockach.'
+    state: { zadanie: "542-167", krok: 1 }
+  - title: Odejmujemy jedności
+    text: 'Teraz kostek wystarczy: $12 - 7 = 5$. Zabieramy 7 kostek, zostaje **5**.'
+    state: { zadanie: "542-167", krok: 2 }
+  - title: Rozmieniamy setkę
+    text: 'Słupki są 3, a zabrać trzeba 6. Jedna płytka rozpada się na 10 słupków: płytek zostają **4**, słupków jest **13**.'
+    state: { zadanie: "542-167", krok: 3 }
+  - title: Dziesiątki i setki
+    text: '$13 - 6 = 7$ oraz $4 - 1 = 3$. Wynik: **375**. Sprawdzenie dodawaniem: $375 + 167 = 542$.'
+    state: { zadanie: "542-167", krok: 5 }
+parts:
+  - id: klocki
+    name: Mata z klockami
+    text: Na macie leży tylko górna liczba (odjemna). Dolnej liczby nie układamy – mówi ona, ile klocków trzeba zabrać z każdej kolumny.
+  - id: slupek
+    name: Słupek pisemny
+    text: Cyfry stoją pod kolumnami klocków. Przekreślona cyfra to kolumna, w której coś rozmieniono.
+  - id: kolumna
+    name: Bieżąca kolumna
+    text: Liczymy kolumnami od prawej. Kliknij podświetloną kolumnę, żeby wykonać następny krok.
+  - id: wymiana
+    name: Po rozmienieniu
+    text: 'Małe liczby nad słupkiem mówią, ile klocków leży teraz w kolumnie. Rozmienienie zabiera 1 klocek z kolumny po lewej i daje 10 klocków w tej kolumnie.'
+  - id: wynik
+    name: Różnica
+    text: Pod kreską zapisujemy, ile klocków zostało w kolumnie po zabraniu.
+```
+
 Zobacz krok po kroku odejmowanie $542 - 167$:
 
 | | Setki | Dziesiątki | Jedności |
@@ -54,6 +105,58 @@ text: 'Gdy w kolumnie górna cyfra jest mniejsza od dolnej (na przykład 2 na g�
 ## A gdy obok stoją zera?
 
 To prawdziwy sprawdzian dla mistrza rozmieniania! Policzmy $3002 - 1457$.
+
+```scene
+model: matematyka/slupek-z-klockami
+title: 'Sztafeta rozmieniania: 3002 − 1457'
+caption: Rozmieniaj krok po kroku i patrz na małe liczby nad zerami. Potem wypróbuj inne przykłady z zerami.
+height: 480
+controls:
+  - id: zadanie
+    label: Przykład
+    type: choice
+    value: "3002-1457"
+    options:
+      - { value: "3002-1457", label: "3002 − 1457" }
+      - { value: "5004-1638", label: "5004 − 1638" }
+      - { value: "4000-1268", label: "4000 − 1268" }
+  - { id: krok, label: Wykonane kroki, type: slider, min: 0, max: 7, step: 1, value: 0 }
+steps:
+  - title: Puste kolumny
+    text: 'Na macie leży **3002**: trzy sześciany i dwie kostki. Kolumny setek i dziesiątek są **puste**. Od 2 kostek nie odejmiemy 7, a obok nie ma czego rozmienić.'
+    state: { zadanie: "3002-1457", krok: 0 }
+  - title: Tysiąc na setki
+    text: 'Sztafeta zaczyna się w tysiącach. Jeden sześcian rozpada się na **10 płytek**. Tysięcy zostają **2**.'
+    state: { zadanie: "3002-1457", krok: 1 }
+  - title: Setka na dziesiątki
+    text: 'Jedna z dziesięciu płytek rozpada się na **10 słupków**. Płytek zostaje **9** – stąd bierze się pierwsza dziewiątka nad zerem.'
+    state: { zadanie: "3002-1457", krok: 2 }
+  - title: Dziesiątka na jedności
+    text: 'Jeden z dziesięciu słupków rozpada się na **10 kostek**. Słupków zostaje **9**, a kostek jest **12**. To nadal ta sama liczba: $2000 + 900 + 90 + 12 = 3002$.'
+    state: { zadanie: "3002-1457", krok: 3 }
+  - title: Teraz odejmujemy
+    text: 'W każdej kolumnie jest dość klocków. Jedności: $12 - 7 = 5$.'
+    state: { zadanie: "3002-1457", krok: 4 }
+  - title: Wynik
+    text: 'Dalej bez przeszkód: $9 - 5 = 4$, $9 - 4 = 5$, $2 - 1 = 1$. Wynik: **1545**. Sprawdzenie: $1545 + 1457 = 3002$.'
+    state: { zadanie: "3002-1457", krok: 7 }
+parts:
+  - id: klocki
+    name: Mata z klockami
+    text: Na macie leży górna liczba. Pusta kolumna to zero w zapisie.
+  - id: slupek
+    name: Słupek pisemny
+    text: Każde zero, przez które przechodzi sztafeta, zamienia się w 9, a ostatnia kolumna dostaje 10 więcej.
+  - id: kolumna
+    name: Bieżąca kolumna
+    text: Kliknij podświetloną kolumnę, żeby wykonać następny krok sztafety.
+  - id: wymiana
+    name: Po rozmienieniu
+    text: 'Małe liczby nad słupkiem. Najpierw nad zerem pojawia się 10, a gdy jeden klocek idzie dalej, zostaje 9.'
+  - id: wynik
+    name: Różnica
+    text: Pod kreską zapisujemy, ile klocków zostało w kolumnie po zabraniu.
+```
 
 W kolumnie jedności mamy 2, a chcemy odjąć 7. Zaglądamy do dziesiątek – tam jest **0**! Zaglądamy do setek – też **0**! Musimy więc pójść aż do **tysięcy** i rozmieniać po kolei jak w sztafecie:
 
