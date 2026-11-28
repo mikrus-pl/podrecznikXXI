@@ -123,7 +123,7 @@ steps:
     focus: schodek
     state: { obrot: 90, dx: 3, dy: 1, pulapka: false }
   - title: Nowe kroki
-    text: 'Obrócony odcinek $AB′$ idzie **1 w lewo i 3 w górę**. Obrócił się o kąt prosty, więc $AB′ \perp AB$.'
+    text: "Obrócony odcinek $AB'$ idzie **1 w lewo i 3 w górę**. Obrócił się o kąt prosty, więc $AB' \\perp AB$."
     focus: obrocony
     state: { obrot: 90, dx: 3, dy: 1, pulapka: false }
   - title: Pułapka
