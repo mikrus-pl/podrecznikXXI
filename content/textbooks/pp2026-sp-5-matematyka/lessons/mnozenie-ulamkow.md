@@ -28,6 +28,56 @@ A co znaczy pomnożyć **dwa ułamki**, na przykład $\frac{2}{3} \cdot \frac{3}
 
 Antek obsiał warzywami **$\frac{3}{4}$** całej swojej grządki. Następnie na **$\frac{2}{3}$** tej warzywnej części posiał rzodkiewki. Jaką część **całej** grządki zajmują rzodkiewki? Odkryj to krok po kroku na siatce prostokąta!
 
+```scene
+model: matematyka/siatka-mnozenia-ulamkow
+title: Grządka Antka – siatka mnożenia
+caption: Pionowe paski to pierwszy ułamek, poziome pasy – drugi. Podwójnie zamalowane kratki to iloczyn.
+height: 460
+params: { tryb: iloczyn, pierwszy: poziom }
+controls:
+  - { id: a, label: Pionowo – zamalowane paski, type: slider, min: 0, max: 10, value: 3 }
+  - { id: b, label: Pionowo – wszystkie paski, type: slider, min: 1, max: 10, value: 4 }
+  - { id: c, label: Poziomo – wybrane pasy, type: slider, min: 0, max: 10, value: 2 }
+  - { id: d, label: Poziomo – wszystkie pasy, type: slider, min: 1, max: 10, value: 3 }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, value: 3 }
+steps:
+  - title: Część warzywna
+    text: 'Cała grządka to kwadrat. Tniemy go **pionowo** na 4 równe paski i zamalowujemy 3. To część warzywna: $\frac{3}{4}$ grządki.'
+    state: { a: 3, b: 4, c: 2, d: 3, etap: 0 }
+  - title: Cięcia w poprzek
+    text: 'Tniemy cały kwadrat **poziomo** na 3 równe pasy. Grządka rozpada się na $3 \cdot 4 = 12$ jednakowych kratek.'
+    state: { a: 3, b: 4, c: 2, d: 3, etap: 1 }
+  - title: Rzodkiewki
+    text: 'Rzodkiewki zajmują $\frac{2}{3}$ części warzywnej: bierzemy 2 z 3 poziomych pasów, ale liczymy tylko w zielonych kolumnach. Tam kratki są zamalowane **podwójnie**.'
+    state: { a: 3, b: 4, c: 2, d: 3, etap: 2 }
+  - title: Liczymy kratki
+    text: 'Podwójnie zamalowane kratki tworzą prostokąt $3 \times 2$, czyli $2 \cdot 3 = 6$ kratek. Wszystkich kratek jest $3 \cdot 4 = 12$. Zatem $\frac{2}{3} \cdot \frac{3}{4} = \frac{6}{12} = \frac{1}{2}$.'
+    state: { a: 3, b: 4, c: 2, d: 3, etap: 3 }
+    focus: iloczyn
+  - title: Liczniki i mianowniki
+    text: 'Liczniki mówią, ile kratek wybrano ($2 \cdot 3$), a mianowniki – ile kratek ma cała grządka ($3 \cdot 4$). Dlatego mnożymy licznik przez licznik i mianownik przez mianownik.'
+    state: { a: 3, b: 4, c: 2, d: 3, etap: 3 }
+  - title: Inny przykład
+    text: '$\frac{2}{3} \cdot \frac{9}{10}$: 9 z 10 pionowych pasków, a z nich 2 z 3 poziomych pasów. Wybranych kratek jest $2 \cdot 9 = 18$, wszystkich $3 \cdot 10 = 30$, więc wynik to $\frac{18}{30} = \frac{3}{5}$.'
+    state: { a: 9, b: 10, c: 2, d: 3, etap: 3 }
+parts:
+  - id: calosc
+    name: Cała grządka
+    text: 'Kwadrat to **jedna całość**. Liczba wszystkich kratek w kwadracie to iloczyn mianowników.'
+  - id: kolumny
+    name: Pionowe paski
+    text: 'Pierwszy ułamek: na ile pasków tniemy kwadrat (mianownik) i ile z nich zamalowujemy (licznik).'
+  - id: wiersze
+    name: Poziome pasy
+    text: 'Drugi ułamek: tniemy w poprzek i bierzemy część pasów – tylko z tego, co już zamalowane.'
+  - id: iloczyn
+    name: Podwójnie zamalowane kratki
+    text: 'Część wspólna obu zamalowań to **iloczyn**. Liczba tych kratek to iloczyn liczników.'
+  - id: zapis
+    name: Zapis
+    text: 'Licznik razy licznik, mianownik razy mianownik – a na końcu skracamy, jeśli się da.'
+```
+
 ```steps
 title: Model siatki – dlaczego mnożymy licznik z licznikiem, a mianownik z mianownikiem?
 steps:
@@ -85,6 +135,41 @@ steps:
     text: 'Obliczamy $2\frac{1}{2} \cdot 1\frac{1}{3}$. Zamieniamy obie liczby na ułamki niewłaściwe: $2\frac{1}{2} = \frac{5}{2}$ oraz $1\frac{1}{3} = \frac{4}{3}$.'
   - text: 'Skracamy $4$ i $2$ przez $2$ (zostają $2$ i $1$), a potem mnożymy: $\frac{5}{2} \cdot \frac{4}{3} = \frac{5 \cdot 2}{1 \cdot 3} = \frac{10}{3} = 3\frac{1}{3}$.'
 done: Jasne!
+```
+
+Liczby mieszane też da się pokazać na siatce – wtedy prostokąt jest większy niż jeden kwadrat.
+
+```scene
+model: matematyka/siatka-mnozenia-ulamkow
+title: Prostokąt 2½ na 1½
+caption: Grube linie oddzielają całe kwadraty 1 × 1. Przełącznik „Osobne mnożenie” pokazuje, co gubi błędny sposób.
+height: 460
+params: { tryb: iloczyn, pierwszy: pion, a: 5, b: 2, c: 3, d: 2, etap: 3 }
+controls:
+  - { id: pulapka, label: Osobne mnożenie, type: toggle, value: false }
+steps:
+  - title: Boki prostokąta
+    text: 'Szerokość to $2\frac{1}{2} = \frac{5}{2}$, czyli 5 połówek. Zamalowujemy 5 pionowych pasków po pół kwadratu.'
+    state: { etap: 0, pulapka: false }
+  - title: Wysokość
+    text: 'Wysokość to $1\frac{1}{2} = \frac{3}{2}$, czyli 3 poziome pasy po pół kwadratu. Każdy kwadrat 1 × 1 ma teraz $2 \cdot 2 = 4$ kratki.'
+    state: { etap: 2, pulapka: false }
+  - title: Pole prostokąta
+    text: 'Podwójnie zamalowanych kratek jest $5 \cdot 3 = 15$, a każda to $\frac{1}{4}$ kwadratu. Zatem $\frac{5}{2} \cdot \frac{3}{2} = \frac{15}{4} = 3\frac{3}{4}$.'
+    state: { etap: 3, pulapka: false }
+  - title: Co gubi osobne mnożenie?
+    text: 'Osobno: całości $2 \cdot 1 = 2$ (dwa kwadraty) i ułamki $\frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$ (jedna kratka w rogu). Wychodzi $2\frac{1}{4}$ – a dwa boczne paski, zaznaczone na różowo, zostały pominięte.'
+    state: { etap: 3, pulapka: true }
+parts:
+  - id: calosc
+    name: Kwadraty 1 × 1
+    text: 'Grube linie oddzielają całe kwadraty. Każdy kwadrat to $1$, a w nim $4$ kratki po $\frac{1}{4}$.'
+  - id: iloczyn
+    name: Pole prostokąta
+    text: 'Podwójnie zamalowane kratki: $15$ kratek po $\frac{1}{4}$, czyli $3\frac{3}{4}$.'
+  - id: pulapka
+    name: Zgubione paski
+    text: 'Pasek $2 \cdot \frac{1}{2}$ i pasek $\frac{1}{2} \cdot 1$ – razem $1\frac{1}{2}$. Tyle brakuje w „osobnym mnożeniu”: $2\frac{1}{4} + 1\frac{1}{2} = 3\frac{3}{4}$.'
 ```
 
 ```callout

@@ -33,6 +33,50 @@ target:
   denominator: 4
 ```
 
+Zamiast pizzy weź prostokąt: dokładaj i zdejmuj cięcia, a potem sprawdź, czy zamalowana część się zmieniła.
+
+```scene
+model: matematyka/wspolny-mianownik
+title: Dokładamy i zdejmujemy cięcia
+caption: Suwak „Każdą część tniemy na” dokłada poziome cięcia. Zamalowana część za każdym razem zostaje taka sama.
+height: 440
+params: { tryb: rozszerz }
+controls:
+  - { id: l1, label: Licznik, type: slider, min: 1, max: 7, value: 3 }
+  - { id: m1, label: Mianownik, type: slider, min: 2, max: 8, value: 4 }
+  - { id: k, label: Każdą część tniemy na, type: slider, min: 1, max: 6, value: 2 }
+steps:
+  - title: Trzy czwarte
+    text: 'Prostokąt pocięto pionowo na **4 równe** paski i zamalowano **3**. To $\frac{3}{4}$ – tyle, ile zjadła Nina.'
+    state: { l1: 3, m1: 4, k: 1 }
+  - title: Każdy pasek tniemy na pół
+    text: 'Dokładamy jedno poziome cięcie. Każdy z 4 pasków rozpada się na **2** kawałki. Kawałków jest $4 \cdot 2 = 8$, zamalowanych $3 \cdot 2 = 6$. Zamalowana część się nie zmieniła: $\frac{3}{4} = \frac{6}{8}$.'
+    state: { l1: 3, m1: 4, k: 2 }
+    focus: nowe-ciecia
+  - title: Rozszerzamy 2/5
+    text: 'Teraz $\frac{2}{5}$. Każdy z 5 pasków tniemy na **3**: kawałków jest $5 \cdot 3 = 15$, zamalowanych $2 \cdot 3 = 6$. Zatem $\frac{2}{5} = \frac{6}{15}$.'
+    state: { l1: 2, m1: 5, k: 3 }
+  - title: Skracanie – w drugą stronę
+    text: 'Tu widać $\frac{18}{24}$: 4 paski, a każdy pocięty na 6 kawałków. Zamalowanych jest $3 \cdot 6 = 18$ z $4 \cdot 6 = 24$.'
+    state: { l1: 3, m1: 4, k: 6 }
+  - title: Zdejmujemy co drugie cięcie
+    text: 'Zdejmujemy co drugie poziome cięcie – po dwa kawałki sklejają się w jeden. Licznik i mianownik dzielimy przez $2$: $\frac{18}{24} = \frac{9}{12}$.'
+    state: { l1: 3, m1: 4, k: 3 }
+  - title: Zdejmujemy resztę
+    text: 'Zdejmujemy pozostałe poziome cięcia (dzielimy przez $3$): $\frac{9}{12} = \frac{3}{4}$. Więcej cięć zdjąć się nie da – $\frac{3}{4}$ to ułamek nieskracalny. Zamalowana część przez cały czas była ta sama.'
+    state: { l1: 3, m1: 4, k: 1 }
+parts:
+  - id: ulamek
+    name: Prostokąt z ułamkiem
+    text: 'Pionowe paski to mianownik ułamka, zamalowane paski to licznik.'
+  - id: nowe-ciecia
+    name: Dołożone cięcia
+    text: 'Przerywane linie dzielą **każdy** pasek na tyle samo kawałków. Licznik i mianownik mnożą się przez tę samą liczbę – to jest **rozszerzanie**. Zdejmowanie cięć to **skracanie**.'
+  - id: zapis
+    name: Zapis
+    text: 'Licznik i mianownik mnożymy przez tę samą liczbę: przez tyle, na ile kawałków tniemy każdy pasek.'
+```
+
 ## Rozszerzanie i skracanie – dwa kierunki tej samej drogi
 
 To, co właśnie zobaczyliśmy z pizzą, ma w matematyce dwie proste nazwy.

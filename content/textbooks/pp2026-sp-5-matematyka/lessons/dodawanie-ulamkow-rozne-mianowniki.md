@@ -16,6 +16,59 @@ Lena piecze w sobotę gofry. Do ciasta musi wlać **$\frac{1}{2}$ szklanki** mle
 
 Gdy dodajesz $3$ złote i $50$ groszy, nie piszesz przecież, że masz $53$ „złotogrosze” – najpierw zamieniasz wszystko na tę samą jednostkę (grosze). Z ułamkami jest dokładnie tak samo! Nie można bezpośrednio dodać połówek do trzecich, bo mają różną wielkość. Najpierw sprowadzamy je do **wspólnego mianownika**.
 
+```scene
+model: matematyka/wspolny-mianownik
+title: Dodawanie na wspólnych kratkach
+caption: Dołóż cięcia, żeby kratki były równe – wtedy kratki obu ułamków można zsypać do jednego prostokąta.
+height: 460
+params: { tryb: porownaj }
+controls:
+  - { id: l1, label: Pierwszy – licznik, type: slider, min: 0, max: 8, value: 1 }
+  - { id: m1, label: Pierwszy – mianownik, type: slider, min: 1, max: 8, value: 2 }
+  - { id: l2, label: Drugi – licznik, type: slider, min: 0, max: 8, value: 1 }
+  - { id: m2, label: Drugi – mianownik, type: slider, min: 1, max: 8, value: 3 }
+  - id: ciecia
+    label: Cięcia
+    type: choice
+    value: 1
+    options: [{ value: 0, label: własne }, { value: 1, label: najmniej kratek }, { value: 2, label: wszystkie }]
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: dodaj
+    options: [{ value: dodaj, label: dodaj }, { value: odejmij, label: odejmij }, { value: porownaj, label: porównaj }]
+steps:
+  - title: Połówki i trzecie
+    text: 'Lewy prostokąt to $\frac{1}{2}$ szklanki (cięcie pionowe), prawy to $\frac{1}{3}$ szklanki (cięcia poziome). Połowa i trzecia część mają różną wielkość – nie dodamy ich tak po prostu.'
+    state: { l1: 1, m1: 2, l2: 1, m2: 3, ciecia: 0, dzialanie: dodaj }
+  - title: Równe kratki – szóste
+    text: 'Dokładamy cięcia: połówki tniemy na 3, trzecie na 2. W obu prostokątach jest teraz $\text{NWW}(2, 3) = 6$ równych kratek: $\frac{1}{2} = \frac{3}{6}$ i $\frac{1}{3} = \frac{2}{6}$.'
+    state: { l1: 1, m1: 2, l2: 1, m2: 3, ciecia: 1, dzialanie: dodaj }
+  - title: Zsypujemy kratki
+    text: 'Kratki są tej samej wielkości, więc wsypujemy je do jednego prostokąta: $3 + 2 = 5$ kratek. Razem $\frac{5}{6}$ szklanki.'
+    state: { l1: 1, m1: 2, l2: 1, m2: 3, ciecia: 1, dzialanie: dodaj }
+    focus: wynik
+  - title: Więcej niż jedna całość
+    text: '$\frac{2}{3} + \frac{1}{2} = \frac{4}{6} + \frac{3}{6} = \frac{7}{6}$. Siedem kratek nie mieści się w jednym prostokącie – jedna całość i jeszcze $\frac{1}{6}$, czyli $1\frac{1}{6}$.'
+    state: { l1: 2, m1: 3, l2: 1, m2: 2, ciecia: 1, dzialanie: dodaj }
+  - title: Odejmowanie
+    text: '$\frac{5}{6} - \frac{3}{8}$: najmniej kratek daje $\text{NWW}(6, 8) = 24$. Z $20$ kratek zabieramy $9$ (przekreślone) i zostaje $\frac{11}{24}$.'
+    state: { l1: 5, m1: 6, l2: 3, m2: 8, ciecia: 1, dzialanie: odejmij }
+parts:
+  - id: pierwszy
+    name: Pierwszy ułamek
+    text: 'Paski **pionowe**: mianownik mówi, na ile pasków pocięto całość, licznik – ile zamalowano.'
+  - id: drugi
+    name: Drugi ułamek
+    text: 'Pasy **poziome**. Po dołożeniu cięć oba prostokąty mają tyle samo równych kratek.'
+  - id: kratka
+    name: Wspólna kratka
+    text: 'Kratka ma tę samą wielkość w obu prostokątach – liczba kratek w całości to **wspólny mianownik**.'
+  - id: wynik
+    name: Wynik
+    text: 'Dodajemy (albo odejmujemy) tylko **liczby kratek**, czyli liczniki. Wielkość kratki – mianownik – się nie zmienia.'
+```
+
 ```steps
 title: Jak dodać 1/2 i 1/3?
 steps:

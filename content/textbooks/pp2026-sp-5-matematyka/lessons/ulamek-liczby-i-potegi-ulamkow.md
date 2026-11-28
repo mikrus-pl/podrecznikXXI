@@ -16,6 +16,49 @@ Igor oszczędzał przez kilka miesięcy kieszonkowe i uzbierał **$120\text{ zł
 
 Z klasy IV pamiętasz sposób w dwóch krokach: najpierw dzielimy na $5$ równych części, a potem bierzemy $3$ takie części. Zobacz teraz, jak łączy się to z mnożeniem ułamków!
 
+```scene
+model: matematyka/siatka-mnozenia-ulamkow
+title: Ułamek liczby na siatce
+caption: Ten sam prostokąt co przy mnożeniu ułamków, tylko zamiast kratek leżą w nim monety. Suwak „Etap” prowadzi od całości do wyniku.
+height: 460
+params: { tryb: liczby }
+controls:
+  - { id: a, label: Licznik, type: slider, min: 0, max: 6, value: 3 }
+  - { id: b, label: Mianownik, type: slider, min: 1, max: 6, value: 5 }
+  - { id: n, label: Ile elementów, type: slider, min: 6, max: 120, step: 6, value: 120 }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, value: 3 }
+steps:
+  - title: Całość
+    text: 'Oszczędności Igora to **120 zł** – tu 120 monet po złotówce. To jest całość.'
+    state: { a: 3, b: 5, n: 120, jednostka: zł, etap: 0 }
+  - title: Piąta część
+    text: 'Dzielimy całość na **5** równych pasków. W każdym jest $120 : 5 = 24$ monety – tyle wynosi $\frac{1}{5}$ ze 120 zł.'
+    state: { a: 3, b: 5, n: 120, jednostka: zł, etap: 1 }
+  - title: Trzy piąte
+    text: 'Bierzemy **3** takie paski: $3 \cdot 24 = 72$ zł.'
+    state: { a: 3, b: 5, n: 120, jednostka: zł, etap: 2 }
+  - title: Jedno mnożenie
+    text: 'Dzielenie przez 5 i mnożenie przez 3 to razem mnożenie przez $\frac{3}{5}$: $\frac{3}{5} \cdot 120 = 72$ zł.'
+    state: { a: 3, b: 5, n: 120, jednostka: zł, etap: 3 }
+    focus: zapis
+  - title: Dwie trzecie godziny
+    text: 'Godzina to 60 minut. Trzy paski po $20$ minut, bierzemy dwa: $\frac{2}{3} \cdot 60 = 40$ minut.'
+    state: { a: 2, b: 3, n: 60, jednostka: min, etap: 3 }
+parts:
+  - id: calosc
+    name: Całość
+    text: 'Prostokąt to cała liczba. Pionowe paski dzielą ją na równe części – tyle, ile wynosi mianownik.'
+  - id: elementy
+    name: Elementy
+    text: 'Każda moneta (albo minuta) to jeden element. Zamalowane są te, które bierzemy.'
+  - id: czesc
+    name: Jedna część
+    text: 'Tyle elementów jest w jednym pasku: całość podzielona przez mianownik.'
+  - id: zapis
+    name: Zapis
+    text: '„Ułamek z liczby” to mnożenie: licznik razy liczba, podzielone przez mianownik.'
+```
+
 ```steps
 title: Dwie drogi do ułamka danej liczby
 steps:
@@ -45,6 +88,48 @@ Przejdźmy teraz do **potęg ułamków**. Z liczb naturalnych znasz potęgi jako
 A co stanie się z ułamkiem właściwym, na przykład $\frac{1}{2}$?
 
 Wyobraź sobie kwadratową chustkę Niny o boku **$1\text{ m}$** (jej pole wynosi $1\text{ m}^2$). Nina złożyła chustkę raz na pół w pionie, a potem drugi raz na pół w poziomie. Powstał mniejszy kwadrat o boku **$\frac{1}{2}\text{ m}$**. Jakie jest jego pole?
+
+```scene
+model: matematyka/siatka-mnozenia-ulamkow
+title: Chustka składana na pół
+caption: Suwak „Wykładnik” dokłada kolejne mnożenie przez podstawę – na zmianę cięcie pionowe i poziome. Przerywane ramki to poprzednie potęgi.
+height: 460
+params: { tryb: potega }
+controls:
+  - { id: a, label: Licznik podstawy, type: slider, min: 1, max: 4, value: 1 }
+  - { id: b, label: Mianownik podstawy, type: slider, min: 2, max: 4, value: 2 }
+  - { id: k, label: Wykładnik, type: slider, min: 1, max: 4, value: 2 }
+steps:
+  - title: Jedno złożenie
+    text: 'Chustka to kwadrat o polu $1\text{ m}^2$. Składamy ją na pół w pionie: zostaje $\frac{1}{2}$ chustki.'
+    state: { a: 1, b: 2, k: 1 }
+  - title: Połowa połowy
+    text: 'Drugie złożenie, w poziomie: połowa z połowy. Zostaje jedna z 4 ćwiartek: $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$ – mniej niż $\frac{1}{2}$!'
+    state: { a: 1, b: 2, k: 2 }
+    focus: potega
+  - title: Trzecie złożenie
+    text: 'Jeszcze raz na pół: $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$. Przerywane ramki to $\frac{1}{2}$ i $\frac{1}{4}$ – każda kolejna potęga jest połową poprzedniej.'
+    state: { a: 1, b: 2, k: 3 }
+  - title: I czwarte
+    text: '$\left(\frac{1}{2}\right)^4 = \frac{1}{16}$. Im wyższa potęga ułamka właściwego, tym mniejszy wynik.'
+    state: { a: 1, b: 2, k: 4 }
+  - title: Dwie trzecie do kwadratu
+    text: 'Teraz podstawa $\frac{2}{3}$: bierzemy 2 z 3 pionowych pasków, a potem 2 z 3 poziomych. Wychodzi $\frac{2 \cdot 2}{3 \cdot 3} = \frac{4}{9}$, czyli mniej niż $\frac{2}{3}$.'
+    state: { a: 2, b: 3, k: 2 }
+  - title: Ułamek większy od 1
+    text: 'Dla $\frac{3}{2}$ jest odwrotnie: prostokąt wychodzi poza kwadrat 1 × 1 i rośnie. $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4}$ – więcej niż $1\frac{1}{2}$.'
+    state: { a: 3, b: 2, k: 2 }
+parts:
+  - id: calosc
+    name: Kwadrat 1 × 1
+    text: 'Cała chustka – jedna całość. Grube linie oddzielają całe kwadraty, gdy wynik jest większy od 1.'
+  - id: potega
+    name: Wynik potęgowania
+    text: 'Zamalowany prostokąt to $\left(\frac{a}{b}\right)^k$: tyle razy bierzemy część z części, ile wynosi wykładnik.'
+  - id: poprzednia
+    name: Poprzednie potęgi
+    text: 'Przerywane ramki pokazują niższe potęgi. Przy ułamku właściwym każda następna mieści się w poprzedniej.'
+```
 
 $$
 \left(\frac{1}{2}\right)^2 = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}\text{ m}^2

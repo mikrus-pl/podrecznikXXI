@@ -55,6 +55,74 @@ Wiele osób zna na pamięć regułkę „pomnóż przez odwrotność”, ale ma�
 
 Pamiętasz z klasy IV, że dzielenie odpowiada na pytanie o **mieszczenie**: *ile razy jedna porcja mieści się w drugiej*? Zobacz, jak naturalnie prowadzi to do naszej reguły!
 
+```scene
+model: matematyka/nalewanie-kubkow
+title: Ile kubków napełni Pola?
+caption: Każdy dzbanek mieści 1 litr. Przycisk „Nalej” napełnia kolejny kubek, przełącznik „Porcje” dzieli sok na części wielkości mianownika kubka (np. trzecie litra).
+height: 460
+params: { dzbanek: '2', kubek: '1/3', nalane: 0 }
+controls:
+  - id: kubek
+    label: Kubek
+    type: choice
+    value: '1/3'
+    options: [{ value: '1/3', label: 1/3 l }, { value: '2/3', label: 2/3 l }, { value: '1/4', label: 1/4 l }, { value: '1/2', label: 1/2 l }]
+  - id: dzbanek
+    label: Soku
+    type: choice
+    value: '2'
+    options: [{ value: '1', label: 1 l }, { value: '2', label: 2 l }, { value: '3/4', label: 3/4 l }]
+  - { id: nalane, label: Nalane kubki, type: slider, min: 0, max: 8, value: 0 }
+  - { id: porcje, label: Porcje, type: toggle, value: false }
+  - { id: odwrotnosc, label: Odwrotność, type: toggle, value: false }
+steps:
+  - title: Dwa litry soku
+    text: 'Pola ma **2 litry** soku – dwa pełne dzbanki po 1 litrze. Kubek mieści $\frac{1}{3}$ litra. Ile kubków napełni?'
+    state: { dzbanek: '2', kubek: '1/3', nalane: 0, porcje: false, odwrotnosc: false }
+  - title: Jeden litr
+    text: 'Z pierwszego dzbanka napełniają się **3** kubki – w 1 litrze mieszczą się 3 trzecie.'
+    state: { dzbanek: '2', kubek: '1/3', nalane: 3, porcje: false, odwrotnosc: false }
+    focus: kubki
+  - title: Dwa litry
+    text: 'Z dwóch dzbanków – $2 \cdot 3 = 6$ kubków. Zatem $2 : \frac{1}{3} = 2 \cdot 3 = 6$.'
+    state: { dzbanek: '2', kubek: '1/3', nalane: 6, porcje: true, odwrotnosc: false }
+  - title: Kubki dwa razy większe
+    text: 'Teraz kubek mieści $\frac{2}{3}$ litra. Sok jest podzielony na **6 trzecich**, a każdy kubek zabiera **po dwie**. Nalej i policz!'
+    state: { dzbanek: '2', kubek: '2/3', nalane: 0, porcje: true, odwrotnosc: false }
+  - title: Po dwie trzecie
+    text: 'Napełniły się **3** kubki: $6 : 2 = 3$. Najpierw mnożymy przez $3$ (ile trzecich), potem dzielimy przez $2$ (po dwie) – czyli mnożymy przez $\frac{3}{2}$: $2 : \frac{2}{3} = 2 \cdot \frac{3}{2} = 3$.'
+    state: { dzbanek: '2', kubek: '2/3', nalane: 3, porcje: true, odwrotnosc: false }
+  - title: Ułamek przez ułamek
+    text: 'W dzbanku jest tylko $\frac{3}{4}$ litra, kubek ma $\frac{1}{3}$ litra. Napełniają się 2 kubki, a trzeci tylko w ćwiartce: $\frac{3}{4} : \frac{1}{3} = \frac{3}{4} \cdot 3 = \frac{9}{4} = 2\frac{1}{4}$.'
+    state: { dzbanek: '3/4', kubek: '1/3', nalane: 3, porcje: false, odwrotnosc: false }
+  - title: Ile kubków w jednym litrze?
+    text: 'Kubek po $\frac{2}{3}$ litra, a soku równo 1 litr: napełni się $1\frac{1}{2} = \frac{3}{2}$ kubka. To **odwrotność** $\frac{2}{3}$ – iloczyn tych liczb to $1$.'
+    state: { dzbanek: '1', kubek: '2/3', nalane: 2, porcje: false, odwrotnosc: true }
+    focus: odwrotnosc
+parts:
+  - id: dzbanek
+    name: Dzbanki
+    text: 'Każdy dzbanek mieści **1 litr**. Niebieskie kreski dzielą litr na równe części.'
+  - id: kubki
+    name: Kubki
+    text: 'Wszystkie kubki mają tę samą pojemność. Liczba napełnionych kubków to wynik dzielenia: ile razy kubek mieści się w soku.'
+  - id: porcje
+    name: Porcje
+    text: 'Sok podzielony na części wielkości mianownika kubka (np. trzecie litra). Kubek $\frac{2}{3}$ l zabiera po dwie takie porcje.'
+  - id: licznik
+    name: Licznik kubków
+    text: 'Ile kubków jest już pełnych. Gdy soku zabraknie na cały kubek, ostatni jest napełniony tylko w części.'
+  - id: zapis
+    name: Dzielenie
+    text: 'Soku : pojemność kubka = liczba kubków.'
+  - id: wyjasnienie
+    name: Dlaczego mnożymy przez odwrotność?
+    text: 'Najpierw liczymy małe porcje (mnożymy przez mianownik kubka), potem grupujemy je po tyle, ile ma licznik kubka (dzielimy przez licznik).'
+  - id: odwrotnosc
+    name: Liczby odwrotne
+    text: 'Pojemność kubka i liczba kubków w 1 litrze to liczby odwrotne – ich iloczyn wynosi $1$.'
+```
+
 ```steps
 title: Sok Poli – skąd bierze się mnożenie przez odwrotność?
 steps:

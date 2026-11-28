@@ -20,6 +20,60 @@ Ale u Mai i Igora ($\frac{3}{4}$ oraz $\frac{5}{6}$) **ani liczniki, ani mianown
 
 Wystarczy pociąć całą trasę na **jednakowe odcinki**, które pasują i do czwórek, i do szóstek! Czyli sprowadzić oba ułamki do **wspólnego mianownika**.
 
+```scene
+model: matematyka/wspolny-mianownik
+title: Wspólne kratki dla dwóch ułamków
+caption: Pierwszy ułamek tniemy pionowo, drugi poziomo. Przełącznik „Cięcia” dokłada cięcia, aż kratki w obu prostokątach są równe.
+height: 460
+params: { tryb: porownaj, dzialanie: porownaj }
+controls:
+  - { id: l1, label: Pierwszy – licznik, type: slider, min: 0, max: 8, value: 3 }
+  - { id: m1, label: Pierwszy – mianownik, type: slider, min: 1, max: 8, value: 4 }
+  - { id: l2, label: Drugi – licznik, type: slider, min: 0, max: 8, value: 5 }
+  - { id: m2, label: Drugi – mianownik, type: slider, min: 1, max: 8, value: 6 }
+  - id: ciecia
+    label: Cięcia
+    type: choice
+    value: 1
+    options: [{ value: 0, label: własne }, { value: 1, label: najmniej kratek }, { value: 2, label: wszystkie }]
+steps:
+  - title: Różne kawałki
+    text: 'Dwa jednakowe prostokąty. Pierwszy pocięto **pionowo** na 3 paski i zamalowano 2 – to $\frac{2}{3}$. Drugi pocięto **poziomo** na 4 pasy i zamalowano 3 – to $\frac{3}{4}$. Trzecie i czwarte mają różną wielkość, więc trudno je porównać.'
+    state: { l1: 2, m1: 3, l2: 3, m2: 4, ciecia: 0 }
+  - title: Dokładamy cięcia
+    text: 'W pierwszym prostokącie tniemy każdy pasek poziomo na 4, w drugim każdy pas pionowo na 3. Oba prostokąty mają teraz $3 \cdot 4 = 12$ kratek.'
+    state: { l1: 2, m1: 3, l2: 3, m2: 4, ciecia: 1 }
+  - title: Kratki są równe
+    text: 'Kratka w lewym prostokącie jest dokładnie taka sama jak kratka w prawym. Każda to $\frac{1}{12}$ całości – **wspólny mianownik**.'
+    state: { l1: 2, m1: 3, l2: 3, m2: 4, ciecia: 1 }
+    focus: kratka
+  - title: Liczymy kratki
+    text: 'Teraz wystarczy policzyć: $\frac{2}{3} = \frac{8}{12}$, a $\frac{3}{4} = \frac{9}{12}$. Ponieważ $9 > 8$, więc $\frac{3}{4} > \frac{2}{3}$.'
+    state: { l1: 2, m1: 3, l2: 3, m2: 4, ciecia: 1 }
+  - title: Maja i Igor
+    text: 'Trasa Mai to $\frac{3}{4}$, trasa Igora $\frac{5}{6}$. Najmniej kratek daje $\text{NWW}(4, 6) = 12$: każdą ćwiartkę tniemy na 3, każdą szóstą część na 2. Wychodzi $\frac{9}{12} < \frac{10}{12}$ – bliżej mety jest Igor.'
+    state: { l1: 3, m1: 4, l2: 5, m2: 6, ciecia: 1 }
+  - title: Wszystkie cięcia też działają
+    text: 'Gdy nałożysz na oba prostokąty **wszystkie** cięcia, kratek jest $4 \cdot 6 = 24$: $\frac{18}{24} < \frac{20}{24}$. Wynik ten sam, tylko liczby są większe – dlatego wygodniej brać $\text{NWW}$.'
+    state: { l1: 3, m1: 4, l2: 5, m2: 6, ciecia: 2 }
+parts:
+  - id: pierwszy
+    name: Pierwszy ułamek
+    text: 'Paski **pionowe**. Ile pasków – taki mianownik, ile zamalowanych – taki licznik.'
+  - id: drugi
+    name: Drugi ułamek
+    text: 'Pasy **poziome** – ten sam prostokąt, tylko pocięty w drugą stronę.'
+  - id: kratka
+    name: Wspólna kratka
+    text: 'Po dołożeniu cięć kratki w obu prostokątach mają to samo pole. Ich liczba w całości to **wspólny mianownik**.'
+  - id: znak
+    name: Znak porównania
+    text: 'Gdy kratki są równe, porównujemy tylko liczbę zamalowanych kratek, czyli liczniki.'
+  - id: wynik
+    name: Paski kratek
+    text: 'Te same kratki ułożone w jednym rzędzie. Od razu widać, gdzie zamalowanych jest więcej.'
+```
+
 ## Wspólny mianownik – tu błyszczy NWW!
 
 Szukamy liczby, która jest jednocześnie wielokrotnością $4$ i wielokrotnością $6$. Najwygodniej wybrać **najmniejszą** taką liczbę – czyli dokładnie **$\text{NWW}(4, 6)$**, które znasz z pierwszego rozdziału!
