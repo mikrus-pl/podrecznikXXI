@@ -341,7 +341,7 @@ function layDodawanie(W: number, c1: number, n1: number, c2: number, n2: number,
     `Osobno całości: ${c1} + ${c2} = ${wholes}. Osobno kawałki: ${n1} + ${n2} = ${sum} po 1/${d}.`,
     carry ? `${d} ${malo(d) ? "kawałki dopełniają" : "kawałków dopełnia"} talerz – składają się w nową całą: ${wholes} + 1 = ${wholes + 1}.` : `Kawałków jest mniej niż ${d} – nie składają się w całą.`,
   ];
-  return { plates, pieces, toks, note: notes[etap]!, R, ring: carry ? { plate: P1, part: "nowa-calosc" } : undefined, fy: 372 };
+  return { plates, pieces, toks, note: notes[etap]!, R, ring: carry ? { plate: P1, part: "nowa-calosc" } : undefined, fy: 364 };
 }
 
 /* ───────────────────────── scena ───────────────────────── */
@@ -502,7 +502,8 @@ export default function RozmienianieCalosci() {
       <SvgPart id="zapis" anchor={[W / 2, L.fy + 44]}>
         <Formula cx={W / 2} y={L.fy} fs={34} maxW={W - 24} toks={L.toks} />
       </SvgPart>
-      <Note x={W / 2} y={L.fy + 60} maxW={W - 30} text={L.note} />
+      {/* podpis bywa dwuwierszowy (wąskie płótno obok przewodnika) – trzymamy go w kadrze */}
+      <Note x={W / 2} y={Math.min(L.fy + 60, H - 24)} maxW={W - 30} text={L.note} />
     </SvgStage>
   );
 }

@@ -29,6 +29,58 @@ steps:
 done: Gotowe do powtórki!
 ```
 
+Zanim zaczniesz liczyć, obejrzyj zamek Franka z Wyzwania 2 – także od środka.
+
+```scene
+model: matematyka/budowla-z-szescianow
+title: 'Przypomnij sobie w obrazie: zamek Franka'
+caption: Obracaj budowlę. Kartka przed nią to plan z góry – liczba w polu mówi, ile kostek stoi w słupku. Kliknięcie pola dokłada kostkę.
+height: 470
+params: { plan: "332/321/211", licznik: razem }
+controls:
+  - id: licz
+    label: Licz
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: bez liczenia }
+      - { value: slupki, label: słupkami }
+      - { value: warstwy, label: warstwami }
+  - { id: rozsun, label: Rozsuń piętra, type: toggle, value: false }
+  - { id: rentgen, label: Rentgen, type: toggle, value: false }
+  - { id: dopelnij, label: Dopełnij do sześcianu, type: toggle, value: false }
+steps:
+  - title: Plan z góry
+    text: 'Tylny rząd: 3, 3, 2. Środkowy: 3, 2, 1. Przedni: 2, 1, 1. Każda liczba to wysokość jednego słupka.'
+    state: { licz: brak, rozsun: false, rentgen: false, dopelnij: false }
+    focus: plan
+  - title: Kostki, których nie widać
+    text: 'Z przodu nie widać wszystkich kostek. Rentgen pokazuje na zielono te ukryte – plan z góry liczy je razem z widocznymi.'
+    state: { licz: brak, rozsun: false, rentgen: true, dopelnij: false }
+  - title: Słupkami
+    text: 'Dodajemy rzędy planu: $8 + 6 + 4 = 18$ kostek.'
+    state: { licz: slupki, rozsun: false, rentgen: false, dopelnij: false }
+  - title: Warstwami
+    text: 'Rozsuwamy piętra: parter 9, 1. piętro 6, 2. piętro 3. Razem $9 + 6 + 3 = 18$ – tyle samo.'
+    state: { licz: warstwy, rozsun: true, rentgen: false, dopelnij: false }
+  - title: Do pełnego sześcianu
+    text: 'Pełny sześcian $3 \times 3 \times 3$ ma 27 kostek. Brakujących jest $27 - 18 = 9$. Kliknij pola planu i zbuduj go.'
+    state: { licz: brak, rozsun: false, rentgen: false, dopelnij: true }
+parts:
+  - id: plan
+    name: Plan z góry
+    text: 'Tabelka wysokości słupków. Suma wszystkich liczb to liczba kostek w budowli.'
+  - id: budowla
+    name: Budowla
+    text: 'Każdy słupek stoi dokładnie nad swoim polem planu.'
+  - id: ukryte
+    name: Ukryte kostki
+    text: 'Kostki schowane za innymi i pod wyższymi piętrami. Też je liczymy!'
+  - id: dopelnienie
+    name: Brakujące kostki
+    text: 'Tyle kostek trzeba dołożyć, żeby budowla stała się pełnym sześcianem.'
+```
+
 ## Słowniczek
 
 ```flashcards

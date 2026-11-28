@@ -56,6 +56,52 @@ Przyjrzyj się tabeli. Pierwsze wiersze są już wypełnione jako wzór, a ostat
 | masło (kostka $200\text{ g}$) | $\frac{1}{4}$ kostki ($50\text{ g}$) | $\frac{1}{8}$ kostki | ? | ? |
 | jagody | $\frac{2}{5}\text{ kg}$ ($400\text{ g}$) | $\frac{1}{5}\text{ kg}$ | ? | ? |
 
+Zobacz najpierw w obrazie, jak z mleka na 4 osoby i jego połowy powstaje mleko na 6 osób.
+
+```scene
+model: matematyka/rozmienianie-calosci
+title: 'Przypomnij sobie w obrazie: mleko na 6 osób'
+caption: 'Jedna cała pizza to tu pełna szklanka, a jeden kawałek – ćwierć szklanki. Przełączaj etapy: najpierw całe, potem kawałki.'
+height: 480
+params: { tryb: dodawanie, d: 4, c1: 1, n1: 2, c2: 0, n2: 3 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: składniki }, { value: 1, label: osobno }, { value: 2, label: nowa całość }]
+steps:
+  - title: Przepis i jego połowa
+    text: 'U góry mleko na 4 osoby: $1\frac{1}{2} = 1\frac{2}{4}$ szklanki, czyli 6 ćwiartek. Na dole połowa: 3 ćwiartki, $\frac{3}{4}$ szklanki.'
+    state: { d: 4, c1: 1, n1: 2, c2: 0, n2: 3, etap: 0 }
+  - title: Całe do całych, ćwiartki do ćwiartek
+    text: 'Pełna szklanka jest jedna. Ćwiartek jest $\frac{2}{4} + \frac{3}{4} = \frac{5}{4}$. Razem $1\frac{5}{4}$.'
+    state: { d: 4, c1: 1, n1: 2, c2: 0, n2: 3, etap: 1 }
+    focus: czesci
+  - title: Cztery ćwiartki to szklanka
+    text: 'Cztery ćwiartki składają się w drugą pełną szklankę: $1\frac{5}{4} = 2\frac{1}{4}$ szklanki mleka.'
+    state: { d: 4, c1: 1, n1: 2, c2: 0, n2: 3, etap: 2 }
+    focus: nowa-calosc
+  - title: Woda gazowana
+    text: '$\frac{2}{4} + \frac{1}{4} = \frac{3}{4}$ szklanki. Ćwiartek jest za mało na nową całość – i to też jest dobry wynik.'
+    state: { d: 4, c1: 0, n1: 2, c2: 0, n2: 1, etap: 2 }
+  - title: Twoja kolej – cukier
+    text: 'Z quizu: $\frac{2}{3} + \frac{1}{3}$ szklanki cukru. Przełączaj etapy i sprawdź, czy trzecie złożą się w pełną szklankę.'
+    state: { d: 3, c1: 0, n1: 2, c2: 0, n2: 1, etap: 0 }
+parts:
+  - id: calosci
+    name: Pełne szklanki
+    text: 'Całe dodajemy do całych.'
+  - id: czesci
+    name: Ćwiartki szklanki
+    text: 'Kawałki dodajemy do kawałków – jak ułamki o tym samym mianowniku.'
+  - id: nowa-calosc
+    name: Nowa pełna szklanka
+    text: 'Gdy kawałków jest tyle, ile wynosi mianownik, składają się w jedną całą.'
+  - id: zapis
+    name: Zapis
+    text: 'Gdy część ułamkowa wyjdzie niewłaściwa, wyłączamy z niej całości.'
+```
+
 ```callout
 kind: wskazowka
 title: Jak powstała połowa z 1 i 1/2 szklanki mleka?

@@ -32,6 +32,87 @@ steps:
 done: Gotowe – poćwiczmy!
 ```
 
+Dwa obrazy na przypomnienie: plan w skali (miary i pole) oraz siatka, która składa się w sześcian (bryły).
+
+```scene
+model: matematyka/skala-planu
+title: 'Przypomnij sobie w obrazie: plan w skali'
+caption: Zmień skalę i patrz, jak ten sam pokój maleje na kartce. Kliknij ścianę, łóżko albo biurko, żeby przyłożyć linijkę.
+height: 450
+params: { skala: 100, mierz: dlugosc, kierunek: plan }
+controls:
+  - id: skala
+    label: Skala
+    type: choice
+    value: 100
+    options: [{ value: 50, label: '1 : 50' }, { value: 100, label: '1 : 100' }, { value: 200, label: '1 : 200' }]
+  - id: mierz
+    label: Mierzymy
+    type: choice
+    value: dlugosc
+    options: [{ value: dlugosc, label: długość }, { value: szerokosc, label: szerokość }, { value: lozko, label: łóżko }, { value: biurko, label: biurko }]
+steps:
+  - title: 1 cm na planie to 1 m
+    text: 'W skali $1:100$ linijka pokazuje na planie 4 cm. Naprawdę: $4 \cdot 100\text{ cm} = 400\text{ cm} = 4\text{ m}$.'
+    state: { skala: 100, mierz: dlugosc, kierunek: plan }
+  - title: Druga ściana
+    text: 'Szerokość: 3 cm na planie to 3 m w pokoju. Pole podłogi liczymy z prawdziwych wymiarów: $4 \cdot 3 = 12\text{ m}^2$.'
+    state: { skala: 100, mierz: szerokosc, kierunek: plan }
+  - title: 'Skala 1 : 200'
+    text: 'Tu 1 cm na planie to $200\text{ cm} = 2\text{ m}$. Ta sama ściana 4 m to na kartce tylko $400 : 200 = 2$ cm.'
+    state: { skala: 200, mierz: dlugosc, kierunek: rzecz }
+  - title: Twoja kolej
+    text: 'Przewidź, ile centymetrów na planie $1:50$ będzie miało łóżko długie 2 m. Potem wybierz skalę i łóżko, żeby sprawdzić.'
+    state: { skala: 100, mierz: lozko, kierunek: rzecz }
+parts:
+  - id: pokoj
+    name: Plan pokoju
+    text: 'Ściany pokoju 4 m × 3 m narysowane w skali. Kliknij ścianę, żeby przyłożyć do niej linijkę.'
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy na planie, w centymetrach. Wynik mnożymy przez drugą liczbę skali – to długość naprawdę.'
+  - id: legenda
+    name: Co znaczy skala
+    text: 'Skala $1:100$ mówi: 1 cm na planie to 100 cm naprawdę. Pierwsza liczba – plan, druga – rzeczywistość.'
+```
+
+```scene
+model: matematyka/skladana-siatka
+title: 'Przypomnij sobie w obrazie: siatka sześcianu'
+caption: Przesuwaj suwak, żeby złożyć i rozłożyć siatkę. Kliknij dowolny kwadrat, a zostanie nowym dnem.
+height: 440
+params: { numer: 1, napisy: litery, podpis: false }
+controls:
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Krzyż na stole
+    text: 'Sześć jednakowych kwadratów w jednym kawałku. Trzymają się razem na **5 zgięciach**.'
+    state: { numer: 1, zloz: 0 }
+  - title: Składamy
+    text: 'Ściany wstają na zawiasach i zamykają pudełko: **6 ścian**, **12 krawędzi**, **8 wierzchołków**.'
+    state: { numer: 1, zloz: 100 }
+  - title: Pułapka – pasek 1 × 6
+    text: 'Sześć kwadratów w jednym rzędzie owija boki dwa razy. Różowa nakładka to dwie ściany w jednym miejscu, różowa ramka – dziura.'
+    state: { pulapka: pasek, zloz: 100 }
+    focus: kolizja
+  - title: Twoja kolej – schodki
+    text: 'Schodki 2–2–2 z quizu. Przesuń suwak i sprawdź, czy złożą się w sześcian.'
+    state: { numer: 10, zloz: 0 }
+parts:
+  - id: dno
+    name: Dno
+    text: 'Kwadrat, który zostaje na stole. Możesz wybrać inny – kliknij go w modelu.'
+  - id: sciany
+    name: Pozostałe ściany
+    text: 'Pięć kwadratów, które podnoszą się na zawiasach.'
+  - id: zgiecia
+    name: Zgięcia
+    text: 'Pięć krawędzi, których nie rozcinamy. Pozostałe 7 krawędzi sześcianu jest rozciętych.'
+  - id: kolizja
+    name: Kolizja
+    text: 'Dwie ściany w tym samym miejscu – taki układ nie jest siatką sześcianu.'
+```
+
 ## Rozgrzewka interaktywna: ułamki na pasku i na osi
 
 ```fraction

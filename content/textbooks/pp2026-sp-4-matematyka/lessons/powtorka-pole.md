@@ -28,6 +28,49 @@ steps:
 done: Czas na trening!
 ```
 
+Pole i obwód najłatwiej rozróżnić na jednym ogródku: płot biegnie po brzegu, trawnik wypełnia wnętrze.
+
+```scene
+model: matematyka/plot-i-trawnik
+title: 'Przypomnij sobie w obrazie: 12 m płotu'
+caption: Zmieniaj długość ogródka. Płot (błękitny) ma zawsze 12 m, a trawnik (zielony) – za każdym razem inne pole.
+height: 440
+params: { tryb: staly-obwod, obw: 12, jedn: m }
+controls:
+  - { id: a, label: Długość ogródka, type: slider, min: 1, max: 5, value: 5, unit: m }
+steps:
+  - title: Wąski ogródek 5 × 1
+    text: 'Płot: $5 + 1 + 5 + 1 = 12\text{ m}$. Trawnik to $5 \cdot 1 = 5$ kratek po $1\text{ m}^2$, czyli $5\text{ m}^2$.'
+    state: { a: 5 }
+  - title: 4 × 2
+    text: 'Ten sam płot $12\text{ m}$, a trawnik rośnie: $4 \cdot 2 = 8\text{ m}^2$.'
+    state: { a: 4 }
+  - title: Kwadrat 3 × 3
+    text: 'Płot wciąż $12\text{ m}$, trawnik $3 \cdot 3 = 9\text{ m}^2$ – największy. Przy stałym obwodzie najwięcej mieści kwadrat.'
+    state: { a: 3 }
+    focus: wykres
+  - title: Pułapka z quizu
+    text: 'Tu długość i szerokość dają razem połowę płotu: $4 + 2 = 6\text{ m}$. A prostokąt $4 \times 3$? $4 + 3 = 7$, więc potrzebuje $14\text{ m}$ płotu – nie $12$.'
+    state: { a: 4 }
+    focus: suma
+parts:
+  - id: plot
+    name: Płot – obwód
+    text: 'Biegnie po **brzegu**. Jego długość to obwód $a + b + a + b$, w metrach.'
+  - id: slupek
+    name: Słupki co metr
+    text: 'Słupek stoi co $1\text{ m}$ płotu – zawsze jest ich **12**.'
+  - id: trawnik
+    name: Trawnik – pole
+    text: 'Wypełnia **wnętrze**. Każda kratka to $1\text{ m}^2$, razem $a \cdot b$ metrów kwadratowych.'
+  - id: suma
+    name: Rachunek
+    text: 'Połowa płotu to zawsze $6\text{ m}$: długość + szerokość = 6.'
+  - id: wykres
+    name: Słupki pól
+    text: 'Pole każdego obejrzanego kształtu. Najwyższy słupek – kwadrat $3 \times 3$.'
+```
+
 ## Słowniczek i szybkie dopasowanie
 
 ```flashcards

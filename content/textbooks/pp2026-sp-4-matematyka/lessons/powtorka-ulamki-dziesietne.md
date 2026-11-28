@@ -32,6 +32,48 @@ steps:
 done: Do dzieła!
 ```
 
+Obie wielkie pułapki rozdziału rozbraja jedno: patrzenie, ile jest pasków (dziesiątych) i ile kostek (setnych).
+
+```scene
+model: matematyka/setka-dziesietna
+title: 'Przypomnij sobie w obrazie: paski i kostki'
+caption: Tabliczka to 1 całość, pasek to 0,1, kostka to 0,01. Ustaw suwakami własne liczby albo przeciągnij palcem po tabliczce.
+height: 460
+controls:
+  - { id: dziesiate, label: Lewa – paski, type: slider, min: 0, max: 10, value: 4 }
+  - { id: setne, label: Lewa – kostki, type: slider, min: 0, max: 9, value: 0 }
+  - { id: dziesiate2, label: Prawa – paski, type: slider, min: 0, max: 10, value: 3 }
+  - { id: setne2, label: Prawa – kostki, type: slider, min: 0, max: 9, value: 7 }
+  - { id: zero, label: Licz w setnych (dopisz zero), type: toggle }
+params: { porownaj: true }
+steps:
+  - title: Gdzie są dziesiąte, a gdzie setne
+    text: '$4{,}27$: cztery żółte całości, **2 paski** (dziesiąte) i **7 kostek** (setne).'
+    state: { porownaj: false, calosci: 4, dziesiate: 2, setne: 7, zero: false, pieniadze: false }
+  - title: Kacper porównuje 0,4 i 0,37
+    text: 'Kacper napisał $0{,}4 < 0{,}37$, bo $4 < 37$. Spójrz: z lewej **4 pełne paski**, z prawej tylko **3 paski i 7 kostek**.'
+    state: { porownaj: true, calosci: 0, calosci2: 0, dziesiate: 4, setne: 0, dziesiate2: 3, setne2: 7, zero: false, zero2: false, pieniadze: false }
+  - title: Dopisz zero
+    text: 'Rozsyp paski na kostki: $0{,}4 = 0{,}40$, czyli **40 kostek**, a z prawej **37**. Zatem $0{,}4 > 0{,}37$.'
+    state: { porownaj: true, calosci: 0, calosci2: 0, dziesiate: 4, setne: 0, dziesiate2: 3, setne2: 7, zero: true, zero2: true, pieniadze: false }
+  - title: 3 zł 5 gr to nie 3,5 zł
+    text: 'Tabliczka to 1 zł, kostka to 1 grosz. Z lewej $3{,}05$ zł – tylko **5 groszy**. Z prawej $3{,}50$ zł – 5 pasków, czyli **50 kostek**: 50 groszy.'
+    state: { porownaj: true, calosci: 3, calosci2: 3, dziesiate: 0, setne: 5, dziesiate2: 5, setne2: 0, zero: true, zero2: true, pieniadze: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami z lewej $0{,}5$, a z prawej $0{,}49$. Która tabliczka jest bardziej zamalowana? Włącz „dopisz zero” i sprawdź.'
+    state: { porownaj: true, calosci: 0, calosci2: 0, dziesiate: 0, setne: 0, dziesiate2: 0, setne2: 0, zero: false, zero2: false, pieniadze: false }
+parts:
+  - id: calosc
+    name: Lewa tabliczka
+    text: 'Cała tabliczka to 1. Pasek to **0,1**, kostka to **0,01**.'
+  - id: druga
+    name: Prawa tabliczka
+    text: 'Ta sama wielkość całości – dlatego można porównywać zamalowane części.'
+  - id: zapis
+    name: Zapis z przecinkiem
+    text: 'Pierwsza cyfra po przecinku liczy paski, druga – kostki. Po dopisaniu zera porównujemy liczby kostek.'
+```
+
 ## Słowniczek i pułapki w fiszkach
 
 Przejrzyj fiszki i sprawdź, czy potrafisz odpowiedzieć przed odwróceniem karty.

@@ -37,6 +37,51 @@ steps:
 done: Ruszamy z powtórką!
 ```
 
+Najtrudniejszy ruch z całego rozdziału to rozmienianie całości przy odejmowaniu – przypomnij go sobie na pizzach.
+
+```scene
+model: matematyka/rozmienianie-calosci
+title: 'Przypomnij sobie w obrazie: rozmieniamy jedną całą'
+caption: Przełączaj etapy. Gdy kawałków jest za mało, kroimy jedną całą pizzę – pizzy nie ubywa, zmienia się tylko zapis.
+height: 440
+params: { tryb: odejmowanie, d: 5, c1: 4, n1: 1, c2: 1, n2: 3 }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: start }, { value: 1, label: rozmień }, { value: 2, label: zabierz }, { value: 3, label: zostało }]
+steps:
+  - title: Kawałków wystarczy
+    text: '$3\frac{3}{4} - 1\frac{1}{4}$: całe zabieramy od całych, ćwiartki od ćwiartek. Nic nie trzeba kroić – zostaje $2\frac{2}{4} = 2\frac{1}{2}$.'
+    state: { d: 4, c1: 3, n1: 3, c2: 1, n2: 1, etap: 3 }
+  - title: Za mało kawałków
+    text: '$4\frac{1}{5} - 1\frac{3}{5}$: z **1** piątej nie zabierzemy **3** piątych. Coś trzeba zrobić z całymi.'
+    state: { d: 5, c1: 4, n1: 1, c2: 1, n2: 3, etap: 0 }
+  - title: Kroimy jedną całą
+    text: 'Jedna cała to $\frac{5}{5}$. Całych jest teraz 3, a piątych $1 + 5 = 6$: $4\frac{1}{5} = 3\frac{6}{5}$.'
+    state: { d: 5, c1: 4, n1: 1, c2: 1, n2: 3, etap: 1 }
+    focus: rozmieniona
+  - title: Zabieramy i liczymy
+    text: 'Teraz bez kłopotu: $3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$.'
+    state: { d: 5, c1: 4, n1: 1, c2: 1, n2: 3, etap: 3 }
+  - title: Twoja kolej – pułapka z quizu
+    text: '$5\frac{2}{9} - 2\frac{7}{9}$. Nie licz $7 - 2$! Przełączaj etapy i sprawdź, czy wyjdzie $2\frac{4}{9}$.'
+    state: { d: 9, c1: 5, n1: 2, c2: 2, n2: 7, etap: 0 }
+parts:
+  - id: calosci
+    name: Całe pizze
+    text: 'Całości, których nie trzeba kroić. Odejmujemy je od całych.'
+  - id: rozmieniona
+    name: Rozmieniona pizza
+    text: 'Jedna cała pokrojona na tyle kawałków, ile wynosi mianownik. Całych o $1$ mniej, do licznika dodajemy mianownik.'
+  - id: czesci
+    name: Kawałki z początku
+    text: 'Te kawałki były od początku. Razem z kawałkami z rozmienionej pizzy wystarczy ich do zabrania.'
+  - id: zapis
+    name: Zapis
+    text: 'Rachunek pod rysunkiem pokazuje każdy etap: rozmienienie, odejmowanie, wynik.'
+```
+
 ## Rozgrzewka z laboratorium i osią
 
 Najpierw dwa szybkie ćwiczenia na rozgrzewkę – sprawdź, czy oko i ręka dobrze pamiętają ułamki równe oraz liczby mieszane.
