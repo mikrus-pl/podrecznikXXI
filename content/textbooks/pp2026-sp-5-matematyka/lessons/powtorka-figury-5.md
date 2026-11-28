@@ -42,6 +42,51 @@ steps:
 done: Mapa gotowa – czas na fiszki i sprawdzian!
 ```
 
+Dwie sumy kątów i jedna ramka z pinezkami streszczają większość tego rozdziału – przypomnij je sobie w ruchu.
+
+```scene
+model: matematyka/rogi-trojkata
+title: 'Przypomnij sobie w obrazie: sumy kątów i pochylona ramka'
+caption: Przejdź przewodnik, a potem odrywaj rogi suwakiem albo pochylaj ramkę. Liczby przy łukach to miary kątów.
+height: 440
+params: { figura: trojkat, ksztalt: rownoramienny, kat: 56 }
+controls:
+  - { id: oderwij, label: Oderwij rogi / przetnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: kat, label: 'Trójkąt: kąt między ramionami', type: slider, min: 10, max: 170, step: 1, value: 56, unit: "°" }
+  - { id: pochyl, label: 'Ramka: kąt w lewym dolnym rogu', type: slider, min: 30, max: 150, step: 1, value: 90, unit: "°" }
+steps:
+  - title: Trójkąt równoramienny
+    text: 'Kąty przy podstawie są równe – po $62^\circ$. Ile ma kąt między ramionami?'
+    state: { figura: trojkat, ksztalt: rownoramienny, kat: 56, oderwij: 0, suma: false }
+  - title: Rogi w kąt półpełny
+    text: 'Oderwane rogi składają się w $180^\circ$. Kąt między ramionami to $180^\circ - 2 \cdot 62^\circ = 56^\circ$.'
+    focus: polpelny
+    state: { figura: trojkat, ksztalt: rownoramienny, kat: 56, oderwij: 100, suma: true }
+  - title: Czworokąt to dwa trójkąty
+    text: 'Przekątna tnie każdy czworokąt na dwa trójkąty: $180^\circ + 180^\circ = 360^\circ$. Brakujący kąt to $360^\circ$ minus suma trzech znanych.'
+    state: { figura: czworokat, ksztalt: dowolny, oderwij: 100, suma: true }
+  - title: Równoległobok
+    text: 'Pochylamy ramkę do $55^\circ$. Przeciwległe kąty są równe, a kąty przy jednym boku dają $180^\circ$: $55^\circ$, $125^\circ$, $55^\circ$, $125^\circ$.'
+    state: { figura: ramka, a: 6, b: 4, pochyl: 55, przekatne: false }
+  - title: 'Romb: przekątne pod kątem prostym'
+    text: 'Gdy wszystkie słomki są równe, ramka jest rombem. Jego przekątne przecinają się pod kątem prostym – i są osiami symetrii.'
+    focus: przekatne
+    state: { figura: ramka, a: 5, b: 5, pochyl: 55, przekatne: true }
+parts:
+  - id: kat-alfa
+    name: Kąt przy podstawie
+    text: 'W trójkącie równoramiennym oba kąty przy podstawie są równe.'
+  - id: kat-gamma
+    name: Kąt między ramionami
+    text: 'Razem z dwoma kątami przy podstawie daje $180^\circ$.'
+  - id: polpelny
+    name: Kąt półpełny
+    text: 'Trzy oderwane rogi trójkąta układają się wzdłuż prostej: $180^\circ$.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Kształt trójkąta się zmienia, a suma kątów zawsze wynosi $180^\circ$.'
+```
+
 ## Fiszki przed sprawdzianem
 
 Kliknij każdą fiszkę i sprawdź, czy potrafisz odpowiedzieć bez zaglądania na drugą stronę!

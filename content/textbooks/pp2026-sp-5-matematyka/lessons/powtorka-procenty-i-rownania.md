@@ -37,6 +37,54 @@ steps:
 done: Cały rozdział w jednym obrazie!
 ```
 
+Procent danej liczby i rabat to klocki: z $10\%$, $5\%$ i $1\%$ zbudujesz każdy codzienny procent. Przypomnij sobie to na cenach z dzisiejszych zadań.
+
+```scene
+model: matematyka/klocki-rabatu
+title: 'Przypomnij sobie w obrazie: procent z klocków i rabat'
+caption: Przejdź przewodnik, a potem ustaw własną cenę i procent. Przełącznik odcina rabat od ceny.
+height: 440
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 150, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 10, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: 'Jeden klocek: 10%'
+    text: 'Cena $150\text{ zł}$ to cały pasek, czyli $100\%$. Jeden z dziesięciu klocków to $10\%$: $150 : 10 = 15\text{ zł}$.'
+    state: { cena: 150, p: 10, rabat: false }
+  - title: 'Dwa klocki: 20%'
+    text: '$20\% = 2 \cdot 10\%$, czyli $2 \cdot 15 = 30\text{ zł}$.'
+    state: { cena: 150, p: 20, rabat: false }
+  - title: Rabat odcinamy
+    text: 'Obniżka o $20\%$: odcinamy $30\text{ zł}$ i zostaje $150 - 30 = 120\text{ zł}$.'
+    state: { cena: 150, p: 20, rabat: true }
+  - title: '15% to 10% i 5%'
+    text: 'Kurtka za $300\text{ zł}$ tańsza o $15\%$: $30\text{ zł} + 15\text{ zł} = 45\text{ zł}$ rabatu, nowa cena $255\text{ zł}$.'
+    state: { cena: 300, p: 15, rabat: true }
+  - title: 'Pułapka: 25% to nie 25 zł'
+    text: '$25\%$ ze $120\text{ zł}$ to ćwierć ceny, czyli $30\text{ zł}$ – a nie $25\text{ zł}$. Po obniżce: $120 - 30 = 90\text{ zł}$.'
+    state: { cena: 120, p: 25, rabat: true }
+parts:
+  - id: pasek
+    name: Cała cena
+    text: 'Pasek to $100\%$ ceny, pocięty na $10$ klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocek 10%
+    text: 'Jedna dziesiąta ceny – dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: 'Połowa klocka $10\%$.'
+  - id: klocek-1
+    name: Klocek 1%
+    text: 'Dziesiąta część klocka $10\%$, czyli setna część ceny.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki – o tyle złotych obniżono cenę.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku: stara cena minus rabat.'
+```
+
 ## Fiszki i szybkie skojarzenia
 
 Klikaj fiszki i sprawdzaj, czy odpowiedź pojawia się w Twojej głowie, zanim odwrócisz kartę!

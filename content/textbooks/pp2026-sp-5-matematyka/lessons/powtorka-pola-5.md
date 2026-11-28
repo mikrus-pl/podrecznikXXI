@@ -33,6 +33,47 @@ steps:
 done: Mapa gotowa – odśwież jeszcze wzory i ruszaj na sprawdzian!
 ```
 
+Każdy wzór na pole z tego rozdziału da się zobaczyć: wystarczy przesunąć albo obrócić kawałek figury. Przypomnij sobie te ruchy na figurach z rozgrzewki.
+
+```scene
+model: matematyka/laboratorium-pol
+title: 'Przypomnij sobie w obrazie: skąd się biorą wzory na pola'
+caption: Przejdź przewodnik, a potem przesuwaj suwak, żeby zobaczyć ruch kawałków jeszcze raz. Podstawa jest niebieska, wysokość fioletowa.
+height: 460
+params: { figura: rownoleglobok, a: 9, h: 6, s: 3, kratka: 1, jedn: cm }
+controls:
+  - { id: ruch, label: Przesuń / obróć kawałek, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Równoległobok
+    text: 'Bok $9$ cm i wysokość $6$ cm. Odcinamy trójkąt wzdłuż wysokości…'
+    state: { figura: rownoleglobok, a: 9, h: 6, s: 3, kratka: 1, jedn: cm, ruch: 0 }
+  - title: …i powstaje prostokąt
+    text: '…i przekładamy go na drugą stronę. Prostokąt $9 \times 6$: $P = a \cdot h = 54\text{ cm}^2$.'
+    state: { figura: rownoleglobok, a: 9, h: 6, s: 3, kratka: 1, jedn: cm, ruch: 100 }
+  - title: Trójkąt to połowa
+    text: 'Dwa takie same trójkąty (podstawa $11$ cm, wysokość $8$ cm) składają się w równoległobok. Jeden trójkąt: $11 \cdot 8 : 2 = 44\text{ cm}^2$.'
+    state: { figura: trojkat, a: 11, h: 8, c: 3, kratka: 1, jedn: cm, ruch: 100 }
+  - title: Trapez też jest połową
+    text: 'Dwa trapezy (podstawy $9$ cm i $5$ cm, wysokość $6$ cm) dają równoległobok o podstawie $9 + 5 = 14$ cm. Trapez: $14 \cdot 6 : 2 = 42\text{ cm}^2$.'
+    state: { figura: trapez, a: 9, b: 5, h: 6, d: 2, kratka: 1, jedn: cm, ruch: 100 }
+  - title: 'Romb – i niespodzianka'
+    text: 'Romb o przekątnych $12$ cm i $7$ cm zajmuje połowę ramki $12 \times 7$: $P = 84 : 2 = 42\text{ cm}^2$ – tyle samo co trapez, choć to zupełnie inna figura.'
+    state: { figura: romb, e: 12, f: 7, kratka: 1, jedn: cm, ruch: 100 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Bok, na który opuszczamy wysokość (niebieski).'
+  - id: wysokosc
+    name: Wysokość
+    text: 'Odcinek prostopadły do podstawy (fioletowy). Nie myl jej z ukośnym bokiem!'
+  - id: kawalek
+    name: Odcięty kawałek
+    text: 'Trójkąt odcięty wzdłuż wysokości i przełożony na drugą stronę – pole się nie zmienia.'
+  - id: wzor
+    name: Wzór
+    text: 'Rachunek pola dla figury na rysunku.'
+```
+
 ## Rodzina wzorów – nic nie trzeba wkuwać na ślepo
 
 | figura | wzór na pole | obrazowy sens (dlaczego to działa?) |

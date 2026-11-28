@@ -31,6 +31,48 @@ steps:
 done: Gotowe do rozgrzewki!
 ```
 
+Oś liczb całkowitych to po prostu termometr położony na boku. Przypomnij sobie porównywanie i odległość na temperaturach z dzisiejszych zadań.
+
+```scene
+model: matematyka/termometr-i-os
+title: 'Przypomnij sobie w obrazie: termometr, który staje się osią'
+caption: Przejdź przewodnik, a potem przeciągaj punkty albo ustaw liczby suwakami. Przełącznik kładzie termometr poziomo.
+height: 460
+params: { min: -15, max: 12, tryb: odleglosc }
+controls:
+  - { id: a, label: Pierwsza liczba, type: slider, min: -15, max: 12, step: 1, value: -13 }
+  - { id: b, label: Druga liczba, type: slider, min: -15, max: 12, step: 1, value: -4 }
+  - { id: poziomo, label: Połóż termometr, type: toggle, value: false }
+steps:
+  - title: Noc w górach
+    text: 'W nocy termometr pokazał $-13\,^\circ\text{C}$ – trzynaście kresek poniżej zera.'
+    state: { tryb: odczyt, a: -13, poziomo: false }
+  - title: Kiedy cieplej?
+    text: 'Po południu było $-4\,^\circ\text{C}$. Ta kreska leży wyżej, więc jest cieplej: $-4 > -13$.'
+    state: { tryb: porownaj, a: -13, b: -4, poziomo: false }
+  - title: Po jednej stronie zera
+    text: 'Kładziemy termometr: wyżej staje się „w prawo”. Od $-13$ do $-4$ jest $13 - 4 = 9$ kratek – temperatura wzrosła o $9\,^\circ\text{C}$.'
+    focus: odleglosc
+    state: { tryb: odleglosc, a: -13, b: -4, poziomo: true }
+  - title: 'Pułapka: przez zero'
+    text: 'Od $-6$ do $9$ droga prowadzi przez zero: $6 + 9 = 15$, a nie $9 - 6 = 3$.'
+    focus: odleglosc
+    state: { tryb: odleglosc, a: -6, b: 9, poziomo: true }
+parts:
+  - id: zero
+    name: Zero
+    text: 'Granica między liczbami dodatnimi i ujemnymi. Samo nie jest ani dodatnie, ani ujemne.'
+  - id: ujemne
+    name: Liczby ujemne
+    text: 'Poniżej zera na termometrze, na lewo od zera na osi. Im dalej od zera, tym mniejsza liczba.'
+  - id: dodatnie
+    name: Liczby dodatnie
+    text: 'Powyżej zera na termometrze, na prawo od zera na osi.'
+  - id: odleglosc
+    name: Odległość
+    text: 'Liczba kratek między dwiema liczbami. Przez zero – dodajemy odległości od zera, po jednej stronie – odejmujemy.'
+```
+
 ## Słowniczek pojęć
 
 Klikaj fiszki, aby sprawdzić, czy potrafisz wyjaśnić każde pojęcie własnymi słowami.

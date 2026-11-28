@@ -34,6 +34,60 @@ steps:
 done: Gotowe do rozgrzewki!
 ```
 
+Najważniejsza myśl całego rozdziału w jednym obrazie: ułamki dodajemy i porównujemy dopiero wtedy, gdy ich kawałki mają tę samą wielkość.
+
+```scene
+model: matematyka/wspolny-mianownik
+title: 'Przypomnij sobie w obrazie: wspólny mianownik'
+caption: Przejdź przewodnik, a potem ustaw własne ułamki. Dołożone cięcia dzielą oba prostokąty na równe kratki.
+height: 460
+params: { tryb: porownaj }
+controls:
+  - { id: l1, label: Pierwszy – licznik, type: slider, min: 0, max: 12, value: 1 }
+  - { id: m1, label: Pierwszy – mianownik, type: slider, min: 1, max: 12, value: 2 }
+  - { id: l2, label: Drugi – licznik, type: slider, min: 0, max: 12, value: 1 }
+  - { id: m2, label: Drugi – mianownik, type: slider, min: 1, max: 12, value: 3 }
+  - id: ciecia
+    label: Cięcia
+    type: choice
+    value: 0
+    options: [{ value: 0, label: własne }, { value: 1, label: najmniej kratek }, { value: 2, label: wszystkie }]
+  - id: dzialanie
+    label: Działanie
+    type: choice
+    value: dodaj
+    options: [{ value: dodaj, label: dodaj }, { value: odejmij, label: odejmij }, { value: porownaj, label: porównaj }]
+steps:
+  - title: Różne kawałki
+    text: 'Połówka i trzecia część mają różną wielkość. Tak jak są, nie da się ich policzyć razem.'
+    state: { l1: 1, m1: 2, l2: 1, m2: 3, ciecia: 0, dzialanie: dodaj }
+  - title: Równe kratki
+    text: 'Po dołożeniu cięć oba prostokąty mają $\text{NWW}(2, 3) = 6$ kratek: $\frac{1}{2} + \frac{1}{3} = \frac{3}{6} + \frac{2}{6} = \frac{5}{6}$.'
+    state: { l1: 1, m1: 2, l2: 1, m2: 3, ciecia: 1, dzialanie: dodaj }
+  - title: Więcej niż całość
+    text: '$\frac{5}{6} + \frac{3}{4}$: wspólna kratka to dwunasta. $\frac{10}{12} + \frac{9}{12} = \frac{19}{12} = 1\frac{7}{12}$.'
+    state: { l1: 5, m1: 6, l2: 3, m2: 4, ciecia: 1, dzialanie: dodaj }
+  - title: Porównywanie
+    text: 'Która część jest większa: $\frac{5}{6}$ czy $\frac{7}{9}$? Na $18$ kratkach widać od razu: $\frac{15}{18} > \frac{14}{18}$.'
+    state: { l1: 5, m1: 6, l2: 7, m2: 9, ciecia: 1, dzialanie: porownaj }
+  - title: 'Pułapka Antka'
+    text: '$\frac{2}{3} + \frac{1}{4}$ to nie $\frac{3}{7}$ – mianowników się nie dodaje. Na wspólnych kratkach: $\frac{8}{12} + \frac{3}{12} = \frac{11}{12}$.'
+    state: { l1: 2, m1: 3, l2: 1, m2: 4, ciecia: 1, dzialanie: dodaj }
+parts:
+  - id: pierwszy
+    name: Pierwszy ułamek
+    text: 'Paski **pionowe**: mianownik mówi, na ile pasków pocięto całość, licznik – ile zamalowano.'
+  - id: drugi
+    name: Drugi ułamek
+    text: 'Pasy **poziome**. Po dołożeniu cięć oba prostokąty mają tyle samo równych kratek.'
+  - id: kratka
+    name: Wspólna kratka
+    text: 'Ta sama wielkość w obu prostokątach. Liczba kratek w całości to **wspólny mianownik**.'
+  - id: wynik
+    name: Wynik
+    text: 'Dodajemy, odejmujemy albo porównujemy tylko **liczby kratek** (liczniki). Mianownik – wielkość kratki – się nie zmienia.'
+```
+
 ## Słowniczek i zasady na fiszkach
 
 Przetestuj pamięć – przeczytaj przód karty, pomyśl o odpowiedzi (albo powiedz ją na głos), a dopiero potem kliknij, aby odwrócić fiszkę!

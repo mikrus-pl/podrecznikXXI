@@ -45,6 +45,91 @@ steps:
 done: Możemy rozgrzać się przed sprawdzianem!
 ```
 
+Na rozgrzewkę dwa obrazy ze sprawdzianu rocznego: autobusy z zadania 1 (NWW) i trójkąt z zadania otwartego 2 (odległości w układzie współrzędnych).
+
+```scene
+model: matematyka/nwd-nww
+title: 'Przypomnij sobie w obrazie: kiedy autobusy znów odjadą razem?'
+caption: Przejdź przewodnik, a potem przesuwaj suwak czasu albo kliknij „jedź do wspólnego”. Podświetlone pasy to wspólne odjazdy.
+height: 440
+params: { tryb: nww, a: 15, b: 20, t: 0, godzina: 8 }
+controls:
+  - { id: t, label: Minuty po 8:00, type: slider, min: 0, max: 120, step: 1, value: 0 }
+  - { id: a, label: Linia A (nr 12) co, type: slider, min: 2, max: 30, step: 1, value: 15, unit: ' min' }
+  - { id: b, label: Linia B (nr 18) co, type: slider, min: 2, max: 30, step: 1, value: 20, unit: ' min' }
+steps:
+  - title: Razem o 8:00
+    text: 'Linia nr 12 (A) odjeżdża co $15$ minut, linia nr 18 (B) co $20$ minut. O $8{:}00$ ruszają razem.'
+    state: { a: 15, b: 20, t: 0 }
+  - title: 'Pułapka: 15 + 20'
+    text: 'Dodanie czasów daje $8{:}35$ – ale wtedy nie odjeżdża żaden autobus. $35$ nie jest wielokrotnością ani $15$, ani $20$.'
+    state: { a: 15, b: 20, t: 35 }
+  - title: Prawie razem
+    text: 'O $8{:}40$ linia B odjeżdża drugi raz, ale $40$ nie dzieli się przez $15$ – linia A była tu o $8{:}30$ i będzie o $8{:}45$.'
+    state: { a: 15, b: 20, t: 40 }
+  - title: Pierwsze spotkanie
+    text: 'Po $60$ minutach odjeżdżają razem: $\text{NWW}(15, 20) = 60$, czyli o $9{:}00$.'
+    state: { a: 15, b: 20, t: 60 }
+parts:
+  - id: linia-a
+    name: Linia A (nr 12)
+    text: Odjazdy co $15$ minut – kolejne wielokrotności $15$.
+  - id: linia-b
+    name: Linia B (nr 18)
+    text: Odjazdy co $20$ minut – kolejne wielokrotności $20$.
+  - id: wspolny
+    name: Wspólny odjazd
+    text: Minuty, które są wielokrotnością obu liczb. Pierwszy taki pas po starcie to NWW.
+  - id: zegar
+    name: Teraz
+    text: Biała kreska to bieżąca chwila. Przesuwa ją suwak czasu.
+  - id: przycisk
+    name: Jedź do wspólnego
+    text: Przesuwa czas do najbliższego wspólnego odjazdu.
+```
+
+```scene
+model: matematyka/uklad-wspolrzednych
+title: 'Przypomnij sobie w obrazie: podstawa i wysokość na kracie'
+caption: 'Przejdź przewodnik, a potem przeciągaj końce odcinka. Trójkąt z zadania: A = (−2, 1), B = (6, 1), C = (2, 7), a H = (2, 1) to spodek wysokości.'
+height: 460
+params: { tryb: odleglosc, xmin: -4, xmax: 8, ymin: -2, ymax: 8 }
+controls:
+  - id: kierunek
+    label: Odcinek
+    type: choice
+    value: poziomo
+    options: [{ value: poziomo, label: poziomy }, { value: pionowo, label: pionowy }]
+steps:
+  - title: Podstawa AB
+    text: '$A = (-2, 1)$ i $B = (6, 1)$ mają to samo $y$, więc $AB$ leży poziomo. Przez oś Y: $2 + 6 = 8$.'
+    focus: odcinek
+    state: { kierunek: poziomo, ax: -2, ay: 1, bx: 6, nazwy: AB }
+  - title: Wysokość HC
+    text: 'Z $C = (2, 7)$ schodzimy pionowo na prostą $y = 1$ do punktu $H = (2, 1)$: $h = 7 - 1 = 6$. Pole: $8 \cdot 6 : 2 = 24$.'
+    focus: odcinek
+    state: { kierunek: pionowo, ax: 2, ay: 1, by: 7, nazwy: HC }
+  - title: Od A do H
+    text: 'Od $A = (-2, 1)$ do $H = (2, 1)$ są $4$ kratki: $2 + 2 = 4$.'
+    state: { kierunek: poziomo, ax: -2, ay: 1, bx: 2, nazwy: AH }
+  - title: Od H do B
+    text: 'Od $H$ do $B = (6, 1)$ też $4$ kratki. Wysokość trafia w środek podstawy, więc trójkąt $ABC$ jest równoramienny.'
+    state: { kierunek: poziomo, ax: 2, ay: 1, bx: 6, nazwy: HB }
+parts:
+  - id: os-x
+    name: Oś X
+    text: 'Oś pozioma – pierwsza współrzędna mówi, ile kratek w prawo albo w lewo.'
+  - id: os-y
+    name: Oś Y
+    text: 'Oś pionowa – druga współrzędna mówi, ile kratek w górę albo w dół.'
+  - id: odcinek
+    name: Odcinek
+    text: 'Poziomy, gdy końce mają to samo $y$; pionowy, gdy mają to samo $x$. Długość to odległość między różnymi współrzędnymi.'
+  - id: poczatek
+    name: Początek układu
+    text: 'Punkt $(0, 0)$ – tu przecinają się osie.'
+```
+
 ## Fiszki mocy – najważniejsze zasady roku
 
 ```flashcards

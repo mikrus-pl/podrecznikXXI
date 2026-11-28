@@ -31,6 +31,56 @@ steps:
 done: Mapa gotowa – czas na rozgrzewkę!
 ```
 
+Zanim sięgniesz po fiszki, zobacz jeszcze raz, jak z rozkładu na czynniki pierwsze rodzą się NWD i NWW – na liczbach $45$ i $60$ z dzisiejszego sprawdzianu.
+
+```scene
+model: matematyka/nwd-nww
+title: 'Przypomnij sobie w obrazie: NWD i NWW z klocków pierwszych'
+caption: Przejdź przewodnik, a potem ustaw własne liczby. Suwak „Etap” odsłania kolejno wspólne klocki, NWD i NWW.
+height: 440
+params: { tryb: czynniki, a: 45, b: 60, etap: 0, kawalek: 5 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: a, label: Pierwsza liczba, type: slider, min: 2, max: 60, step: 1, value: 45 }
+  - { id: b, label: Druga liczba, type: slider, min: 2, max: 60, step: 1, value: 60 }
+  - { id: kawalek, label: 'Długość kawałka (wstążki)', type: slider, min: 1, max: 30, step: 1, value: 5, unit: ' cm' }
+steps:
+  - title: Dwa rozkłady
+    text: '$45 = 3 \cdot 3 \cdot 5$, a $60 = 2 \cdot 2 \cdot 3 \cdot 5$. Te same klocki pierwsze stoją jeden nad drugim.'
+    state: { tryb: czynniki, a: 45, b: 60, etap: 0 }
+  - title: Wspólne klocki
+    text: 'W obu rozkładach są jedna trójka i jedna piątka – to wspólne kolumny.'
+    focus: pary
+    state: { tryb: czynniki, a: 45, b: 60, etap: 1 }
+  - title: NWD – tylko wspólne
+    text: '$\text{NWD}(45, 60) = 3 \cdot 5 = 15$. Dlatego kwiaciarka ułoży $15$ bukietów: po $3$ róże i $4$ tulipany.'
+    focus: nwd
+    state: { tryb: czynniki, a: 45, b: 60, etap: 2 }
+  - title: NWW – wszystkie kolumny
+    text: '$\text{NWW}(45, 60)$ to cała liczba $45$ i brakujące dwie dwójki z $60$: $45 \cdot 2 \cdot 2 = 180$. Sprawdzenie: $15 \cdot 180 = 45 \cdot 60$.'
+    focus: nww
+    state: { tryb: czynniki, a: 45, b: 60, etap: 3 }
+  - title: 'Pułapka: wspólny, ale nie największy'
+    text: 'Kawałki po $5$ cm tną wstążki $45$ cm i $60$ cm bez ścinków – ale $5$ to nie NWD. Kliknij „najdłuższe bez ścinków”: wyjdzie $15$ cm.'
+    state: { tryb: nwd, a: 45, b: 60, kawalek: 5 }
+parts:
+  - id: rozklad-a
+    name: Rozkład pierwszej liczby
+    text: Klocki pierwsze, z których zbudowana jest pierwsza liczba (np. $45 = 3 \cdot 3 \cdot 5$).
+  - id: rozklad-b
+    name: Rozkład drugiej liczby
+    text: Klocki drugiej liczby – te same czynniki stoją w tej samej kolumnie.
+  - id: pary
+    name: Wspólne kolumny
+    text: Klocek, który występuje w obu rozkładach.
+  - id: nwd
+    name: NWD
+    text: Iloczyn tylko wspólnych klocków – największy wspólny dzielnik.
+  - id: nww
+    name: NWW
+    text: Iloczyn wszystkich kolumn – najmniejsza liczba, w której mieszczą się oba rozkłady.
+```
+
 ## Słowniczek przed sprawdzianem
 
 Klikaj karty, aby sprawdzić, czy potrafisz wyjaśnić każde pojęcie własnymi słowami przed odsłonięciem odpowiedzi.

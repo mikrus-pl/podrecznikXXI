@@ -36,6 +36,67 @@ steps:
 done: Zaczynamy powtórkę!
 ```
 
+Prawie każda pułapka z tego rozdziału to źle postawiony przecinek. Przypomnij sobie, jak cyfry wędrują po rzędach – na liczbach z dzisiejszego mini-sprawdzianu.
+
+```scene
+model: matematyka/pas-rzedow
+title: 'Przypomnij sobie w obrazie: przecinek stoi, cyfry jadą'
+caption: Przejdź przewodnik, a potem wybierz rodzaj rachunku i przesuwaj cyfry. Niebieskie zera trzeba dopisać, przekreślone są zbędne.
+height: 440
+params: { tryb: przesun, liczba: 6.4, ruch: 0, para: '3.6:0.09', przesun: 0 }
+controls:
+  - id: tryb
+    label: Rachunek
+    type: choice
+    value: przesun
+    options: [{ value: przesun, label: '· 10, : 100…' }, { value: dzielenie, label: dzielenie przez ułamek }]
+  - id: ruch
+    label: 'Działanie (· 10, : 100…)'
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: start }
+      - { value: 1, label: '· 10' }
+      - { value: 2, label: '· 100' }
+      - { value: 3, label: '· 1000' }
+      - { value: -1, label: ': 10' }
+      - { value: -2, label: ': 100' }
+      - { value: -3, label: ': 1000' }
+  - { id: przesun, label: 'Dzielenie: o ile miejsc przesuwamy obie liczby', type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Liczba na pasie
+    text: 'Liczba $6{,}4$: szóstka stoi w rzędzie jedności, czwórka w rzędzie dziesiątych.'
+    state: { tryb: przesun, liczba: 6.4, ruch: 0, przesun: 0 }
+  - title: 'Dzielenie przez 100'
+    text: '$6{,}4 : 100$ – cyfry jadą o $2$ miejsca w prawo, a puste miejsca wypełniają zera: $0{,}064$.'
+    state: { tryb: przesun, liczba: 6.4, ruch: -2, przesun: 0 }
+  - title: 'Mnożenie przez 1000'
+    text: '$0{,}45 \cdot 1000$ – cyfry jadą o $3$ miejsca w lewo. Jedno zero dopisujemy: $450$.'
+    state: { tryb: przesun, liczba: 0.45, ruch: 3, przesun: 0 }
+  - title: Dzielnik z przecinkiem
+    text: '$3{,}6 : 0{,}09$ – dzielnik ma dwie cyfry po przecinku. Przesuwamy **obie** liczby razem, a iloraz się nie zmienia.'
+    state: { tryb: dzielenie, para: '3.6:0.09', przesun: 0, ruch: 0 }
+  - title: 'Pułapka: o dwa miejsca, nie o jedno'
+    text: 'Po jednym przesunięciu wciąż jest $36 : 0{,}9$. Dopiero po dwóch: $360 : 9 = 40$ (a nie $4$).'
+    state: { tryb: dzielenie, para: '3.6:0.09', przesun: 2, ruch: 0 }
+parts:
+  - id: kolumny
+    name: Kolumny rzędów
+    text: 'Każda kolumna na lewo jest $10$ razy większa od sąsiadki po prawej.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Stoi w miejscu – to cyfry przesuwają się w lewo (mnożenie) albo w prawo (dzielenie).'
+  - id: pas
+    name: Pas z cyframi
+    text: 'Przesuwa się o tyle miejsc, ile zer ma $10$, $100$ albo $1000$.'
+  - id: zera
+    name: Dopisane zera
+    text: 'Wypełniają puste miejsca między cyframi a przecinkiem.'
+  - id: zapis
+    name: Zapis rachunku
+    text: 'Ten sam ruch zapisany liczbami.'
+```
+
 ## Fiszki – zasady i najczęstsze pułapki
 
 Kliknij kartę, żeby sprawdzić swoją odpowiedź i odświeżyć najważniejsze triki przed sprawdzianem.
