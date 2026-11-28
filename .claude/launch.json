@@ -12,6 +12,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev:web"],
       "port": 5273
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["NODE_ENV=production", "PORT=4180", "node", "apps/api/dist/server.js"],
+      "port": 4180
     }
   ]
 }

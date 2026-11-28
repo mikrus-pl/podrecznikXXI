@@ -18,7 +18,8 @@
     "test": "vitest run",
     "content:import": "tsx scripts/import-knowledge.ts",
     "content:validate": "tsx scripts/validate-content.ts",
-    "content:new-textbook": "tsx scripts/new-textbook.ts"
+    "content:new-textbook": "tsx scripts/new-textbook.ts",
+    "check:bundle": "tsx scripts/check-bundle.ts"
   },
   "engines": {
     "node": ">=22"

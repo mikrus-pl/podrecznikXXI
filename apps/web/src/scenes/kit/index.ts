@@ -7,4 +7,5 @@ export { Part, PartMaterial, damp, type PartProps, type PartMaterialProps } from
 export { SvgStage, SvgPart, type SvgStageProps, type SvgPartProps } from "./Svg";
 export { useScene, useSceneValue, partLook, PartIdContext, type SceneState, type Vec3 } from "./context";
 export * from "./shapes";
-export { useSceneClock, smooth } from "./anim";
+export { useSceneClock } from "./anim";
+export { seeded, smooth } from "./math";

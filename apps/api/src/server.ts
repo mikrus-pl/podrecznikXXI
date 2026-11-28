@@ -1,5 +1,6 @@
-import { existsSync, watch } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, watch } from "node:fs";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import fastifyStatic from "@fastify/static";
 import { buildApp } from "./app.js";
@@ -15,11 +16,28 @@ const isDev = process.env.NODE_ENV !== "production";
 
 let store = new ContentStore(CONTENT_DIR).load();
 
-const app = await buildApp(() => store, { logger: { level: process.env.LOG_LEVEL ?? "info" }, dev: isDev });
+// Wersja kodu do ETagów API: w produkcji skrót zbudowanego serwera (ten sam na każdej instancji),
+// w trybie deweloperskim losowa (zob. cache.ts).
+const codeId = isDev
+  ? undefined
+  : createHash("sha1").update(readFileSync(fileURLToPath(import.meta.url))).digest("hex").slice(0, 8);
+
+const app = await buildApp(() => store, { logger: { level: process.env.LOG_LEVEL ?? "info" }, dev: isDev, codeId });
 
 // W produkcji ten sam serwer podaje zbudowany frontend (SPA).
 if (existsSync(WEB_DIST)) {
-  await app.register(fastifyStatic, { root: WEB_DIST, wildcard: false });
+  await app.register(fastifyStatic, {
+    root: WEB_DIST,
+    wildcard: false,
+    // build zapisuje obok plików gotowe wersje .br i .gz (vite.config.ts) – serwer wybiera je wg Accept-Encoding
+    preCompressed: true,
+    setHeaders(reply, path) {
+      // Pliki z assets/ mają hash w nazwie i nigdy się nie zmieniają – przeglądarka może je trzymać rok.
+      // Resztę (index.html, favicon) zawsze sprawdza, żeby po wdrożeniu od razu dostać nową wersję.
+      const hashed = relative(WEB_DIST, path).startsWith(`assets${sep}`);
+      reply.header("cache-control", hashed ? "public, max-age=31536000, immutable" : "no-cache");
+    },
+  });
   app.setNotFoundHandler((req, reply) => {
     if (req.url.startsWith("/api/")) return reply.code(404).send({ error: "Nie znaleziono" });
     return reply.sendFile("index.html");

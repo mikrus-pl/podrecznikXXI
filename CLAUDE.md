@@ -24,6 +24,7 @@ npm run content:import       # knowledge/structured → content/
 npm run content:validate     # walidacja całej treści (kody wymagań, YAML widżetów)
 npm run content:new-textbook -- <wersja> <sp|lo> <klasa> <przedmiot> [poziom] [wariant]
 npm run typecheck && npm test && npm run build
+npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ładują three.js
 ```
 
 ## Układ

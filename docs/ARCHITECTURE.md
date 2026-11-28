@@ -69,6 +69,25 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 
 Postęp ucznia jest na razie tylko w `localStorage` (bez kont, bez danych osobowych).
 
+## Ładowanie i pamięć podręczna
+
+- **Treść lekcji na żądanie.** Serwer trzyma w pamięci katalog, podstawy i spisy treści podręczników; plik `.md`
+  lekcji czyta dopiero przy `GET /api/lessons/…`. Spis treści ma tylko tytuły, kody wymagań i `hasContent`.
+- **Frontend w częściach.** Strona startowa ładuje tylko powłokę portalu. Widoki lekcji, podstawy, mapy, wersji
+  i pracowni ładują się leniwie (`router.tsx`); Markdown, KaTeX i widżety są w chunku lekcji.
+- **Sceny.** Każda scena to osobny chunk, pobierany dopiero, gdy lekcja ma widżet `scene` (`scenes/registry.ts`).
+  three.js (~200 KB po kompresji) pobierają tylko sceny 3D: część zestawu bez three.js (`kit/Svg.tsx`, `kit/math.ts`)
+  ma własny chunk `scena-svg`, a pliki `kit/` są oznaczone jako wolne od efektów ubocznych (`vite.config.ts`).
+  Pilnuje tego `npm run check:bundle` (po buildzie).
+- **Kompresja.** Build zapisuje obok plików tekstowych gotowe `.br` i `.gz`; serwer wybiera je wg `Accept-Encoding`
+  (`@fastify/static`, `preCompressed`). JSON z API kompresuje w locie `@fastify/compress`.
+- **Pamięć podręczna.**
+  - `/assets/*` (nazwy z hashem): `Cache-Control: public, max-age=31536000, immutable`.
+  - `index.html` i trasy SPA: `no-cache` – po wdrożeniu przeglądarka od razu bierze nową wersję.
+  - API: `ETag: W/"<rewizja treści>-<wersja kodu>"` i `no-cache`, więc zwykle `304 Not Modified` bez ciała
+    (`apps/api/src/cache.ts`). `/api/health` nie jest cache'owane.
+  - W przeglądarce TanStack Query trzyma odpowiedzi 30 s.
+
 ## Kierunki rozwoju
 
 - Konta uczniów/nauczycieli i synchronizacja postępu (wtedy dopiero baza danych — np. PostgreSQL).

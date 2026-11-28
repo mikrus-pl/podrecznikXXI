@@ -101,6 +101,10 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   wewnętrzne pełne i nasycone. Kształty miękkie, zaokrąglone, z dużą liczbą segmentów.
 - **Wydajność:** do ~100 tys. trójkątów, rzeczy powtarzalne przez `instancedMesh`, zero `new` w `useFrame`
   (obiekty pomocnicze twórz w `useMemo`), dekoracje (`points`, cząstki) z `raycast={() => null}`.
+- **Sceny SVG bez three.js.** Scena SVG pobiera tylko mały chunk zestawu, jeśli nie importuje (także pośrednio)
+  niczego z `three` ani `@react-three` – z `../kit` bierz `SvgStage`, `SvgPart`, `useScene`, `useSceneValue`,
+  `seeded`, `smooth`. Wspólny plik przedmiotu z pomocnikami i dla SVG, i dla 3D rozbij na dwa (czyste funkcje
+  osobno), inaczej każda scena SVG ściąga three.js (~200 KB). Sprawdza to `npm run build && npm run check:bundle`.
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Poprawność merytoryczna:** proporcje i kolory mogą być umowne, ale budowa i kolejność etapów – zgodne z wiedzą.
   Umowność warto nazwać w lekcji („model nie zachowuje proporcji”).

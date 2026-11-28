@@ -185,4 +185,28 @@ describe("API", () => {
     const b3 = (await app.inject("/api/search?q=drabina")).json<SearchResponse>();
     expect(b3.hits[0]?.kind).toBe("lesson");
   });
+
+  it("ETag i 304 dla niezmienionej treści", async () => {
+    const app = await appP;
+    const first = await app.inject("/api/catalog");
+    const tag = first.headers.etag as string;
+    expect(tag).toMatch(new RegExp(`^W/"${store.revision}-`));
+    expect(first.headers["cache-control"]).toBe("no-cache");
+    const again = await app.inject({ url: "/api/catalog", headers: { "if-none-match": tag } });
+    expect(again.statusCode).toBe(304);
+    expect(again.body).toBe("");
+    // inna wersja (stary ETag) → pełna odpowiedź
+    expect((await app.inject({ url: "/api/catalog", headers: { "if-none-match": 'W/"stary"' } })).statusCode).toBe(200);
+    // błędy i stan serwera nie są cache'owane
+    expect((await app.inject("/api/toc/pp2025/sp/5/chemia")).headers.etag).toBeUndefined();
+    expect((await app.inject("/api/health")).headers.etag).toBeUndefined();
+  });
+
+  it("kompresuje odpowiedzi JSON", async () => {
+    const app = await appP;
+    const res = await app.inject({ url: "/api/map", headers: { "accept-encoding": "br, gzip" } });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers["content-encoding"]).toBe("br");
+    expect(res.headers.vary).toMatch(/accept-encoding/i);
+  });
 });

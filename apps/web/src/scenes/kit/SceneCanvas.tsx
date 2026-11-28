@@ -82,9 +82,9 @@ function PickRoot({ children }: { children: ReactNode }) {
   );
 }
 
-const tmpA = new Vector3();
-const tmpB = new Vector3();
-const tmpC = new Vector3();
+const tmpA = /* @__PURE__ */ new Vector3();
+const tmpB = /* @__PURE__ */ new Vector3();
+const tmpC = /* @__PURE__ */ new Vector3();
 
 /** Co klatkę przesuwa przyciski-znaczniki (DOM, nakładka widżetu) nad kotwice elementów modelu. */
 function MarkerProjector() {

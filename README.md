@@ -23,8 +23,12 @@ Produkcyjnie (jeden serwer podaje API i zbudowany frontend):
 
 ```bash
 npm run build
-NODE_ENV=production PORT=8080 npm start
+NODE_ENV=production HOST=0.0.0.0 PORT=8080 npm start
 ```
+
+`HOST=0.0.0.0` jest potrzebne w kontenerze i na serwerze (domyślnie serwer słucha tylko na 127.0.0.1). Bazy danych
+ani sekretów nie ma; na serwer trafiają `apps/*/dist`, `content/` i zależności produkcyjne. Kompresja i pamięć
+podręczna: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#ładowanie-i-pamięć-podręczna).
 
 ## Struktura
 

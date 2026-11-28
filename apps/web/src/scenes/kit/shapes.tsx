@@ -3,17 +3,7 @@ import { useThree } from "@react-three/fiber";
 import { BufferGeometry, Mesh, Quaternion, SphereGeometry, Vector3 } from "three";
 import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.js";
 import type { Vec3 } from "./context";
-
-/** Powtarzalny generator liczb losowych (ten sam układ przy każdym wczytaniu). */
-export function seeded(seed = 1) {
-  let s = seed >>> 0 || 1;
-  return () => {
-    s ^= s << 13;
-    s ^= s >>> 17;
-    s ^= s << 5;
-    return ((s >>> 0) % 1_000_000) / 1_000_000;
-  };
-}
+import { seeded } from "./math";
 
 /**
  * Kula „ulepiona” funkcją deformującą – do brył organicznych (komórki, organelle, narządy).
@@ -58,7 +48,7 @@ export function sampleSurface(geometry: BufferGeometry, count: number, seed = 7)
   return out;
 }
 
-const UP = new Vector3(0, 1, 0);
+const UP = /* @__PURE__ */ new Vector3(0, 1, 0);
 
 /** Kwaternion obracający oś Y na zadany kierunek (do ustawiania walców i stożków wzdłuż wektora). */
 export function alignY(dir: Vector3, out = new Quaternion()) {
