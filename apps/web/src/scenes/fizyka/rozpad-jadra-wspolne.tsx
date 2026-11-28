@@ -440,13 +440,25 @@ export function useNaEkranie<T extends Element>(ref: RefObject<T | null>): boole
   return on;
 }
 
+/** Odtwarzacz jednorazowej animacji z pauzą – zob. `usePlayer`. */
+export interface Player {
+  /** bieżący czas w sekundach (0…seconds) */
+  t: number;
+  /** animacja właśnie biegnie (przycisk powinien proponować „pauza”) */
+  running: boolean;
+  /** zatrzymana w połowie (przycisk – „dalej”) */
+  paused: boolean;
+  /** w trakcie – pauza, po pauzie – wznowienie od tego samego miejsca */
+  toggle: () => void;
+}
+
 /**
  * Jednorazowa animacja: po każdej zmianie `key` czas biegnie od 0 do `seconds` i staje (scena w spoczynku stoi).
- * `enabled = false` (ograniczenie ruchu) – od razu stan końcowy. `visible = false` – czekamy z ruchem na ekran.
- * Zwraca bieżący czas w sekundach (0…seconds).
+ * W trakcie można ją zatrzymać i wznowić (`toggle`). `enabled = false` (ograniczenie ruchu) – od razu stan końcowy.
+ * `visible = false` – czekamy z ruchem na ekran.
  */
-export function useRun(key: string, seconds: number, enabled: boolean, visible = true): number {
-  const [st, setSt] = useState<{ key: string; t: number }>({ key: "", t: 0 });
+export function usePlayer(key: string, seconds: number, enabled: boolean, visible = true): Player {
+  const [st, setSt] = useState<{ key: string; t: number; phase: "idle" | "run" | "pause" | "done"; id: number }>({ key: "", t: 0, phase: "idle", id: 0 });
   const raf = useRef(0);
   const ruszyla = useRef<string | null>(null);
   useEffect(
@@ -456,32 +468,52 @@ export function useRun(key: string, seconds: number, enabled: boolean, visible =
     },
     [],
   );
+  // nowy klucz – nowy przebieg od zera (raz, gdy scena jest na ekranie)
   useEffect(() => {
     if (!enabled) {
       cancelAnimationFrame(raf.current);
       ruszyla.current = key;
-      setSt({ key, t: seconds });
+      setSt((s) => ({ key, t: seconds, phase: "done", id: s.id + 1 }));
       return;
     }
     if (ruszyla.current === key) return;
     cancelAnimationFrame(raf.current);
     if (!visible) return;
     ruszyla.current = key;
+    setSt((s) => ({ key, t: 0, phase: "run", id: s.id + 1 }));
+  }, [key, seconds, enabled, visible]);
+  // bieg czasu – od miejsca startu albo pauzy
+  useEffect(() => {
+    if (!enabled || st.phase !== "run") return;
+    const from = st.t;
+    const k = st.key;
     const t0 = performance.now();
     const tick = (now: number) => {
-      const s = Math.max(0, now - t0) / 1000;
+      const s = from + Math.max(0, now - t0) / 1000;
       if (s >= seconds) {
-        setSt({ key, t: seconds });
+        setSt((p) => (p.key === k ? { ...p, t: seconds, phase: "done" } : p));
         return;
       }
-      setSt({ key, t: s });
+      setSt((p) => (p.key === k ? { ...p, t: s } : p));
       raf.current = requestAnimationFrame(tick);
     };
-    setSt({ key, t: 0 });
     raf.current = requestAnimationFrame(tick);
-  }, [key, seconds, enabled, visible]);
-  if (!enabled) return seconds;
-  return st.key === key ? st.t : 0;
+    return () => cancelAnimationFrame(raf.current);
+  }, [st.id, st.phase, enabled, seconds]); // eslint-disable-line react-hooks/exhaustive-deps
+  const toggle = () =>
+    setSt((p) => (p.phase === "run" ? { ...p, phase: "pause" } : p.phase === "pause" ? { ...p, phase: "run", id: p.id + 1 } : p));
+  const mine = st.key === key;
+  return {
+    t: !enabled ? seconds : mine ? Math.min(st.t, seconds) : 0,
+    running: enabled && mine && st.phase === "run",
+    paused: enabled && mine && st.phase === "pause",
+    toggle,
+  };
+}
+
+/** Jednorazowa animacja bez przycisku pauzy (zmiana suwaka, wejście w krok) – zwraca sam czas. */
+export function useRun(key: string, seconds: number, enabled: boolean, visible = true): number {
+  return usePlayer(key, seconds, enabled, visible).t;
 }
 
 /** Czas (sekundy) płynący tylko wtedy, gdy `active` – do przepływów włączanych przełącznikiem „odtwarzaj”. */

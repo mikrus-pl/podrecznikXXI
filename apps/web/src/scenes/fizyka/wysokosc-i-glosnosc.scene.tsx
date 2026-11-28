@@ -478,6 +478,9 @@ function Butelki() {
   const clock = useRef(0);
   const plays = useRef<(number | null)[]>([null, null, null]);
   const [kick, setKick] = useState(0);
+  // granie A, B, C po kolei – w trakcie przycisk zmienia się w „stop”
+  const [seqOn, setSeqOn] = useState(false);
+  const seqRef = useRef(false);
   const glassEl = useRef<(SVGGElement | null)[]>([]);
   const toolEl = useRef<(SVGGElement | null)[]>([]);
   const markEl = useRef<(SVGGElement | null)[]>([]);
@@ -532,7 +535,27 @@ function Butelki() {
   const tick = (dt: number) => {
     clock.current += dt;
     draw();
-    return plays.current.some((t0) => t0 !== null && clock.current - t0 < TRWA + 0.1);
+    const dalej = plays.current.some((t0) => t0 !== null && clock.current - t0 < TRWA + 0.1);
+    if (!dalej && seqRef.current) {
+      seqRef.current = false;
+      setSeqOn(false);
+    }
+    return dalej;
+  };
+  const zagrajPoKolei = () => {
+    zagraj([0, 1, 2], true);
+    if (!still) {
+      seqRef.current = true;
+      setSeqOn(true);
+    }
+  };
+  const zatrzymaj = () => {
+    plays.current = [null, null, null];
+    ton.zgasNuty();
+    seqRef.current = false;
+    setSeqOn(false);
+    setKick((n) => n + 1);
+    draw();
   };
   useTakt(svgRef, !still, `${kick}|${sposob}`, tick);
   useLayoutEffect(draw);
@@ -597,7 +620,7 @@ function Butelki() {
         ))}
       </defs>
 
-      {btn("seq", 10, 8, seqW, "▶ A, B, C", "Zagraj butelki A, B, C po kolei", () => zagraj([0, 1, 2], true))}
+      {seqOn ? btn("seq", 10, 8, seqW, "■ stop", "Zatrzymaj granie", zatrzymaj) : btn("seq", 10, 8, seqW, "▶ A, B, C", "Zagraj butelki A, B, C po kolei", zagrajPoKolei)}
       {coDrga && (
         <text x={W / 2} y={yLab} textAnchor="middle" fontSize={fsS} fontWeight={700} fill={kolor} fontFamily={FONT}>
           {dm ? "drga słup powietrza" : "drga szkło z wodą"}

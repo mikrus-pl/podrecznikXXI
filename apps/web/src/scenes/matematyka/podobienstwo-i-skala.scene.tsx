@@ -107,7 +107,10 @@ function Kafelki({ W, H, narrow }: { W: number; H: number; narrow: boolean }) {
             : `bok: 1 m → ${k} m (×${k}) · obwód: ${nb} m → ${nb * k} m (×${k})`}
         </text>
       </SvgPart>
-      <Btn x={W - (narrow ? 112 : 150) - 10} y={10} w={narrow ? 112 : 150} label={narrow ? "Ułóż znów" : "Ułóż od nowa"} size={narrow ? 13.5 : 15} onClick={() => setReplay((r) => r + 1)} />
+      {/* przy k = 1 jest tylko oryginał – nie ma czego układać */}
+      {k > 1 && (
+        <Btn x={W - (narrow ? 112 : 150) - 10} y={10} w={narrow ? 112 : 150} label={narrow ? "Ułóż znów" : "Ułóż od nowa"} size={narrow ? 13.5 : 15} onClick={() => setReplay((r) => r + 1)} />
+      )}
 
       {/* ── oryginał ── */}
       <SvgPart id="oryginal" anchor={[xo + u / 2, yb - u * hFac - 22]}>

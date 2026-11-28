@@ -57,6 +57,7 @@ import {
   useCzas,
   useNaEkranie,
   useOzywienie,
+  usePlayer,
   useRun,
   useStanKroku,
   type Czlon,
@@ -129,7 +130,8 @@ function Rozszczepienie({ W, narrow, naEkranie }: { W: number; narrow: boolean; 
   const d = RU / promienJadra(236, 1);
   const r = R_KULKI * d;
   const P = useMemo(() => podzial(d, wariant), [d, wariant]);
-  const t = useRun(`${wariant}|${lok.po}|${lok.nr}|${scene.step}`, T_ROZ, scene.motion > 0 && lok.po, naEkranie);
+  const gracz = usePlayer(`${wariant}|${lok.po}|${lok.nr}|${scene.step}`, T_ROZ, scene.motion > 0 && lok.po, naEkranie);
+  const t = gracz.t;
   const tt = lok.po ? t : 0;
 
   const RC = promienJadra(Wr.ciezki.A, d);
@@ -262,7 +264,7 @@ function Rozszczepienie({ W, narrow, naEkranie }: { W: number; narrow: boolean; 
           ))}
       </SvgPart>
 
-      <Guzik x={cx - bw / 2} y={by} w={bw} h={bh} label={lok.po ? "↺ jeszcze raz" : "▶ wyślij neutron"} opis={lok.po ? "jeszcze raz" : "wyślij neutron"} onClick={() => setLok(lok.po ? { po: true, nr: lok.nr + 1 } : { po: true, nr: lok.nr })} fs={narrow ? 17 : 16} />
+      <Guzik x={cx - bw / 2} y={by} w={bw} h={bh} label={gracz.running ? "pauza" : gracz.paused ? "▶ dalej" : lok.po ? "↺ jeszcze raz" : "▶ wyślij neutron"} opis={gracz.running ? "pauza" : gracz.paused ? "dalej" : lok.po ? "jeszcze raz" : "wyślij neutron"} onClick={() => (gracz.running || gracz.paused ? gracz.toggle() : setLok(lok.po ? { po: true, nr: lok.nr + 1 } : { po: true, nr: lok.nr }))} fs={narrow ? 17 : 16} />
     </>
   );
 }

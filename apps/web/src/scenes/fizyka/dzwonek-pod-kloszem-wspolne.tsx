@@ -96,6 +96,8 @@ export interface Ton {
   ustaw(f: number, glosnosc: number): void;
   /** krótka nuta: „stuk” szybko gaśnie (uderzone szkło), „dmuch” trwa ok. sekundy (słup powietrza) */
   nuta(f: number, rodzaj: "stuk" | "dmuch", za?: number): void;
+  /** przerwij wszystkie zagrane i zaplanowane nuty (przycisk „stop”) */
+  zgasNuty(): void;
 }
 
 type AC = typeof AudioContext;
@@ -108,6 +110,8 @@ const klasaAudio = (): AC | undefined =>
  */
 export function useTon(barwa: "czysty" | "dzwonek" = "czysty"): Ton {
   const st = useRef<{ ctx: AudioContext; master: GainNode; osc: OscillatorNode[]; mult: number[] } | null>(null);
+  // nuty, które jeszcze grają albo czekają na swoją chwilę – żeby „stop” mógł je przerwać
+  const nuty = useRef<{ env: GainNode; osc: OscillatorNode[]; koniec: number }[]>([]);
   const dostepny = useMemo(() => !!klasaAudio(), []);
 
   useEffect(() => {
@@ -186,6 +190,21 @@ export function useTon(barwa: "czysty" | "dzwonek" = "czysty"): Ton {
           return false;
         }
       },
+      zgasNuty() {
+        const s = st.current;
+        if (!s) return;
+        const t = s.ctx.currentTime;
+        for (const n of nuty.current) {
+          try {
+            n.env.gain.cancelScheduledValues(t);
+            n.env.gain.setTargetAtTime(0, t, 0.02);
+            n.osc.forEach((o) => o.stop(t + 0.12));
+          } catch {
+            /* nuta mogła już się skończyć */
+          }
+        }
+        nuty.current = [];
+      },
       cisza() {
         const s = st.current;
         if (s) s.master.gain.setTargetAtTime(0, s.ctx.currentTime, 0.03);
@@ -216,6 +235,9 @@ export function useTon(barwa: "czysty" | "dzwonek" = "czysty"): Ton {
                   [3, 0.1],
                 ];
           const koniec = rodzaj === "stuk" ? 0.9 : 1.25;
+          const osc: OscillatorNode[] = [];
+          nuty.current = nuty.current.filter((n) => n.koniec > s.ctx.currentTime);
+          nuty.current.push({ env, osc, koniec: t0 + koniec + 0.1 });
           for (const [m, g] of czesci) {
             const o = s.ctx.createOscillator();
             o.type = "sine";
@@ -225,6 +247,7 @@ export function useTon(barwa: "czysty" | "dzwonek" = "czysty"): Ton {
             o.connect(gain).connect(env);
             o.start(t0);
             o.stop(t0 + koniec + 0.1);
+            osc.push(o);
           }
           env.gain.setValueAtTime(0, t0);
           if (rodzaj === "stuk") {

@@ -28,7 +28,7 @@
 import { type ReactNode } from "react";
 import { SvgPart, SvgStage, smooth, useScene, useSceneValue } from "../kit";
 import { F, FONT, clamp, fmt, lerp, sup, useElementSize, viewWidth } from "./svg-wspolne";
-import { Guzik, J, Kulka, R_KULKI, STYL_GUZIKA, Strzalka, faza, miejsca, typyNukleonow, useNaEkranie, useRun, useStanKroku } from "./rozpad-jadra-wspolne";
+import { Guzik, J, Kulka, R_KULKI, STYL_GUZIKA, Strzalka, faza, miejsca, typyNukleonow, useNaEkranie, usePlayer, useRun, useStanKroku } from "./rozpad-jadra-wspolne";
 
 const H = 440;
 const T_PROG = 100; // mln °C – umowny próg modelu
@@ -56,7 +56,8 @@ function Zderzenie({ W, narrow, naEkranie }: { W: number; narrow: boolean; naEkr
   const scene = useScene();
   const T = clamp(Number(useSceneValue("temperatura", 15)) || 1, 1, 150);
   const [nr, setNr] = useStanKroku(`${scene.step}`, () => 0);
-  const t = useRun(`${scene.step}|${nr}`, T_Z, scene.motion > 0, naEkranie);
+  const gracz = usePlayer(`${scene.step}|${nr}`, T_Z, scene.motion > 0, naEkranie);
+  const t = gracz.t;
   const fs = narrow ? 17 : 15;
 
   const synteza = T >= T_PROG;
@@ -237,7 +238,7 @@ function Zderzenie({ W, narrow, naEkranie }: { W: number; narrow: boolean; naEkr
           {linia2}
         </text>
       </g>
-      <Guzik x={W - bw - (narrow ? 10 : 20)} y={H - bh - (narrow ? 8 : 10)} w={bw} h={bh} label="▶ zderz" opis="zderz jądra" onClick={() => setNr(nr + 1)} fs={narrow ? 17 : 16} />
+      <Guzik x={W - bw - (narrow ? 10 : 20)} y={H - bh - (narrow ? 8 : 10)} w={bw} h={bh} label={gracz.running ? "pauza" : gracz.paused ? "▶ dalej" : "▶ zderz"} opis={gracz.running ? "pauza" : gracz.paused ? "dalej" : "zderz jądra"} onClick={() => (gracz.running || gracz.paused ? gracz.toggle() : setNr(nr + 1))} fs={narrow ? 17 : 16} />
     </>
   );
 }
