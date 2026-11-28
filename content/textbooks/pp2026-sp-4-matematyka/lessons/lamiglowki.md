@@ -53,6 +53,64 @@ Nieważne, czy w woreczku było $5$ kulek, $17$ kulek, czy milion – w ostatnim
 
 W **kwadracie magicznym** $3 \times 3$ wpisujemy liczby od $1$ do $9$ (każdą dokładnie raz) tak, aby **suma w każdym wierszu, w każdej kolumnie i na obu przekątnych była identyczna** – dla liczb $1$–$9$ ta magiczna suma to zawsze **$15$**!
 
+```scene
+model: matematyka/kwadrat-magiczny
+title: Kwadrat magiczny 3 × 3
+caption: Przy każdym wierszu, kolumnie i przekątnej stoi jej suma – zielona, gdy to 15. Kliknij dwa pola, żeby zamienić liczby miejscami, albo pole i liczbę pod kwadratem, żeby ją wpisać.
+height: 440
+params: { uklad: wzor, pokaz: '' }
+controls:
+  - id: uklad
+    label: Kwadrat
+    type: choice
+    options: [{ value: wzor, label: gotowy }, { value: pomieszany, label: zepsuty }, { value: zadanie, label: 'łamigłówka 1' }]
+  - id: pokaz
+    label: Podpowiedź
+    type: choice
+    options: [{ value: '', label: brak }, { value: '45', label: 'dlaczego 15' }, { value: srodek, label: środek }, { value: pary, label: pary }]
+steps:
+  - title: Osiem sum
+    text: 'Kwadrat ma **3 wiersze**, **3 kolumny** i **2 przekątne** – razem 8 linii. Przy każdej stoi jej suma. Tu wszystkie są równe **15**.'
+    state: { uklad: wzor, pokaz: '' }
+  - title: Dlaczego akurat 15?
+    text: 'Liczby od 1 do 9 dają razem $1 + 2 + \ldots + 9 = 45$. Trzy wiersze zawierają wszystkie liczby, a mają mieć równe sumy – więc każdy wiersz to $45 : 3 = 15$.'
+    state: { uklad: wzor, pokaz: '45' }
+  - title: Środek pracuje najwięcej
+    text: 'Pole w środku należy aż do **czterech** linii: środkowego wiersza, środkowej kolumny i obu przekątnych. Stoi tam **5** – liczba dokładnie w połowie między 1 a 9.'
+    state: { uklad: wzor, pokaz: srodek }
+  - title: Pary naprzeciw siebie
+    text: 'Liczby leżące naprzeciw siebie przez środek tworzą pary: $8 + 2$, $1 + 9$, $6 + 4$, $3 + 7$ – każda daje **10**. Każda linia przez środek to więc $10 + 5 = 15$.'
+    state: { uklad: wzor, pokaz: pary }
+  - title: Zepsuty kwadrat
+    text: 'Ktoś zamienił miejscami dwie liczby. Dwa wiersze mają złe sumy (23 i 7). Znajdź te dwie liczby i **zamień je z powrotem** – kliknij jedną, potem drugą.'
+    state: { uklad: pomieszany, pokaz: '' }
+  - title: Twoja kolej – łamigłówka 1
+    text: 'To kwadrat z łamigłówki poniżej. Kliknij pole **A**, **B** albo **C** i wybierz liczbę. Sumy z „?” zamienią się w liczby – szukaj, aż wszystkie będą zielone.'
+    state: { uklad: zadanie, pokaz: '' }
+parts:
+  - id: kwadrat
+    name: Pola kwadratu
+    text: 'Dziewięć pól, w każdym jedna z liczb od 1 do 9 – każda dokładnie raz. Kliknij dwa pola, żeby zamienić je miejscami.'
+  - id: srodek
+    name: Środek
+    text: 'Leży na czterech liniach naraz. W kwadracie z liczb 1–9 zawsze stoi tu **5**.'
+  - id: sumy-wierszy
+    name: Sumy wierszy
+    text: 'Suma każdego wiersza. Zielona = 15, w innym kolorze = coś jest nie tak.'
+  - id: sumy-kolumn
+    name: Sumy kolumn
+    text: 'Suma każdej kolumny – też ma być 15.'
+  - id: przekatne
+    name: Sumy przekątnych
+    text: 'Strzałka ↘ to przekątna od lewego górnego rogu, ↙ – od prawego górnego rogu.'
+  - id: cyfry
+    name: Liczby do wpisania
+    text: 'Zaznacz pole, potem kliknij liczbę – trafi do pola. Liczba wpisana dwa razy świeci na różowo.'
+  - id: stan
+    name: Kontrola
+    text: 'Ile linii z ośmiu ma już sumę 15.'
+```
+
 Sprawdź gotowy przykład:
 
 | 8 | 1 | 6 |
@@ -81,6 +139,62 @@ Do tej gry nie potrzebujesz planszy, kostki ani nawet kartki – wystarczą dwie
 - Zaczynacie od zera.
 - Na zmianę dodajecie **$1$ albo $2$** i mówicie głośno nową liczbę. (Na przykład pierwsza osoba mówi „$2$”, druga może powiedzieć „$3$” albo „$4$”.)
 - **Wygrywa ten, kto powie dokładnie $21$!**
+
+```scene
+model: matematyka/gra-21
+title: Kto powie 21, ten wygrywa
+caption: Pionek stoi na ostatnio powiedzianej liczbie. Dodaj 1 albo 2 przyciskiem – przeciwnik odpowie sam. Wyłącz przeciwnika, żeby zagrać we dwoje.
+height: 440
+params: { przeciwnik: true, zaczyna: przeciwnik, przystanki: false, odkonca: 0, ruchy: '' }
+controls:
+  - { id: przeciwnik, label: Gra z przeciwnikiem, type: toggle, value: true }
+  - id: zaczyna
+    label: Zaczyna
+    type: choice
+    options: [{ value: przeciwnik, label: przeciwnik }, { value: ty, label: Ty }]
+  - { id: przystanki, label: Pokaż magiczne przystanki, type: toggle, value: false }
+steps:
+  - title: Tor do 21
+    text: 'Zaczynamy od **0**. Na zmianę dodajecie **1 albo 2**. Spróbuj kilku ruchów – przeciwnik odpowie sam.'
+    state: { odkonca: 0, przystanki: false, zaczyna: przeciwnik, ruchy: '' }
+  - title: Myślimy od końca
+    text: 'Cel to powiedzieć **21**. Zamiast zaczynać od zera, zacznijmy od mety i cofajmy się.'
+    state: { odkonca: 1, przystanki: false, ruchy: '' }
+  - title: Przystanek 18
+    text: 'Jeśli powiesz **18**, przeciwnik powie 19 albo 20 (przerywane strzałki). Ty wtedy dodasz 2 albo 1 i powiesz **21** (ciągłe strzałki).'
+    state: { odkonca: 2, przystanki: false, ruchy: '' }
+  - title: Przystanek 15
+    text: 'Żeby na pewno powiedzieć 18, wcześniej musisz powiedzieć **15** – z tego samego powodu. Każdy przystanek leży o **3** niżej.'
+    state: { odkonca: 3, przystanki: false, ruchy: '' }
+  - title: Aż do 3
+    text: 'Cofając się dalej, dostajemy **3, 6, 9, 12, 15, 18, 21** – wielokrotności trójki. To magiczne przystanki.'
+    state: { odkonca: 7, przystanki: false, ruchy: '' }
+  - title: Przeciwnik powiedział 13
+    text: 'Przeciwnik właśnie powiedział **13**. Na który przystanek możesz wskoczyć? Kliknij właściwy przycisk.'
+    state: { odkonca: 0, przystanki: true, zaczyna: przeciwnik, ruchy: '1,2,1,2,2,1,1,2,1' }
+  - title: Plan mistrza
+    text: 'Oddaj pierwszy ruch przeciwnikowi. Gdy doda 1 – dodaj 2, gdy doda 2 – dodaj 1. Zagraj całą partię i wygraj!'
+    state: { odkonca: 0, przystanki: true, zaczyna: przeciwnik, ruchy: '' }
+  - title: A gdy zaczynasz Ty?
+    text: 'Przeciwnik też zna plan. Gdy zaczynasz z zera, to on trafia na 3, 6, 9… Spróbuj – i zobacz, kto mówi 21.'
+    state: { odkonca: 0, przystanki: true, zaczyna: ty, ruchy: '' }
+parts:
+  - id: tor
+    name: Tor liczb
+    text: 'Liczby od 0 do 21. Niebieskie liczby mówisz Ty, fioletowe – przeciwnik. Bez przeciwnika: gracz 1 i gracz 2.'
+  - id: pionek
+    name: Pionek
+    text: 'Stoi na liczbie, którą powiedziano ostatnio.'
+  - id: przystanki
+    name: Magiczne przystanki
+    text: 'Wielokrotności trójki: 3, 6, 9, 12, 15, 18, 21. Kto na nich staje, ten wygrywa.'
+  - id: ruch
+    name: Twój ruch
+    text: 'Dodaj 1 albo 2. „Nowa gra” wraca na 0.'
+  - id: stan
+    name: Czyja kolej
+    text: 'Kto teraz mówi i jaki był ostatni ruch.'
+```
 
 ```callout
 kind: ciekawostka

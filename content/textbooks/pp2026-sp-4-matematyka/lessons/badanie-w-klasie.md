@@ -58,6 +58,70 @@ Klasa IVa zebrała **25 karteczek** z jednym symbolem oznaczającym główny spo
 Oto surowe odpowiedzi spisane prosto z karteczek (25 liter):
 > `P, R, A, P, S, P, A, P, R, P, S, A, P, R, P, S, P, A, R, P, P, S, R, A, P`
 
+```scene
+model: matematyka/plotki-i-diagram
+title: Od karteczek do diagramu
+caption: 'Kliknij „następna odpowiedź” – karteczka trafia do tabeli jako kreska, a słupek rośnie. Kliknięcie wiersza tabeli albo słupka dokłada głos bez karteczki: patrz, co pokaże kontrola sumy.'
+height: 460
+params: { n: 0, plotki: true }
+controls:
+  - { id: n, label: Przeczytane karteczki, type: slider, min: 0, max: 25, step: 1, value: 0 }
+  - { id: plotki, label: Zliczaj płotkami po 5, type: toggle, value: true }
+steps:
+  - title: 25 karteczek
+    text: 'Tak wyglądają surowe dane: 25 liter w przypadkowej kolejności. Na razie trudno powiedzieć, czego jest najwięcej.'
+    state: { n: 0, plotki: true, wskaz: '' }
+    focus: karteczki
+  - title: Pierwsze karteczki
+    text: 'Czytamy karteczki po kolei. Każda to **jedna kreska** przy swojej kategorii – i od razu słupek rośnie o jedną kratkę.'
+    state: { n: 5, plotki: true, wskaz: '' }
+  - title: Piąta kreska – płotek
+    text: 'Dziesiąta karteczka to piąte **P**. Piątą kreskę rysujemy na ukos przez cztery poprzednie – powstaje płotek, czyli pęczek po 5.'
+    state: { n: 10, plotki: true, wskaz: plotek }
+    focus: tabela
+  - title: Kreski bez płotków
+    text: 'Wszystkie karteczki przeczytane, ale kreski stoją luzem. Policz kreski przy **P** bez pomyłki – nie jest łatwo!'
+    state: { n: 25, plotki: false, wskaz: '' }
+    focus: tabela
+  - title: Z płotkami szybciej
+    text: 'Te same kreski w płotkach: przy P są dwie pełne piątki i jedna kreska – $5 + 5 + 1 = 11$. Liczymy błyskawicznie.'
+    state: { n: 25, plotki: true, wskaz: '' }
+    focus: tabela
+  - title: Kontrola sumy
+    text: 'Dodajemy liczby z tabeli: $11 + 5 + 5 + 4 = 25$. Tyle samo było karteczek – każda policzona dokładnie raz.'
+    state: { n: 25, plotki: true, wskaz: '' }
+    focus: suma
+  - title: Diagram
+    text: 'Słupki pokazują to samo co tabela: najwyższy jest **P** (11), R i A są równe (po 5), najniższy **S** (4).'
+    state: { n: 25, plotki: true, wskaz: '' }
+    focus: diagram
+  - title: Twoja kolej – pomyłka
+    text: 'Kliknij dwa razy dowolny wiersz tabeli, jakby ktoś policzył karteczkę podwójnie. Kontrola sumy od razu pokaże, że głosów jest więcej niż karteczek.'
+    state: { n: 25, plotki: true, wskaz: '' }
+parts:
+  - id: karteczki
+    name: Surowe odpowiedzi
+    text: '25 karteczek klasy IVa: P – pieszo, R – rower lub hulajnoga, A – autobus lub tramwaj, S – samochód. Przeczytane są przekreślone.'
+  - id: tabela
+    name: Tabela liczebności
+    text: 'Każda karteczka to jedna kreska przy swojej kategorii. Kliknij wiersz, żeby dołożyć głos.'
+  - id: plotek
+    name: Płotek
+    text: 'Cztery kreski i piąta na ukos – pęczek po 5. Płotki liczy się piątkami: 5, 10, 15…'
+  - id: liczba
+    name: Liczba uczniów
+    text: 'Kreski zamienione na liczbę – to ją przenosimy na diagram.'
+  - id: suma
+    name: Kontrola sumy
+    text: 'Suma głosów z tabeli ma się równać liczbie karteczek. Jeśli nie – ktoś zniknął albo został policzony dwa razy.'
+  - id: diagram
+    name: Diagram słupkowy
+    text: 'Wysokość słupka = liczba uczniów. Oś zaczyna się od zera, podziałka jest równa.'
+  - id: przyciski
+    name: Następna odpowiedź
+    text: 'Czyta jedną karteczkę. „Od nowa” wraca do surowych danych.'
+```
+
 Z samych liter trudno cokolwiek wyczytać! Zliczmy je więc w **tabeli liczebności**:
 
 | Sposób dotarcia do szkoły | Zliczanie (piątkami) | Liczba uczniów |
