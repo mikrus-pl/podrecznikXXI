@@ -24,6 +24,51 @@ Aby bez wahania odpowiedzieć na oba pytania, wystarczy raz na zawsze oddzielić
 
 Wszystko wokół nas zbudowane jest z niewyobrażalnie dużej liczby atomów i cząsteczek, które bez przerwy drgają, zderzają się i poruszają chaotycznie. To ten mikroskopowy świat tłumaczy wszystkie zjawiska cieplne.
 
+```scene
+model: fizyka/temperatura-i-energia-wewnetrzna
+title: Kubek wrzątku i jezioro
+caption: 'Kropki to cząsteczki wody, ogonek pokazuje drogę z ostatniej chwili (im dłuższy, tym szybciej). Narysowano ich tylko kilkadziesiąt, a ruch jest bardzo spowolniony. Jezioro w modelu – ok. 1 mld kg wody (1 mln m³). Energię wewnętrzną liczymy w uproszczeniu jako energię ruchu wszystkich cząsteczek.'
+height: 470
+start: steps
+params: { tryb: kubek-jezioro, tKubek: 100, tJezioro: 10, pokaz: 2, odtwarzaj: false }
+controls:
+  - { id: tKubek, label: Temperatura w kubku, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "°C" }
+  - { id: tJezioro, label: Temperatura jeziora, type: slider, min: 0, max: 100, step: 1, value: 10, unit: "°C" }
+  - { id: odtwarzaj, label: Ruch cząsteczek bez przerwy, type: toggle, value: false }
+steps:
+  - title: Dwa naczynia z wodą
+    text: 'Po lewej kubek wrzątku ($100\ ^\circ\text{C}$), po prawej jezioro jesienią ($10\ ^\circ\text{C}$). Kropki to cząsteczki wody – bez przerwy pędzą i zderzają się. Ogonek pokazuje, jak szybko lecą.'
+    state: { tKubek: 100, tJezioro: 10, pokaz: 1 }
+  - title: Temperatura – średnia jednej cząsteczki
+    text: 'W kubku cząsteczki poruszają się średnio szybciej, więc ich średnia **energia kinetyczna** jest większa. To właśnie mierzy **temperatura**. Nie ma znaczenia, ile jest wody.'
+    state: { tKubek: 100, tJezioro: 10, pokaz: 1 }
+  - title: Tylko trochę szybciej
+    text: 'Paski średniej $E_k$ mają się jak $373 : 283$, czyli $1{,}32 : 1$ (to temperatury w kelwinach – poznasz je niżej). Szybkość cząsteczek różni się jeszcze mniej, o ok. $15\%$, bo $E_k$ rośnie z kwadratem szybkości.'
+    state: { tKubek: 100, tJezioro: 10, pokaz: 1 }
+  - title: Energia wewnętrzna – suma wszystkich
+    text: 'Teraz dodajemy energie **wszystkich** cząsteczek. W kubku jest ich ok. $8 \cdot 10^{24}$, w jeziorze ok. $4$ miliardy razy więcej. Choć każda jest wolniejsza, jezioro ma ok. $3$ miliardy razy większą **energię wewnętrzną**.'
+    state: { tKubek: 100, tJezioro: 10, pokaz: 2 }
+  - title: Ta sama temperatura
+    text: 'Ostudźmy kubek do $10\ ^\circ\text{C}$. Średnie energie cząsteczek są równe – temperatury też. Energia wewnętrzna jeziora wciąż jest miliardy razy większa, bo zależy od liczby cząsteczek.'
+    state: { tKubek: 10, tJezioro: 10, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami dowolne temperatury. Czy da się tak dobrać temperatury, żeby to kubek miał większą energię wewnętrzną niż jezioro? A wyższą temperaturę?'
+    state: { tKubek: 60, tJezioro: 20, pokaz: 2 }
+parts:
+  - id: kubek
+    name: Kubek wrzątku
+    text: '$250\ \text{g}$ wody, czyli ok. $8 \cdot 10^{24}$ cząsteczek. Wysoka temperatura, mało cząsteczek.'
+  - id: jezioro
+    name: Jezioro
+    text: 'Ok. miliard kilogramów wody – cząsteczek jest ok. $4$ miliardy razy więcej niż w kubku. Niska temperatura, ogromnie dużo cząsteczek.'
+  - id: srednia-ek
+    name: Średnia energia jednej cząsteczki
+    text: 'Proporcjonalna do temperatury w kelwinach. To ją mierzy termometr – niezależnie od tego, czy wody jest łyżka, czy ocean.'
+  - id: energia-wewnetrzna
+    name: Energia wewnętrzna
+    text: 'Suma energii wszystkich cząsteczek. Zależy od temperatury, ale też od liczby cząsteczek (masy) – dlatego jezioro wygrywa z kubkiem.'
+```
+
 - **Temperatura ($T$ lub $t$)** jest miarą **średniej energii kinetycznej** chaotycznego ruchu pojedynczej cząsteczki. Nie zależy od wielkości ani masy ciała! W kubku wrzątku każda cząsteczka wody pędzi średnio szybciej niż w chłodnym jeziorze, więc kubek ma wyższą temperaturę.
 - **Energia wewnętrzna ($U$ lub $E_w$)** to **łączna** energia kinetyczna (ruchu chaotycznego) oraz potencjalna (wzajemnych oddziaływań) **wszystkich** cząsteczek w całym ciele. Zależy więc od temperatury, ale również od **masy (liczby cząsteczek)** i stanu skupienia. Choć w chłodnym jeziorze pojedyncza cząsteczka ma mniejszą średnią energię niż w kubku wrzątku, cząsteczek w jeziorze są miliardy razy więcej – dlatego **jezioro o $10\ ^\circ\text{C}$ ma nieporównywalnie większą energię wewnętrzną niż kubek wrzątku!**
 - **Ciepło ($Q$)** **nie jest rzeczą „siedzącą w ciele”**. W fizyce nie mówimy poprawnie, że „w tym ciele jest dużo ciepła”. **Ciepło to wyłącznie ilość energii przekazywanej** z ciała o wyższej temperaturze do ciała o niższej temperaturze w wyniku różnicy temperatur. Gdy temperatury się wyrównają (osiągniemy **równowagę termiczną**), przepływ ciepła ustaje!
@@ -45,6 +90,50 @@ text: 'Dwa sposoby na wzrost energii wewnętrznej ciała to **dostarczenie ciep�
 W życiu codziennym korzystamy ze **skali Celsjusza** ($^\circ\text{C}$), opartej na dwóch wygodnych punktach odniesienia dla wody pod normalnym ciśnieniem atmosferycznym: $0\ ^\circ\text{C}$ to temperatura topnienia lodu, a $100\ ^\circ\text{C}$ to temperatura wrzenia wody. Jej wadą w fizyce jest to, że zero wybrano umownie – istnieją przecież temperatury ujemne (jak $-20\ ^\circ\text{C}$ zimą).
 
 A jak zimno może być maksymalnie? Skoro temperatura mierzy intensywność chaotycznego ruchu cząsteczek, to istnieje absolutna dolna granica: stan, w którym nie da się już bardziej spowolnić ruchu cieplnego i odebrać cząsteczkom ani odrobiny energii cieplnej. Tę granicę nazywamy **zerem bezwzględnym** i wynosi ono dokładnie **$-273{,}15\ ^\circ\text{C}$**. Na niej opiera się **skala bezwzględna (skala Kelvina)**, która jest podstawową jednostką temperatury w układzie SI.
+
+```scene
+model: fizyka/temperatura-i-energia-wewnetrzna
+title: Dwie skale obok siebie
+caption: 'Lewa oś – stopnie Celsjusza, prawa – kelwiny. Znacznik wskazuje na obu osiach tę samą temperaturę.'
+height: 470
+start: steps
+params: { tryb: skale, t: 20, roznica: false }
+controls:
+  - { id: t, label: Temperatura, type: slider, min: -280, max: 120, step: 1, value: 20, unit: "°C" }
+  - { id: roznica, label: Herbata stygnie z 80 °C do 30 °C, type: toggle, value: false }
+steps:
+  - title: Skala Celsjusza
+    text: 'Lewa oś: $0\ ^\circ\text{C}$ – lód topnieje, $100\ ^\circ\text{C}$ – woda wrze. Te dwa punkty wybrano umownie, więc zdarzają się temperatury ujemne.'
+    state: { t: 0, roznica: false }
+  - title: W dół, do samego dna
+    text: 'Przesuwamy znacznik w dół. Zatrzymuje się na $-273{,}15\ ^\circ\text{C}$: tu chaotycznego ruchu cząsteczek nie da się już bardziej spowolnić. To **zero bezwzględne** – niżej się nie da.'
+    state: { t: -280, roznica: false }
+  - title: Skala Kelvina zaczyna się od dna
+    text: 'Prawa oś zaczyna się właśnie od zera bezwzględnego: $0\ \text{K}$. Topnienie lodu wypada na $273{,}15\ \text{K}$, wrzenie wody na $373{,}15\ \text{K}$.'
+    state: { t: 0, roznica: false }
+  - title: Przeliczanie
+    text: 'Osie są spięte: przesunięte o $273{,}15$, ale z działkami tej samej szerokości. $20\ ^\circ\text{C} = 20 + 273{,}15 = 293{,}15\ \text{K}$.'
+    state: { t: 20, roznica: false }
+  - title: Różnica temperatur
+    text: 'Herbata stygnie z $80\ ^\circ\text{C}$ do $30\ ^\circ\text{C}$. Na obu osiach to ten sam odcinek: $\Delta t = 50\ ^\circ\text{C}$ i $\Delta T = 50\ \text{K}$.'
+    state: { t: 30, roznica: true }
+  - title: Twoja kolej
+    text: Przesuń znacznik aż na sam dół suwaka. Czy w skali Kelvina zdarzają się liczby ujemne?
+    state: { t: 20, roznica: false }
+parts:
+  - id: os-celsjusza
+    name: Skala Celsjusza
+    text: 'Punkty odniesienia: topnienie lodu ($0\ ^\circ\text{C}$) i wrzenie wody ($100\ ^\circ\text{C}$) pod normalnym ciśnieniem.'
+  - id: os-kelvina
+    name: Skala Kelvina
+    text: 'Zaczyna się od zera bezwzględnego. Jednostka SI temperatury, piszemy $\text{K}$ bez kółka stopnia.'
+  - id: zero-bezwzgledne
+    name: Zero bezwzględne
+    text: '$0\ \text{K} = -273{,}15\ ^\circ\text{C}$ – najniższa możliwa temperatura.'
+  - id: znacznik
+    name: Znacznik temperatury
+    text: 'Pokazuje tę samą temperaturę na obu osiach: $T = t + 273{,}15$.'
+```
 
 ```callout
 kind: definicja
@@ -83,6 +172,54 @@ done: Rozumiem wszystkie trzy drogi przekazywania ciepła
 ```
 
 Teraz możemy od razu rozwiązać zagadkę z początku lekcji! **Dlaczego płytki w łazience wydają się zimniejsze niż dywanik, choć mają tę samą temperaturę $21\ ^\circ\text{C}$?**
+
+```scene
+model: fizyka/temperatura-i-energia-wewnetrzna
+title: Stopa na płytce i na dywaniku
+caption: 'Obie podłogi mają $21\ ^\circ\text{C}$. Pomarańczowe kropki to porcje ciepła uciekające ze stopy. Liczby policzono z typowych własności skóry, płytki ceramicznej i dywanu wełnianego; w pierwszej chwili po dotknięciu.'
+height: 470
+start: steps
+params: { tryb: plytka-dywanik, tPodloga: 21, stopa: true, odtwarzaj: false }
+controls:
+  - { id: tPodloga, label: Temperatura podłogi, type: slider, min: 0, max: 34, step: 1, value: 21, unit: "°C" }
+  - { id: stopa, label: Stopa na podłodze, type: toggle, value: true }
+  - { id: odtwarzaj, label: Ruch bez przerwy, type: toggle, value: false }
+steps:
+  - title: Ta sama temperatura
+    text: Płytka i dywanik leżały w łazience całą noc. Termometr pokazuje dla obu dokładnie tyle samo – $21\ ^\circ\text{C}$.
+    state: { tPodloga: 21, stopa: false }
+  - title: Stawiamy stopę
+    text: 'Skóra stopy ma ok. $34\ ^\circ\text{C}$, jest cieplejsza od obu podłóg. Ciepło płynie więc ze stopy do podłogi – w obu przypadkach.'
+    state: { tPodloga: 21, stopa: true }
+  - title: Płytka – dobry przewodnik
+    text: 'Płytka szybko odprowadza ciepło w głąb (kropki wnikają głęboko). Skóra tuż przy płytce ochładza się do ok. $26\ ^\circ\text{C}$.'
+    state: { tPodloga: 21, stopa: true }
+  - title: Dywanik – powietrze izoluje
+    text: 'Między włóknami dywanika jest nieruchome powietrze, słaby przewodnik ciepła. Ciepło ucieka ok. $6$ razy wolniej, a skóra ma przy nim ok. $33\ ^\circ\text{C}$ – prawie tyle co zwykle.'
+    state: { tPodloga: 21, stopa: true }
+  - title: Skóra to nie termometr
+    text: 'Receptory w skórze czują, **jak szybko ucieka ciepło** i jak bardzo stygnie skóra, a nie temperaturę podłogi. Dlatego płytka wydaje się zimna, a dywanik ciepły.'
+    state: { tPodloga: 21, stopa: true }
+  - title: Twoja kolej
+    text: Jaką temperaturę musiałaby mieć podłoga, żeby ciepło w ogóle nie uciekało ze stopy – ani do płytki, ani do dywanika? Sprawdź suwakiem.
+    state: { tPodloga: 15, stopa: true }
+parts:
+  - id: stopa
+    name: Stopa
+    text: 'Skóra ma ok. $34\ ^\circ\text{C}$. Jest cieplejsza od podłogi, więc to ona oddaje ciepło.'
+  - id: plytka
+    name: Płytka ceramiczna
+    text: 'Dobry przewodnik ciepła: energia szybko przechodzi od cząsteczki do cząsteczki i ucieka w głąb płytki.'
+  - id: dywanik
+    name: Dywanik
+    text: 'Włókna i uwięzione między nimi nieruchome powietrze – izolator. Ciepło wnika w niego powoli i płytko.'
+  - id: strumien
+    name: Strumień ciepła
+    text: 'Grubość strzałki i liczba kropek pokazują, ile ciepła ucieka ze stopy w każdej sekundzie.'
+  - id: styk
+    name: Skóra przy podłodze
+    text: 'Temperatura skóry tuż przy styku i tempo ucieczki ciepła. To te dwie rzeczy czujemy, stając boso na podłodze.'
+```
 
 Ludzka skóra ma temperaturę około $34\ ^\circ\text{C}$ – jest więc cieplejsza zarówno od płytek, jak i od dywanika. Płytki ceramiczne są dobrym przewodnikiem ciepła, więc natychmiast i w szybkim tempie **odbierają energię ze stopy**. Dywanik natomiast zawiera między włóknami mnóstwo nieruchomego powietrza, czyli świetnego izolatora, więc odbiera ciepło bardzo powoli. Nasze receptory termiczne w skórze nie działają jak dokładny termometr – one wyczuwają przede wszystkim **szybkość ucieczki ciepła ze skóry**!
 

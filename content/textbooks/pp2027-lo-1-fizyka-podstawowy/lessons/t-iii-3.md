@@ -90,6 +90,69 @@ Substancje nie tylko zmieniają temperaturę – mogą też zmieniać **stan sku
 
 Wyobraź sobie teraz proste, lecz zdumiewające doświadczenie. Wyjmujesz z zamrażarki skruszony lód o temperaturze $-10\ ^\circ\text{C}$, wkładasz do zlewki termometr i stawiasz wszystko na palniku o stałej mocy. Obserwujesz temperaturę minuta po minucie i rysujesz **krzywą grzania**:
 
+```scene
+model: fizyka/krzywa-grzania
+title: Krzywa grzania 1 kg lodu
+caption: 'Palnik ma stałą moc, więc oś $Q$ jest też osią czasu. Długości odcinków policzono z $c_{\text{lodu}} = 2100$, $c_{\text{wody}} = 4200\ \text{J/(kg·K)}$, $L_t = 334\ \text{kJ/kg}$ i $L_p = 2260\ \text{kJ/kg}$ (dla pary przyjęto $c \approx 2000\ \text{J/(kg·K)}$). Okno pokazuje tylko kilkadziesiąt cząsteczek, a ich ruch jest bardzo spowolniony.'
+height: 480
+start: steps
+params: { q: 0, zakres: poczatek, odtwarzaj: false }
+controls:
+  - { id: q, label: Dostarczone ciepło, type: slider, min: 0, max: 3075, step: 5, value: 0, unit: kJ }
+  - id: zakres
+    label: Oś Q
+    type: choice
+    value: poczatek
+    options:
+      - { value: poczatek, label: '0–1000 kJ' }
+      - { value: calosc, label: cały proces }
+  - { id: odtwarzaj, label: Palnik włączony (odtwarzaj), type: toggle, value: false }
+steps:
+  - title: Lód o temperaturze −10 °C
+    text: 'Niebieskie kulki to cząsteczki wody, sprężynki to **wiązania** między nimi. W lodzie każda cząsteczka ma stałe miejsce w sieci krystalicznej i tylko **drga** wokół niego.'
+    state: { q: 0, zakres: poczatek, odtwarzaj: false }
+  - title: Ogrzewanie lodu
+    text: 'Pierwsze $21\ \text{kJ}$ podnosi temperaturę lodu do $0\ ^\circ\text{C}$ ($1\ \text{kg} \cdot 2100 \cdot 10\ \text{K}$). Cząsteczki drgają trochę szybciej, rośnie pomarańczowy wskaźnik średniej $E_k$.'
+    state: { q: 21, zakres: poczatek, odtwarzaj: false }
+  - title: Topnienie – temperatura stoi
+    text: 'Palnik dalej grzeje, ale termometr stoi na $0\ ^\circ\text{C}$. Średnia $E_k$ się nie zmienia, rośnie za to limonkowy wskaźnik: ciepło **zrywa wiązania** sieci. Tu stopiła się połowa lodu.'
+    state: { q: 188, zakres: poczatek, odtwarzaj: false }
+  - title: Woda się ogrzewa
+    text: 'Cały lód się stopił ($334\ \text{kJ}$). Teraz ciepło znowu przyspiesza cząsteczki i temperatura rośnie. Cząsteczki są blisko siebie, ale przesuwają się obok siebie – wiązania co chwilę pękają i tworzą się na nowo (kreski).'
+    state: { q: 565, zakres: poczatek, odtwarzaj: false }
+  - title: Wrzenie – najdłuższy odcinek
+    text: 'W $100\ ^\circ\text{C}$ temperatura znowu stoi. Cząsteczki odrywają się od siebie i odlatują jako para. Spójrz na całą oś: wrzenie zabiera $2260\ \text{kJ}$ – więcej niż wszystkie pozostałe etapy razem.'
+    state: { q: 1905, zakres: calosc, odtwarzaj: false }
+  - title: Para wodna
+    text: 'Gdy zniknie ostatnia kropla, ciepło znowu podnosi temperaturę – teraz pary. Limonkowy wskaźnik stoi na $334 + 2260 = 2594\ \text{kJ}$: tyle energii poszło na zerwanie wiązań.'
+    state: { q: 3075, zakres: calosc, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Włącz **palnik (odtwarzaj)** przy osi „cały proces”. Na którym etapie lód i woda spędzają najwięcej czasu? Kiedy pomarańczowy wskaźnik stoi, a limonkowy rośnie?'
+    state: { q: 0, zakres: calosc, odtwarzaj: false }
+parts:
+  - id: wykres
+    name: Wykres T(Q)
+    text: 'Temperatura w zależności od dostarczonego ciepła. Pochyłe odcinki – ciepło podnosi temperaturę ($Q = m \cdot c \cdot \Delta T$), poziome – zmienia stan skupienia ($Q = m \cdot L$).'
+  - id: polka-topnienia
+    name: Płaski odcinek w 0 °C
+    text: 'Topnienie lodu: $Q = 1\ \text{kg} \cdot 334\ \text{kJ/kg} = 334\ \text{kJ}$, a termometr przez cały ten czas pokazuje $0\ ^\circ\text{C}$.'
+  - id: polka-wrzenia
+    name: Płaski odcinek w 100 °C
+    text: 'Wrzenie: $Q = 1\ \text{kg} \cdot 2260\ \text{kJ/kg} = 2260\ \text{kJ}$ – najdłuższy odcinek wykresu, ponad pięć razy dłuższy niż ogrzanie wody od $0$ do $100\ ^\circ\text{C}$ ($420\ \text{kJ}$).'
+  - id: czasteczki
+    name: Cząsteczki wody
+    text: 'W lodzie drgają w stałych miejscach, w wodzie przesuwają się obok siebie, w parze latają daleko od siebie. Szybkość ruchu zależy tylko od temperatury.'
+  - id: wiazania
+    name: Wiązania między cząsteczkami
+    text: 'Sprężynki to sztywne wiązania sieci lodu, kreski – słabsze, chwilowe wiązania w wodzie. W parze wiązań nie ma.'
+  - id: wskaznik-ek
+    name: Średnia energia kinetyczna (temperatura)
+    text: 'Pasek jest proporcjonalny do temperatury w kelwinach. Na płaskich odcinkach stoi – choć ciepło cały czas dopływa.'
+  - id: wskaznik-wiazan
+    name: Energia zrywania wiązań
+    text: 'Ile ciepła poszło na zwiększenie energii potencjalnej cząsteczek, czyli na rozrywanie wiązań. Rośnie tylko podczas topnienia (do kreski) i wrzenia.'
+```
+
 1. **Od $-10\ ^\circ\text{C}$ do $0\ ^\circ\text{C}$**: temperatura lodu rośnie. Cząsteczki w krysztale drgają coraz gwałtowniej.
 2. **Płaski odcinek w $0\ ^\circ\text{C}$ (topnienie)**: lód zaczyna topnieć, ale… **termometr nagle staje w miejscu!** Palnik cały czas dostarcza setki dżuli w każdej sekundzie, a mieszanina wody i lodu uparcie trzyma dokładnie $0\ ^\circ\text{C}$, dopóki nie zniknie ostatni kryształek lodu!
 3. **Od $0\ ^\circ\text{C}$ do $100\ ^\circ\text{C}$**: gdy cały lód jest już ciekłą wodą, temperatura znowu zaczyna równo rosnąć.

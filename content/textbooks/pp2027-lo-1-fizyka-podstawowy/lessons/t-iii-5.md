@@ -76,6 +76,78 @@ Sekret opiera się na dwóch genialnie wykorzystanych faktach z fizyki:
 
 Dzięki temu w obu miejscach ciepło płynie całkowicie **naturalnie z cieplejszego do chłodniejszego**! Tyle że potrzebna jest **sprężarka zasilana prądem**, aby podnosić ciśnienie czynnika.
 
+```scene
+model: fizyka/obieg-lodowki
+title: Obieg czynnika w lodówce
+caption: 'Pełne kropki – ciekły czynnik, puste kółka – gaz; niebieskie są zimne, pomarańczowe gorące. Grubość strzałek odpowiada ilości energii. Liczby energii są przykładowe: sprężarka o mocy $100\ \text{W}$ pracuje przez godzinę i przenosi dwa razy więcej ciepła, niż zużywa prądu.'
+height: 470
+start: steps
+params: { tryb: lodowka, odtwarzaj: false }
+controls:
+  - id: tryb
+    label: Lodówka
+    type: choice
+    value: lodowka
+    options:
+      - { value: lodowka, label: drzwi zamknięte }
+      - { value: otwarta, label: drzwi otwarte }
+  - { id: odtwarzaj, label: Obieg bez przerwy, type: toggle, value: false }
+steps:
+  - title: Zamknięta pętla
+    text: 'Czynnik chłodniczy krąży w szczelnych rurkach. Lewa strona to wnętrze lodówki ($+4\ ^\circ\text{C}$), prawa – kuchnia ($+22\ ^\circ\text{C}$). Ten sam czynnik raz jest cieczą, raz gazem.'
+    state: { tryb: lodowka }
+  - title: 1. Parownik
+    text: 'Pod niskim ciśnieniem ciekły czynnik wrze już w $-20\ ^\circ\text{C}$ – jest zimniejszy od jedzenia. Ciepło $Q_{\text{zimne}}$ płynie więc samo z wnętrza lodówki do czynnika, a ciecz zamienia się w gaz.'
+    focus: parownik
+    state: { tryb: lodowka }
+  - title: 2. Sprężarka
+    text: 'Zasilana prądem sprężarka wykonuje pracę $W$: ściska gaz. Jego ciśnienie i temperatura rosną do ok. $+50\ ^\circ\text{C}$.'
+    focus: sprezarka
+    state: { tryb: lodowka }
+  - title: 3. Skraplacz
+    text: 'Gorący gaz jest cieplejszy od powietrza w kuchni, więc oddaje mu ciepło $Q_{\text{ciepłe}}$ i skrapla się w ciecz. To dlatego kratka z tyłu lodówki jest ciepła.'
+    focus: skraplacz
+    state: { tryb: lodowka }
+  - title: 4. Zawór rozprężny
+    text: 'Ciecz przeciska się przez wąską rurkę do obszaru niskiego ciśnienia, gwałtownie się ochładza i wraca do parownika. Obieg się zamyka.'
+    focus: zawor
+    state: { tryb: lodowka }
+  - title: Bilans energii
+    text: 'Do czynnika wpływa ciepło z wnętrza i praca sprężarki, a wszystko wypływa przez skraplacz: $Q_{\text{zimne}} + W = Q_{\text{ciepłe}}$. Pasek ciepłego ciepła jest równy sumie dwóch pozostałych.'
+    state: { tryb: lodowka }
+  - title: Drzwi otwarte
+    text: 'Teraz parownik zabiera ciepło z powietrza **kuchni**, a skraplacz oddaje do tej samej kuchni więcej – o pracę $W$. Netto kuchnia zyskuje energię: otwarta lodówka działa jak grzejnik.'
+    state: { tryb: otwarta }
+parts:
+  - id: parownik
+    name: Parownik
+    text: 'Rurki we wnętrzu lodówki. Czynnik wrze tu pod niskim ciśnieniem w ok. $-20\ ^\circ\text{C}$ i pobiera ciepło $Q_{\text{zimne}}$.'
+  - id: sprezarka
+    name: Sprężarka
+    text: 'Silnik zasilany prądem ściska gazowy czynnik – jego ciśnienie i temperatura rosną.'
+  - id: skraplacz
+    name: Skraplacz
+    text: 'Kratka z tyłu lodówki. Gorący gaz oddaje ciepło $Q_{\text{ciepłe}}$ do kuchni i skrapla się.'
+  - id: zawor
+    name: Zawór rozprężny
+    text: 'Wąskie przewężenie (rurka kapilarna). Za nim ciśnienie spada, a czynnik gwałtownie się ochładza.'
+  - id: czynnik
+    name: Czynnik chłodniczy
+    text: 'Krąży w zamkniętej pętli. Po lewej stronie (niskie ciśnienie) jest zimny, po prawej (wysokie ciśnienie) gorący.'
+  - id: q-zimne
+    name: Ciepło pobrane Q zimne
+    text: 'Ciepło płynie z cieplejszego wnętrza do zimniejszego czynnika – zupełnie samo, bez łamania żadnych praw.'
+  - id: q-cieple
+    name: Ciepło oddane Q ciepłe
+    text: 'Ciepło płynie z gorącego czynnika do chłodniejszej kuchni. Jest go więcej niż Q zimne – o pracę sprężarki.'
+  - id: praca
+    name: Praca sprężarki W
+    text: 'Energia elektryczna z gniazdka. Bez niej czynnik nie wróciłby na stronę wysokiego ciśnienia.'
+  - id: bilans
+    name: Bilans energii
+    text: '$Q_{\text{zimne}} + W = Q_{\text{ciepłe}}$ – zasada zachowania energii.'
+```
+
 ```steps
 title: Cztery etapy obiegu w lodówce (i w pompie ciepła)
 steps:
@@ -108,6 +180,57 @@ Gdy znasz już obieg lodówki, natychmiast rozumiesz dwa inne kluczowe urządzen
 
 - **Klimatyzator** to po prostu lodówka z rozdzielonymi końcami: zimny **parownik** chłodzi powietrze w pokoju, a gorący **skraplacz** wystawiono **na zewnątrz budynku** (stąd gorące powietrze dmuchające z jednostki zewnętrznej na ścianie bloku!).
 - **Pompa ciepła** do ogrzewania domu wykorzystuje dokładnie ten sam czterostopniowy obieg, tylko odwracamy cel: zimny **parownik** znajduje się **na zewnątrz** (w powietrzu albo zakopany w gruncie pod ogrodem), skąd pobiera darmową energię cieplną otoczenia $Q_{\text{zimne}}$ nawet wtedy, gdy na dworze jest $0\ ^\circ\text{C}$ albo $-10\ ^\circ\text{C}$ (pamiętaj – w skali Kelvina $-10\ ^\circ\text{C}$ to wciąż aż $263\ \text{K}$!). Gorący **skraplacz** jest **w środku domu** i oddaje całe ciepło do ogrzewania podłogowego lub grzejników!
+
+```scene
+model: fizyka/obieg-lodowki
+title: Pompa ciepła zimą
+caption: 'Ten sam obieg co w lodówce: parownik stoi na zewnątrz, skraplacz grzeje wodę w podłogówce ($35\ ^\circ\text{C}$). Model uproszczony – COP przyjęto jako połowę wartości dla maszyny idealnej; prawdziwe pompy mają trochę inne liczby.'
+height: 470
+start: steps
+params: { tryb: pompa, tZew: 0, odtwarzaj: false }
+controls:
+  - { id: tZew, label: Temperatura na zewnątrz, type: slider, min: -20, max: 15, step: 1, value: 0, unit: "°C" }
+  - { id: odtwarzaj, label: Obieg bez przerwy, type: toggle, value: false }
+steps:
+  - title: Lodówka odwrócona
+    text: 'Zimny **parownik** stoi teraz na dworze, a gorący **skraplacz** – w domu. Na dworze jest $0\ ^\circ\text{C}$, ale czynnik w parowniku jest jeszcze zimniejszy, więc ciepło z powietrza i tak do niego płynie.'
+    state: { tZew: 0 }
+  - title: Bilans na 1 kWh prądu
+    text: 'Za $1\ \text{kWh}$ prądu sprężarka „przepompowuje” do domu ok. $2{,}3\ \text{kWh}$ ciepła z powietrza. Razem dom dostaje ok. $3{,}3\ \text{kWh}$ – zasada zachowania energii jest spełniona.'
+    focus: bilans
+    state: { tZew: 0 }
+  - title: Współczynnik COP
+    text: '$\text{COP} = \frac{Q_{\text{ciepłe}}}{W}$ mówi, ile kWh ciepła daje $1\ \text{kWh}$ prądu. Zwykły grzejnik elektryczny ma „COP” równe $1$.'
+    state: { tZew: 0 }
+  - title: Siarczysty mróz
+    text: 'Przy $-20\ ^\circ\text{C}$ ciepło trzeba „przepchnąć” pod dużo wyższą górkę – COP spada do ok. $2{,}3$. Pompa wciąż jest ponad dwa razy lepsza od grzejnika, ale zużywa więcej prądu.'
+    state: { tZew: -20 }
+  - title: Łagodna zima
+    text: 'Przy $+7\ ^\circ\text{C}$ różnica temperatur jest mniejsza i COP rośnie do ok. $3{,}8$.'
+    state: { tZew: 7 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak temperatury na zewnątrz. Jak zmienia się COP, gdy robi się coraz zimniej? Dlaczego pompy gruntowe (grunt ma cały rok ok. $+8\ ^\circ\text{C}$) lepiej znoszą mrozy?'
+    state: { tZew: -5 }
+parts:
+  - id: parownik
+    name: Parownik na zewnątrz
+    text: 'Czynnik wrze w temperaturze niższej niż powietrze na dworze, więc pobiera z niego ciepło nawet przy mrozie.'
+  - id: skraplacz
+    name: Skraplacz w domu
+    text: 'Oddaje ciepło wodzie w ogrzewaniu podłogowym lub grzejnikach.'
+  - id: sprezarka
+    name: Sprężarka
+    text: 'Zużywa prąd. Im większa różnica temperatur między dworem a domem, tym więcej pracy na każdą kWh ciepła.'
+  - id: q-zimne
+    name: Ciepło z otoczenia
+    text: 'Energia wewnętrzna powietrza na zewnątrz – pompa jej nie tworzy, tylko przenosi do domu.'
+  - id: q-cieple
+    name: Ciepło do domu
+    text: 'Suma ciepła z zewnątrz i pracy sprężarki.'
+  - id: bilans
+    name: Bilans i COP
+    text: '$Q_{\text{ciepłe}} = Q_{\text{zimne}} + W$ oraz $\text{COP} = \frac{Q_{\text{ciepłe}}}{W}$.'
+```
 
 ```callout
 kind: zapamietaj
