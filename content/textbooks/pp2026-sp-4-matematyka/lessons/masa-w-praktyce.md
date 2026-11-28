@@ -25,6 +25,55 @@ Zobacz, jak umiejętność przeliczania jednostek masy pomaga kupować mądrze i
 
 Na stoisku ze świeżym serem widnieje cenówka: **Ser żółty – 36 zł za 1 kg**. Staś prosi o **25 dag** sera, a tata dorzuca jeszcze **50 dag** białego twarogu po **20 zł za 1 kg**. Ile zapłacą?
 
+```scene
+model: matematyka/waga-sklepowa
+title: Waga z ceną za kilogram
+caption: Wybierz towar i przesuń suwak masy. Patrz na dwa paski – ile części kilograma kupujesz, tyle części ceny płacisz.
+height: 460
+params: { tryb: porcja }
+controls:
+  - id: towar
+    label: Towar
+    type: choice
+    options: [{ value: ser, label: ser }, { value: twarog, label: twaróg }, { value: orzechy, label: orzechy }]
+  - { id: masa, label: Masa, type: slider, min: 5, max: 100, step: 5, value: 100, unit: dag }
+steps:
+  - title: Cały kilogram
+    text: 'Na wadze leży **1 kg** twarogu, czyli $100\text{ dag}$. Za cały kilogram płacimy dokładnie tyle, ile mówi cenówka: **20 zł**.'
+    state: { towar: twarog, masa: 100 }
+  - title: Pół kilograma
+    text: '$50\text{ dag}$ to połowa paska masy – $\frac{1}{2}\text{ kg}$. Pasek ceny dzieli się tak samo: płacimy połowę ceny, $20\text{ zł} : 2 = \mathbf{10\text{ zł}}$.'
+    state: { towar: twarog, masa: 50 }
+  - title: Ćwierć kilograma
+    text: 'Teraz ser żółty za $36\text{ zł}$ za kilogram. $25\text{ dag}$ to **jedna z 4 równych części** kilograma, więc płacimy jedną z 4 części ceny: $36\text{ zł} : 4 = \mathbf{9\text{ zł}}$.'
+    state: { towar: ser, masa: 25 }
+  - title: Dziesiąta część
+    text: 'Orzechy po $45\text{ zł}$ za kilogram. Kilogram to **10 porcji po 10 dag**. Jedna porcja kosztuje $45\text{ zł} : 10 = \mathbf{4{,}50\text{ zł}}$.'
+    state: { towar: orzechy, masa: 10 }
+  - title: Trzy porcje po 10 dag
+    text: '$30\text{ dag}$ to 3 takie części – płacimy 3 razy więcej: $3 \cdot 4{,}50\text{ zł} = \mathbf{13{,}50\text{ zł}}$.'
+    state: { towar: orzechy, masa: 30 }
+  - title: Twoja kolej
+    text: 'Ustaw ser i $75\text{ dag}$. Na ile części dzieli się kilogram i ile z nich kupujesz? Policz w myślach, a potem sprawdź na wyświetlaczu.'
+    state: { towar: ser, masa: 75 }
+parts:
+  - id: towar
+    name: Towar na wadze
+    text: Na przodzie wagi widać nazwę towaru i jego **cenę za 1 kg** – od niej zaczynamy każdy rachunek.
+  - id: wyswietlacz
+    name: Wyświetlacz wagi
+    text: 'Masa w dekagramach i jako część kilograma (np. $25\text{ dag} = \frac{1}{4}\text{ kg}$), cena za kilogram i kwota **do zapłaty**.'
+  - id: pasek-masy
+    name: Pasek masy
+    text: Cały pasek to **1 kg = 100 dag**, podzielony na równe części. Zamalowane części to masa na wadze.
+  - id: pasek-ceny
+    name: Pasek ceny
+    text: Cały pasek to cena za 1 kg, podzielona na **tyle samo** części co pasek masy. Ile części masy kupujesz, tyle części ceny płacisz.
+  - id: rachunek
+    name: Rachunek
+    text: Najpierw cena jednej części (cena za kilogram podzielona przez liczbę części), potem razy liczbę kupionych części.
+```
+
 ```steps
 title: Jak obliczyć cenę porcji z ceny za kilogram?
 steps:
@@ -51,6 +100,45 @@ Przed półką z kakao Staś zawahał się:
 
 Która paczka jest korzystniejsza? Nie wystarczy spojrzeć na cenę (`6 zł < 10 zł`), bo paczki mają różną masę! **Porównujemy ceny za taką samą masę.**
 
+```scene
+model: matematyka/waga-sklepowa
+title: Która paczka kakao opłaca się bardziej?
+caption: Wybierz wspólną masę. Na pasku układamy tyle paczek, ile się zmieści, i dodajemy ich ceny.
+height: 440
+params: { tryb: paczki }
+controls:
+  - id: wspolna
+    label: Porównaj za
+    type: choice
+    options: [{ value: polka, label: na półce }, { value: '100', label: 100 g }, { value: '200', label: 200 g }, { value: '1000', label: 1 kg }]
+steps:
+  - title: Na półce
+    text: 'Mała paczka kosztuje **6 zł**, rodzinna **10 zł**. Mała jest tańsza? Spójrz na paski: w rodzinnej jest **2 razy więcej** kakao.'
+    state: { wspolna: polka }
+  - title: Ta sama masa – 200 g
+    text: 'Dwie małe paczki to też $200\text{ g}$. Kosztują $2 \cdot 6\text{ zł} = 12\text{ zł}$, a rodzinna tylko **10 zł**. Rodzinna jest tańsza o **2 zł**.'
+    state: { wspolna: '200' }
+  - title: Za każde 100 g
+    text: 'Połowa paczki rodzinnej to $100\text{ g}$ za $10\text{ zł} : 2 = 5\text{ zł}$. W małej paczce te same $100\text{ g}$ kosztują $6\text{ zł}$.'
+    state: { wspolna: '100' }
+  - title: Cena za 1 kg
+    text: 'W kilogramie mieści się 10 małych paczek ($10 \cdot 6\text{ zł} = 60\text{ zł}$) albo 5 rodzinnych ($5 \cdot 10\text{ zł} = 50\text{ zł}$). Taką **cenę za 1 kg** sklep drukuje małymi cyframi na cenówce.'
+    state: { wspolna: '1000' }
+parts:
+  - id: wspolna-masa
+    name: Wspólna masa
+    text: Podziałka pokazuje masę, dla której porównujemy ceny. Porównywać wolno tylko ceny za **tę samą masę**.
+  - id: paczka-mala
+    name: Paczka mała
+    text: '$100\text{ g}$ za $6\text{ zł}$. Każdy prostokąt to jedna paczka z jej ceną.'
+  - id: paczka-rodzinna
+    name: Paczka rodzinna
+    text: '$200\text{ g}$ za $10\text{ zł}$. Przy $100\text{ g}$ mieści się tylko połowa paczki – i połowa ceny.'
+  - id: werdykt
+    name: Wynik porównania
+    text: Która paczka daje tę samą masę taniej i o ile złotych.
+```
+
 W paczce rodzinnej jest `200 g`, czyli dokładnie **2 razy więcej** kakao niż w małej paczce. Gdybyśmy kupili dwie małe paczki (`200 g`), zapłacilibyśmy $2 \cdot 6\text{ zł} = \mathbf{12\text{ zł}}$. Paczka rodzinna kosztuje tylko **10 zł**, więc oszczędzamy **2 zł** (płacimy `5 zł` za każde `100 g` zamiast `6 zł`)!
 
 ```callout
@@ -75,6 +163,52 @@ Przepis na jedną blachę szarlotki wygląda tak:
 | Masło | 250 g | 1 kostka (200 g) | Tak – brakuje 50 g (kupimy 1 kostkę 200 g). |
 | Cukier | 15 dag | 500 g | Nie – mamy aż 50 dag. |
 | Jabłka | 1 kg 20 dag | 0 g | Tak – kupimy 1 kg 50 dag (na zapas po obraniu). |
+
+```scene
+model: matematyka/waga-sklepowa
+title: Przepis i spiżarnia
+caption: Paski pokazują, ile czego potrzeba i ile mamy. Wybierz wspólną jednostkę, żeby porównać liczby.
+height: 460
+params: { tryb: spizarnia }
+controls:
+  - id: jednostka
+    label: Jednostka
+    type: choice
+    options: [{ value: przepis, label: jak w przepisie }, { value: g, label: g }, { value: dag, label: dag }, { value: kg, label: kg i dag }]
+  - id: blachy
+    label: Blachy
+    type: choice
+    options: [{ value: 1, label: '1' }, { value: 2, label: '2' }]
+steps:
+  - title: Różne jednostki
+    text: 'Mąki potrzeba $40\text{ dag}$, a w torebce jest $1\text{ kg}$. Liczby 40 i 1 nic nie mówią, bo jednostki są różne! Tylko przy maśle obie liczby są w gramach: **brakuje 50 g**.'
+    state: { jednostka: przepis, blachy: 1 }
+  - title: Wszystko w dekagramach
+    text: '$1\text{ kg} = 100\text{ dag}$, $500\text{ g} = 50\text{ dag}$, $250\text{ g} = 25\text{ dag}$. Teraz widać: mąki zostanie **60 dag**, cukru **35 dag**, a masła brakuje **5 dag**.'
+    state: { jednostka: dag, blachy: 1 }
+  - title: Wszystko w gramach
+    text: 'Ta sama spiżarnia w gramach: mąki zostanie $600\text{ g}$, masła brakuje $50\text{ g}$. Paski się nie zmieniły – zmienił się tylko zapis liczb.'
+    state: { jednostka: g, blachy: 1 }
+  - title: Jabłek nie ma wcale
+    text: 'Jabłek potrzeba $1\text{ kg } 20\text{ dag}$, a w domu jest $0\text{ g}$ – trzeba kupić co najmniej tyle. Tata kupi trochę więcej, na zapas po obraniu.'
+    state: { jednostka: kg, blachy: 1 }
+  - title: Dwie blachy
+    text: 'Każdy składnik razy 2: mąki $80\text{ dag}$ (z torebki $1\text{ kg}$ zostanie $20\text{ dag}$), masła $500\text{ g}$, cukru $30\text{ dag}$, jabłek $2\text{ kg } 40\text{ dag}$.'
+    state: { jednostka: dag, blachy: 2 }
+parts:
+  - id: jednostka
+    name: Wspólna jednostka
+    text: Zanim porównasz dwie masy, zapisz je w **tej samej jednostce**. „Jak w przepisie” pokazuje oryginalne zapisy.
+  - id: mamy
+    name: Mamy w domu
+    text: Wypełniony pasek – ile składnika jest w spiżarni.
+  - id: potrzeba
+    name: Potrzeba do przepisu
+    text: Przerywana ramka – ile składnika wymaga przepis (razy liczba blach).
+  - id: roznica
+    name: Zostanie czy brakuje
+    text: 'Gdy mamy więcej, niż potrzeba – **zostanie** reszta. Gdy mniej – **brakuje** i trzeba dokupić (różowy kawałek paska).'
+```
 
 Zobacz, ile mąki zostanie w torebce po upieczeniu szarlotki:
 $1\text{ kg} = 100\text{ dag}$, więc $100\text{ dag} - 40\text{ dag} = \mathbf{60\text{ dag}}$ (czyli $600\text{ g}$).

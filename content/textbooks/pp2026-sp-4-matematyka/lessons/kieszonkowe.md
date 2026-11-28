@@ -60,6 +60,54 @@ text: 'Jeśli najpierw wydajesz, a do skarbonki wrzucasz to, co zostanie pod kon
 
 Amelia dostaje **30,00 zł** kieszonkowego w każdy poniedziałek. Chce uzbierać **115,00 zł** na grę planszową. W trzecim tygodniu pomogła cioci poukładać książki w biblioteczce i dostała dodatkowe **20,00 zł**. Zobacz jej tabelę budżetową:
 
+```scene
+model: matematyka/budzet-slupki
+title: Cztery tygodnie Amelii na słupkach
+caption: Każdy słupek to przychód z jednego tygodnia. Kliknij numer tygodnia pod słupkiem albo przesuń suwak i patrz, jak rośnie skarbonka.
+height: 460
+params: { tryb: kieszonkowe, drobiazgi: nie }
+controls:
+  - { id: tydzien, label: Tydzień, type: slider, min: 1, max: 5, step: 1, value: 1 }
+steps:
+  - title: Tydzień 1
+    text: 'Cały słupek to przychód: **30 zł**. Na górze wydatki – $8{,}50\text{ zł}$ (lody, naklejki). Na dole to, co zostało: $30 - 8{,}50 = \mathbf{21{,}50\text{ zł}}$ trafia do skarbonki.'
+    state: { tydzien: 1 }
+  - title: Tydzień 2
+    text: 'Prezent urodzinowy kosztował $16\text{ zł}$, więc odłożone tylko $14\text{ zł}$. W skarbonce: $21{,}50 + 14 = \mathbf{35{,}50\text{ zł}}$.'
+    state: { tydzien: 2 }
+  - title: Tydzień 3 – pomoc u cioci
+    text: 'Słupek jest wyższy: $30 + 20 = 50\text{ zł}$ przychodu. Wydatki $9{,}50\text{ zł}$, odłożone $40{,}50\text{ zł}$. Skarbonka: **76,00 zł**.'
+    state: { tydzien: 3 }
+  - title: Tydzień 4
+    text: 'Odłożone $30 - 6 = 24\text{ zł}$. W skarbonce **100,00 zł** – do linii celu brakuje już tylko $115 - 100 = \mathbf{15\text{ zł}}$.'
+    state: { tydzien: 4 }
+  - title: Tydzień 5
+    text: 'Jeśli piąty tydzień będzie taki jak czwarty (odłożone $24\text{ zł}$), skarbonka przekroczy linię celu: $100 + 24 = 124\text{ zł}$. Gra kupiona!'
+    state: { tydzien: 5 }
+  - title: Złota zasada
+    text: 'W każdym słupku **wydatki + odłożone = przychód**. Kliknij po kolei tygodnie pod słupkami i sprawdź to w opisie pod rysunkiem.'
+    state: { tydzien: 4 }
+parts:
+  - id: przychod
+    name: Przychód
+    text: Obrys słupka i liczba nad nim – ile pieniędzy Amelia dostała w danym tygodniu.
+  - id: wydatki
+    name: Wydatki
+    text: Fioletowa część słupka – pieniądze wydane w tym tygodniu.
+  - id: odlozone
+    name: Odłożone
+    text: Dolna, jasna część słupka – to, co Amelia od razu odkłada do skarbonki.
+  - id: skarbonka
+    name: Skarbonka
+    text: Stos odłożonych kwot. Każdy tydzień dokłada na górę nowy kawałek.
+  - id: cel
+    name: Cel – 115 zł
+    text: Przerywana linia. Gdy stos ją przekroczy, Amelia może kupić grę.
+  - id: opis
+    name: Opis tygodnia
+    text: Rachunek wybranego tygodnia i stan skarbonki.
+```
+
 | Tydzień | Przychód | Wydatki | Odłożone w tygodniu | Stan skarbonki |
 |---|---:|---|---:|---:|
 | Tydzień 1 | 30,00 zł | 8,50 zł (lody, naklejki) | 21,50 zł | 21,50 zł |
@@ -78,6 +126,55 @@ Po czterech tygodniach Amelii brakuje już tylko $115 - 100 = \mathbf{15,00\text
 ## Efekt drobiazgów – gdzie uciekają pieniądze?
 
 Często wydaje się nam, że „trzy złote pięćdziesiąt to prawie nic”. Policzmy jednak, co się dzieje w skali całego miesiąca (około **20 dni szkolnych**):
+
+```scene
+model: matematyka/budzet-slupki
+title: Efekt drobiazgów w skarbonce Amelii
+caption: Dołóż Amelii batonik za 3,50 zł – w piątki albo codziennie – i patrz, o ile niżej jest skarbonka i kiedy uda się dojść do celu.
+height: 460
+params: { tryb: kieszonkowe }
+controls:
+  - id: drobiazgi
+    label: Batonik
+    type: choice
+    options: [{ value: nie, label: wcale }, { value: piatki, label: w piątki }, { value: codziennie, label: codziennie }]
+  - { id: tydzien, label: Tydzień, type: slider, min: 1, max: 5, step: 1, value: 4 }
+steps:
+  - title: Plan bez drobiazgów
+    text: 'Tak wygląda plan Amelii: po 4 tygodniach **100 zł** w skarbonce, a cel osiągnięty w 5. tygodniu.'
+    state: { drobiazgi: nie, tydzien: 4 }
+  - title: Batonik w piątki
+    text: 'Jeden batonik w tygodniu to $3{,}50\text{ zł}$, w miesiącu $4 \cdot 3{,}50\text{ zł} = 14\text{ zł}$. Skarbonka: $100 - 14 = 86\text{ zł}$. Cel przesuwa się o tydzień.'
+    state: { drobiazgi: piatki, tydzien: 4 }
+  - title: Batonik codziennie
+    text: '5 dni szkolnych w tygodniu: $5 \cdot 3{,}50\text{ zł} = 17{,}50\text{ zł}$. W miesiącu (20 dni) to aż $\mathbf{70\text{ zł}}$ – w skarbonce zostaje tylko $30\text{ zł}$!'
+    state: { drobiazgi: codziennie, tydzien: 4 }
+  - title: Tydzień, w którym zabrakło
+    text: 'W 2. tygodniu prezent ($16\text{ zł}$) i batoniki ($17{,}50\text{ zł}$) kosztują razem $33{,}50\text{ zł}$ – więcej niż przychód $30\text{ zł}$. Brakujące $3{,}50\text{ zł}$ Amelia musi wyjąć ze skarbonki.'
+    state: { drobiazgi: codziennie, tydzien: 2 }
+  - title: O ile później?
+    text: 'Gdy dalsze tygodnie są jak 4. tydzień, Amelia odkłada co tydzień tylko $24 - 17{,}50 = 6{,}50\text{ zł}$. Cel osiągnie dopiero w **18. tygodniu** zamiast w 5.'
+    state: { drobiazgi: codziennie, tydzien: 4 }
+  - title: Różnica w skarbonce
+    text: 'Przełączaj „w piątki” i „codziennie”. W skarbonce jest $86\text{ zł}$ albo $30\text{ zł}$ – różnica $70 - 14 = \mathbf{56\text{ zł}}$ w jeden miesiąc.'
+    state: { drobiazgi: piatki, tydzien: 4 }
+parts:
+  - id: drobiazgi
+    name: Drobiazgi
+    text: Różowy kawałek słupka – batoniki. Zabierają miejsce pieniądzom, które mogłyby trafić do skarbonki.
+  - id: odlozone
+    name: Odłożone
+    text: Dolna, jasna część słupka – z batonikami jest jej mniej.
+  - id: skarbonka
+    name: Skarbonka
+    text: Stos odłożonych kwot. Różowa przerywana linia pokazuje, ile byłoby bez drobiazgów.
+  - id: cel
+    name: Cel – 115 zł
+    text: Linia celu. Im mniej odkładamy co tydzień, tym więcej tygodni trzeba, żeby do niej dojść.
+  - id: opis
+    name: Opis
+    text: 'Rachunek tygodnia, stan skarbonki i tydzień, w którym cel zostanie osiągnięty (dalsze tygodnie liczymy jak 4. tydzień).'
+```
 
 - Batonik ze sklepiku za **3,50 zł** kupowany codziennie przez 20 dni kosztuje $20 \cdot 3,50\text{ zł} = \mathbf{70,00\text{ zł}}$ miesięcznie!
 - Jeśli zamiast codziennie kupujesz go tylko w piątki (4 razy w miesiącu), płacisz $4 \cdot 3,50\text{ zł} = \mathbf{14,00\text{ zł}}$.

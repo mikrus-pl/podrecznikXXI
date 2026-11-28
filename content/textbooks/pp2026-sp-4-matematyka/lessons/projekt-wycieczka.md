@@ -46,6 +46,64 @@ Zespół klasowy zebrał prawdziwie wyglądające cenniki od przewoźników, z m
 
 ## Porównujemy trzy gotowe warianty budżetu
 
+```scene
+model: matematyka/budzet-slupki
+title: Koszt na jednego ucznia – trzy warianty
+caption: Każdy słupek to koszt na jednego ucznia, złożony z części. Wybierz wariant i zmień liczbę uczniów – kreskowane części za całą grupę rosną, gdy jedzie mniej osób.
+height: 470
+params: { tryb: wycieczka }
+controls:
+  - id: wariant
+    label: Wariant
+    type: choice
+    options: [{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }]
+  - { id: uczniowie, label: Liczba uczniów, type: slider, min: 20, max: 24, step: 1, value: 24 }
+steps:
+  - title: Wariant 1 – wszystko naraz
+    text: 'Autokar $840 : 24 = 35\text{ zł}$, bilety osobne $52\text{ zł}$, restauracja $29{,}50\text{ zł}$. Razem **116,50 zł** – słupek wystaje ponad linię limitu o $21{,}50\text{ zł}$.'
+    state: { wariant: '1', uczniowie: 24 }
+  - title: Wariant 2 – autokar w budżecie
+    text: 'Ten sam autokar, ale pakiet „Odkrywca” ($34\text{ zł}$ + przewodnik $120 : 24 = 5\text{ zł}$) i bar ($19{,}50\text{ zł}$). Razem **93,50 zł** – zapas tylko $1{,}50\text{ zł}$.'
+    state: { wariant: '2', uczniowie: 24 }
+  - title: Wariant 3 – pociąg z rezerwą
+    text: 'Pociąg $25\text{ zł}$, pakiet z przewodnikiem $39\text{ zł}$, bar $19{,}50\text{ zł}$ i rezerwa $5\text{ zł}$. Razem **88,50 zł** – zapas $6{,}50\text{ zł}$.'
+    state: { wariant: '3', uczniowie: 24 }
+  - title: Co oznaczają kreski?
+    text: 'Kreskowane części płacimy **za całą grupę**: autokar $840\text{ zł}$ i przewodnik $120\text{ zł}$. Na jednego ucznia dzielimy je przez liczbę uczniów. Bilety i obiad płaci każdy osobno.'
+    state: { wariant: '2', uczniowie: 24 }
+  - title: Test choroby – wariant 2
+    text: 'Jedzie tylko 20 uczniów. Autokar: $840 : 20 = 42\text{ zł}$, przewodnik $120 : 20 = 6\text{ zł}$. Razem $42 + 34 + 6 + 19{,}50 = \mathbf{101{,}50\text{ zł}}$ – ponad limit!'
+    state: { wariant: '2', uczniowie: 20 }
+  - title: Test choroby – wariant 3
+    text: 'Pociąg kosztuje $25\text{ zł}$ od osoby, więc się nie zmienia. Rośnie tylko przewodnik: $25 + 34 + 6 + 19{,}50 + 5 = \mathbf{89{,}50\text{ zł}}$ – nadal w limicie.'
+    state: { wariant: '3', uczniowie: 20 }
+  - title: Twoja kolej
+    text: 'Wybierz wariant 2 i przesuwaj suwak od 24 w dół. Przy ilu uczniach słupek po raz pierwszy przekroczy linię 95 zł?'
+    state: { wariant: '2', uczniowie: 24 }
+parts:
+  - id: transport
+    name: Transport
+    text: 'Autokar $840\text{ zł}$ za cały pojazd (kreski – dzielimy przez liczbę uczniów) albo pociąg $25\text{ zł}$ od osoby.'
+  - id: atrakcje
+    name: Atrakcje
+    text: 'Bilety osobne $52\text{ zł}$ albo pakiet „Odkrywca” $34\text{ zł}$ i przewodnik $120\text{ zł}$ za grupę (kreskowany kawałek).'
+  - id: posilek
+    name: Posiłek
+    text: 'Restauracja $29{,}50\text{ zł}$ albo bar grupowy $19{,}50\text{ zł}$ – za każdego ucznia.'
+  - id: rezerwa
+    name: Rezerwa
+    text: '$5\text{ zł}$ na lody albo nieprzewidziane wydatki – tylko w wariancie 3.'
+  - id: limit
+    name: Limit 95 zł
+    text: Słupek nie może wystawać ponad tę linię – tyle najwyżej może zapłacić jeden uczeń.
+  - id: rozliczenie
+    name: Rozliczenie wariantu
+    text: Wszystkie części wybranego wariantu, suma na ucznia, zapas albo przekroczenie i koszt całej klasy.
+  - id: koszt-staly
+    name: Koszt za całą grupę
+    text: 'Kwotę za całą grupę dzielimy przez liczbę uczniów. Mniej uczniów – większa część na każdego.'
+```
+
 Zobacz, jak klasa IVc zestawiła trzy propozycje w jednej tabeli:
 
 | Wariant wycieczki | Skład wariantu | Koszt całej klasy | Koszt na 1 ucznia | Czy mieści się w 95 zł? |
