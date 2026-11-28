@@ -31,6 +31,64 @@ text: 'Jeśli znaki $\le$, $\ge$, $\in$ albo nazwy zbiorów $\mathbb{Z}$ i $\mat
 
 Wróćmy do drugiego przykładu ze zniżką w kinie: „powyżej 12 lat, ale poniżej 18 lat”. Czy osoba mająca dokładnie 12 lat dostaje zniżkę? Słowo „powyżej” mówi: **nie** – sama dwunastka nie wchodzi. A jeśli regulamin brzmi „od 12 do 18 lat włącznie”? Wtedy i 12, i 18 **wchodzą** do przedziału.
 
+```scene
+model: matematyka/przedzialy
+title: Przedział na osi – krańce i nieskończoność
+caption: Przeciągnij punkt x po osi albo przesuń suwak. W trybie „porównanie” dwa przedziały mają te same liczby graniczne, ale odwrotne krańce.
+height: 420
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: przedzial
+    options:
+      - { value: przedzial, label: jeden przedział }
+      - { value: porownanie, label: porównanie krańców }
+  - { id: x, label: Liczba x, type: slider, min: -8, max: 8, step: 0.1, value: 1.4 }
+  - { id: lewy, label: Lewy kraniec, type: slider, min: -8, max: 8, step: 0.5, value: 1 }
+  - { id: prawy, label: Prawy kraniec, type: slider, min: -8, max: 8, step: 0.5, value: 3 }
+  - { id: lewyDomkniety, label: Lewy kraniec domknięty, type: toggle, value: true }
+  - { id: prawyDomkniety, label: Prawy kraniec domknięty, type: toggle, value: true }
+  - { id: lewyNieskonczony, label: W lewo bez końca, type: toggle, value: false }
+  - { id: nieskonczonosc, label: W prawo bez końca, type: toggle, value: false }
+steps:
+  - title: Kawałek osi bez dziur
+    text: 'Zaznaczony odcinek to **wszystkie** liczby od $1$ do $3$. Przeciągnij punkt $x$: należy i $1{,}5$, i $2$, i $\sqrt{2} \approx 1{,}41$, i $\frac{7}{3} \approx 2{,}33$. Przedział nie ma dziur.'
+    focus: przedzial
+    state: { tryb: przedzial, lewy: 1, prawy: 3, lewyDomkniety: true, prawyDomkniety: true, lewyNieskonczony: false, nieskonczonosc: false, nierownoscNajpierw: false, x: 1.4 }
+  - title: Te same granice, inne krańce
+    text: 'U góry $\langle 1; 3 \rangle$ – pełne kółka, u dołu $(1; 3)$ – puste. Punkt $x = 3$ leży w tym samym miejscu, a jednak do górnego przedziału **należy**, a do dolnego **nie**.'
+    state: { tryb: porownanie, lewy: 1, prawy: 3, lewyDomkniety: true, prawyDomkniety: true, lewyNieskonczony: false, nieskonczonosc: false, nierownoscNajpierw: false, x: 3 }
+  - title: Tuż przy granicy
+    text: 'Liczba $2{,}9$ należy do **obu** przedziałów. Różnica dotyczy tylko jednej liczby – samego krańca. Przesuń $x$ na $1$ i sprawdź lewy kraniec.'
+    state: { tryb: porownanie, lewy: 1, prawy: 3, lewyDomkniety: true, prawyDomkniety: true, lewyNieskonczony: false, nieskonczonosc: false, nierownoscNajpierw: false, x: 2.9 }
+  - title: Bez końca w prawo
+    text: '„Co najmniej $-3^\circ\text{C}$” to $x \ge -3$. Pełne kółko w $-3$ i półprosta w prawo bez końca: $\langle -3; +\infty)$. Przy $+\infty$ nawias jest zawsze okrągły.'
+    focus: prawy-kraniec
+    state: { tryb: przedzial, lewy: -3, prawy: 8, lewyDomkniety: true, prawyDomkniety: false, lewyNieskonczony: false, nieskonczonosc: true, nierownoscNajpierw: true, x: 6 }
+  - title: Bez końca w lewo
+    text: 'Nierówność $5 > x$ czytamy od strony $x$: $x < 5$. Puste kółko w $5$ i półprosta w lewo: $(-\infty; 5)$.'
+    focus: lewy-kraniec
+    state: { tryb: przedzial, lewy: -8, prawy: 5, lewyDomkniety: false, prawyDomkniety: false, lewyNieskonczony: true, nieskonczonosc: false, nierownoscNajpierw: true, x: -6 }
+  - title: Cała oś
+    text: 'Gdy obie strony biegną bez końca, dostajemy wszystkie liczby rzeczywiste: $\mathbb{R} = (-\infty; +\infty)$. Każdy punkt $x$ należy.'
+    focus: przedzial
+    state: { tryb: przedzial, lewy: -8, prawy: 8, lewyDomkniety: false, prawyDomkniety: false, lewyNieskonczony: true, nieskonczonosc: true, nierownoscNajpierw: false, x: -4.5 }
+parts:
+  - id: przedzial
+    name: Przedział
+    text: Wszystkie liczby rzeczywiste między krańcami – odcinek albo półprosta, bez dziur.
+  - id: lewy-kraniec
+    name: Lewy kraniec
+    text: 'Pełne kółko i $\langle$ – kraniec należy ($\le$). Puste kółko i $($ – nie należy ($<$). Przy $-\infty$ zawsze $($.'
+  - id: prawy-kraniec
+    name: Prawy kraniec
+    text: 'Pełne kółko i $\rangle$ – kraniec należy ($\le$). Puste kółko i $)$ – nie należy ($<$). Przy $+\infty$ zawsze $)$.'
+  - id: punkt
+    name: Punkt x
+    text: 'Przeciągnij go: napis pokazuje, czy $x \in$ przedziału, czy $x \notin$.'
+```
+
 W matematyce tę jedną różnicę – czy granica (czyli **kraniec przedziału**) należy do zbioru, czy nie – pokazujemy na dwa sposoby: kształtem **nawiasu** oraz **kółkiem na osi liczbowej**.
 
 - **Kraniec otwarty** (liczba graniczna **nie należy** do przedziału):
@@ -92,6 +150,61 @@ Nierówność podwójna, na przykład $-2 < x \le 5$, to skrót od dwóch warunk
 $$
 x \in (-2; 5\rangle
 $$
+
+```scene
+model: matematyka/przedzialy
+title: Nierówność podwójna i liczby całkowite
+caption: Włącz „liczby całkowite”, a scena zaznaczy wszystkie liczby całkowite z przedziału i policzy je. Suwakami zmieniasz krańce.
+height: 420
+controls:
+  - { id: lewy, label: Lewy kraniec, type: slider, min: -8, max: 8, step: 0.1, value: -2 }
+  - { id: prawy, label: Prawy kraniec, type: slider, min: -8, max: 8, step: 0.1, value: 5 }
+  - { id: lewyDomkniety, label: Lewy kraniec domknięty, type: toggle, value: false }
+  - { id: prawyDomkniety, label: Prawy kraniec domknięty, type: toggle, value: true }
+  - { id: calkowite, label: Pokaż liczby całkowite, type: toggle, value: false }
+  - { id: x, label: Liczba x, type: slider, min: -8, max: 8, step: 0.1, value: 0 }
+steps:
+  - title: Dwa warunki naraz
+    text: '$-2 < x \le 5$ to „$x$ większe od $-2$ **i** mniejsze lub równe $5$”. Na osi – jeden odcinek: $x \in (-2; 5\rangle$.'
+    focus: przedzial
+    state: { tryb: przedzial, lewy: -2, prawy: 5, lewyDomkniety: false, prawyDomkniety: true, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: true, calkowite: false, x: 0 }
+  - title: Lewy kraniec odpada
+    text: 'Przy $-2$ stoi znak $<$ i puste kółko, więc sama liczba $-2$ do przedziału **nie należy**.'
+    focus: lewy-kraniec
+    state: { tryb: przedzial, lewy: -2, prawy: 5, lewyDomkniety: false, prawyDomkniety: true, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: true, calkowite: false, x: -2 }
+  - title: Prawy kraniec zostaje
+    text: 'Przy $5$ stoi znak $\le$ i pełne kółko – piątka **należy**.'
+    focus: prawy-kraniec
+    state: { tryb: przedzial, lewy: -2, prawy: 5, lewyDomkniety: false, prawyDomkniety: true, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: true, calkowite: false, x: 5 }
+  - title: Liczby całkowite w (−2; 5⟩
+    text: 'Zaczynamy od $-1$ (bo $-2$ odpada), kończymy na $5$ (bo należy): $-1, 0, 1, 2, 3, 4, 5$ – razem $7$ liczb.'
+    focus: calkowite
+    state: { tryb: przedzial, lewy: -2, prawy: 5, lewyDomkniety: false, prawyDomkniety: true, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: false, calkowite: true }
+  - title: Krańce ułamkowe
+    text: 'W $(-1{,}6; 2{,}3)$ są liczby całkowite $-1, 0, 1, 2$. Liczba $-2$ leży na lewo od $-1{,}6$, więc odpada.'
+    focus: calkowite
+    state: { tryb: przedzial, lewy: -1.6, prawy: 2.3, lewyDomkniety: false, prawyDomkniety: false, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: false, calkowite: true }
+  - title: Nieskończenie wiele – i ani jednej całkowitej
+    text: 'Przedział $(1{,}2; 1{,}9)$ ma nieskończenie wiele liczb rzeczywistych, ale **żadnej** całkowitej. Przesuń suwaki krańców i policz liczby całkowite w innych przedziałach.'
+    focus: calkowite
+    state: { tryb: przedzial, lewy: 1.2, prawy: 1.9, lewyDomkniety: false, prawyDomkniety: false, nieskonczonosc: false, lewyNieskonczony: false, nierownoscNajpierw: false, calkowite: true }
+parts:
+  - id: przedzial
+    name: Przedział
+    text: 'Nierówność podwójna opisuje jeden odcinek osi: oba warunki naraz.'
+  - id: lewy-kraniec
+    name: Lewy kraniec
+    text: 'Znak $<$ – puste kółko, kraniec odpada. Znak $\le$ – pełne kółko, kraniec należy.'
+  - id: prawy-kraniec
+    name: Prawy kraniec
+    text: 'Znak $<$ – puste kółko, kraniec odpada. Znak $\le$ – pełne kółko, kraniec należy.'
+  - id: punkt
+    name: Punkt x
+    text: 'Pokazuje, czy wybrana liczba należy do przedziału (gdy liczby całkowite są wyłączone).'
+  - id: calkowite
+    name: Liczby całkowite
+    text: 'Niebieskie kropki to liczby całkowite z przedziału, a pod osią – ich lista i liczba.'
+```
 
 W zadaniach bardzo często pada pytanie: **ile liczb całkowitych należy do danego przedziału** (albo jaka jest najmniejsza/największa z nich)? Tutaj najłatwiej o błąd o $1$ na otwartym krańcu. Trzymaj się prostego planu:
 

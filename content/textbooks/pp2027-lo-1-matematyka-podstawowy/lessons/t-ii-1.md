@@ -87,6 +87,77 @@ $$
 
 Po co nam ta umiejętność? Już za dwie lekcje zobaczysz, że dzięki wyłączaniu przed nawias rozwiązujesz równania kwadratowe (np. $6x^3 - 9x^2 = 0$) w 5 sekund i błyskawicznie skracasz ułamki algebraiczne.
 
+```scene
+model: matematyka/wylaczanie-przed-nawias
+title: Wyłączanie przed nawias = sklejanie prostokątów
+caption: 'Każdy składnik sumy to prostokąt. Wspólny bok (po lewej) wychodzi przed nawias, a drugie boki trafiają do nawiasu. Przy jednomianach rysunek jest tabelką – nie w skali.'
+height: 460
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: liczby
+    options:
+      - { value: liczby, label: prostokąty w skali }
+      - { value: 4x2+4x, label: '4x² + 4x' }
+      - { value: 6x3-9x2, label: '6x³ − 9x²' }
+      - { value: 10a2b-15ab2, label: '10a²b − 15ab²' }
+      - { value: 8x4-4x3+12x2, label: '8x⁴ − 4x³ + 12x²' }
+      - { value: -5x-10, label: '−5x − 10' }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, step: 1, value: 0 }
+  - { id: a, label: 'Wspólny bok a', type: slider, min: 1, max: 6, step: 1, value: 4 }
+  - { id: b, label: 'Bok b', type: slider, min: 1, max: 6, step: 1, value: 3 }
+  - { id: c, label: 'Bok c', type: slider, min: 1, max: 6, step: 1, value: 5 }
+  - { id: litery, label: Podpisy literami, type: toggle, value: false }
+steps:
+  - title: Dwa prostokąty
+    text: 'Prostokąt $4 \times 3$ i prostokąt $4 \times 5$. Razem mają $4 \cdot 3 + 4 \cdot 5 = 12 + 20 = 32$ kratki.'
+    focus: skladniki
+    state: { przyklad: liczby, etap: 0, a: 4, b: 3, c: 5, litery: false }
+  - title: Wspólny bok
+    text: 'Oba prostokąty mają bok tej samej długości: $4$. To jest **wspólny czynnik** obu iloczynów.'
+    focus: wspolny-czynnik
+    state: { przyklad: liczby, etap: 2, a: 4, b: 3, c: 5, litery: false }
+  - title: Sklejamy
+    text: 'Dosuwamy prostokąty do siebie: powstaje jeden prostokąt o bokach $4$ i $3 + 5$. Stąd $4 \cdot 3 + 4 \cdot 5 = 4 \cdot (3 + 5) = 32$. Zmień suwaki – sklejenie działa zawsze.'
+    state: { przyklad: liczby, etap: 4, a: 4, b: 3, c: 5, litery: false }
+  - title: To samo literami
+    text: 'Dla dowolnych długości: $ab + ac = a(b + c)$. Wyłączanie przed nawias to prawo rozdzielności czytane od prawej do lewej.'
+    focus: zapis
+    state: { przyklad: liczby, etap: 4, a: 4, b: 3, c: 5, litery: true }
+  - title: 'Jednomiany: tabelka'
+    text: 'Teraz $6x^3 - 9x^2$. Ujemnego pola nie narysujemy w skali, więc rysujemy **tabelkę** w tym samym układzie. Boki są nieznane – szukamy wspólnego.'
+    focus: skladniki
+    state: { przyklad: 6x3-9x2, etap: 0 }
+  - title: Wspólny bok 3x²
+    text: '$\text{NWD}(6, 9) = 3$, a z $x^3$ i $x^2$ zabieramy najniższą potęgę $x^2$. Wspólny bok to $3x^2$.'
+    focus: wspolny-czynnik
+    state: { przyklad: 6x3-9x2, etap: 2 }
+  - title: Drugie boki
+    text: 'Drugi bok = pole : wspólny bok. $\frac{6x^3}{3x^2} = 2x$ oraz $\frac{-9x^2}{3x^2} = -3$. Minus zostaje przy trójce.'
+    focus: nawias
+    state: { przyklad: 6x3-9x2, etap: 3 }
+  - title: Sklejenie i sprawdzenie
+    text: 'Jeden prostokąt: $6x^3 - 9x^2 = 3x^2(2x - 3)$. Sprawdzenie: $3x^2 \cdot 2x = 6x^3$ i $3x^2 \cdot (-3) = -9x^2$.'
+    state: { przyklad: 6x3-9x2, etap: 4 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Suma u góry; od etapu „do nawiasu” – także iloczyn, który z niej powstaje.'
+  - id: wspolny-czynnik
+    name: Wspólny czynnik
+    text: 'Bok wspólny dla wszystkich prostokątów. To on wychodzi przed nawias: NWD współczynników razy wspólne litery w najniższej potędze.'
+  - id: skladniki
+    name: Składniki sumy
+    text: 'Każdy wyraz sumy to jeden prostokąt (jego „pole”). Różowa przerywana ramka – wyraz ze znakiem minus.'
+  - id: nawias
+    name: Drugie boki – nawias
+    text: 'Drugi bok prostokąta = wyraz podzielony przez wspólny czynnik. Po sklejeniu ich suma to zawartość nawiasu.'
+  - id: sprawdzenie
+    name: Sprawdzenie
+    text: 'Wymnażamy wspólny czynnik przez każdy wyraz nawiasu – musi wrócić dokładnie suma z początku.'
+```
+
 ```steps
 title: Wyłączanie jednomianu poza nawias w 4 prostych krokach
 steps:
@@ -109,6 +180,63 @@ done: Ten sam schemat działa dla dwóch, trzech i większej liczby składników
 kind: uwaga
 title: Nie gub jedynki w nawiasie!
 text: 'Co zostanie, gdy z wyrażenia $4x^2 + 4x$ wyłączysz przed nawias cały jednomian $4x$? Pierwszy wyraz daje $\frac{4x^2}{4x} = x$, a drugi daje $\frac{4x}{4x} = \mathbf{1}$ (nie zero!). Dlatego poprawny zapis to $4x(x + 1)$. Sprawdź przez wymnożenie: gdyby w nawiasie zabrakło $+1$, wynik dałby samo $4x^2$ – zniknąłby drugi składnik!'
+```
+
+```scene
+model: matematyka/wylaczanie-przed-nawias
+title: Jedynka, trzy składniki i minus przed nawiasem
+caption: Wybierz przykład i przesuwaj etap od 0 do 4. Tabelka nie jest w skali – liczy się układ boków.
+height: 460
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: 4x2+4x
+    options:
+      - { value: liczby, label: prostokąty w skali }
+      - { value: 4x2+4x, label: '4x² + 4x' }
+      - { value: 6x3-9x2, label: '6x³ − 9x²' }
+      - { value: 10a2b-15ab2, label: '10a²b − 15ab²' }
+      - { value: 8x4-4x3+12x2, label: '8x⁴ − 4x³ + 12x²' }
+      - { value: -5x-10, label: '−5x − 10' }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Gdzie jest jedynka?
+    text: 'Z $4x^2 + 4x$ wyłączamy $4x$. Drugi bok drugiego prostokąta to $\frac{4x}{4x} = 1$ – nie zero!'
+    focus: nawias
+    state: { przyklad: 4x2+4x, etap: 3 }
+  - title: 4x(x + 1)
+    text: 'Bez jedynki w nawiasie drugi prostokąt by zniknął. Sprawdzenie przez wymnożenie oddaje oba składniki.'
+    state: { przyklad: 4x2+4x, etap: 4 }
+  - title: Dwie litery
+    text: 'W $10a^2b - 15ab^2$: $\text{NWD}(10, 15) = 5$, z liter $a$ i $b$ bierzemy najniższe potęgi. Wspólny bok to $5ab$.'
+    focus: wspolny-czynnik
+    state: { przyklad: 10a2b-15ab2, etap: 2 }
+  - title: 5ab(2a − 3b)
+    text: 'Drugie boki: $2a$ i $-3b$. Po sklejeniu: $10a^2b - 15ab^2 = 5ab(2a - 3b)$.'
+    state: { przyklad: 10a2b-15ab2, etap: 4 }
+  - title: Trzy składniki
+    text: 'Trzy prostokąty, ten sam wspólny bok $4x^2$: $8x^4 - 4x^3 + 12x^2 = 4x^2(2x^2 - x + 3)$.'
+    state: { przyklad: 8x4-4x3+12x2, etap: 4 }
+  - title: Wyłączamy minus
+    text: 'Z $-5x - 10$ wyłączamy $-5$. Dzielenie przez liczbę ujemną odwraca znaki: w nawiasie jest $x + 2$, czyli $-5(x + 2)$.'
+    state: { przyklad: -5x-10, etap: 4 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Suma u góry; od etapu „do nawiasu” – także iloczyn, który z niej powstaje.'
+  - id: wspolny-czynnik
+    name: Wspólny czynnik
+    text: 'Bok wspólny dla wszystkich prostokątów. To on wychodzi przed nawias: NWD współczynników razy wspólne litery w najniższej potędze.'
+  - id: skladniki
+    name: Składniki sumy
+    text: 'Każdy wyraz sumy to jeden prostokąt (jego „pole”). Różowa przerywana ramka – wyraz ze znakiem minus.'
+  - id: nawias
+    name: Drugie boki – nawias
+    text: 'Drugi bok prostokąta = wyraz podzielony przez wspólny czynnik. Po sklejeniu ich suma to zawartość nawiasu.'
+  - id: sprawdzenie
+    name: Sprawdzenie
+    text: 'Wymnażamy wspólny czynnik przez każdy wyraz nawiasu – musi wrócić dokładnie suma z początku.'
 ```
 
 Spójrzmy jeszcze na dwa wzorcowe przykłady z wieloma zmiennymi i trzema składnikami:
