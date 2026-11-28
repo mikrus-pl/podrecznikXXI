@@ -27,6 +27,64 @@ title: 'Odruch i łuk odruchowy'
 text: '**Odruch** to automatyczna (mimowolna) reakcja organizmu na konkretny bodziec ze środowiska zewnętrznego lub z wnętrza ciała. **Łuk odruchowy** to anatomiczna droga, którą pokonuje impuls nerwowy od momentu odebrania bodźca aż do wykonania reakcji. Składa się z pięciu stałych elementów.'
 ```
 
+```scene
+model: biologia/luk-odruchowy
+title: Pięć przystanków impulsu
+caption: 'Schemat nie zachowuje proporcji – rdzeń kręgowy narysowano w przekroju i w powiększeniu. Bursztynowa kropka to impuls nerwowy. Czas biegnie 25 razy wolniej niż naprawdę.'
+height: 460
+start: steps
+params: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false }
+controls:
+  - { id: czas, label: Czas od dotknięcia, type: slider, min: 0, max: 60, step: 1, value: 0, unit: ms }
+steps:
+  - title: Dotyk gorącego garnka
+    text: 'Dłoń leży na brzegu gorącego garnka. W skórze dłoni czeka **receptor** – czujnik bólu i temperatury. Stoper stoi na zerze.'
+    focus: receptor
+    state: { czas: 0 }
+  - title: 1. Receptor zamienia ciepło na impuls
+    text: 'Receptor odbiera bodziec i wytwarza **impuls nerwowy** (bursztynowa kropka). Od tej chwili liczymy czas.'
+    focus: receptor
+    state: { czas: 2 }
+  - title: 2. Neuron czuciowy niesie impuls do rdzenia
+    text: 'Impuls biegnie długim włóknem **neuronu czuciowego** (aferentnego) – z dłoni przez przedramię i ramię aż do rdzenia kręgowego. To ok. 15 ms.'
+    focus: neuron-czuciowy
+    state: { czas: 9 }
+  - title: 3. Ośrodek w rdzeniu kręgowym
+    text: 'W istocie szarej rdzenia impuls przechodzi na **neuron pośredniczący**. To on przekazuje sygnał dalej – i jednocześnie wysyła jego kopię w górę, do mózgu.'
+    focus: neuron-posredniczacy
+    state: { czas: 18 }
+  - title: 4. Neuron ruchowy wraca do ręki
+    text: '**Neuron ruchowy** (eferentny) wyprowadza polecenie z rdzenia z powrotem do kończyny.'
+    focus: neuron-ruchowy
+    state: { czas: 29 }
+  - title: 5. Efektor – mięsień zgina łokieć
+    text: '**Mięsień dwugłowy ramienia** kurczy się i odciąga dłoń od garnka. Od dotknięcia minęło ok. 40 ms. Przesuń suwak czasu w przód i w tył, żeby obejrzeć całą trasę jeszcze raz.'
+    focus: efektor
+    state: { czas: 60 }
+parts:
+  - id: receptor
+    name: Receptor
+    text: 'Zakończenia nerwowe w skórze dłoni, wrażliwe na ból i wysoką temperaturę. Zamieniają energię bodźca na impuls nerwowy.'
+  - id: neuron-czuciowy
+    name: Neuron czuciowy (aferentny)
+    text: 'Przewodzi impuls **do** ośrodka – z receptora w dłoni do rdzenia kręgowego. Zgrubienie przy rdzeniu to skupisko ciał tych neuronów.'
+  - id: rdzen
+    name: Rdzeń kręgowy – ośrodek odruchu
+    text: 'Tu, w istocie szarej, zamyka się łuk odruchu cofnięcia ręki. Mózg nie musi niczego decydować.'
+  - id: neuron-posredniczacy
+    name: Neuron pośredniczący
+    text: 'Łączy neuron czuciowy z ruchowym. Wysyła też kopię sygnału w górę rdzenia, do mózgu.'
+  - id: neuron-ruchowy
+    name: Neuron ruchowy (eferentny)
+    text: 'Przewodzi polecenie **z** ośrodka do efektora – z rdzenia kręgowego do mięśnia ramienia.'
+  - id: efektor
+    name: Efektor – mięsień dwugłowy ramienia
+    text: 'Narząd wykonawczy. Kurczy się, zgina rękę w łokciu i odciąga dłoń od gorącego garnka.'
+  - id: garnek
+    name: Bodziec – gorący garnek
+    text: 'Wysoka temperatura to bodziec, na który odpowiada cały łuk odruchowy.'
+```
+
 Prześledź tę pięcioetapową trasę dokładnie w chwili, gdy palce dotykają gorącego garnka:
 
 ```steps
@@ -59,6 +117,61 @@ text: 'Zapamiętaj pierwsze litery: neuron **A**ferentny (**A**dresat to ośrode
 Warto znać jeszcze jeden drobny, ale ważny szczegół: w najprostszym odruchu – **odruchu kolanowym** (lekkie uderzenie młoteczkiem poniżej rzepki powoduje wyprost podudzia) – neuron czuciowy łączy się w rdzeniu kręgowym **bezpośrednio** z neuronem ruchowym, bez neuronu pośredniczącego. Taki łuk nazywa się **dwuneuronowym** (jednosynaptycznym). W bardziej złożonych odruchach (jak cofnięcie ręki od gorącego garnka) między neuronem czuciowym a ruchowym pracują jeden lub więcej **neuronów pośredniczących** – to łuk **wieloneuronowy**.
 
 ## Rdzeń kręgowy jako skrót ratunkowy: skąd się bierze opóźniony ból?
+
+```scene
+model: biologia/luk-odruchowy
+title: Wyścig dwóch impulsów
+caption: 'Naciśnij „Dotknij garnka” i patrz na stoper. Czasy w modelu – 40 ms i 250 ms – leżą w przedziałach podanych w lekcji (30–50 ms i 200–300 ms); u różnych osób trochę się różnią. Ruch 25 razy wolniejszy niż naprawdę, proporcje umowne.'
+height: 480
+start: steps
+params: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false, odtwarzaj: false }
+controls:
+  - { id: czas, label: Czas od dotknięcia, type: slider, min: 0, max: 300, step: 1, value: 0, unit: ms }
+  - { id: przerwijCzuciowy, label: Przerwij neuron czuciowy, type: toggle, value: false }
+  - { id: przerwijRuchowy, label: Przerwij neuron ruchowy, type: toggle, value: false }
+steps:
+  - title: Dwie drogi naraz
+    text: 'Naciśnij w scenie **„Dotknij garnka”**. Z neuronu pośredniczącego wyruszają dwa impulsy: jeden do mięśnia ramienia, drugi w górę rdzenia – do mózgu. Kto będzie pierwszy?'
+    state: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: 40 ms – ręka już ucieka
+    text: 'Pętla **dłoń → rdzeń kręgowy → mięsień** jest krótka. Po ok. 40 ms dłoń odrywa się od garnka. Impuls do mózgu dopiero zaczął wędrówkę w górę rdzenia.'
+    state: { czas: 40, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: Przystanek we wzgórzu
+    text: 'Kopia sygnału dociera do **wzgórza** w mózgu i jest tam przełączana na kolejne neurony. Dłoń jest już daleko od garnka, a Ty wciąż nic nie czujesz.'
+    focus: droga-do-mozgu
+    state: { czas: 130, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: 250 ms – „Parzy!”
+    text: 'Dopiero gdy impuls zostanie przetworzony w **korze czuciowej**, pojawia się świadome odczucie bólu – po ok. 250 ms, ponad sześć razy później niż ruch ręki.'
+    state: { czas: 250, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: Przerwany neuron czuciowy
+    text: 'Impuls z receptora zatrzymuje się w miejscu przerwania. Do rdzenia nic nie dociera, więc **nie ma ani odruchu, ani bólu** – dłoń parzy się, a osoba tego nie czuje.'
+    state: { czas: 300, przerwijCzuciowy: true, przerwijRuchowy: false }
+  - title: Przerwany neuron ruchowy
+    text: 'Najpierw przewidź: co się stanie? Potem naciśnij „Dotknij garnka”. Rdzeń i mózg dostają sygnał, więc ból **jest** odczuwany po 250 ms, ale polecenie nie dociera do mięśnia – dłoń zostaje na garnku.'
+    state: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: true }
+parts:
+  - id: stoper
+    name: Stoper
+    text: 'Liczy milisekundy od dotknięcia garnka i zapisuje dwa zdarzenia: cofnięcie dłoni i świadome odczucie bólu.'
+  - id: rdzen
+    name: Rdzeń kręgowy – skrót ratunkowy
+    text: 'Łuk odruchowy zamyka się tutaj. Rdzeń uruchamia mięsień, zanim mózg w ogóle dowie się o bodźcu.'
+  - id: droga-do-mozgu
+    name: Droga w górę rdzenia
+    text: 'Kopia sygnału wędruje w górę rdzenia do wzgórza i kory. Droga jest dłuższa i ma więcej przełączeń między neuronami, więc trwa dłużej.'
+  - id: kora
+    name: Kora czuciowa mózgu
+    text: 'Tu powstaje świadome odczucie bólu i myśl „parzy!”. Dzieje się to ok. 200–300 ms po dotknięciu.'
+  - id: neuron-czuciowy
+    name: Neuron czuciowy
+    text: 'Jedyna droga sygnału z dłoni. Gdy jest przerwany, nie działa ani odruch, ani czucie bólu.'
+  - id: neuron-ruchowy
+    name: Neuron ruchowy
+    text: 'Jedyna droga polecenia do mięśnia. Gdy jest przerwany, ból jest odczuwany, ale ręka się nie cofa.'
+  - id: efektor
+    name: Mięsień dwugłowy ramienia
+    text: 'Efektor odruchu. Jego skurcz zgina łokieć i odciąga dłoń.'
+```
 
 Dlaczego zatem czujesz ból chwilę **po** tym, jak dłoń już odskoczyła? Wszystko zależy od długości trasy i liczby synaps:
 

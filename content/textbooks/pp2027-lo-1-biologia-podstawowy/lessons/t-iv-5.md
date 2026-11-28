@@ -32,6 +32,70 @@ Na końcach rozgałęzień oskrzelików znajdują się setki milionów cienkośc
 
 ## Serce i dwa obiegi krwi: podwójna pompa bez mieszania strumieni
 
+```scene
+model: biologia/transport-we-krwi
+title: Dwa obiegi i ich ładunki
+caption: 'Schemat, nie mapa ciała. Serce widać od przodu, więc jego prawa połowa (PP – prawy przedsionek, PK – prawa komora) jest po lewej stronie rysunku; LP i LK to lewy przedsionek i lewa komora. Krew odtlenowaną rysujemy umownie na niebiesko. Uproszczenia: w ciele sieci naczyń mięśni i jelita leżą obok siebie, a krew z jelita płynie najpierw żyłą wrotną do wątroby (tu pominiętej).'
+height: 480
+start: steps
+params: { wysilek: 0, ladunek: wszystko, odtwarzaj: false }
+controls:
+  - id: ladunek
+    label: Ładunek
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: wszystkie }
+      - { value: tlen, label: tlen }
+      - { value: co2, label: CO₂ }
+      - { value: glukoza, label: glukoza }
+      - { value: limfa, label: limfa i tłuszcze }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Dwie pompy w jednym sercu
+    text: 'Prawa połowa serca (PP, PK) tłoczy krew **odtlenowaną** do płuc, lewa (LP, LK) – krew **utlenowaną** do całego ciała. Przegroda między nimi sprawia, że oba strumienie się nie mieszają.'
+    state: { ladunek: wszystko, odtwarzaj: false }
+  - title: Obieg płucny
+    text: 'Prawa komora wypycha krew **tętnicą płucną** do płuc. W naczyniach włosowatych pęcherzyków krew oddaje CO₂ i zabiera O₂, a **żyłami płucnymi** wraca do lewego przedsionka.'
+    focus: obieg-plucny
+    state: { ladunek: tlen, odtwarzaj: false }
+  - title: Obieg ustrojowy
+    text: 'Lewa komora – ma najgrubszą ścianę – tłoczy krew do **aorty**. W naczyniach włosowatych mięśni i jelita zachodzi wymiana, a krew wraca **żyłami głównymi** do prawego przedsionka.'
+    focus: obieg-ustrojowy
+    state: { ladunek: tlen, odtwarzaj: false }
+  - title: Tlen jedzie w erytrocytach
+    text: 'Czerwone krążki to **erytrocyty**. W płucach hemoglobina wiąże tlen (jaskrawy kolor), w mięśniach go oddaje (kolor ciemnieje). Tak płynie ok. 98% tlenu.'
+    state: { ladunek: tlen, odtwarzaj: false }
+  - title: CO₂ wraca w osoczu
+    text: 'Fioletowe kropki to jony **HCO₃⁻**. Powstają z CO₂ w tkankach i płyną w **osoczu** – tak wraca do płuc ok. 70% dwutlenku węgla. W płucach znów stają się CO₂ i wylatują z wydechem.'
+    state: { ladunek: co2, odtwarzaj: false }
+  - title: Glukoza też płynie w osoczu
+    text: 'Żółte romby to **glukoza**. Wchłania się w jelicie cienkim prosto do krwi, płynie rozpuszczona w osoczu i trafia m.in. do pracujących mięśni.'
+    state: { ladunek: glukoza, odtwarzaj: false }
+parts:
+  - id: prawa-polowa
+    name: Prawa połowa serca
+    text: 'Prawy przedsionek przyjmuje krew odtlenowaną z żył głównych, prawa komora tłoczy ją do płuc.'
+  - id: lewa-polowa
+    name: Lewa połowa serca
+    text: 'Lewy przedsionek przyjmuje krew utlenowaną z płuc, lewa komora – o najgrubszej ścianie – tłoczy ją do całego ciała.'
+  - id: obieg-plucny
+    name: Obieg płucny (mały)
+    text: 'Prawa komora → tętnica płucna → płuca → żyły płucne → lewy przedsionek. Tętnica płucna niesie krew odtlenowaną!'
+  - id: obieg-ustrojowy
+    name: Obieg ustrojowy (duży)
+    text: 'Lewa komora → aorta → tętnice → naczynia włosowate narządów → żyły główne → prawy przedsionek.'
+  - id: pluca
+    name: Płuca – pęcherzyki płucne
+    text: 'W naczyniach włosowatych oplatających pęcherzyki O₂ przechodzi do krwi, a CO₂ – do powietrza. Działa tu dyfuzja.'
+  - id: miesnie
+    name: Naczynia włosowate mięśni
+    text: 'Erytrocyty oddają tlen, osocze dowozi glukozę, a krew zabiera CO₂ – jako jony HCO₃⁻.'
+  - id: jelito
+    name: Naczynia włosowate jelita
+    text: 'Glukoza i aminokwasy wchłaniają się do krwi, a tłuszcze – do naczyń limfatycznych.'
+```
+
 Serce ssaka to mięśniowa **podwójna pompa** podzielona szczelną przegrodą na część prawą i lewą (dwa przedsionki i dwie komory), dzięki czemu krew bogata w tlen nie miesza się z krwią odtlenowaną. Jednokierunkowy przepływ zapewniają **zastawki** (przedsionkowo-komorowe i półksiężycowate), które otwierają się tylko w jedną stronę jak wahadłowe drzwi z blokadą.
 
 1. **Obieg mały (płucny) – stacja wymiany gazów:** prawa komora tłoczy krew odtlenowaną przez **tętnicę płucną** do płuc. W naczyniach włosowatych pęcherzyków krew oddaje $\text{CO}_2$ i pobiera $\text{O}_2$, po czym **żyłami płucnymi** wraca do lewego przedsionka.
@@ -59,6 +123,69 @@ Krew składa się z płynnego **osocza** (głównie woda, białka, sole mineraln
 | **zbędne produkty przemiany materii** | mocznik (powstający z rozkładu białek), kwas moczowy, kreatynina | rozpuszczone w **osoczu** krwi | z wątroby i mięśni → do **nerek**, które odfiltrowują je i wydalają z moczem |
 
 ### Układ limfatyczny – cichy partner krwiobiegu
+
+```scene
+model: biologia/transport-we-krwi
+title: Limfa i wysiłek
+caption: 'Schemat, nie mapa ciała. Serce widać od przodu, więc jego prawa połowa (PP – prawy przedsionek, PK – prawa komora) jest po lewej stronie rysunku; LP i LK to lewy przedsionek i lewa komora. Krew odtlenowaną rysujemy umownie na niebiesko. Uproszczenia: w ciele sieci naczyń mięśni i jelita leżą obok siebie, a krew z jelita płynie najpierw żyłą wrotną do wątroby (tu pominiętej). Tętno, oddechy i przepływ to typowe wartości dla młodej, zdrowej osoby.'
+height: 480
+start: steps
+params: { wysilek: 0, ladunek: limfa, odtwarzaj: false }
+controls:
+  - { id: wysilek, label: Wysiłek fizyczny, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - id: ladunek
+    label: Ładunek
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: wszystkie }
+      - { value: tlen, label: tlen }
+      - { value: co2, label: CO₂ }
+      - { value: glukoza, label: glukoza }
+      - { value: limfa, label: limfa i tłuszcze }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Osobna droga – limfa
+    text: 'Zielona rurka to **naczynie limfatyczne**. Zaczyna się ślepo między komórkami mięśni i jelita, zbiera nadmiar płynu tkankowego i płynie tylko w jedną stronę – ku dużej żyle przy sercu.'
+    focus: limfa
+    state: { wysilek: 0, ladunek: limfa, odtwarzaj: true }
+  - title: Tłuszcze jadą limfą
+    text: 'Kremowe kropelki to **tłuszcze** wchłonięte w jelicie cienkim. Nie trafiają od razu do krwi – najpierw płyną z limfą i dopiero przy sercu wpadają do żyły.'
+    state: { wysilek: 0, ladunek: limfa, odtwarzaj: true }
+  - title: Węzeł chłonny – stacja kontroli
+    text: 'Po drodze limfa przepływa przez **węzły chłonne**. Limfocyty i makrofagi wyłapują tu bakterie i wirusy.'
+    focus: wezel
+    state: { wysilek: 0, ladunek: limfa, odtwarzaj: false }
+  - title: Spoczynek
+    text: 'W spoczynku serce bije ok. 70 razy na minutę, oddychamy ok. 14 razy na minutę, a serce przepompowuje ok. 5 litrów krwi na minutę.'
+    state: { wysilek: 0, ladunek: wszystko, odtwarzaj: true }
+  - title: Bieg
+    text: 'Przesuń suwak wysiłku. Przy dużym wysiłku tętno rośnie do ok. 180 /min, oddechy do ok. 45 /min, a przepływ krwi prawie czterokrotnie. Mięśnie zabierają więcej tlenu – krew wracająca z nich jest ciemniejsza.'
+    state: { wysilek: 100, ladunek: tlen, odtwarzaj: true }
+  - title: Pompa mięśniowa
+    text: 'Pracujące mięśnie uciskają żyły i naczynia limfatyczne, a zastawki nie pozwalają płynom się cofać. Dlatego w czasie ruchu limfa płynie szybciej niż w spoczynku.'
+    state: { wysilek: 100, ladunek: limfa, odtwarzaj: true }
+parts:
+  - id: limfa
+    name: Naczynia limfatyczne
+    text: 'Jednokierunkowa droga powrotu płynu tkankowego – dziennie ok. 2–4 litry. Zastawki nie pozwalają limfie się cofać; uchodzi do dużych żył przy sercu.'
+  - id: wezel
+    name: Węzeł chłonny
+    text: 'Stacja kontroli z limfocytami i makrofagami. Podczas infekcji węzły powiększają się i bolą.'
+  - id: jelito
+    name: Jelito cienkie
+    text: 'Glukoza wchłania się do krwi, tłuszcze (w chylomikronach) – do limfy.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Przy wysiłku zużywają dużo więcej tlenu i glukozy i wytwarzają więcej CO₂.'
+  - id: odczyty
+    name: Tętno, oddechy, przepływ
+    text: 'Odczyty dla wybranego wysiłku. Rosną razem: szybszy oddech dostarcza więcej O₂, szybsze serce szybciej go rozwozi.'
+  - id: lewa-polowa
+    name: Lewa komora
+    text: 'Przy wysiłku kurczy się częściej i mocniej, więc na minutę wypycha do aorty kilka razy więcej krwi.'
+```
+
 
 Podczas przepływu krwi przez naczynia włosowate pod wpływem ciśnienia część osocza przesącza się przez ściany naczyń do przestrzeni między komórkami, tworząc **płyn tkankowy**. To z niego komórki bezpośrednio pobierają tlen i glukozę. Większość tego płynu wraca do naczyń włosowatych, ale każdego dnia ok. **2–4 litry** pozostają między tkankami. Gdyby nic go nie odprowadzało, tkanki błyskawicznie uległyby ciężkiemu obrzękowi, a objętość krwi by spadła.
 
