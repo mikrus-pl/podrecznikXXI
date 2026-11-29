@@ -38,6 +38,82 @@ Gałka oczna jest bardzo delikatna, dlatego otacza ją **aparat ochronny oka**:
 
 ## Wnętrze gałki ocznej i droga światła
 
+```scene
+model: biologia/oko-przekroj
+title: Przekrój oka – droga światła
+caption: 'Żółte linie to promienie światła z czubka i z podstawy strzałki. Rysunek nie zachowuje proporcji: odległości przed okiem są mocno skrócone, a załamanie w rogówce i soczewce – przerysowane.'
+height: 480
+start: steps
+params: { odleglosc: 300, akomodacja: true, jasnosc: 50, wada: zdrowe, okulary: brak, panel: ostrosc, promienie: true }
+controls:
+  - { id: odleglosc, label: Odległość przedmiotu, type: slider, min: 25, max: 600, step: 5, value: 300, unit: cm }
+  - { id: promienie, label: Pokaż promienie, type: toggle, value: true }
+steps:
+  - title: Przedmiot przed okiem
+    text: 'Przed okiem stoi przedmiot – jasnozielona strzałka. Światło odbite od niej wpada do oka. Rysujemy tylko kilka promieni: z czubka strzałki i z jej podstawy.'
+    state: { odleglosc: 300, promienie: true }
+  - title: Rogówka
+    text: 'Najpierw światło przechodzi przez przezroczystą, wypukłą **rogówkę**. Popatrz: promienie zmieniają tu kierunek – rogówka mocno je załamuje.'
+    focus: rogowka
+  - title: Tęczówka i źrenica
+    text: 'Za rogówką leży barwna **tęczówka**. Otwór w jej środku to **źrenica** – tylko przez nią promienie wchodzą w głąb oka.'
+    focus: teczowka
+  - title: Soczewka
+    text: 'Tuż za źrenicą jest elastyczna **soczewka**. Załamuje promienie jeszcze raz – tak, żeby spotkały się dokładnie na dnie oka.'
+    focus: soczewka
+  - title: Ciało szkliste
+    text: 'Dalej promienie biegną przez przezroczyste, galaretowate **ciało szkliste**. Wypełnia ono gałkę i utrzymuje jej kulisty kształt.'
+    focus: cialo-szkliste
+  - title: Siatkówka – obraz do góry nogami
+    text: 'Promienie z czubka strzałki trafiają na dół **siatkówki**, a z podstawy – na górę. Na siatkówce powstaje obraz **pomniejszony i odwrócony**. Porównaj okienka „na siatkówce” i „tak widzisz”.'
+  - title: Nerw wzrokowy
+    text: 'Czopki i pręciki w siatkówce zamieniają światło w impulsy nerwowe. **Nerw wzrokowy** zanosi je do mózgu. Dopiero kora wzrokowa w płacie potylicznym „odwraca” obraz – i widzisz strzałkę prosto.'
+    focus: nerw-wzrokowy
+parts:
+  - id: przedmiot
+    name: Przedmiot
+    text: 'To, na co patrzysz. Światło odbite od przedmiotu biegnie do oka.'
+  - id: rogowka
+    name: Rogówka
+    text: 'Przezroczysta, wypukła „szybka” z przodu oka. Chroni oko i najmocniej załamuje promienie światła.'
+  - id: teczowka
+    name: Tęczówka
+    text: 'Barwny pierścień z mięśni – od niej zależy kolor oczu. Zwęża i rozszerza źrenicę.'
+  - id: zrenica
+    name: Źrenica
+    text: 'Otwór w środku tęczówki. Przez źrenicę światło wpada w głąb oka.'
+  - id: soczewka
+    name: Soczewka
+    text: 'Przezroczysta i elastyczna. Zmienia kształt (**akomodacja**), żeby obraz na siatkówce był ostry.'
+  - id: miesien-rzeskowy
+    name: Mięsień rzęskowy
+    text: 'Pierścień drobnych mięśni wokół soczewki. Gdy się napina, soczewka robi się bardziej wypukła.'
+  - id: cialo-szkliste
+    name: Ciało szkliste
+    text: 'Przezroczysta galaretka wypełniająca gałkę oczną. Utrzymuje jej kulisty kształt.'
+  - id: siatkowka
+    name: Siatkówka
+    text: 'Warstwa na dnie oka z milionami fotoreceptorów – **czopków** i **pręcików**. Zamienia światło w impulsy nerwowe.'
+  - id: plamka-zolta
+    name: Plamka żółta
+    text: 'Miejsce najostrzejszego widzenia, naprzeciw źrenicy. Ma najwięcej czopków.'
+  - id: plamka-slepa
+    name: Plamka ślepa
+    text: 'Miejsce, w którym nerw wzrokowy opuszcza oko. Nie ma tu czopków ani pręcików, więc nie odbiera światła.'
+  - id: nerw-wzrokowy
+    name: Nerw wzrokowy
+    text: 'Prowadzi impulsy z siatkówki do kory wzrokowej w płacie potylicznym mózgu.'
+  - id: promienie
+    name: Promienie światła i obraz
+    text: 'Promienie z czubka i z podstawy strzałki krzyżują się w oku, dlatego obraz na siatkówce jest odwrócony.'
+  - id: obraz
+    name: Obraz na siatkówce
+    text: 'Pomniejszony i odwrócony – czubek strzałki jest na dole.'
+  - id: mozg
+    name: Tak widzisz
+    text: 'Mózg odwraca obraz z siatkówki, więc widzisz strzałkę prosto.'
+```
+
 Gałka oczna ma kształt kuli o średnicy około 2,4 cm. Światło odbite od oglądanego przedmiotu wnika do jej wnętrza i po drodze mija kolejne elementy, z których każdy pełni ściśle określone zadanie:
 
 ```steps
@@ -66,6 +142,60 @@ done: 'Oko zbiera światło, ale to mózg naprawdę „widzi”!'
 
 ### Akomodacja – jak oko widzi ostro i z bliska, i z daleka?
 
+```scene
+model: biologia/oko-przekroj
+title: Akomodacja – soczewka zmienia kształt
+caption: 'Przesuwaj strzałkę i patrz na soczewkę i mięsień rzęskowy. Odległości przed okiem są narysowane w dużym skrócie, a zmiany kształtu soczewki – przerysowane.'
+height: 480
+start: steps
+params: { odleglosc: 600, akomodacja: true, jasnosc: 50, wada: zdrowe, okulary: brak, panel: ostrosc, promienie: true }
+controls:
+  - { id: odleglosc, label: Odległość przedmiotu, type: slider, min: 25, max: 600, step: 5, value: 600, unit: cm }
+  - { id: akomodacja, label: Akomodacja, type: toggle, value: true }
+steps:
+  - title: Patrzysz w dal
+    text: 'Strzałka stoi 6 m od oka. **Mięsień rzęskowy** jest rozluźniony, a **soczewka** – płaska. Promienie spotykają się dokładnie na siatkówce: obraz jest ostry.'
+    state: { odleglosc: 600, akomodacja: true }
+  - title: Przedmiot się zbliża
+    text: 'Strzałka jest teraz 1 m od oka. Promienie z bliskiego przedmiotu bardziej się rozchodzą, więc trzeba je mocniej załamać. Mięsień lekko się napina, a soczewka robi się bardziej wypukła.'
+    state: { odleglosc: 100 }
+  - title: Czytanie z bliska
+    text: 'Z odległości 25 cm czytasz książkę. Mięsień jest napięty, soczewka – wypukła i mocno załamuje światło. Obraz znów jest ostry. Taka zmiana kształtu soczewki to **akomodacja**.'
+    state: { odleglosc: 25 }
+    focus: soczewka
+  - title: A gdyby soczewka się nie zmieniła?
+    text: 'Wyłączamy akomodację: soczewka zostaje płaska. Promienie nie zdążą się spotkać – spotkałyby się dopiero **za siatkówką**. Obraz na siatkówce jest rozmyty.'
+    state: { odleglosc: 25, akomodacja: false }
+  - title: Twoja kolej
+    text: 'Włącz akomodację i powoli przesuwaj suwak od 25 cm do 6 m. Kiedy mięsień rzęskowy pracuje najciężej? Od jakiej odległości soczewka jest już prawie płaska?'
+    state: { odleglosc: 50, akomodacja: true }
+parts:
+  - id: przedmiot
+    name: Przedmiot
+    text: 'Strzałka, na którą patrzysz. Suwak zmienia jej odległość od oka.'
+  - id: soczewka
+    name: Soczewka
+    text: 'Elastyczna i przezroczysta. Z bliska robi się bardziej wypukła i mocniej załamuje światło, w dal – spłaszcza się.'
+  - id: miesien-rzeskowy
+    name: Mięsień rzęskowy
+    text: 'Otacza soczewkę. Gdy się napina, soczewka uwypukla się (patrzenie z bliska); gdy się rozluźnia – spłaszcza (patrzenie w dal).'
+  - id: rogowka
+    name: Rogówka
+    text: 'Też załamuje światło – nawet mocniej niż soczewka – ale nie zmienia kształtu.'
+  - id: promienie
+    name: Promienie światła
+    text: 'Muszą spotkać się dokładnie na siatkówce. Wtedy obraz jest ostry.'
+  - id: siatkowka
+    name: Siatkówka
+    text: 'Na niej powstaje obraz. Ostry tylko wtedy, gdy promienie z jednego punktu przedmiotu trafiają w jeden punkt siatkówki.'
+  - id: obraz
+    name: Obraz na siatkówce
+    text: 'Odwrócony i pomniejszony. Rozmywa się, gdy promienie spotykają się przed siatkówką albo za nią.'
+  - id: mozg
+    name: Tak widzisz
+    text: 'Mózg odwraca obraz – widzisz strzałkę prosto. Ostro albo nie – zależy od siatkówki.'
+```
+
 Wyciągnij przed siebie palec i spójrz najpierw na paznokieć, a po chwili na drzewo lub budynek za oknem. Zauważysz, że ostrość przełącza się w ułamku sekundy! To efekt **akomodacji** – zdolności soczewki do zmiany swojego kształtu dzięki pracy otaczających ją drobnych mięśni (mięśnia rzęskowego):
 - gdy patrzysz **na bliski przedmiot** (np. tekst w książce), mięsień napina się, a soczewka staje się bardziej **wypukła (zaokrąglona)** – silniej załamuje światło,
 - gdy patrzysz **w dal** (np. na chmury), mięsień rozluźnia się, a soczewka staje się bardziej **płaska** – słabiej załamuje światło.
@@ -73,6 +203,74 @@ Wyciągnij przed siebie palec i spójrz najpierw na paznokieć, a po chwili na d
 Dlatego długie patrzenie z bliska w ekran lub zeszyt męczy oczy – mięśnie odpowiedzialne za akomodację muszą wtedy bez przerwy pracować w napięciu!
 
 ### Czopki, pręciki, plamka żółta i plamka ślepa
+
+```scene
+model: biologia/oko-przekroj
+title: Źrenica, czopki i pręciki
+caption: 'Suwak zmienia oświetlenie. Na dole: oko z przodu, powiększony fragment siatkówki (różowe czopki, fioletowe pręciki, bursztynowa kropka – receptor wysyła impulsy) i to, co widzisz. Schemat – proporcje umowne.'
+height: 480
+start: steps
+params: { odleglosc: 300, akomodacja: true, jasnosc: 50, wada: zdrowe, okulary: brak, panel: swiatlo, promienie: true }
+controls:
+  - { id: jasnosc, label: Oświetlenie, type: slider, min: 0, max: 100, step: 1, value: 50 }
+steps:
+  - title: Jasny pokój
+    text: 'W jasnym pokoju źrenica ma ok. 5 mm. Pracują **czopki** (różowe) – rozpoznajesz trzy koszulki: czerwoną, zieloną i niebieską.'
+    state: { jasnosc: 50 }
+  - title: Ostre słońce
+    text: 'W ostrym słońcu mięśnie **tęczówki** zwężają **źrenicę** do ok. 2 mm. Do oka wpada mniej światła, więc nie oślepia. W przekroju u góry wiązka promieni też zrobiła się wąska.'
+    state: { jasnosc: 100 }
+    focus: zrenica
+  - title: Czopki widzą barwy
+    text: 'W dobrym świetle pracują **czopki**. Rozróżniają barwy i drobne szczegóły. Pręciki prawie odpoczywają – jest dla nich za jasno.'
+    state: { jasnosc: 80 }
+    focus: czopki
+  - title: Zmierzch
+    text: 'Robi się ciemno: źrenica rozszerza się do ok. 6 mm, żeby wpuścić więcej światła. Czopki pracują coraz słabiej, więc barwy koszulek bledną.'
+    state: { jasnosc: 35 }
+  - title: Prawie ciemno – pracują pręciki
+    text: 'Przy bardzo słabym świetle czopki przestają działać. Pracują **pręciki** – są bardzo czułe, ale nie rozróżniają barw. Widzisz kształty koszulek, ale wszystkie są szare.'
+    state: { jasnosc: 8 }
+    focus: preciki
+  - title: Plamka żółta
+    text: 'Na osi oka, naprzeciw źrenicy, leży **plamka żółta** (żółta kropka w przekroju). Jest tu najwięcej czopków, więc w tym miejscu widzisz najostrzej.'
+    state: { jasnosc: 60 }
+    focus: plamka-zolta
+  - title: Plamka ślepa
+    text: 'Tam, gdzie z oka wychodzi **nerw wzrokowy**, jest **plamka ślepa**. Nie ma w niej ani czopków, ani pręcików, więc światło, które tu pada, nie jest odbierane.'
+    focus: plamka-slepa
+parts:
+  - id: teczowka
+    name: Tęczówka
+    text: 'Barwny pierścień z mięśni. Zwęża źrenicę w jasnym świetle i rozszerza w ciemności.'
+  - id: zrenica
+    name: Źrenica
+    text: 'Otwór w tęczówce: ok. 2 mm w słońcu, do ok. 8 mm w ciemności.'
+  - id: czopki
+    name: Czopki
+    text: 'Fotoreceptory do widzenia **barw** i szczegółów. Potrzebują dużo światła. Najwięcej jest ich w plamce żółtej.'
+  - id: preciki
+    name: Pręciki
+    text: 'Bardzo czułe fotoreceptory – działają w półmroku, ale **nie rozróżniają barw**.'
+  - id: mozg
+    name: Tak widzisz
+    text: 'Trzy koszulki: czerwona, zielona i niebieska. Barwy widać tylko wtedy, gdy pracują czopki.'
+  - id: siatkowka
+    name: Siatkówka
+    text: 'Warstwa fotoreceptorów na dnie oka. Zamienia światło w impulsy nerwowe.'
+  - id: plamka-zolta
+    name: Plamka żółta
+    text: 'Miejsce najostrzejszego widzenia – największe skupisko czopków.'
+  - id: plamka-slepa
+    name: Plamka ślepa
+    text: 'Miejsce wyjścia nerwu wzrokowego. Brak czopków i pręcików – ten punkt nie odbiera światła.'
+  - id: nerw-wzrokowy
+    name: Nerw wzrokowy
+    text: 'Zanosi impulsy z siatkówki do płata potylicznego mózgu.'
+  - id: promienie
+    name: Promienie światła
+    text: 'Przechodzą przez źrenicę. Im węższa źrenica, tym węższa wiązka światła.'
+```
 
 Na siatkówce pracują dwa wyspecjalizowane typy fotoreceptorów:
 - **Czopki** – odpowiadają za **widzenie barw** i najdrobniejszych szczegółów, ale potrzebują dość dużo światła. Ich największe skupisko to **plamka żółta** – punkt najostrzejszego widzenia dokładnie naprzeciwko źrenicy. Gdy czytasz słowo, przesuwasz oczy tak, by jego obraz trafiał właśnie w plamkę żółtą.
@@ -87,6 +285,79 @@ text: 'Rogówka i soczewka załamują promienie światła tak, że na siatkówce
 ```
 
 ## Najczęstsze wady wzroku i jak dbać o oczy
+
+```scene
+model: biologia/oko-przekroj
+title: Wady wzroku i okulary
+caption: 'Wybierz wadę wzroku i okulary, przesuwaj strzałkę. Odległości i kształty są przerysowane; promienie i miejsca ostrości liczy model.'
+height: 480
+start: steps
+params: { odleglosc: 600, akomodacja: true, jasnosc: 50, wada: zdrowe, okulary: brak, panel: ostrosc, promienie: true }
+controls:
+  - id: wada
+    label: Oko
+    type: choice
+    value: zdrowe
+    options: [{ value: zdrowe, label: zdrowe }, { value: krotkowzrocznosc, label: krótkowzroczne }, { value: dalekowzrocznosc, label: dalekowzroczne }, { value: astygmatyzm, label: astygmatyzm }]
+  - id: okulary
+    label: Okulary
+    type: choice
+    value: brak
+    options: [{ value: brak, label: bez okularów }, { value: rozpraszajace, label: rozpraszające }, { value: skupiajace, label: skupiające }, { value: cylindryczne, label: cylindryczne }]
+  - { id: odleglosc, label: Odległość przedmiotu, type: slider, min: 25, max: 600, step: 5, value: 600, unit: cm }
+steps:
+  - title: Zdrowe oko
+    text: 'W zdrowym oku promienie z dalekiej strzałki spotykają się **dokładnie na siatkówce**. Obraz jest ostry.'
+    state: { wada: zdrowe, okulary: brak, odleglosc: 600 }
+  - title: Krótkowzroczność – daleko jest rozmyte
+    text: 'Gałka oczna jest **za długa**. Promienie z dalekiej strzałki spotykają się **przed siatkówką** (różowe kropki), a na siatkówce rysują rozmytą plamę.'
+    state: { wada: krotkowzrocznosc, okulary: brak, odleglosc: 600 }
+  - title: Z bliska widać dobrze
+    text: 'Przysuń strzałkę na 40 cm. Promienie z bliska bardziej się rozchodzą, więc soczewka ustawia je na siatkówce. Dlatego osoba z krótkowzrocznością dobrze widzi z bliska.'
+    state: { wada: krotkowzrocznosc, okulary: brak, odleglosc: 40 }
+  - title: Okulary rozpraszające
+    text: 'Soczewka **rozpraszająca** (wklęsła, „minus”) lekko rozchyla promienie, zanim wpadną do oka. Teraz spotykają się na siatkówce – także z daleka.'
+    state: { wada: krotkowzrocznosc, okulary: rozpraszajace, odleglosc: 600 }
+    focus: okulary
+  - title: Dalekowzroczność – z bliska jest rozmyte
+    text: 'Gałka jest **za krótka**. Przy książce soczewka uwypukla się najmocniej, jak może, a promienie i tak spotkałyby się dopiero **za siatkówką** (przerywane linie).'
+    state: { wada: dalekowzrocznosc, okulary: brak, odleglosc: 25 }
+  - title: Okulary skupiające
+    text: 'Soczewka **skupiająca** (wypukła, „plus”) zaczyna zbierać promienie jeszcze przed okiem. Obraz wraca na siatkówkę.'
+    state: { wada: dalekowzrocznosc, okulary: skupiajace, odleglosc: 25 }
+    focus: okulary
+  - title: Astygmatyzm i okulary cylindryczne
+    text: 'Rogówka jest bardziej wypukła w pionie niż w poziomie. Pionowo ostrość wypada przed siatkówką, poziomo – na niej, więc część kresek tarczy jest rozmyta. Wybierz okulary **cylindryczne** – poprawiają tylko jeden kierunek.'
+    state: { wada: astygmatyzm, okulary: brak, odleglosc: 300 }
+  - title: Twoja kolej
+    text: 'Załóż oku krótkowzrocznemu okulary skupiające. Co się stało z obrazem? Potem sprawdź, które okulary pasują do każdej wady.'
+    state: { wada: krotkowzrocznosc, okulary: skupiajace, odleglosc: 300 }
+parts:
+  - id: siatkowka
+    name: Siatkówka
+    text: 'Obraz jest ostry tylko wtedy, gdy promienie spotykają się dokładnie na niej.'
+  - id: soczewka
+    name: Soczewka
+    text: 'Dopasowuje ostrość (akomodacja), ale tylko w pewnym zakresie – nie naprawi za długiej ani za krótkiej gałki.'
+  - id: rogowka
+    name: Rogówka
+    text: 'Przy astygmatyzmie ma nierówną krzywiznę – w jednym kierunku jest bardziej wypukła niż w drugim.'
+  - id: okulary
+    name: Okulary
+    text: 'Rozpraszające (wklęsłe) przy krótkowzroczności, skupiające (wypukłe) przy dalekowzroczności, cylindryczne przy astygmatyzmie.'
+  - id: promienie
+    name: Promienie i miejsce ostrości
+    text: 'Kropki pokazują, gdzie spotykają się promienie: zielone – na siatkówce, różowe – przed nią albo za nią.'
+  - id: przedmiot
+    name: Przedmiot
+    text: 'Strzałka, na którą patrzysz. Przesuń ją bliżej albo dalej.'
+  - id: obraz
+    name: Obraz na siatkówce
+    text: 'Rozmyty, gdy ostrość wypada przed siatkówką albo za nią.'
+  - id: mozg
+    name: Tak widzisz
+    text: 'Przy astygmatyzmie pojawia się tarcza z kresek: kreski w jednym kierunku są ostre, w innym – rozmyte.'
+```
 
 Aby obraz był idealnie ostry, promienie światła muszą skupić się **dokładnie na siatkówce**. Jeśli gałka oczna jest trochę za długa, za krótka albo jej rogówka ma nierówną krzywiznę, obraz staje się rozmyty. Na szczęście nowoczesne okulary i soczewki kontaktowe potrafią skorygować te wady:
 

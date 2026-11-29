@@ -19,6 +19,90 @@ To, że zwykłe drgania powietrza stają się w naszej głowie ulubioną melodi�
 
 ## Trzy części ucha krok po kroku
 
+```scene
+model: biologia/ucho-przekroj
+title: Droga dźwięku przez ucho
+caption: 'Schemat przekroju ucha – proporcje umowne. Zielone łuki to fala dźwiękowa. Drgania pokazano w ogromnym zwolnieniu i powiększeniu; scena nie wydaje dźwięku.'
+height: 480
+start: steps
+params: { tryb: sluch, ton: 17, glosnosc: 60, gra: false }
+controls:
+  - { id: gra, label: Puść dźwięk, type: toggle, value: false }
+  - { id: glosnosc, label: Głośność, type: slider, min: 30, max: 115, step: 1, value: 60, unit: dB }
+steps:
+  - title: Trzy części ucha
+    text: 'Ucho ma trzy części. **Zewnętrzne** i **środkowe** wypełnia powietrze, a **wewnętrzne** – płyn. Najważniejsze elementy kryją się głęboko w kości czaszki.'
+    state: { gra: false, glosnosc: 60 }
+  - title: Małżowina i przewód słuchowy
+    text: '**Małżowina** zbiera dźwięk jak lejek, a **przewód słuchowy** prowadzi go w głąb głowy. Zielone łuki to zagęszczenia powietrza – fala dźwiękowa biegnie do błony bębenkowej.'
+    state: { gra: true }
+  - title: Błona bębenkowa
+    text: 'Na końcu przewodu fala trafia na **błonę bębenkową** i wprawia ją w drgania – tak samo szybkie jak drgania fali. Błona to granica ucha zewnętrznego i środkowego.'
+    focus: blona-bebenkowa
+    state: { gra: true }
+  - title: Młoteczek → kowadełko → strzemiączko
+    text: 'Do błony przylega **młoteczek**, dalej są **kowadełko** i **strzemiączko**. Kosteczki działają jak dźwignie: przenoszą drgania i wzmacniają ich siłę. Strzemiączko wychyla się trochę mniej niż błona, ale pcha mocniej.'
+    state: { gra: true }
+  - title: Trąbka słuchowa
+    text: 'Z ucha środkowego do gardła prowadzi **trąbka słuchowa**. Wyrównuje ciśnienie powietrza po obu stronach błony bębenkowej – dlatego ziewanie w samolocie „odtyka” uszy.'
+    focus: trabka-sluchowa
+    state: { gra: false }
+  - title: Ślimak i komórki rzęsate
+    text: 'Strzemiączko wprawia w ruch **płyn w ślimaku**. Płyn ugina rzęski **komórek rzęsatych** (zielony odcinek), a one wytwarzają impulsy nerwowe.'
+    focus: slimak
+    state: { gra: true }
+  - title: Nerw słuchowy
+    text: 'Impulsy (bursztynowe kropki) biegną **nerwem słuchowym** do **płata skroniowego** mózgu. Dopiero tam słyszysz dźwięk.'
+    focus: nerw-sluchowy
+    state: { gra: true }
+parts:
+  - id: malzowina
+    name: Małżowina uszna
+    text: 'Sprężysta chrząstka pokryta skórą. Zbiera fale dźwiękowe i pomaga ustalić, skąd dobiega dźwięk.'
+  - id: przewod-sluchowy
+    name: Przewód słuchowy zewnętrzny
+    text: 'Tunel długości ok. 2,5–3 cm. Prowadzi falę do błony bębenkowej. Woskowina chroni go przed kurzem i drobnoustrojami.'
+  - id: fala
+    name: Fala dźwiękowa
+    text: 'Zagęszczenia i rozrzedzenia powietrza. Im większa częstotliwość, tym wyższy dźwięk; im większa amplituda, tym głośniejszy.'
+  - id: blona-bebenkowa
+    name: Błona bębenkowa
+    text: 'Cienka, elastyczna błona. Drga pod wpływem fali dźwiękowej. Oddziela ucho zewnętrzne od środkowego.'
+  - id: mloteczek
+    name: Młoteczek
+    text: 'Pierwsza kosteczka słuchowa – przylega do błony bębenkowej.'
+  - id: kowadelko
+    name: Kowadełko
+    text: 'Druga kosteczka – przekazuje drgania z młoteczka na strzemiączko.'
+  - id: strzemiaczko
+    name: Strzemiączko
+    text: 'Najmniejsza kość człowieka (ok. 3 mm). Przekazuje drgania do ucha wewnętrznego.'
+  - id: jama-bebenkowa
+    name: Ucho środkowe
+    text: 'Mała jama wypełniona powietrzem. Mieści kosteczki słuchowe.'
+  - id: trabka-sluchowa
+    name: Trąbka słuchowa
+    text: 'Łączy ucho środkowe z gardłem i wyrównuje ciśnienie powietrza po obu stronach błony bębenkowej.'
+  - id: slimak
+    name: Ślimak
+    text: 'Spiralny kanał wypełniony płynem. Wzdłuż niego leżą komórki rzęsate – receptory słuchu.'
+  - id: przedsionek
+    name: Przedsionek
+    text: 'Część błędnika w uchu wewnętrznym – razem z kanałami półkolistymi odbiera położenie i ruchy głowy.'
+  - id: kanaly-polkoliste
+    name: Kanały półkoliste
+    text: 'Trzy kanały z płynem w trzech prostopadłych płaszczyznach – narząd równowagi.'
+  - id: nerw-sluchowy
+    name: Nerw słuchowy
+    text: 'Nerw przedsionkowo-ślimakowy. Prowadzi impulsy ze ślimaka (i z błędnika) do mózgu.'
+  - id: slimak-rozwiniety
+    name: Ślimak „rozwinięty”
+    text: 'Ślimak narysowany tak, jakby go rozwinąć. Zielone pole pokazuje, gdzie dźwięk najmocniej porusza płyn.'
+  - id: komorki-rzesate
+    name: Komórki rzęsate
+    text: 'Receptory słuchu. Ugięcie ich rzęsek wywołuje impulsy nerwowe. U człowieka nie odrastają.'
+```
+
 To, co widać z boku głowy, to zaledwie mały przedsionek całego narządu. Najważniejsze i najbardziej skomplikowane mechanizmy ucha kryją się głęboko wewnątrz twardej kości czaszki. Dzielimy je na **ucho zewnętrzne**, **ucho środkowe** oraz **ucho wewnętrzne**.
 
 | część ucha | główne elementy | czym jest wypełniona? | główne zadanie |
@@ -53,6 +137,59 @@ text: 'Gdy samolot wznosi się lub podchodzi do lądowania, ciśnienie powietrza
 
 ### 3. Ucho wewnętrzne – ślimak zamienia drgania w impulsy
 
+```scene
+model: biologia/ucho-przekroj
+title: Wysokie tony przy podstawie, niskie przy szczycie
+caption: 'Suwak zmienia wysokość dźwięku od 20 Hz do 20 000 Hz. Miejsce pobudzenia w ślimaku wyliczono ze wzoru opisującego ślimak człowieka. Drgania są zwolnione i powiększone; scena nie wydaje dźwięku.'
+height: 480
+start: steps
+params: { tryb: sluch, ton: 17, glosnosc: 60, gra: true }
+controls:
+  - { id: ton, label: Wysokość dźwięku, type: slider, min: 0, max: 30, step: 1, value: 17 }
+  - { id: gra, label: Puść dźwięk, type: toggle, value: true }
+steps:
+  - title: Ślimak rozwinięty
+    text: 'Na dole ślimak jest „rozwinięty” – jakby ktoś rozprostował zwinięty wąż. Z lewej **podstawa** (przy strzemiączku), z prawej **szczyt**. Ton 1000 Hz pobudza odcinek trochę za połową drogi.'
+    state: { ton: 17, gra: true }
+  - title: Wysoki dźwięk – przy podstawie
+    text: 'Wysoki ton (10 000 Hz, jak pisk) pobudza komórki rzęsate **blisko podstawy** ślimaka. Dalej fala nie dociera.'
+    state: { ton: 27, gra: true }
+    focus: slimak-rozwiniety
+  - title: Niski dźwięk – przy szczycie
+    text: 'Niski ton (100 Hz, jak bęben) biegnie daleko i pobudza odcinek **przy szczycie** ślimaka.'
+    state: { ton: 7, gra: true }
+    focus: slimak-rozwiniety
+  - title: Komórki rzęsate
+    text: 'W pobudzonym miejscu płyn ugina **rzęski** komórek rzęsatych. Komórki wysyłają wtedy impulsy (bursztynowe kropki) do nerwu słuchowego.'
+    state: { ton: 17, gra: true }
+    focus: komorki-rzesate
+  - title: Mózg rozpoznaje wysokość
+    text: 'Mózg wie, **które** komórki wysłały impulsy, i po tym rozpoznaje wysokość dźwięku. Ton 4000 Hz pobudza miejsce bliżej podstawy niż ton 1000 Hz.'
+    state: { ton: 23, gra: true }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak od najniższego tonu (20 Hz) do najwyższego (20 000 Hz). Jak wędruje pobudzony odcinek? Gdzie będzie ton 250 Hz?'
+    state: { ton: 17, gra: true }
+parts:
+  - id: slimak-rozwiniety
+    name: Ślimak „rozwinięty”
+    text: 'Błona w ślimaku od podstawy do szczytu. Przy podstawie jest wąska i sztywna – drga przy wysokich tonach; przy szczycie szeroka – drga przy niskich.'
+  - id: komorki-rzesate
+    name: Komórki rzęsate
+    text: 'Receptory słuchu w pobudzonym miejscu. Ugięcie rzęsek wywołuje impulsy nerwowe.'
+  - id: slimak
+    name: Ślimak
+    text: 'Spiralny kanał z płynem. Zielony odcinek to miejsce, które drga najmocniej.'
+  - id: strzemiaczko
+    name: Strzemiączko
+    text: 'Pcha płyn w ślimaku przy jego podstawie – stąd fala biegnie w stronę szczytu.'
+  - id: nerw-sluchowy
+    name: Nerw słuchowy
+    text: 'Zanosi impulsy do płata skroniowego mózgu.'
+  - id: fala
+    name: Fala dźwiękowa
+    text: 'Im wyższy dźwięk, tym gęściej ułożone zagęszczenia powietrza.'
+```
+
 Strzemiączko przekazuje drgania do **ślimaka** – spiralnie zwiniętego kanału w kości czaszki, wypełnionego płynem. Wzdłuż całego ślimaka ułożone są tysiące niezwykle delikatnych receptorów słuchu – **komórek rzęsatych** (mających mikroskopijne włoski przypominające gęstą trawę pod wodą).
 
 Gdy drgania strzemiączka wprawiają płyn w falowanie, poruszający się płyn ugina rzęski w odpowiednim miejscu ślimaka (dźwięki wysokie uginają rzęski bliżej wejścia ślimaka, a niskie – głębiej przy jego szczycie!). Ugięcie rzęsek natychmiast uruchamia **impulsy nerwowe**, które pędzą **nerwem słuchowym** (przedsionkowo-ślimakowym) do **płata skroniowego** kory mózgowej. Tam mózg rozpoznaje barwę, wysokość, głośność i znaczenie dźwięku.
@@ -80,6 +217,67 @@ done: 'W ułamku sekundy drgania powietrza stają się słowem lub melodią!'
 
 ## Ukryty skarb ucha wewnętrznego: narząd równowagi
 
+```scene
+model: biologia/ucho-przekroj
+title: Płyn w kanale półkolistym
+caption: 'Na dole widzisz z góry głowę i jeden kanał półkolisty. Włącz „Kręć głową” albo przesuwaj suwak czasu. Czas jest skrócony, a model uproszczony.'
+height: 480
+start: steps
+params: { tryb: rownowaga, czas: 0, kreci: false }
+controls:
+  - { id: kreci, label: Kręć głową, type: toggle, value: false }
+  - { id: czas, label: Czas, type: slider, min: 0, max: 14, step: 0.1, value: 0, unit: s }
+steps:
+  - title: Trzy kanały półkoliste
+    text: 'W uchu wewnętrznym, tuż nad ślimakiem, leżą **trzy kanały półkoliste** – w trzech prostopadłych płaszczyznach. Wypełnia je płyn.'
+    state: { czas: 0 }
+    focus: kanaly-polkoliste
+  - title: Jeden kanał z góry
+    text: 'Na dole widzisz z góry kanał, który czuje obrót głowy w prawo i w lewo. W jego zgrubieniu siedzą komórki z **rzęskami** (zielona kreska).'
+    state: { czas: 0 }
+    focus: kanal
+  - title: Głowa rusza
+    text: 'Kręcisz głową w prawo. Kanał obraca się razem z głową, ale **płyn** (jasne kropki) z bezwładności zostaje w tyle. Opływa rzęski i je wygina – mózg dostaje sygnał: obrót!'
+    state: { czas: 2 }
+  - title: Stały obrót
+    text: 'Po chwili płyn kręci się tak samo szybko jak głowa – porównaj słupki. Rzęski się prostują, więc przy równym kręceniu obrót czuć coraz słabiej.'
+    state: { czas: 7 }
+  - title: Nagłe zatrzymanie
+    text: 'Głowa staje, a płyn wciąż płynie z bezwładności i wygina rzęski w drugą stronę. Oczy mówią „stoisz”, a błędnik – „kręcisz się”. Tak powstają zawroty głowy po karuzeli.'
+    state: { czas: 9 }
+  - title: Spokój wraca
+    text: 'Po kilku sekundach płyn też staje, rzęski się prostują i zawroty mijają. Impulsy z błędnika trafiają do **móżdżku**, który pilnuje równowagi.'
+    state: { czas: 14 }
+  - title: Twoja kolej
+    text: 'Włącz „Kręć głową” i patrz na słupki. Kiedy płyn jest wolniejszy od głowy, a kiedy szybszy?'
+    state: { czas: 0 }
+parts:
+  - id: kanaly-polkoliste
+    name: Kanały półkoliste
+    text: 'Trzy kanały z płynem w trzech prostopadłych płaszczyznach. Każdy czuje obrót w innym kierunku.'
+  - id: przedsionek
+    name: Przedsionek
+    text: 'Część błędnika, z której wychodzą kanały półkoliste. Odbiera m.in. pochylenie głowy.'
+  - id: kanal
+    name: Kanał półkolisty (z góry)
+    text: 'Obraca się razem z głową, bo jest w kości czaszki.'
+  - id: plyn
+    name: Płyn w kanale
+    text: 'Z bezwładności nie nadąża za głową na starcie i płynie dalej po zatrzymaniu.'
+  - id: rzeski
+    name: Komórki z rzęskami
+    text: 'Płyn wygina ich rzęski. Wtedy wysyłają impulsy – do móżdżku trafia informacja o obrocie.'
+  - id: glowa
+    name: Głowa z góry
+    text: 'Nos pokazuje, w którą stronę patrzysz. Głowa obraca się w prawo.'
+  - id: predkosc
+    name: Prędkość obrotu
+    text: 'Porównanie: jak szybko obraca się głowa, a jak szybko płyn w kanale.'
+  - id: nerw-sluchowy
+    name: Nerw przedsionkowo-ślimakowy
+    text: 'Prowadzi impulsy z błędnika i ze ślimaka do mózgu.'
+```
+
 Tuż obok ślimaka w uchu wewnętrznym leży **błędnik** – a w nim **trzy kanały półkoliste** oraz przedsionek. To nasz wbudowany **narząd równowagi** (żyroskop i poziomica w jednym!).
 
 Dlaczego kanały półkoliste są aż trzy? Ponieważ leżą w **trzech prostopadłych do siebie płaszczyznach** – zupełnie jak trzy krawędzie rogu pokoju (przód–tył, prawo–lewo, góra–dół). Kanały wypełnia płyn, a u ich podstawy siedzą wrażliwe komórki z rzęskami. Gdy obracasz głowę, pochylasz się, jedziesz windą albo hamujesz w autobusie, płyn wewnątrz kanałów z lekkim opóźnieniem przesuwa się i ugina rzęski. Impulsy pędzą do **móżdżku**, który natychmiast koryguje napięcie mięśni, żeby utrzymać równowagę!
@@ -91,6 +289,51 @@ text: 'Kiedy przez pół minuty wirujesz na karuzeli, płyn w kanałach półkol
 ```
 
 ## Hałas i słuchawki – jak chronić słuch na całe życie?
+
+```scene
+model: biologia/ucho-przekroj
+title: Głośność a komórki rzęsate
+caption: 'Suwak zmienia głośność tonu 1000 Hz. Rozmach drgań narysowano umownie; progi i przykłady dźwięków pochodzą z tej lekcji. Scena nie wydaje dźwięku.'
+height: 480
+start: steps
+params: { tryb: sluch, ton: 17, glosnosc: 60, gra: true }
+controls:
+  - { id: glosnosc, label: Głośność, type: slider, min: 30, max: 115, step: 1, value: 60, unit: dB }
+  - { id: gra, label: Puść dźwięk, type: toggle, value: true }
+steps:
+  - title: Szept – 30 dB
+    text: 'Szept to ok. 30 dB. Błona bębenkowa ledwo drga, rzęski uginają się delikatnie, a do mózgu biegnie niewiele impulsów.'
+    state: { glosnosc: 30, gra: true }
+  - title: Rozmowa – 60 dB
+    text: 'Spokojna rozmowa: ok. 55–60 dB. Drgania są wyraźniejsze, impulsów jest więcej – tak mózg rozpoznaje, że dźwięk jest głośniejszy.'
+    state: { glosnosc: 60, gra: true }
+  - title: Ruchliwa ulica – 85 dB
+    text: 'Ruchliwa ulica albo głośna przerwa: ok. 80–85 dB. Przy takim hałasie warto robić przerwy w ciszy – jak w zasadzie 60/60.'
+    state: { glosnosc: 85, gra: true }
+  - title: Koncert, petarda – 110 dB
+    text: 'Bardzo głośny dźwięk łamie rzęski komórek rzęsatych (różowe). U człowieka komórki rzęsate **nie odrastają** – taki ubytek słuchu jest trwały.'
+    state: { glosnosc: 110, gra: true }
+    focus: komorki-rzesate
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak głośności. Od ilu decybeli scena radzi przerwy w ciszy, a od ilu ostrzega przed uszkodzeniem komórek rzęsatych?'
+    state: { glosnosc: 60, gra: true }
+parts:
+  - id: komorki-rzesate
+    name: Komórki rzęsate
+    text: 'Receptory słuchu. Zbyt silne drgania łamią ich rzęski – takie komórki już nie odrastają.'
+  - id: blona-bebenkowa
+    name: Błona bębenkowa
+    text: 'Im głośniejszy dźwięk, tym mocniej drga.'
+  - id: fala
+    name: Fala dźwiękowa
+    text: 'Głośniejszy dźwięk to fala o większej amplitudzie – silniejsze zagęszczenia powietrza.'
+  - id: slimak-rozwiniety
+    name: Ślimak „rozwinięty”
+    text: 'Przy głośniejszym dźwięku płyn w ślimaku faluje mocniej.'
+  - id: nerw-sluchowy
+    name: Nerw słuchowy
+    text: 'Przy głośniejszym dźwięku biegnie nim więcej impulsów na sekundę.'
+```
 
 Głośność dźwięków mierzymy w **decybelach (dB)**. Warto znać orientacyjną skalę codziennych dźwięków:
 - szept: ok. 30 dB,

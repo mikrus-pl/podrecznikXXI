@@ -68,6 +68,77 @@ done: 'Większa liczba powtórzeń i wyników z całej klasy zwiększa rzetelno�
 
 ### Co mówią wyniki? Wyjaśnienie biologiczne
 
+```scene
+model: biologia/zmysly-razem
+title: Móżdżek i trzech doradców
+caption: 'Model, nie pomiar: kołysanie i czasy są przykładowe – u każdej osoby inne. Przerywana linia oznacza źródło wyłączone albo osłabione.'
+height: 480
+start: steps
+params: { tryb: rownowaga, oczy: otwarte, podloze: twarde, czas: 0, odtwarzaj: false }
+controls:
+  - { id: odtwarzaj, label: Start stopera, type: toggle, value: false }
+  - id: oczy
+    label: Oczy
+    type: choice
+    value: otwarte
+    options: [{ value: otwarte, label: otwarte }, { value: zamkniete, label: zamknięte }]
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: twarde
+    options: [{ value: twarde, label: twarda podłoga }, { value: poduszka, label: miękka poduszka }]
+steps:
+  - title: Trzech doradców móżdżku
+    text: 'Gdy stoisz na jednej nodze, **móżdżek** cały czas poprawia napięcie mięśni. Informacje dostaje z trzech źródeł: ze **wzroku**, z **błędnika** w uchu wewnętrznym i z **czucia głębokiego** w mięśniach i stawach.'
+    state: { oczy: otwarte, podloze: twarde, czas: 0 }
+  - title: Próba kontrolna – oczy otwarte
+    text: 'Działają wszystkie trzy źródła. Ciało kołysze się tylko trochę – w modelu osoba wytrzymuje cały limit 60 s.'
+    state: { oczy: otwarte, podloze: twarde, czas: 60 }
+  - title: Próba badawcza – oczy zamknięte
+    text: 'Zamknięte oczy wyłączają wzrok (przerywana linia). Kołysanie szybko rośnie i po ok. 27 s osoba podpiera się drugą stopą.'
+    state: { oczy: zamkniete, podloze: twarde, czas: 60 }
+  - title: Dwie zmienne naraz
+    text: 'A gdyby w próbie badawczej zmienić też podłoże? Miękka poduszka osłabia czucie głębokie i czas spada do ok. 6 s. Nie wiadomo już, co skróciło próbę: zamknięte oczy czy poduszka. Dlatego zmieniamy tylko jedną zmienną.'
+    state: { oczy: zamkniete, podloze: poduszka, czas: 60 }
+  - title: Twoja kolej
+    text: 'Włącz stoper i porównaj cztery próby. Co trzeba zostawić bez zmian, żeby zbadać tylko rolę wzroku?'
+    state: { oczy: otwarte, podloze: twarde, czas: 0 }
+parts:
+  - id: mozdzek
+    name: Móżdżek
+    text: 'Łączy informacje z trzech źródeł i na bieżąco poprawia napięcie mięśni, żeby utrzymać pion.'
+  - id: wzrok
+    name: Wzrok
+    text: 'Oczy widzą pionowe krawędzie ścian i poziom podłogi, więc wykrywają nawet małe przechyły ciała.'
+  - id: zrodlo-blednik
+    name: Błędnik
+    text: 'W uchu wewnętrznym. Rejestruje pochylenie i ruch głowy.'
+  - id: zrodlo-czucie
+    name: Czucie głębokie
+    text: 'Receptory w mięśniach, ścięgnach i stawach mówią, jak zgięta jest kostka i kolano i jak napięte są mięśnie.'
+  - id: postac
+    name: Osoba na jednej nodze
+    text: 'Dłonie na biodrach, druga stopa kilka centymetrów nad podłogą – jak w przebiegu doświadczenia.'
+  - id: oko
+    name: Oko
+    text: 'Otwarte albo zamknięte – to jedyna zmienna, którą zmieniamy w doświadczeniu.'
+  - id: blednik
+    name: Ucho wewnętrzne
+    text: 'Tu leży błędnik – działa tak samo przy otwartych i zamkniętych oczach.'
+  - id: czucie-glebokie
+    name: Stawy i mięśnie nogi
+    text: 'Na miękkiej poduszce przekazują słabszą, mniej pewną informację.'
+  - id: podloze
+    name: Podłoże
+    text: 'Warunek stały: w obu próbach to samo twarde, płaskie podłoże.'
+  - id: stoper
+    name: Stoper
+    text: 'Mierzy czas do podparcia się drugą stopą (zmienna mierzona). Limit próby – 60 s.'
+  - id: wykres
+    name: Kołysanie ciała
+    text: 'Przechył ciała w czasie. Gdy przekroczy żółtą linię, osoba podpiera się drugą stopą.'
+```
+
 U zdecydowanej większości osób czas stania na jednej nodze z **zamkniętymi oczami jest znacznie krótszy** niż z oczami otwartymi – a ciało zaczyna się wyraźnie kołysać już po kilku sekundach! To **potwierdza hipotezę**: wzrok odgrywa bardzo ważną rolę w utrzymywaniu równowagi.
 
 Dlaczego tak się dzieje? **Móżdżek** na bieżąco utrzymuje pion ciała, korzystając aż z **trzech współpracujących źródeł danych**:
@@ -104,6 +175,82 @@ text: 'Przed rozpoczęciem umyj dokładnie ręce oraz owoce i warzywa. Każdy ka
 | 3 | np. surowy ziemniak | … | … |
 
 ### Co mówią wyniki? Wyjaśnienie biologiczne
+
+```scene
+model: biologia/zmysly-razem
+title: Smak i węch pracują razem
+caption: 'Przekrój głowy z boku – schemat. Fioletowe kropki to lotne cząsteczki zapachowe. Profile smaków są orientacyjne.'
+height: 480
+start: steps
+params: { tryb: smak, pokarm: jablko, nos: otwarty }
+controls:
+  - id: pokarm
+    label: Kęs
+    type: choice
+    value: jablko
+    options: [{ value: jablko, label: jabłko }, { value: gruszka, label: gruszka }, { value: ziemniak, label: surowy ziemniak }]
+  - id: nos
+    label: Nos
+    type: choice
+    value: otwarty
+    options: [{ value: otwarty, label: odetkany }, { value: zatkany, label: zatkany }]
+steps:
+  - title: Kęs na języku
+    text: 'Na języku leży kostka jabłka. **Kubki smakowe** rozpoznają tylko pięć smaków podstawowych – w jabłku słodki i kwaśny.'
+    state: { pokarm: jablko, nos: otwarty }
+    focus: jezyk
+  - title: Zapach idzie od tyłu
+    text: 'Podczas żucia z jedzenia uwalniają się lotne **cząsteczki zapachowe** (fioletowe). Z wydychanym powietrzem wędrują od tyłu gardła w górę, do jamy nosowej.'
+    state: { pokarm: jablko, nos: otwarty }
+    focus: czasteczki
+  - title: Nabłonek węchowy
+    text: 'Na sklepieniu jamy nosowej leży **nabłonek węchowy**. Cząsteczki pobudzają go i biegną impulsy do mózgu. Mózg łączy smak z zapachem: „To jabłko!”.'
+    state: { pokarm: jablko, nos: otwarty }
+    focus: nablonek-wechowy
+  - title: Zatkany nos
+    text: 'Zatykamy nos. Powietrze przestaje płynąć przez jamę nosową, więc cząsteczki nie docierają do nabłonka. Zostaje sam smak z języka – słodko-kwaśny. Jabłko czy gruszka?'
+    state: { pokarm: jablko, nos: zatkany }
+  - title: Surowy ziemniak
+    text: 'Surowy ziemniak przy zatkanym nosie prawie nie ma smaku – język czuje najwyżej lekką słodycz. Dlatego łatwo go pomylić z owocem.'
+    state: { pokarm: ziemniak, nos: zatkany }
+  - title: Twoja kolej
+    text: 'Wybieraj kęsy i zatykaj nos. Które produkty sam język odróżnia słabo? Co zmienia się po odetkaniu nosa?'
+    state: { pokarm: gruszka, nos: otwarty }
+parts:
+  - id: jezyk
+    name: Język
+    text: 'Kubki smakowe rozpoznają tylko 5 smaków podstawowych: słodki, słony, kwaśny, gorzki i umami.'
+  - id: kes
+    name: Kęs jedzenia
+    text: 'Jabłko, gruszka albo surowy ziemniak – pokrojone w jednakowe kostki.'
+  - id: jama-ustna
+    name: Jama ustna
+    text: 'Tu żujemy jedzenie i uwalniamy z niego cząsteczki smakowe i zapachowe.'
+  - id: gardlo
+    name: Gardło
+    text: 'Łączy jamę ustną z jamą nosową – tędy cząsteczki zapachowe wędrują w górę.'
+  - id: jama-nosowa
+    name: Jama nosowa
+    text: 'Przepływa przez nią powietrze. Przy zatkanym nosie lub katarze przepływ ustaje.'
+  - id: nablonek-wechowy
+    name: Nabłonek węchowy
+    text: 'Receptory węchu na sklepieniu jamy nosowej. Rozróżniają tysiące zapachów.'
+  - id: czasteczki
+    name: Cząsteczki zapachowe
+    text: 'Lotne cząsteczki z jedzenia. Dzięki nim rozpoznajemy aromat – „smak jabłka” to w dużej mierze zapach.'
+  - id: sygnal-nos
+    name: Sygnał z nosa
+    text: 'Informacja z nabłonka węchowego. Przy zatkanym nosie jej brak.'
+  - id: sygnal-jezyk
+    name: Sygnał z języka
+    text: 'Informacja z kubków smakowych – tylko smaki podstawowe.'
+  - id: smaki
+    name: Pięć smaków podstawowych
+    text: 'Tyle rozróżnia język. Nie ma osobnego receptora „smaku jabłka”.'
+  - id: mozg
+    name: Mózg
+    text: 'Łączy smak z języka i zapach z nosa w pełny aromat.'
+```
 
 Z zatkanym nosem i zamkniętymi oczami zaskakująco wiele osób myli jabłko z gruszką, a czasem nawet z surowym ziemniakiem – czują jedynie lekką słodycz albo wilgotną chrupkość! Wystarczy jednak puścić nos (lub wziąć wdech podczas żucia), a wyraźny aromat natychmiast zdradza, co znajduje się w ustach. **Wniosek:** to, co potocznie nazywamy „smakiem” jedzenia, jest w ogromnej mierze wspólnym dziełem **smaku i węchu**.
 
