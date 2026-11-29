@@ -320,14 +320,20 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid var(--border);
-  background: #0d0f17;
-  transition: border-color 0.15s, background 0.15s;
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  transition: border-color 0.18s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+  box-shadow: var(--panel-shadow);
 }
 
 .shelf-item:hover {
   border-color: color-mix(in srgb, var(--el) 55%, var(--border-strong));
-  background: #131622;
+  box-shadow: var(--panel-lift);
+  transform: translateY(-2px);
+}
+
+.shelf-item:active {
+  transform: translateY(0) scale(0.99);
 }
 
 .shelf-item-sym {
@@ -390,14 +396,20 @@
   gap: 12px;
   padding: 20px;
   border-radius: 12px;
-  border: 1px solid var(--border);
-  background: #0d0f17;
-  transition: border-color 0.15s, background 0.15s;
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  transition: border-color 0.18s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+  box-shadow: var(--panel-shadow);
 }
 
 .shelf-detail-card:hover {
   border-color: color-mix(in srgb, var(--el) 55%, var(--border-strong));
-  background: #131622;
+  box-shadow: var(--panel-lift);
+  transform: translateY(-3px);
+}
+
+.shelf-detail-card:active {
+  transform: translateY(0) scale(0.99);
 }
 
 .shelf-detail-top {
@@ -731,7 +743,10 @@
 }
 
 .periodic-link.is-out {
-  opacity: 0.6;
+  cursor: not-allowed;
+}
+.periodic-link.is-out:hover {
+  transform: none;
 }
 
 /* ───── 7. Spokojne domknięcie ───── */

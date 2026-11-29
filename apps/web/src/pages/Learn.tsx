@@ -87,6 +87,7 @@ export function LearnPage() {
   const school = catalog?.schools.find((x) => x.id === s);
   const version = catalog?.versions.find((x) => x.versionId === v);
   const preselectedSubject = subjectParam ? catalog?.subjects.find((x) => x.id === subjectParam) : undefined;
+  const outOfScope = new Set((catalog?.subjects ?? []).filter((x) => x.outOfScope).map((x) => x.id));
 
   const tocHref = useMemo(() => {
     if (!ready) return null;
@@ -251,7 +252,7 @@ export function LearnPage() {
         locked={!g}
         hint={
           offerings.data && !offerings.data.notice
-            ? `${offerings.data.subjects.length} ${plural(offerings.data.subjects.length, "przedmiot", "przedmioty", "przedmiotów")} w tej klasie · ★ opracowany podręcznik z lekcjami`
+            ? `${offerings.data.subjects.length} ${plural(offerings.data.subjects.length, "przedmiot", "przedmioty", "przedmiotów")} w tej klasie · ★ opracowany podręcznik z lekcjami · wyszarzone – poza planem portalu`
             : undefined
         }
       >
@@ -265,40 +266,44 @@ export function LearnPage() {
         {offerings.data?.notice && <div className="empty">{offerings.data.notice}</div>}
         {offerings.data && offerings.data.subjects.length > 0 && (
           <div className="subjects">
-            {offerings.data.subjects.map((o, i) => {
-              const subj = catalog?.subjects.find((x) => x.id === o.subjectId) ?? {
-                id: o.subjectId,
-                name: o.name,
-                symbol: o.name.slice(0, 2),
-                color: "#c6ff3d",
-              };
-              const available = o.hasRequirements || o.hasCuratedTextbook;
-              return (
-                <ElementTile
-                  key={o.subjectId}
-                  subject={subj}
-                  number={i + 1}
-                  size="md"
-                  selected={subjectParam === o.subjectId}
-                  disabled={!available}
-                  title={available ? undefined : "Wymagania tej podstawy są jeszcze importowane"}
-                  mass={available ? `${o.requirementCount} ${plural(o.requirementCount, "wymaganie", "wymagania", "wymagań")}` : "w przygotowaniu"}
-                  badges={
-                    <>
-                      {o.isNew && <span className="mini new">NOWY</span>}
-                      {!o.isNew && o.changed && <span className="mini" title={o.changeNote ?? "zmiany względem poprzedniej podstawy"}>Δ</span>}
-                      {o.levels.includes("rozszerzony") && <span className="mini" title="dostępny zakres rozszerzony">R</span>}
-                      {o.hasCuratedTextbook && <span className="mini" title="opracowany podręcznik z interaktywnymi lekcjami">★</span>}
-                    </>
-                  }
-                  onClick={() => {
-                    const hasExtra =
-                      o.levels.filter((l) => l !== null).length > 1 || o.variants.filter((x) => x !== null).length > 1;
-                    update({ subject: o.subjectId, level: null, variant: null }, hasExtra ? "krok-zakres" : undefined);
-                  }}
-                />
-              );
-            })}
+            {/* przedmioty poza planem portalu zostają w układzie (żeby było widać całą klasę), ale wyłączone i na końcu */}
+            {[...offerings.data.subjects]
+              .sort((a, b) => Number(outOfScope.has(a.subjectId)) - Number(outOfScope.has(b.subjectId)))
+              .map((o, i) => {
+                const subj = catalog?.subjects.find((x) => x.id === o.subjectId) ?? {
+                  id: o.subjectId,
+                  name: o.name,
+                  symbol: o.name.slice(0, 2),
+                  color: "#c6ff3d",
+                };
+                const out = outOfScope.has(o.subjectId);
+                const available = !out && (o.hasRequirements || o.hasCuratedTextbook);
+                return (
+                  <ElementTile
+                    key={o.subjectId}
+                    subject={subj}
+                    number={i + 1}
+                    size="md"
+                    selected={subjectParam === o.subjectId}
+                    disabled={!available}
+                    title={out ? "Poza planem portalu – nie przygotowujemy lekcji do tego przedmiotu" : available ? undefined : "Wymagania tej podstawy są jeszcze importowane"}
+                    mass={out ? "poza planem" : available ? `${o.requirementCount} ${plural(o.requirementCount, "wymaganie", "wymagania", "wymagań")}` : "w przygotowaniu"}
+                    badges={
+                      <>
+                        {o.isNew && <span className="mini new">NOWY</span>}
+                        {!o.isNew && o.changed && <span className="mini" title={o.changeNote ?? "zmiany względem poprzedniej podstawy"}>Δ</span>}
+                        {o.levels.includes("rozszerzony") && <span className="mini" title="dostępny zakres rozszerzony">R</span>}
+                        {o.hasCuratedTextbook && <span className="mini" title="opracowany podręcznik z interaktywnymi lekcjami">★</span>}
+                      </>
+                    }
+                    onClick={() => {
+                      const hasExtra =
+                        o.levels.filter((l) => l !== null).length > 1 || o.variants.filter((x) => x !== null).length > 1;
+                      update({ subject: o.subjectId, level: null, variant: null }, hasExtra ? "krok-zakres" : undefined);
+                    }}
+                  />
+                );
+              })}
           </div>
         )}
         {offerings.data && offerings.data.subjects.length === 0 && !offerings.data.notice && (

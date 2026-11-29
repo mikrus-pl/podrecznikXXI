@@ -80,8 +80,9 @@ export function HomePage() {
     return groups;
   }, [filteredBooks]);
 
+  // pełny układ: przedmioty poza planem portalu idą na koniec, wyszarzone i nieklikalne
   const tableSubjects = useMemo(
-    () => (showAllSubjects ? subjects : subjects.filter((s) => !s.outOfScope)),
+    () => (showAllSubjects ? [...subjects].sort((a, b) => Number(Boolean(a.outOfScope)) - Number(Boolean(b.outOfScope))) : subjects.filter((s) => !s.outOfScope)),
     [subjects, showAllSubjects],
   );
 
@@ -417,18 +418,17 @@ export function HomePage() {
                   </button>
                 );
               }
+              // przedmiot poza planem portalu: widoczny w pełnym układzie, ale wyłączony
+              if (s.outOfScope) {
+                return (
+                  <div key={s.id} className="periodic-link is-out" title={`${s.name} – poza planem portalu`} aria-disabled="true">
+                    <ElementTile subject={s} number={i + 1} size="sm" as="div" disabled />
+                  </div>
+                );
+              }
               return (
-                <Link
-                  key={s.id}
-                  to={`/nauka?subject=${s.id}`}
-                  className={`periodic-link${s.outOfScope ? " is-out" : ""}`}
-                  title={
-                    s.outOfScope
-                      ? `${s.name} – poza planem podręczników (możesz obejrzeć podstawę programową)`
-                      : `${s.name} – ${s.tagline} (otwórz w konfiguratorze)`
-                  }
-                >
-                  <ElementTile subject={s} number={i + 1} size="sm" as="div" disabled={s.outOfScope} />
+                <Link key={s.id} to={`/nauka?subject=${s.id}`} className="periodic-link" title={`${s.name} – ${s.tagline} (otwórz w konfiguratorze)`}>
+                  <ElementTile subject={s} number={i + 1} size="sm" as="div" />
                 </Link>
               );
             })}

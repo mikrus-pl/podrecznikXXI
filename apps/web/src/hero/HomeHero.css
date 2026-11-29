@@ -9,7 +9,10 @@
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  min-height: clamp(600px, calc(100svh - 68px), 920px);
+  /* scena sięga pod przezroczysty pasek menu */
+  margin-top: calc(-1 * var(--topbar-h));
+  padding-top: var(--topbar-h);
+  min-height: clamp(660px, 100svh, 988px);
 }
 
 .hero-canvas,

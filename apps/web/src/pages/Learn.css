@@ -139,8 +139,8 @@
   gap: 10px;
   padding: clamp(14px, 3vw, 20px);
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   text-align: left;
   transition: transform 0.3s var(--ease-spring), border-color 0.2s, background 0.2s, box-shadow 0.3s;
 }
@@ -150,7 +150,7 @@
 }
 .version-card.is-selected {
   border-color: color-mix(in srgb, var(--lime) 70%, transparent);
-  background: color-mix(in srgb, var(--lime) 6%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lime) 9%, transparent), color-mix(in srgb, var(--lime) 3%, transparent)) padding-box, var(--panel-fill) padding-box, var(--panel-rim) border-box;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--lime) 12%, transparent);
 }
 .version-year {
@@ -231,15 +231,15 @@
   min-height: clamp(180px, 26vw, 230px);
   padding: clamp(20px, 4vw, 28px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   text-align: left;
   overflow: hidden;
   transition: transform 0.2s ease-out, border-color 0.2s, box-shadow 0.3s;
 }
 .school-card.is-selected {
   border-color: color-mix(in srgb, var(--accent) 70%, transparent);
-  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, transparent), color-mix(in srgb, var(--accent) 3%, transparent)) padding-box, var(--panel-fill) padding-box, var(--panel-rim) border-box;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
 }
 .school-range {
@@ -357,10 +357,11 @@
   min-width: 0;
   padding: clamp(14px, 3vw, 20px);
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   text-align: left;
   transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease-spring);
+  box-shadow: var(--panel-shadow);
 }
 .level-card:hover {
   transform: translateY(-2px);
@@ -388,7 +389,7 @@
 }
 .level-card.is-selected {
   border-color: color-mix(in srgb, var(--lime) 70%, transparent);
-  background: color-mix(in srgb, var(--lime) 6%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lime) 9%, transparent), color-mix(in srgb, var(--lime) 3%, transparent)) padding-box, var(--panel-fill) padding-box, var(--panel-rim) border-box;
 }
 .level-card.is-selected .level-letter {
   background: var(--lime);

@@ -8,11 +8,12 @@
   min-width: 0;
   padding: 12px 13px;
   border-radius: 16px;
-  border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   color: var(--text);
   transition: transform 0.35s var(--ease-spring), border-color 0.25s, background 0.3s;
   /* bez overflow: hidden – kafelek z długą nazwą przedmiotu rośnie, zamiast ją ucinać */
+  box-shadow: var(--panel-shadow);
 }
 button.element:hover {
   transform: translateY(-3px);
@@ -20,7 +21,10 @@ button.element:hover {
 }
 .element.is-selected {
   border-color: color-mix(in srgb, var(--el) 80%, transparent);
-  background: linear-gradient(180deg, color-mix(in srgb, var(--el) 12%, transparent), rgba(255, 255, 255, 0.02));
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--el) 14%, transparent), color-mix(in srgb, var(--el) 3%, transparent)) padding-box,
+    var(--panel-fill) padding-box,
+    var(--panel-rim) border-box;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--el) 18%, transparent);
 }
 .element.is-disabled {

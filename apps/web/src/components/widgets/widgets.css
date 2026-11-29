@@ -126,14 +126,15 @@
   margin: 2em 0;
   padding: clamp(14px, 3.4vw, 24px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-width: 0;
   font-size: 16px;
   line-height: 1.55;
+  box-shadow: var(--panel-shadow);
 }
 @media (max-width: 560px) {
   .widget {
@@ -472,11 +473,12 @@
   margin: 1.8em 0;
   padding: 16px 18px;
   border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  border: 1px solid transparent;
   border-left: 3px solid color-mix(in srgb, var(--c) 70%, transparent);
   font-size: 16.5px;
   min-width: 0;
+  box-shadow: var(--panel-shadow);
 }
 .callout > div {
   min-width: 0;

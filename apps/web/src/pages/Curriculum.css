@@ -35,9 +35,10 @@
 .cur-goals {
   padding: clamp(16px, 4vw, 24px);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   margin-bottom: 36px;
+  box-shadow: var(--panel-shadow);
 }
 .cur-goals ol {
   list-style: none;
@@ -63,9 +64,10 @@
 }
 .cur-section {
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   overflow: hidden;
+  box-shadow: var(--panel-shadow);
 }
 .cur-section[open] {
   border-color: color-mix(in srgb, var(--el) 30%, transparent);
@@ -174,9 +176,10 @@ li.is-focus > .req-line {
   margin-bottom: 20px;
   padding: 16px 20px;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   font-size: 14.5px;
+  box-shadow: var(--panel-shadow);
 }
 .cur-description summary {
   cursor: pointer;

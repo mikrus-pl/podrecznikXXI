@@ -163,14 +163,14 @@
 }
 .chapter {
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
   overflow: hidden;
   transition: border-color 0.25s, background 0.25s;
+  box-shadow: var(--panel-shadow);
 }
 .chapter.is-open {
   border-color: var(--border-strong);
-  background: rgba(255, 255, 255, 0.035);
 }
 .chapter-head {
   width: 100%;
@@ -427,8 +427,9 @@
   gap: 10px;
   padding: 18px;
   border-radius: var(--radius);
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--panel-bg);
+  border: 1px solid transparent;
+  box-shadow: var(--panel-shadow);
 }
 .drawer-req {
   display: flex;

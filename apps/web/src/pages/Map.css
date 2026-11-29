@@ -55,13 +55,18 @@
   gap: 12px;
   padding: 18px;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  transition: border-color 0.2s, background 0.2s;
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  transition: border-color 0.18s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+  box-shadow: var(--panel-shadow);
 }
 .pm-card:hover {
-  border-color: var(--border-strong);
-  background: var(--surface-2);
+  border-color: color-mix(in srgb, var(--el, var(--lime)) 50%, var(--border-strong));
+  box-shadow: var(--panel-lift);
+  transform: translateY(-3px);
+}
+.pm-card:active {
+  transform: translateY(0) scale(0.99);
 }
 .pm-card-top {
   display: flex;
@@ -232,8 +237,9 @@
 .pm-scroll {
   overflow-x: auto;
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
 }
 .pm-grid {
   --name: minmax(110px, 260px);
