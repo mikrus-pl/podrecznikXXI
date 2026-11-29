@@ -59,6 +59,58 @@ title: Pułapka 5 – Mylenie (2³)⁴ z 2³ · 2⁴
 text: 'W iloczynie $2^3 \cdot 2^4$ wykładniki **dodajemy** ($2^7$), a w potędze potęgi $(2^3)^4$ wykładniki **mnożymy** ($2^{12}$). I uwaga na podstawy: $2^3 \cdot 2^4$ to $2^7$, a nie $4^7$!'
 ```
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: 'Powtórka: notacja wykładnicza'
+caption: 'Przesuń przecinek tak, żeby przed nim stała jedna cyfra od 1 do 9. Wykładnik zmieni się sam.'
+height: 440
+params: { tryb: notacja, obiekt: "47mln", skok: 0 }
+steps:
+  - title: 'Sprawdź: duża liczba'
+    text: 'Zapisz $47\,000\,000$ w notacji wykładniczej. Przesuwaj przecinek, aż warunek się spełni.'
+    focus: przecinek
+    state: { obiekt: "47mln", skok: 0 }
+  - title: Odpowiedź
+    text: 'Siedem skoków w lewo: $47\,000\,000 = 4{,}7 \cdot 10^7$.'
+    focus: zapis
+    state: { obiekt: "47mln", skok: 7 }
+  - title: 'Sprawdź: mała liczba'
+    text: 'A jak zapisać $0{,}00058$? Tym razem przecinek pójdzie w drugą stronę.'
+    focus: przecinek
+    state: { obiekt: "058e-3", skok: 0 }
+  - title: Odpowiedź
+    text: 'Cztery skoki w prawo, wykładnik ujemny: $0{,}00058 = 5{,}8 \cdot 10^{-4}$.'
+    focus: zapis
+    state: { obiekt: "058e-3", skok: -4 }
+  - title: 'Sprawdź: popraw zapis'
+    text: 'Popraw $32 \cdot 10^5$ na notację wykładniczą. W którą stronę przecinek i co z wykładnikiem?'
+    focus: liczba
+    state: { obiekt: "32e5", skok: 0 }
+  - title: Odpowiedź
+    text: '$32 \to 3{,}2$ (jeden skok w lewo), więc wykładnik rośnie o $1$: $3{,}2 \cdot 10^6$.'
+    focus: waga
+    state: { obiekt: "32e5", skok: 1 }
+parts:
+  - id: liczba
+    name: Cyfry
+    text: 'Cyfry stoją w miejscu – skacze tylko przecinek. Przygaszone zera nic nie zmieniają.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Przeciągnij go po cyfrach albo użyj przycisków pod nimi.'
+  - id: skoki
+    name: Skoki przecinka
+    text: 'Ile miejsc przeskoczył przecinek – o tyle zmienia się wykładnik.'
+  - id: waga
+    name: Waga
+    text: 'Liczba z przodu maleje tyle razy, ile razy rośnie potęga dziesiątki (i odwrotnie), więc wartość się nie zmienia.'
+  - id: zapis
+    name: Zapis
+    text: 'Ta sama liczba przed i po przesunięciu przecinka.'
+  - id: warunek
+    name: Warunek notacji
+    text: 'W notacji wykładniczej liczba z przodu spełnia $1 \le a < 10$.'
+```
+
 ```callout
 kind: uwaga
 title: Pułapka 6 – „Niedokończona” notacja wykładnicza
@@ -66,6 +118,61 @@ text: 'Liczba $32 \cdot 10^5$ NIE jest jeszcze w notacji wykładniczej, bo $32 \
 ```
 
 ## Rozgrzewka interaktywna
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: 'Powtórka na klockach: przypomnij i sprawdź'
+caption: 'Kroki na przemian przypominają regułę i dają zadanie. Najpierw policz sam, potem przejdź dalej.'
+height: 440
+params: { tryb: dzialanie, wyr: "3^2 * 3^4", etap: 3 }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 3 }
+steps:
+  - title: 'Przypomnij: mnożenie'
+    text: 'Mnożenie potęg o tej samej podstawie skleja rzędy: $3^2 \cdot 3^4 = 3^{2+4} = 3^6$.'
+    focus: wynik
+    state: { tryb: dzialanie, wyr: "3^2 * 3^4", etap: 3 }
+  - title: 'Sprawdź: dzielenie przez potęgę ujemną'
+    text: 'Ile piątek stanie nad kreską w $\frac{5^3}{5^{-1}}$? Policz klocki i zapisz wynik jako potęgę piątki.'
+    focus: licznik
+    state: { tryb: dzialanie, wyr: "5^3 / 5^-1", etap: 0 }
+  - title: Odpowiedź
+    text: 'Dzielenie przez $5^{-1}$ to mnożenie przez $5$: $5^{3 - (-1)} = 5^4 = 625$.'
+    focus: wynik
+    state: { tryb: dzialanie, wyr: "5^3 / 5^-1", etap: 3 }
+  - title: 'Sprawdź: dodawanie'
+    text: 'Czy $3^2 + 3^2 + 3^2$ to $3^6$? Policz wartości składników.'
+    focus: skladniki
+    state: { tryb: suma, wyr: "3^2 + 3^2 + 3^2", zlicz: false, sklej: false }
+  - title: Odpowiedź
+    text: 'Nie: $9 + 9 + 9 = 27$. Trzy sztuki $3^2$ to $3 \cdot 3^2 = 3^3$.'
+    focus: sztuki
+    state: { tryb: suma, wyr: "3^2 + 3^2 + 3^2", zlicz: true, sklej: false }
+  - title: 'Sprawdź: potęga potęgi'
+    text: 'Ile trójek jest w $(3^2)^3$, a ile w $3^2 \cdot 3^3$? Policz klocki w paczkach i w rzędzie pod nimi.'
+    focus: kopie
+    state: { tryb: potega-potegi, a: 3, m: 2, n: 3, etap: 1, porownaj: true }
+  - title: Odpowiedź
+    text: '$(3^2)^3 = 3^{2 \cdot 3} = 3^6$ – sześć trójek. A $3^2 \cdot 3^3 = 3^5$ – tylko pięć.'
+    focus: wynik
+    state: { tryb: potega-potegi, a: 3, m: 2, n: 3, etap: 2, porownaj: true }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie.'
+  - id: licznik
+    name: Nad kreską
+    text: 'Czynniki, przez które **mnożymy**. Mnożenie potęg dokłada nowe klocki do tego rzędu.'
+  - id: mianownik
+    name: Pod kreską
+    text: 'Czynniki, przez które **dzielimy** – z mianownika albo z wykładnika ujemnego.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Ten sam czynnik nad i pod kreską daje $a : a = 1$ – para znika. Dlatego przy dzieleniu wykładniki się odejmują.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku: dodane wykładniki iloczynu, odjęte wykładniki mianownika.'
+```
 
 ```flashcards
 title: Fiszki powtórkowe z Rozdziału 2

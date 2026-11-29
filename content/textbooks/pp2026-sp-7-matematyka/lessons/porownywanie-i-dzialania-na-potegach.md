@@ -24,6 +24,65 @@ $$
 
 Nie licz $4^5 = 1024$! Zamiast tego zastosuj spokojny **plan 4 kroków**, który działa na każdy podobny ułamek:
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Plan 4 kroków na klockach
+caption: 'Czwórki i ósemki rozbijamy na dwójki, sklejamy rzędy i skracamy pary nad i pod kreską.'
+height: 440
+params: { tryb: dzialanie, wyr: "4^5 * 8^-2 / 2^3", a: 2, etap: 0, rozbij: false }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozbij, label: Rozbij na najmniejszą podstawę, type: toggle, value: false }
+  - id: wyr
+    label: Ułamek
+    type: choice
+    options: [{ value: "4^5 * 8^-2 / 2^3", label: "rodzina dwójki" }, { value: "9^4 * 27^-1 / 3^3", label: "rodzina trójki" }]
+steps:
+  - title: Trzy różne potęgi
+    text: 'Pięć czwórek nad kreską. Dwie ósemki stoją **pod** kreską, bo mają wykładnik ujemny. W mianowniku są jeszcze trzy dwójki.'
+    focus: mianownik
+    state: { wyr: "4^5 * 8^-2 / 2^3", etap: 0, rozbij: false }
+  - title: 'Krok 1: wspólna podstawa'
+    text: 'Czwórka to $2^2$, ósemka to $2^3$. Po rozbiciu: $10$ dwójek nad kreską, $6 + 3$ pod nią.'
+    focus: licznik
+    state: { wyr: "4^5 * 8^-2 / 2^3", etap: 0, rozbij: true }
+  - title: 'Kroki 2 i 3: sklejamy'
+    text: 'Rzędy się sklejają – wykładniki dodajemy: nad kreską $10$, pod kreską $9$.'
+    state: { wyr: "4^5 * 8^-2 / 2^3", etap: 1, rozbij: true }
+  - title: 'Krok 4: skracamy'
+    text: 'Dziewięć par dwójek skraca się do jedynek.'
+    focus: pary
+    state: { wyr: "4^5 * 8^-2 / 2^3", etap: 2, rozbij: true }
+  - title: Została jedna dwójka
+    text: '$2^{10 + (-6) - 3} = 2^1 = 2$.'
+    focus: wynik
+    state: { wyr: "4^5 * 8^-2 / 2^3", etap: 3, rozbij: true }
+  - title: Rodzina trójki
+    text: 'Ten sam plan dla $\frac{9^4 \cdot 27^{-1}}{3^3}$: dziewiątka to $3^2$, a $27$ to $3^3$.'
+    focus: licznik
+    state: { wyr: "9^4 * 27^-1 / 3^3", etap: 0, rozbij: true }
+  - title: Wynik
+    text: 'Osiem trójek nad kreską, sześć pod nią: $3^{8 + (-3) - 3} = 3^2 = 9$.'
+    focus: wynik
+    state: { wyr: "9^4 * 27^-1 / 3^3", etap: 3, rozbij: true }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie.'
+  - id: licznik
+    name: Nad kreską
+    text: 'Czynniki, przez które **mnożymy**. Mnożenie potęg dokłada nowe klocki do tego rzędu.'
+  - id: mianownik
+    name: Pod kreską
+    text: 'Czynniki, przez które **dzielimy** – z mianownika albo z wykładnika ujemnego.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Ten sam czynnik nad i pod kreską daje $a : a = 1$ – para znika. Dlatego przy dzieleniu wykładniki się odejmują.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku: dodane wykładniki iloczynu, odjęte wykładniki mianownika.'
+```
+
 ```steps
 title: 'Plan 4 kroków dla ułamka z potęgami'
 steps:
@@ -70,6 +129,49 @@ Wróćmy do zagadki **$2^{30}$ kontra $3^{20}$**. Liczb $2$ i $3$ NIE da się za
 
 Teraz obie potęgi mają **ten sam wykładnik $10$**, więc wystarczy porównać podstawy $8$ i $9$! Ponieważ $8 < 9$, mamy $8^{10} < 9^{10}$, czyli **$2^{30} < 3^{20}$**!
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Wspólny wykładnik – porównaj paczki
+caption: 'Wszystkie czynniki pakujemy w tyle samo jednakowych paczek. Wtedy wystarczy porównać jedną paczkę z każdej strony.'
+height: 440
+params: { tryb: porownanie, a: 2, m: 5, b: 5, p: 2, n: 10, etap: 0 }
+controls:
+  - { id: etap, label: 'Etap (czynniki, paczki, porównanie)', type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Kto wygra?
+    text: '$2^{50}$ to pięćdziesiąt dwójek, $5^{20}$ – tylko dwadzieścia piątek. Więcej czynników, ale mniejszych.'
+    focus: lewa
+    state: { a: 2, m: 5, b: 5, p: 2, n: 10, etap: 0 }
+  - title: Dziesięć paczek
+    text: 'Pakujemy w $10$ jednakowych paczek: $2^{50} = (2^5)^{10} = 32^{10}$, a $5^{20} = (5^2)^{10} = 25^{10}$.'
+    focus: paczki
+    state: { a: 2, m: 5, b: 5, p: 2, n: 10, etap: 1 }
+  - title: Porównaj paczki
+    text: 'W każdej paczce $32 > 25$, a paczek jest tyle samo – więc $2^{50} > 5^{20}$.'
+    focus: wynik
+    state: { a: 2, m: 5, b: 5, p: 2, n: 10, etap: 2 }
+  - title: Inna para
+    text: '$2^{20} = (2^2)^{10} = 4^{10}$, a $3^{10}$ ma już wykładnik $10$. Paczka $4$ jest większa od $3$, więc $2^{20} > 3^{10}$.'
+    focus: wynik
+    state: { a: 2, m: 2, b: 3, p: 1, n: 10, etap: 2 }
+parts:
+  - id: zapis
+    name: Porównywane potęgi
+    text: 'Dwie potęgi o różnych podstawach i różnych wykładnikach.'
+  - id: lewa
+    name: Czynniki lewej potęgi
+    text: 'Wszystkie czynniki pierwszej potęgi, ułożone w rzędy.'
+  - id: prawa
+    name: Czynniki prawej potęgi
+    text: 'Wszystkie czynniki drugiej potęgi.'
+  - id: paczki
+    name: Paczki
+    text: 'Jeden rząd to jedna paczka. Po obu stronach paczek jest tyle samo – to wspólny wykładnik.'
+  - id: wynik
+    name: Wniosek
+    text: 'Przy tym samym wykładniku większa jest potęga o większej podstawie.'
+```
+
 Sprawdźmy ten trik na kolejnej parze: **$5^{20}$ kontra $2^{50}$**.
 - Wspólny wykładnik to znowu $10$:
   $5^{20} = (5^2)^{10} = 25^{10}$, natomiast $2^{50} = (2^5)^{10} = 32^{10}$.
@@ -90,6 +192,55 @@ Jak pomnożyć albo podzielić dwie liczby w notacji wykładniczej? Rozbij rachu
 $$
 (4 \cdot 10^5) \cdot (3 \cdot 10^4) = (4 \cdot 3) \cdot (10^5 \cdot 10^4) = 12 \cdot 10^9 = 1{,}2 \cdot 10^{10}
 $$
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Poprawianie wyniku w notacji wykładniczej
+caption: 'Po mnożeniu albo dzieleniu czynnik z przodu bywa za duży lub za mały. Przesuń przecinek i patrz na wykładnik.'
+height: 440
+params: { tryb: notacja, obiekt: "12e9", skok: 0 }
+controls:
+  - id: obiekt
+    label: Wynik
+    type: choice
+    options: [{ value: "12e9", label: "12 · 10⁹" }, { value: "05e3", label: "0,5 · 10³" }]
+steps:
+  - title: Za duży czynnik
+    text: 'Z $(4 \cdot 3) \cdot (10^5 \cdot 10^4)$ wyszło $12 \cdot 10^9$ – przed przecinkiem stoją dwie cyfry.'
+    focus: warunek
+    state: { obiekt: "12e9", skok: 0 }
+  - title: Jeden skok w lewo
+    text: '$12 \to 1{,}2$ – czynnik zmalał $10$ razy, więc wykładnik rośnie o $1$: $1{,}2 \cdot 10^{10}$.'
+    focus: waga
+    state: { obiekt: "12e9", skok: 1 }
+  - title: Za mały czynnik
+    text: 'Czas lotu światła wyszedł $0{,}5 \cdot 10^3$ – czynnik z przodu jest mniejszy od $1$.'
+    focus: warunek
+    state: { obiekt: "05e3", skok: 0 }
+  - title: Jeden skok w prawo
+    text: '$0{,}5 \to 5$ – czynnik urósł $10$ razy, więc wykładnik maleje o $1$: $5 \cdot 10^2 = 500\ \text{s}$.'
+    focus: zapis
+    state: { obiekt: "05e3", skok: -1 }
+parts:
+  - id: liczba
+    name: Cyfry
+    text: 'Cyfry stoją w miejscu – skacze tylko przecinek. Przygaszone zera nic nie zmieniają.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Przeciągnij go po cyfrach albo użyj przycisków pod nimi.'
+  - id: skoki
+    name: Skoki przecinka
+    text: 'Ile miejsc przeskoczył przecinek – o tyle zmienia się wykładnik.'
+  - id: waga
+    name: Waga
+    text: 'Liczba z przodu maleje tyle razy, ile razy rośnie potęga dziesiątki (i odwrotnie), więc wartość się nie zmienia.'
+  - id: zapis
+    name: Zapis
+    text: 'Ta sama liczba przed i po przesunięciu przecinka.'
+  - id: warunek
+    name: Warunek notacji
+    text: 'W notacji wykładniczej liczba z przodu spełnia $1 \le a < 10$.'
+```
 
 Zauważ ostatni krok! Wynik $12 \cdot 10^9$ nie był jeszcze w notacji wykładniczej, więc zmniejszyliśmy $12 \to 1{,}2$ i zwiększyliśmy wykładnik $9 \to 10$.
 

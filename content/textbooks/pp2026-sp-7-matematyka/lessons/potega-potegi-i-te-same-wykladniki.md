@@ -24,6 +24,58 @@ Zajęło to trzy sekundy! W tej lekcji poznasz **trzy potężne reguły**, któr
 
 Co oznacza zapis **$(2^3)^4$**? Zewnętrzny wykładnik $4$ mówi, żeby pomnożyć wnętrze nawiasu ($2^3$) przez siebie cztery razy:
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Paczki czynników – potęga potęgi
+caption: 'Paczka to potęga w nawiasie. Zewnętrzny wykładnik mówi, ile jednakowych paczek mnożymy.'
+height: 440
+params: { tryb: potega-potegi, a: 2, m: 3, n: 4, etap: 0, porownaj: false }
+controls:
+  - { id: etap, label: 'Etap (paczka, kopie, prostokąt)', type: slider, min: 0, max: 2, step: 1, value: 0 }
+  - { id: n, label: Wykładnik zewnętrzny, type: slider, min: 1, max: 5, step: 1, value: 4 }
+  - { id: porownaj, label: 'Porównaj z 2³ · 2ⁿ', type: toggle, value: false }
+steps:
+  - title: Jedna paczka
+    text: 'W nawiasie leży paczka $2^3$ – trzy dwójki.'
+    focus: paczka
+    state: { m: 3, n: 4, etap: 0, porownaj: false }
+  - title: Cztery kopie
+    text: 'Zewnętrzny wykładnik $4$ każe pomnożyć **cztery jednakowe paczki**: $2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3$.'
+    focus: kopie
+    state: { m: 3, n: 4, etap: 1, porownaj: false }
+  - title: Prostokąt czynników
+    text: 'Cztery rzędy po trzy dwójki to prostokąt: razem $3 \cdot 4 = 12$ dwójek, czyli $(2^3)^4 = 2^{12}$.'
+    focus: prostokat
+    state: { m: 3, n: 4, etap: 2, porownaj: false }
+  - title: Mnożenie to co innego
+    text: 'W $2^3 \cdot 2^4$ rzędy tylko się sklejają: $3 + 4 = 7$ dwójek. W potędze potęgi wykładniki się **mnoży**: $12$ dwójek.'
+    focus: porownanie
+    state: { m: 3, n: 4, etap: 2, porownaj: true }
+  - title: Paczka pod kreską
+    text: '$3^{-2}$ to dwie trójki pod kreską. Trzy takie paczki to sześć trójek pod kreską: $(3^{-2})^3 = 3^{(-2) \cdot 3} = 3^{-6}$.'
+    focus: kopie
+    state: { a: 3, m: -2, n: 3, etap: 2, porownaj: false }
+parts:
+  - id: zapis
+    name: Potęga potęgi
+    text: 'Potęga w nawiasie podniesiona do kolejnej potęgi.'
+  - id: paczka
+    name: Paczka
+    text: 'Wnętrze nawiasu – jedna potęga, czyli jeden rząd czynników.'
+  - id: kopie
+    name: Kopie paczki
+    text: 'Zewnętrzny wykładnik mówi, ile jednakowych paczek mnożymy.'
+  - id: prostokat
+    name: Prostokąt czynników
+    text: 'Rzędy po $m$ czynników ułożone $n$ razy: razem $m \cdot n$ czynników.'
+  - id: porownanie
+    name: Iloczyn dla porównania
+    text: 'Mnożenie dwóch potęg skleja rzędy – wykładniki się dodają, a nie mnożą.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku to iloczyn wykładników.'
+```
+
 $$
 (2^3)^4 = 2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3 = 2^{3 + 3 + 3 + 3} = 2^{3 \cdot 4} = 2^{12}
 $$
@@ -42,6 +94,58 @@ text: 'Porównaj dwa podobne zapisy: gdy **mnożysz dwie potęgi** tej samej lic
 ## Reguły 2 i 3: Ten sam wykładnik w mnożeniu i dzieleniu
 
 Gdy wykładniki są **takie same**, możemy wpakować obie podstawy pod jeden wspólny nawias (albo odwrotnie – rozbić jeden nawias na dwa czynniki):
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Ten sam wykładnik – czynniki w parach
+caption: 'Dwa rzędy po tyle samo czynników łączą się w pary. Suwak „Etap” prowadzi od rzędów do jednej potęgi.'
+height: 440
+params: { tryb: ten-sam-wykladnik, a: "2", b: "5", n: 5, dzialanie: "·", etap: 0 }
+controls:
+  - { id: etap, label: 'Etap (rzędy, pary, połączone)', type: slider, min: 0, max: 2, step: 1, value: 0 }
+  - { id: n, label: Wykładnik, type: slider, min: 1, max: 6, step: 1, value: 5 }
+steps:
+  - title: Dwa rzędy
+    text: '$2^5 \cdot 5^5$: pięć dwójek i pięć piątek. Podstawy są różne, ale wykładnik ten sam.'
+    focus: gorny
+    state: { a: "2", b: "5", n: 5, dzialanie: "·", etap: 0 }
+  - title: Pary
+    text: 'Łączymy je w pary – każda para to $2 \cdot 5$. Par jest tyle, ile wynosi wykładnik.'
+    focus: pary
+    state: { a: "2", b: "5", n: 5, dzialanie: "·", etap: 1 }
+  - title: Jedna potęga
+    text: 'Każda para to $10$, a par jest pięć: $(2 \cdot 5)^5 = 10^5 = 100\,000$.'
+    focus: wynik
+    state: { a: "2", b: "5", n: 5, dzialanie: "·", etap: 2 }
+  - title: W drugą stronę
+    text: '$(2x)^3$ to trzy pary $2 \cdot x$. Rozdzielone dają trzy dwójki i trzy iksy: $2^3 \cdot x^3 = 8x^3$ – potęga dotyczy też dwójki.'
+    focus: wynik
+    state: { a: "2", b: "x", n: 3, dzialanie: "·", etap: 2 }
+  - title: Iloraz
+    text: '$\frac{18^4}{6^4}$: cztery osiemnastki nad kreską, cztery szóstki pod nią.'
+    focus: dolny
+    state: { a: "18", b: "6", n: 4, dzialanie: ":", etap: 0 }
+  - title: Najpierw dzielimy podstawy
+    text: 'Każda para to $18 : 6 = 3$, a par są cztery: $\left(\frac{18}{6}\right)^4 = 3^4 = 81$.'
+    focus: wynik
+    state: { a: "18", b: "6", n: 4, dzialanie: ":", etap: 2 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Dwie potęgi o różnych podstawach i tym samym wykładniku.'
+  - id: gorny
+    name: Pierwszy rząd
+    text: 'Czynniki pierwszej potęgi.'
+  - id: dolny
+    name: Drugi rząd
+    text: 'Czynniki drugiej potęgi – tyle samo, bo wykładnik jest ten sam.'
+  - id: pary
+    name: Pary
+    text: 'Każdy czynnik z góry dostaje parę z dołu. Para to iloczyn (albo iloraz) podstaw.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik zostaje ten sam, a podstawą jest iloczyn (iloraz) podstaw.'
+```
 
 1. **Iloczyn potęg o tym samym wykładniku:**
    $$(a \cdot b)^n = a^n \cdot b^n \qquad \text{oraz w drugą stronę:} \qquad a^n \cdot b^n = (a \cdot b)^n$$
@@ -65,6 +169,50 @@ text: 'Dla $a \neq 0$, $b \neq 0$ oraz dowolnych liczb całkowitych $m, n$: pot�
 ## Sztuczka mistrzów: sprowadzanie do wspólnej podstawy
 
 Co zrobić, gdy trzeba pomnożyć **$4^3 \cdot 8^2$**? Na pierwszy rzut oka ani podstawy nie są takie same ($4 \neq 8$), ani wykładniki nie są takie same ($3 \neq 2$).
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Rozbij czwórki i ósemki na dwójki
+caption: 'Przełącznik „Rozbij” zamienia każdą czwórkę na dwie dwójki, a ósemkę na trzy. Potem zwykłe sklejanie.'
+height: 420
+params: { tryb: dzialanie, wyr: "4^3 * 8^2", a: 2, etap: 0, rozbij: false }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rozbij, label: Rozbij na dwójki, type: toggle, value: false }
+steps:
+  - title: Różne podstawy
+    text: '$4^3$ to trzy czwórki, $8^2$ – dwie ósemki. Ani podstawy, ani wykładniki nie są takie same.'
+    focus: licznik
+    state: { etap: 0, rozbij: false }
+  - title: Rozbij na dwójki
+    text: 'Każda czwórka to $2 \cdot 2$, a każda ósemka to $2 \cdot 2 \cdot 2$: $(2^2)^3 \cdot (2^3)^2$.'
+    focus: licznik
+    state: { etap: 0, rozbij: true }
+  - title: Same dwójki
+    text: 'Teraz to iloczyn potęg dwójki: $2^6 \cdot 2^6$ – rzędy się sklejają.'
+    focus: licznik
+    state: { etap: 1, rozbij: true }
+  - title: Wynik
+    text: '$2^{6+6} = 2^{12} = 4096$. Sprawdź: $64 \cdot 64 = 4096$.'
+    focus: wynik
+    state: { etap: 3, rozbij: true }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie.'
+  - id: licznik
+    name: Nad kreską
+    text: 'Czynniki, przez które **mnożymy**. Mnożenie potęg dokłada nowe klocki do tego rzędu.'
+  - id: mianownik
+    name: Pod kreską
+    text: 'Czynniki, przez które **dzielimy** – z mianownika albo z wykładnika ujemnego.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Ten sam czynnik nad i pod kreską daje $a : a = 1$ – para znika. Dlatego przy dzieleniu wykładniki się odejmują.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku: dodane wykładniki iloczynu, odjęte wykładniki mianownika.'
+```
 
 Ale $4$ i $8$ pochodzą z **tej samej rodziny potęg dwójki**! Przecież $4 = 2^2$ oraz $8 = 2^3$. Podstawmy je w nawiasy i użyjmy reguły potęgi potęgi:
 

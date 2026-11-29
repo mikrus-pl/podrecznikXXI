@@ -37,6 +37,71 @@ Sprawdź od razu na kilku przykładach, co spełnia tę zasadę, a co NIE:
 
 Najczęstsze pytanie brzmi: *„Czy w wykładniku ma być plus, czy minus, i w którą stronę przesuwać przecinek?”* Zamiast wkuwać kierunki na pamięć, pomyśl o **wadze szalkowej**: jeśli jedną część iloczynu zmniejszysz, drugą musisz dokładnie tyle samo razy zwiększyć, żeby wartość liczby pozostała taka sama!
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Przecinek skacze, wykładnik równoważy
+caption: 'Przeciągnij przecinek po cyfrach albo użyj przycisków. O ile miejsc skoczy przecinek, o tyle zmieni się wykładnik.'
+height: 440
+params: { tryb: notacja, obiekt: "480000", skok: 0 }
+controls:
+  - id: obiekt
+    label: Liczba
+    type: choice
+    options: [{ value: "480000", label: "480 000" }, { value: slonce, label: Słońce }, { value: komorka, label: komórka }, { value: atom, label: atom }, { value: "35e4", label: "35 · 10⁴" }]
+steps:
+  - title: Przecinek na końcu
+    text: 'W liczbie $480\,000$ przecinek stoi na samym końcu. Przeciągnij go w lewo albo kliknij przycisk.'
+    focus: przecinek
+    state: { obiekt: "480000", skok: 0 }
+  - title: Dwa skoki to za mało
+    text: 'Po dwóch skokach w lewo: $4800 \cdot 10^2$. Liczba z przodu zmalała $100$ razy, a potęga urosła $100$ razy – wartość ta sama. Ale $4800$ to jeszcze za dużo.'
+    focus: waga
+    state: { obiekt: "480000", skok: 2 }
+  - title: Jedna cyfra przed przecinkiem
+    text: 'Pięć skoków w lewo: $480\,000 = 4{,}8 \cdot 10^5$. Przed przecinkiem stoi jedna cyfra – to notacja wykładnicza.'
+    focus: warunek
+    state: { obiekt: "480000", skok: 5 }
+  - title: Odległość do Słońca
+    text: 'Przecinek przeskakuje osiem miejsc: $150\,000\,000\ \text{km} = 1{,}5 \cdot 10^8\ \text{km}$.'
+    focus: skoki
+    state: { obiekt: slonce, skok: 8 }
+  - title: Mała liczba – skoki w prawo
+    text: 'W $0{,}00032$ przecinek skacze w **prawo** o cztery miejsca. Liczba z przodu urosła, więc wykładnik maleje: $3{,}2 \cdot 10^{-4}$.'
+    focus: waga
+    state: { obiekt: komorka, skok: -4 }
+  - title: Atom wodoru
+    text: 'Dziesięć skoków w prawo: $0{,}0000000001\ \text{m} = 1 \cdot 10^{-10}\ \text{m}$.'
+    focus: zapis
+    state: { obiekt: atom, skok: -10 }
+  - title: Naprawa zapisu
+    text: '$35 \cdot 10^4$: przecinek o jedno miejsce w lewo ($35 \to 3{,}5$), więc wykładnik o jeden w górę: $3{,}5 \cdot 10^5$.'
+    focus: waga
+    state: { obiekt: "35e4", skok: 1 }
+  - title: Naprawa w drugą stronę
+    text: '$0{,}4 \cdot 10^{-3}$: przecinek o jedno miejsce w prawo, więc wykładnik w dół: $-3 - 1 = -4$, czyli $4 \cdot 10^{-4}$.'
+    focus: zapis
+    state: { obiekt: "04e-3", skok: -1 }
+parts:
+  - id: liczba
+    name: Cyfry
+    text: 'Cyfry stoją w miejscu – skacze tylko przecinek. Przygaszone zera nic nie zmieniają.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Przeciągnij go po cyfrach albo użyj przycisków pod nimi.'
+  - id: skoki
+    name: Skoki przecinka
+    text: 'Ile miejsc przeskoczył przecinek – o tyle zmienia się wykładnik.'
+  - id: waga
+    name: Waga
+    text: 'Liczba z przodu maleje tyle razy, ile razy rośnie potęga dziesiątki (i odwrotnie), więc wartość się nie zmienia.'
+  - id: zapis
+    name: Zapis
+    text: 'Ta sama liczba przed i po przesunięciu przecinka.'
+  - id: warunek
+    name: Warunek notacji
+    text: 'W notacji wykładniczej liczba z przodu spełnia $1 \le a < 10$.'
+```
+
 ### 1. Bardzo duże liczby (wykładnik dodatni k > 0)
 
 Weźmy liczbę **$480\,000$**. Chcemy postawić przecinek tuż za czwórką, czyli otrzymać **$4{,}8$**.

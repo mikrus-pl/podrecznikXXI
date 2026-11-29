@@ -14,6 +14,69 @@ keywords: [mnożenie potęg, dzielenie potęg, ta sama podstawa, wykładnik ujem
 
 Wyobraź sobie, że trzeba policzyć $2^3 \cdot 2^4$. Oczywiście można policzyć osobno $8 \cdot 16 = 128$, ale co zrobić, gdy na kartce stoi $2^{15} \cdot 2^{20}$? Nikt nie chce mnożyć trzydziestu pięciu dwójek w słupku!
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Sklejanie i skracanie rzędów
+caption: 'Suwak „Etap” prowadzi od rozpisania potęg do wyniku. Klocki nad kreską mnożymy, pod kreską – dzielimy.'
+height: 440
+params: { tryb: dzialanie, wyr: "2^3 * 2^4", etap: 0 }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - id: wyr
+    label: Działanie
+    type: choice
+    options: [{ value: "2^3 * 2^4", label: "2³ · 2⁴" }, { value: "2^6 / 2^2", label: "2⁶ : 2²" }, { value: "2^2 / 2^5", label: "2² : 2⁵" }, { value: "7 * 7^4", label: "7 · 7⁴" }]
+steps:
+  - title: Rozpisz na czynniki
+    text: 'Każda potęga to rząd czynników: $2^3$ – trzy dwójki, $2^4$ – cztery dwójki.'
+    focus: licznik
+    state: { wyr: "2^3 * 2^4", etap: 0 }
+  - title: Sklej rzędy
+    text: 'Mnożenie stawia oba rzędy obok siebie: jeden rząd $3 + 4$ dwójek. Podstawa się nie zmienia – to wciąż dwójki, nie czwórki.'
+    focus: licznik
+    state: { wyr: "2^3 * 2^4", etap: 1 }
+  - title: Wynik mnożenia
+    text: '$2^3 \cdot 2^4 = 2^{3+4} = 2^7 = 128$. Sprawdź: $8 \cdot 16 = 128$.'
+    focus: wynik
+    state: { wyr: "2^3 * 2^4", etap: 3 }
+  - title: Dzielenie – licznik i mianownik
+    text: 'W $\frac{2^6}{2^2}$ sześć dwójek stoi nad kreską, a dwie – pod kreską.'
+    focus: mianownik
+    state: { wyr: "2^6 / 2^2", etap: 0 }
+  - title: Skracanie par
+    text: 'Dwójka nad kreską i dwójka pod nią to $2 : 2 = 1$ – skracamy dwie takie pary.'
+    focus: pary
+    state: { wyr: "2^6 / 2^2", etap: 2 }
+  - title: Wynik dzielenia
+    text: 'Zostały $6 - 2 = 4$ dwójki: $\frac{2^6}{2^2} = 2^4 = 16$.'
+    focus: wynik
+    state: { wyr: "2^6 / 2^2", etap: 3 }
+  - title: Więcej na dole
+    text: 'W $\frac{2^2}{2^5}$ skracamy dwie pary, ale pod kreską czeka więcej dwójek.'
+    focus: pary
+    state: { wyr: "2^2 / 2^5", etap: 2 }
+  - title: Reszta zostaje pod kreską
+    text: 'Trzy dwójki zostają w mianowniku: $\frac{1}{2^3} = 2^{-3}$ – tyle samo, co ze wzoru $2^{2-5}$.'
+    focus: wynik
+    state: { wyr: "2^2 / 2^5", etap: 3 }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie.'
+  - id: licznik
+    name: Nad kreską
+    text: 'Czynniki, przez które **mnożymy**. Mnożenie potęg dokłada nowe klocki do tego rzędu.'
+  - id: mianownik
+    name: Pod kreską
+    text: 'Czynniki, przez które **dzielimy** – z mianownika albo z wykładnika ujemnego.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Ten sam czynnik nad i pod kreską daje $a : a = 1$ – para znika. Dlatego przy dzieleniu wykładniki się odejmują.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku: dodane wykładniki iloczynu, odjęte wykładniki mianownika.'
+```
+
 Wystarczy rozpisać pierwszy przykład na pojedyncze dwójki i policzyć, ile ich w sumie stoi w jednym rządku:
 
 $$
@@ -45,6 +108,64 @@ Pamiętaj też o **niewidzialnej jedynce** nad samotną liczbą: zapis $7 \cdot 
 ## Prawa te działają również dla wykładników ujemnych!
 
 To właśnie piękno matematyki: wykładnik ujemny z poprzedniej lekcji zdefiniowano tak, żeby **wszystkie prawa działań na potęgach działały identycznie również z minusami!**
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Wykładniki ujemne w mnożeniu i dzieleniu
+caption: 'Potęga z wykładnikiem ujemnym to klocki pod kreską. Dzielenie przez nią przerzuca klocki nad kreskę.'
+height: 440
+params: { tryb: dzialanie, wyr: "5^4 * 5^-6", etap: 0 }
+controls:
+  - { id: etap, label: 'Etap (rozpisz, sklej, skróć, wynik)', type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - id: wyr
+    label: Działanie
+    type: choice
+    options: [{ value: "5^4 * 5^-6", label: "5⁴ · 5⁻⁶" }, { value: "2^3 / 2^-2", label: "2³ : 2⁻²" }, { value: "3^-4 / 3^-7", label: "3⁻⁴ : 3⁻⁷" }]
+steps:
+  - title: Wykładnik ujemny to dzielenie
+    text: '$5^4$ to cztery piątki nad kreską, a $5^{-6} = \frac{1}{5^6}$ – sześć piątek **pod kreską**.'
+    focus: mianownik
+    state: { wyr: "5^4 * 5^-6", etap: 0 }
+  - title: Skracanie
+    text: 'Cztery pary piątek skracają się: $5 : 5 = 1$.'
+    focus: pary
+    state: { wyr: "5^4 * 5^-6", etap: 2 }
+  - title: Co zostało?
+    text: 'Pod kreską zostały dwie piątki: $5^{4 + (-6)} = 5^{-2} = \frac{1}{25}$.'
+    focus: wynik
+    state: { wyr: "5^4 * 5^-6", etap: 3 }
+  - title: Dzielenie przez potęgę ujemną
+    text: 'Dzielenie przez $2^{-2} = \frac{1}{4}$ to mnożenie przez $4$, więc dwie dwójki z mianownika lądują **nad** kreską.'
+    focus: licznik
+    state: { wyr: "2^3 / 2^-2", etap: 0 }
+  - title: Odjąć minus to dodać
+    text: 'Razem pięć dwójek: $2^{3 - (-2)} = 2^{3 + 2} = 2^5 = 32$.'
+    focus: wynik
+    state: { wyr: "2^3 / 2^-2", etap: 3 }
+  - title: Dwa wykładniki ujemne
+    text: 'W $\frac{3^{-4}}{3^{-7}}$ cztery trójki są pod kreską, a siedem – po odwróceniu – nad kreską.'
+    state: { wyr: "3^-4 / 3^-7", etap: 0 }
+  - title: Wynik
+    text: 'Skracamy cztery pary, zostają trzy trójki: $3^{-4 - (-7)} = 3^{-4 + 7} = 3^3 = 27$.'
+    focus: wynik
+    state: { wyr: "3^-4 / 3^-7", etap: 3 }
+parts:
+  - id: zapis
+    name: Zapis działania
+    text: 'Działanie na potęgach o tej samej podstawie.'
+  - id: licznik
+    name: Nad kreską
+    text: 'Czynniki, przez które **mnożymy**. Mnożenie potęg dokłada nowe klocki do tego rzędu.'
+  - id: mianownik
+    name: Pod kreską
+    text: 'Czynniki, przez które **dzielimy** – z mianownika albo z wykładnika ujemnego.'
+  - id: pary
+    name: Pary do skrócenia
+    text: 'Ten sam czynnik nad i pod kreską daje $a : a = 1$ – para znika. Dlatego przy dzieleniu wykładniki się odejmują.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wykładnik wyniku: dodane wykładniki iloczynu, odjęte wykładniki mianownika.'
+```
 
 Sprawdźmy najpierw mnożenie z ujemnym wykładnikiem:
 
@@ -96,6 +217,58 @@ done: Ten jeden nawias przy minusie ratuje przed niemal każdym błędem!
 ```
 
 ## Czego NIE WOLNO robić z tymi wzorami?
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Dodawanie potęg to nie sklejanie
+caption: 'Przy dodawaniu każda potęga zostaje osobnym rzędem. Przełączniki pokazują błędne sklejenie i liczenie sztuk.'
+height: 440
+params: { tryb: suma, wyr: "2^3 + 2^4", sklej: false, zlicz: false }
+controls:
+  - id: wyr
+    label: Suma
+    type: choice
+    options: [{ value: "2^3 + 2^4", label: "2³ + 2⁴" }, { value: "2^3 + 2^3", label: "2³ + 2³" }, { value: "3^5 + 3^5 + 3^5", label: "3⁵ + 3⁵ + 3⁵" }]
+  - { id: sklej, label: Sklej rzędy (błąd), type: toggle, value: false }
+  - { id: zlicz, label: Policz jednakowe sztuki, type: toggle, value: false }
+steps:
+  - title: Dodajemy wartości
+    text: 'Przy dodawaniu rzędy **nie** sklejają się w jeden: $2^3 + 2^4 = 8 + 16 = 24$.'
+    focus: skladniki
+    state: { wyr: "2^3 + 2^4", sklej: false, zlicz: false }
+  - title: Pokusa sklejenia
+    text: 'Sklejenie rzędów dałoby $2^7 = 128$ – zupełnie inną liczbę. Przy dodawaniu wykładników nie dodajemy.'
+    focus: sklejone
+    state: { wyr: "2^3 + 2^4", sklej: true, zlicz: false }
+  - title: Dwie jednakowe potęgi
+    text: '$2^3 + 2^3 = 8 + 8 = 16$. Tu oba składniki są takie same.'
+    focus: skladniki
+    state: { wyr: "2^3 + 2^3", sklej: false, zlicz: false }
+  - title: Policz sztuki
+    text: 'Dwie sztuki $2^3$ to $2 \cdot 2^3$, a ta dwójka z przodu to jeszcze jeden czynnik: $2^1 \cdot 2^3 = 2^4$.'
+    focus: sztuki
+    state: { wyr: "2^3 + 2^3", zlicz: true, sklej: false }
+  - title: Trzy sztuki trójki
+    text: '$3^5 + 3^5 + 3^5 = 3 \cdot 3^5 = 3^6$ – działa, bo sztuk jest tyle, ile wynosi podstawa.'
+    focus: wynik
+    state: { wyr: "3^5 + 3^5 + 3^5", zlicz: true, sklej: false }
+parts:
+  - id: zapis
+    name: Suma potęg
+    text: 'Dodawanie potęg o tej samej podstawie.'
+  - id: skladniki
+    name: Składniki
+    text: 'Każda potęga to osobny rząd czynników. Przy dodawaniu liczymy wartość każdego rzędu i dodajemy wartości.'
+  - id: sklejone
+    name: Błędne sklejenie
+    text: 'Sklejenie rzędów to mnożenie, a nie dodawanie – daje inną liczbę.'
+  - id: sztuki
+    name: Liczba sztuk
+    text: 'Kilka jednakowych potęg to iloczyn: liczba sztuk razy potęga.'
+  - id: wynik
+    name: Rachunek
+    text: 'Wartość sumy.'
+```
 
 Te dwa prawa dotyczą **wyłącznie mnożenia i dzielenia**! Przy dodawaniu i odejmowaniu potęg **nie wolno** dodawać ani odejmować wykładników:
 

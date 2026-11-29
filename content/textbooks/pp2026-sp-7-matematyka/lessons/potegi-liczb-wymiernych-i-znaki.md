@@ -15,6 +15,54 @@ keywords: [potęga, podstawa potęgi, wykładnik, wykładnik zerowy, potęgowani
 
 Weź w myślach zwykłą kartkę papieru z zeszytu (jej grubość to zaledwie ok. $0{,}1\ \text{mm}$). Złóż ją na pół – masz $2$ warstwy. Złóż drugi raz – masz $4$ warstwy. Trzeci raz – $8$ warstw. Za każdym złożeniem liczba warstw podwaja się. Ile warstw powstanie po $10$ złożeniach?
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Potęga to rząd jednakowych czynników
+caption: 'Suwak zmienia wykładnik – tyle klocków-czynników stoi w rzędzie. Możesz też zmienić podstawę.'
+height: 420
+params: { tryb: potega, a: "2", n: 1 }
+controls:
+  - { id: n, label: Wykładnik, type: slider, min: 1, max: 10, step: 1, value: 1 }
+  - id: a
+    label: Podstawa
+    type: choice
+    options: [{ value: "2", label: "2" }, { value: "3", label: "3" }, { value: "2/3", label: "2/3" }]
+steps:
+  - title: Jedno złożenie
+    text: 'Po jednym złożeniu kartka ma $2$ warstwy – jeden czynnik $2$, czyli $2^1 = 2$.'
+    focus: czynniki
+    state: { a: "2", n: 1 }
+  - title: Trzy złożenia
+    text: 'Każde złożenie dokłada **jeden czynnik** $2$: $2 \cdot 2 \cdot 2 = 2^3 = 8$ warstw.'
+    focus: czynniki
+    state: { a: "2", n: 3 }
+  - title: Dziesięć złożeń
+    text: 'Dziesięć dwójek w jednym rzędzie: $2^{10} = 1024$ warstwy. Wykładnik mówi, **ile** jednakowych czynników mnożymy.'
+    focus: wynik
+    state: { a: "2", n: 10 }
+  - title: To nie jest mnożenie przez wykładnik
+    text: '$2^5$ to pięć dwójek pomnożonych przez siebie, czyli $32$ – a nie $2 \cdot 5 = 10$.'
+    state: { a: "2", n: 5 }
+  - title: Ułamek jako czynnik
+    text: 'Czynnikiem może być ułamek: $\left(\frac{2}{3}\right)^2 = \frac{2}{3} \cdot \frac{2}{3} = \frac{4}{9}$ – licznik razy licznik, mianownik razy mianownik.'
+    focus: czynniki
+    state: { a: "2/3", n: 2 }
+  - title: Trzy ułamki
+    text: '$\left(\frac{2}{3}\right)^3$ to trzy czynniki $\frac{2}{3}$: w liczniku $2 \cdot 2 \cdot 2 = 8$, w mianowniku $3 \cdot 3 \cdot 3 = 27$.'
+    focus: wynik
+    state: { a: "2/3", n: 3 }
+parts:
+  - id: zapis
+    name: Zapis potęgi
+    text: 'Na dole **podstawa** (jaki czynnik), u góry **wykładnik** (ile czynników).'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy klocek to jeden czynnik równy podstawie. Klocków jest tyle, ile wynosi wykładnik.'
+  - id: wynik
+    name: Rachunek
+    text: 'Iloczyn wszystkich czynników – wartość potęgi.'
+```
+
 Trzeba pomnożyć dwójkę przez samą siebie $10$ razy:
 
 $$
@@ -47,6 +95,60 @@ Potęgować można nie tylko liczby całkowite, ale każdą liczbę wymierną �
 
 Te dwa napisy wyglądają prawie tak samo, ale mają **przeciwne znaki**! Dlaczego?
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Minusy w parach
+caption: 'Przełącznik „Nawias” decyduje, czy minus należy do czynnika. Suwak zmienia liczbę czynników.'
+height: 420
+params: { tryb: potega, a: "-2", n: 2, nawias: true, pary: true }
+controls:
+  - { id: n, label: Wykładnik, type: slider, min: 1, max: 6, step: 1, value: 2 }
+  - { id: nawias, label: 'Nawias: (−2)', type: toggle, value: true }
+  - { id: pary, label: Pokaż pary minusów, type: toggle, value: true }
+steps:
+  - title: Cały nawias do kwadratu
+    text: 'W $(-2)^2$ czynnikiem jest **cała liczba** $-2$: $(-2) \cdot (-2)$. Dwa minusy tworzą parę, a para daje plus: $+4$.'
+    focus: pary
+    state: { n: 2, nawias: true, pary: true }
+  - title: Bez nawiasu
+    text: 'W $-2^2$ wykładnik widzi **tylko dwójkę**: czynniki to $2 \cdot 2 = 4$, a minus czeka z przodu. Wynik: $-4$.'
+    focus: minus
+    state: { n: 2, nawias: false }
+  - title: Jeden czynnik
+    text: '$(-2)^1 = -2$ – jeden minus nie ma pary, więc wynik jest ujemny.'
+    state: { n: 1, nawias: true, pary: true }
+  - title: Trzy czynniki
+    text: '$(-2)^3$: jedna para minusów daje plus, a trzeci minus zostaje sam – wynik $-8$.'
+    focus: pary
+    state: { n: 3, nawias: true, pary: true }
+  - title: Cztery czynniki
+    text: '$(-2)^4$: dwie pary, żaden minus nie zostaje sam – wynik $+16$.'
+    focus: pary
+    state: { n: 4, nawias: true, pary: true }
+  - title: Parzysty czy nieparzysty?
+    text: 'Przesuwaj suwak: przy wykładniku **parzystym** każdy minus ma parę (wynik dodatni), przy **nieparzystym** jeden zostaje sam (wynik ujemny).'
+    state: { n: 5, nawias: true, pary: true }
+parts:
+  - id: zapis
+    name: Zapis potęgi
+    text: 'Na dole **podstawa** (jaki czynnik), u góry **wykładnik** (ile czynników).'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy klocek to jeden czynnik równy podstawie.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Przy wykładniku ujemnym czynniki stoją pod kreską: dzielimy przez nie.'
+  - id: pary
+    name: Pary minusów
+    text: 'Dwa czynniki ujemne dają plus. Minus bez pary zostaje.'
+  - id: minus
+    name: Minus przed potęgą
+    text: 'Gdy nie ma nawiasu, wykładnik nie widzi minusa – minus działa dopiero na wynik potęgi.'
+  - id: wynik
+    name: Rachunek
+    text: 'Iloczyn wszystkich czynników – wartość potęgi.'
+```
+
 Zasada jest absolutnie żelazna: **wykładnik działa wyłącznie na to, co stoi bezpośrednio przed nim.**
 
 - W zapisie **$(-2)^2$** bezpośrednio przed wykładnikiem $2$ stoi **cały nawias**. Do kwadratu podnosimy całą liczbę ujemną razem z minusem:
@@ -74,6 +176,61 @@ text: 'Jeśli liczba ujemna stoi **w nawiasie**: dla wykładnika **parzystego** 
 Gdy ktoś pierwszy raz słyszy, że $7^0 = 1$ oraz $1000^0 = 1$, często myśli: *„Jak to?! Zero siódemek pomnożonych przez siebie powinno chyba dać zero!”*
 
 Zamiast uczyć się tego na pamięć, zejdźmy po **drabinie potęg** dwójki i trójki – jeden szczebel w dół to zawsze **dzielenie przez podstawę**:
+
+```scene
+model: matematyka/drabina-poteg
+title: Drabina potęg – w dół do zera
+caption: 'Suwak przesuwa po szczeblach. Każdy szczebel w dół to dzielenie przez podstawę.'
+height: 480
+params: { a: 2, kmin: 0, kmax: 4, k: 4 }
+controls:
+  - { id: k, label: Wykładnik, type: slider, min: 0, max: 4, step: 1, value: 4 }
+  - id: a
+    label: Podstawa
+    type: choice
+    options: [{ value: 2, label: "2" }, { value: 3, label: "3" }]
+steps:
+  - title: Na górze drabiny
+    text: '$2^4 = 16$ – szesnaście klocków.'
+    focus: klocki
+    state: { a: 2, k: 4 }
+  - title: Szczebel w dół
+    text: 'Zejście o szczebel to dzielenie przez $2$: $16 : 2 = 8$, czyli $2^3$.'
+    focus: w-dol
+    state: { a: 2, k: 3 }
+  - title: Aż do wykładnika 1
+    text: 'Dalej $8 : 2 = 4$ i $4 : 2 = 2$. Na szczeblu $2^1$ stoi sama dwójka.'
+    focus: szczebel
+    state: { a: 2, k: 1 }
+  - title: Szczebel zerowy
+    text: 'Jeszcze jeden krok w dół: $2 : 2 = 1$. Dlatego $2^0 = 1$.'
+    focus: jedynka
+    state: { a: 2, k: 0 }
+  - title: Drabina trójki
+    text: 'Ta sama drabina dla trójki: $3^4 = 81$, a każdy krok w dół to dzielenie przez $3$.'
+    focus: klocki
+    state: { a: 3, k: 4 }
+  - title: Znowu jedynka
+    text: 'Z $3^1 = 3$ schodzimy na szczebel zerowy: $3 : 3 = 1$. Liczba różna od zera podzielona przez siebie daje $1$, więc $a^0 = 1$.'
+    focus: jedynka
+    state: { a: 3, k: 0 }
+parts:
+  - id: szczebel
+    name: Tu jesteś
+    text: 'Szczebel o numerze $k$ to potęga o wykładniku $k$. Numer szczebla to wykładnik.'
+  - id: w-dol
+    name: Szczebel w dół
+    text: 'Krok w dół to dzielenie przez podstawę.'
+  - id: w-gore
+    name: Szczebel w górę
+    text: 'Krok w górę to mnożenie przez podstawę.'
+  - id: jedynka
+    name: Szczebel zerowy
+    text: 'Tu stoi $a^0 = 1$ – wynik dzielenia $a : a$. Nad nim są liczby większe od $1$, pod nim ułamki.'
+  - id: klocki
+    name: Klocki
+    text: 'Wartość potęgi. Klocek ma zawsze ten sam rozmiar, więc widać, ile razy liczba rośnie albo maleje.'
+```
 
 | wykładnik | potęga dwójki | ruch o szczebel w dół | potęga trójki | ruch o szczebel w dół |
 |---|---|---|---|---|

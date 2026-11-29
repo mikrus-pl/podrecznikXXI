@@ -21,6 +21,53 @@ Wiemy już, że $2^3 = 2 \cdot 2 \cdot 2 = 8$, bo mnożymy trzy dwójki. Ale co 
 
 Pamiętasz regułę z poprzedniej lekcji? Na drabinie potęg dwójki **każdy krok o jeden szczebel w dół to dzielenie przez $2$**. Zobacz, co dzieje się, gdy nie zatrzymamy się na zerze i zejdziemy jeszcze trzy szczeble niżej:
 
+```scene
+model: matematyka/drabina-poteg
+title: Drabina potęg dwójki poniżej zera
+caption: 'Schodź suwakiem w dół. Pod szczeblem zerowym klocek dzieli się na coraz mniejsze części.'
+height: 500
+params: { a: 2, kmin: -3, kmax: 3, k: 3 }
+controls:
+  - { id: k, label: Wykładnik, type: slider, min: -3, max: 3, step: 1, value: 3 }
+steps:
+  - title: Start
+    text: '$2^3 = 8$ – osiem klocków.'
+    focus: klocki
+    state: { k: 3 }
+  - title: Do zera
+    text: 'Dzielimy przez $2$ szczebel po szczeblu: $4$, $2$, aż do $2^0 = 1$ – jednego klocka.'
+    focus: jedynka
+    state: { k: 0 }
+  - title: Pierwszy szczebel pod zerem
+    text: 'Dzielimy dalej: $1 : 2 = \frac{1}{2}$. Na szczeblu $-1$ stoi **pół klocka**: $2^{-1} = \frac{1}{2}$.'
+    focus: klocki
+    state: { k: -1 }
+  - title: Ćwierć klocka
+    text: '$\frac{1}{2} : 2 = \frac{1}{4}$, więc $2^{-2} = \frac{1}{4} = \frac{1}{2^2}$.'
+    focus: w-dol
+    state: { k: -2 }
+  - title: Jedna ósma
+    text: '$2^{-3} = \frac{1}{8} = \frac{1}{2^3}$ – coraz mniej, ale **wciąż więcej niż zero**. Minus w wykładniku nie robi z liczby liczby ujemnej.'
+    focus: klocki
+    state: { k: -3 }
+parts:
+  - id: szczebel
+    name: Tu jesteś
+    text: 'Szczebel o numerze $k$ to potęga o wykładniku $k$. Numer szczebla to wykładnik.'
+  - id: w-dol
+    name: Szczebel w dół
+    text: 'Krok w dół to dzielenie przez podstawę.'
+  - id: w-gore
+    name: Szczebel w górę
+    text: 'Krok w górę to mnożenie przez podstawę.'
+  - id: jedynka
+    name: Szczebel zerowy
+    text: 'Tu stoi $a^0 = 1$ – wynik dzielenia $a : a$. Nad nim są liczby większe od $1$, pod nim ułamki.'
+  - id: klocki
+    name: Klocki
+    text: 'Wartość potęgi. Klocek ma zawsze ten sam rozmiar, więc widać, ile razy liczba rośnie albo maleje.'
+```
+
 | wykładnik | potęga dwójki | dzielenie przez $2$ | wynik jako ułamek |
 |---|---|---|---|
 | $3$ | $2^3$ | start | $8$ |
@@ -58,6 +105,57 @@ $$
 \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^n
 $$
 
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Wykładnik ujemny – czynniki pod kreską
+caption: 'Przełącznik „Odwróć podstawę” robi fikołek: czynniki spod kreski wskakują nad nią jako odwrotności.'
+height: 440
+params: { tryb: potega, a: "2", n: -3, odwroc: false }
+controls:
+  - { id: n, label: Wykładnik, type: slider, min: -4, max: 4, step: 1, value: -3 }
+  - id: a
+    label: Podstawa
+    type: choice
+    options: [{ value: "2", label: "2" }, { value: "1/4", label: "1/4" }, { value: "4/3", label: "4/3" }]
+  - { id: odwroc, label: Odwróć podstawę, type: toggle, value: false }
+steps:
+  - title: Czynniki pod kreską
+    text: '$2^{-3}$ to trzy dwójki, ale **pod kreską ułamkową**: $\frac{1}{2 \cdot 2 \cdot 2} = \frac{1}{8}$.'
+    focus: kreska
+    state: { a: "2", n: -3, odwroc: false }
+  - title: Fikołek podstawy
+    text: 'To samo inaczej: każdą dwójkę zamieniamy na jej odwrotność $\frac{1}{2}$ i mnożymy nad kreską: $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$.'
+    focus: czynniki
+    state: { a: "2", n: -3, odwroc: true }
+  - title: Z ułamka liczba całkowita
+    text: 'W $\left(\frac{1}{4}\right)^{-3}$ fikołek zamienia $\frac{1}{4}$ w $4$: $4 \cdot 4 \cdot 4 = 64$.'
+    focus: wynik
+    state: { a: "1/4", n: -3, odwroc: true }
+  - title: Dowolny ułamek
+    text: '$\left(\frac{4}{3}\right)^{-2}$: odwracamy na $\frac{3}{4}$, minus w wykładniku znika: $\frac{3}{4} \cdot \frac{3}{4} = \frac{9}{16}$.'
+    focus: czynniki
+    state: { a: "4/3", n: -2, odwroc: true }
+parts:
+  - id: zapis
+    name: Zapis potęgi
+    text: 'Na dole **podstawa** (jaki czynnik), u góry **wykładnik** (ile czynników).'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy klocek to jeden czynnik równy podstawie.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Przy wykładniku ujemnym czynniki stoją pod kreską: dzielimy przez nie.'
+  - id: pary
+    name: Pary minusów
+    text: 'Dwa czynniki ujemne dają plus. Minus bez pary zostaje.'
+  - id: minus
+    name: Minus przed potęgą
+    text: 'Gdy nie ma nawiasu, wykładnik nie widzi minusa – minus działa dopiero na wynik potęgi.'
+  - id: wynik
+    name: Rachunek
+    text: 'Iloczyn wszystkich czynników – wartość potęgi.'
+```
+
 Zobacz, jak szybko liczy się dzięki temu pozornie trudne przykłady:
 
 - $\left(\frac{1}{4}\right)^{-3} = \left(\frac{4}{1}\right)^3 = 4^3 = 64$ (z ułamka robi się duża liczba całkowita!),
@@ -85,6 +183,59 @@ Co zrobić, gdy minus pojawi się jednocześnie **w podstawie** i **w wykładnik
 
 - **Minus w wykładniku** $\to$ odwraca podstawę (robi fikołek).
 - **Minus w podstawie** $\to$ pilnuje znaku liczby (znika tylko przy parzystym wykładniku, jeśli stoi w nawiasie!).
+
+```scene
+model: matematyka/prawa-dzialan-na-potegach
+title: Minus w wykładniku i minus w podstawie
+caption: 'Ten sam model na liczbie −4: wykładnik ujemny odwraca podstawę, a minusy podstawy łączą się w pary.'
+height: 440
+params: { tryb: potega, a: "-4", n: -2, nawias: true, odwroc: true, pary: true }
+controls:
+  - { id: n, label: Wykładnik, type: slider, min: -4, max: -1, step: 1, value: -2 }
+  - { id: nawias, label: 'Nawias: (−4)', type: toggle, value: true }
+  - { id: odwroc, label: Odwróć podstawę, type: toggle, value: true }
+  - { id: pary, label: Pokaż pary minusów, type: toggle, value: true }
+steps:
+  - title: Dwa minusy, dwie prace
+    text: 'W $(-4)^{-2}$ minus w **wykładniku** sprowadza czynniki pod kreskę, a minus w **podstawie** zostaje w każdym czynniku: $\frac{1}{(-4) \cdot (-4)}$.'
+    focus: kreska
+    state: { n: -2, nawias: true, odwroc: false, pary: false }
+  - title: Fikołek
+    text: 'Odwracamy podstawę: $-4 \to -\frac{1}{4}$. Minus z wykładnika znika, minus podstawy zostaje.'
+    focus: czynniki
+    state: { n: -2, nawias: true, odwroc: true, pary: false }
+  - title: Para minusów
+    text: 'Dwa czynniki ujemne tworzą parę: $\left(-\frac{1}{4}\right)^2 = +\frac{1}{16}$.'
+    focus: pary
+    state: { n: -2, nawias: true, odwroc: true, pary: true }
+  - title: Wykładnik nieparzysty
+    text: '$(-4)^{-3} = \left(-\frac{1}{4}\right)^3$: jedna para i jeden minus bez pary, więc wynik $-\frac{1}{64}$ jest ujemny.'
+    focus: pary
+    state: { n: -3, nawias: true, odwroc: true, pary: true }
+  - title: Bez nawiasu
+    text: 'W $-4^{-2}$ wykładnik odwraca **tylko czwórkę**, a minus czeka z przodu: $-\left(\frac{1}{4}\right)^2 = -\frac{1}{16}$.'
+    focus: minus
+    state: { n: -2, nawias: false, odwroc: true }
+parts:
+  - id: zapis
+    name: Zapis potęgi
+    text: 'Na dole **podstawa** (jaki czynnik), u góry **wykładnik** (ile czynników).'
+  - id: czynniki
+    name: Czynniki
+    text: 'Każdy klocek to jeden czynnik równy podstawie.'
+  - id: kreska
+    name: Kreska ułamkowa
+    text: 'Przy wykładniku ujemnym czynniki stoją pod kreską: dzielimy przez nie.'
+  - id: pary
+    name: Pary minusów
+    text: 'Dwa czynniki ujemne dają plus. Minus bez pary zostaje.'
+  - id: minus
+    name: Minus przed potęgą
+    text: 'Gdy nie ma nawiasu, wykładnik nie widzi minusa – minus działa dopiero na wynik potęgi.'
+  - id: wynik
+    name: Rachunek
+    text: 'Iloczyn wszystkich czynników – wartość potęgi.'
+```
 
 Porównaj uważnie cztery podobne zapisy w tabeli:
 
