@@ -29,6 +29,67 @@ Aby szkielet mógł zarówno chronić delikatne narządy, jak i wykonywać płyn
 
 ### Budowa stawu – zawias, który nie skrzypi przez całe życie
 
+```scene
+model: biologia/ramie-miesnie
+title: Budowa stawu i zakres ruchu
+caption: 'U góry przekrój przez staw – schemat, szczeliny między kośćmi powiększone. Na dole porównanie ruchu: przerywane pola pokazują, gdzie może się znaleźć koniec kości.'
+height: 480
+start: steps
+params: { widok: stawy, zgiecie: 30, kierunek: 130 }
+controls:
+  - { id: zgiecie, label: Zgięcie w stawie zawiasowym, type: slider, min: 0, max: 140, step: 1, value: 30, unit: "°" }
+  - { id: kierunek, label: Kierunek w stawie kulistym, type: slider, min: 0, max: 360, step: 5, value: 130, unit: "°" }
+steps:
+  - title: Główka i panewka
+    text: 'Staw łączy dwie kości. Wypukły koniec jednej to **główka stawowa**, a pasujące do niej wgłębienie drugiej – **panewka stawowa**.'
+    focus: glowka
+  - title: Chrząstka stawowa
+    text: 'Główkę i panewkę pokrywa gładka, śliska **chrząstka stawowa** (jasnoniebieska). Zmniejsza tarcie i amortyzuje wstrząsy.'
+    focus: chrzastka-stawowa
+  - title: Torebka i maź
+    text: 'Staw zamyka szczelna **torebka stawowa** (fioletowa). W środku jest **jama stawowa** z lepką **mazią stawową** – naturalnym smarem.'
+    focus: jama-stawowa
+  - title: Więzadła
+    text: '**Więzadła** to mocne pasma, które łączą **kość z kością** i trzymają staw w ryzach, żeby kości nie wyskoczyły na boki.'
+    focus: wiezadla
+  - title: Staw zawiasowy
+    text: 'Łokieć i kolano to **stawy zawiasowe**. Kość porusza się jak drzwi na zawiasach – tylko w **jednej płaszczyźnie**. Przesuń suwak zgięcia.'
+    focus: staw-zawiasowy
+    state: { zgiecie: 120 }
+  - title: Staw kulisty
+    text: 'Bark i biodro to **stawy kuliste**. Okrągła główka w panewce pozwala na ruch **we wszystkie strony**. Przesuń suwak kierunku – koniec kości zakreśla koło.'
+    focus: staw-kulisty
+    state: { kierunek: 250 }
+  - title: Porównaj w ruchu
+    text: 'Naciśnij w scenie **„Poruszaj stawami”**. Zawias tylko zgina się i prostuje, a staw kulisty zatacza pełne koło.'
+    state: { zgiecie: 30, kierunek: 130 }
+parts:
+  - id: glowka
+    name: Główka stawowa
+    text: 'Wypukły koniec jednej z kości tworzących staw.'
+  - id: panewka
+    name: Panewka stawowa
+    text: 'Wklęsłe wgłębienie drugiej kości, w które wchodzi główka.'
+  - id: chrzastka-stawowa
+    name: Chrząstka stawowa
+    text: 'Gładka, śliska warstwa na główce i panewce. Zmniejsza tarcie i amortyzuje wstrząsy; odżywia się mazią stawową.'
+  - id: torebka-stawowa
+    name: Torebka stawowa
+    text: 'Szczelna, mocna otoczka zamykająca staw. Wytwarza maź stawową.'
+  - id: jama-stawowa
+    name: Jama stawowa z mazią
+    text: 'Przestrzeń w stawie wypełniona lepką mazią – kości ślizgają się po sobie z minimalnym tarciem.'
+  - id: wiezadla
+    name: Więzadła
+    text: 'Wytrzymałe pasma tkanki łącznej spinające kość z kością. Stabilizują staw.'
+  - id: staw-zawiasowy
+    name: Staw zawiasowy
+    text: 'Np. łokciowy, kolanowy, stawy palców: zginanie i prostowanie w jednej płaszczyźnie.'
+  - id: staw-kulisty
+    name: Staw kulisty
+    text: 'Np. barkowy i biodrowy: okrągła główka w panewce, ruch we wszystkich kierunkach.'
+```
+
 Spróbuj zaprojektować w myślach zawias, który wykona dziesiątki milionów ruchów przez 80 lat, zniesie ciężar biegnącego człowieka i nie zetrze się na pył. Staw w ludzkim ciele rozwiązuje ten problem po mistrzowsku:
 
 - **Główka stawowa i panewka stawowa** – dopasowane do siebie końce dwóch kości (jedna jest wypukła, druga wklęsła).
@@ -52,6 +113,61 @@ text: '**Więzadło** łączy **kość z kością** – wzmacnia i stabilizuje s
 Aby zrozumieć, jak poruszamy rękami i nogami, wyobraź sobie linę przywiązaną do otwartych drzwi. Pociągając za linę, z łatwością zamkniesz drzwi. Ale spróbuj tą samą liną drzwi **popchnąć** – lina natychmiast zwiotczeje!
 
 Dokładnie tak działają **mięśnie szkieletowe** (zbudowane z tkanki mięśniowej poprzecznie prążkowanej szkieletowej, podlegającej naszej woli). Włókna mięśniowe potrafią się aktywnie **skurczyć** (skrócić i pociągnąć kość za pośrednictwem ścięgna) albo **rozluźnić**, ale **nigdy nie potrafią odepchnąć kości**.
+
+```scene
+model: biologia/ramie-miesnie
+title: Biceps i triceps – para, która ciągnie na zmianę
+caption: 'Ramię z boku, przód w prawo – schemat. Limonkowa obwódka i strzałka oznaczają mięsień, który się kurczy i przez ścięgno ciągnie kość. Krótszy mięsień robi się grubszy.'
+height: 480
+start: steps
+params: { widok: ramie, kat: 0, ruch: "", kubek: false, cieplo: false }
+controls:
+  - { id: kat, label: Zgięcie łokcia, type: slider, min: 0, max: 140, step: 1, value: 0, unit: "°" }
+  - { id: kubek, label: Kubek w dłoni, type: toggle, value: false }
+steps:
+  - title: Ręka zwisa swobodnie
+    text: 'Kość ramienna, dwie kości przedramienia i **staw łokciowy**. Z przodu ramienia leży **biceps** (mięsień dwugłowy), z tyłu – **triceps** (mięsień trójgłowy). Teraz oba są rozluźnione.'
+    state: { kat: 0, ruch: "", kubek: false }
+  - title: Ścięgna
+    text: 'Mięśnie łączą się z kośćmi mocnymi, nierozciągliwymi **ścięgnami** (jasne linki). Ścięgno przenosi siłę skurczu na kość.'
+    focus: sciegna
+    state: { kat: 0, ruch: "", kubek: false }
+  - title: Zginanie
+    text: '**Biceps kurczy się** – skraca, grubieje i przez ścięgno ciągnie przedramię w górę. **Triceps się rozluźnia**, żeby nie stawiać oporu.'
+    state: { kat: 120, ruch: zginanie, kubek: false }
+  - title: Prostowanie
+    text: 'Role się odwracają: **triceps kurczy się** i ciągnie za wyrostek kości łokciowej (za łokciem), więc przedramię opada. **Biceps się rozluźnia**.'
+    state: { kat: 10, ruch: prostowanie, kubek: false }
+  - title: Zawias w łokciu
+    text: '**Staw łokciowy** to staw zawiasowy – przedramię zgina się i prostuje tylko w jednej płaszczyźnie.'
+    focus: staw-lokciowy
+    state: { kat: 70, ruch: "", kubek: false }
+  - title: Twoja kolej – podnieś kubek
+    text: 'Naciśnij w scenie **„Zegnij rękę”**, a potem **„Wyprostuj rękę”**. Możesz też przesuwać suwak. Patrz, który mięsień kurczy się przy każdym ruchu.'
+    state: { kat: 0, ruch: "", kubek: true }
+parts:
+  - id: biceps
+    name: Mięsień dwugłowy ramienia (biceps)
+    text: 'Leży z przodu ramienia. Kurcząc się, zgina rękę w łokciu.'
+  - id: triceps
+    name: Mięsień trójgłowy ramienia (triceps)
+    text: 'Leży z tyłu ramienia. Kurcząc się, prostuje rękę w łokciu – to antagonista bicepsa.'
+  - id: sciegna
+    name: Ścięgna
+    text: 'Łączą mięsień z kością i przenoszą na nią siłę skurczu. Mięsień może przez nie tylko ciągnąć, nigdy pchać.'
+  - id: staw-lokciowy
+    name: Staw łokciowy
+    text: 'Staw zawiasowy – zginanie i prostowanie w jednej płaszczyźnie.'
+  - id: kosc-ramienna
+    name: Kość ramienna
+    text: 'Kość ramienia. Do niej i do łopatki przyczepiają się mięśnie ramienia.'
+  - id: przedramie
+    name: Kości przedramienia
+    text: 'Kość promieniowa (z przodu) i łokciowa (z wyrostkiem za łokciem). Biceps ciągnie kość promieniową, triceps – łokciową.'
+  - id: lopatka
+    name: Łopatka
+    text: 'Część obręczy barkowej. Przyczepiają się do niej górne ścięgna bicepsa i tricepsa.'
+```
 
 Skoro każdy mięsień działa tylko w jedną stronę, jak możemy najpierw zgiąć rękę w łokciu, a potem ją wyprostować? Przy każdym ruchomym stawie pracują **pary (lub grupy) mięśni o przeciwnym działaniu**, czyli **mięśnie antagonistyczne**:
 
@@ -88,6 +204,45 @@ done: 'Czynna i bierna część układu ruchu zadziałały razem!'
 ## Mięśnie jak wewnętrzne grzejniki – skąd bierze się ciepło?
 
 Zauważ, co dzieje się na lekcji WF-u albo podczas szybkiego marszu jesienią: nawet jeśli na początku jest chłodno, po kilku minutach ruchu zdejmujesz bluzę, bo robi się gorąco. Dlaczego?
+
+```scene
+model: biologia/ramie-miesnie
+title: Mięśnie jak grzejniki
+caption: 'Zabarwienie mięśni i falki nad nimi pokazują umownie, ile ciepła już wytworzyły – to nie jest pomiar temperatury. Podział energii skurczu na ruch i ciepło – liczby z lekcji.'
+height: 480
+start: steps
+params: { widok: ramie, kat: 0, ruch: "", cieplo: true, rozgrzanie: 0 }
+controls:
+  - { id: kat, label: Zgięcie łokcia, type: slider, min: 0, max: 140, step: 1, value: 0, unit: "°" }
+steps:
+  - title: Energia do skurczu
+    text: 'Każdy skurcz zużywa energię z **oddychania komórkowego**. Panel po lewej pokazuje, na co ona idzie.'
+    focus: energia
+    state: { kat: 0, ruch: "", rozgrzanie: 0 }
+  - title: Ruch to mniejsza część
+    text: 'Tylko ok. **25–30%** tej energii porusza ręką. Aż **70–75%** od razu zamienia się w **ciepło** – jak w pracującym silniku.'
+    focus: energia
+    state: { kat: 0, ruch: "", rozgrzanie: 0 }
+  - title: Rozgrzewka
+    text: 'Naciśnij kilka razy **„Zegnij rękę”** i **„Wyprostuj rękę”**. Z każdym ruchem mięśnie wytwarzają więcej ciepła (zabarwienie i falki).'
+    state: { kat: 0, ruch: "", rozgrzanie: 0 }
+  - title: Po serii ćwiczeń
+    text: 'Tak wyglądają mięśnie po wielu powtórzeniach: wytworzyły dużo ciepła. Krew rozniesie je po ciele – dlatego na WF-ie szybko robi się gorąco.'
+    state: { kat: 120, ruch: zginanie, rozgrzanie: 0.85 }
+  - title: Dreszcze
+    text: 'Gdy marzniesz bez ruchu, mózg uruchamia **dreszcze**. Naciśnij **„Dreszcze”**: mięśnie drgają drobno i szybko, ręka zostaje w miejscu, a energia skurczów zamienia się w ciepło.'
+    state: { kat: 0, ruch: "", rozgrzanie: 0 }
+parts:
+  - id: energia
+    name: Energia skurczu
+    text: 'Ok. 25–30% energii uwalnianej w pracującym mięśniu idzie na ruch, a ok. 70–75% zamienia się w ciepło.'
+  - id: biceps
+    name: Biceps
+    text: 'Pracujący mięsień – przy każdym skurczu wytwarza ciepło.'
+  - id: triceps
+    name: Triceps
+    text: 'Też wytwarza ciepło, gdy się kurczy – np. przy prostowaniu ręki albo podczas dreszczy.'
+```
 
 Do każdego skurczu mięśni potrzebna jest energia z **oddychania komórkowego**. Jednak mięsień nie zamienia całej tej energii w ruch mechaniczny – podobnie jak pracujący silnik samochodu czy laptop, mocno się nagrzewa! Zaledwie około **25–30% energii** uwalnianej w pracujących mięśniach idzie na sam ruch, a aż **70–75% zamienia się bezpośrednio w ciepło**.
 

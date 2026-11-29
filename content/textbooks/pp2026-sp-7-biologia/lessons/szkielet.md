@@ -37,6 +37,61 @@ text: '**Szkielet** to zespół około **206 kości** (u dorosłego człowieka) 
 
 Cały szkielet człowieka dzielimy na dwie duże części: **szkielet osiowy** (tworzący główną oś ciała) oraz **szkielet kończyn wraz z obręczami**, które łączą kończyny z osią ciała.
 
+```scene
+model: biologia/kosc-laboratorium
+title: Mapa szkieletu
+caption: 'Szkielet dorosłego człowieka od przodu – schemat, proporcje uproszczone. Włącz podział, żeby zobaczyć dwie wielkie części szkieletu.'
+height: 470
+start: steps
+params: { widok: szkielet, podzial: false, profil: false, prosty: false }
+controls:
+  - { id: podzial, label: Pokaż podział szkieletu, type: toggle, value: false }
+steps:
+  - title: Rusztowanie ciała
+    text: 'Tak wygląda szkielet od przodu. Zaczniemy od kości, które leżą na środkowej osi ciała, a potem przejdziemy do rąk i nóg.'
+    state: { podzial: false }
+  - title: Czaszka
+    text: '**Czaszka** osłania mózg jak twardy kask i chroni narządy zmysłów. Jedyną ruchomą kością czaszki jest **żuchwa**.'
+    focus: czaszka
+    state: { podzial: false }
+  - title: Kręgosłup
+    text: '**Kręgosłup** to słup z 33–34 kręgów – główna podpora ciała i osłona rdzenia kręgowego. Od przodu widać go na szyi i nad miednicą – resztę zasłaniają żebra i mostek.'
+    focus: kregoslup
+    state: { podzial: false }
+  - title: Klatka piersiowa
+    text: '**Klatkę piersiową** tworzy 12 par żeber, mostek i kręgi piersiowe. Chroni serce i płuca i porusza się przy każdym oddechu.'
+    focus: klatka-piersiowa
+    state: { podzial: false }
+  - title: Szkielet osiowy
+    text: 'Czaszka, kręgosłup i klatka piersiowa to razem **szkielet osiowy** (na rysunku limonkowy) – oś ciała.'
+    state: { podzial: true }
+  - title: Obręcze i kończyny
+    text: '**Obręcz barkowa** (łopatki i obojczyki) przyczepia do osi ciała kończyny górne, a **obręcz miedniczna** – kończyny dolne. To druga część szkieletu (niebieska).'
+    state: { podzial: true }
+parts:
+  - id: czaszka
+    name: Czaszka
+    text: 'Mózgoczaszka chroni mózg, trzewioczaszka – oczy i początek dróg oddechowych i pokarmowych. Jedyna ruchoma kość to żuchwa.'
+  - id: kregoslup
+    name: Kręgosłup
+    text: '33–34 kręgi w pięciu odcinkach. Podpiera ciało, osłania rdzeń kręgowy i amortyzuje wstrząsy. Na dole kręgi krzyżowe zrastają się w kość krzyżową.'
+  - id: klatka-piersiowa
+    name: Klatka piersiowa
+    text: '12 par żeber, mostek i kręgi piersiowe. Osłania serce i płuca, bierze udział w ruchach oddechowych.'
+  - id: obrecz-barkowa
+    name: Obręcz barkowa
+    text: 'Dwie łopatki i dwa obojczyki. Łączą kończyny górne ze szkieletem osiowym.'
+  - id: konczyny-gorne
+    name: Kończyny górne
+    text: 'Kość ramienna, kość promieniowa i łokciowa oraz kości ręki. Duży zakres i precyzja ruchów – chwytanie, pisanie.'
+  - id: obrecz-miedniczna
+    name: Obręcz miedniczna
+    text: 'Kości miedniczne połączone z kością krzyżową. Dźwigają ciężar ciała i chronią narządy dolnej części brzucha.'
+  - id: konczyny-dolne
+    name: Kończyny dolne
+    text: 'Kość udowa (najdłuższa w ciele), rzepka, kość piszczelowa i strzałkowa oraz kości stopy. Dźwigają ciało przy chodzeniu, bieganiu i skakaniu.'
+```
+
 | część szkieletu | główne elementy | najważniejsze zadania |
 |---|---|---|
 | **szkielet osiowy: czaszka** | mózgoczaszka i trzewioczaszka (z jedyną ruchomą kością – żuchwą) | ochrona mózgu i narządów zmysłów (oczu, uszu), udział w gryzieniu i mowie |
@@ -46,6 +101,48 @@ Cały szkielet człowieka dzielimy na dwie duże części: **szkielet osiowy** (
 | **obręcz miedniczna i kończyny dolne** | kości miedniczne (połączone z kością krzyżową); kość udowa, rzepka, piszczelowa, strzałkowa, kości stopy | dźwiganie masy ciała, chodzenie, bieganie i skakanie |
 
 ### Dlaczego kręgosłup ma kształt podwójnej litery S?
+
+```scene
+model: biologia/kosc-laboratorium
+title: Kręgosłup z boku – podwójne S
+caption: 'Po prawej ten sam kręgosłup widziany z boku (przód w prawo); krążki międzykręgowe są jasnoniebieskie. Ruch przy skoku jest umowny – pokazuje zasadę amortyzacji, a nie prawdziwe siły.'
+height: 470
+start: steps
+params: { widok: szkielet, profil: true, prosty: false, podzial: false }
+controls:
+  - { id: prosty, label: Prosty kręgosłup (dla porównania), type: toggle, value: false }
+steps:
+  - title: Ten sam kręgosłup z boku
+    text: 'Od przodu kręgosłup wydaje się prosty. Z boku widać, że ma **cztery łagodne wygięcia**.'
+    state: { prosty: false }
+  - title: Pięć odcinków
+    text: 'Od góry: odcinek **szyjny** (7 kręgów), **piersiowy** (12), **lędźwiowy** (5), a na dole zrośnięte kręgi odcinka **krzyżowego** i **guzicznego**.'
+    state: { prosty: false }
+  - title: Dwa do przodu, dwa do tyłu
+    text: 'Odcinek szyjny i lędźwiowy wyginają się **do przodu**, a piersiowy i krzyżowy – **do tyłu**. Razem tworzą **podwójną literę S**.'
+    focus: profil-kregoslupa
+    state: { prosty: false }
+  - title: Krążki międzykręgowe
+    text: 'Między kręgami leżą sprężyste **krążki międzykręgowe** (dyski) z chrząstki – jak małe poduszki.'
+    focus: krazki
+    state: { prosty: false }
+  - title: Skok z murku
+    text: 'Naciśnij w scenie **„Skok z murku”**. Przy lądowaniu krzywizny na chwilę się pogłębiają, a krążki uginają – kręgosłup działa jak **sprężyna** i do głowy dociera łagodny wstrząs.'
+    state: { prosty: false }
+  - title: A gdyby był prosty?
+    text: 'Teraz kręgosłup jest prostym, sztywnym słupem. Skocz jeszcze raz: nie ma się czym ugiąć, więc cały wstrząs idzie prosto do głowy.'
+    state: { prosty: true }
+parts:
+  - id: profil-kregoslupa
+    name: Krzywizny kręgosłupa
+    text: 'Szyjna i lędźwiowa – do przodu, piersiowa i krzyżowa – do tyłu. Podwójne S amortyzuje wstrząsy przy chodzeniu i skakaniu.'
+  - id: krazki
+    name: Krążki międzykręgowe
+    text: 'Sprężyste krążki z chrząstki między kręgami. Razem z krzywiznami działają jak sprężyna.'
+  - id: kregoslup
+    name: Kręgosłup od przodu
+    text: 'Od przodu krzywizn nie widać – kręgosłup wygląda na prosty słup.'
+```
 
 Spójrz kiedyś na profil szkieletu człowieka z boku – zdrowy kręgosłup wcale nie jest prosty jak kij od szczotki! Ma cztery łagodne, naturalne wygięcia (dwa do przodu i dwa do tyłu), przypominające **podwójną literę S**.
 
@@ -62,6 +159,64 @@ Kości mają różne kształty – każdy jest dopasowany do zadania, jakie koś
 
 Przyjrzyj się bliżej budowie **kości długiej** (takiej jak kość udowa – najdłuższa i najmocniejsza kość w ciele człowieka). Inżynierowie od dawna wiedzą, że pusta w środku rurka wytrzymuje zginanie prawie tak samo dobrze jak pełny pręt, ale waży znacznie mniej. Natura odkryła to miliony lat wcześniej!
 
+```scene
+model: biologia/kosc-laboratorium
+title: Kość długa w przekroju
+caption: 'Schemat kości długiej (np. udowej) przeciętej wzdłuż, u dorosłego. Kolory umowne: istota kostna kremowa, czerwony szpik ciemnoczerwony, żółty szpik złoty, chrząstka jasnoniebieska, okostna różowa. Wyłącz podpisy i sprawdź, czy rozpoznajesz części.'
+height: 480
+start: steps
+params: { widok: kosc, etap: dorosly, rosnij: false, podpisy: true }
+controls:
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Trzon i nasady
+    text: 'Środkowa, długa część kości to **trzon**, a poszerzone końce to **nasady**.'
+    focus: trzon
+  - title: Istota zbita
+    text: 'Grube ściany trzonu są z bardzo gęstej, twardej **tkanki kostnej zbitej**.'
+    focus: istota-zbita
+  - title: Pusta rura – jama szpikowa
+    text: 'W środku trzonu jest **jama szpikowa**, u dorosłych wypełniona **żółtym szpikiem** – magazynem tłuszczu. Pusta rura wytrzymuje zginanie prawie tak jak pełny pręt, a waży znacznie mniej.'
+    focus: jama-szpikowa
+  - title: Istota gąbczasta
+    text: 'Nasady wypełnia ażurowa **tkanka kostna gąbczasta**. Jej beleczki biegną wzdłuż kierunków największych obciążeń – jak kratownica w moście.'
+    focus: istota-gabczasta
+  - title: Czerwony szpik
+    text: 'Przestrzenie między beleczkami wypełnia **czerwony szpik kostny** – tu powstają krwinki czerwone, białe i płytki krwi.'
+    focus: szpik-czerwony
+  - title: Chrząstka stawowa
+    text: 'Powierzchnie nasad pokrywa gładka **chrząstka stawowa** – po niej kości ślizgają się w stawie.'
+    focus: chrzastka-stawowa
+  - title: Okostna
+    text: 'Z zewnątrz kość okrywa **okostna** – ukrwiona i unerwiona błona (czerwona linia to naczynie krwionośne). Odżywia kość, pozwala jej grubieć i pomaga zrosnąć się po złamaniu.'
+    focus: okostna
+parts:
+  - id: trzon
+    name: Trzon
+    text: 'Środkowa, rurkowata część kości długiej.'
+  - id: nasada
+    name: Nasada
+    text: 'Poszerzony koniec kości długiej – tu kość tworzy staw z sąsiednią kością.'
+  - id: istota-zbita
+    name: Tkanka kostna zbita
+    text: 'Bardzo gęsta tkanka w ścianach trzonu (i cienka warstwa wokół nasad). Daje kości wytrzymałość.'
+  - id: jama-szpikowa
+    name: Jama szpikowa
+    text: 'Pusta przestrzeń w trzonie. U dorosłych wypełnia ją żółty szpik – magazyn tłuszczu.'
+  - id: istota-gabczasta
+    name: Tkanka kostna gąbczasta
+    text: 'Ażurowe beleczki kostne ułożone wzdłuż kierunków obciążeń – mocno i lekko.'
+  - id: szpik-czerwony
+    name: Czerwony szpik kostny
+    text: 'Wypełnia przestrzenie między beleczkami w nasadach. Wytwarza krwinki czerwone, białe i płytki krwi.'
+  - id: chrzastka-stawowa
+    name: Chrząstka stawowa
+    text: 'Gładka, śliska warstwa na powierzchniach stawowych. Zmniejsza tarcie i amortyzuje wstrząsy.'
+  - id: okostna
+    name: Okostna
+    text: 'Mocna, ukrwiona i unerwiona błona na zewnątrz kości. Odżywia ją, umożliwia przyrost na grubość i zrastanie po złamaniu.'
+```
+
 - **Trzon** (środkowa, podłużna część) ma grube ściany z bardzo gęstej **tkanki kostnej zbitej**, a w środku znajduje się pusta **jama szpikowa** (u dorosłych wypełniona żółtym szpikiem – magazynem tłuszczu).
 - **Nasady** (poszerzone końce kości) wypełnia ażurowa **tkanka kostna gąbczasta**. Jej drobne beleczki kostne nie leżą przypadkowo – układają się dokładnie wzdłuż kierunków największych obciążeń (jak kratownica w moście!), a przestrzenie między nimi wypełnia krwiotwórczy **czerwony szpik kostny**. Powierzchnie nasad pokrywa gładka **chrząstka stawowa**.
 - **Okostna** to mocna, bogato ukrwiona i unerwiona błona ściśle przylegająca do kości od zewnątrz. Odżywia kość, sprawia, że kość może przyrastać na grubość, a po złamaniu pomaga ją zrosnąć.
@@ -74,6 +229,53 @@ Jak to możliwe, że kość udowa potrafi utrzymać ciężar całego ciała i wy
 - **Składniki organiczne** (przede wszystkim włókna białka zwanego **kolagenem**, ok. 30–40%) nadają kości **sprężystość i odporność na złamanie**.
 
 Tę niezwykłą współpracę dwóch składników można udowodnić w klasycznym doświadczeniu biologicznym na trzech czystych kościach z kurczaka (np. z ugotowanego podudzia):
+
+```scene
+model: biologia/kosc-laboratorium
+title: Zegnij trzy kości
+caption: 'Trzy jednakowe kości kurczaka po różnych próbach. Suwak naciska na wszystkie trzy tak samo. Słupki pokazują skład: sole mineralne ok. 60–70%, kolagen ok. 30–40%. Wygięcie jest umowne – pokazuje różnicę między kośćmi, a nie prawdziwą siłę.'
+height: 480
+start: steps
+params: { widok: test, nacisk: 0 }
+controls:
+  - { id: nacisk, label: Nacisk palców, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Trzy jednakowe kości
+    text: 'Pierwsza kość leżała w **wodzie** (próba kontrolna), druga kilka dni w **occie**, trzecią **wyprażono** nad palnikiem – to pokaz nauczyciela.'
+    state: { nacisk: 0 }
+  - title: Co zostało w każdej kości?
+    text: 'Słupki z prawej pokazują skład. Ocet – kwas – rozpuścił **sole mineralne** (wapń i fosfor), a kolagen został. Ogień spalił **kolagen**, a sole zostały.'
+    focus: sklad
+    state: { nacisk: 0 }
+  - title: Kość kontrolna
+    text: 'Naciskamy lekko. Kość z wody prawie się nie ugina – jest **twarda i lekko sprężysta**.'
+    focus: proba-kontrolna
+    state: { nacisk: 30 }
+  - title: Kość po occie
+    text: 'Ten sam nacisk, a kość bez soli mineralnych gnie się jak guma. Przesuń suwak do końca – zwija się w łuk, a cienką kość można nawet zawiązać na supeł.'
+    focus: proba-ocet
+    state: { nacisk: 30 }
+  - title: Kość wyprażona
+    text: 'Kość bez kolagenu nie ugina się wcale – przy niewielkim nacisku **pęka i kruszy się** jak kreda.'
+    focus: proba-ogien
+    state: { nacisk: 30 }
+  - title: Kość jak żelbeton
+    text: 'Porównaj trzy rzędy. **Sole mineralne** dają kości twardość, a **kolagen** – sprężystość. Dopiero razem tworzą kość twardą i odporną na złamanie.'
+    state: { nacisk: 60 }
+parts:
+  - id: proba-kontrolna
+    name: Próba kontrolna – woda
+    text: 'Kość ma i sole mineralne, i kolagen: jest twarda i lekko sprężysta.'
+  - id: proba-ocet
+    name: Próba badawcza 1 – ocet
+    text: 'Kwas rozpuścił sole mineralne. Został kolagen, więc kość jest giętka jak guma.'
+  - id: proba-ogien
+    name: Próba badawcza 2 – ogień
+    text: 'Wysoka temperatura spaliła kolagen. Zostały sole mineralne, więc kość jest krucha jak kreda.'
+  - id: sklad
+    name: Skład kości
+    text: 'Sole mineralne (głównie wapnia i fosforu) – ok. 60–70% suchej masy kości, kolagen – ok. 30–40%. Przekreślony, pusty słupek to składnik usunięty w próbie.'
+```
 
 1. **Próba badawcza 1 – kość w occie:** zanurzamy kość w słoiku z octem (roztworem kwasu octowego) na 3–5 dni. Kwas rozpuszcza **sole mineralne (wapń)**, ale zostawia białko – kolagen. Po wyjęciu kość traci twardość: staje się elastyczna jak guma, daje się wyginać, a cieńszą kość można wręcz **zawiązać na supeł**!
 2. **Próba badawcza 2 – kość wyprażona nad ogniem:** w pracowni (wyłącznie pod opieką nauczyciela!) kość praży się nad palnikiem. Wysoka temperatura spala **składniki organiczne (kolagen)**, a zostawia same sole mineralne. Kość zachowuje swój kształt, ale staje się biała i **krucha jak kreda** – przy lekkim ściśnięciu pęka i kruszy się w proszek!
@@ -104,6 +306,47 @@ text: 'Drugą część badania – **prażenie kości nad płomieniem** – wyko
 ```
 
 ## Jak rosną kości i jak o nie dbać?
+
+```scene
+model: biologia/kosc-laboratorium
+title: Kość rośnie na obu końcach
+caption: 'Ta sama kość długa u dziecka i u dorosłego, w przekroju. Długość kości rośnie tu w tej samej proporcji co wzrost z przykładu (1,2 m → 1,8 m) – to uproszczenie.'
+height: 480
+start: steps
+params: { widok: kosc, etap: dziecko, rosnij: true }
+controls:
+  - id: etap
+    label: Kość
+    type: choice
+    options: [{ value: dziecko, label: dziecka }, { value: dorosly, label: dorosłego }]
+steps:
+  - title: Kość dziecka
+    text: 'Kość długa dziecka, które ma ok. 1,2 m wzrostu. Między trzonem a nasadami widać jasnoniebieskie paski – to **chrząstki nasadowe**.'
+    focus: chrzastka-nasadowa
+    state: { etap: dziecko }
+  - title: Tu kość się wydłuża
+    text: 'Komórki chrząstki nasadowej ciągle się dzielą, a starsze warstwy zamieniają się w twardą tkankę kostną. Dlatego kość wydłuża się **na obu końcach** (strzałki).'
+    state: { etap: dziecko }
+  - title: Rośnij!
+    text: 'Naciśnij w scenie **„Rośnij”**. Kość się wydłuża, a **okostna** dobudowuje ją na grubość. Szpik w jamie szpikowej zmienia się z czerwonego w żółty.'
+    state: { etap: dziecko }
+  - title: Koniec wzrostu
+    text: 'Około 20.–25. roku życia chrząstki nasadowe kostnieją i znikają. Kość nie może już rosnąć na długość – człowiek przestaje rosnąć wzwyż.'
+    state: { etap: dorosly }
+parts:
+  - id: chrzastka-nasadowa
+    name: Chrząstka nasadowa
+    text: 'Warstwa chrząstki między trzonem a nasadą. Jej komórki się dzielą i kość rośnie na długość – do ok. 20.–25. roku życia.'
+  - id: okostna
+    name: Okostna
+    text: 'Dzięki niej kość przyrasta na grubość.'
+  - id: jama-szpikowa
+    name: Jama szpikowa
+    text: 'U dziecka wypełnia ją czerwony szpik, u dorosłego – żółty.'
+  - id: trzon
+    name: Trzon
+    text: 'Wydłuża się, gdy na granicy z chrząstką nasadową przybywa tkanki kostnej.'
+```
 
 Skoro kość jest twarda, w jaki sposób dziecko mierzące $1{,}2\ \text{m}$ wyrasta na dorosłego o wzroście $1{,}8\ \text{m}$? Między trzonem a nasadami kości długich u dzieci i młodzieży znajdują się miękkie warstwy tkanki chrzęstnej – **chrząstki nasadowe** (zwane też płytkami wzrostu). Ich komórki cały czas się dzielą, a starsze warstwy stopniowo przekształcają się w twardą tkankę kostną. Dzięki temu kość wydłuża się na obu końcach, a **okostna** sprawia, że jednocześnie powiększa swoją grubość.
 

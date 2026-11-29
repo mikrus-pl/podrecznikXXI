@@ -81,6 +81,58 @@ steps:
 done: 'Pomiary gotowe – czas na analizę!'
 ```
 
+Zanim zmierzysz siebie, przećwicz liczenie na wirtualnej osobie z tabeli poniżej.
+
+```scene
+model: biologia/tetno-po-wysilku
+title: Wirtualny pomiar – stoper, tętno i oddechy
+caption: 'Wartości to przykładowe wyniki z tabeli poniżej. Każdy ząbek na różowym pasku to jedno uderzenie serca, każda fala na niebieskim – jeden pełny oddech (wdech + wydech). Stoper biegnie 3 razy szybciej niż naprawdę.'
+height: 480
+start: steps
+params: { widok: pomiar, moment: spoczynek, wypelnione: 0 }
+controls:
+  - id: moment
+    label: Moment pomiaru
+    type: choice
+    options: [{ value: spoczynek, label: spoczynek }, { value: "0", label: 0 min po }, { value: "2", label: 2 min po }, { value: "5", label: 5 min po }]
+steps:
+  - title: Próba kontrolna – spoczynek
+    text: 'Osoba siedzi spokojnie od 3 minut. Naciśnij w scenie **„Zmierz”**: przez 15 s liczymy uderzenia serca, a przez 30 s – oddechy.'
+    state: { moment: spoczynek, wypelnione: 0 }
+  - title: Razy 4 i razy 2
+    text: '18 uderzeń w 15 s to $18 \cdot 4 = 72$ ud./min, bo minuta to cztery odcinki po 15 s. Oddechy: 7 w 30 s, czyli $7 \cdot 2 = 14$ na minutę.'
+    state: { moment: spoczynek, wypelnione: 1 }
+  - title: Tuż po wysiłku
+    text: 'Osoba zrobiła 30 przysiadów i od razu siada. Zmierz jeszcze raz – ząbki są teraz dużo gęstsze!'
+    state: { moment: "0", wypelnione: 1 }
+  - title: Po 2 minutach
+    text: 'Dwie minuty odpoczynku. Zmierz i porównaj z poprzednim wierszem tabeli.'
+    state: { moment: "2", wypelnione: 2 }
+  - title: Po 5 minutach
+    text: 'Pięć minut po wysiłku. Uwaga na oddechy: 15 na minutę to w 30 s **7 i pół** oddechu – pół oddechu też się liczy (można też liczyć przez pełną minutę).'
+    state: { moment: "5", wypelnione: 3 }
+  - title: Tabela gotowa
+    text: 'Po wysiłku tętno i oddechy wyraźnie wzrosły, a potem stopniowo wracają do wartości z próby kontrolnej. Saturacja $\text{SpO}_2$ prawie się nie zmieniła.'
+    focus: tabela
+    state: { moment: "5", wypelnione: 4 }
+parts:
+  - id: stoper
+    name: Stoper
+    text: 'Odmierza 15 s dla tętna i 30 s dla oddechów. W scenie biegnie 3 razy szybciej niż naprawdę.'
+  - id: pasek-tetna
+    name: Tętno – 15 s
+    text: 'Każdy ząbek to jedno uderzenie serca wyczute na tętnicy. Liczbę uderzeń z 15 s mnożymy przez 4.'
+  - id: pasek-oddechow
+    name: Oddechy – 30 s
+    text: 'Jedna fala to jeden pełny oddech: wdech i wydech. Liczbę oddechów z 30 s mnożymy przez 2.'
+  - id: pulsoksymetr
+    name: Pulsoksymetr – SpO₂
+    text: 'Pokazuje, jaki procent hemoglobiny we krwi tętniczej niesie tlen. U zdrowej osoby zwykle 95–99%.'
+  - id: tabela
+    name: Tabela pomiarów
+    text: 'Cztery momenty: spoczynek (próba kontrolna), tuż po wysiłku, po 2 i po 5 minutach odpoczynku.'
+```
+
 ## Tabela pomiarów i przykładowe wyniki
 
 Przerysuj poniższą tabelę do zeszytu i wpisz własne dane. W prawej części podajemy przykładowe wartości, jakie często uzyskuje zdrowa osoba w klasie VII – pomogą ocenić, czy Twoje wyniki są w realistycznym zakresie.
@@ -91,6 +143,51 @@ Przerysuj poniższą tabelę do zeszytu i wpisz własne dane. W prawej części 
 | **od razu po wysiłku (0 min)** | … | … | … | 140 ud./min / 32 na min / 98% |
 | **2 min po wysiłku** | … | … | … | 96 ud./min / 20 na min / 98% |
 | **5 min po wysiłku** | … | … | … | 76 ud./min / 15 na min / 99% |
+
+```scene
+model: biologia/tetno-po-wysilku
+title: Wyniki z tabeli na wykresie
+caption: 'Punkty to przykładowe wyniki z tabeli. Łączymy je odcinkami – to uproszczenie, bo między pomiarami nic nie mierzyliśmy; w czasie wysiłku (jasny pas) linia jest przerywana.'
+height: 480
+start: steps
+params: { widok: wykres, pokaz: 4, linia: true }
+controls:
+  - { id: pokaz, label: Ile pomiarów, type: slider, min: 1, max: 4, step: 1, value: 4 }
+  - { id: linia, label: Linia spoczynku, type: toggle, value: true }
+steps:
+  - title: Punkt odniesienia
+    text: 'Najpierw próba kontrolna: w spoczynku tętno 72 ud./min i 14 oddechów na minutę. Przerywana linia to poziom spoczynku.'
+    state: { pokaz: 1, linia: true }
+  - title: Skok po wysiłku
+    text: 'Po minucie wysiłku (jasny pas) tętno prawie się podwoiło (140 ud./min), a oddechów jest ponad dwa razy więcej (32 na minutę).'
+    state: { pokaz: 2, linia: true }
+  - title: Szybki spadek
+    text: 'Po 2 minutach odpoczynku tętno spadło do 96, a oddechy do 20 na minutę. Najszybciej spadają tuż po wysiłku.'
+    state: { pokaz: 3, linia: true }
+  - title: Prawie z powrotem
+    text: 'Po 5 minutach: 76 ud./min i 15 oddechów – już blisko linii spoczynku. Tak wygląda powrót organizmu do równowagi.'
+    state: { pokaz: 4, linia: true }
+  - title: A saturacja?
+    text: 'Wiersz $\text{SpO}_2$ prawie się nie zmienia: 98–99%. Płuca i serce przyspieszyły razem, więc krew wciąż jest prawie w pełni wysycona tlenem.'
+    focus: saturacja
+    state: { pokaz: 4, linia: true }
+parts:
+  - id: wykres-tetna
+    name: Wykres tętna
+    text: 'Tętno (ud./min) w kolejnych momentach pomiaru.'
+  - id: wykres-oddechow
+    name: Wykres oddechów
+    text: 'Liczba pełnych oddechów na minutę w tych samych momentach.'
+  - id: wysilek
+    name: Wysiłek
+    text: 'Minuta przysiadów albo biegu w miejscu. W tym czasie nie mierzymy – stąd przerywana linia.'
+  - id: linia-spoczynkowa
+    name: Poziom spoczynku
+    text: 'Wartości z próby kontrolnej. Po wysiłku wyniki stopniowo do nich wracają.'
+  - id: saturacja
+    name: Saturacja SpO₂
+    text: 'U zdrowej osoby podczas krótkiego wysiłku prawie się nie zmienia (zwykle 96–99%).'
+```
 
 ```callout
 kind: wskazowka
@@ -105,6 +202,65 @@ Zwróć uwagę na ostatnią kolumnę tabeli – **saturację ($\text{SpO}_2$)**!
 Przypomnij sobie poprzednią lekcję o oddychaniu komórkowym. Kiedy mięśnie nóg wykonują 30 przysiadów, ich komórki potrzebują wielokrotnie więcej **energii** niż podczas siedzenia w ławce. Energia ta uwalnia się w **mitochondriach** podczas **oddychania komórkowego**:
 
 $$\text{glukoza} + \text{tlen} \longrightarrow \text{dwutlenek węgla} + \text{woda} + \text{energia}$$
+
+```scene
+model: biologia/tetno-po-wysilku
+title: Więcej tlenu dla mięśni
+caption: 'Schemat: płuca, serce i mięśnie nóg połączone naczyniami. Czerwone kropki – krew z tlenem, niebieskie – krew bez tlenu (kolory umowne). Uproszczenie: jeden skurcz serca wypycha jedną porcję krwi; naprawdę po wysiłku każda porcja jest też większa.'
+height: 480
+start: steps
+params: { widok: dlaczego, moment: spoczynek, uklad: oba }
+controls:
+  - id: moment
+    label: Moment pomiaru
+    type: choice
+    options: [{ value: spoczynek, label: spoczynek }, { value: "0", label: 0 min po }, { value: "2", label: 2 min po }, { value: "5", label: 5 min po }]
+  - id: uklad
+    label: Co przyspiesza
+    type: choice
+    options: [{ value: oba, label: oba układy }, { value: tylko-serce, label: tylko serce }, { value: tylko-pluca, label: tylko oddech }]
+steps:
+  - title: Spoczynek
+    text: 'Serce bije 72 razy na minutę. Każdy skurcz wypycha porcję krwi, więc do mięśni płyną 72 porcje krwi z tlenem na minutę. Naciśnij **„Pokaż 10 s”**.'
+    state: { moment: spoczynek, uklad: oba }
+  - title: Mięśnie pracują
+    text: 'Po przysiadach mięśnie nóg zużywają dużo więcej tlenu do **oddychania komórkowego** i wytwarzają więcej dwutlenku węgla.'
+    focus: miesnie
+    state: { moment: "0", uklad: oba }
+  - title: Serce przyspiesza
+    text: 'Serce bije 140 razy na minutę – do mięśni płynie prawie dwa razy więcej krwi z tlenem. Naciśnij **„Pokaż 10 s”** i porównaj tempo.'
+    focus: serce
+    state: { moment: "0", uklad: oba }
+  - title: Płuca przyspieszają
+    text: 'Oddech jest szybszy i głębszy (32 oddechy na minutę), więc krew płynąca przez płuca zdąży zabrać tlen i oddać dwutlenek węgla.'
+    focus: pluca
+    state: { moment: "0", uklad: oba }
+  - title: A gdyby tylko serce?
+    text: 'Krew krążyłaby szybciej, ale płuca nie nadążałyby z jej natlenianiem – serce pompowałoby krew coraz uboższą w tlen.'
+    state: { moment: "0", uklad: tylko-serce }
+  - title: A gdyby tylko oddech?
+    text: 'Tlenu w płucach byłoby dużo, ale krew płynęłaby za wolno, żeby zanieść go do mięśni.'
+    state: { moment: "0", uklad: tylko-pluca }
+  - title: Dwa układy, jedno zadanie
+    text: 'Dlatego oba układy przyspieszają **synchronicznie**. Dzięki temu $\text{SpO}_2$ zostaje wysoka, a mięśnie dostają tyle tlenu, ile potrzebują.'
+    state: { moment: "0", uklad: oba }
+parts:
+  - id: pluca
+    name: Płuca
+    text: 'Tu krew oddaje dwutlenek węgla i zabiera tlen. Po wysiłku oddechy są częstsze i głębsze.'
+  - id: serce
+    name: Serce
+    text: 'Pompa: każdy skurcz wypycha porcję krwi. Po wysiłku kurczy się częściej i mocniej.'
+  - id: miesnie
+    name: Pracujące mięśnie
+    text: 'Zużywają tlen do oddychania komórkowego i wytwarzają dwutlenek węgla.'
+  - id: porcje-krwi
+    name: Porcje krwi
+    text: 'Czerwone – krew z tlenem (z płuc do mięśni), niebieskie – krew bez tlenu (z mięśni do płuc).'
+  - id: bilans
+    name: Ile krwi z tlenem na minutę
+    text: 'W modelu: tyle porcji krwi z tlenem na minutę, ile uderzeń serca.'
+```
 
 Żeby reakcja mogła przyspieszyć, do mięśni musi błyskawicznie docierać znacznie więcej **tlenu** i **glukozy**, a jednocześnie trzeba szybko wywozić powstający w nadmiarze **dwutlenek węgla** ($\text{CO}_2$). Za tę wielką akcję transportową odpowiadają wspólnie dwa układy:
 
