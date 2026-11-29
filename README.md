@@ -12,18 +12,26 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 
 ## Stan (2026-11-29)
 
-**8 podręczników, 348 lekcji, 332 z nich ze sceną interaktywną** (220 scen w `apps/web/src/scenes/`):
+**15 podręczników, 609 lekcji, 564 z nich ze sceną interaktywną** (295 scen w `apps/web/src/scenes/`). Bez sceny są
+celowo tylko sprawdziany i próbny egzamin ósmoklasisty:
 
 | podręcznik | lekcje | ze sceną |
 |---|---|---|
-| Matematyka, SP kl. IV (PP 2026) | 106 – komplet | 98 (bez sceny tylko 8 sprawdzianów) |
+| Matematyka, SP kl. IV (PP 2026) | 106 – komplet | 98 |
 | Matematyka, SP kl. V (PP 2026) | 56 – komplet | 56 |
-| Fizyka, SP kl. VII (PP 2026) | 37 – komplet | 35 (bez sceny tylko 2 sprawdziany) |
-| Biologia, SP kl. VII (PP 2026) | 62 – komplet | 56 (bez sceny tylko 6 sprawdzianów) |
+| Matematyka, SP kl. VI (PP 2026) | 46 – komplet | 40 |
+| Matematyka, SP kl. VII (PP 2026) | 48 – komplet | 41 |
+| Matematyka, SP kl. VIII (PP 2026) | 36 – komplet | 30 |
+| Fizyka, SP kl. VII (PP 2026) | 37 – komplet | 35 |
 | Fizyka, SP kl. VIII (PP 2026) | 40 – komplet | 40 |
+| Biologia, SP kl. VII (PP 2026) | 62 – komplet | 56 |
+| Biologia, SP kl. VIII (PP 2026) | 33 – komplet | 32 |
+| Chemia, SP kl. VII (PP 2026) | 28 – komplet | 25 |
+| Chemia, SP kl. VIII (PP 2026) | 42 – komplet | 39 |
 | Matematyka, LO kl. 1, podstawa (PP 2027, projekt) | 14 – komplet roku bazowego | 14 |
 | Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 18 – komplet roku bazowego | 18 |
 | Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 15 – komplet roku bazowego | 15 |
+| Chemia, LO kl. 1, podstawa (PP 2027, projekt) | 28 – komplet roku bazowego | 25 |
 
 Wszystkie lekcje mają na razie status `szkic` – czekają na recenzję merytoryczną i dydaktyczną z nauczycielem.
 

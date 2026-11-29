@@ -1,5 +1,7 @@
 # Brief dla agenta animacji (Opus / Fable): Chemia kl. I LO – rok bazowy (`pp2027-lo-1-chemia-podstawowy`)
 
+> **Stan realizacji (2026-11-29): brief zrealizowany.** Sceny ma 25 z 28 lekcji (bez sceny celowo tylko sprawdziany). Lista scen – w `content/textbooks/pp2027-lo-1-chemia-podstawowy/CHANGELOG.md` (wersja 0.2.0).
+
 Dokument zbiera rekomendowane sceny interaktywne (` ```scene `) dla nowo napisanego podręcznika **Chemia kl. I LO – rok bazowy** (4 rozdziały, 28 lekcji, 0 wbudowanych scen – gotowych do podpięcia bez konfliktów).
 
 ---

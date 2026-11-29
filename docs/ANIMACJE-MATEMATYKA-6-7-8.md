@@ -1,5 +1,7 @@
 # Brief dla agenta animacji (Opus / Fable): Matematyka kl. VI, VII i VIII SP (PP 2026)
 
+> **Stan realizacji (2026-11-29): brief zrealizowany.** Sceny mają wszystkie lekcje matematyki kl. VI (40/46), VII (41/48) i VIII (30/36) poza sprawdzianami i próbnym egzaminem. Powstały 24 nowe sceny, a kilkadziesiąt istniejących z klas IV–V dostało nowe przewodniki. Lista – w dziennikach zmian tych podręczników (wersje 0.2.0).
+
 Dokument opisuje rekomendowane sceny interaktywne (` ```scene `) dla trzech nowo napisanych podręczników matematyki szkoły podstawowej (łącznie **130 lekcji** bez wbudowanych scen, domykających razem z klasami IV i V całą matematykę szkoły podstawowej):
 
 - **Matematyka kl. VI SP** (`pp2026-sp-6-matematyka`) – 46 lekcji, 8 rozdziałów (domknięcie etapu IV–VI)

@@ -1,5 +1,7 @@
 # Brief dla agenta animacji (Opus / Fable): Biologia kl. VIII oraz Chemia kl. VII i VIII
 
+> **Stan realizacji (2026-11-29): brief zrealizowany.** Sceny mają wszystkie lekcje biologii kl. VIII (32/33) oraz chemii kl. VII (25/28) i VIII (39/42) – bez sceny celowo tylko sprawdziany. Powstała nowa rodzina scen `scenes/chemia/` z pomocnikiem `chemia/svg-wspolne.tsx`. Lista scen – w dziennikach zmian tych podręczników (wersje 0.2.0); część propozycji zrealizowano inaczej, niż tu opisano.
+
 Dokument opisuje rekomendowane sceny interaktywne (` ```scene `) do wstawienia w trzech nowo napisanych podręcznikach (łącznie **103 lekcje** bez wbudowanych scen, gotowych na warstwę wizualną):
 
 - **Biologia kl. VIII SP** (`pp2026-sp-8-biologia`) – 33 lekcje, 5 rozdziałów

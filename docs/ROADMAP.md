@@ -1,21 +1,31 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
 Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **348 lekcji**, z czego **332**
-mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 220 scen (matematyka 101, fizyka 65,
-biologia 54). Wszystkie 8 podręczników ma komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
-sprawdziany. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona `/mapa` w portalu.
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **15 podręczników** i **609 lekcji**, z czego **564**
+mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 295 scen (matematyka 125, fizyka 65,
+biologia 72, chemia 33). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
+sprawdziany i próbny egzamin ósmoklasisty. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
+`/mapa` w portalu. Najbliższy krok: runda jakości – testy wszystkich scen (przyciski, 320–1280 px, drobne napisy)
+i poprawki tekstów z raportu `docs/REVIEW-KLAROWNOSC-TEKSTOW.md` (żargon podstawy programowej w tekście dla ucznia,
+surowe `\n` w YAML-u, brakujące hasła słownika dla chemii i genetyki).
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
-| `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | sceny we wszystkich lekcjach poza 8 sprawdzianami (celowo); przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
-| `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | sceny we wszystkich lekcjach; przegląd dydaktyczny z nauczycielem, test przeciągania na telefonie, potem matematyka kl. VI |
-| `pp2026-sp-7-biologia` | 0.3.0 | 62 / 62 | 56 | sceny we wszystkich lekcjach poza 6 sprawdzianami (celowo); recenzja merytoryczna i dydaktyczna 54 nowych lekcji z nauczycielem (szczególnie treści o rozmnażaniu, zdrowiu i substancjach), test przeciągania i dotyku w scenach na telefonie |
-| `pp2026-sp-7-fizyka` | 0.5.0 | 37 / 37 | 35 | sceny we wszystkich lekcjach poza 2 sprawdzianami (celowo); recenzja merytoryczna i dydaktyczna 22 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie, odsłuch opcjonalnego dźwięku w scenach `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
-| `pp2026-sp-8-fizyka` | 0.3.0 | 40 / 40 | 40 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 37 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; drobne napisy (ok. 11 px na telefonie) w starszych scenach `rachunek-za-prad` i `rozdzielnica-domowa` |
-| `pp2027-lo-1-matematyka-podstawowy` | 0.6.0 | 14 / 14 | 14 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 8 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-fizyka-podstawowy` | 0.5.0 | 18 / 18 | 18 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 15 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-biologia-podstawowy` | 0.6.0 | 15 / 15 | 15 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 12 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
+| `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; poprawka surowych `\n` w widżetach `reveal`/`callout` (raport `docs/REVIEW-KLAROWNOSC-TEKSTOW.md`) |
+| `pp2026-sp-6-matematyka` | 0.2.0 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
+| `pp2026-sp-7-matematyka` | 0.2.0 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
+| `pp2026-sp-8-matematyka` | 0.2.0 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; poprawki trybu graniastosłupa w `przekroje-graniastoslupa-i-ostroslupa` (oznaczenia, łuk kąta) |
+| `pp2026-sp-7-fizyka` | 0.5.0 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
+| `pp2026-sp-8-fizyka` | 0.3.0 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
+| `pp2026-sp-7-biologia` | 0.3.0 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
+| `pp2026-sp-8-biologia` | 0.2.0 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie) |
+| `pp2026-sp-7-chemia` | 0.2.0 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
+| `pp2026-sp-8-chemia` | 0.2.0 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem; barwa oranżu metylowego w roztworze obojętnym (lekcja: „pomarańczowa”) |
+| `pp2027-lo-1-matematyka-podstawowy` | 0.6.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-fizyka-podstawowy` | 0.5.0 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-biologia-podstawowy` | 0.6.0 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-chemia-podstawowy` | 0.2.0 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
 
 W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
 edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
