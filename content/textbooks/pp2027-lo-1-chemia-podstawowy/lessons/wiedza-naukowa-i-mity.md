@@ -95,6 +95,66 @@ Przełom nastąpił w XVII i XVIII wieku za sprawą badaczy, którzy zmienili sa
 | **rola pomiaru** | głównie opisy jakościowe („zmieniło barwę”, „dymiło”) | precyzyjne pomiary ilościowe (masa, objętość, temperatura, stężenie, pH) |
 | **stosunek do niepowodzeń** | porażkę tłumaczono złym układem gwiazd albo brakiem „czystości ducha” | wynik sprzeczny z hipotezą prowadzi do korekty modelu lub odrzucenia teorii |
 
+Zobacz, jak jeden pomiar masy rozstrzyga spór dwóch wyjaśnień spalania.
+
+```scene
+model: chemia/metoda-naukowa
+title: 'Waga kontra flogiston'
+caption: 'Przykład z liczbami: 0,24 g magnezu prażone w otwartym tyglu albo w zamkniętej kolbie o pojemności 1 l. Drobiny powietrza (niebieskie – azot, czerwone – tlen) są umowne. To opis doświadczenia historycznego, nie instrukcja do samodzielnego wykonania.'
+height: 460
+params: { widok: waga }
+controls:
+  - id: naczynie
+    label: Naczynie
+    type: choice
+    value: otwarte
+    options: [{ value: otwarte, label: otwarty tygiel }, { value: zamkniete, label: zamknięta kolba }]
+  - id: etap
+    label: Chwila
+    type: choice
+    value: przed
+    options: [{ value: przed, label: przed prażeniem }, { value: po, label: po prażeniu }]
+  - { id: hipoteza, label: Przewidywanie flogistonu, type: toggle, value: false }
+steps:
+  - title: 'Metal na wadze'
+    text: 'W otwartym tyglu leży wstążka magnezu. Waga pokazuje **0,24 g**. Za chwilę metal zostanie mocno ogrzany na powietrzu.'
+    state: { naczynie: otwarte, etap: przed, hipoteza: false }
+  - title: 'Co przewiduje teoria flogistonu?'
+    text: 'Według niej palący się metal **oddaje** flogiston. Skoro coś z niego ucieka, to po prażeniu powinno go być mniej niż 0,24 g. To uczciwa, falsyfikowalna hipoteza: wystarczy zważyć.'
+    state: { naczynie: otwarte, etap: przed, hipoteza: true }
+  - title: 'Pomiar'
+    text: 'Po prażeniu w tyglu jest biały proszek, a waga pokazuje **0,40 g**. Masa wzrosła o 0,16 g. Przewidywanie się nie sprawdziło – żeby je ratować, trzeba by przypisać flogistonowi ujemną masę.'
+    state: { naczynie: otwarte, etap: po, hipoteza: true }
+  - title: 'Skąd dodatkowa masa?'
+    text: 'Lavoisier zamknął metal razem z powietrzem w szczelnej kolbie i zważył **cały układ**: tutaj 181,44 g. Teraz nic nie może ani uciec, ani dopłynąć z zewnątrz.'
+    state: { naczynie: zamkniete, etap: przed, hipoteza: false }
+  - title: 'Masa układu się nie zmienia'
+    text: 'Po prażeniu waga nadal pokazuje **181,44 g**. Policz czerwone drobiny tlenu w kolbie: ubyło ich. Metal nie zyskał masy znikąd – związał tlen z powietrza.'
+    state: { naczynie: zamkniete, etap: po, hipoteza: false }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj naczynie i chwilę pomiaru. Które z pięciu filarów wiedzy naukowej widać w tym doświadczeniu? Pomyśl o pomiarze, o możliwości obalenia i o gotowości do zmiany wyjaśnienia.'
+    state: { naczynie: otwarte, etap: po, hipoteza: true }
+parts:
+  - id: naczynie
+    name: Naczynie
+    text: 'Otwarty tygiel wymienia gazy z otoczeniem. Kolba z korkiem to układ zamknięty: żadna drobina nie wchodzi ani nie wychodzi.'
+  - id: metal
+    name: Metal i produkt prażenia
+    text: 'Przed prażeniem – magnez. Po prażeniu – biały proszek, czyli tlenek magnezu: metal połączony z tlenem.'
+  - id: powietrze
+    name: Powietrze
+    text: 'Mieszanina głównie azotu (niebieskie pary) i tlenu (czerwone pary). W zamkniętej kolbie po prażeniu cząsteczek tlenu jest mniej.'
+  - id: waga
+    name: Waga
+    text: 'Podstawowe narzędzie nowoczesnej chemii. Pomiar ilościowy rozstrzyga spór, którego nie rozstrzygnie sam opis „zmieniło barwę”.'
+  - id: przewidywanie
+    name: Przewidywanie hipotezy
+    text: 'Dobra hipoteza mówi z góry, jaki wynik by ją obalił. Tu: masa po prażeniu większa niż przed.'
+  - id: pomiar
+    name: Wynik pomiaru
+    text: 'Masa przed prażeniem i po nim. W tyglu rośnie o masę związanego tlenu, w zamkniętej kolbie zostaje bez zmian – to prawo zachowania masy.'
+```
+
 ```callout
 kind: ciekawostka
 title: 'Waga, która pokonała „flogiston”'

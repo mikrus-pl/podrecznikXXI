@@ -152,6 +152,60 @@ hint: 'Spójrz uważnie na liczby na osi pionowej, brakujące lata na osi poziom
 answer: '1. **Manipulacja skalą osi pionowej (ucięta oś Y):** oś zaczyna się od $970$ zamiast od $0$. W rezultacie wzrost z $985$ do $1020$ (czyli zaledwie o około $3{,}5\%$, mieszczący się w zwykłych wahaniach!) wygląda optycznie na niemal trzykrotny skok słupka! 2. **Cherry-picking (wybiórczy dobór danych):** autor wyciął z pełnej serii lat 2016–2024 tylko trzy wygodne punkty (pominął m.in. wysoki rok 2017 przed wprowadzeniem barwnika oraz spadek w 2023 r., gdy barwnik nadal był w użyciu). 3. **Mylenie korelacji z przyczynowością:** sam zbieżny w czasie wzrost liczby rozpoznań nie dowodzi winy barwnika X – znacznie prostszym wyjaśnieniem większej liczby zgłoszeń w 2020–2022 jest lepszy dostęp do diagnostyki (nowe poradnie).'
 ```
 
+Po odsłonięciu analizy napraw ten wykres krok po kroku.
+
+```scene
+model: chemia/metoda-naukowa
+title: 'Ten sam wykres, uczciwie narysowany'
+caption: 'Liczby dla lat 2017, 2019, 2020, 2022 i 2023 pochodzą z opisu przypadku. Pozostałe lata to wartości przykładowe z podanego w raporcie przedziału 960–1040.'
+height: 460
+params: { widok: wykres }
+controls:
+  - id: os
+    label: Oś pionowa
+    type: choice
+    value: ucieta
+    options: [{ value: ucieta, label: od 970 }, { value: zero, label: od zera }]
+  - id: lata
+    label: Dane
+    type: choice
+    value: wybrane
+    options: [{ value: wybrane, label: trzy wybrane lata }, { value: wszystkie, label: 2016–2024 }]
+  - { id: kontekst, label: 'Co jeszcze zmieniło się w 2020 r.', type: toggle, value: false }
+steps:
+  - title: 'Wykres z internetu'
+    text: 'Trzy słupki i oś pionowa zaczynająca się od **970**. Słupek z 2022 r. jest ponad trzy razy wyższy od słupka z 2019 r. – oko widzi „eksplozję”.'
+    state: { os: ucieta, lata: wybrane, kontekst: false }
+  - title: 'Oś od zera'
+    text: 'Te same trzy liczby, ale oś zaczyna się od zera. Słupki są prawie równe: różnica to 35 zgłoszeń na około tysiąc, czyli kilka procent.'
+    state: { os: zero, lata: wybrane, kontekst: false }
+  - title: 'Wszystkie lata'
+    text: 'Dokładamy lata wycięte z wykresu. W 2017 r. – **przed** wprowadzeniem barwnika – zgłoszeń było więcej niż w 2022 r., a w 2023 r., gdy barwnik nadal był w sprzedaży, najmniej w całej serii.'
+    state: { os: zero, lata: wszystkie, kontekst: false }
+  - title: 'Wahania, nie trend'
+    text: 'Nawet na uciętej osi pełna seria nie układa się w schody. Liczba zgłoszeń waha się z roku na rok między 965 a 1035. Trzy „wygodne” lata wybrano tak, żeby wyglądały na stały wzrost – to **cherry-picking**.'
+    state: { os: ucieta, lata: wszystkie, kontekst: false }
+  - title: 'Trzeci czynnik'
+    text: 'W 2020 r. zmieniło się coś jeszcze: otwarto dwie nowe poradnie alergologiczne. Więcej poradni to więcej rozpoznań, niezależnie od barwnika. Zbieżność w czasie nie dowodzi przyczyny.'
+    state: { os: zero, lata: wszystkie, kontekst: true }
+  - title: 'Twoja kolej'
+    text: 'Ustaw wykres tak, żeby wyglądał jak najgroźniej, a potem tak, żeby był uczciwy. Które dwa przełączniki robią największą różnicę?'
+    state: { os: ucieta, lata: wybrane, kontekst: false }
+parts:
+  - id: os-pionowa
+    name: Oś pionowa
+    text: 'Gdy nie zaczyna się od zera, wysokości słupków przestają być proporcjonalne do liczb. Zawsze sprawdź pierwszą wartość na osi.'
+  - id: slupki
+    name: Słupki
+    text: 'Fioletowe to trzy lata pokazane we wpisie, szare – lata pominięte przez autora.'
+  - id: barwnik
+    name: Wprowadzenie barwnika X
+    text: 'Od 2020 r. barwnik jest w sprzedaży. Żeby mówić o jego wpływie, trzeba porównać dłuższy okres przed i po, a nie pojedyncze lata.'
+  - id: porownanie
+    name: Porównanie w liczbach
+    text: 'Rzeczywisty wzrost w procentach i to, ile razy wyższy jest słupek na rysunku. Na uciętej osi te dwie informacje bardzo się różnią.'
+```
+
 ## Trening rozpoznawania pułapek myślenia
 
 ```match

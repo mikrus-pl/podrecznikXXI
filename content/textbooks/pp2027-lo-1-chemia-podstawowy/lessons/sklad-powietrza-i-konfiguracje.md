@@ -22,6 +22,60 @@ Dlaczego dwa bezbarwne gazy z tej samej mieszaniny zachowują się tak skrajnie 
 
 Powietrze nie jest pojedynczym związkiem chemicznym – nie ma jednego wzoru sumarycznego. Jest **mieszaniną jednorodną** wielu gazów, które mieszają się ze sobą całkowicie i nie widać między nimi granic.
 
+```scene
+model: chemia/powloki-elektronowe
+title: 'Suche powietrze w drobinach'
+caption: 'Model: każda drobina na rysunku to jedna cząsteczka albo jeden atom (argon). Udziały objętościowe gazów odpowiadają udziałom liczby drobin. Rozmiary i odstępy są umowne.'
+height: 470
+params: { widok: powietrze }
+controls:
+  - id: probka
+    label: Wielkość próbki
+    type: choice
+    value: 100
+    options: [{ value: 100, label: 100 drobin }, { value: 10000, label: 10 000 drobin }]
+steps:
+  - title: 'Sto drobin powietrza'
+    text: 'Wyobraź sobie, że z suchego powietrza wybierasz losowo **100 drobin**. Wymieszane są całkowicie – to mieszanina jednorodna. Pod spodem słupki pokazują, ile drobin którego gazu jest w próbce.'
+    state: { probka: 100 }
+  - title: 'Azot: prawie cztery piąte'
+    text: 'Aż **78 na 100** drobin to dwuatomowe cząsteczki azotu $\text{N}_2$ (niebieskie pary).'
+    state: { probka: 100 }
+    focus: azot
+  - title: 'Tlen: mniej więcej co piąta drobina'
+    text: '**21 na 100** drobin to cząsteczki tlenu $\text{O}_2$ (czerwone pary) – prawie cztery razy mniej niż azotu.'
+    state: { probka: 100 }
+    focus: tlen
+  - title: 'Argon i… brak dwutlenku węgla'
+    text: 'Została jedna drobina: pojedynczy atom **argonu**. A $\text{CO}_2$? Jego udział to ok. $0{,}04\%$, więc w próbce 100 drobin najczęściej nie ma ani jednej cząsteczki.'
+    state: { probka: 100 }
+  - title: 'Dziesięć tysięcy drobin'
+    text: 'Dopiero w próbce **10 000** drobin pojawiają się cząsteczki $\text{CO}_2$: zaledwie **4** (zaznaczone kółkami). Argonu jest 93 – ponad dwadzieścia razy więcej niż dwutlenku węgla.'
+    state: { probka: 10000 }
+  - title: 'Twoja kolej'
+    text: 'Przełączaj wielkość próbki i odszukaj cztery cząsteczki $\text{CO}_2$. Tak mała domieszka wystarcza, żeby wpływać na klimat – o właściwościach gazu decyduje budowa jego cząsteczek, nie sama ilość.'
+    state: { probka: 10000 }
+parts:
+  - id: probka
+    name: Próbka powietrza
+    text: 'Losowo wybrane drobiny suchego powietrza (bez pary wodnej, której ilość zmienia się z pogodą).'
+  - id: azot
+    name: 'Azot'
+    text: 'Cząsteczki dwuatomowe $\text{N}_2$, ok. $78\%$ objętości suchego powietrza.'
+  - id: tlen
+    name: 'Tlen'
+    text: 'Cząsteczki dwuatomowe $\text{O}_2$, ok. $21\%$. Podtrzymuje spalanie i oddychanie.'
+  - id: argon
+    name: Argon
+    text: 'Gaz szlachetny, występuje jako pojedyncze atomy. Ok. $0{,}93\%$ – trzeci pod względem ilości składnik suchego powietrza.'
+  - id: dwutlenek-wegla
+    name: Dwutlenek węgla
+    text: 'Ok. $0{,}04\%$, czyli 4 cząsteczki na 10 000 drobin. Składnik zmienny – jego ilość rośnie przez spalanie paliw kopalnych.'
+  - id: udzialy
+    name: Udziały objętościowe
+    text: 'Te same liczby co w tabeli: procent objętości i liczba drobin w wybranej próbce.'
+```
+
 ```callout
 kind: definicja
 title: Składniki stałe i zmienne powietrza
@@ -69,6 +123,68 @@ Elektrony nie krążą jednak chaotycznie w jednej chmurze o dowolnej energii. U
 kind: definicja
 title: Powłoka elektronowa i powłoka walencyjna
 text: '**Powłoka elektronowa** to zbiór elektronów o zbliżonej energii, znajdujących się w podobnej średniej odległości od jądra atomowego. Najbardziej zewnętrzna (ostatnia zajęta) powłoka atomu nazywa się **powłoką walencyjną**, a krążące na niej elektrony to **elektrony walencyjne**.'
+```
+
+```scene
+model: chemia/powloki-elektronowe
+title: 'Powłoki elektronowe pierwiastków powietrza'
+caption: 'Model powłokowy: okręgi to powłoki K, L, M, niebieskie kulki to elektrony, liczba w jądrze to jego ładunek. Rozmiary są umowne. Kliknij kolorowe pole układu okresowego, żeby zmienić pierwiastek.'
+height: 470
+params: { widok: atom }
+controls:
+  - id: pierwiastek
+    label: Pierwiastek
+    type: choice
+    value: H
+    options: [{ value: H, label: H }, { value: He, label: He }, { value: C, label: C }, { value: N, label: N }, { value: O, label: O }, { value: Ne, label: Ne }, { value: S, label: S }, { value: Ar, label: Ar }]
+  - { id: walencyjne, label: Elektrony walencyjne, type: toggle, value: false }
+steps:
+  - title: 'Wodór: jeden elektron'
+    text: 'Najprostszy atom: jądro o ładunku $1+$ i **jeden elektron** na powłoce K. Zapis: $\text{K}^1$. Wodór leży w 1. okresie – ma jedną powłokę.'
+    state: { pierwiastek: H, walencyjne: false }
+  - title: 'Hel: powłoka K jest pełna'
+    text: 'Powłoka K mieści najwyżej $2$ elektrony. Hel ($Z = 2$) ma ją zapełnioną: $\text{K}^2$.'
+    state: { pierwiastek: He, walencyjne: false }
+  - title: 'Azot: zaczyna się powłoka L'
+    text: 'Azot ma $7$ elektronów. Dwa zajmują powłokę K, pozostałe $5$ musi przejść na drugą powłokę: $\text{K}^2\text{L}^5$. Dwie powłoki – 2. okres.'
+    state: { pierwiastek: N, walencyjne: false }
+  - title: 'Neon: osiem elektronów na L'
+    text: 'Powłoka L mieści $8$ elektronów. U neonu ($Z = 10$) jest pełna: $\text{K}^2\text{L}^8$. Następny elektron musiałby trafić już na powłokę M.'
+    state: { pierwiastek: Ne, walencyjne: false }
+  - title: 'Siarka: trzy powłoki'
+    text: 'Siarka ma $16$ elektronów: $2$ na K, $8$ na L, a pozostałe $6$ na M. Zapis $\text{K}^2\text{L}^8\text{M}^6$, kontrola: $2 + 8 + 6 = 16$. Trzy powłoki – 3. okres.'
+    state: { pierwiastek: S, walencyjne: false }
+  - title: 'Elektrony walencyjne'
+    text: 'Zewnętrzna powłoka to **powłoka walencyjna**. U siarki jest na niej $6$ elektronów – tyle, ile wynosi numer grupy pomniejszony o $10$: $16 - 10 = 6$.'
+    state: { pierwiastek: S, walencyjne: true }
+  - title: 'Ta sama grupa, tyle samo elektronów walencyjnych'
+    text: 'Tlen leży nad siarką, w tej samej 16. grupie. Ma o jedną powłokę mniej, ale na zewnętrznej też **6 elektronów**. Dlatego oba pierwiastki zachowują się chemicznie podobnie.'
+    state: { pierwiastek: O, walencyjne: true }
+  - title: 'Twoja kolej'
+    text: 'Wybieraj pierwiastki w układzie okresowym. Zanim klikniesz, przewidź z numeru okresu liczbę powłok, a z numeru grupy liczbę elektronów walencyjnych. Sprawdź, co się dzieje z helem.'
+    state: { pierwiastek: Ar, walencyjne: true }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Zawiera protony i neutrony. Liczba ze znakiem plus to ładunek jądra, równy liczbie atomowej $Z$ – i liczbie elektronów w obojętnym atomie.'
+  - id: powloka-k
+    name: Powłoka K
+    text: 'Pierwsza powłoka ($n = 1$), najbliżej jądra. Mieści najwyżej $2$ elektrony.'
+  - id: powloka-l
+    name: Powłoka L
+    text: 'Druga powłoka ($n = 2$). Mieści najwyżej $8$ elektronów.'
+  - id: powloka-m
+    name: Powłoka M
+    text: 'Trzecia powłoka ($n = 3$). U pierwiastków do argonu trafia na nią najwyżej $8$ elektronów.'
+  - id: konfiguracja
+    name: Konfiguracja powłokowa
+    text: 'Zapis rozmieszczenia elektronów: litera powłoki i liczba elektronów. Suma liczb musi być równa $Z$.'
+  - id: walencyjne
+    name: Elektrony walencyjne
+    text: 'Elektrony zewnętrznej powłoki. To one biorą udział w tworzeniu wiązań chemicznych.'
+  - id: uklad-okresowy
+    name: Wycinek układu okresowego
+    text: 'Okresy 1–3 i grupy główne. Numer okresu to liczba powłok, numer grupy wskazuje liczbę elektronów walencyjnych. Kolorowe pola to osiem pierwiastków z tej lekcji.'
 ```
 
 Jak szybko zapisać **powłokową konfigurację elektronową** dowolnego z ośmiu pierwiastków powietrza, mając przed sobą jedynie układ okresowy? Przejdź przez cztery proste kroki na przykładzie atomu siarki ($\text{S}$).

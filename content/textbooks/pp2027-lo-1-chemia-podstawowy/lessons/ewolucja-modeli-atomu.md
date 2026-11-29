@@ -78,6 +78,64 @@ events:
 
 Przyjrzyjmy się teraz każdemu z tych pięciu etapów w tym samym rytmie badawczym: **co model świetnie wyjaśniał → jakie nowe doświadczenie go podważyło → co zmienił nowy paradygmat**.
 
+```scene
+model: chemia/ewolucja-modeli-atomu
+title: 'Ten sam atom w pięciu modelach'
+caption: 'Każdy portret przedstawia atom z 11 elektronami (jak w sodzie). Rysunki są umowne: prawdziwe jądro jest ok. 100 000 razy mniejsze od atomu, więc w tej skali nie byłoby go widać. Kliknij punkt na osi czasu, żeby zmienić model.'
+height: 460
+params: { widok: atom }
+controls:
+  - id: etap
+    label: Model
+    type: choice
+    value: dalton
+    options: [{ value: dalton, label: Dalton }, { value: thomson, label: Thomson }, { value: rutherford, label: Rutherford }, { value: bohr, label: Bohr }, { value: kwantowy, label: kwantowy }]
+steps:
+  - title: '1803: niepodzielna kulka'
+    text: 'U Daltona atom nie ma wnętrza – to **jednolita kulka** o masie typowej dla pierwiastka. Tyle wystarcza, żeby wyjaśnić zachowanie masy i stały skład związków chemicznych.'
+    state: { etap: dalton, widok: atom }
+  - title: '1904: dodatnia kula z elektronami'
+    text: 'Odkrycie **elektronu** (niebieskie kulki ze znakiem minus) obaliło niepodzielność atomu. Thomson rozmieścił elektrony w kuli o równomiernie rozłożonym ładunku dodatnim – stąd nazwa „ciasto z rodzynkami”.'
+    state: { etap: thomson, widok: atom }
+  - title: '1911: jądro i pusta przestrzeń'
+    text: 'Po doświadczeniu ze złotą folią cały ładunek dodatni i prawie cała masa trafiają do maleńkiego **jądra** (różowy punkt w środku). Reszta atomu to niemal pusta przestrzeń, w której krążą elektrony.'
+    state: { etap: rutherford, widok: atom }
+  - title: '1913: powłoki K, L, M'
+    text: 'Bohr pozwala elektronom przebywać tylko na wybranych **powłokach** o określonej energii. W tym atomie: 2 elektrony na K, 8 na L i 1 na M. Model tłumaczy trwałość atomu i ostre linie widmowe.'
+    state: { etap: bohr, widok: atom }
+  - title: '1926: chmura prawdopodobieństwa'
+    text: 'W modelu kwantowo-mechanicznym elektron nie ma toru. Każda kropka to miejsce, w którym można go zastać: im gęściej, tym większe prawdopodobieństwo. Jądro zostało, powłoki zamieniły się w zagęszczenia chmury.'
+    state: { etap: kwantowy, widok: atom }
+  - title: 'Twoja kolej: co zostaje, co się zmienia?'
+    text: 'Przełączaj modele na osi czasu i czytaj dolny napis: jaki fakt doświadczalny wymusił każdą zmianę. Zwróć uwagę, że nowy model zachowuje to, co sprawdziło się w starym – elektrony zostają od 1904 r., jądro od 1911 r.'
+    state: { etap: bohr, widok: atom }
+parts:
+  - id: os-czasu
+    name: Oś czasu
+    text: 'Pięć etapów w ciągu nieco ponad stu lat. Kliknięcie punktu pokazuje atom w danym modelu.'
+  - id: atom
+    name: Atom jako całość
+    text: 'U Daltona pełna, jednolita kulka. U Rutherforda przerywany okrąg oznacza tylko umowną granicę atomu – w środku jest głównie pusta przestrzeń.'
+  - id: ladunek-dodatni
+    name: Rozproszony ładunek dodatni
+    text: 'W modelu Thomsona ładunek dodatni wypełnia równomiernie całą kulę. To założenie obaliło doświadczenie ze złotą folią.'
+  - id: elektrony
+    name: Elektrony
+    text: 'Ujemne, bardzo lekkie cząstki odkryte w 1897 r. w promieniach katodowych. W kolejnych modelach zmienia się tylko to, jak opisujemy ich położenie.'
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie, bardzo gęste i dodatnie. Skupia prawie całą masę atomu. Na rysunku jest ogromnie powiększone.'
+  - id: powloki
+    name: Powłoki elektronowe
+    text: 'Dozwolone poziomy energii elektronów, oznaczane literami K, L, M. Elektron na powłoce nie traci energii i nie spada na jądro.'
+  - id: chmura
+    name: Chmura prawdopodobieństwa
+    text: 'Obraz orbitali: gęstość kropek pokazuje, gdzie najłatwiej zastać elektron. Nie są to tory ani położenia w jednej chwili.'
+  - id: anomalia
+    name: Co wymusiło ten model
+    text: 'Obserwacja albo doświadczenie, którego poprzedni model nie potrafił wyjaśnić. Tak wygląda zmiana paradygmatu.'
+```
+
 ### 1. Koncepcja Johna Daltona (1803) – niepodzielna kulka
 
 Na początku XIX wieku chemicy znali już prawo zachowania masy Lavoisiera oraz prawo stałości składu (np. czysta woda zawsze ma ten sam stosunek masowy wodoru do tlenu, niezależnie od źródła). Angielski nauczyciel i badacz **John Dalton** powiązał te fakty śmiałą teorią atomistyczną:
@@ -99,6 +157,61 @@ Skoro z każdego atomu można oderwać ujemny elektron, to **atom nie może być
 ### 3. Model Ernesta Rutherforda (1911) – pusta przestrzeń i gęste jądro
 
 Zespół **Ernesta Rutherforda** (jego współpracownicy Hans Geiger i Ernest Marsden) skierował wiązkę szybkich, dodatnio naładowanych **cząstek alfa ($\alpha$)** na ultracienką folię ze złota (grubości zaledwie kilkuset atomów). Śledźmy logikę tego słynnego eksperymentu krok po kroku.
+
+```scene
+model: chemia/ewolucja-modeli-atomu
+title: 'Złota folia: przewidywanie kontra wynik'
+caption: 'Widzisz jeden atom folii w ogromnym powiększeniu i ekran wokół niego. Tory cząstek α są policzone z odpychania elektrycznego. Jądro w scenie jest bardzo powiększone, dlatego wstecz odbija się tu 1 cząstka na 1000, a nie 1 na 8000 jak w prawdziwej folii.'
+height: 460
+params: { widok: folia }
+controls:
+  - id: cel
+    label: Atom folii
+    type: choice
+    value: thomson
+    options: [{ value: thomson, label: według Thomsona }, { value: jadro, label: z jądrem }]
+  - id: etap
+    label: Model na osi czasu
+    type: choice
+    value: thomson
+    options: [{ value: dalton, label: Dalton }, { value: thomson, label: Thomson }, { value: rutherford, label: Rutherford }, { value: bohr, label: Bohr }, { value: kwantowy, label: kwantowy }]
+steps:
+  - title: 'Układ doświadczenia'
+    text: 'Z lewej nadlatuje wiązka szybkich, dodatnich **cząstek α**. Pośrodku jest jeden atom złotej folii – na razie taki, jak wyobrażał go sobie Thomson: ładunek dodatni rozlany po całej kuli. Dookoła stoi ekran, który rejestruje każde trafienie.'
+    state: { cel: thomson, etap: thomson, auto: false, gotowe: false }
+  - title: 'Przewidywanie z modelu Thomsona'
+    text: 'Seria 2000 cząstek leci przez „ciasto”. Rozproszony ładunek odpycha je bardzo słabo: wszystkie trafiają w ekran naprzeciwko źródła, odchylone najwyżej o kilka stopni. **Odbić wstecz ma nie być.** (Przycisk w scenie wstrzymuje i wznawia serię).'
+    state: { cel: thomson, etap: thomson, auto: true, gotowe: false }
+  - title: 'Co pokazał pomiar'
+    text: 'Teraz atom ma cały ładunek dodatni w maleńkim jądrze. Zdecydowana większość cząstek nadal leci prawie prosto, ale część wyraźnie skręca, a pojedyncze wracają w stronę źródła – ekran łapie je z lewej strony.'
+    state: { cel: jadro, etap: rutherford, auto: true, gotowe: false }
+  - title: 'Policz trafienia'
+    text: 'Wynik serii: **1763** cząstki prawie prosto, **235** odchylonych o więcej niż 10° i **2** odbite wstecz. Zielone linie to tory najmocniej odchylonych cząstek: im bliżej jądra przelatuje cząstka, tym mocniej skręca.'
+    state: { cel: jadro, etap: rutherford, auto: false, gotowe: true }
+  - title: 'Wniosek Rutherforda'
+    text: 'Skoro prawie wszystko przelatuje, atom jest głównie **pusty**. Skoro cokolwiek zawraca, ładunek dodatni i masa muszą być skupione w czymś bardzo małym i ciężkim – w **jądrze**. Atom Thomsona nie zawróciłby ani jednej cząstki.'
+    state: { cel: jadro, etap: rutherford, auto: false, gotowe: true }
+    focus: folia
+  - title: 'Twoja kolej'
+    text: 'Przełącz „Atom folii” i wciśnij **strzelaj**. Porównaj liczniki obu serii. Który wynik zgadza się z opisem z 1911 r.: ponad 99,9% cząstek bez przeszkód i mniej więcej 1 na 8000 odbita wstecz?'
+    state: { cel: jadro, etap: rutherford, auto: false, gotowe: false }
+parts:
+  - id: zrodlo
+    name: Źródło cząstek α
+    text: 'Cząstki α są dodatnie, szybkie i ok. 7000 razy cięższe od elektronu, dlatego elektrony atomu praktycznie nie zmieniają ich toru.'
+  - id: folia
+    name: Atom złotej folii
+    text: 'Jeden z atomów ultracienkiej folii, w ogromnym powiększeniu. Przerywany okrąg to granica atomu, różowy punkt – jądro (w modelu Thomsona: cała różowa kula).'
+  - id: ekran
+    name: Ekran
+    text: 'Rejestruje, pod jakim kątem cząstka opuściła atom. Żółty łuk naprzeciw źródła zbiera cząstki lecące prawie prosto, zielone punkty to trafienia cząstek odchylonych.'
+  - id: licznik
+    name: Licznik trafień
+    text: 'Dzieli cząstki według kąta odchylenia: mniej niż 10°, od 10° do 90° i ponad 90° (odbite wstecz).'
+  - id: os-czasu
+    name: Oś czasu
+    text: 'Doświadczenie z lat 1909–1911 rozstrzygnęło spór między modelem Thomsona a modelem jądrowym Rutherforda.'
+```
 
 ```steps
 title: 'Eksperyment ze złotą folią – krok po kroku'
