@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { plural } from "@podrecznik/shared";
+import { ManifestAuthor } from "../components/ManifestAuthor";
 import { MANIFEST } from "../content/manifest";
 import { useCatalog, useGlossary } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
@@ -43,6 +44,7 @@ export function AboutPage() {
               {MANIFEST.closingLead} <strong>{MANIFEST.closingQuote}</strong> {MANIFEST.closingTail}
             </p>
           </section>
+          <ManifestAuthor />
         </div>
       </article>
 

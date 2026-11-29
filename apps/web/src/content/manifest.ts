@@ -37,6 +37,15 @@ export const MANIFEST = {
       ],
     },
   ] satisfies ManifestSection[],
+  /** Podpis pod manifestem: portal ma autora, który sam czyta i poprawia lekcje (zdjęcie: `public/autor.jpg`). */
+  author: {
+    eyebrow: "Człowiek za projektem",
+    heading: "To nie jest anonimowy portal",
+    text: "Podpisuję się pod nim własnym nazwiskiem. Sam przechodzę lekcja po lekcji i krok po kroku staram się podnosić zrozumiałość i przystępność tematów.",
+    name: "Michał Wasążnik",
+    role: "autor projektu",
+    photo: "/autor.jpg",
+  },
   closingHeading: "Jedyna miara sukcesu",
   closingLead: "Jeśli ten projekt pomoże choć jednemu dziecku powiedzieć:",
   closingQuote: "„o, wreszcie rozumiem!”",

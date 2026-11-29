@@ -4,6 +4,7 @@ import type { Subject } from "@podrecznik/shared";
 import { CoverageMap } from "../components/CoverageMap";
 import { ElementTile } from "../components/ElementTile";
 import { HomeDemo } from "../components/HomeDemo";
+import { ManifestAuthor } from "../components/ManifestAuthor";
 import { MANIFEST } from "../content/manifest";
 import { HomeHero } from "../hero/HomeHero";
 import { useCatalog } from "../lib/api";
@@ -142,6 +143,8 @@ export function HomePage() {
                 {MANIFEST.closingLead} <strong>{MANIFEST.closingQuote}</strong> {MANIFEST.closingTail}
               </p>
             </div>
+
+            <ManifestAuthor />
           </div>
         </div>
       </section>
