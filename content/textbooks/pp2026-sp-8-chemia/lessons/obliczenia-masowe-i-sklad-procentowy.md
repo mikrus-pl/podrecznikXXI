@@ -36,6 +36,49 @@ $$m_{\text{FeS}} = 14\ \text{g} + 8\ \text{g} = 22\ \text{g}$$
 
 A co wtedy, gdy ktoś wsypie jednego substratu za dużo? Tu działa zasada „rowerów i zapasowych kół”. Prześledź taki przypadek krok po kroku!
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Nadmiar substratu na słupkach
+caption: 'Długość słupka odpowiada masie. Przerywana ramka to część substratu, która nie ma już z czym przereagować.'
+height: 460
+params: { widok: sklad, tryb: nadmiar, zwiazek: MgO, skala: 26 }
+controls:
+  - { id: mA, label: Masa magnezu, type: slider, min: 3, max: 15, step: 3, value: 12, unit: g }
+  - { id: mB, label: Masa tlenu, type: slider, min: 2, max: 12, step: 2, value: 10, unit: g }
+steps:
+  - title: Co mamy w naczyniu?
+    text: 'W naczyniu jest $12\ \text{g}$ magnezu i $10\ \text{g}$ tlenu. W tlenku magnezu pierwiastki łączą się zawsze w stosunku $3 : 2$.'
+    state: { mA: 12, mB: 10, pokaz: 0 }
+  - title: Ile tlenu potrzebuje magnez?
+    text: 'Dzielimy magnez na porcje po $3\ \text{g}$ – na każdą przypadają $2\ \text{g}$ tlenu. Na słupku tlenu widać, ile go naprawdę potrzeba.'
+    state: { mA: 12, mB: 10, pokaz: 1 }
+  - title: Nadmiar
+    text: 'Część słupka tlenu w przerywanej ramce to **nadmiar**. Ten tlen nie ma już z czym się połączyć i zostanie w naczyniu.'
+    state: { mA: 12, mB: 10, pokaz: 2 }
+  - title: Masa produktu
+    text: 'Do tlenku magnezu wchodzi cały magnez i tylko przereagowana część tlenu. Dodajemy wyłącznie pełne części słupków.'
+    state: { mA: 12, mB: 10, pokaz: 3 }
+  - title: A teraz odwrotnie
+    text: 'Tym razem tlenu jest mało. Który substrat skończy się pierwszy i co zostanie w nadmiarze? Zmieniaj suwaki i przewiduj wynik, zanim na niego spojrzysz.'
+    state: { mA: 9, mB: 4, pokaz: 3 }
+parts:
+  - id: stosunek
+    name: Stosunek masowy
+    text: 'W tlenku magnezu masa magnezu do masy tlenu to zawsze $3 : 2$ – wynika to z mas atomów ($24\ \text{u}$ i $16\ \text{u}$).'
+  - id: pierwiastek-a
+    name: Magnez
+    text: 'Masa magnezu wprowadzonego do naczynia. Pełna część słupka przereaguje.'
+  - id: pierwiastek-b
+    name: Tlen
+    text: 'Masa tlenu wprowadzonego do naczynia. Pełna część słupka przereaguje.'
+  - id: nadmiar
+    name: Nadmiar
+    text: 'Część substratu ponad to, czego wymaga stosunek masowy. Nie wchodzi do produktu – zostaje obok niego.'
+  - id: produkt
+    name: Tlenek magnezu
+    text: 'Masa produktu to suma mas **przereagowanych** części obu substratów.'
+```
+
 ```steps
 title: 'Przykład 1 (z nadmiarem substratu): spalanie magnezu w tlenie'
 steps:
@@ -109,6 +152,51 @@ Skład procentowy można obliczyć na dwa sposoby – z **mas w próbce** albo z
 - **Z mas w próbce:** W próbce tlenku miedzi(II) ($\text{CuO}$) o masie $20\ \text{g}$ znajduje się $16\ \text{g}$ miedzi i $4\ \text{g}$ tlenu.
   $$\% \text{Cu} = \frac{16\ \text{g}}{20\ \text{g}} \cdot 100\% = 80\% \qquad \% \text{O} = \frac{4\ \text{g}}{20\ \text{g}} \cdot 100\% = 20\%$$
   Sprawdzenie: $80\% + 20\% = 100\%$.
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Części masowe, procenty i masa jednej części
+caption: 'Pasek to cała masa związku podzielona na równe części masowe. Kolory: wodór biały, tlen czerwony, węgiel ciemnoszary.'
+height: 460
+params: { widok: sklad, tryb: procent }
+controls:
+  - id: zwiazek
+    label: Związek
+    type: choice
+    value: H2O
+    options: [{ value: H2O, label: 'woda H₂O' }, { value: CO2, label: 'tlenek węgla(IV) CO₂' }]
+  - { id: procenty, label: Pokaż procenty, type: toggle, value: false }
+  - { id: mProbki, label: Masa próbki, type: slider, min: 0, max: 110, step: 11, value: 0, unit: g }
+steps:
+  - title: Woda w dziewięciu częściach
+    text: 'Stosunek $1 : 8$ oznacza: 1 część masy to wodór, 8 takich samych części to tlen. Cały pasek ma więc 9 równych części.'
+    state: { zwiazek: H2O, procenty: false, mProbki: 0 }
+  - title: Części zamieniamy na procenty
+    text: 'Wodór to 1 część z 9, tlen to 8 części z 9. Procenty pokazują to samo, tylko w przeliczeniu na 100 części.'
+    state: { zwiazek: H2O, procenty: true, mProbki: 0 }
+  - title: Tlenek węgla(IV) w jedenastu częściach
+    text: 'W $\text{CO}_2$ stosunek masy węgla do masy tlenu to $3 : 8$. Razem $3 + 8 = 11$ części.'
+    state: { zwiazek: CO2, procenty: false, mProbki: 0 }
+  - title: Masa jednej części
+    text: 'Próbka waży $55\ \text{g}$. Dzielimy ją na 11 równych części, a potem bierzemy 3 części dla węgla i 8 dla tlenu.'
+    state: { zwiazek: CO2, procenty: false, mProbki: 55 }
+  - title: Twoja kolej
+    text: 'Zmień masę próbki suwakiem. Najpierw oblicz w pamięci masę jednej części, potem sprawdź.'
+    state: { zwiazek: CO2, procenty: false, mProbki: 33 }
+parts:
+  - id: zwiazek
+    name: Cząsteczka związku
+    text: 'Model jednej cząsteczki. Z liczby atomów i ich mas wynika stosunek masowy pierwiastków.'
+  - id: stosunek
+    name: Stosunek masowy
+    text: 'Masy atomów jednego pierwiastka do mas atomów drugiego, skrócone do najmniejszych liczb całkowitych.'
+  - id: pierwiastek-a
+    name: Pierwszy pierwiastek
+    text: 'Jego części masowe na pasku, udział procentowy i masa w próbce.'
+  - id: pierwiastek-b
+    name: Drugi pierwiastek
+    text: 'Reszta paska. Procenty obu pierwiastków zawsze dają razem $100\%$.'
+```
 
 ```steps
 title: 'Przykład 3: skład procentowy wody ze stosunku masowego'

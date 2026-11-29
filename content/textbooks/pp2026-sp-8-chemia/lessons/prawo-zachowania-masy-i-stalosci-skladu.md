@@ -31,6 +31,56 @@ title: Bezpieczeństwo w pracowni
 text: 'Załóż okulary ochronne. Podczas reakcji wydzielającej gaz **nigdy nie zamykaj szklanej kolby sztywnym korkiem na siłę** – rosnące ciśnienie gazu mogłoby wystrzelić korek lub rozbić szkło. Elastyczny balonik bezpiecznie zbierze cały gaz i pokaże jego obecność.'
 ```
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Ocet i soda na wadze – kolba otwarta i zamknięta
+caption: 'Model doświadczenia z pracowni (okulary ochronne; kolbę zamykamy tylko elastycznym balonikiem, nigdy korkiem). Przycisk w scenie wsypuje sodę do octu.'
+height: 460
+params: { widok: masa }
+controls:
+  - id: uklad
+    label: Kolba
+    type: choice
+    value: otwarty
+    options: [{ value: otwarty, label: 'A – otwarta' }, { value: zamkniety, label: 'B – zamknięta balonikiem' }]
+steps:
+  - title: Wariant A – przed reakcją
+    text: 'Na wadze stoi kolba z octem, a obok na papierku leży soda. Waga pokazuje łączną masę wszystkiego, co na niej stoi.'
+    state: { uklad: otwarty, etap: 0 }
+  - title: Wariant A – po reakcji
+    text: 'Soda trafiła do octu, ciecz się pieni. Z otwartej kolby ulatują cząsteczki $\text{CO}_2$, a wskazanie wagi maleje.'
+    state: { uklad: otwarty, etap: 1 }
+  - title: Wariant B – przed reakcją
+    text: 'Teraz soda czeka w baloniku naciągniętym na szyjkę kolby. Balonik też ma masę, więc zestaw waży więcej niż poprzednio.'
+    state: { uklad: zamkniety, etap: 0 }
+  - title: Wariant B – po reakcji
+    text: 'Balonik sam się nadyma: cały gaz został w środku. Porównaj wskazanie wagi przed reakcją i po niej.'
+    state: { uklad: zamkniety, etap: 1 }
+  - title: Gdzie jest gaz?
+    text: 'Te same cząsteczki $\text{CO}_2$ powstały w obu wariantach. Masa „znika” z wagi tylko wtedy, gdy gaz ucieka z naczynia.'
+    focus: gaz
+    state: { uklad: zamkniety, etap: 1 }
+  - title: Twoja kolej
+    text: 'Przełączaj kolbę i wsypuj sodę przyciskiem w scenie. Który układ jest zamknięty i co to znaczy dla wagi?'
+    state: { uklad: otwarty, etap: 0 }
+parts:
+  - id: kolba
+    name: Kolba stożkowa z octem
+    text: 'W occie jest kwas octowy. Po wsypaniu sody zachodzi reakcja chemiczna i wydziela się gaz.'
+  - id: soda
+    name: Soda oczyszczona
+    text: 'Biały proszek (wodorowęglan sodu). W wariancie A leży na papierku obok kolby, w wariancie B czeka w baloniku.'
+  - id: balonik
+    name: Balonik
+    text: 'Zamyka kolbę i zatrzymuje gaz. Jest elastyczny, więc bezpiecznie mieści rosnącą objętość gazu.'
+  - id: gaz
+    name: Tlenek węgla(IV)
+    text: 'Bezbarwny gaz, produkt reakcji. Jego cząsteczki też mają masę – trzeba je zatrzymać, żeby waga mogła je „policzyć”.'
+  - id: wyswietlacz
+    name: Waga elektroniczna
+    text: 'Pokazuje masę tylko tego, co na niej stoi. Gaz, który uleciał do powietrza, nie naciska już na szalkę.'
+```
+
 ```steps
 title: 'Instrukcja doświadczenia – dwa warianty na wadze'
 steps:
@@ -73,6 +123,48 @@ Teraz rozwiążesz zagadki z początku lekcji w sekundę:
 Wyobraź sobie, że przygotowujesz herbatę z cukrem. Możesz wsypać pół łyżeczki, jedną albo trzy – za każdym razem powstanie słodka herbata, bo to zwykła **mieszanina**. Czy ze związkami chemicznymi też można dowolnie zmieniać proporcje składników?
 
 Sprawdźmy to doświadczalnie, spalając w tyglu trzy różne porcje oczyszczonej wstążki magnezowej w dostępie tlenu z powietrza ($\text{2 Mg} + \text{O}_2 \to \text{2 MgO}$). Ważymy czysty magnez przed ogrzaniem, a potem dokładnie ważymy biały produkt – tlenek magnezu ($\text{MgO}$). Różnica obu pomiarów to masa tlenu pobranego z powietrza!
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Trzy próbki magnezu – ten sam stosunek mas
+caption: 'Długość słupka odpowiada masie. Przesuwaj suwak masy magnezu i patrz, ile tlenu przyłącza się za każdym razem.'
+height: 460
+params: { widok: sklad, tryb: proba, zwiazek: MgO, skala: 1.6 }
+controls:
+  - { id: mA, label: Masa magnezu, type: slider, min: 0.15, max: 0.9, step: 0.15, value: 0.3, unit: g }
+steps:
+  - title: Próbka 1
+    text: 'Spalamy $0{,}30\ \text{g}$ magnezu. Biały proszek waży więcej niż wstążka – różnica to masa przyłączonego tlenu.'
+    state: { mA: 0.3 }
+  - title: Próbka 2
+    text: 'Dwa razy więcej magnezu przyłącza dwa razy więcej tlenu. Oba słupki urosły tak samo.'
+    state: { mA: 0.6 }
+  - title: Próbka 3
+    text: 'Trzy razy więcej magnezu – trzy razy więcej tlenu. Stosunek mas pod słupkami się nie zmienił.'
+    state: { mA: 0.9 }
+  - title: Skąd ta stałość?
+    text: 'W tlenku magnezu na jeden atom magnezu ($24\ \text{u}$) przypada jeden atom tlenu ($16\ \text{u}$). Stosunek $24 : 16 = 3 : 2$ jest taki sam w jednej parze atomów i w całej próbce.'
+    state: { mA: 0.9 }
+  - title: Twoja kolej
+    text: 'Ustaw dowolną masę magnezu. Czy uda Ci się znaleźć próbkę, w której stosunek mas jest inny?'
+    state: { mA: 0.45 }
+parts:
+  - id: zwiazek
+    name: Tlenek magnezu
+    text: 'Najmniejszy zestaw atomów ze wzoru $\text{MgO}$: jeden atom magnezu i jeden atom tlenu.'
+  - id: stosunek
+    name: Stosunek masowy
+    text: 'Wynika z mas atomów: $24\ \text{u} : 16\ \text{u} = 3 : 2$. Dlatego jest stały dla każdej próbki tego związku.'
+  - id: pierwiastek-a
+    name: Masa magnezu
+    text: 'Tyle magnezu zważono przed spaleniem.'
+  - id: pierwiastek-b
+    name: Masa przyłączonego tlenu
+    text: 'Tlen pochodzi z powietrza. Jego masę obliczamy jako różnicę: masa produktu minus masa magnezu.'
+  - id: produkt
+    name: Masa tlenku magnezu
+    text: 'Suma masy magnezu i masy tlenu – zgodnie z prawem zachowania masy.'
+```
 
 | Numer próbki | Masa magnezu $m_{\text{Mg}}$ | Masa produktu $\text{MgO}$ | Masa przyłączonego tlenu $m_{\text{O}}$ | Stosunek masowy $m_{\text{Mg}} : m_{\text{O}}$ |
 | :--- | :--- | :--- | :--- | :--- |

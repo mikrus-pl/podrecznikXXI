@@ -29,6 +29,49 @@ title: Zjawisko fizyczne i reakcja chemiczna
 text: '**Zjawisko fizyczne** to przemiana, w której substancja zmienia wygląd, kształt, temperaturę albo stan skupienia, ale **nie powstaje żadna nowa substancja** (cząsteczki pozostają takie same). **Reakcja chemiczna** to przemiana, w której z jednych substancji powstają **nowe substancje** o innych właściwościach.'
 ```
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Te same drobiny czy nowe drobiny?
+caption: 'Model umowny: kulka to atom, kreska to wiązanie. Porównaj topnienie lodu ze spalaniem magnezu – klikaj przycisk w scenie.'
+height: 460
+params: { widok: model, napisy: slowa, licznik: false }
+controls:
+  - id: reakcja
+    label: Przemiana
+    type: choice
+    value: topnienie
+    options: [{ value: topnienie, label: topnienie lodu }, { value: magnez, label: spalanie magnezu }]
+steps:
+  - title: Lód – cząsteczki wody
+    text: 'Po lewej leżą trzy cząsteczki wody ułożone równo – to **lód**. Każda cząsteczka to jedna czerwona kulka (atom tlenu) i dwie białe (atomy wodoru).'
+    state: { reakcja: topnienie, etap: 0 }
+  - title: Ogrzewamy lód
+    text: 'Cząsteczki rozsunęły się i poprzekręcały, ale każda wygląda **dokładnie tak jak przed chwilą**. Nie powstała żadna nowa substancja – to **zjawisko fizyczne**.'
+    state: { reakcja: topnienie, etap: 2 }
+  - title: Magnez i tlen
+    text: 'Teraz inna przemiana: wstążka magnezowa pali się w tlenie. Na starcie mamy dwa atomy magnezu i dwuatomową cząsteczkę tlenu.'
+    state: { reakcja: magnez, etap: 0 }
+  - title: Wiązania pękają
+    text: 'Wiązanie w cząsteczce tlenu pęka. Policz kulki: nadal są dwa atomy magnezu i dwa atomy tlenu – żaden nie zniknął.'
+    state: { reakcja: magnez, etap: 1 }
+  - title: Nowe drobiny – nowa substancja
+    text: 'Atomy połączyły się inaczej: każdy atom magnezu z atomem tlenu. Powstały **nowe drobiny**, czyli nowa substancja – biały tlenek magnezu. To **reakcja chemiczna**.'
+    state: { reakcja: magnez, etap: 2 }
+  - title: Twoja kolej
+    text: 'Przełączaj przemianę i klikaj przycisk w scenie. Po czym w świecie drobin poznasz reakcję chemiczną?'
+    state: { reakcja: topnienie, etap: 0 }
+parts:
+  - id: substraty
+    name: Substraty
+    text: 'Drobiny, które są **przed przemianą**. W schemacie zapisujemy je po lewej stronie strzałki.'
+  - id: strzalka
+    name: Strzałka
+    text: 'Czytamy ją „powstaje” albo „powstają”. Nad strzałką zapisujemy warunki reakcji (np. ogrzewanie $T$) albo katalizator.'
+  - id: produkty
+    name: Produkty
+    text: 'Drobiny, które są **po przemianie**. W schemacie zapisujemy je po prawej stronie strzałki.'
+```
+
 Jak najprościej je rozróżnić? Zajrzyj w myślach do świata drobin. Podczas łamania kredy na pół, piłowania żelaza na opiłki, topnienia masła czy rozpuszczania soli w wodzie drobiny jedynie zmieniają położenie lub odległości między sobą. Podczas reakcji chemicznej wiązania między atomami pękają i układają się na nowo – powstają zupełnie inne drobiny.
 
 | Przemiana | Co obserwujemy? | Czy powstała nowa substancja? | Rodzaj przemiany |
@@ -96,6 +139,52 @@ Każda reakcja ma dwie strony oddzielone strzałką ($\to$):
 kind: definicja
 title: Substraty, produkty i schemat słowny
 text: '**Substraty** to substancje wyjściowe, które ulegają przemianie (zapisujemy je przed strzałką). **Produkty** to nowe substancje powstałe w wyniku reakcji (zapisujemy je za strzałką). Zapis **substraty $\to$ produkty** za pomocą pełnych polskich nazw substancji nazywamy **schematem słownym reakcji chemicznej**.'
+```
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Schemat słowny na modelu drobin
+caption: 'Model pokazuje najmniejszą porcję drobin. Liczby i wzory dopiszemy w następnej lekcji – tu wystarczą nazwy.'
+height: 460
+params: { widok: model, napisy: slowa, licznik: false }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    value: magnez
+    options: [{ value: magnez, label: spalanie magnezu }, { value: rtec, label: 'ogrzewanie tlenku rtęci(II)' }]
+steps:
+  - title: Lewa strona – substraty
+    text: 'Przed strzałką stoją **substraty**: magnez i tlen. Znak „+” między nimi czytamy „reaguje z”.'
+    focus: substraty
+    state: { reakcja: magnez, etap: 0 }
+  - title: Strzałka
+    text: 'Strzałkę czytamy „powstaje”. Pokazuje kierunek czasu: od tego, co było **przed**, do tego, co powstało **po**.'
+    state: { reakcja: magnez, etap: 1 }
+  - title: Prawa strona – produkt
+    text: 'Za strzałką stoi **produkt**: tlenek magnezu. Cały schemat słowny czytamy: magnez reaguje z tlenem, powstaje tlenek magnezu.'
+    focus: produkty
+    state: { reakcja: magnez, etap: 2 }
+  - title: Jeden substrat
+    text: 'Inna reakcja: czerwony tlenek rtęci(II) ogrzewany w probówce. Substrat jest tylko jeden, więc po lewej stronie nie ma znaku „+”.'
+    state: { reakcja: rtec, etap: 0 }
+  - title: Warunek nad strzałką
+    text: 'Litera $T$ nad strzałką oznacza ogrzewanie. To **warunek reakcji**, a nie substancja – dlatego nie dopisujemy go ze znakiem „+”.'
+    focus: strzalka
+    state: { reakcja: rtec, etap: 1 }
+  - title: Dwa produkty
+    text: 'Z jednego substratu powstają dwa produkty: rtęć i tlen. Plus po prawej stronie czytamy po prostu „i”.'
+    state: { reakcja: rtec, etap: 2 }
+parts:
+  - id: substraty
+    name: Substraty
+    text: 'Drobiny, które są **przed przemianą**. W schemacie zapisujemy je po lewej stronie strzałki.'
+  - id: strzalka
+    name: Strzałka
+    text: 'Czytamy ją „powstaje” albo „powstają”. Nad strzałką zapisujemy warunki reakcji (np. ogrzewanie $T$) albo katalizator.'
+  - id: produkty
+    name: Produkty
+    text: 'Drobiny, które są **po przemianie**. W schemacie zapisujemy je po prawej stronie strzałki.'
 ```
 
 Zobacz, jak z opowiadania o doświadczeniu powstaje precyzyjny schemat słowny:

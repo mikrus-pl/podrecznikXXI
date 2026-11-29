@@ -37,6 +37,59 @@ text: '1. **Zgadza się liczba kulek:** po lewej i po prawej stronie strzałki m
 
 ## Cztery klasyczne reakcje w modelach
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Przebudowa klocków – cztery reakcje w modelach
+caption: 'Kolory kulek jak w tabeli powyżej. Klikaj „rozłącz wiązania” i „złóż produkty” – licznik pilnuje, czy żadna kulka nie zginęła. Model jest płaski i umowny.'
+height: 460
+params: { widok: model }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    value: chlorowodor
+    options:
+      - { value: chlorowodor, label: '1. chlorowodór' }
+      - { value: woda, label: '2. woda' }
+      - { value: amoniak, label: '3. amoniak' }
+      - { value: metan, label: '4. spalanie metanu' }
+steps:
+  - title: Wodór i chlor
+    text: 'Jedna cząsteczka wodoru (dwie białe kulki) i jedna cząsteczka chloru (dwie zielone). Każdą parę trzyma jedno wiązanie.'
+    state: { reakcja: chlorowodor, etap: 0 }
+  - title: Wiązania pękają
+    text: 'Oba wiązania pękły. Na środku leżą te same cztery kulki – spójrz na licznik.'
+    state: { reakcja: chlorowodor, etap: 1 }
+  - title: Nowe pary
+    text: 'Każda biała kulka łączy się z zieloną. Z tych samych czterech kulek powstały dwie cząsteczki chlorowodoru.'
+    state: { reakcja: chlorowodor, etap: 2 }
+  - title: Dlaczego dwie cząsteczki wodoru?
+    text: 'W cząsteczce tlenu są dwie czerwone kulki złączone wiązaniem **podwójnym**. Każda z nich potrzebuje dwóch białych kulek – razem czterech.'
+    state: { reakcja: woda, etap: 0 }
+  - title: Dwie cząsteczki wody
+    text: 'Żadna czerwona kulka nie została sama. Przy każdym atomie tlenu są dwa wiązania – tak samo jak wcześniej w $\text{O}_2$.'
+    state: { reakcja: woda, etap: 2 }
+  - title: Potrójne wiązanie azotu
+    text: 'Dwie niebieskie kulki trzymają się aż trzema wiązaniami. Po rozłączeniu każda potrzebuje trzech białych kulek.'
+    state: { reakcja: amoniak, etap: 0 }
+  - title: Twoja kolej – spalanie metanu
+    text: 'Rozłącz wiązania i złóż produkty. Zanim klikniesz, przewidź: z kim połączy się czarna kulka węgla, a z kim białe kulki wodoru?'
+    state: { reakcja: metan, etap: 0 }
+parts:
+  - id: substraty
+    name: Substraty
+    text: 'Cząsteczki przed reakcją. Liczba przed wzorem mówi, ile osobnych cząsteczek trzeba ułożyć.'
+  - id: strzalka
+    name: Strzałka
+    text: 'Kierunek reakcji: od substratów do produktów.'
+  - id: produkty
+    name: Produkty
+    text: 'Cząsteczki po reakcji – złożone z **tych samych kulek**, tylko inaczej połączonych.'
+  - id: licznik
+    name: Inwentaryzacja kulek
+    text: 'Liczba kulek każdego koloru po lewej i po prawej stronie. W poprawnym modelu zawsze jest równo.'
+```
+
 Przyjrzyj się czterem reakcjom rozrysowanym krok po kroku. W naszych schematach pojedyncze wiązanie oznaczamy `-` (lub `/` i `|`), podwójne `=`, a potrójne `===`. Każdej reakcji towarzyszy szybka „inwentaryzacja kulek”.
 
 ### 1. Synteza chlorowodoru: H₂ + Cl₂ → 2 HCl

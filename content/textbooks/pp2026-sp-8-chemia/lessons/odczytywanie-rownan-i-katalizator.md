@@ -31,6 +31,60 @@ title: Atom a cząsteczka w równaniu reakcji
 text: 'Słowa **atom** używamy dla pierwiastków zapisywanych pojedynczym symbolem bez indeksu dolnego (np. $\text{C}$ – atom węgla, $\text{S}$ – atom siarki, $\text{Cu}$ – atom miedzi, $\text{Fe}$ – atom żelaza). Słowa **cząsteczka** używamy dla **pierwiastków dwuatomowych** (np. $\text{H}_2$, $\text{O}_2$, $\text{N}_2$, $\text{Cl}_2$) oraz **związków chemicznych o budowie cząsteczkowej** (np. $\text{H}_2\text{O}$, $\text{CO}_2$, $\text{NH}_3$, $\text{HCl}$, $\text{CH}_4$, $\text{SO}_2$, $\text{H}_2\text{O}_2$).'
 ```
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Atom czy cząsteczka? Czytamy równanie z modelu
+caption: 'Każda osobna drobina w modelu to jedna sztuka ze współczynnika. Najpierw nazwij drobiny po swojemu, potem włącz odczytanie.'
+height: 460
+params: { widok: model, licznik: false }
+controls:
+  - id: reakcja
+    label: Równanie
+    type: choice
+    value: woda
+    options:
+      - { value: woda, label: powstawanie wody }
+      - { value: wegiel, label: spalanie węgla }
+      - { value: chlorowodor, label: synteza chlorowodoru }
+      - { value: metan, label: spalanie metanu }
+  - { id: czytaj, label: Pokaż odczytanie, type: toggle, value: false }
+steps:
+  - title: Równanie jako model
+    text: 'Policz osobne drobiny: ile jest drobin wodoru, ile tlenu, a ile wody? Te liczby to współczynniki.'
+    state: { reakcja: woda, etap: 0, czytaj: false }
+  - title: Czytamy pełnym zdaniem
+    text: 'Dwie **cząsteczki** wodoru reagują z jedną **cząsteczką** tlenu i powstają dwie **cząsteczki** wody. Stosunek liczbowy drobin: $2 : 1 : 2$.'
+    state: { reakcja: woda, etap: 0, czytaj: true }
+  - title: Samotna czarna kulka
+    text: 'W spalaniu węgla czarna kulka stoi sama, bez wiązań. Jak nazwiesz taką drobinę – atom czy cząsteczka?'
+    state: { reakcja: wegiel, etap: 0, czytaj: false }
+  - title: Atom węgla
+    text: 'Pojedynczy symbol bez indeksu to **atom**: jeden atom węgla reaguje z jedną cząsteczką tlenu. Słowo „cząsteczka” zostawiamy dla drobin złożonych z połączonych atomów.'
+    state: { reakcja: wegiel, etap: 0, czytaj: true }
+  - title: Wodór i chlor
+    text: 'Przeczytaj samodzielnie: ile drobin i jakich jest po lewej, a ile po prawej? Kliknij „rozłącz wiązania” i „złóż produkty”, żeby zobaczyć, skąd bierze się dwójka.'
+    state: { reakcja: chlorowodor, etap: 0, czytaj: false }
+  - title: Sprawdź
+    text: 'Jedna cząsteczka wodoru i jedna cząsteczka chloru dają dwie cząsteczki chlorowodoru – stosunek $1 : 1 : 2$.'
+    state: { reakcja: chlorowodor, etap: 2, czytaj: true }
+  - title: Cztery substancje
+    text: 'Gdy substancji jest więcej, stosunek ma więcej liczb. Dla spalania metanu to $1 : 2 : 1 : 2$ – w kolejności zapisu w równaniu.'
+    state: { reakcja: metan, etap: 0, czytaj: true }
+parts:
+  - id: substraty
+    name: Substraty
+    text: 'Drobiny po lewej stronie strzałki. Osobna kulka to **atom**, kulki połączone wiązaniami to **cząsteczka**.'
+  - id: strzalka
+    name: Strzałka
+    text: 'Czytamy ją „powstaje” lub „powstają”. Nad strzałką może stać warunek reakcji albo katalizator.'
+  - id: produkty
+    name: Produkty
+    text: 'Drobiny po prawej stronie strzałki – zbudowane z tych samych atomów co substraty.'
+  - id: odczyt
+    name: Stosunek liczbowy drobin
+    text: 'Kolejne współczynniki z równania. Mówią, w jakiej proporcji drobiny reagują i powstają – w każdej skali, od kilku sztuk po miliardy.'
+```
+
 Porównaj dwa proste równania spalania. Zwróć uwagę na to jedno słowo, które robi całą różnicę:
 
 - $\text{C} + \text{O}_2 \to \text{CO}_2$
@@ -73,6 +127,50 @@ pairs:
 ## Kim jest tajemniczy gość nad strzałką? Katalizator!
 
 Zajrzyj do domowej apteczki. Stoi tam ciemna buteleczka z wodą utlenioną, czyli $3\text{-procentowym}$ wodnym roztworem **nadtlenku wodoru** ($\text{H}_2\text{O}_2$). Woda utleniona powolutku, niemal niezauważalnie rozkłada się sama na zwykłą wodę i tlen. Gdyby patrzeć na zamkniętą butelkę w szafce, nie widać w niej ani jednego bąbelka.
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Rozkład nadtlenku wodoru – bez katalizatora i z katalizatorem
+caption: 'Model doświadczenia wykonywanego w pracowni w okularach ochronnych – nie powtarzaj go samodzielnie w domu. Czas i liczba drobin są umowne. Naciśnij „start” w scenie.'
+height: 460
+params: { widok: katalizator }
+controls:
+  - { id: katalizator, label: 'Szczypta MnO₂', type: toggle, value: false }
+steps:
+  - title: Sam roztwór
+    text: 'W probówce jest tylko roztwór $\text{H}_2\text{O}_2$. Naciśnij **start** i obserwuj pęcherzyki oraz pasek wydzielonego tlenu. Rozkład zachodzi, ale bardzo powoli.'
+    state: { katalizator: false }
+  - title: Szczypta czarnego proszku
+    text: 'Na dnie leży tlenek manganu(IV), $\text{MnO}_2$. Naciśnij **start** i porównaj tempo z poprzednią próbą.'
+    state: { katalizator: true }
+  - title: Co się stało z drobinami?
+    text: 'Każde dwie cząsteczki $\text{H}_2\text{O}_2$ dają dwie cząsteczki wody i jedną cząsteczkę tlenu. Wśród produktów nie ma ani jednego atomu manganu.'
+    focus: drobiny
+    state: { katalizator: true }
+  - title: Katalizator zostaje
+    text: 'Po reakcji czarnego proszku jest tyle samo co na początku. Nie jest ani substratem, ani produktem – dlatego jego wzór zapisujemy **nad strzałką**.'
+    focus: katalizator
+    state: { katalizator: true }
+  - title: Twoja kolej
+    text: 'Włączaj i wyłączaj katalizator. Co się zmienia: produkty reakcji czy tylko jej tempo?'
+    state: { katalizator: false }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Dwie cząsteczki nadtlenku wodoru rozkładają się na dwie cząsteczki wody i jedną cząsteczkę tlenu.'
+  - id: probowka
+    name: Probówka z roztworem
+    text: 'Wodny roztwór nadtlenku wodoru. Sam z siebie rozkłada się bardzo powoli.'
+  - id: katalizator
+    name: Katalizator
+    text: 'Tlenek manganu(IV) – czarny proszek. Przyspiesza rozkład, a po reakcji zostaje w niezmienionej ilości. W równaniu stoi nad strzałką.'
+  - id: tlen
+    name: Wydzielony tlen
+    text: 'Pęcherzyki gazu i pasek pokazujący, ile tlenu już powstało. Z katalizatorem pasek zapełnia się błyskawicznie.'
+  - id: drobiny
+    name: Drobiny w roztworze
+    text: 'Model czterech cząsteczek $\text{H}_2\text{O}_2$. Po rozkładzie każda para zamienia się w dwie cząsteczki wody i cząsteczkę tlenu.'
+```
 
 A teraz wsyp do probówki z roztworem $\text{H}_2\text{O}_2$ szczyptę czarnego proszku – **tlenku manganu(IV)** o wzorze $\text{MnO}_2$. W ułamku sekundy ciecz zaczyna gwałtownie wrzeć od pęcherzyków gazu, probówka robi się ciepła, a wsunięte nad powierzchnię tlejące łuczywko rozbłyska jasnym płomieniem (to znak, że wydziela się tlen!).
 

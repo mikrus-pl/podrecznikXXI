@@ -45,6 +45,55 @@ steps:
 done: Wszystkie osiem filarów odświeżone!
 ```
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Przypomnij i sprawdź – waga do bilansowania
+caption: 'Najpierw odpowiedz w myślach albo ustaw współczynniki przyciskami + i −, dopiero potem przejdź do następnego kroku.'
+height: 460
+params: { widok: bilans }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    value: metan
+    options: [{ value: metan, label: spalanie metanu }, { value: chlorowodor, label: synteza chlorowodoru }]
+steps:
+  - title: Pytanie 1
+    text: 'Spalanie metanu zapisane bez współczynników. Który pierwiastek się nie zgadza i którą cząsteczkę trzeba dołożyć najpierw?'
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Sprawdź
+    text: 'Węgiel się zgadza, więc zaczynamy od wodoru: 4 atomy po lewej wymagają **dwóch** cząsteczek wody. A ile teraz potrzeba cząsteczek tlenu?'
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 2 }
+  - title: Sprawdź do końca
+    text: 'Po prawej są 4 atomy tlenu, więc po lewej potrzeba dwóch cząsteczek $\text{O}_2$. Waga stoi poziomo: te same atomy, ta sama masa – to prawo zachowania masy na szalkach.'
+    state: { reakcja: metan, k1: 1, k2: 2, k3: 1, k4: 2 }
+  - title: Pytanie 2
+    text: 'Jedna cząsteczka wodoru i jedna cząsteczka chloru. Ile cząsteczek chlorowodoru powstanie? Ustaw współczynnik.'
+    state: { reakcja: chlorowodor, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Sprawdź
+    text: 'Dwie cząsteczki: każdy atom wodoru łączy się z jednym atomem chloru. Stosunek liczbowy drobin to $1 : 1 : 2$.'
+    state: { reakcja: chlorowodor, k1: 1, k2: 1, k3: 2, k4: 1 }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Duża liczba przed wzorem to **współczynnik stechiometryczny** – mówi, ile całych drobin bierze udział w reakcji. Małych cyfr na dole (indeksów) nie ruszamy.'
+  - id: wspolczynnik
+    name: Przyciski + i −
+    text: 'Zmieniają współczynnik: dokładają albo zabierają **całą drobinę** danej substancji. Tylko tak wolno bilansować równanie.'
+  - id: substraty
+    name: Lewa szalka – substraty
+    text: 'Modele drobin substratów. Pod szalką jest ich łączna masa w jednostkach masy atomowej (u).'
+  - id: produkty
+    name: Prawa szalka – produkty
+    text: 'Modele drobin produktów i ich łączna masa. Gdy atomy się zgadzają, masa po obu stronach jest taka sama.'
+  - id: waga
+    name: Waga
+    text: 'Porównuje masę atomów po lewej i po prawej stronie. Staje poziomo dopiero wtedy, gdy po obu stronach jest tyle samo atomów każdego pierwiastka.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Dla każdego pierwiastka: liczba atomów po lewej i po prawej stronie strzałki. Zielony znak „=” oznacza, że ten pierwiastek już się zgadza.'
+```
+
 ## Ściągawka porównawcza – najważniejsze zasady w pigułce
 
 | Zagadnienie | Co warto pamiętać? | Krótki przykład |
@@ -95,6 +144,49 @@ items:
   - Dobierz najmniejsze całkowite współczynniki stechiometryczne przed wzorami, nie zmieniając indeksów dolnych.
   - Sprawdź ponownie, czy liczba atomów każdego pierwiastka zgadza się po obu stronach.
   - Odczytaj równanie słownie, podając nazwy drobin i ich wzajemny stosunek liczbowy.
+```
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Przypomnij i sprawdź – nadmiar substratu
+caption: 'Długość słupka odpowiada masie. Zanim przejdziesz do kroku „Sprawdź”, policz wynik w zeszycie.'
+height: 460
+params: { widok: sklad, tryb: nadmiar, zwiazek: MgO, skala: 26 }
+controls:
+  - { id: mA, label: Masa magnezu, type: slider, min: 3, max: 15, step: 3, value: 6, unit: g }
+  - { id: mB, label: Masa tlenu, type: slider, min: 1, max: 10, step: 1, value: 5, unit: g }
+steps:
+  - title: Pytanie 1
+    text: 'W naczyniu jest $6\ \text{g}$ magnezu i $5\ \text{g}$ tlenu, a stosunek masowy w tlenku magnezu to $3 : 2$. Czy cały tlen przereaguje?'
+    state: { mA: 6, mB: 5, pokaz: 0 }
+  - title: Podpowiedź
+    text: 'Sprawdź, ile tlenu potrzebuje cały magnez. Co stanie się z resztą?'
+    state: { mA: 6, mB: 5, pokaz: 1 }
+  - title: Sprawdź
+    text: 'Nadmiar tlenu zostaje w naczyniu. Do masy produktu dodajemy tylko to, co przereagowało.'
+    state: { mA: 6, mB: 5, pokaz: 3 }
+  - title: Pytanie 2
+    text: 'Teraz jest $9\ \text{g}$ magnezu i tylko $4\ \text{g}$ tlenu. Który substrat skończy się pierwszy i ile powstanie tlenku magnezu?'
+    state: { mA: 9, mB: 4, pokaz: 0 }
+  - title: Sprawdź
+    text: 'Tym razem brakuje tlenu, więc to magnez zostaje w nadmiarze. Zmieniaj suwaki i układaj własne zadania.'
+    state: { mA: 9, mB: 4, pokaz: 3 }
+parts:
+  - id: stosunek
+    name: Stosunek masowy
+    text: 'W tlenku magnezu masa magnezu do masy tlenu to zawsze $3 : 2$.'
+  - id: pierwiastek-a
+    name: Magnez
+    text: 'Masa magnezu w naczyniu. Pełna część słupka przereaguje.'
+  - id: pierwiastek-b
+    name: Tlen
+    text: 'Masa tlenu w naczyniu. Pełna część słupka przereaguje.'
+  - id: nadmiar
+    name: Nadmiar
+    text: 'Część substratu, dla której zabrakło drugiego substratu. Nie wchodzi do produktu.'
+  - id: produkt
+    name: Tlenek magnezu
+    text: 'Masa produktu to suma mas przereagowanych części obu substratów.'
 ```
 
 ## Zadania powtórkowe – rozwiąż w zeszycie

@@ -17,6 +17,56 @@ Zapiszmy reakcję powstawania wody z wodoru i tlenu za pomocą wzorów chemiczny
 
 $$\text{H}_2 + \text{O}_2 \longrightarrow \text{H}_2\text{O} \quad \text{(ŹLE: brakuje jednego atomu tlenu!)}$$
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Gdzie się podział atom tlenu?
+caption: 'Na szalkach leżą modele drobin: po lewej substraty, po prawej produkty. Waga porównuje masę atomów (w u). Model umowny.'
+height: 460
+params: { widok: bilans, reakcja: woda }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    value: woda
+    options: [{ value: woda, label: synteza wody }, { value: magnez, label: spalanie magnezu }]
+steps:
+  - title: Zapis bez współczynników
+    text: 'Na lewej szalce leży jedna cząsteczka $\text{H}_2$ i jedna cząsteczka $\text{O}_2$, na prawej jedna cząsteczka $\text{H}_2\text{O}$. Waga się przechyla – po lewej jest więcej atomów.'
+    state: { reakcja: woda, k1: 1, k2: 1, k3: 1 }
+  - title: Licznik atomów
+    text: 'Wodór: 2 po lewej i 2 po prawej. Tlen: 2 po lewej, ale tylko 1 po prawej. Brakuje jednego atomu tlenu.'
+    focus: licznik
+    state: { reakcja: woda, k1: 1, k2: 1, k3: 1 }
+  - title: Druga cząsteczka wody
+    text: 'Stawiamy $2$ przed $\text{H}_2\text{O}$ – na szalce pojawia się **druga cała cząsteczka** wody. Tlen już się zgadza, ale teraz wodoru jest 2 po lewej i 4 po prawej.'
+    state: { reakcja: woda, k1: 1, k2: 1, k3: 2 }
+  - title: Druga cząsteczka wodoru
+    text: 'Stawiamy $2$ przed $\text{H}_2$. Licznik: wodór $4 = 4$, tlen $2 = 2$. Waga staje poziomo, bo po obu stronach leżą **te same atomy**.'
+    state: { reakcja: woda, k1: 2, k2: 1, k3: 2 }
+  - title: Twoja kolej
+    text: 'Zbilansuj spalanie magnezu przyciskami **+** i **−** pod wzorami. Patrz na licznik atomów i na wagę.'
+    state: { reakcja: magnez, k1: 1, k2: 1, k3: 1 }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Duża liczba przed wzorem to **współczynnik stechiometryczny** – mówi, ile całych drobin bierze udział w reakcji. Małych cyfr na dole (indeksów) nie ruszamy.'
+  - id: wspolczynnik
+    name: Przyciski + i −
+    text: 'Zmieniają współczynnik: dokładają albo zabierają **całą drobinę** danej substancji. Tylko tak wolno bilansować równanie.'
+  - id: substraty
+    name: Lewa szalka – substraty
+    text: 'Modele drobin substratów. Pod szalką jest ich łączna masa w jednostkach masy atomowej (u).'
+  - id: produkty
+    name: Prawa szalka – produkty
+    text: 'Modele drobin produktów i ich łączna masa. Gdy atomy się zgadzają, masa po obu stronach jest taka sama.'
+  - id: waga
+    name: Waga
+    text: 'Porównuje masę atomów po lewej i po prawej stronie. Staje poziomo dopiero wtedy, gdy po obu stronach jest tyle samo atomów każdego pierwiastka.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Dla każdego pierwiastka: liczba atomów po lewej i po prawej stronie strzałki. Zielony znak „=” oznacza, że ten pierwiastek już się zgadza.'
+```
+
 Policz atomy po obu stronach strzałki! Po lewej stronie mamy $2$ atomy wodoru i $2$ atomy tlenu. Po prawej są $2$ atomy wodoru, ale **tylko $1$ atom tlenu**. Gdzie podział się drugi atom tlenu? Wyparował w kosmos?
 
 Oczywiście, że nie! W reakcji chemicznej **atomy nigdy nie powstają z niczego i nigdy nie znikają** – wyłącznie rozłączają stare wiązania i łączą się z nowymi partnerami, zupełnie jak klocki rozłożone na dywanie i złożone w nową budowlę. Dlatego w równaniu reakcji liczba atomów każdego pierwiastka po lewej stronie strzałki musi być **dokładnie równa** liczbie atomów tego pierwiastka po prawej stronie.
@@ -49,6 +99,64 @@ Zanim zaczniesz pisać równania, pamiętaj też o zapisie samych pierwiastków:
 - **metale oraz węgiel i siarkę** w równaniach szkolnych zapisujemy pojedynczym symbolem bez indeksu: $\text{Mg}$, $\text{Al}$, $\text{Fe}$, $\text{Cu}$, $\text{Na}$, $\text{C}$, $\text{S}$.
 
 ## Bilansowanie krok po kroku – od prostych do mistrzowskich
+
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: Waga do bilansowania – sześć poziomów
+caption: 'Wybierz reakcję i ustaw współczynniki przyciskami + i −. Gdy waga stanie poziomo, a równanie zmieni kolor – gotowe. Potem porównaj z opisem poniżej.'
+height: 460
+params: { widok: bilans }
+controls:
+  - id: reakcja
+    label: Reakcja
+    type: choice
+    value: woda
+    options:
+      - { value: woda, label: '1. woda' }
+      - { value: amoniak, label: '2. amoniak' }
+      - { value: magnez, label: '3. tlenek magnezu' }
+      - { value: glin, label: '4. tlenek glinu' }
+      - { value: zelazo, label: '5. chlorek żelaza(III)' }
+      - { value: metan, label: '6. spalanie metanu' }
+steps:
+  - title: Poziom 1 – synteza wody
+    text: 'Ustaw współczynniki tak, żeby każdy pierwiastek w liczniku miał znak „=”. Zacznij od tlenu.'
+    state: { reakcja: woda, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Poziom 2 – synteza amoniaku
+    text: 'Zacznij od azotu: po lewej są 2 atomy, po prawej 1. Potem policz, ile atomów wodoru potrzeba.'
+    state: { reakcja: amoniak, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Poziom 3 – spalanie magnezu
+    text: 'Tlen chodzi parami ($\text{O}_2$), a w $\text{MgO}$ jest tylko jeden atom tlenu. Co trzeba podwoić?'
+    state: { reakcja: magnez, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Poziom 4 – tlenek glinu
+    text: 'Po lewej tlen występuje dwójkami, po prawej trójkami. Szukaj najmniejszej liczby, która dzieli się i przez 2, i przez 3.'
+    state: { reakcja: glin, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Poziom 5 – chlorek żelaza(III)
+    text: 'Ta sama sztuczka co przed chwilą, tylko z chlorem: dwójki po lewej, trójki po prawej.'
+    state: { reakcja: zelazo, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Poziom 6 – spalanie metanu
+    text: 'Kolejność: najpierw węgiel, potem wodór, a samotny $\text{O}_2$ na końcu. Tlen po prawej jest w **dwóch** produktach – licznik sumuje go za Ciebie.'
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 1 }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Duża liczba przed wzorem to **współczynnik stechiometryczny** – mówi, ile całych drobin bierze udział w reakcji. Małych cyfr na dole (indeksów) nie ruszamy.'
+  - id: wspolczynnik
+    name: Przyciski + i −
+    text: 'Zmieniają współczynnik: dokładają albo zabierają **całą drobinę** danej substancji. Tylko tak wolno bilansować równanie.'
+  - id: substraty
+    name: Lewa szalka – substraty
+    text: 'Modele drobin substratów. Pod szalką jest ich łączna masa w jednostkach masy atomowej (u).'
+  - id: produkty
+    name: Prawa szalka – produkty
+    text: 'Modele drobin produktów i ich łączna masa. Gdy atomy się zgadzają, masa po obu stronach jest taka sama.'
+  - id: waga
+    name: Waga
+    text: 'Porównuje masę atomów po lewej i po prawej stronie. Staje poziomo dopiero wtedy, gdy po obu stronach jest tyle samo atomów każdego pierwiastka.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Dla każdego pierwiastka: liczba atomów po lewej i po prawej stronie strzałki. Zielony znak „=” oznacza, że ten pierwiastek już się zgadza.'
+```
 
 Przejdźmy wspólnie przez sześć klasycznych równań na rosnącej skali trudności. Klikaj kolejne kroki i zwracaj uwagę na sprytne triki, które przyspieszają pracę.
 
