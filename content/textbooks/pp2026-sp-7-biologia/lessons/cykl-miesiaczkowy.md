@@ -34,6 +34,65 @@ W podręcznikach jako przykład opisuje się zwykle cykl trwający **28 dni**, p
 
 Dla przejrzystości prześledźmy cztery kolejne etapy na przykładzie modelowego cyklu trwającego 28 dni. W rzeczywistości długość pierwszych dwóch faz może się różnić u różnych osób.
 
+Przesuwaj dzień cyklu i obserwuj naraz jajnik i błonę śluzową macicy.
+
+```scene
+model: biologia/cykl-menstruacyjny
+title: Cykl dzień po dniu – jajnik i macica
+caption: 'Krzywe są schematyczne – pokazują kolejność zmian, a nie dokładne stężenia. Na rysunku faza przedowulacyjna nazywa się „folikularna” (od pęcherzyka), a poowulacyjna – „lutealna”. Model zakłada, że po owulacji mija 14 dni.'
+height: 480
+start: steps
+params: { dzien: 1, dlugosc: 28, sprzezenie: false, odtwarzaj: false }
+steps:
+  - title: Dzień 1. – początek krwawienia
+    text: 'Oś pokazuje dni cyklu 28-dniowego. **Dzień 1.** to pierwszy dzień krwawienia: błona śluzowa macicy (dolne pasmo) złuszcza się i wypływa z krwią – czerwone dni 1–5.'
+    state: { dzien: 1, dlugosc: 28, odtwarzaj: false }
+  - title: Faza przedowulacyjna – odbudowa
+    text: 'W jajniku dojrzewa pęcherzyk z komórką jajową (zielone kółka) i wydziela coraz więcej **estrogenów** (zielona krzywa). Pod ich wpływem błona śluzowa macicy odbudowuje się i grubieje.'
+    state: { dzien: 10, dlugosc: 28, odtwarzaj: false }
+  - title: Owulacja – ok. 14. dnia
+    text: 'Gdy estrogenów jest najwięcej, przysadka mózgowa wysyła silny sygnał (fioletowy szczyt w górnym paśmie). Pęcherzyk pęka i uwalnia komórkę jajową do jajowodu – to **owulacja**.'
+    state: { dzien: 14, dlugosc: 28, odtwarzaj: false }
+  - title: Faza poowulacyjna – progesteron
+    text: 'Z pękniętego pęcherzyka powstaje **ciałko żółte** (żółte kółka), które wydziela **progesteron** (żółta krzywa). Błona śluzowa jest gruba, miękka i bogato ukrwiona – gotowa na przyjęcie zarodka.'
+    state: { dzien: 21, dlugosc: 28, odtwarzaj: false }
+  - title: Bez zapłodnienia – nowy cykl
+    text: 'Gdy nie dojdzie do zapłodnienia, ciałko żółte zanika, progesteron spada, a błona śluzowa znów się złuszcza. Zaczyna się kolejny cykl.'
+    state: { dzien: 28, dlugosc: 28, odtwarzaj: false }
+  - title: Dłuższy cykl – owulacja później
+    text: 'Cykl **32-dniowy**: po owulacji nadal mija ok. 14 dni, więc owulacja wypada ok. **18. dnia** ($32 - 14 = 18$). Wydłużyła się tylko faza przed owulacją.'
+    state: { dzien: 18, dlugosc: 32, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Ustaw długość cyklu na 21 dni, a potem na 35 dni. Którego dnia wypada wtedy owulacja? Która faza zmienia długość, a która nie?'
+    state: { dzien: 1, dlugosc: 28, odtwarzaj: false }
+parts:
+  - id: fazy
+    name: Fazy cyklu
+    text: 'Krwawienie miesiączkowe, faza przedowulacyjna (na rysunku: „folikularna”), owulacja i faza poowulacyjna („lutealna”). Nawiasy nad paskiem pokazują, ile dni trwa część **przed** owulacją, a ile **po** niej.'
+  - id: owulacja
+    name: Dzień owulacji
+    text: 'Biała kropka i przerywana linia. Owulacja wypada ok. **14 dni przed** kolejną miesiączką – w dłuższym cyklu później niż 14. dnia.'
+  - id: fsh-lh
+    name: Sygnały z przysadki mózgowej
+    text: 'Przysadka wysyła do jajnika hormony-sygnały: **FSH** pobudza dojrzewanie pęcherzyka, a szczyt **LH** tuż przed owulacją sprawia, że pęcherzyk pęka.'
+  - id: sprzezenie
+    name: Jajnik „odpowiada” przysadce
+    text: 'Pasek między dwoma górnymi pasmami. Hormony jajnika zwykle hamują przysadkę (różowa przerywana linia), a tuż przed owulacją bardzo dużo estrogenów ją pobudza (zielony odcinek).'
+  - id: estrogeny-progesteron
+    name: Estrogeny i progesteron
+    text: '**Estrogeny** wydziela dojrzewający pęcherzyk – odbudowują błonę śluzową macicy. **Progesteron** wydziela ciałko żółte po owulacji – przygotowuje błonę śluzową na przyjęcie zarodka.'
+  - id: jajnik
+    name: Pęcherzyk i ciałko żółte
+    text: 'Zielone kółka to pęcherzyki z komórką jajową, żółte – ciałko żółte. Bez zapłodnienia ciałko żółte zanika po kilkunastu dniach.'
+  - id: endometrium
+    name: Błona śluzowa macicy (endometrium)
+    text: 'Wysokość pola to grubość błony śluzowej: złuszcza się w czasie krwawienia, odbudowuje pod wpływem estrogenów i najgrubsza jest w fazie poowulacyjnej.'
+controls:
+  - { id: dzien, label: Dzień cyklu, type: slider, min: 1, max: 35, step: 1, value: 1 }
+  - { id: dlugosc, label: Długość cyklu, type: slider, min: 21, max: 35, step: 1, value: 28, unit: dni }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ```steps
 title: Przebieg cyklu miesiączkowego (przykład 28-dniowy)
 steps:

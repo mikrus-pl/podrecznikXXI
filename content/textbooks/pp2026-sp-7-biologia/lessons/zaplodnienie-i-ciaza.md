@@ -20,6 +20,48 @@ W ciągu około dziewięciu miesięcy z tej pojedynczej komórki powstaje noworo
 
 Zwykłe komórki ciała człowieka (np. komórki skóry czy mięśni) mają w swoim jądrze **46 chromosomów** – komplet instrukcji zapisanych w **DNA**. Co by się jednak stało, gdyby komórka jajowa i plemnik także miały po 46 chromosomów? Po ich połączeniu nowa komórka miałaby aż 92 chromosomy, a w kolejnym pokoleniu 184!
 
+Sprawdź w modelu, jak przyroda rozwiązała ten problem.
+
+```scene
+model: biologia/gamety
+title: Ile chromosomów ma zygota?
+caption: 'Schemat: chromosomy narysowano jako pałeczki, a jądra – dużo większe niż w rzeczywistości. Różowe chromosomy pochodzą od matki, błękitne – od ojca.'
+height: 460
+start: steps
+params: { widok: chromosomy, polowa: false, polacz: true, pokolenie: 1 }
+steps:
+  - title: Co by było, gdyby…
+    text: 'Gdyby komórka jajowa i plemnik miały po **46** chromosomów, zygota miałaby $46 + 46 = 92$ – dwa razy za dużo.'
+    state: { polowa: false, polacz: true, pokolenie: 1 }
+  - title: … a w następnym pokoleniu?
+    text: 'Gamety takiego dziecka miałyby po 92 chromosomy, a jego dziecko – $92 + 92 = 184$. Liczba podwajałaby się w każdym pokoleniu.'
+    state: { polowa: false, polacz: true, pokolenie: 2 }
+  - title: Gamety mają połowę
+    text: 'Naprawdę każda gameta niesie **połowę zestawu – 23 chromosomy**: różowe w komórce jajowej, błękitne w plemniku.'
+    state: { polowa: true, polacz: false, pokolenie: 1 }
+  - title: Zapłodnienie – zygota
+    text: 'Jądra łączą się: $23 + 23 = 46$. Zygota ma pełny zestaw – **23 pary**, w każdej jeden chromosom od matki i jeden od ojca.'
+    state: { polowa: true, polacz: true, pokolenie: 1 }
+    focus: zygota
+parts:
+  - id: gameta-zenska
+    name: Komórka jajowa
+    text: 'W jej jądrze są **23 chromosomy** – połowa zestawu (różowe: od matki).'
+  - id: gameta-meska
+    name: Plemnik
+    text: 'W jądrze w główce też są **23 chromosomy** (błękitne: od ojca) – tyle samo co w komórce jajowej, choć plemnik jest wiele razy mniejszy.'
+  - id: zygota
+    name: Zygota
+    text: 'Pierwsza komórka nowego organizmu. Ma **46 chromosomów** w 23 parach: w każdej parze jeden chromosom od matki i jeden od ojca.'
+  - id: rachunek
+    name: Liczba chromosomów w zygocie
+    text: 'Gdy gamety mają połowę zestawu, w każdym pokoleniu wychodzi 46. Gdyby miały pełny zestaw, liczba podwajałaby się: 92, 184, 368…'
+controls:
+  - { id: polacz, label: Zapłodnienie, type: toggle, value: true }
+  - { id: polowa, label: Gamety mają połowę zestawu, type: toggle, value: false }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 1, max: 3, step: 1, value: 1 }
+```
+
 Natura rozwiązała to genialnie. Komórki rozrodcze, czyli **gamety**, powstają w specjalnym podziale, dzięki któremu każda gameta niesie dokładnie **połowę zestawu – po 23 chromosomy**. Ponadto obie gamety różnią się budową, bo pełnią uzupełniające się zadania:
 - **komórka jajowa** jest duża, kulista i nieruchoma – gromadzi zapas substancji odżywczych potrzebnych na pierwsze dni życia nowego organizmu;
 - **plemnik** jest maleńki, lekki i ruchliwy – ma główkę z jądrem komórkowym, wstawkę pełną mitochondriów (elektrowni dostarczających energii) oraz długą witkę napędzającą ruch.
@@ -31,6 +73,56 @@ text: '**Zapłodnienie** to połączenie się jądra plemnika z jądrem komórki
 ```
 
 Zobacz, jak przebiegają pierwsze tygodnie rozwoju:
+
+```scene
+model: biologia/uklad-rozrodczy
+title: Pierwszy tydzień – od jajowodu do macicy
+caption: 'Przekrój od przodu (schemat). Komórka jajowa i zarodek mają ok. 0,1 mm – na przekroju to tylko kropka, a ich wygląd pokazuje lupa w lewym dolnym rogu. Czasy są przybliżone.'
+height: 460
+start: steps
+params: { uklad: zenski, etap: 1, odtwarzaj: false, hormony: false }
+steps:
+  - title: Owulacja
+    text: 'Jajnik uwalnia **komórkę jajową**, a strzępki jajowodu ją wychwytują. Komórka jajowa może zostać zapłodniona tylko przez ok. 12–24 godziny.'
+    state: { etap: 1, odtwarzaj: false }
+  - title: Zapłodnienie w jajowodzie
+    text: 'Plemniki płyną z pochwy przez macicę do jajowodu. Do wnętrza komórki jajowej wnika **tylko jeden** – jądra łączą się i powstaje **zygota** (23 + 23 = 46 chromosomów).'
+    state: { etap: 2, odtwarzaj: false }
+  - title: Pierwszy podział
+    text: 'Zygota od razu zaczyna się dzielić: po ok. 30 godzinach ma **2 komórki**. Rzęski jajowodu powoli przesuwają ją w stronę macicy.'
+    state: { etap: 3, odtwarzaj: false }
+  - title: 4, potem 8 komórek
+    text: 'Ok. 3. doby zarodek ma **8 komórek** i wciąż płynie jajowodem. Wszystkie jego komórki są jeszcze podobne – niewyspecjalizowane.'
+    state: { etap: 5, odtwarzaj: false }
+  - title: Zarodek w macicy
+    text: 'Ok. 4. doby wielokomórkowy **zarodek** (16 i więcej komórek) wpływa do jamy macicy.'
+    state: { etap: 6, odtwarzaj: false }
+  - title: Zagnieżdżenie – początek ciąży
+    text: 'Ok. 6.–7. doby po zapłodnieniu zarodek **zagnieżdża się** w grubej, bogato ukrwionej błonie śluzowej macicy. Od tej chwili mówimy o **ciąży**.'
+    state: { etap: 7, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Włącz „Odtwarzaj” i obejrzyj cały pierwszy tydzień. Ile razy podwoiła się liczba komórek, zanim zarodek miał 16 komórek?'
+    state: { etap: 1, odtwarzaj: false }
+parts:
+  - id: komorka
+    name: Komórka jajowa i zarodek
+    text: 'Biała kropka pokazuje, gdzie jest komórka. W lupie: komórka jajowa z osłonką, zygota, a potem zarodek z coraz większą liczbą komórek. W rzeczywistości ma ok. 0,1 mm średnicy.'
+  - id: jajnik
+    name: Jajnik
+    text: 'Tu dojrzewa komórka jajowa. Podczas owulacji pęcherzyk pęka i ją uwalnia.'
+  - id: jajowod
+    name: Jajowód
+    text: 'Miejsce zapłodnienia. Rzęski i skurcze ściany przez kilka dni przesuwają zarodek w stronę macicy.'
+  - id: macica
+    name: Macica
+    text: 'Mięśniowy narząd, w którym przez ok. 9 miesięcy rozwija się dziecko.'
+  - id: blona-sluzowa
+    name: Błona śluzowa macicy
+    text: 'Gruba i bogato ukrwiona w drugiej połowie cyklu – w niej zagnieżdża się zarodek.'
+controls:
+  - { id: etap, label: Etap, type: slider, min: 1, max: 7, step: 1, value: 1 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
 
 ```steps
 title: Od spotkania gamet do rozwoju płodu
@@ -60,6 +152,59 @@ Wewnątrz macicy płód jest otoczony płynem, więc nie może jeszcze nabrać p
 | **Płyn owodniowy (wody płodowe)** | Przejrzysty płyn wewnątrz owodni | Amortyzuje wstrząsy i urazy, utrzymuje stałą temperaturę i pozwala płodowi swobodnie poruszać się oraz ćwiczyć mięśnie |
 | **Łożysko** | Bogato ukrwiony narząd kształtem przypominający płaski dysk, przyrośnięty do ściany macicy (zbudowany z tkanek matki i dziecka) | Miejsce wymiany substancji: przekazuje dziecku **tlen, składniki odżywcze i przeciwciała**, a odbiera **dwutlenek węgla i zbędne produkty przemiany materii**; produkuje też hormony podtrzymujące ciążę |
 | **Pępowina** | Elastyczny przewód łączący brzuch dziecka z łożyskiem; zawiera naczynia krwionośne | Transportuje krew dziecka do łożyska (po tlen i pokarm) i z powrotem do organizmu płodu |
+
+Przyjrzyj się z bliska łożysku – miejscu, w którym krew matki i krew dziecka płyną tuż obok siebie.
+
+```scene
+model: biologia/ciaza-i-lozysko
+title: Łożysko – co przechodzi do dziecka?
+caption: 'Schemat bez zachowania skali: u góry naczynie z krwią matki, u dołu – z krwią dziecka (płodu). Znaczki to cząsteczki, nie ich prawdziwe rozmiary. Przełączniki pod schematem włączają kolejne substancje.'
+height: 480
+start: steps
+params: { widok: lozysko, tlen: false, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+steps:
+  - title: Dwie osobne krwi
+    text: 'Górne naczynie to **krew matki**, dolne – **krew płodu**, która pępowiną płynie do dziecka. Krwinki płyną każde swoim naczyniem – przez cienką **barierę łożyskową** nie przechodzą.'
+    state: { tlen: false, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Tlen do dziecka, dwutlenek węgla do matki
+    text: 'Płód nie oddycha jeszcze płucami. **Tlen** przechodzi z krwi matki do krwi dziecka, a **dwutlenek węgla** – w drugą stronę.'
+    state: { tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Pokarm z krwi matki
+    text: 'Tą samą drogą płód dostaje **składniki odżywcze**, np. glukozę – materiał do budowy ciała i źródło energii.'
+    state: { tlen: false, glukoza: true, igg: false, etanol: false, nikotyna: false, bakterie: false }
+  - title: Przeciwciała
+    text: 'Przez barierę przechodzą też niektóre **przeciwciała** matki (na schemacie: IgG). Chronią dziecko w pierwszych miesiącach po urodzeniu.'
+    state: { tlen: false, glukoza: false, igg: true, etanol: false, nikotyna: false, bakterie: false }
+  - title: Większość bakterii zostaje
+    text: 'Bariera zatrzymuje **większość bakterii** – zielone pałeczki nie przechodzą do krwi dziecka. Część wirusów jednak przez nią przenika.'
+    state: { tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: false, bakterie: true }
+  - title: Alkohol przechodzi bez przeszkód
+    text: '**Alkohol** (na schemacie: etanol) przenika przez barierę łatwo i szybko, prosto do krwi dziecka. Dlatego w ciąży nie ma bezpiecznej dawki alkoholu.'
+    state: { tlen: true, glukoza: false, igg: false, etanol: true, nikotyna: false, bakterie: false }
+  - title: Dym tytoniowy – mniej tlenu
+    text: '**Nikotyna** też przenika do krwi dziecka, a dym tytoniowy **zwęża naczynia** łożyska. Węższym naczyniem płynie mniej krwi, więc dziecko dostaje mniej tlenu.'
+    state: { tlen: true, glukoza: false, igg: false, etanol: false, nikotyna: true, bakterie: false }
+parts:
+  - id: krew-matki
+    name: Krew matki
+    text: Doprowadza do łożyska tlen i składniki odżywcze. Krwinki matki zostają w jej naczyniach.
+  - id: bariera
+    name: Bariera łożyskowa
+    text: 'Cienka warstwa komórek między krwią matki a krwią dziecka. Przepuszcza tlen, pokarm i część przeciwciał – ale także alkohol i nikotynę. Krew się nie miesza.'
+  - id: krew-plodu
+    name: Krew dziecka (płodu)
+    text: 'Płynie naczyniami pępowiny do dziecka i z powrotem. Dziecko może mieć inną grupę krwi niż matka.'
+  - id: substancje
+    name: Co przechodzi przez barierę
+    text: 'Lista włączonych substancji: tlen, dwutlenek węgla, glukoza, przeciwciała – ale także alkohol (etanol) i nikotyna. Większość bakterii zostaje zatrzymana.'
+controls:
+  - { id: tlen, label: 'Tlen i CO₂', type: toggle, value: false }
+  - { id: glukoza, label: Glukoza, type: toggle, value: false }
+  - { id: igg, label: Przeciwciała, type: toggle, value: false }
+  - { id: bakterie, label: Bakterie, type: toggle, value: false }
+  - { id: etanol, label: Alkohol, type: toggle, value: false }
+  - { id: nikotyna, label: Nikotyna, type: toggle, value: false }
+```
 
 ```callout
 kind: zapamietaj

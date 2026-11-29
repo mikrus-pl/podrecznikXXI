@@ -26,6 +26,59 @@ Większość narządów żeńskiego układu rozrodczego znajduje się bezpieczni
 
 Przyjrzyjmy się wewnętrznym narządom krok po kroku – dokładnie tą drogą, którą wędruje komórka jajowa.
 
+```scene
+model: biologia/uklad-rozrodczy
+title: Żeński układ rozrodczy – przekrój od przodu
+caption: 'Schemat podręcznikowy – proporcje są umowne. W trybie „Odkrywaj” kliknij narząd, żeby przeczytać, do czego służy.'
+height: 460
+start: steps
+params: { uklad: zenski, etap: 0, hormony: false }
+steps:
+  - title: Jajniki
+    text: 'Po obu stronach macicy leżą dwa **jajniki** wielkości migdała. Zielone kółka to pęcherzyki – w nich dojrzewają **komórki jajowe**.'
+    state: { etap: 0, hormony: false }
+    focus: jajnik
+  - title: Jajniki wydzielają hormony
+    text: 'Jajniki są też gruczołami dokrewnymi: wydzielają prosto do krwi żeńskie hormony płciowe – **estrogeny** i **progesteron**.'
+    state: { etap: 0, hormony: true }
+  - title: Jajowody i strzępki
+    text: '**Jajowody** to cienkie przewody. Ruchome **strzępki** na ich końcach wychwytują komórkę jajową, a rzęski wewnątrz przesuwają ją w stronę macicy.'
+    state: { etap: 0, hormony: false }
+    focus: jajowod
+  - title: Macica
+    text: '**Macica** ma grubą, mięśniową ścianę. Od środka wyściela ją ukrwiona **błona śluzowa** – w niej może zagnieździć się zarodek.'
+    state: { etap: 0, hormony: false }
+    focus: macica
+  - title: Pochwa
+    text: '**Pochwa** to elastyczny kanał łączący macicę ze środowiskiem zewnętrznym. Odpływa nią krew miesiączkowa, a podczas porodu jest kanałem rodnym.'
+    state: { etap: 0, hormony: false }
+    focus: pochwa
+  - title: Gdzie dochodzi do zapłodnienia?
+    text: 'Plemniki płyną przez macicę aż do jajowodu. To **w jajowodzie** komórka jajowa łączy się z plemnikiem – a nie w macicy. Lupa pokazuje tę chwilę w powiększeniu.'
+    state: { etap: 2, hormony: false }
+parts:
+  - id: jajnik
+    name: Jajniki
+    text: 'Parzyste, wielkości migdała. Dojrzewają w nich **komórki jajowe** (w pęcherzykach) i powstają hormony **estrogeny** oraz **progesteron**.'
+  - id: jajowod
+    name: Jajowody
+    text: 'Cienkie przewody między jajnikiem a macicą. Rzęski w ich wnętrzu przesuwają komórkę jajową. **Tu dochodzi do zapłodnienia.**'
+  - id: strzepki
+    name: Strzępki
+    text: 'Ruchome wypustki na końcu jajowodu, tuż przy jajniku. Wychwytują komórkę jajową uwolnioną z jajnika.'
+  - id: macica
+    name: Macica
+    text: 'Nieparzysty narząd wielkości niedużej gruszki o grubej, silnej i elastycznej ścianie mięśniowej. W czasie ciąży wielokrotnie się rozciąga, a jej skurcze pomagają podczas porodu.'
+  - id: blona-sluzowa
+    name: Błona śluzowa macicy
+    text: 'Ukrwiona wyściółka wnętrza macicy. Co miesiąc grubieje, a gdy nie dojdzie do ciąży – złuszcza się podczas miesiączki.'
+  - id: pochwa
+    name: Pochwa
+    text: 'Elastyczny, mięśniowo-błoniasty kanał łączący macicę ze środowiskiem zewnętrznym: odpływ krwi miesiączkowej, przyjęcie nasienia, kanał rodny podczas porodu.'
+controls:
+  - { id: hormony, label: Pokaż hormony, type: toggle, value: false }
+```
+
 ```steps
 title: Wewnętrzne narządy żeńskiego układu rozrodczego
 steps:
@@ -53,6 +106,75 @@ text: 'Do połączenia komórki jajowej z plemnikiem dochodzi w **jajowodzie**, 
 Warto zauważyć, że u kobiet ujście cewki moczowej i wejście do pochwy to dwa osobne otwory. Układ moczowy i układ rozrodczy są całkowicie rozdzielone.
 
 ## Męski układ rozrodczy – budowa i zagadka temperatury
+
+Najpierw obejrzyj schemat: gdzie leżą jądra, a gdzie pozostałe narządy?
+
+```scene
+model: biologia/uklad-rozrodczy
+title: Męski układ rozrodczy – przekrój z boku
+caption: 'Schemat podręcznikowy, przód ciała po lewej stronie. Przerywana linia oddziela wnętrze ciała od moszny. Proporcje są umowne.'
+height: 460
+start: steps
+params: { uklad: meski, droga: 0, temperatura: zwykle, hormony: false }
+steps:
+  - title: Jądra – poza jamą brzuszną
+    text: '**Jądra** leżą w skórnym worku – **mosznie**, poza jamą brzuszną. W jądrach powstają **plemniki** i męski hormon płciowy – **testosteron**.'
+    state: { droga: 0, temperatura: zwykle, hormony: true }
+  - title: O 2–3 °C chłodniej
+    text: 'Wewnątrz ciała jest ok. 36,6 °C, a plemniki powstają prawidłowo w ok. **34–35 °C**. Dlatego jądra leżą na zewnątrz, w mosznie.'
+    state: { droga: 0, temperatura: zwykle, hormony: false }
+  - title: Naturalny termostat
+    text: 'Gdy jest **zimno**, mięśnie w ścianie moszny kurczą się i przybliżają jądra do ciała. Gdy jest **ciepło** – rozluźniają się i jądra oddalają się od tułowia. Przełącz temperaturę pod rysunkiem.'
+    state: { droga: 0, temperatura: zimno, hormony: false }
+  - title: 'Droga plemników: najądrze'
+    text: 'Z jądra plemniki przechodzą do **najądrza**. Tu dojrzewają – nabierają zdolności do ruchu – i są magazynowane.'
+    state: { droga: 2, temperatura: zwykle, hormony: false }
+  - title: Nasieniowód
+    text: '**Nasieniowód** prowadzi plemniki w górę, do jamy miednicy: nad pęcherzem moczowym i za nim, aż do prostaty.'
+    state: { droga: 3, temperatura: zwykle, hormony: false }
+  - title: Pęcherzyki nasienne i prostata
+    text: '**Pęcherzyki nasienne** i **prostata** (gruczoł krokowy) dodają **płyn nasienny**, który odżywia plemniki. Plemniki z płynem to **nasienie**.'
+    state: { droga: 4, temperatura: zwykle, hormony: false }
+  - title: Cewka moczowa w prąciu
+    text: 'Na końcu nasienie płynie **cewką moczową** w **prąciu**. Cewka jest wspólna dla moczu i nasienia, ale mięsień przy pęcherzu moczowym pilnuje, żeby nigdy nie płynęły naraz.'
+    state: { droga: 5, temperatura: zwykle, hormony: false }
+parts:
+  - id: jadro
+    name: Jądra
+    text: 'Parzyste, leżą w mosznie. Wytwarzają **plemniki** oraz **testosteron**.'
+  - id: moszna
+    name: Moszna
+    text: 'Skórny worek poza jamą brzuszną. Mięśnie w jej ścianie przybliżają jądra do ciała w zimnie i oddalają je w cieple – jądra mają ok. 34–35 °C.'
+  - id: najadrze
+    name: Najądrza
+    text: 'Przylegają do jąder. Plemniki dojrzewają tu (nabierają zdolności do ruchu) i są magazynowane.'
+  - id: nasieniowod
+    name: Nasieniowody
+    text: 'Przewody biegnące od najądrzy w górę do jamy miednicy. Przewodzą dojrzałe plemniki w stronę cewki moczowej.'
+  - id: pecherzyk-nasienny
+    name: Pęcherzyki nasienne
+    text: 'Gruczoły leżące za pęcherzem moczowym. Razem z prostatą wytwarzają **płyn nasienny**.'
+  - id: prostata
+    name: Gruczoł krokowy (prostata)
+    text: 'Otacza początek cewki moczowej pod pęcherzem. Wytwarza część płynu nasiennego, który odżywia plemniki i chroni je przed kwaśnym środowiskiem.'
+  - id: cewka-moczowa
+    name: Cewka moczowa
+    text: 'Biegnie od pęcherza moczowego przez prostatę i prącie. U mężczyzn to wspólny odcinek układu moczowego i rozrodczego – mocz i nasienie nigdy nie płyną nią jednocześnie.'
+  - id: pracie
+    name: Prącie
+    text: 'Narząd zewnętrzny, przez który przebiega cewka moczowa. Umożliwia wyprowadzenie nasienia na zewnątrz ciała.'
+  - id: pecherz-moczowy
+    name: Pęcherz moczowy
+    text: 'Należy do układu moczowego (szary kolor). Pokazany, bo nasieniowód biegnie nad nim i za nim, a cewka moczowa zaczyna się u jego ujścia.'
+controls:
+  - id: temperatura
+    label: Temperatura otoczenia
+    type: choice
+    value: zwykle
+    options: [{ value: zimno, label: zimno }, { value: zwykle, label: zwykle }, { value: cieplo, label: ciepło }]
+  - { id: droga, label: Droga plemników, type: slider, min: 0, max: 5, step: 1, value: 0 }
+  - { id: hormony, label: Pokaż hormon, type: toggle, value: false }
+```
 
 Zastanów się przez chwilę: dlaczego w ludzkim ciele tak ważne narządy jak serce, płuca czy jajniki są głęboko schowane w środku, a **jądra** znajdują się poza jamą brzuszną, w skórnym worku zwanym **moszną**?
 

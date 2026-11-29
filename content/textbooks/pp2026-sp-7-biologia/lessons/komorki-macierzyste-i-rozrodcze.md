@@ -25,6 +25,65 @@ Większość dojrzałych, mocno wyspecjalizowanych komórek ciała nie potrafi j
 
 Taką rezerwą są **komórki macierzyste**. Wyobraź sobie uczennicę lub ucznia w szkole podstawowej: jeszcze nie wybrali zawodu, ale mają przed sobą wiele możliwych ścieżek – mogą zostać lekarzem, architektką, biologiem albo muzykiem. Podobnie działa komórka macierzysta!
 
+Zobacz najpierw, co potrafi taka komórka.
+
+```scene
+model: biologia/gamety
+title: Komórka macierzysta – jedna zostaje, druga się specjalizuje
+caption: 'Schemat bez zachowania skali. Zielone komórki są niewyspecjalizowane (macierzyste); po prawej – przykłady komórek wyspecjalizowanych, w które mogą się zmienić.'
+height: 460
+start: steps
+params: { widok: macierzyste, cel: krwinka, podzialy: 0 }
+steps:
+  - title: Na początku komórki są podobne
+    text: 'We **wczesnym zarodku** wszystkie komórki są do siebie podobne: okrągłe, z dużym jądrem, **niewyspecjalizowane**. To komórki macierzyste.'
+    state: { cel: krwinka, podzialy: 0 }
+    focus: zarodek
+  - title: Wiele możliwych dróg
+    text: 'Komórka macierzysta zarodka może stać się krwinką, komórką naskórka, nerwową, mięśniową albo kostną. Takie przekształcanie się w komórkę wyspecjalizowaną to **różnicowanie**.'
+    state: { cel: krwinka, podzialy: 0 }
+  - title: Podział – jedna zostaje, druga dojrzewa
+    text: 'Przy podziale jedna komórka potomna **zostaje komórką macierzystą**, a druga zmienia się – tu w **krwinkę czerwoną**, która na końcu traci jądro. Kliknij „Podziel komórkę” jeszcze raz.'
+    state: { cel: krwinka, podzialy: 1 }
+  - title: Zapas się nie kończy
+    text: 'Po pięciu podziałach jest pięć nowych krwinek, a komórka macierzysta wciąż jest **jedna**. Tak czerwony szpik kostny codziennie uzupełnia krew.'
+    state: { cel: krwinka, podzialy: 5 }
+  - title: Inna droga – komórka nerwowa
+    text: 'Wybierz cel **neuron** i kliknij „Podziel komórkę”. Zobacz, jak okrągła komórka wypuszcza wypustki.'
+    state: { cel: neuron, podzialy: 0 }
+  - title: Twoja kolej
+    text: 'Zbuduj zestaw: po jednej komórce każdego rodzaju. Ile podziałów potrzeba i ile komórek macierzystych zostanie na końcu?'
+    state: { cel: naskorek, podzialy: 0 }
+parts:
+  - id: zarodek
+    name: Wczesny zarodek
+    text: 'Kilka dni po zapłodnieniu zarodek to kulka podobnych komórek. To najbardziej wszechstronne komórki macierzyste – powstają z nich wszystkie tkanki i narządy dziecka.'
+  - id: komorka-macierzysta
+    name: Komórka macierzysta
+    text: 'Niewyspecjalizowana komórka, która dzieli się wiele razy i może się **różnicować**. U dorosłych komórki macierzyste są m.in. w czerwonym szpiku kostnym, naskórku, nabłonku jelita i wątrobie.'
+  - id: krwinka
+    name: Krwinka czerwona
+    text: 'Przenosi tlen. Dojrzewając, traci jądro – sama już się nie dzieli, więc stale zastępują ją nowe krwinki ze szpiku.'
+  - id: naskorek
+    name: Komórka naskórka
+    text: 'Płaska komórka nabłonka. Nowe komórki powstają w najgłębszej warstwie naskórka i są wypychane ku górze.'
+  - id: neuron
+    name: Komórka nerwowa
+    text: 'Ma wypustki, którymi przewodzi impulsy. Dojrzałe neurony praktycznie się nie dzielą – dlatego uszkodzenia rdzenia kręgowego goją się tak trudno.'
+  - id: miesniowa
+    name: Komórka mięśniowa
+    text: 'Wydłużona komórka, która potrafi się kurczyć (na rysunku: wrzecionowata komórka mięśnia gładkiego).'
+  - id: kostna
+    name: Komórka kostna
+    text: 'Ma liczne cienkie wypustki i leży w twardej substancji kości.'
+controls:
+  - id: cel
+    label: Komórka potomna stanie się
+    type: choice
+    options: [{ value: krwinka, label: krwinką }, { value: naskorek, label: naskórkiem }, { value: neuron, label: neuronem }, { value: miesniowa, label: mięśniową }, { value: kostna, label: kostną }]
+  - { id: podzialy, label: Podziały, type: slider, min: 0, max: 12, step: 1, value: 0 }
+```
+
 ```callout
 kind: definicja
 title: Komórki macierzyste
@@ -81,6 +140,51 @@ Policzmy! Wyobraź sobie, co by się stało, gdyby podczas zapłodnienia łączy
 - w drugim pokoleniu byłoby ich już $92 + 92 = 184$,
 - po kilku pokoleniach jądro komórkowe nie zmieściłoby nadmiaru DNA i organizm w ogóle nie mógłby się rozwijać!
 
+Sprawdź w modelu, co dzieje się z liczbą chromosomów przy zapłodnieniu.
+
+```scene
+model: biologia/gamety
+title: Ile chromosomów ma zygota?
+caption: 'Schemat: chromosomy narysowano jako pałeczki, a jądra – dużo większe niż w rzeczywistości. Różowe chromosomy pochodzą od matki, błękitne – od ojca.'
+height: 460
+start: steps
+params: { widok: chromosomy, polowa: true, polacz: false, pokolenie: 1 }
+steps:
+  - title: Dwie gamety, po 23 chromosomy
+    text: 'W jądrze **komórki jajowej** są **23** chromosomy, w główce **plemnika** – też **23**. To połowa zestawu zwykłej komórki ciała.'
+    state: { polowa: true, polacz: false, pokolenie: 1 }
+  - title: Zapłodnienie – 23 + 23 = 46
+    text: 'Jądra łączą się i powstaje **zygota**. Ma **46** chromosomów: 23 od matki i 23 od ojca, ułożone w **23 pary**.'
+    state: { polowa: true, polacz: true, pokolenie: 1 }
+    focus: zygota
+  - title: A gdyby gamety miały po 46?
+    text: 'Teraz gamety mają pełny zestaw: komórka jajowa i plemnik niosą po 46 chromosomów, a zygota – $46 + 46 = 92$. Dwa razy za dużo!'
+    state: { polowa: false, polacz: true, pokolenie: 1 }
+  - title: Następne pokolenie – 184
+    text: 'Dziecko z 92 chromosomami wytwarzałoby gamety z 92 chromosomami, a jego dziecko miałoby $92 + 92 = 184$. W jądrze zaczyna brakować miejsca.'
+    state: { polowa: false, polacz: true, pokolenie: 2 }
+  - title: Połowa – i zawsze jest 46
+    text: 'Gdy gamety mają połowę zestawu, w każdym pokoleniu wychodzi to samo: $23 + 23 = 46$. Przesuń suwak „Pokolenie” i sprawdź.'
+    state: { polowa: true, polacz: true, pokolenie: 3 }
+parts:
+  - id: gameta-zenska
+    name: Komórka jajowa
+    text: 'W jej jądrze są **23 chromosomy** – połowa zestawu (różowe: od matki).'
+  - id: gameta-meska
+    name: Plemnik
+    text: 'W jądrze w główce też są **23 chromosomy** (błękitne: od ojca) – tyle samo co w komórce jajowej, choć plemnik jest wiele razy mniejszy.'
+  - id: zygota
+    name: Zygota
+    text: 'Pierwsza komórka nowego organizmu. Ma **46 chromosomów** w 23 parach: w każdej parze jeden chromosom od matki i jeden od ojca – tyle, ile każda komórka somatyczna.'
+  - id: rachunek
+    name: Liczba chromosomów w zygocie
+    text: 'Gdy gamety mają połowę zestawu, w każdym pokoleniu wychodzi 46. Gdyby miały pełny zestaw, liczba podwajałaby się: 92, 184, 368…'
+controls:
+  - { id: polacz, label: Zapłodnienie, type: toggle, value: false }
+  - { id: polowa, label: Gamety mają połowę zestawu, type: toggle, value: true }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 1, max: 3, step: 1, value: 1 }
+```
+
 Przyroda rozwiązała ten problem genialnie: w trakcie powstawania gamet liczba chromosomów zmniejsza się o połowę (z 46 do 23). Gdy podczas **zapłodnienia** łączą się jądro plemnika i jądro komórki jajowej, powstaje pierwsza komórka nowego organizmu – **zygota**, w której odtwarza się pełny, właściwy dla człowieka zestaw:
 
 $$23\ (\text{komórka jajowa}) + 23\ (\text{plemnik}) = 46\ (\text{zygota – nowy człowiek})$$
@@ -94,6 +198,72 @@ text: 'Komórka **somatyczna** (np. komórka skóry, mięśnia, wątroby) ma **4
 ## Komórka jajowa i plemnik – dwa różne projekty do dwóch różnych zadań
 
 Choć komórka jajowa i plemnik niosą dokładnie tyle samo chromosomów (po 23), wyglądają jak dwa różne światy. Dlaczego? Ponieważ ich budowa jest idealnie dopasowana do roli w zapłodnieniu!
+
+Zanim przeczytasz opis, porównaj obie komórki w tej samej skali.
+
+```scene
+model: biologia/gamety
+title: Komórka jajowa i plemnik w prawdziwej skali
+caption: 'Obie komórki narysowano w tej samej skali (podziałka: 0,05 mm). Lupa pokazuje plemnik 5 razy większy niż obok komórki jajowej. Kolory są umowne.'
+height: 460
+start: steps
+params: { widok: skala, glowki: 0, objetosc: false }
+steps:
+  - title: Jedna skala dla obu komórek
+    text: 'Tak wyglądają obok siebie **komórka jajowa** i **plemnik** – w tej samej skali. Komórka jajowa to największa komórka ciała człowieka, plemnik – jedna z najmniejszych.'
+    state: { glowki: 0, objetosc: false }
+  - title: 0,12 mm, z osłonkami ok. 0,15 mm
+    text: 'Sama komórka jajowa ma ok. $0{,}12\ \text{mm}$ średnicy, a razem z **osłonkami** – ok. $0{,}15\ \text{mm}$. Stąd zakres 0,12–0,15 mm.'
+    state: { glowki: 0, objetosc: false }
+  - title: Ile główek w średnicy?
+    text: 'Główka plemnika ma ok. $0{,}005\ \text{mm}$. Ułóżmy główki jedna przy drugiej: $24 \cdot 0{,}005\ \text{mm} = 0{,}12\ \text{mm}$ – **24 główki** wypełniają całą średnicę.'
+    state: { glowki: 24, objetosc: false }
+  - title: A objętość?
+    text: 'Kula 24 razy szersza mieści $24 \cdot 24 \cdot 24 = 13\,824$ razy więcej. Dlatego w komórce jajowej zmieściłoby się **kilkanaście tysięcy** główek plemnika.'
+    state: { glowki: 24, objetosc: true }
+  - title: Główka – jądro i enzymy
+    text: 'W lupie: **główka** mieści jądro z 23 chromosomami (fioletowe), a na czubku – pęcherzyk z **enzymami** (zielony), które pomagają rozpuścić osłonki komórki jajowej.'
+    state: { glowki: 0, objetosc: false }
+    focus: glowka
+  - title: Wstawka i witka – napęd
+    text: '**Wstawka** jest pełna **mitochondriów** (pomarańczowe paski) – uwalnia się w nich energia do ruchu. Długa **witka** wykonuje faliste ruchy i pcha plemnik do przodu.'
+    state: { glowki: 0, objetosc: false }
+    focus: wstawka
+  - title: Twoja kolej
+    text: 'Przesuń suwak „Główki w rzędzie”. Ile milimetrów zajmuje 10 główek? Ile główek mieści się w połowie średnicy?'
+    state: { glowki: 0, objetosc: false }
+parts:
+  - id: komorka-jajowa
+    name: Komórka jajowa
+    text: 'Największa komórka ciała człowieka: ok. 0,12 mm średnicy. Kulista i nieruchoma. Żółte kropki to **materiały zapasowe**, które odżywią zarodek przez pierwsze dni.'
+  - id: oslonki
+    name: Osłonki
+    text: 'Warstwy chroniące komórkę jajową z zewnątrz. Z nimi średnica wynosi ok. 0,15 mm. Po wniknięciu jednego plemnika osłonka się uszczelnia.'
+  - id: jadro-jajowe
+    name: Jądro komórki jajowej
+    text: 'Zawiera **23 chromosomy** – połowę zestawu.'
+  - id: plemnik
+    name: Plemnik (w tej samej skali)
+    text: 'Cały, razem z witką, ma ok. 0,05–0,06 mm – mniej niż połowę średnicy komórki jajowej. Sama główka ma ok. 0,005 mm.'
+  - id: glowka
+    name: Główka
+    text: 'Zawiera ściśle upakowane jądro z 23 chromosomami, a na czubku pęcherzyk z enzymami, które pomagają rozpuścić osłonki komórki jajowej.'
+  - id: wstawka
+    name: Wstawka
+    text: '„Silnikownia” pełna mitochondriów – w procesie oddychania komórkowego uwalnia się w nich energia potrzebna do ruchu.'
+  - id: witka
+    name: Witka
+    text: 'Długa, giętka wypustka. Jej faliste ruchy napędzają plemnik do przodu.'
+  - id: skala
+    name: Podziałka
+    text: 'Odcinek odpowiada 0,05 mm. Obie komórki narysowano w tej samej skali – tylko lupa powiększa.'
+  - id: szereg
+    name: Główki wzdłuż średnicy
+    text: 'Każda główka ma ok. 0,005 mm, więc 24 główki ułożone jedna przy drugiej dają 0,12 mm – całą średnicę komórki jajowej.'
+controls:
+  - { id: glowki, label: Główki w rzędzie, type: slider, min: 0, max: 24, step: 1, value: 0 }
+  - { id: objetosc, label: Porównaj objętość, type: toggle, value: false }
+```
 
 - **Komórka jajowa** to prawdziwy „statek-baza” z prowiantem na start nowego życia. Jest **największą komórką ciała człowieka** (ma średnicę około 0,12–0,15 mm – niemal tyle co kropka postawiona ostrym ołówkiem). Ma kształt kuli i **nie potrafi się samodzielnie poruszać** (w jajowodzie przesuwają ją rzęski i skurcze mięśni gładkich). W jej obfitej cytoplazmie zgromadzone są liczne **materiały zapasowe**, które odżywią dzielący się zarodek przez pierwsze dni po zapłodnieniu. Z zewnątrz chronią ją warstwy osłonek.
 - **Plemnik** to lekki, wyścigowy „kurier” stworzony wyłącznie do szybkiego dotarcia do celu. Jest jedną z **najmniejszych komórek człowieka** (jego główka ma zaledwie ok. 0,005 mm, czyli objętościowo mieści się w komórce jajowej kilkanaście tysięcy razy!), niemal bez zapasów pokarmowych, za to niezwykle **ruchliwy**. Składa się z trzech wyspecjalizowanych części:
