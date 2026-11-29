@@ -59,6 +59,65 @@ Wyobraź sobie zwykłą plastikową strzykawkę bez igły. Kiedy pociągasz tło
 
 W Twojej klatce piersiowej funkcję tłoka pełnią mięśnie oddechowe: kopulasty mięsień pod płucami zwany **przeponą** oraz **mięśnie międzyżebrowe** rozpięte między żebrami.
 
+```scene
+model: biologia/mechanika-oddechu
+title: Wdech i wydech – przepona, żebra i ciśnienie w płucach
+caption: 'Klatka piersiowa od przodu (schemat). Naciśnij **▶ Oddychaj** albo przesuwaj suwak i patrz na łańcuch po prawej: mięśnie → objętość → ciśnienie → powietrze. Model pokazuje spokojny oddech: 15 oddechów na minutę (4 s na oddech) i ok. 0,5 l powietrza w jednym wdechu.'
+height: 460
+start: steps
+params: { widok: klatka }
+controls:
+  - { id: czas, label: Chwila oddechu, type: slider, min: 0, max: 4, step: 0.1, value: 0, unit: s }
+steps:
+  - title: Płuca bez mięśni
+    text: 'Płuca to dwie sprężyste „gąbki” bez własnych mięśni. Otacza je klatka z **żeber**, a od dołu zamyka ją kopuła **przepony**. Właśnie skończył się wydech – powietrze stoi.'
+    focus: pluca
+    state: { czas: 0 }
+  - title: Przepona jak tłok strzykawki
+    text: '**Przepona** kurczy się, spłaszcza i obniża – jak tłok strzykawki pociągnięty w dół. W klatce przybywa miejsca od dołu.'
+    focus: przepona
+    state: { czas: 0.8 }
+  - title: Żebra w górę i na boki
+    text: 'W tym samym czasie kurczą się **mięśnie międzyżebrowe**. Unoszą żebra do góry i rozsuwają je na boki – klatka rośnie także wszerz.'
+    focus: miesnie-miedzyzebrowe
+    state: { czas: 0.8 }
+  - title: 'Barometr: ciśnienie spada'
+    text: 'Płuca rosną razem z klatką, więc ciśnienie w nich spada – o ok. **1 hPa** poniżej ciśnienia na zewnątrz (a to ok. 1013 hPa). Tyle wystarczy: powietrze **samo wpływa** przez tchawicę.'
+    focus: barometr
+    state: { czas: 0.8 }
+  - title: Koniec wdechu
+    text: 'Wpłynęło ok. 0,5 l powietrza. Ciśnienie w płucach znów jest **równe** temu na zewnątrz, więc powietrze przestaje płynąć.'
+    state: { czas: 1.6 }
+  - title: Spokojny wydech
+    text: 'Mięśnie się **rozluźniają**: przepona wraca w górę do kształtu kopuły, żebra opadają, a sprężyste płuca się zmniejszają. Ciśnienie w płucach jest teraz **wyższe** niż na zewnątrz – powietrze wypływa. Bez wysiłku!'
+    state: { czas: 2.6 }
+  - title: Twoja kolej
+    text: 'Naciśnij **▶ Oddychaj** i oddychaj razem z modelem: wdech nosem, gdy przepona idzie w dół, wydech, gdy wraca. Jeden oddech trwa 4 s – to 15 oddechów na minutę.'
+    state: { czas: 0 }
+parts:
+  - id: tchawica
+    name: Tchawica
+    text: 'Rura wzmocniona chrząstkami w kształcie litery C. Błękitne kropki to powietrze – przy wdechu przesuwa się w dół, przy wydechu w górę.'
+  - id: pluca
+    name: Płuca
+    text: 'Sprężyste, bez własnych mięśni – zmieniają objętość tylko dlatego, że zmienia się klatka piersiowa. Lewe płuco (po prawej stronie rysunku) ma wcięcie na serce.'
+  - id: pecherzyki
+    name: Pęcherzyki płucne
+    text: 'Grona maleńkich woreczków na końcach oskrzelików – ok. 300 milionów. Przy wdechu napełniają się świeżym powietrzem.'
+  - id: zebra
+    name: Żebra i mostek
+    text: 'Kostne rusztowanie klatki piersiowej. Przy wdechu żebra unoszą się do góry i na boki, przy wydechu opadają.'
+  - id: miesnie-miedzyzebrowe
+    name: Mięśnie międzyżebrowe
+    text: 'Rozpięte między żebrami. Kurczą się przy wdechu i unoszą żebra, przy spokojnym wydechu się rozluźniają.'
+  - id: przepona
+    name: Przepona
+    text: 'Kopulasty mięsień pod płucami – najważniejszy mięsień oddechowy. Skurcz to spłaszczenie i obniżenie (wdech), rozluźnienie – powrót do kopuły (wydech).'
+  - id: barometr
+    name: Barometr – ciśnienie w płucach
+    text: 'Pokazuje, o ile ciśnienie w płucach jest niższe albo wyższe niż na zewnątrz. Powietrze zawsze płynie tam, gdzie ciśnienie jest niższe.'
+```
+
 | Cecha | Wdech (proces czynny) | Spokojny wydech (proces bierny) |
 |---|---|---|
 | Przepona | **kurczy się** i obniża (spłaszcza) | **rozluźnia się** i unosi w górę w kształt kopuły |
@@ -76,6 +135,64 @@ text: 'Podczas **wdechu** kurczą się **przepona** i **mięśnie międzyżebrow
 ## Wymiana gazowa w pęcherzykach płucnych
 
 Powietrze dotarło do milionów pęcherzyków płucnych. Co dzieje się na tej cienkiej granicy między powietrzem a krwią?
+
+```scene
+model: biologia/mechanika-oddechu
+title: Wymiana gazowa w pęcherzyku płucnym
+caption: 'Zbliżenie na jeden pęcherzyk i oplatające go naczynie włosowate (schemat, bez zachowania skali). Czerwone kropki to tlen, fioletowe – dwutlenek węgla, błękitne – powietrze w oskrzeliku. Krew ubogą w tlen rysujemy umownie na niebiesko.'
+height: 460
+start: steps
+params: { widok: pecherzyk }
+controls:
+  - { id: czas, label: Chwila oddechu, type: slider, min: 0, max: 4, step: 0.1, value: 0, unit: s }
+steps:
+  - title: Jeden pęcherzyk
+    text: 'Pęcherzyk to maleńki woreczek na końcu **oskrzelika**. Po wdechu jest w nim dużo tlenu.'
+    focus: pecherzyk
+    state: { czas: 0.8 }
+  - title: Naczynie włosowate
+    text: 'Pęcherzyk oplata **naczynie włosowate**. Krwinki czerwone płyną nim jedna za drugą. Krew przypływa tu z ciała – uboga w tlen, bogata w dwutlenek węgla.'
+    focus: naczynie-wlosowate
+    state: { czas: 0.8 }
+  - title: Tlen przechodzi do krwi
+    text: 'W pęcherzyku tlenu jest **dużo**, we krwi – **mało**. Dlatego tlen sam przenika przez ścianę do krwi i wiąże się z hemoglobiną w krwinkach – krwinki jaśnieją. To **dyfuzja**.'
+    focus: dyfuzja-o2
+    state: { czas: 1.4 }
+  - title: CO₂ przechodzi do pęcherzyka
+    text: 'Z dwutlenkiem węgla jest odwrotnie: we krwi jest go dużo, w pęcherzyku mało. Przenika więc z krwi do pęcherzyka i wylatuje z wydechem.'
+    focus: dyfuzja-co2
+    state: { czas: 2.2 }
+  - title: Bardzo cienka ściana
+    text: 'Ściana pęcherzyka i ściana naczynia to po **jednej warstwie** spłaszczonych komórek – droga dla gazów jest bardzo krótka. Wszystkie pęcherzyki razem mają powierzchnię 70–100 m².'
+    focus: sciana
+    state: { czas: 2.2 }
+  - title: Co się zmienia w powietrzu?
+    text: 'Porównaj kolumny: w wydychanym powietrzu jest mniej tlenu (16% zamiast 21%) i ok. **100 razy** więcej dwutlenku węgla (4% zamiast 0,04%). Azotu jest tyle samo, a pary wodnej – dużo więcej.'
+    focus: sklad
+    state: { czas: 2.8 }
+parts:
+  - id: pecherzyk
+    name: Pęcherzyk płucny
+    text: 'Woreczek z powietrzem na końcu oskrzelika. Przy wdechu lekko się powiększa i dostaje świeże powietrze.'
+  - id: oskrzelik
+    name: Oskrzelik
+    text: 'Najcieńsza gałązka drzewa oskrzeli – doprowadza powietrze do grona pęcherzyków.'
+  - id: naczynie-wlosowate
+    name: Naczynie włosowate
+    text: 'Krew wpływa uboga w tlen (po lewej), a wypływa bogata w tlen (po prawej) i płynie do serca.'
+  - id: sciana
+    name: Ściana pęcherzyka i naczynia
+    text: 'Po jednej warstwie spłaszczonych komórek – gazy pokonują ją w ułamku sekundy.'
+  - id: dyfuzja-o2
+    name: Dyfuzja tlenu
+    text: 'Z pęcherzyka (dużo tlenu) do krwi (mało tlenu). Tlen wiąże się z hemoglobiną w krwinkach czerwonych.'
+  - id: dyfuzja-co2
+    name: Dyfuzja dwutlenku węgla
+    text: 'Z krwi (dużo CO₂) do pęcherzyka (mało CO₂). Potem CO₂ opuszcza płuca z wydechem.'
+  - id: sklad
+    name: Skład powietrza
+    text: 'Wdychane: ok. 21% tlenu i 0,04% CO₂. Wydychane: ok. 16% tlenu i 4% CO₂. Azot (78%) nie bierze udziału w oddychaniu.'
+```
 
 W przyrodzie cząsteczki gazów zawsze samorzutnie przemieszczają się z miejsca, gdzie jest ich **więcej**, tam, gdzie jest ich **mniej** (to zjawisko nazywamy **dyfuzją**).
 - W pęcherzyku płucnym po wdechu jest **dużo tlenu** ($\text{O}_2$), a we krwi przypływającej tu z pracującego ciała – mało. Dlatego **tlen przenika** przez supercienką ścianę pęcherzyka i naczynia włosowatego **do krwi**, gdzie wiąże się z hemoglobiną w krwinkach czerwonych.

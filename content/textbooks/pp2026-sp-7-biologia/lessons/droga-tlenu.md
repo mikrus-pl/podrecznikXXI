@@ -17,6 +17,68 @@ W trzech poprzednich lekcjach osobno oglądaliśmy, jak kanapka zamienia się w 
 
 Wyobraź sobie, że biegniesz na lekcji WF-u albo wchodzisz szybko po schodach na czwarte piętro. Po chwili serce wali jak młot, oddech robi się szybki i głęboki, a czoło staje się gorące i wilgotne od potu. Ale przecież nie biegną same płuca ani nie kurczy się żołądek – ciężko pracują **mięśnie w Twoich nogach**! Dlaczego więc płuca i serce natychmiast przyspieszają? Bo każda pracująca komórka mięśniowa błyskawicznie woła o dwie dostawy naraz: **glukozę** i **tlen**.
 
+```scene
+model: biologia/transport-we-krwi
+title: Sieć dostaw – płuca, jelito, serce i mięśnie
+caption: 'Schemat, nie mapa ciała. Serce widać od przodu, więc jego prawa połowa (PP, PK) jest po lewej stronie rysunku. Krew ubogą w tlen rysujemy umownie na niebiesko. Czerwone krążki to krwinki z tlenem, żółte romby – glukoza w osoczu, fioletowe kropki – dwutlenek węgla (we krwi płynie głównie w osoczu, stąd zapis HCO₃⁻). Zielona droga to limfa. Tętno, oddechy i przepływ to typowe wartości dla młodej, zdrowej osoby.'
+height: 480
+start: steps
+params: { wysilek: 0, ladunek: wszystko, odtwarzaj: false }
+controls:
+  - { id: wysilek, label: Wysiłek fizyczny, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - id: ladunek
+    label: Ładunek
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: wszystkie }
+      - { value: tlen, label: tlen }
+      - { value: glukoza, label: glukoza }
+      - { value: co2, label: CO₂ }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Trzy układy na jednym rysunku
+    text: 'U góry **płuca** (układ oddechowy), na dole **jelito cienkie** (układ pokarmowy), a pośrodku **serce i naczynia** (układ krwionośny), które wszystko rozwożą. **Mięśnie** czekają na dostawy.'
+    state: { wysilek: 0, ladunek: wszystko, odtwarzaj: true }
+  - title: Tlen z płuc
+    text: 'W płucach krwinki czerwone ładują **tlen** i jaśnieją. Lewa połowa serca wysyła je aortą do mięśni.'
+    focus: pluca
+    state: { wysilek: 0, ladunek: tlen, odtwarzaj: true }
+  - title: Glukoza z jelita
+    text: 'W jelicie cienkim do krwi wchłania się **glukoza** (żółte romby). Płynie rozpuszczona w osoczu.'
+    focus: jelito
+    state: { wysilek: 0, ladunek: glukoza, odtwarzaj: true }
+  - title: Mięśnie odbierają obie dostawy
+    text: 'W naczyniach włosowatych mięśni krwinki oddają tlen (ciemnieją), a z osocza do komórek przechodzi glukoza. Co komórki z nimi robią – zobaczysz w dalszej części lekcji.'
+    focus: miesnie
+    state: { wysilek: 0, ladunek: wszystko, odtwarzaj: true }
+  - title: Odpad wraca do płuc
+    text: 'Komórki oddają do krwi **dwutlenek węgla** (fioletowe kropki). Krew niesie go żyłami do prawej połowy serca, a stamtąd do płuc – i CO₂ opuszcza ciało z wydechem.'
+    state: { wysilek: 0, ladunek: co2, odtwarzaj: true }
+  - title: Bieg po schodach
+    text: 'Suwak wysiłku stoi na 100% – jak przy szybkim biegu po schodach. Mięśnie potrzebują więcej tlenu i glukozy, więc **serce bije szybciej** (do ok. 180 razy na minutę), a **oddech przyspiesza** (do ok. 45 oddechów na minutę). Krew wracająca z mięśni jest dużo ciemniejsza. Przesuń suwak do 0 i porównaj.'
+    state: { wysilek: 100, ladunek: tlen, odtwarzaj: true }
+parts:
+  - id: pluca
+    name: Płuca
+    text: 'Tu krew zabiera tlen i oddaje dwutlenek węgla – przez ściany pęcherzyków płucnych.'
+  - id: jelito
+    name: Jelito cienkie
+    text: 'Tu glukoza z trawienia wchłania się do krwi (a tłuszcze – do limfy).'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Odbiorcy dostaw: biorą tlen i glukozę, oddają dwutlenek węgla. Przy wysiłku – dużo więcej.'
+  - id: prawa-polowa
+    name: Prawa połowa serca
+    text: 'Pompuje krew ubogą w tlen z ciała do płuc.'
+  - id: lewa-polowa
+    name: Lewa połowa serca
+    text: 'Pompuje krew bogatą w tlen z płuc do całego ciała.'
+  - id: odczyty
+    name: Tętno, oddechy, przepływ
+    text: 'Rosną razem z wysiłkiem: szybszy oddech dostarcza więcej tlenu, szybsze serce szybciej go rozwozi.'
+```
+
 ## Logistyka to nie wszystko – co robi każdy z trzech układów?
 
 Możesz pomyśleć o swoim organizmie jak o wielkiej sieci dostaw zaopatrującej dziesiątki bilionów maleńkich elektrowni (komórek). Każdy z trzech poznanych układów ma tu inne, lecz niezbędne zadanie:
@@ -34,6 +96,73 @@ text: 'Na co dzień mówimy „oddycham”, mając na myśli wdech i wydech. W b
 ## Oddychanie komórkowe – co dzieje się w mitochondriach?
 
 Kiedy glukoza i tlen opuszczą naczynia włosowate i przenikną przez **błonę komórkową** do wnętrza komórki, trafiają do specjalnych organelli znanych Ci już z pierwszego rozdziału – do **mitochondriów**.
+
+```scene
+model: biologia/oddychanie-komorkowe
+title: Oddychanie komórkowe w mitochondrium
+caption: 'Schemat komórki mięśniowej przy naczyniu włosowatym (bez zachowania skali). Śledzimy jedną cząsteczkę glukozy: żółty romb to glukoza, czerwone kropki – tlen, fioletowe – dwutlenek węgla, błękitne – woda, zielone błyskawice – porcje energii. Na jedną cząsteczkę glukozy przypada po 6 cząsteczek tlenu, dwutlenku węgla i wody; liczba porcji energii jest umowna.'
+height: 470
+start: steps
+params: { czas: 0, wysilek: spoczynek }
+controls:
+  - { id: czas, label: Chwila, type: slider, min: 0, max: 6, step: 0.1, value: 0, unit: s }
+  - id: wysilek
+    label: Wysiłek
+    type: choice
+    value: spoczynek
+    options:
+      - { value: spoczynek, label: spoczynek }
+      - { value: bieg, label: bieg }
+steps:
+  - title: Dostawa pod same drzwi
+    text: 'Naczynie włosowate przywozi pod komórkę mięśniową dwie dostawy: **glukozę** rozpuszczoną w osoczu i **tlen** w krwinkach czerwonych.'
+    focus: naczynie-wlosowate
+    state: { czas: 0, wysilek: spoczynek }
+  - title: Przez błonę do środka
+    text: 'Glukoza i tlen przechodzą przez **błonę komórkową** i wędrują do **mitochondrium**. Krwinki, które oddały tlen, ciemnieją.'
+    focus: blona
+    state: { czas: 1.2, wysilek: spoczynek }
+  - title: Rozkład krok po kroku
+    text: 'W mitochondrium enzymy rozkładają glukozę **po kawałku**, z udziałem tlenu. Glukozy i tlenu ubywa, przybywa dwutlenku węgla i wody.'
+    focus: mitochondrium
+    state: { czas: 3, wysilek: spoczynek }
+  - title: Energia małymi porcjami
+    text: 'Przy każdym kroku uwalnia się mała porcja **energii** (zielona błyskawica). Część napędza skurcz włókienek – to **ruch**, część zamienia się w **ciepło**. W ognisku cała energia uwolniłaby się naraz, w płomieniu.'
+    focus: energia
+    state: { czas: 3.6, wysilek: spoczynek }
+  - title: Co zostaje?
+    text: '**Dwutlenek węgla** wraca przez błonę do krwi i popłynie do płuc. **Woda** zostaje w komórce. Pod komórką widać cały proces w jednym zdaniu.'
+    focus: rownanie
+    state: { czas: 5.2, wysilek: spoczynek }
+  - title: Teraz bieg!
+    text: 'Przełącz na **bieg** i naciśnij **▶ Rozłóż glukozę**. Rundy idą szybciej, krew oddaje więcej tlenu, włókienka kurczą się mocniej i powstaje więcej ciepła – dlatego podczas biegu robi się gorąco.'
+    state: { czas: 0, wysilek: bieg }
+parts:
+  - id: naczynie-wlosowate
+    name: Naczynie włosowate
+    text: 'Krew płynie od lewej do prawej. Przywozi glukozę (w osoczu) i tlen (w krwinkach), odbiera dwutlenek węgla.'
+  - id: blona
+    name: Błona komórkowa
+    text: 'Przez nią glukoza i tlen wchodzą do komórki, a dwutlenek węgla wychodzi do krwi.'
+  - id: mitochondrium
+    name: Mitochondrium
+    text: 'Tu zachodzi oddychanie komórkowe. Wewnętrzna błona tworzy fałdy, na których pracują enzymy. Komórki mięśni mają bardzo dużo mitochondriów.'
+  - id: energia
+    name: Energia
+    text: 'Główny cel oddychania komórkowego. Uwalnia się porcjami, które komórka od razu wykorzystuje.'
+  - id: ruch
+    name: Włókienka kurczliwe – ruch
+    text: 'Dzięki energii kurczą się i komórka mięśniowa się skraca.'
+  - id: cieplo
+    name: Ciepło
+    text: 'Część energii zamienia się w ciepło – dzięki temu ciało utrzymuje temperaturę ok. 36,6 °C.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Steruje pracą komórki. Energii nie uwalnia – to zadanie mitochondriów.'
+  - id: rownanie
+    name: Zapis słowny
+    text: 'glukoza + tlen → dwutlenek węgla + woda + energia. Świeci ta część zapisu, która właśnie się dzieje.'
+```
 
 To właśnie w **mitochondriach** zachodzi **oddychanie komórkowe**. Jego przebieg można zapisać prostym schematem:
 

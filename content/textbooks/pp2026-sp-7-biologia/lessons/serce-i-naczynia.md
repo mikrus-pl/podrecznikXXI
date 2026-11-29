@@ -21,6 +21,94 @@ Ten jeden mięśniowy narząd bije w spoczynku około **70–80 razy na minutę*
 
 Serce leży w klatce piersiowej, za mostkiem, lekko przesunięte w lewo. Jego ściany tworzy wytrzymała **tkanka mięśniowa serca**, której komórki są wypełnione mitochondriami (potrzebują mnóstwa energii do nieprzerwanej pracy!).
 
+```scene
+model: biologia/serce-pompa
+title: Serce – podwójna pompa z zastawkami
+caption: 'Przekrój serca widzianego od przodu – jak u osoby, która stoi naprzeciwko Ciebie. Dlatego **prawa połowa serca** (PP – prawy przedsionek, PK – prawa komora) jest **po lewej stronie rysunku**, a lewa połowa (LP, LK) – po prawej. Krew ubogą w tlen rysujemy umownie na niebiesko; przełącz kolory na prawdziwe. Ruch jest zwolniony 5 razy. Model zakłada, że jedno uderzenie wyrzuca z komory ok. 70 ml krwi.'
+height: 480
+start: steps
+params: { tetno: 75, faza: 80, kolory: podrecznikowe, obieg: oba }
+controls:
+  - { id: tetno, label: Tętno, type: slider, min: 50, max: 180, step: 5, value: 75, unit: /min }
+  - { id: faza, label: Chwila cyklu, type: slider, min: 0, max: 100, step: 1, value: 80, unit: '%' }
+  - id: kolory
+    label: Kolory krwi
+    type: choice
+    value: podrecznikowe
+    options:
+      - { value: podrecznikowe, label: podręcznikowe }
+      - { value: prawdziwe, label: prawdziwe }
+steps:
+  - title: Cztery jamy
+    text: 'Patrzysz na serce od przodu, jak na osobę stojącą naprzeciwko. Dlatego **prawa połowa** serca jest po lewej stronie rysunku. U góry są dwa **przedsionki** (PP, LP), na dole dwie **komory** (PK, LK).'
+    state: { tetno: 75, faza: 80, kolory: podrecznikowe, obieg: oba }
+  - title: Przegroda
+    text: 'Gruba **przegroda** dzieli serce na dwie pompy. Prawą połową płynie krew uboga w tlen (z ciała), lewą – bogata w tlen (z płuc). Te dwie krwie nigdy się nie mieszają.'
+    focus: przegroda
+    state: { tetno: 75, faza: 80, kolory: podrecznikowe, obieg: oba }
+  - title: Skurcz przedsionków
+    text: 'Każde uderzenie zaczyna **skurcz przedsionków**: dopychają krew do komór przez otwarte zastawki przedsionkowo-komorowe. Zastawki na wyjściu do tętnic są zamknięte.'
+    state: { tetno: 75, faza: 6, kolory: podrecznikowe, obieg: oba }
+  - title: Skurcz komór – „łub”
+    text: 'Komory się kurczą. Ciśnienie krwi **zatrzaskuje zastawki** prowadzące z powrotem do przedsionków – to pierwszy dźwięk, **„łub”** – i otwiera zastawki tętnicze. Krew wypływa do tętnicy płucnej i do aorty.'
+    state: { tetno: 75, faza: 22, kolory: podrecznikowe, obieg: oba }
+  - title: Rozkurcz – „dub”
+    text: 'Komory się rozkurczają. Zastawki tętnicze się zamykają – drugi dźwięk, **„dub”** – więc krew nie cofa się z tętnic. Zastawki przedsionkowo-komorowe się otwierają i krew spływa z przedsionków do komór.'
+    state: { tetno: 75, faza: 60, kolory: podrecznikowe, obieg: oba }
+  - title: Prawa komora – obieg mały
+    text: 'Prawa komora wysyła krew **do płuc** tętnicą płucną. Z płuc krew wraca **żyłami płucnymi** do lewego przedsionka. Tak zaczyna się i kończy **obieg mały**.'
+    state: { tetno: 75, faza: 30, kolory: podrecznikowe, obieg: maly }
+  - title: Lewa komora – obieg duży
+    text: 'Lewa komora – ma najgrubszą ścianę – tłoczy krew do **aorty**, czyli do całego ciała. Z ciała krew wraca **żyłami głównymi** do prawego przedsionka. To **obieg duży**.'
+    state: { tetno: 75, faza: 30, kolory: podrecznikowe, obieg: duzy }
+  - title: Prawdziwe kolory i tętno
+    text: 'Krew nie bywa niebieska: uboga w tlen jest **ciemnoczerwona**, bogata – **jasnoczerwona**. Naciśnij **▶ Uruchom serce** i przesuń suwak tętna. Przy 75 uderzeniach na minutę serce pompuje ok. 5 l krwi na minutę i bije ponad 100 tysięcy razy na dobę.'
+    state: { tetno: 75, faza: 30, kolory: prawdziwe, obieg: oba }
+parts:
+  - id: prawy-przedsionek
+    name: Prawy przedsionek (PP)
+    text: 'Cienkościenna jama odbiorcza. Wpływa do niej żyłami głównymi krew uboga w tlen z całego ciała.'
+  - id: prawa-komora
+    name: Prawa komora (PK)
+    text: 'Wypycha krew ubogą w tlen do tętnicy płucnej – w stronę płuc. Ma cieńszą ścianę niż lewa, bo płuca są blisko.'
+  - id: lewy-przedsionek
+    name: Lewy przedsionek (LP)
+    text: 'Przyjmuje krew bogatą w tlen, która wraca z płuc żyłami płucnymi.'
+  - id: lewa-komora
+    name: Lewa komora (LK)
+    text: 'Ma najgrubszą ścianę mięśniową – tłoczy krew do aorty pod dużym ciśnieniem, aż do czubka głowy i palców stóp.'
+  - id: przegroda
+    name: Przegroda
+    text: 'Gruba ściana z mięśnia, która oddziela prawą połowę serca od lewej – krew uboga w tlen nie miesza się z bogatą.'
+  - id: miesien-sercowy
+    name: Mięsień sercowy
+    text: 'Ściany serca z tkanki mięśniowej serca. Jaśnieje tam, gdzie właśnie się kurczy: najpierw przedsionki, potem komory.'
+  - id: zastawki-przedsionkowo-komorowe
+    name: Zastawki przedsionkowo-komorowe
+    text: 'Płatki między przedsionkami a komorami. Otwierają się tylko w stronę komór; przy skurczu komór zatrzaskują się – „łub”.'
+  - id: zastawki-tetnicze
+    name: Zastawki tętnicze
+    text: 'Na wyjściu z komór do tętnicy płucnej i aorty. Otwierają się tylko w stronę tętnic; gdy komory się rozkurczają, zamykają się – „dub”.'
+  - id: zyly-glowne
+    name: Żyły główne
+    text: 'Przyprowadzają do prawego przedsionka krew ubogą w tlen z całego ciała (koniec obiegu dużego).'
+  - id: tetnica-plucna
+    name: Tętnica płucna
+    text: 'Wyprowadza z prawej komory krew ubogą w tlen do płuc. To tętnica, bo prowadzi krew Z serca.'
+  - id: zyly-plucne
+    name: Żyły płucne
+    text: 'Przyprowadzają z płuc do lewego przedsionka krew bogatą w tlen. To żyły, bo prowadzą krew DO serca.'
+  - id: aorta
+    name: Aorta
+    text: 'Największa tętnica ciała – zaczyna obieg duży. Od niej odchodzą tętnice do wszystkich narządów.'
+  - id: fazy
+    name: Fazy pracy serca
+    text: 'Skurcz przedsionków, skurcz komór, rozkurcz. Przy szybkim tętnie najbardziej skraca się rozkurcz.'
+  - id: odczyty
+    name: Ile pracuje serce?
+    text: 'Krew na minutę = tętno × ok. 70 ml. Uderzenia na dobę = tętno × 1440 minut.'
+```
+
 W środku serce działa jak **dwie pompy złączone bokiem**. Dzieli je na dwie zupełnie oddzielne połowy – prawą i lewą – gruba mięśniowa **przegroda**. Dzięki przegrodzie krew bogata w tlen (po lewej stronie) **nigdy nie miesza się** z krwią ubogą w tlen (po prawej stronie).
 
 Każda połowa ma dwie jamy:
@@ -63,6 +151,72 @@ text: '**Nie!** Krew człowieka nigdy nie jest niebieska. Krew bogata w tlen ma 
 ## Dwa obiegi krwi: „po tlen” i „dostawa do całego ciała”
 
 Ponieważ serce jest podwójną pompą, krew w człowieku krąży w **dwóch zamkniętych pętlach** – **obiegu małym (płucnym)** i **obiegu dużym (ustrojowym)**. Prześledźmy drogę jednej krwinki czerwonej przez oba obiegi!
+
+```scene
+model: biologia/transport-we-krwi
+title: Dwa obiegi krwi – schemat
+caption: 'Schemat, nie mapa ciała. Serce widać od przodu, więc jego prawa połowa (PP, PK) jest po lewej stronie rysunku. Krew ubogą w tlen rysujemy umownie na niebiesko. Czerwone krążki to krwinki czerwone – jaśnieją, gdy niosą tlen. Fioletowe kropki to dwutlenek węgla (we krwi płynie głównie w osoczu – stąd zapis HCO₃⁻). Zielona droga to limfa.'
+height: 480
+start: steps
+params: { wysilek: 0, ladunek: tlen, odtwarzaj: false }
+controls:
+  - id: ladunek
+    label: Ładunek
+    type: choice
+    value: tlen
+    options:
+      - { value: tlen, label: tlen }
+      - { value: co2, label: CO₂ }
+      - { value: wszystko, label: wszystkie }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Start w prawej komorze
+    text: 'Krwinka wyrusza z **prawej komory** (PK) tętnicą płucną w stronę płuc. Niesie mało tlenu, więc jest ciemna.'
+    focus: prawa-polowa
+    state: { ladunek: tlen, odtwarzaj: false }
+  - title: Płuca – tankowanie tlenu
+    text: 'W naczyniach włosowatych płuc krwinka zabiera tlen i jaśnieje, a krew oddaje dwutlenek węgla. Patrz, jak zmienia się kolor krwinek.'
+    focus: pluca
+    state: { ladunek: tlen, odtwarzaj: true }
+  - title: Koniec obiegu małego
+    text: '**Żyłami płucnymi** krew bogata w tlen wraca do **lewego przedsionka** (LP), a stamtąd spływa do lewej komory.'
+    focus: obieg-plucny
+    state: { ladunek: tlen, odtwarzaj: true }
+  - title: Lewa komora i aorta
+    text: 'Lewa komora (LK) – ta o najgrubszej ścianie – tłoczy krew do **aorty**. Tak zaczyna się **obieg duży**.'
+    focus: lewa-polowa
+    state: { ladunek: tlen, odtwarzaj: true }
+  - title: Dostawa do komórek
+    text: 'W naczyniach włosowatych mięśni krwinki oddają tlen komórkom i ciemnieją. Krew zabiera stąd dwutlenek węgla – fioletowe kropki.'
+    focus: miesnie
+    state: { ladunek: co2, odtwarzaj: true }
+  - title: Powrót żyłami głównymi
+    text: 'Krew uboga w tlen wraca **żyłami głównymi** do **prawego przedsionka** (PP), a stamtąd do prawej komory. Pętla się zamyka.'
+    focus: obieg-ustrojowy
+    state: { ladunek: tlen, odtwarzaj: true }
+parts:
+  - id: prawa-polowa
+    name: Prawa połowa serca
+    text: 'Prawy przedsionek przyjmuje krew ubogą w tlen z żył głównych, prawa komora tłoczy ją do płuc.'
+  - id: lewa-polowa
+    name: Lewa połowa serca
+    text: 'Lewy przedsionek przyjmuje krew bogatą w tlen z płuc, lewa komora – o najgrubszej ścianie – tłoczy ją do całego ciała.'
+  - id: obieg-plucny
+    name: Obieg mały (płucny)
+    text: 'Prawa komora → tętnica płucna → płuca → żyły płucne → lewy przedsionek. Tętnica płucna niesie krew ubogą w tlen!'
+  - id: obieg-ustrojowy
+    name: Obieg duży (ustrojowy)
+    text: 'Lewa komora → aorta → tętnice → naczynia włosowate narządów → żyły główne → prawy przedsionek.'
+  - id: pluca
+    name: Płuca
+    text: 'W naczyniach włosowatych oplatających pęcherzyki płucne krew zabiera tlen i oddaje dwutlenek węgla.'
+  - id: miesnie
+    name: Naczynia włosowate mięśni
+    text: 'Tu krew oddaje tlen i glukozę komórkom, a zabiera dwutlenek węgla.'
+  - id: jelito
+    name: Naczynia włosowate jelita
+    text: 'Tu do krwi wchłania się glukoza z trawienia pokarmu.'
+```
 
 ```steps
 title: Podróż krwinki przez dwa obiegi krwi
