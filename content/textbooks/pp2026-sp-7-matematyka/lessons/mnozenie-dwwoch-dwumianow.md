@@ -25,6 +25,43 @@ Pole całego ogródka wynosi iloczyn jego boków: **$(a + b)(c + d)$**. Ale dwie
 Gdy zsumujemy wszystkie cztery grządki, dostajemy dokładny wzór na mnożenie dwóch dwumianów:
 $$(a + b)(c + d) = ac + ad + bc + bd$$
 
+```scene
+model: matematyka/prostokat-mnozenia
+title: 13 · 12 w czterech kawałkach
+caption: 'Każda kratka to $1$. Suwak „Etap” tnie oba boki i liczy kolejne kawałki, a obok rośnie słupek – te same kolory to te same liczby.'
+height: 460
+params: { tryb: pokoje, dzialanie: '13*12' }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, step: 1, value: 0 }
+  - { id: pulapka, label: Pokaż częsty błąd, type: toggle }
+steps:
+  - title: Cały prostokąt
+    text: 'Prostokąt $13 \times 12$ kratek. Ile ich jest?'
+    state: { etap: 0, pulapka: false }
+  - title: Dwie ścieżki
+    text: 'Tniemy oba boki: $13 = 10 + 3$ oraz $12 = 10 + 2$ – jak ścieżki w ogródku. Powstają **cztery** prostokąty.'
+    state: { etap: 1, pulapka: false }
+  - title: Cztery pola
+    text: 'Pola kawałków: $100 + 30 + 20 + 6 = 156$. Słupek liczy to samo paskami: $26 + 130 = 156$.'
+    state: { etap: 4, pulapka: false }
+  - title: Gdzie zniknęły kratki?
+    text: '„Pierwsze razy pierwsze, drugie razy drugie” daje tylko $100 + 6 = 106$. Dwa kawałki – $30$ i $20$ – zostały pominięte!'
+    state: { etap: 4, pulapka: true }
+parts:
+  - id: pokoj
+    name: Kawałki
+    text: 'Każda część pierwszego boku razy każda część drugiego – przy dwóch dwumianach są **cztery** kawałki.'
+  - id: ciecie
+    name: Linie cięcia
+    text: 'Dzielą boki: $13 = 10 + 3$, $12 = 10 + 2$.'
+  - id: slupek
+    name: Słupek
+    text: 'To samo mnożenie pisemnie: dolny pasek to $13 \cdot 2$, górny to $13 \cdot 10$.'
+  - id: iloczyn
+    name: Rachunek
+    text: 'Co liczymy w tym etapie.'
+```
+
 Sprawdźmy ten wzór na zwykłych liczbach: $13 \cdot 12 = (10 + 3)(10 + 2)$.
 - Cztery prostokąty dają: $10 \cdot 10 + 10 \cdot 2 + 3 \cdot 10 + 3 \cdot 2 = 100 + 20 + 30 + 6 = 156$.
 - Zauważ, co by się stało, gdyby ktoś pomnożył tylko „pierwsze przez pierwsze i drugie przez drugie”: $10 \cdot 10 + 3 \cdot 2 = 106$! Brakowałoby dwóch ogromnych kawałków ($20$ i $30$). Dlatego przy mnożeniu dwóch dwumianów **zawsze powstają cztery iloczyny** – każdy wyraz z pierwszego nawiasu musi się spotkać z każdym wyrazem z drugiego nawiasu!
@@ -41,6 +78,59 @@ text: |-
 ## Pełna uwaga na znaki ujemne!
 
 Gdy w nawiasach pojawiają się minusy, zasada się nie zmienia – traktujemy znak minus jako nierozerwalną część stojącego za nim wyrazu! Prześledź spokojnie cztery kluczowe przypadki.
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Dwa dwumiany – cztery pola z kafelków
+caption: 'Boki prostokąta to dwumiany. Pasek razy pasek daje $x^2$, pasek razy kwadracik – pasek $x$, kwadracik razy kwadracik – $1$. Niebieski kafelek jest dodatni, różowy – ujemny; kolor pola to znak iloczynu. Kliknij pole, żeby zobaczyć jego rachunek.'
+height: 460
+params: { przyklad: dwumiany-plusy, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: dwumiany-plusy, label: '(x + 3)(x + 5)' }
+      - { value: dwumiany-jeden-minus, label: '(2x − 3)(x + 4)' }
+      - { value: dwumiany-dwa-minusy, label: '(x − 5)(x − 2)' }
+      - { value: dwumiany-przeciwne, label: '(x − 4)(x + 4)' }
+      - { value: kwadrat-dwumianu, label: '(x + 3)²' }
+steps:
+  - title: Boki prostokąta
+    text: 'Lewy bok $x + 3$: pasek i trzy kwadraciki. Górny bok $x + 5$: pasek i pięć kwadracików.'
+    state: { przyklad: dwumiany-plusy, etap: 0 }
+  - title: Każdy z każdym
+    text: 'Każdy kawałek lewego boku razy każdy kawałek górnego – **cztery** pola: $x^2$, $5x$, $3x$ i $15$.'
+    state: { przyklad: dwumiany-plusy, etap: 1 }
+  - title: Redukcja
+    text: 'Pola $5x$ i $3x$ to te same paski, tylko obrócone – łączymy je: $x^2 + 8x + 15$.'
+    state: { przyklad: dwumiany-plusy, etap: 3 }
+  - title: Jeden minus
+    text: '$(2x - 3)(x + 4)$: ujemny kawałek boku daje ujemne pola. Cztery iloczyny: $2x^2 + 8x - 3x - 12$.'
+    state: { przyklad: dwumiany-jeden-minus, etap: 2 }
+  - title: Dwa minusy
+    text: 'W $(x - 5)(x - 2)$ pole $(-5) \cdot (-2)$ jest **dodatnie**: $+10$. Minus razy minus daje plus.'
+    state: { przyklad: dwumiany-dwa-minusy, etap: 2 }
+  - title: Paski się znoszą
+    text: 'W $(x - 4)(x + 4)$ pola $+4x$ i $-4x$ znoszą się do zera. Zostaje $x^2 - 16$.'
+    state: { przyklad: dwumiany-przeciwne, etap: 3 }
+  - title: Kwadrat dwumianu
+    text: '$(x + 3)^2$ to kwadrat o boku $x + 3$. Są w nim **dwa** pola $3x$, więc $(x + 3)^2 = x^2 + 6x + 9$, a nie $x^2 + 9$.'
+    state: { przyklad: kwadrat-dwumianu, etap: 3 }
+parts:
+  - id: boki
+    name: Boki – dwumiany
+    text: 'Kawałki boków leżą na krawędziach prostokąta. Różowy kawałek to wyraz ujemny.'
+  - id: pola
+    name: Cztery pola
+    text: 'Każde pole to iloczyn jednego kawałka z lewej i jednego z góry. Kliknij pole – zobaczysz rachunek.'
+  - id: zapis
+    name: Zapis
+    text: 'Iloczyn, cztery iloczyny i wynik po redukcji.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 ```steps
 title: Cztery wzorcowe przykłady mnożenia dwumianów
@@ -78,6 +168,47 @@ text: 'Łatwo to sprawdzić kontrprzykładem dla $x = 2$: lewa strona $(2 + 3)^2
 Spójrz na wyrażenie:
 $$10 - (x - 2)(x + 3)$$
 Gdzie tu czyha błąd? Gdy ktoś od razu opuszcza nawiasy i zapomina, że minus z przodu dotyczy **całego wyniku mnożenia**!
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Nawias ochronny
+caption: 'Najpierw iloczyn dwumianów (prostokąt), potem minus przed całym wynikiem – odwraca kolor każdego kafelka. Niebieski kafelek jest dodatni, różowy – ujemny.'
+height: 460
+params: { przyklad: ochronny-iloczyn, etap: 0 }
+controls:
+  - id: przyklad
+    label: Etap rachunku
+    type: choice
+    options:
+      - { value: ochronny-iloczyn, label: '(x − 2)(x + 3)' }
+      - { value: ochronny, label: '10 − (x² + x − 6)' }
+steps:
+  - title: Najpierw sam iloczyn
+    text: 'Liczymy $(x - 2)(x + 3)$. Minus sprzed iloczynu na razie czeka.'
+    state: { przyklad: ochronny-iloczyn, etap: 0 }
+  - title: Wynik w nawiasie
+    text: 'Cztery pola i redukcja: $x^2 + 3x - 2x - 6 = x^2 + x - 6$. Ten wynik trzymamy w nawiasie ochronnym.'
+    state: { przyklad: ochronny-iloczyn, etap: 3 }
+  - title: Minus przed całym nawiasem
+    text: 'Teraz $10 - (x^2 + x - 6)$: minus dotyczy **całego** wyniku mnożenia.'
+    state: { przyklad: ochronny, etap: 0 }
+  - title: Odwracamy kolory
+    text: 'Każdy kafelek w nawiasie zmienia kolor: $10 - x^2 - x + 6$.'
+    state: { przyklad: ochronny, etap: 1 }
+  - title: Wynik
+    text: 'Kwadraciki $10 + 6 = 16$. Razem: $-x^2 - x + 16$.'
+    state: { przyklad: ochronny, etap: 4 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Bieżący etap rachunku.'
+  - id: pola
+    name: Prostokąt
+    text: 'Iloczyn dwumianów jako pole z kafelków.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 Niezawodny ratunek to **nawias ochronny**: najpierw wymnażamy oba dwumiany, trzymając wynik w jednym dużym nawiasie, a dopiero w kolejnym kroku zmieniamy znaki!
 $$10 - (x - 2)(x + 3) = 10 - (x^2 + 3x - 2x - 6) = 10 - (x^2 + x - 6) = 10 - x^2 - x + 6 = -x^2 - x + 16$$

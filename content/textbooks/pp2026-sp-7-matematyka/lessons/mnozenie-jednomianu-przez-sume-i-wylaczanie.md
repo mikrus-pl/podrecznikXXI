@@ -17,6 +17,49 @@ Wyobraź sobie, że kupujesz $3$ identyczne pakiety szkolne. W każdym pakiecie 
 - najpierw cena jednego pakietu, potem razy trzy: $3(2x + 5)$,
 - albo osobno wszystkie notatniki ($3 \cdot 2x = 6x$) i osobno wszystkie piórniki ($3 \cdot 5 = 15$): razem $6x + 15$.
 
+```scene
+model: matematyka/wylaczanie-przed-nawias
+title: Dwa prostokąty o wspólnym boku
+caption: 'Każdy iloczyn to prostokąt z kratek. Wspólny bok (po lewej) jest czynnikiem przed nawiasem, a drugie boki (u góry) – składnikami w nawiasie. Zmień suwaki: sklejenie działa zawsze.'
+height: 440
+params: { przyklad: liczby }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, step: 1, value: 0 }
+  - { id: a, label: 'Wspólny bok a', type: slider, min: 1, max: 6, step: 1, value: 3 }
+  - { id: b, label: 'Bok b', type: slider, min: 1, max: 6, step: 1, value: 2 }
+  - { id: c, label: 'Bok c', type: slider, min: 1, max: 6, step: 1, value: 5 }
+  - { id: litery, label: Podpisy literami, type: toggle, value: false }
+steps:
+  - title: Dwa rachunki
+    text: 'Prostokąt $3 \times 2$ i prostokąt $3 \times 5$. Razem $3 \cdot 2 + 3 \cdot 5 = 6 + 15 = 21$ kratek.'
+    focus: skladniki
+    state: { przyklad: liczby, etap: 0, a: 3, b: 2, c: 5, litery: false }
+  - title: Wspólny bok
+    text: 'Oba prostokąty mają bok tej samej długości: $3$. To czynnik wspólny obu iloczynów.'
+    focus: wspolny-czynnik
+    state: { przyklad: liczby, etap: 2, a: 3, b: 2, c: 5, litery: false }
+  - title: Sklejamy
+    text: 'Dosuwamy prostokąty: jeden prostokąt o bokach $3$ i $2 + 5$. Stąd $3 \cdot (2 + 5) = 3 \cdot 7 = 21$ – tyle samo kratek.'
+    state: { przyklad: liczby, etap: 4, a: 3, b: 2, c: 5, litery: false }
+  - title: To samo literami
+    text: 'Dla dowolnych długości: $a(b + c) = ab + ac$. Od lewej to mnożenie, od prawej – wyłączanie przed nawias.'
+    focus: zapis
+    state: { przyklad: liczby, etap: 4, a: 3, b: 2, c: 5, litery: true }
+parts:
+  - id: skladniki
+    name: Dwa prostokąty
+    text: 'Pole każdego prostokąta to iloczyn jego boków.'
+  - id: wspolny-czynnik
+    name: Wspólny bok
+    text: 'Bok wspólny dla obu prostokątów – po sklejeniu staje przed nawiasem.'
+  - id: nawias
+    name: Drugie boki
+    text: 'Po sklejeniu leżą obok siebie – ich suma to zawartość nawiasu.'
+  - id: zapis
+    name: Zapis
+    text: 'Suma iloczynów, a po sklejeniu – iloczyn z nawiasem.'
+```
+
 Oczywiście oba sposoby dają dokładnie tę samą kwotę! Geometrycznie to pole prostokąta o wysokości $a$ podzielonego pionową kreską na dwa prostokąty o szerokościach $b$ i $c$:
 $$a(b + c) = ab + ac$$
 
@@ -27,6 +70,55 @@ Ta znana zasada – **prawo rozdzielności mnożenia względem dodawania i odejm
 ## Kierunek 1: Mnożenie jednomianu przez sumę algebraiczną
 
 Aby pomnożyć jednomian przez sumę w nawiasie, mnożymy ten jednomian **przez każdy wyraz wewnątrz nawiasu z osobna** (wyobraź sobie strzałki biegnące od czynnika przed nawiasem do każdego wyrazu w środku), a na końcu porządkujemy otrzymane jednomiany.
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Jednomian razy suma – prostokąt z kafelków
+caption: 'Boki prostokąta to czynniki: kawałki boków leżą na krawędziach. Pasek razy pasek daje kwadrat $x^2$, pasek razy kwadracik – pasek $x$. Niebieski kafelek jest dodatni, różowy – ujemny; kolor pola to znak iloczynu. Kliknij pole, żeby zobaczyć jego rachunek.'
+height: 460
+params: { przyklad: jednomian-razy-suma, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: pakiety, label: '3(2x + 5)' }
+      - { value: jednomian-razy-suma, label: '3x(2x − 5)' }
+      - { value: w-przod, label: '2x(3x − 5)' }
+      - { value: minus-jeden, label: '−(2x − 3)' }
+steps:
+  - title: Trzy pakiety
+    text: 'Lewy bok to $3$ (trzy kwadraciki), górny to jeden pakiet $2x + 5$: dwa paski i pięć kwadracików.'
+    state: { przyklad: pakiety, etap: 0 }
+  - title: Każdy kawałek z każdym
+    text: '$3 \cdot 2x = 6x$ i $3 \cdot 5 = 15$. Razem $3(2x + 5) = 6x + 15$ – oba sposoby liczenia dają to samo pole.'
+    state: { przyklad: pakiety, etap: 2 }
+  - title: 'Jednomian 3x przed nawiasem'
+    text: 'Teraz $3x(2x - 5)$: lewy bok to trzy paski $x$, u góry dwa paski i pięć **ujemnych** kwadracików.'
+    state: { przyklad: jednomian-razy-suma, etap: 0 }
+  - title: Pola
+    text: 'Pasek razy pasek to kwadrat $x^2$, pasek razy kwadracik to pasek $x$. Dodatni razy ujemny daje pole ujemne.'
+    state: { przyklad: jednomian-razy-suma, etap: 1 }
+  - title: Suma pól
+    text: '$3x \cdot 2x = 6x^2$ oraz $3x \cdot (-5) = -15x$. Zatem $3x(2x - 5) = 6x^2 - 15x$.'
+    state: { przyklad: jednomian-razy-suma, etap: 2 }
+  - title: Minus przed nawiasem
+    text: 'Zapis $-(2x - 3)$ to mnożenie przez $-1$: lewy bok to jeden ujemny kwadracik, więc **każde** pole zmienia znak – $-2x + 3$.'
+    state: { przyklad: minus-jeden, etap: 2 }
+parts:
+  - id: boki
+    name: Boki – czynniki
+    text: 'Na lewej krawędzi jednomian, na górnej – wyrazy sumy z nawiasu.'
+  - id: pola
+    name: Pola
+    text: 'Każdy kawałek lewego boku razy każdy kawałek górnego. Kliknij pole – zobaczysz jego iloczyn.'
+  - id: zapis
+    name: Zapis
+    text: 'Iloczyn, rachunek „każdy z każdym” i suma pól.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 Zobacz trzy kluczowe przykłady:
 1. **Zwykłe mnożenie z minusem w środku:**
@@ -49,6 +141,54 @@ text: 'Zapis $-(2x - 3)$ to po prostu skrócony zapis mnożenia przez $-1$: $(-1
 Teraz puszczamy ten sam film od końca! Dostajemy sumę algebraiczną, na przykład:
 $$6x^2 - 10x$$
 i chcemy zapisać ją jako **iloczyn** wspólnego jednomianu oraz nawiasu.
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Film od końca – wyłączanie przed nawias
+caption: 'Z kafelków sumy układamy prostokąt i odczytujemy jego boki: lewy to wspólny czynnik, górny – zawartość nawiasu. Niebieski kafelek jest dodatni, różowy – ujemny. Długość paska jest umowna.'
+height: 460
+params: { przyklad: wylacz-2x, etap: 4 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: wylacz-2x, label: '6x² − 10x' }
+      - { value: wylacz-jedynka, label: '9y² − 3y' }
+      - { value: w-przod, label: '2x(3x − 5) – w przód' }
+steps:
+  - title: Suma z kafelków
+    text: 'Suma $6x^2 - 10x$: sześć kwadratów i dziesięć ujemnych pasków.'
+    state: { przyklad: wylacz-2x, etap: 0 }
+  - title: Układamy prostokąt
+    text: 'Kafelki składamy w prostokąt. Jego boki to czynniki iloczynu, którego szukamy.'
+    state: { przyklad: wylacz-2x, etap: 1 }
+  - title: Wspólny bok
+    text: 'Lewy bok jest wspólny dla obu kawałków: $\text{NWD}(6, 10) = 2$ i jedno $x$, czyli $2x$.'
+    state: { przyklad: wylacz-2x, etap: 2 }
+  - title: Drugi bok
+    text: 'Górny bok to nawias: $6x^2 : 2x = 3x$ i $-10x : 2x = -5$. Zatem $6x^2 - 10x = 2x(3x - 5)$.'
+    state: { przyklad: wylacz-2x, etap: 3 }
+  - title: Sprawdzenie
+    text: 'Wymnażamy z powrotem: $2x \cdot 3x = 6x^2$ i $2x \cdot (-5) = -10x$ – wraca suma z początku.'
+    state: { przyklad: wylacz-2x, etap: 4 }
+  - title: Gdzie jest jedynka?
+    text: 'W $9y^2 - 3y$ wspólny bok to $3y$. Ostatnia kolumna ma szerokość $1$ – w nawiasie zostaje $-1$: $3y(3y - 1)$.'
+    state: { przyklad: wylacz-jedynka, etap: 3 }
+parts:
+  - id: pola
+    name: Kafelki sumy
+    text: 'Każdy wyraz sumy to grupa kafelków. Ułożone razem tworzą jeden prostokąt.'
+  - id: boki
+    name: Boki prostokąta
+    text: 'Lewy bok – wspólny jednomian przed nawiasem. Górny – wyrazy w nawiasie.'
+  - id: zapis
+    name: Zapis
+    text: 'Suma, a od etapu „wspólny bok” – iloczyn, który z niej powstaje.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 ```steps
 title: Jak wyłączyć największy wspólny czynnik przed nawias?

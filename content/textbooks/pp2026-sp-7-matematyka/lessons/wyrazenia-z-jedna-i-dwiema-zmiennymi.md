@@ -59,6 +59,54 @@ text: 'Słowo *algebra* wywodzi się z tytułu dzieła perskiego matematyka Al-C
 
 Gdy w miejsce liter wstawimy konkretne liczby i wykonamy działania, otrzymujemy **wartość liczbową wyrażenia algebraicznego**.
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Liczba w miejsce litery – kafelki
+caption: 'Pasek to $x$, duży kwadrat to $x^2$, kwadracik to $1$. Niebieski kafelek jest dodatni, różowy z przerywaną ramką – ujemny. Po wstawieniu liczby każdy pasek zamienia się w tyle jedynek, ile wynosi $x$. Długość paska jest umowna. Przyciski pod rysunkiem prowadzą dalej.'
+height: 460
+params: { przyklad: wartosc-liniowe, etap: 0, x: 3 }
+controls:
+  - id: przyklad
+    label: Wyrażenie
+    type: choice
+    options:
+      - { value: wartosc-liniowe, label: '2x + 5' }
+      - { value: wartosc-kwadrat, label: 'x² − 3x + 5' }
+  - { id: x, label: 'Liczba x', type: slider, min: -3, max: 3, step: 1, value: 3 }
+steps:
+  - title: Najpierw prosto
+    text: 'Wyrażenie $2x + 5$ to dwa paski $x$ i pięć kwadracików. Wstawimy $x = 3$.'
+    state: { przyklad: wartosc-liniowe, x: 3, etap: 0 }
+  - title: Pasek = trzy jedynki
+    text: 'Każdy pasek zamienia się w $3$ jedynki: $2 \cdot 3 + 5 = 6 + 5 = 11$.'
+    state: { przyklad: wartosc-liniowe, x: 3, etap: 3 }
+  - title: A teraz x = −3
+    text: 'Liczba ujemna! Każdy pasek to teraz $3$ **ujemne** jedynki. W zapisie $-3$ stoi w nawiasie: $2 \cdot (-3) + 5$.'
+    state: { przyklad: wartosc-liniowe, x: -3, etap: 1 }
+  - title: Pary dają zero
+    text: 'Jedynka dodatnia i ujemna znoszą się. Pięć par znika, zostaje jedna ujemna: $-6 + 5 = -1$.'
+    state: { przyklad: wartosc-liniowe, x: -3, etap: 2 }
+  - title: Kwadrat liczby ujemnej
+    text: 'Teraz $x^2 - 3x + 5$ dla $x = -2$. Różowe paski to $-3x$.'
+    state: { przyklad: wartosc-kwadrat, x: -2, etap: 0 }
+  - title: Minus razy minus
+    text: 'Kwadrat $x^2$ to $(-2)^2 = 4$ – kwadrat $2 \times 2$ **dodatnich** jedynek. Ujemny pasek z ujemną liczbą daje jedynki dodatnie: $-3 \cdot (-2) = 6$.'
+    state: { przyklad: wartosc-kwadrat, x: -2, etap: 1 }
+  - title: Wynik
+    text: 'Wszystkie jedynki są dodatnie: $4 + 6 + 5 = 15$. Przesuń suwak i sprawdź inne $x$.'
+    state: { przyklad: wartosc-kwadrat, x: -2, etap: 3 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie, potem to samo z liczbą w nawiasie i wynik.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Przed wstawieniem: paski $x$, kwadraty $x^2$ i kwadraciki $1$. Po wstawieniu: same jedynki – dodatnie i ujemne.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Kolejny etap rachunku albo krok wstecz.'
+```
+
 Dla liczb dodatnich jest to zupełnie proste. Obliczmy wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$:
 $$18 \cdot 4 + 26 \cdot 2 = 72 + 52 = 124$$
 

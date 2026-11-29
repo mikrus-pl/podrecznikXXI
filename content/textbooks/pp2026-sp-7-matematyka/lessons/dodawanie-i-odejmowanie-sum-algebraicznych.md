@@ -31,6 +31,47 @@ Zgadza się co do złotówki! Gdybyśmy po opuszczeniu nawiasu nie zmienili minu
 
 ## Dwie proste zasady opuszczania nawiasów
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Plus i minus przed nawiasem
+caption: 'Pasek to $x$, kwadracik to $1$. Niebieski kafelek jest dodatni, różowy z przerywaną ramką – ujemny. Minus przed nawiasem odwraca kolor każdego kafelka w środku.'
+height: 440
+params: { przyklad: minus-nawias, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: plus-nawias, label: '+(3x − 5)' }
+      - { value: minus-nawias, label: '−(3x − 5)' }
+steps:
+  - title: Plus przed nawiasem
+    text: 'W nawiasie trzy dodatnie paski i pięć ujemnych kwadracików: $+(3x - 5)$.'
+    state: { przyklad: plus-nawias, etap: 0 }
+  - title: Nic się nie zmienia
+    text: 'Plus zostawia paczkę bez zmian: nawias znika, kolory zostają. $+(3x - 5) = 3x - 5$.'
+    state: { przyklad: plus-nawias, etap: 1 }
+  - title: Minus przed nawiasem
+    text: 'Ta sama paczka, ale z minusem: $-(3x - 5)$. Minus zabiera **całą** paczkę.'
+    state: { przyklad: minus-nawias, etap: 0 }
+  - title: Każdy kafelek zmienia kolor
+    text: 'Paski stają się ujemne, kwadraciki dodatnie – także pierwszy wyraz, przed którym nie było znaku: $-(3x - 5) = -3x + 5$.'
+    state: { przyklad: minus-nawias, etap: 1 }
+parts:
+  - id: nawias
+    name: Znak przed nawiasem
+    text: 'Plus niczego nie zmienia. Minus odwraca znak każdego wyrazu w nawiasie.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Kolor kafelka to znak wyrazu.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie z nawiasem, a po etapie „opuść nawiasy” – bez nawiasu.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Opuszczenie nawiasu albo krok wstecz.'
+```
+
 Ta intuicja daje nam dwie żelazne reguły dodawania i odejmowania sum algebraicznych:
 
 ```callout
@@ -49,6 +90,56 @@ $$-(3x - 5) = -3x + 5$$
 ## Dodawanie i odejmowanie sum – cztery przykłady krok po kroku
 
 Po opuszczeniu nawiasów zostaje nam już tylko znajoma z poprzedniej lekcji **redukcja wyrazów podobnych**!
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Nawiasy, rodziny, wynik
+caption: 'Kwadrat $x^2$, pasek $x$, kwadracik $1$; różowy kafelek jest ujemny. Etapy: opuszczamy nawiasy, zbieramy te same kafelki, pary przeciwne znikają.'
+height: 460
+params: { przyklad: dwa-nawiasy, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: dwa-nawiasy, label: '−(x² − 4x + 3) − (−2x² + x − 5)' }
+      - { value: trojkat, label: '(7x + 5) − (2x + 1) − (3x − 2)' }
+steps:
+  - title: Dwa nawiasy z minusami
+    text: 'Przed każdym nawiasem stoi minus: $-(x^2 - 4x + 3) - (-2x^2 + x - 5)$.'
+    state: { przyklad: dwa-nawiasy, etap: 0 }
+  - title: Odwracamy kolory
+    text: 'W obu nawiasach każdy kafelek zmienia kolor: $-x^2 + 4x - 3 + 2x^2 - x + 5$.'
+    state: { przyklad: dwa-nawiasy, etap: 1 }
+  - title: Rodziny
+    text: 'Zbieramy te same kafelki: $(-x^2 + 2x^2) + (4x - x) + (-3 + 5)$.'
+    state: { przyklad: dwa-nawiasy, etap: 2 }
+  - title: Pary dają zero
+    text: 'Dodatni i ujemny kafelek tego samego kształtu znikają razem.'
+    state: { przyklad: dwa-nawiasy, etap: 3 }
+  - title: Wynik
+    text: 'Zostaje $x^2 + 3x + 2$.'
+    state: { przyklad: dwa-nawiasy, etap: 4 }
+  - title: Brakujący bok trójkąta
+    text: 'Od obwodu $7x + 5$ odejmujemy oba znane boki – każdy w nawiasie, bo odejmujemy **cały** bok.'
+    state: { przyklad: trojkat, etap: 0 }
+  - title: Trzeci bok
+    text: 'Dwa minusy odwracają kolory w dwóch nawiasach. Po redukcji trzeci bok ma długość $2x + 6$.'
+    state: { przyklad: trojkat, etap: 4 }
+parts:
+  - id: nawias
+    name: Minus przed nawiasem
+    text: 'Odwraca kolor (znak) każdego kafelka w swoim nawiasie.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Kliknij kafelek – podświetlą się wszystkie wyrazy podobne.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie w bieżącym etapie.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 ```steps
 title: Cztery typowe sytuacje z nawiasami

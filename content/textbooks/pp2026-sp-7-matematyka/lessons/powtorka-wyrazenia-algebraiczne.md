@@ -38,6 +38,59 @@ steps:
 done: Cały rozdział 4 uporządkowany!
 ```
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: 'Powtórka z kafelkami: przypomnij i sprawdź'
+caption: 'Kwadrat to $x^2$, pasek to $x$, kwadracik to $1$; niebieski kafelek jest dodatni, różowy – ujemny. W każdej parze kroków najpierw pytanie, potem odpowiedź. Przyciski pod rysunkiem pozwalają sprawdzić się wcześniej.'
+height: 460
+params: { przyklad: wartosc-kwadrat, etap: 0, x: -2 }
+controls:
+  - id: przyklad
+    label: Zadanie
+    type: choice
+    options:
+      - { value: wartosc-kwadrat, label: 'wartość x² − 3x + 5' }
+      - { value: dwa-nawiasy, label: 'dwa nawiasy z minusem' }
+      - { value: kwadrat-dwumianu, label: '(x + 3)²' }
+      - { value: obwod, label: 'L = 2a + 2b, wyznacz a' }
+  - { id: x, label: 'Liczba x', type: slider, min: -3, max: 3, step: 1, value: -2 }
+steps:
+  - title: 'Przypomnij: wartość wyrażenia'
+    text: 'Ile wynosi $x^2 - 3x + 5$ dla $x = -2$? Policz w zeszycie, pamiętając o nawiasie, potem przejdź dalej.'
+    state: { przyklad: wartosc-kwadrat, x: -2, etap: 0 }
+  - title: 'Sprawdź: 15'
+    text: '$(-2)^2 = 4$ dodatnie jedynki, $-3 \cdot (-2) = 6$ dodatnich, do tego $5$. Razem $15$.'
+    state: { przyklad: wartosc-kwadrat, x: -2, etap: 3 }
+  - title: 'Przypomnij: minus przed nawiasem'
+    text: 'Które kafelki zmienią kolor po opuszczeniu nawiasów? Jaki będzie wynik po redukcji?'
+    state: { przyklad: dwa-nawiasy, etap: 0 }
+  - title: 'Sprawdź: x² + 3x + 2'
+    text: 'Oba nawiasy mają przed sobą minus, więc kolor zmienia **każdy** kafelek. Po redukcji: $x^2 + 3x + 2$.'
+    state: { przyklad: dwa-nawiasy, etap: 4 }
+  - title: 'Przypomnij: kwadrat dwumianu'
+    text: 'Ile pól powstanie w kwadracie o boku $x + 3$? Co wyjdzie po redukcji?'
+    state: { przyklad: kwadrat-dwumianu, etap: 0 }
+  - title: 'Sprawdź: x² + 6x + 9'
+    text: 'Cztery pola: $x^2$, dwa razy $3x$ i $9$. Zatem $(x + 3)^2 = x^2 + 6x + 9$.'
+    state: { przyklad: kwadrat-dwumianu, etap: 3 }
+  - title: 'Przypomnij: przekształcanie wzoru'
+    text: 'Wyznacz $a$ ze wzoru $L = 2a + 2b$. Wykonuj ruchy przyciskami – zawsze po obu stronach.'
+    state: { przyklad: obwod, etap: 0 }
+  - title: 'Sprawdź: a = (L − 2b) : 2'
+    text: 'Najpierw $-2b$, potem $:2$ i zamiana stron: $a = \frac{L - 2b}{2}$.'
+    state: { przyklad: obwod, etap: 3 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Zadanie w bieżącym etapie.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Kliknij kafelek – podświetlą się wszystkie takie same.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz – można sprawdzić się samodzielnie.'
+```
+
 ## Fiszki – sprawdź definicje i pułapki
 
 ```flashcards

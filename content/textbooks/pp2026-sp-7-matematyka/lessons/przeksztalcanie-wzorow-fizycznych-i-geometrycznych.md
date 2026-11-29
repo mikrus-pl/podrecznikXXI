@@ -17,6 +17,58 @@ Na lekcjach fizyki, chemii i geometrii poznajesz dziesiątki wzorów: na drogę 
 
 Gdy w zadaniu z fizyki masz podaną gęstość $d$ i masę $m$, a trzeba obliczyć objętość $V$, nie musisz uczyć się na pamięć trzech oddzielnych wzorów na $d$, $m$ i $V$! Wystarczy znać **jeden** wzór i umieć wyznaczyć z niego dowolną literę.
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Wzór na wadze szalkowej
+caption: 'Lewa i prawa strona wzoru leżą na szalkach. Ruch wykonany po obu stronach zostawia wagę w równowadze, ruch tylko po jednej stronie ją przechyla. „Test liczbowy” wstawia przykładowe liczby i liczy obie strony.'
+height: 460
+params: { przyklad: droga, etap: 0, test: false }
+controls:
+  - id: przyklad
+    label: Wzór
+    type: choice
+    options:
+      - { value: droga, label: 's = v · t' }
+      - { value: sila, label: 'F = m · a' }
+      - { value: ohm, label: 'U = I · R' }
+  - { id: test, label: Test liczbowy, type: toggle, value: false }
+steps:
+  - title: Wzór w równowadze
+    text: 'Na lewej szalce $s$, na prawej $v \cdot t$ – obie strony są równe. Szukamy czasu $t$.'
+    state: { przyklad: droga, etap: 0, test: false, blad: false }
+  - title: Ruch tylko z jednej strony
+    text: 'Dzielenie samej lewej strony przez $v$ przechyla wagę: test liczbowy pokazuje $4 \neq 20$. Tak nie wolno.'
+    state: { przyklad: droga, etap: 0, test: true, blad: true }
+  - title: Ten sam ruch po obu stronach
+    text: 'Dzielimy **obie** strony przez $v$. Po prawej $v$ się skraca i zostaje samo $t$: $\frac{s}{v} = t$.'
+    state: { przyklad: droga, etap: 1, test: false, blad: false }
+  - title: Gotowy wzór
+    text: 'Zamieniamy strony: $t = \frac{s}{v}$. Test: $v = 5$, $t = 4$ daje $s = 20$, a $\frac{20}{5} = 4$ – zgadza się.'
+    state: { przyklad: droga, etap: 2, test: true, blad: false }
+  - title: Siła
+    text: 'Tak samo $F = m \cdot a$: dzielimy obie strony przez $m$, więc $a = \frac{F}{m}$.'
+    state: { przyklad: sila, etap: 2, test: false, blad: false }
+  - title: Prawo Ohma
+    text: 'Z $U = I \cdot R$ dzielimy przez $I$: $R = \frac{U}{I}$. Wybierz wzór i przejdź ruchy przyciskami.'
+    state: { przyklad: ohm, etap: 2, test: false, blad: false }
+parts:
+  - id: lewa
+    name: Lewa strona
+    text: 'Lewa strona wzoru. Szukana litera ma kolor akcentu.'
+  - id: prawa
+    name: Prawa strona
+    text: 'Prawa strona wzoru.'
+  - id: belka
+    name: Belka
+    text: 'Stoi poziomo, dopóki obie strony są równe.'
+  - id: zapis
+    name: Zapis
+    text: 'Bieżący wzór; nad nim ostatni ruch przed skróceniem.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch po obu stronach albo – na próbę – tylko po lewej.'
+```
+
 Jak to działa? Wyobraź sobie **wagę szalkową** w idealnej równowadze. Lewa i prawa strona równości ważą dokładnie tyle samo. Jeśli dodasz, odejmiesz, pomnożysz albo podzielisz **obie strony równości przez dokładnie to samo** (byle nie dzielić przez zero!), waga nadal pozostanie w idealnej równowadze!
 
 ```callout
@@ -41,6 +93,57 @@ Kiedy szukana litera jest pomnożona przez inną literę, po prostu **cofamy mno
 To najważniejsza umiejętność tej lekcji! Ze wzoru na gęstość:
 $$d = \frac{m}{V}$$
 chcemy wyznaczyć objętość **$V$**.
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Litera w mianowniku
+caption: 'Szukana litera ma kolor akcentu. Ruch po obu stronach zostawia wagę w równowadze; „Test liczbowy” wstawia przykładowe liczby.'
+height: 460
+params: { przyklad: gestosc, etap: 0, test: false }
+controls:
+  - id: przyklad
+    label: Wzór
+    type: choice
+    options:
+      - { value: gestosc, label: 'd = m / V' }
+      - { value: stezenie, label: 'stężenie procentowe' }
+  - { id: test, label: Test liczbowy, type: toggle, value: false }
+steps:
+  - title: V w mianowniku
+    text: 'Szukana objętość $V$ siedzi pod kreską ułamkową. Ma zostać sama i w liczniku.'
+    state: { przyklad: gestosc, etap: 0, pulapka: false, test: false }
+  - title: Kuszący ruch
+    text: 'Dzielimy przez $m$? Równość zostaje prawdziwa, ale wychodzi $\frac{d}{m} = \frac{1}{V}$ – $V$ dalej w mianowniku.'
+    state: { przyklad: gestosc, etap: 0, pulapka: true, test: false }
+  - title: Złoty ruch
+    text: 'Mnożymy obie strony przez mianownik $V$. Po prawej $V$ się skraca: $d \cdot V = m$.'
+    state: { przyklad: gestosc, etap: 1, pulapka: false, test: false }
+  - title: Samo V
+    text: 'Dzielimy przez $d$: $V = \frac{m}{d}$. Test: $m = 10$, $V = 2$ daje $d = 5$, a $\frac{10}{5} = 2$.'
+    state: { przyklad: gestosc, etap: 2, pulapka: false, test: true }
+  - title: Stężenie procentowe
+    text: 'Masa roztworu $m_r$ też jest w mianowniku – najpierw mnożymy obie strony przez $m_r$.'
+    state: { przyklad: stezenie, etap: 1, pulapka: false, test: false }
+  - title: Masa roztworu
+    text: 'Dzielimy przez $c_p$: $m_r = \frac{m_s \cdot 100\%}{c_p}$. Test: $20\ \text{g}$ substancji w $200\ \text{g}$ roztworu to $10\%$.'
+    state: { przyklad: stezenie, etap: 2, pulapka: false, test: true }
+parts:
+  - id: lewa
+    name: Lewa strona
+    text: 'Lewa strona wzoru.'
+  - id: prawa
+    name: Prawa strona
+    text: 'Prawa strona wzoru.'
+  - id: test
+    name: Test liczbowy
+    text: 'Te same liczby wstawione po obu stronach – wyniki muszą być równe.'
+  - id: zapis
+    name: Zapis
+    text: 'Bieżący wzór; nad nim ostatni ruch przed skróceniem.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch po obu stronach albo – na próbę – tylko po lewej.'
+```
 
 Wielu uczniów próbuje od razu podzielić przez $m$, ale uwaga: to zostawia $V$ w mianowniku ($\frac{d}{m} = \frac{1}{V}$), a nam potrzebne jest samo $V$, a nie jego odwrotność!
 
@@ -68,6 +171,58 @@ Dokładnie tak samo wyznaczamy masę roztworu $m_r$ z chemicznego wzoru na stę�
 ## Przypadek 3: Wzory geometryczne z ułamkami i nawiasami
 
 Gdy wokół szukanej litery jest więcej niż jedno działanie, „obieramy wzór jak cebulę” – od najbardziej zewnętrznych działań (mianownika i mnożenia poza nawiasem) do samego środka!
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Obieranie wzoru jak cebuli
+caption: 'Każdy ruch cofa jedno działanie – od najbardziej zewnętrznego. Szukana litera ma kolor akcentu; „Test liczbowy” wstawia przykładowe liczby i liczy obie strony.'
+height: 460
+params: { przyklad: trojkat-pole, etap: 0, test: false }
+controls:
+  - id: przyklad
+    label: Wzór
+    type: choice
+    options:
+      - { value: trojkat-pole, label: 'P = a · h / 2' }
+      - { value: trapez, label: 'P = (a + b) · h / 2' }
+      - { value: obwod, label: 'L = 2a + 2b' }
+  - { id: test, label: Test liczbowy, type: toggle, value: false }
+steps:
+  - title: Pole trójkąta
+    text: '$P = \frac{a \cdot h}{2}$, szukamy $h$. Najbardziej zewnętrzne działanie to dzielenie przez $2$.'
+    state: { przyklad: trojkat-pole, etap: 0, test: false }
+  - title: Pozbywamy się ułamka
+    text: 'Mnożymy obie strony przez $2$: $2P = a \cdot h$.'
+    state: { przyklad: trojkat-pole, etap: 1, test: false }
+  - title: Wysokość
+    text: 'Dzielimy przez $a$ i zamieniamy strony: $h = \frac{2P}{a}$.'
+    state: { przyklad: trojkat-pole, etap: 3, test: true }
+  - title: Trapez – cały nawias
+    text: 'Po pomnożeniu przez $2$ dzielimy przez $h$. Zostaje cały nawias: $\frac{2P}{h} = a + b$.'
+    state: { przyklad: trapez, etap: 2, test: false }
+  - title: Podstawa a
+    text: 'Odejmujemy $b$ od obu stron: $a = \frac{2P}{h} - b$. Test: $a = 5$, $b = 3$, $h = 4$ daje $P = 16$ – i wraca piątka.'
+    state: { przyklad: trapez, etap: 4, test: true }
+  - title: Obwód prostokąta
+    text: 'W $L = 2a + 2b$ najpierw $-2b$, potem $:2$. Dwójka dzieli **cały** licznik: $a = \frac{L - 2b}{2}$.'
+    state: { przyklad: obwod, etap: 3, test: true }
+parts:
+  - id: lewa
+    name: Lewa strona
+    text: 'Lewa strona wzoru.'
+  - id: prawa
+    name: Prawa strona
+    text: 'Prawa strona wzoru.'
+  - id: belka
+    name: Belka
+    text: 'Stoi poziomo, dopóki obie strony są równe.'
+  - id: zapis
+    name: Zapis
+    text: 'Bieżący wzór; nad nim ostatni ruch przed skróceniem.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch po obu stronach albo – na próbę – tylko po lewej.'
+```
 
 ### Pole trójkąta: P = (a · h) / 2 – wyznacz wysokość h
 

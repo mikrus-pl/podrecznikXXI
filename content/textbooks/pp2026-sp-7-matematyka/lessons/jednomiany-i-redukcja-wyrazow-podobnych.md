@@ -18,6 +18,47 @@ Wyobraź sobie, że robisz remanent w sadzie. Na placu leżą $2$ pojedyncze jab
 Jeśli pojedyncze jabłko oznaczymy przez $x$, a skrzynkę przez $x^2$, stan sadu możemy zapisać jako:
 $$2x + 3x^2 + 4x - 1x^2$$
 
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Jabłka luzem i skrzynki – kafelki
+caption: 'Pasek to $x$ (jabłko luzem), duży kwadrat to $x^2$ (skrzynka). Niebieski kafelek jest dodatni, różowy z przerywaną ramką – ujemny. Kliknij kafelek, żeby zobaczyć wszystkie takie same.'
+height: 460
+params: { przyklad: sad, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: sad, label: '2x + 3x² + 4x − x²' }
+      - { value: rodziny, label: '5x² − 2x + 3 − 4x² + 7x − 8' }
+steps:
+  - title: Kafelki zamiast jabłek
+    text: 'Każdy wyraz to kilka jednakowych kafelków: $2x$ – dwa paski, $3x^2$ – trzy kwadraty. Różowy kwadrat to $-x^2$, sprzedana skrzynka.'
+    state: { przyklad: sad, etap: 0 }
+  - title: Te same kafelki
+    text: 'Kliknij dowolny pasek: zaświecą się wszystkie paski. $2x$ i $4x$ mają tę samą część literową – to **wyrazy podobne**.'
+    state: { przyklad: sad, etap: 0 }
+  - title: Rodziny
+    text: 'Zbieramy te same kafelki razem: paski z paskami, kwadraty z kwadratami.'
+    state: { przyklad: sad, etap: 2 }
+  - title: Para daje zero
+    text: 'Kwadrat dodatni i ujemny razem dają zero – sprzedana skrzynka zabiera jedną z trzech.'
+    state: { przyklad: sad, etap: 3 }
+  - title: Wynik
+    text: 'Zostaje $2x^2 + 6x$. Kwadratu i paska nie da się złożyć w jeden kafelek, więc nie ma „$8$ czegoś”.'
+    state: { przyklad: sad, etap: 4 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Suma, potem rodziny w nawiasach, na końcu wynik redukcji.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Ten sam kształt = ta sama część literowa. Kolor mówi o znaku współczynnika.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap redukcji albo krok wstecz.'
+```
+
 Co da się ze sobą połączyć w jedną liczbę?
 - Pojedyncze jabłka z pojedynczymi jabłkami: $2x + 4x = 6x$.
 - Skrzynki ze skrzynkami: $3x^2 - x^2 = 2x^2$.
@@ -82,6 +123,47 @@ Sprawdź w tabeli, które pary są podobne, a które tylko udają podobne:
 | $2x$ oraz $3x^2$ | **NIE!** | Inne wykładniki przy $x$ ($x^1 \neq x^2$ – jabłka i skrzynki!). |
 | $4x^2 y$ oraz $4xy^2$ | **NIE!** | Kwadrat stoi przy innej literze ($x^2 y \neq xy^2$). |
 | $6a$ oraz $6ab$ | **NIE!** | W pierwszym wyrazie brakuje litery $b$. |
+
+```scene
+model: matematyka/kafelek-algebry-nawiasy
+title: Redukcja – rodziny kafelków
+caption: 'Trzy kształty: kwadrat $x^2$, pasek $x$, kwadracik $1$. Różowe kafelki są ujemne. W rodzinie dodatnie stoją u góry, ujemne pod nimi – para w jednej kolumnie znosi się do zera.'
+height: 460
+params: { przyklad: rodziny, etap: 0 }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options:
+      - { value: rodziny, label: '5x² − 2x + 3 − 4x² + 7x − 8' }
+      - { value: sad, label: '2x + 3x² + 4x − x²' }
+steps:
+  - title: Sześć wyrazów, trzy kształty
+    text: 'Znak przed wyrazem należy do wyrazu: $-2x$ to dwa różowe paski, $-8$ to osiem różowych kwadracików.'
+    state: { przyklad: rodziny, etap: 0 }
+  - title: Każda rodzina osobno
+    text: 'Kwadraty: $5x^2 - 4x^2$. Paski: $-2x + 7x$. Kwadraciki: $3 - 8$.'
+    state: { przyklad: rodziny, etap: 2 }
+  - title: Pary znikają
+    text: 'Dodatni i ujemny kafelek tego samego kształtu znoszą się. Tak samo $4a - 4a = 0$.'
+    state: { przyklad: rodziny, etap: 3 }
+  - title: Wynik redukcji
+    text: 'Zostaje jeden kwadrat, pięć pasków i pięć ujemnych kwadracików: $x^2 + 5x - 5$.'
+    state: { przyklad: rodziny, etap: 4 }
+  - title: Twoja kolej
+    text: 'Kliknij kafelek w dowolnym etapie – podświetlą się wszystkie wyrazy podobne do niego.'
+    state: { przyklad: rodziny, etap: 0 }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Suma, rodziny w nawiasach i wynik.'
+  - id: kafelki
+    name: Kafelki
+    text: 'Podpis pod rodziną to dodawanie samych współczynników – część literowa się nie zmienia.'
+  - id: ruchy
+    name: Przyciski
+    text: 'Następny etap albo krok wstecz.'
+```
 
 **Redukcja wyrazów podobnych** polega na tym, że dla każdej grupy wyrazów podobnych dodajemy lub odejmujemy **wyłącznie ich współczynniki liczbowe**, a część literową przepisujemy bez żadnych zmian!
 
