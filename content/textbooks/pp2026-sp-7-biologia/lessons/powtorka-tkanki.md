@@ -13,6 +13,74 @@ keywords: [powtórka, tkanki zwierzęce, nabłonek, tkanka mięśniowa, tkanka k
 
 ## Siedem tkanek człowieka – kompletna ściąga porównawcza
 
+Zanim zajrzysz do ściągi, sprawdź, czy rozpoznasz cztery tkanki pod mikroskopem bez podpisu.
+
+```scene
+model: biologia/mikroskop-tkanek
+title: Rozpoznaj tkankę bez podpisu
+caption: 'Każdy preparat ma dwa kroki: najpierw sam wybierasz nazwę tkanki pod obrazem (scena powie, czy masz rację), potem krok „Sprawdź” pokazuje odpowiedź z podpisami. Barwnik zmienia kolor, a kształt komórek zostaje. Wycinek w kółku jest ok. 3 razy węższy niż w szkolnym mikroskopie.'
+height: 480
+start: steps
+params: { tryb: rozpoznaj, preparat: tluszczowa, zagadka: "1", obiektyw: 10, barwnik: he }
+controls:
+  - id: odpowiedz
+    label: To jest
+    type: choice
+    value: ''
+    options:
+      - { value: nablonek, label: nabłonek }
+      - { value: miesien-szkieletowy, label: m. szkieletowy }
+      - { value: miesien-gladki, label: m. gładki }
+      - { value: miesien-sercowy, label: m. serca }
+      - { value: kosc, label: kość }
+      - { value: chrzastka, label: chrząstka }
+      - { value: tluszczowa, label: tłuszcz }
+      - { value: krew, label: krew }
+      - { value: nerwowa, label: nerwowa }
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }]
+steps:
+  - title: Preparat 1
+    text: 'Duże, jasne pola leżą ciasno obok siebie. Wybierz nazwę tkanki pod obrazem. **Przypomnij:** do czego organizmowi służy ta tkanka i gdzie ją znajdziesz? Sprawdzisz w następnym kroku.'
+    state: { preparat: tluszczowa, zagadka: "1", odpowiedz: '', obiektyw: 10, barwnik: he }
+  - title: Preparat 1 – sprawdź
+    text: 'To **tkanka tłuszczowa**: każdą komórkę wypełnia jedna kropla tłuszczu, a jądro jest zepchnięte na brzeg. Leży pod skórą oraz wokół nerek i serca – magazynuje energię, chroni przed utratą ciepła i amortyzuje narządy.'
+    state: { preparat: tluszczowa, zagadka: "1", odpowiedz: tluszczowa, obiektyw: 40, barwnik: he }
+  - title: Preparat 2
+    text: 'Zacznij od 10×, potem przełącz na 40×. Czy drobne krążki mają jądra? Wybierz nazwę. **Przypomnij:** w jakim układzie narządów krąży ta tkanka i co przenosi?'
+    state: { preparat: krew, zagadka: "2", odpowiedz: '', obiektyw: 10, barwnik: niebieski }
+  - title: Preparat 2 – sprawdź
+    text: 'To **krew** – tkanka o płynnej substancji międzykomórkowej (osoczu). Pływają w niej krwinki czerwone bez jądra, nieliczne krwinki białe z jądrem i płytki krwi. Krąży w sercu i naczyniach, czyli w **układzie krwionośnym**: przenosi tlen, dwutlenek węgla, pokarm, hormony i ciepło.'
+    state: { preparat: krew, zagadka: "2", odpowiedz: krew, obiektyw: 40, barwnik: niebieski }
+  - title: Preparat 3
+    text: 'Zacznij od 4× i przybliżaj. Jak ułożone są komórki i blaszki wokół jasnych kanałów? Wybierz nazwę. **Przypomnij:** jakie trzy zadania pełni ta tkanka w organizmie?'
+    state: { preparat: kosc, zagadka: "3", odpowiedz: '', obiektyw: 4, barwnik: he }
+  - title: Preparat 3 – sprawdź
+    text: 'To **tkanka kostna**: blaszki ułożone w kręgi (osteony) wokół kanałów z naczyniami, między nimi komórki kostne w jamkach. Buduje kości szkieletu, które podpierają ciało, chronią narządy (np. mózg w czaszce) i magazynują wapń.'
+    state: { preparat: kosc, zagadka: "3", odpowiedz: kosc, obiektyw: 10, barwnik: he }
+  - title: Preparat 4
+    text: 'Przybliż dużą komórkę w środku pola. Ile wypustek od niej odchodzi i czy wszystkie są tak samo długie? Wybierz nazwę. **Przypomnij:** które narządy z rozdziału są zbudowane głównie z tej tkanki?'
+    state: { preparat: nerwowa, zagadka: "4", odpowiedz: '', obiektyw: 10, barwnik: niebieski }
+  - title: Preparat 4 – sprawdź
+    text: 'To **tkanka nerwowa**: neuron z krótkimi dendrytami, które odbierają sygnały, i jednym długim aksonem, który przekazuje impuls dalej; wokół drobne komórki glejowe. Buduje mózg, rdzeń kręgowy i nerwy – narządy **układu nerwowego**. Kształt komórki pasuje do zadania, tak jak w każdej z czterech tkanek.'
+    state: { preparat: nerwowa, zagadka: "4", odpowiedz: nerwowa, obiektyw: 40, barwnik: niebieski }
+parts:
+  - id: powiekszenie
+    name: Powiększenie
+    text: 'Okular razy obiektyw. Przy okularze 10× i obiektywie 40× obraz jest powiększony **400×**.'
+  - id: podzialka
+    name: Podziałka
+    text: 'Odcinek o znanej długości. Porównaj z nim komórki: erytrocyt ma ok. 7,5 µm, komórka tłuszczowa – ok. 90 µm.'
+```
+
 Oto zestawienie siedmiu podstawowych tkanek organizmu człowieka. W budowie każdej z nich widać idealne dopasowanie kształtu i ułożenia komórek do wykonywanego zadania!
 
 | Tkanka | Cechy budowy (kształt, ułożenie, substancja międzykomórkowa) | Główne funkcje | Przykłady występowania |

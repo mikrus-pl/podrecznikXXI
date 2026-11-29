@@ -39,6 +39,70 @@ steps:
 done: 'Mapa w głowie? Pora na tablice, fiszki i ćwiczenia!'
 ```
 
+Trzeci krok mapy zobacz w ruchu – jeden bodziec łączy tu receptor, nerwy, rdzeń kręgowy i mózg.
+
+```scene
+model: biologia/luk-odruchowy
+title: 'Bodziec, odruch i „parzy!”'
+caption: 'Schemat, proporcje umowne – rdzeń kręgowy narysowano w przekroju i w powiększeniu. Bursztynowa kropka to impuls nerwowy. Naciśnij „Dotknij garnka” i patrz na stoper: ruch jest 25 razy wolniejszy niż naprawdę, a czasy są przybliżone – u różnych osób trochę się różnią.'
+height: 480
+start: steps
+params: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false, odtwarzaj: false }
+controls:
+  - { id: czas, label: Czas od dotknięcia, type: slider, min: 0, max: 300, step: 1, value: 0, unit: ms }
+  - { id: przerwijCzuciowy, label: Przerwij neuron czuciowy, type: toggle, value: false }
+  - { id: przerwijRuchowy, label: Przerwij neuron ruchowy, type: toggle, value: false }
+steps:
+  - title: Bodziec – gorący garnek
+    text: 'Dłoń dotyka gorącego garnka, stoper stoi na zerze. **Przypomnij:** przez jakie pięć elementów łuku odruchowego musi przejść impuls, zanim ręka się cofnie? Wymień je po kolei, potem przejdź dalej.'
+    state: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: 40 ms – ręka już ucieka
+    text: '**Sprawdź:** receptor w skórze → neuron czuciowy → ośrodek nerwowy w **rdzeniu kręgowym** → neuron ruchowy → efektor, czyli mięsień ramienia. Po ok. 40 ms dłoń odrywa się od garnka. **Przypomnij:** czy w tej chwili czujesz już ból?'
+    state: { czas: 40, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: Kopia sygnału jedzie do mózgu
+    text: '**Sprawdź:** jeszcze nie. Kopia sygnału dopiero biegnie w górę rdzenia – rdzeń kręgowy to nie tylko ośrodek szybkich odruchów, ale też droga sygnałów do mózgowia. **Przypomnij:** w której części mózgu powstanie świadome „parzy!”?'
+    focus: droga-do-mozgu
+    state: { czas: 150, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: 250 ms – „Parzy!”
+    text: '**Sprawdź:** w **korze mózgowej** (w jej części czuciowej), po ok. 250 ms – dłoń jest już bezpieczna od dawna. **Co się stanie, gdy** neuron ruchowy zostanie przerwany? Przewidź, zanim przejdziesz dalej.'
+    focus: kora
+    state: { czas: 250, przerwijCzuciowy: false, przerwijRuchowy: false }
+  - title: Przerwany neuron ruchowy
+    text: '**Sprawdź:** impuls dociera do rdzenia i do kory, więc ból **jest** odczuwany, ale polecenie nie dochodzi do mięśnia – dłoń zostaje na garnku. **A co się stanie, gdy** przerwany będzie neuron czuciowy?'
+    state: { czas: 300, przerwijCzuciowy: false, przerwijRuchowy: true }
+  - title: Przerwany neuron czuciowy
+    text: '**Sprawdź:** impuls staje w miejscu przerwania i do rdzenia nic nie dociera – nie ma ani odruchu, ani bólu. Każdy z pięciu elementów łuku jest potrzebny. Wyłącz przerwania, przesuń suwak czasu do zera i naciśnij „Dotknij garnka”.'
+    state: { czas: 300, przerwijCzuciowy: true, przerwijRuchowy: false }
+parts:
+  - id: receptor
+    name: Receptor
+    text: 'Receptory bólu i ciepła w skórze palca. Zamieniają bodziec w impuls nerwowy.'
+  - id: neuron-czuciowy
+    name: Neuron czuciowy
+    text: 'Przewodzi impuls od receptora do ośrodka nerwowego w rdzeniu kręgowym.'
+  - id: rdzen
+    name: Rdzeń kręgowy
+    text: 'Tu zamyka się łuk odruchu cofnięcia ręki – rozkaz dla mięśnia wychodzi, zanim mózg dowie się o bodźcu.'
+  - id: neuron-posredniczacy
+    name: Neuron pośredniczący
+    text: 'Krótki neuron w rdzeniu. Przekazuje impuls neuronowi ruchowemu i równocześnie wysyła kopię sygnału w górę, do mózgu.'
+  - id: neuron-ruchowy
+    name: Neuron ruchowy
+    text: 'Przewodzi polecenie z ośrodka nerwowego do efektora.'
+  - id: efektor
+    name: Efektor – mięsień ramienia
+    text: 'Kurczy się na rozkaz z rdzenia kręgowego i odciąga dłoń od garnka.'
+  - id: droga-do-mozgu
+    name: Droga w górę rdzenia
+    text: 'Kopia sygnału wędruje do mózgu. Droga jest dłuższa i ma więcej przełączeń na synapsach, więc trwa dłużej.'
+  - id: kora
+    name: Kora mózgowa
+    text: 'Tu powstaje świadome odczucie bólu – myśl „parzy!”.'
+  - id: stoper
+    name: Stoper
+    text: 'Liczy milisekundy od dotknięcia garnka i zapisuje dwa zdarzenia: cofnięcie dłoni i świadome odczucie bólu.'
+```
+
 ## Szybkie zestawienie: dwa najważniejsze porównania
 
 | narząd zmysłu | co odbiera (bodziec)? | właściwe receptory | nerw i płat kory mózgowej | jak go chronić? |

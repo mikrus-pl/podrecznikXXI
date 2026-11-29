@@ -17,6 +17,59 @@ W całym rozdziale poznajesz fascynujące fakty o działaniu ludzkiego organizmu
 
 W tym projekcie (realizowanym **indywidualnie** lub w **zespole 2–4 osób**) wcielasz się w rolę organizatora i badacza inicjatywy prozdrowotnej. Wybierasz konkretny problem, opierasz się na twardych faktach naukowych, przeprowadzasz działanie i pokazujesz jego efekty innym!
 
+Zanim wybierzesz temat, przypomnij sobie, z jakich wymiarów składa się zdrowie – Twoje i innych.
+
+```scene
+model: biologia/wymiary-zdrowia
+title: Na które wymiary zdrowia wpłynie Twój projekt?
+caption: 'To obraz, nie pomiar: poziom w naczyniu pokazuje tylko, czy dobrostan jest wyższy, czy niższy niż zwykle (przerywana kreska). Efekt prawdziwego projektu sprawdzasz własnymi danymi – dzienniczkiem, anonimową ankietą albo pomiarem.'
+height: 460
+start: steps
+params: { nawyk: brak }
+controls:
+  - id: nawyk
+    label: Co się dzieje?
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: trzy wymiary }
+      - { value: ruch, label: ruch na świeżym powietrzu }
+      - { value: stres, label: przewlekły stres }
+steps:
+  - title: Trzy połączone naczynia
+    text: 'Zdrowie ma trzy wymiary: **fizyczny**, **psychiczny** i **społeczny**, połączone jak naczynia rurką. **Przypomnij:** jeśli działanie poprawi tylko jeden wymiar, czy dwa pozostałe zostaną bez zmian?'
+    state: { nawyk: brak }
+  - title: Zmiana przepływa dalej
+    text: '**Sprawdź:** nie. Ruch najpierw poprawia kondycję, potem nastrój, a wspólna aktywność ułatwia nawiązywanie znajomości. Na podobnym pomyśle opiera się ścieżka 3 – wspólne aktywne przerwy w klasie. **Przypomnij:** w którym naczyniu zaczyna się przewlekły stres i dokąd potem płynie?'
+    state: { nawyk: ruch }
+  - title: Stres dotyka trzech wymiarów
+    text: '**Sprawdź:** zaczyna się w wymiarze psychicznym, a potem odbija się na ciele (bóle brzucha, bezsenność, słabsza odporność) i na relacjach. Projekt o stresie – np. gazetka albo podcast ze sprawdzonymi źródłami (ścieżka 4) – dotyczy więc wszystkich trzech wymiarów.'
+    state: { nawyk: stres }
+  - title: Zdrowie moje i innych
+    text: 'Projekt robisz dla klasy, szkoły albo rodziny – działasz więc także w wymiarze **społecznym**. Dobry projekt wspiera i edukuje, nikogo nie zawstydza i nie ocenia.'
+    focus: spoleczny
+    state: { nawyk: brak }
+  - title: Twoja kolej
+    text: 'Pomyśl o swoim temacie: w którym naczyniu zacznie się zmiana i do których może przepłynąć? Zapisz to w karcie planowania (niżej w lekcji) i zastanów się, jak sprawdzisz efekt własnymi danymi – poziom w naczyniu to nie pomiar.'
+    state: { nawyk: brak }
+parts:
+  - id: fizyczny
+    name: Dobrostan fizyczny
+    text: 'Prawidłowa praca narządów, dobra kondycja, energia do codziennych zajęć i regenerujący sen.'
+  - id: psychiczny
+    name: Dobrostan psychiczny
+    text: 'Rozpoznawanie i wyrażanie emocji, radzenie sobie ze stresem, radość z nauki i odpoczynku.'
+  - id: spoleczny
+    name: Dobrostan społeczny
+    text: 'Bezpieczne, życzliwe relacje z rodziną, przyjaciółmi i otoczeniem, współpraca i poczucie przynależności. Projekt dla klasy, szkoły albo rodziny to działanie właśnie w tym wymiarze.'
+  - id: polaczenie
+    name: Połączenie naczyń
+    text: 'Wymiary nie są od siebie oddzielone: zmiana w jednym z czasem udziela się pozostałym – na gorsze albo na lepsze.'
+  - id: nawyk
+    name: Nawyk albo sytuacja
+    text: 'Codzienne wybory – ruch, sen, sposób radzenia sobie ze stresem, relacje – to styl życia. Na nim opiera się każda z czterech ścieżek projektu.'
+```
+
 ## Wybierz swój temat – cztery gotowe ścieżki
 
 Możesz skorzystać z jednej z czterech sprawdzonych propozycji albo wymyślić **własny temat** z zakresu ochrony zdrowia (np. akcję ochrony przed promieniowaniem UV przed wakacjami lub mapę najbliższych „zielonych miejsc” na antystresowe spacery) po krótkim uzgodnieniu z nauczycielem.

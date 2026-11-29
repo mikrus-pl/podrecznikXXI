@@ -15,6 +15,69 @@ keywords: [powtórka, układ pokarmowy, trawienie, wchłanianie, układ oddechow
 
 Zjedz rano zwykłą kanapkę, a pół godziny później wsiądź na rower. Z zewnątrz wygląda to banalnie prosto – ale w środku ciała rusza wielka współpraca aż **czterech układów narządów**!
 
+```scene
+model: biologia/transport-we-krwi
+title: Od kanapki i oddechu do mięśni nóg
+caption: 'Schemat, nie mapa ciała: serce widać od przodu, więc jego prawa połowa (PP, PK) jest po lewej. Czerwone krążki – krwinki z tlenem, żółte romby – glukoza, fioletowe kropki – dwutlenek węgla, zielona droga – limfa; krew ubogą w tlen rysujemy umownie na niebiesko. Odczyty to typowe wartości dla młodej, zdrowej osoby.'
+height: 480
+start: steps
+params: { wysilek: 0, ladunek: wszystko, odtwarzaj: false }
+controls:
+  - { id: wysilek, label: Wysiłek fizyczny, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - id: ladunek
+    label: Ładunek
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: wszystkie }
+      - { value: glukoza, label: glukoza }
+      - { value: tlen, label: tlen }
+      - { value: co2, label: CO₂ }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Trzy układy i odbiorca
+    text: 'U góry **płuca** (układ oddechowy), pośrodku **serce i naczynia** (układ krwionośny), na samym dole **jelito** (układ pokarmowy), a tuż nad nim odbiorca dostaw – pracujące **mięśnie**. **Przypomnij:** jakie dwie dostawy są mięśniom potrzebne do pracy i skąd pochodzi każda z nich? Sprawdzisz w następnych krokach.'
+    state: { wysilek: 0, ladunek: wszystko, odtwarzaj: true }
+  - title: Dostawa 1 – glukoza
+    text: '**Sprawdź:** paliwem jest **glukoza** ze strawionej skrobi kanapki. Wchłania się z jelita do krwi i płynie rozpuszczona w osoczu (żółte romby). **Przypomnij:** gdzie krew odbiera drugą dostawę?'
+    focus: jelito
+    state: { wysilek: 0, ladunek: glukoza, odtwarzaj: true }
+  - title: Dostawa 2 – tlen
+    text: '**Sprawdź:** w **płucach** krwinki czerwone ładują tlen i jaśnieją, a lewa połowa serca tłoczy je do mięśni. **Przypomnij:** co mięśnie oddają do krwi i którędy to coś opuszcza ciało?'
+    focus: pluca
+    state: { wysilek: 0, ladunek: tlen, odtwarzaj: true }
+  - title: Odpad wraca do płuc
+    text: '**Sprawdź:** to **dwutlenek węgla** (fioletowe kropki). Krew niesie go do prawej połowy serca, a stamtąd do płuc – i wychodzi z wydechem. Jedna sieć naczyń łączy więc jelito, płuca i mięśnie. **Co się stanie, gdy** mocno przyspieszysz na rowerze?'
+    state: { wysilek: 0, ladunek: co2, odtwarzaj: true }
+  - title: Pod górkę
+    text: 'Suwak wysiłku stoi na 100%. Porównaj odczyty z tymi przy 0%: co się stało z tętnem, z liczbą oddechów i z przepływem krwi? Przesuń suwak sam i obserwuj. **Dlaczego** zmieniają się razem – wyjaśnisz w zadaniu 2 poniżej.'
+    focus: odczyty
+    state: { wysilek: 100, ladunek: tlen, odtwarzaj: true }
+  - title: Ostatni przystanek
+    text: 'W naczyniach włosowatych mięśni tlen i glukoza przechodzą do komórek, a dwutlenek węgla – do krwi. **Przypomnij:** jak nazywa się proces, który w komórce uwalnia z nich energię, i gdzie w komórce zachodzi? Sprawdzisz w kroku 4 mapy rozdziału poniżej.'
+    focus: miesnie
+    state: { wysilek: 0, ladunek: wszystko, odtwarzaj: true }
+parts:
+  - id: jelito
+    name: Jelito
+    text: 'Tu glukoza ze strawionego pokarmu wchłania się do krwi (a tłuszcze – najpierw do limfy).'
+  - id: pluca
+    name: Płuca
+    text: 'Tu krew zabiera tlen i oddaje dwutlenek węgla – przez ściany pęcherzyków płucnych.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Odbiorcy dostaw: biorą tlen i glukozę, oddają dwutlenek węgla. Przy wysiłku – dużo więcej.'
+  - id: prawa-polowa
+    name: Prawa połowa serca
+    text: 'Pompuje krew ubogą w tlen, która wraca z ciała, do płuc.'
+  - id: lewa-polowa
+    name: Lewa połowa serca
+    text: 'Pompuje krew bogatą w tlen, która wraca z płuc, do całego ciała.'
+  - id: odczyty
+    name: Tętno, oddechy, przepływ
+    text: 'Liczba uderzeń serca i oddechów na minutę oraz ilość krwi, która przepływa przez ciało w ciągu minuty.'
+```
+
 - **Układ pokarmowy** zamienia kanapkę w drobne cząsteczki odżywcze (m.in. glukozę) i przekazuje je do krwi.
 - **Układ oddechowy** pobiera z powietrza tlen ($\text{O}_2$) i usuwa zbędny dwutlenek węgla ($\text{CO}_2$).
 - **Układ krwionośny** działa jak ekspresowy transport – dowozi glukozę i tlen do każdej komórki i zabiera odpady.

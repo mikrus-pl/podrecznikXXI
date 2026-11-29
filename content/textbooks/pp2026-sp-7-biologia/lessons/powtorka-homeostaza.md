@@ -40,6 +40,102 @@ done: Gotowe – czas na trening pamięci!
 
 ## Szybka ściągawka – co się dzieje, gdy równowaga się chwieje?
 
+Zanim zajrzysz do tabeli, sprawdź w dwóch scenach, jak organizm cofa odchylenie temperatury i stężenia glukozy.
+
+```scene
+model: biologia/skora-termostat
+title: 'Pętla 1: temperatura ciała'
+caption: 'Przekrój skóry – schemat, nie w skali. Termometr pokazuje temperaturę wnętrza ciała, suwak – temperaturę otoczenia. Progi reakcji są umowne (osoba w spoczynku), kierunki zmian – prawdziwe.'
+height: 480
+start: steps
+params: { tryb: skora }
+controls:
+  - { id: temperatura, label: Temperatura otoczenia, type: slider, min: -15, max: 38, step: 1, value: 22, unit: "°C" }
+  - { id: wilgotne, label: Parne powietrze, type: toggle, value: false }
+steps:
+  - title: Wewnątrz – prawie bez zmian
+    text: 'Przy $22\ ^\circ\text{C}$ skóra niczego nie zmienia, a termometr pokazuje ok. $36{,}6\ ^\circ\text{C}$ we wnętrzu ciała. **Przypomnij:** co zrobią naczynia krwionośne i gruczoły potowe skóry, gdy na zewnątrz zrobi się $33\ ^\circ\text{C}$?'
+    state: { temperatura: 22, wilgotne: false }
+  - title: Upał – chłodzenie
+    text: '**Sprawdź:** naczynia w skórze się **rozszerzają** (skóra czerwienieje), a gruczoły potowe wydzielają pot, który **paruje** i zabiera ciepło. Temperatura wnętrza ciała prawie stoi: odchylenie uruchomiło reakcję przeciwną – to **sprzężenie zwrotne ujemne**. **Co się stanie, gdy** powietrze będzie parne?'
+    state: { temperatura: 33, wilgotne: false }
+  - title: Parny upał
+    text: '**Sprawdź:** w wilgotnym powietrzu pot prawie nie paruje i spływa po skórze. Chłodzenie słabnie, a temperatura wnętrza ciała wychodzi ponad normę. Chłodzi więc nie sama kropla potu, lecz jej **parowanie**.'
+    state: { temperatura: 36, wilgotne: true }
+  - title: A na mrozie?
+    text: '**Przypomnij:** na mrozie organizm robi coś odwrotnego. Jakie reakcje chronią wtedy ciało przed utratą ciepła? Odpowiedz w pytaniu 5 testu, a potem przesuń suwak do $-15\ ^\circ\text{C}$ i porównaj.'
+    state: { temperatura: 22, wilgotne: false }
+parts:
+  - id: receptory
+    name: Receptory ciepła i zimna
+    text: 'Czujniki pętli: meldują mózgowi, czy na zewnątrz robi się zimno, czy gorąco.'
+  - id: naczynia
+    name: Naczynia krwionośne skóry
+    text: 'Zmieniają szerokość i tym samym ilość ciepłej krwi płynącej tuż pod powierzchnią skóry.'
+  - id: gruczol-potowy
+    name: Gruczoł potowy
+    text: 'W upale wydziela pot. Parowanie potu zabiera ze skóry dużo ciepła; w parnym powietrzu pot paruje słabo i chłodzi gorzej.'
+  - id: termometr
+    name: Temperatura wnętrza ciała
+    text: 'Prawidłowo ok. $36{,}2\text{–}37{,}0\ ^\circ\text{C}$. Wszystkie reakcje skóry, mięśni i krwi służą temu, żeby tę liczbę utrzymać.'
+```
+
+```scene
+model: biologia/insulina-glukagon
+title: 'Pętla 2: glukoza we krwi'
+caption: 'Schemat bez skali: krew krąży w pętli jelito → wątroba → mięśnie → trzustka. Żółte romby – glukoza, fioletowe kropki – insulina, różowe – glukagon, sześciokąty – glikogen. Krzywa jest modelem, pasmo to norma na czczo 70–99 mg/dl. Przyciski w scenie odtwarzają 4 godziny w kilkanaście sekund; ten sam przycisk zatrzymuje przebieg.'
+height: 480
+start: steps
+params: { zdarzenie: posilek, od: 0, do: 240 }
+controls:
+  - id: tryb
+    label: Organizm
+    type: choice
+    value: zdrowa
+    options: [{ value: zdrowa, label: zdrowa osoba }, { value: insulinoopornosc, label: insulinooporność }]
+steps:
+  - title: Cztery stacje
+    text: 'Krew krąży przez **jelito**, **wątrobę**, **mięśnie** i **trzustkę**, a pasmo na wykresie to norma na czczo. **Przypomnij:** co się stanie z glukozą we krwi po obiedzie i jaki hormon wyśle wtedy trzustka?'
+    state: { tryb: zdrowa, zdarzenie: posilek, od: 0, do: 0 }
+  - title: Po obiedzie
+    text: '**Sprawdź:** glukoza z jelita podnosi krzywą ponad pasmo normy, a trzustka wypuszcza do krwi **insulinę** (fioletowe kropki). **Przypomnij:** co insulina każe zrobić z nadmiarem glukozy mięśniom i wątrobie?'
+    state: { tryb: zdrowa, zdarzenie: posilek, od: 0, do: 50 }
+  - title: Zapas na później
+    text: '**Sprawdź:** insulina otwiera komórkom mięśni „drzwi” dla glukozy, a jej nadmiar wątroba i mięśnie łączą w **glikogen** – sześciokąty się zapełniają. Krzywa wraca do normy: znów **sprzężenie zwrotne ujemne**, jak przy temperaturze. **Co się stanie, gdy** komórki słabo reagują na insulinę?'
+    state: { tryb: zdrowa, zdarzenie: posilek, od: 50, do: 150 }
+  - title: Zardzewiały zamek
+    text: '**Sprawdź:** to **insulinooporność**. Trzustka wydziela dużo więcej insuliny, a glukoza po posiłku rośnie wyżej niż u zdrowej osoby (linia przerywana).'
+    state: { tryb: insulinoopornosc, zdarzenie: posilek, od: 0, do: 90 }
+  - title: Długi powrót do normy
+    text: 'Glukoza wraca do pasma normy dużo później niż u zdrowej osoby. Jeśli taki stan trwa latami, rozwija się **cukrzyca typu 2**. Co pomaga ją zatrzymać lub spowolnić – napiszesz w zadaniu 3.'
+    state: { tryb: insulinoopornosc, zdarzenie: posilek, od: 90, do: 240 }
+  - title: A w nocy?
+    text: '**Przypomnij:** śpisz osiem godzin bez jedzenia. Dlaczego glukoza we krwi nie spada do zera i który hormon wtedy pracuje? Odpowiedz w zadaniu 3, a potem sprawdź przyciskiem **„Głód”** w scenie.'
+    state: { tryb: zdrowa, zdarzenie: posilek, od: 0, do: 0 }
+parts:
+  - id: jelito
+    name: Jelito cienkie
+    text: 'Po posiłku glukoza z trawienia wchłania się tu do krwi. Krew z jelita płynie najpierw do wątroby.'
+  - id: watroba
+    name: Wątroba
+    text: 'Magazyn glukozy: sześciokąty to zapasowy glikogen.'
+  - id: miesnie
+    name: Mięśnie
+    text: 'Insulina jak klucz otwiera komórkom mięśni „drzwi” dla glukozy (dwie kreski u góry się rozsuwają). Część glukozy mięśnie odkładają jako glikogen.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Czujnik i regulator: wykrywa stężenie glukozy we krwi i wydziela hormony – **insulinę** (fioletowe komórki) albo **glukagon** (różowe).'
+  - id: krew
+    name: Krew
+    text: 'Rozwozi glukozę (żółte romby) i hormony (fioletowe i różowe kropki) po całym ciele. Im więcej znaczków, tym większe stężenie.'
+  - id: hormony
+    name: Insulina i glukagon we krwi
+    text: 'Paski pokazują, ile jest każdego hormonu, a biała kreska – poziom spoczynkowy.'
+  - id: wykres
+    name: Wykres glukozy
+    text: 'Stężenie glukozy we krwi przez 4 godziny. Pasmo to norma na czczo: 70–99 mg/dl.'
+```
+
 | Parametr homeostazy | Gdy wartość rośnie za wysoko | Gdy wartość spada za nisko | Główni współpracujący „gracze” |
 |---|---|---|---|
 | **temperatura ciała** (ok. $36{,}6\ ^\circ\text{C}$) | rozszerzenie naczyń skóry, silne pocenie i parowanie potu, szybszy oddech | zwężenie naczyń skóry, dreszcze mięśniowe, gęsia skórka, produkcja ciepła z pokarmu | skóra + układy ruchu, pokarmowy, krwionośny, oddechowy |
