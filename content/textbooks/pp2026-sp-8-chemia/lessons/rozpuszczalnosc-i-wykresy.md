@@ -35,6 +35,59 @@ text: '**Stężenie procentowe ($c_p$)** mówi o gramach substancji w **$100\ \t
 
 ### Roztwór nienasycony, nasycony i z osadem
 
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Ile soli zmieści się w 100 g wody?'
+caption: 'Zlewka ze 100 g wody, powiększenie drobin (każde kolorowe kółko to umownie jedna drobina soli) i wykres. Wartości w 0, 20, 40, 60 i 80 °C pochodzą z tabeli w tej lekcji, pozostałe – z tablic chemicznych.'
+height: 460
+params: { woda: 100 }
+controls:
+  - id: sol
+    label: Substancja
+    type: choice
+    options: [{ value: NaCl, label: NaCl }, { value: KNO3, label: KNO₃ }, { value: CuSO4, label: CuSO₄ }]
+  - { id: temperatura, label: Temperatura, type: slider, min: 0, max: 80, step: 10, value: 20, unit: '°C' }
+  - { id: masa, label: Masa wsypanej substancji, type: slider, min: 0, max: 120, step: 1, value: 20, unit: g }
+steps:
+  - title: Roztwór nienasycony
+    text: 'Do 100 g wody o temperaturze $20^\circ\text{C}$ wsypano **20 g** soli kuchennej. Wszystko się rozpuściło, na dnie nic nie leży. Limit to 36 g, więc zmieści się jeszcze 16 g.'
+    state: { sol: NaCl, temperatura: 20, masa: 20 }
+  - title: Roztwór nasycony
+    text: 'Dokładnie **36 g** – woda jest „pełna”. Na wykresie punkt wszedł na zieloną linię: tyle właśnie wynosi rozpuszczalność $\text{NaCl}$ w $20^\circ\text{C}$.'
+    state: { sol: NaCl, temperatura: 20, masa: 36 }
+  - title: Roztwór nasycony z osadem
+    text: 'Wsypano **45 g**. Rozpuściło się 36 g, a pozostałe 9 g leży na dnie jako osad. Ciecz nad osadem to roztwór nasycony. Punkt jest nad linią – gruba kreska między linią a punktem to właśnie osad.'
+    state: { sol: NaCl, temperatura: 20, masa: 45 }
+  - title: Podgrzewamy sól kuchenną
+    text: 'W $80^\circ\text{C}$ limit dla $\text{NaCl}$ to 38,4 g – prawie tyle samo. Osadu ubyło niewiele: zielona linia jest niemal pozioma.'
+    state: { sol: NaCl, temperatura: 80, masa: 45 }
+  - title: Inna sól, ta sama masa
+    text: 'Teraz 45 g azotanu(V) potasu w $20^\circ\text{C}$. Limit to tylko 32 g, więc 13 g leży na dnie.'
+    state: { sol: KNO3, temperatura: 20, masa: 45 }
+  - title: Podgrzewamy azotan(V) potasu
+    text: 'W $40^\circ\text{C}$ w 100 g wody mieszczą się już 64 g $\text{KNO}_3$. Osad zniknął, a roztwór znów jest nienasycony. Fioletowa linia pnie się stromo w górę.'
+    state: { sol: KNO3, temperatura: 40, masa: 45 }
+parts:
+  - id: zlewka
+    name: Zlewka ze 100 g wody
+    text: 'Nad zlewką widać temperaturę roztworu.'
+  - id: osad
+    name: Osad na dnie
+    text: 'Kryształki, które już się nie zmieściły w roztworze. Pojawiają się dopiero po przekroczeniu limitu.'
+  - id: lupa
+    name: Powiększenie
+    text: 'Niebieskie kółka to cząsteczki wody, kolorowe – drobiny rozpuszczonej soli (umownie jedno kółko na drobinę). Im więcej soli w roztworze, tym gęściej.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Rodzaj roztworu, limit (ile najwyżej rozpuści się w tej ilości wody w tej temperaturze), masa w roztworze, masa osadu i stężenie procentowe roztworu nad osadem.'
+  - id: wykres
+    name: Krzywe rozpuszczalności
+    text: 'Każda linia pokazuje, ile gramów danej soli rozpuszcza się najwyżej w 100 g wody w kolejnych temperaturach.'
+  - id: punkt
+    name: Twoja mieszanina
+    text: 'Położenie w poziomie to temperatura, w pionie – masa wsypanej substancji przeliczona na 100 g wody.'
+```
+
 Wyobraź sobie windę, której udźwig to dokładnie $36\ \text{g}$ soli kuchennej na $100\ \text{g}$ wody w temperaturze $20^\circ\text{C}$:
 
 - **Roztwór nienasycony** – wsypano **mniej** niż $36\ \text{g}$ soli (np. $20\ \text{g}$). Woda ma jeszcze „wolne miejsce”: w tej samej temperaturze da się rozpuścić jeszcze $16\ \text{g}$ soli.
@@ -89,6 +142,63 @@ done: 'Wykres pozwala błyskawicznie odczytać rozpuszczalność nawet w pośred
 ```
 
 ## Jedno spojrzenie na wykres: trzy strefy roztworu
+
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Punkt pod krzywą, na krzywej i nad krzywą'
+caption: 'Punkt pokazuje masę substancji przeliczoną na 100 g wody. Schładzanie przebiega tu od razu do stanu końcowego (bez roztworu przesyconego).'
+height: 460
+params: { sol: KNO3 }
+controls:
+  - id: sol
+    label: Substancja
+    type: choice
+    options: [{ value: KNO3, label: KNO₃ }, { value: NaCl, label: NaCl }, { value: CuSO4, label: CuSO₄ }]
+  - { id: temperatura, label: Temperatura, type: slider, min: 0, max: 80, step: 10, value: 60, unit: '°C' }
+  - { id: masa, label: Masa wsypanej substancji, type: slider, min: 0, max: 180, step: 5, value: 60, unit: g }
+  - { id: woda, label: Masa wody, type: slider, min: 50, max: 200, step: 50, value: 100, unit: g }
+steps:
+  - title: Punkt pod krzywą
+    text: 'W $60^\circ\text{C}$ do 100 g wody wsypano 60 g $\text{KNO}_3$. Punkt leży **pod** fioletową krzywą: roztwór jest nienasycony, zmieściłoby się jeszcze 50 g.'
+    state: { sol: KNO3, temperatura: 60, masa: 60, woda: 100 }
+  - title: Punkt na krzywej
+    text: 'Przy **110 g** punkt trafia dokładnie na krzywą. To roztwór nasycony – bez osadu, ale kolejny kryształek już się nie rozpuści.'
+    state: { sol: KNO3, temperatura: 60, masa: 110, woda: 100 }
+  - title: Punkt nad krzywą
+    text: 'Wsypano 140 g. Punkt jest **nad** krzywą, a odległość od krzywej (gruba kreska) to masa osadu: $140 - 110 = 30\ \text{g}$.'
+    state: { sol: KNO3, temperatura: 60, masa: 140, woda: 100 }
+  - title: 'Schładzanie: z 60 °C do 20 °C'
+    text: 'Wracamy do roztworu nasyconego (110 g) i chłodzimy go. Punkt jedzie w lewo, a krzywa „ucieka” w dół: w $20^\circ\text{C}$ mieszczą się tylko 32 g. Nadmiar wypada jako kryształy: $110 - 32 = 78\ \text{g}$. To **krystalizacja**.'
+    state: { sol: KNO3, temperatura: 20, masa: 110, woda: 100, zT: 60 }
+  - title: A gdy wody jest 50 g?
+    text: 'W $40^\circ\text{C}$ rozpuszczalność $\text{KNO}_3$ to 64 g na 100 g wody, więc w 50 g wody zmieszczą się 32 g. Wsypano 25 g – roztwór nienasycony. Punkt stoi na wysokości 50, bo 25 g w 50 g wody to tyle, co 50 g w 100 g.'
+    state: { sol: KNO3, temperatura: 40, masa: 25, woda: 50 }
+  - title: '40 g w 50 g wody'
+    text: 'Teraz punkt jest nad krzywą. Rozpuściły się 32 g, a $40 - 32 = 8\ \text{g}$ zostało na dnie.'
+    state: { sol: KNO3, temperatura: 40, masa: 40, woda: 50 }
+  - title: Twoja kolej
+    text: 'Wybierz substancję i przesuwaj suwaki. Zanim spojrzysz na odczyty, powiedz: punkt jest pod, na czy nad krzywą? Sprawdź też, jak chłodzenie działa na $\text{NaCl}$, a jak na $\text{KNO}_3$.'
+    state: { sol: KNO3, temperatura: 60, masa: 60, woda: 100 }
+parts:
+  - id: wykres
+    name: Krzywe rozpuszczalności
+    text: 'Fioletowa – $\text{KNO}_3$ (stroma), zielona – $\text{NaCl}$ (prawie pozioma), błękitna – bezwodny $\text{CuSO}_4$.'
+  - id: punkt
+    name: Punkt mieszaniny
+    text: 'Pod krzywą: roztwór nienasycony. Na krzywej: nasycony. Nad krzywą: nasycony z osadem. Pusty punkt i strzałka pokazują, skąd roztwór „przyjechał” podczas chłodzenia.'
+  - id: osad
+    name: Osad (kryształy)
+    text: 'Jego masa to różnica między masą wsypanej substancji a limitem dla tej ilości wody.'
+  - id: zlewka
+    name: Zlewka
+    text: 'Poziom cieczy zależy od masy wody. Roztwór $\text{CuSO}_4$ jest niebieski – tym mocniej, im więcej soli się rozpuściło.'
+  - id: lupa
+    name: Powiększenie
+    text: 'Gęstość kolorowych kółek pokazuje, ile soli jest w roztworze (nie w osadzie).'
+  - id: odczyty
+    name: Odczyty
+    text: 'Limit jest już przeliczony na wybraną masę wody: dla 50 g to połowa wartości z tabeli, dla 200 g – dwa razy więcej.'
+```
 
 Krzywa rozpuszczalności dzieli płaszczyznę wykresu na **trzy obszary**. Wystarczy zaznaczyć punkt odpowiadający Twojej mieszaninie (temperatura i liczba gramów substancji na $100\ \text{g}$ wody), aby natychmiast rozpoznać rodzaj roztworu:
 

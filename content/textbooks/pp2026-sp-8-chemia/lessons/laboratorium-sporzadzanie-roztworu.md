@@ -54,6 +54,52 @@ text: 'Pracuj w **fartuchu i okularach ochronnych** – dobre nawyki buduje się
 
 ## Etap 3: Instrukcja wykonania krok po kroku
 
+```scene
+model: chemia/stezenie-procentowe
+title: 'Przebieg doświadczenia: od szkiełka na wadze do roztworu 10%'
+caption: 'Schemat stanowiska w pracowni. Masa szkiełka zegarkowego (8,4 g) jest przykładowa; masa zlewki (112,4 g) pochodzi z tabeli pomiarów w tej lekcji.'
+height: 440
+params: { skala: 320, dokl: 1 }
+controls:
+  - { id: tarowanie, label: Waga wytarowana (TARE), type: toggle, value: false }
+  - { id: rozpuszczone, label: Mieszanie bagietką, type: slider, min: 0, max: 100, step: 10, value: 100, unit: '% soli rozpuszczone' }
+steps:
+  - title: Szkiełko zegarkowe na wadze
+    text: 'Puste, suche szkiełko też ma masę – waga pokazuje **8,4 g**. Gdyby teraz dosypywać sól „do 15 g”, część wskazania należałaby do szkła.'
+    state: { naczynie: szkielko, tara: 8.4, tarowanie: false, ms: 0, woda: 0, pokaz: waga, rozpuszczone: 100 }
+  - title: Tarowanie
+    text: 'Po naciśnięciu **TARE** waga pokazuje $0{,}0\ \text{g}$. Od tej chwili liczy tylko to, co dosypiemy na szkiełko.'
+    state: { naczynie: szkielko, tara: 8.4, tarowanie: true, ms: 0, woda: 0, pokaz: waga, rozpuszczone: 100 }
+  - title: 'Odważamy 15,0 g soli'
+    text: 'Szpatułką dosypujemy $\text{NaCl}$, aż wskazanie dojdzie do **15,0 g**. To jest $m_s$ z obliczeń.'
+    state: { naczynie: szkielko, tara: 8.4, tarowanie: true, ms: 15, woda: 0, pokaz: masy, rozpuszczone: 100 }
+  - title: Sól i woda w zlewce
+    text: 'Sól trafia do zlewki, a za nią $135\ \text{cm}^3$ wody z cylindra, czyli **135 g**. Zlewka nie była tarowana, więc waga pokazuje masę zlewki i zawartości: $112{,}4 + 15{,}0 + 135{,}0 = 262{,}4\ \text{g}$. Kryształki leżą jeszcze na dnie.'
+    state: { naczynie: zlewka, tara: 112.4, tarowanie: false, ms: 15, woda: 135, pokaz: masy, rozpuszczone: 0 }
+  - title: Mieszamy do rozpuszczenia
+    text: 'Kryształki znikają, ciecz jest klarowna. Wskazanie wagi się **nie zmienia** – drobiny soli są nadal w zlewce. Roztwór ma masę 150 g i stężenie $15 : 150 \cdot 100\% = 10\%$.'
+    state: { naczynie: zlewka, tara: 112.4, tarowanie: false, ms: 15, woda: 135, pokaz: cp, rozpuszczone: 100 }
+  - title: A gdyby dolać jeszcze 150 g wody?
+    text: 'Kremowy klocek (15 g soli) zostaje taki sam, pasek roztworu wydłuża się do 300 g. Stężenie spada o połowę – do $5\%$. Dlatego szkiełko spłukujemy tylko wodą, która była już odmierzona.'
+    state: { naczynie: zlewka, tara: 112.4, tarowanie: false, ms: 15, woda: 135, dolej: 150, pokaz: cp, rozpuszczone: 100 }
+parts:
+  - id: waga
+    name: Waga laboratoryjna
+    text: 'Bez tarowania pokazuje masę naczynia razem z zawartością. Napis TARE świeci, gdy masa naczynia została odjęta.'
+  - id: naczynie
+    name: Szkiełko zegarkowe i zlewka
+    text: 'Sól odważamy na szkiełku (nigdy bezpośrednio na szalce), a roztwór sporządzamy w zlewce.'
+  - id: odczyty
+    name: Masy składników
+    text: 'Masa soli, masa wody i masa roztworu – bez masy szkła.'
+  - id: klocki
+    name: Klocki masy
+    text: 'Kremowy klocek to odważona sól, niebieski – odmierzona woda.'
+  - id: klocki-po
+    name: Porcja 100 g albo stan po dolaniu wody
+    text: 'Dla gotowego roztworu: ile gramów soli przypada na 100 g roztworu. W ostatnim kroku: roztwór po dolaniu dodatkowej wody.'
+```
+
 ```steps
 title: Procedura sporządzania 150 g roztworu NaCl o stężeniu 10%
 steps:

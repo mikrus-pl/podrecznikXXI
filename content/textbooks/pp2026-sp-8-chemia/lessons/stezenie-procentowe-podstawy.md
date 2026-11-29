@@ -24,6 +24,56 @@ Każdy intuicyjnie czuje, że ocet $10\%$ jest „mocniejszy” niż ocet $6\%$,
 
 ## Intuicja: ile gramów substancji siedzi w 100 g całego roztworu?
 
+```scene
+model: chemia/stezenie-procentowe
+title: 'Waga, zlewka i klocki masy: skąd się bierze procent?'
+caption: 'Długość klocka odpowiada masie: kremowy to substancja rozpuszczona, niebieski to woda. Dolny pasek pokazuje porcję 100 g tego samego roztworu. Drobiny w zlewce są umowne.'
+height: 440
+params: { skala: 300, ukryj: true }
+controls:
+  - { id: ms, label: Masa substancji, type: slider, min: 0, max: 60, step: 1, value: 10, unit: g }
+  - { id: woda, label: Masa wody, type: slider, min: 0, max: 240, step: 5, value: 90, unit: g }
+steps:
+  - title: 100 g octu 10%
+    text: 'Na wadze stoi **100 g** octu. Klocki pokazują, z czego się składa: **10 g** kwasu octowego i **90 g** wody. Stężenie procentowe mówi właśnie o tym: ile gramów substancji jest w 100 g roztworu.'
+    state: { ms: 10, woda: 90 }
+  - title: Trzy masy
+    text: 'Po prawej masz trzy masy, których nie wolno mylić: $m_s$ (substancja), $m_{\text{wody}}$ (rozpuszczalnik) i $m_r$ – cały roztwór, czyli to, co pokazuje waga. Zawsze $m_r = m_s + m_{\text{wody}}$.'
+    state: { ms: 10, woda: 90 }
+    focus: odczyty
+  - title: '20 g soli i 80 g wody'
+    text: 'Razem **100 g** roztworu, a w nim 20 g soli. To jest roztwór $20\%$.'
+    state: { ms: 20, woda: 80 }
+  - title: 'Pułapka: 20 g soli i 100 g wody'
+    text: 'Soli jest tyle samo, ale waga pokazuje już **120 g**. Dzielimy przez masę całego roztworu: $20 : 120 \cdot 100\% \approx 16{,}7\%$. Dolny pasek potwierdza: w 100 g tego roztworu jest tylko 16,7 g soli.'
+    state: { ms: 20, woda: 100 }
+  - title: 'Przykład 1: 30 g cukru w 170 g wody'
+    text: 'Najpierw masa roztworu: $30\ \text{g} + 170\ \text{g} = 200\ \text{g}$. Potem stężenie: $30 : 200 \cdot 100\% = 15\%$.'
+    state: { ms: 30, woda: 170 }
+  - title: 'Przykład 2: 250 g roztworu 4%'
+    text: 'W drugą stronę: w 100 g ma być 4 g soli, więc w 250 g – 10 g. Reszta, czyli 240 g, to woda. Sprawdź na wadze i w odczytach.'
+    state: { ms: 10, woda: 240 }
+  - title: Twoja kolej
+    text: 'Ustaw suwakami własny roztwór. Najpierw policz $c_p$ na kartce, a dopiero potem kliknij **Pokaż wynik**.'
+    state: { ms: 15, woda: 60, wynik: false }
+parts:
+  - id: waga
+    name: Waga
+    text: 'Pokazuje masę całego roztworu $m_r$ – substancji i wody razem.'
+  - id: naczynie
+    name: Zlewka z roztworem
+    text: 'Kremowe kropki to umowne drobiny substancji rozpuszczonej. Im więcej wody na tę samą ilość substancji, tym rzadziej są rozmieszczone.'
+  - id: odczyty
+    name: Trzy masy i wzór
+    text: '$m_s$ – masa substancji, $m_{\text{wody}}$ – masa rozpuszczalnika, $m_r = m_s + m_{\text{wody}}$. Stężenie: $c_p = \frac{m_s}{m_r} \cdot 100\%$.'
+  - id: klocki
+    name: Klocki masy całego roztworu
+    text: 'Kremowy klocek to substancja, niebieski to woda. Razem mają długość odpowiadającą $m_r$.'
+  - id: klocki-po
+    name: Porcja 100 g roztworu
+    text: 'Ten sam roztwór, ale dokładnie 100 g. Masa kremowego klocka w gramach to stężenie procentowe.'
+```
+
 Wyobraź sobie, że odważasz na wadze dokładnie **$100\ \text{g}$ gotowego roztworu** – na przykład $100\ \text{g}$ octu $10\%$. Gdyby teraz w cudowny sposób rozdzielić tę porcję na czystą wodę i czysty kwas octowy, na jednej szalce zostałoby dokładnie **$10\ \text{g}$ kwasu octowego**, a na drugiej **$90\ \text{g}$ wody** (bo $10\ \text{g} + 90\ \text{g} = 100\ \text{g}$).
 
 Dokładnie tak działa **stężenie procentowe** ($c_p$): mówi, **ile gramów czystej substancji rozpuszczonej znajduje się w $100\ \text{g}$ całego roztworu**.

@@ -23,6 +23,53 @@ W chemii wykonujemy dokładnie te same trzy operacje, tylko zamiast zgadywać �
 
 ## Trzy operacje na roztworze – co się zmienia, a co nie?
 
+```scene
+model: chemia/stezenie-procentowe
+title: 'Przed i po: dolewamy, odparowujemy, dosypujemy'
+caption: 'Górny pasek to roztwór przed zmianą, dolny – po zmianie (ta sama skala). Dodane kawałki mają przerywaną obwódkę, odparowana woda zostaje jako pusty zarys.'
+height: 440
+params: { skala: 320, ukryj: true }
+controls:
+  - { id: dolej, label: Dolana woda, type: slider, min: 0, max: 300, step: 10, value: 0, unit: g }
+  - { id: odparuj, label: Odparowana woda, type: slider, min: 0, max: 100, step: 10, value: 0, unit: g }
+  - { id: dosyp, label: Dosypana substancja, type: slider, min: 0, max: 50, step: 5, value: 0, unit: g }
+steps:
+  - title: Roztwór na starcie
+    text: 'W zlewce jest **200 g** roztworu soli o stężeniu $15\%$: kremowy klocek to 30 g soli, niebieski – 170 g wody.'
+    state: { ms: 30, woda: 170, dolej: 0, odparuj: 0, dosyp: 0 }
+  - title: Dolewamy 100 g wody
+    text: 'Dolny pasek wydłużył się o niebieski kawałek. Kremowy klocek ani drgnął: soli jest nadal **30 g**. Masa roztworu wzrosła do 300 g, więc $c_p = 30 : 300 \cdot 100\% = 10\%$.'
+    state: { ms: 30, woda: 170, dolej: 100, odparuj: 0, dosyp: 0 }
+  - title: Odparowujemy 50 g wody
+    text: 'Inny roztwór: 250 g o stężeniu $8\%$, czyli 20 g soli. Para unosi tylko wodę – po 50 g zostaje pusty zarys. Soli jest tyle samo, roztworu mniej (200 g), więc stężenie rośnie do $10\%$.'
+    state: { ms: 20, woda: 230, dolej: 0, odparuj: 50, dosyp: 0 }
+  - title: Dosypujemy 20 g cukru
+    text: 'Start: 180 g roztworu $10\%$ (18 g cukru). Nowy kremowy kawałek wydłuża **i** klocek substancji, **i** cały pasek: $m_s = 38\ \text{g}$, $m_r = 200\ \text{g}$, $c_p = 19\%$. Dosypana substancja liczy się w obu miejscach!'
+    state: { ms: 18, woda: 162, dolej: 0, odparuj: 0, dosyp: 20 }
+  - title: Ile wody dolać?
+    text: 'Mamy 100 g roztworu $20\%$ i chcemy $5\%$, czyli cztery razy mniej. Kremowy klocek (20 g soli) się nie zmieni, więc cały pasek musi być cztery razy dłuższy: 400 g. Dolewamy $400 - 100 = 300\ \text{g}$ wody.'
+    state: { ms: 20, woda: 80, dolej: 300, odparuj: 0, dosyp: 0, skala: 400 }
+  - title: Twoja kolej
+    text: 'Znowu 200 g roztworu $15\%$. Wybierz jedną operację suwakiem, policz nowe stężenie w tabelce „przed / zmiana / po” i dopiero wtedy kliknij **Pokaż wynik**.'
+    state: { ms: 30, woda: 170, dolej: 0, odparuj: 0, dosyp: 0, wynik: false }
+parts:
+  - id: klocki
+    name: Stan „przed”
+    text: 'Roztwór przed zmianą: kremowy klocek to $m_{s1}$, cały pasek to $m_{r1}$.'
+  - id: klocki-po
+    name: Stan „po”
+    text: 'Roztwór po zmianie. Przerywana obwódka w kolorze akcentu oznacza to, co dodano; pusty niebieski zarys – wodę, która odparowała.'
+  - id: odczyty
+    name: Masy po zmianie
+    text: 'Masy w roztworze po operacji i nowe stężenie liczone zwykłym wzorem $c_{p2} = \frac{m_{s2}}{m_{r2}} \cdot 100\%$.'
+  - id: waga
+    name: Waga
+    text: 'Pokazuje masę roztworu po zmianie. Rośnie przy dolewaniu wody i dosypywaniu substancji, maleje przy odparowaniu.'
+  - id: naczynie
+    name: Zlewka
+    text: 'Poziom cieczy zmienia się razem z masą roztworu. Kremowe kropki (umowne drobiny substancji) znikają z naczynia tylko wtedy, gdy odlejemy część roztworu – nigdy przy dolewaniu ani odparowaniu wody.'
+```
+
 Kluczem do stuprocentowej skuteczności w obliczeniach jest odpowiedź na dwa pytania po każdej czynności: **czy zmieniła się masa substancji ($m_s$)?** oraz **czy zmieniła się masa całego roztworu ($m_r$)?**
 
 | Operacja na roztworze | Zmiana masy substancji ($m_s$) | Zmiana masy roztworu ($m_r$) | Skutek dla stężenia ($c_p$) |

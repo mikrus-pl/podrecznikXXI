@@ -33,6 +33,56 @@ Warto od razu zapamiętać coś bardzo ważnego: **rozpuszczanie cukru lub etano
 
 ## Co robią drobiny cukru w szklance wody?
 
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Zajrzyj do szklanki: drobiny wody, cukru i etanolu'
+caption: 'Model drobinowy jest umowny: prawdziwych cząsteczek są biliony bilionów, poruszają się bez przerwy i mają inne kształty. Tu liczy się to, ile ich jest i jak są rozmieszczone.'
+height: 440
+params: { widok: drobiny }
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    options: [{ value: cukier, label: cukier }, { value: etanol, label: etanol }]
+  - { id: mieszanie, label: Rozpuszczanie i mieszanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: dolej, label: Dolana woda, type: slider, min: 0, max: 100, step: 25, value: 0, unit: '%' }
+steps:
+  - title: Kryształ na dnie
+    text: 'Kremowe kwadraty to cząsteczki cukru. W krysztale leżą ciasno, jedna przy drugiej – jest ich tu **6**. Dookoła krążą małe niebieskie cząsteczki wody.'
+    state: { substancja: cukier, mieszanie: 0, dolej: 0 }
+  - title: Woda odrywa cząsteczki cukru
+    text: 'Cząsteczki wody uderzają w kryształ i odrywają jego cząsteczki jedną po drugiej – najpierw te z wierzchu. Policz kwadraty: nadal jest ich 6, tylko część już odpłynęła.'
+    state: { substancja: cukier, mieszanie: 45, dolej: 0 }
+  - title: Roztwór jednorodny
+    text: 'Kryształu już nie widać, ale cukier nie zniknął: te same 6 cząsteczek jest rozłożonych **równomiernie** między cząsteczkami wody. Dlatego herbata jest słodka w każdym łyku.'
+    state: { substancja: cukier, mieszanie: 100, dolej: 0 }
+  - title: 'Etanol: dwie ciecze'
+    text: 'Etanol też jest cieczą, więc nie tworzy kryształu. Tuż po dolaniu jego cząsteczki (fioletowe kółka) są u góry, a cząsteczki wody niżej.'
+    state: { substancja: etanol, mieszanie: 0, dolej: 0 }
+  - title: Dyfuzja
+    text: 'Cząsteczki obu cieczy same wnikają między siebie – to **dyfuzja**. Po chwili (albo od razu po zamieszaniu) są przemieszane w całej szklance. Liczba cząsteczek etanolu się nie zmieniła.'
+    state: { substancja: etanol, mieszanie: 100, dolej: 0 }
+  - title: Dolewamy wody
+    text: 'Wracamy do cukru i dolewamy drugie tyle wody. Poziom cieczy rośnie, cząsteczek wody jest dwa razy więcej (48 zamiast 24), a cząsteczek cukru nadal **6**. Na 10 cząsteczek wody przypada ich teraz o połowę mniej – roztwór jest mniej słodki.'
+    state: { substancja: cukier, mieszanie: 100, dolej: 100 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwaki. Sprawdź, który licznik zmienia się przy mieszaniu, a który przy dolewaniu wody – i który nie zmienia się nigdy.'
+    state: { substancja: cukier, mieszanie: 100, dolej: 0 }
+parts:
+  - id: zlewka
+    name: Naczynie z cieczą
+    text: 'Niebieskie tło to ciecz widziana gołym okiem. Gdy dolewasz wody, jej poziom się podnosi.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Rozpuszczalnik. W tym modelu każde niebieskie kółko to jedna cząsteczka $\text{H}_2\text{O}$.'
+  - id: substancja
+    name: Cząsteczki substancji rozpuszczonej
+    text: 'Cukier (kremowe kwadraty) albo etanol (fioletowe kółka). Ich liczba w naczyniu nie zmienia się ani przy rozpuszczaniu, ani przy dolewaniu wody.'
+  - id: licznik
+    name: Liczniki drobin
+    text: 'Liczba cząsteczek wody i substancji w całym naczyniu oraz to, ile cząsteczek substancji przypada na 10 cząsteczek wody – im mniej, tym bardziej rozcieńczony roztwór.'
+```
+
 Pojedyncze ziarenko cukru to tak naprawdę **kryształ molekularny** – gigantyczny, równo ułożony stos bilionów cząsteczek sacharozy ($\text{C}_{12}\text{H}_{22}\text{O}_{11}$). Dopóki trzymają się razem w wielkiej bryłce, widzimy je gołym okiem jako biały kryształek.
 
 Gdy kryształek wpada do wody, otaczają go ruchliwe cząsteczki wody ($\text{H}_2\text{O}$). Cząsteczki cieczy nigdy nie stoją w miejscu – pędzą i zderzają się ze sobą we wszystkie strony. Uderzają w powierzchnię kryształu, przyciągają zewnętrzne cząsteczki cukru, odrywają je jedna po drugiej i otaczają ze wszystkich stron.
@@ -89,6 +139,39 @@ Chemicy rysują proste modele drobinowe, aby jednym rzutem oka pokazać, co dzie
 ```
 
 ## Co dzieje się podczas rozcieńczania?
+
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Rozcieńczanie: co rośnie, a co zostaje?'
+caption: 'Ten sam umowny model: 8 cząsteczek etanolu w wodzie. Dolewana woda jest od razu wymieszana z roztworem.'
+height: 440
+params: { widok: drobiny, substancja: etanol, mieszanie: 100 }
+controls:
+  - { id: dolej, label: Dolana woda, type: slider, min: 0, max: 100, step: 25, value: 0, unit: '%' }
+steps:
+  - title: Roztwór przed dolaniem wody
+    text: 'W naczyniu jest **8** cząsteczek etanolu i 24 cząsteczki wody. Zapamiętaj, jak blisko siebie są fioletowe kółka.'
+    state: { dolej: 0 }
+  - title: Dolewamy połowę
+    text: 'Przybyło 12 cząsteczek wody. Policz fioletowe kółka: wciąż 8. Zmieniły się tylko odstępy między nimi.'
+    state: { dolej: 50 }
+  - title: Dwa razy więcej wody
+    text: 'Wody jest dwa razy więcej niż na początku. Cząsteczek etanolu nadal **8**, ale rozłożonych w dwa razy większej ilości cieczy – w każdej nabranej łyżeczce jest ich o połowę mniej.'
+    state: { dolej: 100 }
+  - title: Sprawdź się
+    text: 'Przesuń suwak z powrotem i jeszcze raz do przodu. Który licznik stoi w miejscu? To właśnie złota zasada rozcieńczania.'
+    state: { dolej: 0 }
+parts:
+  - id: substancja
+    name: Cząsteczki etanolu
+    text: 'Jest ich zawsze tyle samo. Po dolaniu wody rozchodzą się dalej od siebie, ale nadal są rozłożone równomiernie – nie zbierają się przy dnie ani przy powierzchni.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Tylko ich przybywa podczas rozcieńczania.'
+  - id: licznik
+    name: Liczniki drobin
+    text: 'Górny licznik (woda) rośnie, środkowy (etanol) się nie zmienia, dolny pokazuje, ile cząsteczek etanolu przypada na 10 cząsteczek wody.'
+```
 
 Wyobraź sobie, że herbata wyszła za słodka. Co robisz? Dolewasz czystej wody! Herbata od razu staje się mniej słodka. Czy to znaczy, że ubyło w niej cukru?
 

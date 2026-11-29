@@ -25,6 +25,92 @@ Zanim rozpoczniesz sprawdzian, rzuć okiem na zwięzłe podsumowanie wszystkich 
 
 ## Rozgrzewka przed sprawdzianem
 
+```scene
+model: chemia/stezenie-procentowe
+title: 'Przypomnij i sprawdź: stężenie, rozcieńczanie, zatężanie'
+caption: 'Pytanie w jednym kroku, odpowiedź w następnym. Górny pasek – roztwór przed zmianą, dolny – po zmianie.'
+height: 440
+params: { skala: 320 }
+steps:
+  - title: 'Pytanie 1'
+    text: 'W zlewce jest 40 g cukru i 160 g wody. Ile waży roztwór i jakie ma stężenie procentowe? Policz, zanim przejdziesz dalej.'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 0, dosyp: 0, wynik: false }
+  - title: 'Odpowiedź 1'
+    text: '$m_r = 40 + 160 = 200\ \text{g}$, więc $c_p = 40 : 200 \cdot 100\% = 20\%$. Dzielimy przez masę roztworu, nie przez masę wody.'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 0, dosyp: 0, wynik: true }
+  - title: 'Pytanie 2'
+    text: 'Do tego roztworu dolano 200 g wody. Która masa się zmieniła, a która nie? Jakie jest nowe stężenie?'
+    state: { ms: 40, woda: 160, dolej: 200, odparuj: 0, dosyp: 0, wynik: false, skala: 420 }
+  - title: 'Odpowiedź 2'
+    text: 'Cukru jest nadal 40 g, roztworu – 400 g. Masa roztworu wzrosła dwa razy, więc stężenie spadło dwa razy: do $10\%$.'
+    state: { ms: 40, woda: 160, dolej: 200, odparuj: 0, dosyp: 0, wynik: true, skala: 420 }
+  - title: 'Pytanie 3'
+    text: 'Wracamy do 200 g roztworu $20\%$ i dosypujemy 50 g cukru. Przez ile trzeba podzielić nową masę cukru: przez 200 czy przez 250?'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 0, dosyp: 50, wynik: false }
+  - title: 'Odpowiedź 3'
+    text: 'Przez 250! Dosypany cukier wydłuża i kremowy klocek, i cały pasek: $m_s = 90\ \text{g}$, $m_r = 250\ \text{g}$, $c_p = 36\%$.'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 0, dosyp: 50, wynik: true }
+  - title: 'Pytanie 4'
+    text: 'Jeszcze raz 200 g roztworu $20\%$. Tym razem odparowano 40 g wody. Jakie jest stężenie?'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 40, dosyp: 0, wynik: false }
+  - title: 'Odpowiedź 4'
+    text: 'Cukier został (40 g), roztworu ubyło: $200 - 40 = 160\ \text{g}$. Stężenie wzrosło do $40 : 160 \cdot 100\% = 25\%$.'
+    state: { ms: 40, woda: 160, dolej: 0, odparuj: 40, dosyp: 0, wynik: true }
+parts:
+  - id: klocki
+    name: Roztwór przed zmianą
+    text: 'Kremowy klocek – substancja, niebieski – woda.'
+  - id: klocki-po
+    name: Roztwór po zmianie
+    text: 'Przerywana obwódka – to, co dodano. Pusty zarys – woda, która odparowała.'
+  - id: odczyty
+    name: Masy i stężenie
+    text: 'Masy po zmianie. Wynik jest zakryty w krokach z pytaniem.'
+  - id: waga
+    name: Waga
+    text: 'Masa całego roztworu.'
+```
+
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Przypomnij i sprawdź: krzywa rozpuszczalności'
+caption: 'W krokach z pytaniem zlewka pokazuje stan sprzed zmiany – odpowiedź zobaczysz w następnym kroku.'
+height: 460
+params: { sol: KNO3, woda: 100 }
+steps:
+  - title: 'Pytanie 1'
+    text: 'W zlewce jest 100 g wody o temperaturze $40^\circ\text{C}$. Rozpuszczalność $\text{KNO}_3$ w tej temperaturze to 64 g. Wsypiemy **80 g** tej soli. Jaki roztwór powstanie i ile osadu zostanie na dnie?'
+    state: { sol: KNO3, temperatura: 40, masa: 0, woda: 100 }
+  - title: 'Odpowiedź 1'
+    text: 'Punkt jest nad krzywą: roztwór nasycony z osadem. Rozpuściły się 64 g, na dnie leży $80 - 64 = 16\ \text{g}$.'
+    state: { sol: KNO3, temperatura: 40, masa: 80, woda: 100 }
+  - title: 'Pytanie 2'
+    text: 'Ogrzejemy tę zlewkę do $60^\circ\text{C}$ (rozpuszczalność 110 g). Co stanie się z osadem? Czy roztwór będzie nasycony?'
+    state: { sol: KNO3, temperatura: 40, masa: 80, woda: 100 }
+  - title: 'Odpowiedź 2'
+    text: 'Osad się rozpuścił. Punkt przesunął się w prawo i znalazł się pod krzywą: roztwór jest nienasycony, zmieściłoby się jeszcze $110 - 80 = 30\ \text{g}$ soli.'
+    state: { sol: KNO3, temperatura: 60, masa: 80, woda: 100, zT: 40 }
+  - title: 'Pytanie 3'
+    text: 'Inna zlewka: tylko **50 g** wody w $20^\circ\text{C}$. Rozpuszczalność bezwodnego $\text{CuSO}_4$ to 21 g na 100 g wody. Wsypiemy 15 g. Ile się rozpuści? Jakie stężenie procentowe będzie miał roztwór nad osadem?'
+    state: { sol: CuSO4, temperatura: 20, masa: 0, woda: 50 }
+  - title: 'Odpowiedź 3'
+    text: 'W 50 g wody mieści się połowa: 10,5 g. Na dnie zostaje 4,5 g. Roztwór nad osadem jest nasycony, więc $c_p = 21 : 121 \cdot 100\% \approx 17{,}4\%$ – mniej niż liczba $R$.'
+    state: { sol: CuSO4, temperatura: 20, masa: 15, woda: 50 }
+parts:
+  - id: wykres
+    name: Krzywe rozpuszczalności
+    text: 'Granica między roztworem nienasyconym (pod krzywą) a nasyconym z osadem (nad krzywą).'
+  - id: punkt
+    name: Punkt mieszaniny
+    text: 'Temperatura i masa substancji przeliczona na 100 g wody.'
+  - id: osad
+    name: Osad
+    text: 'To, co nie zmieściło się w roztworze.'
+  - id: odczyty
+    name: Odczyty
+    text: 'Rodzaj roztworu, limit dla tej ilości wody, masa w roztworze, osad i stężenie procentowe.'
+```
+
 ```flashcards
 title: Sześć szybkich fiszek – sprawdź najczęstsze pułapki
 cards:

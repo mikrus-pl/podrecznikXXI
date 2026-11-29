@@ -19,6 +19,53 @@ Podczas dzisiejszego laboratorium poznasz i przeanalizujesz **dwie klasyczne met
 
 ## Warunek startowy: skąd pewność, że roztwór jest nasycony?
 
+```scene
+model: chemia/roztwor-i-rozpuszczalnosc
+title: 'Kiedy roztwór jest naprawdę nasycony?'
+caption: 'Model z danych tablicowych: 50 g wody, sól dosypywana porcjami. W prawdziwym pomiarze wynik zawsze trochę odbiega od tablic – o tym jest dalsza część lekcji.'
+height: 460
+params: { woda: 50 }
+controls:
+  - id: sol
+    label: Substancja
+    type: choice
+    options: [{ value: NaCl, label: NaCl }, { value: KNO3, label: KNO₃ }]
+  - { id: temperatura, label: Temperatura, type: slider, min: 0, max: 80, step: 10, value: 20, unit: '°C' }
+  - { id: masa, label: Masa wsypanej soli, type: slider, min: 0, max: 40, step: 1, value: 10, unit: g }
+steps:
+  - title: Pierwsza porcja
+    text: 'Do 50 g wody o temperaturze $20^\circ\text{C}$ wsypano 10 g $\text{NaCl}$ i wymieszano. Na dnie nic nie zostało – roztwór jest nienasycony, więc do pomiaru rozpuszczalności jeszcze się nie nadaje.'
+    state: { sol: NaCl, temperatura: 20, masa: 10 }
+  - title: Dosypujemy dalej
+    text: 'Przy 18 g roztwór jest już nasycony, ale w pracowni tego nie widać: ciecz wygląda tak samo jak przed chwilą.'
+    state: { sol: NaCl, temperatura: 20, masa: 18 }
+  - title: Osad, którego nie ubywa
+    text: 'Dopiero **nadmiar** daje pewność. Po wsypaniu 25 g na dnie zostaje osad i mimo mieszania już nie maleje – ciecz nad nim jest roztworem nasyconym. Według tablic powinno zostać 7 g osadu.'
+    state: { sol: NaCl, temperatura: 20, masa: 25 }
+  - title: Dlaczego mierzymy temperaturę?
+    text: 'Ten sam nadmiar, ale azotan(V) potasu: w $20^\circ\text{C}$ w 50 g wody rozpuszcza się 16 g, na dnie leży 9 g.'
+    state: { sol: KNO3, temperatura: 20, masa: 25 }
+  - title: Wystarczy 10 stopni
+    text: 'Gdy roztwór ogrzeje się do $30^\circ\text{C}$, rozpuszczają się już 23 g i osadu zostają 2 g. Wynik pomiaru byłby zupełnie inny! Dlatego temperaturę kontrolujemy termometrem przez cały czas i zapisujemy w dzienniku.'
+    state: { sol: KNO3, temperatura: 30, masa: 25 }
+parts:
+  - id: zlewka
+    name: Zlewka z 50 g wody
+    text: 'Nad zlewką temperatura roztworu – bez niej wartość rozpuszczalności nic nie mówi.'
+  - id: osad
+    name: Nierozpuszczony osad
+    text: 'Znak, że ciecz nad nim jest roztworem nasyconym. W Metodzie 2 właśnie ten osad odsącza się, suszy i waży.'
+  - id: lupa
+    name: Powiększenie roztworu
+    text: 'Drobiny soli w cieczy nad osadem (umownie). W roztworze nasyconym jest ich tyle, ile najwyżej może być w tej temperaturze.'
+  - id: odczyty
+    name: Odczyty z tablic
+    text: 'Limit dla 50 g wody to połowa rozpuszczalności z tablic. „W roztworze” – tyle soli rozpuściło się naprawdę.'
+  - id: punkt
+    name: Punkt na wykresie
+    text: 'Gdy leży nad krzywą, w zlewce jest osad.'
+```
+
 W obu metodach kluczowy jest punkt wyjścia: roztwór musi być **naprawdę nasycony** w znanej, zmierzonej temperaturze (np. $20^\circ\text{C}$). Jak to zapewnić?
 
 - Do wody o zmierzonej temperaturze dosypujemy sól porcjami przy energicznym mieszaniu bagietką.
@@ -32,6 +79,48 @@ text: 'Podczas odparowywania roztworu zawsze zakładaj **okulary ochronne i fart
 ```
 
 ## Metoda 1: Odparowanie rozpuszczalnika z porcji roztworu nasyconego
+
+```scene
+model: chemia/stezenie-procentowe
+title: 'Metoda 1: trzy ważenia parownicy'
+caption: 'Schemat doświadczenia z liczbami z tabeli pomiarów w tej lekcji (NaCl, 20 °C). Parownicę ogrzewa się łagodnie, w okularach ochronnych, a waży dopiero po ostudzeniu.'
+height: 440
+params: { naczynie: parownica, skala: 40, dokl: 2, tara: 42.5, tarowanie: false, ms: 8.9, woda: 25.1 }
+controls:
+  - { id: odparuj, label: Odparowana woda, type: slider, min: 0, max: 25.1, step: 0.1, value: 0, unit: g }
+steps:
+  - title: 'Pierwsze ważenie: pusta parownica'
+    text: 'Sucha, pusta parownica ma masę $m_1 = 42{,}50\ \text{g}$. Wagi nie tarujemy – masę naczynia odejmiemy sami.'
+    state: { ms: 0, woda: 0, odparuj: 0, pokaz: waga }
+  - title: 'Drugie ważenie: z roztworem nasyconym'
+    text: 'Do parownicy trafia porcja klarownego roztworu znad osadu. Waga pokazuje $m_2 = 76{,}50\ \text{g}$. Wiemy, ile waży roztwór ($76{,}50 - 42{,}50 = 34{,}00\ \text{g}$), ale jeszcze nie wiemy, ile w nim soli, a ile wody.'
+    state: { ms: 8.9, woda: 25.1, odparuj: 0, pokaz: waga }
+  - title: Odparowujemy wodę do sucha
+    text: 'Podczas łagodnego ogrzewania ulatuje tylko woda. Na dnie zostaje sucha, biała sól. Po ostudzeniu waga pokazuje $m_3 = 51{,}40\ \text{g}$.'
+    state: { ms: 8.9, woda: 25.1, odparuj: 25.1, pokaz: waga }
+  - title: Dwa odejmowania
+    text: 'Kremowy klocek to sól: $m_s = m_3 - m_1 = 51{,}40 - 42{,}50 = 8{,}90\ \text{g}$. Pusty niebieski zarys to woda, która odparowała: $m_{\text{wody}} = m_2 - m_3 = 76{,}50 - 51{,}40 = 25{,}10\ \text{g}$.'
+    state: { ms: 8.9, woda: 25.1, odparuj: 25.1, pokaz: masy }
+  - title: Przeliczamy na 100 g wody
+    text: 'Skoro 8,90 g soli nasycało 25,10 g wody, to na 100 g wody przypada $R = 8{,}90 : 25{,}10 \cdot 100\ \text{g} \approx 35{,}5\ \text{g}$. Tablice podają 36,0 g – blisko!'
+    state: { ms: 8.9, woda: 25.1, odparuj: 25.1, pokaz: R }
+parts:
+  - id: waga
+    name: Waga (bez tarowania)
+    text: 'Pokazuje masę parownicy razem z zawartością: kolejno $m_1$, $m_2$ i $m_3$.'
+  - id: naczynie
+    name: Parownica
+    text: 'Porcelanowe naczynie do odparowywania. Najpierw jest w niej klarowny roztwór nasycony, na końcu – sama sucha sól.'
+  - id: klocki
+    name: Porcja roztworu przed odparowaniem
+    text: 'Kremowy klocek – sól, niebieski – woda. Razem $m_2 - m_1$.'
+  - id: klocki-po
+    name: Po odparowaniu
+    text: 'Zostaje tylko sól. Pusty zarys to woda, która uleciała jako para.'
+  - id: odczyty
+    name: Obliczenia
+    text: 'Masa soli, masa wody w pobranej porcji roztworu i rozpuszczalność przeliczona na 100 g wody.'
+```
 
 Pomysł jest genialnie prosty: bierzemy dowolną porcję klarownego roztworu nasyconego (nie musi to być wcale $100\ \text{g}$ wody!), ważymy ją w parownicy, odparowujemy całą wodę do sucha i ważymy suchą sól, która została na dnie. Z różnicy mas znamy dokładnie zarówno masę soli, jak i masę odparowanej wody!
 

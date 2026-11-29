@@ -13,6 +13,54 @@ keywords: [rozpuszczalność, stężenie procentowe, roztwór nasycony, przelicz
 
 ## Pułapka za milion punktów: czy R = 25 g oznacza 25%?
 
+```scene
+model: chemia/stezenie-procentowe
+title: 'Ta sama zlewka, dwie liczby: R i cₚ'
+caption: 'Górny pasek: roztwór nasycony zbudowany tak jak w definicji rozpuszczalności – R gramów substancji i 100 g wody. Dolny pasek: 100 g tego samego roztworu.'
+height: 440
+params: { skala: 300, ukryj: true, woda: 100 }
+controls:
+  - { id: ms, label: Masa substancji, type: slider, min: 5, max: 150, step: 1, value: 25, unit: g }
+steps:
+  - title: 'R = 25 g – czy to 25%?'
+    text: 'W 100 g wody rozpuszczono 25 g soli i roztwór jest nasycony. Spójrz na wagę i na górny pasek: ile waży **cały** roztwór? Zanim przejdziesz dalej, zdecyduj: $25\%$ czy mniej?'
+    state: { ms: 25, woda: 100, wynik: false }
+  - title: 'Nie 25%, tylko 20%'
+    text: 'Roztwór waży $100 + 25 = 125\ \text{g}$, więc $c_p = 25 : 125 \cdot 100\% = 20\%$. Dolny pasek pokazuje to samo inaczej: w 100 g tego roztworu jest 20 g soli i 80 g wody.'
+    state: { ms: 25, woda: 100, wynik: true }
+  - title: 'Sól kuchenna: R = 36 g'
+    text: 'Porcja wzorcowa ma masę $100 + 36 = 136\ \text{g}$. Stężenie roztworu nasyconego: $36 : 136 \cdot 100\% \approx 26{,}5\%$. Bardziej stężonego roztworu soli kuchennej w $20^\circ\text{C}$ nie da się zrobić.'
+    state: { ms: 36, woda: 100, wynik: true }
+  - title: 'R = 50 g'
+    text: 'Masa roztworu to 150 g, a stężenie $33{,}3\%$. Liczba $c_p$ znów jest mniejsza od liczby $R$ – bo dzielimy przez $100 + R$, a nie przez 100.'
+    state: { ms: 50, woda: 100, wynik: true }
+  - title: 'R = 100 g, czyli pół na pół'
+    text: 'Substancji jest tyle samo co wody, więc w 200 g roztworu dokładnie połowa to substancja: $c_p = 50\%$.'
+    state: { ms: 100, woda: 100, wynik: true }
+  - title: Większa porcja, to samo stężenie
+    text: 'Wracamy do $R = 25\ \text{g}$, ale bierzemy **250 g** roztworu nasyconego – dwie porcje wzorcowe po 125 g. Jest w nich $2 \cdot 25 = 50\ \text{g}$ soli i $2 \cdot 100 = 200\ \text{g}$ wody. Stężenie się nie zmieniło: nadal $20\%$.'
+    state: { ms: 50, woda: 200, wynik: true }
+  - title: Twoja kolej
+    text: 'Ostatni wiersz tabeli szybkiej kontroli: $R = 150\ \text{g}$. Policz masę roztworu i $c_p$, a potem kliknij **Pokaż wynik**. Możesz też ustawić suwakiem inne $R$ i sprawdzać swoje rachunki.'
+    state: { ms: 150, woda: 100, wynik: false }
+parts:
+  - id: klocki
+    name: Porcja wzorcowa (100 + R)
+    text: 'Niebieski klocek to 100 g wody z definicji rozpuszczalności, kremowy – $R$ gramów substancji. Cały pasek ma masę $(100 + R)\ \text{g}$.'
+  - id: klocki-po
+    name: 100 g roztworu nasyconego
+    text: 'Ten sam roztwór, ale odmierzone dokładnie 100 g. Masa kremowego klocka to stężenie procentowe – zawsze mniej niż $R$.'
+  - id: odczyty
+    name: Masy i wzór
+    text: 'Dla roztworu nasyconego $m_s = R$ i $m_r = 100 + R$, stąd $c_p = \frac{R}{100 + R} \cdot 100\%$.'
+  - id: waga
+    name: Waga
+    text: 'Pokazuje masę całego roztworu – to przez nią dzielimy, licząc stężenie procentowe.'
+  - id: naczynie
+    name: Zlewka z roztworem nasyconym
+    text: 'W tym modelu cała substancja jest rozpuszczona – roztwór jest nasycony, ale bez osadu.'
+```
+
 Spójrz na takie zdanie z tablic chemicznych: *„W temperaturze $20^\circ\text{C}$ rozpuszczalność pewnej soli w wodzie wynosi $R = 25\ \text{g}$ na $100\ \text{g}$ wody”*.
 
 Ktoś rzuca szybko odpowiedź: „Super, czyli nasycony roztwór tej soli ma stężenie $25\%$!”. **Prawda czy fałsz?**
