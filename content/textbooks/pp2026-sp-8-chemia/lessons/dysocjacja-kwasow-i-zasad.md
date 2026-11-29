@@ -22,6 +22,60 @@ Jak to możliwe, że ani czysta woda, ani suchy wodorotlenek same nie przewodzą
 
 Tajemnica tkwi w samej cząsteczce wody ($\text{H}_2\text{O}$). Nie jest ona całkiem symetryczna – zachowuje się jak maleńki „magnes elektryczny” (dipol): od strony atomów wodoru ma leciutki ładunek dodatni, a od strony atomu tlenu – leciutki ładunek ujemny.
 
+Zobacz, co woda robi z cząsteczką kwasu i z wodorotlenkiem.
+
+```scene
+model: chemia/dysocjacja
+title: 'Woda rozdziela związek na jony'
+caption: 'Model jednej cząsteczki kwasu i jednej porcji jonów wodorotlenku; cząsteczek wody nie narysowano. Wielkości drobin są umowne.'
+height: 440
+params: { jony: true, rownanie: true }
+controls:
+  - id: zwiazek
+    label: Związek
+    type: choice
+    options: [{ value: hcl, label: 'HCl' }, { value: naoh, label: 'NaOH' }]
+  - { id: rozpad, label: W wodzie, type: toggle, value: false }
+steps:
+  - title: Cząsteczka chlorowodoru
+    text: 'Poza wodą wodór i chlor są połączone wiązaniem. W cząsteczce nie ma swobodnych ładunków – taki gaz nie przewodzi prądu.'
+    state: { zwiazek: hcl, rozpad: false }
+  - title: Woda rozrywa wiązanie
+    text: 'W wodzie wiązanie pęka. Powstają dwa jony: **kation wodoru** $\text{H}^+$ i **anion chlorkowy** $\text{Cl}^-$. Pod zlewką pojawiło się równanie – z wodą nad strzałką.'
+    state: { zwiazek: hcl, rozpad: true }
+  - title: Suchy wodorotlenek sodu
+    text: 'Tu jony istnieją od początku, ale w krysztale są unieruchomione. Dlatego suche granulki $\text{NaOH}$ też nie przewodzą prądu.'
+    state: { zwiazek: naoh, rozpad: false }
+  - title: Woda uwalnia jony
+    text: 'Woda odrywa jony od kryształu. Kation $\text{Na}^+$ i anion $\text{OH}^-$ pływają teraz swobodnie – roztwór przewodzi prąd i żarówka świeci.'
+    state: { zwiazek: naoh, rozpad: true }
+parts:
+  - id: wodor
+    name: Kation wodoru
+    text: 'Atom wodoru, który w wodzie odłączył się od cząsteczki kwasu jako jon $\text{H}^+$. Każdy kwas uwalnia takie kationy.'
+  - id: reszta
+    name: Anion reszty kwasowej
+    text: 'To, co zostało z cząsteczki kwasu. Ma tyle ładunków ujemnych, ile kationów $\text{H}^+$ się odłączyło.'
+  - id: metal
+    name: Kation metalu
+    text: 'Jon dodatni z wodorotlenku. Jego ładunek równa się wartościowości metalu.'
+  - id: grupa-oh
+    name: Anion wodorotlenkowy
+    text: 'Jon $\text{OH}^-$. Każda zasada uwalnia takie aniony – to one odpowiadają za odczyn zasadowy.'
+  - id: woda
+    name: Woda
+    text: 'Przyczyna dysocjacji. Dlatego jej wzór piszemy **nad strzałką** równania.'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Po lewej związek, po prawej jony. Policz: atomów jest tyle samo po obu stronach, a suma ładunków po prawej wynosi zero.'
+  - id: osad
+    name: Osad
+    text: 'Wodorotlenek nierozpuszczalny w wodzie nie rozpada się na swobodne jony – równania dysocjacji dla niego nie piszemy.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Stężone kwasy i wodorotlenki metali 1. i 2. grupy są żrące: okulary ochronne i rękawice.'
+```
+
 - Kiedy do wody wrzucisz kryształ zasady (np. $\text{NaOH}$), miliardy ruchliwych cząsteczek wody otaczają jony stojące na brzegu kryształu i delikatnie je odrywają. Uwięzione dotąd w sztywnej sieci kationy $\text{Na}^+$ i aniony $\text{OH}^-$ zaczynają **swobodnie pływać** w całej objętości cieczy.
 - Kiedy w wodzie rozpuszcza się cząsteczka kwasu (np. $\text{HCl}$), cząsteczki wody przyciągają jej końce w przeciwne strony tak silnie, że rozrywają wiązanie przy wodorze – powstają swobodne **kationy wodoru $\text{H}^+$** oraz **aniony reszty kwasowej** (tu $\text{Cl}^-$).
 
@@ -45,6 +99,66 @@ text: '**Dysocjacja elektrolityczna** to rozpad cząsteczek lub kryształów jon
 ```
 
 ## Dysocjacja elektrolityczna kwasów (zapis jednoetapowy)
+
+Prześledź to w scenie: wybierz kwas, wlej wodę i porównaj równanie pod zlewką z zapisem w lekcji.
+
+```scene
+model: chemia/dysocjacja
+title: 'Dysocjacja kwasów: kationy wodoru i anion reszty kwasowej'
+caption: 'Scena pokazuje rozpad jednej cząsteczki. W roztworach kwasów słabych (węglowego i octowego) na jony rozpada się tylko niewielka część cząsteczek.'
+height: 440
+params: { jony: true, rownanie: true }
+controls:
+  - id: zwiazek
+    label: Kwas
+    type: choice
+    options: [{ value: hcl, label: 'HCl' }, { value: hno3, label: 'HNO₃' }, { value: h2so4, label: 'H₂SO₄' }, { value: h2co3, label: 'H₂CO₃' }, { value: h3po4, label: 'H₃PO₄' }, { value: ch3cooh, label: 'CH₃COOH' }]
+  - { id: rozpad, label: W wodzie, type: toggle, value: true }
+steps:
+  - title: Jeden wodór – jeden minus
+    text: 'Kwas chlorowodorowy: odłącza się **1** kation $\text{H}^+$, więc anion chlorkowy ma **1** ładunek ujemny.'
+    state: { zwiazek: hcl, rozpad: true }
+  - title: 'Dwa wodory – ładunek 2−'
+    text: 'Od kwasu siarkowego(VI) odłączają się **2** kationy $\text{H}^+$. Reszta kwasowa zostaje z ładunkiem $2-$: to anion siarczanowy(VI). W równaniu dwójka stoi **przed** $\text{H}^+$.'
+    state: { zwiazek: h2so4, rozpad: true }
+  - title: 'Trzy wodory – ładunek 3−'
+    text: 'Kwas fosforowy(V): $3\,\text{H}^+$ i anion fosforanowy(V) $\text{PO}_4^{3-}$. Policz ładunki: trzy plusy i trzy minusy dają zero.'
+    state: { zwiazek: h3po4, rozpad: true }
+  - title: Kwas azotowy(V)
+    text: 'Zanim wlejesz wodę: ile kationów $\text{H}^+$ powstanie i jaki ładunek będzie miał anion? Sprawdź przełącznikiem „W wodzie”.'
+    state: { zwiazek: hno3, rozpad: false }
+  - title: 'Kwas octowy: tylko jeden wodór'
+    text: 'Odłącza się wyłącznie wodór z grupy $-\text{COOH}$. W równaniu zapisujemy najpierw anion octanowy $\text{CH}_3\text{COO}^-$, potem jeden $\text{H}^+$.'
+    state: { zwiazek: ch3cooh, rozpad: true }
+  - title: Kwas węglowy
+    text: 'Równanie zapisujemy tak samo jak dla kwasu siarkowego(VI), ale to kwas **słaby i nietrwały** – większość jego cząsteczek rozpada się na wodę i dwutlenek węgla.'
+    state: { zwiazek: h2co3, rozpad: true }
+parts:
+  - id: wodor
+    name: Kation wodoru
+    text: 'Atom wodoru, który w wodzie odłączył się od cząsteczki kwasu jako jon $\text{H}^+$. Każdy kwas uwalnia takie kationy.'
+  - id: reszta
+    name: Anion reszty kwasowej
+    text: 'To, co zostało z cząsteczki kwasu. Ma tyle ładunków ujemnych, ile kationów $\text{H}^+$ się odłączyło.'
+  - id: metal
+    name: Kation metalu
+    text: 'Jon dodatni z wodorotlenku. Jego ładunek równa się wartościowości metalu.'
+  - id: grupa-oh
+    name: Anion wodorotlenkowy
+    text: 'Jon $\text{OH}^-$. Każda zasada uwalnia takie aniony – to one odpowiadają za odczyn zasadowy.'
+  - id: woda
+    name: Woda
+    text: 'Przyczyna dysocjacji. Dlatego jej wzór piszemy **nad strzałką** równania.'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Po lewej związek, po prawej jony. Policz: atomów jest tyle samo po obu stronach, a suma ładunków po prawej wynosi zero.'
+  - id: osad
+    name: Osad
+    text: 'Wodorotlenek nierozpuszczalny w wodzie nie rozpada się na swobodne jony – równania dysocjacji dla niego nie piszemy.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Stężone kwasy i wodorotlenki metali 1. i 2. grupy są żrące: okulary ochronne i rękawice.'
+```
 
 Co łączy wszystkie kwasy po rozpuszczeniu w wodzie? Każdy z nich dysocjuje na **kationy wodoru $\text{H}^+$** oraz **aniony reszty kwasowej**! Ładunek anionu reszty kwasowej zawsze odpowiada jej wartościowości – tyle minusów, ile kationów $\text{H}^+$ się oderwało.
 
@@ -82,6 +196,63 @@ text: 'W kwasie octowym ($\text{CH}_3\text{COOH}$) odrywa się wyłącznie ten o
 
 ## Dysocjacja elektrolityczna zasad
 
+Teraz zasady: wybierz wodorotlenek i wsyp go do wody.
+
+```scene
+model: chemia/dysocjacja
+title: 'Dysocjacja zasad: kation metalu i aniony OH⁻'
+caption: 'Model jednej porcji jonów. Wodorotlenek magnezu rozpuszcza się w wodzie tylko w śladowej ilości – scena pokazuje tę część, która przeszła do roztworu.'
+height: 440
+params: { jony: true, rownanie: true }
+controls:
+  - id: zwiazek
+    label: Wodorotlenek
+    type: choice
+    options: [{ value: naoh, label: 'NaOH' }, { value: koh, label: 'KOH' }, { value: lioh, label: 'LiOH' }, { value: caoh2, label: 'Ca(OH)₂' }, { value: baoh2, label: 'Ba(OH)₂' }, { value: mgoh2, label: 'Mg(OH)₂' }, { value: cuoh2, label: 'Cu(OH)₂' }, { value: feoh3, label: 'Fe(OH)₃' }]
+  - { id: rozpad, label: W wodzie, type: toggle, value: true }
+steps:
+  - title: Zasada sodowa
+    text: 'Jeden kation $\text{Na}^+$ i jeden anion $\text{OH}^-$. Tak samo rozpadają się $\text{KOH}$ i $\text{LiOH}$ – zmienia się tylko kation metalu.'
+    state: { zwiazek: naoh, rozpad: true }
+  - title: Dwa aniony z jednego wzoru
+    text: 'Wodorotlenek wapnia daje kation $\text{Ca}^{2+}$ i **dwa osobne** aniony $\text{OH}^-$. Dlatego w równaniu dwójka stoi z przodu: $2\,\text{OH}^-$.'
+    state: { zwiazek: caoh2, rozpad: true }
+  - title: Wodorotlenek baru
+    text: 'Przewidź równanie, zanim wsypiesz go do wody. Potem włącz „W wodzie” i porównaj.'
+    state: { zwiazek: baoh2, rozpad: false }
+  - title: Wodorotlenek miedzi(II)
+    text: 'Nie rozpuszcza się, więc nie rozpada się na swobodne jony. To nie zasada – **równania dysocjacji nie piszemy**.'
+    state: { zwiazek: cuoh2, rozpad: true }
+  - title: Wspólna cecha zasad
+    text: 'Przełączaj wodorotlenki pod sceną. Kation za każdym razem jest inny, ale anion zawsze ten sam: $\text{OH}^-$.'
+    state: { zwiazek: koh, rozpad: true }
+parts:
+  - id: wodor
+    name: Kation wodoru
+    text: 'Atom wodoru, który w wodzie odłączył się od cząsteczki kwasu jako jon $\text{H}^+$. Każdy kwas uwalnia takie kationy.'
+  - id: reszta
+    name: Anion reszty kwasowej
+    text: 'To, co zostało z cząsteczki kwasu. Ma tyle ładunków ujemnych, ile kationów $\text{H}^+$ się odłączyło.'
+  - id: metal
+    name: Kation metalu
+    text: 'Jon dodatni z wodorotlenku. Jego ładunek równa się wartościowości metalu.'
+  - id: grupa-oh
+    name: Anion wodorotlenkowy
+    text: 'Jon $\text{OH}^-$. Każda zasada uwalnia takie aniony – to one odpowiadają za odczyn zasadowy.'
+  - id: woda
+    name: Woda
+    text: 'Przyczyna dysocjacji. Dlatego jej wzór piszemy **nad strzałką** równania.'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Po lewej związek, po prawej jony. Policz: atomów jest tyle samo po obu stronach, a suma ładunków po prawej wynosi zero.'
+  - id: osad
+    name: Osad
+    text: 'Wodorotlenek nierozpuszczalny w wodzie nie rozpada się na swobodne jony – równania dysocjacji dla niego nie piszemy.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Stężone kwasy i wodorotlenki metali 1. i 2. grupy są żrące: okulary ochronne i rękawice.'
+```
+
 A co łączy wszystkie **zasady**, czyli wodne roztwory wodorotlenków metali 1. i 2. grupy? Każda z nich rozpada się w wodzie na **kation metalu** oraz **aniony wodorotlenkowe $\text{OH}^-$**!
 
 1. **Zasada sodowa (wodorotlenek sodu):**
@@ -113,6 +284,55 @@ text: 'W równaniu $\text{Ca(OH)}_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{
 ## Skąd bierze się odczyn roztworu?
 
 Teraz potrafisz już odpowiedzieć na najważniejsze pytanie całej lekcji: **dlaczego roztwór kwasu ma odczyn kwasowy, a roztwór zasady – odczyn zasadowy?**
+
+Zajrzyj przez „lupę” do trzech roztworów i policz jony.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Których jonów jest więcej?'
+caption: 'W lupie widać tylko jony $\text{H}^+$ i $\text{OH}^-$ oraz kilka cząsteczek wody; pominięto aniony reszty kwasowej i kationy metalu. Liczby drobin są umowne – pokazują, których jonów jest więcej.'
+height: 420
+params: { widok: skala, skala: false, wskaznik: brak }
+controls:
+  - id: roztwor
+    label: Roztwór
+    type: choice
+    options: [{ value: kwas, label: kwas }, { value: woda, label: woda }, { value: zasada, label: zasada }]
+steps:
+  - title: Czysta woda
+    text: 'W wodzie destylowanej tylko śladowa część cząsteczek rozpada się na jony – zawsze na **tyle samo** $\text{H}^+$ co $\text{OH}^-$. Odczyn jest **obojętny**.'
+    state: { roztwor: woda }
+  - title: Roztwór kwasu
+    text: 'Kwas dołożył do wody swoje kationy $\text{H}^+$. Jest ich teraz dużo więcej niż anionów $\text{OH}^-$ – odczyn **kwasowy**.'
+    state: { roztwor: kwas }
+    focus: jon-h
+  - title: Roztwór zasady
+    text: 'Zasada dołożyła aniony $\text{OH}^-$. To one mają teraz przewagę – odczyn **zasadowy**.'
+    state: { roztwor: zasada }
+    focus: jon-oh
+  - title: Tylko dwa jony decydują
+    text: 'Przełączaj roztwory i patrz na liczby pod lupą. O odczynie decyduje wyłącznie to, których jonów jest więcej: $\text{H}^+$ czy $\text{OH}^-$.'
+    state: { roztwor: woda }
+parts:
+  - id: zlewka
+    name: Zlewka z roztworem
+    text: 'Wszystkie trzy roztwory są bezbarwne. Gołym okiem nie da się ich odróżnić – i nie wolno sprawdzać ich smakiem ani dotykiem.'
+  - id: lupa
+    name: Lupa
+    text: 'Powiększenie, jakiego nie daje żaden mikroskop: widać pojedyncze drobiny w roztworze.'
+  - id: jon-h
+    name: Kation wodoru
+    text: 'Jon $\text{H}^+$. Jego nadmiar oznacza odczyn kwasowy.'
+  - id: jon-oh
+    name: Anion wodorotlenkowy
+    text: 'Jon $\text{OH}^-$. Jego nadmiar oznacza odczyn zasadowy.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Stanowią ogromną większość drobin w każdym roztworze wodnym. W lupie narysowano ich tylko kilka.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Roztwory kwasu solnego i zasady sodowej są żrące – pracuje się z nimi w okularach ochronnych i rękawicach.'
+```
 
 W samej czystej wodzie śladowa liczba cząsteczek rozpada się samorzutnie na równą liczbę kationów $\text{H}^+$ i anionów $\text{OH}^-$ – panuje idealna równowaga, czyli **odczyn obojętny**. Kiedy jednak dodamy kwas albo zasadę, ta równowaga zostaje zaburzona:
 

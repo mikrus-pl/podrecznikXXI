@@ -27,6 +27,60 @@ $$\text{HCl(aq)}, \quad \text{HNO}_3, \quad \text{H}_2\text{SO}_4, \quad \text{H
 
 Co rzuca się w oczy niemal od razu? W każdym wzorze pojawia się **wodór** ($\text{H}$)! W pięciu pierwszych wzorach atomy wodoru stoją na samym początku, a w kwasie octowym ($\text{CH}_3\text{COOH}$) ten najważniejszy atom wodoru znajduje się na samym końcu, w grupie $-\text{COOH}$.
 
+Zobacz to na modelach: wybierz kwas i sprawdź, co zostaje po odłączeniu atomów wodoru.
+
+```scene
+model: chemia/dysocjacja
+title: 'Kwas = atomy wodoru + reszta kwasowa'
+caption: 'Modele kulkowe sześciu kwasów z lekcji. Wielkości atomów i długości wiązań są umowne. O tym, że odłączone atomy wodoru są w wodzie jonami, dowiesz się w lekcji o dysocjacji.'
+height: 440
+params: { jony: false, rownanie: false }
+controls:
+  - id: zwiazek
+    label: Kwas
+    type: choice
+    options: [{ value: hcl, label: 'HCl' }, { value: hno3, label: 'HNO₃' }, { value: h2so4, label: 'H₂SO₄' }, { value: h2co3, label: 'H₂CO₃' }, { value: h3po4, label: 'H₃PO₄' }, { value: ch3cooh, label: 'CH₃COOH' }]
+  - { id: rozpad, label: Odłącz atomy wodoru (w wodzie), type: toggle, value: false }
+steps:
+  - title: Najprostsza cząsteczka
+    text: 'Chlorowodór to tylko dwa atomy: biały **wodór** i zielony **chlor**. Kreska między nimi to wiązanie. Przerywana ramka otacza **resztę kwasową** – tu jest nią sam atom chloru.'
+    state: { zwiazek: hcl, rozpad: false }
+  - title: W wodzie wodór się odłącza
+    text: 'Gaz $\text{HCl(g)}$ trafił do wody i stał się **kwasem chlorowodorowym** $\text{HCl(aq)}$ – popatrz, jak zmieniła się nazwa nad zlewką. Odłączył się **1** atom wodoru, więc reszta kwasowa $\text{Cl}$ ma wartościowość **I**.'
+    state: { zwiazek: hcl, rozpad: true }
+  - title: Reszta kwasowa z kilku atomów
+    text: 'W kwasie azotowym(V) w ramce zostają cztery atomy: azot i trzy tleny. Atom wodoru jest jeden, więc reszta $\text{NO}_3$ też ma wartościowość **I**.'
+    state: { zwiazek: hno3, rozpad: true }
+  - title: 'Dwa wodory – wartościowość II'
+    text: 'Od cząsteczki kwasu siarkowego(VI) odłączają się **2** atomy wodoru. Reszta kwasowa $\text{SO}_4$ ma więc wartościowość **II**.'
+    state: { zwiazek: h2so4, rozpad: true }
+  - title: 'Trzy wodory – wartościowość III'
+    text: 'Kwas fosforowy(V) oddaje aż **3** atomy wodoru. Reszta $\text{PO}_4$ ma wartościowość **III**.'
+    state: { zwiazek: h3po4, rozpad: true }
+  - title: 'Pułapka: kwas octowy'
+    text: 'W cząsteczce są **4** atomy wodoru, ale odłącza się tylko **jeden** – ten przy tlenie. Trzy wodory przy węglu zostają w ramce. Reszta $\text{CH}_3\text{COO}$ ma wartościowość **I**.'
+    state: { zwiazek: ch3cooh, rozpad: true }
+  - title: Twoja kolej
+    text: 'Przed Tobą kwas węglowy. Ile atomów wodoru się odłączy i jaką wartościowość ma reszta $\text{CO}_3$? Sprawdź przełącznikiem pod sceną.'
+    state: { zwiazek: h2co3, rozpad: false }
+parts:
+  - id: wodor
+    name: Atomy wodoru, które się odłączają
+    text: 'Białe kulki z limonkową obwódką. To one nadają związkowi właściwości kwasowe – w wodzie odłączają się od cząsteczki.'
+  - id: reszta
+    name: Reszta kwasowa
+    text: 'Wszystko, co zostaje z cząsteczki kwasu po oderwaniu atomów wodoru (w ramce). Jej wartościowość równa się liczbie oderwanych atomów wodoru.'
+  - id: woda
+    name: Zlewka z wodą
+    text: 'Atomy wodoru odłączają się dopiero w wodzie. Dlatego gaz chlorowodór $\text{HCl(g)}$ staje się kwasem chlorowodorowym $\text{HCl(aq)}$ dopiero po rozpuszczeniu w wodzie.'
+  - id: rownanie
+    name: Podpis pod zlewką
+    text: 'Wzór reszty kwasowej i jej wartościowość. Porównaj je z tabelą sześciu kwasów w lekcji.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Ten znak zobaczysz na butelkach stężonych kwasów. W pracowni pracuje się z nimi w okularach ochronnych i rękawicach.'
+```
+
 Wyobraź sobie cząsteczkę kwasu jak mały zestaw z dwóch części:
 
 1. **Atomu lub atomów wodoru**, które w wodzie potrafią się odłączyć.
@@ -109,6 +163,61 @@ W chemii szkolnej używamy prostego kodu kolorów dla modeli kulkowych:
 kind: zapamietaj
 title: 'Złota reguła budowy kwasów tlenowych'
 text: 'W cząsteczkach kwasów tlenowych nieorganicznych ($\text{HNO}_3$, $\text{H}_2\text{SO}_4$, $\text{H}_2\text{CO}_3$, $\text{H}_3\text{PO}_4$) **atomy wodoru łączą się z atomem centralnym zawsze przez mostek tlenowy** (`H - O - ...`). Nigdy nie przyczepiaj wodoru bezpośrednio do siarki, azotu, fosforu ani węgla w $\text{H}_2\text{CO}_3$!'
+```
+
+Zanim przejdziesz do schematów, policz wiązania na modelach – każda kreska to jedno wiązanie.
+
+```scene
+model: chemia/dysocjacja
+title: 'Policz wiązania w modelach kwasów'
+caption: 'Modele kulkowo-pręcikowe narysowane na płasko, jak wzory strukturalne z lekcji. Kolory: wodór biały, tlen czerwony, azot niebieski, siarka żółta, fosfor pomarańczowy, chlor zielony, węgiel grafitowy.'
+height: 440
+params: { jony: false, rownanie: false }
+controls:
+  - id: zwiazek
+    label: Kwas
+    type: choice
+    options: [{ value: hcl, label: 'HCl' }, { value: hno3, label: 'HNO₃' }, { value: h2so4, label: 'H₂SO₄' }, { value: h2co3, label: 'H₂CO₃' }, { value: h3po4, label: 'H₃PO₄' }, { value: ch3cooh, label: 'CH₃COOH' }]
+  - { id: rozpad, label: Odłącz atomy wodoru (w wodzie), type: toggle, value: false }
+steps:
+  - title: Jedna kreska
+    text: 'W chlorowodorze wodór i chlor łączy **jedno** wiązanie. Wodór ma wartościowość I, chlor też – każdy ma przy sobie jedną kreskę.'
+    state: { zwiazek: hcl, rozpad: false }
+  - title: Mostek tlenowy
+    text: 'W kwasie siarkowym(VI) żaden wodór nie dotyka siarki. Każdy łączy się z nią **przez tlen**: $\text{H} - \text{O} - \text{S}$. Tak jest we wszystkich kwasach tlenowych.'
+    state: { zwiazek: h2so4, rozpad: false }
+    focus: wodor
+  - title: Sześć kresek przy siarce
+    text: 'Policz kreski przy żółtej kulce: dwie pojedyncze (do tlenów z wodorem) i dwie podwójne (do pozostałych tlenów). Razem $1 + 1 + 2 + 2 = 6$ – siarka ma wartościowość **VI**.'
+    state: { zwiazek: h2so4, rozpad: false }
+  - title: Pięć kresek przy azocie
+    text: 'W kwasie azotowym(V) jest jeden mostek $\text{H} - \text{O} - \text{N}$ i dwa tleny na wiązaniach podwójnych: $1 + 2 + 2 = 5$. Stąd cyfra **(V)** w nazwie.'
+    state: { zwiazek: hno3, rozpad: false }
+  - title: Cztery kreski przy węglu
+    text: 'Kwas węglowy: dwa mostki i jeden tlen na wiązaniu podwójnym, czyli $1 + 1 + 2 = 4$. Węgiel ma wartościowość **IV**.'
+    state: { zwiazek: h2co3, rozpad: false }
+  - title: Trzy mostki przy fosforze
+    text: 'Kwas fosforowy(V) ma trzy grupy $-\text{O}-\text{H}$ i jeden tlen na wiązaniu podwójnym: $1 + 1 + 1 + 2 = 5$.'
+    state: { zwiazek: h3po4, rozpad: false }
+  - title: 'Kwas octowy: dwa węgle'
+    text: 'Lewy węgiel trzyma trzy wodory (grupa $-\text{CH}_3$). Prawy ma tlen na wiązaniu podwójnym i grupę $-\text{O}-\text{H}$ – razem to **grupa karboksylowa** $-\text{COOH}$. Tylko jej wodór ma limonkową obwódkę: tylko on odłącza się w wodzie.'
+    state: { zwiazek: ch3cooh, rozpad: false }
+parts:
+  - id: wodor
+    name: Atomy wodoru, które się odłączają
+    text: 'Białe kulki z limonkową obwódką. To one nadają związkowi właściwości kwasowe – w wodzie odłączają się od cząsteczki.'
+  - id: reszta
+    name: Reszta kwasowa
+    text: 'Wszystko, co zostaje z cząsteczki kwasu po oderwaniu atomów wodoru (w ramce). Jej wartościowość równa się liczbie oderwanych atomów wodoru.'
+  - id: woda
+    name: Zlewka z wodą
+    text: 'Atomy wodoru odłączają się dopiero w wodzie. Dlatego gaz chlorowodór $\text{HCl(g)}$ staje się kwasem chlorowodorowym $\text{HCl(aq)}$ dopiero po rozpuszczeniu w wodzie.'
+  - id: rownanie
+    name: Podpis pod zlewką
+    text: 'Wzór reszty kwasowej i jej wartościowość. Porównaj je z tabelą sześciu kwasów w lekcji.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Ten znak zobaczysz na butelkach stężonych kwasów. W pracowni pracuje się z nimi w okularach ochronnych i rękawicach.'
 ```
 
 Sprawdźmy krok po kroku schematy wszystkich sześciu cząsteczek – policz kreski (wiązania) przy każdym atomie, aby upewnić się, że zgadza się jego wartościowość!

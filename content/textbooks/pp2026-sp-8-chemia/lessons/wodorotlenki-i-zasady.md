@@ -18,6 +18,60 @@ Za właściwości wszystkich tych substancji odpowiada inna wielka rodzina zwią
 
 ## Budowa jonowa wodorotlenków – kation metalu i anion OH⁻
 
+Zacznij od obrazu: jeden kation metalu i tyle anionów $\text{OH}^-$, ile wynosi jego ładunek.
+
+```scene
+model: chemia/dysocjacja
+title: 'Wodorotlenek: kation metalu i aniony OH⁻'
+caption: 'Scena pokazuje jeden kation metalu i przypadające na niego aniony. W prawdziwym krysztale takich jonów są miliardy, ułożone w regularną sieć. Wielkości jonów są umowne.'
+height: 440
+params: { jony: true, rownanie: false, rozpad: false }
+controls:
+  - id: zwiazek
+    label: Wodorotlenek
+    type: choice
+    options: [{ value: naoh, label: 'NaOH' }, { value: koh, label: 'KOH' }, { value: caoh2, label: 'Ca(OH)₂' }, { value: aloh3, label: 'Al(OH)₃' }, { value: cuoh2, label: 'Cu(OH)₂' }, { value: feoh3, label: 'Fe(OH)₃' }]
+steps:
+  - title: Dwa jony
+    text: 'Wodorotlenek sodu: fioletowy **kation** $\text{Na}^+$ i jeden **anion wodorotlenkowy** $\text{OH}^-$. Plus i minus się równoważą – związek jest obojętny.'
+    state: { zwiazek: naoh }
+  - title: Anion z dwóch atomów
+    text: 'Anion $\text{OH}^-$ to tlen i wodór związane na stałe. Cała para niesie **jeden** ładunek ujemny, dlatego grupa $\text{OH}$ ma wartościowość I.'
+    state: { zwiazek: naoh }
+    focus: grupa-oh
+  - title: 'Ładunek 2+ potrzebuje dwóch anionów'
+    text: 'Kation wapnia ma ładunek $2+$. Żeby go zrównoważyć, potrzeba **dwóch** anionów $\text{OH}^-$. Stąd nawias i dwójka we wzorze $\text{Ca(OH)}_2$.'
+    state: { zwiazek: caoh2 }
+  - title: 'Ładunek 3+ – trzy aniony'
+    text: 'Glin tworzy kation $\text{Al}^{3+}$, więc wokół niego stoją **trzy** aniony $\text{OH}^-$: $\text{Al(OH)}_3$.'
+    state: { zwiazek: aloh3 }
+  - title: Liczba za nawiasem zdradza metal
+    text: 'We wzorze $\text{Cu(OH)}_2$ są dwie grupy $\text{OH}$, więc miedź ma tu wartościowość II. Miedź ma zmienną wartościowość, dlatego podajemy ją w nazwie: wodorotlenek miedzi**(II)**.'
+    state: { zwiazek: cuoh2 }
+  - title: Twoja kolej
+    text: 'Wybierz pod sceną $\text{KOH}$ i $\text{Fe(OH)}_3$. Zanim klikniesz, powiedz, ile anionów $\text{OH}^-$ zobaczysz przy kationie.'
+    state: { zwiazek: koh }
+parts:
+  - id: metal
+    name: Kation metalu
+    text: 'Jon dodatni. Liczba przy plusie to jego ładunek – taka sama jak wartościowość metalu.'
+  - id: grupa-oh
+    name: Anion wodorotlenkowy
+    text: 'Atom tlenu i atom wodoru związane na stałe. Cała para ma ładunek $1-$, dlatego grupa $\text{OH}$ ma zawsze wartościowość I.'
+  - id: woda
+    name: Zlewka z wodą
+    text: 'Woda rozdziela jony tylko tych wodorotlenków, które się w niej rozpuszczają.'
+  - id: osad
+    name: Osad
+    text: 'Wodorotlenek, który nie rozpuszcza się w wodzie, opada na dno. Jony zostają razem, więc **zasada nie powstaje**.'
+  - id: rownanie
+    name: Podpis pod zlewką
+    text: 'Jony tworzące wodorotlenek i wartościowość metalu albo to, co stało się z wodorotlenkiem w wodzie.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Wodorotlenki metali 1. i 2. grupy oraz ich roztwory niszczą skórę i oczy. Pracuje się z nimi w okularach ochronnych i rękawicach.'
+```
+
 Przypomnijmy od zera, czym jest **związek jonowy**. Zamiast pojedynczych, oddzielnych cząsteczek mamy w nim ciasno ułożoną, regularną sieć naprzemiennych drobin obdarzonych ładunkiem elektrycznym:
 
 - **kationów** – jonów o ładunku **dodatnim** (w wodorotlenkach są to zawsze **kationy metalu**, np. $\text{Na}^+$, $\text{Ca}^{2+}$, $\text{Al}^{3+}$),
@@ -90,6 +144,63 @@ Sprawdźmy ten mechanizm na dziewięciu najczęściej spotykanych wodorotlenkach
 ## Wodorotlenek a zasada – czy to to samo?
 
 W codziennej mowie te dwa słowa bywają mylone, ale w chemii różnica między nimi jest krystalicznie wyraźna i bardzo ważna!
+
+Sprawdź to najpierw w scenie: wsyp wodorotlenek do wody i patrz, co dzieje się z jonami.
+
+```scene
+model: chemia/dysocjacja
+title: 'Wodorotlenek czy zasada? Wsyp do wody'
+caption: 'Model jednej porcji jonów. Wodorotlenki glinu, miedzi(II) i żelaza(III) są praktycznie nierozpuszczalne; wodorotlenek wapnia rozpuszcza się słabo. Barwy osadów: $\text{Cu(OH)}_2$ niebieski, $\text{Fe(OH)}_3$ rdzawobrązowy, $\text{Al(OH)}_3$ biały.'
+height: 440
+params: { jony: true, rownanie: false }
+controls:
+  - id: zwiazek
+    label: Wodorotlenek
+    type: choice
+    options: [{ value: naoh, label: 'NaOH' }, { value: koh, label: 'KOH' }, { value: caoh2, label: 'Ca(OH)₂' }, { value: aloh3, label: 'Al(OH)₃' }, { value: cuoh2, label: 'Cu(OH)₂' }, { value: feoh3, label: 'Fe(OH)₃' }]
+  - { id: rozpad, label: Wsyp do wody, type: toggle, value: false }
+steps:
+  - title: Suchy wodorotlenek sodu
+    text: 'Stały $\text{NaOH}$: jony $\text{Na}^+$ i $\text{OH}^-$ trzymają się razem. To **wodorotlenek**, jeszcze nie zasada. Zwróć uwagę na znak – jest żrący.'
+    state: { zwiazek: naoh, rozpad: false }
+  - title: W wodzie jony się rozchodzą
+    text: 'Wodorotlenek sodu rozpuścił się, a jony pływają osobno. Taki roztwór to **zasada sodowa** $\text{NaOH(aq)}$ – nazwa nad zlewką się zmieniła.'
+    state: { zwiazek: naoh, rozpad: true }
+  - title: Wodorotlenek miedzi(II)
+    text: 'Teraz $\text{Cu(OH)}_2$. Budowa jest podobna: kation $\text{Cu}^{2+}$ i dwa aniony $\text{OH}^-$. Jak myślisz, co stanie się w wodzie?'
+    state: { zwiazek: cuoh2, rozpad: false }
+  - title: Niebieski osad na dnie
+    text: 'Wodorotlenek miedzi(II) **nie rozpuszcza się**. Opada na dno jako niebieski osad, a jony zostają razem. To wodorotlenek, ale **nie zasada**.'
+    state: { zwiazek: cuoh2, rozpad: true }
+  - title: Wodorotlenek wapnia
+    text: 'Wodorotlenek metalu 2. grupy. Rozpuszcza się słabo, ale to, co przeszło do roztworu, rozpada się na $\text{Ca}^{2+}$ i dwa $\text{OH}^-$. Powstaje zasada wapniowa, czyli **woda wapienna**.'
+    state: { zwiazek: caoh2, rozpad: true }
+  - title: Spoza 1. i 2. grupy
+    text: 'Wodorotlenek żelaza(III) zachowuje się jak wodorotlenek miedzi(II): rdzawy osad, żadnej zasady.'
+    state: { zwiazek: feoh3, rozpad: true }
+  - title: Twoja kolej
+    text: 'Przewidź, co stanie się z $\text{KOH}$ i z $\text{Al(OH)}_3$. Potem wybierz je pod sceną i wsyp do wody.'
+    state: { zwiazek: koh, rozpad: false }
+parts:
+  - id: metal
+    name: Kation metalu
+    text: 'Jon dodatni. Liczba przy plusie to jego ładunek – taka sama jak wartościowość metalu.'
+  - id: grupa-oh
+    name: Anion wodorotlenkowy
+    text: 'Atom tlenu i atom wodoru związane na stałe. Cała para ma ładunek $1-$, dlatego grupa $\text{OH}$ ma zawsze wartościowość I.'
+  - id: woda
+    name: Zlewka z wodą
+    text: 'Woda rozdziela jony tylko tych wodorotlenków, które się w niej rozpuszczają.'
+  - id: osad
+    name: Osad
+    text: 'Wodorotlenek, który nie rozpuszcza się w wodzie, opada na dno. Jony zostają razem, więc **zasada nie powstaje**.'
+  - id: rownanie
+    name: Podpis pod zlewką
+    text: 'Jony tworzące wodorotlenek i wartościowość metalu albo to, co stało się z wodorotlenkiem w wodzie.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Wodorotlenki metali 1. i 2. grupy oraz ich roztwory niszczą skórę i oczy. Pracuje się z nimi w okularach ochronnych i rękawicach.'
+```
 
 Wsyp do jednej zlewki z wodą kilka białych granulek wodorotlenku sodu ($\text{NaOH}$), a do drugiej – odrobinę niebieskiego, galaretowatego osadu wodorotlenku miedzi(II) ($\text{Cu(OH)}_2$). Po zamieszaniu zobaczysz ogromną różnicę:
 - wodorotlenek sodu błyskawicznie **rozpuści się w wodzie**, tworząc klarowny, śliski w dotyku roztwór – **zasadę sodową** $\text{NaOH(aq)}$,

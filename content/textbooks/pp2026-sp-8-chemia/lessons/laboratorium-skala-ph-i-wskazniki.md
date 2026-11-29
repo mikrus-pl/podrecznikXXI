@@ -20,6 +20,64 @@ W pracowni chemicznej obowiązuje żelazna zasada: **żadnej substancji nie woln
 
 Wiemy już z poprzedniej lekcji, że o odczynie decyduje to, których jonów jest więcej: kationów wodoru $\text{H}^+$ czy anionów wodorotlenkowych $\text{OH}^-$. Żeby nie trzeba było zapisywać bardzo długich ułamków (np. $0{,}0000001$), chemicy wprowadzili wygodną skalę liczbową od **$0$ do $14$**, zwaną **skalą pH**:
 
+Przesuń suwak i zobacz, jak liczba pH wiąże się z jonami w roztworze.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Skala pH: od soku żołądkowego do środka do rur'
+caption: 'Wartości pH produktów są typowe, jak w tabeli wyników w tej lekcji. Liczby jonów w lupie są umowne: naprawdę każdy stopień pH to dziesięciokrotna zmiana liczby jonów $\text{H}^+$.'
+height: 460
+params: { widok: skala, wskaznik: papierek }
+controls:
+  - { id: ph, label: pH roztworu, type: slider, min: 0, max: 14, step: 0.5, value: 7 }
+steps:
+  - title: Środek skali
+    text: 'Woda destylowana: $\text{pH} = 7$. W lupie tyle samo jonów $\text{H}^+$ co $\text{OH}^-$ – odczyn **obojętny**. Papierek uniwersalny jest żółtozielony.'
+    state: { ph: 7 }
+  - title: W lewo – kwasy
+    text: 'Sok z cytryny ma pH ok. $2{,}5$. Wskazówka pojechała w lewo, a w lupie przybyło kationów $\text{H}^+$. Papierek zrobił się czerwony.'
+    state: { ph: 2.5 }
+    focus: jon-h
+  - title: Im mniej, tym kwaśniej
+    text: 'Sok żołądkowy: pH ok. $1{,}5$. Niższa liczba to **silniej** kwasowy roztwór. Pojawił się znak ostrzegawczy – tak kwaśne roztwory są żrące.'
+    state: { ph: 1.5 }
+  - title: W prawo – zasady
+    text: 'Roztwór sody oczyszczonej: pH ok. $8{,}5$. Teraz przewagę mają aniony $\text{OH}^-$, a papierek jest zielononiebieski.'
+    state: { ph: 8.5 }
+    focus: jon-oh
+  - title: Koniec skali
+    text: 'Środek do udrażniania rur z $\text{NaOH}$: pH ok. $13{,}5$. Silna zasada jest równie niebezpieczna jak silny kwas.'
+    state: { ph: 13.5 }
+  - title: Twoja kolej
+    text: 'Klikaj kropki na skali albo przesuwaj suwak. Znajdź kawę, colę i wodę z mydłem. Który z tych roztworów jest najbardziej kwasowy?'
+    state: { ph: 5 }
+parts:
+  - id: skala
+    name: Skala pH
+    text: 'Liczby od 0 do 14. Limonkowa wskazówka pokazuje pH roztworu w zlewce. Pasek ma barwy, jakie wybrany wskaźnik przyjmuje przy kolejnych wartościach pH.'
+  - id: produkty
+    name: Produkty z lekcji
+    text: 'Kropki na skali to typowe wartości pH: sok żołądkowy, sok z cytryny, ocet i cola, kawa, woda destylowana, woda z kranu, soda oczyszczona, woda z mydłem, środek do udrażniania rur. Kliknij kropkę, żeby zbadać produkt.'
+  - id: wskaznik
+    name: Wskaźnik
+    text: 'Nazwa wskaźnika i jego barwa w badanym roztworze. Papierek uniwersalny pokazany jest obok zlewki – nanosi się na niego kroplę roztworu bagietką.'
+  - id: zlewka
+    name: Zlewka z roztworem
+    text: 'Po dodaniu ciekłego wskaźnika roztwór przyjmuje jego barwę. Z papierkiem uniwersalnym roztwór w zlewce zostaje bezbarwny.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w roztworze. Liczby jonów są umowne.'
+  - id: jon-h
+    name: Kation wodoru
+    text: 'Im niższe pH, tym więcej jonów $\text{H}^+$. Naprawdę każdy stopień pH w dół to **10 razy** więcej tych jonów – tego w lupie nie da się narysować.'
+  - id: jon-oh
+    name: Anion wodorotlenkowy
+    text: 'Im wyższe pH, tym większa przewaga jonów $\text{OH}^-$.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Roztwory o bardzo niskim albo bardzo wysokim pH są żrące. Takich substancji nie bada się w domu.'
+```
+
 - **$\text{pH} < 7$** – **odczyn kwasowy** (przewaga kationów $\text{H}^+$). Im mniejsza liczba (bliżej $0$), tym silniej kwasowy jest roztwór!
 - **$\text{pH} = 7$** – **odczyn obojętny** (tyle samo $\text{H}^+$ co $\text{OH}^-$, np. czysta woda destylowana).
 - **$\text{pH} > 7$** – **odczyn zasadowy** (przewaga anionów $\text{OH}^-$). Im większa liczba (bliżej $14$), tym silniej zasadowy jest roztwór!
@@ -43,6 +101,73 @@ text: 'Skala pH nie rośnie jednostajnie jak linijka – każdy pojedynczy stopi
 ## Chemiczne detektory koloru – jak działają wskaźniki?
 
 **Wskaźniki kwasowo-zasadowe (indykatory)** to substancje barwne, których cząsteczki delikatnie zmieniają swoją budowę w obecności jonów $\text{H}^+$ lub $\text{OH}^-$ – a wraz ze zmianą budowy natychmiast **zmieniają kolor**!
+
+Każdy wskaźnik maluje skalę pH po swojemu – porównaj je w scenie.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Cztery wskaźniki, jeden roztwór'
+caption: 'Pasek skali pokazuje barwy wybranego wskaźnika przy kolejnych wartościach pH (odcienie przybliżone). Fenoloftaleina maliny nabiera dopiero od pH ok. 8,2; oranż metylowy zmienia barwę między pH ok. 3,1 a 4,4.'
+height: 460
+params: { widok: skala }
+controls:
+  - id: wskaznik
+    label: Wskaźnik
+    type: choice
+    options: [{ value: papierek, label: papierek uniwersalny }, { value: fenoloftaleina, label: fenoloftaleina }, { value: oranz, label: oranż metylowy }, { value: kapusta, label: wywar z czerwonej kapusty }]
+  - { id: ph, label: pH roztworu, type: slider, min: 0, max: 14, step: 0.5, value: 7 }
+steps:
+  - title: Fenoloftaleina w kwasie
+    text: 'Sok z cytryny z kroplą fenoloftaleiny: roztwór zostaje **bezbarwny**.'
+    state: { wskaznik: fenoloftaleina, ph: 2.5 }
+  - title: Fenoloftaleina w wodzie
+    text: 'Woda destylowana – też **bezbarwna**! Sama fenoloftaleina nie odróżni kwasu od wody. Popatrz na pasek skali: cała lewa strona jest bezbarwna.'
+    state: { wskaznik: fenoloftaleina, ph: 7 }
+    focus: skala
+  - title: Fenoloftaleina w zasadzie
+    text: 'Woda z mydłem: roztwór robi się **malinowy**. Fenoloftaleina wykrywa wyłącznie odczyn zasadowy.'
+    state: { wskaznik: fenoloftaleina, ph: 9.5 }
+  - title: Oranż metylowy w kwasie
+    text: 'W soku z cytryny oranż metylowy jest **czerwony**.'
+    state: { wskaznik: oranz, ph: 2.5 }
+  - title: Oranż metylowy w wodzie i w zasadzie
+    text: 'W wodzie destylowanej barwa jest pośrednia – w szkolnej tabeli zapisujemy ją jako **pomarańczową**, w zasadach jako **żółtą**. Pasek skali pokazuje dokładniej: oranż zmienia barwę już między pH $3{,}1$ a $4{,}4$, dlatego w wodzie widzisz odcień żółtopomarańczowy.'
+    state: { wskaznik: oranz, ph: 7 }
+  - title: Wywar z czerwonej kapusty
+    text: 'W wodzie jest **fioletowy**. To wskaźnik pełnozakresowy – jego pasek ma wiele barw, podobnie jak papierek uniwersalny.'
+    state: { wskaznik: kapusta, ph: 7 }
+  - title: Kapusta w kwasie i w zasadzie
+    text: 'W wodzie z mydłem wywar jest **zielony**. Przesuń suwak w lewo: przy soku z cytryny zrobi się czerwonoróżowy.'
+    state: { wskaznik: kapusta, ph: 9.5 }
+  - title: Twoja kolej
+    text: 'Wybierz papierek uniwersalny i zbadaj kolejno produkty z kropek na skali. Porównaj barwy z tabelą wyników poniżej.'
+    state: { wskaznik: papierek, ph: 3 }
+parts:
+  - id: skala
+    name: Skala pH
+    text: 'Liczby od 0 do 14. Limonkowa wskazówka pokazuje pH roztworu w zlewce. Pasek ma barwy, jakie wybrany wskaźnik przyjmuje przy kolejnych wartościach pH.'
+  - id: produkty
+    name: Produkty z lekcji
+    text: 'Kropki na skali to typowe wartości pH: sok żołądkowy, sok z cytryny, ocet i cola, kawa, woda destylowana, woda z kranu, soda oczyszczona, woda z mydłem, środek do udrażniania rur. Kliknij kropkę, żeby zbadać produkt.'
+  - id: wskaznik
+    name: Wskaźnik
+    text: 'Nazwa wskaźnika i jego barwa w badanym roztworze. Papierek uniwersalny pokazany jest obok zlewki – nanosi się na niego kroplę roztworu bagietką.'
+  - id: zlewka
+    name: Zlewka z roztworem
+    text: 'Po dodaniu ciekłego wskaźnika roztwór przyjmuje jego barwę. Z papierkiem uniwersalnym roztwór w zlewce zostaje bezbarwny.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w roztworze. Liczby jonów są umowne.'
+  - id: jon-h
+    name: Kation wodoru
+    text: 'Im niższe pH, tym więcej jonów $\text{H}^+$. Naprawdę każdy stopień pH w dół to **10 razy** więcej tych jonów – tego w lupie nie da się narysować.'
+  - id: jon-oh
+    name: Anion wodorotlenkowy
+    text: 'Im wyższe pH, tym większa przewaga jonów $\text{OH}^-$.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Roztwory o bardzo niskim albo bardzo wysokim pH są żrące. Takich substancji nie bada się w domu.'
+```
 
 W pracowni (i w domowej kuchni) najczęściej korzystamy z czterech wskaźników. Warto dobrze poznać ich kolory, bo każdy działa trochę inaczej:
 

@@ -24,6 +24,76 @@ Pamiętasz już z poprzednich lekcji, skąd bierze się odczyn roztworu wodnego:
 - w roztworze **kwasu** pływają kationy wodoru $\text{H}^+$ (oraz aniony reszty kwasowej),
 - w roztworze **zasady** pływają aniony wodorotlenkowe $\text{OH}^-$ (oraz kationy metalu).
 
+Zajrzyj do zlewki przez „lupę” i dodawaj kwas po jednej kropli.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Każdy H⁺ znajduje swój OH⁻'
+caption: 'Model: w zlewce jest 5 porcji jonów $\text{OH}^-$, a każda kropla kwasu wnosi 1 porcję jonów $\text{H}^+$ (w prawdziwym doświadczeniu kropli potrzeba więcej). pH policzono dla rozcieńczonych roztworów mocnego kwasu i mocnej zasady.'
+height: 460
+params: { widok: zobojetnianie, wskaznik: brak, kierunek: kwas-do-zasady }
+controls:
+  - { id: krople, label: Wkroplone krople, type: slider, min: 0, max: 8, step: 1, value: 0 }
+  - { id: wkraplanie, label: Wkraplaj, type: toggle, value: false }
+  - { id: sol, label: Pokaż jony soli, type: toggle, value: false }
+steps:
+  - title: Na początku sama zasada
+    text: 'W zlewce jest zasada sodowa. W lupie widać 5 anionów $\text{OH}^-$ i ani jednego kationu $\text{H}^+$. Wskazówka stoi wysoko – odczyn zasadowy.'
+    state: { krople: 0, wkraplanie: false, sol: false }
+    focus: jon-oh
+  - title: Pierwsza kropla kwasu
+    text: 'Kropla wniosła jon $\text{H}^+$. Natychmiast połączył się z jednym $\text{OH}^-$ – w limonkowej obwódce widać nową cząsteczkę **wody**. Anionów $\text{OH}^-$ zostało 4.'
+    state: { krople: 1, wkraplanie: false, sol: false }
+  - title: Kolejne krople
+    text: 'Po czterech kroplach został jeden $\text{OH}^-$. pH spadło tylko trochę – roztwór wciąż jest zasadowy.'
+    state: { krople: 4, wkraplanie: false, sol: false }
+  - title: Punkt zobojętnienia
+    text: 'Piąta kropla: **wszystkie** jony $\text{H}^+$ i $\text{OH}^-$ połączyły się w pary. Nie ma nadmiaru żadnego z nich, a wskazówka skoczyła dokładnie na $\text{pH} = 7$.'
+    state: { krople: 5, wkraplanie: false, sol: false }
+  - title: Co zostało w roztworze?
+    text: 'Włączone jony soli: kationy $\text{Na}^+$ z zasady i aniony $\text{Cl}^-$ z kwasu. Nie reagowały – pływają dalej. Razem z wodą to roztwór **chlorku sodu**.'
+    state: { krople: 5, wkraplanie: false, sol: true }
+    focus: sol
+  - title: O jedną kroplę za dużo
+    text: 'Szósta kropla nie ma już z czym reagować. Jej jon $\text{H}^+$ zostaje wolny i odczyn od razu robi się **kwasowy**.'
+    state: { krople: 6, wkraplanie: false, sol: false }
+    focus: jon-h
+  - title: Twoja kolej
+    text: 'Cofnij suwak na 0 i włącz „Wkraplaj”. Zatrzymaj wkraplanie dokładnie w punkcie zobojętnienia.'
+    state: { krople: 0, wkraplanie: false, sol: false }
+parts:
+  - id: pipeta
+    name: Pipeta
+    text: 'Wkrapla roztwór po jednej kropli. W tym modelu każda kropla wnosi jedną porcję jonów.'
+  - id: zlewka
+    name: Zlewka
+    text: 'Na początku jest w niej rozcieńczony roztwór podpisany wzorem. Barwa zależy od wskaźnika i od pH.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w roztworze. Jedna drobina w lupie to jedna porcja jonów z modelu.'
+  - id: jon-oh
+    name: Anion wodorotlenkowy
+    text: 'Jony $\text{OH}^-$ z zasady sodowej. Każdy może połączyć się z jednym jonem $\text{H}^+$.'
+  - id: jon-h
+    name: Kation wodoru
+    text: 'Jony $\text{H}^+$ z kwasu chlorowodorowego. Wolne zostają dopiero wtedy, gdy zabraknie dla nich jonów $\text{OH}^-$.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Cząsteczka w limonkowej obwódce powstała w reakcji: $\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}$. Blade cząsteczki to woda, która była w roztworze od początku.'
+  - id: sol
+    name: Jony soli
+    text: 'Kationy $\text{Na}^+$ z zasady i aniony $\text{Cl}^-$ z kwasu nie biorą udziału w reakcji. Po odparowaniu wody utworzą kryształki chlorku sodu.'
+  - id: wskaznik
+    name: Wskaźnik
+    text: 'Fenoloftaleina jest malinowa tylko w odczynie zasadowym. Papierek uniwersalny pozwala odczytać przybliżone pH.'
+  - id: skala
+    name: Skala pH
+    text: 'Wskazówka pokazuje pH roztworu w zlewce. W punkcie zobojętnienia mocnego kwasu mocną zasadą stoi dokładnie na 7.'
+  - id: piktogram
+    name: Substancje żrące
+    text: 'Kwas solny i zasada sodowa są żrące. Okulary ochronne i rękawiczki; w razie zachlapania skórę spłukuje się dużą ilością zimnej wody i powiadamia osobę prowadzącą.'
+```
+
 Kiedy wlewasz kwas do zasady, jony $\text{H}^+$ i $\text{OH}^-$ natychmiast się spotykają i łączą ze sobą. Każdy jon $\text{H}^+$ ma ładunek dodatni $+1$, a każdy jon $\text{OH}^-$ ładunek ujemny $-1$. Razem tworzą elektrycznie obojętną, doskonale znaną cząsteczkę **wody**:
 
 $$\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}$$
@@ -43,6 +113,81 @@ $$\text{kwas} + \text{wodorotlenek} \longrightarrow \text{sól} + \text{woda}$$
 ## Doświadczenie: polowanie na znikający malinowy kolor
 
 W bezbarwnej wodzie ani kwas solny, ani zasada sodowa nie mają koloru. Skąd więc wiadomo, w której dokładnie sekundzie wszystkie jony $\text{OH}^-$ zostały już zobojętnione? Pomaga **wskaźnik kwasowo-zasadowy** – najlepiej **fenoloftaleina**, która w środowisku zasadowym świeci intensywnie malinowo, a w obojętnym i kwasowym jest całkowicie bezbarwna.
+
+Najpierw prześledź przebieg doświadczenia w scenie – z fenoloftaleiną w zlewce.
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Polowanie na znikający malinowy kolor'
+caption: 'Doświadczenie wykonuje się w szkolnej pracowni, w okularach ochronnych i rękawiczkach. Model: zasadę w zlewce zobojętnia 5 kropli kwasu (naprawdę potrzeba ich więcej); barwy wskaźników przybliżone.'
+height: 460
+params: { widok: zobojetnianie }
+controls:
+  - { id: krople, label: Wkroplone krople, type: slider, min: 0, max: 8, step: 1, value: 0 }
+  - { id: wkraplanie, label: Wkraplaj, type: toggle, value: false }
+  - id: wskaznik
+    label: Wskaźnik
+    type: choice
+    options: [{ value: fenoloftaleina, label: fenoloftaleina }, { value: papierek, label: papierek uniwersalny }]
+  - id: kierunek
+    label: Co wkraplasz
+    type: choice
+    options: [{ value: kwas-do-zasady, label: kwas do zasady }, { value: zasada-do-kwasu, label: zasadę do kwasu }]
+steps:
+  - title: Najpierw bezpieczeństwo
+    text: 'Zasada sodowa i kwas solny są **żrące** – stąd znak przy zlewce. W pracowni: okulary ochronne i rękawiczki.'
+    state: { krople: 0, wkraplanie: false, wskaznik: fenoloftaleina, kierunek: kwas-do-zasady }
+    focus: piktogram
+  - title: Zasada z fenoloftaleiną
+    text: 'W zlewce jest rozcieńczona zasada sodowa z kilkoma kroplami fenoloftaleiny. Roztwór jest **malinowy** – odczyn zasadowy.'
+    state: { krople: 0, wkraplanie: false, wskaznik: fenoloftaleina, kierunek: kwas-do-zasady }
+  - title: Wkraplamy kwas
+    text: 'Pipeta dodaje kwas chlorowodorowy kropla po kropli. Jonów $\text{OH}^-$ ubywa, ale dopóki choć trochę ich zostało, roztwór jest malinowy.'
+    state: { krople: 0, wkraplanie: true, do: 4, wskaznik: fenoloftaleina, kierunek: kwas-do-zasady }
+  - title: Jedna kropla i kolor znika
+    text: 'Piąta kropla związała ostatnie jony $\text{OH}^-$. Roztwór **nagle się odbarwił** – to moment zobojętnienia. Tu kończymy wkraplanie.'
+    state: { krople: 5, wkraplanie: false, wskaznik: fenoloftaleina, kierunek: kwas-do-zasady }
+  - title: Sprawdzamy papierkiem
+    text: 'Bezbarwna fenoloftaleina mówi tylko, że roztwór nie jest zasadowy. Papierek uniwersalny jest żółtozielony: $\text{pH} \approx 7$, odczyn obojętny.'
+    state: { krople: 5, wkraplanie: false, wskaznik: papierek, kierunek: kwas-do-zasady }
+  - title: A gdyby wpadła kropla za dużo?
+    text: 'Fenoloftaleina nadal byłaby bezbarwna, ale papierek pokazuje czerwień: $\text{pH} < 7$, czyli nadmiar kwasu. Dlatego pod koniec wkrapla się bardzo ostrożnie.'
+    state: { krople: 6, wkraplanie: false, wskaznik: papierek, kierunek: kwas-do-zasady }
+  - title: Twoja kolej – odwrotnie
+    text: 'Teraz w zlewce jest kwas, a w pipecie zasada. Przewidź: po której kropli fenoloftaleina zrobi się malinowa? Włącz „Wkraplaj” i sprawdź.'
+    state: { krople: 0, wkraplanie: false, wskaznik: fenoloftaleina, kierunek: zasada-do-kwasu }
+parts:
+  - id: pipeta
+    name: Pipeta
+    text: 'Wkrapla roztwór po jednej kropli. W tym modelu każda kropla wnosi jedną porcję jonów.'
+  - id: zlewka
+    name: Zlewka
+    text: 'Na początku jest w niej rozcieńczony roztwór podpisany wzorem. Barwa zależy od wskaźnika i od pH.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w roztworze. Jedna drobina w lupie to jedna porcja jonów z modelu.'
+  - id: jon-oh
+    name: Anion wodorotlenkowy
+    text: 'Jony $\text{OH}^-$ z zasady sodowej. Każdy może połączyć się z jednym jonem $\text{H}^+$.'
+  - id: jon-h
+    name: Kation wodoru
+    text: 'Jony $\text{H}^+$ z kwasu chlorowodorowego. Wolne zostają dopiero wtedy, gdy zabraknie dla nich jonów $\text{OH}^-$.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Cząsteczka w limonkowej obwódce powstała w reakcji: $\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}$. Blade cząsteczki to woda, która była w roztworze od początku.'
+  - id: sol
+    name: Jony soli
+    text: 'Kationy $\text{Na}^+$ z zasady i aniony $\text{Cl}^-$ z kwasu nie biorą udziału w reakcji. Po odparowaniu wody utworzą kryształki chlorku sodu.'
+  - id: wskaznik
+    name: Wskaźnik
+    text: 'Fenoloftaleina jest malinowa tylko w odczynie zasadowym. Papierek uniwersalny pozwala odczytać przybliżone pH.'
+  - id: skala
+    name: Skala pH
+    text: 'Wskazówka pokazuje pH roztworu w zlewce. W punkcie zobojętnienia mocnego kwasu mocną zasadą stoi dokładnie na 7.'
+  - id: piktogram
+    name: Substancje żrące
+    text: 'Kwas solny i zasada sodowa są żrące. Okulary ochronne i rękawiczki; w razie zachlapania skórę spłukuje się dużą ilością zimnej wody i powiadamia osobę prowadzącą.'
+```
 
 **Sprzęt i odczynniki:** zlewka (lub kolba stożkowa), pipeta, bagietka szklana, parownica, palnik z trójnogiem i siatką (lub płyta grzewcza), okulary ochronne i rękawiczki; rozcieńczony roztwór $\text{NaOH(aq)}$, rozcieńczony roztwór $\text{HCl(aq)}$, roztwór fenoloftaleiny, uniwersalne papierki wskaźnikowe ze skalą barwną.
 
