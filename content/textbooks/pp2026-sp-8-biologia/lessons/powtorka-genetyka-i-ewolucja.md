@@ -51,6 +51,66 @@ done: Mapa rozdziału opanowana!
 | **mukowiscydoza / hemofilia** | **mukowiscydoza** – autosom, gęsty śluz, chorują po równo obie płcie | **hemofilia** – chromosom X, krzepnięcie krwi, znacznie częściej chłopcy |
 | **dobór naturalny / sztuczny** | **naturalny** – wybiera środowisko (przetrwanie w naturze) | **sztuczny** – wybiera człowiek (cechy użytkowe lub ozdobne) |
 
+```scene
+model: biologia/dna-i-mutacje
+title: 'Przypomnij i sprawdź: od litery w DNA do cechy'
+caption: 'Model uproszczony: 12 szczebli DNA z milionów, w nim jeden krótki „gen”. W tym modelu każda zmiana litery w genie zmienia białko – w rzeczywistości nie każda.'
+height: 460
+start: steps
+params: { widok: 3, mutacja: brak, przyklad: barwnik }
+steps:
+  - title: 'Przypomnij: DNA → białko → cecha'
+    text: 'Dwie nici, pary liter $A$–$T$ i $G$–$C$, a zaznaczony odcinek to **gen** – przepis na białko. Białko wytwarza barwnik, więc zając jest brązowy.'
+    state: { widok: 3, przyklad: barwnik, mutacja: brak }
+  - title: 'Pytanie 1'
+    text: 'Przy kopiowaniu DNA zmieni się jedna litera **poza genem**. Co stanie się z białkiem i z barwą sierści? Odpowiedz, zanim przejdziesz dalej.'
+    focus: gen
+    state: { widok: 3, przyklad: barwnik, mutacja: brak }
+  - title: 'Sprawdź: nic się nie zmienia'
+    text: 'Przepis na białko jest nietknięty, więc białko i cecha zostają takie same. To **mutacja neutralna** – takich jest najwięcej.'
+    state: { widok: 3, przyklad: barwnik, mutacja: poza }
+  - title: 'Pytanie 2'
+    text: 'A jeśli litera zmieni się **w genie** barwnika? I kiedy taka zmiana może przejść na potomstwo?'
+    focus: gen
+    state: { widok: 3, przyklad: barwnik, mutacja: brak }
+  - title: 'Sprawdź: inne białko, inna cecha'
+    text: 'Zmienione białko nie wytwarza barwnika – zając jest biały (albinizm). Na potomstwo mutacja przechodzi tylko wtedy, gdy zaszła w **komórkach rozrodczych**.'
+    state: { widok: 3, przyklad: barwnik, mutacja: gen }
+parts:
+  - id: chromosom
+    name: Chromosom
+    text: 'Długa nić DNA ciasno nawinięta na białka. Ramka i przerywane linie pokazują, który kawałek oglądasz w powiększeniu.'
+  - id: nici
+    name: Dwie nici
+    text: 'DNA ma **dwie nici** biegnące obok siebie jak boki drabiny. W komórce ta drabina jest jeszcze skręcona w podwójną helisę – tu ją rozprostowano.'
+  - id: pary-zasad
+    name: Pary liter
+    text: 'Szczeble drabiny. Każdy tworzą dwie cegiełki: **A zawsze z T**, a **G zawsze z C**. Kolejność liter wzdłuż nici to zapis informacji genetycznej.'
+  - id: gen
+    name: Gen
+    text: 'Odcinek DNA, który jest przepisem na jedno białko. Prawdziwy gen ma zwykle tysiące liter, a nie siedem.'
+  - id: mutacja
+    name: Mutacja
+    text: 'Trwała zmiana w zapisie DNA – tutaj zamiana jednej litery. Druga litera ze szczebla zmienia się razem z nią, bo pary muszą do siebie pasować.'
+  - id: bialko
+    name: Białko
+    text: 'Łańcuch zbudowany według przepisu z genu. O tym, jak białko działa, decyduje jego kształt.'
+  - id: cecha
+    name: Cecha
+    text: 'To, co widać albo da się zmierzyć w organizmie: wynik pracy białek (a często także wpływu środowiska).'
+controls:
+  - id: mutacja
+    label: Zmieniona litera
+    type: choice
+    value: brak
+    options: [{ value: brak, label: brak }, { value: poza, label: poza genem }, { value: gen, label: w genie }]
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: barwnik
+    options: [{ value: barwnik, label: barwnik sierści }, { value: sol, label: roślina i sól }]
+```
+
 ## Fiszki – sprawdź pojęcia bez zaglądania do notatek
 
 ```flashcards
@@ -95,7 +155,92 @@ items:
   - 'Po wielu pokoleniach korzystna cecha utrwala się w całej populacji.'
 ```
 
+```scene
+model: biologia/dobor-naturalny
+title: 'Przypomnij i sprawdź: dobór naturalny w populacji ślimaków'
+caption: 'Każde ustawienie zaczyna od tej samej populacji 80 ślimaków. Liczby są umowne, kierunek zmian – zgodny z biologią.'
+height: 500
+start: steps
+params: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: 'Przypomnij: zmienność jest od początku'
+    text: 'Na ciemnym podłożu żyje 80 ślimaków. Ich muszle mają różne odcienie – to **zmienność genetyczna**, która bierze się z mutacji i mieszania genów rodziców. Słupki pokazują, ile ślimaków ma muszlę o danej barwie.'
+    state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: 'Pytanie'
+    text: 'Przylatuje drozd, który poluje wzrokiem. Które muszle wypatrzy najłatwiej? Jak będzie wyglądać populacja po 30 pokoleniach? Odpowiedz, zanim przejdziesz dalej.'
+    focus: drozd
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: 'Sprawdź: mijają pokolenia'
+    text: 'Drozd częściej zjada jasne ślimaki, bo odcinają się od tła. Potomstwo zostawiają głównie ciemne – i przekazują mu swoje allele. Jasnozielona kreska (średnia barwa) przesuwa się w stronę ciemnych muszli.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, odtwarzaj: true }
+  - title: 'Wniosek'
+    text: 'Żaden ślimak nie pociemniał za życia ani niczego nie „chciał”. Zmieniło się tylko to, które warianty przeżyły i miały potomstwo. Zmień podłoże na jasne i sprawdź, czy dobór pójdzie w drugą stronę.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+parts:
+  - id: podloze
+    name: Podłoże
+    text: Tło, na którym żyją ślimaki. Od jego barwy zależy, które muszle są dobrze ukryte, a które rzucają się w oczy.
+  - id: slimaki
+    name: Ślimaki
+    text: Każdy ślimak ma muszlę o barwie wyznaczonej przez geny odziedziczone po rodzicach. Za życia barwa się nie zmienia.
+  - id: drozd
+    name: Drozd
+    text: Poluje wzrokiem i rozbija muszle o kamień. To od niego zależy, które warianty barwy przeżyją.
+  - id: ofiary
+    name: Rozbite muszle
+    text: Ślimaki zjedzone w tym pokoleniu – zwykle te, których muszla najbardziej odcina się od tła.
+  - id: histogram
+    name: Rozkład barw
+    text: 'Słupki pokazują, ile ślimaków ma muszlę o danej barwie: od jasnej (po lewej) do ciemnej (po prawej). Jasnozielona kreska to średnia barwa.'
+controls:
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: ciemne
+    options: [{ value: jasne, label: jasne }, { value: ciemne, label: ciemne }]
+  - { id: drozd, label: Drozd poluje, type: toggle, value: false }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 30, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ## Warsztat krzyżówek przed sprawdzianem
+
+```scene
+model: biologia/krzyzowka-mendla
+title: 'Przypomnij i sprawdź: dwie krzyżówki na rozgrzewkę'
+caption: 'W grochu allel $A$ (nasiona żółte) jest żółty, $a$ (zielone) – zielony. W hemofilii $X^H$ jest błękitny, $X^h$ różowy, $Y$ fioletowy. Wynik to prawdopodobieństwo dla każdego potomka.'
+height: 480
+start: steps
+params: { tryb: gen, ojciec: Aa, matka: AA, pokaz: 1 }
+steps:
+  - title: 'Pytanie 1: groch'
+    text: 'Krzyżujemy heterozygotę $Aa$ z homozygotą dominującą $AA$. Gamety już widać. Czy w potomstwie może się pojawić zielone nasiono? Jaki będzie stosunek genotypów?'
+    state: { tryb: gen, ojciec: Aa, matka: AA, pokaz: 1 }
+  - title: 'Sprawdź'
+    text: 'Każde nasiono dostaje allel $A$ od rodzica $AA$, więc wszystkie są żółte. Genotypy: $1\ AA : 1\ Aa$ – połowa potomstwa niesie ukryty allel $a$.'
+    state: { tryb: gen, ojciec: Aa, matka: AA, pokaz: 3 }
+  - title: 'Pytanie 2: hemofilia'
+    text: 'Mama jest zdrową nosicielką ($X^H X^h$), tata jest zdrowy ($X^H Y$). Czy ich córka może zachorować? A syn?'
+    state: { tryb: hemo, ojciec: HY, matka: Hh, pokaz: 1 }
+  - title: 'Sprawdź'
+    text: 'Córki dostają od taty prawidłowy $X^H$ – wszystkie są zdrowe, połowa jako nosicielki. Syn dostaje od taty $Y$, więc o jego zdrowiu decyduje chromosom $X$ od mamy: prawdopodobieństwo hemofilii to $50\%$.'
+    state: { tryb: hemo, ojciec: HY, matka: Hh, pokaz: 3 }
+parts:
+  - id: rodzice
+    name: Rodzice
+    text: 'Rodzic, którego gamety stoją u góry, i rodzic, którego gamety stoją z lewej. Zapis pokazuje allele albo chromosomy z komórek ciała.'
+  - id: gamety
+    name: Gamety
+    text: 'Komórki rozrodcze. Do każdej gamety trafia **tylko jeden** chromosom lub allel z pary – to pierwsze prawo Mendla.'
+  - id: szachownica
+    name: Szachownica Punnetta
+    text: 'Każde pole to jedno możliwe połączenie dwóch gamet. Cztery pola są jednakowo prawdopodobne – każde to $25\%$.'
+  - id: licznik
+    name: Wynik krzyżówki
+    text: 'Prawdopodobieństwa policzone z czterech pól. Dotyczą każdego potomka osobno.'
+controls:
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 1 }
+```
 
 Weź kartkę i ołówek – spróbuj najpierw zapisać każdą krzyżówkę samodzielnie, a dopiero potem kliknij **Pokaż rozwiązanie**.
 

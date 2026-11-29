@@ -114,6 +114,67 @@ Co to oznacza w praktyce przy zapisywaniu krzyżówek?
 
 Krzyżówka jednogenowa pozwala przewidzieć, jakie genotypy i fenotypy – oraz z jakim prawdopodobieństwem – mogą pojawić się u potomstwa dla jednej cechy. Najwygodniej rozrysować ją w tabeli zwanej **szachownicą Punnetta**.
 
+```scene
+model: biologia/krzyzowka-mendla
+title: Szachownica Punnetta – Ty wybierasz rodziców, scena liczy
+caption: 'Allel $A$ (nasiona żółte) jest żółty, allel $a$ (nasiona zielone) – zielony. Wynik to prawdopodobieństwo dla każdego nasiona, a nie gwarancja dla czterech nasion.'
+height: 480
+start: steps
+params: { tryb: gen, ojciec: AA, matka: aa, pokaz: 0 }
+steps:
+  - title: Dwie czyste linie
+    text: 'Pierwsze doświadczenie Mendla. Rodzic 1 to homozygota dominująca $AA$ (nasiona żółte), rodzic 2 – homozygota recesywna $aa$ (nasiona zielone).'
+    focus: rodzice
+    state: { ojciec: AA, matka: aa, pokaz: 0 }
+  - title: Do gamety trafia jeden allel
+    text: 'Para alleli rozdziela się: każda gameta dostaje **tylko jeden**. Rodzic $AA$ może dać wyłącznie $A$, rodzic $aa$ – wyłącznie $a$.'
+    focus: gamety
+    state: { ojciec: AA, matka: aa, pokaz: 1 }
+  - title: Gamety się łączą
+    text: 'Każde pole to połączenie gamety z góry z gametą z boku. Wielką literę zapisujemy pierwszą. We wszystkich polach wychodzi to samo: $Aa$.'
+    state: { ojciec: AA, matka: aa, pokaz: 2 }
+  - title: 'Pokolenie F1: same żółte'
+    text: 'Wszystkie rośliny to heterozygoty $Aa$ o żółtych nasionach. Allel $a$ nie zniknął – jest w każdej z nich, tylko ukryty.'
+    state: { ojciec: AA, matka: aa, pokaz: 3 }
+  - title: Krzyżujemy dwie heterozygoty
+    text: 'Teraz rodzicami są dwie rośliny z F1: $Aa \times Aa$. Każda tworzy **dwa rodzaje gamet**: połowa niesie $A$, połowa $a$. Zanim przejdziesz dalej, spróbuj wypełnić cztery pola w zeszycie.'
+    state: { ojciec: Aa, matka: Aa, pokaz: 1 }
+  - title: Zielone wracają
+    text: 'W jednym polu spotkały się dwa allele $a$ – stąd homozygota recesywna $aa$ o zielonych nasionach. Policz pola: ile jest $AA$, ile $Aa$, ile $aa$?'
+    state: { ojciec: Aa, matka: Aa, pokaz: 2 }
+  - title: 'Stosunek 1 : 2 : 1 i 3 : 1'
+    text: 'Genotypy: $1\ AA : 2\ Aa : 1\ aa$. Fenotypy: $3$ żółte $: 1$ zielone, czyli $75\%$ i $25\%$ – dokładnie to, co policzył Mendel w pokoleniu F2.'
+    state: { ojciec: Aa, matka: Aa, pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Zmień genotypy rodziców pod sceną. Sprawdź $Aa \times aa$ – a potem poszukaj par, z których nigdy nie powstanie zielone nasiono.'
+    state: { ojciec: Aa, matka: aa, pokaz: 3 }
+parts:
+  - id: rodzice
+    name: Rodzice
+    text: 'Dwie rośliny grochu. Każda ma **dwa allele** genu barwy nasion: $A$ (nasiona żółte) albo $a$ (nasiona zielone).'
+  - id: gamety
+    name: Gamety
+    text: 'Komórki rozrodcze. Do każdej trafia **tylko jeden allel** z pary – to pierwsze prawo Mendla. Heterozygota $Aa$ tworzy po połowie gamety $A$ i $a$.'
+  - id: szachownica
+    name: Szachownica Punnetta
+    text: 'Każde pole to jedno możliwe połączenie gamet. Cztery pola są jednakowo prawdopodobne – każde to $25\%$.'
+  - id: licznik
+    name: Wynik krzyżówki
+    text: 'Stosunek genotypów i fenotypów policzony z czterech pól. To prawdopodobieństwo dla każdego kolejnego potomka, a nie gwarancja dla małej grupy.'
+controls:
+  - id: ojciec
+    label: Rodzic 1
+    type: choice
+    value: AA
+    options: [{ value: AA, label: AA }, { value: Aa, label: Aa }, { value: aa, label: aa }]
+  - id: matka
+    label: Rodzic 2
+    type: choice
+    value: aa
+    options: [{ value: AA, label: AA }, { value: Aa, label: Aa }, { value: aa, label: aa }]
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
+
 Prześledźmy najpierw **pierwsze doświadczenie Mendla** ($AA \times aa$), a zaraz potem słynną krzyżówkę **dwóch heterozygot** ($Aa \times Aa$).
 
 ### Przykład 1: Homozygota dominująca × homozygota recesywna (AA × aa)

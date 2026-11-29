@@ -34,6 +34,48 @@ title: Chromosomy płci u człowieka
 text: 'Dwudziesta trzecia para chromosomów decydująca o płci biologicznej człowieka. Układ **$XX$** określa płeć żeńską, a układ **$XY$** – płeć męską.'
 ```
 
+```scene
+model: biologia/krzyzowka-mendla
+title: Skąd bierze się 50 na 50?
+caption: 'Chromosom $X$ jest błękitny, chromosom $Y$ – fioletowy. Kolory są umowne.'
+height: 480
+start: steps
+params: { tryb: plec, pokaz: 0 }
+steps:
+  - title: Chromosomy płci rodziców
+    text: 'Mama ma w komórkach ciała parę $XX$, tata – parę $XY$.'
+    focus: rodzice
+    state: { pokaz: 0 }
+  - title: Do gamety trafia jeden chromosom z pary
+    text: 'Każda komórka jajowa dostaje chromosom $X$ – mama nie ma innego. Plemniki są dwojakie: połowa niesie $X$, połowa $Y$.'
+    focus: gamety
+    state: { pokaz: 1 }
+  - title: Cztery możliwe połączenia
+    text: 'Plemnik z $X$ daje układ $XX$, plemnik z $Y$ – układ $XY$. O płci dziecka decyduje więc to, **który plemnik** połączy się z komórką jajową.'
+    state: { pokaz: 2 }
+  - title: Dwa pola na cztery
+    text: 'Dwa pola to $XX$, dwa to $XY$: prawdopodobieństwo urodzenia dziewczynki wynosi $50\%$ i chłopca też $50\%$ (stosunek $1:1$).'
+    state: { pokaz: 3 }
+  - title: Każda ciąża to nowe losowanie
+    text: 'Szachownica wygląda tak samo przy pierwszym, drugim i czwartym dziecku. Gamety nie „pamiętają”, kto urodził się wcześniej.'
+    state: { pokaz: 3 }
+parts:
+  - id: rodzice
+    name: Rodzice
+    text: 'Mama (z lewej) i tata (u góry). Zapis pokazuje allele albo chromosomy, które mają w komórkach ciała.'
+  - id: gamety
+    name: Gamety
+    text: 'Komórki jajowe mamy i plemniki taty. Do każdej gamety trafia **tylko jeden** chromosom lub allel z pary – to pierwsze prawo Mendla.'
+  - id: szachownica
+    name: Szachownica Punnetta
+    text: 'Każde pole to jedno możliwe połączenie komórki jajowej z plemnikiem. Cztery pola są jednakowo prawdopodobne – każde to $25\%$.'
+  - id: licznik
+    name: Wynik krzyżówki
+    text: 'Prawdopodobieństwa policzone z czterech pól. Dotyczą **każdej ciąży osobno** – wcześniejsze dzieci niczego nie zmieniają.'
+controls:
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
+
 Jak rozdzielają się chromosomy płci przy powstawaniu gamet? Dokładnie zgodnie z **pierwszym prawem Mendla** – do każdej komórki rozrodczej trafia tylko **jeden** chromosom z pary!
 
 - Wszystkie komórki jajowe kobiety ($XX$) otrzymują zawsze chromosom **$X$**.
@@ -80,6 +122,58 @@ title: Nosiciel
 text: 'Zdrowa osoba będąca heterozygotą (np. $Aa$ w przypadku mukowiscydozy lub $X^H X^h$ w przypadku hemofilii). Ma jedną prawidłową kopię genu – dlatego sama nie choruje – ale ma też kopię zmutowaną i może ją przekazać potomstwu.'
 ```
 
+```scene
+model: biologia/krzyzowka-mendla
+title: Mukowiscydoza – krzyżówka dwojga zdrowych nosicieli
+caption: 'Allel prawidłowy $A$ jest błękitny, allel z mutacją $a$ – różowy. Procenty to prawdopodobieństwo przy każdej ciąży, a nie przepowiednia dla konkretnej rodziny.'
+height: 480
+start: steps
+params: { tryb: muko, ojciec: Aa, matka: Aa, pokaz: 0 }
+steps:
+  - title: Dwoje zdrowych rodziców
+    text: 'Mama i tata są zdrowi. Każde z nich ma jeden allel prawidłowy $A$ i jeden allel z mutacją $a$ – są **nosicielami** ($Aa$) i zwykle o tym nie wiedzą.'
+    focus: rodzice
+    state: { ojciec: Aa, matka: Aa, pokaz: 0 }
+  - title: Gamety nosicieli
+    text: 'Do każdej gamety trafia jeden allel z pary. Połowa komórek jajowych i połowa plemników niesie $A$, a połowa – $a$.'
+    focus: gamety
+    state: { ojciec: Aa, matka: Aa, pokaz: 1 }
+  - title: Cztery możliwe połączenia
+    text: 'Dziecko choruje tylko wtedy, gdy dostanie allel $a$ **od obojga** rodziców ($aa$). Jeden prawidłowy allel $A$ wystarcza, żeby śluz miał prawidłową gęstość.'
+    state: { ojciec: Aa, matka: Aa, pokaz: 2 }
+  - title: Prawdopodobieństwa przy każdej ciąży
+    text: '$25\%$ – dziecko zdrowe bez mutacji ($AA$), $50\%$ – zdrowy nosiciel ($Aa$), $25\%$ – dziecko z mukowiscydozą ($aa$).'
+    state: { ojciec: Aa, matka: Aa, pokaz: 3 }
+  - title: A gdy nosicielem jest tylko jedno z rodziców?
+    text: 'Tata ma teraz genotyp $AA$. Każde dziecko dostaje od niego prawidłowy allel $A$, więc żadne nie zachoruje – połowa może być zdrowymi nosicielami.'
+    state: { ojciec: AA, matka: Aa, pokaz: 3 }
+parts:
+  - id: rodzice
+    name: Rodzice
+    text: 'Mama (z lewej) i tata (u góry). Zapis pokazuje allele albo chromosomy, które mają w komórkach ciała.'
+  - id: gamety
+    name: Gamety
+    text: 'Komórki jajowe mamy i plemniki taty. Do każdej gamety trafia **tylko jeden** chromosom lub allel z pary – to pierwsze prawo Mendla.'
+  - id: szachownica
+    name: Szachownica Punnetta
+    text: 'Każde pole to jedno możliwe połączenie komórki jajowej z plemnikiem. Cztery pola są jednakowo prawdopodobne – każde to $25\%$.'
+  - id: licznik
+    name: Wynik krzyżówki
+    text: 'Prawdopodobieństwa policzone z czterech pól. Dotyczą **każdej ciąży osobno** – wcześniejsze dzieci niczego nie zmieniają.'
+controls:
+  - id: ojciec
+    label: Tata
+    type: choice
+    value: Aa
+    options: [{ value: AA, label: AA (bez mutacji) }, { value: Aa, label: Aa (nosiciel) }]
+  - id: matka
+    label: Mama
+    type: choice
+    value: Aa
+    options: [{ value: AA, label: AA (bez mutacji) }, { value: Aa, label: Aa (nosicielka) }]
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
+
 Zobacz krzyżówkę dwojga zdrowych nosicieli mukowiscydozy ($Aa \times Aa$):
 
 | gamety | $A$ | $a$ |
@@ -103,6 +197,58 @@ Sprawdź, dlaczego hemofilia występuje **znacznie częściej u chłopców niż 
 
 - Kobieta ma **dwa chromosomy X**. Jeśli jeden z nich niesie mutację ($X^H X^h$), drugi chromosom z prawidłowym allelem $X^H$ „ratuje sytuację” – organizm wytwarza czynnik krzepnięcia. Kobieta jest zdrową nosicielką. Choruje bardzo rzadko, tylko gdy odziedziczy aż dwa zmutowane chromosomy ($X^h X^h$).
 - Mężczyzna ma **tylko jeden chromosom X** (i jeden Y). Jeśli odziedziczy od mamy chromosom $X^h$, nie ma zapasowej prawidłowej kopii genu – zestaw **$X^h Y$** oznacza chorobę.
+
+```scene
+model: biologia/krzyzowka-mendla
+title: Hemofilia – gen na chromosomie X
+caption: 'Chromosom $X^H$ (allel prawidłowy) jest błękitny, $X^h$ (allel z mutacją) – różowy, chromosom $Y$ – fioletowy. Procenty to prawdopodobieństwo przy każdej ciąży.'
+height: 480
+start: steps
+params: { tryb: hemo, ojciec: HY, matka: Hh, pokaz: 0 }
+steps:
+  - title: Mama nosicielka, tata zdrowy
+    text: 'Mama ma chromosomy $X^H X^h$ – jest zdrową nosicielką. Tata ma $X^H Y$ i jest zdrowy. Na chromosomie $Y$ tego genu w ogóle nie ma.'
+    focus: rodzice
+    state: { ojciec: HY, matka: Hh, pokaz: 0 }
+  - title: Gamety
+    text: 'Komórki jajowe: połowa niesie $X^H$, połowa $X^h$. Plemniki: połowa niesie $X^H$, połowa $Y$.'
+    focus: gamety
+    state: { ojciec: HY, matka: Hh, pokaz: 1 }
+  - title: Córki i synowie osobno
+    text: 'Lewa kolumna (plemnik z $X^H$) to córki, prawa (plemnik z $Y$) – synowie. Każda córka dostaje od taty prawidłowy $X^H$. Syn dostaje od taty $Y$, więc ma tylko ten chromosom $X$, który dała mu mama.'
+    state: { ojciec: HY, matka: Hh, pokaz: 2 }
+  - title: Wynik
+    text: 'Wszystkie córki będą zdrowe (połowa jako nosicielki). U synów prawdopodobieństwo hemofilii wynosi $50\%$ – czyli $25\%$ spośród wszystkich dzieci.'
+    state: { ojciec: HY, matka: Hh, pokaz: 3 }
+  - title: Sprawdź inne pary
+    text: 'Zmień genotypy pod sceną. Zobacz na przykład, co odziedziczą dzieci, gdy mama nie jest nosicielką ($X^H X^H$), a tata choruje na hemofilię ($X^h Y$).'
+    state: { ojciec: HY, matka: Hh, pokaz: 3 }
+parts:
+  - id: rodzice
+    name: Rodzice
+    text: 'Mama (z lewej) i tata (u góry). Zapis pokazuje allele albo chromosomy, które mają w komórkach ciała.'
+  - id: gamety
+    name: Gamety
+    text: 'Komórki jajowe mamy i plemniki taty. Do każdej gamety trafia **tylko jeden** chromosom lub allel z pary – to pierwsze prawo Mendla.'
+  - id: szachownica
+    name: Szachownica Punnetta
+    text: 'Każde pole to jedno możliwe połączenie komórki jajowej z plemnikiem. Cztery pola są jednakowo prawdopodobne – każde to $25\%$.'
+  - id: licznik
+    name: Wynik krzyżówki
+    text: 'Prawdopodobieństwa policzone z czterech pól. Dotyczą **każdej ciąży osobno** – wcześniejsze dzieci niczego nie zmieniają.'
+controls:
+  - id: matka
+    label: Mama
+    type: choice
+    value: Hh
+    options: [{ value: HH, label: 'XᴴXᴴ' }, { value: Hh, label: 'XᴴXʰ (nosicielka)' }]
+  - id: ojciec
+    label: Tata
+    type: choice
+    value: HY
+    options: [{ value: HY, label: 'XᴴY' }, { value: hY, label: 'XʰY (hemofilia)' }]
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
 
 Zobacz, co się dzieje, gdy mama jest zdrową nosicielką ($X^H X^h$), a tata jest zdrowy ($X^H Y$):
 

@@ -77,6 +77,55 @@ steps:
 done: Gotowe do analizy!
 ```
 
+```scene
+model: biologia/zmiennosc-roslin
+title: Dziesięć mniszków w słońcu i dziesięć w cieniu
+caption: 'Liczby przykładowe – te same, co w tabeli poniżej. Liście narysowano w jednej skali; kształt jest schematyczny. Kliknij punkt na wykresie, żeby zobaczyć liść tej rośliny.'
+height: 480
+start: steps
+params: { zmierzone: 0, srednie: false, odtwarzaj: false }
+steps:
+  - title: Dwa stanowiska, jeden gatunek
+    text: 'Stanowisko A leży w pełnym słońcu, stanowisko B w cieniu. Na obu rośnie mniszek pospolity. Mierzysz to samo: długość i szerokość największego zdrowego liścia.'
+    state: { zmierzone: 0, srednie: false, odtwarzaj: false }
+  - title: Pierwszy pomiar
+    text: 'Przyłóż linijkę: liść ze słońca ma $7{,}5$ cm długości, liść z cienia – $18$ cm. Każda roślina to jeden punkt na wykresie: w poziomie długość, w pionie szerokość liścia.'
+    state: { zmierzone: 1, srednie: false, odtwarzaj: false }
+  - title: Jedna roślina to za mało
+    text: 'Pojedyncza roślina mogła być skoszona, zadeptana albo wyjątkowo dorodna. Po trzech pomiarach średnia wciąż mocno zależy od każdej kolejnej rośliny.'
+    state: { zmierzone: 3, srednie: true, odtwarzaj: false }
+  - title: Mierzymy dalej
+    text: 'Patrz, jak przybywa punktów i jak krzyżyki średnich przestają skakać. Dlatego potrzeba co najmniej 10 losowo wybranych roślin na każdym stanowisku.'
+    state: { zmierzone: 3, srednie: true, odtwarzaj: true }
+  - title: Dwie osobne chmury punktów
+    text: 'Rośliny z jednego stanowiska różnią się między sobą, ale obie grupy w ogóle na siebie nie zachodzą. Tej różnicy nie da się wytłumaczyć przypadkiem.'
+    focus: wykres
+    state: { zmierzone: 10, srednie: false, odtwarzaj: false }
+  - title: Porównaj średnie
+    text: 'Słońce: $8{,}0 \times 2{,}2$ cm. Cień: $19{,}0 \times 4{,}4$ cm. Liście w cieniu są ponad dwa razy dłuższe i dwa razy szersze – hipoteza się potwierdziła. To ten sam gatunek, więc różnicę wywołało środowisko: **zmienność środowiskowa**.'
+    state: { zmierzone: 10, srednie: true, odtwarzaj: false }
+parts:
+  - id: stanowisko-slonce
+    name: 'Stanowisko A: słońce'
+    text: 'Otwarty, słoneczny trawnik. Liście są krótkie, wąskie, grubsze i mocno powycinane – mała powierzchnia ogranicza utratę wody.'
+  - id: stanowisko-cien
+    name: 'Stanowisko B: cień'
+    text: 'Gęsty cień pod krzewami. Liście są długie, szerokie i cienkie – duża powierzchnia łapie więcej rozproszonego światła.'
+  - id: linijka
+    name: Linijka
+    text: 'Ta sama linijka i ten sam sposób pomiaru na obu stanowiskach – to **warunki stałe** badania. Mierzysz na żywej roślinie, bez zrywania liści.'
+  - id: wykres
+    name: Wykres rozrzutu
+    text: 'Jeden punkt to jedna roślina: w poziomie długość liścia, w pionie jego szerokość. Kółka to słońce, romby – cień.'
+  - id: srednie
+    name: Średnie
+    text: 'Krzyżyk pokazuje średnią długość i szerokość liścia z roślin zmierzonych do tej pory. Im więcej pomiarów, tym mniej średnia zależy od jednej nietypowej rośliny.'
+controls:
+  - { id: zmierzone, label: Zmierzone rośliny, type: slider, min: 0, max: 10, step: 1, value: 0 }
+  - { id: srednie, label: Pokaż średnie, type: toggle, value: false }
+  - { id: odtwarzaj, label: Mierz kolejne, type: toggle, value: false }
+```
+
 ### Przykładowa tabela wyników (mniszek pospolity, 10 osobników na stanowisko)
 
 Spójrz, jak wygląda dobrze udokumentowany pomiar z zajęć terenowych (liczby przykładowe):
