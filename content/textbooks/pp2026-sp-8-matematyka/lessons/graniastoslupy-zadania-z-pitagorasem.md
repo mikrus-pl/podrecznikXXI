@@ -44,6 +44,68 @@ title: Dwa trójkąty szczególne – szybkie przypomnienie!
 text: 'W trójkącie prostokątnym **$45^\circ, 45^\circ, 90^\circ$** przyprostokątne są równe ($x$ i $x$), a przeciwprostokątna wynosi **$x\sqrt{2}$**. W trójkącie prostokątnym **$30^\circ, 60^\circ, 90^\circ$** najkrótszy bok naprzeciw $30^\circ$ ma długość **$x$**, bok naprzeciw $60^\circ$ ma długość **$x\sqrt{3}$**, a przeciwprostokątna wynosi **$2x$**.'
 ```
 
+Zanim przeczytasz rozwiązania, obejrzyj trójkąty ze wszystkich czterech warsztatów w jednej obracanej bryle.
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Trójkąty z czterech warsztatów
+caption: 'Wymiary z Warsztatów 1–4. Suwak „Patrz z góry” podnosi oko nad bryłę – z góry przekątna bryły pokrywa się ze swoim cieniem. Przekątna ściany bocznej ma tu oznaczenie $d_s$ (w tekście $d_b$); kąt nachylenia opisują kroki.'
+height: 480
+params: { bryla: graniastoslup, n: 4, a: 5, H: 7.0710678118654755, jedn: cm }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '2'
+    options:
+      - { value: '0', label: brak }
+      - { value: '1', label: '1 – na ścianie' }
+      - { value: '2', label: '2 – w środku' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+  - { id: pochyl, label: Patrz z góry, type: slider, min: 0, max: 90, step: 5, value: 20, unit: '°' }
+steps:
+  - title: Cień przekątnej
+    text: 'Warsztat 3: $a = 5\ \text{cm}$. Patrzymy z góry, jak słońce w południe. Przekątna bryły $D$ pokrywa się wtedy ze swoim cieniem – przekątną podstawy $d_p$.'
+    state: { n: 4, a: 5, H: 7.0710678118654755, trojkat: '2', pochyl: 85, obrot: 30, szukane: D }
+  - title: Kąt nachylenia przy A
+    text: 'Opuszczamy oko. Kąt nachylenia przekątnej to kąt przy $A$ między $D$ a $d_p$. Dla $45^\circ$ trójkąt jest równoramienny: $H = d_p = 5\sqrt{2}$, a $D = 10\ \text{cm}$.'
+    state: { n: 4, a: 5, H: 7.0710678118654755, trojkat: '2', pochyl: 20, obrot: 30, szukane: D }
+  - title: Warsztat 1 – trójkąt na ścianie
+    text: 'Graniastosłup trójkątny: $a = 6\ \text{cm}$, przekątna ściany bocznej $10\ \text{cm}$. Szukamy przyprostokątnej $H$, więc **odejmujemy** kwadraty: $H^2 = 100 - 36 = 64$, $H = 8\ \text{cm}$.'
+    state: { n: 3, a: 6, H: 8, trojkat: '1', pochyl: 20, obrot: 25, szukane: H }
+  - title: Warsztat 1 – objętość
+    text: 'Mając $H$, liczymy objętość: $V = P_p \cdot H = 9\sqrt{3} \cdot 8 = 72\sqrt{3}\ \text{cm}^3$.'
+    state: { n: 3, a: 6, H: 8, trojkat: '0', licz: objetosc, pochyl: 20, obrot: 25 }
+  - title: Warsztat 2 – kąt 60°
+    text: 'Przekątna $D = 12\ \text{cm}$, kąt $60^\circ$ przy $A$. Z trójkąta $30^\circ$–$60^\circ$–$90^\circ$: $d_p = 6$ (naprzeciw $30^\circ$) i $H = 6\sqrt{3}$. Pitagoras obok to potwierdza.'
+    state: { n: 4, a: 4.242640687119285, H: 10.392304845413264, trojkat: '2', pochyl: 20, obrot: -30, szukane: H }
+  - title: Warsztat 4 – sześciokąt i 30°
+    text: 'Najdłuższa przekątna $D = 16\ \text{cm}$, kąt $30^\circ$. Naprzeciw $30^\circ$ leży $H = 8$, naprzeciw $60^\circ$ – przekątna podstawy $8\sqrt{3} = 2a$, więc $a = 4\sqrt{3}\ \text{cm}$.'
+    state: { n: 6, a: 6.928203230275509, H: 8, trojkat: '2', pochyl: 20, obrot: -15, szukane: D }
+  - title: Twoja kolej
+    text: 'Przełączaj trójkąty i obracaj bryłę z Warsztatu 4. Policz w pamięci przekątną ściany bocznej, a potem porównaj z rachunkiem.'
+    state: { n: 6, a: 6.928203230275509, H: 8, trojkat: '0', pochyl: 20, obrot: -15 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Wyjęty z bryły i narysowany obok „na płasko”. Z dwóch znanych boków liczysz trzeci.'
+  - id: przekatna-bryly
+    name: Przekątna bryły D
+    text: 'Przeciwprostokątna trójkąta 2. Kąt między nią a przekątną podstawy to kąt nachylenia przekątnej do podstawy.'
+  - id: przekatna-podstawy
+    name: Przekątna podstawy
+    text: 'Cień przekątnej bryły na podstawie. W kwadracie $a\sqrt{2}$, w sześciokącie foremnym najdłuższa – $2a$.'
+  - id: przekatna-sciany
+    name: Przekątna ściany bocznej
+    text: 'Przeciwprostokątna trójkąta 1 – leży na ścianie bocznej razem z $a$ i $H$.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Pionowa przyprostokątna obu trójkątów – przy niej jest kąt prosty.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa na liczbach z warsztatu – potwierdza wynik z trójkątów szczególnych.'
+```
+
 ## Cztery wzorcowe zadania egzaminacyjne
 
 ### Warsztat 1 – przekątna ściany bocznej i Pitagoras

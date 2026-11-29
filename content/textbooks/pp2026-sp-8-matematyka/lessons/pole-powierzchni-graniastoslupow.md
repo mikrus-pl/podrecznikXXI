@@ -18,6 +18,50 @@ Powstała figura płaska to **siatka graniastosłupa**, a jej pole to dokładnie
 
 ## Siatka zdradza uniwersalny wzór na pole powierzchni
 
+```scene
+model: matematyka/graniastoslup-czy-ostroslup
+title: Płaszcz graniastosłupa to jeden prostokąt
+caption: 'Suwak rozkłada bryłę na siatkę. Fioletowe ściany boczne układają się w jeden pasek, a błękitne podstawy lądują po jego dwóch stronach.'
+height: 440
+params: { rodzaj: graniastoslup, liczniki: false }
+controls:
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '3'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: rozloz, label: Rozłóż na siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+steps:
+  - title: Zamknięte pudełko
+    text: 'Graniastosłup prawidłowy trójkątny – jak pudełko na herbatę. Ma $2$ trójkątne podstawy i $3$ prostokątne ściany boczne.'
+    state: { n: '3', rozloz: 0 }
+  - title: Rozcinamy pudełko
+    text: 'Przednia ściana kładzie się na stole, a pozostałe ściany boczne odchylają się od niej jak etykieta odklejana z puszki. Obie podstawy zostają przyczepione do przedniej ściany.'
+    state: { n: '3', rozloz: 50 }
+  - title: Pasek ścian bocznych
+    text: 'Na płasko trzy prostokąty o wysokości $H$ stoją obok siebie i tworzą **jeden prostokąt**. Jego długość to $a + a + a$, czyli obwód podstawy $O_p$.'
+    state: { n: '3', rozloz: 100 }
+  - title: Inna podstawa – ten sam pomysł
+    text: 'Sześciokąt w podstawie: pasek ma $6$ prostokątów, a jego długość to $6a = O_p$. Dlatego zawsze $P_b = O_p \cdot H$.'
+    state: { n: '6', rozloz: 100 }
+  - title: Dwie podstawy
+    text: 'Do paska dochodzą dwie jednakowe podstawy – po jednej z każdej strony. Stąd $2P_p$ we wzorze $P_c = 2P_p + P_b$.'
+    state: { n: '4', rozloz: 100 }
+  - title: Twoja kolej
+    text: 'Zmieniaj podstawę i powoli składaj siatkę suwakiem. Policz, ile prostokątów ma pasek i ile jest podstaw.'
+    state: { n: '4', rozloz: 60 }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: 'Dwa jednakowe wielokąty – ich łączne pole to $2P_p$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Prostokąty o wspólnej wysokości $H$. Po rozłożeniu tworzą jeden prostokąt $O_p \times H$, więc $P_b = O_p \cdot H$.'
+```
+
 Rozetnij w wyobraźni jedną krawędź boczną dowolnego graniastosłupa prostego i rozwiń cały jego „płaszcz” ścian bocznych jak papierową etykietę z puszki. Co widzisz? Wszystkie prostokątne ściany boczne ustawiają się w jednym rzędzie i sklejają w **jeden wielki prostokąt**!
 
 ```text
@@ -63,6 +107,49 @@ W graniastosłupach prawidłowych w podstawie leżą wielokąty foremne o boku $
 | czworokątny (kwadrat o boku $a$) | $P_p = a^2$ | $4a$ | $4aH$ |
 | sześcian (krawędź $a$, więc $H = a$) | $P_p = a^2$ | $4a$ | $4a^2$ ($P_c = 6a^2$) |
 | sześciokątny (sześciokąt foremny o boku $a$) | $P_p = 6 \cdot \dfrac{a^2\sqrt{3}}{4} = \dfrac{3a^2\sqrt{3}}{2}$ | $6a$ | $6aH$ |
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Pole powierzchni krok po kroku
+caption: 'Rachunek obok liczy się z wymiarów bryły. Gdy w polu podstawy jest $\sqrt{3}$, scena podaje pole całkowite w przybliżeniu – dokładny wynik zapisujemy jako sumę, tak jak w przykładach poniżej.'
+height: 460
+params: { bryla: graniastoslup, n: 3, a: 6, jedn: cm, trojkat: 0, licz: pole }
+controls:
+  - { id: H, label: Wysokość H, type: slider, min: 2, max: 12, step: 1, value: 10, unit: cm }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Najpierw jedna podstawa
+    text: 'Przykład 1: graniastosłup prawidłowy trójkątny, $a = 6\ \text{cm}$, $H = 10\ \text{cm}$. Podstawa to trójkąt równoboczny: $P_p = \frac{6^2\sqrt{3}}{4} = 9\sqrt{3}\ \text{cm}^2$.'
+    state: { n: 3, a: 6, H: 10, etap: 1, obrot: 30 }
+  - title: Pole boczne
+    text: 'Trzy ściany boczne $6 \times 10$, czyli obwód podstawy razy wysokość: $P_b = 18 \cdot 10 = 180\ \text{cm}^2$.'
+    state: { n: 3, a: 6, H: 10, etap: 2, obrot: 30 }
+  - title: Pole całkowite
+    text: 'Dwie podstawy i pole boczne: $P_c = 2 \cdot 9\sqrt{3} + 180 = (18\sqrt{3} + 180)\ \text{cm}^2 \approx 211{,}18\ \text{cm}^2$. Składnika z pierwiastkiem nie łączymy z liczbą bez pierwiastka.'
+    state: { n: 3, a: 6, H: 10, etap: 3, obrot: 30 }
+  - title: Sześciokąt foremny
+    text: 'Przykład 2: $a = 4\ \text{cm}$, $H = 8\ \text{cm}$. Podstawa to $6$ trójkątów równobocznych: $P_p = 24\sqrt{3}\ \text{cm}^2$, a $P_b = 6 \cdot 4 \cdot 8 = 192\ \text{cm}^2$. Razem $(48\sqrt{3} + 192)\ \text{cm}^2$.'
+    state: { n: 6, a: 4, H: 8, etap: 3, obrot: 0 }
+  - title: Kwadrat w podstawie
+    text: 'Graniastosłup prawidłowy czworokątny o $a = 6\ \text{cm}$ i $H = 10\ \text{cm}$: $P_c = 2 \cdot 36 + 4 \cdot 6 \cdot 10 = 72 + 240 = 312\ \text{cm}^2$ – tu bez pierwiastków.'
+    state: { n: 4, a: 6, H: 10, etap: 3, obrot: 30 }
+  - title: Twoja kolej
+    text: 'Zmieniaj wysokość suwakiem. Które pole się zmienia: podstawy czy boczne? O ile rośnie $P_b$, gdy $H$ wzrośnie o $1\ \text{cm}$?'
+    state: { n: 3, a: 6, H: 5, etap: 3, obrot: 30 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Dwie jednakowe podstawy – trójkąt równoboczny, kwadrat albo sześciokąt foremny o boku $a$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: '$n$ jednakowych prostokątów $a \times H$. Razem dają $P_b = n \cdot a \cdot H = O_p \cdot H$.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Krawędź boczna – wspólny bok wszystkich ścian bocznych.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Najpierw $P_p$, potem $P_b$, na końcu $P_c = 2P_p + P_b$.'
+```
 
 ### Przykład 1 – graniastosłup prawidłowy trójkątny
 

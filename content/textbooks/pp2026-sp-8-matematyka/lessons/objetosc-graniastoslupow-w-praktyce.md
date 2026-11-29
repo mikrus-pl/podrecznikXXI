@@ -16,6 +16,57 @@ Wyobraź sobie ryzę papieru leżącą na biurku. Jedna kartka ma pole powierzch
 
 Najpiękniejsze jest to, że kształt pojedynczej kartki w ogóle nie zmienia tej zasady! Kartka może być prostokątem, trójkątem równobocznym, sześciokątem foremnym, a nawet trapezem. Jeśli wszystkie „plastry” bryły są identyczne i ułożone prostopadle do wysokości $H$, to objętość zawsze wyraża się jednym wzorem:
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Stos jednakowych kartek
+caption: 'Krawędź podstawy $a = 6\ \text{cm}$. Suwak $H$ podnosi stos „kartek” – objętość rośnie razem z wysokością, a pole podstawy się nie zmienia.'
+height: 460
+params: { bryla: graniastoslup, a: 6, jedn: cm, trojkat: 0, licz: objetosc }
+controls:
+  - id: n
+    label: Kształt kartki
+    type: choice
+    value: '3'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: H, label: Wysokość stosu H, type: slider, min: 1, max: 20, step: 1, value: 5, unit: cm }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Jedna kartka
+    text: 'Trójkątna kartka o boku $6\ \text{cm}$ ma pole $P_p = 9\sqrt{3}\ \text{cm}^2$. Stos o wysokości $1\ \text{cm}$ zajmuje $9\sqrt{3}\ \text{cm}^3$.'
+    state: { n: '3', H: 1, etap: 3 }
+  - title: Stos rośnie
+    text: 'Pięć razy wyższy stos – pięć razy większa objętość: $V = 9\sqrt{3} \cdot 5 = 45\sqrt{3}\ \text{cm}^3$.'
+    state: { n: '3', H: 5, etap: 3 }
+  - title: Wysokość 10 cm
+    text: 'Stos dwa razy wyższy niż przed chwilą, więc i objętość dwa razy większa: $V = 9\sqrt{3} \cdot 10 = 90\sqrt{3}\ \text{cm}^3$.'
+    state: { n: '3', H: 10, etap: 3 }
+  - title: Inny kształt kartki
+    text: 'Kwadratowa kartka $6 \times 6$: $P_p = 36\ \text{cm}^2$, więc przy $H = 10\ \text{cm}$ mamy $V = 360\ \text{cm}^3$. Zasada ta sama: pole podstawy razy wysokość.'
+    state: { n: '4', H: 10, etap: 3 }
+  - title: Sześciokątna kartka
+    text: 'Sześciokąt foremny to $6$ trójkątów równobocznych: $P_p = 6 \cdot 9\sqrt{3} = 54\sqrt{3}\ \text{cm}^2$, więc $V = 540\sqrt{3}\ \text{cm}^3$.'
+    state: { n: '6', H: 10, etap: 3 }
+  - title: Zadanie odwrotne
+    text: 'Przykład 3 (niżej): pudełko trójkątne ma mieć $V = 180\sqrt{3}\ \text{cm}^3$. Dzielimy przez pole podstawy: $H = \frac{180\sqrt{3}}{9\sqrt{3}} = 20\ \text{cm}$ – rachunek obok to potwierdza.'
+    state: { n: '3', H: 20, etap: 3 }
+  - title: Twoja kolej
+    text: 'Zmieniaj kształt kartki i wysokość stosu. Ile razy rośnie $V$, gdy $H$ rośnie $3$ razy?'
+    state: { n: '4', H: 2, etap: 3 }
+parts:
+  - id: podstawa
+    name: Kartka – podstawa
+    text: 'Jedna „kartka” stosu. Jej pole $P_p$ jest takie samo na każdej wysokości.'
+  - id: wysokosc
+    name: Wysokość stosu H
+    text: 'Odległość między dolną a górną kartką – wysokość graniastosłupa.'
+  - id: obliczenia
+    name: Rachunek
+    text: '$V = P_p \cdot H$ – pole jednej podstawy razy wysokość.'
+```
+
 ```callout
 kind: definicja
 title: Objętość graniastosłupa prostego
@@ -25,6 +76,48 @@ text: 'Objętość każdego graniastosłupa prostego obliczamy jako iloczyn pola
 ## Pułapka leżącego graniastosłupa – basen z pochyłym dnem!
 
 Na pływalni dno basenu prawie nigdy nie jest całkiem płaskie: na jednym końcu woda sięga do pasa, a na drugim jest głęboka na ponad dwa metry. Jak obliczyć, ile litrów wody mieści taki basen?
+
+```scene
+model: matematyka/pojemnosc-i-litry
+title: Basen to leżący graniastosłup
+caption: 'Wymiary z Przykładu 1. Głębokość jest narysowana 4 razy większa niż w skali, żeby trapez był dobrze widoczny. Suwak przesuwa trapezową ścianę w poprzek basenu – za nią zostaje woda.'
+height: 440
+params: { widok: basen, dl: 25, szer: 10, h1: 1.2, h2: 2.4, pion: 4 }
+controls:
+  - { id: wysun, label: Przesunięcie trapezu, type: slider, min: 0, max: 10, step: 1, value: 0, unit: m }
+steps:
+  - title: Ściana boczna to trapez
+    text: 'Spójrz na basen z boku. Ściana wzdłuż toru ma kształt **trapezu prostokątnego**: równoległe boki to głębokości $2{,}4\ \text{m}$ i $1{,}2\ \text{m}$, a wysokość trapezu to długość basenu $25\ \text{m}$.'
+    state: { wysun: 0, etap: 0 }
+  - title: Pole podstawy
+    text: 'Ten trapez jest podstawą graniastosłupa: $P_p = \frac{(1{,}2 + 2{,}4) \cdot 25}{2} = 45\ \text{m}^2$.'
+    state: { wysun: 0, etap: 1 }
+  - title: Trapez rusza w poprzek basenu
+    text: 'Przesuwamy trapez o $4\ \text{m}$ w stronę drugiej ściany. Za nim zostaje woda: $45 \cdot 4 = 180\ \text{m}^3$. Każdy metr przesunięcia to kolejne $45\ \text{m}^3$.'
+    state: { wysun: 4, etap: 3 }
+  - title: Wysokość to szerokość basenu
+    text: 'Trapez dotarł do drugiej ściany po $10\ \text{m}$. To jest wysokość $H$ leżącego graniastosłupa: $V = 45 \cdot 10 = 450\ \text{m}^3$.'
+    state: { wysun: 10, etap: 3 }
+  - title: Ile to litrów?
+    text: '$1\ \text{m}^3 = 1000\ \text{l}$, więc basen mieści $450 \cdot 1000 = 450\,000$ litrów wody.'
+    state: { wysun: 10, etap: 4 }
+  - title: Twoja kolej
+    text: 'Przesuwaj trapez suwakiem i przewiduj objętość wody, zanim spojrzysz na rachunek.'
+    state: { wysun: 6, etap: 4 }
+parts:
+  - id: podstawa
+    name: Podstawa – trapez prostokątny
+    text: 'Ściana boczna basenu. Jej pole $P_p$ to pole podstawy leżącego graniastosłupa.'
+  - id: szerokosc
+    name: Szerokość basenu
+    text: 'Odległość między dwiema trapezowymi ścianami – czyli wysokość $H$ graniastosłupa, choć leży poziomo.'
+  - id: woda
+    name: Woda
+    text: 'Bryła wody, którą „zostawia” przesuwany trapez. Jej objętość to $P_p$ razy przesunięcie.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczony z wymiarów basenu. Wynik w $\text{m}^3$ zamieniamy na litry: $1\ \text{m}^3 = 1000\ \text{l}$.'
+```
 
 Wielu uczniów próbuje dzielić basen na kawałki, tymczasem wystarczy **przechylić głowę**! Spójrz na boczne ściany basenu (te, które biegną wzdłuż torów pływackich). Każda z nich ma kształt **trapezu prostokątnego** – i te dwa równoległe trapezy są dokładnie **podstawami leżącego graniastosłupa prostego**! A szerokość basenu to jego wysokość $H$.
 
@@ -53,6 +146,59 @@ Basen ma długość $25\ \text{m}$ i szerokość $10\ \text{m}$. Na płytkim ko�
 
 ## Jednostki objętości i pojemności bez zgadywania zer
 
+```scene
+model: matematyka/pojemnosc-i-litry
+title: Skąd 1000 w jednym litrze?
+caption: 'Sześcian o krawędzi $1\ \text{dm} = 10\ \text{cm}$ układamy z kostek $1\ \text{cm}^3$. Suwak dokłada kolejne warstwy, przełącznik wlewa wodę.'
+height: 440
+params: { widok: litr }
+controls:
+  - { id: warstwy, label: Warstwy kostek, type: slider, min: 1, max: 10, step: 1, value: 10 }
+  - { id: woda, label: Wlej wodę, type: toggle, value: false }
+  - id: skala
+    label: Kostka
+    type: choice
+    value: cm
+    options:
+      - { value: cm, label: '1 cm³' }
+      - { value: dm, label: '1 dm³' }
+steps:
+  - title: Jedna kostka
+    text: 'Kostka o krawędzi $1\ \text{cm}$ ma objętość $1\ \text{cm}^3$ – tyle co kostka cukru. Zmieściłby się w niej $1\ \text{ml}$ wody.'
+    state: { etap: 1, woda: false, skala: cm }
+  - title: Rząd wzdłuż krawędzi
+    text: 'Wzdłuż krawędzi $1\ \text{dm}$ mieści się $10$ kostek.'
+    state: { etap: 2, woda: false, skala: cm }
+  - title: Warstwa na dnie
+    text: '$10$ rzędów po $10$ kostek: na dnie leży $100$ kostek, czyli $100\ \text{cm}^3$.'
+    state: { etap: 3, woda: false, skala: cm }
+  - title: Dziesięć warstw
+    text: 'W górę układamy $10$ takich warstw: $10 \cdot 10 \cdot 10 = 1000$ kostek. Zatem $1\ \text{dm}^3 = 1000\ \text{cm}^3$.'
+    state: { etap: 4, warstwy: 10, woda: false, skala: cm }
+  - title: Litr to decymetr sześcienny
+    text: 'Wlewamy wodę – wypełnia sześcian po brzegi. **1 litr** to dokładnie $1\ \text{dm}^3$, czyli $1000\ \text{cm}^3 = 1000\ \text{ml}$.'
+    state: { etap: 4, warstwy: 10, woda: true, skala: cm }
+  - title: Ten sam obraz, większe jednostki
+    text: 'Teraz każda kostka ma krawędź $1\ \text{dm}$ i mieści $1\ \text{l}$. Sześcian ma krawędź $10\ \text{dm} = 1\ \text{m}$: $1\ \text{m}^3 = 1000\ \text{dm}^3 = 1000\ \text{l}$.'
+    state: { etap: 4, warstwy: 10, woda: false, skala: dm }
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem $7$ warstw. Ile to mililitrów? Przełącz kostkę na $1\ \text{dm}^3$ – ile teraz litrów?'
+    state: { etap: 4, warstwy: 1, woda: false, skala: cm }
+parts:
+  - id: kostka
+    name: Kostki
+    text: 'Każda kostka ma krawędź $1\ \text{cm}$ (albo $1\ \text{dm}$) – objętość $1\ \text{cm}^3 = 1\ \text{ml}$ (albo $1\ \text{dm}^3 = 1\ \text{l}$).'
+  - id: decymetr
+    name: Duży sześcian
+    text: 'Krawędź $10$ razy dłuższa niż krawędź kostki, więc mieści $10 \cdot 10 \cdot 10 = 1000$ kostek.'
+  - id: woda
+    name: Woda
+    text: 'Widać ją po włączeniu „Wlej wodę”. Litr wody wypełnia sześcian $1\ \text{dm}^3$ po brzegi.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczba kostek to rzędy razy kolumny razy warstwy.'
+```
+
 Dlaczego w długości $1\ \text{dm} = 10\ \text{cm}$, w polu $1\ \text{dm}^2 = 100\ \text{cm}^2$, a w objętości aż $1\ \text{dm}^3 = 1000\ \text{cm}^3$? Wyobraź sobie sześcian o krawędzi $1\ \text{dm} = 10\ \text{cm}$. Wzdłuż szerokości mieści się $10$ kostek centymetrowych, wzdłuż głębokości $10$ rzędów (czyli $100$ kostek na dnie), a w górę układamy $10$ takich warstw: $10 \cdot 10 \cdot 10 = 1000$ kostek!
 
 A co to właściwie jest **1 litr**? To dokładnie pojemność takiego sześcianu o krawędzi $1\ \text{dm}$ ($10\ \text{cm}$), czyli $1\ \text{dm}^3$!
@@ -73,6 +219,49 @@ text: 'Jeśli w zadaniu trzeba policzyć pojemność w **litrach**, zamień wszy
 
 W zadaniach odwrotnych znasz już objętość $V$ oraz podstawę (więc łatwo wyznaczysz $P_p$), a szukasz nieznanej **wysokości $H$** – na przykład poziomu wody w akwarium albo długości opakowania. Ze wzoru $V = P_p \cdot H$ dostajemy natychmiast:
 $$H = \frac{V}{P_p}.$$
+
+```scene
+model: matematyka/pojemnosc-i-litry
+title: Ile wody, tak wysoko
+caption: 'Akwarium z Przykładu 2: dno $80\ \text{cm} \times 40\ \text{cm}$, wysokość $50\ \text{cm}$. Kratka na dnie to decymetry kwadratowe – nad każdym kwadratem mieści się jedna litrowa kostka wody.'
+height: 440
+params: { widok: akwarium, a: 80, b: 40, c: 50 }
+controls:
+  - { id: litry, label: Woda w akwarium, type: slider, min: 0, max: 160, step: 8, value: 0, unit: l }
+  - { id: kratka, label: Kratka decymetrowa, type: toggle, value: true }
+steps:
+  - title: Wymiary w decymetrach
+    text: 'Najpierw zamiana: $80\ \text{cm} = 8\ \text{dm}$, $40\ \text{cm} = 4\ \text{dm}$. Na dnie mieszczą się $8 \cdot 4 = 32$ kwadraty o boku $1\ \text{dm}$, więc $P_p = 32\ \text{dm}^2$.'
+    state: { litry: 0, etap: 1, kratka: true }
+  - title: Pierwsza warstwa litrów
+    text: 'Wlewamy $32\ \text{l}$: nad każdym kwadratem dna stoi jedna litrowa kostka wody. Woda sięga na wysokość $1\ \text{dm}$.'
+    state: { litry: 32, etap: 2, kratka: true }
+  - title: 96 litrów
+    text: '$96\ \text{l} = 96\ \text{dm}^3$ to trzy takie warstwy: $H = \frac{96}{32} = 3\ \text{dm} = 30\ \text{cm}$.'
+    state: { litry: 96, etap: 3, kratka: true }
+  - title: Ile do rantu?
+    text: 'Akwarium ma $50\ \text{cm}$ wysokości, więc u góry zostaje $50 - 30 = 20\ \text{cm}$ wolnego miejsca.'
+    state: { litry: 96, etap: 4, kratka: true }
+  - title: Twoja kolej
+    text: 'Dolewaj i odlewaj wodę suwakiem. Ile litrów mieści pełne akwarium? Przewiduj, a potem sprawdź na rysunku.'
+    state: { litry: 48, etap: 4, kratka: true }
+parts:
+  - id: dno
+    name: Dno – pole podstawy
+    text: '$8\ \text{dm} \cdot 4\ \text{dm} = 32\ \text{dm}^2$. Jedna warstwa wody o grubości $1\ \text{dm}$ to $32\ \text{l}$.'
+  - id: woda
+    name: Woda
+    text: 'Prostopadłościan o podstawie $P_p$ i wysokości równej poziomowi wody. Fioletowa kratka dzieli go na litrowe kostki.'
+  - id: wolne
+    name: Wolne miejsce
+    text: 'Od tafli wody do rantu akwarium: wysokość akwarium minus poziom wody.'
+  - id: wymiary
+    name: Wymiary
+    text: 'Przed mnożeniem zamieniamy je na decymetry – wynik od razu wychodzi w litrach.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Poziom wody to objętość podzielona przez pole dna: $H = V : P_p$.'
+```
 
 ### Przykład 2 – ile centymetrów brakuje do rantu akwarium?
 

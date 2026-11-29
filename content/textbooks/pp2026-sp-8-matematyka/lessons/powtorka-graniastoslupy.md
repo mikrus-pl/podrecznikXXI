@@ -51,6 +51,65 @@ title: Pięć najczęstszych błędów na sprawdzianie – uniknij ich!
 text: '1) Uznawanie prostopadłościanu z podstawą prostokątną albo graniastosłupa o podstawie rombu za prawidłowy. 2) Zapominanie o **dwójce** przed $P_p$ w $P_c = 2P_p + P_b$ (albo dodawanie obu podstaw w otwartym akwarium!). 3) Mylenie przekątnej ściany bocznej z przekątną bryły. 4) Mnożenie wymiarów w różnych jednostkach (np. centymetry razy metry). 5) Dodawanie składnika z pierwiastkiem do liczby całkowitej (np. $18\sqrt{3} + 144 \neq 162\sqrt{3}$!).'
 ```
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Przypomnij i sprawdź: jedna bryła, cztery rachunki'
+caption: 'Graniastosłup prawidłowy czworokątny: $a = 4\ \text{cm}$, $H = 3\ \text{cm}$. W krokach z pytaniem wynik jest zakryty znakiem „?” – najpierw policz w zeszycie, potem przejdź dalej. Przekątna ściany bocznej ma tu oznaczenie $d_s$.'
+height: 480
+params: { bryla: graniastoslup, n: 4, a: 4, H: 3, jedn: cm }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '1'
+    options:
+      - { value: '0', label: brak }
+      - { value: '1', label: '1 – na ścianie' }
+      - { value: '2', label: '2 – w środku' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 25, unit: '°' }
+steps:
+  - title: 'Przypomnij: przekątna ściany'
+    text: 'Który trójkąt prowadzi do przekątnej ściany bocznej? Ile ona wynosi? Policz, zanim przejdziesz dalej.'
+    state: { trojkat: '1', wynik: false, obrot: 25 }
+  - title: 'Sprawdź: przekątna ściany'
+    text: 'Trójkąt na ścianie: przyprostokątne $a = 4$ i $H = 3$. $d_s^2 = 3^2 + 4^2 = 25$, więc $d_s = 5\ \text{cm}$.'
+    state: { trojkat: '1', wynik: true, obrot: 25 }
+  - title: 'Przypomnij: przekątna bryły'
+    text: 'Teraz trójkąt w środku bryły. Jakie są jego przyprostokątne? Ile wynosi $D$?'
+    state: { trojkat: '2', wynik: false, obrot: -30 }
+  - title: 'Sprawdź: przekątna bryły'
+    text: 'Przyprostokątne: $H = 3$ i przekątna podstawy $d_p = 4\sqrt{2}$. $D^2 = 9 + 32 = 41$, więc $D = \sqrt{41} \approx 6{,}4\ \text{cm}$.'
+    state: { trojkat: '2', wynik: true, obrot: -30 }
+  - title: 'Przypomnij: pole całkowite'
+    text: 'Pole podstawy i pole boczne są już policzone. Ile wynosi $P_c$? Nie zapomnij o liczbie podstaw.'
+    state: { trojkat: '0', licz: pole, wynik: false, obrot: 25 }
+  - title: 'Sprawdź: pole całkowite'
+    text: '$P_c = 2P_p + P_b = 2 \cdot 16 + 48 = 80\ \text{cm}^2$.'
+    state: { trojkat: '0', licz: pole, wynik: true, obrot: 25 }
+  - title: 'Przypomnij: objętość'
+    text: 'Ile wynosi objętość tej bryły? Czy podstawę liczysz raz, czy dwa razy?'
+    state: { trojkat: '0', licz: objetosc, wynik: false, obrot: 25 }
+  - title: 'Sprawdź: objętość'
+    text: 'Podstawa tylko raz: $V = P_p \cdot H = 16 \cdot 3 = 48\ \text{cm}^3$.'
+    state: { trojkat: '0', licz: objetosc, wynik: true, obrot: 25 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Na ścianie bocznej ($a$, $H$, $d_s$) albo w środku bryły ($d_p$, $H$, $D$).'
+  - id: przekatna-sciany
+    name: Przekątna ściany bocznej
+    text: 'Przeciwprostokątna trójkąta o przyprostokątnych $a$ i $H$.'
+  - id: przekatna-podstawy
+    name: Przekątna podstawy
+    text: 'W kwadracie o boku $a$ ma długość $a\sqrt{2}$.'
+  - id: przekatna-bryly
+    name: Przekątna bryły
+    text: 'Przeciwprostokątna trójkąta o przyprostokątnych $d_p$ i $H$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Wzory: $P_c = 2P_p + P_b$, $V = P_p \cdot H$ i twierdzenie Pitagorasa.'
+```
+
 ## Fiszki i szybkie dopasowanie
 
 ```flashcards
@@ -72,6 +131,46 @@ cards:
     back: 'Ze wzoru na pole rombu: $P_p = \frac{d_p^2}{2}$.'
   - front: 'Z jakich odcinków składa się trójkąt z kątem nachylenia przekątnej bryły do podstawy?'
     back: 'Przyprostokątne: przekątna podstawy ($d_p$) i wysokość ($H$). Przeciwprostokątna: przekątna bryły ($D$). Kąt leży między $D$ a $d_p$.'
+```
+
+```scene
+model: matematyka/pojemnosc-i-litry
+title: 'Przypomnij i sprawdź: litry i metry sześcienne'
+caption: 'Duży sześcian ma krawędź 10 razy dłuższą niż kostka. W krokach z pytaniem wynik jest zakryty znakiem „?”.'
+height: 420
+params: { widok: litr, etap: 4, warstwy: 10 }
+controls:
+  - { id: woda, label: Wlej wodę, type: toggle, value: true }
+  - id: skala
+    label: Kostka
+    type: choice
+    value: cm
+    options:
+      - { value: cm, label: '1 cm³' }
+      - { value: dm, label: '1 dm³' }
+steps:
+  - title: 'Przypomnij: litr'
+    text: 'Sześcian o krawędzi $1\ \text{dm}$ jest pełen wody – to $1$ litr. Ile kostek $1\ \text{cm}^3$ by się w nim zmieściło?'
+    state: { woda: true, skala: cm, wynik: false }
+  - title: 'Sprawdź: litr'
+    text: '$10 \cdot 10 \cdot 10 = 1000$, więc $1\ \text{l} = 1\ \text{dm}^3 = 1000\ \text{cm}^3 = 1000\ \text{ml}$.'
+    state: { woda: true, skala: cm, wynik: true }
+  - title: 'Przypomnij: metr sześcienny'
+    text: 'Teraz kostka ma krawędź $1\ \text{dm}$ i mieści $1\ \text{l}$, a duży sześcian ma krawędź $1\ \text{m}$. Ile litrów mieści $1\ \text{m}^3$?'
+    state: { woda: true, skala: dm, wynik: false }
+  - title: 'Sprawdź: metr sześcienny'
+    text: 'Znów $10 \cdot 10 \cdot 10 = 1000$ kostek: $1\ \text{m}^3 = 1000\ \text{dm}^3 = 1000\ \text{l}$.'
+    state: { woda: true, skala: dm, wynik: true }
+parts:
+  - id: decymetr
+    name: Duży sześcian
+    text: 'Krawędź $10$ razy dłuższa niż krawędź kostki, więc mieści $10 \cdot 10 \cdot 10 = 1000$ kostek.'
+  - id: woda
+    name: Woda
+    text: 'Wypełnia duży sześcian po brzegi: $1\ \text{dm}^3 = 1\ \text{l}$, a $1\ \text{m}^3 = 1000\ \text{l}$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Przeliczniki pojemności: $1\ \text{ml} = 1\ \text{cm}^3$, $1\ \text{l} = 1\ \text{dm}^3$, $1\ \text{m}^3 = 1000\ \text{l}$.'
 ```
 
 ```match

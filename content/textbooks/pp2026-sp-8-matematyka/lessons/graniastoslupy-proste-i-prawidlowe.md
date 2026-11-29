@@ -38,6 +38,53 @@ title: Najczęstsze pułapki na sprawdzianie!
 text: 'Prostopadłościan o podstawie prostokąta $4\ \text{cm} \times 7\ \text{cm}$ jest graniastosłupem **prostym**, ale **nie jest prawidłowy** – prostokąt ma równe kąty, lecz różne boki. Z kolei graniastosłup prosty o podstawie rombu o kątach $60^\circ$ i $120^\circ$ ma wszystkie boki podstawy równe, ale jego kąty są różne – więc też **nie jest prawidłowy**! Wielokąt foremny musi spełniać **oba** warunki naraz.'
 ```
 
+```scene
+model: matematyka/graniastoslup-czy-ostroslup
+title: Trzy graniastosłupy prawidłowe
+caption: 'Wybierz podstawę: trójkąt równoboczny, kwadrat albo sześciokąt foremny. Podstawy są błękitne, ściany boczne – fioletowe. Suwak rozkłada bryłę na siatkę.'
+height: 440
+params: { rodzaj: graniastoslup, euler: false }
+controls:
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '3'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: rozloz, label: Rozłóż na siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+steps:
+  - title: Graniastosłup prawidłowy trójkątny
+    text: 'Dwie błękitne podstawy to **trójkąty równoboczne**. Ściany boczne są $3$ i wszystkie są jednakowymi prostokątami. Razem $2 + 3 = 5$ ścian.'
+    state: { n: '3', rozloz: 0, licz: sciany }
+  - title: Czworokątny – krawędzie kompletami
+    text: 'Podstawą jest **kwadrat**. Krawędzie liczymy trzema kompletami: $4$ na dole, $4$ na górze i $4$ limonkowe krawędzie boczne – razem $3 \cdot 4 = 12$.'
+    state: { n: '4', rozloz: 0, licz: krawedzie }
+  - title: Sześciokątny – wierzchołki
+    text: 'Podstawą jest **sześciokąt foremny**. Wierzchołki tworzą dwa komplety: $6$ na dole i $6$ na górze – razem $2 \cdot 6 = 12$.'
+    state: { n: '6', rozloz: 0, licz: wierzcholki }
+  - title: Siatka – same jednakowe prostokąty
+    text: 'Rozłożony graniastosłup sześciokątny: pasek $6$ przystających prostokątów $a \times H$ i dwie podstawy po przeciwnych stronach paska.'
+    state: { n: '6', rozloz: 100, licz: brak }
+  - title: Twoja kolej
+    text: 'Zmieniaj podstawę i rozkładaj bryłę. Dla każdej sprawdź wzory z tabeli poniżej: $n + 2$ ścian, $3n$ krawędzi, $2n$ wierzchołków.'
+    state: { n: '4', rozloz: 0, licz: brak }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: 'Dwa przystające, równoległe wielokąty foremne. Od nich bryła bierze nazwę: trójkątny, czworokątny, sześciokątny.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'W graniastosłupie prawidłowym to $n$ jednakowych prostokątów $a \times H$ – krawędzie boczne stoją prostopadle do podstaw.'
+  - id: krawedzie
+    name: Krawędzie
+    text: 'Trzy komplety po $n$: krawędzie dolnej podstawy, górnej podstawy i krawędzie boczne – razem $3n$.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: '$n$ wierzchołków na dole i $n$ na górze – razem $2n$.'
+```
+
 W każdym graniastosłupie prawidłowym wszystkie ściany boczne są **identycznymi (przystającymi) prostokątami** o wymiarach $a \times H$, gdzie $a$ to krawędź podstawy, a $H$ to wysokość bryły (równa długości krawędzi bocznej). Zobacz zestawienie trzech najważniejszych graniastosłupów prawidłowych:
 
 | rodzaj graniastosłupa prawidłowego | kształt podstawy | liczba ścian bocznych | liczba wszystkich ścian | liczba krawędzi | liczba wierzchołków |
@@ -48,6 +95,74 @@ W każdym graniastosłupie prawidłowym wszystkie ściany boczne są **identyczn
 | ogólny ($n$-kątny) | $n$-kąt foremny | $n$ | $n + 2$ | $3n$ | $2n$ |
 
 ## Trzy rodzaje przekątnych – nie pomyl ich!
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Przekątne ukryte w graniastosłupie
+caption: 'Krawędź podstawy $a = 3\ \text{cm}$. Wybierz trójkąt i obróć bryłę (przeciągnij ją albo użyj suwaka) – obok ten sam trójkąt „na płasko”. Przekątna ściany bocznej ma tu oznaczenie $d_s$ (w tekście lekcji $d_b$).'
+height: 480
+params: { bryla: graniastoslup, a: 3, jedn: cm }
+controls:
+  - id: trojkat
+    label: Trójkąt
+    type: choice
+    value: '1'
+    options:
+      - { value: '0', label: brak }
+      - { value: '1', label: '1 – na ścianie' }
+      - { value: '2', label: '2 – w środku' }
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '4'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: H, label: Wysokość H, type: slider, min: 2, max: 12, step: 1, value: 4, unit: cm }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 25, unit: '°' }
+steps:
+  - title: Przekątna ściany bocznej
+    text: 'Graniastosłup prawidłowy czworokątny: $a = 3\ \text{cm}$, $H = 4\ \text{cm}$. Przekątna ściany $d_s$ biegnie ukośnie po jednej ścianie bocznej i z $a$ oraz $H$ tworzy trójkąt prostokątny: $d_s^2 = 4^2 + 3^2 = 25$, więc $d_s = 5\ \text{cm}$.'
+    state: { n: '4', H: 4, trojkat: '1', obrot: 25 }
+  - title: Przekątna podstawy i przekątna bryły
+    text: 'Przekątna podstawy $d_p$ leży na „podłodze”. Nad jej końcem stoi wysokość $H$, a przekątna bryły $D$ przecina **wnętrze** bryły. Razem tworzą pionowy trójkąt prostokątny.'
+    state: { n: '4', H: 4, trojkat: '2', obrot: -30 }
+  - title: Sześcian – przekątna ściany
+    text: 'Gdy $H = a = 3$, bryła jest sześcianem. Przekątna ściany: $d_s^2 = 3^2 + 3^2 = 18$, czyli $d_s = 3\sqrt{2}$ – to wzór $a\sqrt{2}$.'
+    state: { n: '4', H: 3, trojkat: '1', obrot: 25 }
+  - title: Sześcian – przekątna bryły
+    text: 'Drugi raz twierdzenie Pitagorasa: $D^2 = 3^2 + (3\sqrt{2})^2 = 9 + 18 = 27 = 3 \cdot 3^2$. Stąd $D = 3\sqrt{3}$ – to wzór $a\sqrt{3}$.'
+    state: { n: '4', H: 3, trojkat: '2', obrot: -30 }
+  - title: Sześciokąt – najdłuższa przekątna
+    text: 'Przykład 2: $a = 3\ \text{cm}$, $H = 8\ \text{cm}$. Dłuższa przekątna podstawy biegnie przez środek sześciokąta: $d_p = 2a = 6$. Stąd $D = \sqrt{8^2 + 6^2} = 10\ \text{cm}$.'
+    state: { n: '6', H: 8, trojkat: '2', obrot: -15 }
+  - title: Trójkątny – bez przekątnej bryły
+    text: 'W trójkącie każde dwa wierzchołki leżą na jednym boku. Graniastosłup trójkątny ma więc tylko przekątne ścian bocznych – trójkąta 2 nie da się w nim zbudować.'
+    state: { n: '3', H: 4, trojkat: '1', obrot: 25 }
+  - title: Twoja kolej
+    text: 'Zmieniaj podstawę i wysokość. Zanim spojrzysz na rachunek, powiedz, który odcinek jest przeciwprostokątną i czy będzie dłuższy od $H$.'
+    state: { n: '4', H: 6, trojkat: '2', obrot: 30 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”. Dwa boki znasz, trzeci liczysz z twierdzenia Pitagorasa.'
+  - id: przekatna-sciany
+    name: Przekątna ściany bocznej
+    text: 'Łączy dwa wierzchołki jednej ściany bocznej, które nie leżą na wspólnej krawędzi. Przyprostokątne jej trójkąta to $a$ i $H$.'
+  - id: przekatna-podstawy
+    name: Przekątna podstawy
+    text: 'Leży w podstawie. W kwadracie ma długość $a\sqrt{2}$, a najdłuższa przekątna sześciokąta foremnego – $2a$.'
+  - id: przekatna-bryly
+    name: Przekątna bryły
+    text: 'Łączy wierzchołki z dwóch różnych podstaw, które nie leżą na jednej ścianie. Biegnie przez wnętrze bryły.'
+  - id: wysokosc
+    name: Wysokość H
+    text: 'Krawędź boczna graniastosłupa prostego – stoi prostopadle do podstawy, więc przy niej jest kąt prosty.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa na liczbach tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
+```
 
 Wyobraź sobie swój pokój jako wielki prostopadłościan. Między jego rogami można rozciągnąć trzy zupełnie różne rodzaje napiętych sznurków – czyli **przekątnych**:
 
