@@ -54,7 +54,7 @@ Rzeczy, które działają, ale można je dopracować przy recenzji z nauczyciele
   chemii (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx`; tunel 192 cm³ w `kostki-objetosci` (lekcja liczy go
   tylko w tekście); suwak H nieaktywny w trybie prostopadłościanu w `przekroje-graniastoslupa-i-ostroslupa`.
 - Kilka scen ma w spoczynku 250–350 ms/s pracy procesora (fizyka VIII `t-3-6` „Ślady co sekundę”, biologia VII
-  `ucho`, `temperatura-i-woda`, `homeostaza-i-skora`, fizyka LO `t-ii-2`, `t-vi-3`, `t-vi-6`) – warto zatrzymywać
+  `ucho`, `temperatura-i-woda`, `homeostaza-i-skora`, fizyka LO `t-ii-2`, `t-iii-1`, `t-iii-5`, `t-vi-3`, `t-vi-6`) – warto zatrzymywać
   animację po zakończeniu ruchu.
 - Słownik: hasło „pierwiastek chemiczny” (dziś „pierwiastek” to hasło matematyczne), „cząsteczka”; mechanizm wykluczeń
   (np. „ciepła” jako przymiotnik łapane przez hasło „ciepło”, „zmienna badawcza” w tabelach wartościowości).
