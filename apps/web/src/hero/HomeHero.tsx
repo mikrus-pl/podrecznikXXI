@@ -2,8 +2,8 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import type { Subject } from "@podrecznik/shared";
 import { subjectTint } from "../lib/color";
-import { HeroEngine } from "./engine";
-import { HERO_FORMS } from "./forms";
+import { HERO_FIGURES } from "./catalog";
+import type { HeroEngine } from "./engine";
 import "./HomeHero.css";
 
 /** Symbole przedmiotów na wypadek, gdyby katalog jeszcze się nie wczytał. */
@@ -36,42 +36,51 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
     const stage = stageRef.current;
     if (!canvas || !hero || !stage) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let engine: HeroEngine;
-    try {
-      engine = new HeroEngine(canvas, {
-        forms: HERO_FORMS,
-        reducedMotion: reduced,
-        onForm: (i) => setForm(i),
-        onFail: () => setMode("off"),
-      });
-    } catch {
-      setMode("off");
-      return;
-    }
-    engineRef.current = engine;
-    setMode(reduced ? "still" : "live");
+    let engine: HeroEngine | null = null;
+    let gone = false;
+    let ro: ResizeObserver | undefined;
+    let io: IntersectionObserver | undefined;
 
-    const measure = () => {
-      const c = canvas.getBoundingClientRect();
-      const s = stage.getBoundingClientRect();
-      const wide = window.matchMedia("(min-width: 1021px)").matches;
-      engine.resize(c.width, c.height, { x: s.left - c.left, y: s.top - c.top, w: s.width, h: s.height }, wide ? 1.02 : 0.4);
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(hero);
-    ro.observe(stage);
-    const io = new IntersectionObserver((entries) => engine.setVisible(Boolean(entries[0]?.isIntersecting)), { threshold: 0.02 });
-    io.observe(canvas);
+    // silnik (kształty, shadery) ładuje się osobną paczką, już po pokazaniu tytułu – inne strony go nie pobierają
+    void import("./engine")
+      .then(({ HeroEngine }) => {
+        if (gone) return;
+        engine = new HeroEngine(canvas, {
+          figures: HERO_FIGURES.map((x) => x.id),
+          reducedMotion: reduced,
+          onForm: (i) => setForm(i),
+          onFail: () => setMode("off"),
+          dragTarget: stage,
+        });
+        engineRef.current = engine;
+        if (import.meta.env.DEV) (window as unknown as { __hero?: HeroEngine }).__hero = engine;
+        setMode(reduced ? "still" : "live");
+        const e = engine;
+        const measure = () => {
+          const c = canvas.getBoundingClientRect();
+          const s = stage.getBoundingClientRect();
+          const wide = window.matchMedia("(min-width: 1021px)").matches;
+          e.resize(c.width, c.height, { x: s.left - c.left, y: s.top - c.top, w: s.width, h: s.height }, wide ? 1.02 : 0.4);
+        };
+        measure();
+        ro = new ResizeObserver(measure);
+        ro.observe(hero);
+        ro.observe(stage);
+        io = new IntersectionObserver((entries) => e.setVisible(Boolean(entries[0]?.isIntersecting)), { threshold: 0.02 });
+        io.observe(canvas);
+      })
+      .catch(() => !gone && setMode("off"));
+
     return () => {
-      ro.disconnect();
-      io.disconnect();
-      engine.destroy();
+      gone = true;
+      ro?.disconnect();
+      io?.disconnect();
+      engine?.destroy();
       engineRef.current = null;
     };
   }, []);
 
-  const f = HERO_FORMS[form]!;
+  const f = HERO_FIGURES[form]!;
   const subj = subjects.get(f.subjectId) ?? FALLBACK[f.subjectId];
   const toggle = () => {
     const next = !playing;
@@ -110,7 +119,7 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
 
         <p className="hero-colophon">
           Dziś gotowych jest <strong>{lessons}</strong> lekcji, <strong>{scenes}</strong> interaktywnych scen i{" "}
-          <strong>{terms}</strong> haseł w słowniku od podstaw.
+          <strong>{terms}</strong> haseł w słowniku od podstaw. Tworzy je człowiek razem ze sztuczną inteligencją.
         </p>
 
         {/* pole sceny: silnik ustawia kadr tak, żeby rysunek, postaci i książka zmieściły się właśnie tutaj */}
@@ -139,7 +148,7 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
               </span>
             </Link>
             <div className="hero-dots" role="group" aria-label="Rysunki w scenie">
-              {HERO_FORMS.map((x, i) => (
+              {HERO_FIGURES.map((x, i) => (
                 <button
                   key={x.id}
                   type="button"
@@ -150,7 +159,7 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
                 />
               ))}
               {mode === "live" && (
-                <button type="button" className="hero-pause" onClick={toggle} aria-label={playing ? "Zatrzymaj animację" : "Wznów animację"}>
+                <button type="button" className="hero-pause" onClick={toggle} aria-label={playing ? "Zatrzymaj animację" : "Wznów animację"} title={playing ? "Zatrzymaj animację" : "Wznów animację"}>
                   {playing ? (
                     <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
                       <rect x="1.5" y="1" width="3" height="10" rx="1" fill="currentColor" />
@@ -163,6 +172,9 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
                   )}
                 </button>
               )}
+              <span className="hero-hint mono" aria-hidden="true">
+                przeciągnij rysunek, żeby go obrócić
+              </span>
             </div>
           </div>
         )}
@@ -174,7 +186,7 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
 /** Rysunek zastępczy, gdy przeglądarka nie ma WebGL: ta sama kompozycja w kilku kreskach. */
 function HeroStill() {
   return (
-    <svg className="hero-still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <svg className="hero-still" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax meet" overflow="visible" aria-hidden="true">
       <circle cx="520" cy="1750" r="1280" fill="#05060b" stroke="rgba(170,200,250,0.35)" strokeWidth="1.5" />
       <g fill="none" stroke="#c8f257" strokeWidth="1.4" opacity="0.85">
         <ellipse cx="520" cy="210" rx="132" ry="46" />

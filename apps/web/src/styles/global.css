@@ -16,7 +16,8 @@
   --border-strong: rgba(255, 255, 255, 0.22);
   --text: #f2f1f8;
   --muted: #aeacc4;
-  --dim: #7c7a95;
+  /* drobne podpisy: jaśniejsze niż dawniej (kontrast ok. 6:1 na tle strony) */
+  --dim: #8d8ba8;
 
   /* akcent marki – przyciski główne, zaznaczenie, fokus */
   --lime: #c8f257;

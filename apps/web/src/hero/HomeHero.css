@@ -24,13 +24,9 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
   mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
 }
-.hero-canvas {
-  /* rysunek można złapać i obrócić; pionowe przewijanie palcem działa jak zwykle */
-  touch-action: pan-y;
-  cursor: grab;
-}
-.hero-canvas:active {
-  cursor: grabbing;
+.hero-canvas,
+.hero-still {
+  pointer-events: none;
 }
 .hero--off .hero-canvas {
   display: none;
@@ -66,7 +62,17 @@
   grid-column: 2;
   grid-row: 1 / -1;
   min-width: 0;
-  pointer-events: none;
+  /* rysunek można złapać i obrócić; pionowe przewijanie palcem działa jak zwykle */
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero-inner > .hero-stage:active {
+  cursor: grabbing;
+}
+.hero--off .hero-stage {
+  cursor: default;
 }
 .hero-inner > .hero-caption {
   grid-column: 2;
@@ -262,6 +268,18 @@
 .hero-pause:hover {
   color: var(--text);
   border-color: var(--muted);
+}
+
+.hero-hint {
+  margin-left: 12px;
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+@media (max-width: 1240px) {
+  .hero-hint {
+    display: none;
+  }
 }
 
 /* ───── wąsko: tytuł → przyciski → scena → podpis → opis ───── */

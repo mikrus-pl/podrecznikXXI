@@ -7,14 +7,7 @@
 import { CloudBuilder, line, scatter, sphere, tube, roundBox, type Cloud, type Part } from "./cloud";
 import { add, apply3, basis, cross, gauss, lerp, mul3, norm, onSphere, rotX, rotY, rotZ, scale, sub, TAU, type M3, type Rng, type V3 } from "./math";
 
-export interface HeroForm {
-  id: string;
-  title: string;
-  note: string;
-  subjectId: string;
-  subject: string;
-  grade: string;
-  href: string;
+export interface HeroShape {
   build(n: number, r: Rng): Cloud;
   /** Ustawienie i ruch kształtu w czasie (sekundy). */
   rot(t: number): M3;
@@ -372,19 +365,19 @@ function pyramid(n: number, r: Rng): Cloud {
 
 function magnet(n: number, r: Rng): Cloud {
   const b = new CloudBuilder();
-  const hx = 0.5;
-  const hy = 0.15;
-  const bar = roundBox([0, 0, 0], [hx, hy, hy], 0.035);
+  const hx = 0.56;
+  const hy = 0.17;
+  const bar = roundBox([0, 0, 0], [hx, hy, hy], 0.04);
   // sztabka: biegun N limonkowy, S jasny
-  const m = Math.round(n * 0.3);
+  const m = Math.round(n * 0.36);
   for (let i = 0; i < m; i++) {
     const s = bar.sample(r);
-    b.add(s.p, { tone: s.p[0] > 0 ? 0.9 : 0, size: 0.85, n: s.n });
+    b.add(s.p, { tone: s.p[0] > 0 ? 0.92 : 0, size: 0.9, n: s.n });
   }
-  // linie pola (kształt jak dla dipola: r = L·sin²θ) w ośmiu płaszczyznach wokół osi magnesu;
+  // linie pola (kształt jak dla dipola: r = L·sin²θ) w sześciu płaszczyznach wokół osi magnesu;
   // impulsy biegną po nich od N do S
-  const Ls = [0.78, 1.08, 1.5, 2.3, 4.4];
-  const planes = 8;
+  const Ls = [0.84, 1.14, 1.56, 2.4, 4.6];
+  const planes = 6;
   const lim = 1.4;
   while (b.length < n * 0.97) {
     const li = Math.floor(r() * Ls.length);
@@ -421,82 +414,13 @@ export function scatterForm(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── lista ───────────────────────── */
 
-export const HERO_FORMS: HeroForm[] = [
-  {
-    id: "atom",
-    title: "Atom",
-    note: "jądro i chmura elektronów",
-    subjectId: "chemia",
-    subject: "chemia",
-    grade: "klasa VII",
-    href: "/lekcja/pp2026-sp-7-chemia/budowa-atomu-i-czastki",
-    build: atom,
-    rot: (t) => mul3(rotX(0.22 + 0.1 * Math.sin(t * 0.19)), rotY(t * 0.2)),
-  },
-  {
-    id: "dna",
-    title: "DNA",
-    note: "podwójna helisa – instrukcja życia",
-    subjectId: "biologia",
-    subject: "biologia",
-    grade: "klasa VIII",
-    href: "/lekcja/pp2026-sp-8-biologia/dna-instrukcja-zycia",
-    build: dna,
-    rot: (t) => mul3(rotZ(-0.3), rotY(t * 0.34)),
-  },
-  {
-    id: "ulamek",
-    title: "Ułamek 3/4",
-    note: "trzy z czterech równych części",
-    subjectId: "matematyka",
-    subject: "matematyka",
-    grade: "klasa IV",
-    href: "/lekcja/pp2026-sp-4-matematyka/ulamek-jako-czesc-calosci",
-    build: fraction,
-    rot: (t) => mul3(rotX(0.66), rotY(t * 0.26 + 0.5)),
-  },
-  {
-    id: "fala",
-    title: "Fala elektromagnetyczna",
-    note: "pole elektryczne i magnetyczne drgają razem",
-    subjectId: "fizyka",
-    subject: "fizyka",
-    grade: "klasa VII",
-    href: "/lekcja/pp2026-sp-7-fizyka/pole-elektromagnetyczne",
-    build: wave,
-    rot: (t) => mul3(rotY(-0.52 + 0.16 * Math.sin(t * 0.23)), mul3(rotZ(0.1), rotX(0.3 + t * 0.16))),
-  },
-  {
-    id: "neuron",
-    title: "Neuron",
-    note: "impuls biegnie wzdłuż aksonu",
-    subjectId: "biologia",
-    subject: "biologia",
-    grade: "klasa VII",
-    href: "/lekcja/pp2026-sp-7-biologia/tkanka-nerwowa",
-    build: neuron,
-    rot: (t) => mul3(rotY(0.5 * Math.sin(t * 0.21)), rotX(0.16 * Math.sin(t * 0.16))),
-  },
-  {
-    id: "ostroslup",
-    title: "Ostrosłup",
-    note: "jedna trzecia graniastosłupa",
-    subjectId: "matematyka",
-    subject: "matematyka",
-    grade: "klasa VIII",
-    href: "/lekcja/pp2026-sp-8-matematyka/objetosc-ostroslupow-skad-jedna-trzecia",
-    build: pyramid,
-    rot: (t) => mul3(rotX(0.27), rotY(t * 0.24 + 0.5)),
-  },
-  {
-    id: "magnes",
-    title: "Pole magnetyczne",
-    note: "linie pola biegną od bieguna N do S",
-    subjectId: "fizyka",
-    subject: "fizyka",
-    grade: "klasa VII",
-    href: "/lekcja/pp2026-sp-7-fizyka/magnes-kompas-prad",
-    build: magnet,
-    rot: (t) => mul3(rotZ(0.16), mul3(rotY(0.45 + t * 0.2), rotX(t * 0.09))),
-  },
-];
+export const HERO_SHAPES: Record<string, HeroShape> = {
+  atom: { build: atom, rot: (t) => mul3(rotX(0.22 + 0.1 * Math.sin(t * 0.19)), rotY(t * 0.2)) },
+  dna: { build: dna, rot: (t) => mul3(rotZ(-0.3), rotY(t * 0.34)) },
+  ulamek: { build: fraction, rot: (t) => mul3(rotX(0.66), rotY(t * 0.26 + 0.5)) },
+  fala: { build: wave, rot: (t) => mul3(rotY(-0.52 + 0.16 * Math.sin(t * 0.23)), mul3(rotZ(0.1), rotX(0.3 + t * 0.16))) },
+  neuron: { build: neuron, rot: (t) => mul3(rotY(0.5 * Math.sin(t * 0.21)), rotX(0.16 * Math.sin(t * 0.16))) },
+  ostroslup: { build: pyramid, rot: (t) => mul3(rotX(0.27), rotY(t * 0.24 + 0.5)) },
+  // oś magnesu zostaje mniej więcej w poprzek kadru (widać układ linii), bryła obraca się wokół własnej osi
+  magnes: { build: magnet, rot: (t) => mul3(rotZ(0.14), mul3(rotY(0.42 * Math.sin(t * 0.24)), rotX(t * 0.16))) },
+};

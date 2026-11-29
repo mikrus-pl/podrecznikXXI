@@ -11,7 +11,7 @@
  * słabszy sprzęt rysuje mniej cząstek i w niższej rozdzielczości, a przy „ogranicz ruch” jest jedna klatka.
  */
 import type { Cloud } from "./cloud";
-import { scatterForm, type HeroForm } from "./forms";
+import { HERO_SHAPES, scatterForm, type HeroShape } from "./forms";
 import { ID3, lensShift, lookAt, mul3, mul4, mulberry32, perspective, rotX, rotY, type M3, type V3 } from "./math";
 import { PLANET_VERT, planetFrag, POINTS_FRAG, POINTS_VERT } from "./shaders";
 import { BEAM, beam, book, dust, DUST_BOX, ground, groundY, kid, robot, WORLD } from "./stage";
@@ -24,11 +24,14 @@ export interface StageRect {
 }
 
 export interface HeroEngineOptions {
-  forms: HeroForm[];
+  /** identyfikatory rysunków w kolejności pokazywania (klucze `HERO_SHAPES`) */
+  figures: string[];
   reducedMotion: boolean;
   /** `settled` = rysunek już ułożony; false = właśnie zaczął się układać. */
   onForm(index: number, settled: boolean): void;
   onFail(): void;
+  /** element, za który „łapie się” rysunek, żeby go obrócić (pole sceny) */
+  dragTarget: HTMLElement;
 }
 
 const FOV = (28 * Math.PI) / 180;
@@ -62,6 +65,7 @@ export class HeroEngine {
   private formLayers = new Map<number, Layer>();
   private scatter: Layer;
   private stageLayers: Record<"kid" | "robot" | "book" | "beam" | "ground" | "dust", Layer>;
+  private forms: HeroShape[];
 
   private raf = 0;
   private visible = false;
@@ -103,6 +107,11 @@ export class HeroEngine {
     private canvas: HTMLCanvasElement,
     private opts: HeroEngineOptions,
   ) {
+    this.forms = opts.figures.map((id) => {
+      const shape = HERO_SHAPES[id];
+      if (!shape) throw new Error(`Nieznany rysunek sceny: ${id}`);
+      return shape;
+    });
     const wait = pendingLoss.get(canvas);
     if (wait !== undefined) {
       window.clearTimeout(wait);
@@ -157,7 +166,7 @@ export class HeroEngine {
     } else opts.onForm(0, false);
 
     canvas.addEventListener("webglcontextlost", this.onLost);
-    canvas.addEventListener("pointerdown", this.onDown);
+    opts.dragTarget.addEventListener("pointerdown", this.onDown);
     window.addEventListener("pointermove", this.onMove, { passive: true });
     window.addEventListener("pointerup", this.onUp, { passive: true });
     window.addEventListener("pointercancel", this.onUp, { passive: true });
@@ -207,12 +216,28 @@ export class HeroEngine {
     else this.startMorph(index);
   }
 
+  /**
+   * Pomiar kosztu klatki (narzędzie do strojenia, w konsoli: `__hero.bench()`): rysuje `n` klatek pod rząd
+   * i czeka na kartę graficzną. Zwraca średni czas klatki w milisekundach.
+   */
+  bench(n = 60): number {
+    const { gl } = this;
+    const px = new Uint8Array(4);
+    const t0 = performance.now();
+    for (let i = 0; i < n; i++) {
+      this.update(1 / 60);
+      this.draw();
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    }
+    return (performance.now() - t0) / n;
+  }
+
   destroy() {
     this.destroyed = true;
     cancelAnimationFrame(this.raf);
     const { canvas, gl } = this;
     canvas.removeEventListener("webglcontextlost", this.onLost);
-    canvas.removeEventListener("pointerdown", this.onDown);
+    this.opts.dragTarget.removeEventListener("pointerdown", this.onDown);
     window.removeEventListener("pointermove", this.onMove);
     window.removeEventListener("pointerup", this.onUp);
     window.removeEventListener("pointercancel", this.onUp);
@@ -265,7 +290,7 @@ export class HeroEngine {
   private formLayer(i: number): Layer {
     let l = this.formLayers.get(i);
     if (!l) {
-      const c = this.opts.forms[i]!.build(COUNTS.form, mulberry32(100 + i));
+      const c = this.forms[i]!.build(COUNTS.form, mulberry32(100 + i));
       l = { buf: this.buffer(c.data), count: c.count };
       this.formLayers.set(i, l);
     }
@@ -314,6 +339,11 @@ export class HeroEngine {
 
   private tick = (now: number) => {
     if (!this.running) return;
+    // najwyżej ok. 60 klatek na sekundę: na ekranach 120 Hz rysujemy co drugą (mniej pracy, mniej ciepła)
+    if (this.last && now - this.last < 13) {
+      this.raf = requestAnimationFrame(this.tick);
+      return;
+    }
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
     if (this.last) this.watch(now - this.last);
     this.last = now;
@@ -356,13 +386,13 @@ export class HeroEngine {
         this.opts.onForm(this.to, true);
         if (this.pending !== null && this.pending !== this.to) this.hold = 0.35;
         // następny rysunek budujemy zawczasu, żeby start przemiany nie zacinał
-        const next = (this.to + 1) % this.opts.forms.length;
+        const next = (this.to + 1) % this.forms.length;
         this.idle = window.setTimeout(() => !this.destroyed && this.formLayer(next), 900);
       }
     } else {
       this.hold -= dt;
       if (this.hold <= 0) {
-        const next = this.pending ?? (this.to + 1) % this.opts.forms.length;
+        const next = this.pending ?? (this.to + 1) % this.forms.length;
         this.pending = null;
         if (next !== this.to) this.startMorph(next);
         else this.hold = HOLD;
@@ -541,7 +571,7 @@ export class HeroEngine {
     layer(s.robot, s.robot, { ...figure, gain: 0.44 });
 
     const drag = mul3(rotX(this.dragPitch), rotY(this.dragYaw));
-    const forms = this.opts.forms;
+    const forms = this.forms;
     const a = this.from < 0 ? this.scatter : this.formLayer(this.from);
     const b = this.formLayer(this.to);
     layer(a, b, {
@@ -591,7 +621,7 @@ export class HeroEngine {
       this.lastY = e.clientY;
       this.dragYaw += dx * 0.008;
       this.dragPitch = Math.max(-0.9, Math.min(0.9, this.dragPitch + dy * 0.005));
-      this.dragVel = dx * 0.4;
+      this.dragVel = Math.max(-5, Math.min(5, dx * 0.4)); // rozpęd po puszczeniu, z ograniczeniem
     }
     if (!this.running && this.visible) this.render();
   };
