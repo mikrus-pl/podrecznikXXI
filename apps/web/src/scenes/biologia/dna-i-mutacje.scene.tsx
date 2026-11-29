@@ -175,7 +175,7 @@ export default function DnaIMutacje() {
   const [klik, setKlik] = useState<number | null>(null);
   const pos = mutacja === "brak" ? null : klik !== null && wGenie(klik) === (mutacja === "gen") ? klik : DOMYSLNA[mutacja];
   const litery = widok >= 2;
-  const klikanie = litery && !!useSceneValue("klikanie", true);
+  const klikanie = !!useSceneValue("klikanie", true) && litery;
   const zmienione = mutacja === "gen";
 
   const gora = SEKW.map((l, i) => (i === pos ? ZAMIANA[l]! : l));

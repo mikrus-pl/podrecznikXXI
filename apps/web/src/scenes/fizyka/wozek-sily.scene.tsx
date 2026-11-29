@@ -229,7 +229,7 @@ function Wozek({ W, H }: { W: number; H: number }) {
   const vmaxStale = Math.max(0, Number(useSceneValue("vmax", 0)) || 0);
   const rachunek = String(useSceneValue("rachunek", "a"));
   const skrzynia = String(useSceneValue("ksztalt", "wozek")) === "skrzynia";
-  const klocek = !skrzynia && !!useSceneValue("klocek", false);
+  const klocek = !!useSceneValue("klocek", false) && !skrzynia;
   const zPoprzednim = !!useSceneValue("poprzedni", true);
   const zMasa = !!useSceneValue("masa", true);
   const n1 = String(useSceneValue("n1", "F₁"));

@@ -123,10 +123,10 @@ export default function RozdzielnicaDomowa() {
   const wTo = !!useSceneValue("toster", false);
   const wMi = !!useSceneValue("mikrofalowka", false);
   const wPr = !!useSceneValue("pralka", awaria);
-  const przebicie = awaria && !!useSceneValue("przebicie", false);
+  const przebicie = !!useSceneValue("przebicie", false) && awaria;
   const pe = !!useSceneValue("pe", true);
   const rcd = !!useSceneValue("rcd", true);
-  const dotyk = awaria && !!useSceneValue("dotyk", false);
+  const dotyk = !!useSceneValue("dotyk", false) && awaria;
   const wl: Record<string, boolean> = { czajnik: wCz, toster: wTo, mikrofalowka: wMi, pralka: wPr };
   const lista = awaria ? URZADZENIA.filter((u) => u.id === "pralka") : [...URZADZENIA];
 

@@ -146,7 +146,7 @@ export default function RuchWykresy() {
   const przyrost = String(useSceneValue("przyrost", "brak"));
   const domRach = ruch === "jednostajny" ? "s" : ruch === "srednia" || ruch === "etapy" ? "sr" : "a";
   const rachunek = String(useSceneValue("rachunek", domRach));
-  const pulapka = km && !!useSceneValue("pulapka", false);
+  const pulapka = !!useSceneValue("pulapka", false) && km;
   const graj = !!useSceneValue("graj", false);
   const doT = Math.max(0, Number(useSceneValue("do", 0)) || 0);
   const smax = Math.max(0, Number(useSceneValue("smax", 0)) || 0);
