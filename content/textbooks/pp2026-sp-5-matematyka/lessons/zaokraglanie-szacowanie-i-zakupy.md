@@ -165,7 +165,9 @@ Zasada przeliczania jest prosta jak drut:
   $$215 : 4{,}30 = 2150 : 43 = \mathbf{50\text{ EUR}}$$
 
 A jeśli wynik dzielenia nie jest liczbą całkowitą, na przykład wymieniasz **$100\text{ zł}$** po kursie $4{,}30\text{ zł}$:
-$$100 : 4{,}30 = 1000 : 43 = 23{,}2558\ldots \approx \mathbf{23{,}26\text{ EUR}}$$
+$$
+100 : 4{,}30 = 1000 : 43 = 23{,}2558\ldots \approx \mathbf{23{,}26\text{ EUR}}
+$$
 (zaokrąglamy do dwóch miejsc po przecinku, czyli do **eurocentów**!).
 
 ```callout

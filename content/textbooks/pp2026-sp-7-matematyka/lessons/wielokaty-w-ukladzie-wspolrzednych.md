@@ -14,7 +14,9 @@ keywords: [układ współrzędnych, punkt kratowy, prostokąt otaczający, pole 
 
 Wyobraź sobie trzy punkty zaznaczone na kartce w kratkę w układzie współrzędnych:
 
-$$A(1, 1), \qquad B(6, 2), \qquad C(3, 6)$$
+$$
+A(1, 1), \qquad B(6, 2), \qquad C(3, 6)
+$$
 
 Połącz je odcinkami – powstaje trójkąt $ABC$, którego **żaden bok** nie leży ani poziomo, ani pionowo na liniach kratki! Nie znasz jeszcze twierdzenia Pitagorasa, a pomiar linijką daje tylko przybliżenie.
 

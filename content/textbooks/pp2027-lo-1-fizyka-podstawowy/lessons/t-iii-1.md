@@ -148,7 +148,9 @@ text: |
 
 Zwróć uwagę na bardzo praktyczną własność obu skal: jeden kelwin ma dokładnie taką samą „szerokość” jak jeden stopień Celsjusza. Dlatego **przyrost (różnica) temperatury ma tę samą wartość liczbową w obu skalach**:
 
-$$\Delta T = \Delta t$$
+$$
+\Delta T = \Delta t
+$$
 
 Jeśli herbata ostygła z $80\ ^\circ\text{C}$ ($353{,}15\ \text{K}$) do $30\ ^\circ\text{C}$ ($303{,}15\ \text{K}$), to jej temperatura spadła zarówno o $50\ ^\circ\text{C}$, jak i o $50\ \text{K}$! Wzór $Q = m \cdot c \cdot \Delta T$ daje więc identyczny wynik, niezależnie od tego, w której z tych dwóch skal policzysz różnicę temperatur.
 

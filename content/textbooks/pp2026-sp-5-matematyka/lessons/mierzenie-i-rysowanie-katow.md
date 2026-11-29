@@ -45,7 +45,9 @@ text: '**Jeden stopień** ($1^\circ$) to $\frac{1}{360}$ kąta pełnego. Kąt p�
 
 Zauważ sprytną własność tarczy zegara: pełny obrót ma $360^\circ$, a na tarczy jest 12 równych godzinnych odstępów. Każdy pojedynczy odstęp między sąsiednimi liczbami na zegarze ma więc dokładnie:
 
-$$360^\circ : 12 = 30^\circ$$
+$$
+360^\circ : 12 = 30^\circ
+$$
 
 Dzięki temu od razu wiesz, że o godzinie 1:00 mniejszy kąt między wskazówkami ma $30^\circ$, o 2:00 ma $60^\circ$, o 3:00 ma $90^\circ$, o 4:00 ma $120^\circ$, a o 5:00 ma $150^\circ$!
 

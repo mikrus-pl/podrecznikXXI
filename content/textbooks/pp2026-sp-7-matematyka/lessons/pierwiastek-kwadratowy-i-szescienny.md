@@ -84,7 +84,9 @@ text: |-
 Zwróć uwagę na bardzo ważny szczegół w definicji pierwiastka kwadratowego: wynik **musi być nieujemny**! Chociaż $(-6)^2 = 36$, to symbol $\sqrt{36}$ oznacza wyłącznie $+6$, nigdy $-6$. Skąd taka umowa? Dzięki niej wyrażenie $\sqrt{36}$ ma jedną konkretną wartość (długość boku kwadratu!), a nie dwie różne odpowiedzi naraz.
 
 Jeśli jednak minus stoi **przed** symbolem pierwiastka, po prostu dopisujemy go do wyniku:
-$$-\sqrt{36} = -6$$
+$$
+-\sqrt{36} = -6
+$$
 Ten zapis oznacza liczbę przeciwną do $\sqrt{36}$ i jest jak najbardziej poprawny.
 
 ## Tablica kwadratów i sześcianów, które warto mieć w głowie
@@ -118,8 +120,12 @@ text: 'Znak pierwiastka to stylizowana mała litera **r** od łacińskiego słow
 ## Pierwiastki z ułamków zwykłych, liczb mieszanych i dziesiętnych
 
 Jak obliczyć pierwiastek z ułamka zwykłego, na przykład $\sqrt{\frac{9}{25}}$? Pomyśl, co dzieje się przy podnoszeniu ułamka do potęgi: osobno potęgujemy licznik i osobno mianownik! Dlatego cofając potęgowanie, osobno pierwiastkujemy licznik i mianownik:
-$$\sqrt{\frac{9}{25}} = \frac{3}{5}, \quad \text{bo} \quad \left(\frac{3}{5}\right)^2 = \frac{9}{25}$$
-$$\sqrt[3]{\frac{8}{125}} = \frac{2}{5}, \quad \text{bo} \quad \left(\frac{2}{5}\right)^3 = \frac{8}{125}$$
+$$
+\sqrt{\frac{9}{25}} = \frac{3}{5}, \quad \text{bo} \quad \left(\frac{3}{5}\right)^2 = \frac{9}{25}
+$$
+$$
+\sqrt[3]{\frac{8}{125}} = \frac{2}{5}, \quad \text{bo} \quad \left(\frac{2}{5}\right)^3 = \frac{8}{125}
+$$
 
 A co z **liczbami mieszanymi** i **ułamkami dziesiętnymi**? Tu czekają dwie najsłynniejsze pułapki szkolne – poznaj je raz, a nigdy w nie nie wpadniesz!
 
@@ -157,7 +163,9 @@ Spróbuj obliczyć $\sqrt{-4}$. Szukamy liczby, której kwadrat wynosi $-4$. Spr
 Kwadrat żadnej znanej nam liczby nie jest ujemny! Dlatego **pierwiastek kwadratowy z liczby ujemnej nie istnieje** (w zbiorze liczb rzeczywistych). Zapis $\sqrt{-4}$ czy $\sqrt{-25}$ nie ma wartości liczbowej.
 
 Zupełnie inaczej jest w przypadku **pierwiastka sześciennego**! Sprawdźmy $\sqrt[3]{-8}$:
-$$(-2)^3 = (-2) \cdot (-2) \cdot (-2) = 4 \cdot (-2) = -8$$
+$$
+(-2)^3 = (-2) \cdot (-2) \cdot (-2) = 4 \cdot (-2) = -8
+$$
 Trzy minusy mnożone przez siebie dają minus! Zatem:
 - $\sqrt[3]{-8} = -2$,
 - $\sqrt[3]{-27} = -3$,

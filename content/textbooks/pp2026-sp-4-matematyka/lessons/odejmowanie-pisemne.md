@@ -187,7 +187,9 @@ text: 'Chcesz obliczyć $4000 - 1268$ bez żadnego rozmieniania? Odejmij **po 1*
 ## Jak zawsze mieć pewność, że wynik jest dobry?
 
 Odejmowanie i dodawanie to para działań odwrotnych. Każdy wynik odejmowania możesz natychmiast sprawdzić dodawaniem:
-$$\text{różnica} + \text{odjemnik} = \text{odjemna}$$
+$$
+\text{różnica} + \text{odjemnik} = \text{odjemna}
+$$
 
 Dla naszego przykładu: $1545 + 1457 = 3002$. Jeśli po dodaniu wyszła dokładnie górna liczba z odejmowania – możesz mieć 100% pewności!
 

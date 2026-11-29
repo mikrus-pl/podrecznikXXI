@@ -105,7 +105,9 @@ Sam pomysł podstawiania jest banalnie prosty – ale dwie drobne pułapki potra
 
 W zapisie $4x$ pomiędzy $4$ a $x$ ukrywa się kropka mnożenia: $4 \cdot x$. Gdy podstawiamy $x = 7$, NIE wolno skleić cyfr w liczbę $47$ – trzeba przywrócić mnożenie:
 
-$$4x = 4 \cdot 7 = 28$$
+$$
+4x = 4 \cdot 7 = 28
+$$
 
 ### Pułapka 2: Liczby ujemne zawsze wkładaj w nawias!
 
@@ -200,11 +202,15 @@ parts:
 
 W dolnych warstwach atmosfery wraz ze wzrostem wysokości powietrze robi się coraz chłodniejsze – w przybliżeniu o $6^\circ\text{C}$ na każdy kilometr w górę. Temperaturę $T$ (w stopniach Celsjusza) na wysokości $h$ kilometrów ponad miastem można oszacować wzorem:
 
-$$T = T_0 - 6h$$
+$$
+T = T_0 - 6h
+$$
 
 gdzie $T_0$ to temperatura w mieście na dole. Załóżmy, że w Zakopanem termometr pokazuje $T_0 = 14^\circ\text{C}$, a wspinaczka lub lot balonem sięga $h = 3\ \text{km}$ wyżej:
 
-$$T = 14 - 6 \cdot 3 = 14 - 18 = -4$$
+$$
+T = 14 - 6 \cdot 3 = 14 - 18 = -4
+$$
 
 **Interpretacja wyniku:** Wynik $-4$ oznacza, że na wysokości $3\ \text{km}$ panuje mróz **$-4^\circ\text{C}$** – mimo że w mieście jest przyjemnie ciepło! A dla $h = 2{,}5\ \text{km}$ przy $T_0 = 10^\circ\text{C}$ dostaniemy $T = 10 - 6 \cdot 2{,}5 = 10 - 15 = -5^\circ\text{C}$.
 

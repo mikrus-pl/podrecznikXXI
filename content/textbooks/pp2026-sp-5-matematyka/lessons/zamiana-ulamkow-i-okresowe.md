@@ -17,7 +17,9 @@ Pola, Staś i Kacper dostali wspólną tabliczkę czekolady o masie $1\text{ kg}
 
 Gdyby dzielili ją na $2$ osoby, każdy dostałby $\frac{1}{2} = 0{,}5\text{ kg}$. Gdyby na $4$ osoby – $\frac{1}{4} = 0{,}25\text{ kg}$. Ale dzielą na **troje**: $\frac{1}{3}$! Staś wpisuje w kalkulator `1 : 3` i na ekranie wyskakuje:
 
-$$0{,}3333333333\ldots$$
+$$
+0{,}3333333333\ldots
+$$
 
 Trójki zajmują cały wyświetlacz i wyglądają, jakby nigdy nie miały się skończyć! Dlaczego jedne ułamki zwykłe kończą się po kilku cyfrach, a inne ciągną się w nieskończoność? Zaraz odkryjesz matematyczny sekret, który wszystko wyjaśnia!
 
@@ -42,7 +44,9 @@ Kiedy chcesz zamienić ułamek zwykły na dziesiętny, masz do wyboru dwie drogi
 
 **Droga 2 – dzielenie licznika przez mianownik** (działa dla **każdego** ułamka zwykłego na świecie, bo kreska ułamkowa to po prostu znak dzielenia!):
 
-$$\frac{3}{8} = 3 : 8 = 3{,}000 : 8 = 0{,}375$$
+$$
+\frac{3}{8} = 3 : 8 = 3{,}000 : 8 = 0{,}375
+$$
 
 ## Kiedy dzielenie wpada w pętlę? Rozwinięcia okresowe!
 
@@ -130,9 +134,15 @@ Czy musisz za każdym razem wykonywać długie dzielenie, żeby sprawdzić, czy 
 
 Dlaczego? Zobacz, z jakich cegiełek pierwszych zbudowane są potęgi dziesiątki:
 
-$$10 = 2 \cdot 5$$
-$$100 = 2 \cdot 2 \cdot 5 \cdot 5$$
-$$1000 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 5 \cdot 5$$
+$$
+10 = 2 \cdot 5
+$$
+$$
+100 = 2 \cdot 2 \cdot 5 \cdot 5
+$$
+$$
+1000 = 2 \cdot 2 \cdot 2 \cdot 5 \cdot 5 \cdot 5
+$$
 
 Każda potęga liczby $10$ składa się **WYŁĄCZNIE z dwójek i piątek**! Jeśli więc mianownik **ułamka nieskracalnego** ma w rozkładzie na czynniki pierwsze tylko dwójki lub piątki (na przykład $2$, $4$, $5$, $8$, $10$, $16$, $20$, $25$, $40$, $50$, $125$), to zawsze możemy dobrać brakujące dwójki albo piątki i rozszerzyć go do $10$, $100$, $1000\ldots$ Wtedy rozwinięcie jest **skończone**!
 

@@ -105,7 +105,9 @@ W zadaniach możesz dostać długość dowolnego z trzech boków. Niezależnie o
 
 Sprawdźmy ostatni wiersz, który bywa najbardziej podchwytliwy! Skoro $a\sqrt{3} = 6$, to:
 
-$$a = \frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}$$
+$$
+a = \frac{6}{\sqrt{3}} = \frac{6\sqrt{3}}{\sqrt{3} \cdot \sqrt{3}} = \frac{6\sqrt{3}}{3} = 2\sqrt{3}
+$$
 
 Wtedy przeciwprostokątna to $2a = 4\sqrt{3}$. Sprawdźmy z twierdzenia Pitagorasa: $(2\sqrt{3})^2 + 6^2 = 12 + 36 = 48$ oraz $(4\sqrt{3})^2 = 16 \cdot 3 = 48$. Wszystko się zgadza!
 

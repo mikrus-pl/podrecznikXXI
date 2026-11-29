@@ -17,6 +17,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - *Jony proste i stopień utlenienia*: lekcja mieści się na telefonie (375 px) – długie listy jonów w jednym wzorze (np. osiem kationów ze stopniami utlenienia w ramce definicji) rozbito na osobne wzory, które mogą się łamać między wierszami. Tak samo szereg elektrochemiczny w trzech lekcjach rozdziału 4 i lista gazów śladowych w powtórce rozdziału 2.
 - Język podstawy programowej i kody wymagań usunięte z tekstu dla ucznia (ok. 100 miejsc w 10 lekcjach): numery wymagań w pytaniach, tytułach zadań i nagłówkach sprawdzianów i powtórek („(III.2)”, „[III.2]”, „2 pkt | I.2”), tabela autodiagnozy („Wymaganie podstawy” → „Zagadnienie”), kody doświadczeń S1.1–S1.4 w lekcjach projektowych i laboratoryjnych („Projekt badawczy 1/2”), „Alternatywne syntezy z podstawy programowej” → „Inne warianty tego doświadczenia”, „dział I/II/III” → „rozdział”, „rok bazowy”. Kody zostają we frontmatterze.
 - *Skład powietrza i konfiguracje*: „znajdujące się na niej elektrony” zamiast „krążące”.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 10 lekcji.
 
 ## [0.2.0] – 2026-11-29
 

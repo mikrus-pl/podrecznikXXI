@@ -111,17 +111,23 @@ done: Widzę te trzy pary ścian!
 
 Możesz też policzyć to jeszcze sprytniej, metodą **„pół pudełka razy dwa”**: najpierw dodaj pola tylko trzech różnych ścian (dół + przód + prawy bok), a potem wynik pomnóż przez $2$:
 
-$$P_c = 2 \cdot (30 \cdot 20 + 30 \cdot 5 + 20 \cdot 5) = 2 \cdot (600 + 150 + 100) = 2 \cdot 850 = 1700\text{ cm}^2$$
+$$
+P_c = 2 \cdot (30 \cdot 20 + 30 \cdot 5 + 20 \cdot 5) = 2 \cdot (600 + 150 + 100) = 2 \cdot 850 = 1700\text{ cm}^2
+$$
 
 Jeśli krawędzie wychodzące z jednego wierzchołka prostopadłościanu oznaczymy literami $a$, $b$, $c$, to oba sposoby zapiszemy krótko:
 
-$$P_c = 2 \cdot a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c = 2 \cdot (a \cdot b + a \cdot c + b \cdot c)$$
+$$
+P_c = 2 \cdot a \cdot b + 2 \cdot a \cdot c + 2 \cdot b \cdot c = 2 \cdot (a \cdot b + a \cdot c + b \cdot c)
+$$
 
 ## Sześcian – sześć jednakowych kwadratów
 
 W **sześcianie** o krawędzi $a$ sprawa jest jeszcze prostsza! Każda z sześciu ścian to dokładnie taki sam kwadrat o polu $a \cdot a = a^2$. Dlatego pole powierzchni całkowitej sześcianu wynosi:
 
-$$P_c = 6 \cdot a^2$$
+$$
+P_c = 6 \cdot a^2
+$$
 
 ```scene
 model: matematyka/pudelko-powierzchnia

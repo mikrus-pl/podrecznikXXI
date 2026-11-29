@@ -267,7 +267,9 @@ text: '**Substraty** (składniki pobierane przez roślinę): **dwutlenek węgla*
 
 Można to zapisać jednym przejrzystym schematem:
 
-$$\text{dwutlenek węgla} + \text{woda} \xrightarrow{\text{światło,\ chlorofil}} \text{glukoza} + \text{tlen}$$
+$$
+\text{dwutlenek węgla} + \text{woda} \xrightarrow{\text{światło,\ chlorofil}} \text{glukoza} + \text{tlen}
+$$
 
 Dlaczego fotosynteza jest najważniejszym procesem chemicznym na Ziemi – także w obliczu współczesnych zmian klimatu?
 

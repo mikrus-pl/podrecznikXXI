@@ -96,7 +96,9 @@ parts:
 
 Kiedy wlewasz kwas do zasady, jony $\text{H}^+$ i $\text{OH}^-$ natychmiast się spotykają i łączą ze sobą. Każdy jon $\text{H}^+$ ma ładunek dodatni $+1$, a każdy jon $\text{OH}^-$ ładunek ujemny $-1$. Razem tworzą elektrycznie obojętną, doskonale znaną cząsteczkę **wody**:
 
-$$\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}$$
+$$
+\text{H}^+ + \text{OH}^- \longrightarrow \text{H}_2\text{O}
+$$
 
 Gdy wszystkie jony $\text{H}^+$ znajdą swoje pary w postaci jonów $\text{OH}^-$, w roztworze nie ma już ani nadmiaru kwasu, ani nadmiaru zasady. A co zostaje z reszty? Kation metalu z wodorotlenku (np. $\text{Na}^+$) oraz anion reszty kwasowej z kwasu (np. $\text{Cl}^-$) – czyli jony budujące **sól**!
 
@@ -108,7 +110,9 @@ text: '**Reakcja zobojętniania** to reakcja chemiczna między kwasem a wodorotl
 
 Całą przemianę można zapisać krótkim schematem ogólnym, który działa dla każdego kwasu i każdego wodorotlenku:
 
-$$\text{kwas} + \text{wodorotlenek} \longrightarrow \text{sól} + \text{woda}$$
+$$
+\text{kwas} + \text{wodorotlenek} \longrightarrow \text{sól} + \text{woda}
+$$
 
 ## Doświadczenie: polowanie na znikający malinowy kolor
 
@@ -223,7 +227,9 @@ text: 'Nawet jeśli z równania reakcji wynika, że w parownicy powstał chlorek
 
 **Wniosek z doświadczenia:** Podczas dodawania kwasu chlorowodorowego do zasady sodowej zachodzi **reakcja zobojętniania**. Jony $\text{OH}^-$ zostają związane przez jony $\text{H}^+$ w cząsteczki wody, dlatego odczyn zmienia się z zasadowego na obojętny, a produktami są chlorek sodu i woda:
 
-$$\text{HCl} + \text{NaOH} \longrightarrow \text{NaCl} + \text{H}_2\text{O}$$
+$$
+\text{HCl} + \text{NaOH} \longrightarrow \text{NaCl} + \text{H}_2\text{O}
+$$
 
 ## Jak zapisywać i bilansować równania zobojętniania?
 

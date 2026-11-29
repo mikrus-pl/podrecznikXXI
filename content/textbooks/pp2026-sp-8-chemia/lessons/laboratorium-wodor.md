@@ -23,7 +23,9 @@ Wodór nie występuje na Ziemi w czystej postaci w dużych ilościach – jest z
 
 1. **Elektroliza wody** – w specjalnym naczyniu (np. aparacie Hofmanna lub prostym zestawie z elektrodami) przepuszczamy prąd stały przez wodę z niewielkim dodatkiem elektrolitu. Woda rozkłada się na gazowy wodór i gazowy tlen:
 
-$$\text{2 H}_2\text{O} \xrightarrow{\text{prąd elektryczny}} \text{2 H}_2 + \text{O}_2$$
+$$
+\text{2 H}_2\text{O} \xrightarrow{\text{prąd elektryczny}} \text{2 H}_2 + \text{O}_2
+$$
 
 ```scene
 model: chemia/elektroliza-i-wodor
@@ -194,7 +196,9 @@ done: Uporządkuj obserwacje i równania
 
 Spójrz na mgiełkę, która osiadła na chłodnych ściankach probówki tuż po „szczeknięciu” płonącego wodoru. Skąd się tam wzięła? Kiedy wodór spala się w tlenie z powietrza, jego atomy łączą się z atomami tlenu i powstaje **wyłącznie woda** (w postaci pary wodnej, która skrapla się na szkle):
 
-$$\text{2 H}_2 + \text{O}_2 \to \text{2 H}_2\text{O}$$
+$$
+\text{2 H}_2 + \text{O}_2 \to \text{2 H}_2\text{O}
+$$
 
 Zestaw teraz ze sobą oba równania z tej lekcji!
 

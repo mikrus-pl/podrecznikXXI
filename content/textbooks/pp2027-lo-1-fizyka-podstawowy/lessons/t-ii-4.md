@@ -185,7 +185,9 @@ parts:
 
 Która z nich wykonała większą **pracę mechaniczną** przeciwko grawitacji? **Obie wykonały dokładnie taką samą pracę!** Podniosły tę samą masę na tę samą wysokość:
 
-$$W = \Delta E_p = mgh = 60\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 12\ \text{m} = 7200\ \text{J}$$
+$$
+W = \Delta E_p = mgh = 60\ \text{kg} \cdot 10\ \text{m/s}^2 \cdot 12\ \text{m} = 7200\ \text{J}
+$$
 
 Skąd więc ogromna różnica w zadyszce? Chodzi o **czas**, w jakim wykonano tę samą pracę – czyli o **tempo przekazywania energii**. W fizyce tę wielkość nazywamy **mocą** $P$.
 

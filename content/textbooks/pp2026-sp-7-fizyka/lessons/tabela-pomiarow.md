@@ -154,9 +154,13 @@ Zobacz, jak czytelnie wygląda taka tabela z kolumnami na powtórzenia, średni�
 
 Sprawdźmy jeden wiersz, na przykład dla długości 50 cm:
 
-$$\text{średni czas 10 wahnięć} = \frac{14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s}}{3} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}$$
+$$
+\text{średni czas 10 wahnięć} = \frac{14{,}3\ \text{s} + 14{,}1\ \text{s} + 14{,}2\ \text{s}}{3} = \frac{42{,}6\ \text{s}}{3} = 14{,}2\ \text{s}
+$$
 
-$$T = \frac{14{,}2\ \text{s}}{10} = 1{,}42\ \text{s}$$
+$$
+T = \frac{14{,}2\ \text{s}}{10} = 1{,}42\ \text{s}
+$$
 
 ```callout
 kind: uwaga

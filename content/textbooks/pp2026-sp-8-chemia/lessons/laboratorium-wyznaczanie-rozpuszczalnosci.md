@@ -157,7 +157,9 @@ done: 'Mamy wszystkie trzy liczby (m₁, m₂, m₃) – czas policzyć rozpuszc
 
 Teraz przeliczamy wynik z $25{,}10\ \text{g}$ wody na standardowe $100\ \text{g}$ wody:
 
-$$R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g} = \frac{8{,}90\ \text{g}}{25{,}10\ \text{g}} \cdot 100\ \text{g} \approx 35{,}5\ \text{g} / 100\ \text{g}\ \text{wody}$$
+$$
+R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g} = \frac{8{,}90\ \text{g}}{25{,}10\ \text{g}} \cdot 100\ \text{g} \approx 35{,}5\ \text{g} / 100\ \text{g}\ \text{wody}
+$$
 
 **Porównanie z literaturą:** Tablice chemiczne podają dla $\text{NaCl}$ w $20^\circ\text{C}$ wartość **$36{,}0\ \text{g}/100\ \text{g}$ wody**. Nasz wynik ($35{,}5\ \text{g}$) różni się zaledwie o $-0{,}5\ \text{g}$ (czyli około $1{,}4\%$ – znakomita dokładność jak na szkolną pracownię!).
 
@@ -198,7 +200,9 @@ done: 'Różnica między solą wsypaną a odsączoną pokaże nam, ile gramów r
 
 Przeliczamy na $100\ \text{g}$ wody (skoro użyto $50{,}0\ \text{g}$ wody, wystarczy pomnożyć wynik przez $2$):
 
-$$R = \frac{18{,}50\ \text{g}}{50{,}0\ \text{g}} \cdot 100\ \text{g} = 37{,}0\ \text{g} / 100\ \text{g}\ \text{wody}$$
+$$
+R = \frac{18{,}50\ \text{g}}{50{,}0\ \text{g}} \cdot 100\ \text{g} = 37{,}0\ \text{g} / 100\ \text{g}\ \text{wody}
+$$
 
 **Porównanie z literaturą:** Wobec wartości tablicowej $36{,}0\ \text{g}/100\ \text{g}$ wody wynik z Metody 2 ($37{,}0\ \text{g}$) jest o $+1{,}0\ \text{g}$ **zawyżony** (błąd względny ok. $2{,}8\%$). Dlaczego tak wyszło? Sprawdźmy typowe źródła błędów!
 

@@ -187,7 +187,9 @@ controls:
 
 Przyroda rozwiązała ten problem genialnie: w trakcie powstawania gamet liczba chromosomów zmniejsza się o połowę (z 46 do 23). Gdy podczas **zapłodnienia** łączą się jądro plemnika i jądro komórki jajowej, powstaje pierwsza komórka nowego organizmu – **zygota**, w której odtwarza się pełny, właściwy dla człowieka zestaw:
 
-$$23\ (\text{komórka jajowa}) + 23\ (\text{plemnik}) = 46\ (\text{zygota – nowy człowiek})$$
+$$
+23\ (\text{komórka jajowa}) + 23\ (\text{plemnik}) = 46\ (\text{zygota – nowy człowiek})
+$$
 
 ```callout
 kind: zapamietaj

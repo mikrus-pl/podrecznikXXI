@@ -44,7 +44,9 @@ Zobacz, jak w tabeli rzędów mieszczą się liczby $4{,}205$ oraz $0{,}075$:
 
 Zwróć uwagę na ostatni wiersz! Dopisywanie lub skreślanie **zer na samym końcu po przecinku** nadal nie zmienia wartości liczby:
 
-$$0{,}4 = 0{,}40 = 0{,}400$$
+$$
+0{,}4 = 0{,}40 = 0{,}400
+$$
 
 Bo $\frac{4}{10} = \frac{40}{100} = \frac{400}{1000}$. Natomiast zera stojącego **w środku** liczby (jak w $4{,}205$ albo $3{,}008$) nigdy nie wolno usuwać, bo ono trzyma kolejne cyfry na ich właściwym miejscu!
 
@@ -198,7 +200,9 @@ parts:
 2. Jeśli całości są równe, **dopisz zera na końcu**, żeby obie liczby miały tyle samo cyfr po przecinku!
 3. Porównaj liczby stojące po przecinku:
 
-$$0{,}4 = 0{,}400 \qquad \text{oraz} \qquad 0{,}399$$
+$$
+0{,}4 = 0{,}400 \qquad \text{oraz} \qquad 0{,}399
+$$
 
 Teraz wszystko widać jak na dłoni: $400$ tysięcznych to więcej niż $399$ tysięcznych, więc **$0{,}4 > 0{,}399$**! Można też sprawdzać cyfra po cyfrze od lewej – już w rzędzie części dziesiątych $4 > 3$ rozstrzyga pojedynek.
 

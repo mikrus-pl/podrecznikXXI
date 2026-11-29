@@ -92,11 +92,15 @@ W każdym zadaniu o roztworach występują trzy masy:
 - **$m_{\text{rozp}}$** (często zapisywana jako **$m_{\text{wody}}$**) – masa **rozpuszczalnika** (czystej wody),
 - **$m_r$** – masa **całego roztworu**, czyli obu składników razem:
 
-$$m_r = m_s + m_{\text{rozp}}$$
+$$
+m_r = m_s + m_{\text{rozp}}
+$$
 
 Stężenie procentowe liczymy zawsze względem **całego roztworu ($m_r$)**, a nie samej wody:
 
-$$c_p = \frac{m_s}{m_r} \cdot 100\%$$
+$$
+c_p = \frac{m_s}{m_r} \cdot 100\%
+$$
 
 ```callout
 kind: uwaga
@@ -128,7 +132,9 @@ text: 'W temperaturze pokojowej gęstość czystej wody wynosi około $d = 1\ \t
 
 Wszystkie podstawowe zadania ze stężenia procentowego sprowadzają się do trzech pytań: ile wynosi $c_p$, ile wynosi $m_s$ albo ile wynosi $m_r$. Możesz korzystać z przekształconego wzoru albo z prostej proporcji – oba sposoby prowadzą do tego samego wyniku!
 
-$$c_p = \frac{m_s}{m_r} \cdot 100\% \qquad \Longrightarrow \qquad m_s = \frac{c_p \cdot m_r}{100\%} \qquad \text{oraz} \qquad m_r = \frac{m_s \cdot 100\%}{c_p}$$
+$$
+c_p = \frac{m_s}{m_r} \cdot 100\% \qquad \Longrightarrow \qquad m_s = \frac{c_p \cdot m_r}{100\%} \qquad \text{oraz} \qquad m_r = \frac{m_s \cdot 100\%}{c_p}
+$$
 
 ### Przykład 1: Obliczamy stężenie procentowe
 

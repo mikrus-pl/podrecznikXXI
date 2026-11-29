@@ -153,7 +153,9 @@ text: |-
 
 Sprawdźmy teraz trasę Poli z początku akapitu: $15\text{ min}$ to dokładnie $\frac{1}{4}\text{ h}$. W godzinę rower przejeżdża $16\text{ km}$, więc w ćwierć godziny przejedzie ćwierć z $16\text{ km}$:
 
-$$s = 16 \cdot \frac{1}{4} = 4\text{ km}$$
+$$
+s = 16 \cdot \frac{1}{4} = 4\text{ km}
+$$
 
 Ten wynik ma pełny sens!
 

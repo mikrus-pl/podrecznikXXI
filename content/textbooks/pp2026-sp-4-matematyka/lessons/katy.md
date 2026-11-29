@@ -86,7 +86,9 @@ parts:
 
 Wyobraź sobie kąt o wierzchołku $B$, którego ramiona przechodzą przez punkty $A$ i $C$. Zapisujemy go za pomocą znaku kąta i trzech liter:
 
-$$\angle ABC \quad \text{albo} \quad \angle CBA$$
+$$
+\angle ABC \quad \text{albo} \quad \angle CBA
+$$
 
 Najważniejsza zasada: **litera przy wierzchołku ZAWSZE stoi w środku!** Jeśli napiszesz $\angle BAC$, to wierzchołkiem jest już punkt $A$ – a to zupełnie inny kąt.
 

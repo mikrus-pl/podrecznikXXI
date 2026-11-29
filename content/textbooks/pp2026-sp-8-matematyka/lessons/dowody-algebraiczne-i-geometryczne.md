@@ -24,7 +24,9 @@ Gdyby sprawdzać dalej, okaże się, że aż dla **czterdziestu kolejnych liczb*
 
 A teraz podstawmy $n = 40$:
 
-$$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41$$
+$$
+40^2 + 40 + 41 = 1600 + 40 + 41 = 1681 = 41 \cdot 41
+$$
 
 Liczba $1681$ dzieli się przez $41$, więc **nie jest liczbą pierwszą**! Jedna jedyna liczba $n = 40$ natychmiast obaliła przypuszczenie, które działało aż 40 razy pod rząd.
 
@@ -94,11 +96,15 @@ done: Mam gotowy schemat dowodu podzielności!
 **Dowód:**
 Niech $2k + 1$ będzie dowolną liczbą nieparzystą, gdzie $k$ jest liczbą całkowitą. Podnosimy tę liczbę do kwadratu, mnożąc dwa dwumiany:
 
-$$(2k + 1)^2 = (2k + 1)(2k + 1) = 4k^2 + 2k + 2k + 1 = 4k^2 + 4k + 1$$
+$$
+(2k + 1)^2 = (2k + 1)(2k + 1) = 4k^2 + 2k + 2k + 1 = 4k^2 + 4k + 1
+$$
 
 Aby pokazać, że otrzymana liczba jest nieparzysta, zapisujemy ją w postaci $2 \cdot (\text{liczba całkowita}) + 1$:
 
-$$4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1$$
+$$
+4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1
+$$
 
 Ponieważ $k$ jest liczbą całkowitą, wyrażenie $2k^2 + 2k$ również jest liczbą całkowitą. Oznacza to, że kwadrat liczby nieparzystej daje resztę $1$ przy dzieleniu przez $2$, czyli jest liczbą nieparzystą.
 

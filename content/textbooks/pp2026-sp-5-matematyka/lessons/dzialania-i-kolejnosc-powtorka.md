@@ -63,7 +63,9 @@ text: |
 
 Na piknik przyjechały **53 jabłka**, które trzeba zapakować po **6 sztuk** do papierowych torebek. Ile pełnych torebek powstanie i ile jabłek zostanie luzem?
 
-$$53 : 6 = 8\text{ reszty }5, \quad \text{bo } 8 \cdot 6 + 5 = 48 + 5 = 53$$
+$$
+53 : 6 = 8\text{ reszty }5, \quad \text{bo } 8 \cdot 6 + 5 = 48 + 5 = 53
+$$
 
 Zwróć uwagę na dwie żelazne zasady:
 1. **Reszta jest zawsze mniejsza od dzielnika** (tu $5 < 6$; gdyby zostało 6 lub więcej jabłek, dałoby się spakować jeszcze jedną pełną torebkę!).

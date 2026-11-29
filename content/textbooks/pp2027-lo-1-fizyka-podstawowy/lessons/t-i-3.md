@@ -15,7 +15,9 @@ keywords: [niepewność pomiarowa, działka elementarna, połowa rozstępu, rozr
 
 Dwie osoby w tej samej ławce mierzą stoperem w telefonie czas zjazdu kulki z pochylonej listwy. W trzech próbach wychodzi kolejno: $1{,}42\ \text{s}$, $1{,}51\ \text{s}$ i $1{,}38\ \text{s}$. Po wpisaniu tych liczb do kalkulatora i podzieleniu przez $3$ na ekranie pojawia się kuszący, „bardzo naukowy” wynik:
 
-$$1{,}436666667\ \text{s}$$
+$$
+1{,}436666667\ \text{s}
+$$
 
 Czy naprawdę znamy czas zjazdu kulki z dokładnością do jednej miliardowej sekundy? Oczywiście, że nie! Same pomiary różniły się między sobą o ponad jedną dziesiątą sekundy. Wypisywanie dziewięciu cyfr po przecinku nie świadczy o precyzji, tylko o tym, że zignorowano ograniczenia pomiaru. W fizyce uczciwy wynik zawsze mówi dwie rzeczy naraz: **ile wyszło** oraz **na ile dokładnie to wiemy**.
 
@@ -179,11 +181,15 @@ parts:
 
 Gdy powtarzamy pomiar kilka razy (np. 4–6 powtórzeń), obliczamy **średnią arytmetyczną** $\bar{x}$, a jako prostą miarę rozrzutu wyznaczamy **połowę rozstępu**, czyli połowę różnicy między największym a najmniejszym wynikiem w serii:
 
-$$\Delta x = \frac{x_{\max} - x_{\min}}{2}$$
+$$
+\Delta x = \frac{x_{\max} - x_{\min}}{2}
+$$
 
 Prześledźmy to na konkretnym przykładzie. Zespół zmierzył pięciokrotnie czas staczania się kulki po równi:
 
-$$2{,}3\ \text{s}, \quad 2{,}5\ \text{s}, \quad 2{,}4\ \text{s}, \quad 2{,}6\ \text{s}, \quad 2{,}4\ \text{s}$$
+$$
+2{,}3\ \text{s}, \quad 2{,}5\ \text{s}, \quad 2{,}4\ \text{s}, \quad 2{,}6\ \text{s}, \quad 2{,}4\ \text{s}
+$$
 
 - **Średnia**: $\bar{t} = \frac{2{,}3 + 2{,}5 + 2{,}4 + 2{,}6 + 2{,}4}{5} = \frac{12{,}2}{5} = 2{,}44\ \text{s}$.
 - **Największy i najmniejszy wynik**: $t_{\max} = 2{,}6\ \text{s}$ oraz $t_{\min} = 2{,}3\ \text{s}$.
@@ -200,7 +206,9 @@ Wróćmy teraz do naszego przykładu: $\bar{t} = 2{,}44\ \text{s}$ oraz $\Delta 
 
 Gotowy, profesjonalny zapis brzmi:
 
-$$t = (2{,}4 \pm 0{,}2)\ \text{s}$$
+$$
+t = (2{,}4 \pm 0{,}2)\ \text{s}
+$$
 
 | Zapis z kalkulatora | Niepoprawny zapis | Poprawny zapis spójny | Dlaczego? |
 | --- | --- | --- | --- |

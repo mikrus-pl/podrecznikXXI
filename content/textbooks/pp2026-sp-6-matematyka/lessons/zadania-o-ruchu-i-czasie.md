@@ -76,7 +76,9 @@ parts:
 ```
 
 Bo **zegar NIE działa w systemie dziesiętnym**! Złotówka ma $100$ groszy, metr ma $100$ centymetrów, ale **godzina ma $60$ minut**! Dlatego kwadrans ($15\ \text{min}$) to ćwierć godziny ($\frac{1}{4} = 0{,}25$), a nie $0{,}15$:
-$$1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}, \quad \text{więc} \quad 1{,}25 \cdot 80 = 100\ \text{km}!$$
+$$
+1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}, \quad \text{więc} \quad 1{,}25 \cdot 80 = 100\ \text{km}!
+$$
 
 ```callout
 kind: uwaga

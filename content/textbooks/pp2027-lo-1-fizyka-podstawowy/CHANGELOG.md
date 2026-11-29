@@ -9,6 +9,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - „Energia wewnętrzna, ciepło i skale temperatur” (`t-iii-1`), zadanie 2: organizm „w komórkach uwalnia energię chemiczną z pożywienia” (było: „spalający energię chemiczną”); `t-ii-4`: bez „spalania energii” (2 miejsca).
 - `t-iii-5`: rozbite zdanie o pompie ciepła (53 słowa).
 - `t-i-2`: „sprawdź to samodzielnie” zamiast „sprawdź to sam”.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 12 lekcji.
 
 ## [0.5.0] – 2026-11-28
 

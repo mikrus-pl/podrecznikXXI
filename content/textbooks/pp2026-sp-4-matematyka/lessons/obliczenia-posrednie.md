@@ -113,11 +113,15 @@ Zaczynamy od pierwszej liczby i po kolei dokładamy setki, dziesiątki i jednoś
 - $318 + 5 = 323$
 
 Można też zapisać to ciągiem równości, pilnując, żeby za każdym razem dodawać to, co jeszcze zostało:
-$$148 + 175 = 248 + 75 = 318 + 5 = 323$$
+$$
+148 + 175 = 248 + 75 = 318 + 5 = 323
+$$
 
 **Sposób 3 – zaokrąglenie i poprawka (idealny przy liczbach blisko setki).**
 Spójrz na odejmowanie $432 - 198$. Zamiast rozkładać 198 na trzy części, wystarczy zauważyć, że $198$ jest o 2 mniejsze niż 200:
-$$432 - 198 = 432 - 200 + 2 = 232 + 2 = 234$$
+$$
+432 - 198 = 432 - 200 + 2 = 232 + 2 = 234
+$$
 
 ```callout
 kind: wskazowka

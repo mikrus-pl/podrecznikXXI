@@ -102,7 +102,9 @@ done: 'Wzór wyprowadzony bez żadnego kucia na pamięć!'
 
 Skoro w wielokącie foremnym o $n$ bokach wszystkie $n$ kątów wewnętrznych jest równych, wystarczy podzielić całą sumę kątów przez $n$:
 
-$$\alpha = \frac{(n - 2) \cdot 180^\circ}{n}$$
+$$
+\alpha = \frac{(n - 2) \cdot 180^\circ}{n}
+$$
 
 ```scene
 model: matematyka/symetralna-i-dwusieczna
@@ -150,7 +152,9 @@ parts:
 
 Ale istnieje też **drugi, jeszcze szybszy sposób**! Wyobraź sobie, że idziesz dookoła krawędzi wielokąta foremnego i na każdym z $n$ wierzchołków skręcasz o taki sam kąt (tzw. kąt zewnętrzny). Gdy wrócisz do punktu startu, wykonasz dokładnie jeden pełny obrót, czyli $360^\circ$! Każdy pojedynczy skręt wynosi więc $\frac{360^\circ}{n}$, a kąt wewnętrzny dopełnia go do $180^\circ$:
 
-$$\alpha = 180^\circ - \frac{360^\circ}{n}$$
+$$
+\alpha = 180^\circ - \frac{360^\circ}{n}
+$$
 
 Sprawdźmy oba wzory dla najważniejszych wielokątów foremnych:
 

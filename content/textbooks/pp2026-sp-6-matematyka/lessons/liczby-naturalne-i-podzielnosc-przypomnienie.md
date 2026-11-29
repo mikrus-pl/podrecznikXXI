@@ -63,7 +63,9 @@ parts:
 
 Wystarczy zauważyć, że co **7 dni** wraca ten sam dzień tygodnia. Po 7, 14, 21 czy 98 dniach nadal jest środa. Policzmy, ile pełnych tygodni mieści się w 100 dniach i ile dni zostanie na końcu:
 
-$$100 : 7 = 14\text{ reszty }2, \quad \text{bo } 14 \cdot 7 + 2 = 98 + 2 = 100$$
+$$
+100 : 7 = 14\text{ reszty }2, \quad \text{bo } 14 \cdot 7 + 2 = 98 + 2 = 100
+$$
 
 Po 14 pełnych tygodniach (czyli po 98 dniach) znowu mamy środę. Zostają **2 dni** reszty: 99. dzień to czwartek, a 100. dzień to **piątek**!
 
@@ -83,7 +85,9 @@ Pewnie pamiętasz z klasy piątej cechy podzielności przez $2$, $3$, $4$, $5$, 
 | **$9$** | **Suma cyfr** dzieli się przez $9$ | Ten sam powód: $9, 99, 999\ldots$ dzielą się przez $9$, więc o reszcie decyduje suma cyfr. | $243$, bo $2+4+3=9$ |
 
 Sprawdźmy ten mechanizm na liczbie **$243$**:
-$$243 = 2 \cdot 100 + 4 \cdot 10 + 3 = 2 \cdot (99 + 1) + 4 \cdot (9 + 1) + 3 = (2 \cdot 99 + 4 \cdot 9) + (2 + 4 + 3)$$
+$$
+243 = 2 \cdot 100 + 4 \cdot 10 + 3 = 2 \cdot (99 + 1) + 4 \cdot (9 + 1) + 3 = (2 \cdot 99 + 4 \cdot 9) + (2 + 4 + 3)
+$$
 Pierwszy nawias zawsze dzieli się przez $9$ (i przez $3$). Dlatego całą resztę z dzielenia przez $9$ przechowuje sama **suma cyfr**: $2 + 4 + 3 = 9$!
 
 ```callout
@@ -188,7 +192,9 @@ Niezależnie od kolejności dzielenia zawsze dostaniesz **ten sam zestaw klockó
 ## Dzielenie z resztą i własności reszt
 
 Gdy dzielimy liczbę naturalną $a$ przez dodatnią liczbę $b$, otrzymujemy iloraz $q$ i resztę $r$:
-$$a = q \cdot b + r, \quad \text{gdzie } 0 \le r < b$$
+$$
+a = q \cdot b + r, \quad \text{gdzie } 0 \le r < b
+$$
 
 Reszta jest **zawsze mniejsza od dzielnika** – gdyby była równa dzielnikowi lub większa, dałoby się jeszcze raz „zmieścić” dzielnik!
 
@@ -274,7 +280,9 @@ Rozkładamy obie liczby na czynniki pierwsze:
 - $36 = \mathbf{2} \cdot \mathbf{2} \cdot \mathbf{3} \cdot 3$
 
 Wspólne czynniki (pogrubione) to dwie dwójki i jedna trójka:
-$$\text{NWD}(48, 36) = 2 \cdot 2 \cdot 3 = 12$$
+$$
+\text{NWD}(48, 36) = 2 \cdot 2 \cdot 3 = 12
+$$
 
 Można przygotować maksymalnie **12 jednakowych paczek**. W każdej paczce znajdą się $48 : 12 = 4$ czekoladki oraz $36 : 12 = 3$ mandarynki.
 
@@ -287,7 +295,9 @@ Rozkładamy oba czasy na czynniki pierwsze:
 - $18 = 2 \cdot 3 \cdot 3$
 
 Bierzemy cały rozkład liczby $12$ ($2 \cdot 2 \cdot 3$). W rozkładzie liczby $18$ jest jedna dwójka (już ją mamy!) i dwie trójki (mamy tylko jedną, więc dopisujemy drugą trójkę):
-$$\text{NWW}(12, 18) = 2 \cdot 2 \cdot 3 \cdot 3 = 36$$
+$$
+\text{NWW}(12, 18) = 2 \cdot 2 \cdot 3 \cdot 3 = 36
+$$
 
 Sprawdźmy wielokrotnościami: linia 14 jedzie po $12, 24, \mathbf{36}$ minutach; linia 25 po $18, \mathbf{36}$ minutach. Zgadza się! Oba autobusy spotkają się znowu po 36 minutach, czyli o **8:36**.
 

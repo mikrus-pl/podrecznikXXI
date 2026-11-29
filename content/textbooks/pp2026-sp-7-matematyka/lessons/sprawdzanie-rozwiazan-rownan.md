@@ -15,7 +15,9 @@ keywords: [równanie, niewiadoma, rozwiązanie równania, pierwiastek równania,
 
 Wyobraź sobie cyfrowy zamek do skrytki rowerowej. Na ekranie widnieje krótki warunek:
 
-$$3x - 5 = 7$$
+$$
+3x - 5 = 7
+$$
 
 Zamek otworzy się tylko wtedy, gdy zamiast litery $x$ wpiszesz liczbę, dla której lewa strona da dokładnie taki sam wynik jak prawa strona.
 
@@ -176,7 +178,9 @@ parts:
 
 Sprawdźmy, które z liczb $-2$, $2$, $3$ spełniają równanie:
 
-$$x^2 - 5x + 6 = 0$$
+$$
+x^2 - 5x + 6 = 0
+$$
 
 - **Dla $x = -2$:**
   $L = (-2)^2 - 5 \cdot (-2) + 6 = 4 + 10 + 6 = 20$, $P = 0$.
@@ -192,7 +196,9 @@ $$x^2 - 5x + 6 = 0$$
 
 Sprawdźmy, czy liczby $2$ oraz $-2$ spełniają równanie:
 
-$$x^3 = -8$$
+$$
+x^3 = -8
+$$
 
 - **Dla $x = 2$:** $L = 2^3 = 8$, $P = -8$. Mamy $L \neq P$, więc $2$ nie jest rozwiązaniem.
 - **Dla $x = -2$:** $L = (-2)^3 = (-2) \cdot (-2) \cdot (-2) = -8$, $P = -8$. Mamy $L = P$, więc $-2$ **jest rozwiązaniem**!

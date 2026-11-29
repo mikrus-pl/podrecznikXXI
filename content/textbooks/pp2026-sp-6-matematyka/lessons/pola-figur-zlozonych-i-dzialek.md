@@ -157,7 +157,9 @@ parts:
 
 Wyobraź sobie kwadrat o boku $1\ \text{m}$ narysowany kredą na boisku. Jego podstawa ma $100\ \text{cm}$, więc wzdłuż dolnej krawędzi ułożysz rząd ze **$100$** kwadracików o boku $1\ \text{cm}$. Ale wysokość tego dużego kwadratu też wynosi $100\ \text{cm}$ – zmieści się więc aż **$100$ takich rzędów** jeden nad drugim!
 
-$$1\ \text{m}^2 = 1\ \text{m} \cdot 1\ \text{m} = 100\ \text{cm} \cdot 100\ \text{cm} = 10\,000\ \text{cm}^2$$
+$$
+1\ \text{m}^2 = 1\ \text{m} \cdot 1\ \text{m} = 100\ \text{cm} \cdot 100\ \text{cm} = 10\,000\ \text{cm}^2
+$$
 
 Gdy bok kwadratu rośnie $10$ razy, jego pole rośnie $10 \cdot 10 = 100$ razy. Gdy bok rośnie $100$ razy, pole rośnie $100 \cdot 100 = 10\,000$ razy!
 

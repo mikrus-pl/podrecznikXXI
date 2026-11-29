@@ -224,7 +224,9 @@ text: 'Nawias stawiamy **wyłącznie** wtedy, gdy spełnione są oba warunki nar
 
 Nazwa każdej soli składa się z dwóch członów:
 
-$$\text{[nazwa reszty kwasowej]} + \text{[nazwa metalu w dopełniaczu]} + \text{[(ewentualna wartościowość metalu)]}$$
+$$
+\text{[nazwa reszty kwasowej]} + \text{[nazwa metalu w dopełniaczu]} + \text{[(ewentualna wartościowość metalu)]}
+$$
 
 Gdy metal ma **stałą wartościowość** (1. grupa, 2. grupa lub glin $\text{Al}$), nie piszemy przy nim cyfry rzymskiej:
 - $\text{Na}_2\text{CO}_3$ – **węglan sodu**,

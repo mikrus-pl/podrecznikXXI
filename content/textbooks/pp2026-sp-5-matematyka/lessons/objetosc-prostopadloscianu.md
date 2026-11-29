@@ -145,7 +145,9 @@ Zbuduj w myślach duży sześcian o krawędzi **$1\text{ dm} = 10\text{ cm}$**:
 
 Zatem w jednym decymetrze sześciennym mieści się dokładnie:
 
-$$1\text{ dm}^3 = 10 \cdot 10 \cdot 10\text{ cm}^3 = \mathbf{1000\text{ cm}^3}$$
+$$
+1\text{ dm}^3 = 10 \cdot 10 \cdot 10\text{ cm}^3 = \mathbf{1000\text{ cm}^3}
+$$
 
 I tu kryje się najwygodniejsza zależność w całej matematyce: jeśli wlejesz wodę z typowego **litrowego kartonu mleka** do pustego sześcianu o krawędzi $1\text{ dm}$ ($10\text{ cm}$), wypełni go ona po same brzegi! Właśnie dlatego:
 

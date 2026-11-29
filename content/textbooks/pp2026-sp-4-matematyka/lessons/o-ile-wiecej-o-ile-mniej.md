@@ -17,7 +17,9 @@ Antek i jego starsza siostra Zuzia mierzą wzrost przy futrynie drzwi. Antek ma 
 - Antek jest **o 16 cm niższy** od Zuzi.
 
 Zauważ, że oba zdania opisują **ten sam kawałek** – różnicę między większą a mniejszą liczbą:
-$$158 - 142 = 16$$
+$$
+158 - 142 = 16
+$$
 
 ## Porównywanie różnicowe na paskach
 

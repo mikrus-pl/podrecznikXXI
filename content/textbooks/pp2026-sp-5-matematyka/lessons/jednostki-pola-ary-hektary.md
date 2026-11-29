@@ -98,7 +98,9 @@ done: Dlatego zera w polu zawsze się podwajają!
 
 Sprawdź tę samą zasadę dla kilometra kwadratowego ($1\text{ km} = 1000\text{ m}$):
 
-$$1\text{ km}^2 = 1000\text{ m} \cdot 1000\text{ m} = 1\,000\,000\text{ m}^2$$
+$$
+1\text{ km}^2 = 1000\text{ m} \cdot 1000\text{ m} = 1\,000\,000\text{ m}^2
+$$
 
 Cały **milion** metrów kwadratowych! Właśnie dlatego między $1\text{ m}^2$ a $1\text{ km}^2$ przepaść była za duża – i matematycy wstawili pomiędzy nie dokładnie dwa schodki pośrednie: **ar** oraz **hektar**!
 

@@ -15,6 +15,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **Kody wymagań i żargon podstawy usunięte z tekstu dla ucznia** – 18 miejsc w 4 lekcjach: tytuły zadań i testów w `sprawdzian-komorka` i `sprawdzian-tkanki`, kroki przewodnika w `powtorka-pokarm-tlen-ruch`, pytanie o „witaminy z podstawy programowej” w `skladniki-pokarmu`. Kody zostały we frontmatterze.
 - **Zwroty do ucznia neutralne płciowo** – „sam” → „samodzielnie” (`powtorka-pokarm-tlen-ruch`, `powtorka-tkanki`, `stres-i-przyroda`).
 - Drobne: „Dwie witaminy, których łatwo mieć za mało” (`skladniki-pokarmu`).
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 4 lekcje.
 
 ## [0.3.0] – 2026-11-29
 

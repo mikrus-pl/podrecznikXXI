@@ -199,7 +199,9 @@ Nie trzeba uczyć się wzoru na pamięć – wystarczy prosta, codzienna logika!
 
 W każdym z tych przypadków robimy dokładnie to samo: dzielimy $1$ przez drugą wielkość!
 
-$$f = \frac{1}{T} \qquad \text{oraz} \qquad T = \frac{1}{f}$$
+$$
+f = \frac{1}{T} \qquad \text{oraz} \qquad T = \frac{1}{f}
+$$
 
 ```callout
 kind: zapamietaj
@@ -222,7 +224,9 @@ Spójrz na przykłady drgań z codziennego świata – zwróć uwagę, jak ilocz
 
 Gdy w pierwszym rozdziale badaliśmy wahadło, szybko okazało się, że mierzenie czasu **jednego** wahnięcia jest mało dokładne – nasz czas reakcji na stoperze (ok. $0{,}2\ \text{s}$) potrafi mocno zepsuć wynik. Dlatego fizycy mierzą łączny czas $t$ dużej liczby $N$ pełnych drgań (np. $N = 10$ albo $N = 20$), a potem dzielą:
 
-$$T = \frac{t}{N} \qquad \text{oraz} \qquad f = \frac{N}{t}$$
+$$
+T = \frac{t}{N} \qquad \text{oraz} \qquad f = \frac{N}{t}
+$$
 
 Zauważ, jak naturalne są oba wzory:
 - żeby dostać czas **jednego** drgania ($T$), dzielisz łączny **czas** przez liczbę drgań ($t : N$);

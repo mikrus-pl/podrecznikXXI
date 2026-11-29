@@ -117,7 +117,9 @@ Antek spisał w tabeli swoje wydatki w sklepiku szkolnym przez jeden tydzień:
 
 Łącznie w ciągu $5$ dni Antek wydał:
 
-$$6{,}00 + 4{,}50 + 5{,}00 + 7{,}50 + 7{,}00 = (4{,}50 + 7{,}50) + (6 + 5 + 7) = 12 + 18 = 30{,}00\text{ zł}$$
+$$
+6{,}00 + 4{,}50 + 5{,}00 + 7{,}50 + 7{,}00 = (4{,}50 + 7{,}50) + (6 + 5 + 7) = 12 + 18 = 30{,}00\text{ zł}
+$$
 
 Jego **średni dzienny wydatek** to $30{,}00\text{ zł} : 5 = \mathbf{6{,}00\text{ zł}}$. Dzięki temu Antek od razu widzi, że w czterotygodniowym miesiącu (20 dni szkolnych) wyda przy takim tempie około $20 \cdot 6 = 120\text{ zł}$! Jeśli chce odłożyć pieniądze na nową grę, łatwiej zaplanować np. średnio $4\text{ zł}$ dziennie i brać kanapkę z domu.
 
@@ -194,7 +196,9 @@ Oliwia przez cztery pierwsze dni tygodnia kupowała w piekarni tylko bułkę z s
 
 Policzmy jej średni dzienny wydatek za te pięć dni:
 
-$$(5 + 5 + 5 + 5 + 80) : 5 = 100 : 5 = \mathbf{20\text{ zł}}$$
+$$
+(5 + 5 + 5 + 5 + 80) : 5 = 100 : 5 = \mathbf{20\text{ zł}}
+$$
 
 Zatrzymaj się na chwilę! Gdyby ktoś usłyszał tylko zdanie „Oliwia wydaje średnio $20\text{ zł}$ dziennie”, mógłby pomyśleć, że codziennie kupuje sobie coś drogiego. A w rzeczywistości przez $4$ z $5$ dni wydała tylko po $5\text{ zł}$!
 

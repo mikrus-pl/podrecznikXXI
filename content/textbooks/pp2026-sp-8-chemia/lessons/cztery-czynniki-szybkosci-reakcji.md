@@ -353,7 +353,9 @@ Jak katalizator dokonuje tej sztuczki? Wyobraź sobie drogę między dwiema doli
 
 Przeanalizuj wyniki doświadczenia z rozkładem $20\ \text{cm}^3$ $3\%$ wody utlenionej ($\text{H}_2\text{O}_2$) w temperaturze pokojowej ($20^\circ\text{C}$):
 
-$$2\text{H}_2\text{O}_2 \xrightarrow{\text{katalizator}} 2\text{H}_2\text{O} + \text{O}_2$$
+$$
+2\text{H}_2\text{O}_2 \xrightarrow{\text{katalizator}} 2\text{H}_2\text{O} + \text{O}_2
+$$
 
 | Próba | Dodatek do $20\ \text{cm}^3$ roztworu $\text{H}_2\text{O}_2$ | Objętość tlenu zebranego w czasie $15\ \text{s}$ | Obserwacja |
 |---|---|---|---|

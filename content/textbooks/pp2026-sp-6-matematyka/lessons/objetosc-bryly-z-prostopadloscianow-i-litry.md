@@ -53,7 +53,9 @@ parts:
 ```
 
 Wyobraź sobie pudełko o długości $5\ \text{cm}$, szerokości $4\ \text{cm}$ i wysokości $3\ \text{cm}$ oraz mnóstwo drewnianych kosteczek o krawędzi $1\ \text{cm}$. Na samym dnie ułożysz jedną równą warstwę: $5$ rzędów po $4$ kosteczki, czyli $20$ kosteczek. Ponieważ pudełko ma wysokość $3\ \text{cm}$, położysz dokładnie $3$ takie warstwy jedna na drugiej:
-$$5 \cdot 4 \cdot 3 = 60\ \text{kosteczek po } 1\ \text{cm}^3$$
+$$
+5 \cdot 4 \cdot 3 = 60\ \text{kosteczek po } 1\ \text{cm}^3
+$$
 
 Właśnie tym jest **objętość bryły** – mówi, ile miejsca bryła zajmuje w przestrzeni (albo ile płynu zmieści się w jej wnętrzu).
 
@@ -187,8 +189,12 @@ parts:
 
 Pamiętasz, że przy długościach przechodzimy co $10$ ($1\ \text{dm} = 10\ \text{cm}$), a przy polach co $100$ ($1\ \text{dm}^2 = 10 \cdot 10 = 100\ \text{cm}^2$)? Przy objętości mamy już **trzy wymiary** (długość, szerokość, wysokość), więc mnożnik wynosi **$10 \cdot 10 \cdot 10 = 1000$**!
 
-$$1\ \text{dm}^3 = 10\ \text{cm} \cdot 10\ \text{cm} \cdot 10\ \text{cm} = 1000\ \text{cm}^3$$
-$$1\ \text{m}^3 = 10\ \text{dm} \cdot 10\ \text{dm} \cdot 10\ \text{dm} = 1000\ \text{dm}^3$$
+$$
+1\ \text{dm}^3 = 10\ \text{cm} \cdot 10\ \text{cm} \cdot 10\ \text{cm} = 1000\ \text{cm}^3
+$$
+$$
+1\ \text{m}^3 = 10\ \text{dm} \cdot 10\ \text{dm} \cdot 10\ \text{dm} = 1000\ \text{dm}^3
+$$
 
 A jak to się łączy z **litrami** i **mililitrami**, które znasz z butelek i kartonów? Przeliczenie zostało zaprojektowane tak sprytnie, że łatwiej się nie da:
 

@@ -58,9 +58,13 @@ Rozgrzewamy metalową próbkę w gorącej wodzie do znanej temperatury $t_1$ (np
 
 Jeśli straty ciepła do otoczenia są pomijalnie małe, zasada zachowania energii daje nam równanie **bilansu cieplnego**:
 
-$$Q_{\text{oddane}} = Q_{\text{pobrane}}$$
+$$
+Q_{\text{oddane}} = Q_{\text{pobrane}}
+$$
 
-$$m_{\text{met}} \cdot c_{\text{met}} \cdot (t_1 - t_k) = m_w \cdot c_w \cdot (t_k - t_2)$$
+$$
+m_{\text{met}} \cdot c_{\text{met}} \cdot (t_1 - t_k) = m_w \cdot c_w \cdot (t_k - t_2)
+$$
 
 ```callout
 kind: wskazowka
@@ -72,7 +76,9 @@ text: 'W bilansie cieplnym obie wartości ciepła zapisujemy jako liczby dodatni
 
 - Ciepło pobrane przez wodę: $Q_{\text{pob}} = 0{,}2\ \text{kg} \cdot 4200\ \frac{\text{J}}{\text{kg}\cdot\text{K}} \cdot (26{,}8 - 20)\ \text{K} = 840 \cdot 6{,}8 = 5712\ \text{J}$.
 - Tyle samo ciepła oddał metal, stygnąc o $90 - 26{,}8 = 63{,}2\ \text{K}$, więc:
-$$c_{\text{met}} = \frac{5712\ \text{J}}{0{,}2\ \text{kg} \cdot 63{,}2\ \text{K}} \approx 452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}$$
+$$
+c_{\text{met}} = \frac{5712\ \text{J}}{0{,}2\ \text{kg} \cdot 63{,}2\ \text{K}} \approx 452\ \frac{\text{J}}{\text{kg}\cdot\text{K}}
+$$
 Spoglądamy do tabeli: wynik idealnie pasuje do **stali / żelaza** ($450\ \text{J/(kg}\cdot\text{K)}$)!
 
 ## Przemiany stanów skupienia i zagadka „zastygłego” termometru

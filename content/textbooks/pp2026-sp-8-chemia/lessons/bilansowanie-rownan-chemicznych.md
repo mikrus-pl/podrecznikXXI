@@ -15,7 +15,9 @@ keywords: [równanie reakcji chemicznej, bilansowanie, współczynnik stechiomet
 
 Zapiszmy reakcję powstawania wody z wodoru i tlenu za pomocą wzorów chemicznych, które znasz z klasy siódmej. Cząsteczka wodoru ma wzór $\text{H}_2$, cząsteczka tlenu $\text{O}_2$, a cząsteczka wody $\text{H}_2\text{O}$. Na pierwszy rzut oka kusi, żeby napisać po prostu:
 
-$$\text{H}_2 + \text{O}_2 \longrightarrow \text{H}_2\text{O} \quad \text{(ŹLE: brakuje jednego atomu tlenu!)}$$
+$$
+\text{H}_2 + \text{O}_2 \longrightarrow \text{H}_2\text{O} \quad \text{(ŹLE: brakuje jednego atomu tlenu!)}
+$$
 
 ```scene
 model: chemia/bilans-i-masa-reakcji

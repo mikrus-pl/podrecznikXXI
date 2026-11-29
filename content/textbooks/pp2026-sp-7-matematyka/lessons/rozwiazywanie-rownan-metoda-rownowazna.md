@@ -143,7 +143,9 @@ parts:
 
 Zobaczmy go w akcji na przykładzie:
 
-$$3(2x - 4) - (x - 5) = 2(x + 1) + 3$$
+$$
+3(2x - 4) - (x - 5) = 2(x + 1) + 3
+$$
 
 1. Opuszczamy nawiasy (pamiętamy, że $-(x - 5) = -x + 5$):
    $$6x - 12 - x + 5 = 2x + 2 + 3$$
@@ -161,18 +163,30 @@ Ułamki w równaniu potrafią spowolnić rachunki i zachęcić do pomyłek. Na s
 
 Rozwiążmy równanie:
 
-$$\frac{x + 1}{2} - \frac{x - 3}{3} = 2$$
+$$
+\frac{x + 1}{2} - \frac{x - 3}{3} = 2
+$$
 
 Mianowniki to $2$ i $3$, a ich $\text{NWW}(2, 3) = 6$. Mnożymy **każdy** składnik po lewej i prawej stronie przez $6$:
 
-$$6 \cdot \frac{x + 1}{2} - 6 \cdot \frac{x - 3}{3} = 6 \cdot 2$$
+$$
+6 \cdot \frac{x + 1}{2} - 6 \cdot \frac{x - 3}{3} = 6 \cdot 2
+$$
 
 Po skróceniu ułamków pamiętamy o wzięciu całych liczników w nawiasy!
 
-$$3(x + 1) - 2(x - 3) = 12$$
-$$3x + 3 - 2x + 6 = 12$$
-$$x + 9 = 12$$
-$$x = 3$$
+$$
+3(x + 1) - 2(x - 3) = 12
+$$
+$$
+3x + 3 - 2x + 6 = 12
+$$
+$$
+x + 9 = 12
+$$
+$$
+x = 3
+$$
 
 Sprawdzenie: $L = \frac{3 + 1}{2} - \frac{3 - 3}{3} = 2 - 0 = 2 = P$. Świetnie!
 
@@ -190,14 +204,24 @@ Czasami równanie na pierwszy rzut oka wygląda groźniej – ma postać **propo
 
 ### Proporcja (równość dwóch ułamków)
 
-$$\frac{x + 2}{3} = \frac{2x - 1}{5}$$
+$$
+\frac{x + 2}{3} = \frac{2x - 1}{5}
+$$
 
 Mnożymy obustronnie przez $\text{NWW}(3, 5) = 15$ (co daje dokładnie mnożenie „na krzyż”):
 
-$$5(x + 2) = 3(2x - 1)$$
-$$5x + 10 = 6x - 3$$
-$$10 + 3 = 6x - 5x$$
-$$x = 13$$
+$$
+5(x + 2) = 3(2x - 1)
+$$
+$$
+5x + 10 = 6x - 3
+$$
+$$
+10 + 3 = 6x - 5x
+$$
+$$
+x = 13
+$$
 
 Sprawdzenie: $L = \frac{13 + 2}{3} = \frac{15}{3} = 5$, $P = \frac{26 - 1}{5} = \frac{25}{5} = 5$. Idealnie!
 
@@ -205,16 +229,24 @@ Sprawdzenie: $L = \frac{13 + 2}{3} = \frac{15}{3} = 5$, $P = \frac{26 - 1}{5} = 
 
 Spójrz na równanie:
 
-$$(x + 3)(x - 1) = x^2 + 5$$
+$$
+(x + 3)(x - 1) = x^2 + 5
+$$
 
 Wydaje się, że to równanie drugiego stopnia. Wymnóżmy jednak dwa nawiasy po lewej stronie:
 
-$$x^2 - x + 3x - 3 = x^2 + 5$$
-$$x^2 + 2x - 3 = x^2 + 5 \quad \Big| -x^2$$
+$$
+x^2 - x + 3x - 3 = x^2 + 5
+$$
+$$
+x^2 + 2x - 3 = x^2 + 5 \quad \Big| -x^2
+$$
 
 Po obu stronach stoi dokładnie to samo $x^2$, więc po odjęciu $x^2$ znika bez śladu! Zostaje proste równanie pierwszego stopnia:
 
-$$2x - 3 = 5 \implies 2x = 8 \implies x = 4$$
+$$
+2x - 3 = 5 \implies 2x = 8 \implies x = 4
+$$
 
 Sprawdzenie: $L = (4 + 3)(4 - 1) = 7 \cdot 3 = 21$, $P = 4^2 + 5 = 16 + 5 = 21$. Zgadza się!
 

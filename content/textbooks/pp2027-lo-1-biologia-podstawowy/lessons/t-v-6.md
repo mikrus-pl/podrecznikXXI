@@ -191,7 +191,9 @@ controls:
 
 Im bardziej zakaźna jest choroba, tym wyższy odsetek uodpornionych osób potrzeba, aby epidemia wygasła. Epidemiolodzy opisują zakaźność liczbą $R_0$ (*podstawową liczbą odtwarzania*), czyli średnią liczbą osób, które zakazi jeden chory w całkowicie podatnym społeczeństwie. Minimalny próg odporności populacyjnej $p$ można oszacować prostym wzorem:
 
-$$p = 1 - \frac{1}{R_0}$$
+$$
+p = 1 - \frac{1}{R_0}
+$$
 
 Porównaj dwa przykłady:
 - **Grypa sezonowa**: jeden chory zakaża średnio ok. $2$ osoby ($R_0 \approx 2$). Aby przeciąć łańcuch zakażeń, wystarczy zablokować co najmniej połowę potencjalnych kontaktów:

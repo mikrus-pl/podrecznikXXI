@@ -95,11 +95,15 @@ Oblicz pole powierzchni całkowitej prostopadłościanu o wymiarach $a = 10\ \te
 - Para 2 (przód i tył): $10 \cdot 4 = 40\ \text{cm}^2$.
 - Para 3 (boki): $6 \cdot 4 = 24\ \text{cm}^2$.
 - Całe pole:
-$$P_c = 2 \cdot (60 + 40 + 24) = 2 \cdot 124 = 248\ \text{cm}^2$$
+$$
+P_c = 2 \cdot (60 + 40 + 24) = 2 \cdot 124 = 248\ \text{cm}^2
+$$
 
 **Przykład 2 (drewniana kostka):**
 Sześcian ma krawędź $a = 5\ \text{cm}$. Jedna ściana ma pole $5 \cdot 5 = 25\ \text{cm}^2$, więc wszystkie sześć ścian razem:
-$$P_c = 6 \cdot 5^2 = 6 \cdot 25 = 150\ \text{cm}^2$$
+$$
+P_c = 6 \cdot 5^2 = 6 \cdot 25 = 150\ \text{cm}^2
+$$
 
 ## W życiu często nie liczymy wszystkich 6 ścian!
 

@@ -93,7 +93,9 @@ done: To naprawdę szybkie!
 ```
 
 Możesz też użyć drugiego sposobu – rozłożyć obie liczby na dziesiątki i jedności, jak przy segregowaniu klocków:
-$$47 + 36 = (40 + 30) + (7 + 6) = 70 + 13 = 83$$
+$$
+47 + 36 = (40 + 30) + (7 + 6) = 70 + 13 = 83
+$$
 
 Oba sposoby są świetne! Wybieraj ten, który w danym przykładzie wydaje się łatwiejszy.
 

@@ -73,7 +73,9 @@ parts:
 
 Na lewej szalce stoi zamknięte pudełko o nieznanej masie $x$ (w dekagramach) oraz odważnik $7\text{ dag}$. Na prawej szalce leży odważnik $15\text{ dag}$. Waga stoi równo! Matematycy zapisują tę sytuację jednym równaniem:
 
-$$x + 7 = 15$$
+$$
+x + 7 = 15
+$$
 
 Jak odkryć masę pudełka $x$, nie psując równowagi? Wystarczy **zdjąć po $7\text{ dag}$ z obu szalek naraz**! Na lewej szalce zostanie samo pudełko $x$, a na prawej $15 - 7 = 8\text{ dag}$. Pudełko waży dokładnie **$8\text{ dag}$**!
 

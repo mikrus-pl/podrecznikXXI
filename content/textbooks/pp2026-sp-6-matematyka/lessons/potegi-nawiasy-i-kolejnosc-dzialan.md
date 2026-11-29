@@ -14,7 +14,9 @@ keywords: [potęga, podstawa, wykładnik, kwadrat, sześcian, potęgi ułamków,
 ## Dlaczego jeden zapis nie może mieć dwóch wyników?
 
 Wyobraź sobie, że dwie osoby liczą to samo wyrażenie:
-$$20 - 12 : 4 + 2 \cdot 3^2$$
+$$
+20 - 12 : 4 + 2 \cdot 3^2
+$$
 Pierwsza liczy po kolei od lewej do prawej i dostaje $36$. Druga stosuje zasady kolejności działań i dostaje $35$. Który wynik jest prawdziwy?
 
 Zobacz, jak każda z tych osób **czyta** ten sam zapis – drzewko pokazuje, co z czym liczy się najpierw.
@@ -86,7 +88,9 @@ Matematyka ma swój **kodeks drogowy** – właśnie po to, by każdy człowiek 
 ## Potęgi liczb naturalnych – kwadraty, sześciany i wyższe wykładniki
 
 Potęgowanie to skrócony zapis wielokrotnego mnożenia tej samej liczby przez siebie:
-$$a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n\text{ czynników}}$$
+$$
+a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n\text{ czynników}}
+$$
 Liczbę $a$ nazywamy **podstawą potęgi**, a liczbę $n$ – **wykładnikiem** (mówi, ile razy podstawa występuje w iloczynie). Dodatkowo dla każdej liczby $a^1 = a$ (jeden czynnik).
 
 W klasie VI warto błyskawicznie rozpoznawać wszystkie **dwucyfrowe kwadraty i sześciany** liczb naturalnych oraz pierwsze potęgi dwójki, trójki i dziesiątki:
@@ -286,7 +290,9 @@ text: |
 ```
 
 Prześledźmy razem wyrażenie z nawiasami zagnieżdżonymi krok po kroku – w każdej linijce przepisuj nieruszoną resztę, żeby niczego nie zgubić:
-$$30 - \left[2 + 3 \cdot \left(5 - 2\right)^2\right]$$
+$$
+30 - \left[2 + 3 \cdot \left(5 - 2\right)^2\right]
+$$
 1. Nawias okrągły ($5 - 2 = 3$): $\quad 30 - \left[2 + 3 \cdot 3^2\right]$
 2. Potęga wewnątrz nawiasu kwadratowego ($3^2 = 9$): $\quad 30 - \left[2 + 3 \cdot 9\right]$
 3. Mnożenie w nawiasie kwadratowym ($3 \cdot 9 = 27$): $\quad 30 - \left[2 + 27\right]$
@@ -294,7 +300,9 @@ $$30 - \left[2 + 3 \cdot \left(5 - 2\right)^2\right]$$
 5. Ostatnie odejmowanie: $\quad \mathbf{1}$
 
 A pamiętasz wyrażenie ze wstępu? Teraz liczy się błyskawicznie:
-$$20 - 12 : 4 + 2 \cdot 3^2 = 20 - 12 : 4 + 2 \cdot 9 = 20 - 3 + 18 = 17 + 18 = \mathbf{35}$$
+$$
+20 - 12 : 4 + 2 \cdot 3^2 = 20 - 12 : 4 + 2 \cdot 9 = 20 - 3 + 18 = 17 + 18 = \mathbf{35}
+$$
 
 ```order
 task: 'Ułóż we właściwej kolejności kroki obliczania wyrażenia $50 - \left[4 + (1{,}5 + 0{,}5)^3 \cdot 5\right]$:'

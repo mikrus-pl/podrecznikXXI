@@ -63,7 +63,9 @@ parts:
 
 Wystarczy przejść w myślach **dookoła całego ogródka**, dotykając każdego odcinka płotu, i dodać ich długości:
 
-$$5\text{ m} + 4\text{ m} + 6\text{ m} + 3\text{ m} = 18\text{ m}$$
+$$
+5\text{ m} + 4\text{ m} + 6\text{ m} + 3\text{ m} = 18\text{ m}
+$$
 
 Ta łączna długość drogi dookoła figury to właśnie **obwód**. Słowo „obwód” brzmi podobnie do „obchodzić” albo „obwodzić palcem” – i dokładnie o to chodzi!
 
@@ -94,7 +96,9 @@ steps:
 
 A w **kwadracie** jest jeszcze prościej! Wszystkie cztery boki mają jednakową długość $a$, więc:
 
-$$\text{Obw} = a + a + a + a = 4 \cdot a$$
+$$
+\text{Obw} = a + a + a + a = 4 \cdot a
+$$
 
 Na przykład kwadratowa chustka o boku 25 cm ma obwód $4 \cdot 25\text{ cm} = 100\text{ cm} = 1\text{ m}$.
 
@@ -191,7 +195,9 @@ Obwód jednego kafelka to $4 \cdot 4 = 16\text{ cm}$. Bardzo kusi, żeby dodać 
 
 Nowy prostokąt ma boki: dłuższy $4 + 4 = 8\text{ cm}$ i krótszy $4\text{ cm}$. Jego obwód wynosi więc:
 
-$$2 \cdot (8\text{ cm} + 4\text{ cm}) = 2 \cdot 12\text{ cm} = 24\text{ cm}$$
+$$
+2 \cdot (8\text{ cm} + 4\text{ cm}) = 2 \cdot 12\text{ cm} = 24\text{ cm}
+$$
 
 Dokładnie o dwa schowane boki ($2 \cdot 4 = 8\text{ cm}$) mniej niż suma obwodów osobnych kafelków!
 

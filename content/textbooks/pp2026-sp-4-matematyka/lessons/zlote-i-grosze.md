@@ -25,7 +25,9 @@ W Polsce płacimy **złotymi (zł)** i **groszami (gr)**. Mamy w obiegu:
 
 Najważniejsza zależność w całym portfelu jest jedna i bardzo prosta:
 
-$$1\text{ zł} = 100\text{ gr}$$
+$$
+1\text{ zł} = 100\text{ gr}
+$$
 
 Dzięki temu łatwo rozmienić 1 zł na mniejsze monety:
 - $1\text{ zł} = 2 \cdot 50\text{ gr}$,

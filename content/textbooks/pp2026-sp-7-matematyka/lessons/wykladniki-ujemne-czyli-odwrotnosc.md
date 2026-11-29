@@ -81,7 +81,9 @@ parts:
 Spójrz na ostatnią kolumnę! Czy pojawiła się tam choć jedna liczba ujemna? **ANI JEDNA!** Liczby stają się coraz mniejszymi ułamkami dodatnimi ($\frac{1}{2}, \frac{1}{4}, \frac{1}{8}, \dots$), ale nigdy nie spadają poniżej zera!
 
 Dokładnie tak samo działa drabina dla dziesiątki:
-$$10^2 = 100 \xrightarrow{:10} 10^1 = 10 \xrightarrow{:10} 10^0 = 1 \xrightarrow{:10} 10^{-1} = \frac{1}{10} = 0{,}1 \xrightarrow{:10} 10^{-2} = \frac{1}{100} = 0{,}01 \xrightarrow{:10} 10^{-3} = 0{,}001$$
+$$
+10^2 = 100 \xrightarrow{:10} 10^1 = 10 \xrightarrow{:10} 10^0 = 1 \xrightarrow{:10} 10^{-1} = \frac{1}{10} = 0{,}1 \xrightarrow{:10} 10^{-2} = \frac{1}{100} = 0{,}01 \xrightarrow{:10} 10^{-3} = 0{,}001
+$$
 
 ```callout
 kind: definicja

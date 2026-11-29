@@ -295,7 +295,9 @@ parts:
 
 Gdy dwa okręgi o promieniach $r_1$ i $r_2$ **stykają się zewnętrznie** (jak dwie stykające się monety leżące płasko na stole), odcinek łączący ich środki składa się dokładnie z jednego promienia pierwszego okręgu i jednego promienia drugiego okręgu. Dlatego odległość ich środków wynosi:
 
-$$\lvert S_1 S_2 \rvert = r_1 + r_2$$
+$$
+\lvert S_1 S_2 \rvert = r_1 + r_2
+$$
 
 Na przykład jeśli stykają się dwa okręgi o promieniach $3{,}5\ \text{cm}$ i $4{,}5\ \text{cm}$, to odległość między ich środkami wynosi $3{,}5 + 4{,}5 = \mathbf{8\ \text{cm}}$.
 

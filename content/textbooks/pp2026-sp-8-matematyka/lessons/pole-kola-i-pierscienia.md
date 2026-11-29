@@ -146,7 +146,9 @@ parts:
 
 **Wycinek kołowy** o kącie środkowym $\alpha$ stanowi ułamek $\frac{\alpha}{360^\circ}$ całego koła (tak samo jak łuk był częścią całego okręgu!):
 
-$$P_{\text{wyc}} = \frac{\alpha}{360^\circ} \cdot \pi r^2$$
+$$
+P_{\text{wyc}} = \frac{\alpha}{360^\circ} \cdot \pi r^2
+$$
 
 **Przykład 1:** Oblicz pole wycinka o kącie $60^\circ$ w kole o promieniu $r = 6\ \text{cm}$.
 - Kąt $60^\circ$ to $\frac{60^\circ}{360^\circ} = \frac{1}{6}$ całego koła.
@@ -198,10 +200,14 @@ parts:
 
 **Pierścień kołowy** powstaje, gdy z większego koła o promieniu $R$ wytniesz współśrodkowe mniejsze koło o promieniu $r$. Jego pole to po prostu **pole dużego koła minus pole małego koła**:
 
-$$P_{\text{pierśc}} = \pi R^2 - \pi r^2 = \pi(R^2 - r^2)$$
+$$
+P_{\text{pierśc}} = \pi R^2 - \pi r^2 = \pi(R^2 - r^2)
+$$
 
 **Przykład 2:** Okrągły trawnik ma promień $R = 5\ \text{m}$, a w jego środku stoi okrągła fontanna o promieniu $r = 3\ \text{m}$. Jakie pole zajmuje sama trawa?
-$$P = \pi \cdot 5^2 - \pi \cdot 3^2 = 25\pi - 9\pi = \mathbf{16\pi\ \text{m}^2} \approx 50{,}24\ \text{m}^2$$
+$$
+P = \pi \cdot 5^2 - \pi \cdot 3^2 = 25\pi - 9\pi = \mathbf{16\pi\ \text{m}^2} \approx 50{,}24\ \text{m}^2
+$$
 
 ```callout
 kind: uwaga

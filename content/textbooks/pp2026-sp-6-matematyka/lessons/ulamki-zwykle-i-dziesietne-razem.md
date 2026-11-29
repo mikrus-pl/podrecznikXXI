@@ -145,7 +145,9 @@ Zobacz dwa przykłady obok siebie:
 ## Porównywanie i zaokrąglanie ułamków dziesiętnych
 
 Jak porównać $\frac{2}{3}$ oraz $0{,}66$? Wypisz kilka cyfr rozwinięcia i porównuj je miejsce po miejscu od lewej:
-$$\frac{2}{3} = 0{,}66\mathbf{6}6\ldots \qquad \text{i} \qquad 0{,}66 = 0{,}66\mathbf{0}0\ldots$$
+$$
+\frac{2}{3} = 0{,}66\mathbf{6}6\ldots \qquad \text{i} \qquad 0{,}66 = 0{,}66\mathbf{0}0\ldots
+$$
 Części dziesiąte i setne są takie same, ale w częściach tysięcznych $6 > 0$, więc $\frac{2}{3} > 0{,}66$!
 
 A jak zaokrąglić ułamek dziesiętny do wybranego rzędu (całości, części dziesiątych, setnych, tysięcznych)? Zasada jest identyczna jak przy liczbach naturalnych – **patrzysz tylko na pierwszą odrzucaną cyfrę po prawej**:
@@ -161,7 +163,9 @@ Zobacz zaokrąglenia liczby $\frac{1}{6} = 0{,}16666\ldots$:
 
 Dzielenie przez liczbę z przecinkiem, np. $3{,}6 : 0{,}15$, wygląda groźnie tylko przez sekundę. Zapisz je jako kreskę ułamkową i przypomnij sobie **rozszerzanie ułamków**!
 
-$$3{,}6 : 0{,}15 = \frac{3{,}6}{0{,}15} = \frac{3{,}6 \cdot 100}{0{,}15 \cdot 100} = \frac{360}{15} = 360 : 15 = 24$$
+$$
+3{,}6 : 0{,}15 = \frac{3{,}6}{0{,}15} = \frac{3{,}6 \cdot 100}{0{,}15 \cdot 100} = \frac{360}{15} = 360 : 15 = 24
+$$
 
 Pomnożenie obu liczb przez $100$ po prostu **przesuwa przecinek o 2 miejsca w prawo** w dzielniku (żeby stał się liczbą naturalną $15$) i dokładnie o tyle samo miejsc w dzielnej (brakujące miejsce uzupełniamy zerem: $3{,}6 \to 360$). Wartość ilorazu w ogóle się nie zmienia!
 

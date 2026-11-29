@@ -14,13 +14,19 @@ keywords: [pierwiastek iloczynu, pierwiastek ilorazu, mnożenie pierwiastków, d
 ## Dwa sposoby na to samo działanie
 
 Spróbuj obliczyć w pamięci dwa działania:
-$$\sqrt{4 \cdot 9} \qquad \text{oraz} \qquad \sqrt{4} \cdot \sqrt{9}$$
+$$
+\sqrt{4 \cdot 9} \qquad \text{oraz} \qquad \sqrt{4} \cdot \sqrt{9}
+$$
 W pierwszym najpierw mnożymy pod pierwiastkiem: $\sqrt{36} = 6$. W drugim najpierw wyciągamy pierwiastki, a potem mnożymy: $2 \cdot 3 = 6$. Wyniki są **identyczne**!
 
 Sprawdźmy jeszcze dzielenie:
-$$\sqrt{\frac{100}{25}} = \sqrt{4} = 2 \qquad \text{oraz} \qquad \frac{\sqrt{100}}{\sqrt{25}} = \frac{10}{5} = 2$$
+$$
+\sqrt{\frac{100}{25}} = \sqrt{4} = 2 \qquad \text{oraz} \qquad \frac{\sqrt{100}}{\sqrt{25}} = \frac{10}{5} = 2
+$$
 Znów ten sam wynik! A dla pierwiastków sześciennych?
-$$\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6 \qquad \text{oraz} \qquad \sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6$$
+$$
+\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6 \qquad \text{oraz} \qquad \sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6
+$$
 
 ```scene
 model: matematyka/pierwiastek-kwadrat-i-szacowanie
@@ -107,7 +113,9 @@ Ani $\sqrt{2}$, ani $\sqrt{18}$ nie jest liczbą całkowitą. Gdy jednak mnożym
 - $\frac{\sqrt[3]{81}}{\sqrt[3]{3}} = \sqrt[3]{\frac{81}{3}} = \sqrt[3]{27} = 3$.
 
 Szczególnie pożyteczny jest przypadek, gdy mnożymy taki sam pierwiastek przez siebie:
-$$\sqrt{7} \cdot \sqrt{7} = (\sqrt{7})^2 = \sqrt{49} = 7$$
+$$
+\sqrt{7} \cdot \sqrt{7} = (\sqrt{7})^2 = \sqrt{49} = 7
+$$
 Ogólnie: dla każdego $a \ge 0$ mamy $(\sqrt{a})^2 = a$, a dla każdej liczby $a$ mamy $(\sqrt[3]{a})^3 = a$.
 
 ```callout
@@ -119,7 +127,9 @@ text: 'Pod jeden znak pierwiastka wolno łączyć **wyłącznie pierwiastki tego
 ## Wielka pułapka dodawania – moc kontrprzykładu!
 
 Skoro rozbijanie działa tak pięknie przy mnożeniu i dzieleniu, wielu uczniów kusi, żeby napisać to samo dla dodawania:
-$$\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$$
+$$
+\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}
+$$
 
 **Zatrzymaj się i sprawdź!** W matematyce, jeśli podejrzewasz, że jakiś wzór nie działa, wystarczy znaleźć **jeden** konkretny zestaw liczb, dla którego lewa i prawa strona dają różne wyniki. Taki przykład nazywamy **kontrprzykładem** – i on natychmiast obala nieprawdziwą regułę.
 
@@ -174,7 +184,9 @@ Podstawmy $a = 9$ oraz $b = 16$:
 - **Prawa strona:** $\sqrt{9} + \sqrt{16} = 3 + 4 = \mathbf{7}$.
 
 Ponieważ $5 \neq 7$, mamy niepodważalny dowód:
-$$\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}$$
+$$
+\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}
+$$
 
 To samo dotyczy odejmowania! Podstawmy $a = 25$ i $b = 16$:
 - **Lewa strona:** $\sqrt{25 - 16} = \sqrt{9} = \mathbf{3}$.

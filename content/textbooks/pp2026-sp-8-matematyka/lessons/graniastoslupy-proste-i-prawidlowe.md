@@ -244,7 +244,9 @@ W **graniastosłupie prawidłowym sześciokątnym** podstawa to sześciokąt for
 - **krótszą przekątną podstawy** (dwie wysokości trójkąta równobocznego): $d_{\text{kr}} = a\sqrt{3}$.
 
 Dlatego graniastosłup prawidłowy sześciokątny ma także **dwie długości przekątnych bryły** – najdłuższą (nad przekątną $2a$) oraz krótszą (nad przekątną $a\sqrt{3}$)! Na przykład dla $a = 3\ \text{cm}$ i $H = 8\ \text{cm}$ dłuższa przekątna podstawy wynosi $2 \cdot 3 = 6\ \text{cm}$, więc najdłuższa przekątna bryły ma długość:
-$$D = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\ \text{cm}.$$
+$$
+D = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\ \text{cm}.
+$$
 
 ## Poćwicz wyobraźnię przestrzenną
 

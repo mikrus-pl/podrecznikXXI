@@ -90,7 +90,9 @@ To właśnie z połączenia równoległego wynika jednak ważne ograniczenie. Pa
 
 Razem przez jeden przewód w ścianie płynie aż **$19\ \text{A}$**! Tymczasem typowy domowy obwód gniazdkowy jest projektowany na maksymalnie **$16\ \text{A}$**, co odpowiada łącznej mocy:
 
-$$P_{\max} = 230\ \text{V} \cdot 16\ \text{A} = 3680\ \text{W}$$
+$$
+P_{\max} = 230\ \text{V} \cdot 16\ \text{A} = 3680\ \text{W}
+$$
 
 Przekroczenie tej granicy nazywamy **przeciążeniem obwodu**. Gdyby bezpiecznik nie zareagował, miedziane żyły w ścianie albo cienki przewód taniego przedłużacza zaczęłyby się silnie nagrzewać, aż do stopienia izolacji i pożaru.
 

@@ -221,7 +221,9 @@ Błyskawica i grzmot powstają w **tej samej chwili** – piorun błyskawicznie 
 
 Policzmy, ile czasu potrzebuje dźwięk na pokonanie $1\ \text{km}$ ($1000\ \text{m}$):
 
-$$3 \cdot 340\ \text{m} = 1020\ \text{m} \approx 1\ \text{km}$$
+$$
+3 \cdot 340\ \text{m} = 1020\ \text{m} \approx 1\ \text{km}
+$$
 
 Stąd bierze się niezwykle przydatna **reguła 3 sekund**: policz sekundy między błyskiem a grzmotem i **podziel przez 3** – dostaniesz przybliżoną odległość burzy w kilometrach! Na przykład $6\ \text{s}$ opóźnienia oznacza, że piorun uderzył około $2\ \text{km}$ stąd.
 

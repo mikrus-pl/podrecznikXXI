@@ -119,13 +119,17 @@ Z uzgodnionego równania reakcji odczytujesz stały **stosunek masowy** reagent�
 
 ### 5. Stężenie procentowe i przygotowanie roztworów
 
-$$c_p = \frac{m_s}{m_r} \cdot 100\%, \qquad m_r = m_s + m_{\text{rozp}}$$
+$$
+c_p = \frac{m_s}{m_r} \cdot 100\%, \qquad m_r = m_s + m_{\text{rozp}}
+$$
 
 - $m_s$ – masa samej substancji rozpuszczonej,
 - $m_r$ – masa **całego roztworu** (substancja + rozpuszczalnik!).
 
 Z tego wzoru od razu wynikają dwa praktyczne przeliczniki do laboratorium:
-$$m_s = \frac{c_p \cdot m_r}{100\%}, \qquad m_r = \frac{m_s \cdot 100\%}{c_p}$$
+$$
+m_s = \frac{c_p \cdot m_r}{100\%}, \qquad m_r = \frac{m_s \cdot 100\%}{c_p}
+$$
 
 ### 6. Dobór metody izolacji i wydajność syntezy W
 

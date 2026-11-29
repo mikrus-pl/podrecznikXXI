@@ -104,7 +104,9 @@ Porównaj dwa sposoby wyboru niewiadomej:
 
 Spójrz na **sposób B** – ponieważ zarówno zeszyt, jak i piórnik są opisane w odniesieniu do długopisu, wybór ceny długopisu jako niewiadomej $d$ **upraszcza równanie** i usuwa nawiasy do mnożenia!
 
-$$5d - 3 = 47 \implies 5d = 50 \implies d = 10$$
+$$
+5d - 3 = 47 \implies 5d = 50 \implies d = 10
+$$
 
 Długopis kosztuje $10\ \text{zł}$, zeszyt $10 - 3 = 7\ \text{zł}$, a piórnik $3 \cdot 10 = 30\ \text{zł}$.
 Sprawdzenie w treści: $7 + 10 + 30 = 47\ \text{zł}$. Sposób A dałby oczywiście ten sam wynik ($5x + 12 = 47 \implies x = 7$), ale analiza wyboru niewiadomej potrafi oszczędzić sporo pracy!
@@ -156,9 +158,15 @@ parts:
 
 Za $12$ lat wiek taty będzie równy dwukrotności wieku Olka:
 
-$$3x + 12 = 2(x + 12)$$
-$$3x + 12 = 2x + 24$$
-$$x = 12$$
+$$
+3x + 12 = 2(x + 12)
+$$
+$$
+3x + 12 = 2x + 24
+$$
+$$
+x = 12
+$$
 
 Teraz Olek ma $12\ \text{lat}$, a tata $3 \cdot 12 = 36\ \text{lat}$.
 Sprawdzenie: różnica wieku to $24\ \text{lata}$ (realistyczne!). Za $12$ lat Olek będzie miał $24\ \text{lata}$, a tata $48\ \text{lat}$, czyli dokładnie dwa razy więcej.
@@ -187,10 +195,18 @@ Pomyśl najpierw o tym, **co się nie zmienia**! Dolewasz czystą wodę, więc *
 
 W nowym roztworze sól stanowi $6\%$ całej masy:
 
-$$0{,}06(300 + x) = 30$$
-$$18 + 0{,}06x = 30$$
-$$0{,}06x = 12 \quad \Big| :0{,}06$$
-$$x = 200$$
+$$
+0{,}06(300 + x) = 30
+$$
+$$
+18 + 0{,}06x = 30
+$$
+$$
+0{,}06x = 12 \quad \Big| :0{,}06
+$$
+$$
+x = 200
+$$
 
 Trzeba dolać $200\ \text{g}$ wody. Sprawdzenie: w $300 + 200 = 500\ \text{g}$ roztworu mamy $30\ \text{g}$ soli, a $\frac{30}{500} = \frac{6}{100} = 6\%$.
 
@@ -239,7 +255,9 @@ parts:
 
 Niech $t$ oznacza czas jazdy (w godzinach) do momentu spotkania. Rowerzysta przejedzie drogę $20t$, a motocyklista $70t$. Razem pokonają całą odległość między miastami:
 
-$$20t + 70t = 180 \implies 90t = 180 \implies t = 2$$
+$$
+20t + 70t = 180 \implies 90t = 180 \implies t = 2
+$$
 
 Spotkają się po $2\ \text{godzinach}$. Sprawdzenie: rowerzysta przejedzie $40\ \text{km}$, motocyklista $140\ \text{km}$, razem $180\ \text{km}$.
 

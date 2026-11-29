@@ -88,7 +88,9 @@ done: Teraz wzór na trapez ma 100% sensu!
 
 Policzmy od razu pole jednej ławki Niny i Bartka ($a = 100\text{ cm}$, $b = 60\text{ cm}$, $h = 50\text{ cm}$):
 
-$$P = \frac{(100 + 60) \cdot 50}{2} = \frac{160 \cdot 50}{2} = 80 \cdot 50 = 4000\text{ cm}^2$$
+$$
+P = \frac{(100 + 60) \cdot 50}{2} = \frac{160 \cdot 50}{2} = 80 \cdot 50 = 4000\text{ cm}^2
+$$
 
 Zauważ, jak łatwo było policzyć to w pamięci! Najpierw dodaliśmy podstawy ($100 + 60 = 160$), potem od razu skróciliśmy parzyste $160$ przez $2$ (wyszło $80$), a na koniec pomnożyliśmy $80 \cdot 50 = 4000\text{ cm}^2$.
 

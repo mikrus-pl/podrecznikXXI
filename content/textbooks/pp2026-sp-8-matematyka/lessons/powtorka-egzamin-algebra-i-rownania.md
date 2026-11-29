@@ -211,19 +211,27 @@ Kiedy w równaniu pojawiają się ułamki z $x$ w liczniku, nie trać czasu na s
 
 Przyjrzyj się wzorcowemu rozwiązaniu równania:
 
-$$\frac{2x - 1}{3} - \frac{x + 2}{2} = 1$$
+$$
+\frac{2x - 1}{3} - \frac{x + 2}{2} = 1
+$$
 
 Mianowniki to $3$ i $2$, więc mnożymy **każdy składnik** (także jedynkę po prawej stronie!) przez $6$:
 
-$$6 \cdot \frac{2x - 1}{3} - 6 \cdot \frac{x + 2}{2} = 6 \cdot 1$$
+$$
+6 \cdot \frac{2x - 1}{3} - 6 \cdot \frac{x + 2}{2} = 6 \cdot 1
+$$
 
 Skracamy i **bezwzględnie zostawiamy nawiasy** przy licznikach:
 
-$$2(2x - 1) - 3(x + 2) = 6$$
+$$
+2(2x - 1) - 3(x + 2) = 6
+$$
 
 Teraz wymnażamy nawiasy, uważając na minus przed trójką:
 
-$$4x - 2 - 3x - 6 = 6 \implies x - 8 = 6 \implies x = 14$$
+$$
+4x - 2 - 3x - 6 = 6 \implies x - 8 = 6 \implies x = 14
+$$
 
 **Szybkie sprawdzenie:** $\frac{2 \cdot 14 - 1}{3} - \frac{14 + 2}{2} = \frac{27}{3} - \frac{16}{2} = 9 - 8 = 1$. Lewa strona równa się prawej – wynik jest w 100% pewny!
 

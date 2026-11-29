@@ -40,7 +40,9 @@ text: '**Zasady** to **wodne roztwory** wodorotlenków metali 1. i 2. grupy ukł
 ```
 
 Przykłady dysocjacji elektrolitycznej zasad w wodzie:
-$$\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^- \qquad \text{Ca}(\text{OH})_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\ \text{OH}^-$$
+$$
+\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^- \qquad \text{Ca}(\text{OH})_2 \xrightarrow{\text{H}_2\text{O}} \text{Ca}^{2+} + 2\ \text{OH}^-
+$$
 
 **Trzy najważniejsze wodorotlenki w praktyce:**
 - **$\text{NaOH}$ (wodorotlenek sodu, soda kaustyczna):** produkcja mydeł, środków do udrażniania rur, papieru i tekstyliów.

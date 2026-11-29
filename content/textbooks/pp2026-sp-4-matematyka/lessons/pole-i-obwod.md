@@ -199,7 +199,9 @@ Co stało się z **polem**? Oczywiście **zmalało** o wycięty kawałek: $25 - 
 
 A co stało się z **obwodem**? Uważaj! Dwa odcięte kawałki brzegu (górny długości $2\text{ cm}$ i prawy długości $2\text{ cm}$) zniknęły z zewnątrz, ale dokładnie na ich miejsce pojawiły się **dwa nowe boki w środku wnęki** – też długości $2\text{ cm}$ i $2\text{ cm}$! Sprawdź sumę wszystkich sześciu boków nowej figury:
 
-$$5 + 5 + 3 + 2 + 2 + 3 = \mathbf{20\text{ cm}}$$
+$$
+5 + 5 + 3 + 2 + 2 + 3 = \mathbf{20\text{ cm}}
+$$
 
 Pole zmalało, a **obwód nie zmienił się ani o milimetr**! Niesamowite, prawda?
 

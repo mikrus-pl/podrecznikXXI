@@ -67,7 +67,9 @@ parts:
 
 Zauważ, że za każdym razem robisz dokładnie ten sam rachunek, tylko jedna liczba wciąż się zmienia – liczba kupionych bułek! Gdyby trzeba było wypisać osobną kartkę z cennikiem dla $1, 2, 3, 4, \dots, 50$ bułek, na ladzie zabrakłoby miejsca. Zamiast tego matematycy robią sprytny skrót: stawiają na pustym miejscu **etykietę pudełka**, czyli zwykłą literę – na przykład $x$ – i piszą jeden krótki przepis na wszystkie możliwe zakupy naraz:
 
-$$3x + 5$$
+$$
+3x + 5
+$$
 
 Do pudełka z napisem **$x$** można włożyć dowolną liczbę bułek: $1$, $2$, $4$ albo nawet $10$. A przepis $3x + 5$ od razu mówi, ile trzeba zapłacić w złotówkach!
 

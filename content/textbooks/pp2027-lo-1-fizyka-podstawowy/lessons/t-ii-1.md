@@ -150,7 +150,9 @@ text: 'Ziemia krąży wokół Słońca od ponad $4{,}5$ miliarda lat, bo w kosmi
 
 W niemal każdym urządzeniu tylko część dostarczonej energii zamienia się w tę formę, na której nam zależy (energię użyteczną). Reszta ulega rozproszeniu – najczęściej jako niepożądane ciepło. Stosunek energii użytecznej do całej dostarczonej nazywamy **sprawnością** i oznaczamy grecką literą $\eta$ (czyt. *eta*):
 
-$$\eta = \frac{E_{\text{użyteczna}}}{E_{\text{dostarczona}}} \cdot 100\%$$
+$$
+\eta = \frac{E_{\text{użyteczna}}}{E_{\text{dostarczona}}} \cdot 100\%
+$$
 
 Ponieważ nie da się uzyskać więcej energii, niż się dostarczyło, sprawność żadnego urządzenia nie przekracza $100\%$ (w praktyce przy przemianach mechanicznych i cieplnych zawsze jest niższa niż $100\%$).
 

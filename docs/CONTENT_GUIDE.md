@@ -102,6 +102,7 @@ Zasady redakcyjne:
 - Pisz do ucznia w 2. osobie, **neutralnie płciowo** („Twoja kolej”, „Ania zjadła…”, a nie „zjadłeś”).
 - Język dopasowany do wieku: kl. I–III krótkie zdania i dużo obrazu; kl. IV–VI konkret i historie; kl. VII–VIII i LO — precyzja pojęć i rozumowanie.
 - Każda lekcja kończy się sekcją **Podsumowanie** (3–5 punktów).
+- **Wzór wyróżniony** zawsze z `$$` w osobnych liniach (jak wyżej). Jednoliniowe `$$…$$` wyświetla się w tekście, a na telefonie długi wzór poszerza stronę — walidator to zgłasza. Przecinek dziesiętny we wzorze: `0{,}25`. Długie przekształcenia łam na kilka linii (`\begin{aligned}`, `\begin{gathered}`).
 - Fakty muszą być zgodne ze źródłami. Liczby, daty i definicje sprawdzaj; w razie wątpliwości oznacz lekcję `status: szkic` i opisz wątpliwość w `CHANGELOG.md`.
 - Nie kopiuj treści z podręczników wydawnictw ani z innych materiałów objętych prawem autorskim.
 

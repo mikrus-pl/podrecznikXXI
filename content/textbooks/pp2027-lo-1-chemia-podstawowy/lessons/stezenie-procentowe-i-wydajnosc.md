@@ -21,11 +21,15 @@ A potem przychodzi chwila prawdy. Przeprowadzamy syntezę, sączymy osad, praży
 
 Przypomnijmy fundamentalną definicję **stężenia procentowego** ($c_p$): określa ono, ile gramów substancji rozpuszczonej ($m_s$) znajduje się w $100\ \text{g}$ całego roztworu ($m_r$):
 
-$$c_p = \frac{m_s}{m_r} \cdot 100\%, \qquad m_r = m_s + m_{\text{wody}}$$
+$$
+c_p = \frac{m_s}{m_r} \cdot 100\%, \qquad m_r = m_s + m_{\text{wody}}
+$$
 
 W laboratorium przed syntezą znamy zwykle **masę czystego substratu** ($m_s$, wyliczoną ze stechiometrii) oraz **wymagane stężenie** z instrukcji ($c_p$, np. $10\%$). Aby przygotować roztwór, przekształcamy wzór i obliczamy masę całego roztworu ($m_r$) oraz masę wody ($m_{\text{wody}}$):
 
-$$m_r = \frac{m_s}{c_p} \cdot 100\%, \qquad m_{\text{wody}} = m_r - m_s$$
+$$
+m_r = \frac{m_s}{c_p} \cdot 100\%, \qquad m_{\text{wody}} = m_r - m_s
+$$
 
 Skąd wziąć objętość wody do cylindra miarowego? W temperaturze pokojowej ($20\ ^\circ\text{C}$) gęstość wody destylowanej wynosi praktycznie dokładnie **$d_{\text{wody}} = 1{,}00\ \text{g/cm}^3$** (ściślej $0{,}998\ \text{g/cm}^3$). Dlatego $1{,}00\ \text{g}$ wody zajmuje objętość $1{,}00\ \text{cm}^3$ ($1{,}00\ \text{ml}$), co pozwala wygodnie odmierzać wodę cylindrem zamiast ją ważyć!
 
@@ -130,7 +134,9 @@ text: '**Wydajność procesu chemicznego** to wyrażony w procentach stosunek ma
 
 Wróćmy do pierwszego zespołu ze wstępu: z odważonych substratów teoretycznie miało powstać $m_{\text{teor}} = 4{,}00\ \text{g}$ $\text{CuO}$. Po odsączeniu, prażeniu i ostudzeniu suchy produkt ważył $m_{\text{rzecz}} = 3{,}40\ \text{g}$. Obliczmy wydajność:
 
-$$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{3{,}40\ \text{g}}{4{,}00\ \text{g}} \cdot 100\% = 85{,}0\%$$
+$$
+W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{3{,}40\ \text{g}}{4{,}00\ \text{g}} \cdot 100\% = 85{,}0\%
+$$
 
 Wydajność $85{,}0\%$ oznacza bardzo starannie przeprowadzoną syntezę szkolną – udało się odzyskać ponad cztery piąte możliwego produktu.
 

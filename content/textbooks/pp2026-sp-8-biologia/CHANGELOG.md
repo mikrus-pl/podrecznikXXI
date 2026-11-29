@@ -15,6 +15,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **Kody wymagań i żargon podstawy usunięte z tekstu dla ucznia** – 11 miejsc w 3 lekcjach: kody w ośmiu pytaniach sprawdzianu `powtorka-i-sprawdzian-biologia-jutra`, „moduł klimatyczny” w celu lekcji i nagłówku (`dobor-sztuczny-i-wymieranie` – teraz „Klimat i człowiek”), „pojęcia z podstawy programowej” w tytule fiszek (`mendel-i-krzyzowki`).
 - **`ai-w-biologii-i-medycynie`:** zadanie „Detektyw danych” powtarzało przypadek z litery P, który scena pokazuje krok po kroku razem z rozwiązaniem. Teraz to zadanie na przeniesienie wiedzy: model z fotopułapek uczy się śniegu zamiast wilka. Ostatni krok sceny bez „sam”.
 - Językowe: „musi być homozygotą recesywną – ma więc genotyp $bb$”, „wyrosły 74 rośliny” (`mendel-i-krzyzowki`); „trafiają we fragmenty DNA” (`dna-instrukcja-zycia`); „ubarwieniem” zamiast „barwą ubarwienia”, „kilkanaście” zamiast „ponad kilkanaście” gatunków zięb (`ewolucja-i-dobor-naturalny`); „ściśle powiązane jak naczynia połączone” (`obieg-materii-i-sieci-troficzne`).
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 2 lekcje.
 
 ### Słownik pojęć (`content/catalog/glossary.json`, wspólny dla portalu)
 

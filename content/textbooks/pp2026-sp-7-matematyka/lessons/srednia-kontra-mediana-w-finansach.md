@@ -72,7 +72,9 @@ parts:
 
 Policzmy **średnią arytmetyczną** tych pięciu wypłat:
 
-$$\bar{x} = \frac{5000 + 5000 + 5000 + 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\ \text{zł}$$
+$$
+\bar{x} = \frac{5000 + 5000 + 5000 + 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\ \text{zł}
+$$
 
 Rachunek jest w $100\%$ poprawny – autor ogłoszenia w ogóle nie skłamał! A jednak **ani jedna osoba** w firmie nie zarabia nawet w okolicach $10\,000\ \text{zł}$: czworo z pięciu zatrudnionych dostaje dokładnie połowę tej kwoty! Jedna bardzo wysoka liczba (tzw. **wartość skrajna** albo **odstająca**) pociągnęła całą średnią drastycznie w górę.
 
@@ -111,7 +113,9 @@ done: 'Mediana obliczona perfekcyjnie!'
 
 Na pewnym osiedlu sprzedano w tym roku $6$ mieszkań. Ich ceny (w tysiącach złotych) po uporządkowaniu rosnąco to:
 
-$$420, \quad 450, \quad \mathbf{460}, \quad \mathbf{480}, \quad 510, \quad 1200$$
+$$
+420, \quad 450, \quad \mathbf{460}, \quad \mathbf{480}, \quad 510, \quad 1200
+$$
 
 (Ostatnia pozycja to wielki luksusowy apartament na ostatnim piętrze.)
 - **Mediana:** w środku ($3.$ i $4.$ miejsce) stoją $460$ oraz $480$. Liczymy ich średnią:

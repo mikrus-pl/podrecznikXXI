@@ -15,6 +15,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - „Foton: światło w porcjach”: w scenie fotonu i elektronu energia czerwonego fotonu „zwiększa energię wewnętrzną metalu, czyli lekko go ogrzewa” (było: „zamienia się w ciepło metalu” – sprzeczne z definicją ciepła).
 - „Fala na sznurze: drganie, które wędruje”: jednoznaczny krok „Co biegnie dalej?” (strzałka pokazuje kierunek biegu fali).
 - „Odbicie światła: kąt padania i kąt odbicia”: kropka po wzorze przed kolejnym zdaniem w ramce.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 6 lekcji.
 
 ## [0.5.0] – 2026-11-28
 

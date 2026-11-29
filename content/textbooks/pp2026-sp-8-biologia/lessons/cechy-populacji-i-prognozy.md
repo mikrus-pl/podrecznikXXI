@@ -29,7 +29,9 @@ Sama liczebność potrafi jednak zmylić, jeśli nie znamy wielkości terenu. Po
 
 W obu miejscach liczebność jest taka sama ($N = 100$), ale warunki życia są zupełnie inne! W pierwszym lasku panuje ogromny tłok – zwierzęta ostro konkurują o pokarm i łatwiej przenoszą choroby. Żeby opisać ten „tłok”, obliczamy **zagęszczenie ($D$)**, czyli liczbę osobników przypadającą na jednostkę powierzchni (np. na $1\ \text{km}^2$, $1\ \text{ha}$ lub $1\ \text{m}^2$) albo objętości (np. bakterie lub plankton w $1\ \text{dm}^3$ wody):
 
-$$D = \frac{N}{S}$$
+$$
+D = \frac{N}{S}
+$$
 
 gdzie $N$ to liczebność populacji, a $S$ to powierzchnia (lub objętość) zajmowanego terenu.
 
@@ -96,7 +98,9 @@ Liczebność populacji nigdy nie jest zamrożona. Każdego roku jedni mieszkańc
 
 Do pełnego rachunku trzeba jeszcze dodać **migracje** – czyli przemieszczanie się osobników z innych terenów (**imigracja**, $I$, zwiększa liczebność) albo opuszczenie populacji (**emigracja**, $E$, zmniejsza liczebność). Roczną zmianę liczebności ($\Delta N$) można policzyć prostym bilansem:
 
-$$\Delta N = (U + I) - (Z + E)$$
+$$
+\Delta N = (U + I) - (Z + E)
+$$
 
 W populacji izolowanej (na przykład na wyspie albo w zamkniętym jeziorze), gdzie nikt nie przychodzi i nie odchodzi ($I = 0$, $E = 0$), decyduje samo porównanie rozrodczości i śmiertelności:
 - gdy **$U > Z$** ($\Delta N > 0$) – populacja **rośnie**,

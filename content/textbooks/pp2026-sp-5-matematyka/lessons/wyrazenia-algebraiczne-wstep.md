@@ -161,7 +161,9 @@ Wzory w matematyce i przyrodzie to nic innego jak bardzo przydatne wyrażenia al
 
 Jak korzystać z dowolnego, nawet całkiem nowego wzoru? Na przykład w kuchni przelicznik wagi makaronu na liczbę osób bywa zapisywany jako $M = 80n + 40$ (w gramach, gdzie $n$ to liczba osób, a $40\text{ g}$ to porcja „na dokładkę”). Jeśli gotujesz obiad dla $n = 4$ osób, podstawiasz $4$ za $n$:
 
-$$M = 80 \cdot 4 + 40 = 320 + 40 = 360\text{ g}$$
+$$
+M = 80 \cdot 4 + 40 = 320 + 40 = 360\text{ g}
+$$
 
 Nie musisz zgadywać, jak działa wzór – wystarczy uważnie przeczytać, co oznacza każda litera, i podstawić liczby!
 

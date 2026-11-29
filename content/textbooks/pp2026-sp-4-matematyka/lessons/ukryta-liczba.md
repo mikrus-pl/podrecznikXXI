@@ -15,7 +15,9 @@ keywords: [ukryta liczba, działania odwrotne, równanie z okienkiem, całość 
 Filip i Hania bawią się w zgadywankę z pudełkiem guzików. Filip wrzuca po kryjomu pewną liczbę guzików do pudełka, po czym na oczach Hani dokłada jeszcze **17** guzików i mówi: „Teraz w pudełku jest razem **45** guzików! Zgadnij, ile było na początku?”.
 
 Jak Hania może to odkryć bez otwierania pudełka? Wystarczy **cofnąć film**! Skoro Filip dołożył 17 guzików, żeby zobaczyć stan sprzed chwili, trzeba te 17 guzików **odjąć**:
-$$45 - 17 = 28$$
+$$
+45 - 17 = 28
+$$
 
 Na początku w pudełku było **28** guzików! Sprawdzenie: $28 + 17 = 45$. Zgadza się!
 
@@ -187,7 +189,9 @@ parts:
 
 Wyobraź sobie maszynę, która wykonuje **dwa** działania po kolei. Hania myśli o pewnej liczbie, najpierw **dodaje 15**, potem **odejmuje 8** i na końcu dostaje **30**. O jakiej liczbie pomyślała Hania?
 
-$$[\text{start } \square] \xrightarrow{+15} [\text{po środku}] \xrightarrow{-8} [30]$$
+$$
+[\text{start } \square] \xrightarrow{+15} [\text{po środku}] \xrightarrow{-8} [30]
+$$
 
 Aby rozwikłać zagadkę, puszczamy maszynę **od końca do początku**, zamieniając każdy krok na działanie odwrotne!
 1. Ostatni krok to było $-8$, więc cofając się, robimy **+8**: $30 + 8 = 38$. (Tyle było po środku!)

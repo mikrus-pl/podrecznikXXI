@@ -70,8 +70,12 @@ parts:
 
 Policzmy długość przekątnej $d$ kwadratu o boku $a$ z twierdzenia Pitagorasa:
 
-$$d^2 = a^2 + a^2 = 2a^2$$
-$$d = \sqrt{2a^2} = a\sqrt{2}$$
+$$
+d^2 = a^2 + a^2 = 2a^2
+$$
+$$
+d = \sqrt{2a^2} = a\sqrt{2}
+$$
 
 Spójrz, jaki to prosty i uniwersalny wynik! Niezależnie od tego, czy kwadrat to mała płytka łazienkowa, czy wielki plac w centrum miasta, jego przekątna jest zawsze dokładnie **$\sqrt{2}$ razy** (czyli około $1{,}41$ razy) dłuższa od boku.
 
@@ -168,7 +172,9 @@ text: 'Przekątna kwadratu jest zawsze **dłuższa** od boku (około $1{,}41$ ra
 
 Ponieważ każdy kwadrat jest jednocześnie rombem o dwóch równych przekątnych $d$, jego pole możesz policzyć bezpośrednio z przekątnej – nawet bez wyznaczania boku!
 
-$$P = \frac{d \cdot d}{2} = \frac{d^2}{2}$$
+$$
+P = \frac{d \cdot d}{2} = \frac{d^2}{2}
+$$
 
 Sprawdźmy oba sposoby dla kwadratu o przekątnej $d = 6\ \text{cm}$:
 - Z boku: $a = 3\sqrt{2}\ \text{cm} \implies P = (3\sqrt{2})^2 = 9 \cdot 2 = 18\ \text{cm}^2$.

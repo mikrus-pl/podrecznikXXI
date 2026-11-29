@@ -170,7 +170,9 @@ done: Rozumiem zamknięty obieg czynnika chłodniczego
 
 Zapiszmy bilans energetyczny lodówki zgodnie z zasadą zachowania energii. Do układu wpływają dwie porcje energii: ciepło zabrane z wnętrza lodówki ($Q_{\text{zimne}}$) oraz energia elektryczna napędzająca sprężarkę ($W_{\text{prąd}}$). Cała ta energia musi opuścić lodówkę przez gorący skraplacz z tyłu:
 
-$$Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}$$
+$$
+Q_{\text{ciepłe}} = Q_{\text{zimne}} + W_{\text{prąd}}
+$$
 
 Gdy otworzysz drzwi lodówki w zamkniętej kuchni, parownik zabiera z powietrza kuchni $Q_{\text{zimne}}$, ale kilka chwil później skraplacz z tyłu oddaje do **tego samego pokoju** aż $Q_{\text{zimne}} + W_{\text{prąd}}$! Oznacza to, że po zsumowaniu kuchnia otrzymuje netto dodatkową dawkę ciepła równą $W_{\text{prąd}}$ – **otwarta lodówka działa jak grzejnik elektryczny i ogrzewa pokój!**
 

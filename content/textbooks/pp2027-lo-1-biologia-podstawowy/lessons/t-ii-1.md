@@ -123,11 +123,15 @@ Zwróć uwagę na dwie najważniejsze rzeczy w tej tabeli:
 
 Dla populacji podwajającej się w stałym odstępie czasu liczebność po $t$ podwojeniach opisuje prosty wzór:
 
-$$N_t = N_0 \cdot 2^t$$
+$$
+N_t = N_0 \cdot 2^t
+$$
 
 gdzie $N_0$ to liczebność początkowa, a $t$ to liczba okresów podwajania. W ogólniejszym zapisie, gdy populacja w każdym kroku (np. co rok) mnoży się przez stały współczynnik $\lambda > 1$ (na przykład wzrost o $20\%$ rocznie oznacza $\lambda = 1{,}2$), zapisujemy:
 
-$$N_t = N_0 \cdot \lambda^t$$
+$$
+N_t = N_0 \cdot \lambda^t
+$$
 
 Gdy naniesiesz punkty z tabeli na wykres (czas na osi poziomej, liczebność $N$ na osi pionowej), linia przez długi czas biegnie nisko tuż nad osią czasu, a potem ostro zakręca niemal pionowo w górę. Taki charakterystyczny kształt nazywamy w ekologii **krzywą w kształcie litery J** (krzywą wykładniczą).
 

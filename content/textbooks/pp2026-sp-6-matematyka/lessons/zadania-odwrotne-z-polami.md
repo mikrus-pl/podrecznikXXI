@@ -25,8 +25,12 @@ W równoległoboku mamy najprostszy możliwy wzór: $P = a \cdot h$. Jeśli znam
 
 - Dane: $P = 42\ \text{cm}^2$, $a = 7\ \text{cm}$. Szukamy $h$.
 - Podstawiamy do wzoru:
-$$7 \cdot h = 42$$
-$$h = 42 : 7 = 6\ \text{cm}$$
+$$
+7 \cdot h = 42
+$$
+$$
+h = 42 : 7 = 6\ \text{cm}
+$$
 
 Ta sama idea pozwala rozwiązać ulubione zadanie konkursowe o **dwóch wysokościach równoległoboku**!
 
@@ -103,18 +107,28 @@ Pamiętasz z poprzedniej lekcji, że trójkąt jest **połową** równoległobok
 
 **Przykład 2 (trójkąt):** Pole trójkąta wynosi $27\ \text{cm}^2$, a jego podstawa ma $9\ \text{cm}$. Jaką długość ma wysokość $h$ opuszczona na tę podstawę?
 
-$$\frac{9 \cdot h}{2} = 27 \qquad \text{(mnożymy obie strony przez } 2\text{)}$$
-$$9 \cdot h = 54 \qquad \text{(dzielimy obie strony przez } 9\text{)}$$
-$$h = 6\ \text{cm}$$
+$$
+\frac{9 \cdot h}{2} = 27 \qquad \text{(mnożymy obie strony przez } 2\text{)}
+$$
+$$
+9 \cdot h = 54 \qquad \text{(dzielimy obie strony przez } 9\text{)}
+$$
+$$
+h = 6\ \text{cm}
+$$
 
 **Sprawdzenie:** $\frac{9 \cdot 6}{2} = \frac{54}{2} = 27\ \text{cm}^2$. Zgadza się!
 
 **Przykład 3 (romb):** Pole rombu wynosi $40\ \text{cm}^2$, a jedna z jego przekątnych ma długość $e = 10\ \text{cm}$. Oblicz długość drugiej przekątnej $f$.
 
-$$\frac{10 \cdot f}{2} = 40$$
+$$
+\frac{10 \cdot f}{2} = 40
+$$
 
 Tu możemy najpierw skrócić $10$ z $2$ (dostając $5 \cdot f = 40$) albo pomnożyć obie strony przez $2$ ($10 \cdot f = 80$). W obu przypadkach wychodzi:
-$$f = 8\ \text{cm}$$
+$$
+f = 8\ \text{cm}
+$$
 
 **Sprawdzenie:** $\frac{10 \cdot 8}{2} = 40\ \text{cm}^2$. Zgadza się!
 

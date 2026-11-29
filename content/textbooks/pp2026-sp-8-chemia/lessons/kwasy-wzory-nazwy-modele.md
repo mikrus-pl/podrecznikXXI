@@ -23,7 +23,9 @@ Dlaczego jednak tak różne substancje trafiły do jednej chemicznej rodziny? Od
 
 Przyjrzyj się wzorom sześciu kwasów, z którymi będziesz pracować w tym rozdziale:
 
-$$\text{HCl(aq)}, \quad \text{HNO}_3, \quad \text{H}_2\text{SO}_4, \quad \text{H}_2\text{CO}_3, \quad \text{H}_3\text{PO}_4, \quad \text{CH}_3\text{COOH}$$
+$$
+\begin{gathered}\text{HCl(aq)}, \quad \text{HNO}_3, \quad \text{H}_2\text{SO}_4, \\ \text{H}_2\text{CO}_3, \quad \text{H}_3\text{PO}_4, \quad \text{CH}_3\text{COOH}\end{gathered}
+$$
 
 Co rzuca się w oczy niemal od razu? W każdym wzorze pojawia się **wodór** ($\text{H}$)! W pięciu pierwszych wzorach atomy wodoru stoją na samym początku, a w kwasie octowym ($\text{CH}_3\text{COOH}$) ten najważniejszy atom wodoru znajduje się na samym końcu, w grupie $-\text{COOH}$.
 

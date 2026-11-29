@@ -134,7 +134,9 @@ W odejmowaniu pisemnym obowiązuje dokładnie ta sama zasada: **przecinek pod pr
 
 Najtrudniejsze i najważniejsze sytuacje to te, w których trzeba **pożyczyć przez przecinek** albo **odjąć ułamek od liczby całkowitej**, na przykład:
 
-$$5 - 1{,}35$$
+$$
+5 - 1{,}35
+$$
 
 Gdzie jest przecinek w liczbie $5$? Niewidzialny przecinek stoi zawsze **tuż za cyfrą jedności**! Pięć całych złotych to dokładnie tyle samo, co **$5{,}00\text{ zł}$**.
 

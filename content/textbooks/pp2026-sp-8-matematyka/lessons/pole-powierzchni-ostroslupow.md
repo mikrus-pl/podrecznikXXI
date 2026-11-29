@@ -191,9 +191,13 @@ Oblicz pole powierzchni całkowitej ostrosłupa prawidłowego trójkątnego o kr
 Oblicz pole powierzchni całkowitej czworościanu foremnego o krawędzi $a = 8\ \text{cm}$.
 
 Ponieważ wszystkie **$4$ ściany** są przystającymi trójkątami równobocznymi o boku $a$:
-$$P_c = 4 \cdot \frac{a^2\sqrt{3}}{4} = a^2\sqrt{3}.$$
+$$
+P_c = 4 \cdot \frac{a^2\sqrt{3}}{4} = a^2\sqrt{3}.
+$$
 Podstawiamy $a = 8\ \text{cm}$:
-$$P_c = 8^2\sqrt{3} = 64\sqrt{3}\ \text{cm}^2.$$
+$$
+P_c = 8^2\sqrt{3} = 64\sqrt{3}\ \text{cm}^2.
+$$
 *(Szybkie sprawdzenie: jedna ściana ma pole $\frac{64\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2$, a cztery takie ściany dają $4 \cdot 16\sqrt{3} = 64\sqrt{3}\ \text{cm}^2$!)*
 
 ## Przećwicz schemat i zadania

@@ -221,7 +221,9 @@ text: 'Jeśli w zadaniu trzeba policzyć pojemność w **litrach**, zamień wszy
 ## Akwaria, pudełka na czekoladki i zadania odwrotne
 
 W zadaniach odwrotnych znasz już objętość $V$ oraz podstawę (więc łatwo wyznaczysz $P_p$), a szukasz nieznanej **wysokości $H$** – na przykład poziomu wody w akwarium albo długości opakowania. Ze wzoru $V = P_p \cdot H$ dostajemy natychmiast:
-$$H = \frac{V}{P_p}.$$
+$$
+H = \frac{V}{P_p}.
+$$
 
 ```scene
 model: matematyka/pojemnosc-i-litry

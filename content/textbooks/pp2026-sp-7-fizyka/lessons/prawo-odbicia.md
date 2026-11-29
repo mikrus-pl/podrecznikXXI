@@ -141,7 +141,9 @@ Dlaczego fizycy mierzą kąty od normalnej zamiast od powierzchni lustra? Bo nor
 
 Sprawdźmy jeszcze jeden przydatny rachunek. Jaki jest kąt między promieniem padającym a promieniem odbitym? Ponieważ leżą po dwóch stronach normalnej i oba tworzą z nią kąt $\alpha$, całkowity kąt między nimi wynosi:
 
-$$\alpha + \beta = 2\alpha$$
+$$
+\alpha + \beta = 2\alpha
+$$
 
 Na przykład jeśli $\alpha = 35^\circ$, to $\beta = 35^\circ$, a kąt między promieniem padającym i odbitym to $35^\circ + 35^\circ = 70^\circ$.
 

@@ -91,7 +91,9 @@ Kiedy szukana litera jest pomnożona przez inną literę, po prostu **cofamy mno
 ## Przypadek 2: Gdy szukana litera siedzi w MIANOWNIKU! (d = m / V)
 
 To najważniejsza umiejętność tej lekcji! Ze wzoru na gęstość:
-$$d = \frac{m}{V}$$
+$$
+d = \frac{m}{V}
+$$
 chcemy wyznaczyć objętość **$V$**.
 
 ```scene

@@ -122,7 +122,9 @@ Przyjrzyj się jednemu z tych sześciu ostrosłupów:
 - jego objętość to dokładnie $\frac{1}{6}$ objętości całego sześcianu!
 
 Teraz przekształć ten zapis w jednej linijce:
-$$V_{\text{ostrosłupa}} = \frac{1}{6} a^3 = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H.$$
+$$
+V_{\text{ostrosłupa}} = \frac{1}{6} a^3 = \frac{1}{3} \cdot a^2 \cdot \frac{a}{2} = \frac{1}{3} P_p \cdot H.
+$$
 
 Zobacz, jaka magia! Liczba $\frac{1}{6}$ rozbiła się naturalnie na $\frac{1}{3}$ oraz $\frac{1}{2}$, które weszło w wysokość $H = \frac{a}{2}$!
 

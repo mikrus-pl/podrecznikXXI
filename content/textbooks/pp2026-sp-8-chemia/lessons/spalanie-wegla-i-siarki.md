@@ -113,7 +113,9 @@ done: Doświadczenie omówione
 
 **Równanie reakcji:**
 
-$$\text{S} + \text{O}_2 \to \text{SO}_2$$
+$$
+\text{S} + \text{O}_2 \to \text{SO}_2
+$$
 
 Sprawdźmy bilans atomów: po lewej stronie mamy 1 atom siarki ($\text{S}$) i 2 atomy tlenu ($\text{O}$); po prawej stronie w jednej cząsteczce $\text{SO}_2$ również jest 1 atom siarki i 2 atomy tlenu. Równanie jest już zbilansowane!
 
@@ -204,7 +206,9 @@ done: Produkt zidentyfikowany!
 
 **Równanie reakcji:**
 
-$$\text{C} + \text{O}_2 \to \text{CO}_2$$
+$$
+\text{C} + \text{O}_2 \to \text{CO}_2
+$$
 
 Bilans atomów: po lewej stronie 1 atom $\text{C}$ i 2 atomy $\text{O}$; po prawej stronie 1 atom $\text{C}$ i 2 atomy $\text{O}$.
 
@@ -265,7 +269,9 @@ parts:
 
 **Równanie reakcji:**
 
-$$\text{2 C} + \text{O}_2 \to \text{2 CO}$$
+$$
+\text{2 C} + \text{O}_2 \to \text{2 CO}
+$$
 
 Przyjrzyj się uważnie współczynnikom w tym równaniu! Cząsteczka tlenu ($\text{O}_2$) składa się z 2 atomów tlenu, więc po jej rozerwaniu wystarcza tlenu dokładnie dla **dwóch** atomów węgla – powstają **dwie** cząsteczki $\text{CO}$. Sprawdźmy bilans:
 - po lewej stronie: 2 atomy $\text{C}$ i 2 atomy $\text{O}$,

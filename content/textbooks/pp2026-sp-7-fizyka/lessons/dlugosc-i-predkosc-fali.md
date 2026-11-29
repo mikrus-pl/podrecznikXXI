@@ -106,7 +106,9 @@ done: Wzór jest zupełnie oczywisty!
 
 Zapiszmy oba równoważne wzory razem:
 
-$$v = \frac{\lambda}{T} \qquad \text{oraz} \qquad v = \lambda \cdot f$$
+$$
+v = \frac{\lambda}{T} \qquad \text{oraz} \qquad v = \lambda \cdot f
+$$
 
 Z drugiego wzoru od razu wynikają też dwa przydatne przekształcenia:
 - jeśli znamy prędkość fali $v$ i częstotliwość $f$, to długość jednego „kroku” fali wynosi $\lambda = \frac{v}{f}$ (cała droga w sekundzie podzielona przez liczbę kroków);

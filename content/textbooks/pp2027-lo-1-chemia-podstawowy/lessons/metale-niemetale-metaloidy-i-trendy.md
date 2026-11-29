@@ -171,7 +171,9 @@ Co widać z tej tabeli? Kiedy przesuwamy się **w dół grupy 1**:
 2. Pojedynczy elektron walencyjny znajduje się coraz dalej od dodatniego jądra, a wewnętrzne powłoki dodatkowo go przesłaniają. Dlatego jądro coraz słabiej go przyciąga – **elektroujemność maleje**.
 3. Skoro aktywność chemiczna metalu polega na łatwości **oddawania elektronów**, to im łatwiej oderwać elektron walencyjny, tym metal jest bardziej reaktywny. W efekcie **aktywność metali rośnie w dół grupy**:
 
-$$\text{Li} < \text{Na} < \text{K} < \text{Rb} < \text{Cs}$$
+$$
+\text{Li} < \text{Na} < \text{K} < \text{Rb} < \text{Cs}
+$$
 
 ### Grupa 17 – fluorowce (halogeny)
 
@@ -186,7 +188,9 @@ Teraz spójrz na dane dla niemetali z grupy 17:
 
 Zwróć uwagę na fascynujący kontrast! W dół grupy 17 **promień atomowy również rośnie**, a **elektroujemność maleje** – dokładnie z tego samego powodu (przybywa powłok elektronowych). Jednak aktywność chemiczna niemetali polega na zdolności do **przyjmowania elektronów**, a nie ich oddawania! Mały atom fluoru ma bardzo silnie przyciągające jądro blisko powłoki walencyjnej, więc wyrywa elektrony innym atomom z ogromną siłą. W dużym atomie jodu powłoka walencyjna leży daleko od jądra, więc przyciąganie obcego elektronu jest znacznie słabsze. Dlatego **aktywność niemetali maleje w dół grupy**:
 
-$$\text{F}_2 > \text{Cl}_2 > \text{Br}_2 > \text{I}_2$$
+$$
+\text{F}_2 > \text{Cl}_2 > \text{Br}_2 > \text{I}_2
+$$
 
 ## Wędrówka w prawo w okresie: od aktywnego metalu do gazu szlachetnego
 

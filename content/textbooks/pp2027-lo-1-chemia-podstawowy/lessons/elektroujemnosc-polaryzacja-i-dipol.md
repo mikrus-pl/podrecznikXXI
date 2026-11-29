@@ -92,7 +92,9 @@ parts:
 
 Aby sprawdzić, czy wspólna para elektronowa jest rozłożona symetrycznie, czy przesunięta ku jednemu z atomów, obliczamy **różnicę elektroujemności** obu związanych atomów:
 
-$$\Delta E = \lvert E_1 - E_2 \rvert$$
+$$
+\Delta E = \lvert E_1 - E_2 \rvert
+$$
 
 Na podstawie wartości $\Delta E$ rozróżniamy dwa przypadki wiązania kowalencyjnego:
 

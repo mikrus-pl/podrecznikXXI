@@ -220,7 +220,9 @@ Równoległobok ma boki $a = 10\ \text{cm}$ i $b = 6\ \text{cm}$, a wysokość o
 Trapez równoramienny ma podstawy $a = 12\ \text{cm}$ i $b = 6\ \text{cm}$, każde z ramion ma długość $5\ \text{cm}$, a wysokość trapezu wynosi $h = 4\ \text{cm}$.
 - Obwód: $Obw = 12 + 6 + 5 + 5 = 28\ \text{cm}$.
 - Pole:
-$$P = \frac{(12 + 6) \cdot 4}{2} = \frac{18 \cdot 4}{2} = \frac{72}{2} = 36\ \text{cm}^2$$
+$$
+P = \frac{(12 + 6) \cdot 4}{2} = \frac{18 \cdot 4}{2} = \frac{72}{2} = 36\ \text{cm}^2
+$$
 
 Zauważ sprytny skrót rachunkowy: zamiast mnożyć $18 \cdot 4 = 72$ i potem dzielić przez $2$, możesz od razu skrócić $4$ przez $2$ i policzyć w głowie $18 \cdot 2 = 36$!
 

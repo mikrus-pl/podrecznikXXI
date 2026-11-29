@@ -15,6 +15,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - „Co to jest pole? Mierzymy kwadratami”: tytuł zadania 2 zgodny z treścią („domek z połówek kratki”, było: „latawiec”), poprawiona składnia „Każda z tych pięciu figur ma zupełnie inny kształt…”.
 - „Czytamy paragon i porównujemy ceny”: w scenie pusta opcja wyboru oznaczona półpauzą (była długa pauza).
 - „Ułamki dziesiętne na osi liczbowej”: ciąg $0{,}20$; …; $0{,}30$ zapisany osobnymi liczbami – na telefonie zawija się zamiast poszerzać stronę.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 18 lekcji.
 
 ## [0.5.0] – 2026-11-28
 

@@ -70,7 +70,9 @@ Szukamy długości, która dzieli bez reszty zarówno $36$, jak i $48$ – czyli
 Wspólne dzielniki to $1, 2, 3, 4, 6$ i **$12$**. Skoro kawałki mają być możliwie najdłuższe, wybieramy największy z nich – **$12\text{ cm}$**! Nina dostanie $36 : 12 = 3$ niebieskie kawałki i $48 : 12 = 4$ żółte (razem $7$ równych kawałków bez ścinków!).
 
 Zapisujemy:
-$$\text{NWD}(36, 48) = 12$$
+$$
+\text{NWD}(36, 48) = 12
+$$
 
 ### Zagadka 2: Dwa autobusy na przystanku (NWW)
 
@@ -133,7 +135,9 @@ Wypiszmy minuty po godzinie 8:00, w których odjeżdża każda linia (to nic inn
 Pierwsze wspólne spotkanie nastąpi po **$36$ minutach** – dokładnie o godzinie **8:36** (a kolejne o 9:12, 9:48 itd.).
 
 Zapisujemy:
-$$\text{NWW}(12, 18) = 36$$
+$$
+\text{NWW}(12, 18) = 36
+$$
 
 ```callout
 kind: definicja

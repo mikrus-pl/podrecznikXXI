@@ -39,7 +39,9 @@ Dlaczego nie można strącić $\text{CuO}$ od razu w temperaturze pokojowej? Po 
 
 Łącząc oba etapy i pamiętając, że w słoiku odczynnikowym mamy niebieskie kryształy pentahydratu (soli pięciowodnej) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$, zapisujemy **sumaryczny bilans syntezy**:
 
-$$\text{CuSO}_4 \cdot 5\text{H}_2\text{O} + 2\text{NaOH} \xrightarrow{T} \text{CuO}\downarrow + \text{Na}_2\text{SO}_4 + 6\text{H}_2\text{O}$$
+$$
+\text{CuSO}_4 \cdot 5\text{H}_2\text{O} + 2\text{NaOH} \xrightarrow{T} \text{CuO}\downarrow + \text{Na}_2\text{SO}_4 + 6\text{H}_2\text{O}
+$$
 
 ## Obliczenia przed wejściem na stanowisko
 
@@ -57,14 +59,22 @@ Chcemy otrzymać dokładnie $m_{\text{teor}}(\text{CuO}) = 2{,}00\ \text{g}$. Z 
 - z $249{,}5\ \text{u}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ powstaje $79{,}5\ \text{u}$ $\text{CuO}$,
 - z $x\ \text{g}$ hydratu $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ powstanie $2{,}00\ \text{g}$ $\text{CuO}$.
 
-$$x = \frac{249{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{499{,}0}{79{,}5}\ \text{g} \approx 6{,}28\ \text{g}\ \text{CuSO}_4 \cdot 5\text{H}_2\text{O}$$
+$$
+x = \frac{249{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{499{,}0}{79{,}5}\ \text{g} \approx 6{,}28\ \text{g}\ \text{CuSO}_4 \cdot 5\text{H}_2\text{O}
+$$
 
 Ile bezwodnej soli $\text{CuSO}_4$ znajduje się w tych $6{,}28\ \text{g}$ kryształów?
-$$m(\text{CuSO}_4) = \frac{159{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} \approx 4{,}01\ \text{g}$$
+$$
+m(\text{CuSO}_4) = \frac{159{,}5 \cdot 2{,}00\ \text{g}}{79{,}5} \approx 4{,}01\ \text{g}
+$$
 Pozostałe $6{,}28\ \text{g} - 4{,}01\ \text{g} = 2{,}27\ \text{g}$ w kryształach to woda krystalizacyjna! Aby sporządzić $10\%$ roztwór (w przeliczeniu na sól bezwodną $\text{CuSO}_4$), całkowita masa roztworu wynosi:
-$$m_r(\text{CuSO}_4) = \frac{4{,}01\ \text{g} \cdot 100\%}{10\%} = 40{,}1\ \text{g}$$
+$$
+m_r(\text{CuSO}_4) = \frac{4{,}01\ \text{g} \cdot 100\%}{10\%} = 40{,}1\ \text{g}
+$$
 Ponieważ kryształy ważą $6{,}28\ \text{g}$ (i już wnoszą część wody), dolewamy:
-$$m_{\text{H}_2\text{O}} = 40{,}1\ \text{g} - 6{,}28\ \text{g} = 33{,}82\ \text{g} \approx 34\ \text{cm}^3\ \text{wody destylowanej}$$
+$$
+m_{\text{H}_2\text{O}} = 40{,}1\ \text{g} - 6{,}28\ \text{g} = 33{,}82\ \text{g} \approx 34\ \text{cm}^3\ \text{wody destylowanej}
+$$
 
 ### 2. Masa 10% roztworu NaOH z lekkim nadmiarem
 
@@ -72,7 +82,9 @@ Najpierw obliczamy ilość stechiometryczną czystego $\text{NaOH}$ (pamiętają
 - $80\ \text{u}$ $\text{NaOH}$ odpowiada $79{,}5\ \text{u}$ $\text{CuO}$,
 - $y\ \text{g}$ $\text{NaOH}$ odpowiada $2{,}00\ \text{g}$ $\text{CuO}$.
 
-$$y = \frac{80 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{160{,}0}{79{,}5}\ \text{g} \approx 2{,}01\ \text{g}\ \text{NaOH}$$
+$$
+y = \frac{80 \cdot 2{,}00\ \text{g}}{79{,}5} = \frac{160{,}0}{79{,}5}\ \text{g} \approx 2{,}01\ \text{g}\ \text{NaOH}
+$$
 
 W przeliczeniu na $10\%$ roztwór $\text{NaOH}$ ilość dokładnie stechiometryczna to $20{,}1\ \text{g}$ roztworu. Aby substrat główny ($\text{CuSO}_4$) przereagował całkowicie, planujemy **ok. $24\%$ nadmiaru** taniego i łatwego do wypłukania $\text{NaOH}$ – przygotowujemy wygodne **$25{,}0\ \text{g}$ roztworu $10\%$ $\text{NaOH}$** (odważając $2{,}50\ \text{g}$ stałego $\text{NaOH}$ i rozpuszczając go w $22{,}5\ \text{g}$, czyli ok. $22{,}5\ \text{cm}^3$, wody destylowanej).
 
@@ -178,7 +190,9 @@ Sprawdź na realistycznym zestawie pomiarów, jak zapisać obliczenia końcowe w
 | Strata masy podczas syntezy | $\Delta m = m_{\text{teor}} - m_{\text{rzecz}}$ | $0{,}18\ \text{g}$ |
 
 Obliczenie wydajności procesu $W$:
-$$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{1{,}82\ \text{g}}{2{,}00\ \text{g}} \cdot 100\% = 91{,}0\%$$
+$$
+W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{1{,}82\ \text{g}}{2{,}00\ \text{g}} \cdot 100\% = 91{,}0\%
+$$
 
 **Jak zinterpretować wynik $91{,}0\%$?** W warunkach szkolnej pracowni to bardzo dobry rezultat! Brakujące $0{,}18\ \text{g}$ ($9{,}0\%$) to typowe, nieuniknione straty mechaniczne: cienka warstwa drobinek $\text{CuO}$ przyległa do ścianek zlewki i bagietki podczas przenoszenia na sączek, a najdrobniejsze ziarna mogły przemknąć przy zlewaniu w trakcie dekantacji.
 

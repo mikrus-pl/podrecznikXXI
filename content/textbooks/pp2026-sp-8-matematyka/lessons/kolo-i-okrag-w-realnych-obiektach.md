@@ -130,11 +130,15 @@ parts:
 
 Cały brzeg opony „rozwinął się” płasko na asfalcie! Zatem droga w jednym pełnym obrocie jest równa dokładnie **długości okręgu koła**:
 
-$$s_1 = L = \pi d = 2\pi r$$
+$$
+s_1 = L = \pi d = 2\pi r
+$$
 
 Po **$n$ pełnych obrotach** rower pokonuje drogę:
 
-$$s = n \cdot L = n \cdot \pi d$$
+$$
+s = n \cdot L = n \cdot \pi d
+$$
 
 ### Przykład 1 – 100 obrotów koła roweru i trasa 1 kilometra
 

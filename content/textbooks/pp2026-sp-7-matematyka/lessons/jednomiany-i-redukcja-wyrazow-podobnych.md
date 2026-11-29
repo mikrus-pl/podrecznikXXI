@@ -16,7 +16,9 @@ keywords: [jednomian, współczynnik liczbowy, porządkowanie jednomianu, suma a
 Wyobraź sobie, że robisz remanent w sadzie. Na placu leżą $2$ pojedyncze jabłka oraz $3$ kwadratowe skrzynki pełne jabłek. Po chwili przychodzi dostawa: $4$ pojedyncze jabłka, a jedna skrzynka zostaje sprzedana.
 
 Jeśli pojedyncze jabłko oznaczymy przez $x$, a skrzynkę przez $x^2$, stan sadu możemy zapisać jako:
-$$2x + 3x^2 + 4x - 1x^2$$
+$$
+2x + 3x^2 + 4x - 1x^2
+$$
 
 ```scene
 model: matematyka/kafelek-algebry-nawiasy
@@ -168,14 +170,18 @@ parts:
 **Redukcja wyrazów podobnych** polega na tym, że dla każdej grupy wyrazów podobnych dodajemy lub odejmujemy **wyłącznie ich współczynniki liczbowe**, a część literową przepisujemy bez żadnych zmian!
 
 Prześledź przykład z podkreślaniem różnych rodzin wyrazów podobnych:
-$$5x^2 - 2x + 3 - 4x^2 + 7x - 8$$
+$$
+5x^2 - 2x + 3 - 4x^2 + 7x - 8
+$$
 Zbieramy osobno każdą rodzinę (pamiętając, że **znak stojący przed wyrazem należy do tego wyrazu**!):
 - rodzina $x^2$: $5x^2 - 4x^2 = 1x^2 = x^2$,
 - rodzina $x$: $-2x + 7x = +5x$,
 - wyrazy wolne (same liczby): $+3 - 8 = -5$.
 
 Ostateczny wynik po redukcji:
-$$x^2 + 5x - 5$$
+$$
+x^2 + 5x - 5
+$$
 
 A gdy dwa wyrazy mają przeciwne współczynniki, np. $+4a$ i $-4a$, to znoszą się do zera ($4a - 4a = 0$) i znikają z zapisu!
 

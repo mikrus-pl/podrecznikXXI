@@ -133,7 +133,9 @@ text: '**Pułapka 1 (zero na końcu iloczynu)**: przy $0{,}4 \cdot 0{,}5$ mnoży
 ## Szacowanie – Twój wbudowany wykrywacz błędów
 
 Wyobraź sobie, że policzono **$3{,}8 \cdot 4{,}9$** i w zeszycie pojawił się wynik $186{,}2$ albo $1{,}862$. Wystarczy 2 sekundy szacowania w głowie:
-$$3{,}8 \approx 4 \qquad \text{i} \qquad 4{,}9 \approx 5 \qquad \implies \qquad 4 \cdot 5 = 20$$
+$$
+3{,}8 \approx 4 \qquad \text{i} \qquad 4{,}9 \approx 5 \qquad \implies \qquad 4 \cdot 5 = 20
+$$
 Wynik musi leżeć blisko **$20$**! Prawdziwy iloczyn to **$18{,}62$** ($38 \cdot 49 = 1862$ z dwiema cyframi po przecinku). Szacowanie niemal natychmiast wykrywa pomyłkę w położeniu przecinka!
 
 ## Potęgowanie ułamków dziesiętnych – uważaj na 0,3²!

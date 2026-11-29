@@ -17,7 +17,9 @@ Wyobraź sobie starą wagę szalkową z dwoma talerzami zawieszonymi na idealnie
 
 Tę równowagę zapisujemy krótko jako **równanie**:
 
-$$2x + 7 = 19$$
+$$
+2x + 7 = 19
+$$
 
 Jak sprawdzić, ile waży jeden woreczek, nie rozcinając go nożyczkami? To proste!
 1. Zdejmij **$7\ \text{kg}$** z lewej szalki – żeby waga się nie przechyliła, natychmiast zdejmij **$7\ \text{kg}$** także z prawej! Zostają dwa woreczki po lewej i $19 - 7 = 12\ \text{kg}$ po prawej: $2x = 12$.
@@ -230,9 +232,15 @@ text: |-
 
 Metoda równowagi działa również wtedy, gdy w równaniu pojawiają się ułamki lub liczby ujemne:
 
-$$5x + 11 = -4 \quad \mid -11$$
-$$5x = -15 \quad \mid :5$$
-$$x = -3$$
+$$
+5x + 11 = -4 \quad \mid -11
+$$
+$$
+5x = -15 \quad \mid :5
+$$
+$$
+x = -3
+$$
 
 Sprawdzenie: $L = 5 \cdot (-3) + 11 = -15 + 11 = -4$, $P = -4$, $L = P$!
 

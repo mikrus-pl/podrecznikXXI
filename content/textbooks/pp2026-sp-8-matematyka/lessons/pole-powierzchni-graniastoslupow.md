@@ -81,7 +81,9 @@ Rozetnij w wyobraźni jedną krawędź boczną dowolnego graniastosłupa prosteg
 ```
 
 Szerokość tego wielkiego prostokąta jest dokładnie równa sumie wszystkich boków podstawy – czyli **obwodowi podstawy ($O_p$)** – a jego wysokość to wysokość bryły **$H$**. Dlatego pole całej powierzchni bocznej liczymy jednym ruchem:
-$$P_b = O_p \cdot H.$$
+$$
+P_b = O_p \cdot H.
+$$
 
 Do tego dokładamy dwie jednakowe podstawy (dolną i górną) i dostajemy wzór działający dla **każdego graniastosłupa prostego**:
 

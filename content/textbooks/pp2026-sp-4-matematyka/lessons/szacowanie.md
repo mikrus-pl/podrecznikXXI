@@ -97,7 +97,9 @@ Szacowanie przydaje się w dwóch sytuacjach:
 2. **Jako wykrywacz grubych błędów!** Nawet przy liczeniu na kalkulatorze łatwo wcisnąć klawisz dwa razy albo zapomnieć o zerze. Przy liczeniu pisemnym łatwo zapomnieć o przeniesieniu albo źle podpisać kolumny. **Szybkie oszacowanie od razu bije na alarm**, gdy wynik nie ma sensu!
 
 Spójrz na przykład: ktoś dodał $398 + 512$ i otrzymał **9100** (albo **810**). Oszacujmy w sekundę:
-$$398 + 512 \approx 400 + 500 = 900$$
+$$
+398 + 512 \approx 400 + 500 = 900
+$$
 Wynik musi leżeć bardzo blisko **900**! Liczba 9100 jest dziesięć razy za duża – oczywisty błąd (dokładny wynik to **910**).
 
 ## W górę czy w dół? Myśl rozsądnie!

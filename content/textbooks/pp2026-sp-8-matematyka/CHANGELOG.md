@@ -11,6 +11,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ### Poprawiono
 - „Powtórka przed egzaminem: dane, wykresy i prawdopodobieństwo”, Pigułka 3: krótszy wzór na prawdopodobieństwo (warunek jednakowo prawdopodobnych wyników przeniesiony do zdania pod wzorem) – na telefonie (375 px) strona nie jest już szersza niż ekran.
 - Scena `matematyka/przekroje-graniastoslupa-i-ostroslupa` w trybie graniastosłupa (lekcje o graniastosłupach i powtórka): przekątna ściany bocznej ma oznaczenie $d_b$ jak w tekście (było $d_s$); wierzchołki mają litery K, L, M, N, P, R, bo $D$ to przekątna bryły (było: wierzchołek D i przekątna D); pole całkowite z $\sqrt{3}$ w postaci dokładnej, np. $(18\sqrt{3} + 180)\ \text{cm}^2$; łuk kąta nachylenia przekątnej do podstawy ($45^\circ$, $60^\circ$, $30^\circ$ w „Graniastosłupy – zadania z Pitagorasem”); krawędź podstawy $a$ ma własny element `krawedz-podstawy` (wcześniej dwa elementy miały id `podstawa`); nowy krok z prostopadłościanem $3 \times 4 \times 12$ w „Graniastosłupy proste i prawidłowe”.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 15 lekcji.
 
 ## [0.2.0] – 2026-11-29
 

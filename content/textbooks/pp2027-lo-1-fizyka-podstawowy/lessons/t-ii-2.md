@@ -201,17 +201,23 @@ parts:
 
 Sprawdźmy, co wynika z zasady zachowania energii, gdy opory powietrza i tarcie są pomijalnie małe. Załóżmy, że wagonik lub kamień startuje z bezruchu z wysokości $h$. Na górze ma wyłącznie energię potencjalną $mgh$, a na dole ($h = 0$) wyłącznie energię kinetyczną $\frac{mv^2}{2}$. Zapiszmy równość:
 
-$$m g h = \frac{m v^2}{2}$$
+$$
+m g h = \frac{m v^2}{2}
+$$
 
 Spójrz uważnie na obie strony równania – po obu stronach stoi masa $m$, więc **można ją skrócić**! Po pomnożeniu przez $2$ i spierwiastkowaniu dostajemy niezwykle elegancki wzór:
 
-$$v = \sqrt{2 g h}$$
+$$
+v = \sqrt{2 g h}
+$$
 
 Co mówi ten wzór? W idealnych warunkach (bez oporów) prędkość na dole zjazdu albo na końcu spadania **nie zależy od masy ciała ani od kształtu toru**, lecz wyłącznie od różnicy wysokości $h$! Zarówno pusty, jak i pełny pasażerów wagonik rollercoastera rozpędzi się na dole zjazdu do tej samej prędkości (choć pełny wagonik będzie miał większą energię kinetyczną, bo ma większą masę).
 
 W prawdziwym świecie zawsze działa pewien opór powietrza i tarcie, więc bilans wygląda tak:
 
-$$E_{p,\text{pocz}} = E_{k,\text{końc}} + E_{\text{rozpr}}$$
+$$
+E_{p,\text{pocz}} = E_{k,\text{końc}} + E_{\text{rozpr}}
+$$
 
 Rzeczywista prędkość na dole jest więc zawsze nieco mniejsza niż $\sqrt{2gh}$, a różnica między energią początkową a końcową dokładnie mówi nam, ile dżuli uciekło na ciepło.
 

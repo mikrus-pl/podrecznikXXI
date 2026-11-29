@@ -219,7 +219,9 @@ Rozważmy punkty $C = (2, 6)$ i $D = (2, -3)$. Oba mają $x = 2$ (ten sam pionow
 
 A jaka jest odległość między $E = (-7, 2)$ i $F = (-2, 2)$? Tu nie przechodzimy przez zero – oba punkty leżą po lewej stronie osi $Y$! Od $-7$ do $-2$ idziemy dokładnie **$5$ kroków** w prawo. Nasz uniwersalny wzór (większa minus mniejsza) również daje bezbłędny wynik:
 
-$$(-2) - (-7) = -2 + 7 = 5$$
+$$
+(-2) - (-7) = -2 + 7 = 5
+$$
 
 ```callout
 kind: wskazowka

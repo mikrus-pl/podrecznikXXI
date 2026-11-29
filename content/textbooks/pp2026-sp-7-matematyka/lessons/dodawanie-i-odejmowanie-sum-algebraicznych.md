@@ -16,17 +16,23 @@ keywords: [suma algebraiczna, opuszczanie nawiasów, minus przed nawiasem, dodaw
 Masz w portfelu $50\ \text{zł}$. Kupujesz grę planszową, której cena z metki wynosi $a$ złotych, ale używasz kuponu rabatowego na $b$ złotych. Za cały pakiet płacisz więc $(a - b)$ złotych. Ile pieniędzy zostanie w Twoim portfelu?
 
 Możemy to zapisać jako:
-$$50 - (a - b)$$
+$$
+50 - (a - b)
+$$
 
 Teraz wyobraź sobie tę transakcję w dwóch krokach:
 1. Najpierw płacisz pełną cenę z metki – z portfela znika $a$ złotych (masz $50 - a$).
 2. Zaraz potem kasjerka realizuje Twój kupon rabatowy i **oddaje** Ci $b$ złotych z powrotem (do portfela wraca $+b$)!
 
 Zatem w portfelu zostaje dokładnie:
-$$50 - (a - b) = 50 - a + b$$
+$$
+50 - (a - b) = 50 - a + b
+$$
 
 Sprawdźmy na konkretnych liczbach! Niech gra kosztuje $a = 30\ \text{zł}$, a rabat wynosi $b = 10\ \text{zł}$. Cena po rabacie to $30 - 10 = 20\ \text{zł}$, więc z $50\ \text{zł}$ zostaje $50 - 20 = 30\ \text{zł}$. Policzmy według naszego zapisu po opuszczeniu nawiasu:
-$$50 - 30 + 10 = 30\ \text{zł}$$
+$$
+50 - 30 + 10 = 30\ \text{zł}
+$$
 Zgadza się co do złotówki! Gdybyśmy po opuszczeniu nawiasu nie zmienili minusa przed $b$ na plus, wyszłoby $50 - 30 - 10 = 10\ \text{zł}$ – zamiast dostać rabat, zapłacilibyśmy o $10\ \text{zł}$ więcej!
 
 ## Dwie proste zasady opuszczania nawiasów
@@ -85,7 +91,9 @@ text: |-
 ```
 
 Zwróć szczególną uwagę na **pierwszy wyraz wewnątrz nawiasu**, jeśli nie ma przed nim zapisanego znaku – na przykład w zapisie $-(3x - 5)$. Przed $3x$ kryje się niewidzialny plus ($+3x$). Gdy więc zmieniamy znaki każdego wyrazu w środku, dostajemy:
-$$-(3x - 5) = -3x + 5$$
+$$
+-(3x - 5) = -3x + 5
+$$
 
 ## Dodawanie i odejmowanie sum – cztery przykłady krok po kroku
 

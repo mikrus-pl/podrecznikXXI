@@ -16,7 +16,9 @@ Hania i Antek upiekli prostokątną blachę szarlotki i pokroili ją na jednakow
 
 Czy musisz liczyć porcje pojedynczo: jeden, dwa, trzy, cztery… aż do końca? W żadnym wypadku! Masz **$4$ równe rzędy po $6$ kawałków** w każdym rzędzie. Wystarczy jedno mnożenie:
 
-$$6 \cdot 4 = 24\text{ kawałki}$$
+$$
+6 \cdot 4 = 24\text{ kawałki}
+$$
 
 Dokładnie tak samo działa obliczanie pola każdego prostokąta!
 

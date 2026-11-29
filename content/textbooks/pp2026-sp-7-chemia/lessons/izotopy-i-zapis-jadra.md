@@ -22,7 +22,9 @@ Jak to możliwe, że wszystkie są atomami węgla, skoro różnią się masą? P
 
 Aby dokładnie zapisać skład konkretnego jądra atomowego, chemicy i fizycy używają dwóch liczb umieszczonych po lewej stronie symbolu pierwiastka:
 
-$${}^{A}_{Z}\text{E}$$
+$$
+{}^{A}_{Z}\text{E}
+$$
 
 Gdzie $\text{E}$ oznacza symbol pierwiastka (np. $\text{C}$, $\text{H}$, $\text{Cl}$), natomiast dwie liczby po lewej stronie to:
 
@@ -32,13 +34,17 @@ Gdzie $\text{E}$ oznacza symbol pierwiastka (np. $\text{C}$, $\text{H}$, $\text{
 
 2. **Liczba masowa $A$** (zawsze **u góry**, ta większa lub równa $Z$) – to **łączna liczba protonów i neutronów w jądrze** (czyli wszystkich ciężkich cząstek jądra, zwanych nukleonami):
 
-$$A = Z + N$$
+$$
+A = Z + N
+$$
 
 Dlaczego do liczby masowej $A$ **nie dodajemy elektronów**? Bo pamiętasz z pierwszej lekcji rozdziału, że elektron jest prawie 1840 razy lżejszy od protonu i neutronu. Jego masa prawie nic nie wnosi – to jak waga dwóch ciężkich arbuzów razem z ziarnkiem kurzu.
 
 A skoro znamy łączną liczbę protonów i neutronów ($A$) oraz samą liczbę protonów ($Z$), to **liczbę neutronów $N$** obliczamy jednym prostym odejmowaniem:
 
-$$N = A - Z$$
+$$
+N = A - Z
+$$
 
 ```callout
 kind: definicja

@@ -75,7 +75,9 @@ parts:
 - Pomyśl o temperaturze: przy $-0{,}5\ ^\circ\text{C}$ jest cieplej niż przy $-0{,}75\ ^\circ\text{C}$. Pomyśl o pieniądzach: dług $50\ \text{gr}$ to lepsza sytuacja niż dług $75\ \text{gr}$.
 
 Ponieważ $-\frac{1}{2}$ leży na osi **bliżej zera (bardziej na prawo)** niż $-\frac{3}{4}$, mamy:
-$$-\frac{1}{2} > -\frac{3}{4}$$
+$$
+-\frac{1}{2} > -\frac{3}{4}
+$$
 
 ```callout
 kind: uwaga
@@ -221,7 +223,9 @@ done: Odległość na osi jest zawsze policzona bezbłędnie!
 ```
 
 Sprawdźmy jeszcze przykład z ułamkami zwykłymi: jaka jest odległość między $-\frac{3}{4}$ a $\frac{1}{2}$?
-$$\frac{1}{2} - \left(-\frac{3}{4}\right) = \frac{2}{4} + \frac{3}{4} = \frac{5}{4} = 1\frac{1}{4}$$
+$$
+\frac{1}{2} - \left(-\frac{3}{4}\right) = \frac{2}{4} + \frac{3}{4} = \frac{5}{4} = 1\frac{1}{4}
+$$
 Rzeczywiście: od $-\frac{3}{4}$ do $0$ jest $\frac{3}{4}$, a od $0$ do $\frac{1}{2}$ jest $\frac{2}{4}$, czyli razem $1\frac{1}{4}$ jednostki!
 
 ## Poćwicz w praktyce

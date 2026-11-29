@@ -21,11 +21,15 @@ Jak to fizycznie możliwe, że dziesięć gramów jednej substancji bije na gło
 
 W 1905 roku Albert Einstein wykazał, że masa i energia nie są dwoma zupełnie odrębnymi bytami. Masa każdego ciała jest niezwykle skoncentrowaną formą energii – nazywamy to **równoważnością masy i energii spoczynkowej**:
 
-$$E = m \cdot c^2$$
+$$
+E = m \cdot c^2
+$$
 
 gdzie $c \approx 3 \cdot 10^8\ \text{m/s}$ to prędkość światła w próżni. Ponieważ podnosimy tę prędkość do kwadratu, przelicznik między kilogramami a dżulami jest astronomicznie wielki:
 
-$$c^2 \approx 9 \cdot 10^{16}\ \frac{\text{m}^2}{\text{s}^2}$$
+$$
+c^2 \approx 9 \cdot 10^{16}\ \frac{\text{m}^2}{\text{s}^2}
+$$
 
 Zobacz to na reakcji, do której wrócimy pod koniec lekcji: połączeniu dwóch lekkich jąder wodoru.
 
@@ -80,7 +84,9 @@ parts:
 
 Co to oznacza w reakcjach jądrowych? Jeśli po rozszczepieniu ciężkiego jądra albo po połączeniu dwóch lekkich jąder zmierzymy z ogromną precyzją łączną masę wszystkich produktów, okaże się, że jest ona **nieznacznie mniejsza** od łącznej masy składników sprzed reakcji! Tę różnicę nazywamy **deficytem (ubytkiem) masy $\Delta m$**. Brakująca masa nie ginie bez śladu – zamienia się w energię kinetyczną produktów oraz energię promieniowania:
 
-$$\Delta E = \Delta m \cdot c^2$$
+$$
+\Delta E = \Delta m \cdot c^2
+$$
 
 ```callout
 kind: definicja
@@ -90,7 +96,9 @@ text: 'Jeżeli w przemianie jądrowej łączna masa produktów jest mniejsza od 
 
 Zobacz to na liczbach. Gdyby w dowolnej reakcji jądrowej zniknął zaledwie **jeden gram** masy ($\Delta m = 1\ \text{g} = 0{,}001\ \text{kg}$), wyzwolona energia wyniosłaby:
 
-$$\Delta E = 0{,}001\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2 = 9 \cdot 10^{13}\ \text{J} = 25\,000\,000\ \text{kWh}$$
+$$
+\Delta E = 0{,}001\ \text{kg} \cdot \left(3 \cdot 10^8\ \frac{\text{m}}{\text{s}}\right)^2 = 9 \cdot 10^{13}\ \text{J} = 25\,000\,000\ \text{kWh}
+$$
 
 To wystarczyłoby na zasilenie prądem około **dziesięciu tysięcy mieszkań przez cały rok**!
 
@@ -279,7 +287,9 @@ W gorącym wnętrzu Słońca jądra wodoru łączą się w wieloetapowym cyklu w
 
 W badaniach nad przyszłymi elektrowniami termojądrowymi na Ziemi najczęściej łączy się dwa izotopy wodoru – **deuter** (${}^2_1\text{H}$) i **tryt** (${}^3_1\text{H}$):
 
-$${}^2_1\text{H} + {}^3_1\text{H} \longrightarrow {}^4_2\text{He} + {}^1_0\text{n} + \text{energia}$$
+$$
+{}^2_1\text{H} + {}^3_1\text{H} \longrightarrow {}^4_2\text{He} + {}^1_0\text{n} + \text{energia}
+$$
 
 ```scene
 model: fizyka/synteza-jadrowa

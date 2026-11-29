@@ -86,7 +86,9 @@ text: '**Opór elektryczny** odbiornika definiujemy jako iloraz napięcia na jeg
 
 Zobacz, jak prosto działa to w praktyce. Jeżeli żaróweczka zasilana z baterii o napięciu $U = 4{,}5\ \text{V}$ pobiera prąd o natężeniu $I = 0{,}3\ \text{A}$, to jej opór w czasie świecenia wynosi:
 
-$$R = \frac{U}{I} = \frac{4{,}5\ \text{V}}{0{,}3\ \text{A}} = 15\ \Omega$$
+$$
+R = \frac{U}{I} = \frac{4{,}5\ \text{V}}{0{,}3\ \text{A}} = 15\ \Omega
+$$
 
 Warto pamiętać o jednej ważnej granicy analogii z wodą: prąd płynie tylko wtedy, gdy obwód jest **zamknięty**. Jeśli przetniesz przewód albo otworzysz wyłącznik, ładunki zatrzymują się w całym obwodzie niemal natychmiast – nie „wylewają się” z otwartego końca kabla.
 

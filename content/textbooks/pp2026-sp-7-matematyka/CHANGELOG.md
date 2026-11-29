@@ -13,6 +13,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - `powtorka-potegi-i-notacja`: „najpierw policz samodzielnie” zamiast „policz sam”.
 - `srednia-kontra-mediana-w-finansach`: oś sceny `srednia-i-mediana` do 80 000 zł (parametr `osDo`) – ostatni krok pokazuje pensję prezesa 80 000 zł, średnią 20 000 zł i medianę 5000 zł, tak jak przykład w lekcji (wcześniej scena kończyła się na 40 000 zł).
 - `projekt-manipulacje-na-wykresach`: krok „Twoja kolej” liczy na danych widocznych w scenie (oś od 10 zł: maj i luty), a nie na danych o zużyciu energii, których scena nie pokazuje.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 19 lekcji.
 
 ## [0.2.0] – 2026-11-29
 

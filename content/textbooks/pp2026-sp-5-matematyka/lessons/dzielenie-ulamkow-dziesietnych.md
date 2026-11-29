@@ -46,7 +46,9 @@ done: Rozumiem!
 ```
 
 Ten sam trik z dopisywaniem zer pozwala podzielić jedną liczbę naturalną przez drugą bez zostawiania reszty! Na przykład **$7 : 4$**:
-$$7 : 4 = 7{,}00 : 4 = \mathbf{1{,}75}$$
+$$
+7 : 4 = 7{,}00 : 4 = \mathbf{1{,}75}
+$$
 (bo $7 : 4 = 1$ reszty $3$; po przecinku $30 : 4 = 7$ reszty $2$; $20 : 4 = 5$!).
 
 ```callout
@@ -59,7 +61,9 @@ text: 'Co gdy część całkowita jest mniejsza niż dzielnik, na przykład **$2
 
 Wróćmy do lemoniady Bartka i Mai: **$4{,}5 : 0{,}5$**. Jak podzielić liczbę przez ułamek dziesiętny? Wystarczy przesunąć przecinek o **tyle samo miejsc w prawo w OBU liczbach**, aż druga liczba (dzielnik!) stanie się liczbą naturalną:
 
-$$4{,}5 : 0{,}5 = 45 : 5 = \mathbf{9}$$
+$$
+4{,}5 : 0{,}5 = 45 : 5 = \mathbf{9}
+$$
 
 Ale zatrzymaj się na chwilę! **Dlaczego w ogóle wolno tak zrobić?!**
 

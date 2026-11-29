@@ -135,7 +135,9 @@ text: 'Kropka we wzorze $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ nie jest znaki
 
 **Stechiometria** to dział chemii zajmujący się zależnościami ilościowymi między substratami a produktami reakcji. Jej fundamentem jest prosta obserwacja: jeśli w reakcji jedna jednostka substancji A o masie $159{,}5\ \text{u}$ daje jedną jednostkę produktu C o masie $79{,}5\ \text{u}$, to dokładnie taki sam **stosunek masowy** obowiązuje dla miliardów jednostek ważonych w gramach:
 
-$$159{,}5\ \text{g}\ \text{substancji A} \longrightarrow 79{,}5\ \text{g}\ \text{produktu C}$$
+$$
+159{,}5\ \text{g}\ \text{substancji A} \longrightarrow 79{,}5\ \text{g}\ \text{produktu C}
+$$
 
 ```scene
 model: chemia/stechiometria-waga
@@ -196,7 +198,9 @@ Wróćmy do naszego wyzwania ze wstępu! Otrzymywanie tlenku miedzi(II) przebieg
 
 Zauważ, że każda jednostka $\text{CuSO}_4$ daje dokładnie jedną jednostkę $\text{Cu(OH)}_2$, a ta po ogrzaniu daje jedną jednostkę $\text{CuO}$. Zapis sumaryczny obu etapów ma więc postać:
 
-$$\text{CuSO}_4 + 2\ \text{NaOH} \to \text{CuO} + \text{Na}_2\text{SO}_4 + \text{H}_2\text{O}$$
+$$
+\text{CuSO}_4 + 2\ \text{NaOH} \to \text{CuO} + \text{Na}_2\text{SO}_4 + \text{H}_2\text{O}
+$$
 
 ```steps
 title: 'Obliczenie mas substratów do otrzymania 4,0 g CuO krok po kroku'
@@ -223,7 +227,9 @@ done: 'Gdyby w kroku 4 zapomnieć o współczynniku 2 przed NaOH, zabrakłoby po
 
 Rozważmy reakcję strącania z naszego laboratorium:
 
-$$\text{AgNO}_3 + \text{NaCl} \to \text{AgCl}\downarrow + \text{NaNO}_3$$
+$$
+\text{AgNO}_3 + \text{NaCl} \to \text{AgCl}\downarrow + \text{NaNO}_3
+$$
 
 Wszystkie współczynniki stechiometryczne wynoszą $1$. Obliczamy masy wzorów:
 

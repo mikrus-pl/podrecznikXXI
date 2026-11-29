@@ -166,7 +166,9 @@ parts:
 
 To właśnie w **mitochondriach** zachodzi **oddychanie komórkowe**. Jego przebieg można zapisać prostym schematem:
 
-$$\text{glukoza} + \text{tlen} \longrightarrow \text{dwutlenek węgla} + \text{woda} + \text{energia}$$
+$$
+\text{glukoza} + \text{tlen} \longrightarrow \text{dwutlenek węgla} + \text{woda} + \text{energia}
+$$
 
 Przypomina to spalanie drewna w ognisku – w obu przypadkach związek bogaty w węgiel łączy się z tlenem, powstają dwutlenek węgla i woda oraz uwalnia się energia. Jest jednak jedna gigantyczna różnica! Ognisko uwalnia całą energię naraz w postaci płomienia i żaru – żywa komórka natychmiast by w takim ogniu zginęła. W mitochondriach dzięki dziesiątkom **enzymów** glukoza rozkładana jest powoli, w bezpiecznej temperaturze $36{,}6\ ^\circ\text{C}$, a **energia** uwalnia się małymi, poręcznymi porcjami, które komórka potrafi natychmiast wykorzystać.
 

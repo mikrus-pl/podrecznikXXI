@@ -81,7 +81,9 @@ Jądro atomowe składa się z cząstek nazywanych wspólnie **nukleonami**. Nale
 
 Łączną liczbę wszystkich nukleonów (protonów i neutronów razem) nazywamy **liczbą masową $A$**:
 
-$$A = Z + N \qquad \text{czyli liczba neutronów to} \qquad N = A - Z$$
+$$
+A = Z + N \qquad \text{czyli liczba neutronów to} \qquad N = A - Z
+$$
 
 Skład dowolnego jądra zapisujemy skrótowo w postaci symbolu ${}^A_Z\text{X}$, gdzie $\text{X}$ to symbol chemiczny pierwiastka. Na przykład:
 
@@ -243,11 +245,15 @@ parts:
 
 Jądro wyrzuca cząstkę $\alpha$ (${}^4_2\text{He}$), więc jego liczba masowa maleje o $4$, a liczba atomowa maleje o $2$ (powstaje pierwiastek przesunięty o dwa miejsca w lewo w układzie okresowym):
 
-$${}^A_Z\text{X} \longrightarrow {}^{A-4}_{Z-2}\text{Y} + {}^4_2\text{He}$$
+$$
+{}^A_Z\text{X} \longrightarrow {}^{A-4}_{Z-2}\text{Y} + {}^4_2\text{He}
+$$
 
 **Przykład:** rozpad radu-226 w gaz szlachetny radon-222:
 
-$${}^{226}_{\ 88}\text{Ra} \longrightarrow {}^{222}_{\ 86}\text{Rn} + {}^4_2\text{He}$$
+$$
+{}^{226}_{\ 88}\text{Ra} \longrightarrow {}^{222}_{\ 86}\text{Rn} + {}^4_2\text{He}
+$$
 
 Sprawdź sumy: góra $226 = 222 + 4$, dół $88 = 86 + 2$. Wszystko się zgadza!
 
@@ -255,11 +261,15 @@ Sprawdź sumy: góra $226 = 222 + 4$, dół $88 = 86 + 2$. Wszystko się zgadza!
 
 Skąd w jądrze bierze się elektron, skoro w jądrze są tylko protony i neutrony? W rozpadzie $\beta^-$ **jeden z neutronów przekształca się w proton** oraz wylatujący z ogromną prędkością elektron (i niewidoczną tu lekką cząstkę – antyneutrino elektronowe). Łączna liczba nukleonów $A$ się nie zmienia, ale liczba protonów $Z$ **rośnie o $1$** (pierwiastek przesuwa się o jedno miejsce w prawo w układzie okresowym):
 
-$${}^A_Z\text{X} \longrightarrow {}^{A}_{Z+1}\text{Y} + {}^{\ 0}_{-1}\text{e}$$
+$$
+{}^A_Z\text{X} \longrightarrow {}^{A}_{Z+1}\text{Y} + {}^{\ 0}_{-1}\text{e}
+$$
 
 **Przykład:** rozpad węgla-14 w azot-14 (wykorzystywany w datowaniu archeologicznym):
 
-$${}^{14}_{\ 6}\text{C} \longrightarrow {}^{14}_{\ 7}\text{N} + {}^{\ 0}_{-1}\text{e}$$
+$$
+{}^{14}_{\ 6}\text{C} \longrightarrow {}^{14}_{\ 7}\text{N} + {}^{\ 0}_{-1}\text{e}
+$$
 
 Sprawdź sumy: góra $14 = 14 + 0$, dół $6 = 7 + (-1)$. Rachunek jest idealnie zgodny!
 

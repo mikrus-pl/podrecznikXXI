@@ -21,7 +21,9 @@ W podręcznikach biologii dla porządku uczymy się o układzie pokarmowym, odde
 
 Znasz już drabinę budowy organizmu człowieka: od mikroskopijnej cegiełki aż po cały organizm.
 
-$$\text{komórka} \longrightarrow \text{tkanka} \longrightarrow \text{narząd} \longrightarrow \text{układ narządów} \longrightarrow \text{organizm}$$
+$$
+\text{komórka} \longrightarrow \text{tkanka} \longrightarrow \text{narząd} \longrightarrow \text{układ narządów} \longrightarrow \text{organizm}
+$$
 
 Warto zauważyć jedną fascynującą regułę: **każde wyższe piętro potrafi coś, czego nie umieją jego pojedyncze części osobno**. Jedna komórka mięśniowa potrafi się tylko lekko skrócić. Dopiero **tkanka** wytwarza siłę, dopiero **serce** (narząd) pompuje krew w jednym kierunku, a dopiero **układ krwionośny** dostarcza tlen do bilionów komórek w całym ciele!
 

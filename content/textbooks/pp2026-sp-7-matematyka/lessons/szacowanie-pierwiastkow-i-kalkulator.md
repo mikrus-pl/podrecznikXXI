@@ -60,7 +60,9 @@ Czy bez kalkulatora da się powiedzieć, jak długi jest ten bok? Oczywiście!
 - Kwadrat o boku $8\ \text{m}$ ma pole $8^2 = 64\ \text{m}^2$ – to już wyraźnie za dużo.
 
 Skoro $49 < 50 < 64$, to bok tarasu musi być dłuższy niż $7\ \text{m}$ i krótszy niż $8\ \text{m}$:
-$$7 < \sqrt{50} < 8$$
+$$
+7 < \sqrt{50} < 8
+$$
 Co więcej, ponieważ $50$ leży bardzo blisko $49$ (różnica to tylko $1$) i daleko od $64$ (różnica $14$), liczba $\sqrt{50}$ leży tuż za siódemką! Kalkulator potwierdza naszą intuicję: $\sqrt{50} \approx 7{,}071$.
 
 ## Metoda „kanapki” – sąsiednie kwadraty i sześciany
@@ -189,7 +191,9 @@ parts:
 **Przykład A:** Między jakimi kolejnymi liczbami całkowitymi leży $2 + \sqrt{15}$?
 1. Szacujemy $\sqrt{15}$: ponieważ $9 < 15 < 16$, to $3 < \sqrt{15} < 4$.
 2. Dodajemy $2$ do każdej części nierówności:
-$$2 + 3 < 2 + \sqrt{15} < 2 + 4 \quad \implies \quad 5 < 2 + \sqrt{15} < 6$$
+$$
+2 + 3 < 2 + \sqrt{15} < 2 + 4 \quad \implies \quad 5 < 2 + \sqrt{15} < 6
+$$
 Wyrażenie $2 + \sqrt{15}$ leży między $5$ a $6$.
 
 **Przykład B:** Między jakimi kolejnymi liczbami całkowitymi leży $10 - \sqrt{20}$?
@@ -199,7 +203,9 @@ Wyrażenie $2 + \sqrt{15}$ leży między $5$ a $6$.
    - ponieważ odejmujemy **trochę więcej** niż $4$, zostanie **trochę mniej** niż $6$;
    - ponieważ odejmujemy **mniej** niż $5$, zostanie **więcej** niż $10 - 5 = 5$.
 Zatem:
-$$5 < 10 - \sqrt{20} < 6$$
+$$
+5 < 10 - \sqrt{20} < 6
+$$
 
 ```callout
 kind: uwaga

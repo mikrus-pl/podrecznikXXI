@@ -144,7 +144,9 @@ W fizyce często pytamy: **o ile** wzrosła temperatura, **o ile** urosła pokry
 
 Zmianę obliczamy jako różnicę wartości końcowej i początkowej:
 
-$$\Delta T = T_{\text{końcowe}} - T_{\text{początkowe}}$$
+$$
+\Delta T = T_{\text{końcowe}} - T_{\text{początkowe}}
+$$
 
 Spójrz na dwa przykłady:
 
@@ -165,7 +167,9 @@ text: 'Zmiana wielkości fizycznej to różnica między jej wartością na końc
 
 Sama zmiana mówi „o ile”, ale nie mówi „jak szybko”. Aby poznać szybkość przebiegu zjawiska, dzielimy zmianę wielkości przez czas $\Delta t$, w którym ta zmiana zaszła. Tę wielkość nazywamy **tempem zmiany**:
 
-$$\text{tempo zmiany} = \frac{\text{zmiana wielkości}}{\text{czas trwania zmiany}}$$
+$$
+\text{tempo zmiany} = \frac{\text{zmiana wielkości}}{\text{czas trwania zmiany}}
+$$
 
 Zauważ, jak naturalna jest jednostka tempa zmiany – ma w sobie ukośnik „na”:
 

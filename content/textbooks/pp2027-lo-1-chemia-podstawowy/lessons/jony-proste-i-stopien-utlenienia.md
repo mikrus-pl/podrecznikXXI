@@ -121,7 +121,9 @@ Zwróć szczególną uwagę na różnicę w zapisie:
 
 Prześledźmy teraz powstawanie chlorku sodu z pierwiastków i spójrzmy, jak zmieniają się stopnie utlenienia:
 
-$$2\text{Na}^0 + \text{Cl}_2^0 \to 2\text{Na}^{+\text{I}} + 2\text{Cl}^{-\text{I}}$$
+$$
+2\text{Na}^0 + \text{Cl}_2^0 \to 2\text{Na}^{+\text{I}} + 2\text{Cl}^{-\text{I}}
+$$
 
 ```scene
 model: chemia/wiazanie-kowalencyjne-i-dipol

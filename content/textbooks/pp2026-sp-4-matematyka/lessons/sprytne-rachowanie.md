@@ -15,7 +15,9 @@ keywords: [przemienność dodawania, łączność dodawania, przyjazne pary, spr
 Nina, Bartek i Igor wrzucają swoje oszczędności do wspólnej skarbonki na prezent urodzinowy dla mamy: Nina wrzuca **17 zł**, Bartek **29 zł**, a Igor **23 zł**. Ile pieniędzy jest w skarbonce?
 
 Jeśli policzysz ściśle po kolei: $17 + 29 = 46$, a potem $46 + 23 = 69$, trzeba się chwilę zastanowić. A co się stanie, jeśli najpierw połączysz oszczędności Niny i Igora?
-$$17 + 23 = 40 \qquad \text{i teraz} \qquad 40 + 29 = 69$$
+$$
+17 + 23 = 40 \qquad \text{i teraz} \qquad 40 + 29 = 69
+$$
 
 Wynik jest identyczny, a obliczenie zajmuje dwie sekundy! Dlaczego wolno tak przestawiać i grupować składniki?
 

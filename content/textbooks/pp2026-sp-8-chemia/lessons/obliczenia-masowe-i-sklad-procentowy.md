@@ -32,7 +32,9 @@ text: '1. W reakcji nic nie znika ani nie powstaje z niczego: suma mas przereago
 
 Najprostsza sytuacja pojawia się wtedy, gdy substraty zmieszano dokładnie w takim stosunku masowym, w jakim reagują – wtedy oba zużywają się całkowicie. Na przykład w siarczku żelaza(II) ($\text{FeS}$) żelazo łączy się z siarką w stosunku $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. Po ogrzaniu $14\ \text{g}$ żelaza z $8\ \text{g}$ siarki (czyli dwa razy większych porcji: $14 : 8 = 7 : 4$) oba substraty przereagują całkowicie i powstanie:
 
-$$m_{\text{FeS}} = 14\ \text{g} + 8\ \text{g} = 22\ \text{g}$$
+$$
+m_{\text{FeS}} = 14\ \text{g} + 8\ \text{g} = 22\ \text{g}
+$$
 
 A co wtedy, gdy ktoś wsypie jednego substratu za dużo? Tu działa zasada „rowerów i zapasowych kół”. Prześledź taki przypadek krok po kroku!
 

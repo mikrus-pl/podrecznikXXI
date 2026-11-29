@@ -11,6 +11,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ### Poprawiono
 - Neutralne zwroty do ucznia zamiast „sam” w podpisach scen: `powtorka-i-sprawdzian-pola-kl6`, `powtorka-calej-klasy-6`.
 - Sceny pokazują te same liczby co tekst lekcji:
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 16 lekcji.
   - `objetosc-bryly-z-prostopadloscianow-i-litry`: nowa scena `kostki-objetosci` (schodki, `stopien: 4`) z bryłą w kształcie litery L z przykładu 1 – 120 + 48 = 240 − 72 = 168 cm³ obiema metodami.
   - `czworokaty-wlasnosci-i-symetria`: trapezy w scenie `rogi-trojkata` mają kąty z przykładów pod sceną (68°/65°, 54°, 90°/38°, parametr `katy`).
   - `liczby-calkowite-i-wymierne-na-osi`: termometr co pół kratki (`krok: 0.5`, oś −12…4); dwa nowe kroki z Tatr: odległość −11,5 i −6,5 oraz ocieplenie −6,5 + 8 = 1,5.

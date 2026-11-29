@@ -125,7 +125,9 @@ Najpierw policzmy początkową masę soli: $m_{s1} = \frac{15\% \cdot 200\ \text
 
 Liczymy nowe stężenie:
 
-$$c_{p2} = \frac{m_{s2}}{m_{r2}} \cdot 100\% = \frac{30\ \text{g}}{300\ \text{g}} \cdot 100\% = 10\%$$
+$$
+c_{p2} = \frac{m_{s2}}{m_{r2}} \cdot 100\% = \frac{30\ \text{g}}{300\ \text{g}} \cdot 100\% = 10\%
+$$
 
 **Odpowiedź:** Po rozcieńczeniu stężenie spadło z $15\%$ do **$10\%$**.
 
@@ -143,7 +145,9 @@ Początkowa masa soli: $m_{s1} = \frac{8\% \cdot 250\ \text{g}}{100\%} = 20\ \te
 
 Liczymy nowe stężenie:
 
-$$c_{p2} = \frac{20\ \text{g}}{200\ \text{g}} \cdot 100\% = 10\%$$
+$$
+c_{p2} = \frac{20\ \text{g}}{200\ \text{g}} \cdot 100\% = 10\%
+$$
 
 **Odpowiedź:** Po odparowaniu wody stężenie wzrosło z $8\%$ do **$10\%$**.
 
@@ -161,7 +165,9 @@ Początkowa masa cukru: $m_{s1} = \frac{10\% \cdot 180\ \text{g}}{100\%} = 18\ \
 
 Liczymy nowe stężenie:
 
-$$c_{p2} = \frac{38\ \text{g}}{200\ \text{g}} \cdot 100\% = 19\%$$
+$$
+c_{p2} = \frac{38\ \text{g}}{200\ \text{g}} \cdot 100\% = 19\%
+$$
 
 **Odpowiedź:** Otrzymany roztwór cukru ma stężenie **$19\%$**.
 

@@ -18,7 +18,9 @@ Idziesz ze znajomymi do kina. Bilet ulgowy kosztuje $18\ \text{zł}$, a bilet no
 - Jeśli następnym razem kupujecie $5$ biletów ulgowych i $1$ normalny, zapłacicie: $18 \cdot 5 + 26 \cdot 1 = 90 + 26 = 116\ \text{zł}$.
 
 W obu sytuacjach rachunek ma dokładnie tę samą budowę! Zmieniają się tylko dwie liczby: **liczba biletów ulgowych** oraz **liczba biletów normalnych**. Zamiast za każdym razem pisać długie zdanie, możemy wstawić w te dwa miejsca krótkie etykiety – litery, na przykład $u$ (jak ulgowe) oraz $n$ (jak normalne):
-$$18u + 26n$$
+$$
+18u + 26n
+$$
 
 Właśnie na tym polega algebra! Litera w wyrażeniu to nie żadna tajemnicza magia, tylko **puste pudełko**, do którego w każdej chwili możemy włożyć dowolną konkretną liczbę.
 
@@ -108,7 +110,9 @@ parts:
 ```
 
 Dla liczb dodatnich jest to zupełnie proste. Obliczmy wartość wyrażenia $18u + 26n$ dla $u = 4$ i $n = 2$:
-$$18 \cdot 4 + 26 \cdot 2 = 72 + 52 = 124$$
+$$
+18 \cdot 4 + 26 \cdot 2 = 72 + 52 = 124
+$$
 
 Kiedy jednak podstawiamy **liczbę ujemną**, włącza się najważniejsza zasada bezpieczeństwa w całej algebrze:
 

@@ -34,11 +34,15 @@ Wiele procesów spalania paliw kopalnych sprowadza się w uproszczeniu do reakcj
 
 - spalanie całkowite węgla w tlenie daje bezbarwny, bezwonny dwutlenek węgla:
 
-$$\text{C} + \text{O}_2 \to \text{CO}_2$$
+$$
+\text{C} + \text{O}_2 \to \text{CO}_2
+$$
 
 - spalanie siarki w tlenie (charakterystyczny jasnoniebieski płomyk) daje bezbarwny dwutlenek siarki o ostrym, duszącym zapachu:
 
-$$\text{S} + \text{O}_2 \to \text{SO}_2$$
+$$
+\text{S} + \text{O}_2 \to \text{SO}_2
+$$
 
 ```callout
 kind: ciekawostka
@@ -105,11 +109,15 @@ Kiedy krople deszczu spadają przez atmosferę, rozpuszczają w sobie obecne w p
 
 - dwutlenek węgla z wodą tworzy nietrwały, słaby **kwas węglowy**:
 
-$$\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$$
+$$
+\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3
+$$
 
 - dwutlenek siarki z wodą tworzy znacznie mocniejszy **kwas siarkowy(IV)**:
 
-$$\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$$
+$$
+\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3
+$$
 
 *(Dodatkowo w atmosferze $\text{SO}_2$ może utleniać się dalej do $\text{SO}_3$, dając bardzo mocny kwas siarkowy(VI) $\text{H}_2\text{SO}_4$, a tlenek azotu(IV) $\text{NO}_2$ w reakcji z wodą i tlenem tworzy mocny kwas azotowy(V) $\text{HNO}_3$.)*
 
@@ -121,11 +129,15 @@ Oba kwasy mają po dwa atomy wodoru w cząsteczce, dlatego dysocjują stopniowo 
 
 - dla kwasu węglowego powstaje kation wodorowy oraz **anion wodorowęglanowy** ($\text{HCO}_3^-$):
 
-$$\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-$$
+$$
+\text{H}_2\text{CO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HCO}_3^-
+$$
 
 - dla kwasu siarkowego(IV) powstaje kation wodorowy oraz **anion wodorosiarczanowy(IV)** ($\text{HSO}_3^-$):
 
-$$\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$$
+$$
+\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-
+$$
 
 ```callout
 kind: definicja

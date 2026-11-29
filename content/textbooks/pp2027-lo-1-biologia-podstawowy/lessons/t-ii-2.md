@@ -112,7 +112,9 @@ Reguła 10% natychmiast wyjaśnia dwie zagadki przyrody:
 
 W podręcznikach rysuje się czasem prosty **łańcuch pokarmowy**:
 
-$$\text{trawa} \longrightarrow \text{mysz polna} \longrightarrow \text{lis}$$
+$$
+\text{trawa} \longrightarrow \text{mysz polna} \longrightarrow \text{lis}
+$$
 
 W rzeczywistości żaden z tych gatunków nie jest przywiązany wyłącznie do jednej strzałki. Mysz je nasiona traw, ziół i drobne owady. Lis poluje na myszy, norniki, zające, chrząszcze, a latem chętnie zjada borówki i jeżyny. Na tę samą mysz polują zaś lis, puszczyk, myszołów, łasica i żmija. W efekcie łańcuchy splatają się w gęstą **sieć pokarmową**.
 

@@ -61,7 +61,9 @@ parts:
 ```
 
 Oczywiście oba sposoby dają dokładnie tę samą kwotę! Geometrycznie to pole prostokąta o wysokości $a$ podzielonego pionową kreską na dwa prostokąty o szerokościach $b$ i $c$:
-$$a(b + c) = ab + ac$$
+$$
+a(b + c) = ab + ac
+$$
 
 Ta znana zasada – **prawo rozdzielności mnożenia względem dodawania i odejmowania** – działa jak film, który można puścić w dwie strony:
 - **w przód** (rozwijanie nawiasu): mnożymy jednomian przez sumę, np. $2x(3x - 5) = 6x^2 - 10x$,
@@ -139,7 +141,9 @@ text: 'Zapis $-(2x - 3)$ to po prostu skrócony zapis mnożenia przez $-1$: $(-1
 ## Kierunek 2: Wyłączanie wspólnego jednomianu przed nawias
 
 Teraz puszczamy ten sam film od końca! Dostajemy sumę algebraiczną, na przykład:
-$$6x^2 - 10x$$
+$$
+6x^2 - 10x
+$$
 i chcemy zapisać ją jako **iloczyn** wspólnego jednomianu oraz nawiasu.
 
 ```scene

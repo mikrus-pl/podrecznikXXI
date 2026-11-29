@@ -152,7 +152,9 @@ Zobacz, jak to działa na konkretnych przykładach:
 - **Amoniak ($\text{NH}_3$):** składa się z atomów **azotu** i **wodoru**. W jednej cząsteczce jest $1$ atom azotu i $3$ atomy wodoru, więc stosunek liczbowy atomów to $\text{N} : \text{H} = 1 : 3$.
 - **Kwas siarkowy(VI) ($\text{H}_2\text{SO}_4$):** składa się z **wodoru**, **siarki** i **tlenu**. Stosunek liczbowy atomów: $\text{H} : \text{S} : \text{O} = 2 : 1 : 4$ (nie da się już bardziej skrócić).
 - **Glukoza ($\text{C}_6\text{H}_{12}\text{O}_6$):** cukier prosty obecny w owocach i we krwi. Składa się z **węgla**, **wodoru** i **tlenu**. W jednej cząsteczce jest $6$ atomów węgla, $12$ atomów wodoru i $6$ atomów tlenu. Wszystkie trzy liczby dzielą się przez $6$, więc najprostszy stosunek liczbowy atomów wynosi:
-$$\text{C} : \text{H} : \text{O} = 6 : 12 : 6 = 1 : 2 : 1$$
+$$
+\text{C} : \text{H} : \text{O} = 6 : 12 : 6 = 1 : 2 : 1
+$$
 
 ```callout
 kind: zapamietaj

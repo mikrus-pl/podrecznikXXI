@@ -88,7 +88,9 @@ A co, jeśli równoległobok jest bardzo mocno pochylony, tak że wysokość opu
 
 Wróćmy do płytki Leny i Igora: podstawa $a = 30\text{ cm}$, wysokość $h = 20\text{ cm}$. Pole płytki wynosi:
 
-$$P = 30\text{ cm} \cdot 20\text{ cm} = 600\text{ cm}^2$$
+$$
+P = 30\text{ cm} \cdot 20\text{ cm} = 600\text{ cm}^2
+$$
 
 Ukośny bok długości $25\text{ cm}$ w ogóle nie był potrzebny do obliczenia pola – przydałby się dopiero do obliczenia **obwodu** płytki!
 
@@ -107,7 +109,9 @@ text: |
 
 Równoległobok ma dwie pary boków ($a$ i $b$) oraz odpowiadające im dwie wysokości ($h_1$ prostopadłą do $a$ oraz $h_2$ prostopadłą do $b$). Niezależnie od tego, na którym boku „postawisz” równoległobok, jego powierzchnia się nie zmienia:
 
-$$P = a \cdot h_1 = b \cdot h_2$$
+$$
+P = a \cdot h_1 = b \cdot h_2
+$$
 
 To świetna sztuczka do znajdowania nieznanej wysokości! Przykład: równoległobok ma boki $a = 10\text{ cm}$ i $b = 12\text{ cm}$, a wysokość opuszczona na bok $10\text{ cm}$ wynosi $h_1 = 6\text{ cm}$. Jak obliczyć drugą wysokość $h_2$ (opuszczoną na bok $12\text{ cm}$)?
 
@@ -121,7 +125,9 @@ Zauważ logiczną kontrolę: na dłuższy bok ($12\text{ cm}$) zawsze spada kró
 
 **Sposób 1 (jak każdy równoległobok):** Romb jest równoległobokiem o wszystkich bokach równych $a$. Jeśli znasz jego bok $a$ i wysokość $h$, liczysz dokładnie tak samo:
 
-$$P = a \cdot h$$
+$$
+P = a \cdot h
+$$
 
 **Sposób 2 (z przekątnych – historia latawca Igora):** Igor buduje latawiec w kształcie rombu. Skrzyżował dwa cienkie patyczki długości $e = 60\text{ cm}$ i $f = 40\text{ cm}$ dokładnie w ich środkach, pod **kątem prostym**, a potem naciągnął papier wzdłuż czterech wierzchołków. Nie zna ani długości boku, ani wysokości rombu! Jak obliczy, ile papieru potrzebuje?
 
@@ -192,7 +198,9 @@ done: Teraz żaden latawiec nie ma przed Tobą tajemnic!
 
 Policzmy ilość papieru na latawiec Igora ($e = 60\text{ cm}$, $f = 40\text{ cm}$):
 
-$$P = \frac{60\text{ cm} \cdot 40\text{ cm}}{2} = \frac{2400\text{ cm}^2}{2} = 1200\text{ cm}^2$$
+$$
+P = \frac{60\text{ cm} \cdot 40\text{ cm}}{2} = \frac{2400\text{ cm}^2}{2} = 1200\text{ cm}^2
+$$
 
 ```callout
 kind: zapamietaj

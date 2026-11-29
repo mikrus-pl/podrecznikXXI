@@ -145,7 +145,9 @@ Spójrz na średnicę $AB$ przechodzącą przez środek $S$. Podziel ją wzrokie
 
 Oba promienie leżą na jednej prostej i składają się w jeden odcinek! Dlatego długość średnicy $d$ jest zawsze **dokładnie dwa razy większa** od długości promienia $r$:
 
-$$d = 2 \cdot r \qquad \text{oraz} \qquad r = d : 2$$
+$$
+d = 2 \cdot r \qquad \text{oraz} \qquad r = d : 2
+$$
 
 A dlaczego żadna inna cięciwa nie może być dłuższa od średnicy? Wyobraź sobie, że kroisz okrągłą pizzę prostym cięciem noża: cięcie z brzegu jest krótkie, a im bliżej środka kroisz, tym dłuższy odcinek powstaje. Najdłuższe cięcie przechodzi dokładnie przez sam środek! Każda inna cięciwa omija środek „bokiem”, więc jest krótsza niż dwa promienie ułożone w jednej linii.
 

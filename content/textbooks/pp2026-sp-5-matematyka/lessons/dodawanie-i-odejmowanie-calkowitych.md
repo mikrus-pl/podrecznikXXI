@@ -17,11 +17,15 @@ Kacper gra w planszówkę z punktami dodatnimi i ujemnymi. Ma na koncie $3$ punk
 
 Na osi liczbowej to banalnie proste! **Dodanie** liczby dodatniej to ruch **w prawo**, a **odjęcie** liczby dodatniej to ruch **w lewo**. Gdy z punktu $3$ cofasz się o $8$ kroków w lewo, najpierw po $3$ krokach docierasz do zera, a potem robisz jeszcze $5$ kroków za zero – lądujesz na **$-5$**.
 
-$$3 - 8 = -5$$
+$$
+3 - 8 = -5
+$$
 
 A gdy z poziomu $-6\text{ }^\circ\text{C}$ temperatura rośnie o $10\text{ }^\circ\text{C}$? Startujesz w $-6$, robisz $6$ kroków w prawo do zera i zostają Ci jeszcze $4$ kroki za zero:
 
-$$-6 + 10 = 4$$
+$$
+-6 + 10 = 4
+$$
 
 ```steps
 title: Rachunki przez stację Zero
@@ -136,7 +140,9 @@ Wyobraź sobie kieszonkowe Leny. Lena ma w skarbonce $8\text{ zł}$ gotówki, al
 
 W dzień urodzin brat mówi: „Dobra, **daruję Ci ten dług**!” i zabiera karteczkę z napisem $-3\text{ zł}$. Co właśnie się stało? Od bilansu $5\text{ zł}$ **odjęto** dług $(-3\text{ zł})$, czyli obliczamy $5 - (-3)$. Ile pieniędzy ma teraz Lena? Całe **$8\text{ zł}$**, bo dług zniknął!
 
-$$5 - (-3) = 5 + 3 = 8$$
+$$
+5 - (-3) = 5 + 3 = 8
+$$
 
 Możesz też pomyśleć o **balonie unoszącym się w powietrzu**, do którego przywiązano worki z piaskiem. Każdy worek ciągnie balon o $1\text{ m}$ w dół (to $-1$). Gdy **odczepiasz (odejmujesz)** $3$ worki piasku, balon leci o $3\text{ m}$ **w górę** ($+3$)!
 

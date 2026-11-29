@@ -86,7 +86,9 @@ text: |
 
 Właśnie dlatego na poprzedniej lekcji wykluczyliśmy jedynkę z liczb pierwszych – dzięki temu kod liczby $60$ to zawsze dokładnie dwie dwójki, jedna trójka i jedna piątka:
 
-$$60 = 2 \cdot 2 \cdot 3 \cdot 5 = 2^2 \cdot 3 \cdot 5$$
+$$
+60 = 2 \cdot 2 \cdot 3 \cdot 5 = 2^2 \cdot 3 \cdot 5
+$$
 
 ## Metoda 1: Drzewko rozkładu
 
@@ -99,7 +101,9 @@ Zobacz, jak rozgałęzia się liczba **72**:
 
 Zbieramy wszystkie liście razem (najlepiej rosnąco) i skracamy powtarzające się czynniki potęgami:
 
-$$72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2$$
+$$
+72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2
+$$
 
 Drzewko jest świetne dla liczb, których czynniki od razu widzisz (jak $72 = 8 \cdot 9$ albo $45 = 5 \cdot 9$). A co, gdy trafisz na większą albo mniej oczywistą liczbę, taką jak $180$ czy $252$? Wtedy niezawodna jest **pionowa kreska**!
 
@@ -210,12 +214,18 @@ Gdy rozkładasz liczbę zakończoną zerem, nie musisz jej od razu męczyć dzie
 - **$100 = 2^2 \cdot 5^2$** (dwa zera to dwie dwójki i dwie piątki).
 
 Zobacz, jak błyskawicznie rozłożysz **$360$** oraz **$700$**:
-$$360 = 36 \cdot 10 = (2^2 \cdot 3^2) \cdot (2 \cdot 5) = 2^3 \cdot 3^2 \cdot 5$$
-$$700 = 7 \cdot 100 = 2^2 \cdot 5^2 \cdot 7$$
+$$
+360 = 36 \cdot 10 = (2^2 \cdot 3^2) \cdot (2 \cdot 5) = 2^3 \cdot 3^2 \cdot 5
+$$
+$$
+700 = 7 \cdot 100 = 2^2 \cdot 5^2 \cdot 7
+$$
 
 Co jeszcze daje rozkład na czynniki pierwsze? Pozwala błyskawicznie odpowiadać na pytania o podzielność bez żadnego dzielenia! Spójrz na rozkład liczby $180$:
 
-$$180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5$$
+$$
+180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5
+$$
 
 - Czy $180$ dzieli się przez **$15$**? Ponieważ $15 = 3 \cdot 5$, sprawdzamy, czy w pudełku z klockami $180$ mamy trójkę i piątkę. **Mamy!** Więc $180$ dzieli się przez $15$ (a wynik to pozostałe klocki: $2 \cdot 2 \cdot 3 = 12$!).
 - Czy $180$ dzieli się przez **$8$**? Liczba $8 = 2 \cdot 2 \cdot 2$ potrzebuje **trzech** dwójek, a $180$ ma tylko **dwie** dwójki. **Nie dzieli się!**

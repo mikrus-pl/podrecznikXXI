@@ -165,8 +165,12 @@ W zadaniach możesz szukać albo najdłuższego boku (przeciwprostokątnej $c$),
 
 Przyprostokątne trójkąta prostokątnego mają długości $a = 2\ \text{cm}$ i $b = 4\ \text{cm}$. Oblicz długość przeciwprostokątnej $c$.
 
-$$c^2 = 2^2 + 4^2 = 4 + 16 = 20$$
-$$c = \sqrt{20} = \sqrt{4 \cdot 5} = 2\sqrt{5}\ \text{cm}$$
+$$
+c^2 = 2^2 + 4^2 = 4 + 16 = 20
+$$
+$$
+c = \sqrt{20} = \sqrt{4 \cdot 5} = 2\sqrt{5}\ \text{cm}
+$$
 
 Wynik nie zawsze jest liczbą całkowitą! Jeśli pod pierwiastkiem kryje się czynnik będący kwadratem liczby całkowitej (jak $4$ w liczbie $20$), wyłącz go przed znak pierwiastka.
 
@@ -174,10 +178,18 @@ Wynik nie zawsze jest liczbą całkowitą! Jeśli pod pierwiastkiem kryje się c
 
 Przeciwprostokątna trójkąta prostokątnego ma długość $c = 10\ \text{cm}$, a jedna z przyprostokątnych ma długość $a = 6\ \text{cm}$. Oblicz długość drugiej przyprostokątnej $b$.
 
-$$6^2 + b^2 = 10^2$$
-$$36 + b^2 = 100$$
-$$b^2 = 100 - 36 = 64$$
-$$b = \sqrt{64} = 8\ \text{cm}$$
+$$
+6^2 + b^2 = 10^2
+$$
+$$
+36 + b^2 = 100
+$$
+$$
+b^2 = 100 - 36 = 64
+$$
+$$
+b = \sqrt{64} = 8\ \text{cm}
+$$
 
 A gdyby $c = 7\ \text{cm}$ i $a = 4\ \text{cm}$? Wtedy $b^2 = 7^2 - 4^2 = 49 - 16 = 33$, więc $b = \sqrt{33}\ \text{cm}$.
 

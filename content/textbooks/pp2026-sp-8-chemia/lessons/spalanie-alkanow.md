@@ -127,7 +127,9 @@ Ten sam trik z mnożeniem przez 2 działa za każdym razem, gdy po prawej stroni
 - etap pośredni dla 1 cząsteczki: $\text{C}_4\text{H}_{10} + \frac{13}{2}\ \text{O}_2 \to \text{4 CO}_2 + \text{5 H}_2\text{O}$ (po prawej: $4 \cdot 2 + 5 \cdot 1 = 13$ atomów O),
 - po pomnożeniu wszystkich współczynników przez 2 otrzymujemy ostateczne, całkowitoliczbowe równanie:
 
-$$\text{2 C}_4\text{H}_{10} + \text{13 O}_2 \to \text{8 CO}_2 + \text{10 H}_2\text{O}$$
+$$
+\text{2 C}_4\text{H}_{10} + \text{13 O}_2 \to \text{8 CO}_2 + \text{10 H}_2\text{O}
+$$
 
 ## Kompletna tablica równań spalania metanu, etanu, propanu i butanu
 

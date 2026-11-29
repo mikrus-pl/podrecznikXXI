@@ -91,13 +91,17 @@ text: 'Jeśli rzucasz pinezką, to może ona upaść ostrzem do góry albo na bo
 
 Jeśli w doświadczeniu losowym jest $n$ **równie prawdopodobnych** wyników elementarnych, a spośród nich $m$ wyników sprzyja zdarzeniu $A$, to prawdopodobieństwo zdarzenia $A$ wynosi po prostu:
 
-$$P(A) = \frac{m}{n}$$
+$$
+P(A) = \frac{m}{n}
+$$
 
 Czyli: **ile wyników nam pasuje**, podzielone przez **ile jest wszystkich możliwych wyników**.
 
 Ponieważ liczba pasujących wyników $m$ nie może być ujemna ani większa od wszystkich wyników $n$ (zawsze $0 \le m \le n$), prawdopodobieństwo każdego zdarzenia mieści się zawsze między $0$ a $1$:
 
-$$0 \le P(A) \le 1$$
+$$
+0 \le P(A) \le 1
+$$
 
 Prawdopodobieństwo możemy zapisywać jako ułamek zwykły (najlepiej skrócony!), ułamek dziesiętny albo procent – na przykład $\frac{1}{4} = 0{,}25 = 25\%$.
 
@@ -117,7 +121,9 @@ text: 'Zdarzenie dopełniające do zdarzenia $A$ oznaczamy przez $A^\prime$ – 
 
 Dlaczego wzór $P(A') = 1 - P(A)$ jest tak wygodny? Zobacz na przykładzie: w szkolnej loterii przygotowano **20 losów**, z czego tylko **3 są wygrywające**. Jakie jest prawdopodobieństwo, że wylosujesz los przegrywający? Zamiast liczyć wszystkie losy puste, odejmujesz od całości:
 
-$$P(\text{przegrana}) = 1 - P(\text{wygrana}) = 1 - \frac{3}{20} = \frac{17}{20} = 0{,}85 = 85\%$$
+$$
+P(\text{przegrana}) = 1 - P(\text{wygrana}) = 1 - \frac{3}{20} = \frac{17}{20} = 0{,}85 = 85\%
+$$
 
 ## Moneta, kostka i urna w praktyce
 

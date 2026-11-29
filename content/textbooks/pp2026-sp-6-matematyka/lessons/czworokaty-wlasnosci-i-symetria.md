@@ -164,7 +164,9 @@ parts:
 
 Narysuj dowolny czworokąt wypukły i połącz dwa jego przeciwległe wierzchołki jedną **przekątną**. Ta przekątna rozcina czworokąt na dokładnie **dwa trójkąty**! Skoro suma kątów w każdym trójkącie wynosi $180^\circ$, to w każdym czworokącie suma wszystkich czterech kątów wynosi dokładnie:
 
-$$180^\circ + 180^\circ = 360^\circ$$
+$$
+180^\circ + 180^\circ = 360^\circ
+$$
 
 W trapezie podstawy są równoległe, a każde ramię pełni rolę **siecznej** z poprzedniej lekcji! Dzięki równości kątów odpowiadających i własności kątów przyległych wynika stąd błyskawiczna reguła:
 

@@ -89,7 +89,9 @@ Jak ustawić probówkę, kiedy chcesz napełnić ją gazem? Jeśli gaz jest lże
 
 Na szczęście nie musisz zgadywać. W tej samej temperaturze i pod tym samym ciśnieniem gęstość gazu jest wprost proporcjonalna do jego **masy cząsteczkowej**. Średnia umowna „masa cząsteczkowa” powietrza (mieszaniny ok. $78\%$ $\text{N}_2$ o masie $28\ \text{u}$ i ok. $21\%$ $\text{O}_2$ o masie $32\ \text{u}$) wynosi:
 
-$$M_{\text{pow}} \approx 29\ \text{u}$$
+$$
+M_{\text{pow}} \approx 29\ \text{u}
+$$
 
 Porównajmy z tą liczbą nasze trzy gazy:
 
@@ -134,7 +136,9 @@ done: Wodór zidentyfikowany!
 
 **Równanie reakcji otrzymywania wodoru:**
 
-$$\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$$
+$$
+\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow
+$$
 
 *(Uwaga na ważny niuans: wodór jest **palny**, czyli sam reaguje z tlenem z powietrza zgodnie z równaniem $2\text{ H}_2 + \text{O}_2 \to 2\text{ H}_2\text{O}$, ale sam **nie podtrzymuje spalania** – gdyby wsunąć płonące łuczywko głęboko do czystego wodoru bez dostępu tlenu, płomień na łuczywku zgasłby!)*
 
@@ -164,7 +168,9 @@ done: Tlen zidentyfikowany!
 
 **Równanie reakcji otrzymywania tlenu:**
 
-$$2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$$
+$$
+2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow
+$$
 
 ## Stanowisko 3: Otrzymywanie i identyfikacja dwutlenku węgla (CO₂)
 
@@ -190,7 +196,9 @@ done: Dwutlenek węgla zidentyfikowany!
 
 **Równanie reakcji otrzymywania dwutlenku węgla:**
 
-$$\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$$
+$$
+\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow
+$$
 
 ```callout
 kind: ciekawostka

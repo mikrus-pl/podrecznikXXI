@@ -81,7 +81,9 @@ Anion wodorotlenkowy $\text{OH}^-$ składa się z jednego atomu tlenu i jednego 
 
 Ponieważ cały kryształ wodorotlenku musi być **elektrycznie obojętny** (suma ładunków dodatnich musi dokładnie równoważyć sumę ładunków ujemnych), liczba anionów $\text{OH}^-$ przypadających na jeden kation metalu równa się dokładnie ładunkowi tego kationu – czyli **wartościowości metalu** $n$:
 
-$$\text{M(OH)}_n$$
+$$
+\text{M(OH)}_n
+$$
 
 gdzie $\text{M}$ to symbol metalu, a $n$ to jego wartościowość (równa liczbie ładunków dodatnich kationu $\text{M}^{n+}$).
 

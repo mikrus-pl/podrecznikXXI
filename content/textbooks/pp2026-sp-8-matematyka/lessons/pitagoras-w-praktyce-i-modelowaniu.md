@@ -146,7 +146,9 @@ parts:
 ```
 
 Najpierw sprawdźmy monitor o ekranie $48\ \text{cm} \times 36\ \text{cm}$:
-$$d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60\ \text{cm}$$
+$$
+d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60\ \text{cm}
+$$
 Ponieważ $1\ \text{cal} = 2{,}54\ \text{cm}$, dzielimy: $60 : 2{,}54 \approx 23{,}6\ \text{cala}$ – to klasyczny monitor 24-calowy!
 
 Teraz wróćmy do naszej zagadki z początku lekcji: **telewizor 55 cali o proporcjach $16 : 9$** i wnęka $115\ \text{cm}$.
@@ -216,7 +218,9 @@ Jeśli cieśla planuje ponadto okap (część dachu wystającą poza ścianę, c
 ### 4. Skrót po przekątnej boiska i kontrola kąta prostego 3–4–5
 
 Prostokątne boisko ma wymiary $80\ \text{m} \times 60\ \text{m}$. Kto idzie z jednego narożnika do przeciwległego wzdłuż linii bocznych, pokonuje $80 + 60 = 140\ \text{m}$. Kto pójdzie na skróty dokładnie po przekątnej, przejdzie:
-$$d = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\ \text{m}$$
+$$
+d = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\ \text{m}
+$$
 Skrót jest krótszy aż o **$40\ \text{m}$**!
 
 ```scene

@@ -14,7 +14,9 @@ keywords: [kolejność działań, potęgi, wykładnik ujemny, pierwiastki, nawia
 ## Gdy wszystkie narzędzia spotykają się w jednym zadaniu
 
 Spójrz na taki zapis:
-$$\left(\frac{1}{3}\right)^{-2} + \sqrt[3]{-27} \cdot (5 - 2^3)$$
+$$
+\left(\frac{1}{3}\right)^{-2} + \sqrt[3]{-27} \cdot (5 - 2^3)
+$$
 
 Na pierwszy rzut oka może wyglądać groźnie – są tu ułamek, ujemny wykładnik, pierwiastek sześcienny z liczby ujemnej, mnożenie i nawias z potęgą. A jednak każdy pojedynczy kawałek tego wyrażenia potrafisz już obliczyć bez wysiłku!
 
@@ -210,7 +212,9 @@ Oblicz: $\left(\frac{1}{3}\right)^{-2} + \sqrt[3]{-27} \cdot (5 - 2^3)$
 Oblicz: $\sqrt{\frac{2^5 \cdot 3^4}{2^3 \cdot 3^2}}$
 
 Zamiast mnożyć wielkie liczby ($32 \cdot 81 = 2592$), użyj praw działań na potęgach pod pierwiastkiem!
-$$\sqrt{\frac{2^5 \cdot 3^4}{2^3 \cdot 3^2}} = \sqrt{2^{5-3} \cdot 3^{4-2}} = \sqrt{2^2 \cdot 3^2} = \sqrt{4 \cdot 9} = \sqrt{36} = \mathbf{6}$$
+$$
+\sqrt{\frac{2^5 \cdot 3^4}{2^3 \cdot 3^2}} = \sqrt{2^{5-3} \cdot 3^{4-2}} = \sqrt{2^2 \cdot 3^2} = \sqrt{4 \cdot 9} = \sqrt{36} = \mathbf{6}
+$$
 
 ```callout
 kind: wskazowka

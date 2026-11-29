@@ -201,7 +201,9 @@ Zwróć uwagę na ostatnią kolumnę tabeli – **saturację ($\text{SpO}_2$)**!
 
 Przypomnij sobie poprzednią lekcję o oddychaniu komórkowym. Kiedy mięśnie nóg wykonują 30 przysiadów, ich komórki potrzebują wielokrotnie więcej **energii** niż podczas siedzenia w ławce. Energia ta uwalnia się w **mitochondriach** podczas **oddychania komórkowego**:
 
-$$\text{glukoza} + \text{tlen} \longrightarrow \text{dwutlenek węgla} + \text{woda} + \text{energia}$$
+$$
+\text{glukoza} + \text{tlen} \longrightarrow \text{dwutlenek węgla} + \text{woda} + \text{energia}
+$$
 
 ```scene
 model: biologia/tetno-po-wysilku

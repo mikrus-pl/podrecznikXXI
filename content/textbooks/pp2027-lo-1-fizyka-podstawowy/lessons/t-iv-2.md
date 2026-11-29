@@ -77,7 +77,9 @@ Wzór na moc elektryczną wcale nie wymaga wkuwania na pamięć – wystarczy pr
 
 Jeśli pomnożysz ilość energii przypadającej na jeden kulomb przez liczbę kulombów przepływających w ciągu sekundy, kulomby się skracają i dostajesz liczbę **dżuli na sekundę**:
 
-$$1\ \text{V} \cdot 1\ \text{A} = 1\ \frac{\text{J}}{\text{C}} \cdot 1\ \frac{\text{C}}{\text{s}} = 1\ \frac{\text{J}}{\text{s}} = 1\ \text{W}$$
+$$
+1\ \text{V} \cdot 1\ \text{A} = 1\ \frac{\text{J}}{\text{C}} \cdot 1\ \frac{\text{C}}{\text{s}} = 1\ \frac{\text{J}}{\text{s}} = 1\ \text{W}
+$$
 
 A ilość energii przekazywanej (zamienianej w ciepło, światło lub pracę mechaniczną) w ciągu jednej sekundy to właśnie **moc**!
 
@@ -89,7 +91,9 @@ text: '**Moc elektryczna** odbiornika równa się iloczynowi napięcia na jego z
 
 Sprawdź to na szybkim przykładzie z codzienności. Nowoczesna ładowarka szybkiego ładowania podaje do smartfona napięcie $U = 9\ \text{V}$ przy natężeniu prądu $I = 2\ \text{A}$. Jej moc wynosi:
 
-$$P = U \cdot I = 9\ \text{V} \cdot 2\ \text{A} = 18\ \text{W}$$
+$$
+P = U \cdot I = 9\ \text{V} \cdot 2\ \text{A} = 18\ \text{W}
+$$
 
 Oznacza to, że w każdej sekundzie ładowarka przekazuje do układu ładowania telefonu $18\ \text{J}$ energii (większość trafia do akumulatora jako energia chemiczna, a drobna część zamienia się w ciepło – dlatego ładowarka robi się lekko ciepła).
 
@@ -101,7 +105,9 @@ Gdyby elektrownia rozliczała mieszkanie w dżulach, przeciętny miesięczny rac
 
 Jedna kilowatogodzina to energia zużyta przez urządzenie o mocy $1\ \text{kW}$ ($1000\ \text{W}$) działające przez $1\ \text{h}$ ($3600\ \text{s}$). Stąd natychmiast otrzymujemy dokładny przelicznik:
 
-$$1\ \text{kWh} = 1\ \text{kW} \cdot 1\ \text{h} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}$$
+$$
+1\ \text{kWh} = 1\ \text{kW} \cdot 1\ \text{h} = 1000\ \text{W} \cdot 3600\ \text{s} = 3\,600\,000\ \text{J} = 3{,}6\ \text{MJ}
+$$
 
 ```callout
 kind: uwaga

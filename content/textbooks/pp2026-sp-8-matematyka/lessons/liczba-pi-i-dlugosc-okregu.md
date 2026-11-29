@@ -110,11 +110,15 @@ events:
 
 Skoro $\frac{L}{d} = \pi$, po pomnożeniu obu stron przez $d$ dostajemy wzór na **długość okręgu**:
 
-$$L = \pi d$$
+$$
+L = \pi d
+$$
 
 A ponieważ średnica $d = 2r$, możemy równie wygodnie używać promienia $r$:
 
-$$L = 2\pi r$$
+$$
+L = 2\pi r
+$$
 
 ```callout
 kind: zapamietaj
@@ -186,7 +190,9 @@ parts:
 
 **Łuk okręgu** to wygięty fragment okręgu między dwoma jego punktami (jak kawałek brzegu pizzy). Skoro cały okrąg odpowiada kątowi pełnemu **$360^\circ$**, to łuk oparty na kącie środkowym $\alpha$ stanowi dokładnie ułamek **$\frac{\alpha}{360^\circ}$** całej długości okręgu:
 
-$$l = \frac{\alpha}{360^\circ} \cdot 2\pi r$$
+$$
+l = \frac{\alpha}{360^\circ} \cdot 2\pi r
+$$
 
 Dla najpopularniejszych kątów nie trzeba nawet patrzyć we wzór – wystarczy ułamek!
 
@@ -207,7 +213,9 @@ text: '**Długość półokręgu** to sama zaokrąglona linia: $\pi r$. Ale **ob
 
 Czasem nie da się zmierzyć średnicy bezpośrednio – na przykład nie przetniesz na pół pnia starego dębu, żeby przyłożyć do niego linijkę! Możesz za to łatwo owinąć pień taśmą mierniczą (zmierzyć **obwód $L$**) i wyliczyć średnicę oraz promień ze wzoru w drugą stronę:
 
-$$d = \frac{L}{\pi} \qquad \text{oraz} \qquad r = \frac{L}{2\pi}$$
+$$
+d = \frac{L}{\pi} \qquad \text{oraz} \qquad r = \frac{L}{2\pi}
+$$
 
 ### Przykład 1 – wynik z π (w pamięci!)
 

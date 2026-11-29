@@ -140,7 +140,9 @@ A co z zerem na **samym końcu** po przecinku? Sprawdź na kwadratowej czekoladz
 
 Kto dostał więcej? Oboje dostali **dokładnie tyle samo**! Bo 4 paski po 10 kostek to właśnie 40 kostek. Zatem:
 
-$$0{,}4 = 0{,}40$$
+$$
+0{,}4 = 0{,}40
+$$
 
 Tak samo działa to z całościami: $3 = 3{,}0 = 3{,}00$. Gdy na cenie widnieje **4,50 zł**, oznacza to dokładnie tyle samo, co **4,5 zł** – czyli 4 złote i 50 groszy.
 

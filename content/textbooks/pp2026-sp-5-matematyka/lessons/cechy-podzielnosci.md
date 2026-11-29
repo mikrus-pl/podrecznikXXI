@@ -71,7 +71,9 @@ parts:
 
 Rozbijmy dowolną dużą liczbę na **pełne dziesiątki** i **jedności**, na przykład:
 
-$$47\,358 = 4735 \cdot 10 + 8$$
+$$
+47\,358 = 4735 \cdot 10 + 8
+$$
 
 Zauważ jedną kluczową rzecz: liczba **$10$** dzieli się bez reszty przez **$2$** ($10 = 2 \cdot 5$), przez **$5$** ($10 = 5 \cdot 2$) oraz przez **$10$** ($10 = 10 \cdot 1$). Oznacza to, że wszystkie pełne dziesiątki ($4735 \cdot 10$) **zawsze** rozdadzą się po równo! O tym, czy zostanie reszta, decyduje wyłącznie **ostatnia cyfra** (cyfra jedności):
 
@@ -137,11 +139,15 @@ parts:
 
 Co innego **setka**! Liczba **$100$** dzieli się przez $4$ bez reszty:
 
-$$100 = 4 \cdot 25$$
+$$
+100 = 4 \cdot 25
+$$
 
 Rozbijmy więc liczbę na **pełne setki** i **dwie ostatnie cyfry**:
 
-$$47\,358 = 473 \cdot 100 + 58$$
+$$
+47\,358 = 473 \cdot 100 + 58
+$$
 
 Wszystkie pełne setki ($473 \cdot 100$) zawsze dzielą się przez $4$! Wystarczy zatem sprawdzić wyłącznie liczbę dwucyfrową utworzoną przez **dwie ostatnie cyfry**:
 - w $47\,358$ końcówka to **$58$**; sprawdzamy $58 : 4 = 14\text{ r. }2$ – więc $47\,358$ **nie dzieli się** przez $4$,
@@ -244,7 +250,9 @@ $$
 A dlaczego ta sama suma cyfr działa również dla **dzielenia przez 3**? Ponieważ $9, 99, 999, 9999, \dots$ dzielą się bez reszty nie tylko przez $9$, lecz także przez **$3$** (np. $9 = 3 \cdot 3$, $99 = 3 \cdot 33$)! Zatem cała pierwsza część sumy zawsze rozda się równo na $3$ części, a o wszystkim znów decyduje sama **suma cyfr**!
 
 Sprawdźmy teraz liczbę naklejek Bartka i Leny – **$47\,358$**:
-$$\text{suma cyfr: } 4 + 7 + 3 + 5 + 8 = 27$$
+$$
+\text{suma cyfr: } 4 + 7 + 3 + 5 + 8 = 27
+$$
 - Czy $27$ dzieli się przez $9$? **Tak** ($27 : 9 = 3$)! Więc $47\,358$ dzieli się przez $9$.
 - Czy $27$ dzieli się przez $3$? **Tak** ($27 : 3 = 9$)! Więc $47\,358$ dzieli się przez $3$.
 

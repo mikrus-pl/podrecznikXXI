@@ -103,11 +103,15 @@ text: |
 
 Załóżmy, że chcesz obliczyć pole trójkąta o podstawie $a = 14\text{ cm}$ i wysokości $h = 9\text{ cm}$. Nie musisz najpierw mnożyć $14 \cdot 9 = 126$ i dopiero dzielić przez $2$! Jeśli **któraś** z liczb jest parzysta, podziel ją przez $2$ od razu na początku:
 
-$$P = \frac{14 \cdot 9}{2} = 7 \cdot 9 = 63\text{ cm}^2$$
+$$
+P = \frac{14 \cdot 9}{2} = 7 \cdot 9 = 63\text{ cm}^2
+$$
 
 A jeśli **obie** liczby są nieparzyste, np. $a = 5\text{ cm}$ i $h = 7\text{ cm}$? Wtedy mnożymy normalnie i dzielimy przez $2$, zapisując wynik jako ułamek dziesiętny lub liczbę mieszaną:
 
-$$P = \frac{5 \cdot 7}{2} = \frac{35}{2} = 17{,}5\text{ cm}^2 \quad \left(\text{czyli } 17\frac{1}{2}\text{ cm}^2\right)$$
+$$
+P = \frac{5 \cdot 7}{2} = \frac{35}{2} = 17{,}5\text{ cm}^2 \quad \left(\text{czyli } 17\frac{1}{2}\text{ cm}^2\right)
+$$
 
 ### 2. Uwaga na przedłużenie boku w trójkącie rozwartokątnym!
 

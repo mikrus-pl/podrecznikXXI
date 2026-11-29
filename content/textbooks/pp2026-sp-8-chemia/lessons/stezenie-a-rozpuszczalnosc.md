@@ -67,11 +67,15 @@ Ktoś rzuca szybko odpowiedź: „Super, czyli nasycony roztwór tej soli ma st�
 
 Policzmy spokojnie! Skoro mamy $25\ \text{g}$ soli i $100\ \text{g}$ wody, to ile waży cały powstały roztwór?
 
-$$m_r = 25\ \text{g} + 100\ \text{g} = 125\ \text{g}$$
+$$
+m_r = 25\ \text{g} + 100\ \text{g} = 125\ \text{g}
+$$
 
 A teraz obliczmy stężenie procentowe:
 
-$$c_p = \frac{25\ \text{g}}{125\ \text{g}} \cdot 100\% = 20\%$$
+$$
+c_p = \frac{25\ \text{g}}{125\ \text{g}} \cdot 100\% = 20\%
+$$
 
 Nie $25\%$, lecz **$20\%$**! Właśnie odkryliśmy najważniejszy most w całym rozdziale: połączenie między **rozpuszczalnością ($R$)** a **stężeniem procentowym ($c_p$)** roztworu nasyconego.
 
@@ -84,7 +88,9 @@ Wszystko wynika z jednej linijki, którą już dobrze znasz:
 
 Wystarczy podstawić $m_s = R$ i $m_r = 100 + R$ do zwykłego wzoru na stężenie procentowe:
 
-$$c_p = \frac{R}{100 + R} \cdot 100\%$$
+$$
+c_p = \frac{R}{100 + R} \cdot 100\%
+$$
 
 ```callout
 kind: definicja

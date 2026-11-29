@@ -51,7 +51,9 @@ Zastanów się teraz: czym różnią się od siebie poszczególne elektrownie? G
 
 W elektrowni węglowej spala się węgiel kamienny lub brunatny w ogromnych kotłach. Podczas spalania uwalnia się energia uwięziona w paliwie. Gorące spaliny ogrzewają wodę w rurach i zamieniają ją w **parę wodną o wysokiej temperaturze i wysokim ciśnieniu**. Para uderza w łopatki turbiny parowej, a ta napędza generator.
 
-$$\text{energia chemiczna} \to \text{energia cieplna} \to \text{energia mechaniczna} \to \text{energia elektryczna}$$
+$$
+\text{energia chemiczna} \to \text{energia cieplna} \to \text{energia mechaniczna} \to \text{energia elektryczna}
+$$
 
 Zwróć uwagę na długi łańcuch: aż trzy przejścia! Sprawność typowej elektrowni węglowej wynosi zwykle ok. 35–45% (reszta energii ucieka jako ciepło, które częściowo da się wykorzystać w elektrociepłowni do ogrzewania mieszkań). Dodatkowo spalanie węgla emituje $\text{CO}_2$, $\text{SO}_2$ oraz pyły.
 
@@ -116,7 +118,9 @@ parts:
 
 Elektrownia jądrowa na pierwszy rzut oka przypomina węglową – tu też para wodna kręci turbiną parową podłączoną do generatora. Kluczowa różnica kryje się w źródle ciepła! Zamiast spalać węgiel w kotle, w **reaktorze jądrowym** prowadzi się kontrolowane rozszczepienie jąder atomowych (najczęściej izotopu uranu). To reakcja jądrowa, a nie spalanie chemiczne.
 
-$$\text{energia jądrowa} \to \text{energia cieplna} \to \text{energia mechaniczna} \to \text{energia elektryczna}$$
+$$
+\text{energia jądrowa} \to \text{energia cieplna} \to \text{energia mechaniczna} \to \text{energia elektryczna}
+$$
 
 Ponieważ w reaktorze nic się nie spala, elektrownia jądrowa **nie emituje dwutlenku węgla ($\text{CO}_2$), $\text{SO}_2$ ani smogu** podczas swojej pracy. Z niewielkiej ilości paliwa jądrowego uzyskuje się kolosalną ilość energii, a elektrownia pracuje stabilnie niezależnie od pogody. Wyzwaniem pozostają natomiast wysokie koszty budowy oraz bezpieczne składowanie wypalonego paliwa jądrowego.
 
@@ -130,7 +134,9 @@ text: 'Na zdjęciach elektrowni jądrowych często widać wielkie, białe obłok
 
 Wiatrak energetyczny nie potrzebuje żadnego paliwa ani kotła z parą. Poruszające się powietrze (wiatr) niesie już gotową **energię mechaniczną** (energię kinetyczną). Uderza w ogromne łopaty wirnika, wprawiając go w ruch obrotowy, a generator ukryty w gondoli na szczycie wieży zamienia ten ruch w prąd.
 
-$$\text{energia mechaniczna (wiatru)} \to \text{energia mechaniczna (wirnika)} \to \text{energia elektryczna}$$
+$$
+\text{energia mechaniczna (wiatru)} \to \text{energia mechaniczna (wirnika)} \to \text{energia elektryczna}
+$$
 
 Brak etapu spalania i pary oznacza brak emisji $\text{CO}_2$ i brak zanieczyszczeń powietrza podczas wytwarzania prądu. Ograniczeniem jest zależność od pogody – wiatr nie wieje zawsze z tą samą siłą.
 
@@ -138,7 +144,9 @@ Brak etapu spalania i pary oznacza brak emisji $\text{CO}_2$ i brak zanieczyszcz
 
 Panele fotowoltaiczne to prawdziwa rewolucja w energetyce. Nie ma tu kotła, nie ma pary, nie ma turbiny ani żadnej obracającej się części! Gdy światło słoneczne pada na półprzewodnikowe ogniwa (najczęściej krzemowe), wybija elektrony i wprawia je w uporządkowany ruch – powstaje prąd stały, który falownik zamienia na prąd sieciowy.
 
-$$\text{energia świetlna (promieniowania)} \to \text{energia elektryczna}$$
+$$
+\text{energia świetlna (promieniowania)} \to \text{energia elektryczna}
+$$
 
 To **najkrótszy, jednoetapowy łańcuch przemiany**! Podobnie jak wiatr, fotowoltaika nie emituje spalin podczas pracy, ale zależy od pory dnia i zachmurzenia – w nocy i w pochmurne zimowe dni produkuje mało lub wcale nie produkuje prądu.
 
@@ -249,7 +257,9 @@ parts:
 
 Odpowiedzią chemii jest **elektroliza wody**. Jeśli do wody (z niewielkim dodatkiem substancji ułatwiającej przewodzenie prądu, np. odrobiny kwasu lub soli) zanurzymy dwie elektrody i podłączymy je do źródła prądu stałego, woda zaczyna się rozkładać na dwa gazy: **wodór** ($\text{H}_2$) i **tlen** ($\text{O}_2$).
 
-$$\text{energia elektryczna} \to \text{energia chemiczna}$$
+$$
+\text{energia elektryczna} \to \text{energia chemiczna}
+$$
 
 ```callout
 kind: definicja

@@ -120,6 +120,13 @@ for (const { manifest, dir } of store.textbooks.values()) {
           issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md:${line}`, message: `widżet ${m[1]}: ${(err as Error).message.split("\n")[0]}` });
         }
       }
+      // wzór w osobnej linii: `$$` w osobnych liniach – jednoliniowe `$$…$$` remark-math 6 wstawia w tekst (bez przewijania na telefonie)
+      let inFence = false;
+      src.split("\n").forEach((line, i) => {
+        if (/^(```|~~~)/.test(line)) inFence = !inFence;
+        else if (!inFence && /^\$\$.+\$\$\s*$/.test(line))
+          issues.push({ file: `textbooks/${manifest.id}/lessons/${l.id}.md:${i + 1}`, message: "wzór $$…$$ w jednej linii wyświetli się w tekście – zapisz $$ w osobnych liniach (CONTENT_GUIDE)" });
+      });
       try {
         store.readLesson(manifest.id, l.id);
       } catch (err) {

@@ -111,7 +111,9 @@ parts:
 
 Przyłóż początek odcinka na przykład dokładnie do kreski **3**. Jeśli drugi koniec odcinka wypada przy kresce **9**, wystarczy policzyć, ile centymetrowych „skoków” dzieli 3 od 9:
 
-$$9 - 3 = 6\text{ cm}$$
+$$
+9 - 3 = 6\text{ cm}
+$$
 
 To świetny dowód na to, że długość odcinka nie jest „numerkiem na końcu”, lecz **odległością** między początkiem a końcem. Zaczynamy od zera tylko dla wygody – bo wtedy od razu odejmujemy zero i dostajemy wynik bez liczenia!
 

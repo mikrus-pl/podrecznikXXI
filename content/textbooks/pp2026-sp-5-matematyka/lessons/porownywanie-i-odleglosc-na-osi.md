@@ -59,7 +59,9 @@ parts:
 
 Oczywiście w Gdańsku! Choć $10$ jest większe od $2$, to **dziesięć stopni mrozu to znacznie zimniej** niż dwa stopnie mrozu. Zapisujemy więc:
 
-$$-2 > -10$$
+$$
+-2 > -10
+$$
 
 Dokładnie tak samo działa winda i kieszonkowe: piętro $-2$ jest wyżej niż podziemny schron na poziomie $-10$, a dług $2\text{ zł}$ to lepsza sytuacja niż dług $10\text{ zł}$. Na osi liczbowej nadal obowiązuje jedna, żelazna zasada znana już z liczb naturalnych: **większa liczba leży zawsze bardziej na prawo**.
 
@@ -195,7 +197,9 @@ tolerance: 0.01
 
 Igor zapytał, ile liczb całkowitych leży **między $-3$ a $2$**. Wypiszmy je po kolei, patrząc na oś:
 
-$$-2,\quad -1,\quad 0,\quad 1$$
+$$
+-2,\quad -1,\quad 0,\quad 1
+$$
 
 Są to **cztery** liczby! Pamiętaj o dwóch pułapkach: słowo **„między”** oznacza, że końców ($-3$ oraz $2$) nie wliczamy, natomiast **zero musimy policzyć**, bo zero jest pełnoprawną liczbą całkowitą.
 

@@ -8,6 +8,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - Przecinek dziesiętny we wzorach bez odstępu: $0{,}25$ zamiast „0, 25” (1516 liczb).
 - Wielowierszowe teksty w zadaniach i ramkach (35 pól w 8 lekcjach) bez dosłownego „\n” na ekranie.
 - „Ułamek danej liczby i potęgi ułamków”: „odwrotnie jest dla ułamków większych od $1$” (było: „dla ułamków niewłaściwych” – $\frac{3}{3}$ też jest niewłaściwy, a jego potęgi nie rosną).
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 24 lekcje.
 
 ## [0.3.0] – 2026-11-28
 

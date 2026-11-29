@@ -17,7 +17,9 @@ Kiedy w książce kucharskiej widzisz zapis: „$2$ jajka + $1$ szklanka mleka $
 
 Spójrz na równanie powstawania wody:
 
-$$\text{2 H}_2 + \text{O}_2 \longrightarrow \text{2 H}_2\text{O}$$
+$$
+\text{2 H}_2 + \text{O}_2 \longrightarrow \text{2 H}_2\text{O}
+$$
 
 Dla osoby niewtajemniczonej to tylko ciąg liter i cyfr. Dla chemika – pełne, treściwe zdanie: **„dwie cząsteczki wodoru reagują z jedną cząsteczką tlenu, w wyniku czego powstają dwie cząsteczki wody”**. Ale uwaga: czasem w takim zdaniu trzeba powiedzieć słowo **„cząsteczka”**, a kiedy indziej słowo **„atom”**! Skąd wiedzieć, którego słowa użyć?
 
@@ -178,7 +180,9 @@ Najbardziej zadziwiające dzieje się jednak **po zakończeniu reakcji**. Jeśli
 
 Taką substancję chemicy nazywają **katalizatorem**, a równanie reakcji zapisują w ten sposób:
 
-$$\text{2 H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} \text{2 H}_2\text{O} + \text{O}_2$$
+$$
+\text{2 H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} \text{2 H}_2\text{O} + \text{O}_2
+$$
 
 ```callout
 kind: definicja

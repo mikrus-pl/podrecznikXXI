@@ -167,7 +167,9 @@ text: 'Kilka bardzo ważnych związków wodoru z niemetalami ma nazwy, które tr
 
 W prostym związku dwupierwiastkowym łączna liczba „rąk” pierwszego pierwiastka zawsze równa się łącznej liczbie „rąk” drugiego pierwiastka:
 
-$$(\text{liczba atomów A}) \cdot (\text{wartościowość A}) = (\text{liczba atomów B}) \cdot (\text{wartościowość B})$$
+$$
+(\text{liczba atomów A}) \cdot (\text{wartościowość A}) = (\text{liczba atomów B}) \cdot (\text{wartościowość B})
+$$
 
 Wystarczy podstawić znaną wartościowość tlenu ($\text{II}$) albo wodoru ($\text{I}$) i wyliczyć niewiadomą $x$:
 

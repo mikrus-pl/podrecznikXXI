@@ -116,15 +116,21 @@ Co zrobić, kiedy widzisz napis **$2{,}4\text{ m}$** i chcesz powiedzieć, ile t
 
 Zastosuj prosty trik: **dopisz zero na końcu**, żeby mieć **dwie** cyfry po przecinku (bo w metrze jest 100 centymetrów):
 
-$$2{,}4\text{ m} = 2{,}40\text{ m} = 2\text{ m }40\text{ cm}$$
+$$
+2{,}4\text{ m} = 2{,}40\text{ m} = 2\text{ m }40\text{ cm}
+$$
 
 Sprawdź ten sam trik na złotówkach:
 
-$$6{,}8\text{ zł} = 6{,}80\text{ zł} = 6\text{ zł }80\text{ gr}$$
+$$
+6{,}8\text{ zł} = 6{,}80\text{ zł} = 6\text{ zł }80\text{ gr}
+$$
 
 A przy centymetrach i milimetrach wystarczy jedna cyfra po przecinku, bo $1\text{ cm} = 10\text{ mm}$:
 
-$$9{,}3\text{ cm} = 9\text{ cm }3\text{ mm}$$
+$$
+9{,}3\text{ cm} = 9\text{ cm }3\text{ mm}
+$$
 
 ```callout
 kind: wskazowka

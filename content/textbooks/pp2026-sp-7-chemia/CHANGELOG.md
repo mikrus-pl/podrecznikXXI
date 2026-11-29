@@ -13,6 +13,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - *Budowa atomu i cząstki subatomowe*: jądro skupia „ponad 99,9%” masy atomu (wcześniej 99,95%, co nie zgadza się dla wodoru); zamiast „elektrony krążą” – elektrony w chmurze elektronowej; analogię łopatek wentylatora zastąpiono krótkim opisem elektronu jako rozmytej fali (to samo „krąży” poprawiono w trzech innych lekcjach rozdziału 2 i w powtórce).
 - *Kryształ jonowy soli*: powietrze zamiast „pustki” wokół jonów na ścianie kryształu, „badania rentgenowskie wykazały” zamiast „pod badaniami rentgenowskimi”.
 - Język podstawy programowej i kody wymagań usunięte z tekstu dla ucznia (18 miejsc w 6 lekcjach): tytuły zadań sprawdzianu z rozdziału 2, podsumowanie powtórki („wymaganie 3.5 jest zaliczone” → opis tego, co uczeń już umie), cel sprawdzianu, tytuł mini-zadania badawczego, wstęp projektu „Chemia na żywo”, „wymagane w klasie VII”. Kody zostają we frontmatterze.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 3 lekcje.
 
 ## [0.2.0] – 2026-11-29
 

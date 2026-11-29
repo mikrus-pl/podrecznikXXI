@@ -23,7 +23,9 @@ Pole całego ogródka wynosi iloczyn jego boków: **$(a + b)(c + d)$**. Ale dwie
 | **$b$** | $b \cdot c = \mathbf{bc}$ | $b \cdot d = \mathbf{bd}$ |
 
 Gdy zsumujemy wszystkie cztery grządki, dostajemy dokładny wzór na mnożenie dwóch dwumianów:
-$$(a + b)(c + d) = ac + ad + bc + bd$$
+$$
+(a + b)(c + d) = ac + ad + bc + bd
+$$
 
 ```scene
 model: matematyka/prostokat-mnozenia
@@ -155,7 +157,9 @@ done: Znam wszystkie cztery przypadki znakowe!
 ### Pułapka 1: Kwadrat dwumianu, czyli (x + 3)²
 
 Jak obliczyć $(x + 3)^2$? Pamiętaj, co oznacza kwadrat dowolnego wyrażenia – pomnożenie go przez **samo siebie**:
-$$(x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9$$
+$$
+(x + 3)^2 = (x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9
+$$
 
 ```callout
 kind: uwaga
@@ -166,7 +170,9 @@ text: 'Łatwo to sprawdzić kontrprzykładem dla $x = 2$: lewa strona $(2 + 3)^2
 ### Pułapka 2: Minus przed iloczynem dwóch nawiasów
 
 Spójrz na wyrażenie:
-$$10 - (x - 2)(x + 3)$$
+$$
+10 - (x - 2)(x + 3)
+$$
 Gdzie tu czyha błąd? Gdy ktoś od razu opuszcza nawiasy i zapomina, że minus z przodu dotyczy **całego wyniku mnożenia**!
 
 ```scene
@@ -211,7 +217,9 @@ parts:
 ```
 
 Niezawodny ratunek to **nawias ochronny**: najpierw wymnażamy oba dwumiany, trzymając wynik w jednym dużym nawiasie, a dopiero w kolejnym kroku zmieniamy znaki!
-$$10 - (x - 2)(x + 3) = 10 - (x^2 + 3x - 2x - 6) = 10 - (x^2 + x - 6) = 10 - x^2 - x + 6 = -x^2 - x + 16$$
+$$
+10 - (x - 2)(x + 3) = 10 - (x^2 + 3x - 2x - 6) = 10 - (x^2 + x - 6) = 10 - x^2 - x + 6 = -x^2 - x + 16
+$$
 
 Sprawdźmy dla $x = 4$:
 - Początek: $10 - (4 - 2)(4 + 3) = 10 - 2 \cdot 7 = 10 - 14 = -4$.

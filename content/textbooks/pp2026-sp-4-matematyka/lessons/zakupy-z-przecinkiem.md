@@ -47,7 +47,9 @@ text: 'Kiedy na półce stoi cena **$19{,}99\text{ zł}$**, nasz mózg najpierw 
 
 Przy kasie skaner zsumował dokładnie wszystkie cztery produkty Zuzi i Franka:
 
-$$2{,}49 + 5{,}85 + 3{,}20 + 4{,}60$$
+$$
+2{,}49 + 5{,}85 + 3{,}20 + 4{,}60
+$$
 
 Możemy to dodać w dwóch wygodnych parach:
 - $2{,}49 + 5{,}85 = 8{,}34\text{ zł}$,
@@ -98,7 +100,9 @@ parts:
 
 **Sposób 1 – odejmowanie pisemne:**
 Zapisujemy $20$ jako $20{,}00$ i odejmujemy $16{,}14$:
-$$20{,}00 - 16{,}14 = \mathbf{3{,}86\text{ zł}}$$
+$$
+20{,}00 - 16{,}14 = \mathbf{3{,}86\text{ zł}}
+$$
 
 **Sposób 2 – sprytny trik kasjera (doliczanie w górę!):**
 Zamiast pożyczać przez trzy zera, po prostu **doliczaj** od $16{,}14\text{ zł}$ aż do $20\text{ zł}$ w prostych skokach:
@@ -123,12 +127,16 @@ Zobacz dwa przykłady z półki sklepowej:
 
 **Przykład 1 – obniżka o kwotę:**
 Bidon kosztował $24{,}90\text{ zł}$, ale przeceniono go o $4{,}50\text{ zł}$. Nowa cena to:
-$$24{,}90 - 4{,}50 = \mathbf{20{,}40\text{ zł}}$$
+$$
+24{,}90 - 4{,}50 = \mathbf{20{,}40\text{ zł}}
+$$
 
 **Przykład 2 – wielopak kontra pojedyncza sztuka:**
 Jeden sok pomarańczowy kosztuje **$4{,}60\text{ zł}$**. Obok stoi „Zestaw promocyjny: 2 soki za **$9{,}50\text{ zł}$**”. Czy ten zestaw się opłaca?
 Policzmy cenę dwóch soków kupionych osobno:
-$$4{,}60 + 4{,}60 = \mathbf{9{,}20\text{ zł}}$$
+$$
+4{,}60 + 4{,}60 = \mathbf{9{,}20\text{ zł}}
+$$
 
 Zestaw kosztuje $9{,}50\text{ zł}$, czyli jest aż o **$0{,}30\text{ zł}$ DROŻSZY** niż dwa pojedyncze soki! Wielka naklejka „PROMOCJA” nie zawsze oznacza niższą cenę – zawsze warto sprawdzić rachunkiem!
 

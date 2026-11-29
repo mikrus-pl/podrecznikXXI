@@ -91,7 +91,9 @@ parts:
 
 Wniosek doświadczalny narzuca się sam: spośród trzech badanych metali **najbardziej aktywny jest magnez, średnio aktywny cynk, a najmniej aktywna miedź**:
 
-$$\text{Mg} > \text{Zn} > \text{Cu}$$
+$$
+\text{Mg} > \text{Zn} > \text{Cu}
+$$
 
 ## Szereg elektrochemiczny metali – ranking dawców elektronów
 

@@ -70,16 +70,24 @@ parts:
 
 Zamiast od razu główkować, jak zapisać obie liczby jedną literą, możesz zrobić coś zupełnie naturalnego: nazwij pierwszą liczbę **$x$**, a drugą **$y$**! Wtedy każde zdanie z treści zamienia się w osobne, krystalicznie czytelne równanie:
 
-$$x + y = 30 \qquad \text{oraz} \qquad y = 2x + 3$$
+$$
+x + y = 30 \qquad \text{oraz} \qquad y = 2x + 3
+$$
 
 I co teraz? Drugie równanie mówi Ci wprost, czym jest $y$: to dokładnie **$2x + 3$**. Wstaw więc zamiast $y$ w pierwszym równaniu wyrażenie $(2x + 3)$!
 
-$$x + (2x + 3) = 30$$
-$$3x + 3 = 30 \implies 3x = 27 \implies x = 9$$
+$$
+x + (2x + 3) = 30
+$$
+$$
+3x + 3 = 30 \implies 3x = 27 \implies x = 9
+$$
 
 Skoro znamy już $x = 9$, natychmiast obliczamy drugą liczbę:
 
-$$y = 2 \cdot 9 + 3 = 21$$
+$$
+y = 2 \cdot 9 + 3 = 21
+$$
 
 Sprawdzenie obu warunków: suma $9 + 21 = 30$ (zgadza się!), a druga liczba jest o $3$ większa od podwojonej pierwszej, bo $2 \cdot 9 + 3 = 21$ (zgadza się!).
 
@@ -136,13 +144,21 @@ Zobaczmy jeszcze jedno klasyczne zadanie:
 
 Oznaczmy: $k$ – liczba kur (każda ma $2$ nogi), $r$ – liczba królików (każdy ma $4$ nogi).
 
-$$k + r = 18 \qquad \text{oraz} \qquad 2k + 4r = 50$$
+$$
+k + r = 18 \qquad \text{oraz} \qquad 2k + 4r = 50
+$$
 
 Z pierwszego równania: $k = 18 - r$. Podstawiamy do drugiego:
 
-$$2(18 - r) + 4r = 50$$
-$$36 - 2r + 4r = 50$$
-$$2r = 14 \implies r = 7$$
+$$
+2(18 - r) + 4r = 50
+$$
+$$
+36 - 2r + 4r = 50
+$$
+$$
+2r = 14 \implies r = 7
+$$
 
 Wtedy $k = 18 - 7 = 11$. Sprawdzenie: $11 + 7 = 18$ głów, a nóg jest $11 \cdot 2 + 7 \cdot 4 = 22 + 28 = 50$.
 

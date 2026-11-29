@@ -8,6 +8,7 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - Interpunkcja po wzorach w ramkach (kropka przed nowym zdaniem, przecinek przed „gdzie”): „Masa a ciężar” (`t-3-4`), „Prędkość, droga, czas i przyspieszenie” (`t-3-6`, 2 miejsca), „Siła zmienia ruch” (`t-3-7`, 2 miejsca), „Praca mechaniczna” (`t-3-8`, 3 miejsca).
 - `t-3-4`: „w **dokładnie tym samym** skafandrze” (bez powtórzenia), $g$ „w przybliżeniu” $9{,}81\ \text{N/kg}$ (było: „dokładnie około”), fiszka i tabela o ciężarze w rodzaju męskim („ma wartość około 6 razy mniejszą”, „jest ok. 6 razy mniejszy”).
 - `t-3-8`: mięśnie „zużywają energię chemiczną z jedzenia” (było: „spalając zapasy energii”), podpis sceny – pasek pokazuje, że mięśnie cały czas wydzielają ciepło.
+- Wzory zapisane w jednej linii jako `$$…$$` wyświetlają się teraz jako osobny, wyśrodkowany wzór (wcześniej wtapiały się w tekst, a na telefonie długi wzór poszerzał stronę) – 11 lekcji.
 
 ## [0.3.0] – 2026-11-29
 

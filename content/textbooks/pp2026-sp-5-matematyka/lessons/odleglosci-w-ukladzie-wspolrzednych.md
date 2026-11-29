@@ -15,7 +15,9 @@ keywords: [odległość punktów, odcinek poziomy, odcinek pionowy, prostokąt w
 
 Filip projektuje mapę nowego placu zabaw na kracie układu współrzędnych, gdzie $1$ jednostka oznacza $1\text{ m}$. Cztery narożniki ogrodzenia zapisał w komputerze jako punkty:
 
-$$A = (-3, 1), \quad B = (4, 1), \quad C = (4, 5), \quad D = (-3, 5)$$
+$$
+A = (-3, 1), \quad B = (4, 1), \quad C = (4, 5), \quad D = (-3, 5)
+$$
 
 Czy da się policzyć długość płotu i powierzchnię placu zabaw **bez wyciągania linijki**, patrząc na same współrzędne? Jak najbardziej!
 
@@ -69,11 +71,15 @@ parts:
 
 Spójrz na punkty $A = (-3, 1)$ i $B = (4, 1)$. Oba leżą na **tej samej wysokości** ($y = 1$). Skoro wysokość się nie zmienia, to odcinek $AB$ jest idealnie **poziomy** (równoległy do osi X). Żeby poznać jego długość, wystarczy policzyć odległość między współrzędnymi $x$, czyli między $-3$ a $4$:
 
-$$3 + 4 = 7\text{ jednostek}$$
+$$
+3 + 4 = 7\text{ jednostek}
+$$
 
 Teraz spójrz na punkty $B = (4, 1)$ i $C = (4, 5)$. Tym razem oba leżą w **tej samej pionowej kolumnie** ($x = 4$). Odcinek $BC$ jest więc **pionowy** (równoległy do osi Y), a jego długość to odległość między $1$ a $5$:
 
-$$5 - 1 = 4\text{ jednostki}$$
+$$
+5 - 1 = 4\text{ jednostki}
+$$
 
 ```steps
 title: Jak obliczyć długość odcinka równoległego do osi?
@@ -112,7 +118,9 @@ pairs:
 
 Załóżmy, że znasz tylko **trzy** wierzchołki prostokąta o bokach równoległych do osi:
 
-$$K = (-2, -1), \quad L = (3, -1), \quad M = (3, 4)$$
+$$
+K = (-2, -1), \quad L = (3, -1), \quad M = (3, 4)
+$$
 
 ```scene
 model: matematyka/uklad-wspolrzednych

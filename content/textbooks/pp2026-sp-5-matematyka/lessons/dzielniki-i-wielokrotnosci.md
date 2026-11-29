@@ -82,11 +82,15 @@ Sprawdźmy po kolei różne liczby rzędów:
 
 Liczby, na które da się podzielić $24$ **bez reszty**, to:
 
-$$1, \ 2, \ 3, \ 4, \ 6, \ 8, \ 12, \ 24$$
+$$
+1, \ 2, \ 3, \ 4, \ 6, \ 8, \ 12, \ 24
+$$
 
 Każdą z nich nazywamy **dzielnikiem** liczby $24$. Zbiór wszystkich dzielników liczby $24$ zapisujemy krótko:
 
-$$D_{24} = \{1, 2, 3, 4, 6, 8, 12, 24\}$$
+$$
+D_{24} = \{1, 2, 3, 4, 6, 8, 12, 24\}
+$$
 
 ```callout
 kind: definicja
