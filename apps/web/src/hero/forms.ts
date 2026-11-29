@@ -230,11 +230,13 @@ function fraction(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── fala elektromagnetyczna ───────────────────────── */
 
-/** `show`: oba pola albo tylko jedno (drugie zostaje jako ledwie widoczny ślad) – kroki w lekcji. */
-function wave(n: number, r: Rng, show: "eb" | "e" | "b" = "eb"): Cloud {
+/**
+ * `show`: oba pola albo tylko jedno (drugie zostaje jako ledwie widoczny ślad) – kroki w lekcji.
+ * `lam`: długość fali; warianty o różnej długości to ta sama fala o innej częstotliwości (rodzina „widmo”).
+ */
+function wave(n: number, r: Rng, show: "eb" | "e" | "b" = "eb", lam = 1.2): Cloud {
   const b = new CloudBuilder();
   const L = 3.0;
-  const lam = 1.2;
   const A = 0.6;
   const kx = TAU / lam;
   const s = (x: number) => Math.sin(kx * (x + L / 2));
@@ -259,8 +261,8 @@ function wave(n: number, r: Rng, show: "eb" | "e" | "b" = "eb"): Cloud {
       const v = A * s(x);
       b.add(el ? [x + j(), v + j(), j()] : [x + j(), j(), v + j()], { u: x / L + 0.5, flow: on ? flow : 0, tone: on ? tone : 0, size: (el ? 0.95 : 0.8) * k });
     }
-    // strzałki pola: prążki od osi do krzywej
-    const stripes = 40;
+    // strzałki pola: prążki od osi do krzywej (przy krótkiej fali gęściej, żeby było ich kilkanaście na okres)
+    const stripes = Math.round(40 * Math.max(1, 1.2 / lam));
     for (let i = Math.round(n * 0.3); i > 0; i--) {
       const x = ((Math.floor(r() * stripes) + 0.5) / stripes - 0.5) * L;
       const v = A * s(x) * Math.sqrt(r());
@@ -479,6 +481,12 @@ export function scatterForm(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── lista ───────────────────────── */
 
+/**
+ * Długości fali siedmiu wariantów „widmo-1…7” (strona główna). To kolejność, nie skala: prawdziwa fala radiowa
+ * jest miliardy razy dłuższa od promieniowania gamma.
+ */
+const WIDMO = [2.7, 1.95, 1.42, 1.02, 0.72, 0.5, 0.34];
+
 const ROT = {
   atom: (t: number) => mul3(rotX(0.22 + 0.1 * Math.sin(t * 0.19)), rotY(t * 0.2)),
   dna: (t: number) => mul3(rotZ(-0.3), rotY(t * 0.34)),
@@ -514,6 +522,8 @@ export const HERO_SHAPES: Record<string, HeroShape> = {
   "fala-eb": { build: wave, rot: ROT.falaStala, family: "fala" },
   "neuron-dendryty": { build: (n, r) => neuron(n, r, "dendryty"), rot: ROT.neuron, family: "neuron" },
   "neuron-akson": { build: (n, r) => neuron(n, r, "akson"), rot: ROT.neuron, family: "neuron" },
+  // ── strona główna: rodzina fal elektromagnetycznych – od radiowych (długa fala) do gamma (bardzo krótka) ──
+  ...Object.fromEntries(WIDMO.map((lam, i): [string, HeroShape] => [`widmo-${i + 1}`, { build: (n, r) => wave(n, r, "eb", lam), rot: ROT.falaStala, family: "fala" }])),
   "magnes-stol": { build: (n, r) => magnet(n, r, "stol"), rot: ROT.magnesStol, family: "magnes-lekcja" },
   "magnes-przestrzen": { build: (n, r) => magnet(n, r, "przestrzen"), rot: ROT.magnesPrzestrzen, family: "magnes-lekcja" },
 };

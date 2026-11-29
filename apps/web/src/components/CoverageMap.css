@@ -1,0 +1,393 @@
+/* „Otwórz podręcznik”: przełącznik szkoły + mapa pokrycia (przedmioty w wierszach, klasy w kolumnach). */
+
+.cov-wrap {
+  display: grid;
+  gap: 20px;
+}
+
+/* ───── przełącznik: szkoła podstawowa / liceum ───── */
+
+.school-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 620px);
+  padding: 6px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.school-tab {
+  display: grid;
+  gap: 3px;
+  min-height: 62px;
+  padding: 10px clamp(12px, 3vw, 20px);
+  border-radius: 15px;
+  text-align: left;
+  color: var(--muted);
+  transition: background 0.2s, color 0.2s;
+}
+.school-tab strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(14px, 2.4vw, 19px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+}
+.school-tab span {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--dim);
+}
+@media (max-width: 420px) {
+  .school-tab {
+    padding: 9px 11px;
+  }
+  .school-tab span {
+    font-size: 10.5px;
+  }
+}
+.school-tab:hover {
+  background: var(--surface);
+}
+.school-tab.is-active {
+  background: var(--lime);
+}
+.school-tab.is-active strong {
+  color: #0b0b12;
+}
+.school-tab.is-active span {
+  color: rgba(11, 11, 18, 0.72);
+}
+
+/* ───── opis wersji podstawy i legenda ───── */
+
+.cov-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.cov-notes {
+  display: grid;
+  gap: 4px;
+  max-width: 70ch;
+}
+.cov-notes p {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.cov-bridge {
+  color: var(--dim);
+}
+.cov-meta a,
+.cov-foot-links a {
+  color: var(--lime);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cov-meta a:hover,
+.cov-foot-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+.cov-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.cov-key {
+  width: 18px;
+  height: 12px;
+  border-radius: 4px;
+}
+.cov-key.is-ready {
+  background: color-mix(in srgb, var(--lime) 34%, #141624);
+  border: 1px solid color-mix(in srgb, var(--lime) 60%, transparent);
+}
+.cov-key.is-plan {
+  border: 1px dashed var(--border-strong);
+}
+.cov-key.is-none {
+  height: 2px;
+  width: 12px;
+  margin: 0 3px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ───── mapa ───── */
+
+.cov {
+  --w-name: clamp(150px, 20vw, 230px);
+  --w-level: 0px;
+  --gap: 8px;
+  display: grid;
+  gap: var(--gap);
+  padding: clamp(12px, 2.4vw, 22px);
+  border-radius: 20px;
+  border: 1px solid transparent;
+  background: var(--panel-bg);
+  box-shadow: var(--panel-shadow);
+}
+.cov--lo {
+  --w-level: 104px;
+}
+
+.cov-head {
+  display: grid;
+  grid-template-columns: var(--w-name) var(--w-level) repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: end;
+  padding-bottom: 6px;
+}
+.cov-corner {
+  grid-column: 1 / span 2;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.cov-grade {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(15px, 2.2vw, 20px);
+  letter-spacing: -0.02em;
+}
+.cov-grade small {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.cov-subject {
+  display: grid;
+  grid-template-columns: var(--w-name) minmax(0, 1fr);
+  gap: var(--gap);
+  padding-top: var(--gap);
+  border-top: 1px solid var(--border);
+}
+.cov-name {
+  grid-row: 1 / span var(--lines);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.cov-name strong {
+  font-size: 15.5px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.cov-sym {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--el);
+  background: color-mix(in srgb, var(--el) 12%, #10121c);
+  border: 1px solid color-mix(in srgb, var(--el) 42%, transparent);
+}
+.cov-subject.is-marked .cov-name strong {
+  color: var(--lime);
+}
+
+.cov-line {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: var(--w-level) repeat(var(--n), minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+.cov-level {
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.cov-cell {
+  position: relative;
+  min-height: 58px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  overflow: hidden;
+  text-align: center;
+}
+.cov-cell.is-ready {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--el) 17%, #151726), color-mix(in srgb, var(--el) 7%, #0d0f18));
+  border-color: color-mix(in srgb, var(--el) 40%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: border-color 0.16s, transform 0.16s var(--ease-out), box-shadow 0.16s;
+}
+.cov-cell.is-ready strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(15px, 2.1vw, 20px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.cov-cell.is-ready span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.cov-cell.is-ready:hover,
+.cov-cell.is-ready:focus-visible {
+  border-color: var(--el);
+  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 14px 22px -16px rgba(0, 0, 0, 1);
+}
+.cov-cell.is-ready:active {
+  transform: translateY(0);
+}
+/* własny postęp: cienki pasek na dole pola */
+.cov-done {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--p) * 100%);
+  min-width: 6px;
+  background: var(--lime);
+}
+.cov-cell.is-plan {
+  border: 1px dashed rgba(255, 255, 255, 0.17);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--dim);
+  transition: border-color 0.16s, color 0.16s;
+}
+.cov-cell.is-plan:hover,
+.cov-cell.is-plan:focus-visible {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.cov-plan-short {
+  display: none;
+}
+.cov-cell.is-none i {
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* ───── stopka mapy ───── */
+
+.cov-foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.cov-foot p {
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.cov-foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 14px;
+}
+
+/* ───── wąsko: nazwa przedmiotu nad wierszem pól ───── */
+
+@media (max-width: 760px) {
+  /* na telefonie mapa idzie od razu pod przełącznikiem i legendą; objaśnienia o podstawie – pod nią */
+  .cov-meta {
+    display: contents;
+  }
+  .cov-legend {
+    order: 1;
+  }
+  .cov {
+    order: 2;
+  }
+  .cov-notes {
+    order: 3;
+  }
+  .cov-foot {
+    order: 4;
+  }
+  .cov {
+    --gap: 6px;
+    border-radius: 16px;
+  }
+  .cov--lo {
+    --w-level: 78px;
+  }
+  .cov-head {
+    grid-template-columns: var(--w-level) repeat(var(--n), minmax(0, 1fr));
+  }
+  .cov-corner {
+    grid-column: 1;
+    font-size: 0;
+  }
+  .cov-subject {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
+  }
+  .cov-name {
+    grid-row: auto;
+    gap: 10px;
+  }
+  .cov-sym {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    font-size: 11.5px;
+  }
+  .cov-line {
+    grid-column: 1;
+  }
+  .cov-cell {
+    min-height: 50px;
+    border-radius: 10px;
+  }
+  .cov-level {
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 520px) {
+  .cov-plan-long {
+    display: none;
+  }
+  .cov-plan-short {
+    display: inline;
+  }
+  .cov-cell.is-ready span {
+    font-size: 9.5px;
+  }
+}

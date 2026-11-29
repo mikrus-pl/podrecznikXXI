@@ -1,334 +1,159 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "react-router";
-import { GlossaryProvider, useGlossaryAnnotator } from "./GlossaryContext";
+import { ParticleFigure } from "../hero/ParticleFigure";
 import "./HomeDemo.css";
 
-type Mode = "fala" | "ulamek" | "slownik";
+/**
+ * Próbki lekcji na stronie głównej. Każda jest zbudowana tak samo i w tej kolejności:
+ *   1. teza – jedno zdanie, które mówi, co zaraz zobaczysz (nie chowamy go na koniec),
+ *   2. rysunek, którym można poruszyć – potwierdza tezę,
+ *   3. wymaganie podstawy programowej, które ta lekcja realizuje – dosłownie, z odnośnikiem do całej lekcji.
+ * Rysunek fali to ten sam silnik cząstek co scena otwarcia (kształty `widmo-1…7` w `hero/forms.ts`).
+ */
 
-/* ───── 1. Fala elektromagnetyczna i foton (fizyka kl. VII) ───── */
+type Mode = "fala" | "ulamek";
 
-interface SpectrumInfo {
-  lambdaNm: number;
-  energyEv: number;
-  band: string;
-  color: string;
-  visible: boolean;
-  note: string;
-}
+/* ───── wspólna rama próbki ───── */
 
-/** Zwraca realistyczne parametry fizyczne dla suwaka częstotliwości 0..100 (podczerwień → widzialne → ultrafiolet). */
-function spectrumAt(t: number): SpectrumInfo {
-  // Mapa częstotliwości: niska (950 nm, IR) → wysoka (290 nm, UV)
-  const lambdaNm = Math.round(950 - (t / 100) * 660);
-  const energyEv = 1239.84 / lambdaNm;
-
-  if (lambdaNm > 700) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "podczerwień (niewidzialna)",
-      color: "#c45b4d",
-      visible: false,
-      note: "To ta sama fala elektromagnetyczna – dla ludzkiego oka ma za długą falę, ale czujemy ją jako ciepło.",
-    };
-  }
-  if (lambdaNm > 620) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło czerwone",
-      color: "#ef5b5b",
-      visible: true,
-      note: "Najdłuższe fale, które odbiera oko. Pojedynczy foton niesie tu najmniejszą porcję energii w świetle widzialnym.",
-    };
-  }
-  if (lambdaNm > 585) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło pomarańczowe",
-      color: "#f29448",
-      visible: true,
-      note: "Ładunek drga szybciej, więc grzbiety fali zbliżają się do siebie, a energia pojedynczego fotonu rośnie.",
-    };
-  }
-  if (lambdaNm > 555) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło żółte",
-      color: "#ecc854",
-      visible: true,
-      note: "Światło i fale radiowe to nie dwa różne zjawiska – różnią się wyłącznie częstotliwością drgań.",
-    };
-  }
-  if (lambdaNm > 495) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło zielone",
-      color: "#57d996",
-      visible: true,
-      note: "W tym zakresie oko człowieka jest najczulsze. Krótsza długość fali λ oznacza wyższą energię każdego fotonu.",
-    };
-  }
-  if (lambdaNm > 450) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło niebieskie",
-      color: "#58a6ff",
-      visible: true,
-      note: "Krótsze fale i gęstsze grzbiety – każdy foton niebieskiego światła niesie wyraźnie więcej energii niż czerwony.",
-    };
-  }
-  if (lambdaNm >= 380) {
-    return {
-      lambdaNm,
-      energyEv,
-      band: "światło fioletowe",
-      color: "#a78bfa",
-      visible: true,
-      note: "Górna granica widzenia człowieka. Jeszcze krótsza fala i światło znika z oczu, przechodząc w ultrafiolet.",
-    };
-  }
-  return {
-    lambdaNm,
-    energyEv,
-    band: "ultrafiolet (niewidzialny)",
-    color: "#9db0ff",
-    visible: false,
-    note: "Fala jest tak krótka, że pojedynczy foton ma dość energii, by wybijać elektrony i opalać skórę.",
-  };
-}
-
-function WaveWorkbench({ active }: { active: boolean }) {
-  const [freq, setFreq] = useState(58); // start w czystej zieleni
-  const [paused, setPaused] = useState(false);
-  const [phase, setPhase] = useState(0);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const visibleRef = useRef(true);
-
-  const info = useMemo(() => spectrumAt(freq), [freq]);
-  // Liczba pełnych cykli na szerokości wykresu: od 1.6 (IR) do 6.2 (UV)
-  const cycles = 1.6 + (freq / 100) * 4.6;
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        visibleRef.current = Boolean(entries[0]?.isIntersecting);
-      },
-      { threshold: 0.05 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!active || paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (visibleRef.current) {
-        const speed = 2.4 + (freq / 100) * 3.2;
-        setPhase((p) => (p + dt * speed) % (Math.PI * 200));
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [active, paused, freq]);
-
-  // Geometria SVG: x od 54 (ładunek źródłowy) do 436
-  const x0 = 56;
-  const x1 = 434;
-  const span = x1 - x0;
-  const midY = 104;
-  const ampE = 56;
-  const ampB = 22;
-  const samples = 84;
-  const k = (cycles * Math.PI * 2) / span;
-
-  const { pathE, pathB, vectors, chargeY, lamX1, lamX2, packets } = useMemo(() => {
-    const ptsE: string[] = [];
-    const ptsB: string[] = [];
-    for (let i = 0; i <= samples; i++) {
-      const u = i / samples;
-      const x = x0 + u * span;
-      const s = Math.sin(k * (x - x0) - phase);
-      const yE = midY - s * ampE;
-      // Rzut 2.5D prostopadłego pola magnetycznego B (skośny kierunek w głąb)
-      const xB = x + s * ampB * 0.72;
-      const yB = midY + s * ampB * 0.62;
-      ptsE.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${yE.toFixed(1)}`);
-      ptsB.push(`${i === 0 ? "M" : "L"}${xB.toFixed(1)},${yB.toFixed(1)}`);
-    }
-
-    const vecs: { x: number; y: number }[] = [];
-    const vecCount = 24;
-    for (let i = 1; i < vecCount; i++) {
-      const x = x0 + (i / vecCount) * span;
-      const s = Math.sin(k * (x - x0) - phase);
-      vecs.push({ x, y: midY - s * ampE });
-    }
-
-    const lambdaPx = span / cycles;
-    // Pierwszy pełny grzbiet po lewej do klamry λ
-    const firstCrestOffset = (((Math.PI / 2 + phase) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    let lx1 = x0 + firstCrestOffset / k;
-    if (lx1 < x0 + 28) lx1 += lambdaPx;
-    const lx2 = lx1 + lambdaPx;
-
-    // Porcje fotonów na grzbietach fali
-    const pkts: { x: number; y: number }[] = [];
-    for (let cx = x0 + firstCrestOffset / k; cx <= x1 - 6; cx += lambdaPx) {
-      if (cx >= x0 + 14) pkts.push({ x: cx, y: midY - ampE });
-    }
-
-    const cy = midY - Math.sin(-phase) * ampE * 0.72;
-    return {
-      pathE: ptsE.join(" "),
-      pathB: ptsB.join(" "),
-      vectors: vecs,
-      chargeY: cy,
-      lamX1: lx1,
-      lamX2: lx2 <= x1 - 8 ? lx2 : null,
-      packets: pkts,
-    };
-  }, [k, phase, span, cycles]);
-
+function Requirement({ source, text, href }: { source: string; text: string; href: string }) {
   return (
-    <div ref={wrapRef} className="demo-body">
-      <div className="demo-stage">
-        <svg viewBox="0 0 460 206" className="wave-svg" role="img" aria-label={`Fala elektromagnetyczna: ${info.band}, długość fali ${info.lambdaNm} nanometrów`}>
-          {/* Siatka pomiarowa w tle */}
-          <g className="wave-grid" aria-hidden="true">
-            {[48, 104, 160].map((y) => (
-              <line key={y} x1={x0} y1={y} x2={x1} y2={y} strokeDasharray={y === midY ? undefined : "2 5"} />
-            ))}
-            {[150, 245, 340].map((x) => (
-              <line key={x} x1={x} y1={28} x2={x} y2={182} strokeDasharray="2 5" />
-            ))}
-          </g>
-
-          {/* Prowadnica ładunku źródłowego */}
-          <line x1={32} y1={50} x2={32} y2={158} className="wave-rail" />
-          <line x1={32} y1={chargeY} x2={x0} y2={chargeY} className="wave-tether" />
-
-          {/* Pole magnetyczne B (prostopadłe, subtelny rzut) */}
-          <path d={pathB} className="wave-b" />
-
-          {/* Wektory pola elektrycznego E */}
-          <g className="wave-vectors" style={{ color: info.color }}>
-            {vectors.map((v, i) => (
-              <line key={i} x1={v.x} y1={midY} x2={v.x} y2={v.y} />
-            ))}
-          </g>
-
-          {/* Fala elektryczna E */}
-          <path d={pathE} className="wave-e" style={{ stroke: info.color }} />
-
-          {/* Porcje energii (fotony na grzbietach) */}
-          {packets.map((p, i) => (
-            <g key={i} transform={`translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`}>
-              <circle r={4.5} fill={info.color} />
-              <circle r={9} fill="none" stroke={info.color} strokeOpacity={0.35} strokeWidth={1} />
-            </g>
-          ))}
-
-          {/* Klamra długości fali λ */}
-          {lamX2 !== null && (
-            <g className="wave-lambda">
-              <line x1={lamX1} y1={24} x2={lamX2} y2={24} />
-              <line x1={lamX1} y1={19} x2={lamX1} y2={29} />
-              <line x1={lamX2} y1={19} x2={lamX2} y2={29} />
-              <text x={(lamX1 + lamX2) / 2} y={16} textAnchor="middle">
-                λ = {info.lambdaNm} nm
-              </text>
-            </g>
-          )}
-
-          {/* Drgający ładunek źródłowy */}
-          <g transform={`translate(32, ${chargeY.toFixed(1)})`}>
-            <circle r={12} className="wave-charge-bg" />
-            <circle r={12} className="wave-charge-ring" style={{ stroke: info.color }} />
-            <text y={4.5} textAnchor="middle" className="wave-charge-sign">
-              +
-            </text>
-          </g>
-
-          {/* Legenda w narożnikach */}
-          <text x={32} y={182} textAnchor="middle" className="wave-axis-label">
-            ładunek
-          </text>
-          <text x={x1} y={182} textAnchor="end" className="wave-axis-label">
-            pole E (ciągła) · pole B (przerywana) →
-          </text>
-        </svg>
+    <aside className="req">
+      <div className="req-head">
+        <span className="req-label">Tego wymaga szkoła</span>
+        <span className="req-src mono">{source}</span>
       </div>
-
-      <div className="demo-controls">
-        <div className="demo-slider-head">
-          <label htmlFor="home-wave-freq">Częstotliwość drgań</label>
-          <div className="demo-slider-right">
-            <span className="demo-readout mono" style={{ color: info.color }}>
-              {info.band}
-            </span>
-            <button
-              type="button"
-              className="demo-pause"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-              aria-label={paused ? "Wznów ruch fali" : "Zatrzymaj ruch fali"}
-            >
-              {paused ? "Wznów" : "Pauza"}
-            </button>
-          </div>
-        </div>
-        <div className="spectrum-track">
-          <input
-            id="home-wave-freq"
-            type="range"
-            min={0}
-            max={100}
-            step={1}
-            value={freq}
-            onChange={(e) => setFreq(Number(e.target.value))}
-            aria-label="Częstotliwość fali elektromagnetycznej"
-          />
-          <div className="spectrum-labels mono" aria-hidden="true">
-            <span>IR</span>
-            <span>światło widzialne</span>
-            <span>UV</span>
-          </div>
-        </div>
-        <div className="demo-metrics mono">
-          <span>
-            długość fali <strong>{info.lambdaNm} nm</strong>
-          </span>
-          <span>
-            energia 1 fotonu <strong>{info.energyEv.toFixed(2).replace(".", ",")} eV</strong>
-          </span>
-        </div>
-        <p className="demo-caption">{info.note}</p>
-      </div>
-
-      <div className="demo-foot">
-        <span className="demo-source mono">Fizyka · klasa VII SP</span>
-        <Link to="/lekcja/pp2026-sp-7-fizyka/foton" className="demo-link">
-          Otwórz lekcję o fotonie →
+      <blockquote className="req-text">„{text}”</blockquote>
+      <div className="req-foot">
+        <span>Dokładnie tego uczy ta lekcja.</span>
+        <Link to={href} className="req-link">
+          Otwórz całą lekcję →
         </Link>
       </div>
+    </aside>
+  );
+}
+
+function Claim({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <header className="sample-claim">
+      <h3>{title}</h3>
+      <p>{children}</p>
+    </header>
+  );
+}
+
+/* ───── 1. Rodzina fal elektromagnetycznych (fizyka, klasa VII) ───── */
+
+/** Siedem rodzajów fal – nazwy, długości i zastosowania jak w lekcji „Światło, którego nie widać”. */
+const BANDS = [
+  { id: "widmo-1", name: "Fale radiowe", short: "radiowe", len: "dłuższe niż 1 m", where: "radio, telewizja, łączność", cycles: 1 },
+  { id: "widmo-2", name: "Mikrofale", short: "mikrofale", len: "od 1 mm do 1 m", where: "Wi-Fi, telefon, kuchenka mikrofalowa", cycles: 1.5 },
+  { id: "widmo-3", name: "Podczerwień", short: "podczerwień", len: "od 750 nm do 1 mm", where: "pilot, kamera termowizyjna, ciepło kaloryfera", cycles: 2.2 },
+  { id: "widmo-4", name: "Światło widzialne", short: "światło", len: "od 380 do 750 nm", where: "jedyny zakres, który widzi ludzkie oko", cycles: 3.1 },
+  { id: "widmo-5", name: "Nadfiolet (UV)", short: "nadfiolet", len: "od 10 do 380 nm", where: "witamina D w skórze, odkażanie", cycles: 4.4 },
+  { id: "widmo-6", name: "Promieniowanie rentgenowskie", short: "rentgen", len: "od 0,01 do 10 nm (tyle, ile ma atom)", where: "zdjęcia kości i zębów", cycles: 6.2 },
+  { id: "widmo-7", name: "Promieniowanie gamma", short: "gamma", len: "poniżej 0,01 nm (mniej niż atom)", where: "leczenie nowotworów, sterylizacja", cycles: 9 },
+] as const;
+const FIGURES = BANDS.map((b) => b.id);
+/** Fala jest długa i płaska – kadr dopasowany do niej, żeby wypełniała pole. */
+const WAVE_FRAME = { halfW: 1.86, halfH: 1.0 };
+
+/** Mała sinusoida na przycisku: ta sama fala, tylko coraz gęstsza. */
+function miniWave(cycles: number): string {
+  const w = 46;
+  const steps = Math.max(24, Math.round(cycles * 14));
+  let d = "";
+  for (let i = 0; i <= steps; i++) {
+    const x = 1 + (i / steps) * w;
+    const y = 9 - Math.sin((i / steps) * cycles * Math.PI * 2) * 6.2;
+    d += `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d;
+}
+
+function WaveSample() {
+  const [index, setIndex] = useState(3);
+  const [still, setStill] = useState(false);
+  const band = BANDS[index]!;
+  const paths = useMemo(() => BANDS.map((b) => miniWave(b.cycles)), []);
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const next = Math.min(BANDS.length - 1, Math.max(0, index + step));
+    setIndex(next);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
+  };
+
+  return (
+    <div className="sample-body">
+      <Claim title="Światło i fale radiowe to ten sam rodzaj fali. Różni je tylko to, jak często drga.">
+        To „jak często” nazywa się częstotliwością: im jest większa, tym bliżej siebie są grzbiety fali. Klikaj nazwy pod
+        rysunkiem – zobaczysz, jak ta sama fala się ściska albo rozciąga.
+      </Claim>
+
+      <div className="wave-stage">
+        <div className="wave-top">
+          <div className="wave-now" aria-live="polite">
+            <strong>{band.name}</strong>
+            <span className="mono">długość fali: {band.len}</span>
+            <span>{band.where}</span>
+          </div>
+          <button type="button" className="wave-pause" onClick={() => setStill((v) => !v)} aria-pressed={still} aria-label={still ? "Wznów ruch fali" : "Zatrzymaj ruch fali"} title={still ? "Wznów ruch" : "Zatrzymaj ruch"}>
+            {still ? (
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                <path d="M2.5 1.2v9.6L10.5 6z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true">
+                <rect x="1.5" y="1" width="3" height="10" rx="1" fill="currentColor" />
+                <rect x="7.5" y="1" width="3" height="10" rx="1" fill="currentColor" />
+              </svg>
+            )}
+          </button>
+        </div>
+        <div className="wave-canvas">
+          <ParticleFigure
+            figures={FIGURES}
+            current={band.id}
+            still={still}
+            morphSeconds={0.9}
+            frame={WAVE_FRAME}
+            hint={false}
+            label={`Fala elektromagnetyczna z cząstek światła: ${band.name.toLowerCase()}`}
+          />
+        </div>
+      </div>
+
+      <div className="band-strip" role="radiogroup" aria-label="Rodzaj fali elektromagnetycznej" onKeyDown={onKey}>
+        {BANDS.map((b, i) => (
+          <button key={b.id} type="button" role="radio" aria-checked={i === index} tabIndex={i === index ? 0 : -1} className={`band${i === index ? " is-on" : ""}`} onClick={() => setIndex(i)} aria-label={b.name}>
+            <svg viewBox="0 0 48 18" aria-hidden="true">
+              <path d={paths[i]} />
+            </svg>
+            <span>{b.short}</span>
+          </button>
+        ))}
+      </div>
+      <div className="band-ends mono" aria-hidden="true">
+        <span>← dłuższa fala, rzadsze drgania</span>
+        <span>krótsza fala, częstsze drgania →</span>
+      </div>
+      <p className="sample-note">
+        Rysunek pokazuje kolejność, nie skalę: fala radiowa bywa biliony razy dłuższa od fali gamma.
+      </p>
+
+      <Requirement
+        source="podstawa programowa · fizyka, klasy VII–VIII"
+        text="Uczeń wyjaśnia, że światło widzialne jest jednym z rodzajów fal elektromagnetycznych, podaje przykłady zastosowania fal elektromagnetycznych i zjawisk, w których one występują."
+        href="/lekcja/pp2026-sp-7-fizyka/swiatlo-ktorego-nie-widac"
+      />
     </div>
   );
 }
 
-/* ───── 2. Kroimy ułamek (matematyka kl. IV) ───── */
+/* ───── 2. Ułamek jako część całości (matematyka, klasa IV) ───── */
 
 const DENOM_PL: Record<number, [string, string, string]> = {
   2: ["druga", "drugie", "drugich"],
@@ -363,7 +188,7 @@ function wedgePath(cx: number, cy: number, r: number, a0: number, a1: number) {
   return `M ${cx.toFixed(2)} ${cy.toFixed(2)} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`;
 }
 
-function FractionWorkbench() {
+function FractionSample() {
   const [denom, setDenom] = useState(4);
   const [num, setNum] = useState(3);
 
@@ -373,9 +198,6 @@ function FractionWorkbench() {
   };
 
   const ratio = num / denom;
-  const pct = Math.round(ratio * 100);
-  const dec = Number.isInteger(ratio) ? String(ratio) : ratio.toFixed(2).replace(/0$/, "").replace(".", ",");
-  const angleDeg = Math.round(360 / denom);
 
   // Kliny koła – kliknięcie wycinka zmienia licznik bezpośrednio
   const wedges = Array.from({ length: denom }, (_, i) => {
@@ -384,25 +206,23 @@ function FractionWorkbench() {
     const a1 = a0 + step;
     const mid = (a0 + a1) / 2;
     const active = i < num;
-    // Aktywne części delikatnie wysunięte na zewnątrz, jeśli to nie całość
+    // wzięte części delikatnie wysunięte na zewnątrz, jeśli to nie całość
     const shift = active && num < denom ? 5.5 : 0;
-    const dx = Math.cos(mid) * shift;
-    const dy = Math.sin(mid) * shift;
-    return { i, active, d: wedgePath(106, 98, 72, a0, a1), dx, dy };
+    return { i, active, d: wedgePath(106, 98, 72, a0, a1), dx: Math.cos(mid) * shift, dy: Math.sin(mid) * shift };
   });
 
   return (
-    <div className="demo-body">
-      <div className="demo-stage frac-stage">
-        <svg viewBox="0 0 212 196" className="frac-svg" role="img" aria-label={`Koło podzielone na ${denom} równych części, zaznaczono ${num}`}>
+    <div className="sample-body">
+      <Claim title="Ułamek pokazuje, jaką część całości bierzesz.">
+        Liczba pod kreską mówi, na ile równych części podzielono całość, a liczba nad kreską – ile z nich bierzesz. Klikaj
+        kawałki koła i patrz na zapis obok.
+      </Claim>
+
+      <div className="frac-stage">
+        <svg viewBox="0 0 212 196" className="frac-svg" role="img" aria-label={`Koło podzielone na ${denom} równych części, wzięto ${num}`}>
           <circle cx={106} cy={98} r={73} className="frac-outer" />
           {wedges.map((w) => (
-            <g
-              key={w.i}
-              transform={`translate(${w.dx.toFixed(2)}, ${w.dy.toFixed(2)})`}
-              className={`frac-wedge${w.active ? " is-on" : ""}`}
-              onClick={() => setNum(w.i + 1)}
-            >
+            <g key={w.i} transform={`translate(${w.dx.toFixed(2)}, ${w.dy.toFixed(2)})`} className={`frac-wedge${w.active ? " is-on" : ""}`} onClick={() => setNum(w.i + 1)}>
               <path d={w.d} />
             </g>
           ))}
@@ -415,11 +235,8 @@ function FractionWorkbench() {
             <span className="frac-d">{denom}</span>
           </div>
           <p className="frac-words">{fractionWords(num, denom)}</p>
-          <p className="frac-eq mono">
-            = {dec} · {pct}% · 1 część = {angleDeg}°
-          </p>
 
-          {/* Zsynchronizowana oś liczbowa 0 → 1 */}
+          {/* ta sama liczba na osi od 0 do 1 */}
           <div className="frac-line" aria-hidden="true">
             <div className="frac-line-track">
               <div className="frac-line-fill" style={{ width: `${ratio * 100}%` }} />
@@ -436,105 +253,35 @@ function FractionWorkbench() {
         </div>
       </div>
 
-      <div className="demo-controls">
-        <div className="frac-sliders">
-          <div>
-            <div className="demo-slider-head">
-              <label htmlFor="home-frac-num">Licznik (ile części bierzemy)</label>
-              <strong className="mono">{num}</strong>
-            </div>
-            <input
-              id="home-frac-num"
-              type="range"
-              min={1}
-              max={denom}
-              value={num}
-              onChange={(e) => setNum(Number(e.target.value))}
-            />
-          </div>
-          <div>
-            <div className="demo-slider-head">
-              <label htmlFor="home-frac-den">Mianownik (na ile części dzielimy)</label>
-              <strong className="mono">{denom}</strong>
-            </div>
-            <input
-              id="home-frac-den"
-              type="range"
-              min={2}
-              max={12}
-              value={denom}
-              onChange={(e) => setDenomSafe(Number(e.target.value))}
-            />
-          </div>
-        </div>
-        <p className="demo-caption">
-          Możesz przesuwać suwaki albo klikać wycinki koła. Zauważ, jak ta sama liczba przesuwa się na osi między 0 a 1.
-        </p>
+      <div className="frac-sliders">
+        <label>
+          <span className="frac-slider-head">
+            Licznik – ile kawałków bierzesz <strong className="mono">{num}</strong>
+          </span>
+          <input type="range" min={1} max={denom} value={num} onChange={(e) => setNum(Number(e.target.value))} />
+        </label>
+        <label>
+          <span className="frac-slider-head">
+            Mianownik – na ile równych części dzielisz <strong className="mono">{denom}</strong>
+          </span>
+          <input type="range" min={2} max={12} value={denom} onChange={(e) => setDenomSafe(Number(e.target.value))} />
+        </label>
       </div>
 
-      <div className="demo-foot">
-        <span className="demo-source mono">Matematyka · klasa IV SP</span>
-        <Link to="/lekcja/pp2026-sp-4-matematyka/ulamek-jako-czesc-calosci" className="demo-link">
-          Otwórz lekcję o ułamkach →
-        </Link>
-      </div>
+      <Requirement
+        source="podstawa programowa · matematyka, klasy IV–VI"
+        text="Uczeń przedstawia część danej całości za pomocą ułamka oraz interpretuje ułamek właściwy jako część danej całości."
+        href="/lekcja/pp2026-sp-4-matematyka/ulamek-jako-czesc-calosci"
+      />
     </div>
   );
 }
 
-/* ───── 3. Prawdziwy słownik pojęć od podstaw (działający na żywo) ───── */
-
-function AnnotatedExcerpt() {
-  const annotate = useGlossaryAnnotator(true);
-  return (
-    <div className="gloss-excerpt">
-      <p>
-        {annotate(
-          "Kiedy przesuniesz ładunek, wokół niego zmienia się pole elektryczne, a porcja tej zmiany biegnie dalej jako foton.",
-        )}
-      </p>
-      <p>
-        {annotate(
-          "W matematyce funkcja opisuje jednoznaczną zależność, a zwykły ułamek i potęga wracają w każdym kolejnym dziale. W biologii podobną rolę punktu wyjścia pełni komórka.",
-        )}
-      </p>
-    </div>
-  );
-}
-
-function GlossaryWorkbench() {
-  return (
-    <GlossaryProvider accentColor="#c8f257">
-      <div className="demo-body">
-        <div className="demo-stage gloss-stage">
-          <p className="gloss-hint mono">Najedź kursorem albo stuknij kropkowane słowo:</p>
-          <AnnotatedExcerpt />
-        </div>
-
-        <div className="demo-controls">
-          <p className="demo-caption">
-            To prawdziwy słownik działający w każdej z 609 lekcji. Zamiast udawać, że pamiętasz trudne hasło z poprzedniej
-            klasy, sprawdzasz od ręki „Co to właściwie znaczy?” – i jednym kliknięciem wracasz do lekcji od zera.
-          </p>
-        </div>
-
-        <div className="demo-foot">
-          <span className="demo-source mono">Słownik · 100 pojęć od podstaw</span>
-          <Link to="/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc" className="demo-link">
-            Zobacz „Absolutne podstawy” →
-          </Link>
-        </div>
-      </div>
-    </GlossaryProvider>
-  );
-}
-
-/* ───── Główny komponent ───── */
+/* ───── karta z zakładkami ───── */
 
 const TABS: { id: Mode; label: string; tag: string }[] = [
-  { id: "fala", label: "Fala i foton", tag: "Fi" },
-  { id: "ulamek", label: "Kroimy ułamek", tag: "Ma" },
-  { id: "slownik", label: "Słownik pojęć", tag: "Aa" },
+  { id: "fala", label: "Fizyka · klasa VII", tag: "Fi" },
+  { id: "ulamek", label: "Matematyka · klasa IV", tag: "Ma" },
 ];
 
 export function HomeDemo() {
@@ -543,16 +290,10 @@ export function HomeDemo() {
   return (
     <div className="home-demo" style={{ "--demo-accent": "var(--lime)" } as CSSProperties}>
       <div className="demo-head">
-        <div className="demo-tabs" role="tablist" aria-label="Próbki interaktywnych lekcji">
+        <span className="demo-kicker mono">Próbka lekcji</span>
+        <div className="demo-tabs" role="tablist" aria-label="Próbki lekcji">
           {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === t.id}
-              className={`demo-tab${mode === t.id ? " is-active" : ""}`}
-              onClick={() => setMode(t.id)}
-            >
+            <button key={t.id} type="button" role="tab" aria-selected={mode === t.id} className={`demo-tab${mode === t.id ? " is-active" : ""}`} onClick={() => setMode(t.id)}>
               <span className="demo-tab-tag mono" aria-hidden="true">
                 {t.tag}
               </span>
@@ -562,9 +303,7 @@ export function HomeDemo() {
         </div>
       </div>
 
-      {mode === "fala" && <WaveWorkbench active={mode === "fala"} />}
-      {mode === "ulamek" && <FractionWorkbench />}
-      {mode === "slownik" && <GlossaryWorkbench />}
+      {mode === "fala" ? <WaveSample /> : <FractionSample />}
     </div>
   );
 }

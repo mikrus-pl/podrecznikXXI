@@ -21,12 +21,21 @@ export function ParticleFigure({
   shapes,
   still = false,
   label,
+  morphSeconds,
+  frame,
+  hint = true,
 }: {
   figures: string[];
   current: string;
   shapes?: Record<string, HeroShape>;
   still?: boolean;
   label: string;
+  /** czas przemiany między kształtami (s) – krótszy tam, gdzie kształt zmienia się pod palcem */
+  morphSeconds?: number;
+  /** kadr dla płaskich, szerokich kształtów: połowa szerokości i wysokości, które mają się zmieścić */
+  frame?: { halfW: number; halfH: number };
+  /** podpowiedź „przeciągnij, żeby obrócić” */
+  hint?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -39,6 +48,8 @@ export function ParticleFigure({
   // kształty sceny są stałe (obiekt modułu) – trzymamy je w referencji, żeby nie budować silnika od nowa
   const shapesRef = useRef(shapes);
   shapesRef.current = shapes;
+  const frameRef = useRef(frame);
+  frameRef.current = frame;
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -54,6 +65,8 @@ export function ParticleFigure({
         engine = new HeroEngine(canvas, {
           figures: key.split("|"),
           shapes: shapesRef.current,
+          morphSeconds,
+          frame: frameRef.current,
           reducedMotion: still || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           mode: "figure",
           onForm: () => {},
@@ -83,7 +96,7 @@ export function ParticleFigure({
       engine?.destroy();
       engineRef.current = null;
     };
-  }, [key, still]);
+  }, [key, still, morphSeconds]);
 
   useEffect(() => {
     engineRef.current?.goTo(index);
@@ -95,9 +108,11 @@ export function ParticleFigure({
       {failed ? (
         <p className="pfig-fail">Ta przeglądarka nie wyświetla grafiki 3D. Opis rysunku znajdziesz w krokach obok.</p>
       ) : (
-        <span className="pfig-hint mono" aria-hidden="true">
-          przeciągnij, żeby obrócić
-        </span>
+        hint && (
+          <span className="pfig-hint mono" aria-hidden="true">
+            przeciągnij, żeby obrócić
+          </span>
+        )
       )}
     </div>
   );

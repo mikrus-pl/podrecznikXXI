@@ -31,6 +31,13 @@ export interface HeroEngineOptions {
    * dzięki czemu nie trafiają do paczki ładowanej na stronie głównej.
    */
   shapes?: Record<string, HeroShape>;
+  /** czas przemiany rysunku w rysunek (s); domyślnie spokojne 2,6 s, w krótkich pokazach bywa krótszy */
+  morphSeconds?: number;
+  /**
+   * Tryb `figure`: połowa szerokości i wysokości, które muszą zmieścić się w polu (domyślnie 1,66 × 1,66 – kształt
+   * mniej więcej kulisty). Płaskim, szerokim kształtom (fala) warto podać węższy kadr, żeby wypełniły pole.
+   */
+  frame?: { halfW: number; halfH: number };
   reducedMotion: boolean;
   /** `settled` = rysunek już ułożony; false = właśnie zaczął się układać. */
   onForm(index: number, settled: boolean): void;
@@ -506,7 +513,7 @@ export class HeroEngine {
 
     if (this.morphing) {
       // pierwsza przemiana (z rozsypanych gwiazd) jest częścią wejścia i trwa dłużej
-      const dur = this.from < 0 ? INTRO * 0.82 : MORPH;
+      const dur = this.from < 0 ? INTRO * 0.82 : (this.opts.morphSeconds ?? MORPH);
       this.morph += dt / dur;
       if (this.morph >= 1) {
         this.from = this.to;
@@ -562,8 +569,8 @@ export class HeroEngine {
 
     // kamera: tak daleko, żeby scena zmieściła się w swoim polu; obraz przesunięty „obiektywem” na środek pola
     const world = this.world;
-    const ext = world ? VIEW_TOP + this.floor : 2 * FIGURE_HALF;
-    const halfW = world ? VIEW_HALF_W : FIGURE_HALF;
+    const ext = world ? VIEW_TOP + this.floor : 2 * (this.opts.frame?.halfH ?? FIGURE_HALF);
+    const halfW = world ? VIEW_HALF_W : (this.opts.frame?.halfW ?? FIGURE_HALF);
     const dist = Math.max((ext * H) / st.h, (2 * halfW * H) / st.w) / (2 * TAN);
     const target: V3 = world ? [0, (VIEW_TOP - this.floor) / 2, 0] : [0, 0, 0];
     const yaw = -this.camX * 0.075;

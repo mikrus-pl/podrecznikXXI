@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
-import type { Subject } from "@podrecznik/shared";
+import { plural, type Subject } from "@podrecznik/shared";
 import { subjectTint } from "../lib/color";
 import { HERO_FIGURES } from "./catalog";
 import type { HeroEngine } from "./engine";
@@ -22,7 +22,7 @@ type Mode = "live" | "still" | "off";
  * podskakuje, robot zaś robi piruet.
  * Bez WebGL zostaje rysunek zastępczy, a przy „ogranicz ruch” – jedna nieruchoma klatka.
  */
-export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number; scenes: number; terms: number; subjects: Map<string, Subject> }) {
+export function HomeHero({ lessons, scenes, subjects }: { lessons: number; scenes: number; subjects: Map<string, Subject> }) {
   const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -100,27 +100,28 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
             <span className="hero-brand-word">Podręcznik</span>
             <span className="hero-brand-xxi">XXI</span>
           </h1>
-          <p className="hero-promise">w którym wreszcie widać, jak to działa.</p>
+          <p className="hero-promise">Czas, by sztuczna inteligencja dała coś od siebie.</p>
         </div>
 
         <p className="hero-lead">
-          Darmowy, otwarty podręcznik matematyki, fizyki, chemii i biologii dla szkoły podstawowej i liceum – bez
-          logowania, bez reklam i w zgodzie z polską podstawą programową. Z ruchomymi modelami i słownikiem pojęć od
-          podstaw, dla każdego we własnym tempie.
+          Oto podręcznik dla polskich uczniów na miarę XXI wieku: przyjazny, interaktywny i ułożony dokładnie pod to,
+          czego wymaga szkoła. Darmowy i otwarty dla każdego. Bo w erze takich możliwości problemy z edukacją powinny
+          odejść do lamusa jako pierwsze.
         </p>
 
         <div className="hero-actions">
           <a href="#podreczniki" className="btn btn-primary hero-btn-rect">
-            Wybierz klasę <span className="arrow">↓</span>
+            Otwórz podręcznik <span className="arrow">↓</span>
           </a>
           <a href="#manifest" className="hero-text-link">
-            Przeczytaj manifest
+            Dlaczego to powstało
           </a>
         </div>
 
         <p className="hero-colophon">
-          Dziś gotowych jest <strong>{lessons}</strong> lekcji, <strong>{scenes}</strong> interaktywnych scen i{" "}
-          <strong>{terms}</strong> haseł w słowniku od podstaw. Tworzy je człowiek razem ze sztuczną inteligencją.
+          Dziś: matematyka, fizyka, chemia i biologia – <strong>{lessons}</strong> {plural(lessons, "lekcja", "lekcje", "lekcji")} i{" "}
+          <strong>{scenes}</strong> {plural(scenes, "interaktywna scena", "interaktywne sceny", "interaktywnych scen")}. Tworzy je człowiek razem ze
+          sztuczną inteligencją.
         </p>
 
         {/* pole sceny: silnik ustawia kadr tak, żeby rysunek, postaci i książka zmieściły się właśnie tutaj */}

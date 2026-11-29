@@ -60,7 +60,7 @@ ImplementationMatrix                ← content/catalog/implementation-matrix.js
 
 | trasa | widok |
 |---|---|
-| `/` | strona główna: orbita przedmiotów, układ okresowy przedmiotów, oś czasu podstaw |
+| `/` | strona główna: scena otwarcia (`hero/`), próbka lekcji z tezą i wymaganiem podstawy (`components/HomeDemo.tsx`), „Otwórz podręcznik” – przełącznik szkoła podstawowa / liceum i mapa pokrycia (`components/CoverageMap.tsx`), manifest, tabela przedmiotów |
 | `/nauka?v&s&g&subject&level&variant` | moduł nauczania (sekwencja startowa) — stan w adresie URL |
 | `/podrecznik/:v/:s/:g/:subject?level&variant` | interaktywny spis treści: lista + mapa wiedzy, postęp, pokrycie podstawy |
 | `/lekcja/:textbookId/:lessonId` | lekcja z widżetami, boczny spis, wymagania, oznaczanie ukończenia |

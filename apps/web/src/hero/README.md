@@ -75,6 +75,11 @@ Ten sam silnik rysuje ilustracje w lekcjach – sam kształt, bez planety i post
 - W lekcji kształt nie może wprowadzać w błąd przez ruch: np. fala ma tam stałe ustawienie
   (pole elektryczne w pionie), a w scenie otwarcia obraca się dla efektu.
 
+- **Poza lekcjami.** Ten sam komponent rysuje falę w próbce lekcji na stronie głównej (`components/HomeDemo.tsx`,
+  kształty `widmo-1…7` – ta sama fala o siedmiu długościach). Dwa ustawienia przydają się w takich pokazach:
+  `morphSeconds` (krótsza przemiana, gdy kształt zmienia się pod palcem) i `frame` (kadr dla płaskich, szerokich
+  kształtów, żeby wypełniały pole).
+
 Gotowe: `chemia/atom-z-czastek`, `biologia/dna-z-czastek`, `biologia/neuron-z-czastek`, `fizyka/fala-z-czastek`,
 `fizyka/magnes-z-czastek`, `fizyka/galaktyki-z-czastek`, `biologia/krwinki-z-czastek`, `biologia/chromosomy-z-czastek`.
 

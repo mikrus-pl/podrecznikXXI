@@ -1,84 +1,47 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router";
-import { gradeLabel, plural, toRoman, type CuratedTextbookSummary, type SchoolId, type Subject } from "@podrecznik/shared";
+import type { Subject } from "@podrecznik/shared";
+import { CoverageMap } from "../components/CoverageMap";
 import { ElementTile } from "../components/ElementTile";
 import { HomeDemo } from "../components/HomeDemo";
 import { MANIFEST } from "../content/manifest";
 import { HomeHero } from "../hero/HomeHero";
-import { useCatalog, useGlossary } from "../lib/api";
-import { subjectTint } from "../lib/color";
+import { useCatalog } from "../lib/api";
 import { useDocumentTitle } from "../lib/hooks";
-import { useLastLesson, useProgress } from "../lib/progress";
+import { useLastLesson } from "../lib/progress";
 import "./Home.css";
 
-type GradeFilter = "all" | "sp-4" | "sp-5" | "sp-6" | "sp-7" | "sp-8" | "lo-1";
-
-const GRADE_FILTERS: { id: GradeFilter; label: string; short: string; school?: SchoolId; grade?: number }[] = [
-  { id: "all", label: "Wszystkie klasy", short: "Wszystkie" },
-  { id: "sp-4", label: "Klasa IV SP", short: "SP IV", school: "sp", grade: 4 },
-  { id: "sp-5", label: "Klasa V SP", short: "SP V", school: "sp", grade: 5 },
-  { id: "sp-6", label: "Klasa VI SP", short: "SP VI", school: "sp", grade: 6 },
-  { id: "sp-7", label: "Klasa VII SP", short: "SP VII", school: "sp", grade: 7 },
-  { id: "sp-8", label: "Klasa VIII SP", short: "SP VIII", school: "sp", grade: 8 },
-  { id: "lo-1", label: "Klasa 1 LO", short: "LO 1", school: "lo", grade: 1 },
+/** Co dostaje uczeń – cztery zdania obok próbki lekcji. */
+const POINTS: { title: string; text: string }[] = [
+  {
+    title: "Lekcje, które można poruszyć",
+    text: "Prawie każdy temat ma własny model: obracasz go, przesuwasz suwak i od razu widzisz, jak to naprawdę działa. To pełne, dopracowane lekcje.",
+  },
+  {
+    title: "Dokładnie pod wymagania szkoły",
+    text: "Każda lekcja odpowiada konkretnemu wymaganiu podstawy programowej. Najpierw to, co czeka na lekcji, sprawdzianie i egzaminie – ciekawostki potem.",
+  },
+  {
+    title: "Prosto i po ludzku",
+    text: "Najpierw najważniejsza myśl, potem definicje i wzory. Małymi krokami, zwykłymi słowami, ze słownikiem pojęć pod ręką.",
+  },
+  {
+    title: "Za darmo i dla każdego",
+    text: "Bez konta, bez reklam i bez żadnych haczyków. Działa na telefonie, tablecie i komputerze – przy biurku i w drodze.",
+  },
 ];
-
-const SUBJECT_ORDER = ["matematyka", "fizyka", "chemia", "biologia"];
-
-function textbookHref(tb: CuratedTextbookSummary): string {
-  return `/podrecznik/${tb.versionId}/${tb.school}/${tb.grade}/${tb.subjectId}${tb.level ? `?level=${tb.level}` : ""}`;
-}
-
-function sortTextbooks(list: CuratedTextbookSummary[]): CuratedTextbookSummary[] {
-  return [...list].sort(
-    (a, b) =>
-      (a.school === b.school ? 0 : a.school === "sp" ? -1 : 1) ||
-      a.grade - b.grade ||
-      (SUBJECT_ORDER.indexOf(a.subjectId) === -1 ? 99 : SUBJECT_ORDER.indexOf(a.subjectId)) -
-        (SUBJECT_ORDER.indexOf(b.subjectId) === -1 ? 99 : SUBJECT_ORDER.indexOf(b.subjectId)),
-  );
-}
 
 export function HomePage() {
   useDocumentTitle(undefined);
   const { data } = useCatalog();
-  const { data: glossary } = useGlossary();
   const lastLesson = useLastLesson();
-  const { countDone } = useProgress();
 
-  const [gradeFilter, setGradeFilter] = useState<GradeFilter>("all");
-  const [subjectFilter, setSubjectFilter] = useState<string | null>(null);
+  const [markedSubject, setMarkedSubject] = useState<string | null>(null);
   const [showAllSubjects, setShowAllSubjects] = useState(false);
 
   const subjects = data?.subjects ?? [];
   const subjectById = useMemo(() => new Map<string, Subject>(subjects.map((s) => [s.id, s])), [subjects]);
-
-  const textbooks = useMemo(() => sortTextbooks(data?.textbooks ?? []), [data?.textbooks]);
-  const readySubjectIds = useMemo(() => new Set(textbooks.map((tb) => tb.subjectId)), [textbooks]);
-
-  const filteredBooks = useMemo(() => {
-    const gf = GRADE_FILTERS.find((x) => x.id === gradeFilter);
-    return textbooks.filter((tb) => {
-      if (gf?.school && (tb.school !== gf.school || tb.grade !== gf.grade)) return false;
-      if (subjectFilter && tb.subjectId !== subjectFilter) return false;
-      return true;
-    });
-  }, [textbooks, gradeFilter, subjectFilter]);
-
-  // Grupowanie klasami dla widoku „Wszystkie klasy” – jedna zwarta półka zamiast ściany 15 kart
-  const groupedByGrade = useMemo(() => {
-    const groups: { key: string; school: SchoolId; grade: number; items: CuratedTextbookSummary[] }[] = [];
-    for (const tb of filteredBooks) {
-      const key = `${tb.school}-${tb.grade}`;
-      let g = groups.find((x) => x.key === key);
-      if (!g) {
-        g = { key, school: tb.school, grade: tb.grade, items: [] };
-        groups.push(g);
-      }
-      g.items.push(tb);
-    }
-    return groups;
-  }, [filteredBooks]);
+  const readySubjectIds = useMemo(() => new Set((data?.textbooks ?? []).map((tb) => tb.subjectId)), [data?.textbooks]);
 
   // pełny układ: przedmioty poza planem portalu idą na koniec, wyszarzone i nieklikalne
   const tableSubjects = useMemo(
@@ -86,21 +49,16 @@ export function HomePage() {
     [subjects, showAllSubjects],
   );
 
+  // kliknięcie gotowego przedmiotu w tabeli na dole prowadzi do mapy i zaznacza jego wiersz
   const jumpToSubjectShelf = (subjectId: string) => {
-    setGradeFilter("all");
-    setSubjectFilter((prev) => (prev === subjectId ? null : subjectId));
+    setMarkedSubject(subjectId);
     document.getElementById("podreczniki")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <div className="home">
       {/* ───── 1. Otwarcie: żywa scena (dziecko, robot, książka i rysunki z lekcji) pod tytułem ───── */}
-      <HomeHero
-        lessons={data ? data.stats.lessonsWithContent : 609}
-        scenes={data ? data.stats.lessonsWithScene : 564}
-        terms={glossary ? glossary.entries.length : 100}
-        subjects={subjectById}
-      />
+      <HomeHero lessons={data ? data.stats.lessonsWithContent : 609} scenes={data ? data.stats.lessonsWithScene : 564} subjects={subjectById} />
 
       {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
       {lastLesson && (
@@ -118,169 +76,43 @@ export function HomePage() {
         </section>
       )}
 
-      {/* ───── 3. Próbki lekcji: nie opis, tylko prawdziwe, działające fragmenty ───── */}
+      {/* ───── 3. Próbka lekcji: teza → rysunek → wymaganie podstawy; obok – co dostaje uczeń ───── */}
       <section className="try-section" aria-labelledby="zobacz">
-        <div className="page try-grid">
-          <div className="try-copy">
-            <h2 id="zobacz">Zobacz na własne oczy</h2>
+        <div className="page">
+          <header className="try-head">
+            <h2 id="zobacz">Zobacz, jak trudny temat staje się oczywisty</h2>
             <p className="muted">
-              To nie zrzuty ekranu, tylko trzy działające fragmenty lekcji. Przesuń suwak, kliknij wycinek koła, najedź
-              na podkreślone słowo – tak wygląda w środku każdy temat.
+              Najpierw jedna prosta myśl, potem rysunek, którym możesz poruszać, a pod spodem – konkretne wymaganie ze
+              szkoły, którego dotyczy ten temat. Sprawdź dwa fragmenty z gotowych lekcji.
             </p>
-            <ol className="try-steps">
-              <li>
-                <strong>Najpierw ruch.</strong> Zmieniasz jedną rzecz i od razu widzisz, co z tego wynika.
-              </li>
-              <li>
-                <strong>Potem nazwa.</strong> Pojęcie i wzór pojawiają się, gdy wiadomo już, co opisują.
-              </li>
-              <li>
-                <strong>Na końcu sprawdzenie.</strong> Krótkie zadania pokazują, czy to naprawdę zostało w głowie.
-              </li>
-            </ol>
-          </div>
-          <div className="try-demo">
-            <HomeDemo />
+          </header>
+          <div className="try-grid">
+            <div className="try-demo">
+              <HomeDemo />
+            </div>
+            <ul className="try-points">
+              {POINTS.map((p) => (
+                <li key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ───── 4. Półka gotowych podręczników – bezpośrednie wejście klasą i przedmiotem ───── */}
-      <section id="podreczniki" className="shelf-section">
+      {/* ───── 4. Otwórz podręcznik: przełącznik szkoły i mapa pokrycia ───── */}
+      <section id="podreczniki" className="shelf-section" aria-labelledby="otworz">
         <div className="page">
           <div className="shelf-head">
-            <div>
-              <h2>Otwórz podręcznik</h2>
-              <p className="muted shelf-sub">
-                Kliknij swoją klasę i przedmiot – od razu trafiasz do spisu lekcji, bez zakładania konta i bez wybierania
-                numeru rozporządzenia.
-              </p>
-            </div>
-            <Link to="/mapa" className="shelf-all-link">
-              Pełna mapa projektu →
-            </Link>
-          </div>
-
-          <div className="shelf-controls">
-            <div className="grade-tabs" role="tablist" aria-label="Wybierz klasę">
-              {GRADE_FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={gradeFilter === f.id}
-                  className={`grade-tab${gradeFilter === f.id ? " is-active" : ""}`}
-                  onClick={() => setGradeFilter(f.id)}
-                >
-                  <span className="grade-tab-long">{f.label}</span>
-                  <span className="grade-tab-short">{f.short}</span>
-                </button>
-              ))}
-            </div>
-
-            {subjectFilter && (
-              <button
-                type="button"
-                className="subject-clear"
-                onClick={() => setSubjectFilter(null)}
-              >
-                Filtr: {subjectById.get(subjectFilter)?.name ?? subjectFilter} ✕
-              </button>
-            )}
-          </div>
-
-          {gradeFilter === "all" && !subjectFilter ? (
-            <div className="shelf-directory">
-              {groupedByGrade.map((group) => (
-                <div key={group.key} className="shelf-row">
-                  <div className="shelf-row-grade">
-                    <span className="shelf-grade-num">
-                      {group.school === "sp" ? `Klasa ${toRoman(group.grade)}` : `Klasa ${group.grade}`}
-                    </span>
-                    <span className="shelf-grade-school mono">
-                      {group.school === "sp" ? "Szkoła podstawowa" : "Liceum · rok bazowy"}
-                    </span>
-                  </div>
-                  <div className={`shelf-row-books${group.items.length === 1 ? " is-single" : ""}`}>
-                    {group.items.map((tb) => {
-                      const subj = subjectById.get(tb.subjectId);
-                      const done = countDone(tb.id);
-                      const single = group.items.length === 1;
-                      return (
-                        <Link
-                          key={tb.id}
-                          to={textbookHref(tb)}
-                          className={`shelf-item${single ? " is-single" : ""}`}
-                          style={{ "--el": subjectTint(subj?.color ?? "#c8f257") } as CSSProperties}
-                        >
-                          <span className="shelf-item-sym" aria-hidden="true">
-                            {subj?.symbol ?? tb.title.slice(0, 2)}
-                          </span>
-                          <span className="shelf-item-main">
-                            <strong>{subj?.name ?? tb.title}</strong>
-                            {single && <span className="shelf-item-desc">{tb.description}</span>}
-                            <span className="shelf-item-meta mono">
-                              {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "lekcja", "lekcje", "lekcji")}
-                              {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} scen`}
-                              {done > 0 && ` · ukończono ${done}`}
-                            </span>
-                          </span>
-                          <span className="shelf-item-arrow" aria-hidden="true">
-                            →
-                          </span>
-                        </Link>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="shelf-detail-grid">
-              {filteredBooks.map((tb) => {
-                const subj = subjectById.get(tb.subjectId);
-                const done = countDone(tb.id);
-                return (
-                  <Link
-                    key={tb.id}
-                    to={textbookHref(tb)}
-                    className="shelf-detail-card"
-                    style={{ "--el": subjectTint(subj?.color ?? "#c8f257") } as CSSProperties}
-                  >
-                    <div className="shelf-detail-top">
-                      <span className="shelf-item-sym" aria-hidden="true">
-                        {subj?.symbol ?? tb.title.slice(0, 2)}
-                      </span>
-                      <span className="mono shelf-detail-grade">
-                        {tb.school === "sp" ? "SP" : "LO"} · {gradeLabel(tb.school, tb.grade)}
-                      </span>
-                    </div>
-                    <h3>{subj?.name ?? tb.title}</h3>
-                    <p className="muted shelf-detail-desc">{tb.description}</p>
-                    <div className="shelf-detail-foot">
-                      <span className="mono">
-                        {tb.lessonsWithContent} {plural(tb.lessonsWithContent, "lekcja", "lekcje", "lekcji")}
-                        {tb.lessonsWithScene > 0 && ` · ${tb.lessonsWithScene} ze sceną`}
-                        {done > 0 && ` · ✓ ${done}`}
-                      </span>
-                      <span className="shelf-detail-go">Otwórz →</span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="shelf-footnote">
-            <p className="muted">
-              Zaczynamy od przedmiotów ścisłych i przyrodniczych – tu najtrudniej o intuicyjne wyjaśnienie w ruchu.
-              Kolejne przedmioty będą dołączać sukcesywnie.
+            <h2 id="otworz">Otwórz podręcznik</h2>
+            <p className="muted shelf-sub">
+              Wybierz szkołę podstawową albo liceum. Mapa pokaże, co jest gotowe: pole z liczbą lekcji od razu otwiera
+              podręcznik, resztę wciąż dopisujemy.
             </p>
-            <div className="shelf-footnote-links">
-              <Link to="/mapa">Zobacz mapę pokrycia →</Link>
-              <Link to="/nauka">Konfigurator krok po kroku →</Link>
-            </div>
           </div>
+          <CoverageMap subjects={subjectById} highlight={markedSubject} />
         </div>
       </section>
 
