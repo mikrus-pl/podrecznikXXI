@@ -26,6 +26,60 @@ W tym laboratorium wcielisz się w konstruktora opakowań i modeli przestrzennyc
 
 ## Jak wyłapać „oszukaną” siatkę sześcianu bez wycinania?
 
+```scene
+model: matematyka/skladana-siatka
+title: Detektyw siatek sześcianu
+caption: Wybierz układ i złóż go suwakiem. Kliknij kwadrat, żeby zrobić z niego dno. Różowe ściany nachodzą na siebie, różowa ramka to dziura.
+height: 450
+params: { numer: 1 }
+controls:
+  - id: pulapka
+    label: Układ
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: krzyż (poprawna) }
+      - { value: pasek, label: pięć w rzędzie }
+      - { value: blok, label: blok 2 × 2 }
+      - { value: wieczka, label: dwa daszki z jednej strony }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Wybierz podłogę
+    text: Sześć kwadratów w kształcie krzyża. Kwadrat w zielonej ramce przyciskamy do stołu – to **dno**. Zielone linie to zgięcia.
+    state: { pulapka: brak, numer: 1, zloz: 0 }
+  - title: Klapki pudełka
+    text: Sąsiedzi dna unoszą się jak klapki pudełka, a ostatni kwadrat zamyka je od góry. Przód, tył, lewo, prawo i góra dostały po jednej ścianie – siatka jest poprawna.
+    state: { pulapka: brak, numer: 1, zloz: 100 }
+  - title: Pułapka pięciu w rzędzie
+    text: Tu wszystkie kwadraty leżą w jednym rzędzie. Pas dookoła sześcianu ma tylko $4$ ściany – co stanie się z piątym?
+    state: { pulapka: pasek, zloz: 0 }
+  - title: Piąty wpada na pierwszy
+    text: Cztery kwadraty zamykają pętlę jak opaska. Piąty kładzie się na pierwszym, szósty na drugim, a dwie przeciwległe ściany zostają otwarte.
+    state: { pulapka: pasek, zloz: 100 }
+  - title: Pułapka bloku 2 × 2
+    text: W tym układzie cztery kwadraty tworzą większy kwadrat $2 \times 2$. Przy jednym wierzchołku sześcianu mieszczą się tylko $3$ ściany – czwarta wpada na sąsiada.
+    state: { pulapka: blok, zloz: 100 }
+  - title: Dwa daszki z jednej strony
+    text: Pasek z $4$ kwadratów jest dobry, ale oba dodatkowe kwadraty są po tej samej stronie paska. Na górze ściana jest podwójna, a dół zostaje dziurawy.
+    state: { pulapka: wieczka, zloz: 100 }
+  - title: Twoja kolej
+    text: Wróć do krzyża, kliknij inny kwadrat jako dno i złóż siatkę jeszcze raz. Potem złóż każdą pułapkę i sprawdź, czy zmiana dna coś pomaga.
+    state: { pulapka: brak, numer: 1, zloz: 0 }
+parts:
+  - id: dno
+    name: Dno („podłoga”)
+    text: Kwadrat, który zostaje na stole. Kliknij inny kwadrat w modelu, a stanie się nowym dnem.
+  - id: sciany
+    name: Pozostałe ściany
+    text: Podnoszą się na zawiasach – najpierw sąsiedzi dna, potem kwadraty przyczepione do nich.
+  - id: zgiecia
+    name: Zgięcia
+    text: Krawędzie, których nie rozcinamy. W każdej siatce sześcianu jest ich dokładnie $5$.
+  - id: kolizja
+    name: Kolizja i dziura
+    text: Na różowo ściany, które trafiły w to samo miejsce. Różowa ramka to miejsce, w którym ściany zabrakło.
+```
+
 Narysowanie sześciu połączonych ze sobą kwadratów wcale nie gwarantuje, że złożą się w kostkę! Zanim weźmiesz do ręki nożyczki, sprawdź trzy zasady detektywa siatek:
 
 1. **Test liczby i kształtu ścian:** czy są dokładnie wszystkie ściany bryły i czy stykające się po złożeniu krawędzie mają równą długość?
@@ -53,6 +107,49 @@ Każda rodzina brył ma swoją czytelną „architekturę” siatki:
 | Ostrosłup prawidłowy czworokątny | $1$ kwadrat podstawy oraz $4$ identyczne trójkąty równoramienne | Najwygodniej ułożyć w „gwiazdę” wokół kwadratu; wysokość trójkąta musi być **większa niż połowa boku kwadratu**! |
 | Ostrosłup prawidłowy trójkątny | $1$ trójkąt równoboczny podstawy oraz $3$ identyczne trójkąty równoramienne | Trzy trójkąty doklejone do boków podstawy; w czworościanie foremnym wszystkie $4$ ściany są równoboczne |
 
+```scene
+model: matematyka/siatka-skladana
+title: Jak wysoki musi być trójkąt?
+caption: 'Kwadrat ma bok 6 cm. Ustaw wysokość trójkątów i złóż siatkę. Żółty odcinek to wysokość trójkąta, przerywany – połowa boku kwadratu.'
+height: 460
+params: { bryla: ostroslup, a: 6 }
+controls:
+  - { id: h, label: Wysokość trójkąta, type: slider, min: 1, max: 9, step: 0.5, value: 7, unit: cm }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+steps:
+  - title: Gwiazda na stole
+    text: 'Kwadrat $6\ \text{cm} \times 6\ \text{cm}$ i cztery trójkąty o wysokości $7\ \text{cm}$. Przerywany odcinek biegnie od środka kwadratu do jego boku – ma $3\ \text{cm}$.'
+    state: { h: 7, zloz: 0 }
+  - title: Wysoka piramida
+    text: 'Trójkąty unoszą się na zawiasach i ich czubki spotykają się wysoko nad środkiem kwadratu, bo $7\ \text{cm} > 3\ \text{cm}$.'
+    state: { h: 7, zloz: 100 }
+  - title: Niższe trójkąty
+    text: 'Przy wysokości $4\ \text{cm}$ czubki też się spotykają, ale piramida jest dużo niższa.'
+    state: { h: 4, zloz: 100 }
+  - title: Dokładnie połowa boku
+    text: 'Wysokość $3\ \text{cm}$ to dokładnie połowa boku. Trójkąty kładą się płasko i przykrywają kwadrat – wychodzi koperta zamiast piramidy. Żółta wysokość trójkąta przykryła dokładnie przerywaną połowę boku.'
+    state: { h: 3, zloz: 100 }
+  - title: Za krótkie
+    text: 'Przy $2\ \text{cm}$ nawet położone płasko trójkąty nie sięgają środka. Różowe pole to miejsce, którego nic nie przykryło – boki trójkątów nigdzie się nie stykają.'
+    state: { h: 2, zloz: 100 }
+  - title: Twoja kolej
+    text: Ustaw wysokość suwakiem i złóż siatkę. Poniżej jakiej wysokości piramida nie może się zamknąć?
+    state: { h: 5, zloz: 0 }
+parts:
+  - id: podstawy
+    name: Podstawa
+    text: Kwadrat o boku $6\ \text{cm}$ – zostaje na stole.
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: Cztery jednakowe trójkąty równoramienne doklejone do boków kwadratu.
+  - id: wysokosc
+    name: Wysokość trójkąta
+    text: Odcinek od środka boku kwadratu do czubka trójkąta. Po złożeniu biegnie po ścianie bocznej aż do wierzchołka piramidy.
+  - id: polowa-boku
+    name: Połowa boku
+    text: 'Odcinek od środka kwadratu do środka jego boku: $6 : 2 = 3\ \text{cm}$. Wysokość trójkąta musi być od niego dłuższa.'
+```
+
 ```callout
 kind: uwaga
 title: Pułapka płaskiej piramidy!
@@ -68,6 +165,55 @@ Przygotuj: kartkę z bloku technicznego (albo cieńszy brystol), zaostrzony oł�
 
 - **Projekt A – graniastosłup prosty trójkątny:** podstawą jest trójkąt równoboczny o boku $5\ \text{cm}$, a wysokość graniastosłupa wynosi $8\ \text{cm}$.
 - **Projekt B – ostrosłup prawidłowy czworokątny:** podstawą jest kwadrat o boku $6\ \text{cm}$, a wysokość każdej trójkątnej ściany bocznej wynosi $7\ \text{cm}$ (zauważ: $7\ \text{cm} > 3\ \text{cm}$, więc piramida będzie wysoka i smukła!).
+
+```scene
+model: matematyka/siatka-skladana
+title: Projekty A i B na stole
+caption: Wybierz projekt i przejdź kroki instrukcji. Szare paski to zakładki do klejenia – przy składaniu chowają się do środka.
+height: 470
+controls:
+  - id: bryla
+    label: Projekt
+    type: choice
+    value: graniastoslup
+    options:
+      - { value: graniastoslup, label: A – graniastosłup }
+      - { value: ostroslup, label: B – ostrosłup }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: zakladki, label: Zakładki, type: toggle, value: false }
+steps:
+  - title: A – część główna
+    text: 'Prostokąt $15\ \text{cm} \times 8\ \text{cm}$ podzielony na trzy prostokąty $5\ \text{cm} \times 8\ \text{cm}$. To trzy ściany boczne.'
+    state: { bryla: graniastoslup, etap: glowna, zloz: 0, zakladki: false }
+  - title: A – podstawy
+    text: 'Nad środkowym prostokątem i pod nim dwa trójkąty równoboczne o boku $5\ \text{cm}$ – podstawy graniastosłupa.'
+    state: { bryla: graniastoslup, etap: siatka, zloz: 0, zakladki: false }
+  - title: A – zakładki
+    text: 'Jedna zakładka na wolnym brzegu paska i po dwie na wolnych bokach obu trójkątów – razem $5$, tyle ile krawędzi trzeba skleić.'
+    state: { bryla: graniastoslup, etap: siatka, zloz: 0, zakladki: true }
+  - title: A – składamy
+    text: Boczne prostokąty podnoszą się i spotykają nad środkowym. Potem trójkąty zamykają oba końce.
+    state: { bryla: graniastoslup, etap: siatka, zloz: 100, zakladki: true }
+  - title: B – część główna
+    text: 'Kwadrat $6\ \text{cm} \times 6\ \text{cm}$ w środku kartki – podstawa ostrosłupa.'
+    state: { bryla: ostroslup, etap: glowna, zloz: 0, zakladki: false }
+  - title: B – gwiazda i zakładki
+    text: 'Przy każdym boku kwadratu trójkąt o wysokości $7\ \text{cm}$. Zakładka zawsze po prawej stronie trójkąta – $4$ zakładki na $4$ krawędzie boczne.'
+    state: { bryla: ostroslup, etap: siatka, zloz: 0, zakladki: true }
+  - title: B – składamy
+    text: Trójkąty unoszą się, a ich boki schodzą się parami. Czubki spotykają się nad środkiem kwadratu.
+    state: { bryla: ostroslup, etap: siatka, zloz: 100, zakladki: true }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: 'Projekt A: dwa trójkąty równoboczne. Projekt B: kwadrat.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Projekt A: trzy prostokąty $5\ \text{cm} \times 8\ \text{cm}$. Projekt B: cztery trójkąty równoramienne.'
+  - id: zakladki
+    name: Zakładki
+    text: 'Paski szerokości ok. $0{,}7\ \text{cm}$ przy krawędziach, które trzeba skleić. Widać je na płaskiej siatce (przełącznik „Zakładki”).'
+```
 
 ```steps
 title: Instrukcja laboratoryjna – od kartki do sztywnego modelu 3D

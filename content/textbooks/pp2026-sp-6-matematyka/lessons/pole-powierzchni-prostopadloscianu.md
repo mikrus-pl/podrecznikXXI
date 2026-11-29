@@ -19,6 +19,59 @@ W obu tych codziennych sytuacjach liczymy **pole powierzchni prostopadłościanu
 
 ## Pole powierzchni całkowitej – trzy pary bliźniaczych ścian
 
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Pudełko 10 cm × 6 cm × 4 cm na płasko
+caption: Rozkładaj pudełko suwakiem i zmieniaj wymiary. Te same kolory to jednakowe ściany – i ten sam kolor w rachunku obok.
+height: 460
+controls:
+  - { id: rozloz, label: Rozłóż pudełko, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: a, label: Długość, type: slider, min: 2, max: 12, step: 1, value: 10, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 2, max: 10, step: 1, value: 6, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 2, max: 10, step: 1, value: 4, unit: cm }
+steps:
+  - title: Zamknięte pudełko
+    text: 'Pudełko ma krawędzie $10\ \text{cm}$, $6\ \text{cm}$ i $4\ \text{cm}$. Ile kartonu trzeba na wszystkie ściany?'
+    state: { rozloz: 0, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Sześć prostokątów
+    text: Rozcinamy pudełko wzdłuż krawędzi i kładziemy płasko. Sześć prostokątów w trzech kolorach – trzy pary bliźniaczych ścian.
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Dół i góra
+    text: 'Dwa prostokąty $10\ \text{cm} \times 6\ \text{cm}$: $2 \cdot 60 = 120\ \text{cm}^2$.'
+    focus: podstawy
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Przód i tył
+    text: 'Dwa prostokąty $10\ \text{cm} \times 4\ \text{cm}$: $2 \cdot 40 = 80\ \text{cm}^2$.'
+    focus: przod-tyl
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Dwa boki
+    text: 'Dwa prostokąty $6\ \text{cm} \times 4\ \text{cm}$: $2 \cdot 24 = 48\ \text{cm}^2$.'
+    focus: boki
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Całe pole
+    text: '$120 + 80 + 48 = 248\ \text{cm}^2$ – tyle samo co $2 \cdot (60 + 40 + 24)$.'
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Sześcian
+    text: 'Sześcian o krawędzi $5\ \text{cm}$ ma sześć jednakowych kwadratów: $6 \cdot 5 \cdot 5 = 6 \cdot 25 = 150\ \text{cm}^2$.'
+    state: { rozloz: 100, wieczko: true, szescian: true, a: 5 }
+  - title: Twoja kolej
+    text: Zmieniaj wymiary suwakami. Najpierw policz pole w myślach parami ścian, a potem rozłóż pudełko i sprawdź.
+    state: { rozloz: 0, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+parts:
+  - id: podstawy
+    name: Dół i góra
+    text: 'Dwa jednakowe prostokąty $a \times b$ – razem $2ab$.'
+  - id: przod-tyl
+    name: Przód i tył
+    text: 'Dwa jednakowe prostokąty $a \times c$ – razem $2ac$.'
+  - id: boki
+    name: Lewy i prawy bok
+    text: 'Dwa jednakowe prostokąty $b \times c$ – razem $2bc$.'
+  - id: wymiary
+    name: Wymiary
+    text: Długość, szerokość i wysokość pudełka. Przed liczeniem muszą być w tej samej jednostce.
+```
+
 Jeśli rozłożysz zamknięty prostopadłościan o krawędziach $a$, $b$, $c$ na siatkę, zobaczysz sześć prostokątów – ale wystarczy policzyć tylko **trzy** z nich, bo każdy występuje w parze:
 - dno i pokrywa: $2$ prostokąty o polu $a \cdot b$,
 - przód i tył: $2$ prostokąty o polu $a \cdot c$,
@@ -61,6 +114,46 @@ Zanim mechanicznie wpiszesz liczby do wzoru $2ab + 2ac + 2bc$, **przeczytaj uwa�
 
 **Przykład 3 – malowanie pokoju krok po kroku:**
 Pokój ma długość $5\ \text{m}$, szerokość $4\ \text{m}$ i wysokość $2{,}5\ \text{m}$. Trzeba pomalować **cztery ściany i sufit**, pomijając okno oraz drzwi o łącznej powierzchni $4\ \text{m}^2$. Jedna puszka farby wystarcza na pomalowanie $25\ \text{m}^2$. Ile puszek farby należy kupić?
+
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Pokój 5 m × 4 m × 2,5 m
+caption: Model pokazuje pokój jak pudełko bez jednej ściany – odwrócone do góry dnem, więc jego dno to sufit, a brakuje podłogi.
+height: 450
+params: { a: 5, b: 4, c: 2.5, jednostka: m }
+controls:
+  - { id: rozloz, label: Rozłóż ściany, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: wieczko, label: Szósta ściana (podłoga), type: toggle, value: false }
+steps:
+  - title: Pokój jak pudełko
+    text: Malujemy sufit i cztery ściany, ale nie podłogę. Liczymy więc tylko pięć ścian prostopadłościanu.
+    state: { rozloz: 0, wieczko: false }
+  - title: Sufit
+    text: 'Rozkładamy ściany. Sufit to prostokąt $5\ \text{m} \times 4\ \text{m}$ – liczymy go raz: $20\ \text{m}^2$.'
+    focus: podstawy
+    state: { rozloz: 100, wieczko: false }
+  - title: Dwie dłuższe ściany
+    text: '$2 \cdot (5 \cdot 2{,}5) = 25\ \text{m}^2$.'
+    focus: przod-tyl
+    state: { rozloz: 100, wieczko: false }
+  - title: Dwie krótsze ściany
+    text: '$2 \cdot (4 \cdot 2{,}5) = 20\ \text{m}^2$.'
+    focus: boki
+    state: { rozloz: 100, wieczko: false }
+  - title: Razem pięć ścian
+    text: '$20 + 25 + 20 = 65\ \text{m}^2$. Okno i drzwi odejmiemy w planie poniżej. Gdyby liczyć też podłogę, doszłoby jeszcze $20\ \text{m}^2$ – sprawdź przełącznikiem.'
+    state: { rozloz: 100, wieczko: false }
+parts:
+  - id: podstawy
+    name: Sufit
+    text: 'Prostokąt $5\ \text{m} \times 4\ \text{m}$. Podłogi nie malujemy, więc ta para liczy się tylko raz.'
+  - id: przod-tyl
+    name: Dłuższe ściany
+    text: 'Dwa prostokąty $5\ \text{m} \times 2{,}5\ \text{m}$.'
+  - id: boki
+    name: Krótsze ściany
+    text: 'Dwa prostokąty $4\ \text{m} \times 2{,}5\ \text{m}$.'
+```
 
 ```steps
 title: Plan malowania pokoju 5 m × 4 m × 2,5 m

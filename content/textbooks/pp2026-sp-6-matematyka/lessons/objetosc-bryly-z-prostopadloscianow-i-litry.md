@@ -13,6 +13,45 @@ keywords: [objętość, prostopadłościan, bryła złożona, litr, mililitr, de
 
 ## Ile klocków mieści pudełko i ile wody zmieści akwarium?
 
+```scene
+model: matematyka/kostki-objetosci
+title: Kosteczki w pudełku 5 cm × 4 cm × 3 cm
+caption: Zmieniaj wymiary pudełka i układaj warstwy suwakiem. Żółta kosteczka ma objętość 1 cm³.
+height: 450
+params: { tryb: warstwy }
+controls:
+  - { id: a, label: Długość, type: slider, min: 1, max: 10, step: 1, value: 5, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 1, max: 8, step: 1, value: 4, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 1, max: 8, step: 1, value: 3, unit: cm }
+  - { id: warstwy, label: Warstwy, type: slider, min: 0, max: 8, step: 1, value: 0 }
+steps:
+  - title: Puste pudełko
+    text: 'Pudełko ma długość $5\ \text{cm}$, szerokość $4\ \text{cm}$ i wysokość $3\ \text{cm}$. Wypełnimy je kosteczkami o krawędzi $1\ \text{cm}$.'
+    state: { a: 5, b: 4, c: 3, warstwy: 0, czesc: '' }
+  - title: Jeden rządek
+    text: 'Wzdłuż długości $5\ \text{cm}$ mieści się rządek $5$ kosteczek.'
+    state: { a: 5, b: 4, c: 3, warstwy: 0, czesc: rzad }
+  - title: Jedna warstwa
+    text: 'Szerokość $4\ \text{cm}$ – na dnie mieszczą się $4$ takie rządki (albo, patrząc z boku, $5$ rzędów po $4$): $5 \cdot 4 = 20$ kosteczek w warstwie.'
+    state: { a: 5, b: 4, c: 3, warstwy: 1, czesc: '' }
+  - title: Trzy warstwy
+    text: 'Wysokość $3\ \text{cm}$ – kładziemy $3$ warstwy jedna na drugiej: $20 \cdot 3 = 60$ kosteczek, czyli $V = 5 \cdot 4 \cdot 3 = 60\ \text{cm}^3$.'
+    state: { a: 5, b: 4, c: 3, warstwy: 3, czesc: '' }
+  - title: Twoja kolej
+    text: Zmień wymiary pudełka. Zanim ułożysz warstwy, policz w myślach, ile kosteczek zmieści się w jednej warstwie i w całym pudełku.
+    state: { a: 5, b: 4, c: 3, warstwy: 0, czesc: '' }
+parts:
+  - id: kostki
+    name: Kosteczki 1 cm³
+    text: Sześcianiki o krawędzi $1\ \text{cm}$. Objętość pudełka to liczba kosteczek, które się w nim mieszczą.
+  - id: warstwa
+    name: Warstwa
+    text: 'Jedna warstwa na dnie: długość razy szerokość, czyli pole podstawy.'
+  - id: pudelko
+    name: Pudełko
+    text: 'Liczba warstw to wysokość. Objętość = kosteczki w warstwie razy liczba warstw = $a \cdot b \cdot c$.'
+```
+
 Wyobraź sobie pudełko o długości $5\ \text{cm}$, szerokości $4\ \text{cm}$ i wysokości $3\ \text{cm}$ oraz mnóstwo drewnianych kosteczek o krawędzi $1\ \text{cm}$. Na samym dnie ułożysz jedną równą warstwę: $5$ rzędów po $4$ kosteczki, czyli $20$ kosteczek. Ponieważ pudełko ma wysokość $3\ \text{cm}$, położysz dokładnie $3$ takie warstwy jedna na drugiej:
 $$5 \cdot 4 \cdot 3 = 60\ \text{kosteczek po } 1\ \text{cm}^3$$
 
@@ -57,6 +96,49 @@ Z drewnianego sześcianu o krawędzi $6\ \text{cm}$ wydrążono przez środek na
 - Pozostałe drewno: $216 - 24 = 192\ \text{cm}^3$.
 
 ## Skok co 1000 i wielki most do litrów!
+
+```scene
+model: matematyka/kostki-objetosci
+title: Ile kosteczek mieści litr?
+caption: Układaj warstwy kosteczek w sześcianie o krawędzi 1 dm, a potem przelej do niego wodę z litrowego kartonu.
+height: 460
+params: { tryb: litr }
+controls:
+  - { id: warstwy, label: Warstwy, type: slider, min: 0, max: 10, step: 1, value: 0 }
+  - { id: woda, label: Woda z kartonu, type: slider, min: 0, max: 1000, step: 50, value: 0, unit: ml }
+steps:
+  - title: Sześcian o krawędzi 1 dm
+    text: 'Krawędź ma $1\ \text{dm} = 10\ \text{cm}$. Jego objętość to $1\ \text{dm}^3$. Ile kosteczek $1\ \text{cm}^3$ się w nim zmieści?'
+    state: { warstwy: 0, woda: 0, czesc: '' }
+  - title: Rządek – razy 10
+    text: 'Wzdłuż krawędzi mieści się rządek $10$ kosteczek.'
+    state: { warstwy: 0, woda: 0, czesc: rzad }
+  - title: Warstwa – razy 10 razy 10
+    text: '$10$ rządków po $10$ – w warstwie jest $10 \cdot 10 = 100$ kosteczek.'
+    state: { warstwy: 1, woda: 0, czesc: '' }
+  - title: Dziesięć warstw – razy 1000
+    text: '$10$ warstw po $100$: $10 \cdot 10 \cdot 10 = 1000$ kosteczek. Trzy wymiary, więc mnożnik $1000$: $1\ \text{dm}^3 = 1000\ \text{cm}^3$.'
+    state: { warstwy: 10, woda: 0, czesc: '' }
+  - title: Wlewamy wodę
+    text: 'Zamiast kosteczek wlewamy wodę z litrowego kartonu. $200\ \text{ml}$ wody zajmuje $200\ \text{cm}^3$ – każdy mililitr to jedna kosteczka.'
+    state: { warstwy: 10, woda: 200, czesc: '' }
+  - title: Pełny litr
+    text: 'Cały karton wypełnia sześcian po brzegi: $1\ \text{l} = 1\ \text{dm}^3 = 1000\ \text{cm}^3 = 1000\ \text{ml}$.'
+    state: { warstwy: 10, woda: 1000, czesc: '' }
+parts:
+  - id: kostki
+    name: Kosteczki 1 cm³
+    text: 'Jedna kosteczka to $1\ \text{cm}^3$, czyli $1\ \text{ml}$.'
+  - id: szescian
+    name: Sześcian 1 dm³
+    text: 'Krawędź $10\ \text{cm}$. Mieści $1000$ kosteczek, czyli $1$ litr.'
+  - id: karton
+    name: Karton mleka
+    text: 'Inny kształt ($10\ \text{cm} \times 5\ \text{cm} \times 20\ \text{cm}$), ta sama objętość: $1000\ \text{cm}^3 = 1\ \text{l}$.'
+  - id: woda
+    name: Woda
+    text: Przelana woda zajmuje w sześcianie dokładnie tyle miejsca, ile kosteczek.
+```
 
 Pamiętasz, że przy długościach przechodzimy co $10$ ($1\ \text{dm} = 10\ \text{cm}$), a przy polach co $100$ ($1\ \text{dm}^2 = 10 \cdot 10 = 100\ \text{cm}^2$)? Przy objętości mamy już **trzy wymiary** (długość, szerokość, wysokość), więc mnożnik wynosi **$10 \cdot 10 \cdot 10 = 1000$**!
 

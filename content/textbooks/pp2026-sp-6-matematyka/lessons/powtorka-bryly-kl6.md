@@ -25,6 +25,58 @@ Przed Tobą sprawdzian z geometrii przestrzennej. Zamiast kartkować wszystkie l
 | Stożek (bryła obrotowa) | $1$ koło | powierzchnia zakrzywiona | $1$ (czubek) | brak | – |
 | Kula (bryła obrotowa) | brak | cała powierzchnia (sfera) | brak | brak | – |
 
+```scene
+model: matematyka/graniastoslup-czy-ostroslup
+title: Przypomnij i sprawdź – komplety elementów
+caption: W krokach „Sprawdź” licznik jest schowany – najpierw policz w myślach, potem przejdź dalej.
+height: 460
+controls:
+  - id: rodzaj
+    label: Bryła
+    type: choice
+    value: graniastoslup
+    options:
+      - { value: graniastoslup, label: graniastosłup }
+      - { value: ostroslup, label: ostrosłup }
+  - { id: n, label: Boki podstawy, type: slider, min: 3, max: 5, step: 1, value: 3 }
+  - { id: rozloz, label: Rozłóż na siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+steps:
+  - title: Przypomnij – graniastosłup
+    text: 'Graniastosłup trójkątny: ściany $2 + 3 = 5$, krawędzie $3 + 3 + 3 = 9$, wierzchołki $3 + 3 = 6$. Dla $n$-kąta: $n + 2$, $3n$, $2n$.'
+    state: { rodzaj: graniastoslup, n: 3, rozloz: 0, liczniki: true, licz: brak, euler: false }
+  - title: Sprawdź – ostrosłup
+    text: Ostrosłup czworokątny. Ile ma krawędzi, a ile wierzchołków? Policz kompletami, zanim przejdziesz dalej.
+    state: { rodzaj: ostroslup, n: 4, rozloz: 0, liczniki: false, licz: brak, euler: false }
+  - title: Odpowiedź
+    text: 'Krawędzie: $4$ w podstawie i $4$ boczne – razem $8$. Wierzchołki: $4$ w podstawie i czubek – razem $5$.'
+    state: { rodzaj: ostroslup, n: 4, rozloz: 0, liczniki: true, licz: krawedzie, euler: false }
+  - title: Sprawdź – graniastosłup pięciokątny
+    text: Ile ścian ma graniastosłup pięciokątny? Sprawdź wynik liczbą Eulera W + Ś − K.
+    state: { rodzaj: graniastoslup, n: 5, rozloz: 0, liczniki: false, licz: brak, euler: false }
+  - title: Odpowiedź
+    text: 'Ściany: $2 + 5 = 7$. Krawędzi jest $15$, wierzchołków $10$, więc $10 + 7 - 15 = 2$ – zgadza się.'
+    state: { rodzaj: graniastoslup, n: 5, rozloz: 0, liczniki: true, licz: sciany, euler: true }
+  - title: Przypomnij – siatki
+    text: Graniastosłup rozkłada się w pasek ścian bocznych z podstawami po przeciwnych stronach paska.
+    state: { rodzaj: graniastoslup, n: 3, rozloz: 100, liczniki: true, licz: brak, euler: false }
+  - title: Sprawdź – siatka ostrosłupa
+    text: Jak wygląda siatka ostrosłupa czworokątnego? Wyobraź ją sobie, a potem przesuń suwak „Rozłóż na siatkę”.
+    state: { rodzaj: ostroslup, n: 4, rozloz: 0, liczniki: true, licz: brak, euler: false }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: 'Dwie w graniastosłupie, jedna w ostrosłupie. Kształt podstawy daje bryle nazwę.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Zawsze $n$: prostokąty w graniastosłupie prostym, trójkąty w ostrosłupie.'
+  - id: krawedzie
+    name: Krawędzie
+    text: 'Graniastosłup: $n + n + n = 3n$. Ostrosłup: $n + n = 2n$.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Graniastosłup: $n + n = 2n$. Ostrosłup: $n + 1$.'
+```
+
 ### 2. Długość krawędzi, pole powierzchni i objętość
 
 | Wielkość | Co mierzy w życiu? | Sześcian (krawędź $a$) | Prostopadłościan ($a, b, c$) | Jednostki i skok |
@@ -32,6 +84,51 @@ Przed Tobą sprawdzian z geometrii przestrzennej. Zamiast kartkować wszystkie l
 | Suma krawędzi | drut na szkielet bryły | $12a$ | $4a + 4b + 4c$ | $\text{cm}, \text{dm}, \text{m}$ (co $10$) |
 | Pole powierzchni $P_c$ | papier do owinięcia, farba, szkło | $6a^2$ | $2ab + 2ac + 2bc$ | $\text{cm}^2, \text{dm}^2, \text{m}^2$ (co $100$) |
 | Objętość $V$ | pojemność w środku, woda, beton | $a^3$ | $a \cdot b \cdot c$ | $\text{cm}^3\ (\text{ml}), \text{dm}^3\ (\text{l}), \text{m}^3$ (co $1000$) |
+
+```scene
+model: matematyka/pudelko-powierzchnia
+title: Przypomnij i sprawdź – ile ścian liczymy?
+caption: Pytanie pojawia się w jednym kroku, odpowiedź w następnym. Wymiary możesz zmieniać suwakami.
+height: 460
+controls:
+  - { id: rozloz, label: Rozłóż pudełko, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: wieczko, label: Wieczko, type: toggle, value: true }
+  - { id: a, label: Długość, type: slider, min: 2, max: 12, step: 1, value: 10, unit: cm }
+  - { id: b, label: Szerokość, type: slider, min: 2, max: 10, step: 1, value: 6, unit: cm }
+  - { id: c, label: Wysokość, type: slider, min: 2, max: 10, step: 1, value: 4, unit: cm }
+steps:
+  - title: Przypomnij – trzy pary ścian
+    text: 'Zamknięte pudełko $10\ \text{cm} \times 6\ \text{cm} \times 4\ \text{cm}$: trzy pary jednakowych ścian, razem $120 + 80 + 48 = 248\ \text{cm}^2$.'
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Sprawdź – pudełko bez wieczka
+    text: Zdejmujemy wieczko. Ile ścian zostaje i ile centymetrów kwadratowych kartonu wystarczy teraz? Policz, zanim przejdziesz dalej.
+    state: { rozloz: 100, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Odpowiedź
+    text: 'Zostaje $5$ ścian: dno liczymy raz. $60 + 80 + 48 = 188\ \text{cm}^2$.'
+    state: { rozloz: 100, wieczko: false, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Sprawdź – sześcian
+    text: 'Jakie pole powierzchni ma zamknięty sześcian o krawędzi $3\ \text{cm}$?'
+    state: { rozloz: 100, wieczko: false, szescian: false, a: 10, b: 6, c: 4 }
+  - title: Odpowiedź
+    text: 'Sześć jednakowych kwadratów: $6 \cdot 3 \cdot 3 = 6 \cdot 9 = 54\ \text{cm}^2$. To pole (jednostki kwadratowe), a nie objętość.'
+    state: { rozloz: 100, wieczko: true, szescian: true, a: 3 }
+  - title: Pole czy objętość?
+    text: 'Karton, farba, szkło – liczysz **pole** ścian ($\text{cm}^2$). Woda, piasek, kosteczki w środku – liczysz **objętość** ($\text{cm}^3$, litry).'
+    state: { rozloz: 0, wieczko: true, szescian: false, a: 10, b: 6, c: 4 }
+parts:
+  - id: podstawy
+    name: Dół i góra
+    text: 'Para $a \times b$. Bez wieczka liczy się tylko raz.'
+  - id: przod-tyl
+    name: Przód i tył
+    text: 'Para $a \times c$.'
+  - id: boki
+    name: Lewy i prawy bok
+    text: 'Para $b \times c$.'
+  - id: wymiary
+    name: Wymiary
+    text: Przed liczeniem zamień wszystkie krawędzie na tę samą jednostkę.
+```
 
 ```callout
 kind: uwaga

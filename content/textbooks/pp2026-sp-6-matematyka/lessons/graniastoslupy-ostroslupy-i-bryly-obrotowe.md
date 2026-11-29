@@ -15,6 +15,61 @@ keywords: [graniastosłup, ostrosłup, prostopadłościan, sześcian, walec, sto
 
 Rozejrzyj się teraz po pokoju. Karton z sokiem, kostka do gry, puszka z napojem, piłka, wafelek od lodów, dach wieżyczki zamkowej – niemal każdy przedmiot wokół nas przypomina pewną **bryłę przestrzenną**. W przeciwieństwie do płaskich figur narysowanych na kartce bryły mają trzy wymiary: długość, szerokość i wysokość.
 
+```scene
+model: matematyka/rodziny-bryl
+title: Siedem brył na stole
+caption: Obróć model, włącz „Popchnij” i przełączaj wyróżnienie. Kolory i proporcje brył są umowne.
+height: 440
+controls:
+  - { id: pchnij, label: Popchnij, type: toggle, value: false }
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: nic }
+      - { value: rodziny, label: płaskie i zakrzywione }
+      - { value: podstawy, label: podstawy }
+steps:
+  - title: Bryły na stole
+    text: Prostopadłościan, sześcian, graniastosłup trójkątny, ostrosłup, walec, stożek i kula. Każdą bryłę można obejść dookoła – ma długość, szerokość i wysokość.
+    state: { pchnij: false, wyroznij: nic }
+  - title: Popchnij!
+    text: Wszystkie bryły dostają lekkie pchnięcie. Cztery tylko się przesuwają. Trzy się toczą – walec, stożek i kula.
+    state: { pchnij: true, wyroznij: nic }
+  - title: Płaskie ściany i powierzchnie zakrzywione
+    text: Niebieskie bryły mają same **płaskie ściany** – to **wielościany**. Żółte mają **powierzchnię zakrzywioną** – to **bryły obrotowe**.
+    state: { pchnij: false, wyroznij: rodziny }
+  - title: Dwie podstawy czy jedna?
+    text: Zielone ściany to **podstawy**. Prostopadłościan, sześcian i graniastosłup trójkątny mają dwie jednakowe podstawy – to **graniastosłupy**. Ostrosłup ma jedną podstawę i czubek.
+    state: { pchnij: false, wyroznij: podstawy }
+  - title: Trzy rodziny
+    text: Wielościany dzielą się na graniastosłupy i ostrosłupy, a trzecią rodziną są bryły obrotowe. Przełącz na „Odkrywaj” i kliknij każdą bryłę.
+    state: { pchnij: false, wyroznij: nic }
+parts:
+  - id: prostopadloscian
+    name: Prostopadłościan
+    text: Graniastosłup, którego wszystkie sześć ścian to prostokąty. Pudełko zapałek, karton soku.
+  - id: szescian
+    name: Sześcian
+    text: Prostopadłościan o sześciu jednakowych kwadratowych ścianach. Kostka do gry.
+  - id: graniastoslup
+    name: Graniastosłup trójkątny
+    text: Dwie jednakowe, równoległe podstawy (tu trójkąty) i trzy prostokątne ściany boczne.
+  - id: ostroslup
+    name: Ostrosłup czworokątny
+    text: Jedna podstawa (tu kwadrat) i cztery trójkątne ściany boczne, które zbiegają się w czubku.
+  - id: walec
+    name: Walec
+    text: Dwie podstawy w kształcie kół i zakrzywiona powierzchnia boczna. Puszka, bateria.
+  - id: stozek
+    name: Stożek
+    text: Jedna podstawa w kształcie koła, czubek i zakrzywiona powierzchnia boczna. Pachołek, wafelek.
+  - id: kula
+    name: Kula
+    text: Sama zakrzywiona powierzchnia – bez podstaw, krawędzi i wierzchołków. Piłka, globus.
+```
+
 Matematycy porządkują podstawowe bryły w trzy przejrzyste rodziny: **graniastosłupy**, **ostrosłupy** oraz **bryły obrotowe**. Zaraz nauczysz się rozpoznawać każdą z nich w ułamku sekundy – i bez żadnego zgadywania policzysz, ile mają ścian, krawędzi i wierzchołków.
 
 ## Graniastosłupy i ostrosłupy – czym się różnią?
@@ -45,6 +100,58 @@ W każdym wielościanie wskazujemy pięć podstawowych elementów:
 ## Bez wkuwania! Wzory na wierzchołki, krawędzie i ściany
 
 Czy trzeba uczyć się na pamięć osobnej tabelki dla graniastosłupa siedmiokątnego i ostrosłupa dziesięciokątnego? Absolutnie nie! Wystarczy wyobrazić sobie **$n$-kąt** w podstawie i policzyć części na palcach.
+
+```scene
+model: matematyka/graniastoslup-czy-ostroslup
+title: Liczymy kompletami
+caption: Zmień bryłę i liczbę boków podstawy. Krawędzie podstaw są jasne, krawędzie boczne – limonkowe, wierzchołki – żółte.
+height: 460
+controls:
+  - id: rodzaj
+    label: Bryła
+    type: choice
+    value: graniastoslup
+    options:
+      - { value: graniastoslup, label: graniastosłup }
+      - { value: ostroslup, label: ostrosłup }
+  - { id: n, label: Boki podstawy, type: slider, min: 3, max: 6, step: 1, value: 4 }
+  - { id: euler, label: 'Sprawdź W + Ś − K', type: toggle, value: false }
+steps:
+  - title: Ściany graniastosłupa
+    text: 'Graniastosłup czworokątny. Ściany liczymy kompletami: $2$ błękitne podstawy i $4$ fioletowe ściany boczne – razem $6$.'
+    state: { rodzaj: graniastoslup, n: 4, licz: sciany, euler: false, rozloz: 0 }
+  - title: Krawędzie – trzy komplety
+    text: '$4$ krawędzie w dolnej podstawie, $4$ w górnej i $4$ limonkowe krawędzie boczne („słupki”) – razem $12$.'
+    state: { rodzaj: graniastoslup, n: 4, licz: krawedzie, euler: false }
+  - title: Wierzchołki – dwa komplety
+    text: '$4$ wierzchołki na dole i $4$ na górze – razem $8$.'
+    state: { rodzaj: graniastoslup, n: 4, licz: wierzcholki, euler: false }
+  - title: Inna podstawa – te same komplety
+    text: 'Przy trójkącie w podstawie każdy komplet ma po $3$ elementy: ściany $2 + 3$, krawędzie $3 + 3 + 3$, wierzchołki $3 + 3$. Dla $n$-kąta: $n + 2$, $3n$ i $2n$.'
+    state: { rodzaj: graniastoslup, n: 3, licz: brak, euler: false }
+  - title: Ostrosłup – jedna podstawa i czubek
+    text: 'Ostrosłup czworokątny: $4$ krawędzie podstawy i $4$ limonkowe krawędzie boczne biegnące do czubka – razem $8$. Ścian jest $1 + 4 = 5$, wierzchołków $4 + 1 = 5$.'
+    state: { rodzaj: ostroslup, n: 4, licz: krawedzie, euler: false }
+  - title: Liczba Eulera
+    text: 'Ostrosłup pięciokątny: $W + S - K = 6 + 6 - 10 = 2$. Zmień bryłę albo podstawę – wynik się nie zmieni.'
+    state: { rodzaj: ostroslup, n: 5, licz: brak, euler: true }
+  - title: Twoja kolej
+    text: Ustaw suwakiem podstawę i bryłę, policz elementy kompletami w myślach, a potem porównaj z licznikiem.
+    state: { rodzaj: graniastoslup, n: 6, licz: brak, euler: false }
+parts:
+  - id: podstawy
+    name: Podstawy
+    text: 'Błękitne wielokąty: dwie jednakowe w graniastosłupie, jedna w ostrosłupie. Od nich bryła bierze nazwę.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Fioletowe: prostokąty w graniastosłupie prostym, trójkąty w ostrosłupie. Zawsze jest ich $n$ – po jednej przy każdym boku podstawy.'
+  - id: krawedzie
+    name: Krawędzie
+    text: 'Jasne krawędzie podstaw i limonkowe krawędzie boczne. W graniastosłupie trzy komplety po $n$, w ostrosłupie dwa.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Żółte kulki. Graniastosłup: $n$ na dole i $n$ na górze. Ostrosłup: $n$ w podstawie i jeden czubek.'
+```
 
 **Graniastosłup o $n$-kącie w podstawie:**
 - **Wierzchołki ($W$):** $n$ w dolnej podstawie i $n$ w górnej podstawie, razem **$2n$**.
@@ -81,6 +188,59 @@ text: |-
 ## Bryły obrotowe – walec, stożek i kula
 
 Co z puszką, rożkiem lodowym i piłką? One mają **powierzchnie zakrzywione**, dlatego nie są wielościanami. Nazywamy je **bryłami obrotowymi**, ponieważ każdą z nich można „wyrzeźbić”, zakręcając płaską figurę wokół pewnej osi (trochę jak glinę na kole garncarskim).
+
+```scene
+model: matematyka/bryly-obrotowe
+title: Figura na patyczku
+caption: Obracaj figurę suwakiem albo włącz kręcenie. Błękitne koła to podstawy, fioletowa jest powierzchnia boczna.
+height: 440
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: prostokat
+    options:
+      - { value: prostokat, label: prostokąt }
+      - { value: trojkat, label: trójkąt prostokątny }
+      - { value: polkole, label: półkole }
+  - { id: kat, label: Kąt obrotu, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+  - { id: krec, label: Kręć, type: toggle, value: false }
+steps:
+  - title: Prostokąt na patyczku
+    text: Żółty prostokąt jest przyklejony jednym bokiem do patyczka. Patyczek to **oś obrotu**.
+    state: { figura: prostokat, kat: 0, krec: false }
+  - title: Ćwierć obrotu
+    text: Obracamy prostokąt o 90°. Jego boki zostawiają w powietrzu ślad.
+    state: { figura: prostokat, kat: 90, krec: false }
+  - title: Pełny obrót – walec
+    text: Po pełnym obrocie ślad zamyka się w **walec**. Dwa boki prostopadłe do osi zakreśliły koła – podstawy. Bok naprzeciw osi zakreślił zakrzywioną powierzchnię boczną.
+    state: { figura: prostokat, kat: 360, krec: false }
+  - title: Trójkąt prostokątny
+    text: Teraz trójkąt prostokątny przyklejony przyprostokątną do patyczka. Co zakreśli jego najdłuższy bok?
+    state: { figura: trojkat, kat: 120, krec: false }
+  - title: Stożek
+    text: Powstaje **stożek** – jedna kołowa podstawa, czubek na osi i zakrzywiona powierzchnia boczna.
+    state: { figura: trojkat, kat: 360, krec: false }
+  - title: Półkole – kula
+    text: Półkole obracane wokół średnicy zakreśla **kulę**. Nie ma podstaw, krawędzi ani wierzchołków – cała jej powierzchnia jest zakrzywiona.
+    state: { figura: polkole, kat: 360, krec: false }
+  - title: Twoja kolej
+    text: Włącz kręcenie i zmieniaj figurę. Tak wygląda tekturowa chorągiewka szybko kręcona w palcach.
+    state: { figura: prostokat, kat: 0, krec: true }
+parts:
+  - id: os
+    name: Oś obrotu
+    text: Prosta, wokół której obraca się figura. Punkty leżące na osi nie ruszają się z miejsca.
+  - id: figura
+    name: Obracana figura
+    text: Prostokąt, trójkąt prostokątny albo półkole – płaski „rodzic” bryły obrotowej.
+  - id: podstawa
+    name: Podstawa
+    text: Koło zakreślone przez bok prostopadły do osi. Walec ma dwie podstawy, stożek jedną, kula – żadnej.
+  - id: powierzchnia-boczna
+    name: Powierzchnia boczna
+    text: Zakrzywiona powierzchnia zakreślona przez bok, który nie leży na osi. Dlatego walec i stożek nie są wielościanami.
+```
 
 ```steps
 title: Trzy bryły obrotowe i ich płascy „rodzice”
