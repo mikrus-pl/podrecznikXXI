@@ -37,6 +37,72 @@ text: 'Najpierw policz kulki każdego koloru i przypisz im symbole pierwiastków
 
 ## Dwa sposoby pokazywania cząsteczek: kulkowo-pręcikowy i czaszowy
 
+```scene
+model: chemia/modele-czasteczek
+title: Ta sama cząsteczka w dwóch modelach
+caption: 'Przełączaj model i cząsteczkę. Kształty pokazano w rzucie na płaszczyznę; kolory kulek są umowne, a pręciki to tylko symbol wiązań.'
+height: 440
+params: { czasteczka: h2o, model: kulkowy, ile: 1, kat: true }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: h2o
+    options:
+      - { value: h2o, label: 'H₂O' }
+      - { value: co2, label: 'CO₂' }
+      - { value: nh3, label: 'NH₃' }
+      - { value: ch4, label: 'CH₄' }
+      - { value: hcl, label: 'HCl' }
+      - { value: so2, label: 'SO₂' }
+  - id: model
+    label: Model
+    type: choice
+    value: kulkowy
+    options: [{ value: kulkowy, label: kulkowo-pręcikowy }, { value: czaszowy, label: czaszowy }]
+steps:
+  - title: Kulki i pręciki
+    text: 'Model **kulkowo-pręcikowy** cząsteczki wody: czerwona kulka tlenu i dwie białe kulki wodoru, połączone pręcikami. Widać, że cząsteczka jest zgięta – kąt między wiązaniami to ok. $104{,}5^\circ$.'
+    state: { czasteczka: h2o, model: kulkowy }
+  - title: Ta sama woda w modelu czaszowym
+    text: 'W modelu **czaszowym** pręciki znikają, a kule rosną i zachodzą na siebie. Tak ciasno atomy naprawdę wypełniają przestrzeń. Kąta i wiązań już tak łatwo nie odczytasz.'
+    state: { czasteczka: h2o, model: czaszowy }
+  - title: Prosta jak linijka
+    text: 'Tlenek węgla(IV): ciemny atom węgla w środku, dwa czerwone atomy tlenu po przeciwnych stronach. Cząsteczka jest **liniowa**, a podwójne pręciki oznaczają wiązania podwójne.'
+    state: { czasteczka: co2, model: kulkowy }
+  - title: Niska piramidka
+    text: 'Amoniak: niebieski azot na szczycie, trzy białe wodory tworzą trójkątną podstawę. Jeden z wodorów jest bliżej Ciebie, dlatego rysunek wygląda na niesymetryczny.'
+    state: { czasteczka: nh3, model: kulkowy }
+  - title: Czworościan
+    text: 'Metan: cztery wodory rozstawione równomiernie w przestrzeni wokół węgla – jeden w górę, trzy jak nóżki statywu. To nie płaski krzyżyk!'
+    state: { czasteczka: ch4, model: kulkowy }
+  - title: Co widać, a czego nie
+    text: 'Ten sam metan w modelu czaszowym. Dobrze widać, ile miejsca zajmuje cząsteczka, ale środkowy atom węgla prawie znika za wodorami i trudniej policzyć wiązania.'
+    state: { czasteczka: ch4, model: czaszowy }
+  - title: 'Zagadka: co to za cząsteczka?'
+    text: 'Jedna duża zielona kulka i jedna mała biała, połączone pojedynczym pręcikiem. Odczytaj kolory i zapisz wzór sumaryczny, zanim przejdziesz dalej.'
+    state: { czasteczka: hcl, model: kulkowy, zagadka: true }
+  - title: Rozwiązanie
+    text: 'Zielony to chlor, biały to wodór: **chlorowodór** $\text{HCl}$. Teraz Twoja kolej – obejrzyj $\text{SO}_2$ w obu modelach.'
+    state: { czasteczka: hcl, model: kulkowy, zagadka: false }
+parts:
+  - id: model
+    name: Atomy w modelu
+    text: 'Każda kulka to jeden atom. Kolory są umowne: wodór – biały, tlen – czerwony, azot – niebieski, węgiel – ciemny, chlor – zielony, siarka – żółta. Wielkość kulek pokazuje, który atom jest większy.'
+  - id: wiazania
+    name: Wiązania (pręciki)
+    text: 'Pręcik to symbol **wiązania chemicznego**. Dwa pręciki obok siebie oznaczają wiązanie podwójne, trzy – potrójne. Widać je tylko w modelu kulkowo-pręcikowym; w prawdziwej cząsteczce żadnych patyczków nie ma.'
+  - id: zapis
+    name: Wzór sumaryczny
+    text: 'Małe cyfry na dole to **indeksy**: liczba atomów w jednej cząsteczce (brak cyfry oznacza 1). Duża liczba z przodu to **współczynnik**: liczba osobnych cząsteczek.'
+  - id: licznik
+    name: Liczba atomów
+    text: 'Atomy każdego pierwiastka policzone na rysunku. Gdy cząsteczek jest kilka, współczynnik mnoży każdy indeks.'
+  - id: stosunek
+    name: Stosunek liczbowy atomów
+    text: 'Ile atomów jednego pierwiastka przypada na atomy drugiego w **jednej** cząsteczce. Jeśli liczby mają wspólny dzielnik, stosunek się skraca.'
+```
+
 Czy istnieje jeden idealny model cząsteczki? Nie – tak samo jak na geografii potrzebujesz czasem mapy drogowej, a czasem mapy wysokościowej. Chemicy korzystają najczęściej z dwóch uzupełniających się rodzajów modeli.
 
 1. **Model kulkowo-pręcikowy** przedstawia atomy jako kolorowe kulki połączone patyczkami lub sprężynkami (symbolizującymi wiązania chemiczne). Świetnie pokazuje **kolejność połączeń**, liczbę wiązań między atomami (pojedyncze, podwójne, potrójne) oraz **kąty przestrzenne**. Dzięki niemu od razu widać na przykład, że cząsteczka wody ($\text{H}_2\text{O}$) nie jest prosta jak linijka, lecz zgięta jak bumerang pod kątem ok. $104{,}5^\circ$, cząsteczka $\text{CO}_2$ jest idealnie liniowa, amoniak ($\text{NH}_3$) przypomina niską piramidkę, a metan ($\text{CH}_4$) ma kształt symetrycznego czworościanu.
@@ -87,6 +153,51 @@ Z kryształami molekularnymi spotykasz się niemal każdego dnia – spójrz na 
 ## Dlaczego kryształy molekularne tak łatwo stopić?
 
 Zastanów się: lód topi się już w $0\ ^\circ\text{C}$, jod w ok. $114\ ^\circ\text{C}$, a cukier w ok. $186\ ^\circ\text{C}$. W porównaniu z żelazem ($1538\ ^\circ\text{C}$) albo solą kuchenną ($801\ ^\circ\text{C}$) to bardzo niskie temperatury! Dlaczego kryształy molekularne tak łatwo poddają się ciepłu?
+
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: 'Lód od środka: mocne wiązania, słabe oddziaływania'
+caption: 'Jedna warstwa kryształu lodu w dużym powiększeniu. Rysunek jest uproszczony: prawdziwa sieć lodu jest przestrzenna, a cząsteczki stale drgają.'
+height: 440
+params: { panel: molekularny, temperatura: -10 }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 120, step: 5, value: -10, unit: '°C' }
+steps:
+  - title: Porządek w lodzie
+    text: 'W lodzie każda cząsteczka wody ma swoje stałe miejsce. Razem tworzą regularne **sześciokąty** z pustym środkiem – stąd ażurowa budowa lodu i kształt płatków śniegu.'
+    state: { temperatura: -10 }
+  - title: Mocne wiązania wewnątrz
+    text: 'Grube kreski łączą atom tlenu z dwoma atomami wodoru. To **wiązania wewnątrz cząsteczki** – bardzo silne.'
+    state: { temperatura: -10 }
+    focus: czasteczka-wody
+  - title: Słabe oddziaływania między cząsteczkami
+    text: 'Kropkowane linie biegną od wodoru jednej cząsteczki do tlenu sąsiedniej. To one trzymają kryształ w całości – i są **znacznie słabsze** niż wiązania w cząsteczce.'
+    state: { temperatura: -10 }
+    focus: oddzialywania
+  - title: Ogrzewamy
+    text: 'Powyżej $0\ ^\circ\text{C}$ słabe oddziaływania nie utrzymują już cząsteczek na miejscach. Porządek znika – lód zamienia się w ciekłą wodę.'
+    state: { temperatura: 5 }
+  - title: Co się nie zmieniło?
+    text: 'Policz atomy w dowolnej cząsteczce: nadal jeden tlen i dwa wodory. Podczas topnienia **żadna cząsteczka się nie rozpadła**.'
+    state: { temperatura: 5 }
+    focus: czasteczka-wody
+  - title: Jeszcze cieplej
+    text: 'Powyżej $100\ ^\circ\text{C}$ woda wrze: cząsteczki rozbiegają się daleko od siebie i tworzą parę wodną. Wciąż są to całe cząsteczki $\text{H}_2\text{O}$.'
+    state: { temperatura: 110 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak temperatury i znajdź chwilę, w której porządek lodu znika. Dlaczego wystarcza do tego tak niska temperatura?'
+    state: { temperatura: -10 }
+parts:
+  - id: czasteczka-wody
+    name: Cząsteczka wody
+    text: 'Czerwony atom tlenu i dwa białe atomy wodoru połączone **mocnymi wiązaniami** (grube kreski). Cząsteczka zostaje cała w lodzie, w ciekłej wodzie i w parze. W prawdziwym lodzie sieć jest przestrzenna: wodór, który na rysunku nie ma sąsiada, trzyma cząsteczkę z warstwy obok.'
+  - id: oddzialywania
+    name: Oddziaływania między cząsteczkami
+    text: 'Kropkowane linie: **słabe** przyciąganie między sąsiednimi cząsteczkami. To ono układa cząsteczki w ażurowe sześciokąty i to ono puszcza podczas topnienia.'
+  - id: termometr
+    name: Temperatura i stan skupienia
+    text: 'Pod normalnym ciśnieniem lód topi się w $0\ ^\circ\text{C}$, a woda wrze w $100\ ^\circ\text{C}$.'
+```
 
 Sekret kryje się w porównaniu dwóch zupełnie różnych sił:
 1. **Wiązania wewnątrz każdej cząsteczki** (trzymające atomy razem, np. $\text{H}$ z $\text{O}$ w wodzie) są **bardzo silne**.

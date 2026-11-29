@@ -21,6 +21,47 @@ Skąd bierze się ta gigantyczna różnica? Odpowiedź przynosi jedna z najwięk
 
 ## Wielka trójwymiarowa szachownica jonów
 
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: Szachownica jonów w krysztale soli
+caption: 'Jony w dużym powiększeniu. W widoku przestrzennym kulki są pomniejszone, a pręciki pokazują tylko kierunki przyciągania – w prawdziwym krysztale jony się stykają.'
+height: 440
+params: { panel: jonowy, widok: warstwa, temperatura: 20, uderzenie: 0, rozmiar: '3' }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: warstwa
+    options: [{ value: warstwa, label: jedna warstwa }, { value: siec, label: sieć w przestrzeni }]
+  - { id: sasiedzi, label: Pokaż sąsiadów jednego jonu, type: toggle, value: false }
+steps:
+  - title: Plusy i minusy na przemian
+    text: 'Jedna warstwa kryształu soli. Fioletowe kulki to kationy $\text{Na}^+$, zielone – aniony $\text{Cl}^-$. Stoją na przemian jak pola szachownicy: obok każdego plusa są same minusy.'
+    state: { widok: warstwa, sasiedzi: false }
+  - title: Dwa rozmiary jonów
+    text: 'Kation sodu jest wyraźnie mniejszy od anionu chlorkowego. Małe jony wypełniają luki między dużymi – dzięki temu przeciwne ładunki są tak blisko siebie, jak tylko się da.'
+    state: { widok: warstwa, sasiedzi: false }
+  - title: Trzeci wymiar
+    text: 'Takie warstwy leżą jedna na drugiej, przesunięte o jedno pole. Znaki zmieniają się na przemian także w górę i w głąb – to **sieć krystaliczna**. Widzisz jej mały wycinek.'
+    state: { widok: siec, sasiedzi: false, rozmiar: '3' }
+  - title: Sześciu sąsiadów
+    text: 'Wybierz jeden kation w środku. Dotyka **6 anionów**: z lewej, z prawej, z góry, z dołu, z przodu i z tyłu. Każdego przyciąga tak samo mocno.'
+    state: { widok: siec, sasiedzi: true, rozmiar: '3' }
+  - title: Gdzie tu cząsteczka?
+    text: 'Skoro kation ma sześciu jednakowych sąsiadów, nie da się wskazać jednej pary „$\text{NaCl}$”. W krysztale soli **nie ma cząsteczek** – jest jedna wielka sieć jonów.'
+    state: { widok: siec, sasiedzi: true, rozmiar: '3' }
+  - title: 'Co znaczy wzór NaCl?'
+    text: 'Policz jony w warstwie: 10 kationów i 10 anionów. Wzór $\text{NaCl}$ podaje tylko ich **stosunek 1 : 1** – dlatego kryształ jako całość jest elektrycznie obojętny.'
+    state: { widok: warstwa, sasiedzi: false }
+parts:
+  - id: kation
+    name: 'Kation sodu Na⁺'
+    text: 'Jon dodatni. Jest mniejszy od anionu chlorkowego (promień ok. 0,10 nm). W głębi kryształu otacza go 6 anionów.'
+  - id: anion
+    name: 'Anion chlorkowy Cl⁻'
+    text: 'Jon ujemny, wyraźnie większy od kationu sodu (promień ok. 0,18 nm). W głębi kryształu otacza go 6 kationów.'
+```
+
 Z poprzedniej lekcji wiadomo, że kryształ cukru to kryształ molekularny – składa się z całych, osobnych cząsteczek sacharozy. W soli kuchennej (chlorku sodu, $\text{NaCl}$) budulec jest zupełnie inny. Zamiast obojętnych cząsteczek cały kryształek składa się z dwóch rodzajów elektrycznie naładowanych jonów:
 - dodatnich **kationów sodu ($\text{Na}^+$)**,
 - ujemnych **anionów chlorkowych ($\text{Cl}^-$)**.
@@ -57,6 +98,49 @@ Najpiękniejsze w chemii jest to, że niewidzialna budowa mikroskopowa dokładni
 2. **Bardzo wysoka temperatura topnienia ($801\ ^\circ\text{C}$):** W lodzie czy cukrze przy topnieniu trzeba pokonać tylko słabe oddziaływania między osobnymi cząsteczkami. W soli każdy jon jest silnie przyciągany elektrostatycznie przez sześciu sąsiadów ze wszystkich stron. Dopiero w bardzo wysokiej temperaturze drgania jonów stają się tak gwałtowne, że sieć puszcza i sól zamienia się w ciecz.
 3. **Kruchość:** Kawałek miedzianego drutu możesz wygiąć w kółko, ale duży kryształ soli przy uderzeniu młotkiem natychmiast pęka wzdłuż gładkich ścianek. Dlaczego tak się dzieje? Prześledź to krok po kroku!
 
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: Uderzenie młotkiem w kryształ soli
+caption: 'Przesuwaj suwak powoli i patrz, które jony stają nad którymi. Strzałki na granicy warstw pokazują odpychanie.'
+height: 440
+params: { panel: jonowy, widok: warstwa, temperatura: 20, uderzenie: 0 }
+controls:
+  - { id: uderzenie, label: Uderzenie młotkiem, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+steps:
+  - title: Stan spokoju
+    text: 'Nieuszkodzony kryształ: nad każdym plusem stoi minus, nad każdym minusem plus. Sąsiednie warstwy mocno się przyciągają.'
+    state: { uderzenie: 0 }
+  - title: Młotek uderza w bok
+    text: 'Uderzenie popycha dwie górne warstwy w prawo. Jony zaczynają się przesuwać względem dolnej części kryształu.'
+    state: { uderzenie: 25 }
+  - title: Jedno pole dalej
+    text: 'Warstwy przesunęły się o jedno miejsce na szachownicy. Spójrz na granicę: plus stoi teraz nad plusem, minus nad minusem.'
+    state: { uderzenie: 50 }
+  - title: Odpychanie
+    text: 'Jednakowe ładunki się **odpychają** – i to wzdłuż całej granicy naraz. Nic już nie trzyma górnej części przy dolnej.'
+    state: { uderzenie: 50 }
+    focus: plaszczyzna
+  - title: Kryształ pęka
+    text: 'Części kryształu odskakują od siebie wzdłuż równej płaszczyzny. Dlatego sól jest twarda, ale **krucha** – pęka, zamiast się wyginać.'
+    state: { uderzenie: 100 }
+  - title: Twoja kolej
+    text: 'Cofnij suwak do zera i przesuwaj go po trochu. Przy jakim ustawieniu przyciąganie zamienia się w odpychanie?'
+    state: { uderzenie: 0 }
+parts:
+  - id: kation
+    name: 'Kation sodu Na⁺'
+    text: 'Jon dodatni. Jest mniejszy od anionu chlorkowego (promień ok. 0,10 nm). W głębi kryształu otacza go 6 anionów.'
+  - id: anion
+    name: 'Anion chlorkowy Cl⁻'
+    text: 'Jon ujemny, wyraźnie większy od kationu sodu (promień ok. 0,18 nm). W głębi kryształu otacza go 6 kationów.'
+  - id: mlotek
+    name: Młotek
+    text: 'Uderza w bok kryształu i przesuwa część warstw względem pozostałych.'
+  - id: plaszczyzna
+    name: Granica przesuniętych warstw
+    text: 'Tu po przesunięciu o jedno miejsce spotykają się jony tego samego znaku. Odpychanie rozrywa kryształ właśnie wzdłuż tej płaszczyzny.'
+```
+
 ```steps
 title: Dlaczego kryształ jonowy pęka przy uderzeniu?
 steps:
@@ -76,6 +160,48 @@ done: Teraz wiem, dlaczego sól jest jednocześnie twarda i krucha!
 ```
 
 ## Kryształ jonowy a kryształ molekularny – porównanie
+
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: 'Sól i lód na jednym termometrze'
+caption: 'Ten sam suwak ogrzewa oba kryształy. Kryształ przełączasz przyciskami nad rysunkiem; na pełnym ekranie widać oba naraz. Rysunki są uproszczone: jedna warstwa, drobiny w dużym powiększeniu.'
+height: 440
+params: { panel: oba, widok: warstwa, uderzenie: 0, temperatura: -10 }
+controls:
+  - { id: temperatura, label: Temperatura, type: slider, min: -20, max: 900, step: 10, value: -10, unit: '°C' }
+steps:
+  - title: Dwa kryształy, dwa budulce
+    text: 'Sól: sieć **jonów** $\text{Na}^+$ i $\text{Cl}^-$. Lód: całe, obojętne **cząsteczki** $\text{H}_2\text{O}$. W mrozie oba kryształy są uporządkowane.'
+    state: { temperatura: -10, zakladka: jonowy }
+  - title: Temperatura pokojowa
+    text: 'W $20\ ^\circ\text{C}$ lód dawno się stopił – wystarczyło pokonać słabe oddziaływania między cząsteczkami. Kryształ soli nawet nie drgnął.'
+    state: { temperatura: 20, zakladka: molekularny }
+  - title: Gorący piekarnik
+    text: 'W $250\ ^\circ\text{C}$ woda jest już parą. A sól? Każdy jon wciąż trzyma sześciu sąsiadów – sieć stoi.'
+    state: { temperatura: 250, zakladka: jonowy }
+  - title: 'Dopiero 801 °C'
+    text: 'Dopiero powyżej $801\ ^\circ\text{C}$ jony drgają tak mocno, że sieć puszcza i sól staje się cieczą. Nadal są to jony $\text{Na}^+$ i $\text{Cl}^-$ w stosunku $1 : 1$.'
+    state: { temperatura: 810, zakladka: jonowy }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak od mrozu do żaru. Który kryształ poddaje się pierwszy i co dokładnie w nim puszcza?'
+    state: { temperatura: -10, zakladka: molekularny }
+parts:
+  - id: kation
+    name: 'Kation sodu Na⁺'
+    text: 'Jon dodatni. Jest mniejszy od anionu chlorkowego (promień ok. 0,10 nm). W głębi kryształu otacza go 6 anionów.'
+  - id: anion
+    name: 'Anion chlorkowy Cl⁻'
+    text: 'Jon ujemny, wyraźnie większy od kationu sodu (promień ok. 0,18 nm). W głębi kryształu otacza go 6 kationów.'
+  - id: czasteczka-wody
+    name: Cząsteczka wody
+    text: 'Czerwony atom tlenu i dwa białe atomy wodoru połączone **mocnymi wiązaniami** (grube kreski). Cząsteczka zostaje cała w lodzie, w ciekłej wodzie i w parze. W prawdziwym lodzie sieć jest przestrzenna: wodór, który na rysunku nie ma sąsiada, trzyma cząsteczkę z warstwy obok.'
+  - id: oddzialywania
+    name: Oddziaływania między cząsteczkami
+    text: 'Kropkowane linie: **słabe** przyciąganie między sąsiednimi cząsteczkami. To ono układa cząsteczki w ażurowe sześciokąty i to ono puszcza podczas topnienia.'
+  - id: termometr
+    name: Temperatura i stan skupienia
+    text: 'Pod normalnym ciśnieniem lód topi się w $0\ ^\circ\text{C}$, a woda wrze w $100\ ^\circ\text{C}$.'
+```
 
 Zestawmy ze sobą oba rodzaje kryształów, które pojawiły się w tym rozdziale:
 

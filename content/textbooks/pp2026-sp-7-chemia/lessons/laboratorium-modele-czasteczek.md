@@ -61,6 +61,70 @@ steps:
 done: 'Czas na konkretne wskazówki kształtów dla każdej z 7 cząsteczek!'
 ```
 
+```scene
+model: chemia/modele-czasteczek
+title: Siedem budowli – wzorzec do porównania
+caption: 'Porównaj swój model z rysunkiem: kolory kulek, liczbę pręcików i kształt. Rysunek jest rzutem na płaszczyznę – prawdziwy model oglądaj z kilku stron.'
+height: 440
+params: { czasteczka: h2o, model: kulkowy, ile: 1, kat: true }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: h2o
+    options:
+      - { value: h2o, label: 'H₂O' }
+      - { value: co2, label: 'CO₂' }
+      - { value: nh3, label: 'NH₃' }
+      - { value: ch4, label: 'CH₄' }
+      - { value: o2, label: 'O₂' }
+      - { value: n2, label: 'N₂' }
+      - { value: etanol, label: 'C₂H₅OH' }
+  - id: model
+    label: Model
+    type: choice
+    value: kulkowy
+    options: [{ value: kulkowy, label: kulkowo-pręcikowy }, { value: czaszowy, label: czaszowy }]
+steps:
+  - title: 'Woda: zgięta, nie prosta'
+    text: 'Jedna czerwona kulka, dwie białe, dwa pojedyncze łączniki. Wodory ustaw pod kątem – jak rozwartą literę V.'
+    state: { czasteczka: h2o, model: kulkowy }
+  - title: 'Tlenek węgla(IV): w jednej linii'
+    text: 'Czarna kulka w środku, czerwone po bokach. Z każdej strony węgla **dwa** łączniki – razem cztery. Wszystkie trzy kulki leżą na jednej prostej.'
+    state: { czasteczka: co2, model: kulkowy }
+  - title: 'Amoniak: piramidka'
+    text: 'Niebieski azot na szczycie, trzy białe wodory w podstawie. Trzy pojedyncze łączniki rozchodzą się w dół na trzy strony.'
+    state: { czasteczka: nh3, model: kulkowy }
+  - title: 'Metan: czworościan'
+    text: 'Cztery łączniki wychodzą z węgla równomiernie w przestrzeń. Dobry model stoi na trzech białych „nóżkach”, a czwarta celuje w górę.'
+    state: { czasteczka: ch4, model: kulkowy }
+  - title: 'Tlen i azot: wiązania wielokrotne'
+    text: 'W cząsteczce azotu dwie niebieskie kulki łączą aż **trzy** łączniki. Wybierz $\text{O}_2$ i sprawdź, ile łączników jest między atomami tlenu.'
+    state: { czasteczka: n2, model: kulkowy }
+  - title: 'Etanol: sprawdź każdą kulkę'
+    text: 'Największa budowla. Sprawdź wartościowość: z każdej czarnej kulki wychodzą 4 łączniki, z czerwonej 2, z każdej białej 1.'
+    state: { czasteczka: etanol, model: kulkowy }
+  - title: A jak jest naprawdę?
+    text: 'Model czaszowy tej samej cząsteczki: bez patyczków, atomy ciasno przy sobie. Przełączaj modele i porównaj, co widać lepiej w każdym z nich.'
+    state: { czasteczka: etanol, model: czaszowy }
+parts:
+  - id: model
+    name: Atomy w modelu
+    text: 'Każda kulka to jeden atom. Kolory są umowne: wodór – biały, tlen – czerwony, azot – niebieski, węgiel – ciemny, chlor – zielony, siarka – żółta. Wielkość kulek pokazuje, który atom jest większy.'
+  - id: wiazania
+    name: Wiązania (pręciki)
+    text: 'Pręcik to symbol **wiązania chemicznego**. Dwa pręciki obok siebie oznaczają wiązanie podwójne, trzy – potrójne. Widać je tylko w modelu kulkowo-pręcikowym; w prawdziwej cząsteczce żadnych patyczków nie ma.'
+  - id: zapis
+    name: Wzór sumaryczny
+    text: 'Małe cyfry na dole to **indeksy**: liczba atomów w jednej cząsteczce (brak cyfry oznacza 1). Duża liczba z przodu to **współczynnik**: liczba osobnych cząsteczek.'
+  - id: licznik
+    name: Liczba atomów
+    text: 'Atomy każdego pierwiastka policzone na rysunku. Gdy cząsteczek jest kilka, współczynnik mnoży każdy indeks.'
+  - id: stosunek
+    name: Stosunek liczbowy atomów
+    text: 'Ile atomów jednego pierwiastka przypada na atomy drugiego w **jednej** cząsteczce. Jeśli liczby mają wspólny dzielnik, stosunek się skraca.'
+```
+
 ### Wskazówki przestrzenne dla 7 budowli
 
 1. **Woda ($\text{H}_2\text{O}$):** 1 kulka czerwona ($\text{O}$) + 2 kulki białe ($\text{H}$) + 2 pojedyncze łączniki. Zauważ, że cząsteczka wody **nie jest prosta jak linijka**, lecz **zgięta (kątowa)** – przypomina rozwartą literę V (kąt ok. $104{,}5^\circ$).
@@ -84,6 +148,41 @@ Teraz zbudujemy coś zupełnie innego niż pojedyncza cząsteczka – fragment *
 - **4 mniejsze kulki** oznaczające kationy sodu ($\text{Na}^+$),
 - **4 większe kulki** oznaczające aniony chlorkowe ($\text{Cl}^-$),
 - **12 krótkich łączników** (połówek wykałaczek lub sztywnych pręcików), które reprezentują kierunki silnego przyciągania elektrostatycznego między jonami przeciwnych znaków.
+
+```scene
+model: chemia/krysztal-jonowy-vs-molekularny
+title: 'Wycinek sieci NaCl: od 2 × 2 × 2 do większego kryształu'
+caption: 'Kulki są pomniejszone, żeby było widać łączniki. Łącznik nie jest wiązaniem jednej pary – pokazuje kierunek, w którym przyciągają się sąsiednie jony.'
+height: 440
+params: { panel: jonowy, widok: siec, rozmiar: '2', temperatura: 20, sasiedzi: false }
+controls:
+  - id: rozmiar
+    label: Wycinek sieci
+    type: choice
+    value: '2'
+    options: [{ value: '2', label: '2 × 2 × 2' }, { value: '3', label: '3 × 3 × 3' }]
+  - { id: sasiedzi, label: Pokaż sąsiadów środkowego jonu, type: toggle, value: false }
+steps:
+  - title: Gotowy sześcian
+    text: 'Tak wygląda poprawny wycinek $2 \times 2 \times 2$. Mniejsze kulki to kationy $\text{Na}^+$, większe – aniony $\text{Cl}^-$. Porównaj ze swoim modelem.'
+    state: { rozmiar: '2', sasiedzi: false }
+  - title: Szachownica w każdą stronę
+    text: 'Przejdź palcem po dowolnej krawędzi: plus, minus. W górę, w bok i w głąb – znaki zawsze się zmieniają. Policz kulki: 4 kationy, 4 aniony.'
+    state: { rozmiar: '2', sasiedzi: false }
+  - title: Dokładamy kolejne jony
+    text: 'Większy wycinek, $3 \times 3 \times 3$. Reguła się nie zmienia: sąsiadem plusa jest zawsze minus. Prawdziwy kryształ ciągnie się tak dalej przez miliony warstw.'
+    state: { rozmiar: '3', sasiedzi: false }
+  - title: Jon w samym środku
+    text: 'Kation w środku ma teraz komplet: **6 sąsiadów** $\text{Cl}^-$. Z którym z nich miałby tworzyć „cząsteczkę soli”? Z żadnym – należy do całej sieci.'
+    state: { rozmiar: '3', sasiedzi: true }
+parts:
+  - id: kation
+    name: 'Kation sodu Na⁺'
+    text: 'Jon dodatni. Jest mniejszy od anionu chlorkowego (promień ok. 0,10 nm). W głębi kryształu otacza go 6 anionów.'
+  - id: anion
+    name: 'Anion chlorkowy Cl⁻'
+    text: 'Jon ujemny, wyraźnie większy od kationu sodu (promień ok. 0,18 nm). W głębi kryształu otacza go 6 kationów.'
+```
 
 ### Instrukcja montażu sześcianu 2 × 2 × 2
 

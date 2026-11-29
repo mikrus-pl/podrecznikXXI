@@ -43,6 +43,75 @@ text: 'Substancje zbudowane z identycznej liczby takich samych atomów, ale poł
 
 ## Jak czytać wzory sumaryczne: indeks dolny a współczynnik
 
+Zanim poznasz reguły zapisu, zobacz, co kryje się za małą cyfrą na dole i dużą liczbą z przodu.
+
+```scene
+model: chemia/modele-czasteczek
+title: Indeks na dole, współczynnik z przodu
+caption: 'Policz kulki i porównaj z zapisem. Kolory i wielkości kulek są umowne; kształty cząsteczek narysowano w rzucie na płaszczyznę.'
+height: 440
+params: { czasteczka: h2o, model: kulkowy, ile: 1 }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: h2o
+    options:
+      - { value: h2, label: 'H₂' }
+      - { value: o2, label: 'O₂' }
+      - { value: n2, label: 'N₂' }
+      - { value: h2o, label: 'H₂O' }
+      - { value: h2o2, label: 'H₂O₂' }
+      - { value: co2, label: 'CO₂' }
+      - { value: nh3, label: 'NH₃' }
+  - { id: ile, label: Współczynnik (liczba cząsteczek), type: slider, min: 1, max: 3, step: 1, value: 1 }
+  - id: model
+    label: Model
+    type: choice
+    value: kulkowy
+    options: [{ value: kulkowy, label: kulkowo-pręcikowy }, { value: czaszowy, label: czaszowy }]
+steps:
+  - title: Jedna cząsteczka wody
+    text: 'Dwie białe kulki to atomy wodoru, czerwona to atom tlenu. Zapis $\text{H}_2\text{O}$ mówi to samo: mała dwójka przy $\text{H}$ to **indeks** – dwa atomy wodoru w jednej cząsteczce.'
+    state: { czasteczka: h2o, ile: 1, model: kulkowy }
+  - title: Gdzie jest jedynka?
+    text: 'Przy $\text{O}$ nie ma żadnej cyfry, a na rysunku jest jeden atom tlenu. Jedynek w chemii się nie pisze – brak indeksu znaczy zawsze **1 atom**.'
+    state: { czasteczka: h2o, ile: 1, model: kulkowy }
+    focus: licznik
+  - title: Liczba z przodu
+    text: 'Zapis $3\ \text{H}_2\text{O}$ to **trzy osobne cząsteczki** wody. Każda wygląda tak samo jak poprzednio. Współczynnik mnoży każdy indeks: wodoru jest $3 \cdot 2 = 6$ atomów, tlenu $3 \cdot 1 = 3$.'
+    state: { czasteczka: h2o, ile: 3, model: kulkowy }
+  - title: Inny indeks, inna substancja
+    text: 'Teraz zmienia się indeks: $\text{H}_2\text{O}_2$. To już nie woda, tylko **jedna** cząsteczka nadtlenku wodoru – ma inną budowę. Współczynnik zmienia ilość, indeks zmienia substancję.'
+    state: { czasteczka: h2o2, ile: 1, model: kulkowy }
+  - title: Cząsteczka pierwiastka
+    text: 'W cząsteczce tlenu $\text{O}_2$ oba atomy są takie same – to cząsteczka **pierwiastka**. Dwa pręciki między kulkami oznaczają wiązanie podwójne.'
+    state: { czasteczka: o2, ile: 1, model: kulkowy }
+  - title: Stosunek liczbowy atomów
+    text: 'W amoniaku $\text{NH}_3$ na 1 atom azotu przypadają 3 atomy wodoru: $\text{N} : \text{H} = 1 : 3$. Stosunek czytamy z jednej cząsteczki – współczynnik z przodu go nie zmienia.'
+    state: { czasteczka: nh3, ile: 1, model: kulkowy }
+    focus: stosunek
+  - title: Twoja kolej
+    text: 'Wybierz $\text{CO}_2$ i ustaw współczynnik 2. Zanim spojrzysz na licznik, policz w pamięci: ile jest atomów węgla, a ile tlenu? Potem sprawdź inne cząsteczki.'
+    state: { czasteczka: co2, ile: 1, model: kulkowy }
+parts:
+  - id: model
+    name: Atomy w modelu
+    text: 'Każda kulka to jeden atom. Kolory są umowne: wodór – biały, tlen – czerwony, azot – niebieski, węgiel – ciemny, chlor – zielony, siarka – żółta. Wielkość kulek pokazuje, który atom jest większy.'
+  - id: wiazania
+    name: Wiązania (pręciki)
+    text: 'Pręcik to symbol **wiązania chemicznego**. Dwa pręciki obok siebie oznaczają wiązanie podwójne, trzy – potrójne. Widać je tylko w modelu kulkowo-pręcikowym; w prawdziwej cząsteczce żadnych patyczków nie ma.'
+  - id: zapis
+    name: Wzór sumaryczny
+    text: 'Małe cyfry na dole to **indeksy**: liczba atomów w jednej cząsteczce (brak cyfry oznacza 1). Duża liczba z przodu to **współczynnik**: liczba osobnych cząsteczek.'
+  - id: licznik
+    name: Liczba atomów
+    text: 'Atomy każdego pierwiastka policzone na rysunku. Gdy cząsteczek jest kilka, współczynnik mnoży każdy indeks.'
+  - id: stosunek
+    name: Stosunek liczbowy atomów
+    text: 'Ile atomów jednego pierwiastka przypada na atomy drugiego w **jednej** cząsteczce. Jeśli liczby mają wspólny dzielnik, stosunek się skraca.'
+```
+
 Chemicy nie rysują za każdym razem wszystkich atomów – posługują się krótkim, precyzyjnym kodem zwanym **wzorem sumarycznym**. Aby bezbłędnie go odczytywać, wystarczy znać trzy proste reguły:
 
 1. **Symbole pierwiastków** zaczynają się zawsze **wielką literą**. Jeśli symbol ma dwie litery, druga jest zawsze **mała**. To kluczowe: $\text{CO}$ to cząsteczka złożona z węgla ($\text{C}$) i tlenu ($\text{O}$), czyli trujący czad, natomiast $\text{Co}$ to pojedynczy atom metalu – kobaltu!
