@@ -15,6 +15,52 @@ keywords: [podzielność, cechy podzielności, liczba pierwsza, liczba złożona
 
 Wyobraź sobie taką sytuację: dziś jest **środa**, a dokładnie za **100 dni** rusza wielki szkolny turniej gier planszowych. Czy trzeba przewracać kartki w kalendarzu i odliczać dzień po dniu, żeby sprawdzić, czy turniej wypadnie w weekend? Wcale nie!
 
+```scene
+model: matematyka/kolo-tygodnia
+title: Sto dni od środy
+caption: 'Kropka skacze po tarczy dni tygodnia. Pełne okrążenia (tygodnie) wracają do środy, o wyniku decyduje reszta z dzielenia przez 7. Suwakiem zmienisz liczbę dni, kliknięciem w tarczę – dzień startu.'
+height: 440
+params: { cykl: tydzien, start: 2, dni: 100, etap: 0 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 100, step: 1, value: 100 }
+steps:
+  - title: Dziś środa
+    text: 'Start w **środę**. Turniej będzie za **100 dni**.'
+    focus: start
+    state: { start: 2, dni: 100, etap: 0 }
+  - title: Czternaście okrążeń
+    text: '$100 = 14 \cdot 7 + 2$. Kropka robi 14 pełnych okrążeń, czyli $98$ dni, i wraca na środę.'
+    focus: tygodnie
+    state: { start: 2, dni: 100, etap: 1 }
+  - title: Liczy się reszta
+    text: 'Zostają **2 dni**: czwartek i **piątek**. Za 100 dni będzie piątek.'
+    focus: reszta
+    state: { start: 2, dni: 100, etap: 2 }
+  - title: 98 dni – znów środa
+    text: '$98 = 14 \cdot 7 + 0$. Reszta $0$ – ten sam dzień tygodnia co dziś.'
+    state: { start: 2, dni: 98, etap: 2 }
+  - title: 99. dzień
+    text: '$99 = 14 \cdot 7 + 1$ – jeden dzień dalej, czyli czwartek.'
+    focus: wynik
+    state: { start: 2, dni: 99, etap: 2 }
+parts:
+  - id: tarcza
+    name: Tarcza tygodnia
+    text: 'Siedem dni w kole. Po niedzieli znów jest poniedziałek – cykl ma długość 7.'
+  - id: start
+    name: Dzień startu
+    text: 'Od tego dnia liczymy. Kliknij inny dzień na tarczy, żeby go zmienić.'
+  - id: tygodnie
+    name: Pełne okrążenia
+    text: 'Każde okrążenie to 7 dni. Po nim jesteśmy znów w dniu startu, więc pełne tygodnie można pominąć.'
+  - id: reszta
+    name: Reszta
+    text: 'Reszta z dzielenia przez 7 mówi, o ile dni trzeba się jeszcze przesunąć.'
+  - id: wynik
+    name: Zapis z resztą
+    text: 'Liczba dni = pełne tygodnie · 7 + reszta.'
+```
+
 Wystarczy zauważyć, że co **7 dni** wraca ten sam dzień tygodnia. Po 7, 14, 21 czy 98 dniach nadal jest środa. Policzmy, ile pełnych tygodni mieści się w 100 dniach i ile dni zostanie na końcu:
 
 $$100 : 7 = 14\text{ reszty }2, \quad \text{bo } 14 \cdot 7 + 2 = 98 + 2 = 100$$
@@ -77,6 +123,60 @@ text: |
 
 Rozłożenie liczby na **czynniki pierwsze** to zapisanie jej jako iloczynu wyłącznie liczb pierwszych. Możesz to robić „z kreseczką” (dzieląc po kolei przez najmniejsze pasujące liczby pierwsze: $2, 3, 5, 7\ldots$) albo rozbijając liczbę jak gałązki drzewa.
 
+```scene
+model: matematyka/drzewko-czynnikow
+title: Kreska i drzewko dla 72 i 84
+caption: 'Kliknij słupek przy kresce, żeby wykonać następne dzielenie, albo liczbę w przerywanym kółku, żeby ją rozłożyć. Po lewej stronie kreski ilorazy, po prawej same liczby pierwsze.'
+height: 460
+params: { liczba: 72, widok: kreska, krok: 0, rozwin: 0, pierwszy: 0 }
+controls:
+  - id: liczba
+    label: Liczba
+    type: choice
+    options: [{ value: 72, label: '72' }, { value: 84, label: '84' }]
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: kreska, label: kreska }, { value: drzewko, label: drzewko }, { value: oba, label: kreska i drzewko }]
+  - { id: krok, label: Wykonane dzielenia, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: 72 – dzielimy przez 2
+    text: '$72$ jest parzysta: $72 : 2 = 36$, potem $36 : 2 = 18$.'
+    focus: kreska
+    state: { liczba: 72, widok: kreska, krok: 2 }
+  - title: Jeszcze dwójka, potem trójki
+    text: '$18 : 2 = 9$. Dziewiątka nie dzieli się przez $2$, ale przez $3$: $9 : 3 = 3$, $3 : 3 = 1$.'
+    state: { liczba: 72, widok: kreska, krok: 5 }
+  - title: Ten sam rozkład w drzewku
+    text: 'Drzewko, w którym odcinamy najmniejszą liczbę pierwszą, ma te same liście: $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2$.'
+    focus: iloczyn
+    state: { liczba: 72, widok: oba, krok: 5, rozwin: 99, pierwszy: 0 }
+  - title: 84 = 4 · 21
+    text: 'Dla $84$ zaczynamy od pary $4 \cdot 21$. Obie gałęzie są jeszcze złożone.'
+    focus: zlozona
+    state: { liczba: 84, widok: drzewko, rozwin: 1, pierwszy: 4 }
+  - title: Liście 84
+    text: '$4 = 2 \cdot 2$, $21 = 3 \cdot 7$. Zatem $84 = 2 \cdot 2 \cdot 3 \cdot 7 = 2^2 \cdot 3 \cdot 7$.'
+    focus: lisc
+    state: { liczba: 84, widok: drzewko, rozwin: 99, pierwszy: 4 }
+  - title: Inna droga, te same klocki
+    text: 'Zacznij od $84 = 2 \cdot 42$ – drzewko wygląda inaczej, ale liście są te same: $2, 2, 3, 7$.'
+    state: { liczba: 84, widok: drzewko, rozwin: 99, pierwszy: 2 }
+parts:
+  - id: kreska
+    name: Pionowa kreska
+    text: 'Lewa strona: liczba i kolejne ilorazy. Prawa strona: wyłącznie liczby pierwsze, przez które dzielimy.'
+  - id: korzen
+    name: Liczba na górze drzewka
+    text: 'Liczba, którą rozkładamy.'
+  - id: lisc
+    name: Liść
+    text: 'Liczba pierwsza – nie rozgałęzia się już dalej.'
+  - id: iloczyn
+    name: Zapis rozkładu
+    text: 'Iloczyn wszystkich liści, na końcu krótko – z potęgami.'
+```
+
 Rozłóżmy dwie liczby – **$72$** oraz **$84$**:
 - Dla **$72$**: $72 : 2 = 36$, $36 : 2 = 18$, $18 : 2 = 9$, $9 : 3 = 3$, $3 : 3 = 1$.
   Zapisujemy: $$72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3 = 2^3 \cdot 3^2$$
@@ -115,6 +215,54 @@ steps:
     title: 'Liczenie z rozkładu na czynniki pierwsze'
     text: 'Rozłóż obie liczby na czynniki pierwsze. Do **NWD** wybierz tylko **wspólne** czynniki (pary występujące w obu rozkładach). Do **NWW** weź cały rozkład pierwszej liczby i dopisz tylko te czynniki z drugiej, których jeszcze brakuje.'
 done: Rozróżniasz NWD i NWW w ułamku sekundy!
+```
+
+```scene
+model: matematyka/nwd-nww
+title: Klocki pierwsze w kolumnach
+caption: 'Te same czynniki pierwsze stoją jeden nad drugim. Przesuń suwak „Etap” albo zmień liczby. Wspólne kolumny dają NWD, wszystkie kolumny – NWW.'
+height: 440
+params: { tryb: czynniki, a: 48, b: 36, etap: 0 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: a, label: Pierwsza liczba, type: slider, min: 2, max: 60, step: 1, value: 48 }
+  - { id: b, label: Druga liczba, type: slider, min: 2, max: 60, step: 1, value: 36 }
+steps:
+  - title: Dwa rozkłady
+    text: '$48 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 3$ i $36 = 2 \cdot 2 \cdot 3 \cdot 3$. Te same klocki stoją w jednej kolumnie.'
+    state: { tryb: czynniki, a: 48, b: 36, etap: 0 }
+  - title: Wspólne kolumny
+    text: 'W obu rozkładach są dwie dwójki i jedna trójka – to wspólne czynniki.'
+    focus: pary
+    state: { tryb: czynniki, a: 48, b: 36, etap: 1 }
+  - title: NWD – 12 paczek
+    text: '$\text{NWD}(48, 36) = 2 \cdot 2 \cdot 3 = 12$. W każdej z $12$ paczek: $48 : 12 = 4$ czekoladki i $36 : 12 = 3$ mandarynki.'
+    focus: nwd
+    state: { tryb: czynniki, a: 48, b: 36, etap: 2 }
+  - title: NWW dla autobusów
+    text: '$12 = 2 \cdot 2 \cdot 3$ i $18 = 2 \cdot 3 \cdot 3$. Bierzemy całą dwunastkę i dokładamy brakującą trójkę: $\text{NWW}(12, 18) = 36$.'
+    focus: nww
+    state: { tryb: czynniki, a: 12, b: 18, etap: 3 }
+  - title: Autobusy na osi czasu
+    text: 'Linia 14 co $12$ minut, linia 25 co $18$ minut. Pierwszy wspólny odjazd po $36$ minutach – o $8{:}36$.'
+    focus: wspolny
+    state: { tryb: nww, a: 12, b: 18, t: 36, godzina: 8 }
+parts:
+  - id: rozklad-a
+    name: Rozkład pierwszej liczby
+    text: 'Klocki pierwsze, z których zbudowana jest pierwsza liczba.'
+  - id: rozklad-b
+    name: Rozkład drugiej liczby
+    text: 'Klocki drugiej liczby – te same czynniki stoją pod spodem.'
+  - id: pary
+    name: Wspólne kolumny
+    text: 'Czynnik, który występuje w obu rozkładach.'
+  - id: nwd
+    name: NWD
+    text: 'Iloczyn tylko wspólnych klocków.'
+  - id: nww
+    name: NWW
+    text: 'Iloczyn wszystkich kolumn – najmniejszy zestaw, który mieści oba rozkłady.'
 ```
 
 ### Przykład 1 – pakowanie paczek (NWD)

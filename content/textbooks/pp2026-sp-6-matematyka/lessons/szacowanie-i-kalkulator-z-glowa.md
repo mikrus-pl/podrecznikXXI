@@ -68,6 +68,51 @@ steps:
 done: Kalkulator pracuje dla Ciebie, a nie odwrotnie!
 ```
 
+Zanim sprawdzisz swój kalkulator, zobacz, jak dwa różne kalkulatory **czytają** te same klawisze.
+
+```scene
+model: matematyka/kolejnosc-i-nawiasy-drzewko
+title: Dwa kalkulatory, jedne klawisze
+caption: 'U góry wpisane działanie, pod nim drzewko: każde działanie wisi pod liczbami, których potrzebuje. Przełącz „Kalkulator” i klikaj „Dalej”. Przerywany nawias to ten, który prosty kalkulator dokłada po cichu.'
+height: 460
+params: { wyrazenie: kalkulator, odczyt: zasady, krok: 0 }
+controls:
+  - id: odczyt
+    label: Kalkulator
+    type: choice
+    options: [{ value: zasady, label: naukowy }, { value: zly, label: prosty (po kolei) }]
+steps:
+  - title: Kalkulator naukowy
+    text: 'Naukowy kalkulator czyta $2 + 3 \times 4$ według zasad: mnożenie wisi wyżej w drzewku, więc liczy się pierwsze.'
+    focus: nastepne
+    state: { odczyt: zasady, krok: 0 }
+  - title: Wychodzi 14
+    text: '$3 \times 4 = 12$, potem $2 + 12 = 14$.'
+    focus: komunikat
+    state: { odczyt: zasady, krok: 2 }
+  - title: Prosty kalkulator
+    text: 'Prosty kalkulator liczy od razu po każdym klawiszu: po wciśnięciu $\times$ ma już $2 + 3 = 5$. Tak jakby ktoś dopisał nawias.'
+    focus: nawias
+    state: { odczyt: zly, krok: 1 }
+  - title: Wychodzi 20
+    text: '$5 \times 4 = 20$. Te same klawisze, inne drzewko – i wynik większy o $6$. Dlatego przy kilku działaniach licz etapami albo najpierw sprawdź, czy Twój kalkulator zna kolejność działań.'
+    focus: komunikat
+    state: { odczyt: zly, krok: 2 }
+parts:
+  - id: zapis
+    name: Wpisane działanie
+    text: 'Klawisze w kolejności wciskania: $2 + 3 \times 4 =$.'
+  - id: drzewko
+    name: Drzewko działań
+    text: 'Pokazuje, co z czym kalkulator naprawdę liczy. Im niżej działanie, tym później.'
+  - id: nawias
+    name: Dołożony nawias
+    text: 'Prosty kalkulator zamyka w nawiasie wszystko, co już wpisano – stąd błędne $20$.'
+  - id: komunikat
+    name: Wynik
+    text: 'Ostatni rachunek, wynik i to, co wyszłoby według zasad.'
+```
+
 ```callout
 kind: uwaga
 title: Test kolejności działań na Twoim kalkulatorze!

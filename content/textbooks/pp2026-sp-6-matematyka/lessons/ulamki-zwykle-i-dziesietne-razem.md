@@ -21,6 +21,57 @@ Ułamek zwykły i ułamek dziesiętny to nie są dwa różne rodzaje liczb, tylk
 
 Każdy ułamek zwykły możesz potraktować jako dzielenie licznika przez mianownik ($\frac{a}{b} = a : b$). Spójrz, co się dzieje w dwóch przypadkach:
 
+```scene
+model: matematyka/petla-reszt
+title: Pętla reszt
+caption: 'Klikaj „dalej” albo przesuwaj suwak kroków. Na kole są wszystkie możliwe reszty z dzielenia przez mianownik – strzałka prowadzi od starej reszty do nowej. Reszta 0 kończy dzielenie, powtórzona reszta zamyka pętlę.'
+height: 480
+params: { l: 3, m: 4, krok: 0 }
+controls:
+  - { id: l, label: Licznik, type: slider, min: 1, max: 12, step: 1, value: 3 }
+  - { id: m, label: Mianownik, type: slider, min: 2, max: 12, step: 1, value: 4 }
+  - { id: krok, label: Cyfry po przecinku, type: slider, min: 0, max: 12, step: 1, value: 0 }
+steps:
+  - title: 3 przez 4
+    text: 'Dzielimy przez $4$, więc reszta może być tylko $0$, $1$, $2$ albo $3$. Na start: $3 : 4 = 0$, reszta $3$.'
+    focus: kolo
+    state: { l: 3, m: 4, krok: 0 }
+  - title: Reszta 0 – koniec
+    text: '$30 : 4 = 7$ reszty $2$, potem $20 : 4 = 5$ reszty $0$. Strzałka wpada do środka: $\frac{3}{4} = 0{,}75$ – rozwinięcie skończone.'
+    focus: reszta-zero
+    state: { l: 3, m: 4, krok: 2 }
+  - title: 1 przez 3 – ta sama reszta
+    text: '$10 : 3 = 3$ reszty $1$ – znowu $1$! Strzałka wraca, więc trójki ciągną się bez końca: $\frac{1}{3} = 0{,}(3)$.'
+    focus: petla
+    state: { l: 1, m: 3, krok: 1 }
+  - title: 1 przez 6 – pętla po jedynce
+    text: 'Pierwsza cyfra $1$ (reszta $4$), potem $40 : 6 = 6$ reszty $4$ – reszta $4$ powtarza się już zawsze: $\frac{1}{6} = 0{,}1(6)$.'
+    state: { l: 1, m: 6, krok: 2 }
+  - title: 4 przez 11 – dwie reszty na zmianę
+    text: 'Reszty $7$ i $4$ wracają naprzemiennie, więc powtarza się para cyfr $36$: $\frac{4}{11} = 0{,}(36)$.'
+    focus: wynik
+    state: { l: 4, m: 11, krok: 2 }
+  - title: Twoja kolej
+    text: 'Ustaw $\frac{5}{8}$ i klikaj „dalej”. Ile kroków minie do reszty $0$? Porównaj z $0{,}625$ z tekstu poniżej.'
+    state: { l: 5, m: 8, krok: 0 }
+parts:
+  - id: kolo
+    name: Koło reszt
+    text: 'Wszystkie reszty, jakie mogą wyjść z dzielenia przez mianownik $m$: od $1$ do $m - 1$ na obwodzie i $0$ w środku.'
+  - id: reszta-zero
+    name: Reszta 0
+    text: 'Gdy wyjdzie reszta $0$, dzielenie się kończy – rozwinięcie jest **skończone**.'
+  - id: petla
+    name: Pętla
+    text: 'Gdy reszta się powtórzy, kolejne kroki będą identyczne jak poprzednio. Cyfry w pętli to **okres**.'
+  - id: dzielenie
+    name: Dzielenie krok po kroku
+    text: 'Każdy krok: reszta razy $10$ (dopisujemy zero), dzielimy przez mianownik – dostajemy cyfrę i nową resztę.'
+  - id: wynik
+    name: Wynik
+    text: 'Rozwinięcie dziesiętne. Okres zapisujemy w nawiasie.'
+```
+
 - **Rozwinięcie dziesiętne skończone**:
   $$\frac{3}{4} = \frac{75}{100} = 0{,}75, \qquad \frac{5}{8} = \frac{625}{1000} = 0{,}625, \qquad \frac{7}{20} = \frac{35}{100} = 0{,}35$$
   Dlaczego te ułamki tak ładnie się kończą? Bo liczby $10 = 2 \cdot 5$, $100 = 2^2 \cdot 5^2$, $1000 = 2^3 \cdot 5^3$ składają się w rozkładzie na czynniki pierwsze **wyłącznie z dwójek i piątek**. Jeśli w mianowniku skróconego ułamka są tylko dwójki lub piątki (np. $2, 4, 5, 8, 10, 20, 25, 40, 50$), zawsze da się go rozszerzyć do $10, 100, 1000\ldots$!

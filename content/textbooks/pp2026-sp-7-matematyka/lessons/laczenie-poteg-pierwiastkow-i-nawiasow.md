@@ -22,6 +22,68 @@ Cały sekret rozwiązywania długich wyrażeń arytmetycznych polega na tym, że
 
 ## Drabina kolejności działań i dwa „niewidzialne nawiasy”
 
+```scene
+model: matematyka/kolejnosc-i-nawiasy-drzewko
+title: Niewidzialne nawiasy i dwie miny
+caption: 'U góry zapis, pod nim drzewko: działanie wisi pod liczbami, których potrzebuje, i liczy się dopiero wtedy, gdy nad nim są same liczby. Przełącznik „Ukryte nawiasy” rysuje nawias pod daszkiem pierwiastka i przy kresce ułamkowej.'
+height: 480
+params: { wyrazenie: pierwiastek, krok: 0, nawiasy: true }
+controls:
+  - id: wyrazenie
+    label: Przykład
+    type: choice
+    options:
+      - { value: pierwiastek, label: '√(9 + 16)' }
+      - { value: minus7, label: '(−3)² i −3²' }
+      - { value: wykladnik, label: 'wykładnik ujemny' }
+  - id: odczyt
+    label: Odczyt
+    type: choice
+    options: [{ value: zasady, label: według zasad }, { value: zly, label: błędny }]
+  - { id: nawiasy, label: Ukryte nawiasy, type: toggle, value: true }
+steps:
+  - title: Daszek to nawias
+    text: 'Pod daszkiem pierwiastka stoi dodawanie. Daszek działa jak nawias (przerywany): pierwiastek wisi pod całą sumą i musi na nią poczekać.'
+    focus: ukryty
+    state: { wyrazenie: pierwiastek, krok: 0, odczyt: zasady, nawiasy: true }
+  - title: Najpierw suma
+    text: '$9 + 16 = 25$, dopiero potem $\sqrt{25} = 5$.'
+    state: { wyrazenie: pierwiastek, krok: 2, odczyt: zasady, nawiasy: true }
+  - title: Inne drzewko, inny wynik
+    text: 'Błędny odczyt $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$ to zupełnie inne drzewko – dwa pierwiastki i dodawanie na końcu.'
+    state: { wyrazenie: pierwiastek, krok: 3, odczyt: zly, nawiasy: true }
+  - title: Mina 1 – minus przy potędze
+    text: 'W $(-3)^2$ minus jest częścią liczby pod potęgą. W $-3^2$ minus wisi pod potęgą i czeka na jej wynik.'
+    focus: drzewko
+    state: { wyrazenie: minus7, krok: 0, odczyt: zasady }
+  - title: 9 i −9
+    text: '$(-3)^2 = (-3) \cdot (-3) = 9$, a $-3^2 = -(3 \cdot 3) = -9$.'
+    state: { wyrazenie: minus7, krok: 2, odczyt: zasady }
+  - title: Mina 2 – wykładnik ujemny
+    text: 'Minus w wykładniku nie robi liczby ujemnej. Policz w pamięci $2^{-3}$ i $\left(\frac{1}{3}\right)^{-2}$, a potem kliknij „Dalej”.'
+    state: { wyrazenie: wykladnik, krok: 0, odczyt: zasady }
+  - title: Odwrotność
+    text: '$2^{-3} = \frac{1}{2^3} = \frac{1}{8}$ i $\left(\frac{1}{3}\right)^{-2} = 3^2 = 9$ – obie liczby są dodatnie.'
+    focus: komunikat
+    state: { wyrazenie: wykladnik, krok: 1, odczyt: zasady }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie tak, jak stoi w zeszycie. Podświetlone jest działanie, które liczymy teraz.'
+  - id: ukryty
+    name: Ukryty nawias
+    text: 'Daszek pierwiastka i kreska ułamkowa obejmują całe wyrażenie jak nawiasy, choć nikt ich nie rysuje.'
+  - id: drzewko
+    name: Drzewko działań
+    text: 'Każde działanie wisi pod liczbami, których potrzebuje. Im niżej, tym później je liczymy.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Ma nad sobą same liczby i jest pierwsze w kolejności działań. Kliknij je, żeby je policzyć.'
+  - id: komunikat
+    name: Powód
+    text: 'Pod drzewkiem: ostatni rachunek, następne działanie i dlaczego właśnie ono.'
+```
+
 ```steps
 title: Cztery piętra kolejności działań (od najwyższego priorytetu)
 steps:
@@ -51,6 +113,67 @@ text: |-
 ## Warsztat: cztery przykłady krok po kroku
 
 Prześledź spokojnie cztery różne typy wyrażeń. Zwróć uwagę, jak czytelny zapis linijka pod linijką chroni przed pomyłką.
+
+```scene
+model: matematyka/kolejnosc-i-nawiasy-drzewko
+title: Warsztat na drzewku
+caption: 'Klikaj „Dalej” albo podświetlone działanie. Zapis u góry to kolejne linijki rachunku. Tryb „Twoja kolej” niczego nie podświetla – to Ty klikasz działanie, które da się teraz policzyć.'
+height: 480
+params: { wyrazenie: przyklad1, krok: 0 }
+controls:
+  - id: wyrazenie
+    label: Przykład
+    type: choice
+    options:
+      - { value: przyklad1, label: 'Przykład 1' }
+      - { value: przyklad3, label: 'Przykład 3' }
+  - { id: zgadnij, label: Twoja kolej, type: toggle, value: false }
+steps:
+  - title: Jedno piętro – trzy działania
+    text: 'W $(-3)^2 - \sqrt{64} + 2^{-1} \cdot 4$ aż trzy działania mają nad sobą same liczby: dwie potęgi i pierwiastek. Wszystkie stoją na tym samym piętrze kolejności.'
+    focus: drzewko
+    state: { wyrazenie: przyklad1, krok: 0, zgadnij: false }
+  - title: Uproszczona linijka
+    text: '$(-3)^2 = 9$, $\sqrt{64} = 8$, $2^{-1} = \frac{1}{2}$. Nowa linijka: $9 - 8 + \frac{1}{2} \cdot 4$.'
+    state: { wyrazenie: przyklad1, krok: 3, zgadnij: false }
+  - title: Mnożenie, potem od lewej
+    text: '$\frac{1}{2} \cdot 4 = 2$, potem $9 - 8 + 2 = 1 + 2 = 3$.'
+    focus: komunikat
+    state: { wyrazenie: przyklad1, krok: 6, zgadnij: false }
+  - title: Przykład 3 – najpierw nawias
+    text: 'W $\left(\frac{1}{3}\right)^{-2} + \sqrt[3]{-27} \cdot (5 - 2^3)$ najpierw wnętrze nawiasu, a w nim potęga: $2^3 = 8$.'
+    focus: nawias
+    state: { wyrazenie: przyklad3, krok: 0, zgadnij: false }
+  - title: Nawias daje −3
+    text: '$5 - 8 = -3$. Wynik z nawiasu to liczba ujemna – w zapisie zostaje w nawiasie: $\cdot (-3)$.'
+    state: { wyrazenie: przyklad3, krok: 2, zgadnij: false }
+  - title: Potęga i pierwiastek
+    text: '$\left(\frac{1}{3}\right)^{-2} = 9$ i $\sqrt[3]{-27} = -3$. Linijka: $9 + (-3) \cdot (-3)$.'
+    state: { wyrazenie: przyklad3, krok: 4, zgadnij: false }
+  - title: Mnożenie i dodawanie
+    text: '$(-3) \cdot (-3) = 9$, a $9 + 9 = 18$.'
+    focus: komunikat
+    state: { wyrazenie: przyklad3, krok: 6, zgadnij: false }
+  - title: Twoja kolej
+    text: 'Przykład 3 jeszcze raz – tym razem nic nie jest podświetlone. Klikaj działania w swojej kolejności; jeśli coś musi poczekać, scena powie dlaczego.'
+    state: { wyrazenie: przyklad3, krok: 0, zgadnij: true }
+parts:
+  - id: zapis
+    name: Linijka rachunku
+    text: 'Po każdym działaniu przepisujemy całą linijkę, zmienia się tylko jedno miejsce.'
+  - id: drzewko
+    name: Drzewko działań
+    text: 'Działanie wisi pod liczbami, których potrzebuje. Te z samymi liczbami nad sobą można liczyć.'
+  - id: nastepne
+    name: Następne działanie
+    text: 'Pierwsze w kolejności spośród działań, które mają nad sobą same liczby.'
+  - id: lisc
+    name: Rząd liczb
+    text: 'Liczby, które już mamy. Policzone działanie wskakuje tu jako nowa liczba.'
+  - id: komunikat
+    name: Powód
+    text: 'Ostatni rachunek, następne działanie i powód – np. „wykładnik ujemny: odwrotność potęgi”.'
+```
 
 ### Przykład 1: Nawias, pierwiastek i wykładnik ujemny
 

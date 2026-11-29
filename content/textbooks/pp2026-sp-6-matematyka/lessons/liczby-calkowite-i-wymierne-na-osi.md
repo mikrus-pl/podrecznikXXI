@@ -32,6 +32,43 @@ Na osi liczbowej obowiązuje jedna, absolutnie niezawodna zasada: **większa lic
 Dlatego przy liczbach dodatnich większa jest ta, która leży dalej od zera (np. $\frac{3}{4} > \frac{1}{2}$). Ale po lewej stronie zera sytuacja **odwraca się jak w lustrze**!
 
 Sprawdźmy słynne pytanie: **dlaczego $-\frac{1}{2} > -\frac{3}{4}$?**
+
+```scene
+model: matematyka/lupa-na-osi
+title: Ćwiartki po lewej stronie zera
+caption: 'Oś od −1 do 0 podzielona na ćwiartki. Przeciągnij zielony punkt – pod osią widać, która z dwóch liczb jest większa. Większa leży zawsze bardziej na prawo.'
+height: 420
+params: { od: -1, do: 0, podzial: 4, lupa: false, punkt: -0.5, drugi: -0.75, skoki: false, wskaz: "" }
+steps:
+  - title: Ćwiartki na minusie
+    text: 'Odcinek od $-1$ do $0$ dzielimy na $4$ równe części. Jedna działka to $\frac{1}{4} = 0{,}25$.'
+    focus: dzialka
+    state: { od: -1, do: 0, podzial: 4, lupa: false, punkt: -0.25, drugi: -2, skoki: false, wskaz: dzialka }
+  - title: Minus jedna druga
+    text: 'Od zera w lewo **dwie** ćwiartki: punkt $-\frac{2}{4} = -\frac{1}{2} = -0{,}5$.'
+    focus: punkt
+    state: { od: -1, do: 0, podzial: 4, lupa: false, punkt: -0.5, drugi: -2, skoki: false, wskaz: "" }
+  - title: Minus trzy czwarte
+    text: 'Do $-\frac{3}{4} = -0{,}75$ trzeba zejść aż **trzy** ćwiartki w lewo – głębiej w stronę mrozu (biały punkt).'
+    focus: drugi
+    state: { od: -1, do: 0, podzial: 4, lupa: false, punkt: -0.5, drugi: -0.75, skoki: false, wskaz: "" }
+  - title: Bliżej zera = większa
+    text: '$-0{,}5$ leży bardziej na prawo, więc $-\frac{1}{2} > -\frac{3}{4}$. Przeciągnij zielony punkt i sprawdź inne ćwiartki.'
+    state: { od: -1, do: 0, podzial: 4, lupa: false, punkt: -0.5, drugi: -0.75, skoki: false, wskaz: "" }
+parts:
+  - id: os
+    name: Oś liczbowa
+    text: 'Grube kreski to liczby całkowite $-1$ i $0$, cieńsze – kolejne ćwiartki.'
+  - id: dzialka
+    name: Działka
+    text: 'Odstęp między sąsiednimi kreskami: $\frac{1}{4} = 0{,}25$.'
+  - id: punkt
+    name: Zielony punkt
+    text: 'Przeciągnij go. W dymku widać, w jakim miejscu osi stoi.'
+  - id: drugi
+    name: Biały punkt
+    text: 'Druga liczba do porównania: $-\frac{3}{4} = -0{,}75$.'
+```
 - Zamieńmy oba ułamki na ćwiartki (albo na zapis dziesiętny):
   $$-\frac{1}{2} = -\frac{2}{4} = -0{,}5 \qquad \text{oraz} \qquad -\frac{3}{4} = -0{,}75$$
 - Od zera w lewo do $-\frac{1}{2}$ robimy tylko **dwa** kroki po ćwiartce, a do $-\frac{3}{4}$ musimy zejść aż **trzy** kroki w lewo – głębiej w stronę mrozu!
@@ -111,6 +148,54 @@ text: |
 ## Odległość dwóch liczb na osi liczbowej
 
 Wróćmy do zimowego poranka w Tatrach: w Zakopanem było $-6{,}5\ ^\circ\text{C}$, a na Kasprowym Wierchu $-11{,}5\ ^\circ\text{C}$. Jaka była różnica temperatur (czyli odległość między tymi punktami na osi liczbowej)?
+
+Zacznijmy od liczb całkowitych – z ułamkami działa to dokładnie tak samo.
+
+```scene
+model: matematyka/termometr-i-os
+title: Odległość przez zero
+caption: 'Przeciągaj oba punkty albo przesuwaj suwaki. Łuki to skoki co jedną kratkę, klamry pod osią – części odległości po obu stronach zera. Scena pracuje na liczbach całkowitych.'
+height: 460
+params: { min: -10, max: 6, tryb: odleglosc, poziomo: true }
+controls:
+  - { id: a, label: Pierwsza liczba, type: slider, min: -10, max: 6, step: 1, value: -5 }
+  - { id: b, label: Druga liczba, type: slider, min: -10, max: 6, step: 1, value: 3 }
+  - { id: poziomo, label: Połóż termometr, type: toggle, value: true }
+steps:
+  - title: Termometr i oś
+    text: 'Na termometrze wyżej = cieplej. Po położeniu termometru „wyżej” zamienia się w „dalej w prawo”.'
+    focus: zwrot
+    state: { a: -5, b: 3, poziomo: false }
+  - title: Od −5 do 3
+    text: 'Policzmy skoki od $-5$ do $3$: najpierw $5$ kratek do zera, potem jeszcze $3$ – razem $8$.'
+    focus: odleglosc
+    state: { a: -5, b: 3, poziomo: true }
+  - title: Większa minus mniejsza
+    text: 'To samo daje odejmowanie: $3 - (-5) = 3 + 5 = 8$. Odejmowanie liczby ujemnej to dodanie liczby przeciwnej.'
+    state: { a: -5, b: 3, poziomo: true }
+  - title: Po jednej stronie zera
+    text: 'Gdy obie liczby są ujemne, nie przechodzimy przez zero: od $-9$ do $-4$ jest $9 - 4 = 5$ kratek, tak jak $-4 - (-9) = 5$.'
+    state: { a: -9, b: -4, poziomo: true }
+  - title: Twoja kolej
+    text: 'Ustaw punkty $-7$ i $2$. Ile kratek je dzieli? Sprawdź odejmowaniem: większa minus mniejsza.'
+    state: { a: -1, b: 1, poziomo: true }
+parts:
+  - id: zero
+    name: Zero
+    text: 'Granica między liczbami ujemnymi i dodatnimi.'
+  - id: punkt
+    name: Pierwsza liczba
+    text: 'Przeciągnij ją po osi.'
+  - id: drugi
+    name: Druga liczba
+    text: 'Też da się ją przeciągać.'
+  - id: odleglosc
+    name: Odległość
+    text: 'Skoki co jedną kratkę i klamry. Gdy po drodze jest zero, odległość rozpada się na dwie części.'
+  - id: zwrot
+    name: Zwrot osi
+    text: 'W tę stronę liczby rosną: na termometrze w górę, na osi w prawo.'
+```
 
 **Odległość** na osi to długość odcinka między dwoma punktami – dlatego jest **zawsze liczbą nieujemną** (większą od zera lub równą $0$, gdy oba punkty leżą w tym samym miejscu).
 

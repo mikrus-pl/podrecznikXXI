@@ -47,6 +47,55 @@ done: Cały Rozdział 1 masz jak na dłoni!
 | **Potęga ułamka dziesiętnego** | $0{,}3^2 = 0{,}9$ | Licz miejsca po przecinku: $0{,}3 \cdot 0{,}3 = \mathbf{0{,}09}$ |
 | **Równorzędność działań** | $24 : 6 \cdot 2 = 24 : 12 = 2$ | Od lewej do prawej: **$24 : 6 \cdot 2 = 4 \cdot 2 = 8$** |
 
+```scene
+model: matematyka/kolejnosc-i-nawiasy-drzewko
+title: Pułapki na drzewku – przypomnij i sprawdź
+caption: 'W krokach „Sprawdź” najpierw odpowiedz w myślach, dopiero potem przejdź dalej albo kliknij „Dalej” w scenie. Drzewko pokazuje, co z czym liczy się najpierw.'
+height: 480
+params: { wyrazenie: od-lewej, krok: 0, zgadnij: true }
+controls:
+  - id: wyrazenie
+    label: Pułapka
+    type: choice
+    options:
+      - { value: od-lewej, label: '24 : 6 · 2' }
+      - { value: ulamek-dwa, label: 'ułamek do potęgi' }
+      - { value: minus7, label: '(−3)² i −3²' }
+  - { id: zgadnij, label: Twoja kolej, type: toggle, value: true }
+steps:
+  - title: Sprawdź – od czego zacząć?
+    text: 'W $24 : 6 \cdot 2$ nic nie jest podświetlone. Kliknij działanie, które liczysz jako pierwsze.'
+    focus: zapis
+    state: { wyrazenie: od-lewej, krok: 0, zgadnij: true, odczyt: zasady }
+  - title: Przypomnij – od lewej do prawej
+    text: 'Dzielenie stoi z lewej, więc idzie pierwsze: $24 : 6 = 4$, potem $4 \cdot 2 = 8$. Drzewko $24 : 12$ pasowałoby do innego zapisu – z nawiasem.'
+    state: { wyrazenie: od-lewej, krok: 2, zgadnij: false, odczyt: zasady }
+  - title: Sprawdź – gdzie wisi wykładnik?
+    text: 'Porównaj drzewka $\left(\frac{2}{3}\right)^2$ i $\frac{2^2}{3}$. Policz w myślach oba wyniki.'
+    focus: drzewko
+    state: { wyrazenie: ulamek-dwa, krok: 0, zgadnij: false, odczyt: zasady }
+  - title: Przypomnij – nawias przy ułamku
+    text: '$\left(\frac{2}{3}\right)^2 = \frac{4}{9}$ – potęga obejmuje cały ułamek. $\frac{2^2}{3} = \frac{4}{3}$ – tylko licznik.'
+    state: { wyrazenie: ulamek-dwa, krok: 1, zgadnij: false, odczyt: zasady }
+  - title: Sprawdź – minus i potęga
+    text: 'Ile to $(-3)^2$, a ile $-3^2$? Odpowiedz w myślach, zanim przejdziesz dalej.'
+    state: { wyrazenie: minus7, krok: 0, zgadnij: false, odczyt: zasady }
+  - title: Przypomnij – minus czeka
+    text: '$(-3)^2 = 9$, bo minus jest w nawiasie pod potęgą. W $-3^2$ minus czeka na wynik potęgi: $-9$.'
+    focus: komunikat
+    state: { wyrazenie: minus7, krok: 2, zgadnij: false, odczyt: zasady }
+parts:
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie z tabeli pułapek. Kliknij w nim działanie, które liczysz teraz.'
+  - id: drzewko
+    name: Drzewko działań
+    text: 'Działanie wisi pod liczbami, których potrzebuje – im niżej, tym później.'
+  - id: komunikat
+    name: Podpowiedź
+    text: 'Gdy klikniesz działanie, które musi poczekać, tu przeczytasz dlaczego.'
+```
+
 ## Fiszki powtórkowe
 
 Przeklikaj wszystkie karty – najpierw odpowiedz w myślach, dopiero potem sprawdź odwrotkę!
