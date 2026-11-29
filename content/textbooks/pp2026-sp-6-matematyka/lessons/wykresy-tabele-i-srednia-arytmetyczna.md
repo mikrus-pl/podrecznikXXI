@@ -33,6 +33,42 @@ Jak czytać wykres liniowy utworzony z tych punktów?
 - **Nachylenie (stromość) linii:** między $6{:}00$ a $9{:}00$ oraz między $9{:}00$ a $12{:}00$ temperatura rosła o $5\ ^\circ\text{C}$ w $3$ godziny (bardzo stromo w górę), a między $15{:}00$ a $18{:}00$ spadła o $4\ ^\circ\text{C}$ w $3$ godziny (najgwałtowniejszy spadek tego dnia).
 - **Odczyt między pomiarami:** ponieważ temperatura zmienia się ciągle, możemy oszacować ją także między godzinami pomiaru – na przykład o $10{:}30$ (w połowie między $9{:}00$ a $12{:}00$) odcinek wykresu przechodzi na wysokości około $12{,}5\ ^\circ\text{C}$.
 
+```scene
+model: matematyka/uczciwa-os
+title: Uczciwa i ucięta oś
+caption: 'Suwak przesuwa początek osi pionowej. Porównaj, ile razy liczby są naprawdę większe, a ile razy wyższe wyglądają słupki.'
+height: 450
+params: { dane: wydatki, start: 0, porownaj: '4,1' }
+controls:
+  - { id: start, label: Oś zaczyna się od, type: slider, min: 0, max: 30, step: 5, value: 0, unit: zł }
+steps:
+  - title: Oś od zera
+    text: 'Wydatki z pięciu miesięcy. W maju $50$ zł, w lutym $20$ zł: $50 : 20 = 2{,}5$, a słupek maja jest dokładnie $2{,}5$ raza wyższy.'
+    focus: porownanie
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+  - title: Ucinamy oś
+    text: 'Oś zaczyna się od $15$ zł. Słupek maja ma teraz wysokość $35$, a lutego tylko $5$ – wygląda na $7$ razy wyższy!'
+    focus: porownanie
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+  - title: Jeszcze wyżej
+    text: 'Od $30$ zł luty i kwiecień w ogóle znikają z wykresu, a małe różnice wyglądają jak przepaść.'
+    focus: os
+    state: { start: 30, wybor: '', porownaj: '4,0' }
+  - title: Najpierw oś, potem wnioski
+    text: 'Wróćmy do zera. Zanim porównasz słupki albo punkty wykresu, sprawdź jednostki i to, od jakiej liczby zaczyna się oś.'
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+parts:
+  - id: os
+    name: Oś pionowa
+    text: 'Podziałka co $5$ zł. Uczciwy wykres zaczyna się od $0$; ucięta oś ma zygzak i inny pierwszy numer.'
+  - id: slupek
+    name: Słupki
+    text: 'Wysokość słupka odpowiada kwocie. Kliknij słupek, żeby odczytać wartość.'
+  - id: porownanie
+    name: Porównanie
+    text: 'Ile razy więcej naprawdę, a ile razy wyższy słupek na rysunku. Przy osi od zera te liczby są równe.'
+```
+
 ```callout
 kind: uwaga
 title: Sprawdź podziałkę na osiach, zanim wyciągniesz wniosek!
@@ -45,6 +81,64 @@ text: |-
 Wyobraź sobie trzy wieże ułożone z klocków: pierwsza ma $3$ klocki, druga $5$ klocków, a trzecia $7$ klocków. Jeśli przełożysz klocki z najwyższej wieży na najniższą tak, aby wszystkie trzy wieże miały **identyczną wysokość**, to każda z nich będzie miała dokładnie **$5$ klocków**!
 
 Dlaczego? Bo razem mamy $3 + 5 + 7 = 15$ klocków, a dzieląc je po równo na $3$ wieże, dostajemy $15 : 3 = 5$. Właśnie tym jest **średnia arytmetyczna**!
+
+Na scenie to samo wyrównywanie na czterech wieżach i na wydatkach z tygodnia – przesuń suwak i patrz, jak wędrują klocki.
+
+```scene
+model: matematyka/wyrownywanie-wiez
+title: Średnia – wyrównujemy wieże
+caption: 'Suwak przenosi klocki z wyższych wież na niższe, aż wszystkie staną na jednym poziomie. Przełącznik dodaje jedną bardzo wysoką wieżę.'
+height: 460
+params: { zestaw: wieze }
+controls:
+  - id: zestaw
+    label: Dane
+    type: choice
+    options: [{ value: wieze, label: cztery wieże }, { value: oliwia, label: 'wydatki: 1 klocek = 5 zł' }]
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: odstajaca, label: Jedna bardzo wysoka wieża, type: toggle, value: false }
+steps:
+  - title: Cztery wieże
+    text: 'Wieże mają $2$, $5$, $3$ i $6$ klocków. Na pierwszy rzut oka trudno powiedzieć, ile to „przeciętnie”.'
+    focus: wieze
+    state: { zestaw: wieze, postep: 0, odstajaca: false }
+  - title: Przenosimy klocki
+    text: 'Zdejmujemy klocki z najwyższych wież i kładziemy na najniższe.'
+    focus: klocek
+    state: { zestaw: wieze, postep: 50, odstajaca: false }
+  - title: Równy poziom
+    text: 'Każda wieża ma teraz $4$ klocki: $(2 + 5 + 3 + 6) : 4 = 16 : 4 = 4$. To **średnia arytmetyczna**.'
+    focus: poziom
+    state: { zestaw: wieze, postep: 100, odstajaca: false }
+  - title: Kontrola
+    text: 'Suma się nie zmieniła, a poziom $4$ leży między najniższą wieżą ($2$) a najwyższą ($6$) – tak jest zawsze.'
+    focus: suma
+    state: { zestaw: wieze, postep: 100, odstajaca: false }
+  - title: Wydatki z tygodnia
+    text: 'Teraz jeden klocek to $5$ zł. Przez pięć dni ktoś wydaje po $5$ zł – średnia to oczywiście $5$ zł.'
+    focus: wieze
+    state: { zestaw: oliwia, postep: 0, odstajaca: false }
+  - title: Jedna skrajna liczba
+    text: 'W piątek wydatek wynosi aż $80$ zł. Po wyrównaniu każdy dzień ma po $20$ zł: $(4 \cdot 5 + 80) : 5 = 100 : 5 = 20$ – choć w cztery dni wydano tylko po $5$ zł.'
+    focus: poziom
+    state: { zestaw: oliwia, postep: 100, odstajaca: true }
+parts:
+  - id: wieze
+    name: Wieże
+    text: 'Każda wieża to jedna liczba z zestawu – tyle klocków, ile wynosi ta liczba.'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Klocki wędrują z wyższych wież na niższe. Żadnego nie dokładamy i żadnego nie wyrzucamy.'
+  - id: poziom
+    name: Poziom średniej
+    text: 'Wysokość, na której wszystkie wieże się zrównały: suma podzielona przez liczbę wież – **średnia arytmetyczna**.'
+  - id: suma
+    name: Suma
+    text: 'Łączna liczba klocków. Przenoszenie jej nie zmienia.'
+  - id: odstajaca
+    name: Wartość odstająca
+    text: 'Jedna wieża dużo wyższa od pozostałych. Jej klocki rozchodzą się po wszystkich wieżach i mocno podnoszą średnią.'
+```
 
 ```callout
 kind: definicja

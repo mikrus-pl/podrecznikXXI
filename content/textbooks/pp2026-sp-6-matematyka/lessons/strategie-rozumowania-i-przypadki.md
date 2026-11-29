@@ -17,6 +17,46 @@ Wyobraź sobie, że ktoś na przerwie mówi bardzo pewnym głosem: *„Każda li
 
 Czy musisz sprawdzić tysiąc kolejnych liczb, żeby ocenić, czy to zdanie jest prawdziwe? Skądże! Wystarczy jeden jedyny celny strzał: **liczba $9$**. Jest nieparzysta, jest większa od $1$, ale dzieli się przez $3$ ($9 = 3 \cdot 3$), więc **nie jest** liczbą pierwszą. Jedno zdanie właśnie rozłożyło całe twierdzenie na łopatki!
 
+```scene
+model: matematyka/sito-eratostenesa
+title: Szukamy kontrprzykładów sitem
+caption: 'Suwak prowadzi sito krok po kroku. Obwiedzione na różowo liczby to kontrprzykłady: nieparzyste, a jednak złożone.'
+height: 480
+params: { do: 50, etap: 0 }
+controls:
+  - { id: etap, label: Krok sita, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Najpierw przykłady
+    text: 'Liczby $3$, $5$ i $7$ są nieparzyste i pierwsze. Czy tak jest z **każdą** liczbą nieparzystą większą od $1$? Sprawdźmy wszystkie do $50$.'
+    focus: przebierancy
+    state: { do: 50, etap: 0, zaznacz: [3, 5, 7] }
+  - title: Odpadają parzyste
+    text: 'Skoki co $2$ wykreślają liczby parzyste (oprócz samej $2$). W grze zostają liczby nieparzyste – czy wszystkie przetrwają?'
+    focus: skoki
+    state: { do: 50, etap: 2 }
+  - title: Pierwszy kontrprzykład
+    text: 'Skoki co $3$ wykreślają $9 = 3 \cdot 3$. Liczba $9$ jest nieparzysta, a nie jest pierwsza – **jeden** taki przykład obala całe zdanie.'
+    focus: przebierancy
+    state: { do: 50, etap: 3, zaznacz: [9] }
+  - title: Wszystkie kontrprzykłady do 50
+    text: 'Po przesianiu zostały tylko liczby pierwsze. Obwiedzionych liczb nieparzystych i złożonych jest aż $10$ – a wystarczyłaby jedna.'
+    focus: przebierancy
+    state: { do: 50, etap: 6, zaznacz: [9, 15, 21, 25, 27, 33, 35, 39, 45, 49] }
+parts:
+  - id: pierwsze
+    name: Liczby pierwsze
+    text: 'Zakreślone w kółko. Mają dokładnie dwa dzielniki.'
+  - id: skreslone
+    name: Liczby złożone
+    text: 'Wykreślone, bo są wielokrotnością mniejszej liczby pierwszej.'
+  - id: skoki
+    name: Skoki
+    text: 'Łuki pokazują, jak skaczemy co $p$ po tablicy i wykreślamy każde lądowanie.'
+  - id: licznik
+    name: Licznik
+    text: 'Ile liczb pierwszych, ile skreślonych i ile jeszcze nie sprawdzono.'
+```
+
 Na tej lekcji poznasz pięć ulubionych strategii, którymi posługują się matematycy, gdy spotykają zupełnie nowe, nietypowe zadanie – bez gotowego szablonu z podręcznika.
 
 ## Strategia 1: Przykłady, kontrprzykłady i jasne uzasadnianie
@@ -79,6 +119,50 @@ Gdy nie od razu widzisz równanie, nie stój w miejscu! Zrób jedną rozsądną 
 ## Strategia 4: Rozumowanie proporcjonalne – skróty w rachunkach i zakupach
 
 Rozumowanie proporcjonalne polega na dostrzeganiu równych krotności – oszczędza mnóstwo czasu zarówno w sklepie, jak i w rachunkach w pamięci!
+
+Na scenie trik „jedną liczbę mnóż, drugą dziel przez tyle samo” na prostokącie z płytek.
+
+```scene
+model: matematyka/tabela-proporcji
+title: Połowa rzędów, dwa razy dłuższe rzędy
+caption: 'Prostokąt z płytek tnie się na pół, a druga połowa staje obok. Kształt się zmienia, liczba płytek – nie.'
+height: 440
+params: { tryb: mnozenie }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options: [{ value: 16x25, label: '16 · 25' }, { value: 12x25, label: '12 · 25' }, { value: 18x50, label: '18 · 50' }]
+  - { id: etap, label: Ile razy przecięto, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: 16 rzędów po 25
+    text: '$16 \cdot 25$ to prostokąt z $16$ rzędów po $25$ płytek. Przerywana kreska tnie go na pół.'
+    state: { przyklad: 16x25, etap: 0 }
+  - title: Połowa staje obok
+    text: 'Dolna połowa przesuwa się obok górnej: $8$ rzędów po $50$. Pierwszą liczbę podzieliliśmy przez $2$, drugą pomnożyliśmy przez $2$.'
+    state: { przyklad: 16x25, etap: 1 }
+  - title: Jeszcze raz
+    text: '$16 \cdot 25 = 8 \cdot 50 = 4 \cdot 100 = 400$. Na końcu mnożymy przez $100$ – w pamięci, w sekundę.'
+    focus: lancuch
+    state: { przyklad: 16x25, etap: 2 }
+  - title: Ta sama sztuczka
+    text: '$12 \cdot 25 = 6 \cdot 50 = 3 \cdot 100 = 300$. Tak samo w lekcji: $35 \cdot 16 = 70 \cdot 8 = 560$.'
+    focus: lancuch
+    state: { przyklad: 12x25, etap: 2 }
+parts:
+  - id: prostokat
+    name: Prostokąt z płytek
+    text: 'Liczba płytek to wynik mnożenia: rzędy · płytki w rzędzie.'
+  - id: polowa
+    name: Cięcie na pół
+    text: 'Rzędów robi się $2$ razy mniej, a płytek w rzędzie – $2$ razy więcej.'
+  - id: wymiary
+    name: Wymiary
+    text: 'Liczby przy bokach to dwa czynniki. Pod spodem – ile płytek jest razem.'
+  - id: lancuch
+    name: Łańcuch równości
+    text: 'Jedną liczbę dzielimy przez $2$, drugą mnożymy przez $2$ – wynik się nie zmienia.'
+```
 
 - **W zakupach i przepisach:** jeśli $3$ zeszyty kosztują $14\ \text{zł}$, ile kosztuje $12$ takich zeszytów? Nie musisz wyliczać ułamkowej ceny jednego zeszytu ($14 : 3 = 4{,}666\dots$)! Zauważ, że $12$ zeszytów to dokładnie **$4$ razy więcej** niż $3$ zeszyty, więc zapłacisz **$4 \cdot 14 = 56\ \text{zł}$**!
 - **Sprytne mnożenie (jedną liczbę mnóż, drugą dziel przez tyle samo):**

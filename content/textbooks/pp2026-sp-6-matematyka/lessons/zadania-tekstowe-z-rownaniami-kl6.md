@@ -14,6 +14,54 @@ keywords: [zadanie tekstowe, układanie równania, etapy rozwiązania, weryfikac
 
 Wyobraź sobie taką zabawę liczbową: „Pomyśl o pewnej liczbie. Pomnóż ją przez $3$, dodaj $8$, a otrzymasz **$29$**. O jakiej liczbie była mowa?”
 
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Zagadka od końca
+caption: 'Maszyna wykonała działania z zagadki. Cofaj je przyciskiem w scenie – od ostatniego do pierwszego.'
+height: 460
+params: { tryb: rownanie, dzialania: '*3 +8 =29' }
+controls:
+  - id: dzialania
+    label: Zadanie
+    type: choice
+    options:
+      - { value: '*3 +8 =29', label: 'zagadka: 3x + 8 = 29' }
+      - { value: '*4 +26 =54', label: 'zakupy Filipa: 4x + 26 = 54' }
+steps:
+  - title: Zagadka jako łańcuch
+    text: 'Pomyślana liczba trafia do pudełka $x$. Maszyna mnoży ją przez $3$, dodaje $8$ i pokazuje $29$. Zapis: $3x + 8 = 29$.'
+    focus: dzialania
+    state: { dzialania: '*3 +8 =29', etap: 0 }
+  - title: Cofamy dodawanie
+    text: 'Ostatnie było $+8$, więc odejmujemy $8$ od obu stron: $3x = 21$.'
+    focus: cofanie
+    state: { dzialania: '*3 +8 =29', etap: 1 }
+  - title: Cofamy mnożenie
+    text: 'Trzy razy $x$ to $21$, więc dzielimy obie strony przez $3$: $x = 7$.'
+    focus: pudelko
+    state: { dzialania: '*3 +8 =29', etap: 2 }
+  - title: Sprawdzenie w zagadce
+    text: '$7 \cdot 3 + 8 = 21 + 8 = 29$ – dokładnie tyle, ile podano w zagadce.'
+    focus: sprawdzenie
+    state: { dzialania: '*3 +8 =29', etap: 3 }
+parts:
+  - id: pudelko
+    name: Pudełko x
+    text: 'Szukana liczba – **niewiadoma**. Otwiera się dopiero wtedy, gdy zdejmiemy wszystkie działania.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Co zrobiono z liczbą z pudełka, po kolei. Ostatnie działanie stoi najbliżej wyniku – i to je zdejmujemy pierwsze.'
+  - id: wynik
+    name: Prawa strona
+    text: 'Znany wynik całego łańcucha – prawa strona równania.'
+  - id: zapis
+    name: Dziennik ruchów
+    text: 'Kolejne równania. Pionowa kreska i działanie, np. $\mid -7$, mówią, co zrobiliśmy z **obiema** stronami.'
+  - id: przyciski
+    name: Ruch
+    text: 'Zdejmuje ostatnie działanie z obu stron naraz. Na końcu – sprawdzenie $L = P$.'
+```
+
 Zamiast strzelać na ślepo, możemy zamienić tę zagadkę w jedno krótkie równanie. Oznaczmy tajemniczą liczbę przez **$x$**:
 - mnożymy przez $3$: $3x$,
 - dodajemy $8$: $3x + 8$,
@@ -49,6 +97,68 @@ done: 'Masz gotowy schemat na niemal każde zadanie tekstowe!'
 ```
 
 ## Trzy typy zadań z życia – rozwiązujemy razem!
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Rysunek do zadania – pudełka x
+caption: 'Pudełka x są narysowane w skali. Przycisk „Dalej” w scenie prowadzi przez etapy: dane, niewiadoma, wyrażenia, równanie, rozwiązanie i sprawdzenie w treści.'
+height: 460
+params: { tryb: pudelka, zadanie: zeszyty, etap: 3 }
+controls:
+  - id: zadanie
+    label: Zadanie
+    type: choice
+    options: [{ value: zeszyty, label: zeszyty Filipa }, { value: kasztany, label: kasztany }, { value: dzialka, label: działka }]
+steps:
+  - title: 1. Dane
+    text: 'Filip kupił $4$ jednakowe zeszyty i piórnik za $26$ zł, a zapłacił $54$ zł. Cena zeszytu jest nieznana – na rysunku cztery pudełka ze znakiem zapytania.'
+    focus: stale
+    state: { zadanie: zeszyty, etap: 0 }
+  - title: 2. Niewiadoma
+    text: 'Literą $x$ oznaczamy cenę jednego zeszytu w złotych. Wszystkie cztery pudełka są takie same.'
+    focus: pudelka
+    state: { zadanie: zeszyty, etap: 2 }
+  - title: 3. Równanie
+    text: 'Cztery pudełka to $4x$, razem z piórnikiem $4x + 26$. Klamra mówi, że to $54$ zł: $4x + 26 = 54$.'
+    focus: klamra
+    state: { zadanie: zeszyty, etap: 3 }
+  - title: 4. Rozwiązanie
+    text: 'Zabieramy piórnik z obu stron ($\mid -26$): $4x = 28$. Dzielimy na $4$ równe pudełka ($\mid :4$): $x = 7$.'
+    focus: zapis
+    state: { zadanie: zeszyty, etap: 5 }
+  - title: 5. Sprawdzenie w treści
+    text: 'Cztery zeszyty po $7$ zł to $28$ zł, a z piórnikiem $54$ zł. Cena jest dodatnia i realna. Jeden zeszyt kosztował $7$ zł.'
+    focus: sprawdzenie
+    state: { zadanie: zeszyty, etap: 6 }
+  - title: Kasztany – dwa rzędy pudełek
+    text: 'Antek ma $x$ kasztanów. Zuzia ma $2$ razy więcej – dwa takie same pudełka, czyli $2x$. Razem mają $42$.'
+    focus: pudelka
+    state: { zadanie: kasztany, etap: 2 }
+  - title: Łączymy pudełka
+    text: 'Jedno pudełko i dwa takie same to trzy pudełka: $x + 2x = 3x = 42$. Jedno pudełko: $42 : 3 = 14$, więc Zuzia ma $28$.'
+    focus: zapis
+    state: { zadanie: kasztany, etap: 4 }
+  - title: Działka – półobwód
+    text: 'Krótszy bok to $x$, dłuższy $x + 3$, a razem dają połowę obwodu: $17$ m. Z $2x + 3 = 17$ wychodzi $x = 7$ m, a dłuższy bok ma $10$ m.'
+    focus: zapis
+    state: { zadanie: dzialka, etap: 5 }
+parts:
+  - id: pudelka
+    name: Pudełka x
+    text: 'Każde pudełko to ta sama nieznana liczba $x$. Szerokość pudełka jest w skali – po rozwiązaniu widać w nim liczbę.'
+  - id: stale
+    name: Znana liczba
+    text: 'Kawałek, którego wartość znamy z treści (piórnik, $3$ m więcej). Przy rozwiązywaniu odejmujemy go od obu stron.'
+  - id: klamra
+    name: Klamra – razem
+    text: 'Ile wynosi wszystko razem. To zdanie z treści daje znak $=$ w równaniu.'
+  - id: zapis
+    name: Równanie i rozwiązanie
+    text: 'Równanie odczytane z rysunku i kolejne kroki metody równowagi.'
+  - id: przyciski
+    name: Dalej
+    text: 'Następny etap rozwiązania. „Od nowa” wraca do samych danych.'
+```
 
 ### Przykład 1: Zakupy z jedną opłatą stałą
 

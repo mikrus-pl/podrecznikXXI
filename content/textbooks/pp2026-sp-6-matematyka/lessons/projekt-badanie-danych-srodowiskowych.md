@@ -27,6 +27,53 @@ Możesz skorzystać z jednej z trzech gotowych propozycji albo wspólnie z naucz
 | **2. Tydzień z wodomierzem lub kranem** | Odczyty domowego wodomierza przez $7$ dni albo pomiar czasu i zużycia wody podczas mycia zębów / rąk | **Średnie dzienne zużycie wody** na jedną osobę (w litrach i $\text{m}^3$) oraz roczna oszczędność po zmianie nawyku |
 | **3. Drugie śniadanie bez plastiku i segregacja** | $5$-dniowa obserwacja w klasie: ile jednorazowych opakowań / butelek trafia do kosza vs ile osób ma bidon i pudełko wielorazowe | **Średnia dzienna liczba odpadów** na ucznia, projekcja na miesiąc i rok szkolny, skala oszczędności |
 
+Tak może wyglądać Temat 2 po zebraniu danych: tydzień zużycia wody pewnej rodziny (jeden klocek to $10$ litrów).
+
+```scene
+model: matematyka/wyrownywanie-wiez
+title: Tydzień z wodomierzem
+caption: 'Wybierz tydzień i przesuń suwak – dni wyrównują się do średniej, a suma tygodnia się nie zmienia.'
+height: 460
+params: { zestaw: woda1 }
+controls:
+  - id: zestaw
+    label: Tydzień
+    type: choice
+    value: woda1
+    options: [{ value: woda1, label: 1 – zwykły }, { value: woda2, label: 2 – po zmianie nawyków }]
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+steps:
+  - title: Siedem dni, siedem wież
+    text: 'Każdy dzień to wieża z klocków po $10\ \text{l}$. Najwyższa jest sobota – $620\ \text{l}$.'
+    focus: wieze
+    state: { zestaw: woda1, postep: 0 }
+  - title: Średnie dzienne zużycie
+    text: 'Po wyrównaniu każdy dzień ma $510\ \text{l}$: suma tygodnia $3570\ \text{l}$ podzielona przez $7$ dni.'
+    focus: poziom
+    state: { zestaw: woda1, postep: 100 }
+  - title: Tydzień po zmianie nawyków
+    text: 'W drugim tygodniu suma to $2940\ \text{l}$, a średnia $2940 : 7 = 420\ \text{l}$ – o $90\ \text{l}$ mniej każdego dnia.'
+    focus: poziom
+    state: { zestaw: woda2, postep: 100 }
+  - title: Policzalny wniosek
+    text: 'Dla rodziny to $90\ \text{l}$ dziennie, czyli w roku $365 \cdot 90 = 32\,850\ \text{l}$ – prawie $33\ \text{m}^3$ wody. Taki wniosek z liczbą kończy dobry projekt.'
+    focus: suma
+    state: { zestaw: woda2, postep: 100 }
+parts:
+  - id: wieze
+    name: Wieże
+    text: 'Każda wieża to jedna liczba z zestawu – tyle klocków, ile wynosi ta liczba.'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Klocki wędrują z wyższych wież na niższe. Żadnego nie dokładamy i żadnego nie wyrzucamy.'
+  - id: poziom
+    name: Poziom średniej
+    text: 'Wysokość, na której wszystkie wieże się zrównały: suma podzielona przez liczbę wież – **średnia arytmetyczna**.'
+  - id: suma
+    name: Suma
+    text: 'Łączna liczba klocków. Przenoszenie jej nie zmienia.'
+```
+
 ## Wzorcowa mini-analiza – zobacz, jak to wygląda na liczbach!
 
 Spójrz na przykładowe opracowanie **Tematu 1** dla $20$-osobowej klasy VI. Zespół przeprowadził krótką ankietę i użył uśrednionych wskaźników emisji (pieszo i rower: $0\ \text{g}\ \text{CO}_2/\text{km}$, autobus miejski: ok. $70\ \text{g}\ \text{CO}_2$ na pasażera na $\text{km}$, samochód osobowy z jednym uczniem: ok. $160\ \text{g}\ \text{CO}_2/\text{km}$):
@@ -46,6 +93,55 @@ Jakie wnioski wyciągnął zespół z tej jednej tabeli?
 4. **Konkretna rekomendacja:** jeśli w ciepłych miesiącach ($80$ dni szkolnych) choćby $3$ osoby z grupy samochodowej (po $0{,}96\ \text{kg}\ \text{CO}_2$ dziennie każda) przesiądą się na rower, klasa zmniejszy emisję aż o $3 \cdot 0{,}96 \cdot 80 = 230{,}4\ \text{kg}\ \text{CO}_2$!
 
 ## Przewodnik wykonania projektu – sześć kroków do sukcesu
+
+Zanim zbierzesz własne dane, zobacz na przykładzie klasy IVa i ankiety o dojazdach do szkoły, jak surowe odpowiedzi zamieniają się w tabelę i diagram.
+
+```scene
+model: matematyka/plotki-i-diagram
+title: Od ankiety do diagramu
+caption: 'Kliknij „następna odpowiedź” – karteczka trafia do tabeli jako kreska, a słupek rośnie. Kliknięcie wiersza dokłada głos bez karteczki: patrz, co pokaże kontrola sumy.'
+height: 460
+params: { n: 0, plotki: true }
+controls:
+  - { id: n, label: Przeczytane karteczki, type: slider, min: 0, max: 25, step: 1, value: 0 }
+  - { id: plotki, label: Zliczaj płotkami po 5, type: toggle, value: true }
+steps:
+  - title: Surowe dane
+    text: 'Każda karteczka to odpowiedź jednej osoby: P – pieszo, R – rower lub hulajnoga, A – autobus lub tramwaj, S – samochód. Z takiej kupki nic jeszcze nie widać.'
+    focus: karteczki
+    state: { n: 0, plotki: true, wskaz: '' }
+  - title: Porządkujemy w tabeli
+    text: 'Czytamy karteczki po kolei: każda to jedna kreska przy swojej kategorii. Co piąta kreska zamyka płotek po $5$.'
+    focus: tabela
+    state: { n: 10, plotki: true, wskaz: plotek }
+  - title: Kontrola danych
+    text: 'Suma z tabeli musi się równać liczbie karteczek: $11 + 5 + 5 + 4 = 25$. Tak sprawdzamy, czy nikt nie zniknął i nikt nie jest policzony dwa razy.'
+    focus: suma
+    state: { n: 25, plotki: true, wskaz: '' }
+  - title: Wykres
+    text: 'Diagram słupkowy pokazuje to samo co tabela – od razu widać, czego jest najwięcej. Oś zaczyna się od zera i ma równą podziałkę.'
+    focus: diagram
+    state: { n: 25, plotki: true, wskaz: '' }
+  - title: Twoja kolej – pomyłka w danych
+    text: 'Kliknij dwa razy dowolny wiersz tabeli, jakby ktoś wpisał odpowiedź podwójnie. Kontrola sumy od razu wykryje błąd.'
+    state: { n: 25, plotki: true, wskaz: '' }
+parts:
+  - id: karteczki
+    name: Surowe odpowiedzi
+    text: '25 karteczek z ankiety. Przeczytane są przekreślone.'
+  - id: tabela
+    name: Tabela liczebności
+    text: 'Każda karteczka to jedna kreska przy swojej kategorii. Kliknij wiersz, żeby dołożyć głos.'
+  - id: suma
+    name: Kontrola sumy
+    text: 'Suma głosów z tabeli ma się równać liczbie karteczek. Jeśli nie – w danych jest błąd.'
+  - id: diagram
+    name: Diagram słupkowy
+    text: 'Wysokość słupka = liczba osób. Oś zaczyna się od zera, podziałka jest równa.'
+  - id: przyciski
+    name: Następna odpowiedź
+    text: 'Czyta jedną karteczkę. „Od nowa” wraca do surowych danych.'
+```
 
 ```steps
 title: Plan pracy nad własnym badaniem statystycznym

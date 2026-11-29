@@ -14,6 +14,75 @@ keywords: [wartość wyrażenia algebraicznego, podstawianie, liczby ujemne, uł
 
 Wyobraź sobie wyrażenie algebraiczne jak maszynę liczącą z napisem na obudowie, na przykład **$3x + 5$**. Dopóki nic nie wrzucisz do otworu podpisanego $x$, maszyna czeka w gotowości. W chwili, gdy wrzucisz liczbę **$4$**, maszyna wykonuje swój przepis – mnoży przez $3$ i dodaje $5$ – a na ekranie wyświetla wynik **$17$**.
 
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Maszyna liczy wartość wyrażenia
+caption: 'Wybierz wyrażenie i liczbę w pudełku. Gdy rachunek nie jest skończony, przycisk w scenie liczy następne działanie.'
+height: 460
+params: { tryb: maszyna, dzialania: '*3 +5' }
+controls:
+  - id: dzialania
+    label: Wyrażenie
+    type: choice
+    options:
+      - { value: '*3 +5', label: 3x + 5 }
+      - { value: '*4', label: 4x }
+      - { value: '*2 +3', label: 2x + 3 }
+      - { value: 'a|10-', label: 10 − a }
+      - { value: 'y|*3 12-', label: 12 − 3y }
+      - { value: '*6 -1,5', label: '6x − 1,5' }
+      - { value: 'a|*2 +6 :3', label: '(2a + 6) : 3' }
+  - { id: x, label: Liczba w pudełku, type: slider, min: -6, max: 10, step: 0.5, value: 4 }
+  - id: pulapka
+    label: Typowy błąd
+    type: choice
+    options: [{ value: brak, label: ukryj }, { value: sklej, label: sklejone cyfry }, { value: nawias, label: zgubiony minus }]
+steps:
+  - title: Przepis na obudowie
+    text: 'Maszyna z napisem $3x + 5$ liczbę z pudełka mnoży przez $3$, a potem dodaje $5$. Puste pudełko jest podpisane literą $x$.'
+    focus: dzialania
+    state: { dzialania: '*3 +5', litera: true, pulapka: brak }
+  - title: Wrzucamy 4
+    text: 'W miejsce litery wpisujemy $4$ i przywracamy kropkę: $3 \cdot 4 + 5$. Kliknij w scenie „policz” – maszyna wykona pierwsze działanie.'
+    focus: pudelko
+    state: { dzialania: '*3 +5', x: 4, etap: 0, pulapka: brak }
+  - title: Wartość wyrażenia
+    text: 'Najpierw mnożenie, potem dodawanie: $3 \cdot 4 + 5 = 12 + 5 = 17$. Liczba $17$ to **wartość** wyrażenia $3x + 5$ dla $x = 4$.'
+    focus: wynik
+    state: { dzialania: '*3 +5', x: 4, pulapka: brak }
+  - title: 'Pułapka 1: sklejone cyfry'
+    text: 'Dla $x = 7$ zapis $4x$ to $4 \cdot 7 = 28$, a nie $47$. Ukryta kropka mnożenia musi wrócić.'
+    focus: zapis
+    state: { dzialania: '*4', x: 7, pulapka: sklej }
+  - title: 'Pułapka 2: liczba ujemna w nawiasie'
+    text: 'Dla $x = -4$: $2 \cdot (-4) + 3 = -8 + 3 = -5$. Nawias chroni minus liczby z pudełka.'
+    focus: zapis
+    state: { dzialania: '*2 +3', x: -4, pulapka: brak }
+  - title: Odejmujemy liczbę ujemną
+    text: 'Dla $a = -3$ bez nawiasu wychodzi błędne $10 - 3 = 7$. Z nawiasem: $10 - (-3) = 10 + 3 = 13$.'
+    focus: zapis
+    state: { dzialania: 'a|10-', x: -3, pulapka: nawias }
+  - title: Ułamek dziesiętny w pudełku
+    text: 'Do pudełka można włożyć także ułamek: $6 \cdot 0{,}5 - 1{,}5 = 3 - 1{,}5 = 1{,}5$.'
+    state: { dzialania: '*6 -1,5', x: 0.5, pulapka: brak }
+  - title: Kreska ułamkowa jak nawias
+    text: 'W $\frac{2a + 6}{3}$ najpierw liczymy cały licznik, potem dzielimy: $\frac{2 \cdot 4{,}5 + 6}{3} = \frac{15}{3} = 5$.'
+    state: { dzialania: 'a|*2 +6 :3', x: 4.5, pulapka: brak }
+parts:
+  - id: pudelko
+    name: Pudełko z literą
+    text: 'Miejsce na liczbę. Zamknięte pudełko podpisujemy literą – to **zmienna**. Otwarte pokazuje liczbę, którą do niego włożono.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Działania wykonywane po kolei na liczbie z pudełka. W okienkach – wynik po każdym działaniu albo kawałek wyrażenia.'
+  - id: wynik
+    name: Wynik
+    text: 'To, co wychodzi z całego łańcucha: z literą w pudełku – **wyrażenie algebraiczne**, z liczbą – jego **wartość**.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie, podstawienie liczby (z kropką mnożenia i nawiasem przy liczbie ujemnej) i kolejne rachunki.'
+```
+
 Liczbę, którą otrzymujemy po wstawieniu konkretnej wartości w miejsce litery (lub liter) i wykonaniu wszystkich działań, nazywamy **wartością liczbową wyrażenia algebraicznego**.
 
 ```callout
@@ -84,6 +153,50 @@ text: |-
 Obliczenie wartości wzoru nabiera prawdziwego sensu dopiero wtedy, gdy zinterpretujemy otrzymaną liczbę w kontekście świata rzeczywistego. Zobacz dwa przykłady!
 
 ### Przykład 1: Temperatura w górach (wynik ujemny ma sens!)
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Temperatura w górach ze wzoru
+caption: 'Przesuń suwak wysokości. Każdy kilometr w górę to 6 °C mniej; wynik poniżej zera oznacza mróz.'
+height: 460
+params: { tryb: maszyna, dzialania: 'T=h|*6 14-', jedn: '°C', podpis: temperatura }
+controls:
+  - id: dzialania
+    label: Temperatura w mieście
+    type: choice
+    options: [{ value: 'T=h|*6 14-', label: '14 °C' }, { value: 'T=h|*6 10-', label: '10 °C' }]
+  - { id: x, label: 'Wysokość h (km)', type: slider, min: 0, max: 3, step: 0.5, value: 0 }
+steps:
+  - title: Na dole, w mieście
+    text: 'Dla $h = 0$: $T = 14 - 6 \cdot 0 = 14$, czyli $14^\circ\text{C}$ – tyle pokazuje termometr w Zakopanem.'
+    focus: pudelko
+    state: { dzialania: 'T=h|*6 14-', x: 0 }
+  - title: Kilometr wyżej
+    text: 'Dla $h = 1$ najpierw mnożenie $6 \cdot 1 = 6$, potem odejmowanie: $14 - 6 = 8$, czyli $8^\circ\text{C}$.'
+    focus: dzialania
+    state: { dzialania: 'T=h|*6 14-', x: 1 }
+  - title: Trzy kilometry
+    text: 'Dla $h = 3$: $14 - 6 \cdot 3 = 14 - 18 = -4$. Wynik ujemny to mróz $-4^\circ\text{C}$, choć w mieście jest ciepło.'
+    focus: wynik
+    state: { dzialania: 'T=h|*6 14-', x: 3 }
+  - title: Inny dzień
+    text: 'W mieście $10^\circ\text{C}$, wysokość $2{,}5\ \text{km}$: $10 - 6 \cdot 2{,}5 = 10 - 15 = -5$, czyli $-5^\circ\text{C}$.'
+    focus: zapis
+    state: { dzialania: 'T=h|*6 10-', x: 2.5 }
+parts:
+  - id: pudelko
+    name: Wysokość h
+    text: 'Pudełko $h$ – o ile kilometrów wznosimy się ponad miasto.'
+  - id: dzialania
+    name: Łańcuch wzoru
+    text: 'Najpierw $6 \cdot h$ (o tyle stopni chłodniej), potem odejmujemy to od temperatury w mieście.'
+  - id: wynik
+    name: Temperatura T
+    text: 'Wynik w stopniach Celsjusza. Liczba ujemna oznacza mróz.'
+  - id: zapis
+    name: Zapis
+    text: 'Wzór, podstawienie wysokości i kolejne rachunki.'
+```
 
 W dolnych warstwach atmosfery wraz ze wzrostem wysokości powietrze robi się coraz chłodniejsze – w przybliżeniu o $6^\circ\text{C}$ na każdy kilometr w górę. Temperaturę $T$ (w stopniach Celsjusza) na wysokości $h$ kilometrów ponad miastem można oszacować wzorem:
 

@@ -36,6 +36,59 @@ text: |-
 
 ## Złota zasada równowagi i operacje odwrotne
 
+```scene
+model: matematyka/waga-rownan
+title: 'Waga: x + 7 = 15'
+caption: 'Klikaj ruchy pod wagą. Spróbuj też zdjąć odważniki tylko z jednej strony i zobacz, co się stanie.'
+height: 460
+params: { tryb: rownanie, rownanie: 'x+7=15' }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options: [{ value: 'x+7=15', label: 'x + 7 = 15' }, { value: '2x+5=17', label: '2x + 5 = 17' }, { value: '3x=24', label: '3x = 24' }]
+  - { id: zajrzyj, label: Zajrzyj do pudełek, type: toggle, value: false }
+steps:
+  - title: Równowaga
+    text: 'Pudełko $x$ i $7$ odważników po lewej, $15$ po prawej. Belka stoi poziomo: $x + 7 = 15$.'
+    focus: belka
+    state: { rownanie: 'x+7=15', krok: 0, blad: false, zajrzyj: false }
+  - title: Tylko z jednej strony?
+    text: 'Zdejmujemy $7$ odważników tylko z lewej szalki. Prawa jest teraz cięższa – waga się przechyla, a w zapisie pojawia się $\neq$.'
+    state: { rownanie: 'x+7=15', krok: 0, blad: true, zajrzyj: false }
+  - title: Z obu szalek naraz
+    text: 'Zdejmujemy po $7$ z **obu** stron ($\mid -7$). Równowaga zostaje, a po lewej stoi samo pudełko: $x = 8$.'
+    state: { rownanie: 'x+7=15', krok: 1, blad: false, zajrzyj: false }
+  - title: Sprawdzenie L = P
+    text: 'Wracamy do początku i zaglądamy do pudełka: $8$ kostek. $L = 8 + 7 = 15 = P$ – rozwiązanie jest dobre.'
+    state: { rownanie: 'x+7=15', krok: 0, blad: false, zajrzyj: true }
+  - title: Twoja kolej – dwa pudełka
+    text: 'Teraz $2x + 5 = 17$. Sam zdejmij najpierw luźne odważniki z obu szalek, a potem podziel obie szalki na pół.'
+    state: { rownanie: '2x+5=17', krok: 0, blad: false, zajrzyj: false }
+parts:
+  - id: belka
+    name: Belka i wskazówka
+    text: 'Gdy obie szalki ważą tyle samo, belka jest pozioma, a wskazówka stoi pionowo – **równowaga**.'
+  - id: lewa
+    name: Lewa szalka
+    text: 'Lewa strona równania.'
+  - id: prawa
+    name: Prawa szalka
+    text: 'Prawa strona równania.'
+  - id: pudelko
+    name: Pudełko x
+    text: 'Pudełko o nieznanej masie – to **niewiadoma** $x$. Wszystkie pudełka ważą tyle samo.'
+  - id: odwaznik
+    name: Odważnik
+    text: 'Każda kostka to $1$ jednostka masy. Kostki stoją w wieżyczkach po $5$, żeby łatwo je policzyć.'
+  - id: zapis
+    name: Zapis równania
+    text: 'Zmienia się razem z szalkami. Nad nim – poprzednie równanie i wykonany ruch.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch na **obu** szalkach zachowuje równowagę. Ruch tylko z jednej strony przechyla wagę.'
+```
+
 Rozwiązywanie równania przypomina rozwijanie prezentu owiniętego w kilka warstw papieru: zdejmujemy kolejne działania w **odwrotnej kolejności**, aż niewiadoma $x$ zostanie całkiem sama po jednej stronie.
 
 Aby szalki wagi pozostały w równowadze, stosujemy jedną żelazną regułę: **cokolwiek robisz z jedną stroną równania, zrób dokładnie to samo z drugą stroną!**
@@ -61,6 +114,71 @@ text: |-
 ## Trzy najważniejsze typy równań krok po kroku
 
 W klasie VI spotkasz trzy główne „fasony” równań z niewiadomą po jednej stronie. Prześledź uważnie każdy z nich!
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Zdejmujemy działania od końca
+caption: 'Równanie to łańcuch działań ze znanym wynikiem. Przyciskiem w scenie zdejmujesz ostatnie działanie z obu stron – aż w pudełku zostanie sama liczba.'
+height: 460
+params: { tryb: rownanie, dzialania: '*2 +7 =19' }
+controls:
+  - id: dzialania
+    label: Równanie
+    type: choice
+    options:
+      - { value: '*2 +7 =19', label: 2x + 7 = 19 }
+      - { value: ':4 -3 =2', label: 'x/4 − 3 = 2' }
+      - { value: '-1 *3 =15', label: 3(x − 1) = 15 }
+      - { value: '*5 +11 =-4', label: 5x + 11 = −4 }
+steps:
+  - title: Równanie jako łańcuch
+    text: 'W $2x + 7 = 19$ liczbę z pudełka pomnożono przez $2$, a potem dodano $7$. Wyszło $19$. Co jest w pudełku?'
+    focus: dzialania
+    state: { dzialania: '*2 +7 =19', etap: 0 }
+  - title: 'Najpierw ostatnie działanie: + 7'
+    text: 'Ostatnie było dodanie $7$, więc zdejmujemy je pierwsze: odejmujemy $7$ od obu stron ($\mid -7$). Zostaje $2x = 12$.'
+    focus: cofanie
+    state: { dzialania: '*2 +7 =19', etap: 1 }
+  - title: 'Potem mnożenie przez 2'
+    text: 'Dwa razy $x$ daje $12$, więc dzielimy obie strony przez $2$ ($\mid :2$): $x = 6$.'
+    focus: pudelko
+    state: { dzialania: '*2 +7 =19', etap: 2 }
+  - title: Sprawdzenie
+    text: 'Wkładamy $6$ do pudełka i puszczamy łańcuch od początku: $L = 2 \cdot 6 + 7 = 19 = P$.'
+    focus: sprawdzenie
+    state: { dzialania: '*2 +7 =19', etap: 3 }
+  - title: 'Typ 2: x/4 − 3 = 2'
+    text: 'Tu najpierw dzielono przez $4$, a potem odjęto $3$. Cofamy od końca: $\mid +3$, potem $\mid \cdot 4$. Wychodzi $x = 20$.'
+    focus: cofanie
+    state: { dzialania: ':4 -3 =2', etap: 2 }
+  - title: 'Typ 3: 3(x − 1) = 15'
+    text: 'Nawias liczy się pierwszy, więc ostatnie jest mnożenie przez $3$. Zdejmujemy je najpierw ($\mid :3$): $x - 1 = 5$.'
+    focus: cofanie
+    state: { dzialania: '-1 *3 =15', etap: 1 }
+  - title: Typ 3 do końca
+    text: 'Dodajemy $1$ do obu stron: $x = 6$. Sprawdzenie: $L = 3 \cdot (6 - 1) = 3 \cdot 5 = 15 = P$.'
+    focus: sprawdzenie
+    state: { dzialania: '-1 *3 =15', etap: 3 }
+  - title: Wynik ujemny
+    text: 'W $5x + 11 = -4$ po odjęciu $11$ zostaje $5x = -15$, a po podzieleniu przez $5$: $x = -3$. Metoda działa tak samo.'
+    state: { dzialania: '*5 +11 =-4', etap: 3 }
+parts:
+  - id: pudelko
+    name: Pudełko x
+    text: 'Szukana liczba – **niewiadoma**. Otwiera się dopiero wtedy, gdy zdejmiemy wszystkie działania.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Co zrobiono z liczbą z pudełka, po kolei. Ostatnie działanie stoi najbliżej wyniku – i to je zdejmujemy pierwsze.'
+  - id: wynik
+    name: Prawa strona
+    text: 'Znany wynik całego łańcucha – prawa strona równania.'
+  - id: zapis
+    name: Dziennik ruchów
+    text: 'Kolejne równania. Pionowa kreska i działanie, np. $\mid -7$, mówią, co zrobiliśmy z **obiema** stronami.'
+  - id: przyciski
+    name: Ruch
+    text: 'Zdejmuje ostatnie działanie z obu stron naraz. Na końcu – sprawdzenie $L = P$.'
+```
 
 ### Typ 1: Mnożenie i dodawanie (lub odejmowanie) – np. 2x + 7 = 19
 

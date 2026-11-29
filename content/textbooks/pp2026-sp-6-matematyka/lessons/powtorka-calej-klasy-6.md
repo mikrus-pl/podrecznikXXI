@@ -68,6 +68,52 @@ answer: |-
   Wynik wynosi **$2$**.
 ```
 
+Zanim podejdziesz do stacji z procentami, przypomnij sobie klocki rabatu z klasy V.
+
+```scene
+model: matematyka/klocki-rabatu
+title: 'Przypomnij i sprawdź: procent i obniżka'
+caption: 'Cena to pasek z 10 klocków po 10%. W kroku z pytaniem policz najpierw w pamięci.'
+height: 440
+params: { cena: 120, p: 25 }
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 120, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 25, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: 25% ze 120 zł'
+    text: 'Pasek to $120$ zł, czyli $100\%$. Jeden klocek to $10\%$. Ile złotych to $25\%$?'
+    focus: pasek
+    state: { cena: 120, p: 0, rabat: false }
+  - title: 'Sprawdź: 10% + 10% + 5%'
+    text: 'Dwa klocki po $12$ zł i pół klocka: $12 + 12 + 6 = 30$ zł. $25\%$ to ćwierć ceny.'
+    focus: klocek-10
+    state: { cena: 120, p: 25, rabat: false }
+  - title: 'Przypomnij: rabat czy nowa cena?'
+    text: 'Bluza za $120$ zł jest tańsza o $25\%$. Ile trzeba za nią zapłacić?'
+    state: { cena: 120, p: 25, rabat: false }
+  - title: 'Sprawdź: odcinamy rabat'
+    text: 'Rabat $30$ zł odcinamy od ceny: zostaje $120 - 30 = 90$ zł. Zawsze czytaj, czy pytają o rabat, czy o cenę po obniżce.'
+    focus: zostaje
+    state: { cena: 120, p: 25, rabat: true }
+parts:
+  - id: pasek
+    name: Cała cena
+    text: 'Pasek to $100\%$ ceny, pocięty na $10$ klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocek 10%
+    text: 'Jedna dziesiąta ceny – dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: 'Połowa klocka $10\%$.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki – o tyle złotych obniżono cenę.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku: stara cena minus rabat.'
+```
+
 ```reveal
 title: Stacja 2 – procenty i zakupy
 prompt: 'Plecak turystyczny kosztował $160\ \text{zł}$. Podczas wakacyjnej promocji obniżono jego cenę o $15\%$. Ile trzeba zapłacić za plecak po obniżce?'
@@ -93,6 +139,54 @@ answer: |-
   Pokona $24\ \text{km}$, jadąc z prędkością $5\ \text{m/s}$.
 ```
 
+Przed stacją z równaniem przypomnij sobie, jak zdejmuje się działania od końca.
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: 'Przypomnij i sprawdź: równanie od końca'
+caption: 'W kroku z pytaniem pomyśl najpierw sam. Przyciskiem w scenie zdejmujesz ostatnie działanie z obu stron.'
+height: 460
+params: { tryb: rownanie, dzialania: '*2 +7 =19' }
+controls:
+  - id: dzialania
+    label: Równanie
+    type: choice
+    options: [{ value: '*2 +7 =19', label: 2x + 7 = 19 }, { value: '-1 *3 =15', label: 3(x − 1) = 15 }]
+steps:
+  - title: 'Przypomnij: 2x + 7 = 19'
+    text: 'Liczbę z pudełka pomnożono przez $2$ i dodano $7$. Które działanie zdejmujesz pierwsze?'
+    focus: dzialania
+    state: { dzialania: '*2 +7 =19', etap: 0 }
+  - title: 'Sprawdź: od ostatniego'
+    text: 'Najpierw $\mid -7$ ($2x = 12$), potem $\mid :2$: $x = 6$. Sprawdzenie: $2 \cdot 6 + 7 = 19$.'
+    focus: sprawdzenie
+    state: { dzialania: '*2 +7 =19', etap: 3 }
+  - title: 'Przypomnij: 3(x − 1) = 15'
+    text: 'Tutaj w nawiasie jest odejmowanie, a przed nawiasem mnożenie. Co zdejmujesz najpierw?'
+    focus: dzialania
+    state: { dzialania: '-1 *3 =15', etap: 0 }
+  - title: 'Sprawdź: najpierw mnożenie'
+    text: 'Nawias liczy się pierwszy, więc ostatnie było mnożenie: $\mid :3$ ($x - 1 = 5$), potem $\mid +1$: $x = 6$.'
+    focus: sprawdzenie
+    state: { dzialania: '-1 *3 =15', etap: 3 }
+parts:
+  - id: pudelko
+    name: Pudełko x
+    text: 'Szukana liczba – niewiadoma.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Co zrobiono z liczbą z pudełka, po kolei. Zdejmujemy od końca.'
+  - id: wynik
+    name: Prawa strona
+    text: 'Znany wynik całego łańcucha.'
+  - id: zapis
+    name: Dziennik ruchów
+    text: 'Kolejne równania i działania wykonane na obu stronach.'
+  - id: przyciski
+    name: Ruch
+    text: 'Zdejmuje ostatnie działanie z obu stron naraz, a na końcu sprawdza $L = P$.'
+```
+
 ```reveal
 title: Stacja 4 – równanie połączone z polem trapezu
 prompt: 'Trapez ma pole $42\ \text{cm}^2$, wysokość $6\ \text{cm}$ i jedną z podstaw równą $9\ \text{cm}$. Ułóż równanie i oblicz długość drugiej podstawy $b$.'
@@ -103,6 +197,52 @@ answer: |-
   $$9 + b = 14 \implies b = 5\ \text{cm}$$
 
   Sprawdzenie: $\frac{(9 + 5) \cdot 6}{2} = \frac{14 \cdot 6}{2} = 42\ \text{cm}^2$. Druga podstawa ma $5\ \text{cm}$.
+```
+
+A przed ostatnią stacją – średnia jako wyrównywanie wież.
+
+```scene
+model: matematyka/wyrownywanie-wiez
+title: 'Przypomnij i sprawdź: średnia'
+caption: 'Suwak przenosi klocki z wyższych wież na niższe. W kroku z pytaniem policz najpierw w pamięci.'
+height: 460
+params: { zestaw: wieze }
+controls:
+  - { id: postep, label: Wyrównywanie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: odstajaca, label: Jedna bardzo wysoka wieża, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: ile po wyrównaniu?'
+    text: 'Wieże mają $2$, $5$, $3$ i $6$ klocków. Ile klocków będzie miała każda wieża, gdy je wyrównamy?'
+    focus: wieze
+    state: { postep: 0, odstajaca: false }
+  - title: 'Sprawdź: suma przez liczbę wież'
+    text: '$(2 + 5 + 3 + 6) : 4 = 16 : 4 = 4$. Poziom $4$ leży między najniższą a najwyższą wieżą.'
+    focus: poziom
+    state: { postep: 100, odstajaca: false }
+  - title: 'Przypomnij: a gdy jedna wieża urośnie?'
+    text: 'Ostatnia wieża ma teraz aż $14$ klocków. Jak zmieni się średnia?'
+    focus: odstajaca
+    state: { postep: 0, odstajaca: true }
+  - title: 'Sprawdź: średnia idzie w górę'
+    text: '$(2 + 5 + 3 + 14) : 4 = 24 : 4 = 6$ – więcej, niż mają trzy z czterech wież. Jedna skrajna liczba mocno przesuwa średnią.'
+    focus: poziom
+    state: { postep: 100, odstajaca: true }
+parts:
+  - id: wieze
+    name: Wieże
+    text: 'Każda wieża to jedna liczba z zestawu – tyle klocków, ile wynosi ta liczba.'
+  - id: klocek
+    name: Przenoszony klocek
+    text: 'Klocki wędrują z wyższych wież na niższe. Żadnego nie dokładamy i żadnego nie wyrzucamy.'
+  - id: poziom
+    name: Poziom średniej
+    text: 'Wysokość, na której wszystkie wieże się zrównały: suma podzielona przez liczbę wież – **średnia arytmetyczna**.'
+  - id: suma
+    name: Suma
+    text: 'Łączna liczba klocków. Przenoszenie jej nie zmienia.'
+  - id: odstajaca
+    name: Wartość odstająca
+    text: 'Jedna wieża dużo wyższa od pozostałych – mocno podnosi średnią.'
 ```
 
 ```reveal

@@ -15,6 +15,56 @@ keywords: [wyrażenie algebraiczne, zmienna, litera zamiast liczby, wzór, zapis
 
 Wyobraź sobie, że prowadzisz szkolny sklepik. Jedna bułka z serem kosztuje **$3\ \text{zł}$**, a mały kartonik soku jabłkowego zawsze **$5\ \text{zł}$**. Podchodzi pierwsza osoba i kupuje $1$ bułkę i sok – płaci $3 \cdot 1 + 5 = 8\ \text{zł}$. Druga osoba bierze $2$ bułki i sok – płaci $3 \cdot 2 + 5 = 11\ \text{zł}$. Trzecia zamawia aż $4$ bułki i sok – płaci $3 \cdot 4 + 5 = 17\ \text{zł}$.
 
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Sklepik – jeden przepis na każde zakupy
+caption: 'Przesuń suwak – zmienia się tylko liczba bułek. Zamknij pudełko, a zamiast liczby pojawi się litera x.'
+height: 460
+params: { tryb: maszyna, dzialania: '*3 +5', obrazek: bulki, jedn: zł, podpis: do zapłaty }
+controls:
+  - { id: x, label: Liczba bułek, type: slider, min: 0, max: 10, step: 1, value: 4 }
+  - { id: litera, label: Zamknij pudełko – litera x, type: toggle, value: false }
+steps:
+  - title: Jedna bułka i sok
+    text: 'Liczba bułek trafia do **pudełka**. Maszyna mnoży ją przez $3$ zł i dodaje $5$ zł za sok: $3 \cdot 1 + 5 = 8$ zł.'
+    focus: pudelko
+    state: { x: 1, litera: false }
+  - title: Dwie bułki
+    text: 'Ten sam rachunek, tylko inna liczba w pudełku: $3 \cdot 2 + 5 = 11$ zł.'
+    state: { x: 2, litera: false, cennik: '1' }
+  - title: Cztery bułki
+    text: '$3 \cdot 4 + 5 = 17$ zł. Porównaj wiersze rachunków: zmienia się tylko niebieska liczba – liczba bułek.'
+    focus: zapis
+    state: { x: 4, litera: false, cennik: '1, 2' }
+  - title: Pudełko z napisem x
+    text: 'Zamykamy pudełko i podpisujemy je literą $x$ – w środku może być dowolna liczba bułek. Łańcuch działań daje przepis $3 \cdot x + 5$.'
+    focus: dzialania
+    state: { litera: true, kropka: true, cennik: '1, 2, 4' }
+  - title: Ukryta kropka
+    text: 'Kropkę mnożenia między liczbą a literą pomijamy: zamiast $3 \cdot x$ piszemy $3x$. Cały przepis to $3x + 5$.'
+    focus: zapis
+    state: { litera: true, kropka: false, cennik: '1, 2, 4' }
+  - title: Twoja kolej
+    text: 'Otwórz pudełko i przesuń suwak – włóż do niego $6$, a potem $10$ bułek. Przepis $3x + 5$ od razu liczy, ile zapłacić.'
+    state: { x: 6, litera: false }
+parts:
+  - id: obrazek
+    name: Zakupy
+    text: 'Bułki po $3$ zł i sok za $5$ zł. Zmienia się liczba bułek, ceny zostają te same.'
+  - id: pudelko
+    name: Pudełko x
+    text: 'Miejsce na liczbę bułek. Zamknięte pudełko podpisujemy literą $x$ – to **zmienna**.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Przepis: liczbę z pudełka mnożymy przez $3$, potem dodajemy $5$. Okienko pokazuje wynik po pierwszym działaniu.'
+  - id: wynik
+    name: Do zapłaty
+    text: 'Wynik całego przepisu. Z literą w pudełku to **wyrażenie algebraiczne** $3x + 5$.'
+  - id: zapis
+    name: Rachunki
+    text: 'Rachunki dla różnych zakupów, a pod nimi ten sam przepis zapisany literą.'
+```
+
 Zauważ, że za każdym razem robisz dokładnie ten sam rachunek, tylko jedna liczba wciąż się zmienia – liczba kupionych bułek! Gdyby trzeba było wypisać osobną kartkę z cennikiem dla $1, 2, 3, 4, \dots, 50$ bułek, na ladzie zabrakłoby miejsca. Zamiast tego matematycy robią sprytny skrót: stawiają na pustym miejscu **etykietę pudełka**, czyli zwykłą literę – na przykład $x$ – i piszą jeden krótki przepis na wszystkie możliwe zakupy naraz:
 
 $$3x + 5$$
@@ -73,6 +123,72 @@ Jak tłumaczyć zwykłe polskie zdania na język wyrażeń algebraicznych? Spój
 | podwojona suma liczb $a$ i $b$ | najpierw dodajemy w nawiasie, potem mnożymy przez $2$ | $2(a + b)$ |
 | liczba o $1$ większa od całkowitej liczby $k$ (kolejna) | przesuwamy się o $1$ w prawo | $k + 1$ |
 | reszta z banknotu $50\ \text{zł}$ po wydaniu $c\ \text{zł}$ | od $50$ odejmujemy wydatek $c$ | $50 - c$ |
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Od zdania do wyrażenia
+caption: 'Wybierz zdanie ze słownika. Sprawdź je najpierw na liczbie, potem zamknij pudełko – zamiast liczby pojawi się litera.'
+height: 460
+params: { tryb: maszyna, dzialania: 'n|-4', przepis: false }
+controls:
+  - id: dzialania
+    label: Zdanie
+    type: choice
+    options:
+      - { value: 'x|+5', label: o 5 większa od x }
+      - { value: 'n|-4', label: o 4 mniejsza od n }
+      - { value: 'n|4-', label: o n mniejsza od 4 }
+      - { value: 'x|*3', label: 3 razy większa od x }
+      - { value: 'a|:2', label: połowa liczby a }
+      - { value: 'c|50-', label: reszta z 50 zł }
+      - { value: 'K=n|*18 +40', label: 'wzór: bilety do muzeum' }
+  - { id: x, label: Liczba na próbę, type: slider, min: 0, max: 20, step: 1, value: 10 }
+  - { id: litera, label: Zamknij pudełko – litera, type: toggle, value: false }
+steps:
+  - title: Najpierw liczba na próbę
+    text: 'Siostra ma $10$ lat, a brat jest od niej o $4$ lata młodszy. Liczymy: $10 - 4 = 6$. Działanie w łańcuchu to odejmowanie $4$.'
+    focus: dzialania
+    state: { dzialania: 'n|-4', x: 10, litera: false }
+  - title: Liczbę zastępuje litera
+    text: 'Gdy siostra ma $n$ lat, do pudełka zamiast $10$ wkładamy literę $n$. Ten sam łańcuch daje wyrażenie $n - 4$.'
+    focus: wynik
+    state: { dzialania: 'n|-4', litera: true }
+  - title: Kolejność się liczy
+    text: '$4 - n$ to inny łańcuch: od $4$ odejmujemy liczbę z pudełka. Dla $n = 10$ wychodzi $4 - 10 = -6$, a brat nie może mieć $-6$ lat – to zły zapis.'
+    state: { dzialania: 'n|4-', x: 10, litera: false }
+  - title: Trzykrotność
+    text: '„Liczba $3$ razy większa od $x$” to mnożenie przez $3$. Z literą: $3 \cdot x$, czyli krótko $3x$.'
+    focus: wynik
+    state: { dzialania: 'x|*3', litera: true }
+  - title: Połowa
+    text: 'Połowa liczby $a$ to dzielenie przez $2$. Zapisujemy je kreską ułamkową: $\frac{a}{2}$.'
+    focus: wynik
+    state: { dzialania: 'a|:2', litera: true }
+  - title: Reszta z banknotu
+    text: 'Z $50$ zł wydajesz $c$ zł. Na próbę $c = 10$: $50 - 10 = 40$ zł zostaje. Z literą w pudełku: $50 - c$.'
+    focus: wynik
+    state: { dzialania: 'c|50-', litera: true }
+  - title: Wzór to przepis z podpisem
+    text: 'Muzeum: $18$ zł za każdy z $n$ biletów i $40$ zł za przewodnika. Wynik oznaczamy literą $K$, więc wzór to $K = 18n + 40$.'
+    focus: zapis
+    state: { dzialania: 'K=n|*18 +40', litera: true, jedn: zł }
+  - title: Twoja kolej
+    text: 'Otwórz pudełko i sprawdź wzór dla grupy $10$ osób. Potem wybierz inne zdanie i przetestuj je na własnej liczbie.'
+    state: { dzialania: 'K=n|*18 +40', x: 10, litera: false, jedn: zł }
+parts:
+  - id: pudelko
+    name: Pudełko z literą
+    text: 'Miejsce na liczbę. Zamknięte pudełko podpisujemy literą – to **zmienna**. Otwarte pokazuje liczbę, którą do niego włożono.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Działania wykonywane po kolei na liczbie z pudełka. W okienkach – wynik po każdym działaniu albo kawałek wyrażenia.'
+  - id: wynik
+    name: Wynik
+    text: 'To, co wychodzi z całego łańcucha: z literą w pudełku – **wyrażenie algebraiczne**, z liczbą – jego **wartość**.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie, podstawienie liczby (z kropką mnożenia i nawiasem przy liczbie ujemnej) i kolejne rachunki.'
+```
 
 ```steps
 title: 'Jak zamienić opis z życia na wyrażenie algebraiczne?'

@@ -33,6 +33,63 @@ steps:
 done: 'Mapa gotowa – czas na fiszki i trening!'
 ```
 
+Zanim zajrzysz do ściągi błędów, sprawdź się na maszynie z pudełkiem.
+
+```scene
+model: matematyka/wyrazenie-z-literami
+title: Przypomnij i sprawdź – cztery pułapki
+caption: 'W kroku z pytaniem policz najpierw w pamięci, dopiero potem przejdź dalej. W trybie „Odkrywaj” suwak zmienia liczbę w pudełku.'
+height: 460
+params: { tryb: maszyna, dzialania: '*3 +5' }
+controls:
+  - { id: x, label: Liczba w pudełku, type: slider, min: -6, max: 10, step: 1, value: 4 }
+steps:
+  - title: 'Przypomnij: 3x dla x = 5'
+    text: 'Ile wynosi $3x$, gdy $x = 5$? Policz w pamięci, zanim przejdziesz dalej.'
+    focus: wynik
+    state: { dzialania: '*3', litera: true }
+  - title: 'Sprawdź: kropka wraca'
+    text: '$3x = 3 \cdot 5 = 15$. Sklejone cyfry dałyby błędne $35$.'
+    focus: zapis
+    state: { dzialania: '*3', x: 5, litera: false, pulapka: sklej }
+  - title: 'Przypomnij: 10 − a dla a = −4'
+    text: 'Ile wynosi $10 - a$, gdy $a = -4$? Uważaj na znaki.'
+    focus: wynik
+    state: { dzialania: 'a|10-', litera: true }
+  - title: 'Sprawdź: nawias przy liczbie ujemnej'
+    text: '$10 - (-4) = 10 + 4 = 14$. Bez nawiasu łatwo zgubić minus i napisać błędne $10 - 4 = 6$.'
+    focus: zapis
+    state: { dzialania: 'a|10-', x: -4, litera: false, pulapka: nawias }
+  - title: 'Przypomnij: 2x + 6 = 14'
+    text: 'Ktoś zaczął od dzielenia przez $2$ i zapisał $x + 6 = 7$. Sprawdzenie nie wychodzi. Gdzie jest błąd?'
+    focus: zapis
+    state: { tryb: rownanie, dzialania: '*2 +6 =14', blad: true, etap: 3 }
+  - title: 'Sprawdź: najpierw ostatnie działanie'
+    text: 'Ostatnie było $+6$, więc najpierw $\mid -6$: $2x = 8$, potem $\mid :2$: $x = 4$. Sprawdzenie: $2 \cdot 4 + 6 = 14$.'
+    focus: sprawdzenie
+    state: { tryb: rownanie, dzialania: '*2 +6 =14', etap: 3 }
+  - title: 'Przypomnij: o 5 mniej niż n'
+    text: 'Który zapis jest dobry: $5 - n$ czy $n - 5$? Na scenie sprawdzamy $5 - n$ dla $n = 10$. Czy liczba o $5$ mniejsza od $10$ to $-5$?'
+    state: { dzialania: 'n|5-', x: 10, litera: false }
+  - title: 'Sprawdź: n − 5'
+    text: 'Nie – o $5$ mniej niż $10$ to $5$. Dobry zapis to $n - 5$: od liczby $n$ odejmujemy $5$.'
+    focus: zapis
+    state: { dzialania: 'n|-5', x: 10, litera: false }
+parts:
+  - id: pudelko
+    name: Pudełko z literą
+    text: 'Miejsce na liczbę. Zamknięte pudełko podpisujemy literą – to **zmienna**. Otwarte pokazuje liczbę, którą do niego włożono.'
+  - id: dzialania
+    name: Łańcuch działań
+    text: 'Działania wykonywane po kolei na liczbie z pudełka. W okienkach – wynik po każdym działaniu albo kawałek wyrażenia.'
+  - id: wynik
+    name: Wynik
+    text: 'To, co wychodzi z całego łańcucha: z literą w pudełku – **wyrażenie algebraiczne**, z liczbą – jego **wartość**.'
+  - id: zapis
+    name: Zapis
+    text: 'Wyrażenie, podstawienie liczby (z kropką mnożenia i nawiasem przy liczbie ujemnej) i kolejne rachunki.'
+```
+
 ## Najczęstsze pułapki na sprawdzianie
 
 Sprawdź tę ściągę błędów – dzięki niej na sprawdzianie nic Cię nie zaskoczy:
