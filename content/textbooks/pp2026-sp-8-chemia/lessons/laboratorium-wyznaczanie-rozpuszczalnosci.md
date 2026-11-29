@@ -1,0 +1,214 @@
+---
+title: "Laboratorium: wyznaczamy rozpuszczalność soli i szukamy błędów"
+requirements: ["4.3"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyznaczysz doświadczalnie rozpuszczalność soli w wodzie metodą odparowania rozpuszczalnika z odważonej porcji roztworu nasyconego,'
+  - 'wyznaczysz rozpuszczalność soli drugą metodą – przez dodanie odważonego nadmiaru soli, odsączenie, wysuszenie i zważenie nierozpuszczonej pozostałości,'
+  - 'porównasz wynik doświadczalny z danymi tablicowymi (np. dla NaCl w 20 °C ok. 36,0 g/100 g wody),'
+  - 'wskażesz źródła błędów pomiarowych, przewidzisz kierunek zniekształcenia wyniku i zaproponujesz konkretne ulepszenia procedury.'
+keywords: [wyznaczanie rozpuszczalności, parownica, odparowanie, sączenie, bibuła filtracyjna, błędy pomiarowe, suszenie do stałej masy]
+---
+
+## Skąd chemicy znają liczby z tablic rozpuszczalności?
+
+W poprzedniej lekcji korzystaliśmy z gotowej tabeli rozpuszczalności: w $20^\circ\text{C}$ w $100\ \text{g}$ wody rozpuszcza się dokładnie **$36{,}0\ \text{g}$ chlorku sodu ($\text{NaCl}$)**. Ale skąd autorzy tablic w ogóle znają tę liczbę? Nie wyliczyli jej z głowy – ktoś musiał ją rzetelnie **zmierzyć w laboratorium**!
+
+Podczas dzisiejszego laboratorium poznasz i przeanalizujesz **dwie klasyczne metody doświadczalnego wyznaczania rozpuszczalności** soli w wodzie, porównasz wyniki pomiarów z literaturą i wcielisz się w rolę badaczki lub badacza tropiącego źródła błędów pomiarowych.
+
+## Warunek startowy: skąd pewność, że roztwór jest nasycony?
+
+W obu metodach kluczowy jest punkt wyjścia: roztwór musi być **naprawdę nasycony** w znanej, zmierzonej temperaturze (np. $20^\circ\text{C}$). Jak to zapewnić?
+
+- Do wody o zmierzonej temperaturze dosypujemy sól porcjami przy energicznym mieszaniu bagietką.
+- Gdy na dnie zlewki pozostaje wyraźna warstwa nierozpuszczonej soli i mimo dalszego mieszania przez kilka minut jej ilość już nie maleje, ciecz nad osadem to **roztwór nasycony**.
+- Zawsze mierzymy temperaturę tego roztworu **termometrem** i zapisujemy ją w dzienniku (ponieważ bez podania temperatury wartość rozpuszczalności nic nie mówi!).
+
+```callout
+kind: uwaga
+title: BHP przy ogrzewaniu parownicy i sączeniu
+text: 'Podczas odparowywania roztworu zawsze zakładaj **okulary ochronne i fartuch** – gorący roztwór soli potrafi pryskać drobnymi kropelkami! Gorącą parownicę zdejmuj wyłącznie za pomocą **szczypiec laboratoryjnych** i nigdy nie stawiaj gorącego naczynia bezpośrednio na szalce wagi elektronicznej – najpierw ostudź je na płytce ceramicznej lub siatce do temperatury pokojowej.'
+```
+
+## Metoda 1: Odparowanie rozpuszczalnika z porcji roztworu nasyconego
+
+Pomysł jest genialnie prosty: bierzemy dowolną porcję klarownego roztworu nasyconego (nie musi to być wcale $100\ \text{g}$ wody!), ważymy ją w parownicy, odparowujemy całą wodę do sucha i ważymy suchą sól, która została na dnie. Z różnicy mas znamy dokładnie zarówno masę soli, jak i masę odparowanej wody!
+
+**Sprzęt i odczynniki:** zlewka z roztworem nasyconym $\text{NaCl}$ (z niewielkim osadem na dnie), lejek z sączkiem lub pipeta, **parownica porcelanowa**, waga laboratoryjna, termometr, palnik i trójnóg z siatką (najlepiej łaźnia wodna), szczypce.
+
+```steps
+title: Przebieg doświadczenia – Metoda 1 (odparowanie)
+steps:
+  - icon: '1'
+    title: 'Zważ pustą, suchą parownicę'
+    text: 'Zapisz w tabeli jej dokładną masę jako $m_1$.'
+  - icon: '2'
+    title: 'Wlej porcję klarownego roztworu nasyconego i zważ ponownie'
+    text: 'Ostrożnie odsącz lub odciągnij pipetą klarowny roztwór znad osadu (bez ani jednego ziarenka z dna!) do parownicy. Zapisz masę parownicy z roztworem jako $m_2$ oraz temperaturę roztworu.'
+  - icon: '3'
+    title: 'Powoli odparuj całą wodę do sucha'
+    text: 'Ogrzewaj parownicę łagodnie (najlepiej na łaźni wodnej lub na małym płomieniu, a pod koniec przykryj ją szkiełkiem zegarkowym, aby sól nie pryskała). Kontynuuj, aż pozostanie całkowicie suchy biały osad.'
+  - icon: '4'
+    title: 'Ostudź parownicę i zważ z suchą solą'
+    text: 'Gdy parownica osiągnie temperaturę pokojową, zważ ją i zapisz masę jako $m_3$. Dla pewności można jeszcze raz lekko podsuszyć, ostudzić i zważyć – gdy wynik się nie zmienia, osiągnięto tzw. **stałą masę**.'
+done: 'Mamy wszystkie trzy liczby (m₁, m₂, m₃) – czas policzyć rozpuszczalność!'
+```
+
+### Realistyczne pomiary i obliczenia (Metoda 1, NaCl w 20 °C)
+
+| Pomiar / obliczenie | Symbol | Wartość | Sposób wyznaczenia |
+| :--- | :---: | :---: | :--- |
+| Masa pustej, suchej parownicy | $m_1$ | $42{,}50\ \text{g}$ | pomiar na wadze |
+| Masa parownicy z roztworem nasyconym ($20^\circ\text{C}$) | $m_2$ | $76{,}50\ \text{g}$ | pomiar na wadze |
+| Masa parownicy z suchą solą po odparowaniu | $m_3$ | $51{,}40\ \text{g}$ | pomiar po ostudzeniu |
+| Masa pobranego roztworu nasyconego | $m_r$ | $34{,}00\ \text{g}$ | $m_2 - m_1 = 76{,}50 - 42{,}50$ |
+| **Masa rozpuszczonej soli** | **$m_s$** | **$8{,}90\ \text{g}$** | **$m_3 - m_1 = 51{,}40 - 42{,}50$** |
+| **Masa odparowanej wody** | **$m_{\text{wody}}$** | **$25{,}10\ \text{g}$** | **$m_2 - m_3 = 76{,}50 - 51{,}40$** |
+
+Teraz przeliczamy wynik z $25{,}10\ \text{g}$ wody na standardowe $100\ \text{g}$ wody:
+
+$$R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g} = \frac{8{,}90\ \text{g}}{25{,}10\ \text{g}} \cdot 100\ \text{g} \approx 35{,}5\ \text{g} / 100\ \text{g}\ \text{wody}$$
+
+**Porównanie z literaturą:** Tablice chemiczne podają dla $\text{NaCl}$ w $20^\circ\text{C}$ wartość **$36{,}0\ \text{g}/100\ \text{g}$ wody**. Nasz wynik ($35{,}5\ \text{g}$) różni się zaledwie o $-0{,}5\ \text{g}$ (czyli około $1{,}4\%$ – znakomita dokładność jak na szkolną pracownię!).
+
+## Metoda 2: Odważony nadmiar soli i odsączenie pozostałości
+
+W drugiej metodzie w ogóle nie gotujemy roztworu! Zamiast tego do dokładnie odmierzonej porcji wody (np. $50{,}0\ \text{g}$) wsypujemy **świadomie odważony nadmiar soli** (więcej, niż się zmieści), mieszamy aż roztwór się nasyci, a potem odsączamy, suszymy i ważymy tę sól, która **nie dała rady się rozpuścić**. Różnica między solą wsypaną a pozostałą na sączku to dokładnie masa soli rozpuszczonej!
+
+**Sprzęt i odczynniki:** zlewka, waga laboratoryjna, szkiełko zegarkowe, szpatułka, cylinder miarowy, bagietka, termometr, lejek, **bibuła filtracyjna (sączek)**, kolba stożkowa na przesącz, suszarka (lub ciepłe miejsce do wysuszenia sączka).
+
+```steps
+title: Przebieg doświadczenia – Metoda 2 (nadmiar i odsączenie)
+steps:
+  - icon: '1'
+    title: 'Odmierz wodę i odważ nadmiar soli'
+    text: 'Do zlewki wlej dokładnie $50{,}0\ \text{g}$ ($50{,}0\ \text{cm}^3$) wody destylowanej o zmierzonej temperaturze ($20^\circ\text{C}$). Na wytarowanym szkiełku odważ wyraźny nadmiar $\text{NaCl}$, np. $m_{\text{wsyp}} = 25{,}0\ \text{g}$ (wiemy, że w $50\ \text{g}$ wody zmieści się poniżej $20\ \text{g}$ soli).'
+  - icon: '2'
+    title: 'Wsyp całą sól i długo mieszaj'
+    text: 'Przesyp ostrożnie całą odważoną sól do zlewki i mieszaj bagietką przez kilka minut, aż roztwór całkowicie się nasyci, a na dnie pozostanie nierozpuszczony osad.'
+  - icon: '3'
+    title: 'Zważ suchy sączek i odsącz osad'
+    text: 'Zważ suchy sączek z bibuły filtracyjnej ($m_{\text{filtru}}$) przed włożeniem go do lejka. Przelej zawartość zlewki przez sączek. Jeśli na ściankach zlewki zostały kryształki osadu, spłucz je na sączek **częścią zebranego przesączu** (nigdy czystą wodą, bo rozpuściłaby osad!).'
+  - icon: '4'
+    title: 'Wysusz sączek z osadem i zważ'
+    text: 'Ostrożnie wyjmij sączek z nierozpuszczoną solą, wysusz go dokładnie do stałej masy (w suszarce lub na szalce w ciepłym miejscu), ostudź i zważ ($m_{\text{razem}}$).'
+done: 'Różnica między solą wsypaną a odsączoną pokaże nam, ile gramów rozpuściło się w 50 g wody!'
+```
+
+### Realistyczne pomiary i obliczenia (Metoda 2, NaCl w 20 °C)
+
+| Pomiar / obliczenie | Symbol | Wartość | Sposób wyznaczenia |
+| :--- | :---: | :---: | :--- |
+| Masa użytej wody ($20^\circ\text{C}$) | $m_{\text{wody}}$ | $50{,}0\ \text{g}$ | pomiar / cylinder miarowy |
+| Masa wsypanej soli (nadmiar) | $m_{\text{wsyp}}$ | $25{,}0\ \text{g}$ | odważono na wadze |
+| Masa suchego sączka przed sączeniem | $m_{\text{filtru}}$ | $1{,}20\ \text{g}$ | pomiar na wadze |
+| Masa sączka z wysuszonym osadem | $m_{\text{razem}}$ | $7{,}70\ \text{g}$ | pomiar po wysuszeniu |
+| Masa nierozpuszczonej soli (osadu) | $m_{\text{osadu}}$ | $6{,}50\ \text{g}$ | $7{,}70 - 1{,}20$ |
+| **Masa soli, która się rozpuściła** | **$m_s$** | **$18{,}50\ \text{g}$** | **$25{,}0 - 6{,}50$** |
+
+Przeliczamy na $100\ \text{g}$ wody (skoro użyto $50{,}0\ \text{g}$ wody, wystarczy pomnożyć wynik przez $2$):
+
+$$R = \frac{18{,}50\ \text{g}}{50{,}0\ \text{g}} \cdot 100\ \text{g} = 37{,}0\ \text{g} / 100\ \text{g}\ \text{wody}$$
+
+**Porównanie z literaturą:** Wobec wartości tablicowej $36{,}0\ \text{g}/100\ \text{g}$ wody wynik z Metody 2 ($37{,}0\ \text{g}$) jest o $+1{,}0\ \text{g}$ **zawyżony** (błąd względny ok. $2{,}8\%$). Dlaczego tak wyszło? Sprawdźmy typowe źródła błędów!
+
+## Analiza źródeł błędów – jak poprawić wynik?
+
+W prawdziwej nauce wynik, który nieco różni się od tablicowego, to nie porażka – to punkt startowy do detektywistycznej analizy! Zobacz, jak poszczególne niedokładności zniekształcają wyznaczoną rozpuszczalność i jak im zapobiegać:
+
+| Źródło błędu | Metoda | Wpływ na wynik $R$ | Jak poprawić postępowanie? |
+| :--- | :---: | :--- | :--- |
+| **Rozchlapywanie soli** przy zbyt gwałtownym gotowaniu | 1 | **zaniża $R$** (część soli wyprysła, więc $m_s$ jest mniejsze, a $m_{\text{wody}}$ pozornie większe) | Odparowywać powoli na łaźni wodnej; pod koniec suszenia przykryć parownicę szkiełkiem zegarkowym. |
+| **Niedosuszenie soli** w parownicy (została wilgoć) | 1 | **zawyża $R$** (woda w osadzie udaje sól: większe $m_s$, mniejsze $m_{\text{wody}}$) | Suszyć **do stałej masy** (powtórzyć podsuszanie, ostudzenie i ważenie aż wynik się nie zmienia). |
+| **Ważenie gorącej parownicy** na wadze | 1 | fałszuje pomiar (zwykle **zaniża $m_3$** przez prądy unoszącego się ciepłego powietrza) | Zawsze ostudzić parownicę do temperatury pokojowej przed postawieniem na wadze. |
+| **Część nierozpuszczonej soli została w zlewce** lub na bagietce | 2 | **zawyża $R$** (zważono za mało osadu, więc z odejmowania wychodzi za dużo soli rozpuszczonej) | Starannie przenieść cały osad na sączek, spłukując ścianki zlewki niewielką porcją **nasyconego przesączu**. |
+| **Niedosuszenie sączka** z osadem | 2 | **zaniża $R$** (wilgoć zawyża masę osadu, więc po odjęciu wychodzi mniej soli rozpuszczonej) | Dokładnie wysuszyć sączek z osadem do stałej masy; nie używać zbyt grubej bibuły. |
+| **Zbyt krótkie mieszanie** (roztwór nie zdążył się nasycić) | 1 i 2 | **zaniża $R$** (rozpuściło się mniej soli, niż wynosi rzeczywisty limit) | Mieszać dłużej i upewnić się, że ilość osadu na dnie już nie maleje. |
+| **Wahania temperatury** w trakcie pomiaru | 1 i 2 | wyższa temp. zwykle **zawyża $R$**, niższa **zaniża $R$** (szczególnie silnie dla $\text{KNO}_3$!) | Kontrolować temperaturę termometrem przez cały czas i prowadzić doświadczenie w łaźni wodnej o stałej temperaturze. |
+
+```callout
+kind: zapamietaj
+title: Dlaczego w Metodzie 2 NIE wolno spłukiwać osadu czystą wodą?
+text: 'Jeśli na ściankach zlewki zostały kryształki nierozpuszczonej soli i spłuczesz je czystą wodą z tryskawki, ta czysta woda **rozpuści część osadu** i przeleci przez sączek! Wtedy zważony osad będzie sztucznie mały, a obliczona rozpuszczalność mocno zawyżona. Osad spłukujemy wyłącznie **przesączem** (roztworem już nasyconym, który nie rozpuści ani odrobiny więcej soli!).'
+```
+
+## Zadania z analizy danych i błędów
+
+```match
+title: Połącz błąd popełniony w pracowni z kierunkiem zmiany obliczonej rozpuszczalności R
+pairs:
+  - { left: 'Metoda 1: podczas gotowania część soli wyprysła poza parownicę', right: 'Wynik R będzie zaniżony (zmierzono za mało soli)' }
+  - { left: 'Metoda 1: sól w parownicy była jeszcze lekko wilgotna podczas ważenia', right: 'Wynik R będzie zawyżony (woda została policzona jako sól)' }
+  - { left: 'Metoda 2: sączek z osadem nie doschnął przed ważeniem', right: 'Wynik R będzie zaniżony (zawyżona masa osadu zmniejsza różnicę)' }
+  - { left: 'Metoda 2: część nierozpuszczonej soli została przyklejona do zlewki', right: 'Wynik R będzie zawyżony (zaniżona masa osadu zwiększa różnicę)' }
+```
+
+```reveal
+title: 'Zadanie 1 – oblicz rozpuszczalność KNO₃ z danych laboratoryjnych (Metoda 1)'
+prompt: 'Zespół wyznaczył metodą odparowania rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) w temperaturze $20^\circ\text{C}$ i zapisał wyniki: masa pustej parownicy $m_1 = 38{,}0\ \text{g}$, masa parownicy z roztworem nasyconym $m_2 = 64{,}2\ \text{g}$, masa parownicy z suchą solą po odparowaniu i ostudzeniu $m_3 = 44{,}2\ \text{g}$. Oblicz wyznaczoną rozpuszczalność i porównaj ją z wartością literaturową ($31{,}6\ \text{g}/100\ \text{g}$ wody).'
+hint: 'Oblicz osobno $m_s = m_3 - m_1$ oraz $m_{\text{wody}} = m_2 - m_3$, a następnie przelicz na $100\ \text{g}$ wody.'
+answer: '1. Masa suchej soli: $m_s = 44{,}2\ \text{g} - 38{,}0\ \text{g} = 6{,}2\ \text{g}$. 2. Masa odparowanej wody: $m_{\text{wody}} = 64{,}2\ \text{g} - 44{,}2\ \text{g} = 20{,}0\ \text{g}$. 3. Rozpuszczalność: $R = \frac{6{,}2\ \text{g}}{20{,}0\ \text{g}} \cdot 100\ \text{g} = 31{,}0\ \text{g}/100\ \text{g}$ wody. Porównanie: wynik ($31{,}0\ \text{g}$) jest bardzo bliski wartości literaturowej ($31{,}6\ \text{g}$) – różnica wynosi zaledwie $-0{,}6\ \text{g}$ (możliwą przyczyną było np. minimalne rozchlapanie lub niepełne nasycenie roztworu).'
+```
+
+```reveal
+title: 'Zadanie 2 – zagadka zaniżonego wyniku (Metoda 2)'
+prompt: 'Podczas badania rozpuszczalności $\text{NaCl}$ w $20^\circ\text{C}$ Metodą 2 zespół otrzymał wynik $R = 31{,}0\ \text{g}/100\ \text{g}$ wody, czyli o $5\ \text{g}$ za mało w porównaniu z tablicami ($36{,}0\ \text{g}$). Zauważono, że bibuła filtracyjna z osadem była w dotyku chłodna i lekko wilgotna w momencie ważenia. Wyjaśnij krok po kroku, dlaczego wilgotny sączek spowodował właśnie **zaniżenie**, a nie zawyżenie wyniku!'
+hint: 'Przypomnij sobie wzór na masę rozpuszczonej soli w Metodzie 2: $m_s = m_{\text{wsyp}} - m_{\text{osadu}}$. Co się dzieje z różnicą, gdy $m_{\text{osadu}}$ jest sztucznie za duże?'
+answer: 'Woda uwięziona w wilgotnym sączku zwiększyła zmierzoną masę sączka z osadem ($m_{\text{razem}}$), przez co obliczona masa nierozpuszczonej soli ($m_{\text{osadu}}$) wyszła **sztucznie za duża**. Ponieważ masę soli rozpuszczonej liczymy przez odejmowanie ($m_s = m_{\text{wsyp}} - m_{\text{osadu}}$), odjęcie za dużej liczby dało **za małą masę soli rozpuszczonej $m_s$**, a w konsekwencji wyraźnie zaniżoną rozpuszczalność $R$. Poprawa: dosuszyć sączek w suszarce do stałej masy.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się – laboratorium wyznaczania rozpuszczalności
+questions:
+  - question: 'W Metodzie 1 (odparowanie) zważono kolejno: pustą parownicę (40 g), parownicę z roztworem nasyconym (74 g) oraz parownicę z suchą solą po odparowaniu (49 g). Ile wynoszą masa soli i masa odparowanej wody?'
+    options:
+      - text: '9 g soli i 25 g wody'
+        correct: true
+      - text: '9 g soli i 34 g wody'
+        feedback: '34 g to masa całego roztworu (74 g - 40 g), a nie samej wody! Masa wody to różnica przed i po odparowaniu: 74 g - 49 g = 25 g.'
+      - text: '49 g soli i 25 g wody'
+        feedback: 'Od 49 g trzeba odjąć masę samej parownicy (40 g), aby otrzymać masę soli (9 g).'
+  - question: 'Co trzeba zrobić w Metodzie 1, aby mieć pewność, że cała woda naprawdę odparowała z soli w parownicy?'
+    options:
+      - text: 'Podgrzać osad ponownie, ostudzić, zważyć i powtarzać to aż dwie kolejne wagi dadzą ten sam wynik (suszenie do stałej masy).'
+        correct: true
+      - text: 'Zważyć parownicę natychmiast po zdjęciu z palnika, póki jest bardzo gorąca.'
+        feedback: 'Gorącej parownicy nigdy nie stawiamy na wadze – prądy ciepłego powietrza fałszują odczyt i można uszkodzić wagę.'
+      - text: 'Dolać kilku kropli wody, aby wyrównać powierzchnię soli.'
+        feedback: 'Dolanie wody cofa efekt suszenia i zafałszowuje pomiar.'
+  - question: 'Dlaczego w Metodzie 2 (z nadmiarem substancji stałej) przy przenoszeniu osadu ze zlewki na sączek NIE wolno spłukiwać zlewki czystą wodą?'
+    options:
+      - text: 'Ponieważ czysta woda rozpuściłaby część nierozpuszczonego osadu, zmniejszając jego masę i zawyżając wyznaczoną rozpuszczalność.'
+        correct: true
+      - text: 'Ponieważ czysta woda zniszczyłaby bibułę filtracyjną.'
+        feedback: 'Bibuła filtracyjna bez problemu przepuszcza czystą wodę – problem polega na rozpuszczeniu odważanego osadu!'
+      - text: 'Ponieważ czysta woda obniżyłaby wynik rozpuszczalności do zera.'
+        feedback: 'Czysta woda rozpuszcza część osadu, co sztucznie obniża masę pozostałości na sączku i tym samym ZAWYŻA obliczoną rozpuszczalność.'
+  - question: 'Podczas oznaczania rozpuszczalności soli w 20 °C Metodą 1 roztwór gwałtownie wrzał i drobne kryształki soli wyprysły z parownicy na stół. Jak ten błąd wpłynie na obliczoną wartość rozpuszczalności?'
+    options:
+      - text: 'Zaniży wynik, ponieważ w parownicy zostanie mniej suchej soli niż było w roztworze, a ubytek masy zostanie błędnie zaliczony do odparowanej wody.'
+        correct: true
+      - text: 'Zawyży wynik, ponieważ parownica stanie się lżejsza.'
+        feedback: 'Lżejsza parownica po odparowaniu oznacza mniejszą masę soli (m₃ - m₁) i pozornie większą masę odparowanej wody (m₂ - m₃), więc wynik R będzie mniejszy!'
+      - text: 'Nie wpłynie na wynik, bo wyprysła tylko niewielka ilość soli.'
+        feedback: 'Każda utrata soli w trakcie odparowywania bezpośrednio zaniża licznik i zawyża mianownik we wzorze na R.'
+  - question: 'Dlaczego w obu metodach wyznaczania rozpuszczalności należy koniecznie zapisać temperaturę roztworu?'
+    options:
+      - text: 'Ponieważ rozpuszczalność substancji zależy od temperatury i porównanie z literaturą ma sens tylko dla tej samej temperatury.'
+        correct: true
+      - text: 'Ponieważ waga elektroniczna wymaga wpisania temperatury, aby zważyć parownicę.'
+        feedback: 'Waga waży masę bez pytania o temperaturę roztworu – temperatura jest potrzebna, bo sama rozpuszczalność zmienia się wraz z temperaturą!'
+      - text: 'Ponieważ w 20 °C wszystkie sole mają dokładnie taką samą rozpuszczalność.'
+        feedback: 'Każda sól ma własną, charakterystyczną rozpuszczalność w danej temperaturze.'
+```
+
+## Podsumowanie
+
+- Rozpuszczalność substancji stałej w wodzie można wyznaczyć w pracowni dwiema metodami: przez **odparowanie rozpuszczalnika** z odważonej porcji roztworu nasyconego (Metoda 1) albo przez dodanie **odważonego nadmiaru soli** oraz odsączenie, wysuszenie i zważenie nierozpuszczonej pozostałości (Metoda 2).
+- W Metodzie 1 kluczowe są trzy ważenia ($m_1$ – pusta parownica, $m_2$ – z roztworem, $m_3$ – z suchą solą): $m_s = m_3 - m_1$, $m_{\text{wody}} = m_2 - m_3$, a następnie $R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g}$.
+- W Metodzie 2 od masy wsypanej soli odejmujemy masę wysuszonego osadu na sączku ($m_s = m_{\text{wsyp}} - m_{\text{osadu}}$) i przeliczamy wynik na $100\ \text{g}$ wody.
+- Wynik doświadczalny zawsze porównujemy z danymi tablicowymi dla **tej samej temperatury** (np. dla $\text{NaCl}$ w $20^\circ\text{C}$ ok. $36{,}0\ \text{g}/100\ \text{g}$ wody).
+- Jakość pomiaru znacząco poprawiają: powolne odparowywanie bez pryskania, suszenie do stałej masy, studzenie naczyń przed ważeniem, spłukiwanie osadu przesączem oraz kontrola stałej temperatury.

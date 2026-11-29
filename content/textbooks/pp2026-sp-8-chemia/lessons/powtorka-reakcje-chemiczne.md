@@ -1,0 +1,204 @@
+---
+title: "Powtórka: równania, masa i szybkość reakcji"
+requirements: ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8"]
+minutes: 45
+status: szkic
+goals:
+  - 'uporządkujesz całą wiedzę z rozdziału: od schematu słownego i bilansowania po modele, obliczenia masowe i szybkość reakcji,'
+  - 'utrwalisz odczytywanie równań reakcji, rolę katalizatora oraz prawa zachowania masy i stałości składu,'
+  - 'przećwiczysz cztery typy obliczeń masowo-procentowych oraz analizę pomiarów szybkości reakcji,'
+  - 'rozpoznasz pięć najczęstszych pułapek egzaminacyjnych, zanim podejdziesz do sprawdzianu.'
+keywords: [powtórka, schemat słowny, równanie reakcji, współczynnik stechiometryczny, katalizator, model cząsteczkowy, prawo zachowania masy, prawo stałości składu, skład procentowy, szybkość reakcji]
+---
+
+## Mapa całego rozdziału w ośmiu krokach
+
+Za Tobą cały rozdział o reakcjach chemicznych. Zanim otworzysz sprawdzian, przejdź przez osiem filarów – każdy odpowiada jednemu z kluczowych wymagań tego działu.
+
+```steps
+title: Osiem filarów rozdziału o reakcjach chemicznych
+steps:
+  - icon: 📝
+    title: 1. Schemat słowny, substraty i produkty
+    text: 'W **reakcji chemicznej** powstają nowe substancje o nowych właściwościach (w zjawisku fizycznym substancja pozostaje ta sama). Po lewej stronie strzałki zapisujemy **substraty** (substancje wyjściowe), a po prawej **produkty** (substancje powstające), np. $\text{wodór} + \text{tlen} \to \text{woda}$.'
+  - icon: ⚖️
+    title: 2. Równania cząsteczkowe i bilansowanie
+    text: 'Atomy nie znikają ani nie powstają z niczego – po obu stronach równania musi być **tyle samo atomów każdego pierwiastka**. Bilansujemy wyłącznie przez dopisywanie **współczynników stechiometrycznych** przed całymi wzorami (np. $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$), NIGDY przez zmienianie indeksów dolnych!'
+  - icon: 📖
+    title: 3. Odczytywanie równań i katalizator
+    text: 'Z równania $2\text{H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{H}_2\text{O} + \text{O}_2$ odczytujemy: dwie cząsteczki nadtlenku wodoru w obecności katalizatora tlenku manganu(IV) rozkładają się na dwie cząsteczki wody i jedną cząsteczkę tlenu (stosunek liczbowy $2 : 2 : 1$). **Katalizator** stoi nad strzałką – przyspiesza reakcję, ale nie jest substratem ani produktem.'
+  - icon: 🧱
+    title: 4. Modele reakcji chemicznych
+    text: 'Reakcja chemiczna to **przebudowa atomów jak klocków**: wiązania między atomami substratów pękają, a dokładnie te same klocki łączą się w nowe układy – cząsteczki produktów. Liczba kulek każdego koloru przed strzałką i po strzałce jest identyczna.'
+  - icon: 🔒
+    title: 5. Prawo zachowania masy i stałości składu
+    text: 'W **naczyniu zamkniętym** (np. kolbie z założonym balonem) waga pokazuje dokładnie taką samą masę przed reakcją i po niej (**prawo zachowania masy**). W czystym związku chemicznym pierwiastki zawsze łączą się w stałym stosunku masowym (**prawo stałości składu**).'
+  - icon: 🧮
+    title: 6. Cztery typy obliczeń masowych i procentowych
+    text: 'Potrafisz wyznaczyć: (a) masę produktu (także przy **nadmiarze** jednego substratu), (b) masę brakującego substratu lub gazu, (c) **skład procentowy** związku ze stosunku masowego lub z mas w próbce, (d) masę wybranego pierwiastka w próbce związku.'
+  - icon: ⏱️
+    title: 7. Trzy metody pomiaru szybkości reakcji
+    text: 'Szybkość reakcji oceniamy stoperem, mierząc czas do: (1) **zmiany barwy lub zmętnienia** („znikający krzyżyk”), (2) **zaniku substancji stałej**, (3) **wydzielenia określonej objętości gazu**. Pamiętaj: **krótszy czas = szybsza reakcja**!'
+  - icon: 🚀
+    title: 8. Cztery czynniki szybkości reakcji
+    text: 'Reakcję przyspieszają: **wyższa temperatura**, **większe stężenie substratów**, **większy stopień rozdrobnienia ciała stałego** (większa powierzchnia styku) oraz **obecność katalizatora** (niższy próg energetyczny).'
+done: Wszystkie osiem filarów odświeżone!
+```
+
+## Ściągawka porównawcza – najważniejsze zasady w pigułce
+
+| Zagadnienie | Co warto pamiętać? | Krótki przykład |
+|---|---|---|
+| **Współczynnik vs indeks dolny** | Współczynnik stoi PRZED wzorem (liczba cząsteczek); indeks za symbolem (liczba atomów w jednej cząsteczce) | W zapisie $3\text{H}_2\text{O}$ mamy $3$ cząsteczki wody, czyli $6$ atomów $\text{H}$ i $3$ atomy $\text{O}$ |
+| **Nadmiar substratu** | Ze stosunku masowego sprawdzamy, który substrat skończy się wcześniej; reszta drugiego nie wchodzi do produktu | Dla $m_{\text{Mg}} : m_{\text{O}} = 3 : 2$: z $6\ \text{g}\ \text{Mg}$ i $5\ \text{g}\ \text{O}_2$ powstaje $10\ \text{g}\ \text{MgO}$ i zostaje $1\ \text{g}\ \text{O}_2$ |
+| **Skład procentowy** | $\% \text{pierwiastka} = \frac{m_{\text{pierwiastka}}}{m_{\text{związku}}} \cdot 100\%$ (albo z części stosunku masowego) | Dla $\text{H}_2\text{O}$ ($1:8$, razem $9$ części): $\% \text{H} \approx 11{,}1\%$, $\% \text{O} \approx 88{,}9\%$ |
+| **Czas a szybkość** | Im krótszy czas tej samej przemiany, tym większa szybkość reakcji | $20\ \text{s}$ oznacza reakcję $3$ razy szybszą niż $60\ \text{s}$ |
+| **Kontrola zmiennych** | Badając jeden czynnik szybkości, pozostałe trzy zostawiamy identyczne | Badając temperaturę, używamy identycznego stężenia i rozdrobnienia |
+
+```callout
+kind: uwaga
+title: Pięć pułapek, na których najłatwiej stracić punkty
+text: '1. **Zmienianie wzoru przy bilansowaniu** – zapis $\text{H}_2 + \text{O}_2 \to \text{H}_2\text{O}_2$ zmienia wodę w wodę utlenioną! Zawsze zmieniaj tylko duże liczby przed wzorami. 2. **Pozorna utrata masy w otwartej zlewce** – gdy ucieka gaz (np. $\text{CO}_2$), wskazanie wagi maleje, ale prawo zachowania masy nadal działa! 3. **Dodawanie nadmiaru do masy produktu** – zawsze sprawdź stosunek masowy. 4. **Katalizator to nie substrat** – nie zużywa się i nie zwiększa końcowej ilości produktu. 5. **Dłuższy czas $\neq$ szybsza reakcja** – dłuższy czas to wolniejsza reakcja!'
+```
+
+## Fiszki i dopasowania – szybka rozgrzewka
+
+```flashcards
+title: Fiszki powtórkowe – reakcje chemiczne
+cards:
+  - { front: 'Czym różnią się substraty od produktów?', back: 'Substraty to substancje wyjściowe (po lewej stronie strzałki), a produkty to nowe substancje powstające w reakcji (po prawej stronie strzałki).' }
+  - { front: 'Co oznaczają liczby w zapisie $2\text{NH}_3$?', back: 'Współczynnik $2$ oznacza dwie cząsteczki amoniaku, a indeks $3$ oznacza trzy atomy wodoru w każdej cząsteczce. Łącznie to $2$ atomy azotu i $6$ atomów wodoru.' }
+  - { front: 'Co mówi prawo zachowania masy?', back: 'Łączna masa substratów biorących udział w reakcji chemicznej jest równa łącznej masie powstałych produktów.' }
+  - { front: 'Co mówi prawo stałości składu?', back: 'Każdy związek chemiczny, niezależnie od sposobu otrzymania, ma zawsze stały skład jakościowy i stały stosunek masowy pierwiastków.' }
+  - { front: 'Kim jest katalizator i gdzie wpisujemy go w równaniu?', back: 'To substancja przyspieszająca reakcję chemiczną, która nie ulega trwałemu zużyciu. W równaniu zapisujemy ją nad strzałką.' }
+  - { front: 'Jakie są trzy metody pomiaru szybkości reakcji ze stoperem?', back: '1) Czas do zmiany barwy lub zmętnienia roztworu, 2) czas do zaniku substancji stałej, 3) czas wydzielenia określonej objętości gazu.' }
+  - { front: 'Dlaczego rozdrobnienie ciała stałego przyspiesza reakcję?', back: 'Zwiększa powierzchnię styku z drugim substratem – znacznie więcej drobin może zderzać się i reagować jednocześnie.' }
+  - { front: 'Jak temperatura przyspiesza reakcję na poziomie drobin?', back: 'Wyższa temperatura zwiększa prędkość drobin, przez co zderzają się one częściej i mocniej (więcej zderzeń jest skutecznych).' }
+```
+
+```match
+title: Połącz pojęcie lub zapis z właściwym opisem
+pairs:
+  - { left: '$\text{węgiel} + \text{tlen} \to \text{tlenek węgla(IV)}$', right: 'schemat słowny reakcji chemicznej' }
+  - { left: '$4\text{Al} + 3\text{O}_2 \to 2\text{Al}_2\text{O}_3$', right: 'zbilansowane cząsteczkowe równanie reakcji' }
+  - { left: '$\text{MnO}_2$ zapisany nad strzałką', right: 'katalizator przyspieszający rozkład $\text{H}_2\text{O}_2$' }
+  - { left: 'Kolba z założonym balonem na wadze', right: 'doświadczenie potwierdzające prawo zachowania masy z wydzielaniem gazu' }
+  - { left: 'Metoda „znikającego krzyżyka”', right: 'pomiar czasu do zmętnienia roztworu' }
+  - { left: 'Stosunek $m_{\text{H}} : m_{\text{O}} = 1 : 8$ w każdej próbce wody', right: 'ilustracja prawa stałości składu' }
+```
+
+```order
+task: Ułóż kroki poprawnego bilansowania i odczytu równania reakcji chemicznej od początku do końca.
+items:
+  - Zapisz poprawne wzory wszystkich substratów po lewej i produktów po prawej stronie strzałki.
+  - Policz liczbę atomów każdego pierwiastka osobno po lewej i po prawej stronie równania.
+  - Dobierz najmniejsze całkowite współczynniki stechiometryczne przed wzorami, nie zmieniając indeksów dolnych.
+  - Sprawdź ponownie, czy liczba atomów każdego pierwiastka zgadza się po obu stronach.
+  - Odczytaj równanie słownie, podając nazwy drobin i ich wzajemny stosunek liczbowy.
+```
+
+## Zadania powtórkowe – rozwiąż w zeszycie
+
+```reveal
+title: Zadanie 1 – schemat słowny, bilansowanie, odczyt i model (5.1–5.4)
+prompt: 'Amoniak ($\text{NH}_3$) powstaje w reakcji azotu ($\text{N}_2$) z wodorem ($\text{H}_2$) w obecności katalizatora żelazowego ($\text{Fe}$). a) Zapisz schemat słowny tej reakcji. b) Napisz i zbilansuj cząsteczkowe równanie reakcji (z katalizatorem nad strzałką). c) Odczytaj to równanie, podając nazwy drobin i ich stosunek liczbowy. d) Ile kulek (atomów) azotu i ile kulek wodoru trzeba przygotować do zbudowania modelu tej reakcji?'
+hint: 'Pamiętaj, że azot i wodór występują jako cząsteczki dwuatomowe ($\text{N}_2$ i $\text{H}_2$), a po prawej w $\text{NH}_3$ mamy $3$ atomy wodoru (wspólna wielokrotność $2$ i $3$ to $6$).'
+answer: 'a) Schemat słowny: $\text{azot} + \text{wodór} \xrightarrow{\text{żelazo}} \text{amoniak}$. b) Równanie zbilansowane: $\text{N}_2 + 3\text{H}_2 \xrightarrow{\text{Fe}} 2\text{NH}_3$. c) Jedna cząsteczka azotu reaguje w obecności katalizatora żelazowego z trzema cząsteczkami wodoru, tworząc dwie cząsteczki amoniaku (stosunek liczbowy cząsteczek $\text{N}_2 : \text{H}_2 : \text{NH}_3 = 1 : 3 : 2$; substraty: azot i wodór, produkt: amoniak, katalizator: żelazo). d) Na model potrzeba $2$ kulek azotu i $6$ kulek wodoru – dokładnie tyle samo przed reakcją i po reakcji!'
+```
+
+```reveal
+title: Zadanie 2 – prawo zachowania masy i otwarta zlewka (5.5)
+prompt: 'Na szalce wagi postawiono otwartą zlewkę z octem i wsypano $5\ \text{g}$ sody oczyszczonej. Podczas burzliwego pienienia wskazanie wagi zmniejszyło się o $2{,}2\ \text{g}$. Czy to doświadczenie obala prawo zachowania masy? Wyjaśnij, co się stało i jak zmodyfikować zestaw, aby wskazanie wagi nie uległo zmianie.'
+hint: 'Pomyśl, w jakim stanie skupienia jest jeden z produktów reakcji sody z octem.'
+answer: 'Doświadczenie **nie obala** prawa zachowania masy! W reakcji sody z octem wydziela się gaz – tlenek węgla(IV) ($\text{CO}_2$). Ponieważ zlewka była otwarta, $2{,}2\ \text{g}$ gazu ulotniło się do powietrza i przestało naciskać na szalkę wagi. Aby wskazanie wagi pozostało niezmienne, reakcję należy przeprowadzić w **naczyniu zamkniętym**, np. w kolbie stożkowej ze szczelnie naciągniętym na szyjkę balonem (który zatrzyma cały wydzielony gaz).'
+```
+
+```reveal
+title: Zadanie 3 – obliczenia masowe z nadmiarem substratu (5.6a, 5.6b)
+prompt: 'W siarczku żelaza(II) ($\text{FeS}$) stosunek masowy żelaza do siarki wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. a) Zmieszano $21\ \text{g}$ żelaza i $15\ \text{g}$ siarki, a następnie ogrzano do zajścia reakcji. Oblicz masę powstałego $\text{FeS}$ oraz wskaż, który substrat i w jakiej masie pozostał w nadmiarze. b) Podczas rozkładu termicznego $25\ \text{g}$ węglanu wapnia ($\text{CaCO}_3$) powstało $14\ \text{g}$ tlenku wapnia ($\text{CaO}$). Ile gramów $\text{CO}_2$ się wydzieliło?'
+hint: 'W podpunkcie a) sprawdź, ile siarki potrzeba dla $21\ \text{g}$ żelaza ($21 : 7 = 3$ porcje).'
+answer: 'a) Dla $21\ \text{g}$ żelaza ($3 \cdot 7\ \text{g}$) potrzeba $3 \cdot 4\ \text{g} = 12\ \text{g}$ siarki. Mamy $15\ \text{g}$ siarki, więc **siarka jest w nadmiarze** o $15\ \text{g} - 12\ \text{g} = 3\ \text{g}$. Powstanie $m_{\text{FeS}} = 21\ \text{g} + 12\ \text{g} = 33\ \text{g}$. b) Z prawa zachowania masy: $m_{\text{CO}_2} = 25\ \text{g} - 14\ \text{g} = 11\ \text{g}$.'
+```
+
+```reveal
+title: Zadanie 4 – skład procentowy i masa pierwiastka (5.6c, 5.6d)
+prompt: 'a) W tlenku węgla(IV) ($\text{CO}_2$) stosunek masowy węgla do tlenu wynosi $m_{\text{C}} : m_{\text{O}} = 3 : 8$. Oblicz skład procentowy tego związku (z dokładnością do $0{,}1\%$). b) W $88\ \text{g}$ tego gazu oblicz masę węgla i masę tlenu.'
+hint: 'Cały związek ma $3 + 8 = 11$ części masowych.'
+answer: 'a) Suma części: $3 + 8 = 11$. Zawartość węgla: $\% \text{C} = \frac{3}{11} \cdot 100\% \approx 27{,}3\%$. Zawartość tlenu: $\% \text{O} = \frac{8}{11} \cdot 100\% \approx 72{,}7\%$. b) Masa jednej części w $88\ \text{g}$: $88\ \text{g} : 11 = 8\ \text{g}$. Stąd $m_{\text{C}} = 3 \cdot 8\ \text{g} = 24\ \text{g}$ węgla i $m_{\text{O}} = 8 \cdot 8\ \text{g} = 64\ \text{g}$ tlenu ($24\ \text{g} + 64\ \text{g} = 88\ \text{g}$).'
+```
+
+```reveal
+title: Zadanie 5 – tabela szybkości reakcji i przewidywanie (5.7, 5.8)
+prompt: 'W trzech kolbach mierzono czas zebrania $50\ \text{cm}^3$ wodoru w reakcji $1\ \text{g}$ cynku z $50\ \text{cm}^3$ kwasu: Próba A (granulki cynku, kwas $5\%$, $20^\circ\text{C}$) – $84\ \text{s}$; Próba B (granulki cynku, kwas $10\%$, $20^\circ\text{C}$) – $42\ \text{s}$; Próba C (pył cynkowy, kwas $10\%$, $20^\circ\text{C}$) – $14\ \text{s}$. a) Porównaj próby A i B – jaki czynnik zbadano i jaki wniosek z tego wynika? b) Porównaj próby B i C – jaki czynnik zbadano? c) Przewidź, jak zmieni się czas w próbie C, jeśli kwas przed reakcją schłodzimy do $5^\circ\text{C}$.'
+hint: 'Porównuj pary prób, które różnią się dokładnie JEDNYM warunkiem!'
+answer: 'a) Próby A i B różnią się tylko **stężeniem kwasu** ($5\%$ wobec $10\%$). Dwukrotny wzrost stężenia skrócił czas z $84\ \text{s}$ do $42\ \text{s}$ – wniosek: wzrost stężenia substratu zwiększa szybkość reakcji. b) Próby B i C różnią się wyłącznie **stopniem rozdrobnienia cynku** (granulki wobec pyłu). Pył reaguje $3$ razy szybciej dzięki większej powierzchni styku. c) Obniżenie temperatury z $20^\circ\text{C}$ do $5^\circ\text{C}$ spowolni ruch drobin, więc reakcja zwolni, a czas zebrania $50\ \text{cm}^3$ gazu **wydłuży się** (będzie dłuższy niż $14\ \text{s}$).'
+```
+
+## Sprawdź się
+
+```quiz
+title: Mini-test powtórkowy przed sprawdzianem
+questions:
+  - question: 'Które z poniższych równań reakcji jest poprawnie zbilansowane?'
+    options:
+      - text: '$2\text{Mg} + \text{O}_2 \to 2\text{MgO}$'
+        correct: true
+      - text: '$\text{Mg} + \text{O}_2 \to \text{MgO}_2$'
+        feedback: 'Wzór tlenku magnezu to $\text{MgO}$, nie wolno dopisywać dwójki jako indeksu dolnego!'
+      - text: '$2\text{H}_2 + 2\text{O}_2 \to 2\text{H}_2\text{O}$'
+        feedback: 'Policz atomy tlenu: po lewej są $4$, a po prawej tylko $2$.'
+      - text: '$\text{Fe} + \text{Cl}_2 \to \text{FeCl}_3$'
+        feedback: 'Liczba atomów chloru się nie zgadza ($2$ po lewej, $3$ po prawej). Poprawnie: $2\text{Fe} + 3\text{Cl}_2 \to 2\text{FeCl}_3$.'
+  - question: 'Co oznaczają współczynniki w równaniu $2\text{H}_2 + \text{O}_2 \to 2\text{H}_2\text{O}$?'
+    options:
+      - text: 'Dwie cząsteczki wodoru reagują z jedną cząsteczką tlenu, tworząc dwie cząsteczki wody (stosunek liczbowy $2 : 1 : 2$).'
+        correct: true
+      - text: 'Dwa gramy wodoru reagują z jednym gramem tlenu, dając dwa gramy wody.'
+        feedback: 'Współczynniki stechiometryczne pokazują stosunek LICZBY cząsteczek, a nie stosunek masowy w gramach!'
+      - text: 'Dwa atomy wodoru łączą się z jednym atomem tlenu.'
+        feedback: 'W zapisie $\text{H}_2$ i $\text{O}_2$ występują cząsteczki dwuatomowe – łącznie mamy $4$ atomy wodoru i $2$ atomy tlenu.'
+  - question: 'W tlenku miedzi(II) stosunek masowy wynosi $m_{\text{Cu}} : m_{\text{O}} = 4 : 1$. Jaka jest zawartość procentowa miedzi w tym związku?'
+    options:
+      - text: '$80\%$'
+        correct: true
+      - text: '$40\%$'
+        feedback: 'Cały związek ma $4 + 1 = 5$ części masowych, więc miedź stanowi $\frac{4}{5} \cdot 100\% = 80\%$.'
+      - text: '$20\%$'
+        feedback: '$20\%$ to zawartość procentowa tlenu ($\frac{1}{5} \cdot 100\%$), a pytanie dotyczy miedzi!'
+      - text: '$75\%$'
+        feedback: 'Sprawdź sumę części: $4 + 1 = 5$, nie $4$! $\frac{4}{5} = 0{,}8 = 80\%$.'
+  - question: 'W otwartej parownicy spalono wstążkę magnezową. Produkt ($\text{MgO}$) ważył WIĘCEJ niż początkowa wstążka magnezu. Dlaczego?'
+    options:
+      - text: 'Ponieważ magnez połączył się z tlenem pobranym z powietrza, a masa tlenu dodała się do masy magnezu.'
+        correct: true
+      - text: 'Ponieważ podczas spalania w płomieniu powstają nowe atomy i łamane jest prawo zachowania masy.'
+        feedback: 'Prawo zachowania masy nigdy nie jest łamane – dodatkowa masa pochodzi z tlenu z powietrza!'
+      - text: 'Ponieważ ciepło ma dużą masę i zostało uwięzione w proszku.'
+        feedback: 'Wzrost masy wynika z przyłączenia atomów tlenu do atomów magnezu.'
+  - question: 'Która z poniższych zmian NIE zwiększy szybkości reakcji tabletki musującej z wodą?'
+    options:
+      - text: 'Schłodzenie wody w lodówce przed wrzuceniem tabletki.'
+        correct: true
+      - text: 'Podgrzanie wody przed wrzuceniem tabletki.'
+        feedback: 'Podgrzanie wody zwiększa temperaturę, a więc przyspiesza reakcję.'
+      - text: 'Rozkruszenie tabletki na drobny proszek przed wsypaniem do wody.'
+        feedback: 'Rozdrobnienie zwiększa powierzchnię styku i wyraźnie przyspiesza reakcję.'
+      - text: 'Zastosowanie ciepłej wody zamiast zimnej.'
+        feedback: 'Ciepła woda przyspiesza ruch drobin i skraca czas reakcji.'
+  - question: 'W doświadczeniu z rozkładem $\text{H}_2\text{O}_2$ enzym katalaza w ziemniaku pełni rolę:'
+    options:
+      - text: 'katalizatora – przyspiesza rozkład, obniżając próg energetyczny reakcji, i sam nie zużywa się trwale'
+        correct: true
+      - text: 'substratu, z którego powstaje cały wydzielony tlen'
+        feedback: 'Tlen pochodzi z rozkładu $\text{H}_2\text{O}_2$, a katalaza jedynie przyspiesza ten proces.'
+      - text: 'produktu końcowego reakcji'
+        feedback: 'Produktami rozkładu są woda i tlen; katalaza jest obecna już przed reakcją i nie wchodzi w skład produktów.'
+```
+
+## Podsumowanie – checklista przed sprawdzianem
+
+- Potrafię zapisać schemat słowny reakcji oraz odróżnić substraty od produktów i katalizatora.
+- Umiem zbilansować cząsteczkowe równanie reakcji, dobierając współczynniki bez zmieniania indeksów dolnych, oraz odczytać stosunki liczbowe cząsteczek i narysować ich modele.
+- Rozumiem prawo zachowania masy i prawo stałości składu – potrafię je wyjaśnić na doświadczeniu w naczyniu zamkniętym.
+- Rozwiązuję wszystkie cztery typy obliczeń: masę produktu (także z nadmiarem), masę brakującego substratu lub produktu, skład procentowy oraz masę pierwiastka w próbce.
+- Znam trzy metody pomiaru szybkości reakcji ze stoperem (pamiętając, że krótszy czas = szybsza reakcja) oraz potrafię przewidzieć wpływ temperatury, stężenia, rozdrobnienia i katalizatora.
