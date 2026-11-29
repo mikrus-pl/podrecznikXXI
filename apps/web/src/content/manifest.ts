@@ -42,7 +42,7 @@ export const MANIFEST = {
     eyebrow: "Człowiek za projektem",
     heading: "To nie jest anonimowy portal",
     text: "Podpisuję się pod nim własnym nazwiskiem. Sam przechodzę lekcja po lekcji i krok po kroku staram się podnosić zrozumiałość i przystępność tematów.",
-    name: "Michał Wasążnik",
+    name: "Michał S. Wasążnik",
     role: "autor projektu",
     photo: "/autor.jpg",
   },
