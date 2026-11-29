@@ -31,6 +31,58 @@ Dziś nie poznajemy żadnych nowych definicji. Zamiast tego trenujemy w praktyce
 
 ## Stacja 1: Zagadki „Kim jestem?” z układem okresowym
 
+```scene
+model: chemia/uklad-okresowy
+title: 'Trening: znajdź pierwiastek na mapie'
+caption: 'Kliknij numer okresu (z lewej) i numer grupy (u góry) – podświetlą się wiersz i kolumna, a szukana kratka leży na ich skrzyżowaniu. Kliknięta kratka pokazuje kartę pierwiastka. Na telefonie stuknij mapkę u góry, żeby przesunąć lupę.'
+height: 480
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: adres
+    options: [{ value: adres, label: grupy i okresy }, { value: charakter, label: metale i niemetale }]
+  - { id: z, label: Liczba atomowa Z, type: slider, min: 0, max: 118, step: 1, value: 0 }
+steps:
+  - title: 'Znajdź: okres 4, grupa 17'
+    text: 'Szukasz pierwiastka z **okresu 4** i **grupy 17**. Wiersz i kolumna już świecą – znajdź ich skrzyżowanie i kliknij tę kratkę. Dopiero potem przejdź dalej.'
+    state: { tryb: adres, z: 0, grupa: 17, okres: 4 }
+  - title: 'Sprawdź: to brom'
+    text: 'Na skrzyżowaniu stoi **brom** ($\text{Br}$, $Z = 35$). Z karty odczytasz: obojętny atom ma $35$ protonów i $35$ elektronów, a jako pierwiastek grupy 17 ma $7$ elektronów walencyjnych.'
+    state: { tryb: adres, z: 35, grupa: 17, okres: 4 }
+  - title: 'Znajdź: Z = 26'
+    text: 'Teraz szukasz po liczbie atomowej. Ścieżka doszła do $Z = 10$. Licz dalej kratka po kratce – w każdym wierszu $Z$ rośnie o 1 – aż do $Z = 26$. Możesz też przesunąć suwak $Z$.'
+    state: { tryb: adres, z: 10, sciezka: true }
+  - title: 'Sprawdź: to żelazo'
+    text: '$Z = 26$ ma **żelazo** ($\text{Fe}$): okres 4, grupa 8. To metal przejściowy (grupy 3–12) – dla takich pierwiastków nie odczytujemy liczby elektronów walencyjnych z numeru grupy.'
+    state: { tryb: adres, z: 26, sciezka: true }
+  - title: 'Znajdź: okres 5, grupa 14'
+    text: 'Przełączamy widok na **metale i niemetale**. Znajdź pierwiastek z okresu 5 i grupy 14. Jaki ma charakter: metal, półmetal czy niemetal?'
+    state: { tryb: charakter, z: 0, grupa: 14, okres: 5 }
+  - title: 'Sprawdź: cyna to metal'
+    text: 'To **cyna** ($\text{Sn}$, $Z = 50$) – metal. Spójrz na całą grupę 14: węgiel to niemetal, krzem i german to półmetale, a cyna i ołów – metale. Charakter może się zmieniać nawet w jednej rodzinie.'
+    state: { tryb: charakter, z: 50, grupa: 14 }
+  - title: Twoja kolej
+    text: 'Rozwiąż zagadki poniżej. Gdy obliczysz liczbę atomową, odszukaj pierwiastek na mapie – karta pokaże jego adres i liczbę elektronów w obojętnym atomie.'
+    state: { tryb: adres, z: 0 }
+parts:
+  - id: okresy
+    name: Numery okresów
+    text: 'Okres to poziomy wiersz (1–7). Kliknij numer, żeby podświetlić wiersz.'
+  - id: grupy
+    name: Numery grup
+    text: 'Grupa to pionowa kolumna (1–18). Kliknij numer, żeby podświetlić kolumnę.'
+  - id: kratka
+    name: Karta pierwiastka
+    text: 'Symbol, nazwa, liczba atomowa $Z$ i masa atomowa, adres (grupa i okres), elektrony walencyjne (grupy 1, 2 i 13–18) oraz liczba protonów i elektronów w obojętnym atomie.'
+  - id: polmetale
+    name: Półmetale
+    text: 'Bor, krzem, german, arsen, antymon i tellur – przy schodkowej granicy między metalami a niemetalami (widać ją w widoku „metale i niemetale”).'
+  - id: lantanowce
+    name: Lantanowce
+    text: 'Pasek pod tablicą: pierwiastki od $Z = 57$ do $Z = 71$. Należą do okresu 6.'
+```
+
 Rozszyfruj każdy z czterech pierwiastków, łącząc wskazówki o adresie w tabeli oraz liczbie cząstek subatomowych. Najpierw zapisz swoją odpowiedź w zeszycie, a dopiero potem odsłoń rozwiązanie.
 
 ```reveal

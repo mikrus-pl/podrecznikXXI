@@ -32,6 +32,63 @@ text: 'Pierwiastki w układzie okresowym są ułożone **według wzrastającej l
 
 ## Grupy i okresy – adres każdego pierwiastka
 
+```scene
+model: chemia/uklad-okresowy
+title: 'Mapa pierwiastków: okresy i grupy'
+caption: 'Kliknij kratkę – pod tablicą pojawi się karta pierwiastka. Kliknij numer grupy (u góry) albo okresu (z lewej), żeby go podświetlić. Na telefonie stuknij mapkę u góry – lupa pokaże powiększony fragment tablicy.'
+height: 480
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: adres
+    options: [{ value: adres, label: grupy i okresy }, { value: charakter, label: metale i niemetale }]
+  - { id: z, label: Liczba atomowa Z, type: slider, min: 0, max: 118, step: 1, value: 0 }
+  - { id: sciezka, label: Ścieżka Z, type: toggle, value: false }
+  - { id: graj, label: Odtwarzaj, type: toggle, value: false }
+steps:
+  - title: Od wodoru po kolei
+    text: 'Pierwiastki stoją w kolejności rosnącej liczby atomowej $Z$: wodór ($Z = 1$), hel ($Z = 2$), lit ($Z = 3$)… Limonkowa ścieżka doszła do neonu ($Z = 10$). Gdy wiersz się kończy, ścieżka przeskakuje na początek następnego.'
+    state: { tryb: adres, z: 10, sciezka: true, graj: false }
+  - title: Aż do oganesonu
+    text: 'Tak idzie ścieżka przez całą tablicę – aż do oganesonu ($Z = 118$) w prawym dolnym rogu. Przerywane odcinki to skoki do dwóch pasków pod tablicą i z powrotem. Włącz **Odtwarzaj**, żeby zobaczyć ją od początku.'
+    state: { tryb: adres, z: 118, sciezka: true, graj: false }
+  - title: Okres to poziomy wiersz
+    text: 'Okresów jest **7**. Podświetlony okres 3 zaczyna się od sodu ($Z = 11$) i kończy na argonie ($Z = 18$) – ma 8 pierwiastków. W każdym okresie $Z$ rośnie od lewej do prawej o 1.'
+    state: { tryb: adres, z: 0, sciezka: false, graj: false, okres: 3 }
+  - title: Grupa to pionowa kolumna
+    text: 'Grup jest **18**. Podświetlona grupa 17 to fluorowce: fluor, chlor, brom, jod… Pierwiastki z jednej kolumny tworzą rodzinę o zbliżonych właściwościach chemicznych.'
+    state: { tryb: adres, z: 0, sciezka: false, graj: false, grupa: 17 }
+  - title: Dwa paski pod tablicą
+    text: 'Lantanowce ($Z = 57$–$71$) należą do **okresu 6**: ścieżka schodzi z baru ($Z = 56$) na pasek, przechodzi go cały i wraca do hafnu ($Z = 72$). Aktynowce ($Z = 89$–$103$) należą do okresu 7. To nie są okresy 8 i 9!'
+    state: { tryb: adres, z: 72, sciezka: true, graj: false, okres: 6 }
+  - title: Cztery słynne rodziny
+    text: 'Litowce (grupa 1, bez wodoru), berylowce (grupa 2), fluorowce (grupa 17) i helowce, czyli gazy szlachetne (grupa 18). Każda rodzina bierze nazwę od swojego pierwszego pierwiastka: litu, berylu, fluoru i helu.'
+    state: { tryb: adres, z: 0, sciezka: false, graj: false, rodziny: true }
+  - title: 'Adres pierwiastka: grupa i okres'
+    text: 'Sód ma adres **grupa 1, okres 3** – leży na skrzyżowaniu podświetlonej kolumny i wiersza. Karta pod tablicą zbiera to, co mówi jego kratka: $Z = 11$, symbol Na, masa atomowa $22{,}99\ \text{u}$. Teraz Twoja kolej: kliknij dowolną kratkę.'
+    state: { tryb: adres, z: 11, sciezka: false, graj: false, grupa: 1, okres: 3 }
+parts:
+  - id: okresy
+    name: Numery okresów
+    text: 'Siedem poziomych wierszy, numerowanych od góry: 1–7. Kliknij numer, żeby podświetlić cały okres.'
+  - id: grupy
+    name: Numery grup
+    text: 'Osiemnaście pionowych kolumn, numerowanych od lewej: 1–18. Kliknij numer, żeby podświetlić całą grupę.'
+  - id: wodor
+    name: Wodór
+    text: 'Pierwszy pierwiastek mapy ($Z = 1$), w lewym górnym rogu. Stoi nad litowcami, ale jest gazem i niemetalem.'
+  - id: lantanowce
+    name: Lantanowce
+    text: 'Piętnaście pierwiastków od lantanu ($Z = 57$) do lutetu ($Z = 71$). Należą do **okresu 6** – na dół wysunięto je tylko po to, żeby tablica nie była dwa razy szersza.'
+  - id: aktynowce
+    name: Aktynowce
+    text: 'Piętnaście pierwiastków od aktynu ($Z = 89$) do lorensu ($Z = 103$). Należą do **okresu 7**; wszystkie są promieniotwórcze.'
+  - id: kratka
+    name: Karta pierwiastka
+    text: 'Zbiera informacje z klikniętej kratki: symbol, polską nazwę, liczbę atomową $Z$, masę atomową, grupę i okres, a dla grup 1, 2 i 13–18 także liczbę elektronów walencyjnych.'
+```
+
 Każda kratka w układzie okresowym ma swój dokładny „adres” (jak pole na szachownicy albo skrzyżowanie ulic): numer **okresu** i numer **grupy**.
 
 - **Okresy** to **7 poziomych wierszy** (ponumerowanych $1, 2, 3, 4, 5, 6, 7$ od góry do dołu).
@@ -58,6 +115,62 @@ text: 'Wodór ($\text{H}$, $Z = 1$) stoi w lewym górnym rogu nad grupą 1, bo m
 ```
 
 ## Metale, niemetale i „schodki” pomiędzy nimi
+
+```scene
+model: chemia/uklad-okresowy
+title: Metale, niemetale i półmetale na mapie
+caption: 'Kolor kratki pokazuje charakter pierwiastka, a gruba linia – schodkową granicę między metalami a niemetalami. Kliknij kratkę, żeby zobaczyć kartę. Pierwiastki od $Z = 104$ otrzymano tylko jako pojedyncze atomy (przerywana ramka) – ich charakter jest przewidywany.'
+height: 480
+params: { tryb: charakter }
+controls:
+  - id: tryb
+    label: Widok
+    type: choice
+    value: charakter
+    options: [{ value: charakter, label: metale i niemetale }, { value: adres, label: grupy i okresy }]
+  - { id: z, label: Liczba atomowa Z, type: slider, min: 0, max: 118, step: 1, value: 0 }
+steps:
+  - title: Dwie wielkie krainy
+    text: 'Z daleka widać dwa obszary: szare **metale** po lewej stronie i w środku oraz zielone **niemetale** w prawym górnym rogu. Fioletowa kolumna to gazy szlachetne, a żółte kratki przy schodkach – półmetale.'
+    state: { tryb: charakter, z: 0 }
+  - title: Metale – prawie 80% kratek
+    text: 'Metale zajmują lewą i środkową część tablicy, razem z oboma paskami pod nią. Prawie wszystkie są w 20 °C ciałami stałymi o metalicznym połysku i dobrze przewodzą prąd elektryczny.'
+    state: { tryb: charakter, z: 0, wyroznij: metal }
+  - title: Niemetale – prawy górny róg
+    text: 'Niemetale to m.in. węgiel, azot, tlen, fosfor, siarka, chlor i brom. Na ogół słabo przewodzą prąd. Do niemetali należy też samotny wodór w lewym górnym rogu.'
+    state: { tryb: charakter, z: 0, wyroznij: niemetal }
+  - title: Gazy szlachetne – ostatnia kolumna
+    text: 'Grupa 18: hel, neon, argon, krypton, ksenon i radon. To bezbarwne gazy – „samotniki”, które prawie w ogóle nie reagują.'
+    state: { tryb: charakter, z: 0, wyroznij: gaz }
+  - title: Półmetale przy schodkach
+    text: 'Wzdłuż schodkowej linii leżą **półmetale**: bor, krzem, german, arsen, antymon i tellur. Mają cechy pośrednie – krzem jest półprzewodnikiem, z którego robi się układy scalone.'
+    state: { tryb: charakter, z: 14, wyroznij: polmetal }
+  - title: Wodór – wyjątek
+    text: 'Wodór stoi nad litowcami, bo ma 1 elektron – ale jest gazem i **niemetalem**. Dlatego ma tu inny kolor niż lit, sód i potas pod nim.'
+    state: { tryb: charakter, z: 1, wyroznij: wodor }
+  - title: Ciekły metal, ciekły niemetal
+    text: 'Rtęć (Hg) to jedyny metal, który w 20 °C jest cieczą. Kliknij też brom (Br) – jedyny ciekły niemetal. Teraz Twoja kolej: sprawdź kilka kratek.'
+    state: { tryb: charakter, z: 80 }
+parts:
+  - id: metale
+    name: Metale
+    text: 'Lewa i środkowa część tablicy oraz paski lantanowców i aktynowców – niemal 80% wszystkich pierwiastków. Połysk, kowalność, dobre przewodzenie prądu i ciepła.'
+  - id: niemetale
+    name: Niemetale
+    text: 'Prawy górny róg tablicy (i wodór). Gazy, jedna ciecz (brom) albo kruche ciała stałe; na ogół słabo przewodzą prąd.'
+  - id: gazy-szlachetne
+    name: Gazy szlachetne
+    text: 'Ostatnia kolumna, grupa 18. Bezbarwne gazy, które prawie nie wchodzą w reakcje chemiczne.'
+  - id: polmetale
+    name: Półmetale
+    text: 'Bor, krzem, german, arsen, antymon i tellur – przy schodkowej granicy. Mają cechy pośrednie między metalami a niemetalami.'
+  - id: schodki
+    name: Granica schodkowa
+    text: 'Ukośna linia oddziela metale (po lewej i na dole) od półmetali i niemetali (po prawej i u góry).'
+  - id: wodor
+    name: Wodór
+    text: 'Niemetal, choć stoi w grupie 1 nad litowcami. W normalnych warunkach to najlżejszy gaz.'
+```
 
 Gdy spojrzysz na kolorową mapę układu okresowego z daleka, od razu zauważysz wielki podział na dwie wielkie krainy:
 
