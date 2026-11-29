@@ -22,6 +22,59 @@ A jednak we wszechświecie zamiana jednych pierwiastków w drugie dzieje się na
 
 Porównajmy te dwa rodzaje przemian obok siebie. Różnica leży w tym, **która część atomu bierze udział w zmianie**.
 
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: Co wolno zmienić w reakcji chemicznej, a co w jądrowej?
+caption: 'W krokach o reakcji chemicznej liczniki jądra są zablokowane, w krokach o reakcji jądrowej – odblokowane. Model umowny: nie zachowuje skali.'
+height: 440
+params: { protony: 11, neutrony: 12, elektrony: 11, zablokuj: jadro }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+steps:
+  - title: Atom sodu przed reakcją chemiczną
+    text: 'Obojętny atom sodu ${}^{23}_{11}\text{Na}$: jądro z $11$ protonów i $12$ neutronów oraz $11$ elektronów w chmurze.'
+    state: { protony: 11, neutrony: 12, elektrony: 11, zablokuj: jadro, wyroznij: nic }
+  - title: Po reakcji chemicznej
+    text: 'Sód przereagował – na przykład z chlorem, tworząc sól. Zmieniła się **chmura elektronowa**: ubył jeden elektron. Jądro jest dokładnie takie samo, więc to nadal sód.'
+    state: { protony: 11, neutrony: 12, elektrony: 10, zablokuj: jadro, wyroznij: elektrony }
+  - title: Marzenie alchemika
+    text: 'Kliknij **+** albo **−** przy protonach. Nic się nie dzieje: żaden piec ani kwas nie sięga jądra. Dlatego reakcją chemiczną nie da się zamienić jednego pierwiastka w drugi.'
+    state: { protony: 11, neutrony: 12, elektrony: 10, zablokuj: jadro, wyroznij: protony }
+  - title: Reakcja jądrowa – jądro przed przemianą
+    text: 'Teraz inny świat. To promieniotwórczy węgiel ${}^{14}_{6}\text{C}$: $6$ protonów i $8$ neutronów. Jego jądro samo się zmieni.'
+    state: { protony: 6, neutrony: 8, elektrony: 6, zablokuj: nic, wyroznij: nic }
+  - title: Reakcja jądrowa – jądro po przemianie
+    text: 'Jeden neutron zamienił się w proton. W jądrze jest teraz $7$ protonów i $7$ neutronów – to już **azot** ${}^{14}_{7}\text{N}$. Zmieniło się samo jądro, więc powstał inny pierwiastek.'
+    state: { protony: 7, neutrony: 7, elektrony: 7, zablokuj: nic, porownaj: C-14, wyroznij: nic }
+  - title: Twoja kolej
+    text: 'Jądro jest odblokowane. Zmieniaj liczbę protonów i czytaj nazwę pierwiastka. Której cząstki trzeba dodać albo ująć, żeby z tlenu zrobić fluor, a której – żeby zrobić inny izotop tlenu?'
+    state: { protony: 8, neutrony: 8, elektrony: 8, zablokuj: nic, wyroznij: nic }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie centrum atomu zbudowane z protonów i neutronów. Skupia prawie całą masę atomu i zawsze ma ładunek dodatni.'
+  - id: chmura
+    name: Chmura elektronowa
+    text: 'Obszar wokół jądra, w którym przebywają elektrony. Niebieskie kropki pokazują tylko, **ile** ich jest – elektron nie ma wyznaczonego toru. Chmura jest gęstsza bliżej jądra.'
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki w jądrze, każda o ładunku $+1$. Przyciski zmieniają ich liczbę – a razem z nią pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki w jądrze, ładunek $0$. Dodają masy i pomagają utrzymać protony razem, ale nie zmieniają ani ładunku, ani pierwiastka.'
+  - id: elektron
+    name: Elektrony
+    text: 'Niebieskie kropki w chmurze, każda o ładunku $-1$. Tylko ich liczbę atom zmienia w zjawiskach chemicznych.'
+```
+
 | Cecha przemiany | Reakcja chemiczna | Reakcja jądrowa (przemiana jądrowa) |
 |---|---|---|
 | **Co się zmienia w atomie?** | wyłącznie **chmury elektronowe** (elektrony i połączenia między atomami) | samo **jądro atomowe** (zmienia się liczba protonów lub neutronów) |
@@ -55,6 +108,104 @@ steps:
     title: '3. Naturalny rozpad promieniotwórczy'
     text: 'Niektóre jądra są niestabilne (mają za dużo neutronów albo są za ciężkie). Samorzutnie wypromieniowują cząstki lub energię, zamieniając się w stabilniejsze jądro innego pierwiastka – tak np. promieniotwórczy węgiel ${}^{14}_{6}\text{C}$ powoli zamienia się w stabilny azot ${}^{14}_{7}\text{N}$.'
 done: Jasne!
+```
+
+Dwie z tych przemian prześledź nukleon po nukleonie.
+
+```scene
+model: fizyka/rozpad-jadra
+title: Naturalny rozpad węgla-14
+caption: 'Nukleony ułożyliśmy płasko, żeby każdy było widać: protony są różowe, neutrony szare. Wylatujący elektron jest powiększony. Przycisk „rozpad β⁻” to nazwa tej przemiany używana przez fizyków.'
+height: 440
+params: { widok: rozpad, jadro: C-14, wykonane: 0 }
+controls:
+  - id: jadro
+    label: Jądro
+    type: choice
+    value: C-14
+    options:
+      - { value: C-14, label: węgiel-14 }
+      - { value: H-3, label: tryt }
+steps:
+  - title: Węgiel-14 przed rozpadem
+    text: 'Jądro ${}^{14}_{6}\text{C}$: $6$ protonów i $8$ neutronów. Jest niestabilne – prędzej czy później samo się zmieni.'
+    state: { jadro: C-14, wykonane: 0 }
+  - title: Neutron zmienia się w proton
+    text: 'Jeden neutron (w obwódce) zamienił się w proton, a z jądra wyleciał elektron. Protonów jest teraz $7$ – powstał azot ${}^{14}_{7}\text{N}$.'
+    state: { jadro: C-14, wykonane: 1 }
+  - title: Co się zgadza po obu stronach?
+    text: 'Kulek w jądrze jest nadal $14$ – zmienił się tylko rodzaj jednej z nich. Dlatego górna liczba zostaje, a dolna rośnie o $1$.'
+    focus: zapis
+    state: { jadro: C-14, wykonane: 1 }
+  - title: Azot-14 jest trwały
+    text: 'Kliknij dowolny przycisk przemiany. Nic się nie stanie: azot-14 to jądro stabilne i nie rozpada się dalej.'
+    state: { jadro: C-14, wykonane: 1 }
+  - title: Twoja kolej
+    text: 'To tryt ${}^{3}_{1}\text{H}$ – promieniotwórczy izotop wodoru. Zanim klikniesz przycisk, przewidź: ile protonów będzie miało nowe jądro i jaki to pierwiastek?'
+    state: { jadro: H-3, wykonane: 0 }
+parts:
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki. W tej przemianie przybywa jeden proton, więc zmienia się pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki. Jeden z nich zamienia się w proton.'
+  - id: liczniki
+    name: Liczniki Z, N, A
+    text: 'Skład jądra policzony z rysunku: $Z$ – protony, $N$ – neutrony, $A$ – wszystkie razem.'
+  - id: zapis
+    name: Zapis przemiany
+    text: 'Po lewej jądro przed przemianą, po prawej nowe jądro i wyrzucona cząstka.'
+  - id: czastka
+    name: Wyrzucona cząstka
+    text: 'Elektron, który powstał w jądrze w chwili przemiany neutronu w proton. To nie jest elektron z chmury elektronowej.'
+  - id: przemiany
+    name: Przyciski przemian
+    text: 'Działa tylko ta przemiana, której dane jądro naprawdę ulega. Jądro trwałe nie reaguje na żaden przycisk.'
+```
+
+```scene
+model: fizyka/reaktor-jadrowy
+title: Rozszczepienie jądra uranu-235
+caption: 'W jądrze uranu widać wszystkie 235 nukleonów. Model nie zachowuje skali, a neutrony są powiększone.'
+height: 440
+params: { widok: rozszczepienie, etap: przed, produkty: 3n }
+controls:
+  - id: produkty
+    label: Na co pęka jądro
+    type: choice
+    value: 3n
+    options:
+      - { value: 3n, label: 'bar, krypton i 3 neutrony' }
+      - { value: 2n, label: 'bar, krypton i 2 neutrony' }
+steps:
+  - title: Neutron leci w stronę jądra
+    text: 'To ciężkie jądro uranu ${}^{235}_{92}\text{U}$: $92$ protony i $143$ neutrony. Z lewej nadlatuje pojedynczy neutron.'
+    state: { etap: przed, produkty: 3n }
+  - title: Jądro pęka
+    text: 'Jądro pochłonęło neutron, wydłużyło się i pękło na **dwa lżejsze jądra** – tu bar i krypton, czyli zupełnie inne pierwiastki. Wyleciały też $3$ nowe neutrony.'
+    state: { etap: po, produkty: 3n }
+  - title: Nic nie zginęło
+    text: 'Policz pod równaniem: nukleonów po obu stronach jest tyle samo, protonów też. Przestawiły się między jądrami, ale żaden nie zniknął.'
+    focus: bilans
+    state: { etap: po, produkty: 3n }
+  - title: Początek reakcji łańcuchowej
+    text: 'Każdy z nowych neutronów może trafić w następne jądro uranu i je rozszczepić. Tak powstaje **reakcja łańcuchowa**, którą w elektrowni jądrowej trzyma się pod kontrolą.'
+    focus: neutrony
+    state: { etap: po, produkty: 3n }
+  - title: Nie zawsze tak samo
+    text: 'Inne jądro uranu może pęknąć trochę inaczej – na przykład uwolnić $2$ neutrony zamiast $3$. Zawsze jednak powstają jądra innych pierwiastków.'
+    state: { etap: po, produkty: 2n }
+parts:
+  - id: paliwo
+    name: Jądro uranu i jego fragmenty
+    text: 'Przed przemianą jedno ciężkie jądro uranu-235, po niej dwa lżejsze jądra innych pierwiastków.'
+  - id: neutrony
+    name: Neutrony
+    text: 'Jeden neutron wywołuje rozszczepienie, a z pękającego jądra wylatują $2$ albo $3$ nowe.'
+  - id: bilans
+    name: Równanie przemiany
+    text: 'Zapis reakcji z sumami: liczba nukleonów i liczba protonów po obu stronach strzałki są równe.'
 ```
 
 ```callout

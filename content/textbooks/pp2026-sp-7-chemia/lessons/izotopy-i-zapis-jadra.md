@@ -46,6 +46,60 @@ title: Liczba atomowa Z i liczba masowa A
 text: '**Liczba atomowa $Z$** to liczba protonów w jądrze atomowym – jednoznacznie identyfikuje pierwiastek chemiczny. **Liczba masowa $A$** to suma liczby protonów ($Z$) i neutronów ($N$) w jądrze: $A = Z + N$. Liczbę neutronów wyznaczamy ze wzoru $N = A - Z$.'
 ```
 
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: Zapis jądra liczony z kulek
+caption: 'Zapis po prawej zmienia się razem z jądrem. Model umowny: nukleony leżą płasko, żeby dało się je policzyć, a rysunek nie zachowuje skali.'
+height: 440
+params: { protony: 6, neutrony: 6, elektrony: 6 }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+steps:
+  - title: Jądro węgla i jego zapis
+    text: 'Po lewej jądro węgla, po prawej jego zapis ${}^{12}_{6}\text{C}$. Sprawdźmy, skąd biorą się obie liczby.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: nic }
+  - title: Dolna liczba Z
+    text: 'Policz różowe kulki: jest ich $6$. To **liczba atomowa** $Z = 6$ – stoi na dole i mówi, że to węgiel.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: protony }
+  - title: Neutrony, czyli N
+    text: 'Szarych kulek też jest $6$, więc $N = 6$. W zapisie nie ma tej liczby wprost – trzeba ją obliczyć.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: neutrony }
+  - title: Górna liczba A
+    text: 'Wszystkie kulki jądra razem: $A = Z + N = 6 + 6 = 12$. To **liczba masowa** – stoi u góry. W drugą stronę: $N = A - Z = 12 - 6 = 6$.'
+    focus: zapis
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: nic }
+  - title: Elektronów nie liczymy do A
+    text: 'Elektrony są prawie $1840$ razy lżejsze od protonu, więc do liczby masowej ich nie dodajemy. W obojętnym atomie jest ich tyle, ile protonów: $6$.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: elektrony }
+  - title: Twoja kolej
+    text: 'To neon ${}^{20}_{10}\text{Ne}$. Przebuduj go w obojętny atom ${}^{23}_{11}\text{Na}$. Najpierw policz: ile protonów, neutronów i elektronów trzeba dodać?'
+    state: { protony: 10, neutrony: 10, elektrony: 10, wyroznij: nic }
+parts:
+  - id: zapis
+    name: Zapis jądra
+    text: 'U góry liczba masowa $A$ (protony i neutrony razem), na dole liczba atomowa $Z$ (same protony, na różowo), obok symbol pierwiastka. Pod spodem rachunek $A = Z + N$.'
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki w jądrze, każda o ładunku $+1$. Przyciski zmieniają ich liczbę – a razem z nią pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki w jądrze, ładunek $0$. Dodają masy i pomagają utrzymać protony razem, ale nie zmieniają ani ładunku, ani pierwiastka.'
+  - id: elektron
+    name: Elektrony
+    text: 'Niebieskie kropki w chmurze, każda o ładunku $-1$. Tylko ich liczbę atom zmienia w zjawiskach chemicznych.'
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie centrum atomu zbudowane z protonów i neutronów. Skupia prawie całą masę atomu i zawsze ma ładunek dodatni.'
+```
+
 Przećwiczmy odczyt zapisu jądra krok po kroku na przykładzie najpowszechniejszego jądra węgla: ${}^{12}_{6}\text{C}$.
 
 ```steps
@@ -67,6 +121,63 @@ done: Proste!
 ```
 
 ## Izotopy – ta sama rodzina, inna liczba neutronów
+
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: Izotopy – zmieniaj tylko neutrony
+caption: 'Kafelki pod rysunkiem to izotopy trwałe (linia ciągła) i promieniotwórcze znane z lekcji (linia przerywana). Scena mówi o trwałości jądra tylko to, co pewne. Model nie zachowuje skali.'
+height: 440
+params: { protony: 6, neutrony: 6, elektrony: 6, izotopy: true }
+controls:
+  - { id: izotopy, label: Pokaż izotopy pierwiastka, type: toggle, value: true }
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+steps:
+  - title: Węgiel-12
+    text: 'Najczęstsze jądro węgla: $6$ protonów i $6$ neutronów, zapis ${}^{12}_{6}\text{C}$.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, izotopy: true, wyroznij: nic }
+  - title: Dwa neutrony więcej
+    text: 'Doszły dwa neutrony. Protonów jest nadal $6$, więc to wciąż **węgiel** – zmieniła się tylko górna liczba: ${}^{14}_{6}\text{C}$. Takie odmiany jednego pierwiastka to **izotopy**.'
+    state: { protony: 6, neutrony: 8, elektrony: 6, izotopy: true, wyroznij: neutrony }
+  - title: Trzy izotopy wodoru
+    text: 'Wodór ma zawsze $1$ proton. Klikaj kafelki pod rysunkiem: **prot** nie ma neutronu, **deuter** ma jeden, **tryt** dwa. Który licznik się zmienia?'
+    state: { protony: 1, neutrony: 0, elektrony: 1, izotopy: true, wyroznij: nic }
+  - title: Chlor-35 i chlor-37
+    text: 'Obok jądra ${}^{35}_{17}\text{Cl}$ kładziemy ${}^{37}_{17}\text{Cl}$. Scena porównuje je w kolejności z lekcji: najpierw $Z$, potem $N$.'
+    state: { protony: 17, neutrony: 18, elektrony: 17, izotopy: true, porownaj: Cl-37, wyroznij: nic }
+  - title: 'Pułapka: to samo A'
+    text: 'Teraz jądro azotu ${}^{14}_{7}\text{N}$ obok węgla ${}^{14}_{6}\text{C}$. Górne liczby są równe, ale patrzymy na dół: $7 \neq 6$.'
+    state: { protony: 7, neutrony: 7, elektrony: 7, izotopy: true, porownaj: C-14, wyroznij: protony }
+  - title: 'Pułapka: to samo N'
+    text: 'Tlen ${}^{16}_{8}\text{O}$ i węgiel ${}^{14}_{6}\text{C}$ mają po $8$ neutronów. Czy to izotopy? Przeczytaj werdykt pod rysunkiem.'
+    state: { protony: 8, neutrony: 8, elektrony: 8, izotopy: true, porownaj: C-14, wyroznij: neutrony }
+  - title: Twoja kolej
+    text: 'To hel ${}^{4}_{2}\text{He}$. Zmieniaj **tylko neutrony** i czytaj komunikaty: przy ilu neutronach jądro helu jest trwałe? Potem dodaj proton – czy nadal masz izotop helu?'
+    state: { protony: 2, neutrony: 2, elektrony: 2, izotopy: true, wyroznij: nic }
+parts:
+  - id: izotopy
+    name: Izotopy pierwiastka
+    text: 'Jądra o tej samej liczbie protonów i różnej liczbie neutronów. Kliknięcie kafelka zmienia tylko liczbę neutronów.'
+  - id: komunikat
+    name: Komunikaty
+    text: 'Tu scena pisze, czy jądro o takim składzie jest trwałe, a przy porównaniu dwóch jąder – czy to izotopy, czy dwa różne pierwiastki.'
+  - id: zapis
+    name: Zapis jądra
+    text: 'U góry liczba masowa $A$ (protony i neutrony razem), na dole liczba atomowa $Z$ (same protony, na różowo), obok symbol pierwiastka. Pod spodem rachunek $A = Z + N$.'
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki w jądrze, każda o ładunku $+1$. Przyciski zmieniają ich liczbę – a razem z nią pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki w jądrze, ładunek $0$. Dodają masy i pomagają utrzymać protony razem, ale nie zmieniają ani ładunku, ani pierwiastka.'
+```
 
 Teraz porównajmy dwa jądra węgla: ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$.
 - W ${}^{12}_{6}\text{C}$ mamy $Z = 6$ protonów oraz $N = 12 - 6 = 6$ neutronów.

@@ -22,6 +22,70 @@ Skoro więc krzesło, biurko i nasza dłoń składają się z atomów, które w 
 
 ## Dwie części atomu i trzy cząstki subatomowe
 
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: Zajrzyj do wnętrza atomu
+caption: 'Model umowny: nie zachowuje skali (włącz „Prawdziwa skala”), a niebieskie kropki pokazują tylko liczbę elektronów, nie ich tory. Protony i neutrony ułożyliśmy płasko, żeby dało się je policzyć.'
+height: 440
+params: { protony: 6, neutrony: 6, elektrony: 6, zapis: false }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+  - { id: skala, label: Prawdziwa skala, type: toggle, value: false }
+steps:
+  - title: Atom węgla z bliska
+    text: 'Atom ma dwie części: w środku małe **jądro atomowe**, a wokół niego rozmytą **chmurę elektronową**. Na razie tylko popatrz – zaraz rozbierzemy go na cząstki.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: nic, skala: false }
+  - title: Protony
+    text: 'Różowe kulki z plusem to **protony**. Każdy ma ładunek $+1$. W jądrze węgla jest ich $6$ – policz.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: protony, skala: false }
+  - title: Neutrony
+    text: 'Szare kulki to **neutrony**. Siedzą w jądrze razem z protonami, ale ich ładunek wynosi $0$. Tu też jest ich $6$.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: neutrony, skala: false }
+  - title: Elektrony w chmurze
+    text: 'Niebieskie kropki to **elektrony**, każdy o ładunku $-1$. Nie krążą po torach jak planety: kropki mówią tylko, ile ich jest, a mgiełka pokazuje, gdzie bywają najczęściej.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: elektrony, skala: false }
+  - title: Plusy i minusy się znoszą
+    text: 'Spójrz na bilans obok: protony dają $+6$, elektrony $-6$, razem $0$. Dlatego cały atom jest **elektrycznie obojętny**.'
+    focus: ladunek
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: nic, skala: false }
+  - title: Po co neutrony?
+    text: 'To jądro helu, z którego zabraliśmy neutrony. Zostały dwa protony, a plus odpycha plus – przeczytaj komunikat pod rysunkiem. Dodaj przyciskiem **+** dwa neutrony i zobacz, co się zmieni.'
+    state: { protony: 2, neutrony: 0, elektrony: 2, wyroznij: nic, skala: false }
+  - title: Prawdziwa skala
+    text: 'Na rysunku jądro jest ogromne, żeby było je widać. Naprawdę atom jest około $100\,000$ razy większy od jądra – nawet ta kropka w środku jest o wiele za duża.'
+    state: { protony: 6, neutrony: 6, elektrony: 6, wyroznij: nic, skala: true }
+  - title: Twoja kolej
+    text: 'To jądro sodu: $11$ protonów i $12$ neutronów, ale elektronów jest za mało. Dodawaj elektrony, aż ładunek wyniesie $0$. Potem dodaj jeden neutron – czy ładunek się zmienił?'
+    state: { protony: 11, neutrony: 12, elektrony: 8, wyroznij: nic, skala: false }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie centrum atomu zbudowane z protonów i neutronów. Skupia prawie całą masę atomu i zawsze ma ładunek dodatni.'
+  - id: chmura
+    name: Chmura elektronowa
+    text: 'Obszar wokół jądra, w którym przebywają elektrony. Niebieskie kropki pokazują tylko, **ile** ich jest – elektron nie ma wyznaczonego toru. Chmura jest gęstsza bliżej jądra.'
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki w jądrze, każda o ładunku $+1$. Przyciski zmieniają ich liczbę – a razem z nią pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki w jądrze, ładunek $0$. Dodają masy i pomagają utrzymać protony razem, ale nie zmieniają ani ładunku, ani pierwiastka.'
+  - id: elektron
+    name: Elektrony
+    text: 'Niebieskie kropki w chmurze, każda o ładunku $-1$. Tylko ich liczbę atom zmienia w zjawiskach chemicznych.'
+  - id: ladunek
+    name: Bilans ładunku
+    text: 'Ładunek protonów i ładunek elektronów dodane do siebie. Wynik $0$ to atom obojętny, wynik dodatni – kation, ujemny – anion.'
+```
+
 Każdy atom składa się z dwóch zupełnie różnych części:
 
 1. **Jądro atomowe** – maleńkie, niesamowicie gęste centrum atomu. Siedzą w nim dwa rodzaje ciężkich cząstek: **protony** i **neutrony**.

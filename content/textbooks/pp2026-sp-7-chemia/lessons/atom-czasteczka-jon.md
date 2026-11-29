@@ -74,6 +74,66 @@ title: Protony w jądrze się nie ruszają!
 text: 'Jądro atomowe siedzi głęboko w środku atomu i w zjawiskach chemicznych **nigdy nie oddaje ani nie przyjmuje protonów**! Gdyby atom sodu zmienił liczbę protonów, przestałby w ogóle być sodem. Ładunek jonu zmienia się **WYŁĄCZNIE przez oddanie albo przyjęcie ujemnych elektronów** z chmury elektronowej.'
 ```
 
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: Jak z atomu robi się jon?
+caption: 'Liczniki protonów i neutronów są tu zablokowane – tak jak w każdym zjawisku chemicznym. Model umowny: nie zachowuje skali, a kropki pokazują tylko liczbę elektronów.'
+height: 440
+params: { protony: 11, neutrony: 12, elektrony: 11, zapis: false, zablokuj: jadro }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+steps:
+  - title: Obojętny atom sodu
+    text: 'Sód ma $11$ protonów i $11$ elektronów. Bilans obok: $(+11) + (-11) = 0$. To **atom**.'
+    state: { protony: 11, neutrony: 12, elektrony: 11, zablokuj: jadro, wyroznij: nic }
+  - title: Sód oddaje elektron
+    text: 'Z chmury ubył jeden elektron. Jądro jest takie samo, ale bilans to teraz $(+11) + (-10) = +1$. Powstał **kation** $\text{Na}^+$.'
+    focus: ladunek
+    state: { protony: 11, neutrony: 12, elektrony: 10, zablokuj: jadro, wyroznij: nic }
+  - title: Magnez oddaje dwa
+    text: 'Magnez ma $12$ protonów. Po oddaniu $2$ elektronów zostaje mu ich $10$: $(+12) + (-10) = +2$. Zapisujemy $\text{Mg}^{2+}$ – najpierw liczba, potem znak.'
+    state: { protony: 12, neutrony: 12, elektrony: 10, zablokuj: jadro, wyroznij: nic }
+  - title: Chlor przyjmuje elektron
+    text: 'Chlor ma $17$ protonów, a w chmurze już $18$ elektronów – o jeden więcej. Bilans: $(+17) + (-18) = -1$. To **anion** $\text{Cl}^-$.'
+    state: { protony: 17, neutrony: 18, elektrony: 18, zablokuj: jadro, wyroznij: nic }
+  - title: Tlen przyjmuje dwa
+    text: 'Tlen: $8$ protonów i $10$ elektronów, czyli $(+8) + (-10) = -2$. Anion tlenkowy $\text{O}^{2-}$.'
+    state: { protony: 8, neutrony: 8, elektrony: 10, zablokuj: jadro, wyroznij: nic }
+  - title: Pułapka z protonem
+    text: 'Spróbuj zrobić z atomu sodu kation, **dodając proton**. Kliknij **+** przy protonach. Nie działa – jądro jest poza zasięgiem zjawisk chemicznych. Zrób to więc jedynym możliwym sposobem.'
+    state: { protony: 11, neutrony: 12, elektrony: 11, zablokuj: jadro, wyroznij: nic }
+  - title: A gdyby proton jednak doszedł?
+    text: 'Tu wyjątkowo odblokowaliśmy jądro. Dodaj jeden proton i przeczytaj nazwę pierwiastka. To już nie jest sód!'
+    state: { protony: 11, neutrony: 12, elektrony: 11, zablokuj: nic, wyroznij: nic }
+  - title: Twoja kolej
+    text: 'To atom litu ($3$ protony). W bateriach lit występuje jako $\text{Li}^+$. Ustaw elektrony tak, żeby powstał ten jon. Ile elektronów mu zostało?'
+    state: { protony: 3, neutrony: 4, elektrony: 3, zablokuj: jadro, wyroznij: nic }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie centrum atomu zbudowane z protonów i neutronów. Skupia prawie całą masę atomu i zawsze ma ładunek dodatni.'
+  - id: chmura
+    name: Chmura elektronowa
+    text: 'Obszar wokół jądra, w którym przebywają elektrony. Niebieskie kropki pokazują tylko, **ile** ich jest – elektron nie ma wyznaczonego toru. Chmura jest gęstsza bliżej jądra.'
+  - id: elektron
+    name: Elektrony
+    text: 'Niebieskie kropki w chmurze, każda o ładunku $-1$. Tylko ich liczbę atom zmienia w zjawiskach chemicznych.'
+  - id: ladunek
+    name: Bilans ładunku
+    text: 'Ładunek protonów i ładunek elektronów dodane do siebie. Wynik $0$ to atom obojętny, wynik dodatni – kation, ujemny – anion.'
+  - id: zapis
+    name: Symbol drobiny
+    text: 'Symbol pierwiastka, a w prawym górnym rogu ładunek jonu: najpierw liczba, potem znak. Jedynki nie piszemy.'
+```
+
 Sprawdźmy to na prostym rachunku – wszystko natychmiast stanie się logiczne jak z budżetem domowym:
 - **Kation (ładunek dodatni)** powstaje, gdy atom **ODDAJE elektrony**. Elektron ma ładunek ujemny (`-1`). Jeśli pozbywasz się minusa (jak spłacenie długu!), Twój bilans idzie **na plus**!
   - Przykład 1 – **kation sodu $\text{Na}^+$**: obojętny atom sodu ma $11$ protonów ($+11$) i $11$ elektronów ($-11$). Gdy odda $1$ elektron, zostaje mu $11$ protonów i $10$ elektronów. Liczymy ładunek: $(+11) + (-10) = +1$. Zapisujemy: $\text{Na}^+$.

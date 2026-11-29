@@ -46,6 +46,64 @@ title: Trzy najczęstsze pułapki przed sprawdzianem
 text: '**1.** Tworząc jony, atomy wymieniają wyłącznie **elektrony** – protony w jądrze nigdy się nie ruszają! **2.** Kation dodatni ma **MNIEJ** elektronów niż protonów (oddał minusy), a anion ujemny ma **WIĘCEJ** elektronów niż protonów (przyjął minusy). **3.** Porównując dwa jądra, ZAWSZE najpierw patrz na dolną liczbę $Z$: jeśli $Z$ jest różne, to są dwa różne pierwiastki, nawet gdy górne $A$ jest identyczne!'
 ```
 
+Zanim sięgniesz po fiszki, rozpoznaj trzy drobiny w kreatorze – najpierw odpowiedz w myślach, dopiero potem przejdź do następnego kroku.
+
+```scene
+model: chemia/budowa-atomu-i-izotopy
+title: 'Powtórka: co to za drobina?'
+caption: 'W krokach z pytaniem karta z odpowiedzią jest zakryta – policz cząstki na licznikach. Model umowny: nie zachowuje skali.'
+height: 440
+params: { protony: 9, neutrony: 10, elektrony: 10, zagadka: true }
+controls:
+  - id: wyroznij
+    label: Wyróżnij
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: wszystko }
+      - { value: protony, label: protony }
+      - { value: neutrony, label: neutrony }
+      - { value: elektrony, label: elektrony }
+steps:
+  - title: 'Pytanie 1: jaki to pierwiastek i jaki ładunek?'
+    text: 'Drobina ma $9$ protonów, $10$ neutronów i $10$ elektronów. Ustal: który to pierwiastek, ile wynosi ładunek i czy to atom, kation, czy anion. Zapisz ją w postaci ${}^{A}_{Z}\text{E}$.'
+    state: { protony: 9, neutrony: 10, elektrony: 10, zagadka: true, wyroznij: nic }
+  - title: 'Odpowiedź 1'
+    text: '$Z = 9$, więc to fluor. $A = 9 + 10 = 19$. Ładunek: $(+9) + (-10) = -1$, czyli **anion** ${}^{19}_{9}\text{F}^-$.'
+    state: { protony: 9, neutrony: 10, elektrony: 10, zagadka: false, wyroznij: nic }
+  - title: 'Pytanie 2: więcej plusów czy minusów?'
+    text: 'Teraz $13$ protonów, $14$ neutronów i $10$ elektronów. Jaki to pierwiastek, jaki ma ładunek i jak zapiszesz tę drobinę?'
+    state: { protony: 13, neutrony: 14, elektrony: 10, zagadka: true, wyroznij: nic }
+  - title: 'Odpowiedź 2'
+    text: '$Z = 13$ to glin, $A = 13 + 14 = 27$. Ładunek: $(+13) + (-10) = +3$, więc to **kation** ${}^{27}_{13}\text{Al}^{3+}$ – atom glinu oddał $3$ elektrony.'
+    state: { protony: 13, neutrony: 14, elektrony: 10, zagadka: false, wyroznij: nic }
+  - title: 'Pytanie 3: izotopy czy różne pierwiastki?'
+    text: 'To jądro ma $19$ protonów i $21$ neutronów. Obok w myślach połóż argon ${}^{40}_{18}\text{Ar}$. Czy to izotopy tego samego pierwiastka? Na którą liczbę patrzysz najpierw?'
+    state: { protony: 19, neutrony: 21, elektrony: 19, zagadka: true, wyroznij: nic }
+  - title: 'Odpowiedź 3'
+    text: 'To potas ${}^{40}_{19}\text{K}$. Liczba masowa jest ta sama ($40$), ale $Z$ jest różne: $19 \neq 18$. To **dwa różne pierwiastki**, nie izotopy.'
+    state: { protony: 19, neutrony: 21, elektrony: 19, zagadka: false, porownaj: Ar-40, wyroznij: nic }
+  - title: Twoja kolej
+    text: 'To atom wapnia. Zrób z niego jon $\text{Ca}^{2+}$. Które liczniki działają, a które nie – i dlaczego tak jest w każdej reakcji chemicznej?'
+    state: { protony: 20, neutrony: 20, elektrony: 20, zagadka: false, zablokuj: jadro, wyroznij: nic }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Maleńkie centrum atomu zbudowane z protonów i neutronów. Skupia prawie całą masę atomu i zawsze ma ładunek dodatni.'
+  - id: chmura
+    name: Chmura elektronowa
+    text: 'Obszar wokół jądra, w którym przebywają elektrony. Niebieskie kropki pokazują tylko, **ile** ich jest – elektron nie ma wyznaczonego toru. Chmura jest gęstsza bliżej jądra.'
+  - id: proton
+    name: Protony
+    text: 'Różowe kulki w jądrze, każda o ładunku $+1$. Przyciski zmieniają ich liczbę – a razem z nią pierwiastek.'
+  - id: neutron
+    name: Neutrony
+    text: 'Szare kulki w jądrze, ładunek $0$. Dodają masy i pomagają utrzymać protony razem, ale nie zmieniają ani ładunku, ani pierwiastka.'
+  - id: elektron
+    name: Elektrony
+    text: 'Niebieskie kropki w chmurze, każda o ładunku $-1$. Tylko ich liczbę atom zmienia w zjawiskach chemicznych.'
+```
+
 ## Fiszki na rozgrzewkę
 
 Przejrzyj fiszki i najpierw spróbuj odpowiedzieć w myślach, zanim odwrócisz kartę.
