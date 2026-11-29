@@ -76,12 +76,17 @@ Dla LO wersja **pp2027 to na razie wyłącznie projekty IBE** — rozporządzeni
 ## Priorytety
 
 1. **SP kl. I i IV — pp2026.** Te klasy uczą się według nowej podstawy już teraz.
-   - Klasa I: edukacja polonistyczna, matematyczna, przyrodnicza, społeczna, artystyczna (plastyka + muzyka), techniczna i informatyczna, wychowanie fizyczne, język obcy.
-   - Klasa IV: język polski, matematyka (kontynuacja wzorca), język obcy (A2/B1), przyroda, historia, informatyka, muzyka, plastyka, zajęcia praktyczno-techniczne, edukacja zdrowotna, wychowanie fizyczne.
+   - Klasa I: edukacja polonistyczna, matematyczna, przyrodnicza, społeczna, artystyczna (plastyka + muzyka), techniczna i informatyczna.
+   - Klasa IV: język polski, matematyka (kontynuacja wzorca), przyroda, historia, informatyka, muzyka.
 2. **SP kl. II i V — pp2026.** Klasy II i V przechodzą na nową podstawę od 2027/28. Podręczniki muszą być gotowe przed wrześniem 2027.
-3. **SP kl. VII–VIII — pp2025.** Ten rocznik zostaje na starej podstawie do 2029/30, a uczniowie zdają w tym czasie egzamin ósmoklasisty. Warto zrobić matematykę, język polski i język obcy pod egzamin (`knowledge/notes/egzaminy.md`).
+3. **SP kl. VII–VIII — pp2025.** Ten rocznik zostaje na starej podstawie do 2029/30, a uczniowie zdają w tym czasie egzamin ósmoklasisty. Warto zrobić matematykę i język polski pod egzamin (`knowledge/notes/egzaminy.md`).
 4. **LO kl. 1 — pp2027.** Najpierw trzeba poczekać na rozporządzenie. Na projektach IBE warto zrobić tylko szkielety i jedną lekcję wzorcową na przedmiot, bo wymagania mogą się zmienić. Matematyka, fizyka i biologia (zakres podstawowy, rok bazowy) mają już komplet lekcji w statusie `szkic` – po wydaniu rozporządzenia trzeba je porównać z ostatecznym tekstem.
 5. **LO kl. 2–4 — pp2026 (= pp2024 + zmiany 2025/26).** Podstawa wygasa rocznikami do 2030/31. Zakres rozszerzony z myślą o maturze.
+
+**Poza planem projektu** (decyzja z 2026-11-29): języki obce nowożytne (pierwszy i drugi), język regionalny
+(kaszubski) i języki mniejszości, plastyka, technika / zajęcia praktyczno-techniczne, wychowanie fizyczne i edukacja
+zdrowotna (obie podstawy). Nie przygotowujemy do nich podręczników. Mapa pokazuje je na dole, w zwiniętej, wyszarzonej
+tabeli – ich podstawę i szkic spisu tematów nadal można obejrzeć. Lista: pole `outOfScope` w `content/catalog/subjects.json`.
 
 ## Jak pracuje agent przedmiotowy
 

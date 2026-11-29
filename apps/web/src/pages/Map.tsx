@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router";
-import { gradeLabel, plural, toRoman, type MapCell, type MapSchool, type MapVersion, type SchoolId, type Subject } from "@podrecznik/shared";
+import { gradeLabel, plural, toRoman, type MapCell, type MapRow, type MapSchool, type MapVersion, type SchoolId, type Subject } from "@podrecznik/shared";
 import { VersionStatusPill } from "../components/VersionStatusPill";
 import { useCatalog, useProjectMap } from "../lib/api";
 import { subjectTint } from "../lib/color";
@@ -95,20 +95,10 @@ function Legend({ present }: { present: Set<MapCell["status"]> }) {
   );
 }
 
-function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyContent: boolean; subjects: Map<string, Subject> }) {
-  const rows = onlyContent ? school.rows.filter((r) => r.cells.some((c) => c.status === "lekcje" || c.status === "rozklad")) : school.rows;
-  if (!school.hasData)
-    return <p className="empty">Dla tej podstawy i tego typu szkoły nie mamy jeszcze danych.</p>;
-  if (rows.length === 0)
-    return (
-      <p className="empty">
-        W tej podstawie i tej szkole nie ma jeszcze żadnych lekcji. Wszystkie przedmioty mają na razie tylko szkic spisu
-        tematów wygenerowany z podstawy – wyłącz filtr, żeby je zobaczyć.
-      </p>
-    );
+function Grid({ school, rows, subjects, label, out = false }: { school: MapSchool; rows: MapRow[]; subjects: Map<string, Subject>; label: string; out?: boolean }) {
   return (
-    <div className="pm-scroll">
-      <div className="pm-grid" style={{ "--cols": school.grades.length } as CSSProperties} role="table" aria-label={`Przedmioty i klasy – ${school.name}`}>
+    <div className={`pm-scroll${out ? " is-out" : ""}`}>
+      <div className="pm-grid" style={{ "--cols": school.grades.length } as CSSProperties} role="table" aria-label={label}>
         <div className="pm-row pm-head" role="row">
           <span className="pm-name" role="columnheader">
             przedmiot
@@ -145,6 +135,59 @@ function Grid({ school, onlyContent, subjects }: { school: MapSchool; onlyConten
         })}
       </div>
     </div>
+  );
+}
+
+const hasLessons = (r: MapRow) => r.cells.some((c) => c.status === "lekcje" || c.status === "rozklad");
+
+/**
+ * Siatka wybranej podstawy i szkoły: na górze przedmioty z planu projektu, na samym dole – w zwiniętej, wyszarzonej
+ * tabeli – przedmioty poza projektem (ich podstawę i szkic spisu tematów nadal da się otworzyć).
+ */
+function SchoolMap({
+  school,
+  onlyContent,
+  subjects,
+  showOut,
+  onToggleOut,
+}: {
+  school: MapSchool;
+  onlyContent: boolean;
+  subjects: Map<string, Subject>;
+  showOut: boolean;
+  onToggleOut: (open: boolean) => void;
+}) {
+  if (!school.hasData) return <p className="empty">Dla tej podstawy i tego typu szkoły nie mamy jeszcze danych.</p>;
+  const inScope = school.rows.filter((r) => !r.outOfScope);
+  const outOfScope = school.rows.filter((r) => r.outOfScope);
+  const rows = onlyContent ? inScope.filter(hasLessons) : inScope;
+  return (
+    <>
+      {rows.length === 0 ? (
+        <p className="empty">
+          W tej podstawie i tej szkole nie ma jeszcze żadnych lekcji. Wszystkie przedmioty mają na razie tylko szkic spisu
+          tematów wygenerowany z podstawy – wyłącz filtr, żeby je zobaczyć.
+        </p>
+      ) : (
+        <Grid school={school} rows={rows} subjects={subjects} label={`Przedmioty i klasy – ${school.name}`} />
+      )}
+      <Legend present={new Set(school.rows.flatMap((r) => r.cells.map((c) => c.status)))} />
+      {!onlyContent && outOfScope.length > 0 && (
+        <details className="pm-out" open={showOut} onToggle={(e) => onToggleOut(e.currentTarget.open)}>
+          <summary>
+            Poza planem projektu
+            <span className="pm-out-count">
+              {outOfScope.length} {plural(outOfScope.length, "przedmiot", "przedmioty", "przedmiotów")}
+            </span>
+          </summary>
+          <p className="muted pm-out-lead">
+            Do tych przedmiotów nie przygotowujemy podręczników. Kliknij pole, żeby obejrzeć podstawę programową i szkic
+            spisu tematów.
+          </p>
+          <Grid school={school} rows={outOfScope} subjects={subjects} label={`Przedmioty poza planem projektu – ${school.name}`} out />
+        </details>
+      )}
+    </>
   );
 }
 
@@ -246,6 +289,8 @@ export function MapPage() {
   const schoolId = (params.get("s") as SchoolId | null) ?? schoolWithLessons(version);
   const school = version?.schools.find((s) => s.school === schoolId) ?? version?.schools[0];
   const onlyContent = params.get("tylko") === "1";
+  // rozwinięta tabela „poza planem projektu” zostaje w adresie – po powrocie ze spisu tematów nadal jest otwarta
+  const showOut = params.get("poza") === "1";
 
   const set = (patch: Record<string, string | null>) =>
     setParams(
@@ -257,13 +302,13 @@ export function MapPage() {
         }
         return next;
       },
-      { replace: true },
+      // przełączniki zmieniają tylko adres – strona zostaje w miejscu (inaczej rozwinięcie tabeli na dole skacze na górę)
+      { replace: true, preventScrollReset: true },
     );
 
   const allLessons = versions.reduce((a, v) => a + v.totals.lessonsWithContent, 0);
   const allScenes = versions.reduce((a, v) => a + v.totals.lessonsWithScene, 0);
   const allTextbooks = versions.reduce((a, v) => a + v.totals.textbooks, 0);
-  const present = new Set((school?.rows ?? []).flatMap((r) => r.cells.map((c) => c.status)));
 
   return (
     <div className="page pmap">
@@ -344,13 +389,20 @@ export function MapPage() {
                 <span className="dim pmap-version-count">
                   {version.totals.withLessons > 0
                     ? `${version.totals.withLessons} z ${version.totals.cells} pól ma lekcje`
-                    : `${version.totals.cells} pól – na razie same szkice z podstawy`}
+                    : `${version.totals.cells} ${plural(version.totals.cells, "pole", "pola", "pól")} – na razie same szkice z podstawy`}
                 </span>
               </div>
             )}
 
-            {school && <Grid school={school} onlyContent={onlyContent} subjects={subjects} />}
-            <Legend present={present} />
+            {school && (
+              <SchoolMap
+                school={school}
+                onlyContent={onlyContent}
+                subjects={subjects}
+                showOut={showOut}
+                onToggleOut={(open) => open !== showOut && set({ poza: open ? "1" : null })}
+              />
+            )}
           </section>
         </>
       )}

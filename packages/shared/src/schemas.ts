@@ -101,6 +101,11 @@ export const SubjectSchema = z.object({
    */
   distribution: z.enum(["sequential", "spiral"]).default("spiral"),
   tagline: z.string().default(""),
+  /**
+   * Przedmiot poza planem projektu (nie opracowujemy do niego podręczników): na mapie trafia do zwiniętej,
+   * wyszarzonej tabeli na dole. Podstawę programową i szkic spisu tematów nadal można obejrzeć.
+   */
+  outOfScope: z.boolean().optional(),
 });
 export type Subject = z.infer<typeof SubjectSchema>;
 

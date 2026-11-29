@@ -179,17 +179,22 @@ export function registerRoutes(app: FastifyInstance, getStore: () => ContentStor
               levels: [...new Set(group.map((o) => o.level ?? null))],
               variants: new Set(group.map((o) => o.variant ?? null)).size,
             };
-            totals.cells++;
+            const outOfScope = store.subject(first.subjectId)?.outOfScope === true;
             totals.lessonsWithContent += lessonsWithContent;
             totals.lessonsWithScene += lessonsWithScene;
             totals.textbooks += textbooks.length;
-            if (status === "lekcje") totals.withLessons++;
-            else if (status === "rozklad") totals.withPlan++;
-            else if (status === "szkic") totals.sketches++;
-            else totals.missing++;
+            // przedmioty poza planem projektu nie wchodzą do licznika pól („X z Y pól ma lekcje”)
+            if (!outOfScope) {
+              totals.cells++;
+              if (status === "lekcje") totals.withLessons++;
+              else if (status === "rozklad") totals.withPlan++;
+              else if (status === "szkic") totals.sketches++;
+              else totals.missing++;
+            }
             const row = rows.get(first.subjectId) ?? {
               subjectId: first.subjectId,
               name: store.subject(first.subjectId)?.name ?? first.name,
+              outOfScope,
               cells: [],
             };
             row.cells.push(cell);

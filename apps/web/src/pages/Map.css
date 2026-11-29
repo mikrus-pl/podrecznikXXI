@@ -430,6 +430,70 @@ a.pm-cell.is-rozklad:hover {
   flex: none;
 }
 
+/* przedmioty poza planem projektu: zwinięta tabela na samym dole, wyszarzona, ale pola nadal się otwierają */
+.pm-out {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+.pm-out summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: fit-content;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  color: var(--muted);
+}
+.pm-out summary::-webkit-details-marker {
+  display: none;
+}
+.pm-out summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.pm-out[open] summary::before {
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.pm-out summary:hover {
+  color: var(--text);
+}
+.pm-out summary:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.pm-out-count {
+  font: 400 12px var(--font-mono);
+  color: var(--dim);
+}
+.pm-out-lead {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  max-width: 64ch;
+}
+.pm-scroll.is-out .pm-name {
+  color: var(--dim);
+}
+.pm-scroll.is-out .pm-symbol {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+.pm-scroll.is-out .pm-cell.is-szkic::after {
+  background: var(--border);
+}
+.pm-scroll.is-out a.pm-cell.is-szkic:hover::after {
+  background: var(--muted);
+}
+
 @media (max-width: 360px) {
   .pm-name {
     padding: 6px 4px 6px 6px;

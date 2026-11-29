@@ -186,6 +186,8 @@ export interface MapCell {
 export interface MapRow {
   subjectId: string;
   name: string;
+  /** przedmiot poza planem projektu (`outOfScope` w katalogu) – mapa pokazuje go osobno, wyszarzony */
+  outOfScope: boolean;
   /** tylko klasy, w których przedmiot występuje */
   cells: MapCell[];
 }
@@ -205,6 +207,7 @@ export interface MapVersion {
   status: CurriculumVersion["status"];
   verified: boolean;
   schools: MapSchool[];
+  /** liczniki pól (`cells` i stany) liczą tylko przedmioty z planu projektu; lekcje i podręczniki – wszystkie */
   totals: {
     cells: number;
     withLessons: number;

@@ -180,8 +180,9 @@ export function generateTextbook(p: {
     status: "plan",
     updated: new Date().toISOString().slice(0, 10),
     authors: [],
-    description:
-      subject?.distribution === "sequential" && sections.length < set.sections.length
+    description: subject?.outOfScope
+      ? "Ten przedmiot jest poza planem projektu – nie przygotowujemy do niego lekcji. Szkic pokazuje działy podstawy programowej (rozdziały) i wymagania szczegółowe (tematy)."
+      : subject?.distribution === "sequential" && sections.length < set.sections.length
         ? "Działy podstawy rozłożono na klasy proporcjonalnie do liczby wymagań — to propozycja do weryfikacji przez zespół przedmiotowy."
         : "Rozdziały odpowiadają działom podstawy programowej, tematy — wymaganiom szczegółowym. Do weryfikacji przez zespół przedmiotowy.",
     chapters,
