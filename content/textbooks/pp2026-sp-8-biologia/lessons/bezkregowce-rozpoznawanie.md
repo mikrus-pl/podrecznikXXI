@@ -19,6 +19,63 @@ Pozostałe ponad **95%** to **bezkręgowce** – zwierzęta, które **nie mają 
 
 Na pierwszy rzut oka łatwo się w nich pogubić – wiele osób nazywa pająka „owadem”, a ślimaka bez muszli myli z dżdżownicą. Tymczasem wystarczy prosty, trzysekundowy test obserwatora: **sprawdź podział ciała, policz nogi i poszukaj muszli**.
 
+```scene
+model: biologia/klucz-zwierzat
+title: 'Klucz do oznaczania bezkręgowców'
+caption: 'Klucz zadaje jedno pytanie naraz – o cechę, która świeci na rysunkach. Kliknij odpowiedź, a zostaną tylko pasujące zwierzęta. Rysunki są schematyczne, nie w skali.'
+height: 470
+start: steps
+params: { start: odnoza }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: auto
+    options:
+      - { value: auto, label: cały klucz }
+      - { value: dzdzownica, label: dżdżownica }
+      - { value: pszczola, label: pszczoła }
+      - { value: pajak, label: pająk }
+      - { value: rak, label: rak }
+      - { value: winniczek, label: winniczek }
+      - { value: szczezuja, label: szczeżuja }
+steps:
+  - title: 'Sześciu kandydatów'
+    text: 'Wszystkie te zwierzęta to **bezkręgowce** – nie mają kręgosłupa. Klucz zaczyna od nóg: czy zwierzę ma **odnóża z odcinków połączonych stawami**? Na rysunkach świecą nogi.'
+    state: { okaz: auto, sciezka: '' }
+  - title: 'Stawonogi: policz pary nóg'
+    text: 'Pszczoła, pająk i rak mają zginane, członowane odnóża i pancerz – to **stawonogi**. Teraz policz **pary** nóg na każdym rysunku.'
+    state: { okaz: auto, sciezka: staw }
+  - title: 'Owad: 3 pary nóg'
+    text: '**3 pary nóg** (6), ciało z **trzech części** – głowy, tułowia i odwłoka – jedna para **czułków** i skrzydła. To **owad**.'
+    state: { okaz: auto, sciezka: staw/3 }
+  - title: 'Pajęczak: 4 pary nóg'
+    text: '**4 pary nóg** (8), **głowotułów** i odwłok, **brak czułków** i skrzydeł – to **pajęczak**. Krótkie wyrostki z przodu to nogogłaszczki, a nie czułki.'
+    state: { okaz: auto, sciezka: staw/4 }
+  - title: 'Skorupiak: 5 par nóg'
+    text: 'Rak ma **5 par** odnóży krocznych – pierwsza para to **szczypce** – i **2 pary czułków**: dłuższą i krótszą. To **skorupiak**.'
+    state: { okaz: auto, sciezka: staw/5 }
+  - title: 'Bez stawowych nóg: pierścienie?'
+    text: 'Dżdżownica, ślimak i małż nie mają odnóży ze stawami. Następne pytanie: czy ciało składa się z **pierścieni**? Tak jest tylko u dżdżownicy – to **pierścienica**.'
+    state: { okaz: auto, sciezka: bez-nog }
+  - title: 'Mięczaki: jedna muszla czy dwie?'
+    text: 'Miękkie, gładkie ciało mają **mięczaki**. Ślimak ma **jedną** skręconą muszlę i głowę z czułkami, małż – muszlę z **dwóch połówek** i **nie ma głowy**.'
+    state: { okaz: auto, sciezka: bez-nog/gladkie }
+  - title: 'Twoja kolej'
+    text: 'Oznacz okaz samodzielnie: klikaj odpowiedzi od pierwszego pytania. Zła odpowiedź nie przesunie klucza – podpowie, żeby jeszcze raz spojrzeć na świecącą cechę. W menu **Okaz** wybierzesz inne zwierzę.'
+    state: { okaz: pajak, sciezka: '' }
+parts:
+  - id: okaz
+    name: Rysunki okazów
+    text: 'Schematy zwierząt z lekcji. Świeci cecha, o którą właśnie pyta klucz; po każdej odpowiedzi zostają tylko pasujące zwierzęta.'
+  - id: pytanie
+    name: Pytanie klucza
+    text: 'Jedno pytanie o jedną widoczną cechę. Odpowiedź prowadzi do następnego pytania albo do nazwy grupy. „Wstecz” cofa ostatnią odpowiedź.'
+  - id: wynik
+    name: Grupa
+    text: 'Nazwa grupy, jej cechy rozpoznawcze i przykłady z lekcji.'
+```
+
 ## Pierścienice – żywe „harmonijki” bez nóg
 
 Zaczynamy od zwierząt o najbardziej przejrzystej budowie: **dżdżownicy ziemnej** oraz **pijawki lekarskiej** (w morzach żyje też kolorowa nereida).

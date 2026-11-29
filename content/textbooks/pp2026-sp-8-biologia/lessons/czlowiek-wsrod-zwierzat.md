@@ -21,6 +21,54 @@ W biologii nie ma tu żadnej sprzeczności: **człowiek należy do królestwa zw
 
 ## Co łączy nas ze ssakami i innymi naczelnymi?
 
+```scene
+model: biologia/klucz-zwierzat
+title: 'Klucz: gdzie jest miejsce człowieka?'
+caption: 'Ten sam klucz co w lekcjach o bezkręgowcach i kręgowcach, z dodatkową gałęzią dla ssaków. Rysunki są schematyczne; przerywana linia to kręgosłup – jak na prześwietleniu.'
+height: 470
+start: steps
+params: { naczelne: true, okaz: czlowiek }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: czlowiek
+    options:
+      - { value: czlowiek, label: człowiek }
+      - { value: szympans, label: szympans }
+      - { value: wilk, label: wilk }
+      - { value: auto, label: cały klucz }
+steps:
+  - title: 'Kręgowiec'
+    text: 'Klucz pyta najpierw o **kręgosłup**. Człowiek ma szkielet wewnętrzny z kręgosłupem i czaszką – jest **kręgowcem**.'
+    state: { okaz: czlowiek, sciezka: '' }
+  - title: 'Ssak'
+    text: 'Skóra z **włosami** i gruczoły mleczne, którymi matka karmi niemowlę – to cechy **ssaka**.'
+    state: { okaz: czlowiek, sciezka: z }
+  - title: 'Naczelny'
+    text: 'Oczy skierowane do przodu, płaskie paznokcie, chwytne dłonie – człowiek należy do **naczelnych**, razem z szympansem i gorylem.'
+    state: { okaz: czlowiek, sciezka: z/wlosy }
+  - title: 'Cecha swoista'
+    text: 'Ostatnie pytanie odróżnia nas od innych naczelnych: **trwała postawa dwunożna** i kręgosłup w kształcie litery **S**. Kliknij odpowiedź.'
+    state: { okaz: czlowiek, sciezka: z/wlosy/naczelny }
+  - title: 'Człowiek obok szympansa'
+    text: 'Porównaj sylwetki: szympans ma kręgosłup łukowaty (litera **C**) i podpiera się kostkami dłoni. Człowiek chodzi wyprostowany, a ręce ma wolne.'
+    state: { okaz: auto, sciezka: z/wlosy/naczelny }
+  - title: 'Twoja kolej'
+    text: 'Oznacz szympansa samodzielnie. W którym miejscu klucz rozdziela go z człowiekiem? Potem spróbuj z wilkiem.'
+    state: { okaz: szympans, sciezka: '' }
+parts:
+  - id: okaz
+    name: Okaz
+    text: 'Schemat zwierzęcia. Świeci cecha, o którą właśnie pyta klucz.'
+  - id: pytanie
+    name: Pytanie klucza
+    text: 'Pytanie o jedną cechę i przyciski z odpowiedziami. Zła odpowiedź nie przesuwa klucza.'
+  - id: wynik
+    name: Wynik
+    text: 'Grupa, do której prowadzi klucz, i jej cechy rozpoznawcze.'
+```
+
 Gdyby przybysz z innej galaktyki sklasyfikował człowieka wyłącznie według zasad systematyki, bez wahania umieściłby nas na półce z napisem: **zwierzęta → kręgowce → ssaki → naczelne**. Oto niezbite dowody naszego pokrewieństwa:
 
 - **Jesteśmy zwierzętami i kręgowcami:** jesteśmy cudzożywni, nasze komórki nie mają ściany komórkowej ani chloroplastów, wykonujemy te same podstawowe czynności życiowe, a nasze ciało podpiera szkielet wewnętrzny z **kręgosłupem** i **czaszką**.

@@ -54,6 +54,55 @@ done: 'Rozgrzewka zaliczona!'
 
 ### Świat zwierząt – szybki klucz do rozpoznawania
 
+```scene
+model: biologia/klucz-zwierzat
+title: 'Przypomnij i sprawdź: klucz do zwierząt'
+caption: 'W krokach „Przypomnij” najpierw odpowiedz w myślach albo kliknij w kluczu, w krokach „Sprawdź” zobaczysz wynik. W menu Okaz są jeszcze inne zwierzęta.'
+height: 470
+start: steps
+params: { okaz: rak }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: rak
+    options:
+      - { value: rak, label: rak }
+      - { value: winniczek, label: winniczek }
+      - { value: okon, label: okoń }
+      - { value: wrobel, label: wróbel }
+      - { value: wilk, label: wilk }
+steps:
+  - title: 'Przypomnij: rak'
+    text: 'Przejdź klucz dla tego okazu od pierwszego pytania. Na którym pytaniu oddzielisz raka od owada i od pająka?'
+    state: { okaz: rak, sciezka: '' }
+  - title: 'Sprawdź: rak'
+    text: 'Bezkręgowiec, stawonóg, **5 par** odnóży (pierwsza para to szczypce) i **2 pary czułków** – to **skorupiak**. Owada i pająka odróżnia liczba par nóg.'
+    state: { okaz: rak, sciezka: bez/staw/5 }
+  - title: 'Przypomnij: ślimak czy małż?'
+    text: 'Okaz nie ma odnóży ze stawami ani pierścieni – to mięczak. Po jakich dwóch cechach rozpoznasz, czy to ślimak, czy małż?'
+    state: { okaz: winniczek, sciezka: bez/bez-nog/gladkie }
+  - title: 'Sprawdź: ślimak'
+    text: '**Jedna**, skręcona muszla i **głowa z czułkami** – to **ślimak**. Małż ma muszlę z dwóch połówek i nie ma głowy.'
+    state: { okaz: winniczek, sciezka: bez/bez-nog/gladkie/jedna }
+  - title: 'Przypomnij: kręgowiec'
+    text: 'Ten okaz ma kręgosłup. Spójrz na pokrycie skóry i kończyny: do której gromady należy? Zmienno- czy stałocieplny?'
+    state: { okaz: okon, sciezka: z }
+  - title: 'Sprawdź: ryba'
+    text: '**Łuski i śluz**, płetwy, oddychanie skrzelami – to **ryba**, kręgowiec **zmiennocieplny**.'
+    state: { okaz: okon, sciezka: z/luski-sluz }
+parts:
+  - id: okaz
+    name: Okaz
+    text: 'Schemat zwierzęcia. Świeci cecha, o którą właśnie pyta klucz.'
+  - id: pytanie
+    name: Pytanie klucza
+    text: 'Pytanie o jedną cechę. Zła odpowiedź nie przesuwa klucza – podpowiada, żeby jeszcze raz spojrzeć na rysunek.'
+  - id: wynik
+    name: Wynik
+    text: 'Grupa, jej cechy rozpoznawcze i przykłady.'
+```
+
 | bezkręgowce (brak kręgosłupa) | kręgowce (mają kręgosłup) |
 |---|---|
 | **pierścienice:** pierścieniowane ciało, 0 nóg | **ryby** (zmiennocieplne): łuski + śluz, płetwy, skrzela |
@@ -62,6 +111,47 @@ done: 'Rozgrzewka zaliczona!'
 | **skorupiaki:** 2 pary czułków, raki/kraby 10 nóg | **ptaki** (stałocieplne): pióra, dziób, skrzydła |
 | **ślimaki:** głowa z czułkami, 1 muszla (lub brak) | **ssaki** (stałocieplne): włosy/sierść, gruczoły mleczne |
 | **małże:** dwuczęściowa muszla, brak głowy | w tym **człowiek** (*Homo sapiens* – ssak, naczelny) |
+
+```scene
+model: biologia/zmienno-stalocieplne
+title: 'Przypomnij i sprawdź: zmienno- i stałocieplne'
+caption: 'W krokach „Przypomnij” temperatury są zakryte – odpowiedz najpierw w myślach, potem przejdź dalej albo naciśnij „Pokaż”. Model uproszczony, energia w jednostkach umownych.'
+height: 470
+start: steps
+controls:
+  - { id: otoczenie, label: Temperatura otoczenia, type: slider, min: -10, max: 35, step: 1, value: 4, unit: "°C" }
+  - { id: slonce, label: Słońce, type: toggle, value: false }
+  - id: wykres
+    label: Wykres
+    type: choice
+    value: temperatura
+    options:
+      - { value: temperatura, label: temperatura ciała }
+      - { value: energia, label: zużycie energii }
+steps:
+  - title: 'Przypomnij: chłodny poranek'
+    text: 'Jest 4 °C, a słońce schowało się za chmurą. Jaką temperaturę ciała ma teraz jaszczurka, a jaką sikorka? Odpowiedz w myślach.'
+    state: { otoczenie: 4, slonce: false, wykres: temperatura, ukryj: true }
+  - title: 'Sprawdź'
+    text: 'Jaszczurka ma tyle, co otoczenie – **4 °C** – i jest odrętwiała (**zmiennocieplna**). Sikorka ma stałe **41 °C** (**stałocieplna**).'
+    state: { otoczenie: 4, slonce: false, wykres: temperatura, ukryj: false }
+  - title: 'Przypomnij: mroźny dzień'
+    text: 'Jest −10 °C. Które z tych zwierząt zużywa teraz więcej energii – a więc musi więcej jeść – i dlaczego?'
+    state: { otoczenie: -10, slonce: false, wykres: energia, ukryj: true }
+  - title: 'Sprawdź'
+    text: 'Sikorka: żeby utrzymać 41 °C, musi bez przerwy „dokładać do pieca” – je niemal bez przerwy. Jaszczurka zimuje w kryjówce i prawie nie zużywa energii.'
+    state: { otoczenie: -10, slonce: false, wykres: energia, ukryj: false }
+parts:
+  - id: jaszczurka
+    name: Jaszczurka zwinka
+    text: 'Gad – zwierzę zmiennocieplne.'
+  - id: sikorka
+    name: Sikorka bogatka
+    text: 'Ptak – zwierzę stałocieplne.'
+  - id: wykres
+    name: Wykres
+    text: 'Temperatura ciała albo zużycie energii w zależności od temperatury otoczenia.'
+```
 
 ## Fiszki i rozgrzewka przed sprawdzianem
 

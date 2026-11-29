@@ -25,6 +25,56 @@ Niezależnie od tego, czy patrzysz na maleńką cierniczkę, żabę, żółwia, 
 
 Aby rozpoznać gromadę dowolnego kręgowca w terenie, na zdjęciu lub w pracowni, najpierw spójrz na **pokrycie skóry** i **kończyny** – te dwie cechy niemal zawsze zdradzają odpowiedź od razu!
 
+```scene
+model: biologia/klucz-zwierzat
+title: 'Klucz do oznaczania kręgowców'
+caption: 'Pierwsze pytanie klucza dotyczy pokrycia skóry – ta cecha świeci na rysunkach. Kliknij odpowiedź, a zostanie tylko pasująca gromada. Rysunki są schematyczne, nie w skali.'
+height: 470
+start: steps
+params: { start: pokrycie }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: auto
+    options:
+      - { value: auto, label: cały klucz }
+      - { value: okon, label: okoń }
+      - { value: zaba, label: żaba }
+      - { value: jaszczurka, label: jaszczurka }
+      - { value: wrobel, label: wróbel }
+      - { value: wilk, label: wilk }
+steps:
+  - title: 'Pięć gromad, pięć okazów'
+    text: 'Okoń, żaba, jaszczurka, wróbel i wilk – każde z nich należy do innej gromady kręgowców. Klucz pyta najpierw o **pokrycie skóry**: przyjrzyj się świecącym fragmentom.'
+    state: { okaz: auto, sciezka: '' }
+  - title: 'Ryba'
+    text: '**Łuski i śluz**, **płetwy** zamiast kończyn, oddychanie skrzelami – to **ryba**.'
+    state: { okaz: auto, sciezka: luski-sluz }
+  - title: 'Płaz'
+    text: '**Naga, wilgotna skóra** bez łusek i cztery kończyny bez pazurów – to **płaz**.'
+    state: { okaz: auto, sciezka: naga }
+  - title: 'Gad'
+    text: '**Sucha skóra z rogowymi łuskami** i palce z **pazurami** – to **gad**. Porównaj z żabą: oba zwierzęta mają cztery nogi, a różni je skóra.'
+    state: { okaz: auto, sciezka: suche-luski }
+  - title: 'Ptak i ssak'
+    text: '**Pióra** i rogowy dziób – to **ptak**; jego przednie kończyny to skrzydła. Kliknij „Wstecz” i sprawdź, co klucz powie o zwierzęciu z **włosami (sierścią)**.'
+    state: { okaz: auto, sciezka: piora }
+  - title: 'Twoja kolej'
+    text: 'Oznacz okaz samodzielnie. Zła odpowiedź nie przesunie klucza – podpowie, żeby jeszcze raz spojrzeć na świecącą cechę. W menu **Okaz** wybierzesz inne zwierzę.'
+    state: { okaz: wilk, sciezka: '' }
+parts:
+  - id: okaz
+    name: Rysunki okazów
+    text: 'Przedstawiciele pięciu gromad z lekcji. Świeci cecha, o którą właśnie pyta klucz.'
+  - id: pytanie
+    name: Pytanie klucza
+    text: 'Pytanie o jedną widoczną cechę i przyciski z odpowiedziami. „Wstecz” cofa ostatnią odpowiedź.'
+  - id: wynik
+    name: Gromada
+    text: 'Nazwa gromady, jej cechy rozpoznawcze, zmienno- albo stałocieplność i przykłady z lekcji.'
+```
+
 ### 1. Ryby – mistrzowie podwodnego świata
 
 Przykłady: **okoń, szczupak, łosoś, śledź, rekin, konik morski**.
@@ -83,6 +133,56 @@ Przykłady: **wilk szary, jeż, nietoperz, delfin, foka, słoń, człowiek**.
 ## Zmiennocieplne kontra stałocieplne – rachunek za ogrzewanie
 
 Wróćmy teraz do zagadki z początku lekcji: dlaczego jaszczurka zastyga w chłodny poranek, a sikorka fruwa nawet w mroźny dzień? Wszystko rozbija się o to, skąd zwierzę bierze ciepło!
+
+```scene
+model: biologia/zmienno-stalocieplne
+title: 'Jaszczurka i sikorka przy tej samej pogodzie'
+caption: 'Model uproszczony: jaszczurka zwinka i sikorka bogatka ważą podobnie (ok. 15–20 g), energia jest w jednostkach umownych. Przesuń suwak albo kliknij wykres, żeby zmienić temperaturę otoczenia.'
+height: 470
+start: steps
+controls:
+  - { id: otoczenie, label: Temperatura otoczenia, type: slider, min: -10, max: 35, step: 1, value: 4, unit: "°C" }
+  - { id: slonce, label: Słońce, type: toggle, value: false }
+  - id: wykres
+    label: Wykres
+    type: choice
+    value: temperatura
+    options:
+      - { value: temperatura, label: temperatura ciała }
+      - { value: energia, label: zużycie energii }
+steps:
+  - title: 'Chłodny poranek: 4 °C'
+    text: 'Jaszczurka ma w ciele tyle, ile powietrze wokół – **4 °C** – i jest odrętwiała. Sikorka ma **41 °C**, choć jest jej tak samo zimno.'
+    state: { otoczenie: 4, slonce: false, wykres: temperatura }
+  - title: 'Wychodzi słońce'
+    text: 'Jaszczurka **wygrzewa się** na kamieniu: słońce ogrzewa jej ciało do ok. 22 °C i dopiero wtedy jaszczurka ożywa. U sikorki nic się nie zmienia – wciąż 41 °C.'
+    state: { otoczenie: 4, slonce: true, wykres: temperatura }
+  - title: 'Kto zależy od otoczenia?'
+    text: 'Linia jaszczurki rośnie razem z temperaturą otoczenia – to **zmiennocieplność**. Linia sikorki jest pozioma – to **stałocieplność**. Przesuń suwak i obserwuj kropki.'
+    state: { otoczenie: 20, slonce: false, wykres: temperatura }
+  - title: 'Mróz: −10 °C'
+    text: 'Na mrozie jaszczurka nie byłaby aktywna – zimą zapada w **odrętwienie** w kryjówce pod ziemią. Sikorka wciąż ma 41 °C: napuszone pióra zatrzymują ciepło.'
+    state: { otoczenie: -10, slonce: false, wykres: temperatura }
+  - title: 'Rachunek za ogrzewanie'
+    text: 'Nawet w ciepły dzień, gdy jaszczurka grzeje się na słońcu, sikorka zużywa **ok. 4 razy więcej** energii – a więc potrzebuje kilka razy więcej pokarmu.'
+    state: { otoczenie: 25, slonce: true, wykres: energia }
+  - title: 'Im zimniej, tym drożej'
+    text: 'Przy −10 °C sikorka zużywa ok. **3 razy więcej** energii niż w cieple (18,6 zamiast 6 jednostek), a odrętwiała jaszczurka – prawie nic. Dlatego mała sikorka musi jeść niemal bez przerwy.'
+    state: { otoczenie: -10, slonce: false, wykres: energia }
+parts:
+  - id: jaszczurka
+    name: Jaszczurka zwinka
+    text: 'Gad – zwierzę **zmiennocieplne**. Temperatura ciała zależy od otoczenia; na słońcu jaszczurka się wygrzewa, w zimnie zapada w odrętwienie.'
+  - id: sikorka
+    name: Sikorka bogatka
+    text: 'Ptak – zwierzę **stałocieplne**. Ciepło wytwarza sama w oddychaniu komórkowym i utrzymuje ok. 41 °C; w zimnie napusza pióra.'
+  - id: slonce
+    name: Słońce
+    text: 'Źródło ciepła z zewnątrz. Dla jaszczurki – sposób na ogrzanie ciała; sikorka go nie potrzebuje.'
+  - id: wykres
+    name: Wykres
+    text: 'Temperatura ciała albo zużycie energii na dobę w zależności od temperatury otoczenia. Linia przerywana – jaszczurka w drugim wariancie (słońce albo cień).'
+```
 
 ```callout
 kind: definicja

@@ -38,6 +38,65 @@ text: 'Niektóre pasożyty (jak tasiemiec) potrzebują do zamknięcia cyklu życ
 
 Poznajmy trzy bezkręgowce pasożytujące w przewodzie pokarmowym człowieka: jednego **płazińca** (tasiemca nieuzbrojonego) oraz dwa **nicienie** (owsika i glistę ludzką).
 
+```scene
+model: biologia/cykl-pasozyta
+title: 'Cykle życiowe trzech pasożytów'
+caption: 'Schemat: strzałki pokazują drogę jaj i larw, różowe znaczki to stadia pasożyta (ogromnie powiększone). Naciśnij „Odtwórz cykl”, żeby zobaczyć cały obieg.'
+height: 470
+start: steps
+params: { bariery: false }
+controls:
+  - id: pasozyt
+    label: Pasożyt
+    type: choice
+    value: tasiemiec
+    options:
+      - { value: tasiemiec, label: tasiemiec }
+      - { value: owsik, label: owsik }
+      - { value: glista, label: glista }
+steps:
+  - title: 'Tasiemiec: dorosły w jelicie'
+    text: 'Dorosły **tasiemiec nieuzbrojony** żyje w jelicie cienkim człowieka. Człowiek jest jego **żywicielem ostatecznym**.'
+    state: { pasozyt: tasiemiec }
+    focus: jelito
+  - title: 'Człony z jajami'
+    text: 'Dojrzałe **człony** pełne jaj odrywają się od końca ciała tasiemca i wydostają się z kałem na zewnątrz.'
+    state: { pasozyt: tasiemiec }
+    focus: jaja
+  - title: 'Krowa – żywiciel pośredni'
+    text: 'Krowa zjada trawę zanieczyszczoną jajami. W jej mięśniach rozwijają się pęcherzykowate larwy – **wągry**. Krowa jest **żywicielem pośrednim**.'
+    state: { pasozyt: tasiemiec }
+    focus: zywiciel-posredni
+  - title: 'Cykl się zamyka'
+    text: 'Człowiek zakaża się, jedząc **surową lub niedogotowaną wołowinę** z żywymi wągrami. Naciśnij „Odtwórz cykl”, żeby zobaczyć cały obieg.'
+    state: { pasozyt: tasiemiec }
+  - title: 'Owsik: bez żywiciela pośredniego'
+    text: 'Owsik żyje w jelicie grubym. Nocą samica składa jaja na skórze, a jaja wracają do ust przez **ręce** albo przez **pościel i ręczniki** – często do tej samej osoby (**samozakażenie**).'
+    state: { pasozyt: owsik }
+  - title: 'Glista: jaja z gleby'
+    text: 'Jaja glisty dojrzewają w **glebie** i trafiają do ust z niemytymi warzywami, brudną wodą albo rękami. Larwy wędrują z krwią do **płuc**, a po odkrztuszeniu i połknięciu dorastają w jelicie.'
+    state: { pasozyt: glista }
+parts:
+  - id: jelito
+    name: Żywiciel ostateczny
+    text: 'Człowiek – w jego jelicie żyje dorosły pasożyt i składa jaja.'
+  - id: jaja
+    name: Jaja opuszczają organizm
+    text: 'Pasożyty produkują ogromne ilości jaj – tylko maleńka część trafi do kolejnego żywiciela.'
+  - id: srodowisko
+    name: Jaja w otoczeniu
+    text: 'Trawa pastwiska (tasiemiec), pościel i ręczniki (owsik), gleba (glista) – tu jaja czekają na kolejnego żywiciela.'
+  - id: zywiciel-posredni
+    name: Żywiciel pośredni
+    text: 'Tylko u tasiemca: krowa, w której mięśniach rozwijają się larwy – wągry.'
+  - id: droga
+    name: Droga do ust
+    text: 'Surowe mięso z wągrami, brudne ręce, niemyte warzywa, zanieczyszczona woda – tędy pasożyt wraca do człowieka.'
+  - id: wedrowka
+    name: Wędrówka larw glisty
+    text: 'Larwy glisty płyną z krwią do płuc (może pojawić się kaszel), a po odkrztuszeniu i połknięciu wracają do jelita.'
+```
+
 ### 1. Tasiemiec nieuzbrojony – mistrz oszczędności
 
 Tasiemiec nieuzbrojony (*Taenia saginata*) należy do **płazińców** – jego ciało jest silnie spłaszczone i wygląda jak długa, biała wstążka złożona z maleńkiej główki, szyjki oraz setek płaskich **członów**. Dorosły osobnik żyje w jelicie cienkim człowieka i może dorastać nawet do kilku metrów długości!
@@ -84,6 +143,56 @@ Glista ludzka (*Ascaris lumbricoides*) to również **nicień**, ale znacznie wi
 ## Spokojna i skuteczna profilaktyka – pięć złotych zasad
 
 Dobra wiadomość jest taka: przed wszystkimi trzema pasożytami chronią te same, proste nawyki higieniczne. Żaden z nich nie potrafi „przeskoczyć” przez czystą wodę z mydłem ani wysoką temperaturę gotowania!
+
+```scene
+model: biologia/cykl-pasozyta
+title: 'Gdzie profilaktyka przerywa cykl'
+caption: 'Włącz nawyk przyciskiem na dole – limonkowa blokada stanie w tym miejscu cyklu, w którym ten nawyk działa. Cykl jest przerwany dopiero wtedy, gdy zablokowane są wszystkie drogi.'
+height: 470
+start: steps
+params: { bariery: true }
+controls:
+  - id: pasozyt
+    label: Pasożyt
+    type: choice
+    value: tasiemiec
+    options:
+      - { value: tasiemiec, label: tasiemiec }
+      - { value: owsik, label: owsik }
+      - { value: glista, label: glista }
+steps:
+  - title: 'Tasiemiec: dobre gotowanie'
+    text: 'Dokładne gotowanie, pieczenie i smażenie **zabija wągry** w mięsie. Wągier nie dociera do jelita – cykl jest przerwany.'
+    state: { pasozyt: tasiemiec, ochrona: [gotowanie], koniec: true }
+  - title: 'Tasiemiec: mięso przebadane'
+    text: 'Kontrola weterynaryjna przerywa cykl jeszcze wcześniej: mięso z wągrami nie trafia do sprzedaży. Dlatego kupujemy mięso ze sprawdzonych źródeł.'
+    state: { pasozyt: tasiemiec, ochrona: [kontrola], koniec: true }
+  - title: 'Owsik: same czyste ręce to za mało'
+    text: 'Mycie rąk i krótkie paznokcie zamykają jedną drogę. Lekkie jaja osiadają jednak także na pościeli i ręcznikach – i tamtędy cykl wciąż biegnie.'
+    state: { pasozyt: owsik, ochrona: [mycie-rak], koniec: true }
+  - title: 'Owsik: ręce i pościel'
+    text: 'Dopiero razem z praniem pościeli i ręczników w wysokiej temperaturze jaja przestają trafiać do ust. Przy leczeniu owsicy leki przyjmuje **cała rodzina**.'
+    state: { pasozyt: owsik, ochrona: [mycie-rak, pranie], koniec: true }
+  - title: 'Glista: trzy drogi do ust'
+    text: 'Bez ochrony jaja z gleby mają trzy drogi do ust: niemyte warzywa i owoce, zanieczyszczoną wodę i brudne ręce.'
+    state: { pasozyt: glista, ochrona: [], koniec: true }
+  - title: 'Glista: trzy nawyki'
+    text: 'Mycie warzyw i owoców, picie czystej wody i mycie rąk po kontakcie z ziemią zamykają wszystkie trzy drogi.'
+    state: { pasozyt: glista, ochrona: [warzywa, woda, rece-ziemia], koniec: true }
+  - title: 'Twoja kolej'
+    text: 'Wybierz pasożyta, włączaj i wyłączaj nawyki przyciskami na dole sceny i za każdym razem sprawdź, czy cykl się zamyka.'
+    state: { pasozyt: tasiemiec, ochrona: [] }
+parts:
+  - id: ochrona
+    name: Nawyki ochronne
+    text: 'Przyciski z lekcji: każdy nawyk zatrzymuje jaja albo larwy w jednym miejscu cyklu.'
+  - id: droga
+    name: Droga do ust
+    text: 'Tu działa większość nawyków: gotowanie mięsa, mycie rąk, mycie warzyw, czysta woda.'
+  - id: jelito
+    name: Żywiciel ostateczny
+    text: 'Gdy jaja lub wągry tu nie docierają, nie powstaje nowy dorosły pasożyt.'
+```
 
 ```steps
 title: 'Pięć codziennych nawyków, które zatrzymują pasożyty'
