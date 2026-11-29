@@ -114,7 +114,8 @@ export const bounceOut = (x: number) => {
 
 /**
  * Płynne przejście liczb w scenach SVG (requestAnimationFrame): zwraca bieżące wartości zmierzające do `target`.
- * `enabled = false` (np. ograniczenie ruchu) – od razu wartości docelowe.
+ * `enabled = false` (np. ograniczenie ruchu) – od razu wartości docelowe. Gdy zmieni się liczba wartości
+ * (np. 4 wieże → 5), nie ma od czego płynąć – wartości od razu przeskakują do celu (zamiast NaN).
  */
 export function useTween(target: number[], rate = 6, enabled = true): number[] {
   const [cur, setCur] = useState(target);
@@ -123,7 +124,7 @@ export function useTween(target: number[], rate = 6, enabled = true): number[] {
   tgt.current = target;
   const key = target.join(",");
   useEffect(() => {
-    if (!enabled) {
+    if (!enabled || ref.current.length !== tgt.current.length) {
       ref.current = tgt.current;
       setCur(tgt.current);
       return;
@@ -143,7 +144,7 @@ export function useTween(target: number[], rate = 6, enabled = true): number[] {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [key, enabled, rate]);
-  return cur;
+  return cur.length === target.length ? cur : target;
 }
 
 export const smoothstep = (x: number) => {

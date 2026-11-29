@@ -70,8 +70,10 @@ function Model() {
   const scene = useScene();
   const cube = bool(useSceneValue<unknown>("szescian", false));
   const a = Math.max(0.5, num(useSceneValue<unknown>("a", 30), 30));
-  const b = cube ? a : Math.max(0.5, num(useSceneValue<unknown>("b", 20), 20));
-  const c = cube ? a : Math.max(0.5, num(useSceneValue<unknown>("c", 5), 5));
+  const bIn = useSceneValue<unknown>("b", 20);
+  const cIn = useSceneValue<unknown>("c", 5);
+  const b = cube ? a : Math.max(0.5, num(bIn, 20));
+  const c = cube ? a : Math.max(0.5, num(cIn, 5));
   const open = Math.min(1, Math.max(0, num(useSceneValue<unknown>("rozloz", 0), 0) / 100));
   const lidOn = bool(useSceneValue<unknown>("wieczko", true));
   const unit = String(useSceneValue<unknown>("jednostka", "cm"));

@@ -62,9 +62,10 @@ export default function TabelaProporcji() {
 
 function Osie({ jajka }: { jajka: boolean }) {
   const scene = useScene();
+  const paraIn = String(useSceneValue("para", "bulki"));
   const p: Para = jajka
     ? { a: 1, b: 8, maxN: 4, gora: "jajka w garnku", dol: "czas (min)", jb: "min", sztuk: (n) => `${n} ${odm(n, ["jajko", "jajka", "jajek"])}` }
-    : (PARY[String(useSceneValue("para", "bulki"))] ?? PARY.bulki!);
+    : (PARY[paraIn] ?? PARY.bulki!);
   const n = Math.max(1, Math.min(p.maxN, Math.round(Number(useSceneValue("n", p.a * 3)) || 1)));
   const przez = Math.max(1, Math.round(Number(useSceneValue("przez", p.przez ?? 1)) || 1));
   const dodaj = !!useSceneValue("dodaj", false) && !jajka;

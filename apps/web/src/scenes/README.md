@@ -111,6 +111,10 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   a nie z `fizyka/lab` ani `fizyka/em`, które ciągną R3F.
   W chemii: `chemia/svg-wspolne.tsx` (paleta `C` z kolorami pierwiastków i cząstek, `Wzor` – wzory z indeksami,
   `Atom` z ładunkiem jonu, `Wiazanie`, `Zlewka`, `mieszajKolor`), też bez three.js.
+- **Hooki zawsze, bez warunku.** `useSceneValue` (i każdy inny hook) wywołuj na początku komponentu, zanim użyjesz
+  wyniku w warunku: `const f3In = useSceneValue("f3", 0); const f3 = lewa === "zgodna" ? 0 : Number(f3In);`.
+  Zapis `cond ? x : useSceneValue(…)` albo `cond && useSceneValue(…)` zmienia liczbę hooków między krokami
+  przewodnika – React zgłasza wtedy błąd kolejności hooków i scena potrafi się wysypać.
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Własna pętla animacji:** upływ czasu licz jako `Math.max(0, now - t0)` – znacznik czasu pierwszej klatki bywa
   wcześniejszy od chwili, w której efekt zapisał `t0`, a ujemny czas kończy się np. ujemnym indeksem tablicy.

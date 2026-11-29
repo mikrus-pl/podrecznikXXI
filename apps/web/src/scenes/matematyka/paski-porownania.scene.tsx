@@ -126,7 +126,8 @@ export default function PaskiPorownania() {
   const maxTarget = tryb === "porownaj" ? Math.max(num("max", Math.ceil(Math.max(A, B) * 1.15)), A, B, 1) : Math.max(A, B, 1);
   // w trybie „zbuduj” o klockach decyduje największy pasek ze wszystkich wariantów osadzenia (`klocki: false` – zawsze gładkie)
   const klocki = scene.state.klocki !== false && Number.isInteger(A) && Number.isInteger(B) && maxTarget <= 40;
-  const wieze = tryb === "porownaj" && klocki && String(useSceneValue("uklad", "paski")) === "wieze";
+  const ukladIn = String(useSceneValue("uklad", "paski"));
+  const wieze = tryb === "porownaj" && klocki && ukladIn === "wieze";
 
   const [t, maxT, At, Bt] = useTween([wieze ? 1 : 0, maxTarget, A, B], 7, motion) as [number, number, number, number];
   const vis: [number, number] = klocki ? [Math.round(At), Math.round(Bt)] : [At, Bt];

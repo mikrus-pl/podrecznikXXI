@@ -685,7 +685,8 @@ function WidokCialo() {
   const scene = useScene();
   const raw = String(useSceneValue("pokaz", "budowa"));
   const pokaz: Pokaz = (["kierunki", "droga", "autonomiczny"] as readonly string[]).includes(raw) ? (raw as Pokaz) : "budowa";
-  const etap = pokaz === "droga" ? clamp(Math.round(Number(useSceneValue("etap", 0)) || 0), 0, 5) : 0;
+  const etapIn = useSceneValue("etap", 0);
+  const etap = pokaz === "droga" ? clamp(Math.round(Number(etapIn) || 0), 0, 5) : 0;
   const gaz = String(useSceneValue("tryb", "gaz")) !== "hamulec";
   const motion = scene.motion > 0;
   const [replay, setReplay] = useState(0);

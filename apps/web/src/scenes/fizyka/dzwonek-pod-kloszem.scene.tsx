@@ -78,7 +78,8 @@ export default function DzwonekPodKloszem() {
   const scene = useScene();
   const kl = useSceneValue<unknown>("klosz", true);
   const klosz = !(kl === false || kl === "false");
-  const p = klosz ? clamp(Number(useSceneValue<unknown>("powietrze", 100)) || 0, 0, 100) / 100 : 1;
+  const powietrzeIn = useSceneValue<unknown>("powietrze", 100);
+  const p = klosz ? clamp(Number(powietrzeIn) || 0, 0, 100) / 100 : 1;
   const dzwoni = logiczna(useSceneValue<unknown>("dzwoni", false));
   const ruch = String(useSceneValue<unknown>("ruch", "stoi"));
   const drga = dzwoni || ruch === "drga";

@@ -199,7 +199,8 @@ export default function MapaNarzadow() {
   const plec = String(useSceneValue("plec", "k")) === "m" ? "m" : "k";
   const uklad = String(useSceneValue("uklad", "wszystkie"));
   const wyroznij = String(useSceneValue("wyroznij", ""));
-  const w = effort ? clamp(Number(useSceneValue<number>("wysilek", 0)), 0, 100) / 100 : 0;
+  const wysilekIn = useSceneValue<number>("wysilek", 0);
+  const w = effort ? clamp(Number(wysilekIn), 0, 100) / 100 : 0;
   const play = !!useSceneValue("odtwarzaj", false);
   const { ref, aspect } = useStageAspect<SVGSVGElement>();
   const motion = scene.motion > 0;

@@ -217,7 +217,8 @@ function Wozek({ W, H }: { W: number; H: number }) {
   const f2 = Math.max(0, Number(useSceneValue("f2", 0)) || 0);
   const lewaRaw = String(useSceneValue("lewa", "tarcie"));
   const lewa: Lewa = lewaRaw === "lina" || lewaRaw === "zgodna" ? lewaRaw : "tarcie";
-  const f3 = lewa === "zgodna" ? 0 : Math.max(0, Number(useSceneValue("f3", 0)) || 0);
+  const f3In = useSceneValue("f3", 0);
+  const f3 = lewa === "zgodna" ? 0 : Math.max(0, Number(f3In) || 0);
   const m = clamp(Number(useSceneValue("m", 2)) || 1, 0.1, 1000);
   const rozped = !!useSceneValue("rozped", false);
   const v0raw = Number(useSceneValue("v0", 4)) || 0;

@@ -90,7 +90,8 @@ function Ticks() {
 
 function Rolling() {
   const scene = useScene();
-  const R = [10, 100, 1000].includes(Number(useSceneValue("do", 10))) ? Number(useSceneValue("do", 10)) : 10;
+  const doIn = Number(useSceneValue("do", 10));
+  const R = [10, 100, 1000].includes(doIn) ? doIn : 10;
   const max = R * PERIODS;
   const liczba = Math.min(max, Math.max(0, Math.round(Number(useSceneValue("liczba", 347 % max)) || 0)));
   const pusc = !!useSceneValue("pusc", false);

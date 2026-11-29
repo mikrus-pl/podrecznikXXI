@@ -492,7 +492,8 @@ function Maszyna({ rownanie }: { rownanie: boolean }) {
   const zakryta = !rownanie && zakrytaIn;
   const kropka = !!useSceneValue("kropka", false);
   const pulapka = String(useSceneValue("pulapka", ""));
-  const obrazek = !rownanie && String(useSceneValue("obrazek", "")) === "bulki";
+  const obrazekIn = String(useSceneValue("obrazek", ""));
+  const obrazek = !rownanie && obrazekIn === "bulki";
   const cennik = String(useSceneValue("cennik", ""))
     .split(/[,;\s]+/)
     .filter(Boolean)

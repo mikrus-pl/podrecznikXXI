@@ -383,8 +383,10 @@ function rozklad(n: number): number[] {
 function Pokoje({ W }: { W: number }) {
   const dz = String(useSceneValue("dzialanie", ""));
   const m = dz.match(/^(\d+)\s*[*x·]\s*(\d+)$/);
-  const a = m ? Number(m[1]) : Math.max(1, Math.round(Number(useSceneValue("a", 23))));
-  const b = m ? Number(m[2]) : Math.max(1, Math.round(Number(useSceneValue("b", 14))));
+  const aIn = useSceneValue("a", 23);
+  const bIn = useSceneValue("b", 14);
+  const a = m ? Number(m[1]) : Math.max(1, Math.round(Number(aIn)));
+  const b = m ? Number(m[2]) : Math.max(1, Math.round(Number(bIn)));
   const pa = rozklad(a);
   const pb = rozklad(b); // od najwyższego: [10, 4]
   const twoB = pb.length >= 2;
