@@ -19,6 +19,53 @@ Zamiast straszyć czy wygłaszać kazania, zróbmy to, co potrafi biologia: zajr
 
 ## Jak substancje psychoaktywne „oszukują” mózg?
 
+```scene
+model: biologia/synapsa
+title: Synapsa i pułapka uzależnienia
+caption: 'Model nie zachowuje proporcji: prawdziwa szczelina ma ok. 20 milionowych części milimetra. Liczba receptorów jest umowna. Pasek „pobudzenie” pokazuje, jak mocno pobudzony jest neuron odbierający.'
+height: 460
+start: steps
+params: { impulsy: true, czestotliwosc: 0.8, wychwyt: true, receptory: 14, tempo: 1, etykiety: true }
+steps:
+  - title: Wiadomość przez szczelinę
+    text: 'U góry jest zakończenie neuronu **przekazującego**, na dole neuron **odbierający**. Impuls nie przeskakuje szczeliny między nimi. Neuron wysyła chemiczną wiadomość – **neuroprzekaźnik** (limonkowe cząsteczki), który łączy się z **receptorami**.'
+    state: { impulsy: true, wychwyt: true, receptory: 14, czestotliwosc: 0.8, tempo: 0.5 }
+  - title: Zwykła nagroda
+    text: 'Tak pracuje **układ nagrody**: po dobrym posiłku albo wygranym meczu dopamina pobudza neuron odbierający, a transportery szybko ją sprzątają. Pasek pobudzenia rośnie i opada.'
+    state: { wychwyt: true, receptory: 14, tempo: 1 }
+  - title: Substancja „włamuje się”
+    text: 'Substancja psychoaktywna zaburza ten system – np. sprawia, że neuroprzekaźnika w szczelinie jest nienaturalnie dużo. W modelu wyłączyliśmy sprzątanie: receptory są zajęte prawie bez przerwy, a pobudzenie jest dużo silniejsze niż przy zwykłej nagrodzie.'
+    state: { wychwyt: false, receptory: 14, tempo: 1 }
+  - title: Mózg się broni – tolerancja
+    text: 'Mózg broni swojej równowagi i zmniejsza wrażliwość: w błonie neuronu odbierającego ubywa receptorów. Ta sama dawka działa słabiej, więc potrzeba coraz więcej. To **tolerancja**.'
+    state: { wychwyt: false, receptory: 6, tempo: 1 }
+  - title: Głód i objawy odstawienia
+    text: 'Gdy substancji brak, sprzątanie znów działa, ale receptorów zostało mało. Zwykłe przyjemności ledwo pobudzają neuron, a pojawiają się rozdrażnienie, niepokój i natrętna potrzeba kolejnej porcji – to **głód**.'
+    state: { wychwyt: true, receptory: 6, tempo: 1 }
+parts:
+  - id: zakonczenie
+    name: Zakończenie neuronu przekazującego
+    text: Kolbka na końcu aksonu. Gdy dociera do niej impuls, wyrzuca do szczeliny neuroprzekaźnik.
+  - id: szczelina
+    name: Szczelina synaptyczna
+    text: Wąska przerwa między neuronami. Sygnał pokonuje ją chemicznie, a nie elektrycznie.
+  - id: neuroprzekaznik
+    name: Neuroprzekaźnik
+    text: 'Cząsteczki niosące wiadomość przez szczelinę. W układzie nagrody jest nim m.in. **dopamina**.'
+  - id: receptory
+    name: Receptory
+    text: Białka w błonie neuronu odbierającego. Neuroprzekaźnik pasuje do nich jak klucz do zamka.
+  - id: transportery
+    name: Transportery
+    text: Białka, które wciągają neuroprzekaźnik z powrotem do neuronu przekazującego – „sprzątają” szczelinę.
+  - id: neuron-odbierajacy
+    name: Neuron odbierający
+    text: Im więcej zajętych receptorów, tym silniej jest pobudzony i tym łatwiej wysyła sygnał dalej.
+controls:
+  - { id: receptory, label: Receptory, type: slider, min: 4, max: 28, step: 1, value: 14 }
+  - { id: wychwyt, label: Sprzątanie szczeliny, type: toggle, value: true }
+```
+
 Komórki nerwowe w mózgu porozumiewają się w mikroskopijnych połączeniach zwanych **synapsami**, wysyłając do siebie chemiczne wiadomości – **neuroprzekaźniki**. Część tego systemu tworzy tzw. **układ nagrody** (związany m.in. z neuroprzekaźnikiem – dopaminą). Gdy zjesz dobry posiłek, pośmiejesz się z przyjaciółmi albo wygrasz mecz, układ nagrody wysyła sygnał: *„to było dobre i potrzebne, zapamiętaj to!”*.
 
 ```callout
@@ -38,6 +85,70 @@ text: 'Mózg człowieka intensywnie dojrzewa i przebudowuje połączenia między
 ```
 
 ## Cztery substancje pod lupą biologii
+
+```scene
+model: biologia/gaz-i-hamulec
+title: Substancje pod lupą
+caption: 'Po lewej – gdzie działa substancja, w lupie – jak działa. Przełącznik „Substancja działa” porównuje organizm bez niej i z nią. Schemat: proporcje i czasy są umowne.'
+height: 480
+start: steps
+params: { widok: substancje, substancja: alkohol, dziala: false, odtwarzaj: true }
+steps:
+  - title: Sygnał z oka do ręki
+    text: 'Zacznijmy od alkoholu. Wyobraź sobie, że widzisz przeszkodę: oko wysyła sygnał do mózgu, a mózg – do mięśni ręki. Bursztynowa kropka to sygnał biegnący w układzie nerwowym, pasek pod spodem – czas reakcji.'
+    state: { widok: substancje, substancja: alkohol, dziala: false, odtwarzaj: true }
+  - title: Alkohol spowalnia sygnał
+    text: 'Etanol **spowalnia** przekazywanie sygnałów. Przerywane kółko pokazuje, gdzie byłby sygnał bez alkoholu – ten po alkoholu dociera do ręki później, więc **czas reakcji** się wydłuża. Zaburzona jest też praca **móżdżka**: równowaga, mowa i koordynacja.'
+    state: { widok: substancje, substancja: alkohol, dziala: true, odtwarzaj: true }
+  - title: Wątroba rozkłada toksynę
+    text: 'Etanol to toksyna, którą organizm musi zneutralizować. Główny ciężar spada na **wątrobę**, a podczas rozkładu powstaje **aldehyd octowy** – związek jeszcze bardziej toksyczny niż sam etanol.'
+    focus: watroba
+    state: { widok: substancje, substancja: alkohol, dziala: true, odtwarzaj: false }
+  - title: 'Nikotyna: węższe naczynia, szybsze serce'
+    text: 'Nikotyna **zwęża naczynia krwionośne** i **przyspiesza pracę serca**. Serce pompuje krew z większym wysiłkiem, ciśnienie rośnie, a mięśnie dostają mniej tlenu (zielone kropki). Wyłącz przełącznik i porównaj.'
+    state: { widok: substancje, substancja: nikotyna, dziala: true, odtwarzaj: true }
+  - title: Rzęski sprzątają oskrzela
+    text: 'W tchawicy i oskrzelach mikroskopijne **rzęski** biją falą i przesuwają śluz z kurzem i drobnoustrojami w stronę gardła. Włącz **Substancja działa** i zobacz, co zmienia dym albo aerozol.'
+    state: { widok: substancje, substancja: aerozol, dziala: false, odtwarzaj: true }
+  - title: Dym i aerozol paraliżują rzęski
+    text: 'Dym papierosowy i aerozol z e-papierosa podrażniają nabłonek i **paraliżują rzęski**. Śluz z pyłem i drobnoustrojami zalega – stąd przewlekły kaszel i częstsze infekcje. Aerozol to nie para wodna, tylko podgrzana mieszanina chemiczna, zwykle z nikotyną.'
+    state: { widok: substancje, substancja: aerozol, dziala: true, odtwarzaj: true }
+parts:
+  - id: impuls
+    name: Sygnał nerwowy
+    text: 'Droga sygnału: oko → mózg → mięśnie ręki. Alkohol ją spowalnia, więc reakcja przychodzi później.'
+  - id: mozdzek
+    name: Móżdżek
+    text: Część mózgu odpowiedzialna za równowagę i koordynację ruchów. Alkohol zaburza jego pracę – stąd chwiejny krok i niewyraźna mowa.
+  - id: watroba
+    name: Wątroba
+    text: 'Rozkłada etanol. Powstaje przy tym aldehyd octowy – związek jeszcze bardziej toksyczny niż etanol.'
+  - id: naczynie
+    name: Tętnica
+    text: 'W ścianie naczynia są mięśnie. Nikotyna je obkurcza – światło naczynia się zwęża, a ciśnienie krwi rośnie.'
+  - id: serce
+    name: Serce
+    text: Pod wpływem nikotyny bije szybciej i musi pompować krew z większym wysiłkiem.
+  - id: tlen
+    name: Tlen dla mięśni
+    text: 'Przez zwężone naczynia płynie mniej krwi, więc tkanki – także mięśnie podczas sportu – dostają mniej tlenu.'
+  - id: rzeski
+    name: Rzęski
+    text: Mikroskopijne wypustki komórek nabłonka. Biją falą i wymiatają śluz z pyłem i drobnoustrojami w stronę gardła.
+  - id: sluz
+    name: Śluz
+    text: Lepka warstwa, do której przyklejają się kurz i drobnoustroje. Gdy rzęski stają, śluz zalega w oskrzelach.
+  - id: aerozol
+    name: Dym lub aerozol
+    text: 'Dym papierosowy i aerozol z e-papierosa podrażniają nabłonek i paraliżują rzęski. Dym zawiera dodatkowo substancje rakotwórcze i tlenek węgla.'
+controls:
+  - id: substancja
+    label: Substancja
+    type: choice
+    options: [{ value: alkohol, label: Alkohol }, { value: nikotyna, label: Nikotyna }, { value: aerozol, label: Dym / aerozol }, { value: kofeina, label: Kofeina }]
+  - { id: dziala, label: Substancja działa, type: toggle, value: false }
+  - { id: odtwarzaj, label: Ruch, type: toggle, value: true }
+```
 
 ### 1. Alkohol – toksyna hamująca dojrzewający mózg
 
@@ -63,6 +174,45 @@ Szczególnie nieprzewidywalne i śmiertelnie groźne są **dopalacze** (nowe sub
 ### 4. Kofeina i napoje energetyczne – „oszukiwanie” zmęczenia
 
 Kofeina występuje naturalnie m.in. w kawie, herbacie, kakao i napojach typu cola, ale szczególnie duże jej dawki (często w połączeniu z ogromną ilością cukru) kryją się w **napojach energetycznych**.
+
+```scene
+model: biologia/gaz-i-hamulec
+title: Kofeina jak korek w receptorze
+caption: 'Powiększona błona neuronu w mózgu. Liczby cząsteczek są umowne: górny pasek pokazuje, ile adenozyny zebrało się w mózgu, dolny – ile sygnału „odpocznij” dociera do neuronu.'
+height: 480
+start: steps
+params: { widok: substancje, substancja: kofeina, dziala: false, adenozyna: 1 }
+steps:
+  - title: 'Rano: mało adenozyny'
+    text: 'Miseczki to **receptory** w błonie neuronu. Rano, po przespanej nocy, fioletowej **adenozyny** jest mało, więc zajęty jest tylko jeden receptor. Sygnał „odpocznij” jest słaby.'
+    state: { widok: substancje, substancja: kofeina, dziala: false, adenozyna: 1 }
+  - title: 'Wieczorem: dużo adenozyny'
+    text: 'W ciągu dnia adenozyny przybywa. Każda cząsteczka, która usiądzie w receptorze, wysyła do neuronu sygnał „czas na odpoczynek i sen”. Wszystkie receptory zajęte – czujesz zmęczenie.'
+    state: { widok: substancje, substancja: kofeina, dziala: false, adenozyna: 5 }
+  - title: Kofeina jak korek
+    text: 'Cząsteczka **kofeiny** ma bardzo podobny kształt. Wchodzi w te same receptory jak korek i **blokuje dostęp adenozynie**. Dolny pasek gaśnie, choć górny – zmęczenie ciała – wcale nie zmalał.'
+    focus: kofeina
+    state: { widok: substancje, substancja: kofeina, dziala: true, adenozyna: 5 }
+  - title: Gdy kofeina przestaje działać
+    text: 'Kofeina utrzymuje się w organizmie przez 6–8 godzin, a adenozyny w tym czasie dalej przybywa. Gdy kofeina odpływa, nagromadzona adenozyna od razu zajmuje receptory – zmęczenie wraca jeszcze silniejsze.'
+    state: { widok: substancje, substancja: kofeina, dziala: false, adenozyna: 8 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak **Adenozyna** i włączaj **Kofeina działa**. Kiedy mózg czuje zmęczenie, a kiedy nie czuje go, choć ciało jest zmęczone?'
+    state: { widok: substancje, substancja: kofeina, dziala: false, adenozyna: 3 }
+parts:
+  - id: receptory
+    name: Receptory adenozyny
+    text: Białka w błonie neuronu. Gdy usiądzie w nich adenozyna, neuron dostaje sygnał „czas na odpoczynek”.
+  - id: adenozyna
+    name: Adenozyna
+    text: 'Naturalna cząsteczka, która gromadzi się w zmęczonym mózgu w ciągu dnia. To sygnał: pora odpocząć i zasnąć.'
+  - id: kofeina
+    name: Kofeina
+    text: 'Ma kształt podobny do adenozyny, więc zajmuje jej receptory, ale nie wysyła sygnału. Maskuje zmęczenie – nie dostarcza energii.'
+controls:
+  - { id: adenozyna, label: Adenozyna, type: slider, min: 0, max: 8, step: 1, value: 1 }
+  - { id: dziala, label: Kofeina działa, type: toggle, value: false }
+```
 
 Wbrew nazwie kofeina **nie dostarcza komórkom żadnej prawdziwej energii!** W ciągu dnia w zmęczonym mózgu gromadzi się naturalna cząsteczka zwana **adenozyną**. Gdy adenozyna łączy się ze swoimi receptorami, wysyła jasny sygnał: *„czas na odpoczynek i sen”*. Cząsteczka kofeiny ma bardzo podobny kształt – wchodzi w te same receptory jak korek i **blokuje dostęp adenozynie**. Mózg przestaje czuć zmęczenie, choć ciało nadal jest wyczerpane!
 

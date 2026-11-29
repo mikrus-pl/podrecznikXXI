@@ -19,6 +19,68 @@ Godzinę później idziesz spokojnym krokiem alejką w parku pod szumiącymi drz
 
 ## „Gaz” i „hamulec” – autonomiczny układ nerwowy
 
+```scene
+model: biologia/gaz-i-hamulec
+title: Gaz i hamulec w jednym ciele
+caption: 'Schemat – proporcje narządów są umowne. Bursztynowa droga to część współczulna („gaz”), niebieska – część przywspółczulna („hamulec”). Wciskaj pedały na rysunku i patrz na narządy po prawej.'
+height: 480
+start: steps
+params: { widok: uklad, tryb: obie, oddychaj: false }
+steps:
+  - title: Dwie drogi do tych samych narządów
+    text: 'Od mózgu i rdzenia kręgowego biegną do narządów dwie drogi. **Bursztynowa** ciągnie się wzdłuż rdzenia kręgowego – to część **współczulna**. **Niebieska** wychodzi głównie z pnia mózgu – to część **przywspółczulna**. Obie docierają do tych samych narządów, ale działają na nie przeciwnie.'
+    state: { widok: uklad, tryb: obie, oddychaj: false }
+  - title: 'Gaz: minuta przed występem'
+    text: 'Mózg ocenia sytuację jako wyzwanie i wciska **gaz**. Impulsy biegną bursztynową drogą: źrenice się rozszerzają, oskrzela poszerzają, oddech i serce przyspieszają. Ślinianki i żołądek zwalniają – stąd suchość w ustach i „ścisk” w brzuchu. Dłonie robią się wilgotne.'
+    state: { widok: uklad, tryb: gaz, oddychaj: false }
+  - title: Adrenalina z nadnerczy
+    text: 'Równocześnie **nadnercza** – małe gruczoły na nerkach – wyrzucają do krwi **adrenalinę**, hormon szybkiej mobilizacji. Krew rozprowadza ją po całym ciele. Wątroba uwalnia wtedy zapasową glukozę, żeby mięśnie i mózg miały paliwo.'
+    focus: nadnercza
+    state: { widok: uklad, tryb: gaz, oddychaj: false }
+  - title: 'Hamulec: spacer w parku'
+    text: 'Wyzwanie minęło. Stery przejmuje **hamulec** – niebieska droga, przede wszystkim **nerw błędny**. Serce zwalnia, oddech się pogłębia, źrenice się zwężają, a ślinianki i jelita wracają do pracy. Stąd burczenie w brzuchu po stresie.'
+    state: { widok: uklad, tryb: hamulec, oddychaj: false }
+  - title: Twoja kolej
+    text: 'Przełączaj **Gaz** i **Hamulec** i obserwuj narządy po prawej. Które z nich pracują mocniej przy hamulcu niż przy gazie?'
+    state: { widok: uklad, tryb: gaz, oddychaj: false }
+parts:
+  - id: mozg
+    name: Mózg
+    text: Ocenia sytuację – wyzwanie czy spokój? Od tej oceny zależy, która część autonomicznego układu nerwowego przejmie stery.
+  - id: wspolczulna
+    name: Część współczulna („gaz”)
+    text: 'Zwoje nerwowe wzdłuż rdzenia kręgowego i nerwy biegnące od nich do narządów. Mobilizuje organizm do reakcji „walcz lub uciekaj”.'
+  - id: przywspolczulna
+    name: Część przywspółczulna („hamulec”)
+    text: 'Nerwy wychodzące głównie z pnia mózgu, przede wszystkim **nerw błędny**. Uruchamia odpoczynek, trawienie i regenerację.'
+  - id: nadnercza
+    name: Nadnercza
+    text: 'Gruczoły leżące na nerkach. W stresie wyrzucają do krwi **adrenalinę**, która wzmacnia działanie części współczulnej.'
+  - id: zrenice
+    name: Źrenice
+    text: Gaz je rozszerza – do oka wpada więcej światła. Hamulec je zwęża.
+  - id: slinianki
+    name: Ślinianki
+    text: 'Gaz hamuje wydzielanie śliny (suchość w ustach), hamulec je pobudza.'
+  - id: oskrzela
+    name: Oskrzela i oddech
+    text: Gaz rozszerza oskrzela i przyspiesza oddech. Hamulec zwęża oskrzela do poziomu spoczynku, pogłębia i uspokaja oddech.
+  - id: serce
+    name: Serce
+    text: Gaz przyspiesza bicie serca i podnosi ciśnienie krwi. Hamulec zwalnia serce i obniża ciśnienie do spoczynkowego.
+  - id: trawienie
+    name: Żołądek i jelita
+    text: 'Gaz spowalnia trawienie – stąd „ścisk” w brzuchu. Hamulec pobudza trawienie i wchłanianie.'
+  - id: pot
+    name: Pot na dłoniach
+    text: 'Gruczoły potowe pobudza część współczulna, więc w stresie dłonie są chłodne i wilgotne. Gdy gaz puszcza, pocenie się zmniejsza.'
+controls:
+  - id: tryb
+    label: Tryb
+    type: choice
+    options: [{ value: gaz, label: 'Gaz – stres' }, { value: hamulec, label: 'Hamulec – odpoczynek' }]
+```
+
 Część pracy naszego układu nerwowego odbywa się **poza świadomą wolą** – nie musisz pamiętać, żeby serce biło albo żeby żołądek trawił obiad. Odpowiada za to **autonomiczny układ nerwowy**, który składa się z dwóch współpracujących części o przeciwnym działaniu: **współczulnej** i **przywspółczulnej**.
 
 ```callout
@@ -44,6 +106,50 @@ Kiedy wyzwanie mija, stery przejmuje **część przywspółczulna**. Tętno zwal
 Warto odczarować słowo „stres”. **Stres krótkotrwały** nie jest wrogiem! Przed występem, egzaminem czy zawodami sportowymi lekkie pobudzenie części współczulnej wyostrza uwagę, przyspiesza refleks i pomaga dać z siebie maksimum możliwości.
 
 Problem zaczyna się wtedy, gdy „gaz” jest wciśnięty przez wiele tygodni bez przerw na regenerację. Taki stan nazywamy **stresem przewlekłym**. Utrzymuje się wtedy stale podwyższony poziom hormonu stresu – **kortyzolu**. Skutki dla organizmu są bardzo wyraźne: pogarsza się jakość snu, spada odporność (łatwiej łapać infekcje), pojawiają się bóle brzucha i głowy, napięcie karku, kłopoty z zapamiętywaniem oraz ciągłe rozdrażnienie lub przygnębienie.
+
+Hamulec da się jednak wcisnąć samemu – sprawdź to na sobie spokojnym oddechem.
+
+```scene
+model: biologia/gaz-i-hamulec
+title: Oddech 4–6 – sprawdź na sobie
+caption: 'Scena odmierza prawdziwe sekundy – oddychaj razem z nią. Odstępy między uderzeniami serca są umowne: pokazują kierunek zmiany, a nie Twoje tętno.'
+height: 480
+start: steps
+params: { widok: oddech, tryb: gaz, oddychaj: false }
+steps:
+  - title: Wdech na 4, wydech na 6
+    text: 'Kliknij **Oddychaj ze mną** i oddychaj razem z odliczaniem: spokojny wdech nosem przez 4 sekundy, powolny wydech przez 6 sekund. Ten sam przycisk zatrzymuje odliczanie.'
+    state: { widok: oddech, oddychaj: false }
+  - title: Wydech wciska hamulec
+    text: 'Podczas wydechu niebieska droga – **nerw błędny**, główny nerw części przywspółczulnej – niesie do serca sygnał „zwolnij”. Zobacz, jak świeci w czasie wydechu.'
+    focus: przywspolczulna
+    state: { widok: oddech, oddychaj: false }
+  - title: Przy wydechu serce bije rzadziej
+    text: 'Na osi czasu każde serduszko to jedno uderzenie serca. W części „wdech” stoją gęściej, w części „wydech” – rzadziej. Im dłuższy wydech, tym dłużej serce pracuje w spokojniejszym rytmie.'
+    focus: rytm
+    state: { widok: oddech, oddychaj: false }
+  - title: Ćwiczenie na 1–2 minuty
+    text: 'Dwa oddechy to dopiero początek. Ćwiczenie „4–6” powtarzane przez 1–2 minuty zwykle obniża tętno o kilka uderzeń na minutę i rozluźnia mięśnie. Przyda się przed sprawdzianem albo występem.'
+    state: { widok: oddech, oddychaj: false }
+parts:
+  - id: pluca
+    name: Płuca
+    text: Przy wdechu wypełniają się powietrzem, przy wydechu powoli je oddają. W ćwiczeniu „4–6” wydech trwa dłużej niż wdech.
+  - id: przywspolczulna
+    name: Nerw błędny
+    text: 'Główny nerw części przywspółczulnej („hamulca”). Biegnie z pnia mózgu do serca, płuc i narządów jamy brzusznej. Podczas powolnego wydechu wysyła do serca sygnał „zwolnij”.'
+  - id: serce
+    name: Serce
+    text: Przy wdechu bije trochę szybciej, przy wydechu – trochę wolniej. Długi wydech wydłuża więc spokojniejszą część każdego oddechu.
+  - id: rytm
+    name: Oś czasu oddechu
+    text: 'Jeden oddech: 4 sekundy wdechu i 6 sekund wydechu. Serduszka to kolejne uderzenia serca – przy wydechu odstępy są dłuższe (odstępy umowne).'
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: oddech, label: Oddech 4–6 }, { value: uklad, label: Całe ciało }]
+```
 
 ```callout
 kind: ciekawostka

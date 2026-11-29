@@ -75,6 +75,54 @@ Skutki ortoreksji dotykają zarówno ciała, jak i relacji z ludźmi:
 | **Bulimia** | napady objadania z utratą kontroli i zachowania kompensacyjne | znikanie w łazience tuż po jedzeniu, znikające zapasy jedzenia, zmęczenie, wstyd przy jedzeniu | zaburzenia równowagi elektrolitowej (ryzyko dla serca!), uszkodzenie szkliwa zębów i przełyku, odwodnienie |
 | **Ortoreksja** | obsesyjna kontrola „idealnej zdrowości” jedzenia | wykluczanie całych grup produktów, silny lęk przed „niezdrowym” posiłkiem, unikanie spotkań towarzyskich | niedobory białka, witamin i minerałów (anemia, osłabienie), silny stres, izolacja społeczna |
 
+```scene
+model: biologia/sygnaly-ostrzegawcze
+title: Kiedy zasady jedzenia zaczynają rządzić dniem
+caption: 'Pierścień to plan dnia – proporcje wycinków są umowne. Sygnały ostrzegawcze widać w zachowaniu, emocjach i relacjach, a nie w wyglądzie. Pomoc jest zawsze pod ręką.'
+height: 480
+start: steps
+params: { etap: 0 }
+steps:
+  - title: Zdrowe nawyki
+    text: 'Ktoś postanawia jeść zdrowiej: mniej słodzonych napojów, więcej warzyw – i czuje się lepiej. Jedzenie zajmuje zwykłe miejsce w dniu, a na urodzinach przyjaciela można spokojnie zjeść kawałek tortu. Zdrowe odżywianie jest **elastyczne**.'
+    state: { etap: 0 }
+  - title: Zasady zaczynają rosnąć
+    text: 'Lista „zakazanych” produktów rośnie – znikają całe grupy, np. pieczywo czy nabiał. Czytanie składów i planowanie posiłków zajmuje coraz więcej czasu, a zjedzenie czegoś spoza listy budzi lęk i poczucie winy. To **pierwsze sygnały ostrzegawcze**.'
+    state: { etap: 1 }
+  - title: Zasady rządzą dniem
+    text: 'Myśli o jedzeniu wypierają przyjaciół, pasje i rodzinę. Pojawia się unikanie wspólnych posiłków, urodzin i wycieczek, a z czasem brak sił i ciągłe marznięcie. Jedzenie przynosi głównie lęk i samotność – to sygnał, że potrzebna jest pomoc.'
+    state: { etap: 2 }
+  - title: To nie brak silnej woli
+    text: 'Niedożywiony mózg pracuje inaczej: nasila lęk, obniża nastrój i potęguje natrętne myśli o jedzeniu. Dlatego osobie chorej tak trudno „po prostu zacząć normalnie jeść” – potrzebuje wsparcia lekarza, psychoterapeuty i dietetyka.'
+    focus: nastroj
+    state: { etap: 2 }
+  - title: Gdzie szukać pomocy
+    text: 'Jeśli widzisz takie sygnały u kogoś albo u siebie, porozmawiaj z zaufanym dorosłym, psychologiem lub pedagogiem szkolnym albo lekarzem. Telefon Zaufania **116 111** działa całą dobę, bezpłatnie i anonimowo. To nie donoszenie, tylko troska.'
+    focus: pomoc
+    state: { etap: 2 }
+parts:
+  - id: dzien
+    name: Plan dnia
+    text: 'Nauka, przyjaciele, pasje, rodzina i jedzenie. Gdy jedzenie zostawia miejsce na resztę życia, wszystko jest w porządku.'
+  - id: zasady
+    name: Jedzenie i zasady
+    text: 'Zdrowe zasady dodają sił. Sygnałem ostrzegawczym jest moment, gdy zasady i myśli o jedzeniu zaczynają wypierać resztę dnia.'
+  - id: nastroj
+    name: Samopoczucie
+    text: 'Zdrowe odżywianie daje spokój i siły. Gdy jedzenie przynosi głównie lęk, złość, wstyd lub samotność, warto porozmawiać ze specjalistą.'
+  - id: sygnaly
+    name: Co widać z zewnątrz
+    text: 'Sygnały ostrzegawcze to zmiany w zachowaniu i relacjach: wykluczanie całych grup produktów, lęk przed posiłkiem, unikanie wspólnych posiłków i spotkań.'
+  - id: pomoc
+    name: Gdzie szukać pomocy
+    text: 'Zaufany dorosły, psycholog lub pedagog szkolny, lekarz rodzinny, poradnia zdrowia psychicznego dla dzieci i młodzieży oraz Telefon Zaufania **116 111** (całą dobę, bezpłatnie, anonimowo).'
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 0, label: Zdrowe nawyki }, { value: 1, label: Pierwsze sygnały }, { value: 2, label: Zasady rządzą dniem }]
+```
+
 ```callout
 kind: uwaga
 title: Gdzie kończy się zdrowy styl życia, a zaczyna problem?
