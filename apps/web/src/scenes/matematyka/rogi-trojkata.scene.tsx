@@ -22,6 +22,9 @@
  *   kat        – (trójkąt, ksztalt rownoramienny) kąt między ramionami w stopniach: trójkąt nie daje się wtedy przeciągać,
  *                tylko zmienia się razem z suwakiem; równe ramiona są oznaczone kreskami
  *   para       – "brak" | "ramie-prawe" | "ramie-lewe" | "podstawa" (czworokąt)
+ *   katy       – (params, czworokąt) kąty przy dolnej podstawie trapezów, gdy lekcja liczy na konkretnych liczbach:
+ *                { trapez: [68, 65], trapez-rownoramienny: [54, 54], trapez-prostokatny: [90, 38] } – [kąt przy A, kąt przy B]
+ *                w stopniach; kształt bez wpisu (i bez `katy`) ma domyślne wierzchołki
  *   a, b       – boki ramki w cm (ramka), pochyl – kąt przy lewym dolnym rogu w stopniach (30–150), przekatne – pokaż przekątne
  */
 import { useState, type ReactNode } from "react";
@@ -46,6 +49,32 @@ const QUAD: Record<string, Pt[]> = {
   "trapez-rownoramienny": [{ x: 1, y: 0.5 }, { x: 9, y: 0.5 }, { x: 7.473, y: 5.2 }, { x: 2.527, y: 5.2 }],
   "trapez-prostokatny": [{ x: 2, y: 0.5 }, { x: 8.8, y: 0.5 }, { x: 5.509, y: 5.2 }, { x: 2, y: 5.2 }],
 };
+
+/**
+ * Trapez o zadanych kątach przy dolnej podstawie (α przy A, β przy B), wpisany w ramkę jak kształty z QUAD:
+ * podstawy poziome, dolna na wysokości 0,5, górna najwyżej 5,2; całość wyśrodkowana. Niepoprawne kąty → null.
+ */
+function trapezZKatow(alfa: number, beta: number): Pt[] | null {
+  if (!(alfa >= 20 && alfa <= 160 && beta >= 20 && beta <= 160)) return null;
+  const ca = 1 / Math.tan(rad(alfa));
+  const cb = 1 / Math.tan(rad(beta));
+  const y0 = 0.5;
+  let h = 4.7;
+  // górna podstawa co najmniej 4 jednostki: krótsza zmniejsza łuki kątów (promień zależy od najkrótszego boku)
+  if (ca + cb > 0) h = Math.min(h, (8.8 - 4) / (ca + cb));
+  const dA = h * ca; // przesunięcie D względem A
+  const dB = h * cb; // przesunięcie C względem B (w lewo)
+  const base = 8.8 - Math.max(0, -dA) - Math.max(0, -dB); // przy kątach rozwartych górna podstawa wystaje
+  if (base < 2) return null;
+  const xs = [0, base, base - dB, dA];
+  const off = 5 - (Math.min(...xs) + Math.max(...xs)) / 2;
+  return [
+    { x: off, y: y0 },
+    { x: off + base, y: y0 },
+    { x: off + base - dB, y: y0 + h },
+    { x: off + dA, y: y0 + h },
+  ];
+}
 
 const st = (v: unknown, allowed: string[], fallback: string) => (allowed.includes(String(v)) ? String(v) : fallback);
 const seg = (u: number, a: number, b: number) => ease((u - a) / (b - a));
@@ -78,12 +107,17 @@ export default function RogiTrojkata() {
   const common = { W, narrow, u, suma, svgRef };
   const triKey = TRI[ksztaltRaw] ? ksztaltRaw : "ostrokatny";
   const quadKey = QUAD[ksztaltRaw] ? ksztaltRaw : "dowolny";
+  const katyRaw = useSceneValue<unknown>("katy", null);
+  const katy = katyRaw && typeof katyRaw === "object" ? (katyRaw as Record<string, unknown>)[quadKey] : undefined;
+  const katyAB = Array.isArray(katy) && katy.length >= 2 ? [Number(katy[0]), Number(katy[1])] : null;
+  const quadStart = (quadKey.startsWith("trapez") && katyAB ? trapezZKatow(katyAB[0]!, katyAB[1]!) : null) ?? QUAD[quadKey]!;
+  const quadId = katyAB ? `${quadKey}|${katyAB.join(",")}` : quadKey;
 
   return (
     <SvgStage ref={svgRef} viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Kąty wielokąta" style={{ touchAction: "none" }}>
       <g fontFamily={FONT}>
         {figura === "trojkat" && <Trojkat key={triKey} {...common} ksztalt={triKey} pokaz={pokaz} apex={apex} motion={motion} />}
-        {figura === "czworokat" && <Czworokat key={quadKey} {...common} ksztalt={quadKey} para={para} />}
+        {figura === "czworokat" && <Czworokat key={quadId} {...common} ksztalt={quadKey} start={quadStart} para={para} />}
         {figura === "ramka" && <Ramka W={W} narrow={narrow} svgRef={svgRef} motion={motion} />}
       </g>
     </SvgStage>
@@ -305,8 +339,8 @@ function Trojkat({ W, narrow, u, suma, svgRef, ksztalt, pokaz, apex, motion }: C
 
 /* ───────────────────────── czworokąt ───────────────────────── */
 
-function Czworokat({ W, narrow, u, suma, svgRef, ksztalt, para }: Common & { ksztalt: string; para: string }) {
-  const [pts, setPts] = useState<Pt[]>(() => QUAD[ksztalt]!.map((p) => ({ ...p })));
+function Czworokat({ W, narrow, u, suma, svgRef, ksztalt, start, para }: Common & { ksztalt: string; start: Pt[]; para: string }) {
+  const [pts, setPts] = useState<Pt[]>(() => start.map((p) => ({ ...p })));
   const f = frame(W, 250, 26);
   const S = pts.map(f.toS);
   const [A, B, C, D] = S as [Pt, Pt, Pt, Pt];

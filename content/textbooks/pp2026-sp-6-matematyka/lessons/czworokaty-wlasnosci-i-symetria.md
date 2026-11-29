@@ -101,7 +101,7 @@ model: matematyka/rogi-trojkata
 title: Kąty czworokąta i trapezu
 caption: Przeciągaj wierzchołki. Suwak tnie czworokąt przekątną; w trapezie wybierz parę kątów do podświetlenia.
 height: 450
-params: { figura: czworokat }
+params: { figura: czworokat, katy: { trapez: [68, 65], trapez-rownoramienny: [54, 54], trapez-prostokatny: [90, 38] } }
 controls:
   - id: ksztalt
     label: Czworokąt
@@ -177,7 +177,7 @@ text: |-
   W **równoległoboku** i **rombie** obie pary boków są równoległe, więc suma dwóch sąsiednich kątów przy **dowolnym jednym boku** wynosi zawsze **$180^\circ$**, a kąty leżące naprzeciwko siebie są **równe**!
 ```
 
-Sprawdź, jak łatwo liczy się kąty na trzech przykładach:
+Sprawdź, jak łatwo liczy się kąty na trzech przykładach – to te same trapezy, które widać na rysunku powyżej:
 - **Trapez ogólny:** Przy jednym ramieniu znamy kąt $68^\circ$, a przy drugim $115^\circ$. Brakujące kąty to $180^\circ - 68^\circ = \mathbf{112^\circ}$ oraz $180^\circ - 115^\circ = \mathbf{65^\circ}$. Sprawdzenie sumy: $68^\circ + 112^\circ + 115^\circ + 65^\circ = 360^\circ$.
 - **Trapez równoramienny:** Kąt ostry przy dolnej podstawie ma $54^\circ$. Drugi kąt przy dolnej podstawie ma też **$54^\circ$**, a oba kąty przy górnej podstawie mają po $180^\circ - 54^\circ = \mathbf{126^\circ}$.
 - **Trapez prostokątny:** Kąt ostry ma $38^\circ$. Pozostałe kąty to **$90^\circ$**, **$90^\circ$** oraz $180^\circ - 38^\circ = \mathbf{142^\circ}$.

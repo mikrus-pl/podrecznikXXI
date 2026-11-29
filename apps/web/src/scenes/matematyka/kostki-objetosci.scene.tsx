@@ -7,6 +7,7 @@
  *            kostek wlewamy wodę z litrowego kartonu (10 × 5 × 20 cm): 1 dm³ = 1000 cm³ = 1 l, 1 cm³ = 1 ml.
  *  schodki – bryła złożona z lekcji: płyta 10 × 4 × 3 i stopień 5 × 4 × 3. Dwie metody (`metoda`): podział na dwa
  *            prostopadłościany (120 + 60) albo dopełnienie do bloku 10 × 4 × 6 i odjęcie wnęki (240 − 60).
+ *            `stopien` zmienia szerokość górnego stopnia (np. 4: bryła w kształcie litery L, 120 + 48 = 240 − 72 = 168).
  *
  * Elementy (id → YAML `parts`): kostki, warstwa, pudelko (tryb warstwy); kostki, szescian, karton, woda (tryb litr);
  * plyta, stopien, wneka (tryb schodki).
@@ -18,6 +19,7 @@
  *   woda     – tryb litr: ile mililitrów wlano z kartonu (0–1000); gdy > 0, kostki ustępują wodzie
  *   metoda   – tryb schodki: "podzial" | "dopelnienie"
  *   rozsun   – tryb schodki: 0–100, odsunięcie stopnia (albo wyciętej wnęki) od reszty bryły
+ *   stopien  – tryb schodki: szerokość górnego stopnia w cm (1–9, domyślnie 5); wnęka ma szerokość 10 − stopien
  *
  * Kostka jednostkowa jest żółta – jak jedność w klockach dziesiątkowych z klasy IV.
  */
@@ -409,9 +411,11 @@ function Schodki() {
   const compact = useCompact();
   const fill = useSceneValue<unknown>("metoda", "podzial") === "dopelnienie";
   const apart = Math.min(1, Math.max(0, num(useSceneValue<unknown>("rozsun", 0), 0) / 100));
+  const sw = int(useSceneValue<unknown>("stopien", 5), 5, 1, 9); // szerokość górnego stopnia
+  const nw = 10 - sw; // szerokość wnęki
   const plate = useMemo(() => boxCells(10, 3, 4), []);
-  const step = useMemo(() => boxCells(5, 3, 4, 0, 3, 0), []);
-  const notch = useMemo(() => boxCells(5, 3, 4, 5, 3, 0), []);
+  const step = useMemo(() => boxCells(sw, 3, 4, 0, 3, 0), [sw]);
+  const notch = useMemo(() => boxCells(nw, 3, 4, sw, 3, 0), [sw, nw]);
   const fit = useFitScale(6.2, 10.4);
   const U = 0.34;
   const gStep = useRef<Group>(null);
@@ -434,14 +438,25 @@ function Schodki() {
           <CubeField cells={plate} shown={120} resetKey="plyta" colorOf={() => C_CUBE} />
         </Part>
         <group ref={gStep}>
-          <Part id="stopien" anchor={[2.5, 6.25, 3.5]}>
-            <CubeField cells={step} shown={60} resetKey={fill ? "stopien-d" : "stopien-p"} colorOf={() => (fill ? C_CUBE : C_STEP)} />
+          <Part id="stopien" anchor={[sw / 2, 6.25, 3.5]}>
+            <CubeField cells={step} shown={sw * 12} resetKey={`${fill ? "stopien-d" : "stopien-p"}${sw === 5 ? "" : sw}`} colorOf={() => (fill ? C_CUBE : C_STEP)} />
           </Part>
+          {/* szerokość stopnia podpisujemy tylko przy zmienionym stopniu (domyślne schodki z kl. V – bez zmian) */}
+          {sw !== 5 && !fill && (
+            <Label position={[sw / 2, 6.55, 4.6]} size={13} style={dimStyle}>
+              {sw} cm
+            </Label>
+          )}
         </group>
         <group ref={gNotch} visible={fill}>
-          <Part id="wneka" anchor={[7.5, 6.25, 3.5]}>
-            <CubeField cells={notch} shown={fill ? 60 : 0} resetKey="wneka" colorOf={() => "#ff8fb4"} opacity={0.3} />
+          <Part id="wneka" anchor={[sw + nw / 2, 6.25, 3.5]}>
+            <CubeField cells={notch} shown={fill ? nw * 12 : 0} resetKey={sw === 5 ? "wneka" : `wneka${sw}`} colorOf={() => "#ff8fb4"} opacity={0.3} />
           </Part>
+          {sw !== 5 && fill && (
+            <Label position={[sw + nw / 2, 6.55, 4.6]} size={13} style={dimStyle}>
+              {nw} cm
+            </Label>
+          )}
         </group>
         <Label position={[5, -0.4, 4.9]} size={13} style={dimStyle}>
           10 cm
@@ -463,9 +478,9 @@ function Schodki() {
                   pełny blok: <b style={{ color: C_CUBE }}>10 · 4 · 6 = 240</b>
                 </div>
                 <div style={dimRow("wneka")}>
-                  wnęka: <b style={{ color: "#ff8fb4" }}>− 5 · 4 · 3 = 60</b>
+                  wnęka: <b style={{ color: "#ff8fb4" }}>− {nw} · 4 · 3 = {nw * 12}</b>
                 </div>
-                <Total>V = 240 − 60 = 180 cm³</Total>
+                <Total>V = 240 − {nw * 12} = {240 - nw * 12} cm³</Total>
               </>
             ) : (
               <>
@@ -473,9 +488,9 @@ function Schodki() {
                   płyta: <b style={{ color: C_CUBE }}>10 · 4 · 3 = 120</b>
                 </div>
                 <div style={dimRow("stopien")}>
-                  stopień: <b style={{ color: C_STEP }}>5 · 4 · 3 = 60</b>
+                  stopień: <b style={{ color: C_STEP }}>{sw} · 4 · 3 = {sw * 12}</b>
                 </div>
-                <Total>V = 120 + 60 = 180 cm³</Total>
+                <Total>V = 120 + {sw * 12} = {120 + sw * 12} cm³</Total>
               </>
             )}
           </Panel>

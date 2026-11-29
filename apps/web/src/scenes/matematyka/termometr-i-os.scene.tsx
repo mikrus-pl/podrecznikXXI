@@ -12,7 +12,9 @@
  * Elementy (id → YAML `parts`): "zero", "dodatnie", "ujemne", "zwrot", "punkt", "drugi" (porownaj/odleglosc),
  * "lustro" (tryb lustro), "odleglosc" (tryb odleglosc), "podzialka".
  * Stan: poziomo (bool), tryb ("odczyt" | "lustro" | "porownaj" | "odleglosc"), a, b (liczby całkowite – w lekcji
- * jako suwaki `controls`, bo przeciąganie punktów je przestawia), min, max (params: zakres podziałki, domyślnie −10…10).
+ * jako suwaki `controls`, bo przeciąganie punktów je przestawia), min, max (params: zakres podziałki, domyślnie −10…10),
+ * krok (params: dokładność liczb a, b – domyślnie 1, np. 0,5 dla −6,5 °C; podziałka dostaje wtedy drobne kreski,
+ * skoki nadal idą co jedną kratkę, a reszta krótszym skokiem – przy przejściu przez zero osobno do zera i od zera).
  */
 import { useRef, type PointerEvent } from "react";
 import { SvgPart, SvgStage, useScene, useSceneValue } from "../kit";
@@ -27,7 +29,11 @@ export default function TermometrIOs() {
   const tryb = String(useSceneValue("tryb", "odczyt"));
   const lo = Math.round(Number(useSceneValue("min", -10)));
   const hi = Math.max(lo + 4, Math.round(Number(useSceneValue("max", 10))));
-  const clampV = (v: number) => Math.max(lo, Math.min(hi, Math.round(v)));
+  const krokRaw = Number(useSceneValue("krok", 1));
+  const krok = Number.isFinite(krokRaw) && krokRaw > 0 && krokRaw < 1 ? krokRaw : 1;
+  // krok 1: dokładnie jak dotąd (liczby całkowite); drobniejszy krok – wielokrotności kroku bez błędów zaokrągleń
+  const snapK = (v: number) => (krok === 1 ? Math.round(v) : Math.round(Math.round(v / krok) * krok * 1e6) / 1e6);
+  const clampV = (v: number) => Math.max(lo, Math.min(hi, snapK(v)));
   const a = clampV(Number(useSceneValue("a", -6)) || 0);
   const b = clampV(Number(useSceneValue("b", 3)) || 0);
   const [svgRef, size] = useElementSize<SVGSVGElement>();
@@ -102,17 +108,17 @@ export default function TermometrIOs() {
     line2 =
       a < 0
         ? vert
-          ? `${-a}° poniżej zera – mróz`
-          : `${-a} ${kratki(-a)} na lewo od zera – liczba ujemna`
+          ? `${liczba(-a)}° poniżej zera – mróz`
+          : `${liczba(-a)} ${kratki(-a)} na lewo od zera – liczba ujemna`
         : a > 0
           ? vert
-            ? `${a}° powyżej zera`
-            : `${a} ${kratki(a)} na prawo od zera – liczba dodatnia`
+            ? `${liczba(a)}° powyżej zera`
+            : `${liczba(a)} ${kratki(a)} na prawo od zera – liczba dodatnia`
           : "zero – ani dodatnie, ani ujemne";
     c1 = P.accent;
   } else if (tryb === "lustro") {
     line1 = a === 0 ? "Liczbą przeciwną do 0 jest 0" : `${liczba(a)} i ${liczba(-a)} – liczby przeciwne`;
-    line2 = a === 0 ? "zero jest swoim własnym odbiciem" : `obie leżą ${Math.abs(a)} ${kratki(Math.abs(a))} od zera, po dwóch stronach`;
+    line2 = a === 0 ? "zero jest swoim własnym odbiciem" : `obie leżą ${liczba(Math.abs(a))} ${kratki(Math.abs(a))} od zera, po dwóch stronach`;
     c1 = P.accent;
   } else if (tryb === "porownaj") {
     const rel = a < b ? "<" : a > b ? ">" : "=";
@@ -126,18 +132,24 @@ export default function TermometrIOs() {
   } else {
     const p = Math.min(a, b);
     const q = Math.max(a, b);
-    const d = q - p;
+    const d = Math.round((q - p) * 1e6) / 1e6;
     c1 = P.accent;
-    line1 = `od ${liczba(p)} do ${liczba(q)}: ${d} ${kratki(d)}`;
-    if (p < 0 && q > 0) line2 = `przez zero: ${-p} + ${q} = ${d}`;
-    else if (q <= 0 && p < 0 && q !== 0) line2 = `po jednej stronie zera: ${-p} − ${-q} = ${d}`;
-    else if (p >= 0 && q > 0 && p !== 0) line2 = `po jednej stronie zera: ${q} − ${p} = ${d}`;
-    else line2 = d === 0 ? "ten sam punkt – odległość 0" : `od zera: ${d}`;
+    line1 = `od ${liczba(p)} do ${liczba(q)}: ${liczba(d)} ${kratki(d)}`;
+    if (p < 0 && q > 0) line2 = `przez zero: ${liczba(-p)} + ${liczba(q)} = ${liczba(d)}`;
+    else if (q <= 0 && p < 0 && q !== 0) line2 = `po jednej stronie zera: ${liczba(-p)} − ${liczba(-q)} = ${liczba(d)}`;
+    else if (p >= 0 && q > 0 && p !== 0) line2 = `po jednej stronie zera: ${liczba(q)} − ${liczba(p)} = ${liczba(d)}`;
+    else line2 = d === 0 ? "ten sam punkt – odległość 0" : `od zera: ${liczba(d)}`;
   }
 
   /* ── elementy ── */
   const ticks: number[] = [];
   for (let v = lo; v <= hi; v++) ticks.push(v);
+  // drobne kreski między liczbami całkowitymi (tylko przy kroku < 1)
+  const fine: number[] = [];
+  if (krok < 1) {
+    const m = Math.round(1 / krok);
+    for (let v = lo; v < hi; v++) for (let j = 1; j < m; j++) fine.push(v + j * krok);
+  }
   const [zx, zy] = S(0);
   const [ax, ay] = S(a);
   const [bx, by] = S(b);
@@ -158,8 +170,17 @@ export default function TermometrIOs() {
   };
 
   // skoki po kratkach (tryb odległość)
+  // skoki co jedną kratkę; przy ułamkach ostatni skok jest krótszy, a przy przejściu przez zero skok kończy się na zerze
   const hops: { p: number; q: number }[] = [];
-  if (tryb === "odleglosc") for (let v = Math.min(a, b); v < Math.max(a, b); v++) hops.push({ p: v, q: v + 1 });
+  if (tryb === "odleglosc") {
+    const q0 = Math.max(a, b);
+    for (let v = Math.min(a, b); v < q0 - 1e-9; ) {
+      let w = Math.min(q0, v + 1);
+      if (v < 0 && w > 0) w = 0;
+      hops.push({ p: v, q: w });
+      v = w;
+    }
+  }
   const arc = (p: number, q: number, h: number) => {
     const [x0, y0] = S(p, 0);
     const [x1, y1] = S(q, 0);
@@ -245,6 +266,11 @@ export default function TermometrIOs() {
 
       {/* podziałka */}
       <SvgPart id="podzialka" anchor={S(lo + 1.5, vert ? 46 : 64)}>
+        {fine.map((v) => {
+          const t0 = S(v, -4);
+          const t1 = S(v, 4);
+          return <line key={`f${v}`} x1={t0[0]} y1={t0[1]} x2={t1[0]} y2={t1[1]} stroke={P.muted} strokeWidth={1} opacity={0.7} pointerEvents="none" />;
+        })}
         {ticks.map((v) => {
           const big = v % 5 === 0;
           const t0 = S(v, big ? -12 : -7);
@@ -291,7 +317,7 @@ export default function TermometrIOs() {
                       const [tx, ty] = S(v / 2, off + 16);
                       return (
                         <text key={i} x={tx} y={ty + 5} textAnchor="middle" fontSize={16} fontWeight={700} fill={i === 0 ? P.accent : P.x} fontFamily={FONT}>
-                          {Math.abs(a)}
+                          {liczba(Math.abs(a))}
                         </text>
                       );
                     })}
@@ -307,7 +333,7 @@ export default function TermometrIOs() {
       {tryb === "odleglosc" && (
         <SvgPart id="odleglosc" anchor={S((a + b) / 2, braceOff + 34)}>
           {hops.map((h, i) => (
-            <path key={i} d={arc(h.p, h.q, Math.min(26, u * 0.9))} fill="none" stroke={P.accent} strokeOpacity={0.7} strokeWidth={2} />
+            <path key={i} d={arc(h.p, h.q, Math.min(26, u * 0.9) * Math.min(1, h.q - h.p))} fill="none" stroke={P.accent} strokeOpacity={0.7} strokeWidth={2} />
           ))}
           {parts.map((pt, i) => {
             const [tx, ty] = S((pt.p + pt.q) / 2, braceOff + 18);
@@ -315,7 +341,7 @@ export default function TermometrIOs() {
               <g key={i}>
                 <path d={brace(pt.p, pt.q, braceOff)} fill="none" stroke={i === 0 ? P.accent : P.x} strokeWidth={2} />
                 <text x={vert ? tx + 4 : tx} y={ty + 6} textAnchor={vert ? "start" : "middle"} fontSize={17} fontWeight={700} fill={i === 0 ? P.accent : P.x} fontFamily={FONT}>
-                  {pt.q - pt.p}
+                  {liczba(pt.q - pt.p)}
                 </text>
               </g>
             );
@@ -361,6 +387,7 @@ export default function TermometrIOs() {
 }
 
 function kratki(n: number) {
+  if (!Number.isInteger(n)) return "kratki"; // 6,5 kratki
   const m10 = n % 10;
   const m100 = n % 100;
   if (n === 1) return "kratka";

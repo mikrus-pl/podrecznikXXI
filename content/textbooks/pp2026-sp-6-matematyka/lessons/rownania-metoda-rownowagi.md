@@ -63,7 +63,7 @@ steps:
     text: 'Wracamy do początku i zaglądamy do pudełka: $8$ kostek. $L = 8 + 7 = 15 = P$ – rozwiązanie jest dobre.'
     state: { rownanie: 'x+7=15', krok: 0, blad: false, zajrzyj: true }
   - title: Twoja kolej – dwa pudełka
-    text: 'Teraz $2x + 5 = 17$. Sam zdejmij najpierw luźne odważniki z obu szalek, a potem podziel obie szalki na pół.'
+    text: 'Teraz $2x + 5 = 17$. Przyciskami pod wagą zdejmij najpierw luźne odważniki z obu szalek, a potem podziel obie szalki na pół.'
     state: { rownanie: '2x+5=17', krok: 0, blad: false, zajrzyj: false }
 parts:
   - id: belka

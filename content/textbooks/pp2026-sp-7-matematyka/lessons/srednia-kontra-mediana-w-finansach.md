@@ -26,9 +26,9 @@ model: matematyka/srednia-i-mediana
 title: Prezes i czworo pracowników – średnia ucieka, mediana stoi
 caption: 'Każda kropka to jedna pensja. Zieloną kropkę – pensję prezesa – przeciągnij po osi albo ustaw suwakiem. Trójkąt pod osią to średnia, kreska – mediana.'
 height: 460
-params: { tryb: srednia, dane: firma, daleko: false, pokazSrednia: true }
+params: { tryb: srednia, dane: firma, osDo: 80000, daleko: false, pokazSrednia: true }
 controls:
-  - { id: gosc, label: Pensja prezesa, type: slider, min: 0, max: 40000, step: 500, value: 30000, unit: zł }
+  - { id: gosc, label: Pensja prezesa, type: slider, min: 0, max: 80000, step: 500, value: 30000, unit: zł }
   - { id: zGosciem, label: Prezes w zestawie, type: toggle, value: true }
   - { id: pokazMediane, label: Pokaż medianę, type: toggle, value: true }
 steps:
@@ -49,9 +49,9 @@ steps:
     focus: odstajacy
     state: { zGosciem: true, gosc: 40000, pokazMediane: true }
   - title: Mediana ani drgnie
-    text: 'Kreska mediany stoi na $5000\ \text{zł}$: zmiana największej liczby nie zmienia środka szeregu. Przy $80\,000\ \text{zł}$ z lekcji średnia wyniosłaby $20\,000\ \text{zł}$, a mediana – nadal $5000\ \text{zł}$.'
+    text: 'Prezes podnosi sobie pensję aż do $80\,000\ \text{zł}$. Średnia skacze do $\frac{100\,000}{5} = 20\,000\ \text{zł}$, a kreska mediany stoi na $5000\ \text{zł}$: zmiana największej liczby nie zmienia środka szeregu.'
     focus: mediana
-    state: { zGosciem: true, gosc: 40000, pokazMediane: true }
+    state: { zGosciem: true, gosc: 80000, pokazMediane: true }
 parts:
   - id: goscie
     name: Pensje pracowników

@@ -49,7 +49,7 @@ steps:
     focus: slupek
     state: { start: 30, wybor: '', porownaj: '4,0' }
   - title: Twoja kolej
-    text: 'Policz to samo dla danych z lekcji: przy osi od $238\ \text{kWh}$ słupek czerwca ma wysokość $252 - 238 = 14$, a stycznia $240 - 238 = 2$. Ile razy wyższy wydaje się czerwiec?'
+    text: 'Policz w pamięci: ile razy wyższy wyda się słupek maja od słupka lutego, gdy oś zacznie się od $10\ \text{zł}$? Sprawdź suwakiem. Ten sam rachunek zrobisz w projekcie dla zużycia energii z tabeli.'
     state: { start: 0, wybor: '', porownaj: '4,1' }
 parts:
   - id: os

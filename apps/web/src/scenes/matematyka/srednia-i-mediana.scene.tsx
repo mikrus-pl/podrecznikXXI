@@ -18,6 +18,8 @@
  * Stan (`params` / `state` / `controls`):
  *   tryb ("srednia" | "os"),
  *   dane ("kawiarnia" | "firma" | "piatka"), gosc (wartość gościa), zGosciem (czy gość jest), daleko (gość poza osią),
+ *   osDo (params: koniec osi, gdy lekcja potrzebuje większej kwoty – np. 80000 w zestawie „firma”; domyślnie koniec
+ *   osi zestawu; podziałka rośnie w tej samej proporcji, więc kresek jest tyle samo),
  *   pokazSrednia, pokazMediane (domyślnie true),
  *   wykres ("sondaz" 48/50 | "sondaz2" 49/51), start (początek osi pionowej, w %).
  */
@@ -102,7 +104,10 @@ export default function SredniaIMediana() {
 function Kawiarnia() {
   const scene = useScene();
   const klucz = String(useSceneValue("dane", "kawiarnia"));
-  const Z = ZESTAWY[klucz] ?? ZESTAWY.kawiarnia!;
+  const Z0 = ZESTAWY[klucz] ?? ZESTAWY.kawiarnia!;
+  const osDoRaw = Number(useSceneValue("osDo", Z0.max));
+  const osDo = Number.isFinite(osDoRaw) && osDoRaw > 0 ? osDoRaw : Z0.max;
+  const Z: Zestaw = osDo === Z0.max ? Z0 : { ...Z0, max: osDo, tick: (Z0.tick * osDo) / Z0.max };
   const zGosciem = !!useSceneValue("zGosciem", true);
   const dalekoRaw = !!useSceneValue("daleko", false);
   const daleko = zGosciem && dalekoRaw && Z.daleko !== undefined;

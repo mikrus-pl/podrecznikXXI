@@ -11,6 +11,8 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 ### Poprawiono
 - Długie wzory wyświetlane rozbite na kilka wierszy (`aligned`), żeby na telefonie nie trzeba było ich przewijać w bok: `potega-potegi-i-te-same-wykladniki` (2), `porownywanie-i-dzialania-na-potegach` (4), `mnozenie-i-dzielenie-poteg-o-tej-samej-podstawie`, `podwyzki-obnizki-i-punkty-procentowe`, `proporcjonalnosc-prosta-i-podzial`.
 - `powtorka-potegi-i-notacja`: „najpierw policz samodzielnie” zamiast „policz sam”.
+- `srednia-kontra-mediana-w-finansach`: oś sceny `srednia-i-mediana` do 80 000 zł (parametr `osDo`) – ostatni krok pokazuje pensję prezesa 80 000 zł, średnią 20 000 zł i medianę 5000 zł, tak jak przykład w lekcji (wcześniej scena kończyła się na 40 000 zł).
+- `projekt-manipulacje-na-wykresach`: krok „Twoja kolej” liczy na danych widocznych w scenie (oś od 10 zł: maj i luty), a nie na danych o zużyciu energii, których scena nie pokazuje.
 
 ## [0.2.0] – 2026-11-29
 

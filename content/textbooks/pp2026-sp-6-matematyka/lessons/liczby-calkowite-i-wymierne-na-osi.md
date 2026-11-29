@@ -154,12 +154,12 @@ Zacznijmy od liczb całkowitych – z ułamkami działa to dokładnie tak samo.
 ```scene
 model: matematyka/termometr-i-os
 title: Odległość przez zero
-caption: 'Przeciągaj oba punkty albo przesuwaj suwaki. Łuki to skoki co jedną kratkę, klamry pod osią – części odległości po obu stronach zera. Scena pracuje na liczbach całkowitych.'
+caption: 'Przeciągaj oba punkty albo przesuwaj suwaki – co pół kratki. Łuki to skoki co jedną kratkę, klamry pod osią – części odległości po obu stronach zera.'
 height: 460
-params: { min: -10, max: 6, tryb: odleglosc, poziomo: true }
+params: { min: -12, max: 4, krok: 0.5, tryb: odleglosc, poziomo: true }
 controls:
-  - { id: a, label: Pierwsza liczba, type: slider, min: -10, max: 6, step: 1, value: -5 }
-  - { id: b, label: Druga liczba, type: slider, min: -10, max: 6, step: 1, value: 3 }
+  - { id: a, label: Pierwsza liczba, type: slider, min: -12, max: 4, step: 0.5, value: -5 }
+  - { id: b, label: Druga liczba, type: slider, min: -12, max: 4, step: 0.5, value: 3 }
   - { id: poziomo, label: Połóż termometr, type: toggle, value: true }
 steps:
   - title: Termometr i oś
@@ -176,6 +176,12 @@ steps:
   - title: Po jednej stronie zera
     text: 'Gdy obie liczby są ujemne, nie przechodzimy przez zero: od $-9$ do $-4$ jest $9 - 4 = 5$ kratek, tak jak $-4 - (-9) = 5$.'
     state: { a: -9, b: -4, poziomo: true }
+  - title: Zakopane i Kasprowy Wierch
+    text: 'Teraz z ułamkami: $-11{,}5\ ^\circ\text{C}$ i $-6{,}5\ ^\circ\text{C}$. Obie liczby są ujemne, więc nie przechodzimy przez zero: $11{,}5 - 6{,}5 = 5$, tak jak $-6{,}5 - (-11{,}5) = 5$. Różnica temperatur to $5\ ^\circ\text{C}$.'
+    state: { a: -11.5, b: -6.5, poziomo: true }
+  - title: W południe w Zakopanem
+    text: 'Ociepliło się o $8\ ^\circ\text{C}$: od $-6{,}5$ do $1{,}5$. Najpierw $6{,}5$ kratki do zera, potem jeszcze $1{,}5$ – razem $8$, czyli $-6{,}5 + 8 = 1{,}5$.'
+    state: { a: -6.5, b: 1.5, poziomo: true }
   - title: Twoja kolej
     text: 'Ustaw punkty $-7$ i $2$. Ile kratek je dzieli? Sprawdź odejmowaniem: większa minus mniejsza.'
     state: { a: -1, b: 1, poziomo: true }

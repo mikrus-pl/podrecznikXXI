@@ -75,6 +75,51 @@ W prawdziwym świecie budowle, meble i klocki rzadko są jednym prostym prostopa
 1. **Podział na prostopadłościany** – kroisz bryłę w myślach na osobne prostopadłościany, liczysz objętość każdego i **dodajesz**.
 2. **Dopełnianie i odejmowanie** – najpierw liczysz objętość pełnego, dużego prostopadłościanu, a potem **odejmujesz** objętość wyciętej pustej części!
 
+Obie strategie zobaczysz na bryle z przykładu 1, ułożonej z kostek $1\ \text{cm}^3$.
+
+```scene
+model: matematyka/kostki-objetosci
+title: Bryła w kształcie litery L – dwa sposoby
+caption: Wybierz sposób i rozsuń części bryły. Każda kostka to 1 cm³.
+height: 450
+params: { tryb: schodki, stopien: 4 }
+controls:
+  - id: metoda
+    label: Sposób
+    type: choice
+    value: podzial
+    options:
+      - { value: podzial, label: tnij i dodaj }
+      - { value: dopelnienie, label: uzupełnij i odejmij }
+  - { id: rozsun, label: Rozsuń części, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+steps:
+  - title: Litera L z kostek
+    text: 'Bryła ma szerokość $10\ \text{cm}$, głębokość $4\ \text{cm}$ i wysokość $6\ \text{cm}$. Z prawej górnej części wycięto prostopadłościan – została dolna płyta i lewa „wieża” o szerokości $4\ \text{cm}$.'
+    state: { metoda: podzial, rozsun: 0 }
+  - title: 'Sposób A: tnij i dodaj'
+    text: 'Rozcinamy bryłę poziomo. Dolna płyta ma $10 \cdot 4 \cdot 3 = 120\ \text{cm}^3$, górny klocek $4 \cdot 4 \cdot 3 = 48\ \text{cm}^3$.'
+    state: { metoda: podzial, rozsun: 100 }
+  - title: Razem
+    text: 'Części wracają na miejsce: $120 + 48 = 168\ \text{cm}^3$.'
+    state: { metoda: podzial, rozsun: 0 }
+  - title: 'Sposób B: uzupełnij'
+    text: 'Dokładamy różowe kostki tak, żeby powstał pełny blok $10 \cdot 4 \cdot 6 = 240\ \text{cm}^3$.'
+    state: { metoda: dopelnienie, rozsun: 0 }
+  - title: Odejmij wycięcie
+    text: 'Wycięty fragment ma $6 \cdot 4 \cdot 3 = 72\ \text{cm}^3$. Odejmujemy go: $240 - 72 = 168\ \text{cm}^3$ – ten sam wynik co sposobem A.'
+    state: { metoda: dopelnienie, rozsun: 100 }
+parts:
+  - id: plyta
+    name: Dolna płyta
+    text: 'Prostopadłościan $10\ \text{cm} \times 4\ \text{cm} \times 3\ \text{cm}$, czyli $120$ kostek.'
+  - id: stopien
+    name: Górny klocek
+    text: 'Prostopadłościan $4\ \text{cm} \times 4\ \text{cm} \times 3\ \text{cm}$, czyli $48$ kostek.'
+  - id: wneka
+    name: Wycięty fragment
+    text: 'Miejsce, którego brakuje do pełnego bloku: $6\ \text{cm} \times 4\ \text{cm} \times 3\ \text{cm}$, czyli $72$ kostki. Widać je w sposobie „uzupełnij i odejmij”.'
+```
+
 **Przykład 1 – bryła w kształcie litery L (dwoma sposobami):**
 Bryła ma całkowitą szerokość $10\ \text{cm}$, głębokość $4\ \text{cm}$ i wysokość $6\ \text{cm}$, przy czym z jej prawej górnej części wycięto prostopadłościan o szerokości $6\ \text{cm}$, głębokości $4\ \text{cm}$ i wysokości $3\ \text{cm}$. Została więc dolna podstawa o wysokości $3\ \text{cm}$ oraz lewa górna „wieża” o szerokości $10 - 6 = 4\ \text{cm}$.
 
