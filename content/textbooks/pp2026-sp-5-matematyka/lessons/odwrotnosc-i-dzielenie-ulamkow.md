@@ -174,7 +174,9 @@ Kiedy w dzieleniu pojawiają się liczby naturalne lub liczby mieszane, postępu
 ```callout
 kind: uwaga
 title: Dwie pułapki, na które nie dasz się złapać!
-text: '1. Odwracamy ZAWSZE **drugą liczbę (dzielnik)**, nigdy pierwszej (dzielnej)! Dzielenie nie jest przemienne.  \n2. Skracamy dopiero **PO** zamianie dzielenia na mnożenie! W zapisie $\frac{3}{4} : \frac{2}{3}$ NIE wolno skracać trójek na krzyż – po zamianie na $\frac{3}{4} \cdot \frac{3}{2}$ obie trójki stoją w liczniku i mnożą się, dając $9$!'
+text: |-
+  1. Odwracamy ZAWSZE **drugą liczbę (dzielnik)**, nigdy pierwszej (dzielnej)! Dzielenie nie jest przemienne.  
+  2. Skracamy dopiero **PO** zamianie dzielenia na mnożenie! W zapisie $\frac{3}{4} : \frac{2}{3}$ NIE wolno skracać trójek na krzyż – po zamianie na $\frac{3}{4} \cdot \frac{3}{2}$ obie trójki stoją w liczniku i mnożą się, dając $9$!
 ```
 
 Ułóż etapy obliczania $2\frac{1}{4} : 1\frac{1}{2}$ w odpowiedniej kolejności!
@@ -248,9 +250,18 @@ questions:
 
 ```reveal
 title: Zadanie 1 – poćwicz cztery typy dzielenia
-prompt: 'Oblicz i zapisz wynik w najprostszej postaci:  \na) $\frac{4}{9} : \frac{2}{3}$  \nb) $\frac{8}{11} : 4$  \nc) $6 : \frac{3}{4}$  \nd) $2\frac{2}{3} : 1\frac{1}{9}$'
+prompt: |-
+  Oblicz i zapisz wynik w najprostszej postaci:  
+  a) $\frac{4}{9} : \frac{2}{3}$  
+  b) $\frac{8}{11} : 4$  
+  c) $6 : \frac{3}{4}$  
+  d) $2\frac{2}{3} : 1\frac{1}{9}$
 hint: 'Pamiętaj: najpierw zamień liczby mieszane na niewłaściwe, potem zamień dzielenie na mnożenie przez odwrotność dzielnika, a dopiero na końcu skracaj!'
-answer: 'a) $\frac{4}{9} \cdot \frac{3}{2} = \frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}$  \nb) $\frac{8}{11} \cdot \frac{1}{4} = \frac{2}{11}$  \nc) $6 \cdot \frac{4}{3} = 2 \cdot 4 = 8$  \nd) $\frac{8}{3} : \frac{10}{9} = \frac{8}{3} \cdot \frac{9}{10} = \frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5} = 2\frac{2}{5}$.'
+answer: |-
+  a) $\frac{4}{9} \cdot \frac{3}{2} = \frac{2 \cdot 1}{3 \cdot 1} = \frac{2}{3}$  
+  b) $\frac{8}{11} \cdot \frac{1}{4} = \frac{2}{11}$  
+  c) $6 \cdot \frac{4}{3} = 2 \cdot 4 = 8$  
+  d) $\frac{8}{3} : \frac{10}{9} = \frac{8}{3} \cdot \frac{9}{10} = \frac{4 \cdot 3}{1 \cdot 5} = \frac{12}{5} = 2\frac{2}{5}$.
 ```
 
 ```reveal

@@ -135,7 +135,11 @@ Zanim zaczniesz liczyć $\text{NWW}$ i rozszerzać duże liczby, zatrzymaj się 
 ```callout
 kind: zapamietaj
 title: Zestaw narzędzi do porównywania ułamków
-text: '1. Przy liczbach mieszanych zacznij od **całości**.  \n2. Sprawdź, czy ułamki mają równy mianownik albo równy licznik.  \n3. Zerknij, czy jeden leży poniżej, a drugi powyżej **$\frac{1}{2}$** (albo porównaj, ile brakuje im do **$1$**).  \n4. Gdy ułamki są blisko siebie, sprowadź je do **najmniejszego wspólnego mianownika** ($\text{NWW}$).'
+text: |-
+  1. Przy liczbach mieszanych zacznij od **całości**.  
+  2. Sprawdź, czy ułamki mają równy mianownik albo równy licznik.  
+  3. Zerknij, czy jeden leży poniżej, a drugi powyżej **$\frac{1}{2}$** (albo porównaj, ile brakuje im do **$1$**).  
+  4. Gdy ułamki są blisko siebie, sprowadź je do **najmniejszego wspólnego mianownika** ($\text{NWW}$).
 ```
 
 ## Uporządkuj ułamki
@@ -209,16 +213,30 @@ questions:
 
 ```reveal
 title: Zadanie 1 – sprowadź do wspólnego mianownika i porównaj
-prompt: 'Wstaw w miejsce kropki odpowiedni znak ($<$, $>$ lub $=$):  \na) $\frac{2}{3} \dots \frac{5}{8}$  \nb) $\frac{5}{6} \dots \frac{7}{8}$  \nc) $\frac{6}{9} \dots \frac{10}{15}$  \nd) $1\frac{4}{5} \dots 1\frac{7}{9}$'
+prompt: |-
+  Wstaw w miejsce kropki odpowiedni znak ($<$, $>$ lub $=$):  
+  a) $\frac{2}{3} \dots \frac{5}{8}$  
+  b) $\frac{5}{6} \dots \frac{7}{8}$  
+  c) $\frac{6}{9} \dots \frac{10}{15}$  
+  d) $1\frac{4}{5} \dots 1\frac{7}{9}$
 hint: 'W podpunkcie c) najpierw spróbuj skrócić oba ułamki! W podpunkcie d) całości są równe, więc porównaj tylko części ułamkowe.'
-answer: 'a) $\text{NWW}(3, 8) = 24$: $\frac{16}{24} > \frac{15}{24}$, więc $\frac{2}{3} > \frac{5}{8}$.  \nb) $\text{NWW}(6, 8) = 24$: $\frac{20}{24} < \frac{21}{24}$, więc $\frac{5}{6} < \frac{7}{8}$.  \nc) Po skróceniu: $\frac{6}{9} = \frac{2}{3}$ oraz $\frac{10}{15} = \frac{2}{3}$, więc $\frac{6}{9} = \frac{10}{15}$.  \nd) Całości równe ($1 = 1$), $\text{NWW}(5, 9) = 45$: $\frac{36}{45} > \frac{35}{45}$, więc $1\frac{4}{5} > 1\frac{7}{9}$.'
+answer: |-
+  a) $\text{NWW}(3, 8) = 24$: $\frac{16}{24} > \frac{15}{24}$, więc $\frac{2}{3} > \frac{5}{8}$.  
+  b) $\text{NWW}(6, 8) = 24$: $\frac{20}{24} < \frac{21}{24}$, więc $\frac{5}{6} < \frac{7}{8}$.  
+  c) Po skróceniu: $\frac{6}{9} = \frac{2}{3}$ oraz $\frac{10}{15} = \frac{2}{3}$, więc $\frac{6}{9} = \frac{10}{15}$.  
+  d) Całości równe ($1 = 1$), $\text{NWW}(5, 9) = 45$: $\frac{36}{45} > \frac{35}{45}$, więc $1\frac{4}{5} > 1\frac{7}{9}$.
 ```
 
 ```reveal
 title: Zadanie 2 – porównaj sprytnie, bez wspólnego mianownika!
-prompt: 'Wyjaśnij w jednym zdaniu, który ułamek jest większy – bez sprowadzania do wspólnego mianownika:  \na) $\frac{5}{11}$ i $\frac{7}{12}$  \nb) $\frac{14}{15}$ i $\frac{19}{20}$'
+prompt: |-
+  Wyjaśnij w jednym zdaniu, który ułamek jest większy – bez sprowadzania do wspólnego mianownika:  
+  a) $\frac{5}{11}$ i $\frac{7}{12}$  
+  b) $\frac{14}{15}$ i $\frac{19}{20}$
 hint: 'W podpunkcie a) porównaj oba ułamki z $\frac{1}{2}$. W podpunkcie b) sprawdź, ile każdemu brakuje do $1$.'
-answer: 'a) $\frac{5}{11} < \frac{1}{2}$ (bo połowa z $11$ to $5{,}5$), a $\frac{7}{12} > \frac{1}{2}$ (bo połowa z $12$ to $6$). Zatem $\frac{5}{11} < \frac{7}{12}$.  \nb) Ułamkowi $\frac{14}{15}$ brakuje do jedności $\frac{1}{15}$, a ułamkowi $\frac{19}{20}$ brakuje $\frac{1}{20}$. Ponieważ $\frac{1}{20} < \frac{1}{15}$, bliżej jedności jest $\frac{19}{20}$, więc $\frac{14}{15} < \frac{19}{20}$.'
+answer: |-
+  a) $\frac{5}{11} < \frac{1}{2}$ (bo połowa z $11$ to $5{,}5$), a $\frac{7}{12} > \frac{1}{2}$ (bo połowa z $12$ to $6$). Zatem $\frac{5}{11} < \frac{7}{12}$.  
+  b) Ułamkowi $\frac{14}{15}$ brakuje do jedności $\frac{1}{15}$, a ułamkowi $\frac{19}{20}$ brakuje $\frac{1}{20}$. Ponieważ $\frac{1}{20} < \frac{1}{15}$, bliżej jedności jest $\frac{19}{20}$, więc $\frac{14}{15} < \frac{19}{20}$.
 ```
 
 ```reveal

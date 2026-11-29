@@ -157,7 +157,9 @@ Ten prosty schemat działa bezbłędnie za każdym razem – nawet dla długich 
 ```callout
 kind: zapamietaj
 title: Dwa niezawodne sposoby porównywania
-text: '**Sposób 1 (wyrównanie zerami):** Dopisz zera na końcu po przecinku, żeby obie liczby miały tyle samo cyfr po przecinku, np. $1,7$ i $1,68$ zamień na $1,70$ i $1,68$. Wtedy od razu widać: $1,70 > 1,68$.  \n**Sposób 2 (rząd po rzędzie od lewej):** Porównuj kolejno: całości → części dziesiąte → części setne. Pierwszy rząd, w którym cyfry się różnią, rozstrzyga wynik!'
+text: |-
+  **Sposób 1 (wyrównanie zerami):** Dopisz zera na końcu po przecinku, żeby obie liczby miały tyle samo cyfr po przecinku, np. $1,7$ i $1,68$ zamień na $1,70$ i $1,68$. Wtedy od razu widać: $1,70 > 1,68$.  
+  **Sposób 2 (rząd po rzędzie od lewej):** Porównuj kolejno: całości → części dziesiąte → części setne. Pierwszy rząd, w którym cyfry się różnią, rozstrzyga wynik!
 ```
 
 ## Sprawdź jeszcze jeden trening na osi

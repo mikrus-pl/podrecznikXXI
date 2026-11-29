@@ -19,7 +19,10 @@ Przygotuj kartkę w kratkę i długopis. Rozwiąż najpierw wszystkie **8 pytań
 ```callout
 kind: wskazowka
 title: Zasady pracy ze sprawdzianem
-text: '1. Czytaj uważnie polecenia – zwróć uwagę na jednostki i słowa „największa” lub „najmniejsza”.  \n2. W zadaniach rachunkowych sprawdzaj odejmowanie dodawaniem.  \n3. Jeśli któreś zadanie sprawi trudność, na samym dole strony znajdziesz tabelę, która podpowie, do której lekcji warto wrócić.'
+text: |-
+  1. Czytaj uważnie polecenia – zwróć uwagę na jednostki i słowa „największa” lub „najmniejsza”.  
+  2. W zadaniach rachunkowych sprawdzaj odejmowanie dodawaniem.  
+  3. Jeśli któreś zadanie sprawi trudność, na samym dole strony znajdziesz tabelę, która podpowie, do której lekcji warto wrócić.
 ```
 
 ## Część 1: zadania zamknięte
@@ -118,23 +121,74 @@ Zapisz na kartce pełne obliczenia oraz odpowiedź słowną do każdego z trzech
 
 ```reveal
 title: 'Zadanie otwarte 1 (3 pkt) – zamiana i porządkowanie'
-prompt: 'Dane są cztery liczby: $1\frac{1}{4}$, $1,3$, $1\frac{9}{100}$, $1,28$.  \na) Zapisz wszystkie cztery liczby w postaci ułamków dziesiętnych.  \nb) Uporządkuj je od najmniejszej do największej.'
+prompt: |-
+  Dane są cztery liczby: $1\frac{1}{4}$, $1,3$, $1\frac{9}{100}$, $1,28$.  
+  a) Zapisz wszystkie cztery liczby w postaci ułamków dziesiętnych.  
+  b) Uporządkuj je od najmniejszej do największej.
 hint: 'Zamień najpierw ułamki zwykłe na dziesiętne (pamiętaj: $\frac{1}{4} = \frac{25}{100}$), a potem wyrównaj wszystkie liczby do dwóch cyfr po przecinku.'
-answer: '**Wzorowe rozwiązanie:**  \na) Zamiana na zapis dziesiętny:  \n- $1\frac{1}{4} = 1\frac{25}{100} = \mathbf{1,25}$  \n- $1,3$ (czyli $1,30$)  \n- $1\frac{9}{100} = \mathbf{1,09}$  \n- $1,28$  \n  \nb) Porównujemy po wyrównaniu do dwóch cyfr po przecinku ($1,09$, $1,25$, $1,28$, $1,30$):  \n$$1\frac{9}{100} < 1\frac{1}{4} < 1,28 < 1,3$$  \n  \n**Samoocena:** 1 pkt za zamianę $1\frac{1}{4} = 1,25$, 1 pkt za zamianę $1\frac{9}{100} = 1,09$, 1 pkt za poprawną kolejność rosnącą (szczególnie $1,28 < 1,3$).'
+answer: |-
+  **Wzorowe rozwiązanie:**  
+  a) Zamiana na zapis dziesiętny:  
+  - $1\frac{1}{4} = 1\frac{25}{100} = \mathbf{1,25}$  
+  - $1,3$ (czyli $1,30$)  
+  - $1\frac{9}{100} = \mathbf{1,09}$  
+  - $1,28$  
+
+  b) Porównujemy po wyrównaniu do dwóch cyfr po przecinku ($1,09$, $1,25$, $1,28$, $1,30$):  
+  $$1\frac{9}{100} < 1\frac{1}{4} < 1,28 < 1,3$$  
+
+  **Samoocena:** 1 pkt za zamianę $1\frac{1}{4} = 1,25$, 1 pkt za zamianę $1\frac{9}{100} = 1,09$, 1 pkt za poprawną kolejność rosnącą (szczególnie $1,28 < 1,3$).
 ```
 
 ```reveal
 title: 'Zadanie otwarte 2 (3 pkt) – skok w dal i zamiana jednostek'
-prompt: 'Na szkolnych zawodach w skoku w dal wyniki trojga uczniów zapisano tak:  \n- Maja: $2\text{ m }8\text{ cm}$,  \n- Antek: $2,35\text{ m}$,  \n- Lena: $2\text{ m }40\text{ cm}$.  \n  \na) Zapisz wszystkie trzy wyniki w metrach za pomocą ułamków dziesiętnych.  \nb) O ile metrów dalej skoczyła Lena niż Maja?'
+prompt: |-
+  Na szkolnych zawodach w skoku w dal wyniki trojga uczniów zapisano tak:  
+  - Maja: $2\text{ m }8\text{ cm}$,  
+  - Antek: $2,35\text{ m}$,  
+  - Lena: $2\text{ m }40\text{ cm}$.  
+
+  a) Zapisz wszystkie trzy wyniki w metrach za pomocą ułamków dziesiętnych.  
+  b) O ile metrów dalej skoczyła Lena niż Maja?
 hint: 'Uważaj przy wyniku Mai – centymetry zajmują dwa miejsca po przecinku! W podpunkcie b) odejmij mniejszy wynik od większego sposobem pisemnym.'
-answer: '**Wzorowe rozwiązanie:**  \na) Wyniki w metrach:  \n- Maja: $2\text{ m }8\text{ cm} = \mathbf{2,08\text{ m}}$  \n- Antek: $\mathbf{2,35\text{ m}}$  \n- Lena: $2\text{ m }40\text{ cm} = \mathbf{2,40\text{ m}}$ (czyli $2,4\text{ m}$)  \n  \nb) Różnica wyników Leny i Mai:  \n$$2,40 - 2,08 = 0,32\text{ m}$$  \nSprawdzenie: $2,08 + 0,32 = 2,40$.  \n**Odpowiedź:** Lena skoczyła o **$0,32\text{ m}$** (czyli o $32\text{ cm}$) dalej niż Maja.  \n  \n**Samoocena:** 1 pkt za poprawny zapis $2,08\text{ m}$ (bez pułapki $2,8\text{ m}$!), 1 pkt za zapis $2,40\text{ m}$, 1 pkt za bezbłędne odejmowanie i odpowiedź.'
+answer: |-
+  **Wzorowe rozwiązanie:**  
+  a) Wyniki w metrach:  
+  - Maja: $2\text{ m }8\text{ cm} = \mathbf{2,08\text{ m}}$  
+  - Antek: $\mathbf{2,35\text{ m}}$  
+  - Lena: $2\text{ m }40\text{ cm} = \mathbf{2,40\text{ m}}$ (czyli $2,4\text{ m}$)  
+
+  b) Różnica wyników Leny i Mai:  
+  $$2,40 - 2,08 = 0,32\text{ m}$$  
+  Sprawdzenie: $2,08 + 0,32 = 2,40$.  
+  **Odpowiedź:** Lena skoczyła o **$0,32\text{ m}$** (czyli o $32\text{ cm}$) dalej niż Maja.  
+
+  **Samoocena:** 1 pkt za poprawny zapis $2,08\text{ m}$ (bez pułapki $2,8\text{ m}$!), 1 pkt za zapis $2,40\text{ m}$, 1 pkt za bezbłędne odejmowanie i odpowiedź.
 ```
 
 ```reveal
 title: 'Zadanie otwarte 3 (4 pkt) – zakupy w sklepie papierniczym'
-prompt: 'Bartek kupił zeszyt w kratkę za $5,60\text{ zł}$, dwa kolorowe zakreślacze po $3,45\text{ zł}$ każdy oraz teczkę z gumką za $6,80\text{ zł}$. Przy kasie zapłacił banknotem $20\text{ zł}$.  \na) Ile łącznie kosztowały wszystkie zakupy Bartka?  \nb) Ile reszty otrzymał Bartek?  \nc) Czy za otrzymaną resztę mógłby jeszcze dokupić naklejkę za $0,75\text{ zł}$? Uzasadnij.'
+prompt: |-
+  Bartek kupił zeszyt w kratkę za $5,60\text{ zł}$, dwa kolorowe zakreślacze po $3,45\text{ zł}$ każdy oraz teczkę z gumką za $6,80\text{ zł}$. Przy kasie zapłacił banknotem $20\text{ zł}$.  
+  a) Ile łącznie kosztowały wszystkie zakupy Bartka?  
+  b) Ile reszty otrzymał Bartek?  
+  c) Czy za otrzymaną resztę mógłby jeszcze dokupić naklejkę za $0,75\text{ zł}$? Uzasadnij.
 hint: 'Pamiętaj, że Bartek kupił **dwa** zakreślacze! Na końcu policz resztę od $20,00\text{ zł}$ i porównaj ją z $0,75\text{ zł}$.'
-answer: '**Wzorowe rozwiązanie:**  \na) Koszt dwóch zakreślaczy:  \n$$3,45 + 3,45 = 6,90\text{ zł}$$  \nŁączny koszt zakupów:  \n$$5,60 + 6,90 = 12,50\text{ zł}$$  \n$$12,50 + 6,80 = \mathbf{19,30\text{ zł}}$$  \n  \nb) Reszta z $20\text{ zł}$:  \n$$20,00 - 19,30 = \mathbf{0,70\text{ zł}}$$  \n  \nc) Porównujemy resztę z ceną naklejki: $0,70\text{ zł} < 0,75\text{ zł}$.  \n**Odpowiedź:** Zakupy kosztowały **$19,30\text{ zł}$**, Bartek otrzymał **$0,70\text{ zł}$** reszty i **nie wystarczy** mu na naklejkę – zabraknie **$0,05\text{ zł}$** (5 groszy).  \n  \n**Samoocena:** 1 pkt za policzenie obu zakreślaczy, 1 pkt za poprawną sumę $19,30\text{ zł}$, 1 pkt za resztę $0,70\text{ zł}$, 1 pkt za poprawne uzasadnienie w podpunkcie c).'
+answer: |-
+  **Wzorowe rozwiązanie:**  
+  a) Koszt dwóch zakreślaczy:  
+  $$3,45 + 3,45 = 6,90\text{ zł}$$  
+  Łączny koszt zakupów:  
+  $$5,60 + 6,90 = 12,50\text{ zł}$$  
+  $$12,50 + 6,80 = \mathbf{19,30\text{ zł}}$$  
+
+  b) Reszta z $20\text{ zł}$:  
+  $$20,00 - 19,30 = \mathbf{0,70\text{ zł}}$$  
+
+  c) Porównujemy resztę z ceną naklejki: $0,70\text{ zł} < 0,75\text{ zł}$.  
+  **Odpowiedź:** Zakupy kosztowały **$19,30\text{ zł}$**, Bartek otrzymał **$0,70\text{ zł}$** reszty i **nie wystarczy** mu na naklejkę – zabraknie **$0,05\text{ zł}$** (5 groszy).  
+
+  **Samoocena:** 1 pkt za policzenie obu zakreślaczy, 1 pkt za poprawną sumę $19,30\text{ zł}$, 1 pkt za resztę $0,70\text{ zł}$, 1 pkt za poprawne uzasadnienie w podpunkcie c).
 ```
 
 ## Co warto powtórzyć?

@@ -134,16 +134,25 @@ Zestaw kosztuje $9,50\text{ zł}$, czyli jest aż o **$0,30\text{ zł}$ DROŻSZY
 
 ```callout
 kind: zapamietaj
-text: 'Kiedy widzisz promocję:  \n- przy obniżce **odejmij** kwotę rabatu od starej ceny,  \n- przy dwupaku lub zestawie **dodaj ceny pojedynczych sztuk** i porównaj z ceną zestawu,  \n- pamiętaj, że kupowanie dwóch rzeczy, gdy potrzebujesz tylko jednej, nie oszczędza pieniędzy, tylko zwiększa wydatek!'
+text: |-
+  Kiedy widzisz promocję:  
+  - przy obniżce **odejmij** kwotę rabatu od starej ceny,  
+  - przy dwupaku lub zestawie **dodaj ceny pojedynczych sztuk** i porównaj z ceną zestawu,  
+  - pamiętaj, że kupowanie dwóch rzeczy, gdy potrzebujesz tylko jednej, nie oszczędza pieniędzy, tylko zwiększa wydatek!
 ```
 
 ## Twoja kolej
 
 ```reveal
 title: Zadanie 1 – czy wystarczy 15 zł?
-prompt: 'Franek chce kupić w księgarni blok rysunkowy za $4,80\text{ zł}$, klej za $3,95\text{ zł}$ oraz dwa ołówki po $1,90\text{ zł}$ każdy. Ma przy sobie $15\text{ zł}$.  \na) Oszacuj w pamięci, czy $15\text{ zł}$ wystarczy.  \nb) Oblicz dokładną cenę zakupów i resztę z $15\text{ zł}$.'
+prompt: |-
+  Franek chce kupić w księgarni blok rysunkowy za $4,80\text{ zł}$, klej za $3,95\text{ zł}$ oraz dwa ołówki po $1,90\text{ zł}$ każdy. Ma przy sobie $15\text{ zł}$.  
+  a) Oszacuj w pamięci, czy $15\text{ zł}$ wystarczy.  
+  b) Oblicz dokładną cenę zakupów i resztę z $15\text{ zł}$.
 hint: 'W podpunkcie a) zaokrąglij każdą cenę w górę do pełnych złotówek. W b) pamiętaj o dwóch ołówkach!'
-answer: 'a) Szacujemy w górę: blok $\approx 5\text{ zł}$, klej $\approx 4\text{ zł}$, dwa ołówki $\approx 2 + 2 = 4\text{ zł}$. Razem najwyżej $5 + 4 + 4 = 13\text{ zł}$. Pieniędzy **$15\text{ zł}$ na pewno wystarczy**!  \nb) Dokładnie: dwa ołówki to $1,90 + 1,90 = 3,80\text{ zł}$. Wszystkie zakupy: $4,80 + 3,95 + 3,80 = 8,75 + 3,80 = \mathbf{12,55\text{ zł}}$. Reszta (doliczaniem): od $12,55$ do $13,00$ brakuje $0,45\text{ zł}$, od $13$ do $15$ brakuje $2\text{ zł}$, razem **$2,45\text{ zł}$**.'
+answer: |-
+  a) Szacujemy w górę: blok $\approx 5\text{ zł}$, klej $\approx 4\text{ zł}$, dwa ołówki $\approx 2 + 2 = 4\text{ zł}$. Razem najwyżej $5 + 4 + 4 = 13\text{ zł}$. Pieniędzy **$15\text{ zł}$ na pewno wystarczy**!  
+  b) Dokładnie: dwa ołówki to $1,90 + 1,90 = 3,80\text{ zł}$. Wszystkie zakupy: $4,80 + 3,95 + 3,80 = 8,75 + 3,80 = \mathbf{12,55\text{ zł}}$. Reszta (doliczaniem): od $12,55$ do $13,00$ brakuje $0,45\text{ zł}$, od $13$ do $15$ brakuje $2\text{ zł}$, razem **$2,45\text{ zł}$**.
 ```
 
 ```reveal

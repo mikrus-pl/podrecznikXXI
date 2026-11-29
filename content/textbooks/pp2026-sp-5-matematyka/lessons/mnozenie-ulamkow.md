@@ -246,9 +246,18 @@ questions:
 
 ```reveal
 title: Zadanie 1 – skracaj przed mnożeniem!
-prompt: 'Oblicz, pamiętając o skracaniu przed mnożeniem:  \na) $\frac{9}{14} \cdot \frac{7}{12}$  \nb) $15 \cdot \frac{4}{25}$  \nc) $2\frac{2}{5} \cdot 1\frac{7}{8}$  \nd) $\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2}$'
+prompt: |-
+  Oblicz, pamiętając o skracaniu przed mnożeniem:  
+  a) $\frac{9}{14} \cdot \frac{7}{12}$  
+  b) $15 \cdot \frac{4}{25}$  
+  c) $2\frac{2}{5} \cdot 1\frac{7}{8}$  
+  d) $\frac{3}{4} \cdot \frac{8}{9} \cdot \frac{3}{2}$
 hint: 'W podpunkcie d) możesz skracać dowolny z trzech liczników z dowolnym z trzech mianowników!'
-answer: 'a) Skracamy $9$ i $12$ przez $3$ ($3$ i $4$) oraz $7$ i $14$ przez $7$ ($1$ i $2$): $\frac{3 \cdot 1}{2 \cdot 4} = \frac{3}{8}$.  \nb) Skracamy $15$ i $25$ przez $5$ ($3$ i $5$): $\frac{3 \cdot 4}{5} = \frac{12}{5} = 2\frac{2}{5}$.  \nc) $\frac{12}{5} \cdot \frac{15}{8}$ – skracamy $12$ i $8$ przez $4$ ($3$ i $2$) oraz $15$ i $5$ przez $5$ ($3$ i $1$): $\frac{3 \cdot 3}{1 \cdot 2} = \frac{9}{2} = 4\frac{1}{2}$.  \nd) W liczniku mamy $3 \cdot 8 \cdot 3 = 72$, a w mianowniku $4 \cdot 9 \cdot 2 = 72$. Po skróceniu zostaje dokładnie $1$!'
+answer: |-
+  a) Skracamy $9$ i $12$ przez $3$ ($3$ i $4$) oraz $7$ i $14$ przez $7$ ($1$ i $2$): $\frac{3 \cdot 1}{2 \cdot 4} = \frac{3}{8}$.  
+  b) Skracamy $15$ i $25$ przez $5$ ($3$ i $5$): $\frac{3 \cdot 4}{5} = \frac{12}{5} = 2\frac{2}{5}$.  
+  c) $\frac{12}{5} \cdot \frac{15}{8}$ – skracamy $12$ i $8$ przez $4$ ($3$ i $2$) oraz $15$ i $5$ przez $5$ ($3$ i $1$): $\frac{3 \cdot 3}{1 \cdot 2} = \frac{9}{2} = 4\frac{1}{2}$.  
+  d) W liczniku mamy $3 \cdot 8 \cdot 3 = 72$, a w mianowniku $4 \cdot 9 \cdot 2 = 72$. Po skróceniu zostaje dokładnie $1$!
 ```
 
 ```reveal

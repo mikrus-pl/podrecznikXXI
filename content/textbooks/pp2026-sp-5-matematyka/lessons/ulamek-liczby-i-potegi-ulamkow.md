@@ -251,23 +251,44 @@ questions:
 
 ```reveal
 title: Zadanie 1 – ułamki wielkości z codziennego życia
-prompt: 'Oblicz:  \na) $\frac{3}{8}$ z $64\text{ zł}$  \nb) $\frac{5}{12}$ godziny (podaj wynik w minutach)  \nc) $\frac{2}{5}$ kilograma (podaj wynik w gramach)  \nd) $\frac{3}{4}$ z $1\frac{1}{3}\text{ m}$'
+prompt: |-
+  Oblicz:  
+  a) $\frac{3}{8}$ z $64\text{ zł}$  
+  b) $\frac{5}{12}$ godziny (podaj wynik w minutach)  
+  c) $\frac{2}{5}$ kilograma (podaj wynik w gramach)  
+  d) $\frac{3}{4}$ z $1\frac{1}{3}\text{ m}$
 hint: 'Pamiętaj o zamianie jednostek: $1\text{ godz.} = 60\text{ min}$, $1\text{ kg} = 1000\text{ g}$.'
-answer: 'a) $\frac{3}{8} \cdot 64 = 3 \cdot 8 = 24\text{ zł}$.  \nb) $\frac{5}{12} \cdot 60\text{ min} = 5 \cdot 5 = 25\text{ min}$.  \nc) $\frac{2}{5} \cdot 1000\text{ g} = 2 \cdot 200 = 400\text{ g}$.  \nd) $\frac{3}{4} \cdot 1\frac{1}{3} = \frac{3}{4} \cdot \frac{4}{3} = 1\text{ m}$.'
+answer: |-
+  a) $\frac{3}{8} \cdot 64 = 3 \cdot 8 = 24\text{ zł}$.  
+  b) $\frac{5}{12} \cdot 60\text{ min} = 5 \cdot 5 = 25\text{ min}$.  
+  c) $\frac{2}{5} \cdot 1000\text{ g} = 2 \cdot 200 = 400\text{ g}$.  
+  d) $\frac{3}{4} \cdot 1\frac{1}{3} = \frac{3}{4} \cdot \frac{4}{3} = 1\text{ m}$.
 ```
 
 ```reveal
 title: Zadanie 2 – potęgi z nawiasem i bez nawiasu
-prompt: 'Oblicz i zapisz w najprostszej postaci:  \na) $\left(\frac{5}{6}\right)^2$  \nb) $\left(\frac{1}{3}\right)^3$  \nc) $\left(2\frac{1}{2}\right)^2$  \nd) $\frac{4^2}{5} - \left(\frac{2}{5}\right)^2$'
+prompt: |-
+  Oblicz i zapisz w najprostszej postaci:  
+  a) $\left(\frac{5}{6}\right)^2$  
+  b) $\left(\frac{1}{3}\right)^3$  
+  c) $\left(2\frac{1}{2}\right)^2$  
+  d) $\frac{4^2}{5} - \left(\frac{2}{5}\right)^2$
 hint: 'W podpunkcie c) zamień liczbę mieszaną na ułamek niewłaściwy. W podpunkcie d) zwróć uwagę, gdzie stoi nawias!'
-answer: 'a) $\frac{5^2}{6^2} = \frac{25}{36}$.  \nb) $\frac{1^3}{3^3} = \frac{1}{27}$.  \nc) $\left(\frac{5}{2}\right)^2 = \frac{25}{4} = 6\frac{1}{4}$.  \nd) $\frac{16}{5} - \frac{4}{25} = \frac{80}{25} - \frac{4}{25} = \frac{76}{25} = 3\frac{1}{25}$.'
+answer: |-
+  a) $\frac{5^2}{6^2} = \frac{25}{36}$.  
+  b) $\frac{1^3}{3^3} = \frac{1}{27}$.  
+  c) $\left(\frac{5}{2}\right)^2 = \frac{25}{4} = 6\frac{1}{4}$.  
+  d) $\frac{16}{5} - \frac{4}{25} = \frac{80}{25} - \frac{4}{25} = \frac{76}{25} = 3\frac{1}{25}$.
 ```
 
 ```reveal
 title: Zadanie 3 – zakupy Stasia
 prompt: 'Staś miał $180\text{ zł}$ oszczędności. Wydał $\frac{2}{9}$ tej kwoty na książkę i $\frac{1}{4}$ pierwotnej kwoty na grę planszową. Ile złotych mu zostało?'
 hint: 'Oblicz osobno cenę książki i cenę gry, a potem odejmij ich sumę od $180\text{ zł}$ (albo policz, jaka część oszczędności mu została!).'
-answer: 'Książka kosztowała $\frac{2}{9} \cdot 180 = 2 \cdot 20 = 40\text{ zł}$.  \nGra kosztowała $\frac{1}{4} \cdot 180 = 45\text{ zł}$.  \nŁącznie Staś wydał $40 + 45 = 85\text{ zł}$, więc zostało mu $180 - 85 = 95\text{ zł}$.'
+answer: |-
+  Książka kosztowała $\frac{2}{9} \cdot 180 = 2 \cdot 20 = 40\text{ zł}$.  
+  Gra kosztowała $\frac{1}{4} \cdot 180 = 45\text{ zł}$.  
+  Łącznie Staś wydał $40 + 45 = 85\text{ zł}$, więc zostało mu $180 - 85 = 95\text{ zł}$.
 ```
 
 ## Podsumowanie

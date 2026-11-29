@@ -30,7 +30,9 @@ Zanim sięgniemy po słupek, poćwiczmy rachunki w pamięci. Najprostszy sposób
 ```callout
 kind: uwaga
 title: Dwie klasyczne pułapki przy liczeniu w pamięci!
-text: '1. **$0,7 + 0,5 = 1,2$**, a NIE $0,12$! Siedemdziesiąt groszy i pięćdziesiąt groszy to złotówka i dwadzieścia groszy, a nie dwanaście groszy!  \n2. **$0,6 + 0,04 = 0,64$**, a NIE $0,10$! Bo $0,6$ to sześćdziesiąt setnych ($0,60$), a $0,04$ to cztery setne.'
+text: |-
+  1. **$0,7 + 0,5 = 1,2$**, a NIE $0,12$! Siedemdziesiąt groszy i pięćdziesiąt groszy to złotówka i dwadzieścia groszy, a nie dwanaście groszy!  
+  2. **$0,6 + 0,04 = 0,64$**, a NIE $0,10$! Bo $0,6$ to sześćdziesiąt setnych ($0,60$), a $0,04$ to cztery setne.
 ```
 
 ## Dlaczego w słupku piszemy przecinek pod przecinkiem?
@@ -215,7 +217,11 @@ Sprawdzenie dodawaniem: $2,52 + 1,68$: setne $2 + 8 = 10$ (0 i 1 dalej), dziesi�
 ```callout
 kind: zapamietaj
 title: Cztery kroki bezbłędnego słupka z przecinkiem
-text: '1. Zapisz liczby tak, aby **przecinek był pod przecinkiem** (w liczbie naturalnej postaw przecinek za cyfrą jedności, np. $7 = 7,00$).  \n2. **Dopisz zera na końcu**, żeby obie liczby miały tyle samo cyfr po przecinku.  \n3. Dodaj albo odejmij dokładnie tak jak liczby naturalne – od prawej do lewej.  \n4. W wyniku postaw przecinek **dokładnie pod przecinkami** i sprawdź wynik działaniem odwrotnym albo szacowaniem!'
+text: |-
+  1. Zapisz liczby tak, aby **przecinek był pod przecinkiem** (w liczbie naturalnej postaw przecinek za cyfrą jedności, np. $7 = 7,00$).  
+  2. **Dopisz zera na końcu**, żeby obie liczby miały tyle samo cyfr po przecinku.  
+  3. Dodaj albo odejmij dokładnie tak jak liczby naturalne – od prawej do lewej.  
+  4. W wyniku postaw przecinek **dokładnie pod przecinkami** i sprawdź wynik działaniem odwrotnym albo szacowaniem!
 ```
 
 ```callout
@@ -238,16 +244,28 @@ pairs:
 
 ```reveal
 title: Zadanie 1 – dodawanie pisemne
-prompt: 'Oblicz sposobem pisemnym:  \na) $12,7 + 4,85$  \nb) $6 + 3,48$  \nc) $0,95 + 1,05$'
+prompt: |-
+  Oblicz sposobem pisemnym:  
+  a) $12,7 + 4,85$  
+  b) $6 + 3,48$  
+  c) $0,95 + 1,05$
 hint: 'Pamiętaj o ustawieniu przecinka pod przecinkiem i dopisaniu brakujących zer ($12,70$ oraz $6,00$).'
-answer: 'a) $12,70 + 4,85$: setne $0+5=5$, dziesiąte $7+8=15$ (5 i 1 dalej), jedności $1+2+4=7$, dziesiątki $1$. Wynik: **$17,55$**.  \nb) $6,00 + 3,48 = \mathbf{9,48}$ (tu można nawet w pamięci: dodajemy tylko całości!).  \nc) $0,95 + 1,05$: setne $5+5=10$ (0 i 1 dalej), dziesiąte $1+9+0=10$ (0 i 1 dalej), jedności $1+0+1=2$. Wynik: $2,00 = \mathbf{2}$.'
+answer: |-
+  a) $12,70 + 4,85$: setne $0+5=5$, dziesiąte $7+8=15$ (5 i 1 dalej), jedności $1+2+4=7$, dziesiątki $1$. Wynik: **$17,55$**.  
+  b) $6,00 + 3,48 = \mathbf{9,48}$ (tu można nawet w pamięci: dodajemy tylko całości!).  
+  c) $0,95 + 1,05$: setne $5+5=10$ (0 i 1 dalej), dziesiąte $1+9+0=10$ (0 i 1 dalej), jedności $1+0+1=2$. Wynik: $2,00 = \mathbf{2}$.
 ```
 
 ```reveal
 title: Zadanie 2 – odejmowanie pisemne z pożyczaniem
-prompt: 'Oblicz sposobem pisemnym i sprawdź każdy wynik dodawaniem:  \na) $8,3 - 2,74$  \nb) $10 - 3,65$'
+prompt: |-
+  Oblicz sposobem pisemnym i sprawdź każdy wynik dodawaniem:  
+  a) $8,3 - 2,74$  
+  b) $10 - 3,65$
 hint: 'W przykładzie a) zapisz $8,3$ jako $8,30$. W przykładzie b) zapisz $10$ jako $10,00$.'
-answer: 'a) $8,30 - 2,74$: pożyczamy z dziesiątych ($10 - 4 = 6$), potem z jedności ($12 - 7 = 5$), jedności $7 - 2 = 5$. Wynik: **$5,56$**. Sprawdzenie: $5,56 + 2,74 = 8,30$.  \nb) $10,00 - 3,65$: rozmieniamy dziesiątkę kolejno aż do setnych ($9$ jedności, $9$ dziesiątych, $10$ setnych): $10 - 5 = 5$, $9 - 6 = 3$, $9 - 3 = 6$. Wynik: **$6,35$**. Sprawdzenie: $6,35 + 3,65 = 10,00$.'
+answer: |-
+  a) $8,30 - 2,74$: pożyczamy z dziesiątych ($10 - 4 = 6$), potem z jedności ($12 - 7 = 5$), jedności $7 - 2 = 5$. Wynik: **$5,56$**. Sprawdzenie: $5,56 + 2,74 = 8,30$.  
+  b) $10,00 - 3,65$: rozmieniamy dziesiątkę kolejno aż do setnych ($9$ jedności, $9$ dziesiątych, $10$ setnych): $10 - 5 = 5$, $9 - 6 = 3$, $9 - 3 = 6$. Wynik: **$6,35$**. Sprawdzenie: $6,35 + 3,65 = 10,00$.
 ```
 
 ```reveal

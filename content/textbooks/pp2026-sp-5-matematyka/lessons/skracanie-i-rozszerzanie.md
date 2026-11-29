@@ -218,23 +218,43 @@ questions:
 
 ```reveal
 title: Zadanie 1 – skróć do postaci nieskracalnej
-prompt: 'Doprowadź każdy ułamek do postaci nieskracalnej:  \na) $\frac{16}{24}$  \nb) $\frac{30}{45}$  \nc) $\frac{42}{56}$  \nd) $\frac{45}{75}$'
+prompt: |-
+  Doprowadź każdy ułamek do postaci nieskracalnej:  
+  a) $\frac{16}{24}$  
+  b) $\frac{30}{45}$  
+  c) $\frac{42}{56}$  
+  d) $\frac{45}{75}$
 hint: 'Wykorzystaj cechy podzielności przez $2, 3, 5$ albo poszukaj $\text{NWD}$ licznika i mianownika.'
-answer: 'a) $\frac{16 : 8}{24 : 8} = \frac{2}{3}$  \nb) $\frac{30 : 15}{45 : 15} = \frac{2}{3}$  \nc) $\frac{42 : 14}{56 : 14} = \frac{3}{4}$ (można najpierw przez $7$: $\frac{6}{8}$, a potem przez $2$: $\frac{3}{4}$)  \nd) $\frac{45 : 15}{75 : 15} = \frac{3}{5}$ (najpierw przez $5$: $\frac{9}{15}$, potem przez $3$: $\frac{3}{5}$).'
+answer: |-
+  a) $\frac{16 : 8}{24 : 8} = \frac{2}{3}$  
+  b) $\frac{30 : 15}{45 : 15} = \frac{2}{3}$  
+  c) $\frac{42 : 14}{56 : 14} = \frac{3}{4}$ (można najpierw przez $7$: $\frac{6}{8}$, a potem przez $2$: $\frac{3}{4}$)  
+  d) $\frac{45 : 15}{75 : 15} = \frac{3}{5}$ (najpierw przez $5$: $\frac{9}{15}$, potem przez $3$: $\frac{3}{5}$).
 ```
 
 ```reveal
 title: Zadanie 2 – znajdź brakującą liczbę
-prompt: 'Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość była prawdziwa?  \na) $\frac{3}{7} = \frac{?}{28}$  \nb) $\frac{24}{30} = \frac{4}{?}$  \nc) $\frac{?}{9} = \frac{25}{45}$  \nd) $\frac{18}{?} = \frac{3}{7}$'
+prompt: |-
+  Jaką liczbę trzeba wpisać zamiast znaku zapytania, aby równość była prawdziwa?  
+  a) $\frac{3}{7} = \frac{?}{28}$  
+  b) $\frac{24}{30} = \frac{4}{?}$  
+  c) $\frac{?}{9} = \frac{25}{45}$  
+  d) $\frac{18}{?} = \frac{3}{7}$
 hint: 'Sprawdź, przez ile pomnożono lub podzielono tę część ułamka (licznik albo mianownik), którą znasz po obu stronach znaku równości.'
-answer: 'a) Mianownik pomnożono przez $4$ ($7 \cdot 4 = 28$), więc $3 \cdot 4 = 12$.  \nb) Licznik podzielono przez $6$ ($24 : 6 = 4$), więc $30 : 6 = 5$.  \nc) Mianownik $45$ podzielono przez $5$ ($45 : 5 = 9$), więc $25 : 5 = 5$.  \nd) Licznik $3$ pomnożono przez $6$ ($3 \cdot 6 = 18$), więc $7 \cdot 6 = 42$.'
+answer: |-
+  a) Mianownik pomnożono przez $4$ ($7 \cdot 4 = 28$), więc $3 \cdot 4 = 12$.  
+  b) Licznik podzielono przez $6$ ($24 : 6 = 4$), więc $30 : 6 = 5$.  
+  c) Mianownik $45$ podzielono przez $5$ ($45 : 5 = 9$), więc $25 : 5 = 5$.  
+  d) Licznik $3$ pomnożono przez $6$ ($3 \cdot 6 = 18$), więc $7 \cdot 6 = 42$.
 ```
 
 ```reveal
 title: Zadanie 3 – tarta owocowa Niny
 prompt: 'Nina upiekła tartę owocową i pokroiła ją na $24$ równe kawałki. Na spotkaniu z przyjaciółmi zjedzono $18$ kawałków. Jaką część tarty zjedzono, a jaka część została? Zapisz oba ułamki w postaci nieskracalnej.'
 hint: 'Zapisz najpierw ułamki o mianowniku $24$, a następnie podziel ich liczniki i mianowniki przez $\text{NWD}$.'
-answer: 'Zjedzono $\frac{18}{24}$ tarty. Ponieważ $\text{NWD}(18, 24) = 6$, po skróceniu otrzymujemy $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ tarty.  \nZostało $24 - 18 = 6$ kawałków, czyli $\frac{6}{24} = \frac{6 : 6}{24 : 6} = \frac{1}{4}$ tarty.'
+answer: |-
+  Zjedzono $\frac{18}{24}$ tarty. Ponieważ $\text{NWD}(18, 24) = 6$, po skróceniu otrzymujemy $\frac{18 : 6}{24 : 6} = \frac{3}{4}$ tarty.  
+  Zostało $24 - 18 = 6$ kawałków, czyli $\frac{6}{24} = \frac{6 : 6}{24 : 6} = \frac{1}{4}$ tarty.
 ```
 
 ## Podsumowanie

@@ -199,9 +199,17 @@ questions:
 
 ```reveal
 title: Wyzwanie 1 – tropiciel błędów
-prompt: 'Kacper rozwiązał trzy zadania i w każdym popełnił inny błąd:  \n1) zapisał $2\text{ m }6\text{ cm} = 2,6\text{ m}$,  \n2) porównał $0,4 < 0,37$,  \n3) obliczył $3,5 + 0,12 = 3,17$.  \nWyjaśnij przy każdym przykładzie, na czym polega błąd, i podaj poprawną odpowiedź.'
+prompt: |-
+  Kacper rozwiązał trzy zadania i w każdym popełnił inny błąd:  
+  1) zapisał $2\text{ m }6\text{ cm} = 2,6\text{ m}$,  
+  2) porównał $0,4 < 0,37$,  
+  3) obliczył $3,5 + 0,12 = 3,17$.  
+  Wyjaśnij przy każdym przykładzie, na czym polega błąd, i podaj poprawną odpowiedź.
 hint: 'Zastanów się, jak dopisanie zera na końcu po przecinku pomaga w każdym z tych trzech przykładów!'
-answer: '1) W metrze jest $100\text{ cm}$, więc centymetry zajmują dwa miejsca po przecinku: $2\text{ m }6\text{ cm} = \mathbf{2,06\text{ m}}$ (natomiast $2,6\text{ m} = 2,60\text{ m} = 2\text{ m }60\text{ cm}$).  \n2) Kacper porównał $4$ z $37$ zamiast wyrównać rzędy: $0,4 = 0,40$, a $40$ setnych to więcej niż $37$ setnych, więc **$0,4 > 0,37$**.  \n3) Kacper dodał $5$ dziesiątych do $2$ setnych! Po wyrównaniu zerem: $3,50 + 0,12 = \mathbf{3,62}$.'
+answer: |-
+  1) W metrze jest $100\text{ cm}$, więc centymetry zajmują dwa miejsca po przecinku: $2\text{ m }6\text{ cm} = \mathbf{2,06\text{ m}}$ (natomiast $2,6\text{ m} = 2,60\text{ m} = 2\text{ m }60\text{ cm}$).  
+  2) Kacper porównał $4$ z $37$ zamiast wyrównać rzędy: $0,4 = 0,40$, a $40$ setnych to więcej niż $37$ setnych, więc **$0,4 > 0,37$**.  
+  3) Kacper dodał $5$ dziesiątych do $2$ setnych! Po wyrównaniu zerem: $3,50 + 0,12 = \mathbf{3,62}$.
 ```
 
 ```reveal

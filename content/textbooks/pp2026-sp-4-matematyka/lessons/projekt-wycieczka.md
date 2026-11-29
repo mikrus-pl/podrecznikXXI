@@ -184,7 +184,10 @@ answer: 'Osobno oba wejścia kosztują $28\text{ zł} + 14\text{ zł} = 42\text{
 title: Zadanie projektowe 2 – test choroby (20 zamiast 24 uczniów)
 prompt: 'Sprawdź Wariant 2 (Autokar 840 zł + Pakiet 34 zł/os. + Przewodnik 120 zł + Bar 19,50 zł/os.) oraz Wariant 3 (Pociąg 25 zł/os. + Pakiet 34 zł/os. + Przewodnik 120 zł + Bar 19,50 zł/os. + rezerwa 5 zł/os.), gdy na wycieczkę pojedzie tylko 20 uczniów. Który z nich nadal zmieści się w limicie 95 zł na osobę?'
 hint: Koszty za całą grupę (autokar 840 zł i przewodnik 120 zł) podziel przez 20 zamiast przez 24! Koszty za osobę pozostają bez zmian.
-answer: 'Przy 20 osobach przewodnik kosztuje $120 : 20 = 6,00\text{ zł}$ na osobę, a autokar $840 : 20 = 42,00\text{ zł}$ na osobę.  \n- **Wariant 2:** $42,00 + 34,00 + 6,00 + 19,50 = \mathbf{101,50\text{ zł}}$ – przekracza limit o $6,50\text{ zł}$!  \n- **Wariant 3:** $25,00 + 34,00 + 6,00 + 19,50 + 5,00 = \mathbf{89,50\text{ zł}}$ – **nadal bezpiecznie mieści się w limicie 95 zł**!'
+answer: |-
+  Przy 20 osobach przewodnik kosztuje $120 : 20 = 6,00\text{ zł}$ na osobę, a autokar $840 : 20 = 42,00\text{ zł}$ na osobę.  
+  - **Wariant 2:** $42,00 + 34,00 + 6,00 + 19,50 = \mathbf{101,50\text{ zł}}$ – przekracza limit o $6,50\text{ zł}$!  
+  - **Wariant 3:** $25,00 + 34,00 + 6,00 + 19,50 + 5,00 = \mathbf{89,50\text{ zł}}$ – **nadal bezpiecznie mieści się w limicie 95 zł**!
 ```
 
 ```reveal

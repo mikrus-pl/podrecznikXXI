@@ -218,23 +218,42 @@ questions:
 
 ```reveal
 title: Zadanie otwarte 1 – kolejność działań
-prompt: 'Oblicz wartość wyrażenia, zapisując każdy krok:  \n$$\left(2\frac{1}{4} - \frac{5}{6}\right) : \frac{17}{12} + \left(\frac{2}{3}\right)^2$$'
+prompt: |-
+  Oblicz wartość wyrażenia, zapisując każdy krok:  
+  $$\left(2\frac{1}{4} - \frac{5}{6}\right) : \frac{17}{12} + \left(\frac{2}{3}\right)^2$$
 hint: 'Kolejność: 1) odejmowanie w nawiasie na wspólnym mianowniku $12$, 2) potęga, 3) dzielenie, 4) dodawanie.'
-answer: '1. Nawias: $2\frac{1}{4} - \frac{5}{6} = 2\frac{3}{12} - \frac{10}{12} = 1\frac{15}{12} - \frac{10}{12} = 1\frac{5}{12} = \frac{17}{12}$.  \n2. Potęga: $\left(\frac{2}{3}\right)^2 = \frac{4}{9}$.  \n3. Dzielenie: $\frac{17}{12} : \frac{17}{12} = 1$ (każda liczba różna od zera podzielona przez samą siebie daje $1$!).  \n4. Dodawanie: $1 + \frac{4}{9} = 1\frac{4}{9}$.  \n**Sprawdź siebie:** czy udało się zamienić $1\frac{5}{12}$ na $\frac{17}{12}$ przed dzieleniem?'
+answer: |-
+  1. Nawias: $2\frac{1}{4} - \frac{5}{6} = 2\frac{3}{12} - \frac{10}{12} = 1\frac{15}{12} - \frac{10}{12} = 1\frac{5}{12} = \frac{17}{12}$.  
+  2. Potęga: $\left(\frac{2}{3}\right)^2 = \frac{4}{9}$.  
+  3. Dzielenie: $\frac{17}{12} : \frac{17}{12} = 1$ (każda liczba różna od zera podzielona przez samą siebie daje $1$!).  
+  4. Dodawanie: $1 + \frac{4}{9} = 1\frac{4}{9}$.  
+  **Sprawdź siebie:** czy udało się zamienić $1\frac{5}{12}$ na $\frac{17}{12}$ przed dzieleniem?
 ```
 
 ```reveal
 title: Zadanie otwarte 2 – kasa klasowa przed wycieczką
 prompt: 'Klasa V zebrała $450\text{ zł}$ na jednodniową wycieczkę. Na bilety kolejowe wydano $\frac{2}{5}$ całej kwoty, a na bilety do muzeum $\frac{1}{3}$ **pozostałych** pieniędzy. Ile złotych zostało jeszcze w klasowej kasie?'
 hint: 'Zrób szybki rysunek paskowy! Najpierw policz, ile pieniędzy zostało po zakupie biletów kolejowych, a dopiero z tej reszty policz $\frac{1}{3}$.'
-answer: '1. Bilety kolejowe: $\frac{2}{5} \cdot 450 = 2 \cdot 90 = 180\text{ zł}$.  \n2. Zostało po zakupie biletów kolejowych: $450 - 180 = 270\text{ zł}$.  \n3. Bilety do muzeum: $\frac{1}{3} \cdot 270 = 90\text{ zł}$.  \n4. Zostało w klasowej kasie: $270 - 90 = 180\text{ zł}$.  \n**Sprawdzenie:** $180 + 90 + 180 = 450\text{ zł}$ – wszystko się zgadza!'
+answer: |-
+  1. Bilety kolejowe: $\frac{2}{5} \cdot 450 = 2 \cdot 90 = 180\text{ zł}$.  
+  2. Zostało po zakupie biletów kolejowych: $450 - 180 = 270\text{ zł}$.  
+  3. Bilety do muzeum: $\frac{1}{3} \cdot 270 = 90\text{ zł}$.  
+  4. Zostało w klasowej kasie: $270 - 90 = 180\text{ zł}$.  
+  **Sprawdzenie:** $180 + 90 + 180 = 450\text{ zł}$ – wszystko się zgadza!
 ```
 
 ```reveal
 title: Zadanie otwarte 3 – zostań nauczycielem i popraw błędy!
-prompt: 'Antek zapisał w zeszycie trzy poniższe zdania – w każdym popełnił typowy błąd. Wyjaśnij krótko, na czym polega błąd, i podaj poprawny zapis:  \na) $\frac{2}{3} + \frac{1}{4} = \frac{3}{7}$  \nb) $\left(\frac{1}{3}\right)^2 > \frac{1}{3}$  \nc) $2 : \frac{1}{4} = \frac{1}{2}$'
+prompt: |-
+  Antek zapisał w zeszycie trzy poniższe zdania – w każdym popełnił typowy błąd. Wyjaśnij krótko, na czym polega błąd, i podaj poprawny zapis:  
+  a) $\frac{2}{3} + \frac{1}{4} = \frac{3}{7}$  
+  b) $\left(\frac{1}{3}\right)^2 > \frac{1}{3}$  
+  c) $2 : \frac{1}{4} = \frac{1}{2}$
 hint: 'Sprawdź: a) czy wolno dodawać mianowniki, b) ile wynosi $\left(\frac{1}{3}\right)^2$, c) ile ćwiartek mieści się w dwóch całościach.'
-answer: 'a) **Błąd:** dodano mianowniki zamiast sprowadzić do wspólnego mianownika $12$. (W dodatku $\frac{3}{7}$ jest mniejsze od $\frac{2}{3}$!) **Poprawnie:** $\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$.  \nb) **Błąd:** kwadrat ułamka właściwego jest **mniejszy**, a nie większy od tego ułamka! **Poprawnie:** $\left(\frac{1}{3}\right)^2 = \frac{1}{9}$, więc $\left(\frac{1}{3}\right)^2 < \frac{1}{3}$.  \nc) **Błąd:** Antek pomnożył $2$ przez $\frac{1}{4}$ zamiast przez odwrotność ($4$). **Poprawnie:** $2 : \frac{1}{4} = 2 \cdot 4 = 8$ (w dwóch całościach mieści się $8$ ćwiartek).'
+answer: |-
+  a) **Błąd:** dodano mianowniki zamiast sprowadzić do wspólnego mianownika $12$. (W dodatku $\frac{3}{7}$ jest mniejsze od $\frac{2}{3}$!) **Poprawnie:** $\frac{2}{3} + \frac{1}{4} = \frac{8}{12} + \frac{3}{12} = \frac{11}{12}$.  
+  b) **Błąd:** kwadrat ułamka właściwego jest **mniejszy**, a nie większy od tego ułamka! **Poprawnie:** $\left(\frac{1}{3}\right)^2 = \frac{1}{9}$, więc $\left(\frac{1}{3}\right)^2 < \frac{1}{3}$.  
+  c) **Błąd:** Antek pomnożył $2$ przez $\frac{1}{4}$ zamiast przez odwrotność ($4$). **Poprawnie:** $2 : \frac{1}{4} = 2 \cdot 4 = 8$ (w dwóch całościach mieści się $8$ ćwiartek).
 ```
 
 ## Co warto powtórzyć?

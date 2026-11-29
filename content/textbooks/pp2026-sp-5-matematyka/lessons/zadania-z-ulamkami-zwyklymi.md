@@ -141,7 +141,11 @@ items:
 ```callout
 kind: wskazowka
 title: Cztery nawyki mistrza zadań tekstowych
-text: '1. **Sprawdź, od czego liczony jest ułamek** – od całości czy od pozostałej części?  \n2. **Narysuj pasek** i podpisz na nim znane liczby.  \n3. **Podziel problem na małe kroki** z krótkimi opisami (np. „1. Droga przed przerwą”).  \n4. **Oszacuj na końcu, czy wynik ma sens** – na przykład czy liczba pełnych porcji nie powinna być liczbą całkowitą (zaokrągloną w dół!).'
+text: |-
+  1. **Sprawdź, od czego liczony jest ułamek** – od całości czy od pozostałej części?  
+  2. **Narysuj pasek** i podpisz na nim znane liczby.  
+  3. **Podziel problem na małe kroki** z krótkimi opisami (np. „1. Droga przed przerwą”).  
+  4. **Oszacuj na końcu, czy wynik ma sens** – na przykład czy liczba pełnych porcji nie powinna być liczbą całkowitą (zaokrągloną w dół!).
 ```
 
 ## Sprawdź się
@@ -204,14 +208,24 @@ questions:
 title: Zadanie 1 – trzy dni z książką Filipa
 prompt: 'Książka przygodowa Filipa ma $180$ stron. Pierwszego dnia Filip przeczytał $\frac{1}{4}$ całej książki, drugiego dnia $\frac{2}{5}$ **reszty**, a trzeciego dnia dokończył książkę. Ile stron przeczytał trzeciego dnia?'
 hint: 'Policz krok po kroku: najpierw strony z pierwszego dnia, potem ile stron zostało, potem strony z drugiego dnia.'
-answer: '1. Pierwszy dzień: $\frac{1}{4} \cdot 180 = 45$ stron.  \n2. Zostało po pierwszym dniu: $180 - 45 = 135$ stron.  \n3. Drugi dzień: $\frac{2}{5} \cdot 135 = 2 \cdot 27 = 54$ strony.  \n4. Trzeci dzień: $135 - 54 = 81$ stron.  \nSprawdzenie: $45 + 54 + 81 = 180$ stron – zgadza się!'
+answer: |-
+  1. Pierwszy dzień: $\frac{1}{4} \cdot 180 = 45$ stron.  
+  2. Zostało po pierwszym dniu: $180 - 45 = 135$ stron.  
+  3. Drugi dzień: $\frac{2}{5} \cdot 135 = 2 \cdot 27 = 54$ strony.  
+  4. Trzeci dzień: $135 - 54 = 81$ stron.  
+  Sprawdzenie: $45 + 54 + 81 = 180$ stron – zgadza się!
 ```
 
 ```reveal
 title: Zadanie 2 – dwa wyrażenia z kolejnością działań
-prompt: 'Oblicz wartość każdego wyrażenia, rozpisując działania krok po kroku:  \na) $3\frac{1}{3} - 1\frac{1}{2} \cdot 1\frac{1}{9}$  \nb) $\left(\frac{2}{3} + \frac{1}{6}\right) : \left(\frac{5}{6}\right)^2$'
+prompt: |-
+  Oblicz wartość każdego wyrażenia, rozpisując działania krok po kroku:  
+  a) $3\frac{1}{3} - 1\frac{1}{2} \cdot 1\frac{1}{9}$  
+  b) $\left(\frac{2}{3} + \frac{1}{6}\right) : \left(\frac{5}{6}\right)^2$
 hint: 'W podpunkcie a) najpierw wykonaj mnożenie (zamień na ułamki niewłaściwe i skróć!). W podpunkcie b) policz nawias i potęgę, a potem podziel.'
-answer: 'a) Najpierw mnożenie: $1\frac{1}{2} \cdot 1\frac{1}{9} = \frac{3}{2} \cdot \frac{10}{9} = \frac{5}{3} = 1\frac{2}{3}$. Następnie odejmowanie z pożyczeniem całości: $3\frac{1}{3} - 1\frac{2}{3} = 2\frac{4}{3} - 1\frac{2}{3} = 1\frac{2}{3}$.  \nb) Nawias: $\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$. Potęga: $\left(\frac{5}{6}\right)^2 = \frac{25}{36}$. Dzielenie: $\frac{5}{6} : \frac{25}{36} = \frac{5}{6} \cdot \frac{36}{25} = \frac{6}{5} = 1\frac{1}{5}$.'
+answer: |-
+  a) Najpierw mnożenie: $1\frac{1}{2} \cdot 1\frac{1}{9} = \frac{3}{2} \cdot \frac{10}{9} = \frac{5}{3} = 1\frac{2}{3}$. Następnie odejmowanie z pożyczeniem całości: $3\frac{1}{3} - 1\frac{2}{3} = 2\frac{4}{3} - 1\frac{2}{3} = 1\frac{2}{3}$.  
+  b) Nawias: $\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}$. Potęga: $\left(\frac{5}{6}\right)^2 = \frac{25}{36}$. Dzielenie: $\frac{5}{6} : \frac{25}{36} = \frac{5}{6} \cdot \frac{36}{25} = \frac{6}{5} = 1\frac{1}{5}$.
 ```
 
 Zadanie 3 warto zacząć od rysunku – zbuduj go i spróbuj policzyć, zanim zobaczysz dwa ostatnie etapy.
@@ -259,7 +273,10 @@ parts:
 title: Zadanie 3 – zagadka ze zbiornikiem (od końca!)
 prompt: 'Ze zbiornika pełnego soku odlano $\frac{3}{7}$ jego zawartości. W zbiorniku zostało jeszcze $28\text{ l}$ soku. Ile litrów soku było w zbiorniku na początku?'
 hint: 'Narysuj pasek podzielony na $7$ równych części! Skreśl $3$ części – ile równych części zostało i ile litrów one tworzą?'
-answer: 'Skoro odlano $\frac{3}{7}$ zbiornika, to zostało $1 - \frac{3}{7} = \frac{4}{7}$ jego zawartości.  \nTe $4$ równe części z $7$ to $28\text{ l}$, więc $1$ część ($\frac{1}{7}$) wynosi $28 : 4 = 7\text{ l}$.  \nCały zbiornik ($7$ części) mieścił $7 \cdot 7 = 49\text{ l}$ soku! (Ten sam wynik daje jedno dzielenie: $28 : \frac{4}{7} = 28 \cdot \frac{7}{4} = 49\text{ l}$.)'
+answer: |-
+  Skoro odlano $\frac{3}{7}$ zbiornika, to zostało $1 - \frac{3}{7} = \frac{4}{7}$ jego zawartości.  
+  Te $4$ równe części z $7$ to $28\text{ l}$, więc $1$ część ($\frac{1}{7}$) wynosi $28 : 4 = 7\text{ l}$.  
+  Cały zbiornik ($7$ części) mieścił $7 \cdot 7 = 49\text{ l}$ soku! (Ten sam wynik daje jedno dzielenie: $28 : \frac{4}{7} = 28 \cdot \frac{7}{4} = 49\text{ l}$.)
 ```
 
 ## Podsumowanie

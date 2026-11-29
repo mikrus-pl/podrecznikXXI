@@ -166,7 +166,11 @@ Deska Kacpra jest dłuższa o $\frac{5}{12}\text{ m}$. Zauważ, jak łatwo spraw
 ```callout
 kind: zapamietaj
 title: Cztery kroki bezbłędnego dodawania i odejmowania
-text: '1. Znajdź wspólny mianownik (najlepiej $\text{NWW}$) i rozszerz części ułamkowe.  \n2. Przy odejmowaniu sprawdź, czy trzeba **pożyczyć $1$ całość** i rozmienić ją na kawałki.  \n3. Dodaj lub odejmij osobno całości i osobno liczniki (mianownik zostaje!).  \n4. Na koniec uporządkuj wynik: **wyłącz całości** i **skróć** ułamek.'
+text: |-
+  1. Znajdź wspólny mianownik (najlepiej $\text{NWW}$) i rozszerz części ułamkowe.  
+  2. Przy odejmowaniu sprawdź, czy trzeba **pożyczyć $1$ całość** i rozmienić ją na kawałki.  
+  3. Dodaj lub odejmij osobno całości i osobno liczniki (mianownik zostaje!).  
+  4. Na koniec uporządkuj wynik: **wyłącz całości** i **skróć** ułamek.
 ```
 
 ## Sprawdź się
@@ -229,23 +233,36 @@ questions:
 
 ```reveal
 title: Zadanie 1 – cztery rachunki na rozgrzewkę
-prompt: 'Oblicz i zapisz wynik w najprostszej postaci:  \na) $\frac{2}{5} + \frac{3}{10}$  \nb) $\frac{5}{8} + \frac{7}{12}$  \nc) $3\frac{2}{3} + 2\frac{3}{4}$  \nd) $5\frac{1}{3} - 2\frac{5}{6}$'
+prompt: |-
+  Oblicz i zapisz wynik w najprostszej postaci:  
+  a) $\frac{2}{5} + \frac{3}{10}$  
+  b) $\frac{5}{8} + \frac{7}{12}$  
+  c) $3\frac{2}{3} + 2\frac{3}{4}$  
+  d) $5\frac{1}{3} - 2\frac{5}{6}$
 hint: 'W podpunkcie d) pamiętaj o pożyczeniu całości i o skróceniu wyniku na samym końcu!'
-answer: 'a) $\frac{4}{10} + \frac{3}{10} = \frac{7}{10}$  \nb) $\frac{15}{24} + \frac{14}{24} = \frac{29}{24} = 1\frac{5}{24}$  \nc) $3\frac{8}{12} + 2\frac{9}{12} = 5\frac{17}{12} = 6\frac{5}{12}$  \nd) $5\frac{2}{6} - 2\frac{5}{6} = 4\frac{8}{6} - 2\frac{5}{6} = 2\frac{3}{6} = 2\frac{1}{2}$.'
+answer: |-
+  a) $\frac{4}{10} + \frac{3}{10} = \frac{7}{10}$  
+  b) $\frac{15}{24} + \frac{14}{24} = \frac{29}{24} = 1\frac{5}{24}$  
+  c) $3\frac{8}{12} + 2\frac{9}{12} = 5\frac{17}{12} = 6\frac{5}{12}$  
+  d) $5\frac{2}{6} - 2\frac{5}{6} = 4\frac{8}{6} - 2\frac{5}{6} = 2\frac{3}{6} = 2\frac{1}{2}$.
 ```
 
 ```reveal
 title: Zadanie 2 – wstążka na prezenty
 prompt: 'Hania miała $3\frac{1}{2}\text{ m}$ kolorowej wstążki. Na zapakowanie pierwszego prezentu zużyła $\frac{3}{4}\text{ m}$, a na drugi prezent $1\frac{1}{5}\text{ m}$. Ile metrów wstążki jej zostało?'
 hint: 'Najpierw dodaj długości zużyte na oba prezenty (wspólny mianownik $20$), a potem odejmij tę sumę od $3\frac{1}{2}$.'
-answer: 'Łącznie Hania zużyła: $\frac{3}{4} + 1\frac{1}{5} = \frac{15}{20} + 1\frac{4}{20} = 1\frac{19}{20}\text{ m}$.  \nZostało jej: $3\frac{1}{2} - 1\frac{19}{20} = 3\frac{10}{20} - 1\frac{19}{20} = 2\frac{30}{20} - 1\frac{19}{20} = 1\frac{11}{20}\text{ m}$ wstążki.'
+answer: |-
+  Łącznie Hania zużyła: $\frac{3}{4} + 1\frac{1}{5} = \frac{15}{20} + 1\frac{4}{20} = 1\frac{19}{20}\text{ m}$.  
+  Zostało jej: $3\frac{1}{2} - 1\frac{19}{20} = 3\frac{10}{20} - 1\frac{19}{20} = 2\frac{30}{20} - 1\frac{19}{20} = 1\frac{11}{20}\text{ m}$ wstążki.
 ```
 
 ```reveal
 title: Zadanie 3 – znajdź błąd Kacpra
 prompt: 'Kacper obliczył $4\frac{1}{5} - 1\frac{3}{5}$ i zapisał wynik $3\frac{2}{5}$. Wyjaśnij, jaki błąd popełnił, oblicz poprawny wynik i sprawdź go dodawaniem.'
 hint: 'Sprawdź, co Kacper zrobił z licznikami $1$ i $3$ – czy wolno zamieniać je miejscami przy odejmowaniu?'
-answer: 'Kacper odjął $1$ od $3$ zamiast pożyczyć całość (odejmowanie nie jest przemienne!). Poprawnie: $4\frac{1}{5} - 1\frac{3}{5} = 3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$.  \nSprawdzenie dodawaniem: $2\frac{3}{5} + 1\frac{3}{5} = 3\frac{6}{5} = 4\frac{1}{5}$ – teraz się zgadza!'
+answer: |-
+  Kacper odjął $1$ od $3$ zamiast pożyczyć całość (odejmowanie nie jest przemienne!). Poprawnie: $4\frac{1}{5} - 1\frac{3}{5} = 3\frac{6}{5} - 1\frac{3}{5} = 2\frac{3}{5}$.  
+  Sprawdzenie dodawaniem: $2\frac{3}{5} + 1\frac{3}{5} = 3\frac{6}{5} = 4\frac{1}{5}$ – teraz się zgadza!
 ```
 
 ## Podsumowanie
