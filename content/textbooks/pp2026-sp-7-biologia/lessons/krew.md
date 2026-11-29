@@ -43,6 +43,69 @@ Oprócz transportu osocze pomaga też rozprowadzać ciepło z pracujących mię�
 
 Każdy z trzech rodzajów elementów morfotycznych ma zupełnie inny kształt – idealnie dopasowany do swojego zadania.
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Rozmaz krwi pod mikroskopem
+caption: 'Kropla krwi rozsmarowana cienko na szkiełku i wybarwiona. Dla czytelności krwinek białych jest tu więcej niż w prawdziwym rozmazie – naprawdę jedna przypada na kilkaset czerwonych.'
+height: 470
+params: { preparat: krew, obiektyw: 10, barwnik: he }
+controls:
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }, { value: brak, label: bez barwnika }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Tysiące krążków
+    text: 'Rozmaz przy powiększeniu 100×. Całe pole pokrywają drobne, luźno leżące krążki. Gdzieniegdzie leży większa komórka z ciemnym jądrem.'
+    state: { obiektyw: 10, barwnik: he }
+  - title: Krwinka czerwona
+    text: 'Przy 400×: **erytrocyt** to krążek **bez jądra**. Jaśniejszy środek pokazuje, że krążek jest wklęsły z obu stron – w środku najcieńszy.'
+    state: { obiektyw: 40 }
+    focus: erytrocyt
+  - title: Krwinka biała
+    text: '**Leukocyt** jest większy i **ma jądro**. To jądro jest podzielone na kilka płatów połączonych cienkimi nitkami.'
+    state: { obiektyw: 40 }
+    focus: leukocyt
+  - title: Inna krwinka biała
+    text: 'To też leukocyt, ale innego rodzaju – **limfocyt**. Jego duże, okrągłe jądro wypełnia prawie całą komórkę.'
+    state: { obiektyw: 40 }
+    focus: limfocyt
+  - title: Płytki krwi
+    text: '**Płytki krwi** to najmniejsze, fioletowe okruchy – fragmenty komórek bez jądra. Uruchamiają krzepnięcie krwi.'
+    state: { obiektyw: 40 }
+    focus: plytki
+  - title: A gdzie osocze?
+    text: '**Osocze** to płyn, w którym pływają krwinki. Na rozmazie wyschło, więc widać tylko jasne tło między nimi.'
+    state: { obiektyw: 40 }
+    focus: osocze
+  - title: Bez barwnika
+    text: 'Bez barwnika krwinki czerwone są ledwo żółtawe, a jąder krwinek białych prawie nie widać. Dlatego rozmaz krwi zawsze się barwi.'
+    state: { obiektyw: 40, barwnik: brak }
+parts:
+  - id: erytrocyt
+    name: Krwinka czerwona (erytrocyt)
+    text: Dwuwklęsły krążek bez jądra. Jaśniejszy środek to miejsce, gdzie krążek jest najcieńszy. Ma ok. 7,5 µm – porównaj z podziałką.
+  - id: leukocyt
+    name: Krwinka biała (leukocyt)
+    text: Większa od erytrocytu, z jądrem podzielonym na płaty. Potrafi pełzać i niszczyć bakterie.
+  - id: limfocyt
+    name: Limfocyt
+    text: Inny rodzaj krwinki białej. Duże, okrągłe jądro wypełnia prawie całą komórkę. Limfocyty wytwarzają przeciwciała.
+  - id: plytki
+    name: Płytki krwi
+    text: Drobne fragmenty komórek bez jądra. Przyklejają się do uszkodzonego naczynia i uruchamiają krzepnięcie.
+  - id: osocze
+    name: Osocze
+    text: Płynna substancja międzykomórkowa krwi. Na wyschniętym rozmazie widać tylko jasne tło między krwinkami.
+```
+
 ### 1. Krwinki czerwone (erytrocyty) – kurierzy tlenu
 
 W jednej maleńkiej kropli krwi o objętości $1\ \text{mm}^3$ (wielkości łebka szpilki) pływa aż **4,5–5,5 miliona erytrocytów**! To one nadają krwi czerwony kolor.

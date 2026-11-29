@@ -36,6 +36,63 @@ text: '**Tkanki łączne** to zróżnicowana grupa tkanek, w których komórki s
 
 Kość w muzeum jest martwa i sucha, ale **kości w Twoim ciele to żywa tkanka**! Rosną razem z Tobą, a gdy się złamią, potrafią się same zrosnąć.
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Kość zbita w przekroju poprzecznym
+caption: 'Zacznij od małego powiększenia i przybliżaj. Kolory zależą od barwnika – kształt osteonów zostaje ten sam.'
+height: 470
+params: { preparat: kosc, obiektyw: 4, barwnik: he }
+controls:
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 4
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }, { value: brak, label: bez barwnika }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Pęk ściętych pni
+    text: 'Przekrój kości przy powiększeniu 40×. Wygląda jak przekrój pęku ściętych pni. Każdy „pień” to **osteon**.'
+    state: { obiektyw: 4, barwnik: he }
+    focus: osteon
+  - title: Kanał w środku
+    text: 'Przy 100× w środku każdego osteonu widać okrągły **kanał**. Biegną nim naczynia krwionośne i nerwy – w kanale leży krwinka.'
+    state: { obiektyw: 10 }
+    focus: kanal-osteonu
+  - title: Pierścienie jak słoje
+    text: 'Wokół kanału leżą **blaszki kostne** – pierścienie twardej substancji międzykomórkowej, ułożone jak słoje drzewa.'
+    state: { obiektyw: 10 }
+    focus: blaszki
+  - title: Komórki w jamkach
+    text: 'Przy 400× między blaszkami widać ciemne jamki z cieniutkimi kanalikami – „pajączki”. W każdej jamce mieszka **komórka kostna**. Kanaliki łączą komórki ze sobą i z kanałem osteonu.'
+    state: { obiektyw: 40 }
+    focus: komorka-kostna
+  - title: Cały osteon
+    text: 'Osteon to kanał, pierścienie blaszek i komórki w jamkach. Substancji międzykomórkowej jest dużo, a komórek mało – tak jest w tkankach łącznych.'
+    state: { obiektyw: 40 }
+    focus: osteon
+  - title: Inny barwnik, ten sam kształt
+    text: 'Ta sama kość wybarwiona błękitem. Kolor się zmienił, ale osteony zostały. Po nich, a nie po kolorze, rozpoznasz tkankę kostną.'
+    state: { obiektyw: 10, barwnik: niebieski }
+parts:
+  - id: osteon
+    name: Osteon
+    text: 'Kolumna tkanki kostnej: kanał w środku i otaczające go pierścienie blaszek z komórkami. Na przekroju wygląda jak ścięty pień.'
+  - id: kanal-osteonu
+    name: Kanał osteonu
+    text: Biegną nim naczynia krwionośne i nerwy, które odżywiają żywą kość.
+  - id: blaszki
+    name: Blaszki kostne
+    text: 'Pierścienie twardej substancji międzykomórkowej (sole wapnia i kolagen) ułożone wokół kanału jak słoje drzewa.'
+  - id: komorka-kostna
+    name: Komórka kostna
+    text: Leży w małej jamce między blaszkami. Cienkie kanaliki („nóżki pająka”) łączą ją z sąsiednimi komórkami.
+```
+
 Pod mikroskopem na przekroju zbitej tkanki kostnej widać niezwykle regularny wzór przypominający gęsto ułożone pnie ściętych drzew:
 - W środku każdego „pnia” biegnie **kanał**, przez który przechodzą **naczynia krwionośne i nerwy** (to one odżywiają żywą kość!).
 - Wokół kanału układają się **koncentryczne pierścienie** twardej substancji międzykomórkowej (jak słoje w drzewie). Między nimi w małych jamkach leżą **komórki kostne** z cienkimi wypustkami przypominającymi nóżki pająka.
@@ -75,6 +132,78 @@ text: 'W kościach dzieci i młodzieży jest proporcjonalnie więcej elastyczneg
 ## Tkanka chrzęstna – sprężysta amortyzacja
 
 Gdyby w stawie kolanowym tarła o siebie goła kość o kość, każdy krok byłby bolesny, a kości szybko by się starły. Dlatego końce kości w stawach pokrywa śliska, sprężysta **tkanka chrzęstna**.
+
+```scene
+model: biologia/mikroskop-tkanek
+title: Chrząstka i tkanka tłuszczowa pod mikroskopem
+caption: 'Przełączaj preparaty i obiektywy. Patrz na to, co leży między komórkami – to ono odróżnia tkanki łączne.'
+height: 470
+params: { preparat: chrzastka, obiektyw: 10, barwnik: he }
+controls:
+  - id: preparat
+    label: Preparat
+    type: choice
+    value: chrzastka
+    options: [{ value: chrzastka, label: chrząstka }, { value: tluszczowa, label: tkanka tłuszczowa }, { value: kosc, label: kość }]
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Gładkie tło
+    text: 'Chrząstka przy powiększeniu 100×. Prawie całe pole wypełnia gładka, jednolita **substancja międzykomórkowa**. Nie ma w niej kręgów jak w kości ani naczyń krwionośnych.'
+    state: { preparat: chrzastka, obiektyw: 10 }
+    focus: substancja-miedzykomorkowa
+  - title: Jamki
+    text: 'W substancji widać jasne **jamki chrzęstne**. Komórki siedzą w nich pojedynczo albo po 2–3.'
+    state: { preparat: chrzastka, obiektyw: 40 }
+    focus: jamka-chrzestna
+  - title: Komórka chrzęstna
+    text: 'W jamce leży **komórka chrzęstna** z jądrem. Wokół grupki komórek substancja barwi się trochę mocniej.'
+    state: { preparat: chrzastka, obiektyw: 40 }
+    focus: komorka-chrzestna
+  - title: Tkanka tłuszczowa – plaster miodu
+    text: 'Tkanka tłuszczowa przy 100×. Duże, jasne **komórki tłuszczowe** leżą ciasno obok siebie, jak komórki plastra miodu.'
+    state: { preparat: tluszczowa, obiektyw: 10 }
+    focus: komorka-tluszczowa
+  - title: Jedna wielka kropla
+    text: 'Prawie całą komórkę wypełnia jedna **kropla tłuszczu**. Podczas robienia preparatu tłuszcz się wypłukał, dlatego środek jest pusty.'
+    state: { preparat: tluszczowa, obiektyw: 40 }
+    focus: kropla-tluszczu
+  - title: Pierścionek z oczkiem
+    text: 'Kropla spycha cienką warstwę cytozolu i spłaszczone **jądro** na sam brzeg. Komórka wygląda jak pierścionek z oczkiem.'
+    state: { preparat: tluszczowa, obiektyw: 40 }
+    focus: jadro-z-boku
+  - title: Porównaj trzy tkanki łączne
+    text: 'Przełączaj kość, chrząstkę i tłuszcz. Zobacz, ile jest substancji międzykomórkowej: w kości i chrząstce bardzo dużo, w tkance tłuszczowej mało.'
+    state: { preparat: kosc, obiektyw: 10 }
+parts:
+  - id: substancja-miedzykomorkowa
+    name: Substancja międzykomórkowa
+    text: Gładka, jednolita i sprężysta. Nie ma w niej soli wapnia ani naczyń krwionośnych.
+  - id: jamka-chrzestna
+    name: Jamka chrzęstna
+    text: Jasna przestrzeń w substancji międzykomórkowej. Siedzą w niej 1–3 komórki chrzęstne.
+  - id: komorka-chrzestna
+    name: Komórka chrzęstna
+    text: Komórka z jądrem, ukryta w jamce. Wytwarza sprężystą substancję międzykomórkową.
+  - id: komorka-tluszczowa
+    name: Komórka tłuszczowa
+    text: Duża, kulista albo wielokątna komórka. Komórki tłuszczowe leżą ciasno obok siebie.
+  - id: kropla-tluszczu
+    name: Kropla tłuszczu
+    text: Wypełnia prawie całą komórkę. W preparacie tłuszcz się wypłukał, dlatego wnętrze jest jasne i puste.
+  - id: jadro-z-boku
+    name: Jądro na brzegu
+    text: 'Spłaszczone jądro i cienka warstwa cytozolu zepchnięte przez kroplę na sam brzeg – „pierścionek z oczkiem”.'
+```
 
 - **Budowa pod mikroskopem:** Komórki chrzęstne siedzą pojedynczo albo w małych grupkach (po 2–3) wewnątrz okrągłych przestrzeni zwanych **jamkami chrzęstnymi**. Otacza je gładka, jednolita i elastyczna substancja międzykomórkowa z włóknami białkowymi (ale bez twardych soli wapnia!).
 - **Ważna różnica względem kości:** Tkanka chrzęstna **nie ma własnych naczyń krwionośnych** ani nerwów. Składniki odżywcze docierają do niej powoli z otoczenia, dlatego uszkodzona chrząstka (np. w kolanie sportowca) goi się znacznie wolniej niż złamana kość.

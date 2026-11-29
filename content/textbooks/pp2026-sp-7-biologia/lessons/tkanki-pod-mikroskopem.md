@@ -31,6 +31,99 @@ text: 'Gotowe preparaty tkanek z pracowni to **preparaty trwałe** – cienkie s
 
 ## Klucz detektywistyczny – siedem pytań do obrazu z okularu
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Mikroskop z dziewięcioma preparatami
+caption: 'Najpierw ustaw mikroskop, potem przełącz barwnik. W trybie „Odkrywaj” kliknij nazwę tkanki na liście – zobaczysz jej preparat z podpisami. Wycinek w kółku jest ok. 3 razy węższy niż w szkolnym mikroskopie, za to komórki są lepiej widoczne.'
+height: 480
+params: { preparat: kosc, obiektyw: 4, barwnik: he, ostrosc: 30 }
+controls:
+  - id: preparat
+    label: Preparat
+    type: choice
+    value: kosc
+    options:
+      - { value: nablonek-migawkowy, label: nabłonek }
+      - { value: miesien-szkieletowy, label: m. szkieletowy }
+      - { value: miesien-gladki, label: m. gładki }
+      - { value: miesien-sercowy, label: m. serca }
+      - { value: kosc, label: kość }
+      - { value: chrzastka, label: chrząstka }
+      - { value: tluszczowa, label: tłuszcz }
+      - { value: krew, label: krew }
+      - { value: nerwowa, label: nerwowa }
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 4
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - { id: ostrosc, label: Śruba (ostrość), type: slider, min: 0, max: 100, step: 1, value: 30 }
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }, { value: brak, label: bez barwnika }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Zacznij od 4×
+    text: 'Preparat trwały kładziesz na stolik i zaczynasz od najmniejszego obiektywu. Okular 10× razy obiektyw 4× daje powiększenie **40×**. Na razie obraz jest rozmyty.'
+    state: { preparat: kosc, obiektyw: 4, ostrosc: 30, barwnik: he }
+    focus: powiekszenie
+  - title: Śruba makrometryczna
+    text: 'Kręcisz śrubą makrometryczną, aż obraz będzie ostry. Przy małym powiększeniu widać duży kawałek preparatu – tu kość z wieloma osteonami.'
+    state: { preparat: kosc, obiektyw: 4, ostrosc: 60 }
+  - title: Obiektyw 10×
+    text: 'Obracasz rewolwer na 10×. Wycinek jest 2,5 raza węższy, ale widać więcej szczegółów. **Podziałka** pokazuje, ile mikrometrów ma odcinek – zmienia się razem z obiektywem.'
+    state: { preparat: kosc, obiektyw: 10, ostrosc: 60 }
+    focus: podzialka
+  - title: 400× i śruba mikrometryczna
+    text: 'Przy obiektywie 40× obraz lekko się rozmył. Teraz kręcisz **tylko śrubą mikrometryczną** – przesuń suwak „Śruba” tak, żeby obraz był ostry.'
+    state: { preparat: kosc, obiektyw: 40, ostrosc: 52 }
+  - title: Ten sam preparat, inny barwnik
+    text: 'Ta sama kość wybarwiona błękitem. Kolor się zmienił, kształt – nie. Dlatego tkankę rozpoznajesz po kształcie i układzie komórek.'
+    state: { preparat: kosc, obiektyw: 10, ostrosc: 60, barwnik: niebieski }
+  - title: Bez barwnika
+    text: 'Bez barwnika tkanki są prawie przezroczyste i mało co widać. Dlatego preparaty trwałe barwi się już w laboratorium.'
+    state: { preparat: kosc, obiektyw: 10, ostrosc: 60, barwnik: brak }
+  - title: Twoja kolej
+    text: 'Przejdź do „Odkrywaj” i klikaj nazwy tkanek na liście. Przy każdej zmieniaj obiektyw i barwnik – kształt zostaje ten sam.'
+    state: { preparat: krew, obiektyw: 40, ostrosc: 60, barwnik: he }
+parts:
+  - id: nablonek-migawkowy
+    name: Nabłonek (tchawica)
+    text: Komórki stoją ciasno w jednym szeregu, prawie bez substancji międzykomórkowej. Na górze rzęski i śluz.
+  - id: miesien-szkieletowy
+    name: Mięsień szkieletowy
+    text: Długie, grube włókna z poprzecznymi prążkami i wieloma jądrami przy brzegu.
+  - id: miesien-gladki
+    name: Mięsień gładki
+    text: Wrzecionowate komórki z jednym jądrem pośrodku, bez prążków.
+  - id: miesien-sercowy
+    name: Mięsień serca
+    text: Rozgałęzione komórki z prążkami, wstawkami i jądrem w środku.
+  - id: kosc
+    name: Tkanka kostna
+    text: Koncentryczne kręgi blaszek (osteony) wokół kanałów i komórki w jamkach z kanalikami.
+  - id: chrzastka
+    name: Tkanka chrzęstna
+    text: Gładkie, jednolite tło i jasne jamki z 1–3 komórkami. Bez kręgów i bez naczyń.
+  - id: tluszczowa
+    name: Tkanka tłuszczowa
+    text: Duże, jasne komórki jak plaster miodu; jądro zepchnięte na brzeg – „pierścionek z oczkiem”.
+  - id: krew
+    name: Krew
+    text: Luźne, drobne krążki bez jądra (erytrocyty), nieliczne komórki z jądrem (leukocyty) i okruchy płytek krwi.
+  - id: nerwowa
+    name: Tkanka nerwowa
+    text: Duże, gwiaździste neurony z wypustkami i drobne jądra komórek glejowych w tle.
+  - id: powiekszenie
+    name: Powiększenie
+    text: 'Okular razy obiektyw. Przy okularze 10× i obiektywie 40× obraz jest powiększony **400×**. Wpisz to w metryczce rysunku.'
+  - id: podzialka
+    name: Podziałka
+    text: 'Odcinek o znanej długości. Porównaj z nim komórki: erytrocyt ma ok. 7,5 µm, komórka tłuszczowa – ok. 90 µm.'
+```
+
 Kiedy patrzysz w okular, nie zgaduj po kolorze! Kolor zależy od tego, jakiego barwnika użył producent preparatu (ta sama tkanka raz bywa różowa, a raz niebieskawa). Patrz wyłącznie na **kształt komórek, ich ułożenie i ilość substancji międzykomórkowej**. Przejdź po kolei przez 7 pytań diagnostycznych:
 
 ```steps
@@ -124,6 +217,73 @@ title: Preparat E – gwiazdy w gęstej pajęczynie
 prompt: 'Na preparacie widać kilka dużych, nieregularnych, gwiaździstych komórek z ogromnym jasnym jądrem. Od każdej z nich odchodzi wiele rozgałęzionych „gałązek” oraz jedna dłuższa, prosta nić biegnąca poza pole widzenia. Dookoła w tle rozsianych jest kilkadziesiąt drobnych, ciemnych punkcików. Jaka to tkanka i czym są małe punkciki w tle?'
 hint: 'Która tkanka składa się z dwóch typów komórek: przewodzących sygnały i wspierających?'
 answer: 'To **tkanka nerwowa**. Duże gwiaździste komórki z wypustkami (dendrytami i aksonem) to **neurony**, przystosowane do szybkiego przesyłania impulsów nerwowych. Liczne drobniejsze kropki w tle to jądra **komórek glejowych**, które odżywiają, chronią i podpierają neurony.'
+```
+
+Teraz sprawdź się przy prawdziwym obrazie: pod wirtualnym mikroskopem czeka osiem niepodpisanych preparatów.
+
+```scene
+model: biologia/mikroskop-tkanek
+title: Rozpoznaj preparat
+caption: 'Każdy krok to inny, niepodpisany preparat. Zmieniaj obiektyw i barwnik, a potem wybierz nazwę tkanki pod obrazem – scena powie, czy masz rację.'
+height: 480
+params: { tryb: rozpoznaj, preparat: chrzastka, zagadka: "1", obiektyw: 10, barwnik: he }
+controls:
+  - id: odpowiedz
+    label: To jest
+    type: choice
+    value: ''
+    options:
+      - { value: nablonek, label: nabłonek }
+      - { value: miesien-szkieletowy, label: m. szkieletowy }
+      - { value: miesien-gladki, label: m. gładki }
+      - { value: miesien-sercowy, label: m. serca }
+      - { value: kosc, label: kość }
+      - { value: chrzastka, label: chrząstka }
+      - { value: tluszczowa, label: tłuszcz }
+      - { value: krew, label: krew }
+      - { value: nerwowa, label: nerwowa }
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }]
+steps:
+  - title: Preparat 1
+    text: Przyjrzyj się tłu i jasnym okienkom. Wybierz nazwę tkanki pod obrazem.
+    state: { preparat: chrzastka, zagadka: "1", odpowiedz: '', obiektyw: 10, barwnik: he }
+  - title: Preparat 2
+    text: Zacznij od 10×, potem przełącz na 40×. Czy małe krążki mają jądra?
+    state: { preparat: krew, zagadka: "2", odpowiedz: '', obiektyw: 10, barwnik: niebieski }
+  - title: Preparat 3
+    text: Policz jądra w jednej komórce i sprawdź, gdzie leżą.
+    state: { preparat: miesien-gladki, zagadka: "3", odpowiedz: '', obiektyw: 40, barwnik: he }
+  - title: Preparat 4
+    text: Spójrz na górny brzeg preparatu. Jak ułożone są komórki?
+    state: { preparat: nablonek-migawkowy, zagadka: "4", odpowiedz: '', obiektyw: 40, barwnik: niebieski }
+  - title: Preparat 5
+    text: Zacznij od małego powiększenia i przybliżaj.
+    state: { preparat: kosc, zagadka: "5", odpowiedz: '', obiektyw: 4, barwnik: he }
+  - title: Preparat 6
+    text: Przyjrzyj się kształtowi komórek i temu, gdzie leżą jądra.
+    state: { preparat: miesien-sercowy, zagadka: "6", odpowiedz: '', obiektyw: 40, barwnik: niebieski }
+  - title: Preparat 7
+    text: Duże, jasne pola – ale gdzie są jądra?
+    state: { preparat: tluszczowa, zagadka: "7", odpowiedz: '', obiektyw: 10, barwnik: he }
+  - title: Preparat 8
+    text: Zacznij od 10×, potem przybliż komórkę w środku pola.
+    state: { preparat: nerwowa, zagadka: "8", odpowiedz: '', obiektyw: 10, barwnik: niebieski }
+parts:
+  - id: powiekszenie
+    name: Powiększenie
+    text: 'Okular razy obiektyw. Przy okularze 10× i obiektywie 40× obraz jest powiększony **400×**.'
+  - id: podzialka
+    name: Podziałka
+    text: 'Odcinek o znanej długości. Porównaj z nim komórki: erytrocyt ma ok. 7,5 µm, komórka tłuszczowa – ok. 90 µm.'
 ```
 
 ## Połącz budowę z funkcją

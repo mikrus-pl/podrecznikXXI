@@ -42,6 +42,97 @@ text: 'Zewnętrzne komórki Twojego naskórka bez przerwy obumierają i złuszcz
 
 Czy jedna, identyczna ściana sprawdzi się wszędzie? Na dłoni potrzebujesz pancerza odpornego na tarcie. Ale w płucach tlen musi błyskawicznie przenikać z powietrza do krwi – gruby pancerz udusiłby organizm! Dlatego natura tworzy dwa podstawowe warianty nabłonka: **jednowarstwowy** i **wielowarstwowy**.
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Cztery nabłonki pod mikroskopem
+caption: 'Przełączaj preparaty i obiektywy. Kółko pokazuje mniejszy wycinek niż prawdziwy mikroskop (dzięki temu komórki są lepiej widoczne), ale wielkości komórek zgadzają się z podziałką.'
+height: 470
+params: { preparat: nablonek-plaski, obiektyw: 10, barwnik: he }
+controls:
+  - id: preparat
+    label: Preparat
+    type: choice
+    value: nablonek-plaski
+    options:
+      - { value: nablonek-plaski, label: "płaski (płuco)" }
+      - { value: nablonek-walcowaty, label: "walcowaty (jelito)" }
+      - { value: nablonek-migawkowy, label: "migawkowy (tchawica)" }
+      - { value: nablonek-wielowarstwowy, label: "wielowarstwowy (skóra)" }
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Płuco przy małym powiększeniu
+    text: 'Przekrój płuca przy powiększeniu 100×. Jasne „dziury” to **pęcherzyki płucne** wypełnione powietrzem. Oddzielają je bardzo cienkie, różowe ścianki.'
+    state: { preparat: nablonek-plaski, obiektyw: 10 }
+    focus: pecherzyk
+  - title: Jedna cieniutka warstwa
+    text: 'Przy 400× widać, że ściankę pęcherzyka buduje **nabłonek jednowarstwowy płaski**: jedna warstwa cienkich komórek ze **spłaszczonymi jądrami**. Przez tak cienką ścianę tlen szybko przechodzi do krwi.'
+    state: { preparat: nablonek-plaski, obiektyw: 40 }
+    focus: jadro
+  - title: Tuż obok – naczynie włosowate
+    text: 'W ściance leży **naczynie włosowate** z krwinką. Między powietrzem a krwią są tylko cienkie komórki.'
+    state: { preparat: nablonek-plaski, obiektyw: 40 }
+    focus: naczynie
+  - title: Jelito – las kosmków
+    text: 'Przekrój jelita cienkiego przy 40×. Palczaste wypustki to **kosmki jelitowe**. Każdy kosmek pokrywa jedna warstwa komórek.'
+    state: { preparat: nablonek-walcowaty, obiektyw: 4 }
+    focus: kosmek
+  - title: Wysokie komórki i mikrokosmki
+    text: 'Przy 400× widać szczyt kosmka. Pokrywają go **wysokie, walcowate komórki** stojące ciasno jedna przy drugiej. Ich górny brzeg tworzy różowy rąbek – to **mikrokosmki**, które zwiększają powierzchnię wchłaniania.'
+    state: { preparat: nablonek-walcowaty, obiektyw: 40 }
+    focus: mikrokosmki
+  - title: Tchawica – rzęski i śluz
+    text: 'W tchawicy komórki walcowate mają na górze **rzęski**. Między nimi stoją **komórki kubkowe** pełne jasnego śluzu. Na rzęskach leży warstwa śluzu z przyklejonym pyłem.'
+    state: { preparat: nablonek-migawkowy, obiektyw: 40 }
+    focus: rzeski
+  - title: Naskórek – wiele warstw
+    text: 'Naskórek to **nabłonek wielowarstwowy**. Na dole leży **warstwa podstawna** – tu komórki się dzielą. Wyżej komórki są coraz bardziej płaskie, a na samej górze leżą martwe, **zrogowaciałe** łuski bez jąder.'
+    state: { preparat: nablonek-wielowarstwowy, obiektyw: 40 }
+    focus: warstwy
+  - title: Nabłonek nie ma naczyń
+    text: 'Naczynia krwionośne leżą dopiero **pod** nabłonkiem, w tkance łącznej. Dlatego płytkie otarcie samego naskórka nie krwawi. Teraz przejdź do „Odkrywaj” i obejrzyj wszystkie cztery nabłonki.'
+    state: { preparat: nablonek-wielowarstwowy, obiektyw: 40 }
+    focus: naczynie
+parts:
+  - id: pecherzyk
+    name: Pęcherzyk płucny
+    text: 'Jasna przestrzeń wypełniona powietrzem. Jego ściankę wyściela **nabłonek jednowarstwowy płaski**.'
+  - id: komorka-plaska
+    name: Płaska komórka nabłonka
+    text: Bardzo cienka komórka w ściance pęcherzyka. Jedna taka warstwa wystarcza, żeby tlen szybko przeszedł do krwi.
+  - id: naczynie
+    name: Naczynie krwionośne
+    text: 'Leży **pod** nabłonkiem, w tkance łącznej (w płucu – w cienkiej ściance między pęcherzykami). Sam nabłonek nie ma naczyń.'
+  - id: kosmek
+    name: Kosmek jelitowy
+    text: Palczasta wypustka ściany jelita cienkiego. Pokrywa ją jedna warstwa walcowatych komórek.
+  - id: komorki-walcowate
+    name: Komórki walcowate
+    text: Wysokie komórki ustawione ciasno, jedna przy drugiej, w jednej warstwie. Ich jądra leżą bliżej podstawy.
+  - id: mikrokosmki
+    name: Mikrokosmki
+    text: Gęsty rąbek drobnych wypustek błony na górnym brzegu komórek jelita. Wielokrotnie zwiększają powierzchnię wchłaniania.
+  - id: komorka-kubkowa
+    name: Komórka kubkowa
+    text: 'Komórka nabłonka wypełniona jasnym **śluzem**. Śluz chroni i nawilża powierzchnię, a w tchawicy łapie pył i bakterie.'
+  - id: rzeski
+    name: Rzęski
+    text: Ruchome wypustki na górze komórek nabłonka migawkowego. Falując, przesuwają śluz z pyłem w stronę gardła.
+  - id: warstwy
+    name: Wiele warstw komórek
+    text: W naskórku komórki leżą jedna na drugiej w wielu warstwach. Gruba warstwa chroni przed otarciami i wysychaniem.
+  - id: warstwa-podstawna
+    name: Warstwa podstawna
+    text: Najniższa warstwa naskórka. Jej komórki stale się dzielą i zastępują te, które złuszczają się na powierzchni.
+  - id: warstwa-rogowa
+    name: Warstwa zrogowaciała
+    text: Na samej górze leżą martwe, płaskie łuski wypełnione keratyną, bez jąder. Tworzą twardą osłonę.
+```
+
 ### Nabłonek jednowarstwowy – mistrz transportu i oczyszczania
 
 Składa się z **jednej cienkiej warstwy komórek**. Ponieważ jest cienki, łatwo przenikają przez niego gazy albo składniki pokarmowe. Zależnie od zadania jego komórki mają różne kształty i dodatki:

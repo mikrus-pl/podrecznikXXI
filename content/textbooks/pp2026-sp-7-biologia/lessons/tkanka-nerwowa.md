@@ -21,6 +21,69 @@ Jak organizm przesyła wiadomości na drugi koniec ciała w takim tempie? Krew p
 
 Głównym budulcem tkanki nerwowej jest **komórka nerwowa**, czyli **neuron**. Na pierwszy rzut oka nie przypomina ani płaskiej komórki z policzka, ani okrągłej krwinki. Wygląda raczej jak drzewo z koroną gałęzi i niesamowicie długim pniem!
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Neuron pod mikroskopem
+caption: 'Rozmaz rdzenia kręgowego. Duże komórki to neurony, drobne ciemne kropki – jądra komórek glejowych. Wypustki neuronu biegną daleko poza pole widzenia.'
+height: 470
+params: { preparat: nerwowa, obiektyw: 10, barwnik: he }
+controls:
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Gwiazdy wśród kropek
+    text: 'Przy powiększeniu 100× widać kilka dużych, **gwiaździstych** komórek – to neurony. Wokół nich rozsiane są setki drobnych kropek.'
+    state: { obiektyw: 10, barwnik: he }
+  - title: Ciało komórki
+    text: 'Przy 400×: środek neuronu to **ciało komórki**. Ciemne grudki w cytozolu to miejsca, w których powstają białka.'
+    state: { obiektyw: 40 }
+    focus: cialo-komorki
+  - title: Jądro
+    text: 'W ciele komórki leży duże, jasne **jądro** z ciemnym jąderkiem.'
+    state: { obiektyw: 40 }
+    focus: jadro-neuronu
+  - title: Dendryty
+    text: 'Od ciała odchodzi wiele krótkich, rozgałęzionych wypustek – **dendrytów**. Odbierają sygnały i prowadzą je do ciała komórki.'
+    state: { obiektyw: 40 }
+    focus: dendryty
+  - title: Akson
+    text: 'Jedna wypustka jest inna: cienka, równa i bardzo długa – to **akson**. Zaczyna się jaśniejszym stożkiem i biegnie daleko poza pole widzenia.'
+    state: { obiektyw: 40 }
+    focus: akson
+  - title: Komórki glejowe
+    text: 'Drobne ciemne kropki to jądra **komórek glejowych**. Kilka z nich przylega do samego neuronu.'
+    state: { obiektyw: 40 }
+    focus: glej
+  - title: Czego tu nie widać?
+    text: 'W tym preparacie nie widać osłonki mielinowej ani synaps – potrzebne są inne barwniki albo mikroskop elektronowy. Ich budowę opisują następne akapity.'
+    state: { obiektyw: 10, barwnik: niebieski }
+parts:
+  - id: cialo-komorki
+    name: Ciało komórki
+    text: Środek neuronu z jądrem. Ciemne grudki w cytozolu to miejsca wytwarzania białek.
+  - id: jadro-neuronu
+    name: Jądro
+    text: Duże, jasne jądro z wyraźnym, ciemnym jąderkiem.
+  - id: dendryty
+    name: Dendryt
+    text: Krótka, rozgałęziona wypustka. Dendryty odbierają sygnały i prowadzą je do ciała komórki.
+  - id: akson
+    name: Akson
+    text: Jedna długa, cienka i równa wypustka. Prowadzi impuls od ciała komórki – czasem na odległość ponad metra.
+  - id: glej
+    name: Komórki glejowe
+    text: Drobne ciemne kropki to ich jądra. Komórki glejowe odżywiają, chronią i podpierają neurony.
+```
+
 Ten nietypowy kształt nie jest przypadkiem – został całkowicie podporządkowany przesyłaniu **impulsów nerwowych** (szybkich sygnałów elektrycznych) na duże odległości. Niektóre neurony w ciele człowieka mają długość ponad **1 metra** – ich początek leży w dolnej części kręgosłupa, a koniec dociera aż do palców stopy!
 
 W każdym typowym neuronie wyróżniamy pięć kluczowych elementów:

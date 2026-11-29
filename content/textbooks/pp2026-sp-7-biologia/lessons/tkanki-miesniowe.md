@@ -51,6 +51,91 @@ text: 'Komórki mięśniowe potrafią się aktywnie **skurczyć** (skrócić i p
 
 Jedno zadanie – kurczenie się – ale trzy zupełnie różne potrzeby w ciele: szybki bieg, powolne przesuwanie pokarmu w jelitach i nieprzerwane pompowanie krwi. Dlatego u człowieka istnieją **trzy rodzaje tkanki mięśniowej**.
 
+```scene
+model: biologia/mikroskop-tkanek
+title: Trzy tkanki mięśniowe pod mikroskopem
+caption: 'Porównaj kształt komórek, położenie jąder i prążki. Prążki widać dopiero przy obiektywie 40×. Kolory nadał barwnik – przełącz go: kształty zostają te same.'
+height: 470
+params: { preparat: miesien-szkieletowy, obiektyw: 10, barwnik: he }
+controls:
+  - id: preparat
+    label: Preparat
+    type: choice
+    value: miesien-szkieletowy
+    options:
+      - { value: miesien-szkieletowy, label: szkieletowa }
+      - { value: miesien-gladki, label: gładka }
+      - { value: miesien-sercowy, label: serca }
+  - id: obiektyw
+    label: Obiektyw
+    type: choice
+    value: 10
+    options: [{ value: 4, label: "4×" }, { value: 10, label: "10×" }, { value: 40, label: "40×" }]
+  - id: barwnik
+    label: Barwnik
+    type: choice
+    value: he
+    options: [{ value: he, label: róż i fiolet }, { value: niebieski, label: błękit }]
+  - { id: podpisy, label: Podpisy, type: toggle, value: true }
+steps:
+  - title: Długie włókna
+    text: 'Mięsień szkieletowy przy powiększeniu 100×. Przez całe pole biegną grube, równoległe **włókna mięśniowe**. Każde włókno to jedna, bardzo długa komórka.'
+    state: { preparat: miesien-szkieletowy, obiektyw: 10 }
+    focus: wlokno
+  - title: Wiele jąder przy brzegu
+    text: 'Ciemne kreski przy krawędziach włókien to **jądra**. Jedno włókno ma ich bardzo wiele i wszystkie leżą tuż pod błoną komórkową.'
+    state: { preparat: miesien-szkieletowy, obiektyw: 10 }
+    focus: jadra-brzezne
+  - title: Poprzeczne prążki
+    text: 'Przy 400× na włóknach widać gęste **poprzeczne prążki** – na przemian jasne i ciemne pasy. To równo ułożone włókna białkowe, które podczas skurczu wsuwają się między siebie.'
+    state: { preparat: miesien-szkieletowy, obiektyw: 40 }
+    focus: prazki
+  - title: Mięsień gładki – wrzeciona
+    text: 'Ściana jelita przy 400×. Komórki są krótkie i **wrzecionowate** – grube pośrodku, zwężone na końcach. Prążków nie ma, dlatego ta tkanka nazywa się gładka.'
+    state: { preparat: miesien-gladki, obiektyw: 40 }
+    focus: komorka-wrzecionowata
+  - title: Jedno jądro w środku
+    text: 'Każda komórka gładka ma **jedno wydłużone jądro**, które leży pośrodku komórki.'
+    state: { preparat: miesien-gladki, obiektyw: 40 }
+    focus: jadro-srodkowe
+  - title: Serce – komórki się rozgałęziają
+    text: 'Mięsień serca przy 400×. Komórki mają prążki jak mięsień szkieletowy, ale są krótsze i **rozgałęziają się**, łącząc z sąsiadkami w sieć.'
+    state: { preparat: miesien-sercowy, obiektyw: 40 }
+    focus: komorka-serca
+  - title: Wstawki
+    text: 'Ciemne kreski w poprzek komórek to **wstawki** – połączenia sąsiednich komórek. Przez nie sygnał do skurczu przechodzi z komórki na komórkę. Jądro (czasem dwa) leży w środku komórki.'
+    state: { preparat: miesien-sercowy, obiektyw: 40 }
+    focus: wstawka
+  - title: Twoja kolej
+    text: 'Przełączaj preparaty przy 40× i zadawaj dwa pytania: **czy są prążki?** i **gdzie leżą jądra?** Te dwie odpowiedzi wystarczą, żeby rozpoznać każdą z trzech tkanek.'
+    state: { preparat: miesien-szkieletowy, obiektyw: 40 }
+parts:
+  - id: wlokno
+    name: Włókno mięśniowe
+    text: Jedna, bardzo długa komórka mięśnia szkieletowego (nawet kilka centymetrów). Ma kształt walca.
+  - id: jadra-brzezne
+    name: Jądra przy błonie
+    text: Włókno szkieletowe ma wiele jąder. Wszystkie leżą na brzegu, tuż pod błoną komórkową.
+  - id: prazki
+    name: Poprzeczne prążki
+    text: Jasne i ciemne pasy w poprzek komórki. To równo ułożone włókna białkowe. Prążki ma mięsień szkieletowy i mięsień serca.
+  - id: komorka-wrzecionowata
+    name: Komórka wrzecionowata
+    text: Krótka komórka mięśnia gładkiego – gruba pośrodku, zwężona na końcach, bez prążków.
+  - id: jadro-srodkowe
+    name: Jedno jądro pośrodku
+    text: Komórka mięśnia gładkiego ma jedno wydłużone jądro, leżące w środku komórki.
+  - id: komorka-serca
+    name: Komórka mięśnia serca
+    text: Krótsza niż włókno szkieletowe, z prążkami. Rozgałęzia się i łączy z sąsiednimi komórkami.
+  - id: wstawka
+    name: Wstawka
+    text: Ciemna, poprzeczna kreska – połączenie dwóch komórek serca. Przez wstawki sygnał do skurczu przechodzi błyskawicznie.
+  - id: jadra-serca
+    name: Jądro komórki serca
+    text: Jedno (czasem dwa) jądro leży w środku komórki, a nie przy brzegu.
+```
+
 ### 1. Tkanka mięśniowa poprzecznie prążkowana szkieletowa
 
 To mięśnie, które poruszają Twoimi kośćmi (np. biceps, mięśnie ud, brzucha, grzbietu), a także mięśnie twarzy czy języka.
