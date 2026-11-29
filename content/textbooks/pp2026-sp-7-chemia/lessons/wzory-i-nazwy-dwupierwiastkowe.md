@@ -20,6 +20,75 @@ W poprzedniej lekcji każdy atom dostał swoją „liczbę rąk” (wartościowo
 
 W każdym związku dwupierwiastkowym obowiązuje prosta zasada równowagi: **wszystkie „ręce” (połączenia) atomów pierwszego pierwiastka muszą chwycić wszystkie „ręce” atomów drugiego pierwiastka** – żadne połączenie nie może zostać wolne.
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Metoda rąk i metoda krzyżowa
+caption: 'Kreski przy kulkach to ręce atomów – tyle, ile wynosi wartościowość. Dobierz liczby atomów (− i +), aż żadna ręka nie zostanie wolna: scena poda wzór, skróci go, jeśli trzeba, i nazwie związek. Gdy pierwszy pierwiastek to metal, związek jest jonowy, a kreski to tylko rachunek rąk.'
+height: 460
+params: { tryb: rece, para: C(IV)-O, na: 1, nb: 1 }
+controls:
+  - id: para
+    label: Pierwiastki
+    type: choice
+    value: C(IV)-O
+    options:
+      - { value: C(IV)-O, label: 'węgiel (IV) i tlen' }
+      - { value: C(II)-O, label: 'węgiel (II) i tlen' }
+      - { value: S(IV)-O, label: 'siarka (IV) i tlen' }
+      - { value: S(VI)-O, label: 'siarka (VI) i tlen' }
+      - { value: N(III)-O, label: 'azot (III) i tlen' }
+      - { value: N(V)-O, label: 'azot (V) i tlen' }
+      - { value: P(V)-O, label: 'fosfor (V) i tlen' }
+      - { value: Na-O, label: 'sód i tlen' }
+      - { value: Mg-O, label: 'magnez i tlen' }
+      - { value: Al-O, label: 'glin i tlen' }
+      - { value: Fe(III)-O, label: 'żelazo (III) i tlen' }
+      - { value: Ca-Cl, label: 'wapń i chlor' }
+      - { value: Al-Cl, label: 'glin i chlor' }
+  - { id: krzyz, label: Pokaż metodę krzyżową, type: toggle, value: false }
+steps:
+  - title: 'Węgiel(IV) i jeden tlen'
+    text: 'Węgiel ma $4$ ręce, tlen $2$. Jeden tlen zajmuje tylko dwie ręce węgla – dwie zostają wolne.'
+    state: { para: C(IV)-O, na: 1, nb: 1, krzyz: false }
+  - title: 'CO₂'
+    text: 'Dwa atomy tlenu zajmują wszystkie $4$ ręce węgla: $2 \cdot 2 = 4$. Wzór $\text{CO}_2$, nazwa – **tlenek węgla(IV)** (węgiel ma zmienną wartościowość, więc nawias).'
+    state: { para: C(IV)-O, na: 1, nb: 2, krzyz: false }
+  - title: 'Glin i tlen: 3 ≠ 2'
+    text: 'Jeden glin ($3$ ręce) i jeden tlen ($2$ ręce) do siebie nie pasują – jedna ręka glinu zostaje wolna.'
+    state: { para: Al-O, na: 1, nb: 1, krzyz: false }
+  - title: 'Al₂O₃'
+    text: 'Najmniejsza wspólna wielokrotność $3$ i $2$ to $6$: dwa atomy glinu ($2 \cdot 3$) i trzy atomy tlenu ($3 \cdot 2$). Nazwa – **tlenek glinu**, bez nawiasu: glin ma stałą wartościowość.'
+    state: { para: Al-O, na: 2, nb: 3, krzyz: false }
+  - title: Metoda krzyżowa
+    text: 'Skrót rachunkowy: wartościowość węgla (IV) idzie do indeksu tlenu, wartościowość tlenu (II) – do indeksu węgla. Wychodzi $\text{C}_2\text{O}_4$, a po skróceniu przez $2$ – $\text{CO}_2$.'
+    state: { para: C(IV)-O, na: 1, nb: 2, krzyz: true }
+  - title: Dlaczego trzeba skracać?
+    text: 'Ułóż $2$ atomy węgla i $4$ tlenu: ręce też się zgadzają, ale powstają **dwie takie same** cząsteczki $\text{CO}_2$. Wzór podaje najprostszy stosunek.'
+    state: { para: C(IV)-O, na: 2, nb: 4, krzyz: false }
+  - title: 'N₂O₅ – bez skracania'
+    text: 'Azot(V) i tlen(II): na krzyż $\text{N}_2\text{O}_5$. Liczby $2$ i $5$ nie mają wspólnego dzielnika, więc wzór zostaje. Nazwa: **tlenek azotu(V)**.'
+    state: { para: N(V)-O, na: 2, nb: 5, krzyz: true }
+  - title: Twoja kolej
+    text: 'Wapń i chlor. Dobierz liczby atomów, potem włącz metodę krzyżową i sprawdź, czy daje ten sam wzór. Czy w nazwie będzie nawias?'
+    state: { para: Ca-Cl, na: 1, nb: 1, krzyz: false }
+parts:
+  - id: rysunek
+    name: Atomy i ich ręce
+    text: 'Kulki to atomy, kreski – ich ręce: tyle, ile wynosi wartościowość. Dwie kreski między tymi samymi atomami to wiązanie podwójne. Wolna ręka ma kółeczko na końcu.'
+  - id: bilans
+    name: Rachunek rąk
+    text: 'Liczba atomów razy wartościowość – osobno dla każdego pierwiastka. Wzór jest dobry, gdy obie liczby są równe.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się dopiero wtedy, gdy żadna ręka nie jest wolna. Wzór podaje najprostszy stosunek atomów.'
+  - id: licznik-a
+    name: Atomy pierwszego pierwiastka
+    text: 'Przyciski − i + odejmują albo dodają jeden atom pierwiastka zapisanego we wzorze na pierwszym miejscu.'
+  - id: licznik-b
+    name: Atomy drugiego pierwiastka
+    text: 'Tak samo dla pierwiastka zapisanego na drugim miejscu.'
+```
+
 ### Metoda „rąk” (intuicyjna)
 
 Sprawdźmy ją na dwóch przykładach:
@@ -112,6 +181,49 @@ Wystarczy podstawić znaną wartościowość tlenu ($\text{II}$) albo wodoru ($\
 ### Sposób B: Z modelu cząsteczki albo ze wzoru strukturalnego (liczenie kresek!)
 
 A co zrobić, gdy związek składa się z **trzech pierwiastków** – jak kwasy $\text{HNO}_3$, $\text{H}_2\text{SO}_4$ czy $\text{CH}_3\text{COOH}$? Wtedy nie stosujemy metody krzyżowej, lecz patrzymy na **wzór strukturalny** (albo model kulkowo-pręcikowy) i po prostu **liczymy wszystkie kreski wychodzące bezpośrednio z badanego atomu**!
+
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Wartościowość policzona z kresek
+caption: 'Liczymy wszystkie kreski wychodzące z badanego atomu – wiązanie podwójne to 2 kreski. Przyciski ◀ i „dalej” budują wzór etapami; ostatni etap podpisuje liczbę kresek przy atomach (wodór ma zawsze 1). Wzór strukturalny to płaski schemat – nie pokazuje kształtu cząsteczki.'
+height: 460
+params: { tryb: struktura, czasteczka: hno3, etap: 3 }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: hno3
+    options:
+      - { value: hno3, label: HNO₃ }
+      - { value: h2so4, label: H₂SO₄ }
+      - { value: ch3cooh, label: CH₃COOH }
+steps:
+  - title: Ile rąk ma każdy atom?
+    text: 'W kwasie azotowym(V) azot ma $5$ rąk, każdy tlen $2$, wodór $1$. Ręce wyciągają się do sąsiadów.'
+    state: { czasteczka: hno3, etap: 0 }
+  - title: 'Azot w HNO₃'
+    text: 'Gotowy wzór. Przy azocie: $1$ kreska do grupy $-\text{O}-\text{H}$ i po $2$ do dwóch pozostałych tlenów: $1 + 2 + 2 = 5$ – wartościowość **V**.'
+    state: { czasteczka: hno3, etap: 3 }
+  - title: 'Siarka w H₂SO₄'
+    text: 'Przy siarce: $1 + 1 + 2 + 2 = 6$ kresek – wartościowość **VI**. Każdy tlen ma $2$ kreski, każdy wodór $1$.'
+    state: { czasteczka: h2so4, etap: 3 }
+  - title: Dwa węgle w kwasie octowym
+    text: 'Lewy węgiel: $3$ kreski do wodorów i $1$ do drugiego węgla. Prawy: $1 + 2 + 1$. Oba mają po $4$ kreski – wartościowość **IV**.'
+    state: { czasteczka: ch3cooh, etap: 3 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+```
 
 Spójrz na trzy najważniejsze przykłady:
 

@@ -102,6 +102,61 @@ Z całego wydarzenia wybierz **jeden konkretny przykład zastosowania chemii** w
 2. **Energetyka i klimat:** np. akumulatory litowo-jonowe i sodowo-jonowe do magazynowania energii z wiatru i słońca, ogniwa paliwowe zasilane wodorem ($\text{H}_2$), nowoczesne materiały na panele fotowoltaiczne, biopaliwa (np. etanol $\text{C}_2\text{H}_5\text{OH}$).
 3. **Ochrona środowiska:** np. stacje uzdatniania wody i oczyszczalnie ścieków, katalizatory ograniczające emisję tlenków azotu i tlenku węgla(II) ze spalin, wychwytywanie $\text{CO}_2$, chemiczny recykling tworzyw sztucznych i biodegradowalne opakowania.
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Wzór na prezentację
+caption: 'Pomoc do wystąpienia: zbuduj na oczach klasy wzór substancji, o której opowiadasz. Przyciski ◀ i „dalej” prowadzą od atomów z rękami do gotowego wzoru strukturalnego i kontroli kresek. Cząsteczkę wybierzesz z listy pod rysunkiem.'
+height: 460
+params: { tryb: struktura, czasteczka: co2, etap: 0 }
+controls:
+  - id: czasteczka
+    label: Substancja
+    type: choice
+    value: co2
+    options:
+      - { value: co2, label: 'CO₂ – wychwytywanie dwutlenku węgla' }
+      - { value: h2, label: 'H₂ – ogniwa paliwowe' }
+      - { value: c2h5oh, label: 'C₂H₅OH – biopaliwo' }
+      - { value: co, label: 'CO – tlenek węgla(II) w spalinach' }
+      - { value: so2, label: 'SO₂ – spalanie zasiarczonego węgla' }
+      - { value: h2o, label: 'H₂O – uzdatnianie wody' }
+steps:
+  - title: 'Pokaz, krok 1: atomy'
+    text: 'Zacznij od atomów: węgiel ma $4$ ręce, każdy tlen $2$. Zapytaj klasę, jak je połączyć.'
+    state: { czasteczka: co2, etap: 0 }
+  - title: 'Krok 2: pojedyncze kreski'
+    text: 'Pierwsze kreski łączą sąsiadów – ale ręce jeszcze zostają wolne.'
+    state: { czasteczka: co2, etap: 1 }
+  - title: 'Krok 3: wiązania podwójne'
+    text: 'Wolne ręce łączą się w drugie kreski: $\text{O}=\text{C}=\text{O}$.'
+    state: { czasteczka: co2, etap: 2 }
+  - title: 'Krok 4: kontrola'
+    text: 'Na koniec policz z klasą kreski przy każdym atomie. Tak wygląda cząsteczka, którą chemicy próbują wychwytywać ze spalin.'
+    state: { czasteczka: co2, etap: 3 }
+  - title: 'Energetyka: wodór'
+    text: 'Wodór $\text{H}_2$ zasila ogniwa paliwowe. Jego wzór to jedna kreska: $\text{H}-\text{H}$.'
+    state: { czasteczka: h2, etap: 3 }
+  - title: 'Biopaliwo: etanol'
+    text: 'Etanol $\text{C}_2\text{H}_5\text{OH}$ – dwa węgle w łańcuchu i grupa $-\text{O}-\text{H}$ na końcu.'
+    state: { czasteczka: c2h5oh, etap: 3 }
+  - title: Twoja kolej
+    text: 'Wybierz z listy substancję związaną z Twoim wydarzeniem i przećwicz pokaz od pierwszego etapu.'
+    state: { czasteczka: so2, etap: 0 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+```
+
 ```callout
 kind: wskazowka
 title: Sprawdzony schemat 4-minutowego wystąpienia

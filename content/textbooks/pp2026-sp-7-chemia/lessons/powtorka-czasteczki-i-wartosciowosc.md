@@ -44,6 +44,60 @@ I w drugą stronę – **odczytywanie jonów ze wzoru sumarycznego**:
 - $\text{CaCl}_2$ tworzą kationy wapnia $\text{Ca}^{2+}$ i aniony chlorkowe $\text{Cl}^-$ (w stosunku $1 : 2$).
 - $\text{Na}_2\text{S}$ tworzą kationy sodu $\text{Na}^+$ i aniony siarczkowe $\text{S}^{2-}$ (w stosunku $2 : 1$).
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: 'Przypomnij i sprawdź: bilans ładunków'
+caption: 'Żetony + i − łączą się w pary; żeton bez pary ma przerywaną obwódkę. Najpierw przypomnienie, potem pytanie – odpowiedź jest w następnym kroku, ale możesz ją wcześniej ułożyć przyciskami − i +.'
+height: 460
+params: { tryb: jony, kation: Na+, anion: Cl-, kationy: 1, aniony: 1 }
+controls:
+  - id: kation
+    label: Kation
+    type: choice
+    value: Na+
+    options:
+      - { value: Na+, label: Na⁺ }
+      - { value: Mg2+, label: Mg²⁺ }
+      - { value: Al3+, label: Al³⁺ }
+  - id: anion
+    label: Anion
+    type: choice
+    value: Cl-
+    options:
+      - { value: Cl-, label: Cl⁻ }
+      - { value: O2-, label: O²⁻ }
+      - { value: S2-, label: S²⁻ }
+steps:
+  - title: 'Przypomnij: NaCl'
+    text: 'Ładunki $+1$ i $-1$ znoszą się w stosunku $1 : 1$.'
+    state: { kation: Na+, anion: Cl-, kationy: 1, aniony: 1 }
+  - title: 'Przypomnij: MgCl₂'
+    text: 'Na jeden jon $+2$ potrzeba dwóch jonów $-1$.'
+    state: { kation: Mg2+, anion: Cl-, kationy: 1, aniony: 2 }
+  - title: 'Sprawdź: Al³⁺ i S²⁻'
+    text: 'Jaki wzór ma związek z kationów $\text{Al}^{3+}$ i anionów $\text{S}^{2-}$? Ułóż go przyciskami, zanim przejdziesz dalej.'
+    state: { kation: Al3+, anion: S2-, kationy: 1, aniony: 1 }
+  - title: 'Odpowiedź: Al₂S₃'
+    text: 'Najmniejsza wspólna wielokrotność $3$ i $2$ to $6$: $2 \cdot (+3) + 3 \cdot (-2) = 0$. Wzór $\text{Al}_2\text{S}_3$ – siarczek glinu.'
+    state: { kation: Al3+, anion: S2-, kationy: 2, aniony: 3 }
+parts:
+  - id: jony
+    name: Jony i żetony ładunku
+    text: 'Kationy u góry, aniony u dołu. Każdy żeton to jeden ładunek; linia łączy parę „+” i „−”, które się znoszą. Żeton bez pary ma przerywaną obwódkę.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Liczba jonów razy ładunek – dla kationów i anionów razem. W związku jonowym suma musi wynosić 0.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się, gdy suma ładunków wynosi 0: kation pierwszy, bez znaków ładunku, w najprostszym stosunku jonów.'
+  - id: kationy
+    name: Liczba kationów
+    text: 'Przyciski − i + odejmują albo dodają jeden kation.'
+  - id: aniony
+    name: Liczba anionów
+    text: 'Przyciski − i + odejmują albo dodają jeden anion.'
+```
+
 ## 3. Wartościowość i nazewnictwo związków dwupierwiastkowych
 
 **Wartościowość** w cząsteczce to liczba połączeń (kresek), jakie tworzy atom z innymi atomami, a w jonie prostym odpowiada wartości liczbowej jego ładunku (np. $\text{Mg}^{2+}$ ma wartościowość II, $\text{Al}^{3+}$ – III, $\text{Cl}^-$ – I, $\text{O}^{2-}$ – II).
@@ -78,6 +132,53 @@ W tlenkach znamy wartościowość tlenu (**II**). Obliczamy łączny „budżet�
 - W $\text{SO}_3$: 3 atomy tlenu × II = 6; jest 1 atom siarki → $6 : 1 = 6$, czyli siarka ma wartościowość **VI**.
 - W $\text{P}_2\text{O}_5$: 5 atomów tlenu × II = 10; dzielimy na 2 atomy fosforu → $10 : 2 = 5$, czyli fosfor ma wartościowość **V**.
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: 'Przypomnij i sprawdź: reguła krzyża'
+caption: 'Ręce atomów (kreski) muszą się wszystkie połączyć. Włącz metodę krzyżową, żeby zobaczyć skrót rachunkowy. Odpowiedź na pytanie jest w następnym kroku.'
+height: 460
+params: { tryb: rece, para: C(IV)-O, na: 1, nb: 2 }
+controls:
+  - id: para
+    label: Pierwiastki
+    type: choice
+    value: C(IV)-O
+    options:
+      - { value: C(IV)-O, label: 'węgiel (IV) i tlen' }
+      - { value: N(III)-O, label: 'azot (III) i tlen' }
+      - { value: Na-O, label: 'sód i tlen' }
+  - { id: krzyz, label: Pokaż metodę krzyżową, type: toggle, value: true }
+steps:
+  - title: 'Przypomnij: C₂O₄ → CO₂'
+    text: 'Węgiel IV i tlen II „na krzyż” dają $\text{C}_2\text{O}_4$, a po skróceniu przez $2$ – $\text{CO}_2$, tlenek węgla(IV).'
+    state: { para: C(IV)-O, na: 1, nb: 2, krzyz: true }
+  - title: 'Przypomnij: bez nawiasu'
+    text: 'Sód ma stałą wartościowość I, więc $\text{Na}_2\text{O}$ to po prostu tlenek sodu.'
+    state: { para: Na-O, na: 2, nb: 1, krzyz: true }
+  - title: 'Sprawdź: azot(III) i tlen'
+    text: 'Ile atomów azotu i tlenu potrzeba, gdy azot ma wartościowość III? Jak brzmi nazwa? Ułóż wzór przyciskami.'
+    state: { para: N(III)-O, na: 1, nb: 1, krzyz: false }
+  - title: 'Odpowiedź: N₂O₃'
+    text: 'Na krzyż $\text{N}_2\text{O}_3$ – liczby $2$ i $3$ się nie skracają. Ręce: $2 \cdot 3 = 3 \cdot 2 = 6$. Nazwa: **tlenek azotu(III)** (azot ma zmienną wartościowość).'
+    state: { para: N(III)-O, na: 2, nb: 3, krzyz: true }
+parts:
+  - id: rysunek
+    name: Atomy i ich ręce
+    text: 'Kulki to atomy, kreski – ich ręce: tyle, ile wynosi wartościowość. Dwie kreski między tymi samymi atomami to wiązanie podwójne. Wolna ręka ma kółeczko na końcu.'
+  - id: bilans
+    name: Rachunek rąk
+    text: 'Liczba atomów razy wartościowość – osobno dla każdego pierwiastka. Wzór jest dobry, gdy obie liczby są równe.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się dopiero wtedy, gdy żadna ręka nie jest wolna. Wzór podaje najprostszy stosunek atomów.'
+  - id: licznik-a
+    name: Atomy pierwszego pierwiastka
+    text: 'Przyciski − i + odejmują albo dodają jeden atom pierwiastka zapisanego we wzorze na pierwszym miejscu.'
+  - id: licznik-b
+    name: Atomy drugiego pierwiastka
+    text: 'Tak samo dla pierwiastka zapisanego na drugim miejscu.'
+```
+
 ## 4. Wzory strukturalne: trzy wzorcowe szablony
 
 Wszystkie 21 wymaganych wzorów strukturalnych opiera się na tych samych trzech szablonach:
@@ -90,6 +191,59 @@ Wszystkie 21 wymaganych wzorów strukturalnych opiera się na tych samych trzech
    N≡N                      O=N=O                  H-C-C-O-H
                                                      | |
                                                      H H
+```
+
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: 'Przypomnij i sprawdź: wzory strukturalne'
+caption: 'Przyciski ◀ i „dalej” budują wzór etapami: atomy z rękami, kreski pojedyncze, wielokrotne i kontrola. W krokach „Sprawdź” spróbuj odpowiedzieć bez podpowiedzi – rozwiązanie jest w następnym kroku.'
+height: 460
+params: { tryb: struktura, czasteczka: hno3, etap: 3 }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: hno3
+    options:
+      - { value: hno3, label: HNO₃ }
+      - { value: h2so4, label: H₂SO₄ }
+      - { value: c2h5oh, label: C₂H₅OH }
+      - { value: alkan, label: 'alkan (łańcuch)' }
+steps:
+  - title: 'Przypomnij: kwas tlenowy'
+    text: 'W $\text{HNO}_3$ wodór łączy się z tlenem (mostek $\text{H}-\text{O}-$), a pozostałe tleny – wiązaniem podwójnym.'
+    state: { czasteczka: hno3, etap: 3 }
+  - title: 'Sprawdź: H₂SO₄'
+    text: 'Ile mostków $\text{H}-\text{O}-$, ile grup $=\text{O}$ i ile kresek będzie przy siarce?'
+    state: { czasteczka: h2so4, etap: 0 }
+  - title: 'Odpowiedź: 6 kresek'
+    text: 'Dwa mostki i dwie grupy $=\text{O}$: $1 + 1 + 2 + 2 = 6$ – siarka **VI**.'
+    state: { czasteczka: h2so4, etap: 3 }
+  - title: 'Przypomnij: związek węgla'
+    text: 'W etanolu każdy węgiel ma $4$ kreski, a grupa $-\text{O}-\text{H}$ siedzi na końcu łańcucha.'
+    state: { czasteczka: c2h5oh, etap: 3 }
+  - title: 'Sprawdź: trzy węgle'
+    text: 'Policz atomy wodoru w tym alkanie. Jaki ma wzór sumaryczny?'
+    state: { czasteczka: alkan, n: 3, etap: 3, zagadka: true }
+  - title: 'Odpowiedź: C₃H₈'
+    text: 'Skrajne węgle mają po $3$ wodory, środkowy $2$: $3 + 2 + 3 = 8$. To propan $\text{C}_3\text{H}_8$.'
+    state: { czasteczka: alkan, n: 3, etap: 3 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+  - id: lancuch
+    name: Atomy węgla w łańcuchu
+    text: 'Przyciski − i + skracają albo wydłużają łańcuch o jeden atom węgla.'
 ```
 
 ```callout

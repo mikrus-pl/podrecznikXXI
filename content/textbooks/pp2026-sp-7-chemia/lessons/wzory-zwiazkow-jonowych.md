@@ -29,6 +29,75 @@ Zanim ułożymy pierwsze wzory, zapamiętaj trzy proste zasady zapisu:
 2. W gotowym wzorze związku jonowego **nie piszemy już znaków $+$ ani $-$** (ani ładunków w indeksie górnym) – cały związek jest już elektrycznie obojętny.
 3. Indeksu dolnego równego **$1$** nie zapisujemy.
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Układanka ładunków
+caption: 'Każdy jon ma tyle żetonów + albo −, ile wynosi jego ładunek. Żetony łączą się w pary; żeton bez pary ma przerywaną obwódkę. Przyciskami − i + dobieraj liczbę kationów i anionów – gdy suma wyjdzie 0, pojawi się wzór, zawsze w najprostszym stosunku jonów.'
+height: 460
+params: { tryb: jony, kation: Na+, anion: Cl-, kationy: 1, aniony: 1 }
+controls:
+  - id: kation
+    label: Kation
+    type: choice
+    value: Na+
+    options:
+      - { value: Na+, label: Na⁺ }
+      - { value: K+, label: K⁺ }
+      - { value: Mg2+, label: Mg²⁺ }
+      - { value: Ca2+, label: Ca²⁺ }
+      - { value: Al3+, label: Al³⁺ }
+      - { value: Fe2+, label: Fe²⁺ }
+      - { value: Fe3+, label: Fe³⁺ }
+  - id: anion
+    label: Anion
+    type: choice
+    value: Cl-
+    options:
+      - { value: Cl-, label: Cl⁻ }
+      - { value: Br-, label: Br⁻ }
+      - { value: O2-, label: O²⁻ }
+      - { value: S2-, label: S²⁻ }
+      - { value: N3-, label: N³⁻ }
+steps:
+  - title: 'Na⁺ i Cl⁻'
+    text: 'Jeden żeton „+” i jeden „−” tworzą parę. Suma $(+1) + (-1) = 0$, więc wzór to $\text{NaCl}$.'
+    state: { kation: Na+, anion: Cl-, kationy: 1, aniony: 1 }
+  - title: 'Mg²⁺ i jeden Cl⁻'
+    text: 'Kation magnezu ma dwa żetony „+”, a anion chlorkowy tylko jeden „−”. Jeden żeton „+” zostaje bez pary: suma $+1$.'
+    state: { kation: Mg2+, anion: Cl-, kationy: 1, aniony: 1 }
+  - title: 'MgCl₂'
+    text: 'Drugi anion $\text{Cl}^-$ zamyka bilans: $1 \cdot (+2) + 2 \cdot (-1) = 0$. Wzór: $\text{MgCl}_2$.'
+    state: { kation: Mg2+, anion: Cl-, kationy: 1, aniony: 2 }
+  - title: 'Na₂O'
+    text: 'Teraz odwrotnie: anion $\text{O}^{2-}$ ma dwa żetony „−”, więc potrzebuje **dwóch** kationów $\text{Na}^+$.'
+    state: { kation: Na+, anion: O2-, kationy: 2, aniony: 1 }
+  - title: 'Al³⁺ i O²⁻'
+    text: 'Najmniejsza wspólna wielokrotność $3$ i $2$ to $6$: dwa kationy $\text{Al}^{3+}$ dają $+6$, trzy aniony $\text{O}^{2-}$ dają $-6$. Wzór: $\text{Al}_2\text{O}_3$.'
+    state: { kation: Al3+, anion: O2-, kationy: 2, aniony: 3 }
+  - title: Skracamy do najprostszego stosunku
+    text: 'Dwa $\text{Ca}^{2+}$ i dwa $\text{S}^{2-}$ też dają sumę $0$, ale wzór podaje **najprostszy** stosunek: $2 : 2 \to 1 : 1$, czyli $\text{CaS}$, a nie $\text{Ca}_2\text{S}_2$.'
+    state: { kation: Ca2+, anion: S2-, kationy: 2, aniony: 2 }
+  - title: Twoja kolej
+    text: 'Kation $\text{Al}^{3+}$ i anion $\text{S}^{2-}$. Ile kationów i ile anionów potrzeba, żeby suma ładunków wyniosła $0$?'
+    state: { kation: Al3+, anion: S2-, kationy: 1, aniony: 1 }
+parts:
+  - id: jony
+    name: Jony i żetony ładunku
+    text: 'Kationy u góry, aniony u dołu. Każdy żeton to jeden ładunek; linia łączy parę „+” i „−”, które się znoszą. Żeton bez pary ma przerywaną obwódkę.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Liczba jonów razy ładunek – dla kationów i anionów razem. W związku jonowym suma musi wynosić 0.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się, gdy suma ładunków wynosi 0: kation pierwszy, bez znaków ładunku, w najprostszym stosunku jonów.'
+  - id: kationy
+    name: Liczba kationów
+    text: 'Przyciski − i + odejmują albo dodają jeden kation.'
+  - id: aniony
+    name: Liczba anionów
+    text: 'Przyciski − i + odejmują albo dodają jeden anion.'
+```
+
 Prześledź pięć najważniejszych wariantów układanki ładunków w tabeli poniżej:
 
 | Kation i anion | Bilans ładunków (ma wyjść $0$) | Liczba kationów i anionów | Gotowy wzór |
@@ -72,6 +141,57 @@ text: 'Układ okresowy bardzo ułatwia zapamiętanie ładunków prostych jonów:
 A teraz odwróćmy zagadkę! Masz przed sobą gotowy wzór dwupierwiastkowego związku jonowego – na przykład $\text{CaCl}_2$, $\text{K}_2\text{O}$ albo $\text{Fe}_2\text{O}_3$ – i chcesz wymienić jony, które go budują. Jak to zrobić bez zgadywania?
 
 Klucz jest prosty: **wykorzystaj znany ładunek jednego z jonów** (zwykle anionu albo metalu z grupy 1 lub 2) i oblicz ładunek drugiego jonu z warunku, że suma musi dać **zero**!
+
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Jaki ładunek ma kation?
+caption: 'Wzór jest dany, a ładunek anionu znamy z układu okresowego. Zmieniaj ładunek kationu przyciskami − i +, aż suma wszystkich ładunków wyjdzie 0.'
+height: 460
+params: { tryb: jony, odczyt: KBr, q: 1 }
+controls:
+  - id: odczyt
+    label: Wzór
+    type: choice
+    value: KBr
+    options:
+      - { value: KBr, label: KBr }
+      - { value: CaCl2, label: CaCl₂ }
+      - { value: Al2S3, label: Al₂S₃ }
+      - { value: FeCl3, label: FeCl₃ }
+      - { value: FeS, label: FeS }
+steps:
+  - title: KBr
+    text: 'Brom tworzy anion $\text{Br}^-$. Jeden kation potasu z ładunkiem $+1$ od razu zeruje bilans: jony $\text{K}^+$ i $\text{Br}^-$.'
+    state: { odczyt: KBr, q: 1 }
+  - title: 'CaCl₂ – za mało plusów'
+    text: 'Dwa aniony $\text{Cl}^-$ to razem $-2$. Kation z ładunkiem $+1$ nie wystarcza – suma wynosi $-1$. Podnieś ładunek kationu przyciskiem +.'
+    state: { odczyt: CaCl2, q: 1 }
+  - title: 'CaCl₂ – Ca²⁺'
+    text: 'Przy ładunku $+2$ suma wynosi $0$. Związek budują jony $\text{Ca}^{2+}$ i $\text{Cl}^-$.'
+    state: { odczyt: CaCl2, q: 2 }
+  - title: 'Al₂S₃'
+    text: 'Trzy aniony $\text{S}^{2-}$ to $-6$. Ładunek $+6$ dzieli się równo na dwa kationy glinu: po $+3$.'
+    state: { odczyt: Al2S3, q: 3 }
+  - title: 'FeCl₃'
+    text: 'Żelazo bywa $\text{Fe}^{2+}$ albo $\text{Fe}^{3+}$. Trzy aniony $\text{Cl}^-$ dają $-3$, więc jedyny kation żelaza ma tu ładunek $+3$.'
+    state: { odczyt: FeCl3, q: 3 }
+  - title: 'Pułapka: FeS'
+    text: 'Oba indeksy we wzorze to $1$, ale siarka w siarczkach tworzy anion $\text{S}^{2-}$. Jaki ładunek musi mieć kation żelaza? Sprawdź przyciskami.'
+    state: { odczyt: FeS, q: 1 }
+parts:
+  - id: jony
+    name: Jony i żetony ładunku
+    text: 'Kationy u góry, aniony u dołu. Każdy żeton to jeden ładunek; linia łączy parę „+” i „−”, które się znoszą. Żeton bez pary ma przerywaną obwódkę.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Liczba jonów razy ładunek – dla kationów i anionów razem. W związku jonowym suma musi wynosić 0.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się, gdy suma ładunków wynosi 0: kation pierwszy, bez znaków ładunku, w najprostszym stosunku jonów.'
+  - id: ladunek
+    name: Ładunek kationu
+    text: 'Przyciski − i + zmieniają ładunek kationu o 1 (od $+1$ do $+3$). Liczby jonów są ustalone przez wzór.'
+```
 
 Zobacz cztery przykłady krok po kroku:
 

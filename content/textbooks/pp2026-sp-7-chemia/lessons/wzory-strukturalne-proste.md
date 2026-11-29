@@ -42,6 +42,68 @@ Zanim weźmiesz ołówek do ręki, przypomnij sobie wartościowości pierwiastk�
 - **węgiel ($\text{C}$)** – **II** (2 kreski w $\text{CO}$) lub **IV** (4 kreski w $\text{CO}_2$),
 - **siarka ($\text{S}$)** – w $\text{SO}_2$ ma wartościowość **IV** (4 kreski).
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Wzór strukturalny krok po kroku
+caption: 'Najpierw atomy z rękami (tyle, ile wynosi wartościowość), potem pojedyncze kreski między sąsiadami, na końcu kreski wielokrotne i kontrola. Etapy przełączasz przyciskami pod rysunkiem. Wzór strukturalny to płaski schemat połączeń – nie pokazuje kształtu cząsteczki.'
+height: 460
+params: { tryb: struktura, czasteczka: h2, etap: 0 }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: h2
+    options:
+      - { value: h2, label: H₂ }
+      - { value: cl2, label: Cl₂ }
+      - { value: o2, label: O₂ }
+      - { value: n2, label: N₂ }
+      - { value: hcl, label: HCl }
+      - { value: h2o, label: H₂O }
+      - { value: nh3, label: NH₃ }
+      - { value: co, label: CO }
+      - { value: co2, label: CO₂ }
+      - { value: so2, label: SO₂ }
+steps:
+  - title: Dwa wodory, po jednej ręce
+    text: 'Każdy atom wodoru ma wartościowość **I** – jedną rękę. Ręce wyciągają się do siebie.'
+    state: { czasteczka: h2, etap: 0 }
+  - title: 'H–H'
+    text: 'Ręce się łączą w jedną kreskę. Nie zostało nic wolnego: wzór strukturalny $\text{H}-\text{H}$.'
+    state: { czasteczka: h2, etap: 1 }
+  - title: 'Tlen: jedna kreska to za mało'
+    text: 'Każdy tlen ma **2** ręce. Po jednej kresce oba atomy mają jeszcze po jednej wolnej ręce.'
+    state: { czasteczka: o2, etap: 1 }
+  - title: 'O=O'
+    text: 'Wolne ręce łączą się w drugą kreskę – wiązanie podwójne. Każdy tlen ma teraz $2$ kreski.'
+    state: { czasteczka: o2, etap: 2 }
+  - title: 'Amoniak: atom centralny'
+    text: 'Azot ma $3$ ręce, więc stoi w środku, a trzy wodory – na brzegach. Kontrola: przy $\text{N}$ są $3$ kreski, przy każdym $\text{H}$ – $1$.'
+    state: { czasteczka: nh3, etap: 3 }
+  - title: 'SO₂: brakuje kresek'
+    text: 'Siarka (IV) w środku, tleny po bokach. Po pojedynczych kreskach siarka ma jeszcze $2$ wolne ręce, a każdy tlen – $1$.'
+    state: { czasteczka: so2, etap: 1 }
+  - title: 'O=S=O'
+    text: 'Dokładamy po drugiej kresce z każdej strony. Kontrola: siarka $2 + 2 = 4$, każdy tlen $2$.'
+    state: { czasteczka: so2, etap: 3 }
+  - title: Twoja kolej
+    text: 'Tlenek węgla(IV). Najpierw przewidź na kartce, ile kresek połączy węgiel z każdym tlenem, a potem sprawdź przyciskiem „dalej”.'
+    state: { czasteczka: co2, etap: 0 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+```
+
 ```steps
 title: Jak narysować wzór strukturalny prostej cząsteczki?
 steps:

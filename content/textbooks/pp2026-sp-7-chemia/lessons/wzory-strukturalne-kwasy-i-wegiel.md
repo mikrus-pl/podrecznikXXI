@@ -27,6 +27,59 @@ title: Żelazna zasada rysowania kwasów tlenowych
 text: 'W kwasach tlenowych ($\text{H}_2\text{SO}_4$, $\text{HNO}_3$, $\text{H}_2\text{CO}_3$, $\text{H}_3\text{PO}_4$) **atomy wodoru łączą się z atomami tlenu**, tworząc ugrupowania `H-O-`, i dopiero przez te atomy tlenu łączą się z atomem centralnym. Wszystkie pozostałe atomy tlenu dołączamy do atomu centralnego wiązaniami podwójnymi (`=O`).'
 ```
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Kwasy tlenowe – mostki H–O– i grupy =O
+caption: 'Atom centralny w środku, wodory przyczepione do tlenów (mostki H–O–), pozostałe tleny – wiązaniem podwójnym. Etapy przełączasz przyciskami pod rysunkiem; ostatni etap liczy kreski przy atomie centralnym. HNO₃ rysujemy w szkolnym modelu wartościowości (azot V).'
+height: 460
+params: { tryb: struktura, czasteczka: h2so4, etap: 0 }
+controls:
+  - id: czasteczka
+    label: Kwas
+    type: choice
+    value: h2so4
+    options:
+      - { value: h2so4, label: H₂SO₄ }
+      - { value: hno3, label: HNO₃ }
+      - { value: h2co3, label: H₂CO₃ }
+      - { value: h3po4, label: H₃PO₄ }
+steps:
+  - title: Atomy i ich ręce
+    text: 'Kwas siarkowy(VI): siarka ma $6$ rąk, każdy tlen $2$, każdy wodór $1$. Siarka stoi w środku.'
+    state: { czasteczka: h2so4, etap: 0 }
+  - title: Mostki i pojedyncze kreski
+    text: 'Wodory łączą się z tlenami, a tleny – z siarką. Dwa tleny z boku i siarka mają jeszcze wolne ręce.'
+    state: { czasteczka: h2so4, etap: 1 }
+  - title: 'Grupy =O'
+    text: 'Wolne ręce łączą się w drugą kreskę: oba tleny z boku są przyłączone wiązaniem podwójnym.'
+    state: { czasteczka: h2so4, etap: 2 }
+  - title: Kontrola przy siarce
+    text: '$1$ w górę $+ 1$ w dół $+ 2$ w lewo $+ 2$ w prawo $= 6$ kresek: siarka ma wartościowość **VI**.'
+    state: { czasteczka: h2so4, etap: 3 }
+  - title: 'HNO₃'
+    text: 'Jeden mostek $\text{H}-\text{O}-$ i dwa tleny $=\text{O}$: przy azocie $1 + 2 + 2 = 5$ kresek.'
+    state: { czasteczka: hno3, etap: 3 }
+  - title: 'H₂CO₃'
+    text: 'Dwa mostki i jeden tlen $=\text{O}$: przy węglu $1 + 1 + 2 = 4$ kreski.'
+    state: { czasteczka: h2co3, etap: 3 }
+  - title: 'H₃PO₄'
+    text: 'Trzy mostki i jeden tlen $=\text{O}$: przy fosforze $1 + 1 + 1 + 2 = 5$ kresek.'
+    state: { czasteczka: h3po4, etap: 3 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+```
+
 ```steps
 title: Przepis na wzór każdego z czterech kwasów tlenowych
 steps:
@@ -114,6 +167,61 @@ Węgiel to absolutny mistrz budowania długich konstrukcji – jego atomy potraf
 kind: definicja
 title: Czterowartościowość węgla w związkach organicznych
 text: 'W alkanach, alkoholach i kwasie octowym **każdy atom węgla jest czterowartościowy (IV)** – od każdego symbolu `C` muszą odchodzić dokładnie **4 kreski**. Atom wodoru ma zawsze **1 kreskę** (I), a atom tlenu **2 kreski** (II).'
+```
+
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Łańcuch węglowy rośnie
+caption: 'Przycisk + w liczniku „atomy C” dokłada atom węgla do łańcucha, a wodory zajmują wszystkie wolne ręce. Etapy budowy przełączasz przyciskami po prawej. Wzór strukturalny to płaski schemat – prawdziwy łańcuch jest zygzakowaty.'
+height: 460
+params: { tryb: struktura, czasteczka: alkan, n: 1, etap: 3 }
+controls:
+  - id: czasteczka
+    label: Związek
+    type: choice
+    value: alkan
+    options:
+      - { value: alkan, label: 'alkan (sam węgiel i wodór)' }
+      - { value: alkohol, label: 'alkohol (grupa –O–H)' }
+      - { value: ch3cooh, label: 'kwas octowy' }
+steps:
+  - title: Węgiel ma 4 ręce
+    text: 'Jeden atom węgla ma $4$ ręce, każdy wodór – $1$.'
+    state: { czasteczka: alkan, n: 1, etap: 0 }
+  - title: Metan
+    text: 'Cztery wodory zajmują wszystkie ręce węgla: metan $\text{CH}_4$.'
+    state: { czasteczka: alkan, n: 1, etap: 3 }
+  - title: Etan – dwa węgle
+    text: 'Kreska $\text{C}-\text{C}$ zajmuje po jednej ręce każdego węgla. Każdemu zostają $3$ ręce na wodory: $\text{C}_2\text{H}_6$.'
+    state: { czasteczka: alkan, n: 2, etap: 3 }
+  - title: Propan
+    text: 'Środkowy węgiel łączy się z dwoma węglami, więc ma miejsce już tylko na $2$ wodory. Każdy nowy węgiel dokłada grupę $-\text{CH}_2-$.'
+    state: { czasteczka: alkan, n: 3, etap: 3 }
+  - title: 'Alkohol: grupa –O–H'
+    text: 'Zamiast skrajnego wodoru – grupa $-\text{O}-\text{H}$. Tlen ma $2$ kreski: jedną do węgla, drugą do wodoru. To metanol $\text{CH}_3\text{OH}$.'
+    state: { czasteczka: alkohol, n: 1, etap: 3 }
+  - title: Kwas octowy
+    text: 'Drugi węgiel ma $=\text{O}$ i grupę $-\text{O}-\text{H}$, jak w kwasach tlenowych. Oba węgle mają po $4$ kreski.'
+    state: { czasteczka: ch3cooh, etap: 3 }
+  - title: Twoja kolej
+    text: 'Przewidź na kartce wzór sumaryczny alkanu z $5$ atomami węgla. Potem dodaj atomy przyciskiem + i sprawdź.'
+    state: { czasteczka: alkan, n: 4, etap: 3 }
+parts:
+  - id: rysunek
+    name: Wzór strukturalny
+    text: 'Kulki to atomy, kreski – wiązania. Półkreski z kółeczkiem to ręce, które czekają jeszcze na partnera. W ostatnim etapie przy każdym atomie (bez wodorów) stoi liczba jego kresek.'
+  - id: wzor
+    name: Wzór sumaryczny i nazwa
+    text: 'Jaki to związek – zapis z indeksami i nazwa z lekcji.'
+  - id: opis
+    name: Co dzieje się w tym etapie
+    text: 'Opis bieżącego etapu: ile rąk ma każdy atom, które ręce są jeszcze wolne, ile kresek jest przy atomie centralnym.'
+  - id: etapy
+    name: Etapy budowy
+    text: 'Przycisk ◀ cofa o jeden etap, „dalej” przechodzi do następnego, a po kontroli – „od nowa”.'
+  - id: lancuch
+    name: Atomy węgla w łańcuchu
+    text: 'Przyciski − i + skracają albo wydłużają łańcuch o jeden atom węgla (alkany do 5 atomów, alkohole z lekcji – do 2).'
 ```
 
 ### Alkany: metan, etan, propan i butan

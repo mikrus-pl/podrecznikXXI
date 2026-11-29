@@ -18,6 +18,64 @@ Gdy otworzysz pudełko z zestawem do budowania modeli cząsteczek, szybko zauwa�
 - niebieskie kulki azotu ($\text{N}$) mają **$3$ otworki**,
 - czarne kulki węgla ($\text{C}$) mają aż **$4$ otworki**.
 
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Ile rąk ma atom?
+caption: 'Każda kreska przy kulce to jedna „ręka” – tyle, ile wynosi wartościowość. Przyciskami − i + dobierz liczbę atomów: wolna ręka ma kółeczko na końcu, a gdy żadna nie zostanie wolna, pojawią się wzór i nazwa. Wzór strukturalny to płaski schemat – nie pokazuje kształtu cząsteczki.'
+height: 460
+params: { tryb: rece, para: H-O, na: 1, nb: 1 }
+controls:
+  - id: para
+    label: Pierwiastki
+    type: choice
+    value: H-O
+    options:
+      - { value: H-O, label: 'wodór (I) i tlen (II)' }
+      - { value: N(III)-H, label: 'azot (III) i wodór (I)' }
+      - { value: C(IV)-H, label: 'węgiel (IV) i wodór (I)' }
+      - { value: C(IV)-O, label: 'węgiel (IV) i tlen (II)' }
+      - { value: H-Cl, label: 'wodór (I) i chlor (I)' }
+      - { value: H-S, label: 'wodór (I) i siarka (II)' }
+steps:
+  - title: Wodór i tlen
+    text: 'Wodór ma **1** rękę, tlen – **2**. Jeden wodór zajmuje tylko jedną rękę tlenu, druga zostaje wolna. Dlatego nie ma cząsteczki „HO”.'
+    state: { para: H-O, na: 1, nb: 1 }
+  - title: 'Woda: H₂O'
+    text: 'Drugi wodór chwyta wolną rękę tlenu. Żadna ręka nie jest wolna: $\text{H}-\text{O}-\text{H}$, czyli $\text{H}_2\text{O}$.'
+    state: { para: H-O, na: 2, nb: 1 }
+  - title: Azot ma 3 ręce
+    text: 'Azot trzyma naraz trzy wodory – tak powstaje amoniak $\text{NH}_3$.'
+    state: { para: N(III)-H, na: 1, nb: 3 }
+  - title: Węgiel ma 4 ręce
+    text: 'Z dwoma wodorami węgiel ma jeszcze **2 wolne ręce** – „CH₂” nie jest gotową cząsteczką. Dodaj wodory przyciskiem +.'
+    state: { para: C(IV)-H, na: 1, nb: 2 }
+  - title: 'Metan: CH₄'
+    text: 'Cztery wodory zajmują wszystkie ręce węgla. To metan $\text{CH}_4$.'
+    state: { para: C(IV)-H, na: 1, nb: 4 }
+  - title: Liczymy kreski, nie sąsiadów
+    text: 'W $\text{CO}_2$ węgiel ma tylko **2 sąsiadów**, ale **4 kreski** – po dwie do każdego tlenu: $2 + 2 = 4$. Wartościowość to liczba kresek, więc węgiel ma tu **IV**.'
+    state: { para: C(IV)-O, na: 1, nb: 2 }
+  - title: Twoja kolej
+    text: 'Wodór i siarka (w siarkowodorze siarka ma wartościowość II). Ile atomów wodoru trzeba dodać, żeby żadna ręka nie została wolna?'
+    state: { para: H-S, na: 1, nb: 1 }
+parts:
+  - id: rysunek
+    name: Atomy i ich ręce
+    text: 'Kulki to atomy, kreski – ich ręce: tyle, ile wynosi wartościowość. Dwie kreski między tymi samymi atomami to wiązanie podwójne. Wolna ręka ma kółeczko na końcu.'
+  - id: bilans
+    name: Rachunek rąk
+    text: 'Liczba atomów razy wartościowość – osobno dla każdego pierwiastka. Wzór jest dobry, gdy obie liczby są równe.'
+  - id: wzor
+    name: Wzór i nazwa
+    text: 'Pojawia się dopiero wtedy, gdy żadna ręka nie jest wolna. Wzór podaje najprostszy stosunek atomów.'
+  - id: licznik-a
+    name: Atomy pierwszego pierwiastka
+    text: 'Przyciski − i + odejmują albo dodają jeden atom pierwiastka zapisanego we wzorze na pierwszym miejscu.'
+  - id: licznik-b
+    name: Atomy drugiego pierwiastka
+    text: 'Tak samo dla pierwiastka zapisanego na drugim miejscu.'
+```
+
 To właśnie dlatego woda ma wzór $\text{H}_2\text{O}$ (jeden tlen łapie za dwie „ręce” dwa wodory), amoniak ma wzór $\text{NH}_3$ (azot łapie trzy wodory), a metan ma wzór $\text{CH}_4$ (węgiel trzyma naraz aż cztery wodory). Gdyby atomy łączyły się byle jak, moglibyśmy mieć wodę $\text{HO}$ albo metan $\text{CH}_2$. Przyroda trzyma się jednak ścisłych reguł – a tę „liczbę rąk” atomu chemicy nazywają **wartościowością**.
 
 ## Dwa oblicza wartościowości: w cząsteczce i w jonie prostym
@@ -36,6 +94,60 @@ Wiesz już, że w chemii mamy dwa wielkie światy związków: **związki o budow
    - anion chlorkowy $\text{Cl}^-$ (ładunek $-1$) $\to$ chlor ma wartościowość **I**,
    - anion tlenkowy $\text{O}^{2-}$ (ładunek $-2$) $\to$ tlen ma wartościowość **II**,
    - anion siarczkowy $\text{S}^{2-}$ (ładunek $-2$) $\to$ siarka ma wartościowość **II**.
+
+```scene
+model: chemia/ukladanka-wartosciowosci
+title: Wartościowość w jonach
+caption: 'Każdy jon ma tyle żetonów + albo −, ile wynosi jego ładunek; żetony łączą się w pary. Pod rachunkiem – wartościowość: sama liczba ładunków, bez znaku, zapisana liczbą rzymską.'
+height: 460
+params: { tryb: jony, kation: Na+, anion: Cl-, kationy: 1, aniony: 1, rzymskie: true }
+controls:
+  - id: kation
+    label: Kation
+    type: choice
+    value: Na+
+    options:
+      - { value: Na+, label: Na⁺ }
+      - { value: Mg2+, label: Mg²⁺ }
+      - { value: Ca2+, label: Ca²⁺ }
+      - { value: Al3+, label: Al³⁺ }
+  - id: anion
+    label: Anion
+    type: choice
+    value: Cl-
+    options:
+      - { value: Cl-, label: Cl⁻ }
+      - { value: S2-, label: S²⁻ }
+steps:
+  - title: Sód i chlor
+    text: 'Kation $\text{Na}^+$ ma jeden żeton „+”, anion $\text{Cl}^-$ – jeden żeton „−”. Oba mają wartościowość **I**.'
+    state: { kation: Na+, anion: Cl-, kationy: 1, aniony: 1 }
+  - title: Magnez – dwa ładunki
+    text: '$\text{Mg}^{2+}$ ma dwa żetony „+”, więc potrzebuje dwóch anionów $\text{Cl}^-$. Ładunek $+2$ bez znaku to wartościowość **II**.'
+    state: { kation: Mg2+, anion: Cl-, kationy: 1, aniony: 2 }
+  - title: Glin – trzy ładunki
+    text: '$\text{Al}^{3+}$ ma trzy żetony „+” i wartościowość **III**.'
+    state: { kation: Al3+, anion: Cl-, kationy: 1, aniony: 3 }
+  - title: Anion siarczkowy
+    text: 'Anion $\text{S}^{2-}$ ma dwa żetony „−”. Ładunek $-2$, a wartościowość siarki – **II** (bez minusa!).'
+    state: { kation: Ca2+, anion: S2-, kationy: 1, aniony: 1 }
+parts:
+  - id: jony
+    name: Jony i żetony ładunku
+    text: 'Kationy u góry, aniony u dołu. Każdy żeton to jeden ładunek; linia łączy parę „+” i „−”, które się znoszą.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Suma wszystkich ładunków. W związku jonowym musi wynosić 0.'
+  - id: wzor
+    name: Wzór, nazwa i wartościowość
+    text: 'Wzór pojawia się, gdy suma ładunków wynosi 0. Niżej – wartościowość jonów: wartość ładunku bez znaku, liczbą rzymską.'
+  - id: kationy
+    name: Liczba kationów
+    text: 'Przyciski − i + odejmują albo dodają jeden kation.'
+  - id: aniony
+    name: Liczba anionów
+    text: 'Przyciski − i + odejmują albo dodają jeden anion.'
+```
 
 ```callout
 kind: definicja
@@ -70,6 +182,48 @@ Poniższa tabela zawiera **kompletny zestaw wartościowości**, który warto opa
 ## Jak zapamiętać wartościowości bez bezmyślnego wkuwania?
 
 Dobra wiadomość: nie trzeba uczyć się tej tabeli na ślepo! Twój najlepszy sprzymierzeniec – **układ okresowy** – podpowiada niemal wszystko:
+
+```scene
+model: chemia/uklad-okresowy
+title: Mapa wartościowości
+caption: 'Podświetlone kratki to pierwiastki z tabeli wartościowości. Kliknij kratkę – karta pokaże jej wartościowość; kliknięcie numeru grupy podświetla całą kolumnę. Na telefonie stuknij mapkę u góry, żeby przesunąć lupę.'
+height: 480
+params: { tryb: wartosciowosc }
+controls:
+  - { id: z, label: Liczba atomowa Z, type: slider, min: 0, max: 118, step: 1, value: 0 }
+steps:
+  - title: Grupy 1, 2 i 13
+    text: 'Podświetlona grupa **2**. W grupach 1, 2 i 13 wartościowość to ostatnia cyfra numeru grupy: **I**, **II** i **III**.'
+    state: { tryb: wartosciowosc, z: 0, grupa: 2 }
+  - title: 'Wapń: grupa 2'
+    text: 'Wapń ($\text{Ca}$) stoi w grupie **2** – ma wartościowość **II**.'
+    state: { tryb: wartosciowosc, z: 20, grupa: 2 }
+  - title: 'Potas: grupa 1'
+    text: 'Potas ($\text{K}$) stoi w grupie **1** – ma wartościowość **I**.'
+    state: { tryb: wartosciowosc, z: 19, grupa: 1 }
+  - title: 'Brom: 18 − 17'
+    text: 'Brom ($\text{Br}$) jest w grupie **17**: $18 - 17 = 1$, więc w bromku sodu $\text{NaBr}$ ma wartościowość **I**.'
+    state: { tryb: wartosciowosc, z: 35, grupa: 17 }
+  - title: 'Tlen: 18 − 16'
+    text: 'Tlen ($\text{O}$) jest w grupie **16**: $18 - 16 = 2$, czyli **II**.'
+    state: { tryb: wartosciowosc, z: 8, grupa: 16 }
+  - title: 'Siarka: parzysta grupa'
+    text: 'Siarka ($\text{S}$) też jest w grupie **16** – parzystej, więc ma parzyste wartościowości: **II, IV, VI**.'
+    state: { tryb: wartosciowosc, z: 16, grupa: 16 }
+  - title: Twoja kolej
+    text: 'Kliknij węgiel, azot i fosfor. Sprawdź, czy parzystość numeru grupy zgadza się z ich wartościowościami.'
+    state: { tryb: wartosciowosc, z: 0 }
+parts:
+  - id: grupy
+    name: Numery grup
+    text: 'Kliknij numer grupy, żeby podświetlić całą kolumnę.'
+  - id: kratka
+    name: Karta pierwiastka
+    text: 'Po kliknięciu kratki: nazwa, adres w układzie okresowym i wartościowość z tabeli lekcji.'
+  - id: legenda
+    name: Legenda
+    text: 'Klucz: grupa 1 → I, grupa 2 → II, grupa 13 → III, grupa 17 → I.'
+```
 
 ```callout
 kind: wskazowka
