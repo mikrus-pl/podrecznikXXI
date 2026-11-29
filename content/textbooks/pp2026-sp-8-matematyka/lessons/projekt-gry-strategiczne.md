@@ -45,6 +45,66 @@ done: 'Zespół gotowy? Czas odkryć pierwszą strategię wygrywającą!'
 
 ## Gra 1: Wyścig po ostatni kamyk – metoda cofania się od końca
 
+```scene
+model: matematyka/gra-kamyki-strategia
+title: Wyścig po ostatni kamyk
+caption: 'Pod każdym kamykiem stoi liczba: tyle kamyków zostaje na stole, gdy ten jest ostatni. Ramka pokazuje, ile leży teraz. Weź kamyki przyciskiem – komputer odpowie sam i gra bezbłędnie. Przełącznik odsłania pozycje wygrywające (W) i przegrywające (P).'
+height: 460
+params: { n: 15, k: 3, zaczyna: ty, odslon: false, analiza: 0, odkryte: -1 }
+controls:
+  - id: n
+    label: Kamyki na starcie
+    type: choice
+    options: [{ value: 12, label: '12' }, { value: 15, label: '15' }, { value: 20, label: '20' }, { value: 23, label: '23' }]
+  - id: k
+    label: Najwięcej w jednym ruchu
+    type: choice
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }]
+  - id: zaczyna
+    label: Zaczyna
+    type: choice
+    options: [{ value: ty, label: Ty }, { value: komputer, label: komputer }]
+  - { id: odslon, label: 'Odsłoń pozycje W i P', type: toggle, value: false }
+steps:
+  - title: Zagraj na 15 kamyków
+    text: 'Zaczynasz Ty. Weź 1, 2 albo 3 kamyki – komputer odpowie. Kto zabierze ostatni kamyk, wygrywa. Spróbuj kilka razy.'
+    state: { n: 15, k: 3, zaczyna: ty, odslon: false, analiza: 0, odkryte: -1, ruchy: '' }
+  - title: 'Od końca: 1, 2 i 3 kamyki'
+    text: 'Gdy na stole są 1, 2 albo 3 kamyki, zabierasz wszystkie i wygrywasz – to pozycje **W**. Przy 0 kamykach ruchu już nie ma: ostatni kamyk zabrał przeciwnik, więc 0 to **P**.'
+    state: { n: 15, k: 3, odslon: false, analiza: 3, odkryte: 3 }
+  - title: Stan 4
+    text: 'Z 4 kamyków każdy ruch zostawia 3, 2 albo 1 – same pozycje W dla przeciwnika. Stan 4 to pozycja **przegrywająca (P)**.'
+    state: { n: 15, k: 3, odslon: false, analiza: 4, odkryte: 4 }
+  - title: Stany 5, 6 i 7
+    text: 'Z 7 kamyków ruch „weź 3” spycha przeciwnika na 4 (P). Tak samo z 6 (weź 2) i z 5 (weź 1) – to pozycje W.'
+    state: { n: 15, k: 3, odslon: false, analiza: 7, odkryte: 7 }
+  - title: Wielokrotności 4
+    text: 'Wzór się powtarza: pozycje P to 0, 4, 8, 12, … Z 15 weź 3 – przeciwnik dostanie 12. Zagraj z podpowiedzią.'
+    state: { n: 15, k: 3, zaczyna: ty, odslon: true, analiza: 0, ruchy: '' }
+  - title: Dopełniaj do 4
+    text: 'Wzięto już 3, a komputer odpowiedział 1. Teraz dopełnij jego ruch do 4: weź 3 i zostaw 8. Po każdej parze ruchów ubywa dokładnie 4 kamyków.'
+    state: { n: 15, k: 3, zaczyna: ty, odslon: true, analiza: 0, ruchy: '3,1' }
+  - title: 'Hipoteza: zawsze bierz 3'
+    text: 'Przy 10 kamykach ruch „weź 3” zostawia 7 – pozycję W dla przeciwnika. Jedyny dobry ruch to 2: zostaje 8 (P).'
+    state: { n: 15, k: 3, odslon: false, analiza: 10, odkryte: 10 }
+  - title: Ruch od 1 do 4
+    text: 'Teraz wolno brać od 1 do 4 kamyków, a na stole jest 20. Pozycje P to wielokrotności 5. Zaczyna komputer – dopełniaj każdy jego ruch do 5, a wygrasz.'
+    state: { n: 20, k: 4, zaczyna: komputer, odslon: true, analiza: 0, ruchy: '' }
+parts:
+  - id: stan
+    name: Czyja kolej
+    text: 'Kto ma teraz ruch i co się właśnie stało. W krokach „od końca” – czy stan jest W, czy P.'
+  - id: kamyki
+    name: Kamyki na taśmie
+    text: 'Kamyki leżą na polach 1, 2, 3, … Ramka – ile kamyków jest na stole. Zabrane zostają jako obwódki: niebieskie wzięto Ty, fioletowe – komputer.'
+  - id: pozycje
+    name: Pozycje W i P
+    text: 'P (przegrywająca) – kto ma ruch przy tylu kamykach, przegra przy dobrej grze przeciwnika. W (wygrywająca) – da się zostawić przeciwnikowi P. Kliknij, żeby je odsłonić.'
+  - id: ruch
+    name: Ruch
+    text: 'Weź od 1 do 3 kamyków (albo do 4 – zależnie od zasad). „↺ nowa gra” zaczyna od początku.'
+```
+
 Gdy na stole leży 15 kamyków, możliwych przebiegów partii są tysiące. Dlatego matematycy stosują genialną sztuczkę: **cofają się od końca gry** (analizują najpierw bardzo małe stosy).
 
 Nazwijmy każdy stan stosu jedną z dwóch liter:
@@ -121,6 +181,58 @@ Wyobraź sobie finał gry przygodowej. Aby otworzyć skrzynię ze skarbem, musis
 - **Opcja C (dwa rzuty kostką – polowanie na szóstkę):** wygrywasz, jeśli na **co najmniej jednej** kostce wypadnie **$6$**.
 
 Zanim spojrzysz na obliczenia, zgadnij w zespole: **która opcja jest najlepsza?** Wiele osób stawia na Opcję C („przecież mam aż dwie szanse na szóstkę, to chyba tyle samo co $\frac{1}{6} + \frac{1}{6} = \frac{2}{6}$!”). Sprawdźmy to dokładnie na wspólnym mianowniku $36$!
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Która opcja otworzy skrzynię?
+caption: 'Wybierz opcję: A – jedna kostka, B i C – dwie kostki (tabelka 6 × 6 sum oczek). Pola wygrywające są podświetlone. Serią rzutów sprawdzisz, jak często każda opcja wygrywa.'
+height: 470
+params: { widok: symulator, doswiadczenie: kostka, zdarzenie: 5-lub-6, dopelnienie: false, ukryj: false, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Opcja
+    type: choice
+    options: [{ value: 5-lub-6, label: 'A: 5 lub 6' }, { value: suma-min-9, label: 'B: suma ≥ 9' }, { value: szostka-min-1, label: 'C: co najmniej jedna 6' }]
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+steps:
+  - title: Najpierw zgadnij
+    text: 'Prawdopodobieństwa są zakryte. Wybieraj opcje i rób serie po 1000 rzutów. Która częstość wygranej wychodzi największa?'
+    state: { zdarzenie: szostka-min-1, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: 'Opcja A: jedna kostka'
+    text: 'Wygrywa 5 lub 6 – dwa wyniki z sześciu: $P = \frac{2}{6} = \frac{1}{3} = \frac{12}{36}$.'
+    state: { zdarzenie: 5-lub-6, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: 'Opcja B: suma co najmniej 9'
+    text: 'Prawy dolny róg tabelki: $4 + 3 + 2 + 1 = 10$ pól z 36, czyli $P = \frac{10}{36} = \frac{5}{18}$.'
+    state: { zdarzenie: suma-min-9, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: 'Opcja C: co najmniej jedna szóstka'
+    text: 'Ostatni wiersz i ostatnia kolumna. Pole (6, 6) należy do obu, więc liczymy je raz: $6 + 6 - 1 = 11$ pól.'
+    state: { zdarzenie: szostka-min-1, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: Opcja C przez dopełnienie
+    text: 'Fioletowe pola to brak szóstki: $5 \cdot 5 = 25$. Zatem $P = 1 - \frac{25}{36} = \frac{11}{36}$ – mniej niż $\frac{12}{36}$ w opcji A.'
+    state: { zdarzenie: szostka-min-1, ukryj: false, dopelnienie: true, proby: 0 }
+  - title: Sprawdź serią
+    text: 'Po 1000 rzutach częstość opcji A jest blisko $0{,}33$. Przełącz na C i B, zrób serie i porównaj. Przy tak bliskich szansach ($\frac{12}{36}$ i $\frac{11}{36}$) potrzeba bardzo wielu rzutów, żeby różnica była pewna.'
+    state: { zdarzenie: 5-lub-6, ukryj: false, dopelnienie: false, proby: 1000 }
+parts:
+  - id: zdarzenie
+    name: Opcja
+    text: 'Która akcja i ile jest wszystkich wyników: 6 przy jednej kostce, 36 par przy dwóch.'
+  - id: wyniki
+    name: Wyniki
+    text: 'Ścianki kostki albo tabelka 6 × 6 sum oczek. Podświetlone – wyniki wygrywające.'
+  - id: czestosc
+    name: Częstość wygranej
+    text: 'W ilu rzutach skrzynia by się otworzyła, przez liczbę rzutów.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo wygranej
+    text: 'Dokładny ułamek: wyniki wygrywające przez wszystkie wyniki.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych rzutach i przerywana linia $P(A)$.'
+  - id: losowanie
+    name: Rzuty
+    text: 'Jeden rzut albo seria; „↺” – nowe losowanie.'
+```
 
 1. **Opcja A (1 kostka, wynik $5$ lub $6$):**
    $$P(A) = \frac{2}{6} = \frac{1}{3} = \frac{12}{36} \approx 33{,}3\%$$

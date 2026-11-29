@@ -28,6 +28,56 @@ Pierwszy odruch podpowiada czasem: „$3 + 4 = 7$”. Chwileczkę – siedem zes
 
 Zanim użyjemy szybkiego wzoru, warto **zobaczyć** wszystkie pary. Są na to dwa świetne sposoby: **drzewko możliwości** oraz **tabelka par**.
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Drzewko możliwości – zupa i drugie danie
+caption: 'Drzewko rośnie etapami: najpierw gałęzie zup, potem z końca każdej z nich gałęzie drugich dań. Kliknij końcówkę albo pole tabelki – zobaczysz, który to zestaw. Suwakami zmienisz menu.'
+height: 470
+params: { widok: drzewko, temat: obiad, m: 3, n: 4, etap: 3 }
+controls:
+  - { id: m, label: Zupy, type: slider, min: 1, max: 4, step: 1, value: 3 }
+  - { id: n, label: Drugie dania, type: slider, min: 1, max: 5, step: 1, value: 4 }
+  - id: widok
+    label: Rysunek
+    type: choice
+    options: [{ value: drzewko, label: drzewko }, { value: tabelka, label: tabelka par }]
+steps:
+  - title: Punkt startowy
+    text: 'Zaczynamy od jednej kropki – jeszcze nic nie wybraliśmy. Pierwszy wybór to **zupa**.'
+    state: { widok: drzewko, m: 3, n: 4, etap: 0 }
+  - title: Trzy gałęzie zup
+    text: 'Z punktu startowego wychodzą **3 gałęzie**: pomidorowa, rosół i żurek. Na razie są tylko 3 możliwości.'
+    state: { widok: drzewko, m: 3, n: 4, etap: 1 }
+  - title: Z każdej gałęzi – cztery dania
+    text: 'Od końca **każdej** zupy odchodzą 4 gałęzie drugich dań. Gałęzie się mnożą: 3 grupy po 4 końcówki.'
+    state: { widok: drzewko, m: 3, n: 4, etap: 2 }
+  - title: Policz końcówki
+    text: 'Każda końcówka to jeden obiad, a numery po prawej je liczą: $3 \cdot 4 = 12$. Zestaw nr 7 to rosół i makaron – kliknij inne końcówki.'
+    state: { widok: drzewko, m: 3, n: 4, etap: 2, zaznacz: 7 }
+  - title: Ten sam obraz w tabelce
+    text: 'Wiersze to zupy, kolumny to drugie dania. Pól jest $3 \cdot 4 = 12$ – tyle samo co końcówek drzewka, z tymi samymi numerami.'
+    state: { widok: tabelka, m: 3, n: 4, etap: 2, zaznacz: 7 }
+  - title: Twoja kolej
+    text: 'Zmień suwakami liczbę zup i drugich dań. Końcówek drzewka (i pól tabelki) jest zawsze tyle, ile wynosi **iloczyn** obu liczb.'
+    state: { widok: drzewko, m: 2, n: 5, etap: 2 }
+parts:
+  - id: wzor
+    name: Reguła mnożenia
+    text: 'Liczba zup (niebieska) razy liczba drugich dań (fioletowa) daje liczbę zestawów (zielona).'
+  - id: korzen
+    name: Punkt startowy
+    text: 'Stąd zaczynamy wybierać. Każda droga od tej kropki do końcówki to jeden obiad.'
+  - id: etap1
+    name: Pierwszy wybór – zupa
+    text: 'Tyle gałęzi, ile zup. Kliknij końcówkę drzewka – podświetli się cała jej droga.'
+  - id: etap2
+    name: Drugi wybór – drugie danie
+    text: 'Z końca **każdej** gałęzi zupy wychodzi tyle samo gałęzi drugich dań – dlatego mnożymy.'
+  - id: licznik
+    name: Numery zestawów
+    text: 'Końcówki ponumerowane po kolei. Ostatni numer to liczba wszystkich zestawów.'
+```
+
 Na drzewku możliwości zaczynamy od punktu startowego i rysujemy tyle gałęzi, ile jest wyborów w pierwszym kroku (3 zupy). Od końca *każdej* z tych gałęzi odchodzą gałęzie drugiego kroku (po 4 drugie dania). Liczba końcówek drzewka to dokładnie liczba wszystkich zestawów: $3 \cdot 4 = 12$.
 
 Ten sam obraz daje prostokątna **tabelka par**, w której wiersze to zupy, a kolumny to drugie dania:
@@ -57,6 +107,53 @@ text: 'Słowo **„i”** (wybieram pierwszy element, **a potem** drugi) prowadz
 Reguła mnożenia pojawia się wszędzie tam, gdzie budujemy wynik etap po etapie. Zobacz trzy klasyczne przykłady.
 
 ### Przykład 1: Trasy rowerowe z A do C przez B
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Trasy z A do C
+caption: 'Drzewko tras: najpierw ścieżka z A do B, potem droga z B do C. Przerywane gałęzie to obwodnice – prosto z A do C, bez B. Kliknij końcówkę, żeby zobaczyć całą trasę.'
+height: 470
+params: { widok: drzewko, temat: trasy, m: 3, n: 5, obwodnice: 2, etap: 3 }
+controls:
+  - { id: m, label: 'Ścieżki A → B', type: slider, min: 1, max: 4, step: 1, value: 3 }
+  - { id: n, label: 'Drogi B → C', type: slider, min: 1, max: 5, step: 1, value: 5 }
+  - { id: obwodnice, label: 'Obwodnice A → C', type: slider, min: 0, max: 2, step: 1, value: 2 }
+steps:
+  - title: 'Pierwszy etap: A → B'
+    text: 'Z A do B prowadzą **3 ścieżki** – to 3 gałęzie drzewka.'
+    state: { m: 3, n: 5, obwodnice: 2, etap: 1 }
+  - title: 'Drugi etap: B → C'
+    text: 'Po **każdej** ścieżce stoimy w B i wybieramy jedną z **5 dróg**. Trasa przez B to para (ścieżka, droga): $3 \cdot 5 = 15$.'
+    state: { m: 3, n: 5, obwodnice: 2, etap: 2 }
+  - title: Albo prosto do C
+    text: 'Dwie obwodnice omijają B – to osobne, przerywane gałęzie. Jedziemy przez B **albo** obwodnicą, więc dodajemy: $15 + 2 = 17$.'
+    state: { m: 3, n: 5, obwodnice: 2, etap: 3 }
+  - title: Jedna trasa
+    text: 'Trasa nr 8 to ścieżka 2, a potem droga 3. Kliknij końcówkę nr 16 – obwodnica nie ma drugiego wyboru.'
+    state: { m: 3, n: 5, obwodnice: 2, etap: 3, zaznacz: 8 }
+  - title: Twoja kolej
+    text: 'Zmień liczbę ścieżek, dróg i obwodnic. Etapy jednej trasy („i potem”) mnożymy, a rozłączne warianty („albo”) dodajemy.'
+    state: { m: 2, n: 4, obwodnice: 1, etap: 3 }
+parts:
+  - id: wzor
+    name: Liczba tras
+    text: 'Ścieżki razy drogi – to trasy przez B. Obwodnice dodajemy, bo to inny wariant podróży.'
+  - id: korzen
+    name: Start w A
+    text: 'Każda droga od A do końcówki drzewka to jedna trasa do C.'
+  - id: etap1
+    name: 'Ścieżki A → B'
+    text: 'Pierwszy etap podróży. Po każdej ścieżce jesteśmy w B.'
+  - id: etap2
+    name: 'Drogi B → C'
+    text: 'Drugi etap. Z B zawsze jest tyle samo dróg, niezależnie od tego, którą ścieżką przyjechaliśmy.'
+  - id: obwodnice
+    name: Obwodnice
+    text: 'Prosto z A do C, bez przejazdu przez B – jeden etap zamiast dwóch.'
+  - id: licznik
+    name: Numery tras
+    text: 'Ostatni numer to liczba wszystkich tras.'
+```
 Z miasteczka $A$ do $B$ prowadzą **3 ścieżki rowerowe**, a z $B$ do $C$ – **5 dróg**. Ile różnych tras prowadzi z $A$ do $C$ przez $B$?
 
 - Pierwszy etap ($A \to B$): $3$ sposoby.
@@ -92,6 +189,48 @@ text: 'Regułę mnożenia można stosować również do trzech, czterech i więc
 Tu kryje się najsłynniejsza pułapka całej kombinatoryki szkolnej. **Liczba dwucyfrowa to NIE to samo co dwucyfrowy PIN!**
 
 Dlaczego? Zapis `07` jako PIN jest poprawny, ale jako liczba oznacza po prostu $7$ – czyli liczbę **jednocyfrową**. W każdej liczbie dwucyfrowej **cyfra dziesiątek nie może być zerem**!
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Tabelka par cyfr – PIN czy liczba?
+caption: 'Wiersz to pierwsza cyfra (dziesiątki), kolumna – druga (jedności). Przekreślone pola odpadają. Kliknij pole, żeby sprawdzić, czy pasuje i dlaczego.'
+height: 470
+params: { widok: tabelka, temat: cyfry, warunek: pin }
+controls:
+  - id: warunek
+    label: Co liczymy?
+    type: choice
+    options: [{ value: pin, label: kody PIN }, { value: liczba, label: liczby dwucyfrowe }, { value: liczba-rozne, label: 'o różnych cyfrach' }, { value: nieparzyste-rozne, label: 'nieparzyste o różnych cyfrach' }]
+steps:
+  - title: Sto kodów PIN
+    text: 'W kodzie PIN każda z 10 cyfr może stać na każdym miejscu – także zero na początku. Tabelka ma $10 \cdot 10 = 100$ pól: od 00 do 99.'
+    state: { warunek: pin }
+  - title: Zero na początku odpada
+    text: 'Jako liczba „07” to po prostu 7 – liczba jednocyfrowa. Cały wiersz zera odpada i zostaje $9 \cdot 10 = 90$ liczb dwucyfrowych.'
+    state: { warunek: liczba }
+  - title: Bez powtórzeń
+    text: 'Gdy cyfry mają być różne, odpada jeszcze przekątna 11, 22, …, 99. W każdym wierszu zostaje 9 pól: $9 \cdot 9 = 81$. Zero wraca do gry na miejscu jedności!'
+    state: { warunek: liczba-rozne }
+  - title: Najpierw najostrzejszy warunek
+    text: 'Liczby nieparzyste o różnych cyfrach: zostają tylko kolumny 1, 3, 5, 7, 9 (5 możliwości), a w każdej z nich – 8 pól (bez zera i bez tej samej cyfry). Razem $5 \cdot 8 = 40$.'
+    state: { warunek: nieparzyste-rozne }
+  - title: Twoja kolej
+    text: 'Przełączaj warunki i klikaj pola, np. 70, 07 i 77. Sprawdź, dlaczego każde z nich pasuje albo odpada.'
+    state: { warunek: liczba-rozne }
+parts:
+  - id: wzor
+    name: Reguła mnożenia
+    text: 'Liczba możliwości dla pierwszej pozycji razy liczba możliwości dla drugiej. Pod spodem – skąd się biorą.'
+  - id: cyfry-pierwsze
+    name: Pierwsza cyfra (dziesiątki)
+    text: 'Numer wiersza. W liczbie dwucyfrowej nie może tu stać zero.'
+  - id: cyfry-drugie
+    name: Druga cyfra (jedności)
+    text: 'Numer kolumny. Tu zero jest zawsze dozwolone.'
+  - id: pola
+    name: Pary cyfr
+    text: 'Każde pole to jedna para, np. wiersz 4 i kolumna 7 to 47. Przekreślone pola nie spełniają warunku – kliknij, żeby zobaczyć dlaczego.'
+```
 
 Policzmy, ile jest liczb dwucyfrowych budowanych ze wszystkich dziesięciu cyfr $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$:
 

@@ -22,6 +22,60 @@ Matematyka potrafi tę intuicję zamienić w dokładną liczbę – **prawdopodo
 
 Zanim zapiszemy pierwszy wzór, rozłóżmy cztery słowa, które będą pojawiać się w każdym zadaniu z tego działu:
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Rzut kostką – wyniki i zdarzenia
+caption: 'Po lewej wszystkie wyniki elementarne; te, które sprzyjają zdarzeniu A, są podświetlone. „losuj” rzuca raz, „+10”, „+100”, „+1000” – całą serię (można ją zatrzymać), „↺” – nowe losowanie. Wykres pokazuje częstość A po każdym rzucie.'
+height: 470
+params: { widok: symulator, doswiadczenie: kostka, zdarzenie: parzysta, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: parzysta, label: parzysta }, { value: pierwsza, label: pierwsza }, { value: podzielna-3, label: 'podzielna przez 3' }, { value: wieksza-2, label: 'więcej niż 2' }, { value: szostka, label: szóstka }, { value: siedem, label: '7 oczek' }, { value: 1-6, label: 'od 1 do 6' }]
+steps:
+  - title: Doświadczenie losowe
+    text: 'Rzut kostką to doświadczenie losowe: wiemy, co **może** wypaść, ale nie wiemy, co wypadnie. Kliknij **losuj** kilka razy.'
+    state: { zdarzenie: parzysta, proby: 0 }
+  - title: Sześć wyników elementarnych
+    text: 'Każda ścianka to jeden **wynik elementarny**: 1, 2, 3, 4, 5, 6. Na dobrze wyważonej kostce wszystkie są **równie prawdopodobne**.'
+    state: { zdarzenie: parzysta, proby: 0 }
+  - title: 'Zdarzenie A: liczba parzysta'
+    text: 'Zdarzenie to zbiór wyników, o które pytamy. Liczbie parzystej **sprzyjają** 3 wyniki: 2, 4 i 6. Pasują 3 z 6, więc $P(A) = \frac{3}{6} = \frac{1}{2}$.'
+    state: { zdarzenie: parzysta, proby: 0 }
+  - title: Liczba pierwsza
+    text: 'Sprzyjają 2, 3 i 5 – jedynka nie jest liczbą pierwszą! Znowu 3 wyniki z 6: $P = \frac{3}{6} = \frac{1}{2}$.'
+    state: { zdarzenie: pierwsza, proby: 0 }
+  - title: Niemożliwe i pewne
+    text: 'Siedmiu oczkom nie sprzyja żaden wynik: $P = \frac{0}{6} = 0$. Zmień zdarzenie na „od 1 do 6” – sprzyjają wszystkie i $P = \frac{6}{6} = 1$.'
+    state: { zdarzenie: siedem, proby: 0 }
+  - title: Tysiąc rzutów
+    text: 'Po 1000 rzutach szóstka wypadła mniej więcej co szósty raz – częstość leży blisko $\frac{1}{6} \approx 0{,}167$. Dorzuć kolejne serie.'
+    state: { zdarzenie: szostka, proby: 1000 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O jaki wynik pytamy. Pod spodem – doświadczenie i liczba wszystkich wyników.'
+  - id: wyniki
+    name: Wyniki elementarne
+    text: 'Wszystkie ścianki kostki. Podświetlone sprzyjają zdarzeniu A, biała obwódka – ostatni rzut.'
+  - id: ostatni
+    name: Ostatni rzut
+    text: 'Co wypadło w ostatnim rzucie.'
+  - id: czestosc
+    name: Częstość
+    text: 'Ile razy A zaszło, podzielone przez liczbę rzutów. Zmienia się z każdym rzutem.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: '$P(A) = \frac{m}{n}$: wyniki sprzyjające przez wszystkie wyniki. Nie zależy od tego, co wypadło.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Zielona linia – częstość po kolejnych rzutach (oś prób rośnie dziesięciokrotnie: 1, 10, 100…). Przerywana – $P(A)$.'
+  - id: losowanie
+    name: Losowanie
+    text: '„losuj” – jeden rzut, „+10”, „+100”, „+1000” – seria (w trakcie przycisk zatrzymuje ją i wznawia), „↺” – od nowa.'
+```
+
 1. **Doświadczenie losowe** – to czynność (np. rzut monetą, rzut kostką, wylosowanie kuli z zamkniętego pudełka), którą można powtarzać w tych samych warunkach, znamy zbiór wszystkich możliwych rezultatów, ale przed próbą nie umiemy przewidzieć dokładnego wyniku.
 2. **Wynik elementarny** – pojedynczy, niepodzielny rezultat doświadczenia. W rzucie kostką jest $6$ wyników elementarnych: $1, 2, 3, 4, 5, 6$.
 3. **Zdarzenie losowe** – zbiór wybranych wyników, o których pytamy. Zdarzenia oznaczamy wielkimi literami, np. $A$ – „wypadła liczba parzysta”. Zdarzeniu $A$ **sprzyjają** trzy wyniki elementarne: $2$, $4$ i $6$.
@@ -77,6 +131,61 @@ Wszystkich równie prawdopodobnych wyników jest $n = 6$ ($\{1, 2, 3, 4, 5, 6\}$
 ### Przykład 2: Losowanie jednej kuli z urny
 W nieprzezroczystym worku leżą jednakowe w dotyku kule: **4 czerwone**, **3 zielone** i **5 niebieskich**. Losujemy jedną kulę bez podglądania.
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Jedna kula z worka
+caption: 'W worku 12 kul. Kule sprzyjające zdarzeniu A są podświetlone, a przy dopełnieniu kule „nie A” są fioletowe. Losując serię, za każdym razem wrzucamy kulę z powrotem.'
+height: 470
+params: { widok: symulator, doswiadczenie: kula, czerwone: 4, zielone: 3, niebieskie: 5, zdarzenie: czerwona, dopelnienie: false }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: czerwona, label: czerwona }, { value: zielona, label: zielona }, { value: niebieska, label: niebieska }, { value: nie-zielona, label: 'nie zielona' }, { value: zolta, label: żółta }]
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+steps:
+  - title: Dwanaście kul, nie trzy kolory
+    text: 'Wynikiem elementarnym jest **konkretna kula**, a nie kolor. W worku jest $4 + 3 + 5 = 12$ kul, więc $n = 12$.'
+    state: { zdarzenie: czerwona, dopelnienie: false }
+  - title: Kula czerwona
+    text: 'Czerwonej kuli sprzyjają 4 kule z 12: $P = \frac{4}{12} = \frac{1}{3}$.'
+    state: { zdarzenie: czerwona, dopelnienie: false }
+  - title: Kula zielona
+    text: 'Zielonych jest 3: $P = \frac{3}{12} = \frac{1}{4}$. Kolory nie mają po $\frac{1}{3}$ – niebieskich jest najwięcej, więc niebieska ma szansę $\frac{5}{12}$.'
+    state: { zdarzenie: zielona, dopelnienie: false }
+  - title: 'Nie zielona – przez dopełnienie'
+    text: 'Fioletowe są kule zielone – zdarzenie dopełniające. $P(\text{nie zielona}) = 1 - \frac{1}{4} = \frac{3}{4}$.'
+    state: { zdarzenie: nie-zielona, dopelnienie: true }
+  - title: Kula żółta
+    text: 'Żółtych kul w worku nie ma: $P = \frac{0}{12} = 0$ – zdarzenie niemożliwe.'
+    state: { zdarzenie: zolta, dopelnienie: false }
+  - title: Tysiąc losowań
+    text: 'Po 1000 losowaniach (kula wraca do worka) częstość czerwonej kuli jest blisko $\frac{1}{3} \approx 0{,}333$.'
+    state: { zdarzenie: czerwona, dopelnienie: false, proby: 1000 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O jaką kulę pytamy i co jest w worku.'
+  - id: wyniki
+    name: Kule w worku
+    text: 'Każda kula to osobny wynik elementarny. Podświetlone sprzyjają zdarzeniu A.'
+  - id: ostatni
+    name: Ostatnio wylosowana
+    text: 'Kula z ostatniego losowania i jej nazwa (C – czerwona, Z – zielona, N – niebieska).'
+  - id: czestosc
+    name: Częstość
+    text: 'Ile razy A zaszło, przez liczbę losowań.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Kule sprzyjające przez wszystkie kule – ułamek skrócony.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych losowaniach i przerywana linia $P(A)$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jedno losowanie albo seria; „↺” – od nowa.'
+```
+
 Najpierw liczymy wszystkie kule: $n = 4 + 3 + 5 = 12$.
 - $P(\text{czerwona}) = \frac{4}{12} = \frac{1}{3}$,
 - $P(\text{zielona}) = \frac{3}{12} = \frac{1}{4} = 25\%$,
@@ -87,6 +196,54 @@ Najpierw liczymy wszystkie kule: $n = 4 + 3 + 5 = 12$.
 Zauważ ważny szczegół: mimo że w worku są tylko 3 kolory, szanse kolorów **nie** wynoszą po $\frac{1}{3}$! Wynikiem elementarnym nie jest „kolor”, lecz **konkretna pojedyncza kula** spośród $12$ kul.
 
 ## Błąd hazardzisty: czy moneta pamięta poprzednie rzuty?
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Rzuty monetą – częstość i prawdopodobieństwo
+caption: 'Rzucaj monetą pojedynczo albo seriami. Zielona linia to częstość orła po kolejnych rzutach, przerywana – prawdopodobieństwo $\frac{1}{2}$. Oś prób rośnie dziesięciokrotnie: 1, 10, 100, 1000, 10 000.'
+height: 470
+params: { widok: symulator, doswiadczenie: moneta, zdarzenie: orzel, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: orzel, label: orzeł }, { value: reszka, label: reszka }]
+steps:
+  - title: Jeden rzut
+    text: 'Moneta ma dwa równie prawdopodobne wyniki, więc $P(\text{orzeł}) = \frac{1}{2}$. Kliknij **losuj** kilka razy i patrz na wykres.'
+    state: { zdarzenie: orzel, proby: 0 }
+  - title: Dziesięć rzutów
+    text: 'Po 10 rzutach częstość orła często jest daleko od $\frac{1}{2}$ – tu wyszło 6 orłów na 10. To zwykłe wahania losowe.'
+    state: { zdarzenie: orzel, proby: 10 }
+  - title: Tysiąc rzutów
+    text: 'Im więcej rzutów, tym bliżej przerywanej linii leży częstość. Po 1000 rzutach jest już blisko $0{,}5$ – dorzuć kolejne serie.'
+    state: { zdarzenie: orzel, proby: 1000 }
+  - title: Moneta nie pamięta
+    text: 'Kliknij **↺** i zacznij od nowa: przy kilku rzutach wykres za każdym razem wygląda inaczej, a przy tysiącach rzutów za każdym razem zbliża się do $\frac{1}{2}$. Żaden rzut nie „wyrównuje rachunku”: każdy ma szansę $\frac{1}{2}$.'
+    state: { zdarzenie: orzel, proby: 0 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'Pytamy o orła (albo o reszkę).'
+  - id: wyniki
+    name: Wyniki elementarne
+    text: 'Orzeł (O) i reszka (R). Podświetlony – wynik sprzyjający A, obwódka – ostatni rzut.'
+  - id: ostatni
+    name: Ostatni rzut
+    text: 'Co wypadło w ostatnim rzucie.'
+  - id: czestosc
+    name: Częstość
+    text: 'Liczba orłów przez liczbę rzutów.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Zawsze $\frac{1}{2}$ – niezależnie od tego, co wypadło wcześniej.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Na początku linia skacze, a potem coraz ciaśniej przylega do $\frac{1}{2}$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jeden rzut albo seria; w trakcie serii przycisk ją zatrzymuje i wznawia.'
+```
 
 Wyobraź sobie taką scenę: rzucamy uczciwą monetą pięć razy pod rząd i za każdym razem wypada **orzeł**: O, O, O, O, O. Zaraz nastąpi szósty rzut.
 

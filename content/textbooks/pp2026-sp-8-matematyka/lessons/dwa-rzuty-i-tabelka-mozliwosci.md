@@ -22,6 +22,58 @@ Odpowiedź kryje się w połączeniu dwóch narzędzi z poprzednich lekcji: **re
 
 Zacznijmy od najprostszego dwuetapowego doświadczenia: rzucamy **dwa razy** symetryczną monetą (albo naraz monetą złotówkową i dwuzłotową).
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Dwa rzuty monetą – tabelka 2 × 2
+caption: 'Wiersz to pierwszy rzut, kolumna – drugi. Pola sprzyjające zdarzeniu A są podświetlone, dopełnienie – fioletowe. Rzucaj pojedynczo albo seriami i porównaj częstość z prawdopodobieństwem.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-monety, zdarzenie: dwa-orly, dopelnienie: false, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: dwa-orly, label: dwa orły }, { value: orzel-i-reszka, label: orzeł i reszka }, { value: co-najmniej-orzel, label: 'co najmniej jeden orzeł' }]
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+steps:
+  - title: Cztery pary
+    text: 'Pierwszy rzut (wiersz) i drugi rzut (kolumna) dają $2 \cdot 2 = 4$ równie prawdopodobne pary. (O, R) i (R, O) to **dwa różne** pola.'
+    state: { zdarzenie: dwa-orly, dopelnienie: false, proby: 0 }
+  - title: Dwa orły
+    text: 'Tylko jedno pole z czterech: $P = \frac{1}{4}$.'
+    state: { zdarzenie: dwa-orly, dopelnienie: false, proby: 0 }
+  - title: Orzeł i reszka
+    text: 'Aż dwa pola – (O, R) i (R, O). $P = \frac{2}{4} = \frac{1}{2}$, a nie $\frac{1}{3}$!'
+    state: { zdarzenie: orzel-i-reszka, dopelnienie: false, proby: 0 }
+  - title: Sprawdź doświadczeniem
+    text: 'Po 1000 podwójnych rzutach „orzeł i reszka” wypadło mniej więcej w co drugiej próbie – wykres stoi przy $0{,}5$, a nie przy $0{,}33$.'
+    state: { zdarzenie: orzel-i-reszka, dopelnienie: false, proby: 1000 }
+  - title: Co najmniej jeden orzeł
+    text: 'Trzy pola. Szybciej przez dopełnienie: fioletowe pole (R, R) to „dwie reszki”, więc $P = 1 - \frac{1}{4} = \frac{3}{4}$.'
+    state: { zdarzenie: co-najmniej-orzel, dopelnienie: true, proby: 0 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O co pytamy i ile jest wszystkich par.'
+  - id: wyniki
+    name: Tabelka par
+    text: 'Wiersze – pierwszy rzut, kolumny – drugi. Każde pole to jedna uporządkowana para.'
+  - id: ostatni
+    name: Ostatni podwójny rzut
+    text: 'Pierwsza moneta ma niebieską obwódkę, druga – fioletową, jak nagłówki tabelki.'
+  - id: czestosc
+    name: Częstość
+    text: 'W ilu próbach zaszło A, przez liczbę prób.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Pola sprzyjające przez 4 pola. Z dopełnieniem: $1 - P(A^\prime)$.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych próbach i przerywana linia $P(A)$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jeden podwójny rzut albo seria; „↺” – od nowa.'
+```
+
 W pierwszym rzucie są $2$ możliwości ($O$ lub $R$), w drugim też $2$ możliwości. Z reguły mnożenia mamy $2 \cdot 2 = 4$ **równie prawdopodobne** pary wyników:
 
 | 1. rzut \ 2. rzut | O (orzeł) | R (reszka) |
@@ -43,6 +95,64 @@ text: 'Ktoś mógłby powiedzieć: „W dwóch rzutach monetą mogą wypaść: d
 ## Dwukrotny rzut kostką: pełna tabelka 6 × 6
 
 Rzucamy dwa razy symetryczną sześcienną kostką (lub dwiema rozróżnialnymi kostkami – np. czerwoną i niebieską). Z reguły mnożenia otrzymujemy $6 \cdot 6 = 36$ równie prawdopodobnych par wyników $(a, b)$.
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Dwie kostki – tabelka 6 × 6
+caption: 'Wiersz to wynik 1. kostki, kolumna – 2. kostki, w polu suma oczek (przy zdarzeniach o iloczynie – iloczyn). Pola sprzyjające A są podświetlone. Zmiana zdarzenia nie zmienia rzutów – ta sama seria, inne pytanie.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kostki, zdarzenie: suma-7, dopelnienie: false, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: suma-7, label: 'suma 7' }, { value: suma-2, label: 'suma 2' }, { value: suma-wieksza-9, label: 'suma > 9' }, { value: dublet, label: dublet }, { value: obie-parzyste, label: 'obie parzyste' }, { value: iloczyn-parzysty, label: 'iloczyn parzysty' }]
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+steps:
+  - title: Trzydzieści sześć par
+    text: 'Wiersze to 1. kostka, kolumny – 2. kostka, w polach sumy oczek. Pól jest $6 \cdot 6 = 36$ i każde jest tak samo prawdopodobne.'
+    state: { zdarzenie: suma-7, dopelnienie: false, proby: 0 }
+  - title: Suma 7 – najdłuższa przekątna
+    text: 'Siódemki leżą na całej przekątnej: 6 pól z 36, więc $P = \frac{6}{36} = \frac{1}{6}$.'
+    state: { zdarzenie: suma-7, dopelnienie: false, proby: 0 }
+  - title: Suma 2 – sam róg
+    text: 'Tylko pole (1, 1): $P = \frac{1}{36}$. Siódemka jest sześć razy bardziej prawdopodobna.'
+    state: { zdarzenie: suma-2, dopelnienie: false, proby: 0 }
+  - title: Sprawdź w 1000 rzutach
+    text: 'Częstość sumy 7 po 1000 rzutach jest blisko $\frac{1}{6} \approx 0{,}167$. Przełącz zdarzenie na „suma 2” – te same rzuty, a częstość spada w pobliże $\frac{1}{36} \approx 0{,}028$.'
+    state: { zdarzenie: suma-7, dopelnienie: false, proby: 1000 }
+  - title: Suma większa od 9
+    text: 'Prawy dolny róg: trzy dziesiątki, dwie jedenastki i jedna dwunastka – 6 pól, $P = \frac{6}{36} = \frac{1}{6}$.'
+    state: { zdarzenie: suma-wieksza-9, dopelnienie: false, proby: 0 }
+  - title: Obie parzyste
+    text: 'W polach są teraz iloczyny. Parzysta na 1. kostce (3 wiersze) i parzysta na 2. (3 kolumny): $3 \cdot 3 = 9$ pól, $P = \frac{9}{36} = \frac{1}{4}$.'
+    state: { zdarzenie: obie-parzyste, dopelnienie: false, proby: 0 }
+  - title: Iloczyn parzysty – przez dopełnienie
+    text: 'Iloczyn jest nieparzysty tylko wtedy, gdy obie liczby są nieparzyste – to 9 fioletowych pól. $P = 1 - \frac{9}{36} = 1 - \frac{1}{4} = \frac{3}{4}$.'
+    state: { zdarzenie: iloczyn-parzysty, dopelnienie: true, proby: 0 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O jaką sumę albo iloczyn pytamy.'
+  - id: wyniki
+    name: Tabelka 6 × 6
+    text: 'Każde pole to jedna para (wynik 1. kostki, wynik 2. kostki). Biała obwódka – ostatni rzut.'
+  - id: ostatni
+    name: Ostatni rzut
+    text: 'Pierwsza kostka ma niebieską obwódkę (jak numery wierszy), druga – fioletową (jak numery kolumn).'
+  - id: czestosc
+    name: Częstość
+    text: 'W ilu rzutach zaszło A, przez liczbę rzutów.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Podświetlone pola przez 36, po skróceniu. Z dopełnieniem: 1 minus fioletowe pola.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych rzutach i przerywana linia $P(A)$. Przy małym $P(A)$ oś pionowa jest rozciągnięta.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jeden rzut dwiema kostkami albo seria; „↺” – nowe losowanie.'
+```
 
 Wpiszmy do tabelki $6 \times 6$ **sumy oczek** $a + b$. Zwróć uwagę na ukośne pasy (przekątne), w których powtarzają się takie same liczby!
 
@@ -94,6 +204,61 @@ text: 'Zawsze wtedy, gdy słyszysz słowa **„co najmniej jedna”**, **„ró�
 W nieprzezroczystym worku znajduje się **5 kul**: **3 czerwone** ($C_1, C_2, C_3$) oraz **2 niebieskie** ($N_1, N_2$). Losujemy kolejno **dwie kule**.
 
 To, czy pierwszą wylosowaną kulę wrzucimy z powrotem do worka przed drugim losowaniem, całkowicie zmienia sytuację! Ponumerujmy kule i spójrzmy na oba warianty w tabelce i za pomocą reguły mnożenia.
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: Dwie kule – ze zwracaniem i bez
+caption: 'Wiersz to pierwsza kula, kolumna – druga (C – czerwona, N – niebieska). Bez zwracania przekątna jest przekreślona: tej samej kuli nie wylosujemy dwa razy. Pola sprzyjające A są podświetlone.'
+height: 470
+params: { widok: symulator, doswiadczenie: dwie-kule, czerwone: 3, zielone: 0, niebieskie: 2, zwracanie: true, zdarzenie: dwie-czerwone, proby: 0 }
+controls:
+  - { id: zwracanie, label: Ze zwracaniem, type: toggle, value: true }
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: dwie-czerwone, label: dwie czerwone }, { value: dwie-niebieskie, label: dwie niebieskie }, { value: rozne-kolory, label: różne kolory }]
+steps:
+  - title: Ponumerowane kule
+    text: 'Kule C1, C2, C3 i N1, N2 są różne, choć mają tylko dwa kolory. Ze zwracaniem każda z 5 kul może wypaść i za pierwszym, i za drugim razem: $5 \cdot 5 = 25$ par.'
+    state: { zwracanie: true, zdarzenie: dwie-czerwone, proby: 0 }
+  - title: Dwie czerwone ze zwracaniem
+    text: '$3 \cdot 3 = 9$ pól z 25: $P = \frac{9}{25}$. Na przekątnej leży nawet (C1, C1) – ta sama kula dwa razy.'
+    state: { zwracanie: true, zdarzenie: dwie-czerwone, proby: 0 }
+  - title: Bez zwracania
+    text: 'Pierwsza kula zostaje na stole, więc cała przekątna odpada. Zostaje $5 \cdot 4 = 20$ par.'
+    state: { zwracanie: false, zdarzenie: dwie-czerwone, proby: 0 }
+  - title: Dwie czerwone bez zwracania
+    text: 'Pierwsza czerwona na 3 sposoby, druga – na 2: $3 \cdot 2 = 6$ pól z 20. $P = \frac{6}{20} = \frac{3}{10}$ – mniej niż $\frac{9}{25}$.'
+    state: { zwracanie: false, zdarzenie: dwie-czerwone, proby: 0 }
+  - title: Różne kolory
+    text: 'Czerwona i potem niebieska albo niebieska i potem czerwona: $6 + 6 = 12$ pól z 20, czyli $\frac{3}{5}$. Włącz zwracanie – wtedy jest $\frac{12}{25}$.'
+    state: { zwracanie: false, zdarzenie: rozne-kolory, proby: 0 }
+  - title: Sprawdź losowaniem
+    text: 'Po 1000 losowaniach bez zwracania kule różnych kolorów wypadły w około 60% prób – zgodnie z $\frac{3}{5}$.'
+    state: { zwracanie: false, zdarzenie: rozne-kolory, proby: 1000 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O jakie kolory pytamy i ile jest wszystkich par.'
+  - id: wyniki
+    name: Tabelka par kul
+    text: 'Każde pole to para (pierwsza kula, druga kula). Przekreślone pola są niemożliwe bez zwracania.'
+  - id: ostatni
+    name: Ostatnie losowanie
+    text: 'Dwie kule z ostatniej próby i ich nazwy.'
+  - id: czestosc
+    name: Częstość
+    text: 'W ilu próbach zaszło A, przez liczbę prób.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Podświetlone pola przez wszystkie możliwe pary: 25 ze zwracaniem, 20 bez zwracania.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych próbach i przerywana linia $P(A)$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jedna próba (dwie kule) albo seria; „↺” – nowe losowanie.'
+```
 
 ### Wariant 1: Losowanie ZE ZWRACANIEM
 Wyjmujemy pierwszą kulę ($5$ możliwości), zapisujemy jej kolor, **wrzucamy ją z powrotem** i wyjmujemy drugą kulę (znowu $5$ możliwości).

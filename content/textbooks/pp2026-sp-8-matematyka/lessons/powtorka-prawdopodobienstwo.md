@@ -22,6 +22,48 @@ Zanim zmierzysz się ze sprawdzianem, spójrz na wszystkie narzędzia tego rozdz
 | **Tabelka 2 × 2 lub 6 × 6** | Dwa rzuty monetą ($4$ pary) lub dwa rzuty kostką ($36$ par) | Sumy układają się po przekątnych; $(2,5) \neq (5,2)$ | Zawsze rozróżniaj 1. i 2. rzut! |
 | **Dwie kule (ze zwracaniem / bez)** | Dwa losowania z tego samego pojemnika | Ze zwracaniem: $n \cdot n$; bez zwracania: $n \cdot (n - 1)$ | Przy różnych kolorach zliczaj **obie kolejności**! |
 
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Przypomnij i sprawdź: reguła mnożenia'
+caption: 'Drzewko możliwości i tabelka par z lekcji o regule mnożenia. W kroku „sprawdź” wynik jest zakryty – policz w myślach, potem przejdź dalej.'
+height: 470
+params: { widok: drzewko, temat: obiad, m: 3, n: 4, etap: 3, ukryj: false }
+controls:
+  - id: widok
+    label: Rysunek
+    type: choice
+    options: [{ value: drzewko, label: drzewko }, { value: tabelka, label: tabelka par }]
+steps:
+  - title: 'Przypomnij: drzewko obiadów'
+    text: '3 zupy i do każdej 4 drugie dania: końcówek jest $3 \cdot 4 = 12$. Mnożymy, bo wybieramy zupę **i potem** danie.'
+    state: { widok: drzewko, temat: obiad, m: 3, n: 4, etap: 3, ukryj: false }
+  - title: 'Przypomnij: tabelka par'
+    text: 'Wiersze to zupy, kolumny – drugie dania. Pól jest tyle samo co końcówek drzewka: $3 \cdot 4 = 12$.'
+    state: { widok: tabelka, temat: obiad, m: 3, n: 4, etap: 3, ukryj: false }
+  - title: 'Sprawdź: trasy przez B i obwodnice'
+    text: 'Z A do B prowadzą 3 ścieżki, z B do C – 5 dróg, a 2 obwodnice prowadzą prosto z A do C. Ile jest wszystkich tras z A do C?'
+    state: { widok: drzewko, temat: trasy, m: 3, n: 5, obwodnice: 2, etap: 3, ukryj: true }
+  - title: Odpowiedź
+    text: 'Przez B: $3 \cdot 5 = 15$ tras, **albo** obwodnicą: 2 trasy. Razem $15 + 2 = 17$. Etapy jednej trasy mnożymy, rozłączne warianty dodajemy.'
+    state: { widok: drzewko, temat: trasy, m: 3, n: 5, obwodnice: 2, etap: 3, ukryj: false }
+parts:
+  - id: wzor
+    name: Reguła mnożenia
+    text: 'Pierwszy wybór razy drugi wybór. W kroku „sprawdź” wynik jest zakryty.'
+  - id: korzen
+    name: Punkt startowy
+    text: 'Każda droga od startu do końcówki to jedna możliwość.'
+  - id: etap1
+    name: Pierwszy wybór
+    text: 'Tyle gałęzi, ile możliwości w pierwszym etapie.'
+  - id: etap2
+    name: Drugi wybór
+    text: 'Z końca każdej gałęzi tyle samo gałęzi drugiego etapu.'
+  - id: licznik
+    name: Numery końcówek
+    text: 'Ostatni numer to liczba wszystkich możliwości.'
+```
+
 ## Szybkie fiszki na rozgrzewkę
 
 ```flashcards
@@ -46,6 +88,65 @@ text: |
   3. **Mylenie par $(O, R)$ i $(R, O)$** – przy dwóch rzutach monetą szansa na orła i reszkę wynosi $\frac{2}{4} = \frac{1}{2}$, a nie $\frac{1}{3}$.
   4. **Zapominanie o zmniejszeniu liczby kul bez zwracania** – gdy losujesz dwie kule tego samego koloru bez zwracania, zmniejsza się zarówno mianownik ($n \cdot (n - 1)$), jak i licznik ($k \cdot (k - 1)$)!
   5. **Liczba $1$ jako „liczba pierwsza”** – na kostce sześciennej liczby pierwsze to wyłącznie **$2, 3, 5$** (trzy wyniki, czyli $\frac{1}{2}$). Jedynka NIE jest liczbą pierwszą!
+```
+
+```scene
+model: matematyka/drzewko-i-tabelka-losowania
+title: 'Przypomnij i sprawdź: tabelka 6 × 6 i dwie kule'
+caption: 'W krokach „sprawdź” prawdopodobieństwo i pola sprzyjające są zakryte – policz w myślach, potem przejdź do odpowiedzi. Serią rzutów możesz sprawdzić wynik doświadczalnie.'
+height: 470
+params: { widok: symulator, zdarzenie: suma-7, czerwone: 3, zielone: 0, niebieskie: 2, zwracanie: true, dopelnienie: false, ukryj: false, proby: 0 }
+controls:
+  - id: zdarzenie
+    label: Zdarzenie A
+    type: choice
+    options: [{ value: suma-7, label: 'suma 7' }, { value: suma-wieksza-9, label: 'suma > 9' }, { value: szostka-min-1, label: 'co najmniej jedna 6' }, { value: dwie-czerwone, label: 'dwie czerwone kule' }, { value: rozne-kolory, label: 'kule różnych kolorów' }]
+  - { id: zwracanie, label: Ze zwracaniem, type: toggle, value: true }
+  - { id: dopelnienie, label: Pokaż dopełnienie, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: suma 7'
+    text: 'W tabelce $6 \times 6$ sumy układają się po przekątnych. Suma 7 to cała najdłuższa przekątna: $P = \frac{6}{36} = \frac{1}{6}$.'
+    state: { zdarzenie: suma-7, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: 'Sprawdź: suma większa od 9'
+    text: 'Ile pól tabelki ma sumę większą od 9? Policz, zanim przejdziesz dalej.'
+    state: { zdarzenie: suma-wieksza-9, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: Odpowiedź
+    text: 'Sumy 10, 11 i 12 w prawym dolnym rogu: $3 + 2 + 1 = 6$ pól, więc $P = \frac{6}{36} = \frac{1}{6}$.'
+    state: { zdarzenie: suma-wieksza-9, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: 'Sprawdź: co najmniej jedna szóstka'
+    text: 'Policz najkrócej – przez zdarzenie dopełniające. Ile par nie ma żadnej szóstki?'
+    state: { zdarzenie: szostka-min-1, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: Odpowiedź
+    text: 'Bez szóstki: $5 \cdot 5 = 25$ par (fioletowe). Zatem $P = 1 - \frac{25}{36} = \frac{11}{36}$.'
+    state: { zdarzenie: szostka-min-1, ukryj: false, dopelnienie: true, proby: 0 }
+  - title: 'Przypomnij: dwie kule ze zwracaniem'
+    text: '3 kule czerwone i 2 niebieskie, kula wraca do worka: $5 \cdot 5 = 25$ par. Dwie czerwone to $3 \cdot 3 = 9$ pól, $P = \frac{9}{25}$.'
+    state: { zdarzenie: dwie-czerwone, zwracanie: true, ukryj: false, dopelnienie: false, proby: 0 }
+  - title: 'Sprawdź: bez zwracania'
+    text: 'Teraz pierwszej kuli nie oddajemy. Ile jest wszystkich par i ile z nich to dwie czerwone?'
+    state: { zdarzenie: dwie-czerwone, zwracanie: false, ukryj: true, dopelnienie: false, proby: 0 }
+  - title: Odpowiedź
+    text: 'Przekątna odpada: $5 \cdot 4 = 20$ par, a dwie czerwone to $3 \cdot 2 = 6$ par. $P = \frac{6}{20} = \frac{3}{10}$ – mniej niż ze zwracaniem.'
+    state: { zdarzenie: dwie-czerwone, zwracanie: false, ukryj: false, dopelnienie: false, proby: 0 }
+parts:
+  - id: zdarzenie
+    name: Zdarzenie A
+    text: 'O co pytamy i ile jest wszystkich wyników.'
+  - id: wyniki
+    name: Tabelka wyników
+    text: 'Wszystkie równie prawdopodobne pary. Podświetlone sprzyjają A, fioletowe – dopełnienie, przekreślone – niemożliwe.'
+  - id: czestosc
+    name: Częstość
+    text: 'W ilu próbach zaszło A, przez liczbę prób.'
+  - id: prawdopodobienstwo
+    name: Prawdopodobieństwo
+    text: 'Pola sprzyjające przez wszystkie możliwe pary, po skróceniu.'
+  - id: wykres
+    name: Wykres częstości
+    text: 'Częstość po kolejnych próbach i przerywana linia $P(A)$.'
+  - id: losowanie
+    name: Losowanie
+    text: 'Jedna próba albo seria; „↺” – nowe losowanie.'
 ```
 
 ## Trening przekrojowy – trzy bloki zadań
