@@ -6,6 +6,16 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.1] – 2026-11-29
+
+### Poprawiono
+
+- **Błędy merytoryczne:** sacharoza nie jest już węglowodanem prostym, tylko dwucukrem (`skladniki-pokarmu` – tekst, tabela i opis w scenie); masa mikrobioty jelitowej dorosłego człowieka to ok. 200 g, a nie 1–1,5 kg (`trawienie-i-wchlanianie`); definicja cytoplazmy bez sprzeczności z jądrem jako organellum (`komorka-czlowieka`); uszkodzenie DNA przez UV staje się mutacją dopiero wtedy, gdy komórka go nie naprawi (`homeostaza-i-skora`, `profilaktyka`).
+- **Scena trawienia** (`trawienie-i-wchlanianie`): sok trzustkowy zaczyna też rozkładać tłuszcze; witaminy A, D, E i K wchłaniają się razem z tłuszczami do limfy, a nie „prosto do krwi” (krok sceny i ramka).
+- **Kody wymagań i żargon podstawy usunięte z tekstu dla ucznia** – 18 miejsc w 4 lekcjach: tytuły zadań i testów w `sprawdzian-komorka` i `sprawdzian-tkanki`, kroki przewodnika w `powtorka-pokarm-tlen-ruch`, pytanie o „witaminy z podstawy programowej” w `skladniki-pokarmu`. Kody zostały we frontmatterze.
+- **Zwroty do ucznia neutralne płciowo** – „sam” → „samodzielnie” (`powtorka-pokarm-tlen-ruch`, `powtorka-tkanki`, `stres-i-przyroda`).
+- Drobne: „Dwie witaminy, których łatwo mieć za mało” (`skladniki-pokarmu`).
+
 ## [0.3.0] – 2026-11-29
 
 ### Dodano

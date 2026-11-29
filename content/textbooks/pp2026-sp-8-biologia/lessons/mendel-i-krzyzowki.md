@@ -234,7 +234,7 @@ text: 'Wynik $75\%$ i $25\%$ oznacza **szansę przy każdym kolejnym potomku**, 
 ## Poćwicz pojęcia i krzyżówki
 
 ```flashcards
-title: Osiem pojęć z podstawy programowej
+title: Osiem najważniejszych pojęć genetyki
 cards:
   - { front: 'chromosom', back: 'Ciasno zwinięta nić DNA na białkach w jądrze komórkowym. W komórkach ciała chromosomy tworzą pary.' }
   - { front: 'gen', back: 'Odcinek DNA zawierający instrukcję dotyczącą jednej cechy lub jednego białka.' }
@@ -260,7 +260,7 @@ pairs:
 ```reveal
 title: Zadanie 1 – krzyżówka z oczami
 prompt: 'W uproszczonym modelu szkolnym przyjmujemy, że allel brązowych oczu ($B$) dominuje nad allelem niebieskich oczu ($b$). Mama ma oczy niebieskie, a tata ma oczy brązowe i jest heterozygotą. Zapisz krzyżówkę i oblicz prawdopodobieństwo, że ich dziecko będzie miało oczy niebieskie.'
-hint: 'Skoro mama ma cechę recesywną (niebieskie oczy), jej genotyp musi być homozygotą recesywną ($bb$). Tata jest heterozygotą ($Bb$).'
+hint: 'Skoro mama ma cechę recesywną (niebieskie oczy), musi być homozygotą recesywną – ma więc genotyp $bb$. Tata jest heterozygotą ($Bb$).'
 answer: |
   **Oznaczenia:** $B$ – oczy brązowe, $b$ – oczy niebieskie.
   **Pokolenie P:** $bb \times Bb$.
@@ -279,7 +279,7 @@ answer: |
 
 ```reveal
 title: Zadanie 2 – detektyw genetyczny (kwiaty grochu)
-prompt: 'U grochu allel fioletowych kwiatów ($F$) dominuje nad allelem białych kwiatów ($f$). Skrzyżowano dwie rośliny o fioletowych kwiatach. Wśród potomstwa wyrosło 74 rośliny o kwiatach fioletowych i 26 roślin o kwiatach białych. Podaj genotypy obu roślin rodzicielskich i wyjaśnij, skąd to wiadomo.'
+prompt: 'U grochu allel fioletowych kwiatów ($F$) dominuje nad allelem białych kwiatów ($f$). Skrzyżowano dwie rośliny o fioletowych kwiatach. Wśród potomstwa wyrosły 74 rośliny o kwiatach fioletowych i 26 roślin o kwiatach białych. Podaj genotypy obu roślin rodzicielskich i wyjaśnij, skąd to wiadomo.'
 hint: 'Zwróć uwagę na stosunek $74:26$ – jest bardzo bliski stosunkowi $3:1$. Aby pojawiło się potomstwo o białych kwiatach ($ff$), oboje rodzice muszą mieć ukryty allel $f$.'
 answer: |
   Obie rośliny rodzicielskie muszą być **heterozygotami ($Ff$)**.

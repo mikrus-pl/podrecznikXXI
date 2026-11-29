@@ -172,7 +172,7 @@ steps:
     text: W organizmie chorej osoby namnażają się miliardy bakterii. Przy tak ogromnej liczbie podziałów stale zachodzą przypadkowe błędy kopiowania DNA (mutacje). Zdecydowana większość bakterii jest wrażliwa na antybiotyk, ale **nieliczne osobniki już wcześniej** – czystym przypadkiem – mają mutację (albo gen przejęty od innej bakterii), który osłabia działanie tego leku.
   - icon: 💊
     title: 2. Pojawia się presja selekcyjna (antybiotyk)
-    text: Pacjent przyjmuje antybiotyk. Lek błyskawicznie zabija niemal wszystkie wrażliwe bakterie. Te nieliczne, które miały wcześniej mutację dającą odporność, przeżywają jednak jego działanie.
+    text: Pacjent przyjmuje antybiotyk. Lek błyskawicznie zabija niemal wszystkie wrażliwe bakterie. Te nieliczne, które miały wcześniej mutację dającą oporność, przeżywają jednak jego działanie.
   - icon: 📈
     title: 3. Znikają konkurenci, mnożą się oporne
     text: Kiedy wrażliwe bakterie zginą, oporne komórki nie muszą już z nikim konkurować o pokarm i przestrzeń. Zaczynają się swobodnie dzielić, a każda komórka potomna dziedziczy gen oporności.
@@ -193,7 +193,7 @@ text: 'Bakterie nie muszą przekazywać genów oporności wyłącznie własnemu 
 ```order
 task: Ułóż etapy powstawania lekoopornego szczepu bakterii we właściwej kolejności.
 items:
-  - W populacji bakterii zachodzą losowe mutacje, przez co pojedyncze komórki przypadkowo zyskują odporność na antybiotyk jeszcze przed jego podaniem.
+  - W populacji bakterii zachodzą losowe mutacje, przez co pojedyncze komórki przypadkowo zyskują oporność na antybiotyk jeszcze przed jego podaniem.
   - Podanie antybiotyku zabija większość wrażliwych bakterii w populacji.
   - Bakterie posiadające korzystną mutację przeżywają działanie leku i przestają mieć konkurencję.
   - Oporne bakterie intensywnie się dzielą i przekazują geny oporności potomstwu.
@@ -218,13 +218,13 @@ questions:
         correct: true
       - text: Ponieważ wirusy są znacznie większe od bakterii i antybiotyk nie może ich rozpuścić.
         feedback: Wirusy są zwykle kilkadziesiąt lub kilkaset razy mniejsze od bakterii, a przede wszystkim nie są komórkami.
-      - text: Ponieważ wirusy zdążyły się już uodpornić na wszystkie antybiotyki.
+      - text: Ponieważ wirusy zdążyły się już stać oporne na wszystkie antybiotyki.
         feedback: Antybiotyki nigdy nie działały na wirusy, bo z zasady atakują struktury obecne tylko w komórkach bakteryjnych.
   - question: Które zdanie poprawnie wyjaśnia, skąd biorą się bakterie oporne na antybiotyk?
     options:
       - text: Przypadkowe mutacje dające oporność powstają losowo jeszcze przed użyciem leku, a antybiotyk selekcjonuje te komórki, zabijając wrażliwych konkurentów.
         correct: true
-      - text: Kontakt z antybiotykiem uczy bakterie, jak przebudować swoje DNA, aby stać się odpornymi.
+      - text: Kontakt z antybiotykiem uczy bakterie, jak przebudować swoje DNA, aby stać się opornymi.
         feedback: Antybiotyk nie „uczy” bakterii ani nie wywołuje celowych mutacji; działa jako czynnik doboru naturalnego.
       - text: To ludzki organizm przyzwyczaja się do antybiotyku i przestaje go wchłaniać.
         feedback: Oporność jest cechą populacji bakterii, a nie organizmu człowieka.

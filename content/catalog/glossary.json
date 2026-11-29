@@ -2,7 +2,7 @@
   {
     "id": "atom",
     "term": "Atom",
-    "subjects": ["fizyka", "biologia"],
+    "subjects": ["fizyka", "biologia", "chemia"],
     "forms": [
       "atom",
       "atomu",
@@ -22,7 +22,7 @@
   {
     "id": "jadro-atomowe",
     "term": "Jądro atomowe",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "jądro atomowe",
       "jądra atomowego",
@@ -40,7 +40,7 @@
   {
     "id": "elektron",
     "term": "Elektron",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "elektron",
       "elektronu",
@@ -59,7 +59,7 @@
   {
     "id": "elektrony-swobodne",
     "term": "Elektrony swobodne",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "elektrony swobodne",
       "elektronów swobodnych",
@@ -76,7 +76,7 @@
   {
     "id": "proton",
     "term": "Proton",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "proton",
       "protonu",
@@ -93,7 +93,7 @@
   {
     "id": "neutron",
     "term": "Neutron",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "neutron",
       "neutronu",
@@ -111,7 +111,7 @@
   {
     "id": "ladunek-elektryczny",
     "term": "Ładunek elektryczny",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "ładunek elektryczny",
       "ładunku elektrycznego",
@@ -225,7 +225,7 @@
       "polem"
     ],
     "short": "Fizyczny stan samej przestrzeni, w którym każdemu jej punktowi przypisana jest konkretna wielkość (np. kierunek i siła pchnięcia), istniejący także w całkowitej próżni.",
-    "deep": "Zamiast tajemniczego „działania przez pustkę na odległość”, przyroda traktuje samą przestrzeń jak realny uczestnik zjawisk. Źródło zmienia pole tuż obok siebie, ta zmiana przekazuje się sąsiedniemu punktowi i tak dalej – z prędkością światła – aż dotrze do drugiego obiektu i wywrze na niego siłę.",
+    "deep": "Zamiast tajemniczego „działania przez pustkę na odległość”, przyroda traktuje samą przestrzeń jak realnego uczestnika zjawisk. Źródło zmienia pole tuż obok siebie, ta zmiana przekazuje się sąsiedniemu punktowi i tak dalej – z prędkością światła – aż dotrze do drugiego obiektu i wywrze na niego siłę.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/ladunek-i-pole#jak-pusta-przestrzen-moze-miec-jakas-wlasciwosc",
     "lessonTitle": "Siła bez dotyku: ładunek i jego pole"
   },
@@ -356,7 +356,7 @@
   {
     "id": "cisnienie",
     "term": "Ciśnienie",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "ciśnienie atmosferyczne",
       "ciśnienia atmosferycznego",
@@ -374,7 +374,7 @@
   {
     "id": "energia",
     "term": "Energia",
-    "subjects": ["fizyka", "biologia"],
+    "subjects": ["fizyka", "biologia", "chemia"],
     "forms": [
       "energia kinetyczna",
       "energii kinetycznej",
@@ -405,8 +405,8 @@
       "pracę mechaniczną",
       "pracą mechaniczną"
     ],
-    "short": "Sposób przekazywania energii ciału za pomocą siły, która rzeczywiście przesuwa to ciało na pewną drogę (W = F · s). Mierzymy ją w dżulach (J).",
-    "deep": "W fizyce słowo „praca” znaczy coś znacznie ściślejszego niż codzienne zmęczenie. Jeśli trzymasz w bezruchu ciężki plecak, Twoje mięśnie spalają mnóstwo energii i zamieniają ją w ciepło, ale praca mechaniczna nad plecakiem wynosi 0 J – bo plecak nigdzie się nie przesunął i nie zyskał ani wysokości, ani prędkości.",
+    "short": "Sposób przekazywania energii ciału przez siłę, która przesuwa je w swoim kierunku. Dla stałej siły zgodnej z kierunkiem ruchu W = F · s; gdy ciało się nie przesuwa albo siła jest prostopadła do ruchu, praca wynosi 0 J. Mierzymy ją w dżulach (J).",
+    "deep": "W fizyce słowo „praca” znaczy coś znacznie ściślejszego niż codzienne zmęczenie. Jeśli trzymasz w bezruchu ciężki plecak, Twoje mięśnie zużywają mnóstwo energii chemicznej i zamieniają ją w ciepło, ale praca mechaniczna nad plecakiem wynosi 0 J – bo plecak nigdzie się nie przesunął i nie zyskał ani wysokości, ani prędkości.",
     "example": "Podniesienie torby o ciężarze 50 N na wysokość 1 m wymaga wykonania pracy mechanicznej 50 J – tyle samo energii potencjalnej zyskała torba.",
     "lessonHref": "/lekcja/pp2026-sp-8-fizyka/t-3-8",
     "lessonTitle": "Praca mechaniczna: kiedy siła naprawdę wykonuje pracę?"
@@ -433,7 +433,7 @@
   {
     "id": "temperatura",
     "term": "Temperatura",
-    "subjects": ["fizyka", "biologia"],
+    "subjects": ["fizyka", "biologia", "chemia"],
     "forms": [
       "temperatura",
       "temperatury",
@@ -450,7 +450,7 @@
   {
     "id": "cieplo",
     "term": "Ciepło",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "ciepło właściwe",
       "ciepła właściwego",
@@ -610,7 +610,7 @@
       "fotonami"
     ],
     "short": "Najmniejsza, niepodzielna porcja energii, w jakiej fala elektromagnetyczna (na przykład światło) może zostać wysłana albo pochłonięta.",
-    "deep": "Foton nie jest malutką świecącą kulką ani kawałkiem sznurka. Światło podróżuje przez przestrzeń jak fala, ale kiedy przekazuje energię pojedynczemu atomowi czy czujnikowi aparatu, robi to wyłącznie całymi „banknotami” – nigdy pół fotonu naraz. Im większa częstotliwość fali, tym większą wartość ma każdy taki banknot energii.",
+    "deep": "Foton nie jest malutką świecącą kulką. Światło podróżuje przez przestrzeń jak fala, ale kiedy przekazuje energię pojedynczemu atomowi czy czujnikowi aparatu, robi to wyłącznie całymi „banknotami” – nigdy pół fotonu naraz. Im większa częstotliwość fali, tym większą wartość ma każdy taki banknot energii.",
     "example": "Foton nadfioletu niesie tyle energii, że potrafi zmienić cząsteczki w skórze (opalenizna), podczas gdy miliardy fotonów podczerwieni z kaloryfera tylko ją ogrzewają.",
     "lessonHref": "/lekcja/pp2026-sp-7-fizyka/foton",
     "lessonTitle": "Foton: światło w porcjach"
@@ -618,7 +618,7 @@
   {
     "id": "prad-elektryczny",
     "term": "Prąd elektryczny",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "prąd elektryczny",
       "prądu elektrycznego",
@@ -647,7 +647,7 @@
   {
     "id": "napiecie-elektryczne",
     "term": "Napięcie elektryczne",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "napięcie elektryczne",
       "napięcia elektrycznego",
@@ -694,7 +694,7 @@
   {
     "id": "promieniowanie-jonizujace",
     "term": "Promieniowanie jonizujące",
-    "subjects": ["fizyka"],
+    "subjects": ["fizyka", "chemia"],
     "forms": [
       "promieniowanie jonizujące",
       "promieniowania jonizującego",
@@ -708,14 +708,14 @@
   {
     "id": "efekt-cieplarniany",
     "term": "Efekt cieplarniany",
-    "subjects": ["fizyka", "biologia"],
+    "subjects": ["fizyka", "biologia", "chemia"],
     "forms": [
       "efekt cieplarniany",
       "efektu cieplarnianego",
       "efektem cieplarnianym",
       "efekcie cieplarnianym"
     ],
-    "short": "Naturalne ogrzewanie powierzchni planety przez atmosferę: gazy cieplarniane wpuszczają światło widzialne ze Słońca, ale pochłaniają i odsyłają część ciepła (podczerwieni) uciekającego z Ziemi.",
+    "short": "Naturalne ogrzewanie powierzchni planety przez atmosferę: gazy cieplarniane wpuszczają światło widzialne ze Słońca, ale pochłaniają i odsyłają część promieniowania podczerwonego (cieplnego) uciekającego z Ziemi.",
     "deep": "Atmosfera działa dla promieniowania jak „jednokierunkowy koc”. Światło słoneczne przechodzi przez powietrze niemal bez przeszkód i nagrzewa lądy oraz oceany. Ogrzana Ziemia oddaje energię z powrotem w kosmos jako niewidzialną podczerwień – a cząsteczki CO₂, metanu i pary wodnej wyłapują tę podczerwień i część kierują z powrotem w dół. Naturalny efekt cieplarniany jest błogosławieństwem (bez niego na Ziemi byłoby średnio −18 °C), ale gwałtowne dołożenie gazów cieplarnianych ze spalania paliw sprawia, że ten „koc” robi się za gruby.",
     "lessonHref": "/lekcja/pp2027-lo-1-fizyka-podstawowy/efekt-cieplarniany",
     "lessonTitle": "Efekt cieplarniany i promieniowanie ciał"
@@ -787,7 +787,7 @@
       "potęgowaniu"
     ],
     "short": "Dla wykładnika naturalnego – skrócony zapis wielokrotnego mnożenia tej samej liczby (podstawy) przez samą siebie, np. 2⁴ = 2 · 2 · 2 · 2 = 16.",
-    "deep": "Każdy krok w górę o 1 w wykładniku to kolejne mnożenie przez podstawę, a każdy krok w dół o 1 to dzielenie przez podstawę. Gdy schodzisz po tej drabinie poniżej jedynki, wszystko układa się samo bez wyjątków: wykładnik 0 daje 1 (bo dzielisz podstawę przez siebie), ujemny wykładnik odwraca liczbę (a⁻ⁿ = 1/aⁿ), a ułamek w wykładniku oznacza pierwiastek.",
+    "deep": "Każdy krok w górę o 1 w wykładniku to kolejne mnożenie przez podstawę, a każdy krok w dół o 1 to dzielenie przez podstawę. Gdy schodzisz po tej drabinie poniżej jedynki, wszystko układa się samo bez wyjątków: wykładnik 0 daje 1 (dla każdej podstawy różnej od zera, bo dzielisz ją przez samą siebie), ujemny wykładnik odwraca liczbę (a⁻ⁿ = 1/aⁿ), a ułamek w wykładniku oznacza pierwiastek.",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki",
     "lessonTitle": "Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze"
   },
@@ -834,7 +834,7 @@
   {
     "id": "logarytm",
     "term": "Logarytm",
-    "subjects": ["matematyka", "fizyka"],
+    "subjects": ["matematyka", "fizyka", "chemia"],
     "forms": [
       "skala logarytmiczna",
       "skali logarytmicznej",
@@ -1068,7 +1068,7 @@
       "medianę",
       "medianą"
     ],
-    "short": "Wartość leżąca dokładnie w środku zbioru danych po ustawieniu wszystkich wyników od najmniejszego do największego.",
+    "short": "Wartość leżąca dokładnie w środku uporządkowanego rosnąco zbioru danych (a przy parzystej liczbie wyników – średnia arytmetyczna dwóch środkowych wartości).",
     "deep": "Gdy ustawisz wszystkie wyniki w kolejce rosnąco, mediana dzieli je idealnie na pół: połowa wyników jest od niej nie większa, a połowa nie mniejsza. Dzięki temu nie dają jej rady wartości odstające – nawet jeśli największa liczba wzrośnie tysiąc razy, środkowy wynik w kolejce ani drgnie. Dlatego przy zarobkach czy cenach mieszkań mediana mówi o zwykłym człowieku znacznie uczciwiej niż średnia.",
     "example": "Dla uporządkowanych wyników 2, 3, 4, 5, 100 mediana wynosi 4 (a średnia aż 22,8!).",
     "lessonHref": "/lekcja/pp2027-lo-1-matematyka-podstawowy/t-i-11",
@@ -1077,7 +1077,7 @@
   {
     "id": "hipoteza",
     "term": "Hipoteza",
-    "subjects": ["biologia", "fizyka"],
+    "subjects": ["biologia", "fizyka", "chemia"],
     "forms": [
       "hipoteza",
       "hipotezy",
@@ -1092,7 +1092,7 @@
   {
     "id": "proba-kontrolna",
     "term": "Próba kontrolna",
-    "subjects": ["biologia", "fizyka"],
+    "subjects": ["biologia", "fizyka", "chemia"],
     "forms": [
       "próba kontrolna",
       "próby kontrolnej",
@@ -1120,7 +1120,7 @@
       "zmiennych"
     ],
     "short": "Każdy warunek lub cecha, która w doświadczeniu może przyjmować różne wartości (np. temperatura, długość sznurka albo czas).",
-    "deep": "Klucz do uczciwego eksperymentu to rozdzielenie ról: zmienną niezależną zmieniasz celowo sam (to „pokrętło”, którym kręcisz), zmienną zależną mierzysz na końcu jako wynik, a całą resztę warunków trzymasz bez zmian. Jeśli przekręcisz dwa pokrętła naraz, nie będziesz wiedzieć, które z nich zmieniło wynik.",
+    "deep": "Klucz do uczciwego eksperymentu to rozdzielenie ról: zmienną niezależną zmieniasz celowo samodzielnie (to „pokrętło”, którym kręcisz), zmienną zależną mierzysz na końcu jako wynik, a całą resztę warunków trzymasz bez zmian. Jeśli przekręcisz dwa pokrętła naraz, nie będziesz wiedzieć, które z nich zmieniło wynik.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/jak-pracuje-biolog",
     "lessonTitle": "Jak pracuje biolog? Pytanie, hipoteza, eksperyment"
   },
@@ -1187,6 +1187,142 @@
     "lessonTitle": "Zajrzyj do wnętrza komórki"
   },
   {
+    "id": "gen",
+    "term": "Gen",
+    "subjects": ["biologia"],
+    "forms": [
+      "gen",
+      "genu",
+      "genem",
+      "genie",
+      "geny",
+      "genów",
+      "genach",
+      "genami"
+    ],
+    "short": "Odcinek DNA zawierający „przepis” na jedno białko (albo inną cząsteczkę potrzebną komórce), od którego zależy jakaś cecha organizmu.",
+    "deep": "Jeśli całe DNA komórki potraktować jak wielką książkę kucharską, gen jest jednym przepisem w tej książce. Przepis sam niczego nie robi – komórka odczytuje go i według niego buduje białko, a dopiero białko wykonuje pracę: barwi płatki kwiatu, przenosi tlen albo trawi pokarm. Człowiek ma około 20 tysięcy genów, a większość cech (np. wzrost) zależy od wielu genów naraz i od środowiska.",
+    "example": "Gen barwy nasion grochu decyduje, czy nasiona będą żółte, czy zielone.",
+    "lessonHref": "/lekcja/pp2026-sp-8-biologia/mendel-i-krzyzowki#slownik-genetyki-od-zera",
+    "lessonTitle": "Pierwsze prawo Mendla: geny, allele i krzyżówki"
+  },
+  {
+    "id": "allel",
+    "term": "Allel",
+    "subjects": ["biologia"],
+    "forms": [
+      "allel",
+      "allelu",
+      "allelem",
+      "allele",
+      "alleli",
+      "allelach",
+      "allelami"
+    ],
+    "short": "Jedna z wersji tego samego genu – np. wersja na żółtą albo wersja na zieloną barwę nasion grochu.",
+    "deep": "Gen mówi, czego dotyczy przepis (np. barwy nasion), a allel – jaka jest jego konkretna wersja (żółta czy zielona). Ponieważ chromosomy w komórkach ciała tworzą pary, każdy organizm ma po dwa allele każdego genu: jeden od matki i jeden od ojca. Mogą być jednakowe albo różne – a gdy są różne, allel dominujący często przykrywa działanie allelu recesywnego.",
+    "example": "Groch o allelach Aa ma żółte nasiona, bo allel A (barwa żółta) dominuje nad allelem a (barwa zielona).",
+    "lessonHref": "/lekcja/pp2026-sp-8-biologia/mendel-i-krzyzowki#slownik-genetyki-od-zera",
+    "lessonTitle": "Pierwsze prawo Mendla: geny, allele i krzyżówki"
+  },
+  {
+    "id": "chromosom",
+    "term": "Chromosom",
+    "subjects": ["biologia"],
+    "forms": [
+      "chromosom",
+      "chromosomu",
+      "chromosomem",
+      "chromosomie",
+      "chromosomy",
+      "chromosomów",
+      "chromosomach",
+      "chromosomami"
+    ],
+    "short": "Długa nić DNA ciasno nawinięta na białka – jeden „tom” informacji genetycznej przechowywanej w jądrze komórki.",
+    "deep": "DNA jednej komórki człowieka rozciągnięte w linię miałoby około 2 metrów długości, a musi się zmieścić w jądrze o średnicy mniej więcej setnej części milimetra. Dlatego jest podzielone na odcinki i nawinięte na białka jak nici na szpulki – każdy taki pakunek to chromosom. W komórkach ciała chromosomy występują parami (jeden z pary pochodzi od matki, drugi od ojca), a w komórkach rozrodczych – pojedynczo.",
+    "example": "Komórka ciała człowieka ma 46 chromosomów, czyli 23 pary; komórka jajowa i plemnik mają ich po 23.",
+    "lessonHref": "/lekcja/pp2026-sp-8-biologia/mendel-i-krzyzowki#slownik-genetyki-od-zera",
+    "lessonTitle": "Pierwsze prawo Mendla: geny, allele i krzyżówki"
+  },
+  {
+    "id": "genotyp-i-fenotyp",
+    "term": "Genotyp i fenotyp",
+    "subjects": ["biologia"],
+    "forms": [
+      "genotyp",
+      "genotypu",
+      "genotypem",
+      "genotypie",
+      "genotypy",
+      "genotypów",
+      "fenotyp",
+      "fenotypu",
+      "fenotypem",
+      "fenotypie",
+      "fenotypy",
+      "fenotypów"
+    ],
+    "short": "Genotyp to zestaw alleli zapisany w DNA organizmu (np. AA, Aa albo aa), a fenotyp – cechy, które można zobaczyć lub zmierzyć (np. barwa nasion, grupa krwi, wzrost).",
+    "deep": "Genotyp jest jak zapis nutowy schowany w szufladzie, a fenotyp – jak muzyka, którą słychać. Zapisu nie widać gołym okiem, dlatego dwa organizmy o tym samym wyglądzie mogą mieć różne genotypy: AA i Aa dają tę samą żółtą barwę nasion grochu. Fenotyp powstaje ze współpracy genów i środowiska – rośliny o identycznym DNA posadzone w cieniu i w słońcu urosną inaczej.",
+    "example": "Groch o genotypie Aa ma fenotyp „żółte nasiona” – tak samo jak groch o genotypie AA.",
+    "lessonHref": "/lekcja/pp2026-sp-8-biologia/mendel-i-krzyzowki#slownik-genetyki-od-zera",
+    "lessonTitle": "Pierwsze prawo Mendla: geny, allele i krzyżówki"
+  },
+  {
+    "id": "poziom-troficzny",
+    "term": "Poziom troficzny (producenci, konsumenci, destruenci)",
+    "subjects": ["biologia"],
+    "forms": [
+      "poziom troficzny",
+      "poziomu troficznego",
+      "poziomem troficznym",
+      "poziomie troficznym",
+      "poziomy troficzne",
+      "poziomów troficznych",
+      "poziomach troficznych",
+      "poziomami troficznymi",
+      "producenci",
+      "producentami",
+      "konsument I rzędu",
+      "konsument II rzędu",
+      "konsument III rzędu",
+      "konsument IV rzędu",
+      "konsumenta I rzędu",
+      "konsumenta II rzędu",
+      "konsumenta III rzędu",
+      "konsumenta IV rzędu",
+      "konsumentem I rzędu",
+      "konsumentem II rzędu",
+      "konsumentem III rzędu",
+      "konsumentem IV rzędu",
+      "konsumenci I rzędu",
+      "konsumenci II rzędu",
+      "konsumenci III rzędu",
+      "konsumenci IV rzędu",
+      "konsumentów I rzędu",
+      "konsumentów II rzędu",
+      "konsumentów III rzędu",
+      "konsumentów IV rzędu",
+      "konsumentami I rzędu",
+      "konsumentami II rzędu",
+      "konsumentami III rzędu",
+      "konsumentami IV rzędu",
+      "destruent",
+      "destruenta",
+      "destruentem",
+      "destruenci",
+      "destruentów",
+      "destruentami",
+      "destruentom"
+    ],
+    "short": "Miejsce organizmu w łańcuchu pokarmowym, czyli odpowiedź na pytanie: skąd bierze pokarm? Pierwszy poziom to producenci, którzy wytwarzają materię organiczną w fotosyntezie, kolejne – konsumenci I, II i III rzędu. Martwe szczątki ze wszystkich poziomów rozkładają destruenci.",
+    "deep": "Energia płynie przez poziomy troficzne w jedną stronę i na każdym stopniu większość jej ucieka jako ciepło – na kolejny poziom trafia tylko ok. 10%. Dlatego drapieżników jest zawsze dużo mniej niż roślinożerców, a łańcuchy pokarmowe rzadko mają więcej niż 4–5 ogniw. Materia natomiast krąży w kółko: destruenci (głównie bakterie i grzyby) zamieniają szczątki z powrotem w proste związki mineralne, z których producenci budują nowe ciała.",
+    "example": "W łańcuchu dąb → gąsienica → sikorka → jastrząb dąb jest producentem, gąsienica – konsumentem I rzędu, sikorka – II rzędu, a jastrząb – III rzędu.",
+    "lessonHref": "/lekcja/pp2026-sp-8-biologia/obieg-materii-i-sieci-troficzne#trzy-wielkie-zespoly-w-ekosystemie",
+    "lessonTitle": "Kto kogo zjada: obieg materii, energia i sieci troficzne"
+  },
+  {
     "id": "tkanka",
     "term": "Tkanka",
     "subjects": ["biologia"],
@@ -1208,7 +1344,7 @@
   {
     "id": "enzym",
     "term": "Enzym",
-    "subjects": ["biologia"],
+    "subjects": ["biologia", "chemia"],
     "forms": [
       "enzym",
       "enzymu",
@@ -1218,7 +1354,7 @@
       "enzymami"
     ],
     "short": "Specjalistyczne białko wytwarzane przez organizm, które wielokrotnie przyspiesza określoną reakcję chemiczną – na przykład rozkładanie pokarmu – i samo się przy tym nie zużywa.",
-    "deep": "Bez enzymów trawienie jednej kanapki trwałoby całe tygodnie, a nie godziny. Każdy enzym działa jak klucz pasujący do jednego konkretnego zamka: jeden tnie wyłącznie skrobię na proste cukry, inny wyłącznie białka, a jeszcze inny tłuszcze. Po rozcięciu jednej cząsteczki enzym jest od razu gotowy do następnej – i potrzebuje do tego odpowiedniej temperatury oraz odczynu (pH).",
+    "deep": "Bez enzymów trawienie jednej kanapki trwałoby całe tygodnie, a nie godziny. Każdy enzym działa jak klucz pasujący do jednego konkretnego zamka: jedne rozkładają konkretny składnik (np. skrobię na mniejsze cukry albo białka na aminokwasy), a inne budują w komórkach nowe cząsteczki, na przykład DNA. Po zakończeniu jednej reakcji enzym jest od razu gotowy do następnej – i potrzebuje do tego odpowiedniej temperatury oraz odczynu (pH).",
     "example": "Amylaza w ślinie zaczyna rozkładać skrobię z chleba już w jamie ustnej – dlatego długo żuta bułka staje się lekko słodkawa.",
     "lessonHref": "/lekcja/pp2026-sp-7-biologia/trawienie-i-wchlanianie",
     "lessonTitle": "Trawienie, wchłanianie i bakterie jelitowe"
@@ -1400,7 +1536,7 @@
       "antybiotykooporności"
     ],
     "short": "Zdolność szczepu bakterii do przetrwania i namnażania się mimo podania antybiotyku, który wcześniej skutecznie je zabijał.",
-    "deep": "Wbrew częstemu nieporozumieniu to nie organizm człowieka „uodparnia się” na lek – to bakterie ewoluują na naszych oczach. Gdy w milionach bakterii trafi się kilka z losową mutacją chroniącą przed lekiem, a kuracja zostanie przerwana za wcześnie, wrażliwe bakterie giną, a oporne zajmują całe zwolnione miejsce.",
+    "deep": "Wbrew częstemu nieporozumieniu to nie organizm człowieka „uodparnia się” na lek – to bakterie ewoluują na naszych oczach. Gdy wśród milionów bakterii trafi się kilka z losową mutacją osłabiającą działanie leku, niepotrzebne stosowanie antybiotyku albo zbyt wczesne przerwanie kuracji niszczy bakterie wrażliwe, ale oszczędza te bardziej oporne – a one szybko zajmują całe zwolnione miejsce.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/lekoopornosc-bakterii",
     "lessonTitle": "Lekooporność bakterii: ewolucja na naszych oczach"
   },
@@ -1458,5 +1594,251 @@
     "deep": "Działa dokładnie jak termostat w ogrzewaniu mieszkania: gdy w pokoju robi się za ciepło, sam wzrost temperatury wyłącza piec; gdy pokój przestygnie, spadek temperatury znów piec uruchamia. Słowo „ujemne” nie oznacza tu niczego złego – znaczy po prostu „przeciwdziałające wychyleniu”, dzięki czemu organizm stabilnie trzyma równowagę.",
     "lessonHref": "/lekcja/pp2027-lo-1-biologia-podstawowy/synapsa-uklad-nagrody-hormony",
     "lessonTitle": "Synapsa, układ nagrody i sprzężenie zwrotne hormonów"
+  },
+  {
+    "id": "jon",
+    "term": "Jon (kation i anion)",
+    "subjects": ["chemia", "fizyka", "biologia"],
+    "forms": [
+      "jon",
+      "jonu",
+      "jonem",
+      "jonie",
+      "jony",
+      "jonów",
+      "jonach",
+      "jonami",
+      "kation",
+      "kationu",
+      "kationem",
+      "kationie",
+      "kationy",
+      "kationów",
+      "kationach",
+      "kationami",
+      "anion",
+      "anionu",
+      "anionem",
+      "anionie",
+      "aniony",
+      "anionów",
+      "anionach",
+      "anionami"
+    ],
+    "short": "Atom albo grupa połączonych atomów, w których liczba elektronów nie jest równa liczbie protonów – dlatego taka drobina ma ładunek elektryczny: dodatni (kation) albo ujemny (anion).",
+    "deep": "Obojętny atom ma tyle samo protonów (+) w jądrze co elektronów (−) w chmurze, więc ładunki się znoszą. Gdy atom odda elektron, plusów zostaje więcej niż minusów i powstaje kation; gdy przyjmie elektron – przewaga minusów daje anion. Jądro się przy tym nie zmienia: kation sodu to wciąż sód, tylko z jednym elektronem mniej. Swobodne jony w roztworze potrafią przenosić prąd elektryczny – dlatego słona woda go przewodzi, a czysta prawie wcale.",
+    "example": "Atom sodu oddaje jeden elektron i staje się kationem Na⁺, a atom chloru przyjmuje jeden elektron i staje się anionem Cl⁻.",
+    "lessonHref": "/lekcja/pp2026-sp-7-chemia/atom-czasteczka-jon#jak-powstaja-jony-kluczowa-pulapka",
+    "lessonTitle": "Atom, cząsteczka, kation i anion – rozpoznajemy drobiny"
+  },
+  {
+    "id": "izotop",
+    "term": "Izotop",
+    "subjects": ["chemia", "fizyka"],
+    "forms": [
+      "izotop",
+      "izotopu",
+      "izotopem",
+      "izotopie",
+      "izotopy",
+      "izotopów",
+      "izotopach",
+      "izotopami"
+    ],
+    "short": "Odmiana atomów tego samego pierwiastka: taka sama liczba protonów w jądrze, ale inna liczba neutronów – a więc inna masa.",
+    "deep": "O tym, jaki to pierwiastek, decyduje wyłącznie liczba protonów (liczba atomowa Z). Neutrony nie mają ładunku, więc dołożenie ich do jądra nie zmienia liczby elektronów ani zachowania chemicznego atomu – zmienia tylko jego masę (liczbę masową A), a czasem trwałość jądra. Dlatego izotopy jednego pierwiastka reagują chemicznie niemal tak samo, choć niektóre z nich są promieniotwórcze.",
+    "example": "Węgiel-12 i węgiel-14 to izotopy węgla: oba mają 6 protonów, ale pierwszy ma 6 neutronów, a drugi 8 – i jest promieniotwórczy.",
+    "lessonHref": "/lekcja/pp2026-sp-7-chemia/izotopy-i-zapis-jadra#izotopy-ta-sama-rodzina-inna-liczba-neutronow",
+    "lessonTitle": "Liczba atomowa, masowa i izotopy"
+  },
+  {
+    "id": "wiazanie-chemiczne",
+    "term": "Wiązanie chemiczne (kowalencyjne i jonowe)",
+    "subjects": ["chemia", "biologia", "fizyka"],
+    "forms": [
+      "wiązanie chemiczne",
+      "wiązania chemicznego",
+      "wiązaniu chemicznym",
+      "wiązaniem chemicznym",
+      "wiązania chemiczne",
+      "wiązań chemicznych",
+      "wiązaniach chemicznych",
+      "wiązaniami chemicznymi",
+      "wiązanie kowalencyjne",
+      "wiązania kowalencyjnego",
+      "wiązaniu kowalencyjnym",
+      "wiązaniem kowalencyjnym",
+      "wiązania kowalencyjne",
+      "wiązań kowalencyjnych",
+      "wiązaniach kowalencyjnych",
+      "wiązaniami kowalencyjnymi",
+      "wiązanie jonowe",
+      "wiązania jonowego",
+      "wiązaniu jonowym",
+      "wiązaniem jonowym",
+      "wiązania jonowe",
+      "wiązań jonowych",
+      "wiązaniach jonowych",
+      "wiązaniami jonowymi"
+    ],
+    "short": "Trwałe połączenie atomów (albo jonów) dzięki przyciąganiu elektrycznemu między dodatnimi jądrami a ujemnymi elektronami. Dwa najważniejsze rodzaje to wiązanie kowalencyjne i wiązanie jonowe.",
+    "deep": "Atomów nie łączą żadne haczyki ani kleje – łączy je elektryczność. W wiązaniu kowalencyjnym dwa atomy niemetali uwspólniają parę elektronów: ta wspólna para znajduje się między dwoma jądrami i przyciąga oba naraz, więc trzyma je razem (tak powstają np. cząsteczki H₂, O₂ i H₂O). W wiązaniu jonowym atom metalu oddaje elektron atomowi niemetalu, a powstałe jony o przeciwnych znakach przyciągają się ze wszystkich stron. Kreska we wzorze strukturalnym albo pręcik w modelu to tylko umowny symbol takiego przyciągania.",
+    "example": "W cząsteczce wody atom tlenu tworzy dwa wiązania kowalencyjne z atomami wodoru, a w soli kuchennej kationy Na⁺ i aniony Cl⁻ łączy wiązanie jonowe.",
+    "lessonHref": "/lekcja/pp2027-lo-1-chemia-podstawowy/wiazanie-kowalencyjne-i-wzory-elektronowe#jak-niemetale-zdobywaja-oktet-wiazanie-kowalencyjne",
+    "lessonTitle": "Wiązanie kowalencyjne, gazy szlachetne i wzory elektronowe"
+  },
+  {
+    "id": "krysztal-jonowy",
+    "term": "Kryształ jonowy",
+    "subjects": ["chemia"],
+    "forms": [
+      "kryształ jonowy",
+      "kryształu jonowego",
+      "kryształem jonowym",
+      "krysztale jonowym",
+      "kryształy jonowe",
+      "kryształów jonowych",
+      "kryształach jonowych",
+      "kryształami jonowymi",
+      "sieć jonowa",
+      "sieci jonowej",
+      "sieć jonową",
+      "siecią jonową"
+    ],
+    "short": "Ciało stałe zbudowane z kationów i anionów ułożonych na przemian w regularną, trójwymiarową sieć krystaliczną. Nie ma w nim osobnych cząsteczek.",
+    "deep": "Wyobraź sobie trójwymiarową szachownicę, w której każde pole „plus” sąsiaduje wyłącznie z polami „minus”. Każdy kation przyciąga naraz wszystkie otaczające go aniony i odwrotnie, więc w krysztale nie da się wskazać par tworzących osobne cząsteczki. Wzór NaCl nie opisuje zatem „cząsteczki soli”, lecz tylko stosunek jonów: na każdy kation Na⁺ przypada jeden anion Cl⁻. Silne przyciąganie we wszystkich kierunkach sprawia, że sól topi się dopiero w temperaturze ok. 800 °C.",
+    "example": "W krysztale soli kuchennej każdy kation Na⁺ ma sześciu sąsiadów – aniony Cl⁻ – a każdy anion Cl⁻ sześć kationów Na⁺.",
+    "lessonHref": "/lekcja/pp2026-sp-7-chemia/krysztal-jonowy-soli#wielka-trojwymiarowa-szachownica-jonow",
+    "lessonTitle": "Kryształ jonowy: dlaczego sól kuchenna nie ma cząsteczek"
+  },
+  {
+    "id": "wartosciowosc",
+    "term": "Wartościowość",
+    "subjects": ["chemia"],
+    "forms": [
+      "zmienna wartościowość",
+      "zmiennej wartościowości",
+      "zmienną wartościowość",
+      "zmienną wartościowością",
+      "zmienne wartościowości",
+      "stała wartościowość",
+      "stałej wartościowości",
+      "stałą wartościowość",
+      "stałą wartościowością",
+      "wartościowość",
+      "wartościowości",
+      "wartościowością"
+    ],
+    "short": "Liczba wiązań, które atom danego pierwiastka tworzy z innymi atomami w cząsteczce (w związku jonowym – wartość ładunku jego jonu prostego, ale bez znaku). Zapisujemy ją liczbą rzymską, np. I, II, IV.",
+    "deep": "Wartościowość przypomina liczbę „rąk”, którymi atom chwyta sąsiadów. Wodór ma zawsze jedną rękę (I), tlen – dwie (II), a węgiel w większości związków cztery (IV). Niektóre pierwiastki, np. żelazo, miedź czy siarka, mają wartościowość zmienną – wtedy w nazwie związku podajemy ją w nawiasie, np. tlenek żelaza(III). Wartościowość nie ma znaku plus ani minus – to po prostu liczba połączeń.",
+    "example": "W cząsteczce wody H₂O tlen tworzy dwa wiązania (wartościowość II), a każdy atom wodoru – jedno (wartościowość I).",
+    "lessonHref": "/lekcja/pp2026-sp-7-chemia/wartosciowosc-pierwiastkow",
+    "lessonTitle": "Wartościowość: ile połączeń tworzy atom?"
+  },
+  {
+    "id": "elektroujemnosc",
+    "term": "Elektroujemność",
+    "subjects": ["chemia"],
+    "forms": [
+      "elektroujemność",
+      "elektroujemności",
+      "elektroujemnością"
+    ],
+    "short": "Miara tego, jak mocno atom danego pierwiastka przyciąga do siebie wspólną parę elektronów w wiązaniu chemicznym. Najczęściej podaje się ją w skali Paulinga.",
+    "deep": "Wiązanie kowalencyjne przypomina przeciąganie liny, w którym liną jest wspólna para elektronów. Gdy oba atomy są jednakowe (np. w cząsteczce H₂ czy Cl₂), siły są równe i para leży dokładnie pośrodku. Gdy jeden atom jest bardziej elektroujemny, przyciąga parę bliżej siebie: zyskuje cząstkowy ładunek ujemny (δ⁻), a jego partner – dodatni (δ⁺). Najbardziej elektroujemny jest fluor (4,0), tuż za nim tlen (ok. 3,4); najmniej – aktywne metale z lewej strony układu okresowego.",
+    "example": "W cząsteczce HCl chlor (ok. 3,2) przyciąga wspólną parę elektronów silniej niż wodór (ok. 2,2), dlatego przy chlorze pojawia się ładunek δ⁻, a przy wodorze δ⁺.",
+    "lessonHref": "/lekcja/pp2027-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol#elektroujemnosc-przeciaganie-liny-o-wspolne-elektrony",
+    "lessonTitle": "Elektroujemność, polaryzacja wiązań i woda jako dipol"
+  },
+  {
+    "id": "dipol",
+    "term": "Dipol elektryczny",
+    "subjects": ["chemia", "fizyka"],
+    "forms": [
+      "dipol elektryczny",
+      "dipolu elektrycznego",
+      "dipolem elektrycznym",
+      "dipole elektryczne",
+      "dipoli elektrycznych",
+      "dipol",
+      "dipolu",
+      "dipolem",
+      "dipole",
+      "dipoli",
+      "dipolach",
+      "dipolami"
+    ],
+    "short": "Drobina (np. cząsteczka), która jako całość jest elektrycznie obojętna, ale ma dwa bieguny: lekko dodatni (δ⁺) z jednej strony i lekko ujemny (δ⁻) z drugiej.",
+    "deep": "W cząsteczce wody tlen przyciąga wspólne elektrony mocniej niż atomy wodoru, a cała cząsteczka jest wygięta jak litera V. Dlatego ładunek ujemny gromadzi się po stronie tlenu, a dodatni – po stronie wodorów, i te dwa „środki ładunku” się nie pokrywają. Cząsteczka CO₂ też ma spolaryzowane wiązania, ale jest prosta i symetryczna, więc ich działania się znoszą – nie jest dipolem. To, że woda jest dipolem, tłumaczy, dlaczego jej strumień wygina się przy naelektryzowanym grzebieniu i dlaczego woda rozpuszcza sól.",
+    "example": "Naelektryzowany grzebień przyciąga cienki strumyczek wody z kranu, bo cząsteczki wody zwracają się do niego biegunem o przeciwnym znaku.",
+    "lessonHref": "/lekcja/pp2027-lo-1-chemia-podstawowy/elektroujemnosc-polaryzacja-i-dipol",
+    "lessonTitle": "Elektroujemność, polaryzacja wiązań i woda jako dipol"
+  },
+  {
+    "id": "stezenie-procentowe",
+    "term": "Stężenie procentowe",
+    "subjects": ["chemia", "matematyka"],
+    "forms": [
+      "stężenie procentowe",
+      "stężenia procentowego",
+      "stężeniu procentowym",
+      "stężeniem procentowym",
+      "stężenia procentowe",
+      "stężeń procentowych"
+    ],
+    "short": "Liczba gramów substancji rozpuszczonej zawarta w 100 g całego roztworu. Obliczamy je, dzieląc masę substancji przez masę roztworu i mnożąc wynik przez 100%.",
+    "deep": "Najczęstsza pułapka: w mianowniku stoi masa całego roztworu, a nie samej wody. Jeśli rozpuścisz 10 g cukru w 90 g wody, masa roztworu wynosi 100 g, więc jego stężenie to 10%, a nie 11%. Stężenie mówi, jak „gęsto” substancja jest rozmieszczona w roztworze, a nie ile jej jest: łyżka i wiadro tego samego 10-procentowego roztworu mają to samo stężenie, choć w wiadrze jest dużo więcej cukru.",
+    "example": "Ocet 10-procentowy to roztwór, w którym na każde 100 g przypada 10 g kwasu octowego i 90 g wody.",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/stezenie-procentowe-podstawy#intuicja-ile-gramow-substancji-siedzi-w-100-g-calego-roztworu",
+    "lessonTitle": "Stężenie procentowe: ile substancji w stu gramach roztworu"
+  },
+  {
+    "id": "dysocjacja-elektrolityczna",
+    "term": "Dysocjacja elektrolityczna (i elektrolit)",
+    "subjects": ["chemia", "fizyka"],
+    "forms": [
+      "dysocjacja elektrolityczna",
+      "dysocjacji elektrolitycznej",
+      "dysocjację elektrolityczną",
+      "dysocjacją elektrolityczną",
+      "dysocjacja",
+      "dysocjacji",
+      "dysocjację",
+      "dysocjacją",
+      "elektrolit",
+      "elektrolitu",
+      "elektrolitem",
+      "elektrolicie",
+      "elektrolity",
+      "elektrolitów",
+      "elektrolitach",
+      "elektrolitami"
+    ],
+    "short": "Rozpad substancji (kwasu, zasady albo soli) w wodzie na swobodne jony – kationy i aniony. Substancję, której roztwór dzięki temu przewodzi prąd elektryczny, nazywamy elektrolitem.",
+    "deep": "Cząsteczki wody są dipolami: ich ujemne strony przyciągają kationy, a dodatnie – aniony. Gdy kryształ soli trafia do wody, dipole otaczają jony na jego powierzchni i jeden po drugim wyciągają je do roztworu. Jony nie znikają, tylko zaczynają swobodnie pływać – i to one przenoszą prąd w cieczy. Dlatego woda z solą przewodzi prąd, a roztwór cukru nie: cukier rozpuszcza się w postaci całych, obojętnych cząsteczek.",
+    "example": "Sól kuchenna dysocjuje w wodzie na kationy sodu i aniony chlorkowe: NaCl → Na⁺ + Cl⁻.",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/dysocjacja-kwasow-i-zasad",
+    "lessonTitle": "Dysocjacja elektrolityczna: skąd biorą się jony H⁺ i OH⁻"
+  },
+  {
+    "id": "skala-ph",
+    "term": "Skala pH (odczyn roztworu)",
+    "subjects": ["chemia", "biologia"],
+    "forms": [
+      "skala pH",
+      "skali pH",
+      "skalę pH",
+      "skalą pH",
+      "pH",
+      "odczyn",
+      "odczynu",
+      "odczynem",
+      "odczynie"
+    ],
+    "short": "Liczbowa miara odczynu roztworu, zwykle od 0 do 14: pH poniżej 7 oznacza odczyn kwasowy (przewaga kationów H⁺), równe 7 – obojętny, a powyżej 7 – zasadowy (przewaga anionów OH⁻).",
+    "deep": "Skala pH nie rośnie równo jak linijka. Każdy stopień w dół oznacza dziesięć razy więcej kationów H⁺: roztwór o pH 3 ma ich 10 razy więcej niż roztwór o pH 4 i aż 100 razy więcej niż roztwór o pH 5. To skala logarytmiczna – dzięki niej ogromne różnice stężeń mieszczą się na kilkunastu wygodnych stopniach. Odczyn ma znaczenie także w organizmie: każdy enzym działa najlepiej w swoim pH, a krew musi utrzymywać pH bardzo blisko 7,4.",
+    "example": "Sok z cytryny ma pH ok. 2 (odczyn kwasowy), czysta woda – 7 (obojętny), a roztwór mydła – ok. 9–10 (zasadowy).",
+    "lessonHref": "/lekcja/pp2026-sp-8-chemia/laboratorium-skala-ph-i-wskazniki#skala-ph-chemiczny-termometr-odczynu",
+    "lessonTitle": "Laboratorium: skala pH i wskaźniki w domowych produktach"
   }
 ]

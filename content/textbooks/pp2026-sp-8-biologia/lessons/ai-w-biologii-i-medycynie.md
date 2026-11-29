@@ -117,7 +117,7 @@ steps:
     state: { dane: rozne, trening: true, test: B }
     focus: trafnosc
   - title: Twoja kolej
-    text: 'Sam ustaw dane treningowe i szpital testowy. Który model jest bezpieczniejszy w nowym szpitalu – i dlaczego?'
+    text: 'Ustaw teraz dane treningowe i szpital testowy. Który model jest bezpieczniejszy w nowym szpitalu – i dlaczego?'
     state: { dane: A, trening: true, test: brak }
 parts:
   - id: dane-treningowe
@@ -177,10 +177,10 @@ pairs:
 ```
 
 ```reveal
-title: Detektyw danych – zagadka „genialnego” programu RTG
-prompt: 'Zespół informatyków wytrenował model AI do wykrywania zapalenia płuc na zdjęciach RTG ze szpitala A. Na testach w tym samym szpitalu program miał 98% skuteczności! Kiedy jednak uruchomiono go w szpitalu B, skuteczność spadła do zaledwie 60%. Badacze zauważyli, że na zdjęciach ze szpitala A w rogu widniała mała litera „P” oznaczająca aparat przenośny używany u najciężej chorych. Wyjaśnij, co poszło nie tak i jak temu zapobiec.'
-hint: 'Zastanów się, czy program naprawdę nauczył się rozpoznawać zapalenie płuc, czy znalazł łatwiejszą wskazówkę na obrazku.'
-answer: 'Model AI wykorzystał „skrót” w danych: zamiast analizować wyłącznie wygląd płuc, nauczył się kojarzyć literę „P” w rogu zdjęcia z ciężką chorobą. W szpitalu B nie używano takiego oznaczenia, więc algorytm przestał działać poprawnie. Aby temu zapobiec, model trzeba trenować na **różnorodnych danych z wielu szpitali i aparatów**, usuwać nieistotne oznaczenia techniczne oraz testować go niezależnie poza miejscem, z którego pochodziły dane treningowe.'
+title: Detektyw danych – zagadka „genialnego” licznika wilków
+prompt: 'Przyrodnicy wytrenowali model AI, który na zdjęciach z fotopułapek ma rozpoznawać **wilki**. Do treningu użyli zdjęć z jednego parku narodowego, zrobionych głównie zimą – wilki przechodziły tam najczęściej po śniegu. Na testowych zdjęciach z tego samego parku model trafiał prawie zawsze. Latem okazało się jednak, że przeocza wilki na zielonej trawie, a zimą bierze za wilka każdego psa sfotografowanego na śniegu. Wyjaśnij, czego naprawdę nauczył się model, i zaproponuj dwa sposoby, żeby temu zapobiec.'
+hint: 'Porównaj tę historię z literą P na zdjęciach RTG ze sceny. Co na zdjęciach treningowych prawie zawsze towarzyszyło wilkom, choć wcale nie jest częścią wilka?'
+answer: 'Model wykorzystał „skrót” w danych: zamiast patrzeć na sylwetkę, uszy czy umaszczenie zwierzęcia, nauczył się kojarzyć z wilkiem **śnieg w tle**. To ta sama pułapka co z literą P na zdjęciach RTG – model wychwycił to, co się powtarzało, a nie to, co naprawdę ważne. Aby temu zapobiec, trzeba: 1) trenować model na **różnorodnych zdjęciach** – z różnych pór roku, miejsc i aparatów, także z psami i lisami na śniegu oraz z wilkami na trawie; 2) **testować go na zupełnie nowych danych** (np. z innego parku i z innej pory roku), zanim zacznie naprawdę liczyć wilki, i sprawdzać, na który fragment zdjęcia patrzy. Wątpliwe zdjęcia i tak powinien obejrzeć człowiek.'
 ```
 
 ```reveal

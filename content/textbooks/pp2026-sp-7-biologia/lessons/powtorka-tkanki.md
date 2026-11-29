@@ -18,7 +18,7 @@ Zanim zajrzysz do ściągi, sprawdź, czy rozpoznasz cztery tkanki pod mikroskop
 ```scene
 model: biologia/mikroskop-tkanek
 title: Rozpoznaj tkankę bez podpisu
-caption: 'Każdy preparat ma dwa kroki: najpierw sam wybierasz nazwę tkanki pod obrazem (scena powie, czy masz rację), potem krok „Sprawdź” pokazuje odpowiedź z podpisami. Barwnik zmienia kolor, a kształt komórek zostaje. Wycinek w kółku jest ok. 3 razy węższy niż w szkolnym mikroskopie.'
+caption: 'Każdy preparat ma dwa kroki: najpierw samodzielnie wybierasz nazwę tkanki pod obrazem (scena powie, czy masz rację), potem krok „Sprawdź” pokazuje odpowiedź z podpisami. Barwnik zmienia kolor, a kształt komórek zostaje. Wycinek w kółku jest ok. 3 razy węższy niż w szkolnym mikroskopie.'
 height: 480
 start: steps
 params: { tryb: rozpoznaj, preparat: tluszczowa, zagadka: "1", obiektyw: 10, barwnik: he }

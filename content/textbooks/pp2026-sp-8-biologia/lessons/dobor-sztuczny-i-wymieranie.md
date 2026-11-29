@@ -6,7 +6,7 @@ status: szkic
 goals:
   - 'wyjaśnisz, czym jest dobór sztuczny, i podasz jego przykłady wśród roślin i zwierząt,'
   - 'porównasz dobór naturalny z doborem sztucznym,'
-  - 'wymienisz główne przyczyny współczesnego szybkiego tempa wymierania gatunków (moduł klimatyczny),'
+  - 'wymienisz główne przyczyny współczesnego szybkiego tempa wymierania gatunków, w tym rolę zmiany klimatu,'
   - 'przewidzisz konsekwencje utraty różnorodności biologicznej dla ekosystemów i życia człowieka.'
 keywords: [dobór sztuczny, selekcja hodowlana, dobór naturalny, wymieranie gatunków, różnorodność biologiczna, utrata siedlisk, zmiana klimatu, gatunki inwazyjne]
 ---
@@ -129,7 +129,7 @@ Porównaj oba mechanizmy w jednej tabeli – od razu zobaczysz różnice:
 | **szanse przetrwania w dzikiej przyrodzie** | wysokie – organizm jest dobrze dopasowany do siedliska | często niskie bez opieki człowieka (np. psy ras miniaturowych czy bezpestkowe owoce) |
 | **przykłady** | zięby Darwina, ćmy krępaki, białe futro lisa polarnego zimą | rasy psów, kalafior i brokuł z dzikiej kapusty, odmiany pszenicy i jabłoni |
 
-## Moduł klimatyczny: dlaczego dziś gatunki wymierają tak szybko?
+## Klimat i człowiek: dlaczego dziś gatunki wymierają tak szybko?
 
 Wymieranie gatunków samo w sobie nie jest nowością w dziejach Ziemi – większość gatunków, które kiedykolwiek istniały (jak trylobity czy nieptasie dinozaury), dawno już wyginęła. Zazwyczaj jednak działo się to bardzo powoli, w tzw. **naturalnym tempie wymierania** (średnio zaledwie pojedyncze gatunki na milion gatunków rocznie), a na miejsce wymarłych przez miliony lat ewoluowały nowe.
 

@@ -51,7 +51,7 @@ pairs:
 Przeczytaj uważnie polecenia i spróbuj odpowiedzieć na wszystkie podpunkty, zanim odsłonisz rozwiązanie.
 
 ```reveal
-title: 'Zadanie 1 (wymagania 1.1, 1.2) – doświadczenie z rzeżuchą'
+title: 'Zadanie 1 – doświadczenie z rzeżuchą'
 prompt: |
   Kuba chce sprawdzić, czy podlewanie rzeżuchy wodą z solą hamuje wzrost siewek. Przygotował dwa talerzyki z watą:
   - **Talerzyk A:** 20 nasion rzeżuchy, stoi na słonecznym parapecie, codziennie podlewany wodą z łyżeczką soli.
@@ -73,7 +73,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 2 (wymagania 1.2, 2.1) – mikroskop i kłopoty w pracowni'
+title: 'Zadanie 2 – mikroskop i kłopoty w pracowni'
 prompt: |
   Podczas oglądania wybarwionego preparatu z nabłonka policzka szkolny mikroskop ma okular o powiększeniu $10\times$ oraz trzy obiektywy: $4\times$, $10\times$ i $40\times$.
 
@@ -92,7 +92,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 3 (wymagania 2.1, 9.1) – dwie tajemnicze komórki i cytozol'
+title: 'Zadanie 3 – dwie tajemnicze komórki i cytozol'
 prompt: |
   Biolożka obejrzała pod mikroskopem elektronowym dwie nieznane komórki:
   - **Komórka X:** ma błonę komórkową, cytoplazmę, rybosomy, ścianę komórkową z celulozy, jądro, mitochondria i wielką wakuolę, ale **nie ma chloroplastów**.
@@ -109,7 +109,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 4 (wymagania 2.1, 2.4) – teoria komórkowa i poziomy organizacji'
+title: 'Zadanie 4 – teoria komórkowa i poziomy organizacji'
 prompt: |
   1. Podaj **trzy założenia teorii komórkowej** i wyjaśnij, dlaczego przed podziałem komórki jej DNA musi się podwoić.
   2. Ułóż pięciostopniowy łańcuch poziomów budowy organizmu człowieka – od komórki do całego organizmu – dla przykładu z **układu oddechowego** (użyj płuca jako narządu).

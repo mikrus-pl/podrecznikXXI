@@ -47,7 +47,7 @@ steps:
     text: 'Kęs minął gardło i przełyk, gdzie nic się nie trawi. W żołądku sok żołądkowy tnie **białko** na krótsze kawałki.'
     state: { etap: 4 }
   - title: Dwunastnica – żółć i sok trzustkowy
-    text: '**Żółć** rozbija dużą kroplę tłuszczu na drobne kropelki, ale niczego nie tnie – nie zawiera enzymów. Dzięki temu enzymy dotrą do tłuszczu ze wszystkich stron. **Sok trzustkowy** tnie dalej skrobię i białko.'
+    text: '**Żółć** rozbija dużą kroplę tłuszczu na drobne kropelki, ale niczego nie tnie – nie zawiera enzymów. Dzięki temu enzymy dotrą do tłuszczu ze wszystkich stron. **Sok trzustkowy** tnie dalej skrobię i białko, a także zaczyna rozkładać drobne kropelki tłuszczu.'
     state: { etap: 5 }
   - title: Jelito cienkie – małe cegiełki
     text: 'Zostają pojedyncze cegiełki: **glukoza**, **aminokwasy** oraz **kwasy tłuszczowe i glicerol**. Są tak małe, że przechodzą przez ścianę jelita – glukoza i aminokwasy do krwi, produkty trawienia tłuszczów do limfy.'
@@ -87,7 +87,7 @@ Zobacz w tabeli, na jakie „deski i śrubki” enzymy rozkładają główne sk�
 ```callout
 kind: zapamietaj
 title: Czego organizm NIE musi trawić?
-text: '**Woda**, **składniki mineralne** oraz **witaminy** składają się z cząsteczek, które od początku są bardzo małe. Przechodzą przez ścianę jelita bezpośrednio do krwi – bez udziału enzymów trawiennych. Z kolei **błonnik** w ogóle nie ulega trawieniu przez ludzkie enzymy.'
+text: '**Woda**, **składniki mineralne** oraz **witaminy** składają się z cząsteczek, które od początku są bardzo małe. Przechodzą przez ścianę jelita bez udziału enzymów trawiennych – większość prosto do krwi, a witaminy A, D, E i K razem z tłuszczami do limfy. Z kolei **błonnik** w ogóle nie ulega trawieniu przez ludzkie enzymy.'
 ```
 
 ## Kosmki i mikrokosmki – mieszkanie zwinięte w rurkę
@@ -139,7 +139,7 @@ steps:
     text: 'Kwasy tłuszczowe i glicerol w komórce nabłonka łączą się z powrotem w drobne kropelki tłuszczu, które trafiają do **naczynia limfatycznego** (miętowego).'
     state: { ladunek: tluszcze }
   - title: Woda, sole i witaminy
-    text: 'Te małe cząsteczki nie wymagają trawienia – przechodzą prosto do krwi.'
+    text: 'Te małe cząsteczki nie wymagają trawienia – przechodzą od razu przez ścianę kosmka: większość prosto do krwi, a witaminy A, D, E i K razem z tłuszczami do limfy.'
     state: { ladunek: male }
   - title: Błonnik zostaje w jelicie
     text: 'Błonnik nie przechodzi przez ścianę jelita. Popłynie dalej, do jelita grubego, gdzie rozłożą go bakterie.'
@@ -193,7 +193,7 @@ text: '**Probiotyki** to żywe, pożyteczne drobnoustroje (obecne np. w naturaln
 
 Wydawać by się mogło, że w jelicie grubym kończy się cała ciekawa biologia – zostaje tylko wchłanianie wody i usuwanie resztek. Nic bardziej mylnego! Jelito grube jest domem dla jednego z najbardziej zatłoczonych ekosystemów na Ziemi: mieszka tam kilkadziesiąt bilionów mikroorganizmów, głównie pożytecznych bakterii. Ten żywy zespół nazywamy **mikrobiotą jelitową** (dawniej florą bakteryjną).
 
-Wszystkie te bakterie razem ważą w organizmie dorosłego człowieka około $1\text{–}1{,}5\ \text{kg}$! Człowiek i jego mikrobiota żyją ze sobą w **symbiozie** – czyli układzie korzystnym dla obu stron. Bakterie dostają od nas ciepłe, bezpieczne schronienie i resztki pokarmowe (zwłaszcza błonnik), a w zamian wykonują aż cztery bezcenne usługi:
+Wszystkie te mikroskopijne bakterie razem mają w organizmie dorosłego człowieka masę około $200\ \text{g}$ – mniej więcej tyle, ile szklanka wody! Człowiek i jego mikrobiota żyją ze sobą w **symbiozie** – czyli układzie korzystnym dla obu stron. Bakterie dostają od nas ciepłe, bezpieczne schronienie i resztki pokarmowe (zwłaszcza błonnik), a w zamian wykonują aż cztery bezcenne usługi:
 
 - **Rozkładają błonnik pokarmowy** – to, z czym nie poradziły sobie ludzkie enzymy, bakterie przekształcają w substancje odżywiające komórki ścian jelita grubego.
 - **Produkują cenne witaminy** – wytwarzają przede wszystkim **witaminę K** (niezbędną do prawidłowego krzepnięcia krwi!) oraz **witaminy z grupy B** (wspierające pracę układu nerwowego i przemiany energii).

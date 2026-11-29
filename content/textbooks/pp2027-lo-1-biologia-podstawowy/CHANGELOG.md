@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.1] – 2026-11-29
+
+### Poprawiono
+
+- **Oporność, nie odporność** bakterii na antybiotyk – 4 miejsca w `lekoopornosc-bakterii` (krok sceny, zadanie na kolejność etapów, dwie odpowiedzi w teście).
+- `t-vi-1`: ostrzeżenie o niepokojących objawach miesiączki rozbite z jednego 57-wyrazowego zdania na dwa krótsze.
+- Językowe: „zmienność … bierze się z losowych mutacji” i bez wiszącego dwukropka przed tabelą (`gatunek-i-dobor-naturalny`); synapsa to miejsce, w którym sygnał przechodzi z komórki na komórkę, a nie „miejsce styku” niestykających się neuronów (`synapsa-uklad-nagrody-hormony`).
+
 ## [0.6.0] – 2026-11-28
 
 ### Dodano

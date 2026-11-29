@@ -201,7 +201,7 @@ items:
 
 ## Kaskada ekologiczna: co się stanie, gdy zniknie jeden gatunek?
 
-Skoro wszystkie organizmy w sieci troficznej są ze sobą połączone jak naczynia połączone, usunięcie jednego gatunku potrafi wywołać efekt domina – **kaskadę ekologiczną (troficzną)**. Szczególnie silne skutki powoduje zniknięcie **gatunku kluczowego**, od którego zależy równowaga wielu innych populacji.
+Skoro wszystkie organizmy w sieci troficznej są ze sobą ściśle powiązane jak naczynia połączone, usunięcie jednego gatunku potrafi wywołać efekt domina – **kaskadę ekologiczną (troficzną)**. Szczególnie silne skutki powoduje zniknięcie **gatunku kluczowego**, od którego zależy równowaga wielu innych populacji.
 
 Zobacz najpierw, jak taka kaskada przebiega poziom po poziomie.
 
@@ -297,9 +297,9 @@ text: 'Zawsze sprawdź **dwa kierunki** w sieci troficznej: 1) **W dół sieci (
 
 ```reveal
 title: 'Zadanie projektowe: fragment sieci troficznej lasu z człowiekiem'
-prompt: 'Masz 8 elementów leśnego ekosystemu: **dąb (liście i żołędzie), krzew borówki, gąsienica, nornik, sarna, lis, człowiek, bakterie i grzyby glebowe**. Zaprojektuj fragment sieci troficznej (wypisz co najmniej 5 łańcuchów pokarmowych połączonych strzałkami) i wskaż dwa różne poziomy troficzne, na których pojawia się człowiek.'
+prompt: 'Masz 9 elementów leśnego ekosystemu: **dąb (liście i żołędzie), krzew borówki, gąsienica, sikorka, nornik, sarna, lis, człowiek, bakterie i grzyby glebowe**. Zaprojektuj fragment sieci troficznej (wypisz co najmniej 5 łańcuchów pokarmowych połączonych strzałkami) i wskaż dwa różne poziomy troficzne, na których pojawia się człowiek.'
 hint: 'Pamiętaj o kierunku strzałek (`zjadany → zjadający`). Sprawdź, które organizmy zjadają więcej niż jeden rodzaj pokarmu (np. lis je norniki, ale także jagody; człowiek zbiera borówki, a także może jeść dziczyznę). Pamiętaj o roli bakterii i grzybów!'
-answer: 'Przykładowe połączenia w sieci: 1) `dąb → nornik → lis`, 2) `dąb → gąsienica → nornik → lis`, 3) `dąb → sarna → człowiek`, 4) `krzew borówki → lis`, 5) `krzew borówki → człowiek`. Ze **wszystkich** wymienionych organizmów po śmierci materia trafia do **bakterii i grzybów glebowych (destruentów)**, które zwracają sole mineralne dębowi i borówce. **Człowiek** występuje tu jako **konsument I rzędu** (gdy je jagody borówki) oraz **konsument II rzędu** (gdy spożywa mięso roślinożernej sarny).'
+answer: 'Przykładowe połączenia w sieci: 1) `dąb → nornik → lis`, 2) `dąb → gąsienica → sikorka → lis`, 3) `dąb → sarna → człowiek`, 4) `krzew borówki → lis`, 5) `krzew borówki → człowiek`. Ze **wszystkich** wymienionych organizmów po śmierci materia trafia do **bakterii i grzybów glebowych (destruentów)**, które zwracają sole mineralne dębowi i borówce. **Człowiek** występuje tu jako **konsument I rzędu** (gdy je jagody borówki) oraz **konsument II rzędu** (gdy spożywa mięso roślinożernej sarny).'
 ```
 
 ```reveal

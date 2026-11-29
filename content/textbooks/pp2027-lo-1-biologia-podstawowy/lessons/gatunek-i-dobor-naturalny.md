@@ -64,7 +64,7 @@ start: steps
 params: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
 steps:
   - title: Ślimaki nie są jednakowe
-    text: 'Na ciemnym podłożu żyje 80 ślimaków. Ich muszle mają różne odcienie, od jasnych po ciemne. Ta **zmienność** istnieje od początku: biorą się z losowych mutacji i mieszania się genów rodziców. Słupki pokazują, ile ślimaków ma muszlę o danej barwie.'
+    text: 'Na ciemnym podłożu żyje 80 ślimaków. Ich muszle mają różne odcienie, od jasnych po ciemne. Ta **zmienność** istnieje od początku: bierze się z losowych mutacji i mieszania się genów rodziców. Słupki pokazują, ile ślimaków ma muszlę o danej barwie.'
     state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
   - title: Przylatuje drozd
     text: Drozd poluje wzrokiem. Najłatwiej wypatrzy muszle, które **odcinają się od tła**, czyli na ciemnym podłożu te jasne. Rozbija je o kamień. Rozbite skorupki to jego ofiary, a różowe ramki na wykresie pokazują, jakie miały barwy.
@@ -119,7 +119,7 @@ W rzeczywistości **dobór naturalny** działa bez żadnego planu i bez świadom
 
 ## Cztery oblicza doboru naturalnego
 
-W zależności od tego, które warianty danej cechy (np. mały, średni czy duży rozmiar ciała) sprzyjają przetrwaniu lub zdobyciu partnera, dobór naturalny działa na cztery sposoby:
+W zależności od tego, które warianty danej cechy (np. mały, średni czy duży rozmiar ciała) sprzyjają przetrwaniu lub zdobyciu partnera, dobór naturalny działa na cztery sposoby.
 
 Trzy pierwsze sposoby możesz wywołać w modelu ślimaków powyżej: wystarczy zmienić podłoże.
 

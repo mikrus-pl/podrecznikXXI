@@ -107,7 +107,7 @@ Warto odczarować słowo „stres”. **Stres krótkotrwały** nie jest wrogiem!
 
 Problem zaczyna się wtedy, gdy „gaz” jest wciśnięty przez wiele tygodni bez przerw na regenerację. Taki stan nazywamy **stresem przewlekłym**. Utrzymuje się wtedy stale podwyższony poziom hormonu stresu – **kortyzolu**. Skutki dla organizmu są bardzo wyraźne: pogarsza się jakość snu, spada odporność (łatwiej łapać infekcje), pojawiają się bóle brzucha i głowy, napięcie karku, kłopoty z zapamiętywaniem oraz ciągłe rozdrażnienie lub przygnębienie.
 
-Hamulec da się jednak wcisnąć samemu – sprawdź to na sobie spokojnym oddechem.
+Hamulec da się jednak wcisnąć samodzielnie – sprawdź to na sobie spokojnym oddechem.
 
 ```scene
 model: biologia/gaz-i-hamulec

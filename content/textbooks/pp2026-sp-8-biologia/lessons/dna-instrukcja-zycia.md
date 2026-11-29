@@ -97,7 +97,7 @@ steps:
     text: 'W komórce znajduje się DNA z dokładną kolejnością czterech cegiełek (A, T, C, G). Wybrany fragment tej instrukcji to przepis na konkretne białko.'
   - icon: 🏭
     title: Budowa białka
-    text: 'Na podstawie kopii przepisu rybosomy w komórce składają białko – na przykład barwnik melaninę w skórze albo enzym trawienny w jelicie.'
+    text: 'Na podstawie kopii przepisu rybosomy w komórce składają białko – na przykład enzym potrzebny do wytworzenia barwnika melaniny w skórze albo enzym trawienny w jelicie.'
   - icon: 🌿
     title: Widoczna cecha lub funkcja
     text: 'Działanie białek przekłada się na to, jak organizm wygląda i jak funkcjonuje – od koloru oczu po umiejętność wytwarzania chlorofilu w liściu.'
@@ -210,7 +210,7 @@ W filmach i grach słowo „mutant” kojarzy się z potworem albo katastrofą. 
 ```callout
 kind: uwaga
 title: Nie każda mutacja jest szkodliwa!
-text: 'Większość mutacji jest **neutralna** – trafiają w fragmenty DNA, które nie zmieniają działania komórki, albo nie wpływają na szanse przetrwania organizmu. Część mutacji jest **szkodliwa** (może wywołać chorobę lub utrudnić życie). Zdarzają się jednak także mutacje **korzystne** – dają organizmowi nową, przydatną cechę w jego środowisku.'
+text: 'Większość mutacji jest **neutralna** – trafiają we fragmenty DNA, które nie zmieniają działania komórki, albo nie wpływają na szanse przetrwania organizmu. Część mutacji jest **szkodliwa** (może wywołać chorobę lub utrudnić życie). Zdarzają się jednak także mutacje **korzystne** – dają organizmowi nową, przydatną cechę w jego środowisku.'
 ```
 
 Spójrz na trzy oblicza mutacji w przyrodzie:
@@ -263,7 +263,7 @@ pairs:
   - { left: 'Biała sierść i różowe oczy u zająca albinosa', right: 'zmienność genetyczna mutacyjna – brak działającego genu barwnika' }
   - { left: 'Różna wielkość liści bluszczu na słońcu i w głębokim cieniu', right: 'zmienność środowiskowa – reakcja na ilość światła' }
   - { left: 'Mocniejsze mięśnie nóg u osoby trenującej bieganie', right: 'zmienność środowiskowa – efekt aktywności fizycznej' }
-  - { left: 'Pojawienie się w populacji bakterii szczepu odpornego na antybiotyk', right: 'zmienność genetyczna mutacyjna – nowa cecha zapisana w DNA' }
+  - { left: 'Pojawienie się w populacji bakterii szczepu opornego na antybiotyk', right: 'zmienność genetyczna mutacyjna – nowa cecha zapisana w DNA' }
 ```
 
 ```flashcards

@@ -50,7 +50,7 @@ steps:
     text: '**Sprawdź:** to **dwutlenek węgla** (fioletowe kropki). Krew niesie go do prawej połowy serca, a stamtąd do płuc – i wychodzi z wydechem. Jedna sieć naczyń łączy więc jelito, płuca i mięśnie. **Co się stanie, gdy** mocno przyspieszysz na rowerze?'
     state: { wysilek: 0, ladunek: co2, odtwarzaj: true }
   - title: Pod górkę
-    text: 'Suwak wysiłku stoi na 100%. Porównaj odczyty z tymi przy 0%: co się stało z tętnem, z liczbą oddechów i z przepływem krwi? Przesuń suwak sam i obserwuj. **Dlaczego** zmieniają się razem – wyjaśnisz w zadaniu 2 poniżej.'
+    text: 'Suwak wysiłku stoi na 100%. Porównaj odczyty z tymi przy 0%: co się stało z tętnem, z liczbą oddechów i z przepływem krwi? Przesuń suwak samodzielnie i obserwuj. **Dlaczego** zmieniają się razem – wyjaśnisz w zadaniu 2 poniżej.'
     focus: odczyty
     state: { wysilek: 100, ladunek: tlen, odtwarzaj: true }
   - title: Ostatni przystanek
@@ -89,22 +89,22 @@ parts:
 title: 'Wielka droga materii i energii – w sześciu krokach'
 steps:
   - icon: 🥪
-    title: 'Pokarm, trawienie i wchłanianie (3.1)'
+    title: 'Pokarm, trawienie i wchłanianie'
     text: 'Przewód pokarmowy (jama ustna → gardło → przełyk → żołądek → jelito cienkie → jelito grube → odbyt) rozkłada pokarm mechanicznie i chemicznie za pomocą **enzymów** (przy udziale ślinianek, wątroby i trzustki). W **jelicie cienkim** kończy się trawienie i przez **kosmki jelitowe** składniki wchłaniają się do krwi; w **jelicie grubym** wchłaniana jest woda, a bakterie jelitowe wytwarzają m.in. witaminę K i witaminy z grupy B.'
   - icon: 🫁
-    title: 'Wdech, wydech i wymiana gazowa (3.2)'
+    title: 'Wdech, wydech i wymiana gazowa'
     text: 'Powietrze biegnie przez jamę nosową, gardło, krtań, tchawicę i oskrzela aż do milionów **pęcherzyków płucnych** oplecionych siecią naczyń włosowatych. Tam zachodzi **wymiana gazowa**: $\text{O}_2$ przechodzi do krwi, a $\text{CO}_2$ z krwi do powietrza wydychanego.'
   - icon: ❤️
-    title: 'Serce i dwa obiegi krwi (3.2)'
+    title: 'Serce i dwa obiegi krwi'
     text: 'Czterojamowe serce (2 przedsionki, 2 komory, zastawki pilnujące jednego kierunku) napędza krew przez **tętnice** (od serca), **naczynia włosowate** (wymiana z komórkami) i **żyły** (do serca). **Obieg mały (płucny)** natlenia krew w płucach, a **obieg duży (ustrojowy)** rozwozi tlen i glukozę po całym ciele i odbiera $\text{CO}_2$.'
   - icon: ⚡
-    title: 'Oddychanie komórkowe w mitochondriach (3.2)'
+    title: 'Oddychanie komórkowe w mitochondriach'
     text: 'W **mitochondriach** żywych komórek zachodzi reakcja: **glukoza + tlen → dwutlenek węgla + woda + energia**. Organizm wykorzystuje tę energię do pracy mięśni, utrzymania stałej temperatury ciała, pracy mózgu, wzrostu i odbudowy tkanek.'
   - icon: ⏱️
-    title: 'Wysiłek, tętno i oddech (3.3)'
+    title: 'Wysiłek, tętno i oddech'
     text: 'Podczas ruchu pracujące mięśnie potrzebują znacznie więcej tlenu i wytwarzają więcej $\text{CO}_2$. Dlatego układ oddechowy i krwionośny przyspieszają **synchronicznie** – rosną **tętno** i **częstość oddechów**, a **saturacja ($\text{SpO}_2$)** u zdrowej osoby pozostaje wysoka ($95\text{–}99\%$). Zaburzenie tej współpracy grozi niedotlenieniem (zadyszką, zawrotami głowy).'
   - icon: 🦴
-    title: 'Szkielet, stawy i mięśnie (3.4)'
+    title: 'Szkielet, stawy i mięśnie'
     text: '**Szkielet** (część bierna: oś ciała i kończyny z obręczami) chroni narządy, wytwarza krwinki w czerwonym szpiku, magazynuje wapń i zawdzięcza wytrzymałość połączeniu twardych **soli mineralnych** i sprężystego **kolagenu**. **Mięśnie szkieletowe** (część czynna) przyczepione **ścięgnami** potrafią tylko ciągnąć – pracują **antagonistycznie** przy ruchomych **stawach** (np. biceps i triceps) i uwalniają dużo **ciepła**.'
 done: 'Mapa opanowana – pora na trening!'
 ```

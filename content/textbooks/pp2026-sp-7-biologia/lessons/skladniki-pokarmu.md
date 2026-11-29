@@ -67,7 +67,7 @@ parts:
     text: 'Zbudowane z **aminokwasów**. Główny materiał budulcowy: mięśnie, skóra, włosy, a także enzymy i przeciwciała.'
   - id: weglowodany
     name: Węglowodany
-    text: 'Podstawowe źródło energii. **Złożone** (skrobia) uwalniają ją powoli, **proste** (np. glukoza, sacharoza) – szybko.'
+    text: 'Podstawowe źródło energii. **Złożone** (skrobia) uwalniają ją powoli, **proste** (np. glukoza) i dwucukry (np. sacharoza) – szybko.'
   - id: tluszcze
     name: Tłuszcze
     text: 'Najbardziej skoncentrowany zapas energii. Budują błony komórkowe i pomagają wchłaniać witaminy A, D, E i K.'
@@ -105,7 +105,7 @@ text: '**Budulcowa** – dostarczają materiału do wzrostu, powstawania nowych 
 W każdym codziennym posiłku powtarzają się cztery wielkie grupy składników: **węglowodany**, **białka**, **tłuszcze** i **woda**. Każda z nich działa zupełnie inaczej.
 
 **Węglowodany** to podstawowe źródło energii dla mózgu i pracujących mięśni. Dzielimy je na dwie ważne grupy:
-- **Węglowodany proste** (np. glukoza w owocach, sacharoza w cukierkach i słodzonych napojach) są słodkie i błyskawicznie trafiają do krwi. Dają szybki przypływ energii, ale po chwili jej poziom równie gwałtownie spada – szybko pojawia się głód i zmęczenie.
+- **Węglowodany proste** (np. glukoza i fruktoza w owocach) oraz **dwucukry** (np. sacharoza, czyli zwykły cukier w słodyczach i słodzonych napojach) są słodkie i bardzo szybko trafiają do krwi. Dają szybki przypływ energii, ale po chwili jej poziom równie gwałtownie spada – szybko pojawia się głód i zmęczenie.
 - **Węglowodany złożone** (np. skrobia w kaszach, pełnoziarnistym pieczywie, makaronie, ryżu i ziemniakach) uwalniają energię powoli i równomiernie. Dzięki nim starcza sił na wiele godzin lekcji i treningu.
 
 Wyjątkowym węglowodanem złożonym pochodzenia roślinnego jest **błonnik pokarmowy** (obecny w warzywach, owocach, otrębach, płatkach owsianych i nasionach roślin strączkowych). Człowiek nie potrafi go strawić, więc błonnik nie daje energii – a mimo to jest bezcenny. Działa jak delikatna „szczotka” dla jelit: pęcznieje w wodzie, przyspiesza przesuwanie resztek pokarmu, zapobiega zaparciom, daje na dłużej uczucie sytości i stanowi ulubioną pożywkę dla pożytecznych bakterii jelitowych.
@@ -118,7 +118,7 @@ Wyjątkowym węglowodanem złożonym pochodzenia roślinnego jest **błonnik pok
 
 | Składnik | Główna rola | Przykłady źródeł | Warto wiedzieć |
 |---|---|---|---|
-| Węglowodany proste | szybka energia | owoce, miód, słodycze | nadmiar słodyczy sprzyja próchnicy i otyłości |
+| Węglowodany proste i dwucukry | szybka energia | owoce, miód, słodycze | nadmiar słodyczy sprzyja próchnicy i otyłości |
 | Węglowodany złożone | długotrwała energia | kasze, pieczywo razowe, ziemniaki | uwalniają energię stopniowo |
 | Błonnik | sprawna praca jelit | warzywa, owoce, płatki owsiane, strączki | nie ulega trawieniu, karmi bakterie jelitowe |
 | Białka | budulec i naprawa tkanek | jaja, ryby, nabiał, fasola, soczewica | zbudowane z aminokwasów |
@@ -169,7 +169,7 @@ cards:
 
 ```callout
 kind: uwaga
-title: Dwie witaminy, na które łatwo uważać za mało
+title: Dwie witaminy, których łatwo mieć za mało
 text: 'W Polsce od października do kwietnia słońce świeci pod zbyt małym kątem, by skóra mogła wytworzyć wystarczającą ilość **witaminy D** – dlatego w tym okresie lekarze zalecają jej suplementację. Z kolei **witamina B12** nie występuje w nieprzetworzonych roślinach, więc osoby na diecie wegańskiej muszą przyjmować ją w postaci suplementów lub produktów wzbogacanych.'
 ```
 
@@ -207,7 +207,7 @@ title: Woda mineralna czy źródlana – jaka jest różnica?
 text: 'Obie wody są czyste, pochodzą ze źródeł podziemnych i nie mają cukru. **Woda źródlana** ma mało składników mineralnych – świetnie nadaje się do codziennego picia i gotowania. **Woda mineralna** (średnio- lub wysokozmineralizowana) zawiera stałą, znacznie większą ilość cennych jonów, np. **wapnia** i **magnezu**, co pomaga uzupełniać je po wysiłku fizycznym. Wybierając wodę mineralną, warto sprawdzić zawartość **sodu** – na co dzień lepsze są wody niskosodowe.'
 ```
 
-Częste picie słodzonych napojów gazowanych i dosładzanych napojów owocowych zamiast wody niesie wyraźne skutki zdrowotne. Dostarczają one ogromnej dawki cukrów prostych bez błonnika i bez poczucia sytości, co prowadzi do **nadwagi i otyłości**, zwiększa ryzyko **próchnicy zębów** (zwłaszcza w połączeniu z kwasami z napojów gazowanych) oraz powoduje nagłe skoki energii, po których szybko przychodzi senność na lekcjach.
+Częste picie słodzonych napojów gazowanych i dosładzanych napojów owocowych zamiast wody niesie wyraźne skutki zdrowotne. Dostarczają one ogromnej dawki cukru bez błonnika i bez poczucia sytości, co prowadzi do **nadwagi i otyłości**, zwiększa ryzyko **próchnicy zębów** (zwłaszcza w połączeniu z kwasami z napojów gazowanych) oraz powoduje nagłe skoki energii, po których szybko przychodzi senność na lekcjach.
 
 ```numberline
 title: Ile to łyżeczek cukru?
@@ -242,7 +242,7 @@ questions:
       - { text: 'sód', feedback: 'Sód reguluje gospodarkę wodną i przewodzenie impulsów nerwowych, a w diecie częściej mamy jego nadmiar.' }
       - { text: 'wapń', feedback: 'Wapń buduje kości i zęby oraz uczestniczy w skurczu mięśni i krzepnięciu krwi.' }
       - { text: 'magnez', feedback: 'Magnez wspiera układ nerwowy i mięśnie, ale za wiązanie tlenu w hemoglobinie odpowiada żelazo.' }
-  - question: 'Zaznacz wszystkie prawdziwe zdania o witaminach z podstawy programowej.'
+  - question: 'Zaznacz wszystkie prawdziwe zdania o witaminach poznanych w tej lekcji.'
     multiple: true
     options:
       - { text: 'Witamina D pomaga wchłaniać wapń i budować mocne kości.', correct: true }
@@ -257,7 +257,7 @@ questions:
   - question: 'Czym różni się woda mineralna średniozmineralizowana od słodzonego napoju gazowanego?'
     options:
       - { text: 'Nie zawiera cukru, a jednocześnie dostarcza organizmowi cennych minerałów, np. wapnia i magnezu.', correct: true }
-      - { text: 'Dostarcza znacznie więcej energii potrzebnej mięśniom.', feedback: 'Woda nie dostarcza energii – i właśnie dzięki temu gasi pragnienie bez nadmiaru cukrów prostych.' }
+      - { text: 'Dostarcza znacznie więcej energii potrzebnej mięśniom.', feedback: 'Woda nie dostarcza energii – i właśnie dzięki temu gasi pragnienie bez nadmiaru cukru.' }
       - { text: 'Zawiera dużo błonnika i witaminy C.', feedback: 'Błonnik i witaminę C znajdziemy w warzywach i owocach, nie w samej wodzie.' }
 ```
 

@@ -151,7 +151,7 @@ title: Silnik ewolucji – cztery kroki doboru naturalnego
 steps:
   - icon: 🎲
     title: 1. W populacji istnieje dziedziczna zmienność
-    text: 'Osobniki jednego gatunku nie są identyczne. Dzięki przypadkowym **mutacjom** i rozmnażaniu płciowemu różnią się cechami zapisanymi w DNA (np. barwą ubarwienia, grubością futra, kształtem dzioba).'
+    text: 'Osobniki jednego gatunku nie są identyczne. Dzięki przypadkowym **mutacjom** i rozmnażaniu płciowemu różnią się cechami zapisanymi w DNA (np. ubarwieniem, grubością futra, kształtem dzioba).'
   - icon: ⚖️
     title: 2. Rodzi się więcej potomstwa, niż może przeżyć
     text: 'Zasoby w przyrodzie (pokarm, woda, schronienie) są ograniczone, a do tego działają drapieżniki, mróz, susze i choroby. Nie każdy osobnik dożywa dorosłości.'
@@ -177,7 +177,7 @@ text: 'Zwierzę ani roślina nie mogą postanowić: „wyhoduję sobie dłuższ�
 Zobacz, jak dokładnie ten sam 4-krokowy mechanizm zadziałał w trzech różnych historiach z prawdziwego życia:
 
 1. **Ćmy krępaki nabrzozaki w Anglii:** przed rewolucją przemysłową kora brzóz pokryta porostami była jasna. W populacji ciem większość była jasna (świetny kamuflaż), a ciemne mutanty szybko wyłapywały ptaki. W XIX wieku dym z fabryk pokrył korę czarną sadzą – nagle to **ciemne ćmy** stały się niewidoczne, częściej przeżywały i zostawiały ciemne potomstwo, więc po kilkudziesięciu latach zdominowały miasta! Gdy w XX wieku oczyszczono powietrze i kora znów pojaśniała, dobór naturalny odwrócił kierunek i jasne ćmy wróciły.
-2. **Zięby Darwina na wyspach Galapagos:** miliony lat temu niewielka grupa zięb z Ameryki Południowej dotarła na archipelag Galapagos. Różne wyspy oferowały inne jedzenie. Tam, gdzie dominowały twarde nasiona, większą szansę przeżycia miały ptaki o przypadkowo masywniejszych dziobach; tam, gdzie było dużo owadów ukrytych w korze – ptaki o dziobach cienkich i długich. Z pokolenia na pokolenie populacje na wyspach tak się zróżnicowały, że powstało ponad kilkanaście odrębnych gatunków zięb!
+2. **Zięby Darwina na wyspach Galapagos:** miliony lat temu niewielka grupa zięb z Ameryki Południowej dotarła na archipelag Galapagos. Różne wyspy oferowały inne jedzenie. Tam, gdzie dominowały twarde nasiona, większą szansę przeżycia miały ptaki o przypadkowo masywniejszych dziobach; tam, gdzie było dużo owadów ukrytych w korze – ptaki o dziobach cienkich i długich. Z pokolenia na pokolenie populacje na wyspach tak się zróżnicowały, że powstało kilkanaście odrębnych gatunków zięb!
 3. **Oporność bakterii na antybiotyki – ewolucja na naszych oczach:** w milionach bakterii wywołujących infekcję kilka komórek może mieć **przypadkową mutację** chroniącą je przed antybiotykiem. Gdy chory przyjmuje lek, wrażliwe bakterie giną szybko. Jeśli jednak ktoś przerwie kurację zbyt wcześnie albo bierze antybiotyki bez potrzeby (np. na przeziębienie wywołane przez wirusy!), przeżywają niemal wyłącznie bakterie oporne – namnażają się i wkrótce powstaje populacja, na którą lek już nie działa. Dlatego antybiotyk bierzemy wyłącznie z zalecenia lekarza i zawsze do końca zaleconego czasu!
 
 Trzecią historię – oporność bakterii – możesz prześledzić dzień po dniu.
@@ -260,7 +260,7 @@ answer: 'Błędne jest założenie, że cecha wyćwiczona za życia (wyciąganie
 title: Zadanie 2 – antybiotyki a dobór naturalny
 prompt: 'Dlaczego lekarze przypominają, by nie stosować antybiotyków na własną rękę przy zwykłym katarze (wirusowym) i zawsze kończyć przepisaną kurację? Wytłumacz to pojęciami: mutacja, dobór naturalny, oporność.'
 hint: 'Pomyśl, które bakterie giną pierwsze po podaniu antybiotyku, a które zostają przy życiu jako ostatnie.'
-answer: 'W populacjach bakterii naturalnie pojawiają się przypadkowe **mutacje**, z których część daje oporność na antybiotyk. Gdy stosujemy antybiotyk niepotrzebnie lub przerywamy leczenie przed czasem, niszczymy słabsze, wrażliwe bakterie, a pozostawiamy przy życiu właśnie te najodporniejsze. Działa tu **dobór naturalny**: oporne bakterie bez konkurencji gwałtownie się namnażają i przekazują mutację kolejnym pokoleniom komórek. W efekcie antybiotyk przestaje leczyć groźne zakażenia.'
+answer: 'W populacjach bakterii naturalnie pojawiają się przypadkowe **mutacje**, z których część daje oporność na antybiotyk. Gdy stosujemy antybiotyk niepotrzebnie lub przerywamy leczenie przed czasem, niszczymy słabsze, wrażliwe bakterie, a pozostawiamy przy życiu właśnie te najbardziej oporne. Działa tu **dobór naturalny**: oporne bakterie bez konkurencji gwałtownie się namnażają i przekazują mutację kolejnym pokoleniom komórek. W efekcie antybiotyk przestaje leczyć groźne zakażenia.'
 ```
 
 ## Sprawdź się

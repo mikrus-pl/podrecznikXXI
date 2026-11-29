@@ -12,14 +12,14 @@ keywords: [sprawdzian, tkanki człowieka, budowa a funkcja, narządy człowieka,
 
 ## Sprawdź swoją wiedzę z rozdziału „Tkanki, narządy, układy”
 
-Ten sprawdzian podsumowuje wszystkie wymagania działu 2 (2.2, 2.3 oraz 2.4). Nie chodzi o wyrecytowanie suchych definicji, lecz o umiejętność rozpoznawania tkanek, czytania mapy ciała i logicznego łączenia pracy układów.
+Ten sprawdzian podsumowuje cały rozdział – od tkanek, przez narządy, po układy narządów. Nie chodzi o wyrecytowanie suchych definicji, lecz o umiejętność rozpoznawania tkanek, czytania mapy ciała i logicznego łączenia pracy układów.
 
 Weź kartkę i długopis. Zanim odsłonisz rozwiązania w części pierwszej, zapisz własne odpowiedzi – wtedy uczciwie zobaczysz, co już opanowujesz bez trudu, a do czego warto jeszcze na chwilę wrócić.
 
 ## Część 1: Cztery zadania problemowe
 
 ```reveal
-title: Zadanie 1 (wymaganie 2.2) – cztery niepodpisane preparaty mikroskopowe
+title: Zadanie 1 – cztery niepodpisane preparaty mikroskopowe
 prompt: |
   Podczas zajęć laboratoryjnych ze słoiczków z preparatami odkleiły się etykiety. Oglądasz kolejno cztery tkanki człowieka pod mikroskopem optycznym:
 
@@ -38,7 +38,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 2 (wymaganie 2.2) – dlaczego budowa idealnie pasuje do funkcji?
+title: Zadanie 2 – dlaczego budowa idealnie pasuje do funkcji?
 prompt: |
   Odpowiedz zwięźle i logicznie na dwa pytania:
 
@@ -51,7 +51,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 3 (wymaganie 2.3) – mapa 13 narządów w praktyce
+title: Zadanie 3 – mapa 13 narządów w praktyce
 prompt: |
   **Część A.** Rozpoznaj narząd po opisie położenia i funkcji:
   1. Leży głęboko w górnej części jamy brzusznej za żołądkiem; wytwarza enzymy trawienne oraz hormony pilnujące poziomu glukozy we krwi.
@@ -75,7 +75,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 4 (wymagania 2.4, 2.3) – hierarchia i efekt domina w organizmie
+title: Zadanie 4 – hierarchia i efekt domina w organizmie
 prompt: |
   1. Zapisz poprawną ścieżkę pięciu poziomów organizacji ciała człowieka (od najniższego do najwyższego) dla **układu krwionośnego** albo **układu nerwowego**.
   2. Wyobraź sobie, że u pacjenta dochodzi do ciężkiego osłabienia pracy **nerek** (układ wydalniczy). Wyjaśnij, w jaki sposób wpłynie to na co najmniej **dwa inne układy narządów**, i sformułuj wniosek dotyczący działania organizmu człowieka.
@@ -117,10 +117,10 @@ items:
 
 ## Sprawdź się – test końcowy (9 pytań)
 
-Rozwiąż 9 pytań przekrojowych obejmujących wymagania 2.2, 2.3 i 2.4.
+Rozwiąż 9 pytań przekrojowych z całego rozdziału: o tkankach, narządach i współpracy układów.
 
 ```quiz
-title: Test końcowy – tkanki, narządy, układy (2.2–2.4)
+title: Test końcowy – tkanki, narządy, układy
 questions:
   - question: '1. Która cecha budowy tkanki nabłonkowej bezpośrednio umożliwia jej pełnienie funkcji ochronnej?'
     options:

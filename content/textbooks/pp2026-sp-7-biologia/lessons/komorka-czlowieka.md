@@ -88,7 +88,7 @@ parts:
 ```callout
 kind: definicja
 title: Cytozol czy cytoplazma?
-text: "**Cytozol** to sama półpłynna substancja wypełniająca komórkę. **Cytoplazma** to cytozol razem ze wszystkimi organellami – czyli całe wnętrze komórki poza jądrem."
+text: "**Cytozol** to sama półpłynna substancja wypełniająca komórkę. **Cytoplazma** to cytozol razem z zawieszonymi w nim organellami (poza jądrem komórkowym)."
 ```
 
 ## Co zobaczysz, a czego nie

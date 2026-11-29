@@ -6,6 +6,22 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+
+- **Błędy merytoryczne:** melanina nie jest białkiem – rybosomy składają enzym potrzebny do jej wytworzenia (`dna-instrukcja-zycia`); w zadaniu projektowym nornik pozostaje roślinożercą – do zestawu organizmów doszła sikorka, która zjada gąsienicę (`obieg-materii-i-sieci-troficzne`).
+- **Oporność, nie odporność** bakterii na antybiotyk (`dna-instrukcja-zycia`, `ewolucja-i-dobor-naturalny`).
+- **Kody wymagań i żargon podstawy usunięte z tekstu dla ucznia** – 11 miejsc w 3 lekcjach: kody w ośmiu pytaniach sprawdzianu `powtorka-i-sprawdzian-biologia-jutra`, „moduł klimatyczny” w celu lekcji i nagłówku (`dobor-sztuczny-i-wymieranie` – teraz „Klimat i człowiek”), „pojęcia z podstawy programowej” w tytule fiszek (`mendel-i-krzyzowki`).
+- **`ai-w-biologii-i-medycynie`:** zadanie „Detektyw danych” powtarzało przypadek z litery P, który scena pokazuje krok po kroku razem z rozwiązaniem. Teraz to zadanie na przeniesienie wiedzy: model z fotopułapek uczy się śniegu zamiast wilka. Ostatni krok sceny bez „sam”.
+- Językowe: „musi być homozygotą recesywną – ma więc genotyp $bb$”, „wyrosły 74 rośliny” (`mendel-i-krzyzowki`); „trafiają we fragmenty DNA” (`dna-instrukcja-zycia`); „ubarwieniem” zamiast „barwą ubarwienia”, „kilkanaście” zamiast „ponad kilkanaście” gatunków zięb (`ewolucja-i-dobor-naturalny`); „ściśle powiązane jak naczynia połączone” (`obieg-materii-i-sieci-troficzne`).
+
+### Słownik pojęć (`content/catalog/glossary.json`, wspólny dla portalu)
+
+- **15 nowych haseł** (od najprostszego pojęcia, z odmianami do podświetlania w lekcjach): biologia – `gen`, `allel`, `chromosom`, `genotyp-i-fenotyp`, `poziom-troficzny` (z producentami, konsumentami I–IV rzędu i destruentami); chemia – `jon` (kation i anion; także fizyka i biologia), `izotop`, `wiazanie-chemiczne` (kowalencyjne i jonowe), `krysztal-jonowy`, `wartosciowosc` (także „zmienna/stała wartościowość”), `elektroujemnosc`, `dipol`, `stezenie-procentowe`, `dysocjacja-elektrolityczna` (i elektrolit), `skala-ph` (odczyn).
+- **Przedmiot `chemia`** dopisany do 19 wspólnych haseł: `atom`, `jadro-atomowe`, `elektron`, `elektrony-swobodne`, `proton`, `neutron`, `ladunek-elektryczny`, `temperatura`, `cieplo`, `energia`, `hipoteza`, `proba-kontrolna`, `logarytm`, `cisnienie`, `prad-elektryczny`, `napiecie-elektryczne`, `promieniowanie-jonizujace`, `efekt-cieplarniany`, `enzym`.
+- **Poprawione hasła:** `praca-mechaniczna` (kierunek siły, praca 0 J przy sile prostopadłej; mięśnie „zużywają energię”, nie „spalają”), `zmienna-badawcza` (bez „sam”), `mediana` (parzysta liczba danych), `enzym` (enzymy także budują cząsteczki), `potega` (podstawa różna od zera), `efekt-cieplarniany` (promieniowanie podczerwone zamiast „ciepła”), `lekoopornosc` (rola niepotrzebnych i przerwanych kuracji), `foton`, `pole-fizyczne`.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

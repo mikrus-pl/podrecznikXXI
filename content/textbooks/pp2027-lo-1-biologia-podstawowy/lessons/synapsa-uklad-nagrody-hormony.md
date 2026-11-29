@@ -20,7 +20,7 @@ Do tych dwóch zadań ciało wykorzystuje dwa uzupełniające się systemy łąc
 
 ## Jak rozmawiają neurony? Synapsa i fizyczna podstawa uczenia się
 
-Komórki nerwowe (**neurony**) nie stykają się ze sobą bezpośrednio jak zlutowane przewody. Między zakończeniem aksonu jednego neuronu a kolejną komórką znajduje się mikroskopijna przerwa, zwana **szczeliną synaptyczną**. Całe takie miejsce styku dwóch komórek to **synapsa**.
+Komórki nerwowe (**neurony**) nie stykają się ze sobą bezpośrednio jak zlutowane przewody. Między zakończeniem aksonu jednego neuronu a kolejną komórką znajduje się mikroskopijna przerwa, zwana **szczeliną synaptyczną**. Całe takie miejsce, w którym sygnał przechodzi z jednej komórki na drugą, to **synapsa**.
 
 ```scene
 model: biologia/synapsa

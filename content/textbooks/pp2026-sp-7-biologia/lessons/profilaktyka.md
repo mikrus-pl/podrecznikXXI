@@ -117,7 +117,7 @@ steps:
     focus: promienie
     state: { zrodlo: kaloryfer, melanina: malo, spf: 0 }
   - title: Słońce
-    text: 'Słońce wysyła także niewidzialne **fotony UV**. Każdy niesie dużą porcję energii – wystarczy, by uszkodzić **DNA** w jądrze komórki (różowe znaczki). Tak powstają **mutacje**.'
+    text: 'Słońce wysyła także niewidzialne **fotony UV**. Każdy niesie dużą porcję energii – wystarczy, by uszkodzić **DNA** w jądrze komórki (różowe znaczki). Jeśli komórka nie naprawi uszkodzenia, powstaje **mutacja**.'
     focus: dna
     state: { zrodlo: slonce, melanina: malo, spf: 0 }
   - title: Melanina – parasol nad jądrem

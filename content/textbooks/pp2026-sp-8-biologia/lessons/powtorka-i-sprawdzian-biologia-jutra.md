@@ -141,25 +141,25 @@ Rozwiąż spokojnie cały test sprawdzający. Każde pytanie dotyczy innego frag
 ```quiz
 title: Sprawdzian przekrojowy – 8 pytań z całego działu
 questions:
-  - question: 'Zadanie 1 (12.1 / 1.p1.2). Pewien zespół badaczy opracował program analizujący zmiany DNA w tysiącach próbek wirusa grypy, a inny zespół skonstruował bioniczną dłoń sterowaną impulsami mięśni. Do jakich dziedzin należą kolejno te dwa osiągnięcia?'
+  - question: 'Pewien zespół badaczy opracował program analizujący zmiany DNA w tysiącach próbek wirusa grypy, a inny zespół skonstruował bioniczną dłoń sterowaną impulsami mięśni. Do jakich dziedzin należą kolejno te dwa osiągnięcia?'
     options:
       - { text: 'Bioinformatyka oraz inżynieria biomedyczna.', correct: true }
       - { text: 'Biotechnologia oraz systematyka.', feedback: 'Analiza baz danych DNA na komputerach to bioinformatyka, a budowa protezy bionicznej to inżynieria biomedyczna.' }
       - { text: 'Inżynieria biomedyczna oraz bioinformatyka.', feedback: 'Uważaj na kolejność w pytaniu: najpierw był program do analizy DNA, dopiero potem proteza dłoni.' }
     explanation: 'Komputerowa analiza sekwencji DNA należy do bioinformatyki, natomiast projektowanie protez i implantów – do inżynierii biomedycznej.'
-  - question: 'Zadanie 2 (12.1). Które z wymienionych działań najlepiej łączy **korzyść biotechnologiczną** z **ochroną klimatu**?'
+  - question: 'Które z wymienionych działań najlepiej łączy **korzyść biotechnologiczną** z **ochroną klimatu**?'
     options:
       - { text: 'Zastosowanie bakteryjnych enzymów w proszkach do prania, które pozwalają skutecznie prać w 30 °C i znacznie ograniczyć zużycie energii elektrycznej.', correct: true }
       - { text: 'Udostępnianie prywatnych wyników badań DNA firmom reklamowym.', feedback: 'To zagrożenie dla prywatności danych genetycznych, a nie korzyść dla klimatu.' }
       - { text: 'Zwiększenie zużycia ropy naftowej do wytwarzania jednorazowych opakowań.', feedback: 'Zwiększanie zużycia ropy pogłębia zmianę klimatu i problem odpadów.' }
     explanation: 'Biotechnologia wspiera klimat m.in. przez enzymy obniżające zużycie energii w przemyśle i domach, bioplastiki oraz uprawy lepiej znoszące suszę.'
-  - question: 'Zadanie 3 (12.2). Pacjent otrzymał przeszczep nerki od niespokrewnionego dawcy o wysokiej zgodności tkankowej. Mimo dobrego dopasowania lekarze zalecili mu przyjmowanie leków immunosupresyjnych. Dlaczego jest to konieczne?'
+  - question: 'Pacjent otrzymał przeszczep nerki od niespokrewnionego dawcy o wysokiej zgodności tkankowej. Mimo dobrego dopasowania lekarze zalecili mu przyjmowanie leków immunosupresyjnych. Dlaczego jest to konieczne?'
     options:
       - { text: 'Ponieważ białka zgodności tkankowej nie są identyczne jak u bliźniąt jednojajowych – bez leków układ odpornościowy biorcy zaatakowałby i odrzucił nową nerkę.', correct: true }
       - { text: 'Ponieważ nerka nie potrafi filtrować krwi bez dodatku leków pobudzających odporność.', feedback: 'Leki immunosupresyjne nie pobudzają odporności ani nie zastępują filtracji – one kontrolowanie wyciszają układ odpornościowy.' }
       - { text: 'Ponieważ leki te zmieniają grupę krwi biorcy na grupę krwi dawcy.', feedback: 'Grupa krwi nie ulega zmianie pod wpływem leków; zgodność grupy krwi zapewnia się przed operacją.' }
     explanation: 'Nawet niewielkie różnice w antygenach zgodności tkankowej mogą wywołać odrzucenie przeszczepu, dlatego biorca potrzebuje kontrolowanej immunosupresji.'
-  - question: 'Zadanie 4 (12.2). Które zdania dotyczące honorowego krwiodawstwa i dawstwa narządów w Polsce są **prawdziwe**? Zaznacz wszystkie poprawne odpowiedzi.'
+  - question: 'Które zdania dotyczące honorowego krwiodawstwa i dawstwa narządów w Polsce są **prawdziwe**? Zaznacz wszystkie poprawne odpowiedzi.'
     multiple: true
     options:
       - { text: 'Krwi nie da się dziś w pełni zastąpić produktem z fabryki, a jedna donacja 450 ml może pomóc nawet trzem pacjentom.', correct: true }
@@ -167,25 +167,25 @@ questions:
       - { text: 'Komórki krwiotwórcze (tzw. szpik) oraz fragment wątroby lub jedną nerkę można pobrać od żywego dawcy.', correct: true }
       - { text: 'Zespół lekarzy pobierający narządy do przeszczepienia samodzielnie orzeka śmierć mózgu dawcy.', feedback: 'To nieprawda – śmierć mózgu stwierdza niezależna komisja lekarzy według ścisłych procedur, bez udziału zespołu transplantacyjnego.' }
     explanation: 'Krwiodawstwo i świadoma rozmowa o dawstwie narządów to jedne z najbardziej konkretnych sposobów ratowania ludzkiego życia.'
-  - question: 'Zadanie 5 (12.3). Wskaż **poprawne** zestawienie schorzenia z rodzajem komórek, które medycyna regeneracyjna próbuje odtworzyć za pomocą komórek macierzystych.'
+  - question: 'Wskaż **poprawne** zestawienie schorzenia z rodzajem komórek, które medycyna regeneracyjna próbuje odtworzyć za pomocą komórek macierzystych.'
     options:
       - { text: 'Choroba Parkinsona – neurony w mózgu produkujące dopaminę; cukrzyca typu 1 – komórki trzustki produkujące insulinę.', correct: true }
       - { text: 'Choroba Parkinsona – komórki mięśnia sercowego; cukrzyca typu 1 – neurony rdzenia kręgowego.', feedback: 'W tym zestawie pomieszano narządy: w chorobie Parkinsona giną neurony z dopaminą w mózgu, a w cukrzycy typu 1 komórki beta trzustki.' }
       - { text: 'Zawał serca – komórki trzustki produkujące insulinę; uraz rdzenia kręgowego – krwinki czerwone.', feedback: 'Po zawale serca uszkodzony jest mięsień sercowy, a w urazie rdzenia kręgowego przerwane są połączenia nerwowe.' }
     explanation: 'Badania nad komórkami macierzystymi celują dokładnie w typ komórek utracony w danej chorobie – dlatego tak ważne jest sterowane różnicowanie.'
-  - question: 'Zadanie 6 (12.p1.1). Szpital wdrożył certyfikowany system sztucznej inteligencji wspomagający ocenę zdjęć tomograficznych mózgu u pacjentów z podejrzeniem udaru. Który opis przedstawia **najbezpieczniejszy i najskuteczniejszy** sposób korzystania z tego narzędzia?'
+  - question: 'Szpital wdrożył certyfikowany system sztucznej inteligencji wspomagający ocenę zdjęć tomograficznych mózgu u pacjentów z podejrzeniem udaru. Który opis przedstawia **najbezpieczniejszy i najskuteczniejszy** sposób korzystania z tego narzędzia?'
     options:
       - { text: 'AI analizuje skany w kilka sekund i przesuwa najbardziej podejrzane przypadki na początek kolejki, a lekarz zawsze samodzielnie weryfikuje obraz i podejmuje decyzję o leczeniu.', correct: true }
       - { text: 'AI automatycznie wysyła wynik pacjentowi i zleca podanie leków bez oglądania skanu przez lekarza.', feedback: 'Algorytm może popełnić błąd na nietypowych danych i nie ponosi odpowiedzialności medycznej – nadzór lekarza jest konieczny.' }
       - { text: 'Szpital rezygnuje z ochrony danych pacjentów i publikuje wszystkie skany z nazwiskami w internecie, aby AI uczyła się szybciej.', feedback: 'Dane medyczne są ściśle chronione; przed treningiem AI muszą zostać starannie zanonimizowane i zabezpieczone.' }
     explanation: 'Najlepsze rezultaty daje współpraca: szybkość i brak zmęczenia po stronie AI połączone z wiedzą, odpowiedzialnością i empatią lekarza.'
-  - question: 'Zadanie 7 (12.p1.2). W jaki sposób mikroorganizmy pomagają realizować ideę **gospodarki obiegu zamkniętego**?'
+  - question: 'W jaki sposób mikroorganizmy pomagają realizować ideę **gospodarki obiegu zamkniętego**?'
     options:
       - { text: 'Rozkładają skażenia (bioremediacja), przetwarzają bioodpady w kompost lub biogaz, a ich udoskonalone enzymy potrafią rozkładać plastik PET na czyste surowce do ponownej produkcji.', correct: true }
       - { text: 'Sprawiają, że nie trzeba już segregować śmieci ani ograniczać zużycia jednorazowego plastiku.', feedback: 'Mikroorganizmy wspierają recykling w kontrolowanych instalacjach, ale ograniczanie ilości odpadów i segregacja nadal są niezbędne.' }
       - { text: 'Zamieniają dwutlenek węgla bezpośrednio w metalowe puszki.', feedback: 'Mikroorganizmy nie wytwarzają metalu z dwutlenku węgla; metal odzyskuje się przez recykling surowców wtórnych.' }
     explanation: 'Mikroorganizmy pełnią w nowoczesnych technologiach rolę podobną do destruentów w ekosystemie – domykają obieg materii i pozwalają odzyskiwać energię.'
-  - question: 'Zadanie 8 (12.p1.3). W którym punkcie **wszystkie trzy** przykłady są prawdziwymi rozwiązaniami **biomimetycznymi** przynoszącymi korzyści środowiskowe?'
+  - question: 'W którym punkcie **wszystkie trzy** przykłady są prawdziwymi rozwiązaniami **biomimetycznymi** przynoszącymi korzyści środowiskowe?'
     options:
       - { text: 'Samooczyszczające farby (liść lotosu), folie na skrzydła samolotów (skóra rekina), pasywna wentylacja budynku (kopiec termitów).', correct: true }
       - { text: 'Pasteryzacja mleka, produkcja insuliny przez bakterie, szczepionka przeciw wściekliźnie.', feedback: 'To wielkie osiągnięcia mikrobiologii i biotechnologii, ale nie biomimetyki (konstruowania technologii na wzór budowy organizmów).' }

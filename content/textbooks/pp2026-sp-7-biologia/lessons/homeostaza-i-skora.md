@@ -190,7 +190,7 @@ parts:
     text: 'Niewidzialne porcje promieniowania ze Słońca. Każda niesie tyle energii, że może uszkodzić DNA.'
   - id: dna
     name: Jądra komórek z DNA
-    text: 'Żywe komórki naskórka mają w jądrach DNA. Uszkodzenie DNA przez UV (różowy znaczek) to **mutacja**.'
+    text: 'Żywe komórki naskórka mają w jądrach DNA. Gdy promieniowanie UV uszkodzi DNA (różowy znaczek), a komórka nie zdąży tego naprawić, powstaje trwała zmiana – **mutacja**.'
   - id: melanina
     name: Melanina
     text: 'Ciemny barwnik z komórek barwnikowych. Układa się nad jądrami jak parasol i pochłania część promieniowania UV.'
