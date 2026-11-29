@@ -22,6 +22,65 @@ Znasz już dwa elementy tej układanki z poprzednich lekcji:
 - z wodorotlenków znasz **kationy metali** (np. $\text{Na}^+$, $\text{K}^+$, $\text{Ca}^{2+}$, $\text{Mg}^{2+}$, $\text{Al}^{3+}$, $\text{Fe}^{3+}$, $\text{Cu}^{2+}$),
 - z kwasów znasz **aniony reszt kwasowych** (np. $\text{Cl}^-$, $\text{NO}_3^-$, $\text{SO}_4^{2-}$, $\text{CO}_3^{2-}$, $\text{PO}_4^{3-}$, $\text{CH}_3\text{COO}^-$).
 
+```scene
+model: chemia/sole-skladanka
+title: 'Kation + anion = sól'
+caption: 'Jony narysowane osobno – w krysztale soli leżą na przemian i jest ich ogromnie dużo. Wielkości drobin i kolory pierwiastków są umowne; ładunek jonu jest w kółku (plus różowy, minus niebieski).'
+height: 480
+params: { widok: skladanka, krzyz: false }
+controls:
+  - id: metal
+    label: Kation metalu
+    type: choice
+    options: [{ value: na, label: 'Na⁺' }, { value: k, label: 'K⁺' }, { value: ca, label: 'Ca²⁺' }, { value: mg, label: 'Mg²⁺' }, { value: al, label: 'Al³⁺' }, { value: fe, label: 'Fe³⁺' }, { value: cu, label: 'Cu²⁺' }]
+  - id: reszta
+    label: Anion reszty kwasowej
+    type: choice
+    options: [{ value: cl, label: 'Cl⁻' }, { value: no3, label: 'NO₃⁻' }, { value: so4, label: 'SO₄²⁻' }, { value: co3, label: 'CO₃²⁻' }, { value: po4, label: 'PO₄³⁻' }, { value: ch3coo, label: 'CH₃COO⁻' }]
+  - { id: buduj, label: Układam sam, type: toggle, value: false }
+steps:
+  - title: Dwa klocki
+    text: 'Po lewej **kation sodu** $\text{Na}^+$, po prawej **anion chlorkowy** $\text{Cl}^-$. Jeden ładunek dodatni i jeden ujemny – suma wynosi zero.'
+    state: { metal: na, reszta: cl, etap: 1, buduj: false }
+  - title: Sól kuchenna
+    text: 'Jony w stosunku $1 : 1$ to **chlorek sodu** $\text{NaCl}$. Indeksów równych $1$ we wzorze nie piszemy.'
+    state: { metal: na, reszta: cl, etap: 5, buduj: false }
+    focus: wzor
+  - title: Reszta z kilku atomów
+    text: 'Anion azotanowy(V) $\text{NO}_3^-$ to cała grupa: atom azotu i trzy atomy tlenu. Ładunek $1-$ ma **cała grupa** (przerywana obwódka), nie jeden atom. Razem z $\text{K}^+$ daje $\text{KNO}_3$.'
+    state: { metal: k, reszta: no3, etap: 5, buduj: false }
+    focus: anion
+  - title: Ładunki się nie równoważą
+    text: 'Kation magnezu ma ładunek $2+$, anion chlorkowy tylko $1-$. Suma: $+2 - 1 = +1$. Taki kryształ nie byłby obojętny.'
+    state: { metal: mg, reszta: cl, etap: 1, buduj: false }
+    focus: bilans
+  - title: Drugi anion
+    text: 'Dokładamy drugi anion $\text{Cl}^-$: $1 \cdot (+2) = +2$ i $2 \cdot (-1) = -2$. Suma wynosi zero.'
+    state: { metal: mg, reszta: cl, etap: 2, buduj: false }
+  - title: Wzór i nazwa
+    text: 'Jeden $\text{Mg}^{2+}$ na dwa $\text{Cl}^-$: **chlorek magnezu** $\text{MgCl}_2$. Magnez leży w 2. grupie, ma stałą wartościowość – w nazwie nie ma cyfry rzymskiej.'
+    state: { metal: mg, reszta: cl, etap: 5, buduj: false }
+  - title: Twoja kolej
+    text: 'Włączony tryb „Układam sam”. Dobierz przyciskami tyle kationów glinu i anionów chlorkowych, żeby suma ładunków wyniosła zero. Potem wybierz inne jony pod sceną.'
+    state: { metal: al, reszta: cl, etap: 5, buduj: true }
+parts:
+  - id: kation
+    name: Kation metalu
+    text: 'Jon dodatni. Liczba przy plusie to ładunek – taka sama jak wartościowość metalu. Kolor kulki oznacza pierwiastek.'
+  - id: anion
+    name: Anion reszty kwasowej
+    text: 'Jon ujemny – reszta kwasu, która została po oderwaniu wodoru. Reszta z kilku atomów (np. $\text{SO}_4^{2-}$) jest **jednym** jonem: ładunek ma cała grupa w przerywanej obwódce.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Liczba jonów razy ładunek – osobno dla kationów i dla anionów. W soli suma ładunków zawsze wynosi zero.'
+  - id: wzor
+    name: Wzór sumaryczny
+    text: 'Indeksy mówią, ile jest jonów każdego rodzaju. Indeksu $1$ nie piszemy. W octanach metal stoi na końcu wzoru.'
+  - id: nazwa
+    name: Nazwa soli
+    text: 'Nazwa reszty kwasowej (chlorek, azotan(V), siarczan(VI), węglan, fosforan(V), octan) i nazwa metalu w dopełniaczu. Przy żelazie i miedzi dopisujemy wartościowość w nawiasie.'
+```
+
 Kiedy kation metalu spotka anion reszty kwasowej, powstaje **sól** – twardy, regularny kryształ o **budowie jonowej**! Najprostszy przykład to właśnie sól kuchenna: kation sodu $\text{Na}^+$ i anion chlorkowy $\text{Cl}^-$ układają się na przemian w sześcianik kryształu o wzorze $\text{NaCl}$.
 
 ```callout
@@ -54,6 +113,72 @@ text: 'W solach kwasów nieorganicznych piszemy najpierw metal, a potem resztę 
 ## Jak ułożyć wzór sumaryczny soli z nazwy?
 
 Wszystko sprowadza się do jednej, niezwykle eleganckiej zasady: **ładunki dodatnie i ujemne muszą się znieść do zera**. W praktyce świetnie działa znana Ci już **reguła krzyża** dla wartościowości!
+
+```scene
+model: chemia/sole-skladanka
+title: 'Reguła krzyża i jony – ten sam wzór'
+caption: 'Liczby nad symbolami to wartościowości. Różowa kreska przenosi wartościowość metalu, niebieska – wartościowość reszty. U góry te same jony z ładunkami: bilans musi dać zero. Wielkości drobin są umowne.'
+height: 480
+params: { widok: skladanka }
+controls:
+  - id: metal
+    label: Kation metalu
+    type: choice
+    options: [{ value: na, label: 'Na⁺' }, { value: k, label: 'K⁺' }, { value: ca, label: 'Ca²⁺' }, { value: mg, label: 'Mg²⁺' }, { value: al, label: 'Al³⁺' }, { value: fe, label: 'Fe³⁺' }, { value: cu, label: 'Cu²⁺' }]
+  - id: reszta
+    label: Anion reszty kwasowej
+    type: choice
+    options: [{ value: cl, label: 'Cl⁻' }, { value: no3, label: 'NO₃⁻' }, { value: so4, label: 'SO₄²⁻' }, { value: co3, label: 'CO₃²⁻' }, { value: po4, label: 'PO₄³⁻' }, { value: ch3coo, label: 'CH₃COO⁻' }]
+  - { id: buduj, label: Układam sam, type: toggle, value: false }
+steps:
+  - title: Na krzyż
+    text: 'Glin ma wartościowość **III**, reszta $\text{SO}_4$ – **II**. Różowa trójka schodzi pod resztę, niebieska dwójka pod glin: $\text{Al}_2$ i $(\text{SO}_4)_3$.'
+    state: { metal: al, reszta: so4, etap: 3, buduj: false }
+    focus: krzyz
+  - title: Nawias
+    text: 'Reszta $\text{SO}_4$ jest wieloatomowa i bierzemy ją trzy razy – dlatego nawias: $\text{Al}_2(\text{SO}_4)_3$.'
+    state: { metal: al, reszta: so4, etap: 4, buduj: false }
+    focus: wzor
+  - title: Sprawdzenie jonami
+    text: 'U góry są właśnie 2 kationy $\text{Al}^{3+}$ i 3 aniony $\text{SO}_4^{2-}$: $2 \cdot (+3) + 3 \cdot (-2) = +6 - 6 = 0$. Krzyż dał dobry wzór.'
+    state: { metal: al, reszta: so4, etap: 4, buduj: false }
+    focus: bilans
+  - title: Skracamy
+    text: 'Magnez **II**, reszta $\text{SO}_4$ **II**. Krzyż daje $\text{Mg}_2(\text{SO}_4)_2$, ale obie liczby dzielą się przez $2$ – skracamy do $\text{MgSO}_4$. Jonów jest po jednym.'
+    state: { metal: mg, reszta: so4, etap: 4, buduj: false }
+  - title: Trzy i dwa
+    text: 'Wapń **II**, reszta $\text{PO}_4$ **III**: trzy kationy $\text{Ca}^{2+}$ i dwa aniony $\text{PO}_4^{3-}$. Wzór $\text{Ca}_3(\text{PO}_4)_2$ – **fosforan(V) wapnia**, minerał kości i zębów.'
+    state: { metal: ca, reszta: po4, etap: 5, buduj: false }
+  - title: Metal o zmiennej wartościowości
+    text: 'We wzorze $\text{CuSO}_4$ indeksy $2$ i $2$ zostały skrócone. Miedź ma tu wartościowość **II** i trzeba ją podać w nazwie: **siarczan(VI) miedzi(II)**.'
+    state: { metal: cu, reszta: so4, etap: 5, buduj: false }
+    focus: nazwa
+  - title: Octany
+    text: 'W soli kwasu octowego metal stoi **na końcu** wzoru, w miejscu oderwanego atomu wodoru: $\text{CH}_3\text{COONa}$ – octan sodu.'
+    state: { metal: na, reszta: ch3coo, etap: 5, buduj: false }
+  - title: Twoja kolej
+    text: 'Tryb „Układam sam”: kation potasu i anion fosforanowy(V). Dobierz jony przyciskami, a potem sprawdź się na innych parach pod sceną.'
+    state: { metal: k, reszta: po4, etap: 5, buduj: true }
+parts:
+  - id: krzyz
+    name: Reguła krzyża
+    text: 'Wartościowość metalu staje się indeksem reszty kwasowej, a wartościowość reszty – indeksem metalu. Potem sprawdzamy, czy indeksy da się skrócić.'
+  - id: wzor
+    name: Wzór sumaryczny
+    text: 'Indeksu $1$ nie piszemy, wspólny dzielnik indeksów skracamy, a wieloatomową resztę wziętą więcej niż raz bierzemy w nawias. W octanach metal stoi na końcu.'
+  - id: nazwa
+    name: Nazwa soli
+    text: 'Nazwa reszty kwasowej i nazwa metalu w dopełniaczu. Cyfrę rzymską dopisujemy tylko przy metalu o zmiennej wartościowości (żelazo, miedź).'
+  - id: kation
+    name: Kationy metalu
+    text: 'Tyle kationów, ile wynosi indeks metalu we wzorze. Ładunek każdego jest równy wartościowości metalu.'
+  - id: anion
+    name: Aniony reszty kwasowej
+    text: 'Tyle anionów, ile wynosi indeks reszty. Reszta wieloatomowa to jeden jon z ładunkiem całej grupy.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Suma ładunków kationów i anionów musi wynosić zero – to sprawdzian każdego wzoru soli.'
+```
 
 ```steps
 title: 'Układanie wzoru soli krok po kroku – przykład: siarczan(VI) glinu'

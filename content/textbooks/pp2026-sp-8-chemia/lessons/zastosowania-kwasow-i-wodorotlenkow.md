@@ -18,6 +18,69 @@ Tymczasem już dziś – od rana do wieczora – korzystasz ze skutków pracy ni
 
 ## Sześć kwasów w akcji
 
+Zanim poznasz zastosowania, zobacz, co każdy z tych związków robi w wodzie – od tego w dużej mierze zależy, do czego służy.
+
+```scene
+model: chemia/dysocjacja
+title: 'Co robi w wodzie, do tego służy'
+caption: 'Modele kwasów i wodorotlenków z lekcji. Przełącz „W wodzie” i obserwuj, czy związek rozpada się na jony i jak mocno. Wielkości drobin są umowne; znak ostrzegawczy dotyczy substancji stężonych.'
+height: 440
+params: { jony: true, rownanie: true }
+controls:
+  - id: zwiazek
+    label: Związek
+    type: choice
+    options: [{ value: hcl, label: 'HCl' }, { value: hno3, label: 'HNO₃' }, { value: h2so4, label: 'H₂SO₄' }, { value: h2co3, label: 'H₂CO₃' }, { value: h3po4, label: 'H₃PO₄' }, { value: ch3cooh, label: 'CH₃COOH' }, { value: naoh, label: 'NaOH' }, { value: caoh2, label: 'Ca(OH)₂' }, { value: mgoh2, label: 'Mg(OH)₂' }]
+  - { id: rozpad, label: W wodzie, type: toggle, value: false }
+steps:
+  - title: Chlorowodór w wodzie
+    text: 'Gazowy chlorowodór rozpuszczony w wodzie rozpada się na jony $\text{H}^+$ i $\text{Cl}^-$ – powstaje **kwas solny**. Rozcieńczony (ok. $0{,}4$–$0{,}5\%$) pracuje w Twoim żołądku, stężony jest żrący.'
+    state: { zwiazek: hcl, rozpad: true }
+  - title: Dwa kationy wodoru
+    text: 'Kwas siarkowy(VI) oddaje w wodzie **dwa** jony $\text{H}^+$. Roztwór pełen jonów przewodzi prąd – dlatego jest elektrolitem w akumulatorach samochodowych. Stężony jest skrajnie żrący.'
+    state: { zwiazek: h2so4, rozpad: true }
+    focus: wodor
+  - title: Słaby i nietrwały
+    text: 'Kwas węglowy rozpada się na jony tylko w części i łatwo rozkłada się na wodę i $\text{CO}_2$. Bez znaku ostrzegawczego – to on musuje w wodzie gazowanej.'
+    state: { zwiazek: h2co3, rozpad: true }
+    focus: rownanie
+  - title: Kwas z kuchennej szafki
+    text: 'Kwas octowy też jest słaby, a w occie spożywczym jest go tylko $6$–$10\%$. Taki roztwór bezpiecznie konserwuje ogórki i usuwa kamień z czajnika.'
+    state: { zwiazek: ch3cooh, rozpad: true }
+  - title: Soda kaustyczna
+    text: '$\text{NaOH}$ bardzo dobrze rozpuszcza się w wodzie i daje mnóstwo jonów $\text{OH}^-$. Rozpuszcza tłuszcze i białka (mydło, udrażnianie rur) – ale tak samo niszczy skórę.'
+    state: { zwiazek: naoh, rozpad: true }
+    focus: piktogram
+  - title: Woda wapienna
+    text: '$\text{Ca(OH)}_2$ rozpuszcza się słabo. Jego klarowny roztwór – **woda wapienna** – mętnieje pod wpływem $\text{CO}_2$. Wapno gaszone drażni skórę i może uszkodzić oczy.'
+    state: { zwiazek: caoh2, rozpad: true }
+  - title: Twoja kolej
+    text: 'Wsyp do wody $\text{Mg(OH)}_2$, a potem $\text{NaOH}$. Czym się różnią i dlaczego ma to znaczenie dla leku na zgagę? Sprawdzisz to w zadaniu problemowym 1.'
+    state: { zwiazek: mgoh2, rozpad: true }
+parts:
+  - id: wodor
+    name: Wodór kwasowy
+    text: 'Atomy wodoru, które w wodzie odrywają się jako kationy $\text{H}^+$. To one nadają roztworom kwasów kwaśny smak i odczyn.'
+  - id: reszta
+    name: Reszta kwasowa
+    text: 'Część cząsteczki kwasu, która zostaje po oderwaniu wodoru – w wodzie jako anion. Z niej powstaje potem nazwa soli.'
+  - id: metal
+    name: Kation metalu
+    text: 'W wodorotlenku jon dodatni. Liczba przy plusie to ładunek równy wartościowości metalu.'
+  - id: grupa-oh
+    name: Aniony wodorotlenkowe
+    text: 'Jony $\text{OH}^-$. Im więcej ich w roztworze, tym silniej zasadowy i bardziej żrący jest roztwór.'
+  - id: woda
+    name: Zlewka z wodą
+    text: 'W wodzie kwasy i rozpuszczalne wodorotlenki rozpadają się na jony (dysocjacja elektrolityczna).'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Zapis rozpadu na jony, z $\text{H}_2\text{O}$ nad strzałką. Pod spodem uwaga o tym, jak mocno związek dysocjuje albo jak się rozpuszcza.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Znak na etykietach stężonych kwasów i wodorotlenków. Pracuje się z nimi w okularach ochronnych i rękawicach, a kwas zawsze wlewa się do wody.'
+```
+
 ### 1. Kwas chlorowodorowy (solny) HCl(aq) – strażnik w żołądku i pogromca rdzy
 - **W organizmie człowieka:** Sok żołądkowy zawiera rozcieńczony (ok. 0,4–0,5%) kwas chlorowodorowy! Zabija on większość groźnych bakterii dostających się z pokarmem oraz uaktywnia enzymy trawiące białka (pepsynę). Ściany żołądka chroni przed nim gruba warstwa zasadowego śluzu.
 - **W przemyśle i gospodarstwie:** Służy do oczyszczania (trawienia) powierzchni metali z rdzy przed cynkowaniem lub lutowaniem, do usuwania twardego kamienia kotłowego z instalacji oraz do produkcji tworzyw sztucznych (np. PCW), barwników i leków.
@@ -77,6 +140,56 @@ Tymczasem już dziś – od rana do wieczora – korzystasz ze skutków pracy ni
 | $\text{Mg(OH)}_2$ | mleczko magnezowe | leki na zgagę i nadkwasotę, dodatki uniepalniające | łagodny, bezpieczny w lekach |
 
 ## Bezpieczeństwo przede wszystkim – zasady, które chronią zdrowie
+
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Końce skali pH – tam trzeba uważać'
+caption: 'Typowe wartości pH produktów z lekcji (kropki na skali). Znak substancji żrącej pojawia się przy bardzo niskim i bardzo wysokim pH. Liczby jonów w lupie są umowne.'
+height: 460
+params: { widok: skala, wskaznik: papierek }
+controls:
+  - { id: ph, label: pH roztworu, type: slider, min: 0, max: 14, step: 0.5, value: 7 }
+steps:
+  - title: Kwas w żołądku
+    text: 'Sok żołądkowy z rozcieńczonym $\text{HCl}$ ma pH ok. $1{,}5$ – tak kwaśny roztwór jest żrący. Ścianę żołądka chroni gruba warstwa śluzu.'
+    state: { ph: 1.5 }
+    focus: piktogram
+  - title: Ocet i cola
+    text: 'Ocet (kwas octowy) i napoje z kwasem fosforowym(V) E338 mają pH ok. $3$. Są kwaśne, ale kwasu jest w nich niewiele – bez znaku ostrzegawczego.'
+    state: { ph: 3 }
+  - title: Środek skali
+    text: 'Woda destylowana: $\text{pH} = 7$, tyle samo jonów $\text{H}^+$ co $\text{OH}^-$.'
+    state: { ph: 7 }
+  - title: Mydło
+    text: 'Woda z mydłem (mydło produkuje się z użyciem $\text{NaOH}$) ma odczyn lekko zasadowy, pH ok. $9{,}5$.'
+    state: { ph: 9.5 }
+  - title: Środek do rur
+    text: 'Granulki do udrażniania rur z $\text{NaOH}$: pH ok. $13{,}5$. Znak żrący wraca – silna zasada jest równie groźna jak silny kwas. Rękawice, a pod zlew się nie pochylamy.'
+    state: { ph: 13.5 }
+    focus: piktogram
+  - title: Twoja kolej
+    text: 'Klikaj kropki na skali. Które produkty leżą blisko końców skali i wymagają szczególnej ostrożności?'
+    state: { ph: 5 }
+parts:
+  - id: skala
+    name: Skala pH
+    text: 'Liczby od 0 do 14. Limonkowa wskazówka pokazuje pH roztworu w zlewce, pasek – barwy papierka uniwersalnego.'
+  - id: produkty
+    name: Produkty
+    text: 'Kropki to typowe wartości pH: sok żołądkowy, sok z cytryny, ocet i cola, kawa, woda destylowana, woda z kranu, soda oczyszczona, woda z mydłem, środek do udrażniania rur. Kliknij kropkę.'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Roztwory o bardzo niskim albo bardzo wysokim pH niszczą skórę i oczy. Przy zachlapaniu – długie płukanie chłodną, bieżącą wodą i pomoc dorosłych.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w roztworze. Liczby jonów są umowne.'
+  - id: jon-h
+    name: Kationy wodoru
+    text: 'Im niższe pH, tym więcej jonów $\text{H}^+$.'
+  - id: jon-oh
+    name: Aniony wodorotlenkowe
+    text: 'Im wyższe pH, tym większa przewaga jonów $\text{OH}^-$.'
+```
 
 Silne kwasy ($\text{H}_2\text{SO}_4$, $\text{HNO}_3$, stężony $\text{HCl}$) i silne wodorotlenki (zwłaszcza $\text{NaOH}$) są oznaczone piktogramem **substancji żrącej** – potrafią w kilka sekund poważnie oparzyć skórę i trwale uszkodzić wzrok.
 

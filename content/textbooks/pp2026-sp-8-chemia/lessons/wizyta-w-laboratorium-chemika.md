@@ -41,6 +41,63 @@ text: 'Każde przedsiębiorstwo wodociągowe w Polsce ma obowiązek publikować 
 
 Zastanawiasz się, jak wygląda praca w laboratorium godzina po godzinie? Prześledź pięć stałych etapów, bez których żaden wynik nie może opuścić pracowni.
 
+```scene
+model: chemia/skala-ph-i-zobojetnianie
+title: 'Kalibracja i pierwszy pomiar'
+caption: 'Wskazówka na skali pokazuje pH tak, jak wyświetlacz pH-metru; papierek uniwersalny – tylko barwę (odcienie przybliżone). Suwak zmienia pH co $0{,}1$. Liczby jonów w lupie są umowne.'
+height: 460
+params: { widok: skala, wskaznik: papierek }
+controls:
+  - { id: ph, label: pH próbki, type: slider, min: 0, max: 14, step: 0.1, value: 7 }
+steps:
+  - title: 'Wzorzec pH 7,00'
+    text: 'Kalibrację zaczyna się od roztworu wzorcowego o pH dokładnie $7{,}00$. Wskazówka stoi na środku skali, a papierek jest żółtozielony.'
+    state: { ph: 7 }
+    focus: skala
+  - title: 'Wzorzec pH 4,00'
+    text: 'Drugi wzorzec jest kwasowy. W lupie przeważają jony $\text{H}^+$, papierek jest pomarańczowy.'
+    state: { ph: 4 }
+  - title: 'Wzorzec pH 10,00'
+    text: 'Trzeci wzorzec jest zasadowy, papierek – niebieski. Po trzech znanych punktach pH-metr poprawnie zamienia sygnał z elektrody na liczbę.'
+    state: { ph: 10 }
+  - title: Woda z kranu
+    text: 'Typowa woda z kranu ma pH ok. $7{,}5$ – lekko zasadowa, w normie wody pitnej ($6{,}5$–$9{,}5$). Barwa papierka jest prawie taka jak przy $7$; różnicę pokaże dopiero pH-metr.'
+    state: { ph: 7.5 }
+    focus: produkty
+  - title: Za kwaśna woda ze studni
+    text: 'Woda o pH $5{,}8$ ma odczyn kwasowy i przyspieszałaby korozję rur. Technolodzy podnoszą jej pH, np. wodorotlenkiem wapnia albo złożem z węglanem wapnia.'
+    state: { ph: 5.8 }
+    focus: jon-h
+  - title: Twoja kolej
+    text: 'Ustaw suwakiem granice normy wody pitnej: $6{,}5$ i $9{,}5$. Potem klikaj kropki produktów – które z nich mają pH w tym przedziale?'
+    state: { ph: 6.5 }
+parts:
+  - id: skala
+    name: Skala pH
+    text: 'Liczby od 0 do 14. Limonkowa wskazówka pokazuje pH próbki – jak odczyt pH-metru. Pasek ma barwy papierka uniwersalnego.'
+  - id: produkty
+    name: Produkty
+    text: 'Kropki to typowe wartości pH codziennych roztworów, m.in. wody destylowanej ($7$) i wody z kranu (ok. $7{,}5$). Kliknij kropkę, żeby ją zbadać.'
+  - id: wskaznik
+    name: Papierek uniwersalny
+    text: 'Daje szybki, przybliżony wynik – barwę porównuje się ze skalą. W laboratorium zastępuje go pH-metr, dokładny do $0{,}01$.'
+  - id: zlewka
+    name: Próbka w zlewce
+    text: 'Z papierkiem uniwersalnym roztwór w zlewce zostaje bezbarwny – barwi się tylko papierek.'
+  - id: lupa
+    name: Lupa
+    text: 'Pojedyncze drobiny w próbce. Liczby jonów są umowne: naprawdę każdy stopień pH to dziesięciokrotna zmiana liczby jonów $\text{H}^+$.'
+  - id: jon-h
+    name: Kationy wodoru
+    text: 'Ich przewaga oznacza odczyn kwasowy (pH poniżej 7).'
+  - id: jon-oh
+    name: Aniony wodorotlenkowe
+    text: 'Ich przewaga oznacza odczyn zasadowy (pH powyżej 7).'
+  - id: piktogram
+    name: Substancja żrąca
+    text: 'Pojawia się przy bardzo niskim albo bardzo wysokim pH. Z takimi roztworami pracuje się w okularach i rękawicach, pod wyciągiem.'
+```
+
 ```steps
 title: Dzień w laboratorium kontroli jakości
 steps:

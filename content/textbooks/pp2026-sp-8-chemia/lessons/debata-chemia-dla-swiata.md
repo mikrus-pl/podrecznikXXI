@@ -75,6 +75,79 @@ Poniższe fakty łączą wiedzę z działów 6 i 7 (paliwa kopalne, kwasy, wodor
 | Klimat i energia | Chemia tworzy rozwiązania ratujące klimat: katalizatory w autach i elektrowniach ograniczające emisję $\text{CO}$ i $\text{SO}_2$, krzem i nowoczesne materiały do paneli słonecznych i turbin wiatrowych, akumulatory oraz wodór otrzymywany z elektrolizy wody zasilanej OZE. | Masowe spalanie nieodnawialnych paliw kopalnych (węgla, ropy, gazu) napędza emisję $\text{CO}_2$ i zmianę klimatu. Emisja $\text{SO}_2$ powoduje kwaśne opady, które niszczą lasy oraz zabytki zbudowane z marmuru i wapienia ($\text{CaCO}_3$). |
 | Codzienna wygoda i środowisko | Produkcja szkła ($\text{Na}_2\text{CO}_3$), cementu ($\text{CaCO}_3$), mydeł ($\text{NaOH}$), czystego papieru oraz oczyszczanie ścieków podniosły higienę i komfort życia na poziom nieznany w historii. | Masowe sypanie soli drogowej ($\text{NaCl}$) zimą zasala glebę i niszczy drzewa przy ulicach, a nadprodukcja jednorazowych tworzyw sztucznych zaśmieca oceany i wprowadza mikroplastik do łańcuchów pokarmowych. |
 
+Jeden fakt z banku – o $\text{CO}_2$ i klimacie – zespół weryfikacji może sprawdzić na modelu.
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: 'Fakt, półprawda i dowód: CO₂ a klimat'
+caption: 'Zmieniaj ilość gazów cieplarnianych i patrz na termometr oraz bilans energii. Model jest uproszczony – jedna warstwa atmosfery, fale nie w skali, a sekunda w modelu to wiele lat. Temperatury są średnie dla całej Ziemi i orientacyjne.'
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż promieniowanie cieplne, type: toggle, value: true }
+steps:
+  - title: Azot i tlen przepuszczają ciepło
+    text: 'Powietrze to głównie azot $\text{N}_2$ i tlen $\text{O}_2$. Te cząsteczki przepuszczają promieniowanie cieplne Ziemi. Gdyby w powietrzu nie było innych gazów, średnio byłoby ok. **−18 °C**.'
+    focus: azot-tlen
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: Naturalny efekt cieplarniany
+    text: 'Para wodna i $\text{CO}_2$ zatrzymują część promieniowania cieplnego i oddają je także w dół. Średnio robi się ok. **+15 °C** – ten naturalny efekt jest nam potrzebny.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Spalanie dokłada CO₂
+    text: 'Spalanie węgla, ropy i gazu ziemnego dokłada do powietrza $\text{CO}_2$ (np. $\text{C} + \text{O}_2 \rightarrow \text{CO}_2$). W modelu – mniej więcej dwa razy więcej $\text{CO}_2$ – temperatura rośnie do nowej równowagi, ok. **+18 °C**.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+  - title: Dwie półprawdy
+    text: '„$\text{CO}_2$ to trucizna dla klimatu” – a bez gazów cieplarnianych byłoby $-18$ °C. „$\text{CO}_2$ jest naturalny, więc nieszkodliwy” – a jego nadmiar ogrzewa Ziemię. Każde hasło pokazuje tylko połowę modelu.'
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Dowód zamiast hasła
+    text: 'Rzetelny dowód podaje mechanizm i liczby: więcej $\text{CO}_2$ → mniej energii ucieka w kosmos (bilans jest dodatni) → temperatura rośnie, aż bilans znów wyniesie zero.'
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: wiecej, podczerwien: true }
+  - title: Twoja kolej
+    text: 'Przełączaj ilość gazów i zbuduj argument dla swojej drużyny: twierdzenie → dowód (temperatura z termometru) → wniosek. Pamiętaj, że to, jak szybko odchodzić od paliw kopalnych, jest już oceną – trzeba ją uzasadnić.'
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Bardzo gorąca kula gazu. Wysyła energię głównie jako światło widzialne – ono ogrzewa lądy i oceany.
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: Pochłania światło i się nagrzewa. Sama wysyła promieniowanie cieplne – tym więcej, im jest cieplejsza.
+  - id: podczerwien
+    name: Promieniowanie cieplne
+    text: Niewidzialne fale (podczerwień), którymi Ziemia oddaje ciepło. W modelu kolor jest umowny.
+  - id: azot-tlen
+    name: Azot i tlen
+    text: 'Cząsteczki dwuatomowe ($\text{N}_2$, $\text{O}_2$), razem ok. 99% powietrza. Promieniowania cieplnego prawie nie pochłaniają.'
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, dwutlenek węgla i metan. Zatrzymują część promieniowania cieplnego i oddają je we wszystkie strony – także w dół.'
+  - id: termometr
+    name: Termometr
+    text: Średnia temperatura powierzchni Ziemi. Zmienia się stopniowo, aż energia przychodząca i uciekająca się wyrównają.
+  - id: bilans
+    name: Bilans energii
+    text: Ile energii Ziemia pochłania ze Słońca, a ile wysyła w kosmos. Gdy wpływy są większe, planeta się ogrzewa; gdy oba są równe, temperatura stoi.
+```
+
 ## Jak budować silny argument i debatować z klasą?
 
 Każda dobra wypowiedź w debacie ma prostą budowę z trzech klocków: **Twierdzenie → Dowód chemiczny → Wniosek dla tezy**.

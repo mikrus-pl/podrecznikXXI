@@ -16,6 +16,74 @@ Gdy słyszysz słowo „sól”, przed oczami od razu staje biały proszek w kuc
 
 Rozejrzyj się dookoła: szyba w oknie powstała dzięki **węglanowi sodu**, ściany w pokoju wygładzono **siarczanem(VI) wapnia**, Twoje własne kości i zęby są twarde dzięki **fosforanowi(V) wapnia**, a zimowy chodnik odladza się **chlorkiem wapnia**. Poznaj dziewięć wyjątkowych soli – zobacz, gdzie je spotykamy i *dlaczego* każda z nich sprawdza się w swojej roli.
 
+```scene
+model: chemia/sole-skladanka
+title: 'Dziewięć soli – dziewięć zadań'
+caption: 'Na kartach wzór i jeden przykład użycia. Pod spodem wybrana sól: jej jony i to, co dzieje się z nią w wodzie (drobiny w zlewce są umowne – naprawdę jest ich ogromnie dużo). W trybie „Odkrywaj” kliknij kartę.'
+height: 480
+params: { widok: zastosowania, sol: nacl }
+controls:
+  - { id: srodowisko, label: Pokaż szkody dla środowiska, type: toggle, value: false }
+steps:
+  - title: Mapa dziewięciu soli
+    text: 'Każda karta to jedna sól z tej lekcji. Pod kartami widać wybraną sól – tu chlorek sodu: jego jony i zachowanie w wodzie.'
+    state: { sol: nacl, srodowisko: false }
+  - title: Sól kuchenna rozpuszcza się
+    text: '$\text{NaCl}$ dobrze rozpuszcza się w wodzie – jony $\text{Na}^+$ i $\text{Cl}^-$ rozchodzą się po całej zlewce. Roztwór o stężeniu $0{,}9\%$ to sól fizjologiczna.'
+    state: { sol: nacl, srodowisko: false }
+    focus: nacl
+  - title: Sól, która pije wodę z powietrza
+    text: '$\text{CaCl}_2$ jest **higroskopijny** – chłonie parę wodną. Dlatego jego granulki są w pochłaniaczach wilgoci, a na drogach działa nawet w silnym mrozie.'
+    state: { sol: cacl2, srodowisko: false }
+    focus: cacl2
+  - title: Osad zamiast roztworu
+    text: '$\text{CaCO}_3$ praktycznie nie rozpuszcza się w wodzie – w zlewce zostaje osad. Dlatego trwa w skałach wapiennych, marmurze i muszlach.'
+    state: { sol: caco3, srodowisko: false }
+    focus: caco3
+  - title: Ten sam anion, inny kation
+    text: '$\text{Na}_2\text{CO}_3$ ma ten sam anion węglanowy, ale rozpuszcza się dobrze. Pracuje w roztworze – w proszkach do prania i przy wytopie szkła.'
+    state: { sol: na2co3, srodowisko: false }
+    focus: na2co3
+  - title: Gips
+    text: '$\text{CaSO}_4$ rozpuszcza się słabo. Wyprażony i zmieszany z wodą szybko twardnieje – stąd gładzie, płyty gipsowo-kartonowe i opatrunki.'
+    state: { sol: caso4, srodowisko: false }
+    focus: caso4
+  - title: Gdy soli jest za dużo
+    text: 'Znak **!** stoi przy soli drogowej $\text{NaCl}$, saletrze $\text{KNO}_3$ i fosforanie(V) sodu $\text{Na}_3\text{PO}_4$. W nadmiarze zasalają glebę albo trafiają do rzek i jezior, gdzie wywołują zakwit glonów (eutrofizację).'
+    state: { sol: kno3, srodowisko: true }
+  - title: Twoja kolej
+    text: 'Przejdź do „Odkrywaj” i kliknij oba fosforany(V): sodu i wapnia. Porównaj, co dzieje się z nimi w wodzie – ta obserwacja przyda się w zagadce 2.'
+    state: { sol: na3po4, srodowisko: false }
+parts:
+  - id: nacl
+    name: Chlorek sodu NaCl
+    text: 'Sól kuchenna i kamienna (Wieliczka, Bochnia, Kłodawa). Przyprawa i konserwant, roztwór $0{,}9\%$ to sól fizjologiczna, surowiec do produkcji $\text{NaOH}$ i chloru; zimą topi lód na drogach.'
+  - id: cacl2
+    name: Chlorek wapnia CaCl₂
+    text: 'Silnie higroskopijny – pochłania wilgoć (osuszacze w łazienkach i piwnicach). Topi lód także w silnym mrozie, poniżej $-10^\circ\text{C}$, a rozpuszczając się, wydziela ciepło.'
+  - id: kno3
+    name: Azotan(V) potasu KNO₃
+    text: 'Saletra potasowa: nawóz z azotem i potasem, peklowanie mięsa, pirotechnika – przy silnym ogrzewaniu wydziela tlen.'
+  - id: caso4
+    name: Siarczan(VI) wapnia CaSO₄
+    text: 'Gips: po wyprażeniu i zmieszaniu z wodą szybko twardnieje. Gładzie, płyty gipsowo-kartonowe, opatrunki, odlewy dentystyczne i rzeźby.'
+  - id: mgso4
+    name: Siarczan(VI) magnezu MgSO₄
+    text: 'Sól gorzka (Epsom): leki, sole do kąpieli, nawóz do iglaków – magnez jest centralnym atomem chlorofilu.'
+  - id: na2co3
+    name: Węglan sodu Na₂CO₃
+    text: 'Soda kalcynowana: obniża temperaturę topnienia piasku przy wytopie szkła, zmiękcza wodę w proszkach do prania, przydaje się w papiernictwie.'
+  - id: caco3
+    name: Węglan wapnia CaCO₃
+    text: 'Wapień, marmur, kreda, muszle i skorupki jaj. Praktycznie nierozpuszczalny w wodzie; reaguje z kwasami, więc odkwasza glebę. Surowiec do cementu.'
+  - id: na3po4
+    name: Fosforan(V) sodu Na₃PO₄
+    text: 'Dobrze rozpuszczalny: przemysłowe odtłuszczanie i zmiękczanie wody kotłowej (wiąże jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$). W nadmiarze w wodach powoduje eutrofizację.'
+  - id: ca3po42
+    name: Fosforan(V) wapnia Ca₃(PO₄)₂
+    text: 'Twardy i nierozpuszczalny w wodzie – budulec kości i szkliwa zębów. W przyrodzie jako fosforyty, z których przemysł robi rozpuszczalne nawozy.'
+```
+
 ## Grupa 1: Kuchnia, zima i walka z wilgocią – chlorki
 
 ### 1. Chlorek sodu – NaCl (sól kamienna, sól kuchenna)

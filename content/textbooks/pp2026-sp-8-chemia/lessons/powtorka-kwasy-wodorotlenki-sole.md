@@ -68,6 +68,61 @@ text: 'Sama **fenoloftaleina** nie odróżni kwasu od roztworu obojętnego – w
 
 ## 4. Sole, reakcja zobojętniania i mapa 9 soli
 
+```scene
+model: chemia/sole-skladanka
+title: 'Przypomnij i sprawdź: wzory soli'
+caption: 'W kroku z pytaniem widać tylko jony i ich ładunki. Najpierw ułóż wzór i nazwę w zeszycie, potem przejdź do następnego kroku. Wielkości drobin są umowne.'
+height: 480
+params: { widok: skladanka, metal: mg, reszta: cl, etap: 5 }
+controls:
+  - { id: krzyz, label: Reguła krzyża, type: toggle, value: true }
+steps:
+  - title: 'Przypomnij: kation i anion'
+    text: 'Kation magnezu $\text{Mg}^{2+}$ i anion chlorkowy $\text{Cl}^-$. Suma ładunków $+2 - 1$ nie wynosi zero. Ile anionów potrzeba? Jak brzmi wzór i nazwa?'
+    state: { metal: mg, reszta: cl, etap: 1 }
+    focus: bilans
+  - title: Sprawdź
+    text: 'Dwa aniony $\text{Cl}^-$ na jeden $\text{Mg}^{2+}$: **$\text{MgCl}_2$ – chlorek magnezu**. Bez nawiasu, bo chlor to jeden atom.'
+    state: { metal: mg, reszta: cl, etap: 5 }
+  - title: 'Pytanie: żelazo(III) i siarczan(VI)'
+    text: 'Jony $\text{Fe}^{3+}$ i $\text{SO}_4^{2-}$. Ułóż wzór (pamiętaj o nawiasie) i pełną nazwę soli.'
+    state: { metal: fe, reszta: so4, etap: 1 }
+  - title: Sprawdź
+    text: 'Krzyż: $\text{Fe}_2(\text{SO}_4)_3$. Bilans: $2 \cdot (+3) + 3 \cdot (-2) = 0$. Żelazo ma zmienną wartościowość, więc nazwa to **siarczan(VI) żelaza(III)**.'
+    state: { metal: fe, reszta: so4, etap: 5 }
+  - title: 'Pytanie: czy coś skracamy?'
+    text: 'Jony $\text{Al}^{3+}$ i $\text{PO}_4^{3-}$. Co da reguła krzyża i czy indeksy można skrócić?'
+    state: { metal: al, reszta: po4, etap: 1 }
+  - title: Sprawdź
+    text: 'Krzyż daje $\text{Al}_3(\text{PO}_4)_3$ – obie liczby dzielą się przez $3$, więc **$\text{AlPO}_4$ – fosforan(V) glinu**. Ładunki $+3$ i $-3$ znoszą się już przy jednym jonie każdego rodzaju.'
+    state: { metal: al, reszta: po4, etap: 5 }
+  - title: 'Pytanie: octan miedzi(II)'
+    text: 'Jony $\text{Cu}^{2+}$ i $\text{CH}_3\text{COO}^-$. Ile reszt octanowych potrzeba i gdzie we wzorze stoi metal?'
+    state: { metal: cu, reszta: ch3coo, etap: 1 }
+  - title: Sprawdź
+    text: 'Dwie reszty octanowe na jeden kation miedzi, metal na końcu: **$(\text{CH}_3\text{COO})_2\text{Cu}$ – octan miedzi(II)**.'
+    state: { metal: cu, reszta: ch3coo, etap: 5 }
+parts:
+  - id: kation
+    name: Kation metalu
+    text: 'Jon dodatni; ładunek równy wartościowości metalu.'
+  - id: anion
+    name: Anion reszty kwasowej
+    text: 'Jon ujemny; wartościowość reszty równa liczbie atomów wodoru w cząsteczce kwasu.'
+  - id: bilans
+    name: Bilans ładunków
+    text: 'Suma ładunków w soli zawsze wynosi zero.'
+  - id: krzyz
+    name: Reguła krzyża
+    text: 'Wartościowości przenosimy na krzyż jako indeksy, a potem skracamy wspólny dzielnik.'
+  - id: wzor
+    name: Wzór
+    text: 'Nawias tylko przy wieloatomowej reszcie wziętej więcej niż raz; w octanach metal na końcu.'
+  - id: nazwa
+    name: Nazwa
+    text: 'Reszta kwasowa + metal w dopełniaczu; cyfra rzymska przy metalu o zmiennej wartościowości.'
+```
+
 **Sole** to związki jonowe złożone z **kationów metalu** i **anionów reszt kwasowych**. Aby ułożyć wzór soli:
 1. Zapisz symbol metalu i wzór reszty kwasowej (w octanach odwrotnie: najpierw $\text{CH}_3\text{COO}$, a metal na końcu).
 2. Wpisz nad nimi wartościowości i przenieś je „na krzyż” jako indeksy (jeśli się dzielą przez wspólną liczbę – skróć!).
