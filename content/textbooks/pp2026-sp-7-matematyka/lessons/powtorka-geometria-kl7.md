@@ -22,6 +22,137 @@ Zanim zmierzysz się ze sprawdzianem, obejrzyj cały rozdział w jednej przejrzy
 | **4. Wielokąty foremne i podział figur** | Suma kątów $n$-kąta: $(n - 2) \cdot 180^\circ$. Kąt foremnego: $180^\circ - \frac{360^\circ}{n}$. | Ani ogólny romb, ani ogólny prostokąt nie są foremne – czworokąt foremny to wyłącznie kwadrat. |
 | **5. Układ współrzędnych** | Metoda **prostokąta otaczającego**: pole prostokąta minus narożne trójkąty prostokątne. | Długość odcinka od $x = -3$ do $x = 4$ wynosi $4 - (-3) = 7$, a nie $1$! |
 
+## Przypomnij i sprawdź na rysunku
+
+W każdej scenie pytanie pada w jednym kroku, a odpowiedź pojawia się dopiero w następnym.
+
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: 'Powtórka: symetralna, dwusieczna, symetrie'
+caption: 'Najpierw odpowiedz w myślach, potem przejdź do następnego kroku.'
+height: 460
+params: { widok: symetralna, ab: 6 }
+controls:
+  - { id: os, label: Pokaż symetralną / dwusieczną, type: toggle, value: false }
+steps:
+  - title: 'Pytanie: konstrukcja'
+    text: 'Łuk z punktu $A$ już jest. Co trzeba jeszcze narysować, żeby powstała symetralna odcinka $AB$?'
+    state: { widok: symetralna, konstrukcja: 2, r: 4, os: false }
+  - title: 'Odpowiedź'
+    text: 'Łuk z $B$ o tym samym promieniu i prostą przez punkty przecięcia $C$ i $D$.'
+    state: { widok: symetralna, konstrukcja: 4, r: 4, os: false }
+  - title: 'Pytanie: latarnia'
+    text: 'Punkt $P$ leży wewnątrz kąta $80^\circ$, bliżej jednego ramienia. Gdzie musi stanąć, żeby mieć równo do obu ramion?'
+    state: { widok: dwusieczna, konstrukcja: 0, kat: 80, pd: 4.6, odchyl: 14, os: false }
+  - title: 'Odpowiedź'
+    text: 'Na dwusiecznej – półprostej, która dzieli kąt na $40^\circ$ i $40^\circ$.'
+    state: { widok: dwusieczna, konstrukcja: 0, kat: 80, pd: 4.6, odchyl: 0, os: true }
+  - title: 'Pytanie: symetria środkowa'
+    text: 'Gdzie trafi punkt $A(2, 4)$ w symetrii względem punktu $(0, 0)$? Jak ustawi się litera L?'
+    state: { widok: symetria, rodzaj: srodek, postep: 0, ukryj: true, ax: 2, ay: 4 }
+  - title: 'Odpowiedź'
+    text: '$A^\prime(-2, -4)$ – oba znaki się zmieniają. Litera jest obrócona o $180^\circ$, a nie odbita jak w lustrze.'
+    state: { widok: symetria, rodzaj: srodek, postep: 100, ukryj: false, ax: 2, ay: 4 }
+  - title: 'Pytanie: sześciokąt foremny'
+    text: 'Sześciokąt foremny ma $6$ osi symetrii (niebieskie linie). Czy ma też środek symetrii?'
+    state: { widok: foremny, pokaz: osie, n: 6, obrot: 0, srodek: false }
+  - title: 'Odpowiedź'
+    text: 'Tak. Po obrocie o $180^\circ$ nakłada się na siebie – bo $6$ jest liczbą parzystą.'
+    state: { widok: foremny, pokaz: osie, n: 6, obrot: 180, srodek: true }
+parts:
+  - id: cyrkiel
+    name: Łuki cyrkla
+    text: 'Ten sam promień z obu końców odcinka (albo z punktów na ramionach kąta).'
+  - id: symetralna
+    name: Symetralna
+    text: 'Prosta prostopadła do odcinka w jego środku.'
+  - id: dwusieczna
+    name: Dwusieczna
+    text: 'Półprosta dzieląca kąt na dwa równe kąty.'
+  - id: punkt
+    name: Punkt ruchomy
+    text: 'Można go przeciągać.'
+  - id: obraz
+    name: Obraz figury
+    text: 'Figura po przekształceniu.'
+  - id: osie
+    name: Osie symetrii
+    text: 'W wielokącie foremnym jest ich tyle, ile boków.'
+```
+
+```scene
+model: matematyka/przystawanie-trojkatow
+title: 'Powtórka: czy dane wyznaczają trójkąt?'
+caption: 'Niebieski trójkąt to wzorzec. Z podanych danych budujemy drugi trójkąt i sprawdzamy, czy musi być przystający.'
+height: 460
+params: { cecha: bkb, etap: 0 }
+controls:
+  - { id: obrot, label: Obrót, type: slider, min: 0, max: 180, step: 15, value: 0, unit: "°" }
+  - { id: odbij, label: Odwróć na drugą stronę, type: toggle, value: false }
+steps:
+  - title: 'Pytanie: dwa boki i kąt'
+    text: 'Znamy dwa boki i kąt **między** nimi. Czy każdy trójkąt zbudowany z tych danych będzie przystający do wzorca?'
+    state: { cecha: bkb, alfa: 50, beta: 60, etap: 0, obrot: 0, odbij: false, naloz: false }
+  - title: 'Odpowiedź'
+    text: 'Tak. Po odmierzeniu drugiego boku na ramieniu kąta trzeci bok zamyka się sam. Nałożony trójkąt przykrywa wzorzec.'
+    state: { cecha: bkb, alfa: 50, beta: 60, etap: 3, obrot: 90, odbij: true, naloz: true }
+  - title: 'Pytanie: bok i dwa kąty'
+    text: 'Jest bok i ramię pierwszego kąta. Co wyznaczy trzeci wierzchołek?'
+    state: { cecha: kbk, alfa: 40, beta: 70, etap: 2, obrot: 0, odbij: false, naloz: false }
+  - title: 'Odpowiedź'
+    text: 'Ramię drugiego kąta: dwie półproste przecinają się w jednym punkcie.'
+    state: { cecha: kbk, alfa: 40, beta: 70, etap: 3, obrot: 0, odbij: false, naloz: false }
+  - title: 'Pytanie: same kąty'
+    text: 'Wzorzec ma kąty $50^\circ$, $60^\circ$, $70^\circ$. Czy trójkąt o takich samych kątach musi być do niego przystający?'
+    state: { cecha: kkk, alfa: 50, beta: 60, etap: 0, bok: 7, obrot: 0, odbij: false, naloz: false }
+  - title: 'Odpowiedź'
+    text: 'Nie. Kąty wyznaczają kształt, ale nie wielkość – bok można wybrać dowolnie.'
+    state: { cecha: kkk, alfa: 50, beta: 60, etap: 3, bok: 7, obrot: 0, odbij: false, naloz: false }
+parts:
+  - id: wzorzec
+    name: Wzorzec
+    text: 'Trójkąt, z którego pochodzą dane.'
+  - id: zbudowany
+    name: Zbudowany trójkąt
+    text: 'Powstał tylko z podanych boków i kątów.'
+```
+
+```scene
+model: matematyka/prostokat-otaczajacy-kratki
+title: 'Powtórka: prostokąt otaczający'
+caption: 'Trójkąt o wierzchołkach A(0, 1), B(5, 0), C(3, 4). Kliknij róg, żeby zobaczyć jego rachunek.'
+height: 460
+params: { punkty: '0,1;5,0;3,4', nazwy: ABC, xmin: -1, xmax: 6, ymin: -1, ymax: 5 }
+controls:
+  - { id: etap, label: Etap rachunku, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: 'Pytanie: ramka'
+    text: 'Jakie wymiary ma najmniejszy prostokąt o bokach wzdłuż kratek, w którym mieści się ten trójkąt?'
+    state: { etap: 0, rog: 0 }
+  - title: 'Odpowiedź'
+    text: 'Szerokość $5 - 0 = 5$, wysokość $4 - 0 = 4$. Pole ramki: $5 \cdot 4 = 20$.'
+    state: { etap: 2, rog: 0 }
+  - title: 'Pytanie: rogi'
+    text: 'Ile trójkątów prostokątnych trzeba odciąć i jakie mają przyprostokątne?'
+    state: { etap: 2, rog: 0 }
+  - title: 'Odpowiedź'
+    text: 'Trzy: o przyprostokątnych $4$ i $2$, $3$ i $3$ oraz $5$ i $1$. Ich pola to $4$, $4{,}5$ i $2{,}5$.'
+    state: { etap: 3, rog: 0 }
+  - title: 'Pole trójkąta'
+    text: '$20 - (4 + 4{,}5 + 2{,}5) = 20 - 11 = 9$.'
+    state: { etap: 4, rog: 0 }
+parts:
+  - id: wielokat
+    name: Trójkąt ABC
+    text: 'Skośny trójkąt o wierzchołkach kratowych.'
+  - id: ramka
+    name: Prostokąt otaczający
+    text: 'Jego pole liczymy jako pierwsze.'
+  - id: rogi
+    name: Narożne trójkąty
+    text: 'Odejmujemy je od pola ramki.'
+```
+
 ## Fiszki najważniejszych pojęć i wzorów
 
 ```flashcards

@@ -19,6 +19,58 @@ Właśnie na tej karcie kryje się różnica między dwoma rodzajami symetrii:
 - **symetria osiowa** działa jak **lustro** lub złożenie kartki wzdłuż prostej (tak symetryczne są skrzydła motyla lub litera **A**),
 - **symetria środkowa** działa jak **obrót o $180^\circ$** wokół jednego punktu (tak symetryczna jest karta do gry, wiatrak o dwóch łopatkach albo litery **N**, **S** i **Z**!).
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Lustro czy obrót o 180°?
+caption: 'Ta sama litera L: raz odbita w osi (niebieski obraz), raz obrócona o 180° wokół punktu S (fioletowy). Suwak prowadzi przekształcenie, punkt A można przeciągać.'
+height: 470
+params: { widok: symetria, ax: 3, ay: -2 }
+controls:
+  - id: rodzaj
+    label: Przekształcenie
+    type: choice
+    options: [{ value: oy, label: odbicie w osi }, { value: srodek, label: obrót o 180° }, { value: oba, label: oba naraz }]
+  - { id: postep, label: Przebieg, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+steps:
+  - title: Figura i lustro
+    text: 'Litera L stoi po prawej stronie niebieskiej prostej. Ta prosta będzie **lustrem** – osią symetrii.'
+    state: { rodzaj: oy, postep: 0, ukryj: false, ax: 3, ay: -2 }
+  - title: Odbicie w osi
+    text: 'Każdy punkt trafia na drugą stronę osi, tak samo daleko od niej. Oś jest symetralną odcinka $AA^\prime$. Litera wygląda jak w lustrze.'
+    state: { rodzaj: oy, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Zamiast lustra – punkt
+    text: 'Teraz jest tylko punkt $S$. Figurę będziemy obracać wokół niego.'
+    state: { rodzaj: srodek, postep: 0, ukryj: false, ax: 3, ay: -2 }
+  - title: W połowie drogi
+    text: 'Obrót o $90^\circ$ – to dopiero połowa.'
+    state: { rodzaj: srodek, postep: 50, ukryj: false, ax: 3, ay: -2 }
+  - title: Symetria środkowa
+    text: 'Obrót o $180^\circ$: punkt $S$ jest środkiem odcinka $AA^\prime$. Litera stoi „do góry nogami”, ale nie jest lustrzanym odbiciem.'
+    state: { rodzaj: srodek, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Dwa różne obrazy
+    text: 'Niebieski obraz to odbicie w osi, fioletowy – obrót o $180^\circ$. Z tej samej figury powstały dwa różne obrazy.'
+    state: { rodzaj: oba, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Twoja kolej
+    text: 'Przeciągnij punkt $A$ i przesuwaj suwak. Sprawdź, co się dzieje, gdy $A$ leży na osi.'
+    state: { rodzaj: oba, postep: 100, ukryj: false, ax: 2, ay: 4 }
+parts:
+  - id: figura
+    name: Figura wyjściowa
+    text: 'Litera L – nie ma żadnej osi ani środka symetrii, więc dobrze widać, co robi z nią każde przekształcenie.'
+  - id: punkt
+    name: Punkt A
+    text: 'Róg litery. Przeciągnij go po punktach kratowych – figura pójdzie za nim.'
+  - id: os-symetrii
+    name: Oś symetrii
+    text: 'Prosta-lustro. Jest symetralną odcinka łączącego punkt z jego obrazem.'
+  - id: srodek-symetrii
+    name: Środek symetrii S
+    text: 'Punkt, wokół którego obracamy o $180^\circ$. Jest środkiem odcinka łączącego punkt z jego obrazem.'
+  - id: obraz
+    name: Obraz figury
+    text: 'Niebieski – po odbiciu w osi, fioletowy – po obrocie o $180^\circ$.'
+```
+
 ```callout
 kind: definicja
 title: 'Figura osiowosymetryczna i środkowosymetryczna'
@@ -66,6 +118,58 @@ Poniższa tabela porządkuje wszystkie najważniejsze figury płaskie z klasy VI
 | sześciokąt foremny | $6$ | **tak** | środek okręgu opisanego ($6$ parzyste) |
 | koło i okrąg | nieskończenie wiele (każda prosta przez środek) | **tak** | środek koła / okręgu |
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Osie i środek symetrii wielokąta foremnego
+caption: 'Niebieskie linie to osie symetrii. Suwak obraca fioletową kopię wokół środka – po 180° widać, czy wielokąt ma środek symetrii. Kropka pilnuje jednego wierzchołka.'
+height: 460
+params: { widok: foremny, pokaz: osie, srodek: false }
+controls:
+  - id: n
+    label: Liczba boków
+    type: choice
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 6, label: '6' }, { value: 8, label: '8' }]
+  - { id: obrot, label: Obrót kopii, type: slider, min: 0, max: 180, step: 15, value: 0, unit: "°" }
+steps:
+  - title: Trójkąt równoboczny
+    text: 'Ma $3$ osie symetrii. Każda przechodzi przez wierzchołek i środek przeciwległego boku.'
+    state: { n: 3, obrot: 0, srodek: false }
+  - title: Obrót o 180°
+    text: 'Po obrocie czubek wskazuje w dół. Kopia nie pokrywa się z trójkątem – **środka symetrii nie ma**.'
+    state: { n: 3, obrot: 180, srodek: false }
+  - title: Kwadrat
+    text: '$4$ osie: dwie przez środki boków i dwie wzdłuż przekątnych.'
+    state: { n: 4, obrot: 0, srodek: false }
+  - title: Kwadrat po obrocie
+    text: 'Po obrocie o $180^\circ$ kwadrat nakłada się na siebie. Ma środek symetrii – punkt przecięcia przekątnych.'
+    state: { n: 4, obrot: 180, srodek: false }
+  - title: Pięciokąt foremny
+    text: '$5$ osi symetrii. A środek symetrii? Spróbuj przewidzieć, zanim przejdziesz dalej.'
+    state: { n: 5, obrot: 0, srodek: false }
+  - title: Pięciokąt po obrocie
+    text: 'Wierzchołek trafił na środek boku. Środka symetrii nie ma.'
+    state: { n: 5, obrot: 180, srodek: false }
+  - title: Sześciokąt foremny
+    text: '$6$ osi, a po obrocie o $180^\circ$ nakłada się na siebie – ma środek symetrii.'
+    state: { n: 6, obrot: 180, srodek: false }
+  - title: Reguła
+    text: 'Wielokąt foremny o $n$ bokach ma $n$ osi symetrii. Środek symetrii ma tylko wtedy, gdy $n$ jest parzyste.'
+    state: { n: 8, obrot: 0, srodek: true }
+parts:
+  - id: wielokat
+    name: Wielokąt foremny
+    text: 'Wszystkie boki równe i wszystkie kąty równe.'
+  - id: osie
+    name: Osie symetrii
+    text: 'Jest ich tyle, ile boków. Przechodzą przez wierzchołki albo środki boków.'
+  - id: obrocony
+    name: Obrócona kopia
+    text: 'Jeśli po obrocie o $180^\circ$ pokrywa się z wielokątem, to środek jest środkiem symetrii.'
+  - id: srodek-symetrii
+    name: Środek wielokąta
+    text: 'Punkt przecięcia osi. Środkiem symetrii jest tylko przy parzystej liczbie boków.'
+```
+
 Zapamiętaj prostą zasadę: **wielokąt foremny o $n$ bokach ma zawsze $n$ osi symetrii**, natomiast **środek symetrii ma wtedy i tylko wtedy, gdy liczba boków $n$ jest parzysta** (np. kwadrat, sześciokąt, ośmiokąt)!
 
 ## Symetria w układzie współrzędnych
@@ -74,6 +178,49 @@ W układzie współrzędnych odbijanie punktu $P(x, y)$ jest błyskawiczne:
 - **Odbicie względem osi $OX$:** współrzędna $x$ zostaje bez zmian, a $y$ zmienia znak na przeciwny: $(x, y) \mapsto (x, -y)$.
 - **Odbicie względem osi $OY$:** współrzędna $y$ zostaje bez zmian, a $x$ zmienia znak: $(x, y) \mapsto (-x, y)$.
 - **Symetria środkowa względem początku układu $(0, 0)$:** obie współrzędne zmieniają znak na przeciwny: $(x, y) \mapsto (-x, -y)$.
+
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Symetria punktu A(3, −2) w układzie współrzędnych
+caption: 'Wybierz rodzaj symetrii i patrz na współrzędne obrazu. Punkt A (róg litery L) można przeciągać po prawej stronie osi OY.'
+height: 470
+params: { widok: symetria, ax: 3, ay: -2 }
+controls:
+  - id: rodzaj
+    label: Symetria względem
+    type: choice
+    options: [{ value: ox, label: osi OX }, { value: oy, label: osi OY }, { value: srodek, label: 'punktu (0, 0)' }]
+  - { id: postep, label: Przebieg, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+steps:
+  - title: Punkt A
+    text: 'Punkt $A(3, -2)$ to róg litery L. Odbijemy go względem osi $OX$. Gdzie trafi? Najpierw spróbuj przewidzieć.'
+    state: { rodzaj: ox, postep: 0, ukryj: true, ax: 3, ay: -2 }
+  - title: Względem osi OX
+    text: '$A^\prime(3, 2)$: pierwsza współrzędna zostaje, druga zmienia znak.'
+    state: { rodzaj: ox, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Względem osi OY
+    text: '$A^\prime(-3, -2)$: teraz znak zmienia pierwsza współrzędna, druga zostaje.'
+    state: { rodzaj: oy, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Względem punktu (0, 0)
+    text: '$A^\prime(-3, 2)$: obrót o $180^\circ$ zmienia **oba** znaki.'
+    state: { rodzaj: srodek, postep: 100, ukryj: false, ax: 3, ay: -2 }
+  - title: Twoja kolej
+    text: 'Przeciągnij $A$ w inne miejsce i przełączaj rodzaj symetrii. Najpierw przewiduj współrzędne, potem sprawdzaj.'
+    state: { rodzaj: srodek, postep: 100, ukryj: false, ax: 2, ay: 3 }
+parts:
+  - id: punkt
+    name: Punkt A
+    text: 'Przeciągnij go po punktach kratowych (po prawej stronie osi $OY$).'
+  - id: obraz
+    name: Obraz A′
+    text: 'Punkt symetryczny do $A$ – jego współrzędne różnią się od współrzędnych $A$ tylko znakami.'
+  - id: os-symetrii
+    name: Oś symetrii
+    text: 'Oś układu, względem której odbijamy.'
+  - id: srodek-symetrii
+    name: Środek symetrii
+    text: 'Początek układu $(0, 0)$ – środek odcinka $AA^\prime$.'
+```
 
 Na przykład dla punktu $A(3, -2)$: odbicie względem osi $OX$ daje $(3, 2)$, względem osi $OY$ daje $(-3, -2)$, a symetria względem punktu $(0, 0)$ daje $(-3, 2)$.
 

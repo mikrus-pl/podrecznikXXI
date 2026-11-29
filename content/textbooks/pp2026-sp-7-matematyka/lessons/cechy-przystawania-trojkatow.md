@@ -19,6 +19,61 @@ Trójkąt ma aż sześć podstawowych wymiarów: $3$ boki i $3$ kąty. Czy przez
 
 ## Trzy cechy przystawania: BBB, BKB i KBK
 
+```scene
+model: matematyka/przystawanie-trojkatow
+title: Trójkąt dyktowany przez telefon
+caption: 'Niebieski trójkąt ABC to wzorzec, zielony DEF budujemy z trzech podanych danych. Obróć go, odbij i nałóż na wzorzec.'
+height: 470
+params: { cecha: bbb, etap: 0 }
+controls:
+  - id: cecha
+    label: Dane
+    type: choice
+    options: [{ value: bbb, label: BBB }, { value: bkb, label: BKB }, { value: kbk, label: KBK }]
+  - { id: etap, label: Etap budowy, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: obrot, label: Obrót, type: slider, min: 0, max: 180, step: 15, value: 0, unit: "°" }
+  - { id: odbij, label: Odwróć na drugą stronę, type: toggle, value: false }
+  - { id: naloz, label: Nałóż na wzorzec, type: toggle, value: false }
+steps:
+  - title: BBB – trzy boki
+    text: 'Dyktujemy tylko trzy boki wzorca: $6\text{ cm}$, $5\text{ cm}$ i $4\text{ cm}$. O kątach ani słowa.'
+    state: { cecha: bbb, etap: 0, obrot: 0, odbij: false, naloz: false }
+  - title: Bok i dwa łuki
+    text: 'Odkładamy bok $6\text{ cm}$. Z jego końców kreślimy cyrklem łuki o promieniach $5\text{ cm}$ i $4\text{ cm}$.'
+    state: { cecha: bbb, etap: 2, obrot: 0, odbij: false, naloz: false }
+  - title: Jedno miejsce na wierzchołek
+    text: 'Łuki przecinają się w punkcie $F$. Trzeci wierzchołek nie ma innego miejsca.'
+    state: { cecha: bbb, etap: 3, obrot: 0, odbij: false, naloz: false }
+  - title: Nakładamy
+    text: 'Zbudowany trójkąt można obrócić i odwrócić na drugą stronę – po nałożeniu dokładnie przykrywa wzorzec. Trójkąty są **przystające**.'
+    state: { cecha: bbb, etap: 3, obrot: 120, odbij: true, naloz: true }
+  - title: BKB – dwa boki i kąt między nimi
+    text: 'Bok $6\text{ cm}$, przy jego końcu kąt $70^\circ$ – rysujemy ramię kąta.'
+    state: { cecha: bkb, etap: 2, obrot: 0, odbij: false, naloz: false }
+  - title: Drugi bok na ramieniu
+    text: 'Na ramieniu odmierzamy $5\text{ cm}$. Trzeci bok zamyka się sam – nie mamy już żadnego wyboru.'
+    state: { cecha: bkb, etap: 3, obrot: 0, odbij: false, naloz: false }
+  - title: KBK – bok i dwa kąty przy nim
+    text: 'Bok $6\text{ cm}$, przy jednym końcu kąt $45^\circ$, przy drugim $60^\circ$. Ramiona kątów przecinają się w jednym punkcie.'
+    state: { cecha: kbk, etap: 3, obrot: 0, odbij: false, naloz: false }
+  - title: Twoja kolej
+    text: 'Wybierz dane, obróć lub odbij zbudowany trójkąt i włącz nakładanie. Czy kiedykolwiek nie pasuje?'
+    state: { cecha: kbk, etap: 3, obrot: 90, odbij: false, naloz: false }
+parts:
+  - id: wzorzec
+    name: Wzorzec ABC
+    text: 'Trójkąt, który opisujemy. Podpisane są tylko te boki i kąty, które dyktujemy.'
+  - id: zbudowany
+    name: Trójkąt DEF
+    text: 'Zbudowany wyłącznie z trzech podanych danych.'
+  - id: konstrukcja
+    name: Linie pomocnicze
+    text: 'Łuki cyrkla (BBB) albo ramiona kątów (BKB, KBK). Wyznaczają trzeci wierzchołek.'
+  - id: rachunek
+    name: Opis etapu
+    text: 'Co właśnie rysujemy i jaki z tego wniosek.'
+```
+
 ```callout
 kind: definicja
 title: 'Cechy przystawania trójkątów'
@@ -38,6 +93,43 @@ text: |-
 ## Dlaczego KKK nie daje przystawania? Siła kontrprzykładu
 
 Czy trzy równe kąty (**KKK**) wystarczą, żeby dwa trójkąty były przystające?
+
+```scene
+model: matematyka/przystawanie-trojkatow
+title: Pułapka KKK – same kąty
+caption: 'Wzorzec (niebieski) ma bok 3 cm. Budujemy trójkąt o tych samych kątach – długość boku wybierasz suwakiem.'
+height: 460
+params: { cecha: kkk, alfa: 60, beta: 60, bokmax: 10, etap: 0 }
+controls:
+  - { id: bok, label: Wybrany bok, type: slider, min: 3, max: 10, step: 1, value: 10, unit: " cm" }
+  - { id: etap, label: Etap budowy, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Znamy tylko kąty
+    text: 'Dyktujemy: $60^\circ$, $60^\circ$, $60^\circ$. Żadnej długości.'
+    state: { etap: 0, bok: 10 }
+  - title: Jaki bok odłożyć?
+    text: 'Żeby zacząć rysunek, trzeba odłożyć jakiś bok. Kąty nie mówią jaki – wybieramy $10\text{ cm}$.'
+    state: { etap: 1, bok: 10 }
+  - title: Kąty się zgadzają
+    text: 'Wszystkie kąty mają po $60^\circ$, jak we wzorcu. A trójkąt jest dużo większy – wzorzec o boku $3\text{ cm}$ zmieściłby się w nim z zapasem.'
+    state: { etap: 3, bok: 10 }
+  - title: Kontrprzykład
+    text: 'Te same kąty, a trójkąty **nie są przystające**. Jeden taki przykład wystarcza: KKK nie jest cechą przystawania.'
+    state: { etap: 3, bok: 6 }
+  - title: Twoja kolej
+    text: 'Zmieniaj długość boku. Kształt zawsze ten sam, wielkość – jaka chcesz. Tylko przy $3\text{ cm}$ trójkąt pasuje do wzorca.'
+    state: { etap: 3, bok: 3 }
+parts:
+  - id: wzorzec
+    name: Wzorzec
+    text: 'Trójkąt równoboczny o boku $3\text{ cm}$. Dyktujemy tylko jego kąty.'
+  - id: zbudowany
+    name: Trójkąt z samych kątów
+    text: 'Ma te same kąty, ale bok trzeba było wybrać samemu.'
+  - id: rachunek
+    name: Porównanie
+    text: 'Kąty równe, boki różne – ten sam kształt, inna wielkość.'
+```
 
 Aby obalić nieprawdziwe przypuszczenie, nie trzeba długiego wywodu – wystarczy **jeden kontrprzykład**! Spójrz na dwa trójkąty równoboczne:
 - pierwszy ma boki długości $3\ \text{cm}$ i kąty $60^\circ, 60^\circ, 60^\circ$,
@@ -70,6 +162,57 @@ done: 'Czysty i przekonujący dowód gotowy!'
 ### Przykład dowodu: dwusieczna w trójkącie równoramiennym
 
 > **Twierdzenie:** W trójkącie równoramiennym $ABC$ (gdzie $|AC| = |BC|$) dwusieczna kąta przy wierzchołku $C$ przecina podstawę $AB$ w jej środku $D$.
+
+```scene
+model: matematyka/przystawanie-trojkatow
+title: Dowód krok po kroku
+caption: 'Trójkąt równoramienny ABC z dwusieczną CD. Każdy krok dowodu podświetla jedną równość. Suwak zmienia kąt przy wierzchołku C – dowód działa dla każdego takiego trójkąta.'
+height: 460
+params: { cecha: dowod, krok: 0 }
+controls:
+  - { id: kat, label: Kąt przy wierzchołku C, type: slider, min: 40, max: 120, step: 10, value: 50, unit: "°" }
+steps:
+  - title: Co mamy wykazać?
+    text: 'Ramiona $AC$ i $BC$ są równe (kreseczki). $CD$ to dwusieczna kąta przy $C$. Czy $D$ jest środkiem podstawy?'
+    state: { krok: 0 }
+  - title: Dwa trójkąty
+    text: 'Porównujemy $\triangle ACD$ (niebieski) i $\triangle BCD$ (fioletowy).'
+    state: { krok: 1 }
+  - title: Pierwsza równość – bok
+    text: '$|AC| = |BC|$, bo to ramiona trójkąta równoramiennego.'
+    state: { krok: 2 }
+  - title: Druga równość – kąt
+    text: '$|\sphericalangle ACD| = |\sphericalangle BCD|$, bo $CD$ jest dwusieczną.'
+    state: { krok: 3 }
+  - title: Trzecia równość – bok
+    text: '$|CD| = |CD|$ – to wspólny bok obu trójkątów. Kąt leży **między** tymi bokami.'
+    state: { krok: 4 }
+  - title: Cecha BKB
+    text: 'Bok, kąt między bokami, bok: $\triangle ACD \cong \triangle BCD$. Po złożeniu wzdłuż $CD$ jeden trójkąt przykrywa drugi.'
+    state: { krok: 5 }
+  - title: Wniosek
+    text: 'W trójkątach przystających odpowiednie boki są równe, więc $|AD| = |BD|$. Punkt $D$ jest środkiem podstawy.'
+    state: { krok: 6 }
+parts:
+  - id: trojkat-lewy
+    name: Trójkąt ACD
+    text: 'Pierwszy z porównywanych trójkątów.'
+  - id: trojkat-prawy
+    name: Trójkąt BCD
+    text: 'Drugi z porównywanych trójkątów.'
+  - id: ramiona
+    name: Ramiona AC i BC
+    text: 'Równe z założenia – trójkąt jest równoramienny.'
+  - id: katy
+    name: Kąty przy wierzchołku C
+    text: 'Równe, bo dwusieczna dzieli kąt na dwie równe części.'
+  - id: wspolny-bok
+    name: Odcinek CD
+    text: 'Dwusieczna – wspólny bok obu trójkątów.'
+  - id: podstawa
+    name: Podstawa AB
+    text: 'Dowód pokazuje, że punkt $D$ dzieli ją na pół.'
+```
 
 **Dowód:**
 Porównujemy trójkąty $\triangle ACD$ i $\triangle BCD$:

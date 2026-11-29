@@ -22,6 +22,54 @@ A teraz druga sytuacja: w parku spotykają się dwie proste alejki, tworząc ką
 
 ## Symetralna odcinka – definicja i najważniejsza własność
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Przystanek równo od dwóch wsi
+caption: 'Przeciągnij punkt P. Liczby to odległości od A i od B (w centymetrach na rysunku). Blisko symetralnej punkt sam do niej „przyskakuje”.'
+height: 460
+params: { widok: symetralna, ab: 6, konstrukcja: 0 }
+controls:
+  - { id: os, label: Pokaż symetralną, type: toggle, value: false }
+steps:
+  - title: Środek odcinka
+    text: 'Lipowo to $A$, Brzozowo to $B$. Punkt $P$ stoi w środku odcinka $AB$: do obu wsi jest tak samo daleko.'
+    state: { px: 0, py: 0, os: false, konstrukcja: 0 }
+  - title: Krok w bok
+    text: 'Przesuwamy $P$ w stronę $B$. Teraz $|PA| \neq |PB|$ – przystanek jest bliżej Brzozowa.'
+    state: { px: 1.5, py: 0, os: false, konstrukcja: 0 }
+  - title: Inne dobre miejsce
+    text: 'A gdy $P$ pójdzie od środka prosto w górę? Znowu $|PA| = |PB|$, choć obie odległości urosły.'
+    state: { px: 0, py: 3, os: false, konstrukcja: 0 }
+  - title: Także po drugiej stronie
+    text: 'Pod odcinkiem jest tak samo: punkt dokładnie pod środkiem ma równo do $A$ i do $B$.'
+    state: { px: 0, py: -2.5, os: false, konstrukcja: 0 }
+  - title: Wszystkie takie punkty
+    text: 'Te punkty układają się w prostą: przechodzi przez środek $S$ i jest prostopadła do $AB$. To **symetralna odcinka**.'
+    state: { px: 0, py: 3, os: true, konstrukcja: 0 }
+  - title: Trójkąt równoramienny
+    text: 'Gdy $P$ leży na symetralnej (poza środkiem), trójkąt $ABP$ ma dwa równe boki: $PA$ i $PB$.'
+    state: { px: 0, py: 4, os: true, konstrukcja: 0 }
+  - title: Twoja kolej
+    text: 'Zejdź punktem $P$ z symetralnej i wróć na nią. Znak $=$ pojawia się tylko na tej prostej.'
+    state: { px: 2, py: 2, os: true, konstrukcja: 0 }
+parts:
+  - id: odcinek
+    name: Odcinek AB
+    text: 'Końce $A$ i $B$ to dwie wsie. Na rysunku odcinek ma $6\text{ cm}$.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go w dowolne miejsce. Na symetralnej zatrzymuje się sam, gdy jest blisko.'
+  - id: odleglosci
+    name: Odcinki PA i PB
+    text: 'Ich długości widać na rysunku i pod nim. Gdy są równe, mają po dwie kreseczki.'
+  - id: symetralna
+    name: Symetralna
+    text: 'Prosta prostopadła do $AB$ w jego środku $S$. Każdy jej punkt jest równo odległy od $A$ i od $B$.'
+  - id: rachunek
+    name: Porównanie
+    text: 'Znak $=$ albo $\neq$ między $|PA|$ a $|PB|$.'
+```
+
 ```callout
 kind: definicja
 title: 'Symetralna odcinka'
@@ -40,6 +88,46 @@ Zauważ, jak użyteczna jest ta własność! Jeśli punkt $P$ leży na symetraln
 ## Konstrukcja symetralnej cyrklem i linijką
 
 W geometrii klasycznej prawdziwą konstrukcję wykonuje się wyłącznie **cyrklem i linijką bez podziałki** (nie mierzymy centymetrów ekierką!). Zobacz, dlaczego konstrukcja symetralnej jest jednocześnie najdokładniejszym sposobem na znalezienie środka odcinka i kąta prostego.
+
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Konstrukcja symetralnej cyrklem
+caption: 'Przechodź przez etapy konstrukcji i zmieniaj rozwartość cyrkla. Odcinek AB ma na rysunku 6 cm.'
+height: 460
+params: { widok: symetralna, ab: 6, konstrukcja: 1 }
+controls:
+  - { id: konstrukcja, label: Etap konstrukcji, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: r, label: Rozwartość cyrkla r, type: slider, min: 2, max: 5, step: 0.5, value: 4, unit: " cm" }
+steps:
+  - title: Rozwartość cyrkla
+    text: 'Połowa odcinka $AB$ to $3\text{ cm}$. Rozstawiamy cyrkiel szerzej: $r = 4\text{ cm}$.'
+    state: { konstrukcja: 1, r: 4 }
+  - title: Łuk z punktu A
+    text: 'Igła w $A$, kreślimy łuk nad i pod odcinkiem.'
+    state: { konstrukcja: 2, r: 4 }
+  - title: Łuk z punktu B
+    text: 'Ta sama rozwartość, igła w $B$. Łuki przecinają się w dwóch punktach: $C$ i $D$.'
+    state: { konstrukcja: 3, r: 4 }
+  - title: Prosta CD
+    text: 'Linijka do $C$ i $D$. Prosta $CD$ przecina $AB$ w środku $S$ pod kątem prostym – to symetralna.'
+    state: { konstrukcja: 4, r: 4 }
+  - title: Za mała rozwartość
+    text: 'Co, jeśli $r = 2{,}5\text{ cm}$, czyli mniej niż połowa $AB$? Łuki do siebie nie sięgają.'
+    state: { konstrukcja: 3, r: 2.5 }
+  - title: Twoja kolej
+    text: 'Zmieniaj rozwartość suwakiem. Punkty $C$ i $D$ wędrują, a prosta $CD$ zostaje ta sama.'
+    state: { konstrukcja: 4, r: 5 }
+parts:
+  - id: odcinek
+    name: Odcinek AB
+    text: 'Odcinek, którego symetralną konstruujemy.'
+  - id: cyrkiel
+    name: Łuki cyrkla
+    text: 'Dwa łuki o tym samym promieniu $r$: jeden z punktu $A$, drugi z punktu $B$. Przecinają się w $C$ i $D$.'
+  - id: symetralna
+    name: Prosta CD
+    text: 'Punkty $C$ i $D$ są równo odległe od $A$ i $B$, więc prosta przez nie to symetralna.'
+```
 
 ```steps
 title: 'Jak skonstruować symetralną odcinka AB?'
@@ -61,6 +149,52 @@ done: 'Konstrukcja symetralnej gotowa!'
 
 ## Dwusieczna kąta – sprawiedliwy podział kąta na pół
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Latarnia między dwiema alejkami
+caption: 'Przeciągnij punkt P wewnątrz kąta. Odległość od ramienia to odcinek prostopadły do niego. Suwak zmienia rozwarcie kąta.'
+height: 460
+params: { widok: dwusieczna, konstrukcja: 0 }
+controls:
+  - { id: kat, label: Miara kąta, type: slider, min: 30, max: 120, step: 10, value: 60, unit: "°" }
+  - { id: os, label: Pokaż dwusieczną, type: toggle, value: false }
+steps:
+  - title: Odległość od alejki
+    text: 'Ramiona kąta to dwie alejki, $P$ to latarnia. Odległość od alejki mierzymy odcinkiem **prostopadłym** do niej – zobacz znaczki kąta prostego.'
+    state: { kat: 60, pd: 4.6, odchyl: 15, os: false, konstrukcja: 0 }
+  - title: Nierówno
+    text: 'Teraz latarnia stoi bliżej dolnej alejki. Odległości są różne.'
+    state: { kat: 60, pd: 4.6, odchyl: -18, os: false, konstrukcja: 0 }
+  - title: Równo
+    text: 'W tym miejscu oba odcinki mają tę samą długość.'
+    state: { kat: 60, pd: 4.6, odchyl: 0, os: false, konstrukcja: 0 }
+  - title: Dalej od wierzchołka
+    text: 'Odsuwamy $P$ od wierzchołka $O$ w tym samym kierunku. Odległości rosną, ale wciąż są równe.'
+    state: { kat: 60, pd: 6, odchyl: 0, os: false, konstrukcja: 0 }
+  - title: Dwusieczna
+    text: 'Wszystkie takie punkty leżą na półprostej, która dzieli kąt $60^\circ$ na dwa kąty po $30^\circ$. To **dwusieczna kąta**.'
+    state: { kat: 60, pd: 6, odchyl: 0, os: true, konstrukcja: 0 }
+  - title: Inny kąt
+    text: 'Rozwieramy kąt do $100^\circ$. Dwusieczna dzieli go na $50^\circ$ i $50^\circ$, a punkt na niej nadal ma równo do obu ramion.'
+    state: { kat: 100, pd: 4.6, odchyl: 0, os: true, konstrukcja: 0 }
+  - title: Twoja kolej
+    text: 'Przeciągaj $P$ i zmieniaj kąt. Znak $=$ pojawia się tylko na dwusiecznej.'
+    state: { kat: 100, pd: 4.6, odchyl: 20, os: true, konstrukcja: 0 }
+parts:
+  - id: ramiona
+    name: Ramiona kąta
+    text: 'Dwie półproste o wspólnym początku $O$ – w opowieści to dwie alejki.'
+  - id: punkt
+    name: Punkt P
+    text: 'Przeciągnij go. Blisko dwusiecznej sam na nią trafia.'
+  - id: odleglosci
+    name: Odległości od ramion
+    text: 'Odcinki z punktu $P$ prostopadłe do ramion. To najkrótsze drogi do alejek.'
+  - id: dwusieczna
+    name: Dwusieczna
+    text: 'Półprosta o początku w $O$, która dzieli kąt na dwa równe kąty.'
+```
+
 ```callout
 kind: definicja
 title: 'Dwusieczna kąta'
@@ -78,6 +212,46 @@ text: |-
 ```
 
 ## Konstrukcja dwusiecznej kąta cyrklem i linijką
+
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Konstrukcja dwusiecznej cyrklem
+caption: 'Etap po etapie: łuk z wierzchołka, dwa łuki z ramion i półprosta. W konstrukcji litery P, Q, R oznaczają punkty wyznaczone cyrklem.'
+height: 460
+params: { widok: dwusieczna, konstrukcja: 1, os: true }
+controls:
+  - { id: konstrukcja, label: Etap konstrukcji, type: slider, min: 0, max: 4, step: 1, value: 1 }
+  - { id: kat, label: Miara kąta, type: slider, min: 30, max: 120, step: 10, value: 60, unit: "°" }
+steps:
+  - title: Łuk z wierzchołka
+    text: 'Igła w $O$. Łuk przecina ramiona w punktach $P$ i $Q$, więc $|OP| = |OQ|$.'
+    state: { konstrukcja: 1, kat: 60 }
+  - title: Łuk z punktu P
+    text: 'Igła w $P$, łuk wewnątrz kąta. Promień musi być większy od połowy odcinka $PQ$.'
+    state: { konstrukcja: 2, kat: 60 }
+  - title: Łuk z punktu Q
+    text: 'Nie zmieniamy rozwartości. Łuk z $Q$ przecina poprzedni w punkcie $R$.'
+    state: { konstrukcja: 3, kat: 60 }
+  - title: Półprosta OR
+    text: 'Linijka do $O$ i $R$. Półprosta $OR$ dzieli kąt $60^\circ$ na $30^\circ$ i $30^\circ$.'
+    state: { konstrukcja: 4, kat: 60 }
+  - title: Sprawdzenie
+    text: 'Chowamy łuki i stawiamy na półprostej ruchomy punkt. Jego odległości od ramion są równe – to naprawdę dwusieczna.'
+    state: { konstrukcja: 0, kat: 60, os: true, odchyl: 0, pd: 4.6 }
+  - title: Twoja kolej
+    text: 'Zmień kąt suwakiem i przejdź konstrukcję jeszcze raz. Działa tak samo dla kąta ostrego i rozwartego.'
+    state: { konstrukcja: 4, kat: 110 }
+parts:
+  - id: ramiona
+    name: Ramiona kąta
+    text: 'Kąt o wierzchołku $O$, którego dwusieczną konstruujemy.'
+  - id: cyrkiel
+    name: Łuki cyrkla
+    text: 'Pierwszy łuk (z $O$) wyznacza $P$ i $Q$. Dwa następne – o tym samym promieniu – przecinają się w $R$.'
+  - id: dwusieczna
+    name: Półprosta OR
+    text: 'Gotowa dwusieczna: oba kąty przy niej mają tę samą miarę.'
+```
 
 ```steps
 title: 'Jak skonstruować dwusieczną kąta o wierzchołku O?'

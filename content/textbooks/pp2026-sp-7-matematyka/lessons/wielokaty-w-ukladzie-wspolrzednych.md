@@ -24,6 +24,52 @@ Czy mimo to można obliczyć **dokładne** pole tego trójkąta w kilkanaście s
 
 **Punkt kratowy** to punkt układu współrzędnych, którego obie współrzędne ($x$ i $y$) są liczbami **całkowitymi** (leży dokładnie na skrzyżowaniu linii kratki).
 
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Odcinki wzdłuż linii kratki
+caption: 'Przeciągaj końce odcinka – drugi koniec porusza się tylko po swojej prostej. Łuki liczą kratki.'
+height: 460
+params: { tryb: odleglosc, xmin: -4, xmax: 6, ymin: -5, ymax: 4, x1: -4, y1: -1, x2: 2, y2: 3 }
+controls:
+  - id: kierunek
+    label: Odcinek
+    type: choice
+    options: [{ value: poziomo, label: poziomy }, { value: pionowo, label: pionowy }]
+steps:
+  - title: Odcinek poziomy
+    text: '$K(-3, 2)$ i $L(4, 2)$ mają to samo $y = 2$, więc odcinek $KL$ jest poziomy.'
+    state: { tryb: odleglosc, kierunek: poziomo, ax: -3, ay: 2, bx: 4, nazwy: KL }
+  - title: Przez oś
+    text: 'Od $-3$ do $0$ są $3$ kratki, od $0$ do $4$ jeszcze $4$. Razem $4 - (-3) = 7$.'
+    focus: odcinek
+    state: { tryb: odleglosc, kierunek: poziomo, ax: -3, ay: 2, bx: 4, nazwy: KL }
+  - title: Odcinek pionowy
+    text: '$M(5, -4)$ i $N(5, 3)$ mają to samo $x = 5$. Długość: $3 - (-4) = 7$.'
+    state: { tryb: odleglosc, kierunek: pionowo, ax: 5, ay: -4, by: 3, nazwy: MN }
+  - title: Prostokąt z Przykładu 1
+    text: '$P(-4, -1)$, $Q(2, -1)$, $R(2, 3)$, $S(-4, 3)$: boki $2 - (-4) = 6$ i $3 - (-1) = 4$. Obwód: $2 \cdot (6 + 4) = 20$.'
+    state: { tryb: prostokat, nazwy: PQRS, pole: false }
+  - title: Pole prostokąta
+    text: 'W środku mieszczą się $6 \cdot 4 = 24$ kratki.'
+    state: { tryb: prostokat, nazwy: PQRS, pole: true }
+  - title: Twoja kolej
+    text: 'Przeciągnij końce odcinka tak, żeby przecinał oś, i sprawdź rachunek pod rysunkiem.'
+    state: { tryb: odleglosc, kierunek: poziomo, ax: -2, ay: -3, bx: 3, nazwy: AB }
+parts:
+  - id: odcinek
+    name: Odcinek
+    text: 'Łuki to kratki. Gdy odcinek przecina oś, licznik dzieli go na dwie części i je dodaje.'
+  - id: punkt
+    name: Pierwszy koniec
+    text: 'Przeciągnij go – drugi koniec pójdzie za nim po tej samej prostej.'
+  - id: drugi
+    name: Drugi koniec
+    text: 'Porusza się tylko w poziomie (odcinek poziomy) albo tylko w pionie (odcinek pionowy).'
+  - id: prostokat
+    name: Prostokąt PQRS
+    text: 'Boki leżą na liniach kratki, więc ich długości czytamy ze współrzędnych.'
+```
+
 Gdy dwa punkty leżą na tej samej linii poziomej lub pionowej, długość łączącego je odcinka obliczysz błyskawicznie:
 - **Odcinek poziomy** (ta sama współrzędna $y$): od większej współrzędnej $x$ odejmij mniejszą!
   Przykład: punkty $K(-3, 2)$ i $L(4, 2)$ leżą na wysokości $y = 2$. Długość odcinka:
@@ -63,6 +109,57 @@ Dany jest trapez $A(-2, 1)$, $B(5, 1)$, $C(3, 5)$, $D(0, 5)$.
 
 Wróćmy teraz do naszej początkowej zagadki: trójkąta o skośnych bokach $A(1, 1)$, $B(6, 2)$ i $C(3, 6)$. Zobacz, jak działa metoda **prostokąta otaczającego**!
 
+```scene
+model: matematyka/prostokat-otaczajacy-kratki
+title: Prostokąt otaczający trójkąt ABC
+caption: 'Ramka minus różowe rogi = pole trójkąta. Kliknij róg, żeby zobaczyć jego rachunek. Wierzchołek C można przeciągać po punktach kratowych.'
+height: 480
+params: { punkty: '1,1;6,2;3,6', nazwy: ABC, ruchomy: C, xmin: 0, xmax: 7, ymin: 0, ymax: 7 }
+controls:
+  - { id: etap, label: Etap rachunku, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Skośny trójkąt
+    text: '$A(1, 1)$, $B(6, 2)$, $C(3, 6)$. Żaden bok nie leży na linii kratki.'
+    state: { etap: 0, rog: 0 }
+  - title: Ramka
+    text: 'Najmniejszy prostokąt o bokach wzdłuż kratek: $x$ od $1$ do $6$, $y$ od $1$ do $6$. Wymiary $5 \times 5$.'
+    state: { etap: 1, rog: 0 }
+  - title: Pole ramki
+    text: '$5 \cdot 5 = 25$.'
+    state: { etap: 2, rog: 0 }
+  - title: Dolny prawy róg
+    text: 'Trójkąt prostokątny o przyprostokątnych $5$ i $1$: $P_1 = \frac{5 \cdot 1}{2} = 2{,}5$.'
+    state: { etap: 3, rog: 1 }
+  - title: Górny prawy róg
+    text: 'Przyprostokątne $4$ i $3$: $P_2 = \frac{4 \cdot 3}{2} = 6$.'
+    state: { etap: 3, rog: 2 }
+  - title: Górny lewy róg
+    text: 'Przyprostokątne $5$ i $2$: $P_3 = \frac{5 \cdot 2}{2} = 5$.'
+    state: { etap: 3, rog: 3 }
+  - title: Odejmujemy rogi
+    text: 'Rogi razem: $2{,}5 + 6 + 5 = 13{,}5$. Pole trójkąta: $25 - 13{,}5 = 11{,}5$.'
+    state: { etap: 4, rog: 0 }
+  - title: Twoja kolej
+    text: 'Przeciągnij wierzchołek $C$ w inny punkt kratowy. Ramka i rogi zmienią się same – sprawdź rachunek etap po etapie.'
+    state: { etap: 3, rog: 0 }
+parts:
+  - id: wielokat
+    name: Trójkąt ABC
+    text: 'Skośny trójkąt, którego pole liczymy.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: 'Punkty kratowe. Wierzchołek $C$ (w kółku) można przeciągać.'
+  - id: ramka
+    name: Prostokąt otaczający
+    text: 'Najmniejszy prostokąt o bokach równoległych do osi, w którym mieści się cały trójkąt.'
+  - id: rogi
+    name: Narożne trójkąty
+    text: 'Trójkąty prostokątne o przyprostokątnych na liniach kratki. To je odejmujemy od ramki.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Pole ramki minus suma pól rogów.'
+```
+
 ```steps
 title: 'Obliczanie pola skośnego trójkąta ABC metodą prostokąta otaczającego'
 steps:
@@ -91,6 +188,49 @@ text: |-
 ## Sprytny podział przekątną – świetny dla czworokątów
 
 Dla niektórych skośnych czworokątów istnieje jeszcze szybsza droga niż prostokąt otaczający: sprawdź, czy jedna z **przekątnych** leży poziomo lub pionowo!
+
+```scene
+model: matematyka/laboratorium-pol
+title: Romb w ramce 8 × 6
+caption: 'Przekątne rombu leżą na osiach układu: e = 8, f = 6 (na rysunku jedna kratka to 1 cm). Przesuń suwak: narożne trójkąty ramki obracają się i przykrywają romb.'
+height: 440
+params: { figura: romb, e: 8, f: 6 }
+controls:
+  - { id: ruch, label: Obróć narożniki, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Przekątne na osiach
+    text: 'Przekątna pozioma ma długość $4 - (-4) = 8$, pionowa $3 - (-3) = 6$. Są prostopadłe.'
+    focus: przekatne
+    state: { ruch: 0 }
+  - title: Prostokąt otaczający
+    text: 'Ramka wokół rombu ma wymiary $8 \times 6$, czyli pole $48$.'
+    focus: ramka
+    state: { ruch: 0 }
+  - title: Cztery rogi
+    text: 'Poza rombem zostały cztery jednakowe trójkąty prostokątne.'
+    focus: narozniki
+    state: { ruch: 0 }
+  - title: Rogi przykrywają romb
+    text: 'Po obrocie rogi przykrywają romb dokładnie. Rogi i romb mają więc to samo pole.'
+    state: { ruch: 100 }
+  - title: Połowa ramki
+    text: 'Romb to połowa ramki: $P = \frac{8 \cdot 6}{2} = 24$.'
+    focus: wzor
+    state: { ruch: 100 }
+parts:
+  - id: przekatne
+    name: Przekątne e i f
+    text: 'Leżą na osiach układu, więc ich długości czytamy ze współrzędnych: $8$ i $6$.'
+  - id: ramka
+    name: Ramka 8 × 6
+    text: 'Prostokąt otaczający romb.'
+  - id: narozniki
+    name: Narożne trójkąty
+    text: 'Cztery trójkąty poza rombem – razem tyle samo pola, co romb.'
+  - id: wzor
+    name: Rachunek
+    text: '$P = \frac{e \cdot f}{2}$.'
+```
 
 Spójrz na romb $A(0, 3)$, $B(4, 0)$, $C(0, -3)$, $D(-4, 0)$:
 - Przekątna pozioma $BD$ biegnie od $x = -4$ do $x = 4$, więc ma długość $e = 4 - (-4) = 8$.

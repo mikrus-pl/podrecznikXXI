@@ -41,6 +41,45 @@ text: |-
 
 Każdy uczeń wie, że suma kątów trójkąta to $180^\circ$, a czworokąta to $360^\circ$. A ile wynosi suma kątów w pięciokącie, sześciokącie albo dziesięciokącie? Zamiast uczyć się tabelek na pamięć, potnij wielokąt na trójkąty!
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Tniemy wielokąt na trójkąty
+caption: 'Przekątne wychodzą z jednego wierzchołka. Rysunek pokazuje wielokąty foremne, ale taki podział działa dla każdego wielokąta wypukłego.'
+height: 450
+params: { widok: foremny, pokaz: trojkaty }
+controls:
+  - id: n
+    label: Liczba boków
+    type: choice
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 6, label: '6' }, { value: 8, label: '8' }]
+steps:
+  - title: Czworokąt
+    text: 'Jedna przekątna, $2$ trójkąty: $2 \cdot 180^\circ = 360^\circ$.'
+    state: { n: 4, pokaz: trojkaty }
+  - title: Pięciokąt
+    text: 'Dwie przekątne z jednego wierzchołka, $3$ trójkąty: $3 \cdot 180^\circ = 540^\circ$.'
+    state: { n: 5, pokaz: trojkaty }
+  - title: Sześciokąt
+    text: 'Trzy przekątne, $4$ trójkąty: $4 \cdot 180^\circ = 720^\circ$.'
+    state: { n: 6, pokaz: trojkaty }
+  - title: Ośmiokąt
+    text: '$6$ trójkątów: $6 \cdot 180^\circ = 1080^\circ$. Trójkątów jest zawsze o $2$ mniej niż boków.'
+    state: { n: 8, pokaz: trojkaty }
+  - title: Twoja kolej
+    text: 'Wybierz liczbę boków i policz trójkąty, zanim spojrzysz na rachunek pod rysunkiem.'
+    state: { n: 3, pokaz: trojkaty }
+parts:
+  - id: wielokat
+    name: Wielokąt
+    text: 'Suma jego kątów wewnętrznych to suma kątów wszystkich trójkątów podziału.'
+  - id: przekatne
+    name: Trójkąty podziału
+    text: 'Każdy ma sumę kątów $180^\circ$. Jest ich $n - 2$.'
+  - id: rachunek
+    name: Suma kątów
+    text: '$(n - 2) \cdot 180^\circ$.'
+```
+
 ```steps
 title: 'Jak wyprowadzić wzór na sumę kątów n-kąta?'
 steps:
@@ -65,6 +104,50 @@ Skoro w wielokącie foremnym o $n$ bokach wszystkie $n$ kątów wewnętrznych je
 
 $$\alpha = \frac{(n - 2) \cdot 180^\circ}{n}$$
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Spacer dookoła wielokąta
+caption: 'Fioletowy kąt to skręt w wierzchołku (kąt zewnętrzny), zielony – kąt wewnętrzny. Razem tworzą kąt półpełny.'
+height: 450
+params: { widok: foremny, pokaz: katy }
+controls:
+  - id: n
+    label: Liczba boków
+    type: choice
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 6, label: '6' }, { value: 8, label: '8' }]
+steps:
+  - title: Skręt w wierzchołku
+    text: 'Idziesz dolnym bokiem w prawo. Gdyby nie było zakrętu, szłoby się dalej po przerywanej linii. Skręcasz o **kąt zewnętrzny** – w sześciokącie o $60^\circ$.'
+    focus: kat-zewnetrzny
+    state: { n: 6, pokaz: katy }
+  - title: Pełny obrót
+    text: 'Sześć jednakowych skrętów i jesteś znów na starcie, po pełnym obrocie: $6 \cdot 60^\circ = 360^\circ$. Jeden skręt to $360^\circ : 6$.'
+    state: { n: 6, pokaz: katy }
+  - title: Kąt wewnętrzny
+    text: 'Kąt wewnętrzny dopełnia skręt do kąta półpełnego: $180^\circ - 60^\circ = 120^\circ$.'
+    focus: kat-wewnetrzny
+    state: { n: 6, pokaz: katy }
+  - title: Pięciokąt
+    text: 'Skręt: $360^\circ : 5 = 72^\circ$. Kąt wewnętrzny: $180^\circ - 72^\circ = 108^\circ$.'
+    state: { n: 5, pokaz: katy }
+  - title: Ośmiokąt – znak STOP
+    text: 'Skręt: $360^\circ : 8 = 45^\circ$. Kąt wewnętrzny: $180^\circ - 45^\circ = 135^\circ$.'
+    state: { n: 8, pokaz: katy }
+  - title: Twoja kolej
+    text: 'Im więcej boków, tym mniejszy skręt i większy kąt wewnętrzny. Sprawdź to dla trójkąta i kwadratu.'
+    state: { n: 3, pokaz: katy }
+parts:
+  - id: kat-zewnetrzny
+    name: Kąt zewnętrzny
+    text: 'Skręt w wierzchołku: $360^\circ : n$.'
+  - id: kat-wewnetrzny
+    name: Kąt wewnętrzny
+    text: 'Dopełnia kąt zewnętrzny do $180^\circ$.'
+  - id: wielokat
+    name: Wielokąt foremny
+    text: 'Wszystkie skręty są jednakowe, bo wszystkie kąty są równe.'
+```
+
 Ale istnieje też **drugi, jeszcze szybszy sposób**! Wyobraź sobie, że idziesz dookoła krawędzi wielokąta foremnego i na każdym z $n$ wierzchołków skręcasz o taki sam kąt (tzw. kąt zewnętrzny). Gdy wrócisz do punktu startu, wykonasz dokładnie jeden pełny obrót, czyli $360^\circ$! Każdy pojedynczy skręt wynosi więc $\frac{360^\circ}{n}$, a kąt wewnętrzny dopełnia go do $180^\circ$:
 
 $$\alpha = 180^\circ - \frac{360^\circ}{n}$$
@@ -81,6 +164,46 @@ Sprawdźmy oba wzory dla najważniejszych wielokątów foremnych:
 | dziesięciokąt foremny | $10$ | $8$ | $1440^\circ$ | $144^\circ$ |
 | dwunastokąt foremny | $12$ | $10$ | $1800^\circ$ | $150^\circ$ |
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Płytki wokół jednego wierzchołka
+caption: 'Jednakowe wielokąty foremne stykają się w jednym punkcie. Scena dokłada najwyżej jedną płytkę ponad to, co się mieści – żeby było widać, że nachodzi na pierwszą.'
+height: 450
+params: { widok: foremny, pokaz: plaster }
+controls:
+  - id: n
+    label: Liczba boków płytki
+    type: choice
+    options: [{ value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }, { value: 6, label: '6' }]
+  - { id: ile, label: Liczba płytek, type: slider, min: 1, max: 7, step: 1, value: 1 }
+steps:
+  - title: Jeden sześciokąt
+    text: 'Przy wspólnym wierzchołku sześciokąt zajmuje kąt $120^\circ$.'
+    state: { n: 6, ile: 1 }
+  - title: Trzy sześciokąty
+    text: '$3 \cdot 120^\circ = 360^\circ$. Pasują bez szpary – stąd plaster miodu.'
+    state: { n: 6, ile: 3 }
+  - title: Kwadraty
+    text: '$4 \cdot 90^\circ = 360^\circ$ – też pasują.'
+    state: { n: 4, ile: 4 }
+  - title: Trójkąty równoboczne
+    text: '$6 \cdot 60^\circ = 360^\circ$ – pasują.'
+    state: { n: 3, ile: 6 }
+  - title: Trzy pięciokąty
+    text: '$3 \cdot 108^\circ = 324^\circ$. Zostaje luka $36^\circ$.'
+    state: { n: 5, ile: 3 }
+  - title: Czwarty się nie mieści
+    text: 'Czwarty pięciokąt potrzebuje $108^\circ$, a wolne jest tylko $36^\circ$ – nachodzi na pierwszy. Z pięciokątów foremnych plastra nie będzie.'
+    state: { n: 5, ile: 4 }
+parts:
+  - id: plytki
+    name: Płytki
+    text: 'Jednakowe wielokąty foremne o wspólnym wierzchołku. Łuki pokazują ich kąty wewnętrzne.'
+  - id: rachunek
+    name: Suma kątów
+    text: 'Płytki wypełniają płaszczyznę wokół punktu tylko wtedy, gdy suma wynosi dokładnie $360^\circ$.'
+```
+
 I oto rozwiązanie zagadki pszczół! Aby płytki tego samego kształtu całkowicie wypełniły płaszczyznę bez szpar wokół jednego wierzchołka, ich kąty wewnętrzne muszą dzielić pełny kąt $360^\circ$ bez reszty:
 - dla trójkątów: $360^\circ : 60^\circ = 6$ (pasują!),
 - dla kwadratów: $360^\circ : 90^\circ = 4$ (pasują!),
@@ -93,11 +216,83 @@ Wiele figur wyglądających na skomplikowane daje się policzyć w kilka sekund,
 
 ### Strategia 1 – podział na przystające kawałki
 
+```scene
+model: matematyka/symetralna-i-dwusieczna
+title: Sześciokąt z sześciu trójkątów
+caption: 'Trzy najdłuższe przekątne dzielą sześciokąt foremny na 6 przystających trójkątów równobocznych. Suwak podświetla wybraną liczbę trójkątów.'
+height: 440
+params: { widok: foremny, pokaz: promienie, n: 6, pole1: 8, jedn: cm }
+controls:
+  - { id: zaznacz, label: Podświetlone trójkąty, type: slider, min: 0, max: 6, step: 1, value: 0 }
+steps:
+  - title: Podział przez środek
+    text: 'Trzy najdłuższe przekątne przecinają się w środku. Powstaje $6$ przystających trójkątów równobocznych.'
+    state: { zaznacz: 0 }
+  - title: Jeden trójkąt
+    text: 'Pole jednego trójkąta to $8\text{ cm}^2$.'
+    state: { zaznacz: 1 }
+  - title: Cały sześciokąt
+    text: 'Sześć takich samych kawałków: $6 \cdot 8 = 48\text{ cm}^2$.'
+    state: { zaznacz: 6 }
+  - title: Dolna połowa
+    text: 'Cięcie wzdłuż najdłuższej przekątnej daje trapez równoramienny z $3$ trójkątów: $3 \cdot 8 = 24\text{ cm}^2$ – dokładnie połowa.'
+    state: { zaznacz: 3 }
+parts:
+  - id: przekatne
+    name: Trójkąty równoboczne
+    text: 'Wszystkie przystające, więc mają równe pola.'
+  - id: wielokat
+    name: Sześciokąt foremny
+    text: 'Jego pole to suma pól sześciu trójkątów.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Liczba podświetlonych trójkątów razy pole jednego.'
+```
+
 Sześciokąt foremny można podzielić trzema najdłuższymi przekątnymi (przechodzącymi przez środek) na dokładnie **$6$ przystających trójkątów równobocznych**!
 - Jeśli pole jednego takiego trójkąta wynosi $8\ \text{cm}^2$, to pole całego sześciokąta wynosi $6 \cdot 8 = 48\ \text{cm}^2$.
 - Gdy odetniesz dolną połowę sześciokąta wzdłuż najdłuższej przekątnej, dostaniesz trapez równoramienny złożony z $3$ takich trójkątów – jego pole to dokładnie połowa sześciokąta, czyli $24\ \text{cm}^2$!
 
 ### Strategia 2 – dopełnienie do większej figury i odjęcie rogów
+
+```scene
+model: matematyka/prostokat-otaczajacy-kratki
+title: Kartka z odciętymi rogami
+caption: 'Jedna kratka to 1 cm. Kwadratowa kartka 10 cm × 10 cm jest ramką, różowe trójkąty to odcięte rogi. Kliknij róg, żeby zobaczyć jego rachunek.'
+height: 460
+params: { punkty: '2,0;8,0;10,2;10,8;8,10;2,10;0,8;0,2', osie: false, wsp: false, jedn: cm, podpis: 'ośmiokąt z kartki 10 cm × 10 cm', xmin: -1, xmax: 11, ymin: -1, ymax: 11 }
+controls:
+  - { id: etap, label: Etap rachunku, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Ośmiokąt
+    text: 'Taki ośmiokąt zostaje z kwadratowej kartki po odcięciu czterech rogów.'
+    state: { etap: 0, rog: 0 }
+  - title: Cała kartka
+    text: 'Dopełniamy ośmiokąt do kwadratu: $10 \cdot 10 = 100\text{ cm}^2$.'
+    state: { etap: 2, rog: 0 }
+  - title: Jeden róg
+    text: 'Róg to trójkąt prostokątny o przyprostokątnych $2\text{ cm}$ i $2\text{ cm}$: $\frac{2 \cdot 2}{2} = 2\text{ cm}^2$.'
+    state: { etap: 3, rog: 1 }
+  - title: Cztery rogi
+    text: 'Wszystkie rogi są jednakowe: $4 \cdot 2 = 8\text{ cm}^2$.'
+    state: { etap: 3, rog: 0 }
+  - title: Odejmujemy
+    text: 'Pole ośmiokąta: $100 - 8 = 92\text{ cm}^2$.'
+    state: { etap: 4, rog: 0 }
+parts:
+  - id: wielokat
+    name: Ośmiokąt
+    text: 'Figura, której pole liczymy.'
+  - id: ramka
+    name: Kwadratowa kartka
+    text: 'Większa, łatwa figura: $10\text{ cm} \times 10\text{ cm}$.'
+  - id: rogi
+    name: Odcięte rogi
+    text: 'Cztery jednakowe trójkąty prostokątne.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Pole kartki minus pola rogów.'
+```
 
 Z kwadratowej kartki o boku $10\ \text{cm}$ odcięto w czterech narożnikach jednakowe trójkąty prostokątne o przyprostokątnych $2\ \text{cm}$ i $2\ \text{cm}$, otrzymując ośmiokąt. Ile wynosi pole tego ośmiokąta?
 - Pole całego kwadratu: $10 \cdot 10 = 100\ \text{cm}^2$.
@@ -108,6 +303,42 @@ Z kwadratowej kartki o boku $10\ \text{cm}$ odcięto w czterech narożnikach jed
 ### Strategia 3 – porównywanie pól bez obliczania ich wartości
 
 Wyobraź sobie dowolny trójkąt $ABC$ i punkt $S$ leżący dokładnie w **środku boku $AB$**. Odcinek $CS$ (środkowa) dzieli trójkąt na dwa mniejsze trójkąty: $\triangle ASC$ i $\triangle BSC$. Nawet jeśli wyglądają zupełnie inaczej (jeden może być ostrokątny, a drugi rozwartokątny), ich pola są **dokładnie równe**! Dlaczego? Ponieważ mają równe podstawy ($|AS| = |BS|$) oraz **tę samą wysokość** $h$ opuszczoną z wierzchołka $C$!
+
+```scene
+model: matematyka/laboratorium-pol
+title: Ta sama podstawa, ta sama wysokość
+caption: 'Przeciągnij wierzchołek C po przerywanej prostej (albo przesuń suwak). Kształt trójkąta się zmienia – a pole?'
+height: 440
+params: { figura: wysokosc, a: 6, h: 4, cmin: -4, cmax: 10 }
+controls:
+  - { id: c, label: Położenie wierzchołka C, type: slider, min: -4, max: 10, step: 0.5, value: 3 }
+steps:
+  - title: Trójkąt ostrokątny
+    text: 'Podstawa $6\text{ cm}$, wysokość $4\text{ cm}$. Pole: $\frac{6 \cdot 4}{2} = 12\text{ cm}^2$.'
+    state: { c: 3 }
+  - title: Trójkąt prostokątny
+    text: 'Wierzchołek $C$ przesunął się nad koniec podstawy. Podstawa i wysokość te same – pole też.'
+    state: { c: 6 }
+  - title: Trójkąt rozwartokątny
+    text: 'Kształt zupełnie inny, wysokość spada poza trójkąt. Pole wciąż $12\text{ cm}^2$.'
+    state: { c: 9.5 }
+  - title: Wniosek
+    text: 'Trójkąty o równych podstawach i tej samej wysokości mają **równe pola**. Dlatego środkowa $CS$ dzieli trójkąt na dwie części o równych polach.'
+    state: { c: -3 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Bok $AB$ długości $6\text{ cm}$ – nie zmienia się.'
+  - id: wysokosc
+    name: Wysokość
+    text: 'Odległość wierzchołka $C$ od prostej z podstawą: $4\text{ cm}$ przy każdym położeniu.'
+  - id: wierzcholek
+    name: Wierzchołek C
+    text: 'Jeździ po prostej równoległej do podstawy.'
+  - id: wzor
+    name: Pole
+    text: '$P = \frac{6 \cdot 4}{2} = 12\text{ cm}^2$ przy każdym położeniu wierzchołka.'
+```
 
 ```callout
 kind: zapamietaj
