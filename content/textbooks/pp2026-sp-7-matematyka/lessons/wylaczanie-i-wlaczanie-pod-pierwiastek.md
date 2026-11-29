@@ -49,6 +49,77 @@ Gdy liczba jest większa i trudno w pamięci wypatrzyć największy kwadrat lub 
 - z pod znaku **$\sqrt{\phantom{x}}$** wychodzi każda **para** jednakowych czynników (jako jedna liczba przed pierwiastkiem),
 - z pod znaku **$\sqrt[3]{\phantom{x}}$** wychodzi każda **trójka** jednakowych czynników (jako jedna liczba przed pierwiastkiem).
 
+```scene
+model: matematyka/wylaczanie-przed-pierwiastek
+title: Pary i trójki wychodzą przed znak pierwiastka
+caption: 'Każdy klocek to czynnik pierwszy. Wybierz liczbę i stopień pierwiastka, a potem przesuwaj suwak etapów.'
+height: 380
+params: { kierunek: wylacz, liczba: 72, stopien: 2, etap: 0 }
+controls:
+  - id: liczba
+    label: Liczba pod pierwiastkiem
+    type: choice
+    value: 72
+    options:
+      - { value: 72, label: '72' }
+      - { value: 50, label: '50' }
+      - { value: 48, label: '48' }
+      - { value: 75, label: '75' }
+      - { value: 180, label: '180' }
+      - { value: 54, label: '54' }
+      - { value: 40, label: '40' }
+  - id: stopien
+    label: Pierwiastek
+    type: choice
+    value: 2
+    options: [{ value: 2, label: kwadratowy }, { value: 3, label: sześcienny }]
+  - { id: etap, label: Etap, type: slider, min: 0, max: 4, step: 1, value: 0 }
+steps:
+  - title: Liczba pod znakiem
+    text: 'Pod pierwiastkiem stoi $72$. Na pierwszy rzut oka nie widać w niej żadnego kwadratu.'
+    state: { liczba: 72, stopien: 2, etap: 0 }
+  - title: Rozkład na czynniki pierwsze
+    text: 'Rozbijamy liczbę na klocki: $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$.'
+    state: { liczba: 72, stopien: 2, etap: 1 }
+  - title: Szukamy par
+    text: 'Dwie dwójki tworzą parę, dwie trójki – drugą parę. Jedna dwójka zostaje samotna.'
+    state: { liczba: 72, stopien: 2, etap: 2 }
+  - title: Pary wychodzą
+    text: 'Z pary dwójek wychodzi przed znak **jedna** dwójka, z pary trójek – **jedna** trójka, bo $\sqrt{2 \cdot 2} = 2$ i $\sqrt{3 \cdot 3} = 3$. Samotna dwójka zostaje.'
+    state: { liczba: 72, stopien: 2, etap: 3 }
+  - title: Mnożymy to, co wyszło
+    text: 'Przed znakiem: $2 \cdot 3 = 6$. Pod znakiem: $2$. Zatem $\sqrt{72} = 6\sqrt{2}$.'
+    state: { liczba: 72, stopien: 2, etap: 4 }
+  - title: Pierwiastek sześcienny – trójki
+    text: '$54 = 2 \cdot 3 \cdot 3 \cdot 3$. Pod $\sqrt[3]{\phantom{x}}$ szukamy **trójek** jednakowych klocków: jest jedna, z trzech trójek.'
+    state: { liczba: 54, stopien: 3, etap: 2 }
+  - title: Trójka wychodzi jako jeden klocek
+    text: 'Przed znak wychodzi jedna $3$, pod znakiem zostaje samotna $2$: $\sqrt[3]{54} = 3\sqrt[3]{2}$.'
+    state: { liczba: 54, stopien: 3, etap: 4 }
+  - title: Większa liczba
+    text: '$180 = 2 \cdot 2 \cdot 3 \cdot 3 \cdot 5$: dwie pary i samotna piątka. Wychodzi $2 \cdot 3 = 6$, więc $\sqrt{180} = 6\sqrt{5}$.'
+    state: { liczba: 180, stopien: 2, etap: 3 }
+parts:
+  - id: znak
+    name: Znak pierwiastka
+    text: 'Wszystko pod daszkiem jest pierwiastkowane. Mała trójka nad haczykiem oznacza pierwiastek sześcienny.'
+  - id: czynnik
+    name: Czynniki pierwsze
+    text: 'Klocki, z których zbudowana jest liczba – ich iloczyn daje liczbę spod pierwiastka.'
+  - id: grupa
+    name: Para albo trójka
+    text: 'Dwa jednakowe klocki pod pierwiastkiem kwadratowym (trzy pod sześciennym) dają razem kwadrat (sześcian) – można je wyłączyć.'
+  - id: przed
+    name: Przed znakiem
+    text: 'Z każdej pary (trójki) wychodzi jeden klocek. Klocki przed znakiem mnożymy.'
+  - id: reszta
+    name: Pod znakiem
+    text: 'Liczba pod pierwiastkiem – po wyłączeniu zostają w niej tylko samotne klocki.'
+  - id: zapis
+    name: Rachunek
+    text: 'Zapis tego, co właśnie dzieje się z klockami.'
+```
+
 ```steps
 title: Rozkład na pary i trójki w akcji
 steps:
@@ -67,6 +138,59 @@ done: Obie metody dają ten sam pewny wynik!
 ## Operacja odwrotna: włączanie czynnika pod znak pierwiastka
 
 Czasem chcemy zrobić dokładnie odwrotny ruch – wciągnąć liczbę stojącą przed pierwiastkiem z powrotem pod daszek. Po co? Przede wszystkim do **błyskawicznego porównywania liczb**!
+
+```scene
+model: matematyka/wylaczanie-przed-pierwiastek
+title: W drugą stronę – klocek wchodzi pod znak
+caption: 'Liczba sprzed znaku wchodzi pod pierwiastek kwadratowy jako para, a pod sześcienny – jako trójka jednakowych klocków.'
+height: 380
+params: { kierunek: wlacz, para: '3,5', etap: 0 }
+controls:
+  - id: para
+    label: Wyrażenie
+    type: choice
+    value: '3,5'
+    options:
+      - { value: '3,5', label: '3√5' }
+      - { value: '4,3', label: '4√3' }
+      - { value: '2,5,3', label: '2∛5' }
+  - { id: etap, label: Etap, type: slider, min: 0, max: 2, step: 1, value: 0 }
+steps:
+  - title: Trójka stoi przed znakiem
+    text: 'W zapisie $3\sqrt{5}$ trójka stoi przed pierwiastkiem, a piątka pod nim.'
+    state: { para: '3,5', etap: 0 }
+  - title: Wchodzi jako para
+    text: 'Pod znak pierwiastka kwadratowego trójka wchodzi jako para $3 \cdot 3$, bo $3 = \sqrt{3 \cdot 3} = \sqrt{9}$.'
+    state: { para: '3,5', etap: 1 }
+  - title: Mnożymy pod znakiem
+    text: '$3 \cdot 3 \cdot 5 = 45$, czyli $3\sqrt{5} = \sqrt{45}$.'
+    state: { para: '3,5', etap: 2 }
+  - title: Druga liczba
+    text: 'W $4\sqrt{3}$ czwórka wchodzi jako para $4 \cdot 4 = 16$.'
+    state: { para: '4,3', etap: 1 }
+  - title: Porównanie
+    text: '$4\sqrt{3} = \sqrt{16 \cdot 3} = \sqrt{48}$. Teraz widać od razu: $45 < 48$, więc $3\sqrt{5} < 4\sqrt{3}$.'
+    state: { para: '4,3', etap: 2 }
+  - title: Pod pierwiastek sześcienny – trójka
+    text: 'W $2\sqrt[3]{5}$ dwójka wchodzi jako trzy klocki: $2 \cdot 2 \cdot 2 = 8$. Zatem $2\sqrt[3]{5} = \sqrt[3]{8 \cdot 5} = \sqrt[3]{40}$.'
+    state: { para: '2,5,3', etap: 1 }
+parts:
+  - id: przed
+    name: Czynnik przed znakiem
+    text: 'Liczba, którą chcemy włączyć pod pierwiastek.'
+  - id: grupa
+    name: Para albo trójka
+    text: 'Tyle jednakowych klocków, ile wynosi stopień pierwiastka: kwadrat liczby pod $\sqrt{\phantom{x}}$, sześcian pod $\sqrt[3]{\phantom{x}}$.'
+  - id: reszta
+    name: Pod znakiem
+    text: 'Po włączeniu czynnika wszystkie klocki pod znakiem mnożymy w jedną liczbę.'
+  - id: znak
+    name: Znak pierwiastka
+    text: 'Stopień pierwiastka decyduje, ile razy klocek powtarza się po wejściu pod znak.'
+  - id: zapis
+    name: Rachunek
+    text: 'Ta sama liczba zapisana na dwa sposoby – dzięki temu łatwo porównywać pierwiastki.'
+```
 
 Która liczba jest większa: $3\sqrt{5}$ czy $4\sqrt{3}$? Na oko trudno zgadnąć, bo $3 < 4$, ale $\sqrt{5} > \sqrt{3}$. Gdy jednak włączymy czynniki pod pierwiastki, zagadka rozwiązuje się w dwie sekundy:
 - $3\sqrt{5} = \sqrt{3^2} \cdot \sqrt{5} = \sqrt{9 \cdot 5} = \sqrt{45}$,

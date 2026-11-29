@@ -22,6 +22,54 @@ $$\sqrt{\frac{100}{25}} = \sqrt{4} = 2 \qquad \text{oraz} \qquad \frac{\sqrt{100
 Znów ten sam wynik! A dla pierwiastków sześciennych?
 $$\sqrt[3]{8 \cdot 27} = \sqrt[3]{216} = 6 \qquad \text{oraz} \qquad \sqrt[3]{8} \cdot \sqrt[3]{27} = 2 \cdot 3 = 6$$
 
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Dlaczego pierwiastek z iloczynu to iloczyn pierwiastków?
+caption: 'Duży kwadrat układamy z jednakowych kwadratowych płytek. Odsłaniaj etapy suwakiem i zmieniaj liczby.'
+height: 440
+params: { tryb: iloczyn, para: '4,9', pokaz: 0 }
+controls:
+  - id: para
+    label: Iloczyn pod pierwiastkiem
+    type: choice
+    value: '4,9'
+    options:
+      - { value: '4,9', label: '4 · 9' }
+      - { value: '9,16', label: '9 · 16' }
+      - { value: '4,25', label: '4 · 25' }
+      - { value: '16,25', label: '16 · 25' }
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Jedna płytka
+    text: 'Kwadratowa płytka ma pole $4$, więc jej bok to $\sqrt{4} = 2$.'
+    state: { para: '4,9', pokaz: 0 }
+  - title: Rząd płytek
+    text: 'Układamy $3$ płytki obok siebie. Rząd ma długość $3 \cdot 2 = 6$.'
+    state: { para: '4,9', pokaz: 1 }
+  - title: Trzy rzędy
+    text: 'Trzy takie rzędy to $3 \cdot 3 = 9$ płytek. Każda ma pole $4$, więc duży kwadrat ma pole $4 \cdot 9 = 36$.'
+    state: { para: '4,9', pokaz: 2 }
+  - title: Bok dużego kwadratu
+    text: 'Bok dużego kwadratu to $\sqrt{4 \cdot 9} = \sqrt{36} = 6$. Ten sam bok to $3$ płytki po $2$, czyli $\sqrt{4} \cdot \sqrt{9} = 2 \cdot 3 = 6$.'
+    state: { para: '4,9', pokaz: 3 }
+  - title: Większe liczby
+    text: 'Płytka o polu $16$ (bok $4$), a płytek $25$ – po $5$ w rzędzie. Bok całości: $\sqrt{16 \cdot 25} = \sqrt{16} \cdot \sqrt{25} = 4 \cdot 5 = 20$.'
+    state: { para: '16,25', pokaz: 3 }
+parts:
+  - id: plytka
+    name: Płytka
+    text: 'Mały kwadrat o polu równym pierwszemu czynnikowi. Jej bok to pierwiastek z tego czynnika.'
+  - id: pole
+    name: Duży kwadrat
+    text: 'Liczba płytek to drugi czynnik, więc pole dużego kwadratu jest iloczynem obu liczb.'
+  - id: bok
+    name: Bok
+    text: 'Liczba płytek w rzędzie razy bok jednej płytki – czyli iloczyn dwóch pierwiastków.'
+  - id: zapis
+    name: Rachunek
+    text: 'Ten sam bok policzony na dwa sposoby daje ten sam wynik.'
+```
+
 To nie przypadek! Skoro przy potęgowaniu iloczynu i ilorazu możemy rozdzielać potęgę na każdy czynnik osobno ($(x \cdot y)^2 = x^2 \cdot y^2$), to cofając potęgowanie – czyli pierwiastkując – również możemy rozdzielać lub łączyć czynniki pod wspólnym dachem pierwiastka!
 
 ```callout
@@ -74,6 +122,52 @@ Skoro rozbijanie działa tak pięknie przy mnożeniu i dzieleniu, wielu uczniów
 $$\sqrt{a + b} \stackrel{?}{=} \sqrt{a} + \sqrt{b}$$
 
 **Zatrzymaj się i sprawdź!** W matematyce, jeśli podejrzewasz, że jakiś wzór nie działa, wystarczy znaleźć **jeden** konkretny zestaw liczb, dla którego lewa i prawa strona dają różne wyniki. Taki przykład nazywamy **kontrprzykładem** – i on natychmiast obala nieprawdziwą regułę.
+
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Kontrprzykład – suma pod pierwiastkiem
+caption: 'Niebieskie i fioletowe kratki to te same kratki przed przełożeniem i po nim. Różowy kolor oznacza błędny rachunek.'
+height: 440
+params: { tryb: suma, para: '9,16', pokaz: 0 }
+controls:
+  - id: para
+    label: Suma pod pierwiastkiem
+    type: choice
+    value: '9,16'
+    options:
+      - { value: '9,16', label: '9 + 16' }
+      - { value: '36,64', label: '36 + 64' }
+  - { id: pokaz, label: Etap, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Dwa kwadraty
+    text: 'Kwadrat o polu $9$ ma bok $\sqrt{9} = 3$, a kwadrat o polu $16$ ma bok $\sqrt{16} = 4$.'
+    state: { para: '9,16', pokaz: 0 }
+  - title: Sklejamy pola
+    text: 'Przekładamy wszystkie kratki do jednego kwadratu. Jest ich $9 + 16 = 25$, więc nowy kwadrat ma bok $\sqrt{25} = 5$.'
+    state: { para: '9,16', pokaz: 1 }
+  - title: Porównaj boki
+    text: 'Bok nowego kwadratu to $\sqrt{9 + 16} = 5$. Suma boków dwóch kwadratów to $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$. A przecież $5 \neq 7$!'
+    state: { para: '9,16', pokaz: 2 }
+  - title: Co by było, gdyby…
+    text: 'Kwadrat o boku $7$ miałby pole $7 \cdot 7 = 49$ – prawie dwa razy więcej kratek, niż mamy. Pierwiastka z sumy nie wolno rozbijać.'
+    state: { para: '9,16', pokaz: 3 }
+  - title: Drugi kontrprzykład
+    text: '$\sqrt{36 + 64} = \sqrt{100} = 10$, a $\sqrt{36} + \sqrt{64} = 6 + 8 = 14$. Znowu dwa różne wyniki.'
+    state: { para: '36,64', pokaz: 2 }
+parts:
+  - id: skladniki
+    name: Dwa kwadraty
+    text: 'Ich pola to liczby, które dodajemy pod pierwiastkiem. Ich boki to osobne pierwiastki.'
+  - id: suma
+    name: Kwadrat sumy pól
+    text: 'Zbudowany z tych samych kratek. Jego bok to pierwiastek z sumy.'
+  - id: porownanie
+    name: Suma boków
+    text: 'Odcinek złożony z obu boków jest dłuższy niż bok kwadratu sumy – dlatego wzór z dodawaniem jest fałszywy.'
+  - id: zapis
+    name: Rachunek
+    text: 'Lewa i prawa strona podejrzanego wzoru – policzone osobno.'
+```
 
 Podstawmy $a = 9$ oraz $b = 16$:
 - **Lewa strona:** $\sqrt{9 + 16} = \sqrt{25} = \mathbf{5}$.

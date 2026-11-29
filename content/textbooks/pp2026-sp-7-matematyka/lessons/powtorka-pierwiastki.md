@@ -35,6 +35,49 @@ steps:
 done: Mapa rozdziału odświeżona!
 ```
 
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Przypomnij i sprawdź – trzy obrazy rozdziału
+caption: 'W każdej parze kroków najpierw pytanie, potem odpowiedź. Odpowiedz w myślach, zanim klikniesz dalej.'
+height: 440
+params: { tryb: os, wyr: '50', pokaz: 0 }
+steps:
+  - title: 'Pytanie 1: szacowanie'
+    text: 'Między jakimi kolejnymi liczbami całkowitymi leży $\sqrt{50}$? Nad osią stoją kwadraty liczb całkowitych.'
+    state: { tryb: os, wyr: '50', pokaz: 0 }
+  - title: Odpowiedź 1
+    text: '$49 < 50 < 64$, więc $7 < \sqrt{50} < 8$ – i to tuż za siódemką.'
+    state: { tryb: os, wyr: '50', pokaz: 2 }
+  - title: 'Pytanie 2: suma pod pierwiastkiem'
+    text: 'Kwadraty o polach $9$ i $16$ mają boki $3$ i $4$. Czy kwadrat o polu $9 + 16$ ma bok $3 + 4$?'
+    state: { tryb: suma, para: '9,16', pokaz: 0 }
+  - title: Odpowiedź 2
+    text: 'Nie! $\sqrt{9 + 16} = \sqrt{25} = 5$, a $3 + 4 = 7$. Sumy pod pierwiastkiem nie rozbijamy.'
+    state: { tryb: suma, para: '9,16', pokaz: 2 }
+  - title: 'Pytanie 3: iloczyn pod pierwiastkiem'
+    text: 'Duży kwadrat ułożono z $16$ płytek o polu $9$, więc ma pole $9 \cdot 16$. Czy jego bok to $\sqrt{9} \cdot \sqrt{16}$?'
+    state: { tryb: iloczyn, para: '9,16', pokaz: 2 }
+  - title: Odpowiedź 3
+    text: 'Tak! W rzędzie leżą $4$ płytki o boku $3$: $\sqrt{9 \cdot 16} = \sqrt{9} \cdot \sqrt{16} = 3 \cdot 4 = 12$. Iloczyn wolno rozbijać.'
+    state: { tryb: iloczyn, para: '9,16', pokaz: 3 }
+parts:
+  - id: zapis
+    name: Rachunek
+    text: 'Pytanie albo odpowiedź zapisane liczbami.'
+  - id: os
+    name: Oś liczbowa
+    text: 'Pierwiastek szacujemy między dwiema kolejnymi liczbami całkowitymi.'
+  - id: skladniki
+    name: Dwa kwadraty
+    text: 'Pola dodajemy, ale boków już nie – pierwiastek z sumy to nie suma pierwiastków.'
+  - id: pole
+    name: Kwadrat z płytek
+    text: 'Pole to iloczyn: pole jednej płytki razy liczba płytek.'
+  - id: bok
+    name: Bok
+    text: 'Bok kwadratu to pierwiastek z jego pola.'
+```
+
 ## Fiszki – sprawdź pamięć i intuicję
 
 Kliknij każdą fiszkę i sprawdź, czy potrafisz podać poprawną odpowiedź lub przykład, zanim ją odwrócisz.
@@ -81,6 +124,46 @@ items:
   - '$\sqrt[3]{10}$'
   - '$2\sqrt{3}$'
   - '$3\sqrt{2}$'
+```
+
+```scene
+model: matematyka/wylaczanie-przed-pierwiastek
+title: Przypomnij i sprawdź – klocki pod pierwiastkiem
+caption: 'Najpierw pytanie, w następnym kroku odpowiedź. Klocki to czynniki pierwsze liczby spod pierwiastka.'
+height: 380
+params: { kierunek: wylacz, liczba: 72, stopien: 2, etap: 1 }
+steps:
+  - title: 'Pytanie 1: pierwiastek kwadratowy'
+    text: 'Pod znakiem stoi $72 = 2 \cdot 2 \cdot 2 \cdot 3 \cdot 3$. Które klocki wyjdą przed znak, a który zostanie?'
+    state: { kierunek: wylacz, liczba: 72, stopien: 2, etap: 1 }
+  - title: Odpowiedź 1
+    text: 'Para dwójek i para trójek wychodzą jako $2 \cdot 3 = 6$, samotna dwójka zostaje: $\sqrt{72} = 6\sqrt{2}$.'
+    state: { kierunek: wylacz, liczba: 72, stopien: 2, etap: 4 }
+  - title: 'Pytanie 2: pierwiastek sześcienny'
+    text: 'Teraz $\sqrt[3]{54}$, a $54 = 2 \cdot 3 \cdot 3 \cdot 3$. Czego szukasz pod pierwiastkiem sześciennym – par czy trójek?'
+    state: { kierunek: wylacz, liczba: 54, stopien: 3, etap: 1 }
+  - title: Odpowiedź 2
+    text: 'Trójek! Trzy trójki wychodzą jako jedna $3$, dwójka zostaje: $\sqrt[3]{54} = 3\sqrt[3]{2}$.'
+    state: { kierunek: wylacz, liczba: 54, stopien: 3, etap: 4 }
+  - title: 'Pytanie 3: w drugą stronę'
+    text: 'Jak wciągnąć trójkę pod znak w liczbie $3\sqrt{5}$? Ile klocków „3” pojawi się pod pierwiastkiem?'
+    state: { kierunek: wlacz, para: '3,5', etap: 0 }
+  - title: Odpowiedź 3
+    text: 'Dwa, bo $3 = \sqrt{3 \cdot 3}$. Zatem $3\sqrt{5} = \sqrt{9 \cdot 5} = \sqrt{45}$.'
+    state: { kierunek: wlacz, para: '3,5', etap: 2 }
+parts:
+  - id: czynnik
+    name: Czynniki pierwsze
+    text: 'Klocki, których iloczyn daje liczbę spod pierwiastka.'
+  - id: przed
+    name: Przed znakiem
+    text: 'Jeden klocek z każdej pary (pod pierwiastkiem sześciennym – z każdej trójki).'
+  - id: reszta
+    name: Pod znakiem
+    text: 'Samotne klocki, których nie da się wyłączyć.'
+  - id: zapis
+    name: Rachunek
+    text: 'Zapis przekształcenia.'
 ```
 
 ## Zestaw zadań powtórkowych

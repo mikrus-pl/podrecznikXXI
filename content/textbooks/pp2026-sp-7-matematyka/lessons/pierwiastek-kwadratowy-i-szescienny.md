@@ -18,6 +18,50 @@ Wyobraź sobie dwie codzienne zagadki:
 1. Projektujesz kwadratowy pokój o polu $36\ \text{m}^2$. Jaką długość ma każdy z jego boków?
 2. Pakujesz prezent do sześciennego pudełka o objętości $64\ \text{cm}^3$. Jaką długość ma krawędź tego pudełka?
 
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Bok kwadratu i krawędź sześcianu
+caption: 'Przesuń suwak – figura rośnie, a jej bok (krawędź) to pierwiastek z pola (z objętości). Sześcian narysowano w rzucie ukośnym.'
+height: 440
+params: { tryb: kwadrat, bok: 6, pokaz: 1, jedn: m }
+controls:
+  - { id: bok, label: 'Bok / krawędź', type: slider, min: 1, max: 10, step: 1, value: 6 }
+  - id: tryb
+    label: Figura
+    type: choice
+    value: kwadrat
+    options: [{ value: kwadrat, label: kwadrat }, { value: szescian, label: sześcian }]
+steps:
+  - title: Pokój o polu 36 m²
+    text: 'Kwadratowy pokój ma pole $36\ \text{m}^2$ – każda kratka to $1\ \text{m}^2$. Policz kratki wzdłuż jednego boku, zanim klikniesz dalej.'
+    state: { tryb: kwadrat, bok: 6, pokaz: 0, jedn: m }
+  - title: Bok to pierwiastek kwadratowy
+    text: 'W rzędzie jest $6$ kratek i rzędów też jest $6$, bo $6 \cdot 6 = 36$. Bok ma $6\ \text{m}$ – zapisujemy $\sqrt{36} = 6$.'
+    state: { tryb: kwadrat, bok: 6, pokaz: 1, jedn: m }
+  - title: Inny kwadrat
+    text: 'Kwadrat o polu $9$ ma bok $3$, bo $3 \cdot 3 = 9$. Czyli $\sqrt{9} = 3$. Przesuń suwak i odczytaj kolejne pary: pole i bok.'
+    state: { tryb: kwadrat, bok: 3, pokaz: 1, jedn: '' }
+  - title: Pudełko o objętości 64 cm³
+    text: 'Sześcienne pudełko mieści $64$ kostki po $1\ \text{cm}^3$. Ile kostek leży wzdłuż jednej krawędzi?'
+    state: { tryb: szescian, bok: 4, pokaz: 0, jedn: cm }
+  - title: Krawędź to pierwiastek sześcienny
+    text: 'Wzdłuż każdej krawędzi leżą $4$ kostki, bo $4 \cdot 4 \cdot 4 = 64$. Krawędź ma $4\ \text{cm}$ – zapisujemy $\sqrt[3]{64} = 4$.'
+    state: { tryb: szescian, bok: 4, pokaz: 1, jedn: cm }
+  - title: Twoja kolej
+    text: 'Sześcian o krawędzi $5$ ma $5 \cdot 5 \cdot 5 = 125$ kostek, więc $\sqrt[3]{125} = 5$. Zmieniaj suwak i przełączaj figurę – tak powstaje cała tablica kwadratów i sześcianów.'
+    state: { tryb: szescian, bok: 5, pokaz: 1, jedn: '' }
+parts:
+  - id: pole
+    name: Pole albo objętość
+    text: 'Liczba kratek w kwadracie (kostek w sześcianie). To ona stoi pod znakiem pierwiastka.'
+  - id: bok
+    name: Bok albo krawędź
+    text: 'Długość boku kwadratu to $\sqrt{\text{pole}}$, a długość krawędzi sześcianu to $\sqrt[3]{\text{objętość}}$.'
+  - id: zapis
+    name: Zapis
+    text: 'Potęgowanie i pierwiastkowanie to ta sama zależność czytana w dwie strony: $6^2 = 36$ i $\sqrt{36} = 6$.'
+```
+
 W pierwszej zagadce szukasz dodatniej liczby, która pomnożona przez samą siebie da $36$. Łatwo sprawdzić, że $6 \cdot 6 = 36$, czyli $6^2 = 36$. Bok pokoju ma więc $6\ \text{m}$.
 
 W drugiej zagadce szukasz liczby, która pomnożona przez siebie trzykrotnie da $64$. Ponieważ $4 \cdot 4 \cdot 4 = 64$, czyli $4^3 = 64$, krawędź pudełka ma $4\ \text{cm}$.

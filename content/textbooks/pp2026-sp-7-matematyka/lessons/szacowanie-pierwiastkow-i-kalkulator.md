@@ -15,6 +15,46 @@ keywords: [szacowanie, przybliżenie, pierwiastek, kolejne liczby całkowite, po
 
 Rodzice planują budowę kwadratowego tarasu o powierzchni $50\ \text{m}^2$. Z poprzedniej lekcji wiesz już, że dokładna długość boku tego tarasu wynosi $\sqrt{50}\ \text{m}$. Problem w tym, że $50$ nie jest kwadratem żadnej liczby naturalnej ani ułamka zwykłego – nie ma na liście $1, 4, 9, 16, 25, 36, 49, 64\ldots$
 
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Taras o polu 50 m² – między dwoma kwadratami
+caption: 'Niebieski kwadrat ma dokładnie zadane pole. Fioletowe obrysy to najbliższe kwadraty o całkowitych bokach – za mały i za duży.'
+height: 440
+params: { tryb: kwadrat, P: 50, pokaz: 1, jedn: m }
+controls:
+  - id: P
+    label: Pole kwadratu
+    type: choice
+    value: 50
+    options: [{ value: 50, label: '50' }, { value: 15, label: '15' }, { value: 80, label: '80' }]
+steps:
+  - title: Taras nie mieści się w kratkach
+    text: 'Kwadrat o polu $50\ \text{m}^2$ ma bok $\sqrt{50}\ \text{m}$. Jego brzeg nie trafia w linię kratek – bok nie jest liczbą całkowitą.'
+    state: { P: 50, pokaz: 0, jedn: m }
+  - title: Za mały i za duży
+    text: 'Kwadrat $7 \cdot 7 = 49$ jest ciut za mały, a kwadrat $8 \cdot 8 = 64$ – wyraźnie za duży. Skoro $49 < 50 < 64$, to $7 < \sqrt{50} < 8$.'
+    state: { P: 50, pokaz: 1, jedn: m }
+  - title: Bliżej siódemki
+    text: 'Niebieski kwadrat ledwie wystaje poza kwadrat $7 \cdot 7$, bo $50$ różni się od $49$ tylko o $1$. Kalkulator potwierdza: $\sqrt{50} \approx 7{,}07$.'
+    state: { P: 50, pokaz: 2, jedn: m }
+  - title: Inny przykład
+    text: 'Pole $80$ leży tuż pod $81 = 9 \cdot 9$ i daleko od $64 = 8 \cdot 8$. Dlatego $\sqrt{80}$ jest bardzo blisko $9$. Wybierz jeszcze pole $15$.'
+    state: { P: 80, pokaz: 1, jedn: '' }
+parts:
+  - id: pole
+    name: Kwadrat o zadanym polu
+    text: 'Jego bok to dokładnie pierwiastek z pola – nawet jeśli nie da się go zapisać liczbą całkowitą.'
+  - id: sasiedzi
+    name: Sąsiednie kwadraty
+    text: 'Największy kwadrat o całkowitym boku, który się mieści, i najmniejszy, który już wystaje. Ich boki to dwie kolejne liczby całkowite.'
+  - id: bok
+    name: Bok
+    text: 'Leży między bokami sąsiednich kwadratów. Dokładniejsze przybliżenie podaje kalkulator.'
+  - id: zapis
+    name: Nierówność
+    text: 'Najpierw porównujemy pola, potem – boki.'
+```
+
 Czy bez kalkulatora da się powiedzieć, jak długi jest ten bok? Oczywiście!
 - Kwadrat o boku $7\ \text{m}$ ma pole $7^2 = 49\ \text{m}^2$ – to ciut za mało.
 - Kwadrat o boku $8\ \text{m}$ ma pole $8^2 = 64\ \text{m}^2$ – to już wyraźnie za dużo.
@@ -26,6 +66,58 @@ Co więcej, ponieważ $50$ leży bardzo blisko $49$ (różnica to tylko $1$) i d
 ## Metoda „kanapki” – sąsiednie kwadraty i sześciany
 
 Żeby bez kalkulatora ustalić, między jakimi **kolejnymi liczbami całkowitymi** leży pierwiastek, wystarczy zamknąć liczbę podpierwiastkową w „kanapce” między dwoma sąsiednimi kwadratami (dla $\sqrt{\phantom{x}}$) lub sąsiednimi sześcianami (dla $\sqrt[3]{\phantom{x}}$).
+
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Kanapka na osi liczbowej
+caption: 'Nad osią stoją kwadraty (dla pierwiastka sześciennego – sześciany) liczb całkowitych. Wybierz przykład i odsłaniaj kolejne etapy suwakiem.'
+height: 420
+params: { tryb: os, wyr: '110', pokaz: 0 }
+controls:
+  - id: wyr
+    label: Pierwiastek
+    type: choice
+    value: '110'
+    options:
+      - { value: '110', label: '√110' }
+      - { value: '50', label: '√50' }
+      - { value: '80', label: '√80' }
+      - { value: '30,3', label: '∛30' }
+      - { value: '-50,3', label: '∛(−50)' }
+  - { id: pokaz, label: Odsłoń, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Pytanie
+    text: 'Między jakimi kolejnymi liczbami całkowitymi leży $\sqrt{110}$? Nad każdą liczbą na osi stoi jej kwadrat – poszukaj miejsca dla $110$.'
+    state: { wyr: '110', pokaz: 0 }
+  - title: Dwa sąsiednie kwadraty
+    text: 'Liczba $110$ mieści się między $100$ a $121$, czyli między kwadratami liczb $10$ i $11$: $100 < 110 < 121$.'
+    state: { wyr: '110', pokaz: 1 }
+  - title: Wniosek dla pierwiastka
+    text: 'Skoro $100 < 110 < 121$, to $\sqrt{100} < \sqrt{110} < \sqrt{121}$, czyli $10 < \sqrt{110} < 11$. Punkt leży między $10$ a $11$.'
+    state: { wyr: '110', pokaz: 2 }
+  - title: Pierwiastek sześcienny
+    text: 'Teraz nad osią stoją **sześciany**. $27 < 30 < 64$, więc $3 < \sqrt[3]{30} < 4$ – i to tuż za trójką, bo $30$ jest blisko $27$.'
+    state: { wyr: '30,3', pokaz: 2 }
+  - title: Liczba ujemna
+    text: 'Dla $\sqrt[3]{-50}$ patrzymy na lewą stronę osi: $-64 < -50 < -27$, więc $-4 < \sqrt[3]{-50} < -3$.'
+    state: { wyr: '-50,3', pokaz: 2 }
+  - title: Co pokaże kalkulator?
+    text: '$\sqrt{50}$ leży tuż za siódemką: kalkulator podaje $7{,}0710\ldots$, czyli po zaokrągleniu do części setnych $7{,}07$.'
+    state: { wyr: '50', pokaz: 3 }
+parts:
+  - id: sasiedzi
+    name: Kwadraty i sześciany
+    text: 'Potęgi liczb z osi. Dwie sąsiednie, między które trafia liczba spod pierwiastka, tworzą „kanapkę”.'
+  - id: os
+    name: Oś liczbowa
+    text: 'Na osi szukamy miejsca pierwiastka – między dwiema kolejnymi liczbami całkowitymi.'
+  - id: punkt
+    name: Pierwiastek na osi
+    text: 'Leży tym bliżej jednej z liczb całkowitych, im bliżej jej kwadratu (sześcianu) jest liczba spod pierwiastka.'
+  - id: zapis
+    name: Nierówności
+    text: 'Najpierw nierówność dla liczb pod pierwiastkiem, potem – dla samych pierwiastków.'
+```
 
 ```steps
 title: Jak oszacować pierwiastek między dwiema liczbami całkowitymi?
@@ -51,6 +143,48 @@ text: 'Jeśli zadanie pyta, jaka liczba całkowita leży **najbliżej** np. $\sq
 ## Szacowanie prostych wyrażeń z pierwiastkami
 
 Co zrobić, gdy pierwiastek nie stoi sam, lecz w wyrażeniu takim jak $2 + \sqrt{15}$ albo $10 - \sqrt{20}$? Szacujemy najpierw sam pierwiastek, a potem wykonujemy działanie na końcach przedziału!
+
+```scene
+model: matematyka/pierwiastek-kwadrat-i-szacowanie
+title: Skok o pierwiastek – szacowanie wyrażeń
+caption: 'Przerywany łuk to przesunięcie o pierwiastek: w prawo przy dodawaniu, w lewo przy odejmowaniu.'
+height: 420
+params: { tryb: os, wyr: '15,2,2', pokaz: 2 }
+controls:
+  - id: wyr
+    label: Wyrażenie
+    type: choice
+    value: '15,2,2'
+    options:
+      - { value: '15,2,2', label: '2 + √15' }
+      - { value: '20,2,10,-', label: '10 − √20' }
+steps:
+  - title: Najpierw sam pierwiastek
+    text: '$9 < 15 < 16$, więc $3 < \sqrt{15} < 4$ – „trzy z kawałkiem”.'
+    state: { wyr: '15,2,2', pokaz: 2 }
+  - title: Dodajemy 2
+    text: 'Startujemy z $2$ i skaczemy w prawo o $\sqrt{15}$. Skok jest dłuższy niż $3$ i krótszy niż $4$, więc lądujemy między $5$ a $6$: $5 < 2 + \sqrt{15} < 6$.'
+    state: { wyr: '15,2,2', pokaz: 4 }
+  - title: Teraz odejmowanie
+    text: '$16 < 20 < 25$, więc $4 < \sqrt{20} < 5$ – „cztery z kawałkiem”.'
+    state: { wyr: '20,2,10,-', pokaz: 2 }
+  - title: Od 10 cofamy się o pierwiastek
+    text: 'Skok w lewo jest dłuższy niż $4$, więc lądujemy na lewo od $6$. Jest krótszy niż $5$, więc na prawo od $5$. Zatem $5 < 10 - \sqrt{20} < 6$.'
+    state: { wyr: '20,2,10,-', pokaz: 4 }
+parts:
+  - id: punkt
+    name: Sam pierwiastek
+    text: 'Najpierw zamykamy go między dwiema kolejnymi liczbami całkowitymi.'
+  - id: wyrazenie
+    name: Wyrażenie z pierwiastkiem
+    text: 'Skok o pierwiastek zaczyna się w liczbie stojącej przed nim. Przy odejmowaniu większy skok daje mniejszy wynik.'
+  - id: sasiedzi
+    name: Sąsiednie kwadraty
+    text: 'Kwadraty liczb całkowitych, między którymi leży liczba spod pierwiastka.'
+  - id: zapis
+    name: Nierówności
+    text: 'Pierwsza linia szacuje pierwiastek, druga – całe wyrażenie.'
+```
 
 **Przykład A:** Między jakimi kolejnymi liczbami całkowitymi leży $2 + \sqrt{15}$?
 1. Szacujemy $\sqrt{15}$: ponieważ $9 < 15 < 16$, to $3 < \sqrt{15} < 4$.
