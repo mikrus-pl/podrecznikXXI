@@ -42,6 +42,106 @@ text: 'Do obserwacji zbieraj wyłącznie spadłe szyszki, żołędzie oraz pojed
 
 ## Instrukcja obserwacji krok po kroku
 
+```scene
+model: biologia/rosliny-ladowe
+title: 'Co zobaczysz pod lupą'
+caption: 'Uproszczone rysunki tego, co widać pod lupą ręczną (5–10×); kolory i proporcje są umowne. To ściąga do prawdziwej obserwacji, a nie jej zastępstwo – porównaj rysunek z okazem na stanowisku.'
+height: 460
+start: steps
+params: { widok: lupa, okaz: igly }
+controls:
+  - id: okaz
+    label: Okaz
+    type: choice
+    value: igly
+    options:
+      - { value: igly, label: igły }
+      - { value: luska, label: łuska szyszki }
+      - { value: lisc, label: liść }
+      - { value: kwiat, label: kwiat }
+      - { value: owoc, label: owoc }
+      - { value: mech, label: mech }
+      - { value: paproc, label: paproć }
+      - { value: szkic, label: szkic }
+steps:
+  - title: 'Krok 1: igły'
+    text: 'Policz igły wyrastające z jednego miejsca. U sosny zwyczajnej są **po dwie** na krótkopędzie, u świerka – **pojedynczo**.'
+    state: { okaz: igly }
+  - title: 'Krok 2: łuska szyszki'
+    text: 'Na górnej stronie odchylonej łuski leżą dwa **nagie nasiona**, każde ze **skrzydełkiem** (albo zostały po nich dwa zagłębienia). Nic ich nie otacza.'
+    state: { okaz: luska }
+  - title: 'Krok 3: liść okrytonasiennej'
+    text: 'Liść jabłoni ma szeroką, płaską **blaszkę** z siecią **nerwów** i **ogonek liściowy**. Porównaj go z igłą sosny.'
+    state: { okaz: lisc }
+  - title: 'Krok 3: kwiat'
+    text: 'Odszukaj od zewnątrz do środka: zielone **działki kielicha**, barwne **płatki korony**, **pręciki** z pyłkiem i stojący w środku **słupek**.'
+    state: { okaz: kwiat }
+  - title: 'Krok 4: przekrój owocu'
+    text: 'W przekrojonym jabłku widać mięsistą **owocnię**, a w środku **gniazdo nasienne** z pięcioma komorami. W komorach siedzą zamknięte **nasiona**.'
+    state: { okaz: owoc }
+  - title: 'Krok 5: mech'
+    text: 'Pęd mchu: maleńkie listki, na dole same **chwytniki**, na szczycie trzonka **zarodnia**. Nasion nie ma.'
+    state: { okaz: mech }
+  - title: 'Krok 5: paproć'
+    text: 'Spód liścia paproci: regularne brązowe kropki to skupienia **zarodni**. Nasion też nie ma.'
+    state: { okaz: paproc }
+  - title: 'Krok 6: szkic do zeszytu'
+    text: 'Taki szkic warto narysować: łuska szyszki z nagimi nasionami obok przekroju jabłka. Nie zapomnij o podpisach!'
+    state: { okaz: szkic }
+parts:
+  - id: igly
+    name: Igły
+    text: 'Wąskie, sztywne liście nagonasiennych, pokryte woskiem ograniczającym utratę wody.'
+  - id: luska
+    name: Łuska szyszki
+    text: 'Zdrewniała łuska, na której górnej stronie leżą nasiona.'
+  - id: nasiono
+    name: Nasiono
+    text: 'U sosny leży odkryte na łusce (nagie). U jabłoni jest zamknięte w owocu (okryte).'
+  - id: skrzydelko
+    name: Skrzydełko nasienia
+    text: 'Błoniasty wyrostek nasienia sosny – ułatwia lot z wiatrem.'
+  - id: blaszka
+    name: Blaszka liściowa
+    text: 'Szeroka, płaska część liścia.'
+  - id: nerwy
+    name: Nerwy liścia
+    text: 'Sieć wiązek przewodzących widoczna na blaszce.'
+  - id: ogonek
+    name: Ogonek liściowy
+    text: 'Łączy blaszkę liścia z gałązką.'
+  - id: dzialki
+    name: Działki kielicha
+    text: 'Zielone listki u nasady kwiatu.'
+  - id: platki
+    name: Płatki korony
+    text: 'Barwne – wabią owady zapylające.'
+  - id: preciki
+    name: Pręciki
+    text: 'Wytwarzają pyłek.'
+  - id: slupek
+    name: Słupek
+    text: 'Stoi w środku kwiatu. W jego dolnej części – zalążni – rozwijają się nasiona.'
+  - id: owocnia
+    name: Owocnia
+    text: 'Ściana owocu – u jabłka mięsista. Osłania nasiona.'
+  - id: gniazdo
+    name: Gniazdo nasienne
+    text: 'Środek jabłka: pięć komór z nasionami.'
+  - id: listki
+    name: Listki mchu
+    text: 'Bardzo drobne i cienkie – mech chłonie wodę całą ich powierzchnią.'
+  - id: zarodnia
+    name: Zarodnia mchu
+    text: 'Pudełkowata, na szczycie trzonka. Wysypują się z niej zarodniki.'
+  - id: chwytniki
+    name: Chwytniki
+    text: 'Nitkowate wyrostki zamiast korzeni – przytwierdzają mech do podłoża.'
+  - id: zarodnie
+    name: Zarodnie paproci
+    text: 'Brązowe skupienia na spodniej stronie liścia. Powstają w nich zarodniki.'
+```
+
 ```steps
 title: 'Obserwacja makroskopowa – sześć etapów'
 steps:

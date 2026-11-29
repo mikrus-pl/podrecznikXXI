@@ -17,6 +17,56 @@ Wyjdź w myślach na spacer do polskiego lasu po letnim deszczu. Pod stopami ugi
 
 Wszystkie cztery są roślinami, wszystkie przeprowadzają fotosyntezę, a jednak różnią się budową równie mocno jak rower, kajak i pociąg. Dlaczego mchy pozostają przy samej ziemi, podczas gdy sosny i dęby sięgają ponad 30 metrów w niebo? I jak te cztery grupy roślin wspólnie chronią nasz klimat?
 
+```scene
+model: biologia/rosliny-ladowe
+title: 'Mech i paproć z bliska'
+caption: 'Rośliny narysowano w jednej ramce, ale nie w skali – prawdziwy rozmiar jest podpisany. Przyciski u góry sceny zmieniają roślinę; sosnę i jabłoń poznasz dokładniej w dalszej części lekcji.'
+height: 460
+start: steps
+params: { widok: grupy, grupa: mech, pokaz: budowa, koniec: false }
+controls:
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    value: budowa
+    options:
+      - { value: budowa, label: budowę }
+      - { value: woda, label: drogę wody }
+      - { value: rozmnazanie, label: rozmnażanie }
+steps:
+  - title: Mech z bliska
+    text: 'Pęd mchu ma łodyżkę z drobnymi **listkami**. Pod ziemią nie ma korzeni – tylko nitkowate **chwytniki**, które trzymają roślinę przy podłożu.'
+    state: { grupa: mech, pokaz: budowa, koniec: false }
+  - title: Woda całą powierzchnią
+    text: 'Mech nie ma „rur” do pompowania wody w górę. Chłonie ją **całą powierzchnią ciała** – dlatego nie urośnie wysoko.'
+    state: { grupa: mech, pokaz: woda, koniec: false }
+  - title: Zarodniki zamiast nasion
+    text: 'Na szczycie trzonka siedzi **zarodnia**. Kliknij „Wysyp zarodniki”. Niebieskie krople przypominają: żeby powstała nowa zarodnia, do zapłodnienia potrzebna jest **kropla wody**.'
+    state: { grupa: mech, pokaz: rozmnazanie, koniec: false }
+  - title: Paproć – korzenie i kłącze
+    text: 'Paproć ma już prawdziwe **korzenie** i podziemną łodygę – **kłącze**. Nad ziemię wyrastają duże, pierzaste liście; młody liść jest zwinięty jak pastorał.'
+    state: { grupa: paproc, pokaz: budowa, koniec: false }
+  - title: Woda płynie w górę
+    text: 'Paproć ma **tkanki przewodzące**: woda pobrana przez korzenie płynie nimi aż do końców liści. Dzięki temu paproć może być dużo wyższa od mchu.'
+    state: { grupa: paproc, pokaz: woda, koniec: false }
+  - title: Zarodnie pod liśćmi
+    text: 'Odwróć liść: brązowe kropki od spodu to skupienia **zarodni**. Kliknij „Wysyp zarodniki”. Paproć, tak jak mech, nie ma kwiatów ani nasion, a do zapłodnienia wciąż potrzebuje wody.'
+    state: { grupa: paproc, pokaz: rozmnazanie, koniec: false }
+parts:
+  - id: ped
+    name: Część nadziemna
+    text: 'U mchu – łodyżka z drobnymi listkami. U paproci – duże, pierzaste liście. U sosny i jabłoni – pień i korona.'
+  - id: podziemne
+    name: Część podziemna
+    text: 'Mech ma tylko chwytniki. Paproć – korzenie i kłącze. Rośliny nasienne – korzenie.'
+  - id: rozsiewanie
+    name: Miejsce powstawania zarodników albo nasion
+    text: 'Zarodnia mchu, zarodnie pod liściem paproci, szyszka sosny, kwiat i owoc jabłoni.'
+  - id: cechy
+    name: Cztery cechy do porównania
+    text: 'Te same pytania dla każdej rośliny: co ma pod ziemią, jak pobiera wodę, czym się rozmnaża i czy do zapłodnienia potrzebuje wody.'
+```
+
 ## Mchy – żywe gąbki lasu i strażnicy węgla
 
 Jeśli przyjrzysz się kępce mchu (na przykład **płonnika pospolitego** albo **torfowca**) z bardzo bliska, zobaczysz, że przypomina ona miniaturowy las złożony z setek drobnych pędów wysokich zwykle na kilka centymetrów.
@@ -68,6 +118,56 @@ Czym właściwie jest **nasiono**? Wyobraź je sobie jako doskonale wyposażony 
 - całość otacza twarda **łupina nasienna**, chroniąca przed wyschnięciem i mrozem.
 
 Dzięki nasionom i zapylaniu przez wiatr lub zwierzęta rośliny nasienne mogły opanować suche stepy, góry, pustynie i miasta. Dzielimy je na dwie wielkie grupy: **nagonasienne** oraz **okrytonasienne**.
+
+```scene
+model: biologia/rosliny-ladowe
+title: 'Sosna i jabłoń – gdzie są nasiona?'
+caption: 'Schemat, nie w skali. Na jabłoni kwiaty i owoce pokazujemy po kolei: najpierw kwiat, potem – po zapyleniu i zapłodnieniu – owoc.'
+height: 460
+start: steps
+params: { widok: grupy, grupa: sosna, pokaz: budowa, koniec: false }
+controls:
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    value: budowa
+    options:
+      - { value: budowa, label: budowę }
+      - { value: woda, label: drogę wody }
+      - { value: rozmnazanie, label: rozmnażanie }
+steps:
+  - title: Sosna – igły i szyszki
+    text: 'Sosna ma mocne **korzenie**, zdrewniały pień, liście w kształcie **igieł** i **szyszki**.'
+    state: { widok: grupy, grupa: sosna, pokaz: budowa, koniec: false }
+  - title: Woda wysoko w górę
+    text: 'Rośliny nasienne mają sprawne **tkanki przewodzące** – woda z korzeni dociera nimi do samego wierzchołka, nawet ponad 30 metrów nad ziemią.'
+    state: { widok: grupy, grupa: sosna, pokaz: woda, koniec: false }
+  - title: Nagie nasiona
+    text: 'Kliknij „Wysyp nasiona”. Z otwartej szyszki wypadają **nagie nasiona** ze skrzydełkiem – nie okrywa ich żaden owoc. Pyłek sosny roznosi wiatr, więc do zapłodnienia nie trzeba wody.'
+    state: { widok: grupy, grupa: sosna, pokaz: rozmnazanie, koniec: false }
+  - title: Jabłoń – kwiaty
+    text: 'Jabłoń ma szerokie liście i prawdziwe **kwiaty** z barwnymi płatkami, które wabią owady. Kliknij „Kwiat → owoc” i zobacz, co powstaje z kwiatu.'
+    state: { widok: grupy, grupa: jablon, pokaz: rozmnazanie, koniec: false }
+  - title: Owoc okrywa nasiona
+    text: 'Z kwiatu powstał **owoc**. Nasiona siedzą ukryte w jego wnętrzu – stąd nazwa: rośliny **okryto**nasienne.'
+    state: { widok: grupy, grupa: jablon, pokaz: rozmnazanie, koniec: true }
+  - title: Najważniejsza różnica
+    text: 'Dwa rysunki obok siebie: na łusce szyszki sosny nasiona leżą **odkryte**, w jabłku są **zamknięte** w owocu.'
+    state: { widok: lupa, okaz: szkic }
+parts:
+  - id: ped
+    name: Część nadziemna
+    text: 'Sosna: pień i korona z igłami. Jabłoń: pień i korona z szerokimi liśćmi.'
+  - id: podziemne
+    name: Korzenie
+    text: 'Pobierają wodę z gleby i mocno trzymają roślinę – a przy okazji chronią glebę przed erozją.'
+  - id: rozsiewanie
+    name: Miejsce powstawania nasion
+    text: 'U sosny – szyszka z nagimi nasionami. U jabłoni – kwiat, z którego powstaje owoc okrywający nasiona.'
+  - id: cechy
+    name: Cztery cechy do porównania
+    text: 'Te same pytania co przy mchu i paproci: co pod ziemią, jak z wodą, czym się rozmnaża i czy do zapłodnienia potrzeba wody.'
+```
 
 ### Rośliny nagonasienne – igły i szyszki
 

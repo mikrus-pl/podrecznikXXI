@@ -31,6 +31,55 @@ title: 'Dwuimienne (binominalne) nazewnictwo gatunków'
 text: 'Każda naukowa nazwa gatunku składa się z dwóch wyrazów pisanych po łacinie (kursywą): pierwszy, pisany wielką literą, to **nazwa rodzajowa** (wskazuje na grupę blisko spokrewnionych gatunków), a drugi, pisany małą literą, to **epitet gatunkowy** (wyróżnia konkretny gatunek w obrębie rodzaju).'
 ```
 
+```scene
+model: biologia/fotosynteza-i-oddychanie
+title: 'Dwa wyrazy – jedna nazwa gatunku'
+caption: 'Sześć gatunków z tabeli poniżej. Kliknij kartę, żeby rozłożyć nazwę na dwie części; karty z tą samą nazwą rodzajową podświetlą się razem.'
+height: 440
+start: steps
+params: { widok: nazwy, gatunek: wilk }
+controls:
+  - id: gatunek
+    label: Gatunek
+    type: choice
+    value: wilk
+    options:
+      - { value: wilk, label: wilk szary }
+      - { value: pies, label: pies domowy }
+      - { value: sosna, label: sosna zwyczajna }
+      - { value: kosodrzewina, label: sosna górska }
+      - { value: czlowiek, label: człowiek rozumny }
+      - { value: mniszek, label: mniszek lekarski }
+steps:
+  - title: Dwa wyrazy
+    text: 'Naukowa nazwa wilka szarego to *Canis lupus* – dokładnie **dwa łacińskie słowa**, pisane kursywą.'
+    state: { gatunek: wilk }
+  - title: Pierwszy wyraz – nazwa rodzajowa
+    text: '*Canis* to **nazwa rodzajowa** – jak nazwisko całej rodziny. Zawsze zaczyna się **wielką literą**.'
+    focus: rodzaj
+    state: { gatunek: wilk }
+  - title: Drugi wyraz – epitet gatunkowy
+    text: '*lupus* to **epitet gatunkowy** – jak imię jednej osoby w rodzinie. Piszemy go **małą literą**.'
+    focus: epitet
+    state: { gatunek: wilk }
+  - title: To samo „nazwisko”
+    text: 'Pies domowy to *Canis familiaris*. Ta sama nazwa rodzajowa *Canis* zdradza, że wilk i pies są **bliskimi krewnymi** – obie karty się podświetliły.'
+    state: { gatunek: pies }
+  - title: Inny rodzaj
+    text: 'Sosna zwyczajna to *Pinus sylvestris*, a sosna górska – *Pinus mugo*. Obie należą do rodzaju *Pinus*, ale z rodzajem *Canis* nie mają nic wspólnego.'
+    state: { gatunek: sosna }
+  - title: Twoja kolej
+    text: 'Człowiek (*Homo sapiens*) jest w tej tabeli jedynym gatunkiem swojego rodzaju. Kliknij kartę mniszka, a potem inne – sprawdź, kto z kim dzieli „nazwisko”.'
+    state: { gatunek: czlowiek }
+parts:
+  - id: rodzaj
+    name: Nazwa rodzajowa
+    text: 'Pierwszy wyraz nazwy, pisany wielką literą. Wskazuje rodzaj – grupę blisko spokrewnionych gatunków.'
+  - id: epitet
+    name: Epitet gatunkowy
+    text: 'Drugi wyraz nazwy, pisany małą literą. Wyróżnia jeden gatunek w obrębie rodzaju.'
+```
+
 Działa to bardzo podobnie do naszego nazwiska i imienia, tylko zapisanych w kolejności: najpierw nazwisko rodziny, potem imię konkretnej osoby. Spójrz na przykłady w tabeli:
 
 | nazwa polska | nazwa naukowa (łacińska) | nazwa rodzajowa („nazwisko”) | epitet gatunkowy („imię”) |
@@ -115,6 +164,100 @@ Skąd wielki dąb bierze kilka ton twardego drewna? Większość ludzi odruchowo
 Skąd zatem wzięło się ponad 74 kilogramy żywego drzewa? Prawie w całości z **wody** oraz niewidzialnego gazu z powietrza – **dwutlenku węgla**!
 
 Przemiana prostych składników nieorganicznych w pokarm za pomocą energii słonecznej nazywa się **fotosyntezą** (z greckiego: *photos* = światło, *synthesis* = łączenie). Zachodzi w zielonych komórkach roślin, wewnątrz specjalnych struktur zwanych **chloroplastami**, które zawierają zielony barwnik – **chlorofil**. To właśnie chlorofil potrafi pochłaniać energię światła.
+
+```scene
+model: biologia/fotosynteza-i-oddychanie
+title: 'Fotosynteza: od liścia do chloroplastu'
+caption: 'Schemat, nie w skali. Fioletowe kropki – dwutlenek węgla, niebieskie – woda, żółte romby – glukoza, czerwone bąbelki – tlen. Tempo liczymy umownie: decyduje składnik, którego jest najmniej (100% = największe tempo), a oddychanie ma stale 10 jednostek. W prawdziwym liściu zależności są mniej „kanciaste”.'
+height: 460
+start: steps
+params: { widok: lisc, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: false }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: lisc
+    options:
+      - { value: lisc, label: liść }
+      - { value: komorka, label: komórka }
+      - { value: chloroplast, label: chloroplast }
+      - { value: bilans, label: dzień i noc }
+  - { id: swiatlo, label: Światło, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: co2, label: Dwutlenek węgla, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: woda, label: Woda, type: slider, min: 0, max: 100, step: 5, value: 100, unit: "%" }
+  - { id: odtwarzaj, label: Odtwarzaj ruch, type: toggle, value: false }
+steps:
+  - title: Liść w przekroju
+    text: 'Tak wygląda cienki plasterek liścia oglądany z boku. Na górze i na dole – skórka, w środku – zielone komórki. Zielone ziarenka w komórkach to **chloroplasty**.'
+    state: { widok: lisc, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: false }
+  - title: Którędy wchodzą składniki?
+    text: '**Dwutlenek węgla** wnika z powietrza przez **aparat szparkowy** w dolnej skórce. **Woda** przypływa z korzeni wiązką przewodzącą. Tą samą szparką ucieka **tlen**.'
+    state: { widok: lisc, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: true }
+  - title: Jedna zielona komórka
+    text: 'Zbliżamy się do jednej komórki liścia. Ma ścianę komórkową, dużą wakuolę, jądro i wiele **chloroplastów**. Przy pracujących chloroplastach pojawiają się glukoza i tlen.'
+    state: { widok: komorka, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: false }
+  - title: Wnętrze chloroplastu
+    text: 'Chloroplast zawiera **chlorofil** – zielony barwnik, który pochłania energię światła. Z dwutlenku węgla i wody powstają tu **glukoza** i **tlen**. Zapis pod rysunkiem to schemat fotosyntezy.'
+    state: { widok: chloroplast, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: true }
+  - title: Mniej światła
+    text: 'Chmura zasłoniła słońce: światło spadło do 30%. Tempo fotosyntezy też spadło do 30% – mniej glukozy i mniej bąbelków tlenu. **Światło ogranicza** teraz cały proces.'
+    state: { widok: chloroplast, swiatlo: 30, co2: 100, woda: 100, odtwarzaj: false }
+  - title: Czego brakuje najbardziej?
+    text: 'Teraz światła jest pod dostatkiem, ale dwutlenku węgla tylko 40%. Przesuń suwak światła albo wody – tempo ani drgnie. Wzrośnie dopiero wtedy, gdy przybędzie tego składnika, którego **brakuje najbardziej**.'
+    state: { widok: chloroplast, swiatlo: 100, co2: 40, woda: 100, odtwarzaj: false }
+  - title: Jasny dzień
+    text: 'Liść robi dwie rzeczy naraz. **Fotosynteza** pobiera CO₂ i oddaje dużo tlenu. **Oddychanie** pobiera trochę tlenu i oddaje CO₂. W jasny dzień tlenu powstaje wielokrotnie więcej, niż liść zużywa.'
+    state: { widok: bilans, swiatlo: 100, co2: 100, woda: 100, odtwarzaj: false }
+  - title: Noc
+    text: 'Zgasło światło – fotosynteza **stoi**. Oddychanie trwa tak samo jak w dzień: liść nadal pobiera tlen i oddaje CO₂. Rośliny oddychają całą dobę!'
+    state: { widok: bilans, swiatlo: 0, co2: 100, woda: 100, odtwarzaj: false }
+parts:
+  - id: swiatlo
+    name: Światło
+    text: 'Źródło energii dla fotosyntezy. Bez światła fotosynteza nie zachodzi.'
+  - id: skorka
+    name: Skórka liścia
+    text: 'Warstwa komórek okrywająca liść z góry i z dołu. Chroni wnętrze liścia.'
+  - id: miekisz
+    name: Zielone komórki liścia
+    text: 'Komórki pełne chloroplastów – to w nich zachodzi fotosynteza. Żółte romby to powstająca glukoza.'
+  - id: szparka
+    name: Aparat szparkowy
+    text: 'Otwór w skórce między dwiema komórkami. Tędy wnika dwutlenek węgla, a uchodzi tlen.'
+  - id: wiazka
+    name: Wiązka przewodząca
+    text: 'Doprowadza do liścia wodę pobraną z gleby przez korzenie.'
+  - id: sciana
+    name: Ściana komórkowa
+    text: 'Sztywna osłona komórki roślinnej.'
+  - id: chloroplast
+    name: Chloroplast
+    text: 'Zawiera chlorofil – zielony barwnik pochłaniający energię światła. Tu z dwutlenku węgla i wody powstają glukoza i tlen.'
+  - id: wakuola
+    name: Wakuola
+    text: 'Duży pęcherzyk wypełniony wodnym sokiem komórkowym.'
+  - id: jadro
+    name: Jądro komórkowe
+    text: 'Kieruje pracą komórki.'
+  - id: mitochondrium
+    name: Mitochondrium
+    text: 'Tu zachodzi oddychanie – uwalnianie energii z glukozy z udziałem tlenu. Trwa w dzień i w nocy.'
+  - id: substraty
+    name: 'Substraty: dwutlenek węgla i woda'
+    text: 'Składniki pobierane przez roślinę: dwutlenek węgla z powietrza i woda z gleby. Kropki przy podpisach pokazują, ile ich jest do dyspozycji.'
+  - id: produkty
+    name: 'Produkty: glukoza i tlen'
+    text: 'Glukoza to pokarm i budulec rośliny, tlen uchodzi do atmosfery.'
+  - id: fotosynteza
+    name: Fotosynteza
+    text: 'Tylko na świetle: liść pobiera dwutlenek węgla i oddaje tlen. Grubość strzałek pokazuje tempo.'
+  - id: oddychanie
+    name: Oddychanie
+    text: 'Całą dobę: liść pobiera tlen i oddaje dwutlenek węgla – tak jak wszystkie organizmy.'
+  - id: tempo
+    name: Tempo i czynnik ograniczający
+    text: 'Przerywana kreska pokazuje tempo fotosyntezy. Wyznacza je najkrótszy pasek – składnik, którego jest najmniej.'
+```
 
 ```callout
 kind: definicja
