@@ -34,6 +34,8 @@ celowo tylko sprawdziany i próbny egzamin ósmoklasisty:
 | Chemia, LO kl. 1, podstawa (PP 2027, projekt) | 28 – komplet roku bazowego | 25 |
 
 Wszystkie lekcje mają na razie status `szkic` – czekają na recenzję merytoryczną i dydaktyczną z nauczycielem.
+Runda jakości (2026-11-29): wszystkie lekcje przeszły automatyczny przegląd w przeglądarce przy 375 i 1280 px bez uwag,
+słownik pojęć ma 100 haseł.
 
 Pozostałe przedmioty i klasy mają na razie szkic spisu tematów wygenerowany z podstawy. Aktualny stan na żywo: strona
 `/mapa` w portalu; plan i „co dalej” dla każdego podręcznika: [docs/ROADMAP.md](docs/ROADMAP.md).

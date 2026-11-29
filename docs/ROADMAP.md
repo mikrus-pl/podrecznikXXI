@@ -5,27 +5,32 @@ Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza w
 mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 295 scen (matematyka 125, fizyka 65,
 biologia 72, chemia 33). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
 sprawdziany i próbny egzamin ósmoklasisty. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
-`/mapa` w portalu. Najbliższy krok: runda jakości – testy wszystkich scen (przyciski, 320–1280 px, drobne napisy)
-i poprawki tekstów z raportu `docs/REVIEW-KLAROWNOSC-TEKSTOW.md` (żargon podstawy programowej w tekście dla ucznia,
-surowe `\n` w YAML-u, brakujące hasła słownika dla chemii i genetyki).
+`/mapa` w portalu.
+
+**Runda jakości (2026-11-29) zakończona.** Automatyczny przegląd wszystkich 609 lekcji w przeglądarce (375 i 1280 px:
+błędy konsoli i widżetów, montaż scen, szerokość strony, surowe `\n`) kończy się bez uwag. Poprawiono teksty według
+raportu `docs/REVIEW-KLAROWNOSC-TEKSTOW.md` (żargon podstawy, kody wymagań, interpunkcja po wzorach, błędy merytoryczne
+w chemii), słownik ma 100 haseł (dodano chemię i genetykę), liczby dziesiętne we wzorach mają przecinek bez odstępu
+(`0{,}25`), wzory wyróżnione stoją w osobnych liniach (`content:validate` pilnuje zapisu), a sceny wołają hooki bez
+warunku. Najbliższy krok: recenzja lekcji z nauczycielem; drobne rzeczy odłożone z rundy – sekcja niżej.
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
-| `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
-| `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; poprawka surowych `\n` w widżetach `reveal`/`callout` (raport `docs/REVIEW-KLAROWNOSC-TEKSTOW.md`) |
-| `pp2026-sp-6-matematyka` | 0.2.0 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
-| `pp2026-sp-7-matematyka` | 0.2.0 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
-| `pp2026-sp-8-matematyka` | 0.2.0 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; poprawki trybu graniastosłupa w `przekroje-graniastoslupa-i-ostroslupa` (oznaczenia, łuk kąta) |
-| `pp2026-sp-7-fizyka` | 0.5.0 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
-| `pp2026-sp-8-fizyka` | 0.3.0 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
-| `pp2026-sp-7-biologia` | 0.3.0 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
-| `pp2026-sp-8-biologia` | 0.2.0 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie) |
-| `pp2026-sp-7-chemia` | 0.2.0 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
-| `pp2026-sp-8-chemia` | 0.2.0 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem; barwa oranżu metylowego w roztworze obojętnym (lekcja: „pomarańczowa”) |
-| `pp2027-lo-1-matematyka-podstawowy` | 0.6.0 | 14 / 14 | 14 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-fizyka-podstawowy` | 0.5.0 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-biologia-podstawowy` | 0.6.0 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
-| `pp2027-lo-1-chemia-podstawowy` | 0.2.0 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2026-sp-4-matematyka` | 0.5.1 | 106 / 106 | 98 | przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
+| `pp2026-sp-5-matematyka` | 0.3.1 | 56 / 56 | 56 | przegląd dydaktyczny z nauczycielem; lupa na osi liczbowej dla zakresu ujemnego (`lupa-na-osi`) |
+| `pp2026-sp-6-matematyka` | 0.2.1 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
+| `pp2026-sp-7-matematyka` | 0.2.1 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
+| `pp2026-sp-8-matematyka` | 0.2.1 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; litery wierzchołków prostopadłościanu w tekście (A–H) zgodne ze sceną przekrojów |
+| `pp2026-sp-7-fizyka` | 0.5.1 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
+| `pp2026-sp-8-fizyka` | 0.3.1 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
+| `pp2026-sp-7-biologia` | 0.3.1 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
+| `pp2026-sp-8-biologia` | 0.2.1 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie, podpisy w `siec-pokarmowa`) |
+| `pp2026-sp-7-chemia` | 0.2.1 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
+| `pp2026-sp-8-chemia` | 0.2.1 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem |
+| `pp2027-lo-1-matematyka-podstawowy` | 0.6.1 | 14 / 14 | 14 | recenzja z nauczycielem; długie przekształcenia (t-i-11, t-ii-4, t-ii-5, t-iv-2) rozbić na `aligned`; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-fizyka-podstawowy` | 0.5.1 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-biologia-podstawowy` | 0.6.1 | 15 / 15 | 15 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |
+| `pp2027-lo-1-chemia-podstawowy` | 0.2.1 | 28 / 28 | 25 | recenzja z nauczycielem (długie zdania wg raportu przeglądu); po wydaniu rozporządzenia porównanie z projektem IBE |
 
 W przygotowaniu (na mapie jako szkic spisu tematów z podstawy): wszystkie pozostałe przedmioty i klasy, w tym
 edukacje wczesnoszkolne kl. I–III oraz język polski i przyroda kl. IV z priorytetu 1. Podręczniki LO pp2027 powstają
@@ -39,6 +44,21 @@ for d in content/textbooks/*/; do
     $(ls $d/lessons/*.md | wc -l) $(grep -l '^```scene' $d/lessons/*.md | wc -l)"
 done
 ```
+
+## Odłożone z rundy jakości (2026-11-29)
+
+Rzeczy, które działają, ale można je dopracować przy recenzji z nauczycielem:
+
+- Sceny: napisy 11–12 px na telefonie (część scen biologii i matematyki); nowe sceny `wykres-liniowy` (droga–czas)
+  i portret populacji; wydzielenie trybu „mapa” ze sceny `zegar-i-podroz`; przeniesienie powtarzających się rysunków
+  chemii (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx`; tunel 192 cm³ w `kostki-objetosci` (lekcja liczy go
+  tylko w tekście); suwak H nieaktywny w trybie prostopadłościanu w `przekroje-graniastoslupa-i-ostroslupa`.
+- Kilka scen ma w spoczynku 250–350 ms/s pracy procesora (fizyka VIII `t-3-6` „Ślady co sekundę”, biologia VII
+  `ucho`, `temperatura-i-woda`, `homeostaza-i-skora`, fizyka LO `t-ii-2`, `t-vi-3`, `t-vi-6`) – warto zatrzymywać
+  animację po zakończeniu ruchu.
+- Słownik: hasło „pierwiastek chemiczny” (dziś „pierwiastek” to hasło matematyczne), „cząsteczka”; mechanizm wykluczeń
+  (np. „ciepła” jako przymiotnik łapane przez hasło „ciepło”, „zmienna badawcza” w tabelach wartościowości).
+- Testy ręczne na telefonie: przeciąganie i dotyk w scenach, odsłuch dźwięku (`dzwonek-pod-kloszem`, `wysokosc-i-glosnosc`).
 
 ## Co obowiązuje kiedy (macierz wdrażania)
 

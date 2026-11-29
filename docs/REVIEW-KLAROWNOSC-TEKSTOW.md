@@ -1,5 +1,9 @@
 # Przegląd redakcyjno-dydaktyczny treści – Podręcznik XXI
 
+> **Stan:** uwagi z tego raportu rozpatrzono w rundzie jakości 2026-11-29 (wpisy `0.x.1` w `CHANGELOG.md` podręczników;
+> słownik ma teraz 100 haseł, także dla chemii i genetyki). Raport zostaje jako zapis stanu sprzed rundy; gałęzie
+> `feat/*` wymienione niżej są scalone z `main` i usunięte. Rzeczy odłożone – `docs/ROADMAP.md`.
+
 **Zakres przeglądu:**
 - Słownik pojęć: wszystkie 85 haseł z `content/catalog/glossary.json`.
 - Głęboka lektura redakcyjno-dydaktyczna: **40 pełnych lekcji** przekrojowo ze wszystkich 12 podręczników (8 na gałęzi `main`, 3 na `feat/biologia8-chemia7-8`, 1 na `feat/lo1-chemia-rok-bazowy`).
