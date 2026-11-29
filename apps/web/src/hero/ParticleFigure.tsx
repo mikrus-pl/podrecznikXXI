@@ -1,17 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import type { HeroEngine } from "./engine";
+import type { HeroShape } from "./forms";
 import "./ParticleFigure.css";
 
 /**
  * Rysunek z cząstek w lekcji – ten sam silnik i styl co scena otwarcia strony głównej, ale bez planety i postaci:
- * sam kształt na przezroczystym tle. Kolejne kształty (`figures`, klucze z `forms.ts`) wybiera `current`;
- * przejście to przemiana tych samych cząstek. Rysunek można złapać i obrócić.
+ * sam kształt na przezroczystym tle. Kolejne kształty (`figures`) wybiera `current`; przejście to przemiana
+ * tych samych cząstek. Rysunek można złapać i obrócić.
+ *
+ * Skąd kształty: scena podaje własne w `shapes` (zdefiniowane w jej pliku – wtedy ładują się tylko z tą lekcją),
+ * a nazwy, których tam nie ma, są brane z `forms.ts` (kształty sceny otwarcia i ich warianty).
  *
  * Do użycia w scenach lekcji (`scenes/<przedmiot>/<nazwa>-z-czastek.scene.tsx`): scena czyta krok przewodnika
  * przez `useSceneValue` i przekazuje nazwę kształtu. To ilustracja do oglądania, nie formularz – nadaje się tam,
  * gdzie lekcja coś pokazuje (budowa, kształt, przemiana), a nie tam, gdzie uczeń ma coś ustawiać i mierzyć.
  */
-export function ParticleFigure({ figures, current, still = false, label }: { figures: string[]; current: string; still?: boolean; label: string }) {
+export function ParticleFigure({
+  figures,
+  current,
+  shapes,
+  still = false,
+  label,
+}: {
+  figures: string[];
+  current: string;
+  shapes?: Record<string, HeroShape>;
+  still?: boolean;
+  label: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<HeroEngine | null>(null);
@@ -20,6 +36,9 @@ export function ParticleFigure({ figures, current, still = false, label }: { fig
   const indexRef = useRef(index);
   indexRef.current = index;
   const key = figures.join("|");
+  // kształty sceny są stałe (obiekt modułu) – trzymamy je w referencji, żeby nie budować silnika od nowa
+  const shapesRef = useRef(shapes);
+  shapesRef.current = shapes;
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -34,6 +53,7 @@ export function ParticleFigure({ figures, current, still = false, label }: { fig
         if (gone) return;
         engine = new HeroEngine(canvas, {
           figures: key.split("|"),
+          shapes: shapesRef.current,
           reducedMotion: still || window.matchMedia("(prefers-reduced-motion: reduce)").matches,
           mode: "figure",
           onForm: () => {},

@@ -28,6 +28,20 @@ Ostatnia, **23. para**, to **chromosomy płci**:
 - u kobiet parę tę tworzą dwa jednakowe, duże chromosomy **$XX$**,
 - u mężczyzn parę tę tworzą jeden duży chromosom **$X$** oraz znacznie mniejszy chromosom **$Y$** (zestaw **$XY$**).
 
+```scene
+model: biologia/chromosomy-z-czastek
+title: 'Dwudziesta trzecia para: XX albo XY'
+caption: 'Rysunek z cząstek światła – do oglądania; możesz go złapać i obrócić. Chromosomy wyglądają tak tylko tuż przed podziałem komórki. Prążki są umowne: przypominają, że na chromosomie leży wiele genów, jeden za drugim.'
+height: 420
+steps:
+  - title: Para XX
+    text: 'Dwa jednakowe, duże chromosomy **X**. Każdy został już skopiowany przed podziałem komórki, dlatego ma dwie jednakowe połówki złączone w jednym miejscu. Stąd kształt podobny do litery X – podobnie wygląda wtedy każdy z 46 chromosomów.'
+    state: { ksztalt: chromosomy-xx }
+  - title: Para XY
+    text: 'Po lewej ten sam chromosom **X**, po prawej **Y** – około trzy razy krótszy. Na dużym X leży kilkaset genów, na małym Y tylko kilkadziesiąt. Nazwy nie pochodzą od kształtu: „X” oznaczało kiedyś niewiadomą, a „Y” to po prostu następna litera alfabetu.'
+    state: { ksztalt: chromosomy-xy }
+```
+
 ```callout
 kind: definicja
 title: Chromosomy płci u człowieka

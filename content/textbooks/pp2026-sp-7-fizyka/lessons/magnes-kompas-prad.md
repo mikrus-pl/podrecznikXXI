@@ -102,6 +102,22 @@ title: Pole magnetyczne
 text: '**Pole magnetyczne** to właściwość przestrzeni wokół magnesów. W każdym punkcie ma **kierunek** – ten, który wskazuje północny koniec igły kompasu – i **wartość**: im silniejsze pole, tym pewniej trzyma igłę. Na zewnątrz magnesu linie pola biegną od bieguna N do bieguna S.'
 ```
 
+Kompasy i opiłki leżały na płaskim stole. A czy samo pole też jest płaskie?
+
+```scene
+model: fizyka/magnes-z-czastek
+title: Pole magnesu nie jest płaskie
+caption: 'Rysunek z cząstek światła – do oglądania; możesz go złapać i obrócić. Tutaj biegun N jest żółtozielony (po prawej), a światełka biegną po liniach pola od N do S.'
+height: 420
+steps:
+  - title: Tyle widać na stole
+    text: 'Kompasy i opiłki pokazały pole tylko w jednej, płaskiej warstwie. Jasne linie to właśnie ta warstwa: wychodzą z bieguna **N**, zataczają łuk i wracają do bieguna **S**.'
+    state: { ksztalt: magnes-stol }
+  - title: Pole jest dookoła
+    text: 'Takie same linie biegną też nad magnesem, pod nim, przed nim i za nim. **Pole magnetyczne wypełnia całą przestrzeń wokół magnesu.** Przy biegunach linie są najgęstsze – tam pole jest najsilniejsze.'
+    state: { ksztalt: magnes-przestrzen }
+```
+
 ```callout
 kind: uwaga
 title: Bieguny to nie ładunki

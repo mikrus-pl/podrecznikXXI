@@ -38,8 +38,17 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 Ten sam silnik rysuje ilustracje w lekcjach – sam kształt, bez planety i postaci (`mode: "figure"`).
 
 - `ParticleFigure.tsx` – komponent: lista kształtów (`figures`) i bieżący (`current`); zmiana to przemiana cząstek.
-- Scena lekcji to kilka linijek: `scenes/<przedmiot>/<nazwa>-z-czastek.scene.tsx` czyta krok przewodnika
+- Scena lekcji – `scenes/<przedmiot>/<nazwa>-z-czastek.scene.tsx` – czyta krok przewodnika
   (`useSceneValue("ksztalt", …)`) i przekazuje nazwę kształtu. W YAML-u lekcji: `steps` z `state: { ksztalt: … }`.
+- **Gdzie trzymać kształty.** Nowe kształty do lekcji pisz **w pliku sceny** i przekaż je komponentowi
+  w `shapes` (wzór: `scenes/fizyka/galaktyki-z-czastek.scene.tsx`). Ładują się wtedy tylko z tą lekcją, a paczka
+  strony głównej nie rośnie. Do `forms.ts` trafiają wyłącznie kształty sceny otwarcia i ich warianty
+  (np. `magnes-stol`), bo korzystają z tych samych generatorów.
+- **Bryły potrzebują większych cząstek.** Cząstka o `size: 1` ma na ekranie ok. 2 px. Linie, rurki i chmury
+  wyglądają dobrze przy 0,4–0,9, ale duża gładka powierzchnia (krwinka, chromosom, płat jądra) przy takich
+  rozmiarach jest rzadką siatką kropek – daj jej 1,3–1,9 i normalne (`n`), żeby była cieniowana.
+- **Wklęsłości i przekroje.** Samo światło słabo pokazuje wgłębienie; pomaga przyciemnienie go (mniejszy `size`)
+  i osobny krok z przekrojem – wzór: krwinka czerwona w `scenes/biologia/krwinki-z-czastek.scene.tsx`.
 - **Rodzina kształtów** (`family` w `HERO_SHAPES`): warianty tego samego rysunku budowane z tym samym ziarnem –
   cząstka nr k jest w każdym wariancie tą samą cząstką, więc przejście jest płynne, bez wiru (helisa DNA rozkręca
   się w drabinę, w neuronie zapalają się dendryty albo akson, w fali – jedno z pól).
@@ -48,7 +57,8 @@ Ten sam silnik rysuje ilustracje w lekcjach – sam kształt, bez planety i post
 - W lekcji kształt nie może wprowadzać w błąd przez ruch: np. fala ma tam stałe ustawienie
   (pole elektryczne w pionie), a w scenie otwarcia obraca się dla efektu.
 
-Gotowe: `chemia/atom-z-czastek`, `biologia/dna-z-czastek`, `biologia/neuron-z-czastek`, `fizyka/fala-z-czastek`.
+Gotowe: `chemia/atom-z-czastek`, `biologia/dna-z-czastek`, `biologia/neuron-z-czastek`, `fizyka/fala-z-czastek`,
+`fizyka/magnes-z-czastek`, `fizyka/galaktyki-z-czastek`, `biologia/krwinki-z-czastek`, `biologia/chromosomy-z-czastek`.
 
 ## Zasady
 

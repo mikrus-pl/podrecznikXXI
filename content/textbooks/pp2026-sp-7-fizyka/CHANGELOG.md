@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.7.0] – 2026-11-29
+
+### Dodano
+- „Magnes, kompas i prąd: pole magnetyczne”: nowy rysunek z cząstek „Pole magnesu nie jest płaskie” (scena `fizyka/magnes-z-czastek`) – najpierw jedna warstwa linii pola (tyle pokazują kompasy i opiłki na stole), potem linie we wszystkich kierunkach wokół magnesu.
+
 ## [0.6.0] – 2026-11-29
 
 ### Dodano

@@ -24,8 +24,13 @@ export interface StageRect {
 }
 
 export interface HeroEngineOptions {
-  /** identyfikatory rysunków w kolejności pokazywania (klucze `HERO_SHAPES`) */
+  /** identyfikatory rysunków w kolejności pokazywania (klucze `shapes`, a gdy tam ich nie ma – `HERO_SHAPES`) */
   figures: string[];
+  /**
+   * Kształty przyniesione z zewnątrz. Sceny lekcji trzymają swoje kształty u siebie (`scenes/<przedmiot>/`),
+   * dzięki czemu nie trafiają do paczki ładowanej na stronie głównej.
+   */
+  shapes?: Record<string, HeroShape>;
   reducedMotion: boolean;
   /** `settled` = rysunek już ułożony; false = właśnie zaczął się układać. */
   onForm(index: number, settled: boolean): void;
@@ -125,7 +130,7 @@ export class HeroEngine {
   ) {
     this.world = opts.mode !== "figure";
     this.forms = opts.figures.map((id) => {
-      const shape = HERO_SHAPES[id];
+      const shape = opts.shapes?.[id] ?? HERO_SHAPES[id];
       if (!shape) throw new Error(`Nieznany rysunek sceny: ${id}`);
       return shape;
     });

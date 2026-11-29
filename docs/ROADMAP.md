@@ -2,8 +2,8 @@
 
 Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
 (15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **15 podręczników** i **609 lekcji**, z czego **564**
-mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 299 scen (matematyka 125, fizyka 66,
-biologia 74, chemia 34). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
+mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 303 scen (matematyka 125, fizyka 68,
+biologia 76, chemia 34). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
 sprawdziany i próbny egzamin ósmoklasisty. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
 `/mapa` w portalu.
 

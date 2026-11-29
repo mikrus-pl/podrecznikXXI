@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.0] – 2026-11-29
+
+### Dodano
+- „Krew – tkanka, która płynie”: nowy rysunek z cząstek „Krwinki w trzech wymiarach” (scena `biologia/krwinki-z-czastek`) – krwinka czerwona jako dwuwklęsły krążek, ta sama krwinka w przekroju, krwinka biała z płatowatym jądrem i wszystkie trzy elementy krwi w prawdziwej skali rozmiarów.
+
 ## [0.4.0] – 2026-11-29
 
 ### Dodano

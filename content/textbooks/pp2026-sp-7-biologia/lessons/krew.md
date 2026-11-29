@@ -106,6 +106,28 @@ parts:
     text: Płynna substancja międzykomórkowa krwi. Na wyschniętym rozmazie widać tylko jasne tło między krwinkami.
 ```
 
+Pod mikroskopem krwinki wyglądają jak płaskie plamki. A jaki kształt mają naprawdę?
+
+```scene
+model: biologia/krwinki-z-czastek
+title: Krwinki w trzech wymiarach
+caption: 'Rysunek z cząstek światła – do oglądania; możesz go złapać i obrócić. Barwy są umowne: ciepły odcień to krwinki czerwone, żółtozielony – jądro komórkowe.'
+height: 440
+steps:
+  - title: Krwinka czerwona
+    text: 'To **krążek wklęsły z obu stron** – z wgłębieniem u góry i takim samym od spodu, ale bez dziurki na wylot. Obróć rysunek i obejrzyj go z drugiej strony.'
+    state: { ksztalt: krwinka-czerwona }
+  - title: Ta sama krwinka w przekroju
+    text: 'Przecinamy krążek na pół. Teraz widać to wyraźnie: przy brzegu jest **gruby**, a w środku około trzy razy **cieńszy**. W środku nie ma jądra – całe wnętrze wypełnia hemoglobina.'
+    state: { ksztalt: krwinka-przekroj }
+  - title: Krwinka biała
+    text: 'Jest prawie kulista i ma **jądro** – tutaj podzielone na trzy płaty połączone cienkimi mostkami. Przez przezroczystą błonę widać je w środku komórki.'
+    state: { ksztalt: krwinka-biala }
+  - title: Wszystkie trzy obok siebie
+    text: 'Tu rozmiary są prawdziwe: krwinka biała jest największa, czerwone są od niej mniejsze, a drobne okruchy to **płytki krwi**. Liczby już nie: w kropli krwi na jedną krwinkę białą przypada kilkaset czerwonych.'
+    state: { ksztalt: krew-w-skali }
+```
+
 ### 1. Krwinki czerwone (erytrocyty) – kurierzy tlenu
 
 W jednej maleńkiej kropli krwi o objętości $1\ \text{mm}^3$ (wielkości łebka szpilki) pływa aż **4,5–5,5 miliona erytrocytów**! To one nadają krwi czerwony kolor.

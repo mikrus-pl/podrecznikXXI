@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.4.0] – 2026-11-29
+
+### Dodano
+- „Układ Słoneczny, Galaktyka i miliardy innych światów” (`t-5-2`): nowy rysunek z cząstek „Trzy kształty galaktyk” (scena `fizyka/galaktyki-z-czastek`) – spiralna w proporcjach Drogi Mlecznej z zaznaczonym miejscem Słońca, eliptyczna i nieregularna.
+
 ## [0.3.1] – 2026-11-29
 
 ### Poprawiono

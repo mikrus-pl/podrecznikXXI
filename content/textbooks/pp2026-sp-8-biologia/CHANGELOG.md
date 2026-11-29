@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-11-29
+
+### Dodano
+- „Dziedziczenie płci, choroby genetyczne i poradnictwo”: nowy rysunek z cząstek „Dwudziesta trzecia para: XX albo XY” (scena `biologia/chromosomy-z-czastek`) – dwa chromosomy X, a w drugim kroku X i około trzy razy krótszy Y; wyjaśnienie, że nazwy chromosomów nie pochodzą od kształtu.
+
 ## [0.3.0] – 2026-11-29
 
 ### Dodano

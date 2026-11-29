@@ -414,8 +414,14 @@ function pyramid(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── pole magnesu ───────────────────────── */
 
-function magnet(n: number, r: Rng): Cloud {
+/**
+ * `view`: `obrot` – scena otwarcia; `stol` i `przestrzen` – lekcja o magnesie. W lekcji linie leżą w trzech
+ * płaszczyznach, z których jedna jest pozioma: w ujęciu `stol` świeci tylko ona (tyle widać na stole z kompasami
+ * i opiłkami), w ujęciu `przestrzen` – wszystkie (pole otacza magnes ze wszystkich stron).
+ */
+function magnet(n: number, r: Rng, view: "obrot" | "stol" | "przestrzen" = "obrot"): Cloud {
   const b = new CloudBuilder();
+  const lesson = view !== "obrot";
   const hx = 0.56;
   const hy = 0.17;
   const bar = roundBox([0, 0, 0], [hx, hy, hy], 0.04);
@@ -439,13 +445,21 @@ function magnet(n: number, r: Rng): Cloud {
     const x = rad * Math.cos(th);
     const rho = rad * Math.sin(th);
     if (Math.abs(x) < hx + 0.02 && rho < hy + 0.02) continue;
-    const phi = ((Math.floor(r() * planes) + (li % 2) * 0.5) / planes) * TAU;
+    const pi = Math.floor(r() * planes);
+    const phi = ((pi + (lesson ? 0 : (li % 2) * 0.5)) / planes) * TAU;
     const fade = Math.min(1, (lim - rad) / 0.35);
-    b.add([x + gauss(r) * 0.005, rho * Math.cos(phi) + gauss(r) * 0.005, rho * Math.sin(phi) + gauss(r) * 0.005], {
+    // w lekcji półpłaszczyzny nr 0 i 3 leżą poziomo („na stole”)
+    const on = view !== "stol" || pi % 3 === 0;
+    const c = rho * Math.cos(phi);
+    const sn = rho * Math.sin(phi);
+    const jx = gauss(r) * 0.005;
+    const jy = gauss(r) * 0.005;
+    const jz = gauss(r) * 0.005;
+    b.add(lesson ? [x + jx, sn + jy, c + jz] : [x + jx, c + jy, sn + jz], {
       u: th / Math.PI + li * 0.37,
-      flow: 1.14,
+      flow: on ? 1.14 : 0,
       tone: 0.04,
-      size: 0.3 + 0.34 * fade,
+      size: (0.3 + 0.34 * fade) * (on ? (view === "stol" ? 1.3 : 1) : 0.42),
     });
   }
   while (b.length < n) {
@@ -472,6 +486,10 @@ const ROT = {
   neuron: (t: number) => mul3(rotY(0.5 * Math.sin(t * 0.21)), rotX(0.16 * Math.sin(t * 0.16))),
   // w lekcji fala nie obraca się wokół osi: pole elektryczne zostaje w pionie („w górę, w dół”), magnetyczne w poziomie
   falaStala: (t: number) => mul3(rotX(0.3), rotY(-0.55 + 0.14 * Math.sin(t * 0.3))),
+  // magnes w lekcji: biegun N zostaje po prawej, patrzymy lekko z góry (na „stół”); w ujęciu przestrzennym magnes
+  // dodatkowo kołysze się wokół własnej osi – widać, że linie pola są też nad nim i pod nim
+  magnesStol: (t: number) => mul3(rotX(0.5), rotY(0.2 * Math.sin(t * 0.21))),
+  magnesPrzestrzen: (t: number) => mul3(rotX(0.5), mul3(rotY(0.2 * Math.sin(t * 0.21)), rotX(0.62 * Math.sin(t * 0.27)))),
 };
 
 export const HERO_SHAPES: Record<string, HeroShape> = {
@@ -496,4 +514,6 @@ export const HERO_SHAPES: Record<string, HeroShape> = {
   "fala-eb": { build: wave, rot: ROT.falaStala, family: "fala" },
   "neuron-dendryty": { build: (n, r) => neuron(n, r, "dendryty"), rot: ROT.neuron, family: "neuron" },
   "neuron-akson": { build: (n, r) => neuron(n, r, "akson"), rot: ROT.neuron, family: "neuron" },
+  "magnes-stol": { build: (n, r) => magnet(n, r, "stol"), rot: ROT.magnesStol, family: "magnes-lekcja" },
+  "magnes-przestrzen": { build: (n, r) => magnet(n, r, "przestrzen"), rot: ROT.magnesPrzestrzen, family: "magnes-lekcja" },
 };
