@@ -6,6 +6,23 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne w lekcjach rozdziałów 2–6** (wszystkie SVG, bez three.js; każda z przewodnikiem krok po kroku i trybem „Odkrywaj”):
+  - **Tkanki, narządy, układy:** `biologia/mikroskop-tkanek` – wirtualny mikroskop z 12 preparatami (obiektywy 4×/10×/40×, ostrość, trzy barwniki, tryb „rozpoznaj preparat”) w sześciu lekcjach o tkankach; `biologia/mapa-narzadow` (przód, tył, warstwy, praca układów przy wysiłku); `biologia/gamety` w lekcji o komórkach macierzystych i rozrodczych.
+  - **Pokarm, tlen i ruch:** `biologia/talerz-skladnikow`, `biologia/podroz-kesa` (droga pokarmu, „nożyczki” enzymów, kosmek), `biologia/mechanika-oddechu` (przepona, żebra, ciśnienie w płucach, wymiana gazowa w pęcherzyku), `biologia/serce-pompa` (fazy cyklu, zastawki, obieg mały i duży), `biologia/oddychanie-komorkowe`, `biologia/kosc-laboratorium` (szkielet, kręgosłup, kość długa, kości po occie i wyprażeniu, wzrost kości), `biologia/ramie-miesnie` (staw, biceps i triceps, mięśnie jako źródło ciepła), `biologia/tetno-po-wysilku` (pomiar tętna i oddechów, wykres wyników); `transport-we-krwi` z nowymi przewodnikami.
+  - **Sterowanie i zmysły:** `biologia/mozgowie` (budowa układu nerwowego, kierunek impulsów, części mózgowia, ośrodki odruchów), `biologia/rytm-dobowy` (melatonina i światło ekranu przed snem), `biologia/oko-przekroj` (bieg promieni, akomodacja, czopki i pręciki, wady wzroku i okulary), `biologia/ucho-przekroj` (droga dźwięku, ślimak, komórki rzęsate i hałas, kanał półkolisty), `biologia/zmysly-razem` (równowaga z zamkniętymi oczami, smak przy zatkanym nosie).
+  - **Homeostaza:** `biologia/skora-termostat` (przekrój skóry i termoregulacja, UV i krem z filtrem, bilans wodny, zasada ABCDE), `biologia/dotyk-dwa-punkty` (cyrkiel na skórze, pola receptorów), `biologia/nefron`, `biologia/insulina-glukagon` (posiłek, głód, trening, insulinooporność), `biologia/gruczoly-dokrewne` (hormon i receptor – klucz i zamek); `sprzezenie-zwrotne` z nowym przewodnikiem.
+  - **Rozmnażanie, dojrzewanie i zdrowie:** `biologia/dojrzewanie-os`, `biologia/uklad-rozrodczy`, `biologia/gamety` (gamety w prawdziwej skali, 23 + 23 = 46, bariera łożyskowa, cykl miesiączkowy), `biologia/wymiary-zdrowia`, `biologia/drogi-zakazenia`, `biologia/gaz-i-hamulec` (autonomiczny układ nerwowy, substancje), `biologia/sygnaly-ostrzegawcze`; sceny odporności z liceum (m.in. `odpornosc-populacyjna`) z przewodnikami dla klasy VII.
+  - **Powtórki i projekt:** istniejące sceny z przewodnikami „przypomnij → sprawdź”, które nie zdradzają odpowiedzi do zadań z tej samej lekcji – `mikroskop-tkanek` w trybie „rozpoznaj”, `transport-we-krwi`, `luk-odruchowy`, `skora-termostat` i `insulina-glukagon` (dwie pętle homeostazy), `wymiary-zdrowia` w projekcie prozdrowotnym.
+- Sceny ma teraz 56 z 62 jednostek; bez sceny zostają tylko sprawdziany.
+
+### Zmieniono
+
+- *Nerki i wydalanie*: poprawiony błąd rachunkowy – przy 180 l moczu na dobę organizm wyschnąłby „w ciągu kilku godzin”, a nie „w kilka minut”.
+
 ## [0.2.0] – 2026-11-28
 
 ### Dodano

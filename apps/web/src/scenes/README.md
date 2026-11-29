@@ -115,7 +115,10 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   Animacja po zmianie stanu ma się sama zatrzymać (scena w spoczynku nie zużywa procesora).
 - **Przycisk, który uruchamia animację, musi ją też zatrzymać.** Jeśli przebieg trwa dłużej niż ok. 2 s, przycisk
   w trakcie zmienia się w „pauza” (albo „stop” – np. dla dźwięku), po pauzie w „dalej”, a po końcu wraca do swojej
-  nazwy. Gotowe odtwarzacze: `usePlayer` w `fizyka/rozpad-jadra-wspolne.tsx`, `usePlayhead` w `fizyka/kolejka-energii-wspolne.tsx`.
+  nazwy. Gotowe odtwarzacze: `usePlayer` w `fizyka/rozpad-jadra-wspolne.tsx`, `usePlayhead` w `fizyka/kolejka-energii-wspolne.tsx`,
+  `useRun` + przycisk SVG `Btn` w `fizyka/dzialo-newtona-wspolne.tsx`, `usePlay` (start / pauza / dalej / od nowa)
+  + `Guzik` w `biologia/kosc-laboratorium-wspolne.tsx` – wszystkie bez three.js. Nie pisz kolejnego; jeśli żaden
+  nie pasuje, rozszerz najbliższy o opcję z zachowaniem dotychczasowego działania.
 - **Przygaszanie robi zestaw.** `SvgPart` sam przygasza elementy poza fokusem i wyborem (klasa `is-dimmed`).
   Nie dokładaj wewnątrz `SvgPart` własnego `opacity` zależnego od `scene.active`/`scene.focus` – oba przyciemnienia
   się mnożą i liczby poza fokusem znikają.

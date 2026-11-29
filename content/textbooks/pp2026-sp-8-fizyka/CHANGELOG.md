@@ -2,6 +2,22 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.3.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne w lekcjach z dopisanych rozdziałów** (wszystkie SVG, bez three.js; każda z przewodnikiem krok po kroku i trybem „Odkrywaj”):
+  - **Siły, ruch i energia:** `fizyka/sily-wokol-nas`, `fizyka/silomierz-planety` (masa a ciężar na planetach), `fizyka/wozek-sily` (zasady dynamiki, siła wypadkowa), `fizyka/ruch-wykresy` (ruch z wykresami s(t) i v(t)), `fizyka/przemiany-energii` (łańcuchy przemian jak wykres Sankeya), `fizyka/archimedes`, `fizyka/cisnienie` (śnieg i narty, głębokość, prasa, szklanka, słomka, wysokość), `fizyka/dzwignia` (równowaga, złota zasada mechaniki); istniejące sceny `kolejka-energii`, `spadanie` i sceny pracy i mocy z nowymi przewodnikami.
+  - **Prąd elektryczny:** `fizyka/charakterystyki-iu` (wykres I(U) na żywo dla opornika, żarówki i diod LED, opornik ochronny), `fizyka/multimetr-i-probnik` (gniazda i pokrętło miernika, typowe błędy podłączenia, przekrój próbnika z neonówką); `laboratorium-obwodow` i `rozdzielnica-domowa` z nowymi przewodnikami (przeciążenie B16, przebicie na obudowę, PE i RCD).
+  - **Ziemia i Wszechświat:** `fizyka/skala-kosmosu` (od Ziemi do Andromedy, przełącznik „jedna skala”), `fizyka/tranzyt-planety` (krzywa blasku, głębokość dołka, okres, nachylenie orbity), `fizyka/dzialo-newtona` (rzut, orbita kołowa, elipsa, ucieczka; waga w windzie i na ISS), `fizyka/rozszerzanie-wszechswiata` (balon z galaktykami, widok z wybranej galaktyki); `widmo` i `efekt-cieplarniany` z nowymi przewodnikami.
+  - **Doświadczenia edukacyjne i projekty:** `fizyka/nocne-niebo` (prawdziwe położenia gwiazd nad Polską: kompas na niebie, adaptacja wzroku i zanieczyszczenie światłem, planeta na tle Lwa), `fizyka/uczciwe-badanie` (jedna zmienna naraz, powtarzanie pomiaru, średnia i niepewność z „wąsami”), `fizyka/projekt-mars` (czas lotu sygnału Ziemia–Mars i wybiórcze dane w debacie); istniejące sceny jako pokaz „przewidź → zobacz → wyjaśnij” (`archimedes`), audyt energetyczny domu (`rachunek-za-prad`), oryginał dla modelu (`tranzyt-planety`) i spacer po instalacji – tylko oglądamy (`rozdzielnica-domowa`).
+- Scenę ma teraz każda z 40 lekcji podręcznika.
+
+### Zmieniono
+
+- *Formy energii w przyrodzie i w urządzeniach* (t-3-9): w łańcuchu przemian lampki rowerowej energia cieplna nie jest już „trochę” – świecąca żarówka mocno się grzeje (tekst kroków i pozycja w zadaniu na kolejność).
+- *Ciśnienie: dlaczego narty nie zapadają się w śniegu?* (t-3-p1-3): narty rozkładają ciężar na powierzchnię „kilka razy”, a nie „kilkanaście razy” większą.
+
 ## [0.2.0] – 2026-11-28
 
 ### Dodano
