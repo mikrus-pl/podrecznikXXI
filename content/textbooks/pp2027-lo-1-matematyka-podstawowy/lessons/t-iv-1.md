@@ -228,21 +228,21 @@ pairs:
 title: 'Zadanie 1: Wysokość latarni z cienia'
 prompt: 'Osoba o wzroście $1{,}8\ \text{m}$ stoi w słoneczny dzień obok latarni i rzuca cień długości $2{,}4\ \text{m}$. W tym samym momencie cień latarni ma długość $10\ \text{m}$. Oblicz wysokość latarni.'
 hint: 'Ułóż proporcję: stosunek wysokości latarni do wzrostu osoby równa się stosunkowi długości ich cieni.'
-answer: 'Oznaczmy wysokość latarni przez $H$. Z podobieństwa trójkątów prostokątnych (cecha KK) mamy: $\frac{H}{1{,}8} = \frac{10}{2{,}4}$ Mnożymy obie strony przez $1{,}8$: $H = \frac{10 \cdot 1{,}8}{2{,}4} = \frac{18}{2{,}4} = \frac{180}{24} = 7{,}5\ \text{m}$ Latarnia ma wysokość **$7{,}5\ \text{m}$**.'
+answer: 'Oznaczmy wysokość latarni przez $H$. Z podobieństwa trójkątów prostokątnych (cecha KK) mamy: $\frac{H}{1{,}8} = \frac{10}{2{,}4}$. Mnożymy obie strony przez $1{,}8$: $H = \frac{10 \cdot 1{,}8}{2{,}4} = \frac{18}{2{,}4} = \frac{180}{24} = 7{,}5\ \text{m}$. Latarnia ma wysokość **$7{,}5\ \text{m}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Pola i obwody trójkątów podobnych'
 prompt: 'Trójkąt $T_1$ ma obwód $20\ \text{cm}$ i pole $18\ \text{cm}^2$. Trójkąt $T_2$ jest do niego podobny, a jego pole wynosi $50\ \text{cm}^2$. Oblicz obwód trójkąta $T_2$.'
 hint: 'Ze stosunku pól $\frac{P_2}{P_1}$ wyznacz najpierw $k^2$, potem spierwiastkuj, aby dostać skalę $k$, i dopiero wtedy pomnóż obwód przez $k$.'
-answer: 'Stosunek pól jest równy kwadratowi skali podobieństwa: $k^2 = \frac{P_2}{P_1} = \frac{50}{18} = \frac{25}{9}$ Ponieważ skala jest dodatnia ($k > 0$), wyciągamy pierwiastek: $k = \sqrt{\frac{25}{9}} = \frac{5}{3}$ Obwód rośnie $k$ razy, więc: $\text{Obw}_2 = \frac{5}{3} \cdot 20 = \frac{100}{3} = 33\frac{1}{3}\ \text{cm}$'
+answer: 'Stosunek pól jest równy kwadratowi skali podobieństwa: $k^2 = \frac{P_2}{P_1} = \frac{50}{18} = \frac{25}{9}$. Ponieważ skala jest dodatnia ($k > 0$), wyciągamy pierwiastek: $k = \sqrt{\frac{25}{9}} = \frac{5}{3}$. Obwód rośnie $k$ razy, więc: $\text{Obw}_2 = \frac{5}{3} \cdot 20 = \frac{100}{3} = 33\frac{1}{3}\ \text{cm}$.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Przekątne w trapezie'
 prompt: 'W trapezie $ABCD$ podstawy mają długości $|AB| = 12\ \text{cm}$ oraz $|CD| = 4\ \text{cm}$. Przekątne przecinają się w punkcie $S$, a pole trójkąta $CDS$ wynosi $5\ \text{cm}^2$. Oblicz pole trójkąta $ABS$.'
 hint: 'Trójkąty $ABS$ i $CDS$ są podobne (cecha KK). Znajdź skalę podobieństwa ze stosunku podstaw, a potem podnieś ją do kwadratu!'
-answer: 'Skala podobieństwa trójkąta $ABS$ do trójkąta $CDS$ wynosi $k = \frac{|AB|}{|CD|} = \frac{12}{4} = 3$. Zatem pole trójkąta $ABS$ jest $k^2 = 3^2 = 9$ razy większe od pola trójkąta $CDS$: $P_{ABS} = 9 \cdot 5 = 45\ \text{cm}^2$'
+answer: 'Skala podobieństwa trójkąta $ABS$ do trójkąta $CDS$ wynosi $k = \frac{|AB|}{|CD|} = \frac{12}{4} = 3$. Zatem pole trójkąta $ABS$ jest $k^2 = 3^2 = 9$ razy większe od pola trójkąta $CDS$: $P_{ABS} = 9 \cdot 5 = 45\ \text{cm}^2$.'
 ```
 
 ## Sprawdź się

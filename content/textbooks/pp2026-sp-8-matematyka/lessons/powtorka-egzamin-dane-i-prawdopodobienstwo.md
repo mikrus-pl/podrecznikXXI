@@ -206,8 +206,8 @@ parts:
 
 - **Reguła mnożenia:** jeśli pierwszy element pary wybieramy na $m$ sposobów, a drugi (niezależnie) na $n$ sposobów, to łącznie istnieje **$m \cdot n$** różnych par. Przy tworzeniu liczb dwucyfrowych pamiętaj, że **cyfra dziesiątek nie może być zerem**, a przy zapisie „o różnych cyfrach” liczba wyborów na drugim miejscu zmniejsza się o $1$.
 - **Prawdopodobieństwo zdarzenia $A$:**
-  $$P(A) = \frac{\text{liczba wyników sprzyjających zdarzeniu } A}{\text{liczba wszystkich możliwych równoprawdopodobnych wyników}}$$
-  Zawsze zachodzi $0 \le P(A) \le 1$. Zdarzenie niemożliwe ma prawdopodobieństwo $0$, a zdarzenie pewne – równe $1$. Przy dwukrotnym rzucie kostką wszystkich par wyników jest zawsze $6 \cdot 6 = 36$.
+  $$P(A) = \frac{\text{liczba wyników sprzyjających zdarzeniu } A}{\text{liczba wszystkich możliwych wyników}}$$
+  Ten wzór stosujemy, gdy wszystkie wyniki są jednakowo prawdopodobne. Zawsze zachodzi $0 \le P(A) \le 1$. Zdarzenie niemożliwe ma prawdopodobieństwo $0$, a zdarzenie pewne – równe $1$. Przy dwukrotnym rzucie kostką wszystkich par wyników jest zawsze $6 \cdot 6 = 36$.
 
 ## Zadanie interdyscyplinarne: energia słoneczna i ślad węglowy
 

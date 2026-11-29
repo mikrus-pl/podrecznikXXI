@@ -147,7 +147,7 @@ Wyobraź sobie, że masz $4$ jednakowe kwadratowe klocki (jak w grze Tetris). Mo
 - literę **T** (trzy w rzędzie i jeden na środku pod spodem),
 - schodek (dwa u góry i dwa przesunięte u dołu).
 
-Wszystkie te pięć figur ma zupełnie różne kształty, ale każda z nich składa się z dokładnie $4$ jednakowych kwadratów. Oznacza to, że **wszystkie mają dokładnie takie samo pole** – równe $4$ kwadratom jednostkowym!
+Każda z tych pięciu figur ma zupełnie inny kształt, a mimo to składa się z dokładnie $4$ jednakowych kwadratów. Oznacza to, że **wszystkie mają dokładnie takie samo pole** – równe $4$ kwadratom jednostkowym!
 
 To samo działa w drugą stronę: jeśli przetniesz papierowy prostokąt na dwa kawałki i ułożysz z nich nową figurę (bez nakładania kawałków na siebie), jej **pole w ogóle się nie zmieni**. Zmienia się tylko kształt!
 
@@ -219,7 +219,7 @@ answer: 'Skoro jedna duża płytka Mai ma takie pole jak $2$ małe płytki Kacpr
 ```
 
 ```reveal
-title: Zadanie 2 – latawiec z połówek kratki
+title: Zadanie 2 – domek z połówek kratki
 prompt: 'Hania narysowała na kartce w kratkę kształt przypominający domek. Dół to kwadrat o boku 4 kratek, a dach to trójkąt złożony z 2 całych kratek i 4 połówek kratki. Jakie pole (w kratkach) ma cały domek?'
 hint: Policz osobno kratki w kwadratowej ścianie i w dachu, pamiętając, że 2 połówki to 1 cała kratka.
 answer: 'Ściana domku to $4$ rzędy po $4$ kratki, czyli $4 \cdot 4 = 16$ kratek. Dach ma $2$ całe kratki oraz $4$ połówki, czyli $2 + 2 = 4$ kratki. Cały domek ma pole $16 + 4 = \mathbf{20}$ **kratek**.'

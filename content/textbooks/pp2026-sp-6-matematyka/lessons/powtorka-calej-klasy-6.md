@@ -144,7 +144,7 @@ Przed stacją z równaniem przypomnij sobie, jak zdejmuje się działania od ko�
 ```scene
 model: matematyka/wyrazenie-z-literami
 title: 'Przypomnij i sprawdź: równanie od końca'
-caption: 'W kroku z pytaniem pomyśl najpierw sam. Przyciskiem w scenie zdejmujesz ostatnie działanie z obu stron.'
+caption: 'W kroku z pytaniem najpierw pomyśl samodzielnie. Przyciskiem w scenie zdejmujesz ostatnie działanie z obu stron.'
 height: 460
 params: { tryb: rownanie, dzialania: '*2 +7 =19' }
 controls:

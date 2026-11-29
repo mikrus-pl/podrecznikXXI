@@ -257,7 +257,7 @@ answer: 'a) $T_1 = 18 + 273{,}15 = 291{,}15\ \text{K}$ oraz $T_2 = 23 + 273{,}15
 title: 'Zadanie 2: Zimna puchowa kurtka na wieszaku'
 prompt: 'Często mówimy potocznie, że „gruba kurtka puchowa grzeje”. Z punktu widzenia fizyki sama kurtka wisząca w szafie ma temperaturę pokojową i w ogóle nie wytwarza ciepła. Jak więc utrzymuje nasze ciało w cieple podczas mrozu $-15\ ^\circ\text{C}$?'
 hint: 'Pomyśl o tym, co jest głównym źródłem ciepła i jaką rolę pełni powietrze uwięzione między piórkami puchu.'
-answer: 'Źródłem ciepła jest **nasz organizm** (spalający energię chemiczną z pożywienia). Kurtka puchowa niczego nie „grzeje” – działa jako znakomity **izolator cieplny**. Puch więzi tysiące drobnych kieszonek **nieruchomego powietrza**, które bardzo słabo przewodzi ciepło i nie może swobodnie krążyć (brak konwekcji). Dzięki temu kurtka drastycznie spowalnia ucieczkę energii z naszego ciała na mróz.'
+answer: 'Źródłem ciepła jest **nasz organizm**, który w komórkach uwalnia energię chemiczną z pożywienia. Kurtka puchowa niczego nie „grzeje” – działa jako znakomity **izolator cieplny**. Puch więzi tysiące drobnych kieszonek **nieruchomego powietrza**, które bardzo słabo przewodzi ciepło i nie może swobodnie krążyć (brak konwekcji). Dzięki temu kurtka drastycznie spowalnia ucieczkę energii z naszego ciała na mróz.'
 ```
 
 ## Sprawdź się

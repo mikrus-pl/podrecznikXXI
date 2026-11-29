@@ -29,7 +29,7 @@ controls:
   - id: wiersz
     label: Sprawdzam
     type: choice
-    options: [{ value: '', label: '—' }, { value: ilosc, label: ilości }, { value: '1', label: kajzerki }, { value: '3', label: soki }, { value: razem, label: RAZEM }, { value: rabat, label: rabat }, { value: reszta, label: reszta }]
+    options: [{ value: '', label: '–' }, { value: ilosc, label: ilości }, { value: '1', label: kajzerki }, { value: '3', label: soki }, { value: razem, label: RAZEM }, { value: rabat, label: rabat }, { value: reszta, label: reszta }]
 steps:
   - title: Trzy części paragonu
     text: 'U góry **pozycje** – co kupiono. Niżej **suma** z rabatem, na końcu **gotówka i reszta**. Każdą liczbę da się sprawdzić.'

@@ -87,7 +87,7 @@ parts:
 ```callout
 kind: definicja
 title: Twierdzenie o kącie środkowym i kącie wpisanym
-text: 'Miara **kąta środkowego** jest **dwa razy większa** od miary **kąta wpisanego** opartego na tym samym łuku: $\alpha_{\text{śr}} = 2 \cdot \alpha_{\text{wp}}$ Wynikają stąd dwa natychmiastowe wnioski: **1)** wszystkie kąty wpisane oparte na tym samym łuku są sobie **równe**; **2)** **kąt wpisany oparty na średnicy (półokręgu) ma zawsze miarę $90^\circ$**, ponieważ kąt środkowy to kąt półpełny $180^\circ$, a jego połowa wynosi dokładnie $90^\circ$!'
+text: 'Miara **kąta środkowego** jest **dwa razy większa** od miary **kąta wpisanego** opartego na tym samym łuku: $\alpha_{\text{śr}} = 2 \cdot \alpha_{\text{wp}}$. Wynikają stąd dwa natychmiastowe wnioski: **1)** wszystkie kąty wpisane oparte na tym samym łuku są sobie **równe**; **2)** **kąt wpisany oparty na średnicy (półokręgu) ma zawsze miarę $90^\circ$**, ponieważ kąt środkowy to kąt półpełny $180^\circ$, a jego połowa wynosi dokładnie $90^\circ$!'
 ```
 
 Oto tajemnica stolarza ze wstępu! Gdy w zadaniu widzisz trójkąt wpisany w okrąg, którego jeden bok jest **średnicą**, od razu zaznaczaj przy trzecim wierzchołku kąt prosty $90^\circ$ – w jednej sekundzie otwiera to drogę do twierdzenia Pitagorasa i trygonometrii.
@@ -367,14 +367,14 @@ answer: '1. Kąt $\angle ACB$ jest wpisany i oparty na średnicy $AB$, więc **$
 title: 'Zadanie 2: Odcinek stycznej i twierdzenie Pitagorasa'
 prompt: 'Punkt $P$ leży w odległości $13\ \text{cm}$ od środka okręgu o promieniu $r = 5\ \text{cm}$. Z punktu $P$ poprowadzono dwie styczne do okręgu w punktach $A$ i $B$. Oblicz długość odcinków stycznych $|PA|$ i $|PB|$.'
 hint: 'Promień $OA$ jest prostopadły do stycznej $PA$, więc trójkąt $OAP$ jest prostokątny z przeciwprostokątną $OP = 13\ \text{cm}$.'
-answer: 'W trójkącie prostokątnym $OAP$ przeciwprostokątna ma długość $|OP| = 13\ \text{cm}$, a przyprostokątna $|OA| = 5\ \text{cm}$. Z twierdzenia Pitagorasa: $|PA|^2 + 5^2 = 13^2 \implies |PA|^2 = 169 - 25 = 144 \implies |PA| = 12\ \text{cm}$ Z twierdzenia o równych odcinkach stycznych mamy również **$|PB| = 12\ \text{cm}$**.'
+answer: 'W trójkącie prostokątnym $OAP$ przeciwprostokątna ma długość $|OP| = 13\ \text{cm}$, a przyprostokątna $|OA| = 5\ \text{cm}$. Z twierdzenia Pitagorasa: $|PA|^2 + 5^2 = 13^2 \implies |PA|^2 = 169 - 25 = 144 \implies |PA| = 12\ \text{cm}$. Z twierdzenia o równych odcinkach stycznych mamy również **$|PB| = 12\ \text{cm}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 3: Wycinamy kawałek pizzy – łuk i pole wycinka'
 prompt: 'Pizza ma średnicę $36\ \text{cm}$ i została pokrojona na $8$ równych kawałków. Oblicz kąt środkowy jednego kawałka, długość jego brzegu (łuku) oraz jego pole powierzchni (wynik zostaw z liczbą $\pi$).'
 hint: 'Uwaga na pułapkę: średnica to $36\ \text{cm}$, więc promień wynosi połowę tej liczby, czyli $r = 18\ \text{cm}$!'
-answer: 'Promień pizzy to $r = \frac{36}{2} = 18\ \text{cm}$. Jeden kawałek to $\frac{1}{8}$ całego koła, więc jego kąt środkowy to $\alpha = \frac{360^\circ}{8} = \mathbf{45^\circ}$. Długość łuku: $l = \frac{1}{8} \cdot 2\pi \cdot 18 = \frac{36\pi}{8} = \mathbf{4{,}5\pi\ \text{cm}}$ Pole wycinka: $P_w = \frac{1}{8} \cdot \pi \cdot 18^2 = \frac{324\pi}{8} = \mathbf{40{,}5\pi\ \text{cm}^2}$'
+answer: 'Promień pizzy to $r = \frac{36}{2} = 18\ \text{cm}$. Jeden kawałek to $\frac{1}{8}$ całego koła, więc jego kąt środkowy to $\alpha = \frac{360^\circ}{8} = \mathbf{45^\circ}$. Długość łuku: $l = \frac{1}{8} \cdot 2\pi \cdot 18 = \frac{36\pi}{8} = \mathbf{4{,}5\pi\ \text{cm}}$. Pole wycinka: $P_w = \frac{1}{8} \cdot \pi \cdot 18^2 = \frac{324\pi}{8} = \mathbf{40{,}5\pi\ \text{cm}^2}$.'
 ```
 
 ```flashcards

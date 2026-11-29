@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.5.1] – 2026-11-29
+
+### Poprawiono
+- „Fale mechaniczne i elektromagnetyczne”: fotony podczerwieni mają „zbyt małą energię” do rozerwania wiązań w DNA – „miliony razy za małą” dotyczy tylko fal radiowych i mikrofal; podczerwień wysyła „niemal każde ciało wokół nas (tym silniej, im ma wyższą temperaturę)” (było: „każde ciepłe ciało”).
+- „Energia wewnętrzna, ciepło i skale temperatur” (`t-iii-1`), zadanie 2: organizm „w komórkach uwalnia energię chemiczną z pożywienia” (było: „spalający energię chemiczną”); `t-ii-4`: bez „spalania energii” (2 miejsca).
+- `t-iii-5`: rozbite zdanie o pompie ciepła (53 słowa).
+- `t-i-2`: „sprawdź to samodzielnie” zamiast „sprawdź to sam”.
+
 ## [0.5.0] – 2026-11-28
 
 ### Dodano

@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.6.1] – 2026-11-29
+
+### Poprawiono
+- Interpunkcja po wzorach w ramkach i rozwiązaniach (kropka przed kolejnym zdaniem i na końcu, 29 miejsc): `funkcja-i-jej-wykres`, `logarytm`, `potegi-i-pierwiastki`, `podstawy-potegi-i-pierwiastki`, `t-i-11`, `t-ii-1`, `t-iv-1`, `t-iv-2`, `t-iv-4`.
+- `potegi-i-pierwiastki`: „pomnóż przez siebie cztery dwójki” (było: „pomnóż czwórkę dwójek”).
+- `logarytm`: uzasadnienie warunku $a > 0$ obejmuje też $a = 0$.
+
 ## [0.6.0] – 2026-11-28
 
 ### Dodano

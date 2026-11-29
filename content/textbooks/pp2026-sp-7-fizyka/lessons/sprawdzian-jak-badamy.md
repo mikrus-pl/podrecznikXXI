@@ -20,7 +20,7 @@ Przygotuj kartkę w kratkę, ołówek i kalkulator. Najpierw rozwiąż każde za
 ## Część 1: Zadania otwarte z rozwiązaniami
 
 ```reveal
-title: Zadanie 1 (wymagania 1.1, 1.2) – uczciwe doświadczenie z cukrem
+title: Zadanie 1 – uczciwe doświadczenie z cukrem
 prompt: |
   Maja chciała sprawdzić, czy w cieplejszej wodzie kostka cukru rozpuszcza się szybciej niż w zimnej. Zrobiła tak: wrzuciła małą kostkę cukru do 100 ml gorącej wody i mieszała łyżeczką, a dużą kostkę wrzuciła do 250 ml zimnej wody i nie mieszała. Pierwsza kostka rozpuściła się w 12 s, a druga w 140 s.
 
@@ -38,7 +38,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 2 (wymagania 1.2, 1.5) – termometr, paralaksa i niepewność
+title: Zadanie 2 – termometr, paralaksa i niepewność
 prompt: |
   **Część A.** Termometr zaokienny ma skalę od $-10\ \text{°C}$ do $50\ \text{°C}$. Między kreskami $20\ \text{°C}$ a $30\ \text{°C}$ znajduje się 5 równych odstępów.
   - Podaj zakres i działkę elementarną tego termometru.
@@ -62,7 +62,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 3 (wymaganie 1.3) – napraw tabelę i wybierz osie wykresu
+title: Zadanie 3 – napraw tabelę i wybierz osie wykresu
 prompt: |
   Kuba badał rozciąganie gumki pod wpływem zawieszanych mas i zanotował:
 
@@ -89,7 +89,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 4 (wymaganie 1.4) – deszczówka, zmiana i tempo zmiany
+title: Zadanie 4 – deszczówka, zmiana i tempo zmiany
 prompt: |
   Podczas letniej burzy mierzono wysokość poziomu wody w ogrodowej beczce co 10 minut:
 
@@ -111,7 +111,7 @@ answer: |
 ```
 
 ```reveal
-title: Zadanie 5 (wymagania 1.6, 1.7) – oceń notatkę i reklamę
+title: Zadanie 5 – oceń notatkę i reklamę
 prompt: |
   Oceń dwie krótkie sytuacje i napisz, co w nich poprawić:
   - **Sytuacja A:** W notatce z badania pytania „Czy węższa szklanka spowalnia stygnięcie wody?” Tymek zapisał tylko tabelę i wniosek: *„Po 15 minutach woda miała 64 °C i 56 °C”*.
@@ -149,10 +149,10 @@ items:
 
 ## Sprawdź się
 
-Rozwiąż 9 pytań testowych obejmujących wszystkie wymagania działu 1 (1.1–1.7).
+Rozwiąż 9 pytań testowych obejmujących cały dział.
 
 ```quiz
-title: Test końcowy – jak badamy świat (1.1–1.7)
+title: Test końcowy – jak badamy świat
 questions:
   - question: '1. Która para to poprawnie zapisane pytanie badawcze oraz sprawdzalna hipoteza?'
     options:

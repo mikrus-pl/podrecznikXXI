@@ -23,7 +23,7 @@ Dobre doświadczenie fizyczne przypomina precyzyjne śledztwo. Zanim w ogóle do
 
 Każde zjawisko w przyrodzie zachodzi w otoczeniu dziesiątek szczegółów: temperatury, oświetlenia, koloru przedmiotów, ich masy, kształtu czy pory dnia. Gdyby fizyka musiała uwzględniać wszystkie z nich jednocześnie, nie powstałby żaden użyteczny wzór. Sztuka polega na wyłowieniu **czynników istotnych** (takich, których zmiana wyraźnie wpływa na wynik) i odrzuceniu **czynników nieistotnych** (których wpływ jest zerowy albo pomijalnie mały w danych warunkach).
 
-Najpierw sprawdź to sam na wahadle – zmieniaj jedną rzecz naraz:
+Najpierw sprawdź to samodzielnie na wahadle – zmieniaj jedną rzecz naraz:
 
 ```scene
 model: fizyka/wahadlo

@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.3.1] – 2026-11-29
+
+### Poprawiono
+- Interpunkcja po wzorach w ramkach (kropka przed nowym zdaniem, przecinek przed „gdzie”): „Masa a ciężar” (`t-3-4`), „Prędkość, droga, czas i przyspieszenie” (`t-3-6`, 2 miejsca), „Siła zmienia ruch” (`t-3-7`, 2 miejsca), „Praca mechaniczna” (`t-3-8`, 3 miejsca).
+- `t-3-4`: „w **dokładnie tym samym** skafandrze” (bez powtórzenia), $g$ „w przybliżeniu” $9{,}81\ \text{N/kg}$ (było: „dokładnie około”), fiszka i tabela o ciężarze w rodzaju męskim („ma wartość około 6 razy mniejszą”, „jest ok. 6 razy mniejszy”).
+- `t-3-8`: mięśnie „zużywają energię chemiczną z jedzenia” (było: „spalając zapasy energii”), podpis sceny – pasek pokazuje, że mięśnie cały czas wydzielają ciepło.
+
 ## [0.3.0] – 2026-11-29
 
 ### Dodano

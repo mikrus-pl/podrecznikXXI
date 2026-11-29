@@ -260,7 +260,7 @@ pairs:
 title: 'Zadanie 1: Wartość liczbowa dla ujemnych danych'
 prompt: 'Oblicz wartość wyrażenia $3x^2 - 2xy + y^2$ dla $x = -2$ oraz $y = -5$.'
 hint: 'Wstaw każdą liczbę ujemną w osobnym nawiasie i pilnuj kolejności: najpierw potęgi, potem mnożenia, na końcu dodawanie i odejmowanie.'
-answer: 'Podstawiamy w nawiasach: $3 \cdot (-2)^2 - 2 \cdot (-2) \cdot (-5) + (-5)^2$ Obliczamy potęgi i iloczyn: $(-2)^2 = 4$, $(-5)^2 = 25$, a $2 \cdot (-2) \cdot (-5) = 20$. Podstawiamy wyniki: $3 \cdot 4 - 20 + 25 = 12 - 20 + 25 = 17$ Wartość wyrażenia wynosi **$17$**.'
+answer: 'Podstawiamy w nawiasach: $3 \cdot (-2)^2 - 2 \cdot (-2) \cdot (-5) + (-5)^2$. Obliczamy potęgi i iloczyn: $(-2)^2 = 4$, $(-5)^2 = 25$, a $2 \cdot (-2) \cdot (-5) = 20$. Podstawiamy wyniki: $3 \cdot 4 - 20 + 25 = 12 - 20 + 25 = 17$. Wartość wyrażenia wynosi **$17$**.'
 ```
 
 ```reveal
@@ -274,7 +274,7 @@ answer: 'Pierwsze równanie: $L_1 = 2 \cdot (-1) + 4 = -2 + 4 = 2$, a $P_1 = 2$ 
 title: 'Zadanie 3: Wyłączanie jednomianu z ułamkiem w głowie i sprawdzenie'
 prompt: 'Wyłącz możliwie największy wspólny jednomian poza nawias z wyrażenia $18a^3b^2 - 12a^2b^3 + 6a^2b^2$.'
 hint: 'Znajdź NWD liczb $18, 12, 6$ oraz najniższą potęgę $a$ i najniższą potęgę $b$ występującą we wszystkich trzech wyrazach.'
-answer: 'NWD liczb $18, 12, 6$ to $6$. Najniższa potęga litery $a$ to $a^2$, a litery $b$ to $b^2$. Wyłączamy więc $6a^2b^2$: $18a^3b^2 - 12a^2b^3 + 6a^2b^2 = 6a^2b^2(3a - 2b + 1)$ Nie zapomnij o $+1$ na końcu nawiasu! Szybkie wymnożenie potwierdza, że wszystkie trzy składniki wracają dokładnie na swoje miejsce.'
+answer: 'NWD liczb $18, 12, 6$ to $6$. Najniższa potęga litery $a$ to $a^2$, a litery $b$ to $b^2$. Wyłączamy więc $6a^2b^2$: $18a^3b^2 - 12a^2b^3 + 6a^2b^2 = 6a^2b^2(3a - 2b + 1)$. Nie zapomnij o $+1$ na końcu nawiasu! Szybkie wymnożenie potwierdza, że wszystkie trzy składniki wracają dokładnie na swoje miejsce.'
 ```
 
 ```flashcards

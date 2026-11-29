@@ -18,7 +18,7 @@ title: Chcesz na minutę odświeżyć podstawy?
 text: 'Jeśli czujesz, że nawiasy, znaki typu $(-2)^2$ kontra $-2^2$, ułamki albo samo znaczenie potęg i pierwiastków zdążyły wyparować z głowy – nie musisz udawać, że pamiętasz. Zajrzyj najpierw na chwilę do lekcji [Potęgi, pierwiastki i łączenie wszystkiego w jednym wzorze](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-potegi-i-pierwiastki) lub [Nawiasy, kolejność działań i ułamki bez paniki](/lekcja/pp2027-lo-1-matematyka-podstawowy/podstawy-nawiasy-i-kolejnosc). W każdej chwili możesz też najechać na podkreślone kropkami pojęcie w tekście, żeby zobaczyć jego krótką definicję.'
 ```
 
-W szkole podstawowej potęga $2^4$ oznaczała prosty skrót: pomnóż czwórkę dwójek, czyli $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Taka definicja działa świetnie dla liczb naturalnych, ale przestaje cokolwiek znaczyć, gdy w wykładniku pojawia się zero ($2^0$), liczba ujemna ($2^{-3}$) albo ułamek ($2^{\frac{1}{2}}$). Przecież nie da się „pomnożyć liczby przez siebie minus trzy razy” albo „pół raza”.
+W szkole podstawowej potęga $2^4$ oznaczała prosty skrót: pomnóż przez siebie cztery dwójki, czyli $2 \cdot 2 \cdot 2 \cdot 2 = 16$. Taka definicja działa świetnie dla liczb naturalnych, ale przestaje cokolwiek znaczyć, gdy w wykładniku pojawia się zero ($2^0$), liczba ujemna ($2^{-3}$) albo ułamek ($2^{\frac{1}{2}}$). Przecież nie da się „pomnożyć liczby przez siebie minus trzy razy” albo „pół raza”.
 
 Matematycy nie wymyślili tych wzorów po to, żeby utrudnić życie uczniom. Ustalili je w **jedyny możliwy sposób**, który sprawia, że najważniejsze prawo mnożenia potęg o tej samej podstawie działa zawsze bez żadnych wyjątków:
 
@@ -137,7 +137,7 @@ Teraz porównanie jest natychmiastowe i oczywiste: skoro $2^{60} < 2^{63}$, to $
 title: 'Zadanie 1: Zamiana na jedną potęgę dwójki'
 prompt: 'Zapisz wyrażenie $\frac{8^2 \cdot \sqrt{2}}{4^{-1}}$ w postaci jednej potęgi liczby $2$.'
 hint: 'Zamień każdą liczbę na potęgę dwójki: $8 = 2^3$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4 = 2^2$.'
-answer: 'Mamy $8^2 = (2^3)^2 = 2^6$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4^{-1} = (2^2)^{-1} = 2^{-2}$. Podstawiamy do ułamka: $$\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}} = \frac{2^{6 + \frac{1}{2}}}{2^{-2}} = 2^{6{,}5 - (-2)} = 2^{8{,}5} = 2^{\frac{17}{2}}$$ Zwróć uwagę na odejmowanie ujemnego wykładnika w mianowniku: $6{,}5 - (-2) = 8{,}5$.'
+answer: 'Mamy $8^2 = (2^3)^2 = 2^6$, $\sqrt{2} = 2^{\frac{1}{2}}$ oraz $4^{-1} = (2^2)^{-1} = 2^{-2}$. Podstawiamy do ułamka: $$\frac{2^6 \cdot 2^{\frac{1}{2}}}{2^{-2}} = \frac{2^{6 + \frac{1}{2}}}{2^{-2}} = 2^{6{,}5 - (-2)} = 2^{8{,}5} = 2^{\frac{17}{2}}$$. Zwróć uwagę na odejmowanie ujemnego wykładnika w mianowniku: $6{,}5 - (-2) = 8{,}5$.'
 ```
 
 ```reveal

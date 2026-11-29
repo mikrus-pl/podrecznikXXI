@@ -158,13 +158,13 @@ title: 'Metoda cebuli: rozplątujemy złożone wyrażenie krok po kroku'
 steps:
   - icon: 🧅
     title: 'Warstwa 1: środki wszystkich „paczek” (nawiasy i wnętrze pierwiastka)'
-    text: 'W nawiasie mamy $5 - 2 = 3$. Pod daszkiem pierwiastka mamy $9 + 16 = 25$. Nasze wyrażenie robi się od razu prostsze: $$\frac{3 \cdot 3^2 - \sqrt{25}}{-2^2 + 9}$$'
+    text: 'W nawiasie mamy $5 - 2 = 3$. Pod daszkiem pierwiastka mamy $9 + 16 = 25$. Nasze wyrażenie robi się od razu prostsze: $$\frac{3 \cdot 3^2 - \sqrt{25}}{-2^2 + 9}$$.'
   - icon: ⚡
     title: 'Warstwa 2: potęgi i pierwiastki (uwaga na znak przy $-2^2$!)'
-    text: 'Liczymy wszystkie potęgi i pierwiastki: $3^2 = 9$, $\sqrt{25} = 5$, a w mianowniku $-2^2 = -4$ (brak nawiasu!). Podstawiamy wyniki: $$\frac{3 \cdot 9 - 5}{-4 + 9}$$'
+    text: 'Liczymy wszystkie potęgi i pierwiastki: $3^2 = 9$, $\sqrt{25} = 5$, a w mianowniku $-2^2 = -4$ (brak nawiasu!). Podstawiamy wyniki: $$\frac{3 \cdot 9 - 5}{-4 + 9}$$.'
   - icon: ✖️
     title: 'Warstwa 3: mnożenie i dzielenie wewnątrz licznika oraz mianownika'
-    text: 'W liczniku mnożymy przed odejmowaniem: $3 \cdot 9 = 27$. Mamy teraz: $$\frac{27 - 5}{-4 + 9}$$'
+    text: 'W liczniku mnożymy przed odejmowaniem: $3 \cdot 9 = 27$. Mamy teraz: $$\frac{27 - 5}{-4 + 9}$$.'
   - icon: ➕
     title: 'Warstwa 4: dodawanie, odejmowanie i na samym końcu dzielenie przez kreskę'
     text: 'Licznik daje $27 - 5 = 22$, a mianownik daje $-4 + 9 = 5$. Wynik to $\frac{22}{5} = 4\frac{2}{5} = 4{,}4$. Bez żadnej paniki!'

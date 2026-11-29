@@ -156,7 +156,11 @@ done: Metoda jednej porcji działa dla dowolnej liczby części!
 Wiemy, że suma kątów każdego trójkąta to $180^\circ$. Zatem:
 
 $$
-2x + 3x + 4x = 180^\circ \implies 9x = 180^\circ \implies x = 20^\circ
+\begin{aligned}
+2x + 3x + 4x &= 180^\circ \\
+9x &= 180^\circ \\
+x &= 20^\circ
+\end{aligned}
 $$
 
 Kąty tego trójkąta mają miary: $40^\circ$, $60^\circ$ oraz $80^\circ$ (suma: $40^\circ + 60^\circ + 80^\circ = 180^\circ$).

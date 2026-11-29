@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+- Neutralne zwroty do ucznia zamiast „sam” w podpisach scen: `powtorka-i-sprawdzian-pola-kl6`, `powtorka-calej-klasy-6`.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

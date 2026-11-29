@@ -51,7 +51,7 @@ steps:
     distance: 4.2
     state: { impuls: true, zwolnij: true }
   - title: Co biegnie dalej?
-    text: 'Za wstążkę biegnie tylko **zaburzenie kształtu** i niesiona przez nie **energia** – strzałka pokazuje jej kierunek. Kawałek sznura z ręki zostaje przy ręce.'
+    text: 'Dalej, za wstążką, biegnie już tylko **zaburzenie kształtu** i niesiona przez nie **energia** – strzałka pokazuje kierunek biegu fali. Kawałek sznura z ręki zostaje przy ręce.'
     focus: kierunek
     state: { impuls: true, zwolnij: false }
   - title: Ręka drga bez przerwy

@@ -97,7 +97,7 @@ steps:
     text: 'Im większa druga liczba skali, tym mniejszy rysunek. W skali 1 : 200 ściana 4 m to tylko $400 : 200 = 2$ cm.'
     state: { skala: 200, mierz: dlugosc, kierunek: rzecz }
   - title: Z planu do pokoju
-    text: 'Na planie 1 : 100 biurko ma 1,2 cm. Prawdziwe biurko: $1{,}2 \cdot 100 = 120$ cm. Teraz sam zmieniaj skalę i mierz!'
+    text: 'Na planie 1 : 100 biurko ma 1,2 cm. Prawdziwe biurko: $1{,}2 \cdot 100 = 120$ cm. Teraz Twoja kolej: zmieniaj skalę i mierz!'
     focus: biurko
     state: { skala: 100, mierz: biurko, kierunek: plan }
 parts:

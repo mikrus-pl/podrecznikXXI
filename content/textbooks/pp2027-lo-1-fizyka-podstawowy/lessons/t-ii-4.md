@@ -103,7 +103,7 @@ Teraz zagadka z plecakiem staje się krystalicznie przejrzysta! Sprawdźmy trzy 
 2. **Trzymanie plecaka w bezruchu**: działasz siłą $100\ \text{N}$ w górę, ale przemieszczenie wynosi $s = 0\ \text{m}$. Plecak nie zyskuje ani wysokości, ani prędkości ($\Delta E = 0$). Praca mechaniczna: **$W = 100\ \text{N} \cdot 0\ \text{m} = 0\ \text{J}$**.
 3. **Niesienie plecaka poziomo ze stałą prędkością**: siła Twojej ręki skierowana jest **pionowo w górę** (równoważy grawitację), a ruch odbywa się **poziomo** – czyli **prostopadle** do siły! Ani wysokość, ani prędkość plecaka się nie zmieniają ($\Delta E_p = 0$, $\Delta E_k = 0$), więc praca mechaniczna nad plecakiem wynosi **$W = 0\ \text{J}$**.
 
-**To dlaczego ręka i tak się męczy?!** Bo ludzki mięsień nie jest sztywnym stalowym hakiem. Aby utrzymać napięcie, miliony mikroskopijnych włókien mięśniowych nieustannie się kurczą i rozluźniają. Zużywają przy tym **energię chemiczną** z pożywienia i zamieniają ją niemal w całości w **ciepło** w Twoim ciele. Mięśnie spalają energię (dlatego czujesz wysiłek i ciepło), ale żadna część tej energii nie zostaje przekazana plecakowi jako energia mechaniczna!
+**To dlaczego ręka i tak się męczy?!** Bo ludzki mięsień nie jest sztywnym stalowym hakiem. Aby utrzymać napięcie, miliony mikroskopijnych włókien mięśniowych nieustannie się kurczą i rozluźniają. Zużywają przy tym **energię chemiczną** z pożywienia i zamieniają ją niemal w całości w **ciepło** w Twoim ciele. Organizm zużywa więc energię (dlatego czujesz wysiłek i ciepło), ale żadna część tej energii nie zostaje przekazana plecakowi jako energia mechaniczna!
 
 ```callout
 kind: uwaga
@@ -321,7 +321,7 @@ questions:
 ## Podsumowanie
 
 - **Praca mechaniczna** $W = F \cdot s$ (dla siły zgodnej z ruchem) jest fizycznym sposobem przekazywania energii układowi ($W = \Delta E$). Jej jednostką jest **dżul** ($\text{J}$).
-- Gdy ciało nie przemieszcza się ($s = 0$) lub gdy siła jest prostopadła do ruchu (np. niesienie plecaka poziomo ze stałą prędkością), praca mechaniczna wynosi $0\ \text{J}$ – mimo że mięśnie spalają energię chemiczną na ciepło.
+- Gdy ciało nie przemieszcza się ($s = 0$) lub gdy siła jest prostopadła do ruchu (np. niesienie plecaka poziomo ze stałą prędkością), praca mechaniczna wynosi $0\ \text{J}$ – mimo że mięśnie zamieniają energię chemiczną w ciepło.
 - Siła skierowana przeciwnie do ruchu (np. tarcie) wykonuje **pracę ujemną**, odbierając ciału energię mechaniczną.
 - **Moc** $P = \frac{W}{t} = \frac{\Delta E}{t}$ określa tempo wykonywania pracy (przekazywania energii). Jej jednostką jest **wat** ($1\ \text{W} = 1\ \text{J/s}$), a w technice używa się też kilowatów ($1\ \text{kW} = 1000\ \text{W}$) oraz koni mechanicznych ($1\ \text{KM} \approx 735{,}5\ \text{W}$).
 - Ta sama praca wykonana w krótszym czasie wymaga proporcjonalnie większej mocy.

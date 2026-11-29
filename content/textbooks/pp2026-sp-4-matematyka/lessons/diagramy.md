@@ -58,7 +58,7 @@ steps:
     focus: os
     state: { start: 30, wybor: '', porownaj: '4,0' }
   - title: Zawsze sprawdź początek osi
-    text: 'Wróćmy do zera. Zanim porównasz słupki, sprawdź, od jakiej liczby zaczyna się oś. Przesuń suwak sam i porównaj.'
+    text: 'Wróćmy do zera. Zanim porównasz słupki, sprawdź, od jakiej liczby zaczyna się oś. Przesuń suwak i porównaj.'
     state: { start: 0, wybor: '', porownaj: '4,1' }
 parts:
   - id: os

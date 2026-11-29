@@ -80,7 +80,11 @@ parts:
 Wystarczy rozpisać pierwszy przykład na pojedyncze dwójki i policzyć, ile ich w sumie stoi w jednym rządku:
 
 $$
-2^3 \cdot 2^4 = (\underbrace{2 \cdot 2 \cdot 2}_{3\ \text{dwójki}}) \cdot (\underbrace{2 \cdot 2 \cdot 2 \cdot 2}_{4\ \text{dwójki}}) = \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{3 + 4 = 7\ \text{dwójek}} = 2^7
+\begin{aligned}
+&2^3 \cdot 2^4 \\
+&= (\underbrace{2 \cdot 2 \cdot 2}_{3\ \text{dwójki}}) \cdot (\underbrace{2 \cdot 2 \cdot 2 \cdot 2}_{4\ \text{dwójki}}) \\
+&= \underbrace{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}_{3 + 4 = 7\ \text{dwójek}} = 2^7
+\end{aligned}
 $$
 
 Sprawdźmy na liczbach: $8 \cdot 16 = 128$, a $2^7 = 128$! Wszystko się zgadza – i teraz od razu widzisz, że $2^{15} \cdot 2^{20} = 2^{35}$!

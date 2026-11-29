@@ -15,7 +15,12 @@ keywords: [potęga potęgi, ten sam wykładnik, iloczyn potęg, iloraz potęg, w
 Spójrz na takie działanie: **$2^5 \cdot 5^5$**. Podstawy są różne ($2$ i $5$), więc reguła z poprzedniej lekcji tutaj nie pasuje. Czy trzeba liczyć $32 \cdot 3125$ w słupku? Wcale nie! Wystarczy połączyć dwójki i piątki w pary:
 
 $$
-2^5 \cdot 5^5 = (2 \cdot 2 \cdot 2 \cdot 2 \cdot 2) \cdot (5 \cdot 5 \cdot 5 \cdot 5 \cdot 5) = (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) = 10^5 = 100\,000
+\begin{aligned}
+&2^5 \cdot 5^5 \\
+&= (2 \cdot 2 \cdot 2 \cdot 2 \cdot 2) \cdot (5 \cdot 5 \cdot 5 \cdot 5 \cdot 5) \\
+&= (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \cdot (2 \cdot 5) \\
+&= 10^5 = 100\,000
+\end{aligned}
 $$
 
 Zajęło to trzy sekundy! W tej lekcji poznasz **trzy potężne reguły**, które zamykają cały zestaw praw działań na potęgach i zamieniają długie rachunki w eleganckie, jednolinijkowe przekształcenia.
@@ -77,7 +82,10 @@ parts:
 ```
 
 $$
-(2^3)^4 = 2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3 = 2^{3 + 3 + 3 + 3} = 2^{3 \cdot 4} = 2^{12}
+\begin{aligned}
+(2^3)^4 &= 2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3 \\
+&= 2^{3 + 3 + 3 + 3} = 2^{3 \cdot 4} = 2^{12}
+\end{aligned}
 $$
 
 Cztery paczki po trzy dwójki dają łącznie $4 \cdot 3 = 12$ dwójek! Reguła działa także dla wykładników ujemnych i zera:

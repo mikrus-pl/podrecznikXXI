@@ -128,7 +128,7 @@ tolerance: 0.01
 
 Wyobraź sobie, że przyglądasz się przez wielką lupę fragmentowi osi od $0,2$ do $0,3$. Ta krótka kreska ma długość $0,1$. Jeśli podzielimy ją na 10 równych kawałków, każdy nowy skok ma długość jednej setnej ($0,01$). Kolejne kreski to:
 
-$$0,20 \quad 0,21 \quad 0,22 \quad 0,23 \quad 0,24 \quad 0,25 \quad 0,26 \quad 0,27 \quad 0,28 \quad 0,29 \quad 0,30$$
+$0{,}20$; $0{,}21$; $0{,}22$; $0{,}23$; $0{,}24$; $0{,}25$; $0{,}26$; $0{,}27$; $0{,}28$; $0{,}29$; $0{,}30$.
 
 Widzisz, że **$0,25$** leży dokładnie w połowie drogi między $0,2$ a $0,3$! Sprawdź to teraz na osi, na której odcinek od $0$ do $1$ podzielono na **20 równych części** – co druga kreska to kolejna dziesiąta ($0,1, 0,2, 0,3\dots$), a pojedyncza mała działka ma długość połowy dziesiątej, czyli **$0,05$** ($\frac{1}{20}$).
 

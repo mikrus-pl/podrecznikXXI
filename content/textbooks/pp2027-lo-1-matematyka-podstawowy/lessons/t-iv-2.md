@@ -106,7 +106,7 @@ Większość błędów w trygonometrii bierze się z pomylenia dwóch przyprosto
 ```callout
 kind: definicja
 title: Sinus, cosinus i tangens kąta ostrego α
-text: 'W trójkącie prostokątnym, w którym $c$ to przeciwprostokątna, $a$ to przyprostokątna **naprzeciw** kąta ostrego $\alpha$, a $b$ to przyprostokątna **przy** kącie $\alpha$: $\sin\alpha = \frac{a}{c} = \frac{\text{naprzeciw }\alpha}{\text{przeciwprostokątna}} \qquad \cos\alpha = \frac{b}{c} = \frac{\text{przy }\alpha}{\text{przeciwprostokątna}} \qquad \operatorname{tg}\alpha = \frac{a}{b} = \frac{\text{naprzeciw }\alpha}{\text{przy }\alpha}$'
+text: 'W trójkącie prostokątnym, w którym $c$ to przeciwprostokątna, $a$ to przyprostokątna **naprzeciw** kąta ostrego $\alpha$, a $b$ to przyprostokątna **przy** kącie $\alpha$: $\sin\alpha = \frac{a}{c} = \frac{\text{naprzeciw }\alpha}{\text{przeciwprostokątna}} \qquad \cos\alpha = \frac{b}{c} = \frac{\text{przy }\alpha}{\text{przeciwprostokątna}} \qquad \operatorname{tg}\alpha = \frac{a}{b} = \frac{\text{naprzeciw }\alpha}{\text{przy }\alpha}$.'
 ```
 
 Zauważ dwie ważne własności, które natychmiast wynikają z tych definicji:
@@ -222,21 +222,21 @@ pairs:
 title: 'Zadanie 1: Na jakiej wysokości leci latawiec?'
 prompt: 'Dziecko puszcza latawiec na napiętym sznurku o długości $40\ \text{m}$. Sznurek tworzy z poziomą ziemią kąt $60^\circ$. Na jakiej wysokości (nad ręką dziecka) leci latawiec? Przyjmij $\sqrt{3} \approx 1{,}73$.'
 hint: 'Narysuj trójkąt prostokątny: sznurek ($40\ \text{m}$) jest przeciwprostokątną, a szukana wysokość $h$ leży **naprzeciw** kąta $60^\circ$. Która funkcja łączy bok naprzeciw kąta z przeciwprostokątną?'
-answer: 'Bok naprzeciw kąta i przeciwprostokątną łączy **sinus**: $\sin 60^\circ = \frac{h}{40}$ Z tabeli wiemy, że $\sin 60^\circ = \frac{\sqrt{3}}{2}$, więc: $\frac{\sqrt{3}}{2} = \frac{h}{40} \implies h = 40 \cdot \frac{\sqrt{3}}{2} = 20\sqrt{3}\ \text{m} \approx 20 \cdot 1{,}73 = 34{,}6\ \text{m}$ Latawiec leci na wysokości około **$34{,}6\ \text{m}$**.'
+answer: 'Bok naprzeciw kąta i przeciwprostokątną łączy **sinus**: $\sin 60^\circ = \frac{h}{40}$. Z tabeli wiemy, że $\sin 60^\circ = \frac{\sqrt{3}}{2}$, więc: $\frac{\sqrt{3}}{2} = \frac{h}{40} \implies h = 40 \cdot \frac{\sqrt{3}}{2} = 20\sqrt{3}\ \text{m} \approx 20 \cdot 1{,}73 = 34{,}6\ \text{m}$. Latawiec leci na wysokości około **$34{,}6\ \text{m}$**.'
 ```
 
 ```reveal
 title: 'Zadanie 2: Rampa pod kątem 30° i nachylenie dachu'
 prompt: 'Wejście do budynku znajduje się na wysokości $1{,}2\ \text{m}$ nad chodnikiem. Wyobraź sobie bardzo stromą zjeżdżalnię nachyloną do podłoża pod kątem $30^\circ$. Jaką długość ma sama zjeżdżalnia (przeciwprostokątna) oraz jak daleko od budynku sięga w poziomie (przyprostokątna przy $30^\circ$)?'
 hint: 'Wysokość $1{,}2\ \text{m}$ leży naprzeciw kąta $30^\circ$. Użyj $\sin 30^\circ$, żeby znaleźć przeciwprostokątną $c$, oraz $\operatorname{tg} 30^\circ$ (albo $\cos 30^\circ$), żeby znaleźć długość w poziomie $b$.'
-answer: 'Najpierw długość zjeżdżalni $c$: $\sin 30^\circ = \frac{1{,}2}{c} \implies \frac{1}{2} = \frac{1{,}2}{c} \implies c = 2{,}4\ \text{m}$ Teraz długość w poziomie $b$: $\operatorname{tg} 30^\circ = \frac{1{,}2}{b} \implies \frac{\sqrt{3}}{3} = \frac{1{,}2}{b} \implies b = \frac{3{,}6}{\sqrt{3}} = \frac{3{,}6\sqrt{3}}{3} = 1{,}2\sqrt{3}\ \text{m} \approx 2{,}08\ \text{m}$ (Zauważ, jak prosto to wyszło z połowy trójkąta równobocznego: bok przy $30^\circ$ jest zawsze $\sqrt{3}$ razy dłuższy od boku naprzeciw $30^\circ$, a przeciwprostokątna dokładnie $2$ razy dłuższa!)'
+answer: 'Najpierw długość zjeżdżalni $c$: $\sin 30^\circ = \frac{1{,}2}{c} \implies \frac{1}{2} = \frac{1{,}2}{c} \implies c = 2{,}4\ \text{m}$. Teraz długość w poziomie $b$: $\operatorname{tg} 30^\circ = \frac{1{,}2}{b} \implies \frac{\sqrt{3}}{3} = \frac{1{,}2}{b} \implies b = \frac{3{,}6}{\sqrt{3}} = \frac{3{,}6\sqrt{3}}{3} = 1{,}2\sqrt{3}\ \text{m} \approx 2{,}08\ \text{m}$. (Zauważ, jak prosto to wyszło z połowy trójkąta równobocznego: bok przy $30^\circ$ jest zawsze $\sqrt{3}$ razy dłuższy od boku naprzeciw $30^\circ$, a przeciwprostokątna dokładnie $2$ razy dłuższa!)'
 ```
 
 ```reveal
 title: 'Zadanie 3: Jedynka trygonometryczna w akcji'
 prompt: 'Kąt $\alpha$ jest ostry oraz $\cos\alpha = \frac{5}{13}$. Oblicz dokładne wartości $\sin\alpha$ oraz $\operatorname{tg}\alpha$.'
 hint: 'Podstaw $\cos\alpha = \frac{5}{13}$ do równania $\sin^2\alpha + \cos^2\alpha = 1$, a potem policz $\operatorname{tg}\alpha = \frac{\sin\alpha}{\cos\alpha}$.'
-answer: 'Z jedynki trygonometrycznej: $\sin^2\alpha = 1 - \left(\frac{5}{13}\right)^2 = 1 - \frac{25}{169} = \frac{144}{169}$ Ponieważ $\alpha$ jest kątem ostrym, $\sin\alpha > 0$, więc **$\sin\alpha = \frac{12}{13}$**. Teraz tangens: $\operatorname{tg}\alpha = \frac{\frac{12}{13}}{\frac{5}{13}} = \frac{12}{5} = 2{,}4$'
+answer: 'Z jedynki trygonometrycznej: $\sin^2\alpha = 1 - \left(\frac{5}{13}\right)^2 = 1 - \frac{25}{169} = \frac{144}{169}$. Ponieważ $\alpha$ jest kątem ostrym, $\sin\alpha > 0$, więc **$\sin\alpha = \frac{12}{13}$**. Teraz tangens: $\operatorname{tg}\alpha = \frac{\frac{12}{13}}{\frac{5}{13}} = \frac{12}{5} = 2{,}4$.'
 ```
 
 ```flashcards

@@ -122,7 +122,7 @@ text: 'Liczba $32 \cdot 10^5$ NIE jest jeszcze w notacji wykładniczej, bo $32 \
 ```scene
 model: matematyka/prawa-dzialan-na-potegach
 title: 'Powtórka na klockach: przypomnij i sprawdź'
-caption: 'Kroki na przemian przypominają regułę i dają zadanie. Najpierw policz sam, potem przejdź dalej.'
+caption: 'Kroki na przemian przypominają regułę i dają zadanie. Najpierw policz samodzielnie, potem przejdź dalej.'
 height: 440
 params: { tryb: dzialanie, wyr: "3^2 * 3^4", etap: 3 }
 controls:

@@ -171,7 +171,7 @@ steps:
     focus: energia
     state: { barwa: nadfiolet, jasnosc: 45, ksiegowosc: true }
   - title: Za mały banknot
-    text: 'Foton czerwony to za mały banknot, a elektron nie może złożyć dwóch naraz. Podskakuje i opada, a energia fotonu nie znika – zamienia się w **ciepło** metalu.'
+    text: 'Foton czerwony to za mały banknot, a elektron nie może złożyć dwóch naraz. Podskakuje i opada, a energia fotonu nie znika – zwiększa **energię wewnętrzną** metalu, czyli lekko go ogrzewa.'
     state: { barwa: czerwone, jasnosc: 45, ksiegowosc: true }
   - title: Słaby nadfiolet
     text: Przyciemniamy nadfiolet. Fotonów jest mało, więc elektronów wylatuje niewiele – ale **każdy trafiony** elektron nadal ucieka, i to dokładnie tak samo szybko jak przedtem.

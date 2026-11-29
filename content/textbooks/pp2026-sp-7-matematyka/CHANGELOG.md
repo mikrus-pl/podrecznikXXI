@@ -6,6 +6,12 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+- Długie wzory wyświetlane rozbite na kilka wierszy (`aligned`), żeby na telefonie nie trzeba było ich przewijać w bok: `potega-potegi-i-te-same-wykladniki` (2), `porownywanie-i-dzialania-na-potegach` (4), `mnozenie-i-dzielenie-poteg-o-tej-samej-podstawie`, `podwyzki-obnizki-i-punkty-procentowe`, `proporcjonalnosc-prosta-i-podzial`.
+- `powtorka-potegi-i-notacja`: „najpierw policz samodzielnie” zamiast „policz sam”.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

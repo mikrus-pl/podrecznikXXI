@@ -134,7 +134,7 @@ text: '1. Kąt odbicia jest równy kątowi padania: $\beta = \alpha$ 2. Promień
 ```callout
 kind: uwaga
 title: Najczęstsza pułapka! Kąt od normalnej, NIE od lustra!
-text: 'Kąt padania $\alpha$ i kąt odbicia $\beta$ mierzymy **ZAWSZE od normalnej**, a **NIGDY od powierzchni lustra**! Jeśli zadanie mówi, że promień tworzy z powierzchnią lustra kąt $20^\circ$, to kąt padania wynosi: $\alpha = 90^\circ - 20^\circ = 70^\circ$ Również wtedy, gdy promień pada prostopadle na lustro, pokrywa się z normalną – jego kąt padania to $\alpha = 0^\circ$ (a nie $90^\circ$!).'
+text: 'Kąt padania $\alpha$ i kąt odbicia $\beta$ mierzymy **ZAWSZE od normalnej**, a **NIGDY od powierzchni lustra**! Jeśli zadanie mówi, że promień tworzy z powierzchnią lustra kąt $20^\circ$, to kąt padania wynosi: $\alpha = 90^\circ - 20^\circ = 70^\circ$. Również wtedy, gdy promień pada prostopadle na lustro, pokrywa się z normalną – jego kąt padania to $\alpha = 0^\circ$ (a nie $90^\circ$!).'
 ```
 
 Dlaczego fizycy mierzą kąty od normalnej zamiast od powierzchni lustra? Bo normalną można łatwo narysować nawet wtedy, gdy powierzchnia jest **zakrzywiona** (na przykład w lusterku samochodowym, łyżce czy soczewce)!

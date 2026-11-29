@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVer](https://semver.org/lang/pl/).
 
+## [0.3.1] – 2026-11-29
+
+### Poprawiono
+- „Ułamek danej liczby i potęgi ułamków”: „odwrotnie jest dla ułamków większych od $1$” (było: „dla ułamków niewłaściwych” – $\frac{3}{3}$ też jest niewłaściwy, a jego potęgi nie rosną).
+
 ## [0.3.0] – 2026-11-28
 
 ### Dodano

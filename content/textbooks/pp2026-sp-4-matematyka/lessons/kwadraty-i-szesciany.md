@@ -24,7 +24,7 @@ Zobacz to na kostkach: najpierw jeden rząd, potem kwadrat, potem sześcian.
 ```scene
 model: matematyka/kwadrat-i-szescian
 title: Od rzędu do kwadratu, od kwadratu do sześcianu
-caption: Przejdź przewodnik albo sam zmieniaj bok suwakiem i przełączaj, co budujesz. Każda kostka to jedna płytka (albo jedna kosteczka Rubika).
+caption: Przejdź przewodnik albo samodzielnie zmieniaj bok suwakiem i przełączaj, co budujesz. Każda kostka to jedna płytka (albo jedna kosteczka Rubika).
 height: 460
 params: { n: 3, etap: rzad }
 controls:

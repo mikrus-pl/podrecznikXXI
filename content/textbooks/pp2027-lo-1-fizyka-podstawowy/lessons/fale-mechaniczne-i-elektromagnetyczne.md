@@ -203,7 +203,7 @@ steps:
     target: [0, 1.3, 0]
     state: { calosc: false, lupa: false, miejsce: 26 }
   - title: Podczerwień i światło widzialne
-    text: Podczerwień wysyła każde ciepłe ciało; wykorzystują ją kamery termowizyjne, piloty i światłowody. Tuż obok leży wąskie pasmo światła widzialnego ($380\text{ nm}$ do $750\text{ nm}$), które odpowiada za widzenie oraz napędza fotosyntezę roślin.
+    text: Podczerwień wysyła niemal każde ciało wokół nas (tym silniej, im ma wyższą temperaturę); wykorzystują ją kamery termowizyjne, piloty i światłowody. Tuż obok leży wąskie pasmo światła widzialnego ($380\text{ nm}$ do $750\text{ nm}$), które odpowiada za widzenie oraz napędza fotosyntezę roślin.
     focus: widzialne
     camera: [0, 1.3, 10.4]
     target: [0, 1.3, 0]
@@ -247,7 +247,7 @@ parts:
 ```callout
 kind: uwaga
 title: 'Wpływ fal na zdrowie: kluczowa jest granica jonizacji'
-text: 'Fale radiowe, mikrofale (w tym Wi-Fi i sieci komórkowe) oraz podczerwień są promieniowaniem **niejonizującym**. Ich fotony mają miliony razy za małą energię, aby rozerwać wiązania w cząsteczce DNA; przy bardzo dużych mocach mogą jedynie ogrzewać tkanki (dlatego kuchenka mikrofalowa ma metalową osłonę). Dopiero silny nadfiolet, promieniowanie rentgenowskie oraz promieniowanie gamma są **jonizujące** i mogą bezpośrednio uszkadzać komórki.'
+text: 'Fale radiowe, mikrofale (w tym Wi-Fi i sieci komórkowe) oraz podczerwień są promieniowaniem **niejonizującym**. Ich fotony mają zbyt małą energię, aby rozerwać wiązania w cząsteczce DNA (fotony fal radiowych i mikrofal – aż miliony razy za małą). Przy bardzo dużych mocach mogą jedynie ogrzewać tkanki – dlatego kuchenka mikrofalowa ma metalową osłonę. Dopiero silny nadfiolet, promieniowanie rentgenowskie oraz promieniowanie gamma są **jonizujące** i mogą bezpośrednio uszkadzać komórki.'
 ```
 
 ## Zadania i utrwalenie

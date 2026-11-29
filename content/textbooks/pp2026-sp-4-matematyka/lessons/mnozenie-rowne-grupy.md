@@ -48,7 +48,7 @@ Policzmy kostki na dwa sposoby – najpierw rzędami, a potem po obróceniu tabl
 ```scene
 model: matematyka/prostokat-mnozenia
 title: Tabliczka z kratek
-caption: Przejdź przewodnik, a potem sam ustaw liczbę rzędów i kratek w rzędzie. Przełącznik obraca prostokąt o ćwierć obrotu.
+caption: Przejdź przewodnik, a potem samodzielnie ustaw liczbę rzędów i kratek w rzędzie. Przełącznik obraca prostokąt o ćwierć obrotu.
 height: 440
 params: { tryb: grupy }
 controls:

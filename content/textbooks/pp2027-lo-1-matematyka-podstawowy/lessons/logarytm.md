@@ -101,7 +101,7 @@ steps:
     text: 'Pytamy, jaką liczbę trzeba podnieść do trzeciej potęgi, żeby dostać $8$. To **pierwiastkowanie**: $\sqrt[3]{8} = 2$.'
   - icon: 🔍
     title: 'Zakrywamy wykładnik: $2^? = 8$'
-    text: 'Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. Właśnie to pytanie zapisujemy jako **logarytm**: $$\log_2 8 = 3$$ Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.'
+    text: 'Pytamy, **do której potęgi** trzeba podnieść podstawę $2$, żeby otrzymać $8$. Właśnie to pytanie zapisujemy jako **logarytm**: $$\log_2 8 = 3$$. Czytamy: „logarytm przy podstawie $2$ z liczby $8$ jest równy $3$”.'
   - title: Najprostsza intuicja
     text: '**Logarytm to po prostu szukany wykładnik.** Kiedy widzisz zapis $\log_a b$, natychmiast tłumacz go sobie w myślach na pytanie: „Do jakiej potęgi muszę podnieść $a$, żeby dostać $b$?”'
 done: To naprawdę aż takie proste!
@@ -110,7 +110,7 @@ done: To naprawdę aż takie proste!
 ```callout
 kind: definicja
 title: Definicja logarytmu
-text: 'Dla podstawy $a > 0$, $a \neq 1$ oraz liczby logarytmowanej $b > 0$ zapisujemy: $$\log_a b = c \iff a^c = b$$ Logarytm dziesiętny (przy podstawie $10$) często zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.'
+text: 'Dla podstawy $a > 0$, $a \neq 1$ oraz liczby logarytmowanej $b > 0$ zapisujemy: $$\log_a b = c \iff a^c = b$$. Logarytm dziesiętny (przy podstawie $10$) często zapisuje się krótko bez podstawy: zamiast $\log_{10} 1000$ piszemy po prostu $\log 1000 = 3$.'
 ```
 
 ## Dlaczego w definicji są warunki a > 0, a ≠ 1 oraz b > 0?
@@ -119,7 +119,7 @@ Te trzy ograniczenia nie są przypadkowym zbiorem zakazów. Każde z nich chroni
 
 - **Dlaczego $b > 0$?** Jeżeli podstawa $a$ jest dodatnia (na przykład $a = 2$), to każda potęga $2^c$ jest zawsze liczbą dodatnią, niezależnie od tego, czy wykładnik $c$ jest dodatni, zerowy czy ujemny ($2^{-100}$ jest malutkie, ale wciąż większe od zera). Dlatego równania $2^c = 0$ oraz $2^c = -8$ nie mają żadnego rozwiązania.
 - **Dlaczego $a \neq 1$?** Liczba $1$ podniesiona do dowolnej potęgi zawsze daje $1$. Pytanie $\log_1 5$ („do jakiej potęgi podnieść $1$, żeby dostać $5$?”) nie ma odpowiedzi, a pytanie $\log_1 1$ ma nieskończenie wiele odpowiedzi naraz.
-- **Dlaczego $a > 0$?** Przy ujemnej podstawie potęgi o wykładnikach ułamkowych (np. $(-2)^{\frac{1}{2}} = \sqrt{-2}$) przestają istnieć w liczbach rzeczywistych.
+- **Dlaczego $a > 0$?** Dla $a = 0$ każda dodatnia potęga daje $0$ (więc pytanie $\log_0 5$ nie ma odpowiedzi), a przy podstawie ujemnej potęgi o wykładnikach ułamkowych (np. $(-2)^{\frac{1}{2}} = \sqrt{-2}$) przestają istnieć w liczbach rzeczywistych.
 
 ## Od rachunków w pamięci po ułamki i wykładniki ujemne
 

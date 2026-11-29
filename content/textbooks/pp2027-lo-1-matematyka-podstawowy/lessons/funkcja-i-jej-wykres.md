@@ -228,7 +228,7 @@ Od razu widać bez rysowania, co znaczą obie liczby: $b = 4$ to koszt na samym 
 ```callout
 kind: wskazowka
 title: Jak błyskawicznie znaleźć miejsce zerowe funkcji liniowej?
-text: 'Wystarczy rozwiązać równanie $ax + b = 0$. Dla $a \neq 0$ otrzymujemy dokładnie jedno miejsce zerowe: $$x_0 = -\frac{b}{a}$$ Przykładowo dla funkcji $f(x) = 2x - 6$ rozwiązujemy $2x - 6 = 0$, skąd $x_0 = 3$. Wykres tej prostej przecina oś $y$ w punkcie $(0, -6)$, a oś $x$ w punkcie $(3, 0)$.'
+text: 'Wystarczy rozwiązać równanie $ax + b = 0$. Dla $a \neq 0$ otrzymujemy dokładnie jedno miejsce zerowe: $$x_0 = -\frac{b}{a}$$. Przykładowo dla funkcji $f(x) = 2x - 6$ rozwiązujemy $2x - 6 = 0$, skąd $x_0 = 3$. Wykres tej prostej przecina oś $y$ w punkcie $(0, -6)$, a oś $x$ w punkcie $(3, 0)$.'
 ```
 
 ## Dopasuj pojęcia i rozwiąż zadania

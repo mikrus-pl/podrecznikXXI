@@ -202,7 +202,12 @@ Przetestujmy ten sam schemat na podwyżce: **Rower po podwyżce o $15\%$ kosztuj
 Stara cena to $x$ ($100\%$). Po podwyżce o $15\%$ mamy $115\% = 1{,}15$ starej ceny:
 
 $$
-1{,}15 \cdot x = 1380 \implies x = 1380 : 1{,}15 = 138\,000 : 115 = 1200\ \text{zł}
+\begin{aligned}
+1{,}15 \cdot x &= 1380 \\
+x &= 1380 : 1{,}15 \\
+&= 138\,000 : 115 \\
+&= 1200\ \text{zł}
+\end{aligned}
 $$
 
 Sprawdzenie: $1200 \cdot 1{,}15 = 1200 + 180 = 1380\ \text{zł}$. Bez pudła!

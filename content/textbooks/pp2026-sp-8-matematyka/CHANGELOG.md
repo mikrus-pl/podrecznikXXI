@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+- „Powtórka przed egzaminem: dane, wykresy i prawdopodobieństwo”, Pigułka 3: krótszy wzór na prawdopodobieństwo (warunek jednakowo prawdopodobnych wyników przeniesiony do zdania pod wzorem) – na telefonie (375 px) strona nie jest już szersza niż ekran.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

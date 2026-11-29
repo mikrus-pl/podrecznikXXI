@@ -67,7 +67,7 @@ steps:
     focus: nawias
     state: { wyrazenie: zestawy, krok: 0, rozpakuj: false }
   - title: Wynik
-    text: 'Z nawiasem: **40 zł**. Przełącz rachunki i sprawdź każdy krok sam.'
+    text: 'Z nawiasem: **40 zł**. Przełącz rachunki i samodzielnie sprawdź każdy krok.'
     focus: wynik
     state: { wyrazenie: zestawy, krok: 2 }
 parts:

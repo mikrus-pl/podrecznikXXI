@@ -179,7 +179,7 @@ Gdy otworzysz drzwi lodówki w zamkniętej kuchni, parownik zabiera z powietrza 
 Gdy znasz już obieg lodówki, natychmiast rozumiesz dwa inne kluczowe urządzenia XXI wieku:
 
 - **Klimatyzator** to po prostu lodówka z rozdzielonymi końcami: zimny **parownik** chłodzi powietrze w pokoju, a gorący **skraplacz** wystawiono **na zewnątrz budynku** (stąd gorące powietrze dmuchające z jednostki zewnętrznej na ścianie bloku!).
-- **Pompa ciepła** do ogrzewania domu wykorzystuje dokładnie ten sam czterostopniowy obieg, tylko odwracamy cel: zimny **parownik** znajduje się **na zewnątrz** (w powietrzu albo zakopany w gruncie pod ogrodem), skąd pobiera darmową energię cieplną otoczenia $Q_{\text{zimne}}$ nawet wtedy, gdy na dworze jest $0\ ^\circ\text{C}$ albo $-10\ ^\circ\text{C}$ (pamiętaj – w skali Kelvina $-10\ ^\circ\text{C}$ to wciąż aż $263\ \text{K}$!). Gorący **skraplacz** jest **w środku domu** i oddaje całe ciepło do ogrzewania podłogowego lub grzejników!
+- **Pompa ciepła** do ogrzewania domu wykorzystuje dokładnie ten sam czterostopniowy obieg, tylko odwracamy cel. Zimny **parownik** stoi **na zewnątrz** (w powietrzu albo w gruncie pod ogrodem) i pobiera z otoczenia energię $Q_{\text{zimne}}$ nawet przy mrozie $-10\ ^\circ\text{C}$ – pamiętaj, że w skali Kelvina to wciąż aż $263\ \text{K}$! Gorący **skraplacz** jest **w środku domu** i oddaje całe ciepło do ogrzewania podłogowego lub grzejników!
 
 ```scene
 model: fizyka/obieg-lodowki

@@ -104,7 +104,11 @@ done: Bez mnożenia wielkich liczb i bez ani jednego ułamka piętrowego!
 Zobaczmy jeszcze jeden przykład z rodziną trójki:
 
 $$
-\frac{9^4 \cdot 27^{-1}}{3^3} = \frac{(3^2)^4 \cdot (3^3)^{-1}}{3^3} = \frac{3^8 \cdot 3^{-3}}{3^3} = \frac{3^5}{3^3} = 3^{5 - 3} = 3^2 = 9
+\begin{aligned}
+\frac{9^4 \cdot 27^{-1}}{3^3} &= \frac{(3^2)^4 \cdot (3^3)^{-1}}{3^3} \\
+&= \frac{3^8 \cdot 3^{-3}}{3^3} = \frac{3^5}{3^3} \\
+&= 3^{5 - 3} = 3^2 = 9
+\end{aligned}
 $$
 
 ## Umiejętność 2: Porównywanie gigantycznych potęg bez kalkulatora
@@ -190,7 +194,11 @@ Jak pomnożyć albo podzielić dwie liczby w notacji wykładniczej? Rozbij rachu
 ### Przykład 1: Mnożenie
 
 $$
-(4 \cdot 10^5) \cdot (3 \cdot 10^4) = (4 \cdot 3) \cdot (10^5 \cdot 10^4) = 12 \cdot 10^9 = 1{,}2 \cdot 10^{10}
+\begin{aligned}
+&(4 \cdot 10^5) \cdot (3 \cdot 10^4) \\
+&= (4 \cdot 3) \cdot (10^5 \cdot 10^4) \\
+&= 12 \cdot 10^9 = 1{,}2 \cdot 10^{10}
+\end{aligned}
 $$
 
 ```scene
@@ -249,7 +257,11 @@ Zauważ ostatni krok! Wynik $12 \cdot 10^9$ nie był jeszcze w notacji wykładni
 Odległość Ziemi od Słońca wynosi około $1{,}5 \cdot 10^8\ \text{km}$, a światło biegnie z prędkością $3 \cdot 10^5\ \text{km/s}$. Dzielimy drogę przez prędkość:
 
 $$
-t = \frac{1{,}5 \cdot 10^8}{3 \cdot 10^5} = \frac{1{,}5}{3} \cdot \frac{10^8}{10^5} = 0{,}5 \cdot 10^{8 - 5} = 0{,}5 \cdot 10^3 = 5 \cdot 10^2 = 500\ \text{s}
+\begin{aligned}
+t &= \frac{1{,}5 \cdot 10^8}{3 \cdot 10^5} = \frac{1{,}5}{3} \cdot \frac{10^8}{10^5} \\
+&= 0{,}5 \cdot 10^{8 - 5} = 0{,}5 \cdot 10^3 \\
+&= 5 \cdot 10^2 = 500\ \text{s}
+\end{aligned}
 $$
 
 To około **$8$ minut i $20$ sekund** – patrząc na Słońce (oczywiście nigdy bezpośrednio!), widzimy je takim, jakie było ponad $8$ minut temu!
@@ -259,7 +271,11 @@ To około **$8$ minut i $20$ sekund** – patrząc na Słońce (oczywiście nigd
 Grubość włosa to ok. $8 \cdot 10^{-5}\ \text{m}$, a średnica wirusa grypy to ok. $1 \cdot 10^{-7}\ \text{m}$. Dzielimy (uwaga na odejmowanie ujemnego wykładnika!):
 
 $$
-\frac{8 \cdot 10^{-5}}{1 \cdot 10^{-7}} = \frac{8}{1} \cdot 10^{-5 - (-7)} = 8 \cdot 10^{-5 + 7} = 8 \cdot 10^2 = 800
+\begin{aligned}
+\frac{8 \cdot 10^{-5}}{1 \cdot 10^{-7}} &= \frac{8}{1} \cdot 10^{-5 - (-7)} \\
+&= 8 \cdot 10^{-5 + 7} \\
+&= 8 \cdot 10^2 = 800
+\end{aligned}
 $$
 
 Na grubości jednego cienkiego włosa zmieści się obok siebie aż **$800$ wirusów**!

@@ -6,6 +6,14 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.1] – 2026-11-29
+
+### Poprawiono
+- Neutralne zwroty do ucznia zamiast „sam” (6 miejsc): `diagramy`, `kolejnosc-dzialan`, `mnozenie-rowne-grupy`, `kwadraty-i-szesciany`, `rysujemy-cyrklem`, `skala-i-plan`.
+- „Co to jest pole? Mierzymy kwadratami”: tytuł zadania 2 zgodny z treścią („domek z połówek kratki”, było: „latawiec”), poprawiona składnia „Każda z tych pięciu figur ma zupełnie inny kształt…”.
+- „Czytamy paragon i porównujemy ceny”: w scenie pusta opcja wyboru oznaczona półpauzą (była długa pauza).
+- „Ułamki dziesiętne na osi liczbowej”: ciąg $0{,}20$; …; $0{,}30$ zapisany osobnymi liczbami – na telefonie zawija się zamiast poszerzać stronę.
+
 ## [0.5.0] – 2026-11-28
 
 ### Dodano

@@ -155,7 +155,7 @@ Dlaczego kwadrat (i każda wyższa potęga) ułamka właściwego jest **mniejszy
 - $\left(\frac{1}{2}\right)^2 = \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4}$ – połowa połowy to ćwiartka ($\frac{1}{4} < \frac{1}{2}$).
 - $\left(\frac{1}{2}\right)^3 = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}$ – połowa ćwiartki to ósma część ($\frac{1}{8} < \frac{1}{4} < \frac{1}{2}$).
 
-Im wyższa potęga ułamka właściwego, tym wynik robi się **mniejszy** i zbliża do zera! Odwrotnie jest dla ułamków niewłaściwych (większych od $1$): tam potęgi rosną, na przykład $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4} > 1\frac{1}{2}$.
+Im wyższa potęga ułamka właściwego, tym wynik robi się **mniejszy** i zbliża do zera! Odwrotnie jest dla ułamków większych od $1$: tam kolejne potęgi rosną, na przykład $\left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2\frac{1}{4} > 1\frac{1}{2}$.
 
 ## Rola nawiasu i potęgowanie liczb mieszanych
 

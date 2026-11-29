@@ -6,6 +6,15 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.5.1] – 2026-11-29
+
+### Poprawiono
+- Opis rozdziału „Pole, fala, foton” (spis treści): usunięto zdanie z kodami wymagań („Wymagania do wyboru 2.p1.1 i 2.p1.3.”).
+- „Sprawdzian: jak badamy świat”: z tytułów pięciu zadań, zapowiedzi testu i tytułu testu usunięto kody wymagań (7 miejsc).
+- „Foton: światło w porcjach”: w scenie fotonu i elektronu energia czerwonego fotonu „zwiększa energię wewnętrzną metalu, czyli lekko go ogrzewa” (było: „zamienia się w ciepło metalu” – sprzeczne z definicją ciepła).
+- „Fala na sznurze: drganie, które wędruje”: jednoznaczny krok „Co biegnie dalej?” (strzałka pokazuje kierunek biegu fali).
+- „Odbicie światła: kąt padania i kąt odbicia”: kropka po wzorze przed kolejnym zdaniem w ramce.
+
 ## [0.5.0] – 2026-11-28
 
 ### Dodano

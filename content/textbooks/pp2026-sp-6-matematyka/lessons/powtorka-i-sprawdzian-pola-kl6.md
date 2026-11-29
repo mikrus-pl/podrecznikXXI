@@ -38,7 +38,7 @@ text: |-
 ```scene
 model: matematyka/laboratorium-pol
 title: Wzory na pola – przypomnij i sprawdź
-caption: 'Przypomnij sobie, skąd biorą się wzory, a potem policz pole sam. W kroku z pytaniem wynik jest schowany. Jedna kratka to 1 cm.'
+caption: 'Przypomnij sobie, skąd biorą się wzory, a potem policz pole samodzielnie. W kroku z pytaniem wynik jest schowany. Jedna kratka to 1 cm.'
 height: 460
 params: { figura: wysokosc, a: 8, h: 5, c: 3, cmin: -4, cmax: 12 }
 controls:

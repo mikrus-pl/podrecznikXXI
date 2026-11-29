@@ -42,7 +42,7 @@ steps:
     text: 'Po pełnym obrocie mamy okrąg o promieniu 3 cm. Każdy jego punkt jest 3 cm od $S$.'
     state: { rozwartosc: 3, obrot: 360 }
   - title: Większa rozwartość
-    text: 'Szerzej rozstawione nóżki – większy promień, większy okrąg. Ustaw suwak sam i narysuj swój okrąg.'
+    text: 'Szerzej rozstawione nóżki – większy promień, większy okrąg. Ustaw suwak i narysuj swój okrąg.'
     state: { rozwartosc: 4.5, obrot: 360 }
 parts:
   - id: cyrkiel
