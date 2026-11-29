@@ -21,6 +21,59 @@ Do pierwszych prawdziwych obserwacji astronomicznych nie trzeba drogiego telesko
 
 ## Adaptacja wzroku i walka z zanieczyszczeniem światłem
 
+Sprawdź najpierw w modelu, co dzieje się z niebem, gdy oczy przyzwyczajają się do ciemności.
+
+```scene
+model: fizyka/nocne-niebo
+title: Oko w ciemności i łuna nad miastem
+caption: 'Zimowe niebo nad południowym horyzontem, 15 stycznia o 22:00. Czas w ciemności płynie w modelu szybciej – 30 minut w 12 sekund. Słabe gwiazdy tła są rozmieszczone umownie, a „widać ok. … gwiazd” dotyczy całego nieba nad horyzontem.'
+height: 460
+params: { tryb: wzrok, widok: poludnie, pora: zima }
+controls:
+  - { id: luna, label: Zanieczyszczenie światłem, type: slider, min: 0, max: 100, step: 1, value: 0, unit: '%' }
+  - { id: nazwy, label: Linie gwiazdozbiorów, type: toggle, value: true }
+steps:
+  - title: Prosto z jasnego pokoju
+    text: 'Wychodzisz z oświetlonego pokoju pod ciemne niebo. Oczy nie są jeszcze gotowe: widać tylko kilka–kilkanaście najjaśniejszych punktów, np. Syriusza, Betelgezę i Rigel.'
+    state: { minuty: 0, luna: 0 }
+  - title: Źrenica – kilka sekund
+    text: 'Źrenica rozszerza się w kilka sekund i wpuszcza więcej światła. To pomaga, ale niewiele. Kliknij w scenie **czekaj** i patrz, jak przybywa gwiazd.'
+    focus: oko
+    state: { minuty: 0, luna: 0 }
+  - title: Pręciki – 20–30 minut
+    text: 'W słabym świetle widzimy dzięki **pręcikom** w siatkówce. Odbudowa ich światłoczułego barwnika trwa 20–30 minut. Potem widać tysiące gwiazd, a nawet mleczną smugę Drogi Mlecznej.'
+    state: { minuty: 0, luna: 0, czekaj: true }
+  - title: Jedno zerknięcie na telefon
+    text: 'Kliknij **telefon**. Białe światło ekranu w sekundę kasuje adaptację – słabe gwiazdy znikają i trzeba czekać od nowa.'
+    state: { minuty: 30, luna: 0 }
+  - title: Czerwona latarka
+    text: 'Teraz kliknij **latarka**. Pręciki są prawie niewrażliwe na słabe czerwone światło, więc adaptacja zostaje. Dlatego mapę nieba oświetla się czerwoną latarką.'
+    state: { minuty: 30, luna: 0 }
+  - title: Łuna nad miastem
+    text: 'Latarnie, reklamy i reflektory świecą też w górę. To światło rozprasza się w powietrzu i tworzy jasną **łunę**. Przesuń suwak: najpierw znika Droga Mleczna, potem coraz jaśniejsze gwiazdy.'
+    focus: latarnia
+    state: { minuty: 30, luna: 70 }
+  - title: Ciemne niebo
+    text: 'Z dala od latarni, po pełnej adaptacji, niebo wygląda zupełnie inaczej. Ciemne niebo to też mniej zmarnowanej energii i spokojna noc dla zwierząt.'
+    state: { minuty: 30, luna: 0 }
+parts:
+  - id: oko
+    name: Oko
+    text: 'Źrenica rozszerza się w ciemności w kilka sekund. Pasek pod okiem pokazuje, jak bardzo są już gotowe pręciki – pełna adaptacja trwa 20–30 minut.'
+  - id: droga-mleczna
+    name: Droga Mleczna
+    text: Delikatna, mleczna smuga – dysk naszej Galaktyki widziany od środka. Widać ją tylko pod ciemnym niebem i po adaptacji wzroku.
+  - id: latarnia
+    name: Latarnia
+    text: Źle osłonięta latarnia świeci także w górę. To światło niczego nie oświetla, za to rozjaśnia niebo i marnuje energię elektryczną.
+  - id: orion
+    name: Orion
+    text: Zimowy gwiazdozbiór z trzema gwiazdami Pasa w równej linii. Jego najjaśniejsze gwiazdy widać nawet z miasta.
+  - id: syriusz
+    name: Syriusz
+    text: Najjaśniejsza gwiazda nocnego nieba. Widać ją nawet przez łunę dużego miasta i tuż po wyjściu z jasnego pokoju.
+```
+
 Kiedy przechodzisz z jasnego pomieszczenia w mrok, źrenice oczu rozszerzają się w kilka sekund, ale to dopiero ułamek sukcesu. W siatkówce oka znajdują się komórki zwane **pręcikami**, które odpowiadają za widzenie w słabym świetle. Odbudowa światłoczułego barwnika w pręcikach trwa około **20–30 minut** – ten proces nazywamy **adaptacją wzroku do ciemności**.
 
 Wystarczy jedno zerknięcie na jasny, biały ekran smartfona, żeby w sekundę zresetować całą adaptację i stracić zdolność widzenia słabych gwiazd na kolejne kilkanaście minut!
@@ -35,6 +88,94 @@ text: 'Zabierz: **ciepłe ubranie** (po zachodzie Słońca temperatura spada bar
 ```
 
 ## Kompas na niebie – Gwiazda Polarna i gwiazdozbiory pór roku
+
+Zanim przeczytasz instrukcję, obejrzyj niebo w modelu – najpierw nad północnym horyzontem.
+
+```scene
+model: fizyka/nocne-niebo
+title: Kompas na niebie
+caption: 'Niebo nad Polską (52° szerokości geograficznej) o 22:00, w połowie miesiąca. Położenia gwiazd są prawdziwe, a rysunek przypomina widok w programie planetarium. „Obracaj niebo” – 6 godzin nocy mija w 10 sekund.'
+height: 460
+params: { tryb: kompas }
+controls:
+  - id: widok
+    label: Patrzysz na
+    type: choice
+    options: [{ value: polnoc, label: północ }, { value: poludnie, label: południe }]
+    value: polnoc
+  - id: pora
+    label: Pora roku
+    type: choice
+    options: [{ value: zima, label: zima }, { value: wiosna, label: wiosna }, { value: lato, label: lato }, { value: jesien, label: jesień }]
+    value: zima
+  - { id: pomoc, label: Linie prowadzące, type: toggle, value: false }
+  - { id: slady, label: Ślady gwiazd, type: toggle, value: true }
+steps:
+  - title: Patrzymy na północ
+    text: 'Nad północnym horyzontem świeci **Gwiazda Polarna**. Nie jest bardzo jasna, ale wskazuje północ. Jej wysokość nad horyzontem to mniej więcej szerokość geograficzna – w Polsce ok. 50–54°.'
+    focus: gwiazda-polarna
+    state: { widok: polnoc, pora: zima, pomoc: false }
+  - title: Wielki Wóz
+    text: 'Najłatwiej zacząć od **Wielkiego Wozu**: siedem jasnych gwiazd w kształcie rondla z rączką (dyszlem). Zimą wieczorem stoi po prawej stronie Polarnej.'
+    focus: wielki-woz
+    state: { widok: polnoc, pora: zima, pomoc: false }
+  - title: Pięć razy dalej
+    text: 'Weź dwie tylne gwiazdy miski – te najdalej od dyszla. Przedłuż odcinek między nimi mniej więcej **5 razy** w stronę otwarcia miski. Pierwsza wyraźna gwiazda na tej linii to Polarna.'
+    focus: wskazowka
+    state: { widok: polnoc, pora: zima, pomoc: true }
+  - title: Po drugiej stronie – Kasjopeja
+    text: 'Idź wzrokiem dalej, na drugą stronę Polarnej. Pięć jasnych gwiazd układa się w literę **W** albo **M** – to Kasjopeja.'
+    focus: kasjopeja
+    state: { widok: polnoc, pora: zima, pomoc: true }
+  - title: Niebo się obraca
+    text: 'Ziemia obraca się wokół osi, więc niebo krąży wokół Polarnej – patrząc na północ, w lewo, przeciwnie do wskazówek zegara. Polarna prawie stoi. Wielki Wóz i Kasjopeja w Polsce nigdy nie zachodzą.'
+    state: { widok: polnoc, pora: zima, pomoc: false, slady: true, obrot: true }
+  - title: Wiosną o tej samej godzinie
+    text: 'Z miesiąca na miesiąc o tej samej godzinie niebo jest obrócone trochę dalej. Wiosną wieczorem Wielki Wóz stoi wysoko nad Polarną, a jesienią – nisko nad horyzontem.'
+    focus: wielki-woz
+    state: { widok: polnoc, pora: wiosna, pomoc: false }
+  - title: 'Zima na południu: Orion i Syriusz'
+    text: 'Odwróćmy się na południe. Zimą króluje **Orion**: trzy gwiazdy Pasa w równej linii, wyżej czerwonawa Betelgeza, niżej niebieskobiały Rigel. Pas przedłużony w lewo i w dół prowadzi do **Syriusza**.'
+    state: { widok: poludnie, pora: zima, pomoc: true }
+  - title: 'Lato: Trójkąt Letni'
+    text: 'Latem wysoko na niebie świeci **Trójkąt Letni**: Wega, Deneb i Altair – trzy jasne gwiazdy z trzech różnych gwiazdozbiorów. Wiosną i jesienią poszukaj Lwa i Kwadratu Pegaza – przełącz porę roku.'
+    focus: trojkat-letni
+    state: { widok: poludnie, pora: lato, pomoc: false }
+parts:
+  - id: gwiazda-polarna
+    name: Gwiazda Polarna
+    text: Leży prawie dokładnie nad biegunem północnym nieba, więc w ciągu nocy niemal się nie przesuwa. Wskazuje kierunek północny. Należy do Małej Niedźwiedzicy.
+  - id: wysokosc
+    name: Wysokość Polarnej
+    text: Kąt między horyzontem a Polarną. Jest mniej więcej równy szerokości geograficznej miejsca obserwacji – w Polsce ok. 50–54°.
+  - id: wielki-woz
+    name: Wielki Wóz
+    text: Siedem jasnych gwiazd w kształcie rondla – część gwiazdozbioru Wielkiej Niedźwiedzicy. W Polsce nigdy nie zachodzi.
+  - id: wskazowka
+    name: Linie prowadzące
+    text: Tylna krawędź miski Wielkiego Wozu przedłużona ok. 5 razy prowadzi do Polarnej, a dalej – do Kasjopei. Zimą Pas Oriona prowadzi do Syriusza.
+  - id: kasjopeja
+    name: Kasjopeja
+    text: Pięć jasnych gwiazd w kształcie litery W lub M, po przeciwnej stronie Polarnej niż Wielki Wóz. W Polsce nigdy nie zachodzi.
+  - id: mala-niedzwiedzica
+    name: Mała Niedźwiedzica
+    text: Mniejszy i słabszy „wóz”. Ostatnia gwiazda jego dyszla to Gwiazda Polarna.
+  - id: orion
+    name: Orion
+    text: Zimowy gwiazdozbiór. Trzy gwiazdy Pasa w równej linii, wyżej czerwonawa Betelgeza, niżej niebieskobiały Rigel.
+  - id: syriusz
+    name: Syriusz
+    text: Najjaśniejsza gwiazda nocnego nieba. Zimą znajdziesz ją, przedłużając Pas Oriona w lewo i w dół.
+  - id: trojkat-letni
+    name: Trójkąt Letni
+    text: Wega (Lutnia), Deneb (Łabędź) i Altair (Orzeł) – trzy jasne gwiazdy z trzech gwiazdozbiorów, wysoko na letnim niebie.
+  - id: lew
+    name: Lew
+    text: Wiosenny gwiazdozbiór. Jego głowa to „sierp” zakończony jasnym Regulusem.
+  - id: pegaz
+    name: Kwadrat Pegaza i Andromeda
+    text: Jesienią wysoko na południu – duży kwadrat czterech gwiazd, od którego odchodzi łańcuch gwiazd Andromedy.
+```
 
 Gdy Ziemia obraca się wokół własnej osi, mamy wrażenie, że całe nocne niebo krąży powoli wokół jednego nieruchomego punktu. Na półkuli północnej tuż obok tego punktu znajduje się **Gwiazda Polarna** (w gwiazdozbiorze Małej Niedźwiedzicy). Wskazuje ona dokładnie kierunek północny, a jej wysokość nad horyzontem odpowiada naszej szerokości geograficznej – w Polsce jest to zawsze około $50^\circ\text{–}54^\circ$.
 
@@ -58,6 +199,46 @@ text: 'Nie! **Gwiazdozbiór** to jedynie płaski obraz widziany z Ziemi – tak 
 ```
 
 ## Planeta, gwiazda, Księżyc czy stacja kosmiczna ISS?
+
+```scene
+model: fizyka/nocne-niebo
+title: Wędrowiec na tle gwiazd
+caption: 'Mapa nieba wokół Lwa: północ u góry, wschód po lewej – tak jak na niebie, gdy patrzysz na południe. Gwiazdy stoją w miejscu, a planeta co tydzień jest gdzie indziej. Ruch Marsa jest uproszczony.'
+height: 440
+params: { tryb: planeta, widok: planeta }
+controls:
+  - { id: tydzien, label: Tydzień obserwacji, type: slider, min: 0, max: 8, step: 1, value: 0 }
+  - { id: nazwy, label: Linie gwiazdozbioru, type: toggle, value: true }
+steps:
+  - title: Wiosenny Lew
+    text: 'Wiosną wieczorem na południu świeci **Lew** z jasnym Regulusem. Obok gwiazdozbioru widać jeszcze jeden jasny, pomarańczowy punkt. Gwiazda czy planeta?'
+    state: { tydzien: 0 }
+  - title: Kto mruga?
+    text: 'Gwiazdy są tak daleko, że docierają do nas jako idealne punkty – drgające powietrze rozchwiewa ich światło i gwiazdy **mrugają**. Planeta ma maleńką tarczę, drgania się uśredniają i świeci **równo**.'
+    focus: planeta
+    state: { tydzien: 0, migotanie: true }
+  - title: Tydzień później
+    text: 'Ta sama pora, to samo miejsce, tydzień później. Gwiazdy Lwa są tam, gdzie były – a pomarańczowy punkt przesunął się w lewo, na wschód.'
+    focus: planeta
+    state: { tydzien: 1 }
+  - title: Dziennik obserwacji
+    text: 'Co tydzień zaznaczamy położenie planety względem sąsiednich gwiazd. Kropki z kolejnych tygodni układają się w drogę, która minęła Regulusa.'
+    focus: dziennik
+    state: { tydzien: 4 }
+  - title: Wędrowiec
+    text: 'Po kilku tygodniach planeta przeszła przez cały gwiazdozbiór. Stąd nazwa: greckie *planetes* to „wędrowiec”. Planeta krąży wokół Słońca, dlatego z tygodnia na tydzień widzimy ją na tle innych gwiazd.'
+    state: { tydzien: 8 }
+parts:
+  - id: lew
+    name: Lew
+    text: Wiosenny gwiazdozbiór z jasnym Regulusem. Jego gwiazdy nie zmieniają wzajemnego położenia – są punktem odniesienia.
+  - id: planeta
+    name: Planeta (Mars)
+    text: Świeci światłem odbitym od Słońca, równym blaskiem, i z tygodnia na tydzień przesuwa się na tle gwiazdozbiorów.
+  - id: dziennik
+    name: Wpisy z dziennika
+    text: Położenia planety z kolejnych tygodni (liczby to numery tygodni). Tak astronomowie od tysięcy lat śledzą ruch planet.
+```
 
 Gołym okiem łatwo pomylić jasną planetę z gwiazdą, a przelatującą stację kosmiczną z samolotem. Wystarczy znać kilka prostych fizycznych wskazówek:
 
