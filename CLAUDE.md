@@ -34,6 +34,7 @@ npm run check:bundle         # po buildzie: sceny SVG i strona startowa nie ład
 - `apps/web/src/components/widgets/` — widżety lekcji; rejestr w `LessonMarkdown.tsx`.
 - `apps/web/src/scenes/<przedmiot>/<nazwa>.scene.tsx` — sceny 3D/SVG (rejestracja automatyczna); zestaw w `scenes/kit/`,
   instrukcja w `apps/web/src/scenes/README.md`, przykłady na stronie `/pracownia`.
+- `apps/web/src/hero/` — scena otwarcia strony głównej (czysty WebGL, bez three.js; instrukcja w `hero/README.md`).
 - Wzorcowy podręcznik: `content/textbooks/pp2026-sp-4-matematyka/` (lekcje o ułamkach pokazują docelowy styl).
 
 ## Praca równoległa (zespoły przedmiotowe)

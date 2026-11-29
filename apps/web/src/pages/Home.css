@@ -23,15 +23,23 @@
 
 .try-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
+}
+
+/* szeroko: próbka po lewej, opis po prawej – na przemian z otwarciem (tam tekst jest po lewej) */
+.try-demo {
+  order: -1;
 }
 
 @media (max-width: 1020px) {
   .try-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+  }
+  .try-demo {
+    order: 0;
   }
 }
 

@@ -79,6 +79,10 @@ Postęp ucznia jest na razie tylko w `localStorage` (bez kont, bez danych osobow
   three.js (~200 KB po kompresji) pobierają tylko sceny 3D: część zestawu bez three.js (`kit/Svg.tsx`, `kit/math.ts`)
   ma własny chunk `scena-svg`, a pliki `kit/` są oznaczone jako wolne od efektów ubocznych (`vite.config.ts`).
   Pilnuje tego `npm run check:bundle` (po buildzie).
+- **Scena otwarcia strony głównej** (`apps/web/src/hero/`) – kilkadziesiąt tysięcy cząstek w czystym WebGL 1,
+  bez three.js: własny silnik (ok. 13 kB po kompresji) ładuje się osobną paczką dopiero na stronie głównej.
+  Pętla staje, gdy sceny nie widać; opis i instrukcja dodawania rysunków: `apps/web/src/hero/README.md`.
+- **Tło portalu** (`components/CosmicBackground.tsx`) jest rysowane raz na płótnie 2D i nie animuje się.
 - **Kompresja.** Build zapisuje obok plików tekstowych gotowe `.br` i `.gz`; serwer wybiera je wg `Accept-Encoding`
   (`@fastify/static`, `preCompressed`). JSON z API kompresuje w locie `@fastify/compress`.
 - **Pamięć podręczna.**

@@ -52,9 +52,9 @@ export function kid(n: number, r: Rng): Cloud {
     { solid: sphere(head, 0.084), ...skin, dens: 1.25 },
     { solid: sphere(add(head, scale(face, 0.086)), 0.014), ...skin },
     // prawa ręka uniesiona do rysunku
-    { solid: capsule([0, 0.42, 0.09], [0.1, 0.53, 0.116], 0.024), ...cloth },
-    { solid: capsule([0.1, 0.53, 0.116], [0.2, 0.682, 0.112], 0.021), ...cloth },
-    { solid: sphere([0.212, 0.7, 0.111], 0.027), ...skin },
+    { solid: capsule([0, 0.42, 0.09], [0.16, 0.5, 0.086], 0.024), ...cloth },
+    { solid: capsule([0.16, 0.5, 0.086], [0.31, 0.63, 0.062], 0.021), ...cloth },
+    { solid: sphere([0.326, 0.645, 0.06], 0.027), ...skin },
     // lewa ręka swobodnie
     { solid: capsule([0, 0.42, -0.09], [-0.008, 0.335, -0.11], 0.024), ...cloth },
     { solid: capsule([-0.008, 0.335, -0.11], [0.028, 0.268, -0.102], 0.021), ...cloth },
@@ -100,9 +100,9 @@ export function robot(n: number, r: Rng): Cloud {
     { solid: capsule(onHead([0, 0, 0.112]), onHead([0, 0, 0.136]), 0.03), ...metal },
     { solid: capsule(onHead([0, 0, -0.112]), onHead([0, 0, -0.136]), 0.03), ...metal },
     // ręka od strony widza pokazuje rysunek
-    { solid: capsule([0, 0.335, -0.118], [0.12, 0.43, -0.142], 0.022), ...metal },
-    { solid: capsule([0.12, 0.43, -0.142], [0.236, 0.582, -0.14], 0.02), ...metal },
-    { solid: sphere([0.248, 0.598, -0.14], 0.028), ...metal },
+    { solid: capsule([0, 0.335, -0.118], [0.19, 0.4, -0.142], 0.022), ...metal },
+    { solid: capsule([0.19, 0.4, -0.142], [0.37, 0.494, -0.14], 0.02), ...metal },
+    { solid: sphere([0.386, 0.504, -0.14], 0.029), ...metal },
     // druga ręka opuszczona
     { solid: capsule([0, 0.335, 0.118], [0.014, 0.24, 0.128], 0.022), ...metal },
     { solid: sphere([0.016, 0.224, 0.128], 0.027), ...metal },
