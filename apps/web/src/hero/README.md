@@ -20,6 +20,7 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 | `engine.ts` | pętla, kamera, przemiany, jakość dopasowana do sprzętu, obracanie rysunku |
 | `math.ts` | wektory, macierze, powtarzalny generator liczb losowych |
 | `HomeHero.tsx`, `.css` | komponent strony: tytuł, pole sceny, podpis, przełączniki |
+| `ParticleFigure.tsx`, `.css` | rysunek z cząstek do lekcji (ten sam silnik, tryb `figure`) |
 
 ## Jak dodać rysunek
 
@@ -32,6 +33,23 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 4. Sprawdź fakty: rysunek ma być poprawny naukowo (np. helisa DNA jest prawoskrętna, pola E i B fali są
    w zgodnej fazie). To pierwsza rzecz, którą widzi uczeń i nauczyciel.
 
+## Rysunek z cząstek w lekcji
+
+Ten sam silnik rysuje ilustracje w lekcjach – sam kształt, bez planety i postaci (`mode: "figure"`).
+
+- `ParticleFigure.tsx` – komponent: lista kształtów (`figures`) i bieżący (`current`); zmiana to przemiana cząstek.
+- Scena lekcji to kilka linijek: `scenes/<przedmiot>/<nazwa>-z-czastek.scene.tsx` czyta krok przewodnika
+  (`useSceneValue("ksztalt", …)`) i przekazuje nazwę kształtu. W YAML-u lekcji: `steps` z `state: { ksztalt: … }`.
+- **Rodzina kształtów** (`family` w `HERO_SHAPES`): warianty tego samego rysunku budowane z tym samym ziarnem –
+  cząstka nr k jest w każdym wariancie tą samą cząstką, więc przejście jest płynne, bez wiru (helisa DNA rozkręca
+  się w drabinę, w neuronie zapalają się dendryty albo akson, w fali – jedno z pól).
+- **Kiedy tak, kiedy nie.** Rysunek z cząstek jest do oglądania: pokazuje budowę, kształt, przemianę.
+  Tam, gdzie uczeń ma coś ustawiać, mierzyć albo liczyć, zostają zwykłe sceny z kontrolkami.
+- W lekcji kształt nie może wprowadzać w błąd przez ruch: np. fala ma tam stałe ustawienie
+  (pole elektryczne w pionie), a w scenie otwarcia obraca się dla efektu.
+
+Gotowe: `chemia/atom-z-czastek`, `biologia/dna-z-czastek`, `biologia/neuron-z-czastek`, `fizyka/fala-z-czastek`.
+
 ## Zasady
 
 - **Spokój i jeden akcent.** Cząstki są białe (chłodne), człowiek świeci ciepło, limonka oznacza energię i AI.
@@ -41,7 +59,8 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
   i w niższej rozdzielczości. `prefers-reduced-motion` = jedna nieruchoma klatka. Bez WebGL – rysunek SVG.
 - **Kadr ustawia CSS.** Płótno leży pod całym otwarciem, a element `.hero-stage` wyznacza pole sceny – silnik
   czyta jego położenie i tam ustawia rysunek, postaci i książkę (także po zmianie rozmiaru okna).
-- **Pomiar.** W trybie deweloperskim `__hero.bench()` w konsoli zwraca średni czas klatki w milisekundach.
+- **Pomiar.** W trybie deweloperskim `__hero.bench()` (scena otwarcia) i `__figure.bench()` (rysunek w lekcji)
+  w konsoli zwracają średni czas klatki w milisekundach i przesuwają animację o podaną liczbę klatek.
 
 ## Tło portalu
 

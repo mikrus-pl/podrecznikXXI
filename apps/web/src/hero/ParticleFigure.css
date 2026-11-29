@@ -1,0 +1,40 @@
+/* Rysunek z cząstek w lekcji: wypełnia ramkę sceny; można go złapać i obrócić, a pionowe przewijanie działa jak zwykle. */
+.pfig {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.pfig:active {
+  cursor: grabbing;
+}
+.pfig canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.pfig-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--dim);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pfig-fail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}

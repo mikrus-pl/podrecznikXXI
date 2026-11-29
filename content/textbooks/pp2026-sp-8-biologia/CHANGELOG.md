@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-29
+
+### Dodano
+- „DNA i mutacje”: nowy rysunek z cząstek (scena `biologia/dna-z-czastek`) – podwójna helisa, która rozkręca się w drabinę używaną w kolejnym modelu.
+
 ## [0.2.1] – 2026-11-29
 
 ### Poprawiono

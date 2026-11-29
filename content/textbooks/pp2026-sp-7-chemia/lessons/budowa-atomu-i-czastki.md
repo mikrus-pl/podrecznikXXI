@@ -20,6 +20,25 @@ A teraz największe zaskoczenie: gdyby powiększyć pojedynczy atom do rozmiaró
 
 Skoro więc krzesło, biurko i nasza dłoń składają się z atomów, które w niemal stu procentach są „puste” między jądrem a obrzeżem, to dlaczego nie wpadamy przez podłogę? Odpowiedź kryje się w budowie atomu i w ładunkach cząstek, które w nim mieszkają.
 
+Zanim rozbierzemy atom na części, popatrz na niego w trzech ujęciach.
+
+```scene
+model: chemia/atom-z-czastek
+title: 'Atom: znany rysunek i to, co w nim nie gra'
+caption: 'Rysunek z cząstek światła – do oglądania; możesz go złapać i obrócić. To tylko model: jądro jest tu ogromnie powiększone, a cząstki policzysz dopiero w następnym modelu.'
+height: 440
+steps:
+  - title: Tak atom rysuje się najczęściej
+    text: 'W środku **jądro**, a wokół niego elektrony biegnące po torach, jak planety wokół Słońca. Ten rysunek jest wszędzie – na okładkach, w filmach, w logo. Jest wygodny, ale **nie pokazuje prawdy**.'
+    state: { ksztalt: atom-orbity }
+  - title: Bliżej prawdy – chmura
+    text: 'Elektron nie ma toru. Zamiast linii jest mgiełka: tam, gdzie jest gęsta, elektron bywa często, a tam, gdzie rzadka – rzadko. To właśnie **chmura elektronowa**.'
+    state: { ksztalt: atom-chmura }
+  - title: W samym środku – jądro
+    text: 'Jądro z bliska: żółtozielone kulki to **protony**, jasne – **neutrony**. Są ściśnięte razem i to w nich skupia się prawie cała masa atomu.'
+    state: { ksztalt: atom-jadro }
+```
+
 ## Dwie części atomu i trzy cząstki subatomowe
 
 ```scene

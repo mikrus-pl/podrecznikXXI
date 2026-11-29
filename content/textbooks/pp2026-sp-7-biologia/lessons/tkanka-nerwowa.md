@@ -22,6 +22,25 @@ Jak organizm przesyła wiadomości na drugi koniec ciała w takim tempie? Krew p
 Głównym budulcem tkanki nerwowej jest **komórka nerwowa**, czyli **neuron**. Na pierwszy rzut oka nie przypomina ani płaskiej komórki z policzka, ani okrągłej krwinki. Wygląda raczej jak drzewo z koroną gałęzi i niesamowicie długim pniem!
 
 ```scene
+model: biologia/neuron-z-czastek
+title: Neuron – drzewo z długim pniem
+caption: 'Rysunek z cząstek światła – możesz go złapać i obrócić. Proporcje są umowne: prawdziwy akson bywa tysiące razy dłuższy od ciała komórki.'
+height: 440
+steps:
+  - title: Jedna komórka
+    text: 'To jeden **neuron**. Kulista część to **ciało komórki** z jądrem. Odchodzą od niego krótkie, rozgałęzione wypustki i jedna długa.'
+    state: { ksztalt: neuron }
+  - title: Dendryty odbierają
+    text: 'Krótkie, rozgałęzione wypustki to **dendryty**. Odbierają sygnały i prowadzą je **do** ciała komórki – popatrz, w którą stronę biegną światełka.'
+    state: { ksztalt: neuron-dendryty }
+  - title: Akson przesyła dalej
+    text: 'Długa wypustka to **akson**. Niesie sygnał **od** ciała komórki do następnej komórki. Zgrubienia to **osłonka mielinowa**, a rozgałęzienia na końcu to zakończenia aksonu.'
+    state: { ksztalt: neuron-akson }
+```
+
+A tak prawdziwe neurony wyglądają pod mikroskopem:
+
+```scene
 model: biologia/mikroskop-tkanek
 title: Neuron pod mikroskopem
 caption: 'Rozmaz rdzenia kręgowego. Duże komórki to neurony, drobne ciemne kropki – jądra komórek glejowych. Wypustki neuronu biegną daleko poza pole widzenia.'

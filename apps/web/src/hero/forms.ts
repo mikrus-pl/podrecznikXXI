@@ -11,15 +11,20 @@ export interface HeroShape {
   build(n: number, r: Rng): Cloud;
   /** Ustawienie i ruch kształtu w czasie (sekundy). */
   rot(t: number): M3;
+  /**
+   * Rodzina wariantów tego samego rysunku (np. helisa DNA i ta sama drabina po rozkręceniu). Warianty są budowane
+   * z tym samym ziarnem losowości, więc cząstka nr k jest w każdym z nich „tą samą” cząstką – przejście między nimi
+   * to płynne przesunięcie i zmiana jasności, bez wiru. Warunek: generator zużywa losowe liczby w tej samej kolejności.
+   */
+  family?: string;
 }
 
 /* ───────────────────────── atom ───────────────────────── */
 
-function atom(n: number, r: Rng): Cloud {
-  const b = new CloudBuilder();
-  // jądro: 13 nukleonów (środek + wierzchołki dwudziestościanu), protony limonkowe
+/** Jądro: 13 nukleonów (środek + wierzchołki dwudziestościanu) – 6 protonów (limonkowe) i 7 neutronów (jasne), jak w trwałym węglu-13. */
+function nucleus(b: CloudBuilder, count: number, r: Rng, scaleBy = 1) {
   const phi = (1 + Math.sqrt(5)) / 2;
-  const k = 0.118 / Math.hypot(1, phi);
+  const k = (0.118 * scaleBy) / Math.hypot(1, phi);
   const ico: V3[] = [
     [0, 1, phi],
     [0, -1, phi],
@@ -34,16 +39,17 @@ function atom(n: number, r: Rng): Cloud {
     [phi, 0, -1],
     [-phi, 0, -1],
   ];
-  const parts: Part[] = [{ solid: sphere([0, 0, 0], 0.074), tone: 0.9, size: 1 }];
-  ico.forEach((v, i) => parts.push({ solid: sphere(scale(v, k), 0.074), tone: i % 2 === 0 ? 0.9 : 0, size: 1 }));
-  scatter(b, parts, Math.round(n * 0.16), r);
+  const parts: Part[] = [{ solid: sphere([0, 0, 0], 0.074 * scaleBy), tone: 0, size: 1 }];
+  ico.forEach((v, i) => parts.push({ solid: sphere(scale(v, k), 0.074 * scaleBy), tone: i % 2 === 0 ? 0.9 : 0, size: 1 }));
+  scatter(b, parts, count, r);
+}
 
-  // trzy orbity – uproszczony model; po każdej biegnie jeden elektron (impuls)
+/** Trzy orbity – uproszczony model; po każdej biegnie jeden elektron (impuls). */
+function orbits(b: CloudBuilder, perRing: number, r: Rng) {
   const R = 1.14;
   for (let o = 0; o < 3; o++) {
     const rot = mul3(rotY((o * TAU) / 3 + 0.4), rotX(1.12));
-    const m = Math.round(n * 0.13);
-    for (let i = 0; i < m; i++) {
+    for (let i = 0; i < perRing; i++) {
       const a = r() * TAU;
       const rr = R + gauss(r) * 0.009;
       b.add(apply3(rot, [rr * Math.cos(a), gauss(r) * 0.009, rr * Math.sin(a)]), {
@@ -54,7 +60,13 @@ function atom(n: number, r: Rng): Cloud {
       });
     }
   }
+}
 
+/** Atom ze sceny otwarcia: jądro, orbity i rzadka chmura. */
+function atom(n: number, r: Rng): Cloud {
+  const b = new CloudBuilder();
+  nucleus(b, Math.round(n * 0.16), r);
+  orbits(b, Math.round(n * 0.13), r);
   // chmura elektronowa – rzadka mgiełka wokół jądra (bliższa prawdy niż orbity)
   while (b.length < n) {
     const rad = Math.abs(0.56 + gauss(r) * 0.3);
@@ -64,14 +76,45 @@ function atom(n: number, r: Rng): Cloud {
   return b.build(n, r);
 }
 
+/** Lekcja o atomie, krok 1: znany rysunek – elektrony na torach (bez chmury). */
+function atomOrbits(n: number, r: Rng): Cloud {
+  const b = new CloudBuilder();
+  nucleus(b, Math.round(n * 0.2), r);
+  orbits(b, Math.round(n * 0.266), r);
+  return b.build(n, r);
+}
+
+/** Krok 2: chmura elektronowa – gęsto przy jądrze, coraz rzadziej dalej (elektron nie ma toru). */
+function atomCloud(n: number, r: Rng): Cloud {
+  const b = new CloudBuilder();
+  nucleus(b, Math.round(n * 0.07), r);
+  while (b.length < n) {
+    // rozkład jak dla najprostszego atomu: gęstość maleje wykładniczo z odległością od jądra
+    const rad = 0.17 + (-Math.log(1 - r() * 0.97) * 0.4);
+    if (rad > 1.5) continue;
+    b.add(scale(onSphere(r), rad), { tone: rad < 0.6 ? 0.25 : 0.05, size: 0.46 + 0.26 * Math.exp(-rad * 1.4) });
+  }
+  return b.build(n, r);
+}
+
+/** Krok 3: samo jądro w dużym powiększeniu – protony i neutrony. */
+function atomNucleus(n: number, r: Rng): Cloud {
+  const b = new CloudBuilder();
+  nucleus(b, Math.round(n * 0.9), r, 5.6);
+  while (b.length < n) b.add(scale(onSphere(r), 1.25 + r() * 0.3), { tone: 0, size: 0.34 });
+  return b.build(n, r);
+}
+
 /* ───────────────────────── DNA ───────────────────────── */
 
-function dna(n: number, r: Rng): Cloud {
+/** `twist` = 1: podwójna helisa; 0: ta sama cząsteczka rozprostowana w drabinę (do lekcji). */
+function dna(n: number, r: Rng, twist = 1): Cloud {
   const b = new CloudBuilder();
-  const turns = 2.3;
+  const turns = 2.3 * twist;
   const H = 2.66;
   const R = 0.47;
-  const groove = TAU * 0.38; // nierówne bruzdy: nici nie leżą dokładnie naprzeciw siebie
+  // nierówne bruzdy: w helisie nici nie leżą dokładnie naprzeciw siebie; w drabinie – naprzeciw
+  const groove = TAU * 0.38 * twist + Math.PI * (1 - twist);
   // helisa prawoskrętna (jak w DNA typu B)
   const helix = (t: number, ph: number): V3 => {
     const a = t * turns * TAU + ph;
@@ -187,7 +230,8 @@ function fraction(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── fala elektromagnetyczna ───────────────────────── */
 
-function wave(n: number, r: Rng): Cloud {
+/** `show`: oba pola albo tylko jedno (drugie zostaje jako ledwie widoczny ślad) – kroki w lekcji. */
+function wave(n: number, r: Rng, show: "eb" | "e" | "b" = "eb"): Cloud {
   const b = new CloudBuilder();
   const L = 3.0;
   const lam = 1.2;
@@ -208,17 +252,19 @@ function wave(n: number, r: Rng): Cloud {
   // pole elektryczne (pion, limonka) i magnetyczne (poziom) – w zgodnej fazie, prostopadłe do siebie
   for (const el of [true, false]) {
     const tone = el ? 0.85 : 0;
+    const on = show === "eb" || (el ? show === "e" : show === "b");
+    const k = on ? 1 : 0.34;
     for (let i = Math.round(n * 0.16); i > 0; i--) {
       const x = (r() - 0.5) * L;
       const v = A * s(x);
-      b.add(el ? [x + j(), v + j(), j()] : [x + j(), j(), v + j()], { u: x / L + 0.5, flow, tone, size: el ? 0.95 : 0.8 });
+      b.add(el ? [x + j(), v + j(), j()] : [x + j(), j(), v + j()], { u: x / L + 0.5, flow: on ? flow : 0, tone: on ? tone : 0, size: (el ? 0.95 : 0.8) * k });
     }
     // strzałki pola: prążki od osi do krzywej
     const stripes = 40;
     for (let i = Math.round(n * 0.3); i > 0; i--) {
       const x = ((Math.floor(r() * stripes) + 0.5) / stripes - 0.5) * L;
       const v = A * s(x) * Math.sqrt(r());
-      b.add(el ? [x + j() * 0.6, v, j() * 0.6] : [x + j() * 0.6, j() * 0.6, v], { u: x / L + 0.5, flow, tone: tone * 0.7, size: el ? 0.6 : 0.46 });
+      b.add(el ? [x + j() * 0.6, v, j() * 0.6] : [x + j() * 0.6, j() * 0.6, v], { u: x / L + 0.5, flow: on ? flow : 0, tone: on ? tone * 0.7 : 0, size: (el ? 0.6 : 0.46) * k });
     }
   }
   while (b.length < n) {
@@ -232,8 +278,13 @@ function wave(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── neuron ───────────────────────── */
 
-function neuron(n: number, r: Rng): Cloud {
+/** `emph`: która część ma świecić (reszta przygasa) – kroki w lekcji o tkance nerwowej. */
+function neuron(n: number, r: Rng, emph: "all" | "dendryty" | "akson" = "all"): Cloud {
   const b = new CloudBuilder();
+  const dOn = emph !== "akson";
+  const aOn = emph !== "dendryty";
+  const lit = (on: boolean, base: number) => (emph === "all" ? base : on ? 0.85 : 0);
+  const sz = (on: boolean) => (emph === "all" ? 1 : on ? 1.12 : 0.62);
   const soma: V3 = [-0.74, 0.4, 0];
   const end: V3 = [0.86, -0.46, 0.08];
   const axis = norm(sub(end, soma));
@@ -263,7 +314,7 @@ function neuron(n: number, r: Rng): Cloud {
       }
     }
     const cnt = Math.round(TAU * rad0 * 0.65 * length * density);
-    tube(b, pts, (t) => rad0 * (1 - t * 0.72), cnt, r, (t) => ({ u: t * 0.6 + phase, flow: -1.42, tone: 0.05, size: 0.72 }));
+    tube(b, pts, (t) => rad0 * (1 - t * 0.72), cnt, r, (t) => ({ u: t * 0.6 + phase, flow: dOn ? -1.42 : 0, tone: lit(dOn, 0.05), size: 0.72 * sz(dOn) }));
   };
   const dendrites = 7;
   for (let k = 0; k < dendrites; k++) {
@@ -288,7 +339,7 @@ function neuron(n: number, r: Rng): Cloud {
     const s = (t * sheaths) % 1;
     return s > 0.1 && s < 0.9 ? 0.064 : 0.024;
   };
-  tube(b, axon, axonRad, Math.round(n * 0.3), r, (t) => ({ u: t * 0.78, flow: 1.34, tone: axonRad(t) > 0.03 ? 0.12 : 0.6, size: 0.85 }));
+  tube(b, axon, axonRad, Math.round(n * 0.3), r, (t) => ({ u: t * 0.78, flow: aOn ? 1.34 : 0, tone: emph === "all" ? (axonRad(t) > 0.03 ? 0.12 : 0.6) : lit(aOn, 0), size: 0.85 * sz(aOn) }));
 
   // zakończenia aksonu z kolbkami
   const tips = 5;
@@ -296,8 +347,8 @@ function neuron(n: number, r: Rng): Cloud {
     const a = (k / (tips - 1) - 0.5) * 1.9;
     const d = norm(add(axis, [Math.sin(a) * 0.2, Math.sin(a) * 0.95, Math.cos(a * 2.1) * 0.5]));
     const tip = add(end, scale(d, 0.24 + r() * 0.06));
-    tube(b, [end, lerp(end, tip, 0.5), tip], () => 0.012, Math.round(n * 0.012), r, (t) => ({ u: 0.78 + t * 0.2, flow: 1.34, tone: 0.2, size: 0.7 }));
-    for (let i = Math.round(n * 0.01); i > 0; i--) b.add(add(tip, scale(onSphere(r), 0.036)), { u: 0.99, flow: 1.34, tone: 0.75, size: 0.85 });
+    tube(b, [end, lerp(end, tip, 0.5), tip], () => 0.012, Math.round(n * 0.012), r, (t) => ({ u: 0.78 + t * 0.2, flow: aOn ? 1.34 : 0, tone: lit(aOn, 0.2), size: 0.7 * sz(aOn) }));
+    for (let i = Math.round(n * 0.01); i > 0; i--) b.add(add(tip, scale(onSphere(r), 0.036)), { u: 0.99, flow: aOn ? 1.34 : 0, tone: lit(aOn, 0.75), size: 0.85 * sz(aOn) });
   }
   while (b.length < n) {
     const t = r();
@@ -414,13 +465,35 @@ export function scatterForm(n: number, r: Rng): Cloud {
 
 /* ───────────────────────── lista ───────────────────────── */
 
+const ROT = {
+  atom: (t: number) => mul3(rotX(0.22 + 0.1 * Math.sin(t * 0.19)), rotY(t * 0.2)),
+  dna: (t: number) => mul3(rotZ(-0.3), rotY(t * 0.34)),
+  fala: (t: number) => mul3(rotY(-0.52 + 0.16 * Math.sin(t * 0.23)), mul3(rotZ(0.1), rotX(0.3 + t * 0.16))),
+  neuron: (t: number) => mul3(rotY(0.5 * Math.sin(t * 0.21)), rotX(0.16 * Math.sin(t * 0.16))),
+  // w lekcji fala nie obraca się wokół osi: pole elektryczne zostaje w pionie („w górę, w dół”), magnetyczne w poziomie
+  falaStala: (t: number) => mul3(rotX(0.3), rotY(-0.55 + 0.14 * Math.sin(t * 0.3))),
+};
+
 export const HERO_SHAPES: Record<string, HeroShape> = {
-  atom: { build: atom, rot: (t) => mul3(rotX(0.22 + 0.1 * Math.sin(t * 0.19)), rotY(t * 0.2)) },
-  dna: { build: dna, rot: (t) => mul3(rotZ(-0.3), rotY(t * 0.34)) },
+  // ── scena otwarcia ──
+  atom: { build: atom, rot: ROT.atom },
+  dna: { build: dna, rot: ROT.dna, family: "dna" },
   ulamek: { build: fraction, rot: (t) => mul3(rotX(0.66), rotY(t * 0.26 + 0.5)) },
-  fala: { build: wave, rot: (t) => mul3(rotY(-0.52 + 0.16 * Math.sin(t * 0.23)), mul3(rotZ(0.1), rotX(0.3 + t * 0.16))) },
-  neuron: { build: neuron, rot: (t) => mul3(rotY(0.5 * Math.sin(t * 0.21)), rotX(0.16 * Math.sin(t * 0.16))) },
+  fala: { build: wave, rot: ROT.fala, family: "fala" },
+  neuron: { build: neuron, rot: ROT.neuron, family: "neuron" },
   ostroslup: { build: pyramid, rot: (t) => mul3(rotX(0.27), rotY(t * 0.24 + 0.5)) },
   // oś magnesu zostaje mniej więcej w poprzek kadru (widać układ linii), bryła obraca się wokół własnej osi
   magnes: { build: magnet, rot: (t) => mul3(rotZ(0.14), mul3(rotY(0.42 * Math.sin(t * 0.24)), rotX(t * 0.16))) },
+
+  // ── warianty do lekcji (rysunki z cząstek, `scenes/*/…-z-czastek.scene.tsx`) ──
+  "atom-orbity": { build: atomOrbits, rot: ROT.atom },
+  "atom-chmura": { build: atomCloud, rot: ROT.atom },
+  "atom-jadro": { build: atomNucleus, rot: (t) => mul3(rotX(0.3), rotY(t * 0.16)) },
+  // helisa rozkręca się w drabinę: w kroku z drabiną obrót staje, żeby szczeble dało się policzyć
+  "dna-drabina": { build: (n, r) => dna(n, r, 0), rot: () => mul3(rotZ(-0.08), rotY(0.34)), family: "dna" },
+  "fala-e": { build: (n, r) => wave(n, r, "e"), rot: ROT.falaStala, family: "fala" },
+  "fala-b": { build: (n, r) => wave(n, r, "b"), rot: ROT.falaStala, family: "fala" },
+  "fala-eb": { build: wave, rot: ROT.falaStala, family: "fala" },
+  "neuron-dendryty": { build: (n, r) => neuron(n, r, "dendryty"), rot: ROT.neuron, family: "neuron" },
+  "neuron-akson": { build: (n, r) => neuron(n, r, "akson"), rot: ROT.neuron, family: "neuron" },
 };

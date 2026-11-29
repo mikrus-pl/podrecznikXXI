@@ -80,6 +80,10 @@ export default function MojaScena() {
 | `<Arrow from to color width head>` | strzałka 3D: siła, prędkość, kierunek przepływu, promień światła. |
 | `<SvgStage viewBox>`, `<SvgPart id anchor>` | to samo dla rysunków 2D (SVG). |
 
+**Rysunek z cząstek** (styl sceny otwarcia strony głównej): do ilustracji, które się ogląda, a nie ustawia – budowa,
+kształt, przemiana. Scena to kilka linijek z `<ParticleFigure>` (`apps/web/src/hero/`, bez three.js); wzorzec:
+`chemia/atom-z-czastek.scene.tsx`, opis: `apps/web/src/hero/README.md`.
+
 Numerowane znaczniki elementów rysuje widżet (nakładka DOM nad płótnem) – wystarczy `anchor` w `<Part>`.
 **Telefon:** kadr (`camera`, `target`, `distance` w krokach) ustawiaj na komputerze – płótno obok panelu kroków ma
 proporcje ok. 1,1 : 1. Na węższym płótnie `SceneCanvas` sam odsuwa kamerę tak, żeby w poziomie mieściło się tyle samo

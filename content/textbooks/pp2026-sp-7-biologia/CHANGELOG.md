@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.4.0] – 2026-11-29
+
+### Dodano
+- „Tkanka nerwowa – przewody sygnałów”: nowy rysunek z cząstek (scena `biologia/neuron-z-czastek`) – cały neuron, dendryty i akson z osłonką; światełka pokazują kierunek impulsu.
+
 ## [0.3.1] – 2026-11-29
 
 ### Poprawiono

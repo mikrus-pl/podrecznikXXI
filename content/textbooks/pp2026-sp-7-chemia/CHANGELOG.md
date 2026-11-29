@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.3.0] – 2026-11-29
+
+### Dodano
+- „Wnętrze atomu: jądro i chmura elektronowa”: nowy rysunek z cząstek na początku lekcji (scena `chemia/atom-z-czastek`) – znany obrazek z torami elektronów, chmura elektronowa i jądro z bliska, w trzech krokach.
+
 ## [0.2.1] – 2026-11-29
 
 ### Poprawiono

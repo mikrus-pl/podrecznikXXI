@@ -111,6 +111,23 @@ W scenie wyżej widać tylko pole elektryczne. Z poprzedniej lekcji wiesz jednak
 
 W fali dzieje się to bez przerwy: oba pola nawzajem się podtrzymują i razem biegną naprzód. Właśnie dlatego fala elektromagnetyczna nie potrzebuje sznura, wody ani powietrza.
 
+```scene
+model: fizyka/fala-z-czastek
+title: Dwa pola, jedna fala
+caption: 'Rysunek z cząstek światła – możesz go złapać i obrócić. Strzałka na osi pokazuje kierunek, w którym fala biegnie.'
+height: 420
+steps:
+  - title: Pole elektryczne
+    text: 'Żółtozielona wstęga to **pole elektryczne**. Wzdłuż fali raz rośnie, raz maleje i zmienia zwrot – w górę, w dół, w górę…'
+    state: { ksztalt: fala-e }
+  - title: Pole magnetyczne
+    text: 'Jasna wstęga to **pole magnetyczne**. Drga **prostopadle** do elektrycznego i dokładnie w tym samym rytmie: gdzie jedno jest największe, tam i drugie.'
+    state: { ksztalt: fala-b }
+  - title: Razem biegną naprzód
+    text: 'Oba pola podtrzymują się nawzajem i razem biegną wzdłuż osi. To jest **fala elektromagnetyczna**.'
+    state: { ksztalt: fala-eb }
+```
+
 Zobacz to z bliska. Zamiast jednego ładunku mamy **antenę**, czyli metalowy pręt, w którym elektrony kołyszą się w górę i w dół.
 
 ```scene

@@ -23,6 +23,22 @@ Z drugiej strony popatrz na dwie osoby ze swojej klasy – albo na dwa liście z
 
 Nazwa **DNA** to skrót od pełnej nazwy chemicznej: **kwas deoksyrybonukleinowy**. Nie musisz się jej obawiać – najważniejsze jest to, jak ta cząsteczka działa.
 
+Najpierw zobacz, jaki kształt ma ta cząsteczka.
+
+```scene
+model: biologia/dna-z-czastek
+title: Podwójna helisa – i ta sama drabina po rozkręceniu
+caption: 'Rysunek z cząstek światła – możesz go złapać i obrócić. Pokazuje 24 szczeble; prawdziwa cząsteczka DNA ma ich miliony.'
+height: 460
+steps:
+  - title: Skręcona jak schody
+    text: 'Tak wygląda fragment DNA: **dwie nici** okręcone wokół siebie jak kręcone schody. Ten kształt nazywa się **podwójną helisą**. Między nićmi biegną **szczeble**.'
+    state: { ksztalt: dna }
+  - title: Rozkręć ją w myślach
+    text: 'Po rozkręceniu helisy zostaje **drabina**: dwa boki i szczeble. Każdy szczebel składa się z dwóch połówek, które do siebie pasują. Tak rozprostowaną drabinę zobaczysz w następnym modelu – łatwiej z niej czytać zapis.'
+    state: { ksztalt: dna-drabina }
+```
+
 ```scene
 model: biologia/dna-i-mutacje
 title: Od chromosomu do cechy

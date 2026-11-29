@@ -6,6 +6,11 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.6.0] – 2026-11-29
+
+### Dodano
+- „Potrząśnij ładunkiem: skąd się bierze światło”: nowy rysunek z cząstek w części „Dwa pola w jednej fali” (scena `fizyka/fala-z-czastek`) – pole elektryczne, pole magnetyczne i oba razem.
+
 ## [0.5.1] – 2026-11-29
 
 ### Poprawiono

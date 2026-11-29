@@ -2,8 +2,8 @@
 
 Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
 (15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **15 podręczników** i **609 lekcji**, z czego **564**
-mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 295 scen (matematyka 125, fizyka 65,
-biologia 72, chemia 33). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
+mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 299 scen (matematyka 125, fizyka 66,
+biologia 74, chemia 34). Wszystkie podręczniki mają komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
 sprawdziany i próbny egzamin ósmoklasisty. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona
 `/mapa` w portalu.
 
@@ -21,11 +21,11 @@ warunku. Najbliższy krok: recenzja lekcji z nauczycielem; drobne rzeczy odłoż
 | `pp2026-sp-6-matematyka` | 0.2.1 | 46 / 46 | 40 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (drobne napisy na telefonie, własne dane z lekcji w starszych scenach klas IV–V) |
 | `pp2026-sp-7-matematyka` | 0.2.1 | 48 / 48 | 41 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen; scena wykresu droga–czas |
 | `pp2026-sp-8-matematyka` | 0.2.1 | 36 / 36 | 30 | recenzja nowych lekcji z nauczycielem; litery wierzchołków prostopadłościanu w tekście (A–H) zgodne ze sceną przekrojów |
-| `pp2026-sp-7-fizyka` | 0.5.1 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
+| `pp2026-sp-7-fizyka` | 0.6.0 | 37 / 37 | 35 | recenzja 22 nowych lekcji z nauczycielem, test dotyku w scenach na telefonie, odsłuch dźwięku w `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
 | `pp2026-sp-8-fizyka` | 0.3.1 | 40 / 40 | 40 | recenzja 37 nowych lekcji z nauczycielem; drobne napisy w `rachunek-za-prad` i `rozdzielnica-domowa` |
-| `pp2026-sp-7-biologia` | 0.3.1 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
-| `pp2026-sp-8-biologia` | 0.2.1 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie, podpisy w `siec-pokarmowa`) |
-| `pp2026-sp-7-chemia` | 0.2.1 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
+| `pp2026-sp-7-biologia` | 0.4.0 | 62 / 62 | 56 | recenzja 54 nowych lekcji z nauczycielem (rozmnażanie, zdrowie, substancje), test dotyku na telefonie |
+| `pp2026-sp-8-biologia` | 0.3.0 | 33 / 33 | 32 | recenzja nowych lekcji z nauczycielem; runda dopieszczania scen (napisy ok. 11 px na telefonie, podpisy w `siec-pokarmowa`) |
+| `pp2026-sp-7-chemia` | 0.3.0 | 28 / 28 | 25 | recenzja nowych lekcji z nauczycielem; przeniesienie powtarzających się rysunków (jony, cząsteczki, probówki) do `chemia/svg-wspolne.tsx` |
 | `pp2026-sp-8-chemia` | 0.2.1 | 42 / 42 | 39 | recenzja nowych lekcji z nauczycielem |
 | `pp2027-lo-1-matematyka-podstawowy` | 0.6.1 | 14 / 14 | 14 | recenzja z nauczycielem; długie przekształcenia (t-i-11, t-ii-4, t-ii-5, t-iv-2) rozbić na `aligned`; po wydaniu rozporządzenia porównanie z projektem IBE |
 | `pp2027-lo-1-fizyka-podstawowy` | 0.5.1 | 18 / 18 | 18 | recenzja z nauczycielem; po wydaniu rozporządzenia porównanie z projektem IBE |

@@ -32,6 +32,11 @@ export interface HeroEngineOptions {
   onFail(): void;
   /** element, za który „łapie się” rysunek, żeby go obrócić (pole sceny) */
   dragTarget: HTMLElement;
+  /**
+   * `world` (domyślnie) – cała scena otwarcia: planeta, postaci, książka, snop światła.
+   * `figure` – sam rysunek z cząstek na przezroczystym tle (ilustracja w lekcji); kolejne rysunki wybiera `goTo`.
+   */
+  mode?: "world" | "figure";
 }
 
 const FOV = (28 * Math.PI) / 180;
@@ -44,6 +49,14 @@ const MORPH = 2.6;
 const INTRO = 3.4;
 
 const COUNTS = { form: 30000, kid: 9000, robot: 9000, book: 3400, beam: 1500, ground: 6500, dust: 7000 };
+/** Kadr samego rysunku (tryb `figure`): połowa wysokości i szerokości, które muszą się zmieścić. */
+const FIGURE_HALF = 1.66;
+
+function seedOf(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
 const MAX_COUNT = COUNTS.form;
 
 interface Layer {
@@ -64,8 +77,9 @@ export class HeroEngine {
   private seed: WebGLBuffer;
   private formLayers = new Map<number, Layer>();
   private scatter: Layer;
-  private stageLayers: Record<"kid" | "robot" | "book" | "beam" | "ground" | "dust", Layer>;
+  private stageLayers: Partial<Record<"kid" | "robot" | "book" | "beam" | "ground", Layer>> & { dust: Layer };
   private forms: HeroShape[];
+  private world: boolean;
 
   private raf = 0;
   private visible = false;
@@ -109,6 +123,7 @@ export class HeroEngine {
     private canvas: HTMLCanvasElement,
     private opts: HeroEngineOptions,
   ) {
+    this.world = opts.mode !== "figure";
     this.forms = opts.figures.map((id) => {
       const shape = HERO_SHAPES[id];
       if (!shape) throw new Error(`Nieznany rysunek sceny: ${id}`);
@@ -149,14 +164,16 @@ export class HeroEngine {
 
     const up = (c: Cloud): Layer => ({ buf: this.buffer(c.data), count: c.count });
     this.scatter = up(scatterForm(count("form"), mulberry32(11)));
-    this.stageLayers = {
-      kid: up(kid(count("kid"), mulberry32(21))),
-      robot: up(robot(count("robot"), mulberry32(22))),
-      book: up(book(count("book"), mulberry32(23))),
-      beam: up(beam(count("beam"), mulberry32(24))),
-      ground: up(ground(count("ground"), mulberry32(25))),
-      dust: up(dust(count("dust"), mulberry32(26))),
-    };
+    this.stageLayers = this.world
+      ? {
+          kid: up(kid(count("kid"), mulberry32(21))),
+          robot: up(robot(count("robot"), mulberry32(22))),
+          book: up(book(count("book"), mulberry32(23))),
+          beam: up(beam(count("beam"), mulberry32(24))),
+          ground: up(ground(count("ground"), mulberry32(25))),
+          dust: up(dust(count("dust"), mulberry32(26))),
+        }
+      : { dust: up(dust(Math.round(count("dust") * 0.5), mulberry32(26))) };
     this.formLayer(0);
 
     if (opts.reducedMotion) {
@@ -246,7 +263,7 @@ export class HeroEngine {
     window.removeEventListener("pointerup", this.onUp);
     window.removeEventListener("pointercancel", this.onUp);
     document.removeEventListener("visibilitychange", this.onVisibility);
-    for (const l of [this.scatter, ...Object.values(this.stageLayers), ...this.formLayers.values()]) gl.deleteBuffer(l.buf);
+    for (const l of [this.scatter, ...Object.values(this.stageLayers), ...this.formLayers.values()]) if (l) gl.deleteBuffer(l.buf);
     gl.deleteBuffer(this.quad);
     gl.deleteBuffer(this.seed);
     gl.deleteProgram(this.points);
@@ -294,7 +311,10 @@ export class HeroEngine {
   private formLayer(i: number): Layer {
     let l = this.formLayers.get(i);
     if (!l) {
-      const c = this.forms[i]!.build(Math.round(COUNTS.form * this.built), mulberry32(100 + i));
+      const shape = this.forms[i]!;
+      // rodzina kształtów ma wspólne ziarno: cząstka nr k jest w każdym wariancie tą samą cząstką
+      const seed = shape.family ? seedOf(shape.family) : 100 + i;
+      const c = shape.build(Math.round(COUNTS.form * this.built), mulberry32(seed));
       l = { buf: this.buffer(c.data), count: c.count };
       this.formLayers.set(i, l);
     }
@@ -394,7 +414,7 @@ export class HeroEngine {
         this.idle = window.setTimeout(() => !this.destroyed && this.formLayer(next), 900);
       }
     } else {
-      this.hold -= dt;
+      if (this.world || this.pending !== null) this.hold -= dt;
       if (this.hold <= 0) {
         const next = this.pending ?? (this.to + 1) % this.forms.length;
         this.pending = null;
@@ -434,11 +454,13 @@ export class HeroEngine {
     const st = this.stage ?? { x: 0, y: 0, w: W, h: H };
 
     // kamera: tak daleko, żeby scena zmieściła się w swoim polu; obraz przesunięty „obiektywem” na środek pola
-    const ext = VIEW_TOP + this.floor;
-    const dist = Math.max((ext * H) / st.h, (2 * VIEW_HALF_W * H) / st.w) / (2 * TAN);
-    const target: V3 = [0, (VIEW_TOP - this.floor) / 2, 0];
+    const world = this.world;
+    const ext = world ? VIEW_TOP + this.floor : 2 * FIGURE_HALF;
+    const halfW = world ? VIEW_HALF_W : FIGURE_HALF;
+    const dist = Math.max((ext * H) / st.h, (2 * halfW * H) / st.w) / (2 * TAN);
+    const target: V3 = world ? [0, (VIEW_TOP - this.floor) / 2, 0] : [0, 0, 0];
     const yaw = -this.camX * 0.075;
-    const pitch = Math.asin(-0.14 / dist) + this.camY * 0.035;
+    const pitch = Math.asin((world ? -0.14 : 0.5) / dist) + this.camY * 0.035;
     const eye: V3 = [
       target[0] + dist * Math.sin(yaw) * Math.cos(pitch),
       target[1] + dist * Math.sin(pitch),
@@ -456,8 +478,9 @@ export class HeroEngine {
     const thin = 1 / Math.sqrt(this.quality);
     const sizeBoost = Math.min(1.45, Math.max(1, Math.sqrt(150 / pxPerUnit)));
     const size = 0.0122 * thin * sizeBoost;
-    const planet: [number, number, number, number] = [0, -WORLD.planetR, 0, WORLD.planetR];
-    const F = WORLD.form;
+    // bez planety: promień 0 – nic nie zasłania cząstek
+    const planet: [number, number, number, number] = world ? [0, -WORLD.planetR, 0, WORLD.planetR] : [0, -1000, 0, 0];
+    const F: V3 = world ? WORLD.form : [0, 0, 0];
 
     const intro = this.introT;
     const ease = (x: number) => x * x * (3 - 2 * x);
@@ -471,30 +494,32 @@ export class HeroEngine {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
-    // ── planeta ──
-    gl.useProgram(this.planet);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    for (let i = 1; i < 5; i++) gl.disableVertexAttribArray(i);
-    gl.enableVertexAttribArray(0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const lu = this.lu;
-    gl.uniform3fv(lu.uCam!, eye);
-    gl.uniform3fv(lu.uFwd!, cam.fwd);
-    gl.uniform3fv(lu.uRight!, cam.right);
-    gl.uniform3fv(lu.uUp!, cam.up);
-    gl.uniform2f(lu.uTan!, TAN * aspect, TAN);
-    gl.uniform2f(lu.uShift!, shiftX, shiftY);
-    gl.uniform4fv(lu.uPlanet!, planet);
-    gl.uniform4f(lu.uLight!, F[0], F[1], F[2], 0.62 * beamIn * (1 + 0.5 * this.flash + 0.3 * busy));
-    gl.uniform4f(lu.uBeam!, BEAM.y0, BEAM.y1, BEAM.r0, BEAM.spread);
-    gl.uniform1f(lu.uBeamGain!, beamIn * (0.34 + 0.3 * busy + 0.2 * this.flash));
-    gl.uniform1f(lu.uPxAngle!, (2 * TAN) / hPx);
-    gl.uniform1f(lu.uHalo!, Math.max(4, pxPerUnit * 0.07) * this.dpr);
-    gl.uniform1f(lu.uFade!, planetIn);
-    gl.uniform1f(lu.uTime!, this.t);
-    gl.uniform3fv(lu.uShadow!, [WORLD.kidX, 0, 0.24 * stageIn, WORLD.robotX, 0, 0.24 * stageIn, 0, 0, 0.36 * stageIn]);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    // ── planeta (tylko w scenie otwarcia) ──
+    if (world) {
+      gl.useProgram(this.planet);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      for (let i = 1; i < 5; i++) gl.disableVertexAttribArray(i);
+      gl.enableVertexAttribArray(0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const lu = this.lu;
+      gl.uniform3fv(lu.uCam!, eye);
+      gl.uniform3fv(lu.uFwd!, cam.fwd);
+      gl.uniform3fv(lu.uRight!, cam.right);
+      gl.uniform3fv(lu.uUp!, cam.up);
+      gl.uniform2f(lu.uTan!, TAN * aspect, TAN);
+      gl.uniform2f(lu.uShift!, shiftX, shiftY);
+      gl.uniform4fv(lu.uPlanet!, planet);
+      gl.uniform4f(lu.uLight!, F[0], F[1], F[2], 0.62 * beamIn * (1 + 0.5 * this.flash + 0.3 * busy));
+      gl.uniform4f(lu.uBeam!, BEAM.y0, BEAM.y1, BEAM.r0, BEAM.spread);
+      gl.uniform1f(lu.uBeamGain!, beamIn * (0.34 + 0.3 * busy + 0.2 * this.flash));
+      gl.uniform1f(lu.uPxAngle!, (2 * TAN) / hPx);
+      gl.uniform1f(lu.uHalo!, Math.max(4, pxPerUnit * 0.07) * this.dpr);
+      gl.uniform1f(lu.uFade!, planetIn);
+      gl.uniform1f(lu.uTime!, this.t);
+      gl.uniform3fv(lu.uShadow!, [WORLD.kidX, 0, 0.24 * stageIn, WORLD.robotX, 0, 0.24 * stageIn, 0, 0, 0.36 * stageIn]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
 
     // ── cząstki ──
     gl.useProgram(this.points);
@@ -566,13 +591,13 @@ export class HeroEngine {
 
     const s = this.stageLayers;
     const lit = beamIn * (1 + 0.3 * this.flash);
-    layer(s.dust, s.dust, { gain: 0.5, aperture: 0.2, wrap: true, sizeMul: 1.15 });
-    layer(s.ground, s.ground, { gain: 0.5, light: 2.4 * lit, falloff: 0.55 });
-    layer(s.beam, s.beam, { gain: (0.3 + 0.5 * busy) * beamIn, pulse: 0.5 });
-    layer(s.book, s.book, { gain: 0.16 + 0.26 * beamIn, intro: stageIn, sizeMul: 0.8 });
+    layer(s.dust, s.dust, { gain: world ? 0.5 : 0.32, aperture: 0.2, wrap: true, sizeMul: 1.15 });
+    if (s.ground) layer(s.ground, s.ground, { gain: 0.5, light: 2.4 * lit, falloff: 0.55 });
+    if (s.beam) layer(s.beam, s.beam, { gain: (0.3 + 0.5 * busy) * beamIn, pulse: 0.5 });
+    if (s.book) layer(s.book, s.book, { gain: 0.16 + 0.26 * beamIn, intro: stageIn, sizeMul: 0.8 });
     const figure = { light: 2.2 * (0.3 + 0.7 * lit), falloff: 0.09, ambient: 0.4, intro: stageIn, sizeMul: 0.92, solid: [1, 1] as [number, number] };
-    layer(s.kid, s.kid, { ...figure, gain: 0.66, flash: this.flash * 0.5 });
-    layer(s.robot, s.robot, { ...figure, gain: 0.44 });
+    if (s.kid) layer(s.kid, s.kid, { ...figure, gain: 0.66, flash: this.flash * 0.5 });
+    if (s.robot) layer(s.robot, s.robot, { ...figure, gain: 0.44 });
 
     const drag = mul3(rotX(this.dragPitch), rotY(this.dragYaw));
     const forms = this.forms;
@@ -583,11 +608,12 @@ export class HeroEngine {
       rotB: mul3(drag, forms[this.to]!.rot(this.t)),
       origin: this.from < 0 && !this.morphing ? [0, 0, 0] : F,
       morph: this.morphing ? this.morph : 0,
-      chaos: this.from < 0 ? 0.7 : 1,
-      gain: 0.6,
+      // w obrębie jednej rodziny kształtów cząstki przechodzą najkrótszą drogą, bez wiru
+      chaos: this.from < 0 ? 0.7 : forms[this.from]!.family && forms[this.from]!.family === forms[this.to]!.family ? 0 : 1,
+      gain: world ? 0.6 : 0.68,
       ambient: 0.22,
       solid: [this.from < 0 ? 0 : 1, 1],
-      flash: this.flash * 0.45,
+      flash: this.flash * (world ? 0.45 : 0.2),
     });
   }
 
