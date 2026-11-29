@@ -1,0 +1,194 @@
+---
+title: "Szacowanie wartości pierwiastków i przybliżenia na kalkulatorze"
+requirements: ["kl7-8.1.7", "kl7-8.1.8", "kl7-8.1.12"]
+minutes: 45
+status: szkic
+goals:
+  - 'oszacujesz bez kalkulatora, między jakimi kolejnymi liczbami całkowitymi leży dany pierwiastek kwadratowy lub sześcienny,'
+  - 'ustalisz przybliżony przedział dla prostych wyrażeń z pierwiastkami (np. $2 + \sqrt{15}$ czy $10 - \sqrt{20}$),'
+  - 'porównasz liczby zawierające pierwiastki z liczbami wymiernymi bez użycia kalkulatora,'
+  - 'wyznaczysz i mądrze zaokrąglisz przybliżenie pierwiastka za pomocą kalkulatora w zadaniach praktycznych.'
+keywords: [szacowanie, przybliżenie, pierwiastek, kolejne liczby całkowite, porównywanie liczb, kalkulator, zaokrąglanie]
+---
+
+## Ile wynosi bok tarasu o polu 50 m²?
+
+Rodzice planują budowę kwadratowego tarasu o powierzchni $50\ \text{m}^2$. Z poprzedniej lekcji wiesz już, że dokładna długość boku tego tarasu wynosi $\sqrt{50}\ \text{m}$. Problem w tym, że $50$ nie jest kwadratem żadnej liczby naturalnej ani ułamka zwykłego – nie ma na liście $1, 4, 9, 16, 25, 36, 49, 64\ldots$
+
+Czy bez kalkulatora da się powiedzieć, jak długi jest ten bok? Oczywiście!
+- Kwadrat o boku $7\ \text{m}$ ma pole $7^2 = 49\ \text{m}^2$ – to ciut za mało.
+- Kwadrat o boku $8\ \text{m}$ ma pole $8^2 = 64\ \text{m}^2$ – to już wyraźnie za dużo.
+
+Skoro $49 < 50 < 64$, to bok tarasu musi być dłuższy niż $7\ \text{m}$ i krótszy niż $8\ \text{m}$:
+$$7 < \sqrt{50} < 8$$
+Co więcej, ponieważ $50$ leży bardzo blisko $49$ (różnica to tylko $1$) i daleko od $64$ (różnica $14$), liczba $\sqrt{50}$ leży tuż za siódemką! Kalkulator potwierdza naszą intuicję: $\sqrt{50} \approx 7{,}071$.
+
+## Metoda „kanapki” – sąsiednie kwadraty i sześciany
+
+Żeby bez kalkulatora ustalić, między jakimi **kolejnymi liczbami całkowitymi** leży pierwiastek, wystarczy zamknąć liczbę podpierwiastkową w „kanapce” między dwoma sąsiednimi kwadratami (dla $\sqrt{\phantom{x}}$) lub sąsiednimi sześcianami (dla $\sqrt[3]{\phantom{x}}$).
+
+```steps
+title: Jak oszacować pierwiastek między dwiema liczbami całkowitymi?
+steps:
+  - icon: '🔍'
+    title: 'Przykład 1 – pierwiastek kwadratowy $\sqrt{110}$'
+    text: 'Szukamy sąsiednich kwadratów liczb całkowitych otaczających $110$. Są to $10^2 = 100$ i $11^2 = 121$. Zapisujemy: $100 < 110 < 121$, więc $\sqrt{100} < \sqrt{110} < \sqrt{121}$, czyli $10 < \sqrt{110} < 11$.'
+  - icon: '📦'
+    title: 'Przykład 2 – pierwiastek sześcienny $\sqrt[3]{30}$'
+    text: 'Tu szukamy sąsiednich **sześcianów**! Mamy $3^3 = 27$ oraz $4^3 = 64$. Ponieważ $27 < 30 < 64$, otrzymujemy $3 < \sqrt[3]{30} < 4$ (i to bardzo blisko $3$, bo $30$ jest tuż obok $27$).'
+  - icon: '❄️'
+    title: 'Przykład 3 – pierwiastek sześcienny z liczby ujemnej $\sqrt[3]{-50}$'
+    text: 'Najpierw szacujemy $\sqrt[3]{50}$: skoro $27 < 50 < 64$, to $3 < \sqrt[3]{50} < 4$. Teraz dopisujemy minus i pamiętamy o odwróceniu nierówności na osi liczbowej: $-4 < \sqrt[3]{-50} < -3$!'
+done: Metoda kanapki działa bezbłędnie!
+```
+
+```callout
+kind: wskazowka
+title: Która z dwóch liczb całkowitych jest bliżej?
+text: 'Jeśli zadanie pyta, jaka liczba całkowita leży **najbliżej** np. $\sqrt{80}$, sprawdź kwadrat połowy przedziału, czyli $8{,}5^2 = 72{,}25$ (albo po prostu zauważ, że $80$ leży o $1$ od $81$, a aż o $16$ od $64$). Widać natychmiast, że $\sqrt{80}$ jest bardzo blisko $9$!'
+```
+
+## Szacowanie prostych wyrażeń z pierwiastkami
+
+Co zrobić, gdy pierwiastek nie stoi sam, lecz w wyrażeniu takim jak $2 + \sqrt{15}$ albo $10 - \sqrt{20}$? Szacujemy najpierw sam pierwiastek, a potem wykonujemy działanie na końcach przedziału!
+
+**Przykład A:** Między jakimi kolejnymi liczbami całkowitymi leży $2 + \sqrt{15}$?
+1. Szacujemy $\sqrt{15}$: ponieważ $9 < 15 < 16$, to $3 < \sqrt{15} < 4$.
+2. Dodajemy $2$ do każdej części nierówności:
+$$2 + 3 < 2 + \sqrt{15} < 2 + 4 \quad \implies \quad 5 < 2 + \sqrt{15} < 6$$
+Wyrażenie $2 + \sqrt{15}$ leży między $5$ a $6$.
+
+**Przykład B:** Między jakimi kolejnymi liczbami całkowitymi leży $10 - \sqrt{20}$?
+1. Szacujemy $\sqrt{20}$: ponieważ $16 < 20 < 25$, to $4 < \sqrt{20} < 5$ (czyli $\sqrt{20}$ to „cztery z kawałkiem”).
+2. Od $10$ odejmujemy „cztery z kawałkiem”:
+   - gdybyśmy odjęli dokładnie $4$, zostałoby $10 - 4 = 6$;
+   - ponieważ odejmujemy **trochę więcej** niż $4$, zostanie **trochę mniej** niż $6$;
+   - ponieważ odejmujemy **mniej** niż $5$, zostanie **więcej** niż $10 - 5 = 5$.
+Zatem:
+$$5 < 10 - \sqrt{20} < 6$$
+
+```callout
+kind: uwaga
+title: Ostrożnie z mnożeniem nierówności!
+text: 'Gdy szacujesz $2\sqrt{10}$, z nierówności $3 < \sqrt{10} < 4$ po pomnożeniu przez $2$ dostajesz $6 < 2\sqrt{10} < 8$. To za szeroki przedział – nie wiesz jeszcze, czy liczba leży między $6$ a $7$, czy między $7$ a $8$! Jak to rozstrzygnąć? Podnieś obie strony do kwadratu: $(2\sqrt{10})^2 = 2^2 \cdot (\sqrt{10})^2 = 4 \cdot 10 = 40$, a $7^2 = 49$. Skoro $36 < 40 < 49$, to $6 < 2\sqrt{10} < 7$!'
+```
+
+## Porównywanie liczb bez kalkulatora
+
+Jak porównać $\sqrt{20}$ z liczbą $4{,}5$ albo $\sqrt[3]{100}$ z liczbą $5$? Najprostsza zasada brzmi: **zapisz obie liczby w tej samej postaci** – czyli podnieś liczbę bez pierwiastka do kwadratu (lub sześcianu) i wstaw ją pod znak pierwiastka!
+
+| Para do porównania | Zamiana na wspólną postać | Wniosek |
+| :--- | :--- | :--- |
+| $6$ oraz $\sqrt{35}$ | $6 = \sqrt{36}$ | $\sqrt{36} > \sqrt{35}$, czyli $6 > \sqrt{35}$ |
+| $\sqrt{20}$ oraz $4{,}5$ | $4{,}5^2 = 20{,}25$, więc $4{,}5 = \sqrt{20{,}25}$ | $\sqrt{20} < \sqrt{20{,}25}$, czyli $\sqrt{20} < 4{,}5$ |
+| $\sqrt[3]{100}$ oraz $5$ | $5^3 = 125$, więc $5 = \sqrt[3]{125}$ | $\sqrt[3]{100} < \sqrt[3]{125}$, czyli $\sqrt[3]{100} < 5$ |
+| $-3$ oraz $-\sqrt{10}$ | $-3 = -\sqrt{9}$ | Na osi $-\sqrt{9}$ leży bardziej w prawo niż $-\sqrt{10}$, więc $-3 > -\sqrt{10}$ |
+
+## Kalkulator i mądre zaokrąglanie
+
+Większość pierwiastków (takich jak $\sqrt{2}$, $\sqrt{3}$, $\sqrt{50}$, $\sqrt[3]{30}$) ma **nieskończone, nieokresowe rozwinięcie dziesiętne** – cyfry po przecinku ciągną się w nieskończoność bez powtarzającego się wzoru (to tzw. liczby niewymierne). Kalkulator wyświetla tylko pierwsze $8$–$10$ cyfr:
+- $\sqrt{2} \approx 1{,}41421356\ldots$
+- $\sqrt{3} \approx 1{,}73205080\ldots$
+- $\sqrt{50} \approx 7{,}07106781\ldots$
+- $\sqrt[3]{30} \approx 3{,}10723250\ldots$
+
+Gdy zaokrąglamy wynik z kalkulatora do ustalonego rzędu (np. do części setnych), patrzymy na **następną cyfrę**: jeśli to $0, 1, 2, 3, 4$ – zaokrąglamy w dół; jeśli $5, 6, 7, 8, 9$ – w górę.
+- $\sqrt{50} \approx 7{,}07$ (bo trzecia cyfra po przecinku to $1$),
+- $\sqrt[3]{30} \approx 3{,}11$ (bo trzecia cyfra po przecinku to $7$).
+
+```callout
+kind: zapamietaj
+title: W zadaniach z życia zaokrąglaj z głową!
+text: 'Załóżmy, że chcemy ogrodzić kwadratowy ogródek o polu $50\ \text{m}^2$ siatką sprzedawaną wyłącznie w pełnych metrach. Bok wynosi $\sqrt{50} \approx 7{,}071\ \text{m}$, więc cały obwód to $4 \cdot 7{,}071 \approx 28{,}28\ \text{m}$. Zwykłe zaokrąglenie dałoby $28\ \text{m}$, ale wtedy zabraknie $28\ \text{cm}$ ogrodzenia! W praktyce trzeba więc zaokrąglić **w górę** i kupić **$29\ \text{m}$** siatki.'
+```
+
+## Ćwiczenia praktyczne
+
+```order
+task: 'Ułóż liczby w kolejności od NAJMNIEJSZEJ do NAJWIĘKSZEJ (bez użycia kalkulatora!).'
+items:
+  - '$\sqrt[3]{20}$'
+  - '$3$'
+  - '$\sqrt{12}$'
+  - '$3{,}5$'
+  - '$\sqrt{15}$'
+```
+
+```reveal
+title: Zadanie 1 – między jakimi liczbami całkowitymi?
+prompt: 'Znajdź dwie kolejne liczby całkowite, między którymi leży każda z liczb: a) $\sqrt{75}$, b) $\sqrt[3]{150}$, c) $4 + \sqrt{30}$, d) $12 - \sqrt{50}$.'
+hint: 'Najpierw znajdź sąsiednie kwadraty lub sześciany dla samego pierwiastka, a w podpunkcie d) pamiętaj, że odejmowanie „siedmiu z kawałkiem” od $12$ daje „cztery z kawałkiem”.'
+answer: 'a) $64 < 75 < 81 \implies 8 < \sqrt{75} < 9$. b) $125 < 150 < 216 \implies 5 < \sqrt[3]{150} < 6$. c) $25 < 30 < 36 \implies 5 < \sqrt{30} < 6$, więc $9 < 4 + \sqrt{30} < 10$. d) $7 < \sqrt{50} < 8$, więc po odjęciu od $12$ dostajemy $4 < 12 - \sqrt{50} < 5$.'
+```
+
+```reveal
+title: Zadanie 2 – wykładzina i listwy w pokoju (z kalkulatorem)
+prompt: 'Kwadratowy pokój ma powierzchnię $20\ \text{m}^2$. a) Używając kalkulatora, oblicz długość boku pokoju z dokładnością do $1\ \text{cm}$ (czyli do $0{,}01\ \text{m}$). b) Listwy przypodłogowe sprzedaje się w odcinkach o długości $2\ \text{m}$ (nie odliczamy drzwi). Ile sztuk listew trzeba kupić, aby starczyło na cały obwód pokoju?'
+hint: 'Oblicz $\sqrt{20}$ na kalkulatorze, pomnóż przez $4$, a potem sprawdź, ile pełnych dwumetrowych listew pokryje ten obwód.'
+answer: 'a) $\sqrt{20} \approx 4{,}4721\ \text{m}$, czyli z dokładnością do $1\ \text{cm}$ bok pokoju ma **$4{,}47\ \text{m}$**. b) Obwód pokoju wynosi $4 \cdot 4{,}4721 \approx 17{,}89\ \text{m}$. Ponieważ $8 \cdot 2\ \text{m} = 16\ \text{m}$ (za mało), a $9 \cdot 2\ \text{m} = 18\ \text{m}$ (wystarczy z małym zapasem), trzeba kupić **$9$ listew**.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź umiejętność szacowania i porównywania pierwiastków
+questions:
+  - question: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $\sqrt{130}$?'
+    options:
+      - text: 'Między $11$ a $12$'
+        correct: true
+      - text: 'Między $10$ a $11$'
+        feedback: 'Sprawdź kwadraty: $11^2 = 121$, a $130 > 121$, więc $\sqrt{130}$ jest większe niż $11$!'
+      - text: 'Między $12$ a $13$'
+        feedback: 'Sprawdź: $12^2 = 144$, a $130 < 144$, więc $\sqrt{130}$ jest mniejsze niż $12$.'
+      - text: 'Między $64$ a $66$'
+        feedback: 'Pierwiastek kwadratowy to nie dzielenie przez $2$! Szukamy liczby, której kwadrat daje około $130$.'
+  - question: 'Między jakimi kolejnymi liczbami całkowitymi leży liczba $\sqrt[3]{70}$?'
+    options:
+      - text: 'Między $4$ a $5$'
+        correct: true
+      - text: 'Między $8$ a $9$'
+        feedback: 'To byłby przedział dla pierwiastka kwadratowego $\sqrt{70}$, a tu mamy pierwiastek **sześcienny**! Sprawdź sześciany: $4^3 = 64$ i $5^3 = 125$.'
+      - text: 'Między $3$ a $4$'
+        feedback: 'Sprawdź: $4^3 = 64 < 70$, więc $\sqrt[3]{70}$ musi być większe od $4$.'
+      - text: 'Między $23$ a $24$'
+        feedback: 'Pierwiastek sześcienny to nie dzielenie przez $3$! Porównujemy $70$ z sześcianami kolejnych liczb.'
+  - question: 'Między jakimi kolejnymi liczbami całkowitymi leży wyrażenie $15 - \sqrt{40}$?'
+    options:
+      - text: 'Między $8$ a $9$'
+        correct: true
+      - text: 'Między $9$ a $10$'
+        feedback: 'Ponieważ $6 < \sqrt{40} < 7$, odejmujesz od $15$ więcej niż $6$, więc wynik będzie mniejszy niż $15 - 6 = 9$!'
+      - text: 'Między $6$ a $7$'
+        feedback: 'Między $6$ a $7$ leży sam $\sqrt{40}$, a my jeszcze odejmujemy go od $15$.'
+      - text: 'Między $7$ a $8$'
+        feedback: 'Odejmujesz mniej niż $7$, więc wynik jest większy niż $15 - 7 = 8$.'
+  - question: 'Która z poniższych nierówności jest PRAWDZIWA?'
+    options:
+      - text: '$\sqrt{30} < 5{,}5$'
+        correct: true
+      - text: '$\sqrt{30} > 5{,}5$'
+        feedback: 'Oblicz kwadrat: $5{,}5^2 = 30{,}25 > 30$, więc $5{,}5 = \sqrt{30{,}25}$ jest większe niż $\sqrt{30}$!'
+      - text: '$\sqrt[3]{200} > 6$'
+        feedback: 'Sprawdź sześcian: $6^3 = 216 > 200$, więc $\sqrt[3]{200} < 6$.'
+      - text: '$-\sqrt{15} > -3$'
+        feedback: 'Liczba $-\sqrt{15}$ jest mniejsza od $-3{,}8$, więc leży na osi na lewo od $-3$, czyli $-\sqrt{15} < -3$.'
+  - question: 'Kalkulator pokazał $\sqrt{19} \approx 4{,}3588989$. Jak wygląda zaokrąglenie tej liczby do części setnych?'
+    options:
+      - text: '$4{,}36$'
+        correct: true
+      - text: '$4{,}35$'
+        feedback: 'Trzecia cyfra po przecinku (cyfra tysięcznych) to $8 \ge 5$, więc zaokrąglamy w górę do $4{,}36$!'
+      - text: '$4{,}4$'
+        feedback: 'To zaokrąglenie do części dziesiątych, a pytanie dotyczy części setnych (dwóch cyfr po przecinku).'
+      - text: '$4{,}359$'
+        feedback: 'To zaokrąglenie do części tysięcznych (trzech cyfr po przecinku).'
+```
+
+## Podsumowanie
+
+- Aby oszacować $\sqrt{a}$, szukamy dwóch sąsiednich **kwadratów** liczb całkowitych otaczających $a$ (np. $49 < 50 < 64 \implies 7 < \sqrt{50} < 8$).
+- Aby oszacować $\sqrt[3]{a}$, szukamy dwóch sąsiednich **sześcianów** (np. $27 < 30 < 64 \implies 3 < \sqrt[3]{30} < 4$).
+- Szacując wyrażenia typu $c - \sqrt{a}$, najpierw zamykamy $\sqrt{a}$ między dwiema liczbami całkowitymi, a potem pamiętamy, że odjęcie większej liczby daje mniejszy wynik.
+- Porównując pierwiastek z liczbą wymierną, zamieniamy liczbę wymierną na pierwiastek (podnosząc ją do kwadratu lub sześcianu).
+- W zadaniach praktycznych (np. zakup siatki, listew, farby) sprawdzamy sens wyniku – czasem trzeba zaokrąglić w górę, by nie zabrakło materiału.

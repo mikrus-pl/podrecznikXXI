@@ -1,0 +1,192 @@
+---
+title: "Powtórka: twierdzenie Pitagorasa i trójkąty szczególne"
+kind: powtorka
+requirements: ["kl7-8.3.4", "kl7-8.3.5", "kl7-8.3.9"]
+minutes: 45
+status: szkic
+goals:
+  - 'uporządkujesz wszystkie zastosowania twierdzenia Pitagorasa, twierdzenia odwrotnego oraz trójkątów 45°–45°–90° i 30°–60°–90°,'
+  - 'porównasz najczęstsze pułapki rachunkowe i nauczysz się wybierać najszybszą metodę do danego zadania,'
+  - 'rozwiążesz przekrojowe zadania powtórkowe przed sprawdzianem z całego rozdziału.'
+keywords: [powtórka, twierdzenie Pitagorasa, twierdzenie odwrotne, trójkąt 45-45-90, trójkąt 30-60-90, układ współrzędnych, modelowanie]
+---
+
+## Mapa rozdziału: pięć narzędzi z jednego pomysłu
+
+Cały ten rozdział wyrasta z jednej niezwykle prostej idei – **trójkąta prostokątnego**. Zobacz, jak pięć dotychczasowych lekcji składa się w spójny zestaw narzędzi, z których bez trudu wybierzesz właściwe na sprawdzianie i na egzaminie ósmoklasisty.
+
+```steps
+title: Pięć filarów rozdziału o Pitagorasie i trójkątach szczególnych
+steps:
+  - icon: '🧩'
+    title: '1. Twierdzenie Pitagorasa i twierdzenie odwrotne'
+    text: 'W trójkącie prostokątnym $a^2 + b^2 = c^2$ (gdzie $c$ to zawsze najdłuższy bok naprzeciw $90^\circ$). Szukasz $c$ – dodajesz kwadraty; szukasz przyprostokątnej – odejmujesz. **Twierdzenie odwrotne:** jeśli $a^2 + b^2 = c^2$, to trójkąt na pewno jest prostokątny!'
+  - icon: '💎'
+    title: '2. Ukryte trójkąty w figurach'
+    text: 'W **trójkącie równoramiennym** wysokość tnie podstawę na połowy ($\frac{a}{2}$). W **rombie** przekątne są prostopadłe i dzielą się na połowy ($\frac{d_1}{2}, \frac{d_2}{2}$). W **trapezie** wysokość odcina trójkąt o dolnej przyprostokątnej $a - b$ (prostokątny) lub $\frac{a - b}{2}$ (równoramienny).'
+  - icon: '🗺️'
+    title: '3. Odcinki skośne w układzie współrzędnych'
+    text: 'Zamiast kuć wzory, liczysz przesunięcie w poziomie ($\Delta x$) i w pionie ($\Delta y$) po kratkach: $\lvert AB \rvert = \sqrt{(\Delta x)^2 + (\Delta y)^2}$.'
+  - icon: '📐'
+    title: '4. Trójkąt 45°–45°–90° i trójkąt 30°–60°–90°'
+    text: 'Połowa kwadratu ($45^\circ$–$45^\circ$–$90^\circ$) ma boki **$a, a, a\sqrt{2}$**. Połowa trójkąta równobocznego ($30^\circ$–$60^\circ$–$90^\circ$) ma boki **$a, a\sqrt{3}, 2a$** – stąd dla równobocznego o boku $a$ mamy $h = \frac{a\sqrt{3}}{2}$ i $P = \frac{a^2\sqrt{3}}{4}$.'
+  - icon: '🏠'
+    title: '5. Modelowanie świata rzeczywistego'
+    text: 'Drabina, krokiew dachu, przekątna ekranu, skrót po boisku czy sznur $3$–$4$–$5$ na budowie – zawsze rób szkic, ujednolić jednostki i sprawdź realny sens wyniku!'
+done: Wszystkie pięć filarów na swoim miejscu!
+```
+
+## Dwie ekierki obok siebie – szybkie porównanie
+
+Wielu uczniów myli, w którym trójkącie pojawia się $\sqrt{2}$, a w którym $\sqrt{3}$. Zestawienie obu ekierek w jednej tabeli raz na zawsze usuwa wątpliwości!
+
+| Cecha | Trójkąt 45°–45°–90° | Trójkąt 30°–60°–90° |
+| --- | --- | --- |
+| Skąd się bierze? | Połowa **kwadratu** | Połowa **trójkąta równobocznego** |
+| Proporcja boków | $a$, $a$, $a\sqrt{2}$ | $a$ (naprzeciw $30^\circ$), $a\sqrt{3}$ (naprzeciw $60^\circ$), $2a$ (naprzeciw $90^\circ$) |
+| Główny pierwiastek | $\sqrt{2} \approx 1{,}41$ | $\sqrt{3} \approx 1{,}73$ |
+| Związek z figurą macierzystą | Przekątna kwadratu $d = a\sqrt{2}$; pole $P = \frac{d^2}{2}$ | Wysokość równobocznego $h = \frac{a\sqrt{3}}{2}$; pole $P = \frac{a^2\sqrt{3}}{4}$ |
+| Droga powrotna bez pierwiastka | Z $d$ do boku: podziel przez $2$ i dopisz $\sqrt{2}$ | Z boku naprzeciw $60^\circ$ do $a$: podziel przez $3$ i dopisz $\sqrt{3}$ |
+
+## Fiszki przed sprawdzianem
+
+Klikaj fiszki po kolei i sprawdzaj, ile reguł potrafisz przywołać z pamięci bez zaglądania na odwrót!
+
+```flashcards
+title: Najważniejsze zasady i pułapki Rozdziału 1
+cards:
+  - { front: 'Pięć najpopularniejszych trójek pitagorejskich', back: '(3, 4, 5), (6, 8, 10), (9, 12, 15), (5, 12, 13) oraz (8, 15, 17). Pamiętaj też o wielokrotnościach, np. (10, 24, 26)!' }
+  - { front: 'Czy √(a² + b²) jest równe a + b?', back: 'NIE! Zawsze najpierw podnieś do kwadratu i dodaj (lub odejmij), a dopiero na końcu wyciągnij pierwiastek. Przykład: √(3² + 4²) = √25 = 5, a nie 7.' }
+  - { front: 'Jak użyć twierdzenia odwrotnego do twierdzenia Pitagorasa?', back: 'Wybierz NAJDŁUŻSZY bok c i sprawdź, czy a² + b² = c². Jeśli tak – trójkąt jest prostokątny (kąt 90° leży naprzeciwko c).' }
+  - { front: 'Jakie przyprostokątne ma trójkąt w trapezie równoramiennym?', back: 'Wysokość h oraz połowa różnicy podstaw: (a − b) / 2. Przeciwprostokątną jest ramię trapezu.' }
+  - { front: 'Jak z przekątnej kwadratu d = 10 cm obliczyć bok i pole?', back: 'Bok a = 10 / √2 = 5√2 cm (podziel przez 2 i dopisz √2). Pole najszybciej z przekątnej: P = d² / 2 = 100 / 2 = 50 cm².' }
+  - { front: 'Który bok w trójkącie 30°–60°–90° jest połową przeciwprostokątnej?', back: 'Bok leżący NAPRZECIWKO kąta 30° (najkrótszy bok a). Naprzeciw 60° leży a√3.' }
+  - { front: 'Wzory na wysokość i pole trójkąta równobocznego o boku a', back: 'Wysokość h = (a√3) / 2, pole P = (a²√3) / 4. Pole sześciokąta foremnego to 6 takich trójkątów!' }
+  - { front: 'Długość odcinka AB w układzie współrzędnych', back: 'Policz przesunięcie poziome Δx i pionowe Δy po kratkach, a potem: |AB| = √((Δx)² + (Δy)²).' }
+```
+
+## Błyskawiczne skojarzenia
+
+```match
+title: Połącz zadanie z właściwą odpowiedzią
+pairs:
+  - { left: 'przekątna kwadratu o boku 8 cm', right: '8√2 cm' }
+  - { left: 'bok kwadratu o przekątnej 8 cm', right: '4√2 cm' }
+  - { left: 'wysokość trójkąta równobocznego o boku 8 cm', right: '4√3 cm' }
+  - { left: 'pole trójkąta równobocznego o boku 8 cm', right: '16√3 cm²' }
+  - { left: 'odległość punktów A = (1, −2) i B = (4, 2)', right: '5' }
+  - { left: 'bok rombu o przekątnych 12 cm i 16 cm', right: '10 cm' }
+```
+
+## Trening zadań otwartych
+
+Rozwiąż poniższe cztery zadania na czystej kartce, zanim otworzysz odpowiedź!
+
+```reveal
+title: Zadanie 1 – trapez prostokątny z kątem 60°
+prompt: 'Trapez prostokątny ma krótszą podstawę długości $6\ \text{cm}$, skośne ramię długości $8\ \text{cm}$, a kąt ostry trapezu ma miarę $60^\circ$. Oblicz długość dłuższej podstawy oraz pole tego trapezu.'
+hint: 'Opuść wysokość na dłuższą podstawę – odetnie ona trójkąt 30°–60°–90° o przeciwprostokątnej $8\ \text{cm}$!'
+answer: 'W odciętym trójkącie $30^\circ$–$60^\circ$–$90^\circ$ przeciwprostokątna (skośne ramię) wynosi $8\ \text{cm}$. Dolna przyprostokątna leży naprzeciw kąta $30^\circ$, więc ma $8 : 2 = 4\ \text{cm}$. Wysokość trapezu leży naprzeciw $60^\circ$, więc wynosi $h = 4\sqrt{3}\ \text{cm}$. Dłuższa podstawa to $a = 6 + 4 = 10\ \text{cm}$. Pole trapezu: $P = \frac{10 + 6}{2} \cdot 4\sqrt{3} = 8 \cdot 4\sqrt{3} = \mathbf{32\sqrt{3}\ \text{cm}^2}$.'
+```
+
+```reveal
+title: 'Zadanie 2 – kto ma większe pole: kwadrat czy trójkąt równoboczny?'
+prompt: 'Z dwóch kawałków drutu, każdy długości $24\ \text{cm}$, wygięto jeden kwadrat i jeden trójkąt równoboczny. Która figura ma większe pole i o ile (w przybliżeniu do $0{,}1\ \text{cm}^2$, przyjmij $\sqrt{3} \approx 1{,}73$)?'
+hint: 'Obwód każdej figury to $24\ \text{cm}$ – najpierw wyznacz długość boku kwadratu i boku trójkąta!'
+answer: '**Kwadrat:** bok $a = 24 : 4 = 6\ \text{cm}$, pole $P_{\text{kw}} = 6^2 = \mathbf{36\ \text{cm}^2}$. **Trójkąt równoboczny:** bok $b = 24 : 3 = 8\ \text{cm}$, pole $P_{\text{tr}} = \frac{8^2\sqrt{3}}{4} = 16\sqrt{3}\ \text{cm}^2 \approx 16 \cdot 1{,}73 = \mathbf{27{,}68\ \text{cm}^2} \approx 27{,}7\ \text{cm}^2$. Większe pole ma **kwadrat** – o około $36 - 27{,}7 = \mathbf{8{,}3\ \text{cm}^2}$.'
+```
+
+```reveal
+title: Zadanie 3 – czworokąt na kratce w układzie współrzędnych
+prompt: 'W układzie współrzędnych zaznaczono wierzchołki czworokąta $A = (-2, 0)$, $B = (4, 0)$, $C = (4, 4)$ i $D = (1, 4)$. Jaki to czworokąt? Oblicz jego obwód i pole.'
+hint: 'Zauważ, że boki $AB$ (na $y = 0$) i $CD$ (na $y = 4$) są poziome, a bok $BC$ (na $x = 4$) jest idealnie pionowy!'
+answer: 'Boki $AB$ i $CD$ są równoległe (oba poziome), a bok $BC$ jest do nich prostopadły – to **trapez prostokątny**! Długości boków: $\lvert AB \rvert = 4 - (-2) = 6$, $\lvert CD \rvert = 4 - 1 = 3$, wysokość $\lvert BC \rvert = 4 - 0 = 4$. Skośne ramię $AD$: $\Delta x = 1 - (-2) = 3$, $\Delta y = 4 - 0 = 4$, więc $\lvert AD \rvert = \sqrt{3^2 + 4^2} = 5$. **Obwód:** $6 + 4 + 3 + 5 = \mathbf{18}$. **Pole:** $P = \frac{6 + 3}{2} \cdot 4 = 4{,}5 \cdot 4 = \mathbf{18}$.'
+```
+
+```reveal
+title: Zadanie 4 – linka masztu pod kątem 45°
+prompt: 'Napięta stalowa linka o długości $12\ \text{m}$ łączy szczyt pionowego masztu z ziemią i tworzy z poziomym podłożem kąt $45^\circ$. Oblicz dokładną i przybliżoną (do $0{,}1\ \text{m}$, $\sqrt{2} \approx 1{,}414$) wysokość masztu.'
+hint: 'Maszt, ziemia i linka tworzą trójkąt 45°–45°–90°, w którym linka ($12\ \text{m}$) jest przeciwprostokątną!'
+answer: 'Wysokość masztu to przyprostokątna trójkąta $45^\circ$–$45^\circ$–$90^\circ$ o przeciwprostokątnej $12\ \text{m}$: $h = \frac{12}{\sqrt{2}} = \frac{12\sqrt{2}}{2} = \mathbf{6\sqrt{2}\ \text{m}}$. W przybliżeniu: $6 \cdot 1{,}414 \approx 8{,}484 \approx \mathbf{8{,}5\ \text{m}}$.'
+```
+
+## Sprawdź się przed sprawdzianem
+
+```quiz
+title: Test powtórkowy z Rozdziału 1
+questions:
+  - question: 'Przeciwprostokątna trójkąta prostokątnego ma długość $17\ \text{cm}$, a jedna z przyprostokątnych $15\ \text{cm}$. Jakie jest pole tego trójkąta?'
+    options:
+      - text: '$60\ \text{cm}^2$'
+        correct: true
+      - text: '$8\ \text{cm}^2$'
+        feedback: '$8\ \text{cm}$ to długość drugiej przyprostokątnej – teraz policz pole: $\frac{1}{2} \cdot 8 \cdot 15$!'
+      - text: '$120\ \text{cm}^2$'
+        feedback: 'We wzorze na pole trójkąta dzielimy iloczyn przyprostokątnych przez $2$: $\frac{8 \cdot 15}{2} = 60\ \text{cm}^2$.'
+      - text: '$127{,}5\ \text{cm}^2$'
+        feedback: 'Do pola trójkąta prostokątnego mnożymy dwie PRZYPROSTOKĄTNE ($8$ i $15$), nie przeciwprostokątną ($17$)!'
+    explanation: 'Druga przyprostokątna: $\sqrt{17^2 - 15^2} = \sqrt{289 - 225} = \sqrt{64} = 8\ \text{cm}$. Pole: $\frac{1}{2} \cdot 8 \cdot 15 = 60\ \text{cm}^2$.'
+  - question: 'Który trójkąt NIE jest prostokątny?'
+    options:
+      - text: 'Trójkąt o bokach $6\ \text{cm}$, $9\ \text{cm}$, $11\ \text{cm}$.'
+        correct: true
+      - text: 'Trójkąt o bokach $6\ \text{cm}$, $8\ \text{cm}$, $10\ \text{cm}$.'
+        feedback: '$6^2 + 8^2 = 36 + 64 = 100 = 10^2$ – ten trójkąt jest prostokątny.'
+      - text: 'Trójkąt o bokach $5\ \text{cm}$, $12\ \text{cm}$, $13\ \text{cm}$.'
+        feedback: '$5^2 + 12^2 = 25 + 144 = 169 = 13^2$ – ten trójkąt jest prostokątny.'
+      - text: 'Trójkąt o bokach $1\ \text{cm}$, $1\ \text{cm}$, $\sqrt{2}\ \text{cm}$.'
+        feedback: '$1^2 + 1^2 = 2 = (\sqrt{2})^2$ – to trójkąt $45^\circ$–$45^\circ$–$90^\circ$!'
+    explanation: 'Dla $6, 9, 11$ mamy $6^2 + 9^2 = 36 + 81 = 117 \neq 121 = 11^2$, więc ten trójkąt nie jest prostokątny.'
+  - question: 'Trójkąt równoramienny ma podstawę $10\ \text{cm}$ i wysokość opuszczoną na podstawę równą $12\ \text{cm}$. Jaki jest obwód tego trójkąta?'
+    options:
+      - text: '$36\ \text{cm}$'
+        correct: true
+      - text: '$13\ \text{cm}$'
+        feedback: '$13\ \text{cm}$ ma jedno ramię – dodaj oba ramiona i podstawę: $13 + 13 + 10$!'
+      - text: '$26\ \text{cm}$'
+        feedback: '$26\ \text{cm}$ to suma samych ramion – pamiętaj o podstawie $10\ \text{cm}$!'
+      - text: '$34\ \text{cm}$'
+        feedback: 'Sprawdź długość ramienia: połowa podstawy to $5\ \text{cm}$, więc ramię ma $\sqrt{5^2 + 12^2} = 13\ \text{cm}$.'
+    explanation: 'Połowa podstawy to $5\ \text{cm}$, więc ramię wynosi $\sqrt{5^2 + 12^2} = 13\ \text{cm}$. Obwód: $10 + 13 + 13 = 36\ \text{cm}$.'
+  - question: 'Kwadrat ma pole $18\ \text{cm}^2$. Jaką długość ma przekątna tego kwadratu?'
+    options:
+      - text: '$6\ \text{cm}$'
+        correct: true
+      - text: '$3\sqrt{2}\ \text{cm}$'
+        feedback: '$3\sqrt{2}\ \text{cm}$ to długość BOKU kwadratu! Przekątna to $3\sqrt{2} \cdot \sqrt{2} = 6\ \text{cm}$.'
+      - text: '$9\ \text{cm}$'
+        feedback: 'Ze wzoru $P = \frac{d^2}{2}$ mamy $\frac{d^2}{2} = 18 \implies d^2 = 36 \implies d = 6\ \text{cm}$.'
+      - text: '$6\sqrt{2}\ \text{cm}$'
+        feedback: 'Kwadrat o przekątnej $6\sqrt{2}\ \text{cm}$ miałby bok $6\ \text{cm}$ i pole $36\ \text{cm}^2$.'
+    explanation: 'Ze wzoru $P = \frac{d^2}{2}$: $\frac{d^2}{2} = 18 \implies d^2 = 36 \implies d = 6\ \text{cm}$.'
+  - question: 'Trójkąt równoboczny ma wysokość równą $6\sqrt{3}\ \text{cm}$. Jakie jest jego pole?'
+    options:
+      - text: '$36\sqrt{3}\ \text{cm}^2$'
+        correct: true
+      - text: '$18\sqrt{3}\ \text{cm}^2$'
+        feedback: 'Skoro $h = \frac{a\sqrt{3}}{2} = 6\sqrt{3}$, to bok $a = 12\ \text{cm}$ (nie $6\ \text{cm}$!).'
+      - text: '$72\sqrt{3}\ \text{cm}^2$'
+        feedback: 'W polu trójkąta dzielimy przez $2$: $P = \frac{1}{2} \cdot 12 \cdot 6\sqrt{3} = 36\sqrt{3}\ \text{cm}^2$.'
+      - text: '$12\sqrt{3}\ \text{cm}^2$'
+        feedback: 'Wyznacz najpierw bok $a = 12\ \text{cm}$, a potem wstaw do $P = \frac{a^2\sqrt{3}}{4}$.'
+    explanation: 'Z równości $\frac{a\sqrt{3}}{2} = 6\sqrt{3}$ dostajemy $a = 12\ \text{cm}$. Pole: $\frac{12^2\sqrt{3}}{4} = \frac{144\sqrt{3}}{4} = 36\sqrt{3}\ \text{cm}^2$.'
+  - question: 'W układzie współrzędnych dane są punkty $K = (-4, 1)$ i $L = (4, 7)$. Jaka jest długość odcinka $KL$?'
+    options:
+      - text: '$10$'
+        correct: true
+      - text: '$14$'
+        feedback: '$8 + 6 = 14$ to droga po kratkach, a długość odcinka $KL$ to przeciwprostokątna: $\sqrt{8^2 + 6^2}$.'
+      - text: '$\sqrt{36} = 6$'
+        feedback: 'Zwróć uwagę na ujemną pierwszą współrzędną $K$: od $-4$ do $4$ jest $8$ jednostek, nie $0$!'
+      - text: '$\sqrt{28}$'
+        feedback: 'Kwadraty przesunięć $\Delta x = 8$ i $\Delta y = 6$ dodajemy: $\sqrt{64 + 36} = 10$.'
+    explanation: 'Mamy $\Delta x = 4 - (-4) = 8$ oraz $\Delta y = 7 - 1 = 6$, stąd $\lvert KL \rvert = \sqrt{8^2 + 6^2} = \sqrt{100} = 10$.'
+```
+
+## Podsumowanie przed sprawdzianem
+
+- Najpierw zawsze **zrób rysunek** i wskaż wyraźnie, który bok leży naprzeciw kąta prostego (przeciwprostokątna!).
+- Jeśli w zadaniu pojawiają się kąty **$45^\circ$**, **$30^\circ$** lub **$60^\circ$**, nie męcz się długimi rachunkami – od razu sięgnij po proporcje $a, a, a\sqrt{2}$ albo $a, a\sqrt{3}, 2a$.
+- W figurach (trójkąt równoramienny, romb, trapez) szukaj osi symetrii, wysokości i przekątnych – to one wycinają trójkąty prostokątne.
+- W układzie współrzędnych licz $\Delta x$ i $\Delta y$ na kratkach i uważaj na znaki współrzędnych ujemnych!
+- W zadaniach praktycznych ujednolić jednostki i zawsze sprawdź, czy końcowa liczba ma zdroworozsądkowy sens.

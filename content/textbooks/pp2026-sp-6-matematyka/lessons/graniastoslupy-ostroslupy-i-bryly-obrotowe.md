@@ -1,0 +1,219 @@
+---
+title: 'Graniastosłupy, ostrosłupy, walec, stożek i kula'
+requirements: ["kl4-6.4.18", "kl4-6.4.19"]
+minutes: 45
+status: szkic
+goals:
+  - 'rozpoznasz i nazwiesz graniastosłupy, ostrosłupy, prostopadłościan, sześcian, walec, stożek i kulę,'
+  - 'wskażesz podstawy, ściany boczne, krawędzie podstawy, krawędzie boczne i wierzchołki wielościanów,'
+  - 'wyznaczysz bez wkuwania liczbę wierzchołków, krawędzi i ścian dowolnego graniastosłupa i ostrosłupa,'
+  - 'wyjaśnisz, dlaczego walec, stożek i kula należą do brył obrotowych, a nie do wielościanów.'
+keywords: [graniastosłup, ostrosłup, prostopadłościan, sześcian, walec, stożek, kula, wierzchołki, krawędzie, ściany]
+---
+
+## Świat w trzech wymiarach
+
+Rozejrzyj się teraz po pokoju. Karton z sokiem, kostka do gry, puszka z napojem, piłka, wafelek od lodów, dach wieżyczki zamkowej – niemal każdy przedmiot wokół nas przypomina pewną **bryłę przestrzenną**. W przeciwieństwie do płaskich figur narysowanych na kartce bryły mają trzy wymiary: długość, szerokość i wysokość.
+
+Matematycy porządkują podstawowe bryły w trzy przejrzyste rodziny: **graniastosłupy**, **ostrosłupy** oraz **bryły obrotowe**. Zaraz nauczysz się rozpoznawać każdą z nich w ułamku sekundy – i bez żadnego zgadywania policzysz, ile mają ścian, krawędzi i wierzchołków.
+
+## Graniastosłupy i ostrosłupy – czym się różnią?
+
+Obie te rodziny należą do **wielościanów** – czyli brył, których wszystkie ściany są płaskimi wielokątami (nie mają żadnych zaokrągleń).
+
+```callout
+kind: definicja
+title: Graniastosłup prosty a ostrosłup
+text: |-
+  - **Graniastosłup prosty** ma **dwie identyczne, równoległe podstawy** (będące wielokątami) oraz **ściany boczne w kształcie prostokątów**, prostopadłe do podstaw.
+    * Szczególne przypadki: **prostopadłościan** (wszystkie ściany są prostokątami – każdą parę przeciwległych ścian można uznać za podstawy) oraz **sześcian** (wszystkie $6$ ścian to identyczne kwadraty).
+  - **Ostrosłup** ma **tylko jedną podstawę** (wielokąt) oraz jeden wspólny **wierzchołek** ponad podstawą. Wszystkie jego **ściany boczne są trójkątami**, które zbiegają się w tym czubku (jak w egipskich piramidach!).
+```
+
+Nazwa każdej z tych brył pochodzi od kształtu jej podstawy:
+- jeśli podstawą jest trójkąt, mówimy o graniastosłupie **trójkątnym** lub ostrosłupie **trójkątnym**,
+- jeśli podstawą jest pięciokąt – o graniastosłupie **pięciokątnym** lub ostrosłupie **pięciokątnym**,
+- jeśli podstawą jest $n$-kąt – o graniastosłupie lub ostrosłupie **$n$-kątnym**.
+
+W każdym wielościanie wskazujemy pięć podstawowych elementów:
+1. **Podstawy** (dwie w graniastosłupie, jedna w ostrosłupie).
+2. **Ściany boczne** (prostokąty w graniastosłupie prostym, trójkąty w ostrosłupie).
+3. **Krawędzie podstawy** (odcinki tworzące brzeg podstawy).
+4. **Krawędzie boczne** (łączące obie podstawy graniastosłupa albo biegnące z wierzchołków podstawy do czubka ostrosłupa).
+5. **Wierzchołki** (punkty, w których stykają się krawędzie).
+
+## Bez wkuwania! Wzory na wierzchołki, krawędzie i ściany
+
+Czy trzeba uczyć się na pamięć osobnej tabelki dla graniastosłupa siedmiokątnego i ostrosłupa dziesięciokątnego? Absolutnie nie! Wystarczy wyobrazić sobie **$n$-kąt** w podstawie i policzyć części na palcach.
+
+**Graniastosłup o $n$-kącie w podstawie:**
+- **Wierzchołki ($W$):** $n$ w dolnej podstawie i $n$ w górnej podstawie, razem **$2n$**.
+- **Krawędzie ($K$):** $n$ w dolnej podstawie, $n$ w górnej i $n$ krawędzi bocznych („słupków”), razem **$3n$**.
+- **Ściany ($S$):** $n$ ścian bocznych (po jednej przy każdym boku podstawy) oraz $2$ podstawy, razem **$n + 2$**.
+
+**Ostrosłup o $n$-kącie w podstawie:**
+- **Wierzchołki ($W$):** $n$ w podstawie i $1$ wspólny czubek u góry, razem **$n + 1$**.
+- **Krawędzie ($K$):** $n$ krawędzi podstawy i $n$ krawędzi bocznych biegnących do czubka, razem **$2n$**.
+- **Ściany ($S$):** $n$ ścian bocznych (trójkątów) i $1$ podstawa, razem **$n + 1$**.
+
+Sprawdźmy te zasady w tabeli dla najpopularniejszych wielokątów w podstawie!
+
+| Podstawa ($n$-kąt) | Graniastosłup: $W$ | Graniastosłup: $K$ | Graniastosłup: $S$ | Ostrosłup: $W$ | Ostrosłup: $K$ | Ostrosłup: $S$ |
+|---|---:|---:|---:|---:|---:|---:|
+| Trójkąt ($n = 3$) | $6$ | $9$ | $5$ | $4$ | $6$ | $4$ |
+| Czworokąt ($n = 4$) | $8$ | $12$ | $6$ | $5$ | $8$ | $5$ |
+| Pięciokąt ($n = 5$) | $10$ | $15$ | $7$ | $6$ | $10$ | $6$ |
+| Sześciokąt ($n = 6$) | $12$ | $18$ | $8$ | $7$ | $12$ | $7$ |
+| Dowolny $n$-kąt | $2n$ | $3n$ | $n + 2$ | $n + 1$ | $2n$ | $n + 1$ |
+
+```callout
+kind: ciekawostka
+title: Tajemnicza liczba 2 – twierdzenie Eulera
+text: |-
+  Wybierz dowolną bryłę z powyższej tabeli i policz wyrażenie: **wierzchołki plus ściany minus krawędzie** ($W + S - K$).
+  - Sześcian: $8 + 6 - 12 = 2$.
+  - Graniastosłup sześciokątny: $12 + 8 - 18 = 2$.
+  - Ostrosłup pięciokątny: $6 + 6 - 10 = 2$.
+
+  Zawsze wychodzi dokładnie **$2$**! To słynne twierdzenie Leonharda Eulera działa dla każdego wielościanu wypukłego i świetnie nadaje się do błyskawicznego sprawdzania swoich obliczeń!
+```
+
+## Bryły obrotowe – walec, stożek i kula
+
+Co z puszką, rożkiem lodowym i piłką? One mają **powierzchnie zakrzywione**, dlatego nie są wielościanami. Nazywamy je **bryłami obrotowymi**, ponieważ każdą z nich można „wyrzeźbić”, zakręcając płaską figurę wokół pewnej osi (trochę jak glinę na kole garncarskim).
+
+```steps
+title: Trzy bryły obrotowe i ich płascy „rodzice”
+steps:
+  - icon: '🥫'
+    title: 'Walec – zakręcony prostokąt'
+    text: 'Gdy obrócisz prostokąt wokół jednego z jego boków, powstaje **walec**. Ma **dwie** równoległe, identyczne podstawy w kształcie **kół** oraz zakrzywioną powierzchnię boczną. Przykłady: puszka, bateria, rolka ręcznika papierowego.'
+  - icon: '🍦'
+    title: 'Stożek – zakręcony trójkąt prostokątny'
+    text: 'Gdy obrócisz trójkąt prostokątny wokół jednej z jego przyprostokątnych, powstaje **stożek**. Ma **jedną** podstawę w kształcie **koła**, jeden czubek (wierzchołek) i zakrzywioną powierzchnię boczną. Przykłady: pachołek drogowy, czapeczka urodzinowa, wafelek.'
+  - icon: '⚽'
+    title: 'Kula – zakręcone półkole (lub koło)'
+    text: 'Gdy obrócisz koło wokół jego średnicy, powstaje **kula**. Nie ma żadnych wierzchołków, krawędzi ani płaskich ścian. Każdy punkt jej zewnętrznej powłoki (zwanej **sferą**) leży w tej samej odległości (promieniu) od środka kuli. Przykłady: globus, piłka, pomarańcza.'
+done: Rozróżniam wszystkie trzy bryły obrotowe!
+```
+
+```callout
+kind: uwaga
+title: Walec to NIE graniastosłup, a stożek to NIE ostrosłup!
+text: |-
+  Mimo że walec ma dwie równoległe podstawy (jak graniastosłup), a stożek jedną podstawę i czubek (jak ostrosłup), ich podstawy są **kołami**, a nie wielokątami. Dlatego walec i stożek należą do **brył obrotowych**, a nie do wielościanów!
+```
+
+## Poćwicz w praktyce
+
+```match
+title: Połącz codzienny przedmiot z odpowiednią bryłą geometryczną
+pairs:
+  - { left: 'Pudełko zapałek', right: 'Prostopadłościan (graniastosłup czworokątny)' }
+  - { left: 'Egipska piramida Cheopsa', right: 'Ostrosłup czworokątny' }
+  - { left: 'Ołówek o sześciokątnym przekroju (przed zaostrzeniem)', right: 'Graniastosłup sześciokątny' }
+  - { left: 'Puszka z napojem', right: 'Walec' }
+  - { left: 'Pachołek drogowy', right: 'Stożek' }
+  - { left: 'Piłka tenisowa', right: 'Kula' }
+```
+
+```reveal
+title: Zadanie 1 – zagadka graniastosłupa o 21 krawędziach
+prompt: 'Pewien graniastosłup ma dokładnie $21$ krawędzi. Jaki wielokąt jest jego podstawą? Ile wierzchołków i ile ścian ma ta bryła?'
+hint: 'W graniastosłupie o $n$-kącie w podstawie liczba krawędzi to $3n$.'
+answer: |-
+  Skoro $3n = 21$, to $n = 21 : 3 = 7$. Podstawą tego graniastosłupa jest **siedmiokąt**.
+  - Liczba wierzchołków: $W = 2n = 2 \cdot 7 = 14$.
+  - Liczba ścian: $S = n + 2 = 7 + 2 = 9$ ($7$ ścian bocznych i $2$ podstawy).
+
+  Szybka kontrola Eulera: $14 + 9 - 21 = 2$. Zgadza się!
+```
+
+```reveal
+title: Zadanie 2 – zagadka ostrosłupa o 10 ścianach
+prompt: 'Pewien ostrosłup ma łącznie $10$ ścian (wraz z podstawą). Jaki wielokąt stanowi jego podstawę oraz ile wierzchołków i krawędzi ma ten ostrosłup?'
+hint: 'W ostrosłupie o $n$-kącie w podstawie liczba wszystkich ścian to $n + 1$ ($n$ ścian bocznych + $1$ podstawa).'
+answer: |-
+  Skoro $n + 1 = 10$, to $n = 9$. Podstawą ostrosłupa jest **dziewięciokąt**.
+  - Liczba wierzchołków: $W = n + 1 = 10$ ($9$ w podstawie i $1$ czubek).
+  - Liczba krawędzi: $K = 2n = 2 \cdot 9 = 18$ ($9$ krawędzi podstawy i $9$ bocznych).
+
+  Kontrola Eulera: $10 + 10 - 18 = 2$. Zgadza się!
+```
+
+```reveal
+title: Zadanie 3 – szkielet prostopadłościanu z drutu
+prompt: 'Z drutu trzeba złożyć szkielet graniastosłupa prostego o podstawie kwadratu o boku $6\ \text{cm}$ i wysokości $10\ \text{cm}$. Ile centymetrów drutu potrzeba na wszystkie krawędzie?'
+hint: 'Policz osobno krawędzie obu podstaw oraz krawędzie boczne.'
+answer: |-
+  - Dwie kwadratowe podstawy mają razem $4 + 4 = 8$ krawędzi po $6\ \text{cm}$: $8 \cdot 6 = 48\ \text{cm}$.
+  - Są $4$ krawędzie boczne, każda ma długość $10\ \text{cm}$: $4 \cdot 10 = 40\ \text{cm}$.
+  - Łączna długość drutu: $48 + 40 = 88\ \text{cm}$.
+
+  Potrzeba $88\ \text{cm}$ drutu.
+```
+
+## Sprawdź się
+
+```quiz
+title: Rozpoznawanie brył i zliczanie ich elementów
+questions:
+  - question: 'Ile wszystkich krawędzi ma graniastosłup pięciokątny?'
+    options:
+      - text: '$15$'
+        correct: true
+      - text: '$10$'
+        feedback: '$10$ to liczba wierzchołków graniastosłupa pięciokątnego (lub liczba krawędzi ostrosłupa pięciokątnego). W graniastosłupie jest $5$ krawędzi na dole, $5$ u góry i $5$ bocznych!'
+      - text: '$7$'
+        feedback: '$7$ to liczba ścian graniastosłupa pięciokątnego.'
+      - text: '$12$'
+    explanation: 'Dla $n = 5$ liczba krawędzi graniastosłupa wynosi $3n = 3 \cdot 5 = 15$.'
+  - question: 'Ile wierzchołków i ile wszystkich ścian ma ostrosłup sześciokątny?'
+    options:
+      - text: '$7$ wierzchołków i $7$ ścian'
+        correct: true
+      - text: '$12$ wierzchołków i $8$ ścian'
+        feedback: 'To wartości dla graniastosłupa sześciokątnego! Ostrosłup ma tylko jedną podstawę i jeden czubek.'
+      - text: '$6$ wierzchołków i $6$ ścian'
+        feedback: 'Nie zapominaj o wierzchołku głównym u góry oraz o podstawie!'
+      - text: '$7$ wierzchołków i $6$ ścian'
+    explanation: 'W ostrosłupie $n$-kątnym $W = n + 1$ oraz $S = n + 1$. Dla $n = 6$ mamy $7$ wierzchołków i $7$ ścian.'
+  - question: 'Jaka bryła powstanie przez obrót trójkąta prostokątnego wokół jednej z jego przyprostokątnych?'
+    options:
+      - text: 'Stożek'
+        correct: true
+      - text: 'Walec'
+        feedback: 'Walec powstaje przez obrót prostokąta wokół jednego z boków.'
+      - text: 'Ostrosłup trójkątny'
+        feedback: 'Obrót wokół osi tworzy zakrzywioną powierzchnię boczną i kołową podstawę, nie wielościan.'
+      - text: 'Kula'
+        feedback: 'Kula powstaje przez obrót koła (lub półkola) wokół średnicy.'
+    explanation: 'Obrót trójkąta prostokątnego wokół przyprostokątnej zakreśla koło w podstawie i czubek u góry – powstaje stożek.'
+  - question: 'Pewien ostrosłup ma dokładnie $16$ krawędzi. Jaki wielokąt jest jego podstawą?'
+    options:
+      - text: 'Ośmiokąt'
+        correct: true
+      - text: 'Szesnastokąt'
+        feedback: 'Połowa krawędzi leży w podstawie, a połowa biegnie do wierzchołka u góry ($K = 2n$).'
+      - text: 'Siedmiokąt'
+      - text: 'Dziewięciokąt'
+    explanation: 'W ostrosłupie $K = 2n$. Skoro $2n = 16$, to $n = 8$, czyli podstawą jest ośmiokąt.'
+  - question: 'Które zdanie jest prawdziwe dla KAŻDEGO graniastosłupa prostego?'
+    options:
+      - text: 'Ma dwie równoległe, identyczne podstawy i ściany boczne będące prostokątami'
+        correct: true
+      - text: 'Wszystkie jego ściany są prostokątami'
+        feedback: 'To prawda tylko dla prostopadłościanu! W graniastosłupie trójkątnym lub pięciokątnym podstawy nie są prostokątami.'
+      - text: 'Jego podstawy mogą być kołami'
+        feedback: 'Bryła o kołowych podstawach to walec, a nie graniastosłup.'
+      - text: 'Liczba jego ścian bocznych jest równa liczbie wierzchołków'
+        feedback: 'Graniastosłup ma $n$ ścian bocznych, ale aż $2n$ wierzchołków.'
+    explanation: 'Cechą rozpoznawczą graniastosłupa prostego są dwie równoległe, przystające podstawy wielokątne i prostokątne ściany boczne.'
+```
+
+## Podsumowanie
+
+- **Graniastosłup prosty** ma dwie identyczne, równoległe podstawy (wielokąty) i prostokątne ściany boczne. Dla $n$-kąta w podstawie ma **$2n$ wierzchołków**, **$3n$ krawędzi** i **$n + 2$ ścian**.
+- **Ostrosłup** ma jedną podstawę (wielokąt), wspólny czubek i trójkątne ściany boczne. Dla $n$-kąta w podstawie ma **$n + 1$ wierzchołków**, **$2n$ krawędzi** i **$n + 1$ ścian**.
+- Szczególne wielościany to **prostopadłościan** (wszystkie ściany to prostokąty) i **sześcian** (wszystkie $6$ ścian to kwadraty).
+- **Walec**, **stożek** i **kula** to **bryły obrotowe** o zakrzywionych powierzchniach – nie są wielościanami.

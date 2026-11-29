@@ -1,0 +1,211 @@
+---
+title: 'Objętość brył złożonych i przeliczanie litrów'
+requirements: ["kl4-6.4.22", "kl4-6.2.5", "kl4-6.2.6"]
+minutes: 45
+status: szkic
+goals:
+  - 'obliczysz objętość prostopadłościanu i sześcianu, rozumiejąc ją jako liczbę sześcianików jednostkowych,'
+  - 'wyznaczysz objętość bryły złożonej (litera L, schodki, kostka z wyciętym tunelem) przez podział lub odejmowanie,'
+  - 'wyjaśnisz, dlaczego $1\ \text{dm}^3 = 1000\ \text{cm}^3$, i bezbłędnie przeliczysz $\text{cm}^3, \text{dm}^3, \text{m}^3, \text{ml}, \text{l}$,'
+  - 'rozwiążesz praktyczne zadania z napełnianiem akwarium, zbiorników i basenów wodą.'
+keywords: [objętość, prostopadłościan, bryła złożona, litr, mililitr, decymetr sześcienny, metr sześcienny]
+---
+
+## Ile klocków mieści pudełko i ile wody zmieści akwarium?
+
+Wyobraź sobie pudełko o długości $5\ \text{cm}$, szerokości $4\ \text{cm}$ i wysokości $3\ \text{cm}$ oraz mnóstwo drewnianych kosteczek o krawędzi $1\ \text{cm}$. Na samym dnie ułożysz jedną równą warstwę: $5$ rzędów po $4$ kosteczki, czyli $20$ kosteczek. Ponieważ pudełko ma wysokość $3\ \text{cm}$, położysz dokładnie $3$ takie warstwy jedna na drugiej:
+$$5 \cdot 4 \cdot 3 = 60\ \text{kosteczek po } 1\ \text{cm}^3$$
+
+Właśnie tym jest **objętość bryły** – mówi, ile miejsca bryła zajmuje w przestrzeni (albo ile płynu zmieści się w jej wnętrzu).
+
+```callout
+kind: definicja
+title: Objętość prostopadłościanu i sześcianu
+text: |-
+  - Objętość **prostopadłościanu** o krawędziach $a$, $b$, $c$ (wyrażonych w tej samej jednostce):
+  $$V = a \cdot b \cdot c$$
+  (można o tym myśleć jako: **pole podstawy razy wysokość**, czyli liczba klocków w jednej warstwie razy liczba warstw).
+  - Objętość **sześcianu** o krawędzi $a$:
+  $$V = a \cdot a \cdot a = a^3$$
+```
+
+## Bryły złożone – litera L, schodki i kostka z wyciętym tunelem
+
+W prawdziwym świecie budowle, meble i klocki rzadko są jednym prostym prostopadłościanem – często są sklejone w kształt litery L, schodków albo mają wycięty otwór. Dokładnie tak samo jak przy polach figur płaskich masz dwie niezawodne strategie:
+
+1. **Podział na prostopadłościany** – kroisz bryłę w myślach na osobne prostopadłościany, liczysz objętość każdego i **dodajesz**.
+2. **Dopełnianie i odejmowanie** – najpierw liczysz objętość pełnego, dużego prostopadłościanu, a potem **odejmujesz** objętość wyciętej pustej części!
+
+**Przykład 1 – bryła w kształcie litery L (dwoma sposobami):**
+Bryła ma całkowitą szerokość $10\ \text{cm}$, głębokość $4\ \text{cm}$ i wysokość $6\ \text{cm}$, przy czym z jej prawej górnej części wycięto prostopadłościan o szerokości $6\ \text{cm}$, głębokości $4\ \text{cm}$ i wysokości $3\ \text{cm}$. Została więc dolna podstawa o wysokości $3\ \text{cm}$ oraz lewa górna „wieża” o szerokości $10 - 6 = 4\ \text{cm}$.
+
+- **Sposób A (podział poziomy na dolną płytę i górny klocek):**
+  * dolna płyta ($10 \times 4 \times 3$): $10 \cdot 4 \cdot 3 = 120\ \text{cm}^3$,
+  * górny klocek ($4 \times 4 \times 3$): $4 \cdot 4 \cdot 3 = 48\ \text{cm}^3$,
+  * razem: $120 + 48 = 168\ \text{cm}^3$.
+- **Sposób B (dopełnienie do dużego prostopadłościanu i odjęcie wycięcia):**
+  * cały prostopadłościan ($10 \times 4 \times 6$): $10 \cdot 4 \cdot 6 = 240\ \text{cm}^3$,
+  * wycięty fragment ($6 \times 4 \times 3$): $6 \cdot 4 \cdot 3 = 72\ \text{cm}^3$,
+  * bryła: $240 - 72 = 168\ \text{cm}^3$.
+
+Oba sposoby dają dokładnie **$168\ \text{cm}^3$**!
+
+**Przykład 2 – kostka z wyciętym tunelem na wylot:**
+Z drewnianego sześcianu o krawędzi $6\ \text{cm}$ wydrążono przez środek na wylot kwadratowy tunel o przekroju $2\ \text{cm} \times 2\ \text{cm}$ (długość tunelu jest równa całej krawędzi kostki, czyli $6\ \text{cm}$). Jaka jest objętość drewna w tej bryle?
+- Pełny sześcian: $6 \cdot 6 \cdot 6 = 216\ \text{cm}^3$.
+- Wycięty prostopadłościenny tunel: $2 \cdot 2 \cdot 6 = 24\ \text{cm}^3$.
+- Pozostałe drewno: $216 - 24 = 192\ \text{cm}^3$.
+
+## Skok co 1000 i wielki most do litrów!
+
+Pamiętasz, że przy długościach przechodzimy co $10$ ($1\ \text{dm} = 10\ \text{cm}$), a przy polach co $100$ ($1\ \text{dm}^2 = 10 \cdot 10 = 100\ \text{cm}^2$)? Przy objętości mamy już **trzy wymiary** (długość, szerokość, wysokość), więc mnożnik wynosi **$10 \cdot 10 \cdot 10 = 1000$**!
+
+$$1\ \text{dm}^3 = 10\ \text{cm} \cdot 10\ \text{cm} \cdot 10\ \text{cm} = 1000\ \text{cm}^3$$
+$$1\ \text{m}^3 = 10\ \text{dm} \cdot 10\ \text{dm} \cdot 10\ \text{dm} = 1000\ \text{dm}^3$$
+
+A jak to się łączy z **litrami** i **mililitrami**, które znasz z butelek i kartonów? Przeliczenie zostało zaprojektowane tak sprytnie, że łatwiej się nie da:
+
+| Jednostka objętości | Odpowiednik w pojemności | Ile mieści się kosteczek $1\ \text{cm}^3$? | Z czym skojarzyć? |
+|---|---|---:|---|
+| $1\ \text{cm}^3$ | **$1\ \text{ml}$** (mililitr) | $1$ | mała kostka cukru lub $20$ kropli wody |
+| $1\ \text{dm}^3$ | **$1\ \text{l}$** (litr) | $1000$ | karton mleka lub sześcian $10\ \text{cm} \times 10\ \text{cm} \times 10\ \text{cm}$ |
+| $1\ \text{m}^3$ | **$1000\ \text{l}$** | $1\,000\,000$ | ogromna skrzynia $1\ \text{m} \times 1\ \text{m} \times 1\ \text{m}$ (ok. $5$ pełnych wanien!) |
+
+```callout
+kind: zapamietaj
+title: Złote przeliczniki objętości i pojemności
+text: |-
+  $$\text{cm}^3\ (\text{ml}) \xleftrightarrow{\cdot 1000} \text{dm}^3\ (\text{l}) \xleftrightarrow{\cdot 1000} \text{m}^3$$
+
+  - **$1\ \text{dm}^3 = 1\ \text{l} = 1000\ \text{cm}^3 = 1000\ \text{ml}$**
+  - **$1\ \text{m}^3 = 1000\ \text{dm}^3 = 1000\ \text{l}$**
+
+  **Wskazówka praktyczna:** gdy w zadaniu pytają o wynik w **litrach**, najlepiej od razu zamienić wszystkie krawędzie prostopadłościanu na **decymetry**! Wtedy $a \cdot b \cdot c$ od razu wychodzi w $\text{dm}^3$, czyli w litrach!
+```
+
+```callout
+kind: ciekawostka
+title: Dlaczego jedna tona wody to dokładnie 1 m³?
+text: |-
+  Jeden litr ($1\ \text{dm}^3$) czystej wody waży niemal dokładnie **$1\ \text{kg}$**. Skoro w metrze sześciennym mieści się $1000$ litrów wody, to kostka wody o wymiarach $1\ \text{m} \times 1\ \text{m} \times 1\ \text{m}$ waży dokładnie **$1000\ \text{kg}$, czyli $1$ tonę**! Dlatego basen ogrodowy o objętości $12\ \text{m}^3$ musi stać na bardzo twardym, równym podłożu – woda w nim waży aż $12$ ton!
+```
+
+## Poćwicz w praktyce
+
+```match
+title: Połącz równe sobie objętości i pojemności
+pairs:
+  - { left: '$1\ \text{dm}^3$', right: '$1\ \text{l}$' }
+  - { left: '$1\ \text{cm}^3$', right: '$1\ \text{ml}$' }
+  - { left: '$1\ \text{m}^3$', right: '$1000\ \text{l}$' }
+  - { left: '$2{,}5\ \text{l}$', right: '$2500\ \text{cm}^3$' }
+  - { left: '$400\ \text{dm}^3$', right: '$0{,}4\ \text{m}^3$' }
+```
+
+```order
+task: 'Ułóż poniższe pojemności od najmniejszej do największej.'
+items: ['250 ml', '0,5 dm³', '1,2 l', '2500 cm³', '0,01 m³']
+```
+
+```reveal
+title: Zadanie 1 – ile litrów wody w akwarium?
+prompt: 'Prostopadłościenne akwarium ma długość $50\ \text{cm}$, szerokość $30\ \text{cm}$ i wysokość $40\ \text{cm}$. Wlano do niego wodę tak, że jej lustro sięga $30\ \text{cm}$ nad dnem (zostawiono $10\ \text{cm}$ zapasu od góry). Ile litrów wody jest w akwarium?'
+hint: 'Zamień wymiary samej wody na decymetry: długość $5\ \text{dm}$, szerokość $3\ \text{dm}$ i wysokość słupa wody $3\ \text{dm}$!'
+answer: |-
+  Woda zajmuje prostopadłościan o wymiarach $5\ \text{dm} \times 3\ \text{dm} \times 3\ \text{dm}$ (wysokość całego akwarium $40\ \text{cm}$ to tylko informacja o szkle, a nie o poziomie wody!).
+
+  $$V = 5 \cdot 3 \cdot 3 = 45\ \text{dm}^3 = 45\ \text{l}$$
+
+  W akwarium znajduje się $45$ litrów wody.
+```
+
+```reveal
+title: Zadanie 2 – betonowe schodki przed wejściem
+prompt: 'Betonowe schodki mają szerokość $10\ \text{dm}$ i składają się z trzech pełnych stopni o głębokości $3\ \text{dm}$ każdy. Pierwszy stopień wznosi się na wysokość $2\ \text{dm}$, drugi na $4\ \text{dm}$, a trzeci na $6\ \text{dm}$. Ile $\text{dm}^3$ (i ile $\text{m}^3$) betonu potrzeba na wykonanie tych schodków?'
+hint: 'Podziel schodki pionowo na trzy stojące obok siebie prostopadłościany – każdy ma szerokość $10\ \text{dm}$ i głębokość $3\ \text{dm}$, a ich wysokości to $2\ \text{dm}$, $4\ \text{dm}$ i $6\ \text{dm}$.'
+answer: |-
+  Liczymy objętość każdego z trzech pionowych bloków:
+  - 1. stopień: $10 \cdot 3 \cdot 2 = 60\ \text{dm}^3$,
+  - 2. stopień: $10 \cdot 3 \cdot 4 = 120\ \text{dm}^3$,
+  - 3. stopień: $10 \cdot 3 \cdot 6 = 180\ \text{dm}^3$.
+
+  Łączna objętość betonu:
+  $$V = 60 + 120 + 180 = 360\ \text{dm}^3 = 0{,}36\ \text{m}^3$$
+```
+
+```reveal
+title: Zadanie 3 – napełnianie basenu ogrodowego
+prompt: 'Prostokątny basen ogrodowy ma wymiary $4\ \text{m}$ na $2{,}5\ \text{m}$. Napełniamy go wodą do głębokości $1{,}2\ \text{m}$. Ile litrów wody wlejemy do basenu i ile godzin zajmie napełnianie, jeśli z węża ogrodowego leci $50$ litrów wody na minutę?'
+hint: 'Najpierw policz objętość w $\text{m}^3$, potem pomnóż przez $1000$, aby dostać litry, a na końcu podziel przez $50\ \text{l/min}$.'
+answer: |-
+  - Objętość wody w metrach sześciennych: $V = 4 \cdot 2{,}5 \cdot 1{,}2 = 10 \cdot 1{,}2 = 12\ \text{m}^3$.
+  - W litrach: $12 \cdot 1000 = 12\,000\ \text{l}$.
+  - Czas napełniania w minutach: $12\,000 : 50 = 240\ \text{min}$.
+  - W godzinach: $240 : 60 = 4\ \text{godziny}$.
+
+  Do basenu wlejemy $12\,000$ litrów wody, a napełnianie potrwa $4$ godziny.
+```
+
+## Sprawdź się
+
+```quiz
+title: Objętość brył i przeliczanie litrów
+questions:
+  - question: 'Ile wynosi objętość prostopadłościanu o krawędziach $7\ \text{cm}$, $4\ \text{cm}$ i $5\ \text{cm}$?'
+    options:
+      - text: '$140\ \text{cm}^3$'
+        correct: true
+      - text: '$166\ \text{cm}^3$'
+        feedback: '$166\ \text{cm}^2$ to pole powierzchni całkowitej tego prostopadłościanu, a nie objętość!'
+      - text: '$16\ \text{cm}^3$'
+        feedback: 'Krawędzie mnożymy przez siebie, a nie dodajemy.'
+      - text: '$70\ \text{cm}^3$'
+    explanation: 'Liczymy $V = 7 \cdot 4 \cdot 5 = 7 \cdot 20 = 140\ \text{cm}^3$.'
+  - question: 'Ile litrów wody mieści się w zbiorniku o objętości $2{,}4\ \text{m}^3$?'
+    options:
+      - text: '$2400\ \text{l}$'
+        correct: true
+      - text: '$240\ \text{l}$'
+        feedback: 'Jeden metr sześcienny to aż $1000$ litrów (nie $100$!).'
+      - text: '$24\ \text{l}$'
+      - text: '$24\,000\ \text{l}$'
+    explanation: 'Ponieważ $1\ \text{m}^3 = 1000\ \text{l}$, mamy $2{,}4 \cdot 1000 = 2400\ \text{l}$.'
+  - question: 'Ile mililitrów mieści się w pojemności $3{,}5\ \text{dm}^3$?'
+    options:
+      - text: '$3500\ \text{ml}$'
+        correct: true
+      - text: '$350\ \text{ml}$'
+        feedback: '$1\ \text{dm}^3 = 1\ \text{l} = 1000\ \text{ml}$, więc mnożymy przez $1000$!'
+      - text: '$3{,}5\ \text{ml}$'
+        feedback: '$3{,}5\ \text{dm}^3$ to $3{,}5$ litra, a nie $3{,}5$ mililitra!'
+      - text: '$35\,000\ \text{ml}$'
+    explanation: 'Skoro $1\ \text{dm}^3 = 1\ \text{l} = 1000\ \text{ml}$, to $3{,}5\ \text{dm}^3 = 3500\ \text{ml}$.'
+  - question: 'Z prostopadłościanu o wymiarach $8\ \text{cm} \times 5\ \text{cm} \times 4\ \text{cm}$ wycięto w narożniku sześcian o krawędzi $2\ \text{cm}$. Jaka jest objętość pozostałej bryły?'
+    options:
+      - text: '$152\ \text{cm}^3$'
+        correct: true
+      - text: '$158\ \text{cm}^3$'
+        feedback: 'Objętość sześcianu o krawędzi $2\ \text{cm}$ to $2 \cdot 2 \cdot 2 = 8\ \text{cm}^3$, a nie $2\ \text{cm}^3$!'
+      - text: '$154\ \text{cm}^3$'
+        feedback: 'Sprawdź potęgę: $2^3 = 8$, a nie $6$!'
+      - text: '$168\ \text{cm}^3$'
+        feedback: 'Kostkę wycięto, więc jej objętość odejmujemy.'
+    explanation: 'Cały prostopadłościan ma $8 \cdot 5 \cdot 4 = 160\ \text{cm}^3$, a wycięta kostka $2^3 = 8\ \text{cm}^3$. Pozostaje $160 - 8 = 152\ \text{cm}^3$.'
+  - question: 'Ile sześcianików o krawędzi $1\ \text{cm}$ zmieści się w pudełku o wymiarach $2\ \text{dm} \times 1\ \text{dm} \times 5\ \text{cm}$?'
+    options:
+      - text: '$1000$'
+        correct: true
+      - text: '$10$'
+        feedback: 'Nie wolno mnożyć decymetrów przez centymetry! Zamień $2\ \text{dm} = 20\ \text{cm}$ i $1\ \text{dm} = 10\ \text{cm}$.'
+      - text: '$100$'
+        feedback: 'Sprawdź mnożenie: $20 \cdot 10 \cdot 5 = 200 \cdot 5 = 1000$.'
+      - text: '$10\,000$'
+    explanation: 'Po zamianie na centymetry pudełko ma wymiary $20\ \text{cm} \times 10\ \text{cm} \times 5\ \text{cm}$, więc $V = 20 \cdot 10 \cdot 5 = 1000\ \text{cm}^3$.'
+```
+
+## Podsumowanie
+
+- **Objętość prostopadłościanu** obliczamy ze wzoru **$V = a \cdot b \cdot c$**, a **sześcianu** – ze wzoru **$V = a^3$**.
+- Objętość **bryły złożonej** (litery L, schodków, kostki z tunelem) wyznaczamy przez **podział** na mniejsze prostopadłościany (dodawanie) albo **dopełnienie** do dużego prostopadłościanu (odejmowanie wycięcia).
+- Jednostki objętości skaczą co **$1000$**: **$1\ \text{dm}^3 = 1\ \text{l} = 1000\ \text{cm}^3 = 1000\ \text{ml}$** oraz **$1\ \text{m}^3 = 1000\ \text{dm}^3 = 1000\ \text{l}$**.
+- Gdy szukasz pojemności w litrach, najwygodniej zamienić wszystkie wymiary bryły od razu na **decymetry**.

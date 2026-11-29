@@ -1,0 +1,176 @@
+---
+title: "Projekt: mierzymy i rysujemy plan pomieszczenia w skali"
+requirements: ["kl4-6.p1.3", "kl4-6.2.1", "kl4-6.2.11", "kl4-6.2.14"]
+minutes: 45
+status: szkic
+goals:
+  - 'wykonasz w zespole dokładne pomiary wybranego pomieszczenia lub boiska z dokładnością do 1 mm,'
+  - 'wykorzystasz proste aplikacje pomiarowe i kalkulator/arkusz do przeliczeń, krytycznie oceniając ich dokładność,'
+  - 'dobierzesz wygodną skalę dopasowaną do formatu kartki A4 (np. 1 : 25, 1 : 50 lub 1 : 200),'
+  - 'wykonasz czytelny plan w skali z legendą i opisem lub prosty model przestrzenny pomieszczenia.'
+keywords: [projekt, plan pokoju, skala, pomiar do 1 mm, aplikacje pomiarowe, kartka A4, legenda planu, model przestrzenny]
+---
+
+## Zaprojektuj pokój albo boisko jak prawdziwy architekt!
+
+Planujesz przemeblowanie pokoju i zastanawiasz się, czy szersze biurko nie zablokuje otwierania drzwi? A może Wasza grupa chce przygotować dokładny plan sali matematycznej, szkolnego boiska albo ogródka? Architekci nie przesuwają ciężkich szaf „na próbę” – najpierw robią **dokładne pomiary** i rysują **plan w skali** (albo budują model 3D)!
+
+W tym projekcie zespołowym przejdziecie całą drogę od prawdziwej miarki i smartfona po profesjonalny plan techniczny na kartce A4 lub w darmowej aplikacji projektowej.
+
+## Pięć etapów projektu architektonicznego
+
+```steps
+title: Jak stworzyć dokładny plan pomieszczenia lub boiska?
+steps:
+  - icon: '✏️'
+    title: 'Etap 1: Szkic odręczny („mapa do zapisu pomiarów”)'
+    text: 'Zanim weźmiecie do ręki miarkę, narysujcie na brudno kształt pomieszczenia z góry. Zaznaczcie wszystkie ściany, okna, drzwi (wraz z łukiem pokazującym, w którą stronę się otwierają!) oraz główne meble lub linie boiska.'
+  - icon: '📏'
+    title: 'Etap 2: Pomiary z dokładnością do 1 mm'
+    text: 'Zmierzcie ściany taśmą mierniczą (miarką zwijaną), a mniejsze detale – linijką. Zapisujcie wyniki bezpośrednio na szkicu w jednej, spójnej jednostce (najlepiej w centymetrach z dokładnością do $0{,}1\ \text{cm}$, czyli $1\ \text{mm}$, np. $124{,}5\ \text{cm}$ albo $1245\ \text{mm}$). Pamiętajcie, aby zawsze przykładać **kreskę $0$**, a nie plastikowy brzeg linijki!'
+  - icon: '📱'
+    title: 'Etap 3: Wsparcie prostych aplikacji cyfrowych i kontrola błędu'
+    text: 'Sprawdźcie wybrane wymiary za pomocą prostej aplikacji pomiarowej w telefonie (np. Miarka AR) oraz użyjcie arkusza kalkulacyjnego lub przelicznika jednostek, aby szybko podzielić całą tabelę wymiarów przez wybraną skalę. **Ważne:** porównajcie wynik z aplikacji z wynikiem z taśmy mierniczej!'
+  - icon: '📐'
+    title: 'Etap 4: Dobór wygodnej skali do kartki A4 (210 mm × 297 mm)'
+    text: 'Sprawdźcie, czy narysowany plan zmieści się na kartce z wygodnym marginesem ($2$–$3\ \text{cm}$ na tytuł i legendę). Dla typowego pokoju ($4\ \text{m} \times 3{,}5\ \text{m}$) świetnie działa skala **$1 : 25$** (albo $1 : 20$ na większej kartce), dla klasy szkolnej ($8\ \text{m} \times 6\ \text{m}$) idealna jest skala **$1 : 50$**, a dla boiska ($40\ \text{m} \times 20\ \text{m}$) – skala **$1 : 200$**!'
+  - icon: '🎨'
+    title: 'Etap 5: Czystopis z dokładnością do 1 mm (lub model 3D)'
+    text: 'Narysujcie plan ostrym ołówkiem za pomocą linijki i ekierki (kąty proste!) albo stwórzcie model przestrzenny z tektury / w aplikacji 2D–3D. Obowiązkowo dopiszcie **tytuł, skalę liczbową i mianowaną oraz czytelną legendę** symboli.'
+done: Mamy instrukcję architekta – zobaczmy przykładową tabelę przeliczeń!
+```
+
+```callout
+kind: uwaga
+title: Jak mądrze korzystać z aplikacji pomiarowych w telefonie?
+text: 'Aplikacje typu Miarka (korzystające z aparatu i rzeczywistości rozszerzonej AR) są świetne do szybkiego **oszacowania** wysokości ściany albo długości korytarza, gdy nie masz pod ręką pięciometrowej taśmy. Pamiętaj jednak, że przy słabym świetle lub gładkiej białej ścianie aplikacja potrafi pomylić się o **$2$–$5\ \text{cm}$**! Dlatego krytyczne wymiary (np. czy szafa zmieści się we wnęce) zawsze weryfikuj tradycyjną miarką z dokładnością do $1\ \text{mm}$!'
+```
+
+## Wzorcowa tabela pomiarów: pokój Mai (skala 1 : 25)
+
+Maja zmierzyła swój pokój o wymiarach **$4\ \text{m}\ 25\ \text{cm} \times 3\ \text{m}\ 50\ \text{cm}$**. Chce narysować jego plan na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$).
+- W skali $1 : 20$ długość pokoju wynosiłaby $425 : 20 = 21{,}25\ \text{cm}$ – na szerokość kartki A4 już by się nie zmieściła, a wzdłuż zostałoby mało miejsca na legendę!
+- W skali **$1 : 25$** ($1\ \text{cm}$ na planie to $25\ \text{cm}$ w rzeczywistości) dzielenie przez $25$ jest błyskawiczne (można pomnożyć przez $4$ i odciąć dwa zera!), a plan ma idealne rozmiary **$17\ \text{cm} \times 14\ \text{cm}$**!
+
+| Element pokoju | Wymiar rzeczywisty | Przeliczenie (dzielimy przez $25$) | Wymiar na planie (w $\text{cm}$ i $\text{mm}$) |
+|---|---:|---|---:|
+| Długość pokoju | $425\ \text{cm}$ ($4{,}25\ \text{m}$) | $425 : 25$ | **$17{,}0\ \text{cm}$ ($170\ \text{mm}$)** |
+| Szerokość pokoju | $350\ \text{cm}$ ($3{,}50\ \text{m}$) | $350 : 25$ | **$14{,}0\ \text{cm}$ ($140\ \text{mm}$)** |
+| Łóżko | $200\ \text{cm} \times 90\ \text{cm}$ | $200 : 25$ oraz $90 : 25$ | **$8{,}0\ \text{cm} \times 3{,}6\ \text{cm}$ ($80\ \text{mm} \times 36\ \text{mm}$)** |
+| Biurko | $120\ \text{cm} \times 60\ \text{cm}$ | $120 : 25$ oraz $60 : 25$ | **$4{,}8\ \text{cm} \times 2{,}4\ \text{cm}$ ($48\ \text{mm} \times 24\ \text{mm}$)** |
+| Szafa | $100\ \text{cm} \times 55\ \text{cm}$ | $100 : 25$ oraz $55 : 25$ | **$4{,}0\ \text{cm} \times 2{,}2\ \text{cm}$ ($40\ \text{mm} \times 22\ \text{mm}$)** |
+| Skrzydło drzwi | $80\ \text{cm}$ | $80 : 25$ | **$3{,}2\ \text{cm}$ ($32\ \text{mm}$)** |
+
+```callout
+kind: wskazowka
+title: Trik z kartką w kratkę i przeliczaniem w arkuszu
+text: |-
+  Na zwykłej szkolnej kartce w kratkę jedna kratka ma bok dokładnie **$5\ \text{mm}$ ($0{,}5\ \text{cm}$)**, a dwie kratki to **$1\ \text{cm}$**.
+  - W skali **$1 : 50$** dwie kratki ($1\ \text{cm}$) odpowiadają $50\ \text{cm}$, więc **jedna kratka to równe $25\ \text{cm}$**!
+  - Jeśli wpiszesz wszystkie pomiary do kolumny `B` w arkuszu kalkulacyjnym i w kolumnie `C` użyjesz wzoru `=B2/25` (dla skali $1 : 25$), arkusz przeliczy kilkanaście mebli w ułamku sekundy – a w razie zmiany skali na $1 : 50$ wystarczy zmienić jedną liczbę!
+```
+
+## Przećwicz wyzwania projektowe
+
+```order
+task: 'Ułóż etapy wykonania planu pomieszczenia w skali we właściwej kolejności.'
+items:
+  - 'Wykonanie odręcznego szkicu pomieszczenia z zaznaczeniem ścian, okien i drzwi'
+  - 'Zmierzenie ścian i mebli z dokładnością do 1 mm oraz weryfikacja pomiarów'
+  - 'Dobór wygodnej skali dopasowanej do rozmiaru kartki (z miejscem na marginesy)'
+  - 'Przeliczenie wszystkich wymiarów na centymetry i milimetry w wybranej skali'
+  - 'Wykonanie czystopisu planu (lub modelu) z legendą i opisem skali'
+```
+
+```reveal
+title: Zadanie projektowe 1 – wybór skali dla sali matematycznej
+prompt: 'Sala matematyczna ma wymiary $9\ \text{m} \times 6{,}5\ \text{m}$. Zespół chce narysować jej plan na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$) z marginesem co najmniej $2\ \text{cm}$ z każdej strony. Sprawdź, które z trzech skal zmieszczą się wygodnie na kartce: a) $1 : 20$, b) $1 : 50$, c) $1 : 100$. Którą skalę warto wybrać i dlaczego?'
+hint: 'Policz długość i szerokość rysunku w każdej ze skal. Pamiętaj, że po odjęciu marginesów po $2\ \text{cm}$ z obu stron na rysunek zostaje ok. $17\ \text{cm} \times 25{,}7\ \text{cm}$.'
+answer: |-
+  - a) Skala **$1 : 20$** ($1\ \text{cm} \to 0{,}2\ \text{m}$): $9 : 0{,}2 = 45\ \text{cm}$ na $6{,}5 : 0{,}2 = 32{,}5\ \text{cm}$ – **za duży**, nie zmieści się na kartce A4!
+  - b) Skala **$1 : 50$** ($1\ \text{cm} \to 0{,}5\ \text{m}$): $9 : 0{,}5 = \mathbf{18\ \text{cm}}$ na $6{,}5 : 0{,}5 = \mathbf{13\ \text{cm}}$ – **idealny rozmiar!** Zmieści się na kartce A4 (poziomo: $18\ \text{cm} < 25{,}7\ \text{cm}$ i $13\ \text{cm} < 17\ \text{cm}$), a ławki będą dobrze widoczne!
+  - c) Skala **$1 : 100$** ($1\ \text{cm} \to 1\ \text{m}$): $9\ \text{cm} \times 6{,}5\ \text{cm}$ – zmieści się, ale będzie dość mały (krzesło o szerokości $40\ \text{cm}$ miałoby tylko $4\ \text{mm}$!).
+
+  **Rekomendacja:** Najlepsza jest skala **$1 : 50$**.
+```
+
+```reveal
+title: Zadanie projektowe 2 – test dokładności aplikacji pomiarowej
+prompt: 'Antek zmierzył długość ściany w pokoju aplikacją Miarka AR w telefonie i otrzymał wynik $3{,}84\ \text{m}$. Następnie sprawdził tę samą ścianę stalową taśmą mierniczą i odczytał dokładnie $3\ \text{m}\ 80\ \text{cm}\ 5\ \text{mm}$. O ile milimetrów (i centymetrów) pomyliła się aplikacja w telefonie?'
+hint: 'Zamień oba pomiary na milimetry ($1\ \text{m} = 1000\ \text{mm}$, $1\ \text{cm} = 10\ \text{mm}$) i oblicz różnicę.'
+answer: |-
+  - Pomiar z aplikacji: $3{,}84\ \text{m} = 3840\ \text{mm}$.
+  - Pomiar z taśmy mierniczej: $3\ \text{m}\ 80\ \text{cm}\ 5\ \text{mm} = 3000 + 800 + 5 = 3805\ \text{mm}$.
+  - Błąd aplikacji: $3840 - 3805 = \mathbf{35\ \text{mm}}$ (czyli **$3{,}5\ \text{cm}$**)!
+
+  To świetny dowód, dlaczego przed zamówieniem mebla na wymiar trzeba sięgnąć po tradycyjną miarkę!
+```
+
+```reveal
+title: Zadanie projektowe 3 – czy nowe biurko zmieści się między łóżkiem a oknem?
+prompt: 'Na dokładnie narysowanym planie pokoju w skali $1 : 50$ wolny odcinek przy ścianie między łóżkiem a regałem zmierzony linijką wynosi dokładnie $27\ \text{mm}$. Czy w to miejsce zmieści się nowe biurko o długości $1{,}4\ \text{m}$? Uzasadnij rachunkiem.'
+hint: 'Zamień $27\ \text{mm}$ na $2{,}7\ \text{cm}$ (albo pomnóż wprost $27\ \text{mm} \cdot 50$) i porównaj z $1{,}4\ \text{m} = 140\ \text{cm}$.'
+answer: |-
+  - Rzeczywista szerokość wolnego miejsca:
+    $$27\ \text{mm} \cdot 50 = 1350\ \text{mm} = 135\ \text{cm} = \mathbf{1{,}35\ \text{m}}$$
+  - Porównanie z długością biurka ($1{,}40\ \text{m}$): $1{,}35\ \text{m} < 1{,}40\ \text{m}$ – **zabraknie $5\ \text{cm}$**!
+
+  **Odpowiedź:** Biurko o długości $1{,}4\ \text{m}$ **nie zmieści się** w tym miejscu – warto wybrać model $120\ \text{cm}$ albo zmienić ustawienie łóżka.
+```
+
+## Sprawdź się przed oddaniem projektu
+
+```quiz
+title: Kontrola jakości planu w skali
+questions:
+  - question: 'Biurko ma w rzeczywistości długość $125\ \text{cm}$. Jaką długość w milimetrach powinno mieć na planie w skali $1 : 25$?'
+    options:
+      - text: '$50\ \text{mm}$ ($5\ \text{cm}$)'
+        correct: true
+      - text: '$5\ \text{mm}$'
+        feedback: '$125\ \text{cm} : 25 = 5\ \text{cm}$, a $5\ \text{cm}$ to $50\ \text{mm}$ (nie $5\ \text{mm}$!).'
+      - text: '$25\ \text{mm}$'
+        feedback: 'Podziel $125$ przez $25$: ile dwudziestek piątek mieści się w $125$?'
+      - text: '$62{,}5\ \text{mm}$'
+        feedback: '$62{,}5\ \text{mm}$ byłoby w skali $1 : 20$, tutaj mamy skalę $1 : 25$.'
+    explanation: '$125\ \text{cm} : 25 = 5\ \text{cm} = 50\ \text{mm}$.'
+  - question: 'Która skala jest NAJWYGODNIEJSZA do narysowania planu szkolnego boiska o wymiarach $40\ \text{m} \times 20\ \text{m}$ na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$)?'
+    options:
+      - text: '$1 : 200$'
+        correct: true
+      - text: '$1 : 20$'
+        feedback: 'W skali $1 : 20$ rysunek miałby aż $200\ \text{cm} \times 100\ \text{cm}$ – wielkości wielkiego stołu!'
+      - text: '$1 : 50$'
+        feedback: 'W skali $1 : 50$ rysunek miałby $80\ \text{cm} \times 40\ \text{cm}$ – nie zmieści się na kartce A4!'
+      - text: '$1 : 10\,000$'
+        feedback: 'W skali $1 : 10\,000$ boisko byłoby maleńkim prostokącikiem $4\ \text{mm} \times 2\ \text{mm}$ – nic nie byłoby widać!'
+    explanation: 'W skali $1 : 200$ ($1\ \text{cm} \to 2\ \text{m}$) boisko ma wymiary $20\ \text{cm} \times 10\ \text{cm}$ – idealnie na kartkę A4!'
+  - question: 'Na kartce w kratkę (kratka ma bok $5\ \text{mm}$) rysujesz plan pokoju w skali $1 : 50$. Ile kratek odpowiada ścianie długości $3\ \text{m}$?'
+    options:
+      - text: '$12$ kratek'
+        correct: true
+      - text: '$6$ kratek'
+        feedback: '$6\ \text{cm}$ to długość w centymetrach, a w każdym centymetrze mieszczą się $2$ kratki ($6 \cdot 2 = 12$ kratek)!'
+      - text: '$3$ kratki'
+        feedback: 'Jedna kratka ($0{,}5\ \text{cm}$) w skali $1 : 50$ to $25\ \text{cm}$, więc na $1\ \text{m}$ wypadają $4$ kratki, a na $3\ \text{m}$ aż $12$ kratek.'
+      - text: '$15$ kratek'
+        feedback: 'Sprawdź: $300\ \text{cm} : 50 = 6\ \text{cm}$, a $6\ \text{cm} = 12$ kratek po $0{,}5\ \text{cm}$.'
+    explanation: 'Ściana $3\ \text{m}$ w skali $1 : 50$ ma długość $6\ \text{cm}$, czyli $6 : 0{,}5 = 12$ kratek.'
+  - question: 'Co powinien zawierać rzetelny plan pomieszczenia oddawany w projekcie? Zaznacz WSZYSTKIE właściwe elementy.'
+    multiple: true
+    options:
+      - text: 'Wyraźnie zapisaną skalę (np. $1 : 25$ oraz $1\ \text{cm} \to 25\ \text{cm}$) i tytuł planu.'
+        correct: true
+      - text: 'Odcinki narysowane linijką z dokładnością do $1\ \text{mm}$ oraz tabelę pomiarów i przeliczeń.'
+        correct: true
+      - text: 'Czytelną legendę oznaczającą okna, drzwi (z kierunkiem otwierania) oraz meble.'
+        correct: true
+      - text: 'Różne skale dla ścian i dla mebli, aby meble ładniej wyglądały na rysunku.'
+        feedback: 'Wszystkie elementy na jednym planie MUSZĄ być w tej samej skali – inaczej plan kłamie, czy meble się zmieszczą!'
+```
+
+## Podsumowanie
+
+- Projekt planu w skali łączy **dokładny pomiar (do $1\ \text{mm}$)**, **świadomy dobór skali** do formatu kartki A4 i **precyzyjne wykonanie** rysunku lub modelu przestrzennego.
+- Proste **aplikacje pomiarowe AR i arkusze kalkulacyjne** świetnie wspomagają szacowanie i szybkie przeliczanie tabel, ale najważniejsze wymiary warto zawsze sprawdzić tradycyjną miarką.
+- Wszystkie elementy jednego planu (ściany, okna, drzwi i meble) muszą być narysowane w **jednej, wspólnej skali** i opisane w czytelnej **legendzie**.

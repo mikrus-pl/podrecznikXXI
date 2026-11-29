@@ -1,0 +1,170 @@
+---
+title: 'Powtórka: symetrie, przystawanie i wielokąty'
+requirements: ["kl7-8.3.1", "kl7-8.3.2", "kl7-8.3.3", "kl7-8.3.6", "kl7-8.3.8", "kl7-8.3.10", "kl7-8.3.11"]
+minutes: 45
+status: szkic
+goals:
+  - 'uporządkujesz wszystkie własności symetralnej, dwusiecznej oraz symetrii osiowej i środkowej,'
+  - 'utrwalisz cechy przystawania trójkątów (BBB, BKB, KBK), pisanie krótkich dowodów oraz odróżnianie twierdzenia od twierdzenia odwrotnego,'
+  - 'sprawnie obliczysz kąty wielokątów foremnych i pola figur przez podział lub metodę prostokąta otaczającego.'
+keywords: [powtórka geometrii, symetralna, dwusieczna, symetria osiowa, symetria środkowa, przystawanie trójkątów, wielokąt foremny, prostokąt otaczający]
+---
+
+## Mapa działu – pięć filarów geometrii płaskiej kl. VII
+
+Zanim zmierzysz się ze sprawdzianem, obejrzyj cały rozdział w jednej przejrzystej tabeli.
+
+| temat | kluczowa zasada / wzór | typowa pułapka |
+|---|---|---|
+| **1. Symetralna i dwusieczna** | Punkt na symetralnej: $\lvert PA \rvert = \lvert PB \rvert$. Punkt na dwusiecznej: równo od obu ramion kąta. | Symetralna to **prosta** (prostopadła w środku odcinka), dwusieczna to **półprosta**. Odległość od ramienia mierzymy pod kątem $90^\circ$! |
+| **2. Symetria osiowa i środkowa** | Osiowa = lustro względem prostej; środkowa = obrót o $180^\circ$ wokół punktu $S$. | Równoległobok i litery N, S, Z mają środek symetrii bez osi! Trójkąt równoboczny i pięciokąt foremny mają osie, ale NIE mają środka symetrii! |
+| **3. Przystawanie i dowody** | Cechy **BBB**, **BKB**, **KBK**. Dowód nie wprost: załóż zaprzeczenie i dojdź do sprzeczności. | **KKK** nie gwarantuje przystawania! W **BKB** kąt musi leżeć dokładnie **między** bokami. Twierdzenie odwrotne może być fałszywe. |
+| **4. Wielokąty foremne i podział figur** | Suma kątów $n$-kąta: $(n - 2) \cdot 180^\circ$. Kąt foremnego: $180^\circ - \frac{360^\circ}{n}$. | Ani ogólny romb, ani ogólny prostokąt nie są foremne – czworokąt foremny to wyłącznie kwadrat. |
+| **5. Układ współrzędnych** | Metoda **prostokąta otaczającego**: pole prostokąta minus narożne trójkąty prostokątne. | Długość odcinka od $x = -3$ do $x = 4$ wynosi $4 - (-3) = 7$, a nie $1$! |
+
+## Fiszki najważniejszych pojęć i wzorów
+
+```flashcards
+title: 'Szybka powtórka pojęć z geometrii płaskiej'
+cards:
+  - { front: 'Co wyróżnia punkty na symetralnej odcinka $AB$?', back: 'Każdy punkt leży w jednakowej odległości od końców $A$ i $B$, czyli $|PA| = |PB|$.' }
+  - { front: 'Jaki kąt tworzą dwusieczne dwóch kątów przyległych?', back: 'Zawsze kąt prosty ($90^\circ$), ponieważ połowa ze $180^\circ$ to $90^\circ$.' }
+  - { front: 'Kiedy wielokąt foremny o $n$ bokach ma środek symetrii?', back: 'Wtedy i tylko wtedy, gdy liczba boków $n$ jest parzysta (np. kwadrat, sześciokąt, ośmiokąt).' }
+  - { front: 'Dlaczego cecha KKK nie dowodzi przystawania trójkątów?', back: 'Bo dwa różnej wielkości trójkąty równoboczne mają te same kąty ($60^\circ$), ale różne boki.' }
+  - { front: 'Jakie są kąty wewnętrzne pięciokąta, sześciokąta i ośmiokąta foremnego?', back: 'Pięciokąt: $108^\circ$, sześciokąt: $120^\circ$, ośmiokąt: $135^\circ$.' }
+  - { front: 'Jakie współrzędne ma obraz punktu $P(x, y)$ w symetrii względem punktu $(0, 0)$?', back: 'Obie współrzędne zmieniają znak na przeciwny: $P^\prime(-x, -y)$.' }
+```
+
+## Trening przed sprawdzianem
+
+```match
+title: 'Połącz zadanie z poprawnym wynikiem lub nazwą'
+pairs:
+  - { left: 'liczba osi symetrii prostokąta o bokach $3\ \text{cm}$ i $8\ \text{cm}$', right: '$2$ osie symetrii' }
+  - { left: 'kąt wewnętrzny ośmiokąta foremnego', right: '$135^\circ$' }
+  - { left: 'obraz punktu $(4, -3)$ względem osi $OX$', right: '$(4, 3)$' }
+  - { left: 'dwa boki $5\ \text{cm}, 8\ \text{cm}$ i kąt $70^\circ$ między nimi', right: 'cecha przystawania BKB' }
+  - { left: 'suma miar kątów sześciokąta', right: '$720^\circ$' }
+```
+
+```reveal
+title: 'Ćwiczenie 1 – symetralna i dwusieczna'
+prompt: 'Punkt $P$ leży na symetralnej odcinka $AB$ o długości $10\ \text{cm}$, a $|PA| = 13\ \text{cm}$. a) Ile wynosi obwód trójkąta $ABP$? b) Jeśli w tym trójkącie kąt przy wierzchołku $P$ ma $46^\circ$, to na jakie dwa kąty dzieli go symetralna odcinka $AB$?'
+hint: 'Pamiętaj, że trójkąt $ABP$ jest równoramienny ($|PA| = |PB|$), a symetralna podstawy jest jego osią symetrii!'
+answer: |-
+  - a) Z własności symetralnej $|PB| = |PA| = 13\ \text{cm}$. Obwód trójkąta $ABP$ wynosi $10 + 13 + 13 = 36\ \text{cm}$.
+  - b) Symetralna podstawy w trójkącie równoramiennym jest jednocześnie dwusieczną kąta przy wierzchołku $P$, więc dzieli kąt $46^\circ$ na dwa równe kąty po $46^\circ : 2 = 23^\circ$.
+```
+
+```reveal
+title: 'Ćwiczenie 2 – krótki dowód z przystawania trójkątów'
+prompt: 'W czworokącie $ABCD$ zachodzi $|AB| = |AD|$ oraz $|CB| = |CD|$ (jest to deltoid). Uzasadnij, że przekątna $AC$ jest dwusieczną kąta $\sphericalangle BAD$.'
+hint: 'Porównaj trójkąty $\triangle ABC$ i $\triangle ADC$ – ile par równych boków mają te dwa trójkąty?'
+answer: |-
+  Porównujemy trójkąty $\triangle ABC$ i $\triangle ADC$:
+  1. $|AB| = |AD|$ (z treści zadania),
+  2. $|CB| = |CD|$ (z treści zadania),
+  3. $|AC| = |AC|$ (wspólny bok obu trójkątów).
+
+  Na mocy cechy **BBB** zachodzi $\triangle ABC \cong \triangle ADC$.
+  **Wniosek:** Odpowiednie kąty przystających trójkątów są równe, zatem $|\sphericalangle BAC| = |\sphericalangle DAC|$, czyli przekątna $AC$ jest dwusieczną kąta $\sphericalangle BAD$.
+```
+
+```reveal
+title: 'Ćwiczenie 3 – tajemniczy wielokąt foremny'
+prompt: 'Pewien wielokąt foremny ma kąt wewnętrzny o mierze $144^\circ$. Ile ma boków, ile ma osi symetrii i czy posiada środek symetrii?'
+hint: 'Oblicz najpierw kąt zewnętrzny $180^\circ - 144^\circ$, a potem podziel $360^\circ$ przez ten kąt.'
+answer: |-
+  - Kąt zewnętrzny: $180^\circ - 144^\circ = 36^\circ$.
+  - Liczba boków: $n = 360^\circ : 36^\circ = 10$ (jest to **dziesięciokąt foremny**).
+  - Liczba osi symetrii: **$10$**.
+  - Ponieważ $10$ jest liczbą parzystą, dziesięciokąt foremny **posiada środek symetrii**.
+```
+
+```reveal
+title: 'Ćwiczenie 4 – pole skośnego trójkąta w układzie współrzędnych'
+prompt: 'Oblicz pole trójkąta o wierzchołkach $A(-1, -1)$, $B(5, 1)$ i $C(1, 4)$ metodą prostokąta otaczającego.'
+hint: 'Prostokąt otaczający rozciąga się od $x = -1$ do $x = 5$ (szerokość $6$) oraz od $y = -1$ do $y = 4$ (wysokość $5$).'
+answer: |-
+  1. Prostokąt otaczający ma wymiary $6 \times 5$, więc jego pole wynosi $P_{\text{prost}} = 6 \cdot 5 = 30$.
+  2. Pola trzech narożnych trójkątów prostokątnych:
+     - dolny prawy – wierzchołki $(-1, -1), (5, -1), (5, 1)$: przyprostokątne $6$ i $2$, więc $P_1 = \frac{6 \cdot 2}{2} = 6$,
+     - górny prawy – wierzchołki $(5, 1), (5, 4), (1, 4)$: przyprostokątne $3$ i $4$, więc $P_2 = \frac{3 \cdot 4}{2} = 6$,
+     - górny lewy – wierzchołki $(-1, -1), (-1, 4), (1, 4)$: przyprostokątne $5$ i $2$, więc $P_3 = \frac{5 \cdot 2}{2} = 5$.
+  3. Odejmujemy narożniki:
+     $$P_{\triangle ABC} = 30 - (6 + 6 + 5) = 30 - 17 = 13$$
+
+  **Odpowiedź:** Pole trójkąta $ABC$ wynosi **$13$**.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Test powtórkowy z geometrii płaskiej kl. VII'
+questions:
+  - question: 'Która z poniższych figur ma środek symetrii, ale ma DOKŁADNIE DWIE osie symetrii?'
+    options:
+      - text: 'Romb o kątach $50^\circ$ i $130^\circ$'
+        correct: true
+      - text: 'Kwadrat'
+        feedback: 'Kwadrat ma aż $4$ osie symetrii.'
+      - text: 'Trójkąt równoboczny'
+        feedback: 'Trójkąt równoboczny ma $3$ osie symetrii i nie ma środka symetrii.'
+      - text: 'Równoległobok o bokach $4\ \text{cm}$ i $6\ \text{cm}$ oraz kącie $60^\circ$'
+        feedback: 'Taki równoległobok nie ma ani jednej osi symetrii!'
+    explanation: 'Romb niebędący kwadratem ma środek symetrii (przecięcie przekątnych) oraz dokładnie $2$ osie symetrii (proste zawierające przekątne).'
+  - question: 'Punkt $D$ leży na dwusiecznej kąta $\sphericalangle KLM$. Jeśli kąt $\sphericalangle KLD$ ma miarę $38^\circ$, to kąt $\sphericalangle KLM$ ma miarę:'
+    options:
+      - text: '$76^\circ$'
+        correct: true
+      - text: '$19^\circ$'
+        feedback: '$38^\circ$ to już POŁOWA całego kąta $\sphericalangle KLM$, więc cały kąt jest dwa razy większy!'
+      - text: '$142^\circ$'
+      - text: '$52^\circ$'
+    explanation: 'Dwusieczna dzieli kąt na połowy, więc cały kąt $\sphericalangle KLM = 2 \cdot 38^\circ = 76^\circ$.'
+  - question: 'Dwa trójkąty mają po jednym boku długości $8\ \text{cm}$ i kąty $45^\circ$ oraz $75^\circ$ przyległe do tego boku. Która cecha gwarantuje ich przystawanie?'
+    options:
+      - text: 'Cecha **KBK**'
+        correct: true
+      - text: 'Cecha **BKB**'
+        feedback: 'W danych jest tylko jeden bok i dwa kąty – to układ kąt–bok–kąt (KBK).'
+      - text: 'Cecha **BBB**'
+      - text: 'Nie można rozstrzygnąć, czy są przystające.'
+    explanation: 'Jeden równy bok i dwa równe kąty przyległe do niego to dokładnie cecha KBK.'
+  - question: 'Ile wynosi miara kąta wewnętrznego dwunastokąta foremnego?'
+    options:
+      - text: '$150^\circ$'
+        correct: true
+      - text: '$144^\circ$'
+        feedback: '$144^\circ$ to kąt dziesięciokąta foremnego.'
+      - text: '$135^\circ$'
+        feedback: '$135^\circ$ to kąt ośmiokąta foremnego.'
+      - text: '$160^\circ$'
+    explanation: 'Kąt zewnętrzny to $360^\circ : 12 = 30^\circ$, zatem kąt wewnętrzny to $180^\circ - 30^\circ = 150^\circ$.'
+  - question: 'Punkt $M^\prime$ jest symetryczny do punktu $M(-3, 4)$ względem osi $OY$. Jakie współrzędne ma punkt $M^\prime$?'
+    options:
+      - text: '$(3, 4)$'
+        correct: true
+      - text: '$(-3, -4)$'
+        feedback: 'To odbicie względem osi $OX$.'
+      - text: '$(3, -4)$'
+        feedback: 'To symetria środkowa względem początku układu $(0, 0)$.'
+      - text: '$(4, -3)$'
+    explanation: 'Przy odbiciu względem osi $OY$ zmienia znak tylko pierwsza współrzędna: $(-3, 4) \mapsto (3, 4)$.'
+  - question: 'Trójkąt $PQR$ ma wierzchołki $P(-3, 2)$, $Q(5, 2)$, $R(2, 7)$. Ile wynosi jego pole?'
+    options:
+      - text: '$20$'
+        correct: true
+      - text: '$40$'
+        feedback: 'Pamiętaj o podzieleniu przez $2$ we wzorze na pole trójkąta: $P = \frac{a \cdot h}{2}$!'
+      - text: '$15$'
+      - text: '$10$'
+    explanation: 'Podstawa $PQ$ jest pozioma i ma długość $5 - (-3) = 8$, a wysokość wynosi $7 - 2 = 5$. Pole: $\frac{8 \cdot 5}{2} = 20$.'
+```
+
+## Podsumowanie
+
+- Zawsze rozróżniaj **symetralną** (prosta, punkty równo od dwóch końców) od **dwusiecznej** (półprosta, punkty równo od dwóch ramion).
+- Sprawdzaj osobno **osie symetrii** (lustro) i **środek symetrii** (obrót o $180^\circ$) – jedna własność nie wymusza drugiej!
+- W zadaniu na dowód z przystawania trójkątów wypisz jasno trzy równości z uzasadnieniem, nazwij cechę (**BBB**, **BKB** lub **KBK**) i zapisz końcowy wniosek.
+- Dla dowolnego skośnego wielokąta w układzie współrzędnych niezawodnie działa **metoda prostokąta otaczającego** (lub podział wzdłuż poziomej/pionowej przekątnej).

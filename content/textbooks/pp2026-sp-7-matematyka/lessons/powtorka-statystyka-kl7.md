@@ -1,0 +1,180 @@
+---
+title: 'Powtórka: dane, wykresy, średnia i mediana'
+requirements: ["kl7-8.4.1", "kl7-8.4.2", "kl7-8.4.3", "kl7-8.4.4", "kl7-8.4.5"]
+minutes: 45
+status: szkic
+goals:
+  - 'uporządkujesz wszystkie umiejętności z działu o analizie danych i wykresach przed sprawdzianem,'
+  - 'utrwalisz czytanie wykresów drogi od czasu, inflacji oraz porównywania wynagrodzeń z kosztami życia,'
+  - 'bezbłędnie obliczysz średnią arytmetyczną i medianę oraz ocenisz wpływ wartości skrajnych,'
+  - 'rozpoznasz i uzasadnisz manipulacje wizualne na wykresach.'
+keywords: [powtórka statystyki, wykres drogi, inflacja, średnia arytmetyczna, mediana, wartość skrajna, manipulacja na wykresach]
+---
+
+## Mapa działu – cztery filary krytycznej analizy danych
+
+Przejrzyj cały rozdział przed sprawdzianem w jednej zbiorczej tabeli.
+
+| filar | co musisz umieć | najczęstsza pułapka |
+|---|---|---|
+| **1. Wiarygodność i wykresy zmian w czasie** | Oceniać źródło (GUS, NBP, IMGW, Eurostat) i czytać wykresy drogi od czasu (postój, powrót, nachylenie = prędkość). | Mylenie odcinka opadającego z jazdą „z górki” (to powrót do punktu startu!) lub poziomego ze stałą prędkością (to postój!). |
+| **2. Inflacja i płace** | Rozumieć inflację jako procentowy wzrost cen i porównywać ją ze wzrostem zarobków (siła nabywcza). | Przekonanie, że spadek inflacji z $12\%$ do $4\%$ oznacza tańsze zakupy – ceny wciąż rosną, tylko wolniej! |
+| **3. Średnia kontra mediana** | Obliczać średnią oraz medianę (dla $n$ nieparzystego i parzystego) i dobierać lepszą miarę do sytuacji. | Zapominanie o **uporządkowaniu danych rosnąco** przed wyznaczeniem mediany! |
+| **4. Uczciwe wykresy i manipulacje** | Dobierać typ wykresu i wykrywać uciętą oś Y, cherry-picking, piktogramy 2D oraz wykresy 3D. | Ocenianie wzrostu „na oko” po wysokości słupków bez spojrzenia na to, od jakiej liczby zaczyna się oś pionowa! |
+
+## Fiszki pojęć i pułapek
+
+```flashcards
+title: 'Najważniejsze pojęcia z działu o danych i wykresach'
+cards:
+  - { front: 'Co oznacza poziomy odcinek na wykresie odległości od czasu?', back: 'Postój – czas upływa, ale odległość od punktu startu nie zmienia się.' }
+  - { front: 'Co oznacza spadek inflacji z 10% do 3%?', back: 'Dezinflację: ceny nadal rosną, ale w wolniejszym tempie (nie spadają!).' }
+  - { front: 'Jaki jest obowiązkowy pierwszy krok przy wyznaczaniu mediany?', back: 'Uporządkowanie wszystkich danych rosnąco (od najmniejszej do największej).' }
+  - { front: 'Jak liczymy medianę, gdy liczba danych jest parzysta?', back: 'Jako średnią arytmetyczną dwóch liczb stojących w środku uporządkowanego zestawu.' }
+  - { front: 'Która miara jest odporna na jedną skrajnie wysoką pensję w firmie?', back: 'Mediana – zmiana największej lub najmniejszej wartości nie zmienia mediany.' }
+  - { front: 'Dlaczego powiększenie piktogramu 2 razy w szerokości i wysokości zniekształca dane?', back: 'Ponieważ jego pole rośnie aż 4 razy ($2 \cdot 2 = 4$), sugerując poczwórny wzrost zamiast podwójnego.' }
+```
+
+## Trening przed sprawdzianem
+
+```match
+title: 'Dopasuj pojęcie lub wykres do poprawnego wyjaśnienia'
+pairs:
+  - { left: 'Ujemna inflacja (np. −1%)', right: 'deflacja – przeciętny poziom cen spada' }
+  - { left: 'Odcinek opadający na wykresie odległości od domu', right: 'powrót w kierunku domu' }
+  - { left: 'Oś pionowa wykresu słupkowego zaczynająca się od 98', right: 'manipulacja skalą (ucięta oś Y)' }
+  - { left: 'Średni rachunek miesięczny do zaplanowania rocznego budżetu', right: 'lepiej użyć średniej arytmetycznej' }
+  - { left: 'Typowe zarobki w firmie z jednym bardzo wysokim wynagrodzeniem', right: 'lepiej użyć mediany' }
+```
+
+```order
+task: 'Ułóż kroki krytycznej oceny wykresu znalezionego w internecie.'
+items:
+  - 'Sprawdź źródło danych (np. GUS, NBP, IMGW), autora oraz okres, którego dotyczą dane.'
+  - 'Odczytaj tytuły i jednostki na obu osiach oraz sprawdź, czy oś pionowa słupków zaczyna się od zera.'
+  - 'Porównaj wartości liczbowe z wrażeniem wizualnym (czy nie ma wyciętego okresu lub przeskalowanych piktogramów).'
+  - 'Sformułuj rzeczowy wniosek poparty konkretnymi liczbami z wykresu.'
+```
+
+```reveal
+title: 'Ćwiczenie 1 – wykres wycieczki rowerowej'
+prompt: 'Rowerzysta wyjechał z domu o 9:00. O 10:00 był $18\ \text{km}$ od domu, o 10:30 nadal $18\ \text{km}$ od domu, o 12:00 był $42\ \text{km}$ od domu, a o 14:00 wrócił do domu ($0\ \text{km}$). a) Ile trwał postój? b) Na którym etapie (tam czy z powrotem) jechał ze średnią prędkością $21\ \text{km/h}$?'
+hint: 'Oblicz średnią prędkość dla każdego odcinka jako iloraz pokonanej drogi i czasu jazdy.'
+answer: |-
+  - a) Od 10:00 do 10:30 odległość stale wynosiła $18\ \text{km}$ – postój trwał **$30$ minut** ($0{,}5\ \text{h}$).
+  - b) Sprawdzamy prędkości na etapach jazdy:
+    - 9:00–10:00: $18\ \text{km}$ w $1\ \text{h} \implies 18\ \text{km/h}$,
+    - 10:30–12:00: $42 - 18 = 24\ \text{km}$ w $1{,}5\ \text{h} \implies 24 : 1{,}5 = 16\ \text{km/h}$,
+    - 12:00–14:00 (powrót): $42\ \text{km}$ w $2\ \text{h} \implies 42 : 2 = 21\ \text{km/h}$!
+
+  **Odpowiedź:** a) Postój trwał **$30$ minut**, b) z prędkością $21\ \text{km/h}$ rowerzysta jechał podczas **powrotu (12:00–14:00)**.
+```
+
+```reveal
+title: 'Ćwiczenie 2 – dwa lata inflacji'
+prompt: 'Bilet na basen kosztował $20\ \text{zł}$ i drożał dokładnie w tempie inflacji: w pierwszym roku o $15\%$, a w drugim roku inflacja spadła do $10\%$. Ile kosztował bilet po dwóch latach?'
+hint: 'Zwiększ najpierw $20\ \text{zł}$ o $15\%$, a potem podwyższoną cenę jeszcze o $10\%$.'
+answer: |-
+  - Po pierwszym roku ($+15\%$): $20 \cdot 1{,}15 = 23\ \text{zł}$.
+  - Po drugim roku ($+10\%$): $23 \cdot 1{,}10 = 25{,}30\ \text{zł}$.
+
+  **Odpowiedź:** Po dwóch latach bilet kosztował **$25{,}30\ \text{zł}$** (mimo spadku inflacji cena nadal rosła!).
+```
+
+```reveal
+title: 'Ćwiczenie 3 – średnia i mediana w sześcioosobowej pracowni'
+prompt: 'W pracowni graficznej sześć osób zarabia miesięcznie (w złotych): $5200,\ 4600,\ 17\,000,\ 4800,\ 5400,\ 5000$. Oblicz średnią arytmetyczną oraz medianę wynagrodzeń. Która miara rzetelniej pokazuje zarobki typowego pracownika?'
+hint: 'Uporządkuj najpierw wszystkie sześć liczb rosnąco i weź średnią dwóch środkowych.'
+answer: |-
+  1. **Porządkujemy rosnąco ($n = 6$):**
+     $$4600, \quad 4800, \quad \mathbf{5000}, \quad \mathbf{5200}, \quad 5400, \quad 17\,000$$
+  2. **Mediana:**
+     $$\text{Mediana} = \frac{5000 + 5200}{2} = 5100\ \text{zł}$$
+  3. **Średnia arytmetyczna:**
+     $$\bar{x} = \frac{4600 + 4800 + 5000 + 5200 + 5400 + 17\,000}{6} = \frac{42\,000}{6} = 7000\ \text{zł}$$
+
+  **Wniosek:** Zarobki typowego pracownika znacznie uczciwiej opisuje **mediana ($5100\ \text{zł}$)**, bo $5$ z $6$ osób zarabia między $4600$ a $5400\ \text{zł}$, a średnią ($7000\ \text{zł}$) mocno podniosła jedna wartość odstająca ($17\,000\ \text{zł}$).
+```
+
+```reveal
+title: 'Ćwiczenie 4 – wykrywanie manipulacji osią pionową'
+prompt: 'Liczba użytkowników aplikacji wzrosła z $500$ tysięcy do $520$ tysięcy. Na wykresie reklamowym słupki zaczynają się na wysokości $495$ tysięcy. O ile procent naprawdę wzrosła liczba użytkowników, a ile razy wyższy jest drugi słupek na tym wykresie?'
+hint: 'Policz realny procent wzrostu ($\frac{20}{500}$), a potem porównaj wysokości słupków ponad linią $495$: $500 - 495$ oraz $520 - 495$.'
+answer: |-
+  - Realny wzrost procentowy: $\frac{520 - 500}{500} = \frac{20}{500} = \frac{4}{100} = 4\%$.
+  - Wysokości wizualne na wykresie z osią od $495$:
+    - pierwszy słupek: $500 - 495 = 5$,
+    - drugi słupek: $520 - 495 = 25$.
+  - Stosunek wysokości słupków: $25 : 5 = 5$.
+
+  **Odpowiedź:** Liczba użytkowników wzrosła naprawdę o **$4\%$**, ale na zmanipulowanym wykresie słupek jest aż **$5$ razy wyższy**!
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Test powtórkowy z analizy danych i wykresów'
+questions:
+  - question: 'Ile wynosi mediana zestawu liczb: $9,\ 3,\ 15,\ 7,\ 3,\ 11,\ 21$?'
+    options:
+      - text: '$9$'
+        correct: true
+      - text: '$7$'
+        feedback: 'Posortuj liczby rosnąco, pamiętając o obu trójkach: $3, 3, 7, \mathbf{9}, 11, 15, 21$!'
+      - text: '$11$'
+      - text: '$9{,}86$'
+    explanation: 'Po uporządkowaniu rosnąco mamy $7$ liczb: $3, 3, 7, \mathbf{9}, 11, 15, 21$. Czwartą (środkową) liczbą jest $9$.'
+  - question: 'Ile wynosi mediana czterech cen: $34\ \text{zł},\ 28\ \text{zł},\ 40\ \text{zł},\ 30\ \text{zł}$?'
+    options:
+      - text: '$32\ \text{zł}$'
+        correct: true
+      - text: '$34\ \text{zł}$'
+        feedback: 'Uporządkuj najpierw rosnąco: $28, \mathbf{30}, \mathbf{34}, 40$. Mediana to średnia z $30$ i $34$!'
+      - text: '$33\ \text{zł}$'
+        feedback: '$33\ \text{zł}$ to średnia arytmetyczna wszystkich czterech cen ($\frac{132}{4} = 33$), a nie mediana!'
+      - text: '$30\ \text{zł}$'
+    explanation: 'Po uporządkowaniu: $28, 30, 34, 40$. Mediana wynosi $\frac{30 + 34}{2} = 32\ \text{zł}$.'
+  - question: 'Jeśli roczna inflacja spadła z $14\%$ do $6\%$, to ceny w sklepach:'
+    options:
+      - text: 'nadal rosną, ale ponad dwukrotnie wolniej niż rok wcześniej'
+        correct: true
+      - text: 'spadły o $8\%$'
+        feedback: 'Dodatnia inflacja ($+6\%$) zawsze oznacza wzrost cen, nie ich spadek!'
+      - text: 'zatrzymały się całkowicie'
+      - text: 'spadły o $6\%$'
+    explanation: 'Spadek dodatniej inflacji (dezinflacja) oznacza wolniejsze tempo wzrostu cen, a nie spadek cen.'
+  - question: 'Która z poniższych sytuacji opisuje manipulację zwaną uciętą osią Y?'
+    options:
+      - text: 'Wykres słupkowy porównujący wyniki $82\%$ i $86\%$, na którym oś pionowa zaczyna się od $80\%$.'
+        correct: true
+      - text: 'Wykres słupkowy z osią od $0\%$ i podpisanymi wartościami.'
+      - text: 'Zastosowanie mediany zamiast średniej do opisu cen mieszkań.'
+      - text: 'Podanie źródła danych pod wykresem.'
+    explanation: 'Przy osi od $80\%$ słupek $86\%$ ma wysokość $6$, a słupek $82\%$ tylko $2$ – wydaje się $3$ razy wyższy, choć różnica to zaledwie $4$ punkty procentowe!'
+  - question: 'W pewnej klasie $5$ uczniów uzyskało z kartkówki wyniki: $6,\ 7,\ 8,\ 9,\ 10$ punktów. Jeśli uczeń z wynikiem $6$ dostałby $1$ punkt (zamiast $6$), to:'
+    options:
+      - text: 'średnia spadnie o $1$ punkt, a mediana nadal wyniesie $8$ punktów.'
+        correct: true
+      - text: 'zarówno średnia, jak i mediana spadną.'
+        feedback: 'Sprawdź nowy ciąg: $1, 7, \mathbf{8}, 9, 10$ – środkowa liczba to wciąż $8$!'
+      - text: 'mediana spadnie, a średnia pozostanie bez zmian.'
+      - text: 'średnia spadnie o $5$ punktów.'
+        feedback: 'Suma spadła o $5$ punktów, a po podzieleniu przez $5$ uczniów średnia spada o $5 : 5 = 1$ punkt!'
+    explanation: 'Nowy zestaw to $1, 7, 8, 9, 10$. Mediana nie zmienia się ($8$), a średnia spada z $\frac{40}{5} = 8$ do $\frac{35}{5} = 7$.'
+  - question: 'Na wykresie odległości pociągu od stacji początkowej pierwszy odcinek wznosi się z $0$ do $90\ \text{km}$ w $1$ godzinę, a drugi z $90$ do $150\ \text{km}$ w $1$ godzinę. W której godzinie pociąg jechał szybciej?'
+    options:
+      - text: 'W pierwszej godzinie ($90\ \text{km/h}$ wobec $60\ \text{km/h}$ w drugiej godzinie).'
+        correct: true
+      - text: 'W drugiej godzinie, bo pociąg był dalej od stacji ($150\ \text{km}$).'
+        feedback: 'W drugiej godzinie pociąg przejechał $150 - 90 = 60\ \text{km}$, czyli mniej niż $90\ \text{km}$ w pierwszej!'
+      - text: 'W obu godzinach jechał tak samo szybko.'
+      - text: 'W drugiej godzinie pociąg stał w miejscu.'
+    explanation: 'Pierwszy odcinek ma większy przyrost drogi w $1\ \text{h}$ ($90\ \text{km/h}$ vs $60\ \text{km/h}$), więc jest bardziej stromy na wykresie.'
+```
+
+## Podsumowanie
+
+- Czytaj wykresy uważnie: sprawdzaj **źródło**, **jednostki**, **początek osi pionowej** i **zakres czasu**.
+- Pamiętaj różnicę między **poziomem cen** a **inflacją** (tempem wzrostu cen).
+- Przed wyznaczeniem **mediany** zawsze sortuj liczby rosnąco – i pamiętaj, kiedy lepiej użyć mediany (dane ze skrajnymi wartościami), a kiedy średniej (budżet i łączna suma).
+- Jeśli wszystkie zadania poszły sprawnie, przejdź do sprawdzianu końcowego tego rozdziału!

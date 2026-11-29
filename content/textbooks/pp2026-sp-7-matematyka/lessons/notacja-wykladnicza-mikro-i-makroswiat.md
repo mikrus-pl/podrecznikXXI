@@ -1,0 +1,184 @@
+---
+title: "Notacja wykładnicza: od rozmiaru atomu po odległości w Kosmosie"
+requirements: ["kl7-8.1.6", "kl7-8.1.12"]
+minutes: 45
+status: szkic
+goals:
+  - 'zrozumiesz, dlaczego naukowcy zapisują bardzo duże i bardzo małe liczby w notacji wykładniczej $a \cdot 10^k$,'
+  - 'zapiszesz dowolną liczbę dodatnią (zarówno większą od $1$, jak i mniejszą od $1$) w poprawnej notacji wykładniczej,'
+  - 'poprawisz zapisy, które jeszcze nie są notacją wykładniczą (np. $35 \cdot 10^4$ lub $0{,}4 \cdot 10^{-3}$),'
+  - 'bezbłędnie porównasz liczby zapisane w notacji wykładniczej i odczytasz wynik z kalkulatora naukowego.'
+keywords: [notacja wykładnicza, potęga dziesiątki, wykładnik dodatni, wykładnik ujemny, rząd wielkości, kalkulator naukowy]
+---
+
+## Zbyt wiele zer, żeby je policzyć oczami
+
+Odległość Ziemi od Słońca wynosi około **$150\,000\,000\ \text{km}$**, a budżet Polski przekracza **$650\,000\,000\,000\ \text{zł}$**. Z drugiej strony średnica czerwonej krwinki we krwi to około **$0{,}0000075\ \text{m}$**, a średnica atomu wodoru to zaledwie **$0{,}0000000001\ \text{m}$**!
+
+Wystarczy jedno ziewnięcie podczas przepisywania takiej liczby, żeby zgubić jedno zero – i nagle pomylić się dziesięciokrotnie! Dlatego fizycy, astronomowie, biolodzy i ekonomiści na całym świecie używają **notacji wykładniczej** (nazywanej też postacią naukową).
+
+```callout
+kind: definicja
+title: Co to jest notacja wykładnicza?
+text: 'Liczba dodatnia jest zapisana w **notacji wykładniczej**, jeśli ma postać $a \cdot 10^k$, gdzie **wykładnik $k$ jest liczbą całkowitą**, a czynnik **$a$ spełnia warunek $1 \le a < 10$**. Mówiąc po ludzku: przed przecinkiem w liczbie $a$ stoi **dokładnie jedna cyfra od $1$ do $9$**!'
+```
+
+Sprawdź od razu na kilku przykładach, co spełnia tę zasadę, a co NIE:
+
+| zapis | czy to notacja wykładnicza? | dlaczego? |
+|---|---|---|
+| $3{,}7 \cdot 10^5$ | **TAK** | przed przecinkiem stoi jedna cyfra $3$ ($1 \le 3{,}7 < 10$) |
+| $1 \cdot 10^{-4}$ | **TAK** | liczba $a = 1$ mieści się w warunku $1 \le a < 10$ |
+| $35 \cdot 10^4$ | **NIE** | $35$ jest za duże (ma być mniejsze od $10$!) $\to$ poprawiamy na $3{,}5 \cdot 10^5$ |
+| $10 \cdot 10^3$ | **NIE** | $10$ jest już za duże ($a < 10$!) $\to$ poprawiamy na $1 \cdot 10^4$ |
+| $0{,}4 \cdot 10^{-3}$ | **NIE** | $0{,}4$ jest za małe ($a \ge 1$!) $\to$ poprawiamy na $4 \cdot 10^{-4}$ |
+
+## Zasada równowagi wagi: jak zamieniać bez zgadywania?
+
+Najczęstsze pytanie brzmi: *„Czy w wykładniku ma być plus, czy minus, i w którą stronę przesuwać przecinek?”* Zamiast wkuwać kierunki na pamięć, pomyśl o **wadze szalkowej**: jeśli jedną część iloczynu zmniejszysz, drugą musisz dokładnie tyle samo razy zwiększyć, żeby wartość liczby pozostała taka sama!
+
+### 1. Bardzo duże liczby (wykładnik dodatni k > 0)
+
+Weźmy liczbę **$480\,000$**. Chcemy postawić przecinek tuż za czwórką, czyli otrzymać **$4{,}8$**.
+- Liczymy, o ile miejsc przesunął się przecinek z końca liczby za czwórkę: o **$5$ miejsc**.
+- Liczba $480\,000$ **zmalała** do $4{,}8$, więc żeby utrzymać równowagę, mnożymy ją przez dużą potęgę **$10^{+5}$**:
+  $$480\,000 = 4{,}8 \cdot 10^5$$
+
+Podobnie dla Słońca: $150\,000\,000\ \text{km} = 1{,}5 \cdot 10^8\ \text{km}$, a dla ludności Ziemi: $8\,200\,000\,000 = 8{,}2 \cdot 10^9$.
+
+### 2. Bardzo małe liczby (wykładnik ujemny k < 0)
+
+Weźmy średnicę małej komórki: **$0{,}00032\ \text{m}$**. Przecinek chcemy postawić tuż za trójką, czyli otrzymać **$3{,}2$**.
+- Przecinek przeskoczył o **$4$ miejsca** w prawo (minął trzy zera i trójkę).
+- Liczba $0{,}00032$ **urosła** aż do $3{,}2$, więc żeby zachować równowagę, mnożymy ją przez ułamkową potęgę **$10^{-4}$**:
+  $$0{,}00032 = 3{,}2 \cdot 10^{-4}$$
+
+Sprawdź w głowie: $10^{-4} = \frac{1}{10\,000}$, więc $3{,}2 \cdot 10^{-4} = 3{,}2 : 10\,000 = 0{,}00032$. Zgadza się!
+
+### 3. Poprawianie „zepsutej” notacji
+
+Ta sama zasada równowagi błyskawicznie naprawia niepoprawne zapisy (takie często pojawiają się po mnożeniu lub dzieleniu!):
+
+```steps
+title: 'Jak naprawić 35 · 10⁴ oraz 0,4 · 10⁻³?'
+steps:
+  - icon: ⚖️
+    title: 'Przykład A: 35 · 10⁴ (czynnik za duży)'
+    text: 'Zmniejszamy $35$ o $1$ miejsce do $3{,}5$, więc wykładnik $4$ **zwiększamy** o $1$: $4 + 1 = 5$. Wynik: $3{,}5 \cdot 10^5$.'
+  - icon: ⚖️
+    title: 'Przykład B: 0,4 · 10⁻³ (czynnik za mały)'
+    text: 'Zwiększamy $0{,}4$ o $1$ miejsce do $4$, więc wykładnik $-3$ **zmniejszamy** o $1$: $-3 - 1 = -4$ (uwaga na znak minus!). Wynik: $4 \cdot 10^{-4}$.'
+  - icon: ⚖️
+    title: 'Przykład C: 250 · 10⁻⁵ (dwa miejsca różnicy)'
+    text: 'Zmniejszamy $250$ o $2$ miejsca do $2{,}5$, więc wykładnik $-5$ **zwiększamy** o $2$: $-5 + 2 = -3$. Wynik: $2{,}5 \cdot 10^{-3}$.'
+done: Jedna część w dół $\to$ wykładnik w górę; jedna część w górę $\to$ wykładnik w dół!
+```
+
+## Pewne porównywanie liczb w notacji wykładniczej
+
+Jedną z największych zalet notacji wykładniczej jest to, że liczby dodatnie porównuje się w niej **w ułamku sekundy**:
+
+1. **Najpierw spójrz WYŁĄCZNIE na wykładnik $k$!** Większy wykładnik ZAWSZE wygrywa, nawet jeśli czynnik $a$ wygląda skromnie:
+   - $1{,}2 \cdot 10^7 > 9{,}8 \cdot 10^6$ (bo $7 > 6$: dwanaście milionów to więcej niż niespełna dziesięć milionów!).
+   - **Uwaga przy wykładnikach ujemnych!** Pamiętaj o osi liczbowej: $-5$ jest **większe** niż $-6$! Dlatego:
+     $$2 \cdot 10^{-5} > 9 \cdot 10^{-6}$$
+     Sprawdź w zapisie zwykłym: $0{,}00002 > 0{,}000009$.
+2. **Dopiero gdy wykładniki są równe**, porównujemy czynniki $a$:
+   - $4{,}7 \cdot 10^{-4} > 4{,}2 \cdot 10^{-4}$.
+
+```callout
+kind: ciekawostka
+title: Tajemnicza literka „E” na ekranie kalkulatora
+text: 'Jeśli na kalkulatorze albo w arkuszu kalkulacyjnym zobaczysz napis `1.5E8` (lub `1.5e+08`), to nie jest błąd! Literka **E** (od angielskiego *exponent*, czyli wykładnik) oznacza dokładnie „$\cdot 10$ do potęgi”. Zatem `1.5E8` to $1{,}5 \cdot 10^8$, a `3.2E-4` to $3{,}2 \cdot 10^{-4}$.'
+```
+
+## Od atomu do Słońca – poćwicz rzędy wielkości
+
+```order
+task: 'Ułóż obiekty ze świata przyrody od NAJMNIEJSZEGO do NAJWIĘKSZEGO rozmiaru lub odległości.'
+items:
+  - 'Średnica atomu wodoru: $1 \cdot 10^{-10}\ \text{m}$'
+  - 'Średnica wirusa grypy: $1 \cdot 10^{-7}\ \text{m}$'
+  - 'Średnica czerwonej krwinki: $7{,}5 \cdot 10^{-6}\ \text{m}$'
+  - 'Grubość ludzkiego włosa: $8 \cdot 10^{-5}\ \text{m}$'
+  - 'Odległość Ziemi od Księżyca: $3{,}84 \cdot 10^8\ \text{m}$'
+  - 'Odległość Ziemi od Słońca: $1{,}5 \cdot 10^{11}\ \text{m}$'
+```
+
+```reveal
+title: 'Zadanie 1: Zamiana na notację wykładniczą'
+prompt: 'Zapisz każdą z trzech liczb w poprawnej notacji wykładniczej: (a) $63\,700\,000$, (b) $0{,}000054$, (c) $0{,}07 \cdot 10^{-4}$.'
+hint: 'W każdym przykładzie postaw przecinek po pierwszej niezerowej cyfrze i zastosuj zasadę równowagi wagi.'
+answer: '(a) Przecinek przesuwa się o $7$ miejsc w lewo: $6{,}37 \cdot 10^7$. (b) Przecinek przesuwa się o $5$ miejsc w prawo: $5{,}4 \cdot 10^{-5}$. (c) Zwiększamy $0{,}07$ o $2$ miejsca do $7$, więc wykładnik zmniejszamy o $2$: $-4 - 2 = -6$, czyli $7 \cdot 10^{-6}$.'
+```
+
+```reveal
+title: 'Zadanie 2: Która mała liczba jest większa?'
+prompt: 'Wskaż większą z dwóch liczb: $8{,}9 \cdot 10^{-7}$ czy $1{,}1 \cdot 10^{-6}$. Wyjaśnij swój wybór jednym zdaniem.'
+hint: 'Nie patrz najpierw na $8{,}9$ i $1{,}1$ – porównaj wykładniki $-7$ i $-6$ na osi liczbowej!'
+answer: 'Większa jest liczba **$1{,}1 \cdot 10^{-6}$**, ponieważ wykładnik $-6$ jest większy od wykładnika $-7$ (leży bardziej na prawo na osi liczbowej). W zapisie dziesiętnym to $0{,}0000011 > 0{,}00000089$.'
+```
+
+## Sprawdź się
+
+```quiz
+title: Sprawdź się
+questions:
+  - question: 'Która z poniższych liczb jest zapisana w POPRAWNEJ notacji wykładniczej?'
+    options:
+      - text: '$1{,}05 \cdot 10^{-4}$'
+        correct: true
+      - text: '$12 \cdot 10^5$'
+        feedback: 'Czynnik $a$ musi być mniejszy od $10$ ($1 \le a < 10$). Liczba $12$ jest za duża – poprawnie to $1{,}2 \cdot 10^6$.'
+      - text: '$0{,}8 \cdot 10^6$'
+        feedback: 'Czynnik $a$ musi wynosić co najmniej $1$. Liczba $0{,}8$ jest za mała – poprawnie to $8 \cdot 10^5$.'
+      - text: '$10 \cdot 10^{-2}$'
+        feedback: 'Warunek $1 \le a < 10$ jest ostry z prawej strony: $a$ nie może być równe $10$! Poprawnie to $1 \cdot 10^{-1}$.'
+  - question: 'Jak zapisać liczbę $0{,}00045$ w notacji wykładniczej?'
+    options:
+      - text: '$4{,}5 \cdot 10^{-4}$'
+        correct: true
+      - text: '$4{,}5 \cdot 10^4$'
+        feedback: 'Dodatni wykładnik ($10^4$) daje dużą liczbę $45\,000$. Dla małego ułamka wykładnik musi być ujemny: $4{,}5 \cdot 10^{-4}$.'
+      - text: '$4{,}5 \cdot 10^{-3}$'
+        feedback: 'Policz uważnie skoki przecinka: w $0{,}00045$ przecinek mija trzy zera i czwórkę – to $4$ miejsca, więc $4{,}5 \cdot 10^{-4}$.'
+      - text: '$45 \cdot 10^{-5}$'
+        feedback: 'Wartość się zgadza, ale $45$ nie spełnia warunku $1 \le a < 10$. Poprawna postać to $4{,}5 \cdot 10^{-4}$.'
+  - question: 'Zapisz liczbę $42 \cdot 10^6$ w poprawnej notacji wykładniczej.'
+    options:
+      - text: '$4{,}2 \cdot 10^7$'
+        correct: true
+      - text: '$4{,}2 \cdot 10^5$'
+        feedback: 'Zmniejszyliśmy $42$ do $4{,}2$ ($10$ razy), więc potęgę dziesiątki musimy $10$ razy **zwiększyć**: z $10^6$ na $10^7$!'
+      - text: '$4{,}2 \cdot 10^8$'
+        feedback: 'Przecinek przesunął się tylko o $1$ miejsce (z $42$ na $4{,}2$), więc wykładnik rośnie o $1$: $6 + 1 = 7$.'
+      - text: '$0{,}42 \cdot 10^8$'
+        feedback: 'Czynnik $0{,}42$ jest mniejszy niż $1$, więc to nie jest notacja wykładnicza. Poprawnie: $4{,}2 \cdot 10^7$.'
+  - question: 'Zapisz liczbę $0{,}3 \cdot 10^{-5}$ w poprawnej notacji wykładniczej.'
+    options:
+      - text: '$3 \cdot 10^{-6}$'
+        correct: true
+      - text: '$3 \cdot 10^{-4}$'
+        feedback: 'Uwaga na kierunek przy minusie! Zwiększyliśmy $0{,}3$ do $3$, więc wykładnik $-5$ musimy **zmniejszyć** o $1$: $-5 - 1 = -6$.'
+      - text: '$3 \cdot 10^{-5}$'
+        feedback: 'Skoro powiększyliśmy pierwszy czynnik $10$ razy ($0{,}3 \to 3$), wykładnik nie może zostać taki sam – spada do $-6$.'
+      - text: '$30 \cdot 10^{-7}$'
+        feedback: 'Czynnik $30$ jest za duży (ma być mniejszy od $10$). Poprawnie: $3 \cdot 10^{-6}$.'
+  - question: 'Która z poniższych liczb jest NAJWIĘKSZA?'
+    options:
+      - text: '$2{,}1 \cdot 10^{-5}$'
+        correct: true
+      - text: '$9{,}5 \cdot 10^{-6}$'
+        feedback: 'Najpierw porównuj wykładniki! Wykładnik $-5$ jest większy niż $-6$, więc $2{,}1 \cdot 10^{-5} > 9{,}5 \cdot 10^{-6}$.'
+      - text: '$8{,}8 \cdot 10^{-7}$'
+        feedback: 'Wykładnik $-7$ oznacza aż siedem miejsc po przecinku – to najmniejsza liczba w całym zestawie!'
+      - text: '$1{,}9 \cdot 10^{-5}$'
+        feedback: 'Wykładniki są równe ($-5$), więc porównujemy czynniki z przodu: $2{,}1 > 1{,}9$.'
+```
+
+## Podsumowanie
+
+- **Notacja wykładnicza** to zapis $a \cdot 10^k$, gdzie $1 \le a < 10$ (jedna niezerowa cyfra przed przecinkiem) i $k$ jest liczbą całkowitą.
+- Liczby bardzo **duże** mają wykładnik dodatni ($k > 0$), a liczby mniejsze od $1$ mają wykładnik **ujemny** ($k < 0$).
+- Przy zamianie i poprawianiu zapisu pamiętaj o **równowadze wagi**: gdy zmniejszasz $a$, zwiększasz $k$; gdy zwiększasz $a$, zmniejszasz $k$.
+- Aby porównać dwie dodatnie liczby w notacji wykładniczej, **zawsze najpierw porównaj wykładnik $k$** (pamiętając, że np. $-5 > -6$), a dopiero przy równych wykładnikach porównaj $a$.

@@ -1,0 +1,218 @@
+---
+title: 'Wielokąty w układzie współrzędnych: kratki i prostokąt otaczający'
+requirements: ["kl7-8.3.10", "kl7-8.3.11"]
+minutes: 45
+status: szkic
+goals:
+  - 'narysujesz w układzie współrzędnych trójkąt lub czworokąt o wierzchołkach w punktach kratowych i obliczysz długości odcinków równoległych do osi,'
+  - 'obliczysz pola i obwody figur leżących wzdłuż linii kratki (także w ćwiartkach ze współrzędnymi ujemnymi),'
+  - 'zastosujesz metodę prostokąta otaczającego, aby obliczyć dokładne pole dowolnego skośnego trójkąta lub czworokąta bez znajomości twierdzenia Pitagorasa.'
+keywords: [układ współrzędnych, punkt kratowy, prostokąt otaczający, pole trójkąta, pole czworokąta, obwód wielokąta]
+---
+
+## Skośny trójkąt bez linijki i bez Pitagorasa
+
+Wyobraź sobie trzy punkty zaznaczone na kartce w kratkę w układzie współrzędnych:
+
+$$A(1, 1), \qquad B(6, 2), \qquad C(3, 6)$$
+
+Połącz je odcinkami – powstaje trójkąt $ABC$, którego **żaden bok** nie leży ani poziomo, ani pionowo na liniach kratki! Nie znasz jeszcze twierdzenia Pitagorasa, a pomiar linijką daje tylko przybliżenie.
+
+Czy mimo to można obliczyć **dokładne** pole tego trójkąta w kilkanaście sekund? Tak! Wystarczy zamknąć go w szczelnej ramce – w **prostokącie otaczającym** – i odciąć trzy łatwe narożne trójkąty prostokątne! Zanim poznasz tę potężną sztuczkę, przypomnijmy sobie, jak pewnie mierzyć odcinki po kratkach.
+
+## Punkty kratowe i odcinki wzdłuż osi
+
+**Punkt kratowy** to punkt układu współrzędnych, którego obie współrzędne ($x$ i $y$) są liczbami **całkowitymi** (leży dokładnie na skrzyżowaniu linii kratki).
+
+Gdy dwa punkty leżą na tej samej linii poziomej lub pionowej, długość łączącego je odcinka obliczysz błyskawicznie:
+- **Odcinek poziomy** (ta sama współrzędna $y$): od większej współrzędnej $x$ odejmij mniejszą!
+  Przykład: punkty $K(-3, 2)$ i $L(4, 2)$ leżą na wysokości $y = 2$. Długość odcinka:
+  $$|KL| = 4 - (-3) = 4 + 3 = 7$$
+- **Odcinek pionowy** (ta sama współrzędna $x$): od większej współrzędnej $y$ odejmij mniejszą!
+  Przykład: punkty $M(5, -4)$ i $N(5, 3)$ leżą na pionie $x = 5$. Długość odcinka:
+  $$|MN| = 3 - (-4) = 3 + 4 = 7$$
+
+```callout
+kind: uwaga
+title: 'Uważaj na ujemne współrzędne!'
+text: |-
+  Częsty błąd: między punktami $(-3, 2)$ a $(4, 2)$ wcale nie ma $4 - 3 = 1$ kratki! Od $-3$ do $0$ idziesz $3$ kratki w prawo, a od $0$ do $4$ jeszcze $4$ kratki w prawo – razem **$7$ kratek**! Odejmowanie większej współrzędnej od mniejszej zapisuj dokładnie: $4 - (-3) = 7$.
+```
+
+## Gdy bok leży na linii kratki – pole i obwód od ręki
+
+Jeśli wielokąt ma przynajmniej jeden bok poziomy lub pionowy, jego pole obliczysz bezpośrednio ze znanych wzorów (odczytując długość podstawy i wysokość wprost ze współrzędnych!).
+
+### Przykład 1 – prostokąt w różnych ćwiartkach (obwód i pole)
+
+Narysujmy prostokąt o wierzchołkach $P(-4, -1)$, $Q(2, -1)$, $R(2, 3)$, $S(-4, 3)$.
+- Szerokość (bok poziomy $PQ$): $2 - (-4) = 6$.
+- Wysokość (bok pionowy $QR$): $3 - (-1) = 4$.
+- **Obwód:** $\text{Obw} = 2 \cdot (6 + 4) = 20$ jednostek.
+- **Pole:** $P = 6 \cdot 4 = 24$ jednostki kwadratowe.
+
+### Przykład 2 – trapez o poziomych podstawach
+
+Dany jest trapez $A(-2, 1)$, $B(5, 1)$, $C(3, 5)$, $D(0, 5)$.
+- Dolna podstawa (na prostej $y = 1$): $a = 5 - (-2) = 7$.
+- Górna podstawa (na prostej $y = 5$): $b = 3 - 0 = 3$.
+- Wysokość (odległość między poziomami $y = 1$ i $y = 5$): $h = 5 - 1 = 4$.
+- **Pole trapezu:** $P = \frac{(7 + 3) \cdot 4}{2} = \frac{10 \cdot 4}{2} = 20$.
+
+## Metoda prostokąta otaczającego – broń na skośne trójkąty!
+
+Wróćmy teraz do naszej początkowej zagadki: trójkąta o skośnych bokach $A(1, 1)$, $B(6, 2)$ i $C(3, 6)$. Zobacz, jak działa metoda **prostokąta otaczającego**!
+
+```steps
+title: 'Obliczanie pola skośnego trójkąta ABC metodą prostokąta otaczającego'
+steps:
+  - icon: '1️⃣'
+    title: 'Zamknij trójkąt w najmniejszym prostokącie o bokach wzdłuż osi'
+    text: 'Sprawdź najmniejsze i największe współrzędne wierzchołków $A(1, 1), B(6, 2), C(3, 6)$: $x$ zmienia się od $1$ do $6$ (szerokość $6 - 1 = 5$), a $y$ od $1$ do $6$ (wysokość $6 - 1 = 5$). Narożniki prostokąta to $(1, 1), (6, 1), (6, 6), (1, 6)$.'
+  - icon: '2️⃣'
+    title: 'Oblicz pole całego prostokąta otaczającego'
+    text: 'Nasz prostokąt (akurat kwadrat $5 \times 5$) ma pole $P_{\text{prost}} = 5 \cdot 5 = 25$.'
+  - icon: '3️⃣'
+    title: 'Oblicz pola trzech zbędnych trójkątów prostokątnych w narożnikach'
+    text: 'Każdy z trzech rogów ma przyprostokątne leżące dokładnie na kratkach! Dolny prawy ($A$, $(6, 1)$, $B$): $P_1 = \frac{5 \cdot 1}{2} = 2{,}5$. Górny prawy ($B$, $(6, 6)$, $C$): $P_2 = \frac{4 \cdot 3}{2} = 6$. Górny lewy ($A$, $(1, 6)$, $C$): $P_3 = \frac{5 \cdot 2}{2} = 5$.'
+  - icon: '4️⃣'
+    title: 'Odejmij narożniki od pola prostokąta!'
+    text: 'Suma trzech rogów to $2{,}5 + 6 + 5 = 13{,}5$. Zatem dokładne pole naszego trójkąta wynosi $P_{\triangle ABC} = 25 - 13{,}5 = 11{,}5$!'
+done: 'Dokładne pole obliczone bez żadnego wzoru z pierwiastkami!'
+```
+
+```callout
+kind: zapamietaj
+title: 'Dlaczego metoda prostokąta otaczającego jest niezawodna?'
+text: |-
+  Prostokąt otaczający działa dla **każdego** trójkąta i **każdego** czworokąta o wierzchołkach kratowych! Zewnętrzne zbędne kawałki to zawsze trójkąty prostokątne (i czasem małe prostokąciki) o bokach biegnących po kratkach – ich pola liczy się w głowie bez żadnych przybliżeń!
+```
+
+## Sprytny podział przekątną – świetny dla czworokątów
+
+Dla niektórych skośnych czworokątów istnieje jeszcze szybsza droga niż prostokąt otaczający: sprawdź, czy jedna z **przekątnych** leży poziomo lub pionowo!
+
+Spójrz na romb $A(0, 3)$, $B(4, 0)$, $C(0, -3)$, $D(-4, 0)$:
+- Przekątna pozioma $BD$ biegnie od $x = -4$ do $x = 4$, więc ma długość $e = 4 - (-4) = 8$.
+- Przekątna pionowa $AC$ biegnie od $y = -3$ do $y = 3$, więc ma długość $f = 3 - (-3) = 6$.
+- Ponieważ osie układu są prostopadłe, pole rombu to od razu $P = \frac{e \cdot f}{2} = \frac{8 \cdot 6}{2} = 24$!
+
+A jeśli czworokąt nie jest rombem, ale ma poziomą przekątną (np. $A(-1, 1)$ i $C(5, 1)$), po prostu rozetnij go wzdłuż tej przekątnej na **dwa trójkąty** (górny i dolny), policz pole każdego z nich ze wzoru $\frac{a \cdot h}{2}$ i dodaj oba wyniki!
+
+## Poćwicz w praktyce
+
+```order
+task: 'Ułóż w poprawnej kolejności etapy obliczania pola skośnego trójkąta metodą prostokąta otaczającego.'
+items:
+  - 'Zaznacz wierzchołki trójkąta w układzie współrzędnych i narysuj jego boki.'
+  - 'Wyznacz najmniejszy prostokąt o bokach równoległych do osi zawierający cały trójkąt i oblicz jego pole.'
+  - 'Policz pola trzech narożnych trójkątów prostokątnych leżących poza naszym trójkątem.'
+  - 'Odejmij sumę pól narożnych trójkątów od pola prostokąta otaczającego.'
+```
+
+```reveal
+title: 'Zadanie 1 – trójkąt z poziomą podstawą w ujemnych ćwiartkach'
+prompt: 'Oblicz pole trójkąta o wierzchołkach $K(-2, -1)$, $L(4, -1)$ oraz $M(1, 5)$.'
+hint: 'Zauważ, że punkty $K$ i $L$ mają tę samą drugą współrzędną $y = -1$ – odcinek $KL$ jest więc poziomą podstawą!'
+answer: |-
+  - Długość poziomej podstawy $KL$: $a = 4 - (-2) = 6$.
+  - Wysokość opuszczona z punktu $M(1, 5)$ na prostą $y = -1$: $h = 5 - (-1) = 6$.
+  - Pole trójkąta:
+    $$P = \frac{6 \cdot 6}{2} = 18$$
+
+  **Odpowiedź:** Pole trójkąta $KLM$ wynosi **$18$** jednostek kwadratowych.
+```
+
+```reveal
+title: 'Zadanie 2 – skośny trójkąt metodą prostokąta otaczającego'
+prompt: 'Oblicz pole trójkąta o wierzchołkach $A(0, 0)$, $B(5, 2)$ oraz $C(2, 5)$.'
+hint: 'Prostokąt otaczający to kwadrat od $x = 0$ do $x = 5$ i od $y = 0$ do $y = 5$ (pole $25$). Policz pola trzech narożnych trójkątów prostokątnych.'
+answer: |-
+  1. Prostokąt otaczający ma wierzchołki $(0, 0), (5, 0), (5, 5), (0, 5)$ i pole $P_{\text{kw}} = 5 \cdot 5 = 25$.
+  2. Pola trzech narożnych trójkątów prostokątnych:
+     - dolny prawy – wierzchołki $(0, 0), (5, 0), (5, 2)$: $P_1 = \frac{5 \cdot 2}{2} = 5$,
+     - górny prawy – wierzchołki $(5, 2), (5, 5), (2, 5)$: przyprostokątne $3$ i $3$, więc $P_2 = \frac{3 \cdot 3}{2} = 4{,}5$,
+     - górny lewy – wierzchołki $(0, 0), (0, 5), (2, 5)$: $P_3 = \frac{2 \cdot 5}{2} = 5$.
+  3. Odejmujemy od pola kwadratu:
+     $$P_{\triangle ABC} = 25 - (5 + 4{,}5 + 5) = 25 - 14{,}5 = 10{,}5$$
+
+  **Odpowiedź:** Pole trójkąta $ABC$ wynosi **$10{,}5$**.
+```
+
+```reveal
+title: 'Zadanie 3 – czworokąt rozcięty poziomą przekątną'
+prompt: 'Oblicz pole czworokąta $ABCD$ o wierzchołkach $A(-1, 1)$, $B(3, -2)$, $C(5, 1)$ i $D(1, 4)$.'
+hint: 'Spójrz na punkty $A(-1, 1)$ i $C(5, 1)$: przekątna $AC$ jest pozioma! Podziel czworokąt na dwa trójkąty $\triangle ACD$ i $\triangle ABC$.'
+answer: |-
+  Przekątna $AC$ leży na prostej $y = 1$ i ma długość $a = 5 - (-1) = 6$.
+  - **Górny trójkąt $ACD$:** podstawa $a = 6$, wysokość z $D(1, 4)$ wynosi $h_1 = 4 - 1 = 3$. Pole: $P_1 = \frac{6 \cdot 3}{2} = 9$.
+  - **Dolny trójkąt $ABC$:** podstawa $a = 6$, wysokość z $B(3, -2)$ wynosi $h_2 = 1 - (-2) = 3$. Pole: $P_2 = \frac{6 \cdot 3}{2} = 9$.
+  - **Łączne pole czworokąta:** $P = 9 + 9 = 18$.
+
+  (Można też sprawdzić prostokątem otaczającym $6 \times 6 = 36$ minus cztery rogi o polach $6, 3, 6, 3$: $36 - 18 = 18$!)
+  **Odpowiedź:** Pole czworokąta $ABCD$ wynosi **$18$**.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Wielokąty w układzie współrzędnych'
+questions:
+  - question: 'Ile wynosi długość odcinka łączącego punkty $A(-5, 3)$ i $B(2, 3)$?'
+    options:
+      - text: '$7$'
+        correct: true
+      - text: '$3$'
+        feedback: 'Uwaga na znak minus! Od $-5$ do $0$ jest $5$ jednostek, a od $0$ do $2$ jeszcze $2$ jednostki: $2 - (-5) = 7$.'
+      - text: '$-7$'
+        feedback: 'Długość odcinka jest zawsze liczbą dodatnią!'
+      - text: '$5$'
+    explanation: 'Odcinek jest poziomy ($y = 3$), a jego długość wynosi $2 - (-5) = 7$.'
+  - question: 'Prostokąt ma wierzchołki $(-1, -2)$, $(4, -2)$, $(4, 1)$ oraz $(-1, 1)$. Ile wynosi jego obwód?'
+    options:
+      - text: '$16$'
+        correct: true
+      - text: '$15$'
+        feedback: '$15$ to pole tego prostokąta ($5 \cdot 3 = 15$), a pytanie dotyczy obwodu!'
+      - text: '$8$'
+        feedback: '$8$ to suma tylko dwóch sąsiednich boków ($5 + 3$). Obwód to $2 \cdot 8 = 16$.'
+      - text: '$12$'
+    explanation: 'Boki prostokąta wynoszą $4 - (-1) = 5$ oraz $1 - (-2) = 3$. Obwód to $2 \cdot (5 + 3) = 16$.'
+  - question: 'Jakie wymiary ma najmniejszy prostokąt otaczający trójkąt o wierzchołkach $A(-2, 0)$, $B(3, 1)$, $C(1, 4)$?'
+    options:
+      - text: 'szerokość $5$, wysokość $4$'
+        correct: true
+      - text: 'szerokość $3$, wysokość $4$'
+        feedback: 'Najmniejsza współrzędna $x$ to $-2$, a największa to $3$, więc szerokość to $3 - (-2) = 5$!'
+      - text: 'szerokość $5$, wysokość $3$'
+        feedback: 'Współrzędna $y$ zmienia się od $0$ do $4$, więc wysokość wynosi $4$.'
+      - text: 'szerokość $4$, wysokość $5$'
+    explanation: 'Współrzędne $x$ leżą w przedziale od $-2$ do $3$ (długość $5$), a współrzędne $y$ od $0$ do $4$ (wysokość $4$).'
+  - question: 'Ile wynosi pole skośnego trójkąta $A(0, 0)$, $B(4, 1)$, $C(1, 3)$?'
+    options:
+      - text: '$5{,}5$'
+        correct: true
+      - text: '$6$'
+        feedback: 'Sprawdź jeszcze raz pola trzech narożnych trójkątów w prostokącie $4 \times 3 = 12$!'
+      - text: '$6{,}5$'
+        feedback: 'Suma trzech rogów to $2 + 3 + 1{,}5 = 6{,}5$, więc pole trójkąta w środku wynosi $12 - 6{,}5 = 5{,}5$!'
+      - text: '$12$'
+    explanation: 'Prostokąt otaczający $4 \times 3$ ma pole $12$. Trzy narożne trójkąty mają pola: $\frac{4 \cdot 1}{2} = 2$, $\frac{3 \cdot 2}{2} = 3$, $\frac{1 \cdot 3}{2} = 1{,}5$. Pole trójkąta $ABC$ to $12 - (2 + 3 + 1{,}5) = 5{,}5$.'
+  - question: 'W układzie współrzędnych narysowano równoległobok $A(1, 2)$, $B(6, 2)$, $C(8, 5)$, $D(3, 5)$. Ile wynosi jego pole?'
+    options:
+      - text: '$15$'
+        correct: true
+      - text: '$21$'
+        feedback: 'Długość podstawy $AB$ to $6 - 1 = 5$ (nie $7$), a wysokość między $y = 2$ i $y = 5$ wynosi $3$.'
+      - text: '$7{,}5$'
+        feedback: 'Wzór na pole równoległoboku to $a \cdot h$ (bez dzielenia przez $2$!).'
+      - text: '$18$'
+    explanation: 'Podstawa $AB$ jest pozioma i ma długość $6 - 1 = 5$, a wysokość równoległoboku to $5 - 2 = 3$. Pole wynosi $5 \cdot 3 = 15$.'
+```
+
+## Podsumowanie
+
+- Długość odcinka poziomego w układzie współrzędnych to różnica większej i mniejszej współrzędnej $x$, a pionowego – różnica współrzędnych $y$ (uważaj na odejmowanie liczb ujemnych!).
+- Jeśli wielokąt ma poziomy lub pionowy bok (albo przekątną), oblicz jego pole bezpośrednio ze wzorów, odczytując podstawę i wysokość z kratek.
+- Aby obliczyć pole dowolnego skośnego trójkąta lub czworokąta, użyj **metody prostokąta otaczającego**: od pola najmniejszego prostokąta odejmij pola zbędnych trójkątów prostokątnych w narożnikach.
+- Metoda prostokąta otaczającego daje **dokładny wynik** i działa zawsze, bez używania linijki czy twierdzenia Pitagorasa.

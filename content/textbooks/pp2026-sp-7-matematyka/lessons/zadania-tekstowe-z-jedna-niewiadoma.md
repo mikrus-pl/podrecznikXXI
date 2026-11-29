@@ -1,0 +1,254 @@
+---
+title: 'Zadania tekstowe z jedną niewiadomą krok po kroku'
+requirements: ["kl7-8.2.12", "kl7-8.5.1", "kl7-8.5.1.a", "kl7-8.5.1.b"]
+minutes: 45
+status: szkic
+goals:
+  - 'zapiszesz związki z treści zadania w czytelnej tabeli lub schemacie i wybierzesz wygodną niewiadomą,'
+  - 'rozwiążesz zadania tekstowe dotyczące zakupów, wieku, geometrii, procentów (stężeń) i ruchu za pomocą równania pierwszego stopnia,'
+  - 'uprościsz swoje rozwiązanie, wybierając sprytniejszą niewiadomą,'
+  - 'krytycznie ocenisz sensowność otrzymanego wyniku w kontekście treści zadania.'
+keywords: [zadanie tekstowe, niewiadoma, model matematyczny, stężenie procentowe, droga prędkość czas, sprawdzenie sensowności]
+---
+
+## Tłumacz z języka polskiego na język algebry
+
+Prawdziwa moc równań nie polega na rozwiązywaniu samych rządków iksów, ale na rozgryzaniu zagadek z codziennego życia: ile kosztował bilet, kiedy spotkają się dwa pociągi, ile wody dolać do syropu?
+
+Kluczowa umiejętność to **przetłumaczenie polskiej opowieści na równanie** – krok po kroku, bez zgadywania. Najlepszy sposób, żeby nie pogubić się w długiej treści, to krótka lista danych, rysunek albo tabelka.
+
+```steps
+title: 'Pięć kroków do rozwiązania każdego zadania tekstowego'
+steps:
+  - icon: '🔍'
+    title: 'Analiza treści i skrótowy zapis'
+    text: 'Przeczytaj zadanie uważnie dwa razy. Wypisz dane, narysuj pomocniczy szkic (w geometrii lub ruchu) albo tabelkę (w wieku i stężeniach).'
+  - icon: '🎯'
+    title: 'Sprytny wybór niewiadomej x'
+    text: 'Oznacz jedną z szukanych wielkości literą $x$. Wskazówka: najczęściej najwygodniej wybrać **najmniejszą** wielkość lub tę, do której odnoszą się pozostałe – unikniesz ułamków!'
+  - icon: '✍️'
+    title: 'Zapisanie pozostałych wielkości i ułożenie równania'
+    text: 'Wyraź pozostałe wielkości za pomocą $x$, a następnie wykorzystaj niewykorzystaną jeszcze informację z treści (np. sumę, obwód, łączny koszt), aby postawić znak $=$ .'
+  - icon: '⚙️'
+    title: 'Rozwiązanie równania i spojrzenie z boku'
+    text: 'Rozwiąż równanie. Zastanów się, czy w zadaniu pytają o samą liczbę $x$, czy może o inną wielkość (np. pole prostokąta albo wiek drugiej osoby).'
+  - icon: '✅'
+    title: 'Sprawdzenie sensowności wyniku i odpowiedź'
+    text: 'Sprawdź wynik z **treścią zadania** (nie tylko z własnym równaniem!). Czy wynik ma sens? Zapisz pełną odpowiedź z właściwą jednostką.'
+done: 'Masz niezawodną strategię!'
+```
+
+## Pięć klasycznych typów zadań tekstowych
+
+Prześledźmy pięć najpopularniejszych rodzajów zadań. Zwróć uwagę, jak krótki schemat ułatwia ułożenie równania!
+
+### 1. Zakupy i sprytny wybór niewiadomej
+
+> **Zadanie:** Zeszyt, długopis i piórnik kosztowały razem $47\ \text{zł}$. Długopis był o $3\ \text{zł}$ droższy od zeszytu, a piórnik kosztował $3$ razy tyle co długopis. Ile kosztował każdy z tych przedmiotów?
+
+Porównaj dwa sposoby wyboru niewiadomej:
+
+| przedmiot | sposób A (zeszyt $= x$) | sposób B (długopis $= d$) |
+|---|---|---|
+| zeszyt | $x$ | $d - 3$ |
+| długopis | $x + 3$ | $d$ |
+| piórnik | $3(x + 3)$ | $3d$ |
+| **równanie** | $x + (x + 3) + 3(x + 3) = 47$ | $(d - 3) + d + 3d = 47$ |
+
+Spójrz na **sposób B** – ponieważ zarówno zeszyt, jak i piórnik są opisane w odniesieniu do długopisu, wybór ceny długopisu jako niewiadomej $d$ **upraszcza równanie** i usuwa nawiasy do mnożenia!
+
+$$5d - 3 = 47 \implies 5d = 50 \implies d = 10$$
+
+Długopis kosztuje $10\ \text{zł}$, zeszyt $10 - 3 = 7\ \text{zł}$, a piórnik $3 \cdot 10 = 30\ \text{zł}$.
+Sprawdzenie w treści: $7 + 10 + 30 = 47\ \text{zł}$. Sposób A dałby oczywiście ten sam wynik ($5x + 12 = 47 \implies x = 7$), ale analiza wyboru niewiadomej potrafi oszczędzić sporo pracy!
+
+### 2. Zadanie o wieku – zawsze z tabelką „teraz / za kilka lat”
+
+> **Zadanie:** Tata jest teraz $3$ razy starszy od Olka. Za $12$ lat tata będzie tylko $2$ razy starszy od Olka. Ile lat ma teraz Olek, a ile tata?
+
+| osoba | wiek teraz | wiek za $12$ lat |
+|---|---:|---:|
+| Olek | $x$ | $x + 12$ |
+| tata | $3x$ | $3x + 12$ |
+
+Za $12$ lat wiek taty będzie równy dwukrotności wieku Olka:
+
+$$3x + 12 = 2(x + 12)$$
+$$3x + 12 = 2x + 24$$
+$$x = 12$$
+
+Teraz Olek ma $12\ \text{lat}$, a tata $3 \cdot 12 = 36\ \text{lat}$.
+Sprawdzenie: różnica wieku to $24\ \text{lata}$ (realistyczne!). Za $12$ lat Olek będzie miał $24\ \text{lata}$, a tata $48\ \text{lat}$, czyli dokładnie dwa razy więcej.
+
+### 3. Geometria – uważaj, o co pyta zadanie!
+
+> **Zadanie:** Obwód prostokąta wynosi $54\ \text{cm}$. Jeden jego bok jest o $5\ \text{cm}$ dłuższy od drugiego. Oblicz **pole** tego prostokąta.
+
+- Krótszy bok: $x$, dłuższy bok: $x + 5$.
+- Obwód prostokąta: $2x + 2(x + 5) = 54$.
+- Rozwiązujemy: $2x + 2x + 10 = 54 \implies 4x = 44 \implies x = 11\ \text{cm}$.
+- Drugi bok: $11 + 5 = 16\ \text{cm}$.
+- Pytanie dotyczy **pola**, więc to nie koniec! Pole: $P = 11 \cdot 16 = 176\ \text{cm}^2$.
+
+### 4. Procenty i roztwory (stężenia)
+
+> **Zadanie:** W misce znajduje się $300\ \text{g}$ roztworu soli o stężeniu $10\%$. Ile gramów czystej wody trzeba dolać, aby otrzymać roztwór o stężeniu $6\%$?
+
+Pomyśl najpierw o tym, **co się nie zmienia**! Dolewasz czystą wodę, więc **masa samej soli pozostaje taka sama**: $10\% \cdot 300\ \text{g} = 30\ \text{g}$.
+
+| składnik | przed dolaniem | po dolaniu $x\ \text{g}$ wody |
+|---|---:|---:|
+| masa soli | $30\ \text{g}$ | $30\ \text{g}$ |
+| masa całego roztworu | $300\ \text{g}$ | $300 + x\ \text{g}$ |
+| stężenie soli | $10\%$ | $6\%$ |
+
+W nowym roztworze sól stanowi $6\%$ całej masy:
+
+$$0{,}06(300 + x) = 30$$
+$$18 + 0{,}06x = 30$$
+$$0{,}06x = 12 \quad \Big| :0{,}06$$
+$$x = 200$$
+
+Trzeba dolać $200\ \text{g}$ wody. Sprawdzenie: w $300 + 200 = 500\ \text{g}$ roztworu mamy $30\ \text{g}$ soli, a $\frac{30}{500} = \frac{6}{100} = 6\%$.
+
+### 5. Zadanie o ruchu – przypomnij sobie wzór s = v · t
+
+> **Zadanie:** Z dwóch miast oddalonych o $180\ \text{km}$ wyjechali jednocześnie naprzeciw siebie rowerzysta ze średnią prędkością $20\ \text{km/h}$ i motocyklista z prędkością $70\ \text{km/h}$. Po jakim czasie się spotkają?
+
+Niech $t$ oznacza czas jazdy (w godzinach) do momentu spotkania. Rowerzysta przejedzie drogę $20t$, a motocyklista $70t$. Razem pokonają całą odległość między miastami:
+
+$$20t + 70t = 180 \implies 90t = 180 \implies t = 2$$
+
+Spotkają się po $2\ \text{godzinach}$. Sprawdzenie: rowerzysta przejedzie $40\ \text{km}$, motocyklista $140\ \text{km}$, razem $180\ \text{km}$.
+
+## Krytyczne sprawdzanie wyniku – test zdrowego rozsądku
+
+```callout
+kind: uwaga
+title: 'Wynik matematyczny musi mieć sens w życiu!'
+text: |-
+  Zawsze na końcu spójrz krytycznie na obliczoną liczbę:
+  - Jeśli wyliczona cena, długość boku albo czas wyszły **ujemne** (np. $x = -5\ \text{cm}$), to znak, że w ułożeniu równania lub rachunkach kryje się błąd (albo sytuacja z zadania jest niemożliwa).
+  - Jeśli wyliczona liczba osób lub książek wyszła **ułamkiem** (np. $14{,}5$ ucznia), również natychmiast sprawdź obliczenia!
+  - W zadaniach z trójkątami sprawdź, czy najdłuższy bok jest krótszy od sumy dwóch pozostałych (warunek trójkąta).
+```
+
+## Poćwicz w praktyce
+
+```match
+title: 'Przetłumacz zdanie na wyrażenie algebraiczne (x oznacza pierwszą liczbę)'
+pairs:
+  - { left: 'liczba o 7 większa od x', right: '$x + 7$' }
+  - { left: 'liczba 4 razy mniejsza od x', right: '$\frac{x}{4}$' }
+  - { left: 'cena x po obniżce o 20%', right: '$0{,}8x$' }
+  - { left: 'cena x po podwyżce o 15%', right: '$1{,}15x$' }
+  - { left: 'liczba o 3 mniejsza od podwojonej liczby x', right: '$2x - 3$' }
+```
+
+```reveal
+title: 'Zadanie 1 – buty na wyprzedaży'
+prompt: 'Po obniżce ceny o $20\%$ buty sportowe kosztują $192\ \text{zł}$. Ile kosztowały przed obniżką?'
+hint: 'Jeśli stara cena to $x$, to po obniżce o $20\%$ zostaje $80\%$ starej ceny, czyli $0{,}8x$.'
+answer: |-
+  Niech $x$ oznacza cenę butów przed obniżką. Po obniżce o $20\%$ cena wynosi $100\% - 20\% = 80\%$ ceny wyjściowej:
+  $$0{,}8x = 192 \quad \Big| :0{,}8$$
+  $$x = \frac{1920}{8} = 240$$
+
+  Sprawdzenie: $20\%$ z $240\ \text{zł}$ to $48\ \text{zł}$, a $240 - 48 = 192\ \text{zł}$.
+  **Odpowiedź:** Przed obniżką buty kosztowały **$240\ \text{zł}$**.
+```
+
+```reveal
+title: 'Zadanie 2 – trójkąt równoramienny'
+prompt: 'Obwód trójkąta równoramiennego wynosi $38\ \text{cm}$. Każde z jego ramion jest o $4\ \text{cm}$ dłuższe od podstawy. Oblicz długości boków tego trójkąta.'
+hint: 'Oznacz długość podstawy przez $x$. Pamiętaj, że trójkąt równoramienny ma DWA równe ramiona po $x + 4$.'
+answer: |-
+  Podstawa: $x$, ramię: $x + 4$. Obwód to suma podstawy i dwóch ramion:
+  $$x + 2(x + 4) = 38$$
+  $$x + 2x + 8 = 38$$
+  $$3x = 30 \implies x = 10$$
+
+  Podstawa ma długość $10\ \text{cm}$, a każde ramię $10 + 4 = 14\ \text{cm}$.
+  Sprawdzenie: obwód $10 + 14 + 14 = 38\ \text{cm}$; warunek trójkąta $10 + 14 = 24 > 14$ jest spełniony!
+  **Odpowiedź:** Boki trójkąta mają długości **$10\ \text{cm}$, $14\ \text{cm}$ i $14\ \text{cm}$**.
+```
+
+```reveal
+title: 'Zadanie 3 – akcja sadzenia drzewek'
+prompt: 'Trzy grupy wolontariuszy posadziły razem $135$ drzewek. Grupa B posadziła o $15$ drzewek więcej niż grupa A, a grupa C posadziła $2$ razy więcej drzewek niż grupa A. Ile drzewek posadziła każda grupa?'
+hint: 'Oznacz liczbę drzewek grupy A przez $x$ – wtedy obie pozostałe grupy wyrazisz bez ułamków.'
+answer: |-
+  - Grupa A: $x$
+  - Grupa B: $x + 15$
+  - Grupa C: $2x$
+
+  Układamy równanie:
+  $$x + (x + 15) + 2x = 135$$
+  $$4x + 15 = 135$$
+  $$4x = 120 \implies x = 30$$
+
+  Sprawdzenie: grupa A posadziła $30$, grupa B $30 + 15 = 45$, a grupa C $2 \cdot 30 = 60$ drzewek. Razem: $30 + 45 + 60 = 135$.
+  **Odpowiedź:** Grupa A posadziła **$30$**, grupa B **$45$**, a grupa C **$60$** drzewek.
+```
+
+## Sprawdź się
+
+```quiz
+title: 'Zadania tekstowe z jedną niewiadomą'
+questions:
+  - question: 'Suma trzech kolejnych liczb całkowitych wynosi $78$. Które równanie poprawnie opisuje tę sytuację (gdy najmniejszą liczbę oznaczymy przez $x$)?'
+    options:
+      - text: '$x + (x + 1) + (x + 2) = 78$'
+        correct: true
+      - text: '$3x = 78$'
+        feedback: 'To byłaby suma trzech TAKICH SAMYCH liczb, a nie kolejnych!'
+      - text: '$x + (x + 2) + (x + 4) = 78$'
+        feedback: 'To są trzy kolejne liczby parzyste lub nieparzyste, a nie po prostu kolejne liczby całkowite.'
+      - text: '$x \cdot (x + 1) \cdot (x + 2) = 78$'
+        feedback: 'Zadanie mówi o sumie (dodawaniu), a nie o iloczynie (mnożeniu).'
+    explanation: 'Kolejne liczby całkowite różnią się o $1$: są to $x$, $x + 1$ oraz $x + 2$. Ich suma daje $3x + 3 = 78$, czyli $x = 25$ (liczby $25, 26, 27$).'
+  - question: 'Kasia jest o $4$ lata starsza od Marka. Razem mają $26$ lat. Ile lat ma Kasia?'
+    options:
+      - text: '$15$ lat'
+        correct: true
+      - text: '$11$ lat'
+        feedback: '$11$ lat ma Marek! Zwróć uwagę, że pytanie dotyczy wieku Kasi.'
+      - text: '$13$ lat'
+      - text: '$17$ lat'
+    explanation: 'Marek ma $x$, Kasia $x + 4$. Równanie $x + (x + 4) = 26$ daje $2x = 22$, czyli $x = 11$ (Marek). Kasia ma $11 + 4 = 15$ lat.'
+  - question: 'Dwa pociągi wyjechały jednocześnie z tego samego dworca w przeciwnych kierunkach z prędkościami $60\ \text{km/h}$ i $80\ \text{km/h}$. Po ilu godzinach odległość między nimi wyniesie $350\ \text{km}$?'
+    options:
+      - text: 'po $2{,}5$ godziny'
+        correct: true
+      - text: 'po $2$ godzinach'
+        feedback: 'Po $2$ godzinach oddalą się od siebie o $2 \cdot (60 + 80) = 280\ \text{km}$.'
+      - text: 'po $3$ godzinach'
+        feedback: 'Po $3$ godzinach odległość wyniesie $3 \cdot 140 = 420\ \text{km}$.'
+      - text: 'po $5$ godzinach'
+    explanation: 'Równanie: $60t + 80t = 350 \implies 140t = 350 \implies t = \frac{350}{140} = 2{,}5\ \text{h}$.'
+  - question: 'Do $200\ \text{g}$ syropu o stężeniu $20\%$ cukru dolano $x\ \text{g}$ wody i otrzymano napój o stężeniu $8\%$. Ile wody dolano?'
+    options:
+      - text: '$300\ \text{g}$'
+        correct: true
+      - text: '$500\ \text{g}$'
+        feedback: '$500\ \text{g}$ to łączna masa całego napoju po dolaniu wody! Wody dolano $500 - 200 = 300\ \text{g}$.'
+      - text: '$200\ \text{g}$'
+      - text: '$100\ \text{g}$'
+    explanation: 'Cukru jest $20\% \cdot 200 = 40\ \text{g}$. Równanie $0{,}08(200 + x) = 40$ daje $200 + x = 500$, więc $x = 300\ \text{g}$.'
+  - question: 'Uczeń rozwiązywał zadanie o liczbie książek na dwóch półkach i z ułożonego równania wyszło mu $x = 12{,}5$. Jaki wniosek należy z tego wyciągnąć?'
+    options:
+      - text: 'Trzeba sprawdzić treść i równanie – liczba książek musi być liczbą całkowitą nieujemną.'
+        correct: true
+      - text: 'Należy zaokrąglić wynik do $13$ i uznać zadanie za rozwiązane.'
+        feedback: 'W zadaniu z równaniem nie zaokrąglamy błędnego wyniku na siłę – najpierw sprawdzamy, czy nie ma pomyłki w równaniu albo sprzeczności w treści.'
+      - text: 'To znaczy, że na półce leży połowa książki.'
+      - text: 'Równanie ma nieskończenie wiele rozwiązań.'
+    explanation: 'Wynik niezgodny z naturą opisywanej wielkości (ułamek książki) to wyraźny sygnał, by skontrolować równanie lub stwierdzić, że sytuacja z treści jest niemożliwa.'
+```
+
+## Podsumowanie
+
+- Zanim ułożysz równanie, **zapisz dane skrótowo** (lista, szkic geometryczny lub tabelka) – to najszybszy sposób na zrozumienie związków między liczbami.
+- Wybieraj niewiadomą $x$ **sprytnie**: tak, by uniknąć ułamków i zbędnych nawiasów (najczęściej to wielkość najmniejsza lub ta, do której odnoszą się pozostałe).
+- W zadaniach z roztworami pamiętaj, że przy dolewaniu wody **masa substancji rozpuszczonej się nie zmienia**, a rośnie masa całego roztworu.
+- Zawsze sprawdzaj odpowiedź **w treści zadania** (a nie tylko w swoim równaniu), upewnij się, o co dokładnie pyta zadanie, i oceń sensowność wyniku.

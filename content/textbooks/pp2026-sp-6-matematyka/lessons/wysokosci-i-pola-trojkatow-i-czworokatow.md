@@ -1,0 +1,232 @@
+---
+title: 'Skąd się biorą wzory na pola trójkątów i czworokątów?'
+requirements: ["kl4-6.4.13", "kl4-6.4.14", "kl4-6.4.15"]
+minutes: 45
+status: szkic
+goals:
+  - 'wyjaśnisz, czym jest wysokość figury i narysujesz ją także poza trójkątem rozwartokątnym,'
+  - 'wyprowadzisz wzory na pole równoległoboku, trójkąta, trapezu i rombu z pola prostokąta,'
+  - 'obliczysz pole oraz obwód trójkąta, kwadratu, prostokąta, równoległoboku, rombu i trapezu,'
+  - 'odróżnisz wysokość od ukośnego boku i nie pomylisz pola z obwodem.'
+keywords: [pole wielokąta, obwód, wysokość, prostokąt, równoległobok, trójkąt, trapez, romb, przekątne]
+---
+
+## Jedna kartka, nożyczki i pięć wzorów
+
+Wyobraź sobie kartkę papieru w kształcie prostokąta o bokach $6\ \text{cm}$ i $4\ \text{cm}$. Bez wahania potrafisz policzyć jej pole: mieści się na niej $6 \cdot 4 = 24$ kwadraciki o boku $1\ \text{cm}$, więc pole wynosi $24\ \text{cm}^2$.
+
+W szkole często pojawia się pokusa, żeby kolejne wzory na pola – równoległoboku, trójkąta, rombu i trapezu – wkuć jak wierszyk. A to zupełnie niepotrzebne! Wszystkie te wzory wynikają wprost z jednego prostokąta: wystarczy jedno cięcie nożyczkami albo złożenie dwóch identycznych wycinanek. Jeśli zobaczysz, **skąd** bierze się dany wzór, zapamiętasz go na lata, a w razie wątpliwości odtworzysz go w kilka sekund.
+
+## Wysokość – pomiar na prosto, nigdy po skosie
+
+Kiedy u lekarza sprawdzany jest Twój wzrost, stoisz prosto przy miarce – pod kątem prostym do podłogi. Nikt nie mierzy wzrostu, przykładając linijkę skośnie od stóp do ściany! W geometrii obowiązuje dokładnie ta sama zasada.
+
+```callout
+kind: definicja
+title: Czym jest wysokość figury?
+text: |-
+  **Wysokość** (zwykle oznaczana literą $h$) to odcinek poprowadzony **pod kątem prostym** ($90^\circ$) od wierzchołka lub górnej podstawy do prostej zawierającej przeciwległy bok (podstawę).
+
+  - W **trójkącie** mamy trzy boki, więc można narysować aż **trzy wysokości** – po jednej do każdego boku.
+  - W **równoległoboku** (i **rombie**) wysokość to odległość między parą równoległych boków. Ponieważ są dwie pary równoległych boków, równoległobok ma dwie wysokości (w rombie są one równe).
+  - W **trapezie** wysokość to odległość między dwiema równoległymi podstawami.
+```
+
+Jak narysować wysokość ekierką? Przyłóż jedną przyprostokątną ekierki do wybranej podstawy i przesuwaj ekierkę tak długo, aż druga przyprostokątna dotknie przeciwległego wierzchołka. Wtedy rysujesz odcinek i zaznaczasz kąt prosty.
+
+Ale uwaga – czasami ekierka „wyjedzie” poza bok trójkąta! Dzieje się tak w **trójkącie rozwartokątnym**:
+
+- w **trójkącie ostrokątnym** wszystkie trzy wysokości mieszczą się **wewnątrz** trójkąta,
+- w **trójkącie prostokątnym** dwie wysokości pokrywają się z **przyprostokątnymi** (bo one już tworzą kąt prosty!), a tylko trzecia biegnie wewnątrz do przeciwprostokątnej,
+- w **trójkącie rozwartokątnym** dwie wysokości leżą **na zewnątrz** trójkąta – przedłużasz przerywaną linią bok przy kącie rozwartym i opuszczasz wysokość na to przedłużenie.
+
+```callout
+kind: uwaga
+title: Najczęstsza pułapka przy liczeniu pól
+text: |-
+  Wysokość **musi** tworzyć kąt prosty z tym bokiem, przez który mnożysz!
+
+  Jeśli równoległobok ma boki $10\ \text{cm}$ i $6\ \text{cm}$, a wysokość opuszczona na bok $10\ \text{cm}$ wynosi $5\ \text{cm}$, to jego pole wynosi $10 \cdot 5 = 50\ \text{cm}^2$. Ukośny bok długości $6\ \text{cm}$ przyda się do obliczenia **obwodu**, ale nie jest wysokością!
+```
+
+## Skąd biorą się wszystkie wzory na pola?
+
+Przejdź krok po kroku przez pięć figur i przekonaj się, że każda z nich zamienia się w zwykły prostokąt.
+
+```steps
+title: Od jednego prostokąta do wszystkich pól wielokątów
+steps:
+  - icon: '🟦'
+    title: 'Prostokąt i kwadrat – nasz punkt startowy'
+    text: 'Prostokąt o bokach $a$ i $b$ dzielimy na paski jednostkowe: $P = a \cdot b$. Kwadrat to prostokąt o równych bokach $a$, więc $P = a \cdot a = a^2$.'
+  - icon: '✂️'
+    title: 'Równoległobok – odetnij i przełóż trójkąt'
+    text: 'Przetnij równoległobok nożyczkami wzdłuż wysokości $h$. Odcięty trójkąt prostokątny z lewej strony przesuń na prawą stronę. Powstanie dokładny prostokąt o bokach $a$ i $h$! Pole nie zmieniło się ani o milimetr kwadratowy, więc $P = a \cdot h$.'
+  - icon: '🔺'
+    title: 'Trójkąt – dokładnie połowa równoległoboku'
+    text: 'Wytnij dwa identyczne trójkąty o podstawie $a$ i wysokości $h$. Obróć drugi o pół obrotu i przyłóż do pierwszego wzdłuż boku. Złożysz równoległobok o polu $a \cdot h$. Jeden trójkąt to dokładnie jego połowa, czyli $P = \frac{a \cdot h}{2}$.'
+  - icon: '🧩'
+    title: 'Trapez – dwa identyczne trapezy tworzą równoległobok'
+    text: 'Weź dwa identyczne trapezy o podstawach $a$ i $b$ oraz wysokości $h$. Odwróć drugi trapez „do góry nogami” i przyłóż ramieniem do pierwszego. Powstaje równoległobok o podstawie długości $a + b$ i wysokości $h$, czyli polu $(a + b) \cdot h$. Jeden trapez to połowa tego równoległoboku: $P = \frac{(a + b) \cdot h}{2}$.'
+  - icon: '💎'
+    title: 'Romb – równoległobok albo połowa prostokąta z przekątnych'
+    text: 'Każdy romb jest równoległobokiem, więc działa wzór $P = a \cdot h$. Ale romb ma też prostopadłe przekątne $e$ i $f$. Jeśli otoczysz go prostokątem o bokach $e$ i $f$, przekątne podzielą romb na $4$ trójkąty prostokątne, a w narożnikach prostokąta zostaną $4$ identyczne puste trójkąty. Romb zajmuje więc dokładnie połowę tego prostokąta: $P = \frac{e \cdot f}{2}$.'
+done: Rozumiem pochodzenie każdego z pięciu wzorów!
+```
+
+Zestawmy teraz wszystkie wzory w jednej przejrzystej tabeli razem z obwodem, żeby zawsze widzieć różnicę między powierzchnią a brzegiem figury.
+
+| Figura | Potrzebne odcinki | Wzór na pole $P$ | Obwód $Obw$ |
+|---|---|---|---|
+| Prostokąt | boki $a, b$ | $P = a \cdot b$ | $2a + 2b$ |
+| Kwadrat | bok $a$ | $P = a^2$ | $4a$ |
+| Równoległobok | bok $a$, wysokość $h$ na bok $a$ | $P = a \cdot h$ | $2a + 2b$ |
+| Trójkąt | bok $a$, wysokość $h$ na bok $a$ | $P = \frac{a \cdot h}{2}$ | $a + b + c$ |
+| Trapez | podstawy $a, b$, wysokość $h$ | $P = \frac{(a + b) \cdot h}{2}$ | $a + b + c + d$ |
+| Romb | bok $a$ i wysokość $h$ lub przekątne $e, f$ | $P = a \cdot h$ lub $P = \frac{e \cdot f}{2}$ | $4a$ |
+
+```callout
+kind: zapamietaj
+title: Skąd w niektórych wzorach bierze się dzielenie przez 2?
+text: |-
+  Dzielenie przez $2$ pojawia się zawsze tam, gdzie figura jest **połową** większego prostokąta albo równoległoboku:
+  - **trójkąt** to połowa równoległoboku: $P = \frac{a \cdot h}{2}$,
+  - **trapez** to połowa równoległoboku o podstawie $a + b$: $P = \frac{(a + b) \cdot h}{2}$,
+  - **romb** to połowa prostokąta zbudowanego na jego przekątnych: $P = \frac{e \cdot f}{2}$.
+```
+
+## Pole a obwód – trawnik czy płot?
+
+**Obwód** wielokąta to łączna długość wszystkich jego boków – czyli płot, którym trzeba ogrodzić działkę. Mierzymy go w jednostkach długości ($\text{mm}, \text{cm}, \text{dm}, \text{m}, \text{km}$). **Pole** to powierzchnia wewnątrz figury – czyli trawnik, który trzeba zasiać. Mierzymy je w jednostkach kwadratowych ($\text{cm}^2, \text{m}^2$ itd.).
+
+**Przykład 1 (równoległobok):**
+Równoległobok ma boki $a = 10\ \text{cm}$ i $b = 6\ \text{cm}$, a wysokość opuszczona na dłuższy bok wynosi $h = 5\ \text{cm}$.
+- Obwód: $Obw = 2 \cdot 10 + 2 \cdot 6 = 20 + 12 = 32\ \text{cm}$.
+- Pole: $P = a \cdot h = 10 \cdot 5 = 50\ \text{cm}^2$.
+
+**Przykład 2 (trapez równoramienny):**
+Trapez równoramienny ma podstawy $a = 12\ \text{cm}$ i $b = 6\ \text{cm}$, każde z ramion ma długość $5\ \text{cm}$, a wysokość trapezu wynosi $h = 4\ \text{cm}$.
+- Obwód: $Obw = 12 + 6 + 5 + 5 = 28\ \text{cm}$.
+- Pole:
+$$P = \frac{(12 + 6) \cdot 4}{2} = \frac{18 \cdot 4}{2} = \frac{72}{2} = 36\ \text{cm}^2$$
+
+Zauważ sprytny skrót rachunkowy: zamiast mnożyć $18 \cdot 4 = 72$ i potem dzielić przez $2$, możesz od razu skrócić $4$ przez $2$ i policzyć w głowie $18 \cdot 2 = 36$!
+
+```callout
+kind: ciekawostka
+title: Ten sam trawnik, różne kształty
+text: |-
+  Przesuwaj w myślach górny wierzchołek trójkąta po prostej równoległej do jego podstawy. Trójkąt będzie się pochylał coraz bardziej, aż stanie się mocno rozwartokątny – jego obwód wyraźnie wzrośnie, ale podstawa $a$ i wysokość $h$ pozostaną takie same. Oznacza to, że **pole trójkąta w ogóle się nie zmieni**!
+```
+
+## Poćwicz w praktyce
+
+```match
+title: Połącz figurę z jej obrazowym wyjaśnieniem wzoru na pole
+pairs:
+  - { left: 'Równoległobok ($P = a \cdot h$)', right: 'Odetnij trójkąt wzdłuż wysokości i przełóż na drugą stronę' }
+  - { left: 'Trójkąt ($P = \frac{a \cdot h}{2}$)', right: 'Połowa równoległoboku złożonego z dwóch takich samych kopii' }
+  - { left: 'Trapez ($P = \frac{(a + b) \cdot h}{2}$)', right: 'Połowa równoległoboku o podstawie równej sumie podstaw' }
+  - { left: 'Romb ($P = \frac{e \cdot f}{2}$)', right: 'Połowa prostokąta o bokach równych jego przekątnym' }
+```
+
+```reveal
+title: Zadanie 1 – trójkąt rozwartokątny i trójkąt prostokątny
+prompt: 'Trójkąt rozwartokątny ma podstawę $a = 9\ \text{cm}$, a wysokość opuszczona na przedłużenie tej podstawy wynosi $h = 4\ \text{cm}$. Porównaj jego pole z polem trójkąta prostokątnego o przyprostokątnych $6\ \text{cm}$ i $6\ \text{cm}$.'
+hint: 'W trójkącie rozwartokątnym wysokość leży na zewnątrz, ale wzór jest dokładnie taki sam. W trójkącie prostokątnym jedna przyprostokątna jest podstawą, a druga wysokością.'
+answer: |-
+  - Pole trójkąta rozwartokątnego: $P_1 = \frac{9 \cdot 4}{2} = \frac{36}{2} = 18\ \text{cm}^2$.
+  - Pole trójkąta prostokątnego: $P_2 = \frac{6 \cdot 6}{2} = \frac{36}{2} = 18\ \text{cm}^2$.
+
+  Oba trójkąty mają **takie samo pole** ($18\ \text{cm}^2$), mimo że mają zupełnie inne kształty!
+```
+
+```reveal
+title: Zadanie 2 – płytka w kształcie rombu
+prompt: 'Ozdobna płytka ma kształt rombu o boku $5\ \text{cm}$ oraz przekątnych długości $8\ \text{cm}$ i $6\ \text{cm}$. Oblicz obwód i pole tej płytki.'
+hint: 'Do obwodu potrzebujesz boku rombu (wszystkie cztery boki są równe), a do pola użyj wzoru z przekątnymi.'
+answer: |-
+  - Obwód rombu: $Obw = 4 \cdot 5\ \text{cm} = 20\ \text{cm}$.
+  - Pole rombu: $P = \frac{8 \cdot 6}{2} = \frac{48}{2} = 24\ \text{cm}^2$.
+
+  (Dla dociekliwych: znając pole $24\ \text{cm}^2$ i bok $5\ \text{cm}$, możemy nawet wyznaczyć wysokość rombu: $h = 24 : 5 = 4{,}8\ \text{cm}$!)
+```
+
+```reveal
+title: Zadanie 3 – rabata kwiatowa w kształcie trapezu prostokątnego
+prompt: 'Rabata ma kształt trapezu prostokątnego o podstawach $7\ \text{m}$ i $4\ \text{m}$. Ramię prostopadłe do podstaw ma długość $4\ \text{m}$, a drugie (ukośne) ramię ma $5\ \text{m}$. Ile metrów obrzeża potrzeba na otoczenie rabaty i jaką powierzchnię zajmują kwiaty?'
+hint: 'W trapezie prostokątnym ramię prostopadłe do podstaw jest jednocześnie jego wysokością!'
+answer: |-
+  - Długość obrzeża (obwód): $Obw = 7 + 4 + 4 + 5 = 20\ \text{m}$.
+  - Powierzchnia rabaty (pole), gdzie $h = 4\ \text{m}$:
+  $$P = \frac{(7 + 4) \cdot 4}{2} = \frac{11 \cdot 4}{2} = 11 \cdot 2 = 22\ \text{m}^2$$
+
+  Potrzeba $20\ \text{m}$ obrzeża, a rabata ma pole $22\ \text{m}^2$.
+```
+
+## Sprawdź się
+
+```quiz
+title: Wysokości i pola wielokątów
+questions:
+  - question: 'Równoległobok ma boki długości $9\ \text{cm}$ i $6\ \text{cm}$. Wysokość opuszczona na dłuższy bok wynosi $4\ \text{cm}$. Jakie jest pole tego równoległoboku?'
+    options:
+      - text: '$36\ \text{cm}^2$'
+        correct: true
+      - text: '$54\ \text{cm}^2$'
+        feedback: 'To iloczyn dwóch boków ($9 \cdot 6$). Pole równoległoboku liczymy jako bok razy odpowiadająca mu wysokość!'
+      - text: '$24\ \text{cm}^2$'
+        feedback: 'Wysokość $4\ \text{cm}$ jest opuszczona na dłuższy bok ($9\ \text{cm}$), a nie na krótszy ($6\ \text{cm}$).'
+      - text: '$18\ \text{cm}^2$'
+        feedback: 'W równoległoboku nie dzielimy przez $2$ – dzielenie przez $2$ jest w trójkącie.'
+    explanation: 'Mnożymy dłuższy bok przez opuszczoną na niego wysokość: $P = 9 \cdot 4 = 36\ \text{cm}^2$.'
+  - question: 'Trójkąt prostokątny ma boki długości $6\ \text{cm}$, $8\ \text{cm}$ i $10\ \text{cm}$. Ile wynosi jego pole?'
+    options:
+      - text: '$24\ \text{cm}^2$'
+        correct: true
+      - text: '$48\ \text{cm}^2$'
+        feedback: 'Pamiętaj o dzieleniu przez $2$ we wzorze na pole trójkąta!'
+      - text: '$30\ \text{cm}^2$'
+        feedback: 'Najdłuższy bok ($10\ \text{cm}$) to przeciwprostokątna, a kąt prosty tworzą przyprostokątne $6\ \text{cm}$ i $8\ \text{cm}$.'
+      - text: '$40\ \text{cm}^2$'
+        feedback: 'Boki $8\ \text{cm}$ i $10\ \text{cm}$ nie są do siebie prostopadłe.'
+    explanation: 'Przyprostokątne ($6\ \text{cm}$ i $8\ \text{cm}$) są do siebie prostopadłe, więc jedna jest podstawą, a druga wysokością: $P = \frac{6 \cdot 8}{2} = 24\ \text{cm}^2$.'
+  - question: 'Jakie jest pole rombu o przekątnych długości $10\ \text{cm}$ i $7\ \text{cm}$?'
+    options:
+      - text: '$35\ \text{cm}^2$'
+        correct: true
+      - text: '$70\ \text{cm}^2$'
+        feedback: '$10 \cdot 7$ to pole całego prostokąta opisanego na przekątnych. Romb to jego połowa!'
+      - text: '$17\ \text{cm}^2$'
+        feedback: 'Przekątne mnożymy i dzielimy przez $2$, a nie dodajemy.'
+      - text: '$34\ \text{cm}^2$'
+    explanation: 'Korzystamy ze wzoru $P = \frac{e \cdot f}{2} = \frac{10 \cdot 7}{2} = 35\ \text{cm}^2$.'
+  - question: 'Trapez ma podstawy długości $5\ \text{cm}$ i $11\ \text{cm}$ oraz wysokość $6\ \text{cm}$. Jakie jest jego pole?'
+    options:
+      - text: '$48\ \text{cm}^2$'
+        correct: true
+      - text: '$96\ \text{cm}^2$'
+        feedback: 'To pole dwóch złożonych trapezów (równoległoboku). Podziel wynik przez $2$!'
+      - text: '$33\ \text{cm}^2$'
+        feedback: 'Sprawdź kolejność działań: najpierw dodaj podstawy $5 + 11 = 16$, dopiero potem pomnóż przez $6$ i podziel przez $2$.'
+      - text: '$22\ \text{cm}^2$'
+    explanation: 'Obliczamy $P = \frac{(5 + 11) \cdot 6}{2} = \frac{16 \cdot 6}{2} = 16 \cdot 3 = 48\ \text{cm}^2$.'
+  - question: 'Gdzie leżą wysokości w trójkącie rozwartokątnym?'
+    options:
+      - text: 'Jedna leży wewnątrz trójkąta, a dwie na zewnątrz (padają na przedłużenia boków)'
+        correct: true
+      - text: 'Wszystkie trzy leżą zawsze wewnątrz trójkąta'
+        feedback: 'Tak jest tylko w trójkącie ostrokątnym.'
+      - text: 'Wszystkie trzy leżą na zewnątrz trójkąta'
+        feedback: 'Wysokość poprowadzona z wierzchołka kąta rozwartego zawsze pada do wnętrza najdłuższego boku.'
+      - text: 'Trójkąt rozwartokątny ma tylko jedną wysokość'
+        feedback: 'Każdy trójkąt ma trzy wysokości – po jednej do każdego z trzech boków.'
+    explanation: 'W trójkącie rozwartokątnym wysokość z wierzchołka kąta rozwartego leży wewnątrz, a dwie pozostałe padają na przedłużenia boków przy kącie rozwartym.'
+```
+
+## Podsumowanie
+
+- **Wysokość** jest zawsze prostopadła do wybranej podstawy (lub jej przedłużenia – w trójkącie rozwartokątnym dwie wysokości leżą poza figurą).
+- Wszystkie wzory na pola wynikają z pola prostokąta $P = a \cdot b$: równoległobok to $P = a \cdot h$, trójkąt to połowa równoległoboku ($P = \frac{a \cdot h}{2}$), trapez to połowa równoległoboku o podstawie $a + b$ ($P = \frac{(a + b) \cdot h}{2}$), a romb to $P = a \cdot h$ lub połowa prostokąta z przekątnych ($P = \frac{e \cdot f}{2}$).
+- **Pole** mierzy powierzchnię wewnątrz figury (w jednostkach kwadratowych), a **obwód** to suma długości wszystkich boków na brzegu figury (w jednostkach długości).
+- Zawsze sprawdzaj, czy wysokość jest prostopadła dokładnie do tego boku, którego długość podstawiasz do wzoru.

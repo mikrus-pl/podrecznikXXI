@@ -1,0 +1,178 @@
+---
+title: 'Projekt: własne badanie statystyczne danych społecznych lub klimatycznych'
+requirements: ["kl4-6.5.2", "kl4-6.p1.1", "kl4-6.p1.4"]
+minutes: 45
+status: szkic
+goals:
+  - 'samodzielnie lub w zespole zaplanujesz proste badanie statystyczne na lokalny temat środowiskowy lub społeczny,'
+  - 'zbierzesz rzeczywiste dane, zweryfikujesz ich poprawność i uporządkujesz je w przejrzystej tabeli,'
+  - 'obliczysz sumy, procenty i średnie arytmetyczne oraz zobrazujesz wyniki na czytelnym wykresie,'
+  - 'sformułujesz i zaprezentujesz klasie konkretne, policzalne wnioski wynikające z danych.'
+keywords: [projekt badawczy, badanie statystyczne, dane środowiskowe, emisja CO₂, oszczędzanie wody, średnia arytmetyczna, prezentacja wniosków]
+---
+
+## Zamiast danych z książki – prawdziwe liczby z Twojego świata
+
+Codziennie słyszymy hasła: *„Oszczędzaj wodę!”*, *„Wybieraj rower zamiast samochodu!”*, *„Ogranicz jednorazowy plastik!”*. Brzmią słusznie, ale dopóki nie przeliczysz ich na konkretne liczby ze swojej szkoły albo domu, pozostają tylko ogólnymi sloganami.
+
+W tym projekcie wcielisz się (samodzielnie albo w 2–4-osobowym zespole) w rolę badaczki lub badacza. Wybierzesz aktualny temat z otoczenia, zbierzesz **prawdziwe dane**, policzysz **średnie arytmetyczne** i przedstawisz klasie twarde wnioski oparte na matematyce!
+
+## Wybierz temat projektu (albo wymyśl własny!)
+
+Możesz skorzystać z jednej z trzech gotowych propozycji albo wspólnie z nauczycielem zdefiniować własny lokalny problem:
+
+| Propozycja tematu | Jakie dane zbierasz? | Co policzysz matematycznie? |
+|---|---|---|
+| **1. Dojazd klasy do szkoły a emisja CO₂** | Ankieta w klasie: środek transportu (pieszo, rower, autobus, auto) oraz długość trasy w obie strony (w km) | Udział procentowy środków transportu, łączna i **średnia dzienna emisja CO₂** na ucznia oraz w całym roku szkolnym ($180$ dni) |
+| **2. Tydzień z wodomierzem lub kranem** | Odczyty domowego wodomierza przez $7$ dni albo pomiar czasu i zużycia wody podczas mycia zębów / rąk | **Średnie dzienne zużycie wody** na jedną osobę (w litrach i $\text{m}^3$) oraz roczna oszczędność po zmianie nawyku |
+| **3. Drugie śniadanie bez plastiku i segregacja** | $5$-dniowa obserwacja w klasie: ile jednorazowych opakowań / butelek trafia do kosza vs ile osób ma bidon i pudełko wielorazowe | **Średnia dzienna liczba odpadów** na ucznia, projekcja na miesiąc i rok szkolny, skala oszczędności |
+
+## Wzorcowa mini-analiza – zobacz, jak to wygląda na liczbach!
+
+Spójrz na przykładowe opracowanie **Tematu 1** dla $20$-osobowej klasy VI. Zespół przeprowadził krótką ankietę i użył uśrednionych wskaźników emisji (pieszo i rower: $0\ \text{g}\ \text{CO}_2/\text{km}$, autobus miejski: ok. $70\ \text{g}\ \text{CO}_2$ na pasażera na $\text{km}$, samochód osobowy z jednym uczniem: ok. $160\ \text{g}\ \text{CO}_2/\text{km}$):
+
+| Sposób dojazdu | Liczba osób | Udział w klasie | Średnia trasa dziennie (w obie strony) | Dzienna emisja CO₂ całej grupy |
+|---|---:|---:|---:|---:|
+| Pieszo | $6$ | $30\%$ | $1{,}5\ \text{km}$ | $0\ \text{kg}$ |
+| Rower / hulajnoga | $4$ | $20\%$ | $3\ \text{km}$ | $0\ \text{kg}$ |
+| Autobus miejski | $5$ | $25\%$ | $4\ \text{km}$ | $5 \cdot 4 \cdot 70\ \text{g} = 1400\ \text{g} = 1{,}4\ \text{kg}$ |
+| Samochód osobowy | $5$ | $25\%$ | $6\ \text{km}$ | $5 \cdot 6 \cdot 160\ \text{g} = 4800\ \text{g} = 4{,}8\ \text{kg}$ |
+| **Razem cała klasa** | **$20$** | **$100\%$** | – | **$6{,}2\ \text{kg}\ \text{CO}_2$ dziennie** |
+
+Jakie wnioski wyciągnął zespół z tej jednej tabeli?
+1. **Połowa klasy ($50\%$)** dociera do szkoły zeroemisyjnie (pieszo lub rowerem), a $25\%$ korzysta ze znacznie bardziej ekologicznego autobusu.
+2. **Średnia dzienna emisja** na jedną osobę w klasie wynosi $6{,}2\ \text{kg} : 20 = 0{,}31\ \text{kg} = 310\ \text{g}\ \text{CO}_2$.
+3. W całym roku szkolnym ($180$ dni nauki) dojazdy jednej tylko klasy oznaczają $6{,}2 \cdot 180 = 1116\ \text{kg}\ \text{CO}_2$ (ponad **$1{,}1$ tony**!), z czego ponad trzy czwarte pochodzi z zaledwie pięciu samochodów.
+4. **Konkretna rekomendacja:** jeśli w ciepłych miesiącach ($80$ dni szkolnych) choćby $3$ osoby z grupy samochodowej (po $0{,}96\ \text{kg}\ \text{CO}_2$ dziennie każda) przesiądą się na rower, klasa zmniejszy emisję aż o $3 \cdot 0{,}96 \cdot 80 = 230{,}4\ \text{kg}\ \text{CO}_2$!
+
+## Przewodnik wykonania projektu – sześć kroków do sukcesu
+
+```steps
+title: Plan pracy nad własnym badaniem statystycznym
+steps:
+  - icon: '🎯'
+    title: 'Krok 1: Postaw konkretne pytanie badawcze i podziel role'
+    text: 'Zapisz jednym zdaniem, czego chcesz się dowiedzieć (np. „Ile jednorazowych butelek plastikowych kupuje nasza klasa średnio w ciągu tygodnia?”). W grupie ustalcie, kto zbiera dane, kto sprawdza rachunki, kto rysuje wykres, a kto prezentuje wnioski.'
+  - icon: '📋'
+    title: 'Krok 2: Zaprojektuj prostą ankietę lub kartę pomiarową'
+    text: 'Pytania muszą być krótkie, jednoznaczne i mieć podaną jednostkę (np. kilometry, litry, minuty, sztuki). Przetestuj ankietę najpierw na jednej osobie, żeby wyłapać niejasności.'
+  - icon: '🔍'
+    title: 'Krok 3: Zbierz dane i sprawdź ich wiarygodność'
+    text: 'Zapisuj każdy wynik od razu. Zanim zaczniesz liczyć, przejrzyj całą tabelę krytycznym okiem: czy nie ma jawnie niemożliwych wpisów (np. ktoś wpisał $500\ \text{km}$ drogi do szkoły zamiast $500\ \text{m}$)?'
+  - icon: '🧮'
+    title: 'Krok 4: Uporządkuj tabelę i policz średnie oraz procenty'
+    text: 'Zsumuj wyniki w kategoriach, oblicz **średnią arytmetyczną** i sprawdź, co stanie się w skali miesiąca lub roku. Skomplikowane rachunki na prawdziwych danych śmiało wspieraj kalkulatorem lub arkuszem kalkulacyjnym!'
+  - icon: '📊'
+    title: 'Krok 5: Zamień tabelę w przejrzysty wykres'
+    text: 'Wybierz właściwy typ wykresu (słupkowy dla kategorii, liniowy dla zmian z dnia na dzień). Dodaj tytuł, podpisz obie osie wraz z jednostkami i zacznij oś pionową od zera.'
+  - icon: '🎤'
+    title: 'Krok 6: Zaprezentuj wyniki i jedną policzalną zmianę'
+    text: 'Przygotuj plakat, slajdy albo krótkie wystąpienie (3–5 minut): pokaż pytanie badawcze, tabelę lub wykres, kluczową średnią oraz jedną realną propozycję poprawy popartą liczbami!'
+done: Mój projekt badawczy jest gotowy do prezentacji!
+```
+
+```callout
+kind: uwaga
+title: Krytyczne oko badacza – jak rozpoznawać błędne dane?
+text: |-
+  W prawdziwych badaniach pomyłki w pomiarach i ankietach zdarzają się bardzo często: ktoś zapomni przecinka, pomyli metry z kilometrami albo wpisze żartobliwą liczbę. **Nigdy nie wrzucaj danych bezmyślnie do kalkulatora!**
+
+  Zawsze sprawdź najpierw: czy najmniejsza i największa wartość są w ogóle realne? Jeśli wynik końcowy wydaje się podejrzanie wielki lub absurdalny, cofnij się do surowych danych i znajdź przyczynę.
+```
+
+```callout
+kind: wskazowka
+title: Checklista przed oddaniem projektu lub prezentacją w klasie
+text: |-
+  Zanim pokażesz wyniki klasie, odhacz pięć punktów jakości:
+  - **1. Jasny tytuł i pytanie badawcze:** każdy od razu wie, co dokładnie było badane oraz ile osób lub dni objęło badanie.
+  - **2. Pełne jednostki:** w tabeli i na wykresie wszystkie liczby mają jednostki ($\text{l}$, $\text{kg}$, $\text{km}$, $\text{szt.}$, $\%$).
+  - **3. Podwójne sprawdzenie średniej:** średnia arytmetyczna mieści się między najmniejszym a największym wynikiem i jest policzona bez pomyłek.
+  - **4. Uczciwy wykres:** oś pionowa zaczyna się od $0$ i ma równe odstępy.
+  - **5. Wniosek z konkretnej liczby:** prezentacja kończy się co najmniej jedną policzalną propozycją zmiany (np. *„oszczędzamy $8\ \text{m}^3$ wody rocznie”*).
+```
+
+## Poćwicz warsztat badacza przed startem
+
+```order
+task: 'Ułóż etapy rzetelnego projektu statystycznego we właściwej kolejności.'
+items: ['Sformułowanie pytania badawczego i narzędzia pomiaru', 'Zebranie rzeczywistych danych z otoczenia', 'Krytyczna weryfikacja danych i wyłapanie błędów', 'Uporządkowanie tabeli, obliczenie średnich i procentów', 'Narysowanie podpisanego wykresu i prezentacja wniosków']
+```
+
+```reveal
+title: Ćwiczenie 1 – symulacja oszczędzania wody przy myciu zębów
+prompt: 'Odkręcony kran wypuszcza około $6$ litrów wody na minutę. Jeśli podczas mycia zębów ($2$ minuty rano i $2$ minuty wieczorem) woda leci bez przerwy, zużywasz $24$ litry dziennie. Zakręcając kran na czas szczotkowania, zużywasz tylko około $2$ litrów dziennie. Ile litrów i ile metrów sześciennych wody zaoszczędzi w ciągu roku ($365$ dni): a) jedna osoba, b) czteroosobowa rodzina?'
+hint: 'Najpierw oblicz dzienną oszczędność na jedną osobę ($24 - 2$), potem pomnóż przez $365$ dni, a na końcu zamień litry na $\text{m}^3$ (dzieląc przez $1000$).'
+answer: |-
+  - Dzienna oszczędność jednej osoby: $24 - 2 = 22\ \text{l}$.
+  - a) Roczna oszczędność jednej osoby:
+    $$22 \cdot 365 = 20 \cdot 365 + 2 \cdot 365 = 7300 + 730 = 8030\ \text{l} = 8{,}03\ \text{m}^3$$
+  - b) Roczna oszczędność czteroosobowej rodziny:
+    $$4 \cdot 8030\ \text{l} = 32\,120\ \text{l} = 32{,}12\ \text{m}^3$$
+
+  To ponad $32$ tony czystej wody uratowanej jednym prostym nawykiem!
+```
+
+```reveal
+title: Ćwiczenie 2 – wyłap błąd w ankiecie szkolnej!
+prompt: 'Zespół badał, ile minut dziennie uczniowie czytają dla przyjemności. Pierwsze pięć ankiet dało wyniki: $20\ \text{min}$, $30\ \text{min}$, $15\ \text{min}$, $25\ \text{min}$ oraz $3000\ \text{min}$. Dlaczego ostatni wynik jest jawnie błędny i jak zmienia średnią arytmetyczną tej piątki?'
+hint: 'Policz najpierw, ile minut ma cała doba ($24$ godziny po $60$ minut)!'
+answer: |-
+  Cała doba ma tylko $24 \cdot 60 = 1440$ minut! Nikt nie może czytać $3000$ minut w ciągu jednego dnia – najpewniej ktoś dopisał dwa zbędne zera (zamiast $30\ \text{min}$) albo wpisał czas w sekundach ($3000\ \text{s} = 50\ \text{min}$).
+
+  - Z tym błędem średnia wyszłaby absurdalnie wysoka: $(20 + 30 + 15 + 25 + 3000) : 5 = 3090 : 5 = 618\ \text{min}$ (ponad $10$ godzin dziennie!).
+  - Po weryfikacji (jeśli wpis miał wynosić $30\ \text{min}$) średnia wynosi rozsądne $(20 + 30 + 15 + 25 + 30) : 5 = 120 : 5 = 24\ \text{min}$.
+```
+
+## Sprawdź się
+
+```quiz
+title: Warsztat projektu statystycznego
+questions:
+  - question: 'W ankiecie wzięło udział $25$ uczniów, z czego $10$ przychodzi do szkoły pieszo. Jaki procent badanych stanowi ta grupa?'
+    options:
+      - text: '$40\%$'
+        correct: true
+      - text: '$10\%$'
+        feedback: '$10$ to liczba osób, a cała grupa ma $25$ osób (nie $100$!). Rozszerz ułamek $\frac{10}{25}$ do mianownika $100$.'
+      - text: '$25\%$'
+      - text: '$50\%$'
+    explanation: 'Rozszerzamy ułamek przez $4$: $\frac{10}{25} = \frac{40}{100} = 40\%$.'
+  - question: 'W tabeli dziennego zużycia prądu w pięciu kolejnych dniach zapisano: $8\ \text{kWh}$, $10\ \text{kWh}$, $9\ \text{kWh}$, $11\ \text{kWh}$ i $7\ \text{kWh}$. Jakie było średnie dzienne zużycie energii?'
+    options:
+      - text: '$9\ \text{kWh}$'
+        correct: true
+      - text: '$10\ \text{kWh}$'
+        feedback: 'Dodaj dokładnie: $8 + 10 + 9 + 11 + 7 = 45\ \text{kWh}$, a potem podziel przez $5$ dni!'
+      - text: '$45\ \text{kWh}$'
+        feedback: '$45\ \text{kWh}$ to łączne zużycie z pięciu dni, a pytanie dotyczy średniej dziennej.'
+      - text: '$8{,}5\ \text{kWh}$'
+    explanation: 'Suma wynosi $45\ \text{kWh}$, więc średnia dzienna to $45 : 5 = 9\ \text{kWh}$.'
+  - question: 'W zebranych danych o temperaturze powietrza w maju w Twoim mieście pojawił się wpis „$95\ ^\circ\text{C}$”. Jak należy postąpić przed obliczeniem średniej?'
+    options:
+      - text: 'Zweryfikować źródło i poprawić lub wykluczyć jawnie błędny pomiar (prawdopodobnie brak przecinka przy $9{,}5\ ^\circ\text{C}$)'
+        correct: true
+      - text: 'Zostawić wpis bez zmian, bo w badaniach nigdy nie wolno sprawdzać danych'
+        feedback: 'Wręcz przeciwnie! Krytyczna kontrola wiarygodności danych to obowiązek każdego badacza – temperatura powietrza nie osiąga $95\ ^\circ\text{C}$!'
+      - text: 'Zamienić wpis na $0\ ^\circ\text{C}$, żeby wyrównać średnią'
+        feedback: 'Nie wymyślamy zmyślonych liczb – sprawdzamy źródło pomiaru!'
+      - text: 'Przerwać cały projekt i zrezygnować z obliczeń'
+    explanation: 'Rzetelna analiza wymaga wykrywania oczywistych błędów zapisu, zanim zniekształcą średnią i wnioski.'
+  - question: 'Który sposób prezentacji najlepiej i najuczciwiej pokaże miesięczne zużycie wody w domu od stycznia do grudnia?'
+    options:
+      - text: 'Wykres liniowy z tytułem, podpisanymi osiami, jednostkami ($\text{m}^3$) i osią pionową zaczynającą się od $0$'
+        correct: true
+      - text: 'Wykres z osią pionową bez podpisanych jednostek i bez zera'
+        feedback: 'Brak jednostek i ucięta oś łatwo wprowadzają odbiorców w błąd!'
+      - text: 'Nieuporządkowana lista dwunastu liczb zapisana w jednym długim zdaniu'
+        feedback: 'Z nieuporządkowanego tekstu bardzo trudno dostrzec sezonowe zmiany zużycia wody.'
+      - text: 'Podanie wyłącznie jednej najwyższej wartości z całego roku'
+    explanation: 'Czytelny wykres z pełnym opisem osi, jednostkami i uczciwą skalą od zera najlepiej oddaje zmienność danych w czasie.'
+```
+
+## Podsumowanie
+
+- Dobre badanie statystyczne przechodzi przez pięć etapów: **pytanie badawcze $\to$ zbieranie danych $\to$ kontrola poprawności $\to$ obliczenia (tabela, procenty, średnie) $\to$ wykres i prezentacja wniosków**.
+- Zawsze weryfikuj realność zebranych liczb, zanim włączysz je do obliczeń średniej arytmetycznej.
+- Nawet niewielkie codzienne oszczędności (wody, prądu, plastiku, emisji $\text{CO}_2$) przemnożone przez całą klasę i $180$ lub $365$ dni dają imponującą, mierzalną różnicę.
+- Dobry projekt kończy się nie tylko tabelą, ale też **konkretną propozycją działania** popartą rzetelnym rachunkiem.
