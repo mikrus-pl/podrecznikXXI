@@ -109,6 +109,8 @@ podpisy rób przez `Html` albo zostaw je w panelu widżetu. Żadnych zewnętrzny
   sceny 3D z `matematyka/wspolne.tsx` (to samo plus kratka klocków i podpisy nad modelem).
   W fizyce: sceny SVG importują z `fizyka/svg-wspolne.ts` (paleta `F` zgodna z kolorami scen 3D, bez three.js),
   a nie z `fizyka/lab` ani `fizyka/em`, które ciągną R3F.
+  W chemii: `chemia/svg-wspolne.tsx` (paleta `C` z kolorami pierwiastków i cząstek, `Wzor` – wzory z indeksami,
+  `Atom` z ładunkiem jonu, `Wiazanie`, `Zlewka`, `mieszajKolor`), też bez three.js.
 - **Ruch:** licz czas z `useSceneClock()` – wtedy animacja staje u osób z włączonym ograniczeniem ruchu.
 - **Własna pętla animacji:** upływ czasu licz jako `Math.max(0, now - t0)` – znacznik czasu pierwszej klatki bywa
   wcześniejszy od chwili, w której efekt zapisał `t0`, a ujemny czas kończy się np. ujemnym indeksem tablicy.
