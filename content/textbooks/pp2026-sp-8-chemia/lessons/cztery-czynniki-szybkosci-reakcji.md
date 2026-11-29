@@ -35,6 +35,66 @@ Przyjrzyjmy się po kolei wszystkim czterem czynnikom – na wynikach prawdziwyc
 
 ## Czynnik 1 – Temperatura
 
+```scene
+model: chemia/szybkosc-reakcji-zderzenia
+title: Temperatura a zderzenia drobin
+caption: 'Wybierz temperaturę wody, naciśnij **Start** i porównaj czasy zaniku tabletki. Czasy pochodzą z tabeli w lekcji, czas w animacji biegnie szybciej. W powiększeniu różnice prędkości drobin są przesadzone, a drobiny nie są w skali.'
+height: 460
+params: { doswiadczenie: temperatura }
+controls:
+  - id: temperatura
+    label: Temperatura wody
+    type: choice
+    options: [{ value: 10, label: "10 °C" }, { value: 20, label: "20 °C" }, { value: 40, label: "40 °C" }, { value: 60, label: "60 °C" }]
+    value: 20
+steps:
+  - title: Zderzenie skuteczne
+    text: 'Drobiny uderzają w powierzchnię tabletki. Reakcja zachodzi tylko wtedy, gdy zderzenie ma **dość energii** – takie drobiny mają limonkową obwódkę. Naciśnij **Start**: błysk to zderzenie skuteczne, szary pierścień – zwykłe odbicie.'
+    focus: zderzenia
+    state: { temperatura: 20 }
+  - title: 'Zimna woda: 10 °C'
+    text: 'W zimnej wodzie drobiny są wolniejsze i tylko nieliczne mają dość energii (w modelu 1 na 12). Skutecznych zderzeń jest mało, więc tabletka znika dopiero po $120\ \text{s}$. Naciśnij **Start**.'
+    state: { temperatura: 10 }
+  - title: 'Ciepła woda: 60 °C'
+    text: 'W $60^\circ\text{C}$ drobiny pędzą szybciej, zderzają się częściej i mocniej – dość energii ma aż 10 na 12. Tabletka znika po $12\ \text{s}$, czyli $10$ razy szybciej niż w $10^\circ\text{C}$.'
+    state: { temperatura: 60 }
+  - title: Cztery próby na jednym wykresie
+    text: 'Szare krzywe to próby z tabeli: $120$, $62$, $25$ i $12\ \text{s}$. Im szybciej krzywa spada do zera, tym szybsza reakcja – **krótszy czas oznacza większą szybkość**.'
+    focus: wykres
+    state: { temperatura: 60, wszystkie: true }
+  - title: Twoja kolej
+    text: 'Przełączaj temperaturę i uruchamiaj kolejne próby – każda ukończona zostaje na wykresie. Zmienia się tylko temperatura: tabletka i ilość wody są takie same.'
+    state: { temperatura: 20, wszystkie: false }
+parts:
+  - id: warunki
+    name: Reakcja i stałe warunki
+    text: Tabletka musująca w 150 cm³ wody. W każdej próbie zmieniamy tylko temperaturę wody.
+  - id: drobiny
+    name: Drobiny
+    text: Fioletowe kółka w powiększeniu. W wyższej temperaturze poruszają się szybciej (w modelu różnice są przesadzone).
+  - id: energia
+    name: Dość energii
+    text: Obwódka oznacza drobinę, której zderzenie może zakończyć się reakcją. Im wyższa temperatura, tym więcej takich drobin.
+  - id: powierzchnia
+    name: Powierzchnia tabletki
+    text: Tu dochodzi do zderzeń. W miarę reakcji tabletka maleje, aż znika.
+  - id: zderzenia
+    name: Zderzenia
+    text: 'Błysk – zderzenie skuteczne: powstaje pęcherzyk gazu. Szary pierścień – drobina tylko się odbiła.'
+  - id: kolba
+    name: Zlewka z tabletką
+    text: Pęcherzyki to tlenek węgla(IV). Stoper zatrzymujemy, gdy zniknie ostatni okruch tabletki.
+  - id: stoper
+    name: Stoper
+    text: Mierzy czas od wrzucenia tabletki. W animacji czas biegnie szybciej niż naprawdę.
+  - id: wykres
+    name: Wykres
+    text: Ile tabletki jeszcze zostało. Czas zaniku pochodzi z tabeli, kształt krzywej to model.
+  - id: wynik
+    name: Wynik pomiaru
+    text: Czas całkowitego zaniku tabletki – im krótszy, tym szybsza reakcja.
+```
+
 W wyższej temperaturze drobiny cieczy i gazów poruszają się znacznie szybciej (mają większą energię kinetyczną). Skutek jest podwójny: pędzące drobiny **zderzają się ze sobą częściej**, a ponadto ich zderzenia są **silniejsze**, więc dużo większy odsetek zderzeń przekracza próg energii potrzebny do reakcji.
 
 Spójrz na wyniki doświadczenia, w którym identyczne tabletki musujące wrzucano do $150\ \text{cm}^3$ wody o różnej temperaturze:
@@ -51,6 +111,71 @@ Spójrz na wyniki doświadczenia, w którym identyczne tabletki musujące wrzuca
 - **W życiu codziennym:** Lodówka i zamrażarka obniżają temperaturę żywności, dzięki czemu reakcje psucia (rozkładu) biegną wielokrotnie wolniej. Odwrotnie – gotowanie i pieczenie w wysokiej temperaturze przyspieszają przemiany białek i skrobi w potrawach.
 
 ## Czynnik 2 – Stężenie substratów
+
+```scene
+model: chemia/szybkosc-reakcji-zderzenia
+title: Stężenie – ile drobin w tej samej objętości
+caption: 'Wybierz stężenie octu i zmierz czas zebrania $50\ \text{cm}^3$ tlenku węgla(IV). Czasy pochodzą z tabeli w lekcji, czas w animacji biegnie szybciej, a powiększenie po lewej to model.'
+height: 460
+params: { doswiadczenie: stezenie }
+controls:
+  - id: stezenie
+    label: Stężenie octu
+    type: choice
+    options: [{ value: 3, label: "3%" }, { value: 6, label: "6%" }, { value: 10, label: "10%" }]
+    value: 3
+steps:
+  - title: 'Ocet 3%: mało drobin kwasu'
+    text: 'W powiększeniu jest tylko 6 drobin kwasu. Rzadko trafiają w kredę, więc gazu przybywa powoli. Naciśnij **Start** – zebranie $50\ \text{cm}^3$ trwa $88\ \text{s}$.'
+    state: { stezenie: 3 }
+  - title: 'Ocet 10%: tłok jak na korytarzu'
+    text: 'W tej samej objętości jest ponad trzy razy więcej drobin (w modelu 20). Częściej uderzają w kredę, więc $50\ \text{cm}^3$ gazu zbiera się już w $26\ \text{s}$.'
+    focus: drobiny
+    state: { stezenie: 10 }
+  - title: Ten sam odsetek szybkich drobin
+    text: 'Temperatura się nie zmienia, więc mniej więcej co trzecia drobina ma dość energii – przy każdym stężeniu. Rośnie tylko **liczba** drobin, a z nią liczba zderzeń.'
+    focus: energia
+    state: { stezenie: 10 }
+  - title: Porównaj trzy próby
+    text: 'Szare krzywe: $3\%$ – $88\ \text{s}$, $6\%$ – $45\ \text{s}$, $10\%$ – $26\ \text{s}$. Im większe stężenie, tym bardziej stroma krzywa i tym krótszy czas.'
+    focus: wykres
+    state: { stezenie: 6, wszystkie: true }
+  - title: Jeden czynnik naraz
+    text: 'W każdej próbie jest $1\ \text{g}$ kredy, $50\ \text{cm}^3$ octu i $20^\circ\text{C}$. Zmieniamy tylko stężenie – dlatego wiadomo, co skróciło czas. Twoja kolej: uruchom wszystkie trzy próby.'
+    focus: warunki
+    state: { stezenie: 3, wszystkie: false }
+parts:
+  - id: warunki
+    name: Reakcja i stałe warunki
+    text: 1 g kredy, 50 cm³ octu, 20 °C. W każdej próbie zmieniamy tylko stężenie octu.
+  - id: drobiny
+    name: Drobiny kwasu
+    text: 'Fioletowe kółka w powiększeniu. Liczba drobin rośnie razem ze stężeniem: 6, 12 i 20 (jak 3%, 6% i 10%).'
+  - id: energia
+    name: Dość energii
+    text: Drobiny z obwódką mają dość energii. W stałej temperaturze ich odsetek jest stały.
+  - id: powierzchnia
+    name: Powierzchnia kredy
+    text: Kwas reaguje tylko tam, gdzie styka się z kredą. Kreda jest w nadmiarze – do zebrania 50 cm³ gazu zużywa się jej niewiele.
+  - id: zderzenia
+    name: Zderzenia
+    text: 'Błysk – zderzenie skuteczne: powstaje pęcherzyk $\text{CO}_2$. Szary pierścień – drobina tylko się odbiła.'
+  - id: kolba
+    name: Kolba z kredą i octem
+    text: Zamknięta korkiem z rurką odprowadzającą gaz do cylindra.
+  - id: cylinder
+    name: Odwrócony cylinder miarowy
+    text: Gaz wypiera wodę. Pomiar kończymy, gdy zbierze się 50 cm³.
+  - id: stoper
+    name: Stoper
+    text: Mierzy czas od zamknięcia kolby. W animacji czas biegnie szybciej niż naprawdę.
+  - id: wykres
+    name: Wykres objętości gazu
+    text: Objętość CO₂ w czasie. Przerywana linia – 50 cm³. Czasy z tabeli, kształt krzywej to model.
+  - id: wynik
+    name: Wynik pomiaru
+    text: Czas zebrania 50 cm³ gazu – im krótszy, tym szybsza reakcja.
+```
 
 Co się stanie, gdy na szkolny korytarz wpuścimy nie 10, lecz 100 osób biegnących w różne strony? Liczba przypadkowych zderzeń gwałtownie wzrośnie!
 
@@ -69,6 +194,67 @@ Oto wyniki doświadczenia, w którym jednakowe porcje kredy ($\text{CaCO}_3$, po
 - **W życiu codziennym:** $10\%$ ocet znacznie szybciej usuwa biały kamień kotłowy z czajnika niż ten sam ocet mocno rozcieńczony wodą. Z kolei żarzące się łuczywko tli się spokojnie w powietrzu (gdzie tlen stanowi $21\%$), ale po wsunięciu do probówki z czystym tlenem ($100\%$) natychmiast wybucha jasnym płomieniem!
 
 ## Czynnik 3 – Stopień rozdrobnienia substancji stałej
+
+```scene
+model: chemia/szybkosc-reakcji-zderzenia
+title: Bryłka, grudki, proszek
+caption: 'Ta sama masa kredy – $2\ \text{g}$ – w trzech postaciach. Zmierz czas jej zaniku w occie. Czasy pochodzą z tabeli w lekcji, czas w animacji biegnie szybciej. W powiększeniu bryłka, grudki i proszek mają tę samą masę, ale różną powierzchnię.'
+height: 460
+params: { doswiadczenie: rozdrobnienie }
+controls:
+  - id: rozdrobnienie
+    label: Postać kredy
+    type: choice
+    options: [{ value: brylka, label: bryłka }, { value: grudki, label: grudki }, { value: proszek, label: proszek }]
+    value: brylka
+steps:
+  - title: Jedna duża bryłka
+    text: 'Kwas może uderzać tylko w **zewnętrzną powierzchnię** bryłki – drobiny kredy w środku czekają na swoją kolej. Naciśnij **Start**: bryłka znika dopiero po $145\ \text{s}$.'
+    focus: powierzchnia
+    state: { rozdrobnienie: brylka }
+  - title: Osiem małych kostek
+    text: 'Gdy kostkę pokroić na 8 kostek o połowę mniejszych, masa się nie zmienia, a powierzchnia rośnie **dwa razy**. W powiększeniu obwód grudek jest dwa razy dłuższy. Grudki znikają po $64\ \text{s}$.'
+    state: { rozdrobnienie: grudki }
+  - title: Proszek
+    text: 'W proszku prawie każda drobina kredy leży na powierzchni. W modelu powierzchnia jest 8 razy większa niż bryłki – prawdziwy proszek ma ją jeszcze większą. Czas zaniku: $19\ \text{s}$.'
+    state: { rozdrobnienie: proszek }
+  - title: Porównaj wyniki
+    text: 'Szare krzywe pokazują masę kredy w czasie: $145$, $64$ i $19\ \text{s}$. Na początku masa jest wszędzie taka sama – różni się tylko tempo jej ubywania.'
+    focus: wykres
+    state: { rozdrobnienie: proszek, wszystkie: true }
+  - title: Twoja kolej
+    text: 'Uruchom wszystkie trzy próby. W każdej są te same: $2\ \text{g}$ kredy, $50\ \text{cm}^3$ octu o stężeniu $10\%$ i $20^\circ\text{C}$ – zmienia się tylko rozdrobnienie.'
+    focus: warunki
+    state: { rozdrobnienie: brylka, wszystkie: false }
+parts:
+  - id: warunki
+    name: Reakcja i stałe warunki
+    text: 2 g węglanu wapnia, 50 cm³ octu 10%, 20 °C. Zmienia się tylko postać kredy.
+  - id: powierzchnia
+    name: Powierzchnia styku
+    text: 'Limonkowy brzeg kawałków to miejsca, w które może uderzyć kwas. Bryłka, grudki i proszek: ta sama masa, powierzchnia jak 1 : 2 : 8.'
+  - id: drobiny
+    name: Drobiny kwasu
+    text: Fioletowe kółka w powiększeniu. W każdej próbie jest ich tyle samo.
+  - id: energia
+    name: Dość energii
+    text: Drobiny z obwódką mają dość energii, żeby zderzenie z kredą zakończyło się reakcją.
+  - id: zderzenia
+    name: Zderzenia
+    text: 'Błysk – zderzenie skuteczne: powstaje pęcherzyk $\text{CO}_2$. Szary pierścień – drobina tylko się odbiła.'
+  - id: kolba
+    name: Zlewka z kredą
+    text: Jedna kostka, osiem małych kostek albo kupka proszku – zawsze 2 g.
+  - id: stoper
+    name: Stoper
+    text: Mierzy czas do całkowitego zaniku kredy. W animacji czas biegnie szybciej niż naprawdę.
+  - id: wykres
+    name: Wykres masy kredy
+    text: Ile kredy jeszcze zostało. Czasy zaniku pochodzą z tabeli, kształt krzywej to model.
+  - id: wynik
+    name: Wynik pomiaru
+    text: Czas całkowitego zaniku kredy – im krótszy, tym szybsza reakcja.
+```
 
 Gdy ciało stałe (np. kawałek wapienia, żelaza lub drewna) reaguje z cieczą albo gazem, drobiny cieczy mogą uderzać **wyłącznie w zewnętrzną powierzchnię** ciała stałego. Drobiny schowane głęboko w środku bryłki muszą cierpliwie czekać na swoją kolej.
 
@@ -98,6 +284,69 @@ A co zrobić, gdy nie chcemy podgrzewać mieszaniny do wysokiej temperatury (bo 
 kind: definicja
 title: Katalizator
 text: '**Katalizator** to substancja, która przyspiesza reakcję chemiczną, sama nie ulegając trwałemu zużyciu. Po zakończeniu reakcji masa i skład chemiczny katalizatora są takie same jak na początku – dlatego nie jest on ani substratem, ani produktem, a w równaniu zapisujemy go nad strzałką.'
+```
+
+```scene
+model: chemia/szybkosc-reakcji-zderzenia
+title: Katalizator obniża próg energii
+caption: 'Rozkład wody utlenionej bez dodatku, z tlenkiem manganu(IV) i z kawałkiem surowego ziemniaka. Zbieramy tlen przez $15\ \text{s}$ albo do $50\ \text{cm}^3$. Liczby pochodzą z tabeli w lekcji, czas w animacji biegnie szybciej, a powiększenie po lewej to model.'
+height: 460
+params: { doswiadczenie: katalizator }
+controls:
+  - id: katalizator
+    label: Dodatek
+    type: choice
+    options: [{ value: brak, label: bez dodatku }, { value: mno2, label: MnO₂ }, { value: ziemniak, label: ziemniak }]
+    value: brak
+steps:
+  - title: Bez katalizatora
+    text: 'Drobiny $\text{H}_2\text{O}_2$ bez przerwy się zderzają, ale żadna nie ma dość energii, żeby pokonać **wysoki próg** – nie ma obwódek. Naciśnij **Start**: po $15\ \text{s}$ jest poniżej $1\ \text{cm}^3$ tlenu.'
+    state: { katalizator: brak }
+  - title: 'Tunel pod górą: MnO₂'
+    text: 'Na powierzchni ziaren $\text{MnO}_2$ reakcja biegnie łatwiejszą drogą o **niższym progu energii**. Teraz dość energii ma większość drobin (obwódki), a $50\ \text{cm}^3$ tlenu zbiera się już po $8\ \text{s}$.'
+    state: { katalizator: mno2 }
+  - title: Katalaza w ziemniaku
+    text: 'Surowy ziemniak zawiera enzym **katalazę** – biologiczny katalizator. Po $15\ \text{s}$ jest $42\ \text{cm}^3$ tlenu. W modelu ziemniak to jeden kawałek, więc ma mniejszą powierzchnię niż rozsypane ziarenka $\text{MnO}_2$.'
+    state: { katalizator: ziemniak }
+  - title: Katalizator się nie zużywa
+    text: 'Ziarna $\text{MnO}_2$ po reakcji są takie same jak na początku – drobiny $\text{H}_2\text{O}_2$ reagują na ich powierzchni, ale ich nie zużywają. Dlatego katalizator nie jest ani substratem, ani produktem i piszemy go nad strzałką.'
+    focus: katalizator
+    state: { katalizator: mno2 }
+  - title: Porównaj trzy próby
+    text: 'Szare krzywe: bez dodatku – prawie zero, $\text{MnO}_2$ – $50\ \text{cm}^3$ po $8\ \text{s}$, ziemniak – $42\ \text{cm}^3$ po $15\ \text{s}$. Pomiar kończymy po $15\ \text{s}$ – z tej samej porcji $\text{H}_2\text{O}_2$ powstałoby w końcu tyle samo tlenu, tylko szybciej albo wolniej.'
+    focus: wykres
+    state: { katalizator: mno2, wszystkie: true }
+parts:
+  - id: warunki
+    name: Reakcja i stałe warunki
+    text: '20 cm³ 3% wody utlenionej, 20 °C. Zmienia się tylko dodatek: brak, $\text{MnO}_2$ albo ziemniak.'
+  - id: drobiny
+    name: Drobiny H₂O₂
+    text: Fioletowe kółka w powiększeniu. W każdej próbie jest ich tyle samo i poruszają się tak samo szybko.
+  - id: energia
+    name: Dość energii
+    text: 'Obwódka – drobina ma dość energii, żeby zareagować. Temperatura jest stała; zmienia się **próg**: z katalizatorem jest niższy, więc wystarcza energii większej liczbie drobin.'
+  - id: katalizator
+    name: Katalizator
+    text: 'Ziarna $\text{MnO}_2$ albo kawałek ziemniaka. Na ich powierzchni zderzenia są skuteczne. Po reakcji katalizatora jest tyle samo.'
+  - id: zderzenia
+    name: Zderzenia
+    text: 'Błysk – zderzenie skuteczne na powierzchni katalizatora: powstaje pęcherzyk tlenu. Szary pierścień – drobina tylko się odbiła.'
+  - id: kolba
+    name: Kolba z wodą utlenioną
+    text: Na dnie – katalizator. Pęcherzyki to tlen.
+  - id: cylinder
+    name: Odwrócony cylinder miarowy
+    text: Tlen wypiera wodę. Pomiar kończymy po 15 s albo po zebraniu 50 cm³.
+  - id: stoper
+    name: Stoper
+    text: Mierzy czas od dodania katalizatora. W animacji czas biegnie szybciej niż naprawdę.
+  - id: wykres
+    name: Wykres objętości tlenu
+    text: Objętość O₂ w czasie. Przerywana linia – 50 cm³. Liczby z tabeli, kształt krzywej to model.
+  - id: wynik
+    name: Wynik pomiaru
+    text: Ile tlenu zebrano i w jakim czasie. Na końcu – co stało się z katalizatorem.
 ```
 
 Jak katalizator dokonuje tej sztuczki? Wyobraź sobie drogę między dwiema dolinami biegnącą przez wysoką górę. Tylko nieliczne samochody mają dość mocy, żeby wjechać na szczyt. Katalizator działa jak **tunel wydrążony pod górą**: otwiera nową, łatwiejszą trasę o **niższym progu energetycznym**! Dzięki temu znacznie więcej zwykłych zderzeń drobin staje się od razu zderzeniami skutecznymi.

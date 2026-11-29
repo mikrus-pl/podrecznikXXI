@@ -30,6 +30,79 @@ Z poprzednich lekcji wiesz już, że węgiel, ropa naftowa i gaz ziemny składaj
 
 ### Jak działa efekt cieplarniany i dlaczego nadmiar CO₂ jest problemem?
 
+```scene
+model: fizyka/efekt-cieplarniany
+title: Koc z gazów cieplarnianych
+caption: 'Zmieniaj ilość gazów cieplarnianych i patrz na termometr oraz bilans energii. Model jest uproszczony – jedna warstwa atmosfery, fale nie w skali, a sekunda w modelu to wiele lat. Liczby są orientacyjne.'
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż podczerwień, type: toggle, value: true }
+steps:
+  - title: Słońce ogrzewa Ziemię
+    text: 'Światło słoneczne (krótkie, jasne paczki fal) przechodzi przez powietrze i ogrzewa powierzchnię Ziemi. Część odbija się od chmur, śniegu i lodu i wraca w kosmos.'
+    focus: slonce
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: false }
+  - title: Ziemia oddaje ciepło
+    text: 'Ogrzana powierzchnia wysyła niewidzialne **promieniowanie podczerwone** – w modelu dłuższe, szare paczki fal (kolor umowny). Im cieplejsza powierzchnia, tym więcej paczek.'
+    focus: powierzchnia
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: 'Bez gazów cieplarnianych: ok. −18 °C'
+    text: 'Gdyby powietrze przepuszczało całą podczerwień, ciepło uciekałoby w kosmos, a średnia temperatura Ziemi wynosiłaby ok. **−18 °C**.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: 'Naturalny koc: ok. +15 °C'
+    text: 'Para wodna, $\text{CO}_2$ i metan przepuszczają światło, ale **zatrzymują część podczerwieni** i oddają ją we wszystkie strony – także w dół. Średnia temperatura ustala się na ok. **+15 °C**.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Spalamy paliwa kopalne
+    text: 'Spalanie węgla, ropy i gazu uwalnia węgiel zamknięty pod ziemią przez miliony lat. W modelu – mniej więcej dwa razy więcej $\text{CO}_2$. Koc jest grubszy: przez jakiś czas ucieka mniej energii, niż przychodzi, więc temperatura rośnie, aż ustali się nowa, wyższa równowaga.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Źródło energii dla Ziemi – głównie światło widzialne.
+  - id: swiatlo
+    name: Światło widzialne
+    text: Przechodzi przez atmosferę i ogrzewa powierzchnię. Część odbija się od chmur, śniegu i lodu.
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: Pochłania światło i wysyła podczerwień – tym więcej, im jest cieplejsza.
+  - id: podczerwien
+    name: Podczerwień
+    text: Promieniowanie cieplne Ziemi. Oko go nie widzi – kolor w modelu jest umowny.
+  - id: atmosfera
+    name: Atmosfera
+    text: W modelu gruba na pół sceny – naprawdę to cienka powłoka wokół Ziemi.
+  - id: azot-tlen
+    name: Azot i tlen
+    text: Ok. 99% powietrza. Podczerwieni prawie nie pochłaniają.
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, $\text{CO}_2$, metan. Pochłaniają podczerwień i część oddają z powrotem w dół.'
+  - id: termometr
+    name: Termometr
+    text: Średnia temperatura powierzchni. Zmienia się stopniowo, aż ustali się nowa równowaga.
+  - id: bilans
+    name: Bilans energii
+    text: Dopływ energii od Słońca minus odpływ w kosmos. Dodatni – planeta się ogrzewa; zero – temperatura stoi.
+```
+
 Samo zjawisko **efektu cieplarnianego** jest naturalne i wręcz niezbędne do życia! Słońce ogrzewa powierzchnię Ziemi, a ta oddaje ciepło z powrotem w kosmos jako promieniowanie podczerwone. Gazy cieplarniane w atmosferze – między innymi para wodna, $\text{CO}_2$ i metan ($\text{CH}_4$) – przepuszczają światło słoneczne do Ziemi, ale zatrzymują część uciekającego ciepła, działając jak szklany dach szklarni albo koc. Bez naturalnego efektu cieplarnianego średnia temperatura na Ziemi wynosiłaby ok. $-18\ ^\circ\text{C}$ zamiast przyjaznych ok. $+15\ ^\circ\text{C}$.
 
 Problem polega na **gwałtownym zaburzeniu równowagi**. Przez setki milionów lat węgiel był bezpiecznie uwięziony pod ziemią w pokładach węgla, ropy i gazu. Spalając paliwa kopalne w ciągu zaledwie dwóch stuleci, uwalniamy ten pradawny węgiel do atmosfery w postaci miliardów ton $\text{CO}_2$ rocznie. „Koc” nad Ziemią staje się coraz grubszy, więc średnia temperatura planety rośnie szybciej, niż ekosystemy i rolnictwo potrafią się przystosować.
@@ -56,6 +129,77 @@ Z rozdziału o reakcjach chemicznych znasz już pojęcie **katalizatora** – to
 W silniku spalinowym paliwo spala się w ułamku sekundy, w wysokiej temperaturze i pod dużym ciśnieniem. Tlenu nie zawsze wystarcza w każdym zakamarku cylindra, a wysoka temperatura sprawia dodatkowo, że reagują ze sobą azot i tlen z powietrza. W efekcie z silnika wydostają się bardzo szkodliwe gazy: trujący **tlenek węgla(II)** ($\text{CO}$), niespalone resztki paliwa (węglowodory) oraz toksyczne **tlenki azotu** ($\text{NO}_x$).
 
 Aby nie trafiały prosto na ulice miast, w układzie wydechowym montuje się **reaktor katalityczny** (potocznie nazywany katalizatorem).
+
+```scene
+model: chemia/katalizator-samochodowy
+title: Co dzieje się w katalizatorze?
+caption: 'Naciśnij **Start**: porcja spalin przepłynie przez kanaliki. Patrz na ścianki i na bilans pod spodem. To model – 15 drobin zamiast miliardów, a kanalików naprawdę są tysiące.'
+height: 480
+controls:
+  - id: wnetrze
+    label: Wnętrze
+    type: choice
+    options: [{ value: plaster, label: plaster miodu }, { value: rura, label: pusta rura }]
+    value: plaster
+  - { id: metal, label: 'Warstwa Pt, Pd, Rh', type: toggle, value: true }
+steps:
+  - title: W układzie wydechowym
+    text: 'Katalizator jest w układzie wydechowym – między silnikiem a końcem rury. Wszystkie spaliny muszą przez niego przepłynąć.'
+    focus: uklad
+    state: { wnetrze: plaster, metal: true }
+  - title: Ceramiczny plaster miodu
+    text: 'W środku jest ceramiczny wkład z tysiącami cienkich kanalików – na przekroju wygląda jak plaster miodu. Dzięki temu gorące spaliny mają kontakt z ogromną powierzchnią ścianek.'
+    focus: plaster
+    state: { wnetrze: plaster, metal: true }
+  - title: Warstwa metali szlachetnych
+    text: 'Ścianki kanalików pokrywa cieniutka warstwa **platyny, palladu i rodu** (kropki). To właśnie te metale są katalizatorem.'
+    focus: metal
+    state: { wnetrze: plaster, metal: true }
+  - title: Przelot spalin
+    text: 'Naciśnij **Start**. Z silnika płyną: trujący $\text{CO}$, tlenki azotu (tu $\text{NO}$), niespalone węglowodory (tu najprostszy z nich, $\text{CH}_4$) i tlen. Drobina, która dotknie metalu, przemienia się (błysk): $\text{CO}$ w $\text{CO}_2$, $\text{CH}_4$ w $\text{CO}_2$ i $\text{H}_2\text{O}$, a $\text{NO}$ rozkłada się do $\text{N}_2$ i tlenu.'
+    state: { wnetrze: plaster, metal: true }
+  - title: Bilans na wylocie
+    text: 'Na wylocie nie ma już $\text{CO}$, $\text{NO}$ ani $\text{CH}_4$. Za to $\text{CO}_2$ jest **więcej** niż na wlocie – 7 zamiast 2. Katalizator zamienia w niego czad i węglowodory.'
+    state: { wnetrze: plaster, metal: true, koniec: true }
+  - title: Sama ceramika nie wystarczy
+    text: 'Wyłączona warstwa metalu: drobiny odbijają się od ścianek (szare pierścienie) i wylatują bez zmian. Naciśnij **Start** i porównaj bilans.'
+    state: { wnetrze: plaster, metal: false }
+  - title: A gdyby była pusta rura?
+    text: 'W pustej rurze metalu dotykają tylko drobiny lecące przy samym brzegu – reszta przelatuje bez zmian. Dlatego wkład ma tysiące kanalików: ogromna powierzchnia ścianek.'
+    state: { wnetrze: rura, metal: true }
+  - title: Czego katalizator nie robi?
+    text: 'Kropek metalu po przelocie jest tyle samo – katalizator się nie zużywa. Ale **nie usuwa $\text{CO}_2$**, więc samochód spalinowy z katalizatorem nadal przyczynia się do globalnego ocieplenia.'
+    focus: metal
+    state: { wnetrze: plaster, metal: true, koniec: true }
+parts:
+  - id: uklad
+    name: Układ wydechowy
+    text: Spaliny płyną z silnika przez katalizator do rury wydechowej i dalej do powietrza.
+  - id: plaster
+    name: Przekrój wkładu
+    text: Ceramiczny „plaster miodu” z tysiącami kanalików (w modelu kilkanaście). Przełącz na pustą rurę i porównaj.
+  - id: kanaly
+    name: Kanaliki i ścianki
+    text: Cienkie ścianki z ceramiki. Im więcej kanalików, tym większa powierzchnia, której dotykają spaliny.
+  - id: metal
+    name: Platyna, pallad, rod
+    text: Cieniutka warstwa metali szlachetnych na ściankach – to one przyspieszają przemiany. Po przelocie spalin jest ich tyle samo.
+  - id: spaliny
+    name: Spaliny
+    text: 'Drobiny: $\text{CO}$ (szary węgiel + czerwony tlen), $\text{NO}$ (niebieski azot + tlen), $\text{CH}_4$, $\text{O}_2$, a także $\text{CO}_2$ i $\text{H}_2\text{O}$ z silnika.'
+  - id: trucizny
+    name: Szkodliwe gazy
+    text: 'Czad $\text{CO}$, tlenki azotu ($\text{NO}$) i niespalone węglowodory ($\text{CH}_4$). Liczby: ile wpłynęło i ile wypłynęło.'
+  - id: produkty
+    name: Mniej szkodliwe gazy
+    text: '$\text{CO}_2$, para wodna i azot. Uwaga: $\text{CO}_2$ to gaz cieplarniany – na wylocie jest go więcej niż na wlocie.'
+  - id: tlen
+    name: Tlen
+    text: 'Tlen z powietrza zużywa się na ściankach na utlenianie $\text{CO}$ i węglowodorów. Atomów każdego pierwiastka jest na wylocie tyle samo co na wlocie.'
+  - id: wynik
+    name: Co się stało?
+    text: Krótkie podsumowanie przelotu.
+```
 
 ```steps
 title: Jak działa reaktor katalityczny w samochodzie?
@@ -100,6 +244,53 @@ text: |
   **Nieodnawialne źródła energii** to surowce, których zasoby na Ziemi są skończone i w skali życia człowieka nie odtwarzają się po zużyciu (węgiel kamienny, węgiel brunatny, ropa naftowa, gaz ziemny, a także uran wykorzystywany w elektrowniach jądrowych).
 
   **Odnawialne źródła energii (OZE)** to zasoby, które stale i naturalnie odnawiają się w przyrodzie w bardzo krótkim czasie – nie można ich wyczerpać codziennym użytkowaniem.
+```
+
+```scene
+model: fizyka/zrodla-energii
+title: Ile CO₂ na każdą kilowatogodzinę?
+caption: 'Emisja $\text{CO}_2$ w całym cyklu życia źródła energii (od wydobycia surowców i budowy po rozbiórkę), w gramach na $1\ \text{kWh}$. Liczby są orientacyjne. Kliknij wiersz, żeby porównać źródło z węglem.'
+height: 460
+params: { widok: emisje }
+controls:
+  - { id: pogoda, label: Zaznacz zależne od pogody, type: toggle, value: false }
+steps:
+  - title: Jedna oś dla wszystkich
+    text: 'Długość paska to emisja $\text{CO}_2$ na każdą kilowatogodzinę energii – liczona w całym cyklu życia elektrowni. Zielone paski to źródła odnawialne (OZE), fioletowe – nieodnawialne.'
+    state: { widok: emisje, wybor: '', pogoda: false }
+  - title: Paliwa kopalne
+    text: 'Węgiel: ok. $820\ \text{g}$, gaz ziemny: ok. $490\ \text{g}$ $\text{CO}_2$ na $1\ \text{kWh}$. To dwa najdłuższe paski – spalanie uwalnia węgiel zamknięty pod ziemią przez miliony lat.'
+    focus: slupki
+    state: { widok: emisje, wybor: wegiel, pogoda: false }
+  - title: Wiatr
+    text: 'Wiatr: $11\text{–}12\ \text{g/kWh}$, czyli **68–75 razy mniej** niż węgiel. Kliknij inne wiersze, żeby porównać je z węglem.'
+    state: { widok: emisje, wybor: wiatr, pogoda: false }
+  - title: Biomasa
+    text: 'Biomasa jest odnawialna, ale też ją spalamy – ok. $230\ \text{g/kWh}$. Dlatego musi pochodzić ze zrównoważonych źródeł (np. odpadów rolniczych), a nie z wycinania lasów.'
+    state: { widok: emisje, wybor: biomasa, pogoda: false }
+  - title: Uran – nieodnawialny, ale niskoemisyjny
+    text: 'Zasoby uranu są skończone, więc energetyka jądrowa jest fioletowa (nieodnawialna). Jej emisja to jednak tylko ok. $12\ \text{g/kWh}$ – tyle co wiatr.'
+    state: { widok: emisje, wybor: atom, pogoda: false }
+  - title: Haczyk – pogoda
+    text: 'Słońce i wiatr zależą od pogody i pory dnia – słońce nie świeci nocą, a wiatr nie zawsze wieje. Dlatego OZE łączy się z magazynami energii i stabilnymi źródłami bezemisyjnymi.'
+    focus: pogoda
+    state: { widok: emisje, wybor: '', pogoda: true }
+parts:
+  - id: typy
+    name: Typ źródła
+    text: 'Zielony – odnawialne (słońce, wiatr, woda, geotermia, biomasa). Fioletowy – nieodnawialne (węgiel, gaz, uran).'
+  - id: slupki
+    name: Emisja w cyklu życia
+    text: 'Gramy $\text{CO}_2$ na $1\ \text{kWh}$ energii. Jaśniejsza końcówka paska to przedział (np. fotowoltaika 40–48).'
+  - id: os
+    name: Oś emisji
+    text: Od 0 do 900 g CO₂ na kilowatogodzinę – jedna skala dla wszystkich źródeł.
+  - id: porownanie
+    name: Porównanie z węglem
+    text: Ile razy mniej CO₂ niż węgiel wytwarza wybrane źródło na każdą kilowatogodzinę.
+  - id: pogoda
+    name: Zależne od pogody
+    text: Fotowoltaika i wiatr – produkują tylko wtedy, gdy świeci słońce lub wieje wiatr. Potrzebują magazynów energii.
 ```
 
 Do najważniejszych **odnawialnych źródeł energii** należą:

@@ -74,6 +74,70 @@ Przykłady z pracowni i z kuchni:
 
 ### Metoda 3 – Czas wydzielenia określonej objętości gazu
 
+```scene
+model: chemia/szybkosc-reakcji-zderzenia
+title: Zbieramy gaz i mierzymy czas
+caption: 'Kreda reaguje z octem, a tlenek węgla(IV) wypiera wodę z odwróconego cylindra. Naciśnij **Start** i patrz na stoper, cylinder i wykres. Odczyty co 10 s pochodzą z tabeli w tej lekcji, czas w animacji biegnie szybciej, a powiększenie po lewej to model (drobiny nie są w skali).'
+height: 460
+params: { doswiadczenie: pomiar }
+controls:
+  - { id: przyrosty, label: Pokaż przyrosty co 10 s, type: toggle, value: false }
+steps:
+  - title: Zestaw do zbierania gazu
+    text: 'W kolbie kreda reaguje z octem. Rurka odprowadza gaz pod **odwrócony cylinder miarowy**, całkowicie wypełniony wodą. Pęcherzyki wypychają wodę w dół, a na skali odczytujesz objętość gazu w $\text{cm}^3$. W pracowni – okulary ochronne i fartuch.'
+    focus: cylinder
+    state: { przyrosty: false }
+  - title: Stoper rusza razem z reakcją
+    text: 'Stoper włączamy w chwili, gdy kolba zostaje zamknięta korkiem. Naciśnij **Start**: wskazówka biegnie, a w cylindrze przybywa gazu.'
+    state: { przyrosty: false }
+  - title: Co się dzieje w kolbie?
+    text: 'W powiększeniu drobiny kwasu z octu uderzają w powierzchnię kredy. Gdy zderzenie się „uda” (limonkowy błysk), powstaje pęcherzyk $\text{CO}_2$, a kredy ubywa. Szary pierścień to zwykłe odbicie.'
+    focus: zderzenia
+  - title: Czas zebrania 50 cm³
+    text: 'Przerywana żółta linia to $50\ \text{cm}^3$. W tej próbie gaz dochodzi do niej po ok. $33\ \text{s}$ – między odczytami po $30\ \text{s}$ i po $40\ \text{s}$. Im krótszy ten czas, tym szybsza reakcja.'
+    focus: wykres
+    state: { przyrosty: false, wszystkie: true }
+  - title: Odczyt co 10 sekund
+    text: 'Kropki to odczyty z tabeli: $22$, $38$, $48$, $53$, $55$ i $55\ \text{cm}^3$. Na początku krzywa jest stroma, potem coraz bardziej płaska.'
+    focus: wykres
+    state: { przyrosty: false, wszystkie: true }
+  - title: Przyrosty maleją
+    text: 'Przyrosty w kolejnych $10\ \text{s}$: $+22$, $+16$, $+10$, $+5$, $+2$ i $0\ \text{cm}^3$. Reakcja jest najszybsza na początku i zwalnia, bo ubywa substratów. Po $50\ \text{s}$ gazu już nie przybywa – reakcja dobiegła końca.'
+    focus: wykres
+    state: { przyrosty: true, wszystkie: true }
+parts:
+  - id: warunki
+    name: Reakcja i warunki
+    text: 'Kreda (węglan wapnia, $\text{CaCO}_3$) reaguje z octem. Jednym z produktów jest gaz – tlenek węgla(IV), $\text{CO}_2$.'
+  - id: kolba
+    name: Kolba z kredą i octem
+    text: Zamknięta korkiem z rurką odprowadzającą. Pęcherzyki to wydzielający się gaz.
+  - id: cylinder
+    name: Odwrócony cylinder miarowy
+    text: Napełniony wodą, wylotem w dół w krystalizatorze. Gaz zbiera się u góry i wypiera wodę – skala pokazuje jego objętość.
+  - id: stoper
+    name: Stoper
+    text: Mierzy czas od zamknięcia kolby. W animacji czas biegnie szybciej niż naprawdę.
+  - id: wykres
+    name: Wykres objętości gazu
+    text: 'Objętość $\text{CO}_2$ w czasie. Kropki – odczyty co 10 s z tabeli, przerywana linia – $50\ \text{cm}^3$.'
+  - id: drobiny
+    name: Drobiny kwasu
+    text: Fioletowe kółka w powiększeniu. To model – prawdziwe drobiny są niewyobrażalnie małe.
+  - id: energia
+    name: Dość energii
+    text: Drobiny z limonkową obwódką poruszają się najszybciej. Tylko ich zderzenie z kredą kończy się reakcją.
+  - id: powierzchnia
+    name: Powierzchnia kredy
+    text: Kwas reaguje tylko tam, gdzie styka się z kredą. W miarę reakcji bryłka maleje, aż znika.
+  - id: zderzenia
+    name: Zderzenia
+    text: 'Błysk – zderzenie skuteczne: powstaje pęcherzyk $\text{CO}_2$. Szary pierścień – drobina tylko się odbiła.'
+  - id: wynik
+    name: Wynik pomiaru
+    text: Bieżąca objętość gazu, a po pomiarze – czas zebrania 50 cm³.
+```
+
 Gdy produktem reakcji jest gaz – na przykład tlenek węgla(IV) ($\text{CO}_2$) z reakcji wapienia z octem albo wodór ($\text{H}_2$) z reakcji cynku z kwasem – można ten gaz zebrać i zmierzyć jego objętość! Mamy do tego dwa wygodne urządzenia:
 
 1. **Odwrócony cylinder miarowy z wodą** (wypieranie wody): kolbę z reakcją zamykamy korkiem z rurką odprowadzającą, której drugi koniec wprowadzamy pod zanurzony, całkowicie wypełniony wodą odwrócony cylinder miarowy w krystalizatorze. Wpływające pęcherzyki gazu wypychają wodę w dół, a na skali cylindra odczytujemy objętość zebranego gazu w $\text{cm}^3$.
