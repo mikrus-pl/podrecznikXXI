@@ -1,0 +1,316 @@
+/* ─────────────────────────────────────────────────────────────
+   Otwarcie strony głównej: scena (płótno WebGL) leży pod tekstem na całą szerokość,
+   a siatka wyznacza jej „pole” – silnik czyta jego położenie i tam ustawia kadr.
+   Szeroko: tytuł po lewej, scena po prawej. Wąsko: tytuł → scena → opis.
+   ───────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  min-height: clamp(600px, calc(100svh - 68px), 920px);
+}
+
+.hero-canvas,
+.hero-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  z-index: 0;
+  /* dół sceny (ciało planety) rozpływa się w tle strony */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 64px), transparent);
+}
+.hero-canvas {
+  /* rysunek można złapać i obrócić; pionowe przewijanie palcem działa jak zwykle */
+  touch-action: pan-y;
+  cursor: grab;
+}
+.hero-canvas:active {
+  cursor: grabbing;
+}
+.hero--off .hero-canvas {
+  display: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-rows: 1fr auto auto auto auto 1.2fr;
+  column-gap: clamp(16px, 3vw, 44px);
+  /* kliknięcia w puste miejsca przechodzą do sceny */
+  pointer-events: none;
+}
+.hero-inner > * {
+  grid-column: 1;
+  pointer-events: auto;
+}
+.hero-head {
+  grid-row: 2;
+}
+.hero-lead {
+  grid-row: 3;
+}
+.hero-actions {
+  grid-row: 4;
+}
+.hero-colophon {
+  grid-row: 5;
+}
+.hero-inner > .hero-stage {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  min-width: 0;
+  pointer-events: none;
+}
+.hero-inner > .hero-caption {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: end;
+  justify-self: center;
+  margin-bottom: clamp(14px, 2.6vh, 30px);
+}
+
+/* ───── tytuł ───── */
+
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  line-height: 0.92;
+}
+.hero-brand-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 5.5vw, 76px);
+  letter-spacing: -0.045em;
+  color: var(--text);
+}
+.hero-brand-xxi {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(48px, 6.5vw, 90px);
+  letter-spacing: -0.055em;
+  color: var(--lime);
+}
+.hero-promise {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.7vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  text-wrap: balance;
+}
+.hero-lead {
+  margin-top: 20px;
+  max-width: 50ch;
+  font-size: clamp(15.5px, 1.2vw, 17px);
+  line-height: 1.62;
+  color: #c5c3d8;
+}
+.hero-actions {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+}
+.hero-text-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 3px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.hero-text-link:hover {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.hero-colophon {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  max-width: 50ch;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.hero-colophon strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ───── podpis rysunku („Rys. 1”) – jak w podręczniku, tylko prowadzi do lekcji ───── */
+
+.hero-caption {
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.hero-caption-link {
+  --el: var(--lime);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 8px 16px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(9, 10, 17, 0.9);
+  transition: border-color 0.15s, background 0.15s;
+}
+.hero-caption-link:hover {
+  border-color: color-mix(in srgb, var(--el) 55%, var(--border-strong));
+  background: #10121c;
+}
+.hero-caption-sym {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--el);
+  background: color-mix(in oklab, var(--el) 13%, #0d0f17);
+  border: 1px solid color-mix(in oklab, var(--el) 30%, transparent);
+}
+.hero-caption-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.hero-caption-title {
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--text);
+}
+.hero-caption-title strong {
+  font-weight: 650;
+}
+.hero-caption-fig {
+  margin-right: 8px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.hero-caption-note {
+  color: var(--muted);
+}
+.hero-caption-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.hero-caption-go {
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.hero-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+}
+.hero-dot::before {
+  content: "";
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.26);
+  transition: background 0.2s, width 0.2s;
+}
+.hero-dot:hover::before {
+  background: rgba(255, 255, 255, 0.6);
+}
+.hero-dot[aria-pressed="true"]::before {
+  width: 22px;
+  background: var(--lime);
+}
+.hero-pause {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  transition: color 0.15s, border-color 0.15s;
+}
+.hero-pause:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* ───── wąsko: tytuł → przyciski → scena → podpis → opis ───── */
+
+@media (max-width: 1020px) {
+  .hero {
+    min-height: 0;
+  }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .hero-inner > .hero-stage,
+  .hero-inner > .hero-caption {
+    grid-column: 1;
+  }
+  .hero-head {
+    grid-row: 1;
+    padding-top: clamp(22px, 5vw, 44px);
+  }
+  .hero-actions {
+    grid-row: 2;
+    margin-top: 20px;
+  }
+  .hero-inner > .hero-stage {
+    grid-row: 3;
+    height: clamp(330px, 50svh, 580px);
+  }
+  .hero-inner > .hero-caption {
+    grid-row: 4;
+    align-self: start;
+    margin: 6px 0 0;
+  }
+  .hero-lead {
+    grid-row: 5;
+    margin-top: 26px;
+  }
+  .hero-colophon {
+    grid-row: 6;
+    margin-top: 22px;
+    margin-bottom: clamp(40px, 8vw, 64px);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-caption-title {
+    font-size: 13.5px;
+  }
+  .hero-caption-note {
+    display: none;
+  }
+}

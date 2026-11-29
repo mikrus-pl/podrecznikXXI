@@ -39,7 +39,7 @@ export function Layout() {
       <a href="#main" className="sr-only">
         Przejdź do treści
       </a>
-      <CosmicBackground />
+      <CosmicBackground quiet={location.pathname.startsWith("/lekcja/")} />
       <header className="topbar">
         <div className="page topbar-inner">
           <Logo />

@@ -4,6 +4,7 @@ import { gradeLabel, plural, toRoman, type CuratedTextbookSummary, type SchoolId
 import { ElementTile } from "../components/ElementTile";
 import { HomeDemo } from "../components/HomeDemo";
 import { MANIFEST } from "../content/manifest";
+import { HomeHero } from "../hero/HomeHero";
 import { useCatalog, useGlossary } from "../lib/api";
 import { subjectTint } from "../lib/color";
 import { useDocumentTitle } from "../lib/hooks";
@@ -92,46 +93,13 @@ export function HomePage() {
 
   return (
     <div className="home">
-      {/* ───── 1. Otwarcie: mocna typografia Unbounded + prawdziwy interaktywny stolik ───── */}
-      <section className="hero-band">
-        <div className="page hero-grid">
-          <div className="hero-copy">
-            <h1 className="hero-brand">
-              <span className="hero-brand-word">Podręcznik</span>
-              <span className="hero-brand-xxi" data-text="XXI">
-                XXI
-              </span>
-            </h1>
-
-            <p className="hero-promise">w którym wreszcie widać, jak to działa.</p>
-
-            <p className="hero-lead">
-              Darmowy, otwarty podręcznik matematyki, fizyki, chemii i biologii dla szkoły podstawowej i liceum – bez
-              logowania, bez reklam i w zgodzie z polską podstawą programową. Z ruchomymi modelami i słownikiem pojęć
-              od podstaw, dla każdego we własnym tempie.
-            </p>
-
-            <div className="hero-actions">
-              <a href="#podreczniki" className="btn btn-primary hero-btn-rect">
-                Wybierz klasę <span className="arrow">↓</span>
-              </a>
-              <a href="#manifest" className="hero-text-link">
-                Przeczytaj manifest
-              </a>
-            </div>
-
-            <p className="hero-colophon">
-              Dziś gotowych jest <strong>{data ? data.stats.lessonsWithContent : 609}</strong> lekcji,{" "}
-              <strong>{data ? data.stats.lessonsWithScene : 564}</strong> interaktywnych scen i{" "}
-              <strong>{glossary ? glossary.entries.length : 100}</strong> haseł w słowniku od podstaw.
-            </p>
-          </div>
-
-          <div className="hero-workbench">
-            <HomeDemo />
-          </div>
-        </div>
-      </section>
+      {/* ───── 1. Otwarcie: żywa scena (dziecko, robot, książka i rysunki z lekcji) pod tytułem ───── */}
+      <HomeHero
+        lessons={data ? data.stats.lessonsWithContent : 609}
+        scenes={data ? data.stats.lessonsWithScene : 564}
+        terms={glossary ? glossary.entries.length : 100}
+        subjects={subjectById}
+      />
 
       {/* ───── 2. Powrót do ostatnio otwartej lekcji (wyłącznie lokalnie, tylko gdy istnieje) ───── */}
       {lastLesson && (
@@ -149,7 +117,34 @@ export function HomePage() {
         </section>
       )}
 
-      {/* ───── 3. Półka gotowych podręczników – bezpośrednie wejście klasą i przedmiotem ───── */}
+      {/* ───── 3. Próbki lekcji: nie opis, tylko prawdziwe, działające fragmenty ───── */}
+      <section className="try-section" aria-labelledby="zobacz">
+        <div className="page try-grid">
+          <div className="try-copy">
+            <h2 id="zobacz">Zobacz na własne oczy</h2>
+            <p className="muted">
+              To nie zrzuty ekranu, tylko trzy działające fragmenty lekcji. Przesuń suwak, kliknij wycinek koła, najedź
+              na podkreślone słowo – tak wygląda w środku każdy temat.
+            </p>
+            <ol className="try-steps">
+              <li>
+                <strong>Najpierw ruch.</strong> Zmieniasz jedną rzecz i od razu widzisz, co z tego wynika.
+              </li>
+              <li>
+                <strong>Potem nazwa.</strong> Pojęcie i wzór pojawiają się, gdy wiadomo już, co opisują.
+              </li>
+              <li>
+                <strong>Na końcu sprawdzenie.</strong> Krótkie zadania pokazują, czy to naprawdę zostało w głowie.
+              </li>
+            </ol>
+          </div>
+          <div className="try-demo">
+            <HomeDemo />
+          </div>
+        </div>
+      </section>
+
+      {/* ───── 4. Półka gotowych podręczników – bezpośrednie wejście klasą i przedmiotem ───── */}
       <section id="podreczniki" className="shelf-section">
         <div className="page">
           <div className="shelf-head">
@@ -288,7 +283,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ───── 4. Manifest projektu – spokojna, redakcyjna część strony (Newsreader) ───── */}
+      {/* ───── 5. Manifest projektu – spokojna, redakcyjna część strony (Newsreader) ───── */}
       <section id="manifest" className="manifest-band" aria-labelledby="manifest-title">
         <div className="page manifest-layout">
           <aside className="manifest-aside">
@@ -318,7 +313,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ───── 5. Jak to uczy – czysta, dwukolumnowa specyfikacja ───── */}
+      {/* ───── 6. Jak to uczy – czysta, dwukolumnowa specyfikacja ───── */}
       <section className="principles-section" aria-labelledby="jak-uczy">
         <div className="page">
           <div className="principles-head">
@@ -370,7 +365,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ───── 6. Element pomocniczy: Tabela przedmiotów + konfigurator krok po kroku ───── */}
+      {/* ───── 7. Element pomocniczy: Tabela przedmiotów + konfigurator krok po kroku ───── */}
       <section className="aux-section" aria-labelledby="tabela-przedmiotow">
         <div className="page">
           <div className="aux-head">
@@ -441,7 +436,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ───── 7. Spokojne domknięcie (bez krzykliwej karty z gradientem) ───── */}
+      {/* ───── 8. Spokojne domknięcie (bez krzykliwej karty z gradientem) ───── */}
       <section className="closing-band">
         <div className="page closing-inner">
           <div>

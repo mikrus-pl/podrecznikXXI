@@ -1,0 +1,605 @@
+/**
+ * Silnik sceny otwarcia: kilkadziesiąt tysięcy cząstek w czystym WebGL (bez three.js – strona startowa
+ * ma zostać lekka; pilnuje tego `npm run check:bundle`).
+ *
+ * Co się dzieje:
+ *  - na małej planecie stoją dziecko i robot, między nimi leży otwarta książka;
+ *  - z książki wychodzi snop światła i układa się w kolejne rysunki z lekcji (atom, DNA, ułamek…);
+ *  - przemiana rysunku w rysunek to wir tych samych cząstek – nic nie znika, wiedza się przebudowuje.
+ *
+ * Oszczędność: animacja liczy się w shaderze, pętla staje, gdy sceny nie widać (zakładka w tle, przewinięcie),
+ * słabszy sprzęt rysuje mniej cząstek i w niższej rozdzielczości, a przy „ogranicz ruch” jest jedna klatka.
+ */
+import type { Cloud } from "./cloud";
+import { scatterForm, type HeroForm } from "./forms";
+import { ID3, lensShift, lookAt, mul3, mul4, mulberry32, perspective, rotX, rotY, type M3, type V3 } from "./math";
+import { PLANET_VERT, planetFrag, POINTS_FRAG, POINTS_VERT } from "./shaders";
+import { BEAM, beam, book, dust, DUST_BOX, ground, groundY, kid, robot, WORLD } from "./stage";
+
+export interface StageRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface HeroEngineOptions {
+  forms: HeroForm[];
+  reducedMotion: boolean;
+  /** `settled` = rysunek już ułożony; false = właśnie zaczął się układać. */
+  onForm(index: number, settled: boolean): void;
+  onFail(): void;
+}
+
+const FOV = (28 * Math.PI) / 180;
+const TAN = Math.tan(FOV / 2);
+/** Górna granica kadru (nad rysunkiem) i połowa szerokości, którą scena musi zmieścić. */
+const VIEW_TOP = 4.02;
+const VIEW_HALF_W = 1.8;
+const HOLD = 6.4;
+const MORPH = 2.6;
+const INTRO = 3.4;
+
+const COUNTS = { form: 30000, kid: 9000, robot: 9000, book: 3400, beam: 1500, ground: 6500, dust: 7000 };
+const MAX_COUNT = COUNTS.form;
+
+interface Layer {
+  buf: WebGLBuffer;
+  count: number;
+}
+
+/** Płótna, którym odłożyliśmy zwolnienie kontekstu (odświeżanie modułów w trybie deweloperskim używa tego samego płótna). */
+const pendingLoss = new WeakMap<HTMLCanvasElement, number>();
+
+export class HeroEngine {
+  private gl: WebGLRenderingContext;
+  private points: WebGLProgram;
+  private planet: WebGLProgram;
+  private pu: Record<string, WebGLUniformLocation | null> = {};
+  private lu: Record<string, WebGLUniformLocation | null> = {};
+  private quad: WebGLBuffer;
+  private seed: WebGLBuffer;
+  private formLayers = new Map<number, Layer>();
+  private scatter: Layer;
+  private stageLayers: Record<"kid" | "robot" | "book" | "beam" | "ground" | "dust", Layer>;
+
+  private raf = 0;
+  private visible = false;
+  private playing = true;
+  private destroyed = false;
+  private last = 0;
+  private t = 0;
+  private introT = 0;
+  private from = -1;
+  private to = 0;
+  private morph = 0;
+  private morphing = true;
+  private hold = HOLD;
+  private pending: number | null = null;
+  private flash = 0;
+  private idle = 0;
+
+  private cssW = 1;
+  private cssH = 1;
+  private dpr = 1;
+  private stage: StageRect | null = null;
+  private floor = 1.02;
+  private quality: number;
+  private dprCap: number;
+  private slow = 0;
+  private frames = 0;
+  private ema = 16;
+
+  private ptrX = 0;
+  private ptrY = 0;
+  private camX = 0;
+  private camY = 0;
+  private dragYaw = 0;
+  private dragPitch = 0;
+  private dragVel = 0;
+  private dragging = false;
+
+  constructor(
+    private canvas: HTMLCanvasElement,
+    private opts: HeroEngineOptions,
+  ) {
+    const wait = pendingLoss.get(canvas);
+    if (wait !== undefined) {
+      window.clearTimeout(wait);
+      pendingLoss.delete(canvas);
+    }
+    const gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+    if (!gl || gl.isContextLost()) throw new Error("WebGL niedostępny");
+    this.gl = gl;
+
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const small = Math.min(window.innerWidth, window.innerHeight) < 700;
+    const weak = (navigator.hardwareConcurrency ?? 8) <= 4;
+    this.quality = coarse || small ? 0.5 : weak ? 0.65 : 1;
+    this.dprCap = this.quality < 1 ? 1.75 : 2;
+
+    this.points = this.program(POINTS_VERT, POINTS_FRAG, ["aA", "aB", "aMA", "aMB", "aSeed"]);
+    this.planet = this.program(PLANET_VERT, planetFrag(Boolean(gl.getExtension("OES_standard_derivatives"))), ["aP"]);
+    for (const n of [
+      "uViewProj", "uRotA", "uRotB", "uOrigin", "uScale", "uMorph", "uChaos", "uIntro", "uTime", "uPx", "uFocus", "uAperture",
+      "uGain", "uSize", "uMinPx", "uPulse", "uFlash", "uCam", "uPlanet", "uLight", "uKey", "uFalloff", "uAmbient", "uSolid", "uWrapMin", "uWrapSize", "uDrift",
+    ])
+      this.pu[n] = gl.getUniformLocation(this.points, n);
+    for (const n of ["uCam", "uFwd", "uRight", "uUp", "uTan", "uShift", "uPlanet", "uLight", "uBeam", "uBeamGain", "uPxAngle", "uHalo", "uFade", "uTime", "uShadow"])
+      this.lu[n] = gl.getUniformLocation(this.planet, n);
+
+    this.quad = this.buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]));
+    const rs = mulberry32(7);
+    const seeds = new Float32Array(MAX_COUNT * 4);
+    for (let i = 0; i < seeds.length; i++) seeds[i] = rs();
+    this.seed = this.buffer(seeds);
+
+    const up = (c: Cloud): Layer => ({ buf: this.buffer(c.data), count: c.count });
+    this.scatter = up(scatterForm(COUNTS.form, mulberry32(11)));
+    this.stageLayers = {
+      kid: up(kid(COUNTS.kid, mulberry32(21))),
+      robot: up(robot(COUNTS.robot, mulberry32(22))),
+      book: up(book(COUNTS.book, mulberry32(23))),
+      beam: up(beam(COUNTS.beam, mulberry32(24))),
+      ground: up(ground(COUNTS.ground, mulberry32(25))),
+      dust: up(dust(COUNTS.dust, mulberry32(26))),
+    };
+    this.formLayer(0);
+
+    if (opts.reducedMotion) {
+      // bez ruchu: od razu gotowy pierwszy rysunek, jedna klatka
+      this.introT = 1;
+      this.from = 0;
+      this.morphing = false;
+      this.playing = false;
+      this.t = 9.3;
+      opts.onForm(0, true);
+    } else opts.onForm(0, false);
+
+    canvas.addEventListener("webglcontextlost", this.onLost);
+    canvas.addEventListener("pointerdown", this.onDown);
+    window.addEventListener("pointermove", this.onMove, { passive: true });
+    window.addEventListener("pointerup", this.onUp, { passive: true });
+    window.addEventListener("pointercancel", this.onUp, { passive: true });
+    document.addEventListener("visibilitychange", this.onVisibility);
+  }
+
+  /* ───────────────────────── sterowanie z zewnątrz ───────────────────────── */
+
+  /**
+   * Rozmiar płótna (piksele CSS), miejsce sceny w jego obrębie i `floor` – ile gruntu (w jednostkach świata)
+   * ma być widać pod stopami postaci przy dolnej krawędzi pola sceny.
+   */
+  resize(cssW: number, cssH: number, stage: StageRect, floor = 1.02) {
+    this.cssW = Math.max(1, cssW);
+    this.cssH = Math.max(1, cssH);
+    this.stage = stage;
+    this.floor = floor;
+    this.applySize();
+    this.render();
+  }
+
+  setVisible(v: boolean) {
+    this.visible = v;
+    this.kick();
+  }
+
+  /** Pauza zamraża całą scenę (animacja trwa dłużej niż 5 s, więc musi dać się zatrzymać). */
+  setPlaying(p: boolean) {
+    if (this.opts.reducedMotion) return;
+    this.playing = p;
+    this.kick();
+  }
+
+  goTo(index: number) {
+    if (index === this.to && (this.morphing || this.from === this.to)) return;
+    if (!this.playing) {
+      // zatrzymana lub bez ruchu: podmieniamy rysunek od razu
+      this.formLayer(index);
+      this.from = this.to = index;
+      this.morphing = false;
+      this.morph = 0;
+      this.opts.onForm(index, true);
+      this.render();
+      return;
+    }
+    if (this.morphing) this.pending = index;
+    else this.startMorph(index);
+  }
+
+  destroy() {
+    this.destroyed = true;
+    cancelAnimationFrame(this.raf);
+    const { canvas, gl } = this;
+    canvas.removeEventListener("webglcontextlost", this.onLost);
+    canvas.removeEventListener("pointerdown", this.onDown);
+    window.removeEventListener("pointermove", this.onMove);
+    window.removeEventListener("pointerup", this.onUp);
+    window.removeEventListener("pointercancel", this.onUp);
+    document.removeEventListener("visibilitychange", this.onVisibility);
+    for (const l of [this.scatter, ...Object.values(this.stageLayers), ...this.formLayers.values()]) gl.deleteBuffer(l.buf);
+    gl.deleteBuffer(this.quad);
+    gl.deleteBuffer(this.seed);
+    gl.deleteProgram(this.points);
+    gl.deleteProgram(this.planet);
+    // kontekst zwalniamy z opóźnieniem: przeglądarka ma limit kontekstów, a to samo płótno może zaraz wrócić
+    pendingLoss.set(
+      canvas,
+      window.setTimeout(() => gl.getExtension("WEBGL_lose_context")?.loseContext(), 1200),
+    );
+  }
+
+  /* ───────────────────────── zasoby ───────────────────────── */
+
+  private program(vs: string, fs: string, attribs: string[]): WebGLProgram {
+    const gl = this.gl;
+    const mk = (type: number, src: string) => {
+      const s = gl.createShader(type)!;
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(`Shader: ${gl.getShaderInfoLog(s) ?? ""}`);
+      return s;
+    };
+    const p = gl.createProgram()!;
+    const v = mk(gl.VERTEX_SHADER, vs);
+    const f = mk(gl.FRAGMENT_SHADER, fs);
+    gl.attachShader(p, v);
+    gl.attachShader(p, f);
+    attribs.forEach((a, i) => gl.bindAttribLocation(p, i, a));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(`Program: ${gl.getProgramInfoLog(p) ?? ""}`);
+    gl.deleteShader(v);
+    gl.deleteShader(f);
+    return p;
+  }
+
+  private buffer(data: Float32Array): WebGLBuffer {
+    const gl = this.gl;
+    const b = gl.createBuffer()!;
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    return b;
+  }
+
+  /** Bufor rysunku – budowany przy pierwszym użyciu (kolejny przygotowujemy w wolnej chwili). */
+  private formLayer(i: number): Layer {
+    let l = this.formLayers.get(i);
+    if (!l) {
+      const c = this.opts.forms[i]!.build(COUNTS.form, mulberry32(100 + i));
+      l = { buf: this.buffer(c.data), count: c.count };
+      this.formLayers.set(i, l);
+    }
+    return l;
+  }
+
+  private applySize() {
+    const { canvas, gl } = this;
+    let dpr = Math.min(window.devicePixelRatio || 1, this.dprCap);
+    // bardzo duże płótna (monitor 4K) rysujemy w nieco niższej rozdzielczości – cząstki i tak są miękkie
+    const maxPixels = 3.4e6;
+    if (this.cssW * this.cssH * dpr * dpr > maxPixels) dpr = Math.sqrt(maxPixels / (this.cssW * this.cssH));
+    this.dpr = dpr;
+    const w = Math.round(this.cssW * dpr);
+    const h = Math.round(this.cssH * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    gl.viewport(0, 0, w, h);
+  }
+
+  /* ───────────────────────── pętla ───────────────────────── */
+
+  private get running() {
+    return this.visible && this.playing && !this.destroyed && !document.hidden;
+  }
+
+  private kick() {
+    cancelAnimationFrame(this.raf);
+    if (this.running) {
+      this.last = 0;
+      this.raf = requestAnimationFrame(this.tick);
+    } else this.render();
+  }
+
+  /** Jedna klatka na żądanie (scena zatrzymana, a zmienił się rozmiar albo ustawienie kursora). */
+  private render() {
+    if (this.destroyed || this.running) return;
+    cancelAnimationFrame(this.raf);
+    this.raf = requestAnimationFrame(() => {
+      this.settlePointer(1);
+      this.draw();
+    });
+  }
+
+  private tick = (now: number) => {
+    if (!this.running) return;
+    const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
+    if (this.last) this.watch(now - this.last);
+    this.last = now;
+    this.update(dt);
+    this.draw();
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  /** Gdy klatki trwają za długo, rysujemy mniej cząstek i w niższej rozdzielczości (bez powrotu w górę). */
+  private watch(ms: number) {
+    if (this.introT < 1 || this.slow >= 3) return;
+    this.ema += (ms - this.ema) * 0.05;
+    if (++this.frames < 90) return;
+    this.frames = 0;
+    if (this.ema > 23) {
+      this.slow++;
+      this.quality = Math.max(0.3, this.quality * 0.72);
+      this.dprCap = Math.max(1, this.dprCap - 0.4);
+      this.ema = 16;
+      this.applySize();
+    }
+  }
+
+  private update(dt: number) {
+    this.t += dt;
+    if (this.introT < 1) this.introT = Math.min(1, this.introT + dt / INTRO);
+    this.flash *= Math.exp(-dt * 2.6);
+    this.settlePointer(1 - Math.exp(-dt * 3.2));
+
+    if (this.morphing) {
+      // pierwsza przemiana (z rozsypanych gwiazd) jest częścią wejścia i trwa dłużej
+      const dur = this.from < 0 ? INTRO * 0.82 : MORPH;
+      this.morph += dt / dur;
+      if (this.morph >= 1) {
+        this.from = this.to;
+        this.morph = 0;
+        this.morphing = false;
+        this.hold = HOLD;
+        this.flash = 1;
+        this.opts.onForm(this.to, true);
+        if (this.pending !== null && this.pending !== this.to) this.hold = 0.35;
+        // następny rysunek budujemy zawczasu, żeby start przemiany nie zacinał
+        const next = (this.to + 1) % this.opts.forms.length;
+        this.idle = window.setTimeout(() => !this.destroyed && this.formLayer(next), 900);
+      }
+    } else {
+      this.hold -= dt;
+      if (this.hold <= 0) {
+        const next = this.pending ?? (this.to + 1) % this.opts.forms.length;
+        this.pending = null;
+        if (next !== this.to) this.startMorph(next);
+        else this.hold = HOLD;
+      }
+    }
+
+    if (!this.dragging) {
+      this.dragYaw += this.dragVel * dt;
+      this.dragVel *= Math.exp(-dt * 2.4);
+      this.dragPitch *= Math.exp(-dt * 0.9);
+    }
+  }
+
+  private startMorph(index: number) {
+    window.clearTimeout(this.idle);
+    this.formLayer(index);
+    this.to = index;
+    this.morph = 0;
+    this.morphing = true;
+    this.opts.onForm(index, false);
+  }
+
+  private settlePointer(k: number) {
+    this.camX += (this.ptrX - this.camX) * k;
+    this.camY += (this.ptrY - this.camY) * k;
+  }
+
+  /* ───────────────────────── rysowanie ───────────────────────── */
+
+  private draw() {
+    const { gl } = this;
+    if (gl.isContextLost()) return;
+    const W = this.cssW;
+    const H = this.cssH;
+    const st = this.stage ?? { x: 0, y: 0, w: W, h: H };
+
+    // kamera: tak daleko, żeby scena zmieściła się w swoim polu; obraz przesunięty „obiektywem” na środek pola
+    const ext = VIEW_TOP + this.floor;
+    const dist = Math.max((ext * H) / st.h, (2 * VIEW_HALF_W * H) / st.w) / (2 * TAN);
+    const target: V3 = [0, (VIEW_TOP - this.floor) / 2, 0];
+    const yaw = -this.camX * 0.075;
+    const pitch = Math.asin(-0.14 / dist) + this.camY * 0.035;
+    const eye: V3 = [
+      target[0] + dist * Math.sin(yaw) * Math.cos(pitch),
+      target[1] + dist * Math.sin(pitch),
+      target[2] + dist * Math.cos(yaw) * Math.cos(pitch),
+    ];
+    const cam = lookAt(eye, target, [0, 1, 0]);
+    const aspect = W / H;
+    const shiftX = (st.x + st.w / 2 - W / 2) / (W / 2);
+    const shiftY = -(st.y + st.h / 2 - H / 2) / (H / 2);
+    const viewProj = lensShift(mul4(perspective(FOV, aspect, 0.2, 400), cam.view), shiftX, shiftY);
+
+    const hPx = H * this.dpr;
+    const uPx = hPx / (2 * TAN);
+    const pxPerUnit = H / (2 * TAN) / dist; // piksele CSS na jednostkę świata w płaszczyźnie sceny
+    const thin = 1 / Math.sqrt(this.quality);
+    const sizeBoost = Math.min(1.45, Math.max(1, Math.sqrt(150 / pxPerUnit)));
+    const size = 0.0122 * thin * sizeBoost;
+    const planet: [number, number, number, number] = [0, -WORLD.planetR, 0, WORLD.planetR];
+    const F = WORLD.form;
+
+    const intro = this.introT;
+    const ease = (x: number) => x * x * (3 - 2 * x);
+    const stageIn = this.opts.reducedMotion ? 1 : Math.min(1, intro / 0.72);
+    const planetIn = ease(Math.min(1, intro / 0.5));
+    const beamIn = ease(Math.max(0, Math.min(1, (intro - 0.55) / 0.45)));
+    const busy = this.morphing ? Math.sin(Math.PI * Math.min(1, this.morph)) : 0;
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+
+    // ── planeta ──
+    gl.useProgram(this.planet);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    for (let i = 1; i < 5; i++) gl.disableVertexAttribArray(i);
+    gl.enableVertexAttribArray(0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.quad);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const lu = this.lu;
+    gl.uniform3fv(lu.uCam!, eye);
+    gl.uniform3fv(lu.uFwd!, cam.fwd);
+    gl.uniform3fv(lu.uRight!, cam.right);
+    gl.uniform3fv(lu.uUp!, cam.up);
+    gl.uniform2f(lu.uTan!, TAN * aspect, TAN);
+    gl.uniform2f(lu.uShift!, shiftX, shiftY);
+    gl.uniform4fv(lu.uPlanet!, planet);
+    gl.uniform4f(lu.uLight!, F[0], F[1], F[2], 0.62 * beamIn * (1 + 0.5 * this.flash + 0.3 * busy));
+    gl.uniform4f(lu.uBeam!, BEAM.y0, BEAM.y1, BEAM.r0, BEAM.spread);
+    gl.uniform1f(lu.uBeamGain!, beamIn * (0.34 + 0.3 * busy + 0.2 * this.flash));
+    gl.uniform1f(lu.uPxAngle!, (2 * TAN) / hPx);
+    gl.uniform1f(lu.uHalo!, Math.max(4, pxPerUnit * 0.07) * this.dpr);
+    gl.uniform1f(lu.uFade!, planetIn);
+    gl.uniform1f(lu.uTime!, this.t);
+    gl.uniform3fv(lu.uShadow!, [WORLD.kidX, 0, 0.24 * stageIn, WORLD.robotX, 0, 0.24 * stageIn, 0, 0, 0.36 * stageIn]);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    // ── cząstki ──
+    gl.useProgram(this.points);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    for (let i = 0; i < 5; i++) gl.enableVertexAttribArray(i);
+    const pu = this.pu;
+    gl.uniformMatrix4fv(pu.uViewProj!, false, viewProj);
+    gl.uniform3fv(pu.uCam!, eye);
+    gl.uniform4fv(pu.uPlanet!, planet);
+    gl.uniform1f(pu.uTime!, this.t);
+    gl.uniform1f(pu.uPx!, uPx);
+    gl.uniform1f(pu.uFocus!, dist);
+    gl.uniform1f(pu.uSize!, size);
+    gl.uniform1f(pu.uMinPx!, 1.3);
+    gl.uniform3f(pu.uKey!, -0.42, 0.74, 0.52);
+    gl.uniform3fv(pu.uWrapSize!, DUST_BOX.size);
+    gl.uniform3f(pu.uDrift!, 0.05, 0.012, 0.03);
+
+    const layer = (
+      a: Layer,
+      b: Layer,
+      o: {
+        rotA?: M3;
+        rotB?: M3;
+        origin?: V3;
+        morph?: number;
+        chaos?: number;
+        intro?: number;
+        gain: number;
+        aperture?: number;
+        pulse?: number;
+        flash?: number;
+        light?: number;
+        falloff?: number;
+        ambient?: number;
+        solid?: [number, number];
+        wrap?: boolean;
+        sizeMul?: number;
+      },
+    ) => {
+      gl.bindBuffer(gl.ARRAY_BUFFER, a.buf);
+      gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 32, 0);
+      gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, 16);
+      gl.bindBuffer(gl.ARRAY_BUFFER, b.buf);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 32, 0);
+      gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 32, 16);
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.seed);
+      gl.vertexAttribPointer(4, 4, gl.FLOAT, false, 16, 0);
+      gl.uniformMatrix3fv(pu.uRotA!, false, o.rotA ?? ID3);
+      gl.uniformMatrix3fv(pu.uRotB!, false, o.rotB ?? o.rotA ?? ID3);
+      gl.uniform3fv(pu.uOrigin!, o.origin ?? [0, 0, 0]);
+      gl.uniform1f(pu.uScale!, 1);
+      gl.uniform1f(pu.uMorph!, o.morph ?? 0);
+      gl.uniform1f(pu.uChaos!, o.chaos ?? 0);
+      gl.uniform1f(pu.uIntro!, o.intro ?? 1);
+      gl.uniform1f(pu.uGain!, o.gain);
+      gl.uniform1f(pu.uAperture!, o.aperture ?? 0.045);
+      gl.uniform1f(pu.uPulse!, o.pulse ?? 1);
+      gl.uniform1f(pu.uFlash!, o.flash ?? 0);
+      gl.uniform4f(pu.uLight!, F[0], F[1], F[2], o.light ?? 0);
+      gl.uniform1f(pu.uFalloff!, o.falloff ?? 0);
+      gl.uniform1f(pu.uAmbient!, o.ambient ?? 0.1);
+      gl.uniform2fv(pu.uSolid!, o.solid ?? [0, 0]);
+      gl.uniform4f(pu.uWrapMin!, DUST_BOX.min[0], DUST_BOX.min[1], DUST_BOX.min[2], o.wrap ? 1 : 0);
+      if (o.sizeMul) gl.uniform1f(pu.uSize!, size * o.sizeMul);
+      gl.drawArrays(gl.POINTS, 0, Math.floor(a.count * this.quality));
+      if (o.sizeMul) gl.uniform1f(pu.uSize!, size);
+    };
+
+    const s = this.stageLayers;
+    const lit = beamIn * (1 + 0.3 * this.flash);
+    layer(s.dust, s.dust, { gain: 0.5, aperture: 0.2, wrap: true, sizeMul: 1.15 });
+    layer(s.ground, s.ground, { gain: 0.5, light: 2.4 * lit, falloff: 0.55 });
+    layer(s.beam, s.beam, { gain: (0.3 + 0.5 * busy) * beamIn, pulse: 0.5 });
+    layer(s.book, s.book, { gain: 0.16 + 0.26 * beamIn, intro: stageIn, sizeMul: 0.8 });
+    const figure = { light: 2.2 * (0.3 + 0.7 * lit), falloff: 0.09, ambient: 0.4, intro: stageIn, sizeMul: 0.92, solid: [1, 1] as [number, number] };
+    layer(s.kid, s.kid, { ...figure, gain: 0.66, flash: this.flash * 0.5 });
+    layer(s.robot, s.robot, { ...figure, gain: 0.44 });
+
+    const drag = mul3(rotX(this.dragPitch), rotY(this.dragYaw));
+    const forms = this.opts.forms;
+    const a = this.from < 0 ? this.scatter : this.formLayer(this.from);
+    const b = this.formLayer(this.to);
+    layer(a, b, {
+      rotA: this.from < 0 ? ID3 : mul3(drag, forms[this.from]!.rot(this.t)),
+      rotB: mul3(drag, forms[this.to]!.rot(this.t)),
+      origin: this.from < 0 && !this.morphing ? [0, 0, 0] : F,
+      morph: this.morphing ? this.morph : 0,
+      chaos: this.from < 0 ? 0.7 : 1,
+      gain: 0.6,
+      ambient: 0.22,
+      solid: [this.from < 0 ? 0 : 1, 1],
+      flash: this.flash * 0.45,
+    });
+  }
+
+  /* ───────────────────────── zdarzenia ───────────────────────── */
+
+  private onLost = (e: Event) => {
+    e.preventDefault();
+    cancelAnimationFrame(this.raf);
+    if (!this.destroyed) this.opts.onFail();
+  };
+
+  private onVisibility = () => this.kick();
+
+  private lastX = 0;
+  private lastY = 0;
+
+  private onDown = (e: PointerEvent) => {
+    if (e.button !== 0) return;
+    this.dragging = true;
+    this.dragVel = 0;
+    this.lastX = e.clientX;
+    this.lastY = e.clientY;
+  };
+
+  private onMove = (e: PointerEvent) => {
+    const r = this.canvas.getBoundingClientRect();
+    if (e.pointerType === "mouse" && r.width > 0) {
+      this.ptrX = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      this.ptrY = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    }
+    if (this.dragging) {
+      const dx = e.clientX - this.lastX;
+      const dy = e.clientY - this.lastY;
+      this.lastX = e.clientX;
+      this.lastY = e.clientY;
+      this.dragYaw += dx * 0.008;
+      this.dragPitch = Math.max(-0.9, Math.min(0.9, this.dragPitch + dy * 0.005));
+      this.dragVel = dx * 0.4;
+    }
+    if (!this.running && this.visible) this.render();
+  };
+
+  private onUp = () => {
+    this.dragging = false;
+  };
+}
+
+/** Pozycje (w układzie świata) przydatne do rysunku zastępczego i testów kadru. */
+export const SCENE_ANCHORS = { form: WORLD.form, book: [0, groundY(0, 0), 0] as V3 };
