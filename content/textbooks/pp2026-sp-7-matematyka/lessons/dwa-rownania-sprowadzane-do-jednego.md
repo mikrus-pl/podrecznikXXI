@@ -17,6 +17,57 @@ Spójrz na taką zagadkę:
 
 > Suma dwóch liczb wynosi $30$, a druga liczba jest o $3$ większa od podwojonej pierwszej liczby. Jakie to liczby?
 
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Dwa równania → jedno'
+caption: 'Wyrażenie wyznaczone z jednego równania wjeżdża – w nawiasie – w miejsce litery w drugim. Klikaj „dalej”.'
+height: 470
+params: { tryb: etapy, rownanie: liczby }
+controls:
+  - id: rownanie
+    label: Przykład
+    type: choice
+    options:
+      - { value: liczby, label: 'dwie liczby (suma 30)' }
+      - { value: bilety, label: 'bilety do kina' }
+      - { value: kury, label: 'kury i króliki' }
+steps:
+  - title: Dwa zdania – dwa równania
+    text: 'Suma liczb to $30$: $x + y = 30$. Druga liczba to podwojona pierwsza i jeszcze $3$: $y = 2x + 3$.'
+    state: { rownanie: liczby, etap: 0 }
+  - title: Podstawiamy
+    text: 'Drugie równanie mówi, czym jest $y$. Wstawiamy $(2x + 3)$ w miejsce $y$ – w nawiasie.'
+    state: { rownanie: liczby, etap: 1 }
+  - title: Jedno równanie z jedną niewiadomą
+    text: '$x + 2x = 3x$, a $3$ zostaje: $3x + 3 = 30$.'
+    state: { rownanie: liczby, etap: 2 }
+  - title: Rozwiązujemy
+    text: 'Odejmujemy $3$: $3x = 27$.'
+    state: { rownanie: liczby, etap: 3 }
+  - title: Pierwsza niewiadoma
+    text: 'Dzielimy przez $3$: $x = 9$.'
+    state: { rownanie: liczby, etap: 4 }
+  - title: Druga niewiadoma
+    text: 'Wracamy do $y = 2x + 3$: $y = 2 \cdot 9 + 3 = 21$.'
+    state: { rownanie: liczby, etap: 5 }
+  - title: Oba warunki
+    text: 'Sprawdzamy **oba** równania: $9 + 21 = 30$ i $2 \cdot 9 + 3 = 21$.'
+    state: { rownanie: liczby, etap: 6 }
+  - title: Ten sam schemat w kinie
+    text: 'Z $x + y = 24$ mamy $y = 24 - x$ i wstawiamy $(24 - x)$ do równania kwoty. Dalej odsłonisz przyciskiem „dalej”.'
+    state: { rownanie: bilety, etap: 2 }
+parts:
+  - id: etap
+    name: Etap
+    text: 'Co robimy w tym kroku.'
+  - id: zapis
+    name: Zapis
+    text: 'Klamra łączy dwa równania, które muszą być spełnione jednocześnie.'
+  - id: ruchy
+    name: Dalej i wstecz
+    text: 'Przejdź do następnego wiersza albo wróć do poprzedniego.'
+```
+
 Zamiast od razu główkować, jak zapisać obie liczby jedną literą, możesz zrobić coś zupełnie naturalnego: nazwij pierwszą liczbę **$x$**, a drugą **$y$**! Wtedy każde zdanie z treści zamienia się w osobne, krystalicznie czytelne równanie:
 
 $$x + y = 30 \qquad \text{oraz} \qquad y = 2x + 3$$
@@ -108,6 +159,42 @@ Widzisz to? Choć opowieści wydają się zupełnie różne, pod spodem kryje si
 ## Stawianie dodatkowych pytań po rozwiązaniu
 
 Dobry matematyk nie zamyka zeszytu w sekundzie, gdy zapisze $x = 4$ i $y = 20$. Warto zadać sobie jeszcze dwa pytania, które pogłębiają rozumienie sytuacji!
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Zamiana biletów: każdy normalny to +8 zł'
+caption: 'Przesuwaj suwak: ile biletów normalnych? Reszta z 24 to ulgowe. Trójkąt pokazuje kwotę na osi, kreski stoją co 8 zł.'
+height: 460
+params: { tryb: zadanie, zadanie: bilety }
+controls:
+  - { id: normalne, label: 'Bilety normalne x', type: slider, min: 0, max: 24, step: 1, value: 0 }
+steps:
+  - title: Same ulgowe
+    text: '$24 \cdot 20 = 480\ \text{zł}$ – najmniejsza możliwa kwota.'
+    state: { normalne: 0 }
+  - title: Jedna zamiana
+    text: 'Jeden bilet ulgowy zamieniamy na normalny: kwota rośnie o $28 - 20 = 8\ \text{zł}$.'
+    state: { normalne: 1 }
+  - title: Dwie zamiany
+    text: '$480 + 2 \cdot 8 = 496\ \text{zł}$. Każda możliwa kwota to $480$ i jakaś wielokrotność $8$.'
+    state: { normalne: 2 }
+  - title: Tyle zapłacono
+    text: '$480 + 4 \cdot 8 = 512\ \text{zł}$. To samo dzielenie $32 : 8 = 4$ było w równaniu $8x = 32$.'
+    state: { normalne: 4 }
+  - title: Same normalne
+    text: '$24 \cdot 28 = 672\ \text{zł}$ – największa kwota. Kwota $515\ \text{zł}$ nie trafia w żadną kreskę.'
+    state: { normalne: 24 }
+parts:
+  - id: bilety
+    name: Bilety
+    text: 'Zawsze $24$ sztuki: $x$ normalnych i $y = 24 - x$ ulgowych.'
+  - id: kwota
+    name: Kwota
+    text: 'Rachunek $28x + 20y$ – jedna niewiadoma wystarczy, bo $y$ zależy od $x$.'
+  - id: os-kwot
+    name: Oś kwot
+    text: 'Od $480\ \text{zł}$ do $672\ \text{zł}$ co $8\ \text{zł}$.'
+```
 
 1. **„Czy łączny rachunek za $24$ bilety (po $28\ \text{zł}$ i $20\ \text{zł}$) mógłby wynieść $515\ \text{zł}$?”**
    Nie! Każda z cen ($28$ i $20$) jest liczbą parzystą (a nawet podzielną przez $4$), więc suma $28x + 20y$ **zawsze** będzie parzysta. Kwota $515\ \text{zł}$ jest niemożliwa przy takim cenniku!

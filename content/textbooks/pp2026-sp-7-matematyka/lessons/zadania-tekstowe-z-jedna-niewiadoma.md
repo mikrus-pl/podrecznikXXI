@@ -46,6 +46,53 @@ Prześledźmy pięć najpopularniejszych rodzajów zadań. Zwróć uwagę, jak k
 
 > **Zadanie:** Zeszyt, długopis i piórnik kosztowały razem $47\ \text{zł}$. Długopis był o $3\ \text{zł}$ droższy od zeszytu, a piórnik kosztował $3$ razy tyle co długopis. Ile kosztował każdy z tych przedmiotów?
 
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Zakupy za 47 zł – rysunek do zadania'
+caption: 'Długość paska odpowiada cenie. Przełącz niewiadomą i porównaj, które równanie wychodzi prostsze.'
+height: 460
+params: { tryb: zadanie, zadanie: zakupy }
+controls:
+  - id: sposob
+    label: Niewiadoma
+    type: choice
+    options:
+      - { value: A, label: 'x – cena zeszytu' }
+      - { value: B, label: 'd – cena długopisu' }
+steps:
+  - title: Dane na paskach
+    text: 'Długopis to zeszyt i jeszcze $3\ \text{zł}$, piórnik to trzy długopisy. Razem $47\ \text{zł}$.'
+    state: { sposob: A, etap: 0 }
+  - title: 'Sposób A: x – cena zeszytu'
+    text: 'Ten sam kawałek $x$ jest też w długopisie i w piórniku.'
+    state: { sposob: A, etap: 1 }
+  - title: Wyrażenia z x
+    text: 'Zeszyt $x$, długopis $x + 3$, piórnik $3(x + 3)$.'
+    state: { sposob: A, etap: 2 }
+  - title: Równanie
+    text: 'Suma cen to $47$: $x + (x + 3) + 3(x + 3) = 47$. Trzeba będzie wymnożyć nawias.'
+    state: { sposob: A, etap: 3 }
+  - title: 'Sposób B: d – cena długopisu'
+    text: 'Piórnik to po prostu $3d$, a zeszyt to długopis bez $3\ \text{zł}$: $d - 3$.'
+    state: { sposob: B, etap: 2 }
+  - title: Prostsze równanie
+    text: '$(d - 3) + d + 3d = 47$ – bez nawiasu do wymnażania.'
+    state: { sposob: B, etap: 3 }
+  - title: Rozwiązanie i sprawdzenie
+    text: '$5d = 50$, więc $d = 10$. Zeszyt kosztuje $7\ \text{zł}$, piórnik $30\ \text{zł}$, razem $47\ \text{zł}$.'
+    state: { sposob: B, etap: 4 }
+parts:
+  - id: paski
+    name: Paski cen
+    text: 'Jeden pasek – jeden przedmiot. Niebieskie kawałki to niewiadoma, fioletowe – znane kwoty.'
+  - id: rownanie
+    name: Równanie
+    text: 'Suma wszystkich trzech cen równa się $47$.'
+  - id: ruchy
+    name: Kolejne kroki
+    text: 'Dane → niewiadoma → wyrażenia → równanie → rozwiązanie.'
+```
+
 Porównaj dwa sposoby wyboru niewiadomej:
 
 | przedmiot | sposób A (zeszyt $= x$) | sposób B (długopis $= d$) |
@@ -65,6 +112,42 @@ Sprawdzenie w treści: $7 + 10 + 30 = 47\ \text{zł}$. Sposób A dałby oczywiś
 ### 2. Zadanie o wieku – zawsze z tabelką „teraz / za kilka lat”
 
 > **Zadanie:** Tata jest teraz $3$ razy starszy od Olka. Za $12$ lat tata będzie tylko $2$ razy starszy od Olka. Ile lat ma teraz Olek, a ile tata?
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Wiek Olka i taty – klocki'
+caption: 'Klocek x to wiek Olka teraz, klocek 12 – dwanaście lat. Długości klocków są w skali.'
+height: 460
+params: { tryb: zadanie, zadanie: wiek }
+controls:
+  - { id: przestaw, label: 'Przestaw klocki dolnego paska', type: toggle, value: false }
+steps:
+  - title: Teraz
+    text: 'Olek ma $x$ lat, tata jest $3$ razy starszy: $3x$ – trzy takie klocki.'
+    state: { etap: 0, przestaw: false }
+  - title: Za 12 lat
+    text: 'Każdemu przybywa klocek $12$: Olek $x + 12$, tata $3x + 12$.'
+    state: { etap: 1, przestaw: false }
+  - title: Dwa razy starszy
+    text: 'Pasek taty jest wtedy równy dwóm paskom Olka: $3x + 12 = 2(x + 12)$.'
+    state: { etap: 2, przestaw: false }
+  - title: Przestawiamy klocki
+    text: 'Na dole kładziemy oba klocki $x$ obok siebie. Dwa $x$ i jedno $12$ są w obu paskach, zostaje $x$ u taty i $12$ na dole – więc $x = 12$.'
+    state: { etap: 3, przestaw: true }
+  - title: Sprawdzenie w treści
+    text: 'Olek ma $12$ lat, tata $36$. Za $12$ lat: $24$ i $48$ – tata będzie dokładnie dwa razy starszy.'
+    state: { etap: 4, przestaw: true }
+parts:
+  - id: teraz
+    name: Teraz
+    text: 'Wiek Olka $x$ i taty $3x$ – tata jest trzy razy starszy.'
+  - id: rownanie
+    name: Równanie
+    text: 'Zapis warunku „za $12$ lat tata będzie $2$ razy starszy”.'
+  - id: ruchy
+    name: Kolejne kroki
+    text: 'Teraz → za 12 lat → porównanie → rozwiązanie.'
+```
 
 | osoba | wiek teraz | wiek za $12$ lat |
 |---|---:|---:|
@@ -114,6 +197,45 @@ Trzeba dolać $200\ \text{g}$ wody. Sprawdzenie: w $300 + 200 = 500\ \text{g}$ r
 ### 5. Zadanie o ruchu – przypomnij sobie wzór s = v · t
 
 > **Zadanie:** Z dwóch miast oddalonych o $180\ \text{km}$ wyjechali jednocześnie naprzeciw siebie rowerzysta ze średnią prędkością $20\ \text{km/h}$ i motocyklista z prędkością $70\ \text{km/h}$. Po jakim czasie się spotkają?
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Naprzeciw siebie: 180 km'
+caption: 'Przesuwaj suwak czasu. Rowerzysta i motocyklista ruszają jednocześnie, każdy jedzie swoim pasem.'
+height: 460
+params: { tryb: zadanie, zadanie: ruch }
+controls:
+  - { id: t, label: 'Czas jazdy t', type: slider, min: 0, max: 2.5, step: 0.25, value: 0, unit: ' h' }
+steps:
+  - title: Start
+    text: 'Rowerzysta rusza z miasta A ($20\ \text{km/h}$), motocyklista z miasta B ($70\ \text{km/h}$).'
+    state: { t: 0, etap: 0 }
+  - title: Po godzinie
+    text: 'Po $1\ \text{h}$: $20\ \text{km}$ i $70\ \text{km}$. Po $t$ godzinach: $20t$ i $70t$.'
+    state: { t: 1, etap: 1 }
+  - title: Równanie
+    text: 'Spotkają się, gdy razem przejadą całe $180\ \text{km}$: $20t + 70t = 180$. Po $1{,}5\ \text{h}$ brakuje jeszcze $45\ \text{km}$.'
+    state: { t: 1.5, etap: 2 }
+  - title: Spotkanie
+    text: '$90t = 180$, więc $t = 2$. Rowerzysta przejechał $40\ \text{km}$, motocyklista $140\ \text{km}$ – razem $180\ \text{km}$.'
+    state: { t: 2, etap: 3 }
+parts:
+  - id: droga
+    name: Droga A – B
+    text: '$180\ \text{km}$, kreski co $20\ \text{km}$.'
+  - id: rower
+    name: Rowerzysta
+    text: 'W każdej godzinie $20\ \text{km}$, po $t$ godzinach $20t$.'
+  - id: motocykl
+    name: Motocyklista
+    text: 'W każdej godzinie $70\ \text{km}$, po $t$ godzinach $70t$.'
+  - id: rownanie
+    name: Równanie
+    text: 'Obie drogi razem dają całą odległość między miastami.'
+  - id: ruchy
+    name: Kolejne kroki
+    text: 'Sytuacja → drogi → równanie → rozwiązanie.'
+```
 
 Niech $t$ oznacza czas jazdy (w godzinach) do momentu spotkania. Rowerzysta przejedzie drogę $20t$, a motocyklista $70t$. Razem pokonają całą odległość między miastami:
 

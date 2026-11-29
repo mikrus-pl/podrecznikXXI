@@ -19,6 +19,51 @@ $$3x - 5 = 7$$
 
 Zamek otworzy się tylko wtedy, gdy zamiast litery $x$ wpiszesz liczbę, dla której lewa strona da dokładnie taki sam wynik jak prawa strona.
 
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Zamek szyfrowy: 3x − 5 = 7'
+caption: 'Kliknij liczbę, wstaw ją za x i policz osobno lewą stronę L i prawą stronę P. Zamek otwiera się tylko przy L = P.'
+height: 460
+params: { tryb: sprawdz, rownanie: '3x-5=7' }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options:
+      - { value: '3x-5=7', label: '3x − 5 = 7' }
+      - { value: '6x-1=3x+1', label: '6x − 1 = 3x + 1' }
+      - { value: '4x+1,5=2x+2', label: '4x + 1,5 = 2x + 2' }
+steps:
+  - title: Lewa i prawa strona
+    text: 'Przed znakiem $=$ stoi lewa strona $L = 3x - 5$, za nim prawa strona $P = 7$.'
+    state: { rownanie: '3x-5=7', x: '2', etap: 0 }
+  - title: Wpisujemy 2
+    text: 'Za $x$ wstawiamy $2$ i liczymy tylko lewą stronę: $L = 3 \cdot 2 - 5 = 6 - 5 = 1$.'
+    state: { rownanie: '3x-5=7', x: '2', etap: 1 }
+  - title: Prawa strona osobno
+    text: 'Po prawej nie ma $x$, więc $P = 7$. Niczego nie przenosimy – każdą stronę liczymy osobno.'
+    state: { rownanie: '3x-5=7', x: '2', etap: 2 }
+  - title: Porównujemy
+    text: 'Mamy $1 \neq 7$ – zamek zostaje zamknięty. Liczba $2$ nie spełnia równania.'
+    state: { rownanie: '3x-5=7', x: '2', etap: 3 }
+  - title: Teraz 4
+    text: '$L = 3 \cdot 4 - 5 = 12 - 5 = 7$ i $P = 7$. Jest $L = P$ – zamek się otwiera: $4$ jest rozwiązaniem.'
+    state: { rownanie: '3x-5=7', x: '4', etap: 3 }
+parts:
+  - id: rownanie
+    name: Równanie
+    text: 'Dwa wyrażenia połączone znakiem $=$: lewa strona $L$ i prawa strona $P$.'
+  - id: liczby
+    name: Sprawdzane liczby
+    text: 'Kliknij liczbę, którą chcesz wstawić w miejsce $x$.'
+  - id: zamek
+    name: Zamek
+    text: 'Otwiera się tylko wtedy, gdy po wstawieniu liczby wychodzi $L = P$.'
+  - id: ruchy
+    name: Kolejne kroki
+    text: 'Najpierw $L$, potem $P$, na końcu porównanie i wniosek.'
+```
+
 Spróbujmy wpisać $x = 2$: po lewej dostajemy $3 \cdot 2 - 5 = 6 - 5 = 1$, a po prawej stoi $7$. Wyniki się nie zgadzają – zamek brzęczy na czerwono. Teraz wpiszmy $x = 4$: po lewej mamy $3 \cdot 4 - 5 = 12 - 5 = 7$, a po prawej również $7$. Klik – zamek się otwiera!
 
 Tak właśnie działa **równanie**. To matematyczne zdanie z niewiadomą (najczęściej $x$), które po wstawieniu konkretnej liczby zamienia się w zdanie **prawdziwe** albo **fałszywe**. Możesz też myśleć o równaniu jak o wadze szalkowej: znak równości $=$ oznacza równowagę między lewą szalką ($L$) a prawą szalką ($P$).
@@ -66,6 +111,66 @@ text: |-
 W klasie VII najczęściej rozwiązujemy **równania pierwszego stopnia**, w których niewiadoma $x$ występuje w pierwszej potędze (np. $4x - 3 = 9$). Ale nic nie stoi na przeszkodzie, aby już dziś **sprawdzać** rozwiązania równań wyższych stopni – **drugiego stopnia** (z $x^2$) i **trzeciego stopnia** (z $x^3$).
 
 Tu kryje się ciekawa niespodzianka: równanie drugiego lub trzeciego stopnia może mieć **więcej niż jedno rozwiązanie**! Spójrz na poniższe przykłady.
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Ile rozwiązań? Sprawdzamy po kolei'
+caption: 'Liczbę ujemną wstawiamy zawsze w nawiasie. Klikaj kolejne liczby i porównuj L z P.'
+height: 460
+params: { tryb: sprawdz, rownanie: 'x2-5x+6=0', x: '-2', etap: 3 }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options:
+      - { value: 'x2-5x+6=0', label: 'x² − 5x + 6 = 0' }
+      - { value: 'x3=-8', label: 'x³ = −8' }
+      - { value: 'x3-4x=0', label: 'x³ − 4x = 0' }
+      - { value: '6x-1=3x+1', label: '6x − 1 = 3x + 1' }
+      - { value: '4x+1,5=2x+2', label: '4x + 1,5 = 2x + 2' }
+      - { value: '(x-1)/2=-3/4', label: '(x − 1)/2 = −3/4' }
+steps:
+  - title: Liczba ujemna w nawiasie
+    text: 'Wstawiamy $-2$: $(-2)^2 = 4$ oraz $-5 \cdot (-2) = 10$, więc $L = 20$, a $P = 0$. Liczba $-2$ nie pasuje.'
+    state: { rownanie: 'x2-5x+6=0', x: '-2', etap: 3 }
+  - title: Liczba 2
+    text: '$L = 4 - 10 + 6 = 0 = P$ – liczba $2$ jest rozwiązaniem.'
+    state: { rownanie: 'x2-5x+6=0', x: '2', etap: 3 }
+  - title: Liczba 3 też
+    text: '$L = 9 - 15 + 6 = 0 = P$. To równanie drugiego stopnia ma **dwa** rozwiązania.'
+    state: { rownanie: 'x2-5x+6=0', x: '3', etap: 3 }
+  - title: Trzecia potęga liczby ujemnej
+    text: '$(-2)^3 = (-2) \cdot (-2) \cdot (-2) = -8$, więc $-2$ spełnia równanie $x^3 = -8$. Kliknij $2$: wyjdzie $8 \neq -8$.'
+    state: { rownanie: 'x3=-8', x: '-2', etap: 3 }
+  - title: Aż trzy rozwiązania
+    text: 'W równaniu $x^3 - 4x = 0$ każda z liczb $-2$, $0$ i $2$ daje $L = 0 = P$. Kliknij je po kolei.'
+    state: { rownanie: 'x3-4x=0', x: '0', etap: 3 }
+  - title: Ułamek zwykły
+    text: '$6 \cdot \frac{2}{3} = 4$ i $3 \cdot \frac{2}{3} = 2$, więc $L = 3$ i $P = 3$. Rozwiązaniem może być ułamek.'
+    state: { rownanie: '6x-1=3x+1', x: '2/3', etap: 3 }
+  - title: Ujemny ułamek
+    text: 'Kreska ułamkowa to dzielenie: $\left(-\frac{1}{2} - 1\right) : 2 = -\frac{3}{2} : 2 = -\frac{3}{4}$, czyli $L = P$.'
+    state: { rownanie: '(x-1)/2=-3/4', x: '-1/2', etap: 3 }
+parts:
+  - id: rownanie
+    name: Równanie
+    text: 'Lewa strona $L$ i prawa strona $P$ – każdą liczymy osobno.'
+  - id: liczby
+    name: Sprawdzane liczby
+    text: 'Liczby z przykładów w lekcji. Ujemne trafiają do wzoru w nawiasie, np. $(-2)^2 = 4$.'
+  - id: lewa
+    name: Lewa strona
+    text: 'Najpierw potęgi, potem mnożenie, na końcu dodawanie i odejmowanie.'
+  - id: prawa
+    name: Prawa strona
+    text: 'Gdy po prawej nie ma $x$, po prostu ją przepisujemy.'
+  - id: zamek
+    name: Wniosek
+    text: 'Zamek otwiera się, gdy $L = P$ – wtedy liczba jest rozwiązaniem (pierwiastkiem) równania.'
+  - id: ruchy
+    name: Kolejne kroki
+    text: '„Od nowa” wraca do wyboru liczby.'
+```
 
 ### Przykład 1 – równanie drugiego stopnia
 

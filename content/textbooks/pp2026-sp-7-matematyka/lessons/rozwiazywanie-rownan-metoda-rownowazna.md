@@ -13,6 +13,54 @@ keywords: [metoda równań równoważnych, równanie pierwszego stopnia, NWW mia
 
 ## Zasada wagi, czyli jak nie zgubić równowagi
 
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Waga: 3x + 4 = x + 10'
+caption: 'Każdy ruch wykonuj na obu szalkach naraz – wtedy waga zostaje w równowadze. Mała kostka to 1 kg.'
+height: 460
+params: { tryb: waga, rownanie: '3x+4=x+10' }
+controls:
+  - { id: zajrzyj, label: Zajrzyj do paczek, type: toggle, value: false }
+steps:
+  - title: Waga w równowadze
+    text: 'Po lewej $3$ paczki i $4\ \text{kg}$, po prawej $1$ paczka i $10\ \text{kg}$. Waga stoi prosto: $3x + 4 = x + 10$.'
+    state: { krok: 0, zajrzyj: false }
+  - title: Po jednej paczce z obu stron
+    text: 'Zdejmujemy po jednej paczce z każdej szalki. Zostaje $2x + 4 = 10$ – równowaga jest dalej.'
+    state: { krok: 1, zajrzyj: false }
+  - title: Po 4 kg z obu stron
+    text: 'Zdejmujemy po $4\ \text{kg}$: $2x = 6$. Kreski dzielą obie szalki na dwie równe części.'
+    state: { krok: 2, zajrzyj: false }
+  - title: Połowa z każdej szalki
+    text: 'Zostawiamy po połowie z obu stron: $x = 3$. Jedna paczka waży $3\ \text{kg}$.'
+    state: { krok: 3, zajrzyj: false }
+  - title: Zajrzyj do paczek
+    text: 'W każdej paczce są $3$ kostki po $1\ \text{kg}$. Lewa szalka: $3 \cdot 3 + 4 = 13$, prawa: $3 + 10 = 13$.'
+    state: { krok: 0, zajrzyj: true }
+parts:
+  - id: belka
+    name: Belka i wskazówka
+    text: 'Gdy obie szalki ważą tyle samo, belka jest pozioma, a wskazówka stoi pionowo.'
+  - id: lewa
+    name: Lewa szalka
+    text: 'Lewa strona równania.'
+  - id: prawa
+    name: Prawa szalka
+    text: 'Prawa strona równania – tu też leży paczka $x$.'
+  - id: pudelko
+    name: Paczka x
+    text: 'Paczka o nieznanej masie – to **niewiadoma** $x$. Wszystkie paczki ważą tyle samo.'
+  - id: odwaznik
+    name: Odważnik
+    text: 'Każda kostka to $1\ \text{kg}$, w wieżyczkach po $5$.'
+  - id: zapis
+    name: Zapis równania
+    text: 'Zmienia się razem z szalkami. Nad nim – poprzednie równanie i wykonany ruch.'
+  - id: ruchy
+    name: Ruchy
+    text: 'Ten sam ruch na obu szalkach zachowuje równowagę.'
+```
+
 Wyobraź sobie starą wagę szalkową, która stoi idealnie prosto. Na lewej szalce leżą $3$ jednakowe tajemnicze paczki ($3x$) i odważnik $4\ \text{kg}$, a na prawej – $1$ taka sama paczka ($x$) i odważnik $10\ \text{kg}$.
 
 Jak ustalić wagę jednej paczki bez zgadywania? Wystarczy zdejmować z obu szalek **dokładnie to samo**! Zdejmujesz po jednej paczce z każdej strony – zostają $2$ paczki i $4\ \text{kg}$ przeciwko $10\ \text{kg}$. Zdejmujesz po $4\ \text{kg}$ – zostają $2$ paczki przeciwko $6\ \text{kg}$. Dzielisz zawartość obu szalek na pół i od razu widzisz: jedna paczka waży $3\ \text{kg}$!
@@ -39,6 +87,58 @@ steps:
     title: 'Podziel przez liczbę stojącą przy x'
     text: 'Gdy otrzymasz np. $3x = 12$, podziel obie strony przez $3$, aby wyznaczyć $x = 4$. Na koniec sprawdź wynik w równaniu wyjściowym!'
 done: 'Ten schemat działa zawsze!'
+```
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Równanie etapami'
+caption: 'Każdy wiersz powstaje z poprzedniego – klikaj „dalej” i patrz, skąd biorą się wyrazy. Niebieskie: wyrazy z x, fioletowe: same liczby.'
+height: 470
+params: { tryb: etapy, rownanie: nawiasy }
+controls:
+  - id: rownanie
+    label: Przykład
+    type: choice
+    options:
+      - { value: nawiasy, label: 'z nawiasami' }
+      - { value: ulamki, label: 'z ułamkami' }
+      - { value: proporcja, label: 'proporcja' }
+      - { value: kwadraty, label: 'z x², które się redukuje' }
+steps:
+  - title: Równanie z nawiasami
+    text: 'Niewiadoma stoi po obu stronach, są trzy nawiasy. Idziemy według planu.'
+    state: { rownanie: nawiasy, etap: 0 }
+  - title: Opuszczamy nawiasy
+    text: 'Łuki: liczba przed nawiasem mnoży **każdy** wyraz w środku. Minus przed nawiasem zmienia oba znaki: $-(x - 5) = -x + 5$.'
+    state: { rownanie: nawiasy, etap: 1 }
+  - title: Redukujemy wyrazy podobne
+    text: 'Po lewej $6x - x = 5x$ oraz $-12 + 5 = -7$, po prawej $2 + 3 = 5$.'
+    state: { rownanie: nawiasy, etap: 2 }
+  - title: Przenosimy
+    text: 'Odejmujemy obustronnie $2x$ i dodajemy obustronnie $7$. Wyraz, który przechodzi na drugą stronę, zmienia znak.'
+    state: { rownanie: nawiasy, etap: 3 }
+  - title: Porządkujemy
+    text: '$5x - 2x = 3x$ oraz $5 + 7 = 12$, czyli $3x = 12$.'
+    state: { rownanie: nawiasy, etap: 4 }
+  - title: Dzielimy
+    text: 'Dzielimy obie strony przez $3$: $x = 4$.'
+    state: { rownanie: nawiasy, etap: 5 }
+  - title: Sprawdzenie
+    text: 'Wstawiamy $4$ do równania wyjściowego: $L = 13$ i $P = 13$. Rozwiązanie jest dobre.'
+    state: { rownanie: nawiasy, etap: 6 }
+  - title: Ułamki znikają w jednym ruchu
+    text: 'Przykład z ułamkami: **każdy** wyraz – także samotne $2$ po prawej – mnożymy przez $\text{NWW}(2, 3) = 6$. Kolejne etapy odsłonisz przyciskiem „dalej”.'
+    state: { rownanie: ulamki, etap: 1 }
+parts:
+  - id: etap
+    name: Etap
+    text: 'Co robimy w tym kroku planu.'
+  - id: zapis
+    name: Zapis jak w zeszycie
+    text: 'Znaki $=$ stoją jeden pod drugim. Po prawej, za kreską, zapis działania wykonanego na obu stronach.'
+  - id: ruchy
+    name: Dalej i wstecz
+    text: 'Przejdź do następnego wiersza albo wróć do poprzedniego.'
 ```
 
 Zobaczmy go w akcji na przykładzie:
@@ -121,6 +221,53 @@ Sprawdzenie: $L = (4 + 3)(4 - 1) = 7 \cdot 3 = 21$, $P = 4^2 + 5 = 16 + 5 = 21$.
 ## Trzy możliwe finały każdego równania
 
 Rozwiązując równanie pierwszego stopnia, możesz trafić na jeden z trzech finałów. Nie zdziw się, jeśli litera $x$ nagle całkowicie zniknie – to wcale nie oznacza błędu!
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Gdy x znika'
+caption: 'Dwa równania z tabeli poniżej. Po redukcji x znika – liczy się, czy zostaje zdanie prawdziwe, czy fałszywe.'
+height: 460
+params: { tryb: etapy, rownanie: tozsamosc }
+controls:
+  - id: rownanie
+    label: Równanie
+    type: choice
+    options:
+      - { value: tozsamosc, label: '2(x + 3) = 2x + 6' }
+      - { value: sprzeczne, label: '2(x + 3) = 2x + 11' }
+steps:
+  - title: Obie strony takie same
+    text: 'Po opuszczeniu nawiasu: $2x + 6 = 2x + 6$. Lewa i prawa strona to to samo wyrażenie.'
+    state: { rownanie: tozsamosc, etap: 1 }
+  - title: Zostaje 0 = 0
+    text: 'Odejmujemy $2x$, potem $6$. Litera zniknęła, a $0 = 0$ to zdanie zawsze prawdziwe.'
+    state: { rownanie: tozsamosc, etap: 3 }
+  - title: Na wadze
+    text: 'Dwie paczki i $6\ \text{kg}$ po obu stronach. Ile by ważyła paczka, waga stoi równo.'
+    state: { tryb: waga, rownanie: tozsamosc, krok: 0 }
+  - title: Każda liczba pasuje
+    text: 'Sprawdzamy dowolne liczby – zawsze $L = P$. To **równanie tożsamościowe**.'
+    state: { rownanie: tozsamosc, etap: 4 }
+  - title: Teraz 2x + 11
+    text: 'Po opuszczeniu nawiasu i odjęciu $2x$ zostaje $6 = 11$ – zdanie fałszywe.'
+    state: { rownanie: sprzeczne, etap: 2 }
+  - title: Żadna liczba nie pasuje
+    text: 'Dla każdej liczby prawa strona jest o $5$ większa. To **równanie sprzeczne** – nie ma rozwiązań.'
+    state: { rownanie: sprzeczne, etap: 4 }
+  - title: Waga nie wyrówna się nigdy
+    text: 'Zdejmujemy po dwie paczki: $6\ \text{kg}$ przeciw $11\ \text{kg}$. Masa paczek nie ma już znaczenia – prawa szalka zawsze przeważa.'
+    state: { tryb: waga, rownanie: sprzeczne, krok: 1 }
+parts:
+  - id: etap
+    name: Etap
+    text: 'Co robimy w tym kroku.'
+  - id: zapis
+    name: Zapis
+    text: 'Skreślone wyrazy $2x$ znikają z obu stron naraz.'
+  - id: ruchy
+    name: Dalej i wstecz
+    text: 'Przejdź do następnego wiersza albo wróć do poprzedniego.'
+```
 
 ```callout
 kind: definicja

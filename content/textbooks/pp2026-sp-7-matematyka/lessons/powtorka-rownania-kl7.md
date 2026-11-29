@@ -22,6 +22,60 @@ Przed sprawdzianem spójrz na cały rozdział z lotu ptaka. Wszystkie zagadnieni
 | **3. Trzy typy równań** | Rozpoznajesz równanie **oznaczone** ($x = a$), **tożsamościowe** ($0 = 0$) i **sprzeczne** ($0 = 5$). | Zniknięcie $x$ to nie błąd – oceń, czy końcowa równość jest prawdziwa (nieskończenie wiele rozwiązań), czy fałszywa (brak rozwiązań). |
 | **4. Zadania tekstowe (1 lub 2 niewiadome)** | Układasz równanie z jedną niewiadomą albo dwa proste równania sprowadzane podstawianiem do jednego. | Sprawdź wynik w treści zadania, upewnij się, o co pyta zadanie, i sprawdź sensowność wyniku. |
 
+Przypomnij sobie filary 2–4 na przykładach z poprzednich lekcji: najpierw pytanie, w następnym kroku odpowiedź.
+
+```scene
+model: matematyka/rownanie-krok-po-kroku
+title: 'Przypomnij i sprawdź'
+caption: 'Zanim przejdziesz do następnego kroku, odpowiedz w myślach. Kolejne etapy odsłaniasz przyciskiem „dalej”.'
+height: 470
+params: { tryb: etapy, rownanie: nawiasy }
+controls:
+  - id: rownanie
+    label: Przykład
+    type: choice
+    options:
+      - { value: nawiasy, label: 'nawiasy' }
+      - { value: ulamki, label: 'ułamki' }
+      - { value: sprzeczne, label: 'gdy x znika' }
+      - { value: bilety, label: 'dwie niewiadome' }
+steps:
+  - title: 'Przypomnij: minus przed nawiasem'
+    text: 'Jak zapiszesz $-(x - 5)$ bez nawiasu? Pomyśl, zanim przejdziesz dalej.'
+    state: { rownanie: nawiasy, etap: 0 }
+  - title: 'Sprawdź'
+    text: '$-(x - 5) = -x + 5$ – minus przed nawiasem zmienia znak **każdego** wyrazu w środku.'
+    state: { rownanie: nawiasy, etap: 1 }
+  - title: 'Przypomnij: ułamki'
+    text: 'Przez jaką liczbę pomnożysz obie strony, żeby zniknęły oba ułamki? Co stanie się z $2$ po prawej?'
+    state: { rownanie: ulamki, etap: 0 }
+  - title: 'Sprawdź'
+    text: '$\text{NWW}(2, 3) = 6$. Mnożymy **każdy** wyraz, także $2$ po prawej: $6 \cdot 2 = 12$.'
+    state: { rownanie: ulamki, etap: 1 }
+  - title: 'Przypomnij: gdy x znika'
+    text: 'Z $2x + 6 = 2x + 11$ odejmujemy $2x$. Co zostanie i ile rozwiązań ma to równanie?'
+    state: { rownanie: sprzeczne, etap: 1 }
+  - title: 'Sprawdź'
+    text: 'Zostaje $6 = 11$, a potem $0 = 5$ – zdanie fałszywe. Równanie sprzeczne nie ma rozwiązań.'
+    state: { rownanie: sprzeczne, etap: 3 }
+  - title: 'Przypomnij: podstawianie'
+    text: 'Mamy $y = 24 - x$. Jak wstawisz to wyrażenie do równania $28x + 20y = 512$?'
+    state: { rownanie: bilety, etap: 1 }
+  - title: 'Sprawdź'
+    text: 'W miejsce $y$ wchodzi całe wyrażenie w nawiasie: $20(24 - x)$, a nie $20 \cdot 24 - x$.'
+    state: { rownanie: bilety, etap: 2 }
+parts:
+  - id: etap
+    name: Etap
+    text: 'Co robimy w tym kroku.'
+  - id: zapis
+    name: Zapis
+    text: 'Znaki $=$ stoją jeden pod drugim, za kreską – działanie wykonane na obu stronach.'
+  - id: ruchy
+    name: Dalej i wstecz
+    text: 'Przejdź do następnego wiersza albo wróć do poprzedniego.'
+```
+
 ## Fiszki pojęć i pułapek
 
 ```flashcards
