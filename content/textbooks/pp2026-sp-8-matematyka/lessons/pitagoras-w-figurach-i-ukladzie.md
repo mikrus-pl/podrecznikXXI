@@ -18,6 +18,49 @@ Kluczowa umiejętność w geometrii to **dostrzec ukryty trójkąt prostokątny*
 
 ## Trójkąt równoramienny: wysokość tnie podstawę na pół
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Ukryty trójkąt w trójkącie równoramiennym
+caption: 'Ustaw podstawę i ramię. Wysokość opuszczona na podstawę odcina trójkąt prostokątny.'
+height: 460
+params: { tryb: figura, figura: rownoramienny }
+controls:
+  - { id: podstawa, label: Podstawa, type: slider, min: 6, max: 14, step: 2, value: 12, unit: cm }
+  - { id: ramie, label: Ramię, type: slider, min: 8, max: 13, step: 1, value: 10, unit: cm }
+steps:
+  - title: Gdzie tu kąt prosty?
+    text: 'Trójkąt równoramienny: podstawa $12\ \text{cm}$, ramiona po $10\ \text{cm}$. Kąta prostego nigdzie nie widać.'
+    state: { podstawa: 12, ramie: 10, pokaz: 0 }
+  - title: Opuszczamy wysokość
+    text: 'Wysokość dzieli podstawę na dwie równe części po $6\ \text{cm}$ i jest do niej prostopadła. Pojawia się trójkąt prostokątny: przyprostokątne $6$ i $h$, przeciwprostokątna $10$ (ramię).'
+    state: { podstawa: 12, ramie: 10, pokaz: 1 }
+  - title: Liczymy wysokość
+    text: 'Szukamy przyprostokątnej, więc odejmujemy: $h^2 = 10^2 - 6^2 = 64$, czyli $h = 8\ \text{cm}$. Pole całego trójkąta: $\frac{1}{2} \cdot 12 \cdot 8 = 48\ \text{cm}^2$.'
+    state: { podstawa: 12, ramie: 10, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Podstawa $10\ \text{cm}$, ramiona po $13\ \text{cm}$. Oblicz wysokość w zeszycie – pamiętaj, że do rachunku bierzesz **połowę** podstawy.'
+    state: { podstawa: 10, ramie: 13, pokaz: 1 }
+  - title: Sprawdzenie
+    text: '$h^2 = 13^2 - 5^2 = 169 - 25 = 144$, więc $h = 12\ \text{cm}$. Teraz zmieniaj suwaki i obserwuj rachunek.'
+    state: { podstawa: 10, ramie: 13, pokaz: 2 }
+parts:
+  - id: figura
+    name: Trójkąt równoramienny
+    text: 'Oś symetrii przechodzi przez wierzchołek i środek podstawy – wzdłuż niej biegnie wysokość.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
+
 Wyobraź sobie symetryczny dach albo namiot w kształcie trójkąta równoramiennego. Jeśli opuścisz z górnego wierzchołka **wysokość $h$** prostopadle na podstawę $a$, to dzięki osi symetrii podstawa rozpadnie się na **dwie równe połówki** o długości $\frac{a}{2}$.
 
 Powstają dwa przystające trójkąty prostokątne:
@@ -37,6 +80,49 @@ Trójkąt równoramienny ma podstawę $12\ \text{cm}$ i ramiona długości po $1
 
 ## Romb: cztery trójkąty z dwóch przekątnych
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Ukryty trójkąt w rombie
+caption: 'Ustaw przekątne rombu. Połówki przekątnych i bok rombu tworzą trójkąt prostokątny.'
+height: 460
+params: { tryb: figura, figura: romb }
+controls:
+  - { id: d1, label: Przekątna pozioma, type: slider, min: 8, max: 20, step: 2, value: 16, unit: cm }
+  - { id: d2, label: Przekątna pionowa, type: slider, min: 6, max: 16, step: 2, value: 12, unit: cm }
+steps:
+  - title: Romb jak latawiec
+    text: 'Romb o przekątnych $16\ \text{cm}$ i $12\ \text{cm}$. Jak długi jest jego bok?'
+    state: { d1: 16, d2: 12, pokaz: 0 }
+  - title: Przekątne tną romb na cztery trójkąty
+    text: 'Przekątne przecinają się pod kątem prostym i dzielą się na połowy: $8\ \text{cm}$ i $6\ \text{cm}$. To przyprostokątne. Bok rombu jest przeciwprostokątną.'
+    state: { d1: 16, d2: 12, pokaz: 1 }
+  - title: Bok rombu
+    text: '$a^2 = 8^2 + 6^2 = 100$, więc $a = 10\ \text{cm}$. Obwód: $4 \cdot 10 = 40\ \text{cm}$. Pole: $\frac{16 \cdot 12}{2} = 96\ \text{cm}^2$.'
+    state: { d1: 16, d2: 12, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Przekątne $8\ \text{cm}$ i $6\ \text{cm}$. Oblicz bok rombu – do trójkąta wchodzą **połowy** przekątnych, nie całe przekątne.'
+    state: { d1: 8, d2: 6, pokaz: 1 }
+  - title: Sprawdzenie
+    text: 'Połowy to $4$ i $3$, więc $a^2 = 16 + 9 = 25$ i $a = 5\ \text{cm}$.'
+    state: { d1: 8, d2: 6, pokaz: 2 }
+parts:
+  - id: figura
+    name: Romb
+    text: 'Cztery równe boki. Przekątne są prostopadłe i dzielą się na połowy.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
+
 Przypomnij sobie dwie superwłasności przekątnych każdego **rombu**:
 1. Przecinają się **pod kątem prostym** ($90^\circ$).
 2. **Dzielą się dokładnie na połowy**.
@@ -54,6 +140,50 @@ Przekątne rombu mają długości $d_1 = 16\ \text{cm}$ i $d_2 = 12\ \text{cm}$.
 4. Pole rombu: $P = \frac{d_1 \cdot d_2}{2} = \frac{16 \cdot 12}{2} = 96\ \text{cm}^2$.
 
 ## Trapez prostokątny i trapez równoramienny
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Ukryty trójkąt w trapezie równoramiennym
+caption: 'Ustaw podstawy i ramię. Dwie wysokości odcinają z boków dwa jednakowe trójkąty prostokątne.'
+height: 460
+params: { tryb: figura, figura: trapez }
+controls:
+  - { id: a, label: Dłuższa podstawa a, type: slider, min: 14, max: 24, step: 2, value: 20, unit: cm }
+  - { id: b, label: Krótsza podstawa b, type: slider, min: 6, max: 12, step: 2, value: 10, unit: cm }
+  - { id: c, label: Ramię c, type: slider, min: 8, max: 15, step: 1, value: 13, unit: cm }
+steps:
+  - title: Trapez równoramienny
+    text: 'Podstawy $20\ \text{cm}$ i $10\ \text{cm}$, ramiona po $13\ \text{cm}$. Do pola potrzebna jest wysokość, a jej nie znamy.'
+    state: { a: 20, b: 10, c: 13, pokaz: 0 }
+  - title: Dwie wysokości
+    text: 'Opuszczamy wysokości z obu końców krótszej podstawy. W środku zostaje prostokąt szerokości $10\ \text{cm}$, a różnica $20 - 10 = 10\ \text{cm}$ dzieli się na **dwa** boki: po $5\ \text{cm}$.'
+    state: { a: 20, b: 10, c: 13, pokaz: 1 }
+  - title: Wysokość i pole
+    text: '$h^2 = 13^2 - 5^2 = 144$, więc $h = 12\ \text{cm}$. Pole: $\frac{20 + 10}{2} \cdot 12 = 180\ \text{cm}^2$.'
+    state: { a: 20, b: 10, c: 13, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Podstawy $22\ \text{cm}$ i $6\ \text{cm}$, ramię $10\ \text{cm}$. Ile ma dolna przyprostokątna bocznego trójkąta? A wysokość?'
+    state: { a: 22, b: 6, c: 10, pokaz: 1 }
+  - title: Sprawdzenie
+    text: '$(22 - 6) : 2 = 8$, więc $h^2 = 10^2 - 8^2 = 36$ i $h = 6\ \text{cm}$. Kto zapomni podzielić przez $2$, dostanie przyprostokątną $16$ – dłuższą od ramienia.'
+    state: { a: 22, b: 6, c: 10, pokaz: 2 }
+parts:
+  - id: figura
+    name: Trapez równoramienny
+    text: 'Dwie podstawy równoległe i dwa równe ramiona. Wysokości z końców krótszej podstawy odcinają dwa przystające trójkąty.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
 
 W trapezie kąt prosty tworzy się wtedy, gdy opuścisz **wysokość** z wierzchołka krótszej podstawy na dłuższą podstawę – „odcinasz” wtedy ze środka zwykły prostokąt, a z boku zostaje trójkąt prostokątny!
 
@@ -88,6 +218,57 @@ text: 'W trapezie równoramiennym **pamiętaj o podzieleniu różnicy podstaw pr
 Odcinek leżący poziomo lub pionowo w układzie współrzędnych zmierzysz błyskawicznie – wystarczy policzyć kratki. Ale jak wyznaczyć długość **ukośnego** odcinka, na przykład od punktu $A = (-2, 1)$ do $B = (4, 9)$?
 
 W ogóle nie musisz kuć żadnego skomplikowanego wzoru! Wyobraź sobie, że idziesz z $A$ do $B$ tylko po liniach kratek – najpierw w poziomie, potem w pionie:
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Długość ukośnego odcinka z kratek
+caption: 'Punkty A i B możesz przeciągać po kratkach. Najpierw ruch w poziomie, potem w pionie – a odcinek jest przeciwprostokątną.'
+height: 480
+params: { tryb: kratki }
+controls:
+  - { id: pokaz, label: Odsłoń kolejne etapy, type: slider, min: 0, max: 3, step: 1, value: 3 }
+steps:
+  - title: Ukośny odcinek
+    text: 'Punkty $A = (-2, 1)$ i $B = (4, 9)$. Odcinek $AB$ biegnie na ukos, więc nie da się go zmierzyć samym liczeniem kratek.'
+    state: { ax: -2, ay: 1, bx: 4, by: 9, nazwy: AB, wielokat: '', pokaz: 0 }
+  - title: Najpierw w poziomie
+    text: 'Idziemy z $A$ w prawo, aż znajdziemy się dokładnie pod punktem $B$: od $-2$ do $4$ to $\Delta x = 4 - (-2) = 6$ kratek.'
+    state: { ax: -2, ay: 1, bx: 4, by: 9, nazwy: AB, wielokat: '', pokaz: 1 }
+  - title: Potem w pionie
+    text: 'Teraz w górę do $B$: od $1$ do $9$ to $\Delta y = 9 - 1 = 8$ kratek. Linie kratek są prostopadłe, więc powstał kąt prosty.'
+    state: { ax: -2, ay: 1, bx: 4, by: 9, nazwy: AB, wielokat: '', pokaz: 2 }
+  - title: Odcinek jest przeciwprostokątną
+    text: '$\lvert AB \rvert^2 = 6^2 + 8^2 = 100$, więc $\lvert AB \rvert = 10$.'
+    state: { ax: -2, ay: 1, bx: 4, by: 9, nazwy: AB, wielokat: '', pokaz: 3 }
+  - title: Bok AC trójkąta z przykładu 4
+    text: 'Trójkąt o wierzchołkach $A = (1, 1)$, $B = (5, 1)$, $C = (4, 5)$. Bok $AC$: w poziomie $3$, w pionie $4$, długość $5$.'
+    state: { ax: 1, ay: 1, bx: 4, by: 5, nazwy: AC, wielokat: '1,1;5,1;4,5', pokaz: 3 }
+  - title: Bok BC
+    text: 'Z $B$ do $C$ idziemy o $1$ w lewo i o $4$ w górę. Znak przesunięcia nie ma znaczenia, bo $(-1)^2 = 1$. Długość to $\sqrt{17}$ – nie każda wychodzi całkowita.'
+    state: { ax: 5, ay: 1, bx: 4, by: 5, nazwy: BC, wielokat: '1,1;5,1;4,5', pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Przeciągnij punkty w inne miejsca kraty. Ustaw odcinek poziomy albo pionowy – co wtedy zostaje z trójkąta?'
+    state: { ax: -1, ay: 2, bx: 5, by: 4, nazwy: AB, wielokat: '', pokaz: 3 }
+parts:
+  - id: osie
+    name: Kratki i osie
+    text: 'Jedna kratka to jedna jednostka. Linie poziome i pionowe są do siebie prostopadłe.'
+  - id: punkty
+    name: Końce odcinka
+    text: 'Dwa punkty kratowe. Możesz je przeciągać.'
+  - id: poziomo
+    name: Ruch w poziomie
+    text: 'Różnica pierwszych współrzędnych, czyli $\Delta x$ – pierwsza przyprostokątna.'
+  - id: pionowo
+    name: Ruch w pionie
+    text: 'Różnica drugich współrzędnych, czyli $\Delta y$ – druga przyprostokątna.'
+  - id: odcinek
+    name: Ukośny odcinek
+    text: 'Przeciwprostokątna trójkąta zbudowanego na kratkach.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Kwadrat długości odcinka to suma kwadratów obu przesunięć.'
+```
 
 ```steps
 title: Długość ukośnego odcinka w układzie współrzędnych – w 3 krokach

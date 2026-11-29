@@ -37,6 +37,53 @@ Twierdzenie Pitagorasa można zapamiętać jako wzór $a^2 + b^2 = c^2$, ale zna
 
 Weź dwa identyczne duże kwadraty, każdy o boku $a + b$, oraz **cztery jednakowe trójkąty prostokątne** o przyprostokątnych $a$, $b$ i przeciwprostokątnej $c$. Ułóż te cztery trójkąty w obu dużych kwadratach na dwa różne sposoby!
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Układanka Pitagorasa
+caption: 'Cztery jednakowe trójkąty prostokątne w kwadracie o boku $a + b$. Suwak „Przesuń trójkąty” przesuwa je bez obracania.'
+height: 460
+params: { tryb: ukladanka }
+controls:
+  - { id: a, label: Przyprostokątna a, type: slider, min: 1, max: 8, step: 1, value: 3 }
+  - { id: b, label: Przyprostokątna b, type: slider, min: 1, max: 8, step: 1, value: 4 }
+  - { id: przesun, label: Przesuń trójkąty, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Cztery narożniki
+    text: 'Duży kwadrat ma bok $a + b$. W każdym narożniku leży taki sam trójkąt prostokątny o przyprostokątnych $a$, $b$ i przeciwprostokątnej $c$ (jasnozielona krawędź). W środku zostaje puste pole.'
+    state: { a: 3, b: 4, przesun: 0, pokaz: 0, katy: false }
+  - title: Puste pole jest kwadratem
+    text: 'Każdy bok pustego pola to przeciwprostokątna $c$. Na krawędzi dużego kwadratu spotykają się kąty $\alpha$ i $\beta$, które razem dają $90^\circ$ – dla kąta pustego pola zostaje $180^\circ - 90^\circ = 90^\circ$. Puste pole to kwadrat o polu $c^2$.'
+    state: { a: 3, b: 4, przesun: 0, pokaz: 1, katy: true }
+  - title: Pierwszy trójkąt zjeżdża po skosie
+    text: 'Trójkąt z prawego górnego narożnika zsuwa się do trójkąta z lewego dolnego narożnika. Razem tworzą prostokąt $a \times b$. Trójkąt się nie obraca i nie zmienia.'
+    state: { a: 3, b: 4, przesun: 33, pokaz: 2, katy: false }
+  - title: Dwa prostokąty
+    text: 'Dwa pozostałe trójkąty też się przesuwają – jeden w górę, drugi w prawo – i łączą w drugi prostokąt $a \times b$. Teraz puste są **dwa** kwadraty: o boku $a$ i o boku $b$.'
+    state: { a: 3, b: 4, przesun: 100, pokaz: 2, katy: false }
+  - title: Porównanie pustych pól
+    text: 'Duży kwadrat jest ten sam i trójkąty są te same, więc pustego miejsca jest tyle samo, co na początku. Wtedy było to $c^2$, teraz $a^2 + b^2$. Stąd $a^2 + b^2 = c^2$. Cofnij suwak i sprawdź jeszcze raz.'
+    state: { a: 3, b: 4, przesun: 100, pokaz: 2, katy: false }
+  - title: Twoja kolej
+    text: 'Zmień $a$ i $b$, a potem przesuń trójkąty. Układanka działa dla każdego trójkąta prostokątnego, nie tylko dla $3$, $4$, $5$.'
+    state: { a: 2, b: 5, przesun: 0, pokaz: 2, katy: false }
+parts:
+  - id: duzy-kwadrat
+    name: Duży kwadrat
+    text: 'Ma bok $a + b$, czyli pole $(a + b)^2$. W obu układach jest ten sam.'
+  - id: trojkaty
+    name: Cztery trójkąty
+    text: 'Jednakowe trójkąty prostokątne o przyprostokątnych $a$ i $b$. Każdy ma pole $\frac{1}{2}ab$.'
+  - id: puste-c
+    name: Puste pole w układzie pierwszym
+    text: 'Kwadrat o boku $c$ – jego boki to przeciwprostokątne czterech trójkątów.'
+  - id: puste-ab
+    name: Puste pola w układzie drugim
+    text: 'Dwa kwadraty: o boku $a$ i o boku $b$. Widać je, gdy suwak dojdzie do końca.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Puste pole to pole dużego kwadratu bez czterech trójkątów. Nie zależy od tego, jak trójkąty leżą.'
+```
+
 ```steps
 title: Dowód układankowy twierdzenia Pitagorasa
 steps:
@@ -59,6 +106,52 @@ done: Widzę, skąd bierze się ten wzór!
 kind: definicja
 title: Twierdzenie Pitagorasa
 text: 'W każdym trójkącie prostokątnym **suma pól kwadratów zbudowanych na przyprostokątnych jest równa polu kwadratu zbudowanego na przeciwprostokątnej**. Jeśli przyprostokątne mają długości $a$ i $b$, a przeciwprostokątna ma długość $c$, to zachodzi równość: $a^2 + b^2 = c^2$.'
+```
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Kwadraty na bokach trójkąta prostokątnego
+caption: 'Ustaw przyprostokątne. Kratki w kwadratach to jednostki pola – gdy bok nie jest liczbą całkowitą, kratek nie ma, ale pole liczymy tak samo.'
+height: 460
+params: { tryb: kwadraty }
+controls:
+  - { id: a, label: Przyprostokątna a, type: slider, min: 1, max: 8, step: 1, value: 3 }
+  - { id: b, label: Przyprostokątna b, type: slider, min: 1, max: 8, step: 1, value: 4 }
+steps:
+  - title: Trzy boki
+    text: 'Przyprostokątne $a = 3$ i $b = 4$ tworzą kąt prosty. Naprzeciwko niego leży przeciwprostokątna $c$ – najdłuższy bok.'
+    state: { a: 3, b: 4, pokaz: 0 }
+  - title: Kwadrat na każdym boku
+    text: 'Na każdym boku budujemy kwadrat. Ten na boku $a$ ma $3 \cdot 3 = 9$ kratek, ten na boku $b$ ma $4 \cdot 4 = 16$ kratek. Ile kratek ma największy?'
+    state: { a: 3, b: 4, pokaz: 1 }
+  - title: Dwa mniejsze razem dają największy
+    text: '$9 + 16 = 25$ – dokładnie tyle kratek ma kwadrat na przeciwprostokątnej. Skoro $c^2 = 25$, to $c = 5$.'
+    state: { a: 3, b: 4, pokaz: 2 }
+  - title: Wynik z pierwiastkiem
+    text: 'Przyprostokątne $2$ i $4$ dają $c^2 = 4 + 16 = 20$. Liczba $20$ nie jest kwadratem liczby całkowitej, więc $c = \sqrt{20} = 2\sqrt{5} \approx 4{,}47$.'
+    state: { a: 2, b: 4, pokaz: 2 }
+  - title: Trójka dwa razy większa
+    text: 'Przyprostokątne $6$ i $8$: $36 + 64 = 100$, więc $c = 10$. To trójkąt $3$–$4$–$5$ powiększony dwukrotnie.'
+    state: { a: 6, b: 8, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Poszukaj suwakami innych par, dla których $c$ wychodzi całkowite. Zobaczysz, że takich par jest niewiele.'
+    state: { a: 4, b: 4, pokaz: 2 }
+parts:
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Przyprostokątne $a$ i $b$ tworzą kąt prosty, przeciwprostokątna $c$ leży naprzeciwko niego.'
+  - id: kwadrat-a
+    name: Kwadrat na przyprostokątnej a
+    text: 'Ma pole $a^2$.'
+  - id: kwadrat-b
+    name: Kwadrat na przyprostokątnej b
+    text: 'Ma pole $b^2$.'
+  - id: kwadrat-c
+    name: Kwadrat na przeciwprostokątnej
+    text: 'Ma pole $c^2$ – tyle samo, co dwa pozostałe kwadraty razem.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Najpierw kwadraty, potem dodawanie, na samym końcu pierwiastek.'
 ```
 
 ## Liczenie przeciwprostokątnej i przyprostokątnej
@@ -127,6 +220,50 @@ text: '**Twierdzenie Pitagorasa:** Jeśli trójkąt jest prostokątny o przypros
 ```
 
 To właśnie z twierdzenia odwrotnego korzystali egipscy mierniczowie ze sznurem 3–4–5! Nie wiedzieli na początku, czy kąt jest prosty – znali tylko długości boków i dzięki równości $3^2 + 4^2 = 5^2$ mieli pewność, że powstał kąt $90^\circ$.
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Test na kąt prosty
+caption: 'Ustaw trzy boki. Najdłuższy z nich jest kandydatem na przeciwprostokątną – scena porównuje jego kwadrat z sumą kwadratów dwóch pozostałych.'
+height: 470
+params: { tryb: odwrotne }
+controls:
+  - { id: a, label: Bok pierwszy, type: slider, min: 1, max: 12, step: 1, value: 3 }
+  - { id: b, label: Bok drugi, type: slider, min: 1, max: 12, step: 1, value: 4 }
+  - { id: c, label: Bok trzeci, type: slider, min: 1, max: 12, step: 1, value: 5 }
+steps:
+  - title: Sznur 3–4–5
+    text: 'Boki $3$, $4$ i $5$. Suma kwadratów dwóch krótszych to $9 + 16 = 25$, kwadrat najdłuższego to też $25$. Równość zachodzi, więc kąt naprzeciwko boku $5$ jest prosty.'
+    state: { a: 3, b: 4, c: 5, pokaz: 2 }
+  - title: Sznur 3–4–6
+    text: 'Wydłużamy najdłuższy bok do $6$. Nadal $9 + 16 = 25$, ale $6^2 = 36$. Równości nie ma, a kąt rozwarł się ponad $90^\circ$.'
+    state: { a: 3, b: 4, c: 6, pokaz: 2 }
+  - title: Najpierw najdłuższy bok
+    text: 'Boki podano w kolejności $9$, $6$, $7$. Kandydatem na przeciwprostokątną jest **najdłuższy** z nich, czyli $9$ – choć stoi na początku. Policz: ile to $6^2 + 7^2$, a ile $9^2$?'
+    state: { a: 9, b: 6, c: 7, pokaz: 1 }
+  - title: Prawie, ale nie
+    text: '$36 + 49 = 85$, a $9^2 = 81$. Różnica jest mała, ale wystarcza: ten trójkąt **nie jest** prostokątny. Kąt naprzeciwko najdłuższego boku ma trochę mniej niż $90^\circ$.'
+    state: { a: 9, b: 6, c: 7, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Zostaw boki $6$ i $8$, a trzecim suwakiem znajdź długość, przy której wychodzi kąt prosty. Co dzieje się z kątem, gdy trzeci bok jest dłuższy?'
+    state: { a: 6, b: 8, c: 12, pokaz: 2 }
+parts:
+  - id: trojkat
+    name: Trójkąt
+    text: 'Kąt badamy zawsze naprzeciwko najdłuższego boku.'
+  - id: kwadrat-a
+    name: Kwadrat na pierwszym krótszym boku
+    text: 'Jego pole to kwadrat długości boku.'
+  - id: kwadrat-b
+    name: Kwadrat na drugim krótszym boku
+    text: 'Jego pole dodajemy do pola pierwszego kwadratu.'
+  - id: kwadrat-c
+    name: Kwadrat na najdłuższym boku
+    text: 'Gdy trójkąt jest prostokątny, ma dokładnie takie pole jak dwa pozostałe kwadraty razem.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Suma kwadratów dwóch krótszych boków porównana z kwadratem najdłuższego.'
+```
 
 ### Jak sprawdzić, czy dany trójkąt jest prostokątny?
 

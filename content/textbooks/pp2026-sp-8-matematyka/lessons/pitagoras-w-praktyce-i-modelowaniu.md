@@ -42,6 +42,48 @@ done: Model gotowy do działania!
 
 ### 1. Drabina oparta o ścianę
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Drabina oparta o ścianę
+caption: 'Model: ściana pionowa, ziemia pozioma, drabina to prosty odcinek długości $5\ \text{m}$. Suwak odsuwa dół drabiny od ściany.'
+height: 470
+params: { tryb: praktyka, obiekt: drabina, dlugosc: 5 }
+controls:
+  - { id: odl, label: Odległość dołu od ściany, type: slider, min: 0.6, max: 4.8, step: 0.2, value: 1.4, unit: m }
+steps:
+  - title: Sytuacja
+    text: 'Drabina ma $5\ \text{m}$, jej dół stoi $1{,}4\ \text{m}$ od ściany. Jak wysoko sięga czubek?'
+    state: { odl: 1.4, pokaz: 0 }
+  - title: Model z trójkątem
+    text: 'Ściana i ziemia tworzą kąt prosty. Drabina leży naprzeciwko niego, więc jest przeciwprostokątną. Pomijamy grubość drabiny i nierówności podłoża.'
+    state: { odl: 1.4, pokaz: 1 }
+  - title: Rachunek
+    text: 'Szukamy przyprostokątnej: $h^2 = 5^2 - 1{,}4^2 = 25 - 1{,}96 = 23{,}04$, więc $h = 4{,}8\ \text{m}$. Kontrola sensu: $4{,}8 < 5$, czubek jest niżej, niż wynosi długość drabiny.'
+    state: { odl: 1.4, pokaz: 2 }
+  - title: Dół odjeżdża
+    text: 'Dół stoi teraz $3\ \text{m}$ od ściany: $h^2 = 25 - 9 = 16$, $h = 4\ \text{m}$. Dół przesunął się o $1{,}6\ \text{m}$, a czubek opadł tylko o $0{,}8\ \text{m}$.'
+    state: { odl: 3, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Odsuwaj dół po $20\ \text{cm}$ i patrz na wysokość. Kiedy czubek opada powoli, a kiedy gwałtownie?'
+    state: { odl: 4, pokaz: 2 }
+parts:
+  - id: figura
+    name: Ściana, ziemia i drabina
+    text: 'Ściana jest pionowa, ziemia pozioma – to uproszczenie daje kąt prosty.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
+
 Drabina o długości $5\ \text{m}$ stoi oparta o pionową ścianę tak, że jej podstawa jest odsunięta od ściany o $1{,}4\ \text{m}$. Na jaką wysokość sięga czubek drabiny?
 
 - **Model**: drabina to przeciwprostokątna ($5\ \text{m}$), odległość od ściany ($1{,}4\ \text{m}$) i wysokość ściany ($h$) to przyprostokątne. Zakładamy, że ściana jest pionowa, podłoże płaskie, a drabina prosta.
@@ -54,6 +96,54 @@ Drabina o długości $5\ \text{m}$ stoi oparta o pionową ścianę tak, że jej 
 A co się stanie, jeśli podstawa drabiny odjedzie o kolejne $1{,}6\ \text{m}$ (czyli będzie stała $3\ \text{m}$ od ściany)? Wtedy $h^2 = 5^2 - 3^2 = 25 - 9 = 16 \implies h = 4\ \text{m}$. Przesunięcie dołu o $1{,}6\ \text{m}$ obniżyło górny koniec o $0{,}8\ \text{m}$!
 
 ### 2. Przekątna i szerokość ekranu (telewizor 55 cali)
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: 'Ekran: boki i przekątna'
+caption: 'Wybierz, co jest znane: boki ekranu albo jego przekątna w calach (proporcje $16 : 9$). Przerywane linie to wnęka w meblościance.'
+height: 470
+params: { tryb: praktyka, obiekt: ekran }
+controls:
+  - id: dane
+    label: Co znasz?
+    type: choice
+    options: [{ value: boki, label: boki ekranu }, { value: przekatna, label: 'przekątną (16 : 9)' }]
+  - { id: szer, label: Szerokość, type: slider, min: 30, max: 130, step: 2, value: 48, unit: cm }
+  - { id: wys, label: Wysokość, type: slider, min: 20, max: 80, step: 2, value: 36, unit: cm }
+  - { id: cale, label: Przekątna, type: slider, min: 24, max: 75, step: 1, value: 55, unit: cali }
+steps:
+  - title: Monitor 48 na 36
+    text: 'Ekran ma $48\ \text{cm}$ szerokości i $36\ \text{cm}$ wysokości. Narożnik ekranu to kąt prosty, a przekątna jest przeciwprostokątną.'
+    state: { dane: boki, szer: 48, wys: 36, wneka: 0, pokaz: 1 }
+  - title: Przekątna w centymetrach i calach
+    text: '$d^2 = 48^2 + 36^2 = 3600$, więc $d = 60\ \text{cm}$. Jeden cal to $2{,}54\ \text{cm}$, stąd $60 : 2{,}54 \approx 23{,}6$ cala.'
+    state: { dane: boki, szer: 48, wys: 36, wneka: 0, pokaz: 2 }
+  - title: Telewizor 55 cali
+    text: 'Teraz odwrotnie: znamy przekątną $55$ cali i proporcje $16 : 9$. Boki zapisujemy jako $16x$ i $9x$. Czy ekran zmieści się we wnęce o szerokości $115\ \text{cm}$?'
+    state: { dane: przekatna, cale: 55, wneka: 115, pokaz: 1 }
+  - title: Jednostka x
+    text: '$(16x)^2 + (9x)^2 = 337x^2$, więc przekątna to $x\sqrt{337} \approx 18{,}36x$. Stąd $x \approx 7{,}61\ \text{cm}$, a szerokość $16x \approx 121{,}8\ \text{cm}$ – więcej niż $115\ \text{cm}$.'
+    state: { dane: przekatna, cale: 55, wneka: 115, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Zmniejszaj przekątną suwakiem. Jaki największy ekran $16 : 9$ zmieści się we wnęce? Pamiętaj, że obudowa jest jeszcze trochę szersza od samego ekranu.'
+    state: { dane: przekatna, cale: 55, wneka: 115, pokaz: 2 }
+parts:
+  - id: figura
+    name: Ekran
+    text: 'Prostokąt. Producent podaje jego przekątną w calach.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
 
 Najpierw sprawdźmy monitor o ekranie $48\ \text{cm} \times 36\ \text{cm}$:
 $$d = \sqrt{48^2 + 36^2} = \sqrt{2304 + 1296} = \sqrt{3600} = 60\ \text{cm}$$
@@ -71,6 +161,49 @@ Do wnęki o szerokości $115\ \text{cm}$ ten telewizor **się nie zmieści** –
 
 ### 3. Krokwie dachu dwuspadowego
 
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Krokiew dachu dwuspadowego
+caption: 'Przekrój dachu to trójkąt równoramienny. Ustaw szerokość domu i wysokość dachu.'
+height: 470
+params: { tryb: praktyka, obiekt: dach }
+controls:
+  - { id: szer, label: Szerokość domu, type: slider, min: 6, max: 16, step: 1, value: 12, unit: m }
+  - { id: wys, label: Wysokość dachu, type: slider, min: 1, max: 6, step: 0.5, value: 2.5, unit: m }
+steps:
+  - title: Przekrój dachu
+    text: 'Dom ma $12\ \text{m}$ szerokości, kalenica wznosi się $2{,}5\ \text{m}$ ponad strop. Jak długa jest krokiew od kalenicy do krawędzi muru?'
+    state: { szer: 12, wys: 2.5, pokaz: 0 }
+  - title: Połowa szerokości
+    text: 'Wysokość dachu dzieli przekrój na dwa trójkąty prostokątne. Przyprostokątne to $2{,}5\ \text{m}$ i **połowa** szerokości domu, czyli $6\ \text{m}$ – nie całe $12\ \text{m}$.'
+    state: { szer: 12, wys: 2.5, pokaz: 1 }
+  - title: Długość krokwi
+    text: '$k^2 = 6^2 + 2{,}5^2 = 36 + 6{,}25 = 42{,}25$, więc $k = 6{,}5\ \text{m}$. Z okapem $0{,}5\ \text{m}$ cieśla zamawia belki po $7\ \text{m}$.'
+    state: { szer: 12, wys: 2.5, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Dom o szerokości $8\ \text{m}$ i dach wysoki na $3\ \text{m}$. Oblicz długość krokwi, a potem sprawdź w następnym kroku.'
+    state: { szer: 8, wys: 3, pokaz: 1 }
+  - title: Sprawdzenie
+    text: 'Połowa szerokości to $4\ \text{m}$, więc $k^2 = 16 + 9 = 25$ i $k = 5\ \text{m}$.'
+    state: { szer: 8, wys: 3, pokaz: 2 }
+parts:
+  - id: figura
+    name: Dom i dach
+    text: 'Dach jest symetryczny, więc kalenica leży dokładnie nad środkiem domu.'
+  - id: kat-prosty
+    name: Ukryty trójkąt prostokątny
+    text: 'Kąt prosty jest tam, gdzie spotykają się kierunek poziomy i pionowy albo wysokość z podstawą.'
+  - id: przyprostokatne
+    name: Przyprostokątne
+    text: 'Dwa boki przy kącie prostym.'
+  - id: przeciwprostokatna
+    name: Przeciwprostokątna
+    text: 'Bok naprzeciwko kąta prostego – najdłuższy w trójkącie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tego trójkąta: wzór, liczby, wynik.'
+```
+
 Dom ma szerokość $12\ \text{m}$, a symetryczny dach dwuspadowy wznosi się w środku (w kalenicy) na wysokość $2{,}5\ \text{m}$ ponad strop. Jaką długość ma jedna ukośna belka dachu (krokiew) od kalenicy do krawędzi muru?
 
 - **Model**: przekrój dachu to trójkąt równoramienny o podstawie $12\ \text{m}$ i wysokości $2{,}5\ \text{m}$. Wysokość dzieli go na dwa trójkąty prostokątne o przyprostokątnych $6\ \text{m}$ (połowa szerokości domu!) i $2{,}5\ \text{m}$.
@@ -85,6 +218,45 @@ Jeśli cieśla planuje ponadto okap (część dachu wystającą poza ścianę, c
 Prostokątne boisko ma wymiary $80\ \text{m} \times 60\ \text{m}$. Kto idzie z jednego narożnika do przeciwległego wzdłuż linii bocznych, pokonuje $80 + 60 = 140\ \text{m}$. Kto pójdzie na skróty dokładnie po przekątnej, przejdzie:
 $$d = \sqrt{80^2 + 60^2} = \sqrt{6400 + 3600} = \sqrt{10000} = 100\ \text{m}$$
 Skrót jest krótszy aż o **$40\ \text{m}$**!
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: Kąt prosty na budowie
+caption: 'Wzdłuż ścian odmierzono $3\ \text{m}$ i $4\ \text{m}$. Suwak to odczyt z miarki między tymi dwoma punktami. Rysunek pokazuje kąt między ścianami.'
+height: 470
+params: { tryb: odwrotne, a: 3, b: 4 }
+controls:
+  - { id: c, label: Odczyt z miarki, type: slider, min: 4, max: 6, step: 0.1, value: 5, unit: m }
+steps:
+  - title: Miarka pokazuje 5 m
+    text: '$3^2 + 4^2 = 25$ i $5^2 = 25$. Równość zachodzi, więc – z twierdzenia odwrotnego – narożnik ma dokładnie $90^\circ$.'
+    state: { c: 5, pokaz: 2 }
+  - title: Miarka pokazuje 5,1 m
+    text: '$5{,}1^2 = 26{,}01$ to więcej niż $25$. Kąt jest za szeroki, czyli rozwarty – sznurki trzeba zsunąć.'
+    state: { c: 5.1, pokaz: 2 }
+  - title: Miarka pokazuje 4,9 m
+    text: '$4{,}9^2 = 24{,}01$ to mniej niż $25$. Kąt jest za wąski, czyli ostry – sznurki trzeba rozsunąć.'
+    state: { c: 4.9, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak co $10\ \text{cm}$. O ile stopni zmienia się kąt, gdy odczyt różni się od $5\ \text{m}$ o $20\ \text{cm}$?'
+    state: { c: 5.2, pokaz: 2 }
+parts:
+  - id: trojkat
+    name: Trójkąt
+    text: 'Kąt badamy zawsze naprzeciwko najdłuższego boku.'
+  - id: kwadrat-a
+    name: Kwadrat na pierwszym krótszym boku
+    text: 'Jego pole to kwadrat długości boku.'
+  - id: kwadrat-b
+    name: Kwadrat na drugim krótszym boku
+    text: 'Jego pole dodajemy do pola pierwszego kwadratu.'
+  - id: kwadrat-c
+    name: Kwadrat na najdłuższym boku
+    text: 'Gdy trójkąt jest prostokątny, ma dokładnie takie pole jak dwa pozostałe kwadraty razem.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Suma kwadratów dwóch krótszych boków porównana z kwadratem najdłuższego.'
+```
 
 A jak na budowie sprawdzić, czy dwie ściany fundamentu tworzą idealny kąt prosty? Wystarczy zwykła miarka zwijana i **twierdzenie odwrotne do twierdzenia Pitagorasa**! Budowlaniec odmierza od narożnika $3\ \text{m}$ wzdłuż pierwszej ściany (albo $6\ \text{m}$ przy większym budynku) i $4\ \text{m}$ wzdłuż drugiej (albo $8\ \text{m}$), po czym mierzy odległość między tymi dwoma punktami. Jeśli miarka pokazuje dokładnie **$5\ \text{m}$** (lub $10\ \text{m}$), narożnik ma pewne $90^\circ$. Jeśli wychodzi na przykład $5{,}1\ \text{m}$ – kąt jest zbyt szeroki (rozwarty) i sznurki trzeba zsunąć!
 

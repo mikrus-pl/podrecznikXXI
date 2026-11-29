@@ -36,7 +36,104 @@ steps:
 done: Wszystkie pięć filarów na swoim miejscu!
 ```
 
+Zanim przejdziesz dalej, sprawdź pierwszy filar na rysunku: najpierw pytanie, w następnym kroku odpowiedź.
+
+```scene
+model: matematyka/pitagoras-ukladanka
+title: 'Przypomnij i sprawdź: kwadraty na bokach'
+caption: 'W krokach „Pytanie” policz odpowiedź w pamięci albo w zeszycie, zanim klikniesz dalej.'
+height: 470
+params: { tryb: kwadraty, c: 8 }
+controls:
+  - { id: a, label: Bok pierwszy, type: slider, min: 1, max: 8, step: 1, value: 3 }
+  - { id: b, label: Bok drugi, type: slider, min: 1, max: 8, step: 1, value: 4 }
+steps:
+  - title: 'Pytanie: co łączy trzy kwadraty?'
+    text: 'Trójkąt prostokątny o przyprostokątnych $3$ i $4$ oraz kwadraty na jego bokach. Jaki związek łączy pola tych trzech kwadratów?'
+    state: { tryb: kwadraty, a: 3, b: 4, pokaz: 1 }
+  - title: Odpowiedź
+    text: '$a^2 + b^2 = c^2$: tutaj $9 + 16 = 25$, więc $c = 5$.'
+    state: { tryb: kwadraty, a: 3, b: 4, pokaz: 2 }
+  - title: 'Pytanie: ile ma przeciwprostokątna?'
+    text: 'Przyprostokątne $2$ i $6$. Ile wynosi $c^2$, a ile $c$? Pamiętaj: najpierw kwadraty, potem dodawanie, pierwiastek na końcu.'
+    state: { tryb: kwadraty, a: 2, b: 6, pokaz: 1 }
+  - title: Odpowiedź
+    text: '$c^2 = 4 + 36 = 40$, więc $c = \sqrt{40} = 2\sqrt{10} \approx 6{,}32$. Na pewno nie $2 + 6 = 8$.'
+    state: { tryb: kwadraty, a: 2, b: 6, pokaz: 2 }
+  - title: 'Pytanie: czy ten trójkąt jest prostokątny?'
+    text: 'Boki $4$, $7$ i $8$. Który bok jest kandydatem na przeciwprostokątną i co trzeba porównać?'
+    state: { tryb: odwrotne, a: 4, b: 7, c: 8, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Najdłuższy bok to $8$. Porównujemy $4^2 + 7^2 = 65$ z $8^2 = 64$. Liczby są różne, więc trójkąt nie jest prostokątny – choć brakuje niewiele.'
+    state: { tryb: odwrotne, a: 4, b: 7, c: 8, pokaz: 2 }
+parts:
+  - id: trojkat
+    name: Trójkąt
+    text: 'Kąt badamy zawsze naprzeciwko najdłuższego boku.'
+  - id: kwadrat-a
+    name: Kwadrat na pierwszym krótszym boku
+    text: 'Jego pole to kwadrat długości boku.'
+  - id: kwadrat-b
+    name: Kwadrat na drugim krótszym boku
+    text: 'Jego pole dodajemy do pola pierwszego kwadratu.'
+  - id: kwadrat-c
+    name: Kwadrat na najdłuższym boku
+    text: 'Gdy trójkąt jest prostokątny, ma dokładnie takie pole jak dwa pozostałe kwadraty razem.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Suma kwadratów dwóch krótszych boków porównana z kwadratem najdłuższego.'
+```
+
 ## Dwie ekierki obok siebie – szybkie porównanie
+
+```scene
+model: matematyka/trojkaty-szczegolne
+title: 'Przypomnij i sprawdź: dwie ekierki'
+caption: 'Połowa kwadratu i połowa trójkąta równobocznego. W trójkącie równobocznym suwak ustawia najkrótszy bok $a$, a bok całej figury to $2a$.'
+height: 470
+params: { dane: bok, zapis: podwojny, max: 7 }
+controls:
+  - id: tryb
+    label: Figura
+    type: choice
+    options: [{ value: kwadrat, label: kwadrat }, { value: rownoboczny, label: trójkąt równoboczny }]
+  - { id: a, label: Bok a, type: slider, min: 3, max: 7, step: 2, value: 7, unit: cm }
+steps:
+  - title: 'Pytanie: przekątna kwadratu'
+    text: 'Kwadrat o boku $7\ \text{cm}$ przecięty przekątną. Jakie kąty ma połówka i ile wynosi przekątna?'
+    state: { tryb: kwadrat, a: 7, tnij: 100, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Kąty $45^\circ$, $45^\circ$, $90^\circ$, a przekątna to $7\sqrt{2} \approx 9{,}9\ \text{cm}$. Boki połówki: $a$, $a$, $a\sqrt{2}$.'
+    state: { tryb: kwadrat, a: 7, tnij: 100, pokaz: 2 }
+  - title: 'Pytanie: wysokość trójkąta równobocznego'
+    text: 'Trójkąt równoboczny o boku $2a = 10\ \text{cm}$ przecięty wysokością. Naprzeciwko $30^\circ$ leży $a = 5\ \text{cm}$. Ile ma wysokość?'
+    state: { tryb: rownoboczny, a: 5, tnij: 100, pokaz: 1 }
+  - title: Odpowiedź
+    text: 'Wysokość leży naprzeciwko $60^\circ$, więc ma $a\sqrt{3} = 5\sqrt{3} \approx 8{,}66\ \text{cm}$. Boki połówki: $a$, $a\sqrt{3}$, $2a$.'
+    state: { tryb: rownoboczny, a: 5, tnij: 100, pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Przełączaj figurę i zmieniaj bok. Zapamiętaj obraz: $\sqrt{2}$ mieszka w kwadracie, $\sqrt{3}$ w trójkącie równobocznym.'
+    state: { tryb: kwadrat, a: 5, tnij: 100, pokaz: 2 }
+parts:
+  - id: polowa
+    name: Trójkąt szczególny
+    text: 'Połowa kwadratu albo połowa trójkąta równobocznego.'
+  - id: figura
+    name: Druga połowa
+    text: 'Taki sam trójkąt – razem tworzą całą figurę.'
+  - id: ciecie
+    name: Linia cięcia
+    text: 'W kwadracie przekątna, w trójkącie równobocznym wysokość.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładne, z pierwiastkiem, i przybliżone do dwóch miejsc po przecinku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
 
 Wielu uczniów myli, w którym trójkącie pojawia się $\sqrt{2}$, a w którym $\sqrt{3}$. Zestawienie obu ekierek w jednej tabeli raz na zawsze usuwa wątpliwości!
 

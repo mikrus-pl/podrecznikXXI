@@ -22,6 +22,52 @@ Każdy **trójkąt o kątach $45^\circ, 45^\circ, 90^\circ$** jest po prostu **d
 
 ## Skąd się bierze a, a, a√2?
 
+```scene
+model: matematyka/trojkaty-szczegolne
+title: Kwadrat przecięty przekątną
+caption: 'Ustaw bok kwadratu i przetnij go suwakiem. Liczby pod rysunkiem są liczone z twierdzenia Pitagorasa.'
+height: 460
+params: { tryb: kwadrat, dane: bok, max: 8 }
+controls:
+  - { id: a, label: Bok kwadratu a, type: slider, min: 2, max: 8, step: 1, value: 5, unit: cm }
+  - { id: tnij, label: Przetnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Kwadratowa serwetka
+    text: 'Kwadrat o boku $a = 5\ \text{cm}$: cztery równe boki i cztery kąty proste.'
+    state: { a: 5, tnij: 0, pokaz: 0 }
+  - title: Cięcie po przekątnej
+    text: 'Przekątna dzieli kwadrat na dwa jednakowe trójkąty. Każdy ma kąt prosty i dwa kąty po $45^\circ$, a jego przyprostokątne to boki kwadratu. Jak długa jest przekątna $d$?'
+    state: { a: 5, tnij: 100, pokaz: 1 }
+  - title: Przekątną liczy Pitagoras
+    text: '$d^2 = 5^2 + 5^2 = 50$, więc $d = \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2}$, czyli około $7{,}07\ \text{cm}$.'
+    state: { a: 5, tnij: 100, pokaz: 2 }
+  - title: Zawsze razy pierwiastek z dwóch
+    text: 'Dla boku $4\ \text{cm}$ przekątna to $4\sqrt{2} \approx 5{,}66\ \text{cm}$. Podziel przybliżenie przez bok: $5{,}66 : 4 \approx 1{,}41$. Ten sam iloraz wychodzi dla każdego kwadratu.'
+    state: { a: 4, tnij: 100, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Zmieniaj bok suwakiem. Przekątna za każdym razem ma postać $a\sqrt{2}$ – jest około $1{,}41$ razy dłuższa od boku.'
+    state: { a: 6, tnij: 100, pokaz: 2 }
+parts:
+  - id: polowa
+    name: Połowa kwadratu
+    text: 'Trójkąt prostokątny równoramienny o kątach $45^\circ$, $45^\circ$, $90^\circ$.'
+  - id: figura
+    name: Druga połowa
+    text: 'Taki sam trójkąt – razem tworzą kwadrat.'
+  - id: ciecie
+    name: Przekątna
+    text: 'Linia cięcia kwadratu – przeciwprostokątna obu połówek.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładne, z pierwiastkiem, i przybliżone do dwóch miejsc po przecinku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
+
 Policzmy długość przekątnej $d$ kwadratu o boku $a$ z twierdzenia Pitagorasa:
 
 $$d^2 = a^2 + a^2 = 2a^2$$
@@ -47,6 +93,52 @@ Zauważ ten ostatni przykład! Kiedy bok zawiera $\sqrt{2}$, pomnożenie przez k
 ## Droga powrotna: z przekątnej do boku
 
 Często na sprawdzianie dostajesz zadanie w drugą stronę: znasz **przekątną kwadratu** (albo przeciwprostokątną trójkąta $45^\circ$–$45^\circ$–$90^\circ$) i masz znaleźć **bok $a$**. Zamiast mnożyć przez $\sqrt{2}$, trzeba **podzielić przez $\sqrt{2}$**!
+
+```scene
+model: matematyka/trojkaty-szczegolne
+title: Z przekątnej do boku
+caption: 'Teraz znana jest przekątna. Bok kwadratu jest od niej krótszy – dzielimy przez $\sqrt{2}$.'
+height: 460
+params: { tryb: kwadrat, dane: przekatna, max: 10 }
+controls:
+  - { id: d, label: Przekątna d, type: slider, min: 4, max: 14, step: 2, value: 6, unit: cm }
+  - { id: tnij, label: Przetnij, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+steps:
+  - title: Znasz tylko przekątną
+    text: 'Przekątna kwadratu ma $6\ \text{cm}$. Bok $a$ jest przyprostokątną, więc musi być **krótszy** od $6\ \text{cm}$. Ile dokładnie?'
+    state: { d: 6, tnij: 100, pokaz: 1 }
+  - title: Dzielimy przez pierwiastek z dwóch
+    text: 'Skoro $a\sqrt{2} = 6$, to $a = \frac{6}{\sqrt{2}} = \frac{6\sqrt{2}}{2} = 3\sqrt{2}$, czyli około $4{,}24\ \text{cm}$.'
+    state: { d: 6, tnij: 100, pokaz: 2 }
+  - title: Kontrola sensu
+    text: '$4{,}24 < 6$ – zgadza się, bok jest krótszy od przekątnej. Kto by pomnożył zamiast podzielić, dostałby $6\sqrt{2} \approx 8{,}5\ \text{cm}$: bok dłuższy od przekątnej, a to niemożliwe.'
+    state: { d: 6, tnij: 100, pokaz: 2 }
+  - title: Twoja kolej
+    text: 'Przekątna $14\ \text{cm}$. Skrót: podziel liczbę na pół i dopisz $\sqrt{2}$. Jaki bok wychodzi?'
+    state: { d: 14, tnij: 100, pokaz: 1 }
+  - title: Sprawdzenie
+    text: '$a = 7\sqrt{2} \approx 9{,}9\ \text{cm}$. Sprawdź suwakiem inne przekątne.'
+    state: { d: 14, tnij: 100, pokaz: 2 }
+parts:
+  - id: polowa
+    name: Połowa kwadratu
+    text: 'Trójkąt prostokątny równoramienny o kątach $45^\circ$, $45^\circ$, $90^\circ$.'
+  - id: figura
+    name: Druga połowa
+    text: 'Taki sam trójkąt – razem tworzą kwadrat.'
+  - id: ciecie
+    name: Przekątna
+    text: 'Linia cięcia kwadratu – przeciwprostokątna obu połówek.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładne, z pierwiastkiem, i przybliżone do dwóch miejsc po przecinku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
 
 ```steps
 title: Jak znaleźć bok a, gdy znasz przekątną d?

@@ -23,6 +23,55 @@ Wszystkie trzy kąty mają po $60^\circ$ – powstał idealny **trójkąt równo
 
 ## Skąd się biorą boki a, 2a i a√3?
 
+```scene
+model: matematyka/trojkaty-szczegolne
+title: Trójkąt równoboczny przecięty wysokością
+caption: 'Suwak ustawia najkrótszy bok $a$ – bok trójkąta równobocznego ma wtedy $2a$. Przetnij trójkąt wysokością.'
+height: 470
+params: { tryb: rownoboczny, zapis: podwojny, max: 9 }
+controls:
+  - { id: a, label: Najkrótszy bok a, type: slider, min: 2, max: 9, step: 1, value: 5, unit: cm }
+  - { id: tnij, label: Przetnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Trójkąt równoboczny
+    text: 'Każdy bok ma długość $2a = 10\ \text{cm}$, każdy kąt ma $60^\circ$.'
+    state: { a: 5, tnij: 0, pokaz: 0 }
+  - title: Cięcie wysokością
+    text: 'Wysokość dzieli podstawę na pół – połówka ma $a = 5\ \text{cm}$ – a kąt przy wierzchołku na dwa kąty po $30^\circ$. Powstał trójkąt $30^\circ$–$60^\circ$–$90^\circ$. Jak długa jest wysokość?'
+    state: { a: 5, tnij: 100, pokaz: 1 }
+  - title: Wysokość liczy Pitagoras
+    text: '$h^2 = 10^2 - 5^2 = 75$, więc $h = \sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}$, czyli około $8{,}66\ \text{cm}$.'
+    state: { a: 5, tnij: 100, pokaz: 2 }
+  - title: Trzy boki, trzy kąty
+    text: 'Naprzeciwko $30^\circ$ leży najkrótszy bok $a = 5$. Naprzeciwko $60^\circ$ – bok $a\sqrt{3} = 5\sqrt{3}$. Naprzeciwko $90^\circ$ – najdłuższy, $2a = 10$.'
+    state: { a: 5, tnij: 100, pokaz: 3 }
+  - title: Inny rozmiar, te same proporcje
+    text: 'Dla $a = 7$ boki to $7$, $7\sqrt{3}$ i $14$. Kształt się nie zmienia – zmienia się tylko skala.'
+    state: { a: 7, tnij: 100, pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Zmieniaj $a$ suwakiem. Przeciwprostokątna jest zawsze dokładnie dwa razy dłuższa od boku leżącego naprzeciwko $30^\circ$.'
+    state: { a: 3, tnij: 100, pokaz: 3 }
+parts:
+  - id: polowa
+    name: Połowa trójkąta równobocznego
+    text: 'Trójkąt prostokątny o kątach $30^\circ$, $60^\circ$, $90^\circ$.'
+  - id: figura
+    name: Druga połowa
+    text: 'Lustrzane odbicie pierwszej – razem tworzą trójkąt równoboczny.'
+  - id: ciecie
+    name: Wysokość
+    text: 'Linia cięcia trójkąta równobocznego – dłuższa przyprostokątna połówki.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładne, z pierwiastkiem, i przybliżone do dwóch miejsc po przecinku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
+
 Weź trójkąt równoboczny, w którym każdy bok ma długość **$2a$**, i przetnij go wysokością $h$ dokładnie na pół. Otrzymujesz trójkąt o kątach $30^\circ, 60^\circ, 90^\circ$. Zobacz, jakie długości mają jego boki:
 
 1. **Przeciwprostokątna** (naprzeciw kąta $90^\circ$) to cały bok trójkąta równobocznego: **$2a$**.
@@ -69,6 +118,55 @@ text: 'Połową przeciwprostokątnej jest bok leżący **naprzeciwko $30^\circ$*
 ## Wysokość i pole trójkąta równobocznego bez kucia
 
 A teraz zmieńmy punkt widzenia na cały **trójkąt równoboczny**, którego bok oznaczamy tradycyjnie literą **$a$** (zamiast $2a$). Jak w dwie sekundy wyprowadzić wzór na jego wysokość i pole?
+
+```scene
+model: matematyka/trojkaty-szczegolne
+title: Wysokość i pole trójkąta równobocznego o boku a
+caption: 'Tym razem literą $a$ oznaczamy bok całego trójkąta równobocznego. Połowa podstawy to $a : 2$.'
+height: 470
+params: { tryb: rownoboczny, zapis: polowa, max: 14 }
+controls:
+  - id: a
+    label: Bok trójkąta a
+    type: choice
+    options: [{ value: 4, label: 4 cm }, { value: 8, label: 8 cm }, { value: 14, label: 14 cm }]
+  - { id: tnij, label: Przetnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Bok trójkąta to a
+    text: 'Trójkąt równoboczny o boku $a = 8\ \text{cm}$.'
+    state: { a: 8, tnij: 0, pokaz: 0 }
+  - title: Połowa podstawy
+    text: 'Wysokość odcina trójkąt $30^\circ$–$60^\circ$–$90^\circ$. Jego przeciwprostokątna to bok $a = 8$, a najkrótszy bok to połowa podstawy: $a : 2 = 4$.'
+    state: { a: 8, tnij: 100, pokaz: 1 }
+  - title: Wysokość
+    text: 'Bok naprzeciwko $60^\circ$ jest $\sqrt{3}$ razy dłuższy od najkrótszego: $h = 4\sqrt{3} \approx 6{,}93\ \text{cm}$. Rachunek z twierdzenia Pitagorasa daje to samo: $\sqrt{48} = 4\sqrt{3}$.'
+    state: { a: 8, tnij: 100, pokaz: 2 }
+  - title: Pole
+    text: '$P = \frac{1}{2} \cdot 8 \cdot 4\sqrt{3} = 16\sqrt{3}\ \text{cm}^2$ – tak samo jak ze wzoru $\frac{a^2\sqrt{3}}{4} = \frac{64\sqrt{3}}{4}$.'
+    state: { a: 8, tnij: 100, pokaz: 3 }
+  - title: Twoja kolej
+    text: 'Wybierz inny bok i sprawdź, czy wysokość to zawsze połowa boku pomnożona przez $\sqrt{3}$.'
+    state: { a: 4, tnij: 100, pokaz: 3 }
+parts:
+  - id: polowa
+    name: Połowa trójkąta równobocznego
+    text: 'Trójkąt prostokątny o kątach $30^\circ$, $60^\circ$, $90^\circ$.'
+  - id: figura
+    name: Druga połowa
+    text: 'Lustrzane odbicie pierwszej – razem tworzą trójkąt równoboczny.'
+  - id: ciecie
+    name: Wysokość
+    text: 'Linia cięcia trójkąta równobocznego – dłuższa przyprostokątna połówki.'
+  - id: katy
+    name: Kąty
+    text: 'Kąt prosty i dwa kąty ostre, które razem dają $90^\circ$.'
+  - id: boki
+    name: Długości boków
+    text: 'Dokładne, z pierwiastkiem, i przybliżone do dwóch miejsc po przecinku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Twierdzenie Pitagorasa zapisane dla tej połówki.'
+```
 
 ```steps
 title: Wyprowadzenie wysokości i pola trójkąta równobocznego o boku a
