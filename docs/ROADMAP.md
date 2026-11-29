@@ -1,19 +1,18 @@
 # Plan prac — kolejna faza: zespoły przedmiotowe
 
-Stan na 2026-11-28: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
-(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **257 lekcji**, z czego **247**
-mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 176 scen (matematyka 101, fizyka 48,
-biologia 27). Komplet lekcji z rozkładu tematów mają matematyka kl. IV i V, fizyka kl. VII oraz matematyka, fizyka
-i biologia kl. I LO (rok bazowy). Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona `/mapa`
-w portalu.
+Stan na 2026-11-29: portal, API, format treści i baza wiedzy są gotowe. Baza wiedzy zawiera 188 zestawów wymagań
+(15 058 wymagań) dla SP i LO w wersjach pp2024–pp2027. Jest **8 podręczników** i **348 lekcji**, z czego **332**
+mają scenę interaktywną (widżet `scene`); w `apps/web/src/scenes/` jest 220 scen (matematyka 101, fizyka 65,
+biologia 54). Wszystkie 8 podręczników ma komplet lekcji z rozkładu tematów; bez sceny zostały celowo tylko
+sprawdziany. Wszystkie lekcje mają status `szkic`. Na żywo ten sam stan pokazuje strona `/mapa` w portalu.
 
 | podręcznik | wersja | lekcje (z tematów) | ze sceną | co dalej |
 |---|---|---|---|---|
 | `pp2026-sp-4-matematyka` | 0.5.0 | 106 / 106 | 98 | sceny we wszystkich lekcjach poza 8 sprawdzianami (celowo); przegląd dydaktyczny z nauczycielem, test przeciągania w scenach na telefonie |
 | `pp2026-sp-5-matematyka` | 0.3.0 | 56 / 56 | 56 | sceny we wszystkich lekcjach; przegląd dydaktyczny z nauczycielem, test przeciągania na telefonie, potem matematyka kl. VI |
-| `pp2026-sp-7-biologia` | 0.1.1 | 8 / 62 | 8 | ostatni temat „Komórki” (8/9), potem rozdziały 2–6 (od „Tkanki, narządy, układy”) |
+| `pp2026-sp-7-biologia` | 0.3.0 | 62 / 62 | 56 | sceny we wszystkich lekcjach poza 6 sprawdzianami (celowo); recenzja merytoryczna i dydaktyczna 54 nowych lekcji z nauczycielem (szczególnie treści o rozmnażaniu, zdrowiu i substancjach), test przeciągania i dotyku w scenach na telefonie |
 | `pp2026-sp-7-fizyka` | 0.5.0 | 37 / 37 | 35 | sceny we wszystkich lekcjach poza 2 sprawdzianami (celowo); recenzja merytoryczna i dydaktyczna 22 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie, odsłuch opcjonalnego dźwięku w scenach `dzwonek-pod-kloszem` i `wysokosc-i-glosnosc` |
-| `pp2026-sp-8-fizyka` | 0.1.1 | 3 / 40 | 3 | „Prąd elektryczny” (3/8), potem przeredagowanie szkieletu pozostałych rozdziałów |
+| `pp2026-sp-8-fizyka` | 0.3.0 | 40 / 40 | 40 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 37 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; drobne napisy (ok. 11 px na telefonie) w starszych scenach `rachunek-za-prad` i `rozdzielnica-domowa` |
 | `pp2027-lo-1-matematyka-podstawowy` | 0.6.0 | 14 / 14 | 14 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 8 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
 | `pp2027-lo-1-fizyka-podstawowy` | 0.5.0 | 18 / 18 | 18 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 15 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |
 | `pp2027-lo-1-biologia-podstawowy` | 0.6.0 | 15 / 15 | 15 | sceny we wszystkich lekcjach; recenzja merytoryczna i dydaktyczna 12 nowych lekcji z nauczycielem, test przeciągania i dotyku w scenach na telefonie; po wydaniu rozporządzenia porównanie z projektem IBE |

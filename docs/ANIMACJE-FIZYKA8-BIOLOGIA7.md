@@ -1,5 +1,12 @@
 # Brief dla agenta od animacji (Opus / Fable) – Fizyka kl. VIII SP oraz Biologia kl. VII SP (PP 2026)
 
+> **Stan realizacji (2026-11-29): brief zrealizowany.** Sceny mają wszystkie 40 lekcji fizyki kl. VIII
+> i 56 z 62 jednostek biologii kl. VII (bez sceny celowo tylko sprawdziany). Powstały 44 nowe sceny SVG
+> (fizyka 17, biologia 27, bez three.js), a gotowe sceny z innych podręczników dostały nowe przewodniki.
+> Pełna lista – w dziennikach zmian `content/textbooks/pp2026-sp-8-fizyka/CHANGELOG.md` i
+> `content/textbooks/pp2026-sp-7-biologia/CHANGELOG.md` (wersje 0.3.0). Część propozycji z tego briefu
+> zrealizowano inaczej, niż tu opisano (np. jedna scena `mikroskop-tkanek` zamiast osobnych scen tkanek).
+
 Wszystkie **91 nowych lekcji** domykających dwa ostatnie nieukończone podręczniki do **100%** (dzięki czemu wszystkie 8 podręczników w repozytorium ma pełne pokrycie treści – łącznie **348/348 lekcji**) są napisane z kompletnym tekstem, intuicyjnymi wyjaśnieniami i widżetami (`steps`, `callout`, `quiz`, `reveal`, `match`, `order`, `flashcards`, `numberline`, `timeline`):
 
 - **Fizyka kl. VIII SP (`pp2026-sp-8-fizyka`)**: +37 lekcji → **40/40 (100%)**

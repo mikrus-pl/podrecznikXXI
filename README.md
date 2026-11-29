@@ -10,17 +10,17 @@ na polskich podstawach programowych **2024–2027** i wersjonowane w Git jak opr
 - **Przeglądarka podstawy programowej** i **macierz wdrażania** reform (która podstawa obowiązuje w której klasie).
 - **Baza wiedzy** (`knowledge/`) — rozporządzenia MEN, teksty, dane strukturalne, notatki o reformie „Kompas Jutra”, ramowe plany, egzaminy CKE.
 
-## Stan (2026-11-28)
+## Stan (2026-11-29)
 
-**8 podręczników, 257 lekcji, 247 z nich ze sceną interaktywną** (176 scen w `apps/web/src/scenes/`):
+**8 podręczników, 348 lekcji, 332 z nich ze sceną interaktywną** (220 scen w `apps/web/src/scenes/`):
 
 | podręcznik | lekcje | ze sceną |
 |---|---|---|
 | Matematyka, SP kl. IV (PP 2026) | 106 – komplet | 98 (bez sceny tylko 8 sprawdzianów) |
 | Matematyka, SP kl. V (PP 2026) | 56 – komplet | 56 |
 | Fizyka, SP kl. VII (PP 2026) | 37 – komplet | 35 (bez sceny tylko 2 sprawdziany) |
-| Biologia, SP kl. VII (PP 2026) | 8 z 62 tematów | 8 |
-| Fizyka, SP kl. VIII (PP 2026) | 3 z 40 tematów | 3 |
+| Biologia, SP kl. VII (PP 2026) | 62 – komplet | 56 (bez sceny tylko 6 sprawdzianów) |
+| Fizyka, SP kl. VIII (PP 2026) | 40 – komplet | 40 |
 | Matematyka, LO kl. 1, podstawa (PP 2027, projekt) | 14 – komplet roku bazowego | 14 |
 | Fizyka, LO kl. 1, podstawa (PP 2027, projekt) | 18 – komplet roku bazowego | 18 |
 | Biologia, LO kl. 1, podstawa (PP 2027, projekt) | 15 – komplet roku bazowego | 15 |
