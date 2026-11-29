@@ -632,9 +632,10 @@ function KoscDluga() {
           <Napis x={20} y={510} size={FS.big} weight={700} color={B.text}>
             {`ok. ${pl(height, 1)} m`}
           </Napis>
-          <Guzik x={14} y={526} w={180} label={btnLabel} onClick={onBtn} fs={FS.small} />
         </g>
       )}
+      {/* przycisk poza grupą z pointerEvents="none" – inaczej nie da się go kliknąć myszą */}
+      {rosnij && <Guzik x={14} y={526} w={180} label={btnLabel} onClick={onBtn} fs={FS.small} />}
     </SvgStage>
   );
 }

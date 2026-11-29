@@ -1083,10 +1083,14 @@ function Kosmek({ load, anim, svgRef }: { load: Load; anim: boolean; svgRef: Ref
   const scene = useScene();
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
+  // ile sekund już odtworzono (bez pauz) i od której chwili zegara trwa bieżący odcinek
+  const played = useRef(0);
+  const from = useRef(0);
   // zmiana kroku zatrzymuje odtwarzanie
   useEffect(() => {
     setPlaying(false);
     setStarted(false);
+    played.current = 0;
   }, [scene.step]);
   const burst = useSince(`${load}|${scene.step}`, 4.5, anim);
   const running = anim && (playing || burst.t < 4.5);
@@ -1094,6 +1098,14 @@ function Kosmek({ load, anim, svgRef }: { load: Load; anim: boolean; svgRef: Ref
   const fs = 24;
   const fsS = 21;
   const T = 7.5; // s – jeden przejazd cząstki
+  const LIMIT = 4 * T; // po czterech przejazdach odtwarzanie samo staje (scena w spoczynku nie zużywa procesora)
+  useEffect(() => {
+    if (playing && played.current + clock - from.current >= LIMIT) {
+      played.current = 0;
+      setPlaying(false);
+      setStarted(false);
+    }
+  }, [playing, clock, LIMIT]);
 
   const show = (k: Exclude<Load, "wszystko">) => load === "wszystko" || load === k;
 
@@ -1253,7 +1265,9 @@ function Kosmek({ load, anim, svgRef }: { load: Load; anim: boolean; svgRef: Ref
           label={btnLabel}
           onClick={() => {
             setStarted(true);
-            setPlaying((p) => !p);
+            if (playing) played.current += clock - from.current;
+            else from.current = clock;
+            setPlaying(!playing);
           }}
           fs={27}
         />
