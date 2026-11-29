@@ -17,6 +17,63 @@ Złóż obie dłonie w pięści i przyłóż je kciukami do siebie. Mniej więce
 
 Dlaczego ten jeden narząd jest aż tak „energożerny”? Bo mieści około **86 miliardów neuronów**, które bez sekundy przerwy analizują obraz z oczu, dźwięki, wspomnienia, planują kolejne ruchy, pilnują równowagi i dbają o to, żeby płuca nie przestały oddychać. Zamiast robić wszystko w jednym miejscu, **ośrodkowy układ nerwowy (OUN)** podzielił zadania między cztery wyspecjalizowane części: **mózg**, **móżdżek**, **pień mózgu** (te trzy razem tworzą **mózgowie**) oraz **rdzeń kręgowy**.
 
+```scene
+model: biologia/mozgowie
+title: Cztery części ośrodkowego układu nerwowego
+caption: 'Głowa i szyja z boku – twarz jest po lewej, więc widzisz lewą półkulę. Czaszkę i kręgosłup narysowano w przekroju, kolory płatów i proporcje są umowne. Kliknij część, żeby przeczytać, czym steruje.'
+height: 460
+start: steps
+params: { widok: bok, oslony: false, osrodki: brak }
+controls:
+  - { id: oslony, label: Pokaż osłony, type: toggle, value: false }
+steps:
+  - title: Mózgowie i rdzeń kręgowy
+    text: 'W czaszce leży **mózgowie**: największy jest **mózg** (różowe płaty), pod nim **móżdżek** i **pień mózgu**. Pień przechodzi w **rdzeń kręgowy**, schowany w kręgosłupie. Te cztery części razem to **OUN**.'
+    state: { oslony: false }
+  - title: Kora jest pofałdowana
+    text: 'Mózg okrywa cienka **kora mózgowa**. Ciemne linie to **bruzdy**, a wypukłości między nimi to **zakręty**. Pomarszczona kora jak zgnieciona kartka mieści się w małej czaszce. Każda półkula ma cztery **płaty**.'
+  - title: Płat czołowy
+    text: 'Z przodu, tuż za czołem. Myślenie, planowanie, decyzje, koncentracja, **świadome ruchy** mięśni i wypowiadanie mowy.'
+    focus: plat-czolowy
+  - title: Płat ciemieniowy
+    text: 'U góry i nieco z tyłu. Odbiera **dotyk, ból i temperaturę**, pomaga orientować się w przestrzeni i czuć ułożenie własnego ciała.'
+    focus: plat-ciemieniowy
+  - title: Płat skroniowy
+    text: 'Z boku głowy, nad uchem. **Słuch**, rozumienie mowy, rozpoznawanie dźwięków i zapamiętywanie.'
+    focus: plat-skroniowy
+  - title: Płat potyliczny
+    text: 'Z tyłu głowy. Tu z informacji z oczu powstaje świadomy **obraz**.'
+    focus: plat-potyliczny
+  - title: Móżdżek
+    text: 'Pod płatem potylicznym leży **móżdżek**. Nie decyduje, *czy* się ruszyć, tylko pilnuje, *jak*: równowagi, płynności i precyzji ruchów.'
+    focus: mozdzek
+  - title: Pień mózgu i rdzeń kręgowy
+    text: 'Przed móżdżkiem jest **pień mózgu** – „autopilot” oddychania, pracy serca i ciśnienia krwi. W dół przechodzi w **rdzeń kręgowy**, od którego odchodzą nerwy rdzeniowe.'
+    focus: pien-mozgu
+parts:
+  - id: plat-czolowy
+    name: Płat czołowy
+    text: 'Z przodu, za czołem. Myślenie, planowanie, podejmowanie decyzji, koncentracja, świadome ruchy mięśni i wypowiadanie mowy.'
+  - id: plat-ciemieniowy
+    name: Płat ciemieniowy
+    text: 'U góry i nieco z tyłu głowy. Dotyk, ból i temperatura, orientacja w przestrzeni, czucie ułożenia własnego ciała.'
+  - id: plat-skroniowy
+    name: Płat skroniowy
+    text: 'Z boku głowy, nad uszami. Słuch, rozumienie mowy, rozpoznawanie dźwięków i pamięć.'
+  - id: plat-potyliczny
+    name: Płat potyliczny
+    text: 'Z tyłu głowy. Analiza informacji z oczu – powstaje świadomy obraz (wzrok).'
+  - id: mozdzek
+    name: Móżdżek
+    text: 'Z tyłu czaszki, pod płatem potylicznym. Równowaga, płynność i precyzja ruchów, napięcie mięśni.'
+  - id: pien-mozgu
+    name: Pień mózgu
+    text: 'U podstawy mózgowia, przechodzi w rdzeń kręgowy. Samoczynnie steruje oddychaniem, pracą serca i ciśnieniem krwi; kaszel, kichanie, przełykanie.'
+  - id: rdzen-kregowy
+    name: Rdzeń kręgowy
+    text: 'W kanale kręgowym kręgosłupa. Przewodzi impulsy w obie strony między ciałem a mózgowiem i kieruje szybkimi odruchami.'
+```
+
 ## Mózg (kresomózgowie) – siedziba myśli, mowy i zmysłów
 
 Największą częścią mózgowia jest **mózg** (nazywany też kresomózgowiem). Składa się z dwóch **półkul mózgowych** – lewej i prawej – połączonych grubym pasmem włókien nerwowych, które pozwalają im stale wymieniać informacje.
@@ -33,6 +90,65 @@ Każda półkula dzieli się na **cztery płaty**, a każdy z nich specjalizuje 
 | **płat ciemieniowy** | u góry i nieco z tyłu głowy | odbieranie dotyku, bólu i temperatury, orientacja w przestrzeni, czucie ułożenia własnego ciała |
 | **płat skroniowy** | z boku głowy, nad uszami | słuch, rozumienie mowy, rozpoznawanie dźwięków, zapamiętywanie (pamięć) |
 | **płat potyliczny** | z tyłu głowy | analiza informacji z oczu – powstawanie świadomego obrazu (wzrok) |
+
+```scene
+model: biologia/mozgowie
+title: Lewa półkula steruje prawą stroną ciała
+caption: 'Postać widzisz od tyłu – jej lewa ręka jest po Twojej lewej. Głowę i mózg powiększono, drogi nerwowe są schematyczne. Fioletowa droga niesie rozkaz ruchu w dół, niebieska – meldunek o dotyku w górę.'
+height: 460
+start: steps
+params: { widok: tyl, strona: prawa, droga: obie }
+controls:
+  - id: strona
+    label: Strona ciała
+    type: choice
+    options: [{ value: prawa, label: prawa }, { value: lewa, label: lewa }]
+  - id: droga
+    label: Impuls
+    type: choice
+    options: [{ value: ruch, label: rozkaz ruchu }, { value: dotyk, label: dotyk }, { value: obie, label: oba }]
+steps:
+  - title: Dwie półkule
+    text: 'Mózg ma dwie **półkule** – lewą i prawą. Każda łączy się z ciałem drogami nerwowymi, które biegną przez pień mózgu i rdzeń kręgowy.'
+    state: { strona: prawa, droga: obie }
+  - title: Rozkaz dla prawej ręki
+    text: 'Chcesz poruszyć **prawą** ręką. Rozkaz rusza z kory **lewej** półkuli (z płata czołowego). Śledź bursztynową kropkę.'
+    focus: droga-ruchowa
+    state: { strona: prawa, droga: ruch }
+  - title: Drogi się krzyżują
+    text: 'W **pniu mózgu** droga przechodzi na drugą stronę. Dalej biegnie prawą połową rdzenia kręgowego – do prawej ręki i prawej nogi.'
+    focus: skrzyzowanie
+    state: { strona: prawa, droga: ruch }
+  - title: Dotyk też na krzyż
+    text: 'Dotyk prawej dłoni wysyła meldunek w górę. Też krzyżuje się w pniu mózgu i dociera do kory **lewej** półkuli (płat ciemieniowy).'
+    focus: droga-czuciowa
+    state: { strona: prawa, droga: dotyk }
+  - title: A lewa strona ciała?
+    text: 'Lustrzane odbicie: lewą ręką i lewą nogą steruje **prawa** półkula i to ona czuje dotyk z lewej strony ciała.'
+    state: { strona: lewa, droga: obie }
+  - title: Twoja kolej
+    text: 'Piszesz prawą ręką. Ustaw stronę ciała i rodzaj impulsu, a potem naciśnij **„Wyślij impuls”**. Która półkula pracuje?'
+    state: { strona: lewa, droga: ruch }
+parts:
+  - id: polkula-lewa
+    name: Lewa półkula
+    text: 'Steruje ruchami prawej strony ciała i odbiera dotyk z prawej strony ciała.'
+  - id: polkula-prawa
+    name: Prawa półkula
+    text: 'Steruje ruchami lewej strony ciała i odbiera dotyk z lewej strony ciała.'
+  - id: skrzyzowanie
+    name: Pień mózgu – skrzyżowanie dróg
+    text: 'Tu drogi nerwowe przechodzą na przeciwną stronę: z lewej półkuli na prawą połowę rdzenia i odwrotnie.'
+  - id: rdzen-kregowy
+    name: Rdzeń kręgowy
+    text: 'Każda jego połowa prowadzi drogi do „swojej” strony ciała – ręki i nogi.'
+  - id: droga-ruchowa
+    name: Droga ruchowa
+    text: 'Niesie rozkazy w dół – z kory mózgowej przez pień mózgu i rdzeń kręgowy do mięśni.'
+  - id: droga-czuciowa
+    name: Droga czuciowa
+    text: 'Niesie meldunki o dotyku w górę – od skóry przez rdzeń kręgowy i pień mózgu do kory mózgowej.'
+```
 
 ```callout
 kind: ciekawostka
@@ -82,6 +198,47 @@ Rdzeń kręgowy pełni dwa fundamentalne zadania:
 ## Potrójna tarcza: jak organizm chroni OUN?
 
 Tkanka nerwowa mózgowia i rdzenia kręgowego jest niezwykle miękka i delikatna – w dotyku przypomina miękką galaretkę. Dodatkowo dojrzałe neurony w ośrodkowym układzie nerwowym prawie w ogóle się nie dzielą, więc ich uszkodzenia są bardzo trudne do naprawienia. Dlatego organizm wyposażył OUN w **trzy warstwy ochrony**:
+
+```scene
+model: biologia/mozgowie
+title: Trzy warstwy ochrony OUN
+caption: 'Przekrój czaszki i kręgosłupa z boku. Ramka pokazuje warstwy w dużym powiększeniu – od kości do mózgu. Grubości warstw są umowne.'
+height: 460
+start: steps
+params: { widok: bok, oslony: true, osrodki: brak }
+controls:
+  - { id: oslony, label: Pokaż osłony, type: toggle, value: true }
+steps:
+  - title: Miękka jak galaretka
+    text: 'Tkanka mózgowia i rdzenia kręgowego jest bardzo delikatna. Wyłącz i włącz **„Pokaż osłony”**, a zobaczysz, co ją chroni.'
+    state: { oslony: true }
+  - title: '1. Kości – czaszka'
+    text: 'Mózgowie otacza mocna, sklepiona **czaszka**. W ramce to beżowa warstwa na górze.'
+    focus: czaszka
+    state: { oslony: true }
+  - title: '1. Kości – kręgosłup'
+    text: 'Rdzeń kręgowy biegnie w kostnym tunelu – w **kanale kręgowym**, który tworzą ułożone jeden na drugim kręgi **kręgosłupa**.'
+    focus: kregoslup
+  - title: '2. Trzy opony'
+    text: 'Pod kośćmi leżą trzy błony – **opony mózgowo-rdzeniowe** (różowe). Oddzielają tkankę nerwową od twardej kości i doprowadzają naczynia krwionośne.'
+    focus: opony
+  - title: '3. Płyn mózgowo-rdzeniowy'
+    text: 'Między oponami jest przezroczysty **płyn mózgowo-rdzeniowy** (niebieski). Mózgowie unosi się w nim jak w poduszce wodnej, która łagodzi wstrząsy.'
+    focus: plyn
+parts:
+  - id: czaszka
+    name: Czaszka
+    text: 'Twarda, sklepiona puszka z kości. Chroni mózgowie przed uderzeniami.'
+  - id: kregoslup
+    name: Kręgosłup
+    text: 'Kręgi ułożone jeden na drugim. Otwory w kręgach tworzą kanał kręgowy, w którym leży rdzeń kręgowy.'
+  - id: opony
+    name: Opony mózgowo-rdzeniowe
+    text: 'Trzy łącznotkankowe błony pod kośćmi. Oddzielają tkankę nerwową od kości i doprowadzają naczynia krwionośne.'
+  - id: plyn
+    name: Płyn mózgowo-rdzeniowy
+    text: 'Przezroczysty płyn między oponami. Amortyzuje wstrząsy przy chodzeniu, bieganiu i skakaniu.'
+```
 
 ```steps
 title: Trzy linie obrony mózgowia i rdzenia kręgowego

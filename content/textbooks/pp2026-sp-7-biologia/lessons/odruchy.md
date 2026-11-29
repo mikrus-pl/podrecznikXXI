@@ -29,6 +29,64 @@ text: '**Odruch** to automatyczna reakcja organizmu na bodziec, zachodząca za p
 
 Prześledźmy wszystkich pięć przystanków łuku odruchowego na przykładzie dotknięcia gorącego garnka:
 
+```scene
+model: biologia/luk-odruchowy
+title: Droga impulsu w łuku odruchowym
+caption: 'Schemat, proporcje umowne – rdzeń kręgowy narysowano w przekroju i w powiększeniu. Bursztynowa kropka to impuls nerwowy. Przesuwaj suwak czasu albo idź krokami przewodnika.'
+height: 460
+start: steps
+params: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false, odtwarzaj: false }
+controls:
+  - { id: czas, label: Czas od dotknięcia, type: slider, min: 0, max: 60, step: 1, value: 0, unit: ms }
+steps:
+  - title: Bodziec – gorący garnek
+    text: 'Dłoń dotyka gorącego garnka. Wysoka temperatura to **bodziec**. Stoper stoi na zerze.'
+    focus: garnek
+    state: { czas: 0 }
+  - title: '1. Receptor'
+    text: '**Receptory** bólu i ciepła w skórze palca zamieniają bodziec w **impuls nerwowy** – bursztynową kropkę.'
+    focus: receptor
+    state: { czas: 2 }
+  - title: '2. Neuron czuciowy'
+    text: 'Impuls biegnie **neuronem czuciowym** z ręki aż do **rdzenia kręgowego**.'
+    focus: neuron-czuciowy
+    state: { czas: 9 }
+  - title: '3. Ośrodek nerwowy'
+    text: 'W rdzeniu kręgowym jest **ośrodek nerwowy**. Krótki **neuron pośredniczący** od razu przekazuje impuls dalej.'
+    focus: neuron-posredniczacy
+    state: { czas: 18 }
+  - title: '4. Neuron ruchowy'
+    text: 'Polecenie wraca **neuronem ruchowym** z rdzenia kręgowego do mięśni ręki.'
+    focus: neuron-ruchowy
+    state: { czas: 29 }
+  - title: '5. Efektor'
+    text: '**Efektor** – mięsień ramienia – kurczy się i odciąga dłoń od garnka. Przesuń suwak czasu do zera i obejrzyj drogę jeszcze raz.'
+    focus: efektor
+    state: { czas: 60 }
+parts:
+  - id: garnek
+    name: Bodziec – gorący garnek
+    text: 'Wysoka temperatura to bodziec, na który odpowiada cały łuk odruchowy.'
+  - id: receptor
+    name: Receptor
+    text: 'Receptory bólu i ciepła w skórze. Zamieniają bodziec w impuls nerwowy.'
+  - id: neuron-czuciowy
+    name: Neuron czuciowy
+    text: 'Przewodzi impuls od receptora do ośrodka nerwowego w rdzeniu kręgowym.'
+  - id: rdzen
+    name: Rdzeń kręgowy – ośrodek nerwowy
+    text: 'Tu zamyka się łuk odruchu cofnięcia ręki. Rozkaz powstaje bez czekania na korę mózgową.'
+  - id: neuron-posredniczacy
+    name: Neuron pośredniczący
+    text: 'Krótki neuron w rdzeniu kręgowym. Łączy neuron czuciowy z ruchowym.'
+  - id: neuron-ruchowy
+    name: Neuron ruchowy
+    text: 'Przewodzi polecenie z ośrodka nerwowego do efektora.'
+  - id: efektor
+    name: Efektor – mięsień ramienia
+    text: 'Narząd wykonawczy. Kurczy się i odciąga dłoń od gorącego garnka. Efektorem bywa też gruczoł.'
+```
+
 ```steps
 title: Pięć przystanków w łuku odruchowym
 steps:
@@ -48,6 +106,48 @@ steps:
     title: 'Efektor (wykonawca)'
     text: '**Efektor** – w tym przypadku mięśnie ramienia – gwałtownie się kurczy i cofa dłoń z dala od gorącego garnka. Efektorem może być także **gruczoł** (np. ślinianka lub gruczoł łzowy).'
 done: 'Schemat na pamięć: receptor → neuron czuciowy → ośrodek nerwowy → neuron ruchowy → efektor!'
+```
+
+```scene
+model: biologia/luk-odruchowy
+title: Szybciej niż „auć!”
+caption: 'Naciśnij „Dotknij garnka” i patrz na stoper. Ruch w scenie jest 25 razy wolniejszy niż naprawdę, a czasy są przybliżone – u różnych osób trochę się różnią.'
+height: 480
+start: steps
+params: { czas: 0, przerwijCzuciowy: false, przerwijRuchowy: false, odtwarzaj: false }
+controls:
+  - { id: czas, label: Czas od dotknięcia, type: slider, min: 0, max: 300, step: 1, value: 0, unit: ms }
+steps:
+  - title: Dwie drogi naraz
+    text: 'Naciśnij w scenie **„Dotknij garnka”**. Z rdzenia kręgowego impuls biegnie dwiema drogami: do mięśnia ręki i w górę – do mózgu. Która będzie pierwsza?'
+    state: { czas: 0 }
+  - title: Ręka już ucieka
+    text: 'Krótka droga **dłoń → rdzeń kręgowy → mięsień** wystarcza, żeby dłoń oderwała się od garnka. Do mózgu impuls jeszcze nie dotarł.'
+    state: { czas: 40 }
+  - title: Dłuższa droga do mózgu
+    text: 'Kopia sygnału biegnie w górę rdzenia do mózgu. Ta trasa jest dłuższa i ma więcej przełączeń na synapsach.'
+    focus: droga-do-mozgu
+    state: { czas: 150 }
+  - title: '„Parzy!”'
+    text: 'Dopiero gdy impuls dotrze do **kory mózgowej**, pojawia się świadome odczucie bólu. Dłoń jest już bezpieczna.'
+    focus: kora
+    state: { czas: 250 }
+parts:
+  - id: stoper
+    name: Stoper
+    text: 'Liczy milisekundy od dotknięcia garnka i zapisuje dwa zdarzenia: cofnięcie dłoni i świadome odczucie bólu.'
+  - id: rdzen
+    name: Rdzeń kręgowy
+    text: 'Tu zamyka się łuk odruchowy – rozkaz dla mięśnia wychodzi, zanim mózg dowie się o bodźcu.'
+  - id: droga-do-mozgu
+    name: Droga w górę rdzenia
+    text: 'Kopia sygnału wędruje do mózgu. Droga jest dłuższa i ma więcej przełączeń, więc trwa dłużej.'
+  - id: kora
+    name: Kora mózgowa
+    text: 'Tu powstaje świadome odczucie bólu – myśl „parzy!”.'
+  - id: efektor
+    name: Efektor – mięsień ramienia
+    text: 'Kurczy się na rozkaz z rdzenia kręgowego i odciąga dłoń.'
 ```
 
 A skąd wiadomo, że garnek był gorący, skoro rozkaz cofnięcia dłoni wydał sam rdzeń kręgowy? W chwili, gdy rdzeń kręgowy wysyłał polecenie do mięśni, osobne odgałęzienie impulsu pobiegło równolegle w górę – do **kory mózgowej**. Ta trasa jest jednak dłuższa i wymaga więcej przełączeń na synapsach, więc świadome odczucie bólu dociera ułamek sekundy później. Dzięki temu skóra jest już bezpieczna, zanim jeszcze powiesz „auć!”.
@@ -85,6 +185,49 @@ Przykłady odruchów warunkowych:
 kind: ciekawostka
 title: 'Dzwonek, który wywoływał ślinienie – doświadczenie Iwana Pawłowa'
 text: 'Ponad sto lat temu rosyjski fizjolog **Iwan Pawłow** zauważył, że psy w jego laboratorium zaczynają wydzielać ślinę już na dźwięk kroków opiekuna niosącego miskę. Sprawdził to w słynnym doświadczeniu: przed każdym podaniem pokarmu (bodziec bezwarunkowy) włączał dzwonek (bodziec początkowo obojętny). Po wielu powtórzeniach mózg psa skojarzył oba sygnały i **sam dźwięk dzwonka** wystarczał, by uruchomić wydzielanie śliny – powstał **odruch warunkowy**! Gdy jednak Pawłow długo dzwonił bez podawania jedzenia, odruch stopniowo **wygasał**.'
+```
+
+```scene
+model: biologia/mozgowie
+title: Gdzie leżą ośrodki odruchów?
+caption: 'Głowa i szyja z boku, proporcje umowne. Limonkowa obwódka pokazuje, gdzie leży ośrodek odruchu, a ramka – przykłady z tej lekcji.'
+height: 460
+start: steps
+params: { widok: bok, oslony: false, osrodki: bezwarunkowe }
+controls:
+  - id: osrodki
+    label: Odruchy
+    type: choice
+    options: [{ value: bezwarunkowe, label: bezwarunkowe }, { value: warunkowe, label: warunkowe }]
+steps:
+  - title: Ośrodek w rdzeniu kręgowym
+    text: 'Najprostsze **odruchy bezwarunkowe** mają ośrodek w **rdzeniu kręgowym** – np. cofnięcie ręki od gorącego garnka i odruch kolanowy.'
+    state: { osrodki: rdzen }
+  - title: Ośrodek w pniu mózgu
+    text: 'Inne odruchy bezwarunkowe mają ośrodek w **pniu mózgu** – np. zwężenie źrenicy w jasnym świetle, mruganie, kaszel i kichanie.'
+    state: { osrodki: pien }
+  - title: Wrodzone i trwałe
+    text: 'Odruchy bezwarunkowe działają od urodzenia, u wszystkich zdrowych ludzi tak samo, i nie wygasają.'
+    state: { osrodki: bezwarunkowe }
+  - title: Odruchy warunkowe – kora mózgowa
+    text: '**Odruchy warunkowe** powstają z udziałem **kory mózgowej** – np. jazda na rowerze, zatrzymanie się na czerwonym świetle, ślinienie się na widok cytryny.'
+    state: { osrodki: warunkowe }
+  - title: Wyuczone – mogą wygasnąć
+    text: 'Kora mózgowa uczy się ich przez powtarzanie i kojarzenie bodźców. Bez powtarzania i utrwalania odruch warunkowy może **wygasnąć**.'
+    state: { osrodki: warunkowe }
+parts:
+  - id: rdzen-kregowy
+    name: Rdzeń kręgowy
+    text: 'Ośrodki prostych odruchów bezwarunkowych, np. cofnięcia ręki i odruchu kolanowego.'
+  - id: pien-mozgu
+    name: Pień mózgu
+    text: 'Ośrodki odruchów bezwarunkowych, np. zwężenia źrenicy, mrugania, kaszlu, kichania i przełykania.'
+  - id: mozg
+    name: Mózg – kora mózgowa
+    text: 'Tu z udziałem kory mózgowej powstają odruchy warunkowe – wyuczone przez powtarzanie.'
+  - id: przyklady
+    name: Przykłady
+    text: 'Odruchy z lekcji, których ośrodek leży w zaznaczonej części układu nerwowego.'
 ```
 
 | cecha | odruch bezwarunkowy | odruch warunkowy |

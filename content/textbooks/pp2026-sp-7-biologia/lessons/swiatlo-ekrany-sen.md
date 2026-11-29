@@ -25,6 +25,65 @@ Wszystkim kieruje maleńkie skupisko neuronów głęboko w mózgowiu – nasz we
 
 Podpowiadają mu oczy! W siatkówce obok czopków i pręcików znajdują się specjalne komórki światłoczułe, które nie tworzą obrazu, lecz mierzą **jasność i barwę światła** (szczególnie wrażliwe na światło niebieskie) i wysyłają informację wprost do zegara biologicznego.
 
+```scene
+model: biologia/rytm-dobowy
+title: Doba, światło i melatonina
+caption: 'U góry – co dzieje się w głowie o wybranej godzinie, na dole – cała doba od południa do południa. Przesuwaj kółko na osi albo naciśnij „Odtwórz dobę”. Krzywa melatoniny jest schematyczna (bez jednostek), zmrok o 19:00 i budzik o 7:00 są umowne.'
+height: 470
+start: steps
+params: { godzina: 13, ekranDo: 19, swiatloRano: true }
+controls:
+  - { id: swiatloRano, label: Rano odsłonięte okno, type: toggle, value: true }
+steps:
+  - title: Doba ma 24 godziny
+    text: 'Oś na dole to jedna doba – od południa do południa następnego dnia. Kółko na osi pokazuje godzinę. Przesuń je albo naciśnij **„Odtwórz dobę”**.'
+    state: { godzina: 13, swiatloRano: true }
+  - title: Oko mierzy światło
+    text: 'W dzień jasne światło trafia do oka. W siatkówce są komórki, które nie tworzą obrazu, tylko mierzą **jasność i barwę światła** – zwłaszcza niebieską.'
+    focus: oko
+    state: { godzina: 13 }
+  - title: Zegar biologiczny
+    text: 'Informacja biegnie z oka (niebieska linia) do **zegara biologicznego** – skupiska neuronów głęboko w mózgowiu. W dzień zegar nie wysyła sygnału „noc”.'
+    focus: zegar
+    state: { godzina: 13 }
+  - title: Wieczór – szyszynka rusza
+    text: 'Po zmroku, przy przygaszonym, ciepłym świetle, zegar daje sygnał **szyszynce**. Szyszynka wydziela do krwi **melatoninę** (fioletowe kropki) – sygnał „pora zwolnić”.'
+    focus: szyszynka
+    state: { godzina: 21.5 }
+  - title: Noc – dużo melatoniny
+    text: 'Melatoniny przybywa stopniowo, a w nocy jest jej najwięcej. Melatonina nie usypia jak wyłącznik – przekazuje ciału komunikat „jest noc”.'
+    focus: melatonina
+    state: { godzina: 2 }
+  - title: Rano – światło hamuje
+    text: 'Budzik o 7:00, odsłonięte okno. Jasne **światło dzienne hamuje** wydzielanie melatoniny i pomaga się obudzić.'
+    state: { godzina: 7.5, swiatloRano: true }
+  - title: A przy zasłoniętym oknie?
+    text: 'Wyłącz **„Rano odsłonięte okno”**. W półmroku zegar nie dostaje sygnału „dzień”, więc melatonina spada wolniej. Porównaj krzywą w obu ustawieniach.'
+    state: { godzina: 8, swiatloRano: false }
+parts:
+  - id: oko
+    name: Oko
+    text: 'Poza czopkami i pręcikami ma w siatkówce komórki światłoczułe, które mierzą jasność i barwę światła i wysyłają informację do zegara biologicznego.'
+  - id: zegar
+    name: Zegar biologiczny
+    text: 'Maleńkie skupisko neuronów głęboko w mózgowiu. Odmierza rytm dobowy, a światło z oczu codziennie go nastawia.'
+  - id: szyszynka
+    name: Szyszynka
+    text: 'Mały gruczoł w mózgowiu. Po sygnale zegara wydziela do krwi melatoninę.'
+  - id: melatonina
+    name: Melatonina
+    text: 'Hormon nazywany „hormonem snu” lub „hormonem ciemności”. Wieczorem jej przybywa, w nocy jest jej dużo, rano światło dzienne hamuje jej wydzielanie.'
+  - id: zrodlo-swiatla
+    name: Światło, które trafia do oczu
+    text: 'W dzień – słońce, wieczorem – ciepła lampka albo ekran. Barwa i jasność światła to sygnał dla zegara biologicznego.'
+  - id: pasek-swiatla
+    name: Światło w ciągu doby
+    text: 'Pasek pokazuje, jakie światło trafia do oczu o każdej porze: słońce, lampka, ekran albo ciemność.'
+  - id: sen
+    name: Sen
+    text: 'Od zaśnięcia do budzika. Nastolatek potrzebuje około 8–10 godzin snu każdej nocy.'
+```
+
 ```callout
 kind: definicja
 title: 'Melatonina i szyszynka – chemiczny sygnał zmroku'
@@ -39,6 +98,61 @@ Współczesne ekrany **smartfonów, tabletów, laptopów i telewizorów** (a tak
 
 1. **Pułapka światła niebieskiego:** komórki siatkówki odbierają chłodny blask ekranu jak sygnał „wciąż jest środek słonecznego dnia!”. Zegar biologiczny wstrzymuje wtedy polecenie dla szyszynki, **wydzielanie melatoniny zostaje zablokowane lub opóźnione**, a naturalna senność znika nawet na 1–2 godziny!
 2. **Pułapka pobudzenia emocjonalnego:** nawet po włączeniu w telefonie „filtru światła niebieskiego” (cieplejszej barwy ekranu) ekran wciąż dostarcza mózgowi silnych bodźców – powiadomień, szybkich krótkich filmów, wiadomości na czacie czy emocjonujących gier. Układ nerwowy przełącza się w tryb **czujności i pobudzenia**, zamiast wyciszać się do snu.
+
+```scene
+model: biologia/rytm-dobowy
+title: Ekran wieczorem – co się przesuwa?
+caption: 'Wybierz, o której odkładasz ekran. Niebieski fragment paska to światło ekranu blisko twarzy. Model jest schematyczny – u różnych osób przesunięcie bywa inne, w lekcji: nawet 1–2 godziny.'
+height: 470
+start: steps
+params: { godzina: 22, ekranDo: 21, swiatloRano: true }
+controls:
+  - id: ekranDo
+    label: Ostatni ekran o
+    type: choice
+    options: [{ value: 21, label: '21:00' }, { value: 22.5, label: '22:30' }, { value: 23.5, label: '23:30' }]
+steps:
+  - title: Ekran odłożony o 21:00
+    text: 'Od 21:00 tylko przygaszona, ciepła lampka. Zegar dostaje sygnał „zbliża się noc”, melatonina rośnie i ok. **22:00** przychodzi sen. Do budzika – **9 godzin**.'
+    state: { ekranDo: 21, godzina: 21.75 }
+  - title: Ekran do 23:30
+    text: 'Teraz telefon świeci z bliska prosto w oczy aż do **23:30** (niebieski pasek). Światło bogate w barwę niebieską to dla zegara sygnał „wciąż jest południe!”.'
+    focus: zrodlo-swiatla
+    state: { ekranDo: 23.5, godzina: 22.5 }
+  - title: Melatonina zablokowana
+    text: 'Zegar wstrzymuje polecenie dla szyszynki (różowy krzyżyk) i **wydzielanie melatoniny jest zablokowane**. Krzywa zaczyna rosnąć dopiero po odłożeniu ekranu.'
+    focus: melatonina
+    state: { ekranDo: 23.5, godzina: 23 }
+  - title: Druga pułapka – pobudzenie
+    text: 'Na ekranie są jeszcze powiadomienia, krótkie filmiki i gry. Silne bodźce przełączają układ nerwowy w tryb **czujności i pobudzenia**, zamiast go wyciszać.'
+    state: { ekranDo: 23.5, godzina: 23.25 }
+  - title: Sen później i krócej
+    text: 'Zasypiasz ok. **0:00** – o 2 godziny później. Budzik dzwoni o tej samej porze, więc snu zostaje **7 godzin**, a nastolatek potrzebuje ok. 8–10.'
+    focus: sen
+    state: { ekranDo: 23.5, godzina: 0.5 }
+  - title: Twoja kolej
+    text: 'Zmieniaj **„Ostatni ekran o”** i patrz na pasek snu. O ile przesuwa się zaśnięcie, gdy ekran gaśnie o 22:30?'
+    state: { ekranDo: 22.5, godzina: 22.5 }
+  - title: Co robi mózg we śnie?
+    text: 'Przesuń godzinę na noc. Gdy śpisz, mózg **utrwala pamięć**, **usuwa zbędne odpady** i **regeneruje** ciało – dlatego sen jest częścią nauki.'
+    state: { ekranDo: 21, godzina: 3 }
+parts:
+  - id: zrodlo-swiatla
+    name: Światło, które trafia do oczu
+    text: 'Ekran świeci z niewielkiej odległości światłem bogatym w barwę niebieską – dla zegara to sygnał dnia.'
+  - id: pasek-swiatla
+    name: Światło w ciągu doby
+    text: 'Niebieski fragment – ekran, pomarańczowy – ciepła lampka, ciemny – noc.'
+  - id: melatonina
+    name: Melatonina
+    text: 'Przy jasnym ekranie wieczorem jej wydzielanie jest zablokowane lub mocno opóźnione.'
+  - id: szyszynka
+    name: Szyszynka
+    text: 'Wydziela melatoninę, gdy zegar biologiczny da jej sygnał. Przy ekranie po 21:00 sygnału brak.'
+  - id: sen
+    name: Sen
+    text: 'Pasek od zaśnięcia do budzika o 7:00. Później zaśniesz – krócej śpisz.'
+```
 
 | pora dnia i rodzaj światła | sygnał dla zegara biologicznego | wydzielanie melatoniny | wpływ na organizm |
 |---|---|---|---|

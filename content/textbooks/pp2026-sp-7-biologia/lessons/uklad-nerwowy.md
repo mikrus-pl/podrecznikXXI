@@ -32,6 +32,56 @@ title: 'Synapsa i neuroprzekaźnik – jak rozmawiają neurony?'
 text: 'Neurony nie stykają się ze sobą bezpośrednio jak zespawane druty. Między zakończeniem aksonu jednego neuronu a kolejną komórką jest mikroskopijna szczelina zwana **synapsą**. Gdy impuls nerwowy dociera do końca aksonu, uwalniane są maleńkie porcje substancji chemicznej – **neuroprzekaźnika**. Cząsteczki neuroprzekaźnika przeskakują przez szczelinę synaptyczną i uruchamiają nowy impuls w następnej komórce.'
 ```
 
+```scene
+model: biologia/mozgowie
+title: Spadający kubek – droga wiadomości
+caption: 'Naciskaj „Dalej” w scenie albo idź krokami przewodnika. Bursztynowa kropka to impuls nerwowy, niebieski nerw jest czuciowy, fioletowy – ruchowy. Głowę powiększono, a ruch bardzo spowolniono – naprawdę całość trwa ułamek sekundy.'
+height: 460
+start: steps
+params: { widok: cialo, pokaz: droga, etap: 0 }
+controls:
+  - { id: etap, label: Etap, type: slider, min: 0, max: 5, step: 1, value: 0 }
+steps:
+  - title: Bodziec i receptor
+    text: 'Kubek spada. Odbite od niego światło (żółta przerywana linia) wpada do oka. **Receptory** w oku zamieniają ten bodziec w **impuls nerwowy**.'
+    focus: oko
+    state: { etap: 1 }
+  - title: Nerw czuciowy
+    text: 'Impuls biegnie **nerwem czuciowym** (niebieskim) z oka do mózgowia – do centrum.'
+    focus: nerw-czuciowy
+    state: { etap: 2 }
+  - title: Analiza i decyzja
+    text: 'W **ośrodkowym układzie nerwowym** sygnał zostaje rozpoznany („kubek spada!”) i powstaje plan ruchu.'
+    focus: mozgowie
+    state: { etap: 3 }
+  - title: Rozkaz do mięśni
+    text: 'Nowy impuls biegnie w dół **rdzeniem kręgowym**, a potem **nerwem ruchowym** (fioletowym) do mięśni ręki.'
+    state: { etap: 4 }
+  - title: Reakcja
+    text: 'Mięśnie ręki kurczą się i dłoń chwyta kubek. Kliknij **„Od nowa”** w scenie i obejrzyj całą drogę jeszcze raz.'
+    focus: miesnie-reki
+    state: { etap: 5 }
+parts:
+  - id: oko
+    name: Oko – receptory światła
+    text: 'Receptory w oku odbierają światło (bodziec) i zamieniają je w impuls nerwowy.'
+  - id: nerw-czuciowy
+    name: Nerw czuciowy
+    text: 'Przewodzi impulsy od receptorów **do** ośrodkowego układu nerwowego.'
+  - id: mozgowie
+    name: Mózgowie
+    text: 'Część OUN w czaszce. Tu sygnał zostaje rozpoznany i powstaje decyzja oraz plan ruchu.'
+  - id: rdzen-kregowy
+    name: Rdzeń kręgowy
+    text: 'Część OUN w kręgosłupie. Prowadzi rozkaz z mózgowia w dół, do nerwów ruchowych.'
+  - id: nerw-ruchowy
+    name: Nerw ruchowy
+    text: 'Przewodzi polecenia **od** ośrodkowego układu nerwowego do mięśni i gruczołów.'
+  - id: miesnie-reki
+    name: Mięśnie ręki
+    text: 'Wykonują polecenie: kurczą się we właściwej kolejności, a dłoń chwyta kubek.'
+```
+
 ```steps
 title: Jak płynie wiadomość przez układ nerwowy
 steps:
@@ -56,6 +106,67 @@ done: Sieć sterowania działa bez przerwy – w dzień i w nocy!
 ## Budowa układu nerwowego: centrum i sieć kabli
 
 Ze względu na budowę (podział anatomiczny) dzielimy układ nerwowy na dwie ściśle współpracujące części: **ośrodkowy układ nerwowy (OUN)** oraz **obwodowy układ nerwowy**.
+
+```scene
+model: biologia/mozgowie
+title: Centrum dowodzenia i sieć kabli
+caption: 'Schemat całego ciała od przodu. Kremowe – ośrodkowy układ nerwowy, szare linie – nerwy obwodowe. Głowę powiększono i narysowano tylko niektóre nerwy.'
+height: 460
+start: steps
+params: { widok: cialo, pokaz: budowa }
+controls:
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    options: [{ value: budowa, label: budowa }, { value: kierunki, label: kierunek impulsów }]
+steps:
+  - title: Sieć w całym ciele
+    text: 'Układ nerwowy sięga od czubka głowy po palce stóp. Ma **centrum** (kremowe) i **sieć kabli** (szare linie), które je łączą z całym ciałem.'
+    state: { pokaz: budowa }
+  - title: Mózgowie
+    text: 'W czaszce leży **mózgowie** – pierwsza część ośrodkowego układu nerwowego.'
+    focus: mozgowie
+    state: { pokaz: budowa }
+  - title: Rdzeń kręgowy
+    text: 'Z mózgowia w dół, w kanale kręgosłupa, biegnie **rdzeń kręgowy**. Mózgowie i rdzeń to razem **OUN**.'
+    focus: rdzen-kregowy
+  - title: Nerwy czaszkowe
+    text: '**12 par** nerwów odchodzi wprost od mózgowia – do oczu, uszu, języka i mięśni twarzy. Jeden z nich, **nerw błędny**, sięga aż do serca, płuc i brzucha.'
+    focus: nerwy-czaszkowe
+  - title: Nerwy rdzeniowe
+    text: '**31 par** nerwów wychodzi po obu stronach rdzenia kręgowego – do skóry, mięśni i narządów tułowia, rąk i nóg. Nerwy czaszkowe i rdzeniowe to **obwodowy** układ nerwowy.'
+    focus: nerwy-rdzeniowe
+  - title: Do centrum – nerw czuciowy
+    text: 'Włókna **czuciowe** (niebieskie) niosą meldunki od receptorów – z oka, ze skóry dłoni i stopy – **do OUN**. Patrz na groty strzałek.'
+    focus: nerw-czuciowy
+    state: { pokaz: kierunki }
+  - title: Od centrum – nerw ruchowy
+    text: 'Włókna **ruchowe** (fioletowe) niosą polecenia **od OUN** do mięśni ręki i nogi.'
+    focus: nerw-ruchowy
+    state: { pokaz: kierunki }
+  - title: Nerw mieszany
+    text: 'W ręce i w nodze oba rodzaje włókien biegną obok siebie, we wspólnej osłonce. Taki nerw – z ruchem w dwie strony – to **nerw mieszany**.'
+    state: { pokaz: kierunki }
+parts:
+  - id: mozgowie
+    name: Mózgowie
+    text: 'Część ośrodkowego układu nerwowego chroniona przez czaszkę: mózg, móżdżek i pień mózgu.'
+  - id: rdzen-kregowy
+    name: Rdzeń kręgowy
+    text: 'Część ośrodkowego układu nerwowego biegnąca w kanale kręgowym kręgosłupa.'
+  - id: nerwy-czaszkowe
+    name: Nerwy czaszkowe (12 par)
+    text: 'Odchodzą od mózgowia i obsługują głównie narządy głowy. Nerw błędny sięga do serca, płuc i narządów brzucha.'
+  - id: nerwy-rdzeniowe
+    name: Nerwy rdzeniowe (31 par)
+    text: 'Wychodzą po obu stronach rdzenia kręgowego i docierają do skóry, mięśni i narządów tułowia, rąk i nóg.'
+  - id: nerw-czuciowy
+    name: Włókna czuciowe
+    text: 'Przewodzą impulsy z receptorów **do** OUN.'
+  - id: nerw-ruchowy
+    name: Włókna ruchowe
+    text: 'Przewodzą polecenia **od** OUN do mięśni i gruczołów.'
+```
 
 1. **Ośrodkowy układ nerwowy (OUN)** to „centrum dowodzenia” całego ciała. Tworzą go dwa wielkie narządy:
    - **mózgowie** – mieści się bezpiecznie wewnątrz twardej **czaszki** (składa się z mózgu, móżdżku i pnia mózgu – poznamy je dokładnie w następnej lekcji),
@@ -86,6 +197,51 @@ Dlatego ze względu na **sposób działania** (podział czynnościowy) wyróżni
 
 - **Układ somatyczny** – kieruje czynnościami **zależnymi od naszej woli**. Steruje pracą mięśni szkieletowych (tych przyczepionych do kości) i odbiera świadome wrażenia zmysłowe. To dzięki niemu chodzisz, piszesz w zeszycie, mówisz, uśmiechasz się czy kopiesz piłkę.
 - **Układ autonomiczny** – kieruje czynnościami **niezależnymi od naszej woli**. Pracuje cicho na autopilocie 24 godziny na dobę, nawet podczas głębokiego snu. Reguluje tempo bicia serca, szerokość naczyń krwionośnych, trawienie, wydzielanie potu czy wielkość źrenicy.
+
+```scene
+model: biologia/mozgowie
+title: Autopilot – gaz i hamulec
+caption: 'Narządy wewnętrzne i nerwy autonomiczne (różowe), schematycznie. Przełącz tryb i porównaj, co się zmienia. Tych zmian nie da się wywołać ani zatrzymać siłą woli.'
+height: 460
+start: steps
+params: { widok: cialo, pokaz: autonomiczny, tryb: gaz }
+controls:
+  - id: tryb
+    label: Tryb
+    type: choice
+    options: [{ value: gaz, label: gaz – mobilizacja }, { value: hamulec, label: hamulec – odpoczynek }]
+steps:
+  - title: Narządy na autopilocie
+    text: 'Serce, płuca, żołądek i jelita mają własne nerwy (różowe). To **układ autonomiczny** – pracuje bez udziału woli, także we śnie.'
+    focus: nerwy-autonomiczne
+    state: { tryb: gaz }
+  - title: Gaz – mobilizacja
+    text: 'Zza rogu wyskakuje szczekający pies. **Serce bije szybciej**, oddech się pogłębia, **źrenice się rozszerzają**, a trawienie chwilowo zwalnia.'
+    state: { tryb: gaz }
+  - title: Hamulec – odpoczynek
+    text: 'Zagrożenie minęło, odpoczywasz po obiedzie. **Serce zwalnia**, oddech się uspokaja, a układ pokarmowy pracuje pełną parą.'
+    state: { tryb: hamulec }
+  - title: Dwa różne nerwy
+    text: 'Zauważ: „gaz” wychodzi z **rdzenia kręgowego**, a „hamulec” biegnie głównie **nerwem błędnym** z pnia mózgu. Przełączaj tryby i patrz na różowe linie.'
+    focus: nerwy-autonomiczne
+    state: { tryb: hamulec }
+parts:
+  - id: nerwy-autonomiczne
+    name: Nerwy autonomiczne
+    text: 'Prowadzą polecenia do narządów wewnętrznych. Działają niezależnie od naszej woli.'
+  - id: serce
+    name: Serce
+    text: 'W trybie „gaz” bije szybciej, w trybie „hamulec” zwalnia.'
+  - id: pluca
+    name: Płuca
+    text: 'Przy mobilizacji oddech się pogłębia, przy odpoczynku – uspokaja.'
+  - id: narzady-trawienne
+    name: Żołądek i jelita
+    text: 'Przy mobilizacji trawienie chwilowo zwalnia, przy odpoczynku pracuje pełną parą.'
+  - id: oko
+    name: Źrenice
+    text: 'Przy mobilizacji się rozszerzają – do oka wpada więcej światła.'
+```
 
 ```callout
 kind: ciekawostka
