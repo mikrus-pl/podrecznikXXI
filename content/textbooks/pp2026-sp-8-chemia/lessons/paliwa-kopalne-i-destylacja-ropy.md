@@ -86,6 +86,68 @@ text: '**Destylacja** to fizyczna metoda rozdzielania jednorodnych mieszanin cie
 
 Surowa ropa naftowa jest mieszaniną nie dwóch, lecz kilkuset różnych substancji o bardzo zróżnicowanych temperaturach wrzenia – od bardzo lekkich gazów po bardzo ciężkie, lepkie oleje. Dlatego w rafineriach przeprowadza się **destylację frakcyjną** w ogromnych kolumnach nazywanych **wieżami destylacyjnymi**.
 
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Wieża destylacyjna: każdy składnik skrapla się na swojej wysokości'
+caption: 'Przesuń suwak temperatury wrzenia albo kliknij „Podgrzej ropę”. Model: temperatura w kolumnie spada równomiernie od 350 °C przy dnie do 40 °C na szczycie; zakresy temperatur wrzenia frakcji są przybliżone. Kropki par nie zachowują skali – większa kropka to cięższy składnik.'
+height: 460
+params: { widok: wieza }
+controls:
+  - { id: twrz, label: Temperatura wrzenia składnika, type: slider, min: -40, max: 450, step: 10, value: 120, unit: "°C" }
+steps:
+  - title: Ropa trafia do pieca
+    text: 'Surową ropę podgrzewa się w **piecu** do ok. 350–400 °C. Większość jej składników zamienia się w gorące pary, które płyną rurą do dolnej części wieży.'
+    state: { twrz: 120, skladnik: false }
+    focus: piec
+  - title: Na dole gorąco, u góry chłodno
+    text: 'Skala z lewej pokazuje temperaturę w kolumnie: ok. 350 °C przy dnie, coraz mniej wyżej, a na samym szczycie – poniżej 40 °C.'
+    state: { twrz: 120, skladnik: false }
+    focus: termometr
+  - title: Jeden składnik – jedna wysokość
+    text: 'Składnik, który wrze w 120 °C, wędruje w górę jako para, aż trafi na półkę chłodniejszą niż 120 °C. Tam się skrapla i spływa do odbioru **benzyn**.'
+    state: { twrz: 120, skladnik: true }
+  - title: Cięższy składnik skrapla się niżej
+    text: 'Składnik wrzący w 300 °C skrapla się już nisko, w gorącej części wieży – trafia do **olejów napędowych**. Pomiędzy benzynami a olejami odbiera się **nafty**.'
+    state: { twrz: 300, skladnik: true }
+  - title: Gaz na szczycie, mazut na dnie
+    text: 'Składnik wrzący poniżej 40 °C nigdzie w wieży nie znajdzie chłodniejszej półki – uchodzi szczytem jako **gaz rafineryjny**. Najcięższe składniki nie parują nawet w piecu i zostają na dnie jako **mazut**.'
+    state: { twrz: 0, skladnik: true }
+  - title: Wszystkie składniki naraz
+    text: 'Kliknij „Podgrzej ropę”. Każda kropka pary zatrzymuje się na swojej wysokości: drobne (lekkie) wysoko, duże (ciężkie) nisko. Tak jedna mieszanina rozdziela się na **frakcje**.'
+    state: { twrz: 120, skladnik: false }
+  - title: Twoja kolej
+    text: 'Ustaw suwak na 200 °C. Do której frakcji trafi ten składnik? A składnik wrzący w 400 °C?'
+    state: { twrz: 120, skladnik: true }
+parts:
+  - id: piec
+    name: Piec
+    text: 'Ogrzewa ropę do ok. 350–400 °C bez dostępu tlenu, żeby się nie zapaliła. Większość składników zamienia się w pary.'
+  - id: kolumna
+    name: Kolumna z półkami
+    text: 'Wysoka wieża z wieloma półkami. Pary płyną w górę, a skroplona ciecz zbiera się na półkach i spływa do odbioru.'
+  - id: termometr
+    name: Temperatura w wieży
+    text: 'Na dole ok. 350 °C, na szczycie poniżej 40 °C. Im wyżej, tym chłodniej.'
+  - id: gaz
+    name: Gaz rafineryjny
+    text: 'Najlżejsze składniki, wrzące poniżej 40 °C – nie skraplają się w wieży. Paliwo w butlach, gaz LPG, surowiec do tworzyw.'
+  - id: benzyny
+    name: Benzyny
+    text: 'Lotne, łatwopalne ciecze odbierane wysoko. Paliwo do silników iskrowych, rozpuszczalnik.'
+  - id: nafty
+    name: Nafty
+    text: 'Odbierane w środku wieży. Paliwo lotnicze do silników odrzutowych, paliwo do lamp naftowych.'
+  - id: oleje
+    name: Oleje napędowe
+    text: 'Bardziej lepkie ciecze odbierane nisko, w gorącej części wieży. Paliwo do silników Diesla.'
+  - id: mazut
+    name: Mazut
+    text: 'Najcięższe, nielotne składniki zostają na dnie. Po dalszej obróbce powstają z nich m.in. oleje smarowe i asfalt.'
+  - id: skladnik
+    name: Wybrany składnik
+    text: 'Limonkowa kropka pokazuje, na jakiej wysokości skropli się składnik o temperaturze wrzenia ustawionej suwakiem.'
+```
+
 ```steps
 title: Jak działa wieża destylacyjna w rafinerii?
 steps:

@@ -17,6 +17,66 @@ Spójrz na dwa dobrze znane płomienie. Pierwszy to równy, **jasnoniebieski** p
 
 W obu przypadkach palą się związki należące do tej samej rodziny – **alkany** (w kuchence gazowej metan, w świeczce parafina będąca mieszaniną cięższych alkanów). Skąd więc tak ogromna różnica w kolorze płomienia i produktach reakcji? Decyduje o tym jeden czynnik: **ilość tlenu**, który dociera do płomienia.
 
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Palnik: dopływ tlenu decyduje o płomieniu i produktach'
+caption: 'Przesuń suwak dopływu tlenu i wybierz alkan. Granice trzech rodzajów spalania są umowne – w prawdziwym płomieniu przechodzą płynnie jeden w drugi. Równania są takie jak w tablicy w tej lekcji.'
+height: 480
+params: { widok: palnik }
+controls:
+  - { id: tlen, label: Dopływ tlenu, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+  - id: paliwo
+    label: Alkan
+    type: choice
+    options: [{ value: metan, label: metan }, { value: etan, label: etan }, { value: propan, label: propan }, { value: butan, label: butan }]
+  - { id: proby, label: Próby nad płomieniem, type: toggle, value: false }
+steps:
+  - title: Pierścień prawie zamknięty
+    text: 'Pierścień zasłania otwory i do gazu dociera mało powietrza. Płomień jest **żółty, świecący i kopci**: niespalony węgiel wydziela się jako **sadza**.'
+    state: { tlen: 10, paliwo: metan, proby: false }
+  - title: Trochę więcej powietrza
+    text: 'Tlenu starcza na jeden atom O dla każdego atomu C. Powstaje **tlenek węgla(II)** – niewidoczny, bezwonny i trujący czad.'
+    state: { tlen: 50, paliwo: metan, proby: false }
+  - title: Pełny dopływ powietrza
+    text: 'Otwory są odsłonięte, płomień jest **jasnoniebieski** i nie kopci. Każdy atom C dostaje dwa atomy O: powstają $\text{CO}_2$ i woda – to **spalanie całkowite**.'
+    state: { tlen: 100, paliwo: metan, proby: false }
+  - title: Woda powstaje zawsze
+    text: 'W każdym rodzaju spalania wodór łączy się z tlenem w **wodę**. Chłodna zlewka nad płomieniem natychmiast zaparowuje.'
+    state: { tlen: 100, paliwo: metan, proby: true }
+  - title: Próba na sadzę
+    text: 'W żółtym, kopcącym płomieniu biała porcelana pokrywa się **czarnym nalotem** – to węgiel, sadza.'
+    state: { tlen: 10, paliwo: metan, proby: true }
+  - title: Trik „razy 2”
+    text: 'Dla etanu na jedną cząsteczkę potrzeba $\frac{7}{2}$ cząsteczki $\text{O}_2$, więc mnożymy całe równanie przez 2. Pod równaniem widać sprawdzenie: atomów C, H i O jest po obu stronach tyle samo.'
+    state: { tlen: 100, paliwo: etan, proby: false }
+    focus: bilans
+  - title: Twoja kolej
+    text: 'Wybierz propan albo butan i przesuwaj suwak przez trzy zakresy. Zanim spojrzysz na równanie, spróbuj samodzielnie dobrać współczynnik przed $\text{O}_2$.'
+    state: { tlen: 100, paliwo: propan, proby: false }
+parts:
+  - id: palnik
+    name: Palnik gazowy
+    text: 'Gaz (tu: wybrany alkan) płynie rurą do góry i miesza się z powietrzem zasysanym przez otwory u dołu rury.'
+  - id: pierscien
+    name: Pierścień regulujący
+    text: 'Obracając pierścień, odsłaniamy albo zasłaniamy otwory – tak zmienia się dopływ powietrza, a więc tlenu.'
+  - id: plomien
+    name: Płomień
+    text: 'Niebieski – spalanie całkowite, bardzo gorący. Żółty i świecący – w płomieniu żarzą się drobinki sadzy.'
+  - id: skala-tlenu
+    name: Trzy rodzaje spalania
+    text: 'Bardzo mało tlenu – sadza ($\text{C}$), mało tlenu – czad ($\text{CO}$), dużo tlenu – $\text{CO}_2$. Woda powstaje zawsze.'
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Bilansujemy w kolejności C → H → O. Współczynniki są wyróżnione kolorem.'
+  - id: bilans
+    name: Sprawdzenie bilansu
+    text: 'Liczba atomów C, H i O po lewej i po prawej stronie strzałki musi być taka sama.'
+  - id: produkty
+    name: Jak wykryć produkty
+    text: 'Woda – zaparowana chłodna zlewka, $\text{CO}_2$ – mętnienie wody wapiennej, sadza – czarny nalot na porcelanie, $\text{CO}$ – tylko czujnik czadu.'
+```
+
 ## Trzy rodzaje spalania węglowodorów
 
 Każda cząsteczka alkanu składa się tylko z dwóch pierwiastków: węgla ($\text{C}$) i wodoru ($\text{H}$). Podczas spalania atomy wodoru zawsze łączą się z tlenem, tworząc **wodę ($\text{H}_2\text{O}$)** (w gorącym płomieniu ma ona postać pary wodnej).

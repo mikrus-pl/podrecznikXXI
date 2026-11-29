@@ -64,6 +64,68 @@ steps:
 done: Zapisz obserwacje i wniosek
 ```
 
+```scene
+model: chemia/denaturacja-bialka
+title: 'Białko w wodzie i w etanolu – probówki i model'
+caption: 'Przesuwaj etapy doświadczenia i porównuj obie lupy. Model umowny: łańcuch prawdziwego białka ma setki cegiełek, a limonkowe kreski to słabe oddziaływania, które trzymają jego kształt.'
+height: 480
+params: { widok: doswiadczenie }
+controls:
+  - { id: etap, label: Etap doświadczenia, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - id: material
+    label: Materiał
+    type: choice
+    options: [{ value: bialko, label: białko jaja }, { value: watrobka, label: wątróbka }]
+steps:
+  - title: Dwie jednakowe probówki
+    text: 'W obu probówkach jest tyle samo przezroczystego białka jaja. W lupach: łańcuchy białka zwinięte w swój kształt, trzymany przez słabe oddziaływania (limonkowe kreski).'
+    state: { etap: 0, material: bialko }
+  - title: Woda i etanol
+    text: 'Do probówki 1 dolewamy wodę – to **próba kontrolna**. Do probówki 2 – etanol. Etanol jest łatwopalny, dlatego w pobliżu nie może być ognia.'
+    state: { etap: 1, material: bialko }
+  - title: Etanol rozrywa oddziaływania
+    text: 'W lupie 2 drobiny etanolu wciskają się między fragmenty łańcuchów. Oddziaływania pękają, a łańcuchy zaczynają się **rozwijać**. W wodzie nic się nie zmienia.'
+    state: { etap: 1, material: bialko }
+    focus: lancuch
+  - title: Po 2–3 minutach
+    text: 'Probówka 2 zmętniała, widać biały, kłaczkowaty osad. Rozwinięte łańcuchy splątały się z sąsiednimi i zbiły w grudki – białko się **ścięło**. W probówce 1 bez zmian.'
+    state: { etap: 2, material: bialko }
+  - title: Czy da się to cofnąć?
+    text: 'Do probówki 2 dolewamy dużo wody. Osad zostaje, a łańcuchy nie wracają do dawnego kształtu – **denaturacja jest nieodwracalna**.'
+    state: { etap: 3, material: bialko }
+  - title: Z wątróbką podobnie
+    text: 'Kawałek świeżej wątróbki w etanolu blednie do szaroróżowego i twardnieje, a w wodzie zostaje czerwony – jej białka też uległy denaturacji.'
+    state: { etap: 2, material: watrobka }
+  - title: Twoja kolej
+    text: 'Wróć do etapu 0 i przejdź doświadczenie jeszcze raz, patrząc tylko na lupę 1. Po co w tym doświadczeniu jest probówka z wodą?'
+    state: { etap: 0, material: bialko }
+parts:
+  - id: probowka-1
+    name: Probówka 1 – próba kontrolna
+    text: 'Białko + woda. Pokazuje, że samo dolanie cieczy i wstrząśnięcie nie ścina białka.'
+  - id: probowka-2
+    name: Probówka 2 – próba badawcza
+    text: 'Białko + etanol. Białko mętnieje, bieleje i ścina się w kłaczkowaty osad.'
+  - id: lupa-1
+    name: Lupa 1 – białko w wodzie
+    text: 'Łańcuchy zachowują swój zwinięty kształt – białko może pełnić swoją funkcję.'
+  - id: lupa-2
+    name: Lupa 2 – białko w etanolu
+    text: 'Łańcuchy rozwijają się, plączą i zbijają w grudki. Tak wygląda denaturacja w modelu drobinowym.'
+  - id: lancuch
+    name: Łańcuch białka
+    text: 'Długa nitka z drobnych cegiełek (każdy koralik to jedna cegiełka), precyzyjnie zwinięta w przestrzeni.'
+  - id: oddzialywania
+    name: Słabe oddziaływania
+    text: 'Utrzymują łańcuch w zgrabnym zwoju. Gdy je zerwie etanol albo wysoka temperatura, kształt się rozpada.'
+  - id: woda-drobiny
+    name: Cząsteczki wody
+    text: 'Woda otacza łańcuchy białka, ale ich nie rozwija.'
+  - id: piktogram
+    name: Etanol – substancja łatwopalna
+    text: 'Piktogram z płomieniem: przy pracy z etanolem w pobliżu nie może być otwartego ognia ani palnika.'
+```
+
 ### Co obserwujemy i jaki wniosek z tego płynie?
 
 | Probówka | Zawartość | Obserwacje (białko jaja kurzego) | Obserwacje (świeża wątróbka) |
@@ -89,6 +151,50 @@ W poprzedniej lekcji pojawiły się dwa najprostsze alkohole: **metanol** ($\tex
 | Zapach i smak | charakterystyczny, alkoholowy – **niemal nieodróżnialny od etanolu** | charakterystyczny, alkoholowy |
 | Toksyczność | **silna trucizna** – już bardzo mała dawka grozi ślepotą lub śmiercią | substancja toksyczna i psychoaktywna – szkodzi układowi nerwowemu i narządom |
 | Typowe zastosowania | rozpuszczalnik przemysłowy, surowiec chemiczny, składnik paliw i płynów technicznych | przemysł farmaceutyczny, kosmetyczny, dezynfekcja, rozpuszczalnik, biopaliwa |
+
+```scene
+model: chemia/denaturacja-bialka
+title: 'Dwa alkohole: wyglądają tak samo, działają inaczej'
+caption: 'Schemat uproszczony: pokazuje tylko te przemiany w wątrobie, o których mówi lekcja.'
+height: 460
+params: { widok: dwa-alkohole }
+controls:
+  - { id: odkryj, label: 'Pokaż, co jest w butelkach', type: toggle, value: false }
+steps:
+  - title: Dwie butelki
+    text: 'W obu jest bezbarwna ciecz o alkoholowym zapachu. Wyglądem, zapachem ani smakiem nie da się ich odróżnić.'
+    state: { odkryj: false }
+    focus: butelki
+  - title: Metanol i etanol
+    text: 'W jednej jest metanol $\text{CH}_3\text{OH}$, w drugiej etanol $\text{C}_2\text{H}_5\text{OH}$. Ich wzory różnią się tylko jednym atomem węgla i dwoma atomami wodoru.'
+    state: { odkryj: true }
+    focus: butelki
+  - title: Metanol w wątrobie
+    text: 'Enzymy wątroby zamieniają metanol w silnie trujące związki, m.in. **kwas mrówkowy**. Atakują one nerw wzrokowy i siatkówkę oka oraz zakwaszają krew.'
+    state: { odkryj: true }
+    focus: szlak-metanol
+  - title: Etanol też szkodzi
+    text: 'Z etanolu w wątrobie powstaje szkodliwy **aldehyd octowy**, który uszkadza jej komórki. Sam etanol spowalnia przekazywanie sygnałów w układzie nerwowym.'
+    state: { odkryj: true }
+    focus: szlak-etanol
+  - title: Jedna zasada
+    text: 'Metanol wykrywa się tylko badaniem laboratoryjnym. Dlatego nie wąchamy i nie próbujemy cieczy bez etykiety ani płynów technicznych.'
+    state: { odkryj: true }
+    focus: zasada
+parts:
+  - id: butelki
+    name: Dwie bezbarwne ciecze
+    text: 'Metanol i etanol mają niemal identyczny wygląd, zapach i smak.'
+  - id: szlak-metanol
+    name: Metanol w organizmie
+    text: 'W wątrobie powstają z niego m.in. kwas mrówkowy i inne trujące związki – uszkadzają nerw wzrokowy i siatkówkę, zakwaszają krew.'
+  - id: szlak-etanol
+    name: Etanol w organizmie
+    text: 'Rozkładany głównie w wątrobie; produkt pośredni – aldehyd octowy – szkodzi jej komórkom. Etanol spowalnia też pracę układu nerwowego.'
+  - id: zasada
+    name: Zasada bezpieczeństwa
+    text: 'Nigdy nie spożywa się alkoholu niewiadomego pochodzenia ani płynów technicznych i nie sprawdza nieznanych cieczy zapachem.'
+```
 
 Dlaczego metanol jest aż tak śmiertelnie groźny? Po dostaniu się do organizmu (przez wypicie, ale też wdychanie dużych ilości oparów lub wchłonięcie przez skórę!) trafia do wątroby. Tam enzymy – te same, które rozkładają etanol – zamieniają metanol w wyjątkowo trujące związki (m.in. kwas mrówkowy).
 

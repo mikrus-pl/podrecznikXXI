@@ -35,6 +35,69 @@ title: Alkany (węglowodory nasycone)
 text: '**Alkany** to węglowodory nasycone, w których wszystkie wiązania między atomami węgla są **pojedyncze** ($\text{C}-\text{C}$). Tworzą one uporządkowaną rodzinę – **szereg homologiczny** – opisany jednym wzorem ogólnym: $\text{C}_n\text{H}_{2n+2}$, gdzie $n$ oznacza liczbę atomów węgla w cząsteczce ($n = 1, 2, 3, \dots$).'
 ```
 
+```scene
+model: chemia/alkany-i-alkohole
+title: 'Od metanu do butanu: wzór i model'
+caption: 'Przesuń suwak, żeby dołożyć kolejny atom węgla, i przełącz zapis. Wzór strukturalny rysujemy płasko, model pokazuje kształt w przestrzeni (kąty i długości wiązań jak w prawdziwych cząsteczkach, wielkość kulek umowna).'
+height: 460
+params: { zagadka: true }
+controls:
+  - { id: n, label: Liczba atomów węgla (n), type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - id: widok
+    label: Zapis
+    type: choice
+    options: [{ value: wzor, label: wzór strukturalny }, { value: model, label: model kulkowo-pręcikowy }]
+steps:
+  - title: Metan – jeden węgiel
+    text: 'Jeden atom węgla i cztery atomy wodoru. Od symbolu C odchodzą **4 kreski**, od każdego H – dokładnie **1 kreska**.'
+    state: { n: 1, widok: wzor, liczenie: false }
+  - title: Dokładamy drugi węgiel
+    text: 'Etan: dwa atomy C połączone jednym wiązaniem C–C. Każdy węgiel zużył jedną kreskę na sąsiada, więc zostały mu 3 kreski na atomy H.'
+    state: { n: 2, widok: wzor, liczenie: false }
+  - title: Nad, pod i na końcach
+    text: 'Każdy atom C w łańcuchu ma jeden H **nad** sobą i jeden **pod** sobą – razem $2n$ atomów. Dwa skrajne węgle mają jeszcze po jednym H na końcach (limonkowe) – stąd **+ 2**.'
+    state: { n: 3, widok: wzor, liczenie: true }
+  - title: Wzór ogólny
+    text: 'Dla butanu: $2 \cdot 4 + 2 = 10$, czyli $\text{C}_4\text{H}_{10}$. Każdy krok suwaka dokłada grupę $-\text{CH}_2-$ – tak powstaje **szereg homologiczny**.'
+    state: { n: 4, widok: wzor, liczenie: true }
+    focus: wzor-ogolny
+  - title: Cząsteczka nie jest płaska
+    text: 'W modelu kulkowo-pręcikowym metan to **czworościan**: cztery wiązania odpychają się i rozchodzą w przestrzeni co ok. $109{,}5^\circ$.'
+    state: { n: 1, widok: model, liczenie: false }
+  - title: Zygzak w łańcuchu
+    text: 'W butanie łańcuch węglowy układa się w **zygzak**. Policz czarne i białe kulki oraz łączniki – wynik sprawdzisz w zadaniu „Detektyw wiązań”.'
+    state: { n: 4, widok: model, liczenie: false }
+  - title: Dłuższy łańcuch, łatwiej skroplić
+    text: 'Wszystkie cztery alkany są w 20 °C gazami. Im dłuższy łańcuch, tym wyższa temperatura wrzenia – butan łatwo skroplić, dlatego w zapalniczce jest cieczą pod ciśnieniem.'
+    state: { n: 4, widok: wzor, liczenie: false }
+    focus: wlasciwosci
+parts:
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Węgiel jest czterowartościowy – zawsze 4 wiązania. W modelu: czarne kulki z czterema otworami.'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Wodór jest jednowartościowy – zawsze 1 wiązanie. W modelu: białe kulki z jednym otworem.'
+  - id: wiazania
+    name: Wiązania pojedyncze
+    text: 'Między atomami węgla są tylko wiązania pojedyncze C–C – dlatego alkany nazywamy węglowodorami nasyconymi.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Mówi, ile atomów każdego pierwiastka jest w cząsteczce – ale nie mówi, jak są połączone.'
+  - id: wzor-polstrukturalny
+    name: Wzór półstrukturalny
+    text: 'Skrócony zapis łańcucha: grupy $\text{CH}_3$ na końcach i $\text{CH}_2$ w środku, połączone kreskami C–C.'
+  - id: wzor-ogolny
+    name: Wzór ogólny alkanów
+    text: '$\text{C}_n\text{H}_{2n+2}$ – liczba atomów H to dwa razy liczba atomów C plus 2.'
+  - id: licznik
+    name: Liczba wiązań
+    text: 'Wiązań C–C jest zawsze o jedno mniej niż atomów węgla, a wiązań C–H – tyle, ile atomów wodoru.'
+  - id: wlasciwosci
+    name: Stan skupienia
+    text: 'Metan, etan, propan i butan to w 20 °C bezbarwne, bezwonne, łatwopalne gazy, praktycznie nierozpuszczalne w wodzie.'
+```
+
 ### Skąd bierze się wzór ogólny CₙH₂ₙ₊₂?
 
 Nie trzeba uczyć się tego wzoru na pamięć – wystarczy spojrzeć na prosty łańcuch $n$ atomów węgla ustawionych w jednym rzędzie. Każdy atom węgla w rzędzie ma wolne miejsce na jeden atom wodoru **u góry** i jeden **u dołu** – to daje dokładnie $2n$ atomów wodoru. Dodatkowo dwa skrajne atomy węgla (pierwszy z lewej i ostatni z prawej) mają po jednym wolnym wiązaniu na końcach łańcucha – stąd właśnie bierze się dopisek $+2$!

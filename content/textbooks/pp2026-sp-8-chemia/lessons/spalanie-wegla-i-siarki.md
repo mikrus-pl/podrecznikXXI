@@ -35,6 +35,58 @@ Siarka w temperaturze pokojowej jest kruchym, żółtym ciałem stałym, praktyc
 
 **Sprzęt i odczynniki:** łyżeczka do spalań, palnik laboratoryjny, zapałki, kolba (lub cylinder) napełniona czystym tlenem i przykryta płytką szklaną, niewielka szczypta sproszkowanej żółtej siarki ($\text{S}$), wyciąg laboratoryjny.
 
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Spalanie siarki pod wyciągiem'
+caption: 'Przesuwaj etapy doświadczenia. Pokaz wykonuje nauczyciel pod wyciągiem – powstający tlenek siarki(IV) jest toksyczny. Rysunek schematyczny; w modelu drobinowym kulki nie zachowują proporcji.'
+height: 460
+params: { widok: lab, proba: siarka }
+controls:
+  - { id: faza, label: Etap doświadczenia, type: slider, min: 1, max: 4, step: 1, value: 1 }
+steps:
+  - title: Najpierw bezpieczeństwo
+    text: 'Pokaz odbywa się pod **wyciągiem** (dygestorium): wentylator odciąga gazy do góry, a opuszczona szyba osłania twarz.'
+    state: { faza: 1 }
+    focus: wyciag
+  - title: Żółta siarka na łyżeczce
+    text: 'Na łyżeczce do spalań leży szczypta **żółtej siarki** – kruchego ciała stałego. Obok stoi kolba z czystym tlenem przykryta płytką szklaną.'
+    state: { faza: 1 }
+  - title: Ogrzewanie w powietrzu
+    text: 'W płomieniu palnika siarka **topi się** w brunatną ciecz, a po chwili zapala się małym, **bladoniebieskim** płomieniem.'
+    state: { faza: 2 }
+  - title: W czystym tlenie
+    text: 'Łyżeczkę wsuwamy do kolby z tlenem. Płomień staje się **intensywnie niebieski** – w powietrzu jest tylko ok. 21% tlenu, a w kolbie prawie sam tlen.'
+    state: { faza: 3 }
+  - title: Produkt i wniosek
+    text: 'W przykrytej kolbie zostaje bezbarwny gaz o ostrym, duszącym zapachu – **tlenek siarki(IV)**. Model: atom siarki łączy się z cząsteczką tlenu w jedną cząsteczkę $\text{SO}_2$.'
+    state: { faza: 4 }
+parts:
+  - id: wyciag
+    name: Wyciąg (dygestorium)
+    text: 'Szafa z wentylatorem, który odciąga szkodliwe gazy na zewnątrz budynku. Szyba chroni twarz osoby prowadzącej pokaz.'
+  - id: lyzeczka
+    name: Łyżeczka do spalań
+    text: 'Długi metalowy pręt z małą miseczką na końcu – pozwala wsunąć płonącą substancję do kolby z daleka od dłoni.'
+  - id: palnik
+    name: Palnik
+    text: 'Służy do ogrzania siarki, aż się zapali.'
+  - id: kolba
+    name: Kolba z tlenem
+    text: 'Wypełniona czystym tlenem i przykryta płytką szklaną, żeby tlen nie uciekł, a produkt nie wydostał się na zewnątrz.'
+  - id: obserwacje
+    name: Dziennik obserwacji
+    text: 'To, co widać na każdym etapie doświadczenia – zapisujemy to przed wnioskiem.'
+  - id: rownanie
+    name: Wniosek i równanie
+    text: '$\text{S} + \text{O}_2 \to \text{SO}_2$ – po obu stronach 1 atom S i 2 atomy O.'
+  - id: model
+    name: Model drobinowy
+    text: 'Żółta kulka to atom siarki, czerwone – atomy tlenu. Cząsteczka $\text{SO}_2$ jest zgięta.'
+  - id: zasada
+    name: Zasada bezpieczeństwa
+    text: 'Tlenek siarki(IV) jest toksyczny i silnie drażni drogi oddechowe – nigdy nie pochylamy się nad kolbą z produktami spalania.'
+```
+
 ```steps
 title: Przebieg doświadczenia – spalanie siarki
 steps:
@@ -77,6 +129,55 @@ Teraz badamy czarny kawałek węgla drzewnego (prawie czysty pierwiastek węgiel
 
 **Sprzęt i odczynniki:** łyżeczka do spalań (lub szczypce metalowe), palnik laboratoryjny, kawałek węgla drzewnego ($\text{C}$), kolba z czystym tlenem przykryta płytką szklaną, klarowna woda wapienna.
 
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Spalanie węgla w tlenie i próba z wodą wapienną'
+caption: 'Przesuwaj etapy doświadczenia. Pokaz nauczyciela pod wyciągiem, w okularach ochronnych. Rysunek schematyczny; w modelu drobinowym kulki nie zachowują proporcji.'
+height: 460
+params: { widok: lab, proba: wegiel }
+controls:
+  - { id: faza, label: Etap doświadczenia, type: slider, min: 1, max: 4, step: 1, value: 1 }
+steps:
+  - title: Rozżarzenie węgla
+    text: 'Kawałek węgla drzewnego na łyżeczce ogrzewamy w płomieniu palnika, aż zacznie się **żarzyć** czerwono-pomarańczowo.'
+    state: { faza: 1 }
+  - title: W kolbie z tlenem
+    text: 'Żarzący się węgiel wsuwamy do kolby z czystym tlenem. Rozpala się **bardzo jasnym płomieniem** i sypie iskrami.'
+    state: { faza: 2 }
+  - title: Woda wapienna
+    text: 'Gdy węgiel przestanie się palić, wyjmujemy łyżeczkę i wlewamy do kolby trochę **klarownej wody wapiennej**.'
+    state: { faza: 3 }
+    focus: woda-wapienna
+  - title: Mętnieje – to CO₂
+    text: 'Po wstrząśnięciu woda wapienna **mętnieje**. To dowód, że powstał tlenek węgla(IV): każdy atom węgla połączył się z dwoma atomami tlenu.'
+    state: { faza: 4 }
+parts:
+  - id: wyciag
+    name: Wyciąg (dygestorium)
+    text: 'Odprowadza gazy powstające podczas spalania. Pokaz prowadzi nauczyciel.'
+  - id: lyzeczka
+    name: Łyżeczka do spalań
+    text: 'Trzyma żarzący się węgiel z dala od dłoni.'
+  - id: palnik
+    name: Palnik
+    text: 'Rozżarza węgiel, zanim wsuniemy go do tlenu.'
+  - id: kolba
+    name: Kolba z tlenem
+    text: 'Czysty tlen zapewnia **duży dostęp tlenu** – węgiel spala się całkowicie.'
+  - id: woda-wapienna
+    name: Woda wapienna
+    text: 'Klarowny roztwór wodorotlenku wapnia. Mętnieje w obecności tlenku węgla(IV) – powstaje biały osad węglanu wapnia.'
+  - id: obserwacje
+    name: Dziennik obserwacji
+    text: 'Obserwacje z kolejnych etapów, zanim zapiszemy wniosek.'
+  - id: rownanie
+    name: Wniosek i równanie
+    text: '$\text{C} + \text{O}_2 \to \text{CO}_2$ – po obu stronach 1 atom C i 2 atomy O.'
+  - id: model
+    name: Model drobinowy
+    text: 'Grafitowa kulka to atom węgla, czerwone – atomy tlenu. Cząsteczka $\text{CO}_2$ jest liniowa.'
+```
+
 ```steps
 title: Przebieg doświadczenia – spalanie węgla w tlenie
 steps:
@@ -118,6 +219,47 @@ text: 'Charakterystyczną reakcją pozwalającą wykryć **tlenek węgla(IV)** (
 Wyobraź sobie teraz drugą sytuację: ten sam rozżarzony węgiel znajduje się w zamkniętym piecu z przymkniętym dopływem powietrza albo w szczelnej łazience ze źle wentylowanym piecykiem. Tlenu jest **za mało**, aby każdy atom węgla mógł połączyć się aż z dwoma atomami tlenu.
 
 W warunkach **ograniczonego dostępu tlenu** zachodzi spalanie niecałkowite (półspalanie) węgla. Każdy atom węgla łączy się wówczas tylko z **jednym** atomem tlenu i powstaje **tlenek węgla(II)** ($\text{CO}$), powszechnie znany jako **czad**.
+
+```scene
+model: chemia/wieza-destylacyjna-i-spalanie
+title: 'Ile tlenu dostaje każdy atom węgla?'
+caption: 'Przełącz dostęp tlenu. Tego doświadczenia nie wykonuje się w pracowni – czad poznajemy na modelu drobinowym (kulki nie zachowują proporcji).'
+height: 440
+params: { widok: lab, proba: czad }
+controls:
+  - id: tlen
+    label: Dostęp tlenu
+    type: choice
+    options: [{ value: duzo, label: dużo tlenu }, { value: malo, label: mało tlenu }]
+steps:
+  - title: Dużo tlenu
+    text: 'Dwa atomy węgla i **dwie** cząsteczki tlenu. Każdy atom C dostaje dwa atomy O – powstają dwie cząsteczki $\text{CO}_2$.'
+    state: { tlen: duzo }
+  - title: Za mało tlenu
+    text: 'Teraz na dwa atomy węgla przypada tylko **jedna** cząsteczka $\text{O}_2$. Po jej rozerwaniu każdy atom C dostaje tylko jeden atom O – powstają dwie cząsteczki $\text{CO}$.'
+    state: { tlen: malo }
+  - title: Skąd dwójki w równaniu?
+    text: 'Policz atomy w modelu: po lewej 2 atomy C i 2 atomy O, po prawej też. Stąd zapis $\text{2 C} + \text{O}_2 \to \text{2 CO}$.'
+    state: { tlen: malo }
+    focus: model
+  - title: Cichy zabójca
+    text: 'Czad nie ma barwy ani zapachu, więc zmysły go nie wykryją. Ostrzega przed nim tylko **czujnik czadu**.'
+    state: { tlen: malo }
+    focus: czujnik
+parts:
+  - id: model
+    name: Model drobinowy
+    text: 'Grafitowe kulki to atomy węgla, czerwone – atomy tlenu. Liczba atomów każdego pierwiastka przed i po reakcji jest taka sama.'
+  - id: rownanie
+    name: Tlenek węgla(II)
+    text: 'Bezbarwny, bezwonny gaz. Wiąże się z hemoglobiną ponad 200 razy silniej niż tlen i blokuje transport tlenu we krwi.'
+  - id: czujnik
+    name: Czujnik czadu
+    text: 'Elektroniczny detektor, który włącza alarm, gdy w powietrzu pojawi się $\text{CO}$. Montuje się go w pobliżu pieca, kominka lub gazowego podgrzewacza wody.'
+  - id: zasada
+    name: Tylko model
+    text: 'Ze względu na skrajną toksyczność czadu nie otrzymuje się go w szkolnej pracowni.'
+```
 
 **Schemat słowny:** węgiel + tlen → tlenek węgla(II)
 

@@ -21,6 +21,66 @@ Ten sam związek chemiczny znamy z płynów do dezynfekcji rąk, perfum oraz pal
 
 W poprzedniej lekcji poznaliśmy najprostsze alkany: metan ($\text{CH}_4$) i etan ($\text{C}_2\text{H}_6$). Teraz wykonajmy jedną, drobną podmianę na modelu cząsteczki: **odepnij jeden atom wodoru ($\text{H}$) i w jego miejsce doczep dwuatomową grupę $-\text{OH}$** (atom tlenu połączony z atomem wodoru).
 
+```scene
+model: chemia/alkany-i-alkohole
+title: 'Jeden atom H zamieniony na grupę –OH'
+caption: 'Przełącz „Grupa –OH” i porównaj alkan z alkoholem. Model: kąty i długości wiązań jak w prawdziwych cząsteczkach, wielkość kulek umowna.'
+height: 460
+controls:
+  - { id: n, label: Liczba atomów węgla, type: slider, min: 1, max: 2, step: 1, value: 1 }
+  - { id: oh, label: Grupa –OH zamiast jednego H, type: toggle, value: false }
+  - id: widok
+    label: Zapis
+    type: choice
+    options: [{ value: wzor, label: wzór strukturalny }, { value: model, label: model kulkowo-pręcikowy }]
+steps:
+  - title: Zaczynamy od metanu
+    text: 'Znany z poprzedniej lekcji metan $\text{CH}_4$: cztery atomy H wokół jednego atomu C.'
+    state: { n: 1, oh: false, widok: wzor }
+  - title: Zamiana H na –OH
+    text: 'Odpinamy skrajny atom H i w jego miejsce doczepiamy grupę **–OH**. Powstaje **metanol** $\text{CH}_3\text{OH}$. Tlen ma 2 kreski: jedną do węgla, drugą do wodoru.'
+    state: { n: 1, oh: true, widok: wzor }
+    focus: grupa-oh
+  - title: Z etanu – etanol
+    text: 'Ta sama zamiana w etanie daje **etanol** $\text{C}_2\text{H}_5\text{OH}$. Licząc atomy H, pamiętaj o tym w grupie –OH: $5 + 1 = 6$.'
+    state: { n: 2, oh: true, widok: wzor }
+  - title: Czerwona kulka tlenu
+    text: 'W modelu kulkowo-pręcikowym tlen to **czerwona kulka** z dwoma łącznikami ustawionymi pod kątem. Metanol: 1 czarna, 1 czerwona i 4 białe kulki oraz 5 łączników.'
+    state: { n: 1, oh: true, widok: model }
+  - title: Model etanolu
+    text: 'Etanol: 2 czarne, 1 czerwona i 6 białych kulek oraz 8 łączników. Grupa –OH siedzi na końcu krótkiego łańcucha.'
+    state: { n: 2, oh: true, widok: model }
+  - title: Mała grupa – duża zmiana
+    text: 'Etan jest w 20 °C gazem, a etanol – **cieczą**, która miesza się z wodą w każdym stosunku. Przełącz „Grupa –OH” i porównaj.'
+    state: { n: 2, oh: true, widok: wzor }
+    focus: wlasciwosci
+parts:
+  - id: grupa-oh
+    name: Grupa hydroksylowa –OH
+    text: 'Atom tlenu połączony z atomem wodoru. To **grupa funkcyjna** alkoholi – decyduje o ich właściwościach.'
+  - id: atom-c
+    name: Atomy węgla
+    text: 'Zawsze 4 wiązania (czarne kulki z czterema otworami).'
+  - id: atom-h
+    name: Atomy wodoru
+    text: 'Zawsze 1 wiązanie (białe kulki z jednym otworem).'
+  - id: wiazania
+    name: Wiązania
+    text: 'Wszystkie wiązania w metanolu i etanolu są pojedyncze: C–C, C–H, C–O i O–H.'
+  - id: wzor-sumaryczny
+    name: Wzór sumaryczny
+    text: 'Grupę –OH zapisujemy osobno na końcu wzoru: $\text{CH}_3\text{OH}$, $\text{C}_2\text{H}_5\text{OH}$.'
+  - id: wzor-polstrukturalny
+    name: Wzór półstrukturalny
+    text: '$\text{CH}_3-\text{OH}$ i $\text{CH}_3-\text{CH}_2-\text{OH}$ – widać, do którego węgla przyłączona jest grupa –OH.'
+  - id: licznik
+    name: Liczba wiązań i kulek
+    text: 'W modelu: ile kulek każdego koloru i ile łączników potrzeba do zbudowania cząsteczki.'
+  - id: wlasciwosci
+    name: Właściwości
+    text: 'Metanol i etanol to bezbarwne, lotne, łatwopalne ciecze, które mieszają się z wodą w każdym stosunku.'
+```
+
 Tę dwuatomową grupę nazywamy **grupą hydroksylową**. Ponieważ to właśnie ona decyduje o charakterystycznych właściwościach całej rodziny związków, nazywamy ją **grupą funkcyjną alkoholi**.
 
 ```callout
