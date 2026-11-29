@@ -50,6 +50,55 @@ text: 'Pamiętasz z lekcji o wiązaniach, że azot ($\text{N}_2$) ma potrójne w
 
 Zarówno $\text{CO}_2$, jak i $\text{SO}_2$ to **tlenki kwasowe** – po rozpuszczeniu w wodzie reagują z nią i tworzą kwasy tlenowe. Zanim zapiszemy równania, przypomnij sobie krótko **skalę pH**: roztwór obojętny (czysta woda) ma $\text{pH} = 7$, roztwory zasadowe mają $\text{pH} > 7$, a roztwory **kwaśne** mają $\text{pH} < 7$. Im niższe pH, tym wyższe stężenie kationów wodorowych ($\text{H}^+$) w wodzie.
 
+```scene
+model: chemia/kwasne-opady-i-ocean
+title: 'Kropla deszczu pod lupą: od tlenku do kwasu'
+caption: 'Model drobinowy: kółka to atomy (C – grafitowy, S – żółty, O – czerwony, H – jasny), kreski to wiązania, znak w kółeczku to ładunek jonu. Wielkości drobin i tempo są umowne; w prawdziwej kropli cząsteczek wody są miliardy.'
+height: 470
+params: { widok: kropla }
+controls:
+  - id: tlenek
+    label: Tlenek
+    type: choice
+    value: CO2
+    options: [{ value: CO2, label: 'CO₂' }, { value: SO2, label: 'SO₂' }]
+steps:
+  - title: Kropla i dwutlenek węgla
+    text: 'Kropla deszczu pod lupą – wokół same cząsteczki wody. Kliknij w scenie **Rozpuść w kropli**: cząsteczka $\text{CO}_2$ z powietrza wpada do kropli.'
+    state: { tlenek: CO2, faza: start }
+  - title: Powstaje kwas węglowy
+    text: 'Cząsteczka $\text{CO}_2$ łączy się z cząsteczką wody: $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$. Podwójna strzałka oznacza, że reakcja jest odwracalna.'
+    state: { tlenek: CO2, faza: kwas }
+  - title: Odchodzi jeden kation H⁺
+    text: 'W wodzie kwas węglowy odłącza **jeden** kation $\text{H}^+$ (wyróżniony) i zostaje anion wodorowęglanowy $\text{HCO}_3^-$. To kationy $\text{H}^+$ obniżają pH. Kwas węglowy jest słaby – czysty deszcz ma $\text{pH} \approx 5{,}6$.'
+    state: { tlenek: CO2, faza: jony }
+  - title: Teraz dwutlenek siarki
+    text: 'Zmieniamy tlenek na $\text{SO}_2$ (z siarki w węglu: $\text{S} + \text{O}_2 \to \text{SO}_2$). Kliknij **Rozpuść w kropli** – przebieg jest ten sam.'
+    state: { tlenek: SO2, faza: start }
+  - title: Kwas siarkowy(IV)
+    text: '$\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$, a potem $\text{H}_2\text{SO}_3 \to \text{H}^+ + \text{HSO}_3^-$. Ten kwas jest znacznie mocniejszy od węglowego, dlatego deszcz z $\text{SO}_2$ ma $\text{pH} < 5{,}6$.'
+    state: { tlenek: SO2, faza: jony }
+  - title: Twoja kolej
+    text: 'Przełączaj tlenek i zatrzymaj film w chwili, gdy kation $\text{H}^+$ odchodzi. Który atom tlenu zostaje z ładunkiem ujemnym?'
+    state: { tlenek: CO2, faza: start }
+parts:
+  - id: kropla
+    name: Kropla deszczu
+    text: 'Woda w kropli rozpuszcza gazy z powietrza. Przygaszone cząsteczki $\text{H}_2\text{O}$ to tło – w prawdziwej kropli jest ich ogromnie dużo.'
+  - id: tlenek
+    name: Tlenek kwasowy
+    text: '$\text{CO}_2$ albo $\text{SO}_2$ – tlenki niemetali, które z wodą tworzą kwasy tlenowe.'
+  - id: kwas
+    name: Cząsteczka kwasu
+    text: '$\text{H}_2\text{CO}_3$ albo $\text{H}_2\text{SO}_3$: atom centralny, trzy atomy tlenu, dwa atomy wodoru przy tlenach. Kwas ma dwa atomy wodoru, więc dysocjuje w dwóch etapach.'
+  - id: jon-wodorowy
+    name: Kation wodorowy H⁺
+    text: 'Pierwszy etap dysocjacji odłącza jeden kation $\text{H}^+$. Im więcej tych kationów w wodzie, tym niższe pH.'
+  - id: rownania
+    name: Równania
+    text: 'Reakcja tlenku z wodą (odwracalna) i pierwszy etap dysocjacji kwasu ($\text{H}_2\text{O}$ nad strzałką). U góry – powstawanie tlenku z pierwiastków.'
+```
+
 ### 1. Reakcje dwutlenku węgla i dwutlenku siarki z wodą
 
 Kiedy krople deszczu spadają przez atmosferę, rozpuszczają w sobie obecne w powietrzu gazy. Zachodzą odwracalne reakcje chemiczne (zwróć uwagę na podwójną strzałkę $\rightleftharpoons$):
@@ -86,6 +135,59 @@ text: 'Nawet w całkowicie czystym środowisku naturalny deszcz ma lekko kwaśny
 
 ## Kwaśne opady na lądzie: lasy, jeziora i zabytki
 
+```scene
+model: chemia/kwasne-opady-i-ocean
+title: 'Emisja SO₂ i NOₓ a pH deszczu'
+caption: 'Model: suwaki to umowna skala emisji (0–100%). pH liczone z sumy kationów H⁺: z naturalnego CO₂ (pH 5,6) oraz z kwasów z SO₂ i NOₓ. Rysunek skutków jest uproszczony.'
+height: 470
+params: { widok: deszcz }
+controls:
+  - { id: so2, label: 'Emisja SO₂ (elektrownia)', type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: nox, label: 'Emisja NOₓ (transport)', type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: odsiarczanie, label: Odsiarczanie spalin, type: toggle, value: false }
+steps:
+  - title: Czysty deszcz
+    text: 'Bez dodatkowych tlenków w kroplach jest tylko rozpuszczony $\text{CO}_2$. pH-metr pokazuje $5{,}6$ – to **naturalny deszcz**, lekko kwaśny.'
+    state: { so2: 0, nox: 0, odsiarczanie: false }
+  - title: Elektrownia na zasiarczony węgiel
+    text: 'Z komina uchodzi $\text{SO}_2$. Przy umiarkowanej emisji (suwak $20\%$) pH deszczu spada do ok. $4{,}3$ – to już **kwaśny opad** ($\text{pH} < 5{,}6$).'
+    state: { so2: 20, nox: 0, odsiarczanie: false }
+  - title: Dochodzą spaliny samochodów
+    text: 'Tlenki azotu z silników tworzą w chmurach kwas azotowy(V). Przy $\text{NO}_x$ na $30\%$ pH spada do ok. $4{,}0$.'
+    state: { so2: 20, nox: 30, odsiarczanie: false }
+  - title: Skutki na lądzie
+    text: 'Przy dużej emisji pH spada poniżej $4$. Las traci igły, a gleba – jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$; jezioro się zakwasza i ryby słabiej się rozmnażają; wapienna rzeźba traci rysy, bo kwas reaguje z $\text{CaCO}_3$.'
+    state: { so2: 60, nox: 20, odsiarczanie: false }
+  - title: Odsiarczanie spalin
+    text: 'Filtr na kominie zmniejsza emisję $\text{SO}_2$ o $80\%$ – tyle spadła ona w Europie od 1990 roku. W modelu pH rośnie z ok. $3{,}7$ do ok. $4{,}2$; resztę zakwaszenia dają tu tlenki azotu, które ograniczają katalizatory samochodowe.'
+    state: { so2: 60, nox: 20, odsiarczanie: true }
+  - title: Twoja kolej
+    text: 'Ustaw suwaki tak, żeby deszcz był kwaśny, ale pH nie spadło poniżej $4{,}5$. Który suwak trzeba przesuwać ostrożniej – $\text{SO}_2$ czy $\text{NO}_x$?'
+    state: { so2: 0, nox: 0, odsiarczanie: false }
+parts:
+  - id: chmura
+    name: Chmura i deszcz
+    text: 'Krople w chmurze rozpuszczają gazy z powietrza. $\text{CO}_2$ jest w powietrzu zawsze – dlatego nawet czysty deszcz ma pH ok. $5{,}6$.'
+  - id: elektrownia
+    name: Elektrownia
+    text: 'Spalanie węgla z domieszką siarki: $\text{S} + \text{O}_2 \to \text{SO}_2$. Z wodą: $\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$. Odsiarczanie spalin zatrzymuje większość $\text{SO}_2$.'
+  - id: samochod
+    name: Transport
+    text: 'W cylindrze silnika (ponad $1500^\circ\text{C}$) azot i tlen z powietrza tworzą $\text{NO}$, który w powietrzu utlenia się do $\text{NO}_2$. Z wodą i tlenem powstaje kwas azotowy(V) $\text{HNO}_3$.'
+  - id: ph-deszczu
+    name: pH deszczówki
+    text: 'Przerywana linia to $5{,}6$ – granica między naturalnym deszczem a kwaśnym opadem. Im niżej znacznik, tym więcej kationów $\text{H}^+$.'
+  - id: las
+    name: Las i gleba
+    text: 'Kwaśne krople uszkadzają woskową warstwę igieł. Z gleby wymywane są jony $\text{Ca}^{2+}$ i $\text{Mg}^{2+}$, a uwalniają się toksyczne jony $\text{Al}^{3+}$, które niszczą korzenie.'
+  - id: jezioro
+    name: Jezioro
+    text: 'Zakwaszona woda zaburza rozwój ikry, narybku i płazów. Poniżej pH ok. $5$ wiele gatunków ryb przestaje się rozmnażać.'
+  - id: zabytek
+    name: Rzeźba z wapienia
+    text: 'Wapień i marmur to $\text{CaCO}_3$. Kwasy zamieniają go w sole, które woda wymywa – rysy rzeźby się rozmywają.'
+```
+
 Kiedy w powietrzu gromadzą się duże ilości $\text{SO}_2$ i $\text{NO}_x$, pH deszczu spada często do wartości 4,0–4,5 (a lokalnie nawet poniżej $3{,}5$, czyli do kwasowości zbliżonej do soku pomidorowego lub octu!). Skutki dla przyrody i infrastruktury są rozległe:
 
 - **Lasy i gleby:** kwaśne krople uszkadzają woskową warstwę ochronną igieł i liści. W zakwaszonej glebie wymywane są cenne dla roślin jony wapnia ($\text{Ca}^{2+}$) i magnezu ($\text{Mg}^{2+}$), a jednocześnie uwalniają się toksyczne jony glinu ($\text{Al}^{3+}$), które uszkadzają delikatne korzenie drzew.
@@ -103,6 +205,56 @@ text: 'Kwaśne deszcze w Europie w latach 70. i 80. XX wieku zniszczyły ogromne
 Kwaśne deszcze na lądzie udało się znacząco ograniczyć, ale emisje $\text{CO}_2$ wciąż są bardzo wysokie. Większość osób kojarzy dwutlenek węgla głównie z ociepleniem klimatu, jednak ten gaz wywołuje równolegle drugie, czysto chemiczne zjawisko – **zakwaszanie oceanów**.
 
 Oceany pochłaniają około **25–30%** całego dwutlenku węgla emitowanego przez człowieka. Z punktu widzenia klimatu działa to jak bufor spowalniający wzrost temperatury powietrza, ale odbywa się kosztem składu chemicznego wody morskiej.
+
+```scene
+model: chemia/kwasne-opady-i-ocean
+title: 'Więcej CO₂ – mniej „cegiełek” na muszle'
+caption: 'Model: pH powierzchni oceanu liczone tak, by 280 ppm CO₂ (przed epoką przemysłową) dawało 8,2, a 420 ppm (dziś) – 8,1; ppm to liczba cząsteczek CO₂ na milion cząsteczek powietrza. Liczba jonów w lupie i grubość muszli są umowne.'
+height: 470
+params: { widok: ocean }
+controls:
+  - { id: co2, label: 'CO₂ w powietrzu', type: slider, min: 280, max: 420, step: 10, value: 280, unit: ' ppm' }
+steps:
+  - title: Ocean przed epoką przemysłową
+    text: 'Ok. $280\ \text{ppm}$ $\text{CO}_2$ w powietrzu i $\text{pH} \approx 8{,}2$. W lupie: jony węglanowe $\text{CO}_3^{2-}$ – „cegiełki” muszli i szkieletów – oraz nieliczne kationy $\text{H}^+$ (różowe obwódki).'
+    state: { co2: 280 }
+  - title: Ocean pochłania CO₂
+    text: 'Ocean pochłania ok. 25–30% emitowanego $\text{CO}_2$. Rozpuszczony gaz tworzy z wodą kwas węglowy, a ten odłącza kationy $\text{H}^+$. Przesuń suwak albo przejdź dalej.'
+    state: { co2: 350 }
+  - title: 'Dziś: pH ok. 8,1'
+    text: 'Przy ok. $420\ \text{ppm}$ pH spadło do ok. $8{,}1$. To tylko $0{,}1$ jednostki, ale skala pH jest logarytmiczna – kationów $\text{H}^+$ jest o ok. $26\%$ więcej.'
+    state: { co2: 420 }
+  - title: Ubywa cegiełek
+    text: 'Nadmiar $\text{H}^+$ łączy się z jonami $\text{CO}_3^{2-}$ w $\text{HCO}_3^-$ (przygaszone, z atomem H). Koralowcom, małżom i ślimakom trudniej zbudować szkielet i muszlę z $\text{CaCO}_3$ – ścianki muszli w modelu są cieńsze.'
+    state: { co2: 420 }
+    focus: lupa-ocean
+  - title: Nadal zasadowa!
+    text: 'Pasek pH pokazuje, że woda morska wciąż ma odczyn **lekko zasadowy** ($8{,}1 > 7$). „Zakwaszanie” to kierunek zmiany – w dół skali – a nie kwaśna woda.'
+    state: { co2: 420 }
+    focus: skala-ph
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak od 280 do 420 ppm. Obserwuj pH, liczbę cegiełek w lupie i ścianki muszli. Co trzeba zmienić, żeby ocean przestał się zakwaszać?'
+    state: { co2: 280 }
+parts:
+  - id: powietrze-co2
+    name: CO₂ w powietrzu
+    text: 'Spalanie paliw kopalnych i produkcja cementu zwiększają ilość $\text{CO}_2$ w powietrzu. Liczba cząsteczek na rysunku rośnie razem z suwakiem.'
+  - id: ph-oceanu
+    name: pH wody morskiej
+    text: 'Średnie pH powierzchni oceanów: ok. $8{,}2$ przed epoką przemysłową, ok. $8{,}1$ dziś. Spadek o $0{,}1$ to ok. $26\%$ więcej kationów $\text{H}^+$.'
+  - id: lupa-ocean
+    name: Lupa – jony w wodzie morskiej
+    text: 'Jony $\text{CO}_3^{2-}$ (węgiel z trzema tlenami) i kationy $\text{H}^+$. Przygaszone drobiny z atomem wodoru to $\text{HCO}_3^-$ – powstały z „cegiełek”, które związały $\text{H}^+$.'
+  - id: muszla
+    name: Muszla i koralowiec
+    text: 'Szkielety i muszle z węglanu wapnia $\text{CaCO}_3$. Im mniej jonów $\text{CO}_3^{2-}$ w wodzie, tym trudniej je budować.'
+  - id: skala-ph
+    name: Skala pH
+    text: 'Od $0$ do $14$: poniżej $7$ odczyn kwasowy, powyżej – zasadowy. Znacznik wody morskiej jest wciąż daleko po stronie zasadowej.'
+  - id: rownania
+    name: Równania
+    text: '$\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$, dysocjacja $\text{H}_2\text{CO}_3 \to \text{H}^+ + \text{HCO}_3^-$ oraz wiązanie „cegiełek”: $\text{H}^+ + \text{CO}_3^{2-} \to \text{HCO}_3^-$.'
+```
 
 ```steps
 title: Mechanizm zakwaszania oceanów krok po kroku

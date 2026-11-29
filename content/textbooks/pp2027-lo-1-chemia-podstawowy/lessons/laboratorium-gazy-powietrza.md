@@ -27,6 +27,64 @@ text: |
   - Pracuj na czystym stanowisku pod nadzorem osoby prowadzącej zajęcia, a użyte łuczywko gaś w zlewce z wodą.
 ```
 
+```scene
+model: chemia/gazy-powietrza-lab
+title: 'Gdzie zostaje gaz? Zbieranie H₂, O₂ i CO₂'
+caption: 'Model doświadczenia wykonywanego w pracowni pod nadzorem osoby prowadzącej (okulary, rękawice). W probówce każda kulka-para to jedna cząsteczka: niebieskie N₂ i czerwone O₂ to powietrze. Liczba drobin, ich wielkość i tempo są umowne.'
+height: 470
+params: { etap: zbieranie }
+controls:
+  - id: gaz
+    label: Gaz
+    type: choice
+    value: H2
+    options: [{ value: H2, label: 'wodór H₂' }, { value: O2, label: 'tlen O₂' }, { value: CO2, label: 'dwutlenek węgla CO₂' }]
+  - id: zbieranie
+    label: Sposób zbierania
+    type: choice
+    value: dnem-do-gory
+    options: [{ value: dnem-do-gory, label: dnem do góry }, { value: dnem-do-dolu, label: dnem do dołu }, { value: nad-woda, label: nad wodą }]
+steps:
+  - title: Wodór z cynku i kwasu
+    text: 'W probówce reakcyjnej leżą granulki cynku. Kliknij w scenie **Zbieraj gaz**: lejkiem wpływa kwas solny, pojawiają się pęcherzyki, a rurką płyną cząsteczki $\text{H}_2$ do drugiej probówki, odwróconej **dnem do góry**. Na początku jest w niej zwykłe powietrze.'
+    state: { gaz: H2, zbieranie: dnem-do-gory, gotowe: false }
+  - title: Lekki gaz zbiera się pod dnem
+    text: 'Wodór ($2\ \text{u}$) jest dużo lżejszy od powietrza ($29\ \text{u}$). Zbiera się pod dnem odwróconej probówki i wypycha powietrze w dół, aż wypełni ją całą.'
+    state: { gaz: H2, zbieranie: dnem-do-gory, gotowe: true }
+    focus: probowka
+  - title: Dwutlenek węgla – odwrotnie
+    text: 'Teraz marmur i kwas solny. Kliknij **Zbieraj gaz**: $\text{CO}_2$ ($44\ \text{u}$) jest cięższy od powietrza, więc opada na dno probówki ustawionej **dnem do dołu** i wypycha powietrze górą.'
+    state: { gaz: CO2, zbieranie: dnem-do-dolu, gotowe: false }
+  - title: A gdyby odwrócić probówkę?
+    text: 'Ta sama reakcja, ale probówka dnem do góry. Kliknij **Zbieraj gaz** i patrz na wylot: ciężki $\text{CO}_2$ „wylewa się” w dół, a w probówce zostaje powietrze.'
+    state: { gaz: CO2, zbieranie: dnem-do-gory, gotowe: false }
+  - title: Tlen – najlepiej nad wodą
+    text: 'Tlen ($32\ \text{u}$) jest tylko ok. $1{,}1$ raza cięższy od powietrza – zbierany dnem do dołu zostawia w probówce trochę powietrza. Kliknij **Zbieraj gaz**: nad wodą tlen wypiera wodę z odwróconej probówki i dostajesz czysty gaz.'
+    state: { gaz: O2, zbieranie: nad-woda, gotowe: false }
+  - title: Twoja kolej
+    text: 'Wybierz pod sceną gaz i sposób zbierania. Sprawdź wszystkie trzy gazy nad wodą: który z nich częściowo się w niej rozpuszcza?'
+    state: { gaz: H2, zbieranie: nad-woda, gotowe: false }
+parts:
+  - id: naczynie
+    name: Probówka reakcyjna
+    text: 'Tu powstaje gaz. Na dnie ciało stałe (cynk, czarny $\text{MnO}_2$ albo marmur), a lejkiem wpływa ciecz (kwas solny albo woda utleniona). Korek z rurką kieruje gaz do drugiej probówki.'
+  - id: rurka
+    name: Rurka odprowadzająca
+    text: 'Szklana rurka prowadzi gaz z naczynia reakcyjnego do probówki, w której go zbieramy. Kulki w rurce to cząsteczki płynącego gazu.'
+  - id: probowka
+    name: Probówka do zbierania
+    text: 'Gaz zbiera się od zamkniętego dna. Lżejszy od powietrza – w probówce dnem do góry, cięższy – dnem do dołu. Źle ustawiona probówka „gubi” gaz, a zostaje w niej powietrze.'
+  - id: masa
+    name: Masa cząsteczkowa a powietrze
+    text: 'W tych samych warunkach gęstość gazu rośnie z masą cząsteczkową. Porównujemy ją ze średnią masą powietrza: $M_{\text{pow}} \approx 29\ \text{u}$.'
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Równanie otrzymywania wybranego gazu. Strzałka w górę ($\uparrow$) oznacza, że produkt uchodzi jako gaz.'
+  - id: bhp
+    name: Bezpieczeństwo
+    text: 'Okulary i rękawice obowiązkowo. Kwas solny jest żrący, roztwór $\text{H}_2\text{O}_2$ podrażnia skórę i oczy, a wodór z powietrzem tworzy mieszaninę wybuchową – płomień tylko przy małej probówce, z dala od naczynia reakcyjnego.'
+```
+
 Jak ustawić probówkę, kiedy chcesz napełnić ją gazem? Jeśli gaz jest lżejszy od powietrza, po otwarciu probówki wylotem do góry ucieknie pod sufit w mgnieniu oka! Jeśli jest cięższy – „wyleje się” z probówki trzymanej dnem do góry.
 
 Na szczęście nie musisz zgadywać. W tej samej temperaturze i pod tym samym ciśnieniem gęstość gazu jest wprost proporcjonalna do jego **masy cząsteczkowej**. Średnia umowna „masa cząsteczkowa” powietrza (mieszaniny ok. $78\%$ $\text{N}_2$ o masie $28\ \text{u}$ i ok. $21\%$ $\text{O}_2$ o masie $32\ \text{u}$) wynosi:
@@ -141,6 +199,65 @@ text: 'Dwutlenek węgla ma dwie właściwości idealne do gaszenia ognia: po pie
 ```
 
 ## Wielkie porównanie trzech gazów – ściągawka laboratoryjna
+
+```scene
+model: chemia/gazy-powietrza-lab
+title: 'Trzy gazy, trzy próby'
+caption: 'Model prób wykonywanych w pracowni pod nadzorem osoby prowadzącej. Zawartość probówki zależy od sposobu zbierania (przełącznik pod sceną). Płomień, „szczeknięcie” i tempo są umowne.'
+height: 470
+params: { etap: proba }
+controls:
+  - id: gaz
+    label: Gaz
+    type: choice
+    value: H2
+    options: [{ value: H2, label: 'wodór H₂' }, { value: O2, label: 'tlen O₂' }, { value: CO2, label: 'dwutlenek węgla CO₂' }]
+  - id: proba
+    label: Próba
+    type: choice
+    value: plonace
+    options: [{ value: plonace, label: płonące łuczywko }, { value: zarzace, label: żarzące się łuczywko }, { value: wapienna, label: woda wapienna }]
+  - id: zbieranie
+    label: Jak zebrano gaz
+    type: choice
+    value: dnem-do-gory
+    options: [{ value: dnem-do-gory, label: dnem do góry }, { value: dnem-do-dolu, label: dnem do dołu }, { value: nad-woda, label: nad wodą }]
+steps:
+  - title: 'Wodór: płonące łuczywko'
+    text: 'Probówkę z wodorem trzymasz nadal **dnem do góry**, odsuwasz się od naczynia z cynkiem i zbliżasz płonące łuczywko do wylotu. Kliknij w scenie **Wykonaj próbę**.'
+    state: { gaz: H2, zbieranie: dnem-do-gory, proba: plonace, gotowe: false }
+  - title: '„Szczeknięcie”'
+    text: 'Mieszanina wodoru z powietrzem przy wylocie spala się z krótkim trzaskiem: $2\text{ H}_2 + \text{O}_2 \to 2\text{ H}_2\text{O}$. Wodór jest **palny**.'
+    state: { gaz: H2, zbieranie: dnem-do-gory, proba: plonace, gotowe: true }
+  - title: 'Tlen: żarzące się łuczywko'
+    text: 'Łuczywko tylko się tli – płomień zdmuchnięty. Kliknij **Wykonaj próbę** i patrz na jego końcówkę po wsunięciu do probówki z tlenem.'
+    state: { gaz: O2, zbieranie: dnem-do-dolu, proba: zarzace, gotowe: false }
+  - title: 'Dwutlenek węgla: płonące łuczywko'
+    text: 'Kliknij **Wykonaj próbę**. Płomień gaśnie od razu – $\text{CO}_2$ nie pali się i nie podtrzymuje spalania. Uwaga: tak samo zgasłby w azocie albo argonie.'
+    state: { gaz: CO2, zbieranie: dnem-do-dolu, proba: plonace, gotowe: false }
+  - title: 'Pewna próba: woda wapienna'
+    text: 'Gaz z rurki przepuszczasz przez klarowną wodę wapienną $\text{Ca(OH)}_2$. Kliknij **Wykonaj próbę**: biały osad $\text{CaCO}_3$ pojawia się tylko z dwutlenkiem węgla.'
+    state: { gaz: CO2, proba: wapienna, gotowe: false }
+  - title: Twoja kolej
+    text: 'Sprawdź wodą wapienną także tlen i wodór. Potem ustaw **Jak zebrano gaz** na złe ustawienie probówki i powtórz próbę z łuczywkiem – co się zmieni i dlaczego?'
+    state: { gaz: O2, proba: wapienna, gotowe: false }
+parts:
+  - id: probowka
+    name: Probówka z zebranym gazem
+    text: 'Trzymana tak, jak przy zbieraniu: wodór dnem do góry, tlen i dwutlenek węgla dnem do dołu. Jeśli gaz był źle zbierany, zostało w niej głównie powietrze i próba nic nie pokaże.'
+  - id: lucywko
+    name: Łuczywko
+    text: 'Płonące – do wodoru („szczeknięcie”) i dwutlenku węgla (gaśnie). Żarzące się – do tlenu (rozpala się jasnym płomieniem). Zużyte łuczywko gasi się w zlewce z wodą.'
+  - id: woda-wapienna
+    name: Woda wapienna
+    text: 'Klarowny roztwór $\text{Ca(OH)}_2$. Mętnieje na biało tylko od $\text{CO}_2$ – wytrąca się nierozpuszczalny węglan wapnia $\text{CaCO}_3$.'
+  - id: rownanie
+    name: Równanie
+    text: 'Przy wodorze – spalanie: $2\text{ H}_2 + \text{O}_2 \to 2\text{ H}_2\text{O}$. Przy pozostałych gazach – równanie ich otrzymywania.'
+  - id: bhp
+    name: Bezpieczeństwo
+    text: 'Okulary i rękawice. Płomień zbliżaj tylko do małej probówki z zebranym wodorem, z dala od naczynia, w którym zachodzi reakcja.'
+```
 
 | Właściwość / kryterium | Wodór ($\text{H}_2$) | Tlen ($\text{O}_2$) | Dwutlenek węgla ($\text{CO}_2$) |
 | :--- | :--- | :--- | :--- |

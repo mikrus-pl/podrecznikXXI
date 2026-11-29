@@ -41,6 +41,52 @@ text: 'Określenie **niska emisja** pochodzi od **niskiej wysokości kominów** 
 
 ## PM10 i PM2,5: dlaczego rozmiar cząstki decyduje o naszym zdrowiu?
 
+```scene
+model: chemia/pyly-pm
+title: 'Jak małe są pyły PM10 i PM2,5?'
+caption: 'Wszystkie koła narysowano w jednej skali. Włos ma 50–70 µm grubości (tu 60 µm); ziarnko drobnego piasku dodano dla porównania. Pasek na dole pokazuje w uproszczeniu, jak głęboko docierają cząstki.'
+height: 470
+params: { widok: rozmiar }
+controls:
+  - { id: pokaz, label: Pokaż kolejno, type: slider, min: 1, max: 5, step: 1, value: 5 }
+steps:
+  - title: Zacznij od włosa
+    text: 'Przekrój ludzkiego włosa: ok. $60\ \mu\text{m}$. Mikrometr ($\mu\text{m}$) to tysięczna część milimetra – sam włos ledwo widać gołym okiem.'
+    state: { pokaz: 1 }
+  - title: PM10
+    text: '$\text{PM}_{10}$ to cząstki o średnicy **nie większej niż $10\ \mu\text{m}$** – ok. 6 razy mniejsze niż grubość włosa. Liczba w nazwie mówi o rozmiarze cząstek, a nie o ich stężeniu.'
+    state: { pokaz: 2 }
+  - title: PM2,5
+    text: '$\text{PM}_{2{,}5}$ – cząstki **nie większe niż $2{,}5\ \mu\text{m}$**, ok. 24 razy mniejsze niż grubość włosa. Każda z nich należy też do frakcji $\text{PM}_{10}$.'
+    state: { pokaz: 3 }
+  - title: Dla porównania
+    text: 'W tej samej skali pyłek roślin (ok. $30\ \mu\text{m}$) i drobne ziarnko piasku (ok. $90\ \mu\text{m}$). Ziarnka piasku szybko opadają, a drobny pył unosi się w powietrzu godzinami, nawet dniami.'
+    state: { pokaz: 4 }
+  - title: Jak głęboko docierają?
+    text: 'Większe cząstki frakcji $\text{PM}_{10}$ zatrzymują się głównie w nosie, gardle i oskrzelach. $\text{PM}_{2{,}5}$ omijają te naturalne filtry, docierają do pęcherzyków płucnych i mogą przenikać do krwi.'
+    state: { pokaz: 5 }
+    focus: drogi-oddechowe
+parts:
+  - id: wlos
+    name: Włos
+    text: 'Grubość ludzkiego włosa to ok. 50–70 µm. W scenie – 60 µm, jak w porównaniu w tekście lekcji.'
+  - id: pm10
+    name: Pył PM10
+    text: 'Cząstki o średnicy aerodynamicznej $\le 10\ \mu\text{m}$. Grubsze z nich zatrzymują się w nosie, gardle i oskrzelach – drażnią i wywołują kaszel.'
+  - id: pm25
+    name: Pył PM2,5
+    text: 'Drobna frakcja, $\le 2{,}5\ \mu\text{m}$. Dociera do pęcherzyków płucnych i może przenikać do krwiobiegu; na swojej powierzchni przenosi m.in. metale ciężkie i związki rakotwórcze.'
+  - id: pylek
+    name: Pyłek roślin
+    text: 'Naturalne źródło pyłów. Ziarno pyłku ma ok. $30\ \mu\text{m}$ – jest większe od cząstek $\text{PM}_{10}$.'
+  - id: piasek
+    name: Ziarnko piasku
+    text: 'Drobny piasek ma ok. $90\ \mu\text{m}$ – szybko opada i nie unosi się długo w powietrzu.'
+  - id: drogi-oddechowe
+    name: Drogi oddechowe
+    text: 'Uproszczony obraz: im mniejsza cząstka, tym głębiej wnika. Najdrobniejsze docierają aż do pęcherzyków płucnych, a stamtąd mogą trafić do krwi.'
+```
+
 Liczby w zapisach **$\text{PM}_{10}$** oraz **$\text{PM}_{2{,}5}$** nie mówią o składzie chemicznym ani o stężeniu pyłu – informują o jego **maksymalnej wielkości**, mierzonej w **mikrometrach ($\mu\text{m}$)**, gdzie $1\ \mu\text{m} = 10^{-6}\ \text{m}$ (jedna tysięczna milimetra):
 
 - **$\text{PM}_{10}$** – pył zawieszony złożony z cząstek o średnicy aerodynamicznej **nie większej niż $10\ \mu\text{m}$** ($\le 10\ \mu\text{m}$).
@@ -92,10 +138,89 @@ steps:
 done: Plan monitoringu gotowy!
 ```
 
+```scene
+model: chemia/pyly-pm
+title: 'Inwersja termiczna: smog pod „pokrywką”'
+caption: 'Schemat doliny z domami ogrzewanymi piecami. Wykres po prawej pokazuje jakościowo, jak zmienia się temperatura powietrza z wysokością (bez liczb).'
+height: 460
+params: { widok: inwersja }
+controls:
+  - { id: inwersja, label: Inwersja termiczna, type: toggle, value: false }
+steps:
+  - title: Zwykły dzień
+    text: 'Zwykle przy ziemi jest cieplej niż wyżej – linia na wykresie po prawej przechyla się w stronę zimna. Ciepłe powietrze z dymem unosi się, miesza i pył się rozprasza.'
+    state: { inwersja: false }
+  - title: Mroźny, bezwietrzny wieczór
+    text: 'Lodowate, ciężkie powietrze zalega przy samej ziemi, a wyżej leży cieplejsza warstwa. Na wykresie temperatura najpierw **rośnie** z wysokością – to inwersja.'
+    state: { inwersja: true }
+    focus: profil-temperatury
+  - title: Pokrywka na garnku
+    text: 'Cieplejsza warstwa blokuje pionowe mieszanie powietrza. Dym z niskich kominów rozpływa się pod nią i zostaje na wysokości naszych dróg oddechowych.'
+    state: { inwersja: true }
+    focus: warstwa-ciepla
+  - title: Twoja kolej
+    text: 'Przełączaj inwersję i porównaj, gdzie zbiera się dym. W jakiej porze roku i dnia spodziewasz się najwyższych odczytów czujników w dolinie?'
+    state: { inwersja: false }
+parts:
+  - id: kominy
+    name: Niska emisja
+    text: 'Kominy domów jednorodzinnych i kamienic (niższe niż $40\ \text{m}$). Dym uchodzi nisko nad ziemią – to „niska emisja”, a nie „mała emisja”.'
+  - id: dym
+    name: Dym z pyłem
+    text: 'Sadza, popiół i drobne cząstki z pieców. Gdy powietrze się miesza, dym rozprasza się wysoko; przy inwersji zostaje przy ziemi.'
+  - id: profil-temperatury
+    name: Temperatura a wysokość
+    text: 'Oś pionowa – wysokość, pozioma – temperatura. Zwykle wyżej jest zimniej. Przy inwersji przy ziemi jest najzimniej, a temperatura rośnie aż do ciepłej warstwy.'
+  - id: warstwa-ciepla
+    name: Cieplejsza warstwa
+    text: 'Warstwa cieplejszego powietrza nad zimnym. Jak pokrywka na garnku więzi pył z kominów tuż nad dachami domów – zwłaszcza w dolinach i kotlinach.'
+```
+
 ```callout
 kind: ciekawostka
 title: Dlaczego w mroźny, bezwietrzny wieczór smog wisi „pod przykrywką”?
 text: 'Normalnie powietrze przy ziemi jest cieplejsze i unosi się w górę, rozpraszając dym. Czasem jednak zimą powstaje **inwersja termiczna**: ciężkie, lodowate powietrze zalega przy samej ziemi (zwłaszcza w dolinach i kotlinach), a nad nim leży warstwa cieplejszego powietrza. Ta górna warstwa działa jak szklana pokrywka na garnku – blokuje pionowe mieszanie powietrza i więzi pyły z kominów tuż nad dachami domów.'
+```
+
+```scene
+model: chemia/pyly-pm
+title: 'Dziennik pomiarów na wykresie'
+caption: 'Słupki to trzy wiersze dziennika z tabeli poniżej. Przerywane linie – zalecenia WHO (2021) dla średniej dobowej: PM10 45 µg/m³, PM2,5 15 µg/m³. Pojedynczy odczyt godzinowy porównujemy z nimi tylko orientacyjnie. Kliknij kolumnę, żeby ją wybrać.'
+height: 470
+params: { widok: czujnik }
+controls:
+  - id: odczyt
+    label: Odczyt
+    type: choice
+    value: 0
+    options: [{ value: 0, label: '07:30' }, { value: 1, label: '14:00' }, { value: 2, label: '21:00' }]
+steps:
+  - title: Trzy odczyty jednego dnia
+    text: 'Tak wyglądają na wykresie trzy wiersze dziennika z 12 stycznia. Żółte słupki to $\text{PM}_{10}$, różowe – $\text{PM}_{2{,}5}$, oba w $\mu\text{g/m}^3$. Pod wykresem – temperatura i wiatr z tych samych godzin.'
+    state: { odczyt: 0 }
+  - title: Linie zaleceń
+    text: 'Przerywane linie to zalecenia WHO dla średniej dobowej: $45\ \mu\text{g/m}^3$ dla $\text{PM}_{10}$ i $15\ \mu\text{g/m}^3$ dla $\text{PM}_{2{,}5}$. Rano oba słupki są nad swoimi liniami.'
+    state: { odczyt: 0 }
+    focus: normy-who
+  - title: Popołudnie
+    text: 'O 14:00: $\text{PM}_{10}$ $34$, $\text{PM}_{2{,}5}$ $22\ \mu\text{g/m}^3$. Zapisz, jaka była wtedy temperatura i jak mocno wiało.'
+    state: { odczyt: 1 }
+  - title: Wieczór
+    text: 'O 21:00 $\text{PM}_{2{,}5}$ wynosi $86\ \mu\text{g/m}^3$ – ok. $5{,}7$ razy więcej, niż zaleca WHO. W uwagach dziennika: bezwietrznie, czuć dym.'
+    state: { odczyt: 2 }
+  - title: Twoja kolej
+    text: 'Klikaj kolumny i zestaw każdy odczyt z temperaturą i wiatrem. Jaką prawidłowość widzisz? Sprawdzisz ją w zadaniu poniżej i na danych z własnej okolicy.'
+    state: { odczyt: 2 }
+parts:
+  - id: wykres
+    name: Wykres stężeń
+    text: 'Stężenie pyłu w mikrogramach na metr sześcienny powietrza ($\mu\text{g/m}^3$). Każda kolumna to jeden odczyt: $\text{PM}_{10}$ i $\text{PM}_{2{,}5}$ z tej samej godziny.'
+  - id: normy-who
+    name: Zalecenia WHO
+    text: 'Poziomy zalecane przez Światową Organizację Zdrowia dla średniej z całej doby. W raporcie projektu podaj, z jakich norm korzystasz (WHO albo UE).'
+  - id: pogoda
+    name: Pogoda
+    text: 'Temperatura i prędkość wiatru zapisane razem ze stężeniami – bez nich nie znajdziesz korelacji.'
 ```
 
 **Wzór tabeli do dziennika pomiarowego (`S1.1`):**
@@ -115,6 +240,66 @@ Drugie doświadczenie edukacyjne roku bazowego (`S1.2`) łączy chemię środowi
 Twoim zadaniem jest wyszukanie, przetworzenie i zinterpretowanie danych historycznych pokazujących:
 1. jak zmieniała się antropogeniczna emisja i stężenie **$\text{CO}_2$** w atmosferze (wyrażane w **ppm** – liczbie cząsteczek $\text{CO}_2$ na milion cząsteczek powietrza),
 2. jak zmieniały się wybrane **wskaźniki klimatu**: średnia temperatura powierzchni Ziemi, temperatura wód oceanicznych albo zasięg i grubość pokrywy lodowej (lodowców górskich i lodu morskiego w Arktyce).
+
+Zanim sięgniesz po dane, przypomnij sobie na modelu z fizyki, dlaczego więcej $\text{CO}_2$ oznacza cieplejszy klimat.
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: 'Więcej CO₂ – cieplejsza Ziemia'
+caption: 'Model z lekcji fizyki: jedna warstwa atmosfery, fale nie w skali, sekunda w modelu to wiele lat. „Więcej CO₂” to mniej więcej dwa razy tyle co przed epoką przemysłową; liczby są orientacyjne.'
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż podczerwień, type: toggle, value: true }
+steps:
+  - title: Naturalna równowaga
+    text: 'Przy naturalnej ilości pary wodnej i $\text{CO}_2$ (ok. $280\ \text{ppm}$ przed epoką przemysłową) Ziemia oddaje w kosmos tyle energii, ile dostaje od Słońca. **Bilans** wynosi zero, a średnia temperatura to ok. $+15\ ^\circ\text{C}$.'
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: CO₂ zatrzymuje podczerwień
+    text: 'Cząsteczki trójatomowe – $\text{CO}_2$ i para wodna – pochłaniają podczerwień wysyłaną przez powierzchnię i oddają ją w losową stronę, także w dół. Dwuatomowe $\text{N}_2$ i $\text{O}_2$ jej nie zatrzymują.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Dokładamy CO₂
+    text: 'Spalanie paliw kopalnych podniosło stężenie $\text{CO}_2$ z ok. $280$ do ponad $420\ \text{ppm}$. W modelu dokładamy więcej – ok. dwa razy tyle co na początku. Mniej podczerwieni ucieka, bilans staje się chwilowo **dodatni**.'
+    focus: bilans
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: wiecej, podczerwien: true }
+  - title: Nowa, cieplejsza równowaga
+    text: 'Powierzchnia nagrzewa się, aż bilans znów wynosi zero – przy wyższej temperaturze (w modelu ok. $+18\ ^\circ\text{C}$). W projekcie `S1.2` sprawdzisz na prawdziwych danych, jak razem zmieniały się stężenie $\text{CO}_2$ i średnia temperatura.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: 'Źródło energii dla Ziemi – głównie światło widzialne.'
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: 'Pochłania światło i wysyła podczerwień – tym więcej, im jest cieplejsza.'
+  - id: azot-tlen
+    name: Azot i tlen
+    text: 'Cząsteczki dwuatomowe ($\text{N}_2$, $\text{O}_2$), razem ok. 99% powietrza. Podczerwieni prawie nie pochłaniają.'
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, $\text{CO}_2$, metan. Pochłaniają podczerwień i część energii oddają z powrotem w dół.'
+  - id: termometr
+    name: Termometr
+    text: 'Średnia temperatura powierzchni. Zmienia się stopniowo, aż ustali się nowa równowaga.'
+  - id: bilans
+    name: Bilans energii
+    text: 'Różnica między energią przychodzącą od Słońca a uciekającą w kosmos. Dodatni bilans – planeta się ogrzewa.'
+```
 
 Skąd naukowcy znają stężenie $\text{CO}_2$ sprzed stu, a nawet kilkuset tysięcy lat? Z dwóch uzupełniających się metod:
 - **Od 1958 roku – bezpośrednie pomiary instrumentalne (krzywa Keelinga):** amerykański chemik Charles David Keeling rozpoczął precyzyjne pomiary $\text{CO}_2$ w obserwatorium na wulkanie **Mauna Loa na Hawajach**, z dala od fabryk i wielkich miast. Wykres pokazuje zarówno nieprzerwany trend wzrostowy (z ok. $315\ \text{ppm}$ w 1958 r. do ponad $420\ \text{ppm}$ obecnie), jak i regularne coroczne „ząbki piły” (latem na półkuli północnej rośliny intensywnie pochłaniają $\text{CO}_2$ w fotosyntezie, a zimą oddychanie i rozkład materii podnoszą jego stężenie!).

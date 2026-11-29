@@ -28,6 +28,59 @@ Zanim podejdziesz do sprawdzianu, zbierzmy cały dział na jednej przejrzystej m
 **Konfiguracje wszystkich 8 pierwiastków powietrza w jednym wierszu pamięci:**
 $\text{H}: \text{K}^1$ | $\text{He}: \text{K}^2$ | $\text{C}: \text{K}^2\text{L}^4$ | $\text{N}: \text{K}^2\text{L}^5$ | $\text{O}: \text{K}^2\text{L}^6$ | $\text{Ne}: \text{K}^2\text{L}^8$ | $\text{S}: \text{K}^2\text{L}^8\text{M}^6$ | $\text{Ar}: \text{K}^2\text{L}^8\text{M}^8$.
 
+```scene
+model: chemia/powloki-elektronowe
+title: 'Przypomnij i sprawdź: powietrze i powłoki elektronowe'
+caption: 'Najpierw odpowiedz w myślach albo w zeszycie, dopiero potem przejdź do następnego kroku. Model powłokowy: okręgi to powłoki K, L, M, niebieskie kulki to elektrony; rozmiary są umowne.'
+height: 470
+params: { widok: powietrze, probka: 100 }
+controls:
+  - id: pierwiastek
+    label: Pierwiastek
+    type: choice
+    value: H
+    options: [{ value: H, label: H }, { value: He, label: He }, { value: C, label: C }, { value: N, label: N }, { value: O, label: O }, { value: Ne, label: Ne }, { value: S, label: S }, { value: Ar, label: Ar }]
+  - { id: walencyjne, label: Elektrony walencyjne, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: sto drobin powietrza'
+    text: 'Na rysunku 100 drobin suchego powietrza. Najpierw powiedz, ile spodziewasz się cząsteczek $\text{N}_2$ i $\text{O}_2$ – a potem sprawdź na słupkach pod próbką.'
+    state: { widok: powietrze, probka: 100 }
+  - title: 'Sprawdź: tlen'
+    text: 'Pytanie: jaką konfigurację powłokową ma atom tlenu ($Z = 8$) i ilu elektronów brakuje mu do oktetu? Odpowiedz, zanim przejdziesz dalej.'
+    state: { widok: powietrze, probka: 100 }
+  - title: 'Odpowiedź: tlen'
+    text: 'Tlen: $\text{K}^2\text{L}^6$. Leży w grupie 16, więc ma $16 - 10 = 6$ elektronów walencyjnych; do oktetu brakuje mu $2$.'
+    state: { widok: atom, pierwiastek: O, walencyjne: true }
+  - title: 'Sprawdź: węgiel'
+    text: 'Pytanie: w którym okresie leży węgiel ($Z = 6$) i ile ma elektronów walencyjnych? Jak to odczytać z konfiguracji?'
+    state: { widok: atom, pierwiastek: O, walencyjne: true }
+  - title: 'Odpowiedź: węgiel'
+    text: 'Węgiel: $\text{K}^2\text{L}^4$ – dwie powłoki, więc 2. okres; na ostatniej powłoce $4$ elektrony walencyjne (grupa 14: $14 - 10 = 4$).'
+    state: { widok: atom, pierwiastek: C, walencyjne: true }
+  - title: Twoja kolej
+    text: 'Wybieraj pierwiastki powietrza pod sceną albo w układzie okresowym. Przy każdym najpierw powiedz konfigurację na głos, dopiero potem spójrz na model. Siarkę sprawdź po rozwiązaniu mini-testu.'
+    state: { widok: atom, pierwiastek: H, walencyjne: false }
+parts:
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Liczba w jądrze to jego ładunek, równy liczbie atomowej $Z$ i liczbie elektronów w obojętnym atomie.'
+  - id: powloka-k
+    name: Powłoka K
+    text: 'Pierwsza powłoka – mieści najwyżej $2$ elektrony.'
+  - id: powloka-l
+    name: Powłoka L
+    text: 'Druga powłoka – mieści najwyżej $8$ elektronów.'
+  - id: walencyjne
+    name: Elektrony walencyjne
+    text: 'Elektrony ostatniej powłoki – to one biorą udział w tworzeniu wiązań.'
+  - id: konfiguracja
+    name: Zapis konfiguracji
+    text: 'Litery powłok z liczbą elektronów w indeksie górnym, np. $\text{K}^2\text{L}^5$.'
+  - id: uklad-okresowy
+    name: Wycinek układu okresowego
+    text: 'Okresy 1–3 i grupy 1, 2, 13–18. Numer okresu = liczba powłok, numer grupy podpowiada liczbę elektronów walencyjnych.'
+```
+
 ```flashcards
 title: Fiszki powtórkowe – pojęcia kluczowe całego działu
 cards:
@@ -67,10 +120,115 @@ pairs:
 
 Przed sprawdzianem upewnij się, że potrafisz zapisać z pamięci – z poprawnie dobranymi współczynnikami – wszystkie **9 kluczowych równań** tego rozdziału:
 
+```scene
+model: chemia/gazy-powietrza-lab
+title: 'Przypomnij i sprawdź: otrzymywanie gazów'
+caption: 'Najpierw odpowiedz, potem przejdź dalej – w krokach z pytaniem równanie jest ukryte. Model doświadczenia z pracowni (okulary, rękawice, praca pod nadzorem); liczba drobin i tempo są umowne.'
+height: 470
+params: { etap: zbieranie, masy: false }
+controls:
+  - id: gaz
+    label: Gaz
+    type: choice
+    value: H2
+    options: [{ value: H2, label: 'wodór H₂' }, { value: O2, label: 'tlen O₂' }, { value: CO2, label: 'dwutlenek węgla CO₂' }]
+  - id: zbieranie
+    label: Sposób zbierania
+    type: choice
+    value: nad-woda
+    options: [{ value: dnem-do-gory, label: dnem do góry }, { value: dnem-do-dolu, label: dnem do dołu }, { value: nad-woda, label: nad wodą }]
+steps:
+  - title: 'Sprawdź: wodór z cynku'
+    text: 'Na dnie granulki cynku, lejkiem wpływa kwas solny. Zapisz w zeszycie równanie tej reakcji, a potem kliknij w scenie **Zbieraj gaz**.'
+    state: { gaz: H2, zbieranie: nad-woda, gotowe: false, opisy: false, masy: false }
+  - title: 'Odpowiedź: wodór'
+    text: '$\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$. Wodór prawie nie rozpuszcza się w wodzie, więc można go zbierać nad wodą.'
+    state: { gaz: H2, zbieranie: nad-woda, gotowe: true, opisy: true, masy: false }
+  - title: 'Sprawdź: tlen i czarny proszek'
+    text: 'Na dnie leży szczypta czarnego $\text{MnO}_2$, a lejkiem wpływa roztwór $\text{H}_2\text{O}_2$. Jaką rolę pełni $\text{MnO}_2$ i jak zapiszesz równanie?'
+    state: { gaz: O2, zbieranie: nad-woda, gotowe: false, opisy: false, masy: false }
+  - title: 'Odpowiedź: tlen'
+    text: '$2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$. $\text{MnO}_2$ to **katalizator**: przyspiesza rozkład, ale się nie zużywa – po reakcji nadal leży na dnie, dlatego zapisujemy go nad strzałką.'
+    state: { gaz: O2, zbieranie: nad-woda, gotowe: true, opisy: true, masy: false }
+  - title: 'Sprawdź: CO₂ nad wodą?'
+    text: 'Czy dwutlenek węgla z marmuru i kwasu solnego warto zbierać nad wodą? Przewiduj, a potem kliknij **Zbieraj gaz**.'
+    state: { gaz: CO2, zbieranie: nad-woda, gotowe: false, opisy: false, masy: false }
+  - title: 'Odpowiedź: CO₂'
+    text: 'Część $\text{CO}_2$ rozpuszcza się w wodzie, więc zbierzesz go mniej. Równanie: $\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$.'
+    state: { gaz: CO2, zbieranie: nad-woda, gotowe: true, opisy: true, masy: false }
+parts:
+  - id: naczynie
+    name: Probówka reakcyjna
+    text: 'Ciało stałe na dnie (Zn, $\text{MnO}_2$ albo $\text{CaCO}_3$) i ciecz wlewana lejkiem (kwas solny albo roztwór $\text{H}_2\text{O}_2$).'
+  - id: rurka
+    name: Rurka odprowadzająca
+    text: 'Prowadzi gaz z naczynia reakcyjnego pod odwróconą probówkę w wannie.'
+  - id: wanna
+    name: Zbieranie nad wodą
+    text: 'Probówka wypełniona wodą stoi wylotem w dół w wannie. Gaz wypiera z niej wodę – tak zbiera się gazy, które słabo rozpuszczają się w wodzie.'
+  - id: probowka
+    name: Probówka z gazem
+    text: 'Gaz zbiera się pod dnem odwróconej probówki, a woda ustępuje w dół.'
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Widoczne w krokach z odpowiedzią. Katalizator zapisujemy nad strzałką.'
+```
+
 **Otrzymywanie trzech gazów w laboratorium (`I.7`):**
 1. Wodór (zbierany dnem do góry, $2\ \text{u} < 29\ \text{u}$): $\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$
 2. Tlen (zbierany dnem do dołu lub nad wodą, $32\ \text{u} > 29\ \text{u}$): $2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$
 3. Dwutlenek węgla (zbierany dnem do dołu, $44\ \text{u} > 29\ \text{u}$): $\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$
+
+```scene
+model: chemia/kwasne-opady-i-ocean
+title: 'Przypomnij i sprawdź: od siarki do kwaśnego deszczu'
+caption: 'Najpierw odpowiedz, potem przejdź dalej – w krokach z pytaniem równania są ukryte. Model drobinowy kropli i umowna skala emisji; liczby pH wynikają z modelu z lekcji o kwaśnych opadach.'
+height: 470
+params: { widok: kropla, tlenek: SO2 }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    value: kropla
+    options: [{ value: kropla, label: kropla pod lupą }, { value: deszcz, label: deszcz i emisja }]
+  - { id: so2, label: 'Emisja SO₂ (elektrownia)', type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: odsiarczanie, label: Odsiarczanie spalin, type: toggle, value: false }
+steps:
+  - title: 'Sprawdź: siarka w kropli'
+    text: 'Spalanie węgla z domieszką siarki daje $\text{SO}_2$. Zapisz trzy równania: powstawanie $\text{SO}_2$ z pierwiastków, jego reakcję z wodą i pierwszy etap dysocjacji powstałego kwasu. Potem kliknij **Rozpuść w kropli**.'
+    state: { widok: kropla, tlenek: SO2, faza: start, opisy: false }
+  - title: 'Odpowiedź: trzy równania'
+    text: '$\text{S} + \text{O}_2 \to \text{SO}_2$, potem $\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$ i $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$. W pierwszym etapie odchodzi tylko jeden kation $\text{H}^+$.'
+    state: { widok: kropla, tlenek: SO2, faza: jony, opisy: true }
+  - title: 'Sprawdź: emisja a pH'
+    text: 'Bez $\text{SO}_2$ pH-metr pokazuje $5{,}6$. Co się stanie z pH, gdy elektrownia zacznie spalać zasiarczony węgiel – wzrośnie czy spadnie? Przewiduj, zanim przejdziesz dalej.'
+    state: { widok: deszcz, so2: 0, odsiarczanie: false }
+  - title: 'Odpowiedź: pH spada'
+    text: 'Przy emisji $40\%$ pH deszczu spada w modelu do ok. $4{,}0$ – to kwaśny opad. Kationów $\text{H}^+$ jest ok. 40 razy więcej niż w czystym deszczu.'
+    state: { widok: deszcz, so2: 40, odsiarczanie: false }
+  - title: 'Sprawdź: co pomogło Europie?'
+    text: 'Od 1990 roku emisja $\text{SO}_2$ w Europie spadła o ponad $80\%$, a lasy zaczęły się odradzać. Dzięki jakim rozwiązaniom technicznym?'
+    state: { widok: deszcz, so2: 40, odsiarczanie: false }
+  - title: 'Odpowiedź: odsiarczanie i czystsze paliwa'
+    text: 'Instalacje **odsiarczania spalin** w elektrowniach, paliwa niskosiarkowe i katalizatory samochodowe. Przy tej samej pracy elektrowni pH deszczu w modelu rośnie z ok. $4{,}0$ do ok. $4{,}6$.'
+    state: { widok: deszcz, so2: 40, odsiarczanie: true }
+parts:
+  - id: kropla
+    name: Kropla deszczu
+    text: 'Woda w kropli rozpuszcza tlenki z powietrza.'
+  - id: kwas
+    name: Kwas siarkowy(IV)
+    text: '$\text{H}_2\text{SO}_3$ – powstaje z $\text{SO}_2$ i wody, w wodzie odłącza kation $\text{H}^+$.'
+  - id: rownania
+    name: Równania
+    text: 'Widoczne w krokach z odpowiedzią.'
+  - id: elektrownia
+    name: Elektrownia
+    text: 'Źródło $\text{SO}_2$. Odsiarczanie spalin zatrzymuje większość tego gazu.'
+  - id: ph-deszczu
+    name: pH deszczówki
+    text: 'Przerywana linia $5{,}6$ oddziela naturalny deszcz od kwaśnego opadu.'
+```
 
 **Chemia kwaśnych opadów i zakwaszania oceanów (`I.9`):**
 4. Otrzymywanie $\text{CO}_2$ z pierwiastków: $\text{C} + \text{O}_2 \to \text{CO}_2$
