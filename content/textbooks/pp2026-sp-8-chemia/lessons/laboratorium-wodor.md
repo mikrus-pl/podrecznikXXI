@@ -25,6 +25,62 @@ Wodór nie występuje na Ziemi w czystej postaci w dużych ilościach – jest z
 
 $$\text{2 H}_2\text{O} \xrightarrow{\text{prąd elektryczny}} \text{2 H}_2 + \text{O}_2$$
 
+```scene
+model: chemia/elektroliza-i-wodor
+title: Aparat Hofmanna – dwa razy więcej wodoru
+caption: 'Woda z odrobiną elektrolitu, prąd stały z zasilacza – pokaz w pracowni pod opieką nauczyciela. Kulki w rurkach to umowny model: na każde 2,5 cm³ gazu przypada w modelu jedna cząsteczka (w tych samych warunkach równe objętości gazów zawierają tyle samo cząsteczek).'
+height: 460
+params: { widok: elektroliza }
+controls:
+  - { id: drobiny, label: Pokaż drobiny, type: toggle, value: true }
+steps:
+  - title: Aparat gotowy
+    text: 'Boczne rurki są całkiem wypełnione wodą z odrobiną elektrolitu, krany u góry są zamknięte. Na dole każdej rurki jest elektroda połączona z zasilaczem.'
+    state: { etap: start }
+  - title: Włącz prąd
+    text: 'Kliknij **Włącz prąd** i patrz na pęcherzyki. Ten sam przycisk wyłącza prąd – pomiar możesz zatrzymać w dowolnej chwili.'
+    state: { etap: start }
+  - title: 'Katoda (−): wodór'
+    text: 'Po stronie katody pęcherzyków jest dwa razy więcej. Gaz zbiera się u góry lewej rurki i wypycha wodę w dół – to **wodór**.'
+    focus: wodor
+    state: { etap: praca }
+  - title: 'Anoda (+): tlen'
+    text: 'W prawej rurce, nad anodą, zbiera się **tlen**. Gazu przybywa tu wolniej.'
+    focus: tlen
+    state: { etap: praca }
+  - title: 'Objętości 2 : 1'
+    text: 'Porównaj odczyty: wodoru jest zawsze dwa razy więcej niż tlenu. Tak mówi równanie – z 2 cząsteczek wody powstają **2 cząsteczki $\text{H}_2$** i **1 cząsteczka $\text{O}_2$**. Policz kulki w obu rurkach.'
+    state: { etap: koniec }
+  - title: Twoja kolej
+    text: 'Włącz prąd i wyłącz go w dowolnej chwili. Odczytaj obie objętości i podziel większą przez mniejszą. Czy wynik zależy od tego, kiedy wyłączysz prąd?'
+    state: { etap: start }
+parts:
+  - id: katoda
+    name: 'Katoda (−)'
+    text: 'Elektroda połączona z ujemnym biegunem zasilacza. Wydzielają się przy niej pęcherzyki wodoru.'
+  - id: anoda
+    name: 'Anoda (+)'
+    text: 'Elektroda połączona z dodatnim biegunem zasilacza. Wydzielają się przy niej pęcherzyki tlenu.'
+  - id: wodor
+    name: Wodór w lewej rurce
+    text: 'Bezbarwny gaz. Gromadzi się u góry rurki i wypycha wodę w dół; jego objętość odczytujemy na podziałce.'
+  - id: tlen
+    name: Tlen w prawej rurce
+    text: 'Bezbarwny gaz. Jego objętość jest zawsze o połowę mniejsza niż objętość wodoru.'
+  - id: stosunek
+    name: Stosunek objętości
+    text: 'Objętość wodoru do objętości tlenu jak $2 : 1$ – tak jak współczynniki przy $\text{H}_2$ i $\text{O}_2$ w równaniu.'
+  - id: zbiornik
+    name: Zbiornik środkowy
+    text: 'Woda wypychana przez gazy z bocznych rurek podnosi się w środkowej rurce.'
+  - id: zasilacz
+    name: Zasilacz prądu stałego
+    text: 'Dostarcza energii elektrycznej potrzebnej do rozkładu wody.'
+  - id: rownanie
+    name: Równanie elektrolizy
+    text: '$\text{2 H}_2\text{O} \xrightarrow{\text{prąd}} \text{2 H}_2 + \text{O}_2$ – rozkład wody pod wpływem prądu elektrycznego.'
+```
+
 Spójrz na współczynniki stechiometryczne w tym równaniu! Z każdych **2 cząsteczek wody** powstają **2 cząsteczki wodoru** i tylko **1 cząsteczka tlenu**. Właśnie dlatego podczas elektrolizy w rurce z wodorem zbiera się **dokładnie dwa razy większa objętość gazu** niż w rurce z tlenem!
 
 2. **Reakcja aktywnego metalu z rozcieńczonym kwasem** – bardzo szybka metoda pokazowa (wykonywana pod opieką nauczyciela!). Do probówki z kilkoma granulkami cynku lub kawałkiem wstążki magnezowej wlewamy niewielką ilość rozcieńczonego kwasu chlorowodorowego (solnego). Metal natychmiast zaczyna intensywnie musować – uwalniają się liczne pęcherzyki bezbarwnego wodoru (obok soli, która pozostaje rozpuszczona w roztworze).
@@ -48,6 +104,59 @@ Jak złapać gaz, którego w ogóle nie widać? Trzeba wykorzystać dwie jego kl
 - dwie czyste probówki do zbierania gazu, statyw, krystalizator z wodą (opcjonalnie przy zbieraniu nad wodą),
 - drewniane łuczywko i zapałki,
 - okulary ochronne.
+
+```scene
+model: chemia/elektroliza-i-wodor
+title: Wodór z cynku i kwasu – zbieranie i próba z łuczywkiem
+caption: 'Przebieg doświadczenia i obserwacje. Wykonuje się je tylko w pracowni, pod opieką nauczyciela, w okularach ochronnych. Kulki w probówce to umowny model drobin: białe pary – wodór, niebieskie – azot, czerwone – tlen z powietrza. W prawdziwej probówce gazu nie widać.'
+height: 480
+params: { widok: laboratorium }
+controls:
+  - id: zbieranie
+    label: Zbieranie gazu
+    type: choice
+    value: powietrze
+    options: [{ value: powietrze, label: dnem do góry }, { value: woda, label: nad wodą }]
+steps:
+  - title: Cynk i kwas
+    text: 'W probówce leżą granulki cynku. Kliknij **Dolej kwasu** – rozcieńczony kwas solny reaguje z metalem i pojawiają się pęcherzyki bezbarwnego gazu. To wodór; rurką płynie do drugiej probówki.'
+    state: { etap: start, zbieranie: powietrze }
+  - title: Wodór wypiera powietrze w dół
+    text: 'Probówka zbierająca jest odwrócona **dnem do góry**. Wodór jest ok. 14 razy lżejszy od powietrza – gromadzi się u góry, a powietrze wypycha w dół, przez wylot.'
+    focus: zbieranie
+    state: { etap: zbieranie, zbieranie: powietrze }
+  - title: Albo nad wodą
+    text: 'Wodór można też zbierać do probówki pełnej wody, odwróconej w krystalizatorze. Kliknij **Dolej kwasu**: pęcherzyki wypychają wodę z probówki, bo wodór prawie nie rozpuszcza się w wodzie.'
+    state: { etap: start, zbieranie: woda }
+  - title: Pełna probówka wygląda na pustą
+    text: 'Probówka jest pełna wodoru, a nic w niej nie widać – wodór to **bezbarwny gaz**. Kulki pokazuje tylko model.'
+    state: { etap: zebrany, zbieranie: powietrze }
+  - title: Najpierw odsuń, potem łuczywko
+    text: 'Zasada bezpieczeństwa: probówkę z wodorem **odsuwamy od naczynia, w którym gaz się wydziela**, i trzymamy dnem do góry. Dopiero wtedy kliknij **Zbliż łuczywko**.'
+    state: { etap: zebrany, zbieranie: powietrze }
+  - title: '„Szczeknięcie” i kropelki wody'
+    text: 'Słychać krótkie **„szczeknięcie”** – mieszanina wodoru z tlenem z powietrza spala się u wylotu probówki. Na ściankach osiadają kropelki wody: $\text{2 H}_2 + \text{O}_2 \to \text{2 H}_2\text{O}$.'
+    state: { etap: koniec, zbieranie: powietrze }
+parts:
+  - id: reakcja
+    name: Cynk i rozcieńczony kwas solny
+    text: 'Aktywny metal reaguje z kwasem: wydziela się wodór, a sól zostaje rozpuszczona w roztworze. Kwas jest żrący – pracujemy w okularach.'
+  - id: rurka
+    name: Rurka odprowadzająca
+    text: 'Prowadzi gaz z probówki, w której zachodzi reakcja, do probówki zbierającej.'
+  - id: zbieranie
+    name: Probówka zbierająca
+    text: 'Trzymana dnem do góry (wodór jest lżejszy od powietrza) albo napełniona wodą i odwrócona w krystalizatorze (wodór bardzo słabo rozpuszcza się w wodzie).'
+  - id: luczywko
+    name: Próba z łuczywkiem
+    text: 'Płonące łuczywko zbliżamy do wylotu probówki dopiero po odsunięciu jej od źródła gazu. Charakterystyczne „szczeknięcie” świadczy o wodorze.'
+  - id: bhp
+    name: Bezpieczeństwo
+    text: 'Wodór jest palny, a jego mieszanina z powietrzem (tlenem) zapala się wybuchowo od drobnej iskry. Okulary ochronne, mała porcja gazu, ogień z dala od naczynia z wydzielającym się wodorem.'
+  - id: obserwacje
+    name: Obserwacje
+    text: 'Co widać na każdym etapie: pęcherzyki bezbarwnego gazu, „pusta” probówka, „szczeknięcie”, kropelki wody na szkle.'
+```
 
 ```steps
 title: Przebieg doświadczenia krok po kroku

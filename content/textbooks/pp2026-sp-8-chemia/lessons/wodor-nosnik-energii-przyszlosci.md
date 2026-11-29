@@ -23,6 +23,71 @@ To najważniejsze rozróżnienie całej lekcji. Pomyśl o akumulatorze w telefon
 
 Dokładnie tak samo działa wodór!
 
+```scene
+model: chemia/elektroliza-i-wodor
+title: Wodór – energię trzeba najpierw włożyć
+caption: 'Łańcuch wodoru od źródła energii do koła auta. Jasny pas to energia, pomarańczowe odnogi – ciepło, które ucieka po drodze. Lekcja podaje liczby tylko na początku i na końcu łańcucha; podział strat między etapy jest orientacyjny.'
+height: 480
+params: { widok: cykl, droga: wodor, wodor: zielony, straty: true }
+controls:
+  - id: wodor
+    label: Skąd wodór
+    type: choice
+    value: zielony
+    options: [{ value: zielony, label: 'z OZE (zielony)' }, { value: szary, label: 'z gazu ziemnego (szary)' }]
+steps:
+  - title: Na początku jest prąd z OZE
+    text: 'Pierwotnym źródłem energii jest tu wiatr i słońce. Kliknij **Puść energię** i patrz, jak energia płynie w dół łańcucha.'
+    state: { wodor: zielony, straty: true, etap: start }
+  - title: Elektrolizer robi wodór
+    text: 'Prąd rozkłada wodę na wodór i tlen. Energia elektryczna zostaje zapisana jako **energia chemiczna** wodoru – wodór jest jej **nośnikiem**.'
+    focus: wytwarzanie
+    state: { wodor: zielony, straty: true }
+  - title: Przechowanie i przewóz
+    text: 'Wodór można przechować i przewieźć – w autach spręża się go do 700 barów. Dzięki temu energię z wietrznego dnia można zużyć w innym miejscu i czasie.'
+    focus: magazyn
+    state: { wodor: zielony, straty: true }
+  - title: Ogniwo paliwowe oddaje prąd
+    text: 'W ogniwie paliwowym wodór reaguje z tlenem z powietrza **bez płomienia**. Energia chemiczna zamienia się bezpośrednio w prąd, a jedynym produktem jest woda.'
+    focus: ogniwo-paliwowe
+    state: { wodor: zielony, straty: true }
+  - title: Zielony wodór – bez CO₂
+    text: 'Przy produkcji z prądu z OZE nie powstaje $\text{CO}_2$, a z rury auta leci tylko woda.'
+    state: { wodor: zielony, straty: false }
+  - title: Szary wodór – CO₂ w fabryce
+    text: 'Ten sam autobus, ale wodór zrobiony z gazu ziemnego. Na ulicy nadal tylko woda – za to w fabryce wodoru powstaje bardzo dużo $\text{CO}_2$.'
+    focus: co2
+    state: { wodor: szary }
+  - title: Twoja kolej
+    text: 'Przełączaj pochodzenie wodoru. Które ogniwa łańcucha się zmieniają, a które zostają takie same? Gdzie w każdym przypadku powstaje $\text{CO}_2$?'
+    state: { wodor: zielony, straty: false }
+parts:
+  - id: zrodlo
+    name: Pierwotne źródło energii
+    text: 'Skąd bierze się energia na początku łańcucha: prąd z wiatru i słońca albo gaz ziemny (paliwo kopalne).'
+  - id: wytwarzanie
+    name: Wytwarzanie wodoru
+    text: 'Elektrolizer rozkłada wodę prądem: $\text{2 H}_2\text{O} \to \text{2 H}_2 + \text{O}_2$. Wodór szary powstaje inaczej – z metanu i gorącej pary wodnej, z dużą emisją $\text{CO}_2$.'
+  - id: magazyn
+    name: Magazyn i transport
+    text: 'Wodór jest bardzo lekki, więc do auta spręża się go do 700 barów w grubych zbiornikach. Sprężanie i przewóz też kosztują energię.'
+  - id: ogniwo-paliwowe
+    name: Ogniwo paliwowe
+    text: 'Wodór reaguje tu z tlenem z powietrza bez płomienia: energia chemiczna zamienia się bezpośrednio w prąd, a jedynym produktem jest woda.'
+  - id: odbiornik
+    name: Silnik i koła
+    text: 'Silnik elektryczny zamienia prąd w ruch auta. Z rury wydechowej leci tylko para wodna.'
+  - id: energia
+    name: Pas energii
+    text: 'Szerokość pasa pokazuje, ile energii zostało na danym etapie – na początku $100\ \text{kWh}$.'
+  - id: straty
+    name: Ciepło – straty
+    text: 'Na każdym etapie część energii zamienia się w ciepło, którego nie da się już wykorzystać.'
+  - id: co2
+    name: Emisja CO₂
+    text: 'Wodór zielony powstaje bez emisji $\text{CO}_2$; przy produkcji szarego powstaje ok. 9–10 kg $\text{CO}_2$ na każdy 1 kg wodoru.'
+```
+
 ```callout
 kind: definicja
 title: Nośnik energii a źródło energii
@@ -66,6 +131,74 @@ Tu do gry wchodzi gęstość, którą znasz z poprzedniej lekcji. Wodór jest ta
    - **Związanie chemiczne:** naukowcy rozwijają też bezpieczniejsze magazynowanie wodoru w postaci związków chemicznych (np. wodorków metali lub ciekłego amoniaku $\text{NH}_3$), z których wodór odzyskuje się u odbiorcy.
 2. **Uciekające miniaturowe cząsteczki i kruchość stali:** cząsteczka $\text{H}_2$ jest **najmniejszą cząsteczką ze wszystkich gazów**. Łatwo przenika przez mikroskopijne nieszczelności w zaworach i uszczelkach, które bez trudu zatrzymałyby gaz ziemny. Co więcej, atomy wodoru potrafią wnikać w głąb zwykłej stali i osłabiać ją – to zjawisko nazywamy **kruchością wodorową**. Dlatego rurociągów do gazu ziemnego nie da się po prostu bez przeróbek napełnić czystym wodorem.
 3. **Bezpieczeństwo pożarowe:** wodór zapala się bardzo łatwo w szerokim zakresie stężeń w powietrzu, a jego płomień w świetle dziennym jest niemal niewidoczny. Z drugiej strony ma jedną cechę sprzyjającą bezpieczeństwu na otwartym powietrzu: w razie wycieku błyskawicznie ucieka pionowo w górę i rozprasza się, zamiast zalegać przy ziemi jak cięższy od powietrza propan-butan.
+
+```scene
+model: chemia/elektroliza-i-wodor
+title: Ze 100 kWh – ile dojedzie do kół?
+caption: 'Jasny pas to energia, pomarańczowe odnogi – ciepło, które ucieka na kolejnych etapach. Liczby na początku i na końcu pochodzą z lekcji; podział strat między etapy jest orientacyjny.'
+height: 480
+params: { widok: cykl, wodor: zielony, straty: true }
+controls:
+  - id: droga
+    label: Droga energii
+    type: choice
+    value: wodor
+    options: [{ value: wodor, label: przez wodór }, { value: bateria, label: prosto do baterii }]
+  - { id: porownaj, label: Porównaj obie drogi, type: toggle, value: false }
+steps:
+  - title: 100 kWh z wiatru
+    text: 'Zaczynamy od $100\ \text{kWh}$ prądu z turbiny wiatrowej. Kliknij **Puść energię**.'
+    state: { droga: wodor, porownaj: false, etap: start }
+  - title: Ciepło ucieka na każdym etapie
+    text: 'Elektrolizer, sprężanie do 700 barów i przewóz, ogniwo paliwowe, silnik – przy każdej przemianie część energii zamienia się w ciepło. To pomarańczowe odnogi.'
+    focus: straty
+    state: { droga: wodor, porownaj: false }
+  - title: Do kół – mniej niż jedna trzecia
+    text: 'Z $100\ \text{kWh}$ do kół auta na wodór dociera zwykle tylko $30$–$35\ \text{kWh}$.'
+    focus: energia
+    state: { droga: wodor, porownaj: false }
+  - title: Prosto do baterii
+    text: 'Ten sam prąd ładuje akumulator auta elektrycznego. Etapów jest mniej, więc i strat mniej: do kół dociera ok. $70$–$75\ \text{kWh}$. Kliknij **Puść energię**.'
+    state: { droga: bateria, porownaj: false, etap: start }
+  - title: Obie drogi obok siebie
+    text: 'Słupki u dołu porównują obie drogi. Dlatego w zwykłych autach osobowych wygrywają dziś baterie, a zielony wodór warto oszczędzać tam, gdzie baterie nie dają rady.'
+    focus: porownanie
+    state: { droga: wodor, porownaj: true }
+  - title: Twoja kolej
+    text: 'Przełączaj drogę energii. O ile kilowatogodzin więcej dociera do kół przy ładowaniu baterii niż przy drodze przez wodór?'
+    state: { droga: bateria, porownaj: true }
+parts:
+  - id: zrodlo
+    name: Prąd z OZE
+    text: 'Na początku obu dróg jest tyle samo energii: $100\ \text{kWh}$ prądu z wiatru i słońca.'
+  - id: wytwarzanie
+    name: Elektrolizer
+    text: 'Rozkłada wodę na wodór i tlen. Już tu część energii zamienia się w ciepło.'
+  - id: magazyn
+    name: Sprężanie i transport
+    text: 'Sprężenie wodoru do 700 barów i przewiezienie go na stację też zużywa energię.'
+  - id: ogniwo-paliwowe
+    name: Ogniwo paliwowe
+    text: 'Zamienia energię chemiczną wodoru z powrotem w prąd – i przy tym też się grzeje.'
+  - id: siec
+    name: Sieć i ładowarka
+    text: 'Droga bez wodoru: prąd płynie przewodami do ładowarki, a ta ładuje akumulator.'
+  - id: akumulator
+    name: Akumulator
+    text: 'Przechowuje energię w aucie elektrycznym. Ładowanie i rozładowanie to niewielkie straty.'
+  - id: odbiornik
+    name: Silnik i koła
+    text: 'Tu kończy się droga energii. W obu autach napęd jest elektryczny.'
+  - id: straty
+    name: Ciepło – straty
+    text: 'Pomarańczowe odnogi: energia, która zamieniła się w ciepło i rozproszyła w otoczeniu.'
+  - id: energia
+    name: Pas energii
+    text: 'Szerokość pasa to energia, która została na danym etapie. Na końcu: $30$–$35\ \text{kWh}$ (wodór) albo $70$–$75\ \text{kWh}$ (bateria).'
+  - id: porownanie
+    name: Porównanie dróg
+    text: 'Ile z $100\ \text{kWh}$ dociera do kół: przez wodór $30$–$35\ \text{kWh}$, prosto do baterii $70$–$75\ \text{kWh}$.'
+```
 
 ```callout
 kind: ciekawostka

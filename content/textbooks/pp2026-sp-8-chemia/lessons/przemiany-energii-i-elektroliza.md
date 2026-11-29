@@ -57,6 +57,63 @@ Zwróć uwagę na długi łańcuch: aż trzy przejścia! Sprawność typowej ele
 
 ### 2. Elektrownia jądrowa (atomowa)
 
+```scene
+model: fizyka/reaktor-jadrowy
+title: Elektrownia jądrowa – od jądra do gniazdka
+caption: 'Schemat bloku z reaktorem wodnym ciśnieniowym – bez zachowania skali. Liczby dotyczą typowego dużego bloku. W elektrowni węglowej w miejscu reaktora stoi kocioł, w którym spala się węgiel – dalsza droga energii (para, turbina, generator) jest taka sama.'
+height: 440
+params: { widok: elektrownia, moc: 100 }
+controls:
+  - { id: moc, label: Moc reaktora, type: slider, min: 0, max: 100, step: 10, value: 100, unit: '%' }
+  - { id: odtwarzaj, label: Odtwarzaj przepływ, type: toggle, value: false }
+steps:
+  - title: Cały blok na jednym rysunku
+    text: 'Po lewej reaktor w grubej obudowie, u góry turbina z generatorem, po prawej chłodnia kominowa. Prześledźmy, jak po drodze zmienia się postać energii.'
+    state: { moc: 100 }
+  - title: 'Reaktor: energia jądrowa → cieplna'
+    text: 'W rdzeniu rozszczepiają się jądra uranu. Uwolniona **energia jądrowa** ogrzewa wodę – staje się **energią cieplną**. Nic się tu nie spala, więc nie powstaje $\text{CO}_2$.'
+    focus: reaktor
+    state: { moc: 100 }
+  - title: Ciepło zamienia wodę w parę
+    text: 'Gorąca woda z reaktora oddaje ciepło w wytwornicy pary. Powstaje para wodna pod wysokim ciśnieniem.'
+    focus: wytwornica
+    state: { moc: 100 }
+  - title: 'Turbina: cieplna → mechaniczna'
+    text: 'Para uderza w łopatki turbiny i wprawia ją w szybki ruch obrotowy – to już **energia mechaniczna**.'
+    focus: turbina
+    state: { moc: 100 }
+  - title: 'Generator: mechaniczna → elektryczna'
+    text: 'Wał turbiny obraca generator, który wytwarza **energię elektryczną**. Z ok. $3400\ \text{MW}$ ciepła powstaje ok. $1100\ \text{MW}$ prądu – mniej więcej jedna trzecia.'
+    focus: generator
+    state: { moc: 100 }
+  - title: Reszta ciepła i biały obłok
+    text: 'Pozostałe ciepło odbiera woda chłodząca i oddaje je powietrzu w chłodni kominowej. Biały obłok nad chłodnią to **para wodna**, a nie dym.'
+    focus: chlodnia
+    state: { moc: 100 }
+  - title: Twoja kolej
+    text: 'Włącz **Odtwarzaj przepływ** i zmniejsz moc reaktora. Co dzieje się z mocą generatora? Zastanów się też, co trzeba by zmienić na tym rysunku, żeby powstała elektrownia węglowa.'
+    state: { moc: 100 }
+parts:
+  - id: reaktor
+    name: Reaktor
+    text: 'Stalowy zbiornik z prętami paliwowymi. Tu **energia jądrowa** rozszczepianych jąder uranu zamienia się w **energię cieplną** wody.'
+  - id: wytwornica
+    name: Wytwornica pary
+    text: 'Wymiennik ciepła: gorąca woda z reaktora płynie w rurkach i zamienia w parę wodę drugiego obiegu. Obie wody się nie mieszają.'
+  - id: turbina
+    name: Turbina parowa
+    text: 'Para uderza w łopatki i obraca wał: energia cieplna pary zamienia się w **energię mechaniczną**. Tak samo działa turbina w elektrowni węglowej.'
+  - id: generator
+    name: Generator
+    text: 'Zamienia ruch obrotowy wału w **energię elektryczną**. W prąd przechodzi mniej więcej jedna trzecia ciepła z reaktora.'
+  - id: skraplacz
+    name: Skraplacz
+    text: 'Para, która przeszła przez turbinę, oddaje tu ciepło wodzie chłodzącej i znów staje się wodą.'
+  - id: chlodnia
+    name: Chłodnia kominowa
+    text: 'Ogrzana woda chłodząca oddaje ciepło powietrzu. Z komina unosi się wyłącznie para wodna – nie spaliny.'
+```
+
 Elektrownia jądrowa na pierwszy rzut oka przypomina węglową – tu też para wodna kręci turbiną parową podłączoną do generatora. Kluczowa różnica kryje się w źródle ciepła! Zamiast spalać węgiel w kotle, w **reaktorze jądrowym** prowadzi się kontrolowane rozszczepienie jąder atomowych (najczęściej izotopu uranu). To reakcja jądrowa, a nie spalanie chemiczne.
 
 $$\text{energia jądrowa} \to \text{energia cieplna} \to \text{energia mechaniczna} \to \text{energia elektryczna}$$
@@ -87,7 +144,108 @@ To **najkrótszy, jednoetapowy łańcuch przemiany**! Podobnie jak wiatr, fotowo
 
 ## A gdyby odwrócić kierunek? Elektroliza wody!
 
+```scene
+model: fizyka/zrodla-energii
+title: Doba w sieci – nadwyżka i luka
+caption: 'Biała linia to zapotrzebowanie na prąd, pola pod nią – produkcja: stała moc elektrowni jądrowej, wiatr i słońce. Widok jest jakościowy – kształty krzywych są umowne, a oś mocy nie ma liczb.'
+height: 440
+params: { widok: doba, magazyn: false }
+controls:
+  - id: pora
+    label: Pora roku
+    type: choice
+    options: [{ value: lato, label: lato }, { value: zima, label: zima }]
+    value: lato
+  - { id: wieje, label: Wieje wiatr, type: toggle, value: true }
+steps:
+  - title: Zapotrzebowanie w ciągu doby
+    text: 'Biała linia pokazuje, ile prądu pobierają odbiorcy o każdej godzinie. Pola pod nią mówią, skąd ten prąd pochodzi.'
+    focus: zapotrzebowanie
+    state: { widok: doba, pora: lato, wieje: true, magazyn: false }
+  - title: Słoneczne, wietrzne lato
+    text: 'Latem w środku dnia panele i wiatraki dają **więcej prądu, niż potrzeba**. Nadwyżka – zakreskowane pole nad białą linią – na razie się marnuje.'
+    focus: nadwyzka
+    state: { pora: lato, wieje: true, magazyn: false }
+  - title: Bezwietrzna zima
+    text: 'Zimą słońce świeci krótko i słabo, a w mroźny wyż wiatr ustaje. Teraz prądu **brakuje** – zakreskowane pole pod białą linią to luka.'
+    focus: luka
+    state: { pora: zima, wieje: false, magazyn: false }
+  - title: Źródło niezależne od pogody
+    text: 'Elektrownia jądrowa daje stałą moc w dzień i w nocy. Wiatr i słońce się zmieniają – dlatego tak ważne jest pytanie, jak przechować letnią nadwyżkę na gorsze dni.'
+    focus: baza
+    state: { pora: zima, wieje: false, magazyn: false }
+  - title: Twoja kolej
+    text: 'Przełączaj porę roku i wiatr. Kiedy powstaje nadwyżka prądu, a kiedy luka?'
+    state: { pora: lato, wieje: true, magazyn: false }
+parts:
+  - id: zapotrzebowanie
+    name: Zapotrzebowanie
+    text: 'Ile prądu pobierają w danej chwili wszyscy odbiorcy. W każdej sekundzie produkcja musi mu dorównać.'
+  - id: baza
+    name: Elektrownia jądrowa
+    text: 'Daje stałą moc, niezależnie od pogody i pory dnia.'
+  - id: wiatr
+    name: Farma wiatrowa
+    text: 'Produkuje tylko wtedy, gdy wieje – raz dużo, raz wcale.'
+  - id: slonce
+    name: Farma fotowoltaiczna
+    text: 'Produkuje tylko w dzień; zimą krótko i niewiele.'
+  - id: nadwyzka
+    name: Nadwyżka
+    text: 'Prąd, którego w tej chwili nikt nie potrzebuje. Można by go zmagazynować – na przykład w wodorze.'
+  - id: luka
+    name: Luka
+    text: 'Prądu jest za mało. Musi ją pokryć źródło niezależne od pogody albo zapas zgromadzony wcześniej.'
+```
+
 Skoro wiatr i Słońce raz dają bardzo dużo prądu (np. w słoneczne, wietrzne popołudnie w maju), a innym razem znacznie mniej (np. w bezwietrzną zimową noc), pojawia się świetne pytanie: **jak zmagazynować nadwyżkę energii elektrycznej w postaci paliwa chemicznego?**
+
+```scene
+model: chemia/elektroliza-i-wodor
+title: Elektroliza wody – prąd rozkłada wodę
+caption: 'Model aparatu do elektrolizy (aparatu Hofmanna): woda z odrobiną elektrolitu i zasilacz prądu stałego. Kulki w rurkach to umowny model drobin – naprawdę cząsteczek jest niewyobrażalnie wiele.'
+height: 460
+params: { widok: elektroliza, energia: true }
+controls:
+  - { id: drobiny, label: Pokaż drobiny, type: toggle, value: true }
+steps:
+  - title: Woda i dwie elektrody
+    text: 'Trzy połączone rurki wypełnia woda z odrobiną elektrolitu. Na dole bocznych rurek są elektrody podłączone do zasilacza **prądu stałego**.'
+    state: { etap: start }
+  - title: Włącz prąd
+    text: 'Kliknij **Włącz prąd**. Na elektrodach pojawiają się pęcherzyki gazu. Gaz zbiera się u góry rurek i wypycha wodę do środkowego zbiornika. Tym samym przyciskiem prąd wyłączysz.'
+    state: { etap: start }
+  - title: 'Przy katodzie (−) – wodór'
+    text: 'Przy elektrodzie połączonej z biegunem ujemnym zbiera się **wodór** ($\text{H}_2$).'
+    focus: wodor
+    state: { etap: praca }
+  - title: 'Przy anodzie (+) – tlen'
+    text: 'Przy elektrodzie połączonej z biegunem dodatnim zbiera się **tlen** ($\text{O}_2$). Woda rozłożyła się na dwa gazy.'
+    focus: tlen
+    state: { etap: praca }
+  - title: Prąd zamknięty w cząsteczkach
+    text: 'Zasilacz dostarczył **energię elektryczną**. Teraz jest ona zmagazynowana jako **energia chemiczna** wodoru i tlenu – i można ją odzyskać później.'
+    state: { etap: koniec }
+parts:
+  - id: katoda
+    name: 'Katoda (−)'
+    text: 'Elektroda połączona z ujemnym biegunem zasilacza. Wydziela się przy niej wodór.'
+  - id: anoda
+    name: 'Anoda (+)'
+    text: 'Elektroda połączona z dodatnim biegunem zasilacza. Wydziela się przy niej tlen.'
+  - id: wodor
+    name: Wodór
+    text: 'Bezbarwny gaz zbierający się w lewej rurce. Podziałka pokazuje jego objętość w $\text{cm}^3$.'
+  - id: tlen
+    name: Tlen
+    text: 'Bezbarwny gaz zbierający się w prawej rurce.'
+  - id: zasilacz
+    name: Zasilacz prądu stałego
+    text: 'Źródło **energii elektrycznej**. Bez prądu woda się nie rozkłada.'
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Pod wpływem prądu z 2 cząsteczek wody powstają 2 cząsteczki wodoru i 1 cząsteczka tlenu.'
+```
 
 Odpowiedzią chemii jest **elektroliza wody**. Jeśli do wody (z niewielkim dodatkiem substancji ułatwiającej przewodzenie prądu, np. odrobiny kwasu lub soli) zanurzymy dwie elektrody i podłączymy je do źródła prądu stałego, woda zaczyna się rozkładać na dwa gazy: **wodór** ($\text{H}_2$) i **tlen** ($\text{O}_2$).
 

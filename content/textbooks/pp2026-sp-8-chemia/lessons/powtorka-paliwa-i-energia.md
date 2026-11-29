@@ -55,10 +55,91 @@ title: Jak błyskawicznie rozróżnić trzy rodzaje spalania węglowodorów i al
 text: 'Produkty zawsze zależą od **dostępu tlenu**: 1) **Duży dostęp tlenu (spalanie całkowite):** powstaje $\text{CO}_2 + \text{H}_2\text{O}$ (jasny, niebieski płomień bez kopcenia). 2) **Ograniczony dostęp tlenu (spalanie niecałkowite):** powstaje trujący czad $\text{CO} + \text{H}_2\text{O}$. 3) **Bardzo mały dostęp tlenu (spalanie niecałkowite):** powstaje czarny węgiel (sadza) $\text{C} + \text{H}_2\text{O}$ (żółty, kopcący płomień). Bilansuj zawsze w kolejności: najpierw **C**, potem **H**, a na samym końcu **O** (w alkoholach nie zapomnij o jednym atomie tlenu już obecnym w grupie $-\text{OH}$!).'
 ```
 
+```scene
+model: chemia/bilans-i-masa-reakcji
+title: 'Przypomnij i sprawdź: spalanie całkowite metanu'
+caption: 'Na szalkach leżą modele drobin: po lewej substraty, po prawej produkty. Współczynniki zmieniasz przyciskami + i − pod wzorami. Najpierw odpowiedz w myślach, potem przejdź do następnego kroku. Model umowny.'
+height: 460
+params: { widok: bilans, reakcja: metan }
+steps:
+  - title: Przypomnij – od czego zacząć?
+    text: 'Metan spala się całkowicie do $\text{CO}_2$ i wody. Wszystkie współczynniki to $1$, a waga jest przechylona. Atomy którego pierwiastka liczymy najpierw, a którego na samym końcu?'
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 1 }
+  - title: Sprawdź – węgiel, potem wodór
+    text: 'Kolejność: **C → H → O**. Węgiel się zgadza: $1 = 1$. Wodoru jest $4$ po lewej i $2$ po prawej, więc przed $\text{H}_2\text{O}$ stawiamy $2$.'
+    focus: licznik
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 2 }
+  - title: Przypomnij – na końcu tlen
+    text: 'Po prawej są teraz $2$ atomy tlenu w $\text{CO}_2$ i $2$ w dwóch cząsteczkach wody. Ile cząsteczek $\text{O}_2$ potrzeba po lewej? Ustaw współczynnik przyciskami.'
+    state: { reakcja: metan, k1: 1, k2: 1, k3: 1, k4: 2 }
+  - title: Sprawdź
+    text: '$\text{CH}_4 + \text{2 O}_2 \to \text{CO}_2 + \text{2 H}_2\text{O}$ – waga stoi poziomo, a każdy pierwiastek w liczniku ma znak „=”.'
+    state: { reakcja: metan, k1: 1, k2: 2, k3: 1, k4: 2 }
+parts:
+  - id: rownanie
+    name: Równanie reakcji
+    text: 'Duża liczba przed wzorem to współczynnik – mówi, ile całych drobin bierze udział w reakcji. Indeksów we wzorach nie zmieniamy.'
+  - id: wspolczynnik
+    name: Przyciski + i −
+    text: 'Dokładają albo zabierają całą drobinę danej substancji.'
+  - id: licznik
+    name: Licznik atomów
+    text: 'Liczba atomów każdego pierwiastka po lewej i po prawej stronie strzałki.'
+  - id: waga
+    name: Waga
+    text: 'Staje poziomo, gdy po obu stronach jest tyle samo atomów każdego pierwiastka.'
+```
+
 - **Biopaliwa:** etanol (bioetanol) z fermentacji roślin oraz metanol (biometanol) stosuje się jako domieszki do paliw lub samodzielne paliwa – rośliny pochłaniają wcześniej $\text{CO}_2$ w fotosyntezie, ale uprawy energetyczne wymagają ziemi, wody i nawozów, więc ich bilans klimatyczny trzeba oceniać całościowo.
 - **Toksyczność i denaturacja:** w doświadczeniu z białkiem jaja kurzego lub świeżą wątróbką **etanol** powoduje **denaturację** (nieodwracalne ścięcie białka), a woda w próbie kontrolnej go nie ścina. **Metanol** jest silną trucizną niemal nieodróżnialną zapachem i smakiem od etanolu – uszkadza **nerw wzrokowy** (ślepota lub śmierć). **Etanol** również jest toksyczny, szczególnie dla dojrzewającego mózgu nastolatków i wątroby.
 
 ## Blok 3 – Przemiany energii, elektroliza i wodór
+
+```scene
+model: chemia/elektroliza-i-wodor
+title: 'Przypomnij i sprawdź: elektroliza, wodór i straty energii'
+caption: 'Najpierw odpowiedz w myślach albo w zeszycie, potem przejdź do następnego kroku. W zagadce nazwy gazów są zakryte. Kulki w rurkach i probówce to umowny model drobin.'
+height: 460
+params: { widok: elektroliza, podpisy: false }
+steps:
+  - title: Przypomnij – elektroliza wody
+    text: 'To aparat do elektrolizy wody, ale nazwy gazów są zakryte. Kliknij **Włącz prąd** i obserwuj obie rurki.'
+    state: { widok: elektroliza, podpisy: false, etap: start }
+  - title: Sprawdź się – która rurka?
+    text: 'W lewej rurce zebrało się dwa razy więcej gazu niż w prawej. Który gaz jest po lewej, a który po prawej? Podpowiedź: równanie pod rysunkiem.'
+    state: { widok: elektroliza, podpisy: false, etap: koniec }
+  - title: Odpowiedź
+    text: 'Po lewej, przy katodzie (−), jest **wodór**: z równania $\text{2 H}_2\text{O} \to \text{2 H}_2 + \text{O}_2$ powstaje go dwa razy więcej niż tlenu. Po prawej, przy anodzie (+), jest **tlen**.'
+    state: { widok: elektroliza, podpisy: true, etap: koniec }
+  - title: Przypomnij – zbieranie nad wodą
+    text: 'Wodór można zbierać do probówki pełnej wody, odwróconej w krystalizatorze. Kliknij **Dolej kwasu**. Jaka właściwość wodoru na to pozwala?'
+    state: { widok: laboratorium, zbieranie: woda, proba: false, etap: start }
+  - title: Sprawdź
+    text: 'Wodór jest **bardzo słabo rozpuszczalny w wodzie** – pęcherzyki przechodzą przez wodę i wypychają ją z probówki.'
+    state: { widok: laboratorium, zbieranie: woda, proba: false, etap: zbieranie }
+  - title: Przypomnij – ze 100 kWh do kół
+    text: 'Droga energii: prąd z OZE → elektrolizer → magazyn → ogniwo paliwowe → silnik. Ile z $100\ \text{kWh}$ dociera do kół – więcej czy mniej niż połowa? Sprawdzisz, klikając **Puść energię**.'
+    state: { widok: cykl, droga: wodor, wodor: zielony, straty: true, podpisy: false, etap: start }
+  - title: Sprawdź
+    text: 'Do kół dociera tylko ok. $30$–$35\ \text{kWh}$ – mniej niż jedna trzecia. Reszta ucieka jako ciepło na kolejnych etapach.'
+    state: { widok: cykl, droga: wodor, wodor: zielony, straty: true, podpisy: false, etap: koniec }
+parts:
+  - id: katoda
+    name: 'Katoda (−)'
+    text: 'Elektroda połączona z ujemnym biegunem zasilacza.'
+  - id: anoda
+    name: 'Anoda (+)'
+    text: 'Elektroda połączona z dodatnim biegunem zasilacza.'
+  - id: wodor
+    name: Lewa rurka
+    text: 'Gaz zbierający się nad katodą. Jego objętość odczytasz na podziałce.'
+  - id: tlen
+    name: Prawa rurka
+    text: 'Gaz zbierający się nad anodą. Porównaj jego objętość z lewą rurką.'
+  - id: rownanie
+    name: Równanie elektrolizy
+    text: 'Rozkład wody pod wpływem prądu elektrycznego.'
+```
 
 - **Łańcuchy przemian energii:**
   - Elektrownia węglowa: chemiczna $\to$ cieplna $\to$ mechaniczna $\to$ elektryczna.
