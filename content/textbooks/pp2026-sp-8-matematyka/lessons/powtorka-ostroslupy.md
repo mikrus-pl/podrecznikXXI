@@ -35,6 +35,65 @@ steps:
 done: 'Wszystkie pięć filarów masz pod ręką – teraz porównaj je z graniastosłupami!'
 ```
 
+Sprawdź pięć filarów na jednym ostrosłupie – najpierw odpowiedz w zeszycie, dopiero potem przejdź do następnego kroku.
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Przypomnij i sprawdź: jeden ostrosłup, wszystkie wzory'
+caption: 'Ostrosłup prawidłowy czworokątny: $a = 18\ \text{cm}$, $H = 12\ \text{cm}$. W krokach z pytaniem wynik jest zakryty znakiem „?”.'
+height: 480
+params: { a: 18, H: 12, jedn: cm, pokaz: 'H,hb,k' }
+controls:
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: 'Pytanie 1: ile wynosi hb?'
+    text: 'Który trójkąt łączy $a$, $H$ i $h_b$? Pamiętaj o **połowie** krawędzi podstawy. Policz $h_b$.'
+    state: { obrot: 60, trojkat: 1, wynik: false, rozloz: 0, licz: brak }
+  - title: 'Odpowiedź 1'
+    text: 'Trójkąt 1: przyprostokątne $12$ i $9$, przeciwprostokątna $h_b = 15\ \text{cm}$.'
+    state: { obrot: 60, trojkat: 1, wynik: true, rozloz: 0, licz: brak }
+  - title: 'Pytanie 2: ile wynosi k?'
+    text: 'Krawędź boczną policz z trójkąta na ścianie bocznej (Trójkąt 3). Sprawdź potem złotą nierówność.'
+    state: { obrot: 10, trojkat: 3, wynik: false, rozloz: 0, licz: brak }
+  - title: 'Odpowiedź 2'
+    text: '$k = \sqrt{306} = 3\sqrt{34} \approx 17{,}49\ \text{cm}$. Kontrola: $12 < 15 < 17{,}49$, czyli $H < h_b < k$.'
+    state: { obrot: 10, trojkat: 3, wynik: true, rozloz: 0, licz: brak }
+  - title: 'Pytanie 3: pole powierzchni'
+    text: 'Siatka: jedna podstawa i cztery trójkąty o wysokości $h_b = 15$. Policz $P_b$, a potem $P_c$.'
+    state: { obrot: 0, trojkat: 0, wynik: false, rozloz: 100, licz: pole, etap: 2, pokaz: 'hb' }
+  - title: 'Odpowiedź 3'
+    text: '$P_b = 4 \cdot \frac{18 \cdot 15}{2} = 540$, więc $P_c = 324 + 540 = 864\ \text{cm}^2$ – tylko **jedna** podstawa.'
+    state: { obrot: 0, trojkat: 0, wynik: true, rozloz: 100, licz: pole, etap: 3, pokaz: 'hb' }
+  - title: 'Pytanie 4: objętość'
+    text: 'Która wysokość wchodzi do wzoru na objętość: $H$ czy $h_b$? Policz $V$.'
+    state: { obrot: 30, trojkat: 0, wynik: false, rozloz: 0, licz: objetosc, etap: 2, pokaz: 'H,hb' }
+  - title: 'Odpowiedź 4'
+    text: 'Wysokość bryły $H$: $V = \frac{1}{3} \cdot 324 \cdot 12 = 1296\ \text{cm}^3$.'
+    state: { obrot: 30, trojkat: 0, wynik: true, rozloz: 0, licz: objetosc, etap: 3, pokaz: 'H' }
+parts:
+  - id: wysokosc
+    name: Wysokość ostrosłupa H
+    text: 'Odcinek $SO$ – biegnie **wewnątrz** bryły, prostopadle do podstawy, i spada na jej środek $O$. To z nią liczymy objętość.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Odcinek $SM$ – leży **na ścianie bocznej** i spada pod kątem prostym na środek $M$ krawędzi podstawy. To z nią liczymy pole boczne.'
+  - id: krawedz-boczna
+    name: Krawędź boczna k
+    text: 'Odcinek $SA$ – łączy wierzchołek ostrosłupa z narożnikiem podstawy. Najdłuższy z trzech odcinków wychodzących z $S$.'
+  - id: podstawa
+    name: Podstawa
+    text: 'Wielokąt foremny. Ostrosłup ma tylko **jedną** podstawę – jej pole to $P_p$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Przystające trójkąty równoramienne o podstawie $a$ i wysokości $h_b$. Jest ich tyle, ile boków ma podstawa.'
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”. Dwa boki znasz, trzeci liczysz z twierdzenia Pitagorasa.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczby policzone z wymiarów tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
+```
+
 ## Wielkie porównanie: graniastosłup kontra ostrosłup
 
 Na egzaminie zadania o graniastosłupach i ostrosłupach pojawiają się obok siebie. Ta tabela ochroni Cię przed pomyleniem wzorów!

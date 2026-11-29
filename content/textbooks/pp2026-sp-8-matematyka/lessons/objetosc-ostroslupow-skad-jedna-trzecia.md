@@ -14,11 +14,101 @@ keywords: [objętość ostrosłupa, jedna trzecia, piramida Cheopsa, piramida w 
 
 Wyobraź sobie dwa puste, przezroczyste naczynia: graniastosłup oraz ostrosłup, które mają **identyczną podstawę** i **identyczną wysokość**. Napełniasz ostrosłup po sam brzeg drobnym piaskiem i przesypujesz do graniastosłupa. Jak sądzisz – ile takich pełnych ostrosłupów piasku trzeba przesypać, żeby napełnić graniastosłup po sam rant?
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Ile ostrosłupów piasku mieści graniastosłup?
+caption: 'Oba naczynia mają **tę samą podstawę i tę samą wysokość** $H$. Ostrosłup stoi wierzchołkiem w dół, żeby dało się go napełnić. Kliknij „Przesyp ostrosłup”.'
+height: 460
+params: { widok: piasek, a: 6, H: 7, obrot: 20, pochyl: 16 }
+controls:
+  - { id: porcje, label: Przesypane ostrosłupy, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: obrot, label: Obrót, type: slider, min: -60, max: 60, step: 5, value: 20, unit: '°' }
+steps:
+  - title: Najpierw zgadnij
+    text: 'Ostrosłup jest pełen piasku, graniastosłup pusty. Ile razy trzeba przesypać: dwa czy trzy?'
+    state: { porcje: 0, obrot: 20 }
+  - title: Pierwszy ostrosłup
+    text: 'Piasek rozlał się płasko po dnie. Graniastosłup jest daleki od pełnego.'
+    state: { porcje: 1, obrot: 20 }
+  - title: Drugi ostrosłup
+    text: 'Gdyby ostrosłup był połową graniastosłupa, teraz naczynie byłoby pełne. A nie jest.'
+    state: { porcje: 2, obrot: 20 }
+  - title: Trzeci ostrosłup
+    text: 'Dopiero teraz piasek sięga po brzeg. Ostrosłup to **jedna trzecia** graniastosłupa o tej samej podstawie i wysokości.'
+    state: { porcje: 3, obrot: 20 }
+parts:
+  - id: ostroslupy
+    name: Ostrosłup – miarka
+    text: 'Ma taką samą podstawę i taką samą wysokość jak graniastosłup obok. Odwrócony wierzchołkiem w dół służy za miarkę piasku.'
+  - id: graniastoslup
+    name: Graniastosłup
+    text: 'Jego objętość to $P_p \cdot H$. Mieści dokładnie trzy takie ostrosłupy.'
+  - id: piasek
+    name: Piasek
+    text: 'Każda porcja to objętość jednego ostrosłupa. Po każdej poziom podnosi się o jedną trzecią wysokości.'
+  - id: wysokosc
+    name: Wspólna wysokość H
+    text: 'Pionowa wysokość – ta sama dla obu brył.'
+```
+
 Na płaszczyźnie (w 2D) trójkąt zajmuje dokładnie **połowę** prostokąta o tej samej podstawie i wysokości, więc wiele osób odruchowo strzela: „dwa razy!”. Kiedy jednak naprawdę przeprowadzisz to doświadczenie, czeka niespodzianka: po dwóch przesypaniach graniastosłup wciąż nie jest pełny – do zapełnienia po brzeg potrzeba **dokładnie trzech** ostrosłupów!
 
 Dlaczego w przestrzeni trójwymiarowej pojawia się właśnie **$\frac{1}{3}$**, a nie $\frac{1}{2}$? Zobacz to na własne oczy dzięki sześcianowi!
 
 ## Skąd się bierze jedna trzecia? Dwa dowody na wyobraźnię
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Sześcian z sześciu i z trzech ostrosłupów
+caption: 'Suwak rozsuwa ostrosłupy, z których złożony jest sześcian o krawędzi $a$. Przeciągnij bryłę, żeby obejrzeć ją z innej strony. Kolory tylko odróżniają kawałki.'
+height: 460
+params: { widok: szesc, obrot: -30, pochyl: 24, etap: 0 }
+controls:
+  - id: widok
+    label: Podział
+    type: choice
+    value: szesc
+    options:
+      - { value: szesc, label: 6 ostrosłupów }
+      - { value: trzy, label: 3 ostrosłupy }
+  - { id: rozsun, label: Rozsuń, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: -30, unit: '°' }
+steps:
+  - title: Sześcian o krawędzi a
+    text: 'Jego objętość to $a^3$. W środku wnętrza zaznaczamy punkt i łączymy go ze wszystkimi narożnikami.'
+    state: { widok: szesc, rozsun: 0, obrot: -30, etap: 0, jeden: false }
+  - title: Sześć piramidek
+    text: 'Sześcian rozpada się na **6 jednakowych** ostrosłupów prawidłowych czworokątnych – po jednym na każdej ścianie.'
+    state: { widok: szesc, rozsun: 85, obrot: -30, etap: 0, jeden: false }
+  - title: Jeden z sześciu
+    text: 'Podstawa to ściana sześcianu, a wierzchołek leży w środku sześcianu – więc wysokość to **połowa krawędzi**.'
+    state: { widok: szesc, rozsun: 0, obrot: -30, etap: 1, jeden: true }
+  - title: Jedna szósta zamienia się w jedną trzecią
+    text: '$\frac{1}{6}a^3$ zapisujemy jako $\frac{1}{3} \cdot a^2 \cdot \frac{a}{2}$ – czyli $\frac{1}{3}$ pola podstawy razy wysokość.'
+    state: { widok: szesc, rozsun: 0, obrot: -30, etap: 2, jeden: true }
+  - title: Drugi sposób – wierzchołek w narożniku
+    text: 'Teraz wspólnym wierzchołkiem jest **narożnik** sześcianu. Podstawami są trzy ściany, które go nie dotykają.'
+    state: { widok: trzy, rozsun: 0, obrot: -30, etap: 0, jeden: false }
+  - title: Trzy przystające ostrosłupy
+    text: 'Każdy ma podstawę $a^2$ i wysokość równą **całej** krawędzi: $H = a$ (limonkowa krawędź stoi prostopadle do podstawy).'
+    state: { widok: trzy, rozsun: 85, obrot: -30, etap: 1, jeden: false }
+  - title: Stąd jedna trzecia
+    text: 'Trzy jednakowe bryły wypełniają sześcian, więc każda ma objętość $\frac{1}{3}a^3$.'
+    state: { widok: trzy, rozsun: 0, obrot: -30, etap: 2, jeden: false }
+parts:
+  - id: ostroslupy
+    name: Ostrosłupy
+    text: 'Jednakowe kawałki, z których składa się sześcian: 6 (wierzchołek w środku) albo 3 (wierzchołek w narożniku).'
+  - id: graniastoslup
+    name: Sześcian
+    text: 'Graniastosłup o krawędzi $a$ i objętości $a^3$.'
+  - id: wysokosc
+    name: Wysokość ostrosłupa
+    text: 'Przy 6 kawałkach $H = \frac{a}{2}$, przy 3 kawałkach $H = a$.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'W obu podziałach wychodzi ten sam wzór: $V = \frac{1}{3} P_p \cdot H$.'
+```
 
 ### Sposób 1 – sześcian rozcięty na 6 piramidek zbiegających się w środku
 
@@ -73,6 +163,45 @@ Zaprojektowana przez architekta Ieoh Ming Peia i otwarta w 1989 roku szklana pir
    $$V = \frac{1}{3} \cdot 1225 \cdot 21 = 1225 \cdot 7 = 8575\ \text{m}^3.$$
 
 *Porównanie skali:* piramida Cheopsa jest „tylko” ok. $7$ razy wyższa od piramidy w Luwrze, ale jej objętość jest aż ponad **$300$ razy większa** ($2\,592\,100 : 8575 \approx 302$)! W trzech wymiarach objętość rośnie proporcjonalnie do sześcianu skali ($7^3 = 343$).
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Dach wieży: najpierw H, potem objętość'
+caption: 'Liczby z Przykładu 3: $a = 8\ \text{m}$, $h_b = 5\ \text{m}$. Przeciągnij bryłę albo użyj suwaka, żeby ją obrócić.'
+height: 460
+params: { a: 8, dane: hb, hb: 5, jedn: m, pokaz: 'H,hb' }
+controls:
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Co znamy?
+    text: 'Krawędź podstawy $a$ i fioletową wysokość ściany bocznej $h_b$ – tę da się zmierzyć na dachu. Do objętości potrzebna jest jednak limonkowa $H$.'
+    state: { obrot: 30, trojkat: 0, pokaz: 'H,hb', licz: brak }
+  - title: Trójkąt 1 od tyłu
+    text: 'Szukamy przyprostokątnej, więc od kwadratu $h_b$ odejmujemy kwadrat połowy boku.'
+    state: { obrot: 60, trojkat: 1, szukane: H, pokaz: 'H,hb', licz: brak }
+  - title: Pole podstawy
+    text: 'Podłoga strychu to kwadrat o boku $8\ \text{m}$.'
+    state: { obrot: 30, trojkat: 0, pokaz: 'H', licz: objetosc, etap: 1 }
+  - title: Objętość
+    text: 'Jedna trzecia pola podstawy razy **wysokość bryły** $H$ – nie $h_b$.'
+    state: { obrot: 30, trojkat: 0, pokaz: 'H', licz: objetosc, etap: 3 }
+parts:
+  - id: wysokosc
+    name: Wysokość ostrosłupa H
+    text: 'Odcinek $SO$ – biegnie **wewnątrz** bryły, prostopadle do podstawy, i spada na jej środek $O$. To z nią liczymy objętość.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Odcinek $SM$ – leży **na ścianie bocznej** i spada pod kątem prostym na środek $M$ krawędzi podstawy. To z nią liczymy pole boczne.'
+  - id: podstawa
+    name: Podstawa
+    text: 'Wielokąt foremny. Ostrosłup ma tylko **jedną** podstawę – jej pole to $P_p$.'
+  - id: trojkat
+    name: Trójkąt prostokątny
+    text: 'Podświetlony w bryle i narysowany obok „na płasko”. Dwa boki znasz, trzeci liczysz z twierdzenia Pitagorasa.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczby policzone z wymiarów tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
+```
 
 ### Przykład 3 – Dach czterospadowy i zadanie odwrotne
 

@@ -28,6 +28,49 @@ title: Ostrosłup prawidłowy i czworościan foremny
 text: '**Ostrosłup prawidłowy** to ostrosłup, który spełnia dwa warunki naraz: (1) jego podstawą jest **wielokąt foremny** (trójkąt równoboczny, kwadrat, sześciokąt foremny itd.), (2) jego wysokość spada dokładnie na **środek podstawy** (czyli środek okręgu opisanego i wpisanego w tę podstawę). Dzięki temu wszystkie jego krawędzie boczne są równe, a wszystkie ściany boczne są przystającymi trójkątami równoramiennymi. Szczególnym ostrosłupem prawidłowym trójkątnym jest **czworościan foremny** – ma on wszystkie 6 krawędzi równe, a każda z jego 4 ścian jest identycznym trójkątem równobocznym!'
 ```
 
+```scene
+model: matematyka/graniastoslup-czy-ostroslup
+title: Trzy ostrosłupy prawidłowe – policz ściany, krawędzie i wierzchołki
+caption: 'Podstawa jest błękitna, ściany boczne fioletowe, krawędzie boczne limonkowe. Proporcje modelu są umowne (w czworościanie foremnym wszystkie krawędzie byłyby równe).'
+height: 460
+params: { rodzaj: ostroslup }
+controls:
+  - { id: n, label: Boki podstawy, type: slider, min: 3, max: 8, step: 1, value: 4 }
+  - { id: rozloz, label: Rozłóż siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+steps:
+  - title: Ostrosłup prawidłowy czworokątny
+    text: 'W podstawie leży **kwadrat** – wielokąt foremny. Wierzchołek stoi dokładnie nad środkiem podstawy, więc wszystkie krawędzie boczne są równe.'
+    state: { n: 4, rozloz: 0, licz: brak }
+  - title: Ściany
+    text: 'Jedna podstawa i tyle trójkątnych ścian bocznych, ile boków ma podstawa: $1 + 4 = 5$, czyli $n + 1$.'
+    state: { n: 4, rozloz: 0, licz: sciany }
+  - title: Krawędzie
+    text: 'Cztery krawędzie podstawy i cztery krawędzie boczne: $4 + 4 = 8$, czyli $2n$.'
+    state: { n: 4, rozloz: 0, licz: krawedzie }
+  - title: Wierzchołki
+    text: 'Cztery narożniki podstawy i jeden wierzchołek na górze: $4 + 1 = 5$, czyli $n + 1$.'
+    state: { n: 4, rozloz: 0, licz: wierzcholki }
+  - title: Ostrosłup prawidłowy trójkątny
+    text: 'Teraz w podstawie leży **trójkąt równoboczny**. Gdy dodatkowo wszystkie krawędzie są równe, bryła nazywa się **czworościan foremny**.'
+    state: { n: 3, rozloz: 0, licz: brak }
+  - title: Twoja kolej – sześciokątny
+    text: 'Liczniki są schowane. Policz ze wzorów $n + 1$, $2n$ i $n + 1$, ile ścian, krawędzi i wierzchołków ma ten ostrosłup – i sprawdź w tabeli poniżej.'
+    state: { n: 6, rozloz: 0, licz: brak, liczniki: false }
+parts:
+  - id: podstawy
+    name: Podstawa
+    text: 'Wielokąt foremny: trójkąt równoboczny, kwadrat, sześciokąt foremny… Ostrosłup ma tylko jedną podstawę.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Przystające trójkąty równoramienne. Jest ich $n$ – tyle, ile boków ma podstawa.'
+  - id: krawedzie
+    name: Krawędzie
+    text: 'Jasne to krawędzie podstawy, limonkowe – krawędzie boczne. Razem $2n$.'
+  - id: wierzcholki
+    name: Wierzchołki
+    text: '$n$ narożników podstawy i jeden wierzchołek ostrosłupa – razem $n + 1$.'
+```
+
 Sprawdź, gdzie leży **spodek wysokości** (czyli punkt $O$, w którym pionowy maszt dotyka podłogi) w trzech najważniejszych ostrosłupach prawidłowych:
 
 | rodzaj ostrosłupa prawidłowego | podstawa | spodek wysokości $O$ | ścian bocznych | wszystkich ścian | krawędzi | wierzchołków |
@@ -46,6 +89,67 @@ text: 'Jeśli położysz **czworościan foremny** (na przykład czterostronną k
 ## Wysokość bryły H kontra wysokość ściany bocznej hb
 
 To najważniejsze rozróżnienie w całym rozdziale. Przyjrzyj się schematowi ostrosłupa prawidłowego czworokątnego $ABCDS$ z wierzchołkiem $S$, środkiem podstawy $O$ i środkiem przedniej krawędzi $M$:
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Maszt, zamek i szew: H, hb i k w jednym ostrosłupie'
+caption: 'Przeciągnij bryłę w bok albo użyj suwaka, żeby ją obrócić. Przykład: krawędź podstawy $a = 6\ \text{cm}$, wysokość $H = 4\ \text{cm}$. Rysunek dopasowuje się do okna, liczby są policzone z wymiarów.'
+height: 460
+params: { jedn: cm, licz: odcinki, nierownosc: true, pokaz: 'H,hb,k,r' }
+controls:
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '4'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: a, label: Krawędź podstawy a, type: slider, min: 4, max: 12, step: 1, value: 6, unit: cm }
+  - { id: H, label: Wysokość H, type: slider, min: 2, max: 10, step: 1, value: 4, unit: cm }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Maszt – wysokość ostrosłupa H
+    text: 'Limonkowy odcinek $SO$ biegnie **przez wnętrze** bryły, pionowo, i spada na środek podstawy $O$. To najkrótsza droga z wierzchołka na podstawę.'
+    state: { n: '4', a: 6, H: 4, obrot: 30, pokaz: 'H', licz: brak, trojkat: 0 }
+  - title: Zamek – wysokość ściany bocznej
+    text: 'Fioletowy odcinek $SM$ leży **na ścianie bocznej** i spada na środek $M$ krawędzi podstawy. Obróć bryłę: $h_b$ nigdy nie wchodzi do środka.'
+    state: { n: '4', a: 6, H: 4, obrot: 30, pokaz: 'H,hb', licz: brak, trojkat: 0 }
+  - title: Szew – krawędź boczna k
+    text: 'Biały, pogrubiony odcinek $SA$ łączy wierzchołek z **narożnikiem** podstawy. Trzy różne odcinki wychodzą z tego samego punktu $S$.'
+    state: { n: '4', a: 6, H: 4, obrot: 30, pokaz: 'H,hb,k', licz: brak, trojkat: 0 }
+  - title: 'Dlaczego hb > H?'
+    text: 'W trójkącie $SOM$ kąt prosty jest przy $O$. $H$ to przyprostokątna, a $h_b$ – **przeciwprostokątna**, czyli najdłuższy bok. Tutaj $h_b^2 = 4^2 + 3^2$.'
+    state: { n: '4', a: 6, H: 4, obrot: 60, pokaz: 'H,hb', licz: brak, trojkat: 1 }
+  - title: 'Dlaczego k > hb?'
+    text: 'Na ścianie bocznej leży trójkąt $SMA$ z kątem prostym przy $M$ (po drugiej stronie jest taki sam trójkąt $SMB$). Teraz $h_b$ jest przyprostokątną, a $k$ – przeciwprostokątną.'
+    state: { n: '4', a: 6, H: 4, obrot: 10, pokaz: 'hb,k', licz: brak, trojkat: 3 }
+  - title: Złota nierówność
+    text: 'Razem: $H < h_b < k$. Zmieniaj suwakami $a$ i $H$ oraz kształt podstawy – nierówność nie pęka nigdy.'
+    state: { n: '4', a: 6, H: 4, obrot: 30, pokaz: 'H,hb,k,r', licz: odcinki, nierownosc: true, trojkat: 0 }
+parts:
+  - id: wysokosc
+    name: Wysokość ostrosłupa H
+    text: 'Odcinek $SO$ – biegnie **wewnątrz** bryły, prostopadle do podstawy, i spada na jej środek $O$. To z nią liczymy objętość.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Odcinek $SM$ – leży **na ścianie bocznej** i spada pod kątem prostym na środek $M$ krawędzi podstawy. To z nią liczymy pole boczne.'
+  - id: krawedz-boczna
+    name: Krawędź boczna k
+    text: 'Odcinek $SA$ – łączy wierzchołek ostrosłupa z narożnikiem podstawy. Najdłuższy z trzech odcinków wychodzących z $S$.'
+  - id: polowa-boku
+    name: Odcinek OM
+    text: 'Ze środka podstawy do środka boku. W kwadracie to **połowa boku** $\frac{a}{2}$ (promień okręgu wpisanego w podstawę).'
+  - id: podstawa
+    name: Podstawa
+    text: 'Wielokąt foremny. Ostrosłup ma tylko **jedną** podstawę – jej pole to $P_p$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Przystające trójkąty równoramienne o podstawie $a$ i wysokości $h_b$. Jest ich tyle, ile boków ma podstawa.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczby policzone z wymiarów tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
+```
 
 ```text
                        S (wierzcholek / czubek)

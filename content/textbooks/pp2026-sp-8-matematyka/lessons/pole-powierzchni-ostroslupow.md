@@ -14,6 +14,51 @@ keywords: [pole powierzchni ostrosłupa, pole boczne ostrosłupa, siatka ostros�
 
 Wyobraź sobie, że musisz pokryć blachodachówką czterospadowy dach zabytkowej wieży albo wyciąć z brystolu ozdobną piramidkę na prezent. Ile materiału potrzeba? Podobnie jak w graniastosłupach, rozcinamy ostrosłup wzdłuż krawędzi bocznych i rozkładamy ściany płasko na stole.
 
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: Rozetnij i rozłóż – siatka ostrosłupa
+caption: 'Suwak rozkłada ściany boczne na płasko, a widok przechodzi do widoku z góry. Podstawa jest błękitna, ściany boczne fioletowe.'
+height: 460
+params: { a: 6, H: 5, pokaz: '', litery: false }
+controls:
+  - { id: rozloz, label: Rozłóż siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - id: n
+    label: Podstawa
+    type: choice
+    value: '4'
+    options:
+      - { value: '3', label: trójkąt }
+      - { value: '4', label: kwadrat }
+      - { value: '6', label: sześciokąt }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Ostrosłup przed rozcięciem
+    text: 'Ostrosłup prawidłowy czworokątny. Rozetniemy go wzdłuż **krawędzi bocznych** – tych, które schodzą się w wierzchołku.'
+    state: { n: '4', rozloz: 0, obrot: 30, pokaz: '' }
+  - title: Ściany się odchylają
+    text: 'Każda ściana boczna obraca się wokół swojej krawędzi podstawy – jak płatek kwiatu.'
+    state: { n: '4', rozloz: 55, obrot: 30, pokaz: '' }
+  - title: Otwarty kwiat
+    text: 'Na płasko: **jedna** podstawa w środku i przy każdym jej boku jeden trójkąt równoramienny.'
+    state: { n: '4', rozloz: 100, obrot: 0, pokaz: '' }
+  - title: Która wysokość leży na siatce?
+    text: 'Wysokością trójkąta jest fioletowe $h_b$ – wysokość **ściany bocznej**. Wysokości bryły $H$ na siatce w ogóle nie ma, bo biegła wewnątrz.'
+    state: { n: '4', rozloz: 100, obrot: 0, pokaz: 'hb' }
+  - title: Inna podstawa, ten sam pomysł
+    text: 'Trójkąt w podstawie daje 3 płatki, sześciokąt – 6. Zawsze $n$ jednakowych trójkątów o podstawie $a$ i wysokości $h_b$.'
+    state: { n: '6', rozloz: 100, obrot: 0, pokaz: 'hb' }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Wielokąt foremny. Ostrosłup ma tylko **jedną** podstawę – jej pole to $P_p$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Przystające trójkąty równoramienne o podstawie $a$ i wysokości $h_b$. Jest ich tyle, ile boków ma podstawa.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Odcinek $SM$ – leży **na ścianie bocznej** i spada pod kątem prostym na środek $M$ krawędzi podstawy. To z nią liczymy pole boczne.'
+```
+
 Co powstaje? **Gwiazda przypominająca otwarty kwiat!** W samym środku leży **jedna** podstawa (wielokąt foremny), a do każdego jej boku przyklejony jest jeden **trójkąt równoramienny** – ściana boczna o podstawie $a$ i wysokości $h_b$.
 
 ```text
@@ -59,6 +104,52 @@ Zobacz porównanie wzorów dla najczęściej spotykanych ostrosłupów prawidło
 | sześciokątny ($n = 6$) | $6 \cdot \dfrac{a^2\sqrt{3}}{4} = \dfrac{3a^2\sqrt{3}}{2}$ | $6 \cdot \dfrac{a \cdot h_b}{2} = 3a h_b$ | $6$ identycznych trójkątów bocznych |
 
 ## Cztery wzorcowe przykłady krok po kroku
+
+```scene
+model: matematyka/przekroje-graniastoslupa-i-ostroslupa
+title: 'Od H do hb, od hb do pola'
+caption: 'Liczby z Przykładu 1: $a = 12\ \text{cm}$, $H = 8\ \text{cm}$. Obróć bryłę (przeciągnij ją albo użyj suwaka) i rozłóż ją na siatkę.'
+height: 480
+params: { a: 12, H: 8, jedn: cm, pokaz: 'H,hb', licz: pole }
+controls:
+  - { id: rozloz, label: Rozłóż siatkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: '%' }
+  - { id: obrot, label: Obrót bryły, type: slider, min: -180, max: 180, step: 5, value: 30, unit: '°' }
+steps:
+  - title: Do pola potrzebne jest hb
+    text: 'Znamy $H$, ale ściana boczna ma wysokość $h_b$. Trójkąt 1: przyprostokątne $H = 8$ i $\frac{a}{2} = 6$.'
+    state: { rozloz: 0, obrot: 60, trojkat: 1, pokaz: 'H,hb' }
+  - title: Rozkładamy siatkę
+    text: 'Jeden kwadrat i cztery trójkąty o podstawie $12$ i wysokości $h_b = 10$.'
+    state: { rozloz: 100, obrot: 0, trojkat: 0, pokaz: 'hb', licz: brak }
+  - title: Pole podstawy
+    text: 'Błękitny kwadrat o boku $a$.'
+    state: { rozloz: 100, obrot: 0, trojkat: 0, pokaz: 'hb', licz: pole, etap: 1 }
+  - title: Pole boczne
+    text: 'Cztery fioletowe trójkąty, każdy o polu $\frac{12 \cdot 10}{2} = 60$.'
+    state: { rozloz: 100, obrot: 0, trojkat: 0, pokaz: 'hb', licz: pole, etap: 2 }
+  - title: Pole całkowite
+    text: 'Dodajemy **jedną** podstawę i cztery ściany boczne.'
+    state: { rozloz: 100, obrot: 0, trojkat: 0, pokaz: 'hb', licz: pole, etap: 3 }
+  - title: Złóż z powrotem
+    text: 'Siatka zamyka się w ostrosłup. Pole powierzchni się nie zmienia – to ta sama kartka.'
+    state: { rozloz: 0, obrot: 30, trojkat: 0, pokaz: 'H,hb', licz: pole, etap: 3 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: 'Wielokąt foremny. Ostrosłup ma tylko **jedną** podstawę – jej pole to $P_p$.'
+  - id: sciany-boczne
+    name: Ściany boczne
+    text: 'Przystające trójkąty równoramienne o podstawie $a$ i wysokości $h_b$. Jest ich tyle, ile boków ma podstawa.'
+  - id: wysokosc-sciany
+    name: Wysokość ściany bocznej
+    text: 'Odcinek $SM$ – leży **na ścianie bocznej** i spada pod kątem prostym na środek $M$ krawędzi podstawy. To z nią liczymy pole boczne.'
+  - id: wysokosc
+    name: Wysokość ostrosłupa H
+    text: 'Odcinek $SO$ – biegnie **wewnątrz** bryły, prostopadle do podstawy, i spada na jej środek $O$. To z nią liczymy objętość.'
+  - id: obliczenia
+    name: Rachunek
+    text: 'Liczby policzone z wymiarów tej bryły. Długości z pierwiastkiem są zapisane dokładnie i w przybliżeniu.'
+```
 
 ### Przykład 1 – ostrosłup prawidłowy czworokątny (dane a i H)
 
