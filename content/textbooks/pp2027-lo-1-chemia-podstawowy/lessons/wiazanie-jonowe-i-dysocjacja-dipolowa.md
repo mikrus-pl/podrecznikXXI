@@ -63,6 +63,67 @@ Taka budowa wyjaśnia wszystkie charakterystyczne cechy związków jonowych:
 
 Teraz możemy rozwiązać zagadkę ze wstępu. Z poprzedniego rozdziału wiesz, że cząsteczka wody ($\text{H}_2\text{O}$) ma budowę kątową ($104{,}5^\circ$), a atom tlenu jest znacznie bardziej elektroujemny od atomów wodoru. Dzięki temu cząsteczka wody jest **dipolem elektrycznym**: po stronie atomu tlenu gromadzi się cząstkowy ładunek ujemny ($\delta^-$), a po stronie atomów wodoru cząstkowy ładunek dodatni ($\delta^+$).
 
+```scene
+model: chemia/hydratacja-jonow
+title: Jak dipole wody rozbierają kryształ soli
+caption: 'Model płaski i umowny: prawdziwy kryształ jest trójwymiarowy, a cząsteczek wody jest nieporównanie więcej. Mniejsze kółka ze znakiem + to kationy, większe ze znakiem − to aniony.'
+height: 480
+controls:
+  - id: sol
+    label: Sól
+    type: choice
+    value: NaCl
+    options: [{ value: NaCl, label: NaCl }, { value: CuSO4, label: CuSO₄ }]
+  - { id: obwod, label: Elektrody i żarówka, type: toggle, value: false }
+steps:
+  - title: Kryształ wpada do wody
+    text: 'Wycinek kryształu $\text{NaCl}$: kationy $\text{Na}^+$ i aniony $\text{Cl}^-$ ułożone na przemian. Wokół krążą cząsteczki wody – każda to mały dipol. Naciśnij **Wrzuć sól**, żeby zobaczyć cały przebieg, albo idź dalej krok po kroku.'
+    state: { sol: NaCl, obwod: false, start: 0 }
+  - title: Dipole się ustawiają
+    text: 'Przy jonach na brzegu kryształu cząsteczki wody obracają się: **tlenem ($\delta^-$) do kationów**, a **wodorami ($\delta^+$) do anionów**.'
+    state: { sol: NaCl, obwod: false, start: 0.26 }
+  - title: Jon wyrwany z sieci
+    text: 'Jeden dipol jest za słaby, ale kilka naraz wygrywa z przyciąganiem sieci. Pierwsze odrywają się jony z narożników – trzyma je najmniej sąsiadów. Wyrwany jon od razu otacza **otoczka hydratacyjna**.'
+    state: { sol: NaCl, obwod: false, start: 0.4 }
+  - title: Kryształ zniknął
+    text: 'Wszystkie jony są rozproszone w roztworze, każdy w swojej otoczce z dipoli wody. Zaszła **dysocjacja elektrolityczna**: $\text{NaCl} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{Cl}^-$.'
+    state: { sol: NaCl, obwod: false, start: 1 }
+  - title: Kryształ nie przewodzi
+    text: 'Zanurzamy elektrody połączone z baterią i żarówką. Dopóki jony siedzą w sieci krystalicznej, nie mogą się przemieszczać – żarówka **nie świeci**.'
+    state: { sol: NaCl, obwod: true, start: 0 }
+  - title: Roztwór przewodzi
+    text: 'Swobodne, uwodnione jony są nośnikami ładunku: kationy wędrują do elektrody ujemnej, aniony do dodatniej. Żarówka **świeci** – roztwór jest elektrolitem.'
+    state: { sol: NaCl, obwod: true, start: 1 }
+  - title: 'Twoja kolej: siarczan(VI) miedzi(II)'
+    text: 'Wrzuć kryształ $\text{CuSO}_4$ i zatrzymaj animację w połowie. Którą stroną dipole wody zwracają się do $\text{Cu}^{2+}$, a którą do $\text{SO}_4^{2-}$? Anion $\text{SO}_4^{2-}$ przechodzi do roztworu w całości.'
+    state: { sol: CuSO4, obwod: false, start: 0 }
+parts:
+  - id: krysztal
+    name: Sieć krystaliczna
+    text: 'Kationy i aniony ułożone na przemian, trzymane przyciąganiem elektrostatycznym we wszystkich kierunkach. W krysztale jony tylko drgają w miejscu.'
+  - id: kation
+    name: Kation
+    text: 'Jon dodatni (np. $\text{Na}^+$, $\text{Cu}^{2+}$). Dipole wody zwracają się do niego biegunem ujemnym – atomem tlenu.'
+  - id: anion
+    name: Anion
+    text: 'Jon ujemny (np. $\text{Cl}^-$, $\text{SO}_4^{2-}$). Dipole wody zwracają się do niego biegunem dodatnim – atomami wodoru.'
+  - id: woda
+    name: Cząsteczki wody
+    text: 'Czerwony atom tlenu i dwa jasne atomy wodoru. Dopóki są daleko od jonów, ustawione są bezładnie.'
+  - id: dipol
+    name: Dipol wody
+    text: 'Cząsteczka wody ma dwa bieguny: $\delta^-$ przy tlenie i $\delta^+$ przy wodorach.'
+  - id: otoczka
+    name: Otoczka hydratacyjna
+    text: 'Warstwa zorientowanych dipoli wody wokół jonu. Izoluje jony od siebie i utrudnia im ponowne połączenie się w kryształ.'
+  - id: rownanie
+    name: Równanie dysocjacji
+    text: 'Nad strzałką wzór rozpuszczalnika. Suma ładunków jonów po prawej stronie jest równa zero – tak jak ładunek kryształu.'
+  - id: obwod
+    name: Elektrody, bateria i żarówka
+    text: 'Prosty miernik przewodnictwa: żarówka świeci tylko wtedy, gdy między elektrodami mogą się poruszać nośniki ładunku – swobodne jony.'
+```
+
 Gdy kryształ związku jonowego wpada do wody, natychmiast otaczają go miliardy ruchliwych dipoli wody. Jedna cząsteczka wody ma niewielkie ładunki cząstkowe i sama nie wyrwałaby jonu z kryształu – ale **wiele dipoli działających wspólnie** wygrywa z przyciąganiem w sieci krystalicznej!
 
 ```text

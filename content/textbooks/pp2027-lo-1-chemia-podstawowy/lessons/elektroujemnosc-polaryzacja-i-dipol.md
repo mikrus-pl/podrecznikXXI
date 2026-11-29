@@ -40,6 +40,56 @@ Oto wartości elektroujemności w skali Paulinga dla najważniejszych niemetali,
 
 ## Polaryzacja wiązania: liczymy ΔE i stawiamy δ⁺ oraz δ⁻
 
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Przeciąganie wspólnej pary – suwak ΔE
+caption: 'Niebieska chmura to wspólna para elektronów. Rysunek jest umowny: pokazuje kierunek i stopień przesunięcia, nie prawdziwe rozmiary atomów.'
+height: 460
+params: { tryb: polaryzacja }
+controls:
+  - id: para
+    label: Wiązanie
+    type: choice
+    value: HH
+    options: [{ value: HH, label: H–H }, { value: CH, label: C–H }, { value: CO, label: C=O }, { value: HCl, label: H–Cl }, { value: OH, label: O–H }, { value: NaCl, label: Na i Cl }]
+  - { id: de, label: ΔE, type: slider, min: 0, max: 3.3, step: 0.1, value: 0 }
+steps:
+  - title: Dwa jednakowe atomy
+    text: 'W cząsteczce $\text{H}_2$ oba atomy ciągną wspólną parę z tą samą siłą: $\Delta E = 0$. Chmura elektronowa leży dokładnie pośrodku – wiązanie **niespolaryzowane**.'
+    state: { para: HH, de: 0 }
+  - title: Prawie remis
+    text: 'Węgiel ciągnie odrobinę mocniej niż wodór: $\Delta E = 2{,}5 - 2{,}2 = 0{,}3$. Przesunięcie jest tak małe, że wiązanie $\text{C}-\text{H}$ uznajemy za praktycznie niespolaryzowane.'
+    state: { para: CH, de: 0.3 }
+  - title: Chmura się przesuwa
+    text: 'Tlen jest wyraźnie bardziej elektroujemny od węgla: $\Delta E = 0{,}9$. Wspólna para przebywa bliżej tlenu, więc przy tlenie pojawia się $\delta^-$, a przy węglu $\delta^+$. To wiązanie **spolaryzowane**.'
+    state: { para: CO, de: 0.9 }
+  - title: Im większa różnica, tym silniej
+    text: 'W wiązaniu $\text{O}-\text{H}$ różnica wynosi już $1{,}2$. Chmura jest mocno przesunięta ku tlenowi, ale para nadal jest **wspólna** – ładunki $\delta^+$ i $\delta^-$ to tylko ułamki ładunku elektronu.'
+    state: { para: OH, de: 1.2 }
+  - title: Za progiem 1,7
+    text: 'Sód i chlor różnią się elektroujemnością aż o ponad $2$. Chlor zabiera elektron w całości: zamiast $\delta^+$ i $\delta^-$ mamy pełne ładunki – **kation** i **anion**. To już wiązanie jonowe, które poznasz w kolejnym rozdziale.'
+    state: { para: NaCl, de: 2.2 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak $\Delta E$ powoli od zera. Przy jakiej wartości pojawiają się ładunki cząstkowe? Przy jakiej para przechodzi w całości do jednego atomu?'
+    state: { para: HH, de: 0 }
+parts:
+  - id: chmura
+    name: Wspólna para (chmura elektronowa)
+    text: 'Obszar, w którym przebywają elektrony wiązania. Im większa różnica elektroujemności, tym bardziej przesuwa się ku atomowi, który ciągnie mocniej.'
+  - id: atom-slabszy
+    name: Atom o mniejszej elektroujemności
+    text: 'Słabiej przyciąga wspólną parę. Elektrony częściowo się od niego odsuwają, więc zyskuje dodatni ładunek cząstkowy $\delta^+$.'
+  - id: atom-silniejszy
+    name: Atom o większej elektroujemności
+    text: 'Mocniej przyciąga wspólną parę. Po jego stronie gromadzi się nadmiar ładunku ujemnego: $\delta^-$.'
+  - id: ladunki
+    name: Ładunki cząstkowe
+    text: '$\delta^+$ i $\delta^-$ oznaczają tylko **ułamek** ładunku elementarnego – elektron nie został oddany. Dopiero przy $\Delta E \ge 1{,}7$ powstają jony z pełnymi ładunkami.'
+  - id: skala
+    name: Skala ΔE
+    text: 'Progi z lekcji: do $0{,}4$ wiązanie niespolaryzowane, między $0{,}4$ a $1{,}7$ spolaryzowane, od $1{,}7$ jonowe. To wskazówka, nie ostra granica.'
+```
+
 Aby sprawdzić, czy wspólna para elektronowa jest rozłożona symetrycznie, czy przesunięta ku jednemu z atomów, obliczamy **różnicę elektroujemności** obu związanych atomów:
 
 $$\Delta E = \lvert E_1 - E_2 \rvert$$
@@ -76,6 +126,60 @@ Sprawdźmy polaryzację wiązań w cząsteczkach, których wzory elektronowe ju�
 ## Wielka zagadka: dlaczego H₂O jest dipolem, a CO₂ nie?
 
 Spójrz uważnie na dwa wiersze z powyższej tabeli: w wodzie wiązania $\text{O}-\text{H}$ są spolaryzowane ($\Delta E = 1{,}2$), a w dwutlenku węgla wiązania $\text{C}=\text{O}$ również są spolaryzowane ($\Delta E = 0{,}9$). Wydawałoby się więc, że obie cząsteczki powinny być polarne! A jednak w przyrodzie **woda jest silnym dipolem elektrycznym, natomiast dwutlenek węgla jest cząsteczką niepolarną**.
+
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Woda i dwutlenek węgla – dodajemy przesunięcia ładunku
+caption: 'Żółte strzałki pokazują przesunięcie ładunku w każdym wiązaniu (od δ⁺ do δ⁻), limonkowa – ich sumę. Długości strzałek są umowne, proporcjonalne do ΔE.'
+height: 460
+params: { tryb: dipol }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: H2O
+    options: [{ value: H2O, label: H₂O }, { value: CO2, label: CO₂ }]
+  - { id: kat, label: Kąt między wiązaniami, type: slider, min: 100, max: 180, step: 0.5, value: 104.5, unit: "°" }
+  - { id: wektory, label: Przesunięcia w wiązaniach, type: toggle, value: true }
+  - { id: suma, label: Suma przesunięć, type: toggle, value: true }
+steps:
+  - title: Cząsteczka wody
+    text: 'Dwie wolne pary na tlenie odpychają pary wiążące i zginają cząsteczkę: kąt między wiązaniami $\text{O}-\text{H}$ to około $104{,}5^\circ$.'
+    state: { czasteczka: H2O, kat: 104.5, wektory: false, suma: false }
+    focus: wolne-pary
+  - title: Dwa przesunięcia ku tlenowi
+    text: 'Każde wiązanie $\text{O}-\text{H}$ jest spolaryzowane ($\Delta E = 1{,}2$): elektrony przesuwają się od wodoru do tlenu. Obie żółte strzałki celują w tę samą, „górną” stronę.'
+    state: { czasteczka: H2O, kat: 104.5, wektory: true, suma: false }
+  - title: Suma nie jest zerem
+    text: 'Strzałki ustawione pod kątem **dodają się**. Po stronie tlenu powstaje biegun $\delta^-$, po stronie wodorów – biegun $\delta^+$. Cząsteczka wody jest **dipolem**.'
+    state: { czasteczka: H2O, kat: 104.5, wektory: true, suma: true }
+    focus: wypadkowa
+  - title: Dwutlenek węgla
+    text: 'Tu też oba wiązania są spolaryzowane ($\Delta E = 0{,}9$) – każdy tlen ciągnie elektrony ku sobie. Ale na węglu nie ma wolnych par, więc cząsteczka jest **liniowa**: $180^\circ$.'
+    state: { czasteczka: CO2, kat: 180, wektory: true, suma: false }
+  - title: Remis w przeciąganiu liny
+    text: 'Dwa jednakowe przesunięcia w dokładnie przeciwne strony **znoszą się**. Cząsteczka $\text{CO}_2$ nie ma biegunów – jest **niepolarna**, choć jej wiązania są spolaryzowane.'
+    state: { czasteczka: CO2, kat: 180, wektory: true, suma: true }
+  - title: 'Twoja kolej: wyprostuj wodę'
+    text: 'To eksperyment myślowy. Przesuwaj suwak kąta od $104{,}5^\circ$ do $180^\circ$ i obserwuj limonkową strzałkę. Co by się stało z dipolem, gdyby woda była liniowa?'
+    state: { czasteczka: H2O, kat: 104.5, wektory: true, suma: true }
+parts:
+  - id: atom-centralny
+    name: Atom centralny
+    text: 'W wodzie to tlen (ma dwie wolne pary), w dwutlenku węgla – węgiel (nie ma żadnej). Od wolnych par atomu centralnego zależy kształt cząsteczki.'
+  - id: wolne-pary
+    name: Wolne pary tlenu
+    text: 'Dwie pary elektronów, które nie tworzą wiązań. Odpychają pary wiążące i wyginają cząsteczkę wody w kształt litery V.'
+  - id: wektory-wiazan
+    name: Przesunięcie ładunku w wiązaniu
+    text: 'Strzałka od $\delta^+$ do $\delta^-$, czyli ku atomowi bardziej elektroujemnemu. Im większe $\Delta E$, tym dłuższa.'
+  - id: wypadkowa
+    name: Suma przesunięć
+    text: 'Wynik dodania strzałek obu wiązań. Gdy nie jest zerem, cząsteczka ma dwa bieguny – jest dipolem. Przy $180^\circ$ jednakowe strzałki znoszą się.'
+  - id: kat-wiazan
+    name: Kąt między wiązaniami
+    text: 'W wodzie około $104{,}5^\circ$ (kształt kątowy), w dwutlenku węgla $180^\circ$ (kształt liniowy).'
+```
 
 Dlaczego? Ponieważ o **polarności całej cząsteczki** decydują zawsze **dwa czynniki naraz**:
 1. obecność wiązań spolaryzowanych,
@@ -133,6 +237,52 @@ done: Gotowe – możesz klasyfikować cząsteczki!
 ```
 
 ## Powrót do kranu i zapowiedź niezwykłej mocy wody
+
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Strużka wody i naelektryzowana pałeczka
+caption: 'Schemat doświadczenia z początku lekcji. Odchylenie strużki i rozmiary drobin są umowne.'
+height: 460
+params: { tryb: strumien }
+controls:
+  - { id: zblizenie, label: Zbliż pałeczkę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - id: ciecz
+    label: Ciecz
+    type: choice
+    value: woda
+    options: [{ value: woda, label: woda }, { value: olej, label: ciecz niepolarna }]
+  - { id: lupa, label: Pokaż drobiny, type: toggle, value: false }
+steps:
+  - title: Cienka strużka
+    text: 'Z kranu leci spokojna, cienka nitka wody. Naelektryzowana (ujemnie) pałeczka jest daleko – strużka spada pionowo.'
+    state: { zblizenie: 0, ciecz: woda, lupa: false }
+  - title: Zbliżamy pałeczkę
+    text: 'Pałeczka nie dotyka wody, a strużka wyraźnie **skręca w jej stronę**. Dlaczego, skoro cząsteczka wody jest elektrycznie obojętna?'
+    state: { zblizenie: 100, ciecz: woda, lupa: false }
+    focus: strumien
+  - title: Zajrzyjmy między drobiny
+    text: 'Każda cząsteczka wody to dipol. Przy ujemnej pałeczce dipole obracają się **biegunem $\delta^+$ (wodorami) w jej stronę**. Dodatni biegun jest bliżej pałeczki niż ujemny, więc przyciąganie wygrywa z odpychaniem.'
+    state: { zblizenie: 100, ciecz: woda, lupa: true }
+  - title: Ciecz niepolarna
+    text: 'Drobiny cieczy niepolarnej (np. oleju) nie mają biegunów – nie mają czym „złapać” pałeczki. Strużka leci prosto.'
+    state: { zblizenie: 100, ciecz: olej, lupa: true }
+  - title: Twoja kolej
+    text: 'Przesuwaj pałeczkę i patrz na drobiny wody. Kiedy ustawiają się równo, a kiedy bezładnie?'
+    state: { zblizenie: 40, ciecz: woda, lupa: true }
+parts:
+  - id: kran
+    name: Kran
+    text: 'Woda ma lecieć bardzo cienką, spokojną nitką – wtedy odchylenie widać najlepiej.'
+  - id: strumien
+    name: Strużka cieczy
+    text: 'Przerywana linia pokazuje tor bez pałeczki. Strużka wody odchyla się ku pałeczce, strużka cieczy niepolarnej – nie.'
+  - id: paleczka
+    name: Naelektryzowana pałeczka
+    text: 'Potarty grzebień, balonik albo pałeczka – tutaj z ładunkiem **ujemnym**. Nie dotyka wody.'
+  - id: lupa
+    name: Drobiny w powiększeniu
+    text: 'Cząsteczki wody: czerwony tlen to biegun $\delta^-$, jasne wodory – biegun $\delta^+$. Przy pałeczce obracają się wodorami w jej stronę.'
+```
 
 Teraz zagadka ze strumieniem wody staje się oczywista! Kiedy zbliżasz naelektryzowany (np. ujemnie) grzebień do strumyczka wody, miliardy maleńkich dipoli $\text{H}_2\text{O}$ natychmiast obracają się swoimi dodatnimi biegunami ($\delta^+$, czyli atomami wodoru) w stronę grzebienia. Ponieważ dodatni biegun jest nieco bliżej grzebienia niż ujemny biegun tlenu, przyciąganie przeważa nad odpychaniem i cały strumień zakrzywia się ku grzebieniowi!
 

@@ -32,6 +32,58 @@ Atomy pierwiastków z grup 1, 2, 16 i 17 są oddalone od najbliższego gazu szla
 | **16** | $\text{O, S}$ | 6 | przyjmuje $2\text{e}^-$ | $\text{O}^{2-}, \text{S}^{2-}$ | $\text{O}^{2-}$ jak $\text{Ne}$ ($K^2 L^8$); $\text{S}^{2-}$ jak $\text{Ar}$ ($K^2 L^8 M^8$) |
 | **17** | $\text{F, Cl, Br, I}$ | 7 | przyjmuje $1\text{e}^-$ | $\text{F}^-, \text{Cl}^-, \text{Br}^-, \text{I}^-$ | $\text{F}^-$ jak $\text{Ne}$; $\text{Cl}^-$ jak $\text{Ar}$; $\text{Br}^-$ jak $\text{Kr}$; $\text{I}^-$ jak $\text{Xe}$ |
 
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Metal oddaje, niemetal przyjmuje – droga do oktetu
+caption: 'Model powłokowy: kółko w środku to jądro z liczbą protonów, niebieskie kropki to elektrony na powłokach K, L, M. Rozmiary są umowne.'
+height: 470
+params: { tryb: jony }
+controls:
+  - id: para
+    label: Atomy
+    type: choice
+    value: NaCl
+    options: [{ value: NaCl, label: Na i Cl }, { value: MgO, label: Mg i O }, { value: LiF, label: Li i F }]
+  - { id: przekaz, label: Przekaż elektrony, type: toggle, value: false }
+steps:
+  - title: Sód i chlor
+    text: 'Atom sodu ma na ostatniej powłoce **1 elektron**, atom chloru – **7**. Sodowi łatwiej oddać jeden elektron niż dobrać siedem; chlorowi wystarczy jeden, żeby mieć oktet.'
+    state: { para: NaCl, przekaz: false }
+    focus: elektron-walencyjny
+  - title: Jeden elektron zmienia właściciela
+    text: 'Elektron walencyjny sodu przechodzi na powłokę walencyjną chloru. Sód ma teraz $11$ protonów i $10$ elektronów – jest kationem $\text{Na}^+$. Chlor ma $17$ protonów i $18$ elektronów – jest anionem $\text{Cl}^-$.'
+    state: { para: NaCl, przekaz: true }
+  - title: Jądra bez zmian
+    text: 'Liczby protonów w jądrach się nie zmieniły: sód pozostał sodem, chlor chlorem. Zmienił się tylko układ elektronów – $\text{Na}^+$ ma konfigurację neonu, a $\text{Cl}^-$ argonu.'
+    state: { para: NaCl, przekaz: true }
+    focus: jadro
+  - title: 'Magnez i tlen: dwa elektrony'
+    text: 'Magnez (grupa 2) ma dwa elektrony walencyjne, a tlenowi (grupa 16) brakuje dokładnie dwóch do oktetu.'
+    state: { para: MgO, przekaz: false }
+  - title: Oba jony jak neon
+    text: 'Po przekazaniu dwóch elektronów powstają $\text{Mg}^{2+}$ i $\text{O}^{2-}$. Oba mają po $10$ elektronów w układzie $K^2L^8$ – jak atom neonu.'
+    state: { para: MgO, przekaz: true }
+  - title: 'Twoja kolej: lit i fluor'
+    text: 'Zanim przekażesz elektron, przewidź: jakie jony powstaną i do których gazów szlachetnych będą podobne? Uwaga – jeden z nich będzie miał dublet, a nie oktet.'
+    state: { para: LiF, przekaz: false }
+parts:
+  - id: metal
+    name: Atom metalu
+    text: 'Ma mało elektronów walencyjnych (1 lub 2). Oddaje je i staje się dodatnim **kationem**.'
+  - id: niemetal
+    name: Atom niemetalu
+    text: 'Ma 6 lub 7 elektronów walencyjnych. Przyjmuje brakujące i staje się ujemnym **anionem**.'
+  - id: jadro
+    name: Jądro atomowe
+    text: 'Liczba w środku to liczba protonów. Podczas tworzenia jonów **nie zmienia się** – to ona decyduje, jaki to pierwiastek.'
+  - id: elektron-walencyjny
+    name: Elektrony walencyjne metalu
+    text: 'Elektrony z ostatniej powłoki. Tylko one wędrują między atomami w reakcjach chemicznych.'
+  - id: powloka-walencyjna
+    name: Powłoka walencyjna niemetalu
+    text: 'Po przyjęciu elektronów ma komplet 8 elektronów – oktet, jak u najbliższego gazu szlachetnego.'
+```
+
 Spójrz na powłoki elektronowe dla sodu, magnezu, tlenu i fluoru:
 - $\text{Na}$ ($K^2 L^8 M^1$) $\to$ $\text{Na}^+$ ($K^2 L^8$) $+ \text{e}^-$
 - $\text{Mg}$ ($K^2 L^8 M^2$) $\to$ $\text{Mg}^{2+}$ ($K^2 L^8$) $+ 2\text{e}^-$
@@ -70,6 +122,49 @@ Zwróć szczególną uwagę na różnicę w zapisie:
 Prześledźmy teraz powstawanie chlorku sodu z pierwiastków i spójrzmy, jak zmieniają się stopnie utlenienia:
 
 $$2\text{Na}^0 + \text{Cl}_2^0 \to 2\text{Na}^{+\text{I}} + 2\text{Cl}^{-\text{I}}$$
+
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Stopnie utlenienia przed reakcją i po niej
+caption: 'Ten sam model powłokowy, tym razem z „księgowością elektronów”. Atom chloru pochodzi z cząsteczki Cl₂, atom tlenu z cząsteczki O₂ – w formie elementarnej ich stopień utlenienia wynosi 0.'
+height: 470
+params: { tryb: jony, stopnie: true }
+controls:
+  - id: para
+    label: Atomy
+    type: choice
+    value: NaCl
+    options: [{ value: NaCl, label: Na i Cl }, { value: MgO, label: Mg i O }]
+  - { id: przekaz, label: Przekaż elektrony, type: toggle, value: false }
+  - { id: role, label: Pokaż role w reakcji, type: toggle, value: false }
+steps:
+  - title: Przed reakcją
+    text: 'Sód i chlor w formie elementarnej: oba mają stopień utlenienia **0**.'
+    state: { para: NaCl, przekaz: false, role: false }
+    focus: stopien-utlenienia
+  - title: Elektron przechodzi
+    text: 'Sód oddał elektron – jego stopień utlenienia **wzrósł** z $0$ do $+\text{I}$. Chlor przyjął elektron – jego stopień utlenienia **zmalał** z $0$ do $-\text{I}$.'
+    state: { para: NaCl, przekaz: true, role: false }
+  - title: Kto jest kim?
+    text: 'Oddawanie elektronów to **utlenianie**, przyjmowanie – **redukcja**. Role przypisujemy na krzyż: sód, który się utlenia, jest **reduktorem**; chlor, który się redukuje, jest **utleniaczem**.'
+    state: { para: NaCl, przekaz: true, role: true }
+  - title: 'Twoja kolej: magnez i tlen'
+    text: 'Przekaż elektrony i odczytaj stopnie utlenienia. Dopiero potem włącz „Pokaż role w reakcji” i sprawdź, czy dobrze wskazujesz utleniacz i reduktor.'
+    state: { para: MgO, przekaz: false, role: false }
+parts:
+  - id: metal
+    name: Atom metalu
+    text: 'Oddaje elektrony, więc jego stopień utlenienia rośnie – ulega **utlenianiu**.'
+  - id: niemetal
+    name: Atom niemetalu
+    text: 'Przyjmuje elektrony, więc jego stopień utlenienia maleje – ulega **redukcji**.'
+  - id: elektron-walencyjny
+    name: Przekazywane elektrony
+    text: 'Utlenianie i redukcja zawsze zachodzą razem: elektrony oddane przez jeden atom musi przyjąć drugi.'
+  - id: stopien-utlenienia
+    name: Stopień utlenienia
+    text: 'Dla pierwiastka w stanie wolnym wynosi $0$, dla jonu prostego jest równy jego ładunkowi. Zapisujemy go znakiem i liczbą rzymską, np. $+\text{II}$.'
+```
 
 Rozbijmy ten proces na dwa równoczesne zdarzenia:
 1. Każdy atom sodu **oddaje $1$ elektron**: $\text{Na}^0 \to \text{Na}^{+\text{I}} + \text{e}^-$. Jego stopień utlenienia **rośnie** (z $0$ do $+\text{I}$). Ten proces nazywamy **utlenianiem**.

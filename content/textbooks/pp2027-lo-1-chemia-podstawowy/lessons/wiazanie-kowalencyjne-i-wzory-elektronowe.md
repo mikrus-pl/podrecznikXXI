@@ -83,6 +83,66 @@ done: Algorytm gotowy do użycia!
 
 Zastosujmy ten czterokrokowy plan do wszystkich sześciu kluczowych cząsteczek: $\text{H}_2$, $\text{N}_2$, $\text{O}_2$, $\text{H}_2\text{O}$, $\text{CO}_2$ oraz $\text{CH}_4$. W każdym schemacie policz kropki lub kreski wokół poszczególnych atomów, aby upewnić się, że reguła dubletu i oktetu została spełniona.
 
+```scene
+model: chemia/wiazanie-kowalencyjne-i-dipol
+title: Od kropek do kresek – wzory elektronowe sześciu cząsteczek
+caption: 'Niebieskie kropki to elektrony walencyjne. Układ atomów jest taki jak we wzorze na kartce – wzór elektronowy pokazuje pary elektronów, a nie prawdziwy kształt cząsteczki.'
+height: 460
+params: { tryb: lewis }
+controls:
+  - id: czasteczka
+    label: Cząsteczka
+    type: choice
+    value: H2
+    options: [{ value: H2, label: H₂ }, { value: O2, label: O₂ }, { value: N2, label: N₂ }, { value: H2O, label: H₂O }, { value: CO2, label: CO₂ }, { value: CH4, label: CH₄ }]
+  - id: etap
+    label: Etap
+    type: choice
+    value: atomy
+    options: [{ value: atomy, label: osobne atomy }, { value: kropkowy, label: wzór kropkowy }, { value: kreskowy, label: wzór kreskowy }]
+  - { id: oktet, label: Policz elektrony przy atomach, type: toggle, value: false }
+steps:
+  - title: Dwa atomy wodoru
+    text: 'Każdy atom wodoru ma **1 elektron walencyjny**. Do dubletu (jak u helu) każdemu brakuje jednego.'
+    state: { czasteczka: H2, etap: atomy, oktet: false }
+  - title: Wspólna para
+    text: 'Atomy zbliżają się i kładą po jednym elektronie „na środek”. Powstaje **wspólna para** – wiązanie pojedyncze. Policz elektrony przy każdym atomie: wspólna para liczy się obu naraz, więc każdy wodór ma dublet.'
+    state: { czasteczka: H2, etap: kropkowy, oktet: true }
+    focus: wspolna-para
+  - title: 'Tlen: dwie wspólne pary'
+    text: 'Atom tlenu ma 6 elektronów walencyjnych – do oktetu brakuje mu **dwóch**. Dwa atomy tlenu uwspólniają więc po dwa elektrony: **wiązanie podwójne**. Reszta elektronów zostaje przy atomach jako **wolne pary**.'
+    state: { czasteczka: O2, etap: kropkowy, oktet: true }
+  - title: 'Azot: trzy wspólne pary'
+    text: 'Azotowi brakuje **trzech** elektronów, więc powstają trzy wspólne pary – **wiązanie potrójne**. Każdemu atomowi zostaje jedna wolna para.'
+    state: { czasteczka: N2, etap: kropkowy, oktet: true }
+  - title: 'Woda: wolne pary na tlenie'
+    text: 'Tlen łączy się z dwoma wodorami dwoma wiązaniami pojedynczymi. Cztery pozostałe elektrony tlenu to **dwie wolne pary** – zapamiętaj je, w następnej lekcji wygną cząsteczkę wody.'
+    state: { czasteczka: H2O, etap: kropkowy, oktet: true }
+    focus: wolna-para
+  - title: Dwutlenek węgla
+    text: 'Węglowi brakuje czterech elektronów: tworzy **dwa wiązania podwójne**, po jednym z każdym tlenem. Na węglu nie zostaje żadna wolna para, na każdym tlenie – po dwie.'
+    state: { czasteczka: CO2, etap: kropkowy, oktet: true }
+  - title: Kreska zamiast pary
+    text: 'We **wzorze kreskowym** każdą parę elektronów zastępuje jedna kreska: limonkowe kreski między atomami to wiązania, niebieskie przy atomie – wolne pary. W metanie są cztery wiązania pojedyncze i ani jednej wolnej pary.'
+    state: { czasteczka: CH4, etap: kreskowy, oktet: false }
+  - title: Twoja kolej
+    text: 'Wybierz dowolną cząsteczkę i przejdź przez trzy etapy. Zanim włączysz liczenie elektronów, spróbuj przewidzieć: ile wspólnych par, ile wolnych?'
+    state: { czasteczka: O2, etap: atomy, oktet: false }
+parts:
+  - id: atom
+    name: Atom niemetalu
+    text: 'Kółko z symbolem to jądro razem z wewnętrznymi powłokami. Rysujemy przy nim tylko **elektrony walencyjne** – to one tworzą wiązania.'
+  - id: wspolna-para
+    name: Wspólna (wiążąca) para elektronów
+    text: 'Dwa elektrony między atomami – po jednym od każdego. Przyciągają je **oba jądra naraz** i to trzyma atomy razem. Jedna para to wiązanie pojedyncze, dwie – podwójne, trzy – potrójne.'
+  - id: wolna-para
+    name: Wolna para elektronowa
+    text: 'Para elektronów walencyjnych, która nie bierze udziału w wiązaniu i zostaje przy jednym atomie. We wzorze kreskowym to kreska przy symbolu.'
+  - id: rachunek
+    name: Rachunek elektronów
+    text: 'Elektrony własne atomu i wspólne pary liczone razem. Przy wodorze ma wyjść **2** (dublet), przy pozostałych atomach **8** (oktet).'
+```
+
 ### 1. Cząsteczka wodoru (H₂)
 
 Każdy atom wodoru ma $1$ elektron walencyjny ($\text{K}^1$). Aby osiągnąć trwały **dublet** helu ($\text{K}^2$), oba atomy uwspólniają po jednym elektronie. Powstaje **jedno wiązanie kowalencyjne pojedyncze** i **0 wolnych par elektronowych**.

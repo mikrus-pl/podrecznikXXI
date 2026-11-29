@@ -23,6 +23,53 @@ Co takiego kryje się we wnętrzu metali, że **jeden prosty model budowy** tłu
 
 W poprzedniej lekcji udało się ustalić dwie kluczowe cechy atomów metali: mają **mało elektronów walencyjnych** (zwykle 1, 2 lub 3) oraz **niską elektroujemność** – niezbyt mocno trzymają swoje zewnętrzne elektrony.
 
+```scene
+model: fizyka/przewodnik-od-srodka
+title: Metal od środka – kationy i morze elektronów
+caption: 'Kawałek miedzianego drutu w ogromnym powiększeniu (model 3D – możesz go obracać). Proporcje są umowne.'
+height: 480
+controls:
+  - { id: napiecie, label: Napięcie, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - { id: sledz, label: Śledź jeden elektron, type: toggle, value: false }
+steps:
+  - title: Sieć kationów
+    text: 'Atomy metalu stoją w równych rzędach. Każdy oddał elektrony walencyjne, więc w węzłach sieci zostały dodatnie **kationy**. Nie wędrują – tylko drgają w miejscu.'
+    state: { elektrony: false, obrecz: false, napiecie: 0, sledz: false, zmienny: false }
+    focus: jony
+  - title: Morze elektronów
+    text: 'Oddane elektrony nie należą już do żadnego atomu – są **zdelokalizowane**, wspólne dla całego kryształu. Opływają kationy ze wszystkich stron i spajają je: to **wiązanie metaliczne**.'
+    state: { elektrony: true, obrecz: false, napiecie: 0, sledz: false, zmienny: false }
+    focus: elektrony
+  - title: Chaos bez prądu
+    text: 'Śledzony elektron pędzi, zderza się, zmienia kierunek. Bez napięcia tyle samo elektronów leci w lewo, co w prawo – przepływu netto nie ma.'
+    state: { elektrony: true, obrecz: true, napiecie: 0, sledz: true, zmienny: false }
+  - title: Przykładamy napięcie
+    text: 'Pole elektryczne (żółte strzałki) nadaje elektronom wspólny kierunek. Do bezładnej bieganiny dochodzi uporządkowany dryf całej chmury – to **prąd elektryczny w metalu**.'
+    state: { elektrony: true, obrecz: true, napiecie: 100, sledz: true, zmienny: false }
+  - title: Twoja kolej
+    text: 'Zmieniaj napięcie i obserwuj limonkową obręcz – średnie położenie elektronów. Kationy przez cały czas zostają na miejscu.'
+    state: { elektrony: true, obrecz: true, napiecie: 50, sledz: false, zmienny: false }
+parts:
+  - id: przewod
+    name: Wycinek drutu
+    text: 'Odcinek miedzianego przewodu w ogromnym powiększeniu. Cały kawałek metalu jest elektrycznie obojętny: ładunek kationów równoważy ładunek elektronów.'
+  - id: jony
+    name: Kationy metalu
+    text: 'Dodatnie zręby atomowe w węzłach sieci krystalicznej. Tworzą uporządkowaną sieć i tylko drgają.'
+  - id: elektrony
+    name: Swobodne elektrony
+    text: 'Zdelokalizowane elektrony walencyjne – „morze” wspólne dla całego kryształu. Przyciągają je wszystkie kationy naraz.'
+  - id: sledzony
+    name: Śledzony elektron
+    text: 'Zwykły elektron z morza. Włącz „Śledź jeden elektron”, żeby zobaczyć jego drogę.'
+  - id: pole
+    name: Pole elektryczne
+    text: 'Pojawia się w drucie po przyłożeniu napięcia. Popycha elektrony w stronę **przeciwną** do strzałek, bo elektron ma ładunek ujemny.'
+  - id: srednia
+    name: Średnie położenie elektronów
+    text: 'Bez napięcia stoi w miejscu. Pod napięciem pełznie razem z całą chmurą elektronów.'
+```
+
 Co się dzieje, gdy miliardy atomów metalu (na przykład sodu $\text{Na}$, magnezu $\text{Mg}$ albo miedzi $\text{Cu}$) zbliżają się do siebie i tworzą kryształ? Każdy atom chętnie oddaje elektrony walencyjne, ale w pobliżu nie ma żadnego niemetalu, który chciałby je przyjąć na wyłączność! Zamiast tworzyć pary przypisane do konkretnych sąsiadów, **elektrony walencyjne odrywają się od macierzystych atomów i stają się wspólną własnością całego kryształu**. Mówimy, że ulegają **delokalizacji** – tworzą ruchliwą chmurę, nazywaną obrazowo **„morzem” (lub gazem) swobodnych elektronów**.
 
 W węzłach sieci krystalicznej pozostają natomiast uporządkowane, dodatnio naładowane **kationy metalu** (zręby atomowe, np. $\text{Na}^+$, $\text{Mg}^{2+}$, $\text{Al}^{3+}$). Ujemne „morze” elektronów opływa je ze wszystkich stron i działa jak silny, elastyczny klej elektrostatyczny, który równoważy wzajemne odpychanie dodatnich kationów.
@@ -62,6 +109,52 @@ done: Rozumiem źródło wszystkich czterech właściwości metali
 ```
 
 ### Dlaczego kryształ soli jest kruchy, a metal kowalny?
+
+```scene
+model: chemia/wiazanie-metaliczne
+title: Uderzenie młotkiem – metal i kryształ soli
+caption: 'Wycinki dwóch kryształów w przekroju. Szczelina w krysztale jonowym jest umowna – pokazuje, że odpychanie rozrywa sieć.'
+height: 480
+controls:
+  - { id: przesuniecie, label: Przesuń górną warstwę, type: slider, min: 0, max: 100, step: 5, value: 0, unit: "%" }
+  - id: widok
+    label: Pokaż
+    type: choice
+    value: oba
+    options: [{ value: oba, label: oba kryształy }, { value: metal, label: metal }, { value: jonowy, label: kryształ jonowy }]
+steps:
+  - title: Kryształ metalu
+    text: 'Kationy metalu ułożone w warstwach, a między nimi ruchliwe elektrony. Morze elektronów nie jest przypisane do żadnej pary sąsiadów – spaja wszystko **bezkierunkowo**.'
+    state: { widok: metal, przesuniecie: 0 }
+  - title: Uderzenie przesuwa warstwę
+    text: 'Górna warstwa kationów przesuwa się o jedną pozycję. Elektrony natychmiast dopasowują się do nowego ułożenia i dalej spajają warstwy. Zmienił się kształt, wiązanie zostało: metal jest **kowalny**.'
+    state: { widok: metal, przesuniecie: 100 }
+  - title: Kryształ jonowy
+    text: 'W soli kuchennej kationy i aniony stoją na przemian. Każdy jon ma tuż obok jony przeciwnego znaku – to przyciąganie trzyma sieć.'
+    state: { widok: jonowy, przesuniecie: 0 }
+  - title: To samo uderzenie
+    text: 'Po przesunięciu warstwy o jedną pozycję nad każdym kationem staje kation, a nad anionem anion. Przyciąganie zamienia się w **odpychanie** i kryształ pęka: sól jest **krucha**.'
+    state: { widok: jonowy, przesuniecie: 100 }
+  - title: 'Twoja kolej: porównaj'
+    text: 'Przesuwaj suwak powoli i obserwuj oba kryształy naraz. W którym momencie kryształ jonowy zaczyna pękać? Co w tym czasie robią elektrony w metalu?'
+    state: { widok: oba, przesuniecie: 0 }
+parts:
+  - id: kationy-metalu
+    name: Kationy metalu
+    text: 'Dodatnie zręby atomowe w węzłach sieci. Wszystkie mają ten sam znak – trzyma je razem dopiero morze elektronów.'
+  - id: morze-elektronow
+    name: Morze elektronów
+    text: 'Zdelokalizowane elektrony walencyjne, wspólne dla całego kryształu. Działają jak elastyczny klej, który dopasowuje się do każdego ułożenia warstw.'
+  - id: warstwa
+    name: Przesuwana warstwa
+    text: 'Górna warstwa kationów. Uderzenie młotkiem albo walcowanie przesuwa całe warstwy względem siebie.'
+  - id: krysztal-jonowy
+    name: Kryształ jonowy
+    text: 'Sieć naprzemiennych kationów $\text{Na}^+$ i anionów $\text{Cl}^-$. Wiązanie wymaga, żeby obok siebie stały jony przeciwnych znaków.'
+  - id: odpychanie
+    name: Odpychanie jonów jednoimiennych
+    text: 'Po poślizgu warstwy naprzeciw siebie stają jony o tym samym znaku. Odpychają się gwałtownie i kryształ pęka wzdłuż tej płaszczyzny.'
+```
 
 Zestawmy na chwilę przesunięcie warstw w krysztale jonowym ($\text{NaCl}$) oraz w krysztale metalu (np. $\text{Cu}$):
 
