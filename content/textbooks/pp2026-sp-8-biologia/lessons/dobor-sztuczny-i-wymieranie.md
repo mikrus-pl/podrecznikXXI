@@ -23,6 +23,73 @@ Jak to możliwe, że w zaledwie kilka tysięcy lat człowiek potrafił stworzyć
 
 Na poprzedniej lekcji działał dobór naturalny: o tym, kto przeżyje i przekaże geny, decydowała sama przyroda (drapieżniki, klimat, dostęp do pokarmu). Od kilkunastu tysięcy lat, odkąd ludzie zaczęli udomawiać zwierzęta i uprawiać rośliny, pojawił się drugi mechanizm – **dobór sztuczny**.
 
+Zobacz, jak działa, na dzikiej kapuście z nadmorskiego klifu.
+
+```scene
+model: biologia/dobor-sztuczny
+title: Od dzikiej kapusty do odmian warzyw
+caption: 'W pokoleniu rośnie 8 roślin, nasiona zbiera się z 2 (ramki). Wykres pokazuje średnią wielkość wybranej cechy (dzika kapusta = ×1) i rozrzut w każdym pokoleniu. Liczby są umowne – 15 pokoleń w scenie to w rzeczywistości setki pokoleń i ponad 2000 lat uprawy.'
+height: 480
+start: steps
+params: { cecha: pak-szczytowy, wybiera: hodowca, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: Dzika kapusta z klifu
+    text: 'Na polu rośnie 8 dzikich kapust. Nie są identyczne: jedne mają trochę większy **pąk szczytowy** (zawiązek główki na czubku łodygi), inne mniejszy. Te różnice są dziedziczne.'
+    state: { cecha: pak-szczytowy, wybiera: hodowca, pokolenie: 0, odtwarzaj: false }
+  - title: Hodowca wybiera
+    text: 'Hodowca chce dużej główki. Nasiona zbiera więc tylko z **dwóch roślin o największym pąku** (ramki). Pozostałe nie zostawią potomstwa – o tym decyduje człowiek.'
+    focus: wybrane
+    state: { cecha: pak-szczytowy, wybiera: hodowca, pokolenie: 0, odtwarzaj: false }
+  - title: Pokolenie po pokoleniu
+    text: 'Z nasion wyrasta następne pokolenie – podobne do rodziców, z drobnymi różnicami. Hodowca znów wybiera największe. Patrz na wykres: średnia wielkość pąka rośnie z każdym pokoleniem.'
+    state: { cecha: pak-szczytowy, wybiera: hodowca, odtwarzaj: true }
+  - title: Kapusta głowiasta
+    text: 'Po 15 pokoleniach typowa roślina ma pąk szczytowy ok. **5 razy większy** niż dzika – to już kapusta głowiasta. Zmienność nie zniknęła: rośliny wciąż trochę się różnią, więc hodowca może wybierać dalej.'
+    state: { cecha: pak-szczytowy, wybiera: hodowca, pokolenie: 15, odtwarzaj: false }
+  - title: Inny wybór – inna odmiana
+    text: 'Ten sam przodek, inna cecha. Hodowca, który zbierał nasiona roślin o **największych liściach**, otrzymał jarmuż. Wybierając pąki boczne, ludzie uzyskali brukselkę, kwiatostany – brokuł i kalafior, a grubą łodygę – kalarepę.'
+    state: { cecha: liscie, wybiera: hodowca, pokolenie: 15, odtwarzaj: false }
+  - title: Bez hodowcy
+    text: 'Na klifie nikt nie wybiera wielkich główek. Nasiona wydają rośliny, które najlepiej radzą sobie w tych warunkach, a wielki pąk nie daje im żadnej przewagi. Po 15 pokoleniach to wciąż dzika kapusta. Tak działa **dobór naturalny** – bez planu i bez celu.'
+    state: { cecha: pak-szczytowy, wybiera: przyroda, pokolenie: 15, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Wybierz cechę i włącz **Odtwarzaj**. Z której cechy powstaje brukselka, a z której brokuł? Po ilu pokoleniach zmianę widać już gołym okiem?'
+    state: { cecha: paki-boczne, wybiera: hodowca, pokolenie: 0, odtwarzaj: false }
+parts:
+  - id: rosliny
+    name: Rośliny jednego pokolenia
+    text: 'Osiem roślin z tych samych nasion. Różnią się trochę wybraną cechą – to dziedziczna zmienność, z której korzysta każdy dobór.'
+  - id: wybrane
+    name: Rośliny wybrane do rozmnażania
+    text: 'Z nich zebrano nasiona na następny rok. W doborze sztucznym wybiera hodowca (cecha potrzebna człowiekowi), w doborze naturalnym – warunki środowiska.'
+  - id: wykres
+    name: Średnia cecha w kolejnych pokoleniach
+    text: 'Kropki to średnia wielkość cechy w pokoleniu (dzika kapusta = ×1), jasne kreski – rozrzut od najmniejszej do największej rośliny.'
+  - id: odmiana
+    name: Kto wybiera i co powstaje
+    text: 'Pokazuje, kto decyduje o rozmnażaniu, jaka cecha jest wybierana i do jakiej odmiany prowadzi taki wybór.'
+controls:
+  - id: cecha
+    label: Wybierana cecha
+    type: choice
+    value: pak-szczytowy
+    options:
+      - { value: liscie, label: liście }
+      - { value: pak-szczytowy, label: pąk szczytowy }
+      - { value: paki-boczne, label: pąki boczne }
+      - { value: kwiatostan, label: kwiatostan }
+      - { value: lodyga, label: łodyga }
+  - id: wybiera
+    label: Kto wybiera?
+    type: choice
+    value: hodowca
+    options:
+      - { value: hodowca, label: hodowca (dobór sztuczny) }
+      - { value: przyroda, label: przyroda (dobór naturalny) }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 15, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ```callout
 kind: definicja
 title: Dobór sztuczny (selekcja hodowlana)
@@ -67,6 +134,61 @@ Porównaj oba mechanizmy w jednej tabeli – od razu zobaczysz różnice:
 Wymieranie gatunków samo w sobie nie jest nowością w dziejach Ziemi – większość gatunków, które kiedykolwiek istniały (jak trylobity czy nieptasie dinozaury), dawno już wyginęła. Zazwyczaj jednak działo się to bardzo powoli, w tzw. **naturalnym tempie wymierania** (średnio zaledwie pojedyncze gatunki na milion gatunków rocznie), a na miejsce wymarłych przez miliony lat ewoluowały nowe.
 
 Problem polega na tym, co dzieje się **teraz**. Według szacunków przyrodników z ONZ i międzynarodowych zespołów badawczych współczesne tempo wymierania gatunków jest **od 100 do 1000 razy szybsze niż tempo naturalne**! Zagrożonych wyginięciem jest obecnie około miliona gatunków roślin i zwierząt.
+
+Dlaczego szybkie tempo zmian jest tak groźne? Porównaj, ile pokoleń mają różne gatunki na przystosowanie się do ocieplenia.
+
+```scene
+model: biologia/tempo-zmian-klimatu
+title: Wyścig klimatu z pokoleniami
+caption: 'Model upraszcza: ocieplenie o 2 °C rośnie równo, a populacja może przesunąć swoją tolerancję na ciepło tylko raz na pokolenie i najwyżej o 0,04 °C (umownie: ok. 50 pokoleń na całe 2 °C). Dla dębu przyjęto pokolenie co 40 lat. Migracji model nie liczy.'
+height: 460
+start: steps
+params: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+steps:
+  - title: Powolna zmiana klimatu
+    text: 'Żółta linia to klimat: ocieplenie o **2 °C** rozłożone na **2000 lat**. Mniej więcej w takim tempie ocieplało się po ostatniej epoce lodowcowej.'
+    state: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+  - title: Dąb nadąża
+    text: 'Zielone schody to przystosowanie populacji dębów. Dobór naturalny działa z pokolenia na pokolenie, więc schodek pojawia się raz na ok. 40 lat. W 2000 lat to **50 pokoleń** – wystarczy, żeby nadążyć za klimatem.'
+    state: { gatunek: dab, tempo: 0.1, postep: 100, odtwarzaj: false }
+  - title: Te same 2 °C w 100 lat
+    text: 'Teraz to samo ocieplenie trwa **100 lat** – w takim tempie klimat zmienia się dziś. Patrz, ile schodków zdąży zrobić dąb.'
+    state: { gatunek: dab, tempo: 2, postep: 0, odtwarzaj: true }
+  - title: Ewolucja nie nadąża
+    text: 'Dąb przeszedł tylko **2–3 pokolenia**. Klimat ocieplił się o 2 °C, a populacja przystosowała się o mniej niż 0,1 °C. Różowy odcinek to **rozbieżność** – groźna jest właśnie ona. Długo żyjące drzewa, ptaki i ssaki często nie zdążą się przystosować.'
+    state: { gatunek: dab, tempo: 2, postep: 100, odtwarzaj: false }
+  - title: Owad ma więcej szans
+    text: 'Owad ma dwa pokolenia w roku. W tych samych 100 latach to **200 pokoleń** – jego schody zlewają się z linią klimatu. Krótkie pokolenie daje doborowi wiele okazji.'
+    state: { gatunek: owad, tempo: 2, postep: 100, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak tempa. Przy jakim tempie dąb przestaje nadążać? A bylina górska, która kwitnie dopiero po 12 latach?'
+    state: { gatunek: dab, tempo: 1, postep: 100, odtwarzaj: false }
+parts:
+  - id: klimat
+    name: Klimat
+    text: 'Ocieplenie o 2 °C. Suwak tempa zmienia tylko to, w ilu latach się dokona: od 2000 lat (0,1 °C na stulecie) do 100 lat (2 °C na stulecie).'
+  - id: populacja
+    name: Przystosowanie populacji
+    text: 'Do jakiej temperatury populacja jest już przystosowana. Zmienia się skokami, raz na pokolenie – bo dobór naturalny działa przez rozmnażanie osobników, które przeżyły.'
+  - id: rozbieznosc
+    name: Rozbieżność
+    text: 'Różnica między klimatem a przystosowaniem populacji. Im większa, tym więcej osobników żyje w warunkach, do których nie są przystosowane.'
+  - id: pokolenia
+    name: Licznik pokoleń
+    text: 'Ile pokoleń każdego z trzech gatunków zmieściło się w czasie zmiany. Ewolucja liczy czas w pokoleniach, nie w latach.'
+controls:
+  - id: gatunek
+    label: Gatunek
+    type: choice
+    value: dab
+    options:
+      - { value: owad, label: owad (2 pokolenia w roku) }
+      - { value: bylina, label: bylina górska (12 lat) }
+      - { value: dab, label: dąb (ok. 40 lat) }
+  - { id: tempo, label: Tempo ocieplenia, type: slider, min: 0.1, max: 2, step: 0.1, value: 0.1, unit: " °C / 100 lat" }
+  - { id: postep, label: Upływ czasu, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
 
 ```callout
 kind: uwaga

@@ -41,6 +41,159 @@ done: 'Ściągawka powtórzona – czas na fiszki i zadania!'
 | Dobry bioindykator | **wąski** zakres tolerancji na badany czynnik (np. brodaczka, pstrąg, pokrzywa) |
 | Materia vs energia | materia krąży w kółko; energia płynie raz (reguła ok. 10%, straty ciepła) |
 
+Zanim sięgniesz po fiszki, przypomnij sobie bilans oddziaływań na trzech parach – najpierw odpowiedz w myślach, potem sprawdź.
+
+```scene
+model: biologia/oddzialywania-miedzygatunkowe
+title: 'Przypomnij i sprawdź: oddziaływania'
+caption: 'W każdej parze najpierw odpowiedz w myślach, potem przejdź dalej albo kliknij „Pokaż bilans”. Wykres wilków i jeleni to uproszczony model Lotki–Volterry, liczby są umowne.'
+height: 480
+start: steps
+params: { para: konkurencja, pary: 'konkurencja,drapieznictwo,roslinozernosc', ukryj: true, czas: 0, odtwarzaj: false }
+steps:
+  - title: 'Przypomnij: lis i myszołów'
+    text: 'Lis i myszołów polują na te same norniki. Jak nazywa się to oddziaływanie i jaki ma bilans dla każdej ze stron?'
+    state: { para: konkurencja, ukryj: true }
+  - title: Sprawdź
+    text: '**Konkurencja (–/–)**: każdy nornik zjedzony przez lisa to jeden mniej dla myszołowa. Tracą oba, więc to oddziaływanie antagonistyczne.'
+    state: { para: konkurencja, ukryj: false }
+  - title: 'Przypomnij: wilk i jeleń'
+    text: 'Jaki bilans ma polowanie wilka na jelenia? I jak myślisz – co dzieje się z liczbą wilków, gdy jeleni robi się coraz więcej?'
+    state: { para: drapieznictwo, ukryj: true, czas: 0, odtwarzaj: false }
+  - title: Sprawdź
+    text: '**Drapieżnictwo (+/–)**. Gdy jeleni przybywa, wilki mają więcej pokarmu i też ich przybywa – ale z opóźnieniem. Potem jeleni ubywa, a za nimi wilków. Patrz, jak rysuje się wykres.'
+    state: { para: drapieznictwo, ukryj: false, czas: 0, odtwarzaj: true }
+  - title: 'Przypomnij: gąsienica i kapusta'
+    text: 'Gąsienica bielinka zjada liście kapusty. Jakie to oddziaływanie i do której grupy należy?'
+    state: { para: roslinozernosc, ukryj: true, czas: 30, odtwarzaj: false }
+  - title: Sprawdź
+    text: '**Roślinożerność (+/–)** – gąsienica zyskuje pokarm, kapusta traci liście. Jest minus, więc to oddziaływanie antagonistyczne.'
+    state: { para: roslinozernosc, ukryj: false, czas: 30, odtwarzaj: false }
+parts:
+  - id: organizm-a
+    name: Pierwszy organizm
+    text: Ten, który w parze zyskuje (a w konkurencji – też traci).
+  - id: organizm-b
+    name: Drugi organizm
+    text: Partner z pary.
+  - id: znaki
+    name: Bilans
+    text: '**+** zysk, **–** strata, **0** ani zysk, ani strata.'
+  - id: przeplyw
+    name: Co przechodzi
+    text: Strzałka pokazuje, co przechodzi od jednego organizmu do drugiego – tu pokarm.
+  - id: grupy
+    name: Zasada znaku minus
+    text: Jest choć jeden minus – oddziaływanie antagonistyczne. Nie ma żadnego – nieantagonistyczne.
+  - id: wykres
+    name: Wilki i jelenie w czasie
+    text: Uproszczony model liczebności drapieżnika i ofiary przez 30 lat.
+controls:
+  - id: para
+    label: Para
+    type: choice
+    value: konkurencja
+    options:
+      - { value: konkurencja, label: lis i myszołów }
+      - { value: drapieznictwo, label: wilk i jeleń }
+      - { value: roslinozernosc, label: gąsienica i kapusta }
+  - { id: ukryj, label: Zakryj bilans, type: toggle, value: true }
+```
+
+Krzywą tolerancji przypomnij sobie na koralowcach rafowych.
+
+```scene
+model: biologia/zakres-tolerancji
+title: 'Przypomnij i sprawdź: krzywa tolerancji'
+caption: 'Wartości dla koralowców rafowych są przybliżone (model, nie pomiar). Nazwy stref są zakryte – kliknij „Pokaż strefy”, gdy już odpowiesz.'
+height: 470
+start: steps
+params: { gatunek: koralowiec, temperatura: 26, ukryj: true }
+steps:
+  - title: 'Przypomnij: pięć punktów krzywej'
+    text: 'To krzywa tolerancji koralowców rafowych wobec temperatury wody. Pokaż na niej minimum, optimum i maksimum. Gdzie zaczyna się i kończy zakres tolerancji?'
+    state: { gatunek: koralowiec, temperatura: 26, ukryj: true }
+  - title: Sprawdź
+    text: 'Minimum to ok. 18 °C, maksimum ok. 30 °C – między nimi leży **zakres tolerancji**. Szczyt krzywej (ok. 23–28 °C) to **optimum**, a strefy po bokach to strefy stresu.'
+    state: { gatunek: koralowiec, temperatura: 26, ukryj: false }
+  - title: 'Przypomnij: ocieplenie oceanu'
+    text: 'Woda nad rafą ma 28 °C. Co stanie się z koralowcami, gdy ocean ogrzeje się o 2 °C? Czy ich zakres tolerancji jest wąski, czy szeroki?'
+    state: { gatunek: koralowiec, temperatura: 28, ukryj: true }
+  - title: Sprawdź
+    text: '30 °C to już **maksimum**: koralowce blakną (bielenie) i zamierają. Ich zakres tolerancji jest **wąski** – wystarczy niewielka zmiana, żeby wyjść poza optimum.'
+    state: { gatunek: koralowiec, temperatura: 30, ukryj: false }
+parts:
+  - id: krzywa
+    name: Krzywa tolerancji
+    text: Jak kondycja populacji zależy od temperatury wody.
+  - id: optimum
+    name: Optimum
+    text: Najkorzystniejszy przedział – najlepsza kondycja, wzrost i rozmnażanie.
+  - id: stres
+    name: Strefa stresu (pesimum)
+    text: Organizm żyje, ale słabnie. Koralowce w cieplejszej wodzie blakną.
+  - id: minimum
+    name: Minimum ekologiczne
+    text: Najniższa wartość czynnika, przy której organizm jeszcze przeżywa.
+  - id: maksimum
+    name: Maksimum ekologiczne
+    text: Najwyższa wartość czynnika, przy której organizm jeszcze przeżywa.
+  - id: zakres
+    name: Zakres tolerancji
+    text: Cały przedział od minimum do maksimum.
+  - id: srodowisko
+    name: Rafa
+    text: Zdrowe koralowce są barwne, w strefie stresu blakną, poza zakresem – martwe i białe.
+controls:
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 0, max: 40, step: 1, value: 26, unit: " °C" }
+```
+
+A na koniec – dlaczego bogata sieć troficzna jest odporniejsza niż pojedynczy łańcuch.
+
+```scene
+model: biologia/siec-pokarmowa
+title: 'Przypomnij i sprawdź: łańcuch czy sieć?'
+caption: 'Strzałka biegnie od pokarmu do tego, kto go zjada. Słupek w ramce to liczebność gatunku, biała kreska – stan przed chorobą. Liczby są umowne.'
+height: 460
+start: steps
+params: { widok: siec, siec: lancuch, choroba: false }
+steps:
+  - title: 'Przypomnij: łańcuch w tundrze'
+    text: 'W tundrze lisy polarne i sowy śnieżne jedzą prawie wyłącznie lemingi. Co stanie się z tymi drapieżnikami, gdy choroba zdziesiątkuje lemingi?'
+    state: { siec: lancuch, choroba: false }
+  - title: Sprawdź
+    text: 'Drapieżniki nie mają innego pokarmu, więc ich liczebność gwałtownie spada. Ubogi łańcuch jest bardzo wrażliwy na zniknięcie jednego ogniwa.'
+    state: { siec: lancuch, choroba: true }
+  - title: 'Przypomnij: sieć w lesie'
+    text: 'W lesie choroba dziesiątkuje myszy. Czy lisy i puszczyki ucierpią tak samo jak lisy polarne w tundrze? Dlaczego?'
+    state: { siec: siec, choroba: false }
+  - title: Sprawdź
+    text: 'Nie – drapieżniki przestawiają się na norniki, zające i inne ofiary, więc ich liczebność spada tylko trochę. Liczne połączenia w sieci troficznej chronią ekosystem przed skutkami drobnych zmian.'
+    state: { siec: siec, choroba: true }
+parts:
+  - id: producenci
+    name: Producenci
+    text: Rośliny – podstawa każdej sieci pokarmowej.
+  - id: roslinozercy
+    name: Roślinożercy (konsumenci I rzędu)
+    text: W tundrze jeden gatunek gryzonia, w lesie kilka gatunków o podobnej roli.
+  - id: drapiezniki
+    name: Drapieżniki (konsumenci II rzędu)
+    text: Im więcej różnych ofiar ma drapieżnik, tym łatwiej przetrwa zniknięcie jednej z nich.
+  - id: zaleznosci
+    name: Kto kogo zjada
+    text: Każda strzałka to jedno „zapasowe połączenie”.
+controls:
+  - id: siec
+    label: Ekosystem
+    type: choice
+    value: lancuch
+    options:
+      - { value: lancuch, label: ubogi łańcuch (tundra) }
+      - { value: siec, label: rozbudowana sieć (las) }
+  - { id: choroba, label: Choroba gryzoni, type: toggle, value: false }
+```
+
 ## Fiszki na rozgrzewkę
 
 Zanim otworzysz sprawdzian, sprawdź w pamięci dziesięć najważniejszych terminów. Najpierw powiedz definicję na głos, a potem obróć kartę.

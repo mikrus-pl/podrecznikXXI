@@ -29,6 +29,80 @@ Na każdy organizm działają nie tylko inni sąsiedzi z biocenozy, lecz także 
 
 Pomyśl o wodzie pod prysznicem. Gdy jest lodowata – nie da się pod nią stać. Gdy jest wrząca – parzy. Najlepiej czujemy się w wąskim przedziale przyjemnego ciepła pośrodku. Dokładnie tak samo działa **zakres tolerancji** każdego gatunku wobec wybranego czynnika abiotycznego.
 
+Sprawdź to na rybach z górskiego potoku.
+
+```scene
+model: biologia/zakres-tolerancji
+title: Krzywa tolerancji – temperatura wody
+caption: 'Wartości są przybliżone i uproszczone (model, nie pomiar): pstrąg potokowy ok. 0–22 °C, karaś pospolity ok. 0–37 °C, koralowce rafowe ok. 18–30 °C. Kondycja populacji jest w skali umownej. Temperaturę zmienisz suwakiem albo klikając i przeciągając po wykresie.'
+height: 480
+start: steps
+params: { gatunek: pstrag, temperatura: 12, ukryj: false }
+steps:
+  - title: Pstrąg w chłodnym potoku
+    text: 'Woda ma 12 °C. Pływa dużo pstrągów, jest też narybek. To **optimum** – najlepsze warunki: ryby są w dobrej kondycji i się rozmnażają, a krzywa jest na szczycie.'
+    state: { gatunek: pstrag, temperatura: 12, ukryj: false }
+  - title: Za zimno
+    text: 'Przy 3 °C pstrągi żyją, ale słabną i nie mają narybku. To **strefa stresu** (pesimum) – czynnika jest trochę za mało.'
+    state: { gatunek: pstrag, temperatura: 3 }
+  - title: Minimum
+    text: 'Najniższa temperatura, przy której pstrąg jeszcze przeżywa, to jego **minimum**. U pstrąga to ok. 0 °C – woda tuż przed zamarznięciem.'
+    focus: minimum
+    state: { gatunek: pstrag, temperatura: 0 }
+  - title: Za ciepło
+    text: 'Przy 19 °C znów robi się źle – tym razem czynnika jest za dużo. Ryb ubywa, narybku brak: to druga **strefa stresu**.'
+    state: { gatunek: pstrag, temperatura: 19 }
+  - title: Powyżej maksimum
+    text: 'Rzeka poniżej zrzutu ciepłej wody ma 23 °C. Przekroczone jest **maksimum** pstrąga (ok. 22 °C) – pstrągów tu nie ma. Wszystko od minimum do maksimum to jego **zakres tolerancji**.'
+    state: { gatunek: pstrag, temperatura: 23 }
+  - title: Karaś – twardziel
+    text: 'Ta sama woda, 23 °C. Karaś ma **szeroki** zakres tolerancji (ok. 0–37 °C) i przy tej temperaturze czuje się świetnie. Wąski pasek pstrąga i szeroki pasek karasia pokazują różnicę.'
+    focus: zakres
+    state: { gatunek: porownanie, temperatura: 23 }
+  - title: Koralowce – mało miejsca na zmiany
+    text: 'Rafy koralowe żyją tylko w ok. 18–30 °C. Przy 28 °C mają optimum, ale ogrzanie oceanu o 2 °C to już **maksimum**: koralowce blakną (bielenie) i zamierają.'
+    state: { gatunek: koralowiec, temperatura: 30 }
+  - title: Twoja kolej
+    text: 'Przesuwaj temperaturę. W jakim przedziale żyją obie ryby? Obecność której z nich mówi więcej o tym, że woda jest chłodna – i dlaczego?'
+    state: { gatunek: porownanie, temperatura: 12 }
+parts:
+  - id: krzywa
+    name: Krzywa tolerancji
+    text: Jak kondycja populacji zależy od temperatury wody. Najwyżej w optimum, na granicach zakresu spada do zera.
+  - id: optimum
+    name: Optimum
+    text: Najkorzystniejszy przedział – organizmy są w najlepszej kondycji i się rozmnażają.
+  - id: stres
+    name: Strefa stresu (pesimum)
+    text: Organizm żyje, ale słabnie, wolniej rośnie i zwykle się nie rozmnaża.
+  - id: minimum
+    name: Minimum ekologiczne
+    text: Najniższa wartość czynnika, przy której organizm jeszcze przeżywa.
+  - id: maksimum
+    name: Maksimum ekologiczne
+    text: Najwyższa wartość czynnika, przy której organizm jeszcze przeżywa.
+  - id: zakres
+    name: Zakres tolerancji
+    text: Cały przedział od minimum do maksimum. U pstrąga wąski, u karasia szeroki.
+  - id: srodowisko
+    name: Woda z organizmami
+    text: 'Reakcja organizmów: w optimum dużo dorosłych i narybek, w strefie stresu mniej ryb i bez narybku, poza zakresem – pusto. Koralowce w strefie stresu blakną.'
+  - id: temperatura
+    name: Temperatura wody
+    text: Wartość czynnika, którą ustawiasz. Możesz ją przeciągnąć po wykresie.
+controls:
+  - id: gatunek
+    label: Organizm
+    type: choice
+    value: pstrag
+    options:
+      - { value: pstrag, label: pstrąg potokowy }
+      - { value: karas, label: karaś pospolity }
+      - { value: koralowiec, label: koralowce rafowe }
+      - { value: porownanie, label: pstrąg i karaś }
+  - { id: temperatura, label: Temperatura wody, type: slider, min: 0, max: 40, step: 1, value: 12, unit: " °C" }
+```
+
 ```steps
 title: 'Pięć punktów na krzywej tolerancji'
 steps:
@@ -105,6 +179,57 @@ Dobry **gatunek wskaźnikowy** musi spełniać trzy warunki:
 ## Skala porostowa: czytamy czystość powietrza z kory drzew
 
 Najbardziej znaną metodą bioindykacji w Polsce jest **skala porostowa**, która pozwala ocenić zanieczyszczenie powietrza **dwutlenkiem siarki ($\text{SO}_2$)** – gazem powstającym m.in. podczas spalania węgla.
+
+Przesuwaj stężenie $\text{SO}_2$ i patrz, w jakiej kolejności znikają porosty.
+
+```scene
+model: biologia/porosty-i-miasto
+title: Porosty na korze a SO₂
+caption: 'Stężenie SO₂ na suwaku jest w umownej skali, bez jednostek. Skala porostowa uproszczona jak w tabeli poniżej; liczba plech na korze jest przykładowa.'
+height: 460
+start: steps
+params: { widok: porosty, so2: 5 }
+steps:
+  - title: Kora w czystym lesie
+    text: 'Kora drzewa liściastego z dala od dróg i kominów. Z gałązki zwisają **porosty krzaczkowate** (jak brodaczka), na pniu rosną też **listkowate** i płaskie **skorupiaste**. To strefa VII – powietrze bardzo czyste.'
+    state: { widok: porosty, so2: 5 }
+  - title: Krzaczkowate giną pierwsze
+    text: 'Trochę więcej SO₂ i krzaczkowate znikają. Mają najbardziej rozgałęzioną plechę – największą powierzchnię, którą chłoną wodę deszczową razem z rozpuszczonym gazem. Ich zakres tolerancji na SO₂ jest najwęższy.'
+    state: { widok: porosty, so2: 30 }
+  - title: Ubywa listkowatych
+    text: 'W strefie IV zostają już tylko nieliczne **listkowate** o odstających, płatowatych brzegach (pomarańczowy to złotorost ścienny). Przy wyższym SO₂ i one znikną.'
+    state: { widok: porosty, so2: 50 }
+  - title: Zostają skorupiaste
+    text: 'Strefy II–III: na korze trzymają się tylko **skorupiaste** – płaskie, ściśle przylegające do kory. Powietrze jest silnie lub średnio zanieczyszczone.'
+    state: { widok: porosty, so2: 65 }
+  - title: Pustynia porostowa
+    text: 'Przy bardzo wysokim SO₂ nie ma żadnych porostów, co najwyżej zielony nalot glonów. To strefa I – pustynia porostowa.'
+    state: { widok: porosty, so2: 95 }
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak powoli od lewej do prawej i obserwuj kolejność znikania plech. Dlaczego o czystości powietrza mówi najbardziej wrażliwa forma, która jeszcze rośnie?'
+    state: { widok: porosty, so2: 40 }
+parts:
+  - id: kora
+    name: Kora drzewa liściastego
+    text: 'Podłoże, na którym rosną porosty nadrzewne. Wodę i rozpuszczone gazy porost bierze z deszczu i powietrza, nie z drzewa.'
+  - id: krzaczkowate
+    name: Porosty krzaczkowate
+    text: 'Delikatne, rozgałęzione, często zwisające (brodaczka, mąkla tarniowa). Giną pierwsze – ich obecność oznacza bardzo czyste powietrze (strefy VI–VII).'
+  - id: listkowate
+    name: Porosty listkowate
+    text: 'Plecha z płatów o odstających brzegach (złotorost ścienny, pustułka pęcherzykowata, tarczownica). Wskazują strefy IV–V: powietrze umiarkowanie czyste.'
+  - id: skorupiaste
+    name: Porosty skorupiaste
+    text: 'Płaskie skorupki ściśle przylegające do kory (np. liszajec). Wytrzymują najdłużej (strefy II–III).'
+  - id: glony
+    name: Nalot glonów
+    text: 'Zielonkawy nalot na korze. Gdy nie ma przy nim żadnych porostów, to strefa I – pustynia porostowa.'
+  - id: skala
+    name: Skala porostowa
+    text: 'Strefy od VII (bardzo czyste powietrze) do I (pustynia porostowa). O strefie decyduje najbardziej wrażliwa forma, która jeszcze rośnie.'
+controls:
+  - { id: so2, label: Stężenie SO₂ w powietrzu, type: slider, min: 0, max: 100, step: 1, value: 5 }
+```
 
 Dlaczego akurat porosty są tak czułe? Nie mają korzeni ani ochronnej warstwy wosku jak liście drzew. Chłoną wodę z deszczu, rosy i wilgoci powietrza całą swoją powierzchnią (zwaną **plechą**), wciągając przy tym wszystkie rozpuszczone w powietrzu zanieczyszczenia. Różne formy porostów znoszą inne stężenia $\text{SO}_2$:
 

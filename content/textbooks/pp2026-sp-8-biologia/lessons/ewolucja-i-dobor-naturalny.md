@@ -75,6 +75,69 @@ text: 'W ciele współczesnych waleni, które nie mają tylnych nóg, nadal znaj
 
 Samo zauważenie, że gatunki się zmieniają, nie wystarcza – trzeba jeszcze odpowiedzieć: **co napędza tę zmianę?** Genialny pomysł Darwina i Wallace’a okazał się zadziwiająco prosty i logiczny.
 
+Zobacz go najpierw w działaniu – na ślimakach i polującym na nie drozdzie.
+
+```scene
+model: biologia/dobor-naturalny
+title: Drozd i ślimaki – dobór naturalny pokolenie po pokoleniu
+caption: 'Ten sam mechanizm co u ciem krępaków, tylko na ślimakach: drozd poluje wzrokiem i najłatwiej wypatruje muszli, które odcinają się od tła. Każde ustawienie zaczyna od tej samej populacji 80 ślimaków. Liczby są umowne, kierunek zmian – zgodny z biologią.'
+height: 480
+start: steps
+params: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+steps:
+  - title: Ślimaki nie są jednakowe
+    text: 'Na ciemnym podłożu żyje 80 ślimaków. Ich muszle mają różne odcienie – od jasnych po ciemne. Tę **dziedziczną zmienność** dają przypadkowe mutacje i mieszanie się genów rodziców. Słupki pokazują, ile ślimaków ma muszlę o danej barwie.'
+    state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: Nie wszystkie przeżyją
+    text: 'Przylatuje drozd. Poluje wzrokiem, więc najłatwiej wypatruje muszli, które **odcinają się od tła** – na ciemnym podłożu te jasne. Rozbija je o kamień. Rozbite skorupki to jego ofiary w tym pokoleniu.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: Częściej przeżywają ukryte
+    text: 'Różowe ramki na wykresie to ślimaki zjedzone – prawie same jasne. Ciemne częściej przeżywają, a potomstwo zostawiają tylko te, które przeżyły.'
+    focus: histogram
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 0, odtwarzaj: false }
+  - title: Dziedziczenie zmienia populację
+    text: 'Potomstwo dziedziczy barwę po rodzicach. Patrz, jak mijają kolejne pokolenia: jasnozielona kreska, czyli średnia barwa muszli, przesuwa się w stronę ciemnych.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, odtwarzaj: true }
+  - title: Nikt tu niczego nie chce
+    text: 'Po 30 pokoleniach prawie wszystkie muszle są ciemne. A jednak żaden ślimak nie pociemniał za życia i żaden „nie chciał” być ciemny. Każde pokolenie to po prostu potomkowie tych, których drozd nie zauważył – **zmieniła się populacja, nie osobnik**.'
+    state: { podloze: ciemne, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Inne tło – inny kierunek
+    text: 'Na jasnym podłożu (jak jasna kora brzóz przed erą fabryk) ta sama populacja startowa jaśnieje, bo teraz giną ciemne muszle. Tak samo dobór naturalny odwrócił kierunek u krępaków, gdy kora znów pojaśniała.'
+    state: { podloze: jasne, drozd: true, rzeka: false, pokolenie: 30, odtwarzaj: false }
+  - title: Rzeka dzieli populację
+    text: 'Teraz po lewej jest jasne podłoże, po prawej ciemne, a teren przecina rzeka. Ślimaki z dwóch brzegów się nie spotykają, więc każda grupa zmienia się osobno. Tak – przez wiele pokoleń – mogą powstawać **nowe gatunki**.'
+    state: { podloze: dwa, drozd: true, rzeka: true, pokolenie: 30, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Wyłącz drozda i włącz **Odtwarzaj**. Teraz giną przypadkowe ślimaki. Czy populacja zmierza wtedy w jakąś stronę? Dlaczego?'
+    state: { podloze: ciemne, drozd: false, rzeka: false, pokolenie: 0, odtwarzaj: false }
+parts:
+  - id: podloze
+    name: Podłoże
+    text: Tło, na którym żyją ślimaki. Od jego barwy zależy, które muszle są dobrze ukryte, a które od razu rzucają się w oczy.
+  - id: slimaki
+    name: Ślimaki
+    text: Każdy ślimak ma muszlę o barwie zapisanej w genach odziedziczonych po rodzicach. Za życia barwa się nie zmienia.
+  - id: drozd
+    name: Drozd
+    text: 'Poluje wzrokiem. To on jest tu **czynnikiem doboru**: od niego zależy, które warianty barwy przeżyją i zostawią potomstwo.'
+  - id: ofiary
+    name: Rozbite muszle
+    text: Ślimaki zjedzone w tym pokoleniu – zwykle te, których muszla najbardziej odcina się od tła.
+  - id: histogram
+    name: Rozkład barw
+    text: 'Słupki pokazują, ile ślimaków ma muszlę o danej barwie: od jasnej (po lewej) do ciemnej (po prawej). Różowe ramki to ślimaki zjedzone, kropkowana linia – stan z pokolenia 0, a jasnozielona kreska – średnia barwa.'
+controls:
+  - id: podloze
+    label: Podłoże
+    type: choice
+    value: ciemne
+    options: [{ value: jasne, label: jasne }, { value: szare, label: szare }, { value: ciemne, label: ciemne }, { value: dwa, label: jasne i ciemne }]
+  - { id: drozd, label: Drozd poluje, type: toggle, value: false }
+  - { id: rzeka, label: Rzeka, type: toggle, value: false }
+  - { id: pokolenie, label: Pokolenie, type: slider, min: 0, max: 30, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ```callout
 kind: definicja
 title: Dobór naturalny
@@ -116,6 +179,53 @@ Zobacz, jak dokładnie ten sam 4-krokowy mechanizm zadziałał w trzech różnyc
 1. **Ćmy krępaki nabrzozaki w Anglii:** przed rewolucją przemysłową kora brzóz pokryta porostami była jasna. W populacji ciem większość była jasna (świetny kamuflaż), a ciemne mutanty szybko wyłapywały ptaki. W XIX wieku dym z fabryk pokrył korę czarną sadzą – nagle to **ciemne ćmy** stały się niewidoczne, częściej przeżywały i zostawiały ciemne potomstwo, więc po kilkudziesięciu latach zdominowały miasta! Gdy w XX wieku oczyszczono powietrze i kora znów pojaśniała, dobór naturalny odwrócił kierunek i jasne ćmy wróciły.
 2. **Zięby Darwina na wyspach Galapagos:** miliony lat temu niewielka grupa zięb z Ameryki Południowej dotarła na archipelag Galapagos. Różne wyspy oferowały inne jedzenie. Tam, gdzie dominowały twarde nasiona, większą szansę przeżycia miały ptaki o przypadkowo masywniejszych dziobach; tam, gdzie było dużo owadów ukrytych w korze – ptaki o dziobach cienkich i długich. Z pokolenia na pokolenie populacje na wyspach tak się zróżnicowały, że powstało ponad kilkanaście odrębnych gatunków zięb!
 3. **Oporność bakterii na antybiotyki – ewolucja na naszych oczach:** w milionach bakterii wywołujących infekcję kilka komórek może mieć **przypadkową mutację** chroniącą je przed antybiotykiem. Gdy chory przyjmuje lek, wrażliwe bakterie giną szybko. Jeśli jednak ktoś przerwie kurację zbyt wcześnie albo bierze antybiotyki bez potrzeby (np. na przeziębienie wywołane przez wirusy!), przeżywają niemal wyłącznie bakterie oporne – namnażają się i wkrótce powstaje populacja, na którą lek już nie działa. Dlatego antybiotyk bierzemy wyłącznie z zalecenia lekarza i zawsze do końca zaleconego czasu!
+
+Trzecią historię – oporność bakterii – możesz prześledzić dzień po dniu.
+
+```scene
+model: biologia/lekoopornosc
+title: Antybiotyk dzień po dniu
+caption: 'Każda pałeczka to ogromna liczba bakterii. Oporność w modelu jest częściowa – lek zabija takie bakterie, tylko dużo wolniej. Liczby są umowne.'
+height: 460
+start: steps
+params: { dzien: 0, kuracja: 7, odtwarzaj: false }
+steps:
+  - title: Zakażenie przed leczeniem
+    text: 'W gardle namnożyły się bakterie. Prawie wszystkie są **wrażliwe** na antybiotyk (niebieskie). Kilka jest **opornych** (bursztynowe): przypadkowa mutacja sprawiła, że lek zabija je dużo wolniej. Te mutacje były, zanim ktokolwiek sięgnął po lek.'
+    state: { dzien: 0, kuracja: 7, odtwarzaj: false }
+  - title: Pierwsze dni z antybiotykiem
+    text: 'Fioletowe kropki to cząsteczki leku. Wrażliwe bakterie giną masowo, a ich liczba spada poniżej progu objawów – chora osoba czuje się lepiej. Oporne bakterie wciąż jednak żyją.'
+    state: { dzien: 2.5, kuracja: 7, odtwarzaj: false }
+  - title: Kuracja przerwana po trzech dniach
+    text: 'Antybiotyk przyjmowano tylko przez 3 dni. Wrażliwych bakterii już nie ma, więc ocalałe oporne mają całe gardło dla siebie. Namnażają się i choroba wraca – ale teraz **prawie wszystkie bakterie są oporne**. To dobór naturalny na naszych oczach.'
+    state: { kuracja: 3, dzien: 10, odtwarzaj: false }
+  - title: Pełna kuracja
+    text: 'Przy siedmiodniowej kuracji lek działa wystarczająco długo, żeby zginęły także oporne bakterie. Ostatnie pojedyncze komórki usuwa układ odpornościowy. Choroba nie wraca.'
+    state: { kuracja: 7, dzien: 10, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Ustaw, przez ile dni chora osoba bierze antybiotyk, i włącz **Odtwarzaj**. Od ilu dni leczenia w tym modelu choroba już nie wraca?'
+    state: { dzien: 0, kuracja: 4, odtwarzaj: false }
+parts:
+  - id: wrazliwe
+    name: Bakterie wrażliwe
+    text: Antybiotyk szybko je zabija. Na początku zakażenia stanowią prawie całą populację.
+  - id: oporne
+    name: Bakterie oporne
+    text: Mają przypadkową mutację, przez którą lek działa na nie dużo słabiej. Ich potomstwo dziedziczy tę cechę.
+  - id: antybiotyk
+    name: Antybiotyk
+    text: Fioletowe kropki pokazują stężenie leku. Rośnie w pierwszej dobie leczenia, a po odstawieniu leku spada w ciągu doby.
+  - id: wykres
+    name: Liczba bakterii
+    text: 'Niebieskie pole to bakterie wrażliwe, bursztynowe – oporne. Fioletowa linia u góry pokazuje stężenie leku w kolejnych dniach.'
+  - id: objawy
+    name: Próg objawów
+    text: Gdy bakterii jest więcej, chora osoba ma gorączkę i ból gardła. Poniżej progu czuje się zdrowa, choć bakterie mogą jeszcze żyć.
+controls:
+  - { id: kuracja, label: Dni z antybiotykiem, type: slider, min: 0, max: 7, step: 1, value: 7 }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 10, step: 0.1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
 
 ## Poćwicz dowody i mechanizm ewolucji
 

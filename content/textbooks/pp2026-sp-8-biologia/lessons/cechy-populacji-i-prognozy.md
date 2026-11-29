@@ -103,6 +103,60 @@ W populacji izolowanej (na przykład na wyspie albo w zamkniętym jeziorze), gdz
 - gdy **$U = Z$** ($\Delta N = 0$) – populacja jest **ustabilizowana**,
 - gdy **$U < Z$** ($\Delta N < 0$) – populacja **maleje**.
 
+Co się dzieje, gdy przez wiele dni $U > Z$? Zobacz na przykładzie rzęsy wodnej, która zarasta staw.
+
+```scene
+model: biologia/wzrost-populacji
+title: Rzęsa wodna zarasta staw
+caption: 'Model: bez oporu środowiska powierzchnia zajęta przez rzęsę podwaja się co dzień i cały staw zarasta 14. dnia. Z oporem środowiska rośnie po krzywej S aż do pojemności stawu. Liczby pochodzą z modelu, nie z pomiaru.'
+height: 460
+start: steps
+params: { dzien: 0, dni: 20, odtwarzaj: false, liniowy: false, opor: false }
+steps:
+  - title: Jedna kępka
+    text: 'Do stawu trafiła jedna kępka **rzęsy wodnej** – drobnej rośliny pływającej po wodzie. Populacja jest mała, a jej zagęszczenie znikome: wolnego miejsca, światła i soli mineralnych jest pod dostatkiem.'
+    state: { dzien: 0, dni: 20, odtwarzaj: false, liniowy: false, opor: false }
+  - title: Rozrodczość większa niż śmiertelność
+    text: 'Nowych roślinek przybywa dużo szybciej, niż ich obumiera ($U > Z$). W modelu zajęta powierzchnia podwaja się co dzień. A jednak po tygodniu rzęsa pokrywa dopiero ok. 0,8% stawu.'
+    state: { dzien: 7, dni: 20, odtwarzaj: false, opor: false }
+  - title: Coraz szybciej
+    text: 'Im więcej rzęsy, tym więcej nowych roślinek przybywa każdego dnia. Połowę stawu rzęsa zajmuje 13. dnia, a cały – już 14. Co dalej? Model bez hamulca wymagałby więcej niż całego stawu.'
+    state: { dzien: 0, dni: 20, odtwarzaj: true, opor: false }
+  - title: Robi się ciasno
+    text: 'W prawdziwym stawie nie da się rosnąć bez końca. Gdy **zagęszczenie** rośnie, roślinki konkurują o światło i sole mineralne: rozrodczość spada, śmiertelność rośnie. Wzrost zwalnia – to **opór środowiska**.'
+    state: { dzien: 0, dni: 20, odtwarzaj: true, opor: true }
+  - title: Populacja ustabilizowana
+    text: 'Gdy staw jest prawie pełny, rzęsy przybywa mniej więcej tyle, ile jej obumiera: $U = Z$, więc $\Delta N \approx 0$. Liczebność stoi na poziomie, na który pozwala środowisko.'
+    focus: pojemnosc
+    state: { dzien: 20, dni: 20, odtwarzaj: false, opor: true }
+  - title: Twoja kolej
+    text: 'Przesuwaj dni i przełączaj opór środowiska. Którego dnia rzęsa zajmuje połowę stawu bez oporu środowiska, a którego – z oporem?'
+    state: { dzien: 0, dni: 20, odtwarzaj: false, opor: false }
+parts:
+  - id: staw
+    name: Staw z góry
+    text: Każdy listek to część populacji rzęsy wodnej. Im większa część stawu jest pokryta, tym większe zagęszczenie.
+  - id: odczyt
+    name: Odczyt dnia
+    text: Jaką część stawu rzęsa zajmuje danego dnia i ile przybyło jej w ciągu doby.
+  - id: wykres
+    name: Wykres pokrycia stawu
+    text: Na osi poziomej dni, na pionowej – jaka część stawu jest zarośnięta.
+  - id: krzywa-j
+    name: Wzrost bez oporu środowiska
+    text: 'Gdy $U > Z$ i nic nie hamuje wzrostu, przybywa coraz szybciej – krzywa wygina się w górę jak litera J.'
+  - id: polowa
+    name: Połowa stawu
+    text: Pomocnicza linia na wysokości 50% – łatwo odczytasz, kiedy rzęsa zajmuje połowę stawu.
+  - id: pojemnosc
+    name: Pojemność środowiska
+    text: 'Najwięcej rzęsy, ile może utrzymać ten staw. Gdy populacja się do niej zbliża, rozrodczość i śmiertelność wyrównują się ($U = Z$).'
+controls:
+  - { id: opor, label: Opór środowiska, type: toggle, value: false }
+  - { id: dzien, label: Dzień, type: slider, min: 0, max: 20, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 ```steps
 title: 'Jak ekolog stawia diagnozę populacji – 4 kroki'
 steps:

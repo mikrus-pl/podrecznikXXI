@@ -68,6 +68,72 @@ items:
 
 W biocenozie organizmy nieustannie na siebie wpływają. Biolodzy dzielą te relacje na dwie wielkie grupy – wystarczy sprawdzić, kto zyskuje (znak `+`), kto traci (znak `–`), a dla kogo relacja jest obojętna (znak `0`).
 
+Zacznij od czterech par, w których ktoś traci.
+
+```scene
+model: biologia/oddzialywania-miedzygatunkowe
+title: Kto zyskuje, kto traci?
+caption: 'Przyciski u góry zmieniają parę organizmów. Znak w kółku to bilans dla danego organizmu, strzałka – to, co przechodzi od jednego do drugiego. Wykres wilków i jeleni to uproszczony model Lotki–Volterry: tylko dwa gatunki, liczby umowne.'
+height: 480
+start: steps
+params: { para: roslinozernosc, pary: 'roslinozernosc,drapieznictwo,pasozytnictwo,konkurencja', ukryj: false, czas: 30, odtwarzaj: false }
+steps:
+  - title: Plus, minus, zero
+    text: 'Każda karta to jeden organizm z pary. Znak w kółku mówi, co daje mu to oddziaływanie: **+** zysk, **–** stratę, **0** ani zysku, ani straty. Gąsienica bielinka zyskuje pokarm, a kapusta traci liście: **roślinożerność (+/–)**.'
+    state: { para: roslinozernosc, ukryj: false, odtwarzaj: false }
+  - title: Wilk i jeleń
+    text: 'Wilk poluje na jelenia, zabija go i zjada. Wilk zyskuje pokarm (+), jeleń ginie (–). To **drapieżnictwo (+/–)**.'
+    state: { para: drapieznictwo, ukryj: false, czas: 30, odtwarzaj: false }
+  - title: Liczebność w czasie
+    text: 'Gdy jeleni jest dużo, wilki mają co jeść i ich przybywa. Więcej wilków – szybciej ubywa jeleni. Potem wilki głodują i ich też ubywa, a jelenie znów się mnożą. Szczyt liczby wilków przychodzi ok. 2 lata **po** szczycie jeleni.'
+    focus: wykres
+    state: { para: drapieznictwo, ukryj: false, czas: 0, odtwarzaj: true }
+  - title: Kleszcz i pies
+    text: 'Też **+/–**, ale to **pasożytnictwo**: kleszcz pije krew psa, lecz go nie zabija – żywy żywiciel to dla pasożyta stołówka na długo. Pies traci krew i może zachorować.'
+    state: { para: pasozytnictwo, ukryj: false, czas: 30, odtwarzaj: false }
+  - title: Lis i myszołów
+    text: 'Oba polują na te same norniki. Każdy nornik zjedzony przez lisa to jeden mniej dla myszołowa – i odwrotnie. Tracą oba: **konkurencja (–/–)**, tu międzygatunkowa.'
+    state: { para: konkurencja, ukryj: false, czas: 30, odtwarzaj: false }
+  - title: Zawsze jest minus
+    text: 'Wszystkie cztery pary mają w bilansie co najmniej jeden minus. Takie oddziaływania nazywamy **antagonistycznymi**.'
+    focus: grupy
+    state: { para: konkurencja, ukryj: false, czas: 30, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Bilans jest zakryty. Wybierz parę przyciskiem u góry, powiedz na głos oba znaki i nazwę oddziaływania, a potem kliknij **Pokaż bilans**.'
+    state: { para: pasozytnictwo, ukryj: true, czas: 30, odtwarzaj: false }
+parts:
+  - id: organizm-a
+    name: Pierwszy organizm
+    text: Ten, który w każdej z tych par zyskuje albo – w konkurencji – też traci.
+  - id: organizm-b
+    name: Drugi organizm
+    text: Partner z pary. Pod nazwą krótko, co zyskuje lub traci.
+  - id: znaki
+    name: Bilans
+    text: '**+** zysk, **–** strata, **0** ani zysk, ani strata. Zapisujemy go jak w lekcji: najpierw pierwszy organizm, potem drugi, np. +/–.'
+  - id: przeplyw
+    name: Co przechodzi
+    text: 'Strzałka pokazuje, co przechodzi od jednego organizmu do drugiego: pokarm, krew. W konkurencji oba sięgają po ten sam zasób.'
+  - id: grupy
+    name: Zasada znaku minus
+    text: Jest choć jeden minus – oddziaływanie antagonistyczne. Nie ma żadnego – nieantagonistyczne.
+  - id: wykres
+    name: Wilki i jelenie w czasie
+    text: 'Uproszczony model: liczebność jeleni (żółta linia, lewa skala) i wilków (fioletowa, prawa skala) przez 30 lat. Cykl powtarza się mniej więcej co 10 lat.'
+controls:
+  - id: para
+    label: Para
+    type: choice
+    value: roslinozernosc
+    options:
+      - { value: roslinozernosc, label: gąsienica i kapusta }
+      - { value: drapieznictwo, label: wilk i jeleń }
+      - { value: pasozytnictwo, label: kleszcz i pies }
+      - { value: konkurencja, label: lis i myszołów }
+  - { id: ukryj, label: Zakryj bilans, type: toggle, value: false }
+  - { id: czas, label: Lata (wykres wilków i jeleni), type: slider, min: 0, max: 30, step: 0.5, value: 30 }
+```
+
 **Oddziaływania antagonistyczne** to takie, w których **przynajmniej jedna strona ponosi stratę** (w bilansie pojawia się minus `–`). Należą do nich cztery dobrze znane zależności:
 
 1. **Roślinożerność (`+/–`)** – zwierzę zjada całe rośliny lub ich części (liście, pędy, nasiona, owoce). Roślinożerca zyskuje pokarm (`+`), a roślina traci cenne organy (`–`). Przykład: sarna obgryzająca młode pędy drzew, gąsienica bielinka zjadająca liście kapusty, ślimak na sałacie. Ponieważ roślina nie może uciec, broni się kolcami (róża), cierniami (tarnina), parzącymi włoskami (pokrzywa) albo gorzkimi i trującymi substancjami w liściach.
@@ -84,6 +150,63 @@ text: 'Oba oddziaływania mają zapis **+/–**, ale działają zupełnie inacze
 ```
 
 ## Oddziaływania nieantagonistyczne: współpraca i ciche sąsiedztwo
+
+Teraz dwie pary, w których nikt nie traci.
+
+```scene
+model: biologia/oddzialywania-miedzygatunkowe
+title: Współpraca i ciche sąsiedztwo
+caption: 'Przyciski u góry zmieniają parę organizmów – są tu wszystkie sześć par z lekcji. Znak w kółku to bilans dla danego organizmu, strzałka – to, co przechodzi od jednego do drugiego.'
+height: 480
+start: steps
+params: { para: mutualizm, pary: '', ukryj: false, czas: 30, odtwarzaj: false }
+steps:
+  - title: Pszczoła i kwiat jabłoni
+    text: 'Pszczoła dostaje nektar i pyłek, a kwiat – zapylenie, dzięki któremu powstaną nasiona. Zyskują obie strony: **mutualizm (+/+)**. Zobacz dwie strzałki – każda w inną stronę.'
+    state: { para: mutualizm, ukryj: false }
+  - title: Remora i rekin
+    text: 'Remora przyczepia się przyssawką do rekina: ma darmowy transport i resztki jego posiłków. Lekki pasażer nie szkodzi rekinowi ani mu nie pomaga: **komensalizm (+/0)**.'
+    state: { para: komensalizm, ukryj: false }
+  - title: Bez minusa
+    text: 'W obu parach nie ma żadnego minusa. To oddziaływania **nieantagonistyczne**. Ramka na dole przeskakuje między grupami, gdy zmieniasz parę.'
+    focus: grupy
+    state: { para: komensalizm, ukryj: false }
+  - title: Wszystkie sześć par
+    text: 'Bilans jest zakryty. Wybierz parę przyciskiem u góry, powiedz na głos oba znaki, nazwę oddziaływania i grupę, a potem kliknij **Pokaż bilans**. Przełącznikiem pod sceną zakryjesz go znowu.'
+    state: { para: konkurencja, ukryj: true }
+parts:
+  - id: organizm-a
+    name: Pierwszy organizm
+    text: Ten, który w każdej z par zyskuje (a w konkurencji – też traci).
+  - id: organizm-b
+    name: Drugi organizm
+    text: Partner z pary. Pod nazwą krótko, co zyskuje lub traci.
+  - id: znaki
+    name: Bilans
+    text: '**+** zysk, **–** strata, **0** ani zysk, ani strata.'
+  - id: przeplyw
+    name: Co przechodzi
+    text: W mutualizmie strzałki biegną w obie strony – każdy coś daje i coś dostaje. W komensalizmie korzyść płynie tylko do jednej strony.
+  - id: grupy
+    name: Zasada znaku minus
+    text: Jest choć jeden minus – oddziaływanie antagonistyczne. Nie ma żadnego – nieantagonistyczne.
+  - id: wykres
+    name: Wilki i jelenie w czasie
+    text: Pojawia się przy parze wilk i jeleń – uproszczony model liczebności drapieżnika i ofiary.
+controls:
+  - id: para
+    label: Para
+    type: choice
+    value: mutualizm
+    options:
+      - { value: roslinozernosc, label: gąsienica i kapusta }
+      - { value: drapieznictwo, label: wilk i jeleń }
+      - { value: pasozytnictwo, label: kleszcz i pies }
+      - { value: konkurencja, label: lis i myszołów }
+      - { value: mutualizm, label: pszczoła i kwiat jabłoni }
+      - { value: komensalizm, label: remora i rekin }
+  - { id: ukryj, label: Zakryj bilans, type: toggle, value: false }
+```
 
 Przyroda to nie tylko walka. W **oddziaływaniach nieantagonistycznych** żadna ze stron nie ponosi straty – w zapisie nie ma żadnego minusa! Wyróżniamy tu dwie główne relacje:
 

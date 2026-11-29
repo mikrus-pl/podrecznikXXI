@@ -36,6 +36,60 @@ To jedna z najważniejszych zasad całej biologii. Choć materia i energia wędr
 - **Obieg materii jest ZAMKNIĘTY (cykliczny).** Atomy węgla, azotu, fosforu czy cząsteczki wody są jak klocki LEGO. Najpierw roślina układa je w liść, potem zjada go gąsienica, gąsienicę zjada sikorka, a po śmierci ptaka destruenci rozkładają jego ciało z powrotem na pojedyncze „klocki” mineralne w glebie i powietrzu. Rośliny natychmiast budują z nich nowe liście. Ten sam atom węgla mógł miliony lat temu być w ciele dinozaura, a dziś budować liść jabłoni.
 - **Przepływ energii jest OTWARTY (jednokierunkowy).** Energia wpada ze Słońca, a następnie wędruje przez kolejne ogniwa pokarmowe. Na **każdym poziomie** organizmy zużywają ogromną część tej energii na ruch, oddychanie komórkowe, utrzymanie temperatury ciała i wzrost – aż **około 90% energii** rozprasza się ostatecznie jako **ciepło** i bezpowrotnie ucieka z ekosystemu. Ciepła nie da się już zamienić z powrotem w światło słoneczne. Na kolejny poziom przechodzi średnio zaledwie **około 10% energii** (tzw. **reguła 10%**).
 
+Zobacz, jak szybko ubywa energii na kolejnych poziomach łąki.
+
+```scene
+model: biologia/siec-pokarmowa
+title: Piramida energii łąki
+caption: 'Te same liczby co w przykładzie poniżej: 10 000 kJ w roślinach łąki. W scenie roślinożercami są owady łąkowe, a drapieżnikami żaby, zaskrońce i myszołów – rachunek jest taki sam jak dla norników, lisów i jastrzębia. Szerokości stopni są w skali logarytmicznej, inaczej szczyt byłby niewidoczny.'
+height: 470
+start: steps
+params: { widok: piramida, procent: 10, energia: 10000 }
+steps:
+  - title: Producenci
+    text: 'Trawy i zioła łąki zgromadziły w swoich tkankach $10\,000\ \text{kJ}$ energii ze Słońca. To podstawa piramidy – tylko przez producentów energia wchodzi do ekosystemu.'
+    focus: poziom-0
+    state: { procent: 10 }
+  - title: Jeden poziom wyżej
+    text: 'Roślinożercy (konsumenci I rzędu) zjadają rośliny, ale w ich ciałach zostaje tylko ok. $10\%$ tej energii: $1\,000\ \text{kJ}$.'
+    focus: poziom-1
+    state: { procent: 10 }
+  - title: Gdzie jest reszta?
+    text: 'Pozostałe $9\,000\ \text{kJ}$ zużyli na ruch, oddychanie komórkowe i ciepło ciała – ta energia ucieka jako **ciepło**. Część trafia w odchodach i szczątkach do destruentów. Ta strata powtarza się na każdym poziomie.'
+    focus: cieplo
+    state: { procent: 10 }
+  - title: Szczyt piramidy
+    text: 'Konsumenci II rzędu mają już tylko $100\ \text{kJ}$, a III rzędu – $10\ \text{kJ}$, tysiąc razy mniej niż producenci. Dla kolejnych drapieżników zostaje coraz mniej. Dlatego łańcuchy mają zwykle 3–5 ogniw.'
+    state: { procent: 10 }
+  - title: Twoja kolej
+    text: 'Przesuń suwak. Ile energii dotarłoby do konsumentów III rzędu, gdyby na każdy poziom przechodziło $20\%$? A ile przy $5\%$?'
+    state: { procent: 10 }
+parts:
+  - id: poziom-0
+    name: Producenci
+    text: Rośliny wiążą energię światła w fotosyntezie. Tylko przez nie energia wchodzi do ekosystemu.
+  - id: poziom-1
+    name: Konsumenci I rzędu
+    text: Roślinożercy – w scenie owady roślinożerne, w przykładzie z lekcji norniki. Dostają ok. 10% energii producentów.
+  - id: poziom-2
+    name: Konsumenci II rzędu
+    text: Drapieżniki zjadające roślinożerców – w scenie żaby, w przykładzie z lekcji lisy lub łasice.
+  - id: poziom-3
+    name: Konsumenci III rzędu
+    text: Drapieżniki polujące na innych drapieżników – w scenie zaskrońce, w przykładzie z lekcji jastrząb.
+  - id: poziom-4
+    name: Konsumenci IV rzędu
+    text: Drapieżnik szczytowy łąki – myszołów albo bocian. Zostaje mu dziesięciotysięczna część energii roślin.
+  - id: poziom-5
+    name: Kolejny poziom?
+    text: Następny drapieżnik miałby do dyspozycji ułamek kilodżula – za mało, by przeżyła cała populacja.
+  - id: cieplo
+    name: Energia, która nie przechodzi wyżej
+    text: Głównie ciepło z oddychania komórkowego, częściowo martwa materia i odchody dla destruentów. Energia płynie w jedną stronę – ta część już nie wraca.
+controls:
+  - { id: procent, label: Na kolejny poziom przechodzi, type: slider, min: 5, max: 20, step: 1, value: 10, unit: "%" }
+```
+
 ```steps
 title: 'Reguła 10% w praktyce: gdzie ucieka energia?'
 steps:
@@ -72,6 +126,55 @@ title: 'Strzałka ZAWSZE pokazuje drogę pokarmu i energii!'
 text: 'Zapis `trawa → sarna → wilk` czytamy: **„trawa jest zjadana przez sarnę, a sarna jest zjadana przez wilka”**. Strzałka biegnie od organizmu zjadanego do zjadającego – dokładnie w tę stronę, w którą wędrują materia i energia. Nigdy nie rysuj strzałki w przeciwnym kierunku!'
 ```
 
+Porównaj ubogi łańcuch z rozbudowaną siecią – i zobacz, co się dzieje, gdy choroba dziesiątkuje gryzonie.
+
+```scene
+model: biologia/siec-pokarmowa
+title: Łańcuch czy sieć?
+caption: 'Strzałka biegnie od pokarmu do tego, kto go zjada. Słupek w ramce to liczebność gatunku, biała kreska – stan przed chorobą. Liczby są umowne, kierunki zmian – zgodne z lekcją.'
+height: 460
+start: steps
+params: { widok: siec, siec: lancuch, choroba: false }
+steps:
+  - title: Ubogi łańcuch w tundrze
+    text: 'Rośliny tundry → **lemingi** → lisy polarne i sowy śnieżne. Oba drapieżniki zależą od jednego gatunku ofiary.'
+    state: { siec: lancuch, choroba: false }
+  - title: Choroba lemingów
+    text: 'Choroba dziesiątkuje lemingi. Lisy polarne i sowy śnieżne nie mają innego pokarmu, więc ich liczebność gwałtownie spada.'
+    state: { siec: lancuch, choroba: true }
+  - title: Rozbudowana sieć w lesie
+    text: 'W lesie strzałek jest dużo więcej. Lis je myszy, norniki, zające i borówki, a na gryzonie poluje kilka drapieżników naraz.'
+    state: { siec: siec, choroba: false }
+  - title: Ta sama choroba w sieci
+    text: 'Choroba dziesiątkuje myszy. Drapieżniki **przestawiają się** na inne ofiary, a norniki przejmują część roli myszy. Liczebność drapieżników spada tylko trochę – najmocniej tracą łasice, które mają najmniej ofiar.'
+    state: { siec: siec, choroba: true }
+  - title: Twoja kolej
+    text: 'Przełączaj chorobę przyciskiem w scenie w obu ekosystemach. Który ekosystem jest bardziej odporny na zniknięcie jednego gatunku – i dlaczego?'
+    state: { siec: siec, choroba: false }
+parts:
+  - id: producenci
+    name: Producenci
+    text: Rośliny – podstawa każdej sieci pokarmowej.
+  - id: roslinozercy
+    name: Roślinożercy (konsumenci I rzędu)
+    text: W tundrze jeden gatunek gryzonia, w lesie kilka gatunków o podobnej roli.
+  - id: drapiezniki
+    name: Drapieżniki (konsumenci II rzędu)
+    text: Im więcej różnych ofiar ma drapieżnik, tym łatwiej przetrwa zniknięcie jednej z nich.
+  - id: zaleznosci
+    name: Kto kogo zjada
+    text: Każda strzałka to jedno „zapasowe połączenie”. Po chorobie strzałki od dziesiątkowanego gatunku słabną.
+controls:
+  - id: siec
+    label: Ekosystem
+    type: choice
+    value: lancuch
+    options:
+      - { value: lancuch, label: ubogi łańcuch (tundra) }
+      - { value: siec, label: rozbudowana sieć (las) }
+  - { id: choroba, label: Choroba gryzoni, type: toggle, value: false }
+```
+
 W prawdziwym ekosystemie mało które zwierzę jada wyłącznie jeden rodzaj pokarmu. Lis poluje na norniki i zające, ale latem chętnie zjada także borówki. Na norniki polują jednocześnie lis, sowa i myszołów. Dlatego łańcuchy pokarmowe splatają się ze sobą w złożoną **sieć troficzną** – i to właśnie liczne połączenia sprawiają, że ekosystem jest bardziej odporny na drobne wahania.
 
 Zobacz, jak układają się poziomy troficzne w dwóch zupełnie różnych ekosystemach – **lądowym (las)** oraz **wodnym (ocean)** – i gdzie w obu sieciach znajduje się **człowiek**:
@@ -99,6 +202,62 @@ items:
 ## Kaskada ekologiczna: co się stanie, gdy zniknie jeden gatunek?
 
 Skoro wszystkie organizmy w sieci troficznej są ze sobą połączone jak naczynia połączone, usunięcie jednego gatunku potrafi wywołać efekt domina – **kaskadę ekologiczną (troficzną)**. Szczególnie silne skutki powoduje zniknięcie **gatunku kluczowego**, od którego zależy równowaga wielu innych populacji.
+
+Zobacz najpierw, jak taka kaskada przebiega poziom po poziomie.
+
+```scene
+model: biologia/siec-pokarmowa
+title: Kaskada ekologiczna
+caption: 'Przycisk w scenie usuwa albo przywraca gatunek kluczowy. Słupki to liczebność (umowna), biała kreska – stan z gatunkiem kluczowym. Zmiany idą poziom po poziomie, jak domino. W przyrodzie trwają lata, a nie sekundy.'
+height: 470
+start: steps
+params: { widok: kaskada, ekosystem: yellowstone, kluczowy: false }
+steps:
+  - title: Yellowstone bez wilków
+    text: 'Przez prawie 70 lat w parku nie było wilków. Jelenie wapiti bez obaw pasły się nad rzekami i zgryzały młode wierzby i osiki. Bobrów i ptaków śpiewających prawie nie było.'
+    state: { ekosystem: yellowstone, kluczowy: false }
+  - title: Powrót wilków
+    text: 'W 1995 roku do parku wróciły wilki. Patrz, jak zmiana schodzi w dół sieci: mniej jeleni nad rzekami, więcej wierzb, a w zaroślach wracają bobry i ptaki.'
+    state: { ekosystem: yellowstone, kluczowy: true }
+  - title: Nie tylko liczba
+    text: 'Jeleni ubyło, ale ważne było też to, że zaczęły się częściej przemieszczać i **unikać dolin rzek**. Dlatego nadrzeczne wierzby mogły odrosnąć.'
+    focus: roslinozerca
+    state: { ekosystem: yellowstone, kluczowy: true }
+  - title: Las wodorostów z wydrami
+    text: 'U wybrzeży Pacyfiku wydry morskie polują na jeżowce. Jeżowców jest mało, więc listownice (duże brunatnice) tworzą podwodny las – dom ryb, krabów i ślimaków.'
+    state: { ekosystem: kelp, kluczowy: true }
+  - title: Wydry znikają
+    text: 'Bez wydr jeżowce mnożą się masowo, zjadają wodorosty do gołej skały, a ryby i bezkręgowce tracą schronienie.'
+    state: { ekosystem: kelp, kluczowy: false }
+  - title: Twoja kolej
+    text: 'Usuwaj i przywracaj gatunek kluczowy w obu ekosystemach. Zauważ, że poziomy zmieniają się **na przemian**: drapieżnik w dół, roślinożerca w górę, producent w dół.'
+    state: { ekosystem: kelp, kluczowy: true }
+parts:
+  - id: drapieznik
+    name: Gatunek kluczowy (drapieżnik)
+    text: 'Wydry morskie albo wilki. Jest ich niewiele, ale ich obecność decyduje o wyglądzie całego ekosystemu.'
+  - id: roslinozerca
+    name: Roślinożercy
+    text: Jeżowce albo jelenie wapiti. Bez drapieżnika ich liczba rośnie.
+  - id: producent
+    name: Producenci
+    text: Listownice (brunatnice) albo nadrzeczne wierzby i osiki. Zgryzane przez zbyt wielu roślinożerców – znikają.
+  - id: zalezne
+    name: Gatunki zależne od producentów
+    text: Ryby, kraby i ślimaki żyją w lesie wodorostów; bobry jedzą wierzby i budują z nich tamy, ptaki zakładają w zaroślach gniazda.
+  - id: strzalki
+    name: Kto kogo zjada
+    text: Strzałka biegnie od pokarmu do zjadającego. Przerywana linia na dole to zależność od schronienia i budulca, nie od pokarmu.
+controls:
+  - id: ekosystem
+    label: Ekosystem
+    type: choice
+    value: yellowstone
+    options:
+      - { value: kelp, label: las wodorostów }
+      - { value: yellowstone, label: Yellowstone }
+  - { id: kluczowy, label: Gatunek kluczowy obecny, type: toggle, value: false }
+```
 
 Jednym z najsłynniejszych dowodów w historii ekologii była sprawa wilków w amerykańskim Parku Narodowym Yellowstone. Prześledź tę historię na osi czasu!
 
