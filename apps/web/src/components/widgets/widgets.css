@@ -199,6 +199,9 @@
 .quiz-option:hover {
   border-color: var(--border-strong);
 }
+.quiz-option:active {
+  transform: scale(0.985);
+}
 .quiz-letter {
   flex: none;
   width: 30px;

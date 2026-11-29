@@ -349,8 +349,11 @@
   border-color: var(--el);
   color: #0b0b12;
 }
-.lesson-go:hover {
-  transform: translateX(2px);
+.lesson-row:hover .lesson-go {
+  transform: translateX(3px);
+}
+.lesson-go:active {
+  transform: translateX(1px) scale(0.94);
 }
 @media (max-width: 860px) {
   .lesson-row {
