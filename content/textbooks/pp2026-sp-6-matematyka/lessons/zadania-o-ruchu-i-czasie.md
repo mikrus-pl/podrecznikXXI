@@ -15,6 +15,66 @@ keywords: [obliczenia zegarowe, ułamek godziny, postój, spotkanie w drodze, sc
 
 Rodzina wyjeżdża w góry o $8{:}45$. Nawigacja pokazuje: „czas przejazdu **$1\ \text{h}\ 15\ \text{min}$** przy średniej prędkości $80\ \text{km/h}$”. Ktoś wpisuje w kalkulator $1{,}15 \cdot 80 = 92\ \text{km}$ i dziwi się, że na znakach drogowych widnieje dokładnie **$100\ \text{km}$**! Skąd ta różnica?
 
+```scene
+model: matematyka/zegar-i-podroz
+title: Kwadrans to ćwierć tarczy
+caption: Pełna tarcza to godzina, wycinek – rozpoczęta godzina. Ustaw godziny i minuty, a pod tarczami zobaczysz ten sam czas jako ułamek godziny.
+height: 440
+params: { tryb: godzina }
+controls:
+  - { id: g, label: Pełne godziny, type: slider, min: 0, max: 3, step: 1, value: 1 }
+  - { id: m, label: Minuty, type: slider, min: 0, max: 59, step: 1, value: 15 }
+  - { id: v, label: Prędkość, type: slider, min: 0, max: 120, step: 5, value: 0, unit: km/h }
+  - { id: pulapka, label: Błędny odczyt, type: toggle, value: false }
+steps:
+  - title: Godzina – pełna tarcza
+    text: 'Pełna tarcza to $1\text{ h} = 60\text{ min}$. Godzina **nie** ma $100$ minut.'
+    focus: pelne-godziny
+    state: { g: 1, m: 0, v: 0, pulapka: false }
+  - title: Kwadrans – ćwierć tarczy
+    text: '$15\text{ min}$ to ćwierć tarczy: $\frac{15}{60} = \frac{1}{4}\text{ h} = 0{,}25\text{ h}$, a nie $0{,}15\text{ h}$.'
+    focus: ulamek
+    state: { g: 0, m: 15, v: 0, pulapka: false }
+  - title: '1 h 15 min = 1,25 h'
+    text: 'Pełna tarcza i ćwiartka: $1\text{ h }15\text{ min} = 1{,}25\text{ h}$.'
+    focus: dziesietny
+    state: { g: 1, m: 15, v: 0, pulapka: false }
+  - title: 'Co znaczy 1,15 h?'
+    text: '$0{,}15\text{ h} = 0{,}15 \cdot 60\text{ min} = 9\text{ min}$. Zapis $1{,}15\text{ h}$ to tylko $1\text{ h }9\text{ min}$ – mniejszy wycinek.'
+    focus: pulapka
+    state: { g: 1, m: 15, v: 0, pulapka: true }
+  - title: Droga z nawigacji
+    text: 'Przy $80\text{ km/h}$ każda tarcza to odcinek $80\text{ km}$, a ćwiartka – $20\text{ km}$: $1{,}25 \cdot 80 = 100\text{ km}$. Z błędnym $1{,}15\text{ h}$ wychodzi $92\text{ km}$.'
+    focus: droga
+    state: { g: 1, m: 15, v: 80, pulapka: true }
+  - title: 20 minut – jedna trzecia
+    text: '$20\text{ min} = \frac{20}{60} = \frac{1}{3}\text{ h}$. Ułamek dziesiętny jest okresowy, $0{,}(3)$ – tu licz ułamkiem zwykłym.'
+    focus: dziesietny
+    state: { g: 0, m: 20, v: 0, pulapka: false }
+  - title: Twoja kolej
+    text: 'Ile minut to $0{,}4\text{ h}$? Przesuwaj suwak minut, aż pod tarczą pojawi się $0{,}4\text{ h}$.'
+    state: { g: 0, m: 0, v: 0, pulapka: false }
+parts:
+  - id: pelne-godziny
+    name: Pełne godziny
+    text: 'Każda pełna tarcza to $1\text{ h} = 60\text{ min}$.'
+  - id: minuty
+    name: Minuty
+    text: 'Wycinek tarczy: rozpoczęta godzina. Kwadrans to ćwierć tarczy, pół godziny – połowa.'
+  - id: ulamek
+    name: Ułamek godziny
+    text: 'Minuty dzielimy przez $60$, bo godzina ma $60$ minut, a nie $100$.'
+  - id: dziesietny
+    name: Ułamek dziesiętny
+    text: 'Ten sam czas w godzinach z przecinkiem. Przy $20$ i $40$ minutach wychodzi ułamek okresowy.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Minuty przepisane wprost po przecinku dają za mały wycinek: $1{,}15\text{ h} = 1\text{ h }9\text{ min}$.'
+  - id: droga
+    name: Droga
+    text: 'Pełna godzina to odcinek $v$ km, a wycinek godziny – taki sam ułamek odcinka.'
+```
+
 Bo **zegar NIE działa w systemie dziesiętnym**! Złotówka ma $100$ groszy, metr ma $100$ centymetrów, ale **godzina ma $60$ minut**! Dlatego kwadrans ($15\ \text{min}$) to ćwierć godziny ($\frac{1}{4} = 0{,}25$), a nie $0{,}15$:
 $$1\ \text{h}\ 15\ \text{min} = 1{,}25\ \text{h}, \quad \text{więc} \quad 1{,}25 \cdot 80 = 100\ \text{km}!$$
 
@@ -44,6 +104,54 @@ text: |-
 
 ### Skoki do pełnej godziny – obliczenia zegarowe bez pomyłek
 
+```scene
+model: matematyka/zegar-skoki
+title: 'Pociąg 13:45 → 16:20'
+caption: Suwak „Skoki” odsłania kolejne skoki do pełnej godziny, a zegar pokazuje, gdzie właśnie jesteśmy.
+height: 440
+params: { tryb: czas, od: "13:45", do: "16:20", etap: 0 }
+controls:
+  - { id: etap, label: Skoki, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Odjazd i przyjazd
+    text: 'Pociąg odjeżdża o **13:45**, a przyjeżdża o **16:20**. Na osi zaznaczone są pełne godziny.'
+    state: { od: "13:45", do: "16:20", etap: 0 }
+  - title: Skok do pełnej godziny
+    text: 'Od 13:45 do 14:00 brakuje $60 - 45 = 15$ minut.'
+    focus: skok-do-pelnej
+    state: { od: "13:45", do: "16:20", etap: 1 }
+  - title: Pełne godziny
+    text: 'Od 14:00 do 16:00 mijają dokładnie **2 godziny**.'
+    focus: pelne-godziny
+    state: { od: "13:45", do: "16:20", etap: 2 }
+  - title: Ogonek i suma
+    text: 'Od 16:00 do 16:20 – jeszcze $20$ minut. Razem: $2\text{ h} + (15 + 20)\text{ min} = 2\text{ h }35\text{ min}$.'
+    focus: wynik
+    state: { od: "13:45", do: "16:20", etap: 3 }
+parts:
+  - id: start
+    name: Odjazd
+    text: 'Początek podróży. Trójkąt możesz przeciągać (co 5 minut).'
+  - id: koniec
+    name: Przyjazd
+    text: 'Koniec podróży. Też możesz go przeciągać.'
+  - id: skok-do-pelnej
+    name: Skok do pełnej godziny
+    text: 'Najpierw doskakujemy do najbliższej pełnej godziny: tyle minut, ile brakuje do $60$.'
+  - id: pelne-godziny
+    name: Pełne godziny
+    text: 'Potem liczymy całe godziny – to najłatwiejsza część.'
+  - id: ogonek
+    name: Ogonek minut
+    text: 'Na końcu minuty za ostatnią pełną godziną.'
+  - id: zegar
+    name: Zegar
+    text: 'Pokazuje godzinę po kolejnych skokach.'
+  - id: wynik
+    name: Suma skoków
+    text: 'Godziny dodajemy osobno, minuty osobno. Gdy minut jest $60$ lub więcej, zamieniamy $60\text{ min}$ na $1\text{ h}$.'
+```
+
 Ile trwa podróż pociągiem, który odjeżdża o **$13{:}45$** i przyjeżdża na stację końcową o **$16{:}20$**? Najbezpieczniej skakać po osi czasu do pełnych godzin:
 - od $13{:}45$ do $14{:}00$ $\to$ **$15\ \text{min}$**,
 - od $14{:}00$ do $16{:}00$ $\to$ **$2\ \text{h}$**,
@@ -58,6 +166,56 @@ Kiedy w zadaniu pojawia się przerwa na lody, zmiana tempa albo dwie osoby jadą
 
 Ola wyruszyła rowerem o **$9{:}00$**. Najpierw jechała $1\ \text{h}\ 30\ \text{min}$ z prędkością $16\ \text{km/h}$, potem odpoczywała przez $20\ \text{min}$, a ostatni etap jechała przez $40\ \text{min}$ z prędkością $15\ \text{km/h}$. O której godzinie dojechała do celu i jaką całą trasę przejechała?
 
+```scene
+model: matematyka/zegar-i-podroz
+title: Wycieczka Oli – czas i droga
+caption: U góry pasek czasu, na dole pasek drogi. Jasny pas łączy każdy etap z jego drogą – postój zwęża się do punktu.
+height: 440
+params: { tryb: etapy, start: "9:00", plan: '90@16; 20@0; 40@15' }
+controls:
+  - { id: etap, label: Etapy, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: Plan wycieczki
+    text: 'Ola rusza o $9{:}00$: $1\text{ h }30\text{ min}$ jazdy, $20\text{ min}$ postoju i $40\text{ min}$ jazdy. Pasek czasu pokazuje, ile trwa każdy etap.'
+    focus: os-czasu
+    state: { etap: 0 }
+  - title: 'Etap 1: 24 km'
+    text: '$1\text{ h }30\text{ min} = 1{,}5\text{ h}$, więc $1{,}5 \cdot 16 = 24\text{ km}$. Na postój Ola staje o $10{:}30$.'
+    focus: jazda
+    state: { etap: 1 }
+  - title: 'Postój: czas płynie, droga stoi'
+    text: 'Przez $20\text{ min}$ zegar idzie do $10{:}50$, ale kilometrów nie przybywa – pas zwęża się do punktu.'
+    focus: postoj
+    state: { etap: 2 }
+  - title: 'Etap 2: 10 km'
+    text: '$40\text{ min} = \frac{2}{3}\text{ h}$, więc $\frac{2}{3} \cdot 15 = 10\text{ km}$. Koniec jazdy o $11{:}30$.'
+    focus: rachunek
+    state: { etap: 3 }
+  - title: Razem
+    text: 'Cała trasa: $24 + 10 = 34\text{ km}$. Wyprawa trwała od $9{:}00$ do $11{:}30$, czyli $2\text{ h }30\text{ min}$.'
+    focus: przyjazd
+    state: { etap: 3 }
+parts:
+  - id: os-czasu
+    name: Pasek czasu
+    text: 'Etapy podróży jeden za drugim, nad nimi godziny na zegarze.'
+  - id: os-drogi
+    name: Pasek drogi
+    text: 'Kilometry przejechane w kolejnych etapach.'
+  - id: jazda
+    name: Etap jazdy
+    text: 'Droga etapu = czas w godzinach · prędkość.'
+  - id: postoj
+    name: Postój
+    text: 'Czas płynie, a droga się nie zmienia: $0\text{ km}$.'
+  - id: rachunek
+    name: Rachunek etapów
+    text: 'Każdy etap osobno: najpierw minuty na godziny, potem mnożenie przez prędkość.'
+  - id: przyjazd
+    name: Przyjazd
+    text: 'Suma dróg i godzina końca: start plus czas wszystkich etapów, także postoju.'
+```
+
 Rozpiszmy to na prosty ciąg etapów (jak na osi czasu):
 1. **Etap 1 ($9{:}00 \to 10{:}30$):** czas $1{,}5\ \text{h}$, droga $1{,}5 \cdot 16 = \mathbf{24\ \text{km}}$.
 2. **Postój ($10{:}30 \to 10{:}50$):** czas $20\ \text{min}$, droga **$0\ \text{km}$** (podczas postoju czas płynie, ale nie przybywa kilometrów!).
@@ -68,6 +226,59 @@ Rozpiszmy to na prosty ciąg etapów (jak na osi czasu):
 ### Przykład 2: Spotkanie w drodze
 
 Między dwoma schroniskami A i B jest **$36\ \text{km}$**. O godzinie **$10{:}00$** wyruszają naprzeciw siebie dwaj rowerzyści: Leon z A z prędkością $14\ \text{km/h}$ i Kaja z B z prędkością $10\ \text{km/h}$. O której godzinie i w jakiej odległości od A się spotkają?
+
+```scene
+model: matematyka/zegar-i-podroz
+title: Leon i Kaja jadą naprzeciw siebie
+caption: Przesuwaj czas – Leon rusza z A, Kaja z B, kreski co godzinę. Przełącznik „Zbliżanie” tnie trasę na porcje po 14 + 10 km.
+height: 440
+params: { tryb: spotkanie, d: 36, v1: 14, v2: 10, start: "10:00", n1: Leon, n2: Kaja, a: A, b: B }
+controls:
+  - { id: t, label: Czas od startu, type: slider, min: 0, max: 1.5, step: 0.25, value: 0, unit: h }
+  - { id: zblizanie, label: Zbliżanie, type: toggle, value: false }
+steps:
+  - title: Start o 10:00
+    text: 'Leon wyrusza z A ($14\text{ km/h}$), Kaja z B ($10\text{ km/h}$). Między nimi $36\text{ km}$.'
+    focus: trasa
+    state: { t: 0, zblizanie: false }
+  - title: Po godzinie
+    text: 'Leon przejechał $14\text{ km}$, Kaja $10\text{ km}$. Dzieli ich już tylko $36 - 24 = 12\text{ km}$.'
+    focus: odstep
+    state: { t: 1, zblizanie: false }
+  - title: 24 km mniej w każdą godzinę
+    text: 'W każdą godzinę odstęp maleje o $14 + 10 = 24\text{ km}$. Pas pod trasą tnie $36\text{ km}$ na takie porcje: jedna cała i pół.'
+    focus: zblizanie
+    state: { t: 1, zblizanie: true }
+  - title: Spotkanie o 11:30
+    text: '$t = 36 : 24 = 1{,}5\text{ h} = 1\text{ h }30\text{ min}$. Spotykają się o $11{:}30$, $21\text{ km}$ od A.'
+    focus: spotkanie
+    state: { t: 1.5, zblizanie: true }
+  - title: Sprawdzenie
+    text: 'Leon: $1{,}5 \cdot 14 = 21\text{ km}$, Kaja: $1{,}5 \cdot 10 = 15\text{ km}$. Razem $21 + 15 = 36\text{ km}$ – cała trasa.'
+    state: { t: 1.5, zblizanie: false }
+parts:
+  - id: trasa
+    name: Trasa A–B
+    text: 'Cała odległość między schroniskami: $36\text{ km}$.'
+  - id: pierwszy
+    name: Leon
+    text: 'Jedzie z A w prawo, $14\text{ km}$ w każdą godzinę. Kreski co godzinę.'
+  - id: drugi
+    name: Kaja
+    text: 'Jedzie z B w lewo, $10\text{ km}$ w każdą godzinę.'
+  - id: odstep
+    name: Odstęp
+    text: 'Ile kilometrów jeszcze ich dzieli. Maleje z obu stron naraz.'
+  - id: zblizanie
+    name: Prędkość zbliżania
+    text: 'Prędkości jadących naprzeciw siebie się **dodają**: $14 + 10 = 24\text{ km}$ mniej odstępu w każdą godzinę.'
+  - id: spotkanie
+    name: Spotkanie
+    text: 'Miejsce, w którym obie drogi razem dają całą trasę.'
+  - id: zegar
+    name: Czas i godzina
+    text: 'Ile czasu minęło od startu i która jest godzina.'
+```
 
 ```steps
 title: Jak rozwiązać zadanie o spotkaniu za pomocą prostego rysunku?
@@ -88,6 +299,45 @@ done: Rysunek i prędkość zbliżania działają jak zegarek!
 ```
 
 ## Obliczenia kalendarzowe – miesiące, tygodnie i lata przestępne
+
+```scene
+model: matematyka/kolo-tygodnia
+title: Dzień tygodnia za 24 dni
+caption: Skaczemy po tarczy dni tygodnia. Pełne okrążenia (tygodnie) wracają do dnia startu – liczy się tylko reszta z dzielenia przez 7.
+height: 440
+params: { cykl: tydzien, start: 0, dni: 24, etap: 2 }
+controls:
+  - { id: dni, label: Liczba dni, type: slider, min: 0, max: 60, step: 1, value: 24 }
+steps:
+  - title: 1 czerwca – poniedziałek
+    text: 'Startujemy w **poniedziałek 1 czerwca**. Do 25 czerwca mija $25 - 1 = 24$ dni.'
+    focus: start
+    state: { start: 0, dni: 24, etap: 0 }
+  - title: Trzy pełne tygodnie
+    text: '$24 = 3 \cdot 7 + 3$. Każde okrążenie o $7$ dni wraca do poniedziałku – pomijamy je.'
+    focus: tygodnie
+    state: { start: 0, dni: 24, etap: 1 }
+  - title: Reszta – 3 dni
+    text: 'Zostają $3$ dni: wtorek, środa, **czwartek**. 25 czerwca wypada w czwartek.'
+    focus: reszta
+    state: { start: 0, dni: 24, etap: 2 }
+  - title: Twoja kolej
+    text: 'Jaki dzień tygodnia będzie 30 czerwca? Policz, ile dni minie od 1 czerwca, i ustaw suwak.'
+    state: { start: 0, dni: 0, etap: 2 }
+parts:
+  - id: start
+    name: Dzień startu
+    text: 'Od tego dnia liczymy. Kliknij inny dzień na tarczy, żeby go zmienić.'
+  - id: tygodnie
+    name: Pełne tygodnie
+    text: 'Za $7$, $14$, $21$ czy $28$ dni wypada ten sam dzień tygodnia – pełne okrążenia pomijamy.'
+  - id: reszta
+    name: Reszta
+    text: 'O tyle dni przesuwamy się od dnia startu.'
+  - id: wynik
+    name: Rozkład na tygodnie i resztę
+    text: 'Liczba dni = pełne tygodnie $\cdot\ 7$ + reszta.'
+```
 
 W zadaniach z życia często planujesz terminy wyjazdów, zwrotu książki albo urodzin. Przypomnij sobie trzy pewne zasady kalendarza:
 

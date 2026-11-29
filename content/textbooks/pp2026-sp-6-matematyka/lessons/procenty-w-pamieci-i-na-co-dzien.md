@@ -30,6 +30,61 @@ text: |-
 
 Zanim zaczniesz liczyć trudniejsze procenty, upewnij się, że pięć podstawowych procentów widzisz błyskawicznie jako proste dzielenie. Do tej piątki warto dorzucić jeszcze **połowę z $10\%$**, czyli **$5\%$**, oraz dobrze znane **$20\%$** i **$75\%$**.
 
+```scene
+model: matematyka/setka-procentow
+title: Klocki bazowe na siatce 100 kratek
+caption: Kwadrat to całość, jedna kratka to 1%. Przesuń suwak albo kliknij kratkę – obok ten sam kawałek jako ułamek zwykły i dziesiętny.
+height: 440
+params: { p: 100, czesci: true }
+controls:
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 100, unit: "%" }
+  - { id: czesci, label: Pokaż równe części, type: toggle, value: true }
+steps:
+  - title: '100% – cała całość'
+    text: 'Cały kwadrat to $100\%$, czyli $1$. Ze $200\text{ zł}$ to całe $200\text{ zł}$ – nic nie liczymy.'
+    focus: siatka
+    state: { p: 100, czesci: true }
+  - title: '50% – połowa'
+    text: 'Połowa kratek: $50\% = \frac{1}{2} = 0{,}5$. Dzielimy przez $2$: ze $200\text{ zł}$ to $100\text{ zł}$.'
+    focus: czesci
+    state: { p: 50, czesci: true }
+  - title: '25% – połowa połowy'
+    text: 'Ćwiartka kwadratu: $25\% = \frac{1}{4} = 0{,}25$. Dzielimy przez $4$: ze $200\text{ zł}$ to $50\text{ zł}$, a z $60\text{ min}$ – $15\text{ min}$.'
+    focus: zapis
+    state: { p: 25, czesci: true }
+  - title: '10% – jeden wiersz'
+    text: 'Jeden wiersz z dziesięciu: $10\% = \frac{1}{10} = 0{,}1$. Ze $200\text{ zł}$ to $20\text{ zł}$ – przecinek o jedno miejsce w lewo.'
+    focus: zamalowane
+    state: { p: 10, czesci: true }
+  - title: '5% – pół wiersza'
+    text: 'Połowa wiersza to $5\% = \frac{1}{20}$, czyli połowa z $10\%$: ze $200\text{ zł}$ to $10\text{ zł}$.'
+    focus: zamalowane
+    state: { p: 5, czesci: true }
+  - title: '1% – jedna kratka'
+    text: 'Jedna kratka ze stu: $1\% = \frac{1}{100} = 0{,}01$. Ze $200\text{ zł}$ to $2\text{ zł}$, a z $60\text{ min}$ – $0{,}6\text{ min} = 36\text{ s}$.'
+    focus: kratka
+    state: { p: 1, czesci: true }
+  - title: Twoja kolej
+    text: 'Zamaluj $75\%$, a potem $20\%$. Na ile równych części dzieli się wtedy kwadrat? Sprawdź z tabelą poniżej.'
+    state: { p: 0, czesci: true }
+parts:
+  - id: siatka
+    name: Całość – 100 kratek
+    text: 'Cały kwadrat to $100\%$. Jedna kratka to $1\%$, czyli jedna setna całości.'
+  - id: zamalowane
+    name: Zamalowane kratki
+    text: 'Tyle procent, ile kratek ze stu. Kliknij kratkę, żeby ustawić procent.'
+  - id: czesci
+    name: Równe części
+    text: 'Grube linie dzielą całość na tyle równych części, ile ma mianownik ułamka po skróceniu.'
+  - id: kratka
+    name: Jedna kratka = 1%
+    text: 'Najmniejszy klocek: $1\% = \frac{1}{100}$, czyli całość podzielona przez $100$.'
+  - id: zapis
+    name: Trzy zapisy
+    text: 'Ten sam kawałek jako procent, ułamek zwykły i ułamek dziesiętny.'
+```
+
 | Procent | Ułamek zwykły | Ułamek dziesiętny | Jak policzyć w pamięci | Przykład: z $200\ \text{zł}$ | Przykład: z $60\ \text{min}$ |
 |---:|---:|---:|---|---:|---:|
 | $100\%$ | $1$ | $1$ | całość (bez zmian) | $200\ \text{zł}$ | $60\ \text{min}$ |
@@ -52,6 +107,67 @@ text: 'Częsty błąd w pośpiechu to pomyślenie, że „$25\%$ ze $160\ \text{
 ## Budujemy dowolny procent z klocków
 
 Wróćmy do plecaka za $160\ \text{zł}$ z obniżką **$35\%$**. Ile złotych wynosi sam rabat? Nie musisz mnożyć pisemnie – złóż $35\%$ z prostych klocków! Co najlepsze, dróg do celu jest kilka i każda daje dokładnie ten sam wynik.
+
+```scene
+model: matematyka/klocki-rabatu
+title: 35% ze 160 zł z klocków
+caption: Cena to pasek pocięty na 10 klocków po 10%. Wybrany procent składa się z klocków od prawego końca, a pod paskiem widać jeden klocek w powiększeniu.
+height: 440
+params: { cena: 160, p: 0 }
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 160, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: Plecak = 10 klocków
+    text: 'Cały pasek to $160\text{ zł}$, czyli $100\%$. Jeden klocek to $10\%$: $160 : 10 = 16\text{ zł}$.'
+    focus: pasek
+    state: { cena: 160, p: 0, rabat: false }
+  - title: Trzy klocki to 30%
+    text: 'Bierzemy trzy klocki od prawej: $30\% = 3 \cdot 16 = 48\text{ zł}$.'
+    focus: klocek-10
+    state: { cena: 160, p: 30, rabat: false }
+  - title: Pół klocka to 5%
+    text: 'Pod paskiem ten sam klocek w powiększeniu. Jego połowa to $5\%$: $16 : 2 = 8\text{ zł}$.'
+    focus: lupa
+    state: { cena: 160, p: 35, rabat: false }
+  - title: '35% = 56 zł'
+    text: 'Rachunek pod paskiem: $35\% = 3 \cdot 10\% + 5\%$, czyli $48 + 8 = 56\text{ zł}$. Droga A ($25\% + 10\% = 40 + 16$) daje to samo.'
+    focus: rachunek
+    state: { cena: 160, p: 35, rabat: false }
+  - title: '90% – odetnij 10%'
+    text: '$90\%$ z $250\text{ zł}$: odcinamy jeden klocek ($25\text{ zł}$). Na pasku zostaje $250 - 25 = 225\text{ zł}$, czyli $90\%$ ceny.'
+    focus: zostaje
+    state: { cena: 250, p: 10, rabat: true }
+  - title: Twoja kolej
+    text: 'Policz w głowie $18\%$ z $300\text{ zł}$, a potem ustaw suwak procentu i sprawdź. Scena składa $18\%$ inaczej niż kroki poniżej ($10\% + 5\% + 3 \cdot 1\%$) – wynik musi wyjść ten sam.'
+    state: { cena: 300, p: 0, rabat: false }
+parts:
+  - id: pasek
+    name: Cena = 100%
+    text: 'Cały pasek to cała cena, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta ceny: dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$: wartość klocka dzielimy przez $2$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli cena podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach. Kolory klocków i liczb się zgadzają.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki to **rabat** – kwota, o którą spada cena.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
+```
 
 ```steps
 title: Jak policzyć 35% ze 160 zł w głowie (dwie drogi)

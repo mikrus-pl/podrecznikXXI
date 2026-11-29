@@ -23,6 +23,68 @@ Gdy cena spada o pewien procent, mówimy o **obniżce** lub **rabacie**. Gdy ro�
 
 Sprawdźmy na przykładzie: plecak kosztował $180\ \text{zł}$, a sklep daje rabat **$25\%$**. Ile zapłacisz przy kasie?
 
+```scene
+model: matematyka/klocki-rabatu
+title: Rabat 25% i pułapka dwóch zmian
+caption: Ustaw cenę i procent. Przełącznik odcina wybrane klocki jako rabat – na pasku zostaje cena po obniżce.
+height: 440
+params: { cena: 180, p: 0 }
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 180, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: Plecak za 180 zł
+    text: 'Pasek to cała cena: $180\text{ zł} = 100\%$. Jeden klocek to $10\%$, czyli $18\text{ zł}$.'
+    focus: pasek
+    state: { cena: 180, p: 0, rabat: false }
+  - title: '25% = dwa i pół klocka'
+    text: 'Dwa klocki po $18\text{ zł}$ i połowa trzeciego: $2 \cdot 18 + 9 = 45\text{ zł}$ – tyle wynosi rabat.'
+    focus: rachunek
+    state: { cena: 180, p: 25, rabat: false }
+  - title: Zostaje 75% ceny
+    text: 'Odcinamy rabat. Na pasku zostaje $180 - 45 = 135\text{ zł}$ – to $75\%$ starej ceny (sposób 2).'
+    focus: zostaje
+    state: { cena: 180, p: 25, rabat: true }
+  - title: 'Kurtka: najpierw −20%'
+    text: 'Kurtka za $200\text{ zł}$ tanieje o $20\%$: dwa klocki po $20\text{ zł}$, rabat $40\text{ zł}$. Zostaje $160\text{ zł}$.'
+    focus: rabat
+    state: { cena: 200, p: 20, rabat: true }
+  - title: 'Potem +20% – ale od 160 zł'
+    text: 'Podwyżkę liczymy od **nowej** ceny. Teraz klocek ma tylko $16\text{ zł}$: $20\% = 32\text{ zł}$, a nie $40\text{ zł}$. Cena wraca tylko do $160 + 32 = 192\text{ zł}$.'
+    focus: klocek-10
+    state: { cena: 160, p: 20, rabat: false }
+  - title: Kupon od przecenionej ceny
+    text: 'Ze $100\text{ zł}$ po rabacie $20\%$ zostaje $80\text{ zł}$. Kupon $-10\%$ odcina klocek z $80\text{ zł}$, czyli $8\text{ zł}$: płacisz $72\text{ zł}$. Razem to $28\%$, a nie $30\%$.'
+    focus: zostaje
+    state: { cena: 80, p: 10, rabat: true }
+parts:
+  - id: pasek
+    name: Cena = 100%
+    text: 'Cały pasek to cała cena, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta ceny: dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$: wartość klocka dzielimy przez $2$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli cena podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach. Kolory klocków i liczb się zgadzają.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki to **rabat** – kwota, o którą spada cena.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
+```
+
 - **Sposób 1 (najpierw policz rabat, potem odejmij):**
   - Rabat: $25\%$ ze $180\ \text{zł} = 180 : 4 = 45\ \text{zł}$.
   - Cena po rabacie: $180 - 45 = \mathbf{135\ \text{zł}}$.
@@ -56,6 +118,59 @@ text: '**Cena jednostkowa** to koszt towaru w przeliczeniu na jedną wspólną j
 ```
 
 Sprawdźmy teraz zagadkę płatków owsianych z początku lekcji! Przeliczmy wszystkie trzy opakowania na **$1\ \text{kg}$** ($1000\ \text{g}$):
+
+```scene
+model: matematyka/budzet-i-waluty
+title: Ile kosztuje 1 kg płatków?
+caption: Każda paczka w swoim rzędzie, na wspólnej osi masy. Ramka to 1 kg. „Przelicz” wypełnia ramkę kawałkami paczek – cena ramki to cena za kilogram.
+height: 440
+params: { tryb: jednostkowa, jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL' }
+controls:
+  - { id: przelicz, label: Przelicz na wspólną miarę, type: toggle, value: false }
+steps:
+  - title: Trzy paczki, trzy ceny
+    text: 'Małe $250\text{ g}$ za $6{,}50\text{ zł}$, duże $500\text{ g}$ za $12\text{ zł}$, XXL $750\text{ g}$ za $18{,}75\text{ zł}$. Paczki mają różną masę, więc same ceny nic nie mówią.'
+    focus: opakowanie
+    state: { jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL', przelicz: false }
+  - title: Wspólna miara – 1 kg
+    text: 'Ramka w każdym rzędzie to $1\text{ kg} = 1000\text{ g}$. Porównamy, ile kosztuje wypełnienie tej samej ramki.'
+    focus: miara
+    state: { jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL', przelicz: false }
+  - title: Małe i duże – całe paczki
+    text: 'W ramce mieszczą się $4$ małe paczki: $4 \cdot 6{,}50 = 26\text{ zł}$. Duże – dwie: $2 \cdot 12 = 24\text{ zł}$.'
+    focus: cena-jednostkowa
+    state: { jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL', przelicz: true }
+  - title: XXL – tniemy paczkę
+    text: 'Paczka $750\text{ g}$ nie mieści się w ramce w całości. Tniemy ją na $3$ kawałki po $250\text{ g}$: $18{,}75 : 3 = 6{,}25\text{ zł}$. Ramka to $4$ kawałki: $4 \cdot 6{,}25 = 25\text{ zł}$.'
+    focus: kawalek
+    state: { jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL', przelicz: true }
+  - title: Wygrywa zwykłe pudełko
+    text: 'Najtańszy kilogram ma pudełko $500\text{ g}$: $24\text{ zł/kg}$. XXL kosztuje $25\text{ zł/kg}$ – większe nie znaczy tańsze.'
+    focus: werdykt
+    state: { jedn: kg, oferty: '250|6.5|małe; 500|12|duże; 750|18.75|XXL', przelicz: true }
+  - title: Sok w litrach
+    text: 'Butelka $0{,}5\text{ l}$ za $3{,}80\text{ zł}$: dwie dają litr, $7{,}60\text{ zł/l}$. Karton $1{,}5\text{ l}$ tniemy na $3$ części po $0{,}5\text{ l}$: $8{,}70 : 3 = 2{,}90\text{ zł}$, więc litr kosztuje $5{,}80\text{ zł}$.'
+    state: { jedn: l, oferty: '500|3.8|butelka; 1500|8.7|karton', przelicz: true }
+  - title: Promocje – cena jednej sztuki
+    text: 'Jogurt za $6\text{ zł}$: rabat $-25\%$ to $4{,}50\text{ zł}$, „drugi $50\%$ taniej” to $9 : 2 = 4{,}50\text{ zł}$, a „$3$ w cenie $2$” to $12 : 3 = 4\text{ zł}$ za sztukę.'
+    state: { jedn: szt, oferty: '1|4.5|rabat −25%; 2|9|drugi 50% taniej; 3|12|3 w cenie 2', przelicz: true }
+parts:
+  - id: opakowanie
+    name: Paczka
+    text: 'Pasek paczki na wspólnej osi: im dłuższy, tym więcej towaru w paczce.'
+  - id: miara
+    name: Ramka – wspólna miara
+    text: 'Ramka to $1\text{ kg}$ (albo $1\text{ l}$, albo jedna sztuka). Porównujemy ceny tej samej ilości towaru.'
+  - id: kawalek
+    name: Kawałek paczki
+    text: 'Paczkę, która nie mieści się w ramce w całości, tniemy na równe kawałki. Cena kawałka = cena paczki : liczba kawałków.'
+  - id: cena-jednostkowa
+    name: Cena jednostkowa
+    text: 'Cena za $1\text{ kg}$, $1\text{ l}$ albo jedną sztukę. Najtańsza świeci.'
+  - id: werdykt
+    name: Werdykt
+    text: 'Najtańsza oferta w przeliczeniu na tę samą ilość towaru.'
+```
 
 | Opakowanie | Masa | Cena za paczkę | Jak przeliczyć na $1\ \text{kg}$ | Cena za $1\ \text{kg}$ |
 |---|---:|---:|---|---:|

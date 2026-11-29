@@ -28,6 +28,53 @@ text: |-
   Gdy zamienimy $k\ \text{cm}$ na metry lub kilometry (np. „$1\ \text{cm}$ to $500\ \text{m}$”), dostajemy bardzo wygodną **skalę mianowaną**.
 ```
 
+```scene
+model: matematyka/zegar-i-podroz
+title: 'Szlak 12 cm na mapie 1 : 50 000'
+caption: Linijka mierzy szlak na mapie, a obok łańcuch zamiany skali – przecinek wędruje w lewo, a zera po przecinku odcinamy.
+height: 440
+params: { tryb: mapa, kierunek: mapa, k: 50000, cm: 12, od: schronisko, do: szczyt, obiekt: szlak, tlo: mapa }
+controls:
+  - id: k
+    label: Skala
+    type: choice
+    value: 50000
+    options: [{ value: 25000, label: '1 : 25 000' }, { value: 50000, label: '1 : 50 000' }, { value: 100000, label: '1 : 100 000' }, { value: 1000000, label: '1 : 1 000 000' }]
+steps:
+  - title: 1 cm to 50 000 cm
+    text: 'Skala $1 : 50\,000$ znaczy: $1\text{ cm}$ na mapie to $50\,000\text{ cm}$ w terenie.'
+    focus: skala
+    state: { k: 50000, cm: 12, od: schronisko, do: szczyt, obiekt: szlak }
+  - title: Odcinamy zera
+    text: '$1\text{ m} = 100\text{ cm}$, więc przecinek idzie o $2$ miejsca w lewo: $50\,000\text{ cm} = 500\text{ m}$. Na kilometry – o $5$ miejsc: $0{,}5\text{ km}$.'
+    focus: zera
+    state: { k: 50000, cm: 12, od: schronisko, do: szczyt, obiekt: szlak }
+  - title: Szlak ma 6 km
+    text: 'Linijka pokazuje $12\text{ cm}$. Każdy centymetr to $0{,}5\text{ km}$, więc szlak ma $12 \cdot 0{,}5 = 6\text{ km}$ – porządna wędrówka.'
+    focus: wynik
+    state: { k: 50000, cm: 12, od: schronisko, do: szczyt, obiekt: szlak }
+  - title: Mapa Polski
+    text: 'W atlasie ($1 : 1\,000\,000$) przecinek przesuwamy o $5$ miejsc: $1\text{ cm} \to 10\text{ km}$. Odcinek $7\text{ cm}$ to $70\text{ km}$.'
+    focus: zera
+    state: { k: 1000000, cm: 7, od: Kraków, do: Katowice, obiekt: '' }
+parts:
+  - id: odcinek
+    name: Odcinek na rysunku
+    text: 'Ta sama odległość: na rysunku krótka, w terenie (albo w pokoju) – $k$ razy dłuższa.'
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy długość na mapie lub planie w centymetrach (i milimetrach).'
+  - id: skala
+    name: 'Skala 1 : k'
+    text: '$1\text{ cm}$ na rysunku odpowiada $k\text{ cm}$ w rzeczywistości.'
+  - id: zera
+    name: Odcinanie zer
+    text: 'Na metry przecinek idzie o $2$ miejsca w lewo ($1\text{ m} = 100\text{ cm}$), na kilometry – o $5$ miejsc ($1\text{ km} = 100\,000\text{ cm}$). Zera po przecinku odpadają.'
+  - id: wynik
+    name: Wynik
+    text: 'Z rysunku w teren **mnożymy**, z terenu na rysunek **dzielimy**.'
+```
+
 Jak błyskawicznie zamienić centymetry na metry i kilometry bez plątania się w zerach? Zapamiętaj dwie liczby:
 - $1\ \text{m} = 100\ \text{cm}$ $\to$ zamieniając $\text{cm}$ na $\text{m}$, **odcinasz $2$ zera** (przesuwasz przecinek o $2$ miejsca w lewo)!
 - $1\ \text{km} = 1000\ \text{m} = 100\,000\ \text{cm}$ $\to$ zamieniając $\text{cm}$ na $\text{km}$, **odcinasz $5$ zer** ($2$ na metry i jeszcze $3$ na kilometry – przesuwasz przecinek o $5$ miejsc w lewo)!
@@ -54,6 +101,57 @@ text: 'Jeśli większa liczba stoi po **lewej** stronie dwukropka, mamy **skalę
 
 Największy sekret bezbłędnego liczenia ze skalą jest prosty: **zanim cokolwiek pomnożysz albo podzielisz, najpierw przetłumacz skalę na jedno zdanie: „$1\ \text{cm}$ na rysunku to ... w rzeczywistości”!**
 
+```scene
+model: matematyka/zegar-i-podroz
+title: Skala w obie strony
+caption: Z mapy w teren mnożymy, z terenu na mapę dzielimy, a skalę znajdziemy, licząc, ile terenu przypada na 1 cm rysunku.
+height: 440
+params: { tryb: mapa }
+controls:
+  - id: kierunek
+    label: Liczymy
+    type: choice
+    value: mapa
+    options: [{ value: mapa, label: z mapy w teren }, { value: teren, label: z terenu na mapę }, { value: skala, label: szukam skali }]
+steps:
+  - title: 'Z mapy w teren – mnożysz'
+    text: 'Szlak $12\text{ cm}$ na mapie $1 : 50\,000$: $1\text{ cm} \to 0{,}5\text{ km}$, więc $12 \cdot 0{,}5 = 6\text{ km}$.'
+    focus: wynik
+    state: { kierunek: mapa, k: 50000, cm: 12, teren: 6000, od: schronisko, do: szczyt, obiekt: szlak, tlo: mapa, ukryj: false }
+  - title: 'Z terenu na plan – dzielisz'
+    text: 'Ściana $4{,}5\text{ m}$ w skali $1 : 50$: $1\text{ cm} \to 50\text{ cm}$. Ile razy $50\text{ cm}$ mieści się w $450\text{ cm}$? $450 : 50 = 9\text{ cm}$.'
+    focus: linijka
+    state: { kierunek: teren, k: 50, cm: 9, teren: 4.5, od: '', do: '', obiekt: ściana, tlo: plan, ukryj: false }
+  - title: Mapa Polski – też dzielisz
+    text: 'Kraków–Katowice: $70\text{ km}$ w skali $1 : 1\,000\,000$, gdzie $1\text{ cm} \to 10\text{ km}$. Na mapie: $70 : 10 = 7\text{ cm}$.'
+    focus: wynik
+    state: { kierunek: teren, k: 1000000, cm: 7, teren: 70000, od: Kraków, do: Katowice, obiekt: '', tlo: mapa, ukryj: false }
+  - title: Jaka to skala?
+    text: 'Alejka ma $25\text{ m}$, a na planie $5\text{ cm}$. Najpierw policz, ile metrów przypada na $1\text{ cm}$ planu.'
+    focus: odcinek
+    state: { kierunek: skala, k: 500, cm: 5, teren: 25, od: '', do: '', obiekt: alejka, tlo: plan, ukryj: true }
+  - title: 'Skala 1 : 500'
+    text: '$25\text{ m} : 5 = 5\text{ m}$ na $1\text{ cm}$. Zamieniamy na centymetry (dopisujemy $2$ zera): $5\text{ m} = 500\text{ cm}$. Skala to $1 : 500$.'
+    focus: skala
+    state: { kierunek: skala, k: 500, cm: 5, teren: 25, od: '', do: '', obiekt: alejka, tlo: plan, ukryj: false }
+parts:
+  - id: odcinek
+    name: Odcinek na rysunku
+    text: 'Ta sama odległość: na rysunku krótka, w terenie (albo w pokoju) – $k$ razy dłuższa.'
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy długość na mapie lub planie w centymetrach (i milimetrach).'
+  - id: skala
+    name: 'Skala 1 : k'
+    text: '$1\text{ cm}$ na rysunku odpowiada $k\text{ cm}$ w rzeczywistości.'
+  - id: zera
+    name: Odcinanie zer
+    text: 'Na metry przecinek idzie o $2$ miejsca w lewo ($1\text{ m} = 100\text{ cm}$), na kilometry – o $5$ miejsc ($1\text{ km} = 100\,000\text{ cm}$). Zera po przecinku odpadają.'
+  - id: wynik
+    name: Wynik
+    text: 'Z rysunku w teren **mnożymy**, z terenu na rysunek **dzielimy**.'
+```
+
 ```steps
 title: Dwa kierunki pracy ze skalą (plus wyznaczanie skali)
 steps:
@@ -72,6 +170,52 @@ done: Skala w obie strony przestaje być zagadką!
 ## Wyrażenia dwumianowane i ułamki dziesiętne – uwaga na zera!
 
 W praktyce wymiary rzadko są równymi metrami – częściej słyszysz „$3\ \text{m}\ 5\ \text{cm}$” albo „$2\ \text{km}\ 80\ \text{m}$”. Taki zapis z **dwiema jednostkami** nazywamy **wyrażeniem dwumianowanym**. Aby wygodnie mnożyć lub dzielić przy skali, zamieniamy je na **ułamek dziesiętny** (z jedną jednostką) – i potrafimy wrócić w drugą stronę!
+
+```scene
+model: matematyka/tablica-jednostek
+title: Zera w wyrażeniach dwumianowanych
+caption: Cyfry stoją w swoich kolumnach – to ciągle ta sama długość albo masa. Przecinek staje tuż za kolumną wybranej jednostki, puste miejsca wypełniają zera.
+height: 450
+params: { uklad: dlugosc }
+controls:
+  - { id: miarka, label: Pasek-linijka, type: toggle, value: true }
+steps:
+  - title: '3 m 45 cm = 3,45 m'
+    text: 'Trójka w kolumnie metrów, czwórka w decymetrach, piątka w centymetrach. Przecinek za metrami: $3{,}45\text{ m}$.'
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 345, w: cm, jednostka: m, para: m-cm }
+  - title: '3 m 5 cm = 3,05 m'
+    text: 'Pięć centymetrów to piątka w kolumnie **cm**, a w kolumnie dm stoi zero: $3{,}05\text{ m}$, nie $3{,}5\text{ m}$.'
+    focus: przecinek
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 305, w: cm, jednostka: m, para: m-cm }
+  - title: '3,5 m = 3 m 50 cm'
+    text: 'Piątka tuż za przecinkiem stoi w kolumnie **dm**, czyli to $50\text{ cm}$: $3{,}5\text{ m} = 3{,}50\text{ m} = 3\text{ m }50\text{ cm}$.'
+    focus: odczyt
+    state: { uklad: dlugosc, zakres: m-cm, wartosc: 350, w: cm, jednostka: m, para: m-cm }
+  - title: '2 km 80 m = 2,08 km'
+    text: 'Między km a m są trzy miejsca: setki, dziesiątki i jedności metrów. $80\text{ m}$ to zero setek i osiem dziesiątek: $2{,}080\text{ km} = 2{,}08\text{ km}$.'
+    focus: przecinek
+    state: { uklad: dlugosc, zakres: km-m, wartosc: 2080, w: m, jednostka: km, para: km-m }
+  - title: '5 kg 70 g = 5,07 kg'
+    text: 'W masie też trzy miejsca, bo $1\text{ kg} = 1000\text{ g}$: $70\text{ g} = 0{,}070\text{ kg}$, więc $5{,}07\text{ kg}$.'
+    focus: odczyt
+    state: { uklad: masa, zakres: kg-g, wartosc: 5070, w: g, jednostka: kg, para: kg-g }
+parts:
+  - id: tablica
+    name: Tablica jednostek
+    text: 'Każda kolumna jest $10$ razy większa od kolumny po prawej.'
+  - id: jednostka
+    name: Jednostka odczytu
+    text: 'Kliknij nazwę jednostki nad kolumną, żeby odczytać tę samą wielkość w innej jednostce.'
+  - id: przecinek
+    name: Przecinek
+    text: 'Stoi tuż za kolumną jednostki, w której czytamy. Puste kolumny przed nim wypełniają zera.'
+  - id: odczyt
+    name: Odczyt
+    text: 'Wyrażenie dwumianowane i ta sama wielkość w jednej jednostce.'
+  - id: miarka
+    name: Pasek-linijka
+    text: 'Pokazuje wielkość jako całe jednostki i kawałek następnej podzielony na $10$ części.'
+```
 
 ```callout
 kind: zapamietaj

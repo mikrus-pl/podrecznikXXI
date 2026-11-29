@@ -36,6 +36,130 @@ steps:
 done: Mapa sprawdzona – pora na trening!
 ```
 
+```scene
+model: matematyka/klocki-rabatu
+title: 'Przypomnij i sprawdź: klocki procentów'
+caption: Najpierw przypomnienie na klockach, potem pytanie – policz w głowie i dopiero w następnym kroku sprawdź.
+height: 440
+params: { cena: 260, p: 0 }
+controls:
+  - { id: cena, label: Cena, type: slider, min: 10, max: 400, step: 10, value: 260, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - { id: rabat, label: Odetnij rabat, type: toggle, value: false }
+steps:
+  - title: Przypomnij – klocek to 10%
+    text: 'Bluza kosztuje $260\text{ zł}$. Dziesięć klocków po $26\text{ zł}$ – każdy to $10\%$ ceny.'
+    focus: pasek
+    state: { cena: 260, p: 0, rabat: false }
+  - title: Przypomnij – pół klocka to 5%
+    text: '$15\% = 10\% + 5\%$: klocek i jego połowa, $26 + 13 = 39\text{ zł}$.'
+    focus: rachunek
+    state: { cena: 260, p: 15, rabat: false }
+  - title: Sprawdź – rabat 35%
+    text: 'Bluza za $260\text{ zł}$ tanieje o $35\%$. Ile wynosi rabat i ile kosztuje bluza po obniżce? Policz w zeszycie, potem przejdź dalej.'
+    focus: pasek
+    state: { cena: 260, p: 0, rabat: false }
+  - title: Odpowiedź
+    text: '$35\% = 3 \cdot 26 + 13 = 91\text{ zł}$ rabatu. Zostaje $260 - 91 = 169\text{ zł}$, czyli $65\%$ ceny.'
+    focus: zostaje
+    state: { cena: 260, p: 35, rabat: true }
+  - title: Sprawdź – dwie zmiany z rzędu
+    text: 'Gra kosztuje $300\text{ zł}$: najpierw $-20\%$, potem $+20\%$. Po obniżce zostaje $240\text{ zł}$. Ile gra kosztuje po podwyżce?'
+    focus: zostaje
+    state: { cena: 300, p: 20, rabat: true }
+  - title: Odpowiedź
+    text: 'Podwyżkę liczymy od $240\text{ zł}$: $20\% = 2 \cdot 24 = 48\text{ zł}$. Na końcu $240 + 48 = 288\text{ zł}$ – mniej niż na początku.'
+    focus: klocek-10
+    state: { cena: 240, p: 20, rabat: false }
+parts:
+  - id: pasek
+    name: Cena = 100%
+    text: 'Cały pasek to cała cena, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta ceny: dzielimy cenę przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$: wartość klocka dzielimy przez $2$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli cena podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach. Kolory klocków i liczb się zgadzają.'
+  - id: rabat
+    name: Rabat
+    text: 'Odcięte klocki to **rabat** – kwota, o którą spada cena.'
+  - id: zostaje
+    name: Cena po obniżce
+    text: 'To, co zostało na pasku, płacisz przy kasie: cena minus rabat.'
+```
+
+```scene
+model: matematyka/budzet-i-waluty
+title: 'Przypomnij i sprawdź: kantor'
+caption: Kursy jak w lekcji o walutach. W krokach „Sprawdź” wynik jest zakryty – policz, potem przejdź dalej.
+height: 440
+params: { tryb: kantor }
+controls:
+  - id: waluta
+    label: Waluta
+    type: choice
+    value: EUR
+    options: [{ value: EUR, label: euro }, { value: USD, label: dolar }, { value: CZK, label: korona }]
+  - id: kierunek
+    label: Sytuacja
+    type: choice
+    value: wyjazd
+    options: [{ value: wyjazd, label: kupuję walutę }, { value: powrot, label: oddaję walutę }]
+steps:
+  - title: Przypomnij – kantor sprzedaje
+    text: 'Przed wyjazdem kantor **sprzedaje** Ci walutę po wyższym kursie: $20\text{ EUR} \cdot 4{,}30\text{ zł} = 86\text{ zł}$.'
+    focus: sprzedaz
+    state: { waluta: EUR, kierunek: wyjazd, znam: waluta, ilosc: 20, ukryj: false }
+  - title: Sprawdź – dolary na wyjazd
+    text: 'Ile złotych zapłacisz za $80\text{ USD}$ przed wyjazdem? Który kurs obowiązuje?'
+    focus: tablica
+    state: { waluta: USD, kierunek: wyjazd, znam: waluta, ilosc: 80, ukryj: true }
+  - title: Odpowiedź
+    text: 'Kantor sprzedaje dolary po $4{,}00\text{ zł}$: $80 \cdot 4{,}00 = 320\text{ zł}$.'
+    focus: rachunek
+    state: { waluta: USD, kierunek: wyjazd, znam: waluta, ilosc: 80, ukryj: false }
+  - title: Sprawdź – ile koron za 54 zł?
+    text: 'Masz $54\text{ zł}$ i kupujesz korony czeskie. Mnożysz czy dzielisz – i przez który kurs?'
+    focus: tablica
+    state: { waluta: CZK, kierunek: wyjazd, znam: zlote, ilosc: 54, ukryj: true }
+  - title: Odpowiedź
+    text: 'Znasz złote, szukasz waluty – dzielisz przez kurs sprzedaży: $54 : 0{,}18 = 5400 : 18 = 300\text{ CZK}$.'
+    focus: rachunek
+    state: { waluta: CZK, kierunek: wyjazd, znam: zlote, ilosc: 54, ukryj: false }
+parts:
+  - id: tablica
+    name: Tablica kursów
+    text: 'Dwie ceny każdej waluty. Nazwy kolumn mówią, co robi **kantor**, a nie klient.'
+  - id: kupno
+    name: Kurs kupna
+    text: 'Po tyle kantor **kupuje** walutę od Ciebie – gdy oddajesz ją po powrocie. To niższa liczba.'
+  - id: sprzedaz
+    name: Kurs sprzedaży
+    text: 'Po tyle kantor **sprzedaje** Ci walutę – gdy kupujesz ją przed wyjazdem. To wyższa liczba.'
+  - id: os-waluty
+    name: Oś waluty
+    text: 'Ile obcej waluty: euro, dolarów albo koron.'
+  - id: os-zlotych
+    name: Oś złotych
+    text: 'Ile to złotych. Ta sama kreska na obu osiach to ta sama kwota pieniędzy.'
+  - id: porcja
+    name: Porcja
+    text: 'Wygodna porcja waluty i jej cena w złotych. Cała kwota to kilka takich porcji.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Znasz walutę – **mnożysz** przez kurs. Znasz złote – **dzielisz** przez kurs.'
+```
+
 ## Najczęstsze pułapki przed sprawdzianem
 
 ```callout

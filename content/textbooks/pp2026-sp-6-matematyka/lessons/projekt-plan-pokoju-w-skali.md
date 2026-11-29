@@ -49,6 +49,62 @@ text: 'Aplikacje typu Miarka (korzystające z aparatu i rzeczywistości rozszerz
 ## Wzorcowa tabela pomiarów: pokój Mai (skala 1 : 25)
 
 Maja zmierzyła swój pokój o wymiarach **$4\ \text{m}\ 25\ \text{cm} \times 3\ \text{m}\ 50\ \text{cm}$**. Chce narysować jego plan na kartce A4 ($21\ \text{cm} \times 29{,}7\ \text{cm}$).
+```scene
+model: matematyka/zegar-i-podroz
+title: Pokój Mai na kartce A4
+caption: Wymiar pokoju dzielimy przez drugą liczbę skali. Przerywana kreska to szerokość kartki A4 (21 cm) – od razu widać, czy rysunek się zmieści.
+height: 440
+params: { tryb: mapa, kierunek: teren, tlo: plan, kartka: 21, od: '', do: '' }
+controls:
+  - id: k
+    label: Skala
+    type: choice
+    value: 25
+    options: [{ value: 20, label: '1 : 20' }, { value: 25, label: '1 : 25' }, { value: 50, label: '1 : 50' }]
+steps:
+  - title: 'Skala 1 : 20 – za duży'
+    text: 'Długość pokoju to $425\text{ cm}$. W skali $1 : 20$: $425 : 20 = 21{,}25\text{ cm}$ – więcej niż szerokość kartki A4 ($21\text{ cm}$).'
+    state: { k: 20, teren: 4.25, cm: 21.25, obiekt: długość pokoju }
+  - title: 'Skala 1 : 25 – w sam raz'
+    text: 'W skali $1 : 25$ jeden centymetr to $25\text{ cm}$ pokoju: $425 : 25 = 17\text{ cm}$. Zostaje miejsce na marginesy.'
+    focus: wynik
+    state: { k: 25, teren: 4.25, cm: 17, obiekt: długość pokoju }
+  - title: Szerokość pokoju
+    text: '$350 : 25 = 14\text{ cm}$. Cały plan ma $17\text{ cm} \times 14\text{ cm}$.'
+    focus: linijka
+    state: { k: 25, teren: 3.5, cm: 14, obiekt: szerokość pokoju }
+  - title: Biurko z dokładnością do 1 mm
+    text: 'Biurko ma $120\text{ cm}$: $120 : 25 = 4{,}8\text{ cm} = 48\text{ mm}$. Łóżko $200\text{ cm}$ to $200 : 25 = 8\text{ cm}$.'
+    focus: linijka
+    state: { k: 25, teren: 1.2, cm: 4.8, obiekt: biurko }
+  - title: 'Skala 1 : 50 – mały rysunek'
+    text: 'W skali $1 : 50$ pokój ma tylko $425 : 50 = 8{,}5\text{ cm}$ długości. Zmieści się, ale meble będą drobne.'
+    focus: odcinek
+    state: { k: 50, teren: 4.25, cm: 8.5, obiekt: długość pokoju }
+  - title: Twoja kolej
+    text: 'Szafa ma $55\text{ cm}$ głębokości, w skali $1 : 25$ to $55 : 25 = 2{,}2\text{ cm}$. Przewidź, ile wyjdzie w skali $1 : 50$, i przełącz skalę.'
+    state: { k: 25, teren: 0.55, cm: 2.2, obiekt: szafa }
+parts:
+  - id: odcinek
+    name: Odcinek na rysunku
+    text: 'Ta sama odległość: na rysunku krótka, w terenie (albo w pokoju) – $k$ razy dłuższa.'
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy długość na mapie lub planie w centymetrach (i milimetrach).'
+  - id: skala
+    name: 'Skala 1 : k'
+    text: '$1\text{ cm}$ na rysunku odpowiada $k\text{ cm}$ w rzeczywistości.'
+  - id: zera
+    name: Odcinanie zer
+    text: 'Na metry przecinek idzie o $2$ miejsca w lewo ($1\text{ m} = 100\text{ cm}$), na kilometry – o $5$ miejsc ($1\text{ km} = 100\,000\text{ cm}$). Zera po przecinku odpadają.'
+  - id: wynik
+    name: Wynik
+    text: 'Z rysunku w teren **mnożymy**, z terenu na rysunek **dzielimy**.'
+  - id: kartka
+    name: Brzeg kartki
+    text: 'Szerokość kartki A4 to $21\text{ cm}$. Rysunek dłuższy niż kartka się nie zmieści.'
+```
+
 - W skali $1 : 20$ długość pokoju wynosiłaby $425 : 20 = 21{,}25\ \text{cm}$ – na szerokość kartki A4 już by się nie zmieściła, a wzdłuż zostałoby mało miejsca na legendę!
 - W skali **$1 : 25$** ($1\ \text{cm}$ na planie to $25\ \text{cm}$ w rzeczywistości) dzielenie przez $25$ jest błyskawiczne (można pomnożyć przez $4$ i odciąć dwa zera!), a plan ma idealne rozmiary **$17\ \text{cm} \times 14\ \text{cm}$**!
 

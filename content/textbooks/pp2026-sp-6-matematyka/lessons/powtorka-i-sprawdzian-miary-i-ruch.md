@@ -32,6 +32,103 @@ steps:
 done: Powtórka zaliczona – pora na rozgrzewkę i sprawdzian!
 ```
 
+```scene
+model: matematyka/zegar-i-podroz
+title: 'Przypomnij i sprawdź: minuty jako ułamek godziny'
+caption: W krokach „Sprawdź” wynik jest zakryty – policz w zeszycie, potem przejdź dalej.
+height: 440
+params: { tryb: godzina }
+controls:
+  - { id: g, label: Pełne godziny, type: slider, min: 0, max: 3, step: 1, value: 1 }
+  - { id: m, label: Minuty, type: slider, min: 0, max: 59, step: 1, value: 15 }
+steps:
+  - title: Przypomnij – kwadrans
+    text: 'Kwadrans to ćwierć tarczy: $1\text{ h }15\text{ min} = 1{,}25\text{ h}$, a nie $1{,}15\text{ h}$ (to tylko $1\text{ h }9\text{ min}$).'
+    state: { g: 1, m: 15, v: 0, pulapka: true, ukryj: false }
+  - title: Sprawdź – 2 h 40 min
+    text: 'Ile to godzin? Zapisz ułamkiem zwykłym, a potem spróbuj dziesiętnym.'
+    state: { g: 2, m: 40, v: 0, pulapka: false, ukryj: true }
+  - title: Odpowiedź
+    text: '$40\text{ min} = \frac{40}{60} = \frac{2}{3}\text{ h}$, więc $2\text{ h }40\text{ min} = 2\frac{2}{3}\text{ h} = 2{,}(6)\text{ h}$ – ułamek okresowy.'
+    focus: ulamek
+    state: { g: 2, m: 40, v: 0, pulapka: false, ukryj: false }
+  - title: Sprawdź – droga rowerzysty
+    text: 'Rowerzysta jedzie $18\text{ km/h}$ przez $1\text{ h }20\text{ min}$. Ile kilometrów przejedzie?'
+    state: { g: 1, m: 20, v: 18, pulapka: false, ukryj: true }
+  - title: Odpowiedź
+    text: '$20\text{ min} = \frac{1}{3}\text{ h}$, a jedna trzecia odcinka $18\text{ km}$ to $6\text{ km}$. Razem $18 + 6 = 24\text{ km}$.'
+    focus: droga
+    state: { g: 1, m: 20, v: 18, pulapka: false, ukryj: false }
+parts:
+  - id: pelne-godziny
+    name: Pełne godziny
+    text: 'Każda pełna tarcza to $1\text{ h} = 60\text{ min}$.'
+  - id: minuty
+    name: Minuty
+    text: 'Wycinek tarczy: rozpoczęta godzina. Kwadrans to ćwierć tarczy, pół godziny – połowa.'
+  - id: ulamek
+    name: Ułamek godziny
+    text: 'Minuty dzielimy przez $60$, bo godzina ma $60$ minut, a nie $100$.'
+  - id: dziesietny
+    name: Ułamek dziesiętny
+    text: 'Ten sam czas w godzinach z przecinkiem. Przy $20$ i $40$ minutach wychodzi ułamek okresowy.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Minuty przepisane wprost po przecinku dają za mały wycinek: $1{,}15\text{ h} = 1\text{ h }9\text{ min}$.'
+  - id: droga
+    name: Droga
+    text: 'Pełna godzina to odcinek $v$ km, a wycinek godziny – taki sam ułamek odcinka.'
+```
+
+```scene
+model: matematyka/zegar-i-podroz
+title: 'Przypomnij i sprawdź: skala mapy'
+caption: Łańcuch zamiany skali i linijka. W krokach „Sprawdź” wynik jest zakryty.
+height: 440
+params: { tryb: mapa, kierunek: mapa, tlo: mapa }
+controls:
+  - id: k
+    label: Skala
+    type: choice
+    value: 50000
+    options: [{ value: 50000, label: '1 : 50 000' }, { value: 200000, label: '1 : 200 000' }, { value: 1000000, label: '1 : 1 000 000' }]
+steps:
+  - title: Przypomnij – odcinanie zer
+    text: '$1 : 50\,000$: $1\text{ cm} \to 50\,000\text{ cm} = 500\text{ m} = 0{,}5\text{ km}$. Odcinek $4\text{ cm}$ to $4 \cdot 0{,}5 = 2\text{ km}$.'
+    focus: zera
+    state: { k: 50000, cm: 4, od: A, do: B, obiekt: '', ukryj: false }
+  - title: 'Sprawdź – mapa 1 : 200 000'
+    text: 'Na mapie w skali $1 : 200\,000$ odcinek ma $7\text{ cm}$. Ile kilometrów to w terenie?'
+    state: { k: 200000, cm: 7, od: A, do: B, obiekt: '', ukryj: true }
+  - title: Odpowiedź
+    text: 'Przecinek o $5$ miejsc: $1\text{ cm} \to 2\text{ km}$, więc $7 \cdot 2 = 14\text{ km}$.'
+    focus: wynik
+    state: { k: 200000, cm: 7, od: A, do: B, obiekt: '', ukryj: false }
+  - title: Sprawdź – mapa Polski
+    text: 'Na mapie $1 : 1\,000\,000$ odcinek ma $3{,}5\text{ cm}$. Ile to kilometrów?'
+    state: { k: 1000000, cm: 3.5, od: A, do: B, obiekt: '', ukryj: true }
+  - title: Odpowiedź
+    text: '$1\text{ cm} \to 10\text{ km}$, więc $3{,}5 \cdot 10 = 35\text{ km}$.'
+    focus: wynik
+    state: { k: 1000000, cm: 3.5, od: A, do: B, obiekt: '', ukryj: false }
+parts:
+  - id: odcinek
+    name: Odcinek na rysunku
+    text: 'Ta sama odległość: na rysunku krótka, w terenie (albo w pokoju) – $k$ razy dłuższa.'
+  - id: linijka
+    name: Linijka
+    text: 'Mierzy długość na mapie lub planie w centymetrach (i milimetrach).'
+  - id: skala
+    name: 'Skala 1 : k'
+    text: '$1\text{ cm}$ na rysunku odpowiada $k\text{ cm}$ w rzeczywistości.'
+  - id: zera
+    name: Odcinanie zer
+    text: 'Na metry przecinek idzie o $2$ miejsca w lewo ($1\text{ m} = 100\text{ cm}$), na kilometry – o $5$ miejsc ($1\text{ km} = 100\,000\text{ cm}$). Zera po przecinku odpadają.'
+  - id: wynik
+    name: Wynik
+    text: 'Z rysunku w teren **mnożymy**, z terenu na rysunek **dzielimy**.'
+```
+
 ```match
 title: Rozgrzewka – połącz wielkość z jej dokładnym odpowiednikiem
 pairs:

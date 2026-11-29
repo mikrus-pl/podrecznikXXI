@@ -46,6 +46,69 @@ done: Plan projektu gotowy – zobaczmy wzorcową symulację!
 
 Zobacz, jak przejrzyście zespół klasy VIa zestawił dwa warianty wycieczki w jednej tabeli.
 
+```scene
+model: matematyka/budzet-i-waluty
+title: Koszt wycieczki na jednego ucznia
+caption: Dwa warianty jako paski złotych na osobę. Kreskowane części to koszty stałe – dzielimy je przez liczbę uczniów. Przerywana kreska to limit 130 zł.
+height: 440
+params: { tryb: wycieczka, limit: 130 }
+controls:
+  - { id: uczniowie, label: Liczba uczniów, type: slider, min: 12, max: 30, step: 1, value: 24 }
+  - id: wariant
+    label: Rozliczenie
+    type: choice
+    value: A
+    options: [{ value: A, label: wariant A }, { value: B, label: wariant B }]
+steps:
+  - title: Autokar – koszt stały
+    text: 'Autokar kosztuje $1440\text{ zł}$ bez względu na liczbę pasażerów. Na jednego z $24$ uczniów przypada $1440 : 24 = 60\text{ zł}$.'
+    focus: transport
+    state: { uczniowie: 24, wariant: A }
+  - title: Koszty zmienne – od osoby
+    text: 'Park linowy $45\text{ zł}$, obiad $30\text{ zł}$ i NNW $5\text{ zł}$ płaci każdy uczeń. Razem z autokarem: $60 + 45 + 30 + 5 = 140\text{ zł}$.'
+    focus: rozliczenie
+    state: { uczniowie: 24, wariant: A }
+  - title: Rezerwa 10%
+    text: '$10\%$ ze $140\text{ zł}$ to $14\text{ zł}$, więc wariant A kosztuje $154\text{ zł}$ na ucznia – ponad limit $130\text{ zł}$.'
+    focus: rezerwa
+    state: { uczniowie: 24, wariant: A }
+  - title: Wariant B
+    text: 'Pociąg $35\text{ zł}$, bilety $30\text{ zł}$, warsztaty $240 : 24 = 10\text{ zł}$, obiad i NNW: razem $110\text{ zł}$, z rezerwą $121\text{ zł}$ – w limicie.'
+    state: { uczniowie: 24, wariant: B }
+  - title: Mniej uczniów, większa składka
+    text: 'Gdy jedzie tylko $16$ uczniów, autokar kosztuje na osobę $1440 : 16 = 90\text{ zł}$. W wariancie B rosną tylko warsztaty: $240 : 16 = 15\text{ zł}$.'
+    focus: transport
+    state: { uczniowie: 16, wariant: A }
+  - title: Twoja kolej
+    text: 'Przesuń suwak do $30$ uczniów. Czy wariant A zmieści się wtedy w limicie? Sprawdź w rozliczeniu.'
+    state: { uczniowie: 24, wariant: A }
+parts:
+  - id: transport
+    name: Transport
+    text: 'Autokar (koszt stały dla całej grupy) albo bilet na pociąg (od osoby).'
+  - id: bilety
+    name: Bilety i zajęcia
+    text: 'Bilety wstępu od osoby. Warsztaty w wariancie B to koszt stały dla grupy.'
+  - id: obiad
+    name: Obiad
+    text: 'Koszt zmienny: $30\text{ zł}$ za każdego ucznia.'
+  - id: nnw
+    name: Ubezpieczenie NNW
+    text: 'Koszt zmienny: $5\text{ zł}$ od osoby.'
+  - id: rezerwa
+    name: Rezerwa 10%
+    text: 'Zapas na nieprzewidziane wydatki: $10\%$ sumy kosztów. Dodajemy go, nie odejmujemy.'
+  - id: limit
+    name: Limit
+    text: 'Rodzice ustalili najwyżej $130\text{ zł}$ na osobę.'
+  - id: koszt-staly
+    name: Koszt stały
+    text: 'Jedna kwota dla całej grupy. Na osobę: kwota : liczba uczniów – im mniej uczniów, tym więcej na każdego.'
+  - id: rozliczenie
+    name: Rozliczenie
+    text: 'Wszystkie pozycje wybranego wariantu na jednego ucznia, rezerwa i koszt całej klasy.'
+```
+
 | Pozycja budżetu | Wariant A: Autokar + park linowy | Wariant B: Pociąg + centrum nauki |
 |---|---:|---:|
 | Transport | $1440\ \text{zł}$ (wynajem autokaru – koszt stały) | $840\ \text{zł}$ ($24 \cdot 35\ \text{zł}$ z ulgą szkolną) |

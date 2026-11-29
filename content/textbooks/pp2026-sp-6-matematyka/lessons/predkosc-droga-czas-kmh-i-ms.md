@@ -33,6 +33,62 @@ text: |-
 
 Gdy widzisz prędkość właśnie w ten sposób, wszystkie trzy obliczenia stają się oczywiste:
 
+```scene
+model: matematyka/tor-predkosci
+title: Droga z odcinków „1 h”
+caption: Tor to droga pocięta na odcinki – po jednym na każdą godzinę jazdy. Wybierz szukaną wielkość (albo kliknij literę w trójkącie), a pozostałe dwie ustaw suwakami.
+height: 460
+params: { tryb: trojkat, ikona: "🚲" }
+controls:
+  - id: szukane
+    label: Szukam
+    type: choice
+    value: s
+    options:
+      - { value: s, label: drogi s }
+      - { value: v, label: prędkości v }
+      - { value: t, label: czasu t }
+  - { id: v, label: Prędkość v, type: slider, min: 0, max: 120, step: 1, value: 18, unit: km/h }
+  - { id: t, label: Czas t, type: slider, min: 0, max: 5, step: 0.25, value: 1, unit: h }
+  - { id: s, label: Droga s, type: slider, min: 0, max: 360, step: 1, value: 18, unit: km }
+steps:
+  - title: 18 km w każdą godzinę
+    text: 'Rowerzysta jedzie $18\text{ km/h}$: w każdą godzinę przybywa jeden odcinek długości $18\text{ km}$.'
+    focus: odcinek
+    state: { szukane: s, v: 18, t: 1, ikona: "🚲" }
+  - title: Droga – mnożysz
+    text: 'Przez $2{,}5\text{ h}$ to dwa całe odcinki i połowa trzeciego: $s = 18 \cdot 2{,}5 = 45\text{ km}$.'
+    focus: wzor
+    state: { szukane: s, v: 18, t: 2.5, ikona: "🚲" }
+  - title: Prędkość – dzielisz drogę przez czas
+    text: 'Pociąg: $240\text{ km}$ w $3\text{ h}$. Tniemy tor na $3$ równe odcinki – każdy ma $240 : 3 = 80\text{ km}$, więc $v = 80\text{ km/h}$.'
+    focus: odcinek
+    state: { szukane: v, s: 240, t: 3, ikona: "🚆" }
+  - title: Czas – ile odcinków się zmieści?
+    text: '$27\text{ km}$ rowerem z prędkością $18\text{ km/h}$: mieści się jeden odcinek $18\text{ km}$ i pół drugiego, więc $t = 27 : 18 = 1{,}5\text{ h} = 1\text{ h }30\text{ min}$.'
+    focus: trojkat
+    state: { szukane: t, s: 27, v: 18, ikona: "🚲" }
+  - title: Twoja kolej
+    text: 'Ustaw prędkość $60\text{ km/h}$ i czas $1{,}75\text{ h}$. Zanim spojrzysz na wynik, powiedz, ile odcinków pojawi się na torze i jaka wyjdzie droga.'
+    state: { szukane: s, v: 0, t: 1.75, ikona: "🚗" }
+parts:
+  - id: tor
+    name: Tor – droga s
+    text: 'Cała długość toru to droga $s$, którą pojazd przejechał.'
+  - id: odcinek
+    name: Odcinek „1 h”
+    text: 'Droga przejechana w **jedną** godzinę. Jego długość to właśnie prędkość $v$ w $\text{km/h}$.'
+  - id: pojazd
+    name: Pojazd
+    text: 'Jedzie ze stałą prędkością – każdy odcinek „1 h” jest tak samo długi.'
+  - id: trojkat
+    name: Trójkąt zależności
+    text: 'Zakryj szukaną literę: $s$ nad kreską to $v \cdot t$, $v$ obok $t$ pod kreską to $s : t$, a $t$ to $s : v$.'
+  - id: wzor
+    name: Wzór i wynik
+    text: 'Najpierw wzór, potem liczby, na końcu wynik z jednostką.'
+```
+
 1. **Szukasz drogi ($s$)** – znasz prędkość $v$ i czas $t$:
    Rowerzysta jedzie $18\ \text{km/h}$ przez $2{,}5\ \text{h}$. Skoro w każdą godzinę robi $18\ \text{km}$, to w $2$ godziny zrobi $36\ \text{km}$, a w dodatkowe pół godziny jeszcze $9\ \text{km}$ – po prostu **mnożysz**:
    $$s = v \cdot t = 18 \cdot 2{,}5 = 45\ \text{km}$$
@@ -57,6 +113,64 @@ text: |-
 ## Skąd się bierze przelicznik 1 m/s = 3,6 km/h?
 
 Liczba **$3{,}6$** nie spadła z nieba! Wyprowadzisz ją w czterech oczywistych krokach i od dziś już nigdy nie pomylisz, czy trzeba mnożyć, czy dzielić.
+
+```scene
+model: matematyka/tor-predkosci
+title: Skąd 3,6? Piechur idzie 1 m/s
+caption: Wybieraj kolejne okresy czasu. Oś czasu i oś drogi rozciągają się razem, a poprzedni odcinek kurczy się do jednej z 60 kratek.
+height: 440
+params: { tryb: jednostki, v: 1 }
+controls:
+  - id: skala
+    label: Okres czasu
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: 1 s }
+      - { value: 1, label: 1 min }
+      - { value: 2, label: 1 h }
+      - { value: 3, label: km/h }
+steps:
+  - title: 1 metr w 1 sekundę
+    text: 'Piechur idzie $1\text{ m/s}$: w każdą sekundę pokonuje $1\text{ m}$. Na torze jest na razie jeden taki odcinek.'
+    focus: odcinek
+    state: { skala: 0, v: 1 }
+  - title: 60 metrów w minutę
+    text: 'Minuta to $60$ sekund. Odcinek sekundy staje się jedną z $60$ kratek: $60 \cdot 1\text{ m} = 60\text{ m}$.'
+    focus: os-drogi
+    state: { skala: 1, v: 1 }
+  - title: 3600 metrów w godzinę
+    text: 'Godzina to $60$ minut, czyli $3600$ sekund: $60 \cdot 60\text{ m} = 3600\text{ m}$.'
+    focus: lancuch
+    state: { skala: 2, v: 1 }
+  - title: '1 m/s = 3,6 km/h'
+    text: '$3600\text{ m} = 3{,}6\text{ km}$, bo $1\text{ km} = 1000\text{ m}$. Zatem $1\text{ m/s} = 3{,}6\text{ km/h}$.'
+    focus: wynik
+    state: { skala: 3, v: 1 }
+  - title: 30 m/s – wiatr z prognozy
+    text: 'Każdy metr na sekundę to $3{,}6\text{ km/h}$, więc $30\text{ m/s} = 30 \cdot 3{,}6 = 108\text{ km/h}$ – tyle samo co samochód z początku lekcji.'
+    focus: wynik
+    state: { skala: 3, v: 30 }
+parts:
+  - id: os-czasu
+    name: Oś czasu
+    text: 'Ile czasu minęło: $1$ sekunda, $1$ minuta albo $1$ godzina.'
+  - id: os-drogi
+    name: Oś drogi
+    text: 'Ile metrów piechur pokonał w tym czasie.'
+  - id: odcinek
+    name: Pierwszy odcinek
+    text: 'Droga z pierwszej sekundy (albo pierwszej minuty). Przy każdym rozciągnięciu osi kurczy się do jednej z $60$ kratek.'
+  - id: pojazd
+    name: Piechur
+    text: 'Idzie cały czas tak samo szybko – w każdą sekundę dokłada tyle samo metrów.'
+  - id: lancuch
+    name: Łańcuch rachunków
+    text: 'Każdy krok to mnożenie przez $60$: sekundy → minuty → godziny.'
+  - id: wynik
+    name: Wynik
+    text: 'Ta sama prędkość zapisana w dwóch jednostkach.'
+```
 
 ```steps
 title: Wyprowadzenie przelicznika 1 m/s = 3,6 km/h
@@ -88,6 +202,47 @@ text: |-
 ### Złote pary prędkości ze świata wokół nas
 
 Warto kojarzyć sześć „okrągłych” par – pojawiają się niemal w każdym zadaniu i pozwalają błyskawicznie szacować inne prędkości:
+
+```scene
+model: matematyka/tor-predkosci
+title: Wyścig – m/s kontra km/h
+caption: Ustaw prędkości i włącz start. Kreski na torze dzielą drogę na odcinki z kolejnych sekund – im dłuższy odcinek, tym większa prędkość.
+height: 440
+params: { tryb: porownaj, czas: 10 }
+controls:
+  - { id: v1, label: Prędkość 1, type: slider, min: 1, max: 40, step: 0.5, value: 30, unit: m/s }
+  - { id: v2, label: Prędkość 2, type: slider, min: 5, max: 150, step: 1, value: 108, unit: km/h }
+  - { id: jedz, label: Start wyścigu, type: toggle, value: true }
+steps:
+  - title: Wiatr i samochód
+    text: 'Wiatr wieje $30\text{ m/s}$, samochód jedzie $108\text{ km/h}$. Po $10$ sekundach oba mają za sobą po $300\text{ m}$ – to ta sama prędkość.'
+    focus: werdykt
+    state: { v1: 30, v2: 108, jedz: true, nazwa1: Wiatr, ikona1: "💨", nazwa2: Samochód, ikona2: "🚗" }
+  - title: Droga z jednej sekundy
+    text: 'Każdy odcinek toru to droga z **jednej** sekundy. Samochód w sekundę przejeżdża $108 : 3{,}6 = 30\text{ m}$ – tyle, ile wiatr.'
+    focus: sekunda
+    state: { v1: 30, v2: 108, jedz: true, nazwa1: Wiatr, ikona1: "💨", nazwa2: Samochód, ikona2: "🚗" }
+  - title: Rowerzysta 5 m/s
+    text: 'Pierwsza złota para: $5\text{ m/s} = 18\text{ km/h}$. Rowerzysta i hulajnoga jadąca $18\text{ km/h}$ idą łeb w łeb.'
+    focus: werdykt
+    state: { v1: 5, v2: 18, jedz: true, nazwa1: Rowerzysta, ikona1: "🚲", nazwa2: Hulajnoga, ikona2: "🛴" }
+  - title: Twoja kolej
+    text: 'Sprinter biegnie $10\text{ m/s}$. Przesuń drugi suwak tak, żeby samochód jechał dokładnie tak samo szybko. Ile to $\text{km/h}$?'
+    state: { v1: 10, v2: 30, jedz: true, nazwa1: Sprinter, ikona1: "🏃", nazwa2: Samochód, ikona2: "🚗" }
+parts:
+  - id: pas-1
+    name: Pierwszy tor (m/s)
+    text: 'Prędkość podana w metrach na sekundę – tyle metrów w każdą sekundę.'
+  - id: pas-2
+    name: Drugi tor (km/h)
+    text: 'Prędkość podana w kilometrach na godzinę. Żeby porównać, scena przelicza ją na metry na sekundę: dzielimy przez $3{,}6$.'
+  - id: sekunda
+    name: Odcinek jednej sekundy
+    text: 'Droga pokonana w pierwszej sekundzie. Prędkość to właśnie droga w jednej jednostce czasu.'
+  - id: werdykt
+    name: Kto szybszy?
+    text: 'Porównujemy po zamianie na tę samą jednostkę: $1\text{ m/s} = 3{,}6\text{ km/h}$.'
+```
 
 | Obiekt | Prędkość w $\text{m/s}$ | Prędkość w $\text{km/h}$ |
 |---|---:|---:|

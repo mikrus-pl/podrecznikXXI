@@ -43,6 +43,63 @@ Zobacz, jak Kuba zaplanował swój miesięczny budżet w tabeli:
 | **Razem wydatki** | | **$100{,}00\ \text{zł}$** |
 | **Oszczędności** | Przychody minus wydatki ($160 - 100$) | **$60{,}00\ \text{zł}$** |
 
+```scene
+model: matematyka/budzet-i-waluty
+title: Skarbonka Kuby
+caption: Po lewej jeden miesiąc Kuby, po prawej skarbonka do kreski celu. Przesuwaj miesiące – co miesiąc do skarbonki trafia odłożona kwota.
+height: 440
+params: { tryb: cel, cel: 320, start: 80, przychod: 160 }
+controls:
+  - { id: miesiac, label: Miesiące, type: slider, min: 0, max: 8, step: 1, value: 0 }
+  - { id: wydatki, label: Wydatki w miesiącu, type: slider, min: 40, max: 160, step: 10, value: 100, unit: zł }
+steps:
+  - title: Przychody Kuby
+    text: 'Kieszonkowe $120\text{ zł}$ i pomoc dziadkom $40\text{ zł}$: razem $160\text{ zł}$ – to cały słupek miesiąca.'
+    focus: przychod
+    state: { miesiac: 0, wydatki: 100 }
+  - title: Wydatki i oszczędności
+    text: 'Kino, przekąski, prezent i rezerwa to $100\text{ zł}$ wydatków. Zostaje $160 - 100 = 60\text{ zł}$ – tyle Kuba odkłada co miesiąc.'
+    focus: odlozone
+    state: { miesiac: 0, wydatki: 100 }
+  - title: Ile brakuje do celu?
+    text: 'W skarbonce jest już $80\text{ zł}$, deskorolka kosztuje $320\text{ zł}$. Pusta część słoika to brakująca kwota: $320 - 80 = 240\text{ zł}$.'
+    focus: brakuje
+    state: { miesiac: 0, wydatki: 100 }
+  - title: Miesiąc po miesiącu
+    text: 'Co miesiąc dochodzi klocek $60\text{ zł}$. Po dwóch miesiącach: $80 + 2 \cdot 60 = 200\text{ zł}$ – brakuje jeszcze $120\text{ zł}$.'
+    focus: skarbonka
+    state: { miesiac: 2, wydatki: 100 }
+  - title: Cel po 4 miesiącach
+    text: 'Cztery klocki po $60\text{ zł}$ wypełniają słoik do kreski: $240 : 60 = 4$ miesiące.'
+    focus: rachunek
+    state: { miesiac: 4, wydatki: 100 }
+  - title: Twoja kolej
+    text: 'Zachcianki podnoszą wydatki do $120\text{ zł}$ miesięcznie. Przesuwaj suwak miesięcy: kiedy teraz Kuba uzbiera na deskorolkę?'
+    state: { miesiac: 0, wydatki: 120 }
+parts:
+  - id: przychod
+    name: Przychody
+    text: 'Wszystkie pieniądze, które wpływają w miesiącu – cały słupek.'
+  - id: wydatki
+    name: Wydatki
+    text: 'Pieniądze wydane w miesiącu – górna część słupka.'
+  - id: odlozone
+    name: Oszczędności
+    text: 'Przychody minus wydatki. Ta część co miesiąc trafia do skarbonki.'
+  - id: skarbonka
+    name: Skarbonka
+    text: 'Na dnie to, co już było, nad tym po jednym klocku na każdy miesiąc oszczędzania.'
+  - id: brakuje
+    name: Brakująca kwota
+    text: 'Pusta część słoika: cel minus to, co już jest w skarbonce.'
+  - id: cel
+    name: Cel
+    text: 'Cena deskorolki. Gdy klocki sięgną kreski, cel jest osiągnięty.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Liczba miesięcy = brakująca kwota : miesięczne oszczędności (w górę, gdy zostaje reszta).'
+```
+
 Kuba ma już w skarbonce $80\ \text{zł}$, a wymarzona deskorolka kosztuje $320\ \text{zł}$.
 - Brakuje mu: $320 - 80 = 240\ \text{zł}$.
 - Odkładając po $60\ \text{zł}$ miesięcznie, uzbiera tę kwotę dokładnie za:
@@ -65,6 +122,84 @@ Gdy wyjeżdżasz za granicę, potrzebujesz obcej waluty – na przykład **euro 
 | $1$ korona czeska | $\text{CZK}$ | $0{,}16\ \text{zł}$ | $0{,}18\ \text{zł}$ |
 
 Dlaczego przy każdej walucie stoją dwie różne ceny? **Kantor to sklep, w którym towarem są obce pieniądze!** Nazwy kolumn są ZAWSZE napisane **z punktu widzenia kantoru**, a nie klienta!
+
+```scene
+model: matematyka/budzet-i-waluty
+title: Kantor – kupno czy sprzedaż?
+caption: U góry tablica kursów, pod nią podwójna oś – na górze waluta, na dole złote. Porcja waluty i jej cena powtarzają się aż do całej kwoty.
+height: 440
+params: { tryb: kantor }
+controls:
+  - id: waluta
+    label: Waluta
+    type: choice
+    value: EUR
+    options: [{ value: EUR, label: euro }, { value: USD, label: dolar }, { value: CZK, label: korona }]
+  - id: kierunek
+    label: Sytuacja
+    type: choice
+    value: wyjazd
+    options: [{ value: wyjazd, label: kupuję walutę }, { value: powrot, label: oddaję walutę }, { value: spread, label: tam i z powrotem }]
+  - id: znam
+    label: Znam
+    type: choice
+    value: waluta
+    options: [{ value: waluta, label: ilość waluty }, { value: zlote, label: kwotę w złotych }]
+  - { id: ilosc, label: Ile, type: slider, min: 5, max: 1000, step: 5, value: 50 }
+steps:
+  - title: Tablica w kantorze
+    text: 'Przy każdej walucie dwie liczby. Nazwy kolumn mówią, co robi **kantor**: KUPNO – kantor kupuje od Ciebie, SPRZEDAŻ – kantor sprzedaje Tobie.'
+    focus: tablica
+    state: { waluta: EUR, kierunek: wyjazd, znam: waluta, ilosc: 50 }
+  - title: Przed wyjazdem – SPRZEDAŻ
+    text: 'Chcesz dostać euro, więc kantor Ci je **sprzedaje**: obowiązuje kurs sprzedaży $4{,}30\text{ zł}$ – ten wyższy.'
+    focus: sprzedaz
+    state: { waluta: EUR, kierunek: wyjazd, znam: waluta, ilosc: 50 }
+  - title: Porcja po porcji
+    text: '$10\text{ EUR}$ kosztuje $10 \cdot 4{,}30 = 43\text{ zł}$. W $50\text{ EUR}$ mieści się $5$ takich porcji: $50 \cdot 4{,}30 = 215\text{ zł}$.'
+    focus: porcja
+    state: { waluta: EUR, kierunek: wyjazd, znam: waluta, ilosc: 50 }
+  - title: Po powrocie – KUPNO
+    text: 'Oddajesz $15\text{ EUR}$, więc kantor je **kupuje** po niższym kursie $4{,}20\text{ zł}$: $15 \cdot 4{,}20 = 63\text{ zł}$.'
+    focus: kupno
+    state: { waluta: EUR, kierunek: powrot, znam: waluta, ilosc: 15 }
+  - title: Znasz złote – dzielisz
+    text: 'Masz $90\text{ zł}$ na korony po $0{,}18\text{ zł}$. Ile razy $18\text{ zł}$ (cena $100\text{ CZK}$) mieści się w $90\text{ zł}$? Pięć razy: $90 : 0{,}18 = 500\text{ CZK}$.'
+    focus: rachunek
+    state: { waluta: CZK, kierunek: wyjazd, znam: zlote, ilosc: 90 }
+  - title: Tam i z powrotem
+    text: 'Kupujesz $100\text{ EUR}$ za $430\text{ zł}$ i od razu je oddajesz: dostajesz tylko $420\text{ zł}$. Różnica $10\text{ zł}$ (spread) to zarobek kantoru.'
+    focus: spread
+    state: { waluta: EUR, kierunek: spread, znam: waluta, ilosc: 100 }
+parts:
+  - id: tablica
+    name: Tablica kursów
+    text: 'Dwie ceny każdej waluty. Nazwy kolumn mówią, co robi **kantor**, a nie klient.'
+  - id: kupno
+    name: Kurs kupna
+    text: 'Po tyle kantor **kupuje** walutę od Ciebie – gdy oddajesz ją po powrocie. To niższa liczba.'
+  - id: sprzedaz
+    name: Kurs sprzedaży
+    text: 'Po tyle kantor **sprzedaje** Ci walutę – gdy kupujesz ją przed wyjazdem. To wyższa liczba.'
+  - id: os-waluty
+    name: Oś waluty
+    text: 'Ile obcej waluty: euro, dolarów albo koron.'
+  - id: os-zlotych
+    name: Oś złotych
+    text: 'Ile to złotych. Ta sama kreska na obu osiach to ta sama kwota pieniędzy.'
+  - id: porcja
+    name: Porcja
+    text: 'Wygodna porcja waluty i jej cena w złotych. Cała kwota to kilka takich porcji.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Znasz walutę – **mnożysz** przez kurs. Znasz złote – **dzielisz** przez kurs.'
+  - id: kierunek
+    name: Kto komu sprzedaje
+    text: 'Strzałki pokazują, w którą stronę płyną złote, a w którą obca waluta.'
+  - id: spread
+    name: Spread
+    text: 'Różnica między ceną sprzedaży i kupna tej samej kwoty waluty – zarobek kantoru.'
+```
 
 ```steps
 title: Jak bezbłędnie wybrać kolumnę w kantorze?
