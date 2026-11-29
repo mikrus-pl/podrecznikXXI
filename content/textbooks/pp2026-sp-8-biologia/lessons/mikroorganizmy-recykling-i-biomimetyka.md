@@ -35,6 +35,55 @@ Kiedy w morzu dochodzi do wycieku ropy naftowej albo gdy trzeba oczyścić teren
 
 Tworzywo **PET**, z którego robi się większość butelek po napojach, jest niezwykle trwałe – w środowisku rozpada się na mikroplastik przez setki lat. W 2016 roku japońscy naukowcy pracujący przy zakładzie recyklingu dokonali sensacyjnego odkrycia: znaleźli bakterię ***Ideonella sakaiensis***, która potrafi rozkładać PET za pomocą specjalnego enzymu (zwanego **PET-azą**)!
 
+Zobacz, czym taki rozkład różni się od zwykłego przetapiania butelek.
+
+```scene
+model: biologia/biomimetyka-galeria
+title: Butelka PET – przetapianie czy enzymy?
+caption: 'Schemat: kulki to „cegiełki” chemiczne, z których zbudowany jest łańcuch tworzywa PET. Długości łańcuchów i pasek jakości są umowne – kierunek zmian jest taki jak w lekcji.'
+height: 460
+start: steps
+params: { widok: pet, cykl: 0 }
+steps:
+  - title: Butelka z długich łańcuchów
+    text: 'Tworzywo PET to długie łańcuchy połączonych „cegiełek”. Po lewej butelka trafi do **recyklingu mechanicznego**, po prawej – do **biologicznego**.'
+    state: { cykl: 0 }
+    focus: lancuch
+  - title: Pierwsze przetopienie
+    text: 'Mechanicznie butelkę się myje, miele i przetapia. Łańcuchy przy tym **pękają na krótsze** – z takiego tworzywa robi się już np. **polar**.'
+    state: { cykl: 1 }
+    focus: mechaniczny
+  - title: Enzym tnie na cegiełki
+    text: 'Drugie przetworzenie. Po prawej **enzym PET-aza** rozcina łańcuch na pojedyncze cegiełki, a z nich składa się nowy, pełny łańcuch – znów powstaje **butelka**. Po lewej łańcuchy są jeszcze krótsze: doniczka.'
+    state: { cykl: 2 }
+    focus: enzym
+  - title: Koniec drogi
+    text: 'Po trzecim przetopieniu łańcuchy są za krótkie – zostaje **odpad**. Po prawej jakość tworzywa się nie zmienia.'
+    state: { cykl: 3 }
+    focus: jakosc
+  - title: Twoja kolej
+    text: 'Przesuwaj suwak „Przetworzenia” krok po kroku i patrz na prawą kolumnę. Co enzym robi z łańcuchem za każdym razem?'
+    state: { cykl: 0 }
+parts:
+  - id: mechaniczny
+    name: Recykling mechaniczny
+    text: 'Mycie, mielenie i przetapianie plastiku. Bardzo przydatny, ale z każdym przetopieniem tworzywo traci jakość: butelka → polar → doniczka → odpad.'
+  - id: biologiczny
+    name: Recykling biologiczny
+    text: 'Enzymy rozkładają tworzywo w umiarkowanej temperaturze na czyste cegiełki chemiczne. Z nich można znów zrobić pełnowartościową butelkę.'
+  - id: lancuch
+    name: Łańcuch tworzywa
+    text: 'PET zbudowany jest z bardzo długich łańcuchów połączonych cegiełek. Im dłuższe łańcuchy, tym mocniejsze i lepsze tworzywo.'
+  - id: enzym
+    name: Enzym PET-aza
+    text: 'Enzym odkryty u bakterii *Ideonella sakaiensis* i udoskonalony przez biotechnologów. Rozcina łańcuch PET na cegiełki.'
+  - id: jakosc
+    name: Jakość tworzywa
+    text: 'Umowny pasek: po lewej spada z każdym przetopieniem, po prawej zostaje pełny.'
+controls:
+  - { id: cykl, label: Przetworzenia, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
+
 Sama bakteria działa dość powoli, ale biotechnolodzy udoskonalili jej enzym w laboratoriach. Tak narodził się **recykling biologiczny (enzymatyczny)**:
 - Zwykły **recykling mechaniczny** (mycie, mielenie i przetapianie plastiku) jest bardzo przydatny, ale z każdym przetopieniem łańcuchy tworzywa skracają się i plastik traci jakość (z butelki robi się w końcu np. polar albo doniczkę, a potem odpad).
 - **Recykling biologiczny** rozkłada plastik za pomocą enzymów na wyjściowe, czyste „cegiełki” chemiczne – i to w umiarkowanej temperaturze! Z tych cegiełek można znów wyprodukować pełnowartościową, przezroczystą butelkę – teoretycznie w nieskończoność!
@@ -43,6 +92,61 @@ Sama bakteria działa dość powoli, ale biotechnolodzy udoskonalili jej enzym w
 ### Kompostowanie i biogazownie – energia z resztek organicznych
 
 Resztki roślinne, obierki, skoszona trawa czy odpady z rolnictwa nie powinny trafiać na zwykłe składowiska, bo gnijąc tam bez dostępu tlenu, uwalniają do atmosfery ogromne ilości **metanu** – gazu cieplarnianego znacznie silniej ogrzewającego klimat niż dwutlenek węgla.
+
+Zobacz, co z bioodpadami (i nie tylko) robią mikroorganizmy w różnych warunkach.
+
+```scene
+model: biologia/biomimetyka-galeria
+title: Co mikroorganizmy robią z odpadami?
+caption: 'Schemat bez zachowania skali: zielone pałeczki to mikroorganizmy. U góry – co trafia do środka, na dole – co powstaje.'
+height: 460
+start: steps
+params: { widok: procesy, proces: wysypisko }
+steps:
+  - title: Wysypisko – metan ucieka
+    text: 'Bioodpady na zwykłym składowisku gniją **bez dostępu tlenu**. Mikroorganizmy wytwarzają wtedy **metan**, który ulatnia się do atmosfery i silnie ogrzewa klimat.'
+    state: { proces: wysypisko }
+    focus: wyjscie
+  - title: Kompostownik – z tlenem
+    text: 'W pryzmie z dostępem **tlenu** bakterie, grzyby i drobne bezkręgowce przerabiają resztki w **kompost** – naturalny nawóz.'
+    state: { proces: kompost }
+    focus: tlen
+  - title: Biogazownia – metan w pułapce
+    text: 'W szczelnym zbiorniku, bez tlenu, mikroorganizmy też wytwarzają metan – ale tu się go **wychwytuje** jako biogaz i spala w elektrowni lub ciepłowni. Zostaje poferment – nawóz.'
+    state: { proces: biogazownia }
+    focus: wyjscie
+  - title: Oczyszczalnia ścieków
+    text: 'W biologicznej oczyszczalni **osad czynny** – mieszanina mikroorganizmów – oczyszcza wodę z domowych zanieczyszczeń organicznych.'
+    state: { proces: oczyszczalnia }
+    focus: mikroorganizmy
+  - title: Bioremediacja
+    text: 'Po wycieku ropy bakterie „żywiące się” węglowodorami rozkładają ją na **wodę i dwutlenek węgla**.'
+    state: { proces: bioremediacja }
+  - title: Twoja kolej
+    text: 'Porównaj wysypisko i biogazownię. W obu powstaje metan – czym różnią się te dwa miejsca dla klimatu?'
+    state: { proces: wysypisko }
+parts:
+  - id: wejscie
+    name: Co trafia do środka
+    text: 'Odpad albo skażenie, które przerabiają mikroorganizmy: bioodpady, ścieki, ropa w glebie lub wodzie.'
+  - id: mikroorganizmy
+    name: Mikroorganizmy
+    text: 'Bakterie i grzyby rozkładające materię organiczną – te same, które w lesie zamieniają opadłe liście w glebę.'
+  - id: tlen
+    name: Tlen
+    text: 'Z tlenem (kompost, oczyszczalnia) powstają głównie dwutlenek węgla, woda i kompost. Bez tlenu mikroorganizmy wytwarzają metan.'
+  - id: wyjscie
+    name: Co powstaje
+    text: 'Produkt pracy mikroorganizmów: nawóz, biogaz, oczyszczona woda – albo metan, który bez wychwytu ucieka do atmosfery.'
+  - id: uwaga
+    name: Dlaczego to ważne
+    text: 'Każdy z tych procesów zamyka obieg materii – tak jak destruenci w ekosystemie.'
+controls:
+  - id: proces
+    label: Proces
+    type: choice
+    options: [{ value: wysypisko, label: wysypisko }, { value: kompost, label: kompostowanie }, { value: biogazownia, label: biogazownia }, { value: oczyszczalnia, label: oczyszczalnia }, { value: bioremediacja, label: bioremediacja }]
+```
 
 Mikroorganizmy pozwalają wykorzystać te bioodpady z pożytkiem:
 - **Kompostowanie** (z dostępem tlenu): bakterie, grzyby i drobne bezkręgowce przetwarzają resztki w żyzny **kompost** – naturalny nawóz poprawiający strukturę gleby i zatrzymujący w niej wodę.
@@ -63,6 +167,59 @@ text: 'Dziedzina nauki i techniki, która bada budowę oraz sposób działania o
 ```
 
 Organizmy żywe nie mogą marnować energii, bo w naturze oznacza to śmierć z głodu lub przegraną w walce o przetrwanie. Dlatego przez miliony lat doboru naturalnego wykształciły genialne konstrukcje. Zobacz pięć słynnych wynalazków, które zawdzięczamy uważnemu podglądaniu przyrody!
+
+```scene
+model: biologia/biomimetyka-galeria
+title: Galeria biomimetyki – natura i technika
+caption: 'Rysunki schematyczne, bez zachowania skali. Przełącznik „Powiększenie” pokazuje zasadę działania – element, który ją niesie, ma ten sam kolor w naturze i w technice.'
+height: 460
+start: steps
+params: { widok: galeria, para: lopian, lupa: false }
+steps:
+  - title: Łopian i rzep
+    text: 'Owoc łopianu czepia się sierści i ubrań. Inżynier George de Mestral obejrzał go pod mikroskopem – i wymyślił **rzepy**.'
+    state: { para: lopian, lupa: false }
+  - title: Zasada – haczyki i pętelki
+    text: 'W powiększeniu widać **haczyki**, które zaczepiają się o **pętelki**. Taśma rzepu ma dokładnie to samo: haczyki z jednej strony, pętelki z drugiej.'
+    state: { para: lopian, lupa: true }
+    focus: zasada
+  - title: Dziób zimorodka
+    text: 'Zimorodek nurkuje prawie bez rozbryzgu dzięki długiemu, klinowatemu dziobowi. Taki sam kształt dostał przód pociągu **Shinkansen**: zniknął huk przy tunelach, a zużycie energii spadło o **15%**.'
+    state: { para: zimorodek, lupa: true }
+    focus: korzysc
+  - title: Liść lotosu
+    text: 'Na liściu lotosu kropla nie rozpływa się, tylko zwija w kulkę i stacza, zabierając brud. Powiększenie pokazuje dlaczego: **wypustki pokryte woskiem**.'
+    state: { para: lotos, lupa: true }
+    focus: natura
+  - title: Skóra rekina
+    text: 'Skóra rekina jest szorstka od drobnych **ząbków z rowkami**. Folie z mikrożebrami na samolotach i powłoki na statkach zmniejszają opór i zużycie paliwa.'
+    state: { para: rekin, lupa: true }
+  - title: Kopiec termitów
+    text: 'Ciepłe powietrze uchodzi kominami górą, chłodne wpływa dołem. Tak samo jest chłodzony budynek **Eastgate w Harare** – prawie bez klimatyzacji.'
+    state: { para: termity, lupa: true }
+  - title: Twoja kolej
+    text: 'Wybierz dowolną parę i przełącz „Powiększenie”. Co wspólnego mają rysunki po lewej i po prawej?'
+    state: { para: lotos, lupa: false }
+parts:
+  - id: natura
+    name: Natura
+    text: 'Rozwiązanie, które organizmy wykształciły w toku ewolucji. Przyroda nie może marnować energii, więc jej konstrukcje są oszczędne.'
+  - id: technika
+    name: Technika
+    text: 'Wynalazek, który kopiuje **zasadę działania** i kształt – nie materiał organizmu.'
+  - id: zasada
+    name: Zasada działania
+    text: 'To, co inżynierowie podpatrzyli w przyrodzie. W powiększeniu ten element jest wyróżniony tym samym kolorem po obu stronach.'
+  - id: korzysc
+    name: Korzyść
+    text: 'Mniej energii, paliwa, wody i surowców – a więc i mniejsza emisja gazów cieplarnianych.'
+controls:
+  - id: para
+    label: Para
+    type: choice
+    options: [{ value: lopian, label: łopian → rzep }, { value: zimorodek, label: zimorodek → Shinkansen }, { value: lotos, label: lotos → powłoka }, { value: rekin, label: rekin → folia }, { value: termity, label: termity → budynek }]
+  - { id: lupa, label: Powiększenie (zasada), type: toggle, value: false }
+```
 
 ### 1. Rzepy – inspiracja owocami łopianu
 

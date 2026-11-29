@@ -102,6 +102,62 @@ Przykłady zastosowań biotechnologii dziś:
 
 Każda komórka Twojego ciała zawiera w DNA instrukcję zapisaną z pomocą ponad **3 miliardów par zasad** (liter A, T, C, G). Gdyby wydrukować ten zapis drobnym drukiem, powstałaby biblioteka licząca setki grubych tomów. Człowiek nie jest w stanie porównać takich ilości danych ręcznie.
 
+Zobacz, jak komputer porównuje takie zapisy – na trzech przykładach z tej lekcji.
+
+```scene
+model: biologia/bioinformatyka
+title: Komputer porównuje DNA litera po literze
+caption: 'Schemat: krótkie, umowne fragmenty DNA po 16 liter (prawdziwe geny mają ich tysiące). Różowe pola to różnice względem pierwszego wiersza.'
+height: 460
+start: steps
+params: { widok: sekwencje, przyklad: pacjent, porownaj: false }
+steps:
+  - title: Dwa zapisy, cztery litery
+    text: 'U góry fragment zdrowego genu (wzorzec), pod nim – ten sam fragment z DNA pacjenta. Kliknij **Porównaj**: program sprawdzi litera po literze, czy coś się różni.'
+    state: { przyklad: pacjent, porownaj: false }
+    focus: wzorzec
+  - title: Jedna litera – mutacja
+    text: 'Program znalazł **jedną różnicę**: w miejscu litery C jest T. To **mutacja**. Takie zmiany mogą wywoływać choroby genetyczne.'
+    state: { przyklad: pacjent, porownaj: true }
+    focus: porownywane
+  - title: A gdyby liter były 3 miliardy?
+    text: 'Cały zapis DNA człowieka ma ponad 3 miliardy liter. Sprawdzając jedną literę na sekundę, bez przerwy, człowiek potrzebowałby ok. **95 lat**. Program – kilku godzin.'
+    state: { przyklad: pacjent, porownaj: true }
+    focus: skala
+  - title: Śledzenie wirusa
+    text: 'Próbki wirusa z kolejnych miesięcy: w marcu jedna zmiana, w maju dwie, w lipcu trzy. Zmiany się **dziedziczą** i dochodzą nowe – tak bioinformatycy wykrywają nowe warianty.'
+    state: { przyklad: wirus, porownaj: true }
+    focus: roznice
+  - title: DNA z wody w rzece
+    text: 'W próbce wody są ślady DNA zwierząt (**eDNA**). Program porównuje je z bazą gatunków: pstrąg – **0 różnic**. W rzece żyje pstrąg, choć nikt go nie złowił.'
+    state: { przyklad: edna, porownaj: true }
+    focus: wynik
+  - title: Twoja kolej
+    text: 'Porównaj jeszcze raz próbkę wody z bazą. Który gatunek najbardziej różni się od DNA z próbki?'
+    state: { przyklad: edna, porownaj: false }
+parts:
+  - id: wzorzec
+    name: Wzorzec
+    text: 'Sekwencja, z którą porównujemy pozostałe: zdrowy gen, pierwsza próbka wirusa albo DNA z próbki wody.'
+  - id: porownywane
+    name: Sekwencja porównywana
+    text: 'Program zestawia ją ze wzorcem litera po literze. W prawdziwych badaniach takich sekwencji są tysiące.'
+  - id: roznice
+    name: Liczba różnic
+    text: 'Ile liter różni się od wzorca. Zero różnic oznacza ten sam zapis.'
+  - id: wynik
+    name: Wynik porównania
+    text: 'Co z porównania wynika: mutacja u pacjenta, nowy wariant wirusa albo gatunek, którego DNA jest w wodzie.'
+  - id: skala
+    name: Skala genomu
+    text: '3 000 000 000 sekund to ok. 95 lat – tyle trwałoby sprawdzanie jednej litery na sekundę bez przerwy. Dlatego potrzebna jest bioinformatyka.'
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    options: [{ value: pacjent, label: DNA pacjenta }, { value: wirus, label: warianty wirusa }, { value: edna, label: eDNA z rzeki }]
+```
+
 ```callout
 kind: definicja
 title: Bioinformatyka

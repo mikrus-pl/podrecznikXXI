@@ -31,6 +31,72 @@ title: Komórka macierzysta
 text: 'Niewyspecjalizowana komórka organizmu o dwóch wyjątkowych zdolnościach: potrafi **wielokrotnie się dzielić** (odnawiać własną pulę) oraz **różnicować się**, czyli przekształcać w wyspecjalizowane komórki różnych tkanek.'
 ```
 
+Zobacz, w co może się zmienić komórka macierzysta – i czy każda potrafi to samo.
+
+```scene
+model: biologia/komorki-macierzyste-rozwoj
+title: W co może się zmienić komórka macierzysta?
+caption: 'Schemat bez zachowania skali, kształty komórek umowne. Zielona komórka jest niewyspecjalizowana (macierzysta), po prawej – komórki wyspecjalizowane z tej lekcji.'
+height: 460
+start: steps
+params: { zrodlo: zarodkowa, cel: neuron, zastosowania: false }
+steps:
+  - title: Komórka bez „zawodu”
+    text: 'Zielona komórka to **komórka macierzysta**: okrągła, z dużym jądrem, jeszcze bez specjalizacji. Ta pochodzi z **wczesnego zarodka**.'
+    state: { zrodlo: zarodkowa, cel: neuron }
+    focus: komorka-macierzysta
+  - title: Różnicowanie
+    text: 'Przy podziale jedna komórka zostaje macierzysta, a druga **różnicuje się** – tu w **komórkę nerwową**. Kliknij „Różnicuj”, żeby zobaczyć to jeszcze raz.'
+    state: { zrodlo: zarodkowa, cel: neuron }
+  - title: Prawie każdy „zawód”
+    text: 'Komórka macierzysta z zarodka może stać się niemal każdą komórką ciała – także **kardiomiocytem**, czyli komórką mięśnia sercowego.'
+    state: { zrodlo: zarodkowa, cel: kardiomiocyt }
+    focus: kardiomiocyt
+  - title: Dorosła – ze szpiku kostnego
+    text: 'U dorosłych komórki macierzyste są m.in. w **szpiku kostnym**. Wytwarzają wszystkie rodzaje **komórek krwi**.'
+    state: { zrodlo: dorosla, cel: krew }
+    focus: komorki-krwi
+  - title: Ale nie neuron
+    text: 'Komórka macierzysta ze szpiku **nie zamieni się** samoistnie w neuron – zatrzymuje się w pół drogi. Dorosłe komórki macierzyste tworzą zwykle tylko kilka pokrewnych typów komórek.'
+    state: { zrodlo: dorosla, cel: neuron }
+    focus: wynik
+  - title: iPSC – cofnięty zegar
+    text: 'Zwykłą komórkę **skóry pacjenta** można w laboratorium przeprogramować w komórkę **iPSC**. Znów potrafi prawie wszystko – tu staje się **komórką beta trzustki**, która wydziela insulinę. I ma **to samo DNA** co pacjent.'
+    state: { zrodlo: ipsc, cel: beta }
+    focus: komorka-beta
+  - title: Twoja kolej
+    text: 'Wybierz źródło **dorosła (szpik)** i sprawdź po kolei wszystkie cele. Ile z pięciu komórek potrafi utworzyć? A komórka iPSC?'
+    state: { zrodlo: dorosla, cel: naskorek }
+parts:
+  - id: zrodlo
+    name: Skąd pochodzi komórka macierzysta
+    text: 'Z wczesnego zarodka, z miejsc w dorosłym ciele (np. szpik kostny, głębsze warstwy skóry) albo z laboratorium – z przeprogramowanej komórki skóry pacjenta (iPSC).'
+  - id: komorka-macierzysta
+    name: Komórka macierzysta
+    text: 'Niewyspecjalizowana komórka: potrafi **wielokrotnie się dzielić** i **różnicować się** w komórki wyspecjalizowane. Przy podziale jedna z komórek potomnych zostaje macierzysta.'
+  - id: komorki-krwi
+    name: Komórki krwi
+    text: 'Krwinki czerwone, białe i płytki krwi. Powstają w szpiku kostnym z krwiotwórczych komórek macierzystych – codziennie miliardy nowych.'
+  - id: naskorek
+    name: Komórka naskórka
+    text: 'Płaska komórka nabłonka skóry. Nowe komórki naskórka tworzą komórki macierzyste z głębszych warstw skóry – dlatego zadrapanie goi się bez śladu.'
+  - id: neuron
+    name: Komórka nerwowa
+    text: 'Przewodzi impulsy. Dojrzałe neurony prawie się nie dzielą. W chorobie Parkinsona giną neurony wytwarzające dopaminę.'
+  - id: kardiomiocyt
+    name: Kardiomiocyt
+    text: 'Komórka mięśnia sercowego: rozgałęziona, prążkowana, połączona z sąsiednimi. Po zawale obumarłe kardiomiocyty zastępuje niekurczliwa blizna.'
+  - id: komorka-beta
+    name: Komórka beta trzustki
+    text: 'Wytwarza i wydziela **insulinę** (błękitne ziarenka). W cukrzycy typu 1 te komórki zostają zniszczone.'
+  - id: wynik
+    name: Czy to się uda?
+    text: 'Komórki macierzyste z zarodka i komórki iPSC mogą dać niemal każdy typ komórki. Dorosłe komórki macierzyste tworzą zwykle tylko kilka pokrewnych typów.'
+controls:
+  - { id: zrodlo, label: Komórka macierzysta, type: choice, options: [{ value: zarodkowa, label: z zarodka }, { value: dorosla, label: dorosła (szpik) }, { value: skora, label: dorosła (skóra) }, { value: ipsc, label: iPSC }] }
+  - { id: cel, label: Ma się stać, type: choice, options: [{ value: krew, label: komórki krwi }, { value: naskorek, label: naskórek }, { value: neuron, label: neuron }, { value: kardiomiocyt, label: kardiomiocyt }, { value: beta, label: komórka beta }] }
+```
+
 W dorosłym organizmie człowieka komórki macierzyste występują w wybranych miejscach – na przykład w **szpiku kostnym** (wytwarzają wszystkie rodzaje krwinek), w głębszych warstwach **skóry**, w nabłonku **jelita** oraz w **krwi pępowinowej** pobieranej przy narodzinach. Jednak dorosłe komórki macierzyste zazwyczaj potrafią tworzyć tylko kilka pokrewnych typów komórek (np. te ze szpiku tworzą komórki krwi, ale nie zamienią się samoistnie w neurony).
 
 Ogromny przełom przyniosło odkrycie z 2006 roku (uhonorowane Nagrodą Nobla dla japońskiego badacza **Shinyi Yamanaki**): naukowcy nauczyli się „cofać zegar biologiczny” zwykłych, dorosłych komórek (np. pobranych ze skóry lub krwi pacjenta) i zamieniać je w **indukowane pluripotencjalne komórki macierzyste (iPSC)**, z których w laboratorium można wyhodować niemal dowolny typ komórki ciała!
@@ -91,6 +157,68 @@ Podczas zawału serca zablokowane zostaje naczynie doprowadzające tlen do fragm
 ## Uczciwy obraz nauki – co już działa, a nad czym wciąż trwają badania?
 
 W mediach często pojawiają się głośne nagłówki: „Przełom! Komórki macierzyste wyleczą wszystko!”. Rzetelna nauka wymaga jednak uczciwego rozróżnienia dwóch etapów.
+
+```scene
+model: biologia/komorki-macierzyste-rozwoj
+title: Co już leczy, a co jest w badaniach?
+caption: 'Pod każdą komórką – choroba, w której medycyna jej potrzebuje. Miętowy napis: leczenie stosowane już w szpitalach, żółty: badania kliniczne. Schemat bez zachowania skali.'
+height: 460
+start: steps
+params: { zrodlo: dorosla, cel: krew, zastosowania: true }
+steps:
+  - title: Przeszczep szpiku – od dziesięcioleci
+    text: 'Krwiotwórcze komórki macierzyste (ze szpiku, krwi obwodowej albo pępowinowej) odtwarzają **komórki krwi**. Ich przeszczepy ratują chorych na **białaczki** – to codzienna praktyka szpitali.'
+    state: { zrodlo: dorosla, cel: krew, zastosowania: true }
+    focus: komorki-krwi
+  - title: Naskórek przy oparzeniach
+    text: 'Komórki macierzyste ze skóry dają płaty **naskórka** wyhodowane w laboratorium. Pomagają przy **rozległych oparzeniach** – to też leczenie stosowane już dziś.'
+    state: { zrodlo: skora, cel: naskorek, zastosowania: true }
+    focus: naskorek
+  - title: Parkinson i rdzeń kręgowy – badania
+    text: 'Z komórek iPSC hoduje się **neurony wytwarzające dopaminę**. W badaniach klinicznych u części chorych na Parkinsona wszczepione komórki przeżyły i wytwarzały dopaminę. Badania dotyczą też urazów rdzenia kręgowego.'
+    state: { zrodlo: ipsc, cel: neuron, zastosowania: true }
+    focus: neuron
+  - title: Serce po zawale – badania
+    text: 'Badacze hodują bijące **kardiomiocyty** albo całe „łaty” tkankowe, które można by nałożyć na ścianę serca w miejscu blizny.'
+    state: { zrodlo: ipsc, cel: kardiomiocyt, zastosowania: true }
+    focus: kardiomiocyt
+  - title: Cukrzyca typu 1 – badania
+    text: 'Cel badań: **komórki beta**, które same wydzielają tyle insuliny, ile organizm w danej chwili potrzebuje.'
+    state: { zrodlo: ipsc, cel: beta, zastosowania: true }
+    focus: komorka-beta
+  - title: Twoja kolej
+    text: 'Policz: ile zastosowań na rysunku działa już w szpitalach, a ile jest w badaniach klinicznych? Czym różnią się te dwie grupy?'
+    state: { zrodlo: zarodkowa, cel: neuron, zastosowania: true }
+parts:
+  - id: zrodlo
+    name: Skąd pochodzi komórka macierzysta
+    text: 'Z wczesnego zarodka, z miejsc w dorosłym ciele (np. szpik kostny, głębsze warstwy skóry) albo z laboratorium – z przeprogramowanej komórki skóry pacjenta (iPSC).'
+  - id: komorka-macierzysta
+    name: Komórka macierzysta
+    text: 'Niewyspecjalizowana komórka: potrafi **wielokrotnie się dzielić** i **różnicować się** w komórki wyspecjalizowane. Przy podziale jedna z komórek potomnych zostaje macierzysta.'
+  - id: komorki-krwi
+    name: Komórki krwi
+    text: 'Krwinki czerwone, białe i płytki krwi. Powstają w szpiku kostnym z krwiotwórczych komórek macierzystych – codziennie miliardy nowych.'
+  - id: naskorek
+    name: Komórka naskórka
+    text: 'Płaska komórka nabłonka skóry. Nowe komórki naskórka tworzą komórki macierzyste z głębszych warstw skóry – dlatego zadrapanie goi się bez śladu.'
+  - id: neuron
+    name: Komórka nerwowa
+    text: 'Przewodzi impulsy. Dojrzałe neurony prawie się nie dzielą. W chorobie Parkinsona giną neurony wytwarzające dopaminę.'
+  - id: kardiomiocyt
+    name: Kardiomiocyt
+    text: 'Komórka mięśnia sercowego: rozgałęziona, prążkowana, połączona z sąsiednimi. Po zawale obumarłe kardiomiocyty zastępuje niekurczliwa blizna.'
+  - id: komorka-beta
+    name: Komórka beta trzustki
+    text: 'Wytwarza i wydziela **insulinę** (błękitne ziarenka). W cukrzycy typu 1 te komórki zostają zniszczone.'
+  - id: wynik
+    name: Czy to się uda?
+    text: 'Komórki macierzyste z zarodka i komórki iPSC mogą dać niemal każdy typ komórki. Dorosłe komórki macierzyste tworzą zwykle tylko kilka pokrewnych typów.'
+controls:
+  - { id: zrodlo, label: Komórka macierzysta, type: choice, options: [{ value: zarodkowa, label: z zarodka }, { value: dorosla, label: dorosła (szpik) }, { value: skora, label: dorosła (skóra) }, { value: ipsc, label: iPSC }] }
+  - { id: cel, label: Ma się stać, type: choice, options: [{ value: krew, label: komórki krwi }, { value: naskorek, label: naskórek }, { value: neuron, label: neuron }, { value: kardiomiocyt, label: kardiomiocyt }, { value: beta, label: komórka beta }] }
+  - { id: zastosowania, label: Zastosowania w medycynie, type: toggle, value: true }
+```
 
 **To już działa w codziennej praktyce szpitalnej:**
 - **Przeszczepy krwiotwórczych komórek macierzystych** (ze szpiku kostnego, krwi obwodowej lub krwi pępowinowej) – od kilkudziesięciu lat ratują życie chorym na białaczki, chłoniaki i ciężkie niedokrwistości.

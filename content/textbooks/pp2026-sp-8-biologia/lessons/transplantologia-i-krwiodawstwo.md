@@ -62,9 +62,123 @@ text: '5 listopada 1985 roku zespół pod kierunkiem **prof. Zbigniewa Religi** 
 
 Wyobraź sobie, że układ odpornościowy człowieka to niezwykle czujna ochrona na lotnisku. Każda Twoja komórka ma na błonie komórkowej specjalne białkowe „dowody tożsamości” – **antygeny zgodności tkankowej** (u człowieka tworzą one układ HLA), a krwinki czerwone mają dodatkowo znaczniki **grup krwi** (układ AB0 i czynnik Rh).
 
+Zobacz najpierw takie znaczniki na krwince czerwonej – i to, co robi z nimi osocze innej osoby.
+
+```scene
+model: biologia/grupy-krwi
+title: Grupy krwi – antygeny na krwinkach, przeciwciała w osoczu
+caption: 'Schemat bez zachowania skali. Na krwince: antygen A (żółte trójkąty), B (błękitne kwadraty) i Rh (fioletowe kropki). W osoczu: przeciwciała w kolorze antygenu, który rozpoznają. Zasady zgodności dotyczą krwinek czerwonych – w szpitalu i tak przetacza się krew tej samej grupy i Rh (jednoimienną).'
+height: 460
+start: steps
+params: { widok: ab0, dawca: 'A+', biorca: 'A+', przetocz: false, wynik: true }
+steps:
+  - title: Znaczniki na krwince
+    text: 'Krwinka czerwona osoby z grupą **A Rh+** ma na błonie dwa rodzaje znaczników (antygenów): **A** i **Rh**. Grupa B ma antygen B, grupa AB – oba, a grupa 0 – żadnego z nich.'
+    state: { widok: ab0, dawca: 'A+', biorca: 'A+', przetocz: false }
+    focus: krwinka-dawcy
+  - title: Przeciwciała w osoczu
+    text: 'W osoczu krążą **przeciwciała** na ten antygen, którego dana osoba **nie ma**. Grupa A ma przeciwciała **anty-B**, grupa B – anty-A, grupa 0 – oba rodzaje, a grupa AB – żadnego z nich.'
+    state: { widok: ab0, dawca: 'A+', biorca: 'A+', przetocz: false }
+    focus: osocze-biorcy
+  - title: Ta sama grupa – zgodnie
+    text: 'Krwinki A Rh+ trafiają do osocza osoby A Rh+. Przeciwciała anty-B nie mają czego rozpoznać – krwinki płyną swobodnie.'
+    state: { widok: ab0, dawca: 'A+', biorca: 'A+', przetocz: true }
+  - title: Obca grupa – sklejanie
+    text: 'Te same krwinki trafiają do osoby z grupą **0**. Jej przeciwciała **anty-A** rozpoznają antygen A i **sklejają krwinki**. Dlatego przed każdym przetoczeniem sprawdza się grupę krwi.'
+    state: { widok: ab0, dawca: 'A+', biorca: '0+', przetocz: true }
+    focus: wynik
+  - title: Czynnik Rh
+    text: 'Osoba **Rh−** nie ma od urodzenia przeciwciał anty-Rh. Po otrzymaniu krwinek Rh+ zaczyna je jednak wytwarzać – kolejne takie przetoczenie byłoby groźne. Dlatego osoba Rh− dostaje krwinki Rh−.'
+    state: { widok: ab0, dawca: 'A+', biorca: 'A-', przetocz: true }
+  - title: 0 Rh− – krwinki dla każdego
+    text: 'Krwinki **0 Rh−** nie mają ani A, ani B, ani Rh – żadne przeciwciała ich nie rozpoznają. Pod spodem widać, że może je dostać każdy biorca. Gdy w nagłym wypadku nie ma czasu na badanie, lekarze sięgają właśnie po nie.'
+    state: { widok: ab0, dawca: '0-', biorca: 'AB+', przetocz: true }
+    focus: zgodni-biorcy
+  - title: Cała tabela
+    text: 'Wiersz to dawca, kolumna – biorca. Grupa **AB Rh+** może dostać krwinki od każdego: cała jej kolumna ma ✓. Kliknij dowolne pole i sprawdź parę.'
+    state: { widok: tabela, dawca: '0-', biorca: 'AB+' }
+    focus: tabela
+  - title: Twoja kolej
+    text: 'Ustaw dawcę **B Rh+**. Którym biorcom może oddać krwinki? Dlaczego nie osobie z grupą A Rh+?'
+    state: { widok: ab0, dawca: 'B+', biorca: 'A+', przetocz: false }
+parts:
+  - id: krwinka-dawcy
+    name: Krwinka czerwona dawcy
+    text: 'Na jej błonie są znaczniki grupy krwi: antygen **A**, **B** albo oba (grupa AB) – albo żaden (grupa 0). Fioletowe kropki to antygen **Rh** (lekarze nazywają go antygenem D): kto go ma, jest Rh+.'
+  - id: osocze-biorcy
+    name: Osocze biorcy
+    text: 'Płynna część krwi. Są w niej przeciwciała **anty-A** i/lub **anty-B** – zawsze na ten antygen, którego dana osoba nie ma. Przeciwciała anty-Rh pojawiają się dopiero po kontakcie z krwinkami Rh+.'
+  - id: wynik
+    name: Wynik przetoczenia
+    text: 'Gdy przeciwciała biorcy rozpoznają antygen dawcy, sklejają jego krwinki (aglutynacja) – to groźna reakcja. Gdy nie mają czego rozpoznać, krwinki dawcy pracują w ciele biorcy.'
+  - id: zgodni-biorcy
+    name: Komu ten dawca może oddać krwinki
+    text: 'Zasada jest jedna: dawca nie może mieć antygenu, którego nie ma biorca. Kliknij biorcę, żeby sprawdzić tę parę na rysunku.'
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: ab0, label: krwinka i osocze }, { value: tabela, label: tabela zgodności }]
+  - id: dawca
+    label: Dawca
+    type: choice
+    options: [{ value: '0-', label: '0 Rh−' }, { value: '0+', label: '0 Rh+' }, { value: 'A-', label: 'A Rh−' }, { value: 'A+', label: 'A Rh+' }, { value: 'B-', label: 'B Rh−' }, { value: 'B+', label: 'B Rh+' }, { value: 'AB-', label: 'AB Rh−' }, { value: 'AB+', label: 'AB Rh+' }]
+  - id: biorca
+    label: Biorca
+    type: choice
+    options: [{ value: '0-', label: '0 Rh−' }, { value: '0+', label: '0 Rh+' }, { value: 'A-', label: 'A Rh−' }, { value: 'A+', label: 'A Rh+' }, { value: 'B-', label: 'B Rh−' }, { value: 'B+', label: 'B Rh+' }, { value: 'AB-', label: 'AB Rh−' }, { value: 'AB+', label: 'AB Rh+' }]
+```
+
 Gdy do organizmu trafia narząd od innej osoby, komórki odpornościowe sprawdzają jego „identyfikatory”. Jeśli różnią się one od własnych, układ odpornościowy uznaje przeszczepiony narząd za obcego intruza – tak samo jak bakterię lub wirusa – i rozpoczyna atak. Zjawisko to nazywamy **odrzuceniem przeszczepu**.
 
 Jak lekarze pokonują tę barierę?
+
+```scene
+model: biologia/grupy-krwi
+title: Kto dostanie nerkę? Dobór biorcy z listy oczekujących
+caption: 'Schemat uproszczony: jeden dawca i pięć osób z listy. Liczby w polach to umowne nazwy wariantów znaczników tkankowych (HLA). Prawdziwy system doboru bierze pod uwagę jeszcze więcej czynników.'
+height: 460
+start: steps
+params: { widok: narzad, etap: 0 }
+steps:
+  - title: Dawca i lista oczekujących
+    text: 'Jest nerka od dawcy z grupą krwi **A**. Na liście czeka pięć osób. Każda ma swoją grupę krwi, swoje „dowody tożsamości” na komórkach (znaczniki HLA) i swoją pilność.'
+    state: { etap: 0 }
+    focus: dawca
+  - title: Krok 1 – grupa krwi
+    text: 'Osoba z grupą **0** ma przeciwciała anty-A i anty-B, a z grupą **B** – anty-A. Zaatakowałyby nerkę z antygenem A. Odpadają Pacjent 1 i Pacjent 3.'
+    state: { etap: 1 }
+    focus: grupa-krwi
+  - title: Krok 2 – zgodność tkankowa
+    text: 'Laboratorium porównuje 6 znaczników HLA dawcy ze znacznikami każdej osoby. Zielone pola są takie same jak u dawcy. Im więcej zgodnych, tym mniejsze ryzyko odrzucenia.'
+    state: { etap: 2 }
+    focus: hla
+  - title: Najlepsza zgodność nie wystarczy
+    text: 'Pacjent 3 ma aż **6 z 6** zgodnych znaczników – ale grupę krwi 0. Bez zgodności grup krwi przeszczep jest niemożliwy, więc i tak odpada.'
+    state: { etap: 2 }
+  - title: Krok 3 – wybór
+    text: 'Zostają Pacjent 2 (3/6), Pacjent 4 (5/6) i Pacjent 5 (5/6). Dwie osoby mają po 5 zgodnych znaczników – rozstrzyga **pilność**. Nerkę dostaje **Pacjent 5**.'
+    state: { etap: 3 }
+    focus: wybrany
+  - title: Twoja kolej
+    text: 'Pacjent 2 jest w bardzo pilnej sytuacji. Dlaczego mimo to nie dostał tej nerki? Przesuń suwak od początku i sprawdź.'
+    state: { etap: 0 }
+parts:
+  - id: dawca
+    name: Dawca
+    text: 'Nerkę można pobrać po śmierci dawcy albo od żywego dawcy (zdrowy człowiek może żyć z jedną nerką). Laboratorium bada jego grupę krwi i znaczniki tkankowe.'
+  - id: grupa-krwi
+    name: Grupa krwi biorcy
+    text: 'Przy przeszczepie narządu grupy krwi muszą być zgodne – tak samo jak przy przetaczaniu krwinek. Inaczej przeciwciała biorcy od razu zaatakowałyby narząd.'
+  - id: hla
+    name: Znaczniki zgodności tkankowej (HLA)
+    text: 'Białkowe „dowody tożsamości” na komórkach. Dziedziczy się je po rodzicach, dlatego zgodnego dawcę częściej znajduje się w rodzinie.'
+  - id: pilnosc
+    name: Pilność
+    text: 'Jak bardzo stan zdrowia chorego wymaga szybkiego przeszczepu. Przy podobnej zgodności narząd dostaje osoba w pilniejszej potrzebie.'
+controls:
+  - { id: etap, label: Etap doboru, type: slider, min: 0, max: 3, step: 1, value: 0 }
+```
 
 ```steps
 title: Jak sprawić, by organizm zaakceptował przeszczep?

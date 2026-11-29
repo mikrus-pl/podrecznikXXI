@@ -82,6 +82,68 @@ W ekologii i ochronie przyrody modele AI rozpoznają ponadto głosy ptaków i ni
 
 Entuzjazm wobec sztucznej inteligencji musi iść w parze z trzeźwym, krytycznym spojrzeniem. W medycynie błąd programu nie oznacza źle dobranego filmu w serwisie streamingowym – może kosztować czyjeś zdrowie lub życie.
 
+Zobacz na prostym przykładzie, jak model może nauczyć się czegoś zupełnie innego, niż chcieli jego twórcy.
+
+```scene
+model: biologia/bioinformatyka
+title: Czego naprawdę nauczył się model?
+caption: 'Schemat zdjęć RTG: dwa płuca, zmiana to jasna plamka. Trafność policzono z 10 zdjęć testowych widocznych w scenie.'
+height: 460
+start: steps
+params: { widok: ai, dane: A, trening: false, test: brak }
+steps:
+  - title: Zdjęcia opisane przez lekarzy
+    text: 'Lekarze ze szpitala A opisali zdjęcia: „zmiana” albo „zdrowe”. Przyjrzyj się – na każdym zdjęciu ze zmianą jest w rogu litera **P**. To oznaczenie aparatu przenośnego, którego używa się u najciężej chorych.'
+    state: { dane: A, trening: false, test: brak }
+    focus: dane-treningowe
+  - title: Trening – model szuka wzoru
+    text: 'Model sam szuka tego, co odróżnia „zmianę” od „zdrowych”. Najprostsza wskazówka? Litera **P** – zawsze stoi przy zmianie. Model nie rozumie choroby, wychwytuje tylko to, co się powtarza.'
+    state: { dane: A, trening: true, test: brak }
+    focus: uwaga-modelu
+  - title: Test w tym samym szpitalu
+    text: 'Nowe zdjęcia ze szpitala A – też z literą P przy zmianach. Model trafia **10 z 10**. Wygląda genialnie…'
+    state: { dane: A, trening: true, test: A }
+    focus: trafnosc
+  - title: Test w innym szpitalu
+    text: 'W szpitalu B nikt nie oznacza zdjęć literą P. Model nie widzi żadnej zmiany i trafia tylko **6 z 10, czyli 60%**. Nauczył się „skrótu”, a nie wyglądu płuc – to **błąd na danych spoza próby treningowej**.'
+    state: { dane: A, trening: true, test: B }
+    focus: test
+  - title: Lepsze dane
+    text: 'Nowy trening: zdjęcia z **wielu szpitali i aparatów**, bez nieistotnych oznaczeń. Teraz model patrzy na **plamkę w płucu** – w szpitalu B trafia 9 z 10.'
+    state: { dane: rozne, trening: true, test: B }
+    focus: uwaga-modelu
+  - title: Ostatnie słowo – lekarz
+    text: 'Jedną słabą, ledwo widoczną zmianę model przeoczył (✕). Dlatego AI tylko podpowiada, a diagnozę stawia i podpisuje **lekarz**.'
+    state: { dane: rozne, trening: true, test: B }
+    focus: trafnosc
+  - title: Twoja kolej
+    text: 'Sam ustaw dane treningowe i szpital testowy. Który model jest bezpieczniejszy w nowym szpitalu – i dlaczego?'
+    state: { dane: A, trening: true, test: brak }
+parts:
+  - id: dane-treningowe
+    name: Dane treningowe
+    text: 'Zdjęcia opisane przez lekarzy („zmiana” albo „zdrowe”). Z nich model uczy się wzorów – także tych przypadkowych.'
+  - id: uwaga-modelu
+    name: Na co patrzy model
+    text: 'Model wybiera cechę, która najlepiej odróżnia opisane zdjęcia. Jeśli w danych jest „skrót” (np. litera w rogu), może nauczyć się właśnie jego.'
+  - id: test
+    name: Test na nowych zdjęciach
+    text: 'Ramka oznacza: model widzi zmianę. Znak ✓ – zgodnie z opisem lekarza, ✕ – pomyłka.'
+  - id: trafnosc
+    name: Trafność
+    text: 'Ile zdjęć testowych model ocenił tak samo jak lekarz. Liczy się dopiero test na danych, których model wcześniej nie widział.'
+controls:
+  - id: dane
+    label: Dane treningowe
+    type: choice
+    options: [{ value: A, label: szpital A (z literą P) }, { value: rozne, label: wiele szpitali }]
+  - { id: trening, label: Model wytrenowany, type: toggle, value: false }
+  - id: test
+    label: Test
+    type: choice
+    options: [{ value: brak, label: bez testu }, { value: A, label: szpital A }, { value: B, label: szpital B }]
+```
+
 - **Błędy na danych spoza próby treningowej:** jeśli algorytm trenowano wyłącznie na zdjęciach z jednego nowoczesnego aparatu albo z jednego kraju, w innym szpitalu jego skuteczność może gwałtownie spaść. Zdarzało się na przykład, że model AI zamiast szukać zmian w płucach, „nauczył się” rozpoznawać drobny znak wodny z przenośnego aparatu RTG używanego głównie na oddziałach intensywnej terapii!
 - **Uprzedzenia (stronniczość) w danych treningowych:** sztuczna inteligencja jest tylko tak sprawiedliwa, jak dane, na których się uczyła. Jeśli program wykrywający raka skóry trenowano niemal wyłącznie na zdjęciach osób o jasnej karnacji, będzie częściej mylił się u pacjentów o ciemniejszej skórze. Jeśli w bazie brakowało danych dzieci lub osób starszych, diagnozy dla tych grup będą mniej pewne.
 - **Ochrona prywatności wrażliwych danych pacjentów:** zdjęcia RTG, historia chorób i wyniki genetyczne to jedne z najbardziej poufnych danych człowieka. Uczenie modeli AI wymaga starannej **anonimizacji** (usunięcia danych pozwalających zidentyfikować osobę) oraz silnych zabezpieczeń przed cyberatakami i wyciekiem.

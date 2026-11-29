@@ -35,6 +35,64 @@ steps:
 done: Mapa rozdziału utrwalona – pora na rozgrzewkę i sprawdzian!
 ```
 
+Przypomnij sobie jeszcze jeden mechanizm z lekcji o transplantologii – zgodność grup krwi – i sprawdź się na kilku parach.
+
+```scene
+model: biologia/grupy-krwi
+title: Przypomnij i sprawdź – zgodność grup krwi
+caption: 'Schemat z lekcji o transplantologii: antygeny A (żółte), B (błękitne) i Rh (fioletowe) na krwince, przeciwciała w osoczu. Zasady zgodności dotyczą krwinek czerwonych.'
+height: 460
+start: steps
+params: { widok: ab0, dawca: 'B+', biorca: 'B+', przetocz: false, wynik: false }
+steps:
+  - title: Przypomnij – znaczniki i przeciwciała
+    text: 'Krwinka grupy **B Rh+** ma antygeny B i Rh. W osoczu osoby z grupą B krążą przeciwciała **anty-A**. Przeciwciała rozpoznają antygen, którego dana osoba sama nie ma.'
+    state: { widok: ab0, dawca: 'B+', biorca: 'B+', przetocz: false, wynik: false }
+  - title: Sprawdź – para 1
+    text: 'Dawca **B Rh+**, biorca **AB Rh+**. Czy krwinki dawcy zostaną sklejone? Zastanów się, zanim przejdziesz dalej.'
+    state: { widok: ab0, dawca: 'B+', biorca: 'AB+', przetocz: false, wynik: false }
+  - title: Odpowiedź 1
+    text: 'Zgodne. Osoba z grupą AB nie ma ani anty-A, ani anty-B – nic nie rozpozna antygenu B. Krwinki Rh+ trafiają do osoby Rh+.'
+    state: { widok: ab0, dawca: 'B+', biorca: 'AB+', przetocz: true, wynik: true }
+    focus: wynik
+  - title: Sprawdź – para 2
+    text: 'Dawca **0 Rh+**, biorca **0 Rh−**. Grupa w układzie AB0 jest ta sama – czy to wystarczy?'
+    state: { widok: ab0, dawca: '0+', biorca: '0-', przetocz: false, wynik: false }
+  - title: Odpowiedź 2
+    text: 'Nie. Krwinki dawcy mają antygen Rh, a biorca jest Rh− – wytworzy przeciwciała anty-Rh. Osoba Rh− dostaje krwinki Rh−.'
+    state: { widok: ab0, dawca: '0+', biorca: '0-', przetocz: true, wynik: true }
+    focus: wynik
+  - title: Sprawdź – dawca A Rh−
+    text: 'Kto może dostać krwinki od dawcy **A Rh−**? Wypisz wszystkie grupy biorców, potem przejdź dalej.'
+    state: { widok: ab0, dawca: 'A-', biorca: 'A-', przetocz: false, wynik: false }
+  - title: Odpowiedź 3
+    text: 'Cztery grupy: **A Rh−, A Rh+, AB Rh−, AB Rh+** – wszystkie, które mają antygen A. Zobacz wiersz tego dawcy w tabeli.'
+    state: { widok: tabela, dawca: 'A-', biorca: 'AB+' }
+    focus: wiersz-dawcy
+parts:
+  - id: krwinka-dawcy
+    name: Krwinka czerwona dawcy
+    text: 'Znaczniki grupy krwi na błonie: antygen A, B, oba albo żaden – i antygen Rh (u osób Rh+).'
+  - id: osocze-biorcy
+    name: Osocze biorcy
+    text: 'Przeciwciała na antygen, którego biorca nie ma. Anty-Rh pojawiają się dopiero po kontakcie z krwinkami Rh+.'
+  - id: wynik
+    name: Wynik przetoczenia
+    text: 'Po kliknięciu „Przetocz krwinki” widać, czy przeciwciała biorcy sklejają krwinki dawcy.'
+  - id: zgodni-biorcy
+    name: Biorcy
+    text: 'Kliknij biorcę, żeby sprawdzić parę. Zasada: dawca nie może mieć antygenu, którego nie ma biorca.'
+controls:
+  - id: dawca
+    label: Dawca
+    type: choice
+    options: [{ value: '0-', label: '0 Rh−' }, { value: '0+', label: '0 Rh+' }, { value: 'A-', label: 'A Rh−' }, { value: 'A+', label: 'A Rh+' }, { value: 'B-', label: 'B Rh−' }, { value: 'B+', label: 'B Rh+' }, { value: 'AB-', label: 'AB Rh−' }, { value: 'AB+', label: 'AB Rh+' }]
+  - id: biorca
+    label: Biorca
+    type: choice
+    options: [{ value: '0-', label: '0 Rh−' }, { value: '0+', label: '0 Rh+' }, { value: 'A-', label: 'A Rh−' }, { value: 'A+', label: 'A Rh+' }, { value: 'B-', label: 'B Rh−' }, { value: 'B+', label: 'B Rh+' }, { value: 'AB-', label: 'AB Rh−' }, { value: 'AB+', label: 'AB Rh+' }]
+```
+
 ## Rozgrzewka przed sprawdzianem
 
 Najpierw przejrzyj najważniejsze pojęcia na fiszkach i dopasuj przykłady z całego rozdziału.
