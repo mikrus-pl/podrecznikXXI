@@ -36,6 +36,90 @@ steps:
 done: 'Wszystkie pięć filarów na miejscu – czas na fiszki i zadania!'
 ```
 
+```scene
+model: matematyka/katy-przy-rownoleglych
+title: Kąty przy prostych – przypomnij i sprawdź
+caption: Najpierw przypomnij sobie pary kątów, potem rozwiąż zagadkę. Odpowiedź pojawia się dopiero w następnym kroku.
+height: 450
+controls:
+  - { id: kat, label: Kąt siecznej, type: slider, min: 35, max: 145, step: 1, value: 50, unit: "°" }
+  - { id: rownolegle, label: Proste równoległe, type: toggle, value: true }
+steps:
+  - title: 'Przypomnij: przyległe'
+    text: 'Kąty obok siebie przy jednym skrzyżowaniu dają razem $180^\circ$.'
+    state: { kat: 50, para: przylegle, wybrany: 1, rownolegle: true, zagadka: false }
+  - title: 'Przypomnij: litera Z'
+    text: 'Przy $a \parallel b$ kąty naprzemianległe (litera Z) i odpowiadające (litera F) są równe.'
+    state: { kat: 50, para: naprzemianlegle, wybrany: 3, rownolegle: true, zagadka: false }
+  - title: 'Sprawdź: jeden kąt dany'
+    text: 'Proste są równoległe, a jeden kąt ma $130^\circ$. Ile mają cztery kąty przy **dolnym** skrzyżowaniu? Policz, zanim przejdziesz dalej.'
+    state: { kat: 50, zagadka: true, znany: 2, odkryj: 0, rownolegle: true }
+  - title: Odpowiedź
+    text: 'Dolne skrzyżowanie to kopia górnego: dwa kąty po $130^\circ$ i dwa po $180^\circ - 130^\circ = 50^\circ$.'
+    state: { kat: 50, zagadka: true, znany: 2, odkryj: 3, rownolegle: true }
+  - title: 'Sprawdź: proste nierównoległe'
+    text: 'Tor $b$ się odchylił. Górne skrzyżowanie już znasz. Czy da się teraz przenieść te miary na dolne skrzyżowanie?'
+    state: { kat: 50, zagadka: true, znany: 2, odkryj: 2, rownolegle: false }
+  - title: Odpowiedź
+    text: 'Nie! Równość kątów odpowiadających i naprzemianległych działa **tylko** przy prostych równoległych.'
+    state: { kat: 50, zagadka: true, znany: 2, odkryj: 3, rownolegle: false }
+parts:
+  - id: katy
+    name: Kąty przy skrzyżowaniach
+    text: Zielony kąt jest znany, znaki zapytania to kąty do policzenia.
+  - id: prosta-b
+    name: Prosta b
+    text: Gdy jest różowa, proste nie są równoległe.
+  - id: odczyt
+    name: Rachunek
+    text: Odpowiedź pojawia się w kolejnym kroku.
+```
+
+```scene
+model: matematyka/kolo-cieciwa-srednica
+title: Promień, średnica, cięciwa – przypomnij i sprawdź
+caption: Przeciągaj końce cięciwy po okręgu. W kroku z pytaniem miarka jest schowana.
+height: 460
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: okrag
+    options:
+      - { value: okrag, label: okrąg }
+      - { value: kolo, label: koło }
+  - { id: cieciwa, label: Cięciwa, type: toggle, value: true }
+steps:
+  - title: 'Przypomnij: okrąg i koło'
+    text: 'Okrąg to sam brzeg, koło to brzeg razem z wnętrzem. Środek należy tylko do koła.'
+    state: { r: 4, figura: kolo, promien: true, promienie: false, cieciwa: false, miarka: true, pr: 140 }
+  - title: 'Przypomnij: średnica'
+    text: 'Średnica to cięciwa przez środek – dwa promienie w jednej linii: $d = 2r$. Żadna cięciwa nie jest od niej dłuższa.'
+    state: { r: 4, figura: okrag, promien: false, cieciwa: true, a: 200, b: 20, miarka: true }
+  - title: 'Sprawdź: cięciwa 6 cm'
+    text: 'Okrąg ma promień $2{,}5\ \text{cm}$. Czy można w nim narysować cięciwę o długości $6\ \text{cm}$? Zastanów się, zanim przejdziesz dalej.'
+    state: { r: 2.5, figura: okrag, promien: true, promienie: false, cieciwa: false, miarka: false, pr: 140 }
+  - title: Odpowiedź
+    text: 'Nie. Najdłuższa cięciwa to średnica: $d = 2 \cdot 2{,}5 = 5\ \text{cm}$, a $6\ \text{cm} > 5\ \text{cm}$.'
+    state: { r: 2.5, figura: okrag, promien: false, cieciwa: true, a: 160, b: 340, miarka: true }
+parts:
+  - id: srodek
+    name: Środek S
+    text: Należy do koła, ale nie do okręgu.
+  - id: promien
+    name: Promień
+    text: Odcinek od środka do okręgu.
+  - id: cieciwa
+    name: Cięciwa AB
+    text: Odcinek łączący dwa punkty okręgu – przeciągaj jego końce.
+  - id: srednica
+    name: Średnica
+    text: Najdłuższa cięciwa, d = 2r.
+  - id: miarka
+    name: Miarka
+    text: Średnica i cięciwa w tej samej skali.
+```
+
 ## Fiszki na szybką powtórkę pułapek
 
 ```flashcards

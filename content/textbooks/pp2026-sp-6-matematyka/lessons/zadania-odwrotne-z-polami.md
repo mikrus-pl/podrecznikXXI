@@ -42,6 +42,63 @@ Ta sama idea pozwala rozwiązać ulubione zadanie konkursowe o **dwóch wysokoś
 
 W zadaniach odwrotnych z trójkątem i rombem kryje się jedna bardzo częsta pułapka: zapominanie o **dwójce w mianowniku**.
 
+```scene
+model: matematyka/laboratorium-pol
+title: Podwój pole – odzyskaj całą figurę
+caption: 'Przesuń suwak „Przekształć”: kopia trójkąta albo trapezu obraca się o pół obrotu, a narożniki ramki przykrywają romb. Jedna kratka to 1 cm.'
+height: 460
+params: { figura: trojkat, a: 9, h: 6, c: 3 }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: trojkat
+    options:
+      - { value: trojkat, label: trójkąt }
+      - { value: romb, label: romb }
+      - { value: trapez, label: trapez }
+  - { id: ruch, label: Przekształć, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: 'Trójkąt: znamy pole i podstawę'
+    text: 'Trójkąt ma pole $27\ \text{cm}^2$ i podstawę $9\ \text{cm}$. Szukamy wysokości $h$.'
+    state: { figura: trojkat, a: 9, h: 6, c: 3, ruch: 0 }
+  - title: Dwa trójkąty – cały równoległobok
+    text: 'Kopia dopełnia trójkąt do równoległoboku. Jego pole jest dwa razy większe: $2 \cdot 27 = 54\ \text{cm}^2$.'
+    state: { figura: trojkat, a: 9, h: 6, c: 3, ruch: 100 }
+  - title: Teraz dzielimy przez podstawę
+    text: 'Równoległobok: $9 \cdot h = 54$, więc $h = 54 : 9 = 6\ \text{cm}$. Najpierw podwajamy pole, potem dzielimy.'
+    focus: wysokosc
+    state: { figura: trojkat, a: 9, h: 6, c: 3, ruch: 100 }
+  - title: 'Romb: pole 40, przekątna 10'
+    text: 'Romb ma pole $40\ \text{cm}^2$ i przekątną $e = 10\ \text{cm}$. Otaczamy go ramką $e \times f$.'
+    state: { figura: romb, e: 10, f: 8, ruch: 0 }
+  - title: Ramka to dwa romby
+    text: 'Narożniki przykrywają romb, więc ramka ma pole $2 \cdot 40 = 80$. Stąd $10 \cdot f = 80$ i $f = 8\ \text{cm}$.'
+    state: { figura: romb, e: 10, f: 8, ruch: 100 }
+  - title: 'Trapez: brakuje podstawy'
+    text: 'Trapez ma pole $36\ \text{cm}^2$, wysokość $4\ \text{cm}$ i dolną podstawę $10\ \text{cm}$. Górnej podstawy $b$ szukamy.'
+    state: { figura: trapez, a: 10, b: 8, h: 4, d: 1, ruch: 0 }
+  - title: Dwa trapezy – równoległobok
+    text: 'Z dwóch trapezów powstaje równoległobok o podstawie $10 + b$ i polu $72$. Zatem $(10 + b) \cdot 4 = 72$, $10 + b = 18$, $b = 8\ \text{cm}$.'
+    state: { figura: trapez, a: 10, b: 8, h: 4, d: 1, ruch: 100 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: Niebieski bok figury.
+  - id: wysokosc
+    name: Wysokość
+    text: Fioletowy odcinek prostopadły do podstawy.
+  - id: kopia
+    name: Kopia
+    text: Taka sama figura obrócona o pół obrotu – razem z oryginałem daje równoległobok.
+  - id: ramka
+    name: Ramka rombu
+    text: Prostokąt o bokach równych przekątnym rombu – ma dwa razy większe pole niż romb.
+  - id: narozniki
+    name: Narożniki ramki
+    text: Cztery trójkąty, które po obróceniu przykrywają romb.
+```
+
 Pamiętasz z poprzedniej lekcji, że trójkąt jest **połową** równoległoboku, a romb jest **połową** prostokąta z przekątnych? Dlatego zanim podzielisz przez znany odcinek, najpierw **podwój pole**, żeby odzyskać cały równoległobok albo prostokąt (albo od razu skróć licznik z dwójką w mianowniku)!
 
 **Przykład 2 (trójkąt):** Pole trójkąta wynosi $27\ \text{cm}^2$, a jego podstawa ma $9\ \text{cm}$. Jaką długość ma wysokość $h$ opuszczona na tę podstawę?

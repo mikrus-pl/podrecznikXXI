@@ -35,6 +35,43 @@ text: |-
   - $1\ \text{km}^2 = 100\ \text{ha}$
 ```
 
+```scene
+model: matematyka/laboratorium-pol
+title: Wzory na pola – przypomnij i sprawdź
+caption: 'Przypomnij sobie, skąd biorą się wzory, a potem policz pole sam. W kroku z pytaniem wynik jest schowany. Jedna kratka to 1 cm.'
+height: 460
+params: { figura: wysokosc, a: 8, h: 5, c: 3, cmin: -4, cmax: 12 }
+controls:
+  - { id: c, label: Położenie wierzchołka C, type: slider, min: -4, max: 12, step: 0.5, value: 3 }
+  - { id: ruch, label: Obróć kopię, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: 'Przypomnij: trapez to połowa równoległoboku'
+    text: 'Dwa jednakowe trapezy składają się w równoległobok o podstawie $a + b$. Stąd dzielenie przez $2$ we wzorze.'
+    state: { figura: trapez, a: 9, b: 5, h: 4, d: 2, ruch: 100 }
+  - title: 'Przypomnij: wysokość zawsze na prosto'
+    text: 'Wysokość trójkąta jest prostopadła do podstawy. Przesuwaj wierzchołek $C$ – pole się nie zmienia, bo podstawa i wysokość zostają te same.'
+    state: { figura: wysokosc, a: 8, h: 5, c: 3, pole: true, wszystkie: false }
+  - title: 'Sprawdź: trójkąt rozwartokątny'
+    text: 'Ten trójkąt ma podstawę $8\ \text{cm}$, a wysokość pada na przedłużenie podstawy i ma $5\ \text{cm}$. Ile wynosi jego pole? Policz, zanim przejdziesz dalej.'
+    state: { figura: wysokosc, a: 8, h: 5, c: -2, pole: false, wszystkie: false }
+  - title: Odpowiedź
+    text: 'Wzór jest ten sam co zawsze: $P = \frac{8 \cdot 5}{2} = 20\ \text{cm}^2$. To, że wysokość leży poza trójkątem, niczego nie zmienia.'
+    state: { figura: wysokosc, a: 8, h: 5, c: -2, pole: true, wszystkie: false }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: Niebieski bok figury.
+  - id: wysokosc
+    name: Wysokość
+    text: Fioletowy odcinek prostopadły do podstawy (albo do jej przedłużenia).
+  - id: przedluzenie
+    name: Przedłużenie podstawy
+    text: W trójkącie rozwartokątnym wysokość spada właśnie tutaj.
+  - id: kopia
+    name: Kopia trapezu
+    text: Obrócona o pół obrotu, razem z oryginałem tworzy równoległobok.
+```
+
 ```flashcards
 title: Ostatnie sprawdzenie pamięci przed sprawdzianem
 cards:

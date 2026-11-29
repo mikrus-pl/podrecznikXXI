@@ -26,6 +26,54 @@ text: |-
   - **Koło** o środku $S$ i promieniu $r$ to okrąg **razem ze swoim wnętrzem** – czyli zbiór wszystkich punktów leżących w odległości **mniejszej lub równej $r$** od punktu $S$.
 ```
 
+```scene
+model: matematyka/kolo-i-okrag
+title: Detektor punktu
+caption: Przeciągnij punkt P. Scena mierzy jego odległość od środka S i porównuje ją z promieniem r = 5 cm.
+height: 440
+params: { tryb: punkt, r: 5 }
+controls:
+  - { id: kolo, label: Wnętrze (koło), type: toggle, value: true }
+  - { id: okrag, label: Brzeg (okrąg), type: toggle, value: true }
+  - { id: promienie, label: Pokaż promień, type: toggle, value: true }
+steps:
+  - title: 'Bliżej niż r'
+    text: 'Punkt $P$ leży $3\ \text{cm}$ od środka, a promień ma $5\ \text{cm}$. Jest wewnątrz – należy do koła, ale nie do okręgu.'
+    state: { odl: 3, kier: 40, litera: P, kolo: true, okrag: true, promienie: true }
+  - title: 'Dokładnie r'
+    text: 'Teraz $|SP| = 5\ \text{cm} = r$. Punkt leży na brzegu – należy i do okręgu, i do koła.'
+    state: { odl: 5, kier: 40, litera: P, kolo: true, okrag: true, promienie: true }
+  - title: 'Dalej niż r'
+    text: 'Przy $6\ \text{cm}$ punkt jest na zewnątrz – nie należy ani do okręgu, ani do koła.'
+    state: { odl: 6, kier: 40, litera: P, kolo: true, okrag: true, promienie: true }
+  - title: Sam środek
+    text: 'Środek leży $0\ \text{cm}$ od siebie, a $0 < 5$. Należy więc tylko do **koła** – na okręgu go nie ma.'
+    focus: srodek
+    state: { odl: 0, kier: 0, litera: S, kolo: true, okrag: true, promienie: true }
+  - title: Hula-hop, czyli sam okrąg
+    text: 'Wyłączamy wnętrze. Zostaje sama obręcz – okrąg. Punkt $P$ w środku obręczy nie należy do niej.'
+    state: { odl: 2.5, kier: 150, litera: P, kolo: false, okrag: true, promienie: false }
+  - title: Twoja kolej
+    text: Przeciągnij punkt w różne miejsca. Kiedy napis mówi „należy do okręgu i do koła”?
+    state: { odl: 4, kier: 220, litera: P, kolo: true, okrag: true, promienie: true }
+parts:
+  - id: srodek
+    name: Środek S
+    text: Punkt, w który wbijamy igłę cyrkla.
+  - id: okrag
+    name: Okrąg
+    text: Sam brzeg – punkty odległe od S dokładnie o r.
+  - id: kolo
+    name: Koło
+    text: Okrąg razem z wnętrzem – punkty odległe od S o r albo mniej.
+  - id: punkt
+    name: Punkt P
+    text: Przeciągaj go – scena sprawdza, gdzie leży.
+  - id: odleglosc
+    name: Odległość |SP|
+    text: Odcinek od środka do punktu; jego długość porównujemy z promieniem.
+```
+
 Sprawdź w tabeli, jak błyskawicznie rozstrzygnąć, czy dany punkt $P$ należy do okręgu, czy do koła o środku $S$ i promieniu $r$:
 
 | Odległość punktu $P$ od środka $S$ | Położenie punktu $P$ | Czy należy do okręgu? | Czy należy do koła? |
@@ -42,6 +90,75 @@ text: |-
 ```
 
 ## Anatomia okręgu: środek, promień, cięciwa i średnica
+
+```scene
+model: matematyka/kolo-cieciwa-srednica
+title: Środek, promień, cięciwa i średnica
+caption: Okrąg o promieniu 4 cm. Przeciągaj końce cięciwy A i B po okręgu – pod rysunkiem miarka porównuje cięciwę ze średnicą.
+height: 460
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: okrag
+    options:
+      - { value: okrag, label: okrąg }
+      - { value: kolo, label: koło }
+  - { id: rysuj, label: Rysuj cyrklem, type: slider, min: 0, max: 360, step: 5, value: 360, unit: "°" }
+  - { id: r, label: Promień, type: slider, min: 1, max: 5, step: 0.5, value: 4, unit: cm }
+  - { id: promienie, label: Wiele promieni, type: toggle, value: false }
+  - { id: cieciwa, label: Cięciwa, type: toggle, value: false }
+steps:
+  - title: Cyrkiel kreśli okrąg
+    text: 'Igła cyrkla stoi w środku $S$, rysik jest $4\ \text{cm}$ dalej. Obracając cyrkiel, rysik zostawia ślad – same punkty odległe od $S$ o $4\ \text{cm}$.'
+    state: { r: 4, rysuj: 140, figura: okrag, promien: false, promienie: false, cieciwa: false }
+  - title: Okrąg – sam brzeg
+    text: 'Pełny obrót daje **okrąg**. Środek $S$ do niego nie należy – leży $0\ \text{cm}$ od siebie, a nie $4\ \text{cm}$.'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: false, promienie: false, cieciwa: false }
+  - title: Koło – brzeg i wnętrze
+    text: 'Zamalowujemy wnętrze. Okrąg razem z wnętrzem to **koło** – jak naleśnik albo moneta. Środek należy do koła.'
+    state: { r: 4, rysuj: 360, figura: kolo, promien: false, promienie: false, cieciwa: false }
+  - title: Promień
+    text: '**Promień** łączy środek z punktem okręgu. Wszystkie promienie mają tę samą długość $r = 4\ \text{cm}$ – dlatego koło roweru toczy się gładko.'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: true, promienie: true, cieciwa: false, pr: 140 }
+  - title: Cięciwa
+    text: '**Cięciwa** łączy dwa dowolne punkty okręgu. Przeciągaj $A$ i $B$ – długość cięciwy się zmienia.'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: false, promienie: false, cieciwa: true, a: 200, b: 320 }
+  - title: Średnica
+    text: 'Gdy cięciwa przechodzi przez środek, jest **średnicą**: to dwa promienie w jednej linii, więc $d = 2r = 2 \cdot 4 = 8\ \text{cm}$.'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: false, promienie: false, cieciwa: true, a: 200, b: 20 }
+  - title: Najdłuższa cięciwa
+    text: 'Cięciwa $5\ \text{cm}$ mieści się w tym okręgu, $8\ \text{cm}$ to średnica – a $9\ \text{cm}$ nie zmieści się nigdy. Na miarce żadna cięciwa nie wychodzi poza średnicę.'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: false, promienie: false, cieciwa: true, a: 231, b: 308 }
+  - title: Twoja kolej
+    text: 'Spróbuj przeciągnąć $A$ i $B$ tak, żeby cięciwa była dłuższa niż $8\ \text{cm}$. Co się dzieje, gdy zbliżasz ją do środka?'
+    state: { r: 4, rysuj: 360, figura: okrag, promien: false, promienie: false, cieciwa: true, a: 150, b: 250 }
+parts:
+  - id: srodek
+    name: Środek S
+    text: Punkt pośrodku – tu wbija się igłę cyrkla.
+  - id: okrag
+    name: Okrąg
+    text: Sam brzeg – wszystkie punkty odległe od S o r.
+  - id: kolo
+    name: Koło
+    text: Okrąg razem z wnętrzem (przełącznik „Figura”).
+  - id: promien
+    name: Promień r
+    text: Odcinek od środka do punktu okręgu. Jego koniec da się przeciągać.
+  - id: cieciwa
+    name: Cięciwa AB
+    text: Odcinek łączący dwa punkty okręgu. Przeciągaj oba końce.
+  - id: srednica
+    name: Średnica
+    text: Cięciwa przez środek – najdłuższa. Przerywana linia pokazuje średnicę równoległą do cięciwy.
+  - id: miarka
+    name: Miarka
+    text: Średnica i cięciwa (albo promień) położone obok siebie w tej samej skali.
+  - id: cyrkiel
+    name: Cyrkiel
+    text: Widok z góry – igła w S, rysik na okręgu. Przeciągnij rysik, żeby rysować.
+```
 
 Przyjrzyj się czterem podstawowym elementom okręgu (i koła):
 
@@ -69,6 +186,47 @@ text: |-
 
 ## Jak narysować idealny okrąg cyrklem?
 
+```scene
+model: matematyka/kolo-i-okrag
+title: Okrąg o średnicy 10 cm
+caption: Ustaw rozwartość cyrkla na linijce, a potem obróć cyrkiel wokół igły (suwakiem albo przeciągając rysik).
+height: 440
+params: { tryb: cyrkiel, srednica: 10 }
+controls:
+  - { id: rozwartosc, label: Rozwartość cyrkla, type: slider, min: 1, max: 10, step: 0.5, value: 10, unit: cm }
+  - { id: obrot, label: Obrót cyrkla, type: slider, min: 0, max: 360, step: 5, value: 0, unit: "°" }
+steps:
+  - title: Zadanie podaje średnicę
+    text: 'Trzeba narysować okrąg o **średnicy** $10\ \text{cm}$. Ktoś rozstawia cyrkiel na $10\ \text{cm}$…'
+    state: { rozwartosc: 10, obrot: 0 }
+  - title: Za duży okrąg
+    text: 'Rozwartość cyrkla to promień. Wyszedł okrąg o średnicy $20\ \text{cm}$ – dwa razy za duży.'
+    state: { rozwartosc: 10, obrot: 360 }
+  - title: Najpierw dzielimy przez 2
+    text: 'Promień to połowa średnicy: $r = 10 : 2 = 5\ \text{cm}$. Igła przy zerze linijki, rysik przy $5$.'
+    focus: linijka
+    state: { rozwartosc: 5, obrot: 0 }
+  - title: Obrót za główkę
+    text: Trzymamy cyrkiel tylko za górny uchwyt i obracamy płynnie. Igła nie zmienia miejsca.
+    state: { rozwartosc: 5, obrot: 200 }
+  - title: Dobry okrąg
+    text: 'Pełny obrót – okrąg ma średnicę dokładnie $10\ \text{cm}$.'
+    state: { rozwartosc: 5, obrot: 360 }
+parts:
+  - id: linijka
+    name: Linijka
+    text: Na niej odmierzamy rozwartość cyrkla – czyli promień.
+  - id: cyrkiel
+    name: Cyrkiel
+    text: Widok z góry. Igła w środku, rysik na okręgu.
+  - id: okrag
+    name: Okrąg
+    text: Ślad rysika po obrocie cyrkla.
+  - id: srodek
+    name: Środek S
+    text: Tu wbijamy igłę – zaznacz go wcześniej krzyżykiem.
+```
+
 Nawet świetny cyrkiel potrafi się „rozjechać”, jeśli chwyci się go za ramiona. Oto pięć prostych zasad idealnego okręgu:
 
 ```steps
@@ -93,6 +251,47 @@ done: 'Okrąg jest równy, czysty i dokładnie wymierzony!'
 ```
 
 ### Dwa okręgi obok siebie – odległość między środkami
+
+```scene
+model: matematyka/kolo-cieciwa-srednica
+title: Dwie stykające się monety
+caption: Dwa okręgi stykają się zewnętrznie w jednym punkcie. Zmieniaj promienie suwakami i patrz na odcinek łączący środki.
+height: 420
+params: { tryb: styczne }
+controls:
+  - { id: r1, label: Promień r₁, type: slider, min: 1, max: 5, step: 0.5, value: 3.5, unit: cm }
+  - { id: r2, label: Promień r₂, type: slider, min: 1, max: 5, step: 0.5, value: 4.5, unit: cm }
+steps:
+  - title: Dwa okręgi, jeden punkt wspólny
+    text: 'Okręgi o promieniach $3{,}5\ \text{cm}$ i $4{,}5\ \text{cm}$ dotykają się z zewnątrz – jak dwie monety na stole.'
+    state: { r1: 3.5, r2: 4.5 }
+  - title: Punkt styczności
+    text: Punkt, w którym okręgi się stykają, leży dokładnie na odcinku łączącym ich środki.
+    focus: punkt-stycznosci
+    state: { r1: 3.5, r2: 4.5 }
+  - title: Promień plus promień
+    text: 'Od $S_1$ do punktu styczności jest promień pierwszego okręgu, dalej do $S_2$ – promień drugiego. Razem $3{,}5 + 4{,}5 = 8\ \text{cm}$.'
+    state: { r1: 3.5, r2: 4.5 }
+  - title: Dwie takie same monety
+    text: 'Gdy oba promienie mają po $2\ \text{cm}$, środki dzieli $2 + 2 = 4\ \text{cm}$ – tyle, ile wynosi średnica jednej monety.'
+    state: { r1: 2, r2: 2 }
+  - title: Twoja kolej
+    text: Zmieniaj promienie suwakami. Czy odległość środków zawsze jest sumą promieni?
+    state: { r1: 1.5, r2: 4 }
+parts:
+  - id: okrag-1
+    name: Pierwszy okrąg
+    text: Środek S₁, promień r₁.
+  - id: okrag-2
+    name: Drugi okrąg
+    text: Środek S₂, promień r₂.
+  - id: odcinek-srodkow
+    name: Odcinek S₁S₂
+    text: Składa się z promienia pierwszego okręgu i promienia drugiego.
+  - id: punkt-stycznosci
+    name: Punkt styczności
+    text: Jedyny punkt wspólny obu okręgów.
+```
 
 Gdy dwa okręgi o promieniach $r_1$ i $r_2$ **stykają się zewnętrznie** (jak dwie stykające się monety leżące płasko na stole), odcinek łączący ich środki składa się dokładnie z jednego promienia pierwszego okręgu i jednego promienia drugiego okręgu. Dlatego odległość ich środków wynosi:
 

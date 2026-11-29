@@ -14,6 +14,51 @@ keywords: [czworokąt, trapez, trapez równoramienny, trapez prostokątny, równ
 
 Wyobraź sobie rodzinę figur o czterech bokach jak drzewo genealogiczne, w którym młodsze pokolenia dziedziczą wszystkie własności rodziców i dokładają do nich nowe „supermoce”!
 
+```scene
+model: matematyka/rogi-trojkata
+title: Ramka z czterech słomek
+caption: Słomki są połączone pinezkami. Suwak „Pochyl” przekrzywia ramkę – długości boków się nie zmieniają, zmieniają się tylko kąty.
+height: 440
+params: { figura: ramka }
+controls:
+  - { id: a, label: Dłuższy bok, type: slider, min: 3, max: 8, step: 1, value: 6, unit: cm }
+  - { id: b, label: Krótszy bok, type: slider, min: 2, max: 6, step: 1, value: 4, unit: cm }
+  - { id: pochyl, label: Pochyl, type: slider, min: 30, max: 150, step: 1, value: 90, unit: "°" }
+  - { id: przekatne, label: Przekątne, type: toggle, value: false }
+steps:
+  - title: Prostokąt
+    text: 'Ramka $6\ \text{cm}$ na $4\ \text{cm}$ z czterema kątami prostymi to **prostokąt**. Ma dwie pary boków równoległych.'
+    state: { a: 6, b: 4, pochyl: 90, przekatne: false }
+  - title: Przekrzywiamy – równoległobok
+    text: 'Pochylamy ramkę do $55^\circ$. Boki zostały te same i nadal są parami równoległe – to **równoległobok**. Kąty przy jednym boku dają $55^\circ + 125^\circ = 180^\circ$, a przeciwległe są równe.'
+    state: { a: 6, b: 4, pochyl: 55, przekatne: false }
+  - title: Przekątne dzielą się na połowy
+    text: W każdym równoległoboku przekątne przecinają się w połowie swojej długości.
+    state: { a: 6, b: 4, pochyl: 55, przekatne: true }
+  - title: Wszystkie boki równe – romb
+    text: 'Bierzemy cztery słomki po $5\ \text{cm}$. Pochylona ramka to **romb**. Jego przekątne są do siebie prostopadłe.'
+    state: { a: 5, b: 5, pochyl: 55, przekatne: true }
+  - title: Romb z kątami prostymi – kwadrat
+    text: 'Prostujemy romb do $90^\circ$. Wszystkie boki równe i wszystkie kąty proste – to **kwadrat**, „król czworokątów”.'
+    state: { a: 5, b: 5, pochyl: 90, przekatne: true }
+  - title: Twoja kolej
+    text: Zmieniaj boki i pochylenie. Nazwa nad ramką zmienia się sama – kiedy pojawia się prostokąt, a kiedy romb?
+    state: { a: 7, b: 3, pochyl: 120, przekatne: false }
+parts:
+  - id: nazwa
+    name: Nazwa figury
+    text: Scena sama rozpoznaje równoległobok, prostokąt, romb i kwadrat.
+  - id: boki
+    name: Boki ramki
+    text: Długości słomek – pochylanie ich nie zmienia.
+  - id: kat-alfa
+    name: Kąt przy lewym dolnym rogu
+    text: Ustawiasz go suwakiem „Pochyl”.
+  - id: przekatne
+    name: Przekątne
+    text: W równoległoboku dzielą się na połowy, w rombie są prostopadłe.
+```
+
 1. **Trapez** ma jedną podstawową cechę: **co najmniej jedną parę boków równoległych** (nazywamy je **podstawami**; pozostałe dwa boki to **ramiona**).
    - Jeśli ramiona są równe (jak np. w dachu domku), mówimy o **trapezie równoramiennym**.
    - Jeśli jedno ramię stoi pionowo pod kątem prostym do obu podstaw, dostajemy **trapez prostokątny**.
@@ -51,6 +96,72 @@ Porównaj w jednym miejscu boki, kąty, przekątne i liczbę osi symetrii najbar
 
 ## Suma kątów w czworokącie (360°) i kąty przy ramieniu trapezu (180°)
 
+```scene
+model: matematyka/rogi-trojkata
+title: Kąty czworokąta i trapezu
+caption: Przeciągaj wierzchołki. Suwak tnie czworokąt przekątną; w trapezie wybierz parę kątów do podświetlenia.
+height: 450
+params: { figura: czworokat }
+controls:
+  - id: ksztalt
+    label: Czworokąt
+    type: choice
+    value: dowolny
+    options:
+      - { value: dowolny, label: dowolny }
+      - { value: trapez, label: trapez }
+      - { value: trapez-rownoramienny, label: trapez równoramienny }
+      - { value: trapez-prostokatny, label: trapez prostokątny }
+  - { id: oderwij, label: Przetnij przekątną, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: para
+    label: Podświetl kąty
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: wszystkie }
+      - { value: ramie-lewe, label: przy lewym ramieniu }
+      - { value: ramie-prawe, label: przy prawym ramieniu }
+      - { value: podstawa, label: przy dolnej podstawie }
+steps:
+  - title: Dowolny czworokąt
+    text: Cztery kąty, każdy inny. Ile dają razem?
+    state: { ksztalt: dowolny, oderwij: 0, para: brak, suma: false }
+  - title: Jedna przekątna
+    text: 'Przekątna rozcina czworokąt na **dwa trójkąty**. W każdym kąty dają $180^\circ$, więc razem $180^\circ + 180^\circ = 360^\circ$.'
+    state: { ksztalt: dowolny, oderwij: 100, para: brak, suma: true }
+  - title: Trapez – ramię jak sieczna
+    text: 'Podstawy trapezu są równoległe, a ramię je przecina – jak sieczna z poprzedniej lekcji. Dwa kąty przy jednym ramieniu dają razem $180^\circ$.'
+    state: { ksztalt: trapez, oderwij: 0, para: ramie-lewe }
+  - title: Przy drugim ramieniu też
+    text: 'To samo działa przy drugim ramieniu – w każdym trapezie.'
+    state: { ksztalt: trapez, oderwij: 0, para: ramie-prawe }
+  - title: Trapez równoramienny
+    text: 'Tu równe są kąty przy **tej samej podstawie** – porównaj liczby na rysunku. Kąty przy górnej podstawie dopełniają je do $180^\circ$, bo leżą przy tym samym ramieniu.'
+    state: { ksztalt: trapez-rownoramienny, oderwij: 0, para: podstawa }
+  - title: Trapez prostokątny
+    text: 'Przy prostopadłym ramieniu są dwa kąty proste ($90^\circ + 90^\circ = 180^\circ$), a przy drugim ramieniu kąt ostry i rozwarty dopełniają się do $180^\circ$.'
+    state: { ksztalt: trapez-prostokatny, oderwij: 0, para: ramie-prawe }
+parts:
+  - id: kat-alfa
+    name: Kąt α
+    text: Pierwszy z czterech kątów.
+  - id: kat-beta
+    name: Kąt β
+    text: Drugi kąt.
+  - id: kat-gamma
+    name: Kąt γ
+    text: Trzeci kąt.
+  - id: kat-delta
+    name: Kąt δ
+    text: Czwarty kąt.
+  - id: przekatna
+    name: Przekątna
+    text: Dzieli czworokąt na dwa trójkąty.
+  - id: podstawy
+    name: Podstawy trapezu
+    text: Para boków równoległych.
+```
+
 Narysuj dowolny czworokąt wypukły i połącz dwa jego przeciwległe wierzchołki jedną **przekątną**. Ta przekątna rozcina czworokąt na dokładnie **dwa trójkąty**! Skoro suma kątów w każdym trójkącie wynosi $180^\circ$, to w każdym czworokącie suma wszystkich czterech kątów wynosi dokładnie:
 
 $$180^\circ + 180^\circ = 360^\circ$$
@@ -72,6 +183,61 @@ Sprawdź, jak łatwo liczy się kąty na trzech przykładach:
 - **Trapez prostokątny:** Kąt ostry ma $38^\circ$. Pozostałe kąty to **$90^\circ$**, **$90^\circ$** oraz $180^\circ - 38^\circ = \mathbf{142^\circ}$.
 
 ## Osie symetrii czworokątów – uwaga na dwie słynne pułapki!
+
+```scene
+model: matematyka/skladanie-kartki
+title: Zginamy papierowe czworokąty
+caption: Wybierz figurę i prostą, a potem zegnij kartkę suwakiem. Różowy kolor pokazuje to, co wystaje albo zostało odsłonięte.
+height: 460
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: prostokat
+    options:
+      - { value: prostokat, label: prostokąt }
+      - { value: rownoleglobok, label: równoległobok }
+      - { value: romb, label: romb }
+      - { value: kwadrat, label: kwadrat }
+      - { value: trapez-rownoramienny, label: trapez równoramienny }
+  - { id: linia, label: Numer prostej, type: slider, min: 1, max: 4, step: 1, value: 1 }
+  - { id: zgiecie, label: Zegnij, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Prostokąt przez środki boków
+    text: Zginamy prostokąt wzdłuż prostej przez środki dwóch przeciwległych boków. Połówki pokrywają się idealnie – to oś symetrii.
+    state: { figura: prostokat, linia: 1, zgiecie: 100 }
+  - title: 'Pułapka 2: przekątna prostokąta'
+    text: Teraz zginamy po przekątnej. Rogi **wystają** – przekątna podłużnego prostokąta nie jest osią symetrii. Prostokąt ma tylko 2 osie.
+    state: { figura: prostokat, linia: 3, zgiecie: 100 }
+  - title: 'Pułapka 1: równoległobok po przekątnej'
+    text: Przekątna dzieli równoległobok na dwa jednakowe trójkąty, ale po zgięciu ostre i rozwarte rogi się mijają. To nie jest oś symetrii.
+    state: { figura: rownoleglobok, linia: 3, zgiecie: 100 }
+  - title: Równoległobok przez środki boków
+    text: Przez środki boków też się nie udaje. Ogólny równoległobok ma **zero** osi symetrii.
+    state: { figura: rownoleglobok, linia: 1, zgiecie: 100 }
+  - title: Romb po przekątnej
+    text: W rombie jest odwrotnie niż w prostokącie – osiami symetrii są właśnie jego **dwie przekątne**.
+    state: { figura: romb, linia: 3, zgiecie: 100 }
+  - title: Trapez równoramienny
+    text: Trapez równoramienny ma jedną oś – prostą przez środki obu podstaw.
+    state: { figura: trapez-rownoramienny, linia: 1, zgiecie: 100 }
+  - title: Twoja kolej
+    text: Wybierz kwadrat i sprawdź po kolei wszystkie cztery proste. Ile z nich to osie symetrii?
+    state: { figura: kwadrat, linia: 1, zgiecie: 0 }
+parts:
+  - id: kartka
+    name: Kartka
+    text: Papierowa figura leżąca na stole.
+  - id: polowa
+    name: Zginana połowa
+    text: Ta część obraca się wokół prostej zgięcia.
+  - id: zgiecie
+    name: Prosta zgięcia
+    text: Kandydatka na oś symetrii.
+  - id: wystaje
+    name: Co wystaje
+    text: Różowe miejsca pokazują, że połówki się nie pokrywają.
+```
 
 Wytnij figurę z kartki papieru i złóż ją wzdłuż linii prostej. Jeśli obie połówki pokrywają się ze sobą idealnie (żaden róg ani brzeg nie wystaje!), linia zgięcia nazywa się **osią symetrii** figury.
 

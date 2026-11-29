@@ -40,6 +40,56 @@ text: |-
 
 ## Kąty przyległe i wierzchołkowe – zasada otwartych nożyczek
 
+```scene
+model: matematyka/katy-przy-rownoleglych
+title: Skrzyżowanie w parku
+caption: Alejka a i ścieżka c przecinają się w jednym punkcie. Obracaj ścieżkę za kropkę albo suwakiem i patrz na cztery kąty.
+height: 430
+params: { skrzyzowania: 1 }
+controls:
+  - { id: kat, label: Kąt α, type: slider, min: 30, max: 150, step: 1, value: 58, unit: "°" }
+  - id: para
+    label: Podświetl
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie kąty }
+      - { value: przylegle, label: kąty przyległe }
+      - { value: wierzcholkowe, label: kąty wierzchołkowe }
+steps:
+  - title: Jeden znany kąt
+    text: 'Dwie proste przecinają się i tworzą **cztery** kąty. Znamy tylko jeden: $\alpha = 58^\circ$. Pozostałe trzy to na razie znaki zapytania.'
+    state: { kat: 58, para: wszystkie, wybrany: 1, zagadka: true, znany: 1, odkryj: 0 }
+  - title: Kąty przyległe
+    text: 'Kąt $\beta$ stoi tuż obok $\alpha$ – mają wspólne ramię, a dwa pozostałe ramiona tworzą prostą. Razem dają kąt półpełny: $\beta = 180^\circ - 58^\circ = 122^\circ$. Tak samo przyległy do $\alpha$ jest kąt $\delta$.'
+    state: { kat: 58, para: przylegle, wybrany: 1, zagadka: false }
+  - title: Kąty wierzchołkowe
+    text: 'Kąt $\gamma$ leży naprzeciwko $\alpha$ – jego ramiona są przedłużeniami ramion $\alpha$, jak ostrza i uchwyty nożyczek. Ma tę samą miarę: $\gamma = 58^\circ$.'
+    state: { kat: 58, para: wierzcholkowe, wybrany: 1, zagadka: false }
+  - title: Dlaczego są równe?
+    text: 'Zarówno $\alpha$, jak i $\gamma$ są przyległe do tego samego kąta $\beta = 122^\circ$. Oba muszą więc mieć $180^\circ - 122^\circ = 58^\circ$.'
+    state: { kat: 58, para: przylegle, wybrany: 2, zagadka: false }
+  - title: Pełny obrót
+    text: 'Cztery kąty wokół skrzyżowania: $58^\circ + 122^\circ + 58^\circ + 122^\circ = 360^\circ$. Tylko dwie różne miary – i bez kątomierza.'
+    state: { kat: 58, para: wszystkie, wybrany: 1, zagadka: false }
+  - title: Twoja kolej
+    text: 'Obróć ścieżkę $c$. Czy kąty naprzeciwko siebie kiedykolwiek przestają być równe? Czy sąsiednie przestają dawać $180^\circ$? Kliknij kąt, żeby wybrać inny.'
+    state: { kat: 70, para: przylegle, wybrany: 1, zagadka: false }
+parts:
+  - id: prosta-a
+    name: Prosta a (alejka)
+    text: Pierwsza prosta. Leży nieruchomo.
+  - id: sieczna
+    name: Prosta c (ścieżka)
+    text: Druga prosta. Obracaj ją za kropkę na końcu.
+  - id: katy
+    name: Cztery kąty
+    text: 'Kąty $\alpha$, $\beta$, $\gamma$, $\delta$. Ostre są błękitne, rozwarte – fioletowe. Kliknięty kąt staje się wybranym.'
+  - id: odczyt
+    name: Rachunek
+    text: Pod rysunkiem scena pokazuje, ile dają razem podświetlone kąty.
+```
+
 Gdy dwie proste przecinają się w jednym punkcie, powstają cztery kąty – dokładnie tak jak przy otwartych nożyczkach. Zauważ w nich dwie bezcenne pary:
 
 1. **Kąty przyległe** stoją tuż obok siebie, mają jedno wspólne ramię, a ich dwa pozostałe ramiona tworzą jedną linię prostą (kąt półpełny). Dlatego **suma miar kątów przyległych wynosi zawsze $180^\circ$**:
@@ -59,6 +109,67 @@ Sprawdzenie: $58^\circ + 122^\circ + 58^\circ + 122^\circ = 360^\circ$. Pełny o
 
 Wyobraź sobie teraz **dwa równoległe tory kolejowe** (proste $a \parallel b$), które pod skosem przecina długa prosta droga (nazywamy ją **sieczną** $c$). Powstają dwa skrzyżowania – górne i dolne – a na nich łącznie aż **osiem kątów**.
 
+```scene
+model: matematyka/katy-przy-rownoleglych
+title: Tory i kładka – osiem kątów
+caption: Proste a i b to tory, c to sieczna. Obracaj ją za kropkę, wybierz parę kątów i kliknij dowolny kąt. Przełącznik „Proste równoległe” odchyla tor b.
+height: 450
+controls:
+  - { id: kat, label: Kąt siecznej, type: slider, min: 35, max: 145, step: 1, value: 60, unit: "°" }
+  - id: para
+    label: Para kątów
+    type: choice
+    value: wszystkie
+    options:
+      - { value: wszystkie, label: wszystkie }
+      - { value: przylegle, label: przyległe }
+      - { value: wierzcholkowe, label: wierzchołkowe }
+      - { value: odpowiadajace, label: odpowiadające }
+      - { value: naprzemianlegle, label: naprzemianległe }
+  - { id: rownolegle, label: Proste równoległe, type: toggle, value: true }
+steps:
+  - title: Dwa skrzyżowania
+    text: 'Sieczna $c$ przecina tory $a$ i $b$. Powstaje osiem kątów, ale miary są tylko **dwie**: $60^\circ$ i $120^\circ$. Strzałki na torach oznaczają, że $a \parallel b$.'
+    state: { kat: 60, para: wszystkie, wybrany: 1, rownolegle: true }
+  - title: Kąty odpowiadające – litera F
+    text: 'Prawy górny róg górnego skrzyżowania i prawy górny róg dolnego to **kąty odpowiadające**. Razem z prostymi tworzą literę F. Przy $a \parallel b$ są równe.'
+    state: { kat: 60, para: odpowiadajace, wybrany: 1, rownolegle: true }
+  - title: Naprzemianległe wewnętrzne – litera Z
+    text: 'Te dwa kąty leżą **między** torami, po przeciwnych stronach siecznej. Łączy je litera Z. Przy $a \parallel b$ też są równe.'
+    state: { kat: 60, para: naprzemianlegle, wybrany: 3, rownolegle: true }
+  - title: Naprzemianległe zewnętrzne
+    text: 'Para po przeciwnych stronach siecznej, ale **na zewnątrz** torów – nad $a$ i pod $b$. To kąty naprzemianległe zewnętrzne, również równe.'
+    state: { kat: 60, para: naprzemianlegle, wybrany: 1, rownolegle: true }
+  - title: 'Pułapka: tory się zwężają'
+    text: 'Tor $b$ się odchylił – proste nie są już równoległe. Kąty odpowiadające mają teraz różne miary: $60^\circ \ne 45^\circ$. Nazwa „odpowiadające” zostaje, równość znika!'
+    state: { kat: 60, para: odpowiadajace, wybrany: 1, rownolegle: false }
+  - title: Co działa zawsze
+    text: 'Na każdym skrzyżowaniu osobno kąty przyległe nadal dają $180^\circ$: na dolnym $45^\circ + 135^\circ = 180^\circ$. Przyległe i wierzchołkowe nie potrzebują równoległości.'
+    state: { kat: 60, para: przylegle, wybrany: 5, rownolegle: false }
+  - title: Twoja kolej
+    text: 'Włącz z powrotem $a \parallel b$ i obracaj sieczną. Kliknij różne kąty przy parze „naprzemianległe” – czy któryś ma partnera o innej mierze?'
+    state: { kat: 110, para: naprzemianlegle, wybrany: 4, rownolegle: true }
+parts:
+  - id: prosta-a
+    name: Prosta a
+    text: Górny tor. Strzałka na prostej oznacza równoległość.
+  - id: prosta-b
+    name: Prosta b
+    text: Dolny tor. Gdy przełącznik „Proste równoległe” jest wyłączony, odchyla się o 15° i robi się różowy.
+  - id: sieczna
+    name: Sieczna c
+    text: Prosta, która przecina oba tory. Obracaj ją za kropkę.
+  - id: katy
+    name: Osiem kątów
+    text: Po cztery przy każdym skrzyżowaniu. Kliknięty kąt staje się wybranym, a scena podświetla jego parę.
+  - id: litera
+    name: Litera F albo Z
+    text: Kształt, który tworzą proste przy kątach odpowiadających (F) i naprzemianległych wewnętrznych (Z).
+  - id: odczyt
+    name: Porównanie miar
+    text: 'Równe miary – zielony napis. Różne (gdy proste nie są równoległe) – różowy i znak $\ne$.'
+```
+
 Ponieważ tory $a$ i $b$ biegną dokładnie w tym samym kierunku, drugie skrzyżowanie jest wierną kopią pierwszego! Stąd biorą się dwie słynne pary kątów:
 
 ```callout
@@ -77,6 +188,43 @@ kind: uwaga
 title: 'Wielka pułapka: czy proste na pewno są równoległe?'
 text: |-
   Nazwy „kąty odpowiadające” i „kąty naprzemianległe” opisują samo położenie kątów na rysunku. Są one **równe TYLKO WTEDY**, gdy proste $a$ i $b$ są równoległe ($a \parallel b$)! Jeśli tory się zwężają i proste nie są równoległe, te kąty mają różne miary.
+```
+
+```scene
+model: matematyka/katy-przy-rownoleglych
+title: Jeden kąt – osiem odpowiedzi
+caption: Znany jest tylko kąt 115°. Odsłaniaj kolejne kąty suwakiem albo klikaj znaki zapytania.
+height: 450
+params: { kat: 115, zagadka: true, znany: 1 }
+controls:
+  - { id: odkryj, label: Odsłoń, type: slider, min: 0, max: 3, step: 1, value: 0 }
+  - { id: rownolegle, label: Proste równoległe, type: toggle, value: true }
+steps:
+  - title: Znamy jeden kąt
+    text: 'Proste $a$ i $b$ są równoległe, a jeden kąt ma $115^\circ$. Spróbuj w myślach podać pozostałe siedem, zanim przejdziesz dalej.'
+    state: { odkryj: 0, rownolegle: true }
+  - title: Kąt naprzeciwko
+    text: 'Kąt wierzchołkowy do $115^\circ$ ma również $115^\circ$.'
+    state: { odkryj: 1, rownolegle: true }
+  - title: Kąty obok
+    text: 'Oba kąty przyległe mają po $180^\circ - 115^\circ = 65^\circ$. Górne skrzyżowanie jest gotowe.'
+    state: { odkryj: 2, rownolegle: true }
+  - title: Kopia na dole
+    text: 'Dzięki kątom odpowiadającym i naprzemianległym dolne skrzyżowanie jest kopią górnego: rozwarte po $115^\circ$, ostre po $65^\circ$. Większa liczba stoi przy kątach rozwartych.'
+    state: { odkryj: 3, rownolegle: true }
+  - title: Bez równoległości ani rusz
+    text: 'Gdy proste nie są równoległe, górne skrzyżowanie nadal policzymy, ale dolnego już nie – tam miary są inne.'
+    state: { odkryj: 3, rownolegle: false }
+parts:
+  - id: katy
+    name: Kąty przy skrzyżowaniach
+    text: Zielony – kąt znany z zadania. Znak zapytania – kąt jeszcze nieodsłonięty (kliknij go).
+  - id: prosta-b
+    name: Prosta b
+    text: Przy wyłączonym przełączniku odchyla się – wtedy kopiowanie kątów na dół przestaje działać.
+  - id: odczyt
+    name: Rachunek
+    text: Co odsłoniliśmy i skąd to wiemy.
 ```
 
 ```steps

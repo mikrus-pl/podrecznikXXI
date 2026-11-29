@@ -18,6 +18,60 @@ Wystarczy skrzyżować **dwie prostopadłe osie liczbowe** w ich wspólnym punkc
 
 ## Budowa układu współrzędnych i zasada windy
 
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Najpierw klatka, potem winda
+caption: Przeciągnij punkt albo przesuń suwaki. Droga z początku układu rysuje się zawsze w tej samej kolejności – najpierw poziomo (x), potem pionowo (y).
+height: 460
+controls:
+  - { id: x, label: 'x (poziomo)', type: slider, min: -7, max: 7, step: 1, value: 4 }
+  - { id: y, label: 'y (pionowo)', type: slider, min: -5, max: 6, step: 1, value: 2 }
+  - id: tryb
+    label: Pokaż
+    type: choice
+    value: adres
+    options: [{ value: adres, label: adres punktu }, { value: zamiana, label: '(x, y) i (y, x)' }]
+steps:
+  - title: Początek układu
+    text: 'Dwie osie liczbowe krzyżują się w punkcie $O = (0, 0)$. Oś $X$ biegnie poziomo, oś $Y$ – pionowo.'
+    focus: poczatek
+    state: { x: 0, y: 0, tryb: adres }
+  - title: Klatka schodowa
+    text: 'Punkt $(4, 2)$: najpierw $4$ kroki w prawo wzdłuż osi $X$…'
+    focus: korytarz
+    state: { x: 4, y: 2, tryb: adres }
+  - title: Winda w górę
+    text: '…a potem $2$ piętra w górę windą. Pierwsza liczba to $x$, druga to $y$.'
+    focus: winda
+    state: { x: 4, y: 2, tryb: adres }
+  - title: W lewo i do garażu
+    text: 'Punkt $(-2, -4)$: minus przy $x$ to kroki w lewo, minus przy $y$ – jazda windą w dół, do podziemnego garażu.'
+    state: { x: -2, y: -4, tryb: adres }
+  - title: Kolejność ma znaczenie
+    text: 'Te same liczby w innej kolejności: $A = (3, -2)$ i $B = (-2, 3)$ to dwa zupełnie różne miejsca.'
+    focus: zamieniony
+    state: { x: 3, y: -2, tryb: zamiana }
+parts:
+  - id: os-x
+    name: Oś X
+    text: Oś pozioma – dodatnie liczby w prawo, ujemne w lewo.
+  - id: os-y
+    name: Oś Y
+    text: Oś pionowa – dodatnie liczby w górę, ujemne w dół.
+  - id: poczatek
+    name: Początek układu O
+    text: Punkt (0, 0) – tu zaczyna się każda droga.
+  - id: korytarz
+    name: Droga poziomo
+    text: Pierwsza współrzędna x – ile kroków w prawo albo w lewo.
+  - id: winda
+    name: Droga pionowo
+    text: Druga współrzędna y – ile pięter w górę albo w dół.
+  - id: punkt
+    name: Punkt
+    text: Przeciągnij go – suwaki przesuną się razem z nim.
+```
+
 Układ współrzędnych tworzą:
 - **oś pozioma** – nazywana **osią $X$** (lub osią odciętych); dodatnie liczby rosną w **prawo**, ujemne w **lewo**,
 - **oś pionowa** – nazywana **osią $Y$** (lub osią rzędnych); dodatnie liczby rosną w **górę**, ujemne w **dół**,
@@ -35,6 +89,50 @@ text: |-
 ```
 
 ## Cztery ćwiartki i punkty leżące na osiach
+
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Cztery ćwiartki
+caption: Przeciągnij punkt. Podświetla się ćwiartka, w której leży – albo oś, gdy jedna ze współrzędnych jest zerem.
+height: 460
+params: { tryb: cwiartki }
+controls:
+  - { id: x, label: x, type: slider, min: -7, max: 7, step: 1, value: 4 }
+  - { id: y, label: y, type: slider, min: -5, max: 6, step: 1, value: 2 }
+steps:
+  - title: I ćwiartka
+    text: 'Punkt $(4, 2)$ – oba znaki plus, prawa górna ćwiartka.'
+    focus: cwiartka
+    state: { x: 4, y: 2 }
+  - title: II ćwiartka
+    text: 'Punkt $(-3, 5)$: $x$ ujemne, $y$ dodatnie – lewa górna. Numerujemy przeciwnie do ruchu wskazówek zegara.'
+    state: { x: -3, y: 5 }
+  - title: III ćwiartka
+    text: 'Punkt $(-2, -4)$: oba znaki minus – lewa dolna.'
+    state: { x: -2, y: -4 }
+  - title: IV ćwiartka
+    text: 'Punkt $(5, -1)$: $x$ dodatnie, $y$ ujemne – prawa dolna.'
+    state: { x: 5, y: -1 }
+  - title: Na osi X
+    text: 'Punkt $(4, 0)$ nie pojechał windą – leży na osi $X$ i nie należy do żadnej ćwiartki.'
+    state: { x: 4, y: 0 }
+  - title: Na osi Y
+    text: 'Punkt $(0, -3)$ nie odszedł na boki – leży na osi $Y$, też poza ćwiartkami.'
+    state: { x: 0, y: -3 }
+parts:
+  - id: cwiartka
+    name: Ćwiartka
+    text: Część płaszczyzny między osiami. Jej numer i znaki współrzędnych pojawiają się pod rysunkiem.
+  - id: os-x
+    name: Oś X
+    text: Punkty z y = 0 – granica między ćwiartkami górnymi a dolnymi.
+  - id: os-y
+    name: Oś Y
+    text: Punkty z x = 0 – granica między ćwiartkami lewymi a prawymi.
+  - id: punkt
+    name: Punkt
+    text: Przeciągaj go po kratkach.
+```
 
 Dwie prostopadłe osie dzielą całą płaszczyznę na **cztery ćwiartki**. Numerujemy je rzymskimi cyframi **I, II, III, IV**, zaczynając od prawej górnej ćwiartki i kręcąc się **przeciwnie do ruchu wskazówek zegara**!
 
@@ -58,6 +156,50 @@ text: |-
 ```
 
 ## Długość odcinków poziomych i pionowych (również przez zero!)
+
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Długość odcinka – przez zero i bez zera
+caption: Przeciągaj końce odcinka – drugi koniec porusza się tylko po swojej prostej. Licznik kratek liczy długość.
+height: 460
+params: { tryb: odleglosc, ymin: -5, ymax: 6 }
+controls:
+  - id: kierunek
+    label: Odcinek
+    type: choice
+    value: poziomo
+    options: [{ value: poziomo, label: poziomy }, { value: pionowo, label: pionowy }]
+steps:
+  - title: Odcinek poziomy przez zero
+    text: 'Punkty $A = (-4, 3)$ i $B = (5, 3)$ mają to samo $y$. Od $-4$ do $0$ są $4$ kratki, od $0$ do $5$ – jeszcze $5$. Razem $9$.'
+    focus: odcinek
+    state: { kierunek: poziomo, ax: -4, ay: 3, bx: 5, nazwy: AB }
+  - title: Odcinek pionowy
+    text: 'Punkty $C = (2, 6)$ i $D = (2, -3)$ mają to samo $x$ – jeden szyb windy. Od $-3$ do $6$: $3 + 6 = 9$ pięter.'
+    state: { kierunek: pionowo, ax: 2, ay: 6, by: -3, nazwy: CD }
+  - title: Oba końce po jednej stronie zera
+    text: 'Punkty $E = (-7, 2)$ i $F = (-2, 2)$ leżą po lewej stronie osi $Y$. Od $-7$ do $-2$ jest $5$ kroków: $(-2) - (-7) = 5$.'
+    state: { kierunek: poziomo, ax: -7, ay: 2, bx: -2, nazwy: EF }
+  - title: Twoja kolej
+    text: Przeciągaj końce odcinka. Zanim spojrzysz na licznik, policz długość sposobem „większa minus mniejsza”.
+    state: { kierunek: pionowo, ax: -5, ay: -4, by: 1, nazwy: PQ }
+parts:
+  - id: odcinek
+    name: Odcinek
+    text: Jego długość to liczba kratek między końcami.
+  - id: punkt
+    name: Pierwszy koniec
+    text: Przeciągaj go po kratkach.
+  - id: drugi
+    name: Drugi koniec
+    text: Porusza się tylko poziomo albo tylko pionowo – po prostej przez pierwszy koniec.
+  - id: os-x
+    name: Oś X
+    text: Pozioma oś liczbowa.
+  - id: os-y
+    name: Oś Y
+    text: Pionowa oś liczbowa.
+```
 
 Kiedy dwa punkty leżą dokładnie na tej samej linii poziomej lub pionowej, długość odcinka między nimi można policzyć błyskawicznie – nawet bez rysowania siatki!
 
@@ -84,6 +226,41 @@ kind: wskazowka
 title: 'Dlaczego długość odcinka nigdy nie jest ujemna?'
 text: |-
   Gdy odejmujesz współrzędne, zawsze odejmuj **mniejszą od większej** (pamiętaj, że $-2$ jest większe od $-7$!). Jeśli omyłkowo odjęto w odwrotnej kolejności i wyszło $-5$, oznacza to, że odległość wynosi po prostu **$5$ jednostek** – długość odcinka jest zawsze dodatnia!
+```
+
+```scene
+model: matematyka/uklad-wspolrzednych
+title: Brakujący wierzchołek prostokąta
+caption: Trzy wierzchołki są dane. Scena pokazuje, skąd wziąć współrzędne czwartego, a potem liczy boki, obwód i pole.
+height: 460
+params: { tryb: prostokat, x1: -3, y1: -2, x2: 4, y2: 3, nazwy: ABCD }
+controls:
+  - { id: czwarty, label: Pokaż wierzchołek D, type: toggle, value: false }
+  - { id: pole, label: Pokaż kratki pola, type: toggle, value: false }
+steps:
+  - title: Trzy wierzchołki
+    text: 'Dane są $A = (-3, -2)$, $B = (4, -2)$ i $C = (4, 3)$. Prostokąt rozpina się przez wszystkie cztery ćwiartki.'
+    state: { czwarty: false, pole: false }
+  - title: Wierzchołek D
+    text: '$D$ leży nad $A$ (więc $x = -3$) i na tym samym piętrze co $C$ (więc $y = 3$): $D = (-3, 3)$.'
+    focus: prostokat
+    state: { czwarty: true, pole: false }
+  - title: Boki i obwód
+    text: 'Bok poziomy: $4 - (-3) = 7$. Bok pionowy: $3 - (-2) = 5$. Obwód: $2 \cdot (7 + 5) = 24$.'
+    state: { czwarty: true, pole: false }
+  - title: Pole
+    text: 'W środku mieści się $7 \cdot 5 = 35$ kratek – tyle wynosi pole.'
+    state: { czwarty: true, pole: true }
+parts:
+  - id: prostokat
+    name: Prostokąt ABCD
+    text: Boki są równoległe do osi, więc długości liczymy jak odcinki poziome i pionowe.
+  - id: os-x
+    name: Oś X
+    text: Pozioma oś liczbowa.
+  - id: os-y
+    name: Oś Y
+    text: Pionowa oś liczbowa.
 ```
 
 ```steps

@@ -34,6 +34,54 @@ text: |-
 
 Jak narysować wysokość ekierką? Przyłóż jedną przyprostokątną ekierki do wybranej podstawy i przesuwaj ekierkę tak długo, aż druga przyprostokątna dotknie przeciwległego wierzchołka. Wtedy rysujesz odcinek i zaznaczasz kąt prosty.
 
+```scene
+model: matematyka/laboratorium-pol
+title: Gdzie pada wysokość trójkąta?
+caption: 'Przeciągnij wierzchołek C po przerywanej prostej równoległej do podstawy (albo przesuń suwak). Podstawa jest niebieska, wysokość – fioletowa.'
+height: 440
+params: { figura: wysokosc, a: 6, h: 4, cmin: -4, cmax: 10 }
+controls:
+  - { id: c, label: Położenie wierzchołka C, type: slider, min: -4, max: 10, step: 0.5, value: 2 }
+  - { id: wszystkie, label: Wszystkie trzy wysokości, type: toggle, value: false }
+steps:
+  - title: Trójkąt ostrokątny
+    text: 'Podstawa ma $6\ \text{cm}$, a wysokość opuszczona z wierzchołka $C$ – $4\ \text{cm}$. Wysokość pada pod kątem prostym i leży wewnątrz trójkąta.'
+    state: { c: 2, wszystkie: false, pole: false }
+  - title: Trzy wysokości
+    text: W trójkącie ostrokątnym wszystkie trzy wysokości – po jednej do każdego boku – mieszczą się w środku.
+    focus: inne-wysokosci
+    state: { c: 2, wszystkie: true, pole: false }
+  - title: Trójkąt prostokątny
+    text: 'Gdy kąt przy wierzchołku $A$ jest prosty, wysokość na podstawę pokrywa się z przyprostokątną. Druga przyprostokątna też jest wysokością.'
+    state: { c: 0, wszystkie: true, pole: false }
+  - title: Trójkąt rozwartokątny
+    text: 'Wierzchołek $C$ wyjechał poza podstawę. Przedłużamy podstawę linią przerywaną – wysokość spada na to przedłużenie, poza trójkątem.'
+    focus: przedluzenie
+    state: { c: -3, wszystkie: true, pole: false }
+  - title: Ten sam trawnik
+    text: 'Przesuwaj $C$ po przerywanej prostej. Trójkąt się pochyla, ale podstawa i wysokość się nie zmieniają – pole też nie: $6 \cdot 4 : 2 = 12\ \text{cm}^2$.'
+    state: { c: 8, wszystkie: false, pole: true }
+parts:
+  - id: podstawa
+    name: Podstawa a
+    text: Bok, na który opuszczamy wysokość.
+  - id: wysokosc
+    name: Wysokość h
+    text: Odcinek prostopadły do podstawy (albo jej przedłużenia), poprowadzony z przeciwległego wierzchołka.
+  - id: wierzcholek
+    name: Wierzchołek C
+    text: Przeciągaj go – jeździ po prostej równoległej do podstawy.
+  - id: prosta
+    name: Prosta równoległa do podstawy
+    text: Wszystkie jej punkty są tak samo wysoko nad podstawą.
+  - id: przedluzenie
+    name: Przedłużenie podstawy
+    text: W trójkącie rozwartokątnym wysokość spada właśnie tutaj.
+  - id: inne-wysokosci
+    name: Pozostałe wysokości
+    text: Wysokości opuszczone na dwa pozostałe boki.
+```
+
 Ale uwaga – czasami ekierka „wyjedzie” poza bok trójkąta! Dzieje się tak w **trójkącie rozwartokątnym**:
 
 - w **trójkącie ostrokątnym** wszystkie trzy wysokości mieszczą się **wewnątrz** trójkąta,
@@ -52,6 +100,70 @@ text: |-
 ## Skąd biorą się wszystkie wzory na pola?
 
 Przejdź krok po kroku przez pięć figur i przekonaj się, że każda z nich zamienia się w zwykły prostokąt.
+
+```scene
+model: matematyka/laboratorium-pol
+title: Nożyczki i kopie – skąd się biorą wzory
+caption: 'Wybierz figurę i przesuń suwak „Przekształć”: odcięty kawałek przesuwa się, a kopia obraca o pół obrotu. Jedna kratka to 1 cm.'
+height: 460
+params: { figura: rownoleglobok, a: 6, h: 4, s: 3 }
+controls:
+  - id: figura
+    label: Figura
+    type: choice
+    value: rownoleglobok
+    options:
+      - { value: rownoleglobok, label: równoległobok }
+      - { value: trojkat, label: trójkąt }
+      - { value: trapez, label: trapez }
+      - { value: romb, label: romb }
+  - { id: ruch, label: Przekształć, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: 'Równoległobok: tniemy wzdłuż wysokości'
+    text: 'Równoległobok o boku $a = 6\ \text{cm}$ i wysokości $h = 4\ \text{cm}$. Ukośny bok ma $5\ \text{cm}$, ale do pola nie jest potrzebny.'
+    state: { figura: rownoleglobok, a: 6, h: 4, s: 3, ruch: 0 }
+  - title: Przekładamy trójkąt
+    text: 'Odcięty trójkąt przesuwa się na drugą stronę. Powstaje prostokąt $a \times h$ – to samo pole: $P = a \cdot h = 24\ \text{cm}^2$.'
+    focus: kawalek
+    state: { figura: rownoleglobok, a: 6, h: 4, s: 3, ruch: 100 }
+  - title: 'Trójkąt i jego kopia'
+    text: 'Trójkąt o podstawie $6\ \text{cm}$ i wysokości $4\ \text{cm}$. Na nim leży identyczna kopia.'
+    state: { figura: trojkat, a: 6, h: 4, c: 2, ruch: 0 }
+  - title: Dwa trójkąty = równoległobok
+    text: 'Kopia obraca się o pół obrotu wokół środka boku. Razem tworzą równoległobok $6 \cdot 4 = 24$, więc jeden trójkąt to połowa: $P = \frac{a \cdot h}{2} = 12\ \text{cm}^2$.'
+    state: { figura: trojkat, a: 6, h: 4, c: 2, ruch: 100 }
+  - title: 'Trapez i jego kopia'
+    text: 'Trapez równoramienny z przykładu: podstawy $12\ \text{cm}$ i $6\ \text{cm}$, wysokość $4\ \text{cm}$, ramiona po $5\ \text{cm}$.'
+    state: { figura: trapez, a: 12, b: 6, h: 4, d: 3, ruch: 0 }
+  - title: Dwa trapezy = równoległobok
+    text: 'Odwrócona kopia dokłada się ramieniem. Podstawa równoległoboku to $12 + 6 = 18$, pole $18 \cdot 4 = 72$ – a jeden trapez to połowa: $36\ \text{cm}^2$.'
+    state: { figura: trapez, a: 12, b: 6, h: 4, d: 3, ruch: 100 }
+  - title: 'Romb w ramce'
+    text: 'Romb o przekątnych $e = 6\ \text{cm}$ i $f = 4\ \text{cm}$ otaczamy prostokątem $e \times f$. W narożnikach zostają cztery puste trójkąty.'
+    state: { figura: romb, e: 6, f: 4, ruch: 0 }
+  - title: Romb to połowa ramki
+    text: 'Narożne trójkąty obracają się i przykrywają romb dokładnie. Romb zajmuje połowę ramki: $P = \frac{e \cdot f}{2} = \frac{6 \cdot 4}{2} = 12\ \text{cm}^2$.'
+    state: { figura: romb, e: 6, f: 4, ruch: 100 }
+parts:
+  - id: podstawa
+    name: Podstawa
+    text: Niebieski bok, przez który mnożymy wysokość.
+  - id: wysokosc
+    name: Wysokość
+    text: Fioletowy odcinek prostopadły do podstawy.
+  - id: kawalek
+    name: Odcięty trójkąt
+    text: Kawałek równoległoboku, który przekładamy na drugą stronę.
+  - id: kopia
+    name: Kopia figury
+    text: Taki sam trójkąt albo trapez obrócony o pół obrotu.
+  - id: ramka
+    name: Ramka rombu
+    text: Prostokąt o bokach równych przekątnym rombu.
+  - id: narozniki
+    name: Narożniki ramki
+    text: Cztery trójkąty, które po obróceniu przykrywają romb.
+```
 
 ```steps
 title: Od jednego prostokąta do wszystkich pól wielokątów

@@ -39,6 +39,53 @@ text: |-
 ## Nierówność trójkąta – kiedy trzy patyki się dosięgną?
 
 Wyobraź sobie, że leżą przed Tobą trzy słomki. Najdłuższa ma $10\ \text{cm}$.
+```scene
+model: matematyka/trzy-patyki
+title: Trzy słomki – czy się dosięgną?
+caption: Najdłuższa słomka leży na stole, dwie krótsze stoją na zawiasach przy jej końcach. Suwak „Złóż” kładzie je ku sobie.
+height: 430
+controls:
+  - { id: a, label: Słomka pierwsza, type: slider, min: 1, max: 12, step: 1, value: 4, unit: cm }
+  - { id: b, label: Słomka druga, type: slider, min: 1, max: 12, step: 1, value: 5, unit: cm }
+  - { id: c, label: Słomka trzecia, type: slider, min: 1, max: 12, step: 1, value: 10, unit: cm }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Słomki 4, 5 i 10
+    text: 'Najdłuższa słomka ($10\ \text{cm}$) leży jako podstawa. Krótsze, $4\ \text{cm}$ i $5\ \text{cm}$, stoją przy jej końcach.'
+    state: { a: 4, b: 5, c: 10, zloz: 0 }
+  - title: Kładziemy je płasko
+    text: 'Nawet całkiem położone dają razem $4 + 5 = 9\ \text{cm}$. Do $10\ \text{cm}$ brakuje $1\ \text{cm}$ – końce się nie spotkają.'
+    state: { a: 4, b: 5, c: 10, zloz: 100 }
+  - title: Słomki 4, 6 i 10
+    text: 'Teraz $4 + 6 = 10$. Końce spotykają się, ale dopiero leżąc płasko na podstawie. Zamiast daszka jest odcinek – trójkąt nie powstał.'
+    state: { a: 4, b: 6, c: 10, zloz: 100 }
+  - title: Słomki 5, 6 i 10
+    text: 'Suma krótszych to $5 + 6 = 11$, czyli o $1\ \text{cm}$ więcej niż podstawa. Złóż słomki suwakiem.'
+    state: { a: 5, b: 6, c: 10, zloz: 0 }
+  - title: Jest wierzchołek!
+    text: 'Końce spotykają się **nad** podstawą. Ponieważ $5 + 6 > 10$, powstał trójkąt.'
+    state: { a: 5, b: 6, c: 10, zloz: 100 }
+  - title: Twoja kolej
+    text: 'Ustaw słomki $3$, $7$ i $9\ \text{cm}$. Najpierw dodaj dwie krótsze i porównaj z najdłuższą, potem złóż.'
+    state: { a: 3, b: 7, c: 9, zloz: 0 }
+parts:
+  - id: najdluzszy
+    name: Najdłuższa słomka
+    text: Zawsze leży na stole jako podstawa – to ją porównujemy z sumą dwóch krótszych.
+  - id: krotsze
+    name: Dwie krótsze słomki
+    text: Stoją na zawiasach i składają się ku sobie.
+  - id: zawias
+    name: Zawiasy
+    text: Krótsze słomki obracają się wokół końców podstawy.
+  - id: luka
+    name: Luka
+    text: Gdy suma krótszych jest za mała, między ich końcami zostaje przerwa.
+  - id: rachunek
+    name: Rachunek
+    text: Suma dwóch krótszych porównana z najdłuższą.
+```
+
 - Jeśli dwie krótsze mają **$4\ \text{cm}$ i $5\ \text{cm}$**, to nawet gdy rozłożysz je całkiem na płasko, razem dadzą $4 + 5 = 9\ \text{cm}$ – zabraknie $1\ \text{cm}$, żeby ich końce się spotkały! Trójkąt nie powstanie.
 - Jeśli dwie krótsze mają **$4\ \text{cm}$ i $6\ \text{cm}$**, to $4 + 6 = 10\ \text{cm}$ – spotkają się dopiero wtedy, gdy położą się całkiem płasko na najdłuższej słomce. Nie powstanie żaden „daszek”, tylko prosty odcinek! Trójkąt nadal nie powstanie.
 - Dopiero gdy dwie krótsze mają np. **$5\ \text{cm}$ i $6\ \text{cm}$** ($5 + 6 = 11 > 10$), ich końce unoszą się w górę i tworzą wierzchołek trójkąta!
@@ -56,6 +103,48 @@ text: |-
 ## Konstrukcja trójkąta o podanych bokach cyrklem i linijką
 
 Jak narysować trójkąt o bokach dokładnie **$6\ \text{cm}$, $5\ \text{cm}$ i $4\ \text{cm}$**? Samą linijką jest to bardzo trudne – trzeba by wielokrotnie próbować trafić końcami dwóch boków w jeden punkt. Z pomocą przychodzi **cyrkiel**, który zamienia zgadywanie w 100% precyzji!
+
+```scene
+model: matematyka/trzy-patyki
+title: Łuki cyrkla wyznaczają wierzchołek C
+caption: Przerywane łuki pokazują, dokąd sięga koniec każdego boku – dokładnie takie łuki kreśli cyrkiel. Suwak „Złóż” prowadzi boki do punktu przecięcia łuków.
+height: 430
+params: { luki: true }
+controls:
+  - { id: a, label: Bok z punktu A, type: slider, min: 1, max: 12, step: 1, value: 5, unit: cm }
+  - { id: b, label: Bok z punktu B, type: slider, min: 1, max: 12, step: 1, value: 4, unit: cm }
+  - { id: c, label: Podstawa AB, type: slider, min: 1, max: 12, step: 1, value: 6, unit: cm }
+  - { id: zloz, label: Złóż, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+steps:
+  - title: Podstawa 6 cm
+    text: 'Najdłuższy bok, $6\ \text{cm}$, kładziemy jako podstawę $AB$. Nierówność trójkąta zachodzi: $4 + 5 = 9 > 6$.'
+    state: { a: 5, b: 4, c: 6, zloz: 0 }
+  - title: Dwa łuki
+    text: 'Łuk przy lewym końcu ma promień $5\ \text{cm}$ – każdy jego punkt leży $5\ \text{cm}$ od $A$. Łuk przy prawym końcu ma promień $4\ \text{cm}$ – jego punkty leżą $4\ \text{cm}$ od $B$.'
+    state: { a: 5, b: 4, c: 6, zloz: 0 }
+  - title: Punkt przecięcia to C
+    text: 'Boki składają się dokładnie do punktu, w którym łuki się przecinają. Ten punkt leży $5\ \text{cm}$ od $A$ i $4\ \text{cm}$ od $B$ naraz – to wierzchołek $C$.'
+    state: { a: 5, b: 4, c: 6, zloz: 100 }
+  - title: Gdy łuki się mijają
+    text: 'Boki $6$, $2$ i $3\ \text{cm}$: łuki w ogóle się nie przetną, zostaje przerwa $1\ \text{cm}$, bo $2 + 3 = 5 < 6$.'
+    state: { a: 2, b: 3, c: 6, zloz: 100 }
+  - title: Twoja kolej
+    text: 'Ustaw boki $5$, $5$ i $6\ \text{cm}$ i złóż. Gdzie przecinają się łuki, gdy oba mają ten sam promień?'
+    state: { a: 5, b: 5, c: 6, zloz: 0 }
+parts:
+  - id: najdluzszy
+    name: Podstawa AB
+    text: Najdłuższy bok, narysowany linijką.
+  - id: krotsze
+    name: Dwa pozostałe boki
+    text: Ich końce wędrują po łukach – jak rysik cyrkla.
+  - id: luka
+    name: Przerwa
+    text: Gdy nierówność trójkąta nie zachodzi, łuki się nie przecinają.
+  - id: rachunek
+    name: Rachunek
+    text: Sprawdzenie nierówności trójkąta.
+```
 
 ```steps
 title: 'Konstrukcja trójkąta o bokach 6 cm, 5 cm i 4 cm'
@@ -87,6 +176,66 @@ text: |-
 
 ## Suma kątów w trójkącie i sekrety trójkąta równoramiennego
 
+```scene
+model: matematyka/rogi-trojkata
+title: Trzy rogi zawsze dają 180°
+caption: Przeciągaj wierzchołki trójkąta. Suwak odrywa rogi i zsuwa je w jedno miejsce; drugi sposób korzysta z prostej równoległej.
+height: 450
+params: { figura: trojkat }
+controls:
+  - id: ksztalt
+    label: Trójkąt
+    type: choice
+    value: ostrokatny
+    options:
+      - { value: ostrokatny, label: ostrokątny }
+      - { value: prostokatny, label: prostokątny }
+      - { value: rozwartokatny, label: rozwartokątny }
+  - { id: oderwij, label: Oderwij rogi, type: slider, min: 0, max: 100, step: 1, value: 0, unit: "%" }
+  - id: pokaz
+    label: Sposób
+    type: choice
+    value: rogi
+    options:
+      - { value: rogi, label: odrywanie rogów }
+      - { value: rownolegla, label: prosta równoległa }
+steps:
+  - title: Trzy kolorowe rogi
+    text: Zamalowaliśmy trzy rogi trójkąta trzema kolorami. Ile dadzą razem?
+    state: { ksztalt: ostrokatny, oderwij: 0, pokaz: rogi, suma: false }
+  - title: Rogi przy linijce
+    text: 'Oderwane rogi przykładamy wierzchołkami do siebie. Złożyły się w kąt półpełny – $180^\circ$.'
+    state: { ksztalt: ostrokatny, oderwij: 100, pokaz: rogi, suma: true }
+  - title: Inny trójkąt, ta sama suma
+    text: Trójkąt rozwartokątny – długi i wąski. Rogi znowu tworzą linię prostą.
+    state: { ksztalt: rozwartokatny, oderwij: 100, pokaz: rogi, suma: true }
+  - title: Prosta równoległa do podstawy
+    text: 'Przez górny wierzchołek prowadzimy prostą równoległą do podstawy. Boki trójkąta są teraz siecznymi.'
+    state: { ksztalt: ostrokatny, oderwij: 0, pokaz: rownolegla, suma: true }
+  - title: Kąty naprzemianległe
+    text: 'Kąty przy podstawie „przenoszą się” na górę jako kąty naprzemianległe (litera Z) i stają obok trzeciego kąta – razem dokładnie $180^\circ$.'
+    state: { ksztalt: ostrokatny, oderwij: 100, pokaz: rownolegla, suma: true }
+parts:
+  - id: kat-alfa
+    name: Kąt α
+    text: Róg przy pierwszym wierzchołku podstawy.
+  - id: kat-beta
+    name: Kąt β
+    text: Róg przy drugim wierzchołku podstawy.
+  - id: kat-gamma
+    name: Kąt γ
+    text: Róg przy górnym wierzchołku.
+  - id: wierzcholki
+    name: Wierzchołki
+    text: Przeciągaj je – suma kątów się nie zmienia.
+  - id: polpelny
+    name: Kąt półpełny
+    text: Trzy rogi złożone razem – $180^\circ$.
+  - id: rownolegla
+    name: Prosta równoległa
+    text: Prosta przez górny wierzchołek, równoległa do podstawy.
+```
+
 Wytnij z kartki dowolny trójkąt, zamaluj jego trzy rogi kolorami, oderwij je i przyłóż wierzchołkami do siebie wzdłuż brzegu linijki. Niezależnie od tego, czy trójkąt był wąski i długi, czy prostokątny – jego trzy rogi **zawsze** złożą się idealnie w kąt półpełny **$180^\circ$**!
 
 Dlaczego tak się dzieje? Jeśli przez górny wierzchołek trójkąta poprowadzimy prostą równoległą do podstawy, to dzięki równym **kątom naprzemianległym** (litera Z!) oba kąty przy podstawie „przenoszą się” obok trzeciego kąta i razem tworzą linię prostą – dokładnie $180^\circ$!
@@ -105,6 +254,42 @@ text: |-
 ```
 
 ### Dwa przypadki w trójkącie równoramiennym
+
+```scene
+model: matematyka/rogi-trojkata
+title: Trójkąt równoramienny – który kąt znamy?
+caption: Suwak zmienia kąt między ramionami. Oba kąty przy podstawie zmieniają się razem i zawsze są równe.
+height: 440
+params: { figura: trojkat, ksztalt: rownoramienny }
+controls:
+  - { id: kat, label: Kąt między ramionami, type: slider, min: 10, max: 170, step: 1, value: 40, unit: "°" }
+steps:
+  - title: 'Przypadek 1: kąt między ramionami'
+    text: 'Kąt między ramionami ma $40^\circ$. Na dwa równe kąty przy podstawie zostaje $140^\circ$, czyli po $70^\circ$.'
+    state: { kat: 40 }
+  - title: 'Przypadek 2: kąt przy podstawie'
+    text: 'Kąty przy podstawie mają po $65^\circ$. Między ramionami zostaje $180^\circ - 130^\circ = 50^\circ$.'
+    state: { kat: 50 }
+  - title: 'Pułapka: 70° może być w dwóch miejscach'
+    text: 'Gdy $70^\circ$ leży między ramionami, kąty przy podstawie mają po $55^\circ$. A gdy $70^\circ$ leży przy podstawie – wróć do pierwszego kroku: tam były $70^\circ, 70^\circ, 40^\circ$.'
+    state: { kat: 70 }
+  - title: Kąt rozwarty – jedno miejsce
+    text: 'Kąt $100^\circ$ może leżeć tylko między ramionami: zostaje $80^\circ$, po $40^\circ$ przy podstawie. Dwa kąty po $100^\circ$ dałyby już $200^\circ$.'
+    state: { kat: 100 }
+  - title: Trójkąt równoboczny
+    text: 'Przy $60^\circ$ między ramionami kąty przy podstawie też mają po $60^\circ$ – wszystkie trzy są równe.'
+    state: { kat: 60 }
+parts:
+  - id: kat-gamma
+    name: Kąt między ramionami
+    text: Ten kąt ustawiasz suwakiem.
+  - id: kat-alfa
+    name: Kąt przy podstawie (lewy)
+    text: Zawsze równy prawemu kątowi przy podstawie.
+  - id: kat-beta
+    name: Kąt przy podstawie (prawy)
+    text: Zawsze równy lewemu kątowi przy podstawie.
+```
 
 W zadaniach z trójkątem równoramiennym zawsze sprawdź, **który** kąt podano w treści:
 - **Przypadek 1 – znamy kąt między ramionami**, np. $40^\circ$:

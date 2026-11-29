@@ -26,6 +26,56 @@ Kiedy kształt przypomina literę L, T, schodki, dom ze spadzistym dachem albo c
 
 Sprawdźmy obie metody na jednym przykładzie!
 
+```scene
+model: matematyka/pokoj-l
+title: Działka w kształcie litery L
+caption: 'Plan działki, kratka = 1 m. Narożnik wycięty na drogę dojazdową scena podpisuje słowem „wnęka”. Przełączaj sposoby – kawałki się rozsuwają, a wynik za każdym razem jest ten sam.'
+height: 440
+params: { dol: 14, lewa: 10, gora: 8, prawa: 6, jedn: m }
+controls:
+  - id: metoda
+    label: Sposób
+    type: choice
+    value: brakujace
+    options: [{ value: brakujace, label: wymiary wycięcia }, { value: poziome, label: podział }, { value: dopelnienie, label: dopełnienie }, { value: pionowe, label: inny podział }]
+steps:
+  - title: Plan działki
+    text: 'Działka ma $14\ \text{m}$ szerokości i $10\ \text{m}$ długości, ale w prawym górnym rogu brakuje prostokąta na drogę. Górna krawędź ma $8\ \text{m}$, prawa $6\ \text{m}$.'
+    state: { metoda: brakujace }
+  - title: Wymiary wycięcia
+    text: 'Wycięty prostokąt ma $14 - 8 = 6\ \text{m}$ szerokości i $10 - 6 = 4\ \text{m}$ wysokości – to te $6\ \text{m}$ na $4\ \text{m}$ z treści.'
+    focus: brakujace
+    state: { metoda: brakujace }
+  - title: 'Sposób A: podział'
+    text: 'Tniemy poziomo na dwa prostokąty: górny $8 \cdot 4 = 32$ i dolny $14 \cdot 6 = 84$. Razem $116\ \text{m}^2$.'
+    state: { metoda: poziome }
+  - title: 'Sposób B: dopełnienie'
+    text: 'Dorysowujemy brakujący róg: cały prostokąt $14 \cdot 10 = 140$, minus wycięcie $6 \cdot 4 = 24$. Znowu $116\ \text{m}^2$ – bez liczenia brakujących krawędzi.'
+    state: { metoda: dopelnienie }
+  - title: Inny podział
+    text: 'Można też ciąć pionowo: $8 \cdot 10 + 6 \cdot 6 = 80 + 36 = 116$. Każdy poprawny sposób daje to samo pole.'
+    state: { metoda: pionowe }
+parts:
+  - id: pokoj
+    name: Działka
+    text: Figura w kształcie litery L.
+  - id: wneka
+    name: Wycięty narożnik
+    text: Prostokąt 6 m na 4 m zabrany na drogę dojazdową.
+  - id: brakujace
+    name: Wymiary wycięcia
+    text: Brakujące odcinki liczymy z różnicy długości boków.
+  - id: kawalek-a
+    name: Pierwszy kawałek
+    text: Prostokąt z podziału (albo cały duży prostokąt przy dopełnianiu).
+  - id: kawalek-b
+    name: Drugi kawałek
+    text: Drugi prostokąt z podziału (albo wycięcie, które odejmujemy).
+  - id: rachunek
+    name: Rachunek
+    text: Działania, które daje wybrany sposób.
+```
+
 **Przykład 1 – działka w kształcie litery L:**
 Działka ma szerokość $14\ \text{m}$ i długość $10\ \text{m}$, ale z jej prawego górnego narożnika wycięto prostokąt o wymiarach $6\ \text{m}$ na $4\ \text{m}$ (na drogę dojazdową). Zatem górna pozioma krawędź działki ma $14 - 6 = 8\ \text{m}$, a prawa pionowa $10 - 4 = 6\ \text{m}$.
 
@@ -60,6 +110,51 @@ text: |-
 
 To jedna z najważniejszych rzeczy do prawdziwego zrozumienia w całej geometrii. Skoro $1\ \text{m} = 100\ \text{cm}$, wiele osób odruchowo pisze, że $1\ \text{m}^2 = 100\ \text{cm}^2$. Sprawdźmy, dlaczego to nieprawda!
 
+```scene
+model: matematyka/metr-kwadratowy
+title: Ile cm² mieści się w 1 m²?
+caption: Kwadrat 1 m × 1 m. Dokładaj paski po 100 cm² i zajrzyj pod lupę.
+height: 460
+controls:
+  - { id: paski, label: Ułożone paski, type: slider, min: 0, max: 100, value: 0 }
+  - id: jednostka
+    label: Kratka
+    type: choice
+    value: cm
+    options: [{ value: cm, label: 1 cm² }, { value: dm, label: 1 dm² }]
+  - { id: lupa, label: Lupa, type: toggle, value: false }
+steps:
+  - title: Kwadrat o boku 1 m
+    text: 'Bok ma $100\ \text{cm}$. Ile kwadracików $1\ \text{cm} \times 1\ \text{cm}$ się zmieści?'
+    state: { paski: 0, jednostka: cm, lupa: true, decymetr: false, mm: false }
+  - title: Jeden rząd
+    text: 'Wzdłuż dolnej krawędzi mieści się rząd **$100$** kwadracików – to $100\ \text{cm}^2$, a nie cały metr kwadratowy!'
+    state: { paski: 1, jednostka: cm, lupa: true, decymetr: false, mm: false }
+  - title: Dziesięć rzędów
+    text: 'Dziesięć rzędów to $1000\ \text{cm}^2$. Do góry wciąż daleko.'
+    state: { paski: 10, jednostka: cm, lupa: false, decymetr: false, mm: false }
+  - title: Sto rzędów
+    text: 'Wysokość też ma $100\ \text{cm}$, więc rzędów jest $100$: $100 \cdot 100 = 10\,000\ \text{cm}^2$.'
+    focus: licznik
+    state: { paski: 100, jednostka: cm, lupa: false, decymetr: false, mm: false }
+  - title: Kratka decymetrowa
+    text: 'W decymetrach kwadratowych ten sam kwadrat to $10 \cdot 10 = 100\ \text{dm}^2$.'
+    state: { paski: 100, jednostka: dm, lupa: false, decymetr: false, mm: false }
+parts:
+  - id: kwadrat-metr
+    name: Kwadrat 1 m × 1 m
+    text: Jeden metr kwadratowy.
+  - id: pasek
+    name: Pasek
+    text: Rząd 100 kwadracików po 1 cm².
+  - id: licznik
+    name: Licznik
+    text: Ile pasków i ile centymetrów kwadratowych już ułożono.
+  - id: lupa
+    name: Lupa
+    text: Powiększony róg kwadratu.
+```
+
 Wyobraź sobie kwadrat o boku $1\ \text{m}$ narysowany kredą na boisku. Jego podstawa ma $100\ \text{cm}$, więc wzdłuż dolnej krawędzi ułożysz rząd ze **$100$** kwadracików o boku $1\ \text{cm}$. Ale wysokość tego dużego kwadratu też wynosi $100\ \text{cm}$ – zmieści się więc aż **$100$ takich rzędów** jeden nad drugim!
 
 $$1\ \text{m}^2 = 1\ \text{m} \cdot 1\ \text{m} = 100\ \text{cm} \cdot 100\ \text{cm} = 10\,000\ \text{cm}^2$$
@@ -67,6 +162,60 @@ $$1\ \text{m}^2 = 1\ \text{m} \cdot 1\ \text{m} = 100\ \text{cm} \cdot 100\ \tex
 Gdy bok kwadratu rośnie $10$ razy, jego pole rośnie $10 \cdot 10 = 100$ razy. Gdy bok rośnie $100$ razy, pole rośnie $100 \cdot 100 = 10\,000$ razy!
 
 ## Magiczne schodki jednostek pola – każdy stopień to razy 100!
+
+```scene
+model: matematyka/drabinka-jednostek-pola
+title: Schodki jednostek pola
+caption: Wybieraj kolejne jednostki albo klikaj szczeble drabinki. Każdy szczebel to kwadrat o boku 10 razy dłuższym, czyli o polu 100 razy większym.
+height: 460
+controls:
+  - id: szczebel
+    label: Jednostka
+    type: choice
+    value: 3
+    options:
+      - { value: 0, label: mm² }
+      - { value: 1, label: cm² }
+      - { value: 2, label: dm² }
+      - { value: 3, label: m² }
+      - { value: 4, label: a }
+      - { value: 5, label: ha }
+      - { value: 6, label: km² }
+  - { id: gesta, label: Kratki o dwa szczeble mniejsze, type: toggle, value: false }
+steps:
+  - title: Metr kwadratowy
+    text: 'Zaczynamy od $1\ \text{m}^2$. W nim mieści się $10 \times 10 = 100$ kwadratów po $1\ \text{dm}^2$.'
+    state: { szczebel: 3, gesta: false }
+  - title: Dwa szczeble w dół
+    text: 'Kratki o dwa szczeble mniejsze to centymetry kwadratowe: $100 \cdot 100 = 10\,000\ \text{cm}^2$.'
+    focus: rownosc
+    state: { szczebel: 3, gesta: true }
+  - title: Ar
+    text: 'Kwadrat $10\ \text{m} \times 10\ \text{m}$ to **ar**: $1\ \text{a} = 100\ \text{m}^2$.'
+    state: { szczebel: 4, gesta: false }
+  - title: Hektar
+    text: 'Kwadrat $100\ \text{m} \times 100\ \text{m}$ to **hektar**: $1\ \text{ha} = 100\ \text{a} = 10\,000\ \text{m}^2$.'
+    state: { szczebel: 5, gesta: false }
+  - title: Kilometr kwadratowy
+    text: 'Na samej górze: $1\ \text{km}^2 = 100\ \text{ha}$. Każdy stopień to razy $100$.'
+    state: { szczebel: 6, gesta: false }
+parts:
+  - id: kwadrat
+    name: Kwadrat jednostkowy
+    text: Kwadrat, którego bok ma długość jednostki.
+  - id: mala-kratka
+    name: Mała kratka
+    text: Poprzedni szczebel – sto takich kratek wypełnia nowy kwadrat.
+  - id: drabinka
+    name: Drabinka
+    text: Siedem jednostek pola od mm² do km². Kliknij szczebel.
+  - id: rownosc
+    name: Równość
+    text: Ile mniejszych jednostek mieści się w większej.
+  - id: przyklad
+    name: Przykład z życia
+    text: Z czym kojarzy się dana jednostka.
+```
 
 Zauważ niesamowity porządek, jaki powstaje, gdy między $\text{m}^2$ a $\text{km}^2$ wstawimy dwie jednostki gruntowe: **ar** ($1\ \text{a}$) oraz **hektar** ($1\ \text{ha}$).
 
