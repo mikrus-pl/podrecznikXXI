@@ -28,6 +28,36 @@ Każde szkolne doświadczenie – nawet bardzo proste, takie jak badanie rozpusz
 | **4. Obserwacje lub pomiary** | **Wyłącznie** to, co widać, słychać, czuć albo pokazuje przyrząd – bez zgadywania przyczyn! | *W pierwszej probówce kryształki zniknęły, a ciecz pozostała klarowna i bezbarwna. W drugiej probówce ciecz zmętniała, a po chwili biały proszek opadł na dno.* |
 | **5. Wnioski (z równaniami reakcji) i uogólnienia** | Wyjaśnienie obserwacji, odpowiedź na cel badania (w razie reakcji chemicznej także jej równanie) oraz szersza reguła. | *Sól kuchenna rozpuszcza się w wodzie, a kreda praktycznie nie. Uogólnienie: różne substancje stałe wykazują różną rozpuszczalność w tym samym rozpuszczalniku.* |
 
+```scene
+model: chemia/plan-doswiadczenia
+title: Obserwacja czy wniosek?
+caption: 'Zdania z doświadczenia z solą i kredą. Stuknij rubrykę, do której pasuje zdanie – przy pomyłce scena powie dlaczego.'
+height: 460
+params: { widok: sortuj, zestaw: sol-kreda }
+controls:
+  - { id: podpowiedz, label: Pytania-podpowiedzi, type: toggle, value: true }
+steps:
+  - title: Dwie osobne rubryki
+    text: 'W opisie doświadczenia obserwacje i wnioski stoją w **osobnych rubrykach**. **Obserwacja** to tylko to, co widać, słychać, czuć albo pokazuje przyrząd.'
+    state: { podpowiedz: true }
+  - title: Wniosek wyjaśnia
+    text: '**Wniosek** mówi, co z obserwacji wynika – np. czy substancja rozpuszcza się w wodzie. Tego nie widać wprost: to wyjaśnienie.'
+    state: { podpowiedz: true }
+  - title: Twoja kolej
+    text: 'Przełóż wszystkie sześć zdań. Spróbuj bez podpowiedzi – w razie kłopotu włącz je przełącznikiem pod sceną.'
+    state: { podpowiedz: false }
+parts:
+  - id: zdanie
+    name: Zdanie do zapisania
+    text: 'Przeczytaj zdanie i zadaj sobie pytanie: czy to **widać** (albo zmierzono), czy to **wyjaśnienie**?'
+  - id: obserwacje
+    name: Obserwacje
+    text: 'Tylko to, co widać, słychać, czuć albo pokazuje przyrząd – bez zgadywania przyczyn.'
+  - id: wnioski
+    name: Wnioski
+    text: 'Wyjaśnienie obserwacji i odpowiedź na cel badania; tu też trafia ogólna reguła (uogólnienie).'
+```
+
 ```callout
 kind: uwaga
 title: Najczęstszy błąd – mylenie obserwacji z wnioskiem!
@@ -37,6 +67,62 @@ text: 'Zdanie **„W probówce pojawiły się pęcherzyki bezbarwnego gazu, a dn
 ## Doświadczenie a eksperyment – hipoteza i zmienne
 
 Kiedy po prostu sprawdzasz, *co się stanie*, gdy wrzucisz kredę do wody, wykonujesz **doświadczenie**. Kiedy jednak zadajesz konkretne pytanie „co od czego zależy?”, stawiasz przewidywanie i świadomie zmieniasz **jeden wybrany czynnik**, prowadzisz **eksperyment naukowy**.
+
+```scene
+model: chemia/plan-doswiadczenia
+title: Plan eksperymentu krok po kroku
+caption: 'Trzy zlewki z solą i stopery. Stukaj numery etapów karty, a przyciskiem Start uruchom pomiar (czas przyspieszony 50 razy). Liczby z lekcji laboratoryjnej.'
+height: 460
+params: { widok: plan }
+controls:
+  - id: porownaj
+    label: Porównuję
+    type: choice
+    options: [{ value: '1-2', label: próby 1 i 2 }, { value: '1-3', label: próby 1 i 3 }]
+    value: '1-2'
+steps:
+  - title: Problem
+    text: 'Eksperyment zaczyna się od **pytania badawczego** – takiego, na które odpowie pomiar. Tu: jak rozdrobnienie soli i mieszanie wpływają na czas jej rozpuszczania?'
+    state: { etap: 1, porownaj: '1-2', wyniki: false }
+  - title: Hipoteza
+    text: '**Hipoteza** to przemyślane przypuszczenie – proponowana odpowiedź na pytanie. Eksperyment ją potwierdzi albo obali.'
+    state: { etap: 2, porownaj: '1-2', wyniki: false }
+  - title: Próba kontrolna i badawcza
+    text: 'Porównujemy dwie zlewki. **Próba kontrolna** to punkt odniesienia. **Próba badawcza** różni się od niej **tylko jedną rzeczą** – tu rozdrobnieniem soli. To **zmienna niezależna**.'
+    state: { etap: 3, porownaj: '1-2', wyniki: false }
+  - title: Co zostaje bez zmian?
+    text: 'Masa soli, objętość wody i jej temperatura są w obu próbach takie same – to **zmienne kontrolowane**.'
+    focus: stale
+    state: { etap: 3, porownaj: '1-2', wyniki: false }
+  - title: Pomiar
+    text: 'Naciśnij **Start**. Stoper mierzy czas rozpuszczania – to **zmienna zależna**, czyli skutek. Zapisujesz tylko to, co widać i co pokazuje stoper.'
+    state: { etap: 4, porownaj: '1-2', wyniki: false }
+  - title: Wniosek
+    text: 'Drobna sól rozpuściła się szybciej: po 135 s zamiast po 240 s. Wniosek odpowiada na pytanie badawcze i mówi, czy hipoteza się potwierdziła.'
+    state: { etap: 5, porownaj: '1-2', wyniki: true }
+  - title: Dwie zmiany naraz
+    text: 'A gdyby porównać próbę 1 z próbą 3? Zmieniło się rozdrobnienie **i** mieszanie. Czas jest krótszy, ale nie wiadomo, co pomogło – takie porównanie nic nie rozstrzyga.'
+    state: { etap: 5, porownaj: '1-3', wyniki: true }
+parts:
+  - id: proba-1
+    name: Próba 1
+    text: 'Grube kryształy soli, bez mieszania. W parze z próbą 2 jest **próbą kontrolną**.'
+  - id: proba-2
+    name: Próba 2
+    text: 'Drobna sól (utarta w moździerzu), bez mieszania. Od próby 1 różni się tylko rozdrobnieniem.'
+  - id: proba-3
+    name: Próba 3
+    text: 'Drobna sól mieszana bagietką. Od próby 1 różni się aż dwiema rzeczami.'
+  - id: stoper
+    name: Stopery
+    text: 'Mierzą czas całkowitego rozpuszczenia soli w sekundach – to **zmienna zależna** (skutek).'
+  - id: stale
+    name: Warunki stałe
+    text: '5 g soli, 50 cm³ wody, 20 °C i takie same zlewki we wszystkich próbach – to **zmienne kontrolowane**.'
+  - id: karta
+    name: Karta eksperymentu
+    text: 'Etapy w kolejności: problem → hipoteza → próby → obserwacje i pomiary → wniosek. Stuknij numer etapu, żeby go przeczytać.'
+```
 
 W eksperymencie dochodzą cztery kluczowe pojęcia, które musisz świetnie rozumieć:
 

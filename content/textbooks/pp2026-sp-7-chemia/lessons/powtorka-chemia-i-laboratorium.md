@@ -55,6 +55,70 @@ Za Tobą pierwszy rozdział chemii w klasie VII! Zanim przejdziesz do sprawdzian
 
 ## Trening przed sprawdzianem
 
+Zacznij od modelu pracowni: najpierw sprzęt, potem znaki ostrzegawcze.
+
+```scene
+model: chemia/piktogramy-i-szklo
+title: 'Przypomnij i sprawdź: sprzęt i znaki'
+caption: 'Najpierw odpowiedz w myślach na pytanie, potem przejdź do następnego kroku i porównaj. Rysunki są schematyczne.'
+height: 460
+params: { widok: szklo, rodzina: 5, tryb: dopasuj }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: szklo, label: sprzęt }, { value: piktogramy, label: piktogramy }]
+    value: szklo
+  - id: rodzina
+    label: Rodzina sprzętu
+    type: choice
+    options: [{ value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }]
+    value: 5
+  - id: tryb
+    label: Piktogramy
+    type: choice
+    options: [{ value: poznaj, label: poznaj }, { value: dopasuj, label: dopasuj }]
+    value: dopasuj
+steps:
+  - title: 'Sprawdź: dwa statywy'
+    text: 'Na stole stoi rodzina 5. Który statyw trzyma probówki pionowo, a który jest wysokim prętem z pierścieniem? Pomyśl, zanim przejdziesz dalej.'
+    state: { widok: szklo, rodzina: 5, wyroznij: '' }
+  - title: Odpowiedź
+    text: 'Niski stojak z otworami to **statyw na probówki**. Wysoki pręt z pierścieniem na ciężkiej podstawie to **statyw laboratoryjny**.'
+    state: { widok: szklo, rodzina: 5, wyroznij: 'statyw-na-probowki,statyw-laboratoryjny' }
+  - title: 'Sprawdź: nad palnikiem'
+    text: 'Na czym postawisz zlewkę nad palnikiem i po co leży tam siatka z wkładem ceramicznym?'
+    state: { widok: szklo, rodzina: 4, wyroznij: '' }
+  - title: Odpowiedź
+    text: 'Na **trójnogu z siatką**. Siatka rozprowadza ciepło płomienia po całym dnie naczynia, więc szkło nie pęka.'
+    state: { widok: szklo, rodzina: 4, wyroznij: 'trojnog' }
+  - title: 'Sprawdź: dziewięć znaków'
+    text: 'Dopasuj wszystkie znaki GHS. Scena podaje opis zagrożenia, a Ty wskazujesz znak. Przy pomyłce scena powie, jaki znak wskazano.'
+    state: { widok: piktogramy, tryb: dopasuj, wyroznij: '' }
+  - title: Najczęstsza pułapka
+    text: 'Dwa płomienie: zwykły **płomień** oznacza substancję łatwopalną, a **płomień nad okręgiem** (okrąg jak litera O od tlenu) – utleniającą, która podsyca ogień.'
+    state: { widok: piktogramy, tryb: dopasuj, wyroznij: '' }
+parts:
+  - id: statyw-na-probowki
+    name: Statyw na probówki
+    text: 'Niski stojak z rzędem otworów – trzyma probówki pionowo.'
+  - id: statyw-laboratoryjny
+    name: Statyw laboratoryjny
+    text: 'Ciężka podstawa i pionowy pręt z pierścieniami, łącznikami i łapami.'
+  - id: trojnog
+    name: Trójnóg z siatką
+    text: 'Podpiera naczynie nad palnikiem; siatka z wkładem ceramicznym rozprowadza ciepło.'
+  - id: palnik
+    name: Palnik laboratoryjny
+    text: 'Daje kontrolowany płomień do ogrzewania naczyń i substancji.'
+  - id: parownica
+    name: Parownica
+    text: 'Porcelanowa – do szybkiego odparowywania wody nad palnikiem.'
+  - id: krystalizator
+    name: Krystalizator
+    text: 'Szklany – do powolnego odparowywania i wzrostu dużych kryształów.'
+```
+
 Przećwicz szybkie skojarzenia na fiszkach z całego działu.
 
 ```flashcards
@@ -109,6 +173,75 @@ answer: |
   2. **Błąd doboru szkła:** zlewka ma tylko orientacyjną podziałkę – do dokładnego odmierzenia $12\ \text{cm}^3$ służy **cylinder miarowy** lub pipeta.
   3. **Błąd BHP przy wąchaniu:** nie pochylamy nosa nad naczyniem – kierujemy opary delikatnym **ruchem wachlującym dłoni**.
   4. **Błąd w opisie doświadczenia:** zdanie „zaszła reakcja i powstał nowy związek” to **wniosek**, a nie obserwacja (obserwacja mówi o zmianie barwy, pojawieniu się gazu, osadu czy zmianie temperatury).
+```
+
+Na koniec treningu – plan eksperymentu i rubryki raportu.
+
+```scene
+model: chemia/plan-doswiadczenia
+title: 'Przypomnij i sprawdź: eksperyment i raport'
+caption: 'Pytanie w jednym kroku, odpowiedź w następnym. Liczby z lekcji laboratoryjnej: 5 g soli w 50 cm³ wody, czas przyspieszony 50 razy.'
+height: 460
+params: { widok: plan, zestaw: powtorka }
+controls:
+  - id: widok
+    label: Widok
+    type: choice
+    options: [{ value: plan, label: eksperyment }, { value: sortuj, label: rubryki raportu }]
+    value: plan
+  - id: porownaj
+    label: Porównuję
+    type: choice
+    options: [{ value: '1-2', label: '1 i 2' }, { value: '2-3', label: '2 i 3' }, { value: '1-3', label: '1 i 3' }]
+    value: '1-3'
+  - { id: podpowiedz, label: Pytania-podpowiedzi, type: toggle, value: false }
+steps:
+  - title: 'Sprawdź: uczciwe porównanie?'
+    text: 'Uczeń porównał próbę 1 z próbą 3 i zapisał: „Mieszanie skraca czas rozpuszczania”. Przyjrzyj się opisom zlewek. Co jest nie tak z tym porównaniem?'
+    state: { widok: plan, etap: 2, porownaj: '1-3', wyniki: true }
+  - title: Odpowiedź
+    text: 'Próby 1 i 3 różnią się **dwiema** rzeczami: rozdrobnieniem i mieszaniem. O samym mieszaniu mówi dopiero para 2 i 3 – różni się tylko nim.'
+    state: { widok: plan, etap: 3, porownaj: '1-3', wyniki: true }
+  - title: 'Sprawdź: co mierzy stoper?'
+    text: 'W parze 2 i 3 stoper mierzy czas rozpuszczania. Czy to zmienna niezależna, zależna czy kontrolowana?'
+    state: { widok: plan, etap: 4, porownaj: '2-3', wyniki: true }
+  - title: Odpowiedź
+    text: 'Stoper mierzy **skutek** – to **zmienna zależna**. Mieszanie, które zmieniasz, to zmienna niezależna, a warunki stałe nad zlewkami – zmienne kontrolowane.'
+    state: { widok: plan, etap: 3, porownaj: '2-3', wyniki: true }
+  - title: 'Sprawdź: rubryki raportu'
+    text: 'Przełóż sześć zdań z różnych doświadczeń do właściwych rubryk: obserwacje albo wnioski.'
+    state: { widok: sortuj, podpowiedz: false }
+  - title: Reguła
+    text: '**Obserwacja** – to, co widać, słychać, czuć albo pokazuje przyrząd. **Wniosek** – wyjaśnienie obserwacji i odpowiedź na pytanie badawcze.'
+    state: { widok: sortuj, podpowiedz: true }
+parts:
+  - id: proba-1
+    name: Próba 1
+    text: 'Grube kryształy, bez mieszania.'
+  - id: proba-2
+    name: Próba 2
+    text: 'Drobna sól, bez mieszania.'
+  - id: proba-3
+    name: Próba 3
+    text: 'Drobna sól, mieszanie bagietką.'
+  - id: stoper
+    name: Stopery
+    text: 'Mierzą czas rozpuszczania – zmienna zależna.'
+  - id: stale
+    name: Warunki stałe
+    text: 'Masa soli, objętość i temperatura wody – zmienne kontrolowane.'
+  - id: karta
+    name: Karta eksperymentu
+    text: 'Problem → hipoteza → próby → obserwacje i pomiary → wniosek.'
+  - id: zdanie
+    name: Zdanie do zapisania
+    text: 'Czy to widać (albo zmierzono), czy to wyjaśnienie?'
+  - id: obserwacje
+    name: Obserwacje
+    text: 'To, co widać, słychać, czuć albo pokazuje przyrząd.'
+  - id: wnioski
+    name: Wnioski
+    text: 'Wyjaśnienie obserwacji i odpowiedź na pytanie badawcze.'
 ```
 
 ## Sprawdź się przed sprawdzianem

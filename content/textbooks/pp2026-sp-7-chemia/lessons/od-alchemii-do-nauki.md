@@ -84,6 +84,49 @@ steps:
 done: Rozumiem przełom Boyle’a
 ```
 
+```scene
+model: chemia/plan-doswiadczenia
+title: Waga Lavoisiera
+caption: 'Zamknięte naczynie z kawałkiem cyny stoi na wadze. Naciśnij Start – metal jest prażony. W modelu ogrzewamy naczynie na wadze; Lavoisier ważył je przed prażeniem i po nim. Liczby są przykładowe.'
+height: 440
+params: { widok: lavoisier }
+controls:
+  - { id: flogiston, label: Co przewidywała teoria flogistonu?, type: toggle, value: false }
+steps:
+  - title: Szczelnie zamknięte naczynie
+    text: 'W szklanym naczyniu jest kawałek **cyny** i powietrze. Naczynie jest zamknięte – nic nie może do niego wejść ani z niego uciec. Waga jest w równowadze.'
+    state: { wyniki: false, flogiston: false }
+  - title: Prażenie
+    text: 'Naciśnij **Start**. Gorący metal pokrywa się matowym, szarobiałym nalotem. Patrz na belkę wagi i na tabelę.'
+    state: { wyniki: false, flogiston: false }
+  - title: Waga nie drgnęła
+    text: 'Belka stoi poziomo: **masa całego zamkniętego naczynia się nie zmieniła**. Zawartość waży 25,00 g przed prażeniem i po nim.'
+    state: { wyniki: true, flogiston: false }
+  - title: Metal jest cięższy
+    text: 'Sam metal z nalotem waży więcej niż przed prażeniem: 12,70 g zamiast 10,00 g. Dokładnie o tyle samo ubyło powietrza – metal połączył się z **tlenem** z powietrza.'
+    focus: tabela
+    state: { wyniki: true, flogiston: false }
+  - title: Koniec flogistonu
+    text: 'Według teorii flogistonu metal przy spalaniu traci „substancję ognia”, więc powinien stać się lżejszy. Pomiar pokazał coś odwrotnego – teorię trzeba było odrzucić.'
+    state: { wyniki: true, flogiston: true }
+parts:
+  - id: waga-szalkowa
+    name: Waga szalkowa
+    text: 'Porównuje masy na dwóch szalkach. Gdy belka stoi poziomo, masy po obu stronach są równe.'
+  - id: naczynie
+    name: Zamknięte naczynie
+    text: 'Szczelnie zamknięte szkło z powietrzem. Nic nie wchodzi i nic nie wychodzi – dlatego masa całości się nie zmienia.'
+  - id: metal
+    name: Cyna
+    text: 'Podczas prażenia łączy się z tlenem z powietrza i pokrywa nalotem. Potem jest cięższa.'
+  - id: odwazniki
+    name: Odważniki
+    text: 'Ciężarki o znanej masie na drugiej szalce.'
+  - id: tabela
+    name: Tabela mas
+    text: 'Masy z modelu: metal 10,00 g → 12,70 g, powietrze w naczyniu 15,00 g → 12,30 g, razem 25,00 g przed prażeniem i po nim.'
+```
+
 Sto lat później **Antoine Lavoisier** (1743–1794) dołożył drugi filar nowoczesnej chemii: **precyzyjne ważenie**. W jego czasach uczeni sądzili, że w przedmiotach palnych siedzi niewidzialna „substancja ognia” zwana *flogistonem*, która ucieka podczas spalania. Lavoisier spalał metale w szczelnie zamkniętych naczyniach i dokładnie ważył wszystko przed reakcją i po niej. Zauważył, że po spaleniu metal nie staje się lżejszy, tylko **cięższy** – ponieważ łączy się z tlenem z powietrza, a masa całego zamkniętego naczynia nie zmienia się ani o ułamek grama!
 
 ```callout

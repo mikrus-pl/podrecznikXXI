@@ -40,6 +40,67 @@ text: '**„Pamiętaj, chemiku młody – wlewaj zawsze kwas do wody!”** Podcz
 
 Na całym świecie obowiązuje jednolity system znakowania substancji niebezpiecznych – **GHS** (Globalnie Zharmonizowany System). Każdy piktogram to **czarny symbol w białym rombie z czerwoną ramką**. Dzięki temu nawet bez znajomości języka na etykiecie od razu widzisz, na co uważać.
 
+```scene
+model: chemia/piktogramy-i-szklo
+title: Dziewięć piktogramów GHS
+caption: 'Klikaj karty, żeby przeczytać, przed czym ostrzega znak i gdzie go spotkasz. Na końcu sprawdź się w trybie „dopasuj”. Rysunki są własne i schematyczne.'
+height: 470
+params: { widok: piktogramy }
+controls:
+  - id: tryb
+    label: Tryb
+    type: choice
+    options: [{ value: poznaj, label: poznaj }, { value: dopasuj, label: dopasuj }]
+    value: poznaj
+steps:
+  - title: Jeden wygląd – dziewięć ostrzeżeń
+    text: 'Każdy znak to **biały romb z czerwoną ramką** i czarny symbol. Romb od razu rzuca się w oczy, a obrazek mówi bez słów, na co uważać.'
+    state: { tryb: poznaj, wyroznij: '' }
+  - title: Ogień i wybuch
+    text: '**Płomień** oznacza substancję łatwopalną (np. aceton). **Wybuchająca bomba** – substancję wybuchową (np. fajerwerki).'
+    state: { tryb: poznaj, wyroznij: 'latwopalne,wybuchowe' }
+  - title: Płomień nad okręgiem to coś innego
+    text: 'Okrąg jak litera **O** od tlenu. Substancja utleniająca sama nie musi się palić, ale **podsyca ogień** – inne materiały płoną przy niej gwałtowniej.'
+    state: { tryb: poznaj, wyroznij: 'latwopalne,utleniajace' }
+  - title: Groźne dla ciała
+    text: '**Krople na dłoń i metal** – substancja żrąca. **Czaszka** – ostra toksyczność. **Wykrzyknik** – działanie drażniące. **Sylwetka z gwiazdą** – choroby, które pojawiają się po długim czasie.'
+    state: { tryb: poznaj, wyroznij: 'zrace,toksyczne,drazniace,zdrowie' }
+  - title: Butla i środowisko
+    text: '**Butla** – gaz pod ciśnieniem: ogrzana butla może pęknąć. **Martwa ryba i drzewo** – substancja truje organizmy w wodzie, więc nie wylewa się jej do zlewu.'
+    state: { tryb: poznaj, wyroznij: 'gaz,srodowisko' }
+  - title: 'Twoja kolej: dopasuj'
+    text: 'Scena podaje opis zagrożenia, a Ty stukasz właściwy znak. Karty stoją teraz w innej kolejności i nie mają podpisów.'
+    state: { tryb: dopasuj, wyroznij: '' }
+parts:
+  - id: ghs-wybuchowe
+    name: Wybuchająca bomba
+    text: 'Substancje **wybuchowe** – mogą wybuchnąć od wstrząsu, tarcia, iskry lub ognia. Np. materiały pirotechniczne, fajerwerki.'
+  - id: ghs-latwopalne
+    name: Płomień
+    text: 'Substancje **łatwopalne** – zapalają się od iskry, płomienia lub gorącej powierzchni. Np. denaturat, aceton (zmywacz do paznokci), benzyna, spraye.'
+  - id: ghs-utleniajace
+    name: Płomień nad okręgiem
+    text: 'Substancje **utleniające** – dostarczają tlenu i gwałtownie wzmacniają pożar. Np. stężony nadtlenek wodoru, wybielacze chlorowe, azotany.'
+  - id: ghs-gaz
+    name: Butla gazowa
+    text: 'Gazy **pod ciśnieniem** – ogrzana butla może się rozerwać, a ulatniający się skroplony gaz może odmrozić skórę. Np. butle z tlenem, gazem turystycznym, azotem.'
+  - id: ghs-zrace
+    name: Krople na dłoń i metal
+    text: 'Substancje **żrące** – powodują poważne oparzenia skóry, trwale uszkadzają oczy i niszczą metale. Np. mocne kwasy, wodorotlenek sodu, żel do udrażniania rur.'
+  - id: ghs-toksyczne
+    name: Czaszka i skrzyżowane piszczele
+    text: '**Ostra toksyczność** – nawet mała ilość połknięta, wdychana albo na skórze może zagrażać życiu. Np. metanol, sole cyjankowe.'
+  - id: ghs-drazniace
+    name: Wykrzyknik
+    text: 'Działanie **drażniące lub szkodliwe** – podrażnia skórę, oczy lub drogi oddechowe, może uczulać. Np. proszki do prania, płyny do mycia szyb, kapsułki do zmywarki.'
+  - id: ghs-zdrowie
+    name: Sylwetka z gwiazdą na piersi
+    text: '**Poważne zagrożenie dla zdrowia** – może powodować długotrwałe choroby narządów, astmę, działać rakotwórczo. Np. rozpuszczalniki organiczne, benzyna, rozcieńczalniki do farb.'
+  - id: ghs-srodowisko
+    name: Martwa ryba i uschnięte drzewo
+    text: 'Zagrożenie dla **środowiska wodnego** – substancja truje organizmy w wodzie, nie wolno jej wylewać do zlewu. Np. wybielacze, środki ochrony roślin, farby.'
+```
+
 | Symbol na piktogramie | Nazwa zagrożenia | Co oznacza i gdzie go spotkasz? |
 | --- | --- | --- |
 | **Wybuchająca bomba** | Substancje wybuchowe | Mogą wybuchnąć pod wpływem wstrząsu, tarcia, iskry lub ognia (np. materiały pirotechniczne, fajerwerki, niektóre odczynniki specjalne). |

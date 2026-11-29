@@ -16,6 +16,121 @@ W kuchni nikt nie kroi chleba łyżką do zupy i nie smaży naleśników w kubku
 
 W szkolnej pracowni spotkasz **26 podstawowych elementów szkła i sprzętu laboratoryjnego**. Zamiast uczyć się długiej listy na pamięć, podzielimy je na **pięć logicznych rodzin** według tego, do czego służą.
 
+```scene
+model: chemia/piktogramy-i-szklo
+title: Stół pracowni – pięć rodzin sprzętu
+caption: 'Wybierz rodzinę i klikaj sprzęt, żeby przeczytać, do czego służy. Rysunki są schematyczne, a rozmiary umowne (nie w jednej skali).'
+height: 460
+params: { widok: szklo }
+controls:
+  - id: rodzina
+    label: Rodzina sprzętu
+    type: choice
+    options: [{ value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }, { value: 4, label: '4' }, { value: 5, label: '5' }]
+    value: 1
+steps:
+  - title: 'Rodzina 1: tu substancje się spotykają'
+    text: 'Probówka, zlewka, dwie kolby, szkiełko zegarkowe i szalka Petriego. W nich **mieszamy, obserwujemy i przeprowadzamy reakcje**. Większość jest ze szkła żaroodpornego.'
+    state: { rodzina: 1, wyroznij: '' }
+  - title: Zlewka czy kolba stożkowa?
+    text: 'Obie mają płaskie dno i kreski z mililitrami. Zlewka jest szeroka i ma dzióbek do przelewania. Kolba stożkowa zwęża się ku górze – można nią kręcić bez rozchlapywania. Ich podziałka jest tylko **orientacyjna**.'
+    state: { rodzina: 1, wyroznij: 'zlewka,kolba-stozkowa' }
+  - title: 'Rodzina 2: pomiary'
+    text: 'Do **dokładnego** odmierzania cieczy służą cylinder miarowy i pipeta. Masę wyznacza waga laboratoryjna, a temperaturę – termometr.'
+    state: { rodzina: 2, wyroznij: 'cylinder-miarowy,pipeta' }
+  - title: 'Rodzina 3: rozdzielanie'
+    text: 'Lejek z bibułą oddziela ciało stałe od cieczy. Rozdzielacz oddziela dwie niemieszające się ciecze – na rysunku olej jest na górze, woda na dole.'
+    state: { rodzina: 3, wyroznij: 'lejek,bibula,rozdzielacz' }
+  - title: Parownica czy krystalizator?
+    text: 'Porcelanowa **parownica** stoi nad palnikiem – woda odparowuje szybko. Szklany **krystalizator** stoi spokojnie w temperaturze pokojowej – kryształy rosną powoli i są duże.'
+    state: { rodzina: 3, wyroznij: 'parownica,krystalizator' }
+  - title: 'Rodzina 4: ogrzewanie'
+    text: 'Palnik daje płomień. Na trójnogu kładzie się siatkę z wkładem ceramicznym – rozprowadza ciepło po dnie naczynia. Łyżeczka do spalań wnosi małą porcję substancji do płomienia.'
+    state: { rodzina: 4, wyroznij: '' }
+  - title: 'Rodzina 5: uchwyty i drobny sprzęt'
+    text: 'Dwa statywy to dwie różne rzeczy: **statyw na probówki** to niski stojak z otworami, a **statyw laboratoryjny** – wysoki pręt z pierścieniem. Bagietka miesza ciecz, szpatułka nabiera proszki.'
+    state: { rodzina: 5, wyroznij: 'statyw-na-probowki,statyw-laboratoryjny' }
+parts:
+  - id: probowka
+    name: Probówka
+    text: 'Wąska szklana rurka zaokrąglona z jednego końca. Do reakcji z małymi ilościami substancji i ogrzewania małych próbek cieczy. Sama nie ustoi – stawia się ją w statywie.'
+  - id: zlewka
+    name: Zlewka
+    text: 'Szerokie naczynie z płaskim dnem i dzióbkiem. Do przygotowywania roztworów, mieszania, przelewania i ogrzewania większych ilości cieczy. Podziałka jest tylko orientacyjna.'
+  - id: kolba-stozkowa
+    name: Kolba stożkowa
+    text: 'Zwana też kolbą Erlenmeyera: szerokie płaskie dno i zwężająca się szyjka. Pozwala mieszać ciecz ruchem okrężnym bez rozchlapywania; zbiera się w niej ciecz podczas sączenia.'
+  - id: kolba-kulista
+    name: Kolba kulista
+    text: 'Kulisty brzuch i długa wąska szyjka. Kulisty kształt najlepiej znosi zmiany temperatury – do równomiernego ogrzewania cieczy i destylacji. Na rysunku stoi na podstawce.'
+  - id: szkielko-zegarkowe
+    name: Szkiełko zegarkowe
+    text: 'Małe, lekko wklęsłe okrągłe szkiełko. Na nim odważa się proszki, ogląda małe próbki albo przykrywa nim zlewkę.'
+  - id: szalka-petriego
+    name: Szalka Petriego
+    text: 'Płaskie, niskie naczynko z nieco większym wieczkiem. Do obserwacji próbek na dużej powierzchni i krystalizacji małych porcji.'
+  - id: cylinder-miarowy
+    name: Cylinder miarowy
+    text: 'Wysoka, wąska rura na stopce z gęstą podziałką. Do **dokładnego** odmierzania cieczy; odczyt na wysokości oczu przy dolnym menisku.'
+  - id: pipeta
+    name: Pipeta
+    text: 'Cienka rurka – z podziałką albo z gumową gruszką (pipeta Pasteura, jak na rysunku). Nabiera i przenosi bardzo małe ilości cieczy, nawet po kropli.'
+  - id: waga
+    name: Waga laboratoryjna
+    text: 'Waga elektroniczna z przyciskiem **TARE** (zerowanie). Substancję waży się na szkiełku zegarkowym albo kartce – po wyzerowaniu wagi.'
+  - id: termometr
+    name: Termometr
+    text: 'Szklana rurka z podziałką w stopniach Celsjusza albo cyfrowa sonda. Mierzy temperaturę cieczy, roztworów i otoczenia.'
+  - id: lejek
+    name: Lejek
+    text: 'Stożek zakończony wąską nóżką. Ułatwia przelewanie do naczyń z wąską szyjką i podtrzymuje sączek podczas sączenia.'
+  - id: bibula
+    name: Bibuła filtracyjna
+    text: 'Porowaty krążek papieru, składany w stożek – **sączek**. Przepuszcza ciecz, a zatrzymuje drobinki osadu.'
+  - id: rozdzielacz
+    name: Rozdzielacz
+    text: 'Naczynie w kształcie gruszki z korkiem u góry i **kranikiem** u dołu. Rozdziela dwie niemieszające się ciecze, np. olej i wodę – dolną warstwę spuszcza się kranikiem.'
+  - id: parownica
+    name: Parownica
+    text: 'Płytka **porcelanowa** miseczka z dzióbkiem. Do szybkiego odparowywania wody z roztworu nad palnikiem.'
+  - id: krystalizator
+    name: Krystalizator
+    text: 'Płaskie, szerokie naczynie ze **szkła** o niskich ściankach. Roztwór powoli paruje w temperaturze pokojowej, a kryształy rosną duże i regularne.'
+  - id: palnik
+    name: Palnik laboratoryjny
+    text: 'Daje kontrolowany płomień – gazowy (np. Bunsena, Teklu) albo spirytusowy. Do bezpiecznego ogrzewania naczyń i substancji.'
+  - id: trojnog
+    name: Trójnóg z siatką
+    text: 'Metalowy pierścień na trzech nogach i siatka z wkładem ceramicznym. Podpiera naczynie nad palnikiem; siatka rozprowadza ciepło i chroni szkło przed pęknięciem.'
+  - id: lyzeczka-do-spalan
+    name: Łyżeczka do spalań
+    text: 'Mała metalowa miseczka na długim drucie. Do ogrzewania i spalania małych porcji substancji stałych, np. siarki lub węgla.'
+  - id: statyw-na-probowki
+    name: Statyw na probówki
+    text: 'Niski stojak z rzędem otworów. Trzyma probówki pionowo – probówka z zaokrąglonym dnem sama nie ustoi.'
+  - id: statyw-laboratoryjny
+    name: Statyw laboratoryjny
+    text: 'Ciężka podstawa i pionowy pręt, na którym mocuje się pierścienie, łączniki i łapy. Trzyma lejki, kolby i rozdzielacze na wybranej wysokości.'
+  - id: lapa-do-probowek
+    name: Łapa do probówek
+    text: 'Drewniany uchwyt działający jak długa klamerka. Trzyma probówkę podczas ogrzewania nad płomieniem – chroni palce przed oparzeniem.'
+  - id: szczypce
+    name: Szczypce
+    text: 'Metalowe kleszcze z wygiętymi końcówkami. Do chwytania i przenoszenia gorących naczyń, np. parownicy.'
+  - id: mozdzierz
+    name: Moździerz z tłuczkiem
+    text: 'Gruba porcelanowa miseczka i porcelanowy tłuczek. Rozciera grudki i kryształy na drobny proszek.'
+  - id: bagietka
+    name: Bagietka
+    text: 'Gładka szklana pałeczka. Miesza ciecze, a podczas sączenia ciecz spływa po niej na sączek bez rozchlapywania.'
+  - id: szpatulka
+    name: Szpatułka
+    text: 'Wąska metalowa łopatka, często z jednej strony w kształcie łyżeczki. Nabiera i przesypuje małe porcje substancji stałych – zamiast palców!'
+  - id: korek
+    name: Korek
+    text: 'Gumowy, korkowy albo szklany, pełny lub z otworem na rurkę. Szczelnie zamyka probówki, kolby i butelki.'
+```
+
 ## Rodzina 1: Naczynia do mieszania, obserwacji i reakcji
 
 To naczynia, w których substancje spotykają się ze sobą. Wiele z nich wykonuje się ze specjalnego **szkła borokrzemowego (żaroodpornego)**, które nie pęka przy ostrożnym podgrzewaniu.
@@ -45,6 +160,48 @@ Nowoczesna chemia opiera się na dokładnych pomiarach – pamiętasz rewolucję
 | **Pipeta** | Cienka szklana rurka (z podziałką lub z jedną kreską) albo pipeta kroplomierzowa (Pasteura) z gumową gruszką. | Precyzyjne nabieranie i przenoszenie bardzo małych objętości cieczy lub odmierzanie jej po kropli. |
 | **Waga laboratoryjna** | Elektroniczna (lub szalkowa) waga o dużej dokładności, z przyciskiem zerowania/tarowania (`TARE`). | Dokładne wyznaczanie masy substancji stałych i naczyń. |
 | **Termometr** | Szklana rurka z podziałką w stopniach Celsjusza ($^\circ\text{C}$) albo cyfrowa sonda temperaturowa. | Pomiar temperatury cieczy, roztworów i otoczenia podczas doświadczeń. |
+
+```scene
+model: fizyka/menzurka
+title: Odczyt cylindra miarowego
+caption: 'Dolewaj wody i zmieniaj wysokość oka. Żółta przerywana linia pokazuje, jak biegnie wzrok. 1 ml = 1 cm³.'
+height: 460
+params: { naczynie: cylinder, kamien: false, dzialka: false }
+controls:
+  - { id: woda, label: Woda, type: slider, min: 10, max: 90, step: 2, value: 50, unit: ml }
+  - { id: oko, label: "Oko: niżej ↔ wyżej", type: slider, min: -1, max: 1, step: 0.1, value: 0 }
+  - { id: odczyt, label: Pokaż odczyt, type: toggle, value: true }
+steps:
+  - title: Gęsta podziałka
+    text: 'Na cylindrze liczby są co 10 ml, a między nimi krótsze kreski co **2 ml**. Dlatego cylinder mierzy dużo dokładniej niż zlewka.'
+    focus: skala
+    state: { woda: 50, oko: 0, odczyt: true }
+  - title: Menisk wklęsły
+    text: 'Powierzchnia wody w wąskim cylindrze wygina się w dół – to **menisk wklęsły**. Objętość odczytujemy przy jego **dolnej granicy**.'
+    focus: menisk
+  - title: Oko za wysoko
+    text: 'Patrzysz z góry. Linia wzroku przecina podziałkę powyżej menisku – odczytujesz za dużo: **56 ml** zamiast 50 ml.'
+    focus: oko
+    camera: [-1.3, 1.4, 3.2]
+    target: [0.45, 1.0, 0.4]
+    state: { oko: 0.9 }
+  - title: Oko na wysokości menisku
+    text: 'Oko jest dokładnie na wysokości menisku, a linia wzroku – pozioma. Odczyt jest poprawny: **50 ml**, czyli $50\ \text{cm}^3$.'
+    focus: oko
+    camera: [-1.3, 1.4, 3.2]
+    target: [0.45, 1.0, 0.4]
+    state: { oko: 0 }
+parts:
+  - id: skala
+    name: Podziałka
+    text: Kreski i liczby na ściance. Liczby są co 10 ml, a najkrótsze kreski co 2 ml.
+  - id: menisk
+    name: Menisk
+    text: Wklęsła powierzchnia wody w wąskim naczyniu. Wynik odczytujemy przy jego **dolnym brzegu**.
+  - id: oko
+    name: Oko i linia wzroku
+    text: 'Oko musi być **na wysokości menisku**. Gdy patrzysz z góry, odczytujesz za dużo, a gdy z dołu – za mało.'
+```
 
 ```callout
 kind: zapamietaj

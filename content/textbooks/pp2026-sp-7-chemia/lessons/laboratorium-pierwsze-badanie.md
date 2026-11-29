@@ -47,6 +47,92 @@ text: |
 
 ## Instrukcja laboratoryjna krok po kroku
 
+```scene
+model: chemia/plan-doswiadczenia
+title: Rozdzielanie mieszaniny soli i piasku
+caption: 'Wybierz etap i naciśnij Start. Lupa pokazuje model drobinowy: drobiny wody są niebieskie, drobiny soli – fioletowe i zielone, ziarno piasku – brązowe. Model nie zachowuje proporcji.'
+height: 460
+params: { widok: rozdzielanie }
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    options: [{ value: 1, label: '1 ważenie' }, { value: 2, label: '2 rozpuszczanie' }, { value: 3, label: '3 sączenie' }, { value: 4, label: '4 odparowanie' }]
+    value: 1
+  - { id: drobiny, label: Lupa – drobiny, type: toggle, value: false }
+steps:
+  - title: Odważenie próbki
+    text: 'Na wadze leży szkiełko zegarkowe, a waga jest wyzerowana przyciskiem **TARE**. Naciśnij **Start** – mieszaniny przybywa aż do **10,0 g**.'
+    state: { etap: 1, drobiny: false }
+  - title: Pod lupą
+    text: 'W powiększeniu widać dwa rodzaje ziarenek: białe kryształki soli i żółtawoszare ziarenka piasku. To mieszanina **niejednorodna**.'
+    state: { etap: 1, drobiny: true, wyniki: true }
+  - title: Rozpuszczanie
+    text: 'Do zlewki z mieszaniną wlewamy $40\ \text{cm}^3$ wody i mieszamy bagietką. Naciśnij **Start**: kryształki soli znikają, a piasek opada na dno.'
+    state: { etap: 2, drobiny: false }
+  - title: Dokąd znika sól?
+    text: 'Sól nie znika naprawdę – rozpada się na drobiny, które rozchodzą się między drobinami wody. Ziarno piasku zostaje w całości. Uruchom etap jeszcze raz i patrz w lupę.'
+    state: { etap: 2, drobiny: true }
+  - title: Sączenie
+    text: 'Ciecz przelewamy po bagietce na sączek w lejku. Piasek zostaje na bibule – to **osad**. Do kolby stożkowej spływa klarowny roztwór soli – **przesącz**.'
+    state: { etap: 3, drobiny: false }
+  - title: Dlaczego sól przechodzi przez bibułę?
+    text: 'Drobiny wody i soli są dużo mniejsze od porów bibuły, więc przez nie przechodzą. Ziarno piasku jest za duże i zostaje na sączku.'
+    state: { etap: 3, drobiny: true }
+  - title: Odparowanie
+    text: 'Przesącz ogrzewamy w parownicy na trójnogu z siatką – w **okularach ochronnych**. Gdy na dnie zostaje wilgotna biała papka, palnik gaśnie: resztę wody odparuje ciepło parownicy.'
+    state: { etap: 4, drobiny: false }
+  - title: Woda odlatuje, sól zostaje
+    text: 'Drobiny wody odlatują jako para, a drobiny soli zbliżają się do siebie i znów tworzą kryształki.'
+    state: { etap: 4, drobiny: true }
+parts:
+  - id: waga
+    name: Waga laboratoryjna
+    text: 'Najpierw kładziemy szkiełko zegarkowe i zerujemy wagę (**TARE**), potem dosypujemy mieszaninę szpatułką.'
+  - id: mieszanina
+    name: Mieszanina soli i piasku
+    text: 'Około 10 g – mniej więcej po połowie soli i piasku. Gołym okiem widać oba składniki.'
+  - id: zlewka
+    name: Zlewka z wodą
+    text: '$40\ \text{cm}^3$ wody odmierzonej cylindrem. Sól się w niej rozpuszcza, piasek – nie.'
+  - id: bagietka
+    name: Bagietka
+    text: 'Mieszamy nią zawartość zlewki, a potem przelewamy ciecz po niej na sączek – bez rozchlapywania.'
+  - id: statyw
+    name: Statyw z pierścieniem
+    text: 'Trzyma lejek nieruchomo nad kolbą.'
+  - id: lejek
+    name: Lejek
+    text: 'Podtrzymuje sączek. Jego nóżka dotyka wewnętrznej ścianki kolby.'
+  - id: bibula
+    name: Sączek z bibuły
+    text: 'Bibuła złożona w stożek. Przepuszcza wodę z rozpuszczoną solą, a zatrzymuje ziarenka piasku.'
+  - id: kolba
+    name: Kolba stożkowa
+    text: 'Zbiera ciecz, która przeszła przez sączek.'
+  - id: osad
+    name: Osad
+    text: 'Wilgotny piasek, który został na bibule.'
+  - id: przesacz
+    name: Przesącz
+    text: 'Klarowny, bezbarwny roztwór soli w kolbie.'
+  - id: parownica
+    name: Parownica
+    text: 'Porcelanowa miseczka – w niej odparowuje woda z przesączu, a zostaje sól.'
+  - id: trojnog
+    name: Trójnóg z siatką
+    text: 'Podpiera parownicę nad palnikiem; siatka rozprowadza ciepło.'
+  - id: palnik
+    name: Palnik
+    text: 'Gaśnie, zanim sól całkiem wyschnie – inaczej gorące kryształki zaczęłyby pryskać.'
+  - id: okulary
+    name: Okulary ochronne
+    text: 'Obowiązkowe przy ogrzewaniu parownicy: pod koniec drobinki gorącej soli mogą odpryskiwać. Gorącą parownicę zdejmuje się szczypcami.'
+  - id: lupa
+    name: Lupa – model drobinowy
+    text: 'Niebieskie kółka to drobiny wody, fioletowe i zielone – drobiny soli, brązowy kształt – ziarno piasku. Proporcje umowne: naprawdę drobiny są miliony razy mniejsze od ziarenka.'
+```
+
 Wykonuj czynności spokojnie, w dokładnie podanej kolejności, notując obserwacje w dzienniku po każdym etapie.
 
 ```steps
@@ -87,6 +173,58 @@ Jeśli nauczyciel rozszerzy lekcję o część eksperymentalną (lub wykonasz t�
 - **Zmienna niezależna (przyczyna):** sposób przygotowania próby (grube kryształy bez mieszania vs drobna sól bez mieszania vs drobna sól z mieszaniem).
 - **Zmienna zależna (skutek):** czas całkowitego rozpuszczenia soli mierzony stoperem w sekundach.
 - **Zmienne kontrolowane:** masa soli ($5{,}0\ \text{g}$), objętość wody ($50\ \text{cm}^3$), temperatura wody ($20^\circ\text{C}$), rozmiar zlewek.
+
+```scene
+model: chemia/plan-doswiadczenia
+title: Trzy próby, jedna zmiana naraz
+caption: 'Wybierz parę prób i naciśnij Start (czas przyspieszony 50 razy). Uczciwa para różni się tylko jedną rzeczą.'
+height: 460
+params: { widok: plan }
+controls:
+  - id: porownaj
+    label: Porównuję
+    type: choice
+    options: [{ value: brak, label: wszystkie }, { value: '1-2', label: '1 i 2' }, { value: '2-3', label: '2 i 3' }, { value: '1-3', label: '1 i 3' }]
+    value: brak
+steps:
+  - title: Trzy zlewki
+    text: 'W każdej zlewce jest $5\ \text{g}$ soli i $50\ \text{cm}^3$ wody o temperaturze $20^\circ\text{C}$. Próby różnią się rozdrobnieniem soli i mieszaniem.'
+    state: { etap: 1, porownaj: brak, wyniki: false }
+  - title: Pomiar
+    text: 'Naciśnij **Start** i patrz na stopery. Czas jest przyspieszony 50 razy – 240 s trwa w modelu niecałe 5 sekund.'
+    state: { etap: 4, porownaj: brak, wyniki: false }
+  - title: Para 1 i 2
+    text: 'Próby 1 i 2 różnią się **tylko rozdrobnieniem** soli. Próba 1 jest kontrolna, próba 2 – badawcza.'
+    state: { etap: 3, porownaj: '1-2', wyniki: true }
+  - title: Wniosek z pary 1 i 2
+    text: 'Rozdrobnienie skraca czas rozpuszczania: z 240 s do 135 s.'
+    state: { etap: 5, porownaj: '1-2', wyniki: true }
+  - title: Para 2 i 3
+    text: 'Próby 2 i 3 różnią się **tylko mieszaniem**: 135 s → 32 s. Mieszanie też skraca czas.'
+    state: { etap: 5, porownaj: '2-3', wyniki: true }
+  - title: A para 1 i 3?
+    text: 'Tu zmieniły się dwie rzeczy naraz. Razem skróciły czas ponad 7 razy, ale z samej tej pary nie da się powiedzieć, która ile pomogła.'
+    state: { etap: 5, porownaj: '1-3', wyniki: true }
+parts:
+  - id: proba-1
+    name: Próba 1
+    text: 'Grube kryształy, bez mieszania – 240 s.'
+  - id: proba-2
+    name: Próba 2
+    text: 'Drobna sól utarta w moździerzu, bez mieszania – 135 s.'
+  - id: proba-3
+    name: Próba 3
+    text: 'Drobna sól, spokojne mieszanie bagietką – 32 s.'
+  - id: stoper
+    name: Stopery
+    text: 'Czas całkowitego rozpuszczenia soli w sekundach – zmienna zależna.'
+  - id: stale
+    name: Zmienne kontrolowane
+    text: 'Masa soli (5,0 g), objętość wody (50 cm³), temperatura (20 °C) i rozmiar zlewek – takie same we wszystkich próbach.'
+  - id: karta
+    name: Karta eksperymentu
+    text: 'Problem → hipoteza → próby → obserwacje i pomiary → wniosek. Stuknij numer etapu, żeby go przeczytać.'
+```
 
 Spójrz na przykładowe wyniki pomiarów uzyskane przez siódmoklasistów i zastanów się, jak wyglądałby ich wykres słupkowy w zeszycie:
 

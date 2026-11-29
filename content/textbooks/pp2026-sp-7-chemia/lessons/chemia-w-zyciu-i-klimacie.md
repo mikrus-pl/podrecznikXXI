@@ -40,6 +40,72 @@ Rano myjesz zęby pastą z fluorem, zakładasz buty z lekkiej pianki, jesz śnia
 
 Osiągnięcia chemii wydłużyły ludzkie życie i ogromnie ułatwiły codzienność. Ale uczciwe myślenie naukowe wymaga zobaczenia **obu stron medalu**. Kiedy ludzie produkują i zużywają substancje bez umiaru albo bez dbania o odpady, skutki dla klimatu i przyrody potrafią być poważne.
 
+Zanim przejdziesz do listy zagrożeń, zobacz na modelu, jak dwutlenek węgla zatrzymuje ciepło przy Ziemi.
+
+```scene
+model: fizyka/efekt-cieplarniany
+title: Jak dwutlenek węgla ogrzewa Ziemię?
+caption: 'Zmieniaj ilość gazów cieplarnianych i patrz na termometr. Model jest uproszczony: jedna warstwa powietrza, fale nie w skali, a sekunda w modelu to wiele lat.'
+height: 480
+controls:
+  - id: gazy
+    label: Gazy cieplarniane
+    type: choice
+    options: [{ value: brak, label: brak }, { value: naturalnie, label: naturalna ilość }, { value: wiecej, label: więcej CO₂ }]
+    value: naturalnie
+  - { id: podczerwien, label: Pokaż promieniowanie cieplne, type: toggle, value: true }
+steps:
+  - title: Światło Słońca
+    text: 'Słońce wysyła światło. Przelatuje ono przez powietrze i ogrzewa lądy i oceany.'
+    focus: slonce
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: false }
+  - title: Ziemia oddaje ciepło
+    text: 'Ogrzana Ziemia sama wysyła niewidzialne **promieniowanie cieplne** (podczerwień) – w modelu dłuższe, szare fale. Część energii ucieka w kosmos.'
+    focus: powierzchnia
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: 'Bez gazów cieplarnianych: −18 °C'
+    text: 'Gdyby powietrze przepuszczało całe promieniowanie cieplne, średnio byłoby na Ziemi około **−18 °C**.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: brak, podczerwien: true }
+  - title: Naturalny koc
+    text: 'Para wodna i **dwutlenek węgla** ($\text{CO}_2$) zatrzymują część promieniowania cieplnego i oddają je także w dół. Dzięki temu średnio jest ok. **+15 °C**.'
+    focus: gazy
+    camera: [0.2, 2.4, 12.4]
+    target: [0.2, 1.75, 0]
+    state: { gazy: naturalnie, podczerwien: true }
+  - title: Więcej CO₂ ze spalania
+    text: 'Spalanie węgla, ropy i gazu ziemnego dokłada do powietrza $\text{CO}_2$. Przez jakiś czas ucieka mniej energii, niż przychodzi – temperatura rośnie aż do nowej, cieplejszej równowagi.'
+    focus: termometr
+    camera: [1.7, 2.0, 9.6]
+    target: [1.7, 1.4, 0]
+    state: { gazy: wiecej, podczerwien: true }
+parts:
+  - id: slonce
+    name: Słońce
+    text: Bardzo gorąca kula gazu. Wysyła energię głównie jako światło widzialne.
+  - id: powierzchnia
+    name: Powierzchnia Ziemi
+    text: Pochłania światło i się nagrzewa. Sama wysyła promieniowanie cieplne – tym więcej, im jest cieplejsza.
+  - id: podczerwien
+    name: Promieniowanie cieplne
+    text: Niewidzialne fale (podczerwień), którymi Ziemia oddaje ciepło. W modelu kolor jest umowny.
+  - id: azot-tlen
+    name: Azot i tlen
+    text: Główne składniki powietrza. Przepuszczają promieniowanie cieplne – nie są gazami cieplarnianymi.
+  - id: gazy
+    name: Gazy cieplarniane
+    text: 'Para wodna, dwutlenek węgla i metan. Zatrzymują część promieniowania cieplnego i oddają je we wszystkie strony – także w dół.'
+  - id: termometr
+    name: Termometr
+    text: Średnia temperatura powierzchni Ziemi. Zmienia się stopniowo, aż energia przychodząca i uciekająca się wyrównają.
+```
+
 **Najważniejsze zagrożenia i wyzwania:**
 - **Zmiana klimatu:** masowe spalanie paliw kopalnych (węgla, ropy naftowej, gazu ziemnego) uwalnia do atmosfery ogromne ilości dwutlenku węgla ($\text{CO}_2$), który wzmacnia efekt cieplarniany i powoduje globalne ocieplenie.
 - **Zanieczyszczenie powietrza (smog):** spalanie złej jakości paliw oraz stare silniki uwalniają tlenki siarki, tlenki azotu i szkodliwe pyły drażniące płuca.
