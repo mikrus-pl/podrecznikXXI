@@ -23,6 +23,53 @@ title: Co to właściwie jest jeden procent?
 text: 'Słowo **procent** pochodzi z łacińskiego *pro centum*, czyli „na sto”. Jeden procent ($1\%$) to po prostu **jedna setna część całości**: $1\% = \frac{1}{100} = 0{,}01$. Cała liczba lub cały obiekt to zawsze $100\% = \frac{100}{100} = 1$.'
 ```
 
+```scene
+model: matematyka/setka-procentow
+title: Sto kratek – procent to setna część
+caption: 'Całość to kwadrat ze 100 kratek, jedna kratka to 1%. Przesuń suwak albo kliknij kratkę – obok ten sam kawałek jako procent, ułamek zwykły i ułamek dziesiętny.'
+height: 440
+controls:
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 35, unit: "%" }
+  - { id: czesci, label: Równe części ułamka, type: toggle, value: true }
+steps:
+  - title: Jedna kratka to 1%
+    text: 'Kwadrat to cała wielkość, czyli $100\%$. Jedna kratka to jedna setna: $1\% = \frac{1}{100} = 0{,}01$.'
+    focus: kratka
+    state: { p: 1, czesci: false }
+  - title: 35 kratek to 35%
+    text: 'Zamalowanych $35$ kratek ze $100$ to $35\% = \frac{35}{100} = 0{,}35$ – ułamek o mianowniku $100$ w przebraniu.'
+    focus: zapis
+    state: { p: 35, czesci: false }
+  - title: Bateria 40%
+    text: 'Napis $40\%$ na baterii to $40$ kratek ze $100$: $\frac{40}{100} = \frac{2}{5} = 0{,}4$, czyli dwie z pięciu równych części.'
+    focus: czesci
+    state: { p: 40, czesci: true }
+  - title: 18 trafień z 24 prób
+    text: 'Ułamek $\frac{18}{24}$ skracamy do $\frac{3}{4}$. Trzy ćwiartki kwadratu to $75$ kratek, czyli $75\%$.'
+    focus: czesci
+    state: { p: 75, czesci: true }
+  - title: Procenty do zapamiętania
+    text: '$50\%$ to połowa kwadratu, $25\%$ – ćwiartka, $10\%$ – jeden wiersz, $5\%$ – pół wiersza. Przesuń suwak i sprawdź każdy z nich.'
+    focus: siatka
+    state: { p: 10, czesci: true }
+parts:
+  - id: siatka
+    name: Całość = 100%
+    text: 'Cały kwadrat to $100\%$, czyli $1$. Jest podzielony na $100$ jednakowych kratek.'
+  - id: kratka
+    name: Jedna kratka = 1%
+    text: '$1\% = \frac{1}{100} = 0{,}01$ – jedna setna całości.'
+  - id: zamalowane
+    name: Zamalowane kratki
+    text: 'Tyle kratek ze $100$, ile procent. Kliknij kratkę, żeby ustawić procent.'
+  - id: czesci
+    name: Równe części
+    text: 'Grube linie dzielą kwadrat na tyle równych części, ile ma mianownik ułamka skróconego (np. $75\% = \frac{3}{4}$ – cztery ćwiartki).'
+  - id: zapis
+    name: Trzy zapisy
+    text: 'Ten sam kawałek jako procent, ułamek zwykły i ułamek dziesiętny.'
+```
+
 Wyobraź sobie kwadrat podzielony na $100$ jednakowych kratek. Każda pojedyncza kratka to dokładnie $1\%$. Jeśli zamalujesz $35$ kratek, masz $35\% = \frac{35}{100} = 0{,}35$. To znaczy, że **procent to po prostu ułamek o mianowniku $100$ w przebraniu** – ze znakiem $\%$ zamiast kreski ułamkowej i liczby $100$ pod spodem!
 
 ### Szybkie przechodzenie między procentem a ułamkiem
@@ -79,6 +126,55 @@ $$
 40\% \text{ z } 5000 = 0{,}4 \cdot 5000 = 2000\ \text{mAh}
 $$
 
+```scene
+model: matematyka/klocki-rabatu
+title: 15% z 240 zł – z klocków
+caption: 'Kwota to pasek = 100%, pocięty na 10 klocków po 10%. Ustaw procent: wybrane klocki świecą od prawego końca, a pod paskiem jeden klocek w powiększeniu.'
+height: 440
+controls:
+  - { id: cena, label: Kwota, type: slider, min: 10, max: 400, step: 10, value: 240, unit: zł }
+  - { id: p, label: Procent, type: slider, min: 0, max: 100, step: 1, value: 15, unit: "%" }
+steps:
+  - title: 240 zł to 100%
+    text: 'Cała kwota to pasek, czyli $100\%$. Tniemy go na $10$ równych klocków – każdy to $10\%$, czyli $240 : 10 = 24\ \text{zł}$.'
+    focus: pasek
+    state: { cena: 240, p: 0 }
+  - title: 10% to jeden klocek
+    text: '$10\%$ z $240\ \text{zł}$ to jeden klocek: $24\ \text{zł}$. Wystarczy przesunąć przecinek o jedno miejsce w lewo.'
+    focus: klocek-10
+    state: { cena: 240, p: 10 }
+  - title: 5% to pół klocka
+    text: 'Połowa klocka to $5\%$: $24 : 2 = 12\ \text{zł}$.'
+    focus: lupa
+    state: { cena: 240, p: 15 }
+  - title: 15% = 10% + 5%
+    text: 'Razem $24 + 12 = 36\ \text{zł}$. Rachunkowo wychodzi to samo: $0{,}15 \cdot 240 = 36\ \text{zł}$.'
+    focus: rachunek
+    state: { cena: 240, p: 15 }
+  - title: Twoja kolej
+    text: 'Ile to $35\%$ z $240\ \text{zł}$? Złóż wynik w pamięci z $3$ klocków i połówki, a potem ustaw suwak procentu i sprawdź.'
+    state: { cena: 240, p: 0 }
+parts:
+  - id: pasek
+    name: Kwota = 100%
+    text: 'Cały pasek to cała kwota, czyli $100\%$. Jest pocięty na $10$ równych klocków po $10\%$.'
+  - id: klocek-10
+    name: Klocki 10%
+    text: 'Jeden klocek to $10\%$, czyli jedna dziesiąta kwoty: dzielimy przez $10$.'
+  - id: klocek-5
+    name: Klocek 5%
+    text: '$5\%$ to połowa klocka $10\%$.'
+  - id: klocek-1
+    name: Klocki 1%
+    text: '$1\%$ to dziesiąta część klocka $10\%$, czyli kwota podzielona przez $100$.'
+  - id: lupa
+    name: Klocek w powiększeniu
+    text: 'Jeden klocek $10\%$ pocięty na pół (dwa razy po $5\%$) i na dziesięć cienkich pasków (po $1\%$).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Procent rozłożony na klocki i ten sam rozkład w złotówkach.'
+```
+
 A ile wynosi $15\%$ z $240\ \text{zł}$? Możesz wybrać jedną z dwóch równie dobrych dróg:
 
 - **Rachunkowo:** $0{,}15 \cdot 240 = 36\ \text{zł}$.
@@ -89,6 +185,54 @@ A ile wynosi $15\%$ z $240\ \text{zł}$? Możesz wybrać jedną z dwóch równie
 To najważniejszy filar, przy którym łatwo o pośpiech.
 
 *Przykład z hulajnogą:* Na promocji wpłacasz zaliczkę $360\ \text{zł}$, która stanowi $40\%$ ceny całej hulajnogi. Ile kosztuje cała hulajnoga?
+
+```scene
+model: matematyka/punkty-procentowe
+title: Szukamy całości – zejdź do 1%
+caption: 'Górny pasek to szukana całość (100%), dolny – część, którą znamy. Fioletowy pasek to 1%. Suwak „Krok rozwiązania” prowadzi od 1% do całości i sprawdzenia.'
+height: 440
+params: { tryb: cofanie, znany: 40, wartosc: 360, nazwaCalosci: 'cena hulajnogi', nazwaZnana: 'zaliczka', zmianaOpis: '' }
+controls:
+  - { id: etap, label: Krok rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 3 }
+steps:
+  - title: 40% to 360 zł
+    text: 'Zaliczka $360\ \text{zł}$ to $40\%$ ceny – $4$ klocki po $10\%$. Całej ceny ($100\%$) jeszcze nie znamy.'
+    focus: znane
+    state: { etap: 0 }
+  - title: Najpierw 1%
+    text: 'Dzielimy przez $40$: $1\% \to 360 : 40 = 9\ \text{zł}$ – cienki fioletowy pasek.'
+    focus: jeden-procent
+    state: { etap: 1 }
+  - title: Potem 100%
+    text: 'Sto takich pasków: $100\% \to 9 \cdot 100 = 900\ \text{zł}$. Krócej: $360 : 0{,}4 = 900\ \text{zł}$.'
+    focus: calosc
+    state: { etap: 2 }
+  - title: Sprawdzenie w przód
+    text: '$0{,}4 \cdot 900 = 360\ \text{zł}$ – zgadza się. Całość jest ponad dwa razy większa od zaliczki, jak trzeba.'
+    focus: sprawdzenie
+    state: { etap: 3 }
+  - title: 12% trasy to 42 km
+    text: 'Ten sam sposób: $1\% \to 42 : 12 = 3{,}5\ \text{km}$.'
+    focus: jeden-procent
+    state: { znany: 12, wartosc: 42, jedn: km, nazwaCalosci: 'cała trasa', nazwaZnana: 'znany odcinek', etap: 1 }
+  - title: Cała trasa
+    text: '$100\% \to 3{,}5 \cdot 100 = 350\ \text{km}$, a sprawdzenie: $0{,}12 \cdot 350 = 42\ \text{km}$.'
+    focus: sprawdzenie
+    state: { znany: 12, wartosc: 42, jedn: km, nazwaCalosci: 'cała trasa', nazwaZnana: 'znany odcinek', etap: 3 }
+parts:
+  - id: calosc
+    name: Całość = 100%
+    text: 'Szukana wielkość. Pasek ma $10$ klocków po $10\%$; wypełnia się, gdy policzymy $100\%$.'
+  - id: znane
+    name: Znana część
+    text: 'Ta część, którą podaje zadanie – w tej samej skali co całość.'
+  - id: jeden-procent
+    name: Jeden procent
+    text: 'Znaną kwotę dzielimy przez liczbę procentów: tak dostajemy $1\%$.'
+  - id: sprawdzenie
+    name: Rachunek i sprawdzenie
+    text: '$1\% \cdot 100 = 100\%$, a na koniec liczymy procent z wyniku i porównujemy z danymi.'
+```
 
 Nie znamy całości ($100\%$), ale wiemy, ile wynosi jej $40\%$. Możemy policzyć to na **dwa niezawodne sposoby** – warto opanować oba!
 

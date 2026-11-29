@@ -29,6 +29,53 @@ Zanim zasiądziesz do sprawdzianu, zbierzmy w jednym miejscu wszystkie narzędzi
 
 ## Pięć najsłynniejszych pułapek rozdziału – sprawdź, czy w nie nie wpadasz!
 
+```scene
+model: matematyka/punkty-procentowe
+title: Trzy pułapki – przypomnij i sprawdź
+caption: 'W każdej parze kroków najpierw pytanie, potem rozwiązanie. Zanim przejdziesz dalej, policz w pamięci albo na kartce. Suwak „Krok rozwiązania” odsłania rachunek po kawałku.'
+height: 460
+params: { tryb: cofanie, znany: 80, wartosc: 240, nazwaCalosci: 'cena przed obniżką', nazwaZnana: 'po obniżce o 20%' }
+controls:
+  - { id: etap, label: Krok rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 0 }
+steps:
+  - title: 'Przypomnij: cena sprzed obniżki'
+    text: 'Po obniżce o $20\%$ buty kosztują $240\ \text{zł}$. Ile kosztowały przed obniżką? Policz, zanim przejdziesz dalej.'
+    focus: znane
+    state: { tryb: cofanie, etap: 0 }
+  - title: Sprawdź
+    text: '$240\ \text{zł}$ to $80\%$ starej ceny: $1\% = 3\ \text{zł}$, więc $100\% = 300\ \text{zł}$. Krócej: $240 : 0{,}8 = 300\ \text{zł}$ – dzielimy przez mnożnik.'
+    focus: sprawdzenie
+    state: { tryb: cofanie, etap: 3 }
+  - title: 'Przypomnij: +20%, potem −20%'
+    text: 'Cena $100\ \text{zł}$ rośnie o $20\%$, a potem spada o $20\%$. Czy wraca do $100\ \text{zł}$?'
+    state: { tryb: zmiany, p: 20, kolejnosc: podwyzka, kolumny: 'start;po podwyżce;po obniżce', etap: 1 }
+  - title: Sprawdź
+    text: 'Nie: $100 \cdot 1{,}2 \cdot 0{,}8 = 96\ \text{zł}$. Obniżkę liczymy od $120\ \text{zł}$, a kolejne mnożniki się mnożą.'
+    focus: roznica
+    state: { tryb: zmiany, p: 20, kolejnosc: podwyzka, kolumny: 'start;po podwyżce;po obniżce', etap: 2 }
+  - title: 'Przypomnij: punkty procentowe'
+    text: 'Bezrobocie spadło z $8\%$ do $6\%$. O ile punktów procentowych, a o ile procent?'
+    focus: przed
+    state: { tryb: pp, przyklad: '8-6', etap: 0 }
+  - title: Sprawdź
+    text: 'Różnica $8 - 6 = 2$ punkty procentowe, a względnie $\frac{2}{8} = 25\%$ – bazą jest stara wartość.'
+    focus: wzgledna
+    state: { tryb: pp, przyklad: '8-6', etap: 2 }
+parts:
+  - id: calosc
+    name: Stara cena = 100%
+    text: 'Bazą przy obniżce jest cena przed zmianą.'
+  - id: znane
+    name: Cena po obniżce
+    text: 'Po obniżce o $20\%$ zostaje $80\%$ starej ceny.'
+  - id: jeden-procent
+    name: Jeden procent
+    text: 'Znaną kwotę dzielimy przez liczbę procentów, które stanowi.'
+  - id: sprawdzenie
+    name: Rachunek i sprawdzenie
+    text: 'Cofając zmianę, dzielimy przez mnożnik – a potem sprawdzamy w przód.'
+```
+
 ```callout
 kind: uwaga
 title: Pułapka 1 – Cofanie obniżki przez dodanie tego samego procentu
@@ -45,6 +92,49 @@ text: 'Podwyżka o $20\%$ i obniżka o $20\%$ NIE wraca do $100\%$ ($1{,}2 \cdot
 kind: uwaga
 title: Pułapka 3 – Mylenie procentu z punktem procentowym
 text: 'Spadek bezrobocia z $8\%$ do $6\%$ to spadek o **$2$ punkty procentowe**, ale o **$25\%$** (bo $\frac{2}{8} = 25\%$). Zawsze pilnuj, o co pyta zadanie: o $\text{p.p.}$ czy o $\%$!'
+```
+
+```scene
+model: matematyka/lokata-i-podatek
+title: Podatek od lokaty – przypomnij i sprawdź
+caption: 'Najpierw pytanie, potem odpowiedź. Fioletowy kawałek to podatek od samych odsetek, zielony – to, co zostaje na rękę.'
+height: 440
+params: { tryb: lokata, kapital: 5000, stopa: 6 }
+controls:
+  - { id: etap, label: Krok, type: slider, min: 0, max: 4, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: od czego jest podatek?'
+    text: 'Lokata $5000\ \text{zł}$ na rok, $6\%$ w skali roku. Bank dopisuje $300\ \text{zł}$ odsetek. Od której kwoty liczymy podatek $19\%$: od $5000\ \text{zł}$ czy od $300\ \text{zł}$?'
+    focus: odsetki
+    state: { etap: 1 }
+  - title: Sprawdź
+    text: 'Tylko od odsetek: $0{,}19 \cdot 300 = 57\ \text{zł}$. Kapitał wraca w całości.'
+    focus: podatek
+    state: { etap: 2 }
+  - title: 'Przypomnij: ile na rękę?'
+    text: 'Ile wynoszą odsetki netto i ile wypłacimy po roku? Spróbuj jednym mnożeniem.'
+    focus: kapital
+    state: { etap: 2 }
+  - title: Sprawdź
+    text: '$300 \cdot 0{,}81 = 243\ \text{zł}$ na rękę, a po roku $5000 + 243 = 5243\ \text{zł}$.'
+    focus: rachunek
+    state: { etap: 4 }
+parts:
+  - id: kapital
+    name: Kapitał
+    text: 'Wpłacone pieniądze – wracają w całości, bez podatku.'
+  - id: odsetki
+    name: Odsetki brutto
+    text: 'Procent kapitału dopisany przez bank, jeszcze przed podatkiem.'
+  - id: podatek
+    name: Podatek 19%
+    text: 'Pobierany wyłącznie od odsetek.'
+  - id: netto
+    name: Odsetki netto
+    text: '$81\%$ odsetek brutto.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Odsetki brutto, podatek, odsetki netto i kwota do wypłaty.'
 ```
 
 ```callout

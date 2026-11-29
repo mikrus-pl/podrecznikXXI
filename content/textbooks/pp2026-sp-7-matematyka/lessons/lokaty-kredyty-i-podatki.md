@@ -31,6 +31,65 @@ text: 'Podatek Belki jest pobierany **wyłącznie od zarobionych odsetek**, NIGD
 
 Policzmy konkretny przykład: **Wpłacamy $5000\ \text{zł}$ na roczną lokatę z oprocentowaniem $6\%$ w skali roku. Ile pieniędzy odbierzemy po roku?**
 
+```scene
+model: matematyka/lokata-i-podatek
+title: Lokata 5000 zł na 6% – co zabiera podatek?
+caption: 'U góry kapitał i odsetki w prawdziwej skali, niżej odsetki w powiększeniu. Podatek (fioletowy) bierze 19% samych odsetek – kapitał zostaje nietknięty.'
+height: 460
+params: { tryb: lokata }
+controls:
+  - { id: kapital, label: Kapitał, type: slider, min: 1000, max: 10000, step: 500, value: 5000, unit: zł }
+  - { id: stopa, label: Oprocentowanie w skali roku, type: slider, min: 1, max: 8, step: 0.5, value: 6, unit: "%" }
+  - id: miesiace
+    label: Czas lokaty
+    type: choice
+    value: 12
+    options:
+      - { value: 12, label: rok }
+      - { value: 6, label: pół roku }
+  - { id: etap, label: Krok, type: slider, min: 0, max: 4, step: 1, value: 4 }
+steps:
+  - title: 'Kapitał: 5000 zł'
+    text: 'Wpłacamy $5000\ \text{zł}$ – to **kapitał**. Po roku wróci do nas w całości.'
+    focus: kapital
+    state: { kapital: 5000, stopa: 6, miesiace: 12, etap: 0 }
+  - title: Odsetki brutto
+    text: 'Bank dopisuje $6\%$ kapitału: $0{,}06 \cdot 5000 = 300\ \text{zł}$. Na tle kapitału to cienki pasek, więc niżej widać go w powiększeniu.'
+    focus: odsetki
+    state: { kapital: 5000, stopa: 6, miesiace: 12, etap: 1 }
+  - title: Podatek tylko od odsetek
+    text: '$19\%$ z $300\ \text{zł}$ to $57\ \text{zł}$ – ta część odjeżdża do urzędu skarbowego. Kapitału podatek nie dotyka.'
+    focus: podatek
+    state: { kapital: 5000, stopa: 6, miesiace: 12, etap: 2 }
+  - title: Odsetki netto
+    text: 'Zostaje $81\%$ odsetek: $300 - 57 = 243\ \text{zł}$ (albo od razu $300 \cdot 0{,}81$).'
+    focus: netto
+    state: { kapital: 5000, stopa: 6, miesiace: 12, etap: 3 }
+  - title: Po roku
+    text: '$5000 + 243 = 5243\ \text{zł}$ – tyle wypłacimy z banku.'
+    focus: rachunek
+    state: { kapital: 5000, stopa: 6, miesiace: 12, etap: 4 }
+  - title: Tylko pół roku
+    text: '„$6\%$ w skali roku” to $6\%$ za pełne $12$ miesięcy. Za pół roku: $3\%$, czyli $150\ \text{zł}$ brutto i $150 \cdot 0{,}81 = 121{,}50\ \text{zł}$ na rękę.'
+    state: { kapital: 5000, stopa: 6, miesiace: 6, etap: 4 }
+parts:
+  - id: kapital
+    name: Kapitał
+    text: 'Pieniądze wpłacone na lokatę. Wracają w całości – podatek ich nie dotyczy.'
+  - id: odsetki
+    name: Odsetki brutto
+    text: 'Wynagrodzenie od banku: procent kapitału za dany czas, jeszcze przed podatkiem.'
+  - id: podatek
+    name: Podatek od zysków (19%)
+    text: 'Bank pobiera $19\%$ **samych odsetek** i przekazuje je do urzędu skarbowego.'
+  - id: netto
+    name: Odsetki netto
+    text: 'To, co zostaje na rękę: $81\%$ odsetek brutto.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Kolejne kroki: odsetki brutto, podatek, odsetki netto i kwota do wypłaty.'
+```
+
 ```steps
 title: 'Lokata 5000 zł na 6% w skali roku – krok po kroku'
 steps:
@@ -61,6 +120,64 @@ title: Całkowity koszt kredytu
 text: '**Całkowity koszt kredytu** to suma wszystkich dodatkowych pieniędzy, jakie oddajesz ponad pożyczoną kwotę: $\text{całkowity koszt kredytu} = \text{suma wszystkich rat i opłat} - \text{pożyczona kwota}$.'
 ```
 
+```scene
+model: matematyka/lokata-i-podatek
+title: Ile naprawdę kosztuje zakup na raty?
+caption: 'Każdy jasny klocek to jedna rata, fioletowe – opłaty i odsetki. Niebieska linia to cena gotówką (albo pożyczona kwota). Kliknij ratę albo przesuń suwak, żeby wpłacać raty po kolei.'
+height: 460
+params: { tryb: kredyt }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: smartfon
+    options:
+      - { value: smartfon, label: smartfon na raty }
+      - { value: pozyczka, label: pożyczka z prowizją }
+  - { id: zaplacone, label: Wpłacone raty, type: slider, min: 0, max: 12, step: 1, value: 12 }
+steps:
+  - title: 'Gotówką: 2400 zł'
+    text: 'Smartfon kosztuje $2400\ \text{zł}$, gdy płacisz od razu. Niebieska linia zaznacza tę cenę.'
+    focus: cena-gotowka
+    state: { przyklad: smartfon, zaplacone: 0 }
+  - title: Rata po racie
+    text: 'Każda rata to $225\ \text{zł}$. Po $6$ ratach wpłacono $6 \cdot 225 = 1350\ \text{zł}$.'
+    focus: raty
+    state: { przyklad: smartfon, zaplacone: 6 }
+  - title: 11. rata przekracza cenę
+    text: 'Po $11$ ratach suma ($2475\ \text{zł}$) jest już większa niż cena gotówką – a została jeszcze jedna rata.'
+    focus: raty
+    state: { przyklad: smartfon, zaplacone: 11 }
+  - title: Całkowity koszt kredytu
+    text: '$12 \cdot 225 = 2700\ \text{zł}$. To, co wystaje za niebieską linię, to **całkowity koszt kredytu**: $2700 - 2400 = 300\ \text{zł}$, czyli $12{,}5\%$ ceny.'
+    focus: koszt
+    state: { przyklad: smartfon, zaplacone: 12 }
+  - title: Pożyczka z prowizją
+    text: 'Bank pożycza $4000\ \text{zł}$. Prowizja $5\%$ to $200\ \text{zł}$, odsetki – $320\ \text{zł}$. Fioletowe kawałki to całkowity koszt kredytu: $520\ \text{zł}$.'
+    focus: oplaty
+    state: { przyklad: pozyczka, zaplacone: 12 }
+  - title: Dwanaście równych rat
+    text: 'Do oddania $4520\ \text{zł}$ w $12$ równych ratach: $4520 : 12 \approx 376{,}67\ \text{zł}$.'
+    focus: rachunek
+    state: { przyklad: pozyczka, zaplacone: 12 }
+parts:
+  - id: cena-gotowka
+    name: Cena gotówką
+    text: 'Tyle kosztuje towar przy płatności od razu (w pożyczce: kwota, którą dostajemy z banku).'
+  - id: raty
+    name: Raty
+    text: 'Jedna rata = jeden klocek. Kliknij ratę, żeby zobaczyć, ile wpłacono do tej pory.'
+  - id: oplaty
+    name: Opłaty i odsetki
+    text: 'Prowizja i odsetki – pieniądze oddawane ponad pożyczoną kwotę.'
+  - id: koszt
+    name: Całkowity koszt kredytu
+    text: 'Suma wszystkich rat i opłat minus pożyczona kwota (albo cena gotówką).'
+  - id: rachunek
+    name: Rachunek
+    text: 'Suma rat, koszt kredytu i jego procent ceny.'
+```
+
 Sprawdźmy dwie bardzo częste sytuacje z życia:
 
 1. **Zakup na raty w sklepie:** Smartfon kosztuje $2400\ \text{zł}$ przy płatności od razu. Sklep proponuje $12$ równych rat po $225\ \text{zł}$.
@@ -85,6 +202,57 @@ W Polsce obowiązują trzy główne stawki podatku VAT:
 | **$8\%$** (obniżona) | leki, posiłki w restauracji, niektóre usługi remontowe | $\cdot 1{,}08$ | $: 1{,}08$ |
 | **$5\%$** (najniższa) | podstawowa żywność (chleb, mleko, owoce), książki | $\cdot 1{,}05$ | $: 1{,}05$ |
 
+```scene
+model: matematyka/punkty-procentowe
+title: Z brutto na netto – baza to cena netto
+caption: 'Górny pasek to cena netto (100%), dolny – cena brutto z VAT w tej samej skali. Fioletowy pasek to 1%. Przełącznik pokazuje pułapkę „odejmij 23% od ceny brutto”.'
+height: 460
+params: { tryb: cofanie, znany: 123, wartosc: 369, nazwaCalosci: 'cena netto', nazwaZnana: 'cena brutto (VAT 23%)', zmianaOpis: '+23% VAT' }
+controls:
+  - { id: etap, label: Krok rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 3 }
+  - { id: pulapka, label: Pokaż pułapkę, type: toggle, value: false }
+steps:
+  - title: Netto to 100%
+    text: 'Bazą jest zawsze **cena netto** – bez podatku. VAT $23\%$ dokłada się do niej, więc cena brutto to $123\%$ ceny netto.'
+    focus: calosc
+    state: { etap: 0, pulapka: false }
+  - title: 'Głośnik: 369 zł brutto'
+    text: '$369\ \text{zł}$ to $123\%$ – pasek wystaje za linię $100\%$ o kawałek VAT.'
+    focus: znane
+    state: { etap: 0, pulapka: false }
+  - title: 'Pułapka: −23% od brutto'
+    text: 'Odjęcie $23\%$ od $369\ \text{zł}$ daje $284{,}13\ \text{zł}$ – za mało, bo $23\%$ policzono od ceny brutto, a nie od netto.'
+    focus: pulapka
+    state: { etap: 0, pulapka: true }
+  - title: Przez 1% do ceny netto
+    text: '$1\% = 369 : 123 = 3\ \text{zł}$, więc cena netto to $300\ \text{zł}$ (krócej: $369 : 1{,}23$). Sam VAT: $369 - 300 = 69\ \text{zł}$.'
+    focus: calosc
+    state: { etap: 2, pulapka: false }
+  - title: Sprawdzenie
+    text: '$300 \cdot 1{,}23 = 369\ \text{zł}$ – zgadza się.'
+    focus: sprawdzenie
+    state: { etap: 3, pulapka: false }
+  - title: Książka z VAT 5%
+    text: 'Brutto $42\ \text{zł}$ to $105\%$ ceny netto: $42 : 1{,}05 = 40\ \text{zł}$, a VAT to $2\ \text{zł}$.'
+    state: { znany: 105, wartosc: 42, nazwaZnana: 'cena brutto (VAT 5%)', zmianaOpis: '+5% VAT', etap: 3, pulapka: false }
+parts:
+  - id: calosc
+    name: Cena netto = 100%
+    text: 'Cena bez podatku VAT. Od niej liczymy procent podatku.'
+  - id: znane
+    name: Cena brutto
+    text: 'Cena z VAT: przy stawce $23\%$ to $123\%$ ceny netto.'
+  - id: jeden-procent
+    name: Jeden procent
+    text: 'Cenę brutto dzielimy przez $123$ – dostajemy $1\%$ ceny netto.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Odejmowanie $23\%$ od ceny brutto liczy podatek od złej bazy.'
+  - id: sprawdzenie
+    name: Rachunek i sprawdzenie
+    text: 'Z brutto na netto dzielimy przez $1{,}23$, a na koniec sprawdzamy mnożeniem.'
+```
+
 Najważniejsza zasada: **ceną bazową ($100\%$) jest ZAWSZE cena netto!**
 
 - **Z netto na brutto:** Laptop kosztuje $2000\ \text{zł}$ netto (VAT $23\%$).
@@ -101,6 +269,56 @@ Podobnie dla książki za $42\ \text{zł}$ brutto (VAT $5\%$): cena netto to $42
 Osoby pracujące płacą **podatek dochodowy PIT** od swojego rocznego dochodu. W podstawowej skali podatkowej w Polsce obowiązuje bardzo ważna rzecz – **kwota wolna od podatku**, która wynosi **$30\,000\ \text{zł}$** rocznie. Oznacza to, że od pierwszych $30\,000\ \text{zł}$ dochodu nie płaci się podatku PIT wcale!
 
 Dla dochodów pomiędzy $30\,000\ \text{zł}$ a $120\,000\ \text{zł}$ rocznie stawka podatku wynosi **$12\%$ od nadwyżki ponad $30\,000\ \text{zł}$**:
+
+```scene
+model: matematyka/lokata-i-podatek
+title: Kwota wolna i podatek od nadwyżki
+caption: 'Pasek to roczny dochód na osi złotych. Fioletowy pasek na dole to podatek: jego wysokość to stawka (12% albo 32%), więc jego pole odpowiada kwocie podatku. Uproszczony model z lekcji (bez składek i ulg).'
+height: 440
+params: { tryb: pit }
+controls:
+  - { id: dochod, label: Dochód roczny, type: slider, min: 0, max: 150000, step: 5000, value: 75000, unit: zł }
+  - { id: etap, label: Krok, type: slider, min: 0, max: 2, step: 1, value: 2 }
+steps:
+  - title: Dochód pani Marty
+    text: 'Pani Marta osiągnęła w roku $75\,000\ \text{zł}$ dochodu do opodatkowania. Pasek to cały ten dochód.'
+    state: { dochod: 75000, etap: 0 }
+  - title: Kwota wolna
+    text: 'Pierwsze $30\,000\ \text{zł}$ to **kwota wolna** – od tej części podatek wynosi $0\ \text{zł}$.'
+    focus: kwota-wolna
+    state: { dochod: 75000, etap: 1 }
+  - title: Nadwyżka
+    text: 'Opodatkowana jest tylko nadwyżka: $75\,000 - 30\,000 = 45\,000\ \text{zł}$.'
+    focus: nadwyzka
+    state: { dochod: 75000, etap: 1 }
+  - title: 12% od nadwyżki
+    text: 'Fioletowy pasek ma wysokość $12\%$ paska dochodu: $0{,}12 \cdot 45\,000 = 5400\ \text{zł}$ podatku.'
+    focus: podatek-pit
+    state: { dochod: 75000, etap: 2 }
+  - title: Ponad 120 000 zł
+    text: 'Stawka $32\%$ dotyczy **tylko** części ponad $120\,000\ \text{zł}$ – pasek podatku pod resztą dochodu się nie zmienia. Dlatego wyższy dochód zawsze zostawia więcej na rękę.'
+    focus: prog
+    state: { dochod: 140000, etap: 2 }
+  - title: Twoja kolej
+    text: 'Ile podatku zapłaci osoba z dochodem $35\,000\ \text{zł}$? Policz, a potem przesuń suwak „Krok” i sprawdź.'
+    state: { dochod: 35000, etap: 0 }
+parts:
+  - id: kwota-wolna
+    name: Kwota wolna
+    text: 'Pierwsze $30\,000\ \text{zł}$ dochodu w roku – bez podatku.'
+  - id: nadwyzka
+    name: Nadwyżka do 120 000 zł
+    text: 'Część dochodu ponad kwotę wolną – od niej podatek $12\%$.'
+  - id: prog
+    name: Próg 120 000 zł
+    text: 'Od części dochodu ponad $120\,000\ \text{zł}$ stawka wynosi $32\%$ – tylko od tej części.'
+  - id: podatek-pit
+    name: Podatek
+    text: 'Wysokość fioletowego paska to stawka, a jego pole – kwota podatku.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Najpierw odejmujemy kwotę wolną, potem liczymy procent od nadwyżki.'
+```
 
 *Przykład (z pomocą kalkulatora):* Pani Marta osiągnęła w roku dochód do opodatkowania w wysokości $75\,000\ \text{zł}$. Ile wyniesie jej podatek PIT?
 

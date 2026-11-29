@@ -21,6 +21,48 @@ Na drugi dzień dwa różne portale publikują wykresy słupkowe tej zmiany:
 
 Oba portale wpisały do programu **dokładnie te same dwie liczby** – a jednak wywołały w głowie odbiorcy zupełnie przeciwne emocje! To właśnie **manipulacja wizualna**.
 
+Zobacz tę sztuczkę na żywo – na wydatkach z pięciu miesięcy:
+
+```scene
+model: matematyka/uczciwa-os
+title: Ta sama tabela, inna oś – inne wrażenie
+caption: 'Wydatki z pięciu miesięcy na wykresie słupkowym. Suwak przesuwa początek osi pionowej – liczby się nie zmieniają, zmienia się tylko rysunek. Nad wykresem: ile razy naprawdę, a ile razy na rysunku.'
+height: 450
+params: { dane: wydatki, start: 0, porownaj: '4,1' }
+controls:
+  - { id: start, label: Oś zaczyna się od, type: slider, min: 0, max: 30, step: 5, value: 0, unit: zł }
+steps:
+  - title: Oś od zera – uczciwie
+    text: 'Maj ($50\ \text{zł}$) i luty ($20\ \text{zł}$): $50 : 20 = 2{,}5$. Słupek maja jest dokładnie $2{,}5$ raza wyższy – oś od zera mówi prawdę.'
+    focus: porownanie
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+  - title: Ucinamy oś
+    text: 'Oś zaczyna się od $15\ \text{zł}$. Słupek maja ma teraz wysokość $50 - 15 = 35$, a lutego $20 - 15 = 5$ – na rysunku maj wygląda na **7 razy** wyższy, jak na wykresie Portalu B.'
+    focus: porownanie
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+  - title: Zawsze patrz na początek osi
+    text: 'Pierwsza liczba na osi to $15$, a nie $0$. W wykresie **słupkowym** oś musi zaczynać się od zera, bo oko porównuje całe długości słupków.'
+    focus: os
+    state: { start: 15, wybor: '', porownaj: '4,1' }
+  - title: Oś od 30
+    text: 'Od $30\ \text{zł}$ słupki lutego i kwietnia w ogóle znikają, a styczeń ($35\ \text{zł}$) wygląda na $4$ razy niższy od maja ($50\ \text{zł}$).'
+    focus: slupek
+    state: { start: 30, wybor: '', porownaj: '4,0' }
+  - title: Twoja kolej
+    text: 'Policz to samo dla danych z lekcji: przy osi od $238\ \text{kWh}$ słupek czerwca ma wysokość $252 - 238 = 14$, a stycznia $240 - 238 = 2$. Ile razy wyższy wydaje się czerwiec?'
+    state: { start: 0, wybor: '', porownaj: '4,1' }
+parts:
+  - id: os
+    name: Oś pionowa
+    text: 'Uczciwy wykres słupkowy zaczyna się od $0$. Ucięta oś ma zygzak i inny pierwszy numer.'
+  - id: slupek
+    name: Słupki
+    text: 'Wysokość słupka odpowiada wartości. Kliknij słupek, żeby odczytać liczbę na osi.'
+  - id: porownanie
+    name: Naprawdę i na rysunku
+    text: 'Górna linijka: stosunek prawdziwych liczb. Dolna: stosunek wysokości słupków na rysunku.'
+```
+
 ## Cztery najczęstsze sztuczki manipulacji na wykresach
 
 Zanim samodzielnie wykonasz swój eksperyment z wykresami, poznaj cztery chwyty, które najczęściej pojawiają się w reklamach, internecie i mediach.

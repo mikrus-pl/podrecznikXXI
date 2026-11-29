@@ -32,6 +32,64 @@ Każdy zespół wybiera **jedną** z czterech poniższych ścieżek i zbiera po 
 
 Zanim otworzycie arkusz, przyjrzyjcie się trzem krótkim przykładom pokazującym, jak łatwo pomylić się bez przeliczenia całości.
 
+```scene
+model: matematyka/lokata-i-podatek
+title: Pułapki 1 i 2 – policz całość, nie hasło
+caption: 'Każda oferta to pasek wszystkich wpłat na wspólnej skali złotych: jasne klocki – miesiące lub raty, fioletowe – opłaty jednorazowe, różowe – dopłaty ukryte w racie. Niebieska linia to cena gotówką.'
+height: 460
+params: { tryb: kredyt }
+controls:
+  - id: przyklad
+    label: Pułapka
+    type: choice
+    value: abonament
+    options:
+      - { value: abonament, label: '„pół roku za darmo”' }
+      - { value: laptop, label: '„raty 0%”' }
+  - { id: wiersze, label: Liczba ofert, type: slider, min: 1, max: 3, step: 1, value: 3 }
+  - { id: zaplacone, label: Wpłacone miesiące, type: slider, min: 0, max: 24, step: 1, value: 24 }
+steps:
+  - title: 'Plan A: 24 × 35 zł'
+    text: 'Plan A: przez $24$ miesiące po $35\ \text{zł}$. Każdy klocek to jeden miesiąc – razem $24 \cdot 35 = 840\ \text{zł}$.'
+    focus: raty
+    state: { przyklad: abonament, wiersze: 1, zaplacone: 24 }
+  - title: 'Plan B: „pół roku gratis”'
+    text: 'Plan B: aktywacja $49\ \text{zł}$ (fioletowy klocek), $6$ miesięcy po $0\ \text{zł}$ – na skali złotych nie zajmują miejsca – i $18$ miesięcy po $45\ \text{zł}$.'
+    focus: oplaty
+    state: { przyklad: abonament, wiersze: 2, zaplacone: 24 }
+  - title: Który dłuższy?
+    text: '$49 + 18 \cdot 45 = 859\ \text{zł}$ – o $19\ \text{zł}$ więcej niż Plan A, mimo hasła „pół roku gratis”.'
+    focus: koszt
+    state: { przyklad: abonament, wiersze: 2, zaplacone: 24 }
+  - title: 'Laptop: „raty 0%”'
+    text: 'Oferta 1: $12$ rat po $250\ \text{zł}$, ale do każdej doliczana jest obowiązkowa ochrona $18\ \text{zł}$ (różowe paski). Razem $3216\ \text{zł}$ – więcej niż $3000\ \text{zł}$ gotówką.'
+    state: { przyklad: laptop, wiersze: 1, zaplacone: 24 }
+  - title: Kredyt z prowizją
+    text: 'Oferta 2: prowizja $150\ \text{zł}$ i $12$ rat po $260\ \text{zł}$, razem $3270\ \text{zł}$.'
+    focus: oplaty
+    state: { przyklad: laptop, wiersze: 2, zaplacone: 24 }
+  - title: Gotówka z rabatem
+    text: 'Oferta 3: $3000 \cdot 0{,}95 = 2850\ \text{zł}$. Klamry pokazują różnicę względem ceny gotówką: $+216$, $+270$ i $-150\ \text{zł}$.'
+    focus: koszt
+    state: { przyklad: laptop, wiersze: 3, zaplacone: 24 }
+parts:
+  - id: raty
+    name: Raty i miesiące
+    text: 'Jeden jasny klocek to jedna miesięczna wpłata.'
+  - id: oplaty
+    name: Opłaty i dopłaty
+    text: 'Opłaty jednorazowe (aktywacja, prowizja) są fioletowe, dopłaty doliczane do każdej raty – różowe.'
+  - id: cena-gotowka
+    name: Cena gotówką
+    text: 'Punkt odniesienia: ile kosztuje laptop przy płatności od razu.'
+  - id: koszt
+    name: Różnica
+    text: 'Klamra pokazuje, o ile oferta jest droższa (albo tańsza) od ceny gotówką lub od drugiej oferty.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Łączny koszt każdej oferty w jednym działaniu – tak jak formuła w arkuszu.'
+```
+
 ### Pułapka 1: „Pół roku za darmo!” w abonamencie
 
 Porównajmy dwie $24$-miesięczne umowy na telefon:
@@ -54,6 +112,47 @@ Laptop kosztuje $3000\ \text{zł}$. Porównujemy trzy oferty na $12$ miesięcy:
 | **3. Gotówka z rabatem $5\%$** | $2850\ \text{zł}$ | $0\ \text{zł}$ | $2850\ \text{zł}$ | $-150\ \text{zł}$ (oszczędność!) |
 
 ### Pułapka 3: Wyższy procent na lokacie, mniejszy zysk na rękę
+
+```scene
+model: matematyka/lokata-i-podatek
+title: Pułapka 3 – wyższy procent, mniej na rękę
+caption: 'Dwie lokaty na wspólnej skali złotych: zielone – zysk na rękę, fioletowe – podatek od odsetek, różowe – opłata za konto. Suwak kwoty to test „co jeśli?”.'
+height: 440
+params: { tryb: lokata, kapital: 10000, stopa: 5.5, konto: 0, porownaj: '6;8' }
+controls:
+  - { id: kapital, label: Kwota lokaty, type: slider, min: 5000, max: 40000, step: 5000, value: 10000, unit: zł }
+  - { id: etap, label: Krok, type: slider, min: 1, max: 4, step: 1, value: 4 }
+steps:
+  - title: Odsetki brutto
+    text: 'Na $10\,000\ \text{zł}$ lokata A ($5{,}5\%$) daje $550\ \text{zł}$, lokata B ($6\%$) – $600\ \text{zł}$. Na razie B wygląda lepiej.'
+    focus: lokata-b
+    state: { kapital: 10000, etap: 1 }
+  - title: Podatek od odsetek
+    text: 'Obie tracą $19\%$ odsetek: A – $104{,}50\ \text{zł}$, B – $114\ \text{zł}$. Zostaje $445{,}50\ \text{zł}$ i $486\ \text{zł}$.'
+    focus: lokata-a
+    state: { kapital: 10000, etap: 2 }
+  - title: Płatne konto
+    text: 'Lokata B wymaga konta za $8\ \text{zł}$ miesięcznie: $12 \cdot 8 = 96\ \text{zł}$ zabiera część zysku. Zostaje $390\ \text{zł}$.'
+    focus: lokata-b
+    state: { kapital: 10000, etap: 3 }
+  - title: Wynik
+    text: 'Lokata A daje o $55{,}50\ \text{zł}$ więcej na rękę, choć ma niższe oprocentowanie.'
+    focus: rachunek
+    state: { kapital: 10000, etap: 4 }
+  - title: Co jeśli kwota jest większa?
+    text: 'Przy $30\,000\ \text{zł}$ stała opłata za konto waży mniej: A daje $1336{,}50\ \text{zł}$, B – $1458 - 96 = 1362\ \text{zł}$. Wynik zależy od kwoty – dlatego w arkuszu warto sprawdzić kilka wariantów.'
+    state: { kapital: 30000, etap: 4 }
+parts:
+  - id: lokata-a
+    name: Lokata A
+    text: '$5{,}5\%$ w skali roku, darmowe konto.'
+  - id: lokata-b
+    name: Lokata B
+    text: '$6\%$ w skali roku, ale konto kosztuje $8\ \text{zł}$ miesięcznie.'
+  - id: rachunek
+    name: Rachunek
+    text: 'Zysk na rękę = odsetki $\cdot\ 0{,}81$ minus opłaty za konto – jak formuła `=B2*C2*0,81-D2*12`.'
+```
 
 Wpłacamy $10\,000\ \text{zł}$ na rok:
 

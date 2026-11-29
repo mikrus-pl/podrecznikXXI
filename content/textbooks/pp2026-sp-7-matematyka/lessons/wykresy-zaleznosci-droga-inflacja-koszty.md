@@ -76,6 +76,64 @@ text: |-
 
 Prześledź krok po kroku, co dzieje się z ceną koszyka zakupów, gdy inflacja „spada” z $12\%$ do $4\%$!
 
+```scene
+model: matematyka/punkty-procentowe
+title: Poziom cen a tempo ich wzrostu
+caption: 'Górny wykres to cena tego samego koszyka zakupów w kolejnych latach (oś od zera), dolny – inflacja, czyli tempo wzrostu cen w danym roku. Kliknij słupek albo przesuń suwak lat.'
+height: 460
+params: { tryb: zmiany, start: 100, zmiany: '12;4', kolumny: 'rok 1;rok 2;rok 3;rok 4', tempo: true, nazwaTempa: inflacja }
+controls:
+  - id: zmiany
+    label: Inflacja w kolejnych latach
+    type: choice
+    value: '12;4'
+    options:
+      - { value: '12;4', label: '12%, potem 4%' }
+      - { value: '12;4;-2', label: '12%, 4%, potem −2%' }
+  - { id: etap, label: Pokaż lata, type: slider, min: 0, max: 3, step: 1, value: 2 }
+steps:
+  - title: 'Rok 1: koszyk za 100 zł'
+    text: 'Przykładowy koszyk zakupów kosztuje $100\ \text{zł}$. Górny wykres pokaże **poziom cen**, dolny – **inflację**, czyli tempo ich wzrostu.'
+    focus: poziom
+    state: { zmiany: '12;4', etap: 0 }
+  - title: 'Rok 2: inflacja 12%'
+    text: 'Ceny rosną o $12\%$: $100 \cdot 1{,}12 = 112\ \text{zł}$. Na dolnym wykresie słupek $12\%$.'
+    focus: zmiana
+    state: { zmiany: '12;4', etap: 1 }
+  - title: 'Rok 3: inflacja spada do 4%'
+    text: 'Słupek inflacji maleje z $12\%$ do $4\%$ – to spadek o $8$ punktów procentowych…'
+    focus: tempo
+    state: { zmiany: '12;4', etap: 2 }
+  - title: …a ceny dalej rosną
+    text: '…ale słupek ceny **rośnie**: $112 \cdot 1{,}04 = 116{,}48\ \text{zł}$. Spadek dodatniej inflacji (dezinflacja) to wolniejszy wzrost cen, a nie ich spadek.'
+    focus: poziom
+    state: { zmiany: '12;4', etap: 2 }
+  - title: Wzrost liczony od nowej ceny
+    text: 'W roku 3 cztery procent liczymy już od $112\ \text{zł}$, a nie od $100\ \text{zł}$ – stąd $4{,}48\ \text{zł}$. Po dwóch latach koszyk jest droższy o $16{,}48\%$.'
+    focus: baza
+    state: { zmiany: '12;4', etap: 2 }
+  - title: Kiedy ceny spadają?
+    text: 'Dopiero przy ujemnej inflacji – **deflacji**. Przy $-2\%$ w roku 4: $116{,}48 \cdot 0{,}98 \approx 114{,}15\ \text{zł}$.'
+    focus: tempo
+    state: { zmiany: '12;4;-2', etap: 3 }
+parts:
+  - id: poziom
+    name: Poziom cen
+    text: 'Cena tego samego koszyka w kolejnych latach.'
+  - id: zmiana
+    name: Wzrost ceny
+    text: 'O ile złotych koszyk podrożał (albo potaniał) w danym roku.'
+  - id: baza
+    name: Baza 100%
+    text: 'Inflację w danym roku liczymy od ceny z poprzedniego roku.'
+  - id: mnoznik
+    name: Mnożniki
+    text: 'Inflacja $12\%$ to mnożenie przez $1{,}12$, a $4\%$ – przez $1{,}04$.'
+  - id: tempo
+    name: Inflacja (tempo)
+    text: 'Procentowy wzrost cen w danym roku. Gdy maleje, ale jest dodatnia, ceny dalej rosną – tylko wolniej.'
+```
+
 ```steps
 title: 'Co naprawdę oznacza spadek inflacji z 12% do 4%?'
 steps:

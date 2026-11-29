@@ -15,6 +15,68 @@ keywords: [podwyżka, obniżka, mnożnik zmiany, cena początkowa, punkt procent
 
 Wyobraź sobie sklep ze sprzętem sportowym. W poniedziałek cena deskorolki wynosi $100\ \text{zł}$. We wtorek właściciel podnosi cenę o $20\%$, ale nikt jej nie kupuje. W środę wywiesza więc wielki plakat: **„WIELKA OBNIŻKA $-20\%$! WRACAMY DO STAREJ CENY!”**
 
+```scene
+model: matematyka/punkty-procentowe
+title: Deskorolka – podwyżka i obniżka o 20%
+caption: 'Słupki pokazują cenę w kolejne dni (oś od zera). Niebieska klamra „100%” to cena, od której liczymy daną zmianę. Kliknij słupek albo przesuń suwak „Pokaż dni”.'
+height: 460
+params: { tryb: zmiany, start: 100, kolumny: 'poniedziałek;wtorek;środa' }
+controls:
+  - { id: p, label: Procent zmiany, type: slider, min: 15, max: 50, step: 5, value: 20, unit: "%" }
+  - id: kolejnosc
+    label: Najpierw
+    type: choice
+    value: podwyzka
+    options:
+      - { value: podwyzka, label: podwyżka }
+      - { value: obnizka, label: obniżka }
+  - { id: etap, label: Pokaż dni, type: slider, min: 0, max: 2, step: 1, value: 2 }
+steps:
+  - title: 'Poniedziałek: 100 zł'
+    text: 'Deskorolka kosztuje $100\ \text{zł}$ – to kwota wyjściowa, czyli $100\%$.'
+    focus: poziom
+    state: { p: 20, kolejnosc: podwyzka, etap: 0 }
+  - title: 'Wtorek: +20%'
+    text: '$20\%$ liczymy od $100\ \text{zł}$: to $20\ \text{zł}$. Nowa cena: $100 \cdot 1{,}2 = 120\ \text{zł}$.'
+    focus: zmiana
+    state: { p: 20, kolejnosc: podwyzka, etap: 1 }
+  - title: 'Środa: −20%, ale od czego?'
+    text: 'Obniżkę liczymy od **nowej** ceny – teraz $100\%$ to $120\ \text{zł}$. $20\%$ ze $120\ \text{zł}$ to $24\ \text{zł}$, a nie $20\ \text{zł}$.'
+    focus: baza
+    state: { p: 20, kolejnosc: podwyzka, etap: 2 }
+  - title: Nie wracamy do 100 zł
+    text: '$120 - 24 = 96\ \text{zł}$. Zostaje $96\%$ ceny z poniedziałku – brakuje $4\ \text{zł}$ do przerywanej linii startu.'
+    focus: roznica
+    state: { p: 20, kolejnosc: podwyzka, etap: 2 }
+  - title: Mnożniki się mnożą
+    text: 'W jednym rachunku: $100 \cdot 1{,}2 \cdot 0{,}8 = 100 \cdot 0{,}96 = 96\ \text{zł}$.'
+    focus: mnoznik
+    state: { p: 20, kolejnosc: podwyzka, etap: 2 }
+  - title: Najpierw obniżka
+    text: 'Odwrotna kolejność: $100 \cdot 0{,}8 \cdot 1{,}2 = 96\ \text{zł}$. Mnożenie jest przemienne, więc wynik ten sam. Zmień procent suwakiem i sprawdź, że nigdy nie wracamy do $100\ \text{zł}$.'
+    state: { p: 20, kolejnosc: obnizka, etap: 2 }
+  - title: Dwie obniżki po 10%
+    text: '$100 \cdot 0{,}9 \cdot 0{,}9 = 81\ \text{zł}$: zostaje $81\%$, więc łączna obniżka to $19\%$, a nie $20\%$.'
+    focus: mnoznik
+    state: { zmiany: '-10;-10', etap: 2 }
+parts:
+  - id: poziom
+    name: Cena w kolejne dni
+    text: 'Każdy słupek to cena jednego dnia. Oś zaczyna się od zera, więc wysokości można uczciwie porównywać.'
+  - id: zmiana
+    name: Zmiana ceny
+    text: 'Dodany kawałek (podwyżka) jest pełny, odjęty (obniżka) – przerywany. Pod osią kwota zmiany w złotych.'
+  - id: baza
+    name: Baza 100%
+    text: 'Procent zawsze liczymy od ceny sprzed tej zmiany. W środę bazą jest już $120\ \text{zł}$.'
+  - id: mnoznik
+    name: Mnożniki zmiany
+    text: 'Podwyżka o $20\%$ to mnożenie przez $1{,}2$, obniżka o $20\%$ – przez $0{,}8$. Kolejne mnożniki mnożymy.'
+  - id: roznica
+    name: Różnica względem startu
+    text: 'Przerywana linia to cena z poniedziałku. Obrys na ostatnim słupku pokazuje, ile brakuje do niej.'
+```
+
 Czy na pewno wracamy do $100\ \text{zł}$? Policzmy spokojnie:
 
 - Po wtorkowej podwyżce o $20\%$ deskorolka kosztuje $100 + 20 = 120\ \text{zł}$.
@@ -62,6 +124,57 @@ Oto zadanie, na którym potyka się mnóstwo dorosłych na wyprzedażach:
 
 **Buty po obniżce o $20\%$ kosztują $240\ \text{zł}$. Ile kosztowały przed obniżką?**
 
+```scene
+model: matematyka/punkty-procentowe
+title: Cena sprzed obniżki – 240 zł to 80%
+caption: 'Górny pasek to stara cena (100%, 10 klocków po 10%), dolny – cena po obniżce w tej samej skali. Przełącznik pokazuje pułapkę „dodaj 20% do nowej ceny”.'
+height: 460
+params: { tryb: cofanie, znany: 80, wartosc: 240, nazwaCalosci: 'cena przed obniżką', nazwaZnana: 'po obniżce o 20%' }
+controls:
+  - { id: etap, label: Krok rozwiązania, type: slider, min: 0, max: 3, step: 1, value: 3 }
+  - { id: pulapka, label: Pokaż pułapkę, type: toggle, value: false }
+steps:
+  - title: 240 zł to 80% starej ceny
+    text: 'Obniżka zabrała $20\%$ **starej** ceny. Zostało $80\%$ – i to właśnie te $240\ \text{zł}$.'
+    focus: znane
+    state: { etap: 0, pulapka: false }
+  - title: 'Pułapka: +20% od 240 zł'
+    text: '$240 \cdot 1{,}2 = 288\ \text{zł}$ – ale te $20\%$ policzono od $240\ \text{zł}$, a nie od starej ceny. Różowy pasek nie sięga $100\%$, a próba $288 \cdot 0{,}8 = 230{,}40\ \text{zł}$ się nie zgadza.'
+    focus: pulapka
+    state: { etap: 0, pulapka: true }
+  - title: Zejdź do 1%
+    text: '$80\%$ to $240\ \text{zł}$, więc $1\% = 240 : 80 = 3\ \text{zł}$.'
+    focus: jeden-procent
+    state: { etap: 1, pulapka: false }
+  - title: Cała stara cena
+    text: '$100\% = 3 \cdot 100 = 300\ \text{zł}$. Krócej: dzielimy przez mnożnik zmiany, $240 : 0{,}8 = 300\ \text{zł}$.'
+    focus: calosc
+    state: { etap: 2, pulapka: false }
+  - title: Sprawdź w przód
+    text: '$300 \cdot 0{,}8 = 240\ \text{zł}$ – zgadza się.'
+    focus: sprawdzenie
+    state: { etap: 3, pulapka: false }
+  - title: Rower po podwyżce o 15%
+    text: 'Teraz nowa cena to $115\%$ starej, więc pasek jest dłuższy niż $100\%$. $1\% = 1380 : 115 = 12\ \text{zł}$, a $100\% = 1200\ \text{zł}$ (krócej: $1380 : 1{,}15$).'
+    state: { znany: 115, wartosc: 1380, nazwaCalosci: 'cena przed podwyżką', nazwaZnana: 'po podwyżce o 15%', etap: 3, pulapka: false }
+parts:
+  - id: calosc
+    name: Stara cena = 100%
+    text: 'Cena przed zmianą to baza – $100\%$. Pasek wypełnia się, gdy ją policzymy.'
+  - id: znane
+    name: Nowa cena
+    text: 'Cena po zmianie jako procent starej ceny: po obniżce o $20\%$ – $80\%$, po podwyżce o $15\%$ – $115\%$.'
+  - id: jeden-procent
+    name: Jeden procent
+    text: 'Nową cenę dzielimy przez liczbę procentów, które stanowi.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Dodanie tego samego procentu do nowej ceny liczy go od złej bazy – wynik nie dochodzi do starej ceny.'
+  - id: sprawdzenie
+    name: Rachunek i sprawdzenie
+    text: 'Aby cofnąć zmianę, dzielimy przez mnożnik zmiany, a potem sprawdzamy w przód.'
+```
+
 Pierwszy odruch podpowiada: *„Skoro było $-20\%$, to dodam $20\%$ do $240\ \text{zł}$!”* Sprawdźmy, co wtedy wyjdzie: $240 \cdot 1{,}2 = 288\ \text{zł}$. A teraz zróbmy próbę: jeśli buty kosztowały $288\ \text{zł}$ i staniały o $20\%$, to ich nowa cena to $288 \cdot 0{,}8 = 230{,}40\ \text{zł}$ – **nie zgadza się z $240\ \text{zł}$!**
 
 Dlaczego ta droga zawiodła? Bo $20\%$ było liczone od **starej, nieznanej ceny ($100\%$)**, a nie od $240\ \text{zł}$! Kwota $240\ \text{zł}$ to już tylko **$80\%$** starej ceny.
@@ -97,6 +210,62 @@ Sprawdzenie: $1200 \cdot 1{,}15 = 1200 + 180 = 1380\ \text{zł}$. Bez pudła!
 ## Procent kontra punkt procentowy
 
 W wiadomościach gospodarczych często słyszysz zdania typu: *„Inflacja spadła z $10\%$ do $8\%$”* albo *„Oprocentowanie lokaty wzrosło z $4\%$ do $5\%$”*. Jak opisać taką zmianę, żeby nikogo nie wprowadzić w błąd?
+
+```scene
+model: matematyka/punkty-procentowe
+title: Punkty procentowe kontra procenty
+caption: 'Każda kratka to 1 punkt procentowy. Różnica kratek na osi to punkty procentowe, a ta sama różnica w porównaniu ze starą wartością – zmiana w procentach.'
+height: 460
+params: { tryb: pp }
+controls:
+  - id: przyklad
+    label: Przykład
+    type: choice
+    value: '10-8'
+    options:
+      - { value: '10-8', label: inflacja }
+      - { value: '4-5', label: lokata }
+      - { value: '25-20', label: poparcie }
+      - { value: '4-6', label: bezrobocie }
+  - { id: etap, label: Krok, type: slider, min: 0, max: 2, step: 1, value: 2 }
+  - { id: pulapka, label: Pokaż pułapkę, type: toggle, value: false }
+steps:
+  - title: 'Inflacja: z 10% do 8%'
+    text: 'Przed: $10$ kratek, po: $8$ kratek. Każda kratka to $1$ punkt procentowy.'
+    focus: przed
+    state: { przyklad: '10-8', etap: 0, pulapka: false }
+  - title: Różnica – punkty procentowe
+    text: 'Odległość na osi procentów: $10 - 8 = 2$. To **2 punkty procentowe** ($2\ \text{p.p.}$) – zwykła różnica dwóch procentów.'
+    focus: punkty
+    state: { przyklad: '10-8', etap: 1, pulapka: false }
+  - title: Zmiana względna – procenty
+    text: 'Ubyły $2$ kratki z $10$, które były na początku: $\frac{2}{10} = 20\%$. Inflacja spadła **o 20%**, czyli **o 2 punkty procentowe**.'
+    focus: wzgledna
+    state: { przyklad: '10-8', etap: 2, pulapka: false }
+  - title: 'Pułapka: „spadła o 2%”'
+    text: 'Spadek o $2\%$ z poziomu $10\%$ dałby $10\% \cdot 0{,}98 = 9{,}8\%$ – różowa kreska stoi daleko od $8\%$.'
+    focus: pulapka
+    state: { przyklad: '10-8', etap: 2, pulapka: true }
+  - title: 'Lokata: z 4% do 5%'
+    text: 'Wzrost o $1\ \text{p.p.}$, ale względnie aż o $\frac{1}{4} = 25\%$ – bo starą wartością jest tylko $4\%$.'
+    state: { przyklad: '4-5', etap: 2, pulapka: false }
+  - title: Dwa nagłówki, jedna zmiana
+    text: 'Bezrobocie z $4\%$ do $6\%$: „wzrost o $2$ punkty procentowe” albo „skok o $50\%$”, bo $\frac{2}{4} = 50\%$. Oba zdania są prawdziwe.'
+    state: { przyklad: '4-6', etap: 2, pulapka: false }
+parts:
+  - id: przed
+    name: Wartość przed
+    text: 'Stara wartość procentowa – tyle kratek po $1$ punkcie procentowym.'
+  - id: po
+    name: Wartość po
+    text: 'Nowa wartość na tej samej osi procentów. Kratki, które ubyły, są przerywane, te, które przybyły – pełne.'
+  - id: punkty
+    name: Punkty procentowe
+    text: 'Zwykła różnica dwóch wartości procentowych – odległość na osi.'
+  - id: wzgledna
+    name: Zmiana w procentach
+    text: 'Ta sama różnica porównana z całą starą wartością (stara wartość = $100\%$).'
+```
 
 Spójrz na spadek inflacji z $10\%$ do $8\%$. Liczba $8$ jest mniejsza od $10$ o $2$, ale powiedzenie „inflacja spadła o $2\%$” byłoby **błędem**! Gdyby coś spadło o $2\%$ z poziomu $10\%$, to wynosiłoby $10\% \cdot 0{,}98 = 9{,}8\%$, a nie $8\%$!
 

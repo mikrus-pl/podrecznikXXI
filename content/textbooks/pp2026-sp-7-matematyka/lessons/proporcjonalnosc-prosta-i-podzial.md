@@ -24,6 +24,52 @@ Ta pierwsza, idealnie „uczciwa” zależność to właśnie **proporcjonalnoś
 
 ## Kiedy dwie wielkości są wprost proporcjonalne?
 
+```scene
+model: matematyka/tabela-proporcji
+title: Ile razy więcej biletów – tyle razy więcej złotych
+caption: 'Górna oś liczy bilety, dolna – złote. Pionowe kreski spinają liczbę biletów z ich ceną. Przesuń suwak: skok na górnej osi pociąga taki sam skok na dolnej.'
+height: 440
+params: { tryb: osie, para: bilety }
+controls:
+  - { id: n, label: Liczba biletów, type: slider, min: 1, max: 10, step: 1, value: 4 }
+steps:
+  - title: Znana para
+    text: 'Cztery jednakowe bilety do kina kosztują $36\ \text{zł}$. Kreska spina $4$ na osi biletów z $36$ na osi złotych.'
+    focus: para
+    state: { n: 4, dodaj: false }
+  - title: Dwa razy więcej
+    text: '$8$ biletów to $2$ razy więcej niż $4$. Na dolnej osi taki sam skok: $36 \cdot 2 = 72\ \text{zł}$.'
+    focus: skok
+    state: { n: 8, dodaj: false }
+  - title: Przez jeden bilet
+    text: 'Z $4$ na $7$ nie ma prostego skoku – idziemy przez **jeden bilet**: $36 : 4 = 9\ \text{zł}$, potem $7 \cdot 9 = 63\ \text{zł}$.'
+    focus: skok
+    state: { n: 7, dodaj: false }
+  - title: Stały iloraz
+    text: 'W każdej parze $\frac{y}{x}$ to ta sama liczba: $\frac{36}{4} = \frac{72}{8} = \frac{63}{7} = 9$. To **współczynnik proporcjonalności** – cena jednego biletu, więc $y = 9x$.'
+    focus: kreski
+    state: { n: 10, dodaj: false }
+  - title: Zero biletów – zero złotych
+    text: 'Jeden bilet to $9\ \text{zł}$, a zero biletów – $0\ \text{zł}$: obie osie zaczynają się od zera w tym samym miejscu. W taksówce za $0\ \text{km}$ płacisz już $10\ \text{zł}$ opłaty startowej – to nie jest proporcjonalność prosta.'
+    state: { n: 1, dodaj: false }
+parts:
+  - id: os-sztuk
+    name: Oś biletów
+    text: 'Liczba kupowanych biletów ($x$).'
+  - id: os-zlotych
+    name: Oś złotych
+    text: 'Koszt ($y$). Podziałka dobrana tak, żeby każda liczba biletów stała dokładnie nad swoją ceną.'
+  - id: para
+    name: Znana para
+    text: 'Od niej zaczynamy: $4$ bilety – $36\ \text{zł}$.'
+  - id: skok
+    name: Skok
+    text: 'Ile razy więcej biletów – tyle razy więcej złotych. Ten sam skok na obu osiach.'
+  - id: kreski
+    name: Kreski w równych odstępach
+    text: 'Proporcjonalność widać po tym, że kreski stoją w równych odstępach na obu osiach.'
+```
+
 ```callout
 kind: definicja
 title: Wielkości wprost proporcjonalne

@@ -22,6 +22,50 @@ Przejrzyj cały rozdział przed sprawdzianem w jednej zbiorczej tabeli.
 | **3. Średnia kontra mediana** | Obliczać średnią oraz medianę (dla $n$ nieparzystego i parzystego) i dobierać lepszą miarę do sytuacji. | Zapominanie o **uporządkowaniu danych rosnąco** przed wyznaczeniem mediany! |
 | **4. Uczciwe wykresy i manipulacje** | Dobierać typ wykresu i wykrywać uciętą oś Y, cherry-picking, piktogramy 2D oraz wykresy 3D. | Ocenianie wzrostu „na oko” po wysokości słupków bez spojrzenia na to, od jakiej liczby zaczyna się oś pionowa! |
 
+```scene
+model: matematyka/srednia-i-mediana
+title: Średnia czy mediana? – przypomnij i sprawdź
+caption: 'Najpierw pytanie, potem odpowiedź. Kropki to pensje w małej firmie, zielona – pensja prezesa (możesz ją przeciągać). Trójkąt to średnia, kreska – mediana.'
+height: 460
+params: { tryb: srednia, dane: firma, daleko: false, pokazSrednia: true }
+controls:
+  - { id: gosc, label: Pensja prezesa, type: slider, min: 0, max: 40000, step: 500, value: 30000, unit: zł }
+  - { id: pokazMediane, label: Pokaż medianę, type: toggle, value: false }
+steps:
+  - title: 'Przypomnij: która miara?'
+    text: 'Czworo pracowników zarabia po $5000\ \text{zł}$, prezes $30\,000\ \text{zł}$. Średnia to $10\,000\ \text{zł}$. Ile wynosi mediana i która miara lepiej opisuje typową pensję?'
+    focus: srednia
+    state: { zGosciem: true, gosc: 30000, pokazMediane: false }
+  - title: Sprawdź
+    text: 'Szereg rosnąco: środkowa, trzecia liczba to $5000\ \text{zł}$. Typową pensję lepiej opisuje **mediana**.'
+    focus: szereg
+    state: { zGosciem: true, gosc: 30000, pokazMediane: true }
+  - title: 'Przypomnij: wartość skrajna'
+    text: 'Prezes podnosi sobie pensję do $40\,000\ \text{zł}$. Co stanie się ze średnią, a co z medianą? Zastanów się, zanim przejdziesz dalej.'
+    focus: odstajacy
+    state: { zGosciem: true, gosc: 30000, pokazMediane: false }
+  - title: Sprawdź
+    text: 'Średnia rośnie do $\frac{60\,000}{5} = 12\,000\ \text{zł}$, a mediana stoi na $5000\ \text{zł}$ – jest odporna na wartości skrajne.'
+    focus: mediana
+    state: { zGosciem: true, gosc: 40000, pokazMediane: true }
+parts:
+  - id: goscie
+    name: Pensje pracowników
+    text: 'Jedna kropka = jedna osoba.'
+  - id: odstajacy
+    name: Pensja prezesa
+    text: 'Wartość skrajna – przeciągnij ją po osi.'
+  - id: srednia
+    name: Średnia
+    text: 'Suma podzielona przez liczbę danych – wrażliwa na wartości skrajne.'
+  - id: mediana
+    name: Mediana
+    text: 'Środek szeregu uporządkowanego rosnąco – odporna na wartości skrajne.'
+  - id: szereg
+    name: Szereg uporządkowany
+    text: 'Dane ustawione rosnąco. Wyróżniona liczba to mediana.'
+```
+
 ## Fiszki pojęć i pułapek
 
 ```flashcards
@@ -33,6 +77,42 @@ cards:
   - { front: 'Jak liczymy medianę, gdy liczba danych jest parzysta?', back: 'Jako średnią arytmetyczną dwóch liczb stojących w środku uporządkowanego zestawu.' }
   - { front: 'Która miara jest odporna na jedną skrajnie wysoką pensję w firmie?', back: 'Mediana – zmiana największej lub najmniejszej wartości nie zmienia mediany.' }
   - { front: 'Dlaczego powiększenie piktogramu 2 razy w szerokości i wysokości zniekształca dane?', back: 'Ponieważ jego pole rośnie aż 4 razy ($2 \cdot 2 = 4$), sugerując poczwórny wzrost zamiast podwójnego.' }
+```
+
+```scene
+model: matematyka/punkty-procentowe
+title: Inflacja – przypomnij i sprawdź
+caption: 'Górny wykres to cena koszyka zakupów w kolejnych latach, dolny – inflacja w danym roku. Najpierw pytanie, potem odpowiedź.'
+height: 460
+params: { tryb: zmiany, start: 100, zmiany: '12;4', kolumny: 'rok 1;rok 2;rok 3;rok 4', tempo: true, nazwaTempa: inflacja }
+controls:
+  - { id: etap, label: Pokaż lata, type: slider, min: 0, max: 3, step: 1, value: 1 }
+steps:
+  - title: 'Przypomnij: czy koszyk potanieje?'
+    text: 'Koszyk kosztował $100\ \text{zł}$, w pierwszym roku inflacja wyniosła $12\%$. W kolejnym roku inflacja spadła do $4\%$. Czy koszyk potaniał?'
+    focus: tempo
+    state: { zmiany: '12;4', etap: 1 }
+  - title: Sprawdź
+    text: 'Nie: $112 \cdot 1{,}04 = 116{,}48\ \text{zł}$. Spadło tempo wzrostu cen (inflacja), a poziom cen nadal rośnie.'
+    focus: poziom
+    state: { zmiany: '12;4', etap: 2 }
+  - title: 'Przypomnij: kiedy ceny spadają?'
+    text: 'Jaka musiałaby być inflacja w kolejnym roku, żeby koszyk naprawdę potaniał?'
+    state: { zmiany: '12;4', etap: 2 }
+  - title: Sprawdź
+    text: 'Ujemna – to **deflacja**. Przy $-2\%$: $116{,}48 \cdot 0{,}98 \approx 114{,}15\ \text{zł}$.'
+    focus: tempo
+    state: { zmiany: '12;4;-2', etap: 3 }
+parts:
+  - id: poziom
+    name: Poziom cen
+    text: 'Cena tego samego koszyka w kolejnych latach.'
+  - id: zmiana
+    name: Zmiana ceny
+    text: 'O ile złotych koszyk podrożał albo potaniał w danym roku.'
+  - id: tempo
+    name: Inflacja (tempo)
+    text: 'Procentowy wzrost cen w danym roku.'
 ```
 
 ## Trening przed sprawdzianem

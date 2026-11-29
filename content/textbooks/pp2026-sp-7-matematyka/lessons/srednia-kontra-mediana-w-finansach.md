@@ -21,6 +21,55 @@ Zanim wyślesz zgłoszenie, spójrz na rzeczywistą listę wypłat wszystkich pi
 |---|---:|---:|---:|---:|---:|
 | wynagrodzenie | $5000\ \text{zł}$ | $5000\ \text{zł}$ | $5000\ \text{zł}$ | $5000\ \text{zł}$ | $30\,000\ \text{zł}$ |
 
+```scene
+model: matematyka/srednia-i-mediana
+title: Prezes i czworo pracowników – średnia ucieka, mediana stoi
+caption: 'Każda kropka to jedna pensja. Zieloną kropkę – pensję prezesa – przeciągnij po osi albo ustaw suwakiem. Trójkąt pod osią to średnia, kreska – mediana.'
+height: 460
+params: { tryb: srednia, dane: firma, daleko: false, pokazSrednia: true }
+controls:
+  - { id: gosc, label: Pensja prezesa, type: slider, min: 0, max: 40000, step: 500, value: 30000, unit: zł }
+  - { id: zGosciem, label: Prezes w zestawie, type: toggle, value: true }
+  - { id: pokazMediane, label: Pokaż medianę, type: toggle, value: true }
+steps:
+  - title: Czworo pracowników
+    text: 'Czworo pracowników zarabia po $5000\ \text{zł}$ – kropki stoją jedna na drugiej. Średnia: $5000\ \text{zł}$.'
+    focus: goscie
+    state: { zGosciem: false, gosc: 30000, pokazMediane: false }
+  - title: Dochodzi prezes
+    text: 'Prezes zarabia $30\,000\ \text{zł}$. Średnia skacze do $\frac{50\,000}{5} = 10\,000\ \text{zł}$ – a nikt poza prezesem nie zarabia nawet w pobliżu tej kwoty.'
+    focus: srednia
+    state: { zGosciem: true, gosc: 30000, pokazMediane: false }
+  - title: Mediana – środek szeregu
+    text: 'Pensje rosnąco: $5000, 5000, \mathbf{5000}, 5000, 30\,000$. Środkowa, trzecia liczba to mediana: $5000\ \text{zł}$ – typowa wypłata w tej firmie.'
+    focus: szereg
+    state: { zGosciem: true, gosc: 30000, pokazMediane: true }
+  - title: Prezes daje sobie podwyżkę
+    text: 'Przesuń pensję prezesa w prawo. Trójkąt średniej jedzie za nią – przy $40\,000\ \text{zł}$ średnia to już $12\,000\ \text{zł}$.'
+    focus: odstajacy
+    state: { zGosciem: true, gosc: 40000, pokazMediane: true }
+  - title: Mediana ani drgnie
+    text: 'Kreska mediany stoi na $5000\ \text{zł}$: zmiana największej liczby nie zmienia środka szeregu. Przy $80\,000\ \text{zł}$ z lekcji średnia wyniosłaby $20\,000\ \text{zł}$, a mediana – nadal $5000\ \text{zł}$.'
+    focus: mediana
+    state: { zGosciem: true, gosc: 40000, pokazMediane: true }
+parts:
+  - id: goscie
+    name: Pensje pracowników
+    text: 'Jedna kropka = jedna osoba. Równe pensje stoją jedna na drugiej.'
+  - id: odstajacy
+    name: Pensja prezesa
+    text: 'Wartość skrajna. Przeciągnij ją i patrz, co robi średnia, a co mediana.'
+  - id: srednia
+    name: Średnia
+    text: 'Suma wszystkich pensji podzielona przez liczbę osób. Jedna bardzo duża pensja mocno ją przesuwa.'
+  - id: mediana
+    name: Mediana
+    text: 'Wartość środkowa szeregu uporządkowanego rosnąco.'
+  - id: szereg
+    name: Szereg uporządkowany
+    text: 'Pensje ustawione rosnąco; wyróżniona liczba stoi w środku – to mediana.'
+```
+
 Policzmy **średnią arytmetyczną** tych pięciu wypłat:
 
 $$\bar{x} = \frac{5000 + 5000 + 5000 + 5000 + 30\,000}{5} = \frac{50\,000}{5} = 10\,000\ \text{zł}$$
