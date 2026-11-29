@@ -146,13 +146,15 @@ export function Wzor({
 }) {
   const parts = rozbierzWzor(s);
   const nodes: ReactElement[] = [];
-  let shift = 0; // bieżące przesunięcie linii bazowej w em
+  // Przesunięcia linii bazowej w jednostkach rysunku (nie w `em`: `em` w tspanie z mniejszą czcionką jest mniejsze,
+  // więc powrót z indeksu lądowałby za wysoko).
+  let shift = 0;
   parts.forEach((p, k) => {
-    const target = p.poz === "dolny" ? 0.32 : p.poz === "gorny" ? -0.45 : 0;
+    const target = (p.poz === "dolny" ? 0.32 : p.poz === "gorny" ? -0.45 : 0) * size;
     const dy = target - shift;
     shift = target;
     nodes.push(
-      <tspan key={k} dy={dy ? `${dy}em` : undefined} fontSize={p.poz === "zwykly" ? undefined : "0.68em"}>
+      <tspan key={k} dy={dy ? dy : undefined} fontSize={p.poz === "zwykly" ? size : size * 0.68}>
         {p.t}
       </tspan>,
     );
