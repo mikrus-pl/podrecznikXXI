@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne (SVG z rzutem 3D) we wszystkich lekcjach poza sprawdzianami i próbnym egzaminem**, z przewodnikami na liczbach z lekcji:
+  - **Twierdzenie Pitagorasa:** `matematyka/pitagoras-ukladanka` (dowód przez przesuwanie trójkątów, twierdzenie odwrotne, długość odcinka w układzie, ukryte trójkąty w figurach, drabina, dach, ekran), `matematyka/trojkaty-szczegolne` (45°–45°–90° i 30°–60°–90°).
+  - **Koło i okrąg:** `matematyka/rozwiniecie-okregu-i-kola` (toczenie koła i π, wycinek, koło rozcinane w prawie prostokąt, pierścień, rower, pizza, bieżnia).
+  - **Graniastosłupy i ostrosłupy:** `matematyka/przekroje-graniastoslupa-i-ostroslupa` (obracana bryła z ukrytymi trójkątami prostokątnymi, siatka i pole, objętość – trzy ostrosłupy w graniastosłupie), `matematyka/pojemnosc-i-litry` (litr z kostek, akwarium, basen); istniejąca `graniastoslup-czy-ostroslup`.
+  - **Kombinatoryka i prawdopodobieństwo:** `matematyka/drzewko-i-tabelka-losowania` (drzewka, tabela 6 × 6, symulator losowań z częstością), `matematyka/gra-kamyki-strategia` (strategia wygrywająca liczona od końca).
+  - **Dowody i powtórki przed egzaminem:** sceny całej rundy z krokami „przypomnij → sprawdź”.
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano

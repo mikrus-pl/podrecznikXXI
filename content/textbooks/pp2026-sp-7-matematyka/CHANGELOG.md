@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne (SVG) we wszystkich lekcjach poza sprawdzianami**, z przewodnikami na liczbach z lekcji:
+  - **Procenty, finanse i dane:** `matematyka/punkty-procentowe` (kolejne zmiany ceny, cena sprzed zmiany, punkty procentowe, inflacja), `matematyka/lokata-i-podatek` (lokata z podatkiem, raty i kredyt, PIT); istniejące `setka-procentow`, `klocki-rabatu`, `tabela-proporcji`, `srednia-i-mediana`, `uczciwa-os`.
+  - **Potęgi:** `matematyka/prawa-dzialan-na-potegach` (potęga jako rząd klocków, wykładnik zero i ujemny, prawa działań, notacja wykładnicza); istniejąca `drabina-poteg`.
+  - **Pierwiastki:** `matematyka/pierwiastek-kwadrat-i-szacowanie` (pole i bok, szacowanie na osi, kontrprzykład √(a+b)), `matematyka/wylaczanie-przed-pierwiastek`; w warsztacie także `kolejnosc-i-nawiasy-drzewko`.
+  - **Wyrażenia algebraiczne i równania:** `matematyka/kafelek-algebry-nawiasy` (redukcja, minus przed nawiasem, mnożenie jako pole, przekształcanie wzorów); `matematyka/rownanie-krok-po-kroku` (przekształcanie wiersz po wierszu ze sprawdzeniem L = P, waga z paczkami x, równania tożsamościowe i sprzeczne, zadania tekstowe jako rysunek, podstawianie przy dwóch niewiadomych).
+  - **Geometria płaska:** `matematyka/symetralna-i-dwusieczna` (konstrukcje, symetrie, wielokąty foremne), `matematyka/przystawanie-trojkatow` (BBB, BKB, KBK, pułapka KKK, dowód), `matematyka/prostokat-otaczajacy-kratki`.
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano

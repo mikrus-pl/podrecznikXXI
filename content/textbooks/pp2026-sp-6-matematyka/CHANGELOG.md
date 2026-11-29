@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne (SVG, bryły także 3D) we wszystkich lekcjach poza sprawdzianami**, z przewodnikami na liczbach z lekcji:
+  - **Liczby i działania:** `matematyka/kolejnosc-i-nawiasy-drzewko` (drzewko działań, pułapki (−2)² i −2², błędny odczyt prostego kalkulatora); istniejące `kolo-tygodnia`, `drzewko-czynnikow`, `nwd-nww`, `petla-reszt`, `lupa-na-osi`, `termometr-i-os`.
+  - **Procenty, finanse, ruch i skala:** `matematyka/budzet-i-waluty` (oszczędzanie, kantor, ceny jednostkowe, koszt wycieczki), `matematyka/zegar-i-podroz` (minuty jako ułamki godziny, etapy podróży, spotkanie, skala mapy); istniejące `setka-procentow`, `klocki-rabatu`, `tor-predkosci`, `zegar-skoki`, `tablica-jednostek`.
+  - **Wyrażenia i równania:** `matematyka/wyrazenie-z-literami` (litera jako pudełko, maszyna działań, równanie od końca, zadania tekstowe jako pudełka); istniejące `waga-rownan`, `wyrownywanie-wiez`, `uczciwa-os`, `tabela-proporcji`, `plotki-i-diagram`.
+  - **Geometria płaska i pola:** `matematyka/katy-przy-rownoleglych`, `matematyka/kolo-cieciwa-srednica`; istniejące `trzy-patyki`, `rogi-trojkata`, `uklad-wspolrzednych`, `laboratorium-pol` i inne.
+  - **Bryły:** `matematyka/siatka-skladana` (3D, składanie siatki ostrosłupa i graniastosłupa); istniejące `rodziny-bryl`, `graniastoslup-czy-ostroslup`, `bryly-obrotowe`, `pudelko-powierzchnia`, `kostki-objetosci`.
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano
