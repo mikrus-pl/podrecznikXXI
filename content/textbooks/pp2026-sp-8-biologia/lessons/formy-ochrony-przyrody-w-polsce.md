@@ -44,6 +44,55 @@ text: 'Łączna powierzchnia wszystkich 23 polskich parków narodowych to nieco 
 
 Czasem pojawia się pytanie: „Skoro chronimy dany obszar, nie możemy tam wybudować fabryki ani wyciąć lasu na deski – czy ochrona przyrody w ogóle się opłaca?”. Odpowiedź brzmi: **tak, i to na trzech różnych poziomach jednocześnie**.
 
+Zacznijmy od przyrody: zobacz, co daje ekosystemowi duża liczba gatunków.
+
+```scene
+model: biologia/siec-pokarmowa
+title: Dlaczego bogactwo gatunków chroni ekosystem
+caption: 'Strzałka biegnie od pokarmu do tego, kto go zjada. Słupek w ramce to liczebność gatunku, biała kreska – stan przed chorobą. Liczby są umowne, kierunki zmian zgodne z wiedzą o sieciach pokarmowych.'
+height: 460
+start: steps
+params: { widok: siec, siec: lancuch, choroba: false }
+steps:
+  - title: Ubogi ekosystem
+    text: 'W tundrze sieć jest prosta: rośliny → **lemingi** → lisy polarne i sowy śnieżne. Oba drapieżniki zależą od jednego gatunku ofiary.'
+    state: { siec: lancuch, choroba: false }
+  - title: Jedno zaburzenie
+    text: 'Choroba dziesiątkuje lemingi. Lisy i sowy nie mają innego pokarmu, więc ich liczebność się załamuje.'
+    state: { siec: lancuch, choroba: true }
+  - title: Bogaty ekosystem
+    text: 'W lesie liściastym gatunków i strzałek jest dużo więcej. Lis je myszy, norniki, zające i chrząszcze, a na myszy poluje kilka drapieżników naraz.'
+    state: { siec: siec, choroba: false }
+  - title: To samo zaburzenie
+    text: 'Choroba dziesiątkuje myszy, ale drapieżniki przełączają się na inne ofiary. Ekosystem wytrzymuje wstrząs – to właśnie **wartość przyrodnicza** różnorodności biologicznej.'
+    state: { siec: siec, choroba: true }
+  - title: Twoja kolej
+    text: 'Włączaj chorobę przyciskiem w scenie w obu ekosystemach. Który zostaje stabilniejszy i dlaczego warto chronić wiele gatunków naraz?'
+    state: { siec: siec, choroba: false }
+parts:
+  - id: producenci
+    name: Producenci
+    text: Rośliny – podstawa każdej sieci pokarmowej.
+  - id: roslinozercy
+    name: Roślinożercy
+    text: W tundrze jeden gatunek gryzonia, w lesie kilka gatunków o podobnej roli.
+  - id: drapiezniki
+    name: Drapieżniki
+    text: Im więcej różnych ofiar ma drapieżnik, tym łatwiej przetrwa zniknięcie jednej z nich.
+  - id: zaleznosci
+    name: Kto kogo zjada
+    text: 'Każda strzałka to „zapasowe połączenie”. Gdy znika gatunek, znikają też jego strzałki.'
+controls:
+  - id: siec
+    label: Ekosystem
+    type: choice
+    value: lancuch
+    options:
+      - { value: lancuch, label: ubogi }
+      - { value: siec, label: bogaty }
+  - { id: choroba, label: Choroba gryzoni, type: toggle, value: false }
+```
+
 1. **Wartość przyrodnicza** – chronimy **różnorodność biologiczną** (bioróżnorodność), czyli bogactwo gatunków, genów i ekosystemów. Im więcej gatunków współtworzy sieć pokarmową, tym ekosystem jest bardziej odporny na choroby, susze czy pojawienie się szkodników. Każdy ginący gatunek to wyrwa w złożonym systemie, której nie potrafimy odtworzyć w laboratorium.
 2. **Wartość ekonomiczna (gospodarcza)** – zdrowe ekosystemy wykonują dla nas codziennie ogromną, bezpłatną pracę, którą naukowcy nazywają **usługami ekosystemowymi**:
    - owady zapylające (pszczoły, trzmiele, bzygi) zapewniają plony owoców, warzyw i rzepaku warte w Polsce miliardy złotych rocznie,
@@ -82,6 +131,54 @@ done: Gotowe – mapa lokalnej przyrody sprawdzona!
 ## Ochrona bierna a ochrona czynna – kiedy trzeba przyrodzie pomóc?
 
 Można pomyśleć, że najlepsza pomoc dla przyrody to ogrodzić teren i w ogóle go nie dotykać. Tak działa **ochrona bierna** – rezygnujemy z ludzkiej ingerencji i pozwalamy, by procesy przyrodnicze biegły własnym rytmem. Znakomicie sprawdza się to na przykład w obszarze ochrony ścisłej Białowieskiego Parku Narodowego, gdzie stare drzewa przewracają się naturalnie, a rozkładające się pnie stają się domem dla tysięcy gatunków grzybów, mchów i owadów.
+
+```scene
+model: biologia/gatunki-inwazyjne
+title: Łąka bez koszenia i z koszeniem
+caption: 'Podmokła łąka przy skraju lasu. Każde pole to kępa roślin. Kliknij Odtwarzaj i zobacz 20 lat. Liczby storczyków i par ptaków oraz tempo zarastania są umowne – model pokazuje kierunek zmian.'
+height: 470
+start: steps
+params: { widok: sukcesja, koszenie: false, lata: 0 }
+steps:
+  - title: Łąka kwitnie
+    text: 'Przez lata rolnicy kosili tę łąkę raz w roku. Rosną na niej światłolubne **storczyki** (fioletowe kłosy), a na ziemi gniazdują ptaki łąkowe.'
+    state: { koszenie: false, lata: 0, odtwarzaj: false }
+  - title: Nikt już nie kosi
+    text: 'Pozostawiamy łąkę samej sobie. Od skraju lasu wchodzą krzewy, a pod nimi robi się cień.'
+    focus: krzewy
+    state: { koszenie: false, lata: 7, odtwarzaj: false }
+  - title: Po dwudziestu latach
+    text: 'Krzewy zmieniły się w młode drzewa. Storczyki zniknęły, ptaki łąkowe nie mają gdzie gniazdować. To naturalne zarastanie – **sukcesja**.'
+    state: { koszenie: false, lata: 20, odtwarzaj: false }
+  - title: Ochrona czynna
+    text: 'Ta sama łąka koszona raz w roku, po okresie lęgowym ptaków. Siewki krzewów są co roku wycinane, łąka zostaje otwarta.'
+    state: { koszenie: true, lata: 20, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Kliknij **Odtwarzaj** przy obu ustawieniach i porównaj wykresy. Dlaczego tu nie wystarczy zostawić przyrody w spokoju, a w starej puszczy – tak?'
+    state: { koszenie: false, lata: 0, odtwarzaj: false }
+parts:
+  - id: laka
+    name: Otwarta łąka
+    text: 'Siedlisko półnaturalne – przetrwało dzięki koszeniu albo wypasowi.'
+  - id: storczyki
+    name: Storczyki
+    text: 'Rośliny światłolubne. Znikają, gdy zasłonią je krzewy i drzewa.'
+  - id: ptaki-lakowe
+    name: Ptaki łąkowe
+    text: 'Gniazdują na ziemi wśród traw i potrzebują otwartej przestrzeni.'
+  - id: krzewy
+    name: Krzewy i młode drzewa
+    text: 'Wierzby i inne krzewy wchodzą od skraju lasu, a po kilku latach wyrastają w drzewa.'
+  - id: las
+    name: Skraj lasu
+    text: 'Stąd przychodzą nasiona krzewów i drzew.'
+  - id: wykres
+    name: Co się dzieje w czasie
+    text: 'Fioletowa linia – storczyki, niebieska przerywana – pary ptaków łąkowych.'
+controls:
+  - { id: koszenie, label: Koszenie raz w roku, type: toggle, value: false }
+  - { id: lata, label: Lata, type: slider, min: 0, max: 20, step: 0.5, value: 0 }
+```
 
 Czasem jednak samo zostawienie terenu w spokoju **nie wystarczy** – wręcz przeciwnie, doprowadziłoby do zniknięcia chronionych gatunków! Dlaczego? Ponieważ człowiek przez stulecia pociął lasy autostradami, wycinał stare dziuplaste drzewa oraz tworzył otwarte łąki i pastwiska, na których zamieszkały światłolubne rośliny i ptaki. Jeśli nagle przestaniemy o nie dbać, na łąkę szybko wkroczą krzewy i młode drzewa (nastąpi naturalne zarastanie, czyli **sukcesja**), a gatunki łąkowe stracą swój dom.
 

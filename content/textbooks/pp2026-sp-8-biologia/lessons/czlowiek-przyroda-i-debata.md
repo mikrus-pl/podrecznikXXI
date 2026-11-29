@@ -73,6 +73,74 @@ Przeprowadźcie w klasie debatę z podziałem na role. Jej celem nie jest zakrzy
 ### Temat debaty
 > **„Na skraju naszej gminy znajduje się 12 hektarów podmokłej łąki w dolinie małej rzeki – ostatniego naturalnego terenu retencyjnego i siedliska płazów oraz ptaków w tej okolicy. Inwestor chce tam zbudować duże centrum handlowo-logistyczne z parkingiem na 400 samochodów. Czy gmina powinna wydać zgodę na tę inwestycję?”**
 
+Zanim przygotujecie argumenty, sprawdźcie jeden z faktów sporu – co stanie się z wodą po ulewie.
+
+```scene
+model: biologia/blekitno-zielone-miasto
+title: Fakty do debaty – co z wodą po ulewie?
+caption: 'Przekrój działki: u góry hala z dachem, plac i asfaltowy parking w miejscu łąki, u dołu ta sama inwestycja z wymogami dla zieleni i retencji. Proporcje wody są umowne – model pokazuje kierunek zmian, nie wyliczenia dla prawdziwej gminy.'
+height: 470
+start: steps
+params: { tryb: ulewa, deszcz: 3, dach: false, ogrod: false, drzewa: false, laka: false, azur: false, niecka: false, tytulA: 'Hala i parking zamiast łąki', tytulB: 'Ta sama hala z wymogami dla zieleni' }
+steps:
+  - title: Łąka zamieniona w parking
+    text: 'Na razie obie działki są takie same: dach hali, plac i parking. W ulewę woda wybija ze studzienki. To pytanie do samorządu: kto zapłaci za większą kanalizację i zalane piwnice?'
+    state: { tryb: ulewa, deszcz: 3, dach: false, azur: false, niecka: false, drzewa: false }
+  - title: Zielony dach i parking ażurowy
+    text: 'Wymogi z propozycji kompromisu. Podtopienie się zmniejsza, ale nie znika.'
+    state: { tryb: ulewa, deszcz: 3, dach: true, azur: true, niecka: false, drzewa: false }
+  - title: Niecka i drzewa
+    text: 'Dokładamy nieckę retencyjną i drzewo. W ulewę cała woda mieści się już w kanalizacji.'
+    state: { tryb: ulewa, deszcz: 3, dach: true, azur: true, niecka: true, drzewa: true }
+  - title: A deszcz nawalny?
+    text: 'Przy najsilniejszej burzy podtopienie wraca, choć mniejsze niż na działce bez zieleni. Podmokła łąka w dolinie rzeki jest naturalną „gąbką” – to argument przyrodników.'
+    state: { tryb: ulewa, deszcz: 4, dach: true, azur: true, niecka: true, drzewa: true }
+  - title: Upał
+    text: 'Zielony dach, drzewo i trawa w kratkach parkingu nagrzewają się słabiej niż asfalt – mieszkańcom osiedla łatwiej znieść upalne dni.'
+    state: { tryb: upal, dach: true, azur: true, niecka: true, drzewa: true }
+  - title: Twoja kolej
+    text: 'Przygotujcie z tej sceny jeden argument dla swojej roli. Włączaj i wyłączaj elementy przy deszczu nawalnym – które dają najwięcej?'
+    state: { tryb: ulewa, deszcz: 4, dach: true, azur: true, niecka: true, drzewa: true }
+parts:
+  - id: plac
+    name: Nawierzchnia szczelna
+    text: 'Asfalt i kostka nie przepuszczają wody – niemal cały opad spływa do studzienki.'
+  - id: kanalizacja
+    name: Kanalizacja deszczowa
+    text: 'Zaprojektowana na zwykłe opady. Większe rury to duży koszt dla gminy.'
+  - id: podtopienie
+    name: Podtopienie
+    text: 'Woda, której nie zmieściła kanalizacja – zalewa najniższe miejsce, garaże i piwnice.'
+  - id: zielony-dach
+    name: Zielony dach
+    text: 'Zatrzymuje ok. 40–60% deszczówki i chłodzi budynek.'
+  - id: nawierzchnia-azurowa
+    name: Parking ażurowy
+    text: 'Samochody parkują, a woda wsiąka przez kratki z trawą.'
+  - id: niecka
+    name: Niecka retencyjna
+    text: 'Płytkie obniżenie terenu, które w ulewę przyjmuje falę wody.'
+  - id: drzewa
+    name: Drzewo
+    text: 'Zatrzymuje część kropli, daje cień i chłodzi powietrze przez transpirację.'
+  - id: bilans
+    name: Dokąd trafiła woda
+    text: 'Niebieskie – spłynęło, brązowe – wsiąkło, fioletowe – zostało na miejscu. Obok – ryzyko podtopienia.'
+controls:
+  - { id: deszcz, label: Natężenie deszczu, type: slider, min: 1, max: 4, step: 1, value: 3 }
+  - { id: dach, label: Zielony dach, type: toggle, value: false }
+  - { id: azur, label: Parking ażurowy, type: toggle, value: false }
+  - { id: niecka, label: Niecka retencyjna, type: toggle, value: false }
+  - { id: drzewa, label: Drzewo, type: toggle, value: false }
+  - id: tryb
+    label: Pogoda
+    type: choice
+    value: ulewa
+    options:
+      - { value: ulewa, label: ulewa }
+      - { value: upal, label: upał }
+```
+
 ### Role i perspektywy uczestników
 
 | Rola (zespół 4–5 osób) | Główne potrzeby i obawy | Fakty i argumenty do przygotowania |

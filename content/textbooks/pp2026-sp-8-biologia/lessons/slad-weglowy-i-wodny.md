@@ -60,6 +60,108 @@ Poniższe wartości to uśrednione, zaokrąglone dane szacunkowe stosowane w edu
 | Nowa bawełniana koszulka | $7{,}0\ \text{kg}$ | $2700\ \text{l}$ |
 | Nowa para dżinsów | $28{,}0\ \text{kg}$ | $7500\ \text{l}$ |
 
+Sprawdź, jak te przeliczniki układają się w jeden zwykły dzień.
+
+```scene
+model: biologia/slad-weglowy-i-wodny
+title: Jeden dzień w liczbach z tabeli
+caption: 'Wartości z tabeli przeliczników powyżej: jeden dojazd 10 km, jedna porcja obiadu, jedno mycie, czas przy komputerze i ewentualny zakup. Pełny niebieski pasek to woda bezpośrednia, kreskowany – woda ukryta. Dżinsy nie mieszczą się w skali (pasek przerwany). Ślad wodny transportu jest śladowy – liczymy go jako zero.'
+height: 470
+start: steps
+params: { transport: autobus, obiad: drob, mycie: prysznic, prad: 1, zakupy: nic }
+steps:
+  - title: Zwykły dzień
+    text: 'Każdy wiersz to jeden nawyk z tabeli. Żółty pasek – ślad węglowy (kg CO₂e), niebieski – ślad wodny (litry). Na dole suma całego dnia.'
+    state: { transport: autobus, obiad: drob, mycie: prysznic, prad: 1, zakupy: nic }
+  - title: Woda z kranu
+    text: 'Prysznic to 50 l – **woda bezpośrednia** (pełny pasek). Porównaj go z wodą ukrytą w jednej porcji obiadu (pasek kreskowany).'
+    focus: mycie
+    state: { transport: autobus, obiad: drob, mycie: prysznic, prad: 1, zakupy: nic }
+  - title: Wanna zamiast prysznica
+    text: 'Kąpiel w pełnej wannie to 160 l wody i 0,9 kg CO₂e na jej podgrzanie. Na dole widać, o ile zmienił się dzień.'
+    state: { transport: autobus, obiad: drob, mycie: wanna, prad: 1, zakupy: nic }
+  - title: Inny obiad
+    text: 'Porcja wołowiny zamiast drobiu: 6,0 kg CO₂e i 3000 l wody. Skąd tak dużo – wyjaśnia ramka pod sceną.'
+    focus: obiad
+    state: { transport: autobus, obiad: wolowina, mycie: wanna, prad: 1, zakupy: nic }
+  - title: Woda ukryta w ubraniu
+    text: 'Nowa bawełniana koszulka to 2700 l wody zużytej na uprawę bawełny i produkcję – tyle, ile ponad 50 pryszniców.'
+    focus: woda-ukryta
+    state: { transport: autobus, obiad: wolowina, mycie: wanna, prad: 1, zakupy: koszulka }
+  - title: Dojazd
+    text: 'Samochód z jedną osobą to 1,8 kg CO₂e na 10 km, autobus lub pociąg – 0,5 kg, rower – zero. Ślad wodny prawie się nie zmienia.'
+    focus: transport
+    state: { transport: auto, obiad: wolowina, mycie: wanna, prad: 1, zakupy: koszulka }
+  - title: Twoja kolej
+    text: 'Ułóż pod sceną swój typowy dzień. Który wiersz to „największy kawałek tortu” w śladzie węglowym, a który w wodnym?'
+    state: { transport: autobus, obiad: drob, mycie: prysznic, prad: 1, zakupy: nic }
+parts:
+  - id: transport
+    name: Dojazd 10 km
+    text: 'Na osobę: samochód z jednym pasażerem 1,8 kg CO₂e, autobus lub pociąg 0,5 kg, rower i spacer 0.'
+  - id: obiad
+    name: Obiad – jedna porcja
+    text: 'Porcja 200 g (ser – 100 g). Największe ślady mają produkty zwierzęce, najmniejsze – warzywa i owoce sezonowe.'
+  - id: mycie
+    name: Mycie
+    text: 'Jedyna woda bezpośrednia w tym zestawie – płynie z kranu. Energia na jej podgrzanie daje ślad węglowy.'
+  - id: prad
+    name: Prąd
+    text: '1 kWh to ok. 5 godzin pracy komputera z monitorem: 0,7 kg CO₂e i ok. 20 l wody do chłodzenia elektrowni.'
+  - id: zakupy
+    name: Nowa rzecz
+    text: 'Uprawa bawełny i produkcja tkanin pochłaniają dużo wody i energii – stąd duże ślady nowych ubrań.'
+  - id: razem
+    name: Suma dnia
+    text: 'Wszystkie wiersze dodane razem: ślad węglowy w kg CO₂e i ślad wodny w litrach.'
+  - id: woda-ukryta
+    name: Woda bezpośrednia i ukryta
+    text: 'Pełny kawałek paska to woda z kranu, kreskowany – woda ukryta w jedzeniu, ubraniach i prądzie. Zwykle to ona jest największa.'
+controls:
+  - id: transport
+    label: Dojazd 10 km
+    type: choice
+    value: autobus
+    options:
+      - { value: auto, label: samochód }
+      - { value: autobus, label: autobus }
+      - { value: rower, label: rower }
+  - id: obiad
+    label: Obiad
+    type: choice
+    value: drob
+    options:
+      - { value: wolowina, label: wołowina }
+      - { value: drob, label: drób }
+      - { value: ser, label: ser }
+      - { value: straczki, label: strączki }
+      - { value: pieczywo, label: pieczywo }
+      - { value: warzywa, label: warzywa }
+  - id: mycie
+    label: Mycie
+    type: choice
+    value: prysznic
+    options:
+      - { value: prysznic, label: prysznic }
+      - { value: wanna, label: wanna }
+  - id: prad
+    label: Komputer
+    type: choice
+    value: 1
+    options:
+      - { value: 0, label: wcale }
+      - { value: 1, label: 5 godzin }
+      - { value: 2, label: 10 godzin }
+  - id: zakupy
+    label: Zakup
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: nic }
+      - { value: koszulka, label: koszulka }
+      - { value: dzinsy, label: dżinsy }
+```
+
 ```callout
 kind: ciekawostka
 title: Dlaczego 1 kg wołowiny ma o wiele większy ślad niż 1 kg soczewicy?

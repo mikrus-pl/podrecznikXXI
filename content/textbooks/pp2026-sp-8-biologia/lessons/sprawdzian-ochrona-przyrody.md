@@ -33,6 +33,76 @@ cards:
   - { front: 'Co oznacza współodpowiedzialność za klimat?', back: 'Ochrona klimatu wymaga jednoczesnych działań na trzech poziomach: codziennych wyborów obywateli, odpowiedzialnych technologii w firmach oraz systemowych decyzji państwa i samorządów (energetyka, transport, prawo).' }
 ```
 
+Przypomnij sobie jeszcze, z czego składa się ślad wodny.
+
+```scene
+model: biologia/slad-weglowy-i-wodny
+title: Powtórka – woda bezpośrednia i ukryta
+caption: 'Jeden dzień z wartościami z tabeli przeliczników z lekcji o śladzie węglowym i wodnym. Pełny niebieski pasek – woda bezpośrednia, kreskowany – woda ukryta. W pytaniach najpierw odpowiedz w myślach, potem przejdź do następnego kroku.'
+height: 440
+start: steps
+params: { kategorie: 'transport,mycie,prad,zakupy', transport: autobus, mycie: prysznic, prad: 1, zakupy: nic }
+steps:
+  - title: Przypomnij – dwa rodzaje wody
+    text: 'Woda z prysznica płynie z kranu – to **woda bezpośrednia** (pełny pasek). Woda potrzebna do wytworzenia prądu czy ubrań to **woda ukryta** (pasek kreskowany).'
+    focus: woda-ukryta
+    state: { transport: autobus, mycie: prysznic, prad: 1, zakupy: nic }
+  - title: Sprawdź – nowa koszulka
+    text: 'Do tego dnia dochodzi zakup nowej bawełnianej koszulki. Która część śladu wodnego urośnie – bezpośrednia czy ukryta? Odpowiedz, zanim przejdziesz dalej.'
+    state: { transport: autobus, mycie: prysznic, prad: 1, zakupy: nic }
+  - title: Odpowiedź
+    text: 'Ukryta. Koszulka to 2700 l wody zużytej na uprawę bawełny i produkcję. Woda z kranu się nie zmienia.'
+    focus: zakupy
+    state: { transport: autobus, mycie: prysznic, prad: 1, zakupy: koszulka }
+  - title: Sprawdź – rower
+    text: 'Zamiast autobusem jedziesz do szkoły rowerem. Który ślad się zmieni – węglowy, wodny czy oba?'
+    state: { transport: autobus, mycie: prysznic, prad: 1, zakupy: koszulka }
+  - title: Odpowiedź
+    text: 'Tylko ślad węglowy – spada o 0,5 kg CO₂e. Ślad wodny transportu jest śladowy.'
+    focus: transport
+    state: { transport: rower, mycie: prysznic, prad: 1, zakupy: koszulka }
+parts:
+  - id: transport
+    name: Dojazd 10 km
+    text: 'Samochód z jedną osobą, autobus albo rower – ślad węglowy na osobę.'
+  - id: mycie
+    name: Mycie
+    text: 'Woda bezpośrednia z kranu i energia na jej podgrzanie.'
+  - id: prad
+    name: Prąd
+    text: 'Prąd daje ślad węglowy i trochę wody ukrytej (chłodzenie elektrowni).'
+  - id: zakupy
+    name: Nowa rzecz
+    text: 'Produkcja ubrań pochłania dużo wody i energii.'
+  - id: woda-ukryta
+    name: Woda bezpośrednia i ukryta
+    text: 'Pełny kawałek – woda z kranu, kreskowany – woda ukryta.'
+controls:
+  - id: transport
+    label: Dojazd 10 km
+    type: choice
+    value: autobus
+    options:
+      - { value: auto, label: samochód }
+      - { value: autobus, label: autobus }
+      - { value: rower, label: rower }
+  - id: mycie
+    label: Mycie
+    type: choice
+    value: prysznic
+    options:
+      - { value: prysznic, label: prysznic }
+      - { value: wanna, label: wanna }
+  - id: zakupy
+    label: Zakup
+    type: choice
+    value: nic
+    options:
+      - { value: nic, label: nic }
+      - { value: koszulka, label: koszulka }
+      - { value: dzinsy, label: dżinsy }
+```
+
 ## Jak pracować ze sprawdzianem?
 
 1. Najpierw rozwiąż zadanie dopasowania pojęć, aby rozgrzać pamięć.

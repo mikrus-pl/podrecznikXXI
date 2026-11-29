@@ -19,6 +19,78 @@ Najbardziej zaskakujące dzieje się dwa dni później. Wraca upał $33^\circ\te
 
 ## Jak działa „zabetonowane” miasto podczas ulewy i upału?
 
+Najpierw popatrz na dwie takie same działki w tej samej pogodzie.
+
+```scene
+model: biologia/blekitno-zielone-miasto
+title: Plac z kostki i działka z zielenią w tej samej ulewie
+caption: 'Przekrój dwóch takich samych działek: budynek z rynną, plac, parking i studzienka. Woda płynie w stronę studzienki. Pasek pod działką pokazuje, dokąd trafiła woda z całego opadu. Proporcje są umowne – model pokazuje kierunek zmian, nie prawdziwe pomiary. W trybie „upał” kolor nawierzchni mówi, jak mocno się nagrzewa; stopnie pochodzą z tej lekcji.'
+height: 470
+start: steps
+params: { tryb: ulewa, deszcz: 2, dach: false, ogrod: false, drzewa: true, laka: true, azur: false, niecka: false, tytulB: 'Ta sama działka z drzewem i łąką' }
+steps:
+  - title: Dwie takie same działki
+    text: 'U góry wszystko jest szczelne: dach, kostka, asfaltowy parking. U dołu ta sama działka, ale w dwóch miejscach zamiast kostki rośnie **drzewo** i **łąka**. Pada zwykły deszcz.'
+    state: { tryb: ulewa, deszcz: 2 }
+  - title: Kanalizacja daje radę
+    text: 'Z placu prawie cała woda spływa do studzienki (niebieski pasek). Rury zaprojektowano na zwykłe opady, więc nic się nie zalewa.'
+    focus: kanalizacja
+    state: { tryb: ulewa, deszcz: 2 }
+  - title: Gleba jak gąbka
+    text: 'Pod drzewem i łąką woda **wsiąka**: korzenie spulchniają ziemię, gleba ciemnieje od wilgoci (brązowy kawałek paska). Pod kostką ziemia zostaje sucha.'
+    focus: wsiakanie
+    state: { tryb: ulewa, deszcz: 2 }
+  - title: Ulewa
+    text: 'Deszcz się wzmaga. Kliknij **Puść ulewę** w scenie. Z placu woda wybija ze studzienki i zalewa najniższe miejsce, a na działce z zielenią podtopienie jest mniejsze.'
+    state: { tryb: ulewa, deszcz: 3 }
+  - title: Deszcz nawalny
+    text: 'Krótka, gwałtowna burza – w godzinę tyle deszczu co w miesiąc. Zalewa obie działki: dwa skrawki zieleni to za mało. Dalej w lekcji zobaczysz, jak zatrzymać więcej wody.'
+    state: { tryb: ulewa, deszcz: 4 }
+  - title: Dwa dni później – upał
+    text: 'Upał 33 °C. Kostka i asfalt nagrzewają się nawet do 50–60 °C. Pod koroną drzewa nawierzchnia bywa o 15–20 °C chłodniejsza: daje cień i odparowuje wodę z liści (**transpiracja**).'
+    state: { tryb: upal }
+  - title: Twoja kolej
+    text: 'Zmieniaj natężenie deszczu. Przy jakim deszczu zaczyna się zalewać plac, a przy jakim działka z drzewem i łąką?'
+    state: { tryb: ulewa, deszcz: 1 }
+parts:
+  - id: deszcz
+    name: Opad
+    text: 'Ten sam deszcz pada na obie działki. Im silniejszy, tym więcej kresek i ciemniejsza chmura.'
+  - id: plac
+    name: Powierzchnia nieprzepuszczalna
+    text: 'Kostka i asfalt nie przepuszczają wody. Niemal cały opad zamienia się w **spływ powierzchniowy**.'
+  - id: splyw
+    name: Spływ powierzchniowy
+    text: 'Woda płynie po nawierzchni w stronę studzienki. Im grubsza strzałka, tym więcej wody.'
+  - id: kanalizacja
+    name: Studzienka i kanalizacja deszczowa
+    text: 'Rury przyjmą tylko tyle wody, ile przewidziano na zwykły deszcz. Resztę oddadzą rzece w kilka godzin.'
+  - id: podtopienie
+    name: Podtopienie
+    text: 'Woda, której nie zmieściła kanalizacja, wybija ze studzienki i zalewa najniższe miejsce – to **powódź błyskawiczna**.'
+  - id: drzewa
+    name: Drzewo
+    text: 'Korona zatrzymuje część kropli, a korzenie spulchniają glebę. Latem drzewo daje cień i chłodzi powietrze przez transpirację.'
+  - id: laka-kwietna
+    name: Łąka
+    text: 'Gęste trawy i kwiaty z głębokimi korzeniami wpuszczają wodę w glebę.'
+  - id: wsiakanie
+    name: Wsiąkanie
+    text: 'Woda, która wsiąkła, zasila korzenie i wody podziemne. Dzięki temu po ulewie nie przychodzi tak szybko susza.'
+  - id: bilans
+    name: Dokąd trafiła woda
+    text: 'Pasek dzieli cały opad na trzy części: to, co spłynęło, to, co wsiąkło, i to, co zostało na miejscu. Obok – ryzyko podtopienia.'
+controls:
+  - { id: deszcz, label: Natężenie deszczu, type: slider, min: 1, max: 4, step: 1, value: 2 }
+  - id: tryb
+    label: Pogoda
+    type: choice
+    value: ulewa
+    options:
+      - { value: ulewa, label: ulewa }
+      - { value: upal, label: upał }
+```
+
 W naturalnym lesie lub na łące gleba działa jak gruba **gąbka**. Korzenie roślin spulchniają ziemię, tworząc miliony drobnych kanałów. Gdy pada deszcz, ogromna część wody **wsiąka w grunt** (zasila wody podziemne i korzenie roślin), a tylko niewielka część spływa po powierzchni.
 
 Kiedy jednak pokrywamy ziemię asfaltem, betonem, szczelną kostką brukową i dachami, tworzymy **powierzchnie nieprzepuszczalne** (potocznie mówi się o „betonozie”). Podczas ulewy woda nie może wsiąknąć – niemal cała natychmiast zamienia się w szybki **spływ powierzchniowy**. Trafia jednocześnie do rur kanalizacji deszczowej, które zostały zaprojektowane na zwykłe, spokojne opady. Woda wybija ze studzienek, zalewa niżej położone miejsca i w ciągu kilku godzin spływa rzekami daleko poza miasto. Gleba zostaje sucha!
@@ -52,6 +124,76 @@ text: 'Dorosłe drzewo liściaste w upalny letni dzień potrafi odparować przez
 ## Błękitno-zielona infrastruktura – jak działa „miasto-gąbka”?
 
 Skoro problemem jest zbyt szybkie uciekanie wody i brak cienia, rozwiązanie jest logiczne: **zatrzymać wodę tam, gdzie spadła** (czyli zwiększać **małą retencję**) i przywrócić zieleń w przestrzeni publicznej. Zespół rozwiązań łączących wodę („błękitne”) i roślinność („zielone”) nazywamy **błękitno-zieloną infrastrukturą (BZI)**.
+
+```scene
+model: biologia/blekitno-zielone-miasto
+title: Miasto-gąbka krok po kroku
+caption: 'U góry działka bez zmian, u dołu ta sama działka – włączaj kolejne elementy błękitno-zielonej infrastruktury. Wyłączony element to zwykła kostka albo asfalt. Proporcje wody są umowne; zielony dach zatrzymuje w modelu połowę opadu na dachu (lekcja: ok. 40–60%), dopóki podłoże się nie nasyci.'
+height: 470
+start: steps
+params: { tryb: ulewa, deszcz: 4, dach: false, ogrod: false, drzewa: false, laka: false, azur: false, niecka: false, tytulB: 'Ta sama działka z błękitno-zieloną infrastrukturą' }
+steps:
+  - title: Punkt wyjścia
+    text: 'Na razie obie działki są jednakowo szczelne. Deszcz nawalny zalewa je tak samo.'
+    state: { tryb: ulewa, deszcz: 4, dach: false, ogrod: false, drzewa: false, laka: false, azur: false, niecka: false }
+  - title: Zielony dach
+    text: 'Warstwa podłoża z rozchodnikami zatrzymuje część deszczu na dachu. Do rynny spływa mniej wody.'
+    focus: zielony-dach
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: false, drzewa: false, laka: false, azur: false, niecka: false }
+  - title: Ogród deszczowy pod rynną
+    text: 'Rynna nie leje już na kostkę, tylko do zagłębienia z roślinami lubiącymi wilgoć. Woda zbiera się tam, oczyszcza w podłożu i powoli wsiąka.'
+    focus: ogrod-deszczowy
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: true, drzewa: false, laka: false, azur: false, niecka: false }
+  - title: Drzewo i łąka kwietna
+    text: 'Korona drzewa zatrzymuje część kropli, a głębokie korzenie łąki wpuszczają wodę w glebę – znacznie lepiej niż krótki trawnik.'
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: true, drzewa: true, laka: true, azur: false, niecka: false }
+  - title: Parking ażurowy
+    text: 'Samochód stoi jak dawniej, ale między płytami rośnie trawa i woda wsiąka pod kołami.'
+    focus: nawierzchnia-azurowa
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: true, drzewa: true, laka: true, azur: true, niecka: false }
+  - title: Niecka retencyjna
+    text: 'Najniższe miejsce działki to płytkie trawiaste obniżenie. W ulewę napełnia się wodą jak bufor i odciąża studzienkę. Podtopienia już nie ma.'
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: true, drzewa: true, laka: true, azur: true, niecka: true }
+  - title: Ta sama działka w upale
+    text: 'Zielony dach, rośliny i cień drzewa nagrzewają się słabiej niż kostka i asfalt. Miejska wyspa ciepła słabnie.'
+    state: { tryb: upal, dach: true, ogrod: true, drzewa: true, laka: true, azur: true, niecka: true }
+  - title: Twoja kolej
+    text: 'Przy deszczu nawalnym wyłączaj po jednym elemencie. Bez którego podtopienie wraca? Który pomaga najmniej?'
+    state: { tryb: ulewa, deszcz: 4, dach: true, ogrod: true, drzewa: true, laka: true, azur: true, niecka: true }
+parts:
+  - id: zielony-dach
+    name: Zielony dach
+    text: 'Podłoże i odporne rośliny (np. rozchodniki) zatrzymują ok. 40–60% deszczówki, chłodzą budynek i chronią dach.'
+  - id: ogrod-deszczowy
+    name: Ogród deszczowy
+    text: 'Zagłębienie z warstwami żwiru, piasku i roślin (kosaćce, sit). Przejmuje wodę z rynny, oczyszcza ją i zasila grunt.'
+  - id: drzewa
+    name: Drzewo przyuliczne
+    text: 'Rośnie w szerokim pasie przepuszczalnej gleby. Zatrzymuje część kropli na liściach, daje cień i chłodzi przez transpirację.'
+  - id: laka-kwietna
+    name: Łąka kwietna
+    text: 'Rodzime kwiaty i trawy koszone 1–2 razy w roku. Głębokie korzenie zatrzymują więcej wody niż niski trawnik.'
+  - id: nawierzchnia-azurowa
+    name: Nawierzchnia ażurowa
+    text: 'Kratki trawnikowe na parkingu: auto może stać, a woda wsiąka w glebę pod kołami.'
+  - id: niecka
+    name: Niecka retencyjna
+    text: 'Płytkie obniżenie terenu – w pogodę suche, w ulewę pełne wody. Przyjmuje falę deszczu i pozwala wodzie powoli wsiąkać.'
+  - id: podtopienie
+    name: Podtopienie
+    text: 'To, czego nie zmieściła kanalizacja. Porównaj działkę zabetonowaną z działką z zielenią.'
+  - id: bilans
+    name: Dokąd trafiła woda
+    text: 'Niebieskie – spłynęło do kanalizacji (albo zalało teren), brązowe – wsiąkło, fioletowe – zostało na miejscu (niecka, ogród, dach, liście).'
+controls:
+  - { id: deszcz, label: Natężenie deszczu, type: slider, min: 1, max: 4, step: 1, value: 4 }
+  - { id: dach, label: Zielony dach, type: toggle, value: false }
+  - { id: ogrod, label: Ogród deszczowy, type: toggle, value: false }
+  - { id: drzewa, label: Drzewo, type: toggle, value: false }
+  - { id: laka, label: Łąka kwietna, type: toggle, value: false }
+  - { id: azur, label: Parking ażurowy, type: toggle, value: false }
+  - { id: niecka, label: Niecka retencyjna, type: toggle, value: false }
+```
 
 | Element błękitno-zielonej infrastruktury | Jak wygląda i działa? | Korzyści dla środowiska i ludzi |
 |---|---|---|

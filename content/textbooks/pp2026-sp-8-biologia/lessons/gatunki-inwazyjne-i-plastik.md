@@ -29,6 +29,59 @@ title: Gatunek rodzimy, gatunek obcy (zawleczony) i gatunek inwazyjny
 text: '**Gatunek rodzimy** występuje na danym obszarze naturalnie (bez udziału człowieka), np. sosna zwyczajna, bóbr europejski, rak szlachetny. **Gatunek obcy** (w tym **zawleczony** przypadkowo lub celowo sprowadzony) trafił na nowy teren dzięki działalności człowieka, np. ziemniak, pomidor, kasztanowiec zwyczajny – **nie musi jednak szkodzić przyrodzie**. **Gatunek inwazyjny** (inwazyjny gatunek obcy, w skrócie **IGO**) to taki gatunek obcy, który samodzielnie, bardzo szybko się rozmnaża i rozprzestrzenia, wypiera gatunki rodzime, niszczy ekosystemy, powoduje straty gospodarcze albo zagraża zdrowiu ludzi.'
 ```
 
+```scene
+model: biologia/gatunki-inwazyjne
+title: Gatunek obcy wchodzi do ekosystemu
+caption: 'Każde pole to kępa roślin albo kawałek dna rzeki. Zielone – gatunki rodzime, żółte – gatunek obcy. Wykres liczy pola z rysunku. Liczby i tempo są umowne: model pokazuje kierunek zmian, nie prawdziwe dane.'
+height: 470
+start: steps
+params: { widok: inwazja, gatunek: nawloc, lata: 0 }
+steps:
+  - title: Łąka pełna gatunków
+    text: 'Zielone kępy to rodzime rośliny łąkowe. Z lewej jest ogród – ktoś wyrzucił na skraj łąki odpady z nasionami nawłoci.'
+    state: { gatunek: nawloc, lata: 0, odtwarzaj: false }
+  - title: Kilka lat później
+    text: 'Nawłoć kanadyjska z Ameryki Północnej zajmuje kolejne pola. Nie ma tu roślinożerców ani chorób, które by ją hamowały.'
+    focus: obcy
+    state: { gatunek: nawloc, lata: 7, odtwarzaj: false }
+  - title: Łan jednej rośliny
+    text: 'Po kilkunastu latach łąka to żółty łan nawłoci. Zniknęła większość rodzimych roślin, a z nimi pokarm dla zapylaczy. Zobacz zielony spadek na wykresie.'
+    state: { gatunek: nawloc, lata: 20, odtwarzaj: false }
+  - title: Obcy, ale nie inwazyjny
+    text: 'Kasztanowiec też przybył z daleka, z Półwyspu Bałkańskiego. Rośnie w parku, gdzie go posadzono, i sam nie zajmuje łąki – linie na wykresie się nie zmieniają.'
+    state: { gatunek: kasztanowiec, lata: 20, odtwarzaj: false }
+  - title: Rak pręgowany w rzece
+    text: 'Szare kontury to raki szlachetne zabite przez **dżumę raczą**. Choroba idzie przed rakiem pręgowanym – on sam jest na nią odporny.'
+    state: { gatunek: rak, lata: 8, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Wybierz barszcz Sosnowskiego i kliknij **Odtwarzaj**. Porównaj jego wykres z nawłocią i z kasztanowcem.'
+    state: { gatunek: barszcz, lata: 0, odtwarzaj: false }
+parts:
+  - id: rodzime
+    name: Gatunki rodzime
+    text: 'Występują tu naturalnie, bez udziału człowieka – rośliny łąkowe albo rak szlachetny w rzece.'
+  - id: obcy
+    name: Gatunek obcy
+    text: 'Trafił tu z pomocą człowieka. Gdy sam szybko się rozprzestrzenia i wypiera gatunki rodzime, nazywamy go **inwazyjnym** (IGO).'
+  - id: wejscie
+    name: Skąd przyszedł
+    text: 'Odpady z ogrodu, pobocze drogi, wypuszczone zwierzęta. Tu najłatwiej zatrzymać inwazję – zanim się zacznie.'
+  - id: wykres
+    name: Liczebność w czasie
+    text: 'Zielona linia – pola z gatunkami rodzimymi, żółta – pola zajęte przez gatunek obcy.'
+controls:
+  - id: gatunek
+    label: Gatunek
+    type: choice
+    value: nawloc
+    options:
+      - { value: nawloc, label: nawłoć kanadyjska }
+      - { value: barszcz, label: barszcz Sosnowskiego }
+      - { value: rak, label: rak pręgowany }
+      - { value: kasztanowiec, label: kasztanowiec }
+  - { id: lata, label: Lata, type: slider, min: 0, max: 20, step: 0.5, value: 0 }
+```
+
 Zwróć uwagę na ważną zależność: **każdy gatunek inwazyjny jest gatunkiem obcym, ale nie każdy gatunek obcy (zawleczony) jest inwazyjny!** Ziemniak i kasztanowiec są gatunkami obcymi, lecz poza ludzkimi uprawami i parkami nie zagłuszają dzikich siedlisk. Z kolei niewielka część przybyszów z innych kontynentów trafia w Polsce na idealne warunki – i nie ma tu swoich naturalnych drapieżników, roślinożerców ani pasożytów, które trzymałyby w ryzach ich liczebność.
 
 ### Pięć głośnych gatunków inwazyjnych w Polsce
@@ -61,6 +114,73 @@ text: 'Barszczu Sosnowskiego nie wolno wyrywać ani kosić gołymi rękami. Nawe
 Tworzywa sztuczne (potocznie **plastik**) to niezwykły wynalazek chemiczny: są lekkie, szczelne, tanie i nie rdzewieją. W medycynie (sterylne strzykawki, worki na krew), ratownictwie czy lekkich elementach pojazdów plastik jest bardzo potrzebny. Problem polega na tym, że niemal połowę światowej produkcji plastiku stanowią **opakowania jednorazowe**, których używamy przez kilkanaście minut, a które w środowisku potrafią przetrwać setki lat. Co więcej, ponad 95% tworzyw produkuje się z **ropy naftowej i gazu ziemnego**, więc ich wytwarzanie i spalanie zwiększa emisję gazów cieplarnianych i przyspiesza zmianę klimatu.
 
 ### Makroplastik i mikroplastik w wodach, glebie i organizmach
+
+```scene
+model: biologia/gatunki-inwazyjne
+title: Droga plastiku
+caption: 'Różowe kropki to plastik – ich liczba i wielkość są umowne (prawdziwy mikroplastik jest dużo mniejszy). Kliknij Odtwarzaj albo wybierz etap pod sceną.'
+height: 470
+start: steps
+params: { widok: plastik, etap: 0 }
+steps:
+  - title: Makroplastik
+    text: 'Butelka i folia w wodzie. Zwierzęta zaplątują się w folie i sznurki albo połykają je, myląc z pokarmem – żółw morski bierze dryfującą folię za meduzę.'
+    focus: makroplastik
+    state: { etap: 0, odtwarzaj: false }
+  - title: Rozpad
+    text: 'Słońce, wiatr i fale kruszą plastik na coraz mniejsze kawałki. Nie znika – tylko się rozdrabnia.'
+    focus: rozpad
+    state: { etap: 1, odtwarzaj: false }
+  - title: Mikroplastik
+    text: 'Drobinki mniejsze niż 5 mm. Dopływają też ze ścierania opon na asfalcie i z prania ubrań z poliestru, akrylu i polaru.'
+    state: { etap: 2, odtwarzaj: false }
+  - title: Plankton
+    text: 'Drobinki połykają organizmy planktonowe. Tak plastik wchodzi do sieci pokarmowej.'
+    focus: plankton
+    state: { etap: 3, odtwarzaj: false }
+  - title: Dalej w sieci pokarmowej
+    text: 'Plankton zjadają ryby i małże, ryby – ptaki. Z rybami, solą i wodą mikroplastik trafia też do organizmu człowieka.'
+    state: { etap: 4, odtwarzaj: false }
+parts:
+  - id: makroplastik
+    name: Makroplastik
+    text: 'Widoczne odpady: reklamówki, butelki, sieci. Plączą zwierzęta i zapychają im żołądki.'
+  - id: rozpad
+    name: Rozpad
+    text: 'Pod wpływem słońca, wiatru i fal plastik pęka i kruszy się, ale nie rozkłada się jak liście.'
+  - id: mikroplastik
+    name: Mikroplastik
+    text: 'Drobinki mniejsze niż 5 mm. Na ich powierzchni przyczepiają się szkodliwe substancje z otoczenia.'
+  - id: opony
+    name: Ścieranie opon
+    text: 'Pył z opon to jedno z największych źródeł mikroplastiku. Deszcz spłukuje go z ulic do rzek.'
+  - id: pranie
+    name: Pranie tkanin syntetycznych
+    text: 'Podczas jednego prania poliestru do ścieków mogą trafić setki tysięcy włókien.'
+  - id: plankton
+    name: Plankton
+    text: 'Drobne organizmy unoszące się w wodzie – pierwsze ogniwo, które połyka mikroplastik.'
+  - id: ryby-malze
+    name: Ryby i małże
+    text: 'Zjadają plankton razem z drobinkami plastiku. Małże przefiltrowują przez siebie dużo wody.'
+  - id: ptaki
+    name: Ptaki
+    text: 'Polują na ryby, a niektóre połykają też większe kawałki plastiku.'
+  - id: czlowiek
+    name: Człowiek
+    text: 'Mikroplastik trafia do nas z żywnością, solą i wodą.'
+controls:
+  - id: etap
+    label: Etap
+    type: choice
+    value: 0
+    options:
+      - { value: 0, label: odpady }
+      - { value: 1, label: rozpad }
+      - { value: 2, label: mikroplastik }
+      - { value: 3, label: plankton }
+      - { value: 4, label: sieć pokarmowa }
+```
 
 Plastik w przyrodzie szkodzi na dwa sposoby:
 
