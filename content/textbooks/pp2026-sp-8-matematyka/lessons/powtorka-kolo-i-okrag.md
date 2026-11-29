@@ -36,6 +36,56 @@ steps:
 done: Mapa Rozdziału 2 gotowa!
 ```
 
+Zanim zajrzysz do tabeli, sprawdź się na scenach z rozdziału: najpierw odpowiedz w myślach, potem przejdź do następnego kroku.
+
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: 'Przypomnij i sprawdź: skąd te wzory?'
+caption: 'W co drugim kroku wynik jest zakryty – odpowiedz w myślach, a potem przejdź dalej albo włącz „Pokaż wynik”.'
+height: 460
+params: { tryb: toczenie, przedmiot: talerz, obrot: 360, srednice: true }
+controls:
+  - { id: wynik, label: Pokaż wynik, type: toggle, value: false }
+steps:
+  - title: 'Pytanie: jeden obrót'
+    text: 'Talerz o średnicy $26\ \text{cm}$ wykonał jeden pełny obrót. Jaką drogę przebył? Ile to średnic?'
+    state: { tryb: toczenie, przedmiot: talerz, obrot: 360, srednice: true, wynik: false }
+  - title: 'Odpowiedź: L = πd'
+    text: 'Droga to obwód: $L = \pi d = 26\pi\ \text{cm} \approx 81{,}64\ \text{cm}$ – trochę ponad $3$ średnice.'
+    state: { tryb: toczenie, przedmiot: talerz, obrot: 360, srednice: true, wynik: true }
+  - title: 'Pytanie: prawie prostokąt'
+    text: 'Koło pocięte na $32$ kawałki ułożono na zmianę. Jaką szerokość i wysokość ma ta figura? Jakie wychodzi z tego pole?'
+    state: { tryb: rozcinanie, n: 32, uloz: true, wynik: false }
+  - title: 'Odpowiedź: P = πr²'
+    text: 'Szerokość to połowa obwodu, $\pi r$, a wysokość to promień $r$: $P = \pi r \cdot r = \pi r^2$.'
+    state: { tryb: rozcinanie, n: 32, uloz: true, wynik: true }
+  - title: 'Pytanie: trawnik'
+    text: 'Okrągły trawnik o promieniu $5\ \text{m}$ ma w środku fontannę o promieniu $3\ \text{m}$. Jakie pole ma sama trawa?'
+    state: { tryb: pierscien, R: 5, r: 3, jedn: m, wytnij: true, pulapka: false, wynik: false }
+  - title: 'Odpowiedź: różnica pól'
+    text: '$\pi \cdot 5^2 - \pi \cdot 3^2 = 25\pi - 9\pi = 16\pi\ \text{m}^2$. Odejmujemy pola, nie promienie.'
+    state: { tryb: pierscien, R: 5, r: 3, jedn: m, wytnij: true, pulapka: false, wynik: true }
+  - title: 'Pytanie: bieżnia'
+    text: 'Łuki toru $3$ mają promień o $2 \cdot 1{,}2 = 2{,}4\ \text{m}$ większy niż łuki toru $1$. O ile dłuższe jest okrążenie toru $3$?'
+    state: { tryb: bieznia, tor: 3, wynik: false }
+  - title: 'Odpowiedź: 2π · 2,4'
+    text: 'Proste są te same, a pełny okrąg wydłuża się o $2\pi \cdot 2{,}4 = 4{,}8\pi \approx 15{,}08\ \text{m}$ – niezależnie od wielkości stadionu.'
+    state: { tryb: bieznia, tor: 3, wynik: true }
+parts:
+  - id: obwod
+    name: Obwód
+    text: 'Brzeg koła rozwinięty na prostej po jednym obrocie: $L = \pi d = 2\pi r$.'
+  - id: srednice
+    name: Trzy średnice i kawałek
+    text: 'Obwód to trochę ponad trzy średnice – stąd $\pi \approx 3{,}14$.'
+  - id: kreda
+    name: Kropka kredą
+    text: 'Gdy znów dotyka ziemi, koło wykonało pełny obrót.'
+  - id: wynik
+    name: Rachunek
+    text: 'Włącz „Pokaż wynik”, żeby sprawdzić swoją odpowiedź.'
+```
+
 ## Długość okręgu kontra pole koła – tabela, która chroni przed pomyłką
 
 | Cecha | Długość okręgu (obwód) | Pole koła |

@@ -18,6 +18,50 @@ A jednak istnieje genialny sposób, który znali już starożytni matematycy: **
 
 ## Skąd się bierze wzór P = πr²?
 
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Koło pocięte jak pizza
+caption: 'Kliknij „Ułóż w prostokąt” i zmieniaj liczbę kawałków. Szerokość i wysokość ułożonej figury scena liczy z wymiarów kawałków (r – promień koła).'
+height: 460
+params: { tryb: rozcinanie }
+controls:
+  - id: n
+    label: Liczba kawałków
+    type: choice
+    options: [{ value: 8, label: '8' }, { value: 16, label: '16' }, { value: 32, label: '32' }, { value: 64, label: '64' }]
+  - { id: uloz, label: Ułóż w prostokąt, type: toggle, value: false }
+steps:
+  - title: Osiem kawałków
+    text: 'Tniemy koło o promieniu $r$ na $8$ równych wycinków. Skórki razem to cały obwód $L = 2\pi r$, a każde rozcięcie ma długość $r$.'
+    state: { n: 8, uloz: false }
+  - title: Na zmianę, ząbki w ząbki
+    text: 'Kawałki z górnej połowy kładziemy skórką do góry, z dolnej – skórką w dół, i wsuwamy je między siebie. Brzegi figury jeszcze mocno falują.'
+    state: { n: 8, uloz: true }
+  - title: Więcej kawałków
+    text: 'Przy $16$ kawałkach skórka mniej faluje, a boki są bardziej pionowe.'
+    state: { n: 16, uloz: true }
+  - title: Prawie prostokąt
+    text: 'Przy $64$ kawałkach to już prawie prostokąt: szerokość to połowa obwodu, $\pi r$, a wysokość to promień $r$.'
+    state: { n: 64, uloz: true }
+  - title: Pole
+    text: 'Nic nie dodaliśmy i nic nie ubyło – pole koła to pole tego prostokąta: $P = \pi r \cdot r = \pi r^2$.'
+    state: { n: 64, uloz: true }
+    focus: wynik
+parts:
+  - id: kawalki
+    name: Kawałki koła
+    text: 'Równe wycinki – jak kawałki pizzy. Jaśniejsze pochodzą z górnej połowy koła, ciemniejsze z dolnej.'
+  - id: skorka
+    name: Skórki
+    text: 'Wszystkie skórki razem to obwód $2\pi r$. Po ułożeniu połowa leży na górze, połowa na dole – po $\pi r$.'
+  - id: promien
+    name: Rozcięcie = promień
+    text: 'Każde cięcie biegnie od środka do brzegu, więc ma długość $r$. W ułożonej figurze to jej wysokość.'
+  - id: wynik
+    name: Wymiary i pole
+    text: 'Szerokość dąży do $\pi r$, wysokość do $r$, więc $P = \pi r^2$.'
+```
+
 Wyobraź sobie okrągłą pizzę o promieniu $r$ i obwodzie $L = 2\pi r$. Pokrój ją na równe, wąskie kawałki (wycinki), a potem ułóż w jednym rzędzie na zmianę – raz czubkiem do góry, raz czubkiem w dół!
 
 ```steps
@@ -54,6 +98,52 @@ text: 'Masz łatwy test jednostek: **długość** mierzy się w centymetrach ($\
 
 ### Wycinek kołowy (kawałek tortu)
 
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Wycinek koła
+caption: 'Koło o promieniu 6 cm, jak w przykładzie poniżej. Przeciągnij uchwyt (co 15°) albo przesuń suwak.'
+height: 440
+params: { tryb: wycinek, pokaz: pole, r: 6, jedn: cm }
+controls:
+  - { id: alfa, label: Kąt środkowy α, type: slider, min: 15, max: 360, step: 15, value: 60, unit: '°' }
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    options: [{ value: pole, label: pole }, { value: oba, label: pole i łuk }]
+steps:
+  - title: Całe koło
+    text: 'Koło o promieniu $r = 6\ \text{cm}$ ma pole $\pi \cdot 6^2 = 36\pi\ \text{cm}^2$.'
+    state: { alfa: 360, pokaz: pole }
+  - title: Połowa
+    text: 'Kąt $180^\circ$ to połowa kąta pełnego – wycinek to półkole o polu $18\pi\ \text{cm}^2$.'
+    state: { alfa: 180, pokaz: pole }
+  - title: Jedna szósta
+    text: '$60^\circ : 360^\circ = \frac{1}{6}$. Koło dzieli się na $6$ takich wycinków, więc jeden ma $\frac{1}{6} \cdot 36\pi = 6\pi\ \text{cm}^2$.'
+    state: { alfa: 60, pokaz: pole }
+  - title: Łuk i pole – ten sam ułamek
+    text: 'Ułamek $\frac{\alpha}{360^\circ}$ działa i dla łuku ($\frac{1}{6} \cdot 12\pi = 2\pi\ \text{cm}$), i dla pola wycinka.'
+    state: { alfa: 60, pokaz: oba }
+parts:
+  - id: kolo
+    name: Całe koło
+    text: 'Pole całego koła: $\pi r^2 = 36\pi\ \text{cm}^2$. Przerywane kreski dzielą je na równe wycinki.'
+  - id: wycinek
+    name: Wycinek
+    text: 'Część koła między dwoma promieniami – jak kawałek tortu.'
+  - id: luk
+    name: Łuk
+    text: 'Brzeg wycinka – ta sama część okręgu, jaką wycinek jest częścią koła.'
+  - id: promien
+    name: Promienie
+    text: 'Ograniczają wycinek po bokach.'
+  - id: uchwyt
+    name: Uchwyt
+    text: 'Przeciągnij go po okręgu, żeby zmienić kąt środkowy.'
+  - id: wynik
+    name: Rachunek
+    text: 'Pole wycinka: $\frac{\alpha}{360^\circ} \cdot \pi r^2$.'
+```
+
 **Wycinek kołowy** o kącie środkowym $\alpha$ stanowi ułamek $\frac{\alpha}{360^\circ}$ całego koła (tak samo jak łuk był częścią całego okręgu!):
 
 $$P_{\text{wyc}} = \frac{\alpha}{360^\circ} \cdot \pi r^2$$
@@ -64,6 +154,47 @@ $$P_{\text{wyc}} = \frac{\alpha}{360^\circ} \cdot \pi r^2$$
 - Pole wycinka: $P_{\text{wyc}} = \frac{1}{6} \cdot 36\pi = \mathbf{6\pi\ \text{cm}^2}$.
 
 ### Pierścień kołowy (płyta CD, opona, ścieżka wokół klombu)
+
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Trawnik wokół fontanny
+caption: 'Trawnik o promieniu R = 5 m, w środku fontanna o promieniu r = 3 m (przykład 2). Włącz „Wytnij fontannę”, a potem sprawdź pułapkę.'
+height: 440
+params: { tryb: pierscien, R: 5, r: 3, jedn: m }
+controls:
+  - { id: wytnij, label: Wytnij fontannę, type: toggle, value: false }
+  - { id: pulapka, label: 'Pułapka π(R − r)²', type: toggle, value: false }
+steps:
+  - title: Duże koło
+    text: 'Cały okrągły plac (trawnik razem z fontanną) ma promień $R = 5\ \text{m}$ i pole $\pi \cdot 5^2 = 25\pi\ \text{m}^2$.'
+    state: { wytnij: false, pulapka: false }
+  - title: Małe koło
+    text: 'Fontanna w środku to koło o promieniu $r = 3\ \text{m}$ i polu $\pi \cdot 3^2 = 9\pi\ \text{m}^2$.'
+    state: { wytnij: false, pulapka: false }
+    focus: male-kolo
+  - title: Wycinamy fontannę
+    text: 'Zostaje pierścień – sama trawa: $25\pi - 9\pi = 16\pi\ \text{m}^2 \approx 50{,}24\ \text{m}^2$.'
+    state: { wytnij: true, pulapka: false }
+  - title: Pułapka
+    text: 'Koło o promieniu $R - r = 2\ \text{m}$ ma tylko $4\pi\ \text{m}^2$ – to nie jest pole pierścienia. Odejmujemy pola, a nie promienie.'
+    state: { wytnij: true, pulapka: true }
+parts:
+  - id: duze-kolo
+    name: Duże koło
+    text: 'Koło o promieniu $R$: pole $\pi R^2$.'
+  - id: male-kolo
+    name: Małe koło
+    text: 'Koło o tym samym środku i promieniu $r$: pole $\pi r^2$.'
+  - id: pierscien
+    name: Pierścień
+    text: 'To, co zostaje z dużego koła po wycięciu małego: $\pi R^2 - \pi r^2 = \pi(R^2 - r^2)$.'
+  - id: pulapka
+    name: Pułapka
+    text: 'Koło o promieniu $R - r$ (szerokość pierścienia) ma pole $\pi(R - r)^2$ – dużo mniejsze niż pierścień.'
+  - id: wynik
+    name: Rachunek
+    text: 'Pole pierścienia to różnica pól dwóch kół.'
+```
 
 **Pierścień kołowy** powstaje, gdy z większego koła o promieniu $R$ wytniesz współśrodkowe mniejsze koło o promieniu $r$. Jego pole to po prostu **pole dużego koła minus pole małego koła**:
 

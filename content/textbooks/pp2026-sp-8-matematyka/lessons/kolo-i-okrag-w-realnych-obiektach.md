@@ -20,6 +20,45 @@ Większość osób bez wahania wybiera dwie średnie – przecież $26 + 26 = 52
 
 ## Dlaczego pole rośnie jak kwadrat promienia?
 
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Pizza gigant czy dwie średnie?
+caption: 'Obie opcje w tej samej skali. Przełączaj, co porównujesz: sumę średnic, pole (ilość ciasta) albo długość rantu.'
+height: 440
+params: { tryb: pizza }
+controls:
+  - id: miara
+    label: Porównaj
+    type: choice
+    options: [{ value: srednice, label: średnice }, { value: pole, label: pole }, { value: rant, label: rant }]
+steps:
+  - title: Intuicja
+    text: 'Dwie średnie pizze to razem $26 + 26 = 52\ \text{cm}$ średnicy – więcej niż $40\ \text{cm}$. Ale czy więcej ciasta?'
+    state: { miara: srednice }
+  - title: Pole
+    text: 'Ilość ciasta mierzy pole: $400\pi \approx 1256\ \text{cm}^2$ kontra $338\pi \approx 1061{,}3\ \text{cm}^2$. Wygrywa jedna duża pizza.'
+    state: { miara: pole }
+  - title: Rant
+    text: 'Za to rantu (obwodu) więcej mają dwie średnie: $52\pi\ \text{cm}$ wobec $40\pi\ \text{cm}$.'
+    state: { miara: rant }
+  - title: Średnica 2 razy większa
+    text: 'Pizza $40\ \text{cm}$ ma średnicę $2$ razy większą niż pizza $20\ \text{cm}$: obwód rośnie $2$ razy, a pole aż $2^2 = 4$ razy.'
+    state: { miara: skala, k: 2 }
+parts:
+  - id: pizza-a
+    name: Opcja A
+    text: 'Jedna pizza o średnicy $40\ \text{cm}$ (promień $20\ \text{cm}$).'
+  - id: pizza-b
+    name: Opcja B
+    text: 'Dwie pizze o średnicy $26\ \text{cm}$ (promień $13\ \text{cm}$).'
+  - id: porownanie
+    name: Paski porównania
+    text: 'Długość paska odpowiada porównywanej wielkości. Liczba $\pi$ jest w obu opcjach, więc wystarczy porównać $400$ i $338$.'
+  - id: wynik
+    name: Wniosek
+    text: 'Pole zależy od kwadratu promienia, dlatego oko łatwo się myli.'
+```
+
 Policzmy dokładnie powierzchnię ciasta w obu opcjach:
 
 - **Opcja A (jedna pizza $40\ \text{cm}$, więc promień $r = 20\ \text{cm}$):**
@@ -50,6 +89,45 @@ text: 'Jeśli promień (lub średnicę) koła powiększysz **$k$ razy**, to jego
 
 Wyobraź sobie, że na oponie roweru w miejscu styku z asfaltem stawiasz białą kropkę kredą i toczysz rower prosto przed siebie bez poślizgu, aż kropka ponownie dotknie ziemi. Jaką odległość przejechał rower podczas **jednego pełnego obrotu koła**?
 
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Kropka na oponie roweru
+caption: 'Kliknij „Jedź” (drugie kliknięcie – pauza). Kreski na drodze stoją tam, gdzie kropka znów dotknęła asfaltu. Pasek pod spodem to cała trasa podzielona na obroty.'
+height: 440
+params: { tryb: rower, d: 0.7 }
+controls:
+  - id: n
+    label: Liczba obrotów
+    type: choice
+    options: [{ value: 1, label: '1' }, { value: 2, label: '2' }, { value: 3, label: '3' }, { value: 5, label: '5' }, { value: 10, label: '10' }]
+steps:
+  - title: Jeden obrót
+    text: 'Koło ma średnicę $70\ \text{cm} = 0{,}7\ \text{m}$. Po jednym pełnym obrocie rower przejeżdża tyle, ile wynosi obwód koła: $L \approx 3{,}14 \cdot 0{,}7 = 2{,}198\ \text{m}$.'
+    state: { n: 1, trasa: 0 }
+  - title: Kilka obrotów
+    text: 'Każdy obrót dokłada ten sam odcinek $L$. Po $3$ obrotach: $s = 3 \cdot 2{,}198 = 6{,}594\ \text{m}$.'
+    state: { n: 3, trasa: 0 }
+  - title: 100 obrotów
+    text: 'Po $n$ obrotach $s = n \cdot L$, więc $100$ obrotów to $100 \cdot 2{,}198 = 219{,}8\ \text{m}$.'
+    state: { n: 100, trasa: 0 }
+  - title: 'Odwrotnie: trasa 1 km'
+    text: 'Ile obrotów na $1000\ \text{m}$? Dzielimy trasę przez obwód: $1000 : 2{,}198 \approx 454{,}96$ – około $455$ obrotów.'
+    state: { trasa: 1000 }
+parts:
+  - id: kolo-roweru
+    name: Koło z kropką
+    text: 'Biała kropka na oponie: gdy znów dotyka asfaltu, koło wykonało pełny obrót.'
+  - id: droga
+    name: Droga
+    text: 'Zielony ślad to brzeg opony „rozwinięty” na asfalcie. Kreski co jeden obwód $L$.'
+  - id: pasek
+    name: Cała trasa
+    text: 'Trasa podzielona na równe odcinki – po jednym na każdy obrót: $s = n \cdot L$.'
+  - id: wynik
+    name: Rachunek
+    text: 'Najpierw obwód koła, potem mnożenie przez liczbę obrotów (albo dzielenie trasy przez obwód).'
+```
+
 Cały brzeg opony „rozwinął się” płasko na asfalcie! Zatem droga w jednym pełnym obrocie jest równa dokładnie **długości okręgu koła**:
 
 $$s_1 = L = \pi d = 2\pi r$$
@@ -79,6 +157,52 @@ text: 'Mały magnes przykręcony do szprychy za każdym obrotem koła mija czujn
 Kiedy patrzysz z góry na stadion lekkoatletyczny, bieżnia ma charakterystyczny zaokrąglony kształt. Jak zamienić ją w prosty **model geometryczny**?
 - Środek to zwykły **prostokąt** (dwa proste, równoległe odcinki bieżni po przeciwnych stronach boiska).
 - Oba zaokrąglone zakręty to **dwa przystające półokręgi** – a dwa identyczne półokręgi złożone razem tworzą dokładnie **jeden pełny okrąg**!
+
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Bieżnia i przesunięte starty
+caption: 'Model z lekcji: proste po 84,4 m, łuki toru 1 o promieniu 36,8 m, tory co 1,2 m (na rysunku tory są 3 razy szersze niż w skali). Wybierz tor i kliknij „Start”.'
+height: 460
+params: { tryb: bieznia }
+controls:
+  - { id: tor, label: Tor, type: slider, min: 1, max: 8, step: 1, value: 2 }
+steps:
+  - title: Tor 1
+    text: 'Dwie proste po $84{,}4\ \text{m}$ i dwa półokręgi o promieniu $36{,}8\ \text{m}$, które razem dają jeden pełny okrąg: $168{,}8 + 231{,}2 = 400\ \text{m}$.'
+    state: { tor: 1 }
+  - title: Tor 2
+    text: 'Tor obok ma łuki o promieniu większym o $1{,}2\ \text{m}$. Proste są takie same, więc dłuższe są tylko łuki.'
+    state: { tor: 2 }
+  - title: O ile dłużej?
+    text: '$2\pi \cdot 38 - 2\pi \cdot 36{,}8 = 2\pi \cdot 1{,}2 \approx 7{,}54\ \text{m}$. O tyle do przodu stoi start na torze $2$.'
+    state: { tor: 2 }
+    focus: starty
+  - title: Uczciwy wyścig
+    text: 'Kliknij „Start”: obaj biegacze pokonują $400\ \text{m}$ tym samym tempem i razem mijają metę.'
+    state: { tor: 2 }
+  - title: Tor 8
+    text: 'Na torze $8$ promień jest większy o $7 \cdot 1{,}2 = 8{,}4\ \text{m}$, a start przesunięty o $2\pi \cdot 8{,}4 \approx 52{,}78\ \text{m}$. Liczy się tylko to, o ile dalej leży tor.'
+    state: { tor: 8 }
+parts:
+  - id: proste
+    name: Dwie proste
+    text: 'Po $84{,}4\ \text{m}$ – tak samo długie na każdym torze.'
+  - id: luki
+    name: Dwa półokręgi
+    text: 'Razem jeden pełny okrąg o promieniu $36{,}8\ \text{m}$ (tor 1): $2\pi \cdot 36{,}8 \approx 231{,}2\ \text{m}$.'
+  - id: tor-k
+    name: Wybrany tor
+    text: 'Łuki o promieniu większym o $(k - 1) \cdot 1{,}2\ \text{m}$.'
+  - id: starty
+    name: Linie startu
+    text: 'Na każdym kolejnym torze start jest o $2\pi \cdot 1{,}2 \approx 7{,}54\ \text{m}$ dalej.'
+  - id: meta
+    name: Meta
+    text: 'Wspólna dla wszystkich torów; tor 1 startuje w tym samym miejscu.'
+  - id: wynik
+    name: Rachunek
+    text: 'Różnica okrążeń: $2\pi(r + \Delta r) - 2\pi r = 2\pi \cdot \Delta r$.'
+```
 
 ```steps
 title: Modelowanie stadionu lekkoatletycznego

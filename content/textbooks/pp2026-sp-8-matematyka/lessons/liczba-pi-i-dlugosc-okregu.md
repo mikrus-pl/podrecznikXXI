@@ -18,6 +18,58 @@ Teraz weź kalkulator i dla każdego przedmiotu podziel obwód przez średnicę:
 
 Zdarzy się coś zdumiewającego! Choć moneta jest malutka, a talerz wielki, w każdym z tych trzech pomiarów na wyświetlaczu pojawi się niemal identyczna liczba: **trochę ponad $3{,}14$**! Ten sam wynik wyjdzie dla koła rowerowego, studzienki kanalizacyjnej, a nawet dla równika całej planety Ziemi.
 
+Zamiast sznurka możesz też **przetoczyć** przedmiot po stole – zobacz, jaką drogę odmierza jeden pełny obrót.
+
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Toczymy monetę, nakrętkę i talerz
+caption: 'Kliknij „Tocz” (drugie kliknięcie zatrzymuje). Kropka startuje w punkcie styku – po jednym pełnym obrocie znów dotyka ziemi. Każdy przedmiot jest narysowany w innej skali, żeby cały obrót zmieścił się w kadrze; liczby są prawdziwe.'
+height: 440
+params: { tryb: toczenie }
+controls:
+  - id: przedmiot
+    label: Przedmiot
+    type: choice
+    options: [{ value: moneta, label: moneta 5 zł }, { value: nakretka, label: nakrętka }, { value: talerz, label: talerz }]
+  - { id: srednice, label: Porównaj ze średnicą, type: toggle, value: false }
+  - { id: obrot, label: Obrót, type: slider, min: 0, max: 360, step: 15, value: 0, unit: '°' }
+steps:
+  - title: Kropka kredą
+    text: 'Moneta $5$ zł ma średnicę $d = 2{,}4\ \text{cm}$. Stawiamy kropkę w miejscu, w którym moneta dotyka stołu.'
+    state: { przedmiot: moneta, obrot: 0, srednice: false }
+  - title: Pół obrotu
+    text: 'Moneta toczy się bez poślizgu. Kawałek brzegu, który dotknął stołu, „odbija się” na nim jako prosty odcinek – po pół obrocie to połowa obwodu.'
+    state: { przedmiot: moneta, obrot: 180, srednice: false }
+  - title: Jeden pełny obrót
+    text: 'Kropka znów dotyka stołu. Moneta przebyła drogę równą długości swojego brzegu – **obwodowi** $L$. Kliknij „Tocz”, żeby zobaczyć to jeszcze raz.'
+    state: { przedmiot: moneta, obrot: 360, srednice: false }
+  - title: Ile średnic?
+    text: 'Pod odcinkiem $L$ układamy średnice. Mieszczą się **trzy** i zostaje jeszcze mały kawałek – około $0{,}14$ średnicy.'
+    state: { przedmiot: moneta, obrot: 360, srednice: true }
+  - title: Talerz – ta sama liczba
+    text: 'Talerz o średnicy $26\ \text{cm}$ jest dużo większy, a i tak $L : d \approx 3{,}14$. Sprawdź też nakrętkę.'
+    state: { przedmiot: talerz, obrot: 360, srednice: true }
+parts:
+  - id: kolo
+    name: Toczony przedmiot
+    text: 'Moneta, nakrętka albo talerz – koło, które toczy się po prostej bez poślizgu.'
+  - id: srednica
+    name: Średnica d
+    text: 'Odcinek przez środek, od brzegu do brzegu: $d = 2r$.'
+  - id: obwod
+    name: Obwód L
+    text: 'Brzeg koła, czyli okrąg. Przy toczeniu odbija się na ziemi: po pełnym obrocie powstaje prosty odcinek długości $L$.'
+  - id: kreda
+    name: Kropka kredą
+    text: 'Zaznacza punkt styku. Gdy znów dotyka ziemi, koło wykonało jeden pełny obrót. Przerywana linia to droga samej kropki.'
+  - id: srednice
+    name: Trzy średnice i kawałek
+    text: 'Widać po włączeniu „Porównaj ze średnicą”: obwód to trochę ponad trzy średnice, $L \approx 3{,}14 \cdot d$.'
+  - id: wynik
+    name: Rachunek
+    text: 'Długość okręgu: $L = \pi d$. Iloraz $L : d$ to dla każdego koła ta sama liczba $\pi$.'
+```
+
 ## Czym właściwie jest liczba π?
 
 Zanim zapiszemy wzory, upewnijmy się, że odróżniamy dwa bliskie pojęcia:
@@ -83,6 +135,54 @@ Sprawdźmy na kalkulatorze okrąg o promieniu $r = 10\ \text{m}$ (dokładna dłu
 Różnica wynosi ponad $3\ \text{cm}$! Jeśli zadanie prosi o konkretne przybliżenie (np. „przyjmij $\pi \approx 3{,}14$”), użyj dokładnie tej liczby. Jeśli używasz kalkulatora w realnym projekcie, wciśnij przycisk **$\pi$** i zaokrąglij dopiero na samym końcu!
 
 ### Długość łuku okręgu – po prostu kawałek całego okręgu
+
+Przeciągnij uchwyt na okręgu i zobacz, jaką częścią całego okręgu jest łuk.
+
+```scene
+model: matematyka/rozwiniecie-okregu-i-kola
+title: Łuk – część okręgu
+caption: 'Okrąg o promieniu 12 cm, jak w tabeli poniżej. Przeciągnij zielony uchwyt (co 15°) albo przesuń suwak. Przerywane kreski dzielą okrąg na tyle równych części, ile ma mianownik ułamka α : 360°.'
+height: 440
+params: { tryb: wycinek, pokaz: luk, r: 12, jedn: cm }
+controls:
+  - { id: alfa, label: Kąt środkowy α, type: slider, min: 15, max: 360, step: 15, value: 180, unit: '°' }
+  - { id: obwod, label: Obwód wycinka, type: toggle, value: false }
+steps:
+  - title: Półokrąg
+    text: 'Kąt $180^\circ$ to połowa kąta pełnego, więc łuk to połowa okręgu: $\frac{1}{2} \cdot 24\pi = 12\pi\ \text{cm}$.'
+    state: { alfa: 180, obwod: false }
+  - title: Ćwiartka
+    text: '$90^\circ$ to $\frac{1}{4}$ kąta pełnego – okrąg dzieli się na $4$ równe łuki po $6\pi\ \text{cm}$.'
+    state: { alfa: 90, obwod: false }
+  - title: Jedna szósta
+    text: '$60^\circ : 360^\circ = \frac{1}{6}$, więc łuk ma $\frac{1}{6} \cdot 24\pi = 4\pi\ \text{cm}$.'
+    state: { alfa: 60, obwod: false }
+  - title: Jedna trzecia
+    text: '$120^\circ$ to $\frac{1}{3}$ okręgu: $l = 8\pi\ \text{cm}$. Ogólnie łuk to ułamek $\frac{\alpha}{360^\circ}$ całego okręgu $2\pi r$.'
+    state: { alfa: 120, obwod: false }
+  - title: Łuk to nie obwód półkola
+    text: 'Obwód półkola to łuk **i** średnica (dwa promienie): $(12\pi + 24)\ \text{cm}$. Sam łuk ma tylko $12\pi\ \text{cm}$.'
+    state: { alfa: 180, obwod: true }
+parts:
+  - id: kolo
+    name: Okrąg i koło
+    text: 'Cały okrąg ma długość $L = 2\pi \cdot 12 = 24\pi\ \text{cm}$. Przerywane kreski dzielą go na równe części.'
+  - id: luk
+    name: Łuk
+    text: 'Wygięty kawałek okręgu między ramionami kąta środkowego.'
+  - id: wycinek
+    name: Kąt środkowy
+    text: 'Kąt o wierzchołku w środku okręgu. Jego część kąta pełnego, $\frac{\alpha}{360^\circ}$, mówi, jaką częścią okręgu jest łuk.'
+  - id: promien
+    name: Promienie
+    text: 'Ramiona kąta środkowego. W obwodzie wycinka (i półkola) dochodzą do łuku dwa promienie.'
+  - id: uchwyt
+    name: Uchwyt
+    text: 'Przeciągnij go po okręgu – kąt zmienia się co $15^\circ$.'
+  - id: wynik
+    name: Rachunek
+    text: 'Długość łuku: $l = \frac{\alpha}{360^\circ} \cdot 2\pi r$.'
+```
 
 **Łuk okręgu** to wygięty fragment okręgu między dwoma jego punktami (jak kawałek brzegu pizzy). Skoro cały okrąg odpowiada kątowi pełnemu **$360^\circ$**, to łuk oparty na kącie środkowym $\alpha$ stanowi dokładnie ułamek **$\frac{\alpha}{360^\circ}$** całej długości okręgu:
 
