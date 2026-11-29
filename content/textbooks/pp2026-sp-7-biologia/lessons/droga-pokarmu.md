@@ -21,6 +21,92 @@ Jak taka długa trasa mieści się w ludzkim brzuchu? Dzięki temu, że jelita s
 
 Układ pokarmowy składa się z dwóch współpracujących części. Warto je od razu wyraźnie odróżnić, bo to jedna z najczęstszych szkolnych pułapek!
 
+```scene
+model: biologia/podroz-kesa
+title: Podróż kęsa kanapki
+caption: 'Schemat: głowa z boku, tułów od przodu – dlatego wątroba (leży po prawej stronie ciała) jest po lewej stronie rysunku. Długości odcinków nie są zachowane. Przycisk w scenie prowadzi kęs od przystanku do przystanku i zatrzymuje podróż.'
+height: 470
+start: steps
+params: { widok: droga, etap: 0, pokaz: trasa, odtwarzaj: false }
+controls:
+  - { id: etap, label: Przystanek, type: slider, min: 0, max: 7, step: 1, value: 0 }
+  - id: pokaz
+    label: Pokaż
+    type: choice
+    value: trasa
+    options:
+      - { value: trasa, label: trasę kęsa }
+      - { value: podzial, label: rurę i gruczoły }
+steps:
+  - title: Rura i dostawcy soków
+    text: 'Przerywaną linią obwiedzione są **gruczoły trawienne**: ślinianki, wątroba z pęcherzykiem żółciowym i trzustka. Kęs przejdzie tylko przez **przewód pokarmowy** – ciągłą rurę od jamy ustnej do odbytu.'
+    state: { etap: 0, pokaz: podzial }
+  - title: 1. Jama ustna
+    text: 'Zęby rozdrabniają kęs, a z trzech par **ślinianek** spływa przewodami ślina. Limonkowy kolor oznacza w scenie sok z enzymem – ślina już zaczyna trawić skrobię.'
+    state: { etap: 1, pokaz: trasa }
+  - title: 2. Gardło i nagłośnia
+    text: 'W lupie widać skrzyżowanie dróg: z przodu krtań i tchawica, z tyłu przełyk. Gdy kęs przechodzi przez gardło, **nagłośnia** zamyka krtań – powietrze ma swoją drogę, pokarm swoją.'
+    state: { etap: 2, pokaz: trasa }
+  - title: 3. Przełyk – fala skurczów
+    text: 'Za kęsem ściana przełyku zaciska się i fala skurczów pcha go w dół – to **ruchy perystaltyczne**. Cofnij suwak na 2 i przesuń na 3, żeby obejrzeć falę jeszcze raz.'
+    state: { etap: 3, pokaz: trasa }
+  - title: 4. Żołądek
+    text: 'Kęs wpada do żołądka. Ściana miesza go z kwaśnym sokiem żołądkowym – ze stałego kęsa robi się półpłynna papka.'
+    state: { etap: 4, pokaz: trasa }
+  - title: 5. Dwunastnica
+    text: 'Do dwunastnicy spływają dwa soki: oliwkowa **żółć** z pęcherzyka żółciowego i limonkowy **sok trzustkowy**. Papka płynie obok wątroby i trzustki – nigdy przez nie.'
+    state: { etap: 5, pokaz: trasa }
+  - title: 6. Jelito cienkie
+    text: 'Najdłuższy odcinek przewodu. Kończy się trawienie, a drobne cząsteczki przechodzą przez ścianę jelita do krwi i limfy – to kolorowe kropki, które wychodzą z rury.'
+    state: { etap: 6, pokaz: trasa }
+  - title: 7. Jelito grube
+    text: 'Ściany odzyskują wodę i sole mineralne (błękitne kropki), w środku żyją bakterie jelitowe, a resztki gęstnieją w kał, który opuszcza ciało przez odbyt. Teraz naciśnij **Od nowa** i obejrzyj całą podróż bez przerw.'
+    state: { etap: 7, pokaz: trasa }
+parts:
+  - id: kes
+    name: Kęs kanapki
+    text: 'Rozdrobniony i nawilżony kęs przesuwa się przez cały przewód pokarmowy. Po drodze zmienia się w papkę, a na końcu w kał.'
+  - id: jama-ustna
+    name: Jama ustna
+    text: '**Zęby** rozdrabniają pokarm, **język** miesza go i formuje kęs, a ślina go nawilża. Tu zaczyna się trawienie skrobi.'
+  - id: slinianki
+    name: Ślinianki
+    text: 'Trzy pary gruczołów. Wydzielają **ślinę** z enzymem trawiącym skrobię. Pokarm przez nie nie przechodzi – ślina spływa przewodami do jamy ustnej.'
+  - id: gardlo
+    name: Gardło
+    text: 'Skrzyżowanie drogi pokarmu i powietrza. Stąd kęs trafia do przełyku.'
+  - id: naglosnia
+    name: Nagłośnia
+    text: 'Elastyczna chrząstka. Podczas połykania zamyka wejście do krtani i chroni drogi oddechowe przed zakrztuszeniem.'
+  - id: przelyk
+    name: Przełyk
+    text: 'Rura o długości ok. 25 cm. **Ruchy perystaltyczne** jego ściany wyciskają kęs do żołądka – niezależnie od grawitacji.'
+  - id: zoladek
+    name: Żołądek
+    text: 'Umięśniony worek w kształcie litery J. Miesza pokarm z sokiem żołądkowym: kwas solny zabija większość drobnoustrojów, a enzym zaczyna trawić białka. Ścianę chroni gruba warstwa **śluzu**.'
+  - id: watroba
+    name: Wątroba
+    text: 'Największy gruczoł w ciele (ok. 1,5 kg), pod prawymi żebrami. Wytwarza **żółć**, która rozbija tłuszcz na drobne kropelki.'
+  - id: pecherzyk
+    name: Pęcherzyk żółciowy
+    text: 'Mały woreczek pod wątrobą, w którym gromadzi się żółć. Przewodem żółć spływa do dwunastnicy.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Leży tuż za żołądkiem. **Sok trzustkowy** zobojętnia kwaśną papkę i dostarcza enzymów trawiących węglowodany, białka i tłuszcze.'
+  - id: dwunastnica
+    name: Dwunastnica
+    text: 'Początek jelita cienkiego (ok. 25–30 cm). Uchodzą do niej przewody z wątroby i trzustki.'
+  - id: jelito-cienkie
+    name: Jelito cienkie
+    text: 'Najdłuższy odcinek (ok. 5–6 m), ciasno poskręcany. Tu kończy się trawienie i zachodzi główne **wchłanianie** składników odżywczych do krwi i limfy.'
+  - id: jelito-grube
+    name: Jelito grube
+    text: 'Krótsze (ok. 1,5 m), ale szersze. Odzyskuje wodę i sole mineralne, formuje kał. Mieszkają w nim miliardy pożytecznych bakterii.'
+  - id: odbyt
+    name: Odbyt
+    text: 'Koniec przewodu pokarmowego – tędy organizm usuwa kał.'
+```
+
 ```callout
 kind: definicja
 title: Przewód pokarmowy a gruczoły trawienne

@@ -17,6 +17,83 @@ Na talerzu leży kanapka z pełnoziarnistego chleba z twarożkiem, jajkiem i pla
 
 Można to porównać do budowy i utrzymania domu. Żeby dom powstał i sprawnie działał, potrzebne są trzy rzeczy: cegły na ściany, prąd do zasilania sprzętów oraz ktoś, kto pilnuje porządku i naprawia drobne usterki. Dokładnie trzy takie role pełnią składniki w Twoim jedzeniu.
 
+```scene
+model: biologia/talerz-skladnikow
+title: Śniadanie okiem komórki
+caption: 'Kliknij produkt, a jego składniki przylecą na listę. Ikony przy składnikach to role: cegła – budulcowa, błyskawica – energetyczna, pokrętło – regulacyjna. W trybie „Odkrywaj” kliknij składnik albo rolę i zobacz drogę odwrotną.'
+height: 480
+start: steps
+params: { widok: sniadanie, wybor: wszystko }
+controls:
+  - id: wybor
+    label: Produkt
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: całe śniadanie }
+      - { value: chleb, label: chleb }
+      - { value: twarozek, label: twarożek }
+      - { value: jajko, label: jajko }
+      - { value: papryka, label: papryka }
+      - { value: szklanka, label: woda }
+steps:
+  - title: Kanapka okiem komórki
+    text: 'To śniadanie z lekcji rozłożone na **składniki pokarmowe**. Komórki nie znają słowa „kanapka” – dostają białka, węglowodany, tłuszcze, witaminy, składniki mineralne, błonnik i wodę.'
+    state: { wybor: wszystko }
+  - title: Chleb pełnoziarnisty
+    text: 'Dostarcza **węglowodanów złożonych** (skrobi), **błonnika**, magnezu i kwasu foliowego.'
+    state: { wybor: chleb }
+  - title: Twarożek
+    text: 'Przede wszystkim **białka** – materiał do budowy i naprawy ciała – a do tego wapń i witamina B12.'
+    state: { wybor: twarozek }
+  - title: Jajko
+    text: 'Białka, tłuszcz w żółtku, witaminy A, D i B12 oraz żelazo.'
+    state: { wybor: jajko }
+  - title: Papryka i woda
+    text: 'Papryka to **witamina C**, błonnik i woda. Kliknij też szklankę: woda nie daje energii, ale bez niej organizm wytrzyma tylko kilka dni.'
+    state: { wybor: papryka }
+  - title: Rola energetyczna – „prąd”
+    text: 'Paliwa do ruchu, myślenia i utrzymania temperatury ciała dostarczają **węglowodany** i **tłuszcze**.'
+    state: { wybor: energetyczna }
+  - title: Rola budulcowa – „cegły”
+    text: 'Materiał do wzrostu i naprawy to głównie **białka**, częściowo tłuszcze i składniki mineralne.'
+    state: { wybor: budulcowa }
+  - title: Rola regulacyjna – „ktoś, kto pilnuje porządku”
+    text: 'Procesami życiowymi sterują **witaminy**, **składniki mineralne**, **woda** i część białek. **Błonnik** nie ma żadnej z trzech ról – dba o pracę jelit.'
+    state: { wybor: regulacyjna }
+parts:
+  - id: bialka
+    name: Białka
+    text: 'Zbudowane z **aminokwasów**. Główny materiał budulcowy: mięśnie, skóra, włosy, a także enzymy i przeciwciała.'
+  - id: weglowodany
+    name: Węglowodany
+    text: 'Podstawowe źródło energii. **Złożone** (skrobia) uwalniają ją powoli, **proste** (np. glukoza, sacharoza) – szybko.'
+  - id: tluszcze
+    name: Tłuszcze
+    text: 'Najbardziej skoncentrowany zapas energii. Budują błony komórkowe i pomagają wchłaniać witaminy A, D, E i K.'
+  - id: witaminy
+    name: Witaminy
+    text: 'Potrzebne w małych dawkach. Nie dają energii, ale bez nich komórki nie pracują sprawnie – np. A (wzrok), D (kości), C (odporność).'
+  - id: mineralne
+    name: Składniki mineralne
+    text: 'Np. wapń (kości i zęby), żelazo (transport tlenu), magnez (nerwy i mięśnie), sód (gospodarka wodna).'
+  - id: blonnik
+    name: Błonnik
+    text: 'Człowiek go nie trawi, więc nie daje energii. Usprawnia pracę jelit, daje sytość i karmi pożyteczne bakterie jelitowe.'
+  - id: woda
+    name: Woda
+    text: 'Ok. 60–70% masy ciała. Środowisko reakcji w komórkach, transport we krwi i chłodzenie przez pot.'
+  - id: budulcowa
+    name: Rola budulcowa
+    text: 'Materiał do wzrostu, powstawania nowych komórek i naprawy uszkodzeń – głównie białka.'
+  - id: energetyczna
+    name: Rola energetyczna
+    text: 'Paliwo do ruchu, myślenia i utrzymania temperatury ciała – węglowodany i tłuszcze.'
+  - id: regulacyjna
+    name: Rola regulacyjna
+    text: 'Sterowanie tempem procesów życiowych i ochrona przed chorobami – witaminy, składniki mineralne, woda i część białek.'
+```
+
 ```callout
 kind: zapamietaj
 title: Trzy główne role składników pokarmowych

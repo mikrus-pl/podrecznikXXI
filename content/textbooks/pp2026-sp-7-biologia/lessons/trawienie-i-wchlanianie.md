@@ -27,6 +27,55 @@ title: Enzym trawienny
 text: 'Wyspecjalizowane białko przyspieszające rozkład konkretnego składnika pokarmowego na mniejsze cząsteczki. Każdy **enzym** działa jak klucz pasujący tylko do jednego zamka – enzym tnący skrobię nie ruszy białka ani tłuszczu.'
 ```
 
+```scene
+model: biologia/podroz-kesa
+title: Nożyczki enzymatyczne w akcji
+caption: 'Po lewej mapa podróży kęsa, po prawej to, co jest w kęsie. Cząsteczki są umowne: sześciokąt to glukoza, koralik to aminokwas – naprawdę łańcuchy skrobi i białek są dużo dłuższe. Przycisk w scenie prowadzi kęs dalej i zatrzymuje podróż.'
+height: 480
+start: steps
+params: { widok: nozyczki, etap: 0, odtwarzaj: false }
+controls:
+  - { id: etap, label: Przystanek, type: slider, min: 0, max: 7, step: 1, value: 0 }
+steps:
+  - title: Co jest w kęsie?
+    text: 'Kęs to mieszanka dużych cząsteczek: **skrobia** (łańcuch połączonych glukoz), **białko** (łańcuch aminokwasów) i **tłuszcz** (kropla). Do tego błonnik oraz małe cząsteczki wody, soli mineralnych i witamin.'
+    state: { etap: 0 }
+  - title: Jama ustna – pierwsze cięcie
+    text: 'Enzym ze śliny (limonkowe nożyczki) tnie skrobię na krótsze kawałki. Białka i tłuszczu nie rusza – pasuje tylko do jednego „zamka”.'
+    state: { etap: 1 }
+  - title: Żołądek – cięcie białek
+    text: 'Kęs minął gardło i przełyk, gdzie nic się nie trawi. W żołądku sok żołądkowy tnie **białko** na krótsze kawałki.'
+    state: { etap: 4 }
+  - title: Dwunastnica – żółć i sok trzustkowy
+    text: '**Żółć** rozbija dużą kroplę tłuszczu na drobne kropelki, ale niczego nie tnie – nie zawiera enzymów. Dzięki temu enzymy dotrą do tłuszczu ze wszystkich stron. **Sok trzustkowy** tnie dalej skrobię i białko.'
+    state: { etap: 5 }
+  - title: Jelito cienkie – małe cegiełki
+    text: 'Zostają pojedyncze cegiełki: **glukoza**, **aminokwasy** oraz **kwasy tłuszczowe i glicerol**. Są tak małe, że przechodzą przez ścianę jelita – glukoza i aminokwasy do krwi, produkty trawienia tłuszczów do limfy.'
+    state: { etap: 6 }
+  - title: Jelito grube – błonnik i woda
+    text: 'Błonnika ludzkie enzymy nie przecięły. Rozkładają go dopiero **bakterie jelitowe**, które przy tym wytwarzają witaminy K i B. Ściany jelita grubego odzyskują wodę.'
+    state: { etap: 7 }
+parts:
+  - id: skrobia
+    name: Skrobia
+    text: 'Węglowodan złożony z ziemniaków, pieczywa czy kasz – długi łańcuch cząsteczek **glukozy**. Trawienie zaczyna się w jamie ustnej, kończy w jelicie cienkim.'
+  - id: bialka
+    name: Białko
+    text: 'Łańcuch **aminokwasów**. Trawienie zaczyna się w żołądku, kończy w jelicie cienkim.'
+  - id: tluszcze
+    name: Tłuszcz
+    text: 'Najpierw **żółć** rozbija go na drobne kropelki, potem enzymy w jelicie cienkim rozkładają go na **kwasy tłuszczowe i glicerol**.'
+  - id: blonnik
+    name: Błonnik
+    text: 'Ludzkie enzymy go nie trawią. W jelicie grubym rozkładają go bakterie jelitowe.'
+  - id: male-czasteczki
+    name: Woda, sole mineralne, witaminy
+    text: 'Ich cząsteczki od początku są bardzo małe – przechodzą do krwi bez trawienia.'
+  - id: mapa
+    name: Mapa podróży
+    text: 'Pokazuje, w którym odcinku przewodu pokarmowego jest teraz kęs.'
+```
+
 Zobacz w tabeli, na jakie „deski i śrubki” enzymy rozkładają główne składniki posiłku:
 
 | Składnik przed trawieniem | Gdzie zachodzi trawienie? | Proste cegiełki po trawieniu |
@@ -52,6 +101,69 @@ Gdyby jelito cienkie było w środku gładkie jak plastikowy wąż ogrodowy, jeg
 3. Komórki nabłonka na każdym kosmku mają na szczycie jeszcze drobniejsze wypustki błony komórkowej – **mikrokosmki**, widoczne dopiero pod mikroskopem elektronowym.
 
 Dzięki kosmkom i mikrokosmkom powierzchnia wchłaniania jelita cienkiego rośnie kilkusetkrotnie – do około **$30\text{–}40\ \text{m}^2$**, czyli tyle, ile wynosi powierzchnia małego mieszkania (kawalerki)!
+
+```scene
+model: biologia/podroz-kesa
+title: Kosmek jelitowy w powiększeniu
+caption: 'Jeden kosmek (naprawdę ma ok. 1 mm wysokości), proporcje umowne. Przycisk w scenie uruchamia i zatrzymuje przepływ, a wybór pod sceną pozwala śledzić jeden rodzaj cząsteczek.'
+height: 480
+start: steps
+params: { widok: kosmek, ladunek: wszystko }
+controls:
+  - id: ladunek
+    label: Śledź
+    type: choice
+    value: wszystko
+    options:
+      - { value: wszystko, label: wszystko }
+      - { value: glukoza, label: glukoza }
+      - { value: aminokwasy, label: aminokwasy }
+      - { value: tluszcze, label: tłuszcze }
+      - { value: male, label: 'woda, sole, witaminy' }
+      - { value: blonnik, label: błonnik }
+steps:
+  - title: Palczasta wypustka
+    text: 'To jeden **kosmek jelitowy** w ogromnym powiększeniu. Wokół niego, w świetle jelita, płyną produkty trawienia. Naciśnij w scenie **Start**.'
+    state: { ladunek: wszystko }
+  - title: Ściana z jednej warstwy komórek
+    text: 'Kosmek pokrywa **nabłonek** z jednej warstwy komórek. Na ich powierzchni sterczą jeszcze drobniejsze **mikrokosmki** – jak pętelki ręcznika frotte.'
+    focus: nablonek
+    state: { ladunek: wszystko }
+  - title: Glukoza – do krwi
+    text: 'Glukoza przechodzi przez komórkę nabłonka do sieci **naczyń krwionośnych** (czerwonych). Krew zawiezie ją najpierw do wątroby.'
+    state: { ladunek: glukoza }
+  - title: Aminokwasy – tą samą drogą
+    text: 'Aminokwasy także trafiają do naczyń krwionośnych i z krwią płyną do wątroby.'
+    state: { ladunek: aminokwasy }
+  - title: Tłuszcze – do limfy
+    text: 'Kwasy tłuszczowe i glicerol w komórce nabłonka łączą się z powrotem w drobne kropelki tłuszczu, które trafiają do **naczynia limfatycznego** (miętowego).'
+    state: { ladunek: tluszcze }
+  - title: Woda, sole i witaminy
+    text: 'Te małe cząsteczki nie wymagają trawienia – przechodzą prosto do krwi.'
+    state: { ladunek: male }
+  - title: Błonnik zostaje w jelicie
+    text: 'Błonnik nie przechodzi przez ścianę jelita. Popłynie dalej, do jelita grubego, gdzie rozłożą go bakterie.'
+    state: { ladunek: blonnik }
+parts:
+  - id: kosmek
+    name: Kosmek jelitowy
+    text: 'Palczasta wypustka ściany jelita cienkiego, ok. 1 mm wysokości. Miliony kosmków ogromnie zwiększają powierzchnię wchłaniania.'
+  - id: nablonek
+    name: Nabłonek kosmka
+    text: 'Jedna warstwa komórek – dzięki temu cząsteczki mają do pokonania bardzo krótką drogę.'
+  - id: mikrokosmki
+    name: Mikrokosmki
+    text: 'Drobne wypustki błony komórkowej na szczycie komórek nabłonka, widoczne dopiero pod mikroskopem elektronowym.'
+  - id: naczynia-krwionosne
+    name: Naczynia krwionośne
+    text: 'Gęsta sieć cienkich naczyń. Przyjmują glukozę, aminokwasy, wodę, sole mineralne i witaminy rozpuszczalne w wodzie. Krew płynie z nimi najpierw do wątroby.'
+  - id: naczynie-limfatyczne
+    name: Naczynie limfatyczne
+    text: 'Biegnie środkiem kosmka. Trafiają do niego głównie produkty trawienia tłuszczów – limfa dopiero później łączy się z krwią.'
+  - id: swiatlo-jelita
+    name: Światło jelita
+    text: 'Wnętrze jelita cienkiego z produktami trawienia, wodą i niestrawionym błonnikiem.'
+```
 
 ```steps
 title: Jak składniki pokarmowe trafiają z kosmka do organizmu?

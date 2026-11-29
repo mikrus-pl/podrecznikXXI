@@ -33,6 +33,72 @@ text: '**Manipulacja informacją** to celowe przedstawienie treści w sposób ni
 
 ## Pięć popularnych mitów pod lupą biologii
 
+```scene
+model: biologia/talerz-skladnikow
+title: Co znika z talerza, gdy uwierzysz w mit?
+caption: 'Proporcje ½ i ¼ to Talerz Zdrowego Żywienia ekspertów NIZP PZH. Scena nie liczy kalorii – pokazuje tylko, jakich składników i ról ubywa, gdy mit każe wyrzucić całą grupę produktów. Wybierz mit pod sceną albo kliknij część talerza.'
+height: 480
+start: steps
+params: { widok: talerz, mit: brak, wybor: wszystko }
+controls:
+  - id: mit
+    label: Hasło z internetu
+    type: choice
+    value: brak
+    options:
+      - { value: brak, label: żadne – talerz NIZP PZH }
+      - { value: bez-weglowodanow, label: bez węglowodanów }
+      - { value: bez-tluszczu, label: bez tłuszczu }
+      - { value: same-soki, label: detoks sokowy }
+steps:
+  - title: Rzetelny wzór
+    text: '**Połowa** talerza to warzywa i owoce (więcej warzyw), **ćwierć** – pełnoziarniste produkty zbożowe, **ćwierć** – źródła białka. Do tego trochę tłuszczów roślinnych i woda. Wszystkie trzy role składników są obsadzone.'
+    state: { mit: brak }
+  - title: 'Mit: „węglowodany to trucizna”'
+    text: 'Znika ćwiartka zbóż i owoce. Mózg i mięśnie tracą główne źródło **glukozy** – energii dostarczają już tylko tłuszcze.'
+    state: { mit: bez-weglowodanow }
+  - title: 'Mit: „każdy tłuszcz jest zły”'
+    text: 'Bez tłuszczów organizm słabo wchłania witaminy rozpuszczalne w tłuszczach, m.in. **A i D**, a komórkom brakuje materiału na **błony komórkowe**.'
+    state: { mit: bez-tluszczu }
+  - title: 'Mit: detoks sokowy'
+    text: 'Z wyciskarki wypijasz wodę, sporo cukrów prostych i część witamin. **Błonnik** zostaje w wytłoczynach, a białek i tłuszczów w soku prawie nie ma.'
+    state: { mit: same-soki }
+  - title: Twoja kolej
+    text: 'Przełączaj hasła pod sceną i sprawdzaj, którą rolę składników osłabia każde z nich. Tak wiedza z biologii pomaga sprawdzić, czy porada z internetu ma sens.'
+    state: { mit: brak }
+parts:
+  - id: bialka
+    name: Białka
+    text: 'Materiał budulcowy. Źródła: rośliny strączkowe, ryby, jaja, nabiał, chude mięso.'
+  - id: weglowodany
+    name: Węglowodany
+    text: 'Główne źródło glukozy – paliwa dla mózgu i mięśni. Złożone są w pełnoziarnistych produktach zbożowych, proste m.in. w owocach.'
+  - id: tluszcze
+    name: Tłuszcze
+    text: 'Budują błony komórkowe, chronią narządy i umożliwiają wchłanianie witamin A, D, E i K.'
+  - id: witaminy
+    name: Witaminy
+    text: 'Najwięcej ich w warzywach i owocach. Witaminy A i D organizm wchłania razem z tłuszczem.'
+  - id: mineralne
+    name: Składniki mineralne
+    text: 'Wapń, magnez, żelazo i inne – z różnych grup talerza.'
+  - id: blonnik
+    name: Błonnik
+    text: 'Z warzyw, owoców i pełnych ziaren. W soku z wyciskarki go nie ma – zostaje w wytłoczynach.'
+  - id: woda
+    name: Woda
+    text: 'Najlepszy napój na co dzień – bez cukru.'
+  - id: budulcowa
+    name: Rola budulcowa
+    text: 'Wzrost i naprawa tkanek – głównie białka, częściowo tłuszcze i składniki mineralne.'
+  - id: energetyczna
+    name: Rola energetyczna
+    text: 'Energia do ruchu i myślenia – węglowodany i tłuszcze.'
+  - id: regulacyjna
+    name: Rola regulacyjna
+    text: 'Sterowanie procesami życiowymi – witaminy, składniki mineralne, woda i część białek.'
+```
+
 Znasz już działanie układów pokarmowego, oddechowego, krwionośnego i ruchu. Sprawdź, jak wiedza z rozdziału 3 w kilka sekund rozbraja pięć najgłośniejszych haseł z internetu:
 
 | popularny mit z internetu lub reklamy | co naprawdę mówi biologia? |
