@@ -55,6 +55,71 @@ Wyobraź sobie, że masz posprzątać biurko zawalone książkami, długopisami,
 
 Ten proces zachodzi w **nefronach** – mikroskopijnych jednostkach filtrujących, których każda nerka ma około **miliona**. Prześledźmy go krok po kroku.
 
+Najpierw przepuść porcję krwi przez schemat jednego nefronu i zobacz, dokąd trafia każda cząsteczka.
+
+```scene
+model: biologia/nefron
+title: Nefron – sitko i odzyskiwanie
+caption: 'Schemat jednego nefronu: kanalik jest rozprostowany, nic nie jest w skali. Znaczki to cząsteczki – jest ich umownie mało: naprawdę z każdych 100 kropli wody do krwi wraca około 99. Przycisk „Przepuść krew” odtwarza przebieg (i go zatrzymuje), a wybór „Śledź” wyróżnia jeden rodzaj cząsteczek.'
+height: 480
+params: { od: 0, do: 1 }
+controls:
+  - id: nawodnienie
+    label: Ile pijesz?
+    type: choice
+    value: norma
+    options: [{ value: odwodnienie, label: za mało }, { value: norma, label: w sam raz }, { value: duzo, label: dużo }]
+  - id: pokaz
+    label: Śledź
+    type: choice
+    value: wszystko
+    options: [{ value: wszystko, label: wszystko }, { value: krwinki, label: krwinki i białka }, { value: glukoza, label: glukozę }, { value: mocznik, label: mocznik }, { value: woda, label: wodę i sole }]
+steps:
+  - title: Krew wpływa do kłębuszka
+    text: 'Tętniczka wprowadza krew do **kłębuszka** – kłębka cienkościennych naczyń włosowatych. Kłębuszek leży w kubeczku, od którego zaczyna się **kanalik**. We krwi płyną krwinki, białka, glukoza, mocznik, woda i sole. Naciśnij „Przepuść krew”.'
+    state: { od: 0, do: 0.25, pokaz: wszystko, nawodnienie: norma }
+  - title: Filtracja – gęste sitko
+    text: 'Ciśnienie krwi przeciska przez ścianki naczyń wodę i **wszystkie drobne cząsteczki**: sole, glukozę i mocznik. W kanaliku powstaje płyn wstępny – aż około 150–180 l na dobę.'
+    state: { od: 0.25, do: 0.45, pokaz: wszystko }
+  - title: Krwinki i białka zostają we krwi
+    text: '**Krwinki** i **duże białka** są za duże na to sitko. Płyną dalej naczyniem, które oplata kanalik. Dlatego w moczu zdrowej osoby ich nie ma.'
+    state: { od: 0.25, do: 0.45, pokaz: krwinki }
+  - title: Glukoza wraca w całości
+    text: 'Glukoza przeszła do kanalika, ale to cenne paliwo. Ścianki kanalika oddają ją z powrotem do krwi – **całą** (u zdrowej osoby).'
+    state: { od: 0.45, do: 0.75, pokaz: glukoza }
+  - title: Woda i sole wracają
+    text: 'Na całej długości kanalika do krwi wraca **woda** – około 99% – i potrzebna ilość **soli**. Ile wody dokładnie, zależy od tego, ile pijesz.'
+    state: { od: 0.45, do: 0.75, pokaz: woda }
+  - title: Mocz ostateczny
+    text: 'W kanaliku zostaje **mocznik**, nadmiar soli i trochę wody – to **mocz ostateczny**, zwykle około 1,5 l na dobę. Spływa do moczowodu, a oczyszczona krew odpływa do żyły.'
+    state: { od: 0.75, do: 1, pokaz: mocznik }
+  - title: Za mało wody – ciemny mocz
+    text: 'Gdy pijesz za mało, nerki oszczędzają wodę: prawie cała wraca do krwi. Mocznik i sole są rozpuszczone w małej ilości wody, więc moczu jest mało i jest **ciemnożółty**.'
+    state: { od: 0.45, do: 1, pokaz: woda, nawodnienie: odwodnienie }
+  - title: Dużo wody – jasny mocz
+    text: 'Gdy pijesz dużo, nerki oddają nadmiar wody. Ten sam mocznik płynie w większej ilości wody, więc mocz jest **jasny**. Twoja kolej: przestaw „Ile pijesz?” i przepuść krew jeszcze raz.'
+    state: { od: 0.45, do: 1, pokaz: woda, nawodnienie: duzo }
+parts:
+  - id: tetniczka
+    name: Tętniczka
+    text: 'Doprowadza do kłębuszka krew z tętnicy nerkowej – razem z potrzebnymi substancjami i z odpadami.'
+  - id: klebuszek
+    name: Kłębuszek – sitko
+    text: 'Kłębek cienkościennych naczyń włosowatych w kubeczku. Ciśnienie krwi przeciska przez ścianki wodę i drobne cząsteczki – to **filtracja**. Krwinki i duże białka zostają w naczyniu.'
+  - id: kanalik
+    name: Kanalik
+    text: 'Długa, kręta rurka. Płynie nią płyn wstępny (nazywany też moczem pierwotnym). Ścianki kanalika oddają do krwi glukozę, większość wody i potrzebne sole.'
+  - id: naczynie
+    name: Naczynie włosowate
+    text: 'Oplata kanalik i zabiera z powrotem to, co cenne. Oczyszczona krew odpływa do żyły nerkowej.'
+  - id: mocz
+    name: Mocz ostateczny
+    text: 'To, co zostało w kanaliku: **mocznik**, nadmiar soli i trochę wody. Mało wody = ciemny mocz, dużo wody = jasny mocz. Mocz spływa moczowodem do pęcherza.'
+  - id: bilans
+    name: Bilans doby
+    text: 'W ciągu doby powstaje 150–180 l płynu wstępnego, a moczu – zwykle około 1,5 l. Cała reszta wraca do krwi.'
+```
+
 ```steps
 title: Jak w nefronie powstaje mocz?
 steps:
@@ -66,7 +131,7 @@ steps:
     text: 'Pod wpływem ciśnienia krwi przez ścianki naczyń przesącza się woda wraz ze wszystkimi drobnymi cząsteczkami: **mocznikiem**, solami, ale też potrzebną **glukozą** i witaminami. W krwi pozostają duże elementy – **krwinki** oraz **duże białka**. Tak powstaje bardzo rozcieńczony płyn wstępny (aż około $150\text{–}180\ \text{l}$ na dobę!).'
   - icon: ♻️
     title: '3. Odzyskiwanie tego, co cenne'
-    text: 'Gdybyśmy wydalili $180\ \text{l}$ płynu dziennie, wyschlibyśmy w kilka minut! Dlatego płyn wędruje przez długie, kręte kanaliki nefronu oplecione naczyniami krwionośnymi. Tam organizm wchłania z powrotem do krwi około $99\%$ wody, **całą glukozę** (u zdrowej osoby!) oraz potrzebną ilość soli mineralnych.'
+    text: 'Gdybyśmy wydalili $180\ \text{l}$ płynu dziennie, wyschlibyśmy w ciągu kilku godzin! Dlatego płyn wędruje przez długie, kręte kanaliki nefronu oplecione naczyniami krwionośnymi. Tam organizm wchłania z powrotem do krwi około $99\%$ wody, **całą glukozę** (u zdrowej osoby!) oraz potrzebną ilość soli mineralnych.'
   - icon: 💧
     title: '4. Mocz ostateczny'
     text: 'W kanalikach zostaje to, czego organizm naprawdę musi się pozbyć: **mocznik**, nadmiar soli mineralnych i niewielka ilość wody – zwykle około $1{,}5\ \text{l}$ na dobę. Ten gotowy mocz spływa moczowodami do pęcherza.'

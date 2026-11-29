@@ -19,6 +19,67 @@ Dlaczego jedna reakcja trwa ułamek sekundy, a druga utrzymuje się znacznie dł
 
 ## Jak działają gruczoły dokrewne i hormony?
 
+Zanim przeczytasz, jak to działa, wypuść hormon do krwi i zobacz, dokąd płynie.
+
+```scene
+model: biologia/gruczoly-dokrewne
+title: Hormon płynie z krwią – klucz i zamek
+caption: 'Schemat ciała bez skali (widok z przodu). Znaczek w kolorze hormonu to jego cząsteczka, a przerywany obrys przy narządzie – receptor. Przycisk „Wydziel hormon” odtwarza przebieg i go zatrzymuje; pod schematem możesz wybrać inny hormon.'
+height: 480
+params: { hormon: adrenalina, widok: hormon, od: 0, do: 1 }
+controls:
+  - id: hormon
+    label: Hormon
+    type: choice
+    value: adrenalina
+    options: [{ value: adrenalina, label: adrenalina }, { value: tyroksyna, label: tyroksyna }, { value: insulina, label: insulina }, { value: glukagon, label: glukagon }, { value: przysadka, label: hormony przysadki }]
+steps:
+  - title: Gruczoły dokrewne
+    text: 'Te cztery gruczoły nie mają przewodów wyprowadzających. Swoje substancje – **hormony** – wydzielają prosto do krwi.'
+    state: { widok: gruczoly, hormon: adrenalina, od: 0, do: 0 }
+  - title: Hormon trafia do krwi
+    text: 'Weźmy **adrenalinę**. Mózg wysyła nerwem błyskawiczny sygnał (żółta kropka) do **nadnerczy**, a one wypuszczają adrenalinę prosto do naczynia krwionośnego.'
+    state: { widok: hormon, hormon: adrenalina, od: 0, do: 0.35 }
+  - title: Krew rozwozi hormon wszędzie
+    text: 'Krew niesie adrenalinę przez serce do **wszystkich** narządów: do mózgu, płuc, jelita, mięśni, a nawet do kości. Trwa to dłużej niż impuls nerwowy.'
+    state: { widok: hormon, hormon: adrenalina, od: 0.35, do: 0.7 }
+  - title: Klucz i zamek
+    text: 'Hormon „zatrzaskuje się” tylko tam, gdzie czeka pasujący **receptor** – zamek o tym samym kształcie. Komórki z innym receptorem nie reagują, a hormon płynie obok nich dalej.'
+    focus: receptor
+    state: { widok: hormon, hormon: adrenalina, od: 0.7, do: 1 }
+  - title: Tyroksyna – prawie wszędzie
+    text: '**Tarczyca** wydziela **tyroksynę**. Receptory dla niej mają prawie wszystkie komórki ciała, więc tyroksyna ustala tempo przemiany materii w całym organizmie.'
+    state: { widok: hormon, hormon: tyroksyna, od: 0, do: 1 }
+  - title: Insulina i glukagon z trzustki
+    text: '**Trzustka** wydziela **insulinę** – działa ona na mięśnie, tkankę tłuszczową i wątrobę. Twoja kolej: przełącz na **glukagon** i sprawdź, który narząd ma dla niego receptor.'
+    state: { widok: hormon, hormon: insulina, od: 0, do: 1 }
+  - title: Przysadka – dyrygent
+    text: 'Hormony **przysadki** płyną m.in. do innych gruczołów – tarczycy i nadnerczy – i pobudzają je do pracy. Hormon wzrostu działa na kości i mięśnie.'
+    state: { widok: hormon, hormon: przysadka, od: 0, do: 1 }
+parts:
+  - id: przysadka
+    name: Przysadka mózgowa
+    text: 'Gruczoł wielkości ziarnka grochu u podstawy mózgu. „Dyrygent”: wydziela hormon wzrostu i hormony sterujące innymi gruczołami.'
+  - id: tarczyca
+    name: Tarczyca
+    text: 'Gruczoł na szyi w kształcie motyla. Wydziela **tyroksynę**, która reguluje tempo przemiany materii.'
+  - id: trzustka
+    name: Trzustka
+    text: 'Leży w jamie brzusznej, za żołądkiem. Jej wyspy wydzielają do krwi **insulinę** i **glukagon**.'
+  - id: nadnercza
+    name: Nadnercza
+    text: 'Dwa małe gruczoły jak „czapeczki” na nerkach. W nagłym stresie wydzielają **adrenalinę**.'
+  - id: krew
+    name: Naczynia krwionośne
+    text: 'Poczta układu hormonalnego: krew rozwozi hormony po całym ciele – do każdego narządu.'
+  - id: receptor
+    name: Receptor – zamek
+    text: 'Białko komórki docelowej dopasowane do jednego hormonu jak zamek do klucza. Bez pasującego receptora komórka nie reaguje.'
+  - id: lista
+    name: Komórki docelowe
+    text: 'Narządy, które mają receptor dla wybranego hormonu, i ich reakcja.'
+```
+
 Znasz już gruczoły, które mają własne rurki wyprowadzające – np. gruczoły potowe wylewają pot na powierzchnię skóry, a ślinianki kierują ślinę do jamy ustnej. **Gruczoły dokrewne** (wydzielania wewnętrznego) działają inaczej: **nie mają przewodów wyprowadzających**. Zamiast tego wpuszczają swoje substancje – **hormony** – bezpośrednio do otaczających je naczyń krwionośnych!
 
 ```callout
@@ -85,6 +146,55 @@ done: Rozumiem działanie adrenaliny!
 ## Kiedy hormonu jest za mało albo za dużo?
 
 Hormony działają w mikroskopijnych ilościach, dlatego nawet niewielkie zaburzenie ich poziomu mocno wpływa na całe ciało. Świetnym przykładem jest **tyroksyna** z tarczycy, do której wytwarzania organizm potrzebuje pierwiastka o nazwie **jod** (dlatego sól kuchenna w Polsce jest jodowana, a cennym źródłem jodu są ryby morskie).
+
+Tarczycą steruje przysadka, a przysadką – podwzgórze w mózgu. Zobacz, co się dzieje, gdy tarczyca pracuje za słabo albo za mocno.
+
+```scene
+model: biologia/sprzezenie-zwrotne
+title: Tarczyca pod kontrolą przysadki
+caption: 'Schemat osi podwzgórze – przysadka – tarczyca. Kropki płynące strzałkami to hormony: im gęściej, tym więcej. TRH to hormon podwzgórza, TSH – hormon przysadki pobudzający tarczycę. Poziomy są umowne.'
+height: 480
+params: { os: tarczyca, bodziec: false }
+controls:
+  - { id: sprawnosc, label: Praca tarczycy, type: slider, min: 30, max: 150, step: 10, value: 100, unit: "%" }
+  - { id: hamowanie, label: Tyroksyna hamuje przysadkę, type: toggle, value: true }
+steps:
+  - title: Kto steruje tarczycą?
+    text: '**Podwzgórze** (część mózgu) wysyła hormon TRH do **przysadki**, przysadka – hormon TSH do **tarczycy**, a tarczyca wydziela do krwi **tyroksynę**.'
+    state: { sprawnosc: 100, hamowanie: true }
+  - title: Tyroksyna sama się pilnuje
+    text: 'Tyroksyna z krwi **hamuje** podwzgórze i przysadkę (różowe linie). Gdy jest jej dużo, przysadka zwalnia; gdy mało – przyspiesza. To **sprzężenie zwrotne ujemne**.'
+    focus: hamowanie
+    state: { sprawnosc: 100, hamowanie: true }
+  - title: Za mało tyroksyny – niedoczynność
+    text: 'Tarczyca pracuje słabo (np. przy braku **jodu**). Przysadka wysyła coraz więcej TSH, a tyroksyny i tak jest **za mało** – przemiana materii zwalnia: senność, marznięcie.'
+    state: { sprawnosc: 40, hamowanie: true }
+  - title: Bez hamowania – za dużo
+    text: 'Gdyby tyroksyna nie hamowała przysadki, przysadka pobudzałaby tarczycę bez przerwy i tyroksyny byłoby **za dużo** – komórki pracowałyby „na zbyt wysokich obrotach”, jak przy nadczynności.'
+    state: { sprawnosc: 100, hamowanie: false }
+  - title: Twoja kolej
+    text: 'Włącz z powrotem hamowanie i przesuwaj suwak „Praca tarczycy”. Sprawdź, od jakiego ustawienia tyroksyny robi się za mało i co wtedy robi przysadka.'
+    state: { sprawnosc: 100, hamowanie: true }
+parts:
+  - id: podwzgorze
+    name: Podwzgórze
+    text: 'Część mózgu, która łączy układ nerwowy z hormonalnym. Wysyła hormon pobudzający przysadkę.'
+  - id: przysadka
+    name: Przysadka
+    text: '„Dyrygent” – wysyła TSH, który pobudza tarczycę do pracy.'
+  - id: gruczol
+    name: Tarczyca
+    text: 'Wydziela **tyroksynę**. Do jej wytwarzania potrzebny jest **jod**.'
+  - id: krew
+    name: Krew i komórki
+    text: 'Krew rozwozi tyroksynę do komórek całego ciała.'
+  - id: hamowanie
+    name: Hamowanie zwrotne
+    text: 'Tyroksyna hamuje podwzgórze i przysadkę – dzięki temu jej poziom nie ucieka ani w górę, ani w dół.'
+  - id: wykres
+    name: Wykres
+    text: 'Poziom tyroksyny (linia ciągła) i TSH (przerywana) w czasie. Pasmo to norma.'
+```
 
 - Gdy tarczyca wytwarza **za mało tyroksyny** (niedoczynność), tempo przemiany materii spada – pojawia się senność, spowolnienie, łatwe marznięcie i przybieranie na wadze.
 - Gdy tarczyca wytwarza **za dużo tyroksyny** (nadczynność), komórki pracują „na zbyt wysokich obrotach” – pojawia się chudnięcie mimo apetytu, szybkie bicie serca, pocenie się i nerwowość.
