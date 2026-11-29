@@ -18,7 +18,8 @@ type Mode = "live" | "still" | "off";
 
 /**
  * Otwarcie strony głównej: żywa scena (dziecko, robot i książka, z której światło układa rysunki z lekcji)
- * oraz tytuł. Scena jest pod tekstem i reaguje na kursor; rysunek można złapać i obrócić.
+ * oraz tytuł. Scena jest pod tekstem i reaguje na kursor; rysunek można złapać i obrócić, a kliknięte dziecko
+ * podskakuje, robot zaś robi piruet.
  * Bez WebGL zostaje rysunek zastępczy, a przy „ogranicz ruch” – jedna nieruchoma klatka.
  */
 export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number; scenes: number; terms: number; subjects: Map<string, Subject> }) {
@@ -173,7 +174,7 @@ export function HomeHero({ lessons, scenes, terms, subjects }: { lessons: number
                 </button>
               )}
               <span className="hero-hint mono" aria-hidden="true">
-                przeciągnij rysunek, żeby go obrócić
+                przeciągnij rysunek · kliknij postać
               </span>
             </div>
           </div>

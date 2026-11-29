@@ -192,6 +192,12 @@ export interface Part extends PointOpts {
   solid: Solid;
   /** mnożnik gęstości tej części (1 = proporcjonalnie do pola powierzchni) */
   dens?: number;
+  /**
+   * Własne przekształcenie części (np. kość szkieletu w innej pozie), stosowane przed `xf` całej bryły.
+   * Punkty ukryte w innych częściach odrzucamy przed nim – w pozie podstawowej – więc każda poza zużywa te same
+   * liczby losowe i cząstka nr k jest w każdej pozie tym samym miejscem na ciele.
+   */
+  xf?: (p: V3, isNormal: boolean) => V3;
 }
 
 /**
@@ -212,7 +218,9 @@ export function scatter(b: CloudBuilder, parts: Part[], count: number, r: Rng, x
     let hidden = false;
     for (let j = 0; j < parts.length && !hidden; j++) if (j !== i && parts[j]!.solid.inside(s.p)) hidden = true;
     if (hidden) continue;
-    b.add(xf ? xf(s.p, false) : s.p, { u: part.u, flow: part.flow, tone: part.tone, size: part.size, n: xf ? xf(s.n, true) : s.n });
+    const p = part.xf ? part.xf(s.p, false) : s.p;
+    const n = part.xf ? part.xf(s.n, true) : s.n;
+    b.add(xf ? xf(p, false) : p, { u: part.u, flow: part.flow, tone: part.tone, size: part.size, n: xf ? xf(n, true) : n });
     made++;
   }
 }

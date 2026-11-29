@@ -12,7 +12,7 @@
  */
 import type { Cloud } from "./cloud";
 import { HERO_SHAPES, scatterForm, type HeroShape } from "./forms";
-import { ID3, lensShift, lookAt, mul3, mul4, mulberry32, perspective, rotX, rotY, type M3, type V3 } from "./math";
+import { apply3, ID3, lensShift, lookAt, mul3, mul4, mulberry32, perspective, rotX, rotY, type M3, type V3 } from "./math";
 import { PLANET_VERT, planetFrag, POINTS_FRAG, POINTS_VERT } from "./shaders";
 import { BEAM, beam, book, dust, DUST_BOX, ground, groundY, kid, robot, WORLD } from "./stage";
 
@@ -53,7 +53,7 @@ const HOLD = 6.4;
 const MORPH = 2.6;
 const INTRO = 3.4;
 
-const COUNTS = { form: 30000, kid: 9000, robot: 9000, book: 3400, beam: 1500, ground: 6500, dust: 7000 };
+const COUNTS = { form: 30000, kid: 11000, robot: 9000, book: 3400, beam: 1500, ground: 6500, dust: 7000 };
 /** Kadr samego rysunku (tryb `figure`): połowa wysokości i szerokości, które muszą się zmieścić. */
 const FIGURE_HALF = 1.66;
 
@@ -63,6 +63,59 @@ function seedOf(text: string): number {
   return h >>> 0;
 }
 const MAX_COUNT = COUNTS.form;
+
+/** Postaci, które reagują na kliknięcie. */
+export type Who = "kid" | "robot";
+const SEEDS: Record<Who, number> = { kid: 21, robot: 22 };
+/** Czas trwania gestu po kliknięciu (s). */
+const GESTURE: Record<Who, number> = { kid: 1.05, robot: 1.15 };
+
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * Gest w chwili t: `lift` – uniesienie nad grunt, `sy` – rozciągnięcie w pionie (objętość zostaje, więc w poziomie
+ * postać robi się odpowiednio węższa albo szersza), `pose` – ile pozy „gest” (0…1), `spin` – obrót wokół własnej osi,
+ * `glow` – rozbłysk.
+ */
+interface Gesture {
+  lift: number;
+  sy: number;
+  pose: number;
+  spin: number;
+  glow: number;
+}
+
+/** Dziecko: przysiad, podskok z rękami w górze, lądowanie z ugięciem. */
+function kidGesture(t: number): Gesture {
+  const crouch = 0.11;
+  const air = 0.56;
+  if (t < crouch) return { lift: 0, sy: 1 - 0.14 * Math.sin((Math.PI / 2) * (t / crouch)), pose: 0, spin: 0, glow: 0 };
+  const tau = (t - crouch) / air;
+  if (tau < 1) {
+    const stretch = 1 + 0.08 * (2 * tau - 1) ** 2;
+    return {
+      lift: 0.3 * 4 * tau * (1 - tau),
+      sy: 0.86 + (stretch - 0.86) * smooth(0, 0.16, tau),
+      pose: smooth(0, 0.3, tau) * (1 - smooth(0.7, 1, tau)),
+      spin: 0,
+      glow: Math.sin(Math.PI * tau),
+    };
+  }
+  const s = t - crouch - air;
+  const squash = 1 - 0.16 * Math.exp(-9 * s) * Math.cos(22 * s);
+  return { lift: 0, sy: 1.08 + (squash - 1.08) * smooth(0, 0.05, s), pose: 0, spin: 0, glow: 0 };
+}
+
+/** Robot: piruet z małym podskokiem, ręka wysoko w górę, lampki rozbłyskują. */
+function robotGesture(t: number): Gesture {
+  const x = Math.min(1, Math.max(0, (t - 0.06) / 0.95));
+  const ease = x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+  const up = Math.sin(Math.PI * x);
+  return { lift: 0.1 * up, sy: 1 + 0.04 * up, pose: smooth(0, 0.28, x) * (1 - smooth(0.72, 1, x)), spin: Math.PI * 2 * ease, glow: up };
+}
 
 interface Layer {
   buf: WebGLBuffer;
@@ -85,6 +138,14 @@ export class HeroEngine {
   private stageLayers: Partial<Record<"kid" | "robot" | "book" | "beam" | "ground", Layer>> & { dust: Layer };
   private forms: HeroShape[];
   private world: boolean;
+  /** pozy „gest” postaci – budowane dopiero wtedy, gdy są potrzebne */
+  private poses: Partial<Record<Who, Layer>> = {};
+  /** czas od kliknięcia postaci (s); −1 = postać stoi spokojnie */
+  private act: Record<Who, number> = { kid: -1, robot: -1 };
+  /** prostokąty postaci na płótnie (piksele CSS) – do rozpoznawania kliknięć */
+  private hit: Record<Who, [number, number, number, number]> | null = null;
+  private down: { x: number; y: number; t: number; who: Who | null } | null = null;
+  private over: Who | null = null;
 
   private raf = 0;
   private visible = false;
@@ -148,13 +209,13 @@ export class HeroEngine {
     const weak = (navigator.hardwareConcurrency ?? 8) <= 4;
     this.quality = coarse || small ? 0.5 : weak ? 0.65 : 1;
     this.built = this.quality;
-    const count = (k: keyof typeof COUNTS) => Math.round(COUNTS[k] * this.built);
+    const count = (k: keyof typeof COUNTS) => this.count(k);
     this.dprCap = this.quality < 1 ? 1.75 : 2;
 
     this.points = this.program(POINTS_VERT, POINTS_FRAG, ["aA", "aB", "aMA", "aMB", "aSeed"]);
     this.planet = this.program(PLANET_VERT, planetFrag(Boolean(gl.getExtension("OES_standard_derivatives"))), ["aP"]);
     for (const n of [
-      "uViewProj", "uRotA", "uRotB", "uOrigin", "uScale", "uMorph", "uChaos", "uIntro", "uTime", "uPx", "uFocus", "uAperture",
+      "uViewProj", "uRotA", "uRotB", "uOrigin", "uScale", "uMorph", "uSpread", "uChaos", "uIntro", "uTime", "uPx", "uFocus", "uAperture",
       "uGain", "uSize", "uMinPx", "uPulse", "uFlash", "uCam", "uPlanet", "uLight", "uKey", "uFalloff", "uAmbient", "uSolid", "uWrapMin", "uWrapSize", "uDrift",
     ])
       this.pu[n] = gl.getUniformLocation(this.points, n);
@@ -171,8 +232,8 @@ export class HeroEngine {
     this.scatter = up(scatterForm(count("form"), mulberry32(11)));
     this.stageLayers = this.world
       ? {
-          kid: up(kid(count("kid"), mulberry32(21))),
-          robot: up(robot(count("robot"), mulberry32(22))),
+          kid: up(kid(count("kid"), mulberry32(SEEDS.kid))),
+          robot: up(robot(count("robot"), mulberry32(SEEDS.robot))),
           book: up(book(count("book"), mulberry32(23))),
           beam: up(beam(count("beam"), mulberry32(24))),
           ground: up(ground(count("ground"), mulberry32(25))),
@@ -243,6 +304,17 @@ export class HeroEngine {
   }
 
   /**
+   * Kliknięcie postaci: dziecko podskakuje z rękami w górze, robot robi piruet. Gest trwa około sekundy,
+   * więc gra także wtedy, gdy scena jest zatrzymana; przy „ogranicz ruch” nie dzieje się nic.
+   */
+  poke(who: Who) {
+    if (!this.world || this.opts.reducedMotion || this.destroyed || this.introT < 1 || this.act[who] >= 0) return;
+    this.poseLayer(who);
+    this.act[who] = 0;
+    this.kick();
+  }
+
+  /**
    * Pomiar kosztu klatki (narzędzie do strojenia, w konsoli: `__hero.bench()`): rysuje `n` klatek pod rząd
    * i czeka na kartę graficzną. Zwraca średni czas klatki w milisekundach.
    */
@@ -268,7 +340,7 @@ export class HeroEngine {
     window.removeEventListener("pointerup", this.onUp);
     window.removeEventListener("pointercancel", this.onUp);
     document.removeEventListener("visibilitychange", this.onVisibility);
-    for (const l of [this.scatter, ...Object.values(this.stageLayers), ...this.formLayers.values()]) if (l) gl.deleteBuffer(l.buf);
+    for (const l of [this.scatter, ...Object.values(this.stageLayers), ...Object.values(this.poses), ...this.formLayers.values()]) if (l) gl.deleteBuffer(l.buf);
     gl.deleteBuffer(this.quad);
     gl.deleteBuffer(this.seed);
     gl.deleteProgram(this.points);
@@ -312,6 +384,21 @@ export class HeroEngine {
     return b;
   }
 
+  private count(k: keyof typeof COUNTS) {
+    return Math.round(COUNTS[k] * this.built);
+  }
+
+  /** Bufor pozy „gest”: to samo ziarno co poza podstawowa, więc cząstka nr k jest w obu tym samym miejscem na ciele. */
+  private poseLayer(who: Who): Layer {
+    let l = this.poses[who];
+    if (!l) {
+      const c = (who === "kid" ? kid : robot)(this.count(who), mulberry32(SEEDS[who]), "gest");
+      l = { buf: this.buffer(c.data), count: c.count };
+      this.poses[who] = l;
+    }
+    return l;
+  }
+
   /** Bufor rysunku – budowany przy pierwszym użyciu (kolejny przygotowujemy w wolnej chwili). */
   private formLayer(i: number): Layer {
     let l = this.formLayers.get(i);
@@ -344,8 +431,12 @@ export class HeroEngine {
 
   /* ───────────────────────── pętla ───────────────────────── */
 
+  private get acting() {
+    return this.act.kid >= 0 || this.act.robot >= 0;
+  }
+
   private get running() {
-    return this.visible && this.playing && !this.destroyed && !document.hidden;
+    return this.visible && (this.playing || this.acting) && !this.destroyed && !document.hidden;
   }
 
   private kick() {
@@ -376,10 +467,20 @@ export class HeroEngine {
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 0.016;
     if (this.last) this.watch(now - this.last);
     this.last = now;
-    this.update(dt);
+    // scena zatrzymana, ale trwa gest po kliknięciu: rusza się tylko postać
+    if (this.playing) this.update(dt);
+    else this.stepActs(dt);
     this.draw();
     this.raf = requestAnimationFrame(this.tick);
   };
+
+  private stepActs(dt: number) {
+    for (const who of ["kid", "robot"] as const) {
+      if (this.act[who] < 0) continue;
+      this.act[who] += dt;
+      if (this.act[who] >= GESTURE[who]) this.act[who] = -1;
+    }
+  }
 
   /** Gdy klatki trwają za długo, rysujemy mniej cząstek i w niższej rozdzielczości (bez powrotu w górę). */
   private watch(ms: number) {
@@ -398,6 +499,7 @@ export class HeroEngine {
 
   private update(dt: number) {
     this.t += dt;
+    this.stepActs(dt);
     if (this.introT < 1) this.introT = Math.min(1, this.introT + dt / INTRO);
     this.flash *= Math.exp(-dt * 2.6);
     this.settlePointer(1 - Math.exp(-dt * 3.2));
@@ -487,6 +589,24 @@ export class HeroEngine {
     const planet: [number, number, number, number] = world ? [0, -WORLD.planetR, 0, WORLD.planetR] : [0, -1000, 0, 0];
     const F: V3 = world ? WORLD.form : [0, 0, 0];
 
+    // gesty postaci po kliknięciu i prostokąty, w które trzeba trafić
+    const kidG = this.act.kid >= 0 ? kidGesture(this.act.kid) : null;
+    const robotG = this.act.robot >= 0 ? robotGesture(this.act.robot) : null;
+    if (world) {
+      const m = viewProj;
+      const toCss = (p: V3): [number, number] => {
+        const w = m[3]! * p[0] + m[7]! * p[1] + m[11]! * p[2] + m[15]!;
+        return [(((m[0]! * p[0] + m[4]! * p[1] + m[8]! * p[2] + m[12]!) / w) * 0.5 + 0.5) * W, (0.5 - ((m[1]! * p[0] + m[5]! * p[1] + m[9]! * p[2] + m[13]!) / w) * 0.5) * H];
+      };
+      const rect = (x: number): [number, number, number, number] => {
+        const g = groundY(x, 0);
+        const [x0, y1] = toCss([x - 0.42, g - 0.05, 0]);
+        const [x1, y0] = toCss([x + 0.42, g + 1.04, 0]);
+        return [x0, y0, x1, y1];
+      };
+      this.hit = { kid: rect(WORLD.kidX), robot: rect(WORLD.robotX) };
+    }
+
     const intro = this.introT;
     const ease = (x: number) => x * x * (3 - 2 * x);
     const stageIn = this.opts.reducedMotion ? 1 : Math.min(1, intro / 0.72);
@@ -522,7 +642,9 @@ export class HeroEngine {
       gl.uniform1f(lu.uHalo!, Math.max(4, pxPerUnit * 0.07) * this.dpr);
       gl.uniform1f(lu.uFade!, planetIn);
       gl.uniform1f(lu.uTime!, this.t);
-      gl.uniform3fv(lu.uShadow!, [WORLD.kidX, 0, 0.24 * stageIn, WORLD.robotX, 0, 0.24 * stageIn, 0, 0, 0.36 * stageIn]);
+      // cień pod postacią słabnie, gdy ta odrywa się od gruntu
+      const shade = (g: Gesture | null) => 0.24 * stageIn * (1 - 0.6 * Math.min(1, (g?.lift ?? 0) / 0.3));
+      gl.uniform3fv(lu.uShadow!, [WORLD.kidX, 0, shade(kidG), WORLD.robotX, 0, shade(robotG), 0, 0, 0.36 * stageIn]);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
@@ -563,6 +685,7 @@ export class HeroEngine {
         solid?: [number, number];
         wrap?: boolean;
         sizeMul?: number;
+        spread?: number;
       },
     ) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, a.buf);
@@ -578,6 +701,7 @@ export class HeroEngine {
       gl.uniform3fv(pu.uOrigin!, o.origin ?? [0, 0, 0]);
       gl.uniform1f(pu.uScale!, 1);
       gl.uniform1f(pu.uMorph!, o.morph ?? 0);
+      gl.uniform1f(pu.uSpread!, o.spread ?? 0.42);
       gl.uniform1f(pu.uChaos!, o.chaos ?? 0);
       gl.uniform1f(pu.uIntro!, o.intro ?? 1);
       gl.uniform1f(pu.uGain!, o.gain);
@@ -601,8 +725,32 @@ export class HeroEngine {
     if (s.beam) layer(s.beam, s.beam, { gain: (0.3 + 0.5 * busy) * beamIn, pulse: 0.5 });
     if (s.book) layer(s.book, s.book, { gain: 0.16 + 0.26 * beamIn, intro: stageIn, sizeMul: 0.8 });
     const figure = { light: 2.2 * (0.3 + 0.7 * lit), falloff: 0.09, ambient: 0.4, intro: stageIn, sizeMul: 0.92, solid: [1, 1] as [number, number] };
-    if (s.kid) layer(s.kid, s.kid, { ...figure, gain: 0.66, flash: this.flash * 0.5 });
-    if (s.robot) layer(s.robot, s.robot, { ...figure, gain: 0.44 });
+    // postać w spoczynku to jedna warstwa; w czasie gestu te same cząstki przechodzą do pozy „gest” i z powrotem,
+    // a cała postać jest przesuwana, rozciągana i obracana wokół własnych stóp
+    const actor = (who: Who, base: Layer, x: number, g: Gesture | null, gain: number, flash: number) => {
+      if (!g) {
+        layer(base, base, { ...figure, gain, flash });
+        return;
+      }
+      const sx = 1 / Math.sqrt(g.sy);
+      const stretch: M3 = [sx, 0, 0, 0, g.sy, 0, 0, 0, sx];
+      const m = g.spin ? mul3(rotY(g.spin), stretch) : stretch;
+      const feet: V3 = [x, groundY(x, 0), 0];
+      const moved = apply3(m, feet);
+      layer(base, this.poseLayer(who), {
+        ...figure,
+        gain: gain * (1 + 0.22 * g.glow),
+        flash: flash + 0.35 * g.glow,
+        pulse: 1 + 1.6 * g.glow,
+        rotA: m,
+        rotB: m,
+        origin: [feet[0] - moved[0], feet[1] - moved[1] + g.lift, feet[2] - moved[2]],
+        morph: g.pose,
+        spread: 0.3,
+      });
+    };
+    if (s.kid) actor("kid", s.kid, WORLD.kidX, kidG, 0.66, this.flash * 0.5);
+    if (s.robot) actor("robot", s.robot, WORLD.robotX, robotG, 0.44, 0);
 
     const drag = mul3(rotX(this.dragPitch), rotY(this.dragYaw));
     const forms = this.forms;
@@ -635,12 +783,26 @@ export class HeroEngine {
   private lastX = 0;
   private lastY = 0;
 
+  /** Która postać jest pod wskaźnikiem (współrzędne okna). */
+  private pick(clientX: number, clientY: number): Who | null {
+    if (!this.hit) return null;
+    const r = this.canvas.getBoundingClientRect();
+    const x = clientX - r.left;
+    const y = clientY - r.top;
+    for (const who of ["kid", "robot"] as const) {
+      const [x0, y0, x1, y1] = this.hit[who];
+      if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return who;
+    }
+    return null;
+  }
+
   private onDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
     this.dragging = true;
     this.dragVel = 0;
     this.lastX = e.clientX;
     this.lastY = e.clientY;
+    this.down = { x: e.clientX, y: e.clientY, t: performance.now(), who: this.pick(e.clientX, e.clientY) };
   };
 
   private onMove = (e: PointerEvent) => {
@@ -658,11 +820,25 @@ export class HeroEngine {
       this.dragPitch = Math.max(-0.9, Math.min(0.9, this.dragPitch + dy * 0.005));
       this.dragVel = Math.max(-5, Math.min(5, dx * 0.4)); // rozpęd po puszczeniu, z ograniczeniem
     }
+    // nad postacią kursor zmienia się w „rączkę” – znak, że da się ją kliknąć
+    if (this.world && e.pointerType === "mouse" && !this.dragging) {
+      const over = this.opts.reducedMotion ? null : this.pick(e.clientX, e.clientY);
+      if (over !== this.over) {
+        this.over = over;
+        this.opts.dragTarget.style.cursor = over ? "pointer" : "";
+      }
+    }
     if (!this.running && this.visible) this.render();
   };
 
-  private onUp = () => {
+  private onUp = (e: PointerEvent) => {
     this.dragging = false;
+    const d = this.down;
+    this.down = null;
+    // kliknięcie (a nie przeciągnięcie) w tę samą postać, w którą trafiło naciśnięcie
+    if (!d?.who || e.type === "pointercancel") return;
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8 || performance.now() - d.t > 600) return;
+    if (this.pick(e.clientX, e.clientY) === d.who) this.poke(d.who);
   };
 }
 

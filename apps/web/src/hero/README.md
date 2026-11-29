@@ -14,7 +14,7 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 |---|---|
 | `catalog.ts` | podpisy rysunków (tytuł, przedmiot, klasa, adres lekcji) – lekkie, ładowane od razu |
 | `forms.ts` | kształty rysunków jako chmury punktów + ich ustawienie i ruch (`HERO_SHAPES`) |
-| `stage.ts` | stała część sceny: dziecko, robot, książka, drobiny w świetle, grunt, pył |
+| `stage.ts` | stała część sceny: dziecko i robot (na szkielecie, z pozami), książka, drobiny w świetle, grunt, pył |
 | `cloud.ts` | budowanie chmur: bryły (kula, kapsuła, zaokrąglony prostopadłościan), rurki, linie |
 | `shaders.ts` | shader cząstek (przemiana, impulsy, światło, głębia ostrości) i shader planety |
 | `engine.ts` | pętla, kamera, przemiany, jakość dopasowana do sprzętu, obracanie rysunku |
@@ -32,6 +32,24 @@ Scena jest napisana w **czystym WebGL 1, bez three.js** – strona startowa ma z
 3. Dopisz podpis w `catalog.ts` (ten sam `id`) z adresem istniejącej lekcji.
 4. Sprawdź fakty: rysunek ma być poprawny naukowo (np. helisa DNA jest prawoskrętna, pola E i B fali są
    w zgodnej fazie). To pierwsza rzecz, którą widzi uczeń i nauczyciel.
+
+## Postaci: szkielet, pozy i gest po kliknięciu
+
+Dziecko i robot są zbudowane z brył przypiętych do **kości** (`KID_BONES`, `ROBOT_BONES` w `stage.ts`): kość to odcinek
+od stawu do stawu, a poza (`Aims`) mówi, dokąd mają wskazywać wybrane kości. Funkcja `rig()` wylicza z tego
+przekształcenie każdej kości, a `scatter()` stosuje je do cząstek danej części ciała.
+
+- **Proporcje dziecka** są zapisane przy stawach (`K`): wzrost to ok. 4,7 wysokości głowy, ręka od barku do czubka
+  palca – ok. 43% wzrostu. Zmieniając postać, pilnuj tych liczb; zbyt długa ręka od razu rzuca się w oczy.
+- **Dwie pozy, te same cząstki.** `kid(n, r, "stoi")` i `kid(n, r, "gest")` zużywają te same liczby losowe
+  (ukryte punkty odrzucamy zawsze w pozie podstawowej), więc cząstka nr k jest w obu pozach tym samym miejscem
+  na ciele. Przejście między pozami to zwykła przemiana cząstek w shaderze – bez wiru (`chaos: 0`).
+- **Gest** (`kidGesture`, `robotGesture` w `engine.ts`) to kilka liczb w funkcji czasu: uniesienie, rozciągnięcie
+  w pionie (objętość zostaje), udział pozy „gest”, obrót wokół własnej osi i rozbłysk. Dziecko robi przysiad,
+  podskakuje z rękami w górze i ląduje z ugięciem; robot robi piruet z ręką w górze. Całość trwa ok. sekundy.
+- **Kliknięcie** rozpoznaje silnik: rzutuje prostokąty postaci na ekran (`hit`) i odróżnia kliknięcie od
+  przeciągnięcia rysunku. Nad postacią kursor zmienia się w rączkę. Przy „ogranicz ruch” gestów nie ma.
+- W konsoli (tryb deweloperski): `__hero.poke("kid")` albo `__hero.poke("robot")`.
 
 ## Rysunek z cząstek w lekcji
 

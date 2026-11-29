@@ -57,6 +57,25 @@ export function mul3(a: M3, b: M3): M3 {
   return o;
 }
 
+/** Macierz odwrotna do obrotu (transpozycja). */
+export const transpose3 = (m: M3): M3 => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]];
+
+/** Najkrótszy obrót przenoszący wektor jednostkowy `u` na wektor jednostkowy `v`. */
+export function rotBetween(u: V3, v: V3): M3 {
+  const k = cross(u, v);
+  const c = dot(u, v);
+  const s2 = dot(k, k);
+  if (s2 < 1e-10) {
+    if (c > 0) return ID3;
+    // obrót o 180° wokół dowolnej osi prostopadłej do `u`
+    const [a] = basis(u);
+    return [2 * a[0] * a[0] - 1, 2 * a[0] * a[1], 2 * a[0] * a[2], 2 * a[0] * a[1], 2 * a[1] * a[1] - 1, 2 * a[1] * a[2], 2 * a[0] * a[2], 2 * a[1] * a[2], 2 * a[2] * a[2] - 1];
+  }
+  const f = (1 - c) / s2;
+  const [x, y, z] = k;
+  return [1 - f * (y * y + z * z), z + f * x * y, -y + f * x * z, -z + f * x * y, 1 - f * (x * x + z * z), x + f * y * z, y + f * x * z, -x + f * y * z, 1 - f * (x * x + y * y)];
+}
+
 export function apply3(m: M3, v: V3): V3 {
   return [m[0] * v[0] + m[3] * v[1] + m[6] * v[2], m[1] * v[0] + m[4] * v[1] + m[7] * v[2], m[2] * v[0] + m[5] * v[1] + m[8] * v[2]];
 }

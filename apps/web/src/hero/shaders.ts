@@ -26,6 +26,7 @@ uniform mat3 uRotB;
 uniform vec3 uOrigin;
 uniform float uScale;
 uniform float uMorph;
+uniform float uSpread;     // rozrzut opóźnień cząstek w przemianie (0 = wszystkie razem)
 uniform float uChaos;
 uniform float uIntro;
 uniform float uTime;
@@ -69,8 +70,8 @@ vec3 unpackNormal(float v) {
 
 void main() {
   // każda cząstka rusza z własnym opóźnieniem – przemiana płynie, zamiast przeskakiwać
-  float delay = aSeed.x * 0.42;
-  float m = clamp((uMorph - delay) / 0.58, 0.0, 1.0);
+  float delay = aSeed.x * uSpread;
+  float m = clamp((uMorph - delay) / (1.0 - uSpread), 0.0, 1.0);
   float e = m * m * (3.0 - 2.0 * m);
   float pick = step(0.5, e);
 
@@ -117,14 +118,15 @@ void main() {
   vec3 toLight = uLight.xyz - world;
   if (nPack >= 0.0) {
     vec3 n = unpackNormal(nPack);
-    n = pick > 0.5 ? uRotB * n : uRotA * n;
+    // macierz kształtu bywa rozciągnięciem (gest postaci), więc wynik trzeba znów sprowadzić do długości 1
+    n = normalize(pick > 0.5 ? uRotB * n : uRotA * n);
     vec3 L = uLight.w > 0.0 ? normalize(toLight) : uKey;
     float nl = dot(n, L) * 0.5 + 0.5;
     float facing = dot(n, normalize(uCam - world));
     lit = uAmbient + (1.0 - uAmbient) * nl * nl;
     // bryła pełna: widać tylko ścianki zwrócone do kamery (i słabiej te ustawione bokiem – inaczej brzeg
     // bryły świeci jak obręcz); bryła przezroczysta: lekko podkreślony obrys
-    float shell = 1.0 + 0.45 * pow(1.0 - abs(facing), 2.5);
+    float shell = 1.0 + 0.45 * pow(max(1.0 - abs(facing), 0.0), 2.5);
     float full = 1.9 * pow(max(facing, 0.0), 0.7);
     lit *= mix(shell, full, mix(uSolid.x, uSolid.y, pick));
   }
