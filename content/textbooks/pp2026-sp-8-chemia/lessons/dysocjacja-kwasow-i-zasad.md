@@ -20,7 +20,7 @@ Jak to możliwe, że ani czysta woda, ani suchy wodorotlenek same nie przewodzą
 
 ## Co woda robi z kwasem i zasadą?
 
-Tajemnica tkwi w samej cząsteczce wody ($\text{H}_2\text{O}$). Nie jest ona całkiem symetryczna – zachowuje się jak maleńki „magnes elektryczny” (dipol): od strony atomów wodoru ma leciutki ładunek dodatni, a od strony atomu tlenu – leciutki ładunek ujemny.
+Tajemnica tkwi w samej cząsteczce wody ($\text{H}_2\text{O}$). Nie jest ona całkiem symetryczna – tworzy **dipol elektryczny**, czyli drobinę o dwóch przeciwnych biegunach elektrycznych: od strony atomów wodoru ma leciutki ładunek dodatni, a od strony atomu tlenu – leciutki ładunek ujemny.
 
 Zobacz, co woda robi z cząsteczką kwasu i z wodorotlenkiem.
 
@@ -253,7 +253,7 @@ parts:
     text: 'Stężone kwasy i wodorotlenki metali 1. i 2. grupy są żrące: okulary ochronne i rękawice.'
 ```
 
-A co łączy wszystkie **zasady**, czyli wodne roztwory wodorotlenków metali 1. i 2. grupy? Każda z nich rozpada się w wodzie na **kation metalu** oraz **aniony wodorotlenkowe $\text{OH}^-$**!
+A co łączy wszystkie **zasady**, czyli wodne roztwory wodorotlenków dobrze rozpuszczalnych w wodzie (przede wszystkim metali 1. grupy i większości metali 2. grupy)? Każdy taki wodorotlenek rozpada się w wodzie na **kation metalu** oraz **aniony wodorotlenkowe $\text{OH}^-$**!
 
 1. **Zasada sodowa (wodorotlenek sodu):**
    $$\text{NaOH} \xrightarrow{\text{H}_2\text{O}} \text{Na}^+ + \text{OH}^-$$
@@ -438,6 +438,6 @@ questions:
 
 - **Dysocjacja elektrolityczna** to rozpad kwasu lub zasady pod wpływem wody na swobodnie poruszające się jony (kationy i aniony). Dzięki tym jonom wodny roztwór przewodzi prąd elektryczny.
 - Wszystkie **kwasy** w wodzie dysocjują na **kationy wodoru $\text{H}^+$** oraz **aniony reszty kwasowej** (np. $\text{Cl}^-$, $\text{NO}_3^-$, $\text{SO}_4^{2-}$, $\text{CO}_3^{2-}$, $\text{PO}_4^{3-}$, $\text{CH}_3\text{COO}^-$).
-- Wszystkie **zasady** (rozpuszczalne wodorotlenki 1. i 2. grupy) dysocjują w wodzie na **kationy metalu** i **aniony wodorotlenkowe $\text{OH}^-$**.
+- **Wodorotlenki rozpuszczalne w wodzie** (głównie metali 1. i 2. grupy) dysocjują w wodzie na **kationy metalu** i **aniony wodorotlenkowe $\text{OH}^-$** – ich roztwory to **zasady**.
 - Za **odczyn kwasowy** odpowiada nadmiar kationów $\text{H}^+$, za **odczyn zasadowy** nadmiar anionów $\text{OH}^-$, a za **odczyn obojętny** – ich równowaga.
 - W każdym poprawnym równaniu dysocjacji nad strzałką stoi $\text{H}_2\text{O}$, liczba atomów po obu stronach jest równa, a suma ładunków po prawej stronie wynosi zero.

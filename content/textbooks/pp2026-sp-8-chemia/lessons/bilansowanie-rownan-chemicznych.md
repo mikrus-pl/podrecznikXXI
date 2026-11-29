@@ -95,7 +95,7 @@ text: '**Równanie reakcji chemicznej** to zapis przemiany za pomocą wzorów ch
 ```
 
 Zanim zaczniesz pisać równania, pamiętaj też o zapisie samych pierwiastków:
-- **pierwiastki dwuatomowe** (gazy tworzące pary atomów) zapisujemy zawsze z indeksem dolnym $2$: $\text{H}_2$, $\text{O}_2$, $\text{N}_2$, $\text{Cl}_2$ (oraz pozostałe fluorowce: $\text{F}_2$, $\text{Br}_2$, $\text{I}_2$);
+- **pierwiastki tworzące cząsteczki dwuatomowe** zapisujemy zawsze z indeksem dolnym $2$: gazy $\text{H}_2$, $\text{O}_2$, $\text{N}_2$, $\text{F}_2$, $\text{Cl}_2$ oraz ciekły brom ($\text{Br}_2$) i stały jod ($\text{I}_2$);
 - **metale oraz węgiel i siarkę** w równaniach szkolnych zapisujemy pojedynczym symbolem bez indeksu: $\text{Mg}$, $\text{Al}$, $\text{Fe}$, $\text{Cu}$, $\text{Na}$, $\text{C}$, $\text{S}$.
 
 ## Bilansowanie krok po kroku – od prostych do mistrzowskich

@@ -16,7 +16,7 @@ Odkręć kran tak, aby leciała z niego bardzo cienka, spokojna nitka wody. Nast
 
 Zatrzymajmy się na chwilę. Cząsteczka wody ($\text{H}_2\text{O}$) jako całość jest **elektrycznie obojętna** – ma dokładnie $10$ protonów i $10$ elektronów. Dlaczego więc zachowuje się tak, jakby miała dwa przeciwne bieguny elektryczne przyciągane przez naładowany grzebień?
 
-Co jeszcze ciekawsze: gdyby zamiast wody użyć strumienia ciekłego dwutlenku węgla albo niepolarnego oleju, grzebień nie zrobiłby na nich wrażenia. Aby zrozumieć, skąd bierze się ten niezwykły sekret wody, musimy przyjrzeć się temu, jak sprawiedliwie (lub niesprawiedliwie!) atomy dzielą się wspólną parą elektronów.
+Co jeszcze ciekawsze: gdyby zamiast wody użyć cienkiego strumyczka niepolarnej cieczy, np. oleju, naelektryzowany grzebień prawie by go nie odchylił. Aby zrozumieć, skąd bierze się ten niezwykły sekret wody, musimy przyjrzeć się temu, jak sprawiedliwie (lub niesprawiedliwie!) atomy dzielą się wspólną parą elektronów.
 
 ## Elektroujemność: przeciąganie liny o wspólne elektrony
 
@@ -303,7 +303,7 @@ pairs:
 ```reveal
 title: 'Zadanie 1: Dlaczego woda wrze w 100 °C, a metan w −162 °C?'
 prompt: 'Cząsteczka metanu ($\text{CH}_4$, masa $16\ \text{u}$) i cząsteczka wody ($\text{H}_2\text{O}$, masa $18\ \text{u}$) ważą niemal tyle samo. Mimo to metan w temperaturze pokojowej jest gazem, a woda cieczą wrzącą dopiero w $100^\circ\text{C}$. Wyjaśnij tę różnicę, odwołując się do polarności obu cząsteczek.'
-hint: 'Porównaj $\Delta E$ w wiązaniach $\text{C}-\text{H}$ i $\text{O}-\text{H}$ oraz zastanów się, jak silnie przyciągają się dwie sąsiednie cząsteczki $\text{H}_2\text{O}$ w porównaniu z dwoma cząsteczkami $\text{CH}_4$.'
+hint: 'Porównaj $\Delta E$ w wiązaniach $\text{C}-\text{H}$ i $\text{O}-\text{H}$ oraz zastanów się, jak silnie przyciągają się dwie sąsiednie cząsteczki $\text{H}_2\text{O}$ w porównaniu z dwiema cząsteczkami $\text{CH}_4$.'
 answer: 'Cząsteczka $\text{CH}_4$ jest **niepolarna** ($\Delta E = 0{,}3$ i symetryczna budowa), więc sąsiednie cząsteczki metanu przyciągają się bardzo słabo i łatwo odrywają się od siebie jako gaz. Cząsteczka $\text{H}_2\text{O}$ jest silnym **dipolem elektrycznym** ($\Delta E = 1{,}2$, kształt kątowy) – przeciwne bieguny ($\delta^-$ przy tlenie i $\delta^+$ przy wodorze) silnie się przyciągają (tworzą mocne oddziaływania międzycząsteczkowe, tzw. wiązania wodorowe). Rozerwanie tych przyciągań podczas wrzenia wymaga znacznie wyższej temperatury.'
 ```
 

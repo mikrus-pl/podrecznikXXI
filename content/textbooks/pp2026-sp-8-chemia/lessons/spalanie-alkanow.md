@@ -131,7 +131,7 @@ $$\text{2 C}_4\text{H}_{10} + \text{13 O}_2 \to \text{8 CO}_2 + \text{10 H}_2\te
 
 ## Kompletna tablica równań spalania metanu, etanu, propanu i butanu
 
-Poniżej znajduje się pełne zestawienie wszystkich dwunastu równań spalania czterech wymaganych alkanów. Prześledź uważnie współczynniki w każdym wierszu – spróbuj samodzielnie policzyć atomy C, H i O po obu stronach strzałki.
+Poniżej znajduje się pełne zestawienie wszystkich dwunastu równań spalania czterech poznanych alkanów. Prześledź uważnie współczynniki w każdym wierszu – spróbuj samodzielnie policzyć atomy C, H i O po obu stronach strzałki.
 
 | Alkan | Spalanie całkowite ($\to \text{CO}_2 + \text{H}_2\text{O}$) | Półspalanie ($\to \text{CO} + \text{H}_2\text{O}$) | Spalanie niecałkowite ($\to \text{C} + \text{H}_2\text{O}$) |
 |---|---|---|---|

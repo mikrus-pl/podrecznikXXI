@@ -251,12 +251,12 @@ items:
 title: Zadanie 1 – sąsiedzi w środku kryształu
 prompt: 'Wyobraź sobie jeden wybrany anion chlorkowy ($\text{Cl}^-$) głęboko w środku kryształu soli kuchennej. Z iloma najbliższymi jonami sąsiaduje bezpośrednio i jakiego są one rodzaju? A czy anion na samej krawędzi lub narożniku kryształu ma tyle samo sąsiadów?'
 hint: 'Pomyśl o sześciu kierunkach w przestrzeni: góra, dół, lewo, prawo, przód, tył.'
-answer: 'Anion $\text{Cl}^-$ wewnątrz sieci sąsiaduje bezpośrednio z **$6$ kationami sodu ($\text{Na}^+$)** (po jednym w każdym z sześciu głównych kierunków). Jon leżący na ścianie, krawędzi lub w narożniku kryształu ma **mniej sąsiadów**, ponieważ z części stron otacza go już pustka (powietrze), a nie kolejne warstwy sieci.'
+answer: 'Anion $\text{Cl}^-$ wewnątrz sieci sąsiaduje bezpośrednio z **$6$ kationami sodu ($\text{Na}^+$)** (po jednym w każdym z sześciu głównych kierunków). Jon leżący na ścianie, krawędzi lub w narożniku kryształu ma **mniej sąsiadów**, ponieważ z części stron sąsiaduje już z powietrzem (otoczeniem), a nie z kolejnymi jonami sieci.'
 ```
 
 ```reveal
 title: Zadanie 2 – detektyw krystalografii
-prompt: 'W laboratorium zbadano dwie nieznane, białe, krystaliczne substancje X i Y. Substancja X stopiła się w temperaturze $80\ ^\circ\text{C}$, a pod badaniami rentgenowskimi okazało się, że składa się z osobnych, obojętnych zespołów atomów. Substancja Y nie stopiła się nawet w $600\ ^\circ\text{C}$, a jej wnętrze tworzy naprzemienna sieć ładunków dodatnich i ujemnych. Zaklasyfikuj X i Y jako kryształ molekularny albo jonowy.'
+prompt: 'W laboratorium zbadano dwie nieznane, białe, krystaliczne substancje X i Y. Substancja X stopiła się w temperaturze $80\ ^\circ\text{C}$, a badania rentgenowskie wykazały, że składa się z osobnych, obojętnych zespołów atomów. Substancja Y nie stopiła się nawet w $600\ ^\circ\text{C}$, a jej wnętrze tworzy naprzemienna sieć ładunków dodatnich i ujemnych. Zaklasyfikuj X i Y jako kryształ molekularny albo jonowy.'
 hint: 'Porównaj temperaturę topnienia oraz rodzaj drobin budujących obie sieci.'
 answer: '**Substancja X** tworzy **kryształ molekularny** – świadczy o tym niska temperatura topnienia ($80\ ^\circ\text{C}$) oraz obecność osobnych, elektrycznie obojętnych cząsteczek. **Substancja Y** tworzy **kryształ jonowy** – jej sieć krystaliczną budują naprzemienne kationy i aniony spięte silnym przyciąganiem, co daje bardzo wysoką temperaturę topnienia.'
 ```

@@ -4,14 +4,14 @@ requirements: ["I.1", "I.2", "I.3", "I.4", "I.5", "I.6", "I.7", "I.8", "I.9", "I
 minutes: 45
 status: szkic
 goals:
-  - 'sprawdzisz kompleksowo opanowanie wszystkich wymagań działu I (I.1–I.10) w części testowej oraz w zadaniach otwartych,'
+  - 'sprawdzisz kompleksowo opanowanie całego rozdziału o powietrzu, wiązaniach i chemii środowiska w części testowej oraz w zadaniach otwartych,'
   - 'samodzielnie ocenisz swoje rozwiązania za pomocą klucza punktowania i zdiagnozujesz zagadnienia wymagające powtórki.'
 keywords: [sprawdzian, powietrze, konfiguracja elektronowa, wiązanie kowalencyjne, wzór elektronowy, elektroujemność, dipol, wodór, tlen, dwutlenek węgla, kwaśne opady, pyły PM]
 ---
 
 ## Zasady pracy ze sprawdzianem
 
-Ten sprawdzian obejmuje wszystkie dziesięć wymagań działu I (`I.1`–`I.10`) i jest zaplanowany na **45 minut** samodzielnej pracy. Podczas rozwiązywania możesz korzystać z układu okresowego pierwiastków oraz tabeli elektroujemności w skali Paulinga (najważniejsze wartości podano bezpośrednio przy zadaniach).
+Ten sprawdzian obejmuje cały rozdział o powietrzu, wiązaniach kowalencyjnych i chemii środowiska i jest zaplanowany na **45 minut** samodzielnej pracy. Podczas rozwiązywania możesz korzystać z układu okresowego pierwiastków oraz tabeli elektroujemności w skali Paulinga (najważniejsze wartości podano bezpośrednio przy zadaniach).
 
 ```callout
 kind: wskazowka
@@ -27,9 +27,9 @@ text: |
 ## Część A: Test zamknięty (10 pkt – po 1 pkt za każde pytanie)
 
 ```quiz
-title: 'Część A – test przekrojowy (I.1–I.10)'
+title: 'Część A – test przekrojowy'
 questions:
-  - question: '1. (I.2) Który szereg wymienia składniki powietrza w kolejności: składnik główny, składnik śladowy (gaz szlachetny), zanieczyszczenie powietrza z transportu?'
+  - question: '1. Który szereg wymienia składniki powietrza w kolejności: składnik główny, składnik śladowy (gaz szlachetny), zanieczyszczenie powietrza z transportu?'
     options:
       - text: '$\text{O}_2$, $\text{Ne}$, $\text{NO}_2$'
         correct: true
@@ -37,7 +37,7 @@ questions:
         feedback: 'Azot ($\text{N}_2$, ok. $78\%$) jest głównym składnikiem powietrza, a nie śladowym gazem szlachetnym.'
       - text: '$\text{SO}_2$, $\text{He}$, $\text{O}_2$'
         feedback: 'Dwutlenek siarki ($\text{SO}_2$) jest zanieczyszczeniem, a tlen ($\text{O}_2$) głównym składnikiem powietrza.'
-  - question: '2. (I.3) Która para zapisów podaje bezbłędną konfigurację powłokową atomu węgla ($Z = 6$) oraz atomu siarki ($Z = 16$)?'
+  - question: '2. Która para zapisów podaje bezbłędną konfigurację powłokową atomu węgla ($Z = 6$) oraz atomu siarki ($Z = 16$)?'
     options:
       - text: '$\text{C}: \text{K}^2\text{L}^4$ oraz $\text{S}: \text{K}^2\text{L}^8\text{M}^6$'
         correct: true
@@ -45,7 +45,7 @@ questions:
         feedback: 'Powłoka $\text{K}$ mieści maksymalnie $2$ elektrony.'
       - text: '$\text{C}: \text{K}^2\text{L}^4$ oraz $\text{S}: \text{K}^2\text{L}^6\text{M}^8$'
         feedback: 'Najpierw zapełniamy całkowicie powłokę $\text{L}$ (do $8$ elektronów), a pozostałe $6$ trafia na powłokę $\text{M}$.'
-  - question: '3. (I.4) Ile elektronów walencyjnych mają kolejno atomy: wapnia ($\text{Ca}$, grupa 2), glinu ($\text{Al}$, grupa 13) i chloru ($\text{Cl}$, grupa 17)?'
+  - question: '3. Ile elektronów walencyjnych mają kolejno atomy: wapnia ($\text{Ca}$, grupa 2), glinu ($\text{Al}$, grupa 13) i chloru ($\text{Cl}$, grupa 17)?'
     options:
       - text: '$2$, $3$, $7$'
         correct: true
@@ -53,7 +53,7 @@ questions:
         feedback: 'Dla grup 13–17 liczbę elektronów walencyjnych obliczamy jako numer grupy minus $10$.'
       - text: '$2$, $3$, $1$'
         feedback: 'Chlor w grupie 17 ma $7$ elektronów walencyjnych (brakuje mu $1$ elektronu do oktetu, ale posiada ich $7$).'
-  - question: '4. (I.5) Dlaczego atomy argonu ($\text{Ar}$) w powietrzu występują pojedynczo, a atomy chloru ($\text{Cl}$) lub tlenu ($\text{O}$) łączą się w cząsteczki dwuatomowe?'
+  - question: '4. Dlaczego atomy argonu ($\text{Ar}$) w powietrzu występują pojedynczo, a atomy chloru ($\text{Cl}$) lub tlenu ($\text{O}$) łączą się w cząsteczki dwuatomowe?'
     options:
       - text: 'Atom argonu ma już trwały oktet elektronowy ($\text{K}^2\text{L}^8\text{M}^8$), a atomy tlenu i chloru muszą uwspólnić pary elektronowe, aby uzyskać oktet.'
         correct: true
@@ -61,7 +61,7 @@ questions:
         feedback: 'Argon ma aż $8$ elektronów na powłoce walencyjnej $\text{M}$ – to ich kompletna ósemka zapewnia mu trwałość.'
       - text: 'Argon jest zbyt ciężki, by tworzyć wiązania kowalencyjne.'
         feedback: 'O tworzeniu wiązań decyduje konfiguracja walencyjna, a nie masa atomowa (cięższy od argonu brom czy jod bez trudu tworzą cząsteczki $\text{Br}_2$, $\text{I}_2$).'
-  - question: '5. (I.6) W której z poniższych cząsteczek występują łącznie dwa wiązania podwójne oraz cztery wolne pary elektronowe?'
+  - question: '5. W której z poniższych cząsteczek występują łącznie dwa wiązania podwójne oraz cztery wolne pary elektronowe?'
     options:
       - text: '$\text{CO}_2$'
         correct: true
@@ -71,7 +71,7 @@ questions:
         feedback: 'W $\text{N}_2$ występuje jedno wiązanie potrójne oraz dwie wolne pary.'
       - text: '$\text{H}_2\text{O}$'
         feedback: 'W $\text{H}_2\text{O}$ występują dwa wiązania pojedyncze oraz dwie wolne pary.'
-  - question: '6. (I.7) Zespół otrzymał gaz w reakcji marmuru ($\text{CaCO}_3$) z kwasem solnym ($\text{HCl}$). Jak należy go zebrać i jaki wynik da próba z wodą wapienną?'
+  - question: '6. Zespół otrzymał gaz w reakcji marmuru ($\text{CaCO}_3$) z kwasem solnym ($\text{HCl}$). Jak należy go zebrać i jaki wynik da próba z wodą wapienną?'
     options:
       - text: 'W probówce ustawionej dnem do dołu; gaz spowoduje białe mętnienie wody wapiennej.'
         correct: true
@@ -79,7 +79,7 @@ questions:
         feedback: 'Powstający gaz to $\text{CO}_2$ ($44\ \text{u} > 29\ \text{u}$), czyli gaz znacznie cięższy od powietrza, który powoduje mętnienie wody wapiennej.'
       - text: 'W probówce ustawionej dnem do dołu; po zbliżeniu żarzącego się łuczywka drewno się zapali.'
         feedback: 'Żarzące się łuczywko zapala się w tlenie ($\text{O}_2$), natomiast w $\text{CO}_2$ natychmiast gaśnie.'
-  - question: '7. (I.8) Dane są elektroujemności w skali Paulinga: $\text{H} = 2{,}2$, $\text{C} = 2{,}5$, $\text{N} = 3{,}0$, $\text{O} = 3{,}4$. W którym wiązaniu ładunek cząstkowy $\delta^-$ znajduje się przy atomie tlenu, a wartość $\Delta E$ wynosi $0{,}9$?'
+  - question: '7. Dane są elektroujemności w skali Paulinga: $\text{H} = 2{,}2$, $\text{C} = 2{,}5$, $\text{N} = 3{,}0$, $\text{O} = 3{,}4$. W którym wiązaniu ładunek cząstkowy $\delta^-$ znajduje się przy atomie tlenu, a wartość $\Delta E$ wynosi $0{,}9$?'
     options:
       - text: '$\text{C}=\text{O}$'
         correct: true
@@ -87,7 +87,7 @@ questions:
         feedback: 'Dla $\text{O}-\text{H}$ różnica elektroujemności wynosi $\Delta E = 3{,}4 - 2{,}2 = 1{,}2$, a nie $0{,}9$.'
       - text: '$\text{O}=\text{O}$'
         feedback: 'Dla $\text{O}=\text{O}$ różnica wynosi $\Delta E = 0$, więc nie ma ładunków cząstkowych.'
-  - question: '8. (I.8) Które zdanie najdokładniej wyjaśnia, dlaczego cząsteczka wody ($\text{H}_2\text{O}$) jest dipolem elektrycznym?'
+  - question: '8. Które zdanie najdokładniej wyjaśnia, dlaczego cząsteczka wody ($\text{H}_2\text{O}$) jest dipolem elektrycznym?'
     options:
       - text: 'Wiązania $\text{O}-\text{H}$ są silnie spolaryzowane ($\Delta E = 1{,}2$), a kątowy kształt cząsteczki (ok. $104{,}5^\circ$) sprawia, że przesunięcia ładunków nie znoszą się, lecz tworzą biegun $\delta^-$ przy tlenie i $\delta^+$ przy wodorach.'
         correct: true
@@ -95,7 +95,7 @@ questions:
         feedback: 'Kształt liniowy prowadziłby do zniesienia się polaryzacji (jak w $\text{CO}_2$). Woda jest kątowa!'
       - text: 'Woda rozpada się całkowicie na jony $\text{H}^+$ i $\text{O}^{2-}$ w każdej cząsteczce.'
         feedback: 'W cząsteczce wody wiązania $\text{O}-\text{H}$ są kowalencyjne spolaryzowane z ładunkami cząstkowymi $\delta^+$ i $\delta^-$, a nie wiązaniami jonowymi.'
-  - question: '9. (I.9) Wskaż równanie przedstawiające reakcję $\text{SO}_2$ z wodą oraz pierwszy etap dysocjacji powstałego kwasu.'
+  - question: '9. Wskaż równanie przedstawiające reakcję $\text{SO}_2$ z wodą oraz pierwszy etap dysocjacji powstałego kwasu.'
     options:
       - text: '$\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$ oraz $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} \text{H}^+ + \text{HSO}_3^-$'
         correct: true
@@ -103,7 +103,7 @@ questions:
         feedback: 'Z $\text{SO}_2$ i wody powstaje kwas siarkowy(IV) $\text{H}_2\text{SO}_3$ (a nie $\text{H}_2\text{SO}_4$), ponadto pierwszy etap dysocjacji odłącza jeden jon $\text{H}^+$.'
       - text: '$\text{SO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{SO}_3$ oraz $\text{H}_2\text{SO}_3 \xrightarrow{\text{H}_2\text{O}} 2\text{ H}^+ + \text{SO}_3^{2-}$'
         feedback: 'Drugie równanie pokazuje sumaryczną dysocjację obu etapów zamiast pierwszego etapu.'
-  - question: '10. (I.10) Które zdanie o pyłach zawieszonych jest PRAWDZIWE?'
+  - question: '10. Które zdanie o pyłach zawieszonych jest PRAWDZIWE?'
     options:
       - text: 'Cząstki $\text{PM}_{2{,}5}$ mają średnicę $\le 2{,}5\ \mu\text{m}$ (ponad $20$ razy mniej niż grubość ludzkiego włosa) i mogą przenikać z pęcherzyków płucnych do krwiobiegu.'
         correct: true
@@ -120,7 +120,7 @@ questions:
 Rozwiąż każde zadanie na kartce, a następnie rozwiń klucz i sprawdź swoje punkty.
 
 ```reveal
-title: 'Zadanie 1 (2 pkt | I.2) – Skład i pochodzenie gazów w powietrzu'
+title: 'Zadanie 1 (2 pkt) – Skład i pochodzenie gazów w powietrzu'
 prompt: 'Spośród gazów: $\text{N}_2$, $\text{Ar}$, $\text{CH}_4$, $\text{SO}_2$, $\text{NO}_2$ wskaż: (a) główny składnik powietrza będący gazem szlachetnym, (b) gaz cieplarniany występujący w ilościach śladowych. Następnie dla gazów $\text{CH}_4$ oraz $\text{NO}_2$ podaj po jednym źródle naturalnym i po jednym źródle antropogenicznym.'
 hint: 'Pamiętaj, że argon ma udział ok. $0{,}93\%$, a metan jest śladowym gazem cieplarnianym.'
 answer: |
@@ -129,7 +129,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 2 (2 pkt | I.3, I.4) – Powłoki i elektrony walencyjne'
+title: 'Zadanie 2 (2 pkt) – Powłoki i elektrony walencyjne'
 prompt: 'Korzystając z układu okresowego: (a) zapisz powłokowe konfiguracje elektronowe atomów azotu ($\text{N}$), siarki ($\text{S}$) oraz argonu ($\text{Ar}$); (b) podaj liczbę elektronów walencyjnych dla atomów magnezu ($\text{Mg}$, grupa 2) i bromu ($\text{Br}$, grupa 17) oraz wskaż, który z wymienionych pierwiastków ($\text{N, S, Ar, Mg, Br}$) ma taki sam układ elektronów na powłoce walencyjnej jak neon ($\text{Ne}$).'
 hint: 'Dla $\text{N}$, $\text{S}$, $\text{Ar}$ sprawdź numer okresu i liczbę atomową $Z$; dla grup 13–17 odejmij $10$ od numeru grupy.'
 answer: |
@@ -138,7 +138,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 3 (3 pkt | I.5, I.6) – Wzory elektronowe i gazy szlachetne'
+title: 'Zadanie 3 (3 pkt) – Wzory elektronowe i gazy szlachetne'
 prompt: '(a) Narysuj na kartce wzory elektronowe (kropkowy i kreskowy) cząsteczek azotu ($\text{N}_2$) oraz wody ($\text{H}_2\text{O}$). (b) Dla każdej z tych dwóch cząsteczek podaj liczbę i krotność wiązań kowalencyjnych oraz łączną liczbę wolnych par elektronowych. (c) Wyjaśnij krótko, dlaczego neon nie tworzy cząsteczek $\text{Ne}_2$.'
 hint: 'Azot ma $5$ elektronów walencyjnych (brakuje $3$ do oktetu), a tlen $6$ (brakuje $2$). Sprawdź, czy na rysunkach każdy atom ma oktet lub dublet.'
 answer: |
@@ -152,7 +152,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 4 (3 pkt | I.1, I.8) – Polaryzacja wiązań kontra polarność cząsteczki'
+title: 'Zadanie 4 (3 pkt) – Polaryzacja wiązań kontra polarność cząsteczki'
 prompt: 'Dane są elektroujemności w skali Paulinga: $\text{H} = 2{,}2$, $\text{C} = 2{,}5$, $\text{O} = 3{,}4$. (a) Oblicz różnicę elektroujemności $\Delta E$ dla wiązania $\text{O}-\text{H}$ w wodzie oraz wiązania $\text{C}=\text{O}$ w dwutlenku węgla i określ rodzaj obu wiązań. (b) Zapisz ładunki cząstkowe $\delta^+$ i $\delta^-$ przy odpowiednich atomach w obu wiązaniach. (c) Wyjaśnij, dlaczego cząsteczka $\text{H}_2\text{O}$ jest dipolem elektrycznym, a cząsteczka $\text{CO}_2$ jest niepolarna.'
 hint: 'W punkcie (c) odwołaj się zarówno do obecności wolnych par na atomie centralnym, jak i do kształtu przestrzennego obu cząsteczek ($104{,}5^\circ$ vs $180^\circ$).'
 answer: |
@@ -162,7 +162,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 5 (3 pkt | I.7) – Laboratorium: trzy nieopisane gazy'
+title: 'Zadanie 5 (3 pkt) – Laboratorium: trzy nieopisane gazy'
 prompt: 'Na stole stoją trzy probówki zawierające gazy: $\text{H}_2$, $\text{O}_2$ i $\text{CO}_2$. (a) Ustal, który gaz należy zbierać w probówce odwróconej dnem do góry, a które dnem do dołu, uzasadniając odpowiedź porównaniem z masą powietrza ($M_{\text{pow}} \approx 29\ \text{u}$). (b) Opisz wynik próby z łuczywkiem dla każdego z trzech gazów oraz wskaż próbę chemiczną odróżniającą $\text{CO}_2$ od innych niepalnych gazów. (c) Zapisz równanie reakcji laboratoryjnego otrzymywania wodoru lub tlenu (do wyboru).'
 hint: 'Porównaj masy cząsteczkowe: $\text{H}_2 = 2\ \text{u}$, $\text{O}_2 = 32\ \text{u}$, $\text{CO}_2 = 44\ \text{u}$. Przy równaniu tlenu nie zapomnij o katalizatorze nad strzałką!'
 answer: |
@@ -172,7 +172,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 6 (3 pkt | I.9) – Ciąg przemian siarki w atmosferze'
+title: 'Zadanie 6 (3 pkt) – Ciąg przemian siarki w atmosferze'
 prompt: 'Spalanie zasiarczonego węgla jest jedną z przyczyn kwaśnych opadów. Zapisz kolejno trzy równania reakcji: (a) otrzymywanie dwutlenku siarki z pierwiastków, (b) reakcję $\text{SO}_2$ z wodą, (c) pierwszy etap dysocjacji powstającego kwasu. Nazwij powstający kwas i oba jony z równania (c).'
 hint: 'W równaniu (b) użyj strzałki odwracalnej $\rightleftharpoons$; w równaniu (c) odłącz tylko jeden kation $\text{H}^+$.'
 answer: |
@@ -182,7 +182,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 7 (2 pkt | I.9) – Zakwaszanie oceanów a rafy koralowe'
+title: 'Zadanie 7 (2 pkt) – Zakwaszanie oceanów a rafy koralowe'
 prompt: '(a) Zapisz równanie reakcji dwutlenku węgla z wodą oraz równanie pierwszego etapu dysocjacji powstałego kwasu. (b) Wyjaśnij, w jaki sposób pochłanianie antropogenicznego $\text{CO}_2$ przez oceany zagraża rafom koralowym i mięczakom, mimo że woda morska nadal ma odczyn lekko zasadowy ($\text{pH} \approx 8{,}1$).'
 hint: 'Powiąż rosnące stężenie jonów $\text{H}^+$ z jonami węglanowymi i budową szkieletów z $\text{CaCO}_3$.'
 answer: |
@@ -191,7 +191,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 8 (2 pkt | I.10) – Pyły PM10 i PM2,5 w praktyce'
+title: 'Zadanie 8 (2 pkt) – Pyły PM10 i PM2,5 w praktyce'
 prompt: '(a) Wyjaśnij, czym różni się pył $\text{PM}_{2{,}5}$ od pyłu $\text{PM}_{10}$ pod względem wielkości cząstek oraz tego, jak głęboko wnika do organizmu człowieka. (b) Podaj jedno naturalne i jedno antropogeniczne źródło pyłów zawieszonych oraz zaproponuj dwa konkretne działania ograniczające emisję pyłów antropogenicznych w miejscowości.'
 hint: 'Podaj dokładną jednostkę rozmiaru ($\mu\text{m}$) i zwróć uwagę na przenikanie do krwiobiegu.'
 answer: |
@@ -207,7 +207,7 @@ Zsumuj punkty z Części A (maks. $10$ pkt) i Części B (maks. $20$ pkt) i spra
 
 | Zdobyte punkty (na 30) | Wynik procentowy | Interpretacja i zalecenie |
 | :---: | :---: | :--- |
-| 27–30 pkt | 90–100% | **Świetnie!** W pełni opanowano cały dział I – czas na Rozdział 3 (związki jonowe i stechiometria). |
+| 27–30 pkt | 90–100% | **Świetnie!** W pełni opanowano cały rozdział – czas na Rozdział 3 (związki jonowe i stechiometria). |
 | 22–26 pkt | 73–89% | **Bardzo dobrze!** Solidne podstawy – przejrzyj tylko pojedyncze potknięcia w zadaniach otwartych. |
-| 16–21 pkt | 53–72% | **Dobry fundament, ale są luki.** Wróć do konkretnych lekcji odpowiadających numerom wymagań, przy których zabrakło punktów (np. wzory elektronowe `I.6`, dipol `I.8` lub równania dysocjacji `I.9`). |
+| 16–21 pkt | 53–72% | **Dobry fundament, ale są luki.** Wróć do konkretnych lekcji z tematów, w których zabrakło punktów (np. wzory elektronowe, dipol lub równania dysocjacji). |
 | poniżej 16 pkt | poniżej 53% | **Warto powtórzyć materiał!** Przerób jeszcze raz lekcję powtórkową, wypisz na kartce 8 konfiguracji, 6 wzorów elektronowych oraz 9 kluczowych równań i podejdź do zadań ponownie. |

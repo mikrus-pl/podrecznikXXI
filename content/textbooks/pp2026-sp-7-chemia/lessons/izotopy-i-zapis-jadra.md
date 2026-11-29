@@ -116,7 +116,7 @@ steps:
     text: 'Liczba neutronów to $N = A - Z = 12 - 6 = 6$. W jądrze ${}^{12}_{6}\text{C}$ znajduje się więc **$6$ protonów** i **$6$ neutronów**.'
   - icon: ☁️
     title: 'A ile elektronów ma obojętny atom?'
-    text: 'Jeśli mamy obojętny atom ${}^{12}_{6}\text{C}$ (bez znaku ładunku po prawej), w chmurze elektronowej krąży tyle samo elektronów co protonów, czyli **$6$ elektronów**.'
+    text: 'Jeśli mamy obojętny atom ${}^{12}_{6}\text{C}$ (bez znaku ładunku po prawej), w chmurze elektronowej jest tyle samo elektronów co protonów, czyli **$6$ elektronów**.'
 done: Proste!
 ```
 

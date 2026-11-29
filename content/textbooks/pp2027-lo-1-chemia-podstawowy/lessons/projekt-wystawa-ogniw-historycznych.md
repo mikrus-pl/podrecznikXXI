@@ -15,7 +15,7 @@ keywords: [stos Volty, ogniwo Daniella, ogniwo Leclanchégo, bateria cynkowo-wę
 
 Gdy w marcu 1800 roku Alessandro Volta wysłał do londyńskiego Towarzystwa Królewskiego list z opisem swojego „stosu” z naprzemiennych krążków cynku, miedzi i mokrego kartonu, świat nauki zatrzymał się z wrażenia. Po raz pierwszy ludzkość zyskała **stałe, ciągłe źródło prądu elektrycznego**! Już kilka tygodni później za pomocą stosu Volty rozłożono wodę na wodór i tlen, a wkrótce potem odkryto nieznane dotąd metale – sód, potas, wapń i magnez.
 
-W ramach projektu edukacyjnego (**doświadczenie edukacyjne S1.4**) wcielisz się wraz ze swoim zespołem w rolę twórców wystawy w centrum nauki. Waszym zadaniem będzie zbudowanie **interaktywnego modelu wystawowego stosu Volty** oraz przygotowanie przejrzystego porównania ogniw, które na przestrzeni ponad 200 lat zmieniły cywilizację – od stosu Volty, przez ogniwo Daniella i baterię Leclanchégo, aż po współczesne akumulatory samochodowe i litowo-jonowe!
+W tym projekcie edukacyjnym wcielisz się wraz ze swoim zespołem w rolę twórców wystawy w centrum nauki. Waszym zadaniem będzie zbudowanie **interaktywnego modelu wystawowego stosu Volty** oraz przygotowanie przejrzystego porównania ogniw, które na przestrzeni ponad 200 lat zmieniły cywilizację – od stosu Volty, przez ogniwo Daniella i baterię Leclanchégo, aż po współczesne akumulatory samochodowe i litowo-jonowe!
 
 ## Dwa stulecia elektrochemii na osi czasu
 
@@ -142,7 +142,7 @@ title: Odpowiedzialność za środowisko – recykling ogniw
 text: 'Każda bateria i akumulator zawiera cenne, a często toksyczne metale (ołów, kadm, rtęć w starych ogniwach, kobalt, lit, nikiel, cynk). Nigdy nie wyrzucaj zużytych ogniw do odpadów zmieszanych – oddawaj je do specjalnych pojemników na elektrośmieci. Odzysk metali ze zużytych akumulatorów ogranicza degradację środowiska i pozwala ponownie wykorzystywać ograniczone zasoby Ziemi.'
 ```
 
-## Instrukcja realizacji projektu wystawowego S1.4
+## Instrukcja realizacji projektu wystawowego
 
 Zaplanuj pracę w zespole **3–4-osobowym** tak, aby Wasze stanowisko było nie tylko poprawne chemicznie, ale przede wszystkim **interaktywne** – zwiedzający (koledzy i koleżanki z klasy lub młodsi uczniowie) mają móc sami zmierzyć napięcie, dotknąć bezpiecznego modelu i zobaczyć kierunek ruchu ładunków!
 
@@ -256,4 +256,4 @@ questions:
 - **Ogniwo Daniella (1836)** rozdzieliło półogniwa ($\text{Zn}$ w $\text{ZnSO}_4$ i $\text{Cu}$ w $\text{CuSO}_4$) i wyeliminowało bąbelki $\text{H}_2$ ($\text{Zn} + \text{Cu}^{2+} \to \text{Zn}^{2+} + \text{Cu}$, stabilne napięcie ok. $1{,}1\ \text{V}$).
 - **Ogniwo Leclanchégo (1866)** wprowadziło pastę elektrolitu oraz depolaryzator ($\text{MnO}_2$), dając początek przenośnym „suchym” bateriom ($1{,}5\ \text{V}$).
 - **Akumulatory (ogniwa wtórne)** – jak akumulator ołowiowo-kwasowy ($2\ \text{V}$ na ogniwo) i lekkie ogniwo litowo-jonowe (3,6–3,7 V) – wykorzystują odwracalne procesy redoks, pozwalające na wielokrotne ładowanie.
-- Dobry projekt wystawowy `S1.4` łączy **działający, bezpieczny model**, poprawny zapis równań elektrodowych, interaktywne zaangażowanie widza i świadome podejście do recyklingu ogniw.
+- Dobry projekt wystawowy łączy **działający, bezpieczny model**, poprawny zapis równań elektrodowych, interaktywne zaangażowanie widza i świadome podejście do recyklingu ogniw.

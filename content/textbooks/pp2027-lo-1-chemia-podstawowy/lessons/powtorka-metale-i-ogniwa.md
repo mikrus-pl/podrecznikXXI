@@ -35,7 +35,7 @@ Cały rozdział 4 układa się w jeden przejrzysty łańcuch przyczynowo-skutkow
 
 Jeśli rozumiesz ten schemat, nie musisz uczyć się definicji na pamięć – każdą z nich potrafisz natychmiast odtworzyć z logiki ruchu elektronów!
 
-## Fiszki kluczowych pojęć (III.1–III.7)
+## Fiszki kluczowych pojęć
 
 Przejrzyj po kolei wszystkie 10 kart. Zanim odwrócisz kartę, spróbuj głośno lub w myślach sformułować odpowiedź własnymi słowami.
 
@@ -49,7 +49,7 @@ cards:
   - { front: 'Stopień utlenienia – dwie złote reguły', back: '1) Pierwiastek w formie elementarnej ($\text{Na, Mg, Zn, H}_2, \text{Cl}_2, \text{O}_2$) zawsze ma stopień utlenienia **$0$**. 2) Jon prosty ma stopień utlenienia równy ładunkowi, zapisany znakiem i liczbą rzymską ($\text{Mg}^{+\text{II}}, \text{Cl}^{-\text{I}}, \text{O}^{-\text{II}}$).' }
   - { front: 'Utlenianie vs redukcja', back: '**Utlenianie** = oddawanie elektronów, stopień utlenienia **rośnie**. **Redukcja** = przyjmowanie elektronów, stopień utlenienia **maleje**.' }
   - { front: 'Reduktor vs utleniacz', back: '**Reduktor** oddaje elektrony i sam ulega utlenieniu (np. metale $\text{Mg}, \text{Zn}$). **Utleniacz** przyjmuje elektrony i sam ulega redukcji (np. $\text{Cl}_2, \text{O}_2$, jony $\text{H}^+$ i $\text{Cu}^{2+}$).' }
-  - { front: 'Szereg elektrochemiczny metali', back: '$\text{K, Na, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au}$. Metale **przed wodorem** wypierają $\text{H}_2$ z kwasów nieutleniających (np. $\text{HCl}$), a metale **za wodorem** – nie reagują z $\text{HCl}$.' }
+  - { front: 'Szereg elektrochemiczny metali', back: '$\text{K}$, $\text{Na}$, $\text{Mg}$, $\text{Al}$, $\text{Zn}$, $\text{Fe}$, $\text{Pb}$, $(\text{H})$, $\text{Cu}$, $\text{Ag}$, $\text{Au}$. Metale **przed wodorem** wypierają $\text{H}_2$ z kwasów nieutleniających (np. $\text{HCl}$), a metale **za wodorem** – nie reagują z $\text{HCl}$.' }
   - { front: 'Równania elektrodowe ogniwa Volty ($\text{Zn}$/$\text{Cu}$ w kwasie)', back: 'Anoda (`-`, utlenianie): $\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$. Katoda (`+`, redukcja): $2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow$. Sumarycznie: $\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$.' }
   - { front: 'Kierunek przepływu elektronów i jonów w ogniwie', back: 'W przewodzie zewnętrznym płyną **elektrony** od anody (`-`, $\text{Zn}$) do katody (`+`, $\text{Cu}$). W elektrolicie płyną **jony**: kationy ku katodzie (`+`), aniony ku anodzie (`-`).' }
 ```
@@ -277,9 +277,9 @@ questions:
 ## Podsumowanie – checklista przed sprawdzianem
 
 Sprawdź, czy przed rozwiązaniem sprawdzianu potrafisz swobodnie:
-- [ ] rozpoznać **metal, niemetal i metaloid** na podstawie położenia w układzie okresowym oraz wyjaśnić trendy promienia, elektroujemności i aktywności w grupach i okresach (`III.2`);
-- [ ] opisać **wiązanie metaliczne** i wytłumaczyć nim przewodnictwo, kowalność, ciągliwość i połysk metali w kontraście do kryształów jonowych (`III.3`);
-- [ ] zapisać wzory **jonów prostych** grup 1, 2, 16 i 17 i powiązać je z konfiguracją gazu szlachetnego (`III.4`);
-- [ ] określić **stopień utlenienia** formy elementarnej ($0$) oraz jonu prostego, a także wskazać **utlenianie, redukcję, utleniacz i reduktor** (`III.1`, `III.5`);
-- [ ] przewidzieć zachowanie $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$ wobec rozcieńczonego $\text{HCl}$ na podstawie **szeregu elektrochemicznego** i zapisać równania w formie **jonowej skróconej** (`III.6`);
-- [ ] narysować schemat **ogniwa Volty**, wskazać kierunek przepływu elektronów i jonów oraz zapisać **równania elektrodowe i sumaryczne** (`III.7`).
+- [ ] rozpoznać **metal, niemetal i metaloid** na podstawie położenia w układzie okresowym oraz wyjaśnić trendy promienia, elektroujemności i aktywności w grupach i okresach;
+- [ ] opisać **wiązanie metaliczne** i wytłumaczyć nim przewodnictwo, kowalność, ciągliwość i połysk metali w kontraście do kryształów jonowych;
+- [ ] zapisać wzory **jonów prostych** grup 1, 2, 16 i 17 i powiązać je z konfiguracją gazu szlachetnego;
+- [ ] określić **stopień utlenienia** formy elementarnej ($0$) oraz jonu prostego, a także wskazać **utlenianie, redukcję, utleniacz i reduktor**;
+- [ ] przewidzieć zachowanie $\text{Mg}$, $\text{Zn}$ i $\text{Cu}$ wobec rozcieńczonego $\text{HCl}$ na podstawie **szeregu elektrochemicznego** i zapisać równania w formie **jonowej skróconej**;
+- [ ] narysować schemat **ogniwa Volty**, wskazać kierunek przepływu elektronów i jonów oraz zapisać **równania elektrodowe i sumaryczne**.

@@ -4,30 +4,30 @@ requirements: ["III.1", "III.2", "III.3", "III.4", "III.5", "III.6", "III.7"]
 minutes: 45
 status: szkic
 goals:
-  - 'samodzielnie sprawdzisz opanowanie wszystkich wymagań działu III (III.1–III.7) w teście wyboru oraz zadaniach otwartych,'
+  - 'samodzielnie sprawdzisz opanowanie całego rozdziału o metalach, redoks i ogniwach w teście wyboru oraz zadaniach otwartych,'
   - 'zastosujesz wiedzę o trendach okresowych, wiązaniu metalicznym, jonach prostych, stopniach utlenienia, szeregu elektrochemicznym i ogniwie Volty w nowych sytuacjach problemowych,'
-  - 'zdiagnozujesz na podstawie klucza odpowiedzi i tabeli wymagań, które umiejętności są już w pełni opanowane, a co warto jeszcze utrwalić.'
+  - 'zdiagnozujesz na podstawie klucza odpowiedzi i tabeli zagadnień, które umiejętności są już w pełni opanowane, a co warto jeszcze utrwalić.'
 keywords: [sprawdzian, metale, metaloidy, wiązanie metaliczne, jony proste, stopień utlenienia, redoks, szereg elektrochemiczny, ogniwo Volty]
 ---
 
 ## Instrukcja pracy i punktacja
 
 Sprawdzian trwa **45 minut** i składa się z dwóch części:
-- **Część I – Test wyboru (9 pytań, 9 punktów):** sprawdza precyzję posługiwania się pojęciami, wzorami i regułami działu III z natychmiastową informacją zwrotną.
+- **Część I – Test wyboru (9 pytań, 9 punktów):** sprawdza precyzję posługiwania się pojęciami, wzorami i regułami tego rozdziału z natychmiastową informacją zwrotną.
 - **Część II – Zadania otwarte z kluczem odpowiedzi (8 zadań, 26 punktów):** zapisz najpierw swoje pełne rozwiązania (wraz z równaniami i uzasadnieniami) na kartce lub w zeszycie, a dopiero potem odsłoń rozwiązanie i policz punkty.
 
 ```callout
 kind: wskazowka
 title: Pomoc naukowa podczas sprawdzianu
-text: 'Podczas rozwiązywania zadań korzystaj z **układu okresowego pierwiastków** oraz **szeregu elektrochemicznego metali** ($\text{K, Na, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au}$) – dokładnie tak, jak na prawdziwym sprawdzianie i maturze z chemii! Zwracaj uwagę na precyzję zapisu ładunków jonów ($\text{Mg}^{2+}$) oraz stopni utlenienia ($+\text{II}$, $0$, $-\text{I}$).'
+text: 'Podczas rozwiązywania zadań korzystaj z **układu okresowego pierwiastków** oraz **szeregu elektrochemicznego metali** ($\text{K}$, $\text{Na}$, $\text{Mg}$, $\text{Al}$, $\text{Zn}$, $\text{Fe}$, $\text{Pb}$, $(\text{H})$, $\text{Cu}$, $\text{Ag}$, $\text{Au}$) – dokładnie tak, jak na prawdziwym sprawdzianie i maturze z chemii! Zwracaj uwagę na precyzję zapisu ładunków jonów ($\text{Mg}^{2+}$) oraz stopni utlenienia ($+\text{II}$, $0$, $-\text{I}$).'
 ```
 
 ## Część I – Test wyboru (9 pkt)
 
 ```quiz
-title: 'Sprawdzian – część I: pytania zamknięte (III.1–III.7)'
+title: 'Sprawdzian – część I: pytania zamknięte'
 questions:
-  - question: '1. (III.2) Który ciąg pierwiastków okresu 3 został uporządkowany w kolejności od metalu przez metaloid do niemetalu, a zarazem zgodnie z MALEJĄCYM promieniem atomowym?'
+  - question: '1. Który ciąg pierwiastków okresu 3 został uporządkowany w kolejności od metalu przez metaloid do niemetalu, a zarazem zgodnie z MALEJĄCYM promieniem atomowym?'
     options:
       - text: '$\text{Na}, \text{Mg}, \text{Si}, \text{S}, \text{Cl}$'
         correct: true
@@ -38,7 +38,7 @@ questions:
       - text: '$\text{Li}, \text{Na}, \text{K}, \text{Si}, \text{Cl}$'
         feedback: 'Lit i potas nie należą do okresu 3 ($\text{Li}$ – okres 2, $\text{K}$ – okres 4).'
     explanation: 'W okresie 3 od lewej do prawej rośnie ładunek jądra przy 3 powłokach, więc promień maleje, a charakter zmienia się od metali ($\text{Na, Mg, Al}$) przez metaloid ($\text{Si}$) do niemetali ($\text{P, S, Cl}$).'
-  - question: '2. (III.2) Które zdanie poprawnie opisuje zmiany aktywności chemicznej w dół grup układu okresowego?'
+  - question: '2. Które zdanie poprawnie opisuje zmiany aktywności chemicznej w dół grup układu okresowego?'
     options:
       - text: 'W grupie 1 aktywność metali rośnie ($\text{Li} < \text{Na} < \text{K}$), a w grupie 17 aktywność niemetali maleje ($\text{F}_2 > \text{Cl}_2 > \text{Br}_2 > \text{I}_2$).'
         correct: true
@@ -46,7 +46,7 @@ questions:
         feedback: 'Większy promień ułatwia oddawanie elektronów (metale), ale utrudnia przyjmowanie elektronów (niemetale).'
       - text: 'W grupie 1 aktywność maleje w dół, a w grupie 17 rośnie.'
         feedback: 'Jest dokładnie odwrotnie – potas reaguje z wodą znacznie gwałtowniej niż lit, a fluor jest znacznie aktywniejszy od jodu.'
-  - question: '3. (III.3) Zaznacz WSZYSTKIE właściwości metali wynikające bezpośrednio z obecności zdelokalizowanych, swobodnych elektronów w wiązaniu metalicznym:'
+  - question: '3. Zaznacz WSZYSTKIE właściwości metali wynikające bezpośrednio z obecności zdelokalizowanych, swobodnych elektronów w wiązaniu metalicznym:'
     multiple: true
     options:
       - text: 'Dobre przewodnictwo elektryczne już w stanie stałym.'
@@ -58,7 +58,7 @@ questions:
       - text: 'Kruchość pod uderzeniem młotkiem i brak przewodnictwa prądu w stanie stałym.'
         feedback: 'To są cechy kryształów jonowych (np. $\text{NaCl}$), a nie metali.'
     explanation: 'Model „morza” swobodnych elektronów otaczającego sieć dodatnich kationów tłumaczy jednocześnie przewodnictwo elektryczne i cieplne, kowalność, ciągliwość oraz metaliczny połysk.'
-  - question: '4. (III.4) Które dwa jony proste mają identyczną konfigurację elektronową jak atom argonu ($\text{Ar}$, $Z = 18$)?'
+  - question: '4. Które dwa jony proste mają identyczną konfigurację elektronową jak atom argonu ($\text{Ar}$, $Z = 18$)?'
     options:
       - text: '$\text{Ca}^{2+}$ oraz $\text{S}^{2-}$'
         correct: true
@@ -68,7 +68,7 @@ questions:
         feedback: '$\text{K}^+$ ma $18$ elektronów (jak $\text{Ar}$), ale $\text{F}^-$ ma tylko $10$ elektronów (jak $\text{Ne}$).'
       - text: '$\text{Na}^+$ oraz $\text{Cl}^-$'
         feedback: '$\text{Cl}^-$ ma konfigurację argonu ($18\text{e}^-$), ale $\text{Na}^+$ ma konfigurację neonu ($10\text{e}^-$).'
-  - question: '5. (III.5) Wskaż poprawny zestaw stopni utlenienia kolejno dla podkreślonych form: $\text{Zn}$, $\text{Br}_2$, $\text{K}^+$, $\text{O}^{2-}$:'
+  - question: '5. Wskaż poprawny zestaw stopni utlenienia kolejno dla podkreślonych form: $\text{Zn}$, $\text{Br}_2$, $\text{K}^+$, $\text{O}^{2-}$:'
     options:
       - text: '$0$, $0$, $+\text{I}$, $-\text{II}$'
         correct: true
@@ -76,7 +76,7 @@ questions:
         feedback: '$\text{Zn}$ i $\text{Br}_2$ są pierwiastkami w stanie wolnym (formie elementarnej) – ich stopień utlenienia wynosi $0$.'
       - text: '$0$, $-\text{I}$, $+\text{I}$, $-\text{II}$'
         feedback: 'Cząsteczka $\text{Br}_2$ składa się z dwóch identycznych atomów bromu – ma stopień utlenienia $0$.'
-  - question: '6. (III.1, III.5) W reakcji $\text{Ca} + \text{Cl}_2 \to \text{CaCl}_2$ (jonowo: $\text{Ca} + \text{Cl}_2 \to \text{Ca}^{2+} + 2\text{Cl}^-$):'
+  - question: '6. W reakcji $\text{Ca} + \text{Cl}_2 \to \text{CaCl}_2$ (jonowo: $\text{Ca} + \text{Cl}_2 \to \text{Ca}^{2+} + 2\text{Cl}^-$):'
     options:
       - text: '$\text{Ca}$ jest reduktorem i ulega utlenieniu, a $\text{Cl}_2$ jest utleniaczem i ulega redukcji.'
         correct: true
@@ -84,7 +84,7 @@ questions:
         feedback: 'Substancja ulegająca utlenieniu (oddająca elektrony) jest zawsze **reduktorem**, a ulegająca redukcji – **utleniaczem**.'
       - text: 'stopień utlenienia chloru rośnie z $0$ do $-\text{I}$.'
         feedback: 'Przejście z $0$ na $-\text{I}$ to **spadek** stopnia utlenienia, czyli redukcja.'
-  - question: '7. (III.6) Do trzech probówek z rozcieńczonym $\text{HCl(aq)}$ wrzucono osobno równe kawałki $\text{Cu}$, $\text{Zn}$ i $\text{Mg}$. Który zapis poprawnie przedstawia obserwacje oraz równanie dla probówki z magnezem?'
+  - question: '7. Do trzech probówek z rozcieńczonym $\text{HCl(aq)}$ wrzucono osobno równe kawałki $\text{Cu}$, $\text{Zn}$ i $\text{Mg}$. Który zapis poprawnie przedstawia obserwacje oraz równanie dla probówki z magnezem?'
     options:
       - text: 'Magnez reaguje najburzliwiej, cynk spokojniej, miedź nie reaguje; zapis jonowy skrócony: $\text{Mg} + 2\text{H}^+ \to \text{Mg}^{2+} + \text{H}_2\uparrow$.'
         correct: true
@@ -92,7 +92,7 @@ questions:
         feedback: 'Magnez leży w szeregu elektrochemicznym przed cynkiem (jest aktywniejszy), a miedź leży za wodorem i w ogóle nie reaguje z $\text{HCl}$.'
       - text: 'Wszystkie trzy metale wydzielają wodór z jednakową szybkością; $\text{Mg} + \text{H}^+ \to \text{Mg}^+ + \text{H}$.'
         feedback: 'Magnez tworzy jon $\text{Mg}^{2+}$, wodór wydziela się jako cząsteczki $\text{H}_2$, a miedź w ogóle nie reaguje.'
-  - question: '8. (III.7) W klasycznym ogniwie Volty zbudowanym z elektrod $\text{Zn}$ i $\text{Cu}$ zanurzonych w rozcieńczonym kwasie siarkowym(VI):'
+  - question: '8. W klasycznym ogniwie Volty zbudowanym z elektrod $\text{Zn}$ i $\text{Cu}$ zanurzonych w rozcieńczonym kwasie siarkowym(VI):'
     options:
       - text: 'anodą (`-`) jest $\text{Zn}$ ($\text{Zn} \to \text{Zn}^{2+} + 2\text{e}^-$), katodą (`+`) jest $\text{Cu}$ ($2\text{H}^+ + 2\text{e}^- \to \text{H}_2\uparrow$), a elektrony płyną drutem od $\text{Zn}$ do $\text{Cu}$.'
         correct: true
@@ -100,7 +100,7 @@ questions:
         feedback: 'W ogniwie galwanicznym anoda ma znak ujemny (`-`) i tworzy ją bardziej aktywny metal ($\text{Zn}$), a katoda ma znak dodatni (`+`, tutaj $\text{Cu}$).'
       - text: 'elektrony płyną drutem od $\text{Cu}$ do $\text{Zn}$, a kationy w roztworze płyną do anody.'
         feedback: 'Elektrony płyną od anody $\text{Zn}$ (`-`) do katody $\text{Cu}$ (`+`), a kationy w roztworze wędrują ku katodzie (`+`).'
-  - question: '9. (III.7) Co powoduje spadek napięcia w ogniwie Volty w trakcie jego pracy i jak wyeliminowano to zjawisko w ogniwie Daniella?'
+  - question: '9. Co powoduje spadek napięcia w ogniwie Volty w trakcie jego pracy i jak wyeliminowano to zjawisko w ogniwie Daniella?'
     options:
       - text: 'Polaryzacja katody pęcherzykami $\text{H}_2$; w ogniwie Daniella na katodzie redukują się jony $\text{Cu}^{2+}$ do metalicznej miedzi zamiast jonów $\text{H}^+$ do gazu.'
         correct: true
@@ -115,7 +115,7 @@ questions:
 Rozwiąż każde zadanie samodzielnie na kartce, a następnie porównaj swoją odpowiedź z kluczem i przyznaj sobie punkty.
 
 ```reveal
-title: 'Zadanie 1 (3 pkt) – Klasyfikacja pierwiastków i trendy okresowe [III.2]'
+title: 'Zadanie 1 (3 pkt) – Klasyfikacja pierwiastków i trendy okresowe'
 prompt: |
   Przeanalizuj dane tablicowe dla czterech pierwiastków:
   - Pierwiastek A ($Z = 11$, okres 3, grupa 1): promień $186\ \text{pm}$, elektroujemność $0{,}93$.
@@ -135,7 +135,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 2 (3 pkt) – Wiązanie metaliczne w porównaniu z wiązaniem jonowym [III.3]'
+title: 'Zadanie 2 (3 pkt) – Wiązanie metaliczne w porównaniu z wiązaniem jonowym'
 prompt: 'Na stole leżą drut miedziany ($\text{Cu}$) oraz duży kryształ chlorku sodu ($\text{NaCl}$). Wyjaśnij, odwołując się wprost do budowy mikroskopowej obu substancji: (a) dlaczego miedź przewodzi prąd elektryczny w temperaturze pokojowej, a stały $\text{NaCl}$ nie; (b) dlaczego drut miedziany można rozklepać na płaską blaszkę, podczas gdy kryształ $\text{NaCl}$ pod uderzeniem młotkiem rozpada się na okruchy.'
 hint: 'Opisz wyraźnie kationy metalu i „morze” swobodnych elektronów w $\text{Cu}$ oraz sztywną sieć naprzemiennych jonów $\text{Na}^+$ i $\text{Cl}^-$ w soli.'
 answer: |
@@ -146,7 +146,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 3 (3 pkt) – Jony proste i konfiguracja gazu szlachetnego [III.4]'
+title: 'Zadanie 3 (3 pkt) – Jony proste i konfiguracja gazu szlachetnego'
 prompt: 'Uzupełnij poniższy opis dla atomów: litu ($\text{Li}$), wapnia ($\text{Ca}$), tlenu ($\text{O}$) oraz bromu ($\text{Br}$). Dla każdego z tych czterech pierwiastków: (a) określ, ile elektronów oddaje lub przyjmuje atom, aby utworzyć trwały jon prosty; (b) napisz poprawny wzór tego jonu prostego; (c) podaj symbol gazu szlachetnego o takiej samej liczbie i konfiguracji elektronów.'
 hint: 'Sprawdź numer grupy każdego pierwiastka: $\text{Li}$ – gr. 1, $\text{Ca}$ – gr. 2, $\text{O}$ – gr. 16, $\text{Br}$ – gr. 17.'
 answer: |
@@ -158,7 +158,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 4 (3 pkt) – Stopnie utlenienia, utleniacz i reduktor [III.1, III.5]'
+title: 'Zadanie 4 (3 pkt) – Stopnie utlenienia, utleniacz i reduktor'
 prompt: 'Podczas spalania sodu w parach siarki powstaje siarczek sodu $\text{Na}_2\text{S}$ zbudowany z jonów $\text{Na}^+$ i $\text{S}^{2-}$, co można zapisać jako: $2\text{Na} + \text{S} \to 2\text{Na}^+ + \text{S}^{2-}$. (a) Określ stopnie utlenienia sodu i siarki przed reakcją i po reakcji. (b) Zapisz oddzielnie równanie procesu utleniania i równanie procesu redukcji z uwzględnieniem elektronów. (c) Wskaż, który substrat jest reduktorem, a który utleniaczem.'
 hint: 'Pamiętaj o zapisie stopni utlenienia znakiem i liczbą rzymską (lub $0$ dla formy elementarnej).'
 answer: |
@@ -169,7 +169,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 5 (4 pkt) – Aktywność Mg, Zn i Cu wobec kwasu solnego [III.5, III.6]'
+title: 'Zadanie 5 (4 pkt) – Aktywność Mg, Zn i Cu wobec kwasu solnego'
 prompt: 'W trzech niepodpisanych probówkach umieszczono osobno blaszki magnezu ($\text{Mg}$), cynku ($\text{Zn}$) i miedzi ($\text{Cu}$), a następnie do każdej dolano po $3\ \text{cm}^3$ rozcieńczonego kwasu solnego ($\text{HCl(aq)}$). W probówce X nic się nie wydarzyło, w probówce Y wydzielały się spokojnie równomierne pęcherzyki gazu, a w probówce Z roztwór gwałtownie się spienił i silnie rozgrzał. (a) Zidentyfikuj metale w probówkach X, Y i Z, uzasadniając wybór szeregiem elektrochemicznym. (b) Zapisz równania obu zachodzących reakcji w formie jonowej skróconej. (c) Wskaż wspólny utleniacz obu reakcji i napisz, jaki gaz się wydziela oraz jak można go doświadczalnie zidentyfikować.'
 hint: 'Użyj szeregu elektrochemicznego: $\text{Mg}$ leży dalej na lewo niż $\text{Zn}$, a $\text{Cu}$ leży za wodorem $(\text{H})$.'
 answer: |
@@ -182,7 +182,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 6 (4 pkt) – Równania i elektrody ogniwa Volty [III.1, III.7]'
+title: 'Zadanie 6 (4 pkt) – Równania i elektrody ogniwa Volty'
 prompt: 'Uczniowie zbudowali ogniwo Volty z oczyszczonej blaszki cynkowej ($\text{Zn}$) i miedzianej ($\text{Cu}$), zanurzonych w zlewce z rozcieńczonym kwasem siarkowym(VI) $\text{H}_2\text{SO}_4\text{(aq)}$ i połączonych woltomierzem. (a) Wskaż, która elektroda jest anodą, a która katodą, oraz podaj ich znaki (`-` / `+`). (b) Zapisz równanie reakcji zachodzącej na anodzie oraz równanie reakcji zachodzącej na katodzie. (c) Zapisz sumaryczne równanie reakcji w ogniwie w formie jonowej skróconej. (d) Wyjaśnij, czy masa blaszki cynkowej oraz blaszki miedzianej ulega zmianie w trakcie długiej pracy tego ogniwa.'
 hint: 'W ogniwie Volty w roztworze nie ma jonów $\text{Cu}^{2+}$ – na katodzie redukują się jony $\text{H}^+$ z kwasu!'
 answer: |
@@ -194,7 +194,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 7 (3 pkt) – Przepływ ładunków i polaryzacja ogniwa [III.7]'
+title: 'Zadanie 7 (3 pkt) – Przepływ ładunków i polaryzacja ogniwa'
 prompt: 'Na schemacie ogniwa Volty z Zadania 6 musisz dorysować strzałki ruchu ładunków oraz wyjaśnić problem użytkowy ogniwa. (a) Opisz dokładnie, jakie cząstki i w jakim kierunku poruszają się w przewodzie zewnętrznym oraz w roztworze elektrolitu ($\text{H}_2\text{SO}_4\text{(aq)}$). (b) Wyjaśnij, na czym polega zjawisko polaryzacji elektrody miedzianej w ogniwie Volty i jaki ma wpływ na wskazanie woltomierza pod obciążeniem. (c) Podaj równanie procesu katodowego w ogniwie Daniella, który rozwiązał ten problem.'
 hint: 'Pamiętaj o rozdzieleniu nośników w drucie (elektrony) i w elektrolicie (kationy vs aniony).'
 answer: |
@@ -205,7 +205,7 @@ answer: |
 ```
 
 ```reveal
-title: 'Zadanie 8 (3 pkt) – Zadanie problemowe: wybór optymalnej pary elektrod [III.2, III.6, III.7]'
+title: 'Zadanie 8 (3 pkt) – Zadanie problemowe: wybór optymalnej pary elektrod'
 prompt: 'Masz do dyspozycji zlewkę z rozcieńczonym kwasem siarkowym(VI), przewody z woltomierzem oraz trzy blaszki metalowe: magnezową ($\text{Mg}$), cynkową ($\text{Zn}$) i miedzianą ($\text{Cu}$). Z tych trzech blaszek możesz zmontować trzy różne ogniwa: (1) $\text{Mg}$–$\text{Zn}$, (2) $\text{Zn}$–$\text{Cu}$ oraz (3) $\text{Mg}$–$\text{Cu}$. (a) Która para da najwyższe napięcie na woltomierzu? Uzasadnij wybór na podstawie szeregu elektrochemicznego. (b) W ogniwie (1) $\text{Mg}$–$\text{Zn}$ wskaż anodę (`-`) oraz zapisz równanie zachodzącej na niej reakcji. (c) Wyjaśnij, dlaczego w ogniwie (1) cynk pełni rolę katody (`+`), mimo że w ogniwie (2) pełnił rolę anody (`-`).'
 hint: 'O tym, który metal jest anodą, decyduje ZAWSZE porównanie aktywności obu użytych w danym ogniwie elektrod!'
 answer: |
@@ -215,26 +215,26 @@ answer: |
   - **c) (1 pkt):** Rola anody i katody jest **względna** i zależy od partnera w ogniwie. Wobec mniej aktywnej miedzi cynk oddaje elektrony (jest anodą `-`), natomiast w parze z jeszcze aktywniejszym magnezem to magnez silniej wypycha elektrony w przewód, więc cynk przejmuje rolę katody (`+`).
 ```
 
-## Autodiagnoza – przelicznik punktów i mapa wymagań
+## Autodiagnoza – przelicznik punktów i mapa zagadnień
 
 Zsumuj punkty z Części I (maks. 9 pkt) oraz Części II (maks. 26 pkt). Maksymalny wynik wynosi **35 punktów**:
-- **32–35 pkt (91–100%):** poziom mistrzowski – pełne opanowanie działu III!
+- **32–35 pkt (91–100%):** poziom mistrzowski – pełne opanowanie rozdziału!
 - **26–31 pkt (74–90%):** bardzo dobry wynik – sprawdź pojedyncze potknięcia w tabeli poniżej.
 - **18–25 pkt (51–73%):** dobre podstawy – warto wrócić do 1–2 konkretnych lekcji wskazanych w tabeli.
-- **poniżej 18 pkt (< 51%):** przerób ponownie powtórkę i zadania `reveal` z działu 4, a następnie podejdź do sprawdzianu jeszcze raz.
+- **poniżej 18 pkt (< 51%):** przerób ponownie powtórkę i zadania z odsłanianym rozwiązaniem z tego rozdziału, a następnie podejdź do sprawdzianu jeszcze raz.
 
-| Wymaganie podstawy | Zadania w sprawdzianie | Co powtórzyć w razie trudności? |
+| Zagadnienie | Zadania w sprawdzianie | Co powtórzyć w razie trudności? |
 | :--- | :--- | :--- |
-| **III.1** (pojęcia działu) | Test 6, 8; Otwarte 4, 6 | Fiszki w lekcji powtórkowej i ramki definicyjne w lekcjach 1–5 |
-| **III.2** (metale, niemetale, metaloidy i trendy) | Test 1, 2; Otwarte 1, 8 | Lekcja 1: tabele grupy 1, grupy 17 i okresu 3 |
-| **III.3** (wiązanie metaliczne i przewodnictwo) | Test 3; Otwarte 2 | Lekcja 2: model „morza” elektronów i porównanie 3 wiązań |
-| **III.4** (jony proste i konfiguracja gazu szlachetnego) | Test 4; Otwarte 3 | Lekcja 3: tabela jonów grup 1, 2, 16 i 17 |
-| **III.5** (stopnie utlenienia) | Test 5, 6; Otwarte 4, 5 | Lekcja 3: reguła $0$ dla pierwiastka wolnego i liczby rzymskie dla jonów |
-| **III.6** (aktywność $\text{Cu, Zn, Mg}$, szereg i zapis jonowy) | Test 7; Otwarte 5, 8 | Lekcja 4: laboratorium z $\text{HCl}$ i zapis jonowy skrócony |
-| **III.7** (ogniwo Volty: budowa, przepływ ładunków, równania) | Test 8, 9; Otwarte 6, 7, 8 | Lekcje 5 i 6: schemat ogniwa Volty, polaryzacja i ogniwo Daniella |
+| **Pojęcia rozdziału** (utlenianie, redukcja, utleniacz, reduktor) | Test 6, 8; Otwarte 4, 6 | Fiszki w lekcji powtórkowej i ramki definicyjne w lekcjach 1–5 |
+| **Metale, niemetale, metaloidy i trendy** | Test 1, 2; Otwarte 1, 8 | Lekcja 1: tabele grupy 1, grupy 17 i okresu 3 |
+| **Wiązanie metaliczne i przewodnictwo** | Test 3; Otwarte 2 | Lekcja 2: model „morza” elektronów i porównanie 3 wiązań |
+| **Jony proste i konfiguracja gazu szlachetnego** | Test 4; Otwarte 3 | Lekcja 3: tabela jonów grup 1, 2, 16 i 17 |
+| **Stopnie utlenienia** | Test 5, 6; Otwarte 4, 5 | Lekcja 3: reguła $0$ dla pierwiastka wolnego i liczby rzymskie dla jonów |
+| **Aktywność $\text{Cu, Zn, Mg}$, szereg i zapis jonowy** | Test 7; Otwarte 5, 8 | Lekcja 4: laboratorium z $\text{HCl}$ i zapis jonowy skrócony |
+| **Ogniwo Volty: budowa, przepływ ładunków, równania** | Test 8, 9; Otwarte 6, 7, 8 | Lekcje 5 i 6: schemat ogniwa Volty, polaryzacja i ogniwo Daniella |
 
 ## Podsumowanie
 
-- Sprawdzian zamyka cały **rok bazowy chemii w klasie I liceum** – łączysz już obserwacje makroskopowe, budowę mikroskopową atomów i wiązań (kowalencyjnych, jonowych i metalicznych) oraz zapis symboliczny reakcji strąceniowych i redoks.
+- Sprawdzian zamyka cały **kurs chemii w klasie I liceum** – łączysz już obserwacje makroskopowe, budowę mikroskopową atomów i wiązań (kowalencyjnych, jonowych i metalicznych) oraz zapis symboliczny reakcji strąceniowych i redoks.
 - Jeśli w którymś zadaniu pojawił się błąd dotyczący kierunku ruchu elektronów, zapisu stopnia utlenienia lub znaku elektrody, zanotuj własną 1-zdaniową zasadę i sprawdź ją jeszcze raz na schemacie ogniwa Volty.
 - Zrozumienie reakcji utleniania-redukcji i ogniw galwanicznych stanowi bezpośredni most do dalszej nauki chemii oraz fizyki elektryczności i współczesnych technologii energetycznych.

@@ -244,7 +244,7 @@ Prześledźmy tę metodę na najtrudniejszym szkolnym przykładzie – reakcji *
 
 ## Pięć kwasów w akcji – przegląd wzorcowych równań
 
-Poniższa tabela zbiera wzorcowe, zbilansowane równania cząsteczkowe dla wszystkich pięciu kwasów wymaganych w tym dziale: $\text{HCl(aq)}$, $\text{HNO}_3$, $\text{H}_2\text{SO}_4$, $\text{H}_3\text{PO}_4$ oraz $\text{CH}_3\text{COOH}$.
+Poniższa tabela zbiera wzorcowe, zbilansowane równania cząsteczkowe dla wszystkich pięciu kwasów poznanych w tym rozdziale: $\text{HCl(aq)}$, $\text{HNO}_3$, $\text{H}_2\text{SO}_4$, $\text{H}_3\text{PO}_4$ oraz $\text{CH}_3\text{COOH}$.
 
 | Kwas | Przykładowe równanie zobojętniania | Nazwa powstałej soli |
 |---|---|---|

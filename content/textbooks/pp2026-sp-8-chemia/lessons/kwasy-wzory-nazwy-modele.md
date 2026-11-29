@@ -129,7 +129,7 @@ text: '$\text{HCl(g)}$ to **chlorowodór** – czysty gaz zbudowany z dwuatomowy
 
 ### Zestawienie wszystkich sześciu kwasów
 
-Poniższa tabela porządkuje wzory, nazwy, typy i reszty kwasowe wszystkich sześciu kwasów z podstawy programowej.
+Poniższa tabela porządkuje wzory, nazwy, typy i reszty kwasowe wszystkich sześciu kwasów, które poznajesz w tym rozdziale.
 
 | Nazwa systematyczna (i zwyczajowa) | Wzór sumaryczny | Rodzaj kwasu | Reszta kwasowa | Wartościowość reszty | Skład jednej cząsteczki |
 |---|---|---|---|---|---|

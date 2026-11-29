@@ -13,7 +13,7 @@ keywords: [powtórka, schemat słowny, równanie reakcji, współczynnik stechio
 
 ## Mapa całego rozdziału w ośmiu krokach
 
-Za Tobą cały rozdział o reakcjach chemicznych. Zanim otworzysz sprawdzian, przejdź przez osiem filarów – każdy odpowiada jednemu z kluczowych wymagań tego działu.
+Za Tobą cały rozdział o reakcjach chemicznych. Zanim otworzysz sprawdzian, przejdź przez osiem filarów – każdy to jedna z najważniejszych umiejętności z tego rozdziału.
 
 ```steps
 title: Osiem filarów rozdziału o reakcjach chemicznych
@@ -192,35 +192,35 @@ parts:
 ## Zadania powtórkowe – rozwiąż w zeszycie
 
 ```reveal
-title: Zadanie 1 – schemat słowny, bilansowanie, odczyt i model (5.1–5.4)
+title: Zadanie 1 – schemat słowny, bilansowanie, odczyt i model
 prompt: 'Amoniak ($\text{NH}_3$) powstaje w reakcji azotu ($\text{N}_2$) z wodorem ($\text{H}_2$) w obecności katalizatora żelazowego ($\text{Fe}$). a) Zapisz schemat słowny tej reakcji. b) Napisz i zbilansuj cząsteczkowe równanie reakcji (z katalizatorem nad strzałką). c) Odczytaj to równanie, podając nazwy drobin i ich stosunek liczbowy. d) Ile kulek (atomów) azotu i ile kulek wodoru trzeba przygotować do zbudowania modelu tej reakcji?'
 hint: 'Pamiętaj, że azot i wodór występują jako cząsteczki dwuatomowe ($\text{N}_2$ i $\text{H}_2$), a po prawej w $\text{NH}_3$ mamy $3$ atomy wodoru (wspólna wielokrotność $2$ i $3$ to $6$).'
 answer: 'a) Schemat słowny: $\text{azot} + \text{wodór} \xrightarrow{\text{żelazo}} \text{amoniak}$. b) Równanie zbilansowane: $\text{N}_2 + 3\text{H}_2 \xrightarrow{\text{Fe}} 2\text{NH}_3$. c) Jedna cząsteczka azotu reaguje w obecności katalizatora żelazowego z trzema cząsteczkami wodoru, tworząc dwie cząsteczki amoniaku (stosunek liczbowy cząsteczek $\text{N}_2 : \text{H}_2 : \text{NH}_3 = 1 : 3 : 2$; substraty: azot i wodór, produkt: amoniak, katalizator: żelazo). d) Na model potrzeba $2$ kulek azotu i $6$ kulek wodoru – dokładnie tyle samo przed reakcją i po reakcji!'
 ```
 
 ```reveal
-title: Zadanie 2 – prawo zachowania masy i otwarta zlewka (5.5)
+title: Zadanie 2 – prawo zachowania masy i otwarta zlewka
 prompt: 'Na szalce wagi postawiono otwartą zlewkę z octem i wsypano $5\ \text{g}$ sody oczyszczonej. Podczas burzliwego pienienia wskazanie wagi zmniejszyło się o $2{,}2\ \text{g}$. Czy to doświadczenie obala prawo zachowania masy? Wyjaśnij, co się stało i jak zmodyfikować zestaw, aby wskazanie wagi nie uległo zmianie.'
 hint: 'Pomyśl, w jakim stanie skupienia jest jeden z produktów reakcji sody z octem.'
 answer: 'Doświadczenie **nie obala** prawa zachowania masy! W reakcji sody z octem wydziela się gaz – tlenek węgla(IV) ($\text{CO}_2$). Ponieważ zlewka była otwarta, $2{,}2\ \text{g}$ gazu ulotniło się do powietrza i przestało naciskać na szalkę wagi. Aby wskazanie wagi pozostało niezmienne, reakcję należy przeprowadzić w **naczyniu zamkniętym**, np. w kolbie stożkowej ze szczelnie naciągniętym na szyjkę balonem (który zatrzyma cały wydzielony gaz).'
 ```
 
 ```reveal
-title: Zadanie 3 – obliczenia masowe z nadmiarem substratu (5.6a, 5.6b)
+title: Zadanie 3 – obliczenia masowe z nadmiarem substratu
 prompt: 'W siarczku żelaza(II) ($\text{FeS}$) stosunek masowy żelaza do siarki wynosi $m_{\text{Fe}} : m_{\text{S}} = 7 : 4$. a) Zmieszano $21\ \text{g}$ żelaza i $15\ \text{g}$ siarki, a następnie ogrzano do zajścia reakcji. Oblicz masę powstałego $\text{FeS}$ oraz wskaż, który substrat i w jakiej masie pozostał w nadmiarze. b) Podczas rozkładu termicznego $25\ \text{g}$ węglanu wapnia ($\text{CaCO}_3$) powstało $14\ \text{g}$ tlenku wapnia ($\text{CaO}$). Ile gramów $\text{CO}_2$ się wydzieliło?'
 hint: 'W podpunkcie a) sprawdź, ile siarki potrzeba dla $21\ \text{g}$ żelaza ($21 : 7 = 3$ porcje).'
 answer: 'a) Dla $21\ \text{g}$ żelaza ($3 \cdot 7\ \text{g}$) potrzeba $3 \cdot 4\ \text{g} = 12\ \text{g}$ siarki. Mamy $15\ \text{g}$ siarki, więc **siarka jest w nadmiarze** o $15\ \text{g} - 12\ \text{g} = 3\ \text{g}$. Powstanie $m_{\text{FeS}} = 21\ \text{g} + 12\ \text{g} = 33\ \text{g}$. b) Z prawa zachowania masy: $m_{\text{CO}_2} = 25\ \text{g} - 14\ \text{g} = 11\ \text{g}$.'
 ```
 
 ```reveal
-title: Zadanie 4 – skład procentowy i masa pierwiastka (5.6c, 5.6d)
+title: Zadanie 4 – skład procentowy i masa pierwiastka
 prompt: 'a) W tlenku węgla(IV) ($\text{CO}_2$) stosunek masowy węgla do tlenu wynosi $m_{\text{C}} : m_{\text{O}} = 3 : 8$. Oblicz skład procentowy tego związku (z dokładnością do $0{,}1\%$). b) W $88\ \text{g}$ tego gazu oblicz masę węgla i masę tlenu.'
 hint: 'Cały związek ma $3 + 8 = 11$ części masowych.'
 answer: 'a) Suma części: $3 + 8 = 11$. Zawartość węgla: $\% \text{C} = \frac{3}{11} \cdot 100\% \approx 27{,}3\%$. Zawartość tlenu: $\% \text{O} = \frac{8}{11} \cdot 100\% \approx 72{,}7\%$. b) Masa jednej części w $88\ \text{g}$: $88\ \text{g} : 11 = 8\ \text{g}$. Stąd $m_{\text{C}} = 3 \cdot 8\ \text{g} = 24\ \text{g}$ węgla i $m_{\text{O}} = 8 \cdot 8\ \text{g} = 64\ \text{g}$ tlenu ($24\ \text{g} + 64\ \text{g} = 88\ \text{g}$).'
 ```
 
 ```reveal
-title: Zadanie 5 – tabela szybkości reakcji i przewidywanie (5.7, 5.8)
+title: Zadanie 5 – tabela szybkości reakcji i przewidywanie
 prompt: 'W trzech kolbach mierzono czas zebrania $50\ \text{cm}^3$ wodoru w reakcji $1\ \text{g}$ cynku z $50\ \text{cm}^3$ kwasu: Próba A (granulki cynku, kwas $5\%$, $20^\circ\text{C}$) – $84\ \text{s}$; Próba B (granulki cynku, kwas $10\%$, $20^\circ\text{C}$) – $42\ \text{s}$; Próba C (pył cynkowy, kwas $10\%$, $20^\circ\text{C}$) – $14\ \text{s}$. a) Porównaj próby A i B – jaki czynnik zbadano i jaki wniosek z tego wynika? b) Porównaj próby B i C – jaki czynnik zbadano? c) Przewidź, jak zmieni się czas w próbie C, jeśli kwas przed reakcją schłodzimy do $5^\circ\text{C}$.'
 hint: 'Porównuj pary prób, które różnią się dokładnie JEDNYM warunkiem!'
 answer: 'a) Próby A i B różnią się tylko **stężeniem kwasu** ($5\%$ wobec $10\%$). Dwukrotny wzrost stężenia skrócił czas z $84\ \text{s}$ do $42\ \text{s}$ – wniosek: wzrost stężenia substratu zwiększa szybkość reakcji. b) Próby B i C różnią się wyłącznie **stopniem rozdrobnienia cynku** (granulki wobec pyłu). Pył reaguje $3$ razy szybciej dzięki większej powierzchni styku. c) Obniżenie temperatury z $20^\circ\text{C}$ do $5^\circ\text{C}$ spowolni ruch drobin, więc reakcja zwolni, a czas zebrania $50\ \text{cm}^3$ gazu **wydłuży się** (będzie dłuższy niż $14\ \text{s}$).'

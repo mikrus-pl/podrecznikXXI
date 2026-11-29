@@ -4,9 +4,9 @@ requirements: ["I.1", "I.2", "I.3", "I.4", "I.5", "I.6", "I.7", "I.8", "I.9", "I
 minutes: 45
 status: szkic
 goals:
-  - 'uporządkujesz całą wiedzę z działu I – od składu powietrza i konfiguracji powłokowych przez wiązania kowalencyjne i dipol wody po gazy, kwaśne opady i pyły PM,'
+  - 'uporządkujesz całą wiedzę z rozdziału – od składu powietrza i konfiguracji powłokowych przez wiązania kowalencyjne i dipol wody po gazy, kwaśne opady i pyły PM,'
   - 'przećwiczysz najważniejsze pułapki egzaminacyjne i sprawdzianowe w zadaniach przekrojowych,'
-  - 'ocenisz swoją gotowość do sprawdzianu z wymagań I.1–I.10.'
+  - 'ocenisz swoją gotowość do sprawdzianu z całego rozdziału.'
 keywords: [powtórka, powietrze, konfiguracja elektronowa, wiązanie kowalencyjne, wzór elektronowy, dipol, gazy, kwaśne opady, zakwaszanie oceanów, pyły zawieszone]
 ---
 
@@ -19,9 +19,9 @@ W całym rozdziale o powietrzu bez przerwy przeskakiwaliśmy między trzema pozi
 
 Zanim podejdziesz do sprawdzianu, zbierzmy cały dział na jednej przejrzystej mapie i przetestujmy wszystkie kluczowe umiejętności!
 
-## Część 1: Skład powietrza, powłoki i elektrony walencyjne (I.1–I.4)
+## Część 1: Skład powietrza, powłoki i elektrony walencyjne
 
-- **Suche powietrze:** $\text{N}_2$ ($\approx 78\%$), $\text{O}_2$ ($\approx 21\%$), $\text{Ar}$ ($\approx 0{,}93\%$), $\text{CO}_2$ ($\approx 0{,}04\%$) + zmienna para wodna $\text{H}_2\text{O}_{(\text{g})}$ oraz składniki śladowe i zanieczyszczenia ($\text{He, Ne, Kr, Xe, CH}_4, \text{H}_2, \text{O}_3, \text{SO}_2, \text{NO}_x$).
+- **Suche powietrze:** $\text{N}_2$ ($\approx 78\%$), $\text{O}_2$ ($\approx 21\%$), $\text{Ar}$ ($\approx 0{,}93\%$), $\text{CO}_2$ ($\approx 0{,}04\%$) + zmienna para wodna $\text{H}_2\text{O}_{(\text{g})}$ oraz składniki śladowe i zanieczyszczenia ($\text{He}$, $\text{Ne}$, $\text{Kr}$, $\text{Xe}$, $\text{CH}_4$, $\text{H}_2$, $\text{O}_3$, $\text{SO}_2$, $\text{NO}_x$).
 - **Numer okresu** = liczba zajętych powłok elektronowych ($\text{K, L, M}$).
 - **Liczba elektronów walencyjnych:** w grupach 1 i 2 równa numerowi grupy ($1, 2$); w grupach 13–17 równa numerowi grupy minus $10$ ($3, 4, 5, 6, 7$); w grupie 18 wynosi $8$ (wyjątek: hel $\text{He}$ ma $2$).
 
@@ -92,7 +92,7 @@ cards:
   - { front: 'Co oznaczają zapisy PM10 i PM2,5?', back: 'Pyły zawieszone o średnicy aerodynamicznej odpowiednio ≤ 10 μm (oskrzela) oraz ≤ 2,5 μm (pęcherzyki płucne i krwiobieg).' }
 ```
 
-## Część 2: Sześć cząsteczek w jednej tabeli – wiązania, wolne pary i polarność (I.5, I.6, I.8)
+## Część 2: Sześć cząsteczek w jednej tabeli – wiązania, wolne pary i polarność
 
 Spójrz na tabelę łączącą lekcję 2 i lekcję 3 – dokładnie taki przekrój pojawia się najczęściej na sprawdzianach!
 
@@ -116,7 +116,7 @@ pairs:
   - { left: '$\text{CH}_4$', right: '4 wiązania pojedyncze, 0 wolnych par, gaz cieplarniany' }
 ```
 
-## Część 3: Wszystkie obowiązkowe równania działu w jednym miejscu (I.7, I.9)
+## Część 3: Wszystkie obowiązkowe równania rozdziału w jednym miejscu
 
 Przed sprawdzianem upewnij się, że potrafisz zapisać z pamięci – z poprawnie dobranymi współczynnikami – wszystkie **9 kluczowych równań** tego rozdziału:
 
@@ -174,7 +174,7 @@ parts:
     text: 'Widoczne w krokach z odpowiedzią. Katalizator zapisujemy nad strzałką.'
 ```
 
-**Otrzymywanie trzech gazów w laboratorium (`I.7`):**
+**Otrzymywanie trzech gazów w laboratorium:**
 1. Wodór (zbierany dnem do góry, $2\ \text{u} < 29\ \text{u}$): $\text{Zn} + 2\text{ HCl} \to \text{ZnCl}_2 + \text{H}_2\uparrow$
 2. Tlen (zbierany dnem do dołu lub nad wodą, $32\ \text{u} > 29\ \text{u}$): $2\text{ H}_2\text{O}_2 \xrightarrow{\text{MnO}_2} 2\text{ H}_2\text{O} + \text{O}_2\uparrow$
 3. Dwutlenek węgla (zbierany dnem do dołu, $44\ \text{u} > 29\ \text{u}$): $\text{CaCO}_3 + 2\text{ HCl} \to \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2\uparrow$
@@ -230,7 +230,7 @@ parts:
     text: 'Przerywana linia $5{,}6$ oddziela naturalny deszcz od kwaśnego opadu.'
 ```
 
-**Chemia kwaśnych opadów i zakwaszania oceanów (`I.9`):**
+**Chemia kwaśnych opadów i zakwaszania oceanów:**
 4. Otrzymywanie $\text{CO}_2$ z pierwiastków: $\text{C} + \text{O}_2 \to \text{CO}_2$
 5. Otrzymywanie $\text{SO}_2$ z pierwiastków: $\text{S} + \text{O}_2 \to \text{SO}_2$
 6. Reakcja $\text{CO}_2$ z wodą: $\text{CO}_2 + \text{H}_2\text{O} \rightleftharpoons \text{H}_2\text{CO}_3$
@@ -330,10 +330,10 @@ questions:
 
 Sprawdź, czy przed rozwiązaniem sprawdzianu potrafisz pewnie wykonać każdy punkt z listy:
 
-- Znam skład suchego powietrza ($\text{N}_2, \text{O}_2, \text{Ar}, \text{CO}_2$), rolę pary wodnej oraz pochodzenie składników śladowych i zanieczyszczeń (`I.2`).
-- Zapisuję z pamięci konfiguracje powłokowe $\text{H, He, C, N, O, Ne, S, Ar}$ i odczytuję liczbę elektronów walencyjnych w grupach 1, 2 i 13–17 (`I.3`, `I.4`).
-- Wyjaśniam małą reaktywność gazów szlachetnych oraz rysuję wzory elektronowe kropkowe i kreskowe $\text{H}_2, \text{N}_2, \text{O}_2, \text{H}_2\text{O}, \text{CO}_2, \text{CH}_4$ z krotnością wiązań i wolnymi parami (`I.5`, `I.6`).
-- Oceniam polaryzację wiązań z $\Delta E$ w skali Paulinga oraz wyjaśniam, dlaczego $\text{H}_2\text{O}$ jest dipolem, a $\text{CO}_2$ nie (`I.8`).
-- Zapisuję równania otrzymywania $\text{H}_2, \text{O}_2, \text{CO}_2$, dobieram metodę ich zbierania i rozpoznaję je w doświadczeniu (`I.7`).
-- Zapisuję równania powstawania $\text{CO}_2$ i $\text{SO}_2$ z pierwiastków, ich reakcje z wodą oraz pierwsze etapy dysocjacji kwasów, a także wyjaśniam kwaśne opady i zakwaszanie oceanów (`I.9`).
-- Rozróżniam pyły naturalne od antropogenicznych, wyjaśniam zapisy $\text{PM}_{10}$ i $\text{PM}_{2{,}5}$ i proponuję konkretne sposoby ograniczania emisji pyłów (`I.10`).
+- Znam skład suchego powietrza ($\text{N}_2, \text{O}_2, \text{Ar}, \text{CO}_2$), rolę pary wodnej oraz pochodzenie składników śladowych i zanieczyszczeń.
+- Zapisuję z pamięci konfiguracje powłokowe $\text{H, He, C, N, O, Ne, S, Ar}$ i odczytuję liczbę elektronów walencyjnych w grupach 1, 2 i 13–17.
+- Wyjaśniam małą reaktywność gazów szlachetnych oraz rysuję wzory elektronowe kropkowe i kreskowe $\text{H}_2, \text{N}_2, \text{O}_2, \text{H}_2\text{O}, \text{CO}_2, \text{CH}_4$ z krotnością wiązań i wolnymi parami.
+- Oceniam polaryzację wiązań z $\Delta E$ w skali Paulinga oraz wyjaśniam, dlaczego $\text{H}_2\text{O}$ jest dipolem, a $\text{CO}_2$ nie.
+- Zapisuję równania otrzymywania $\text{H}_2, \text{O}_2, \text{CO}_2$, dobieram metodę ich zbierania i rozpoznaję je w doświadczeniu.
+- Zapisuję równania powstawania $\text{CO}_2$ i $\text{SO}_2$ z pierwiastków, ich reakcje z wodą oraz pierwsze etapy dysocjacji kwasów, a także wyjaśniam kwaśne opady i zakwaszanie oceanów.
+- Rozróżniam pyły naturalne od antropogenicznych, wyjaśniam zapisy $\text{PM}_{10}$ i $\text{PM}_{2{,}5}$ i proponuję konkretne sposoby ograniczania emisji pyłów.

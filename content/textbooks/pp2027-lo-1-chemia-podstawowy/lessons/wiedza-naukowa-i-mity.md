@@ -4,10 +4,10 @@ requirements: ["VI.1", "VI.2"]
 minutes: 45
 status: szkic
 goals:
-  - 'odróżniasz wiedzę racjonalną od nieracjonalnej oraz wskazujesz cechy wiedzy naukowej,'
-  - 'rozpoznajesz różnicę między faktem naukowym, wiedzą potoczną, opinią, przekonaniem i mitem pseudonaukowym,'
-  - 'wyjaśniasz, na czym polegał przełom od alchemii do nowoczesnej chemii (rola pomiaru, jawności i powtarzalności),'
-  - 'krytycznie oceniasz popularne mity o wodzie na podstawie faktów fizykochemicznych oraz omawiasz zasady etyki badań naukowych.'
+  - 'odróżnisz wiedzę racjonalną od nieracjonalnej oraz wskażesz cechy wiedzy naukowej,'
+  - 'rozpoznasz różnicę między faktem naukowym, wiedzą potoczną, opinią, przekonaniem i mitem pseudonaukowym,'
+  - 'wyjaśnisz, na czym polegał przełom od alchemii do nowoczesnej chemii (rola pomiaru, jawności i powtarzalności),'
+  - 'krytycznie ocenisz popularne mity o wodzie na podstawie faktów fizykochemicznych oraz omówisz zasady etyki badań naukowych.'
 keywords: [wiedza naukowa, fakt naukowy, falsyfikowalność, mit pseudonaukowy, alchemia, woda strukturyzowana, pH, etyka badań naukowych]
 ---
 
@@ -17,7 +17,7 @@ Wyobraź sobie petycję krążącą w mediach społecznościowych:
 
 > „Domagamy się ograniczenia użycia **monotlenku diwodoru (DHMO)**! Ten związek chemiczny jest głównym składnikiem kwaśnych deszczów, przyspiesza korozję metali i potrafi zniszczyć instalacje elektryczne. W postaci pary powoduje ciężkie oparzenia, a przypadkowe wdychanie nawet niewielkiej ilości cieczy grozi śmiercią. Mimo to koncerny dodają go do napojów i żywności!”
 
-Wszystkie powyższe zdania są prawdziwe. Mimo to petycja jest znanym żartem edukacyjnym z lat 90., który wielokrotnie skłaniał przechodniów – a nawet urzędników – do podpisania zakazu... **zwykłej wody** (`H₂O`). Jej formalna nazwa brzmi przecież właśnie monotlenek diwodoru (dwa atomy wodoru i jeden atom tlenu).
+Wszystkie powyższe zdania są prawdziwe. Mimo to petycja jest znanym żartem edukacyjnym z lat 90., który wielokrotnie skłaniał przechodniów – a nawet urzędników – do podpisania zakazu... **zwykłej wody** ($\text{H}_2\text{O}$). Jej formalna nazwa brzmi przecież właśnie monotlenek diwodoru (dwa atomy wodoru i jeden atom tlenu).
 
 Ten prosty przykład pokazuje sedno tej lekcji: **sam poważnie brzmiący język nie czyni informacji naukową, a pojedyncze prawdziwe zdania można złożyć w fałszywy wniosek**. Zanim w kolejnych rozdziałach zajmiemy się wiązaniami chemicznymi, reakcjami i ogniwami, warto zrozumieć, jak właściwie myśli chemik i po czym rozpoznać rzetelną wiedzę.
 
@@ -169,19 +169,25 @@ Wydawałoby się, że w XXI wieku era alchemicznych przesądów dawno minęła. 
 
 W sieci można kupić dzbanki, podstawki i filtry „strukturyzujące wodę”, które rzekomo porządkują jej cząsteczki w uzdrawiające klastry albo sprawiają, że woda „zapamiętuje” kontakt z substancjami leczniczymi lub pozytywnymi słowami.
 
-**Co mówią fakty fizykochemiczne?** Cząsteczki `H₂O` rzeczywiście oddziałują ze sobą za pomocą **wiązań wodorowych** i tworzą chwilowe skupiska. Problem dla zwolenników tego mitu tkwi w skali czasu: w temperaturze pokojowej w ciekłej wodzie wiązania wodorowe zrywają się i odtwarzają średnio co około jedną pikosekundę ($10^{-12}\ \text{s}$, czyli bilion razy na sekundę!). Woda w stanie ciekłym nie może więc zachować żadnego trwałego „układu pamięci” po przelaniu przez magiczny dzbanek czy po usunięciu rozpuszczonej substancji. Co więcej, w ślepych testach (gdy badacz nie wie, która próbka była poddana „strukturyzacji”) żadne nadzwyczajne właściwości nie występują.
+**Co mówią fakty fizykochemiczne?** Cząsteczki $\text{H}_2\text{O}$ rzeczywiście oddziałują ze sobą za pomocą **wiązań wodorowych** i tworzą chwilowe skupiska. Problem dla zwolenników tego mitu tkwi w skali czasu: w temperaturze pokojowej w ciekłej wodzie wiązania wodorowe zrywają się i odtwarzają średnio co około jedną pikosekundę ($10^{-12}\ \text{s}$, czyli bilion razy na sekundę!).
+
+Woda w stanie ciekłym nie może więc zachować żadnego trwałego „układu pamięci” po przelaniu przez magiczny dzbanek czy po usunięciu rozpuszczonej substancji. Co więcej, w ślepych testach (gdy badacz nie wie, która próbka była poddana „strukturyzacji”) żadne nadzwyczajne właściwości nie występują.
 
 ### Mit 2: „Woda alkaliczna odkwasza organizm i chroni przed chorobami”
 
 Reklamy jonizatorów obiecują, że picie wody o odczynie zasadowym (np. o $\text{pH}$ od $8{,}5$ do $9{,}5$) „odkwasza krew”, usuwa zmęczenie i leczy poważne choroby.
 
-**Co mówią fakty fizykochemiczne?** Czysta woda ma odczyn obojętny ($\text{pH} = 7$), a woda alkaliczna zawiera niewielki dodatek jonów wodorotlenkowych lub wodorowęglanowych. Kiedy jednak wypijesz szklankę takiej wody, trafia ona prosto do żołądka, w którym sok żołądkowy zawiera kwas solny o bardzo niskim $\text{pH}$ (zwykle od $1{,}5$ do $2{,}0$). Słabo zasadowa woda zostaje tam niemal natychmiast zobojętniona. Ponadto $\text{pH}$ krwi człowieka jest rygorystycznie kontrolowane przez płuca, nerki oraz układy buforowe w niezwykle wąskim przedziale od $7{,}35$ do $7{,}45$. Zdrowy organizm sam doskonale reguluje swoją równowagę kwasowo-zasadową – a prawdziwe zakwaszenie krwi (kwasica) jest stanem zagrożenia życia wymagającym pilnej pomocy medycznej, a nie drogiej butelki wody ze sklepu.
+**Co mówią fakty fizykochemiczne?** Czysta woda ma odczyn obojętny ($\text{pH} = 7$), a woda alkaliczna zawiera niewielki dodatek jonów wodorotlenkowych lub wodorowęglanowych. Kiedy jednak wypijesz szklankę takiej wody, trafia ona prosto do żołądka, w którym sok żołądkowy zawiera kwas solny o bardzo niskim $\text{pH}$ (zwykle od $1{,}5$ do $2{,}0$). Słabo zasadowa woda zostaje tam niemal natychmiast zobojętniona.
+
+Ponadto $\text{pH}$ krwi człowieka jest rygorystycznie kontrolowane przez płuca, nerki oraz układy buforowe w niezwykle wąskim przedziale od $7{,}35$ do $7{,}45$. Zdrowy organizm sam doskonale reguluje swoją równowagę kwasowo-zasadową – a prawdziwe zakwaszenie krwi (kwasica) jest stanem zagrożenia życia wymagającym pilnej pomocy medycznej, a nie drogiej butelki wody ze sklepu.
 
 ### Mit 3: „Kranówka to sama chemia, dobra woda jest całkowicie czysta”
 
 W przekazach reklamowych słowo „chemia” bywa synonimem trucizny. Część osób uważa też, że jedyną zdrową wodą jest woda pozbawiona wszelkich składników mineralnych (np. po całkowitej demineralizacji).
 
-**Co mówią fakty fizykochemiczne?** Sama woda (`H₂O`) jest związkiem chemicznym. Woda wodociągowa i wody mineralne naturalnie zawierają rozpuszczone jony (m.in. wapnia $\text{Ca}^{2+}$, magnezu $\text{Mg}^{2+}$, wodorowęglanowe $\text{HCO}_3^-$), które pochodzą z rozpuszczania skał i są organizmowi potrzebne. Jakość wody z kranu podlega w Polsce i Unii Europejskiej rygorystycznym, regularnym badaniom sanitarnym. Z kolei czysta woda destylowana (niemal samo `H₂O` bez soli mineralnych) ma zastosowanie w laboratorium i w żelazkach, ale nie jest „zdrowszą” alternatywą do codziennego picia – nie dostarcza elektrolitów. O bezpieczeństwie substancji nigdy nie decyduje obecność „chemii”, lecz **skład, stężenie i dawka**.
+**Co mówią fakty fizykochemiczne?** Sama woda ($\text{H}_2\text{O}$) jest związkiem chemicznym. Woda wodociągowa i wody mineralne naturalnie zawierają rozpuszczone jony (m.in. wapnia $\text{Ca}^{2+}$, magnezu $\text{Mg}^{2+}$, wodorowęglanowe $\text{HCO}_3^-$), które pochodzą z rozpuszczania skał i są organizmowi potrzebne.
+
+Jakość wody z kranu podlega w Polsce i Unii Europejskiej rygorystycznym, regularnym badaniom sanitarnym. Z kolei czysta woda destylowana (niemal samo $\text{H}_2\text{O}$ bez soli mineralnych) ma zastosowanie w laboratorium i w żelazkach, ale nie jest „zdrowszą” alternatywą do codziennego picia – nie dostarcza elektrolitów. O bezpieczeństwie substancji nigdy nie decyduje obecność „chemii”, lecz **skład, stężenie i dawka**.
 
 ```callout
 kind: uwaga

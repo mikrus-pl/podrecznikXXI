@@ -4,7 +4,7 @@ requirements: ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6"]
 minutes: 45
 status: szkic
 goals:
-  - 'sprawdzisz swoją wiedzę i umiejętności z całego Rozdziału 2 (wymagania 3.1–3.6),'
+  - 'sprawdzisz swoją wiedzę i umiejętności z całego Rozdziału 2,'
   - 'rozwiążesz osiem zróżnicowanych zadań otwartych i obliczeniowych z budowy atomu, klasyfikacji drobin, jonów, izotopów, reakcji jądrowych oraz układu okresowego,'
   - 'zweryfikujesz swoje przygotowanie w przekrojowym teście wyboru i ocenisz, czy warto wrócić do wybranej lekcji.'
 keywords: [sprawdzian, atom, proton, neutron, elektron, kation, anion, cząsteczka, izotopy, reakcja jądrowa, układ okresowy]
@@ -63,51 +63,51 @@ items:
 Rozwiąż każde z ośmiu zadań w zeszycie, a następnie porównaj swoją odpowiedź z wzorcowym rozwiązaniem.
 
 ```reveal
-title: Zadanie 1 – Wnętrze atomu i jego ładunek (3.1, 3.2)
+title: Zadanie 1 – Wnętrze atomu i jego ładunek
 prompt: 'Pewien obojętny atom ma w jądrze $7$ protonów i $8$ neutronów. a) Jak nazywa się ten pierwiastek i jaki ma symbol? b) Ile elektronów znajduje się w jego chmurze elektronowej? c) Jaki jest ładunek samego jądra tego atomu, a jaki jest łączny ładunek całego atomu? d) W której części atomu (w jądrze czy w chmurze elektronowej) skupia się niemal cała jego masa, a która część decyduje o jego rozmiarze?'
 hint: 'Skorzystaj z tabeli układu okresowego powyżej, aby odczytać pierwiastek o $Z = 7$.'
 answer: 'a) Pierwiastek o $Z = 7$ to **azot ($\text{N}$)**. b) Ponieważ atom jest elektrycznie obojętny, w chmurze elektronowej znajduje się **$7$ elektronów**. c) Ładunek samego jądra pochodzi wyłącznie od protonów i wynosi **$+7$** (neutrony mają ładunek $0$). Łączny ładunek całego atomu wynosi $(+7) + (-7) = \mathbf{0}$. d) Niemal cała **masa** atomu skupia się w **jądrze atomowym**, natomiast o **rozmiarze** (objętości) atomu decyduje **chmura elektronowa**.'
 ```
 
 ```reveal
-title: Zadanie 2 – Klasyfikacja drobin (3.3)
+title: Zadanie 2 – Klasyfikacja drobin
 prompt: 'Podziel poniższe drobiny na cztery grupy (**atomy**, **cząsteczki**, **kationy**, **aniony**): $\text{He}$, $\text{H}_2\text{O}$, $\text{Mg}^{2+}$, $\text{F}^-$, $\text{N}_2$, $\text{Na}$, $\text{NH}_4^+$, $\text{SO}_4^{2-}$, $\text{CO}_2$, $\text{Al}$. Dla drobin $\text{O}_2$ i $\text{O}^{2-}$ napisz jednym zdaniem, czym różni się znaczenie dwójki na dole od dwójki na górze.'
 answer: '**Atomy:** $\text{He}$, $\text{Na}$, $\text{Al}$. **Cząsteczki:** $\text{H}_2\text{O}$, $\text{N}_2$, $\text{CO}_2$. **Kationy:** $\text{Mg}^{2+}$, $\text{NH}_4^+$. **Aniony:** $\text{F}^-$, $\text{SO}_4^{2-}$. W zapisie $\text{O}_2$ dwójka na dole oznacza **liczbę połączonych atomów tlenu w obojętnej cząsteczce**, natomiast w zapisie $\text{O}^{2-}$ symbol $2-$ na górze oznacza **ładunek ujemny anionu** (atom tlenu przyjął $2$ elektrony).'
 ```
 
 ```reveal
-title: Zadanie 3 – Powstawanie kationu i anionu (3.2, 3.3)
+title: Zadanie 3 – Powstawanie kationu i anionu
 prompt: 'Z obojętnych atomów wapnia ($\text{Ca}$, $Z = 20$) i siarki ($\text{S}$, $Z = 16$) powstają jony $\text{Ca}^{2+}$ oraz $\text{S}^{2-}$. a) Opisz słowami, co stało się z elektronami w każdym z tych dwóch przypadków. b) Podaj liczbę protonów i liczbę elektronów w jonie $\text{Ca}^{2+}$ oraz w jonie $\text{S}^{2-}$. c) Wyjaśnij, dlaczego kation wapnia $\text{Ca}^{2+}$ nie powstaje przez przyjęcie dwóch protonów.'
 answer: 'a) Atom wapnia **oddał $2$ elektrony**, tworząc kation $\text{Ca}^{2+}$. Atom siarki **przyjął $2$ elektrony**, tworząc anion $\text{S}^{2-}$. b) $\text{Ca}^{2+}$: **$20$ protonów** i $20 - 2 = \mathbf{18}$ **elektronów**. $\text{S}^{2-}$: **$16$ protonów** i $16 + 2 = \mathbf{18}$ **elektronów**. c) Protony znajdują się w jądrze atomowym i nie biorą udziału w reakcjach chemicznych – gdyby atom wapnia przyjął $2$ protony ($Z = 22$), przestałby być wapniem i zamienił się w inny pierwiastek (tytan)!'
 ```
 
 ```reveal
-title: Zadanie 4 – Liczymy protony, neutrony i elektrony z zapisu jądra (3.1, 3.3, 3.4)
+title: Zadanie 4 – Liczymy protony, neutrony i elektrony z zapisu jądra
 prompt: 'Wyznacz liczbę protonów ($p^+$), neutronów ($n^0$) oraz elektronów ($e^-$) w trzech drobinach: a) ${}^{24}_{12}\text{Mg}$, b) ${}^{27}_{13}\text{Al}^{3+}$, c) ${}^{19}_{9}\text{F}^-$.'
 hint: 'Pamiętaj: $p^+ = Z$, $n^0 = A - Z$, a liczbę elektronów $e^-$ dopasowujesz do ładunku drobiny!'
 answer: 'a) ${}^{24}_{12}\text{Mg}$ (obojętny atom): $p^+ = 12$, $n^0 = 24 - 12 = 12$, $e^- = 12$. b) ${}^{27}_{13}\text{Al}^{3+}$ (kation): $p^+ = 13$, $n^0 = 27 - 13 = 14$, $e^- = 13 - 3 = 10$. c) ${}^{19}_{9}\text{F}^-$ (anion): $p^+ = 9$, $n^0 = 19 - 9 = 10$, $e^- = 9 + 1 = 10$.'
 ```
 
 ```reveal
-title: Zadanie 5 – Izotopy czy różne pierwiastki? (3.4)
+title: Zadanie 5 – Izotopy czy różne pierwiastki?
 prompt: 'Dla każdej z czterech par jąder rozstrzygnij, czy są to **izotopy tego samego pierwiastka**, czy **jądra dwóch różnych pierwiastków chemicznych**, i krótko uzasadnij wybór: a) ${}^{12}_{6}\text{C}$ i ${}^{14}_{6}\text{C}$, b) ${}^{14}_{6}\text{C}$ i ${}^{14}_{7}\text{N}$, c) ${}^{35}_{17}\text{Cl}$ i ${}^{37}_{17}\text{Cl}$, d) ${}^{1}_{1}\text{H}$ i ${}^{3}_{1}\text{H}$. Podaj też zwyczajowe nazwy izotopów z podpunktu d).'
 answer: 'a) **Izotopy tego samego pierwiastka** (węgla) – mają jednakową liczbę protonów ($Z = 6$) i różną liczbę neutronów ($6$ i $8$). b) **Dwa różne pierwiastki** (węgiel i azot) – mają różne liczby protonów ($6 \neq 7$), mimo takiej samej liczby masowej $A = 14$. c) **Izotopy tego samego pierwiastka** (chloru) – oba mają $Z = 17$ protonów, ale $18$ i $20$ neutronów. d) **Izotopy tego samego pierwiastka** (wodoru) – oba mają $Z = 1$ proton, a $0$ i $2$ neutrony; nazywają się odpowiednio **prot** (${}^{1}_{1}\text{H}$) i **tryt** (${}^{3}_{1}\text{H}$).'
 ```
 
 ```reveal
-title: Zadanie 6 – Reakcja jądrowa kontra reakcja chemiczna (3.5)
+title: Zadanie 6 – Reakcja jądrowa kontra reakcja chemiczna
 prompt: 'a) Wskaż **dwie** zasadnicze różnice między reakcją chemiczną a reakcją jądrową. b) Do każdego z czterech procesów dopisz, czy jest to reakcja chemiczna, czy jądrowa: (1) rdzewienie żelaza, (2) fuzja wodoru w hel we wnętrzu Słońca, (3) rozszczepienie uranu w elektrowni jądrowej, (4) spalanie metanu w kuchence gazowej. c) Wymień dwa pokojowe zastosowania reakcji jądrowych lub izotopów promieniotwórczych poza energetyką.'
 answer: 'a) (1) W reakcji chemicznej jądra pozostają nietknięte i nie powstają nowe pierwiastki, natomiast w reakcji jądrowej zmienia się samo jądro i często powstają inne pierwiastki lub izotopy. (2) Reakcja jądrowa uwalnia miliony razy więcej energii z tej samej masy materii niż reakcja chemiczna. b) (1) reakcja chemiczna, (2) reakcja jądrowa, (3) reakcja jądrowa, (4) reakcja chemiczna. c) Przykładowe zastosowania: **medycyna nuklearna i radioterapia** (diagnostyka obrazowa, niszczenie komórek nowotworowych, sterylizacja sprzętu), **datowanie radiowęglowe ${}^{14}\text{C}$** w archeologii, a także **jonizacyjne czujniki dymu** lub kontrola przemysłowa.'
 ```
 
 ```reveal
-title: Zadanie 7 – Odczyt z układu okresowego (3.6)
+title: Zadanie 7 – Odczyt z układu okresowego
 prompt: 'Korzystając z podręcznego układu okresowego na początku sprawdzianu: a) Wyjaśnij, według jakiej wielkości fizycznej uporządkowane są pierwiastki w tabeli. b) Podaj symbol, nazwę i charakter (metal / niemetal / gaz szlachetny) pierwiastka leżącego w **okresie 3, grupie 2**. c) Który pierwiastek ma bardziej zbliżone właściwości chemiczne do **chloru** ($\text{Cl}$): **siarka** ($\text{S}$) czy **fluor** ($\text{F}$)? Uzasadnij, odwołując się do budowy układu okresowego.'
 answer: 'a) Pierwiastki są uporządkowane ściśle według **wzrastającej liczby atomowej $Z$** (liczby protonów w jądrze). b) W okresie 3 i grupie 2 leży **magnez ($\text{Mg}$)** ($Z = 12$) – jest to **metal**. c) Bardziej zbliżone właściwości do chloru ma **fluor ($\text{F}$)**, ponieważ leży z nim w **tej samej pionowej grupie (grupie 17 – fluorowce)**, a pierwiastki z jednej grupy mają podobne właściwości chemiczne.'
 ```
 
 ```reveal
-title: 'Zadanie 8 – Zadanie przekrojowe: rozszyfruj drobinę X! (3.1–3.4, 3.6)'
+title: 'Zadanie 8 – Zadanie przekrojowe: rozszyfruj drobinę X!'
 prompt: 'Pewna jednoatomowa drobina **X** ma w jądrze **$16$ neutronów**, a w chmurze elektronowej **$18$ elektronów**. Wiadomo też, że pierwiastek tworzący tę drobinę leży w **okresie 3** i w **grupie 16** układu okresowego. a) Odczytaj nazwę, symbol i liczbę atomową $Z$ tego pierwiastka. b) Oblicz liczbę masową $A$ tej drobiny. c) Określ, czy drobina X jest atomem, kationem czy anionem, oblicz jej ładunek i zapisz ją w pełnej postaci ${}^{A}_{Z}\text{E}$ ze znakiem ładunku.'
 hint: 'Zacznij od adresu w układzie okresowym (okres 3, grupa 16), aby odczytać $Z$. Potem dodaj $N$ do $Z$ (dostaniesz $A$) i porównaj $Z$ z liczbą elektronów ($18$).'
 answer: 'a) W okresie 3 i grupie 16 leży **siarka ($\text{S}$)** o liczbie atomowej **$Z = 16$** (czyli $16$ protonów). b) Liczba masowa wynosi $A = Z + N = 16 + 16 = \mathbf{32}$. c) Porównujemy protony i elektrony: $16$ protonów ($+16$) i $18$ elektronów ($-18$), więc łączny ładunek wynosi $(+16) + (-18) = -2$. Drobina X jest **anionem**, a jej pełny zapis to **${}^{32}_{16}\text{S}^{2-}$**.'

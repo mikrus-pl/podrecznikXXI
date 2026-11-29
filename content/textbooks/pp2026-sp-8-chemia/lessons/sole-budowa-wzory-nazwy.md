@@ -37,7 +37,7 @@ controls:
     label: Anion reszty kwasowej
     type: choice
     options: [{ value: cl, label: 'Cl⁻' }, { value: no3, label: 'NO₃⁻' }, { value: so4, label: 'SO₄²⁻' }, { value: co3, label: 'CO₃²⁻' }, { value: po4, label: 'PO₄³⁻' }, { value: ch3coo, label: 'CH₃COO⁻' }]
-  - { id: buduj, label: Układam sam, type: toggle, value: false }
+  - { id: buduj, label: Układam samodzielnie, type: toggle, value: false }
 steps:
   - title: Dwa klocki
     text: 'Po lewej **kation sodu** $\text{Na}^+$, po prawej **anion chlorkowy** $\text{Cl}^-$. Jeden ładunek dodatni i jeden ujemny – suma wynosi zero.'
@@ -61,7 +61,7 @@ steps:
     text: 'Jeden $\text{Mg}^{2+}$ na dwa $\text{Cl}^-$: **chlorek magnezu** $\text{MgCl}_2$. Magnez leży w 2. grupie, ma stałą wartościowość – w nazwie nie ma cyfry rzymskiej.'
     state: { metal: mg, reszta: cl, etap: 5, buduj: false }
   - title: Twoja kolej
-    text: 'Włączony tryb „Układam sam”. Dobierz przyciskami tyle kationów glinu i anionów chlorkowych, żeby suma ładunków wyniosła zero. Potem wybierz inne jony pod sceną.'
+    text: 'Włączony tryb „Układam samodzielnie”. Dobierz przyciskami tyle kationów glinu i anionów chlorkowych, żeby suma ładunków wyniosła zero. Potem wybierz inne jony pod sceną.'
     state: { metal: al, reszta: cl, etap: 5, buduj: true }
 parts:
   - id: kation
@@ -129,7 +129,7 @@ controls:
     label: Anion reszty kwasowej
     type: choice
     options: [{ value: cl, label: 'Cl⁻' }, { value: no3, label: 'NO₃⁻' }, { value: so4, label: 'SO₄²⁻' }, { value: co3, label: 'CO₃²⁻' }, { value: po4, label: 'PO₄³⁻' }, { value: ch3coo, label: 'CH₃COO⁻' }]
-  - { id: buduj, label: Układam sam, type: toggle, value: false }
+  - { id: buduj, label: Układam samodzielnie, type: toggle, value: false }
 steps:
   - title: Na krzyż
     text: 'Glin ma wartościowość **III**, reszta $\text{SO}_4$ – **II**. Różowa trójka schodzi pod resztę, niebieska dwójka pod glin: $\text{Al}_2$ i $(\text{SO}_4)_3$.'
@@ -157,7 +157,7 @@ steps:
     text: 'W soli kwasu octowego metal stoi **na końcu** wzoru, w miejscu oderwanego atomu wodoru: $\text{CH}_3\text{COONa}$ – octan sodu.'
     state: { metal: na, reszta: ch3coo, etap: 5, buduj: false }
   - title: Twoja kolej
-    text: 'Tryb „Układam sam”: kation potasu i anion fosforanowy(V). Dobierz jony przyciskami, a potem sprawdź się na innych parach pod sceną.'
+    text: 'Tryb „Układam samodzielnie”: kation potasu i anion fosforanowy(V). Dobierz jony przyciskami, a potem sprawdź się na innych parach pod sceną.'
     state: { metal: k, reszta: po4, etap: 5, buduj: true }
 parts:
   - id: krzyz

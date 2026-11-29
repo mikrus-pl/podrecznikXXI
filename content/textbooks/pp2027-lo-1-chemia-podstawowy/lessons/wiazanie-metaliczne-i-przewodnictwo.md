@@ -184,7 +184,7 @@ text: 'Może się wydawać, że w wyższej temperaturze wszystko rusza się szyb
 
 ## Trzy wiązania pierwszej klasy liceum – wielkie porównanie
 
-Znasz już wszystkie trzy główne typy wiązań chemicznych omawiane w roku bazowym: **kowalencyjne** (z rozdziału o powietrzu), **jonowe** (z rozdziału o solach i strącaniu osadów) oraz **metaliczne**. Zbierzmy je obok siebie, aby wyraźnie zobaczyć, jak różne reguły rządzą każdym z nich.
+Znasz już wszystkie trzy główne typy wiązań chemicznych omawiane w klasie I: **kowalencyjne** (z rozdziału o powietrzu), **jonowe** (z rozdziału o solach i strącaniu osadów) oraz **metaliczne**. Zbierzmy je obok siebie, aby wyraźnie zobaczyć, jak różne reguły rządzą każdym z nich.
 
 | Cecha | Wiązanie kowalencyjne | Wiązanie jonowe | Wiązanie metaliczne |
 | :--- | :--- | :--- | :--- |

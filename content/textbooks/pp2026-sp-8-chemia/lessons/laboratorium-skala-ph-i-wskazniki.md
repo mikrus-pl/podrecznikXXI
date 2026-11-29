@@ -131,7 +131,7 @@ steps:
     text: 'W soku z cytryny oranż metylowy jest **czerwony**.'
     state: { wskaznik: oranz, ph: 2.5 }
   - title: Oranż metylowy w wodzie i w zasadzie
-    text: 'W wodzie destylowanej barwa jest pośrednia – w szkolnej tabeli zapisujemy ją jako **pomarańczową**, w zasadach jako **żółtą**. Pasek skali pokazuje dokładniej: oranż zmienia barwę już między pH $3{,}1$ a $4{,}4$, dlatego w wodzie widzisz odcień żółtopomarańczowy.'
+    text: 'W wodzie destylowanej i w zasadach oranż metylowy jest **żółty** (w wodzie z lekko pomarańczowym odcieniem). Pasek skali pokazuje dlaczego: oranż zmienia barwę z czerwonej na żółtą już między pH $3{,}1$ a $4{,}4$. Wody od zasady więc nie odróżni.'
     state: { wskaznik: oranz, ph: 7 }
   - title: Wywar z czerwonej kapusty
     text: 'W wodzie jest **fioletowy**. To wskaźnik pełnozakresowy – jego pasek ma wiele barw, podobnie jak papierek uniwersalny.'
@@ -175,8 +175,10 @@ W pracowni (i w domowej kuchni) najczęściej korzystamy z czterech wskaźników
 |---|---|---|---|---|
 | **uniwersalny papierek wskaźnikowy** | czerwona, pomarańczowa, żółta | żółto-zielona | zielona, niebieska, granatowa, fioletowa | przybliżoną wartość pH (po porównaniu ze skalą barwną) |
 | **fenoloftaleina** | **bezbarwna** | **bezbarwna** | **malinowa** (różowofioletowa) | wykrywa **wyłącznie** odczyn zasadowy! |
-| **oranż metylowy** | **czerwona** (malinowoczerwona) | **pomarańczowa** | **żółta** | odróżnia wszystkie trzy odczyny |
+| **oranż metylowy** | **czerwona** (przy pH poniżej ok. 3,1) | **żółta** | **żółta** | odróżnia roztwór wyraźnie kwasowy od pozostałych; obojętnego od zasadowego nie odróżni |
 | **wywar z czerwonej kapusty** | **czerwona / różowa** | **fioletowa** | **niebieska, zielona, żółta** | naturalny, domowy wskaźnik pełnozakresowy |
+
+W niektórych szkolnych tabelach barwę oranżu metylowego w roztworze obojętnym podaje się jako pomarańczową. To uproszczenie: pomarańczowy jest on tylko w wąskim przedziale pH ok. 3,1–4,4, a w wodzie destylowanej jest już żółty.
 
 ```callout
 kind: uwaga
@@ -233,8 +235,8 @@ Poniżej znajduje się wzorcowa tabela wyników, z którą możesz porównać sw
 | 1 | sok z cytryny | czerwona | ok. 2–3 | bezbarwna | czerwony | różowoczerwony | kwasowy |
 | 2 | ocet 10% | czerwona | ok. 2,5–3 | bezbarwna | czerwony | czerwony | kwasowy |
 | 3 | napój typu cola | czerwono-pomarańczowa | ok. 2,5–3 | bezbarwna | czerwony | czerwono-różowy | kwasowy |
-| 4 | woda destylowana | żółto-zielona | 7 | bezbarwna | pomarańczowy | fioletowy | obojętny |
-| 5 | woda z kranu | żółto-zielona / jasnozielona | ok. 7–7,5 | bezbarwna | pomarańczowy / żółtawy | fioletowo-niebieskawy | obojętny lub lekko zasadowy |
+| 4 | woda destylowana | żółto-zielona | 7 | bezbarwna | żółty | fioletowy | obojętny |
+| 5 | woda z kranu | żółto-zielona / jasnozielona | ok. 7–7,5 | bezbarwna | żółty | fioletowo-niebieskawy | obojętny lub lekko zasadowy |
 | 6 | roztwór sody oczyszczonej | zielono-niebieska | ok. 8–9 | lekko malinowa | żółty | niebiesko-zielony | zasadowy |
 | 7 | woda z mydłem | niebiesko-granatowa | ok. 9–10 | malinowa | żółty | zielony | zasadowy |
 
@@ -272,16 +274,15 @@ pairs:
   - { left: 'fenoloftaleina w odczynie zasadowym', right: 'malinowa' }
   - { left: 'fenoloftaleina w odczynie kwasowym', right: 'bezbarwna' }
   - { left: 'oranż metylowy w odczynie kwasowym', right: 'czerwona' }
-  - { left: 'oranż metylowy w odczynie obojętnym', right: 'pomarańczowa' }
-  - { left: 'oranż metylowy w odczynie zasadowym', right: 'żółta' }
+  - { left: 'oranż metylowy w wodzie destylowanej i w zasadzie', right: 'żółta' }
   - { left: 'wywar z czerwonej kapusty w odczynie obojętnym', right: 'fioletowa' }
 ```
 
 ```reveal
 title: 'Zadanie detektywistyczne: wróćmy do trzech niepodpisanych zlewek!'
-prompt: 'Masz trzy niepodpisane zlewki A, B i C z bezbarwnymi roztworami: wodą destylowaną, kwasem solnym i zasadą sodową. Dysponujesz tylko dwoma wskaźnikami: **fenoloftaleiną** i **oranżem metylowym**. Do próbek ze wszystkich trzech zlewek dodano fenoloftaleinę – zabarwiła się na malinowo tylko próbka ze zlewki B. Następnie do nowych próbek ze zlewek A i C dodano oranż metylowy: w A przybrał barwę czerwoną, a w C pomarańczową. Określ zawartość zlewek A, B i C.'
+prompt: 'Masz trzy niepodpisane zlewki A, B i C z bezbarwnymi roztworami: wodą destylowaną, kwasem solnym i zasadą sodową. Dysponujesz tylko dwoma wskaźnikami: **fenoloftaleiną** i **oranżem metylowym**. Do próbek ze wszystkich trzech zlewek dodano fenoloftaleinę – zabarwiła się na malinowo tylko próbka ze zlewki B. Następnie do nowych próbek ze zlewek A i C dodano oranż metylowy: w A przybrał barwę czerwoną, a w C żółtą. Określ zawartość zlewek A, B i C.'
 hint: 'Przypomnij sobie, jaki jedyny odczyn wykrywa fenoloftaleina oraz jaką barwę przyjmuje oranż metylowy w kwasie i w wodzie destylowanej.'
-answer: 'Zlewka **B** zawiera **zasadę sodową** $\text{NaOH(aq)}$ (bo tylko odczyn zasadowy barwi fenoloftaleinę na malinowo). Zlewka **A** zawiera **kwas solny** $\text{HCl(aq)}$ (oranż metylowy w odczynie kwasowym jest czerwony). Zlewka **C** zawiera **wodę destylowaną** (oranż metylowy w odczynie obojętnym jest pomarańczowy).'
+answer: 'Zlewka **B** zawiera **zasadę sodową** $\text{NaOH(aq)}$ (bo tylko odczyn zasadowy barwi fenoloftaleinę na malinowo). Zlewka **A** zawiera **kwas solny** $\text{HCl(aq)}$ (oranż metylowy w odczynie kwasowym jest czerwony). Zlewka **C** zawiera **wodę destylowaną** (oranż metylowy jest w niej żółty, a zasadę wykluczyła już fenoloftaleina).'
 ```
 
 ## Sprawdź się
@@ -336,6 +337,6 @@ questions:
 - **Skala pH** obejmuje najczęściej wartości od $0$ do $14$: $\text{pH} < 7$ oznacza **odczyn kwasowy** (nadmiar $\text{H}^+$), $\text{pH} = 7$ – **odczyn obojętny**, a $\text{pH} > 7$ – **odczyn zasadowy** (nadmiar $\text{OH}^-$).
 - Im bliżej $0$, tym silniejszy kwas; im bliżej $14$, tym silniejsza zasada. Każdy pojedynczy stopień skali pH to aż 10-krotna zmiana stężenia jonów.
 - **Uniwersalny papierek wskaźnikowy** zmienia barwę w całym zakresie pH i po porównaniu ze skalą barwną pozwala oszacować liczbową wartość pH.
-- **Fenoloftaleina** jest malinowa wyłącznie w odczynie zasadowym (w kwasowym i obojętnym pozostaje bezbarwna). **Oranż metylowy** jest czerwony w kwasowym, pomarańczowy w obojętnym i żółty w zasadowym.
+- **Fenoloftaleina** jest malinowa wyłącznie w odczynie zasadowym (w kwasowym i obojętnym pozostaje bezbarwna). **Oranż metylowy** jest czerwony w roztworach wyraźnie kwasowych (pH poniżej ok. 3,1), a w obojętnych i zasadowych – żółty.
 - Świetnym naturalnym wskaźnikiem jest **wywar z czerwonej kapusty** (czerwony w kwasie, fioletowy w wodzie, niebieski i zielony w zasadach).
 - Podczas badań laboratoryjnych zawsze nanosimy kroplę badanej substancji bagietką lub pipetą na mały pasek papierka i dokumentujemy obserwacje oraz wnioski w tabeli.

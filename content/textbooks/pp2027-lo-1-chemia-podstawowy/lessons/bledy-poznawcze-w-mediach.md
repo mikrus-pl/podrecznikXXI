@@ -143,13 +143,13 @@ Liczba zgloszen alergii w miescie (wykres z internetu)
          2019      2020         2022
 ```
 
-Gdy jednak sięgniesz do pełnego raportu urzędu statystycznego za lata 2016–2024, okazuje się, że liczba zgłoszeń od lat wahała się między $960$ a $1040$ rocznie (np. w 2017 r. wynosiła $1035$, a w 2023 r. spadła do $965$, choć barwnik X nadal był w sprzedaży), a ponadto w 2020 r. otwarto w mieście dwie nowe poradnie alergologiczne.
+Pełny raport urzędu statystycznego za lata 2016–2024 pokazuje jednak zupełnie inny obraz. Liczba zgłoszeń od lat wahała się między $960$ a $1040$ rocznie: w 2017 r. wynosiła już $1035$, a w 2023 r. spadła do $965$, choć barwnik X nadal był w sprzedaży. Co więcej, w 2020 r. otwarto w mieście dwie nowe poradnie alergologiczne.
 
 ```reveal
 title: 'Rozłóż Przypadek 4 na czynniki pierwsze'
 prompt: 'Wskaż co najmniej **trzy** manipulacje statystyczne lub błędy logiczne obecne w tym wpisie i wykresie.'
 hint: 'Spójrz uważnie na liczby na osi pionowej, brakujące lata na osi poziomej oraz na to, czy wykazano jakikolwiek związek przyczynowy.'
-answer: '1. **Manipulacja skalą osi pionowej (ucięta oś Y):** oś zaczyna się od $970$ zamiast od $0$. W rezultacie wzrost z $985$ do $1020$ (czyli zaledwie o około $3{,}5\%$, mieszczący się w zwykłych wahaniach!) wygląda optycznie na niemal trzykrotny skok słupka! 2. **Cherry-picking (wybiórczy dobór danych):** autor wyciął z pełnej serii lat 2016–2024 tylko trzy wygodne punkty (pominął m.in. wysoki rok 2017 przed wprowadzeniem barwnika oraz spadek w 2023 r., gdy barwnik nadal był w użyciu). 3. **Mylenie korelacji z przyczynowością:** sam zbieżny w czasie wzrost liczby rozpoznań nie dowodzi winy barwnika X – znacznie prostszym wyjaśnieniem większej liczby zgłoszeń w 2020–2022 jest lepszy dostęp do diagnostyki (nowe poradnie).'
+answer: '1. **Manipulacja skalą osi pionowej (ucięta oś Y):** oś zaczyna się od $970$ zamiast od $0$. W rezultacie wzrost z $985$ do $1020$ (czyli zaledwie o około $3{,}6\%$, mieszczący się w zwykłych wahaniach!) wygląda optycznie na ponad trzykrotny skok słupka: nad początkiem osi słupek z 2019 r. ma wysokość $15$, a słupek z 2022 r. – aż $50$. 2. **Cherry-picking (wybiórczy dobór danych):** autor wyciął z pełnej serii lat 2016–2024 tylko trzy wygodne punkty (pominął m.in. wysoki rok 2017 przed wprowadzeniem barwnika oraz spadek w 2023 r., gdy barwnik nadal był w użyciu). 3. **Mylenie korelacji z przyczynowością:** sam zbieżny w czasie wzrost liczby rozpoznań nie dowodzi winy barwnika X – znacznie prostszym wyjaśnieniem większej liczby zgłoszeń w 2020–2022 jest lepszy dostęp do diagnostyki (nowe poradnie).'
 ```
 
 Po odsłonięciu analizy napraw ten wykres krok po kroku.

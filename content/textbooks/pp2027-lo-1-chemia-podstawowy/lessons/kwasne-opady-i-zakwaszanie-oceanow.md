@@ -294,7 +294,7 @@ items:
 
 ```reveal
 title: 'Zadanie 1: Zapisz kompletny ciąg równań dla węgla i siarki'
-prompt: 'Zapisz sześć wymaganych równań reakcji: (a) otrzymywanie $\text{CO}_2$ i $\text{SO}_2$ z pierwiastków, (b) reakcję każdego tlenku z wodą, (c) pierwszy etap dysocjacji każdego z powstałych kwasów.'
+prompt: 'Zapisz sześć kluczowych równań reakcji: (a) otrzymywanie $\text{CO}_2$ i $\text{SO}_2$ z pierwiastków, (b) reakcję każdego tlenku z wodą, (c) pierwszy etap dysocjacji każdego z powstałych kwasów.'
 hint: 'Pamiętaj o strzałkach odwracalnych ($\rightleftharpoons$) przy reakcjach tlenków z wodą oraz o tym, że w pierwszym etapie dysocjacji odrywa się dokładnie JEDEN kation $\text{H}^+$.'
 answer: |
   **Dla węgla ($\text{CO}_2$):**

@@ -122,7 +122,7 @@ Elektrony nie krążą jednak chaotycznie w jednej chmurze o dowolnej energii. U
 ```callout
 kind: definicja
 title: Powłoka elektronowa i powłoka walencyjna
-text: '**Powłoka elektronowa** to zbiór elektronów o zbliżonej energii, znajdujących się w podobnej średniej odległości od jądra atomowego. Najbardziej zewnętrzna (ostatnia zajęta) powłoka atomu nazywa się **powłoką walencyjną**, a krążące na niej elektrony to **elektrony walencyjne**.'
+text: '**Powłoka elektronowa** to zbiór elektronów o zbliżonej energii, znajdujących się w podobnej średniej odległości od jądra atomowego. Najbardziej zewnętrzna (ostatnia zajęta) powłoka atomu nazywa się **powłoką walencyjną**, a znajdujące się na niej elektrony to **elektrony walencyjne**.'
 ```
 
 ```scene

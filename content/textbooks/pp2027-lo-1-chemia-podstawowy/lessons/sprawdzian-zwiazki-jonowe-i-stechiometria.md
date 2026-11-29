@@ -4,7 +4,7 @@ requirements: ["II.1", "II.2", "II.3", "II.4", "II.5", "II.6", "II.7", "II.8", "
 minutes: 45
 status: szkic
 goals:
-  - 'sprawdzisz opanowanie wszystkich wymagań rozdziału 3 – od dysocjacji dipolowej i reakcji strąceniowych po wieloetapową syntezę,'
+  - 'sprawdzisz opanowanie całego rozdziału 3 – od dysocjacji dipolowej i reakcji strąceniowych po wieloetapową syntezę,'
   - 'rozwiążesz przekrojowe zadania obliczeniowe (masy hydratów, proporcje stechiometryczne, stężenie procentowe i wydajność syntezy),'
   - 'ocenisz swój wynik w tabeli samooceny i dokładnie ustalisz, do których zagadnień warto jeszcze wrócić.'
 keywords: [sprawdzian, związki jonowe, dysocjacja, strącanie osadów, równanie jonowe skrócone, hydrat, stechiometria, stężenie procentowe, wydajność procesu, izolacja produktu]
@@ -233,7 +233,7 @@ Zsumuj punkty ze wszystkich trzech części (maksymalnie **36 pkt**) i odczytaj 
 
 ## Podsumowanie
 
-- Sprawdzian objął wszystkie **12 wymagań działu II** podstawy programowej – zarówno rozumienie submikroskopowe (sieć jonowa, dipole wody), jak i praktykę laboratoryjną i rachunkową.
+- Sprawdzian objął **cały rozdział o związkach jonowych i stechiometrii** – zarówno rozumienie submikroskopowe (sieć jonowa, dipole wody), jak i praktykę laboratoryjną i rachunkową.
 - Najwyższą pewność w zadaniach obliczeniowych daje żelazna kolejność: **uzgodnione równanie $\to$ masy cząsteczkowe ze współczynnikami $\to$ proporcja masowa $\to$ przelicznik $c_p$ lub $W$**.
 - W zadaniach z doświadczeń zawsze kontroluj trzy punkty: **masę wody w hydracie**, **tarę pustego sączka** oraz **fizyczny sens wydajności ($W \le 100\%$)**.
 - Każdy zidentyfikowany błąd jest konkretną wskazówką – wróć tylko do wskazanej w tabeli lekcji, a zamknięcie luk zajmie kilkanaście minut.

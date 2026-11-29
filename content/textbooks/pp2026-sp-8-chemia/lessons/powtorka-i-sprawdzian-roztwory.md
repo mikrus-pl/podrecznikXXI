@@ -4,24 +4,24 @@ requirements: ["4.1", "4.2", "4.3", "4.4", "4.5"]
 minutes: 45
 status: szkic
 goals:
-  - 'utrwalisz w jednym miejscu najważniejsze wzory, modele i pułapki z całego działu 4 (roztwory wodne i rozpuszczalność),'
-  - 'rozwiążesz osiem zróżnicowanych zadań otwartych i obliczeniowych obejmujących wszystkie wymagania (4.1–4.5),'
+  - 'utrwalisz w jednym miejscu najważniejsze wzory, modele i pułapki z całego rozdziału o roztworach wodnych i rozpuszczalności,'
+  - 'rozwiążesz osiem zróżnicowanych zadań otwartych i obliczeniowych obejmujących wszystkie tematy rozdziału,'
   - 'sprawdzisz swoją gotowość na przekrojowym teście końcowym i zidentyfikujesz tematy warte krótkiej powtórki.'
 keywords: [sprawdzian, powtórka, roztwory wodne, model drobinowy, stężenie procentowe, rozcieńczanie, zatężanie, rozpuszczalność, krzywa rozpuszczalności]
 ---
 
 ## Ściągawka z całego Rozdziału 1
 
-Zanim rozpoczniesz sprawdzian, rzuć okiem na zwięzłe podsumowanie wszystkich pięciu obszarów działu o roztworach wodnych:
+Zanim rozpoczniesz sprawdzian, rzuć okiem na zwięzłe podsumowanie najważniejszych tematów rozdziału o roztworach wodnych:
 
-| Obszar (wymaganie) | Najważniejsza zasada lub wzór | Na co uważać? |
+| Obszar | Najważniejsza zasada lub wzór | Na co uważać? |
 | :--- | :--- | :--- |
-| **Model drobinowy (4.2)** | Rozpuszczanie to zjawisko fizyczne: drobiny cukru/etanolu rozpraszają się równomiernie między drobinami wody. Przy rozcieńczaniu łączna liczba drobin substancji **nie zmienia się**, rosną odstępy między nimi. | Rysuj równomierne rozłożenie drobin po wymieszaniu oraz **tę samą liczbę** drobin substancji przed i po dolaniu wody! |
-| **Stężenie procentowe i laboratorium (4.1)** | $m_r = m_s + m_{\text{rozp}}$, $\quad c_p = \frac{m_s}{m_r} \cdot 100\%$, $\quad d_{\text{wody}} = 1\ \text{g/cm}^3$ | $20\%$ to $20\ \text{g}$ soli + **$80\ \text{g}$ wody** (razem $100\ \text{g}$), a nie $100\ \text{g}$ wody! W cylindrze odczytuj **menisk dolny**. |
-| **Rozcieńczanie i zatężanie (4.1)** | Tabelka **przed / zmiana / po**: dolewanie lub odparowanie wody zmienia tylko $m_r$ ($m_s$ stałe); dosypanie substancji zwiększa **oba**: $m_s$ i $m_r$. | Przy dosypywaniu substancji dodaj jej masę i do licznika, i do mianownika! |
-| **Wyznaczanie rozpuszczalności (4.3)** | Metoda 1 (odparowanie): $m_s = m_3 - m_1$, $m_{\text{wody}} = m_2 - m_3$. Metoda 2 (nadmiar i sączenie): $m_s = m_{\text{wsyp}} - m_{\text{osadu}}$. Potem $R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g}$. | Susz do stałej masy, studź parownicę przed ważeniem, osad spłukuj **przesączem**, a nie czystą wodą! |
-| **Krzywe rozpuszczalności (4.4)** | Punkt **pod krzywą** = nienasycony, **na krzywej** = nasycony, **nad krzywą** = nasycony + osad. Schładzanie wywołuje **krystalizację**. | Zawsze sprawdź, czy w zadaniu jest $100\ \text{g}$ wody, czy inna masa (np. $50\ \text{g}$ lub $200\ \text{g}$)! |
-| **Most $R \leftrightarrow c_p$ (4.5)** | Dla roztworu nasyconego: $m_r = 100 + R$, więc $c_p = \frac{R}{100 + R} \cdot 100\%$. Dla dowolnej porcji użyj proporcji ze wzorcowych $(100 + R)\ \text{g}$. | Liczba $c_p$ (w $\%$) jest zawsze **mniejsza** od liczby $R$ (w $\text{g}/100\ \text{g}$ wody)! |
+| **Model drobinowy** | Rozpuszczanie to zjawisko fizyczne: drobiny cukru/etanolu rozpraszają się równomiernie między drobinami wody. Przy rozcieńczaniu łączna liczba drobin substancji **nie zmienia się**, rosną odstępy między nimi. | Rysuj równomierne rozłożenie drobin po wymieszaniu oraz **tę samą liczbę** drobin substancji przed i po dolaniu wody! |
+| **Stężenie procentowe i laboratorium** | $m_r = m_s + m_{\text{rozp}}$, $\quad c_p = \frac{m_s}{m_r} \cdot 100\%$, $\quad d_{\text{wody}} = 1\ \text{g/cm}^3$ | $20\%$ to $20\ \text{g}$ soli + **$80\ \text{g}$ wody** (razem $100\ \text{g}$), a nie $100\ \text{g}$ wody! W cylindrze odczytuj **menisk dolny**. |
+| **Rozcieńczanie i zatężanie** | Tabelka **przed / zmiana / po**: dolewanie lub odparowanie wody zmienia tylko $m_r$ ($m_s$ stałe); dosypanie substancji zwiększa **oba**: $m_s$ i $m_r$. | Przy dosypywaniu substancji dodaj jej masę i do licznika, i do mianownika! |
+| **Wyznaczanie rozpuszczalności** | Metoda 1 (odparowanie): $m_s = m_3 - m_1$, $m_{\text{wody}} = m_2 - m_3$. Metoda 2 (nadmiar i sączenie): $m_s = m_{\text{wsyp}} - m_{\text{osadu}}$. Potem $R = \frac{m_s}{m_{\text{wody}}} \cdot 100\ \text{g}$. | Susz do stałej masy, studź parownicę przed ważeniem, osad spłukuj **przesączem**, a nie czystą wodą! |
+| **Krzywe rozpuszczalności** | Punkt **pod krzywą** = nienasycony, **na krzywej** = nasycony, **nad krzywą** = nasycony + osad. Schładzanie wywołuje **krystalizację**. | Zawsze sprawdź, czy w zadaniu jest $100\ \text{g}$ wody, czy inna masa (np. $50\ \text{g}$ lub $200\ \text{g}$)! |
+| **Most $R \leftrightarrow c_p$** | Dla roztworu nasyconego: $m_r = 100 + R$, więc $c_p = \frac{R}{100 + R} \cdot 100\%$. Dla dowolnej porcji użyj proporcji ze wzorcowych $(100 + R)\ \text{g}$. | Liczba $c_p$ (w $\%$) jest zawsze **mniejsza** od liczby $R$ (w $\text{g}/100\ \text{g}$ wody)! |
 
 ## Rozgrzewka przed sprawdzianem
 
@@ -127,56 +127,56 @@ cards:
 Rozwiąż każde z ośmiu zadań samodzielnie w zeszycie (z pełnymi obliczeniami, jednostkami i krótkim komentarzem), zanim odsłonisz wzorcowe rozwiązanie.
 
 ```reveal
-title: 'Zadanie 1 (wymaganie 4.2) – model drobinowy rozpuszczania i rozcieńczania'
+title: 'Zadanie 1 – model drobinowy rozpuszczania i rozcieńczania'
 prompt: 'Do szklanki z $100\ \text{cm}^3$ wody wrzucono kostkę cukru i dokładnie wymieszano. Następnie dolano drugie $100\ \text{cm}^3$ czystej wody i ponownie wymieszano. a) Opisz (lub narysuj w zeszycie z legendą), jak zmieniło się ułożenie cząsteczek cukru od chwili wrzucenia kostki do pełnego rozpuszczenia. b) Jak po dolaniu drugiej porcji wody zmieniły się: całkowita liczba cząsteczek cukru w szklance, ich średnie odstępy oraz masa całej zawartości szklanki?'
 hint: 'Pamiętaj, że rozpuszczanie i rozcieńczanie to zjawiska fizyczne – żadne cząsteczki cukru nie znikają ani nie powstają.'
 answer: 'a) Na początku cząsteczki cukru tworzyły zwarty, uporządkowany kryształ na dnie. Cząsteczki wody oderwały pojedyncze cząsteczki cukru z jego powierzchni i rozproszyły je **równomiernie** w całej objętości cieczy (powstał jednorodny roztwór). b) Po dolaniu $100\ \text{cm}^3$ wody: **całkowita liczba cząsteczek cukru nie zmieniła się**, ich **średnie odstępy wzrosły** (w każdej łyżeczce jest ich dwa razy mniej), a **masa zawartości szklanki wzrosła o $100\ \text{g}$** (masę dolanej wody).'
 ```
 
 ```reveal
-title: 'Zadanie 2 (wymaganie 4.1) – przygotowanie roztworu w laboratorium'
+title: 'Zadanie 2 – przygotowanie roztworu w laboratorium'
 prompt: 'W pracowni trzeba sporządzić dokładnie $200\ \text{g}$ wodnego roztworu chlorku sodu ($\text{NaCl}$) o stężeniu $5\%$. a) Oblicz potrzebną masę soli oraz masę i objętość wody (przy $d = 1\ \text{g/cm}^3$). b) Wymień cztery podstawowe elementy sprzętu lub szkła laboratoryjnego potrzebne do wykonania tej czynności.'
 hint: 'Najpierw policz $m_s = \frac{c_p \cdot m_r}{100\%}$, potem odejmij $m_s$ od $200\ \text{g}$, aby znaleźć masę i objętość wody.'
 answer: 'a) Masa soli: $m_s = \frac{5\% \cdot 200\ \text{g}}{100\%} = 10\ \text{g}$ $\text{NaCl}$. Masa wody: $m_{\text{wody}} = 200\ \text{g} - 10\ \text{g} = 190\ \text{g}$, czyli objętość $V_{\text{wody}} = 190\ \text{cm}^3$. b) Przykładowy zestaw sprzętu: **waga laboratoryjna** (z funkcją tarowania), **szkiełko zegarkowe** i **szpatułka** do odważenia soli, **cylinder miarowy** do odmierzenia wody oraz **zlewka** i **bagietka szklana** do sporządzenia roztworu.'
 ```
 
 ```reveal
-title: 'Zadanie 3 (wymaganie 4.1) – trzy operacje na tym samym roztworze'
+title: 'Zadanie 3 – trzy operacje na tym samym roztworze'
 prompt: 'Mamy trzy jednakowe zlewki, w każdej znajduje się $200\ \text{g}$ wodnego roztworu cukru o stężeniu $12\%$. Oblicz końcowe stężenie procentowe w każdej zlewce po wykonaniu jednej z operacji: a) do pierwszej zlewki dolano $100\ \text{g}$ wody; b) z drugiej zlewki odparowano $50\ \text{g}$ wody; c) do trzeciej zlewki dosypano $50\ \text{g}$ cukru i całkowicie rozpuszczono.'
 hint: 'W każdej zlewce na starcie jest $m_{s1} = \frac{12\% \cdot 200\ \text{g}}{100\%} = 24\ \text{g}$ cukru. Pamiętaj o tabelce „przed / zmiana / po” – szczególnie w podpunkcie c!'
 answer: 'Na starcie w każdej zlewce: $m_{s1} = 24\ \text{g}$, $m_{r1} = 200\ \text{g}$. a) Dolanie $100\ \text{g}$ wody: $m_{s2} = 24\ \text{g}$, $m_{r2} = 300\ \text{g} \implies c_{p2} = \frac{24}{300} \cdot 100\% = \mathbf{8\%}$. b) Odparowanie $50\ \text{g}$ wody: $m_{s2} = 24\ \text{g}$, $m_{r2} = 150\ \text{g} \implies c_{p2} = \frac{24}{150} \cdot 100\% = \mathbf{16\%}$. c) Dosypanie $50\ \text{g}$ cukru: $m_{s2} = 24 + 50 = 74\ \text{g}$, $m_{r2} = 200 + 50 = 250\ \text{g} \implies c_{p2} = \frac{74}{250} \cdot 100\% = \mathbf{29{,}6\%}$.'
 ```
 
 ```reveal
-title: 'Zadanie 4 (wymaganie 4.1) – ile wody dolać, aby rozcieńczyć ocet?'
+title: 'Zadanie 4 – ile wody dolać, aby rozcieńczyć ocet?'
 prompt: 'W naczyniu znajduje się $150\ \text{g}$ octu spirytusowego o stężeniu $10\%$. Ile gramów (i ile $\text{cm}^3$) czystej wody należy dolać, aby otrzymać roztwór octu o stężeniu $6\%$?'
 hint: 'Oblicz stałą masę kwasu octowego ($m_s$), następnie wyznacz masę końcowego roztworu $6\%$ i odejmij początkowe $150\ \text{g}$.'
 answer: '1. Masa kwasu octowego: $m_s = \frac{10\% \cdot 150\ \text{g}}{100\%} = 15\ \text{g}$ (nie zmienia się po dolaniu wody). 2. Masa nowego roztworu $6\%$: $m_{r2} = \frac{15\ \text{g} \cdot 100\%}{6\%} = 250\ \text{g}$. 3. Masa dolanej wody: $m_{\text{wody}} = 250\ \text{g} - 150\ \text{g} = 100\ \text{g}$ (czyli $100\ \text{cm}^3$). Odpowiedź: Należy dolać **$100\ \text{g}$ ($100\ \text{cm}^3$) wody**.'
 ```
 
 ```reveal
-title: 'Zadanie 5 (wymaganie 4.3) – wyznaczanie rozpuszczalności i analiza błędu'
+title: 'Zadanie 5 – wyznaczanie rozpuszczalności i analiza błędu'
 prompt: 'Podczas laboratorium metodą odparowania (w temperaturze $20^\circ\text{C}$) uzyskano pomiary: masa pustej parownicy $m_1 = 40{,}0\ \text{g}$, masa parownicy z porcją klarownego roztworu nasyconego soli X $m_2 = 74{,}0\ \text{g}$, masa parownicy z suchą solą po odparowaniu i ostudzeniu $m_3 = 49{,}0\ \text{g}$. a) Oblicz wyznaczoną rozpuszczalność soli X w $20^\circ\text{C}$. b) Jak zmieniłby się obliczony wynik, gdyby sól w parownicy nie została dokładnie dosuszona do stałej masy? Uzasadnij.'
 hint: 'W podpunkcie a policz $m_s = m_3 - m_1$ oraz $m_{\text{wody}} = m_2 - m_3$. W podpunkcie b zastanów się, czy woda pozostała w soli zwiększa czy zmniejsza $m_3$.'
 answer: 'a) $m_s = 49{,}0\ \text{g} - 40{,}0\ \text{g} = 9{,}0\ \text{g}$, $m_{\text{wody}} = 74{,}0\ \text{g} - 49{,}0\ \text{g} = 25{,}0\ \text{g}$. Rozpuszczalność: $R = \frac{9{,}0\ \text{g}}{25{,}0\ \text{g}} \cdot 100\ \text{g} = \mathbf{36{,}0\ \text{g}/100\ \text{g}}$ **wody** (wynik odpowiada np. $\text{NaCl}$ w $20^\circ\text{C}$). b) Niedosuszenie soli **zawyżyłoby** wynik rozpuszczalności: pozostała wilgoć zwiększyłaby masę $m_3$, przez co obliczona masa soli $m_s$ byłaby sztucznie za duża, a masa odparowanej wody $m_{\text{wody}}$ za mała.'
 ```
 
 ```reveal
-title: 'Zadanie 6 (wymaganie 4.4) – rodzaj roztworu i krystalizacja przy schładzaniu'
+title: 'Zadanie 6 – rodzaj roztworu i krystalizacja przy schładzaniu'
 prompt: 'Rozpuszczalność azotanu(V) potasu ($\text{KNO}_3$) wynosi $110\ \text{g}/100\ \text{g}$ wody w temperaturze $60^\circ\text{C}$ oraz $32\ \text{g}/100\ \text{g}$ wody w temperaturze $20^\circ\text{C}$. Do $50\ \text{g}$ wody o temperaturze $60^\circ\text{C}$ wsypano $50\ \text{g}$ $\text{KNO}_3$ i dokładnie wymieszano. a) Czy otrzymano roztwór nienasycony, czy nasycony? Uzasadnij obliczeniem. b) Następnie ten roztwór schłodzono do $20^\circ\text{C}$. Oblicz masę $\text{KNO}_3$, która wykrystalizuje na dnie.'
 hint: 'Przelicz obie wartości rozpuszczalności na $50\ \text{g}$ wody (podziel przez $2$!).'
 answer: 'a) W $60^\circ\text{C}$ w $50\ \text{g}$ wody rozpuści się maksymalnie $\frac{110\ \text{g}}{2} = 55\ \text{g}$ $\text{KNO}_3$. Ponieważ wsypano $50\ \text{g}$ (mniej niż $55\ \text{g}$), otrzymano **roztwór nienasycony** (do nasycenia brakuje $5\ \text{g}$ soli). b) W $20^\circ\text{C}$ w $50\ \text{g}$ wody może pozostać rozpuszczone maksymalnie $\frac{32\ \text{g}}{2} = 16\ \text{g}$ $\text{KNO}_3$. Reszta wykrystalizuje: $m_{\text{kryst}} = 50\ \text{g} - 16\ \text{g} = \mathbf{34\ \text{g}}$ **$\text{KNO}_3$**.'
 ```
 
 ```reveal
-title: 'Zadanie 7 (wymaganie 4.5) – przeliczanie rozpuszczalności i stężenia procentowego'
+title: 'Zadanie 7 – przeliczanie rozpuszczalności i stężenia procentowego'
 prompt: 'a) W temperaturze $40^\circ\text{C}$ rozpuszczalność pewnej soli wynosi $R = 60\ \text{g}/100\ \text{g}$ wody. Oblicz stężenie procentowe roztworu nasyconego tej soli w $40^\circ\text{C}$. b) W temperaturze $20^\circ\text{C}$ nasycony roztwór innej soli ma stężenie procentowe $c_p = 20\%$. Oblicz rozpuszczalność tej soli w $20^\circ\text{C}$.'
 hint: 'W podpunkcie a użyj $c_p = \frac{R}{100 + R} \cdot 100\%$. W podpunkcie b zapisz, ile soli i ile wody znajduje się w $100\ \text{g}$ roztworu $20\%$, i przelicz na $100\ \text{g}$ wody.'
 answer: 'a) $m_r = 100\ \text{g} + 60\ \text{g} = 160\ \text{g}$, więc $c_p = \frac{60\ \text{g}}{160\ \text{g}} \cdot 100\% = \mathbf{37{,}5\%}$. b) W $100\ \text{g}$ roztworu nasyconego $20\%$ znajduje się $20\ \text{g}$ soli i $80\ \text{g}$ wody. Z proporcji na $100\ \text{g}$ wody: $R = \frac{20\ \text{g} \cdot 100\ \text{g}}{80\ \text{g}} = \mathbf{25\ \text{g}/100\ \text{g}}$ **wody**.'
 ```
 
 ```reveal
-title: 'Zadanie 8 (wymaganie 4.5) – skład 450 g roztworu nasyconego'
+title: 'Zadanie 8 – skład 450 g roztworu nasyconego'
 prompt: 'Rozpuszczalność pewnej soli Y w temperaturze $50^\circ\text{C}$ wynosi $R = 80\ \text{g}/100\ \text{g}$ wody. Oblicz masę soli Y oraz masę wody zawarte w $450\ \text{g}$ roztworu nasyconego tej soli w temperaturze $50^\circ\text{C}$.'
 hint: 'Zbuduj porcję wzorcową z $100\ \text{g}$ wody i $80\ \text{g}$ soli (razem $180\ \text{g}$ roztworu), a następnie ułóż proporcję dla $450\ \text{g}$.'
 answer: '1. Porcja wzorcowa: $100\ \text{g}$ wody $+ 80\ \text{g}$ soli $= 180\ \text{g}$ roztworu nasyconego. 2. Stosunek mas porcji: $\frac{450\ \text{g}}{180\ \text{g}} = 2{,}5$. 3. Skład naszej porcji: $m_s = 2{,}5 \cdot 80\ \text{g} = \mathbf{200\ \text{g}}$ soli Y oraz $m_{\text{wody}} = 2{,}5 \cdot 100\ \text{g} = \mathbf{250\ \text{g}}$ wody. Sprawdzenie: $200\ \text{g} + 250\ \text{g} = 450\ \text{g}$ oraz $\frac{200}{250} \cdot 100 = 80\ \text{g}$.'

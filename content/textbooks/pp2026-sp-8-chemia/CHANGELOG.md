@@ -6,6 +6,17 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+
+- *Bilansowanie równań*: brom i jod nie są gazami – „gazy H₂, O₂, N₂, F₂, Cl₂ oraz ciekły brom i stały jod”.
+- *Dysocjacja kwasów i zasad*: zasady to roztwory wodorotlenków **rozpuszczalnych** w wodzie (nie wszystkich wodorotlenków metali 1. i 2. grupy); „magnes elektryczny” zastąpiono pojęciem dipolu elektrycznego.
+- *Oranż metylowy* (laboratorium skali pH, powtórka i sprawdzian z rozdziału 4): w roztworze obojętnym jest żółty, nie pomarańczowy – barwę zmienia przy pH ok. 3,1–4,4, więc nie odróżnia roztworu obojętnego od zasadowego. Ujednolicono z paskiem barw w scenie `chemia/skala-ph-i-zobojetnianie` (tabele, dopasowania, fiszka, zadania detektywistyczne, pytanie quizu o żółty roztwór).
+- *Stężenie procentowe – podstawy*: „Ze wzoru”, „znajdują się 3 g”, „ma masę większą” zamiast „waży”.
+- Język podstawy programowej i kody wymagań usunięte z tekstu dla ucznia (ok. 50 miejsc w 10 lekcjach): tytuły zadań i pytania sprawdzianów oraz powtórek („(wymaganie 4.2)”, „(5.6a, 5.6b)”), „dział 5/7” → „rozdział”, „z podstawy programowej”, „wymaganych”, słowo kluczowe „moduł klimatyczny”. Kody zostają we frontmatterze.
+- *Sole – budowa, wzory, nazwy*: przełącznik „Układam samodzielnie” zamiast męskiej formy „Układam sam”.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

@@ -17,7 +17,7 @@ W ramach tego projektu wychodzisz poza szkolną ławkę – osobiście albo prze
 
 ## Na czym polega projekt „Chemia na żywo”?
 
-Podstawa programowa zakłada zdobywanie praktycznych **doświadczeń edukacyjnych**, które uczą zadawania pytań i łączenia wiedzy ze światem wokół nas. Twoim zadaniem jest:
+Ten projekt to praktyczne doświadczenie, które uczy zadawania pytań i łączenia wiedzy ze światem wokół nas. Twoim zadaniem jest:
 
 1. Wybrać **jedno wydarzenie popularnonaukowe** (stacjonarne lub online), podczas którego omawiane lub pokazywane są praktyczne zastosowania chemii.
 2. Przygotować wcześniej **3 własne pytania**.

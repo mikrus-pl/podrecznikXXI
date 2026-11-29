@@ -8,12 +8,12 @@ goals:
   - 'wykonasz spójne obliczenia stechiometryczne i stężeniowe z uwzględnieniem wody krystalizacyjnej w hydracie CuSO₄·5H₂O oraz niewielkiego nadmiaru NaOH,'
   - 'wyizolujesz, przemyjesz i wysuszysz produkt do stałej masy, a następnie obliczysz wydajność syntezy W i zinterpretujesz przyczyny strat,'
   - 'porównasz tę procedurę z otrzymywaniem gipsu dwuwodnego CaSO₄·2H₂O i cytrynianu sodu oraz opracujesz kompletny raport laboratoryjny.'
-keywords: [doświadczenie edukacyjne S1.3, tlenek miedzi(II), wodorotlenek miedzi(II), hydrat, rozkład termiczny, wydajność syntezy, gips dwuwodny, cytrynian sodu, raport laboratoryjny]
+keywords: [synteza związku jonowego, tlenek miedzi(II), wodorotlenek miedzi(II), hydrat, rozkład termiczny, wydajność syntezy, gips dwuwodny, cytrynian sodu, raport laboratoryjny]
 ---
 
 ## Wyzwanie technologa: otrzymaj 2,00 g czarnego tlenku miedzi(II)
 
-W tej lekcji łączysz w jednym eksperymencie niemal całą wiedzę z rozdziału o związkach jonowych: od równań jonowych i mas cząsteczkowych hydratów, przez przygotowanie roztworów o zadanym stężeniu procentowym, aż po wybór metody rozdziału i obliczenie wydajności procesu. To wzorcowa realizacja doświadczenia edukacyjnego **S1.3**.
+W tej lekcji łączysz w jednym eksperymencie niemal całą wiedzę z rozdziału o związkach jonowych: od równań jonowych i mas cząsteczkowych hydratów, przez przygotowanie roztworów o zadanym stężeniu procentowym, aż po wybór metody rozdziału i obliczenie wydajności procesu.
 
 Twoje zadanie badawcze (w 2–3-osobowym zespole) brzmi bardzo konkretnie: **otrzymać teoretycznie $2{,}00\ \text{g}$ czystego, czarnego tlenku miedzi(II) $\text{CuO}$**, zaczynając od niebieskich kryształów uwodnionego siarczanu(VI) miedzi(II) $\text{CuSO}_4 \cdot 5\text{H}_2\text{O}$ oraz $10\%$ roztworu wodorotlenku sodu $\text{NaOH}$. Na koniec wyznaczysz rzeczywistą wydajność $W$ i sporządzisz profesjonalny raport laboratoryjny.
 
@@ -182,9 +182,9 @@ $$W = \frac{m_{\text{rzecz}}}{m_{\text{teor}}} \cdot 100\% = \frac{1{,}82\ \text
 
 **Jak zinterpretować wynik $91{,}0\%$?** W warunkach szkolnej pracowni to bardzo dobry rezultat! Brakujące $0{,}18\ \text{g}$ ($9{,}0\%$) to typowe, nieuniknione straty mechaniczne: cienka warstwa drobinek $\text{CuO}$ przyległa do ścianek zlewki i bagietki podczas przenoszenia na sączek, a najdrobniejsze ziarna mogły przemknąć przy zlewaniu w trakcie dekantacji.
 
-## Alternatywne syntezy z podstawy programowej (S1.3)
+## Inne warianty tego doświadczenia
 
-Podstawa programowa wskazuje również inne wartościowe ścieżki do realizacji doświadczenia S1.3 – wybierz tę, którą zaplanował nauczyciel, albo porównaj jej technikę rozdziału z syntezą $\text{CuO}$!
+Tę samą zasadę otrzymywania związku jonowego można przećwiczyć także na innych zestawach odczynników – wybierz wariant zaplanowany na lekcji albo porównaj jego technikę rozdziału z syntezą $\text{CuO}$!
 
 ### Karta alternatywna A: Gips dwuwodny CaSO₄·2H₂O przez strącanie
 
@@ -203,7 +203,7 @@ Podstawa programowa wskazuje również inne wartościowe ścieżki do realizacji
 - **Masy cząsteczkowe:** $M(\text{H}_3\text{C}_6\text{H}_5\text{O}_7) = 192\ \text{u}$, $3 \cdot M(\text{NaOH}) = 120\ \text{u}$, $M(\text{Na}_3\text{C}_6\text{H}_5\text{O}_7) = 258\ \text{u}$ (w praktyce z wody często krystalizuje jako hydrat dwuwodny $\text{Na}_3\text{C}_6\text{H}_5\text{O}_7 \cdot 2\text{H}_2\text{O}$ o masie $294\ \text{u}$).
 - **Obserwacja i metoda izolacji:** cytrynian sodu jest **bardzo dobrze rozpuszczalny w wodzie**, więc po zmieszaniu roztworów nie powstaje żaden osad! Tutaj **nie wolno dodawać dużego nadmiaru $\text{NaOH}$**, ponieważ zanieczyściłby kryształy – zobojętnienie prowadzi się dokładnie do odczynu lekko zasadowego/obojętnego pod kontrolą papierka wskaźnikowego lub pH-metru. Następnie produkt wydziela się przez **odparowanie części wody i krystalizację** podczas studzenia.
 
-## Szablon profesjonalnego raportu laboratoryjnego (S1.3)
+## Szablon profesjonalnego raportu laboratoryjnego
 
 Dobre doświadczenie kończy się czytelnym raportem, który pozwoliłby innemu zespołowi odtworzyć Twoje wyniki. Użyj poniższej struktury jako gotowej listy kontrolnej:
 
@@ -227,7 +227,7 @@ answer: 'a) Niebieskozielonkawy odcień oznacza **niecałkowity rozkład termicz
 ## Sprawdź się
 
 ```quiz
-title: 'Laboratorium S1.3 – synteza związku jonowego i wydajność'
+title: 'Laboratorium – synteza związku jonowego i wydajność'
 questions:
   - question: 'Dlaczego podczas syntezy $\text{CuO}$ ogrzewamy niebieską zawiesinę $\text{Cu(OH)}_2$ jeszcze przed jej odsączeniem?'
     options:

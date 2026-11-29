@@ -6,7 +6,7 @@ status: szkic
 goals:
   - 'podzielisz zanieczyszczenia pyłowe na naturalne i antropogeniczne oraz precyzyjnie zinterpretujesz zapisy PM10 i PM2,5,'
   - 'zaproponujesz konkretne działania ograniczające emisję pyłów antropogenicznych w skali domu, miasta i przemysłu,'
-  - 'zaplanujesz i przeprowadzisz dwa doświadczenia edukacyjne: lokalny monitoring jakości powietrza (S1.1) oraz analizę historycznych danych emisji CO₂ i klimatu z oceną wiarygodności źródeł (S1.2).'
+  - 'zaplanujesz i przeprowadzisz dwa projekty badawcze: lokalny monitoring jakości powietrza oraz analizę historycznych danych emisji CO₂ i klimatu z oceną wiarygodności źródeł.'
 keywords: [pył zawieszony, PM10, PM2.5, niska emisja, smog, inwersja termiczna, monitoring jakości powietrza, krzywa Keelinga, rdzenie lodowe, wiarygodność źródeł]
 ---
 
@@ -14,7 +14,7 @@ keywords: [pył zawieszony, PM10, PM2.5, niska emisja, smog, inwersja termiczna,
 
 Jest mroźny, bezwietrzny styczniowy wieczór. Powietrze pachnie dymem z kominów, wokół ulicznych latarni widać gęstą, mleczną poświatę, a aplikacja pogodowa w telefonie wyświetla ostrzeżenie: **„$\text{PM}_{2{,}5}$: $130\ \mu\text{g/m}^3$ – unikaj aktywności na zewnątrz!”**.
 
-Co właściwie oznaczają tajemnicze symbole **$\text{PM}_{10}$** i **$\text{PM}_{2{,}5}$**? Dlaczego w tym samym mieście w ciepły, wietrzny wtorek czujniki pokazują zielone światło, a w bezwietrzną, mroźną sobotę biją na alarm? W tej lekcji najpierw poznasz chemię i fizykę pyłów zawieszonych, a potem przejdziesz do **dwóch praktycznych projektów badawczych roku bazowego** (`S1.1` i `S1.2`), w których samodzielnie przeanalizujesz prawdziwe dane ze swojej okolicy i ze światowych obserwatoriów klimatycznych!
+Co właściwie oznaczają tajemnicze symbole **$\text{PM}_{10}$** i **$\text{PM}_{2{,}5}$**? Dlaczego w tym samym mieście w ciepły, wietrzny wtorek czujniki pokazują zielone światło, a w bezwietrzną, mroźną sobotę biją na alarm? W tej lekcji najpierw poznasz chemię i fizykę pyłów zawieszonych, a potem przejdziesz do **dwóch praktycznych projektów badawczych**, w których samodzielnie przeanalizujesz prawdziwe dane ze swojej okolicy i ze światowych obserwatoriów klimatycznych!
 
 ## Pyły zawieszone: źródła naturalne kontra antropogeniczne
 
@@ -113,12 +113,12 @@ Walka ze smogiem pyłowym nie wymaga magii, lecz konsekwentnego łączenia dzia�
 
 ---
 
-## Projekt badawczy 1 (S1.1): Lokalny monitoring jakości powietrza
+## Projekt badawczy 1: Lokalny monitoring jakości powietrza
 
-Czas zamienić teorię w prawdziwe badanie terenowe! W ramach doświadczenia edukacyjnego `S1.1` zbadasz jakość powietrza w swojej miejscowości lub regionie przez wybrany okres (najlepiej **7–14 dni**) i sprawdzisz, jak stężenie pyłów koreluje z pogodą oraz porą dnia.
+Czas zamienić teorię w prawdziwe badanie terenowe! W pierwszym projekcie badawczym zbadasz jakość powietrza w swojej miejscowości lub regionie przez wybrany okres (najlepiej **7–14 dni**) i sprawdzisz, jak stężenie pyłów koreluje z pogodą oraz porą dnia.
 
 ```steps
-title: Plan realizacji projektu S1.1 krok po kroku
+title: Plan realizacji projektu 1 krok po kroku
 steps:
   - icon: 📍
     title: 'Krok 1: Wybierz źródło danych i okres pomiaru'
@@ -223,7 +223,7 @@ parts:
     text: 'Temperatura i prędkość wiatru zapisane razem ze stężeniami – bez nich nie znajdziesz korelacji.'
 ```
 
-**Wzór tabeli do dziennika pomiarowego (`S1.1`):**
+**Wzór tabeli do dziennika pomiarowego:**
 
 | Data | Godzina | $\text{PM}_{10}$ ($\mu\text{g/m}^3$) | $\text{PM}_{2{,}5}$ ($\mu\text{g/m}^3$) | Temp. ($^\circ\text{C}$) | Wiatr ($\text{km/h}$) | Opady / uwagi (np. mgła) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -233,9 +233,9 @@ parts:
 
 ---
 
-## Projekt badawczy 2 (S1.2): Historyczne dane o emisji CO₂ i klimacie
+## Projekt badawczy 2: Historyczne dane o emisji CO₂ i klimacie
 
-Drugie doświadczenie edukacyjne roku bazowego (`S1.2`) łączy chemię środowiska z umiejętnością pracy z długimi seriami danych oraz **krytyczną oceną wiarygodności źródeł** z pierwszego rozdziału podręcznika.
+Drugi projekt badawczy łączy chemię środowiska z umiejętnością pracy z długimi seriami danych oraz **krytyczną oceną wiarygodności źródeł** z pierwszego rozdziału podręcznika.
 
 Twoim zadaniem jest wyszukanie, przetworzenie i zinterpretowanie danych historycznych pokazujących:
 1. jak zmieniała się antropogeniczna emisja i stężenie **$\text{CO}_2$** w atmosferze (wyrażane w **ppm** – liczbie cząsteczek $\text{CO}_2$ na milion cząsteczek powietrza),
@@ -275,7 +275,7 @@ steps:
     target: [0.2, 1.75, 0]
     state: { gazy: wiecej, podczerwien: true }
   - title: Nowa, cieplejsza równowaga
-    text: 'Powierzchnia nagrzewa się, aż bilans znów wynosi zero – przy wyższej temperaturze (w modelu ok. $+18\ ^\circ\text{C}$). W projekcie `S1.2` sprawdzisz na prawdziwych danych, jak razem zmieniały się stężenie $\text{CO}_2$ i średnia temperatura.'
+    text: 'Powierzchnia nagrzewa się, aż bilans znów wynosi zero – przy wyższej temperaturze (w modelu ok. $+18\ ^\circ\text{C}$). W projekcie badawczym 2 sprawdzisz na prawdziwych danych, jak razem zmieniały się stężenie $\text{CO}_2$ i średnia temperatura.'
     focus: termometr
     camera: [1.7, 2.0, 9.6]
     target: [1.7, 1.4, 0]
@@ -330,7 +330,7 @@ events:
 
 ### Jak oceniać wiarygodność źródeł danych klimatycznych?
 
-W internecie obok rzetelnych baz naukowych krąży mnóstwo wykresów zmanipulowanych lub wyrwanych z kontekstu. W raporcie `S1.2` zawsze wyraźnie podawaj źródło każdego wykresu i oceń je według poniższych kryteriów:
+W internecie obok rzetelnych baz naukowych krąży mnóstwo wykresów zmanipulowanych lub wyrwanych z kontekstu. W raporcie z projektu 2 zawsze wyraźnie podawaj źródło każdego wykresu i oceń je według poniższych kryteriów:
 
 | Wiarygodne źródła danych (warto cytować!) | Sygnały ostrzegawcze – możliwe manipulacje (sprawdź dwa razy!) |
 | :--- | :--- |
@@ -353,7 +353,7 @@ pairs:
 ```
 
 ```reveal
-title: 'Zadanie analityczne (trening S1.1): Rozszyfruj trzy dni pomiarowe'
+title: 'Zadanie analityczne (trening do projektu 1): Rozszyfruj trzy dni pomiarowe'
 prompt: |
   Zespół uczniowski zebrał w styczniu trzy pomiary o godzinie 20:00 ze stacji GIOŚ w tym samym mieście:
   - Dzień 1: $\text{PM}_{2{,}5} = 18\ \mu\text{g/m}^3$, temperatura $+4^\circ\text{C}$, wiatr $28\ \text{km/h}$, przelotny deszcz.
@@ -366,7 +366,7 @@ answer: 'Wniosek 1: **Spadek temperatury powietrza koreluje z gwałtownym wzrost
 ```
 
 ```reveal
-title: 'Zadanie analityczne (trening S1.2): Sprawdź twierdzenie z internetu'
+title: 'Zadanie analityczne (trening do projektu 2): Sprawdź twierdzenie z internetu'
 prompt: 'W mediach społecznościowych ktoś zamieszcza fragment krzywej Keelinga obejmujący tylko pół roku – od maja do września – na którym linia stężenia $\text{CO}_2$ lekko opada, i podpisuje wykres: „Patrzcie, poziom $\text{CO}_2$ spada, naukowcy nas okłamują!”. Jakie zjawisko przyrodnicze wykorzystano tu do manipulacji i jaki błąd poznawczy lub logiczny tu widać?'
 hint: 'Przypomnij sobie, co robi roślinność na półkuli północnej od wiosny do jesieni i jak nazywa się wycinanie wygodnego fragmentu danych.'
 answer: 'To klasyczny przykład manipulacji danymi przez wybiórcze dobranie okresu (**cherry-picking**). Między majem a wrześniem na półkuli północnej (gdzie znajduje się większość lądów i lasów Ziemi) trwa pełnia sezonu wegetacyjnego, więc rośliny intensywnie pochłaniają $\text{CO}_2$ w fotosyntezie i krzywa Keelinga tworzy coroczny sezonowy dołek. Już jesienią i zimą stężenie znów rośnie wyżej niż rok wcześniej – pełny wieloletni trend od 1958 roku jest jednoznacznie rosnący.'
@@ -424,5 +424,5 @@ questions:
 - Zanieczyszczenia pyłowe (**pyły zawieszone PM**) dzielą się na **naturalne** (pyłki roślin, pył glebowy i saharyjski, aerozol morski, popioły wulkaniczne) oraz **antropogeniczne** (niska emisja z domowych pieców, ścieranie opon i hamulców, spaliny, przemysł, budowy).
 - **$\text{PM}_{10}$** oznacza cząstki o średnicy aerodynamicznej $\le 10\ \mu\text{m}$ (docierają do górnych dróg oddechowych i oskrzeli), a **$\text{PM}_{2{,}5}$** oznacza cząstki o średnicy $\le 2{,}5\ \mu\text{m}$ (docierają do pęcherzyków płucnych i przenikają do krwiobiegu).
 - Emisję pyłów antropogenicznych ograniczają: likwidacja „kopciuchów”, termomodernizacja budynków, transport zbiorowy, mycie ulic na mokro oraz filtry przemysłowe.
-- Projekt **`S1.1`** pozwala zbadać na realnych danych (GIOŚ / czujniki lokalne) korelację stężenia pyłów z temperaturą, wiatrem, inwersją termiczną i porą dnia.
-- Projekt **`S1.2`** łączy analizę historycznych danych $\text{CO}_2$ (rdzenie lodowe, krzywa Keelinga) i klimatu z krytyczną weryfikacją źródeł (NOAA, NASA, IMGW-PIB, IPCC).
+- **Projekt badawczy 1** pozwala zbadać na realnych danych (GIOŚ / czujniki lokalne) korelację stężenia pyłów z temperaturą, wiatrem, inwersją termiczną i porą dnia.
+- **Projekt badawczy 2** łączy analizę historycznych danych $\text{CO}_2$ (rdzenie lodowe, krzywa Keelinga) i klimatu z krytyczną weryfikacją źródeł (NOAA, NASA, IMGW-PIB, IPCC).

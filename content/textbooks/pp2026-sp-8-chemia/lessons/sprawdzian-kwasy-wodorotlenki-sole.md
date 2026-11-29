@@ -4,7 +4,7 @@ requirements: ["7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9"]
 minutes: 45
 status: szkic
 goals:
-  - 'sprawdzisz swoją znajomość wszystkich wymagań działu 7 – od wzorów kwasów i wodorotlenków po zobojętnianie i zastosowania soli,'
+  - 'sprawdzisz swoją znajomość całego rozdziału – od wzorów kwasów i wodorotlenków po zobojętnianie i zastosowania soli,'
   - 'rozwiążesz dziewięć zróżnicowanych zadań obejmujących dopasowanie, porządkowanie, równania dysocjacji, wzory soli i bilansowanie,'
   - 'zdiagnozujesz, które zagadnienia masz już w małym palcu, a do których lekcji warto jeszcze zajrzeć.'
 keywords: [sprawdzian, kwasy, wodorotlenki, zasady, dysocjacja, skala pH, wskaźniki, sole, reakcja zobojętniania]
@@ -12,7 +12,7 @@ keywords: [sprawdzian, kwasy, wodorotlenki, zasady, dysocjacja, skala pH, wskaź
 
 ## Jak pracować ze sprawdzianem?
 
-Przed Tobą kompletny sprawdzian z całego rozdziału **„Kwasy, wodorotlenki, pH i sole”**. Składa się z **9 zróżnicowanych zadań** (obejmujących 100% wymagań od 7.1 do 7.9) oraz 10-pytaniowego testu końcowego.
+Przed Tobą kompletny sprawdzian z całego rozdziału **„Kwasy, wodorotlenki, pH i sole”**. Składa się z **9 zróżnicowanych zadań** (obejmujących wszystkie tematy rozdziału) oraz 10-pytaniowego testu końcowego.
 
 Aby uczciwie ocenić swoje przygotowanie:
 1. Najpierw wykonaj trzy zadania interaktywne z **Części I** (Zadania 1–3).
@@ -98,7 +98,7 @@ answer: 'a) Równania dysocjacji: $\text{HNO}_3 \xrightarrow{\text{H}_2\text{O}}
 title: Zadanie 7 – detektyw probówek (wskaźniki i zastosowania)
 prompt: 'Na statywie stoją trzy nieopisane probówki z bezbarwnymi roztworami wodnymi: **$\text{HCl(aq)}$**, **$\text{NaCl}$** oraz **$\text{NaOH}$**. a) Zaprojektuj krótkie doświadczenie z użyciem **fenoloftaleiny** i **oranżu metylowego** (lub uniwersalnego papierka wskaźnikowego), które pozwoli bezbłędnie rozpoznać zawartość wszystkich trzech probówek – opisz obserwacje dla każdej z nich. b) Podaj po jednym praktycznym zastosowaniu $\text{HCl(aq)}$ oraz $\text{NaOH}$.'
 hint: 'Sama fenoloftaleina wykryje tylko jedną z trzech probówek – do dwóch pozostałych potrzebujesz drugiego wskaźnika!'
-answer: 'a) **Wariant ze wskaźnikami:** Z każdej probówki pobieramy po dwie małe porcje. Do pierwszego zestawu dodajemy **fenoloftaleinę** – tylko probówka z **$\text{NaOH}$** zabarwi się na **malinowo** (dwie pozostałe pozostaną bezbarwne). Do drugiego zestawu dwóch pozostałych roztworów dodajemy **oranż metylowy**: roztwór **$\text{HCl(aq)}$** zabarwi się na **czerwono** (odczyn kwasowy), a roztwór **$\text{NaCl}$** pozostanie **pomarańczowy** (odczyn obojętny). *(Poprawny jest także wariant z uniwersalnym papierkiem wskaźnikowym: $\text{HCl(aq)}$ – czerwony, $\text{pH} < 7$; $\text{NaCl}$ – żółtozielony, $\text{pH} = 7$; $\text{NaOH}$ – granatowy, $\text{pH} > 7$).* b) $\text{HCl(aq)}$ – np. usuwanie kamienia i rdzy, składnik soku żołądkowego, przemysł tworzyw; $\text{NaOH}$ – np. produkcja mydeł, udrażnianie rur, przemysł papierniczy.'
+answer: 'a) **Wariant ze wskaźnikami:** Z każdej probówki pobieramy po dwie małe porcje. Do pierwszego zestawu dodajemy **fenoloftaleinę** – tylko probówka z **$\text{NaOH}$** zabarwi się na **malinowo** (dwie pozostałe pozostaną bezbarwne). Do drugiego zestawu dwóch pozostałych roztworów dodajemy **oranż metylowy**: roztwór **$\text{HCl(aq)}$** zabarwi się na **czerwono** (odczyn kwasowy), a roztwór **$\text{NaCl}$** zabarwi się na **żółto** (odczyn obojętny – zasadę wykluczyła już fenoloftaleina). *(Poprawny jest także wariant z uniwersalnym papierkiem wskaźnikowym: $\text{HCl(aq)}$ – czerwony, $\text{pH} < 7$; $\text{NaCl}$ – żółtozielony, $\text{pH} = 7$; $\text{NaOH}$ – granatowy, $\text{pH} > 7$).* b) $\text{HCl(aq)}$ – np. usuwanie kamienia i rdzy, składnik soku żołądkowego, przemysł tworzyw; $\text{NaOH}$ – np. produkcja mydeł, udrażnianie rur, przemysł papierniczy.'
 ```
 
 ```reveal
@@ -120,7 +120,7 @@ answer: 'a) Zbilansowane równania: 1) $\text{HNO}_3 + \text{NaOH} \to \text{NaN
 ```quiz
 title: 'Sprawdzian końcowy – kwasy, wodorotlenki, pH i sole (10 pytań)'
 questions:
-  - question: Który zestaw zawiera WYŁĄCZNIE poprawne wzory kwasów omawianych w tym dziale?
+  - question: Który zestaw zawiera WYŁĄCZNIE poprawne wzory kwasów omawianych w tym rozdziale?
     options:
       - text: '$\text{HNO}_3$, $\text{H}_2\text{SO}_4$, $\text{H}_3\text{PO}_4$, $\text{CH}_3\text{COOH}$'
         correct: true
@@ -164,8 +164,8 @@ questions:
         feedback: 'Takie barwy obserwujemy w silnym kwasie (pH < 7), natomiast pH = 12 to roztwór silnie zasadowy!'
       - text: 'fenoloftaleina – malinowa, oranż metylowy – czerwony'
         feedback: 'Fenoloftaleina zgadza się, ale oranż metylowy w środowisku zasadowym jest żółty, nie czerwony.'
-      - text: 'fenoloftaleina – bezbarwna, oranż metylowy – pomarańczowy'
-        feedback: Tak reagują wskaźniki w roztworze obojętnym (pH = 7).
+      - text: 'fenoloftaleina – bezbarwna, oranż metylowy – żółty'
+        feedback: 'Tak zabarwią się wskaźniki w roztworze obojętnym (pH = 7) – fenoloftaleina robi się malinowa dopiero od pH ok. 8,2.'
   - question: 'Który kwas znajduje się w akumulatorach samochodowych, a który w wodzie gazowanej?'
     options:
       - text: 'w akumulatorach – $\text{H}_2\text{SO}_4$, w wodzie gazowanej – $\text{H}_2\text{CO}_3$'

@@ -121,7 +121,7 @@ Sprawdź każdą linijkę tabeli: w każdym wierszu suma kolumny trzeciej i czwa
 ```callout
 kind: wskazowka
 title: 'Woda w gramach i w centymetrach sześciennych'
-text: 'W temperaturze pokojowej gęstość czystej wody wynosi około $d = 1\ \text{g/cm}^3$ ($1\ \text{g/ml}$). Oznacza to, że **$100\ \text{cm}^3$ czystej wody ma masę $100\ \text{g}$**, a $240\ \text{cm}^3$ wody to $240\ \text{g}$. Uwaga: to proste przeliczenie działa dla **czystej wody**, ale **nie działa** dla stężonych roztworów (np. $100\ \text{cm}^3$ gęstego syropu waży znacznie więcej niż $100\ \text{g}$!).'
+text: 'W temperaturze pokojowej gęstość czystej wody wynosi około $d = 1\ \text{g/cm}^3$ ($1\ \text{g/ml}$). Oznacza to, że **$100\ \text{cm}^3$ czystej wody ma masę $100\ \text{g}$**, a $240\ \text{cm}^3$ wody to $240\ \text{g}$. Uwaga: to proste przeliczenie działa dla **czystej wody**, ale **nie działa** dla stężonych roztworów (np. $100\ \text{cm}^3$ gęstego syropu ma masę znacznie większą niż $100\ \text{g}$!).'
 ```
 
 ## Trzy typy zadań – wzór albo proporcja
@@ -154,7 +154,7 @@ done: 'Otrzymany roztwór cukru ma stężenie 15%.'
 **Treść:** Ile gramów soli kuchennej ($\text{NaCl}$) i ile $\text{cm}^3$ wody potrzeba do przygotowania $250\ \text{g}$ roztworu o stężeniu $4\%$?
 
 - **Dane:** $m_r = 250\ \text{g}$, $c_p = 4\%$.
-- **Krok 1 (masa soli):** $4\%$ oznacza $4\ \text{g}$ soli w każdych $100\ \text{g}$ roztworu. Z wzoru:
+- **Krok 1 (masa soli):** $4\%$ oznacza $4\ \text{g}$ soli w każdych $100\ \text{g}$ roztworu. Ze wzoru:
   $$m_s = \frac{c_p \cdot m_r}{100\%} = \frac{4\% \cdot 250\ \text{g}}{100\%} = 10\ \text{g}$$
   *(Ten sam wynik z proporcji: w $100\ \text{g}$ roztworu są $4\ \text{g}$ soli, więc w $250\ \text{g}$ – czyli $2{,}5$ razy większej porcji – jest $2{,}5 \cdot 4\ \text{g} = 10\ \text{g}$ soli.)*
 - **Krok 2 (masa i objętość wody):**
@@ -205,7 +205,7 @@ answer: '1. Masa roztworu (octu): $m_r = \frac{25\ \text{g} \cdot 100\%}{10\%} =
 ```flashcards
 title: Szybki trening w pamięci – stężenie procentowe
 cards:
-  - { front: 'Co oznacza zapis „roztwór 3%”?', back: 'W każdych $100\ \text{g}$ tego roztworu znajduje się $3\ \text{g}$ substancji rozpuszczonej i $97\ \text{g}$ rozpuszczalnika.' }
+  - { front: 'Co oznacza zapis „roztwór 3%”?', back: 'W każdych $100\ \text{g}$ tego roztworu znajdują się $3\ \text{g}$ substancji rozpuszczonej i $97\ \text{g}$ rozpuszczalnika.' }
   - { front: 'Rozpuszczono $20\ \text{g}$ soli w $80\ \text{g}$ wody. Jakie jest $c_p$?', back: 'Dokładnie $20\%$, ponieważ $m_r = 20\ \text{g} + 80\ \text{g} = 100\ \text{g}$.' }
   - { front: 'Rozpuszczono $20\ \text{g}$ soli w $100\ \text{g}$ wody. Czy to roztwór $20\%$?', back: 'Nie! Masa roztworu wynosi $120\ \text{g}$, więc $c_p = \frac{20}{120} \cdot 100\% \approx 16{,}7\%$.' }
   - { front: 'Jak połączyć $m_s$, $m_{\text{rozp}}$ i $m_r$?', back: '$m_r = m_s + m_{\text{rozp}}$ (masa roztworu to suma masy substancji rozpuszczonej i masy rozpuszczalnika).' }

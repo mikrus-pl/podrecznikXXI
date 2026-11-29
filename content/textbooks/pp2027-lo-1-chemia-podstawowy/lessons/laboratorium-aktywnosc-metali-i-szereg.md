@@ -288,6 +288,6 @@ questions:
 ## Podsumowanie
 
 - W doświadczeniu z rozcieńczonym kwasem solnym ($\text{HCl(aq)}$) **magnez** reaguje bardzo burzliwie, **cynk** spokojniej z równomiernym wydzielaniem $\text{H}_2$, a **miedź** nie reaguje wcale ($\text{Mg} > \text{Zn} > \text{Cu}$).
-- **Szereg elektrochemiczny metali** ($\text{K, Na, Mg, Al, Zn, Fe, Pb, (H), Cu, Ag, Au}$) pozwala przewidzieć reakcje z kwasami nieutleniającymi: metale leżące **przed wodorem** wypierają go z kwasu, a metale **za wodorem** – nie.
+- **Szereg elektrochemiczny metali** ($\text{K}$, $\text{Na}$, $\text{Mg}$, $\text{Al}$, $\text{Zn}$, $\text{Fe}$, $\text{Pb}$, $(\text{H})$, $\text{Cu}$, $\text{Ag}$, $\text{Au}$) pozwala przewidzieć reakcje z kwasami nieutleniającymi: metale leżące **przed wodorem** wypierają go z kwasu, a metale **za wodorem** – nie.
 - Zapis **jonowy skrócony** ($\text{Mg} + 2\text{H}^+ \to \text{Mg}^{2+} + \text{H}_2\uparrow$ oraz $\text{Zn} + 2\text{H}^+ \to \text{Zn}^{2+} + \text{H}_2\uparrow$) pokazuje istotę procesu: metale są **reduktorami** (utleniają się od $0$ do $+\text{II}$), a kationy $\text{H}^+$ są **utleniaczem** (redukują się od $+\text{I}$ do $0$).
 - Jony reszty kwasowej (np. $\text{Cl}^-$) pełnią jedynie rolę jonów obserwatorów.

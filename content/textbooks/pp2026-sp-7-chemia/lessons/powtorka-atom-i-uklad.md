@@ -111,7 +111,7 @@ Przejrzyj fiszki i najpierw spróbuj odpowiedzieć w myślach, zanim odwrócisz 
 ```flashcards
 title: Najważniejsze pojęcia Rozdziału 2
 cards:
-  - { front: 'Jądro atomowe', back: 'Maleńkie, dodatnio naładowane centrum atomu złożone z protonów (+1) i neutronów (0); skupia ponad 99,95% masy atomu.' }
+  - { front: 'Jądro atomowe', back: 'Maleńkie, dodatnio naładowane centrum atomu złożone z protonów (+1) i neutronów (0); skupia ponad 99,9% masy atomu.' }
   - { front: 'Chmura elektronowa', back: 'Rozległy obszar wokół jądra, w którym z dużym prawdopodobieństwem przebywają ujemnie naładowane elektrony (−1).' }
   - { front: 'Kation', back: 'Jon o ładunku dodatnim – powstaje przez ODDANIE elektronów przez atom lub grupę atomów (np. Na⁺, Mg²⁺, NH₄⁺).' }
   - { front: 'Anion', back: 'Jon o ładunku ujemnym – powstaje przez PRZYJĘCIE elektronów przez atom lub grupę atomów (np. Cl⁻, O²⁻, OH⁻).' }
@@ -243,8 +243,8 @@ questions:
 
 ## Podsumowanie – ostatni przegląd przed sprawdzianem
 
-- Jeśli bez problemu rozróżniasz ładunki protonu (`+1`), neutronu (`0`) i elektronu (`-1`) – wymagania **3.1–3.2** są w kieszeni.
-- Jeśli potrafisz dwoma pytaniami odróżnić **atom**, **cząsteczkę**, **kation** i **anion** oraz policzyć elektrony w jonie – wymaganie **3.3** masz opanowane.
-- Jeśli z zapisu ${}^{A}_{Z}\text{E}$ natychmiast liczysz $p^+ = Z$ i $N = A - Z$, a w parach jąder patrzysz najpierw na $Z$ – wymaganie **3.4** nie sprawi kłopotu.
-- Jeśli znasz różnice między reakcją chemiczną a jądrową oraz naturalne i ludzkie przykłady przemian jądrowych – wymaganie **3.5** jest zaliczone.
-- Jeśli umiesz odczytać grupę, okres, $Z$, symbol i charakter pierwiastka z układu okresowego – wymaganie **3.6** masz w małym palcu. Czas na sprawdzian!
+- Jeśli bez problemu rozróżniasz ładunki protonu (`+1`), neutronu (`0`) i elektronu (`-1`) – budowę atomu masz w kieszeni.
+- Jeśli potrafisz dwoma pytaniami odróżnić **atom**, **cząsteczkę**, **kation** i **anion** oraz policzyć elektrony w jonie – drobiny i jony masz opanowane.
+- Jeśli z zapisu ${}^{A}_{Z}\text{E}$ natychmiast liczysz $p^+ = Z$ i $N = A - Z$, a w parach jąder patrzysz najpierw na $Z$ – izotopy nie sprawią Ci kłopotu.
+- Jeśli rozróżniasz reakcję chemiczną od jądrowej i potrafisz podać naturalne oraz wywołane przez człowieka przykłady przemian jądrowych – tę część materiału masz już opanowaną.
+- Jeśli umiesz odczytać grupę, okres, $Z$, symbol i charakter pierwiastka z układu okresowego – układ okresowy masz w małym palcu. Czas na sprawdzian!

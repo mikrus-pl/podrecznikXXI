@@ -278,7 +278,7 @@ answer: 'Z jednego atomu węgla wychodzą $2$ kreski do drugiego węgla (wiązan
 
 ```reveal
 title: Zadanie 2 – z układu okresowego bez pudła
-prompt: 'Korzystając z układu okresowego, podaj wartościowość (lub wszystkie wartościowości wymagane w klasie VII) dla pierwiastków: (a) bar $\text{Ba}$, (b) potas $\text{K}$, (c) jod $\text{I}$ w jodku potasu $\text{KI}$, (d) glin $\text{Al}$, (e) siarka $\text{S}$.'
+prompt: 'Korzystając z układu okresowego, podaj wartościowość (lub wszystkie wartościowości poznane w klasie VII) dla pierwiastków: (a) bar $\text{Ba}$, (b) potas $\text{K}$, (c) jod $\text{I}$ w jodku potasu $\text{KI}$, (d) glin $\text{Al}$, (e) siarka $\text{S}$.'
 hint: 'Sprawdź numer grupy każdego pierwiastka i zastosuj klucz z lekcji.'
 answer: '**(a)** Bar ($\text{Ba}$, grupa 2) – **II**. **(b)** Potas ($\text{K}$, grupa 1) – **I**. **(c)** Jod ($\text{I}$, grupa 17, związek z metalem) – **I**. **(d)** Glin ($\text{Al}$, grupa 13) – **III**. **(e)** Siarka ($\text{S}$, grupa 16) – **II, IV, VI**.'
 ```

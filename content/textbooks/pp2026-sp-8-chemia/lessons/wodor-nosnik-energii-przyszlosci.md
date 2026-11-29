@@ -8,7 +8,7 @@ goals:
   - 'porównasz główne metody otrzymywania wodoru (m.in. wodór zielony i wodór szary) pod względem wpływu na klimat,'
   - 'wyjaśnisz, dlaczego magazynowanie i transport wodoru stanowią duże wyzwanie fizyczne i chemiczne,'
   - 'przedstawisz rzetelny bilans zalet, wad i najbardziej sensownych zastosowań wodoru w transformacji energetycznej.'
-keywords: [wodór, nośnik energii, zielony wodór, szary wodór, elektroliza, ogniwo paliwowe, magazynowanie wodoru, kruchość wodorowa, moduł klimatyczny]
+keywords: [wodór, nośnik energii, zielony wodór, szary wodór, elektroliza, ogniwo paliwowe, magazynowanie wodoru, kruchość wodorowa, klimat]
 ---
 
 ## Z rury wydechowej leci czysta woda – czy to już koniec problemu z klimatem?

@@ -4,10 +4,10 @@ requirements: ["VI.1", "VI.3"]
 minutes: 45
 status: szkic
 goals:
-  - 'wyjaśniasz, jak działa metoda naukowa oraz czym różni się hipoteza od teorii i paradygmatu naukowego,'
-  - 'omawiasz pięć historycznych etapów rozwoju modelu atomu (Dalton, Thomson, Rutherford, model powłokowy, model kwantowo-mechaniczny),'
-  - 'wskazujesz kluczowe obserwacje doświadczalne, które wymuszały kolejne zmiany paradygmatu w nauce o atomie,'
-  - 'uzasadniasz, dlaczego zmiana modelu nie oznacza słabości nauki oraz dlaczego w szkole nadal korzystamy z modelu powłokowego.'
+  - 'wyjaśnisz, jak działa metoda naukowa oraz czym różni się hipoteza od teorii i paradygmatu naukowego,'
+  - 'omówisz pięć historycznych etapów rozwoju modelu atomu (Dalton, Thomson, Rutherford, model powłokowy, model kwantowo-mechaniczny),'
+  - 'wskażesz kluczowe obserwacje doświadczalne, które wymuszały kolejne zmiany paradygmatu w nauce o atomie,'
+  - 'uzasadnisz, dlaczego zmiana modelu nie oznacza słabości nauki oraz dlaczego w szkole nadal korzystamy z modelu powłokowego.'
 keywords: [metoda naukowa, hipoteza, paradygmat, model atomu, Dalton, Thomson, Rutherford, model powłokowy, model kwantowo-mechaniczny, orbital]
 ---
 
@@ -244,7 +244,7 @@ Duński fizyk **Niels Bohr** połączył model jądrowy Rutherforda z rodzącą 
 
 Ten krok rozwiązał naraz zagadkę trwałości atomu oraz ostrości widm emisyjnych (np. charakterystycznych barw płomienia i fajerwerków). Co więcej, uporządkowanie elektronów na powłokach znakomicie wyjaśniło budowę **układu okresowego pierwiastków** oraz to, dlaczego pierwiastki z tej samej grupy mają podobne właściwości chemiczne – decyduje o tym liczba elektronów na ostatniej powłoce (walencyjnej).
 
-**Dlaczego paradygmat wymagał zmiany?** Model Bohra perfekcyjnie przewidywał widmo najprostszego atomu – wodoru (z jednym elektronem). Kiedy jednak fizycy zbadali dokładnie atomy z wieloma elektronami, ich widma w polu magnetycznym oraz falowe właściwości samej materii (doświadczenia pokazały, że strumień elektronów potrafi zachowywać się jak fala!), okazało się, że elektron wcale nie biegnie po cienkim „drucianym okręgu” jak planeta wokół Słońca.
+**Dlaczego paradygmat wymagał zmiany?** Model Bohra perfekcyjnie przewidywał widmo najprostszego atomu – wodoru (z jednym elektronem). Szybko pojawiły się jednak nowe fakty: dokładne widma atomów z wieloma elektronami, wpływ pola magnetycznego na widma oraz doświadczenia pokazujące, że strumień elektronów potrafi zachowywać się jak fala. Okazało się, że elektron wcale nie biegnie po cienkim „drucianym okręgu” jak planeta wokół Słońca.
 
 ### 5. Współczesny model kwantowo-mechaniczny (lata 20. XX w.)
 
@@ -261,7 +261,7 @@ W modelu kwantowo-mechanicznym powłoki nie zniknęły – odpowiadają główny
 |---|---|---|---|
 | **Dalton (1803)** | niepodzielna, jednorodna kulka o masie charakterystycznej dla pierwiastka | prawo zachowania masy, prawo stałości składu związków | zjawiska elektryczne, przewodnictwo elektrolitów, promienie katodowe |
 | **Thomson (1897/1904)** | kula o równomiernym ładunku dodatnim z wtopionymi ujemnymi elektronami („ciasto z rodzynkami”) | istnienie elektronów, obojętność elektryczna atomu | odbijania się części cząstek $\alpha$ pod dużymi kątami od złotej folii |
-| **Rutherford (1911)** | malutkie, bardzo gęste dodatnie jądro i ogromna niemal pusta przestrzeń z elektronami wokół | wynik doświadczenia ze złotą folią, rozmiary jądra względem atomu | dlaczego atom nie zapada się (elektron nie spada na jądro) oraz widm liniowych |
+| **Rutherford (1911)** | malutkie, bardzo gęste dodatnie jądro i ogromna niemal pusta przestrzeń z elektronami wokół | wynik doświadczenia ze złotą folią, rozmiary jądra względem atomu | dlaczego atom się nie zapada (elektron nie spada na jądro) i dlaczego wzbudzone gazy dają widma liniowe |
 | **Model powłokowy / Bohr (1913)** | dodatnie jądro otoczone elektronami na dozwolonych powłokach (K, L, M...) o określonej energii | trwałość atomu, ostre widmo atomu wodoru, układ okresowy i elektrony walencyjne | dokładnych widm atomów wieloelektronowych, falowej natury elektronu, dokładnych kształtów cząsteczek |
 | **Model kwantowo-mechaniczny (1926)** | dodatnie jądro otoczone chmurami prawdopodobieństwa (**orbitalami**) o skwantowanych energiach | widma wszystkich pierwiastków, budowę przestrzenną wiązań, półprzewodniki i lasery | (wciąż rozwijany i łączony z fizyką relatywistyczną w opisie najcięższych atomów) |
 
@@ -272,7 +272,7 @@ Tu wracamy do naszej mapy metra z początku lekcji. Skoro od stu lat znamy model
 Każdy model w nauce ma swój **zakres użyteczności** – czyli zbiór pytań, na które odpowiada wystarczająco dokładnie i bez zbędnej komplikacji:
 
 - Kiedy bilansujesz równanie reakcji chemicznej i liczysz masy reagentów, w praktyce wystarcza nawet **model Daltona** (atomy zachowują swoją liczbę i masę).
-- Kiedy w klasie I LO sprawdzasz, ile elektronów walencyjnych ma azot, dlaczego hel i neon nie tworzą związków, jakie wiązania powstają w `H₂O` i `CO₂` albo jakie jony tworzą metale z grup 1. i 2., **model powłokowy** daje błyskawiczne, bezbłędne przewidywania.
+- Kiedy w klasie I LO sprawdzasz, ile elektronów walencyjnych ma azot, dlaczego hel i neon nie tworzą związków, jakie wiązania powstają w $\text{H}_2\text{O}$ i $\text{CO}_2$ albo jakie jony tworzą metale z grup 1. i 2., **model powłokowy** daje błyskawiczne, bezbłędne przewidywania.
 - Kiedy zaś chemik projektuje nowy materiał do ogniwa fotowoltaicznego, bada widma w spektroskopii albo oblicza przestrzenny kształt cząsteczki leku na komputerze, sięga po **model kwantowo-mechaniczny**.
 
 ```callout

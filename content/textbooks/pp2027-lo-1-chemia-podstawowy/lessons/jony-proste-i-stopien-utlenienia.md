@@ -107,10 +107,10 @@ kind: definicja
 title: Stopień utlenienia (dla formy elementarnej i jonów prostych)
 text: |
   **Stopień utlenienia** to liczba określająca formalny ładunek, jaki przypisujemy atomowi pierwiastka. W praktyce w pierwszej klasie liceum wystarczą dwie proste, bezwyjątkowe reguły:
-  1. **Pierwiastek w stanie wolnym (formie elementarnej)** zawsze ma stopień utlenienia równy **$0$** – bez względu na to, czy tworzy pojedyncze atomy ($\text{Na}^0, \text{Mg}^0, \text{Zn}^0, \text{Cu}^0$), czy cząsteczki wieloatomowe złożone z jednego pierwiastka ($\text{H}_2^0, \text{O}_2^0, \text{Cl}_2^0, \text{Br}_2^0, \text{S}_8^0$).
+  1. **Pierwiastek w stanie wolnym (formie elementarnej)** zawsze ma stopień utlenienia równy **$0$** – bez względu na to, czy tworzy pojedyncze atomy ($\text{Na}^0$, $\text{Mg}^0$, $\text{Zn}^0$, $\text{Cu}^0$), czy cząsteczki wieloatomowe złożone z jednego pierwiastka ($\text{H}_2^0$, $\text{O}_2^0$, $\text{Cl}_2^0$, $\text{Br}_2^0$, $\text{S}_8^0$).
   2. **Jon prosty (jednoatomowy)** ma stopień utlenienia równy swojemu ładunkowi, zapisywany **znakiem przed liczbą rzymską**:
-     - kationy: $\text{Li}^{+\text{I}}, \text{Na}^{+\text{I}}, \text{K}^{+\text{I}}, \text{H}^{+\text{I}}, \text{Mg}^{+\text{II}}, \text{Ca}^{+\text{II}}, \text{Zn}^{+\text{II}}, \text{Cu}^{+\text{II}}$,
-     - aniony: $\text{F}^{-\text{I}}, \text{Cl}^{-\text{I}}, \text{Br}^{-\text{I}}, \text{I}^{-\text{I}}, \text{O}^{-\text{II}}, \text{S}^{-\text{II}}$.
+     - kationy: $\text{Li}^{+\text{I}}$, $\text{Na}^{+\text{I}}$, $\text{K}^{+\text{I}}$, $\text{H}^{+\text{I}}$, $\text{Mg}^{+\text{II}}$, $\text{Ca}^{+\text{II}}$, $\text{Zn}^{+\text{II}}$, $\text{Cu}^{+\text{II}}$,
+     - aniony: $\text{F}^{-\text{I}}$, $\text{Cl}^{-\text{I}}$, $\text{Br}^{-\text{I}}$, $\text{I}^{-\text{I}}$, $\text{O}^{-\text{II}}$, $\text{S}^{-\text{II}}$.
 ```
 
 Zwróć szczególną uwagę na różnicę w zapisie:
@@ -298,7 +298,7 @@ questions:
 
 ## Podsumowanie
 
-- Metale grup 1 i 2 oddają 1 lub 2 elektrony walencyjne, tworząc kationy ($\text{Li}^+, \text{Na}^+, \text{K}^+, \text{Mg}^{2+}, \text{Ca}^{2+}$), a niemetale grup 16 i 17 przyjmują 2 lub 1 elektron, tworząc aniony ($\text{O}^{2-}, \text{S}^{2-}, \text{F}^-, \text{Cl}^-, \text{Br}^-, \text{I}^-$) o konfiguracji najbliższego gazu szlachetnego.
-- **Stopień utlenienia** pierwiastka w formie elementarnej ($\text{Na}, \text{Zn}, \text{H}_2, \text{Cl}_2$) zawsze wynosi **$0$**, a w jonie prostym jest równy jego ładunkowi zapisanemu znakiem i liczbą rzymską ($\text{Na}^{+\text{I}}, \text{Mg}^{+\text{II}}, \text{Cl}^{-\text{I}}, \text{O}^{-\text{II}}$).
+- Metale grup 1 i 2 oddają 1 lub 2 elektrony walencyjne, tworząc kationy ($\text{Li}^+$, $\text{Na}^+$, $\text{K}^+$, $\text{Mg}^{2+}$, $\text{Ca}^{2+}$), a niemetale grup 16 i 17 przyjmują 2 lub 1 elektron, tworząc aniony ($\text{O}^{2-}$, $\text{S}^{2-}$, $\text{F}^-$, $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$) o konfiguracji najbliższego gazu szlachetnego.
+- **Stopień utlenienia** pierwiastka w formie elementarnej ($\text{Na}, \text{Zn}, \text{H}_2, \text{Cl}_2$) zawsze wynosi **$0$**, a w jonie prostym jest równy jego ładunkowi zapisanemu znakiem i liczbą rzymską ($\text{Na}^{+\text{I}}$, $\text{Mg}^{+\text{II}}$, $\text{Cl}^{-\text{I}}$, $\text{O}^{-\text{II}}$).
 - **Utlenianie** to oddawanie elektronów (wzrost stopnia utlenienia), a **redukcja** to przyjmowanie elektronów (spadek stopnia utlenienia).
 - **Reduktor** oddaje elektrony i sam się utlenia; **utleniacz** przyjmuje elektrony i sam się redukuje. Oba procesy zawsze biegną równocześnie.

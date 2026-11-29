@@ -120,6 +120,8 @@ Zobacz, jak elegancko łączą się w tym schemacie dwa zupełnie różne świat
    - dodatnie **kationy** ($\text{H}^+$ oraz powstające $\text{Zn}^{2+}$) wędrują w stronę **katody (`+`)**, gdzie jony $\text{H}^+$ pobierają napływające elektrony,
    - ujemne **aniony** ($\text{SO}_4^{2-}$ lub $\text{Cl}^-$) wędrują w stronę **anody (`-`)**, równoważąc nadmiar dodatniego ładunku nowych kationów $\text{Zn}^{2+}$.
 
+**Dlaczego kationy płyną do katody (`+`), skoro jednakowe ładunki się odpychają?** Znaki `+` i `-` opisują bieguny ogniwa od strony przewodu, a w samym roztworze sytuacja wygląda inaczej. Przy anodzie wciąż przybywa nowych jonów $\text{Zn}^{2+}$, więc roztwór obok niej staje się lekko dodatni. Przy katodzie jony $\text{H}^+$ zamieniają się w wodór, więc zostaje tam przewaga ujemnych jonów $\text{SO}_4^{2-}$. Kationy są zatem odpychane od okolic anody i przyciągane w okolice katody, a aniony wędrują odwrotnie.
+
 ```callout
 kind: zapamietaj
 title: Złota reguła elektrod w ogniwie galwanicznym
@@ -172,7 +174,7 @@ steps:
     text: 'Podłącz przewód z czarnego gniazda COM woltomierza do cynku (`-`), a z czerwonego gniazda V do miedzi (`+`). Odczytaj napięcie – dla świeżego ogniwa Volty wynosi ono zwykle około **0,8–1,0 V** (dodatni znak odczytu potwierdza, że $\text{Cu}$ ma potencjał dodatni, a $\text{Zn}$ ujemny!).'
   - icon: 4
     title: Obserwuj elektrodę miedzianą po zamknięciu obwodu
-    text: 'Połącz obie blaszki przez odbiornik (lub na kilka sekund przewodnikiem przez amperomierz) i spójrz na blaszkę **miedzianą**. Zaskakująca obserwacja: pęcherzyki wodoru $\text{H}_2$ zaczynają wydzielać się właśnie **na miedzi**! Nie dlatego, że miedź roztwarza się w kwasie, lecz dlatego, że dopływają tam elektrony z cynku.'
+    text: 'Połącz obie blaszki przez niewielki odbiornik, np. mały opornik lub żaróweczkę (amperomierz wpinaj tylko szeregowo z odbiornikiem, nigdy bezpośrednio między blaszki), i spójrz na blaszkę **miedzianą**. Zaskakująca obserwacja: pęcherzyki wodoru $\text{H}_2$ zaczynają wydzielać się właśnie **na miedzi**! Nie dlatego, że miedź roztwarza się w kwasie, lecz dlatego, że dopływają tam elektrony z cynku.'
   - icon: 5
     title: 'Obserwuj napięcie po 1–2 minutach (zjawisko polaryzacji)'
     text: 'Sprawdź wskazanie woltomierza po minucie pracy pod obciążeniem i przyjrzyj się powierzchni blaszki miedzianej. Zauważysz, że napięcie wyraźnie **spada**, a miedź jest pokryta gęstym płaszczem przylegających pęcherzyków gazu.'
@@ -212,7 +214,7 @@ answer: 'Należy połączyć **szeregowo co najmniej 3 ogniwa** (elektrodę $\te
 ```
 
 ```reveal
-title: 'Zadanie 2: Zamiana elektrody cynkowej na magnezową albo srebrną'
+title: 'Zadanie 2: Zamiana elektrody cynkowej na magnezową albo miedzianą'
 prompt: 'W ogniwie Volty z elektrodą miedzianą ($\text{Cu}$) w rozcieńczonym kwasie siarkowym(VI) rozważ dwa warianty zmiany drugiej elektrody: (a) zamiast cynku ($\text{Zn}$) wkładamy blaszkę magnezową ($\text{Mg}$); (b) zamiast cynku wkładamy blaszkę miedzianą (dwie jednakowe blaszki $\text{Cu}$). Przewidź, jak zmieni się napięcie w obu przypadkach i uzasadnij odpowiedź na podstawie szeregu elektrochemicznego.'
 hint: 'Im większa różnica aktywności między dwoma metalami w szeregu elektrochemicznym, tym wyższe napięcie daje ogniwo.'
 answer: '**(a) Para $\text{Mg}$–$\text{Cu}$:** Magnez leży w szeregu elektrochemicznym znacznie dalej na lewo od cynku (jest aktywniejszy, jeszcze łatwiej oddaje elektrony). Dlatego napięcie ogniwa wyraźnie **wzrośnie** (do ponad $1{,}5\ \text{V}$), a anodą (`-`) będzie $\text{Mg}$ ($\text{Mg} \to \text{Mg}^{2+} + 2\text{e}^-$). **(b) Para $\text{Cu}$–$\text{Cu}$:** Obie elektrody są identyczne – brak różnicy aktywności metali, więc brak siły napędzającej przepływ elektronów. Woltomierz wskaże **$0\ \text{V}$**.'

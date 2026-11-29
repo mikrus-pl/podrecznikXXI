@@ -66,7 +66,7 @@ text: 'Współczesna **zielona chemia** projektuje procesy tak, aby zużywać mn
 
 ## Bank sprawdzonych faktów „ZA” i „PRZECIW”
 
-Poniższe fakty łączą wiedzę z działów 6 i 7 (paliwa kopalne, kwasy, wodorotlenki i dziewięć soli). Wykorzystajcie je jako solidny fundament swoich wypowiedzi!
+Poniższe fakty łączą wiedzę z dwóch ostatnich rozdziałów (paliwa kopalne, kwasy, wodorotlenki i dziewięć soli). Wykorzystajcie je jako solidny fundament swoich wypowiedzi!
 
 | Obszar | Argumenty „ZA” (chemia ratuje i pomaga) | Argumenty „PRZECIW” (koszty i zagrożenia) |
 |---|---|---|

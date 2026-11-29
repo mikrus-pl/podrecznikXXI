@@ -260,7 +260,7 @@ text: 'Reakcje jądrowe niosą wielkie korzyści (czysta energia, leczenie nowot
 
 ```callout
 kind: wskazowka
-title: 'Mini-zadanie badawcze (zgodne z wymaganiami podstawy programowej)'
+title: 'Mini-zadanie badawcze: wyszukaj i zaprezentuj'
 text: 'Wybierz **jedno** zagadnienie: (1) jak działa datowanie radiowęglowe ${}^{14}\text{C}$, (2) jak w medycynie wykorzystuje się izotopy promieniotwórcze, (3) jak powstaje prąd w elektrowni jądrowej, albo (4) nad czym pracują naukowcy w projektach fuzji jądrowej na Ziemi (np. ITER). Wyszukaj informacje w co najmniej dwóch wiarygodnych źródłach naukowych (np. strona Państwowej Agencji Atomistyki, instytutu fizyki, encyklopedii naukowej) i przygotuj 3-minutową prezentację lub jednostronicowy plakat z trzema blokami: **Jak to działa?**, **Jakie daje korzyści?**, **Jakie ma ograniczenia lub wymogi bezpieczeństwa?**'
 ```
 

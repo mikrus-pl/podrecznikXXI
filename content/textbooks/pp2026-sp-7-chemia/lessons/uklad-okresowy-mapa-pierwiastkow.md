@@ -187,7 +187,7 @@ title: 'Co kryje jedna kratka układu okresowego? (Przykład: sód)'
 steps:
   - icon: 🆔
     title: 'Liczba atomowa Z = 11'
-    text: 'Liczba całkowita (zwykle w lewym górnym rogu kratki). Natychmiast wiesz, że w jądrze atomu sodu siedzi **$11$ protonów**, a w obojętnym atomie krąży **$11$ elektronów**.'
+    text: 'Liczba całkowita (zwykle w lewym górnym rogu kratki). Natychmiast wiesz, że w jądrze atomu sodu siedzi **$11$ protonów**, a w obojętnym atomie jest **$11$ elektronów**.'
   - icon: 🔤
     title: 'Symbol chemiczny: Na'
     text: 'Skrót od łacińskiej nazwy pierwiastka (*Natrium*). **Żelazna reguła:** pierwsza litera symbolu jest ZAWSZE wielka, a druga (jeśli występuje) ZAWSZE mała!'

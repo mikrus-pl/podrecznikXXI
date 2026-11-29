@@ -6,6 +6,18 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.1] – 2026-11-29
+
+### Poprawiono
+
+- *Elektroujemność, polaryzacja i dipol*: usunięto „strumień ciekłego dwutlenku węgla” (pod ciśnieniem atmosferycznym ciekły CO₂ nie istnieje) – zostaje strumyczek niepolarnej cieczy, np. oleju; „dwiema cząsteczkami” zamiast „dwoma”.
+- *Laboratorium: ogniwo Volty*: krótkie wyjaśnienie, dlaczego kationy płyną do katody oznaczonej `+` (znaki opisują bieguny od strony przewodu, a w roztworze przy anodzie przybywa Zn²⁺, przy katodzie ubywa H⁺); bezpieczne zamknięcie obwodu przez odbiornik (amperomierz tylko szeregowo z odbiornikiem); tytuł zadania 2 zgodny z treścią (elektroda magnezowa albo miedziana).
+- *Błędy poznawcze w mediach*: wzrost z 985 do 1020 to ok. 3,6%, a na uciętej osi słupek rośnie ponad trzykrotnie (15 → 50) – wcześniej „3,5%” i „niemal trzykrotny”; zdanie z 58 słów rozbite na trzy.
+- *Ewolucja modeli atomu* i *Wiedza naukowa i mity*: cele w czasie przyszłym, wzory w KaTeX zamiast `H₂O`; rozbite zdanie z 49 słów i poprawiony wiersz tabeli (Rutherford); trzy akapity „Co mówią fakty fizykochemiczne?” podzielone na mechanizm i wniosek.
+- *Jony proste i stopień utlenienia*: lekcja mieści się na telefonie (375 px) – długie listy jonów w jednym wzorze (np. osiem kationów ze stopniami utlenienia w ramce definicji) rozbito na osobne wzory, które mogą się łamać między wierszami. Tak samo szereg elektrochemiczny w trzech lekcjach rozdziału 4 i lista gazów śladowych w powtórce rozdziału 2.
+- Język podstawy programowej i kody wymagań usunięte z tekstu dla ucznia (ok. 100 miejsc w 10 lekcjach): numery wymagań w pytaniach, tytułach zadań i nagłówkach sprawdzianów i powtórek („(III.2)”, „[III.2]”, „2 pkt | I.2”), tabela autodiagnozy („Wymaganie podstawy” → „Zagadnienie”), kody doświadczeń S1.1–S1.4 w lekcjach projektowych i laboratoryjnych („Projekt badawczy 1/2”), „Alternatywne syntezy z podstawy programowej” → „Inne warianty tego doświadczenia”, „dział I/II/III” → „rozdział”, „rok bazowy”. Kody zostają we frontmatterze.
+- *Skład powietrza i konfiguracje*: „znajdujące się na niej elektrony” zamiast „krążące”.
+
 ## [0.2.0] – 2026-11-29
 
 ### Dodano

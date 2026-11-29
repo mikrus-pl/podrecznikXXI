@@ -89,7 +89,7 @@ Rozszyfruj każdy z czterech pierwiastków, łącząc wskazówki o adresie w tab
 title: Zagadka 1 – Adres i rodzina
 prompt: 'Leżę w **okresie 3** i w **grupie 13**. Jestem lekkim, srebrzystym metalem, z którego robi się folię śniadaniową i ramy rowerów. Kim jestem? Podaj mój symbol, nazwę, liczbę atomową $Z$ oraz liczbę elektronów w moim obojętnym atomie.'
 hint: 'Odszukaj w tabeli powyżej wiersz, w którym Okres = 3 oraz Grupa = 13.'
-answer: 'To **glin ($\text{Al}$)**! Ma liczbę atomową **$Z = 13$**, więc w jądrze ma $13$ protonów, a w obojętnym atomie krąży **$13$ elektronów**.'
+answer: 'To **glin ($\text{Al}$)**! Ma liczbę atomową **$Z = 13$**, więc w jądrze ma $13$ protonów, a w obojętnym atomie jest **$13$ elektronów**.'
 ```
 
 ```reveal
@@ -108,7 +108,7 @@ answer: 'Liczymy liczbę atomową: $Z = A - N = 31 - 16 = 15$. Pierwiastek o $Z 
 
 ```reveal
 title: 'Zagadka 4 – Poziom mistrzowski: tajemniczy jon!'
-prompt: 'Jestem kationem o ładunku **$2+$**. W mojej chmurze elektronowej krąży **$18$ elektronów**, a w moim jądrze znajduje się **$20$ neutronów**. a) Ile mam protonów i jaki pierwiastek tworzę? b) Podaj moją grupę, okres oraz pełny zapis z liczbą masową, atomową i ładunkiem!'
+prompt: 'Jestem kationem o ładunku **$2+$**. W mojej chmurze elektronowej jest **$18$ elektronów**, a w moim jądrze znajduje się **$20$ neutronów**. a) Ile mam protonów i jaki pierwiastek tworzę? b) Podaj moją grupę, okres oraz pełny zapis z liczbą masową, atomową i ładunkiem!'
 hint: 'Kation o ładunku $2+$ powstał przez ODDANIE $2$ elektronów – zatem przed oddaniem (jako obojętny atom) miał o $2$ elektrony więcej, czyli tyle samo protonów!'
 answer: 'a) Skoro po oddaniu $2$ elektronów zostało $18$ elektronów, to liczba protonów wynosi $Z = 18 + 2 = 20$. Pierwiastek o $Z = 20$ to **wapń ($\text{Ca}$)**! b) Wapń leży w **grupie 2** i **okresie 4**. Liczba masowa wynosi $A = Z + N = 20 + 20 = 40$. Pełny zapis tego kationu to **${}^{40}_{20}\text{Ca}^{2+}$**.'
 ```

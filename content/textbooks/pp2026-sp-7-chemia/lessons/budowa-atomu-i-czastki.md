@@ -16,7 +16,7 @@ Wyobraź sobie kawałek zwykłej folii aluminiowej. Przecinasz go na pół, pote
 
 W końcu trafisz na jedną, niewyobrażalnie małą cegiełkę – **pojedynczy atom glinu**. Na szerokości ludzkiego włosa mieści się około pół miliona takich atomów ustawionych jeden obok drugiego!
 
-A teraz największe zaskoczenie: gdyby powiększyć pojedynczy atom do rozmiarów wielkiego stadionu piłkarskiego, to jego środkowa część – **jądro atomowe** – miałaby wielkość **ziarnka piasku albo główki szpilki** leżącej na samym środku murawy. Cała reszta stadionu (boisko, trybuny, dach) to obszar zajmowany przez **chmurę elektronową**. I mimo że to ziarnko jest sto tysięcy razy mniejsze od całego atomu, to **ponad 99,95% całej masy atomu** siedzi właśnie w nim!
+A teraz największe zaskoczenie: gdyby powiększyć pojedynczy atom do rozmiarów wielkiego stadionu piłkarskiego, to jego środkowa część – **jądro atomowe** – miałaby wielkość **ziarnka piasku albo główki szpilki** leżącej na samym środku murawy. Cała reszta stadionu (boisko, trybuny, dach) to obszar zajmowany przez **chmurę elektronową**. I mimo że to ziarnko jest sto tysięcy razy mniejsze od całego atomu, to **ponad 99,9% całej masy atomu** siedzi właśnie w nim!
 
 Skoro więc krzesło, biurko i nasza dłoń składają się z atomów, które w niemal stu procentach są „puste” między jądrem a obrzeżem, to dlaczego nie wpadamy przez podłogę? Odpowiedź kryje się w budowie atomu i w ładunkach cząstek, które w nim mieszkają.
 
@@ -132,7 +132,7 @@ steps:
     text: 'W jądrze węgla jest 6 protonów, każdy o ładunku $+1$, oraz 6 neutronów o ładunku $0$. Łączny ładunek jądra wynosi więc $6 \cdot (+1) + 6 \cdot 0 = +6$. Jądro atomowe zawsze ma ładunek **dodatni**!'
   - icon: ➖
     title: Liczymy ładunek chmury elektronowej
-    text: 'Wokół tego jądra krąży dokładnie 6 elektronów, każdy o ładunku $-1$. Łączny ładunek chmury elektronowej wynosi $6 \cdot (-1) = -6$.'
+    text: 'W chmurze elektronowej wokół tego jądra jest dokładnie 6 elektronów, każdy o ładunku $-1$. Łączny ładunek chmury elektronowej wynosi $6 \cdot (-1) = -6$.'
   - icon: ⚖️
     title: Dodajemy oba ładunki
     text: 'Sumujemy ładunek jądra i chmury: $(+6) + (-6) = 0$. Plusy i minusy dokładnie się znoszą!'
@@ -157,7 +157,7 @@ Na starych rysunkach i logotypach atom często przypomina miniaturowy Układ Sł
 Dlaczego współcześni chemicy i fizycy mówią o **chmurze elektronowej**, a nie o planetarnych torach?
 
 - Elektron nie porusza się po sztywnej nitce z wyraźną ścieżką. W skali atomu przyroda rządzi się prawami mechaniki kwantowej: nie potrafimy wskazać dokładnego toru lotu elektronu, potrafimy za to określić **obszar przestrzeni, w którym elektron pojawia się najczęściej**.
-- Wyobraź sobie szybko wirujące łopatki wentylatora albo śmigła helikoptera. W każdej chwili łopatka jest tylko w jednym miejscu, ale porusza się tak szybko, że widzisz niemal ciągły, półprzezroczysty krążek. Podobnie elektrony „wypełniają” całą przestrzeń wokół jądra jak rozmyta mgiełka – gęstsza tam, gdzie elektron bywa częściej, i coraz rzadsza dalej od jądra.
+- Elektron nie jest twardą kuleczką pędzącą po kółku. W skali atomu zachowuje się raczej jak rozmyta fala, która „wypełnia” przestrzeń wokół jądra. Dlatego rysujemy go jako mgiełkę – gęstszą tam, gdzie elektron najłatwiej wykryć, i coraz rzadszą dalej od jądra.
 - I tu wracamy do zagadki z początku lekcji! Kiedy kładziesz dłoń na drewnianym biurku, jądra atomów z dłoni wcale nie dotykają jąder atomów z blatu. Zbliżają się do siebie zewnętrzne, **ujemnie naładowane chmury elektronowe** Twojej dłoni i biurka. Ponieważ minus odpycha minus, chmury stawiają potężny opór – dlatego biurko wydaje się twarde, a my nie zapadamy się pod podłogę!
 
 ```callout
@@ -235,7 +235,7 @@ questions:
       - text: 'wyłącznie z protonów'
         feedback: 'W jądrach (poza najprostszym wodorem) obok protonów znajdują się także elektrycznie obojętne neutrony.'
       - text: 'z neutronów i elektronów'
-        feedback: 'Jądro musi mieć ładunek dodatni, więc nie może być zbudowane bez protonów, a elektrony krążą wokół jądra.'
+        feedback: 'Jądro musi mieć ładunek dodatni, więc nie może być zbudowane bez protonów, a elektrony tworzą chmurę wokół jądra.'
   - question: 'Które zestawienie prawidłowo przypisuje ładunki elektryczne cząstkom subatomowym?'
     options:
       - text: 'proton: +1, neutron: 0, elektron: −1'
@@ -263,7 +263,7 @@ questions:
       - text: 'w chmurze elektronowej'
         feedback: 'Chmura elektronowa zajmuje prawie całą objętość atomu, ale elektrony są blisko 1840 razy lżejsze od protonów i neutronów!'
       - text: 'równo po połowie w jądrze i w chmurze elektronowej'
-        feedback: 'Ponad 99,95% masy atomu stanowią protony i neutrony znajdujące się w jądrze.'
+        feedback: 'Ponad 99,9% masy atomu stanowią protony i neutrony znajdujące się w jądrze.'
       - text: 'tylko w neutronach'
         feedback: 'Protony i neutrony mają niemal taką samą masę, więc wspólnie tworzą masę jądra.'
   - question: 'Dlaczego współczesny model atomu opisuje otoczenie jądra jako chmurę elektronową, a nie sztywne orbity planetarne?'

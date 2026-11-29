@@ -181,7 +181,7 @@ parts:
 
 ## 4. Wzory strukturalne: trzy wzorcowe szablony
 
-Wszystkie 21 wymaganych wzorów strukturalnych opiera się na tych samych trzech szablonach:
+Wszystkie 21 wzorów strukturalnych z tego rozdziału opiera się na tych samych trzech szablonach:
 
 ```text
 1. Prosta cząsteczka:   2. Kwas tlenowy (HNO3):   3. Związek węgla (C2H5OH):

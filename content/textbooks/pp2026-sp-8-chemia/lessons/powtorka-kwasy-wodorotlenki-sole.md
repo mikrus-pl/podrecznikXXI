@@ -55,7 +55,7 @@ O odczynie roztworu decyduje stosunek liczby jonów $\text{H}^+$ do jonów $\tex
 |---|---|---|---|
 | Przewaga jonów w roztworze | przewaga kationów $\text{H}^+$ | równowaga $\text{H}^+$ i $\text{OH}^-$ | przewaga anionów $\text{OH}^-$ |
 | Fenoloftaleina | bezbarwna | bezbarwna | **malinowa** |
-| Oranż metylowy | **czerwony** (malinowoczerwony) | pomarańczowy | **żółty** |
+| Oranż metylowy | **czerwony** (przy pH poniżej ok. 3,1) | żółty | **żółty** |
 | Papierek uniwersalny | czerwony / pomarańczowy | żółtozielony / zielony | niebieski / granatowy |
 | Wywar z czerwonej kapusty | czerwony / różowy | fioletowy | niebieskozielony / żółty |
 | Przykłady z domu | sok z cytryny, ocet, cola | woda destylowana, roztwór $\text{NaCl}$ | soda oczyszczona, mydło, płyn do rur |
@@ -63,7 +63,7 @@ O odczynie roztworu decyduje stosunek liczby jonów $\text{H}^+$ do jonów $\tex
 ```callout
 kind: uwaga
 title: Najczęstsza pułapka ze wskaźnikami!
-text: 'Sama **fenoloftaleina** nie odróżni kwasu od roztworu obojętnego – w obu pozostaje bezbarwna! Aby bezbłędnie odróżnić trzy probówki (kwas, woda, zasada), użyj **uniwersalnego papierka wskaźnikowego**, **oranżu metylowego** albo połącz fenoloftaleinę z oranżem metylowym.'
+text: 'Sama **fenoloftaleina** nie odróżni kwasu od roztworu obojętnego – w obu pozostaje bezbarwna! Aby bezbłędnie odróżnić trzy probówki (kwas, woda, zasada), użyj **uniwersalnego papierka wskaźnikowego** albo połącz fenoloftaleinę z **oranżem metylowym** (sam oranż jest żółty i w wodzie, i w zasadzie).'
 ```
 
 ## 4. Sole, reakcja zobojętniania i mapa 9 soli
@@ -148,9 +148,9 @@ parts:
 ## Trening aktywny: dopasuj i sprawdź fiszki
 
 ```match
-title: Połącz pojęcie lub związek z całego działu 7 z właściwym opisem
+title: Połącz pojęcie lub związek z całego rozdziału z właściwym opisem
 pairs:
-  - { left: '$\text{HCl(aq)}$', right: 'jedyny kwas beztlenowy w dziale – wodny roztwór chlorowodoru' }
+  - { left: '$\text{HCl(aq)}$', right: 'jedyny kwas beztlenowy w tym rozdziale – wodny roztwór chlorowodoru' }
   - { left: '$\text{Ca}(\text{OH})_2$', right: 'wapno gaszone – wodorotlenek tworzący w wodzie zasadę (woda wapienna)' }
   - { left: 'fenoloftaleina w roztworze o pH = 11', right: 'przybiera intensywną barwę malinową' }
   - { left: 'oranż metylowy w roztworze o pH = 2', right: 'przybiera barwę czerwoną (malinowoczerwoną)' }
@@ -167,7 +167,7 @@ cards:
   - { front: 'Jakie jony decydują o odczynie kwasowym, a jakie o zasadowym?', back: 'O odczynie kwasowym (pH < 7) decyduje przewaga kationów H⁺, a o zasadowym (pH > 7) – przewaga anionów OH⁻.' }
   - { front: 'Dlaczego Fe(OH)₃ jest wodorotlenkiem, ale NIE jest zasadą?', back: 'Ponieważ nie rozpuszcza się w wodzie (żelazo nie należy do 1. ani 2. grupy układu okresowego).' }
   - { front: 'Zapisz jednoetapowe równanie dysocjacji kwasu fosforowego(V).', back: '$\text{H}_3\text{PO}_4 \xrightarrow{\text{H}_2\text{O}} 3\ \text{H}^+ + \text{PO}_4^{3-}$' }
-  - { front: 'Jak zachowuje się oranż metylowy w kwasie, wodzie i zasadzie?', back: 'W kwasie jest czerwony, w roztworze obojętnym pomarańczowy, a w zasadzie żółty.' }
+  - { front: 'Jak zachowuje się oranż metylowy w kwasie, wodzie i zasadzie?', back: 'W kwasie jest czerwony, a w roztworze obojętnym i w zasadzie – żółty (pomarańczowy tylko w wąskim przedziale pH ok. 3,1–4,4).' }
   - { front: 'Jaki jest wzór azotanu(V) wapnia i octanu sodu?', back: 'Azotan(V) wapnia: $\text{Ca}(\text{NO}_3)_2$; octan sodu: $\text{CH}_3\text{COONa}$.' }
   - { front: 'Jaką rolę pełni Mg(OH)₂ w apteczce, a jaką MgSO₄ w ogrodzie?', back: '$\text{Mg}(\text{OH})_2$ zobojętnia nadmiar kwasu w żołądku (zgaga), a $\text{MgSO}_4$ nawozi iglaki magnezem dla zielonego chlorofilu.' }
   - { front: 'Zapisz zbilansowane równanie: H₂SO₄ + KOH → ?', back: '$\text{H}_2\text{SO}_4 + 2\ \text{KOH} \to \text{K}_2\text{SO}_4 + 2\ \text{H}_2\text{O}$ (powstaje siarczan(VI) potasu i woda).' }
@@ -228,14 +228,14 @@ questions:
         feedback: 'Wodorotlenek żelaza(III) jest praktycznie nierozpuszczalny w wodzie, więc nie tworzy zasady.'
       - text: '$\text{Al}(\text{OH})_3$'
         feedback: Glin leży w 13. grupie – jego wodorotlenek nie rozpuszcza się w wodzie.
-  - question: 'Do bezbarwnego roztworu dodano kilka kropel oranżu metylowego i roztwór zabarwił się na żółto. Jaki odczyn ma ten roztwór i jakie jony w nim przeważają?'
+  - question: 'Do bezbarwnego roztworu dodano kilka kropel oranżu metylowego i roztwór zabarwił się na żółto. Co na tej podstawie wiadomo o jego odczynie?'
     options:
-      - text: 'odczyn zasadowy ($\text{pH} > 7$), przewaga anionów $\text{OH}^-$'
+      - text: 'roztwór nie jest wyraźnie kwasowy – może być obojętny albo zasadowy; rozstrzygnie to drugi wskaźnik, np. fenoloftaleina'
         correct: true
       - text: 'odczyn kwasowy ($\text{pH} < 7$), przewaga kationów $\text{H}^+$'
-        feedback: 'W środowisku kwasowym oranż metylowy przybiera barwę czerwoną, a nie żółtą!'
-      - text: 'odczyn obojętny ($\text{pH} = 7$), równowaga jonów $\text{H}^+$ i $\text{OH}^-$'
-        feedback: W roztworze obojętnym oranż metylowy ma barwę pomarańczową.
+        feedback: 'W roztworach wyraźnie kwasowych oranż metylowy przybiera barwę czerwoną, a nie żółtą!'
+      - text: 'na pewno odczyn zasadowy ($\text{pH} > 7$), przewaga anionów $\text{OH}^-$'
+        feedback: 'Oranż metylowy jest żółty już od pH ok. 4,4 – także w wodzie destylowanej. Sam nie odróżni roztworu obojętnego od zasadowego.'
   - question: 'Który wzór odpowiada nazwie „azotan(V) magnezu”?'
     options:
       - text: '$\text{Mg}(\text{NO}_3)_2$'
