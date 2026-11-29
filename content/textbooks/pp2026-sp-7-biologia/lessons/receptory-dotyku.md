@@ -76,6 +76,63 @@ done: Pomiary gotowe!
 
 ## Analiza wyników – jak czytać liczby z tabeli?
 
+```scene
+model: biologia/dotyk-dwa-punkty
+title: Wirtualne laboratorium – cyrkiel na skórze
+caption: 'Wybierz miejsce na ręce (kliknij kropkę), ustaw rozstaw ostrzy i kliknij „Dotknij”. Wyniki dla rozstawów z lekcji zapisują się w tabeli.'
+height: 480
+params: { pola: false, tabela: pomiary }
+controls:
+  - id: miejsce
+    label: Miejsce
+    type: choice
+    value: opuszka
+    options: [{ value: opuszka, label: opuszka }, { value: dlon, label: dłoń }, { value: przedramie, label: przedramię }, { value: ramie, label: ramię }]
+  - { id: rozstaw, label: Rozstaw ostrzy, type: slider, min: 1, max: 50, step: 0.5, value: 40, unit: mm }
+  - { id: kontrola, label: Próba kontrolna – jedno ostrze, type: toggle, value: false }
+steps:
+  - title: Opuszka, 40 mm
+    text: 'Cyrkiel dotyka opuszki palca dwoma ostrzami oddalonymi o $40\ \text{mm}$. Osoba badana z zamkniętymi oczami mówi: „dwa”. Wynik trafia do tabeli.'
+    focus: wynik
+    state: { miejsce: opuszka, rozstaw: 40, kontrola: false, dotyk: true }
+  - title: Opuszka, 2 mm
+    text: 'Ostrza prawie się stykają – a opuszka wciąż wyczuwa **dwa** punkty. To najczulsze miejsce ręki.'
+    state: { miejsce: opuszka, rozstaw: 2, kontrola: false, dotyk: true }
+  - title: Dłoń, 10 mm
+    text: 'Środek dłoni: przy $10\ \text{mm}$ nadal „dwa”.'
+    state: { miejsce: dlon, rozstaw: 10, kontrola: false, dotyk: true }
+  - title: Dłoń, 5 mm
+    text: 'Przy $5\ \text{mm}$ dwa ostrza zlewają się w **jeden** punkt. Próg czułości dłoni leży więc między $5$ a $10\ \text{mm}$ – zobacz kolumnę „próg”.'
+    focus: tabela
+    state: { miejsce: dlon, rozstaw: 5, kontrola: false, dotyk: true }
+  - title: Przedramię, 20 mm
+    text: 'Na przedramieniu nawet ostrza oddalone o $20\ \text{mm}$ to dla osoby badanej jeden punkt.'
+    state: { miejsce: przedramie, rozstaw: 20, kontrola: false, dotyk: true }
+  - title: Próba kontrolna
+    text: 'Co kilka prób dotykamy skóry **jednym** ostrzem. Jeśli osoba badana mówi wtedy „jeden”, wiemy, że nie zgaduje. Próby kontrolnej nie wpisujemy do tabeli.'
+    state: { miejsce: przedramie, rozstaw: 20, kontrola: true, dotyk: true }
+  - title: Cała tabela
+    text: 'Tak wyglądają wszystkie wyniki. Im **mniejszy** próg, tym **gęściej** leżą receptory dotyku: opuszka → dłoń → przedramię → ramię.'
+    focus: tabela
+    state: { kontrola: false, tabela: pelna, dotyk: true }
+  - title: Twoja kolej
+    text: 'Wybierz dłoń i szukaj progu suwakiem między $5$ a $10\ \text{mm}$, za każdym razem klikając „Dotknij”. Przy jakim najmniejszym rozstawie osoba badana mówi już „dwa”?'
+    state: { miejsce: dlon, rozstaw: 5, kontrola: false }
+parts:
+  - id: konczyna
+    name: Miejsca badania
+    text: 'Opuszka palca wskazującego, środek wnętrza dłoni, przedramię i ramię. Kliknij kropkę, żeby przenieść cyrkiel.'
+  - id: cyrkiel
+    name: Cyrkiel z dwoma ostrzami
+    text: 'Tępe ostrza dotykają skóry lekko i **jednocześnie**. Przerywana kreska pokazuje rozstaw ostrzy.'
+  - id: wynik
+    name: Odpowiedź osoby badanej
+    text: '„Jeden” albo „dwa” – osoba badana ma zamknięte oczy i nie widzi rozstawu.'
+  - id: tabela
+    name: Tabela wyników
+    text: '„2” – dwa punkty, „1” – zlały się w jeden. Kolumna „próg” mówi, między którymi rozstawami leży próg czułości.'
+```
+
 Poniżej znajduje się przykładowa tabela wyników zebranych podczas lekcji w siódmej klasie (znak „2” oznacza odczucie dwóch punktów, a „1” – zlanie się bodźców w jeden punkt). Możesz porównać ją ze swoimi pomiarami!
 
 | Obszar kończyny górnej | $40\ \text{mm}$ | $20\ \text{mm}$ | $10\ \text{mm}$ | $5\ \text{mm}$ | $2\ \text{mm}$ | Wyznaczony próg czułości |
@@ -104,6 +161,65 @@ tolerance: 1
 ## Dlaczego tak się dzieje i co nam to daje?
 
 Dlaczego dwa końce spinacza oddalone o $20\ \text{mm}$ na ramieniu czujesz jak pojedyncze ukłucie, a na palcu rozróżniasz punkty oddalone o zaledwie $3\ \text{mm}$?
+
+```scene
+model: biologia/dotyk-dwa-punkty
+title: Pola receptorów pod skórą
+caption: 'Każdy receptor dotyku „pilnuje” swojego odcinka skóry – to jego pole (kolorowe paski). Skala jest stała: porównuj pola z paskiem „1 cm”. Rysunek schematyczny.'
+height: 480
+params: { pola: true, tabela: pomiary }
+controls:
+  - id: miejsce
+    label: Miejsce
+    type: choice
+    value: ramie
+    options: [{ value: opuszka, label: opuszka }, { value: dlon, label: dłoń }, { value: przedramie, label: przedramię }, { value: ramie, label: ramię }]
+  - { id: rozstaw, label: Rozstaw ostrzy, type: slider, min: 1, max: 50, step: 0.5, value: 20, unit: mm }
+steps:
+  - title: Ramię, 20 mm
+    text: 'Pod skórą ramienia receptory leżą rzadko, a pole każdego z nich jest bardzo szerokie. Oba ostrza trafiają w **to samo pole** – pobudzają jeden receptor.'
+    focus: pola
+    state: { miejsce: ramie, rozstaw: 20, dotyk: true }
+  - title: Jeden receptor – jeden sygnał
+    text: 'Od każdego receptora biegnie do mózgu osobne włókno nerwowe. Zapala się tylko jedno włókno, więc mózg dostaje jeden sygnał: „jeden”.'
+    focus: wlokna
+    state: { miejsce: ramie, rozstaw: 20, dotyk: true }
+  - title: Opuszka, 3 mm
+    text: 'Na opuszce palca pola są malutkie i leżą bardzo gęsto. Ostrza oddalone o $3\ \text{mm}$ trafiają w **dwa różne pola** – dwa receptory, dwa sygnały, czujesz dwa punkty.'
+    focus: receptory
+    state: { miejsce: opuszka, rozstaw: 3, dotyk: true }
+  - title: Pismo Braille’a na opuszce
+    text: 'Wypukłe punkty litery Braille’a leżą ok. $2{,}5\ \text{mm}$ od siebie. Na opuszce trafiają w dwa różne pola – są wyraźnie osobne.'
+    state: { miejsce: opuszka, rozstaw: 2.5, dotyk: true }
+  - title: To samo na dłoni
+    text: 'Na środku dłoni te same punkty wpadają w jedno pole i zlewają się w jedną plamkę. Dlatego pismo Braille’a czyta się opuszkami palców.'
+    state: { miejsce: dlon, rozstaw: 2.5, dotyk: true }
+  - title: Twoja kolej
+    text: 'Zmieniaj miejsce i rozstaw. Gdzie pola są najszersze, a gdzie najwęższe? Porównaj je z paskiem „1 cm”.'
+    state: { miejsce: przedramie, rozstaw: 40, dotyk: true }
+parts:
+  - id: pola
+    name: Pola receptorów
+    text: 'Odcinek skóry „pilnowany” przez jeden receptor. Na opuszce palca pola mają ok. $2\ \text{mm}$, na ramieniu kilka centymetrów.'
+  - id: receptory
+    name: Receptory dotyku
+    text: 'Leżą w skórze właściwej, pod swoimi polami. Im gęściej leżą, tym mniejsze są pola i tym czulszy dotyk.'
+  - id: wlokna
+    name: Włókna nerwowe
+    text: 'Każdy receptor ma własne włókno, którym sygnał biegnie do mózgu. Ile zapalonych włókien – tyle wyczuwanych punktów.'
+  - id: cyrkiel
+    name: Cyrkiel
+    text: 'Dwa tępe ostrza dotykają skóry w tej samej chwili. Przerywana kreska pokazuje ich rozstaw.'
+  - id: wynik
+    name: Ile sygnałów, co czujesz
+    text: 'Jeden pobudzony receptor – „jeden”. Dwa różne receptory – „dwa”.'
+  - id: konczyna
+    name: Miejsca badania
+    text: 'Kliknij kropkę na ręce, żeby zobaczyć pola receptorów w innym miejscu.'
+  - id: tabela
+    name: Tabela wyników
+    text: 'Zapisuje wyniki dla rozstawów z lekcji: 40, 20, 10, 5 i 2 mm.'
+```
 
 Każdy **receptor dotyku** w skórze właściwej pilnuje swojego kawałka skóry – tak jak kamera monitoringu obejmuje określony fragment podwórka. Kiedy oba końce spinacza trafiają na **dwa różne receptory**, do mózgu biegną dwa oddzielne sygnały i od razu wiesz, że dotykają Cię dwa przedmioty. Kiedy jednak receptory są rozstawione rzadko (jak na ramieniu czy przedramieniu), oba końce spinacza trafiają w pole obsługiwane przez **ten sam receptor** – do mózgu dociera więc jeden sygnał!
 

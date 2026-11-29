@@ -29,6 +29,48 @@ text: 'Zespół świadomych działań, które **zapobiegają rozwojowi chorób**
 
 Profilaktyka działa na dwóch poziomach. Po pierwsze chroni **zdrowie osobiste** – wzmacnia narządy i pozwala wcześnie wychwycić drobne nieprawidłowości (np. niedobór żelaza, próchnicę czy podwyższone ciśnienie tętnicze). Po drugie wspiera **zdrowie społeczne**: gdy szczepisz się przeciw chorobom zakaźnym, myjesz ręce i zostajesz w domu z infekcją, przerywasz łańcuch zakażeń i chronisz osoby bardziej wrażliwe – niemowlęta, seniorów oraz pacjentów w trakcie leczenia.
 
+```scene
+model: biologia/odpornosc-populacyjna
+title: Szczepienie chroni także innych
+caption: 'Model: 120 osób i jeden chory na odrę. To jedna z wielu możliwych historii – w prawdziwej epidemii decyduje też przypadek. Uproszczenie: szczepionka chroni w 100%.'
+height: 460
+start: steps
+params: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+steps:
+  - title: 120 osób i jeden chory
+    text: 'Każdy pionek to jedna osoba. Szare są **podatne** na zakażenie. Pięć osób z bursztynową obwódką **nie może być zaszczepionych** (np. niemowlę albo osoba w trakcie leczenia). W przerywanym kółku stoi pierwszy chory na odrę.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 0, prog: false, odtwarzaj: false }
+  - title: Nikt nie jest zaszczepiony
+    text: 'Jeden chory na odrę zakaża średnio ok. 15 osób, a każda z nich – kolejne. W końcu chorują wszyscy, także osoby, których nie można szczepić.'
+    state: { choroba: odra, zaszczepieni: 0, krok: 14, prog: false, odtwarzaj: false }
+  - title: 95% zaszczepionych
+    text: 'Niebieskie pionki to osoby zaszczepione: nie chorują i nie przekazują wirusa dalej. Łańcuch zakażeń urywa się na starcie, choć pięć osób nie jest zaszczepionych – **chroni je otoczenie**.'
+    state: { choroba: odra, zaszczepieni: 95, krok: 14, prog: true, odtwarzaj: false }
+  - title: Twoja kolej
+    text: 'Zmieniaj odsetek zaszczepionych i włączaj **Odtwarzaj**. Policz chorych przy $50\%$, $85\%$ i $95\%$ zaszczepionych.'
+    state: { choroba: odra, zaszczepieni: 50, krok: 0, prog: false, odtwarzaj: false }
+parts:
+  - id: podatni
+    name: Osoby podatne
+    text: Nie były szczepione i nie chorowały. Jeśli zetkną się z chorym, zakażą się i przekażą zarazek dalej.
+  - id: zaszczepieni
+    name: Osoby zaszczepione
+    text: 'Ich układ odpornościowy zna już zarazek, więc nie chorują i nie przekazują go dalej. Każda zaszczepiona osoba przerywa łańcuch zakażeń.'
+  - id: bez-szczepienia
+    name: Osoby, których nie można szczepić
+    text: Na przykład niemowlęta za młode na daną szczepionkę albo osoby w trakcie ciężkiego leczenia. Chroni je tylko to, że zarazek do nich nie dociera.
+  - id: zakazeni
+    name: Chorzy
+    text: Pionek w przerywanym kółku to pierwszy chory. Pozostałe różowe pionki zachorowały w kolejnych krokach łańcucha.
+  - id: licznik
+    name: Licznik chorych
+    text: Ile osób zachorowało i ile wśród nich jest osób, których nie można szczepić.
+controls:
+  - { id: zaszczepieni, label: Zaszczepieni, type: slider, min: 0, max: 95, step: 5, value: 0, unit: "%" }
+  - { id: krok, label: Krok łańcucha zakażeń, type: slider, min: 0, max: 14, step: 1, value: 0 }
+  - { id: odtwarzaj, label: Odtwarzaj, type: toggle, value: false }
+```
+
 | działanie profilaktyczne | co sprawdza lub przed czym chroni? | komu pomaga? |
 |---|---|---|
 | **Bilans zdrowia ucznia** | ocenia wzrost, masę ciała, wzrok, słuch, postawę kręgosłupa i ciśnienie tętnicze | głównie Tobie – wykrywa wady postawy lub wzroku w czasie szybkiego wzrostu |
@@ -46,6 +88,71 @@ text: 'Podwyższone ciśnienie tętnicze przez długie lata nie daje żadnych wy
 ## Niewidzialne fotony UV i ochrona skóry
 
 Z lekcji fizyki w klasie VII pamiętasz zagadkę: dlaczego przy gorącym kaloryferze jest bardzo ciepło, ale nigdy się nie opalisz, natomiast na letnim słońcu skóra potrafi zaczerwienić się w pół godziny?
+
+```scene
+model: biologia/skora-termostat
+title: Fotony UV, melanina i krem z filtrem
+caption: 'Naskórek w dużym powiększeniu (schemat). Strzałki to przykładowe fotony – ile promieniowania UV dociera do DNA, mówi liczba w prawym górnym rogu.'
+height: 480
+params: { tryb: uv }
+controls:
+  - id: zrodlo
+    label: Źródło
+    type: choice
+    value: slonce
+    options: [{ value: slonce, label: Słońce }, { value: kaloryfer, label: kaloryfer }]
+  - id: melanina
+    label: Skóra
+    type: choice
+    value: malo
+    options: [{ value: malo, label: jasna }, { value: duzo, label: opalona }]
+  - id: spf
+    label: Krem z filtrem
+    type: choice
+    value: 0
+    options: [{ value: 0, label: brak }, { value: 15, label: SPF 15 }, { value: 30, label: SPF 30 }, { value: 50, label: SPF 50 }]
+steps:
+  - title: Kaloryfer
+    text: 'Kaloryfer wysyła **podczerwień**. Jej fotony niosą małą porcję energii: wnikają w skórę i tylko ją ogrzewają. DNA w jądrach komórek zostaje nietknięte.'
+    focus: promienie
+    state: { zrodlo: kaloryfer, melanina: malo, spf: 0 }
+  - title: Słońce
+    text: 'Słońce wysyła także niewidzialne **fotony UV**. Każdy niesie dużą porcję energii – wystarczy, by uszkodzić **DNA** w jądrze komórki (różowe znaczki). Tak powstają **mutacje**.'
+    focus: dna
+    state: { zrodlo: slonce, melanina: malo, spf: 0 }
+  - title: Melanina – parasol nad jądrem
+    text: 'Po kilku dniach na słońcu komórki barwnikowe wytwarzają więcej **melaniny**. Układa się ona nad jądrami jak parasol i pochłania część fotonów.'
+    focus: melanina
+    state: { zrodlo: slonce, melanina: duzo, spf: 0 }
+  - title: Opalenizna to za mało
+    text: 'Opalona skóra wciąż przepuszcza ok. $30\%$ promieniowania UV – tyle co słaby krem z filtrem SPF 3–4. Opalenizna to sygnał, że skóra się broni, a nie ochrona na cały dzień.'
+    state: { zrodlo: slonce, melanina: duzo, spf: 0 }
+  - title: Krem SPF 30
+    text: 'Gruba, równa warstwa kremu z filtrem **SPF 30** przepuszcza ok. $\frac{1}{30}$ promieniowania UVB, czyli ok. $3\%$. Większość fotonów zatrzymuje się w kremie.'
+    state: { zrodlo: slonce, melanina: malo, spf: 30 }
+  - title: Twoja kolej
+    text: 'Porównaj SPF 15, 30 i 50 na skórze jasnej i opalonej. Pamiętaj: krem chroni tylko wtedy, gdy nałożysz go dość dużo i powtórzysz smarowanie co ok. 2 godziny i po kąpieli.'
+    state: { zrodlo: slonce, melanina: malo, spf: 50 }
+parts:
+  - id: promienie
+    name: Fotony
+    text: 'Porcje promieniowania. Fotony **UV** (krótka fala) niosą dużo energii i mogą uszkodzić DNA. Fotony **podczerwieni** (długa fala) niosą mało energii – tylko ogrzewają.'
+  - id: dna
+    name: Jądra komórek z DNA
+    text: 'Żywe komórki naskórka mają jądra z DNA. Foton UV może uszkodzić DNA i wywołać **mutację** – różowy znaczek.'
+  - id: melanina
+    name: Melanina
+    text: 'Brązowy barwnik z komórek barwnikowych (melanocytów). Gromadzi się nad jądrami jak parasol i pochłania część fotonów UV.'
+  - id: warstwa-rogowa
+    name: Warstwa rogowa
+    text: 'Martwe, płaskie komórki bez jąder na wierzchu naskórka – nie ma w nich DNA do uszkodzenia.'
+  - id: krem
+    name: Krem z filtrem
+    text: 'Pochłania lub odbija większość fotonów UV, zanim dotrą do skóry. SPF 30 przepuszcza ok. $\frac{1}{30}$ promieniowania UVB, SPF 50 – ok. $\frac{1}{50}$.'
+  - id: dawka
+    name: UV przy DNA
+    text: 'Jaka część promieniowania UV dociera do jąder komórek – w porównaniu z jasną skórą bez żadnej ochrony (100%).'
+```
 
 Sekret kryje się w energii pojedynczych porcji promieniowania, czyli **fotonów**. Kaloryfer wysyła głównie podczerwień, której fotony mają stosunkowo małą energię – jedynie ogrzewają skórę. Słońce wysyła także niewidzialne dla oczu **promieniowanie nadfioletowe (UV)**. Pojedynczy foton UV niesie znacznie większą porcję energii – wystarczającą, aby rozerwać wiązania chemiczne w cząsteczce **DNA** wewnątrz komórek naskórka i wywołać **mutacje**.
 
@@ -78,6 +185,64 @@ steps:
     title: 5. Oglądaj znamiona według zasady ABCDE
     text: 'Raz na kilka miesięcy przyjrzyj się swoim pieprzykom. Niepokojące cechy tworzą łatwy skrót **ABCDE**: **A** – asymetria (połówki nie są równe), **B** – brzegi poszarpane lub rozmyte, **C** – kolor niejednolity (kilka odcieni brązu, czerni, czerwieni), **D** – duży rozmiar (powyżej 5–6 mm), **E** – ewolucja (znamię rośnie, ciemnieje, swędzi lub krwawi). Każda zmiana wymaga spokojnej oceny u lekarza dermatologa.'
 done: Znam zasady ochrony skóry!
+```
+
+Przyjrzyj się zasadzie ABCDE z bliska – po kolei, litera po literze.
+
+```scene
+model: biologia/skora-termostat
+title: Zasada ABCDE – jak oglądać znamiona
+caption: 'Znamiona w powiększeniu, pod nimi linijka w milimetrach (schemat). Przejdź przewodnik albo klikaj litery na dole.'
+height: 460
+params: { tryb: znamie, cecha: wszystkie }
+steps:
+  - title: Typowe znamię
+    text: 'Po lewej typowy pieprzyk: okrągły, z gładkim brzegiem, jednego koloru, mniejszy niż $5\ \text{mm}$ i od dawna taki sam. Po prawej zmieniamy po jednej cesze.'
+    focus: znamie-typowe
+    state: { cecha: A }
+  - title: A – asymetria
+    text: 'Poprowadź przez znamię dwie linie. Jasny kontur to lustrzane odbicie górnej połowy – nie pasuje do dolnej. Takie znamię jest **asymetryczne**.'
+    state: { cecha: A }
+  - title: B – brzegi
+    text: 'Brzeg typowego znamienia jest gładki i wyraźny. Niepokoi brzeg **poszarpany** albo **rozmyty**, jakby barwnik rozlewał się w skórę.'
+    state: { cecha: B }
+  - title: C – kolor
+    text: 'Typowe znamię ma jeden odcień brązu. Uwagę zwraca **kilka kolorów** naraz: jasny i ciemny brąz, czerń, czerwień.'
+    state: { cecha: C }
+  - title: D – duży rozmiar
+    text: 'Zmierz średnicę na linijce. Znamię większe niż ok. $5\text{–}6\ \text{mm}$ warto pokazać lekarzowi.'
+    state: { cecha: D }
+  - title: E – ewolucja
+    text: 'Bardzo ważna cecha: **zmiana w czasie**. Przerywana linia pokazuje, jak znamię wyglądało 3 miesiące temu. Znamię, które rośnie, ciemnieje, swędzi albo krwawi, wymaga oceny u dermatologa.'
+    state: { cecha: E }
+  - title: Spokojnie i regularnie
+    text: 'Większość znamion jest niegroźna. Raz na kilka miesięcy obejrzyj swoją skórę, a gdy zauważysz którąś cechę ABCDE, spokojnie umów wizytę u lekarza. **Twoja kolej:** klikaj litery A–E na dole.'
+    state: { cecha: wszystkie }
+parts:
+  - id: znamie-typowe
+    name: Typowe znamię
+    text: 'Symetryczne, z gładkim brzegiem, jednego koloru, mniejsze niż ok. $5\ \text{mm}$ i niezmienne od lat.'
+  - id: znamie-niepokojace
+    name: Znamię do pokazania lekarzowi
+    text: 'Ma jedną lub kilka cech z listy ABCDE. To nie diagnoza – to powód, żeby obejrzał je dermatolog.'
+  - id: asymetria
+    name: A – asymetria
+    text: 'Połówki znamienia nie są takie same.'
+  - id: brzegi
+    name: B – brzegi
+    text: 'Brzeg poszarpany, postrzępiony albo rozmyty.'
+  - id: kolor
+    name: C – kolor
+    text: 'Kilka odcieni w jednym znamieniu: brąz, czerń, czerwień.'
+  - id: srednica
+    name: D – duży rozmiar
+    text: 'Średnica powyżej ok. $5\text{–}6\ \text{mm}$.'
+  - id: ewolucja
+    name: E – ewolucja
+    text: 'Znamię się zmienia: rośnie, ciemnieje, swędzi albo krwawi.'
+  - id: litery
+    name: Litery A–E
+    text: 'Kliknij literę, żeby zobaczyć jedną cechę. Drugie kliknięcie tej samej litery pokazuje wszystkie cechy naraz.'
 ```
 
 ## Wczesna diagnostyka nowotworów – dlaczego czas zmienia wszystko?

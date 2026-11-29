@@ -38,6 +38,77 @@ Na samej granicy między wnętrzem organizmu a światem zewnętrznym stoi **skó
 
 Żeby zrozumieć, jak skóra potrafi jednocześnie chronić przed bakteriami, czuć delikatny dotyk piórka, chłodzić ciało w upale i ocieplać je na mrozie, zajrzyjmy w głąb jej **trzech warstw**.
 
+```scene
+model: biologia/skora-termostat
+title: Przekrój skóry – trzy warstwy i termostat
+caption: 'Wycinek skóry oglądany z boku – rysunek schematyczny, nie w skali. Przesuń suwak temperatury i patrz na naczynia, włos, gruczoł potowy i liczbę „ciało”.'
+height: 480
+params: { tryb: skora }
+controls:
+  - { id: temperatura, label: Temperatura otoczenia, type: slider, min: -15, max: 38, step: 1, value: 22, unit: "°C" }
+steps:
+  - title: Wycinek skóry
+    text: 'Tak wygląda skóra przecięta i oglądana z boku. Na górze jest powietrze, niżej **trzy warstwy**. W otoczeniu jest $22\ ^\circ\text{C}$ – to komfort, skóra nie musi nic zmieniać.'
+    state: { temperatura: 22 }
+  - title: Naskórek
+    text: 'Cienka warstwa zewnętrzna. Na samym wierzchu leży jaśniejsza **warstwa rogowa** z martwych komórek. Brązowe kropki na dnie naskórka to **melanina**. W naskórku nie ma naczyń krwionośnych.'
+    focus: naskorek
+    state: { temperatura: 22 }
+  - title: Skóra właściwa
+    text: 'Gruba warstwa tkanki łącznej. Biegną w niej **naczynia krwionośne** (czerwone i niebieskie), są tu **receptory** (jasnoniebieskie), **gruczoł potowy** (zwinięta rurka), **gruczoł łojowy** i **mieszek włosowy** z włosem i małym mięśniem.'
+    focus: skora-wlasciwa
+    state: { temperatura: 22 }
+  - title: Tkanka podskórna
+    text: 'Najgłębiej leżą duże, okrągłe **komórki tłuszczowe**. Ta warstwa amortyzuje uderzenia, chroni przed utratą ciepła i jest magazynem energii.'
+    focus: tkanka-podskorna
+    state: { temperatura: 22 }
+  - title: 'Mróz: −10 °C'
+    text: 'Naczynia w skórze **zwężają się** – pod powierzchnią płynie mniej ciepłej krwi, skóra blednie i mniej ciepła ucieka. Mięśnie przy włosach się kurczą i stawiają włosy: to **gęsia skórka**. A wnętrze ciała? Prawie bez zmian.'
+    state: { temperatura: -10 }
+  - title: 'Upał: +33 °C'
+    text: 'Teraz odwrotnie: naczynia **rozszerzają się**, skóra czerwienieje i oddaje więcej ciepła. Gruczoł potowy wydziela **pot**, który paruje i chłodzi skórę.'
+    state: { temperatura: 33 }
+  - title: To jest homeostaza
+    text: 'Na zewnątrz różnica ponad $40\ ^\circ\text{C}$, a wnętrze ciała zmienia się o kilka dziesiątych stopnia i zostaje w normie ($36{,}2\text{–}37{,}0\ ^\circ\text{C}$). Skóra działa jak termostat. **Twoja kolej:** przesuń suwak od mrozu do upału i patrz na liczbę „ciało”.'
+parts:
+  - id: naskorek
+    name: Naskórek
+    text: 'Zewnętrzna warstwa skóry z wielowarstwowej tkanki nabłonkowej. Na dole komórki stale się dzielą i przesuwają ku górze. Nie ma w nim naczyń krwionośnych.'
+  - id: warstwa-rogowa
+    name: Warstwa rogowa
+    text: 'Martwe, płaskie komórki wypełnione twardym białkiem – keratyną. Ciągle się złuszczają razem z brudem i drobnoustrojami. To szczelna bariera ochronna.'
+  - id: melanina
+    name: Melanina
+    text: 'Ciemny barwnik wytwarzany na dnie naskórka. Pochłania promieniowanie UV i osłania DNA w jądrach komórek.'
+  - id: skora-wlasciwa
+    name: Skóra właściwa
+    text: 'Sprężysta tkanka łączna pełna włókien białkowych (kolagenu i elastyny). Mieści naczynia krwionośne, receptory, gruczoły i mieszki włosowe.'
+  - id: naczynia
+    name: Naczynia krwionośne
+    text: 'Gęsta sieć naczyń odżywia skórę i steruje oddawaniem ciepła. Rozszerzone – skóra czerwienieje i oddaje ciepło. Zwężone – skóra blednie i zatrzymuje ciepło.'
+  - id: receptory
+    name: Receptory
+    text: 'Odbierają dotyk, ucisk, ból, ciepło i zimno. Na rysunku: ciałko dotykowe w wypukłości skóry właściwej, wolne zakończenia nerwowe sięgające naskórka i ciałko blaszkowate (ucisk) głębiej. Sygnały biegną nerwem do mózgu.'
+  - id: gruczol-potowy
+    name: Gruczoł potowy
+    text: 'Zwinięta rurka w głębi skóry właściwej. Przewodem wydziela **pot** na powierzchnię skóry. Parujący pot chłodzi ciało, a razem z nim organizm usuwa nadmiar wody, soli i trochę mocznika.'
+  - id: gruczol-lojowy
+    name: Gruczoł łojowy
+    text: 'Wydziela łój do mieszka włosowego. Łój natłuszcza skórę i włosy, chroni je przed wysychaniem i pękaniem.'
+  - id: wlos
+    name: Mieszek włosowy i włos
+    text: 'W mieszku włosowym rośnie włos – z cebulki na jego dnie. Włos jest wytworem naskórka i jest zbudowany z keratyny, jak warstwa rogowa.'
+  - id: miesien-wlosa
+    name: Mięsień przywłosowy
+    text: 'Malutki mięsień gładki przy mieszku włosowym. Na zimnie się kurczy i stawia włos – powstaje **gęsia skórka**.'
+  - id: tkanka-podskorna
+    name: Tkanka podskórna
+    text: 'Komórki tłuszczowe: izolacja przed utratą ciepła, amortyzacja uderzeń i zapas energii. Łączy skórę z mięśniami i kośćmi.'
+  - id: termometr
+    name: Temperatura wnętrza ciała
+    text: 'Mimo zmian na zewnątrz zostaje w normie, ok. $36{,}2\text{–}37{,}0\ ^\circ\text{C}$. Aktywne pilnowanie takiej równowagi to **homeostaza**.'
+```
+
 ```steps
 title: Trzy warstwy skóry – od zewnątrz do wnętrza
 steps:
@@ -80,6 +151,59 @@ text: 'Te dwa słowa brzmią podobnie, ale oznaczają co innego! **Wydzielanie**
 ```
 
 ## Jak skóra reaguje na słońce i jak ją chronić?
+
+```scene
+model: biologia/skora-termostat
+title: Melanina – parasol nad jądrem komórki
+caption: 'Naskórek w dużym powiększeniu (schemat). Strzałki to przykładowe fotony – ile promieniowania UV dociera do DNA, mówi liczba w prawym górnym rogu.'
+height: 460
+params: { tryb: uv, zrodlo: slonce }
+controls:
+  - id: melanina
+    label: Skóra
+    type: choice
+    value: malo
+    options: [{ value: malo, label: jasna }, { value: duzo, label: opalona }]
+  - id: spf
+    label: Krem z filtrem
+    type: choice
+    value: 0
+    options: [{ value: 0, label: brak }, { value: 30, label: SPF 30 }, { value: 50, label: SPF 50 }]
+steps:
+  - title: Fotony UV
+    text: 'Słońce wysyła niewidzialne promieniowanie **UV**. Jego fotony docierają do żywych komórek naskórka i mogą uszkodzić **DNA** w jądrach (różowe znaczki).'
+    focus: dna
+    state: { melanina: malo, spf: 0 }
+  - title: Więcej melaniny
+    text: 'Skóra się broni: komórki barwnikowe wytwarzają więcej **melaniny**, która układa się nad jądrami jak ciemny parasol. Tak powstaje opalenizna.'
+    focus: melanina
+    state: { melanina: duzo, spf: 0 }
+  - title: Parasol z dziurami
+    text: 'Opalona skóra wciąż przepuszcza ok. $30\%$ promieniowania UV. Sama melanina nie zatrzyma silnego słońca.'
+    state: { melanina: duzo, spf: 0 }
+  - title: Krem z filtrem
+    text: 'Krem z filtrem SPF 30 zatrzymuje większość fotonów, zanim dotrą do skóry. **Twoja kolej:** porównaj skórę jasną i opaloną – z kremem i bez.'
+    state: { melanina: malo, spf: 30 }
+parts:
+  - id: promienie
+    name: Fotony UV
+    text: 'Niewidzialne porcje promieniowania ze Słońca. Każda niesie tyle energii, że może uszkodzić DNA.'
+  - id: dna
+    name: Jądra komórek z DNA
+    text: 'Żywe komórki naskórka mają w jądrach DNA. Uszkodzenie DNA przez UV (różowy znaczek) to **mutacja**.'
+  - id: melanina
+    name: Melanina
+    text: 'Ciemny barwnik z komórek barwnikowych. Układa się nad jądrami jak parasol i pochłania część promieniowania UV.'
+  - id: warstwa-rogowa
+    name: Warstwa rogowa
+    text: 'Martwe komórki bez jąder na wierzchu naskórka.'
+  - id: krem
+    name: Krem z filtrem
+    text: 'Zatrzymuje większość fotonów UV na powierzchni skóry – pod warunkiem, że warstwa jest gruba i równa.'
+  - id: dawka
+    name: UV przy DNA
+    text: 'Ile promieniowania UV dociera do jąder – w porównaniu z jasną skórą bez żadnej ochrony (100%).'
+```
 
 Kiedy latem przebywasz na słońcu, promieniowanie ultrafioletowe (UV) może uszkadzać DNA w żywych komórkach naskórka. Skóra odpowiada obroną: komórki barwnikowe produkują więcej **melaniny**, która jak ciemna parasolka osłania jądra komórek przed UV. Opalenizna to właśnie znak, że skóra broni się przed promieniowaniem! Zbyt długa ekspozycja bez kremu z filtrem i nakrycia głowy kończy się jednak oparzeniem – zaczerwienieniem, bólem i obumieraniem uszkodzonych komórek, które potem schodzą płatami.
 

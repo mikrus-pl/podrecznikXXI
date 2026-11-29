@@ -22,6 +22,69 @@ Człowiek jest organizmem stałocieplnym – utrzymuje temperaturę wnętrza cia
 
 Biologicznym termostatem jest niewielki obszar w mózgu (podwzgórze). Zbiera on meldunki z receptorów ciepła i zimna w skórze oraz na bieżąco sprawdza temperaturę samej krwi. Gdy temperatura grozi spadkiem lub wzrostem, natychmiast uruchamia współpracę **skóry i czterech układów narządów**.
 
+```scene
+model: biologia/skora-termostat
+title: Termostat w akcji – od −15 °C do +38 °C
+caption: 'Przekrój skóry – schemat, nie w skali. Progi reakcji są umowne (osoba w spoczynku), kierunki zmian – prawdziwe. Przesuń suwak albo włącz parne powietrze.'
+height: 480
+params: { tryb: skora }
+controls:
+  - { id: temperatura, label: Temperatura otoczenia, type: slider, min: -15, max: 38, step: 1, value: 22, unit: "°C" }
+  - { id: wilgotne, label: Parne powietrze, type: toggle, value: false }
+steps:
+  - title: Komfort
+    text: 'Przy $22\ ^\circ\text{C}$ skóra nic nie zmienia: naczynia mają zwykłą szerokość, pot się nie wydziela. Wnętrze ciała ma $36{,}6\ ^\circ\text{C}$.'
+    state: { temperatura: 22, wilgotne: false }
+  - title: 'Przystanek, −12 °C'
+    text: 'Receptory zimna w skórze meldują mózgowi: „zimno!”. Naczynia w skórze się **zwężają** – ciepła krew płynie głębiej, skóra blednie i traci mniej ciepła.'
+    focus: naczynia
+    state: { temperatura: -12, wilgotne: false }
+  - title: Gęsia skórka
+    text: 'Mięsień przy mieszku włosowym się kurczy i stawia włos. U zwierząt z futrem nastroszona sierść zatrzymuje warstwę ciepłego powietrza – u człowieka to już tylko pamiątka po przodkach.'
+    focus: miesien-wlosa
+    state: { temperatura: -12, wilgotne: false }
+  - title: Dreszcze i tłuszcz
+    text: 'Na mrozie włączają się też **dreszcze** – mimowolne skurcze mięśni szkieletowych, które wytwarzają ciepło (pigułka „dreszcze” u góry). Tłuszcz tkanki podskórnej działa jak kurtka puchowa.'
+    focus: tkanka-podskorna
+    state: { temperatura: -12, wilgotne: false }
+  - title: 'Boisko, +32 °C'
+    text: 'Teraz ciepło trzeba **oddać**. Naczynia w skórze się **rozszerzają** – więcej ciepłej krwi płynie tuż pod powierzchnią, twarz czerwienieje.'
+    focus: naczynia
+    state: { temperatura: 32, wilgotne: false }
+  - title: Pot paruje
+    text: 'Gruczoł potowy wydziela pot. Chłodzi nie sama kropla, ale jej **parowanie** – zamiana wody w parę zabiera ze skóry dużo ciepła.'
+    focus: gruczol-potowy
+    state: { temperatura: 32, wilgotne: false }
+  - title: 'Parny upał, +36 °C'
+    text: 'W wilgotnym powietrzu pot prawie nie paruje i zbiera się na skórze. Chłodzenie słabnie – zobacz, jak temperatura wnętrza ciała wychodzi ponad normę.'
+    state: { temperatura: 36, wilgotne: true }
+  - title: Twoja kolej
+    text: 'Wyłącz parne powietrze i przesuwaj suwak od $-15$ do $+38\ ^\circ\text{C}$. Które reakcje włączają się przy zimnie, a które przy upale? Porównaj z tabelą poniżej.'
+    state: { wilgotne: false }
+parts:
+  - id: receptory
+    name: Receptory ciepła i zimna
+    text: 'Wolne zakończenia nerwowe w skórze. Meldują podwzgórzu – termostatowi w mózgu – czy na zewnątrz robi się zimno, czy gorąco.'
+  - id: naczynia
+    name: Naczynia krwionośne skóry
+    text: 'Na zimnie się zwężają: krew płynie głębiej i mniej ciepła ucieka. W upale się rozszerzają: ciepła krew zbliża się do powierzchni i oddaje ciepło.'
+  - id: miesien-wlosa
+    name: Mięsień przywłosowy
+    text: 'Kurczy się na zimnie i stawia włos – „gęsia skórka”. U ssaków z futrem to skuteczny sposób na zatrzymanie ciepła, u człowieka – słaby.'
+  - id: wlos
+    name: Włos w mieszku włosowym
+    text: 'Leży płasko, gdy jest ciepło, i staje dęba, gdy mięsień przywłosowy się kurczy.'
+  - id: gruczol-potowy
+    name: Gruczoł potowy
+    text: 'W upale wydziela pot. Parowanie potu zabiera ze skóry dużo ciepła. W parnym powietrzu pot paruje słabo i chłodzi gorzej.'
+  - id: tkanka-podskorna
+    name: Tkanka podskórna
+    text: 'Warstwa tłuszczu izoluje wnętrze ciała przed utratą ciepła – jak kurtka puchowa.'
+  - id: termometr
+    name: Temperatura wnętrza ciała
+    text: 'Prawidłowo ok. $36{,}2\text{–}37{,}0\ ^\circ\text{C}$. Wszystkie reakcje skóry, mięśni i krwi służą temu, żeby tę liczbę utrzymać.'
+```
+
 | Element organizmu | Gdy jest ZIMNO (trzeba wytworzyć i zatrzymać ciepło) | Gdy jest GORĄCO lub po intensywnym biegu (trzeba oddać ciepło) |
 |---|---|---|
 | **skóra** | **zwężenie naczyń krwionośnych** (skóra blednie, krew płynie głębiej – mniej ciepła ucieka); brak pocenia; skurcz mięśni przy włosach (gęsia skórka); tłuszcz tkanki podskórnej izoluje | **rozszerzenie naczyń krwionośnych** (skóra czerwienieje – ciepła krew zbliża się do powierzchni i oddaje ciepło); **wydzielanie potu**, który parując, intensywnie chłodzi ciało |
@@ -47,6 +110,86 @@ text: 'U ssaków pokrytych gęstym futrem skurcz drobnych mięśni przy włosach
 Woda stanowi około **$60\text{–}65\%$ masy ciała** nastolatka (a w osoczu krwi jest jej aż około $90\%$!). W wodzie rozpuszczają się składniki odżywcze i hormony, woda transportuje je we krwi, umożliwia usuwanie mocznika w nerkach i chłodzi skórę w pocie.
 
 Aby organizm utrzymywał homeostazę, codzienny **bilans wodny** musi wyjść na zero: tyle wody, ile tracimy, musimy uzupełnić! W zwykły, chłodny dzień dorosły lub nastolatek traci i przyjmuje około **$2\text{–}2{,}5\ \text{l}$ wody**, ale w upale albo podczas długiego treningu straty mogą sięgnąć nawet $4\text{–}5\ \text{l}$!
+
+```scene
+model: biologia/skora-termostat
+title: Bilans wodny – ile wody wchodzi, ile wychodzi
+caption: 'Litry na dobę – typowe wartości dla nastolatka (woda z pokarmu i z komórek się nie zmienia). Grubość strzałki pokazuje ilość wody. Zmieniaj ilość napojów i rodzaj dnia.'
+height: 480
+params: { tryb: woda }
+controls:
+  - { id: picie, label: Wypite napoje, type: slider, min: 0, max: 4, step: 0.25, value: 1.5, unit: l }
+  - id: dzien
+    label: Dzień
+    type: choice
+    value: chlodny
+    options: [{ value: chlodny, label: chłodny }, { value: upal, label: 'upał lub trening' }]
+steps:
+  - title: Chłodny dzień
+    text: 'Wypijasz $1{,}5\ \text{l}$ napojów. Razem z wodą z jedzenia i z komórek do ciała trafia $2{,}5\ \text{l}$ – i tyle samo z niego ubywa. Bilans wynosi zero.'
+    focus: bilans
+    state: { picie: 1.5, dzien: chlodny }
+  - title: Skąd woda?
+    text: 'Najwięcej z **napojów**, sporo z **pokarmu** (owoce, warzywa, zupy), a trochę powstaje w samych **komórkach** podczas oddychania komórkowego. Wodę z jelit wchłania krew.'
+    focus: napoje
+    state: { picie: 1.5, dzien: chlodny }
+  - title: Którędy ucieka?
+    text: 'Najwięcej w **moczu**, część przez **skórę** (pot i niewidoczne parowanie), z parą wodną w **oddechu** i trochę z **kałem**.'
+    focus: mocz
+    state: { picie: 1.5, dzien: chlodny }
+  - title: Upał lub trening
+    text: 'Pot zabiera teraz aż $2{,}5\ \text{l}$. Nerki oszczędzają, jak mogą, ale wody brakuje: bilans spada do $-1{,}1\ \text{l}$ na dobę.'
+    focus: pot
+    state: { picie: 1.5, dzien: upal }
+  - title: Alarm w mózgu
+    text: 'Krew gęstnieje. Mózg włącza **pragnienie**, a przysadka wysyła z krwią do nerek hormon – **wazopresynę** – z poleceniem: „oszczędzajcie wodę!”.'
+    state: { picie: 1.5, dzien: upal }
+  - title: Nerki zakręcają zawór
+    text: 'Nerki odzyskują więcej wody do krwi: moczu jest mało, tylko $0{,}5\ \text{l}$, i jest ciemny. Mniej się nie da – z moczem trzeba usunąć mocznik.'
+    focus: mocz
+    state: { picie: 1.5, dzien: upal }
+  - title: Uzupełnij wodę
+    text: 'Przy $3\ \text{l}$ napojów bilans znów wynosi zero. Przez ciało przepływa jednak dużo więcej wody niż w chłodny dzień: $4\ \text{l}$ zamiast $2{,}5\ \text{l}$ na dobę.'
+    focus: bilans
+    state: { picie: 3, dzien: upal }
+  - title: Twoja kolej
+    text: 'Wybierz chłodny dzień i wypij dużo, np. $3{,}5\ \text{l}$. Co robią nerki z nadmiarem wody? Jaki kolor ma mocz w pęcherzu?'
+    state: { picie: 1.5, dzien: chlodny }
+parts:
+  - id: bilans
+    name: Bilans wodny
+    text: 'Różnica między wodą przyjętą a utraconą w ciągu doby. Gdy organizm jest w równowadze, wynosi zero.'
+  - id: napoje
+    name: Napoje
+    text: 'Główne źródło wody – najlepiej czysta woda. Wchłania się w jelicie cienkim i grubym prosto do krwi.'
+  - id: pokarm
+    name: Woda z pokarmu
+    text: 'Owoce, warzywa i zupy to w dużej części woda. Na rysunku ok. $0{,}7\ \text{l}$ na dobę.'
+  - id: woda-metaboliczna
+    name: Woda z komórek
+    text: 'Powstaje w samych komórkach podczas oddychania komórkowego (tzw. woda metaboliczna) – ok. $0{,}3\ \text{l}$ na dobę.'
+  - id: oddech
+    name: Oddech
+    text: 'Każdy wydech zabiera trochę pary wodnej – zimą widać ją jako biały obłoczek.'
+  - id: pot
+    name: Skóra i pot
+    text: 'Skóra ciągle odparowuje trochę wody, a w upale i podczas wysiłku gruczoły potowe wydzielają jej bardzo dużo.'
+  - id: mocz
+    name: Nerki i mocz
+    text: 'Nerki są zaworem: przy niedoborze wody wytwarzają mało ciemnego, zagęszczonego moczu, przy nadmiarze – dużo jasnego. Kolor moczu widać w pęcherzu.'
+  - id: kal
+    name: Kał
+    text: 'Niewielka ilość wody opuszcza ciało z kałem.'
+  - id: krew
+    name: Woda w ciele i krew
+    text: 'Woda to ok. $60\text{–}65\%$ masy ciała nastolatka. Gdy jej ubywa, krew gęstnieje – i to jest sygnał alarmowy dla mózgu.'
+  - id: pragnienie
+    name: Pragnienie
+    text: 'Mózg wyczuwa zagęszczenie krwi i włącza uczucie pragnienia. Pojawia się, gdy organizm już zaczyna się odwadniać.'
+  - id: hormon
+    name: Wazopresyna
+    text: 'Hormon uwalniany przez przysadkę. Płynie z krwią do nerek i nakazuje im odzyskiwać więcej wody.'
+```
 
 - **Skąd woda trafia do ciała?** Głównie z wypijanych napojów (najlepiej czystej wody), sporo z pokarmów stałych (owoce, warzywa, zupy), a niewielka część (tzw. woda metaboliczna) powstaje w samych komórkach podczas oddychania komórkowego.
 - **Kędy woda ucieka z ciała?** Najwięcej w **moczu** (nerki), spora część przez **skórę** (pot i niewidoczne parowanie), przez **płuca** (para wodna w każdym wydechu – zimą widzisz ją jako biały obłoczek!) i niewielka ilość z kałem.
