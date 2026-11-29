@@ -6,6 +6,15 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Pierwsze sceny chemii** (nowa rodzina `scenes/chemia/`, SVG, wspólny pomocnik `chemia/svg-wspolne.tsx` – kolory pierwiastków, wzory z indeksami, atomy i jony) we wszystkich lekcjach poza sprawdzianami:
+  - **Chemia wokół nas i bezpieczne laboratorium:** `chemia/piktogramy-i-szklo` (stół ze sprzętem, karty 9 piktogramów GHS do dopasowania), `chemia/plan-doswiadczenia` (próba kontrolna i badawcza, obserwacja i wniosek, rozdzielanie soli i piasku, Lavoisier kontra flogiston); istniejące `fizyka/menzurka`, `fizyka/efekt-cieplarniany` z nowymi przewodnikami.
+  - **Atom, jądro i układ okresowy:** `chemia/budowa-atomu-i-izotopy` (kreator atomu, jonu i izotopu), `chemia/uklad-okresowy` (118 pierwiastków, grupy, okresy, charakter, wartościowość, karta pierwiastka); w lekcji o reakcjach jądrowych także `fizyka/rozpad-jadra` i `fizyka/reaktor-jadrowy`.
+  - **Cząsteczki, kryształy i wartościowość:** `chemia/modele-czasteczek` (model kulkowo-pręcikowy i czaszowy, współczynnik i indeks), `chemia/krysztal-jonowy-vs-molekularny` (sieć NaCl, uderzenie młotkiem, lód), `chemia/ukladanka-wartosciowosci` (metoda rąk, ładunki jonów, wzory strukturalne).
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano

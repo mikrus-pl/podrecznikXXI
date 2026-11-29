@@ -6,6 +6,20 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne chemii (SVG)** we wszystkich lekcjach poza sprawdzianami:
+  - **Metoda naukowa i modele atomu:** `chemia/ewolucja-modeli-atomu` (pięć modeli, doświadczenie Rutherforda z torami liczonymi z prawa Coulomba), `chemia/metoda-naukowa` (spalanie magnezu kontra flogiston, wykres z uciętą osią), `chemia/powloki-elektronowe` (skład powietrza, powłoki K, L, M).
+  - **Powietrze i wiązania:** `chemia/wiazanie-kowalencyjne-i-dipol` (wzory Lewisa, polaryzacja, dipol, strużka wody, stopnie utlenienia), `chemia/hydratacja-jonow`, `chemia/wiazanie-metaliczne`; `chemia/gazy-powietrza-lab`, `chemia/kwasne-opady-i-ocean`, `chemia/pyly-pm`; w lekcji o metalach także `fizyka/przewodnik-od-srodka`.
+  - **Związki jonowe i stechiometria:** `chemia/stracanie-osadow`, `chemia/synteza-i-wydajnosc`, `chemia/stechiometria-waga`.
+  - **Metale, redoks i ogniwa:** `chemia/uklad-okresowy` (trendy elektroujemności i promienia), `chemia/szereg-metali-i-kwas`, `chemia/ogniwo-volty-i-daniella`.
+
+### Zmieniono
+
+- *Metale, niemetale i metaloidy – trendy w układzie okresowym*, zadanie 2: german ma w skali Paulinga nieco większą elektroujemność niż krzem (2,01 wobec 1,90) – wcześniej odpowiedź twierdziła, że mniejszą.
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano

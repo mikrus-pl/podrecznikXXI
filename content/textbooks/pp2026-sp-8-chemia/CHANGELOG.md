@@ -6,6 +6,16 @@ Wszystkie istotne zmiany w tym podręczniku. Format: [Keep a Changelog](https://
 - **MINOR** – nowe lekcje, nowe widżety, nowe rozdziały,
 - **PATCH** – poprawki merytoryczne, językowe i redakcyjne.
 
+## [0.2.0] – 2026-11-29
+
+### Dodano
+
+- **Sceny interaktywne chemii (SVG)** we wszystkich lekcjach poza sprawdzianami:
+  - **Roztwory wodne:** `chemia/roztwor-i-rozpuszczalnosc` (model drobinowy, krzywe rozpuszczalności KNO₃, NaCl, CuSO₄), `chemia/stezenie-procentowe` (waga i klocki masy, rozcieńczanie, zatężanie, sporządzanie roztworu).
+  - **Reakcje chemiczne:** `chemia/bilans-i-masa-reakcji` (bilansowanie z wagą, modele reakcji, prawo zachowania masy, skład procentowy, katalizator), `chemia/szybkosc-reakcji-zderzenia` (cztery czynniki, dane z tabel lekcji).
+  - **Paliwa, węglowodory, alkohole i wodór:** `chemia/wieza-destylacyjna-i-spalanie` (destylacja ropy, palnik z dopływem tlenu, spalanie węgla i siarki), `chemia/alkany-i-alkohole`, `chemia/denaturacja-bialka`, `chemia/katalizator-samochodowy`, `chemia/elektroliza-i-wodor` (aparat Hofmanna, cykl wodorowy, laboratorium wodoru); istniejące `fizyka/efekt-cieplarniany`, `fizyka/zrodla-energii`, `fizyka/reaktor-jadrowy` z nowymi przewodnikami.
+  - **Kwasy, wodorotlenki, pH i sole:** `chemia/dysocjacja`, `chemia/skala-ph-i-zobojetnianie` (cztery wskaźniki, wkraplanie kwasu do zasady), `chemia/sole-skladanka` (bilans ładunków, reguła krzyża, dziewięć soli z zastosowaniami).
+
 ## [0.1.0] – 2026-11-29
 
 ### Dodano
