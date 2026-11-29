@@ -89,6 +89,8 @@ export class HeroEngine {
   private stage: StageRect | null = null;
   private floor = 1.02;
   private quality: number;
+  /** jakość z chwili startu – tyle cząstek faktycznie zbudowano (słabszy sprzęt nie liczy tych, których nie narysuje) */
+  private built: number;
   private dprCap: number;
   private slow = 0;
   private frames = 0;
@@ -125,6 +127,8 @@ export class HeroEngine {
     const small = Math.min(window.innerWidth, window.innerHeight) < 700;
     const weak = (navigator.hardwareConcurrency ?? 8) <= 4;
     this.quality = coarse || small ? 0.5 : weak ? 0.65 : 1;
+    this.built = this.quality;
+    const count = (k: keyof typeof COUNTS) => Math.round(COUNTS[k] * this.built);
     this.dprCap = this.quality < 1 ? 1.75 : 2;
 
     this.points = this.program(POINTS_VERT, POINTS_FRAG, ["aA", "aB", "aMA", "aMB", "aSeed"]);
@@ -144,14 +148,14 @@ export class HeroEngine {
     this.seed = this.buffer(seeds);
 
     const up = (c: Cloud): Layer => ({ buf: this.buffer(c.data), count: c.count });
-    this.scatter = up(scatterForm(COUNTS.form, mulberry32(11)));
+    this.scatter = up(scatterForm(count("form"), mulberry32(11)));
     this.stageLayers = {
-      kid: up(kid(COUNTS.kid, mulberry32(21))),
-      robot: up(robot(COUNTS.robot, mulberry32(22))),
-      book: up(book(COUNTS.book, mulberry32(23))),
-      beam: up(beam(COUNTS.beam, mulberry32(24))),
-      ground: up(ground(COUNTS.ground, mulberry32(25))),
-      dust: up(dust(COUNTS.dust, mulberry32(26))),
+      kid: up(kid(count("kid"), mulberry32(21))),
+      robot: up(robot(count("robot"), mulberry32(22))),
+      book: up(book(count("book"), mulberry32(23))),
+      beam: up(beam(count("beam"), mulberry32(24))),
+      ground: up(ground(count("ground"), mulberry32(25))),
+      dust: up(dust(count("dust"), mulberry32(26))),
     };
     this.formLayer(0);
 
@@ -290,7 +294,7 @@ export class HeroEngine {
   private formLayer(i: number): Layer {
     let l = this.formLayers.get(i);
     if (!l) {
-      const c = this.forms[i]!.build(COUNTS.form, mulberry32(100 + i));
+      const c = this.forms[i]!.build(Math.round(COUNTS.form * this.built), mulberry32(100 + i));
       l = { buf: this.buffer(c.data), count: c.count };
       this.formLayers.set(i, l);
     }
@@ -556,7 +560,7 @@ export class HeroEngine {
       gl.uniform2fv(pu.uSolid!, o.solid ?? [0, 0]);
       gl.uniform4f(pu.uWrapMin!, DUST_BOX.min[0], DUST_BOX.min[1], DUST_BOX.min[2], o.wrap ? 1 : 0);
       if (o.sizeMul) gl.uniform1f(pu.uSize!, size * o.sizeMul);
-      gl.drawArrays(gl.POINTS, 0, Math.floor(a.count * this.quality));
+      gl.drawArrays(gl.POINTS, 0, Math.floor((a.count * this.quality) / this.built));
       if (o.sizeMul) gl.uniform1f(pu.uSize!, size);
     };
 
